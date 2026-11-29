@@ -3,38 +3,30 @@
  "job": 14,
  "slice": "tier1-14",
  "runs": {
-  "r6_vertical_parallel_pkgfn3_lean_s7": "checkpoint",
-  "r6_vertical_parallel_pkgfn3_reorder_s7": "checkpoint",
+  "r6_vertical_parallel_pkgfn3_lean_s7": "row",
+  "r6_vertical_parallel_pkgfn3_reorder_s7": "row",
   "r6_vertical_parallel_bofn3_lean_s7": "checkpoint",
   "r6_vertical_parallel_bofn3_reorder_s7": "checkpoint",
-  "r6_conventional_external_pkgfn3_lean_s7": "not started",
-  "r6_conventional_external_pkgfn3_reorder_s7": "not started",
-  "r6_conventional_external_bofn3_lean_s7": "not started",
-  "r6_conventional_external_bofn3_reorder_s7": "not started",
-  "r6_vertical_parallel_fast_lean_s7": "not started",
-  "r6_vertical_parallel_fast_reorder_s7": "not started",
-  "r6_conventional_external_fast_lean_s7": "not started",
-  "r6_conventional_external_fast_reorder_s7": "not started"
+  "r6_conventional_external_pkgfn3_lean_s7": "row",
+  "r6_conventional_external_pkgfn3_reorder_s7": "row",
+  "r6_conventional_external_bofn3_lean_s7": "row",
+  "r6_conventional_external_bofn3_reorder_s7": "row",
+  "r6_vertical_parallel_fast_lean_s7": "row",
+  "r6_vertical_parallel_fast_reorder_s7": "row",
+  "r6_conventional_external_fast_lean_s7": "row",
+  "r6_conventional_external_fast_reorder_s7": "row"
  },
  "checkpoints": {
   "r6_vertical_parallel_bofn3_lean_s7": {
-   "day": 647.0,
-   "bytes": 50058380
+   "day": 690.0,
+   "bytes": 60130108
   },
   "r6_vertical_parallel_bofn3_reorder_s7": {
-   "day": 675.0,
-   "bytes": 52413948
-  },
-  "r6_vertical_parallel_pkgfn3_lean_s7": {
-   "day": 722.0,
-   "bytes": 37345952
-  },
-  "r6_vertical_parallel_pkgfn3_reorder_s7": {
-   "day": 701.0,
-   "bytes": 44570640
+   "day": 730.0,
+   "bytes": 46523640
   }
  },
  "errors": [],
- "n_rows": 0,
- "n_waiting": 12
+ "n_rows": 10,
+ "n_waiting": 2
 }
