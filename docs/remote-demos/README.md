@@ -78,8 +78,9 @@ YouTube won't play video on a CI runner, so I couldn't watch these. Scrub them o
   live began 2026-11-24 12:00 UTC.
 - **The PiPER arm's front camera has been live since 2026-11-20 15:28 UTC**
   ([watch](https://www.youtube.com/watch?v=h5TJ0nLUljU); stable link: the
-  [playlist](https://www.youtube.com/playlist?list=PLEplFHLNPMWo)). It shows the arm and Thumbelina. The back cam has
-  been offline since 11-06 and the wrist cams since 11-11 *(from the thread)*.
+  [playlist](https://www.youtube.com/playlist?list=PLEplFHLNPMWo)). The live edge was current at 06:19 UTC today,
+  showing the arm and Thumbelina ([frame](#1-print-on-the-a1-mini-in-the-piper-cell-watched-on-the-arms-live-camera)).
+  The back cam has been offline since 11-06 and the wrist cams since 11-11 *(from the thread)*.
 - **The arm is driven from a different Pi.** The arm's Pi is now the one behind `CAM2_PI_*` (`tag:rpi-5-mpzy`). The
   `ARM_PI_*` Pi (`tag:rpi-5-eufi`) has been offline since 11-06 *(from the thread)*.
 - **The CubXL is being rebuilt.** The stir module was added on 11-17, and its Hall sensor still reads 0 rpm
@@ -122,6 +123,12 @@ YouTube won't play video on a CI runner, so I couldn't watch these. Scrub them o
     afterwards, once the bed has cooled.
 - **Camera:** the PiPER front cam on YouTube, which is live now. Expect several seconds of YouTube delay. The
   printer's own camera is reachable only through Studio or the LAN, so Claude posts its frames in the thread.
+
+  This is the stream's live edge at 06:19 UTC on 11-29, fetched from the CubXL Pi because YouTube blocks the
+  runner. On the left is Thumbelina with its AMS lite, idle and with its plate looking clear. In the middle is the
+  parked PiPER, with its gripper close to the AMS lite's spools:
+
+  ![The PiPER front cam at 23:19 MST on 2026-11-28: Thumbelina on the left, the parked PiPER in the middle, a box on the right](images/piper-front-cam-2026-11-29T0619Z.jpg)
 - **Risks:**
   - Approval is the bottleneck: start early and have an approver on hand.
   - Thumbelina stalled for 8 days the week before.
