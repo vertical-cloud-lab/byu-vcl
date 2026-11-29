@@ -30,7 +30,8 @@ plt.rcParams.update({
     "xtick.labelsize": 24, "ytick.labelsize": 24, "legend.fontsize": 24,
     "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
     "axes.edgecolor": AXIS, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 1,
-    "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
+    "axes.spines.top": False, "axes.spines.right": False,
+    "svg.fonttype": "path",  # glyphs as outlines, so the SVG looks the same without DejaVu Sans installed
 })
 
 # Lifetime events, from the threads (see README): (start, end or None, label)
