@@ -255,13 +255,16 @@ YouTube won't play video on a CI runner, so I couldn't watch these. Scrub them o
   ```
   @claude:medium CubXL rehearsal for a live demo at 12:00 MT today. benwhitney5463 is at the
   CubXL and has set up the deck for the pipette test (tip in tip_rack.A1, two capped vials).
-  On the CubXL Pi: post a deck-camera frame (deckcam /snapshot.jpg); then run
-  ~/byu-vcl-pipette/cubos/tools/cubxl_run.py with --checks-only, using gantry
-  cub_xl_ben_3_instrument.yaml, deck ben_2vials_tiprack.yaml and protocol
-  vcl/pipette_test.yaml from ~/byu-vcl-pipette/cubos/configs. If the checks pass and Ben's
-  comment above confirms the deck matches, run it once for real with --name rehearsal_20261130.
-  If the checks fail, stop and say what failed; don't edit configs. Reply with the frames,
-  the step table and the exact command that passed. Never print hostnames, IPs or credentials.
+  On the CubXL Pi: post a deck-camera frame (deckcam /snapshot.jpg), then run this with
+  --checks-only added (it moves nothing):
+  ~/CubOS/.venv/bin/python ~/byu-vcl-pipette/cubos/tools/cubxl_run.py --name rehearsal_20261130 \
+    --gantry ~/byu-vcl-pipette/cubos/configs/gantry/cub_xl_ben_3_instrument.yaml \
+    --deck ~/byu-vcl-pipette/cubos/configs/deck/ben_2vials_tiprack.yaml \
+    --protocol ~/byu-vcl-pipette/cubos/configs/protocol/vcl/pipette_test.yaml
+  If the checks pass and Ben's comment above confirms the deck matches that deck file, run it
+  once for real. If the checks fail, or Ben says the deck changed since #354, stop and say
+  what doesn't match; don't edit configs. Reply with the frames, the step table and the exact
+  command that passed. Never print hostnames, IPs or credentials.
   ```
   Live run, during the talk:
   ```
