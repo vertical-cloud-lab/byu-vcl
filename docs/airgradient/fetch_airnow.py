@@ -11,8 +11,8 @@ within the file is in GMT and marks the beginning of the measurement period". Th
 average for that local calendar day. The values are preliminary (not yet validated by Utah DAQ
 or EPA).
 
-Utah County's PM monitors in AirNow are Lindon (AQS 49-049-4001, about 13 km NNW of the Clyde
-Building) and Spanish Fork (49-049-5010, about 16 km SE). There is no Provo site in AirNow.
+Utah County's PM monitors in AirNow are Lindon (AQS 49-049-4001, about 12 km NNW of the Clyde
+Building) and Spanish Fork (49-049-5010, about 12 km S). There is no Provo site in AirNow.
 """
 import datetime as dt
 import io

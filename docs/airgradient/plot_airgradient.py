@@ -33,19 +33,29 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
 })
 
-# Lifetime events: (start, end or None, label, label top as a fraction of the axis height, side)
+# Lifetime events, from the threads (see README): (start, end or None, label)
 OFFLINE = [("2026-08-11 12:00", "2026-09-11 11:20"), ("2026-09-24 11:55", "2026-09-29 15:55")]
 EVENTS = [
-    ("2026-02-05 13:00", None, "Feb 5\nfirst reading", 0.97, "left"),
-    ("2026-06-20", "2026-06-25", "Jun 20–24\nwildfire smoke", 0.97, "right"),
-    ("2026-07-04 23:20", None, "Jul 4\nfireworks", 0.70, "right"),
-    ("2026-07-27 14:15", None, "Jul 27\nin-lab source", 0.97, "left"),
-    ("2026-08-02", "2026-08-10", "Aug 2–9\nsmoke", 0.70, "left"),
-    ("2026-09-29 16:00", None, "Sep 29\ninto enclosure", 0.97, "left"),
-    ("2026-10-27 16:50", None, "Oct 27\nCu–Ni run", 0.70, "left"),
-    ("2026-11-10 15:25", None, "Nov 10\n& 13", 0.36, "right"),
-    ("2026-11-13 17:15", None, "", 0.45, "left"),
+    ("2026-02-05 13:30", None, "Feb 5 installed"),
+    ("2026-04-27 12:51", None, "Apr 27 dehumidifier on"),
+    ("2026-06-20", "2026-06-25", "Jun 20–24 smoke"),
+    ("2026-07-04 23:20", None, "Jul 4 fireworks"),
+    ("2026-07-27 13:50", None, "Jul 27 in-lab puff"),
+    ("2026-08-02", "2026-08-10", "Aug 2–9 smoke"),
+    ("2026-09-29 17:00", None, "Sep 29 into enclosure"),
 ]
+# The enclosure period, zoomed (fig 5), at 5-minute resolution
+ENCLOSURE_EVENTS = [
+    ("2026-09-17 12:00", None, "Sep 17 2nd monitor\nplanned (DAL #150)"),
+    ("2026-09-29 13:30", None, "Sep 29 dehumidifier on,\nmonitor into enclosure"),
+    ("2026-10-02 13:00", None, "Oct 2 first\nsolo run"),
+    ("2026-10-27 16:56", None, "Oct 27 bronze run:\nalert, fishy smell"),
+    ("2026-11-10 15:25", None, "Nov 10\nbronze run"),
+    ("2026-11-13 17:15", None, "Nov 13 cup\nseal smoked"),
+]
+RUN_DAYS = ["2026-09-29", "2026-09-30", "2026-10-02", "2026-10-06", "2026-10-08", "2026-10-21", "2026-10-22",
+            "2026-10-27", "2026-10-28", "2026-11-05", "2026-11-10", "2026-11-13"]
+LANES = [0.97, 0.89, 0.81, 0.73, 0.65, 0.57]
 
 
 def load():
@@ -79,39 +89,73 @@ def month_axis(ax, tz, months=None):
     ax.grid(axis="x", visible=False)
 
 
-def mark_events(ax, events, labels=True, tz=TZ):
+def shade_offline(ax, tz=TZ):
     for a, b in OFFLINE:
         ax.axvspan(pd.Timestamp(a, tz=TZ).tz_convert(tz), pd.Timestamp(b, tz=TZ).tz_convert(tz),
                    color=OFF_FILL, zorder=0, lw=0)
-    for start, end, label, yfrac, side in events:
+
+
+def lane_labels(fig, ax, events, lanes=None):
+    """Put each label in the highest free lane(s) above the data, to the right of its event if it fits."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    lanes = lanes or LANES
+    left_px, right_px = ax.transAxes.transform((0, 0))[0], ax.transAxes.transform((1, 0))[0]
+    lane_px = ax.transAxes.transform((0, lanes[0]))[1] - ax.transAxes.transform((0, lanes[1]))[1]
+    taken = [[] for _ in lanes]
+    for start, end, label in sorted(events):
         t0 = pd.Timestamp(start, tz=TZ)
         if end:
-            t1 = pd.Timestamp(end, tz=TZ)
-            ax.axvspan(t0, t1, color=EVENT_FILL, zorder=0, lw=0)
-            tx = t0 if side == "right" else t1
-        else:
-            ax.axvline(t0, color=INK2, lw=1.2, ls=(0, (2, 3)), zorder=1)
-            tx = t0
-        if labels and label:
-            lines = [(" " + ln) if side == "left" else (ln + " ") for ln in label.split("\n")]
-            ax.text(tx, yfrac, "\n".join(lines), transform=ax.get_xaxis_transform(), fontsize=24, color=INK,
-                    va="top", ha=side, linespacing=1.0, zorder=5)
+            ax.axvspan(t0, pd.Timestamp(end, tz=TZ), color=EVENT_FILL, zorder=0, lw=0)
+        lines = label.split("\n")
+        probe = ax.text(0, 0, label, fontsize=24)
+        width = probe.get_window_extent(renderer).width + 40
+        probe.remove()
+        x_px = ax.transData.transform((mdates.date2num(t0), 0))[0]
+        choice = None
+        for lane in range(len(lanes) - len(lines) + 1):
+            for left, span in ((True, (x_px, x_px + width)), (False, (x_px - width, x_px))):
+                if span[0] < left_px or span[1] > right_px:
+                    continue
+                if all(span[1] < a or span[0] > b for k in range(lane, lane + len(lines)) for a, b in taken[k]):
+                    choice = (lane, left, span)
+                    break
+            if choice:
+                break
+        if choice is None:
+            raise RuntimeError(f"no room for the label {label!r}; shorten it or add a lane")
+        lane, left, span = choice
+        for k in range(lane, lane + len(lines)):
+            taken[k].append(span)
+        y = lanes[lane]
+        if not end:
+            ax.plot([t0, t0], [0, y], transform=ax.get_xaxis_transform(), color=INK2, lw=1.2,
+                    ls=(0, (2, 3)), zorder=1)
+        text = "\n".join((" " + ln) if left else (ln + " ") for ln in lines)
+        line_pts = lane_px * 72 / fig.dpi
+        ax.text(t0, y, text, transform=ax.get_xaxis_transform(), fontsize=24, color=INK, va="top",
+                ha="left" if left else "right", linespacing=line_pts / (24 * 1.2), zorder=5)
 
 
 def fig_lifetime_pm25(hourly, ag):
     fig = plt.figure(figsize=(W, H))
     title(fig, "Most of the lab's PM2.5 peaks came from outside",
-          "CB 154 AirGradient, PM2.5 (corrected), hourly means. Dashed: 5 µg/m³ alert")
-    ax = fig.add_axes([0.065, 0.10, 0.905, 0.70])
+          "PM2.5 (µg/m³, corrected), hourly means. Dashed line: 5 µg/m³ alert")
+    ax = fig.add_axes([0.05, 0.10, 0.93, 0.72])
     s = hourly.pm02_corrected
     ax.plot(s.index, s.values, color=LAB, lw=1.5, zorder=3)
     ax.axhline(THRESHOLD, color=INK2, lw=1.5, ls="--", zorder=2)
-    mark_events(ax, EVENTS)
-    ax.set_ylim(0, 13)
+    shade_offline(ax)
+    ax.set_ylim(0, 24)
     ax.set_yticks([0, 5, 10])
-    ax.set_ylabel("µg/m³")
     month_axis(ax, ag.index.tz)
-    ax.text(pd.Timestamp("2026-08-15", tz=TZ), 0.30, "offline", transform=ax.get_xaxis_transform(),
+    lane_labels(fig, ax, EVENTS)
+    for d in RUN_DAYS:
+        ax.plot([pd.Timestamp(d + " 12:00", tz=TZ)] * 2, [0, 0.035], transform=ax.get_xaxis_transform(),
+                color=INK, lw=2.5, zorder=4, solid_capstyle="butt")
+    ax.text(pd.Timestamp("2026-10-01", tz=TZ), 0.14, "atomizer runs", transform=ax.get_xaxis_transform(),
+            fontsize=24, color=INK, va="bottom", ha="left")
+    ax.text(pd.Timestamp("2026-08-16", tz=TZ), 0.36, "offline", transform=ax.get_xaxis_transform(),
             fontsize=24, color=INK2, va="top")
     save(fig, "fig1_lifetime_pm25")
 
@@ -125,13 +169,17 @@ def fig_lifetime_all(hourly, ag):
           "Same monitor, other channels: hourly (light), daily mean (dark)")
     left, right, bottom, top, gx, gy = 0.065, 0.99, 0.08, 0.79, 0.075, 0.13
     cw, ch = (right - left - 2 * gx) / 3, (top - bottom - gy) / 2
-    marks = [e for e in EVENTS if e[2].startswith(("Jul 4", "Sep 29", "Oct 27"))]
+    move = pd.Timestamp("2026-09-29 17:00", tz=TZ)
     for i, (col, lab) in enumerate(panels):
         r, c = divmod(i, 3)
         ax = fig.add_axes([left + c * (cw + gx), top - (r + 1) * ch - r * gy, cw, ch])
         ax.plot(hourly.index, hourly[col], color="#b6d5f8", lw=0.8, zorder=2)
         ax.plot(daily.index, daily[col], color=LAB, lw=2, zorder=3)
-        mark_events(ax, marks, labels=False)
+        shade_offline(ax)
+        ax.axvline(move, color=INK2, lw=1.2, ls=(0, (2, 3)), zorder=1)
+        if col == "atmp":
+            ax.text(move, 0.66, "Sep 29 into \nenclosure ", transform=ax.get_xaxis_transform(), fontsize=24,
+                    color=INK, va="top", ha="right", linespacing=1.0)
         ax.set_title(lab, loc="left", fontsize=24, color=INK, pad=6)
         month_axis(ax, ag.index.tz, months=[3, 6, 9])
         ax.yaxis.set_major_locator(mticker.MaxNLocator(3))
@@ -193,6 +241,33 @@ def fig_jul4(ag, hourly, an):
     return cross, peak_t, peak
 
 
+def fig_enclosure(ag):
+    t0, t1 = pd.Timestamp("2026-09-11", tz=TZ), pd.Timestamp("2026-11-30", tz=TZ)
+    five = ag.loc[t0:t1, "pm02_corrected"].resample("5min").mean()  # NaN in gaps, so outages show as breaks
+    fig = plt.figure(figsize=(W, H))
+    title(fig, "In the enclosure, bronze runs made the spikes",
+          "Inside the atomizer enclosure. PM2.5 (µg/m³, corrected), 5-min means")
+    ax = fig.add_axes([0.05, 0.10, 0.93, 0.72])
+    ax.plot(five.index, five.values, color=LAB, lw=1.2, zorder=3)
+    ax.axhline(THRESHOLD, color=INK2, lw=1.5, ls="--", zorder=2)
+    shade_offline(ax)
+    ax.text(pd.Timestamp("2026-09-24 14:00", tz=TZ), 0.30, " offline:\n network", transform=ax.get_xaxis_transform(),
+            fontsize=24, color=INK2, va="top", linespacing=1.0)
+    for d in RUN_DAYS:
+        ax.plot([pd.Timestamp(d + " 12:00", tz=TZ)] * 2, [0, 0.035], transform=ax.get_xaxis_transform(),
+                color=INK, lw=3, zorder=4, solid_capstyle="butt")
+    ax.text(pd.Timestamp("2026-11-14", tz=TZ), 0.012, " run days", transform=ax.get_xaxis_transform(),
+            fontsize=24, color=INK, va="bottom", ha="left")
+    ax.set_ylim(0, 36)
+    ax.set_yticks([0, 5, 10, 15])
+    ax.set_xlim(t0, t1)
+    ax.xaxis.set_major_locator(mdates.MonthLocator(bymonthday=[1, 15], tz=ag.index.tz))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %-d", tz=ag.index.tz))
+    ax.grid(axis="x", visible=False)
+    lane_labels(fig, ax, ENCLOSURE_EVENTS)
+    save(fig, "fig5_enclosure_runs")
+
+
 def fig_lab_vs_outdoor(hourly, andaily):
     lab = hourly.pm02_corrected.resample("1D").mean()
     lab.index = lab.index.tz_localize(None).normalize()
@@ -235,6 +310,7 @@ def main():
     fig_lifetime_all(hourly, ag)
     cross, peak_t, peak = fig_jul4(ag, hourly, an)
     j = fig_lab_vs_outdoor(hourly, andaily)
+    fig_enclosure(ag)
     print(f"Jul 4: crossed {THRESHOLD} at {cross}, 5-min peak {peak} at {peak_t}")
     smoke = j.index.isin(pd.date_range("2026-06-20", "2026-06-24")) | j.index.isin(pd.date_range("2026-08-02", "2026-08-09"))
     print("indoor/outdoor (lab/Lindon, daily) median: smoke-free", round(j.io_lindon[~smoke].median(), 3),
