@@ -3,26 +3,26 @@
  "job": 16,
  "slice": "tier1-16",
  "runs": {
-  "r6_vertical_parallel_pkgfn3_lean_s9": "row",
+  "r6_vertical_parallel_pkgfn3_lean_s9": "row (an earlier wave)",
   "r6_vertical_parallel_pkgfn3_reorder_s9": "row (an earlier wave)",
   "r6_vertical_parallel_bofn3_lean_s9": "checkpoint",
-  "r6_vertical_parallel_bofn3_reorder_s9": "row",
-  "r6_conventional_external_pkgfn3_lean_s9": "row",
-  "r6_conventional_external_pkgfn3_reorder_s9": "row",
-  "r6_conventional_external_bofn3_lean_s9": "row",
-  "r6_conventional_external_bofn3_reorder_s9": "row",
-  "r6_vertical_parallel_fast_lean_s9": "row",
-  "r6_vertical_parallel_fast_reorder_s9": "row",
-  "r6_conventional_external_fast_lean_s9": "row",
-  "r6_conventional_external_fast_reorder_s9": "row"
+  "r6_vertical_parallel_bofn3_reorder_s9": "row (an earlier wave)",
+  "r6_conventional_external_pkgfn3_lean_s9": "row (an earlier wave)",
+  "r6_conventional_external_pkgfn3_reorder_s9": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_lean_s9": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_reorder_s9": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_lean_s9": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_reorder_s9": "row (an earlier wave)",
+  "r6_conventional_external_fast_lean_s9": "row (an earlier wave)",
+  "r6_conventional_external_fast_reorder_s9": "row (an earlier wave)"
  },
  "checkpoints": {
   "r6_vertical_parallel_bofn3_lean_s9": {
-   "day": 607.0,
-   "bytes": 42086400
+   "day": 665.0,
+   "bytes": 66234356
   }
  },
  "errors": [],
- "n_rows": 10,
+ "n_rows": 0,
  "n_waiting": 1
 }

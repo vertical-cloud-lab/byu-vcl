@@ -4,37 +4,37 @@
  "slice": "tier1-11",
  "runs": {
   "r6_vertical_parallel_pkgfn3_lean_s4": "checkpoint",
-  "r6_vertical_parallel_pkgfn3_reorder_s4": "checkpoint",
+  "r6_vertical_parallel_pkgfn3_reorder_s4": "row",
   "r6_vertical_parallel_bofn3_lean_s4": "checkpoint",
-  "r6_vertical_parallel_bofn3_reorder_s4": "checkpoint",
-  "r6_conventional_external_pkgfn3_lean_s4": "not started",
-  "r6_conventional_external_pkgfn3_reorder_s4": "not started",
-  "r6_conventional_external_bofn3_lean_s4": "not started",
-  "r6_conventional_external_bofn3_reorder_s4": "not started",
-  "r6_vertical_parallel_fast_lean_s4": "not started",
-  "r6_vertical_parallel_fast_reorder_s4": "not started",
+  "r6_vertical_parallel_bofn3_reorder_s4": "row",
+  "r6_conventional_external_pkgfn3_lean_s4": "row",
+  "r6_conventional_external_pkgfn3_reorder_s4": "row",
+  "r6_conventional_external_bofn3_lean_s4": "row",
+  "r6_conventional_external_bofn3_reorder_s4": "row",
+  "r6_vertical_parallel_fast_lean_s4": "checkpoint",
+  "r6_vertical_parallel_fast_reorder_s4": "checkpoint",
   "r6_conventional_external_fast_lean_s4": "not started",
   "r6_conventional_external_fast_reorder_s4": "not started"
  },
  "checkpoints": {
   "r6_vertical_parallel_bofn3_lean_s4": {
-   "day": 515.0,
-   "bytes": 37858980
+   "day": 588.0,
+   "bytes": 35751752
   },
-  "r6_vertical_parallel_bofn3_reorder_s4": {
-   "day": 654.0,
-   "bytes": 62378352
+  "r6_vertical_parallel_fast_lean_s4": {
+   "day": 401.0,
+   "bytes": 9637492
+  },
+  "r6_vertical_parallel_fast_reorder_s4": {
+   "day": 359.0,
+   "bytes": 8804568
   },
   "r6_vertical_parallel_pkgfn3_lean_s4": {
-   "day": 590.0,
-   "bytes": 33777024
-  },
-  "r6_vertical_parallel_pkgfn3_reorder_s4": {
-   "day": 700.0,
-   "bytes": 38036096
+   "day": 681.0,
+   "bytes": 37074192
   }
  },
  "errors": [],
- "n_rows": 0,
- "n_waiting": 12
+ "n_rows": 6,
+ "n_waiting": 6
 }
