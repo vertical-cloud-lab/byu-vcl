@@ -4,11 +4,11 @@
  "slice": "tier1-12",
  "runs": {
   "r6_vertical_parallel_pkgfn3_lean_s5": "checkpoint",
-  "r6_vertical_parallel_pkgfn3_reorder_s5": "checkpoint",
+  "r6_vertical_parallel_pkgfn3_reorder_s5": "row",
   "r6_vertical_parallel_bofn3_lean_s5": "checkpoint",
   "r6_vertical_parallel_bofn3_reorder_s5": "checkpoint",
-  "r6_conventional_external_pkgfn3_lean_s5": "not started",
-  "r6_conventional_external_pkgfn3_reorder_s5": "not started",
+  "r6_conventional_external_pkgfn3_lean_s5": "row",
+  "r6_conventional_external_pkgfn3_reorder_s5": "checkpoint",
   "r6_conventional_external_bofn3_lean_s5": "not started",
   "r6_conventional_external_bofn3_reorder_s5": "not started",
   "r6_vertical_parallel_fast_lean_s5": "not started",
@@ -17,24 +17,24 @@
   "r6_conventional_external_fast_reorder_s5": "not started"
  },
  "checkpoints": {
+  "r6_conventional_external_pkgfn3_reorder_s5": {
+   "day": 367.0,
+   "bytes": 8816696
+  },
   "r6_vertical_parallel_bofn3_lean_s5": {
-   "day": 536.0,
-   "bytes": 32546916
+   "day": 572.0,
+   "bytes": 34029024
   },
   "r6_vertical_parallel_bofn3_reorder_s5": {
-   "day": 565.0,
-   "bytes": 48326312
+   "day": 656.0,
+   "bytes": 57103436
   },
   "r6_vertical_parallel_pkgfn3_lean_s5": {
-   "day": 602.0,
-   "bytes": 32918864
-  },
-  "r6_vertical_parallel_pkgfn3_reorder_s5": {
-   "day": 639.0,
-   "bytes": 40966776
+   "day": 694.0,
+   "bytes": 36092180
   }
  },
  "errors": [],
- "n_rows": 0,
- "n_waiting": 12
+ "n_rows": 2,
+ "n_waiting": 10
 }
