@@ -1,13 +1,6 @@
-12 ids, 0 already done, 12 to run (4 carried on from a checkpoint)
-  arms r6_vertical_parallel_pkgfn3_reorder_s12: Al 0.812 Cu 0.753 (27268.8 s; 8515 s in)
-  arms r6_conventional_external_pkgfn3_lean_s12: Al 0.730 Cu 0.669 (1954.1 s; 10474 s in)
-  arms r6_conventional_external_pkgfn3_reorder_s12: Al 0.785 Cu 0.664 (2063.6 s; 12542 s in)
-  arms r6_conventional_external_bofn3_lean_s12: Al 0.444 Cu 0.669 (1799.3 s; 14345 s in)
-  arms r6_conventional_external_bofn3_reorder_s12: Al 0.723 Cu 0.664 (1893.2 s; 16242 s in)
-  arms r6_vertical_parallel_bofn3_reorder_s12: Al 0.819 Cu 0.754 (36053.5 s; 17319 s in)
-  arms r6_vertical_parallel_fast_lean_s12: Al 0.709 Cu 0.753 (1841.6 s; 18091 s in)
-  arms r6_conventional_external_fast_lean_s12: stopped at day 292 and saved to out/twin6/checkpoints/r6_conventional_external_fast_lean_s12.ckpt.xz (7.1 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_fast_reorder_s12: stopped at day 605 and saved to out/twin6/checkpoints/r6_vertical_parallel_fast_reorder_s12.ckpt.xz (12.8 MB); the next job given this id carries it on
-  arms r6_conventional_external_fast_reorder_s12: not started (the job's time is up)
-  arms r6_vertical_parallel_bofn3_lean_s12: stopped at day 625 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s12.ckpt.xz (35.5 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_pkgfn3_lean_s12: stopped at day 723 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_lean_s12.ckpt.xz (37.7 MB); the next job given this id carries it on
+12 ids, 7 already done, 5 to run (4 carried on from a checkpoint)
+  arms r6_vertical_parallel_fast_reorder_s12: Al 0.736 Cu 0.750 (1710.5 s; 319 s in)
+  arms r6_conventional_external_fast_lean_s12: Al 0.768 Cu 0.371 (1587.4 s; 965 s in)
+  arms r6_conventional_external_fast_reorder_s12: Al 0.670 Cu 0.371 (1392.7 s; 1717 s in)
+  arms r6_vertical_parallel_pkgfn3_lean_s12: Al 0.858 Cu 0.756 (39565.5 s; 1959 s in)
+  arms r6_vertical_parallel_bofn3_lean_s12: Al 0.832 Cu 0.764 (48446.4 s; 10843 s in)

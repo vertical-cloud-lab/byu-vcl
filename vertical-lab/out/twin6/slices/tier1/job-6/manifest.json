@@ -3,26 +3,21 @@
  "job": 6,
  "slice": "tier1-6",
  "runs": {
-  "r6_vertical_parallel_pkgfn3_lean_s13": "row",
-  "r6_vertical_parallel_pkgfn3_reorder_s13": "row",
-  "r6_vertical_parallel_bofn3_lean_s13": "checkpoint",
-  "r6_vertical_parallel_bofn3_reorder_s13": "row",
-  "r6_conventional_external_pkgfn3_lean_s13": "row",
-  "r6_conventional_external_pkgfn3_reorder_s13": "row",
-  "r6_conventional_external_bofn3_lean_s13": "row",
-  "r6_conventional_external_bofn3_reorder_s13": "row",
-  "r6_vertical_parallel_fast_lean_s13": "row",
-  "r6_vertical_parallel_fast_reorder_s13": "row",
-  "r6_conventional_external_fast_lean_s13": "row",
-  "r6_conventional_external_fast_reorder_s13": "row"
+  "r6_vertical_parallel_pkgfn3_lean_s13": "row (an earlier wave)",
+  "r6_vertical_parallel_pkgfn3_reorder_s13": "row (an earlier wave)",
+  "r6_vertical_parallel_bofn3_lean_s13": "row",
+  "r6_vertical_parallel_bofn3_reorder_s13": "row (an earlier wave)",
+  "r6_conventional_external_pkgfn3_lean_s13": "row (an earlier wave)",
+  "r6_conventional_external_pkgfn3_reorder_s13": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_lean_s13": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_reorder_s13": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_lean_s13": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_reorder_s13": "row (an earlier wave)",
+  "r6_conventional_external_fast_lean_s13": "row (an earlier wave)",
+  "r6_conventional_external_fast_reorder_s13": "row (an earlier wave)"
  },
- "checkpoints": {
-  "r6_vertical_parallel_bofn3_lean_s13": {
-   "day": 634.0,
-   "bytes": 51677408
-  }
- },
+ "checkpoints": {},
  "errors": [],
- "n_rows": 11,
- "n_waiting": 1
+ "n_rows": 1,
+ "n_waiting": 0
 }

@@ -18,20 +18,20 @@
  },
  "checkpoints": {
   "r6_vertical_parallel_bofn3_lean_s7": {
-   "day": 608.0,
-   "bytes": 46380732
+   "day": 647.0,
+   "bytes": 50058380
   },
   "r6_vertical_parallel_bofn3_reorder_s7": {
-   "day": 644.0,
-   "bytes": 51480756
+   "day": 675.0,
+   "bytes": 52413948
   },
   "r6_vertical_parallel_pkgfn3_lean_s7": {
-   "day": 669.0,
-   "bytes": 35782636
+   "day": 722.0,
+   "bytes": 37345952
   },
   "r6_vertical_parallel_pkgfn3_reorder_s7": {
-   "day": 645.0,
-   "bytes": 41853840
+   "day": 701.0,
+   "bytes": 44570640
   }
  },
  "errors": [],

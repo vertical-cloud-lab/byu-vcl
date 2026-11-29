@@ -1,13 +1,12 @@
-12 ids, 0 already done, 12 to run (4 carried on from a checkpoint)
-  arms r6_vertical_parallel_pkgfn3_reorder_s1: Al 0.822 Cu 0.740 (37382.1 s; 18601 s in)
-  arms r6_conventional_external_pkgfn3_lean_s1: stopped at day 33 and saved to out/twin6/checkpoints/r6_conventional_external_pkgfn3_lean_s1.ckpt.xz (6.1 MB); the next job given this id carries it on
-  arms r6_conventional_external_pkgfn3_reorder_s1: not started (the job's time is up)
-  arms r6_conventional_external_bofn3_lean_s1: not started (the job's time is up)
-  arms r6_conventional_external_bofn3_reorder_s1: not started (the job's time is up)
-  arms r6_vertical_parallel_fast_lean_s1: not started (the job's time is up)
-  arms r6_vertical_parallel_fast_reorder_s1: not started (the job's time is up)
-  arms r6_conventional_external_fast_lean_s1: not started (the job's time is up)
-  arms r6_conventional_external_fast_reorder_s1: not started (the job's time is up)
-  arms r6_vertical_parallel_bofn3_lean_s1: stopped at day 568 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s1.ckpt.xz (37.3 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_bofn3_reorder_s1: stopped at day 651 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_reorder_s1.ckpt.xz (43.3 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_pkgfn3_lean_s1: stopped at day 655 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_lean_s1.ckpt.xz (35.6 MB); the next job given this id carries it on
+12 ids, 1 already done, 11 to run (4 carried on from a checkpoint)
+  arms r6_conventional_external_pkgfn3_lean_s1: Al 0.742 Cu 0.554 (1909.3 s; 1797 s in)
+  arms r6_conventional_external_pkgfn3_reorder_s1: Al 0.827 Cu 0.633 (2024.6 s; 3825 s in)
+  arms r6_conventional_external_bofn3_lean_s1: Al 0.799 Cu 0.643 (1811.2 s; 5640 s in)
+  arms r6_vertical_parallel_pkgfn3_lean_s1: Al 0.824 Cu 0.741 (44928.0 s; 7447 s in)
+  arms r6_conventional_external_bofn3_reorder_s1: Al 0.722 Cu 0.633 (1949.3 s; 7593 s in)
+  arms r6_vertical_parallel_bofn3_reorder_s1: Al 0.827 Cu 0.669 (45675.0 s; 8113 s in)
+  arms r6_vertical_parallel_fast_reorder_s1: Al 0.708 Cu 0.724 (1742.4 s; 9344 s in)
+  arms r6_vertical_parallel_fast_lean_s1: Al 0.647 Cu 0.718 (1963.8 s; 9419 s in)
+  arms r6_conventional_external_fast_lean_s1: Al 0.616 Cu 0.689 (1464.6 s; 9582 s in)
+  arms r6_conventional_external_fast_reorder_s1: Al 0.641 Cu 0.702 (990.5 s; 10340 s in)
+  arms r6_vertical_parallel_bofn3_lean_s1: Al 0.814 Cu 0.731 (56130.4 s; 18647 s in)

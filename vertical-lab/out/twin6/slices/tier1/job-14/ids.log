@@ -1,5 +1,5 @@
 12 ids, 0 already done, 12 to run (4 carried on from a checkpoint)
-  arms r6_vertical_parallel_bofn3_lean_s7: stopped at day 608 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s7.ckpt.xz (46.4 MB); the next job given this id carries it on
+  arms r6_vertical_parallel_pkgfn3_lean_s7: stopped at day 722 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_lean_s7.ckpt.xz (37.3 MB); the next job given this id carries it on
   arms r6_conventional_external_pkgfn3_lean_s7: not started (the job's time is up)
   arms r6_conventional_external_pkgfn3_reorder_s7: not started (the job's time is up)
   arms r6_conventional_external_bofn3_lean_s7: not started (the job's time is up)
@@ -8,6 +8,6 @@
   arms r6_vertical_parallel_fast_reorder_s7: not started (the job's time is up)
   arms r6_conventional_external_fast_lean_s7: not started (the job's time is up)
   arms r6_conventional_external_fast_reorder_s7: not started (the job's time is up)
-  arms r6_vertical_parallel_pkgfn3_lean_s7: stopped at day 669 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_lean_s7.ckpt.xz (35.8 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_pkgfn3_reorder_s7: stopped at day 645 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_reorder_s7.ckpt.xz (41.9 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_bofn3_reorder_s7: stopped at day 644 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_reorder_s7.ckpt.xz (51.5 MB); the next job given this id carries it on
+  arms r6_vertical_parallel_pkgfn3_reorder_s7: stopped at day 701 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_reorder_s7.ckpt.xz (44.6 MB); the next job given this id carries it on
+  arms r6_vertical_parallel_bofn3_lean_s7: stopped at day 647 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s7.ckpt.xz (50.1 MB); the next job given this id carries it on
+  arms r6_vertical_parallel_bofn3_reorder_s7: stopped at day 675 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_reorder_s7.ckpt.xz (52.4 MB); the next job given this id carries it on

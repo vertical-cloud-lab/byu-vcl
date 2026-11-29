@@ -3,7 +3,7 @@
  "pin": "portable",
  "env": {
   "python": "3.14.4",
-  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
   "avx512": true,
   "pin": "portable",
   "pin_late": false,
@@ -76,7 +76,7 @@
  },
  "problems": [],
  "code": {
-  "commit": "24395debb1ed066af756d29528ebade9374f7243",
+  "commit": "a6de094fac575062bb5bd9fe7837910ec171b694",
   "twin_tree": "e3d828cf5b4fd49d09f06172ce20ae16321c97fb",
   "twin_dirty": false
  },
@@ -89,7 +89,7 @@
   "torch_blas": "41ade912ed02cd56d1c838047ed31c39e03ca2db6d58ef5229736b1350bb24bf",
   "torch_math": "52a2ae205cfc88b95f1640354e2017c0588d0d749a49bf68b44c5596faa6e110"
  },
- "probe_seconds": 22.7,
+ "probe_seconds": 13.8,
  "errors": {},
  "runs": {
   "conventional_bofn3": {
@@ -107,7 +107,7 @@
    "n_bookings": 1346,
    "n_results": 75,
    "torch_rng_used": false,
-   "seconds": 87.6
+   "seconds": 51.7
   },
   "conventional_pkgfn3": {
    "run_id": "r6_conventional_external_pkgfn3_lean_s0_hpc4",
@@ -124,7 +124,7 @@
    "n_bookings": 1346,
    "n_results": 75,
    "torch_rng_used": false,
-   "seconds": 61.1
+   "seconds": 54.3
   },
   "automated_bofn3": {
    "run_id": "r6_vertical_parallel_bofn3_reorder_s0_hpc4",
@@ -141,7 +141,7 @@
    "n_bookings": 1568,
    "n_results": 571,
    "torch_rng_used": false,
-   "seconds": 75.2
+   "seconds": 51.7
   }
  },
  "engine": "twin.bench6",
@@ -166,7 +166,7 @@
    },
    "predict_calls": 2852,
    "calls_over_chunk": 208,
-   "seconds": 37.1
+   "seconds": 26.0
   },
   "automated_pkgfn3_late": {
    "run_id": "r6_vertical_parallel_pkgfn3_reorder_s0",
@@ -188,10 +188,10 @@
    },
    "predict_calls": 5377,
    "calls_over_chunk": 242,
-   "seconds": 31.2
+   "seconds": 22.8
   }
  },
- "seconds": 111.5,
+ "seconds": 78.3,
  "compared_with": "out/twin6/checks/gpcheck.json",
  "comparison": {
   "probe": {

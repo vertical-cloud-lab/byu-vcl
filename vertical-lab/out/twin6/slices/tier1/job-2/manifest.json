@@ -3,38 +3,21 @@
  "job": 2,
  "slice": "tier1-2",
  "runs": {
-  "r6_vertical_parallel_pkgfn3_lean_s1": "checkpoint",
-  "r6_vertical_parallel_pkgfn3_reorder_s1": "row",
-  "r6_vertical_parallel_bofn3_lean_s1": "checkpoint",
-  "r6_vertical_parallel_bofn3_reorder_s1": "checkpoint",
-  "r6_conventional_external_pkgfn3_lean_s1": "checkpoint",
-  "r6_conventional_external_pkgfn3_reorder_s1": "not started",
-  "r6_conventional_external_bofn3_lean_s1": "not started",
-  "r6_conventional_external_bofn3_reorder_s1": "not started",
-  "r6_vertical_parallel_fast_lean_s1": "not started",
-  "r6_vertical_parallel_fast_reorder_s1": "not started",
-  "r6_conventional_external_fast_lean_s1": "not started",
-  "r6_conventional_external_fast_reorder_s1": "not started"
+  "r6_vertical_parallel_pkgfn3_lean_s1": "row",
+  "r6_vertical_parallel_pkgfn3_reorder_s1": "row (an earlier wave)",
+  "r6_vertical_parallel_bofn3_lean_s1": "row",
+  "r6_vertical_parallel_bofn3_reorder_s1": "row",
+  "r6_conventional_external_pkgfn3_lean_s1": "row",
+  "r6_conventional_external_pkgfn3_reorder_s1": "row",
+  "r6_conventional_external_bofn3_lean_s1": "row",
+  "r6_conventional_external_bofn3_reorder_s1": "row",
+  "r6_vertical_parallel_fast_lean_s1": "row",
+  "r6_vertical_parallel_fast_reorder_s1": "row",
+  "r6_conventional_external_fast_lean_s1": "row",
+  "r6_conventional_external_fast_reorder_s1": "row"
  },
- "checkpoints": {
-  "r6_conventional_external_pkgfn3_lean_s1": {
-   "day": 33.0,
-   "bytes": 6099824
-  },
-  "r6_vertical_parallel_bofn3_lean_s1": {
-   "day": 568.0,
-   "bytes": 37297892
-  },
-  "r6_vertical_parallel_bofn3_reorder_s1": {
-   "day": 651.0,
-   "bytes": 43309520
-  },
-  "r6_vertical_parallel_pkgfn3_lean_s1": {
-   "day": 655.0,
-   "bytes": 35626484
-  }
- },
+ "checkpoints": {},
  "errors": [],
- "n_rows": 1,
- "n_waiting": 11
+ "n_rows": 11,
+ "n_waiting": 0
 }
