@@ -8,9 +8,9 @@
   #gl { position: absolute; left: 0; top: 0; }
   #overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
   .lbl { position: absolute; white-space: nowrap; font-size: 32px; font-weight: 700; color: #111827; background: rgba(255,255,255,0.93);
-         border: 3px solid var(--c, #374151); border-radius: 10px; padding: 3px 14px 5px 12px; line-height: 38px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+         border: 3px solid var(--c, #374151); border-radius: 10px; padding: 3px 14px 4px 10px; line-height: 40px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
   .lbl.est { border-style: dashed; }
-  .lbl .n { display: inline-block; min-width: 38px; height: 38px; margin-right: 10px; border-radius: 19px; background: var(--c, #374151); color: #fff; text-align: center; font-size: 28px; line-height: 38px; }
+  .lbl .n { display: inline-block; box-sizing: border-box; min-width: 40px; height: 40px; padding: 0 7px; margin-right: 10px; border-radius: 20px; background: var(--c, #374151); color: #fff; text-align: center; font-size: 32px; line-height: 40px; vertical-align: -1px; }
   .title { position: absolute; left: 40px; top: 26px; font-size: 44px; font-weight: 900; color: #0f172a; }
   .subtitle { position: absolute; left: 40px; top: 82px; font-size: 32px; font-weight: 400; color: #334155; }
   .foot { position: absolute; left: 40px; bottom: 22px; font-size: 32px; color: #334155; }
@@ -18,7 +18,7 @@
   #caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 48px 22px 48px; background: linear-gradient(rgba(15,23,42,0.0), rgba(15,23,42,0.86) 22%); color: #fff; }
   #caption .cname { font-size: 46px; font-weight: 900; line-height: 58px; }
   #caption .cname .idx { display: inline-block; font-size: 32px; font-weight: 700; padding: 0 14px; margin-right: 16px; border-radius: 22px; line-height: 44px; vertical-align: 6px; }
-  #caption .cline { font-size: 34px; font-weight: 400; line-height: 46px; color: #e5e7eb; }
+  #caption .cline { font-size: 34px; font-weight: 400; line-height: 46px; color: #e5e7eb; white-space: nowrap; overflow: hidden; }
   #caption .cline b { color: #fde68a; font-weight: 700; }
   #caption .est { font-size: 32px; color: #fcd34d; margin-left: 12px; font-weight: 700; }
   #mini { position: absolute; right: 30px; top: 26px; }

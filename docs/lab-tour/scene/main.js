@@ -519,9 +519,27 @@ function frame(t) {
   miniMap(pos, target, cur);
   if (cur && alpha > 0) {
     const k = STOPS[seg.stop];
+    const pins = (k.st.pins || []).map((id) => STATIONS.find((q) => q.id === id)).filter(Boolean)
+      .map((q) => ({ q, p: project(q.anchor, persp) })).filter((o) => o.p.z < 1 && o.p.x > 40 && o.p.x < W - 380 && o.p.y > 60 && o.p.y < H - 220)
+      .sort((a, b) => a.p.y - b.p.y);
+    const placed = [];
+    for (const o of pins) {
+      const html = `${o.q.est ? '≈ ' : ''}${o.q.label || o.q.name}`;
+      const m = measure(html, 'lbl');
+      let x = Math.min(Math.max(o.p.x - m.w / 2, 20), W - 380 - m.w), y = o.p.y - m.h - 26;
+      for (const r of placed) if (x < r.x + r.w + 8 && x + m.w + 8 > r.x && y < r.y + r.h + 6 && y + m.h + 6 > r.y) y = r.y - m.h - 6;
+      placed.push({ x, y, w: m.w, h: m.h });
+      const d = div('lbl' + (o.q.est ? ' est' : ''), html);
+      d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.opacity = alpha; d.style.setProperty('--c', areaColor(o.q.area));
+      el('line', { x1: o.p.x, y1: o.p.y, x2: o.p.x, y2: y + m.h, stroke: '#fff', 'stroke-width': 6, opacity: 0.9 * alpha });
+      el('line', { x1: o.p.x, y1: o.p.y, x2: o.p.x, y2: y + m.h, stroke: areaColor(o.q.area), 'stroke-width': 3, opacity: alpha });
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 7, fill: areaColor(o.q.area), stroke: '#fff', 'stroke-width': 3, opacity: alpha });
+    }
     const c = div('', `<div class="cname"><span class="idx" style="background:${areaColor(cur.area)}">${seg.stop + 1} / ${STOPS.length}</span>${cur.name}${cur.est ? '<span class="est">≈ position estimated</span>' : ''}</div>`
       + `<div class="cline">${k.st.caption || cur.caption} <b>· ${k.st.driver || cur.driver}</b></div>`);
     c.id = 'caption'; c.style.opacity = alpha;
+    const line = c.querySelector('.cline');
+    for (let fs = 34; fs >= 32 && line.scrollWidth > line.clientWidth + 1; fs--) line.style.fontSize = fs + 'px';
   }
   if (seg.intro || seg.outro) {
     const a = seg.intro ? Math.min(1, (1 - u) / 0.25) : (seg.hold ? Math.min(1, u / 0.3) : 0);
