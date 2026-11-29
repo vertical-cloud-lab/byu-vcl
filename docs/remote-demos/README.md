@@ -30,7 +30,7 @@ be at the device.
 | 5 | [EZstat potentiostat over Remote Desktop](#5-ezstat-potentiostat-over-remote-desktop) | Ready with a person | 5–10 min | `benwhitney5463` wires a resistor or cell | Plain `@claude` in byu-vcl | EZware screenshots in the thread | 2026-10-27 |
 | 6 | [OT-2: lights, home, one photo](#6-ot-2-lights-home-and-one-photo) | **Not ready**. Its API returns HTTP 500 | 2–4 min once fixed | A person power-cycles the OT-2 and clears the deck | Plain `@claude` in byu-vcl | Stills from the OT-2's own camera. **No stream**, since its overhead camera left | 2026-11-17 (lights and home) |
 | 7 | [Print, then the arm takes it off the plate](#7-print-then-the-arm-takes-it-off-the-plate) | **Not ready** (days of work) | — | — | Both of the above | — | Never on hardware. Simulation only, 2026-11-28 |
-| — | [Cloud only: no hardware moves](#cloud-only-demos-nothing-moves-always-ready) | **Ready** | 2–5 min | None | Plain `@claude` | The thread | Air monitor reporting at 06:13 UTC on 11-29 |
+| — | [Cloud only: no hardware moves](#cloud-only-nothing-moves-always-ready) | **Ready** | 2–5 min | None | Plain `@claude` | The thread | Air monitor reporting at 06:13 UTC on 11-29 |
 
 **My pick for Monday:** start #1 at about 11:15 MT so the print is under way on the live stream when the talk starts.
 Run #2 live during the talk, on the same stream, with `jss265` at the E-stop. If Ben is in the lab, add #3 as a
