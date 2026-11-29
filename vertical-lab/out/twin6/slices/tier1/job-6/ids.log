@@ -1,13 +1,13 @@
-12 ids, 0 already done, 12 to run (0 carried on from a checkpoint)
-  arms r6_vertical_parallel_pkgfn3_lean_s13: stopped at day 667 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_lean_s13.ckpt.xz (38.6 MB); the next job given this id carries it on
-  arms r6_conventional_external_pkgfn3_lean_s13: not started (the job's time is up)
-  arms r6_conventional_external_pkgfn3_reorder_s13: not started (the job's time is up)
-  arms r6_conventional_external_bofn3_lean_s13: not started (the job's time is up)
-  arms r6_conventional_external_bofn3_reorder_s13: not started (the job's time is up)
-  arms r6_vertical_parallel_fast_lean_s13: not started (the job's time is up)
-  arms r6_vertical_parallel_fast_reorder_s13: not started (the job's time is up)
-  arms r6_conventional_external_fast_lean_s13: not started (the job's time is up)
-  arms r6_conventional_external_fast_reorder_s13: not started (the job's time is up)
-  arms r6_vertical_parallel_bofn3_lean_s13: stopped at day 567 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s13.ckpt.xz (42.6 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_bofn3_reorder_s13: stopped at day 641 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_reorder_s13.ckpt.xz (37.1 MB); the next job given this id carries it on
-  arms r6_vertical_parallel_pkgfn3_reorder_s13: stopped at day 671 and saved to out/twin6/checkpoints/r6_vertical_parallel_pkgfn3_reorder_s13.ckpt.xz (36.1 MB); the next job given this id carries it on
+12 ids, 0 already done, 12 to run (4 carried on from a checkpoint)
+  arms r6_vertical_parallel_pkgfn3_lean_s13: Al 0.820 Cu 0.749 (25302.1 s; 6571 s in)
+  arms r6_vertical_parallel_pkgfn3_reorder_s13: Al 0.819 Cu 0.755 (26887.7 s; 8116 s in)
+  arms r6_conventional_external_pkgfn3_lean_s13: Al 0.749 Cu 0.649 (1925.0 s; 8501 s in)
+  arms r6_conventional_external_pkgfn3_reorder_s13: Al 0.778 Cu 0.700 (2071.4 s; 10192 s in)
+  arms r6_conventional_external_bofn3_lean_s13: Al 0.751 Cu 0.649 (1868.1 s; 10373 s in)
+  arms r6_vertical_parallel_bofn3_reorder_s13: Al 0.818 Cu 0.732 (29650.0 s; 10907 s in)
+  arms r6_conventional_external_bofn3_reorder_s13: Al 0.775 Cu 0.700 (1956.2 s; 12153 s in)
+  arms r6_vertical_parallel_fast_lean_s13: Al 0.746 Cu 0.722 (1909.3 s; 12290 s in)
+  arms r6_vertical_parallel_fast_reorder_s13: Al 0.683 Cu 0.737 (1788.2 s; 12703 s in)
+  arms r6_conventional_external_fast_lean_s13: Al 0.564 Cu 0.647 (1320.7 s; 13477 s in)
+  arms r6_conventional_external_fast_reorder_s13: Al 0.659 Cu 0.708 (1256.1 s; 13552 s in)
+  arms r6_vertical_parallel_bofn3_lean_s13: stopped at day 634 and saved to out/twin6/checkpoints/r6_vertical_parallel_bofn3_lean_s13.ckpt.xz (51.7 MB); the next job given this id carries it on
