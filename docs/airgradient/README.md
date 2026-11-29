@@ -170,9 +170,10 @@ Columns in the AirGradient file: `pm02_corrected` is what the dashboard shows an
 °C, `rhum` % RH, `rco2` ppm, and `tvocIndex` and `noxIndex` are Sensirion indices. `datapoints` is the number of
 readings in the bucket.
 
-**Save this extract.** The API keeps 5-minute averages for about 150 days. On 29 Nov they began at 2 Jul, so the
-5-minute data for the night of 4 Jul will be gone from AirGradient within days, and this CSV will be the only copy at
-that resolution. The per-minute readings are already gone.
+**Archived in full.** The API keeps 5-minute averages for 150 days, so the 5-minute data for the night of 4 Jul
+leaves AirGradient around 2 Dec. Every resolution the API still served on 29 Nov, with every field, is now in
+[`data/airgradient/`](../../data/airgradient/README.md), which a daily workflow can keep up to date. The per-minute
+readings for 4 Jul were already gone.
 
 Reproduce (the token is the place's API token, which only reads):
 
