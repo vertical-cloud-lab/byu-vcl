@@ -40,6 +40,8 @@ CACHE = Path(os.environ.get("LPBF_LABELS_CACHE", ROOT / ".cache" / "labels"))
 SPEC = HERE / "v1_labels.json"
 RESOLVED = HERE / "v1_overlay.json"
 CHAPTERS = ("intro", "kit", "chamber", "parts", "module", "process", "tray")    # video1_build.CHAPTER_NAMES
+if os.environ.get("V1_CHAPTERS"):        # a draft over some chapter clips (out/v1/<chapter>.mp4) instead of the whole
+    CHAPTERS = tuple(os.environ["V1_CHAPTERS"].split(","))
 FPS = 30
 XFADE = 12                  # video1_build.join(): a 0.4 s cross-fade between chapters
 W0, H0 = 1920, 1080         # v1_overlay.json is in pixels of this frame; draw scales to the base video
@@ -94,7 +96,9 @@ class Track:
                 raise SystemExit(f"{self.name}: no part matches {a}")
             boxes.append(self.pb[:, idx, :].astype(float))
         if "extra" in a:
-            ks = [j for j, k in enumerate(self.keys) if any(k.startswith(x) for x in a["extra"])]
+            # a key ending in * is a prefix ("kit-*"); anything else names one mesh key exactly
+            ks = [j for j, k in enumerate(self.keys)
+                  if any((k.startswith(x[:-1]) if x.endswith("*") else k == x) for x in a["extra"])]
             if not ks:
                 raise SystemExit(f"{self.name}: no extra mesh matches {a['extra']}")
             boxes.append(self.eb[:, ks, :].astype(float))
@@ -141,15 +145,16 @@ def corners(b):
     return np.array([[b[i], b[2 + j], b[4 + k]] for i in (0, 1) for j in (0, 1) for k in (0, 1)], float)
 
 
-def screen_rect(cam, b):
-    """The screen rectangle (x0, y0, x1, y1) round a world box, and its centre's projection; None if it is not in front
-    of the camera."""
+def screen_rect(cam, b, target=(0.5, 0.5, 0.5)):
+    """The screen rectangle (x0, y0, x1, y1) round a world box, and the projection of the point the leader ends on
+    (target: fractions of the box along x, y, z; its centre by default); None if it is not in front of the camera."""
     if not np.all(np.isfinite(b)):
         return None, None
     pts, z = project(cam, corners(b))
     if np.any(z <= 1.0):
         return None, None
-    c, _ = project(cam, [[(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2]])
+    c, _ = project(cam, [[b[0] + (b[1] - b[0]) * target[0], b[2] + (b[3] - b[2]) * target[1],
+                          b[4] + (b[5] - b[4]) * target[2]]])
     return (pts[:, 0].min(), pts[:, 1].min(), pts[:, 0].max(), pts[:, 1].max()), c[0]
 
 
@@ -182,6 +187,22 @@ def busy_maps(base, total):
     p.stdout.close()
     p.wait()
     return out
+
+
+def path_busy(m, p, c, n=14):
+    """How much of a leader from label box p to point c crosses drawn pixels (its last quarter, where it reaches the
+    part, does not count)."""
+    x, y = (p[0] + p[2]) / 2, (p[1] + p[3]) / 2
+    dx, dy = c[0] - x, c[1] - y
+    if not (np.isfinite(dx) and np.isfinite(dy)) or abs(dx) + abs(dy) < 1:
+        return 0.0
+    tx = ((p[2] - p[0]) / 2) / abs(dx) if abs(dx) > 1e-6 else float("inf")
+    ty = ((p[3] - p[1]) / 2) / abs(dy) if abs(dy) > 1e-6 else float("inf")
+    t0 = min(tx, ty, 1.0)
+    ts = t0 + (0.75 - 0.75 * t0) * np.linspace(0, 1, n)
+    xs = np.clip(((x + dx * ts) * MW / W0).astype(int), 0, MW - 1)
+    ys = np.clip(((y + dy * ts) * MH / H0).astype(int), 0, MH - 1)
+    return float(m[ys, xs].mean())
 
 
 class Integral:
@@ -327,6 +348,8 @@ def window(lab, T):
         b = r["frame"] if r else T.N
     else:
         raise SystemExit(f"{lab['text']}: no 'when'")
+    if w.get("at") == "end":            # from the end of the step: a part that flies in is labelled once it has landed
+        a = b - round(w.get("lead_s", 0.1) * FPS)
     a += round(w.get("start_s", 0.0) * FPS)
     b += round(w.get("end_s", 0.0) * FPS)
     if "dur_s" in w:
@@ -338,7 +361,7 @@ def window(lab, T):
     return max(0, a), min(T.N - (XFADE if T.name != CHAPTERS[-1] else 0), b)
 
 
-DEFAULTS = dict(min_s=1.8, min_run=15)
+DEFAULTS = dict(min_s=1.8, min_run=15, leader_below=0.3)
 
 
 def runs_of(mask):
@@ -374,6 +397,8 @@ def resolve(args):
     occupied = {}        # global frame -> the boxes of the labels already placed there, to keep clear of
     out = []
     for lab in spec["labels"]:
+        if lab["chapter"] not in tracks:
+            continue
         T = tracks[lab["chapter"]]
         a, b = window(lab, T)
         anchor = lab["anchor"]
@@ -384,7 +409,7 @@ def resolve(args):
         C = np.full((len(frames), 2), np.nan)
         for j, f in enumerate(frames):
             s = T.shot[f]
-            r, c = screen_rect(T.cam[s], B[s])
+            r, c = screen_rect(T.cam[s], B[s], anchor.get("target", (0.5, 0.5, 0.5)))
             if r is not None:
                 R[j], C[j] = r, c
         valid = np.isfinite(R[:, 0])
@@ -410,23 +435,29 @@ def resolve(args):
         Rc = Rs.copy()
         Rc[:, [0, 2]] = np.clip(Rc[:, [0, 2]], 0, W0)
         Rc[:, [1, 3]] = np.clip(Rc[:, [1, 3]], 0, H0)
+        leader = lab.get("leader", "auto")
+        if leader == "auto":
+            size = np.maximum(Rc[keep, 2] - Rc[keep, 0], Rc[keep, 3] - Rc[keep, 1])
+            leader = bool(np.median(size) < DEFAULTS["leader_below"] * H0)
         sides = lab.get("sides")
         pref = {sd: 0.03 * k for k, sd in enumerate(sides)} if sides else {sd: v[1] for sd, v in SIDES.items()}
-        gap = sty.gap if lab.get("leader", True) else sty.gap * 0.45
+        # with a leader, a label may also stand further out, where the frame is empty; without one it stays close
+        gaps = [sty.gap * m for m in (1.0, 2.6, 5.0)] if leader else [sty.gap * 0.45]
         best = None
         samp = [j for j in range(0, len(frames), 2) if keep[j]]
-        for side in pref:
-            cost = pref[side]
+        for side, gap in ((sd, gp) for sd in pref for gp in gaps):
+            cost = pref[side] + 0.04 * gaps.index(gap)
             for j in samp:
                 g = off[T.name] + frames[j]
                 p = clamp(pill_at(side, Rc[j], w, h, gap), sty.margin)
                 pa = w * h
                 cost += (8.0 * overlap(p, Rc[j]) / pa + 2.0 * I(g).frac(p)
                          + 6.0 * sum(overlap(p, q) for q in occupied.get(g, [])) / pa
+                         + (1.5 * path_busy(busy[g], p, Cs[j]) if leader else 0.0)
                          + 0.6 * math.hypot((p[0] + p[2]) / 2 - Cs[j, 0], (p[1] + p[3]) / 2 - Cs[j, 1]) / H0) / len(samp)
             if best is None or cost < best[0]:
-                best = (cost, side)
-        side = best[1]
+                best = (cost, side, gap)
+        side, gap = best[1], best[2]
         P = np.full((len(frames), 4), np.nan)
         for j, f in enumerate(frames):
             if not keep[j]:
@@ -453,10 +484,10 @@ def resolve(args):
                  for j, f in enumerate(frames)]
         out.append(dict(id=lab.get("id", lab["text"]), text=lab["text"], chapter=lab["chapter"],
                         start=int(off[T.name] + a), end=int(off[T.name] + b), side=side,
-                        leader=bool(lab.get("leader", True)), track=track))
+                        leader=bool(leader), track=track))
         on = keep.sum() / FPS
         print(f"  {lab['text']!r:34} {lab['chapter']:8} {(off[T.name] + a) / FPS:6.1f}-{(off[T.name] + b) / FPS:6.1f} s "
-              f"on {on:4.1f} s  side {side:2} cost {best[0]:.2f}", flush=True)
+              f"on {on:4.1f} s  side {side:2} {'leader' if leader else '      '} cost {best[0]:.2f}", flush=True)
     res = dict(video="video1_build", fps=FPS, frames=int(total), size=[W0, H0], chapters={c: int(off[c]) for c in CHAPTERS},
                style=spec["style"], labels=out)
     RESOLVED.write_text(json.dumps(res, separators=(",", ":")) + "\n")
