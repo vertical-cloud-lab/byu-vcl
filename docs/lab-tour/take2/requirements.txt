@@ -1,0 +1,11 @@
+# plus ffmpeg on the PATH
+numpy>=2
+scipy>=1.11
+opencv-python-headless>=4.10
+pycolmap==4.2.1
+numba>=0.60
+torch>=2.4          # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.45
+pillow>=10
+matplotlib>=3.8     # sync/sync_clicks.py
+yt-dlp[default]     # only to fetch the videos (from a Pi: YouTube blocks CI runners)
