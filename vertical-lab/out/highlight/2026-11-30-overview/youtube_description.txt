@@ -14,8 +14,8 @@ Instruments sit on powered trays inside Kardex vertical lift modules, which brin
 
 The full tour, station by station: https://www.youtube.com/watch?v=YWbplBXPC84
 
-Cut with https://github.com/vertical-cloud-lab/byu-vcl/blob/5e5030b/vertical-lab/highlight_overview.py from that video as YouTube serves it.
-Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/5e5030b/vertical-lab
+Cut with https://github.com/vertical-cloud-lab/byu-vcl/blob/024830e/vertical-lab/highlight_overview.py from that video as YouTube serves it; the closing shot is rendered from the same 3-D lab with https://github.com/vertical-cloud-lab/byu-vcl/blob/024830e/vertical-lab/overview_speed.py
+Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/024830e/vertical-lab
 PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/390
 
-Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7280660766
+Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7281981767

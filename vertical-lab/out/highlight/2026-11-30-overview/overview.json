@@ -176,6 +176,16 @@
    "notified_subscribers": false,
    "description_commit": "5e5030b",
    "uploaded": "2026-11-30T14:14:56Z"
+  },
+  {
+   "id": "Wv_pjhXhscs",
+   "url": "https://www.youtube.com/watch?v=Wv_pjhXhscs",
+   "sha256": "65193e35b9231c12443adfa48054f4c2b605eb22d599b69243fbaedda61f5ed4",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab in a minute: an overview (3-D)",
+   "notified_subscribers": false,
+   "description_commit": "024830e",
+   "uploaded": "2026-11-30T15:28:40Z"
   }
  ]
 }

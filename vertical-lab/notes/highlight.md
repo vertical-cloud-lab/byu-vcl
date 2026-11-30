@@ -11,7 +11,7 @@ re-rendering. Upload it to YouTube unlisted ..."
 
 - The cut: [`out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4`](../out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4),
   1:14 (73.7 s), 1280 × 720 at 30 fps, silent: ten shots and an end card, with no title card. On YouTube,
-  **unlisted**, subscribers not notified: [NEWID](https://www.youtube.com/watch?v=NEWID) (uploaded 2026-11-30), with
+  **unlisted**, subscribers not notified: [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) (uploaded 2026-11-30), with
   the closing shot re-rendered (below). The first upload, [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo),
   has the cropped time-lapse; it is still unlisted, since this run's upload token can't change a video's privacy
   (`youtube/README.md`: that takes `@claude-youtube` or YouTube Studio). Its record (each
