@@ -1,5 +1,70 @@
 # Highlights of the vertical lab
 
+## The 2026-11-30 overview: what the lab is, in 74 seconds
+
+Asked for on PR #390 (2026-11-30): "Cut a short, overview-only version of the vertical lab highlight: 60 to 90 seconds
+that shows what the lab is, not the latest progress. Keep: an establishing shot of the whole lab ..., a quick pass
+through the stations along the alloy route ..., and the whole lab at speed to close. Leave out: the digital-twin
+figures, the real-lab (DAL) footage, the "what's new" shots ... and any numbers. Short captions naming each station are
+fine; keep them sparse. Draw from round 16's long-form (`YWbplBXPC84`) and the existing `highlight.py` route rather than
+re-rendering. Upload it to YouTube unlisted ..."
+
+- The cut: [`out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4`](../out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4),
+  1:14 (73.7 s), 1280 × 720 at 30 fps, silent: ten shots and an end card, with no title card. Its record (each
+  shot's source seconds, the MP4's sha256, the upload) is [`overview.json`](../out/highlight/2026-11-30-overview/overview.json),
+  and the description as uploaded is [`youtube_description.txt`](../out/highlight/2026-11-30-overview/youtube_description.txt).
+- The stills: [`stills/`](../out/highlight/2026-11-30-overview/stills/), one 1280 × 720 PNG per shot, each the cut's
+  own frame with its band, side by side in [`overview_sheet.png`](../out/highlight/2026-11-30-overview/overview_sheet.png).
+- The script: [`highlight_overview.py`](../highlight_overview.py). It points `highlight.py`'s `fetch`, `sheets` and
+  `bandscan` at its own shot table, and uses that file's windows, encoder and band style, so both cuts are made the
+  same way.
+
+| # | In the cut | Round 16 | Caption |
+|---|---|---|---|
+| 1 | 0:00 | [2:35-2:46](https://youtu.be/YWbplBXPC84?t=155) | **The vertical cloud lab**: a 3-D design study at BYU, instruments on trays in vertical lift modules, worked by arms on mobile bases |
+| 2 | 0:10 | [19:25](https://youtu.be/YWbplBXPC84?t=1165) | **Charge** · powder doser, balance and vacuum press |
+| 3 | 0:17 | [28:40](https://youtu.be/YWbplBXPC84?t=1720) | **Atomize** · ultrasonic atomizer |
+| 4 | 0:22 | [47:41](https://youtu.be/YWbplBXPC84?t=2861) | **Sieve and print** · sieve shaker |
+| 5 | 0:26 | [50:48](https://youtu.be/YWbplBXPC84?t=3048) | **Sieve and print** · laser powder-bed printer |
+| 6 | 0:32 | [52:24](https://youtu.be/YWbplBXPC84?t=3144) | **Powder checks** · X-ray diffraction |
+| 7 | 0:38 | [1:00:05](https://youtu.be/YWbplBXPC84?t=3605) | **Machining and tensile** · tensile tester and its heated chamber |
+| 8 | 0:45 | [1:04:54](https://youtu.be/YWbplBXPC84?t=3894) | **Sample prep** · grinder-polisher |
+| 9 | 0:51 | [1:07:16](https://youtu.be/YWbplBXPC84?t=4036) | **Characterization** · tabletop electron microscope |
+| 10 | 0:58 | [1:30:37-1:30:48](https://youtu.be/YWbplBXPC84?t=5437) | **The whole lab at speed** · a modelled year, month by month |
+
+**How the shots were chosen.**
+- **The opening** is the closing fly-through of round 16's set-up chapter: both Shuttles, the stations around them,
+  and the units parked on their chargers. The arms are seen at work in the station shots and moving in the time-lapse.
+- **The stations** are the 2026-11-28 edition's alloy-route moments, cut to 5-7 s each from 2 fps contact sheets and
+  ffmpeg's scene detection.
+  - Each shot ends before a data panel comes up: the XRD pattern, the stress-strain curve, the SEM image.
+  - Atomize ends 0.2 s before round 16 cuts to the real run.
+  - Sieve and print gets a shot of each.
+
+**What it leaves out:**
+- **What the cut adds has no numbers.** The captions name the station and the kind of instrument: no model names, no
+  figures. The twin, the real-lab footage and the "what's new" shots are all left out.
+- **The time-lapse's counters are cropped out.** Its frame is mostly counters and panels: made so far, upkeep, a chart.
+  The cut shows only its 3-D view, the 820 × 461 px left of the panels, scaled 1.56× to fill the frame. It ends before
+  the long-form's "first year" card.
+- **The station shots keep round 16's picture as it was.** That includes the small status panel at the top left, and
+  on atomize the landing-point schematic, which have a few readings (a balance, a chamber pressure). Taking them out
+  would need a re-render.
+
+**Rebuilding it:**
+
+```bash
+cd vertical-lab
+ssh -D 127.0.0.1:1080 -N -f "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME"   # or any lab Pi this run can reach
+python3 highlight_overview.py fetch            # into $HIGHLIGHT_CACHE (default /tmp/vertical_lab_highlight)
+python3 highlight_overview.py sheets           # 2 fps contact sheets of each window
+python3 highlight_overview.py bandscan         # each band_top should cover the long-form's band
+python3 highlight_overview.py build            # out/highlight/2026-11-30-overview/
+python3 highlight_overview.py upload           # unlisted; refuses a file already uploaded
+```
+
+## The longer highlights
+
 Two editions. The current one, asked for on PR #390 (2026-11-28,
 https://github.com/vertical-cloud-lab/byu-vcl/pull/390): "can we get this updated with the most recent vertical lab
 progress across all of this repo (see all issue and PR comments via gh API) and DAL (if applicable)? Re-uploaded to
