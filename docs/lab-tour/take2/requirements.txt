@@ -9,3 +9,5 @@ transformers>=4.45
 pillow>=10
 matplotlib>=3.8     # sync/sync_clicks.py
 yt-dlp[default]     # only to fetch the videos (from a Pi: YouTube blocks CI runners)
+scikit-image>=0.22  # mesh.py: marching cubes
+open3d>=0.19        # mesh.py / render_mesh.py: mesh files; on a headless Linux box also `apt install libegl1 libgl1`

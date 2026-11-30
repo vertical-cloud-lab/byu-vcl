@@ -4,7 +4,7 @@
     python take2/depth.py fuse OUT               # needs OUT/sparse/0 from sfm.py
 
 `infer` runs Depth Anything V2 (metric, indoor, small) on every `--step`-th
-moment, both phones, and keeps each depth map at 320 x 180 in OUT/depth/.
+moment, both phones, and keeps each depth map at 640 x 360 in OUT/depth/.
 It doesn't need the camera path, so it can run while sfm.py is still working.
 
 `fuse` lines each depth map up with the COLMAP points that frame sees, so the
@@ -25,7 +25,7 @@ import time
 
 import numpy as np
 
-W, H = 320, 180
+W, H = 640, 360  # stored depth maps; was 320 x 180 for the first point-cloud tour
 
 
 def infer(out, step, short_side, threads):
