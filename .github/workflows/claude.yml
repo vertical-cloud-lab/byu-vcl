@@ -141,6 +141,10 @@ jobs:
       # account is reachable only through @claude-onshape-admin. See CLAUDE.md.
       ONSHAPE_USERNAME: ${{ secrets.ONSHAPE_USERNAME }}
       ONSHAPE_PASSWORD: ${{ secrets.ONSHAPE_PASSWORD }}
+      # The lab's Higgsfield (higgsfield.ai) subscription, e-mail + password sign-in. Every
+      # generation spends paid credits. See .claude/skills/higgsfield/SKILL.md.
+      HIGGSFIELD_EMAIL: ${{ secrets.HIGGSFIELD_EMAIL }}
+      HIGGSFIELD_PASSWORD: ${{ secrets.HIGGSFIELD_PASSWORD }}
       # OT-2 robot serial, read from the robot's own /health endpoint. Namespaces the
       # command/ot2/<serial>/pipette and status/ot2/<serial>/complete MQTT topics.
       OT2_SERIAL: ${{ secrets.OT2_SERIAL }}
