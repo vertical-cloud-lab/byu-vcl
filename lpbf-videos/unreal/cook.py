@@ -280,10 +280,13 @@ def find_cuts(cam, n_frames):
     f = cam[:, 0].astype(int)
     eye, foc = cam[:, 1:4], cam[:, 4:7]
     d = np.linalg.norm(np.diff(eye, axis=0), axis=1) + np.linalg.norm(np.diff(foc, axis=0), axis=1)
+    reach = np.linalg.norm(foc - eye, axis=1)                 # how far the camera stands from what it looks at
     for i in range(len(d)):
         before = d[i - 1] if i > 0 else 0.0
         after = d[i + 1] if i + 1 < len(d) else 0.0
-        if d[i] > 150.0 and d[i] > 6.0 * max(before, after, 1.0):
+        scale = max(min(reach[i], reach[i + 1]), 1.0)
+        # a jump: more than 8 % of the viewing distance in one frame, and six times the steps around it
+        if d[i] > 0.08 * scale and d[i] > 6.0 * max(before, after, 0.002 * scale):
             cuts.append(int(f[i + 1]))
     return sorted(set(c for c in cuts if 0 <= c < n_frames))
 
