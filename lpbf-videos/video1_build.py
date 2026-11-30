@@ -17,7 +17,7 @@ those modules and changes four things from outside:
   output       frames go straight to ffmpeg at 1920 x 1080, one clip per chapter, instead of a list in memory
 
     export PATH=/tmp/bin:$PATH        # an ffmpeg on PATH
-    xvfb-run -a -s "-screen 0 1920x1080x24" python video1_build.py all            # five chapters, then the join
+    xvfb-run -a -s "-screen 0 1920x1080x24" python video1_build.py all            # seven chapters, then the join
     xvfb-run -a -s "-screen 0 1920x1080x24" python video1_build.py kit module     # just those chapters
     python video1_build.py join                                                    # out/clean/video1_build.mp4
     ... --size 640x360 --pace 0.35 --aa fxaa --tag draft                           # a quick draft of everything
@@ -484,7 +484,7 @@ def run(name):
 
 # ================================================================================================ the join
 def join():
-    """The five chapter clips into one, with a short cross-fade between chapters."""
+    """The seven chapter clips into one, with a short cross-fade between chapters."""
     tag = f"-{ARGS.tag}" if ARGS.tag else ""
     clips = [OUT / "v1" / f"{c}{tag}.mp4" for c in CHAPTER_NAMES]
     # a chapter rendered again with --tag hq (e.g. with the slower, cleaner anti-aliasing) takes its place
