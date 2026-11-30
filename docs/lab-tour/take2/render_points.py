@@ -1,15 +1,16 @@
 """Render the fused point cloud: a fly-through along the real walk, an overview
 orbit with the ceiling cut away, and a top-down plan with the path drawn on it.
 
-    python take2/render_points.py OUT [--speed 3] [--fps 24]
+    python take2/render_points.py OUT [--only tour,compare] [--t0 18] [--speed 3]
 
 Everything is rendered on CPU with a numba z-buffer that splats each point as a
 small square sized by its distance, then shaded with eye-dome lighting so the
 shapes read without normals. "Up" comes from the phones themselves: they were
 held level, so their average image-up direction is the room's vertical; the
-floor is the low tail of the point heights, and the room is turned so its long
-axis runs left-right. Writes OUT/render/{tour.mp4, overview.png, orbit.mp4,
-plan.png, walk.gif}.
+floor is the densest level 0.6-2.2 m below them (refined to that level's own
+normal), and the room is turned so its long axis runs left-right. --only picks
+from plan, overview, compare, orbit, tour and ply; each writes OUT/render/<name>
+(.png or .mp4; ply writes cloud.ply).
 """
 import argparse
 import csv
@@ -140,6 +141,7 @@ def main():
     ap.add_argument('--only', default='plan,overview,orbit,tour')
     ap.add_argument('--t0', type=float, default=0, help='tour: start at this time in the walk, s')
     ap.add_argument('--t1', type=float, default=1e9, help='tour: end at this time in the walk, s')
+    ap.add_argument('--tour-file', default='tour.mp4', help='tour: output name in OUT/render')
     a = ap.parse_args()
     only = a.only.split(',')
     rdir = os.path.join(a.out, 'render')
@@ -235,6 +237,27 @@ def main():
     print(json.dumps(info), flush=True)
     json.dump(info, open(os.path.join(rdir, 'render.json'), 'w'), indent=1)
 
+    if 'ply' in only:
+        # The levelled cloud (metres, z up, floor at z = 0) on a 3 cm grid, for MeshLab / CloudCompare / Blender.
+        key = np.floor(P / 0.03).astype(np.int64)
+        _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+        n = len(first)
+        xyz = np.zeros((n, 3))
+        rgb = np.zeros((n, 3))
+        cnt = np.bincount(inv.ravel(), minlength=n)[:, None]
+        np.add.at(xyz, inv.ravel(), P)
+        np.add.at(rgb, inv.ravel(), C.astype(float))
+        xyz, rgb = (xyz / cnt).astype('<f4'), (rgb / cnt).round().astype('u1')
+        v = np.empty(n, dtype=[('x', '<f4'), ('y', '<f4'), ('z', '<f4'), ('red', 'u1'), ('green', 'u1'), ('blue', 'u1')])
+        v['x'], v['y'], v['z'] = xyz.T
+        v['red'], v['green'], v['blue'] = rgb.T
+        with open(os.path.join(rdir, 'cloud.ply'), 'wb') as fh:
+            fh.write((f'ply\nformat binary_little_endian 1.0\nelement vertex {n}\n'
+                      'property float x\nproperty float y\nproperty float z\n'
+                      'property uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n').encode())
+            fh.write(v.tobytes())
+        print(f'ply: {n} points', flush=True)
+
     cut = P[:, 2] < min(2.3, height - 0.2)  # ceiling cut for views from above
     Pc, Cc = np.ascontiguousarray(P[cut]), np.ascontiguousarray(C[cut])
 
@@ -308,7 +331,7 @@ def main():
         ta, tb = max(tl[0], a.t0), min(tl[-1], a.t1)
         dur = (tb - ta) / a.speed
         n = int(dur * a.fps)
-        enc = encoder(os.path.join(rdir, 'tour.mp4'), full.W, full.H, a.fps)
+        enc = encoder(os.path.join(rdir, a.tour_file), full.W, full.H, a.fps)
         for k in range(n):
             tt = ta + k / a.fps * a.speed
             pos = np.array([np.interp(tt, tl, sp[:, i]) for i in range(3)])

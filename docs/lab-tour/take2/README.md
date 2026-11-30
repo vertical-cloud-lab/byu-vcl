@@ -16,6 +16,9 @@ left phone filmed upside down, is processed separately.
 *Left of each pair: the right-hand phone's frame. Right of each pair: the point cloud rendered from that phone's solved
 position and direction. The cloud is built from both phones' depth maps, never from this frame alone.*
 
+[`cloud.ply`](cloud.ply) is the largest piece (0:00–1:24 of the walk) to explore yourself: 0.64 M coloured points in
+metres, on a 3 cm grid, z up, floor at z = 0. It opens in MeshLab, CloudCompare or Blender.
+
 ## What came out
 
 | Step | Result |
@@ -31,6 +34,12 @@ or floor, and no frame there matches the frames around it. The pieces break at t
 wall), 1:58–2:10 (blurred, dark, close to the floor), 2:36 and 2:44. Each piece has its own origin and scale, so the
 tour cuts from one to the next. The 1:28–2:15 piece came out with an unreliable scale and is left out. In the first
 piece, 0:00–0:16 is solved but fuses badly, so the tour starts that piece at 0:18.
+
+**Joining the pieces didn't help yet.** A second matching pass added pairs up to 12 s apart and matched the walk's
+last 15 s against its first 15 s, since both show the door (`sfm.py --wide 48 --loop 15`, 18 min). The global mapper
+then closed the loop: one model of 408 images, covering 0:00–1:27 and 2:38–3:00, with the phones 0.48 m apart. But
+closing the loop bent the model. Frames near both ends no longer line up with their own depth, so the tour above uses
+the separate pieces instead.
 
 **What would make the next take join up:**
 - Walk at half the speed, and turn more slowly still.
@@ -71,7 +80,9 @@ python take2/frames.py right.mp4 left.mp4 sync.json OUT --every 15
 python take2/sfm.py OUT                       # sparse models in OUT/sparse/0, 1, ... (largest first)
 python take2/depth.py infer OUT --step 2
 python take2/depth.py fuse OUT                # uses OUT/sparse/0
-python take2/render_points.py OUT --only tour,compare,overview --t0 18
+python take2/render_points.py OUT --only tour,compare,overview,ply --t0 18
+# optional, 18 min: more pairs (up to 12 s apart, and the end of the walk against its start), then map again
+python take2/sfm.py OUT2 --wide 48 --loop 15     # OUT2: a copy of OUT's database.db, images and frames.csv
 # another piece: make a folder whose sparse/0 is OUT/sparse/<k>, with OUT's images, depth and frames.csv
 ```
 
