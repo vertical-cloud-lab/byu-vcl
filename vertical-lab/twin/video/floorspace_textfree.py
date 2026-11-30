@@ -90,27 +90,24 @@ class CutTF(FC.Cut):
             x0, y0 = ST.px(36), ST.px(30)
             self.panel(d, (x0, y0, x0 + w + ST.px(52), y0 + ST.px(F_STAGE + 34)), a)
             self.text(d, (x0 + ST.px(26), y0 + ST.px(17 + F_STAGE / 2)), s, f, a=a, anchor="lm")
-        # the conventional lab's footprint, named, once the vertical floor is down (the preview's places for it)
+        # the conventional lab's footprint, named, once the vertical floor is down: in the old floor's strip south of
+        # the vertical lab, in the middle of the part of it on screen (the camera closes in, so it slides off)
         a_fp = ST.window(t, PH["vert"] + 19.0, PH["plans"] + 0.2, 0.6)
         if a_fp > 0:
             cam = self.S.camera(t)
             cx0, cy0, cx1, cy1 = self.S.conv.envelope
             vx0, vy0, vx1, vy1 = self.S.vert.envelope
-            cands = [(cx1 - 2600.0, vy0 - 1400.0, 0.0), (cx1 - 2600.0, (cy0 + vy0) / 2, 0.0),
-                     ((cx0 + cx1) / 2, vy0 - 1600.0, 0.0)]
-            q = None
-            for p in cands:
-                qq = FSS.project(cam, [p])[0]
-                if 420 < qq[0] < 1500 and 160 < qq[1] < 1010:
-                    q = qq
-                    break
-            if q is not None:
-                fr = ST.font(F_PLAN, bold=True)
-                w = d.textlength(FOOTPRINT, font=fr)
-                hh = ST.px(F_PLAN + 22)
-                bx = (q[0] - w / 2 - ST.px(18), q[1] - hh / 2, q[0] + w / 2 + ST.px(18), q[1] + hh / 2)
+            xc = (vx0 + vx1) / 2
+            q_top, q_bot = FSS.project(cam, [(xc, vy0, 0.0), (xc, cy0, 0.0)])
+            fr = ST.font(F_PLAN, bold=True)
+            w = d.textlength(FOOTPRINT, font=fr)
+            hh = ST.px(F_PLAN + 22)
+            y_bot = min(q_bot[1], ST.px(1080 - 8))
+            if y_bot - q_top[1] >= hh + ST.px(12):
+                qx, qy = (q_top[0] + q_bot[0]) / 2, (q_top[1] + y_bot) / 2
+                bx = (qx - w / 2 - ST.px(18), qy - hh / 2, qx + w / 2 + ST.px(18), qy + hh / 2)
                 d.rounded_rectangle(bx, ST.px(10), fill=(120, 70, 56, int(230 * a_fp)))
-                self.text(d, (q[0], q[1]), FOOTPRINT, fr, a=a_fp, anchor="mm")
+                self.text(d, (qx, qy), FOOTPRINT, fr, a=a_fp, anchor="mm")
         img.alpha_composite(lay)
         return np.asarray(img.convert("RGB"))
 
