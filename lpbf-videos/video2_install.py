@@ -231,6 +231,9 @@ if CHECK:
 sc = base.new_scene(NAME)
 SET = stage.build(sc)
 room, pr = SET.room, SET.printer
+# the cutaway follows the camera on every frame, not only at the cuts: a long move (beat 3's, high in the north-east)
+# otherwise ends up behind a wall that was whole when the shot began
+sc.frame_hooks.append(room.hook())
 CUR = [0]
 
 
@@ -520,8 +523,10 @@ px, py = stage.PRINTER_XY
 CAM_OVER = room.meta_overview()
 CAM_ENTR = [(4450.0, -13300.0, 4500.0), (3350.0, -4300.0, 550.0), (0, 0, 1)]         # low, from over the entrance
 CAM_DOOR = [(4700.0, -5150.0, 2550.0), (3760.0, -9350.0, 450.0), (0, 0, 1)]          # inside, down the lane to the entrance
-CAM_HIGH = [(7550.0, -3650.0, 3150.0), (4650.0, -7000.0, 500.0), (0, 0, 1)]          # inside, high in the north-east
-CAM_HIGH_IN = [(7600.0, -2600.0, 3300.0), (5100.0, -6000.0, 500.0), (0, 0, 1)]         # the same, on the island's north edge
+# x 7250, not 7550: PR 441 puts a pilaster on the east wall at x 7528 to 7858, y -3124 to -3581 (world), and a camera at
+# x 7550 moving north flies straight through it (three seconds of grey in the first 1080p render)
+CAM_HIGH = [(7250.0, -3650.0, 3150.0), (4650.0, -7000.0, 500.0), (0, 0, 1)]          # inside, high in the north-east
+CAM_HIGH_IN = [(7250.0, -2600.0, 3300.0), (5100.0, -6000.0, 500.0), (0, 0, 1)]         # the same, on the island's north edge
 CAM_DOCK = [(6150.0, -4250.0, 2050.0), (4150.0, -6000.0, 800.0), (0, 0, 1)]          # the table at the island
 CAM_CONN = [(2950.0, -4650.0, 2050.0), (3640.0, -6240.0, 1130.0), (0, 0, 1)]         # gas module and chamber, from the front
 CAM_FIBRE = [tuple(to_world((-520.0, 760.0, 980.0))), tuple(to_world((-505.0, 215.0, 120.0))), (0, 0, 1)]    # rack and optics, from behind and above
