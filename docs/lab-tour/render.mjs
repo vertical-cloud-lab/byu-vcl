@@ -1,6 +1,8 @@
 // Renders docs/lab-tour/{overview.png, floorplan.png, tour.mp4, capture.mp4, capture.gif} from scene/
 // with headless Chrome.
 //   npm ci && node render.mjs [overview] [plan] [tour] [capture]     (no argument: all four)
+//   node render.mjs recon     the reconstruction from the two-phone walk: recon_overview.png, recon_plan.png,
+//                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
 //      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 8 fps).
 import { chromium } from 'playwright-core';
@@ -19,7 +21,7 @@ const CAPTURE_FPS = Number(process.env.CAPTURE_FPS || 20);
 const want = process.argv.slice(2);
 const doit = (k) => want.length === 0 || want.includes(k);
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
   const p = path.normalize(decodeURIComponent(req.url.split('?')[0]));
   const f = path.join(ROOT, p);
@@ -37,11 +39,11 @@ const browser = await chromium.launch({
   executablePath: CHROME,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--font-render-hinting=none'],
 });
-async function open(mode, viewport = { width: 1920, height: 1080 }) {
+async function open(mode, viewport = { width: 1920, height: 1080 }, base = BASE) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error(`[${mode}] ${m.type()}:`, m.text()); });
-  await page.goto(`${BASE}?mode=${mode}`);
+  await page.goto(`${base}?mode=${mode}`);
   await page.waitForFunction(() => window.LAB && window.LAB.ready === true, null, { timeout: 120000 });
   await page.evaluate(() => document.fonts.ready);
   return page;
@@ -83,10 +85,10 @@ if (doit('tour')) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
   console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
-async function frames(mode, viewport, fps, dir) {
+async function frames(mode, viewport, fps, dir, base = BASE) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  const probe = await open(mode, viewport);
+  const probe = await open(mode, viewport, base);
   const duration = await probe.evaluate(() => window.LAB.duration);
   viewport = (await probe.evaluate(() => window.LAB.size)) || viewport;
   await probe.close();
@@ -95,7 +97,7 @@ async function frames(mode, viewport, fps, dir) {
   const t0 = Date.now();
   const chunk = Math.ceil(n / WORKERS);
   await Promise.all([...Array(WORKERS).keys()].map(async (w) => {
-    const page = await open(mode, viewport);
+    const page = await open(mode, viewport, base);
     for (let i = w * chunk; i < Math.min(n, (w + 1) * chunk); i++) {
       await page.evaluate((t) => window.LAB.frame(t), Math.min(i / fps, duration));
       await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.png`) });
@@ -115,6 +117,24 @@ if (doit('capture')) {
   execFileSync(FFMPEG, [...input, '-vf', 'fps=8,scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'capture.gif')]);
   console.log(`capture.mp4, capture.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+}
+if (want.includes('recon')) { // opt-in: needs recon/cloud.ply and recon/path.json
+  const RECON = BASE.replace('index.html', 'recon.html');
+  for (const [mode, file] of [['overview', 'recon_overview.png'], ['plan', 'recon_plan.png']]) {
+    const p = await open(mode, undefined, RECON);
+    await p.screenshot({ path: path.join(ROOT, file) });
+    await p.close();
+    console.log(file);
+  }
+  const RFPS = Number(process.env.RECON_FPS || 30);
+  const dir = path.join(ROOT, 'frames', 'recon');
+  const t0 = await frames('walk', undefined, RFPS, dir, RECON);
+  const input = ['-y', '-loglevel', 'error', '-framerate', String(RFPS), '-i', path.join(dir, 'f%05d.png')];
+  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+    path.join(ROOT, 'recon_tour.mp4')]);
+  execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+    + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'recon_tour.gif')]);
+  console.log(`recon_tour.mp4, recon_tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 await browser.close();
 server.close();

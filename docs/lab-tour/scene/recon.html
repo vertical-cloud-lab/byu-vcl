@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BYU VCL: CB154 rebuilt from the two-phone walk</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b1220; font-family: Lato, 'Liberation Sans', sans-serif; }
+  #gl { position: absolute; left: 0; top: 0; }
+  #ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; color: #f8fafc; }
+  .title { position: absolute; left: 44px; top: 30px; font-size: 48px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .sub { position: absolute; left: 44px; top: 92px; font-size: 30px; font-weight: 400; color: #cbd5e1; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+  .clock { position: absolute; right: 44px; top: 34px; font-size: 34px; font-weight: 700; color: #e2e8f0; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+  .pips { position: absolute; right: 30px; bottom: 30px; display: flex; gap: 18px; }
+  .pip { position: relative; width: 448px; height: 252px; border: 4px solid var(--c); border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+  .pip img { width: 448px; height: 252px; display: block; }
+  .pip .tag { position: absolute; left: 0; top: 0; padding: 2px 12px 4px 10px; font-size: 24px; font-weight: 700; background: var(--c); color: #0b1220; border-bottom-right-radius: 8px; }
+  .legend { position: absolute; left: 44px; bottom: 34px; font-size: 26px; color: #e2e8f0; line-height: 38px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+  .legend i { display: inline-block; width: 26px; height: 8px; border-radius: 4px; margin-right: 10px; vertical-align: 5px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ov"></div>
+<script type="module" src="./recon.js"></script>
+</body>
+</html>

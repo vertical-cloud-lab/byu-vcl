@@ -12,6 +12,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | [`capture.gif`](capture.gif), [`capture.mp4`](capture.mp4) | How to film the lab with two phones for a 3-D reconstruction (31.6 s; GIF 800 px at 8 fps, MP4 1280 × 1014 at 20 fps). See [Filming the lab with two phones](#filming-the-lab-with-two-phones) |
 | [`scene/`](scene) | The three.js scene: [`lab.js`](scene/lab.js) holds every position, size and caption; [`models.js`](scene/models.js) the simple models; [`main.js`](scene/main.js) the three views; [`capture.js`](scene/capture.js) the two-phone walk |
 | [`render.mjs`](render.mjs) | Renders all of them with headless Chrome |
+| [`recon_tour.mp4`](recon_tour.mp4), [`recon_tour.gif`](recon_tour.gif), [`recon_overview.png`](recon_overview.png), [`recon_plan.png`](recon_plan.png) | **The real room**, rebuilt as a point cloud from the two-phone walk of 30 November ([`recon/`](recon/README.md)). The fly-through follows the walk at 8× with both phones' frames inset. [`scene/recon.js`](scene/recon.js) draws it |
 
 ![Overview](overview.png)
 

@@ -1,2 +1,4 @@
 node_modules/
 frames/
+recon/pip/
+recon/*_full.*
