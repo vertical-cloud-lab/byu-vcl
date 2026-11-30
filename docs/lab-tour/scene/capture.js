@@ -13,7 +13,9 @@ const F = (v) => v * 0.3048;
 const DEG = Math.PI / 180;
 export const SIZE = { w: 1280, h: 1014 };
 const C = { A: '#257de0', B: '#f47230', ink: '#0f172a', muted: '#475569', soft: '#94a3b8', walked: '#334155' };
-const PHONE = { vfov: 62, aspect: 16 / 9, fwd: 0.38, cone: 0.8, lens: '0.5×' };   // ultra-wide lens, landscape 4K video
+// The lab's phones are US Galaxy A12s (#40). Their main lens has a 78° diagonal view (Samsung's spec sheet),
+// roughly 66° x 41° in landscape 16:9 video, filmed at 1080p30, the A12's maximum.
+const PHONE = { vfov: 41, aspect: 16 / 9, fwd: 0.38, cone: 0.8, lens: '1× · 1080p30' };
 const BOX = {
   A: { x: 8, y: 48, w: 628, h: 353 },
   B: { x: 644, y: 48, w: 628, h: 353 },
@@ -284,8 +286,8 @@ export function setup({ renderer, scene, updateCutaway }) {
       div('cap-lbl', `<span class="dot" style="background:${C[k]}"></span>Phone ${k} <span class="sub">· ${hand} · what it records</span>`, b.x + 2, 6);
       el('rect', { x: b.x - 1, y: b.y - 1, width: b.w + 2, height: b.h + 2, fill: 'none', stroke: C[k], 'stroke-width': 3 });
       div('cap-pill cap-rec', `<span class="r"></span>REC ${rec}`, b.x + 10, b.y + 10);
-      div('cap-pill cap-lock', 'AE/AF LOCK', b.x + b.w / 2 - 62, b.y + 10);
-      div('cap-pill cap-rec', PHONE.lens, b.x + b.w / 2 - 26, b.y + b.h - 40);
+      div('cap-pill cap-lock', 'FOCUS · EXPOSURE · WB LOCKED', b.x + b.w / 2, b.y + 10, 'transform:translateX(-50%)');
+      div('cap-pill cap-rec', PHONE.lens, b.x + b.w / 2, b.y + b.h - 40, 'transform:translateX(-50%)');
       const g = el('g', { 'clip-path': `url(#clip-${k})` });
       const aim = proj(st.T, cam, b);
       if (aim.ok) {

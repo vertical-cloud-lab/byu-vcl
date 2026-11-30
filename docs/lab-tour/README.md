@@ -153,14 +153,82 @@ records. Middle: both audio tracks, with the two claps that line them up. Bottom
 with the walker, both view cones and the path. The real walk takes about 15 minutes. The path is `KEYS` in
 [`scene/capture.js`](scene/capture.js).
 
-**Set up both phones the same way.**
-- 4K, 30 fps, landscape. Use the same lens the whole time; 0.5× sees whole machines inside the cramped enclosure.
-  Don't zoom.
-- On iPhone, under *Settings → Camera → Record Video*: turn *Lock Camera* on, so the phone can't swap lenses
-  mid-take. Turn *Auto FPS*, *Enhanced Stabilization* and *HDR Video* off.
-- Lock exposure and focus: press and hold on a mid-brightness part of the room until *AE/AF LOCK* shows.
-- Put both phones in airplane mode or Do Not Disturb. Check storage (4K30 takes about 0.2–0.4 GB a minute) and
-  battery. Turn every light on.
+**The phones: the lab's three Samsung Galaxy A12s**, each with 32 GB of storage
+([#40](https://github.com/vertical-cloud-lab/byu-vcl/issues/40#issuecomment-3969413708)). Since February one has
+been the corner time-lapse camera. If it still is, leave it running and film with the other two. What the A12
+means for this:
+- **1080p at 30 fps is its maximum.** It has no 4K.
+- **It has no optical stabilization, and its Camera app has no video stabilization setting.** That suits a
+  reconstruction, because stabilization crops and warps each frame by a different amount.
+- **Its Camera app can't fix exposure or white balance for video.** Pro mode, the one that sets ISO and white
+  balance, takes photos only. In Video mode the only lock is focus: tap and hold while recording. (Samsung's A12
+  manuals: [SM-A125U](https://ss7.vzw.com/is/content/VerizonWireless/samsung-galaxy-a12-ug), pp. 40–41, and
+  [SM-A125F](https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_PK&OriginYN=N&ModelType=N&ModelName=SM-A125F%2FDS&CttFileID=8135062&CDCttType=UM&VPath=UM%2F202105%2F20210513143017967%2FSM-A125F_UM_EU_RR_Eng_Rev.1.0_210513.pdf),
+  pp. 29–31.)
+
+So film with [Open Camera](https://play.google.com/store/apps/details?id=net.sourceforge.opencamera) (free, open
+source; its [help](https://opencamera.org.uk/help.html) documents every setting below). Set it up the same way on
+both phones.
+
+**Once, in Open Camera's settings (gear icon):**
+- *Video settings:*
+  - *Video resolution:* 1920×1080.
+  - *Video frame rate (approx):* 30.
+  - *Enable digital video stabilization:* off.
+  - *Record audio:* on, for the claps.
+  - *Lock screen when recording video:* on, so a brushed screen can't refocus or change a setting mid-take.
+- *More camera controls → Lock photo/video orientation:* Landscape.
+- *On screen GUI → Show auto exposure lock icon:* on.
+- *Processing settings → Anti-banding:* 60 Hz.
+- **Stay on the main (1×) camera, and don't zoom.**
+  - Open Camera may not see the A12's ultra-wide at all, because Samsung decides which lenses other apps get. That
+    camera is only 5 MP in any case.
+  - The 1× sees about 66° across in landscape video. Stand a little further back than you would with an
+    ultra-wide, and make more passes.
+  - Phones bought in the US are the SM-A125U (*Settings → About phone* shows the model). Its main camera is
+    16 MP, f/1.8, with a 78° diagonal view
+    ([Samsung spec sheet](https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-A12-Series-Spec-Sheet-V2.pdf)).
+    The 48 MP figure quoted online is for the international model, whose view is about the same.
+- **If *Camera API* (under *Misc*, near the bottom) offers *Camera2 API*, switch to it.** That adds manual focus,
+  ISO and shutter.
+  - Set the shutter to 1/120 s, then raise the ISO until the room looks normally bright. That fixes the exposure
+    outright. It also blurs less than the 1/30–1/60 s that auto exposure usually picks indoors.
+  - Use 1/120 or 1/60 s, not other values. Lights on 60 Hz mains flicker 120 times a second, and those two
+    shutter times each span whole flicker cycles, so they don't band.
+  - If the option isn't there, the A12 only gives Open Camera its older camera interface. The locks below still
+    work with it.
+  - If anything misbehaves under Camera2, switch back. The locks work under either.
+
+**Before each take:**
+1. In the popup menu, set *Focus* to *Locked*. Set *White balance* to *Fluorescent*, or to whichever preset makes
+   the whiteboard look white. Use the same preset on both phones, and never *Auto*.
+2. Aim both phones at the same mid-brightness spot about 1.5 m (5 ft) away, and tap it on each screen to focus.
+   - With this lens, focus at 1.5 m keeps everything from roughly 0.8 m to the far wall sharp enough for 1080p.
+   - So don't film anything closer than about 0.8 m.
+3. Still aimed there, tap the exposure-lock (padlock) icon on each phone.
+4. Check the locks. Swing each phone from the floor up to a ceiling light. If its preview gets brighter or darker,
+   or changes colour, that phone's lock isn't holding. Then record a 10-second test clip on each and play it back.
+5. The locks last only while the app stays open. Check both padlocks before every take. Redo steps 2–3 if the app
+   was closed or the phone went to sleep.
+
+**No time to install anything?** Use Samsung's own Camera app.
+- Pick *Video*, 16:9 at FHD, and 1×.
+- Start recording, then tap and hold on the subject to hold the focus.
+- Exposure and white balance will still drift with the scene. The reconstruction tolerates some drift, but it shows
+  up as patches of different colour and brightness in a splat, so Open Camera is better.
+
+**On iPhones, if you use those instead:**
+- Film 4K at 30 fps.
+- Under *Settings → Camera → Record Video*, turn *Lock Camera* on. Turn *Auto FPS*, *Enhanced Stabilization* and
+  *HDR Video* off.
+- Press and hold on the screen until *AE/AF LOCK* shows.
+- The 0.5× lens sees whole machines inside the enclosure.
+
+**For either kind of phone:**
+- Put both phones in airplane mode or Do Not Disturb, and charge them.
+- Check storage. 1080p30 takes roughly 0.1–0.15 GB a minute, so about 2 GB each for the walk; 4K30 takes about
+  0.2–0.4 GB a minute.
+- Turn every light on.
 
 **While filming:**
 - Clap once at the start and once at the end, where both phones can see and hear it.
