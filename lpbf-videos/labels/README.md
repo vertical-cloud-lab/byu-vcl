@@ -52,6 +52,11 @@ chapters (`video1_build.join`). A render that keeps every camera move frame for 
   never over it, on whichever of eight sides is emptiest in the text-free frame for the label's whole time on screen.
   Background and floor count as empty. The leader may not run across other parts, and the label keeps clear of the
   other labels on screen. It keeps to one side for its whole time on screen, so it moves only as the part moves.
+- **Motion:** a label fades out while its part sweeps across the frame faster than about 26 px a frame (the kit's
+  whip pans between zones, a part flying in), and comes back once the part settles. At a camera cut (the part jumps
+  more than 80 px in a frame or two) the label jumps with it rather than sliding across. A label whose part would
+  be on screen only briefly before or after a cut leaves or arrives on the cut. Nothing shows during the 0.4 s
+  cross-fades between chapters.
 - **Leaders** point at small parts. The thin line with a dot at its end runs to a chosen point of the part
   (`"target"`), for example the visible ends of the cartridge heaters rather than the middle of their box, which is
   inside the heater block. Whole modules and kit zones have no leader: the label sits right next to them.

@@ -632,11 +632,26 @@ def probe(path):
     return int(m.group(1)), int(m.group(2))
 
 
+def count_frames(path):
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-map", "0:v:0", "-c", "copy", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    import re
+    m = re.findall(r"frame=\s*(\d+)", out)
+    return int(m[-1]) if m else None
+
+
 def draw(args):
     res = json.loads(RESOLVED.read_text())
     W, H = probe(args.base) if args.base else (W0, H0)
     layer = Layer(res, W, H)
     total = res["frames"]
+    if args.base:
+        n = count_frames(args.base)
+        if n != total:
+            # the layer is timed frame for frame: a base of another length (chapters not joined with video1_build's
+            # 0.4 s cross-fades, another frame rate) puts every label in the wrong place
+            print(f"WARNING: {args.base} has {n} frames; the layer is for video 1 joined as video1_build.join() "
+                  f"does it ({total} frames at {FPS} fps)", file=sys.stderr)
     if args.alpha:
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
                "-i", "-", "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", str(args.out)]
