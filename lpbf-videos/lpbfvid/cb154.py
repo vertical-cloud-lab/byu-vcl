@@ -109,6 +109,8 @@ class Room:
             if m["mat"] in SOFT:                         # big pale surfaces: PR 318's light kit would clip them to white
                 kw.update(ambient=SOFT[m["mat"]][0], diffuse=SOFT[m["mat"]][1])
             sc.add(name, poly, col, g, opacity=op, **kw)
+            sc.__dict__.setdefault("hints", {})[name] = dict(metal=float(mat["metalness"]), rough=float(mat["roughness"]),
+                                                             emit=float(mat["emissiveIntensity"]), mat=m["mat"])
             if g != group:
                 sc.parent[g] = group
                 sc.gmat.setdefault(g, np.eye(4))
@@ -215,6 +217,7 @@ class Room:
             g = f"{self.group}:strip:{side}:{k}"
             name = f"{self.group}/enclosure:side:{side}/strip/{k}"
             self.sc.add(name, b.triangulate(), col, g, opacity=op, specular=shine)
+            self.sc.__dict__.setdefault("hints", {})[name] = dict(metal=0.0, rough=0.2, emit=0.0, mat="strip")
             self.sc.parent[g] = self.group
             self.sc.gmat[g] = np.eye(4)
             along_x = (hi[0] - lo[0]) > (hi[1] - lo[1])      # the strip's width runs along x (page-bottom face) or y

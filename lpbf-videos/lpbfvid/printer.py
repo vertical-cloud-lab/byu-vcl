@@ -28,6 +28,9 @@ from .base import R, T
 
 FOOT = 212.0                 # the surface the modules stand on is 212 mm below the powder plane (lpbf_low.Z_TRAY)
 MODULES = ("rack", "process", "gas")
+# the model's material keys that are bare metal, with a roughness for the Blender re-render (stage 2)
+METALS = {"al6061": 0.38, "mic6": 0.42, "ss316l": 0.3, "ss304": 0.3, "ss174ph": 0.3, "steel": 0.35,
+          "brass": 0.3}
 # plan extents of each module in the printer frame, mm (x0, x1, y0, y1): rack frame, process base plate, gas base plate
 EXTENT = dict(rack=(-990.0, -430.0, -300.0, 300.0), process=(-420.0, 310.0, -265.0, 215.0), gas=(400.0, 990.0, -250.0, 300.0))
 
@@ -67,9 +70,12 @@ class Printer:
             actor = f"{name}/{i:03d} {p['name']}"
             kw = {}
             c = base.rgb(p["color"])
-            if p["mat"] in ("ss316", "ss304", "steel", "al6061", "mic6", "alu"):
+            if p["mat"] in METALS:
                 kw["specular"] = 0.5
             sc.add(actor, base.poly(p["v"], p["f"]), c, grp, opacity=p["opacity"], **kw)
+            metal = p["mat"] in METALS
+            sc.__dict__.setdefault("hints", {})[actor] = dict(metal=0.9 if metal else 0.0, rough=METALS.get(p["mat"], 0.5),
+                                                              emit=0.0, mat=p["mat"])
             self.parts.append(dict(name=p["name"], actor=actor, group=grp, module=mod, step=p["step"], tags=p["tags"],
                                    motion=g, explode=p["explode"]))
         self.state = {k: 0.0 for k in self.meta["motion"]}

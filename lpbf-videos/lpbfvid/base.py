@@ -45,6 +45,9 @@ from scene import R, S, T, ease, mix, window   # noqa: E402,F401
 
 assert scene.CLEAN, "VIZ3D_CLEAN must be set: these videos carry no text"
 scene.OUT = OUT              # Scene writes out/clean/<name>.mp4 and <name>.json under this folder
+if os.environ.get("LPBF_RECORD"):   # stage 2: record the scene for Blender (lpbfvid/record.py)
+    from . import record as _record
+    _record.install(scene, os.environ["LPBF_RECORD"])
 FPS = scene.FPS
 SIZE = scene.SIZE
 BACKGROUND = "#eef1f4"       # PR 441's scene background
@@ -54,6 +57,7 @@ def new_scene(name: str, size=None) -> "scene.Scene":
     """A text-free Scene: empty title, no GIF, PR 441's pale background."""
     sc = scene.Scene(name, "", size=size or SIZE, gif=False)
     sc.pl.set_background(BACKGROUND)
+    sc._bg = BACKGROUND
     sc.intro = 0.0
     return sc
 
