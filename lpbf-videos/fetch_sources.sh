@@ -15,7 +15,7 @@ cd "$(dirname "$0")"
 
 VLAB_SHA=0425020724ad68c56e3183696ddc0c91ef696c6d       # byu-vcl, PR 318, 2026-11-26
 TOUR_SHA=afa65c637ef463d3975547659907600ffe7953c9       # byu-vcl, PR 441, 2026-11-30
-DAL_SHA=f301ef141d16cd6a687336a06bfbbcd7ae9dc56d        # digital-alloy-lab, PR 266, 2026-11-27
+DAL_SHA=7a922200248bf3738292032c9b099b9b22bee821        # digital-alloy-lab, PR 266, 2026-11-30 (build video renderer v4)
 BYU=https://github.com/vertical-cloud-lab/byu-vcl.git
 DAL=https://github.com/vertical-cloud-lab/digital-alloy-lab.git
 

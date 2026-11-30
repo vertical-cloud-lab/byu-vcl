@@ -183,6 +183,40 @@ class Room:
             n = np.array([w["n"][0], -w["n"][1]], float)
             outside = float((eye[:2] - a) @ n) > 10.0
             self._wall(i, cut=(outside or i in force) and w.get("cut", True) is not False)
+        self._audit(eye)
+
+    def solids(self):
+        """The room's solid blocks a camera must never be inside (world mm boxes, x/y only, with their height): the two
+        pilasters, the column and the closet."""
+        r = self.meta["room"]
+        out = []
+        for k, p in enumerate(r.get("pilasters", [])):
+            out.append((f"pilaster {k}", p["x0"], p["y0"], p["x1"], p["y1"]))
+        for k, c in enumerate(r.get("columns", [])):
+            h = c["s"] / 2
+            out.append((f"column {k}", c["x"] - h, c["y"] - h, c["x"] + h, c["y"] + h))
+        for k, b in enumerate(r.get("blocked", [])):
+            out.append((f"closet {k}", b["x0"], b["y0"], b["x1"], b["y1"]))
+        boxes = []
+        for name, x0, y0, x1, y1 in out:
+            (ax, ay), (bx, by) = self.xy(x0, y0), self.xy(x1, y1)
+            boxes.append((name, min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)))
+        return boxes
+
+    def _audit(self, eye, margin=120.0):
+        """Say so (once per entry) when the camera's eye is inside, or within `margin` of, one of the room's solid
+        blocks below the ceiling: the view would then be filled by its inside faces. Issue #444's video 2 flew
+        through the east pilaster for three seconds before this check existed."""
+        if eye[2] > float(self.meta["room"]["h"]) * 1000.0 + margin:
+            hit = None
+        else:
+            hit = next((b[0] for b in self.solids() if b[1] - margin <= eye[0] <= b[3] + margin
+                        and b[2] - margin <= eye[1] <= b[4] + margin), None)
+        if hit != getattr(self, "_inside", None):
+            self._inside = hit
+            if hit:
+                frame = getattr(self.sc, "n", "?")
+                print(f"!! camera inside or touching the {hit} at frame {frame} (eye {np.round(eye).tolist()})", flush=True)
 
     def hook(self, force=()):
         """A frame hook that keeps the cutaway following the camera."""
