@@ -127,20 +127,38 @@ fresh sign-in needs a 6-digit code from the account's inbox**, even with the rig
 3. **Exit 10 (`NEEDS_CODE`) is the normal result on a new device or after the session
    expires.** Clerk accepts the password, then returns `needs_second_factor`, and its only
    second factor is `email_code`. It e-mails a code (valid about 10 minutes) and the browser
-   waits on the code screen. **Never ask for the code in a comment**, since anyone can read
-   this repo's issues. Instead, whoever reads the account's inbox (Sterling) types it straight
-   into the Pi from their own machine, over Tailscale SSH (check mode asks for a browser
-   approval first):
+   waits on the code screen. Keep Chromium running and get the code by **comment, from
+   Sterling only** (his choice, 2026-11-30). A Clerk code completes only the sign-in already
+   pending in this browser and expires in about 10 minutes. Anyone else who starts a sign-in
+   gets a new code sent to an inbox they can't read, so a code in a public comment is low-risk.
+   It is still never printed, logged or kept:
 
-   ```bash
-   ssh -t <user>@<cubxl-pi> 'python3 ~/higgsfield/sign_in.py --code'   # prompts, no echo
-   ```
+   1. Post a comment like: "At the code screen. Reply with **only the 6 digits** from the newest
+      Higgsfield e-mail (sent HH:MM UTC), without `@claude`, within 10 minutes." Each sign-in
+      sends two codes (see the flow below); the newest one is the one that works. Note the
+      comment's `created_at` as `READY_AT`.
+   2. Poll in the foreground (one Bash call, at most about 10 minutes). Accept only comments
+      **by `sgbaird`** whose whole body is six digits. Pipe the code straight to the Pi so it
+      never reaches the terminal or the Actions log, then delete the comment:
 
-   Post that command in the thread, with the time the code was sent. Keep Chromium running.
-   Wait in the foreground with `python3 ~/higgsfield/status.py --wait 900` (one blocking
-   call), then confirm `"signed_in": true`. Without a run, Sterling can do all of it from his
-   own terminal: `hf.sh start`, `ssh -t … sign_in.py` (prompts for e-mail and password),
-   `sign_in.py --code`, `hf.sh stop`.
+      ```bash
+      C="repos/$GITHUB_REPOSITORY/issues"
+      for i in $(seq 1 60); do
+        ID=$(gh api "$C/<issue>/comments?since=$READY_AT" --jq '[.[] | select(.user.login=="sgbaird" and (.body|test("^\\s*[0-9]{6}\\s*$")))] | last | .id // empty')
+        [ -n "$ID" ] && break; sleep 10
+      done
+      [ -n "$ID" ] && gh api "$C/comments/$ID" --jq '.body|gsub("\\s";"")' |
+        ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'python3 ~/higgsfield/sign_in.py --code'
+      [ -n "$ID" ] && gh api -X DELETE "$C/comments/$ID" >/dev/null && echo "code comment deleted"
+      ```
+
+   3. Confirm `"signed_in": true` with `status.py`. If no code arrived in time, or it was
+      rejected, run `hf.sh stop` and say so. Don't restart the sign-in on your own, because
+      each attempt e-mails two more codes.
+
+   Without a run, Sterling can do it from a terminal on the lab tailnet: `hf.sh start`,
+   `ssh -t … sign_in.py` (prompts for e-mail and password), `ssh -t … sign_in.py --code`
+   (prompts, no echo), `hf.sh stop`.
 4. **Persistence:** after signing in, run `hf.sh stop`, then `hf.sh start https://higgsfield.ai/`
    and `status.py`. It should still say signed in. Record `session_expires_at` here; it says
    how often a person will have to enter a code.
