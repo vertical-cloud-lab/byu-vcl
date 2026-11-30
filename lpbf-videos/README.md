@@ -36,7 +36,10 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python video4b_print.py       # out/clea
 
 Every script renders 1920 × 1080 at 30 frames/s by default. `VIZ3D_SIZE=640x360 VIZ3D_FPS=10` (videos 2 to 4) or
 `--size 640x360 --pace 0.35` (video 1) makes a quick draft. Each script's docstring lists its beats and its own options
-(rendering only some beats, or in parts). Rendered videos stay out of the repo (`.gitignore`).
+(rendering only some beats, or in parts). `render_segment.py` draws one stretch of frames of any of videos 2 to 4, so
+several processes can share a long render; the pieces join with a stream copy. Video 4 is `video4a_powder.mp4` then
+`video4b_print.mp4`, joined with a cut. `check_text.py` is the text check (OCR plus a contact sheet). Rendered videos
+stay out of the repo (`.gitignore`).
 
 ## How the text is kept out
 
@@ -51,9 +54,17 @@ Every script renders 1920 × 1080 at 30 frames/s by default. `VIZ3D_SIZE=640x360
 
 ## Stage 2
 
-`lpbfvid/record.py` records a scene (every mesh once, then per-frame transforms and the camera) while a video renders,
-or on its own with `LPBF_RECORD_ONLY=1`; `blender/render_record.py` rebuilds that record in Blender and path-traces it,
-so a re-render keeps the stage-1 geometry and camera moves exactly. See their docstrings.
+`lpbfvid/record.py` records a scene (every mesh once, then per-frame transforms and the camera) while a video renders
+(`LPBF_RECORD=dir`), or on its own with `LPBF_RECORD_ONLY=1`. Video 1 draws on DAL's own stage, so it has its own
+recorder, `lpbfvid/vtkrecord.py` (`video1_build.py <chapter> --record dir [--record-only]`), which writes the same
+format. Both feed:
+
+- `blender/export_record.py`: the record to USD, FBX, glTF or `.blend`, with every object's motion and the camera keyed
+  frame for frame, for Unreal Engine 5 or any other tool;
+- `blender/render_record.py`: the record path-traced in Blender.
+
+So a re-render keeps the stage-1 geometry and camera moves exactly. The exports for issue #444 are in the Hugging Face
+dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2).
 
 ## Assumptions
 
