@@ -96,6 +96,15 @@ the wrong action. What each needs:
 
 When all three are reworked and rendered, make `enclosure` the default in `stage.py`.
 
+**One thing to settle first: can a mobile arm get into the enclosure at all?** With the printer inside, both arms
+have to. `v3_plan.py` measures the unit at 0.79 m across with its extinguisher. As PR 441 draws the enclosure, a
+frame post stands 0.16 m inside each strip doorway (`enclosure:side:0/panelEdge/3` at x 3180..3220 mm, and
+`side:1/panelEdge/2` at y -2113..-2073 mm), which leaves 0.77 m clear in the page-bottom doorway and 0.75 m in the
+page-right one. `v3_plan.clearance` gives 0 mm for a unit crossing either wall line, at any position and heading.
+Video 3 keeps its unit outside for that reason. Video 4a, as uploaded, drives arm 1 in at x = 3340 mm, where its
+outline overlaps that post. So either the real doorways have no post in the opening and PR 441's model should lose
+it, or the arms cannot drive in and the printer has to be served some other way. Sterling knows the room.
+
 ## Assumptions
 
 Nothing documents where the printer goes in CB154, how the arms get around, or how powder reaches the printer.

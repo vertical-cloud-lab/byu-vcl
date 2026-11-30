@@ -72,8 +72,9 @@ if LAYOUT == "enclosure":
     PRINTER_XY = (BENCH_CX, BENCH_BACK_Y + 100.0 + 300.0)
     PRINTER_AT = T((PRINTER_XY[0], PRINTER_XY[1], BENCH["h"] + printer.FOOT)) @ R((0, 0, 1), 180.0)
     # where a mobile arm stands to work on the printer's front: in the aisle between the bench and the atomizer,
-    # clear of the heat exchanger (x 1130..1730, y down to -1400), its arm side (+y of the MiR) toward the printer
-    PRINTER_DOCK = (2200.0, BENCH_FRONT_Y + 470.0, 180.0)
+    # its arm side (+y of the MiR) toward the printer. v3_plan.clearance puts the unit 178 mm from the bench here,
+    # its nearest neighbour; 200 mm further left it is 66 mm from the heat exchanger.
+    PRINTER_DOCK = (2400.0, BENCH_FRONT_Y + 470.0, 180.0)
 else:
     # the printer: turned 180 deg so its front (-Y in its own frame) faces +y, the enclosure; its guard's front
     # face (y -272.5 in its frame) sits 60 mm inside the island's edge
