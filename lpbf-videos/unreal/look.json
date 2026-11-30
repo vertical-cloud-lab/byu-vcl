@@ -12,10 +12,6 @@
     "rail",
     "cylinder"
   ],
-  "emissive_keys": [
-    "ledLight",
-    "screen"
-  ],
   "smooth_keys": [
     "panel",
     "roof",
@@ -29,7 +25,7 @@
   ],
   "opacity_scale": {},
   "point_radius_mm": 0.8,
-  "emissive_strength": 6.0,
+  "emissive_strength": 4.0,
   "specular": 0.5,
   "translucent_specular": 0.6,
   "backdrop": {
@@ -39,9 +35,9 @@
   "sky_intensity": 0.9,
   "sun": {
     "intensity_lux": 4.0,
-    "pitch": -52.0,
-    "yaw": 215.0,
-    "source_angle": 4.0,
+    "pitch": -68.0,
+    "yaw": 300.0,
+    "source_angle": 10.0,
     "color": [
       1.0,
       0.98,
@@ -77,5 +73,12 @@
     "r.SetNearClipPlane": 1.0,
     "r.ScreenPercentage": 100
   },
-  "ground": null
+  "ground": null,
+  "_about_light": "The rooms have no ceiling in the model, so a low hard sun would throw the walls' shadows across the floor like an open-air model. The sun here is high and wide (soft-edged shadows that fall mostly under things), which reads as overhead room light; the backdrop lights everything else.",
+  "glow_only": {
+    "cb154/": [
+      "ledLight",
+      "screen"
+    ]
+  }
 }

@@ -2,8 +2,9 @@
 """Records one chapter of video 1 (video1_build.py) for the Unreal pass, without drawing or encoding it.
 
     cd lpbf-videos
-    xvfb-run -a -s "-screen 0 1920x1080x24" python unreal/record_video1.py CHAPTER RECORD_ROOT
+    xvfb-run -a -s "-screen 0 1920x1080x24" python unreal/record_video1.py CHAPTER RECORD_ROOT [video1_build options]
     # CHAPTER: intro kit chamber parts module process tray   ->  RECORD_ROOT/video1_<chapter>/{index.json, data.npz}
+    # options are passed on to video1_build.py, e.g. --pace 0.2 for a short test
 
 video1_build.py is imported as it is, with the same chapter argument, so its pace, its camera zoom and its
 no-text switches all apply. Two things are replaced from outside, and nothing in it is edited:
@@ -26,11 +27,11 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
-if len(sys.argv) != 3:
+if len(sys.argv) < 3:
     raise SystemExit(__doc__)
 CHAPTER, REC_ROOT = sys.argv[1], sys.argv[2]
 os.environ.setdefault("LPBF_OUT", str(Path(REC_ROOT) / "_v1_out"))     # video1_build writes a small JSON per chapter
-sys.argv = ["video1_build.py", CHAPTER]
+sys.argv = ["video1_build.py", CHAPTER, *sys.argv[3:]]
 
 import video1_build as V1  # noqa: E402
 from record_vtk import PlotterRecorder  # noqa: E402

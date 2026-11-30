@@ -453,13 +453,15 @@ def main():
     mat_ids: dict[tuple, int] = {}
     materials: list[dict] = []
     metal_words = tuple(look["metal_words"])
-    emissive_keys = set(look["emissive_keys"])
+    room_glow = {k: set(v) for k, v in look["glow_only"].items()}       # actor-name prefix -> the keys that glow
     opacity_scale = look["opacity_scale"]
     smooth_keys = set(look["smooth_keys"])
 
     def surface(actor):
         """roughness, metallic, emissive strength and the hint's material key, as blender/render_record.py derives
-        them, except that only the keys PR 441 really makes emissive glow (its emissiveIntensity is 1 for all)."""
+        them, with one exception. The room's hints carry PR 441's emissiveIntensity, which is 1 for every material
+        there, lit or not (its emissive colour is black for all but two). So for the room, only the keys look.json
+        lists glow; every other hint's `emit` is used as it is (the melt, the laser beam and its spot)."""
         h = actor.get("hint") or {}
         s = min(1.0, math.sqrt(max(actor.get("specular", 0.0), 0.0) / 0.30))
         rough = h.get("rough", 0.78 - 0.42 * s)
@@ -469,16 +471,20 @@ def main():
             metal = 0.85
         emit = 0.0
         if h:
-            if key in emissive_keys:
-                emit = float(h.get("emit", 1.0))
+            emit = float(h.get("emit", 0.0))
+            for prefix, keys in room_glow.items():
+                if actor["name"].startswith(prefix) and key not in keys:
+                    emit = 0.0
         elif actor.get("ambient", 0.0) >= 0.7:
             emit = 1.0
         if key in smooth_keys:
             rough = 0.08
         return float(min(0.95, max(0.08, rough))), float(metal), float(emit), key
 
-    def material(kind, color, rough, metal, emit, key, opacity):
-        t = (kind, tuple(round(lin(c), 5) for c in color), round(rough, 3), round(metal, 3), round(emit, 3),
+    def material(kind, color, rough, metal, emit, key, opacity, linear=None):
+        """linear: a colour already in linear values (one step of an actor's colour keys), used instead of `color`."""
+        col = tuple(round(float(c), 5) for c in linear) if linear is not None else tuple(round(lin(c), 5) for c in color)
+        t = (kind, col, round(rough, 3), round(metal, 3), round(emit, 3),
              key if kind == "translucent" else "", None if opacity is None else round(opacity, 4))
         if t not in mat_ids:
             mat_ids[t] = len(materials)
@@ -514,8 +520,14 @@ def main():
                 base_color = list(before[-1][1:4])
             later = [c for c in colors if c[0] > first_shown]
             if later:
-                dyn_color = [[int(first_shown), *[lin(x) for x in base_color]]] + \
-                            [[int(c[0]), *[lin(x) for x in c[1:4]]] for c in later]
+                # keys that read as steps under linear interpolation: the old colour is held to the frame before
+                steps = [[int(first_shown), *[lin(x) for x in base_color]]] + \
+                        [[int(c[0]), *[lin(x) for x in c[1:4]]] for c in later]
+                dyn_color = [steps[0]]
+                for prev, cur in zip(steps[:-1], steps[1:]):
+                    if cur[0] - 1 > prev[0]:
+                        dyn_color.append([cur[0] - 1, *prev[1:]])
+                    dyn_color.append(cur)
                 n_dyn_color += 1
         groups_tl = actor.get("groups") or [[0, 0]]
         xf = xf_set(groups_tl)
@@ -564,20 +576,32 @@ def main():
                     clear.append((s0, e0))
                     op_steps.append((s0, min(1.0, st[1] * scale_op)))
             label = actor["name"]
+            obj_color = None
+            if dyn_color:                     # only the colour keys that fall in this object's own frames
+                inside = [c for c in dyn_color if ms <= c[0] < me]
+                before_ = [c for c in dyn_color if c[0] < ms]
+                obj_color = ([[int(ms), *before_[-1][1:]]] if before_ and (not inside or inside[0][0] > ms) else []) + inside
+                if len(obj_color) <= 1:       # one colour throughout: a plain material
+                    static_color = obj_color[0][1:] if obj_color else None
+                    obj_color = None
+                else:
+                    static_color = None
+            else:
+                static_color = None
             if opaque:
                 objects.append(dict(label=label, mesh=name, kind="opaque", xf=xf, vis=vis_keys(opaque, N),
-                                    mat=material("opaque", base_color, rough, metal, emit, key, None),
-                                    color=dyn_color, piece=piece))
+                                    mat=material("opaque", base_color, rough, metal, emit, key, None, static_color),
+                                    color=obj_color, piece=piece))
             if clear:
                 values = sorted(set(round(v, 4) for _, v in op_steps))
-                o = dict(label=label, mesh=name, kind="translucent", xf=xf, vis=vis_keys(clear, N), color=dyn_color,
+                o = dict(label=label, mesh=name, kind="translucent", xf=xf, vis=vis_keys(clear, N), color=obj_color,
                          piece=piece)
                 if len(values) == 1:
-                    o["mat"] = material("translucent", base_color, rough, metal, emit, key, values[0])
+                    o["mat"] = material("translucent", base_color, rough, metal, emit, key, values[0], static_color)
                     o["opacity"] = None
                 else:
                     # keys that read as steps under linear interpolation: hold the old value up to the frame before
-                    o["mat"] = material("translucent", base_color, rough, metal, emit, key, None)
+                    o["mat"] = material("translucent", base_color, rough, metal, emit, key, None, static_color)
                     keys, last = [], None
                     for f0, v in op_steps:
                         if last is not None and f0 - 1 > last[0] and abs(v - last[1]) > 1e-6:

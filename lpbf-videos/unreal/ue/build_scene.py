@@ -334,11 +334,21 @@ def corrected(key, calib):
     return (key[1], key[2], key[3]), uemath.rotator(rot), scale
 
 
+def whole(sec):
+    """A section that covers the sequence and holds its first and last values outside it (warm-up frames)."""
+    sec.set_range(0, N)
+    try:
+        sec.set_start_frame_bounded(False)
+        sec.set_end_frame_bounded(False)
+    except Exception:
+        pass
+    return sec
+
+
 def add_transform_keys(binding, keys):
     """A transform track with one constant key wherever a channel's value changes."""
     track = binding.add_track(unreal.MovieScene3DTransformTrack)
-    sec = track.add_section()
-    sec.set_range(0, N)
+    sec = whole(track.add_section())
     chans = list(sec.get_channels_by_type(unreal.MovieSceneScriptingDoubleChannel))
     if len(chans) < 9:
         chans = list(sec.get_all_channels())
@@ -359,16 +369,16 @@ def add_transform_keys(binding, keys):
 
 def add_visibility_keys(binding, vis):
     track = binding.add_track(unreal.MovieSceneVisibilityTrack)
-    sec = track.add_section()
-    sec.set_range(0, N)
+    sec = whole(track.add_section())
     ch = sec.get_all_channels()[0]
     for f, v in vis:
         ch.add_key(unreal.FrameNumber(int(f)), bool(v))
     return len(vis)
 
 
-def add_material_keys(seq, component, opacity, color, ticks):
-    """Opacity and colour keys on the component's material (slot 0). -> number of keys."""
+def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
+    """Opacity and colour keys on the component's material (slot 0). -> number of keys.
+    glow: the material's emissive strength; a surface that glows keeps glowing in its new colour."""
     b = seq.add_possessable(component)
     track = b.add_track(unreal.MovieSceneComponentMaterialTrack)
     try:
@@ -376,14 +386,16 @@ def add_material_keys(seq, component, opacity, color, ticks):
             material_slot_index=0, material_type=enum("ComponentMaterialType", "INDEXED_MATERIAL")))
     except Exception:
         setp(track, material_index=0)
-    sec = track.add_section()
-    sec.set_range(0, N)
+    sec = whole(track.add_section())
     n = 0
     for f, v in opacity or []:
         sec.add_scalar_parameter_key("Opacity", unreal.FrameNumber(int(f) * ticks), float(v))
         n += 1
     for f, r, g, b_ in color or []:
-        sec.add_color_parameter_key("BaseColor", unreal.FrameNumber(int(f) * ticks), unreal.LinearColor(r, g, b_, 1.0))
+        t = unreal.FrameNumber(int(f) * ticks)
+        sec.add_color_parameter_key("BaseColor", t, unreal.LinearColor(r, g, b_, 1.0))
+        if glow > 0:
+            sec.add_color_parameter_key("Emissive", t, unreal.LinearColor(r * glow, g * glow, b_ * glow, 1.0))
         n += 1
     return n
 
@@ -442,7 +454,8 @@ def stage_actors(seq, ticks, found, mats, calib):
                 counts["visibility_keys"] += add_visibility_keys(b, o["vis"])
             if o.get("opacity") or o.get("color"):
                 try:
-                    counts["material_keys"] += add_material_keys(seq, comp, o.get("opacity"), o.get("color"), ticks)
+                    glow = float(SC["materials"][o["mat"]]["emissive"]) * float(LOOK.get("emissive_strength", 6.0))
+                    counts["material_keys"] += add_material_keys(seq, comp, o.get("opacity"), o.get("color"), ticks, glow)
                 except Exception as e:
                     counts["material_tracks_failed"] += 1
                     if counts["material_tracks_failed"] == 1:
@@ -484,8 +497,7 @@ def stage_camera(seq):
     cb = seq.add_possessable(cc)
     ft = cb.add_track(unreal.MovieSceneFloatTrack)
     ft.set_property_name_and_path("CurrentFocalLength", "CurrentFocalLength")
-    fs = ft.add_section()
-    fs.set_range(0, N)
+    fs = whole(ft.add_section())
     fch = fs.get_all_channels()[0]
     const = enum("MovieSceneKeyInterpolation", "CONSTANT")
     last = None
@@ -539,6 +551,8 @@ def stage_light():
         dc.set_static_mesh(sphere)
         dc.set_material(0, mic)
         setp(dc, cast_shadow=False)
+        # the backdrop is seen and captured by the sky light; it is not a surface for bounce light or reflection rays
+        setp(dc, affect_dynamic_indirect_lighting=False, affect_distance_field_lighting=False, visible_in_ray_tracing=False)
         dome.set_actor_label("Backdrop")
     else:
         note("no /Engine/BasicShapes/Sphere: no backdrop dome", True)
@@ -572,11 +586,11 @@ def stage_light():
     # sun: one soft key light
     su = LOOK.get("sun", {})
     sun = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000),
-                                     unreal.Rotator(roll=0.0, pitch=float(su.get("pitch", -52.0)), yaw=float(su.get("yaw", 215.0))))
+                                     unreal.Rotator(roll=0.0, pitch=float(su.get("pitch", -68.0)), yaw=float(su.get("yaw", 300.0))))
     sc = sun.light_component
     sc.set_mobility(movable)
     c = su.get("color", [1.0, 1.0, 1.0])
-    setp(sc, intensity=float(su.get("intensity_lux", 5.5)), light_source_angle=float(su.get("source_angle", 4.0)),
+    setp(sc, intensity=float(su.get("intensity_lux", 4.0)), light_source_angle=float(su.get("source_angle", 10.0)),
          cast_shadows=True)
     try:
         sc.set_light_color(unreal.LinearColor(c[0], c[1], c[2], 1.0))
@@ -685,10 +699,21 @@ def stage_queue():
         kinds = sorted(type(st).__name__ for st in cfg.get_all_settings())
         log("job %s: frames %d..%d, settings %s" % (job.get_editor_property("job_name"), a, b - 1, kinds))
         RESULT.setdefault("job_settings", kinds)
+    # The same queue as a manifest file under Saved/MovieRenderPipeline, which is what the editor's own "render in
+    # a new process" hands to -MoviePipelineConfig. It is the fallback if the queue could not be made as an asset.
+    # save_queue_to_manifest_file always writes QueueManifest.utxt, so each job's copy gets its own name.
     manifest = None
     try:
         res = unreal.MoviePipelineEditorLibrary.save_queue_to_manifest_file(queue)
-        manifest = res[1] if isinstance(res, tuple) else res
+        written = str(res[1] if isinstance(res, tuple) else res)
+        saved = os.path.abspath(str(unreal.Paths.project_saved_dir()))
+        src = written if os.path.isabs(written) else os.path.join(saved, "MovieRenderPipeline", os.path.basename(written))
+        if os.path.exists(src):
+            import shutil
+            shutil.copyfile(src, os.path.join(os.path.dirname(src), "%s.utxt" % qname))
+            manifest = "MovieRenderPipeline/%s.utxt" % qname
+        else:
+            note("the queue manifest was reported at %s but is not there" % written, True)
     except Exception as e:
         note("no queue manifest: %s" % str(e).splitlines()[0][:160], True)
     if as_asset:
