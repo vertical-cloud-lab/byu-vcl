@@ -13,7 +13,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | [`scene/`](scene) | The three.js scene: [`lab.js`](scene/lab.js) holds every position, size and caption; [`models.js`](scene/models.js) the simple models; [`main.js`](scene/main.js) the three views; [`capture.js`](scene/capture.js) the two-phone walk |
 | [`render.mjs`](render.mjs) | Renders all of them with headless Chrome |
 | [`recon_tour.mp4`](recon_tour.mp4), [`recon_tour.gif`](recon_tour.gif), [`recon_overview.png`](recon_overview.png), [`recon_plan.png`](recon_plan.png) | **The real room**, rebuilt as a point cloud from the two-phone walk of 30 November ([`recon/`](recon/README.md)). The fly-through follows the walk at 8× with both phones' frames inset. [`scene/recon.js`](scene/recon.js) draws it |
-| [`take2/`](take2/README.md) | **The second walk**, filmed the same day (right `ThrgsDuzFO0`, left `TAVhYo-cam0`) and rebuilt on its own. [`take2/tour.mp4`](take2/tour.mp4) follows that walk at 3×. [`take2/compare.jpg`](take2/compare.jpg) puts real frames beside the cloud rendered from the same pose |
+| [`take2/`](take2/README.md) | **The second walk**, filmed the same day (right `ThrgsDuzFO0`, left `TAVhYo-cam0`) and rebuilt on its own. [`take2/tour.mp4`](take2/tour.mp4) (55 s) follows that walk as a smooth fused mesh with no empty pixels, including the PiPER cell and the 3D printers, then orbits that corner. [`take2/compare.jpg`](take2/compare.jpg) puts real frames beside the mesh rendered from the same pose |
 
 ![Overview](overview.png)
 

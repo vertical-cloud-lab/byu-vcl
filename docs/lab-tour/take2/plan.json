@@ -1,5 +1,5 @@
 [
- {"piece": "start", "kind": "walk", "t0": 5, "t1": 84, "speed": 3, "title": "CB154 in 3-D: from the door along the benches"},
+ {"piece": "start", "kind": "walk", "t0": 5, "t1": 84, "speed": 3, "title": "CB154 in 3-D: along the benches and shelves"},
  {"piece": "enclosure", "kind": "walk", "t0": 88, "t1": 117, "speed": 2.5, "title": "Inside the atomizer enclosure"},
  {"piece": "bench", "kind": "walk", "t0": 120, "t1": 128, "speed": 2, "title": "Out of the enclosure: the white benches"},
  {"piece": "corner", "kind": "walk", "t0": 134, "t1": 158, "speed": 2, "title": "The PiPER cell and the 3D printers"},

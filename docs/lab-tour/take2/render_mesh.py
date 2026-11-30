@@ -315,7 +315,8 @@ def main():
     enc = encoder(os.path.join(rdir, a.name), a.width, a.height, a.fps)
     nf = int(a.fade * a.fps / a.every)
     t_start = time.time()
-    stats, prev_tail, cur_shot, since = [], None, None, 0
+    stats, prev_tail, cur_shot, since, count = [], None, None, 0, 0
+    last = mid = None
     with mp.get_context('fork').Pool(a.workers, _init, (a.width, a.height, a.hfov, a.out)) as pool:
         for k, (img, empty) in enumerate(pool.imap(_render, jobs, chunksize=6)):
             job = jobs[k]
