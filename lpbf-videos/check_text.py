@@ -42,10 +42,11 @@ def ocr(png: Path, min_conf: float) -> list[tuple[str, float]]:
     return hits
 
 
-def sheet(tmp: Path, dst: Path, cols: int = 8):
+def sheet(tmp: Path, dst: Path, n: int, cols: int = 8):
     dst.parent.mkdir(parents=True, exist_ok=True)
+    rows = max(1, -(-n // cols))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "1", "-i", str(tmp / "f_%05d.png"), "-vf",
-                    f"scale=320:-2,tile={cols}x{cols * 2}:padding=3:color=white", "-frames:v", "1", str(dst)], check=True)
+                    f"scale=320:-2,tile={cols}x{rows}:padding=3:color=white", "-frames:v", "1", str(dst)], check=True)
 
 
 def main():
@@ -71,7 +72,7 @@ def main():
                 t = (k + 0.5) * a.every
                 print(f"  {t:7.1f} s: " + ", ".join(f"{w} ({c:.0f})" for w, c in hits), flush=True)
         if a.sheet:
-            sheet(tmp, a.sheet)
+            sheet(tmp, a.sheet, len(pngs))
         print(f"{a.video.name}: {len(pngs)} frames read, {found} with OCR hits", flush=True)
 
 

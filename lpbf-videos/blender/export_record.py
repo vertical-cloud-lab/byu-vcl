@@ -1,7 +1,7 @@
 """Exports a recorded scene (lpbfvid/record.py) with its animation, for Unreal Engine 5 or any other 3-D tool.
 
     blender -b -P blender/export_record.py -- RECORD_DIR OUT.usdc [--fbx OUT.fbx] [--glb OUT.glb] [--blend OUT.blend]
-                                                                   [--end N]
+                                                                   [--end N] [--max-variants K]
 
 The animation is the stage-1 video's own, frame for frame: every machine keeps its geometry and every camera move
 stays as it was.
@@ -16,6 +16,9 @@ stays as it was.
     engine's own materials.
   * Left out: point clouds (powder streams, sparks), which stage 1 draws as particles, and colour changes over time
     (the melt's glow). Redo those as engine effects.
+  * An actor whose mesh is rebuilt more than K times (default 6) keeps only its K longest-held shapes, each shown
+    until the next: PR 318's multi-doser re-meshes its chain carousel as it indexes, and the strip curtains bend as a
+    robot passes, hundreds of shapes each. The export then steps between rest poses; animate those in the engine.
 
 No text or logos are in any record (the stage-1 scripts leave them out before anything is drawn).
 """
@@ -35,11 +38,11 @@ def args():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if len(a) < 2:
         raise SystemExit(__doc__)
-    o = dict(rec=a[0], usd=a[1], fbx=None, glb=None, blend=None, end=None)
+    o = dict(rec=a[0], usd=a[1], fbx=None, glb=None, blend=None, end=None, max_variants=6)
     i = 2
     while i < len(a):
-        k = a[i].lstrip("-")
-        o[k] = int(a[i + 1]) if k == "end" else a[i + 1]
+        k = a[i].lstrip("-").replace("-", "_")
+        o[k] = int(a[i + 1]) if k in ("end", "max_variants") else a[i + 1]
         i += 2
     return o
 
@@ -147,7 +150,7 @@ def clean(s):
 
 col = bpy.data.collections.new(NAME)
 S.collection.children.link(col)
-n_obj = n_anim = n_keys = 0
+n_obj = n_anim = n_keys = n_capped = 0
 for ai, a in enumerate(idx["actors"]):
     if a.get("kind") == "points" or not a["meshes"]:
         continue
@@ -157,6 +160,14 @@ for ai, a in enumerate(idx["actors"]):
     vis = a.get("vis") or []
     vf = np.array([v[0] for v in vis]) if vis else np.array([0])
     variants = [v for v in a["meshes"] if v[0] < NF]
+    if len(variants) > O["max_variants"]:
+        ends = [v[0] for v in variants[1:]] + [NF]
+        held = [e - v[0] for v, e in zip(variants, ends)]
+        keep = sorted(sorted(range(len(variants)), key=lambda i: -held[i])[:O["max_variants"]])
+        if keep[0] != 0:                                   # the first shape stays, so the actor shows from its start
+            keep = [0] + keep[1:]
+        variants = [variants[i] for i in keep]
+        n_capped += 1
     for vi, (f0, k) in enumerate(variants):
         f1 = variants[vi + 1][0] if vi + 1 < len(variants) else NF
         me = mesh(k)
@@ -235,7 +246,8 @@ R_ = np.array(rows, float)
 key(cam, "location", R_[:, 0], R_[:, 1:4])
 key(cam, "rotation_quaternion", R_[:, 0], R_[:, 4:8])
 key(cam_data, "lens", R_[:, 0], R_[:, 8:9])
-print(f"{NAME}: {n_obj} objects ({n_anim} animated, {n_keys} keys), {len(MESH)} meshes, camera {len(R_)} keys, "
+print(f"{NAME}: {n_obj} objects ({n_anim} animated, {n_keys} keys), {len(MESH)} meshes ({n_capped} actors capped "
+      f"at {O['max_variants']} shapes), camera {len(R_)} keys, "
       f"{NF} frames at {FPS} fps, built in {time.time() - t0:.0f} s", flush=True)
 
 
