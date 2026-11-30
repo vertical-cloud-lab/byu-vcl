@@ -61,8 +61,9 @@ rescaled it. `check.py` proves that correction for five such importers.
   soft sun. Lumen for bounced light and reflections.
 - **Surfaces.** Roughness and metalness from the hints recorded with each part (the printer's material keys,
   PR 441's own values for the room); see-through parts are real translucent surfaces.
-- **Left out:** the dark outline lines `render_build.py` draws along feature edges in video 1. They are a drawing
-  device of the stage-1 look. Unreal shades the same edges with light.
+- **Left out:** line-only items, which is what the dark outline lines `render_build.py` can draw along feature
+  edges in video 1 are. They are a drawing device of the stage-1 look; Unreal shades the same edges with light.
+  (The recordings of 2026-11-30 contained none: `skipped_lines` is 0 in every `index.json`.)
 - **Drawn differently:** a recorded point cloud (powder, spray) is one small tetrahedron per point.
 - **Meshes that change every frame.** PR 318's multi-doser is recorded as merged meshes whose vertices move.
   `cook.py` cuts them into rigid pieces with transform keys (see its docstring); `check.py` checks every piece
