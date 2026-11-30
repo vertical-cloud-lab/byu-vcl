@@ -370,6 +370,30 @@
     "notified_subscribers": false
    }
   ],
+  "floorspace/floorspace_textfree.mp4": [
+   {
+    "id": "48jN5vFpz6w",
+    "sha256": "1b6065ce3d8aef86b3f718ec0ac0f3d2d3c22ac04690e6939fe86cb48f27b611",
+    "bytes": 32542791,
+    "commit": "f0d7171",
+    "uploaded": "2026-11-30T15:48:55Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
+    "notified_subscribers": false
+   }
+  ],
+  "floorspace/floorspace_textfree_silent.mp4": [
+   {
+    "id": "GzBlGIG0HOI",
+    "sha256": "d117cb8f7960629445f5a7c2e3416b081868944e6194642a90d86fb2d44483a0",
+    "bytes": 30132177,
+    "commit": "f0d7171",
+    "uploaded": "2026-11-30T15:49:02Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
+    "privacy": "unlisted",
+    "notified_subscribers": false
+   }
+  ],
   "instruments/cubxl_corrosion.mp4": [
    {
     "id": "nUf68Kl3kdk",

@@ -16,8 +16,10 @@ Two cuts of one picture: narrated (the preview's lines f1-f9, levelled as before
     python -m twin.video.floorspace_textfree final    # out/floorspace/floorspace_textfree{,_silent}.mp4 (needs
                                                       # /tmp/fs3d/lab3d.mp4, floorspace3d.py's renders)
     python -m twin.video.floorspace_textfree mux      # the two cuts again from /tmp/fstf/video.mp4 (picture copied)
+    python -m twin.video.floorspace_textfree mux out/floorspace/floorspace_textfree_silent.mp4   # the narrated cut
+                                                      # from the committed silent one
     python -m twin.video.floorspace_textfree sheet    # out/floorspace/sheet_textfree.png
-    python -m twin.video.floorspace_textfree meta COMMIT
+    python -m twin.video.floorspace_textfree meta COMMIT [NARRATED_VIDEO_ID]
 """
 from __future__ import annotations
 
@@ -244,32 +246,40 @@ def final():
     mux(cut, vid, n)
 
 
-def mux(cut: CutTF | None = None, vid: Path = TMP / "video.mp4", n: int | None = None):
-    """The two cuts from the encoded picture (the picture copied): narrated and silent; their subtitles and record."""
+def mux(cut: CutTF | None = None, vid: Path = TMP / "video.mp4", n: int | None = None, outd: Path = OUTD):
+    """The two cuts from one encoded picture, copied: narrated and silent; their subtitles and record. vid can be the
+    committed silent cut, whose picture is the narrated cut's: `mux out/floorspace/floorspace_textfree_silent.mp4`
+    rebuilds the narrated cut from git alone (and leaves the silent one as it is)."""
     cut = cut or CutTF()
+    vid = Path(vid)
     n = n or int(round(cut.T * FPS))
+    TMP.mkdir(parents=True, exist_ok=True)
+    outd.mkdir(parents=True, exist_ok=True)
     wav = FC.audio(cut, TMP / "narration.wav")
-    out = OUTD / NARRATED
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+    out = outd / NARRATED
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
+                   check=True)
     # the silent cut: the same picture and a silent track of the same length, for a narrator's own voice
-    out2 = OUTD / SILENT
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-f", "lavfi", "-i",
-                    "anullsrc=channel_layout=stereo:sample_rate=48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
-                    "-shortest", "-movflags", "+faststart", str(out2)], check=True)
-    FC.srt(cut, OUTD / "floorspace_textfree.srt")
+    out2 = outd / SILENT
+    if vid.resolve() != out2.resolve():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-f", "lavfi", "-i",
+                        "anullsrc=channel_layout=stereo:sample_rate=48000", "-map", "0:v:0", "-map", "1:a:0", "-c:v",
+                        "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out2)],
+                       check=True)
+    FC.srt(cut, outd / "floorspace_textfree.srt")
     rec = dict(files=dict(narrated=out.name, silent=out2.name), seconds=cut.T, frames=n, fps=FPS, size=[1920, 1080],
                render_fps_3d=15, built_from="the preview's code (floorspace_cut.Cut) with floorspace_textfree.CutTF's "
                                             "overlays and plans",
                words_on_screen=sorted(WORDS),
                cut=dict(lines=cut.cut_lines, from_s=round(cut.T, 1), to_s=PH["end"],
                         why="Emerald Cloud Lab's beat (f10) was a text panel alone"),
-               bars=dict(px_per_m2=BAR_K, parts={n: dict(whole_m2=w, machine_block_m2=m)
-                                                  for n, (w, m) in cut.bar_parts().items()}),
+               bars=dict(px_per_m2=BAR_K, parts={name: dict(whole_m2=w, machine_block_m2=m)
+                                                  for name, (w, m) in cut.bar_parts().items()}),
                beats={k: round(v, 2) for k, v in cut.beats().items()},
                lines=[dict(id=ln["id"], t0=round(ln["t0"], 2), t1=round(ln["t1"], 2), text=ln["text"])
                       for ln in cut.lines], phases=PH)
-    (OUTD / "floorspace_textfree.json").write_text(json.dumps(rec, indent=1) + "\n")
+    (outd / "floorspace_textfree.json").write_text(json.dumps(rec, indent=1) + "\n")
     print("wrote", out, out2, flush=True)
 
 
@@ -320,14 +330,15 @@ def sheet():
     print("wrote", OUTD / "sheet_textfree.png")
 
 
-def meta(commit: str):
+def meta(commit: str, narrated_id: str | None = None):
+    """Both cuts' YouTube metadata; the silent one links the narrated one once it is up (narrated_id)."""
     cut = CutTF()
     c, r, v = (cut.rows[n] for n in ("conventional", "robots", "vertical"))
     cp = cut.cap
     fl, vv, pc = cp["same_capacity"]["flat"], cp["same_capacity"]["vertical"], cp["percent"]
-    body = f"""The only words on screen name the layouts. The same equipment (today's 43 instruments) laid out four ways: a conventional lab, the same floor plan automated, automated and laid out for robots, and the vertical lab. Then the same capacity (the two Shuttles' 45 trays) laid out flat beside the vertical lab. Each bar under a plan is that layout's floor area, all at one scale; blue is the floor machines' block, the same in the vertical lab and both layouts for robots. Design layouts, not built labs.
+    body = f"""The same equipment (today's 43 instruments) laid out four ways: a conventional lab, the same floor plan automated, automated and laid out for robots, and the vertical lab. Then the same capacity (the two Shuttles' 45 trays) laid out flat beside the vertical lab. Each bar under a plan is that layout's floor area, all at one scale; blue is the floor machines' block, the same in the vertical lab and both layouts for robots. Design layouts, not built labs.
 
-The figures behind it: {c['area_sqft']:,} sq ft conventional, {r['area_sqft']:,} laid out for robots, {v['area_sqft']:,} vertical ({pc['vertical_vs_conventional']} % and {pc['vertical_vs_robots']} % less); for the same capacity, {fl['area_sqft']:,} sq ft flat against {vv['area_sqft']:,} ({pc['vertical_vs_flat_capacity']} % less; {vv['positions_per_1000_sqft']:.1f} against {fl['positions_per_1000_sqft']:.1f} tray positions per 1,000 sq ft).
+The figures behind it (not on screen): {c['area_sqft']:,} sq ft for the conventional lab, {r['area_sqft']:,} laid out for robots and {v['area_sqft']:,} for the vertical lab, which needs {pc['vertical_vs_conventional']} % less floor than the conventional lab and {pc['vertical_vs_robots']} % less than the layout for robots. For the same capacity, {fl['area_sqft']:,} sq ft laid out flat against the vertical lab's {vv['area_sqft']:,}: {pc['vertical_vs_flat_capacity']} % less, {vv['positions_per_1000_sqft']:.1f} against {fl['positions_per_1000_sqft']:.1f} tray positions per 1,000 sq ft.
 
 The version with the numbers on screen: https://www.youtube.com/watch?v=RCcNL1mthBE
 
@@ -335,12 +346,13 @@ Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/{commit}/vert
     tags = ["vertical lab", "self-driving lab", "lab automation", "floor space", "Kardex", "MiR250"]
     for fn, title, extra in (
             ("youtube_meta_textfree.json", "Floor space: four labs, the same equipment and the same capacity "
-                                           "(no on-screen text, narrated)",
+                                           "(labels only, narrated)",
              "Narration: Kokoro v1.0 (open weights), voice af_heart. "),
             ("youtube_meta_textfree_silent.json", "Floor space: four labs, the same equipment and the same capacity "
-                                                  "(no on-screen text, silent)",
-             "Silent, for a narrator's own voice: the same picture as the narrated cut. ")):
-        desc = (f"A preview segment for review (unlisted), with no on-screen text. {extra}" + body)
+                                                  "(labels only, silent)",
+             "Silent, for a narrator's own voice: the same picture as the narrated cut" +
+             (f" (https://www.youtube.com/watch?v={narrated_id}). " if narrated_id else ". "))):
+        desc = (f"A preview segment for review (unlisted), with no on-screen text but the layouts' names. {extra}" + body)
         js = dict(title=title, description=desc, tags=tags, categoryId="28", privacy="unlisted", commit=commit)
         (OUTD / fn).write_text(json.dumps(js, indent=1) + "\n")
         print("wrote", OUTD / fn)
@@ -351,12 +363,12 @@ if __name__ == "__main__":
     if cmd == "final":
         final()
     elif cmd == "mux":
-        mux()
+        mux(vid=Path(sys.argv[2]) if sys.argv[2:] else TMP / "video.mp4")
     elif cmd == "stills":
         stills([float(v) for v in sys.argv[2:]])
     elif cmd == "sheet":
         sheet()
     elif cmd == "meta":
-        meta(sys.argv[2] if sys.argv[2:] else "HEAD")
+        meta(sys.argv[2] if sys.argv[2:] else "HEAD", sys.argv[3] if sys.argv[3:] else None)
     else:
         raise SystemExit(__doc__)

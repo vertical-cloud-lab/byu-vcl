@@ -276,6 +276,76 @@ min), and the cut with its overlays and plans in 2-3 min. The packages are the R
 loader) and `python-fcl` (the arm's collision checks) are easy to miss, and without `python-fcl` `robot.py` falls back
 to straight joint moves, which changes the arms' paths.
 
+## The text-free cuts
+
+Sterling, on PR 406 (2026-11-30): the same video without the explainer text. No titles, captions, panels, numbers,
+areas, percentages, tables, axis labels, legends or end card; only large labels naming each layout, when the rooms are
+first shown and in the side-by-side; the visuals that carry the comparison without numbers kept, the 3-D part as it
+is, and a beat that only made sense through its text carried by the picture or trimmed. Two cuts, one with the
+existing narration and one silent (he may narrate it himself), both uploaded unlisted as new videos.
+
+- **Narrated:** [48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w), **unlisted** (2:09.6, from commit
+  f0d7171; `out/youtube.json`, key `floorspace/floorspace_textfree.mp4`).
+- **Silent:** [GzBlGIG0HOI](https://www.youtube.com/watch?v=GzBlGIG0HOI), **unlisted** (the same picture and a silent
+  track; key `floorspace/floorspace_textfree_silent.mp4`).
+- **The silent cut's file is committed** (`out/floorspace/floorspace_textfree_silent.mp4`, 30 MB), for a narrator's
+  own voice. Its picture is the narrated cut's, stream for stream, so `python -m twin.video.floorspace_textfree mux
+  out/floorspace/floorspace_textfree_silent.mp4` rebuilds the narrated cut from git alone (checked: the same video and
+  audio MD5s as the uploaded file). The narrated file is on YouTube only, its sha256 in `out/youtube.json`, as the
+  preview's is.
+- The record is [`out/floorspace/floorspace_textfree.json`](../out/floorspace/floorspace_textfree.json), the contact
+  sheet [`out/floorspace/sheet_textfree.png`](../out/floorspace/sheet_textfree.png), the narrated cut's subtitles
+  `out/floorspace/floorspace_textfree.srt`. `twin/video/floorspace_textfree.py` (`CutTF`, a subclass of the preview's
+  `Cut`) draws it; the preview's code is unchanged.
+
+![Contact sheet of the text-free cut](../out/floorspace/sheet_textfree.png)
+
+**The only words on screen** (`floorspace_textfree.WORDS`; a test draws every half second of the cut and checks that
+nothing else is drawn, and no digit):
+
+- in the 3-D part, top left, 56 px: *Conventional lab*, *Automated, same floor plan*, *Vertical lab*, each out and the
+  next in at its phase change; from 1:10, *Conventional lab* again on the old floor, in the middle of the strip of it
+  that is on screen south of the vertical lab, until the cross-fade;
+- in the side-by-side: the rows, *Same equipment* and *Same capacity* (52 px), and each plan, *Conventional lab*,
+  *Automated, same floor plan*, *Automated, laid out for robots*, *Vertical lab*, *Shuttle trays, laid out flat* and
+  *Vertical lab* (44 px, two lines where a plan is narrow).
+
+On a phone held sideways a 1080p frame is about 0.07 mm a pixel, so 44 px is a 3 mm label. The plans keep the
+preview's scale (the first row's four plans across the frame set it); the space the text took holds the labels and
+the bars.
+
+**What carries the numbers now** (all plain shapes):
+
+- **A bar under each plan,** as long as its floor area at one scale for all six (1 px per m²; every bar ends inside its
+  plan's width). The first row's bars grow in at 1:29, the second row's at 1:44. Grey is the whole floor.
+- **From 1:53 (f9),** the bars of the four layouts that have the floor machines' block (the layout for robots, the
+  vertical lab twice, the trays laid out flat) turn blue for the block, 241.5 m² in all four, and tan for the rest;
+  the conventional and same-plan bars stay grey, as their rooms mix machines and benches. The blue is the plans' own
+  floor-machine blue.
+- **A green outline** around the plan and bar the narration is on: the vertical lab (f8), the layout for robots
+  (f11's first sentence), the vertical lab in the second row (f11's second).
+- **Trimmed:** Emerald Cloud Lab's beat (2:07-2:18, f10) was a text panel alone, with nothing in the picture to carry
+  it, so the cut ends 2.5 s after f9, at 2:09.6. The narrated cut has the preview's lines f1-f9, levelled the same way;
+  f10 is out with its beat. Not transcribed again (the recordings are the preview's, heard back then); the track was
+  checked for placement instead: speech in each line's window (-15 to -20 dB RMS), silence between (below -117 dB),
+  -16.0 LUFS integrated, -1.5 dBTP.
+- **Taken out with nothing in their place:** the title, the area panel and its count-down, the "unchanged" and -29 %
+  tags, the rules boxes, the room labels, the automation panel, the aisle and Shuttle captions, the area figures under
+  the plans and their tags, the legend, the second row's sub-line and the "where the floor goes" chart's labels and
+  numbers (its bars are the ones under the plans now). The narration still says the numbers.
+
+| Time | What happens |
+|---|---|
+| 0:00-1:23 | The preview's 3-D, frame for frame, with only the layout's name top left (and the old footprint's, from 1:10) |
+| 1:23-1:29 | Cross-fade to the plan; the first row comes in, with *Same equipment* and each layout's name |
+| 1:29-1:36 | The first row's bars; the vertical lab outlined (f8) |
+| 1:36-1:42 | The layout for robots outlined (f11) |
+| 1:42-1:53 | The second row, *Same capacity*: the trays laid out flat and the vertical lab, their bars; the vertical lab outlined |
+| 1:53-2:09.6 | The floor machines' block in blue in four bars, the rest tan (f9), held to the end |
+
+**What it cost on the runner** (2026-11-30, 4 cores, Python 3.12, VTK 9.6.2): the scene built from nothing in 6.4 min
+(the tessellation then cached in `.cache/`), the 1,284 renders in 9.6-10.9 min on three workers side by side (each first building the scene from the cache, 3.1-3.3 min), and the cut in 1.9 min (one encode; both cuts muxed from it).
+
 ## Rebuilding it
 
 ```bash
@@ -287,7 +357,10 @@ python -m twin.video.floorspace_voice check  # heard back by faster-whisper
 TWIN_VIDEO_WORKERS=3 python -m twin.video.floorspace3d all     # /tmp/fs3d/lab3d.mp4: 1,284 renders
 python -m twin.video.floorspace_cut final    # out/floorspace/floorspace_preview.mp4, .srt, .json
 python -m twin.video.floorspace_cut sheet    # out/floorspace/sheet.png
-python -m pytest -q twin/tests/test_floorspace.py
+python -m twin.video.floorspace_textfree final   # the text-free cuts from the same renders: out/floorspace/
+                                                 # floorspace_textfree.mp4 (narrated), _silent.mp4, .srt, .json
+python -m twin.video.floorspace_textfree sheet   # out/floorspace/sheet_textfree.png
+python -m pytest -q twin/tests/test_floorspace.py twin/tests/test_floorspace_textfree.py
 ```
 
 For round 5's re-cut: `floorspace_cut.Cut().frame(t, base)` draws any moment of the segment (base: the 3-D render at t
