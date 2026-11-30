@@ -175,7 +175,8 @@ with the walker, both view cones and the path. The real walk takes about 15 minu
   the walk closes a loop. Enter the enclosure only with the atomizer idle, under its usual rules.
 - Keep the scene still: nobody else walking through, screens static, nothing running.
 - Linger on the [open questions](#open-questions-a-quick-look-in-the-room-would-settle-them) above: the
-  doser, the L-desk corner, the AirGradient, the dehumidifier on the roof and the transformer.
+  doser and the steel behind it, the table under the whiteboard, the AirGradient, the dehumidifier and exhaust
+  collar on the roof, the transformer, the stretch of wall between the enclosure and door 154-2, and the ceiling.
 - Finish where you started.
 
 The clap matters least of these. The lab is static, so the usual reconstruction tools (COLMAP, then a mesh or
@@ -199,13 +200,16 @@ gives true scale. It also pays off if something moves.
     show people (pixelated by the stream), so they are cited here, not copied into the repo.
   - Powder doser cam `picam-d1pr`, a broadcast every few hours from 07-30 to 11-24: what stands behind the doser on
     each date.
+  - The lab's other uploads: the 9/1 construction update (transformer, roof duct), the 9/29 dehumidifier video, and
+    the October–November atomizer runs (two argon cylinders from 10-21).
   - The enclosure camera's own broadcasts (10-01 to 11-09) have no thumbnails, so the 10/01 720p frame is still the
     only full view inside the enclosure.
 - **Camera match (added 30 November).** [`match.mjs`](match.mjs) renders the scene from a real camera's pose and lays
   that camera's frame over it, with the room's floor lines, the enclosure outline and every footprint drawn on top.
   It is how the PiPER cell's contents were placed against the live frame, and how the enclosure layout was checked
-  against the 10/01 frame. That lens has strong barrel distortion, so the frame is undistorted first (radial
-  k₁ ≈ −0.2 on the half-diagonal). It is also the tool to check this model against the two-phone walkthrough once
+  against the 10/01 frame. That lens has strong barrel distortion, so the frame is undistorted first (its last
+  argument, radial k₁ ≈ −0.2 on the half-diagonal). Even so, that frame only pins the enclosure's layout to about a
+  foot: the camera's exact pose isn't known, and the room has few straight edges in view to solve it from. It is also the tool to check this model against the two-phone walkthrough once
   that exists.
 - **Sizes.** Envelopes come from vendor specs where one exists, and the shapes between are simplified:
   - rePowder 1000 × 800 × 1600 mm (O&M manual);
@@ -230,6 +234,8 @@ node render.mjs                  # everything; or: node render.mjs overview | pl
 # camera match: x, y in feet (plan), h in metres, yaw in the plan (0 = page-right, 90 = page-down),
 # pitch < 0 looks down, vfov in degrees; hide=<station ids>; lines=0 drops the overlay lines
 node match.mjs photo.jpg out.png "x=4.15&y=17.65&h=2.06&yaw=218&pitch=-36&vfov=76&lines=0" 0.5
+node match.mjs ../images/stream-cam-picam-ot2-720p-2026-10-01.jpg out.png \
+  "x=13.8&y=10.1&h=2.6&yaw=224&pitch=-37&vfov=56&hide=roomcam" 0.6 - -0.2   # opacity, no side-by-side, k1
 ```
 
 **To move something,** edit its row in [`scene/lab.js`](scene/lab.js) and re-run.
