@@ -130,9 +130,11 @@ if (want.includes('recon')) { // opt-in: needs recon/cloud.ply and recon/path.js
   const dir = path.join(ROOT, 'frames', 'recon');
   const t0 = await frames('walk', undefined, RFPS, dir, RECON);
   const input = ['-y', '-loglevel', 'error', '-framerate', String(RFPS), '-i', path.join(dir, 'f%05d.png')];
-  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    path.join(ROOT, 'recon_tour.mp4')]);
-  execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+  // a speckled cloud compresses badly: CRF 21 made a 118 MB file, so cap the rate (about 20 MB)
+  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-maxrate', '3.2M', '-bufsize', '6.4M',
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'recon_tour.mp4')]);
+  // GIF: the first 20 s only (the orbit and the start of the walk), 560 px at 6 fps, about 7 MB
+  execFileSync(FFMPEG, [...input, '-t', '20', '-vf', 'fps=6,scale=560:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'recon_tour.gif')]);
   console.log(`recon_tour.mp4, recon_tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
