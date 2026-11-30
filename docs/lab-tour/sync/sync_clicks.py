@@ -193,7 +193,7 @@ def frame_pts(path):
     return np.sort([float(v.strip(',')) for v in out.split() if v.strip(',') not in ('', 'N/A')])
 
 
-def plot(path, xa, xb, model, rows, fitd, marks):
+def plot(path, xa, xb, model, rows, fitd, marks, final=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -243,6 +243,8 @@ def plot(path, xa, xb, model, rows, fitd, marks):
     ax = fig.add_subplot(gs[1, :])
     if fitd is not None and len(rows):
         icpt, slope, ok = fitd
+        if final is not None:  # draw the line the answer used, which may be the click marks'
+            icpt, slope = final[0], final[1]
         t = rows[:, 0]
         y = (rows[:, 1] - icpt) * 1e3
         if (~ok).any():
@@ -250,7 +252,8 @@ def plot(path, xa, xb, model, rows, fitd, marks):
         ax.plot(t[ok] / 60, y[ok], 'o', color=ink2, mec='white', ms=7, label='20 s window of room sound')
         tl = np.array([0, len(xa) / SR])
         ax.plot(tl / 60, slope * tl * 1e3, color=ink, lw=2,
-                label=f'straight line: drift {slope * 1e6:+.1f} ppm')
+                label=f"{'line through the click marks' if final and 'click' in final[2] else 'straight line'}: "
+                      f"drift {slope * 1e6:+.1f} ppm")
         for m in marks:
             ax.plot(m['_t'] / 60, (m['_lag'] - icpt) * 1e3, 'D', color=ink, mec='white', ms=10)
             ax.annotate(f"{m['where']} clicks", (m['_t'] / 60, (m['_lag'] - icpt) * 1e3), xytext=(8, 8),
@@ -370,7 +373,7 @@ def main():
         out['pairs'] = {'file': f'{args.out}_pairs.csv', 'rows': kept, 'every_nth_frame_of_a': args.pairs}
     with open(f'{args.out}.json', 'w') as fh:
         json.dump(out, fh, indent=1)
-    plot(f'{args.out}.png', xa, xb, model, rows, fitd, marks)
+    plot(f'{args.out}.png', xa, xb, model, rows, fitd, marks, (icpt, slope, method))
     print(json.dumps({k: out[k] for k in ('offset_s', 'drift_ppm', 'method', 'windows', 'marks', 'warnings')}, indent=1))
 
 
