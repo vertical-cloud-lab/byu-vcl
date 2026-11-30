@@ -11,9 +11,11 @@ re-rendering. Upload it to YouTube unlisted ..."
 
 - The cut: [`out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4`](../out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4),
   1:14 (73.7 s), 1280 × 720 at 30 fps, silent: ten shots and an end card, with no title card. On YouTube,
-  **unlisted**, subscribers not notified: [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) (uploaded
-  2026-11-30, processed in HD). Its record (each
-  shot's source seconds, the MP4's sha256, the upload) is [`overview.json`](../out/highlight/2026-11-30-overview/overview.json),
+  **unlisted**, subscribers not notified: [NEWID](https://www.youtube.com/watch?v=NEWID) (uploaded 2026-11-30), with
+  the closing shot re-rendered (below). The first upload, [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo),
+  has the cropped time-lapse; it is still unlisted, since this run's upload token can't change a video's privacy
+  (`youtube/README.md`: that takes `@claude-youtube` or YouTube Studio). Its record (each
+  shot's source seconds, the MP4's sha256, both uploads) is [`overview.json`](../out/highlight/2026-11-30-overview/overview.json),
   and the description as uploaded is [`youtube_description.txt`](../out/highlight/2026-11-30-overview/youtube_description.txt).
 - The stills: [`stills/`](../out/highlight/2026-11-30-overview/stills/), one 1280 × 720 PNG per shot, each the cut's
   own frame with its band, side by side in [`overview_sheet.png`](../out/highlight/2026-11-30-overview/overview_sheet.png).
@@ -32,7 +34,59 @@ re-rendering. Upload it to YouTube unlisted ..."
 | 7 | 0:38 | [1:00:05](https://youtu.be/YWbplBXPC84?t=3605) | **Machining and tensile** · tensile tester and its heated chamber |
 | 8 | 0:45 | [1:04:54](https://youtu.be/YWbplBXPC84?t=3894) | **Sample prep** · grinder-polisher |
 | 9 | 0:52 | [1:07:16](https://youtu.be/YWbplBXPC84?t=4036) | **Characterization** · tabletop electron microscope |
-| 10 | 0:58 | [1:30:37-1:30:48](https://youtu.be/YWbplBXPC84?t=5437) | **The whole lab at speed** · a modelled year, month by month |
+| 10 | 0:58 | rendered (`overview_speed.py`), 11.2 s | **The whole lab at speed** · the arms at work between the stations and the lift modules |
+
+### The closing shot, re-rendered
+
+Sterling on PR #390 (2026-11-30): "the closing 'whole lab at speed' shot has a bad view angle. The crop of round
+16's time-lapse is a close, enlarged corner: the lift modules are cut off at the top right and the viewer can't take
+in the lab as a whole ... Re-render that shot from the scene code rather than cropping the long-form: a wide,
+elevated three-quarter view like the opening fly-through, with both lift modules fully in frame and the stations
+around them. A slow orbit or push-in is fine. The arms on their mobile bases should visibly move between stations
+and the lift modules during it, sped up. No counters, panels or figures in frame; the caption bar stays as it is.
+Render natively at 1280 × 720 (no upscaled crop), check its frames for collisions, and keep it about the same length
+(~10 s)."
+
+- **The render:** [`overview_speed.py`](../overview_speed.py) ->
+  [`speed_render.mp4`](../out/highlight/2026-11-30-overview/speed_render.mp4), 11.2 s (the shot it replaces was
+  11.2 s, so every chapter stamp stays), 1280 × 720 drawn at 30 fps, no text on it. `highlight_overview.py` lays the
+  band on it as on the other shots. Its record, with the camera, the timeline and the audit's totals, is
+  [`speed_render.json`](../out/highlight/2026-11-30-overview/speed_render.json).
+- **The lab** is the set-up movie's (`setup_lab.build`): both Shuttles, every floor machine, the cable trays and drops,
+  the three units. The Shuttles are clad, as in the set-up movie's closing orbit, which is the overview's opening
+  shot. Only trays B and L, the two the shot presents, are loaded (`VLAB_ONLY_TRAYS=BL`); the cladding hides the rest.
+- **The camera** orbits from the south-east, near where the opening's fly-through ends, round to nearly due south:
+  azimuth -60° to -86°, 36° to 34° up, 33.2 m to 32.2 m from a point between the Shuttles and the aisle. Both
+  Shuttles are whole in every frame. It was chosen from stills of six candidate views. A push-in to 29 m cut the
+  Shuttles' tops off at the end, and the first render left them only 13-20 px under the frame's top, so the final
+  orbit is a little wider.
+- **What moves,** at four times the speeds the other clips draw (the MiR250 at 1.5 m/s, 60°/s turning on the spot;
+  each arm move 0.55 s):
+  - Unit 1 starts at Shuttle 1 with tray B presented, its gripper over the tray's vial rack. It moves along the rack
+    and parks, and tray B goes back. The unit then drives out down the gap between the Shuttles to the aisle's north
+    lane and east to the Aconity MIDI, and backs into its dock. There it does a camera check on the dock's target
+    post and a reach to the machine, then drives round to the DED's dock on the south row.
+  - Unit 2 starts at the wire EDM, hidden behind it from this side, and backs out east. It crosses to the aisle's
+    south lane, drives west and turns up the gap between the Shuttles. It drives forwards into Shuttle 2's dock as
+    tray L comes to the opening, makes three reaches into tray L and parks. Tray L goes back, and the unit backs out
+    and heads for the fume hood.
+  - Unit 3, the floor cleaner, stays on its charger.
+  - Every dock, approach and pivot spot is the one `setup_lab.py fit` checks (`out/tray_plan.json`). The two units
+    pass each other on lanes 1.2 m apart. Each arm move is planned against the scene as it stands when the move
+    starts (`robot.joint_to`).
+- **The collision check** ran on every one of the 336 frames, in the same pass as the render (`collide.Auditor`,
+  round 11's strict rules). It checks the arms against everything visible, and every moving group (MiR250s, trays,
+  shutters) against everything else. The result is in [`out/collisions/overview_speed.json`](../out/collisions/overview_speed.json): **no frame
+  with an arm in collision, and no new contact among the moving groups** (253 of the 336 frames had something
+  moving).
+  - The first render's audit found 14 frames. Unit 1's gripper went up to 25 mm into tray B's chain carousel: the
+    reach went 230 mm into the tray, where the 731 mm carousel stands. It now reaches over the vial rack, 60 mm in
+    from the tray's front edge, where the chapters pick from.
+  - In that first render, each unit's mast camera also caught Shuttle 1's touch panel for one frame (25 mm, then
+    6 mm). The camera is 1.69 m up at the MiR's rear right corner, and the panel is on the opening's right post at
+    header height. It happened while the unit turned to face south at the pivot spot between the Shuttles. The units
+    now turn to face north there and back out south, so the mast swings away from the Shuttles. `setup_lab.py fit`
+    checks the pivot with the MiR's footprint only, so it doesn't see the mast.
 
 **How the shots were chosen.**
 - **The opening** is the closing fly-through of round 16's set-up chapter: both Shuttles, the stations around them,
@@ -46,9 +100,10 @@ re-rendering. Upload it to YouTube unlisted ..."
 **What it leaves out:**
 - **What the cut adds has no numbers.** The captions name the station and the kind of instrument: no model names, no
   figures. The twin, the real-lab footage and the "what's new" shots are all left out.
-- **The time-lapse's counters are cropped out.** Its frame is mostly counters and panels: made so far, upkeep, a chart.
-  The cut shows only its 3-D view, the 820 × 461 px left of the panels, scaled 1.56× to fill the frame. It ends before
-  the long-form's "first year" card.
+- **The closing shot is a render, with nothing drawn on it** (above). The first upload cropped round 16's time-lapse
+  to its 3-D view instead, the 820 × 461 px left of its counters scaled 1.56×: a close corner with the Shuttles cut
+  off. Its caption, "a modelled year, month by month", went with it: the render is about 45 s of the lab's time at
+  four times speed, not a year.
 - **The station shots keep round 16's picture as it was.** That includes the small status panel at the top left, and
   on atomize the landing-point schematic, which have a few readings (a balance, a chamber pressure). Taking them out
   would need a re-render.
@@ -59,6 +114,7 @@ re-rendering. Upload it to YouTube unlisted ..."
 cd vertical-lab
 ssh -D 127.0.0.1:1080 -N -f "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME"   # or any lab Pi this run can reach
 python3 highlight_overview.py fetch            # into $HIGHLIGHT_CACHE (default /tmp/vertical_lab_highlight)
+xvfb-run -a python3 overview_speed.py          # the closing shot: speed_render.mp4, out/collisions/overview_speed.json
 python3 highlight_overview.py sheets           # 2 fps contact sheets of each window
 python3 highlight_overview.py bandscan         # each band_top should cover the long-form's band
 python3 highlight_overview.py build            # out/highlight/2026-11-30-overview/

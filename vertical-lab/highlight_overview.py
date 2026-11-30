@@ -20,8 +20,18 @@ frame-exact windows), `sheets`, the encoder and the long-form's band style. What
   frame and scaled to fill it (`crop`), and the long-form's "first year" card is left out.
 - **No title card**: the first shot names the lab. A short end card says what the video is and links the full one.
 
+**The closing shot is rendered, not cut** (Sterling, PR #390, 2026-11-30: "the closing 'whole lab at speed' shot has a
+bad view angle. The crop of round 16's time-lapse is a close, enlarged corner ... Re-render that shot from the scene
+code rather than cropping the long-form: a wide, elevated three-quarter view like the opening fly-through, with both
+lift modules fully in frame ... The arms on their mobile bases should visibly move between stations and the lift
+modules during it, sped up. No counters, panels or figures in frame; the caption bar stays as it is. Render natively
+at 1280 x 720"). `overview_speed.py` renders it from the set-up movie's lab, with no text on it, into this edition's
+folder (`speed_render.mp4`); the shot (`render`) takes it from there, and the band goes on as on the others. The first
+upload (-TYKu-9WcVo) had the crop; its shot table is in git history (82c769a).
+
     ssh -D 127.0.0.1:1080 -N -f <user>@<pi>                           # any lab Pi this run can reach
     python3 highlight_overview.py fetch --proxy socks5h://127.0.0.1:1080
+    xvfb-run -a python3 overview_speed.py                              # the closing shot, rendered and checked
     python3 highlight_overview.py sheets                               # 2 fps contact sheets, to set in/out points
     python3 highlight_overview.py bandscan                             # each band covers the long-form's own band
     python3 highlight_overview.py build                                # -> out/highlight/2026-11-30-overview/
@@ -76,8 +86,9 @@ SHOTS = [
          title="Sample prep", caption="grinder-polisher"),
     dict(key="characterize", t0=4036.0, t1=4043.0, still=4040.0,
          title="Characterization", caption="tabletop electron microscope"),
-    dict(key="speed", t0=5437.0, t1=5448.2, still=5444.0, crop=(0, 136, 820, 461),
-         title="The whole lab at speed", caption="a modelled year, month by month"),
+    # rendered (overview_speed.py), not cut: t0/t1/still are seconds of the render
+    dict(key="speed", render="speed_render.mp4", t0=0.0, t1=11.2, still=3.6,
+         title="The whole lab at speed", caption="the arms at work between the stations and the lift modules"),
 ]
 BAND_TOP = HL.BAND_TOP
 
@@ -115,8 +126,18 @@ def shot_vf(s: dict) -> str:
     return ""
 
 
+def window(s: dict) -> tuple[Path, float]:
+    """The shot's source and the source time its first frame is at: a rendered clip, or highlight.py's window."""
+    if s.get("render"):
+        p = OUT / s["render"]
+        if not p.exists():
+            raise SystemExit(f"{p} missing: run `xvfb-run -a python3 overview_speed.py` first")
+        return p, 0.0
+    return HL.window(s)
+
+
 def part_shot(s: dict, tmp: Path) -> Path:
-    src, start = HL.window(s)
+    src, start = window(s)
     bp = tmp / f"band_{s['key']}.png"
     band(s).save(bp)
     dur = s["t1"] - s["t0"]
@@ -128,7 +149,7 @@ def part_shot(s: dict, tmp: Path) -> Path:
 
 
 def still(s: dict) -> Image.Image:
-    src, start = HL.window(s)
+    src, start = window(s)
     im = HL.frame(src, s["still"] - start)
     if s.get("crop"):
         x, y, w, h = s["crop"]
@@ -200,7 +221,9 @@ def build():
         "mp4_sha256": HL.sha256(mp4), "mp4_bytes": mp4.stat().st_size,
         "parts": [
             {"part": s["key"], "title": s["title"], "caption": s["caption"], "start_s": round(starts[i], 2),
-             "seconds": round(s["t1"] - s["t0"], 2), "src_s": [s["t0"], s["t1"]], "src_link": HL.url(SRC, s["t0"]),
+             "seconds": round(s["t1"] - s["t0"], 2),
+             **({"render": s["render"], "render_s": [s["t0"], s["t1"]], "script": "overview_speed.py"}
+                if s.get("render") else {"src_s": [s["t0"], s["t1"]], "src_link": HL.url(SRC, s["t0"])}),
              "still": f"stills/{i + 1:02d}_{s['key']}.png", "still_src_s": s["still"],
              **({"crop": list(s["crop"])} if s.get("crop") else {})}
             for i, s in enumerate(SHOTS)] + [
@@ -229,7 +252,8 @@ def description(rec: dict, commit: str) -> str:
               f"The full tour, station by station: https://www.youtube.com/watch?v={r16['id']}",
               "",
               f"Cut with https://github.com/{HL.REPO}/blob/{commit}/vertical-lab/highlight_overview.py from that "
-              "video as YouTube serves it.",
+              "video as YouTube serves it; the closing shot is rendered from the same 3-D lab with "
+              f"https://github.com/{HL.REPO}/blob/{commit}/vertical-lab/overview_speed.py",
               f"Code and notes: https://github.com/{HL.REPO}/tree/{commit}/vertical-lab",
               f"PR: https://github.com/{HL.REPO}/pull/390"]
     return "\n".join(lines)
@@ -280,7 +304,7 @@ def upload(privacy: str = "unlisted", notify: bool = False):
 
 def use_shots():
     """highlight.py's fetch, sheets and bandscan read its SHOTS: point them at these (all cut from round 16)."""
-    HL.SHOTS = [dict(s, src=SRC) for s in SHOTS]
+    HL.SHOTS = [dict(s, src=SRC) for s in SHOTS if not s.get("render")]
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
   720
  ],
  "fps": 30,
- "built": "2026-11-30T14:13:10Z",
+ "built": "2026-11-30T15:27:34Z",
  "source": {
   "video": "https://www.youtube.com/watch?v=YWbplBXPC84",
   "itag": "232",
@@ -16,8 +16,8 @@
   "pr": 318
  },
  "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/390 (2026-11-30)",
- "mp4_sha256": "7f12fc440ca92be77e078399a220c30702016aa9e1e9d7888f00abe4ed45e57b",
- "mp4_bytes": 13613665,
+ "mp4_sha256": "65193e35b9231c12443adfa48054f4c2b605eb22d599b69243fbaedda61f5ed4",
+ "mp4_bytes": 16157827,
  "parts": [
   {
    "part": "lab",
@@ -148,22 +148,17 @@
   {
    "part": "speed",
    "title": "The whole lab at speed",
-   "caption": "a modelled year, month by month",
+   "caption": "the arms at work between the stations and the lift modules",
    "start_s": 58.0,
    "seconds": 11.2,
-   "src_s": [
-    5437.0,
-    5448.2
+   "render": "speed_render.mp4",
+   "render_s": [
+    0.0,
+    11.2
    ],
-   "src_link": "https://youtu.be/YWbplBXPC84?t=5437",
+   "script": "overview_speed.py",
    "still": "stills/10_speed.png",
-   "still_src_s": 5444.0,
-   "crop": [
-    0,
-    136,
-    820,
-    461
-   ]
+   "still_src_s": 3.6
   },
   {
    "part": "end card",
