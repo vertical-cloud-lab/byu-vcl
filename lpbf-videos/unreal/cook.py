@@ -258,12 +258,18 @@ def main():
     anim: list[np.ndarray] = []
     cursor = 0
 
+    starts: dict[int, np.ndarray] = {}
+
     def push(arr):
         nonlocal cursor
         arr = np.asarray(arr, "<f8").ravel()
         anim.append(arr)
+        starts[cursor] = arr
         cursor += len(arr)
         return cursor - len(arr)
+
+    def anim_at(offset, n):
+        return starts[offset][:n]
 
     # ---- transform key sets, one per distinct group timeline
     xf_sets: dict[tuple, int] = {}
@@ -307,6 +313,7 @@ def main():
     mesh_of_hash: dict[str, str] = {}
     mesh_name: dict[tuple, str] = {}        # (record mesh k, kind, point radius) -> glb mesh name
     glb: list[tuple] = []
+    mesh_box: dict[str, tuple] = {}         # glb mesh name -> (min, max) in the mesh's own frame, mm
     point_mm = a.point_mm if a.point_mm is not None else float(look.get("point_radius_mm", 0.8))
 
     def mesh(k, kind, point_size):
@@ -331,6 +338,7 @@ def main():
             else:
                 mesh_of_hash[h] = f"m{len(glb):05d}"
                 glb.append((mesh_of_hash[h], pts, tri, nrm))
+                mesh_box[mesh_of_hash[h]] = (pts.min(0).astype(float), pts.max(0).astype(float))
         mesh_name[key] = mesh_of_hash[h]
         return mesh_name[key]
 
@@ -447,6 +455,18 @@ def main():
         if all(v[1] == 1 for v in o["vis"]) and len(o["vis"]) == 1:
             o["vis"] = None                                    # shown on every frame: no visibility track
 
+    # ---- where the scene is: the box around every object at its first key (Unreal's frame, cm), for the ground
+    lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
+    for o in objects:
+        m = xf_meta[o["xf"]]
+        k = anim_at(m["offset"], XF_STRIDE)
+        a0, a1 = mesh_box[o["mesh"]]
+        corners = np.array([[x, y, z] for x in (a0[0], a1[0]) for y in (a0[1], a1[1]) for z in (a0[2], a1[2])])
+        q = corners @ F * MM_TO_CM                                   # mesh-local, ideal frame
+        w = (q * k[13:16]) @ k[4:13].reshape(3, 3).T + k[1:4]
+        lo, hi = np.minimum(lo, w.min(0)), np.maximum(hi, w.max(0))
+    bounds = dict(min=[float(v) for v in lo], max=[float(v) for v in hi]) if objects else None
+
     # ---- camera
     cam = camera_keys(CAM)
     cam_offset = push(cam)
@@ -469,7 +489,7 @@ def main():
         units="keys: cm, left-handed, z up (Unreal); see ue/uemath.py", sensor=[SENSOR_HEIGHT * 16 / 9, SENSOR_HEIGHT],
         xf_stride=XF_STRIDE, cam_stride=CAM_STRIDE, calib=dict(mesh="calib", ideal=list(uemath.CALIB_IDEAL)),
         meshes=[m[0] for m in glb], triangles=tris, materials=materials, xf=xf_meta, objects=objects,
-        camera=dict(offset=cam_offset, count=int(len(cam))), cuts=cuts, look=look,
+        camera=dict(offset=cam_offset, count=int(len(cam))), cuts=cuts, bounds=bounds, look=look,
     )
     (out / "scene.json").write_text(json.dumps(scene, separators=(",", ":")))
     n_op = sum(1 for o in objects if o["kind"] == "opaque")
