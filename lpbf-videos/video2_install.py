@@ -2,7 +2,9 @@
 """Video 2 of issue #444: placing and installing the desktop LPBF printer in CB154, across from the atomizer.
 
 No text anywhere: no title, captions, labels or numbers. The room is PR 441's CB154, the printer is
-digital-alloy-lab PR 266's own model (lpbfvid.printer), both on the shared set (lpbfvid.stage).
+digital-alloy-lab PR 266's own model (lpbfvid.printer), both on the shared set (lpbfvid.stage). The printer goes
+where Sterling put it (2026-11-30): inside the atomizer enclosure, on a bench against the wall that faces the
+atomizer, its front to the atomizer across the aisle (stage.LAYOUT "enclosure").
 
     cd lpbf-videos
     export PATH=/tmp/bin:$PATH
@@ -13,17 +15,20 @@ digital-alloy-lab PR 266's own model (lpbfvid.printer), both on the shared set (
                                                                               # applied instantly, so the set is right)
 
 The beats:
-   1  CB154 from above, then down to the entrance side: the atomizer in its enclosure, the empty island across from it
-   2  the entrance door opens; the process module comes in on a lift table
-   3  it crosses the room: round the island's east end to the island's edge nearest the enclosure
-   4  the table rises to the island top, the module slides across, its levelling mounts settle, the table lowers
-   5  the rack and the gas module arrive the same way (fast); the table leaves and the door shuts
+   1  CB154 from above, then down to the entrance side: the atomizer in its enclosure, the empty bench across from it
+   2  the entrance door opens; the gas module comes in on a lift table
+   3  it crosses the room round the island's east end, goes in through the strip curtain of the enclosure's doorway,
+      turns on the spot and runs along the aisle to the bench
+   4  the table rises to the bench top, the module slides across and along the bench to the wall end, its levelling
+      mounts settle, the table lowers
+   5  the process module comes the same way and goes straight across beside it (seen close), then the rack (fast);
+      the table leaves and the door shuts
    6  connections, one at a time: KF bellows, argon line, O2 sample line, the process fibre from the rack
    7  the sliding guard door and its rail go on across the process and gas modules; the door is tried
-   8  services come down the closet wall beside the gas module: pump exhaust, argon, power
+   8  services come down the room's west wall, inside the enclosure, beside the gas module: pump exhaust, argon, power
    9  commissioning: a target plate goes in, the doors close, the chamber is pumped and back-filled with argon,
       and the laser draws the 11 x 11 scan-field grid on the target
-  10  pull back: the installed printer, the atomizer across the room through the enclosure's doorway
+  10  pull back: the installed printer, and across the aisle the atomizer, in the same enclosure
 
 What is assumed here because no repo documents it is listed in ASSUMPTIONS below.
 """
@@ -46,20 +51,28 @@ import props as P                                     # noqa: E402  (PR 318: une
 
 ASSUMPTIONS = """
 * No people are drawn: the lift table rolls and the parts go into place by themselves.
-* One scissor lift table (drawn here, 900 x 520 mm top, 430 to 910 mm) carries each module in turn. DAL PR 266 only
-  says the 84 kg process module needs a lift table.
-* Route: in by the main entrance, east between the desk and the island, north past the island's east end, then west
-  along the island's edge nearest the enclosure. The island's west end is 0.12 m from the closet wall, so there is
-  no way round that side. Nothing in the room is moved.
+* One scissor lift table (drawn here, 900 x 520 mm top, 430 to 857 mm, the bench's height) carries each module in
+  turn. DAL PR 266 only says the 84 kg process module needs a lift table.
+* Route: in by the main entrance, east and north round the island's east end (its west end is 0.12 m from the closet
+  wall), across to the enclosure's page-bottom doorway and in through its strip curtain, a quarter turn on the spot
+  on the open floor inside, then west along the aisle, 60 mm off the bench. This needs the shared set's changes for
+  the enclosure layout: no frame post in the doorway, and the chair, tall bin and stool that stood just inside moved
+  aside (lpbfvid.stage, lpbfvid.cb154).
+* The aisle in front of the bench's left end is blocked for the table by the cabinet and the moved chair, so the gas
+  module is set down where the process module goes and slides along the bench to the wall end. It therefore comes
+  first; the process module, then the rack, follow.
 * The modules come in as built, except the sliding guard door and its rail: the rail reaches 410 mm past the process
   module, across the gas module's front, so they go on after both modules stand.
-* Services (pump exhaust, argon, mains) come from ceiling height down the closet wall beside the island's gas-module
-  end. Nothing documents the room's services for this machine. No argon cylinder is added (two-cylinder limit).
-  PB1, the power box, is on the model's tray, which the shared set leaves out, so the mains cable ends at the rack.
+* Services (pump exhaust, argon, mains) come down the room's west wall inside the enclosure, from under the
+  enclosure's roof, in the 250 mm between the wall and the bench's left end, beside the gas module, then along the
+  back of the bench. Nothing documents the room's services for this machine. No argon cylinder is added (two-cylinder
+  limit). PB1, the power box, is on the model's tray, which the shared set leaves out, so the mains cable ends at the
+  rack.
 * Commissioning uses a 116 mm square dark target plate on the chamber floor for the 11 x 11 grid (10 mm pitch).
   DAL's optics.md names the grid, not the target.
 * A strip of corridor floor is drawn outside the entrance so the table does not arrive over nothing.
-* The chamber shell, its door and the guard turn see-through for the close-up; the machine has no viewport.
+* The chamber shell, its door and the guard turn see-through for the close-up, and the laser guard while the process
+  fibre goes in; the machine has no viewport.
 * Pumping and back-filling are shown as a grey haze leaving and a violet tint filling the chamber, three times.
 """
 
@@ -73,14 +86,24 @@ FPS = base.FPS
 FT = stage.FT
 PR_AT = stage.PRINTER_AT
 PR_INV = np.linalg.inv(PR_AT)
-ISL = stage.ISLAND
-EDGE_Y = stage.ISLAND_EDGE_Y                          # the island's edge nearest the enclosure (world y)
-TOP = ISL["h"]                                        # 910 mm
+if stage.LAYOUT != "enclosure":
+    raise SystemExit("video2_install.py is written for LPBF_LAYOUT=enclosure (the printer on the bench in the enclosure)")
+BENCH = stage.BENCH
+EDGE_Y = stage.BENCH_FRONT_Y                          # the bench's front edge, on the aisle (world y)
+TOP = BENCH["h"]                                      # 857 mm: the bench top the modules stand on
 DOCK_Y = EDGE_Y + 60.0 + 260.0                        # the table's centre line when it stands along that edge
 ENT_X = 3750.0                                        # the lane through the entrance (opening x 3109..4267, leaf at 3109)
+DOOR_X = 3505.0                                       # the lane through the page-bottom strip doorway (x 3018..3993)
 MODS = {m: dict(cx=(e[0] + e[1]) / 2, cy=(e[2] + e[3]) / 2) for m, e in printer.EXTENT.items()}
 for _m in MODS.values():
     _m["dock_x"] = stage.PRINTER_XY[0] - _m["cx"]     # the printer is turned 180 deg: its +x is world -x
+# where the table stops along the bench for each module: in front of the module's place, except that its left end
+# must stay 45 mm clear of the chair the shared set moved to the aisle's far end (850, -1820, r 300): the gas
+# module is set down where the process module goes and slides along the bench to its place
+TABLE_X_MIN = 1655.0
+for _m in MODS.values():
+    _m["table_x"] = max(_m["dock_x"], TABLE_X_MIN)
+INSTALL_ORDER = ("gas", "process", "rack")
 
 
 def Rz(deg):
@@ -147,19 +170,21 @@ class Path2:
 
 
 TURN_X = 5850.0                       # the lane past the island's east end
-TRUNK = [(ENT_X, -10750.0), (ENT_X, -8750.0), (4050.0, -8250.0), (5150.0, -8250.0), (TURN_X, -7700.0), (TURN_X, DOCK_Y)]
+TRUNK = [(ENT_X, -10750.0), (ENT_X, -8750.0), (4050.0, -8250.0), (5150.0, -8250.0), (TURN_X, -7700.0), (TURN_X, -5700.0),
+         (5450.0, -4650.0), (DOOR_X + 350.0, -4050.0), (DOOR_X, -3650.0), (DOOR_X, -3000.0), (DOOR_X, DOCK_Y)]
 PIVOT_MM = 1500.0                     # a quarter turn on the spot counts as this much travel, for timing
 
 
 class Route:
-    """In by the entrance and round the island's east end (a smooth curve), a quarter turn on the spot at the island's
-    north-east corner, then straight along the island's edge to the module's place. The table stands 58 mm off that
-    edge, so it has to be square to it before it runs alongside: hence the turn on the spot."""
+    """In by the entrance, round the island's east end and in through the enclosure's page-bottom doorway (a smooth
+    curve), a quarter turn on the spot on the open floor inside, then straight along the aisle to the module's place
+    at the bench. The table stands 58 mm off the bench, so it has to be square to it before it runs alongside: hence
+    the turn on the spot."""
 
     def __init__(self, mod):
         self.curve = Path2(TRUNK)
-        self.xd = MODS[mod]["dock_x"]
-        self.line = TURN_X - self.xd
+        self.xd = MODS[mod]["table_x"]
+        self.line = DOOR_X - self.xd
         self.length = self.curve.length + PIVOT_MM + self.line
 
     def pose(self, f):
@@ -169,11 +194,14 @@ class Route:
         s -= self.curve.length
         if s <= PIVOT_MM:
             u = s / PIVOT_MM
-            return (TURN_X, DOCK_Y, 90.0 + 90.0 * (u * u * (3 - 2 * u)))
-        return (TURN_X - (s - PIVOT_MM), DOCK_Y, 180.0)
+            return (DOOR_X, DOCK_Y, 90.0 + 90.0 * (u * u * (3 - 2 * u)))
+        return (DOOR_X - (s - PIVOT_MM), DOCK_Y, 180.0)
 
     def frac_at_y(self, y):
         return self.curve.frac_at_y(y) * self.curve.length / self.length
+
+    def frac_at_s(self, s):
+        return float(min(max(s / self.length, 0.0), 1.0))
 
 
 def route(mod):
@@ -181,45 +209,47 @@ def route(mod):
 
 
 ROUTES = {m: route(m) for m in MODS}
-
-# what the table must not touch (world mm): boxes (x0, x1, y0, y1) and discs (x, y, r), from PR 441's lab.js
-OBST_BOX = {
-    "island": (ISL["x"] - 1300, ISL["x"] + 1300, ISL["y"] - 650, ISL["y"] + 650),
-    "closet": (-1e4, 8.53 * FT, -31.38 * FT, -18.08 * FT),
-    "desk B": (15.1 * FT, 22.95 * FT, -31.38 * FT, -31.38 * FT + 2.625 * FT),
-    "desk A": (25.78 * FT - 800, 25.78 * FT, -31.38 * FT, -22.25 * FT),
-    "whiteboard table": (25.78 * FT - 400 - 375, 25.78 * FT - 400 + 375, -18.6 * FT - 900, -18.6 * FT + 900),
-    "wall west of the entrance": (-1e4, 10.2 * FT + 50, -31.38 * FT - 200, -31.38 * FT),     # with the open leaf's hinge
-    "open door leaf": (10.2 * FT, 10.2 * FT + 50, -31.38 * FT, -31.38 * FT + 3.8 * FT),
-    "wall east of the entrance": (14.0 * FT, 1e4, -31.38 * FT - 200, -31.38 * FT),
-}
-OBST_DISC = {"chair by the island": (13.6 * FT, -24.2 * FT, 330.0), "chair by the desk": (21.0 * FT, -28.0 * FT, 330.0)}
 CART_FRONT, CART_REAR, CART_HALF_W = 450.0, 485.0, 262.0
 
 
 def check_routes():
-    worst = {}
-    for mod, path in ROUTES.items():
-        for f in np.linspace(0, 1, 600):
-            x, y, hd = path.pose(f)
-            c, s = math.cos(math.radians(hd)), math.sin(math.radians(hd))
-            edge = [(u, v) for u in np.linspace(-CART_REAR, CART_FRONT, 16) for v in (-CART_HALF_W, CART_HALF_W)]
-            edge += [(u, v) for u in (-CART_REAR, CART_FRONT) for v in np.linspace(-CART_HALF_W, CART_HALF_W, 8)]
-            pts = np.array([(x + u * c - v * s, y + u * s + v * c) for u, v in edge])
-            for nm, (x0, x1, y0, y1) in OBST_BOX.items():
-                dx = np.maximum(np.maximum(x0 - pts[:, 0], 0), pts[:, 0] - x1)
-                dy = np.maximum(np.maximum(y0 - pts[:, 1], 0), pts[:, 1] - y1)
-                d = float(np.min(np.hypot(dx, dy)))
-                worst[(mod, nm)] = min(worst.get((mod, nm), 1e9), d)
-            for nm, (cx, cy, r) in OBST_DISC.items():
-                d = float(np.min(np.hypot(pts[:, 0] - cx, pts[:, 1] - cy)) - r)
-                worst[(mod, nm)] = min(worst.get((mod, nm), 1e9), d)
+    """The least distance from the table's outline (with its push handle) to anything on the floor, along every
+    module's route: PR 441's room with the shared set's layout applied (v3_plan.obstacles: walls, the enclosure's
+    panels and posts, stations, props, the printer's bench). The modules already on the bench are above the table's
+    reach and are not obstacles; the strip curtains part."""
+    import v3_plan
+    obs = v3_plan.obstacles()
+    edge = [(u, v) for u in np.linspace(-CART_REAR, CART_FRONT, 24) for v in (-CART_HALF_W, CART_HALF_W)]
+    edge += [(u, v) for u in (-CART_REAR, CART_FRONT) for v in np.linspace(-CART_HALF_W, CART_HALF_W, 10)]
+    edge = np.array(edge)
     ok = True
-    for (mod, nm), d in sorted(worst.items()):
-        flag = "" if d >= 45.0 else "   <-- too close"
-        ok &= d >= 45.0
-        print(f"  {mod:8s} {nm:28s} {d:7.0f} mm{flag}")
     for mod, path in ROUTES.items():
+        worst = (1e9, "", None)
+        for f in np.linspace(0, 1, 900):
+            x, y, hd = path.pose(f)
+            c, s_ = math.cos(math.radians(hd)), math.sin(math.radians(hd))
+            pts = np.column_stack([x + edge[:, 0] * c - edge[:, 1] * s_, y + edge[:, 0] * s_ + edge[:, 1] * c])
+            for nm, kind, d in obs:
+                if kind == "box":
+                    dx = np.maximum(np.maximum(d[0] - pts[:, 0], 0), pts[:, 0] - d[1])
+                    dy = np.maximum(np.maximum(d[2] - pts[:, 1], 0), pts[:, 1] - d[3])
+                    dist = float(np.min(np.hypot(dx, dy)))
+                    # an obstacle's corner inside the outline is an overlap
+                    lx = (np.array([d[0], d[0], d[1], d[1]]) - x) * c + (np.array([d[2], d[3], d[2], d[3]]) - y) * s_
+                    ly = -(np.array([d[0], d[0], d[1], d[1]]) - x) * s_ + (np.array([d[2], d[3], d[2], d[3]]) - y) * c
+                    if np.any((lx > -CART_REAR) & (lx < CART_FRONT) & (np.abs(ly) < CART_HALF_W)):
+                        dist = 0.0
+                else:
+                    dist = float(np.min(np.hypot(pts[:, 0] - d[0], pts[:, 1] - d[1])) - d[2])
+                    lx = (d[0] - x) * c + (d[1] - y) * s_
+                    ly = -(d[0] - x) * s_ + (d[1] - y) * c
+                    if -CART_REAR < lx < CART_FRONT and abs(ly) < CART_HALF_W:
+                        dist = 0.0
+                if dist < worst[0]:
+                    worst = (dist, nm, (round(x), round(y), round(hd)))
+        flag = "" if worst[0] >= 45.0 else "   <-- too close"
+        ok &= worst[0] >= 45.0
+        print(f"  {mod:8s} least {worst[0]:6.0f} mm to {worst[1]} at {worst[2]}{flag}")
         print(f"  {mod}: {path.length / 1000:.2f} m, ends {tuple(round(v, 1) for v in path.pose(1.0))}")
     return ok
 
@@ -382,15 +412,21 @@ cart = LiftTable()
 
 def ride(mod, dy=0.0, tilt=0.0):
     """Put a module on the table's top: its footprint centre on the top's centre, its own axes along the table's
-    (as it stands on the island when the table is alongside). dy slides it off sideways, toward the table's +y."""
+    (as it stands on the bench when the table is alongside). dy slides it off sideways, toward the table's +y."""
     m = MODS[mod]
     W = cart.deck() @ T((-m["cx"], -m["cy"] + dy, printer.FOOT)) @ R((1, 0, 0), tilt, (0, m["cy"], -printer.FOOT))
     pr.place_module(mod, PR_INV @ W)
 
 
 def slide_len(mod):
-    """How far a module slides from the docked table to its place on the island (world mm, toward -y)."""
+    """How far a module slides from the docked table onto the bench (world mm, toward -y)."""
     return (DOCK_Y + MODS[mod]["cy"]) - stage.PRINTER_XY[1]
+
+
+def along_len(mod):
+    """How far a module then slides along the bench to its place (world mm, toward -x; 0 unless the table stopped
+    short of the module's place)."""
+    return MODS[mod]["table_x"] - MODS[mod]["dock_x"]
 
 
 # ------------------------------------------------------------------------------------------------- what comes later
@@ -413,25 +449,27 @@ cart.show(0.0)
 GRP = {k: regroup(v, f"v2:late:{k}", sc.group_of[v[0]].split(":fix:")[0].split(":mod:")[0]) for k, v in LATE.items() if k != "gdoor"}
 GDOOR_GROUP = sc.group_of[LATE["gdoor"][0]]              # the model's own motion group for the guard door
 
-# ---- services down the closet wall (world mm)
-WALL_X = 8.53 * FT                                       # the closet wall's face in the room
+# ---- services down the room's west wall, inside the enclosure, beside the gas module (world mm)
+WALL_X = 0.0                                             # the west wall's face in the room (PR 441: plan x 0)
+Z_IN = 2650.0                                            # where they come in: just under the enclosure's roof (2680)
 port_exh = to_world((904.0, 1.0, -15.0))                 # the scroll pump's exhaust (lpbf_low: "Pump exhaust to the dock")
 port_ar = to_world((522.0, 120.0, -110.0))               # the argon regulator's inlet
 port_pw = to_world((-710.0, 303.0, -150.0))              # the back of the rack, at the UPS
+Y_EXH, Y_AR, Y_PW = port_exh[1] - 130.0, -3054.0, -3080.0   # the drops; the last two run along the bench's back edge
 RUNS = {
     "exhaust": dict(r=15.0, color=(0.35, 0.37, 0.40), pts=[
-        (WALL_X + 32, -6400.0, 3400.0), (WALL_X + 32, -6400.0, 2400.0), (WALL_X + 32, -6400.0, 1560.0), (WALL_X + 60, -6370.0, 1330.0),
-        (WALL_X + 170, -6290.0, 1190.0), (port_exh[0] - 150, port_exh[1] + 62, port_exh[2] + 26),
+        (WALL_X + 32, Y_EXH, Z_IN), (WALL_X + 32, Y_EXH, 2000.0), (WALL_X + 32, Y_EXH, 1500.0), (WALL_X + 60, Y_EXH + 30, 1290.0),
+        (WALL_X + 170, Y_EXH + 110, 1150.0), (port_exh[0] - 150, port_exh[1] + 62, port_exh[2] + 26),
         (port_exh[0] - 40, port_exh[1] + 60, port_exh[2] + 2), (port_exh[0], port_exh[1] + 30, port_exh[2]), tuple(port_exh)]),
     "argon": dict(r=5.0, color=(0.78, 0.80, 0.83), pts=[
-        (WALL_X + 24, -6610.0, 3400.0), (WALL_X + 24, -6610.0, 2400.0), (WALL_X + 24, -6610.0, 1260.0), (WALL_X + 60, -6610.0, 1040.0),
-        (WALL_X + 160, -6612.0, TOP + 16), (3300.0, -6612.0, TOP + 12), (port_ar[0] - 55, -6600.0, TOP + 14),
-        (port_ar[0] - 30, -6560.0, TOP + 30), (port_ar[0] - 30, port_ar[1] - 60, port_ar[2] - 14), (port_ar[0] - 26, port_ar[1], port_ar[2]),
-        tuple(port_ar)]),
+        (WALL_X + 24, Y_AR, Z_IN), (WALL_X + 24, Y_AR, 2000.0), (WALL_X + 24, Y_AR, 1180.0), (WALL_X + 60, Y_AR, 990.0),
+        (WALL_X + 160, Y_AR - 2, TOP + 16), (600.0, Y_AR - 2, TOP + 12), (port_ar[0] - 55, Y_AR + 10, TOP + 14),
+        (port_ar[0] - 30, port_ar[1] - 173.5, TOP + 30), (port_ar[0] - 30, port_ar[1] - 60, port_ar[2] - 14),
+        (port_ar[0] - 26, port_ar[1], port_ar[2]), tuple(port_ar)]),
     "power": dict(r=9.0, color=(0.09, 0.09, 0.10), pts=[
-        (WALL_X + 26, -6720.0, 3400.0), (WALL_X + 26, -6720.0, 2400.0), (WALL_X + 26, -6720.0, 1260.0), (WALL_X + 64, -6720.0, 1030.0),
-        (WALL_X + 170, -6722.0, TOP + 14), (3400.0, -6722.0, TOP + 10), (4300.0, -6722.0, TOP + 10), (port_pw[0] - 90, -6718.0, TOP + 11),
-        (port_pw[0] - 20, -6680.0, TOP + 16), (port_pw[0], port_pw[1] - 40, port_pw[2] - 20), tuple(port_pw)]),
+        (WALL_X + 26, Y_PW, Z_IN), (WALL_X + 26, Y_PW, 2000.0), (WALL_X + 26, Y_PW, 1180.0), (WALL_X + 64, Y_PW, 980.0),
+        (WALL_X + 170, Y_PW - 2, TOP + 14), (900.0, Y_PW - 2, TOP + 10), (1700.0, Y_PW - 2, TOP + 10), (port_pw[0] - 90, Y_PW + 2, TOP + 11),
+        (port_pw[0] - 20, Y_PW + 20, TOP + 16), (port_pw[0], port_pw[1] - 30, port_pw[2] - 20), tuple(port_pw)]),
 }
 NSEG = 14
 for nm, run in RUNS.items():
@@ -443,7 +481,7 @@ for nm, run in RUNS.items():
         n = f"v2/services/{nm}/{k:02d}"
         sc.add(n, seg, run["color"], "v2:static", specular=0.5 if nm == "argon" else 0.25, shown=False)
         run["segs"].append(n)
-struts = pv.merge([box(WALL_X, WALL_X + 22, -6790.0, -6330.0, z - 20, z + 20) for z in (3000.0, 2300.0, 1650.0)])
+struts = pv.merge([box(WALL_X, WALL_X + 22, Y_PW - 40.0, Y_EXH + 40.0, z - 20, z + 20) for z in (2450.0, 1950.0, 1450.0)])
 sc.add("v2/services/struts", struts, (0.62, 0.64, 0.66), "v2:static", specular=0.5, shown=False)
 
 # ---- commissioning props, in the printer's frame (under the process module's group)
@@ -519,32 +557,64 @@ def ghost(u):
 
 
 # ------------------------------------------------------------------------------------------------- cameras (world mm)
+# The enclosure: x 0..4267, y -3139..0, roof 2.68 m (see-through). In it: the bench (x 250..2950, y -3109..-2169,
+# top 857), the atomizer (x 1692..2609, y -943..-123, 1.6 m), the heat exchanger (x 1133..1733, y -1401..-797,
+# 0.73 m), the cabinet (x 4..514, y -1735..-825, 1.9 m), the vacuum (x 3657..4207, y -1165..-412, 1.1 m).
 px, py = stage.PRINTER_XY
 CAM_OVER = room.meta_overview()
-CAM_ENTR = [(4450.0, -13300.0, 4500.0), (3350.0, -4300.0, 550.0), (0, 0, 1)]         # low, from over the entrance
+CAM_ENTR = [(5600.0, -13000.0, 5000.0), (2600.0, -3100.0, 650.0), (0, 0, 1)]         # low, from over the entrance
 CAM_DOOR = [(4700.0, -5150.0, 2550.0), (3760.0, -9350.0, 450.0), (0, 0, 1)]          # inside, down the lane to the entrance
-# x 7250, not 7550: PR 441 puts a pilaster on the east wall at x 7528 to 7858, y -3124 to -3581 (world), and a camera at
-# x 7550 moving north flies straight through it (three seconds of grey in the first 1080p render)
-CAM_HIGH = [(7250.0, -3650.0, 3150.0), (4650.0, -7000.0, 500.0), (0, 0, 1)]          # inside, high in the north-east
-CAM_HIGH_IN = [(7250.0, -2600.0, 3300.0), (5100.0, -6000.0, 500.0), (0, 0, 1)]         # the same, on the island's north edge
-CAM_DOCK = [(6150.0, -4250.0, 2050.0), (4150.0, -6000.0, 800.0), (0, 0, 1)]          # the table at the island
-CAM_CONN = [(2950.0, -4650.0, 2050.0), (3640.0, -6240.0, 1130.0), (0, 0, 1)]         # gas module and chamber, from the front
-CAM_FIBRE = [tuple(to_world((-520.0, 760.0, 980.0))), tuple(to_world((-505.0, 215.0, 120.0))), (0, 0, 1)]    # rack and optics, from behind and above
-CAM_GUARD = [(4750.0, -4250.0, 1800.0), (3850.0, -6200.0, 1180.0), (0, 0, 1)]        # the guard's front
-CAM_UTIL = [(4550.0, -4700.0, 2750.0), (3050.0, -6520.0, 1380.0), (0, 0, 1)]         # the closet wall beside the gas module
+# high in the room's south-east, over the CubXL (1.6 m), looking across the island to the enclosure's doorway
+CAM_CROSS0 = [(7300.0, -8700.0, 4300.0), (5300.0, -6100.0, 300.0), (0, 0, 1)]
+CAM_CROSS1 = [(7000.0, -7300.0, 4300.0), (4000.0, -3900.0, 400.0), (0, 0, 1)]
+# inside the enclosure, high in its north-west corner over the desk: the doorway far off, the table coming through it
+# toward the camera, turning, and running along the aisle to the bench on the right
+CAM_IN_NW = [(900.0, -600.0, 2450.0), (3000.0, -2500.0, 700.0), (0, 0, 1)]
+CAM_DOCK = [(2950.0, -1150.0, 1950.0), (1350.0, -2600.0, 930.0), (0, 0, 1)]          # the table at the bench
+CAM_PROC = [(2380.0, -1250.0, 1720.0), (1650.0, -2600.0, 1000.0), (0, 0, 1)]         # the process module, close
+CAM_HIGH = [(6800.0, -7600.0, 5200.0), (3300.0, -3800.0, 600.0), (0, 0, 1)]          # over the room, for the fast trips
+CAM_CONN = [(1800.0, -1480.0, 1680.0), (1150.0, -2700.0, 1060.0), (0, 0, 1)]         # gas module and chamber, from the front
+CAM_FIBRE = [tuple(to_world((-230.0, -430.0, 720.0))), tuple(to_world((-470.0, 200.0, 110.0))), (0, 0, 1)]    # rack and optics, from above in front
+CAM_GUARD = [(2450.0, -1330.0, 1600.0), (1450.0, -2450.0, 1150.0), (0, 0, 1)]        # the guard's front
+CAM_UTIL = [(1500.0, -1700.0, 2050.0), (420.0, -2850.0, 1250.0), (0, 0, 1)]          # the west wall beside the gas module
 CAM_FRONT = [tuple(to_world((-260.0, -1250.0, 420.0))), tuple(to_world((0.0, -60.0, 40.0))), (0, 0, 1)]
 CAM_CLOSE = [tuple(to_world((-105.0, -400.0, 300.0))), tuple(to_world((0.0, 4.0, 8.0))), (0, 0, 1)]
 ax, ay = room.station("atomizer")["xy"]                                                # the atomizer's place (PR 441), not its shape
-dx, dy = stage.BOOTH_DOOR_S                                                            # the enclosure's doorway facing the island
-CAM_BACK0 = [(4500.0, -9100.0, 2750.0), (3550.0, -4300.0, 900.0), (0, 0, 1)]          # over the printer to the enclosure
-# the last view: on the line from the atomizer out through that doorway, so the atomizer shows in the doorway past the printer
-_k = (-7800.0 - dy) / (dy - ay)
-CAM_BACK1 = [(dx + (dx - ax) * _k, -7800.0, 2550.0), (dx - 150.0, dy - 1350.0, 850.0), (0, 0, 1)]
+CAM_BACK0 = [(3900.0, -1500.0, 2300.0), (1750.0, -1550.0, 1000.0), (0, 0, 1)]         # the printer on the left, the atomizer on the right
+CAM_BACK1 = [(3700.0, -1350.0, 2450.0), (1700.0, -1600.0, 950.0), (0, 0, 1)]
+CAM_END0 = [(6900.0, -6600.0, 4300.0), (2000.0, -1700.0, 700.0), (0, 0, 1)]           # high, from the room's south-east
+CAM_END1 = [(6200.0, -6900.0, 5000.0), (2050.0, -1650.0, 700.0), (0, 0, 1)]
 
 # ------------------------------------------------------------------------------------------------- the movie
 ok = check_routes()
 if not ok:
     print("video2: a route comes too close to something (see above)", flush=True)
+
+
+def t_at(path, y_or_s, total, by="s"):
+    """The time (s) into a `total`-second trip along `path` (prof's speed profile) at which the table reaches
+    path length s (mm) or, by="y", first reaches world y going north."""
+    f_goal = path.frac_at_s(y_or_s) if by == "s" else path.frac_at_y(y_or_s)
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if prof(mid) < f_goal:
+            lo = mid
+        else:
+            hi = mid
+    return lo * total
+
+
+def trip(mod, path, back=False, strips=True):
+    def at(f):
+        cart.set(path.pose(1.0 - f if back else f))
+        if mod is not None:
+            ride(mod)
+        if strips:
+            x, y, _ = cart.pose
+            room.push_strips(0, (x, y), half_width=480.0, reach=1100.0, height=1700.0)
+    return at
+
 
 # ---- 1. the room, then the entrance side
 beat(1)
@@ -553,38 +623,34 @@ hold(1.5)
 step(4.8, None, cam=CAM_ENTR, fov=40.0)
 hold(1.3)
 
-# ---- 2. the door opens, the process module comes in
+# ---- 2. the door opens, the gas module comes in
 beat(2)
-path = ROUTES["process"]
+first = INSTALL_ORDER[0]
+path = ROUTES[first]
 cart.set(path.pose(0.0), cart.H_LOW)
-ride("process")
+ride(first)
 cart.show(1.0)
-pr.show(MOD_NAMES["process"], 1.0)
+pr.show(MOD_NAMES[first], 1.0)
 cut(CAM_DOOR, 40.0)
 hold(0.5)
 step(1.6, room.door_to("entrance", 1.0), hold=0.15)
-T1 = 11.8                                                  # s, the whole of the first trip
+T1 = 15.0                                                  # s, the whole of the first trip
 f_in = 3.3                                                 # s of it seen from the door shot
+t_cut = t_at(path, path.curve.length - 2600.0, T1)         # into the enclosure's view 2.6 m before the turn on the spot
+step(f_in, span(trip(first, path), 0.0, f_in, T1))
 
-
-def trip(mod, path, back=False):
-    def at(f):
-        cart.set(path.pose(1.0 - f if back else f))
-        if mod is not None:
-            ride(mod)
-    return at
-
-
-step(f_in, span(trip("process", path), 0.0, f_in, T1))
-
-# ---- 3. across the room to the island's edge
+# ---- 3. across the room, round the island, in through the strip curtain, along the aisle to the bench
 beat(3)
-cut(CAM_HIGH, 38.0)
-step(T1 - f_in, span(trip("process", path), f_in, T1, T1), cam=CAM_HIGH_IN, hold=0.3)
+cut(CAM_CROSS0, 40.0)
+step(t_cut - f_in, span(trip(first, path), f_in, t_cut, T1), cam=CAM_CROSS1)
+cut(CAM_IN_NW, 44.0)
+step(T1 - t_cut, span(trip(first, path), t_cut, T1, T1), hold=0.3)
+room.rest_strips()
 
 
-def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None):
+def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None, t_along=0.0):
     D = slide_len(mod)
+    A = along_len(mod)
 
     def rise(u):
         cart.set(h=cart.H_LOW + (cart.H_HIGH - cart.H_LOW) * u)
@@ -594,6 +660,9 @@ def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None):
     def slide(u):
         ride(mod, dy=D * u, tilt=0.0)
     step(t_slide, slide)
+    if A > 1.0:
+        # along the bench to its place (the printer's +x is world -x)
+        step(t_along, lambda u: pr.place_module(mod, T((-A * (1.0 - u), 0.0, 0.0))), hold=0.1)
 
     def settle(u):                                         # the levelling mounts take up: a small rock, then level
         w = math.sin(u * math.pi * 2.0) * (1.0 - u) * 0.55
@@ -604,28 +673,41 @@ def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None):
     step(t_lower, lambda u: cart.set(h=cart.H_HIGH + (cart.H_LOW - cart.H_HIGH) * u))
 
 
-# ---- 4. up to the island top, across, down
+# ---- 4. up to the bench top, across, along to the wall end, down
 beat(4)
-cut(CAM_DOCK, 38.0)
+cut(CAM_DOCK, 40.0)
 hold(0.4)
-unload("process", 2.2, 2.6, 1.1, 1.5)
+unload(first, 2.0, 2.2, 1.0, 1.3, t_along=2.4)
 hold(0.3)
 
-# ---- 5. the rack and the gas module, fast; the table leaves and the door shuts
+# ---- 5. the process module (close), then the rack (fast); the table leaves and the door shuts
 beat(5)
-cut(CAM_HIGH, 38.0)
-prev = "process"
-for mod in ("rack", "gas"):
+prev = first
+for mod in INSTALL_ORDER[1:]:
+    cut(CAM_HIGH, 38.0)
     step(2.1, span(trip(None, ROUTES[prev], back=True), 0.0, 2.1, 2.1))
     cart.set(ROUTES[mod].pose(0.0))                        # outside, out of sight: the next module goes on the table
     ride(mod)
     pr.show(MOD_NAMES[mod], 1.0)
-    step(3.1, span(trip(mod, ROUTES[mod]), 0.0, 3.1, 3.1))
-    unload(mod, 0.8, 1.2, 0.5, 0.6)
+    room.rest_strips()
+    TT = 3.4 if mod == "process" else 3.1                  # the whole trip, fast; its last second from inside
+    step(TT - 1.0, span(trip(mod, ROUTES[mod]), 0.0, TT - 1.0, TT))
+    cut(CAM_IN_NW, 44.0)
+    step(1.0, span(trip(mod, ROUTES[mod]), TT - 1.0, TT, TT), hold=0.2 if mod == "process" else 0.0)
+    room.rest_strips()
+    if mod == "process":                                   # the heavy core: across slowly, seen close
+        cut(CAM_PROC, 40.0)
+        unload(mod, 1.6, 2.0, 0.9, 1.0)
+    else:
+        unload(mod, 0.8, 1.2, 0.5, 0.6)
     prev = mod
-step(2.1, span(trip(None, ROUTES[prev], back=True), 0.0, 2.1, 2.1))
+cut(CAM_IN_NW, 44.0)
+step(1.0, span(trip(None, ROUTES[prev], back=True), 0.0, 1.0, 2.6))
+cut(CAM_DOOR, 40.0)
+step(1.6, span(trip(None, ROUTES[prev], back=True), 1.0, 2.6, 2.6))
 cart.show(0.0)
-step(1.1, room.door_to("entrance", 0.0, 1.0), hold=0.3, cam=CAM_HIGH_IN)
+room.rest_strips()
+step(1.1, room.door_to("entrance", 0.0, 1.0), hold=0.3)
 
 # ---- 6. connections
 beat(6)
@@ -641,13 +723,17 @@ def drop_in(key, dz=55.0):
     return up
 
 
+cut(CAM_DOCK, 40.0)                                        # back inside the enclosure, then in to the gas module
 step(1.8, None, cam=CAM_CONN, fov=36.0)
 step(1.5, drop_in("hoses"), hold=0.25)
 step(1.0, drop_in("argon"), hold=0.2)
 step(1.0, drop_in("o2"), hold=0.35)
-cut(CAM_FIBRE, 36.0)
-hold(0.4)
+cut(CAM_FIBRE, 38.0)
+hold(0.3)
+GUARD_SEE = GHOST["panels"] + GHOST["lid"]                 # the laser guard turns see-through while the fibre goes in
+step(0.5, fade(GUARD_SEE, 1.0, 0.3))
 step(1.5, drop_in("fibre", 70.0), hold=0.6)
+step(0.5, fade(GUARD_SEE, 0.3, 1.0))
 
 # ---- 7. the guard door and its rail
 beat(7)
@@ -673,7 +759,7 @@ step(1.3, gdoor_on, hold=0.2)
 pr.set(gdoor=0.0)
 step(1.6, pr.to(gdoor=515.0), hold=0.3)
 
-# ---- 8. services down the closet wall
+# ---- 8. services down the room's west wall, beside the gas module
 beat(8)
 cut(CAM_UTIL, 38.0)
 hold(0.3)
@@ -773,7 +859,7 @@ for n, _ in MARKS:
 sc.alpha["v2/beam"] = sc.alpha["v2/beam glow"] = sc.alpha["v2/spot"] = 0.0
 hold(1.1)
 
-# ---- 10. pull back: the printer installed, the atomizer across the room
+# ---- 10. pull back: the printer installed, the atomizer across the aisle in the same enclosure
 beat(10)
 
 
@@ -783,8 +869,11 @@ def unghost(u):
 
 
 step(2.0, unghost, cam=CAM_FRONT, fov=34.0)
-cut(CAM_BACK0, 40.0)                                       # the printer, and across the room the enclosure with the atomizer
-hold(0.5)
-step(6.5, None, cam=CAM_BACK1, fov=38.0, hold=1.8)         # slowly round to where the atomizer shows through the doorway
+cut(CAM_BACK0, 42.0)                                       # the printer, and across the aisle the atomizer
+hold(0.4)
+step(3.6, None, cam=CAM_BACK1, fov=40.0, hold=0.4)
+cut(CAM_END0, 34.0)                                        # the room from high in the south-east: the enclosure, both machines
+hold(0.3)
+step(4.5, None, cam=CAM_END1, fov=32.0, hold=1.6)
 
 print(sc.save(), flush=True)
