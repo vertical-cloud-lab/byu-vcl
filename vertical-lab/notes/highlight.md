@@ -29,7 +29,7 @@ re-rendering. Upload it to YouTube unlisted ..."
 | 6 | 0:32 | [52:24](https://youtu.be/YWbplBXPC84?t=3144) | **Powder checks** · X-ray diffraction |
 | 7 | 0:38 | [1:00:05](https://youtu.be/YWbplBXPC84?t=3605) | **Machining and tensile** · tensile tester and its heated chamber |
 | 8 | 0:45 | [1:04:54](https://youtu.be/YWbplBXPC84?t=3894) | **Sample prep** · grinder-polisher |
-| 9 | 0:51 | [1:07:16](https://youtu.be/YWbplBXPC84?t=4036) | **Characterization** · tabletop electron microscope |
+| 9 | 0:52 | [1:07:16](https://youtu.be/YWbplBXPC84?t=4036) | **Characterization** · tabletop electron microscope |
 | 10 | 0:58 | [1:30:37-1:30:48](https://youtu.be/YWbplBXPC84?t=5437) | **The whole lab at speed** · a modelled year, month by month |
 
 **How the shots were chosen.**
