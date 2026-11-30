@@ -10,7 +10,8 @@ recorded eye, focal point, up vector and vertical view angle on every frame.
 
 BUNDLE_DIR gets
   meshes.glb     every distinct mesh once, with normals split at the feature angle (PR 318's own shading rule),
-                 plus a calibration box the build script measures after import (ue/uemath.py)
+                 plus a calibration box the build script measures after import (ue/uemath.py); a recorded
+                 point cloud (powder, spray) becomes one small tetrahedron per point
   meshes/*.glb   the same meshes one per file (a fallback if the importer will not split meshes.glb)
   scene.json     objects, materials, visibility, opacity and colour keys, camera cuts, where the keys are
   anim.bin       float64, little-endian: transform keys and camera keys
@@ -20,6 +21,13 @@ part that fades in and then stays must not remain a see-through object for the r
 actor therefore becomes up to two objects per mesh it ever carries: an opaque one, shown on the frames where the
 record draws it at full opacity, and a see-through one, shown on the frames where the record draws it partly
 transparent, with the recorded opacity. Exactly one of them is visible on any frame the record shows the actor.
+
+Meshes that change. Some recorded actors get a new mesh on many frames with the same triangles and moved
+vertices: PR 318's multi-doser is drawn as one merged mesh per colour, and its carousel, gate and slide move inside
+those meshes. Sending every version would be 130 million triangles for video 4's powder half. Instead each such mesh
+is cut into its connected pieces, and every piece whose vertices move as one rigid body (to 0.02 mm, on every
+version) becomes its own object with that motion as transform keys. Pieces that share a motion are kept together.
+What really deforms (the powder pool, the melt track) stays a sequence of meshes, shown one at a time.
 
 Units: the record is millimetres, right-handed, z up. Keys are written in Unreal's frame (centimetres,
 left-handed, z up; y is negated), see ue/uemath.py.
@@ -76,14 +84,93 @@ def split_normals(v, f, angle):
     return pts, tri, n
 
 
-def octahedra(points, r):
-    """A point cloud as small octahedra of radius r (the record's powder and sparks are drawn as dots)."""
+def grains(points, r):
+    """A point cloud as small tetrahedra of radius r: the record draws powder and spray as dots a few pixels
+    across, and four faces are enough for a grain that small."""
     p = np.asarray(points, np.float32)
-    off = np.array([[r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]], np.float32)
-    tri = np.array([[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]], np.int32)
+    k = r / np.sqrt(3.0)
+    off = np.array([[k, k, k], [k, -k, -k], [-k, k, -k], [-k, -k, k]], np.float32)
+    tri = np.array([[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]], np.int32)
     v = (p[:, None, :] + off[None, :, :]).reshape(-1, 3)
-    f = (tri[None, :, :] + (np.arange(len(p), dtype=np.int32) * 6)[:, None, None]).reshape(-1, 3)
+    f = (tri[None, :, :] + (np.arange(len(p), dtype=np.int32) * 4)[:, None, None]).reshape(-1, 3)
     return v, f
+
+
+def rigid_groups(vs, f, tol=0.02):
+    """Cut a mesh that moves from version to version into rigid bodies.
+
+    vs: (V, n, 3) vertices of V versions that share the triangles f. -> (groups, loose): groups is a list of
+    (vertex ids, (V, 4, 4) matrices) with version k = matrix k applied to version 0, each matching every vertex of
+    the group to `tol` mm on every version; loose is the ids of the vertices that fit no rigid motion."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    V, n = vs.shape[0], vs.shape[1]
+    e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    g = coo_matrix((np.ones(len(e), np.int8), (e[:, 0], e[:, 1])), shape=(n, n))
+    nc, lab = connected_components(g, directed=False)
+    order = np.argsort(lab, kind="stable")
+    bounds = np.searchsorted(lab[order], np.arange(nc + 1))
+    comps = sorted((order[bounds[c]:bounds[c + 1]] for c in range(nc)), key=len, reverse=True)
+    models: list[list] = []                       # [R (V, 3, 3), t (V, 3), [vertex ids]]
+    loose = []
+
+    def residual(R, t, ids):
+        A = vs[0, ids].astype(float)
+        worst = 0.0
+        for a0 in range(0, V, 64):                # in slabs, to bound memory
+            B = vs[a0:a0 + 64][:, ids].astype(float)
+            P = np.einsum("vij,mj->vmi", R[a0:a0 + 64], A) + t[a0:a0 + 64, None, :]
+            worst = max(worst, float(np.abs(P - B).max()))
+            if worst > tol:
+                break
+        return worst
+
+    for ids in comps:
+        hit = None
+        for m in models:
+            if residual(m[0], m[1], ids[:: max(1, len(ids) // 200)]) <= tol and residual(m[0], m[1], ids) <= tol:
+                hit = m
+                break
+        if hit is not None:
+            hit[2].append(ids)
+            continue
+        A = vs[0, ids].astype(float)
+        ca = A.mean(0)
+        A0 = A - ca
+        R = np.zeros((V, 3, 3))
+        t = np.zeros((V, 3))
+        for a0 in range(0, V, 64):
+            B = vs[a0:a0 + 64][:, ids].astype(float)
+            cb = B.mean(1)
+            H = np.einsum("mi,vmj->vij", A0, B - cb[:, None, :])
+            U, _, Vt = np.linalg.svd(H)
+            Vm = Vt.transpose(0, 2, 1)
+            d = np.sign(np.linalg.det(Vm @ U.transpose(0, 2, 1)))
+            D = np.zeros((len(B), 3, 3))
+            D[:, 0, 0] = D[:, 1, 1] = 1.0
+            D[:, 2, 2] = d
+            Rk = Vm @ D @ U.transpose(0, 2, 1)
+            R[a0:a0 + 64] = Rk
+            t[a0:a0 + 64] = cb - np.einsum("vij,j->vi", Rk, ca)
+        if residual(R, t, ids) <= tol:
+            models.append([R, t, [ids]])
+        else:
+            loose.append(ids)
+    groups = []
+    for R, t, parts in models:
+        M = np.tile(np.eye(4), (V, 1, 1))
+        M[:, :3, :3] = R
+        M[:, :3, 3] = t
+        groups.append((np.sort(np.concatenate(parts)), M))
+    return groups, (np.sort(np.concatenate(loose)) if loose else np.zeros(0, np.int64))
+
+
+def submesh(v, f, ids):
+    """The vertices `ids` of a mesh and the triangles that lie wholly in them, re-indexed."""
+    remap = np.full(len(v), -1, np.int64)
+    remap[ids] = np.arange(len(ids))
+    keep = (remap[f] >= 0).all(axis=1)
+    return v[ids], remap[f[keep]].astype(np.int32)
 
 
 def to_gltf(v):
@@ -242,6 +329,9 @@ def main():
     ap.add_argument("--feature-angle", type=float, default=35.0)
     ap.add_argument("--no-split-files", action="store_true", help="skip meshes/*.glb")
     ap.add_argument("--point-mm", type=float, default=None, help="radius of a drawn point (default: from look.json)")
+    ap.add_argument("--rigid-min", type=int, default=3, help="actors with at least this many mesh versions are cut "
+                                                             "into rigid pieces where their vertices allow it")
+    ap.add_argument("--rigid-tol", type=float, default=0.02, help="mm: how closely a piece must follow a rigid motion")
     a = ap.parse_args()
 
     rec, out = Path(a.record), Path(a.bundle)
@@ -276,11 +366,15 @@ def main():
     xf_meta: list[dict] = []
     worst_shear = 0.0
 
-    def xf_set(groups):
+    def xf_set(groups, local=None):
+        """The transform keys of an actor that follows the record's groups `groups` ([[frame, group id]]).
+        local = (frames, (n, 4, 4) matrices, tag): a further motion inside the actor's own frame, stepped at
+        those frames (a rigid piece of a mesh that changes), applied before the group's matrix."""
         nonlocal worst_shear
         key = tuple((int(f), int(g)) for f, g in groups)
-        if key in xf_sets:
-            return xf_sets[key]
+        full_key = key if local is None else (key, local[2])
+        if full_key in xf_sets:
+            return xf_sets[full_key]
         frames, mats = [], []
         for i, (f0, g) in enumerate(key):
             f1 = key[i + 1][0] if i + 1 < len(key) else N
@@ -298,6 +392,12 @@ def main():
                     mats.append(gm[jj])
         if not frames:
             frames, mats = [0], [np.eye(4)]
+        if local is not None:
+            lf, lm = np.asarray(local[0]), np.asarray(local[1], float)
+            gfr, gms = np.asarray(frames), np.asarray(mats, float)
+            allf = sorted(set(frames) | set(int(x) for x in lf))
+            mats = [gms[max(at(gfr, f), 0)] @ lm[max(at(lf, f), 0)] for f in allf]
+            frames = allf
         loc, rot, scale, shear = decompose(np.asarray(mats))
         worst_shear = max(worst_shear, shear)
         keys = np.column_stack([np.asarray(frames, float), loc, rot, scale])
@@ -306,8 +406,8 @@ def main():
         keep[1:] = np.abs(np.diff(keys[:, 1:], axis=0)).max(axis=1) > 1e-9
         keys = keys[keep]
         xf_meta.append(dict(offset=push(keys), count=int(len(keys))))
-        xf_sets[key] = len(xf_meta) - 1
-        return xf_sets[key]
+        xf_sets[full_key] = len(xf_meta) - 1
+        return xf_sets[full_key]
 
     # ---- meshes, distinct by content
     mesh_of_hash: dict[str, str] = {}
@@ -326,21 +426,25 @@ def main():
             if len(v) == 0:
                 mesh_name[key] = None
                 return None
-            v, f = octahedra(v, r)
+            v, f = grains(v, r)
+        mesh_name[key] = mesh_arrays(v, f, 180.0 if kind == "points" else a.feature_angle)
+        return mesh_name[key]
+
+    def mesh_arrays(v, f, angle=None):
+        """A glb mesh name for these vertices and triangles (None if there is nothing to draw); equal meshes share one."""
         if len(f) == 0 or len(v) == 0:
-            mesh_name[key] = None
             return None
+        v, f = np.ascontiguousarray(v, np.float32), np.ascontiguousarray(f, np.int32)
         h = hashlib.sha1(v.tobytes() + f.tobytes()).hexdigest()
         if h not in mesh_of_hash:
-            pts, tri, nrm = split_normals(v, f, 180.0 if kind == "points" else a.feature_angle)
+            pts, tri, nrm = split_normals(v, f, a.feature_angle if angle is None else angle)
             if len(tri) == 0:
                 mesh_of_hash[h] = None
             else:
                 mesh_of_hash[h] = f"m{len(glb):05d}"
                 glb.append((mesh_of_hash[h], pts, tri, nrm))
                 mesh_box[mesh_of_hash[h]] = (pts.min(0).astype(float), pts.max(0).astype(float))
-        mesh_name[key] = mesh_of_hash[h]
-        return mesh_name[key]
+        return mesh_of_hash[h]
 
     # ---- materials, distinct by value
     mat_ids: dict[tuple, int] = {}
@@ -381,6 +485,7 @@ def main():
 
     # ---- objects
     objects: list[dict] = []
+    split_stats: list[tuple] = []
     skipped = dict(never_shown=0, no_mesh=0)
     n_dyn_color = 0
     for actor in idx["actors"]:
@@ -409,11 +514,40 @@ def main():
                 dyn_color = [[int(first_shown), *[lin(x) for x in base_color]]] + \
                             [[int(c[0]), *[lin(x) for x in c[1:4]]] for c in later]
                 n_dyn_color += 1
-        xf = xf_set(actor.get("groups") or [[0, 0]])
-        for ms, me, k in mruns:
-            if k is None:
-                continue
-            name = mesh(k, kind, float(actor.get("point_size", 5.0)))
+        groups_tl = actor.get("groups") or [[0, 0]]
+        xf = xf_set(groups_tl)
+        # pieces: [(xf set, [(start, end, glb mesh name)])]. Normally one piece, the actor's own mesh versions.
+        pieces = None
+        versions = [m for m in actor["meshes"]]
+        if kind == "mesh" and len(versions) >= a.rigid_min:
+            ks = [int(m[1]) for m in versions]
+            f0 = np.asarray(D[f"m{ks[0]}f"], np.int32)
+            n0 = len(D[f"m{ks[0]}v"])
+            if len(f0) and all(len(D[f"m{k}v"]) == n0 and np.array_equal(D[f"m{k}f"], f0) for k in ks[1:]):
+                vs = np.stack([np.asarray(D[f"m{k}v"], np.float32) for k in ks])
+                rgroups, loose = rigid_groups(vs, f0, a.rigid_tol)
+                vframes = [int(m[0]) for m in versions]
+                life = [(int(versions[0][0]), N)]
+                pieces = []
+                for gi, (ids, mats) in enumerate(rgroups):
+                    sv, sf = submesh(vs[0], f0, ids)
+                    nm = mesh_arrays(sv, sf)
+                    if nm is None:
+                        continue
+                    still = bool(np.abs(mats - np.eye(4)).max() < 1e-9)
+                    pxf = xf if still else xf_set(groups_tl, (vframes, mats, (actor["name"], gi)))
+                    pieces.append((pxf, [(life[0][0], N, nm)], gi))
+                if len(loose):
+                    runs_ = []
+                    for (ms, me, k), vk in zip([r for r in mruns if r[2] is not None], vs):
+                        sv, sf = submesh(vk, f0, loose)
+                        runs_.append((ms, me, mesh_arrays(sv, sf)))
+                    pieces.append((xf, runs_, "loose"))
+                split_stats.append((actor["name"], len(versions), len(rgroups), int(len(loose)), n0))
+        if pieces is None:
+            pieces = [(xf, [(ms, me, None if k is None else mesh(k, kind, float(actor.get("point_size", 5.0))))
+                            for ms, me, k in mruns], None)]
+        for xf, ms, me, name, piece in [(pxf, r[0], r[1], r[2], tag) for pxf, rr, tag in pieces for r in rr]:
             if name is None:
                 continue
             opaque, clear, op_steps = [], [], []
@@ -430,10 +564,11 @@ def main():
             if opaque:
                 objects.append(dict(label=label, mesh=name, kind="opaque", xf=xf, vis=vis_keys(opaque, N),
                                     mat=material("opaque", base_color, rough, metal, emit, key, None),
-                                    color=dyn_color))
+                                    color=dyn_color, piece=piece))
             if clear:
                 values = sorted(set(round(v, 4) for _, v in op_steps))
-                o = dict(label=label, mesh=name, kind="translucent", xf=xf, vis=vis_keys(clear, N), color=dyn_color)
+                o = dict(label=label, mesh=name, kind="translucent", xf=xf, vis=vis_keys(clear, N), color=dyn_color,
+                         piece=piece)
                 if len(values) == 1:
                     o["mat"] = material("translucent", base_color, rough, metal, emit, key, values[0])
                     o["opacity"] = None
@@ -500,6 +635,9 @@ def main():
           f"{len(cam)} camera keys, cuts at {cuts}; skipped {skipped}; "
           f"glb {(out / 'meshes.glb').stat().st_size / 1e6:.1f} MB, anim {(out / 'anim.bin').stat().st_size / 1e6:.1f} MB",
           flush=True)
+    for name, nv, ng, nl, n0 in split_stats:
+        print(f"cook:   '{name}': {nv} mesh versions of {n0} vertices -> {ng} rigid pieces with keys"
+              + (f", {nl} vertices still change shape (kept as {nv} meshes)" if nl else ""), flush=True)
     if worst_shear > 1e-3:
         print(f"cook: WARNING: a recorded matrix has shear ({worst_shear:.4f}); Unreal transforms cannot hold it", flush=True)
 

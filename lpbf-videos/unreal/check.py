@@ -10,7 +10,8 @@ plain-Python maths it uses (ue/uemath.py), and compares the result with the reco
      through a mesh importer (the expected one, then four others that permute, mirror or rescale the axes), and
      placed with the object's key as the build script would place it: calibration read off the imported
      calibration box, key corrected, rotation turned into Unreal's roll / pitch / yaw and back. The world position
-     must match the record's own matrix times the record's own vertex.
+     must match the record's own matrix times the record's own vertex. For a rigid piece cut out of a mesh that
+     changes (cook.py), the record's own vertex is that vertex in the mesh version the record shows on that frame.
   2. Camera. Every camera key's position, viewing direction, up vector and view angle must match the record.
   3. What is shown. On sampled frames, every recorded actor must be shown by exactly one object when the record
      shows it and by none when it does not, with the record's opacity and the mesh it carries on that frame.
@@ -109,6 +110,22 @@ def main():
         g = groups[max(at(np.array([x[0] for x in groups]), f), 0)][1]
         return GM[g][max(at(GF[g], f), 0)]
 
+    v0_index: dict[str, dict] = {}
+
+    def record_points(o, actor, p, f):
+        """The record's own positions (mesh-local, mm) at frame f of the bundle vertices p of object o."""
+        if o.get("piece") is None or o.get("piece") == "loose":
+            return p
+        tree = v0_index.get(actor["name"])
+        if tree is None:
+            from scipy.spatial import cKDTree
+            tree = v0_index[actor["name"]] = cKDTree(np.asarray(D[f"m{actor['meshes'][0][1]}v"], float))
+        dist, ids = tree.query(p)
+        if dist.max() > 1e-3:
+            fails.append(f"'{o['label']}': a piece's vertex is {dist.max():.4f} mm from any vertex of the record's mesh")
+        k = actor["meshes"][max(at(np.array([m[0] for m in actor["meshes"]]), f), 0)][1]
+        return np.asarray(D[f"m{k}v"], float)[ids]
+
     # ---- 1. geometry and motion, under each importer
     calib_pts = meshes["calib"][0]
     worst = {}
@@ -141,7 +158,8 @@ def main():
                 roll, pitch, yaw = uemath.rotator(rot)
                 rot2 = uemath.matrix_from_rotator(roll, pitch, yaw)
                 M = record_matrix(actor, f)
-                truth = (np.c_[p, np.ones(len(p))] @ M.T)[:, :3] @ F * 0.1
+                pr = record_points(o, actor, p, f)
+                truth = (np.c_[pr, np.ones(len(pr))] @ M.T)[:, :3] @ F * 0.1
                 got = np.array([uemath.apply_actor(list(k[1:4]), rot2, scale, list(qq)) for qq in q])
                 err = max(err, float(np.abs(got - truth).max()) * 10.0)           # mm
         worst[label] = err
@@ -210,12 +228,20 @@ def main():
                 if on:
                     vis_objs.append(o)
             shown_checks += 1
-            if len(vis_objs) != (1 if want else 0):
+            # an actor cut into rigid pieces is shown by one object per piece; otherwise by one object
+            piece_ids = sorted(set(str(o.get("piece")) for o in by_label.get(name, [])))
+            n_want = (len(piece_ids) if piece_ids != ["None"] else 1) if want else 0
+            if len(vis_objs) != n_want or (want and sorted(str(o.get("piece")) for o in vis_objs) != piece_ids):
                 bad += 1
                 if bad <= 5:
-                    fails.append(f"frame {f}: '{name}' is shown by {len(vis_objs)} objects, the record says {int(want)}")
+                    fails.append(f"frame {f}: '{name}' is shown by {len(vis_objs)} objects, the record says {n_want}")
                 continue
             if not want:
+                continue
+            if piece_ids != ["None"]:
+                for o in vis_objs:
+                    if (o["kind"] == "opaque") != (float(st[2]) >= 0.999):
+                        fails.append(f"frame {f}: a piece of '{name}' is {o['kind']} at recorded opacity {st[2]}")
                 continue
             o = vis_objs[0]
             opacity = float(st[2])
