@@ -29,17 +29,28 @@ def rotator(m):
         Y axis = (SR*SP*CY - CR*SY, SR*SP*SY + CR*CY, -SR*CP)
         Z axis = (-(CR*SP*CY + SR*SY), CY*SR - CR*SP*SY, CR*CP)
     """
+    # Re-orthonormalize first (Gram-Schmidt, X then Y). The records hold float32 matrices, and near pitch +-90 deg
+    # the yaw read from the X axis and the roll read from the Y and Z axes stop agreeing with each other unless the
+    # axes are exactly orthogonal: an upright part then came back 0.1-0.2 mm off (issue 444, video 4b's wand).
     xx, xy, xz = m[0], m[3], m[6]
     yx, yy, yz = m[1], m[4], m[7]
-    zz = m[8]
-    sp = max(-1.0, min(1.0, xz))
-    pitch = math.asin(sp)
-    if abs(sp) < 0.999999:
+    n = math.sqrt(xx * xx + xy * xy + xz * xz) or 1.0
+    xx, xy, xz = xx / n, xy / n, xz / n
+    d = yx * xx + yy * xy + yz * xz
+    yx, yy, yz = yx - d * xx, yy - d * xy, yz - d * xz
+    n = math.sqrt(yx * yx + yy * yy + yz * yz) or 1.0
+    yx, yy, yz = yx / n, yy / n, yz / n
+    zz = xx * yy - xy * yx                        # Z = X x Y, its z component
+    cp = math.hypot(xx, xy)
+    pitch = math.atan2(xz, cp)
+    # With exactly orthogonal axes these two are an exact inverse for any cp > 0, however small. The old cut-off at
+    # |sin(pitch)| 0.999999 treated anything within 0.08 deg of vertical as vertical: up to 1.7 mm off over 1 m.
+    if cp > 1e-9:
         yaw = math.atan2(xy, xx)
         roll = math.atan2(-yz, zz)
     else:                                         # looking straight up or down: yaw and roll are one angle
         yaw = 0.0
-        roll = math.atan2(yx * (1.0 if sp > 0 else -1.0), yy)
+        roll = math.atan2(yx * (1.0 if xz > 0 else -1.0), yy)
     return math.degrees(roll), math.degrees(pitch), math.degrees(yaw)
 
 
