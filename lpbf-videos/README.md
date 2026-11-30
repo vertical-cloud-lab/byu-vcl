@@ -66,6 +66,36 @@ format. Both feed:
 So a re-render keeps the stage-1 geometry and camera moves exactly. The exports for issue #444 are in the Hugging Face
 dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2).
 
+## Where the printer stands (corrected 2026-11-30)
+
+The four videos uploaded on 2026-11-30 show the printer on the black-top island, the first run's guess. Sterling
+corrected that the same day: **the printer goes inside the atomizer enclosure, opposite the atomizer.**
+`lpbfvid/stage.py` now has both layouts, chosen by `LPBF_LAYOUT`:
+
+- `enclosure`: the printer on the plain bench video 1 ends on (2.7 × 0.94 m, top 857 mm up), against the
+  enclosure's page-bottom wall, the one facing the atomizer, with its front to the atomizer across the aisle.
+  PR 441 draws the prep table on that wall, so **the prep table, the powder doser and AirGradient monitor on it, and
+  the small bin beside it move 0.87 m straight out through the wall** to stand against its outside face. Nothing
+  else moves. The bench stops 68 mm short of the strip doorway in that wall, so the printer's centre is 0.58 m to
+  the left of the atomizer's.
+- `island` (still the default): as uploaded.
+
+![The enclosure layout: across the enclosure, and from above the atomizer](previews/enclosure_layout.jpg)
+
+**Videos 2, 3 and 4 are not moved to the new layout yet.** Only the shared set is. Each script still names the
+island in its routes, docks and cameras, so running one with `LPBF_LAYOUT=enclosure` today gives the right room and
+the wrong action. What each needs:
+
+| Script | What still assumes the island |
+| --- | --- |
+| `video2_install.py` | the whole install: the lift table's route to the island's edge, where each module is set down (`ISL`, `EDGE_Y`, `DOCK_Y`), the services run, most cameras. The modules now have to come through a strip doorway to the bench. |
+| `video3_robots.py` | unit 2's route to `stage.PRINTER_DOCK` (the dock itself follows the layout) and the cameras on it. The dock is now inside the enclosure, and as PR 441 draws the doorways a MiR250 does not fit through until the chair and bin just inside are moved, as video 4 already does for arm 1. |
+| `video4a_powder.py` | `ISLAND_STOP`, the `C_ISLAND` camera, arm 2 waiting at the dock, and the multi-doser's place: use `Set.station_xy("doser")`, since the prep table moved. |
+| `video4b_print.py` | `EDGE`, `DOCK2`, the fill dock on the island's edge, the cameras. |
+| `lpbfvid/powdercan.py` | `HANDOFF`: the container is set down on the island's top between the two halves. |
+
+When all three are reworked and rendered, make `enclosure` the default in `stage.py`.
+
 ## Assumptions
 
 Nothing documents where the printer goes in CB154, how the arms get around, or how powder reaches the printer.

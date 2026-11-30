@@ -6,7 +6,11 @@ modelled or animated again here. Each stage-1 script is recorded, the record is 
 keys, and an Unreal script rebuilds the scene from those.
 
 **Status (2026-11-30): everything up to Unreal is done and checked; nothing has rendered in Unreal yet.** All
-eleven scenes are recorded, cooked, checked against their records and uploaded for the GPU computer to fetch. A GPU
+eleven scenes were recorded, cooked, checked against their records and uploaded for the GPU computer to fetch.
+**Only video 1's seven bundles are current.** Sterling corrected the printer's place the same day (inside the
+enclosure, not on the island; see [`../README.md`](../README.md#where-the-printer-stands-corrected-2026-11-30)), so
+the bundles of videos 2, 3 and 4 show the superseded layout. They are kept in the dataset under
+`unreal/island-layout/` as test scenes and must be recorded and cooked again once those videos are reworked. A GPU
 computer was rented and set up, and then Epic's sign-in page showed that computer a human check ("Verify you are
 human"), which an agent does not click through. So no engine was downloaded, and the Unreal half of this folder
 (`ue/build_scene.py`, `box/build.sh`, `box/render.sh`) has still only been checked against Epic's Python API pages
@@ -109,6 +113,9 @@ What that showed:
 
 ## What the next run does
 
+0. **Rework videos 2, 3 and 4 for the enclosure layout** (`../README.md` lists what each script still assumes),
+   render them, then record, cook, check and pack them again. Video 1 does not change, and its bundles are ready,
+   so the Unreal test can run on video 1 before any of that.
 1. **Decide the Epic sign-in** (Sterling): a person clicks the human check on the rented computer's desktop (open
    the link from the Supercomputer chat), or the sign-in is typed in the Pi's browser, where no check appeared, and
    only the download address is typed into a terminal on the rented computer, or Blender is used instead
@@ -120,9 +127,10 @@ What that showed:
    proves the import, the calibration, the keys and the render job in a few minutes. Read
    `bundles/video1_module/build_result_stills.json`: `fallbacks` lists every Unreal call that did not work as
    written.
-5. **Stills of `video3_robots`** to settle the look ([`look.json`](look.json): exposure and sun are reasoned, not
-   seen), then the full video as the paid test, then the estimate.
-6. **Then** the other ten scenes, `box/join_video1.sh`, video 4's two halves joined end to end, the text check
+5. **Stills of `video1_tray`** (the finished machine on its bench) to settle the look ([`look.json`](look.json):
+   exposure and sun are reasoned, not seen), then all seven chapters of video 1 and `box/join_video1.sh` as the
+   paid test, then the estimate.
+6. **Then** videos 2 to 4 once they are re-exported, video 4's two halves joined end to end, the text check
    (`../check_text.py`), the uploads, and video 1's label overlay from the labelled-cut run.
 
 ## Files
