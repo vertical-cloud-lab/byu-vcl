@@ -171,13 +171,13 @@ def main():
             say("e-mail did not type correctly; nothing submitted")
             return 3
         say("e-mail entered")
-        # This e-mails a 6-digit code to the account. Clerk may run a Cloudflare Turnstile check
-        # first; on this Pi it has passed by itself within a few seconds.
+        # This e-mails a 6-digit code to the account. Clerk runs a Cloudflare Turnstile check
+        # first; on this Pi it passed by itself, without a click, within about a minute.
         click(cdp, "button[type=submit]", "Continue with Email")
         say("clicked 'Continue with Email' (Higgsfield e-mails a code now; it is not needed)")
-        if not wait_for(cdp, lambda: find(cdp, "button", "Continue with a password"), 60):
+        if not wait_for(cdp, lambda: find(cdp, "button", "Continue with a password"), 180):
             if "Verify you are human" in (state(cdp)["dialog"] or "") or find(cdp, "#clerk-captcha"):
-                say("human-verification check still showing after 60 s: stopping")
+                say("human-verification check still showing after 3 minutes: stopping")
                 return 12
             say("no 'Continue with a password' option appeared: stopping")
             return 3

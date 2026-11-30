@@ -17,7 +17,8 @@ so all work goes through the website.
 - The **Generate button shows the cost** before you click. Read it, and if a single
   generation costs more than about 50 credits, or the whole request more than about 200,
   stop and post the estimate in the thread before you spend it.
-- Report the credit balance before and after in your comment.
+- Report the credit balance before and after in your comment. `status.py` lists the page
+  texts that mention credits; the first signed-in run should pin down which one is the balance.
 - Completed but unwanted results are still billed. Failed generations are usually refunded
   within a few minutes, though some models don't refund. Check Manage Account → Usage.
 - Subscription credits reset each billing cycle and do not roll over.
@@ -34,65 +35,146 @@ fresh logins to look suspicious.
 PC. Before starting anything:
 
 - Check `uptime`, `free -h` and `pgrep -a xfreerdp3`, and look for anything that looks like a
-  running experiment. If the Pi is busy or tight on memory, stop and say so.
+  running experiment (`fuser -v /dev/ttyACM0 /dev/ttyUSB0` shows whether anything holds the
+  CubXL's serial ports). If the Pi is busy or tight on memory, stop and say so.
+  `deckcam.service` (the deck camera, an MJPEG stream on loopback) runs all the time and is
+  not an experiment.
 - Run one Chromium window at a time, under `nice -n 10`, and close it when you're done.
 - Never touch the physical display's session, and never kill a process you didn't start.
 
-**Display.** Use a dedicated virtual display, not the Pi's desktop: `Xvfb :99 -screen 0
-1920x1080x24` (Xvfb is installed, 2026-10-21). If the desktop runs Wayland (labwc on trixie),
-`xdotool` can't drive it anyway, and Xvfb is plain X11.
+**It has 1 GB of RAM.** Measured on 2026-11-30: about 717 MiB available at idle (1 GB of zram
+swap); about 500 MiB with Chromium on a blank page; 250–370 MiB, with up to 420 MiB of swap in
+use and a load average near 4, on higgsfield.ai with the sign-in dialog open. The kernel boots
+with `cgroup_disable=memory`, so a `systemd-run -p MemoryMax=` cap does nothing. Instead
+`hf.sh` launches Chromium under `choom -n 1000`. If memory runs out, the OOM killer then takes
+Chromium first, never `deckcam` or `tailscaled`. `hf.sh start` refuses to start with less than
+450 MiB available or while `xfreerdp3` is running.
 
-**One-time setup (not yet done as of 2026-11-30).** The first run that uses this skill does
-this, then fills in the actual package list, paths and selectors here in a PR:
+**Display `:90`, never `:99`.** On this Pi, `~/ezrdp/x` is the xdotool wrapper for the
+potentiostat PC's Remote Desktop session, and it is hard-wired to `DISPLAY=:99`. If Higgsfield
+shared that display, its clicks could land in EZware mid-run. `hf.sh` uses its own
+`Xvfb :90 -screen 0 1440x900x24` and refuses to start if `:90` exists and isn't its own.
+1440×900 rather than 1920×1080 saves memory, and Higgsfield's desktop layout fits it. The Pi
+boots to `multi-user.target`, so there is no desktop session to stay away from.
 
-1. Check read-only first: `apt list --installed 2>/dev/null | grep -E 'chromium|xdotool|imagemagick|xvfb'`.
-2. If missing: `sudo -S apt-get install -y --no-install-recommends chromium xdotool imagemagick`
-   (password over stdin, as `CLAUDE.md` describes).
-3. Put the automation in `~/higgsfield/` on the Pi. Check it into
-   `.claude/skills/higgsfield/scripts/` here too, because nothing on the Pi is version-controlled.
-4. Use the profile directory `~/.config/higgsfield-chromium` and only that one.
+### Setup (done 2026-11-30, [#442](https://github.com/vertical-cloud-lab/byu-vcl/issues/442))
 
-**Driving it.** Launch Chromium on the virtual display with the persistent profile and
-DevTools bound to localhost:
+- **Packages:** `chromium` (155, from the Raspberry Pi archive) and `xvfb` were already there.
+  Added `xdotool imagemagick python3-websocket` with `--no-install-recommends` (18 packages,
+  nothing upgraded or removed). The apt lists were six weeks old and the listed ImageMagick
+  build had been replaced by a security update, so run `apt-get update` first. Both steps
+  were rate-capped (`-o Acquire::http::Dl-Limit=1500`).
+- **Scripts:** `~/higgsfield/` on the Pi, mode 700. They are copies of
+  [`scripts/`](scripts/) here. Nothing on the Pi is version-controlled, so change both
+  together and compare with `sha256sum`. Deploy with
+  `scp .claude/skills/higgsfield/scripts/* "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME:higgsfield/"`.
+- **Profile:** `~/.config/higgsfield-chromium` and only that one (about 140 MB after the
+  first session). PID files and logs go in `~/higgsfield/run/`.
+
+| Script | What it does |
+| --- | --- |
+| `hf.sh start [URL]` / `stop` / `status` / `shot OUT.png` | Preflight checks, then Xvfb `:90` and Chromium with DevTools on `127.0.0.1:9222`. `stop` uses CDP `Browser.close`, a clean shutdown that writes the cookie store (a SIGKILL can lose the session). `shot` is a raw screenshot, for your eyes only. |
+| `cdp.py` | `url`, `nav URL`, `text`, `inputs`, `clickables [FILTER]`, `box`/`click SELECTOR [TEXT]`, `type-stdin SELECTOR`, `key`, `close`. Reads the page over CDP, clicks and types through xdotool. It prints e-mail addresses as `<email>`, and `type-stdin` prints only a length and whether the field now holds the right value. |
+| `sign_in.py` | The sign-in below. `--code` types the e-mailed code. |
+| `status.py [--wait N]` | Signed in or not, and the Clerk session's expiry, read from `window.Clerk`. If signed in, it also prints short page texts that mention credits (a heuristic until a signed-in run confirms where the balance is). |
+| `shot.py OUT.png [--crop WxH+X+Y]` | Screenshot with e-mail addresses, filled-in fields and password fields blacked out. Use this for anything you post. |
+
+**Driving it.**
 
 ```bash
-DISPLAY=:99 nice -n 10 chromium --user-data-dir="$HOME/.config/higgsfield-chromium" \
-  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \
-  --window-size=1920,1080 --no-first-run https://higgsfield.ai/ &
+ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" '~/higgsfield/hf.sh start https://higgsfield.ai/'
+ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'python3 ~/higgsfield/status.py'
+# ... work ...
+ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" '~/higgsfield/hf.sh stop'
 ```
 
+- Chromium runs with `--password-store=basic`. There is no keyring daemon on the Pi, and a
+  fixed store keeps the cookies readable on the next launch. Don't launch the profile without
+  it. `hf.sh` also sets `--autoplay-policy=user-gesture-required`, because the home page is
+  wall-to-wall autoplaying video and the Pi has no H.264 decoder.
 - Use real mouse and keyboard input with `xdotool` (`mousemove --sync X Y click 1`,
-  `type --delay 80`). Get coordinates from screenshots or from DOM boxes read over CDP.
-  Playwright's `connect_over_cdp("http://127.0.0.1:9222")` (run on the Pi) is fine for
-  reading the page and taking screenshots.
+  `type --delay 90 --file -`). `cdp.py` turns DOM boxes into screen coordinates: no window
+  manager runs on `:90`, so the window sits at 0,0 and the page starts 87 px down, below
+  Chromium's tab strip and toolbar. `cdp.py` sends only `Runtime.evaluate`, `Page.navigate` and
+  `Browser.close`, not `Runtime.enable`, which bot checks look for. Playwright attaches with
+  `Runtime.enable`, so prefer `cdp.py` on pages behind Clerk or Cloudflare. A Playwright venv
+  exists at `~/.venvs/pw`, but someone else set it up, so don't depend on it.
 - Pace yourself like a person: wait for each page to settle, then run one generation at a time.
-- Take screenshots with `import -display :99 -window root /tmp/hf.png` on the Pi, then pull
-  them to the runner with `scp`. Look at them before you act on them.
+- `python3 ~/higgsfield/shot.py /tmp/hf.png` on the Pi, then `scp` it to the runner and look at
+  it before you act on it or post it. To post one, add `--crop 1440x813+0+87`. This also drops
+  the browser's own toolbar, which the DOM-based redaction can't see. Delete screenshots from
+  the Pi's `/tmp` when you're done.
 
 ## Signing in
 
-1. First check whether the persistent profile is still signed in. Load `https://higgsfield.ai/`
-   and look for the account menu instead of a **Sign in** button. Only sign in if it isn't.
-2. Send the credentials to the Pi **over stdin only**. Never put them in a command line,
-   remote env assignment or file, because the Pi's process list and shell history would show them:
+Higgsfield signs in through **Clerk** (clerk-js 6.46.3 on 2026-11-30), and in practice **every
+fresh sign-in needs a 6-digit code from the account's inbox**, even with the right password:
+
+1. **Check first:** `hf.sh start https://higgsfield.ai/`, then `status.py`. Sign in only if it
+   says `"signed_in": false`.
+2. **Sign in with e-mail and password, credentials over stdin only.** Never put them in a
+   command line, remote env assignment or file: the Pi's process list and shell history would
+   show them.
 
    ```bash
    printf '%s\n%s\n' "$HIGGSFIELD_EMAIL" "$HIGGSFIELD_PASSWORD" |
      ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'python3 ~/higgsfield/sign_in.py'
    ```
 
-   The script reads two lines from stdin and types them with `xdotool type --file -`, or
-   fills them over CDP. It must never echo them.
-3. **Sign in → e-mail with password.** Don't use Google/Apple/Microsoft. The account was
-   made with e-mail, and sign-in must use the method the account was created with. Record
-   the selectors here once a run has confirmed them.
-4. Never take a screenshot while the form is filled in. The account menu shows the e-mail
-   address, and **this repo is public**, so crop it out or skip that screenshot before
-   posting anything.
-5. **If Higgsfield asks for a 6-digit e-mail code**, stop. Never ask for the code in a
-   comment, since anyone can read this repo's issues. Report it and ask Sterling to finish
-   that sign-in himself (or to send the code by another channel he chooses). The persistent
-   profile should then keep the session alive.
+   Make one attempt. If it reports an error, stop and report it; don't retry, because repeated
+   failures can lock the account. Don't use Google/Apple/ChatGPT/Microsoft/SSO: the account
+   was made with e-mail.
+3. **Exit 10 (`NEEDS_CODE`) is the normal result on a new device or after the session
+   expires.** Clerk accepts the password, then returns `needs_second_factor`, and its only
+   second factor is `email_code`. It e-mails a code (valid about 10 minutes) and the browser
+   waits on the code screen. **Never ask for the code in a comment**, since anyone can read
+   this repo's issues. Instead, whoever reads the account's inbox (Sterling) types it straight
+   into the Pi from their own machine, over Tailscale SSH (check mode asks for a browser
+   approval first):
+
+   ```bash
+   ssh -t <user>@<cubxl-pi> 'python3 ~/higgsfield/sign_in.py --code'   # prompts, no echo
+   ```
+
+   Post that command in the thread, with the time the code was sent. Keep Chromium running.
+   Wait in the foreground with `python3 ~/higgsfield/status.py --wait 900` (one blocking
+   call), then confirm `"signed_in": true`. Without a run, Sterling can do all of it from his
+   own terminal: `hf.sh start`, `ssh -t … sign_in.py` (prompts for e-mail and password),
+   `sign_in.py --code`, `hf.sh stop`.
+4. **Persistence:** after signing in, run `hf.sh stop`, then `hf.sh start https://higgsfield.ai/`
+   and `status.py`. It should still say signed in. Record `session_expires_at` here; it says
+   how often a person will have to enter a code.
+
+What the flow looks like (selectors confirmed 2026-11-30, up to the code step; `--code` hasn't
+yet been run against a real code):
+
+- **No "Sign in" link.** The header's **Get started** button opens the dialog. On a new
+  profile a cookie banner comes first; `sign_in.py` clicks **Reject Advertising Cookies**,
+  and the profile remembers that.
+- **Dialog:** Google / Apple / ChatGPT / Microsoft / SSO buttons, then `input[name='email']`
+  (`type=email`). Its submit button, **Continue with Email**, **e-mails a code at once**
+  (first factor `email_code`). Higgsfield's UI always does this, so each sign-in sends two
+  codes, and the first one goes unused.
+- A Cloudflare Turnstile **"Verify you are human"** box (inside `#clerk-captcha`) appears
+  while the button says "Sending code…". On 2026-11-30 it **passed by itself** within about a
+  minute, with no click. `sign_in.py` waits up to 3 minutes, then stops (exit 12). Don't click
+  it in a loop, and don't try to get around it.
+- **Code screen:** "Enter the code", `input[name='code'][autocomplete='one-time-code']`
+  (`maxlength=6`, opacity 0 with the boxes drawn over it), **Resend code**, an e-mail chip
+  with **Edit**, and **Continue with a password**.
+- **Password screen:** `input[name='email']`, `input[name='password']`
+  (`autocomplete=current-password`), a **Show password** button (never click it), submit
+  **Continue**, and **Continue with a one-time code**.
+- Clerk's own settings, read from `window.Clerk` on the page: password is enabled, the
+  account's `supportedFirstFactors` are `password`, `email_code` and
+  `reset_password_email_code`, and no second factor is required in general. The
+  `needs_second_factor` after the password is Clerk's new-device check.
+
+**Screenshots and the account e-mail.** The code step shows the address split across two
+spans (local part, then `@domain`), so a per-text-node redaction misses half of it. `shot.py`
+handles that case. `hf.sh shot` doesn't redact anything, so never post its output. Never take
+a screenshot while the form is filled in, even with `shot.py`. **This repo is public**: look
+at every image before you commit it.
 
 ## Picking a model
 
