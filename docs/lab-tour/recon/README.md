@@ -7,7 +7,7 @@ A point cloud of the lab built from the two videos Ronnie filmed on 30 November 
 | File | What |
 | --- | --- |
 | [`../recon_tour.mp4`](../recon_tour.mp4) | 48.7 s fly-through at 1080p30. It orbits the room, then follows the walk at 8× with both phones' own frames in the corner |
-| [`../recon_tour.gif`](../recon_tour.gif) | The same at 640 px and 6 fps |
+| [`../recon_tour.gif`](../recon_tour.gif) | Its first 20 s (the orbit and the start of the walk), 560 px at 6 fps |
 | [`../recon_overview.png`](../recon_overview.png), [`../recon_plan.png`](../recon_plan.png) | A three-quarter still and a top-down plan with a 1 m grid. The ceiling is cut away |
 | [`cloud.ply`](cloud.ply) | The fused cloud: 0.45 M coloured points in metres, Y up, floor at y = 0, on a 2 cm grid. Opens in MeshLab, CloudCompare or Blender |
 | [`sparse.ply`](sparse.ply) | COLMAP's own triangulated points in the same frame (24 k inside the room) |
