@@ -1,0 +1,8 @@
+# the three source trees (fetch_sources.sh), tessellated caches and every render
+.sources/
+.cache/
+out/
+__pycache__/
+*.mp4
+*.png
+*.gif
