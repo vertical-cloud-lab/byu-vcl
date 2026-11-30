@@ -145,6 +145,11 @@ jobs:
       # generation spends paid credits. See .claude/skills/higgsfield/SKILL.md.
       HIGGSFIELD_EMAIL: ${{ secrets.HIGGSFIELD_EMAIL }}
       HIGGSFIELD_PASSWORD: ${{ secrets.HIGGSFIELD_PASSWORD }}
+      # Dedicated Epic Games account, for Unreal Engine on Higgsfield's GPU Harness.
+      # TOTP seed = its authenticator-app 2FA key. See the higgsfield skill.
+      EPIC_EMAIL: ${{ secrets.EPIC_EMAIL }}
+      EPIC_PASSWORD: ${{ secrets.EPIC_PASSWORD }}
+      EPIC_TOTP_SEED: ${{ secrets.EPIC_TOTP_SEED }}
       # OT-2 robot serial, read from the robot's own /health endpoint. Namespaces the
       # command/ot2/<serial>/pipette and status/ot2/<serial>/complete MQTT topics.
       OT2_SERIAL: ${{ secrets.OT2_SERIAL }}

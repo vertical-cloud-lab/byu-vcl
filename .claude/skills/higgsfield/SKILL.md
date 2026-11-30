@@ -296,6 +296,44 @@ Higgsfield guidance.
 - Higgsfield's terms govern how outputs can be used. Note the model used on anything that
   gets published.
 
+## Unreal Engine on the GPU Harness
+
+Higgsfield's **GPU Harness** (launched around 2026-11-13) rents a cloud GPU desktop through
+`/gpu` in **Supercomputer** (`higgsfield.ai/supercomputer`, in the signed-in browser on the Pi).
+Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve on it.
+
+- **Billing** is per second from plan credits: about 71 credits/hour on an L40S up to about
+  197 on a B300 (vendor figures, 2026-11). The machine shuts itself down after 10 minutes
+  idle. The L40S and RTX PRO 6000 are the ones meant for rendering. Post an estimate under
+  the credit rules above, and shut the machine down as soon as a render finishes. Unlimited
+  and free-generation pools don't apply to Supercomputer.
+- **Blender needs no account.** Use it unless Unreal clearly adds something.
+- **Unreal needs an Epic Games account.** Use the lab's dedicated one (`EPIC_EMAIL`,
+  `EPIC_PASSWORD`, `EPIC_TOTP_SEED`, made 2026-11-30 for this alone). Its 2FA is an
+  authenticator app, so generate the 6-digit code yourself instead of asking anyone.
+- **Credentials:** type them into the Epic sign-in form **on the remote desktop**, through
+  the streamed desktop view with `xdotool type --file -` fed over ssh stdin, the same way
+  `sign_in.py` does. **Never paste them into the Supercomputer chat**, where they would
+  sit in Higgsfield's chat history. If the chat is the only route, stop and ask Sterling.
+- **The code:** pipe it the same way, without printing it:
+
+  ```bash
+  python3 - <<'PY' | ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'xdotool type --delay 120 --file -'
+  import base64, hmac, hashlib, os, struct, time
+  k = base64.b32decode(os.environ["EPIC_TOTP_SEED"] + "=" * (-len(os.environ["EPIC_TOTP_SEED"]) % 8))
+  h = hmac.new(k, struct.pack(">Q", int(time.time()) // 30), hashlib.sha1).digest()
+  o = h[-1] & 15
+  print(f"{(struct.unpack('>I', h[o:o + 4])[0] & 0x7fffffff) % 1000000:06d}", end="")
+  PY
+  ```
+
+  Generate it right before typing; a code lasts 30 seconds. Set `DISPLAY=:90` on the Pi
+  side if your shell doesn't have it.
+- **Logins don't carry over:** each rented machine is new, so expect to sign in to Epic again
+  on each rental. Accept the Unreal Engine EULA when the launcher asks. Educational use is free.
+- **Transfers:** move scenes in and renders out the way the harness documents, and record
+  the route that works here. Don't upload anything from this repo's private sources.
+
 ## The API is a separate product
 
 Higgsfield has a developer API (`console.higgsfield.ai`). It is pay-as-you-go in USD, is
