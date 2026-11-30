@@ -7,9 +7,10 @@ dialogs, so put everything that matters in the reply itself.
 
 ## Rules
 
-1. **The computer.** One NVIDIA L40S (48 GB), one GPU, no extra CPU or memory, idle auto-pause left at 10 minutes.
-   State the price per hour before you rent, and do not rent anything dearer than 75 credits an hour without
-   being told to.
+1. **The computer.** One GPU, an NVIDIA L40S or RTX PRO 6000, with 16 cores and 64 GiB, idle auto-pause left at
+   10 minutes. State the price per hour before you rent, and do not rent anything dearer than 125 credits an hour
+   without being told to. If a start fails while provisioning, say so and wait: do not try another size or card
+   on your own.
 2. **No logins.** Never ask for, type, store or print a password, token, key or sign-in code, and do not sign in
    to any account. If a step needs an Epic Games sign-in, say so and wait: the operator types it into the remote
    desktop, never into this chat.
@@ -25,9 +26,15 @@ dialogs, so put everything that matters in the reply itself.
 
 ## Paths
 
-`W` below is the computer's persistent folder: `/workspace` or `/project`, whichever exists and survives a stop.
-Everything is kept under `W/lpbf` and `W/ue`, so a later rental finds it again. The scripts find `W` themselves.
-`B` is `W/lpbf/byu-vcl/lpbf-videos/unreal/box`.
+`W` below is the computer's working folder, `/workspace`. Everything goes under `W/lpbf` and `W/ue`; the scripts
+find `W` themselves. `B` is `W/lpbf/byu-vcl/lpbf-videos/unreal/box`. Nothing under `W` survives a stop, so results
+are also copied to `/outputs/lpbf` by `encode.sh`.
+
+## What worked on 2026-11-30
+
+Steps 1 and 3 ran as written on an RTX PRO 6000 computer. For step 2 the agent, asked for it, put a browser
+desktop on the computer (noVNC behind a login, through a tunnel) with Chrome open on Epic's Linux page, and sent
+the link, login and password in the chat. Epic then showed that computer a human check, so step 2 stopped there.
 
 ## Steps
 
@@ -39,10 +46,11 @@ The operator sends these one at a time, with `REF` (a commit) and the bundle URL
    curl -fsSL https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/REF/lpbf-videos/unreal/box/setup.sh | bash -s -- REF
    ```
 
-2. **Unreal Engine 5** (Linux build). If you can install it yourself without any sign-in, do, then run
-   `bash B/engine.sh --find`. Otherwise the operator downloads Epic's Linux zip in the remote desktop's browser,
-   and you run `bash B/engine.sh /path/to/Linux_Unreal_Engine_5.x.y.zip`, wait for `status.sh` to show
-   `engine: finished, exit 0`, then run `bash B/engine.sh`.
+2. **Unreal Engine 5** (Linux build). Bring up a browser desktop on the computer (noVNC behind a login) with a web
+   browser open on Epic's Linux download page, and send its link, login and password. Do not download or install
+   the engine yourself, and do not start an editor or Pixel Streaming. The operator downloads Epic's Linux zip in
+   that desktop's browser. Then run `bash B/engine.sh /path/to/Linux_Unreal_Engine_5.x.y.zip`, wait for
+   `status.sh` to show `engine: finished, exit 0`, and run `bash B/engine.sh`.
 
 3. **Bundles:** `bash B/fetch.sh URL [URL ...]`
 
@@ -53,4 +61,5 @@ The operator sends these one at a time, with `REF` (a commit) and the bundle URL
 
 6. **Encode:** `bash B/encode.sh NAME [--tag TAG] [--stills]`. Results are in `W/lpbf/out`.
 
-7. **Hand the results over:** send the files the operator names from `W/lpbf/out` as downloads in this chat.
+7. **Hand the results over:** `encode.sh` copies them to `/outputs/lpbf`. Send the files the operator names from
+   there as downloads in this chat.

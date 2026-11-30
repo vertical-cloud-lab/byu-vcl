@@ -5,10 +5,14 @@ bounced light and reflections. The machines, their motion and every camera move 
 modelled or animated again here. Each stage-1 script is recorded, the record is cooked into meshes and per-frame
 keys, and an Unreal script rebuilds the scene from those.
 
-**Status (2026-11-30): written and checked on the runner; not yet run in Unreal.** There is no Unreal on a GitHub
-runner, so everything up to the bundle is tested here and everything inside Unreal is checked against Epic's
-Python API pages (5.6, the newest published) and dry-run against a stand-in module. The first real run is on the
-rented GPU. This file is updated with what that run shows.
+**Status (2026-11-30): everything up to Unreal is done and checked; nothing has rendered in Unreal yet.** All
+eleven scenes are recorded, cooked, checked against their records and uploaded for the GPU computer to fetch. A GPU
+computer was rented and set up, and then Epic's sign-in page showed that computer a human check ("Verify you are
+human"), which an agent does not click through. So no engine was downloaded, and the Unreal half of this folder
+(`ue/build_scene.py`, `box/build.sh`, `box/render.sh`) has still only been checked against Epic's Python API pages
+and a published 5.6 API stub, and dry-run against a stand-in module. See
+[What happened on the GPU Harness](#what-happened-on-the-gpu-harness-2026-11-30) and
+[What the next run does](#what-the-next-run-does).
 
 ## The route
 
@@ -17,7 +21,7 @@ rented GPU. This file is updated with what that run shows.
 | Record | runner | `LPBF_RECORD=rec LPBF_RECORD_ONLY=1 xvfb-run -a python video2_install.py` (videos 2, 3, 4a, 4b: [`lpbfvid/record.py`](../lpbfvid/record.py)); `xvfb-run -a python unreal/record_video1.py CHAPTER rec` for each of video 1's seven chapters ([`record_vtk.py`](record_vtk.py)) |
 | Cook | runner | `python unreal/cook.py rec/NAME bundles/NAME` ([`cook.py`](cook.py)) |
 | Check | runner | `python unreal/check.py rec/NAME bundles/NAME` ([`check.py`](check.py)): must print `all checks passed` |
-| Pack | runner | `python unreal/pack_bundle.py bundles packed --upload` ([`pack_bundle.py`](pack_bundle.py)) |
+| Pack | runner | `python unreal/pack_bundle.py bundles packed --upload` ([`pack_bundle.py`](pack_bundle.py)): to `unreal/` in the public dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2) |
 | Set up | GPU computer | [`box/setup.sh`](box/setup.sh), then Unreal Engine ([`box/engine.sh`](box/engine.sh)), then [`box/fetch.sh`](box/fetch.sh) |
 | Build | GPU computer | [`box/build.sh`](box/build.sh) runs [`ue/build_scene.py`](ue/build_scene.py) inside the editor, headless |
 | Render | GPU computer | [`box/render.sh`](box/render.sh): Movie Render Queue, PNG frames |
@@ -69,6 +73,58 @@ off, and actor labels are editor-only names.
 exposure, and the render's sample counts. `cook.py` copies it into the bundle. To try a look without importing the
 meshes again: `box/build.sh NAME --relight --look FILE --stills F1,F2 --tag _stills`.
 
+## What happened on the GPU Harness (2026-11-30)
+
+Driven through Supercomputer's `/gpu` in the signed-in browser on the CubXL Pi ([`runner/hfx.sh`](runner/hfx.sh)).
+Times are UTC.
+
+| When | What | Credits |
+| --- | --- | --- |
+| 16:10 | L40S with 16 cores and 64 GiB (94.76 an hour): died while provisioning, and again on the agent's own retry at 16:26 | 0 |
+| 16:33 | L40S with 8 cores and 32 GiB (78.92 an hour): died while provisioning | 0 |
+| 16:40 | L40S with the default 4 cores and 16 GiB (71 an hour): died while provisioning | 0 |
+| 16:57 | RTX PRO 6000 with 16 cores and 64 GiB (121.76 an hour): up in about 90 s, ran 7 min 12 s | 14.68 |
+
+What that showed:
+
+- **`/gpu` and the agent.** Typing `/gpu` in the chat box offers the *Higgsfield GPU* skill. The agent quotes a
+  price and waits; every start needs a click on **Run** in an *Approve GPU launch* card. The card shows the GPU's
+  own rate (1.183 a minute for an L40S, 1.633 for an RTX PRO 6000); extra cores and memory are billed on top. The
+  chat itself was free on *Auto*.
+- **Capacity.** Four L40S starts in a row failed over 45 minutes, at every size. A start that fails costs nothing,
+  but each one takes 5 to 15 minutes to fail. The agent will not retry without being told to.
+- **The computer.** Debian 13 by its package versions, `/workspace` with 382 GB free, NVIDIA driver 620.70.06, the card visible to
+  Vulkan. [`box/setup.sh`](box/setup.sh) ran clean there (packages, the `ue4` user, this folder at a pinned commit,
+  the project), and [`box/fetch.sh`](box/fetch.sh) fetched and unpacked a bundle in one second.
+- **Nothing is kept.** The agent says only `/outputs` comes back and that `/workspace` is gone after a stop. So
+  every rental pays for the engine download and the first shader build again. [`box/encode.sh`](box/encode.sh)
+  copies results to `/outputs/lpbf`.
+- **The browser desktop.** Asked for it, the agent put Xvfb, openbox, VNC and noVNC on the computer behind a login,
+  reachable through a tunnel, with Chrome open on Epic's Linux download page. The link and password appear in the
+  Supercomputer chat, so anyone signed in to the lab's Higgsfield account can open it; nothing needs posting.
+  [`runner/desktop.py`](runner/desktop.py) drives it from the runner.
+- **Epic's sign-in.** On the rented computer (a datacenter address) the sign-in page opened with Cloudflare's
+  "Verify you are human" and did not clear on its own in 80 seconds. Loaded from the Pi (BYU's address), the same
+  page went straight to the e-mail and password form with no check. Nothing was typed in either place.
+
+## What the next run does
+
+1. **Decide the Epic sign-in** (Sterling): a person clicks the human check on the rented computer's desktop (open
+   the link from the Supercomputer chat), or the sign-in is typed in the Pi's browser, where no check appeared, and
+   only the download address is typed into a terminal on the rented computer, or Blender is used instead
+   (`../blender/render_record.py`, no account).
+2. **Rent** through `/gpu`, RTX PRO 6000 or L40S, with 16 cores and 64 GiB: Unreal's shader build wants the cores.
+3. **Set up:** the `curl ... setup.sh | bash -s -- REF` line in [`box/AGENT.md`](box/AGENT.md), the engine, then
+   `box/fetch.sh` with the bundle addresses. All eleven bundles are already in the dataset's `unreal/` folder.
+4. **First build on the smallest scene,** `video1_module` (65 objects), with `--stills 100,300 --tag _stills`. It
+   proves the import, the calibration, the keys and the render job in a few minutes. Read
+   `bundles/video1_module/build_result_stills.json`: `fallbacks` lists every Unreal call that did not work as
+   written.
+5. **Stills of `video3_robots`** to settle the look ([`look.json`](look.json): exposure and sun are reasoned, not
+   seen), then the full video as the paid test, then the estimate.
+6. **Then** the other ten scenes, `box/join_video1.sh`, video 4's two halves joined end to end, the text check
+   (`../check_text.py`), the uploads, and video 1's label overlay from the labelled-cut run.
+
 ## Files
 
 | File | What |
@@ -81,4 +137,8 @@ meshes again: `box/build.sh NAME --relight --look FILE --stills F1,F2 --tag _sti
 | [`ue/uemath.py`](ue/uemath.py) | the maths shared by the cook, the check and the build script |
 | [`ue/build_scene.py`](ue/build_scene.py) | inside Unreal: level, materials, Level Sequence, light, render job |
 | [`ue/project/`](ue/project) | the Unreal project's `.uproject` and renderer settings |
-| [`box/`](box) | what runs on the GPU computer: `setup`, `engine`, `fetch`, `build`, `render`, `encode`, `status`, `join_video1` |
+| [`box/`](box) | what runs on the GPU computer: `setup`, `engine`, `fetch`, `build`, `render`, `encode`, `status`, `join_video1`; [`AGENT.md`](box/AGENT.md) is what Higgsfield's agent is told |
+| [`runner/hfx.sh`](runner/hfx.sh) | on the runner: shorthand for the Higgsfield browser on the Pi |
+| [`runner/desktop.py`](runner/desktop.py) | on the runner: drives the rented computer's browser desktop, with redacted screenshots |
+| [`runner/wait_for_approval.py`](runner/wait_for_approval.py) | on the runner: waits for sgbaird's reply to a credit estimate |
+| [`replay.py`](replay.py) | draws frames from a bundle with PyVista, to look at what goes to Unreal |

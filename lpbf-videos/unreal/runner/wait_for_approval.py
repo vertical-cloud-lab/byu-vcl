@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Waits for sgbaird's reply to a credit estimate posted on an issue. Runs on the GitHub runner.
 
-    python3 unreal/pi/wait_for_approval.py ISSUE --since 2026-11-30T17:20:00Z --minutes 30 [--ignore ID,ID]
+    python3 unreal/runner/wait_for_approval.py ISSUE --since 2026-11-30T17:20:00Z --minutes 30 [--ignore ID,ID]
 
 Polls the issue's comments the way the higgsfield skill's code_from_comment.py does. Only comments by sgbaird made
 at or after --since count. The first such comment decides:

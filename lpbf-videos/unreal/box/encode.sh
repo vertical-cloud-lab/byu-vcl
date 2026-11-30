@@ -50,3 +50,9 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "
                check=True)
 print("encode: %s, frames %d..%d, %.1f s, %.1f MB" % (mp4, lo, hi, (hi - lo + 1) / sc["fps"], os.path.getsize(mp4) / 1e6))
 PY
+# Only /outputs comes back from the rented computer; everything else on it is gone when it stops.
+if [[ -d /outputs && -w /outputs ]]; then
+  mkdir -p /outputs/lpbf
+  cp -ru "$OUT"/. /outputs/lpbf/ 2>/dev/null || true
+  echo "encode: copied to /outputs/lpbf ($(du -sh /outputs/lpbf | cut -f1))"
+fi

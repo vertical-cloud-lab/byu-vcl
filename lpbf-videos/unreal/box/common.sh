@@ -1,8 +1,9 @@
 # Sourced by the other scripts in this folder. Paths on the rented GPU computer, and how Unreal is started there.
 #
-# LPBF_WORK is the computer's persistent folder (/workspace on Higgsfield's Compute machines, /project on its
-# Desktop ones: only what is under it survives a stop). Everything of ours goes under $LPBF_WORK/lpbf, and the
-# engine under $LPBF_WORK/ue/UnrealEngine, so a second rental does not download or build anything again.
+# LPBF_WORK is the computer's working folder: /workspace on the machines Higgsfield's agent rents (382 GB free on
+# 2026-11-30). Everything of ours goes under $LPBF_WORK/lpbf and the engine under $LPBF_WORK/ue/UnrealEngine.
+# Nothing here survives a stop: the agent says only /outputs comes back, so encode.sh copies results there, and
+# every rental starts with setup.sh, the engine and the bundles again.
 set -euo pipefail
 
 if [[ -z "${LPBF_WORK:-}" ]]; then
