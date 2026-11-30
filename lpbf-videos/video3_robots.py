@@ -8,9 +8,9 @@
     python video3_robots.py audit                                           # floor clearances only, no render
     V3_PART=1/2 ... ; V3_PART=2/2 ... ; python video3_robots.py join 2      # render in parts, then join them
 
-The set is lpbfvid.stage (CB154 from PR 441, the printer from DAL PR 266 on the island). Each unit is PR 318's
-own (lpbfvid.robots.MobileArm): MiR250, cabinet, the three base cameras, the UR arm with its gripper and wrist
-camera, and the Class D extinguisher on the cabinet's back.
+The set is lpbfvid.stage (CB154 from PR 441, the printer from DAL PR 266 on its bench inside the atomizer enclosure,
+opposite the atomizer). Each unit is PR 318's own (lpbfvid.robots.MobileArm): MiR250, cabinet, the three base
+cameras, the UR arm with its gripper and wrist camera, and the Class D extinguisher on the cabinet's back.
 
 What happens (story order; the drives are sped up, the looks are not):
   1. The room from above, as PR 441's overview frames it; down to a fixed view of the entrance from inside.
@@ -18,16 +18,25 @@ What happens (story order; the drives are sped up, the looks are not):
   3. Unit 1 stops in the open floor between the island and the enclosure. A slow half-orbit: the extinguisher in
      its bracket on the back, the mast camera, the two end cameras, the wrist camera. The arm unfolds, turns its
      wrist camera over the room, closes and opens its gripper.
-  4. Unit 1 goes to the enclosure's doorway and looks in through the strip curtain at the atomizer, then parks.
-     Unit 2 docks at the printer, reads the two tag plates on its guard with the wrist camera, then parks.
+  4. Unit 1 goes to the enclosure's page-bottom doorway and looks in through the strip curtain at the atomizer,
+     then parks. Unit 2 drives in through the page-right doorway's strip curtain, round the end of the printer's
+     bench to the printer's front, reads the two tag plates on its guard with the wrist camera, then drives back
+     out the same way and parks.
   5. Both on their chargers against the page-top wall, arms folded. Back out to the overview.
 
 Not documented anywhere, so assumed here (see also lpbfvid/stage.py and v3_chargers.py):
   * the routes; 0.8 m/s at most, PR 318's MiR250 ramps;
   * a MiR charger at each parking spot (PR 318's model) and a 2.4 m wide strip of corridor outside the entrance;
-  * unit 1 does not drive into the enclosure. As PR 441 draws it, a frame post stands in each strip doorway,
-    and a stool, a chair and a tall bin stand just inside them, so no doorway has the 0.79 m a unit needs
-    (v3_plan.py measures it). Nothing in the room is moved, so the unit stops outside and reaches in.
+  * the two frame posts PR 441 draws inside the strip doorways are left out (lpbfvid.cb154), and the chair, the
+    tall bin and the stool just inside them are moved aside (lpbfvid.stage.AISLE_PROPS): with them no doorway has
+    the 0.79 m a unit needs (v3_plan.py measures it). Through the page-right doorway a unit then has about 90 mm on
+    each side;
+  * unit 1 looks in by reaching through the page-bottom curtain rather than driving in (a choice of story, not of
+    room); unit 2 enters through the page-right doorway, the one nearest the chargers, heading west, and leaves
+    heading east, each time centred on the opening (the Class D unit hangs off one side, so the line through the
+    doorway differs by direction: YD in, YE out);
+  * unit 2 sets off for the printer 4 s after unit 1 folds its arm, so that unit 1 is on its charger before unit 2
+    crosses its lane; the two units are never nearer than 69 mm, the gap between them on their chargers.
 """
 from __future__ import annotations
 
@@ -64,9 +73,17 @@ P2 = (5850.0, -7820.0)                       # past the island's end, clear of t
 LOOK = (4700.0, -4550.0)                     # open floor between the island and the enclosure
 DOOR_S = (3600.0, -3780.0)                   # facing the enclosure's page-bottom doorway, nose 216 mm off the curtain
 PARK1, PARK2 = v3_chargers.PARK
-DOCK = stage.PRINTER_DOCK                    # (x, y, 180): the arm's side to the printer's front
+DOCK = stage.PRINTER_DOCK                    # (x, y, 180): the arm's side to the printer's front, inside the enclosure
 ATOMIZER = (2150.0, -530.0, 1000.0)          # what the wrist camera looks at through the curtain (PR 441's station)
 CURTAIN_Y = -10.3 * stage.FT                 # the page-bottom face's plane
+# unit 2's way in and out through the page-right doorway (y -2865 .. -1890 at x 4267): the unit is 584 mm wide plus
+# its Class D unit's 206.5 mm on the -y side of the MiR, so it is centred on the opening at a different y for each
+# direction (heading 180 in, 0 out)
+DOOR_E_MID = -(6.2 + 9.4) / 2 * stage.FT     # the opening's centre line
+YD = DOOR_E_MID - 103.25                     # heading 180: the Class D unit to the north
+YE = DOOR_E_MID + 103.25                     # heading 0: the Class D unit to the south
+OUT_X = 4900.0                               # just outside that doorway
+X_LO, X_HI = 3660.0, 3360.0                  # the turns inside: past the bench's end, then up to the dock's line
 
 # every drive: unit, start pose, [(points, end heading, reverse the first leg), ...]
 DRIVES = {
@@ -75,18 +92,28 @@ DRIVES = {
     "a1_door": ("arm1", (*LOOK, 180.0), [([(DOOR_S[0], LOOK[1]), DOOR_S], None, False)]),
     "a1_park": ("arm1", (*DOOR_S, 90.0), [([(DOOR_S[0], -4100.0)], None, True),
                                           ([(PARK1[0], -4100.0), PARK1[:2]], 90.0, False)]),
-    "a2_dock": ("arm2", (*P2, 90.0), [([(P2[0], DOCK[1]), DOCK[:2]], None, False)]),
-    "a2_park": ("arm2", DOCK, [([(PARK2[0], DOCK[1])], None, True), ([PARK2[:2]], 90.0, False)]),
+    # north past the island's end and the enclosure, west to the page-right doorway; then in through its curtain,
+    # past the bench's end and along the printer's front to the dock
+    "a2_dock": ("arm2", (*P2, 90.0), [([(P2[0], YD), (OUT_X, YD)], None, False),
+                                      ([(X_LO, YD), (X_HI, DOCK[1]), DOCK[:2]], 180.0, False)]),
+    # back out of the dock, past the bench's end and out through the curtain; then to the charger
+    "a2_park": ("arm2", DOCK, [([(X_HI, DOCK[1])], None, True),
+                               ([(X_LO, YE), (OUT_X, YE)], None, False),
+                               ([(PARK2[0], YE), PARK2[:2]], 90.0, False)]),
 }
+STRIPS = {"a2_dock": 1, "a2_park": 1}        # drives that pass a strip curtain: which one (cb154.Room.push_strips)
 
 # ----------------------------------------------------------------------------------------------- cameras
+A2_DELAY = 4.0                               # s after unit 1 folds that unit 2 sets off: unit 1 is on its charger before unit 2 crosses its lane
+
 CAM_ENTRANCE = [(6900.0, -6000.0, 1750.0), (4000.0, -8700.0, 800.0), (0, 0, 1)]
 CAM_FLOOR = [(1900.0, -3900.0, 2400.0), (5200.0, -5900.0, 700.0), (0, 0, 1)]
 ORBIT = dict(focal=(LOOK[0], LOOK[1], 880.0), dist=2500.0, el=17.0, az0=155.0, az1=42.0)
 CAM_TOUR = [(6900.0, -4000.0, 2100.0), (3900.0, -4100.0, 800.0), (0, 0, 1)]
 CAM_REACH = [(5600.0, -4500.0, 1900.0), (3550.0, -3250.0, 1150.0), (0, 0, 1)]     # outside, across the doorway
 CAM_NE = [(9600.0, 2300.0, 6600.0), (4500.0, -3400.0, 300.0), (0, 0, 1)]         # high, outside the north-east corner
-CAM_PRINTER = [(5250.0, -4350.0, 2000.0), (4350.0, -5800.0, 1150.0), (0, 0, 1)]
+CAM_IN = [(2050.0, -850.0, 2450.0), (3700.0, -2650.0, 700.0), (0, 0, 1)]          # in the enclosure, high over the atomizer, toward the page-right doorway
+CAM_PRINTER = [(1350.0, -1150.0, 2350.0), (2150.0, -2250.0, 1150.0), (0, 0, 1)]   # in the enclosure, over the heat exchanger: the printer's front, the dock
 
 
 def overview(room, dist=22500.0):
@@ -232,9 +259,11 @@ def plan(sc, room, a1, a2):
 
     def drive(track, arm, key, k=None):
         unit, start, legs = DRIVES[key]
+        side = STRIPS.get(key)
+        on_move = (lambda pose, s=side: room.push_strips(s, pose[:2])) if side is not None else None
         t0 = track.t
         for pts, end_heading, reverse_first in (legs if k is None else [legs[k]]):
-            up, secs = arm.route(pts, end_heading=end_heading, reverse_first=reverse_first)
+            up, secs = arm.route(pts, end_heading=end_heading, reverse_first=reverse_first, on_move=on_move)
             track.add(secs, up)
         return t0
 
@@ -298,11 +327,13 @@ def plan(sc, room, a1, a2):
     t1.add(2.4, rb1.joint_to(park, check=False))
     marks["a1_folded"] = t1.t
 
-    # ---- 4b. unit 1 to its charger while unit 2 goes to the printer's dock
+    # ---- 4b. unit 1 to its charger while unit 2 goes round to the page-right doorway, in, and to the printer's dock
     drive(t1, a1, "a1_park")
     marks["a1_parked"] = t1.t
-    t2.wait_until(marks["a1_folded"])
-    drive(t2, a2, "a2_dock")
+    t2.wait_until(marks["a1_folded"] + A2_DELAY)
+    drive(t2, a2, "a2_dock", 0)
+    marks["a2_at_door"] = t2.t
+    drive(t2, a2, "a2_dock", 1)
     marks["a2_at_dock"] = t2.t
     t2.wait_until(marks["a1_parked"])
     # the two tag plates on the guard's front-left post (printer frame x -400, y -267, z -32 and +228)
@@ -316,7 +347,10 @@ def plan(sc, room, a1, a2):
     marks["a2_read"] = t2.t
     t2.add(2.4, rb2.joint_to(park, check=False))
     marks["a2_folded"] = t2.t
-    drive(t2, a2, "a2_park")
+    drive(t2, a2, "a2_park", 0)
+    drive(t2, a2, "a2_park", 1)
+    marks["a2_out"] = t2.t
+    drive(t2, a2, "a2_park", 2)
     marks["a2_parked"] = t2.t
 
     # back to the start
@@ -434,6 +468,8 @@ def movie():
             sc.cam = [tuple(v) for v in cam]
         if fov is not None:
             sc.view_angle = fov
+        if os.environ.get("V3_VERBOSE"):                # where each section starts, in video seconds
+            print(f"section: story {t0:6.1f} -> {t1:6.1f} s at video {sc.n / FPS:6.1f} s, {secs:5.1f} s long", flush=True)
 
         def up(e):
             u = P.unease(e)                        # Scene.step eases u; the story runs at a steady rate
@@ -477,10 +513,13 @@ def movie():
     section(m["wake1"], m["a1_at_door"], (m["a1_at_door"] - m["wake1"]) / 2.2, cam=CAM_TOUR, fov=45.0)
     section(m["a1_at_door"], m["a1_withdraw"], (m["a1_withdraw"] - m["a1_at_door"]) / 1.2, cam=CAM_REACH, fov=40.0)
     section(m["a1_withdraw"], m["a1_folded"], (m["a1_folded"] - m["a1_withdraw"]) / 1.6, cam=CAM_REACH)
-    # ---- 4b. unit 1 to its charger, unit 2 to the printer's dock; unit 2 reads the tags; unit 2 to its charger
-    section(m["a1_folded"], m["a1_parked"], (m["a1_parked"] - m["a1_folded"]) / 2.8, cam=CAM_NE, fov=36.0)
-    section(m["a1_parked"], m["a2_folded"], (m["a2_folded"] - m["a1_parked"]) / 1.2, cam=CAM_PRINTER, fov=38.0)
-    section(m["a2_folded"], m["a2_parked"], (m["a2_parked"] - m["a2_folded"]) / 2.8, cam=CAM_NE, fov=36.0)
+    # ---- 4b. unit 1 to its charger, unit 2 round to the page-right doorway (seen from high outside); unit 2 in
+    # through the curtain to the printer (from inside the enclosure); it reads the tags; back out and to its charger
+    section(m["a1_folded"], m["a2_at_door"], (m["a2_at_door"] - m["a1_folded"]) / 2.8, cam=CAM_NE, fov=36.0)
+    section(m["a2_at_door"], m["a2_at_dock"], (m["a2_at_dock"] - m["a2_at_door"]) / 1.6, cam=CAM_IN, fov=44.0)
+    section(m["a2_at_dock"], m["a2_folded"], (m["a2_folded"] - m["a2_at_dock"]) / 1.2, cam=CAM_PRINTER, fov=38.0)
+    section(m["a2_folded"], m["a2_out"], (m["a2_out"] - m["a2_folded"]) / 1.8, cam=CAM_IN, fov=44.0)
+    section(m["a2_out"], m["a2_parked"], (m["a2_parked"] - m["a2_out"]) / 2.8, cam=CAM_NE, fov=36.0)
     # ---- 5. both parked: back out to the overview
     end = overview(room, 17500.0)
     path2 = fly([CAM_NE, end])
