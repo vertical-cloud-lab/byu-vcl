@@ -149,7 +149,7 @@ the machine yet, so they aren't drawn.
 
 For a 3-D reconstruction of CB154 before the 3-D scanner arrives (Slack, 2026-11-30). One person carries two
 identical phones, both aimed at the same spot, along a loop through the room and the enclosure. Top: what each phone
-records. Middle: both audio tracks, with the two claps that line them up. Bottom: the steps, and the room from above
+records. Middle: both audio tracks, with the tongue clicks that line them up. Bottom: the steps, and the room from above
 with the walker, both view cones and the path. The real walk takes about 15 minutes. The path is `KEYS` in
 [`scene/capture.js`](scene/capture.js).
 
@@ -188,6 +188,8 @@ shutter button.
 - Leave the rest of *Video settings…* alone, because the defaults are what we want:
   - *Enable digital video stabilization* is off.
   - *Record audio* is on, for the tongue clicks that line the two videos up.
+  - *Audio source* stays on its default, the same on both phones. Its other choices are Android's recording
+    presets, which can add processing such as automatic gain control.
   - *Video frame rate (approx)* is at the very bottom, under *Debugging options*. Leave it on *default*, which is
     30 fps.
 - Optional: *Video settings… → Lock screen when recording video* on. Stray touches then can't refocus the phone or
@@ -261,7 +263,10 @@ all, and everything above works without it.
 - Turn every light on.
 
 **While filming:**
-- Clap once at the start and once at the end, where both phones can see and hear it.
+- **Mark the start and end of every take with tongue clicks.** With a phone in each hand you can't clap, so
+  click your tongue instead (Ronnie, [PR 441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441)).
+  - With both phones recording and held still, click three times, about a second apart. Do it again at the end.
+  - Click loudly, and stay quiet for a second before and after.
 - Move, don't pan. Sidestep past benches and walk arcs around each station. Turning on the spot gives the
   reconstruction no depth to work from.
 - Keep the phones about 50–60 cm apart, a little wider than your shoulders. With arms spread to 1.5 m, two
@@ -277,10 +282,53 @@ all, and everything above works without it.
   collar on the roof, the transformer, the stretch of wall between the enclosure and door 154-2, and the ceiling.
 - Finish where you started.
 
-The clap matters least of these. The lab is static, so the usual reconstruction tools (COLMAP, then a mesh or
+The clicks matter least of these. The lab is static, so the usual reconstruction tools (COLMAP, then a mesh or
 Gaussian splat) treat every frame as its own photo and don't need the two videos in step. The sync starts to pay
 off if the phones are fixed to a bar at a measured spacing. Then each pair of frames has a known baseline, which
 gives true scale. It also pays off if something moves.
+
+### Lining up the two videos: the marks are tongue clicks, not claps
+
+For whoever processes the videos. [`sync/sync_clicks.py`](sync/sync_clicks.py) does all of this:
+
+```bash
+pip install -r sync/requirements.txt     # and ffmpeg
+python sync/sync_clicks.py phoneA.mp4 phoneB.mp4 --out sync --pairs 15
+```
+
+It writes `sync.json` with B's offset and clock drift, `sync.png` to check them by eye, and `sync_pairs.csv`, which
+pairs every 15th frame of A with the frame of B taken at the same moment.
+
+- **Each take has three tongue clicks at the start and three at the end.**
+  - A tongue click lasts about 3 ms, with most of its energy at 2–4 kHz and some near 10 kHz ([Thaler et al.
+    2017](https://doi.org/10.1371/journal.pcbi.1005670)).
+  - It is quieter than a clap, so it won't be the loudest thing in the track: footsteps and the strip doors can be
+    louder. The script looks for it at 1.5–6 kHz, where footsteps and the room's hum are weak.
+  - It has no thud, while a footstep or a door does. The script rejects any candidate with one.
+  - A tap on one phone's screen is loud on that phone only. The script only counts a click that both phones
+    heard.
+- **The clicks aren't needed to line the videos up.** The walker carries both phones, so both hear the same
+  footsteps and room for the whole walk.
+  - The script matches the two tracks in 20 s windows across the take, and fits a straight line through the
+    matches. That gives the offset, and the drift between the two phones' clocks.
+  - Each set of three clicks is then lined up on its own. It should sit within a millisecond or two of the line.
+  - If the clicks are too quiet to find, the script says so and still uses the room sound.
+- **Pair frames by timestamp, never by frame number.** Phones film at a variable frame rate. The CSV does this.
+- **The result lines up the audio.** It assumes each phone keeps its own sound and picture in step, as phones
+  normally do.
+
+Tested only on synthetic takes ([`sync/synth_pair.py`](sync/synth_pair.py)), not on the real phones yet. Each
+synthetic take has footsteps, strip doors, a tap on each phone's screen, AAC audio as a phone records it, phone B
+starting late, and B's clock drifting.
+
+| Take | Offset error | Drift found (true) | Clicks |
+| --- | --- | --- | --- |
+| 3 min, clicks well above the room | 0.8 ms | +40.3 ppm (+40) | all 6 found, each within 0.6 ms |
+| 15 min, clicks only ~10 dB above the room | 0.7 ms | −34.97 ppm (−35) | not found, and said so; the room sound alone did it |
+
+A frame lasts 33 ms, so both are about 1/40 of a frame. [`sync/demo.png`](sync/demo.png) is the 3-minute take:
+
+![Synthetic take lined up on its tongue clicks](sync/demo.png)
 
 ## How it was built
 
