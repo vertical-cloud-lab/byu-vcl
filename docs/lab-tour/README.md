@@ -167,19 +167,34 @@ means for this:
   pp. 29–31.)
 
 So film with [Open Camera](https://play.google.com/store/apps/details?id=net.sourceforge.opencamera) (free, open
-source; its [help](https://opencamera.org.uk/help.html) documents every setting below). Set it up the same way on
-both phones.
+source). Every menu name, icon and default below was checked against its [help](https://opencamera.org.uk/help.html)
+and its [source](https://sourceforge.net/p/opencamera/code/) on 2026-11-30. Set it up the same way on both phones.
 
-**Once, in Open Camera's settings (gear icon):**
-- *Video settings:*
-  - *Video resolution:* 1920×1080.
-  - *Video frame rate (approx):* 30.
-  - *Enable digital video stabilization:* off.
-  - *Record audio:* on, for the claps.
-  - *Lock screen when recording video:* on, so a brushed screen can't refocus or change a setting mid-take.
-- *More camera controls → Lock photo/video orientation:* Landscape.
-- *On screen GUI → Show auto exposure lock icon:* on.
-- *Processing settings → Anti-banding:* 60 Hz.
+**How much the settings matter: less than how you move.** The 3-D shape comes from slow, overlapping views taken
+while sidestepping. The settings mostly decide how even the colours look. In order:
+1. **Focus locked: worth doing.** A lens that hunts for focus mid-walk blurs frames.
+2. **Exposure lock and a fixed white balance: nice to have.** Without them the shape still comes out, but the splat
+   shows patches of different brightness and colour.
+3. **Everything else: leave it.** Open Camera's defaults are already right (stabilization off, audio on, 30 fps),
+   or the setting doesn't matter here.
+
+Open Camera has two menus. The **gear** icon opens Settings, and the **three dots (⋮)** open a quick popup menu.
+Both are on the edge of the camera screen. Switch to video first, with the small video-camera icon next to the
+shutter button.
+
+**Once, in Settings (gear):**
+- *Video settings… → Video resolution:* the 1920x1080 entry. It is probably selected already, since that is the
+  A12's maximum.
+- Leave the rest of *Video settings…* alone, because the defaults are what we want:
+  - *Enable digital video stabilization* is off.
+  - *Record audio* is on, for the tongue clicks that line the two videos up.
+  - *Video frame rate (approx)* is at the very bottom, under *Debugging options*. Leave it on *default*, which is
+    30 fps.
+- Optional: *Video settings… → Lock screen when recording video* on. Stray touches then can't refocus the phone or
+  stop the take. The catch is that you have to swipe the screen before you can press stop.
+- Not needed: *Lock photo/video orientation*, *Anti-banding* and *Camera API* (below).
+  - A clip keeps the orientation the phone had when you pressed record, so just hold both phones sideways.
+  - *Anti-banding* only appears if the phone offers it, and its automatic default is fine.
 - **Stay on the main (1×) camera, and don't zoom.**
   - Open Camera may not see the A12's ultra-wide at all, because Samsung decides which lenses other apps get. That
     camera is only 5 MP in any case.
@@ -189,27 +204,42 @@ both phones.
     16 MP, f/1.8, with a 78° diagonal view
     ([Samsung spec sheet](https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-A12-Series-Spec-Sheet-V2.pdf)).
     The 48 MP figure quoted online is for the international model, whose view is about the same.
-- **If *Camera API* (under *Misc*, near the bottom) offers *Camera2 API*, switch to it.** That adds manual focus,
-  ISO and shutter.
-  - Set the shutter to 1/120 s, then raise the ISO until the room looks normally bright. That fixes the exposure
-    outright. It also blurs less than the 1/30–1/60 s that auto exposure usually picks indoors.
-  - Use 1/120 or 1/60 s, not other values. Lights on 60 Hz mains flicker 120 times a second, and those two
-    shutter times each span whole flicker cycles, so they don't band.
-  - If the option isn't there, the A12 only gives Open Camera its older camera interface. The locks below still
-    work with it.
-  - If anything misbehaves under Camera2, switch back. The locks work under either.
 
-**Before each take:**
-1. In the popup menu, set *Focus* to *Locked*. Set *White balance* to *Fluorescent*, or to whichever preset makes
-   the whiteboard look white. Use the same preset on both phones, and never *Auto*.
-2. Aim both phones at the same mid-brightness spot about 1.5 m (5 ft) away, and tap it on each screen to focus.
+**Before each take, on both phones, in this order:**
+1. **Focus: Locked** (⋮ menu). Near the top of the menu is a row of focus icons with no labels.
+   - Tap the plain closed padlock. The menu closes and a message on screen says *Focus Locked*.
+   - If the message names another mode, open ⋮ again and try the next icon.
+2. **White balance** (⋮ menu). Scroll down to *White balance…* and tap it to open the list.
+   - Pick *Fluorescent*, or whichever preset makes the whiteboard look white.
+   - Use the same preset on both phones, never *Auto*.
+3. **Focus once.** Aim both phones at the same mid-brightness spot about 1.5 m (5 ft) away and tap it on each
+   screen. Focus then stays there until the screen is tapped again.
    - With this lens, focus at 1.5 m keeps everything from roughly 0.8 m to the far wall sharp enough for 1080p.
    - So don't film anything closer than about 0.8 m.
-3. Still aimed there, tap the exposure-lock (padlock) icon on each phone.
-4. Check the locks. Swing each phone from the floor up to a ceiling light. If its preview gets brighter or darker,
-   or changes colour, that phone's lock isn't holding. Then record a 10-second test clip on each and play it back.
-5. The locks last only while the app stays open. Check both padlocks before every take. Redo steps 2–3 if the app
-   was closed or the phone went to sleep.
+4. **Exposure lock, last** (main screen, not a menu). Still aimed at that spot, tap the open padlock with a small
+   −/+ badge in its corner. It closes.
+   - Don't confuse it with step 1's padlock. That one is in the ⋮ menu and has no badge.
+   - If the icon isn't there, tick *Settings → On screen GUI… → Show auto exposure lock icon* (on by default).
+   - If that is ticked and the icon is still missing, the phone can't lock exposure. Film anyway.
+5. **Check.** Swing each phone from the floor up to a ceiling light. If its preview gets brighter or darker, or
+   changes colour, that phone's lock isn't holding. Then record a 10-second test clip on each and play it back,
+   listening for the clicks.
+6. **Recheck between takes.** Open Camera drops the exposure lock whenever the camera restarts: when the app is
+   closed, when the phone sleeps, or when some settings are changed. It remembers *Focus Locked* and the white
+   balance preset. If the badged padlock is open again, redo steps 3–4.
+
+**Optional, only if Settings lists *Camera API*.** It is near the bottom of Settings, under *Misc*. Open Camera
+lists it only if the phone reports enough Camera2 support. Many budget phones don't, so the A12 may not show it at
+all, and everything above works without it.
+- Choosing *Camera2 API* restarts the app and adds manual ISO and shutter. Tap the exposure icon on the main screen
+  (a square split corner to corner, with − and +). In its top row, pick *M* or any ISO other than *AUTO*, and
+  sliders for ISO and shutter appear.
+- Set the shutter to 1/120 s, then raise the ISO until the room looks normally bright. That fixes the exposure
+  outright, so step 4 isn't needed. It also blurs less than the 1/30–1/60 s that auto exposure usually picks
+  indoors.
+- Use 1/120 or 1/60 s, not other values. Lights on 60 Hz mains flicker 120 times a second, and those two shutter
+  times each span whole flicker cycles, so they don't band.
+- If anything misbehaves under Camera2, switch back.
 
 **No time to install anything?** Use Samsung's own Camera app.
 - Pick *Video*, 16:9 at FHD, and 1×.
