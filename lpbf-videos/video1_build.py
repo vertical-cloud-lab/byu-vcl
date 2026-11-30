@@ -56,6 +56,9 @@ def _args(argv):
     ap.add_argument("--crf", type=int, default=14, help="for the chapter clips; the join re-encodes at crf 18")
     ap.add_argument("--jobs", type=int, default=2, help="with 'all': chapters rendered side by side")
     ap.add_argument("--count", action="store_true", help="draw nothing: count each chapter's frames (to set the pace)")
+    ap.add_argument("--record", default="", help="also record each chapter's scene for stage 2 into DIR/v1_<chapter> "
+                                                 "(lpbfvid/vtkrecord.py; blender/export_record.py reads it)")
+    ap.add_argument("--record-only", action="store_true", help="with --record: record without drawing or encoding")
     return ap.parse_args(argv)
 
 
@@ -199,7 +202,7 @@ class Encoder:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path, self.n = path, 0
         self.last = None
-        if ARGS.count:
+        if ARGS.count or ARGS.record_only:
             self.proc = None
             return
         self.proc = subprocess.Popen(
@@ -234,6 +237,9 @@ STILLS = (os.environ["V1_STILLS"].split(",")[0], int(os.environ["V1_STILLS"].spl
 T0 = time.time()
 
 
+REC = [None]          # a VtkRecorder while a chapter is recorded (--record)
+
+
 def _shot(self, n=1):
     """Stage.shot: one frame rendered and written n times (the original kept every frame in a list)."""
     if n > 1:
@@ -242,6 +248,11 @@ def _shot(self, n=1):
         ENC.n += n
         return
     self.apply()
+    if REC[0] is not None:
+        REC[0].record(n)
+    if ARGS.record_only:
+        ENC.n += n
+        return
     img = self.sc.shot()
     ENC.write(img, n)
     if STILLS and ENC.n // STILLS[1] != (ENC.n - n) // STILLS[1]:
@@ -401,6 +412,9 @@ def run(name):
     st = stage()
     st.hidden.update(never(st))
     ENC = Encoder(path, SIZE, ARGS.crf)
+    if ARGS.record:
+        from lpbfvid.vtkrecord import VtkRecorder
+        REC[0] = VtkRecorder(st.pl, ARGS.record, f"v1_{name}", FPS, SIZE)
     Pace.k = Pace.chapter[name]
     ZOOM_NOW[0] = ZOOM[name]
     t0 = time.time()
@@ -456,8 +470,10 @@ def run(name):
     else:
         raise SystemExit(f"unknown chapter {name}")
     ENC.close()
-    if ARGS.count:
-        print(f"count {name}: {ENC.n} frames, {ENC.n / FPS:.1f} s", flush=True)
+    if REC[0] is not None:
+        REC[0].save()
+    if ARGS.count or ARGS.record_only:
+        print(f"{'count' if ARGS.count else 'recorded'} {name}: {ENC.n} frames, {ENC.n / FPS:.1f} s", flush=True)
         return
     meta = dict(chapter=name, frames=ENC.n, seconds=ENC.n / FPS, size=list(SIZE), render_s=round(time.time() - t0, 1))
     path.with_suffix(".json").write_text(json.dumps(meta) + "\n")
@@ -499,7 +515,8 @@ def join():
 def run_all():
     """Each chapter in its own process, ARGS.jobs at a time, then the join."""
     base = [sys.executable, str(Path(__file__).resolve()), "--size", ARGS.size, "--pace", str(ARGS.pace), "--aa", ARGS.aa,
-            "--crf", str(ARGS.crf)] + (["--tag", ARGS.tag] if ARGS.tag else [])
+            "--crf", str(ARGS.crf)] + (["--tag", ARGS.tag] if ARGS.tag else []) \
+        + (["--record", ARGS.record] if ARGS.record else []) + (["--record-only"] if ARGS.record_only else [])
     todo, live = list(CHAPTER_NAMES), {}
     # the longest chapters first, so the short ones fill in beside them
     todo.sort(key=lambda c: -dict(chamber=6, process=5, parts=4, module=3, tray=2, kit=1, intro=0)[c])
@@ -520,7 +537,8 @@ def run_all():
         time.sleep(1.0)
     if failed:
         raise SystemExit("failed: " + ", ".join(failed))
-    join()
+    if not ARGS.record_only:
+        join()
 
 
 if __name__ == "__main__":
