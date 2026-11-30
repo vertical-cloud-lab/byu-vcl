@@ -31,6 +31,52 @@ from .base import R, T
 
 FT = 304.8
 JSON = base.CACHE / "cb154.json"
+# PR 441 spaces the enclosure's frame posts evenly, every 3.5 ft (1.067 m) along each side, whatever the doorways do,
+# so one post lands inside each strip-curtain opening: x 3180..3220 in the page-bottom doorway (3018..3993) and
+# y -2113..-2073 in the page-right one (-2865..-1890). With them, the clear width is 0.77 m and 0.75 m; a MiR250 with
+# its Class D unit is 0.79 m across, so no route into the enclosure exists. Issue #444 (2026-11-30): the printer
+# stands inside, so the arms must get in, and these two posts are left out of the scene. LPBF_DOORWAY_POSTS=1 keeps
+# them. Sterling is to confirm whether the real doorways are clear.
+import os as _os
+KEEP_DOORWAY_POSTS = _os.environ.get("LPBF_DOORWAY_POSTS", "") == "1"
+
+
+def doorway_posts(meta):
+    """{(tag, k)} of the enclosure's frame posts (24-vertex boxes k of 'enclosure:side:N'/panelEdge) that stand inside
+    a strip-curtain opening, from PR 441's own side and opening data (plan metres along the side)."""
+    out = set()
+    for i, s in enumerate(meta["enclosure"]["sides"]):
+        a, b = np.array(s["a"], float), np.array(s["b"], float)
+        u = (b - a) / np.linalg.norm(b - a)
+        for o in s.get("openings", []):
+            out.add((f"enclosure:side:{i}", tuple(a), tuple(u), float(o["from"]), float(o["to"])))
+    return out
+
+
+def drop_doorway_posts(m, pts, faces, meta):
+    """pts, faces of a merged 'enclosure:side:N'/panelEdge mesh with the posts inside a doorway removed (world mm
+    points as cb154 builds them). Anything else passes through unchanged."""
+    if KEEP_DOORWAY_POSTS or m["mat"] != "panelEdge" or not m["tag"].startswith("enclosure:side:"):
+        return pts, faces
+    keep = np.ones(len(pts), bool)
+    for tag, a, u, lo, hi in doorway_posts(meta):
+        if tag != m["tag"]:
+            continue
+        for k in range(len(pts) // 24):
+            q = pts[k * 24:(k + 1) * 24]
+            if q[:, 2].min() > 100.0:                    # a header or top rail, not a post
+                continue
+            c = q[:, :2].mean(0) / 1000.0                # world mm -> plan metres (x, -y)
+            along = float((np.array([c[0], -c[1]]) - np.array(a)) @ np.array(u))
+            if lo < along < hi:
+                keep[k * 24:(k + 1) * 24] = False
+    if keep.all():
+        return pts, faces
+    idx = -np.ones(len(pts), np.int64)
+    idx[keep] = np.arange(int(keep.sum()))
+    f = np.asarray(faces, np.int64).reshape(-1, 3)
+    f = f[keep[f].all(1)]
+    return pts[keep], idx[f]
 # opacity used here for PR 441's see-through materials (its own values)
 DOORS = {0: "154-2", 1: "154A", 2: "entrance", 3: "154-1"}
 # (ambient, diffuse) for the room's large pale surfaces, so PR 441's floor and wall colours read as it draws them
@@ -79,7 +125,8 @@ class Room:
                 continue
             v = _arr(m["v"], np.float32, 3).astype(float)
             pts = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]]) * 1000.0
-            poly = base.poly(pts, _arr(m["f"], np.uint32, 3))
+            pts, fcs = drop_doorway_posts(m, pts, _arr(m["f"], np.uint32, 3), self.meta)
+            poly = base.poly(pts, fcs)
             mat = m["material"]
             col = base.rgb(mat["color"])
             op = float(mat["opacity"])

@@ -8,17 +8,23 @@ Where the printer stands: two layouts, chosen by LPBF_LAYOUT.
   "enclosure"  Sterling's correction of 2026-11-30 (issue 444): the printer is inside the atomizer enclosure,
                against the wall that faces the atomizer (the enclosure's page-bottom wall), on the plain bench
                video 1 ends on (2.7 x 0.94 m, top 857 mm up), its front (chamber door and guard door) to the
-               atomizer across the aisle. PR 441 draws the prep table on that wall, so it is moved aside: the
-               prep table with what stands on it (the powder doser, the AirGradient monitor) and the small bin
-               beside it go 0.87 m straight out through the wall, to stand against its outside face, same x.
-               Nothing else in the room moves. Set.moved lists what moved and by how much.
+               atomizer across the aisle. PR 441 draws the prep table on that wall, so it moves out of the
+               enclosure: the prep table with what stands on it (the powder doser, the AirGradient monitor) and the
+               small bin under it are turned round (its front to the room) and stand outside, same x, its back
+               30 mm off the building column PR 441 draws against that wall (PREP_AT). Moved straight out by
+               0.87 m, as first drawn, it stood half inside that column and faced the wall.
+               Set.moved lists what moved.
   "island"     the first run's guess, which the four videos uploaded on 2026-11-30 show: the printer on the
                black-top island (PR 441's spot E, 2.6 x 1.3 m, 0.91 m high), along its edge nearest the enclosure,
                its front to the enclosure's doorway.
 
-The default is still "island", because videos 2 to 4 are written for it: their routes, docks and cameras name the
-island. A video is moved to the enclosure layout by reworking those and then rendering with LPBF_LAYOUT=enclosure;
-when all three are moved, change the default here. unreal/README.md lists what each script still assumes.
+The default is "enclosure" (Sterling confirmed it on 2026-11-30; videos 2 to 4 were reworked for it). "island"
+reproduces the four videos uploaded first.
+
+In "enclosure" two more loose items move, so that a MiR250 (0.79 m across with its Class D unit) and the lift table
+can get through the page-bottom strip doorway and along the aisle: the chair just inside that doorway (PR 441's
+prop 5) and the tall bin beside it (prop 6) go to the aisle's far end, by the cabinet and the heat exchanger
+(AISLE_PROPS). And the two frame posts PR 441 draws inside the strip doorways are left out (lpbfvid.cb154).
 
 Not documented anywhere and assumed here (each is listed in the PR description and the issue thread):
 
@@ -40,7 +46,7 @@ import os
 import pyvista as pv
 
 FT = cb154.FT
-LAYOUT = os.environ.get("LPBF_LAYOUT", "island")
+LAYOUT = os.environ.get("LPBF_LAYOUT", "enclosure")
 if LAYOUT not in ("island", "enclosure"):
     raise SystemExit(f"LPBF_LAYOUT={LAYOUT!r}: island or enclosure")
 # PR 441 lab.js: { kind: 'labBench', opts: { w: 2.6, d: 1.3, h: 0.91 }, x: F(13.2), y: F(21.6) }
@@ -61,10 +67,21 @@ BENCH_TOP, BENCH_LEG = "#c9ced4", "#7d868e"               # video1_build's colou
 BENCH_CX = BENCH["x0"] + BENCH["w"] / 2
 BENCH_BACK_Y = BOOTH_WALL_Y + BENCH["gap"]                # 30 mm off the wall panel
 BENCH_FRONT_Y = BENCH_BACK_Y + BENCH["d"]
-# what PR 441 draws on that wall, moved straight out through it (world -y) to its outside face
-PREP_SHIFT = (0.0, -870.0, 0.0)
+# what PR 441 draws on that wall, moved out of the enclosure: turned 180 deg about the prep table's centre (PR 441:
+# x 2.2098, y 2.69748 m; 1.52 x 0.76 m) so its front faces the room, and set down outside with its back 30 mm off
+# the column (PR 441 room.columns[0]: 480 mm square at x 1.664, y 3.377 m, so its front face is at world y -3617)
+PREP_C0 = (2209.8, -2697.48)
+PREP_C1 = (2209.8, -3617.0 - 30.0 - 380.0)
+PREP_AT = T((PREP_C1[0], PREP_C1[1], 0.0)) @ R((0, 0, 1), 180.0) @ T((-PREP_C0[0], -PREP_C0[1], 0.0))
 PREP_STATIONS = ("prep", "doser", "airgradient")          # the table and what stands on it
-PREP_PROPS = (4,)                                         # PROPS[4]: the small white bin beside the table
+PREP_PROPS = (4,)                                         # PROPS[4]: the small white bin under the table
+# loose items in the enclosure's aisle, moved aside (enclosure layout only): tag -> (PR 441's centre, new centre, turn)
+AISLE_PROPS = {
+    "prop:5:chair": ((12.0 * FT, -8.0 * FT), (850.0, -1820.0), -20.0),     # just inside the page-bottom doorway
+    "prop:6:trash": ((13.0 * FT, -6.9 * FT), (830.0, -1100.0), 0.0),       # beside it, by the page-right doorway
+    # the stool in the corner between the two doorways (it takes 0.22 m of each) goes outside, by the transformer
+    "prop:7:stool": ((13.3 * FT, -9.6 * FT), (900.0, -3800.0), 0.0),
+}
 
 if LAYOUT == "enclosure":
     # the printer: turned 180 deg so its front (-Y in its own frame) faces +y, the atomizer; its back (y +300 in
@@ -118,7 +135,8 @@ class Set:
         """World (x, y) of one of PR 441's stations in this layout (the prep table's group is moved in "enclosure")."""
         x, y = self.room.station(sid)["xy"]
         if LAYOUT == "enclosure" and sid in PREP_STATIONS:
-            return (x + PREP_SHIFT[0], y + PREP_SHIFT[1])
+            p = PREP_AT @ np.array([x, y, 0.0, 1.0])
+            return (float(p[0]), float(p[1]))
         return (x, y)
 
     def _enclosure_layout(self):
@@ -133,18 +151,26 @@ class Set:
         for sid in PREP_STATIONS:
             g = f"{room.group}:{sid}"
             if g in sc.gmat:
-                sc.gmat[g] = T(PREP_SHIFT)
-                self.moved.append((room.stations[sid]["name"], PREP_SHIFT))
+                sc.gmat[g] = PREP_AT
+                self.moved.append((room.stations[sid]["name"], "turned round, out of the enclosure"))
         # the bin beside it is a prop in the room's own group: give it a group that moves
         g = f"{room.group}:moved"
         sc.parent[g] = room.group
-        sc.gmat[g] = T(PREP_SHIFT)
+        sc.gmat[g] = PREP_AT
         for tag, names in room.names.items():
             parts = tag.split(":")
             if parts[0] == "prop" and int(parts[1]) in PREP_PROPS:
                 for n in names:
                     sc.group_of[n] = g
-                self.moved.append((f"prop {parts[1]} ({parts[2]})", PREP_SHIFT))
+                self.moved.append((f"prop {parts[1]} ({parts[2]})", "with the prep table"))
+        # the chair and the tall bin in the aisle: each in a group of its own, turned about its own centre
+        for tag, ((cx, cy), (nx, ny), turn) in AISLE_PROPS.items():
+            g = f"{room.group}:{tag.replace(':', '_')}"
+            sc.parent[g] = room.group
+            sc.gmat[g] = T((nx, ny, 0.0)) @ R((0, 0, 1), turn) @ T((-cx, -cy, 0.0))
+            for n in room.names.get(tag, []):
+                sc.group_of[n] = g
+            self.moved.append((tag, (nx - cx, ny - cy, 0.0)))
 
 
 def build(sc, **kw) -> Set:
