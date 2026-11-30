@@ -304,7 +304,7 @@ pairs every 15th frame of A with the frame of B taken at the same moment.
     2017](https://doi.org/10.1371/journal.pcbi.1005670)).
   - It is quieter than a clap, so it won't be the loudest thing in the track: footsteps and the strip doors can be
     louder. The script looks for it at 1.5–6 kHz, where footsteps and the room's hum are weak.
-  - It has no thud, while a footstep or a door does. The script rejects any candidate with one.
+  - A footstep has a low thud and a tongue click doesn't. The script rejects any candidate with a thud.
   - A tap on one phone's screen is loud on that phone only. The script only counts a click that both phones
     heard.
 - **The clicks aren't needed to line the videos up.** The walker carries both phones, so both hear the same
@@ -326,7 +326,7 @@ starting late, and B's clock drifting.
 | 3 min, clicks well above the room | 0.8 ms | +40.3 ppm (+40) | all 6 found, each within 0.6 ms |
 | 15 min, clicks only ~10 dB above the room | 0.7 ms | −34.97 ppm (−35) | not found, and said so; the room sound alone did it |
 
-A frame lasts 33 ms, so both are about 1/40 of a frame. [`sync/demo.png`](sync/demo.png) is the 3-minute take:
+A frame lasts 33 ms, so both errors are about 1/40 of a frame or less. [`sync/demo.png`](sync/demo.png) is the 3-minute take:
 
 ![Synthetic take lined up on its tongue clicks](sync/demo.png)
 
