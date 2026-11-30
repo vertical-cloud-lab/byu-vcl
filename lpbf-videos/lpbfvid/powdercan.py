@@ -46,10 +46,13 @@ if stage.LAYOUT == "enclosure":
     HANDOFF = np.array([2790.0, -2800.0, stage.BENCH["h"]])
     # arm 1's stop in front of the prep table (outside the enclosure, its front to the room since it was turned
     # round): the MiR parallel to the table, arm side (+y) toward it. video4a owns this value; video4b reads it.
-    DOSER_STOP = (2150.0, -4800.0, 0.0)
+    # x 2240 keeps the arm where it stood relative to the rig and rack before the table was turned (the whole
+    # arrangement turned 180 deg); y -4940 is as near the table as the closet's wall allows (72 mm behind the unit)
+    DOSER_STOP = (2240.0, -4940.0, 0.0)
     # where video4a leaves arm 1 (inside the enclosure, on the open floor right of the bench, arm folded) and where
     # arm 2 is all through video4a (on its charger outside). video4a owns these; video4b starts from them.
-    A1_END = (3560.0, -2000.0, 90.0)
+    # (x 3402 is the lane centred in the page-bottom doorway, so 4b can back arm 1 straight out through it)
+    A1_END = (3402.0, -2000.0, 90.0)
     A2_WAIT = tuple(stage.PARK[1])
 else:
     # on the island's top, at its free end beside the printer's rack; the lever toward the enclosure (+y)
