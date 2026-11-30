@@ -315,6 +315,32 @@ Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve
   the streamed desktop view with `xdotool type --file -` fed over ssh stdin, the same way
   `sign_in.py` does. **Never paste them into the Supercomputer chat**, where they would
   sit in Higgsfield's chat history. If the chat is the only route, stop and ask Sterling.
+- **Epic shows a human check on every route tried so far, and only a person may solve it.**
+  On 2026-11-30 (issue 444): the rented computer's datacenter address got Cloudflare's
+  "Verify you are human" on page load (afternoon), then an hCaptcha puzzle ("One more
+  step: please complete a security check") as soon as the e-mail was submitted (evening).
+  The Pi's BYU address loaded the plain e-mail form, but got the same hCaptcha after the
+  e-mail too. Sterling's rule (2026-11-30): sign in on the Pi first (`HF_PROFILE` gives
+  Epic its own Chromium profile there, separate from Higgsfield's), and hand the rented
+  computer only what it needs to fetch the engine. If a check appears, never click or work
+  around it: ask Sterling, in a **new** comment so he is notified, to open the rented
+  computer's browser desktop from the Supercomputer chat and solve it, then type the
+  password and code yourself. Ask before renting if you can, because the computer bills
+  while it waits (68 credits for 37 minutes of nobody coming on 2026-11-30).
+- **Driving the rented computer.** The `/gpu` agent rents it after a click on **Run** in its
+  *Approve GPU launch* card (an RTX PRO 6000 with 16 vCPU and 64 GiB quoted 112.32
+  credits an hour on 2026-11-30), runs commands you send in the chat, and, asked for it,
+  puts a noVNC desktop and a read-only file server for `/outputs` behind basic auth on
+  `trycloudflare.com` tunnels, with the links and logins in the chat. Read those into
+  files on the runner with `cdp.py`'s page text, never into the terminal, and drive the
+  desktop from the runner's own headless Chrome with byu-vcl's
+  `lpbf-videos/unreal/runner/desktop.py` (it puts the login in a header, never in a URL).
+  The repo's scripts reach the computer as `curl …/<full commit hash>/…`: GitHub will not
+  serve an abbreviated hash to a `git fetch`.
+- **`/workspace` is kept between rentals** of the same kind of computer, contrary to what
+  the agent first said: on 2026-11-30 the second rental found the first one's files there,
+  owned by the first one's user. So an engine unpacked into `/workspace` should survive a
+  stop; the browser profile and the desktop do not.
 - **The code:** pipe it the same way, without printing it:
 
   ```bash
@@ -329,8 +355,8 @@ Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve
 
   Generate it right before typing; a code lasts 30 seconds. Set `DISPLAY=:90` on the Pi
   side if your shell doesn't have it.
-- **Logins don't carry over:** each rented machine is new, so expect to sign in to Epic again
-  on each rental. Accept the Unreal Engine EULA when the launcher asks. Educational use is free.
+- **Logins don't carry over:** the browser lives outside `/workspace`, so expect to sign in to
+  Epic again on each rental. Accept the Unreal Engine EULA when the launcher asks. Educational use is free.
 - **Transfers:** move scenes in and renders out the way the harness documents, and record
   the route that works here. Don't upload anything from this repo's private sources.
 
