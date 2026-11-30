@@ -218,6 +218,8 @@ class Encoder:
         self.last = buf
 
     def hold(self, seconds):
+        if REC[0] is not None:                       # the record holds its last state for as long
+            REC[0].frame += int(round(seconds * FPS))
         if self.proc is None:
             self.n += int(round(seconds * FPS))
         elif self.last is not None:
