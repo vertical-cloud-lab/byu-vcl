@@ -1,0 +1,134 @@
+[
+ {
+  "file": "ot2-lid/frames/2026-10-20T022747Z_whole-deck.jpg",
+  "camera": "hqcam-ot2-lid",
+  "video_id": "tre0EhxwhPc",
+  "title": "OT2 overhead stream hqcam-ot2-lid, 2026-10-19 UTC 19:00",
+  "itag": "620",
+  "offset_s": 26801.0,
+  "url": "https://www.youtube.com/watch?v=tre0EhxwhPc&t=26801s",
+  "burned_in_clock": "2026-10-19 20:27:47 MDT",
+  "utc": "2026-10-20T02:27:47Z"
+ },
+ {
+  "file": "ot2-lid/frames/2026-10-30T233518Z_plate-after-focusing.jpg",
+  "camera": "hqcam-ot2-lid",
+  "video_id": "N2pR7U7BdkI",
+  "title": "OT2 overhead stream hqcam-ot2-lid, 2026-10-30 UTC 19:00",
+  "itag": "620",
+  "offset_s": 16469.0,
+  "url": "https://www.youtube.com/watch?v=N2pR7U7BdkI&t=16469s",
+  "burned_in_clock": "2026-10-30 17:35:18 MDT",
+  "utc": "2026-10-30T23:35:18Z"
+ },
+ {
+  "file": "ot2-lid/frames/2026-11-05T180000Z_plate.jpg",
+  "camera": "hqcam-ot2-lid",
+  "video_id": "XQyvWYhYHrw",
+  "title": "OT2 overhead stream hqcam-ot2-lid, 2026-11-05 UTC 12:00",
+  "itag": "620",
+  "offset_s": 21537.0,
+  "url": "https://www.youtube.com/watch?v=XQyvWYhYHrw&t=21537s",
+  "burned_in_clock": "2026-11-05 11:00:00 MST",
+  "utc": "2026-11-05T18:00:00Z"
+ },
+ {
+  "file": "piper-wrist/frames/gripper-hq_2026-11-05T021955Z_screwdriver-on-tray.jpg",
+  "camera": "PiPER gripper HQ",
+  "video_id": "f2l5Qgu7Dik",
+  "title": "PiPER arm gripper HQ cam stream picam, 2026-11-05 UTC 02:05",
+  "itag": "232",
+  "offset_s": 867.0,
+  "url": "https://www.youtube.com/watch?v=f2l5Qgu7Dik&t=867s",
+  "burned_in_clock": "2026-11-04 19:19:55 MST",
+  "utc": "2026-11-05T02:19:55Z"
+ },
+ {
+  "file": "piper-wrist/frames/gripper-wide_2026-11-05T021955Z_screwdriver-on-tray.jpg",
+  "camera": "PiPER gripper wide",
+  "video_id": "ruxhMLJqZh0",
+  "title": "PiPER arm gripper wide cam stream picam, 2026-11-05 UTC 02:04",
+  "itag": "232",
+  "offset_s": 894.0,
+  "url": "https://www.youtube.com/watch?v=ruxhMLJqZh0&t=894s",
+  "burned_in_clock": "2026-11-04 19:19:55 MST",
+  "utc": "2026-11-05T02:19:55Z"
+ },
+ {
+  "file": "piper-wrist/frames/gripper-wide_2026-11-05T234608Z_part-brought-to-tray.jpg",
+  "camera": "PiPER gripper wide",
+  "video_id": "2sLWW-N15BE",
+  "title": "PiPER arm gripper wide cam stream picam, 2026-11-05 UTC 18:51",
+  "itag": "232",
+  "offset_s": 17655.0,
+  "url": "https://www.youtube.com/watch?v=2sLWW-N15BE&t=17655s",
+  "burned_in_clock": "2026-11-05 16:46:08 MST",
+  "utc": "2026-11-05T23:46:08Z"
+ },
+ {
+  "file": "piper-wrist/frames/gripper-hq_2026-11-11T204401Z_probing-a-part.jpg",
+  "camera": "PiPER gripper HQ",
+  "video_id": "Iwf1I-xMRFw",
+  "title": "PiPER arm gripper HQ cam stream picam, 2026-11-11 UTC 20:43",
+  "itag": "232",
+  "offset_s": 25.0,
+  "url": "https://www.youtube.com/watch?v=Iwf1I-xMRFw&t=25s",
+  "burned_in_clock": "2026-11-11 13:44:01 MST",
+  "utc": "2026-11-11T20:44:01Z"
+ },
+ {
+  "file": "piper-wrist/frames/gripper-wide_2026-11-11T204401Z_probing-a-part.jpg",
+  "camera": "PiPER gripper wide",
+  "video_id": "OtJaGuQ9yvQ",
+  "title": "PiPER arm gripper wide cam stream picam, 2026-11-11 UTC 20:43",
+  "itag": "232",
+  "offset_s": 25.0,
+  "url": "https://www.youtube.com/watch?v=OtJaGuQ9yvQ&t=25s",
+  "burned_in_clock": "2026-11-11 13:44:01 MST",
+  "utc": "2026-11-11T20:44:01Z"
+ },
+ {
+  "file": "piper-wrist/frames/arm-front_2026-11-04T222135Z_enclosure.jpg",
+  "camera": "PiPER arm front",
+  "video_id": "Z8sGV38L2N4",
+  "title": "PiPER arm front cam stream picam, 2026-11-04 UTC 22:20",
+  "itag": "232",
+  "offset_s": 40.0,
+  "url": "https://www.youtube.com/watch?v=Z8sGV38L2N4&t=40s",
+  "burned_in_clock": "2026-11-04 15:21:35 MST",
+  "utc": "2026-11-04T22:21:35Z"
+ },
+ {
+  "file": "piper-wrist/frames/arm-back_2026-11-03T224845Z_enclosure.jpg",
+  "camera": "PiPER arm back",
+  "video_id": "nb3nwZJwLsY",
+  "title": "PiPER arm back cam stream picam, 2026-11-03 UTC 22:48",
+  "itag": "232",
+  "offset_s": 16.0,
+  "url": "https://www.youtube.com/watch?v=nb3nwZJwLsY&t=16s",
+  "burned_in_clock": "2026-11-03 15:48:45 MST",
+  "utc": "2026-11-03T22:48:45Z"
+ },
+ {
+  "file": "ot2-lid/photos/2026-10-20_mount-on-ot2-window_video-frame.jpg",
+  "camera": "phone video (lab channel)",
+  "video_id": "JEzH3MSjqZo",
+  "title": "Ot2 manual adjustment for cam",
+  "itag": "232",
+  "offset_s": 30.0,
+  "url": "https://www.youtube.com/watch?v=JEzH3MSjqZo&t=30s",
+  "burned_in_clock": null,
+  "utc": null
+ },
+ {
+  "file": "ot2-lid/photos/2026-10-20_adjusting-lens-rings_video-frame.jpg",
+  "camera": "phone video (lab channel)",
+  "video_id": "JEzH3MSjqZo",
+  "title": "Ot2 manual adjustment for cam",
+  "itag": "232",
+  "offset_s": 119.5,
+  "url": "https://www.youtube.com/watch?v=JEzH3MSjqZo&t=119s",
+  "burned_in_clock": null,
+  "utc": null
+ }
+]
