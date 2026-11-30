@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/REF/lpbf-videos/unreal/box/setup.sh | bash -s -- REF
 #
-# REF is the commit (or branch) of byu-vcl to use. It installs the packages Unreal's Linux editor needs, makes
+# REF is the full commit hash (or a branch) of byu-vcl to use. It installs the packages Unreal's Linux editor needs, makes
 # the user ue4 if this is root (the editor will not run as root), fetches lpbf-videos/unreal from the public repo
 # at REF, lays out the Unreal project, and prints what the computer has. It signs in to nothing and needs no token.
 set -euo pipefail
@@ -43,7 +43,10 @@ if [[ "$(id -u)" == "0" ]] && ! id ue4 >/dev/null 2>&1; then
   useradd -m -u 1000 -s /bin/bash ue4 2>/dev/null || useradd -m -s /bin/bash ue4
 fi
 
-# lpbf-videos/unreal at REF, and nothing else of the repo
+# lpbf-videos/unreal at REF, and nothing else of the repo. REF must be a full commit hash or a branch: GitHub does
+# not serve abbreviated hashes to a fetch. The work folder can carry a tree from an earlier rental owned by ue4, which
+# git refuses to touch as root ("dubious ownership"), hence safe.directory.
+git config --global --add safe.directory '*' 2>/dev/null || true
 if [[ ! -d "$ROOT/byu-vcl/.git" ]]; then
   git clone --quiet --filter=blob:none --no-checkout "$REPO_URL" "$ROOT/byu-vcl"
   git -C "$ROOT/byu-vcl" sparse-checkout set --no-cone "/lpbf-videos/unreal/"
