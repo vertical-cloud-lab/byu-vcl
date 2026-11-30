@@ -8,10 +8,14 @@ the cabinet's back, the side away from the arm (`safety.mir_parts`). None of it 
 PR 318's code calls the arm `ur10e`: Universal Robots renamed the UR10e to UR12e in 2025, same arm
 (vertical-lab/notes/ur12e.md).
 
-One change, because these videos carry no text: the extinguisher's label is a mesh of 3-D letters in PR 318
-("INSTRUCTIONS", "COMBUSTIBLE METALS", the maker's name, the D in the star). Those letter parts, the maker's
-diamond and the label's stand-in print lines are left out before the parts are merged. The cylinder, valve,
-hose, bracket, blank label, its black header band and the yellow star stay.
+Two changes, because these videos carry no text or logos:
+  * The extinguisher's label is a mesh of 3-D letters in PR 318 ("INSTRUCTIONS", "COMBUSTIBLE METALS", the
+    maker's name, the D in the star). Those letter parts, the maker's diamond and the label's stand-in print
+    lines are left out before the parts are merged. The cylinder, valve, hose, bracket, blank label, its black
+    header band and the yellow star stay.
+  * The arm maker's mark, a shallow relief on every joint cap in the vendor's meshes, is pressed flat, and the
+    gripper maker's name, flat glyphs on both faces of its body, is left out (lpbfvid/nologo.py). The caps keep
+    their outline, rim and screw notches; the gripper keeps every pin, screw and plate.
 
 MiR frame (PR 318's): origin on the floor at the centre of the 800 x 580 mm footprint, long side along x, the
 arm's side +y, the extinguisher on the -y side. Pose = (x, y, heading in degrees about z).
@@ -57,6 +61,13 @@ def _mir_meshes_no_text() -> dict:
 
 
 safety.mir_meshes = _mir_meshes_no_text          # props.mir250() asks safety for the unit's meshes
+
+from . import nologo          # noqa: E402
+
+if not getattr(ur_arm.arm_meshes, "_no_logo", False):       # the maker's mark embossed on the joint caps, pressed flat
+    ur_arm.arm_meshes = nologo.arm_meshes_no_logo(ur_arm.arm_meshes)
+    ur_arm.arm_meshes._no_logo = True
+    ur_arm.gripper_meshes = nologo.gripper_meshes_no_logo(ur_arm.gripper_meshes)   # and the name on the gripper's body
 
 
 class MobileArm:
