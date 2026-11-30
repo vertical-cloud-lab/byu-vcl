@@ -36,7 +36,7 @@ const SPEC = {
   green:     { color: 0x2f7d4a, roughness: 0.5 },
   pcb:       { color: 0x1e7a3c, roughness: 0.6 },
   brass:     { color: 0xc9a54a, roughness: 0.35, metalness: 0.7 },
-  cylinder:  { color: 0x3b2c38, roughness: 0.5, metalness: 0.2 },
+  cylinder:  { color: 0x1f2b5c, roughness: 0.5, metalness: 0.2 },
   bluePlate: { color: 0x2456d6, roughness: 0.45, metalness: 0.2 },
   acrylic:   { color: 0xdfeaf2, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false },
   cone:      { color: 0xffc53d, roughness: 0.5, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide },
@@ -53,6 +53,10 @@ const SPEC = {
   canvas:    { color: 0xe9e1cf, roughness: 0.95, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide },
   canvasSolid: { color: 0xe2d9c4, roughness: 0.95 },
   woodDesk:  { color: 0x8b5a2b, roughness: 0.45 },
+  pink:      { color: 0xe94c9b, roughness: 0.5 },
+  beige:     { color: 0xcdbf9f, roughness: 0.45, metalness: 0.3 },
+  ledLight:  { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.6, roughness: 0.3 },
+  galv:      { color: 0xb9bec3, roughness: 0.45, metalness: 0.55 },
 };
 
 export function mat(name) {
@@ -210,9 +214,14 @@ export function atomizer() {
   // control panel + display, top right of the front face
   box(g, 0.25, 0.3, 0.01, 'white', 0.27, 1.18, cz + cd / 2 + 0.005);
   box(g, 0.14, 0.07, 0.004, 'screen', 0.26, 1.38, cz + cd / 2 + 0.012);
-  // HMI on a side arm (right side)
-  box(g, 0.045, 0.27, 0.40, 'black', cw / 2 + 0.03, 1.15, cz);
-  box(g, 0.002, 0.23, 0.36, 'screen', cw / 2 + 0.054, 1.17, cz);
+  // HMI touchscreen on a short arm off the front face, right of the furnace head, turned toward the
+  // operator (10/01 enclosure-camera frame)
+  const hmi = new THREE.Group();
+  box(hmi, 0.36, 0.44, 0.05, 'black', 0, 0, 0, 0.01);
+  box(hmi, 0.32, 0.38, 0.004, 'screen', 0, 0.03, 0.026);
+  hmi.position.set(0.12, 0.86, cz + cd / 2 + 0.09); hmi.rotation.y = -0.45;
+  g.add(hmi);
+  box(g, 0.05, 0.05, 0.08, 'black', 0.16, 1.06, cz + cd / 2 + 0.04);
   // furnace head (stainless drum), top left in front of the cabinet
   const fx = -0.23, fz = cz + cd / 2 + 0.17;
   cyl(g, 0.145, 0.27, 'steel', fx, 1.06, fz, 28);
@@ -249,19 +258,82 @@ export function genericUnit({ w = 0.5, d = 0.6, h = 0.6, m = 'greyDark', vents =
   return g;
 }
 
-export function gasCylinder({ r = 0.115, h = 1.45, m = 'cylinder', rack = true } = {}) {
+// A cylinder chained to a wall rack. rackW is the rack's length; rackDx shifts the rack along the wall
+// (the 10/01 frame shows a long three-place rack with the one cylinder at its atomizer end).
+export function gasCylinder({ r = 0.115, h = 1.45, m = 'cylinder', rack = true, rackW = 0.42, rackDx = 0, n = 1, spacing = 0.3 } = {}) {
   const g = new THREE.Group();
-  cyl(g, r, h - 0.12, m, 0, 0, 0, 24);
-  cyl(g, r, 0.06, m, 0, h - 0.12, 0, 24, r * 0.55);
-  cyl(g, 0.03, 0.08, 'brass', 0, h - 0.06, 0);
-  box(g, 0.14, 0.05, 0.05, 'brass', 0, h - 0.02, 0.02);
-  if (rack) {
-    box(g, 0.42, 0.06, 0.06, 'black', 0, 1.05, -r - 0.03);
-    box(g, 0.42, 0.06, 0.06, 'black', 0, 0.55, -r - 0.03);
-    const chain = new THREE.Mesh(new THREE.TorusGeometry(r + 0.012, 0.008, 6, 24), mat('steel'));
-    chain.rotation.x = Math.PI / 2; chain.position.set(0, 1.08, 0); g.add(chain);
-    const chain2 = chain.clone(); chain2.position.y = 0.58; g.add(chain2);
+  for (let i = 0; i < n; i++) {
+    const x = i * spacing;
+    cyl(g, r, h - 0.12, m, x, 0, 0, 24);
+    cyl(g, r, 0.06, m, x, h - 0.12, 0, 24, r * 0.55);
+    cyl(g, 0.03, 0.08, 'brass', x, h - 0.06, 0);
+    if (i > 0) continue;
+    box(g, 0.14, 0.05, 0.05, 'brass', 0, h - 0.02, 0.02);
+    cyl(g, 0.035, 0.03, 'brass', -0.06, h - 0.01, 0.05).rotation.x = Math.PI / 2;   // the regulator's two gauges
+    cyl(g, 0.035, 0.03, 'brass', 0.06, h - 0.01, 0.05).rotation.x = Math.PI / 2;
   }
+  if (rack) {
+    for (const y of [1.05, 0.55]) {
+      box(g, rackW, 0.06, 0.05, 'black', rackDx, y, -r - 0.03);
+      for (let i = 0; i < Math.max(1, Math.round(rackW / 0.33)); i++) {
+        const x = rackDx - rackW / 2 + (i + 0.5) * (rackW / Math.max(1, Math.round(rackW / 0.33)));
+        box(g, 0.05, 0.05, 0.1, 'black', x - 0.12, y, -r + 0.02); box(g, 0.05, 0.05, 0.1, 'black', x + 0.12, y, -r + 0.02);
+      }
+    }
+    for (const sx of [-1, 1]) box(g, 0.05, 0.75, 0.04, 'black', rackDx + sx * (rackW / 2 - 0.03), 0.4, -r - 0.05);
+    for (let i = 0; i < n; i++) for (const y of [1.08, 0.58]) {
+      const chain = new THREE.Mesh(new THREE.TorusGeometry(r + 0.012, 0.008, 6, 24), mat('steel'));
+      chain.rotation.x = Math.PI / 2; chain.position.set(i * spacing, y, 0); g.add(chain);
+    }
+  }
+  return g;
+}
+
+// Sit-stand desk: a plywood top on two grey T-legs.
+export function standDesk({ w = 1.5, d = 0.76, h = 0.74, top = 'woodLight' } = {}) {
+  const g = new THREE.Group();
+  box(g, w, 0.025, d, top, 0, h - 0.025, 0);
+  for (const sx of [-1, 1]) {
+    box(g, 0.08, h - 0.1, 0.06, 'grey', sx * (w / 2 - 0.12), 0.03, 0);
+    box(g, 0.07, 0.03, d - 0.05, 'grey', sx * (w / 2 - 0.12), 0, 0);
+    box(g, 0.06, 0.04, d - 0.12, 'grey', sx * (w / 2 - 0.12), h - 0.065, 0);
+  }
+  box(g, w - 0.3, 0.04, 0.05, 'grey', 0, h - 0.07, -d / 4);
+  return g;
+}
+
+// Vertical service drops on a wall: copper chilled-water pipes and a conduit, with a strut channel.
+export function wallPipes({ h = 3.0, y0 = 1.6, xs = [-0.12, 0.0, 0.18], strutW = 0.75 } = {}) {
+  const g = new THREE.Group();
+  xs.forEach((x, i) => cyl(g, i === 2 ? 0.012 : 0.016, h - y0, i === 2 ? 'steel' : 'brass', x, y0, 0.05 + i * 0.005, 12));
+  box(g, strutW, 0.04, 0.04, 'steel', 0.03, y0 + 0.75, 0.02);
+  return g;
+}
+
+// Floor-standing extinguisher: yellow body (Class D, for metal fires), black head and hose.
+export function extinguisher({ r = 0.085, h = 0.62, m = 'yellow' } = {}) {
+  const g = new THREE.Group();
+  cyl(g, r, h - 0.1, m, 0, 0, 0, 20);
+  cyl(g, r, 0.05, m, 0, h - 0.1, 0, 20, r * 0.5);
+  box(g, 0.05, 0.08, 0.12, 'black', 0, h - 0.05, 0.02);
+  bar(g, [0, h - 0.04, 0.08], [0.06, 0.25, r + 0.02], 0.012, 'black');
+  return g;
+}
+
+// Drafting stool: five-star base, gas post, round seat and foot ring.
+export function stool({ h = 0.66, m = 'black' } = {}) {
+  const g = new THREE.Group();
+  cyl(g, 0.28, 0.04, m, 0, 0.02, 0, 5);
+  cyl(g, 0.025, h - 0.08, 'steel', 0, 0.06, 0);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.01, 6, 24), mat('steel')); ring.rotation.x = Math.PI / 2; ring.position.y = 0.4; g.add(ring);
+  cyl(g, 0.19, 0.07, m, 0, h - 0.04, 0, 24);
+  return g;
+}
+
+// A plain lidded box (cardboard by default), for stock and clutter.
+export function crate({ w = 0.45, d = 0.35, h = 0.3, m = 'cardboard' } = {}) {
+  const g = new THREE.Group();
+  box(g, w, h, d, m, 0, 0, 0, 0.005);
   return g;
 }
 
@@ -279,8 +351,11 @@ export function vacuum() {
 }
 
 // Ducted / floor dehumidifier: a cabinet with a supply duct stub on top.
-export function dehumidifier({ w = 0.55, d = 0.45, h = 0.75, duct = 0.0, ductH = 0.0 } = {}) {
+export function dehumidifier({ w = 0.55, d = 0.45, h = 0.75, duct = 0.0, ductH = 0.0, rods = 0 } = {}) {
   const g = new THREE.Group();
+  if (rods > 0) {   // hung from threaded rod on strut channel, just clear of the enclosure roof
+    for (const sx of [-1, 1]) { box(g, 0.05, 0.04, d + 0.1, 'steel', sx * (w / 2 + 0.03), -0.04, 0); for (const sz of [-1, 1]) cyl(g, 0.006, rods + 0.04, 'steel', sx * (w / 2 + 0.03), -0.04, sz * (d / 2 + 0.03), 6); }
+  }
   box(g, w, h, d, 'white', 0, 0.04, 0, 0.02);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 0.03, 0.04, 'black', sx * (w / 2 - 0.06), 0, sz * (d / 2 - 0.06));
   for (let i = 0; i < 6; i++) box(g, w * 0.7, 0.01, 0.004, 'grey', 0, 0.12 + i * 0.05, d / 2 + 0.002);
@@ -390,7 +465,7 @@ export function cubxl({ ctrl = -1 } = {}) {
 
 export function potentiostat() {
   const g = new THREE.Group();
-  box(g, 0.25, 0.1, 0.3, 'greyDark', 0, 0, 0, 0.008);
+  box(g, 0.25, 0.1, 0.3, 'beige', 0, 0, 0, 0.008);
   box(g, 0.1, 0.03, 0.002, 'screen', -0.05, 0.05, 0.151);
   for (let i = 0; i < 3; i++) cyl(g, 0.008, 0.012, 'red', 0.04 + i * 0.03, 0.05, 0.152).rotation.x = Math.PI / 2;
   return g;
@@ -449,7 +524,7 @@ export function printerStand({ w = 0.6, d = 0.6, h = 0.7, casters = true } = {})
 }
 
 // Bambu Lab A1 mini: 347 x 315 x 365 mm, open frame, bed slides along y, Z column on the right.
-export function a1mini() {
+export function a1mini({ spool = true } = {}) {
   const g = new THREE.Group();
   const W = 0.347, D = 0.315, H = 0.365;
   box(g, 0.08, 0.05, D - 0.02, 'white', -0.02, 0, 0);
@@ -459,8 +534,45 @@ export function a1mini() {
   box(g, 0.26, 0.021, 0.024, 'steel', -0.04, 0.235, -0.08);
   box(g, 0.065, 0.1, 0.052, 'white', -0.02, 0.17, -0.06);
   box(g, 0.062, 0.062, 0.062, 'white', 0.155, 0.22, -0.045);
-  const spool = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.065, 28), mat('orange'));
-  spool.rotation.z = Math.PI / 2; spool.position.set(0.105, H + 0.06, -0.03); spool.castShadow = true; g.add(spool);
+  if (spool) {
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.065, 28), mat('orange'));
+    sp.rotation.z = Math.PI / 2; sp.position.set(0.105, H + 0.06, -0.03); sp.castShadow = true; g.add(sp);
+  }
+  return g;
+}
+
+// Bambu AMS lite: four spools on a T-stand beside the A1 mini (PiPER front cam, 2026-11-29).
+export function amsLite({ colors = ['white', 'bluePlate', 'white', 'pink'] } = {}) {
+  const g = new THREE.Group();
+  box(g, 0.2, 0.012, 0.16, 'grey', 0, 0, 0);
+  box(g, 0.03, 0.3, 0.03, 'grey', 0, 0.012, 0);
+  box(g, 0.3, 0.03, 0.04, 'grey', 0, 0.28, 0);
+  const pos = [[-0.1, 0.36, 0.02], [0.1, 0.36, 0.02], [-0.1, 0.2, 0.07], [0.1, 0.2, 0.07]];
+  pos.forEach(([x, y, z], i) => {
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.066, 28), mat(colors[i] || 'white'));
+    sp.rotation.x = Math.PI / 2; sp.position.set(x, y, z); sp.castShadow = true; g.add(sp);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.07, 12), mat('grey'));
+    hub.rotation.x = Math.PI / 2; hub.position.set(x, y, z + 0.002); g.add(hub);
+  });
+  return g;
+}
+
+// A flat plate on four short feet: the black slotted mock-up of the CubXL deck in the PiPER cell.
+export function mockDeck({ w = 0.42, d = 0.33, h = 0.06, m = 'black' } = {}) {
+  const g = new THREE.Group();
+  box(g, w, 0.012, d, m, 0, h - 0.012, 0);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 0.018, h - 0.012, m, sx * (w / 2 - 0.04), 0, sz * (d / 2 - 0.04));
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) box(g, 0.035, 0.002, 0.012, 'greyDark', -w / 2 + 0.06 + i * ((w - 0.12) / 5), h, -d / 2 + 0.06 + j * ((d - 0.12) / 3));
+  return g;
+}
+
+// An open-topped cardboard carton.
+export function carton({ w = 0.5, d = 0.45, h = 0.36 } = {}) {
+  const g = new THREE.Group();
+  const t = 0.006;
+  box(g, w, t, d, 'cardboard', 0, 0, 0);
+  box(g, w, h, t, 'cardboard', 0, 0, -d / 2 + t / 2); box(g, w, h, t, 'cardboard', 0, 0, d / 2 - t / 2);
+  box(g, t, h, d, 'cardboard', -w / 2 + t / 2, 0, 0); box(g, t, h, d, 'cardboard', w / 2 - t / 2, 0, 0);
   return g;
 }
 
@@ -558,7 +670,7 @@ export function labBench({ w = 1.36, d = 1.29, h = 0.91, top = 'counterBlack' } 
 
 // The PiPER cell as built (robot-arms#38): a 48 in cube of 3/4 in white PVC with canvas
 // drop-cloth walls and top, front flap rolled up. s = outside size of the frame (m).
-export function pvcCell({ s = 1.278, h = 1.278, open = 'front' } = {}) {
+export function pvcCell({ s = 1.278, h = 1.278, open = 'front', left = true } = {}) {
   const g = new THREE.Group();
   const r = 0.0135, a = s / 2 - r;
   const corners = [[-a, -a], [a, -a], [a, a], [-a, a]];
@@ -572,7 +684,7 @@ export function pvcCell({ s = 1.278, h = 1.278, open = 'front' } = {}) {
     m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.renderOrder = 3; m.userData.noBounds = true; g.add(m);
   };
   cloth(2 * a, h - 0.02, 0, h / 2, -a - 0.002, 0);
-  cloth(2 * a, h - 0.02, -a - 0.002, h / 2, 0, Math.PI / 2);
+  if (left) cloth(2 * a, h - 0.02, -a - 0.002, h / 2, 0, Math.PI / 2);   // left = false: that side is the room's block wall
   cloth(2 * a, h - 0.02, a + 0.002, h / 2, 0, -Math.PI / 2);
   cloth(2 * a, 2 * a, 0, h + 0.002, 0, 0, -Math.PI / 2);
   // rolled-up front flap
@@ -581,7 +693,7 @@ export function pvcCell({ s = 1.278, h = 1.278, open = 'front' } = {}) {
 }
 
 // Wall-mounted wooden desk on steel brackets (no base cabinets), optional open shelves above.
-export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY = 1.3, shelfH = 0.62 } = {}) {
+export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY = 1.3, shelfH = 0.62, shelfW = 0, shelfDx = 0 } = {}) {
   const g = new THREE.Group();
   box(g, w, 0.04, d, 'woodDesk', 0, h - 0.04, 0);
   const n = Math.max(2, Math.round(w / 0.9));
@@ -591,22 +703,26 @@ export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY =
     bar(g, [x, h - 0.32, -d / 2 + 0.03], [x, h - 0.05, -d / 2 + d * 0.6], 0.012, 'steelDark');
   }
   if (shelves) {
-    const sw = w, sg = new THREE.Group();
+    const sw = shelfW || w;
     const ws = wallShelves({ w: sw, d: 0.3, h: shelfH, y: shelfY, n: Math.max(2, Math.round(sw / 0.8)) });
-    ws.position.z = -d / 2 + 0.15; g.add(ws);
+    ws.position.set(shelfDx, 0, -d / 2 + 0.15); g.add(ws);
   }
   return g;
 }
 
-export function shutter({ w = 1.2, h = 0.9, y = 1.0 } = {}) {
+// Roll-down pass-through shutter: slat curtain in a frame, aluminium hood on top, light-wood ledge below.
+export function shutter({ w = 1.2, h = 0.9, y = 1.0, frameW = 0, hood = 0, ledge = 0 } = {}) {
   const g = new THREE.Group();
-  box(g, w + 0.08, h + 0.08, 0.03, 'steelDark', 0, y - 0.04, 0);
+  const fw = frameW || w + 0.08;
+  box(g, fw, h + 0.08, 0.03, 'steelDark', 0, y - 0.04, 0);
   for (let i = 0; i < 12; i++) box(g, w, h / 12 - 0.008, 0.02, 'white', 0, y + (i * h) / 12, 0.01);
+  if (hood > 0) box(g, fw + 0.04, hood, 0.2, 'steel', 0, y + h + 0.04, 0.08);
+  if (ledge > 0) box(g, fw, 0.03, ledge, 'woodLight', 0, y - 0.07, ledge / 2);
   return g;
 }
 
 export const BUILDERS = {
-  pvcCell, wallDesk, shutter,
+  pvcCell, wallDesk, shutter, standDesk, wallPipes, crate, amsLite, mockDeck, carton, extinguisher, stool,
   counter, wallShelves, whiteboard, labBench,
   table, workbench, cabinet, shelving, sinkUnit, eyewash, chair, trash, floorMat, monitor, pcTower,
   atomizer, genericUnit, gasCylinder, vacuum, dehumidifier, airgradient, camera, pi, ot2, cubxl,

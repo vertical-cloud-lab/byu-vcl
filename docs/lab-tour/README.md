@@ -43,38 +43,50 @@ vertical-lab design: nothing that isn't in the room today, and no people.
   - A door on the page-right wall, to 154A.
 - **Structure.** A free-standing 19 in pillar sits just outside the enclosure, plus two wall pilasters, all from Gage's
   sketch and the Revit plan.
-- **Heights.** The walls are drawn 10 ft tall and the enclosure 8 ft (planned "14x10x9", #31). Neither the ceiling
-  nor the as-built enclosure height has been measured.
+- **Heights.** The enclosure is drawn **9 ft** (2.74 m). The Apr 30 work order says "14x10x9", and in a Jun 18 build
+  photo its inside back wall is about 0.91 as tall as its 10.3 ft width ([digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142)).
+  The ceiling has not been measured. It is drawn 11.2 ft, because the dehumidifier hangs above the 9 ft roof. Gage's
+  "useable height ≈103″" is presumably the clearance under the ducts.
 
 ## Stations
 
 | # | Station | What it does | Driven by | Where, and the evidence |
 | --- | --- | --- | --- | --- |
 | 1 | **Ultrasonic atomizer** (AMAZEMET rePowder), 1000 × 800 × 1600 mm | Melts an alloy rod and atomizes the melt into powder on an ultrasonic plate | Run by hand by the atomizer team. Alloys are picked in [digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab) (BOFN). | Inside the enclosure, against the page-top wall, under the chilled-water and power drops. Sources: 9/28 install photo, 10/01 [`picam-ot2` frame](../images/stream-cam-picam-ot2-720p-2026-10-01.jpg), 9/17 install call. Envelope from the O&M manual. |
-| 2 | **Atomizer enclosure**, 14 × 10.3 ft, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31). The plan's 10.29 ft annotation is the enclosure's depth. The strip doors are on both faces near the free corner ([#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos). |
-| 3 | Heat exchanger (chiller loop) | Closed cooling loop between building chilled water and the atomizer | Part of the rePowder | In front of the atomizer on the desk side. Sources: 9/28 photo, 10/01 frame. |
-| 4 | Argon cylinder | Process gas, chained to a wall rack (two-cylinder limit, [PR #271](https://github.com/vertical-cloud-lab/byu-vcl/pull/271)) | Atomizer SOP | Page-top wall, right of the atomizer. Sources: 9/28 photo, 10/01 frame. |
-| 5 | Nilfisk CFM 118EXP vacuum, 24 × 24 × 42 in | Explosion-proof (ATEX) powder clean-up | Atomizer SOP | Inside, along the page-left wall. Sources: 10/01 frame, #288 photo. |
-| 6 | Consumables desk (sit-stand) | Plates, crucibles and tools | Atomizer SOP | Room corner inside the enclosure. Source: #288 photo. |
+| 2 | **Atomizer enclosure**, 14 × 10.3 ft, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31). The plan's 10.29 ft annotation is the enclosure's depth. Galvanized sheet panels about 2 ft wide with screwed seams, a solid steel ceiling with two LED strips, and one strip doorway in each face at the free corner, about 3.2 × 7 ft, with a 0.9 ft solid corner panel between them (Jun–Aug build photos and video, [digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142); [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos). |
+| 3 | Heat exchanger (chiller loop) | Closed cooling loop between building chilled water and the atomizer | Part of the rePowder | At the desk's right end, front-left of the atomizer. Sources: 9/28 frames, 10/01 frame. |
+| 4 | Argon cylinders | Process gas, chained to a wall rack (two-cylinder limit, [PR #271](https://github.com/vertical-cloud-lab/byu-vcl/pull/271)) | Atomizer SOP | Page-top wall, right of the atomizer and its pump, next to the x = 14 face. **Two** dark-blue cylinders in a two-place rack since at least 10-21 ([`p6Itg-ngMZA`](https://www.youtube.com/watch?v=p6Itg-ngMZA) thumbnail; 11-11 photo, [digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)). One on 10/01. |
+| 5 | Nilfisk CFM 118EXP vacuum, 24 × 24 × 42 in | Explosion-proof (ATEX) powder clean-up | Atomizer SOP | On wheels. Along the page-left wall on 10/01; parked beside the argon cylinders on 11-11 ([digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)), which is where it is drawn. |
+| 6 | Consumables desk (sit-stand) | Plates, crucibles and tools | Atomizer SOP | Against the page-top wall, its left end at the page-left wall, a carton on that end. Sources: #288 photos (10-20), 9/28 frames. |
 | 7 | Prep table | Charges, nozzles, the ultrasonic stack | Atomizer SOP | Against the enclosure's page-bottom face. Source: 10/01 frame. |
-| 8 | Powder storage cabinet | Powders, rods, cups; on its way to becoming a desiccant dry box | [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) | Inside the enclosure ("powder bags in the top shelf of metal cabinet within the enclosure", [PR #232](https://github.com/vertical-cloud-lab/byu-vcl/pull/232)). Source: #288 photo. |
-| 9 | ≈ Quest Dual 155 dehumidifier | Dries the enclosure air | Humidity logged by the AirGradient | "Up on top" of the enclosure (9/17 call, 9/1 and 9/29 videos). Its spot on the roof and the duct runs are not recorded. |
-| 10 | ≈ AirGradient ONE "CB 154" | PM2.5, CO₂, temperature, humidity | AirGradient dashboard; the weekly safety review | Inside the enclosure since 9/29. This is the only monitor ([#305](https://github.com/vertical-cloud-lab/byu-vcl/issues/305)). Its exact spot there is unrecorded ([PR #247](https://github.com/vertical-cloud-lab/byu-vcl/pull/247)). |
-| 11 | ≈ Enclosure camera `picam-ot2` (Pi Zero 2 W) | Livestreams the enclosure (144p, pixelated) | [stream cams](../stream-cams.md), streamingLambda | Ceiling height, upside down, near the enclosure's free corner. The mount is inferred from the 10/01 frame. Offline since 11-09. |
-| 12 | ≈ Atomizer transformer | Feeds the atomizer; keep 7.5 in clear | Facilities | "In between the wall, pillar, atomizer clean room, and the path of the swinging door" (jss265, robot-arms#2). Size unknown. |
-| 13 | **PiPER arm cell + A1 mini "Thumbelina"** | 6-axis arm in a 48 in PVC-and-canvas cell. It tends the printer and rehearses CubXL vial loading on a mock-up plate. | [robot-arms](https://github.com/vertical-cloud-lab/robot-arms) (`@claude` over Tailscale); prints via `@claude-print` | Spot D: the corner of the page-left wall and closet 158, in front of sealed door 154-1 (robot-arms#2, [#38](https://github.com/vertical-cloud-lab/robot-arms/issues/38), [#61](https://github.com/vertical-cloud-lab/robot-arms/issues/61)). The front camera was still streaming on 11-28 (PR #81). |
-| 14 | **CubXL + EZstat Pro** (740 × 605 × 488 mm frame) | Open-hardware pipetting gantry with capper and stirrer, plus a potentiostat for electrochemistry | CubOS on the CubXL Pi; `@claude` in byu-vcl over Tailscale | Inner corner of the built-in wood L-desk, under the open shelves ([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133) photo, 9/25). Ran through 11-24 ([#348](https://github.com/vertical-cloud-lab/byu-vcl/issues/348)). |
-| 15 | **Opentrons OT-2**, 63 × 57 × 66 cm, blacked out with cardboard | Pipetting robot for colour-mixing and precipitation plates | [digital-wetlab](https://github.com/vertical-cloud-lab/digital-wetlab) protocols; `@claude` drives it through the CubXL Pi ([#349](https://github.com/vertical-cloud-lab/byu-vcl/issues/349)) | On the wood desk, just past the roll-down shutter ([#33](https://github.com/vertical-cloud-lab/byu-vcl/issues/33) photo, 9/10). No lid camera since 11-10. |
-| 16 | Lab PCs | The CAEDM workstation, plus the Windows 7 PC that runs the potentiostat | People. The EZstat PC is reached by RDP from the CubXL Pi ([#231](https://github.com/vertical-cloud-lab/byu-vcl/issues/231)). | On the desk's return by the shutter (robot-arms#2 photo B). Which tower is which is assumed. |
-| 17 | ≈ **Powder doser** | Doses powder with an auger onto a 0.1 mg A&D balance, in closed loop | [powder-doser](https://github.com/vertical-cloud-lab/powder-doser), `@claude` over Tailscale to its Pi | Back in CB154 since 10-05 ([powder-doser#144](https://github.com/vertical-cloud-lab/powder-doser/issues/144)). Drawn at its last documented spot, the table under the whiteboard (PR #176 frame, Oct 5). See open questions. |
+| 8 | Powder storage cabinet | Powders, rods, cups; on its way to becoming a desiccant dry box | [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) | Inside the enclosure ("powder bags in the top shelf of metal cabinet within the enclosure", [PR #232](https://github.com/vertical-cloud-lab/byu-vcl/pull/232)). On 10/01 and 10-20 it stood against the page-bottom face; William's 10-21 photo (PR #232) has its back on the page-left wall beside the desk's end, where it is drawn. |
+| 9 | ≈ Quest Dual 155 dehumidifier | Dries the enclosure air | Humidity logged by the AirGradient | Hung on threaded rod and strut channel just above the roof, its condensate pump on the strut ([`w02MRlZhpNk`](https://www.youtube.com/watch?v=w02MRlZhpNk) thumbnail, 9/29). Where on the roof is not recorded. |
+| 10 | ≈ AirGradient ONE "CB 154" | PM2.5, CO₂, temperature, humidity | AirGradient dashboard; the weekly safety review | Inside the enclosure since 9/29. This is the only monitor ([#305](https://github.com/vertical-cloud-lab/byu-vcl/issues/305)). Its exact spot there is unrecorded ([PR #247](https://github.com/vertical-cloud-lab/byu-vcl/pull/247)). On 9/29 Sterling planned "near that prep table, or maybe even on top of or below the atomizer" ([digital-alloy-lab#131](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/131)); it has read about 5 °C above the room since. |
+| 11 | ≈ Enclosure camera `picam-ot2` (Pi Zero 2 W) | Livestreams the enclosure (144p, pixelated) | [stream cams](../stream-cams.md), streamingLambda | Ceiling height, upside down, near the enclosure's free corner. The mount is inferred from the 10/01 frame; a USB lead runs up the corner panel there (#288 photo, 10-20). Offline since 11-09. |
+| 12 | Atomizer transformer | Feeds the atomizer; keep 7.5 in clear | Facilities | Against the page-left wall between door 154-1 and the enclosure: a grey vented box about 0.55 × 0.5 × 0.75 m with two conduits into its top ([`Kv9DT3Vo0GE`](https://www.youtube.com/watch?v=Kv9DT3Vo0GE) thumbnail, 9/1). jss265: "in between the wall, pillar, atomizer clean room, and the path of the swinging door" (robot-arms#2). |
+| 13 | **PiPER arm cell + A1 mini "Thumbelina"** | 6-axis arm in a 48 in PVC-and-canvas cell. It tends the printer and rehearses CubXL vial loading on a mock-up plate. | [robot-arms](https://github.com/vertical-cloud-lab/robot-arms) (`@claude` over Tailscale); prints via `@claude-print` | Spot D: the corner of the page-left wall and closet 158, in front of sealed door 154-1 (robot-arms#2, [#38](https://github.com/vertical-cloud-lab/robot-arms/issues/38), [#61](https://github.com/vertical-cloud-lab/robot-arms/issues/61)). Contents as the front cam shows them at 2026-11-29 23:55 MST ([live broadcast](https://www.youtube.com/watch?v=h5TJ0nLUljU)): the A1 mini and its AMS lite at the back on the closet side, the arm at the back centre, the black mock-up of the CubXL deck, a large open carton, and the closet's block wall closing that side, with no canvas on it. |
+| 14 | **CubXL + EZstat Pro** (740 × 605 × 488 mm frame) | Open-hardware pipetting gantry with capper and stirrer, plus a potentiostat for electrochemistry | CubOS on the CubXL Pi; `@claude` in byu-vcl over Tailscale | The corner end of run A, within about 0.3 m of the mitre, under the open shelves; its controller and the beige EZstat Pro beside it on the mitre ([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133) photos 9/25 and 10/08; 10/22 deck frames). Ran through 11-24 ([#348](https://github.com/vertical-cloud-lab/byu-vcl/issues/348)). |
+| 15 | **Opentrons OT-2**, 63 × 57 × 66 cm, blacked out with cardboard | Pipetting robot for colour-mixing and precipitation plates | [digital-wetlab](https://github.com/vertical-cloud-lab/digital-wetlab) protocols; `@claude` drives it through the CubXL Pi ([#349](https://github.com/vertical-cloud-lab/byu-vcl/issues/349)) | Run B's entrance end, between the shutter and the entrance door frame, back to the wall ([#33](https://github.com/vertical-cloud-lab/byu-vcl/issues/33) photo, 9/10; Gage's Feb photos, [#7](https://github.com/vertical-cloud-lab/byu-vcl/issues/7)). Its USB link to the CubXL Pi since 11-17 (#349) keeps it within cable reach. No lid camera since 11-10. |
+| 16 | Lab PCs | The CAEDM workstation, plus the Windows 7 PC that runs the potentiostat | People. The EZstat PC is reached by RDP from the CubXL Pi ([#231](https://github.com/vertical-cloud-lab/byu-vcl/issues/231)). | Run B in front of the shutter, from the corner outward: a small tower with a box on it, one monitor facing the room, a mini-tower toward the OT-2 (robot-arms#2 photo B, 9/22). The EZstat's Windows 7 PC has never been photographed, so which tower is which is unknown. |
+| 17 | ≈ **Powder doser** | Doses powder with an auger onto a 0.1 mg A&D balance, in closed loop | [powder-doser](https://github.com/vertical-cloud-lab/powder-doser), `@claude` over Tailscale to its Pi | Back in CB154 since 10-05 ([powder-doser#144](https://github.com/vertical-cloud-lab/powder-doser/issues/144)). Its own camera dates the next move. The whiteboard bench is behind it on 10-07, 10-11 and 10-15 (and PR #176, Oct 5). The camera was taken down by hand on 10-21. From 10-26 to 11-24, the last broadcast with a thumbnail (e.g. [`liMkVvcyzsQ`](https://www.youtube.com/watch?v=liMkVvcyzsQ), [`PLAZPbU97ao`](https://www.youtube.com/watch?v=PLAZPbU97ao)), it sits on a white top with galvanized sheet right behind it, seams and screws like the enclosure's. CB154 has no hood, so it is drawn on the prep table inside the enclosure, back to the page-bottom face. That spot is the best guess; see open questions. |
 | 18 | Sink + eye-rinse counter | Hand-wash after powder work, eye-rinse hose | Facilities | "Counter with sink and eye rinse system on the south wall" (#31). It runs between the page-top corner and the page-right door (robot-arms#2 photo C; 38-a/b photos; PiPER wrist-camera frame, 11-04). |
 
 Furniture is drawn but not numbered:
-- the built-in wood L-desk with open shelves (spots A and B, Gage's sketch: 109.5 in up the page-right wall and 128 in
-  along the page-bottom wall);
-- the whiteboard and the light-wood table under it;
+- the built-in wood L-desk (spots A and B; Gage's sketch: 109.5 in up the page-right wall and 128 in along the
+  page-bottom wall). It is wall-hung on aluminium standards with a 45° mitre, about 0.90 m high; run A is 800 mm deep.
+  Its open shelves (the February upper cabinets with their doors off) stop at the corner pilaster, 0.55 m above the
+  desk. Bins and a white jug sit under it (Feb 4 photos and walk-in video, [#7](https://github.com/vertical-cloud-lab/byu-vcl/issues/7); robot-arms#2);
+- the roll-down pass-through shutter to corridor 101 in run B's wall: a 1.3 m frame centred about 21.1 ft from the
+  page-left wall, with an aluminium hood and a light-wood ledge (block counts in the Feb 4 photos);
+- the whiteboard (about 15.3–22.6 ft down the page-right wall) and the white table under it;
 - the black-top island (spot E, position estimated);
-- chairs, a bin and the ESD mat.
+- chairs, a bin and the ESD mat;
+- by the 154A door, a grey bin under the towel dispenser and the yellow Class D extinguisher standing on the floor
+  (PiPER gripper cam, 11-05 17:03 MST; its wall mount is still on the punch list);
+- inside the enclosure: the chilled-water drops on the wall behind the atomizer, its vacuum pump at the foot of the
+  wall beside it, a red 32 A socket, a white bucket under the prep table (10/01 frame); a black drafting stool holding
+  the power strip at the free corner, a clamp-lid pail and AMAZEMET boxes under the desk, and two LED strips on the
+  ceiling (#288 photos, 10-20; build photos, digital-alloy-lab#142).
 
 **Cameras and Pis in the scene:**
 - `picam-ot2` in the enclosure (11).
@@ -108,17 +120,18 @@ the machine yet, so they aren't drawn.
   - the real CubXL beside the PiPER ([#266](https://github.com/vertical-cloud-lab/byu-vcl/issues/266) is a plan);
   - a second AirGradient.
 - **Elsewhere:** the drop tower (CB 152A), the spare Pi 5s (Sterling's office), and SEM prep (polishing lab CB 104, and the microscopy facility).
-- **Exhaust duct runs:** not documented anywhere, so only the dehumidifier sits on the roof.
+- **Exhaust duct runs:** a round collar on the roof with spiral flex duct rising to the building ducts shows in the
+  9/1 video thumbnail, but nothing records where, so it isn't drawn.
 
 ## Open questions (a quick look in the room would settle them)
 
-1. **Where is the powder doser today?** Its October frames show the whiteboard bench. Its Nov 17–19 frames show a
-   brushed-steel wall right behind it on a white surface, which could be the enclosure's outside face, or a hood
-   elsewhere.
-2. **The wood L-desk** with the CubXL, OT-2 and PCs is placed in the page-bottom-right corner, from Gage's sketch and
-   the photos' left/right order. One wide photo of that corner would confirm it.
-3. **Exact spots for the estimated items:** the AirGradient's spot inside the enclosure, where the dehumidifier sits on
-   the roof, and the transformer's size.
+1. **Which side of the enclosure's steel is the powder doser on?** From 10-26 it stands on a white top against
+   galvanized sheet. It is drawn on the prep table inside; a white table against the outside of a face is the
+   alternative. Its camera has been down since 11-28.
+2. **Is the table under the whiteboard still there?** It was a light-wood sit-stand desk in February and a white
+   bench in October. The L-desk corner itself is now confirmed by Gage's Feb 4 walk-in video.
+3. **Exact spots for the estimated items:** the AirGradient's spot inside the enclosure, where the dehumidifier and
+   the exhaust collar sit on the roof, and the ceiling height.
 4. **Is the H2D really still in CB 152A?** The latest record says so, but no photo after June shows its surroundings.
 
 ## Filming the lab with two phones
@@ -168,6 +181,23 @@ gives true scale. It also pays off if something moves.
   - The main sources: the Facilities plan; Gage's sketch (#31); the [9/17 install call](../meetings/2026-09-17-repowder-install/transcript.md); the #288 punch list.
   - Photos: jss265's annotated spots A–E (robot-arms#2), the 10/01 enclosure camera frame, and the PiPER wrist and front camera frames.
   - Later threads in byu-vcl, digital-alloy-lab, robot-arms, powder-doser and digital-wetlab.
+- **Livestream thumbnails (added 30 November).** YouTube refuses player extraction from a CI runner, but the
+  channel listing and the `i.ytimg.com` thumbnails come through. A live broadcast's thumbnail is refreshed as it
+  runs, so the PiPER front cam's (`h5TJ0nLUljU`, live since 11-20) is a frame from 2026-11-29 23:55 MST. Of the 778
+  broadcasts listed, the useful ones were:
+  - PiPER front cam: the cell's contents as of last night.
+  - PiPER gripper wide cam, 11-05 11:37 and 17:03 MST: looking out of the cell's open front across the room. These
+    show people (pixelated by the stream), so they are cited here, not copied into the repo.
+  - Powder doser cam `picam-d1pr`, a broadcast every few hours from 07-30 to 11-24: what stands behind the doser on
+    each date.
+  - The enclosure camera's own broadcasts (10-01 to 11-09) have no thumbnails, so the 10/01 720p frame is still the
+    only full view inside the enclosure.
+- **Camera match (added 30 November).** [`match.mjs`](match.mjs) renders the scene from a real camera's pose and lays
+  that camera's frame over it, with the room's floor lines, the enclosure outline and every footprint drawn on top.
+  It is how the PiPER cell's contents were placed against the live frame, and how the enclosure layout was checked
+  against the 10/01 frame. That lens has strong barrel distortion, so the frame is undistorted first (radial
+  k₁ ≈ −0.2 on the half-diagonal). It is also the tool to check this model against the two-phone walkthrough once
+  that exists.
 - **Sizes.** Envelopes come from vendor specs where one exists, and the shapes between are simplified:
   - rePowder 1000 × 800 × 1600 mm (O&M manual);
   - CubXL frame 740 × 605 × 488 mm (Genmitsu PROVerXL 4030 V2);
@@ -187,6 +217,10 @@ cd docs/lab-tour
 npm ci
 node render.mjs                  # everything; or: node render.mjs overview | plan | tour | capture
 # CHROME=/path/to/chrome FFMPEG=/path/to/ffmpeg WORKERS=3 FPS=30 node render.mjs
+
+# camera match: x, y in feet (plan), h in metres, yaw in the plan (0 = page-right, 90 = page-down),
+# pitch < 0 looks down, vfov in degrees; hide=<station ids>; lines=0 drops the overlay lines
+node match.mjs photo.jpg out.png "x=4.15&y=17.65&h=2.06&yaw=218&pitch=-36&vfov=76&lines=0" 0.5
 ```
 
 **To move something,** edit its row in [`scene/lab.js`](scene/lab.js) and re-run.

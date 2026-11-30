@@ -552,10 +552,63 @@ function frame(t) {
   return { t, duration: DURATION };
 }
 
+// ---- camera match: the scene seen from a real camera's pose, to check the model against its frame.
+// x, y in feet (plan), h in metres; yaw in the plan (0 = page-right, 90 = page-down); pitch < 0 looks down.
+function renderMatch() {
+  const q = new URLSearchParams(location.search);
+  const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d);
+  const pos = new THREE.Vector3(num('x', 13.5) * 0.3048, num('h', 2.4), num('y', 9.8) * 0.3048);
+  const yaw = num('yaw', 216) * DEG, pitch = num('pitch', -38) * DEG;
+  const dir = new THREE.Vector3(Math.cos(pitch) * Math.cos(yaw), Math.sin(pitch), Math.cos(pitch) * Math.sin(yaw));
+  persp.fov = num('vfov', 40.5); persp.updateProjectionMatrix();
+  persp.position.copy(pos); persp.up.set(0, 1, 0); persp.lookAt(pos.clone().add(dir));
+  persp.rotateZ(num('roll', 0) * DEG);
+  for (const w of WALLS) { w.full.visible = true; w.curb.visible = false; }
+  for (const s of STATIONS) if (q.get('hide') && q.get('hide').split(',').includes(s.id)) s.obj.visible = false;
+  renderer.render(scene, persp);
+  if (q.get('lines') !== '0') {
+    // floor/wall junctions, room corners and a 2 ft floor grid, drawn over the photo so the two can be lined up
+    overlay.style.zIndex = 20;
+    persp.updateMatrixWorld();
+    const line = (a, b, color, wd) => {
+      let d = '', pen = false;
+      for (let i = 0; i <= 80; i++) {
+        const p = new THREE.Vector3(...a).lerp(new THREE.Vector3(...b), i / 80);
+        const c = p.clone().applyMatrix4(persp.matrixWorldInverse);
+        if (c.z > -0.05) { pen = false; continue; }
+        const s = project(p, persp);
+        d += `${pen ? 'L' : 'M'}${s.x.toFixed(1)},${s.y.toFixed(1)} `; pen = true;
+      }
+      if (d) el('path', { d, fill: 'none', stroke: color, 'stroke-width': wd, opacity: 0.9 });
+    };
+    const ft = 0.3048, o = ROOM.outline;
+    for (let x = 0; x <= ROOM.w; x += 2 * ft) line([x, 0, 0], [x, 0, ROOM.l], '#22d3ee', 1.5);
+    for (let z = 0; z <= ROOM.l; z += 2 * ft) line([0, 0, z], [ROOM.w, 0, z], '#22d3ee', 1.5);
+    for (let i = 0; i < o.length; i++) { const a = o[i], b = o[(i + 1) % o.length]; line([a[0], 0, a[1]], [b[0], 0, b[1]], '#ff00cc', 4); }
+    for (const [x, z] of o) line([x, 0, z], [x, ROOM.h, z], '#ff00cc', 4);
+    if (ENCLOSURE) {
+      const e = ENCLOSURE.outline;
+      for (let i = 0; i < e.length; i++) { const a = e[i], b = e[(i + 1) % e.length]; line([a[0], 0, a[1]], [b[0], 0, b[1]], '#facc15', 4); line([a[0], ENCLOSURE.h, a[1]], [b[0], ENCLOSURE.h, b[1]], '#facc15', 3); }
+      for (const [x, z] of e) line([x, 0, z], [x, ENCLOSURE.h, z], '#facc15', 3);
+    }
+    for (const p of PROPS) { p.box = bounds(p.obj); p.center = p.box.getCenter(new THREE.Vector3()); p.id = p.kind; p.area = 'infra'; }
+    for (const s of [...STATIONS, ...PROPS]) {
+      if (!s.obj.visible || s.boxOverride) continue;
+      const b = s.box, y = 0.012;
+      const c = [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]];
+      for (let i = 0; i < 4; i++) line([c[i][0], y, c[i][1]], [c[(i + 1) % 4][0], y, c[(i + 1) % 4][1]], areaColor(s.area), 3);
+      const t = project(new THREE.Vector3(s.center.x, 0, s.center.z), persp);
+      const tx = el('text', { x: t.x, y: t.y, fill: '#fff', stroke: '#000', 'stroke-width': 1, 'font-size': 26, 'font-weight': 900, 'text-anchor': 'middle' });
+      tx.textContent = s.id;
+    }
+  }
+}
+
 // ------------------------------------------------------------------ entry
 window.LAB = { frame, duration: DURATION, stops: STOPS.map((k) => k.s.id), mode: MODE };
 if (MODE === 'overview') renderOverview();
 else if (MODE === 'plan') renderPlan();
+else if (MODE === 'match') renderMatch();
 else if (MODE === 'capture') {
   const cap = (await import('./capture.js')).setup({ renderer, scene, updateCutaway });
   Object.assign(window.LAB, cap);
