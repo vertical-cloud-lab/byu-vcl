@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Builds one video's level and Level Sequence in Unreal from its bundle, detached. Check with status.sh.
+#
+#   bash build.sh NAME [--stills F1,F2,...] [--range A:B] [--tag TAG] [--relight] [--look FILE]
+#
+#   --stills   the render job renders only these frames (each with its own warm-up); pair with --tag
+#   --range    the render job renders frames A to B-1
+#   --tag      suffix for this job's queue asset, frames folder and logs (e.g. _stills), so a test and the full
+#              render can sit side by side
+#   --relight  keep the level and its keys; redo only the light, the materials' look values and the render job
+#   --look     a look.json to use in place of the one cooked into the bundle
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$HERE/common.sh"
+NAME="${1:?usage: build.sh NAME [options]}"; shift
+TAG="" STILLS="" RANGE="" RELIGHT="" LOOK=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --stills) STILLS="$2"; shift 2 ;;
+    --range) RANGE="$2"; shift 2 ;;
+    --tag) TAG="$2"; shift 2 ;;
+    --relight) RELIGHT=1; shift ;;
+    --look) LOOK="$2"; shift 2 ;;
+    *) echo "build: unknown option $1"; exit 2 ;;
+  esac
+done
+[[ -f "$BUNDLES/$NAME/scene.json" ]] || { echo "build: no bundle $BUNDLES/$NAME"; exit 1; }
+[[ -x "$EDITOR" ]] || { echo "build: no engine at $UE"; exit 1; }
+RES="$BUNDLES/$NAME/build_result$TAG.json"
+if [[ -e "$RES" ]]; then mv -f "$RES" "$RES.prev"; fi
+start "build_$NAME$TAG" "$LOGS/ue_build_$NAME$TAG.log" \
+  "$UE_ENV LPBF_BUNDLE='$BUNDLES/$NAME' LPBF_FRAMES='$FRAMES/$NAME$TAG' LPBF_LOG='$LOGS/build_$NAME$TAG.log' LPBF_TAG='$TAG' LPBF_STILLS='$STILLS' LPBF_RANGE='$RANGE' LPBF_RELIGHT='$RELIGHT' LPBF_LOOK='$LOOK' '$EDITOR' '$PROJ/Lpbf.uproject' -ExecutePythonScript='$UNREAL_DIR/ue/build_scene.py' $UE_FLAGS"

@@ -12,6 +12,10 @@ Environment
   LPBF_RANGE    "start:end" (end exclusive) to render only part of the video, e.g. test frames
   LPBF_STILLS   "f1,f2,..." to render only these frames (one job per frame); wins over LPBF_RANGE
   LPBF_TAG      suffix for this build's queue asset, so a test queue and the full one can coexist
+  LPBF_LOOK     a look.json to use in place of the one cooked into the bundle
+  LPBF_RELIGHT  1: keep the level, its actors and the Level Sequence as they are; redo only the light, the
+                materials' look values (specular, glow) and the render job. For trying a look without importing
+                every mesh again.
 
 What it makes, under /Game/Lpbf/<name>/:
   Meshes/       one StaticMesh per distinct mesh in the bundle
@@ -107,6 +111,10 @@ NAME = SC["name"]
 N = int(SC["n_frames"])
 FPS = int(SC["fps"])
 LOOK = SC["look"]
+if os.environ.get("LPBF_LOOK"):
+    with open(os.environ["LPBF_LOOK"]) as fh:
+        LOOK = json.load(fh)
+RELIGHT = bool(os.environ.get("LPBF_RELIGHT"))
 XS, CS = int(SC["xf_stride"]), int(SC["cam_stride"])
 ROOT = "/Game/Lpbf/%s" % NAME
 SHARED = "/Game/Lpbf/Shared"
@@ -279,16 +287,26 @@ def master(name, translucent=False, backdrop=False):
     return mat
 
 
+def instance(name, parent):
+    """The material instance /Game/Lpbf/<name>/Mats/<name>, made if it is not there yet, on `parent`."""
+    path = "%s/Mats/%s" % (ROOT, name)
+    if EAL.does_asset_exist(path):
+        mic = unreal.load_asset(path)
+    else:
+        mic = asset_tools().create_asset(name, ROOT + "/Mats", unreal.MaterialInstanceConstant,
+                                         unreal.MaterialInstanceConstantFactoryNew())
+    MEL.set_material_instance_parent(mic, parent)
+    return mic
+
+
 def stage_materials():
     ensure_dir(ROOT + "/Mats")
     opaque, clear = master("M_LpbfOpaque"), master("M_LpbfClear", translucent=True)
     k_emit = float(LOOK.get("emissive_strength", 6.0))
     out = {}
-    factory = unreal.MaterialInstanceConstantFactoryNew()
     for m in SC["materials"]:
-        mic = asset_tools().create_asset("MI_%04d" % m["id"], ROOT + "/Mats", unreal.MaterialInstanceConstant, factory)
         tr = m["kind"] == "translucent"
-        MEL.set_material_instance_parent(mic, clear if tr else opaque)
+        mic = instance("MI_%04d" % m["id"], clear if tr else opaque)
         r, g, b = m["color"]
         MEL.set_material_instance_vector_parameter_value(mic, "BaseColor", unreal.LinearColor(r, g, b, 1.0))
         MEL.set_material_instance_scalar_parameter_value(mic, "Metallic", float(m["metallic"]))
@@ -508,10 +526,7 @@ def stage_light():
     # backdrop: a huge inside-out sphere, unlit, flagged as sky so the sky light captures it
     bg = hex_linear(SC.get("background") or "#eef1f4")
     bd = LOOK.get("backdrop", {})
-    mat = master("M_LpbfBackdrop", backdrop=True)
-    mic = asset_tools().create_asset("MI_Backdrop", ROOT + "/Mats", unreal.MaterialInstanceConstant,
-                                     unreal.MaterialInstanceConstantFactoryNew())
-    MEL.set_material_instance_parent(mic, mat)
+    mic = instance("MI_Backdrop", master("M_LpbfBackdrop", backdrop=True))
     MEL.set_material_instance_vector_parameter_value(mic, "Color", unreal.LinearColor(bg[0], bg[1], bg[2], 1.0))
     MEL.set_material_instance_scalar_parameter_value(mic, "Brightness", float(bd.get("brightness", 1.0)))
     MEL.update_material_instance(mic)
@@ -531,9 +546,7 @@ def stage_light():
     gr = LOOK.get("ground")
     if gr and SC.get("bounds"):
         plane = unreal.load_asset("/Engine/BasicShapes/Plane")
-        gm = asset_tools().create_asset("MI_Ground", ROOT + "/Mats", unreal.MaterialInstanceConstant,
-                                        unreal.MaterialInstanceConstantFactoryNew())
-        MEL.set_material_instance_parent(gm, master("M_LpbfOpaque"))
+        gm = instance("MI_Ground", master("M_LpbfOpaque"))
         gc = gr.get("color") or bg
         MEL.set_material_instance_vector_parameter_value(gm, "BaseColor", unreal.LinearColor(gc[0], gc[1], gc[2], 1.0))
         MEL.set_material_instance_scalar_parameter_value(gm, "Roughness", float(gr.get("roughness", 0.9)))
@@ -691,34 +704,58 @@ def stage_save():
     log("saved")
 
 
+def stage_relight():
+    """Open the level that is already built and take out the light, so stage_light can put a new one in."""
+    les = subsystem("LevelEditorSubsystem")
+    if not les.load_level(LEVEL):
+        raise RuntimeError("load_level(%s) returned False: build the level first" % LEVEL)
+    eas = subsystem("EditorActorSubsystem")
+    gone = 0
+    for a in list(eas.get_all_level_actors()):
+        if a.get_actor_label() in ("Backdrop", "Ground", "Sky", "Sun", "Lens"):
+            eas.destroy_actor(a)
+            gone += 1
+    log("relight: %s opened, %d light actors removed" % (LEVEL, gone))
+
+
 def main():
-    log("build %s from %s (engine %s)" % (NAME, BUNDLE, unreal.SystemLibrary.get_engine_version()))
+    log("%s %s from %s (engine %s)" % ("relight" if RELIGHT else "build", NAME, BUNDLE,
+                                       unreal.SystemLibrary.get_engine_version()))
     RESULT["engine"] = str(unreal.SystemLibrary.get_engine_version())
     RESULT["name"] = NAME
+    RESULT["relight"] = RELIGHT
+    st = {}
+
+    def meshes():
+        st["found"] = stage_meshes()
+
+    def calibrate():
+        a, P = stage_calibrate(st["found"])
+        st["calib"] = None if uemath.is_identity(a, P) else (a, P)
+
+    def materials():
+        st["mats"] = stage_materials()
+
+    def sequence():
+        st["seq"], st["ticks"] = stage_sequence()
+
+    def actors():
+        stage_actors(st["seq"], st["ticks"], st["found"], st["mats"], st["calib"])
+
+    def camera():
+        stage_camera(st["seq"])
+
+    if RELIGHT:
+        stages = [("relight", stage_relight), ("materials", materials), ("light", stage_light), ("save", stage_save),
+                  ("queue", stage_queue), ("save", stage_save)]
+    else:
+        stages = [("level", stage_level), ("meshes", meshes), ("calibrate", calibrate), ("materials", materials),
+                  ("sequence", sequence), ("actors", actors), ("camera", camera), ("light", stage_light),
+                  ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
     try:
-        RESULT["stage"] = "level"
-        stage_level()
-        RESULT["stage"] = "meshes"
-        found = stage_meshes()
-        RESULT["stage"] = "calibrate"
-        a, P = stage_calibrate(found)
-        calib = None if uemath.is_identity(a, P) else (a, P)
-        RESULT["stage"] = "materials"
-        mats = stage_materials()
-        RESULT["stage"] = "sequence"
-        seq, ticks = stage_sequence()
-        RESULT["stage"] = "actors"
-        stage_actors(seq, ticks, found, mats, calib)
-        RESULT["stage"] = "camera"
-        stage_camera(seq)
-        RESULT["stage"] = "light"
-        stage_light()
-        RESULT["stage"] = "save"
-        stage_save()
-        RESULT["stage"] = "queue"
-        stage_queue()
-        RESULT["stage"] = "save"
-        stage_save()
+        for name, fn in stages:
+            RESULT["stage"] = name
+            fn()
         RESULT["ok"] = True
         RESULT["stage"] = "done"
     except Exception:
