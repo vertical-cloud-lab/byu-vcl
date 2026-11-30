@@ -24,16 +24,20 @@ class VtkRecorder:
         self.dir = Path(root) / name
         self.frame = 0
         self.cam: list = []
-        self.actors: dict[int, dict] = {}         # id(actor) -> record entry
+        self.actors: dict[str, dict] = {}         # the actor's C++ address -> record entry
         self.gkeys: dict[int, list] = {}
         self.glast: dict[int, bytes] = {}
         self.mesh_arrays: dict[str, np.ndarray] = {}
-        self.mesh_of: dict[tuple, int] = {}        # (id(data), mtime) -> mesh index
+        self.mesh_of: dict[tuple, int] = {}        # (C++ address, mtime) -> mesh index
+        self.keep: dict[str, object] = {}
         self.n_mesh = 0
 
     def _mesh(self, data):
         import pyvista as pv
-        key = (id(data), data.GetMTime())
+        # the C++ object, not id(): DAL's Stage keeps no Python reference to its meshes, so VTK hands back a new
+        # wrapper (a new id) on every GetInput()
+        key = (data.__this__, data.GetMTime())
+        self.keep.setdefault(data.__this__, data)                  # hold it, so its address is not reused
         if key in self.mesh_of:
             return self.mesh_of[key]
         m = pv.wrap(data)
@@ -64,7 +68,7 @@ class VtkRecorder:
             data = actor.GetMapper().GetInput()
             if data is None or data.GetNumberOfPoints() == 0:
                 continue
-            aid = id(actor)
+            aid = actor.__this__
             rec = self.actors.get(aid)
             if rec is None:
                 prop = actor.GetProperty()
