@@ -17,7 +17,7 @@ Text-free. In CB154 (PR 441), with PR 318's mobile arm, multi-doser (chain carou
   8  the arm comes back, takes the container off, stands it on its cabinet, drives out through the curtain and
      sets it on the island beside the printer (lpbfvid.powdercan.HANDOFF_AT), then backs away
 
-What is assumed or simplified is listed in lpbfvid/v4a_notes.py's NOTES, and printed at the end of a run.
+What is assumed or simplified is listed in NOTES below, and printed at the end of a run.
 """
 from __future__ import annotations
 
@@ -39,6 +39,22 @@ import robot as RB              # noqa: E402
 import props as P               # noqa: E402
 
 NAME = "video4a_powder"
+NOTES = [
+    "The multi-doser is PR 318's chain carousel v5, standing where PR 441 puts the powder doser (an estimated, "
+    "marked position) on the prep table, its shuttle port toward the aisle. Its vessel station is the balance-pan "
+    "variant, with the pedestal 59 mm shorter and the side port 16 mm wider so a 76 mm crucible fits.",
+    "Pre-machined graphite crucibles (the atomizer model's own) wait in a plain rack on the prep table, four at a time.",
+    "Hoppers 5, 8 and 11 dose in turn. The three charge heights are drawn, not computed from a recipe.",
+    "Arm 1 works the doser and the furnace from one stop in the enclosure's aisle, turning between them. A chair and a "
+    "bin that PR 441 draws in that aisle are moved aside so a MiR250 fits.",
+    "The furnace starts as a finished cycle leaves it: hood open, crucible out, the filling cone on the platform, the "
+    "thermocouple lifted out, the sealing rod in a sleeve on the platform (the sleeve is drawn here).",
+    "Simplified: the thermocouple goes back into its well, and the lever, hood and latch close, with no arm moving "
+    "them.",
+    "Melting, pouring and atomizing are drawn in a cut-away furnace; the spray is a particle effect, not a simulation.",
+    "Arm 1 carries the powder container by its valve lever (as PR 318 does) on its cabinet top, out through the strip "
+    "curtain, and stands it on the island's free end beside the printer, where video 4's second half picks it up.",
+]
 M = AA.M
 g = AA.g
 RB.NO_PLAN = True               # straight joint moves between hand-picked poses; a line move that would flip raises
@@ -237,6 +253,9 @@ def main():
         sc.save()
         for n, label, t in marks:
             print(f"  {n}  {t:6.1f} s  {label}")
+        print("assumed or simplified:")
+        for note in NOTES:
+            print("  * " + note)
 
     # ---------------------------------------------------------------------------------------- cameras
     C_WIDE = room.meta_overview()

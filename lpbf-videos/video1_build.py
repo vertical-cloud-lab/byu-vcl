@@ -74,22 +74,24 @@ class Pace:
     screws = 0.62                    # every drive(): the repetitive part
     hold = 1.0                       # shot(n > 1): frames held on a still
     site = {
-        # kit: the pull-back over everything that arrives, a little longer (the loop asks nf twice a frame)
-        ("chapter_kit", 730): 1.25, ("chapter_kit", 731): 1.25,
+        # (function, line) in digital-alloy-lab 7a92220, the build video's version 4 renderer
+        # kit: the pull-back over everything that arrives, a little longer
+        ("chapter_kit", 912): 1.25,
         # the chamber: the stock and the finished part each get a calm look
-        ("chapter_chamber", 270): 1.2, ("chapter_chamber", 306): 1.5,
-        ("_animate_op", 347): 1.25, ("_animate_op", 348): 1.25,     # the core slug lifting out in one piece
-        ("_rotary_setup", 382): 1.2,                                # the 4th axis indexing to the next wall
+        ("chapter_chamber", 281): 1.2, ("chapter_chamber", 321): 1.5,
+        ("_animate_op", 372): 1.25,                                 # the core slug lifting out in one piece
+        ("_rotary_setup", 418): 1.2,                                # the 4th axis indexing to the next wall
         # the build module's body: weld and hone are quick beats; the other machined parts go by as one batch
-        ("chapter_machining", 835): 0.8, ("chapter_machining", 861): 0.7, ("chapter_machining", 953): 0.8,
-        # module assembly: the stack going down into the bore, and the finished module's turn
-        ("chapter_module", 1064): 1.5, ("chapter_module", 1088): 2.2,
+        ("chapter_machining", 1019): 0.8, ("chapter_machining", 1045): 0.9, ("chapter_machining", 1139): 0.8,
+        # module assembly: the stack going down into the bore, and the finished module's turn (version 4 already
+        # doubled that turn's frames, so it needs less on top)
+        ("chapter_module", 1267): 1.5, ("chapter_module", 1292): 1.1,
         # process module: the chamber on its base, the build module docking along its swap path, the Z arm taking
         # it, the door closing
-        ("chapter_process", 1143): 1.2, ("chapter_process", 1185): 1.9, ("chapter_process", 1200): 1.3,
-        ("chapter_process", 1246): 1.2,
-        # the finished machine: one slow turn round it
-        ("chapter_tray", 1341): 3.6,
+        ("chapter_process", 1348): 1.2, ("chapter_process", 1390): 1.9, ("chapter_process", 1405): 1.3,
+        ("chapter_process", 1451): 1.2,
+        # the finished machine: one slow turn round it (version 4: 72 frames, twice version 3's)
+        ("chapter_tray", 1550): 1.8,
     }
     # fly(): a factor by the name of the first part flying in (first match wins)
     fly = [("Process chamber body", 1.5), ("Chamber lid (", 1.4), ("Optics bridge (", 1.4), ("2-axis galvo", 1.4),
@@ -97,7 +99,8 @@ class Pace:
            ("Heater block M50", 1.3), ("Reservoir", 1.3), ("19 in. rack frame", 1.2), ("Base plate, gas", 1.1),
            ("Lift-out wall liner", 0.9), ("Helical inserts", 0.8), ("Disc springs", 0.8)]
     # machine_op(): by actor key. The chamber's cuts are the ones to watch; the rest are short
-    op = [("ch-part", 1.25), ("m-", 0.85), ("h", 0.8)]
+    # (version 4 already runs the routine ones 2 to 4 times faster than version 3, so these are larger than they were)
+    op = [("ch-part", 1.5), ("m-", 1.2), ("h", 1.1)]
     k = 1.0
     stack: list[float] = []
 
@@ -152,6 +155,8 @@ import render_scale as RS  # noqa: E402
 
 assert not RB.QUICK
 M = RB.M
+# version 4 scales its feature-edge lines with the frame (--res); this script sizes the frame itself
+RL.EDGE_W = max(1.0, 0.75 * SIZE[1] / 540.0)
 
 # 3. The callers of those two, switched off by name as well, so nothing depends on 1 alone.
 RB.Stage.caption = _nothing
@@ -334,7 +339,8 @@ def bystander():
     """The original's person for scale in the closing turn (render_scale.person, 1.75 m), standing where it puts
     him, at the bench's right end. Here he is there from the start of the chapter, so he does not pop in."""
     ox = M.TRAY["outer"][0] / 2
-    return RS.person((ox + 420.0, -150.0, M.Z_TRAY - BENCH["h"]), facing=(-1.0, -0.15, 0.0))
+    return RS.person((ox + 640.0, -150.0, M.Z_TRAY - BENCH["h"]), facing=(-1.0, -0.15, 0.0), pose="relaxed",
+                     colours=RS.SOFT_FACE)
 
 
 # ================================================================================================ the chapters

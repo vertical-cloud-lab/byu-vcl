@@ -1,0 +1,62 @@
+# Four text-free videos: the desktop LPBF printer and the lab around it (issue #444)
+
+Rendered animations with **no text at all** (no titles, captions, labels, logos, UI or numbers), for Sterling to
+narrate:
+
+| Script | Video |
+| --- | --- |
+| `video1_build.py` | Machining and assembly of the desktop LPBF printer, as a first-time viewer would see it |
+| `video2_install.py` | Bringing it into CB154 and installing it on the island, across from the atomizer |
+| `video3_robots.py` | Two UR12e arms, each on a MiR250, arriving in CB154 |
+| `video4a_powder.py` + `video4b_print.py` | One full iteration of the cycle: multi-doser → atomizer → printer, with the build-plate swap and cleaning |
+
+Nothing is modelled twice. Everything on screen comes from three other branches, read at pinned commits:
+
+| Source | What it gives | Pin |
+| --- | --- | --- |
+| byu-vcl PR 318, `vertical-lab/` | the PyVista scene framework, the UR12e on its MiR250 with its cameras and Class D extinguisher, the rePowder atomizer, the multi-doser | `0425020` |
+| byu-vcl PR 441, `docs/lab-tour/` | the true-scale CB154 room, its stations and props | `afa65c6` |
+| digital-alloy-lab PR 266, `desktop-lpbf/` | the printer's CadQuery model (`cad/lpbf_low.py`) and its own build animation (`cad/render_build.py`, version 4) | `7a92220` |
+
+## Running
+
+```bash
+cd lpbf-videos
+./fetch_sources.sh                                     # the three trees, into .sources/ (git-ignored)
+(cd .sources/lab-tour && npm ci) && node export_cb154.mjs .sources/lab-tour .cache/cb154.json
+python -m lpbfvid.build_printer                        # tessellates the printer once, into .cache/
+export PATH=/path/to/ffmpeg:$PATH
+
+xvfb-run -a -s "-screen 0 1920x1080x24" python video1_build.py all     # out/clean/video1_build.mp4
+xvfb-run -a -s "-screen 0 1920x1080x24" python video2_install.py      # out/clean/video2_install.mp4
+xvfb-run -a -s "-screen 0 1920x1080x24" python video3_robots.py       # out/clean/video3_robots.mp4
+xvfb-run -a -s "-screen 0 1920x1080x24" python video4a_powder.py      # out/clean/video4a_powder.mp4
+xvfb-run -a -s "-screen 0 1920x1080x24" python video4b_print.py       # out/clean/video4b_print.mp4
+```
+
+Every script renders 1920 × 1080 at 30 frames/s by default. `VIZ3D_SIZE=640x360 VIZ3D_FPS=10` (videos 2 to 4) or
+`--size 640x360 --pace 0.35` (video 1) makes a quick draft. Each script's docstring lists its beats and its own options
+(rendering only some beats, or in parts). Rendered videos stay out of the repo (`.gitignore`).
+
+## How the text is kept out
+
+- `lpbfvid/base.py` sets PR 318's switches before its `scene` module loads: no title, step label, caption bar, gauges
+  or leader labels, and none of the fittings that carry 3-D lettering (tray UPSs, floor Class D units and signs).
+- `lpbfvid/nologo.py` presses the arm maker's relief flat on every joint cap and paints out the gripper maker's name;
+  `lpbfvid/robots.py` drops the lettering from the Class D extinguisher on each MiR250 (the cylinder, bracket, hose
+  and star stay); `lpbfvid/atomizer.py` leaves out the rePowder's HMI widgets and its hot-surface label.
+- `video1_build.py` switches off every caption, title, dimension label and ruler label in DAL's build animation, and
+  builds the model without its two logo debosses.
+- PR 441's labels are HTML over its canvas, so `export_cb154.mjs` never sees them.
+
+## Stage 2
+
+`lpbfvid/record.py` records a scene (every mesh once, then per-frame transforms and the camera) while a video renders,
+or on its own with `LPBF_RECORD_ONLY=1`; `blender/render_record.py` rebuilds that record in Blender and path-traces it,
+so a re-render keeps the stage-1 geometry and camera moves exactly. See their docstrings.
+
+## Assumptions
+
+Nothing documents where the printer goes in CB154, how the arms get around, or how powder reaches the printer.
+What each video assumes is listed in its own docstring or `NOTES`/`ASSUMPTIONS`, and in `lpbfvid/stage.py` for the
+shared set (printer on the island, parking spot of the two arms).

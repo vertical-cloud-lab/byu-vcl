@@ -563,6 +563,9 @@ def main():
     C_XRAY = cam_p((330, -560, 62), (0, 0, -8))
     C_DOOR = cam_p((430, -640, 330), (20, -150, 30))
     C_SWAP = cam_p((300, -520, 300), (0, -60, 25))
+    # the bayonet turns: higher and further left than C_SWAP, over the arm's wrist (from C_SWAP the wrist filled the
+    # frame for three seconds), looking down through the shell, which turns see-through as it does for the build
+    C_BAYO = cam_p((160, -380, 300), (0, -30, 8))
     C_RACK = cam_at((3300, -4500, 1900), (4250, -5500, 1050))
     C_JAR = cam_p((430, -620, 60), (80, -120, -50))
     C_END = cam_at((6900, -7300, 4300), (3500, -3900, 500))
@@ -897,7 +900,10 @@ def main():
     GZ = 3.0                                             # the rim groove's height over the floor with the plate at +8
     J(lips((0, -210, GZ + 30)), 1.8, "plate fingers at the door", cam=C_SWAP, fov=30.0)
     L(lips((0, -150, GZ)), 0.5, "down to the floor's level")
-    L(lips((0, 0, GZ)), 0.9, "lips at the plate's rim")
+    def unxray():
+        return base.both(*[fade([n], base_a[n]) for n in SHELL])
+
+    L(lips((0, 0, GZ)), 0.9, "lips at the plate's rim", also=xray(SHELL, 0.12), cam=C_BAYO, fov=30.0)
     for k in range(2):                                   # the bayonet: two turns of 30 degrees
         G(PLATE_GRIP, 0.25)
         rb.grasp("v4b:plateA")
@@ -907,7 +913,7 @@ def main():
             G(PLATE_OPEN, 0.25)
             follow(lambda u: lips((0, 0, GZ), 30.0 * (1.0 - u)), 0.6)
     L(lips((0, 0, GZ + 22), 30.0), 0.6, "plate up off the bayonet")
-    follow(lambda u: lips((0, -240 * u, GZ + 22), 30.0 * (1.0 - u)), 1.4)
+    follow(lambda u: lips((0, -240 * u, GZ + 22), 30.0 * (1.0 - u)), 1.4, also=unxray(), cam=C_SWAP, fov=30.0)
     # onto the rack: the plate's top face 10 mm over the seat, the tool level along MiR-local -y
     def seat_pose(s, dz=0.0):
         c = cab_pt((s[0], s[1], SEAT_Z + 10.0 - 5.0 + dz))               # the groove's centre: 5 mm under the top face
@@ -926,7 +932,7 @@ def main():
     rb.grasp("v4b:plateB")
     L(seat_pose(s0, 60.0), 0.5, "fresh plate up")
     J(lips((0, -240, GZ + 22)), 2.0, "fresh plate at the door", cam=C_SWAP, fov=30.0)
-    L(lips((0, 0, GZ + 22)), 1.0, "fresh plate over the bayonet")
+    L(lips((0, 0, GZ + 22)), 1.0, "fresh plate over the bayonet", also=xray(SHELL, 0.12), cam=C_BAYO, fov=30.0)
     L(lips((0, 0, GZ)), 0.5, "fresh plate down")
     for k in range(2):
         follow(lambda u: lips((0, 0, GZ), -30.0 * u), 0.8)
@@ -936,7 +942,7 @@ def main():
             follow(lambda u: lips((0, 0, GZ), -30.0 * (1.0 - u)), 0.6)
             G(PLATE_GRIP, 0.25)
             rb.grasp("v4b:plateB")
-    follow(lambda u: lips((0, -210 * u, GZ + 30 * u), -30.0 * (1.0 - u)), 1.2)
+    follow(lambda u: lips((0, -210 * u, GZ + 30 * u), -30.0 * (1.0 - u)), 1.2, also=unxray(), cam=C_SWAP, fov=30.0)
     step(0.8, pr.to(piston=0.0))
     J(T((0, 0, 160)) @ cp, 1.8, "back over the stand", cam=C_RACK, fov=38.0)
     L(cp, 0.6, "plate fingers into the stand")
