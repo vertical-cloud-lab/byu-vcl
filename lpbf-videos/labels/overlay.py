@@ -166,7 +166,20 @@ def background(h=MH):
 
 def busy_maps(base, total):
     """Where each text-free frame shows something: (total, MH, MW) bool. Background and floor count as empty. The floor
-    is the light, smooth, unsaturated part of the frame; a part's faces are darker or carry edges and shading."""
+    is the light, smooth, unsaturated part of the frame; a part's faces are darker or carry edges and shading. Kept in
+    .cache/labels/ for as long as the base video is the same file."""
+    st = Path(base).stat()
+    cache = CACHE / f"busy_{Path(base).stem}_{st.st_size}_{int(st.st_mtime)}.npz"
+    if cache.exists():
+        d = np.load(cache)
+        if int(d["total"]) == total:
+            return np.unpackbits(d["bits"], count=total * MH * MW).reshape(total, MH, MW).astype(bool)
+    out = _busy_maps(base, total)
+    np.savez_compressed(cache, bits=np.packbits(out.ravel()), total=total)
+    return out
+
+
+def _busy_maps(base, total):
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(base), "-vf", f"scale={MW}:{MH}:flags=area",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     bg = background()
@@ -311,15 +324,18 @@ def overlap(a, b):
     return max(0.0, w) * max(0.0, h)
 
 
-def smooth(rects, valid, half):
-    """Centred moving average of the rectangles over +/- half frames (valid ones only)."""
+def smooth(rects, valid, half, seg=None):
+    """Centred moving average of the rectangles over +/- half frames (valid ones only, and only within the same
+    segment between camera cuts, so a cut stays a cut)."""
     out = rects.copy()
     n = len(rects)
     for i in range(n):
         if not valid[i]:
             continue
         a, b = max(0, i - half), min(n, i + half + 1)
-        v = valid[a:b]
+        v = valid[a:b].copy()
+        if seg is not None:
+            v &= seg[a:b] == seg[i]
         out[i] = rects[a:b][v].mean(0)
     return out
 
@@ -358,10 +374,14 @@ def window(lab, T):
         b = max(b, a + round(w.get("min_s", DEFAULTS["min_s"]) * FPS))
     if "max_s" in w:
         b = min(b, a + round(w["max_s"] * FPS))
-    return max(0, a), min(T.N - (XFADE if T.name != CHAPTERS[-1] else 0), b)
+    # nothing during the cross-fades between chapters: a label starts after its chapter has faded in and ends before
+    # the next one fades in
+    lo = XFADE if T.name != CHAPTERS[0] else 0
+    hi = T.N - (XFADE if T.name != CHAPTERS[-1] else 0)
+    return max(lo, a), min(hi, b)
 
 
-DEFAULTS = dict(min_s=1.8, min_run=15, leader_below=0.3)
+DEFAULTS = dict(min_s=1.8, min_run=15, leader_below=0.3, max_speed=26.0, cut_px=80.0)
 
 
 def runs_of(mask):
@@ -420,17 +440,50 @@ def resolve(args):
         with np.errstate(invalid="ignore", divide="ignore"):
             frac = np.where(valid, cut / np.maximum(area, 1e-9), 0.0)
         inside = valid & (cut > 0) & (frac >= float(anchor.get("min_inside", 0.0)))
-        # runs on screen shorter than min_run frames are dropped, so nothing flickers
+        # and still enough to read: a label fades out while its part sweeps across the frame (a whip pan, a part
+        # flying in) and comes back once it settles. A jump lasting a frame or two is a camera cut, not motion: the
+        # label jumps with it, and nothing is smoothed across it
+        ctr = np.stack([(R[:, 0] + R[:, 2]) / 2, (R[:, 1] + R[:, 3]) / 2], 1)
+        step = np.zeros(len(frames))
+        both = inside[1:] & inside[:-1]
+        step[1:][both] = np.hypot(*(ctr[1:] - ctr[:-1])[both].T)
+        fast = step > float(lab.get("max_speed", DEFAULTS["max_speed"]))
+        seg = np.zeros(len(frames), int)
+        for s0, s1 in runs_of(fast):
+            if s1 - s0 <= 2 and step[s0:s1].max() > DEFAULTS["cut_px"]:
+                fast[s0:s1] = False
+                seg[s0:] += 1
+        # sustained motion, judged on a few frames' average so one quick frame does not blink the label
+        sm = smooth(ctr, inside & ~np.isin(np.arange(len(frames)), np.where(np.diff(seg) > 0)[0] + 1), 2, seg)
+        v = np.zeros(len(frames))
+        ok2 = inside[1:] & inside[:-1] & (seg[1:] == seg[:-1])
+        v[1:][ok2] = np.hypot(*(sm[1:] - sm[:-1])[ok2].T)
+        inside &= ~(fast & (v > float(lab.get("max_speed", DEFAULTS["max_speed"])) * 0.8))
+        # runs on screen shorter than min_run frames are dropped, so nothing flickers; so is a short piece at either
+        # end of a run that a camera cut cuts off (the label leaves or arrives on the cut instead)
+        min_run = int(lab.get("min_run", DEFAULTS["min_run"]))
         keep = np.zeros(len(frames), bool)
+        soft = np.zeros(len(frames), bool)       # where a run starts or ends without a cut: these ends fade
         for s0, s1 in runs_of(inside):
-            if s1 - s0 >= int(lab.get("min_run", DEFAULTS["min_run"])):
-                keep[s0:s1] = True
+            cuts = [j for j in range(s0 + 1, s1) if seg[j] != seg[j - 1]]
+            edges = [s0] + cuts + [s1]
+            pieces = list(zip(edges[:-1], edges[1:]))
+            while pieces and pieces[0][1] - pieces[0][0] < min_run:
+                pieces.pop(0)
+            while pieces and pieces[-1][1] - pieces[-1][0] < min_run:
+                pieces.pop()
+            if not pieces or pieces[-1][1] - pieces[0][0] < min_run:
+                continue
+            a0, a1 = pieces[0][0], pieces[-1][1]
+            keep[a0:a1] = True
+            soft[a0] = a0 == s0
+            soft[a1 - 1] = soft[a1 - 1] or a1 == s1
         if not keep.any():
             print(f"  {lab['text']!r}: never on screen long enough in {lab['chapter']} {a}-{b}; skipped", flush=True)
             continue
         half = int(anchor.get("smooth", 4))
-        Rs = smooth(R, keep, half)
-        Cs = smooth(C, keep, half)
+        Rs = smooth(R, keep, half, seg)
+        Cs = smooth(C, keep, half, seg)
         # the box to keep clear of, clipped to the frame (a box larger than the frame cannot be avoided)
         Rc = Rs.copy()
         Rc[:, [0, 2]] = np.clip(Rc[:, [0, 2]], 0, W0)
@@ -442,11 +495,11 @@ def resolve(args):
         sides = lab.get("sides")
         pref = {sd: 0.03 * k for k, sd in enumerate(sides)} if sides else {sd: v[1] for sd, v in SIDES.items()}
         # with a leader, a label may also stand further out, where the frame is empty; without one it stays close
-        gaps = [sty.gap * m for m in (1.0, 2.6, 5.0)] if leader else [sty.gap * 0.45]
+        gaps = [sty.gap * m for m in (1.0, 2.4, 4.0)] if leader else [sty.gap * 0.45]
         best = None
         samp = [j for j in range(0, len(frames), 2) if keep[j]]
         for side, gap in ((sd, gp) for sd in pref for gp in gaps):
-            cost = pref[side] + 0.04 * gaps.index(gap)
+            cost = pref[side] + 0.06 * gaps.index(gap)
             for j in samp:
                 g = off[T.name] + frames[j]
                 p = clamp(pill_at(side, Rc[j], w, h, gap), sty.margin)
@@ -470,7 +523,7 @@ def resolve(args):
                     dy = (q[3] - p[1] + 6) if (p[1] + p[3]) / 2 > (q[1] + q[3]) / 2 else -(p[3] - q[1] + 6)
                     p = clamp([p[0], p[1] + dy, p[2], p[3] + dy], sty.margin)
             P[j] = [(p[0] + p[2]) / 2, (p[1] + p[3]) / 2, Cs[j, 0], Cs[j, 1]]
-        P = smooth(P, keep, 3)              # the slide-aways and the clamp can step
+        P = smooth(P, keep, 3, seg)         # the slide-aways and the clamp can step
         for j, f in enumerate(frames):
             if keep[j]:
                 x, y = P[j, 0], P[j, 1]
@@ -479,7 +532,9 @@ def resolve(args):
         alpha = np.zeros(len(frames))
         for s0, s1 in runs_of(keep):
             j = np.arange(s0, s1)
-            alpha[s0:s1] = np.minimum(1.0, np.minimum((j - s0 + 1) / fade, (s1 - j) / fade))
+            fin = (j - s0 + 1) / fade if soft[s0] else np.ones(len(j))
+            fout = (s1 - j) / fade if soft[s1 - 1] else np.ones(len(j))
+            alpha[s0:s1] = np.minimum(1.0, np.minimum(fin, fout))
         track = [[int(off[T.name] + f)] + ([round(float(v), 1) for v in P[j]] + [round(float(alpha[j]), 3)] if keep[j] else [])
                  for j, f in enumerate(frames)]
         out.append(dict(id=lab.get("id", lab["text"]), text=lab["text"], chapter=lab["chapter"],
@@ -610,16 +665,30 @@ def sheet(args):
     res = json.loads(RESOLVED.read_text())
     W, H = probe(args.base)
     layer = Layer(res, W, H)
-    picks = [(lab["start"] + lab["end"]) // 2 for lab in res["labels"]]
+    picks = ([int(v) for v in args.at.split(",")] if args.at
+             else [(lab["start"] + lab["end"]) // 2 for lab in res["labels"]])
     tw = 640
     th = round(tw * H / W)
     cols = 4
     rows = math.ceil(len(picks) / cols)
     out = Image.new("RGB", (cols * tw, rows * th), (255, 255, 255))
+    # one pass over the base: the picked frames come out in order
+    order = sorted(set(picks))
+    sel = "+".join(f"eq(n\\,{g})" for g in order)
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(args.base), "-vf", f"select='{sel}'", "-fps_mode", "passthrough",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    frames = {}
+    for g in order:
+        raw = p.stdout.read(W * H * 3)
+        if len(raw) < W * H * 3:
+            break
+        frames[g] = raw
+    p.stdout.close()
+    p.wait()
     for k, g in enumerate(picks):
-        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(args.base), "-vf", f"select=eq(n\\,{g})",
-                              "-vframes", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-        base = Image.frombytes("RGB", (W, H), raw).convert("RGBA")
+        if g not in frames:
+            continue
+        base = Image.frombytes("RGB", (W, H), frames[g]).convert("RGBA")
         lay = layer.frame(g)
         if lay is not None:
             base.alpha_composite(lay)
@@ -634,6 +703,7 @@ def main(argv):
     ap.add_argument("--base", default="", help="the text-free video 1 (any render with its cameras)")
     ap.add_argument("--out", default="")
     ap.add_argument("--crf", type=int, default=18)
+    ap.add_argument("--at", default="", help="sheet: these frames (comma-separated) instead of each label's middle")
     args = ap.parse_args(argv)
     args.alpha = args.what == "alpha"
     if args.what == "resolve":
