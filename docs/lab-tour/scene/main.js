@@ -114,7 +114,7 @@ function buildWall(w) {
   slab(curb, a, dir, n, s, len, t, 0, ROOM.curb, wallMats());
   scene.add(full, curb);
   curb.visible = false;
-  WALLS.push({ full, curb, a, n, cut: w.cut !== false });
+  WALLS.push({ full, curb, a, n, cut: w.cut !== false, closet: !!w.closet });
 }
 
 function buildRoom() {
@@ -146,7 +146,7 @@ function buildRoom() {
   // spaces that are not part of the lab (the closet) get a flat grey roof so they read as "not ours"
   for (const r of ROOM.blocked || []) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(r.x1 - r.x0, 0.02, r.y1 - r.y0), MD.mat('wallTop'));
-    m.position.set((r.x0 + r.x1) / 2, ROOM.h - 0.01, (r.y0 + r.y1) / 2);
+    m.position.set((r.x0 + r.x1) / 2, ROOM.curb + 0.01, (r.y0 + r.y1) / 2);   // capped at curb height, with its walls cut down, so it hides nothing
     m.userData.blocked = true;
     scene.add(m);
     r.mesh = m;
@@ -247,7 +247,7 @@ function updateCutaway(camPos, forceAll = false) {
   const c = v2(camPos.x, camPos.z);
   for (const w of WALLS) {
     const outside = c.clone().sub(w.a).dot(w.n) > 0.01;
-    const cut = w.cut && (forceAll || outside);
+    const cut = w.cut && (forceAll || outside || w.closet);
     w.full.visible = !cut; w.curb.visible = cut;
   }
   for (const r of ROOM.blocked || []) r.mesh.visible = !forceAll;

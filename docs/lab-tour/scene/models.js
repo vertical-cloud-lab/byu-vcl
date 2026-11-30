@@ -577,22 +577,29 @@ export function carton({ w = 0.5, d = 0.45, h = 0.36 } = {}) {
 }
 
 // ---------------------------------------------------------------- powder doser
-// Auger doser on an aluminium-extrusion frame over an A&D balance with a draft cage.
+// Auger doser as its own camera shows it (Oct-Nov 2026): an A&D HR-100A balance with its round glass draft
+// shield, two dark wooden uprights either side, a blue printed cross-bar with a servo at each end, and the
+// auger (blue gear wheels, white hopper) on top, dosing through a black funnel. Its Pi Zero lies beside it.
 export function doser() {
   const g = new THREE.Group();
-  const W = 0.45, D = 0.35, H = 0.6;
-  box(g, W, 0.012, D, 'black');
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) sqbar(g, [sx * (W / 2 - 0.02), 0.012, sz * (D / 2 - 0.02)], [sx * (W / 2 - 0.02), H, sz * (D / 2 - 0.02)], 0.02, 'grey');
-  box(g, W, 0.02, D, 'grey', 0, H - 0.02, 0);
-  // balance + cardboard draft cage
-  box(g, 0.2, 0.08, 0.28, 'white', 0.0, 0.012, 0.02, 0.01);
-  box(g, 0.14, 0.12, 0.14, 'cardboard', 0.0, 0.092, 0.02);
-  // augers / hoppers
-  for (const x of [-0.1, 0, 0.1]) {
-    cyl(g, 0.035, 0.12, 'white', x, H - 0.2, -0.04, 18, 0.05);
-    bar(g, [x, H - 0.2, -0.04], [x, H - 0.28, 0.02], 0.012, 'steel');
+  // balance: white body, dark display along the front, glass draft shield on top
+  box(g, 0.21, 0.085, 0.33, 'white', 0, 0, 0.0, 0.012);
+  box(g, 0.13, 0.03, 0.004, 'screen', 0, 0.035, 0.166);
+  cyl(g, 0.088, 0.14, 'glass', 0, 0.085, -0.03, 28);
+  cyl(g, 0.06, 0.006, 'steel', 0, 0.09, -0.03, 24);
+  // uprights and the blue cross-bar with its two servos
+  for (const sx of [-1, 1]) {
+    box(g, 0.035, 0.42, 0.04, 'woodDesk', sx * 0.15, 0, -0.03);
+    box(g, 0.06, 0.045, 0.05, 'black', sx * 0.12, 0.33, -0.03);
   }
-  box(g, 0.08, 0.05, 0.06, 'black', 0.17, H - 0.07, -0.12);
+  box(g, 0.38, 0.03, 0.07, 'bluePlate', 0, 0.3, -0.03);
+  // funnel through the bar, auger and hopper on top
+  cyl(g, 0.012, 0.05, 'black', 0, 0.25, -0.03, 16, 0.03);
+  for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 20), mat('bluePlate')); w.rotation.z = Math.PI / 2; w.position.set(sx * 0.055, 0.39, -0.03); w.castShadow = true; g.add(w); }
+  box(g, 0.08, 0.06, 0.06, 'bluePlate', 0, 0.33, -0.03);
+  const hop = cyl(g, 0.022, 0.11, 'white', 0, 0.37, -0.01, 16); hop.rotation.x = -0.5;
+  // the doser's Pi Zero on the table beside it
+  box(g, 0.065, 0.006, 0.03, 'pcb', 0.25, 0, 0.08);
   return g;
 }
 
@@ -660,11 +667,27 @@ export function whiteboard({ w = 2.4, h = 1.2, y = 0.9 } = {}) {
   return g;
 }
 
-export function labBench({ w = 1.36, d = 1.29, h = 0.91, top = 'counterBlack' } = {}) {
+// Black-top bench. base: colour of legs and lower shelf; riser: a raised light-wood shelf on black posts
+// along the middle (the island's, robot-arms#2 spot E).
+export function labBench({ w = 1.36, d = 1.29, h = 0.91, top = 'counterBlack', base = 'greyDark', riser = false } = {}) {
   const g = new THREE.Group();
   box(g, w, 0.035, d, top, 0, h - 0.035, 0);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) sqbar(g, [sx * (w / 2 - 0.05), 0, sz * (d / 2 - 0.05)], [sx * (w / 2 - 0.05), h - 0.035, sz * (d / 2 - 0.05)], 0.05, 'greyDark');
-  box(g, w - 0.1, 0.02, d - 0.1, 'greyDark', 0, 0.2, 0);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) sqbar(g, [sx * (w / 2 - 0.05), 0, sz * (d / 2 - 0.05)], [sx * (w / 2 - 0.05), h - 0.035, sz * (d / 2 - 0.05)], 0.05, base);
+  box(g, w - 0.1, 0.02, d - 0.1, base, 0, 0.2, 0);
+  if (riser) {
+    box(g, w - 0.2, 0.025, 0.25, 'woodLight', 0, h + 0.36, 0);
+    for (const sx of [-1, 0, 1]) box(g, 0.03, 0.36, 0.03, 'black', sx * (w / 2 - 0.15), h, 0);
+  }
+  return g;
+}
+
+// Pine table with X-braced legs, under the PiPER cell since about 10-23 (jss265, robot-arms PR 9 photo, 10-26).
+export function pineTable({ w = 1.22, d = 1.22, h = 0.76 } = {}) {
+  const g = new THREE.Group();
+  const lx = w / 2 - 0.05, lz = d / 2 - 0.05;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) sqbar(g, [sx * lx, 0, sz * lz], [sx * lx, h - 0.02, sz * lz], 0.07, 'woodLight');
+  for (const sx of [-1, 1]) { bar(g, [sx * lx, 0.08, -lz], [sx * lx, h - 0.1, lz], 0.018, 'woodLight'); bar(g, [sx * lx, 0.08, lz], [sx * lx, h - 0.1, -lz], 0.018, 'woodLight'); }
+  for (const sz of [-1, 1]) box(g, w - 0.1, 0.08, 0.03, 'woodLight', 0, h - 0.1, sz * lz);
   return g;
 }
 
@@ -722,7 +745,7 @@ export function shutter({ w = 1.2, h = 0.9, y = 1.0, frameW = 0, hood = 0, ledge
 }
 
 export const BUILDERS = {
-  pvcCell, wallDesk, shutter, standDesk, wallPipes, crate, amsLite, mockDeck, carton, extinguisher, stool,
+  pvcCell, wallDesk, shutter, standDesk, wallPipes, crate, amsLite, mockDeck, carton, extinguisher, stool, pineTable,
   counter, wallShelves, whiteboard, labBench,
   table, workbench, cabinet, shelving, sinkUnit, eyewash, chair, trash, floorMat, monitor, pcTower,
   atomizer, genericUnit, gasCylinder, vacuum, dehumidifier, airgradient, camera, pi, ot2, cubxl,

@@ -31,8 +31,8 @@ export const ROOM = {
     { a: [W, 0], b: [W, L], n: [1, 0], openings: [{ from: F(11.75), to: F(14.75) }] },                      // page-right (S): door to 154A
     { a: [0, L], b: [W, L], n: [0, 1], openings: [{ from: F(0.4), to: F(3.9) }, { from: F(10.2), to: F(14.0) }] }, // page-bottom (W): closet door, main entrance
     { a: [0, 0], b: [0, L], n: [-1, 0], openings: [{ from: F(13.6), to: F(17.5) }] },                       // page-left (N): door 154-1, kept sealed
-    { a: [0, Y158], b: [X158, Y158], n: [0, 1], t: 0.12 },
-    { a: [X158, Y158], b: [X158, L], n: [-1, 0], t: 0.12 },
+    { a: [0, Y158], b: [X158, Y158], n: [0, 1], t: 0.12, closet: true },   // closet CB158: drawn cut down to the curb
+    { a: [X158, Y158], b: [X158, L], n: [-1, 0], t: 0.12, closet: true },
   ],
   doors: [
     { hinge: [F(22.9), 0], closed: [F(19.9), 0], open: [F(22.9), F(3.0)], sweep: 0 },
@@ -95,8 +95,13 @@ export const PROPS = [
   // Class D extinguisher standing on the floor by the door (PiPER gripper cam, 2026-11-05 17:03 MST)
   { kind: 'trash', opts: { r: 0.27, h: 0.75, m: 'grey' }, x: W - 0.32, y: F(10.95) },
   { kind: 'extinguisher', x: W - 0.2, y: F(12.15), facing: 'left' },
-  // black-top island (spot E)
-  { kind: 'labBench', opts: { w: 2.6, d: 1.3, h: 0.91 }, x: F(13.2), y: F(21.6) },
+  // black-top island (spot E): clear top in front of a long bench with a raised wood shelf (jss265, 9/22)
+  { kind: 'labBench', opts: { w: 2.6, d: 1.3, h: 0.91, riser: true }, x: F(13.2), y: F(21.6) },
+  // black-top benches near the PiPER cell: one on a wood open-shelf base along CB158's wall (the cell's own
+  // cameras, 11-02 to 11-05; robot-arms PR 83 photo, 11-24), one just off the cell's front-right corner (wrist
+  // camera, 11-04; gripper cam, 11-05)
+  { kind: 'labBench', opts: { w: 1.29, d: 0.68, h: 0.9, base: 'woodLight' }, x: F(6.4), y: F(16.95) },
+  { kind: 'labBench', opts: { w: 1.29, d: 0.68, h: 0.9 }, x: F(6.3), y: F(13.25) },
   { kind: 'chair', opts: { m: 'black' }, x: F(13.6), y: F(24.2), rot: 10 },
   { kind: 'chair', opts: { m: 'black' }, x: F(21.0), y: F(28.0), rot: 175 },
 ];
@@ -142,29 +147,39 @@ export const STATIONS = [
     x: F(13.55), y: F(9.85), elev: BOOTH.h - 0.15, facing: 'down', rot: -126,
     caption: 'Pi Zero 2 W streaming the enclosure to YouTube (144p, pixelated)', driver: 'streamingLambda + byu-vcl stream cams' },
   // ---------------------------------------------------------------- outside the enclosure
-  { id: 'transformer', name: 'Atomizer transformer', label: 'Atomizer transformer', area: 'infra',
-    kind: 'genericUnit', opts: { w: 0.55, d: 0.5, h: 0.75, m: 'grey' }, x: F(0.82), y: F(11.35), facing: 'right',
+  { id: 'transformer', name: 'Atomizer transformer', label: 'Atomizer transformer', area: 'infra', est: true,
+    // between the page-left wall, the pillar, the enclosure and door 154-1's swing; its +y face about 0.8 ft
+    // short of the PiPER cell (camera fits to the 10-09 cell frames). Size between two readings: 0.55 m (9/1
+    // video) and about 1 m (cell frames).
+    kind: 'genericUnit', opts: { w: 0.85, d: 0.55, h: 0.8, m: 'greyDark' }, x: F(2.0), y: F(12.1), facing: 'down',
     caption: 'High-voltage transformer feeding the atomizer; 7.5 in keep-clear', driver: 'facilities' },
   { id: 'piper', name: 'PiPER arm cell + A1 mini printer', label: 'PiPER arm cell + A1 mini', area: 'robot',
-    x: F(2.12), y: F(15.65), facing: 'right',
+    // 50 in PVC frame on 48 in plywood, flush on CB158's block wall, back to door 154-1 (camera fits to the cell's
+    // own frames, 11-02 to 11-20). Contents as the front cam shows them at 2026-11-29 23:55 MST (YouTube
+    // h5TJ0nLUljU, live). Local +z is the open front (+x in the plan), local -x the block-wall side.
+    x: F(2.1), y: F(15.95), facing: 'right',
     parts: [
-      // inside the cell as the front cam shows it on 2026-11-29 23:55 MST (YouTube h5TJ0nLUljU, live):
-      // local -x is the closet-wall side (no canvas there, the block wall closes it), -z the back
-      { kind: 'labBench', opts: { w: 1.36, d: 1.29, h: 0.76 } },
+      { kind: 'pineTable', opts: { w: 1.22, d: 1.22, h: 0.76 } },
       { kind: 'bin', opts: { w: 1.22, d: 1.22, h: 0.019, m: 'plywood' }, elev: 0.76 },
-      { kind: 'pvcCell', opts: { left: false }, elev: 0.78 },
-      { kind: 'piper', opts: { base: false }, elev: 0.78, dx: 0.06, dz: -0.2, rot: -30 },
-      { kind: 'a1mini', opts: { spool: false }, elev: 0.78, dx: -0.42, dz: -0.36, rot: 20 },
-      { kind: 'amsLite', elev: 0.78, dx: -0.16, dz: -0.47, rot: 15 },
-      { kind: 'bin', opts: { w: 0.5, d: 0.22, h: 0.16, m: 'plywood' }, elev: 0.78, dx: 0.06, dz: -0.5 },
-      { kind: 'mockDeck', elev: 0.78, dx: -0.3, dz: -0.02, rot: 15 },
-      { kind: 'carton', elev: 0.78, dx: 0.34, dz: -0.12, rot: 10 },
-      { kind: 'bin', opts: { w: 0.2, d: 0.14, h: 0.07, m: 'pink' }, elev: 0.78, dx: -0.53, dz: -0.14 },
-      { kind: 'bin', opts: { w: 0.2, d: 0.09, h: 0.03, m: 'bluePlate' }, elev: 0.78, dx: 0.02, dz: 0.0, rot: 25 },
-      { kind: 'bin', opts: { w: 0.05, d: 0.3, h: 0.06, m: 'black' }, elev: 0.78, dx: 0.56, dz: 0.12 },
-      { kind: 'bin', opts: { w: 0.33, d: 0.2, h: 0.02, m: 'plywood' }, elev: 0.78, dx: -0.05, dz: 0.3 },
-      { kind: 'camera', opts: { cone: 0.6, fov: 90, tilt: -35 }, elev: 0.78 + 1.18, dx: -0.6, dz: 0.6, rot: 135, noBounds: true },
-      { kind: 'camera', opts: { cone: 0.6, fov: 90, tilt: -35 }, elev: 0.78 + 1.18, dx: 0.6, dz: -0.6, rot: -45, noBounds: true },
+      { kind: 'pvcCell', opts: { s: 1.278, left: false }, elev: 0.78 },
+      { kind: 'piper', opts: { base: false }, elev: 0.78, dx: -0.02, dz: -0.03, rot: -40 },
+      { kind: 'a1mini', opts: { spool: false }, elev: 0.78, dx: -0.35, dz: 0.18, rot: 45 },
+      { kind: 'amsLite', elev: 0.78, dx: -0.24, dz: -0.33, rot: 45 },
+      { kind: 'bin', opts: { w: 0.5, d: 0.22, h: 0.16, m: 'plywood' }, elev: 0.78, dx: 0.0, dz: -0.5 },
+      { kind: 'carton', elev: 0.78, dx: 0.27, dz: -0.34, rot: 10 },
+      { kind: 'mockDeck', elev: 0.78, dx: -0.08, dz: 0.3, rot: 15 },
+      { kind: 'bin', opts: { w: 0.2, d: 0.14, h: 0.07, m: 'pink' }, elev: 0.78, dx: -0.45, dz: 0.46, rot: 80 },
+      { kind: 'bin', opts: { w: 0.2, d: 0.09, h: 0.03, m: 'bluePlate' }, elev: 0.78, dx: 0.1, dz: 0.06, rot: 25 },
+      { kind: 'bin', opts: { w: 0.05, d: 0.3, h: 0.06, m: 'black' }, elev: 0.78, dx: 0.53, dz: 0.03 },
+      { kind: 'bin', opts: { w: 0.33, d: 0.2, h: 0.02, m: 'plywood' }, elev: 0.78, dx: 0.23, dz: 0.24 },
+      { kind: 'bin', opts: { w: 0.09, d: 0.06, h: 0.02, m: 'pcb' }, elev: 0.78, dx: 0.47, dz: -0.56 },
+      // both fixed cameras ride the enclosure-side posts, each Pi 5 on a plywood square at the foot of its post:
+      // front cam (mpzy) looking back into the cell, back cam (eufi) looking out of the open front
+      { kind: 'camera', opts: { cone: 0.6, fov: 90, tilt: -35 }, elev: 0.78 + 1.18, dx: 0.61, dz: 0.62, rot: -135, noBounds: true },
+      { kind: 'camera', opts: { cone: 0.6, fov: 90, tilt: -25 }, elev: 0.78 + 1.18, dx: 0.61, dz: -0.62, rot: -45, noBounds: true },
+      { kind: 'pi', elev: 0.78, dx: 0.5, dz: 0.5 }, { kind: 'pi', elev: 0.78, dx: 0.5, dz: -0.5 },
+      // the yellow E-stop on the front-right leg
+      { kind: 'bin', opts: { w: 0.08, d: 0.08, h: 0.08, m: 'yellow' }, elev: 0.45, dx: 0.6, dz: 0.6, noBounds: true },
     ],
     caption: '6-axis arm in a canvas cell: tends the A1 mini printer, rehearses CubXL vial loading',
     driver: 'robot-arms repo; @claude over Tailscale; prints via @claude-print' },
@@ -211,7 +226,7 @@ export const TOUR = {
     { id: 'booth', cam: [F(19.5), 3.9, F(15.5)], target: [F(7.0), 0.9, F(5.0)], fov: 50,
       pins: ['dehum', 'airgradient', 'roomcam', 'cabinet', 'vacuum', 'prep'],
       caption: 'Steel booth with strip doors, exhaust and a roof dehumidifier', driver: 'monitored and streamed from byu-vcl' },
-    { id: 'piper', az: 6, el: 30, dist: 3.0, pins: ['transformer'],
+    { id: 'piper', az: 12, el: 42, dist: 2.7, pins: ['transformer'],
       caption: '6-axis arm in a canvas cell, tending the A1 mini printer', driver: 'robot-arms repo; @claude-print' },
     { id: 'doser', az: 25, el: 30, dist: 1.9,
       caption: 'Auger-doses powder onto a 0.1 mg balance, in closed loop', driver: 'powder-doser repo; @claude on its Pi' },
