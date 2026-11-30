@@ -170,5 +170,17 @@
    "start_s": 68.7,
    "seconds": 5.0
   }
+ ],
+ "youtube": [
+  {
+   "id": "-TYKu-9WcVo",
+   "url": "https://www.youtube.com/watch?v=-TYKu-9WcVo",
+   "sha256": "7f12fc440ca92be77e078399a220c30702016aa9e1e9d7888f00abe4ed45e57b",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab in a minute: an overview (3-D)",
+   "notified_subscribers": false,
+   "description_commit": "5e5030b",
+   "uploaded": "2026-11-30T14:14:56Z"
+  }
  ]
 }

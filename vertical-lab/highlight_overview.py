@@ -222,7 +222,8 @@ def description(rec: dict, commit: str) -> str:
         lines.append(f"{HL.stamp(p['start_s'])} {p['title']}")
     lines += ["",
               "Instruments sit on powered trays inside Kardex vertical lift modules, which bring a tray to an opening "
-              "when it is needed; robot arms on mobile bases work at the openings and at the machines on the floor. The alloy route runs from weighing out powders to atomizing, sieving and printing, checking the "
+              "when it is needed; robot arms on mobile bases work at the openings and at the machines on the floor. "
+              "The alloy route runs from weighing out powders to atomizing, sieving and printing, checking the "
               "powder, machining and testing, sample prep and characterization.",
               "",
               f"The full tour, station by station: https://www.youtube.com/watch?v={r16['id']}",

@@ -10,7 +10,9 @@ fine; keep them sparse. Draw from round 16's long-form (`YWbplBXPC84`) and the e
 re-rendering. Upload it to YouTube unlisted ..."
 
 - The cut: [`out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4`](../out/highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4),
-  1:14 (73.7 s), 1280 × 720 at 30 fps, silent: ten shots and an end card, with no title card. Its record (each
+  1:14 (73.7 s), 1280 × 720 at 30 fps, silent: ten shots and an end card, with no title card. On YouTube,
+  **unlisted**, subscribers not notified: [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) (uploaded
+  2026-11-30, processed in HD). Its record (each
   shot's source seconds, the MP4's sha256, the upload) is [`overview.json`](../out/highlight/2026-11-30-overview/overview.json),
   and the description as uploaded is [`youtube_description.txt`](../out/highlight/2026-11-30-overview/youtube_description.txt).
 - The stills: [`stills/`](../out/highlight/2026-11-30-overview/stills/), one 1280 × 720 PNG per shot, each the cut's

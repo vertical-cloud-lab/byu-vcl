@@ -1,0 +1,21 @@
+BYU's vertical cloud lab in about a minute: the whole lab, the stations along its alloy route, then the lab at speed. A 3-D animation of a design study, not footage of a working lab.
+
+0:00 The vertical cloud lab
+0:10 Charge
+0:17 Atomize
+0:22 Sieve and print
+0:32 Powder checks
+0:38 Machining and tensile
+0:45 Sample prep
+0:52 Characterization
+0:58 The whole lab at speed
+
+Instruments sit on powered trays inside Kardex vertical lift modules, which bring a tray to an opening when it is needed; robot arms on mobile bases work at the openings and at the machines on the floor. The alloy route runs from weighing out powders to atomizing, sieving and printing, checking the powder, machining and testing, sample prep and characterization.
+
+The full tour, station by station: https://www.youtube.com/watch?v=YWbplBXPC84
+
+Cut with https://github.com/vertical-cloud-lab/byu-vcl/blob/5e5030b/vertical-lab/highlight_overview.py from that video as YouTube serves it.
+Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/5e5030b/vertical-lab
+PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/390
+
+Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7280660766
