@@ -2,6 +2,7 @@
 //   index.html?mode=overview   three-quarter still with every station labelled
 //   index.html?mode=plan       top-down floor plan
 //   index.html?mode=tour       fly-through; render.mjs calls LAB.frame(t) for each frame
+//   index.html?mode=capture    two-phone capture walkthrough (capture.js), same LAB.frame(t)
 // Plan coordinates (lab.js) are metres: x to the right of the Facilities plan's page, y down the
 // page, origin at the inside corner of the page-top and page-left walls. World: X = x, Z = y, Y up.
 import * as THREE from 'three';
@@ -124,7 +125,7 @@ function buildRoom() {
   fl.receiveShadow = true;
   scene.add(fl);
   // a faint 1 ft grid on the floor, for scale
-  if (MODE !== 'tour') {
+  if (MODE !== 'tour' && MODE !== 'capture') {
     const pts = [], ft = 0.3048;
     for (let x = 0; x <= ROOM.w + 1e-6; x += ft) pts.push(x, 0.002, 0, x, 0.002, ROOM.l);
     for (let z = 0; z <= ROOM.l + 1e-6; z += ft) pts.push(0, 0.002, z, ROOM.w, 0.002, z);
@@ -555,5 +556,9 @@ function frame(t) {
 window.LAB = { frame, duration: DURATION, stops: STOPS.map((k) => k.s.id), mode: MODE };
 if (MODE === 'overview') renderOverview();
 else if (MODE === 'plan') renderPlan();
-else frame(Number(new URLSearchParams(location.search).get('t') || 0));
+else if (MODE === 'capture') {
+  const cap = (await import('./capture.js')).setup({ renderer, scene, updateCutaway });
+  Object.assign(window.LAB, cap);
+  cap.frame(Number(new URLSearchParams(location.search).get('t') || 0));
+} else frame(Number(new URLSearchParams(location.search).get('t') || 0));
 window.LAB.ready = true;

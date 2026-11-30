@@ -1,6 +1,8 @@
-// Renders docs/lab-tour/{overview.png, floorplan.png, tour.mp4} from scene/ with headless Chrome.
-//   npm ci && node render.mjs [overview] [plan] [tour]     (no argument: all three)
-// Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3).
+// Renders docs/lab-tour/{overview.png, floorplan.png, tour.mp4, capture.mp4, capture.gif} from scene/
+// with headless Chrome.
+//   npm ci && node render.mjs [overview] [plan] [tour] [capture]     (no argument: all four)
+// Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
+//      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 8 fps).
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -13,6 +15,7 @@ const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const FPS = Number(process.env.FPS || 30);
 const WORKERS = Number(process.env.WORKERS || 3);
+const CAPTURE_FPS = Number(process.env.CAPTURE_FPS || 20);
 const want = process.argv.slice(2);
 const doit = (k) => want.length === 0 || want.includes(k);
 
@@ -34,8 +37,8 @@ const browser = await chromium.launch({
   executablePath: CHROME,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--font-render-hinting=none'],
 });
-async function open(mode) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+async function open(mode, viewport = { width: 1920, height: 1080 }) {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error(`[${mode}] ${m.type()}:`, m.text()); });
   await page.goto(`${BASE}?mode=${mode}`);
@@ -79,6 +82,39 @@ if (doit('tour')) {
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%05d.png'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
   console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+}
+async function frames(mode, viewport, fps, dir) {
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const probe = await open(mode, viewport);
+  const duration = await probe.evaluate(() => window.LAB.duration);
+  viewport = (await probe.evaluate(() => window.LAB.size)) || viewport;
+  await probe.close();
+  const n = Math.round(duration * fps) + 1;
+  console.log(`${mode}: ${duration.toFixed(2)} s, ${n} frames at ${fps} fps, ${WORKERS} workers`);
+  const t0 = Date.now();
+  const chunk = Math.ceil(n / WORKERS);
+  await Promise.all([...Array(WORKERS).keys()].map(async (w) => {
+    const page = await open(mode, viewport);
+    for (let i = w * chunk; i < Math.min(n, (w + 1) * chunk); i++) {
+      await page.evaluate((t) => window.LAB.frame(t), Math.min(i / fps, duration));
+      await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.png`) });
+      if (i % 100 === 0) console.log(`  frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    }
+    await page.close();
+  }));
+  return t0;
+}
+if (doit('capture')) {
+  const dir = path.join(ROOT, 'frames', 'capture');
+  const t0 = await frames('capture', undefined, CAPTURE_FPS, dir);
+  const input = ['-y', '-loglevel', 'error', '-framerate', String(CAPTURE_FPS), '-i', path.join(dir, 'f%05d.png')];
+  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+    path.join(ROOT, 'capture.mp4')]);
+  // GIF: 8 fps, 800 px wide, 96 colours, no dither keeps it near 8 MB (10 fps, 960 px, dithered was 18 MB)
+  execFileSync(FFMPEG, [...input, '-vf', 'fps=8,scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
+    + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'capture.gif')]);
+  console.log(`capture.mp4, capture.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 await browser.close();
 server.close();

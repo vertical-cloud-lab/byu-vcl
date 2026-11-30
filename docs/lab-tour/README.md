@@ -9,8 +9,9 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | [`overview.png`](overview.png) | Three-quarter overview, every station labelled (1920 × 1080) |
 | [`floorplan.png`](floorplan.png) | Top-down floor plan with the same numbers (1920 × 1080) |
 | [`tour.mp4`](tour.mp4) | 29.5 s fly-through, 30 fps, 1080p: seven stops, each with a one-line caption of what it does and what drives it |
-| [`scene/`](scene) | The three.js scene: [`lab.js`](scene/lab.js) holds every position, size and caption; [`models.js`](scene/models.js) the simple models; [`main.js`](scene/main.js) the three views |
-| [`render.mjs`](render.mjs) | Renders all three with headless Chrome |
+| [`capture.gif`](capture.gif), [`capture.mp4`](capture.mp4) | How to film the lab with two phones for a 3-D reconstruction (31.6 s; GIF 800 px at 8 fps, MP4 1280 × 1014 at 20 fps). See [Filming the lab with two phones](#filming-the-lab-with-two-phones) |
+| [`scene/`](scene) | The three.js scene: [`lab.js`](scene/lab.js) holds every position, size and caption; [`models.js`](scene/models.js) the simple models; [`main.js`](scene/main.js) the three views; [`capture.js`](scene/capture.js) the two-phone walk |
+| [`render.mjs`](render.mjs) | Renders all of them with headless Chrome |
 
 ![Overview](overview.png)
 
@@ -120,6 +121,46 @@ the machine yet, so they aren't drawn.
    the roof, and the transformer's size.
 4. **Is the H2D really still in CB 152A?** The latest record says so, but no photo after June shows its surroundings.
 
+## Filming the lab with two phones
+
+![Two-phone capture walkthrough](capture.gif)
+
+For a 3-D reconstruction of CB154 before the 3-D scanner arrives (Slack, 2026-11-30). One person carries two
+identical phones, both aimed at the same spot, along a loop through the room and the enclosure. Top: what each phone
+records. Middle: both audio tracks, with the two claps that line them up. Bottom: the steps, and the room from above
+with the walker, both view cones and the path. The real walk takes about 15 minutes. The path is `KEYS` in
+[`scene/capture.js`](scene/capture.js).
+
+**Set up both phones the same way.**
+- 4K, 30 fps, landscape. Use the same lens the whole time; 0.5× sees whole machines inside the cramped enclosure.
+  Don't zoom.
+- On iPhone, under *Settings → Camera → Record Video*: turn *Lock Camera* on, so the phone can't swap lenses
+  mid-take. Turn *Auto FPS*, *Enhanced Stabilization* and *HDR Video* off.
+- Lock exposure and focus: press and hold on a mid-brightness part of the room until *AE/AF LOCK* shows.
+- Put both phones in airplane mode or Do Not Disturb. Check storage (4K30 takes about 0.2–0.4 GB a minute) and
+  battery. Turn every light on.
+
+**While filming:**
+- Clap once at the start and once at the end, where both phones can see and hear it.
+- Move, don't pan. Sidestep past benches and walk arcs around each station. Turning on the spot gives the
+  reconstruction no depth to work from.
+- Keep the phones about 50–60 cm apart, a little wider than your shoulders. With arms spread to 1.5 m, two
+  phones 1 m from a machine see it about 75° apart, too far for their frames to be matched reliably. At 60 cm
+  it is about 33°.
+- Go slowly: half walking speed, and slower still when turning. Blur is the most common failure.
+- Film from three heights: chest height, high and looking down, and low looking across and under.
+- Keep filming through the strip doors, with the strips held aside. Go in by one door and out by the other, so
+  the walk closes a loop. Enter the enclosure only with the atomizer idle, under its usual rules.
+- Keep the scene still: nobody else walking through, screens static, nothing running.
+- Linger on the [open questions](#open-questions-a-quick-look-in-the-room-would-settle-them) above: the
+  doser, the L-desk corner, the AirGradient, the dehumidifier on the roof and the transformer.
+- Finish where you started.
+
+The clap matters least of these. The lab is static, so the usual reconstruction tools (COLMAP, then a mesh or
+Gaussian splat) treat every frame as its own photo and don't need the two videos in step. The sync starts to pay
+off if the phones are fixed to a bar at a measured spacing. Then each pair of frames has a known baseline, which
+gives true scale. It also pays off if something moves.
+
 ## How it was built
 
 - **Sources.** Positions come from the written record and photos only. Nobody walked the room for this, and nothing
@@ -144,7 +185,7 @@ the machine yet, so they aren't drawn.
 ```bash
 cd docs/lab-tour
 npm ci
-node render.mjs                  # all three; or: node render.mjs overview | plan | tour
+node render.mjs                  # everything; or: node render.mjs overview | plan | tour | capture
 # CHROME=/path/to/chrome FFMPEG=/path/to/ffmpeg WORKERS=3 FPS=30 node render.mjs
 ```
 
