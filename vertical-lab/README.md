@@ -9,6 +9,93 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## Round 19: the safety batch's last pieces: the own-floor clips with the lab's props, PR #489's clashes, one hydrogen count, PR #331's points (2026-12-01)
+
+Sterling on #318 (2026-12-01): "round 19: finish the safety batch's last pieces": the clips that build their own floor
+drawn again with the lab's props, each passing its own audits, and chapter 5's GIF; PR #489's placement clashes;
+one hydrogen-head count per layout; PR #331's per-tray points; the long-form rebuilt and uploaded unlisted, and the
+highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
+
+- **The video:** [round 19's long-form](https://www.youtube.com/watch?v=IGm5YZ55c0I), **unlisted** (as rounds 16-18),
+  subscribers not notified: 1:32:55, 73 chapters, 1280 x 720 at 30 fps, narrated (83 lines; the two changed lines
+  heard back by faster-whisper base.en and small.en, which hear "a hundred" as "one hundred" and nothing else
+  wrong). It supersedes round 18's [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM). 13 of its clips are
+  this round's renders (23 min); the other 42 are cut from round 18's video through the CubXL Pi (`r15_recover.py`,
+  every frame count matched), since round 18's renders went with its runner.
+- **The clips that build their own floor** now draw the lab's props where the lab's floor is in frame
+  ([`lab_props.py`](lab_props.py)):
+  - **the turnaround's eight clips** (`atom_base.build`): the props round the rePowder, `atom_base.LAB_PROPS_BOX`
+    (#379's fire point, the batch's kit board, the gas panel, the O2 post, lockout station B, the earplug case, #369's
+    powder point), the vacuum clip less the powder point, which its own station stands in for. All eight, and the base
+    cameras' atomizer half, audit at **0 arm and 0 moving-part frames**.
+  - **The MiR parks against the props** ([`atom_parks_check.py`](atom_parks_check.py), in plan): the crucible clips'
+    MiR250 2 stood 10 mm from the rePowder's B570, so it parks 100 mm further forward (110 mm now) and both clips were
+    drawn again, still at 0. Every other park clears the props at the unit's body height by 118 mm or more.
+  - **Floor cleaning:** the person's spill clip, and #369's night pass, whose floor model (`floor_cleaning.Floor`) now
+    has the props as obstacles: 14 m² of the floor model and 2.9 m² of the powder zones. The pass is 51 spots, 40 studs
+    and 85.3 min (was 52, 40, 86.0) with 182 m of driving (155); robots without an arm reach 3-12 points less of the
+    zones by the MIDI, glovebox, DED and EOS, unit 3's arm all of them.
+  - **The machining cell:** the batch's AirGradient on its fence, now at 1.2 m (it hung 100 mm over the fence's top
+    rail with nothing under it).
+  - **Not ICP-MS or the scale-up:** both stand on studio floors of their own (the ICP-MS station has no place on the
+    floor yet; the scale-up stands the EOS, the Meltio cell and the DED in a row), so no lab prop is in their frame.
+  - **Chapter 5's GIF** is round 18's render, cut from its video (it was round 15's).
+- **PR #489's clashes on the 3,000 ft² west wall, fixed** ([`safety/small_layout_check.py`](safety/small_layout_check.py)):
+  exit W moves south (its leaf 12.0-15.0 ft, 1 ft of wall from the 14 ft grade-level door, its pull station, phone,
+  horn/strobe and map with it), the SDS station goes past them (6.6 ft), and the gas bank 490 mm north: the check found
+  its first cylinder standing in the grade-level door's opening. 3 clashes before, 0 after; the farthest walk to an
+  exit 15.4 → 15.5 m. The gallery's glass is in rack W's bay 0, beside the west exit, in `visitors.tsv` and
+  `visitors.md` as the settled README has it. #318's own checks re-run unchanged (16.5 m, nothing cut off).
+- **Hydrogen heads: 5 / 7 / 9** at 3,000 / 6,000 / 10,000 ft², the glovebox's head counted firm as #318's registry
+  draws it, until Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent
+  ([`safety/hydrogen-detection.md`](safety/hydrogen-detection.md) §4). [`safety/handoffs.md`](safety/handoffs.md) opens
+  with a round-19 block for #344, #489 and #331, each Replace checked against its branch.
+- **PR #331's per-tray points:** the GXT5s are the N bundles (GXT5LI-1500LVRT2UXLN, -3000LVRT2UXLN) with the network
+  card built in; Eaton's 9PX3000RTN-L is 2,400 W by CDW, 106 % of tray D's 2,541 W, so not a swap until Eaton confirms
+  ([`notes/ups.md`](notes/ups.md)); 28 stream cameras, two in each bay since round 14 (the year's video 102 → 110 TB);
+  the Kardex dock-window question worded as #331's question 7 in `safety/README.md`, `notes/coupling.md` and the
+  exhaust doc, with the CombiTac's 75 mm stroke.
+- **The highlight (#390):** its branch is untouched; [`safety/handoffs.md`](safety/handoffs.md#pr-390-the-highlight)
+  gives each shot's time in this long-form ([`r19_highlight_map.py`](r19_highlight_map.py)).
+
+Round 18's video against this round's render, the same moment ([`r19_compare.py`](r19_compare.py)): [the latch clip](out/r19_compare_atom_latch.png), [floor cleaning](out/r19_compare_floor_clean_people.png), [the night pass](out/r19_compare_floor_pass.png). [Audit table](out/collisions/round19_table.png).
+
+![The latch clip: round 16's frames in round 18's video, and round 19's with the lab's floor props](out/r19_compare_atom_latch.png)
+
+### Renders (round 19)
+
+| Clip | What | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames |
+| --- | --- | --- | --- | --- | --- | --- |
+| `atom_bn` | cleaning the crucible, recoating it with BN | 154.9 s | 15 fps | 2250 | 0 | 0 |
+| `atom_plate` | swapping the atomizing plate | 151.9 s | 15 fps | 2146 | 0 | 0 |
+| `atom_vacuum` | vacuuming the chamber | 149.3 s | 15 fps | 1836 | 0 | 0 |
+| `atom_crucible_in` | the rebuild | 147.6 s | 15 fps | 2004 | 0 | 0 |
+| `atom_crucible_out` | the crucible out | 113.1 s | 15 fps | 1520 | 0 | 0 |
+| `atom_cameras` | the melt-chamber and melt-stream cameras | 105.4 s | 15 fps | 1181 | 0 | 0 |
+| `atom_latch` | the furnace latch | 93.3 s | 15 fps | 1123 | 0 | 0 |
+| `atom_container` | the powder container off, a clean one on | 62.3 s | 15 fps | 722 | 0 | 0 |
+| `floor_clean_people` | floor cleaning: a visible spill, the person's part | 33.3 s | 15 fps | 390 | 0 | 0 |
+| `base_cameras_atomizer` | base cameras, the atomizer half | 21.2 s | 15 fps | 240 | 0 | 0 |
+| `machining_cell` | the charge-cup cell | 155.6 s | 15 fps | 2169 | 0 | 0 |
+| `timelapse` | the whole lab at speed: its video counter for 28 stream cameras (round 17's counted 26) | 87.5 s | 15 fps | - | - | - |
+
+The finale is drawn without the audit, as rounds 16 and 17 drew it. The night pass (`floor_pass.py`) is a 2-D plan, redrawn on the new floor model.
+
+```bash
+# round 19: the own-floor clips with the lab's props, then round 18's long-form back as clips, then the rebuild
+python3 render_r19.py queue                                    # -> out/r19/ (runner_guard slots), each auditing itself
+python3 atom_parks_check.py; python3 safety/small_layout_check.py; python3 point_of_use_batch.py
+python3 floor_cleaning.py; python3 floor_pass.py; cp out/mp4/floor_pass.mp4 out/r19/
+R15_URL=https://www.youtube.com/watch?v=ivSOQAFFWHM R15_COMMIT=f6153c0b R15_YT=/tmp/r18yt R15_OUT=r18 \
+  python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080        # through `ssh -D 127.0.0.1:1080 -N -f <user>@<pi>`
+R15_URL=... R15_COMMIT=f6153c0b R15_YT=/tmp/r18yt R15_OUT=r18 python3 r15_recover.py cut   # -> out/r18/
+python3 render_r19.py basecams                                 # round 18's VLM half + this round's atomizer half
+GIFS_DIR=r19 python3 r16_gifs.py atom_bn ...; GIFS_DIR=r18 python3 r16_gifs.py alloy_workflow
+export LONGFORM_HD_DIR=r19,r18 LONGFORM_RECOVERED_LIST=r18:f6153c0b LONGFORM_AUDIT_TAG=round19
+python3 longform.py audit && python3 longform.py && python3 longform.py upload
+python3 r19_highlight_map.py                                   # #390's shots in this long-form
+```
+
 ## Round 18: the safety batch finished: the clips on the current floor, every bill line priced, the side panels measured (2026-12-01)
 
 Sterling on #318 (2026-12-01): "round 18: finish what round 17 left open on the safety batch": the clips still on round

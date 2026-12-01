@@ -71,7 +71,7 @@ def main() -> list[dict]:
             row["render"] = ("round 19" if "out/r19/" in src19 else
                              "round 18's video" if "out/r18/" in src19 else "earlier")
             row["render_18"] = ("round 18" if "out/r18/" in src18 else "round 17" if "out/r17/" in src18 else
-                                "round 16 (recovered)" if "out/r16/" in src18 else "earlier")
+                                "round 16" if "out/r16/" in src18 else "earlier")
         rows.append(row)
     (OUT / "r19_highlight_map.json").write_text(json.dumps(rows, indent=1) + "\n")
     return rows
@@ -86,7 +86,7 @@ if __name__ == "__main__":
         t0, t1, st = r.get("t0_19"), r.get("t1_19"), r.get("still_19")
         when = f"**{t0}-{t1} ({st})**, {M.stamp(t0).split('.')[0]}" if t0 is not None else "-"
         frames = ("round 19's render" if r.get("render") == "round 19" else
-                  f"{r.get('render_18', '-')}'s, cut from round 18's video")
+                  f"{r.get('render_18', '-')}'s render, cut from round 18's video")
         print(f"| `{r['key']}` ({r['title']}) | `{r.get('clip', '-')}` | {frames} | "
               f"{r.get('t0_18', '-')}-{r.get('t1_18', '-')} ({r.get('still_18', '-')}) | {when} | "
               f"{r.get('matched_by', '-')} |")
