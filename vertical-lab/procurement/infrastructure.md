@@ -40,7 +40,7 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 | 5 | Robotiq 2F-85 | 2 | no |
 | 6 | Intel RealSense D405 | 2 | tried |
 | 7 | Stäubli CombiTac | 12 tray halves + 14 docks (12 slots, 2 bays) | tried |
-| 8 | Eaton 5PX1500RTNG2, and lithium-ion UPSs | 15 | no |
+| 8 | Tray UPSs: Vertiv Liebert PSI5 and GXT5 lithium-ion; Eaton 9PX Li-ion and 5PX G2 as the alternative | 12 (6 + 5 + 1) | no |
 | 9 | Parker Balston UHPN2-1100 nitrogen generator | 1 | no |
 | 10 | Thermo ThermoFlex 900 chiller | 1 | no |
 | 11 | Gas supply: Airgas, Linde, Norco | | no |
@@ -714,52 +714,104 @@ the electrical-connectors page returned a stub), [CombiTac catalogue](https://m.
 
 ---
 
-## 8. Eaton 5PX1500RTNG2 UPS (fifteen), and lithium-ion alternatives
+## 8. Tray UPSs: Vertiv Liebert lithium-ion (twelve, in three sizes), and Eaton
 
 ### 1. What we'd buy
-**Eaton 5PX G2 1440 VA / 1440 W, 120 V, 2U rack/tower, with network card** ×15, one on every tray, standing on its side at the back right of the tray
-(86 × 437 × 447 mm; `notes/services.md`). It carries the tray for about 6 s in transit. A 230 V 5PX 1500 runs 44 min at 300 W (a retailer's figure).
-Price at resellers: **$1,566-1,767** each, so about **$23,500-26,500** for 15.
-- **Model check (2026-11-07):** 5PX1500RTNG2 **current**; 9PX lithium-ion **current**; APC Smart-UPS Ultra at 1.5 kVA 2U **unconfirmed** (none found). DigiKey lists the 5PX1500RTNG2 as "Active" with a 2-week factory lead time, and Eaton names the 5PX G2 as the replacement for the end-of-life 5PX. Eaton's own SKU page (<https://www.eaton.com/us/en-us/skuPage.5PX1500RTNG2.html>), which timed out on the runner, opened in headed Chromium on the stream-cam Pi (2026-11-07 22:51 UTC): live, with no discontinued notice; "5PX G2 UPS, 2U, 1440 VA, 1440 W, 5-15P input, Outputs: (8) 5-15R, 120V, Network card", 50.7 lb, user-replaceable battery, the Gigabit Network Card (NETWORK-M2) "included and pre-installed", and a ship-in-rack option with the RK4PRS rail kit. No lithium 5PX G2 SKU was found: the lithium options are the Eaton 9PX1500RT-L and 9PX1500RTN-L (1500 VA but 1350 W, 2U, 8 × 5-15R), or Eaton's separate 5P lithium-ion line; the only Smart-UPS Ultra found is 2,200 VA in 1U, and APC's 1500 VA lithium-ion Smart-UPS (SMTL1500RM3UC) is 3U, so it takes more room on a tray. (<https://www.digikey.ca/en/products/detail/eaton-tripp-lite/5PX1500RTNG2/17766528>)
+**Twelve UPSs, one on each powered tray, in three sizes** (`notes/ups.md`, round 12; Sterling, PR #318, 2026-11-18: "identify real UPS's ... multiple capacities depending on the tray requirements"). Each tray's machines are split, plug by plug, between a **backed** branch through its UPS and an **unbacked** one straight from the dock (heaters, presses, vacuum pumps, printers). Each tray gets the smallest real unit that carries its backed branch at its rated draw and runs 10 minutes at its typical draw. The six trays with a PC, a vacuum, a beam or a measurement in progress (A, D, E, K, L, M) take an online unit.
+
+| Unit (with the RDU120 network card) | Kind | As it stands (H × thickness × depth), mass | Trays | Qty |
+|---|---|---|---|---|
+| Vertiv Liebert **PSI5-800SRT2ULIN** | 800 VA / 720 W, line-interactive | 439 × 86 × 300 mm, 8.4 kg | B, C, F, G, H, I | 6 |
+| Vertiv Liebert **GXT5LI-1500LVRT2UXLN** | 1500 VA / 1350 W, online | 430 × 85 × 476 mm, 18.0 kg | A, E, K, L, M | 5 |
+| Vertiv Liebert **GXT5LI-3000LVRT2UXLN** | 3000 VA / 2700 W, online | 430 × 85 × 546 mm, 21.5 kg | D | 1 |
+
+- **Mind the N.** `notes/ups.md` names the GXT5s as GXT5LI-1500LVRT2UXL and -3000LVRT2UXL, but Vertiv's pages for those two give the RDU120 card as optional; the versions with it included end in N (pages read, 2026-12-01: "w/optional" against "with included" RDU120). The PSI5-800SRT2ULIN already includes its card. Order the N versions, or the plain ones and six RDU120 cards.
+- All three are lithium iron phosphate and carry Vertiv's 5-year warranty on the unit and the battery. They take the same IntelliSlot RDU120 card, so one card, one piece of software (SNMP, or NUT for the lab's own monitoring) and one spares kit cover all twelve.
+- Each stands on its side at the tray's back right, display up, in a cradle of two steel angles and two ratchet straps (ours).
+- **The six passive stores need none:** J, N and O since round 11, and S, P and Q since round 14.
+- **Until round 11 the model put an Eaton 5PX1500RTNG2 on every tray, and this section quoted 15 of them.** Round 12 found that couldn't work. Tray F put 3.7 kW through a 1440 W unit, tray C's printers would have overloaded it, and tray D's backed branch alone reaches 2.5 kVA, which needs the 3000 VA unit. Eaton stays below, as the alternative.
+- **Why lithium, and why Vertiv** (`notes/ups.md`). Every tray goes on battery once per transit, 34 to 4,546 times a year, so heat, weight and getting the battery out of a tray in a lift matter more than cycles. Vertiv was the only maker with a short (300 mm) lithium line-interactive unit, lithium online units shallow enough for trays K and M (530 mm in front of their camera posts), and one card across the range.
+- **Price (2026-12-01):**
+  - **PSI5-800SRT2ULIN:** $1,465-1,708 (Newegg Business $1,465.00, Avendor $1,621.99, Connection $1,708.05, out of stock; SHI's list price $2,265.00; all search snippets). CDW lists only the version without the N, which it marks "discontinued on September 07, 2026" in its own listing.
+  - **GXT5LI-1500LVRT2UXLN:** no US price found; Graybar lists it but takes no online orders (1-855-347-2839). Without the card, the GXT5LI-1500LVRT2UXL is **$2,706.99** at CDW (list $3,851.00, in stock). At the 3000 VA size the card adds $302, so about **$3,000** each (*ours*).
+  - **GXT5LI-3000LVRT2UXLN:** **$5,673.99** at CDW (list $7,599.00, in stock); $5,371.99 without the card. CDW names the card RDU101 where Vertiv's page says RDU120: ask.
+  - **Twelve:** about **$29,500-31,000** (*ours*: 6 × $1,465-1,708, 5 × $3,000 and $5,674). Round 11's 15 Eatons came to $23,500-26,500.
+- **Model check (2026-12-01):** **current**. Vertiv's pages for the PSI5-800SRT2ULIN and all four GXT5LI SKUs (with and without the N) show them as normal products, with no discontinued notice and no successor (page read). Vertiv publishes no lead time.
+- **Model check (2026-11-07), Eaton:** 5PX1500RTNG2 **current**; 9PX lithium-ion **current**; APC Smart-UPS Ultra at 1.5 kVA 2U **unconfirmed** (none found). DigiKey lists the 5PX1500RTNG2 as "Active" with a 2-week factory lead time, and Eaton names the 5PX G2 as the replacement for the end-of-life 5PX. Eaton's own SKU page (<https://www.eaton.com/us/en-us/skuPage.5PX1500RTNG2.html>), which timed out on the runner, opened in headed Chromium on the stream-cam Pi (2026-11-07 22:51 UTC): live, with no discontinued notice; "5PX G2 UPS, 2U, 1440 VA, 1440 W, 5-15P input, Outputs: (8) 5-15R, 120V, Network card", 50.7 lb, user-replaceable battery, the Gigabit Network Card (NETWORK-M2) "included and pre-installed", and a ship-in-rack option with the RK4PRS rail kit. No lithium 5PX G2 SKU was found: the lithium options are the Eaton 9PX1500RT-L and 9PX1500RTN-L (1500 VA but 1350 W, 2U, 8 × 5-15R), or Eaton's separate 5P lithium-ion line; the only Smart-UPS Ultra found is 2,200 VA in 1U, and APC's 1500 VA lithium-ion Smart-UPS (SMTL1500RM3UC) is 3U, so it takes more room on a tray. (<https://www.digikey.ca/en/products/detail/eaton-tripp-lite/5PX1500RTNG2/17766528>)
+
+**Eaton, the alternative** (`notes/ups.md`).
+- **For the six online trays,** Eaton's 9PX Li-ion: 5 × **9PX1500RTN-L** (1500 VA / 1350 W, network card included, **$3,198.99** at CDW, backordered) and 1 × **9PX3000RTN-L** for tray D (**$5,826.99** at CDW, 4-6+ weeks; page read, 2026-12-01).
+  - CDW rates the 9PX3000RTN-L at **2400 W**, which is under tray D's 2,541 W rated backed branch. Eaton's own page shows 2700 W (search snippet). Ask.
+  - It is 605 mm deep against the GXT5LI-3000's 546 mm, so check it against tray D's room.
+  - Its plug is a NEMA L5-30P.
+- **For the six light trays** Eaton has nothing short enough in lithium: its smallest lithium unit, the 5P1500R-L, is 554 mm deep, more than tray F has in front of its furnace. The lead-acid **5PX1500RTNG2** is 447 mm deep and was rounds 4-11's box there. It carries any of their backed branches (114-514 W) at $1,566-1,767 each (resellers, 2026-11-07), but weighs 50.7 lb and needs a battery change every 3-5 years.
+- **All twelve from Eaton:** about **$31,200-32,400** (*ours*).
 
 ### 2. Specs
-8 × NEMA 5-15R; Gigabit network card; four-post rail kit; hot-swappable battery; Eaton's relay card option; the 5PX G2 line may use lithium-ion in
-some SKUs (**[to confirm]** for this one).
+- **PSI5-800SRT2ULIN:** 800 VA / 720 W, line-interactive (4-6 ms transfer), 2U short depth, 3.39 × 17.28 × 11.81 in, 18.5 lb (Vertiv's catalogue page). Its no-load draw isn't published; the model assumes 4 W.
+- **GXT5LI-1500LVRT2UXLN and -3000LVRT2UXLN:** online double conversion, 2U; 18.0 kg and 476 mm deep, and 21.5 kg and 546 mm (Vertiv). Runtime: Vertiv's guide gives 14 and 6 min at full load, ENERGY STAR 9 min at 50 % and 3 min at 100 % for both. The sizing uses the lower.
+- **Runtime at each tray's typical draw** (`notes/ups.md`, *ours* from those figures): 19-36 min on the online trays (22 min on D), 103-360 min on the light ones.
+- **All three:** LiFePO4, with "up to 10 years" of battery life (Vertiv); the IntelliSlot RDU120 card; a 5-year warranty.
+- **Eaton 5PX1500RTNG2:** 1440 VA / 1440 W, 120 V, 2U, 86 × 437 × 447 mm, 50.7 lb, 8 × NEMA 5-15R, the Gigabit network card (NETWORK-M2) included, a user-replaceable battery (Eaton's SKU page, 2026-11-07).
+- **Eaton 9PX Li-ion:** the 9PX1500RTN-L is 1500 VA / 1350 W, 2U, 8 × 5-15R, 450 mm deep; the 9PX3000RTN-L is 605 mm deep (`notes/ups.md`).
 
 ### 3. Contact
-Eaton (Tripp Lite): **cpdipresaleshelp@eaton.com**, +1 773-869-1776, 10000 Woodward Avenue, Woodridge, IL 60517 (as shown on a Tripp Lite compare page;
+- **Vertiv** (verified: <https://www.vertiv.com/en-us/contacts/>, page read 2026-12-01): headquarters, Westerville, OH, +1 614 888 0246; Americas headquarters +1 614 841 6400. No sales email is published. Sales goes through a "contact sales" search by ZIP code and product type, with an e-mail form (<https://www.vertiv.com/en-us/contacts/sales/>, which needs JavaScript, so it wasn't searched), the "How to buy" page (<https://www.vertiv.com/en-us/contacts/how-to-buy/>), and a single-phase UPS form whose specialist "will reach out ... connect you with the right reseller" (<https://www.vertiv.com/en-us/campaigns/single-phase-ups/>, search snippet). Service and support: **Vertiv Services, +1 800 543 2378**, on every product page (support, not sales).
+- **No Utah partner found:** Vertiv's partner locator needs JavaScript. **Resellers:** CDW (the GXT5LIs in stock), Graybar (1-855-347-2839; the national line, and its Orem branch is in section 28), Connection, SHI, Newegg Business.
+- **Eaton** (Tripp Lite): **cpdipresaleshelp@eaton.com**, +1 773-869-1776, 10000 Woodward Avenue, Woodridge, IL 60517 (as shown on a Tripp Lite compare page;
 (unverified: `tripplite.eaton.com` redirects the runner and the Pi to the Eaton site's pages, which list no presales address or phone, 2026-11-07; a web search of the Eaton-hosted 5PX G2 product page returned the same address, phone, +1 773-869-1329 and `cpdipresaleshelp@eaton.com`, so it is plausible but not re-read). No Utah Eaton rep found. Eaton's 5PX1500RTNG2 page, read in headed Chromium on the Pi (2026-11-07), offers only "Contact me about this product" and "How to buy" buttons, with no phone or email in its text, so the presales address above is still not re-read.
-Resellers: CompSource **800-356-5794** (seller listing; compsource.com returned 403, unverified), Provantage 800-336-1166 (search result, unverified), Barcodes Inc. (quote form), DigiKey.
+Resellers: CompSource **800-356-5794** (seller listing; compsource.com returned 403, unverified), Provantage 800-336-1166 (search result, unverified), Barcodes Inc. (quote form), DigiKey, CDW (the 9PX Li-ion).
 
 ### 4. Open questions
-Runtime at 300-1,000 W; **battery chemistry**, the cycle life when it is recharged every dock cycle (an assumed 100 transits a day, **[to confirm against `out/upkeep_model.json`]**); mounting on its side and **orientation limits**;
-**vibration** on an extractor; operating **temperature** inside the enclosure (up to 40 °C?); a contact or relay to tell a tray's controller it is on battery; **Li-ion**
-variant; PM (battery replacement interval), spares, service price.
+**For Vertiv:**
+1. **Runtime** at each tray's typical draw (16-540 W), including below the lightest load Vertiv publishes, where the model scaled it as 1/W; and the PSI5-800's no-load draw.
+2. **On its side, strapped into a cradle** on a tray that starts and stops at up to about 1 m/s²: the allowed orientations, and vibration limits.
+3. **Temperature inside a Shuttle:** the operating and charging limits (up to 40 °C?), and the battery's life there.
+4. **A transfer per transit,** 34 to 4,546 a year a tray, at most about 0.44 % depth of discharge each (`out/upkeep_model.json`): any limit on the number of transfers?
+5. **A hard-wired remote emergency power-off input** on the GXT5LI and the PSI5, and whether a **GFCI downstream** of a GXT5's output still trips while it runs on battery (`safety/electrical-safety.md` §10, question 7).
+6. **"On battery" to the tray's controller:** a dry contact, or the RDU120's SNMP traps; NUT support. Which card ships in the N bundles (CDW says RDU101 for the 3000 VA)?
+7. **UL 1973 and UL 9540A data** for the batteries, in a closed lift with metal powders.
+8. PM, the battery's replacement interval and price, spares, a service contract and the response time in Utah.
+
+**For Eaton (the alternative):** the same for the 9PX Li-ion; the 9PX3000RTN-L's real output (2400 W at CDW, 2700 W on Eaton's page); and, for the 5PX1500RTNG2, the battery's life when recharged at every transit, side mounting, the temperature limit, and a relay for "on battery".
 
 ### 5. Intake
-Quantity 15; load per tray 60-2,800 W (the furnace tray holds heaters during transit); autonomy 6-10 s; 120 V; rack/tower; network management; ambient inside a ventilated VLM.
+Quantity 12: 6 × PSI5-800SRT2ULIN, 5 × GXT5LI-1500LVRT2UXLN and 1 × GXT5LI-3000LVRT2UXLN. Backed load per tray 114-2,541 W rated and 16-540 W typical (`notes/ups.md`, tray by tray); at least 10 minutes at the typical draw; 6-8 s on battery per transit; 120 V from the dock's 208Y/120 V; rack/tower, mounted on its side; network management (SNMP, NUT); ambient inside a ventilated VLM.
 
-### Lithium-ion alternatives
+### Alternatives
 | Option | Why | Caution |
 |---|---|---|
-| Eaton **9PX Lithium-ion** or an Eaton 5PX G2 lithium SKU (the Tripp Lite relay-card page lists "9PX Lithium-ion") | same vendor, 8-10 year battery life, lighter | price; **[to confirm]** models and runtime |
-| **APC Smart-UPS Ultra** (lithium-ion, 1.5 kVA, 2U) | 10-year battery, short charge | SKU **[to confirm]**; APC's contact |
-| A **supercapacitor or LiFePO4** DC bus on the tray | runs 6 s at 3 kW with no chemistry limit | custom, needs a certified supply |
-Pros: longer life and about 1/3 the weight, quicker recharge for 100 transits a day. Cons: **fire risk in a sealed, enclosed VLM** (a lithium cell in a closed enclosure with powders; ask the
-AHJ about NFPA 855's small-system rules and the sprinkler design), temperature limit for charging, cost. Ask each maker for UL 1973/UL 9540A data.
+| Eaton **9PX Li-ion**, 1500 and 3000 VA, for the online trays | Eaton's own lithium, with the fullest runtime tables | 450 and 605 mm deep; the 3000 VA's rating (2400 or 2700 W) to confirm; nothing as short as the PSI5 for the light trays |
+| Eaton **5PX1500RTNG2**, for the light trays | rounds 4-11's box; current; cheaper | lead-acid: heavier, heat-sensitive, and a battery change every 3-5 years on a tray inside a lift |
+| **APC Smart-UPS Ultra** (lithium-ion) | 10-year battery, short charge | starts at 2.2 kVA and 560 mm deep (`notes/ups.md`): too deep for trays K and M |
+| A **supercapacitor or LiFePO4** DC bus on the tray | no chemistry limit for a 6 s transit | custom, needs a certified supply, and the rule is now 10 minutes, not 6 s |
+Lithium's pros: longer life and about 1/3 the weight, and quicker recharge for one transfer per transit. Its cons: **fire risk in a sealed, enclosed VLM** (a lithium cell in a closed enclosure with powders; ask the
+AHJ about NFPA 855's small-system rules and the sprinkler design), the temperature limit for charging, and cost. Ask each maker for UL 1973/UL 9540A data.
 
 ### 6. Draft email
-> **To:** `cpdipresaleshelp@eaton.com` (confirm on eaton.com) and a reseller (CompSource)
-> **Subject:** Quote: 15 × 5PX1500RTNG2, and lithium-ion options, university lab
+> **To:** Vertiv, through its single-phase UPS form or "contact sales" (searched by a Provo ZIP code), and a reseller (CDW)
+> **Subject:** Budgetary quote: 12 Liebert lithium-ion UPSs (6 × PSI5-800SRT2ULIN, 5 × GXT5LI-1500LVRT2UXLN, 1 × GXT5LI-3000LVRT2UXLN), university lab
 >
-> We plan 15 UPSs, each carrying a laboratory tray for 6-10 s during transfers in a vertical lift module, recharged an assumed 100 times a day. Please quote 15 × 5PX1500RTNG2 (with network card)
-> and the lithium-ion options (9PX Lithium-ion, 5PX G2 lithium), with battery chemistry, rated cycles, side mounting, temperature limit and a relay for "on battery". Please include the PM
-> schedule, battery replacement interval and price, and a service contract. [name, email **[to confirm]**]
+> We plan one UPS on each of 12 instrument trays in two vertical lift modules: 6 × PSI5-800SRT2ULIN, 5 × GXT5LI-1500LVRT2UXLN and 1 × GXT5LI-3000LVRT2UXLN, all with the RDU120 card.
+> Each carries its tray's backed loads (16-540 W typical, up to 2.5 kW rated) through every transfer in the lift, 6-8 s on battery up to about 4,500 times a year, and for at least 10 minutes if a tray is stranded.
+> Please quote them (budgetary, academic) with lead times, and tell us: the runtime at our loads; whether they may be mounted on their side in a strapped cradle on a moving tray; the operating and charging temperature limits;
+> whether the GXT5LI and PSI5 accept a hard-wired remote emergency power-off; whether a GFCI downstream of a GXT5's output still trips on battery; how a unit signals "on battery" to a controller, and which card the N bundles ship with;
+> and the batteries' UL 1973 / UL 9540A data. Please include the PM schedule, the battery replacement interval and price, spares, a service contract and your response time in Utah. [name, email **[to confirm]**]
+
+> **To:** `cpdipresaleshelp@eaton.com` (confirm on eaton.com) and a reseller (CompSource, CDW)
+> **Subject:** Quote: Eaton 9PX Li-ion (5 × 9PX1500RTN-L, 1 × 9PX3000RTN-L) and 6 × 5PX1500RTNG2, as an alternative, university lab
+>
+> We are comparing UPSs for 12 instrument trays in a vertical lift module, each recharged at every transfer (up to about 4,500 a year). As the alternative to our first choice, please quote 5 × 9PX1500RTN-L and 1 × 9PX3000RTN-L
+> for six online trays (one of them carries 2.5 kW rated: please confirm the 9PX3000RTN-L's output in watts), and 6 × 5PX1500RTNG2 for six lighter trays, or a lithium unit under 300 mm deep if you have one.
+> Please give the battery chemistry, rated cycles, side mounting, temperature limits and a relay for "on battery", with the PM schedule, the battery replacement interval and price, and a service contract. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Tripp Lite compare page](https://blog.tripplite.com/products/products-compare/mids/5PX1500HRTG2,5PX1500RTNG2), [CompSource](https://www.compsource.com/buy/5PX1500RTNG2/Eaton-1191),
 [Eaton Tripp Lite 5PX1500RTG2 support](https://tripplite.eaton.com/support/5PX1500RTG2) (search results, 2026-11-07, not fetched); `notes/services.md`.
 - Model check: [DigiKey 5PX1500RTNG2](https://www.digikey.ca/en/products/detail/eaton-tripp-lite/5PX1500RTNG2/17766528) and [Eaton 5PX end-of-life page](https://www.eaton.com/us/en-us/catalog/backup-power-ups-surge-it-power-distribution/eaton-5px-ups.html) (2026-11-07, search snippet; the [Eaton SKU page](https://www.eaton.com/us/en-us/skuPage.5PX1500RTNG2.html) timed out twice from the runner); [Crescent Electric 9PX lithium-ion 1500 VA](https://www.crescentelectric.com/product/1347128/eaton-9px-lithium-ion-ups-2u-1500-va-1350-w-5-15p-input-outputs-8-5-15r-120v) and [CDW 9PX1500RTN-L](https://www.cdw.com/product/eaton-9px-1500-120v-rt-li-ion-w-nmc/6405815) (2026-11-07, search snippet); [Eaton single-phase lithium-ion brochure](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/lithium-ion-batteries/eaton-single-phase-ups-lithium-ion-solutions-brochure.pdf) (2026-11-07, search snippet); APC [Smart-UPS Ultra 2200 VA 1U](https://shop.se.com/pro/us/en/product/apc-smart-ups-ultra-on-line-2200va-lithium-ion-rack-tower-1u-120v-5x-5-20r-1x-l5-20r-nema-outlets-smartconnect-extended-runtime-w-rail-kit/) and [SMTL1500RM3UC](https://www.apc.com/ca/en/product/SMTL1500RM3UC/apc-smartups-line-interactive-1500va-lithiumion-rackmount-3u-120v-6x-nema-515r-outlets-smartconnect-port+smartslot-short-depth-avr-lcd/) (2026-11-07, search snippet).
+- **The twelve, by tray (2026-12-01):** PR #318 at [`fb00a1d`](https://github.com/vertical-cloud-lab/byu-vcl/tree/fb00a1d/vertical-lab): [`notes/ups.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/notes/ups.md) (round 12: the units, the sizing rule, the tray table; "#331's quote list should add all three"), `notes/services.md`, `out/upkeep_model.json` and `safety/electrical-safety.md` §5 and §10.
+- **Vertiv (2026-12-01, page read):** [PSI5-800SRT2ULIN](https://www.vertiv.com/en-us/products-catalog/critical-power/uninterruptible-power-supplies-ups/psi5-800srt2ulin/) ("an included network management card"); [GXT5LI-1500LVRT2UXL](https://www.vertiv.com/en-us/products-catalog/critical-power/uninterruptible-power-supplies-ups/gxt5li-1500lvrt2uxl/), [-1500LVRT2UXLN](https://www.vertiv.com/en-us/products-catalog/critical-power/uninterruptible-power-supplies-ups/gxt5li-1500lvrt2uxln/), [-3000LVRT2UXL](https://www.vertiv.com/en-us/products-catalog/critical-power/uninterruptible-power-supplies-ups/gxt5li-3000lvrt2uxl/) and [-3000LVRT2UXLN](https://www.vertiv.com/en-us/products-catalog/critical-power/uninterruptible-power-supplies-ups/gxt5li-3000lvrt2uxln/); [contacts](https://www.vertiv.com/en-us/contacts/) and [how to buy](https://www.vertiv.com/en-us/contacts/how-to-buy/).
+- **Prices (2026-12-01):** CDW, page read: [GXT5LI-1500LVRT2UXL](https://www.cdw.com/product/vertiv-liebert-gxt5-lithium-ion-online-ups-1500va-1350w-120v-rack-tower/6994432), [GXT5LI-3000LVRT2UXL](https://www.cdw.com/product/gxt5-li-ion-3000va-ups-120v-rck-twr/7155549), [GXT5LI-3000LVRT2UXLN](https://www.cdw.com/product/vertiv-liebert-gxt5-lithium-ion-n-online-ups-3000va-2700w-120v-rack-tower/6877602), [PSI5-800SRT2ULI](https://www.cdw.com/product/vertiv-psi5-800va-li-ion-short-ups/8123454), [9PX1500RTN-L](https://www.cdw.com/product/eaton-9px-lithium-ion-ups-1500va-1350w-120v-2u-rack-tower-net-card-included/6405815) and [9PX3000RTN-L](https://www.cdw.com/product/eaton-9px-lithium-ion-ups-3000va-2400w-120v-2u-rack-tower-network-card-incl/6405813); [Graybar GXT5LI-1500LVRT2UXLN](https://graybar.com/gxt5-lithium-ion-n-ups-1500va-1350-120v/p/26579405) (page read, no price). Search snippets: PSI5-800SRT2ULIN at [Newegg Business](https://www.neweggbusiness.com/vertiv-psi5-800srt2ulin-nema-5-15r/p/9B-42-988-112), [Avendor](https://www.avendor.com/products/vertiv-liebert-psi5-lithium-800va-short-depth-2u-rack-tower-w-rdu120-120v), [Connection](https://www.connection.com/product/vertiv-vertiv-liebert-psi5-lithium-80/psi5-800srt2ulin/41998518) and [SHI](https://www.shidirect.com/product/49016391/Liebert-PSI5-PSI5-800SRT2ULIN).
 
 ---
 
@@ -2023,7 +2075,7 @@ Every planned product was checked against the maker's pages, or distributors and
 1. **Modula** Utah dealer: the email and phones are now **verified** (third pass, headed Chromium on the stream-cam Pi, past the Cloudflare challenge), but the dealer is assigned from a ZIP code; the dealer map has no Mountain West pin (nearest: Storage Equipment Systems, Inc., Arizona). Ask Modula, or use Pacific Integrated (Arizona and California offices).
 2. **Kardex phone** (800-639-5805 is from 2013-2018 press releases) and whether **Hoj** is a Kardex dealer for the Shuttle VLM: ask both; Kardex names no Utah dealer.
 3. **Stäubli**: the Windsor, CA address and number are now **verified** on Stäubli's own page (third pass, headed Chromium on the Pi); still no Mountain West distributor and no sales email.
-4. **Eaton** presales address and phone: eaton.com pages list none (the 5PX1500RTNG2 page, read in headed Chromium on the Pi in the third pass, has only "Contact me" and "How to buy" buttons); the figures are from a search result of the Eaton-hosted product page.
+4. **Vertiv** (section 8, added 2026-12-01): no sales email is published; its sales search and partner locator need JavaScript, so no Utah partner is named. **Eaton** presales address and phone: eaton.com pages list none (the 5PX1500RTNG2 page, read in headed Chromium on the Pi in the third pass, has only "Contact me" and "How to buy" buttons); the figures are from a search result of the Eaton-hosted product page.
 5. **Parker Balston** (403 everywhere, and Akamai "Access Denied" even to headed Chromium on the Pi in the third pass): the 800-343-4048 and `balstontechsupport@parker.com` come from a search report of Parker's own PDF; no Utah distributor.
 6. **Norco** and **Linde** Utah branch phones; Utah-based **UR** and **MiR** integrators (partner locators are script-driven); Cross Company and Hartfiel Colorado addresses.
 7. **MBraun**, **Terra Universal**, **Inert Technology**, **Vigor Tech USA**: no contact page was readable.
