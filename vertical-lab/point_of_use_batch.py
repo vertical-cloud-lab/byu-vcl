@@ -1540,6 +1540,82 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
 ]
 
 
+# ================================================================================================ #484's side panels
+# Round 18 (#303, PR #318; Sterling, 2026-12-01: "the clear floor in front of each Shuttle's swinging service panel is
+# blocked by the sieving cell and the Aconity. Work out from Kardex's published clearances what's needed. Then either
+# move things so it's clear ... or list the specific question for Kardex"). Kardex publishes no figure: its order
+# sheets give only the panels' arrangement, "Side Service Panels : ... One side Swing / one side Fixed (Standard
+# Maintenance and Side Panels)", with a box for "Customer has no lateral access to the unit", and note that external
+# supports are "only for stand-alone units (not for units positioned side by side)"; the Shuttle XP brochure and the
+# product page give none (notes/round18.md). So this measures, on the floor as it stands, how much of each Shuttle
+# side has clear floor in front of it, at the depths a panel might need, and leaves the choice to Kardex's figures.
+PANEL_DEPTHS = (800.0, 914.0, 1000.0)    # 800: the zones round 17 drew; 914: 36 in, NEC 110.26's working depth (ours,
+#                                          a yardstick for a person standing at an open panel); 1000: a round metre
+
+
+def panel_floor(step: float = 25.0) -> dict:
+    """For each side of each Shuttle, the stretches along the side (y, front -1562 to back 1562) with clear floor
+    the full depth out from the skin: machines, racking, every placed prop with its own clear floor (#452's units,
+    #379's, this batch's) and the batch's posts. -> {side: {depth: [(y0, y1), ...], 'blocked_by': [...]}}"""
+    import safety_render as SR
+    fl = SR.floor()
+    m = fl["machines"]
+    s1, s2 = m["vlm"], m["vlm2"]
+    ob = obstacles()
+    rects = [(k, tuple(v)) for k, v in m.items() if k not in ("vlm", "vlm2")]
+    rects += [(f"fixture {k}", tuple(v)) for k, v in ob["rects"].items() if k not in m and not k.startswith("rack")]
+    rects += [(k, tuple(v)) for k, v in racking_rects().items()]
+    rects += [(k, tuple(v)) for k, v in ob["others"]]
+    rects += [("Class D unit (#379)", tuple(r)) for r in ob["classd"]]
+    rects += [(f"target post {k}", tuple(v)) for k, v in ob["feet"].items()]
+    # MiR traffic is not fixed: a Kardex visit holds the robots off (safety/working-at-height.md section 6), so it is
+    # reported, not counted against the panel's floor
+    traffic = [(f"MiR {k}", tuple(v)) for k, v in ob["mirs"].items()] + \
+              [(f"lane {k}", tuple(v)) for k, v in ob["lanes"].items()] + \
+              [(f"pivot {k}", (c[0] - r, c[0] + r, c[1] - r, c[1] + r)) for k, (c, r) in ob["circles"].items()]
+    for key, e in ENTRIES.items():
+        sol, cl = world_rects(e)
+        for tag, r in (("", sol), (" (its clear floor)", cl)):
+            if r is not None and e["kind"] not in ("plate", "floorsign"):
+                rects.append((f"{key}{tag}", tuple(r)))
+        rects += [(f"{key} (part)", tuple(r)) for r in extra_solids(e, belts=False)]
+    y0s, y1s = s1[2], s1[3]
+    sides = {"Shuttle 1, west": (s1[0], -1), "Shuttle 1, east (the gap)": (s1[1], +1),
+             "Shuttle 2, west (the gap)": (s2[0], -1), "Shuttle 2, east": (s2[1], +1)}
+    ys = np.arange(y0s, y1s, step)
+    out = {}
+    for side, (xs, sgn) in sides.items():
+        res = {"skin_x": xs}
+        for depth in PANEL_DEPTHS:
+            xa, xb = (xs, xs + depth) if sgn > 0 else (xs - depth, xs)
+            free = np.ones(len(ys), bool)
+            who = set()
+            for name, r in rects:
+                if r[0] < xb and xa < r[1]:
+                    hit = (ys + step > r[2]) & (ys < r[3])
+                    if hit.any():
+                        free &= ~hit
+                        who.add(name)
+            # the other Shuttle, for the gap: 800 mm wide, so a deeper strip runs into the other unit
+            other = s2 if sgn > 0 and xs < s2[0] else s1 if sgn < 0 and xs > s1[1] else None
+            if other is not None and xa < other[1] and other[0] < xb:
+                free[:] = False
+                who.add("the other Shuttle (the gap is 800 mm)")
+            runs, start = [], None
+            for i, f in enumerate(free):
+                if f and start is None:
+                    start = ys[i]
+                if (not f or i == len(free) - 1) and start is not None:
+                    end = ys[i] + step if f else ys[i]
+                    runs.append((round(float(start)), round(float(min(end, y1s)))))
+                    start = None
+            moving = sorted({name for name, r in traffic if r[0] < xb and xa < r[1] and r[2] < y1s and y0s < r[3]})
+            res[f"{depth:.0f}"] = dict(clear=runs, clear_mm=int(sum(b - a for a, b in runs)),
+                                      blocked_by=sorted(who), mir_traffic_held_off=moving)
+        out[side] = res
+    return out
+
+
 def clip() -> str:
     """out/mp4/safety_batch.mp4 (or out/<VIZ3D_HD_DIR>/ with VIZ3D_HD=1): a walk round the floor's safety batch, in
     the whole lab (setup_lab.build, the trays' instruments left out, the Shuttles clad)."""
@@ -1571,5 +1647,15 @@ if __name__ == "__main__":
         print("->", top())
     elif len(sys.argv) > 1 and sys.argv[1] == "clip":
         print("->", clip())
+    elif len(sys.argv) > 1 and sys.argv[1] == "panels":     # round 18: #484's clear floor -> out/service_panels.json
+        pf = panel_floor()
+        (OUT / "service_panels.json").write_text(json.dumps(pf, indent=1) + "\n")
+        for side, res in pf.items():
+            print(side)
+            for d in PANEL_DEPTHS:
+                r = res[f"{d:.0f}"]
+                print(f"  {d:5.0f} mm deep: clear {r['clear_mm']:5d} mm of 3124, {r['clear']}; blocked by "
+                      f"{', '.join(r['blocked_by']) or 'nothing'}")
+        print("->", (OUT / "service_panels.json").relative_to(HERE))
     else:
         report()

@@ -70,6 +70,12 @@ HD = HD_DIRS[0]
 # and r15_recover.py wrote both under out/r16/ by their own relative names
 R15 = OUT / os.environ.get("LONGFORM_RECOVERED", "r15")
 R15_COMMIT = os.environ.get("LONGFORM_R15_COMMIT", "4f9ec11e")    # that long-form's build: its parts and narration
+# round 18: clips recovered from two videos at once, each folder with the commit of the long-form it was cut from:
+# LONGFORM_RECOVERED_LIST="r17:66ca58ee,r16:c59d73ad" (round 17's own renders from its video into out/r17/, round 16's
+# from its video into out/r16/). Unset: the one folder above, as rounds 16 and 17 had it
+RECOVERED = [(OUT / f.strip(), c.strip()) for f, c in
+             (kv.split(":", 1) for kv in os.environ.get("LONGFORM_RECOVERED_LIST", "").split(",") if ":" in kv)] \
+    or [(R15, R15_COMMIT)]
 CARD_S = 6.0
 AUDIT_TAG = os.environ.get("LONGFORM_AUDIT_TAG", "round16")   # out/collisions/<tag>_table.png, _summary.json
 # every part is encoded with the same settings, so the join is a stream copy
@@ -998,25 +1004,26 @@ def _srt_s(stamp_: str) -> float:
     return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
 
 
-_R15OFF: dict | None = None
+_R15OFF: dict = {}
 
 
-def r15_offsets() -> dict:
+def r15_offsets(commit: str | None = None) -> dict:
     """Round 16: {(clip under out/r15/, line text): seconds into that clip} where round 15's long-form spoke each line
     (its out/longform.json and out/longform_narration.srt at R15_COMMIT). A recovered clip is round 15's frames, so a
-    line over it keeps round 15's timing exactly, whatever the clip's out/clean/ JSON says."""
-    global _R15OFF
-    if _R15OFF is not None:
-        return _R15OFF
-    _R15OFF = {}
+    line over it keeps round 15's timing exactly, whatever the clip's out/clean/ JSON says. Round 18: per commit (one
+    for each folder of RECOVERED)."""
+    commit = commit or R15_COMMIT
+    if commit in _R15OFF:
+        return _R15OFF[commit]
+    _R15OFF[commit] = off = {}
     try:
-        m15 = json.loads(subprocess.run(["git", "show", f"{R15_COMMIT}:./out/longform.json"], capture_output=True,
+        m15 = json.loads(subprocess.run(["git", "show", f"{commit}:./out/longform.json"], capture_output=True,
                                         text=True, cwd=HERE, check=True).stdout)
-        srt = subprocess.run(["git", "show", f"{R15_COMMIT}:./out/longform_narration.srt"], capture_output=True,
+        srt = subprocess.run(["git", "show", f"{commit}:./out/longform_narration.srt"], capture_output=True,
                              text=True, cwd=HERE, check=True).stdout
     except (subprocess.CalledProcessError, ValueError) as e:
-        print(f"  narration: round 15's placement not available ({e!r})", flush=True)
-        return _R15OFF
+        print(f"  narration: the placement of {commit}'s long-form is not available ({e!r})", flush=True)
+        return off
     clips = [q for q in m15["parts"] if q["kind"] == "mp4"]
     for block in srt.strip().split("\n\n"):
         ls = block.splitlines()
@@ -1026,11 +1033,11 @@ def r15_offsets() -> dict:
         for q in clips:
             if q["start_s"] <= t0 < q["start_s"] + q["seconds"]:
                 src = q["src"]
-                rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r16", "r15", "mp4") if f"out/{d}/" in src),
-                           Path(src).name)
-                _R15OFF[(rel, text)] = t0 - q["start_s"]
+                rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r18", "r17", "r16", "r15", "mp4")
+                            if f"out/{d}/" in src), Path(src).name)
+                off[(rel, text)] = t0 - q["start_s"]
                 break
-    return _R15OFF
+    return off
 
 
 def narration_times(meta: dict) -> list[dict]:
@@ -1056,14 +1063,20 @@ def narration_times(meta: dict) -> list[dict]:
             r = next((r for r in parts if r["chapter"] == ch and r["kind"] == "mp4"
                       and (r.get("src") or "").endswith(f"/{part}.mp4")), None)
             t = None
-            # round 16: over a clip recovered from round 15's video, where round 15 spoke it (its offset included)
+            # round 16: over a clip recovered from round 15's video, where round 15 spoke it (its offset included);
+            # round 18: from whichever video the clip's folder was cut from
             src_r = (r or {}).get("src") or ""
-            rec = f"out/{R15.name}/"
-            if r is not None and rec in src_r:
-                off = r15_offsets().get((src_r.split(rec, 1)[1], ln["text"]))
-                if off is not None:
-                    out.append(dict(ln, t=round(r["start_s"] + off, 2)))
-                    continue
+            done = False
+            for rec_dir, rec_commit in RECOVERED:
+                rec = f"out/{rec_dir.name}/"
+                if r is not None and rec in src_r:
+                    off = r15_offsets(rec_commit).get((src_r.split(rec, 1)[1], ln["text"]))
+                    if off is not None:
+                        out.append(dict(ln, t=round(r["start_s"] + off, 2)))
+                        done = True
+                    break
+            if done:
+                continue
             if r is not None:
                 cm = clip_meta(r["src"])
                 subs = (cm or {}).get("substeps", [])
@@ -1323,7 +1336,7 @@ def plan(quiet: bool = False) -> list[dict]:
                 earlier = src.exists() and src.parent != (HD / part[1]).parent and part[1] not in ovr
                 rows.append(dict(chapter=ch["key"], kind=kind, src=src, seconds=secs, label=part[2],
                                  missing=not src.exists() or not secs, earlier=earlier,
-                                 round15=src.exists() and _under(src, R15),
+                                 round15=src.exists() and any(_under(src, d) for d, _ in RECOVERED),
                                  upscaled=src.exists() and 0 < probe(src)[1] < SIZE[1],
                                  was_s=duration(MP4 / part[1]) if src == hd and (MP4 / part[1]).exists() else None))
             elif kind == "ext":                         # round 15: another project's own render, out/mp4/ext/
