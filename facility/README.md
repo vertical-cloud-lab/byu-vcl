@@ -46,7 +46,8 @@ code; the support rooms are one illustrative way to use the rest of the floor.
   - **The 50 ft array** needs about **51-53 ft clear** (depending on the sprinklers), but nothing available near BYU
     is over **36 ft**.
   - **Three ways round it:** an 11 ft (3.4 m) pit in a 40 ft clear building, a high bay in a purpose-built building, or
-    more, shorter units (13 units at 10.5 m under 36 ft, or 15 at 9.2 m under 32 ft) for the same 352 trays.
+    more, shorter units (at most 13 of 10.45 m under 36 ft, or 15 at the 9.15 m of #318's own units; 15 of 9.2 m
+    under 32 ft) for the same 352 trays.
   - **Area is easy:** the #318 floor fits in about 3,500 ft² and the array in under 1,000 ft². 20,000 ft² is enough
     to start and about enough for ten alloys a day ([`needs.md`](needs.md#6-floor-area)), and 40,000 ft² leaves room for
     the array or a second line.
@@ -98,8 +99,9 @@ Height, not floor area, is what rules buildings out.
   NFPA 13's 18 in between sprinkler deflectors and the top of storage, that is **51.2 ft of clear height**. ESFR
   sprinklers need 36 in, making it 52.7 ft. Whatever Kardex itself asks for over a unit comes on top; that is a
   question for Kardex (draft 2).
-- **The lab floor's two Shuttles** are 3.95 m (under 13 ft), and PR #331's site table asks for at least 4.0 m. Any
-  warehouse clears that.
+- **The lab floor's two Shuttles** were 3.95 m (under 13 ft) to round 13, and PR #331's site table asks for at least
+  4.0 m. Since round 14 (2026-11-20) #318 draws them 9.15 m (30 ft), which needs about 31.5 ft clear, or 33 ft under
+  ESFR ([`needs.md` §7](needs.md#7-ceiling-height)).
 - **Three ways to fit the array in a 40 ft building** (the section in the figure):
   - **A pit** about 3.4 m (11 ft) deep under the array. It needs a structural engineer, a dry site, a sump and the
     landlord's consent, so it is more realistic in a building we own.
@@ -113,9 +115,13 @@ Height, not floor area, is what rules buildings out.
     | 24 ft | 6.8 m | 17 | 21 | 32.8 × 7.4 m, 2,628 ft² |
     | 28 ft | 8.0 m | 20 | 18 | 26.8 × 7.4 m, 2,150 ft² |
     | 32 ft | 9.2 m | 24 | 15 | 23.8 × 7.4 m, 1,911 ft² |
-    | 36 ft | 10.5 m | 29 | 13 | 20.9 × 7.4 m, 1,672 ft² |
+    | 36 ft | 10.45 m | 28 | 13 | 20.9 × 7.4 m, 1,672 ft² |
+    | 36 ft, at the height of #318's own two units since round 14 | 9.15 m | 24 | 15 | 23.8 × 7.4 m, 1,911 ft² |
     | 40 ft | 11.7 m | 32 | 11 | 17.9 × 7.4 m, 1,433 ft² |
     | 51.2 ft (the array as drawn) | 15.15 m | 44 | 8 | 11.9 × 7.5 m, 956 ft² |
+
+    Kardex's heights run from 2,550 mm in whole 100 mm steps. The 36 ft row is on that grid; on it the others read
+    6.85, 8.05, 9.25 and 11.65 m, with the same tray and unit counts.
 
     Floor area is cheap next to height, so **in a 36-40 ft building, 11-13 shorter units match the tall array's
     capacity**. The cost is 3-5 more units, each with its own extractor to maintain, and a longer rail. Whether that

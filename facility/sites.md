@@ -48,13 +48,26 @@ row is the Spring Heights entry in the [site table](README.md#lease-the-short-te
 | 24 ft | 21 × 6.8 m | 5 (Millplace Park) |
 | 26-33 ft | 15-21 units | 3 (Thanksgiving Way) |
 | 32 ft | 15 × 9.2 m | 1 and 2 (Holbrook, Lewis Landing) |
-| 36 ft | 13 × 10.5 m | none in Lehi; Springville, Bluffdale, Herriman |
+| 36 ft | 13 × 10.45 m at most; 15 × 9.15 m at the height of #318's own two units since round 14 | none in Lehi; Springville, Bluffdale, Herriman |
 | about 51 ft | 8 × 15.15 m (as drawn) | none; a pit or a purpose-built high bay |
 
 So height trades against the number of units: every step down adds units, extractors to maintain and rail length,
 not a hard stop. A 32 ft Lehi building needs 15 units instead of 8. Whether that beats a pit or a high bay depends on
-Kardex's price per unit and upkeep, which draft 2 asks for. The lab floor's own two Shuttles are 3.95 m and fit
-anywhere.
+Kardex's price per unit and upkeep, which draft 2 asks for.
+
+**The lab floor's own two Shuttles are 9.15 m (30 ft) since #318's round 14** (2026-11-20), drawn under roof steel at
+10.97 m, a 36 ft building
+([`kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/kardex_height.md)):
+- **What a 9.15 m unit needs:** a room at least 9,170 mm tall (Kardex: the unit plus 20 mm), and the sprinkler
+  deflectors at 31.5 ft or higher with NFPA 13's 18 in, or 33.0 ft with ESFR's 36 in.
+- **Under 36 ft** that leaves about 1.8 m (6 ft) between a unit's top and the roof steel, for the sprinklers, the
+  high-bay lights at 10.2 m and the hydrogen heads PR #318's safety docs put within about 12 in of the deck. The cable
+  tray and the argon line go round the units' backs at 4.15-4.3 m, not over them.
+- **Under 32 ft** a 9.15 m unit fits only without ESFR. Under ESFR the tallest is 8.75 m (23 trays), and Holbrook
+  Bldg 5 lists ESFR.
+- **Lower buildings** take the lab with shorter units and fewer trays; 3.95 m fits anywhere.
+- **Kardex's grid** runs from 2,550 mm in whole 100 mm steps, so the tallest unit under 36 ft is 10.45 m (28 trays),
+  not 10.5 m. It still takes 13 units, and the other rows' counts don't change.
 
 ## Where the sites are
 

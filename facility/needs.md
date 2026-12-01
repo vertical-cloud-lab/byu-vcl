@@ -33,21 +33,23 @@ second, not the third.
 | **Electrical, running** (typical draws, all at once) | about 45 kW | about 76 kW | about 80 kW | about 134 kW |
 | **Building total, with cooling, fans, lights, offices** (ours) | about 150 kVA | about 235 kVA | about 250 kVA | about 400 kVA |
 | **Service to ask for**, with 25 % margin (ours) | **about 230 A at 480 V** (520 A at 208 V) | **about 350 A at 480 V** | about 380 A at 480 V | **about 600 A at 480 V**; ask for 800 A |
-| **400 V for the European machines** | a transformer of about 30 kVA (the rePowder) | about 110 kVA (rePowder, EOS, Meltio) | the same | about 150 kVA |
+| **Safety equipment** (PR #318's safety docs, 2026-12-01; the sum is ours) | about 25 kVA connected, 3 kW running: the emergency showers' 18 kW water heater, two sink heaters, the dock exhaust's fans, the lift's charger, detectors and alarms. About 40 A more at 480 V: **about 270 A** | about 390 A | about 420 A | about 640 A: **an 800 A allocation still covers it** |
+| **400 V for the European machines** | a transformer of about 30 kVA (the rePowder); PR #318's electrical bay draws a 480-400Y/230 V unit of 112.5 kVA, beside a 480-208Y/120 V unit of 112.5 kVA for the Shuttles, the docks and the 208 V machines | about 110 kVA (rePowder, EOS, Meltio): the same 112.5 kVA unit | the same | about 150 kVA: a bigger 400 V transformer (ours) |
 | **Heat to remove** (ours: the running load) | about 45 kW, 13 tons of cooling | about 76 kW, 22 tons | about 80 kW, 23 tons | about 134 kW, 38 tons |
 | **Argon** (ours; #318 gives no consumption) | about 5 m³ a day: one cylinder every two days, so microbulk | about 5 m³ a day, plus the EOS's flooding (up to 15-20 m³/h while it fills; use per build not published) and the Meltio cell's own three 50 L bottles | the same | about 50 m³ a day: bulk, or a 1,500 L microbulk tank refilled every 3-4 weeks |
 | **Nitrogen** | a 0.5-1.1 L/min generator for the tray docks; a dewar for a glovebox's first 2.4 m³ purge | the same | the same | the same, more docks |
 | **Other gases** | helium for the XRF (one cylinder a year); forming gas for the glovebox purifier (half a 50 L cylinder a year) | the same | the same | the same, used more |
 | **Compressed air** (ours) | about 10-15 CFM at 6-7 bar | about 25-30 CFM (the EOS takes 7 bar, 20 m³/h) | the same | about 40-60 CFM |
 | **Process cooling water** (ours) | about 25-30 kW, all from packaged chillers beside the machines | about 35-40 kW | the same | about 100 kW: worth a central loop with an outdoor chiller |
-| **Water and drains** | an eyewash and safety shower; under 100 L a week of process water (polisher, quench, EDM top-up); no process drain | the same | the same | the same, more |
-| **Solvents and liquids on site** | IPA under about 20 L (Form Wash holds most of it), mL-scale electrolytes and HNO₃, pump and hydraulic oils, the EDM's deionised water | the same | the same | more IPA (two sieve-wash modules) |
-| **Exhaust** (ours, beyond the hood's 440 CFM) | about 2,000-4,000 CFM, with matching heated make-up air | the same | the same | about 4,000-8,000 CFM |
+| **Water and drains** | **tempered water for three plumbed shower and eyewash units** (Guardian G1902) and for the drench hoses on **two hand-wash sinks**, from a dedicated heater of about 120 gal at 140 °F (18 kW at 480 V); a 4 gal point-of-use heater at each sink's own tap; **a floor drain under each shower and a drain at each sink**, trenched to the sanitary line; under 100 L a week of process water (polisher, quench, EDM top-up); no process drain | the same | the same | the same, more |
+| **Solvents and liquids on site** | **about 15-20 gal of Class IB flammable liquid**, nearly all IPA, counting stock, what is in the machines (the Form Wash's 14.4 L bucket is most of that) and waste awaiting pickup; mL-scale electrolytes and HNO₃, pump and hydraulic oils, the EDM's deionised water. One control area holds it: 120 gal, 240 in cabinets | the same | the same | about 30-35 gal of flammable liquid (two sieve-wash modules, the machining cell's IPA) |
+| **Exhaust** (ours, beyond the hood's 440 CFM) | about 2,000-4,000 CFM, with matching heated make-up air. Inside it: the tray docks' two systems, 377 CFM each, *powder* to a wet collector listed for aluminium outside the powder room's wall and *fume* to a roof fan; and a hydrogen pick-up at the roof's high point on spark-resistant fans | the same | the same | about 4,000-8,000 CFM |
+| **Detection, alarms and exits** (PR #318's safety docs) | eight O₂ monitors, one of them moving with the gas bank into the plant room; hydrogen heads within 12 in of the roof deck, 4-9 by building size, and a ppm sensor in each Shuttle's top; two personnel exits, each with a pull station, an EPO station and an exit sign; horns and strobes in every room; battery drivers in about a third of the high-bay lights; a key box | the same, and one more roof head, over the EOS | the same | the same |
 | **Lab floor** (machines and aisle, #318's own plan) | 2,371 ft² (18.8 × 10.3 m to the aisle's end) | 3,508 ft² (23.3 × 14.0 m) | about 3,900 ft² | about 7,500-9,500 ft² (ours; #332 says the plan has no room yet) |
 | **Building, with support rooms** (ours) | **about 13,000 ft²** | **about 14,000-15,000 ft²** | about 15,000 ft² | **about 20,000-25,000 ft²** |
-| **Clear height** | **about 16-18 ft**: 3.95 m Shuttles, 18 in under the sprinklers, and the cable tray and gas line #318 draws at 4.15-4.3 m | the same; the EOS needs 3.3 m to install, and the Meltio cell is 3.0-3.16 m | the same | the same, unless the trays go into the 50 ft array (51-53 ft) |
+| **Clear height** | **about 31.5 ft, or 33 ft under ESFR**: since round 14 (2026-11-20) #318 draws 9.15 m (30 ft) Shuttles, with 18 in under the sprinkler deflectors (36 in for ESFR) and the cable tray and gas line round the units' backs at 4.15-4.3 m. #318 draws a 36 ft building. Round 11's 3.95 m Shuttles needed about 16-18 ft | the same; the EOS needs 3.3 m to install, and the Meltio cell is 3.0-3.16 m | the same | the same, unless the trays go into the 50 ft array (51-53 ft) |
 | **Heaviest items** | wire EDM about 2.2-2.4 t, wanting at least 400 mm of concrete; a Shuttle with 15 loaded trays (its own mass not published) | EOS about 4.8-4.9 t; Meltio cell about 4 t | a third Shuttle | the same, more of them |
-| **Doors** | a 9 × 10 ft dock door takes the biggest one-piece item (the EDM, 2.12 × 1.97 m) | **a grade-level door about 12 ft tall** for the Meltio cell (3.0 m) and the EOS (up to 2.49 × 2.63 m) | the same | the same |
+| **Doors** | a 9 × 10 ft dock door takes the biggest one-piece item (the EDM, 2.12 × 1.97 m); **two 36 in side-hinged personnel exits, one at each end of the main aisle**, since roll-up doors don't count as exits | **a grade-level door about 12 ft tall** for the Meltio cell (3.0 m) and the EOS (up to 2.49 × 2.63 m) | the same | the same |
 | **Powder on site** | up to about 80 kg in the 753 jars when full, plus about 164 kg made a year | plus EOS powder "by the 100 kg" | the same | about 8 times the jar traffic |
 | **People** | one person on the weekday day shift (31 h a week) | the same | the same | 5-6 FTE, or 2.5-3 with crucible robots |
 | **Network** | 26 Raspberry Pi 5 camera units on PoE, 10 Gbit to every dock, about 6 GB of data a day; about 50-100 Mbit/s up for the streams (ours) | the same | more cameras | about 67 GB a day |
@@ -57,8 +59,10 @@ second, not the third.
   service has more than that, most of them two to six times. What matters is **how much of it the landlord gives our suite**: by floor area, a
   20,000 ft² suite in Holbrook Bldg 5 would get about 320 A. Ask for an allocation of 800 A, plus room for a 400 V
   transformer.
-- **Height is not a filter for the lab as #318 draws it.** It needs 16-18 ft, and every candidate has that, so height
-  only decides whether the trays can later go into a tall array.
+- **Height is a filter again for the lab as #318 now draws it.** Since round 14 (2026-11-20) its two Shuttles are
+  9.15 m (30 ft) tall, which needs about 31.5 ft clear under ordinary sprinklers and 33 ft under ESFR. The 36 ft
+  buildings take it, a 32 ft building only without ESFR, and anything lower only with shorter units and fewer trays.
+  At round 11's 3.95 m it needed 16-18 ft, which every candidate has.
 - **Area: about 13,000-15,000 ft² for #318's lab and 20,000-25,000 for ten a day,** less than the README's 20,000-40,000.
   The README is right that 20,000 ft² starts the lab, but 40,000 is only needed for an array or a second line.
 - **What does decide between buildings:**
@@ -143,6 +147,7 @@ factors.
 | A second furnace, CubXL, sieve-wash and hot frame, a third MiR unit | 12.2 | 6 | as above |
 | A bigger compressor | 4 | 2 | *ours* |
 | **Ten a day, on top of the scale-up** | **318** | **134** | not counting a bar-fed lathe for #332's 67 charge cups a day |
+| Safety equipment, on top of any version (PR #318's safety docs, 2026-12-01) | 25 | 3 | the emergency showers' tempered-water heater, 18 kW at 480 V three-phase ([`point_of_use.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md)); a 1.44 kW, 4 gal heater at each of two hand-wash sinks ([`hand-wash-sinks.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md)); the tray docks' 3 kW powder blower and 0.3 kW fume fan, which may already sit inside the fans below ([`exhausted-enclosures-combitac-exhaust.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md)); a 120 V, 20 A receptacle for the lift's charger ([`working-at-height.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md)); detectors, alarms, the EPO and emergency-light drivers (*ours*) |
 
 **The building adds its own loads** (*ours*):
 - **Cooling for the running load:** at about 1.3 kW a ton, 17-50 kW.
@@ -151,7 +156,8 @@ factors.
 - **Offices and IT:** 5-10 kW.
 
 That makes about 150, 235, 250 and 400 kVA for the four versions. With 25 % margin for the gaps and the continuous-load
-rule, that is **about 230, 350, 380 and 600 A at 480 V**.
+rule, that is **about 230, 350, 380 and 600 A at 480 V**. The safety equipment adds about 25 kVA to each, about 40 A
+with the margin: **about 270, 390, 420 and 640 A** (*ours*). An allocation of 800 A still covers ten a day.
 
 **This replaces the README's "2,000-3,000 A at 480Y/277 V for ten a day".** That was a top-down guess of 0.8-1.5 MW of
 process load, three to five times what the machines add up to. Even if every *ours* placeholder above were doubled, ten a
@@ -172,14 +178,42 @@ day would stay under 1,000 A.
 - **#318 notes** that the wire EDM is the biggest single load, and that with the Shuttles, the rePowder and the trays
   "the line needs a three-phase panel of its own" ([`notes/services.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/61dbd78/vertical-lab/notes/services.md)).
 
+**Where the transformers and panels go** (PR #318's
+[`electrical-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/electrical-safety.md),
+a layout, *ours* there):
+- **An electrical bay behind the Shuttles,** in place of rack N's bays 5 and 6, facing south:
+  - T1, a 480-208Y/120 V dry-type transformer, 112.5 kVA;
+  - LP-N and LP-S, 208Y/120 V panelboards: the 14 docks' 30 A breakers, both Shuttles, the plant and the floor machines;
+  - T2, a 480-400Y/230 V transformer, 112.5 kVA: about 30 kVA for the rePowder now, about 110 kVA with the EOS and the
+    Meltio cell;
+  - PP-4, a 400Y/230 V panelboard.
+- **Working space** (NEC 110.26): 36 in deep in front of the 208Y/120 V gear and 42 in in front of the 480 V and 400 V
+  gear, at least 30 in wide and 6.5 ft high. It is taped on the floor, it is a forbidden zone on the MiRs' map, and no
+  water, argon or air line runs in the dedicated space above it.
+- **A switchboard of 800 A or more** needs a personnel door within 25 ft of its working space, opening outwards with
+  panic hardware (NEC 110.26(C)(3)). A main switchboard sized for the 800 A ask brings that door with it.
+- **In `small-high-bay.md`'s 6,000 and 10,000 ft² layouts** the plant room takes T1, T2 and the 480 V distribution.
+- **Also on that page:** GFCI on the receptacles near the showers, at the chiller and over the EDM; the Shuttles'
+  disconnect handles brought down to about 1.5 m (NEC 404.8(A)); NFPA 70E arc-flash labels on 16 items after a
+  short-circuit and incident-energy study; and two EPO stations, one at each exit, that shunt-trip the three lab panels
+  while the exhaust, lights, O₂ monitors, fire alarm and network stay on.
+
 **Standby power** (*ours*):
-- **Each powered tray has its own UPS:** an Eaton 5PX1500, about 1,350 W.
+- **Each powered tray has its own UPS:** an Eaton 5PX1500, about 1,350 W. That makes every tray a two-source load:
+  locking off its dock leaves its outlets live, so each tray gets a TWO SOURCES label and a padlockable switch of its
+  own (PR #318's [`lockout-tagout.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md)).
 - **A building generator of about 30-60 kW** would cover:
   - the exhaust of a hazardous-materials room, which code requires on standby;
-  - the oxygen and gas alarms;
-  - the network;
+  - the high exhaust once a hydrogen alarm trips ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md));
+  - the oxygen, hydrogen and gas alarms;
+  - the network and the stream cameras, so someone remote can see the room;
   - parking the robots safely.
   - That is well under the "tens to a few hundred kW" in [`utilities.md`](utilities.md).
+- **Exit signs and emergency lights run on their own batteries,** not on the generator. Generator-fed egress lighting
+  would be an NEC Article 700 system with its own transfer switch
+  ([`egress-and-emergency-info.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)).
+- **Lockout goes downstream of the transfer switch,** or on both sources, and every panel is labelled with each source
+  that feeds it ([`lockout-tagout.md` §2.6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md)).
 
 ## 3. Gases
 
@@ -209,6 +243,25 @@ and bulk.** The argon below is *ours*, from per-run figures:
 - **Forming gas (5 % H₂):** regenerates the PureLab's purifier for up to 12 h every 120 days. One 50 L cylinder covers
   5-6 regenerations, so about half a cylinder a year.
 - **No oxygen, CO₂ or fuel gases.**
+
+**Cylinders, once the tank is in** (PR #318's
+[`gas-cylinders.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/gas-cylinders.md)):
+- **A gas bank of eight positions:** two argon cylinders on an automatic changeover as the tank's reserve (about
+  19 m³, four days of round 11), two nitrogen cylinders as the generator's buffer (about 8.6 m³ each, three first
+  purges, and no state inspection, unlike a receiver), one forming gas, and three for swaps and empties. Plus one helium
+  cylinder of 2 m³ or less on tray M.
+- **Forming gas:** 5 % H₂ in nitrogen, if Inert allows it for the purifier, is non-flammable. The argon blend is
+  flammable and would bring a hydrogen detector and an operational permit for its one cylinder.
+- **Where:** cylinders stay where the truck leaves them, in or beside receiving or a plant room on the side with the
+  grade-level door and the argon pad, and gas reaches the floor by pipe. No cylinder cart enters the MiR aisle or a
+  dock.
+- **Restraints:** two chains or straps a cylinder, at a third and two thirds of its height (IFC §5303.5.3 asks for one;
+  the site is Seismic Design Category D), caps on when not connected, FULL / IN USE / EMPTY tags, and bollards where a
+  forklift works near the bank.
+- **On the line:** an excess-flow valve where it enters the building, set well above the peak draw (about 30 m³/h for
+  ten a day), and a flexible hose loop where it meets each Shuttle.
+- **Permits:** the bank's argon and nitrogen hold about 1,300 ft³, under the 6,000 ft³ that needs one. A 1,500 L tank
+  (396 gal) is under the 500 gal outdoor cryogen limit; a 2,000 L tank is over it.
 
 **Compressed air.**
 - **Each dock carries 6 mm air at up to 15 bar.**
@@ -252,19 +305,44 @@ and bulk.** The argon below is *ours*, from per-run figures:
     - deionised water for the EDM (its tank volume isn't given; the resin is changed every 200 h);
     - DI water and 20 mL electrolyte stocks for the corrosion work.
   - **Under 100 L a week (*ours*).**
-  - **The real water need is a plumbed eyewash and safety shower,** tested weekly in #318's upkeep model, plus
-    restrooms.
+  - **The real water need is emergency water,** tested weekly, plus restrooms (PR #318's
+    [`point_of_use.md` §1.3, §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md)):
+    - **three plumbed Guardian G1902 shower and eyewash units:** at the fume hood, and one at each end of the floor, so
+      nobody crosses the robots' aisle to reach one;
+    - **two hand-wash sinks** with two-head drench hoses, at the powder area's clean side and at the people's door. A
+      3,000 ft² building needs one, since its exit is also the powder boundary
+      ([`hand-wash-sinks.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md));
+    - a cold hand spray for cooling burns beside the hood's shower, teed off before its mixing valve
+      ([`fire-blanket-burn-kit.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/fire-blanket-burn-kit.md)).
+  - **Tempered water** (ANSI Z358.1: 60-100 °F). One shower runs 20 gpm for 15 minutes: 300 gal at 85 °F, about
+    117 gal of it 140 °F water. So the showers and the drench hoses need **a dedicated heater of about 120 gal at
+    140 °F**, with 18 kW of recovery on a 480 V three-phase circuit of about 25 A, in the mechanical room. A tankless
+    unit would need about 100 kW in a Utah winter. Each sink's own tap gets **a 4 gal, 120 V point-of-use heater** and
+    an ASSE 1070 valve at about 105 °F, so no hot-water loop crosses the floor. Whether a hand sink may share the
+    emergency tempered water is a question for EHS.
+  - **The runs:** five fixture drops from overhead, run along the walls rather than over the Shuttles, and **no water
+    line over a powder station** or the Shuttles' powder trays.
 - **Drains.**
   - **No process drain:** the polisher's waste goes to a tank.
   - **Polishing slurry** wants a settling tank.
   - **No powder goes down a drain,** because fine aluminium in water makes hydrogen. The sieves are washed in IPA,
     kept as hazardous waste.
+  - **A floor drain under each shower** (three), with a trap primer, and a drain at each sink, trenched to the sanitary
+    line. ANSI doesn't ask for shower drains, but 1,100 L landing near metal powder needs somewhere to go
+    (`point_of_use.md`'s choice, *ours* there). Every sink is signed HAND WASH ONLY and takes no powder, tools or wipes with powder
+    on them. Whether floor drains are wanted at all with powder nearby is open for EHS.
+  - **Where the slab can't be cut,** a gray-water pump under a sink, discharging to a line along the wall, if the
+    plumbing official accepts it ([`hand-wash-sinks.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md)).
 - **Liquids on site.**
   - **IPA:**
     - a few hundred mL for the sieve wash, in a closed vessel under extraction, changed weekly;
     - a 65 mL jar for the EDM rinse;
     - "several litres" in the Form Wash.
-  - **Altogether under about 20 L (*ours*),** far under the code's 120 gal per control area.
+  - **Altogether about 15-20 gal of Class IB flammable liquid** at one alloy a day, counting stock, what is in the
+    machines and waste awaiting pickup, and 30-35 gal at ten a day (PR #318's
+    [`flammable-corrosive-storage.md` §1](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/flammable-corrosive-storage.md)).
+    That is far under the code's 120 gal per control area (240 in cabinets, 480 sprinklered as well). Stock goes in a
+    45 gal flammable cabinet and waste in the hood's solvent cabinet, and none of it in a VLM tray.
   - **Resin** for the Form 4s.
   - **Weck's reagent,** in 100 mL batches.
   - **Electrolytes:** 1 M and 2 % HNO₃, and artificial seawater, all in mL.
@@ -296,12 +374,25 @@ and bulk.** The argon below is *ours*, from per-run figures:
   - the sieving cell's downdraft enclosure and the wash module's hood;
   - spraying the crucibles with boron nitride, "under extraction";
   - the DED's exhaust;
-  - the Shuttles' ventilation, if ducted out.
+  - the Shuttles' ventilation, if ducted out;
+  - **the tray docks' exhaust** (PR #318's
+    [`exhausted-enclosures-combitac-exhaust.md` §5-6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md)):
+    160 m³/h (94 CFM) a tray, through a dock of its own beside each CombiTac, in two systems that never mix. *Powder*
+    trays drop down the Shuttles' columns to a floor header and a wet collector listed for aluminium, outside on the
+    exterior wall by the powder room: 640 m³/h (377 CFM) at about 5.8 kPa, on a 3 kW spark-resistant blower. *Fume*
+    trays go to their own fan above the roof, 640 m³/h at about 0.9 kPa;
+  - **a hydrogen pick-up at the roof's high point,** on spark-resistant fans proven by airflow switches, which run at
+    full speed on a hydrogen warning ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)).
   - **#318 gives a flow only for the hood.** About 2,000-4,000 CFM in all for round 11, and 4,000-8,000 for ten a day
-    (*ours*), each with matching make-up air, heated by gas in winter.
+    (*ours*), each with matching make-up air, heated by gas in winter. The docks' 750 CFM is inside that.
 - **Humidity and cleanliness:**
   - powder kept at about 25 % RH in a dehumidified room;
-  - the atomizer's enclosure with its own dehumidifier and ducting, as in CB 154.
+  - the atomizer's enclosure with its own dehumidifier and ducting, as in CB 154;
+  - **so humidity can't be the static control** (PR #318's
+    [`powder-grounding-bonding.md` §7](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/powder-grounding-bonding.md)):
+    below about 30 % RH most surfaces insulate (NFPA 77). Bonding, conductive containers, footwear and **a
+    static-dissipative floor under 10⁸ ohm** do the work. The floor costs about $8,000-21,000 for the powder side, or
+    nothing if the bare slab already measures under 10⁸ ohm.
 - **Vibration:**
   - the SEM and the nanoindenter are vibration-sensitive, and the extractor moves trays past them;
   - FANUC wants 2 µm or less at 10-20 Hz under the EDM.
@@ -334,8 +425,33 @@ So:
   - a 1,450 mm MiR corridor, a 1,800 mm pivot, and turns only at gaps between machines;
   - 864 mm of clear floor in front of a Shuttle to pull a tray out;
   - the chargers' 550 mm to each side and 2.8 m in front.
+- **The safety equipment fits inside these figures** (PR #318's safety docs, 2026-12-01; *ours*: about
+  21 m² (36 m² with #452's units and their clear floor) of fixtures on the lab floor, and 50-62 m² (0-9 m² at 3,000 ft²) of rooms and bays):
+  - on the lab floor: a 36 in square kept clear at each of the three showers, 30 × 48 in in front of each sink, the
+    cabinets and the PPE and spill stations;
+  - the electrical bay takes rack N's bays 5 and 6, and each personnel exit takes one bay of the side racking;
+  - a 4.5 × 3.0 m viewing bay for visitors, on floor no robot uses;
+  - the gas bank (about 2.2 m of wall) and the showers' water heater go in the mechanical room;
+  - the lift parks in receiving, on about 2.4 × 3.6 m;
+  - a break room of about 100 ft² (170 ft² at ten a day) and a visitor gallery of 200-260 ft² fit in the 1,980 ft² of
+    offices, control room and gallery. **The gallery has to touch the lab floor's west end** and look down the aisle.
+    [`footprint.py`](footprint.py) draws it in the south-west office block, about 70 ft from the floor, while the
+    floor's west end faces the mechanical room: swap them
+    ([`visitors.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/visitors.md)).
 
 ## 7. Ceiling height
+
+**Since round 14 (2026-11-20) #318 draws taller Shuttles, so the 16-18 ft below is round 11's.** The two units are now
+9.15 m (30 ft 0.2 in) under roof steel at 10.97 m, a 36 ft building
+([`notes/kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/kardex_height.md)):
+- **A 9.15 m unit needs** a room at least 9,170 mm tall (Kardex: the unit plus 20 mm), and **31.5 ft to the sprinkler
+  deflectors** under NFPA 13's 18 in, or **33.0 ft** under ESFR's 36 in.
+- **Under 36 ft** that leaves about 1.8 m (6 ft) between a unit's top and the roof steel. #318 hangs its high-bay
+  lights there at 10.2 m, and PR #318's safety docs put hydrogen heads within about 12 in of the deck, in the joist bay
+  over each cluster of sources ([`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)).
+- **Under 32 ft** a 9.15 m unit fits only without ESFR: under ESFR the tallest is 8.75 m.
+- **The cable tray and the argon line** no longer pass over the Shuttles. They jog round the units' backs at 4.15-4.3 m,
+  with a flexible hose loop where a line meets a unit ([`gas-cylinders.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/gas-cylinders.md)).
 
 - **#318 never states a ceiling height.** It draws:
   - the Shuttles at 3.95 m, Kardex's tallest step under #53's 13 ft;
@@ -434,14 +550,19 @@ question, not how landlords allocate, but a multi-tenant building's 4,000 A is f
 
 ### Height
 
-The lab as drawn needs about 16-18 ft. Every candidate has that:
-- **Most have 24-36 ft.**
-- **1657 N State St (17-18 ft)** is the tightest, workable if the cable trays and ducts go between the Shuttles rather
-  than over them.
-- **Provo Manufacturing** has 25 ft only in part of the building.
+Round 11's lab needed about 16-18 ft, and every candidate has that. **Since round 14 #318 draws 9.15 m Shuttles,
+which need about 31.5 ft clear, or 33 ft under ESFR** ([§7](#7-ceiling-height)):
+- **The 36 ft buildings take them:** Springville, Bluffdale, Herriman.
+- **The 32 ft buildings take them only without ESFR,** and Holbrook Bldg 5 lists ESFR. Under ESFR the tallest unit
+  there is 8.75 m.
+- **Lower buildings take the lab with shorter units and fewer trays;** 3.95 m fits anywhere.
+  - **1657 N State St (17-18 ft)** is the tightest, workable if the cable trays and ducts go between the Shuttles
+    rather than over them.
+  - **Provo Manufacturing** has 25 ft only in part of the building.
 
-So height decides only whether the trays could one day go vertical: the 50 ft array, or 13-15 shorter units in a
-32-36 ft building ([height table](README.md#height)). It no longer rules anything out for the lab #318 shows.
+So height decides how many trays the same floor holds: two 9.15 m units hold 48 by `footprint.py`'s slot rule, against
+14 at 3.95 m. The array's 352 trays would take 15 units of 9.15 m, or 13 of 10.45 m at most under 36 ft
+([height table](README.md#height)).
 
 ### Area
 
@@ -518,10 +639,13 @@ So height decides only whether the trays could one day go vertical: the 50 ft ar
 | The glovebox's, the ThermoFlex's, the N₂ generator's and the 3119-608 chamber's electrical input | the makers | |
 | The amps allocated to a suite, the transformer's size, room for a 400 V transformer | the landlord or broker | drafts 1, 11 |
 | Argon at about 5, then 50 m³ a day: cylinders, microbulk or bulk | a gas supplier | draft 6 |
+| The safety questions: a hand sink on the emergency tempered water; floor drains near powder; the H powder room's doors; hydrogen heads at 36 ft; an EPO; anything over the Shuttles' roofs | BYU EHS, the fire marshal, a fire-protection engineer | the last section of each of PR #318's [safety docs](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety) |
 
-**Two things #318 doesn't cover that a building would:**
-- **No oxygen-depletion monitoring** for its argon and nitrogen. #318 mentions room O₂ sensors only for the hot isostatic
-  press it rejected.
+**What #318 didn't cover that a building would, and where it stands:**
+- **Oxygen-depletion monitoring is now in #318:** eight PureAire O₂ monitors at the argon and nitrogen users and stores
+  ([`notes/safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/safety.md)). The
+  manifold's monitor moves with the gas bank into a plant room, where one argon cylinder emptying can take the bottom
+  2 m of a 20 × 18 ft room to about 18 % O₂ ([`gas-cylinders.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/gas-cylinders.md)).
 - **No registration of the X-ray instruments** (the MiniFlex XRD and the S2 PUMA XRF). Utah registers X-ray machines
   through DEQ's Division of Waste Management and Radiation Control. Whether benchtop analytical units need it was not
   checked here.

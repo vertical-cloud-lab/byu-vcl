@@ -39,13 +39,17 @@ would settle each point.
   - **CFATS** would cover 100 lb of aluminium powder, but it has lapsed since 2023.
 - **Safety systems ([§3](#3-safety-systems-wed-build-in)).**
   - **For the powder:** a powder room on an exterior wall, inerted handling, dust collection outside, grounding, and
-    Class D extinguishers and dry sand, never water.
-  - **For the gases:** oxygen monitors, and the array's own gas suppression (argon rather than nitrogen where trays hold
-    magnesium).
-  - **For the rest:** robot guarding and emergency stops, standby power for exhaust and alarms, and remote alarms that
-    put the lab in a safe state.
+    Class D extinguishers and dry sand, never water. Hydrogen detection wherever wet powder can occur.
+  - **For the gases:** oxygen monitors, a restrained gas bank, and the array's own gas suppression (argon rather than
+    nitrogen where trays hold magnesium).
+  - **For people:** three emergency showers on tempered water, hand-wash sinks at the powder exits, two personnel exits
+    with emergency lighting, a pull station and an emergency power-off at each, a break room outside the lab zone, and
+    a visitor gallery behind glass.
+  - **For the rest:** robot guarding and emergency stops, lockout points, standby power for exhaust and alarms, and
+    remote alarms that put the lab in a safe state.
 - **The ideal 20,000 ft², 36 ft building ([§4](#4-what-else-to-look-for-in-a-building)).**
-  - **36 ft is enough:** 13 shorter Shuttles hold the same 352 trays.
+  - **36 ft is enough:** 13 shorter Shuttles of 10.45 m hold the same 352 trays, or 15 at the 9.15 m #318 now draws
+    its own two units at.
   - **Then, roughly in order:** zoning that names R&D; **an end unit or a freestanding building** with a long exterior
     wall and a yard; **about 800 A at 480 V** for our space already in ([`needs.md`](needs.md#power)); a **conventionally reinforced slab** we may cut, not a
     post-tensioned one; a **steel roof** that can carry fans; a documented ESFR system with fire flow to spare; a site
@@ -147,20 +151,41 @@ inspectors**. Consensus standards (NFPA, ANSI) come in through the codes, or as 
 
 - **Hazard communication (1910.1200), not only the lab standard.** The lab standard (1910.1450) covers only "laboratory
   use": lab-scale containers, many chemicals, not part of or simulating a production process. Atomizing, printing, bulk
-  powder and bulk gases fall under hazard communication: SDSs, labels and training. The etching and polishing bench may
-  count as a laboratory, which needs a chemical hygiene plan, as CB 154 has
-  ([1910.1450](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450)).
+  powder and bulk gases fall under hazard communication: SDSs, labels and training. The two hoods, the electrolytes,
+  the doser's charges, the characterization and metallography trays and resin printing count as a laboratory, which
+  needs a chemical hygiene plan, as CB 154 has
+  ([1910.1450](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450)). One plan for the whole
+  floor can be both: the chemical hygiene plan for those stations and the written hazard communication program for the
+  rest ([`chemical-hygiene-plan.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/chemical-hygiene-plan.md)).
 - **Combustible dust:** OSHA's Combustible Dust National Emphasis Program (CPL 03-00-008, 2023-01-30) covers
   aluminium powder handling ([OSHA](https://www.osha.gov/combustible-dust/enforcement)). Housekeeping (1910.22) is
   where dust build-up is cited.
 - **Confined spaces (1910.146):** a pit where argon can pool below 19.5 % oxygen is probably a permit-required confined
   space, needing a permit, an attendant and a rescue plan for every entry. Better to design it out.
 - **Lockout/tagout (1910.147):** a written energy-control procedure for every robot, Shuttle, wire EDM, atomizer and
-  printer.
-- **Respirators (1910.134):** if anyone wears one for powder handling or filter changes, a written program, medical
-  evaluation and fit testing.
+  printer, about 40 of them from one template. New machines must accept a lock, so the gaps go into the purchase
+  specs: a padlockable switch on each tray's UPS, which keeps a pulled tray live for 19-360 minutes, and an isolation
+  board per Shuttle at floor level ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md)).
+- **Respirators (1910.134):** required, not voluntary, for the tasks that open a powder path, since the atomizer SOP
+  already asks for a full-face P3. So a written program, medical evaluation and an annual fit test for two or three
+  wearers, best as an annex to BYU's or the U's program
+  ([`respiratory-protection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/respiratory-protection.md)).
 - **Exposure limit:** aluminium metal dust, 15 mg/m³ total and 5 mg/m³ respirable, 8-hour average
-  ([Table Z-1](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TABLEZ-1), snippet).
+  ([Table Z-1](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TABLEZ-1), snippet). ACGIH's
+  TLVs bind first: aluminium 1 mg/m³ respirable, and for some alloys manganese or copper before aluminium. A baseline
+  survey by an industrial hygienist costs about $25,000. Noise probably stays under 1910.95's 85 dBA trigger, and the
+  survey settles it ([`exposure-monitoring.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exposure-monitoring.md)).
+- **Eyewash and showers (1910.151(c)):** where corrosives are handled: at the fume hood, for Weck's reagent
+  ([`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md)).
+- **Sanitation (1910.141(g)):** no eating, drinking or food storage in the lab zone, so a break room outside it
+  ([`cold-storage-and-food.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/cold-storage-and-food.md)).
+- **Exit routes (1910.36-1910.37):** kept clear, so no robot parks, waits or charges in one
+  ([`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)).
+- **Walking-working surfaces and aerial lifts (1910 subpart D, 1910.67):** ceiling work at 36 ft from a rented scissor
+  lift, with training, a barricade the robots respect, and a second person on the floor for rescue
+  ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md)).
+- **Electrical (1910.303(g)(1), 1910.332):** working space kept clear in front of panels, and only trained, qualified
+  people working on them ([`electrical-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/electrical-safety.md)).
 
 ## 3. Safety systems we'd build in
 
@@ -186,10 +211,11 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
 | Build in | Why, and the source |
 |---|---|
 | **A powder room on an exterior wall**, behind fire barriers. Below the quantity limits it is one of up to four control areas on the ground floor, with 1-hour barriers; above them it becomes a Group H-2 or H-3 room | IFC §5003.8.3 and Table 5003.8.3.2 ([UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/50/hazardous-materials-general-provisions)); H-room rules in [README](README.md#codes-that-decide-the-building). The figure already puts it on an outside wall |
+| **The powder room's doors and fittings.** As an H room, every point within 25 ft of a door: `small-high-bay.md`'s 440 ft² room manages with one door if it is about 30 × 15 ft, and its 1,008 ft² room needs two. Doors that swing out, with panic hardware, and an emergency alarm outside each. On its clean side, a hand-wash sink and a respirator cabinet. Inside, a hydrogen head at its ceiling over the stock and a ducted balance enclosure for weighing by hand; no fridge and no lift | IBC Table 1006.2.1, §1010.1.2.1, §1010.2.9; IFC §5004.9 ([`egress-and-emergency-info.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)); PR #318's [`hand-wash-sinks.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md), [`respiratory-protection.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/respiratory-protection.md), [`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md) |
 | **Open powder only inside inerted enclosures** (gloveboxes, the atomizer's argon chamber) or under local exhaust | SDS: avoid dust clouds; IFC chapter 22 ([README](README.md#codes-that-decide-the-building)) |
-| **Dust collectors outside the building**, or a listed wet-type collector indoors. Explosion venting or isolation on a dry collector. A wet collector interlocked so the process can't run without exhaust and water, and its sump vented for hydrogen when it stops | IFC chapter 22 ([README](README.md#codes-that-decide-the-building)); AA F-1 pp. 4-6 |
+| **Dust collectors outside the building**, or a listed wet-type collector indoors. Explosion venting or isolation on a dry collector. A wet collector interlocked so the process can't run without exhaust and water, and its sump vented for hydrogen when it stops. For #318: the powder trays' dock exhaust, 640 m³/h, down the Shuttles' columns to a DN100 floor header, through a passive isolation flap valve where it leaves the building, to a wet collector listed for aluminium on the exterior wall by the powder room, used for aluminium only | IFC chapter 22 ([README](README.md#codes-that-decide-the-building)), §2203.3.1.1; AA F-1 pp. 4-6; [`exhausted-enclosures-combitac-exhaust.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md) |
 | **Housekeeping:** no more than 1/32 in of dust on any surface, cleaned with a vacuum built for combustible metal dust. Never compressed air, and never an ordinary shop vacuum | IFC chapter 22; SDS; AA F-1 p. 7 |
-| **Ignition control:** every conductive part bonded and grounded, a static-dissipative floor and antistatic clothing, electrical gear rated for the area classification, non-sparking tools, hot-work permits | IFC chapter 22 and NFPA 70 ([README](README.md#codes-that-decide-the-building)); SDS; AA F-1 pp. 4, 6 |
+| **Ignition control:** every conductive part bonded and grounded, a static-dissipative floor and antistatic clothing, electrical gear rated for the area classification, non-sparking tools, hot-work permits. In numbers: metal bonds 10 ohm or less, any conductor 1 megohm or less to ground, people 10⁶-10⁸ ohm through footwear and floor, the floor under 10⁸ ohm. Conductive, covered containers for every aluminium lot, and bonds read after each robot or tray movement. Humidity is no help at 25 % RH | IFC chapter 22 and NFPA 70 ([README](README.md#codes-that-decide-the-building)); SDS; AA F-1 pp. 4, 6; NFPA 77, NFPA 484 (2015) 12.4.1.4 and NFPA 660 ([`powder-grounding-bonding.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/powder-grounding-bonding.md)); hot work, IFC chapter 35 and NFPA 51B ([`fire-blanket-burn-kit.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/fire-blanket-burn-kit.md)) |
 | **Fire-fighting:** Class D extinguishers, and covered bins of dry sand (finer than 20 mesh) with long non-sparking shovels. No water, CO₂ or Halon on powder. NFPA 704 signs at the room, with the W symbol for water-reactive | IFC §906.3.4, which points to NFPA 10 ([UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/9/fire-protection-and-life-safety-systems)), and §5003.5 for NFPA 704 signs ([UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/50/hazardous-materials-general-provisions)); SDS; AA F-1 p. 7 |
 | **A pre-plan with the fire department.** AA F-1 warns that outside firefighters "cannot be expected to be trained" for metal-dust fires, and a hose stream on powder raises a dust cloud and makes hydrogen | AA F-1 p. 7 |
 | **Explosion control** (deflagration venting or prevention) for an H room, and **standby power** for its exhaust, alarms and detection | [README](README.md#codes-that-decide-the-building); IFC §5004.7, which points to §1203 |
@@ -204,6 +230,13 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
   [vertical-lab README](https://github.com/vertical-cloud-lab/byu-vcl/blob/cc31ddc/vertical-lab/README.md) records).
 - **Wet sludge and polishing slurry** kept in vented containers and settled before anything reaches a drain
   ([`utilities.md`](utilities.md)).
+- **Hydrogen detection where wet powder can occur,** recommended, since no code found requires it
+  ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)):
+  %LEL heads within about 12 in of the roof deck, one over each cluster of sources (4-9 by building size), and a ppm
+  sensor in the top of each Shuttle, whose chilled-water docks sit beside trays of powder. A warning at 10 % of the
+  LEL runs the high exhaust at full speed, shuts that Shuttle's chilled water and stops its docking. An alarm at 25 %
+  (IFC §916.8's default) cuts its power from outside the unit and sends people out. Leak sensors at each Shuttle's
+  riser shut its water before hydrogen can form.
 
 ### Argon and nitrogen: running out of oxygen
 
@@ -216,7 +249,12 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
   ([§2](#2-safety-regulations-who-regulates-what)). Better not to have one, which is one more reason for the shorter
   units under 36 ft.
 - **The bulk tank outside**, at the code's setbacks, with relief valves, an emergency shut-off where the line enters the
-  building, labelled piping, and every cylinder chained (IFC §5303.5.3, [README](README.md#codes-that-decide-the-building)).
+  building, an excess-flow valve behind it, labelled piping, and every cylinder chained (IFC §5303.5.3, [README](README.md#codes-that-decide-the-building)).
+- **Indoors, a gas bank of eight positions** where the truck leaves the cylinders (reserve argon, the N₂ generator's
+  buffer, forming gas, swaps). Two chains a cylinder at a third and two thirds of its height, caps on, FULL / IN USE /
+  EMPTY tags, bollards near forklifts, and no cylinder cart in the robots' aisle. A plant room holding the bank gets its
+  own O₂ monitor 12 in up, alarming at the door. Forming gas as 5 % H₂ in nitrogen keeps the lab free of flammable gas
+  ([`gas-cylinders.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/gas-cylinders.md)).
 - **The array's own gas suppression** floods its units on a fire. It needs a pre-discharge alarm and a lockout for
   maintenance. Kardex's ENGEL system uses nitrogen. **Trays holding magnesium powder are an exception:** burning
   magnesium reacts with nitrogen and CO₂, and only argon makes an inert blanket
@@ -229,7 +267,16 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
   on ESFR heads and obstructions.
 - **The array:** its own suppression (above), aspirating smoke detection inside the units, and automatic shut-down on
   fire detection or sprinkler flow, plus a manual emergency stop (IFC §3209, [README](README.md#codes-that-decide-the-building)).
-- **A fire alarm monitored round the clock,** reporting into the lab's own dashboard as well.
+- **A fire alarm monitored round the clock,** reporting into the lab's own dashboard as well. Its lab side
+  ([`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)):
+  a pull station inside every exit, horns and strobes in every room, and a relay that switches every light on, starts
+  the MiR fleet's evacuation zones so every robot leaves the exit routes, and has each Shuttle put its tray away and
+  close its shutter. Nothing restarts without a person on site.
+- **Exits and emergency information:** two 36 in side-hinged personnel exits at the ends of the main aisle (the dock and
+  grade-level doors don't count), routes that never pass through the powder room or receiving, battery drivers in about
+  a third of the high-bay lights and an exit sign inside each exit, evacuation maps and door cards at the doors, an
+  assembly point at least 100 ft out, a wired phone that dials 911, and a key box with a pre-plan for the fire
+  department.
 
 ### Robots and machines
 
@@ -254,12 +301,25 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
 - **Ducted fume hoods.** The lab already dropped Keller's reagent (it contains HF) for Weck's reagent, an HF-free tint
   etch ([vertical-lab README](https://github.com/vertical-cloud-lab/byu-vcl/blob/cc31ddc/vertical-lab/README.md)).
 - **IPA in flammable-liquid cabinets,** well under its 120 gal limit per control area
-  ([README](README.md#codes-that-decide-the-building)).
-- **Eyewash stations and safety showers** (the SDS asks for them), spill kits, and a waste accumulation area.
+  ([README](README.md#codes-that-decide-the-building)): about 15-20 gal on hand, 30-35 at ten a day, in a 45 gal
+  cabinet and the hood's solvent cabinet, and none in a VLM tray. Weck's reagent and its oxidizer in a cabinet of their
+  own, apart from the acids ([`flammable-corrosive-storage.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/flammable-corrosive-storage.md)).
+- **Eyewash stations and safety showers** (the SDS asks for them): three plumbed combination units on tempered water,
+  one at the fume hood and one at each end of the floor, and hand-wash sinks with drench hoses at the powder exits
+  ([`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md),
+  [`hand-wash-sinks.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md)).
+  Spill kits, and a waste accumulation area.
+- **No food or drink in the lab zone** (1910.141(g)), a break room outside it, and a lab fridge listed for flammable
+  storage if anything flammable is kept cold ([`cold-storage-and-food.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/cold-storage-and-food.md)).
 
 ### Electrical and seismic
 
 - **An arc-flash study and labels** (NFPA 70E) once the switchboard is in, and ground-fault protection near water.
+  For #318 ([`electrical-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/electrical-safety.md)):
+  the transformers and panels in an electrical bay with NEC 110.26 working space kept off the robots' map, GFCI at the
+  receptacles beside the showers, the chiller and the EDM, the Shuttles' disconnect handles at about 1.5 m, a TWO
+  SOURCES label on every tray with a UPS, and two emergency power-off stations at the exits that cut process power
+  while the exhaust, lights, O₂ monitors, fire alarm and network stay on.
 - **Everything tall anchored:** the Shuttles, racks, tanks and cylinders. The code requires shelving for hazardous
   materials to be braced and anchored to the IBC's seismic rules (IFC §5003.9.9), and the site is Seismic Design
   Category D ([README](README.md#codes-that-decide-the-building)).
@@ -272,13 +332,19 @@ A cloud lab's own safety rules, beyond the code:
 - **Alarms go to people on call** (oxygen, smoke, gas, dust collector, power) and to the lab's dashboard. The stream
   cameras let someone look before anyone walks in.
 - **Every alarm drives a safe state:** stop atomizing, close the gas valves, park the robots, keep the exhaust running.
-- **Someone reachable round the clock** when it runs lights-out, and a key box for the fire department.
+- **Someone reachable round the clock** when it runs lights-out, and a key box for the fire department. #318 has
+  neither an on-call rota nor a camera that sees a door yet. A remote operator who sees an alarm touches nothing, looks
+  at the cameras and calls the lab's own local dispatch centre, since 911 from another city reaches that city's
+  ([`egress-and-emergency-info.md` §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)).
 
 ## 4. What else to look for in a building
 
 **36 ft clear is enough.** Gage's contact at Newmark Mountain West says 36 ft is usually the most these buildings
-offer, which matches #344: nothing near BYU is listed taller. Under 36 ft the array becomes 13 Shuttles at 10.5 m
-instead of 8 at 15.15 m, for the same 352 trays on about 1,700 ft² ([README](README.md#height)). And 20,000 ft² holds
+offer, which matches #344: nothing near BYU is listed taller. #318 now draws its own two Shuttles 9.15 m tall under
+36 ft ([`needs.md` §7](needs.md#7-ceiling-height)), which needs the sprinkler deflectors at 31.5 ft or higher (33 ft
+under ESFR) and leaves about 6 ft to the roof steel. Under 36 ft the array becomes at most 13 Shuttles of 10.45 m
+instead of 8 at 15.15 m, for the same 352 trays on about 1,700 ft², or 15 on about 1,900 ft² at the lab's own 9.15 m
+([README](README.md#height)). And 20,000 ft² holds
 the #318 floor, the array and the support rooms ([README](README.md#floor-area)). So height and area are settled, and
 the rest decides between buildings.
 
@@ -291,12 +357,14 @@ Roughly in order of how hard each is to change later:
 | **Power** | About 800 A at 480 V allocated to our space, already in, with room for a 480-400 V transformer ([`needs.md`](needs.md#2-electricity)) | Switchgear and transformers take 30-80 weeks ([README](README.md#3-renovate-or-build), [`utilities.md`](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)) | the switchboard's nameplate |
 | **The slab** | Conventionally reinforced, at least 6-7 in, and **not post-tensioned**, with the landlord's consent to cut it | We'd cut trenches for drains and conduit, and pour thicker footings under the Shuttles and the wire EDM. Post-tensioned tendons are stressed to 30,000 psi or more and a cut one "recoils violently"; ground-penetrating radar is the reliable way to find them ([GPRS](https://www.gp-radar.com/article/how-to-safely-saw-or-drill-into-concrete-in-post-tensioned-slabs)) | the structural drawings, warning stamps at the slab edge, a GPR scan |
 | **The roof** | Steel joists and metal deck (Type IIB), able to carry exhaust fans and make-up air units, or ground space for them | Warehouse roofs usually can't carry heavy lab equipment, so new columns may be needed ([BD+C](https://www.bdcnetwork.com/3-key-considerations-when-converting-warehouse-laboratory)). A panelized wood roof (Type IIIB) is about 15 % cheaper to build and so common ([WoodWorks](https://www.woodworks.org/resources/why-consider-panelized-wood-roof-system-for-commercial-buildings/), snippet), and adds fuel overhead. It barely changes how big an H room may be: IBC Table 506.2 (the 2021 edition, as Washington prints it) allows 7,000 ft² of H-2 in either type, and 14,000 or 13,000 ft² of H-3 ([WAC 51-50-0506](https://lawfilesext.leg.wa.gov/law/WACArchive/2022/pdf/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2050%20%20CHAPTER/WAC%20%2051%20-%2050%20-0506.pdf), snippet) | the drawings; a structural engineer's roof check |
+| **Roof access** | A roof ladder or hatch with a ladder safety system and a rail, and room for rooftop units 15 ft from the edge | Fans and make-up air units are serviced on the roof, monthly to yearly. A fixed ladder over 24 ft needs a ladder safety system (1910.28(b)(9)), and rooftop units go 15 ft from an unguarded edge (1910.28(b)(13)). Adding them costs about $2,000-5,000 ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md)) | the tour |
 | **Sprinklers and water** | A documented ESFR system, enough fire flow at the street, and riser capacity for new branch lines | ESFR heads are sensitive to anything under them. Ducts and cable trays wider than 24 in in higher-hazard areas need sprinklers beneath (NFPA 13-2025 §14.2.10.3, per [MeyerFire](https://www.meyerfire.com/daily/sprinklers-reqd-for-large-ducts-gt31-below-esfr), a forum reading); open mezzanines over 4 ft wide need sprinklers below and a water shield ([PHC Pros](https://phcppros.com/articles/11344-are-esfr-sprinklers-ok-part-ii-obstructions)); and where ESFR meets ordinary sprinklers, a 2 ft draft curtain ([quick reference](https://a-us.storyblok.com/f/1014675/x/1550ab1ef8/obstructions-esfr-quick-reference-3.pdf), snippet). Lab rooms with their own ceilings will very likely need their own heads (not confirmed) | the sprinkler drawings and hydraulic placard; the fire flow from the city |
 | **Geology** | Outside the mapped surface-fault-rupture and high-liquefaction areas, with a geotechnical report | Tall, heavy Shuttles on a slab. The Wasatch fault's Provo and Salt Lake City segments meet at Point of the Mountain (Bluffdale, Draper) in a network of surface traces ([Frontiers 2021](https://www.frontiersin.org/articles/10.3389/feart.2021.607018), snippet). Liquefaction is likeliest along rivers and the lake shore ([UGS PI-28](https://ugspub.nr.utah.gov/publications/public_information/pi-28.pdf), snippet). Draper and Provo have geologic-hazard ordinances (snippets) | the [UGS Geologic Hazards Portal](https://geology.utah.gov/apps/hazards/) at the address |
 | **Environmental history** | A clean Phase I environmental site assessment | Under EPA's All Appropriate Inquiries rule (40 CFR 312) and ASTM E1527-21, a Phase I done before acquiring is what protects a buyer from an earlier owner's contamination under CERCLA ([EPA](https://www.epa.gov/brownfields/brownfields-all-appropriate-inquiries)). For a tenant it records the baseline, so we aren't blamed for it at the lease's end ([Mintz](https://www.mintz.com/insights-center/viewpoints/2016-02-life-sciences-lease-marathon-not-sprint), [Torys](https://www.torys.com/en/our-latest-thinking/publications/2022/07/strategies-for-life-science-leasing)) | a Phase I before signing |
 | **Neighbours** | Industrial neighbours; no food, childcare or homes in the building | A lab wants protection from other tenants' materials ([Mintz](https://www.mintz.com/insights-center/viewpoints/2016-02-life-sciences-lease-marathon-not-sprint)), and neighbours are who complains about fans at night | the tour |
-| **Columns, doors, docks** | 50 ft or more between columns; two dock-high doors and one grade-level door of at least 14 × 16 ft | Robot paths and the array's rows; the EOS and the Meltio cell arrive whole ([README](README.md#everything-else-a-building-has-to-provide)) | the listing |
-| **Office and restrooms already built** | About 1,500-2,500 ft² (*estimate*) | Saves part of the fit-out | the tour |
+| **Columns, doors, docks** | 50 ft or more between columns; two dock-high doors and one grade-level door of at least 14 × 16 ft; **personnel doors at both ends of the floor**, or walls they can be cut into | Robot paths and the array's rows; the EOS and the Meltio cell arrive whole ([README](README.md#everything-else-a-building-has-to-provide)). Roll-up doors don't count as exits, and from about 6,000 ft² the code wants two side-hinged ones ([`egress-and-emergency-info.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)) | the listing; the floor plan |
+| **Office and restrooms already built** | About 1,500-2,500 ft² (*estimate*), with the restroom core's wet wall near the lab's exit | Saves part of the fit-out. A built office makes the break room without a new room-in-a-room under the 36 ft roof, and a wet wall saves trenching the slab for the exit's hand-wash sink and the break room's sink ([`cold-storage-and-food.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/cold-storage-and-food.md), [`hand-wash-sinks.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hand-wash-sinks.md)) | the tour |
+| **A view for visitors** | A wall at one end of the main aisle where a glazed gallery can stand, outside the lab | Most visitors see the lab from behind glass, with no PPE. The glazing is safety glazing, and fire-rated if that wall is a fire barrier: about $8,000-14,000, or $26,000-53,000 rated ([`visitors.md` §3, §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/visitors.md)) | the floor plan |
 | **Utilities an earlier tenant left** | A gas pad, compressed-air lines, a generator, exhaust fans | [`utilities.md`](utilities.md#5-what-to-look-for-on-a-tour) | the tour |
 | **Location** | Within about 30 minutes of BYU, near I-15 and a FrontRunner station, with two fibre carriers | Students and staff commute; a cloud lab needs its network ([`utilities.md`](utilities.md)) | a map |
 
