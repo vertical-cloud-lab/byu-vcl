@@ -43,7 +43,7 @@ Files:
   - the chargers' and the fume hood's junction boxes, 1.4 m and 0.7 m from the hood's emergency shower;
   - the ICP-MS station's receptacles, beside its shower;
   - a new receptacle box for the chiller, compressor and N₂ generator between the Shuttles;
-  - the box over the wire EDM's tank;
+  - the junction box over the wire EDM;
   - the polisher and quench branches on tray F.
 
   The NEC requires GFCI only on circuits of 150 V or less to ground, so the 480 V and 400 V machines would need
@@ -64,7 +64,8 @@ Files:
   dock contactor boxes.
 - **Stored energy ([§5](#5-stored-energy-the-trays-upss-and-the-lithium-ion-batteries)).** Every powered tray has
   **two sources**: the dock, and its own lithium UPS. Pulling a tray or locking off its breaker leaves its outlets live.
-  So each tray gets a TWO SOURCES label, and the lockout procedure turns off the UPS and disconnects its battery.
+  So each tray gets a TWO SOURCES label, and the lockout procedure turns the UPS off (and disconnects its battery
+  for work on the UPS itself).
 - **Lithium-ion.** The MiR packs charge on the three south-row chargers, outside every powder zone. Batteries inside
   their own equipment are exempt from the fire code's battery-storage section (IFC §320); spare and spent ones are not.
   Applying IFC §309's charging rules costs little:
@@ -74,7 +75,8 @@ Files:
 - **Li-ion fire guidance.** Water cools a lithium battery fire, but water is never used on the aluminium powder. So a
   battery fire means evacuating and calling the fire department, and the pre-plan has to say where the batteries are.
 - **EPO ([§6](#6-emergency-power-off)).** No code was found that requires one here. We recommend two, at the exits,
-  hard-wired to shunt trips on the three lab panels and to the tray UPSs' remote-off inputs. Life safety stays on:
+  hard-wired to shunt trips on the three lab panels and, if they have them, the tray UPSs' remote-off inputs. Life
+  safety stays on:
   exhaust, lights, O₂ monitors, the fire alarm and the network. The MiRs run on batteries, so their own stops stop
   them.
 - **Cords and power strips ([§7](#7-extension-cords-and-power-strips)).**
