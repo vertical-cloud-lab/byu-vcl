@@ -13,3 +13,5 @@ __pycache__/
 out/mp4/vertical_lab_longform.mp4
 # round 16: this pass's renders (render_r16.py), and round 15's clips recovered from its YouTube copy
 out/r16/
+# round 17: the safety batch's renders (render_r17.py), the long-form's first choice before round 16's recovered clips
+out/r17/
