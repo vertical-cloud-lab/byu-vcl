@@ -14,6 +14,14 @@ the floor machines apart; show both in the segment with a line in the narration;
 Issue 407 (is the vertical lab worth it?) can take its figures from here and from `out/floorspace/layouts.json`
 (`capacity`).
 
+Sterling, on PR 406 (2026-12-01): apply the safety batch's hand-off for this PR, "the floor areas with the safety
+equipment; the vertical lab comes out 27 % smaller, not 29 %", including the video's numbers and any captions or
+narration that quote the old figure. PR 318's round 17 folded 18 safety topics into the vertical lab, and its
+[`safety/handoffs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/handoffs.md)
+(PR #406 section) worked two of their rules into these layouts by hand, as a note-only sensitivity. Here they are the
+layouts' rules, and every figure below, the segment's and the cuts' included, has them
+([below](#with-the-safety-batchs-floor-rules)).
+
 **Everything here is a design layout, not a built lab.** The equipment is the 3-D lab's (PR 318's scene). The floor
 plans, their rules and their areas are ours.
 
@@ -32,35 +40,49 @@ went up private, and YouTube reads it as unlisted now; the upload token can't ch
 
 | Layout | Length × width | Area | Instruments per 1,000 sq ft | The vertical lab needs |
 |---|---|---|---|---|
-| Conventional lab | 28.9 × 13.8 m | 398 m² (4,280 sq ft) | 10.0 | 29 % less |
-| Automated, same floor plan | 28.9 × 13.8 m | 398 m² (4,280 sq ft) | 10.0 | 29 % less (robots can't pass in it) |
-| Automated, laid out for robots | 34.3 × 11.2 m | 384 m² (4,128 sq ft) | 10.4 | 27 % less |
-| Vertical lab | 23.8 × 11.8 m | 281 m² (3,029 sq ft) | 14.2 | |
+| Conventional lab | 28.9 × 13.8 m | 398 m² (4,280 sq ft) | 10.0 | 27 % less |
+| Automated, same floor plan | 28.9 × 13.8 m | 398 m² (4,280 sq ft) | 10.0 | 27 % less (robots can't pass in it) |
+| Automated, laid out for robots | 35.4 × 11.3 m | 399 m² (4,290 sq ft) | 10.0 | 27 % less |
+| Vertical lab | 23.8 × 12.3 m | 292 m² (3,145 sq ft) | 13.7 | |
 
 **Same capacity: the Shuttles' 45 trays as bench positions** (each tray 2,450 × 864 mm, 2.1 m²).
 
 | Layout | Length × width | Area | Of it, the floor machines' block | Benchtop part | Tray positions per 1,000 sq ft (whole; benchtop part) |
 |---|---|---|---|---|---|
-| Automated, 45 tray positions flat | 51.5 × 11.2 m | 575 m² (6,192 sq ft) | 241.5 m² | 333.7 m² | 7.3; 12.5 |
-| Vertical lab, 45 trays | 23.8 × 11.8 m | 281 m² (3,029 sq ft) | 241.5 m² | 39.9 m² | 14.9; 104.7 |
+| Automated, 45 tray positions flat | 52.6 × 11.3 m | 592 m² (6,368 sq ft) | 241.5 m² | 350.1 m² | 7.1; 11.9 |
+| Vertical lab, 45 trays | 23.8 × 12.3 m | 292 m² (3,145 sq ft) | 241.5 m² | 50.7 m² | 14.3; 82.4 |
 
-- **The vertical lab needs 51 % less floor than the same capacity laid out flat** (2.04 times less), against 29 % less
-  than the conventional lab for today's equipment. On the benchtop part alone, the flat benches take 8.4 times the
+- **The vertical lab needs 51 % less floor than the same capacity laid out flat** (2.02 times less), against 27 % less
+  than the conventional lab for today's equipment. On the benchtop part alone, the flat benches take 6.9 times the
   floor the Shuttles add.
 - **The floor machines are the same in every layout,** so they are shown apart. The **floor machines' block** is the 12
   machines in the vertical lab's two rows along its 3.0 m MiR aisle, with their 0.6 m service space, three chargers and
   their docks, without the Shuttles: 21.6 × 11.2 m, 241.5 m² (2,600 sq ft). The vertical lab and both layouts for robots
   are that block plus their benchtop part. The conventional lab's rooms mix machines and benches, so it has no such
   split; its machines and their service space take 113 m² of its 398 (`breakdown_m2`).
-- **For today's equipment, a flat lab laid out for robots needs about what the conventional lab does** (4,128 against
-  4,280 sq ft): the dock lanes and passing lanes take about what the rooms, the corridor, their walls and NIH's module
+- **For today's equipment, a flat lab laid out for robots needs about what the conventional lab does** (4,290 against
+  4,280 sq ft): the dock lanes and shared aisles take about what the rooms, the corridor, their walls and NIH's module
   minimum gave back. The vertical lab needs 27 % less than it.
 - **Robots that pass each other in two-way 3.0 m aisles** instead (the sensitivity): 496 m² (5,338 sq ft) for today's
-  trays and 723 m² (7,785 sq ft) for the 45; the vertical lab then needs 43 % and 61 % less.
-- **Without the two scale-up printers** (the EOS M 400-4 and the Meltio cell, in every layout): the same equipment, 2,439
-  sq ft against 3,692 conventional (34 % less) and 3,571 laid out for robots (32 %); the same capacity, 2,439 against
-  5,635 (57 %; `layouts.json`, `without_scaleup`).
+  trays and 723 m² (7,785 sq ft) for the 45; the vertical lab then needs 41 % and 60 % less.
+- **Without the two scale-up printers** (the EOS M 400-4 and the Meltio cell, in every layout): the same equipment, 2,533
+  sq ft against 3,692 conventional (31 % less) and 3,729 laid out for robots (32 %); the same capacity, 2,533 against
+  5,807 (56 %; `layouts.json`, `without_scaleup`).
 - **It needs a high bay.** The Shuttles are 9.15 m tall. The flat layouts' tallest machine is the Meltio cell, 3.16 m.
+  The high bay brings floor that no layout here counts: a bay of about 2.4 × 3.6 m in receiving, from about 6,000 ft²,
+  where a rented 32 ft scissor lift parks and charges for the roof items, and clear floor at each Shuttle's swinging
+  side service panel, whose size Kardex doesn't publish
+  ([`safety/working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md#where-it-parks-and-charges)
+  §2 and §4).
+- **The safety batch's two floor rules are in these figures** ([below](#with-the-safety-batchs-floor-rules)):
+  - **The rules:** 36 in of working space behind each Shuttle's disconnect, and 2.0 m aisles where robots and people
+    share them.
+  - **What they change:** the vertical lab goes from 281 m² (3,029 sq ft) to 292 m² (3,145 sq ft), the layout for
+    robots from 384 m² (4,128 sq ft) to 399 m² (4,290 sq ft), and the 45 flat from 575 m² (6,192 sq ft) to 592 m²
+    (6,368 sq ft).
+  - **The comparison:** the vertical lab needs 27 % less than the conventional lab (29 % without the rules) and than
+    the layout for robots, and 51 % less than the same capacity flat.
+  - `layouts.json` keeps the areas without them (`before_safety`), as the first previews and text-free cuts had them.
 
 Where the floor goes (m², rasterized at 25 mm; `floorspace.breakdown`):
 
@@ -68,13 +90,85 @@ Where the floor goes (m², rasterized at 25 mm; `floorspace.breakdown`):
 |---|---|---|---|---|---|---|
 | Conventional | 47 | 28 | 66 | 121 | 25 | 111 |
 | Automated, same plan | 48 | 28 | 66 | 120 | 25 | 111 |
-| Automated, laid out for robots | 48 | 39 | 60 | 154 | 15 | 69 |
-| Vertical | 48 | 18 | 62 | 71 | 12 | 72 |
+| Automated, laid out for robots | 48 | 39 | 60 | 177 | 15 | 60 |
+| Vertical | 48 | 18 | 67 | 71 | 12 | 77 |
 
 "Other floor" is room the rules leave over: in the conventional lab, mostly where a room is deeper than its rows need
 because rooms along one side of the corridor share one depth (the metal AM bay's sets it, at 7.4 m); in the vertical
 lab and the layout for robots, mostly the rows' floor behind the shallower machines, beyond their 0.6 m service space,
 since each row is as deep as its deepest machine (and, for robots, a 1.0 m strip under the bench block).
+- **With the safety rules,** the vertical lab's working space behind each Shuttle (as wide as it, 1,054 mm to the
+  wall) counts as service clearance. The rest of that strip, behind the north row's shallower machines, is other floor.
+- **For robots,** the bench block's 2.0 m aisles make it 11.26 m deep, 80 mm deeper than the floor machines' block,
+  so the strip under the bench block is gone. The aisles take 177 m², against 154 m² with 1.45 m aisles.
+
+## With the safety batch's floor rules
+
+The safety batch came after these layouts. It sits on PR 318's branch (2026-12-01:
+[`safety/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety)), one doc a topic, each
+with a placements list.
+- Most of what it places would add the same to every layout, or more to the conventional lab (the last bullet).
+- Two of its rules don't, and both change the areas.
+
+Its hand-off to this PR worked the two by hand from this module's own rules, `vertical()`'s envelope and
+`tray_benches()`'s module, as a sensitivity for these notes only. Since 2026-12-01 they are the module's rules
+(`ASSUME`'s `vlm_back` and `shared_aisle`), so `layouts.json`, the segment and both text-free cuts have them. The code
+gives back the hand-off's 292, 399 and 592 m² exactly, and its rules before them give back the 281, 384 and 575 m²
+the earlier cuts had (`twin/tests/test_floorspace.py`, `test_safety_rules`). `layouts.json` keeps those as
+`before_safety`, and the narrower aisle bound below as `aisle_36in`.
+
+- **Working space behind the Shuttles.**
+  - **The rule:** each Shuttle's 208 V disconnect is on its back, 140 mm deep, and needs 36 in (914 mm) of clear floor
+    in front of it. That is NEC 110.26 and OSHA 1910.303(g)(1), at y 1,702-2,616 mm in the 3-D lab's frame
+    ([`electrical-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/electrical-safety.md#3-working-space-in-front-of-panels-and-the-electrical-bay)).
+  - **The lockout boards:** each Shuttle's board for its docks stands there too, with its own 0.914 m (P2 in
+    [`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md#8-the-table)).
+  - **What this layout had:** 600 mm behind the Shuttles, its service rule. The 3-D lab has 1.24 m there, its corridor
+    behind the Shuttles.
+  - **What changes:** at 1,054 mm (`vlm_back`) the vertical lab's north wall moves out 454 mm. That makes it
+    **23.8 × 12.3 m, 292 m² (3,145 sq ft)**, 10.8 m² more.
+- **Aisles that robots and people share are exit routes.**
+  - **The rule:** robots pass through exit routes but never stop in them, and a shared aisle shouldn't be narrower
+    than about 2 m (the egress doc's own rule, *ours* there). That is 44 in for people plus a stopped MiR250 with its
+    Class D unit, 780 mm
+    ([`egress-and-emergency-info.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md#3-keeping-exit-routes-clear-of-robots-and-trays)).
+  - **Which layouts pass:**
+    - The 3.0 m MiR aisle passes.
+    - The layouts for robots failed it at 1.45 m. Their one-way aisles and cross-aisles are also how people reach the
+      benches (*ours*), and a stopped unit leaves 0.67 m. They are 2.0 m now (`shared_aisle`; `TRAY_BENCH`'s
+      `one_way`).
+  - **The areas at 2.0 m** (still two aisle modules, now 11.26 m deep):
+    - **the layout for robots: 35.4 × 11.3 m, 399 m² (4,290 sq ft);**
+    - **the 45 tray positions flat: 52.6 × 11.3 m, 592 m² (6,368 sq ft).**
+  - **The same plan automated** docks its robots in the people's 5 ft aisles, which the rule doesn't allow at all
+    (*ours*). Its area doesn't change.
+
+| Layout | Before the safety rules | With them (the figures above) | The vertical lab needs, with them |
+|---|---|---|---|
+| Conventional lab | 398 m² (4,280 sq ft) | 398 m² (4,280 sq ft) | 27 % less (29 % before) |
+| Automated, laid out for robots | 384 m² (4,128 sq ft) | 399 m² (4,290 sq ft) | 27 % less (27 % before) |
+| Automated, 45 tray positions flat | 575 m² (6,192 sq ft) | 592 m² (6,368 sq ft) | 51 % less, 2.02 times (51 %, 2.04 times) |
+| Vertical lab | 281 m² (3,029 sq ft) | 292 m² (3,145 sq ft) | |
+
+- **Per 1,000 sq ft:** instruments, 13.7 in the vertical lab against 10.0 in the conventional lab and the layout for
+  robots (14.2 before); tray positions, 14.3 against 7.1 flat (14.9 against 7.3).
+- **The benchtop part:** 50.7 m² in the vertical lab against 350.1 m² flat, 6.9 times (39.9 and 333.7 m², 8.4 times,
+  before).
+- **Where the aisle bound is narrower:** IBC §1018 allows 36 in for an aisle fewer than 50 people use. At 36 in plus a
+  stopped robot (1.69 m), the layout for robots is 389 m² and the 45 flat 581 m², and the vertical lab needs 25 % and
+  50 % less (`aisle_36in`).
+- **The rest of the batch** adds about the same to every layout, or more to the conventional lab, which has people
+  working in it (*ours*, from where each doc places its items):
+  - **On the floor:** the gas bank, the electrical bay's transformers and panels, the showers and eyewashes, the
+    hand-wash sinks, the flammable and corrosive cabinets, the exits' keep-clear zones, the PPE boards and the lab
+    fridge. Together they take about 21 m² (36 m² with
+    [#452](https://github.com/vertical-cloud-lab/byu-vcl/issues/452)'s units and their clear floor). Each layout has
+    60-111 m² of "other floor" where most of it can stand.
+  - **Placed on PR 318's floor only:** the showers. They are placed by walking distance and by never crossing the robot
+    aisle ([`notes/point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md#1-eyewash-safety-showers-and-drench-hoses)).
+    The rooms here would need theirs placed the same way.
+  - **Off the lab floor:** the break room (sized by people, 100-170 sq ft), the dust collector and the gallery.
+  - **Robot labs only (*ours*):** the viewing bay, 4.5 × 3.0 m with no robot within 3 m.
 
 ## The Shuttles' tray capacity
 
@@ -108,7 +202,8 @@ access table (short trays only) and 1,950-8,890 mm over the header.
   between instruments and building power.
 - **In the aisles, robots need twice the room.** A docked MiR250 (580 mm wide) leaves 0.94 m of a 5 ft aisle, under the
   1.45 m one needs to drive by. Facing rows that a robot can dock at and pass along need 838 + 1,450 + 838 = 3,126 mm
-  between them, against 1,524 mm.
+  between them, against 1,524 mm. Where people share the aisle, as they do here, the safety batch's exit-route rule
+  makes it 838 + 2,000 + 838 = 3,676 mm ([below](#with-the-safety-batchs-floor-rules)).
 
 **The rules for a bench position** (`floorspace.TRAY_BENCH`; Sterling's, from PR 406):
 
@@ -117,18 +212,20 @@ access table (short trays only) and 1,950-8,890 mm over the header.
 - **Benches 864 mm deep,** the tray's depth, 914 mm high.
 - **A docking target at each position's centre,** as at the Shuttle's opening, so the arm reaches what it reaches on a
   tray, in an **838 mm dock lane** in front of the row (the 3-D lab's dock zone, from a row's fronts to the aisle).
-- **One-way 1.45 m MiR aisles** between the dock lanes of two facing rows, so a robot drives past one that is docked (one
+- **One-way 2.0 m MiR aisles** between the dock lanes of two facing rows, so a robot drives past one that is docked (one
   MiR250 driving needs 1.45 m: MiR250 specification sheet, 2023-06-28, as `warehouse.py` cites it), and one-way
-  cross-aisles at both ends join them into loops. **3.0 m** (two pass) is the sensitivity.
+  cross-aisles at both ends join them into loops. People reach the benches by the same aisles, so they are exit
+  routes, and the safety batch's rule widens them from 1.45 m to 2.0 m: 44 in for people beside a stopped robot
+  ([below](#with-the-safety-batchs-floor-rules)). **3.0 m** (two pass) is the sensitivity.
 - **Rows back to back 150 mm apart** (our choice: cables and the UPS's vents). Walls 150 mm.
 
 **The layout** (`floorspace.tray_benches`): the floor machines' block, and the positions. The first two go where the
 Shuttles stood, along the north row's free length (4.9 m), facing the MiR aisle as the Shuttles' openings do. The rest
 go in a block at the west end: two one-way aisles with a row each side, top-aligned to the north wall, its east
 cross-aisle open to the machines' MiR aisle. The number of aisles is the one that gives the smallest outer rectangle.
-For today's 18 trays that is 4 rows of 4 and a 12.7 m block; for 45, 4 rows of 11 (one short) and 29.9 m. The robots'
-and chargers' number is the vertical lab's (two units, three chargers): more units for the longer routes would add
-chargers, not floor that changes these figures.
+For today's 18 trays that is 4 rows of 4 and a 13.8 m block; for 45, 4 rows of 11 (one short) and 31.0 m (12.7 and
+29.9 m with 1.45 m aisles). The robots' and chargers' number is the vertical lab's (two units, three chargers): more
+units for the longer routes would add chargers, not floor that changes these figures.
 
 ## The equipment
 
@@ -176,6 +273,7 @@ end), and 2 chargers in the last room on the south side.
 sieving cell and the Aconity MIDI in the north row with them; the two Instrons, three chargers, the fume hood, the DED,
 the wire EDM and the packaging station in the south row; the 3.0 m MiR aisle between; the EOS M 400-4 and the Meltio
 cell (no MiR dock) at the aisle's east end. Each row is packed from the Shuttles outward by the same clearance rule.
+Behind the Shuttles, 1,054 mm: their disconnects and 36 in of working space (the safety rule above).
 
 **Automated, laid out for robots** (`floorspace.robots`): the vertical lab's floor machines without the Shuttles (the
 floor machines' block, `floorspace.machine_block`: the north row closes up, the sieving cell and the LPBF 0.6 m apart),
@@ -200,8 +298,14 @@ every aisle and every clearance.
 - **Our choices:** 150 mm between instruments on a bench and at its ends; bench runs in whole feet; 600 mm of service
   clearance beside and behind every floor machine; a 6 ft corridor (the building code's minimum is 44 in); 150 mm walls;
   4 ft doors.
-- **Not in any layout:** offices, write-up desks, restrooms, gas cylinder storage, a loading dock, mechanical rooms.
-  They would add the same to each, or more to the conventional lab, which has people working in it.
+- **The safety batch's two floor rules** (since 2026-12-01; [above](#with-the-safety-batchs-floor-rules)): 1,054 mm
+  behind each Shuttle, its disconnect and 36 in of working space in front of it (NEC 110.26), and no aisle that robots
+  and people share narrower than 2.0 m (the egress doc's exit-route rule).
+- **Not in any layout:** offices, write-up desks, restrooms, gas cylinder storage, a loading dock, mechanical rooms,
+  and the safety batch's fixtures (the gas bank, the electrical bay, showers, sinks, cabinets, the exits' keep-clear
+  zones). They would add the same to each, or more to the conventional lab, which has people working in it. The two
+  safety rules that don't add the same are in the layouts ([above](#with-the-safety-batchs-floor-rules)): the working
+  space behind the Shuttles, and 2.0 m shared aisles.
 
 ## Emerald Cloud Lab, as published
 
@@ -209,7 +313,7 @@ every aisle and every clearance.
   bioscience equipment whirr away on workbenches" (The Guardian, Tom Ireland, 11 September 2022, "Cloud labs and remote
   research aren't the future of science - they're here"; reprinted by Carnegie Mellon:
   https://www.cmu.edu/ambassadors/december-2022/pdf/guardian_cloud-labs.pdf). That is more than 6.7 instruments per 1,000
-  sq ft, against 10.0 for the conventional layout here and 14.2 for the vertical one. A built facility's whole lab area
+  sq ft, against 10.0 for the conventional layout here and 13.7 for the vertical one. A built facility's whole lab area
   counts things these layouts leave out, and its instruments are life-science ones on benches, loaded by staff: a scale
   reference, not like for like.
 - **Carnegie Mellon's cloud lab,** built and run with Emerald: "the new 1,500 square metre (16,000 square feet) site"
@@ -226,15 +330,16 @@ every aisle and every clearance.
 2:18 at 1920 × 1080, 30 fps; the 3-D drawn at 15 fps, as the campaign video's replay. One continuous shot from a
 whole-lab view, then the plans. The 3-D part (to 1:25.6) is the first preview's, rendered again from the same code:
 the longer plans phase changes no frame of it (`floorspace_story` gives the same camera and the same people and robots
-at every time before the cross-fade with either end).
+at every time before the cross-fade with either end). With the safety rules (2026-12-01) it is rendered again: the
+vertical lab's floor and outline reach 454 mm further north, and the camera, which frames them, follows.
 
 | Time | What happens |
 |---|---|
 | 0:00-0:31 | The conventional lab: six people walk between the rooms carrying sample totes, the rooms are labelled, the rules and the area come up |
 | 0:31-0:51 | The same plan automated: four MiR250 + UR12e units drive in from the corridor's east door, the docking targets, fixed arms and chargers come up, four people leave, the robots take the routes people walked |
 | 0:51-1:23 | The two Shuttles come down north of the building; every benchtop instrument and store flies to its tray; the walls and benches go down; the floor machines move to the vertical layout as its floor spreads from the Shuttles; the camera closes in; two units dock at the openings while the Shuttles present trays D and L, and a person works the glovebox and the atomizer |
-| 1:23-1:35 | Cross-fade from straight down on the vertical lab to its plan, then the first row: the four layouts of today's equipment at one scale, and the first comparison (-29 %) |
-| 1:35-1:53 | The layout for robots is picked out (-27 %); the second row comes in: the Shuttles' 45 trays laid out flat beside the vertical lab, -51 %, 14.9 against 7.3 tray positions per 1,000 sq ft |
+| 1:23-1:36 | Cross-fade from straight down on the vertical lab to its plan, then the first row: the four layouts of today's equipment at one scale, and the first comparison (-27 %) |
+| 1:36-1:53 | The layout for robots is picked out (-27 %); the second row comes in: the Shuttles' 45 trays laid out flat beside the vertical lab, -51 %, 14.3 against 7.1 tray positions per 1,000 sq ft |
 | 1:53-2:07 | Where the floor goes: the floor machines' block, the same in the vertical lab and both layouts for robots, and each benchtop part |
 | 2:07-2:18 | Emerald Cloud Lab |
 
@@ -245,21 +350,30 @@ schedule.
 **Narration:** eleven lines, Kokoro v1.0 (open weights), voice `af_heart` at 0.96 speed, as the campaign video
 (`twin/video/narration_floorspace.json`; spoken by `floorspace_voice.py` through `narration.phonemes`). Numbers with a
 thousands separator are respelled for the voice ("4,280" as "four thousand two hundred eighty"): the phonemizer reads
-the comma as a pause and says "four, two hundred eighty". So are decimals ("14.9" as "fourteen point nine"). Each line
+the comma as a pause and says "four, two hundred eighty". So are decimals ("14.3" as "fourteen point three"). Each line
 says only what is on screen when it is said, and every number in it is `layouts.json`'s (`twin/tests/test_floorspace.py`
 checks, and that every decimal and thousands number has its respelling).
 
-- **New (f11):** "Laid out so robots can dock and pass, a flat lab needs 4,128 square feet. And by capacity, the Shuttles
-  hold 45 trays: 14.9 tray positions per thousand square feet, against 7.3 laid out flat."
+- **New (f11):** "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles
+  hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat." (With the figures since
+  2026-12-01; it said 4,128, 14.9 and 7.3 before.)
 - **Reworded (f9),** to follow it: "In the vertical lab, most of the floor goes to the floor machines, their clearances
   and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a
   high bay." It was "Most of what is left is floor machines, ...", which read after the capacity line as if it meant the
   flat lab.
-- The other nine lines are the first preview's recordings, unchanged.
+- The other nine lines are the first preview's recordings, unchanged, but for the figures below.
+- **The safety rules' figures (2026-12-01):** three lines quoted the old areas, and were spoken again with the new ones,
+  their wording unchanged:
+  - f7, "the floor area falls to 3,145 square feet" (3,029 before);
+  - f8, "the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0" (29
+    percent and 14.2);
+  - f11, as above.
+  f8 came out 0.3 s longer, which left 0.48 s of silence before f11, so f11 starts 0.2 s later, 13.0 s into the plans
+  phase (0.68 s of silence). "And by capacity" starts 6.5 s into the new f11, so the second row still comes in with it.
 
 **Heard back:** every line by faster-whisper small.en, 1.02 % word error over the script
-(`out/floorspace/narration/check.json`). The new line and the reworded one are word-perfect. The rest is the first
-preview's: "29%" for "29 percent", "Kardex" written "cardiac" (a word small.en doesn't know), "South, San Francisco",
+(`out/floorspace/narration/check.json`, 2026-12-01). f7 and f11 are word-perfect, and f8's only miss is "27%" for "27
+percent". The rest is as before: "Kardex" written "cardiac" (a word small.en doesn't know), "South, San Francisco",
 "100" for "a hundred". When the first preview was made, two lines were reworded after the first pass: "Now automate it
 on the same floor plan" came back as "now automated on the same floor plan", and "Emerald Cloud Lab's lab" read
 awkwardly. The encoded file's own audio, transcribed whole: 1.7 % word error
@@ -329,7 +443,7 @@ the bars.
   f10 is out with its beat. Not transcribed again (the recordings are the preview's, heard back then); the track was
   checked for placement instead: speech in each line's window (-15 to -20 dB RMS), silence between (below -117 dB),
   -16.0 LUFS integrated, -1.5 dBTP.
-- **Taken out with nothing in their place:** the title, the area panel and its count-down, the "unchanged" and -29 %
+- **Taken out with nothing in their place:** the title, the area panel and its count-down, the "unchanged" and -27 %
   tags, the rules boxes, the room labels, the automation panel, the aisle and Shuttle captions, the area figures under
   the plans and their tags, the legend, the second row's sub-line and the "where the floor goes" chart's labels and
   numbers (its bars are the ones under the plans now). The narration still says the numbers.
