@@ -251,6 +251,14 @@ def _row(cells) -> str:
     return "| " + " | ".join(cells) + " |"
 
 
+def cut(text: str, n: int) -> str:
+    """text up to n characters, cut at a word, with an ellipsis if it was cut."""
+    text = (text or "").replace("|", "/")
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def readme(bill: dict) -> None:
     """Rewrite the bill's figures in safety/README.md from out/bill.json (the text round 17 wrote around them stays)."""
     path = HERE / "README.md"
@@ -277,9 +285,12 @@ def readme(bill: dict) -> None:
                                                                       bw["one_time_hi"]),
              money(bw["yearly_usd"], rng=False)]),
     }
-    staff_row = _row(["Staff time on #318's floor, priced in round 18 at the rate below (not in the cash totals)",
+    fo = t["electrical_fitout_not_safety"]
+    staff_row = _row(["Staff time on #318's floor, priced in round 18 at the rates below (not in the cash totals)",
                       money(st["one_time_usd"], st["one_time_lo"], st["one_time_hi"]),
-                      money(st["yearly_usd"], st["yearly_lo"], st["yearly_hi"])])
+                      money(st["yearly_usd"], st["yearly_lo"], st["yearly_hi"])]) + "\n" + \
+        _row(["The electrical fit-out #481 places (the bay, T1 and T2, the panelboards), priced in round 18, not a "
+              "safety cost: not in the totals", money(fo["one_time_usd"], fo["one_time_lo"], fo["one_time_hi"]), "-"])
     out = []
     for ln in lines_s:
         key = next((k for k in rep if ln.startswith(k)), None)
@@ -288,8 +299,9 @@ def readme(bill: dict) -> None:
             if key.startswith("| of which building work") and not any(x.startswith("| Staff time on #318") for x in lines_s):
                 out.append(staff_row)
             continue
-        if ln.startswith("| Staff time on #318"):
-            out.append(staff_row)
+        if ln.startswith("| Staff time on #318") or ln.startswith("| The electrical fit-out #481 places"):
+            if ln.startswith("| Staff time on #318"):
+                out.append(staff_row)
             continue
         out.append(ln)
     s = "\n".join(out)
@@ -297,18 +309,31 @@ def readme(bill: dict) -> None:
     old_b = [x for x in s.split("\n") if x.startswith("- 102 lines on #318's floor have no price in any doc")
              or x.startswith("- Round 18 priced the lines")]
     left = len(bill["unpriced"])
+    nfo = sum(1 for ln in bill["lines"] if ln["where"] == "fitout")
     new_b = (f"- Round 18 priced the {bill['before_r18']['unpriced_lines']} lines round 17 had left without a price "
              f"([how, and what they came to](#priced-in-round-18)); {left or 'none'} "
              f"{'is' if left == 1 else 'are'} left unpriced. Cash rose by ${f['one_time_usd'] - b0['pr318_floor']['one_time_usd']:,.0f} "
-             f"one-time and ${f['yearly_usd'] - b0['pr318_floor']['yearly_usd']:,.0f} a year; the staff time is in its own row.")
+             f"one-time and ${f['yearly_usd'] - b0['pr318_floor']['yearly_usd']:,.0f} a year. The staff time has its own row, "
+             f"and {nfo} of the lines, the electrical fit-out, stay outside the totals as round 17 ruled.")
     for x in old_b:
         s = s.replace(x, new_b)
     ten = f["one_time_usd"] + 10 * f["yearly_usd"]
     ten_s = st["one_time_usd"] + 10 * st["yearly_usd"]
+    oncall = next((ln for ln in bill["lines"] if ln["id"] == "L326"), None)
+    oc = 10 * (oncall["yearly_usd"] or 0) if oncall else 0.0
     for x in [y for y in s.split("\n") if y.startswith("- Ten years of #318's floor")]:
         s = s.replace(x, f"- Ten years of #318's floor, *ours*: ${f['one_time_usd']:,.0f} one-time plus "
-                         f"${10 * f['yearly_usd']:,.0f} of yearly costs, about ${ten:,.0f} in cash; with the staff time, "
-                         f"about ${ten + ten_s:,.0f}.")
+                         f"${10 * f['yearly_usd']:,.0f} of yearly costs, about ${ten:,.0f} in cash. Staff time adds about "
+                         f"${ten_s:,.0f} over the ten years, ${oc:,.0f} of it someone on call round the clock while the "
+                         f"lab runs lights-out (L326).")
+    pr_there = f.get("one_time_in_pr318_priced_there", 0.0)
+    un_there = f.get("one_time_in_pr318_unpriced_there", 0.0)
+    for x in [y for y in s.split("\n") if y.startswith("- \"Already in PR #318\" is")]:
+        s = s.replace(x, f"- \"Already in PR #318\" is ${pr_there:,.0f} priced in #318's bills (the Class D set, the ABC "
+                         f"units, the O₂ monitors, two G1902s and their valves, the 23 AirGradients) and ${un_there:,.0f} "
+                         "that #318 listed or drew but never priced (two floor drains and two plumbing runs, #371's two "
+                         "hood-base cabinets, the battery pail; and, priced in round 18, the used-filter can and the O₂ "
+                         "monitors' calibration kit).")
     # 3. the group table and its total row (only inside "## The combined bill": the topics table has 8 columns too)
     by = t["by_group"]
     out = []
@@ -343,7 +368,7 @@ def readme(bill: dict) -> None:
     rows = ["**The largest lines on #318's floor:**", "", "| Line | Item | One-time | In #318? |", "| --- | --- | --- | --- |"]
     for tl in bill["top_lines"][:8]:
         src = ", ".join(tl["topics"])
-        rows.append(_row([tl["line"], f"{tl['item'][:75]} ({src})", money(tl["one_time_usd"], tl["one_time_lo"],
+        rows.append(_row([tl["line"], f"{cut(tl['item'], 80)} ({src})", money(tl["one_time_usd"], tl["one_time_lo"],
                                                                           tl["one_time_hi"]),
                           "yes, priced" if tl["in_pr318_before_batch"] == "priced" else
                           "listed, unpriced there" if tl["in_pr318_before_batch"] == "unpriced" else
@@ -351,7 +376,9 @@ def readme(bill: dict) -> None:
     s = s[:i0] + "\n".join(rows) + "\n\n" + s[i1:]
     # 5. the arithmetic
     rec = bill["reconciliation"]["plus_priced_in_round_18"]
-    arow = _row([f"plus the {rec['lines']} lines round 17 left unpriced, priced in round 18 (cash; staff time apart)",
+    n_in = t["priced_r18"]["lines"]
+    arow = _row([f"plus {n_in} of the {rec['lines']} lines round 17 left unpriced, priced in round 18 (cash; the staff "
+                 f"time and the {rec['lines'] - n_in} fit-out lines apart)",
                  f"${rec['one_time_usd']:,.0f}", f"${rec['yearly_usd']:,.0f}"])
     s = "\n".join(x for x in s.split("\n") if not x.startswith("| plus the ") or "round 18" not in x)
     s = s.replace("| **= #318's floor** |", arow + "\n| **= #318's floor** |", 1)
@@ -389,17 +416,37 @@ def priced_section(bill: dict) -> str:
            "priced every one, at the same midpoint-and-range convention, from the pages linked in "
            "[`out/pricing_r18.json`](out/pricing_r18.json) and merged by [`price_r18.py`](price_r18.py) "
            "(each line's `urls`, `vendor`, `price_basis` and `cost_kind` in [`out/bill.json`](out/bill.json)).", ""]
-    if c.get("how"):
-        out += [f"- **Staff time** (in-house hours: writing, inspecting, training, drills, on call) is priced at "
-                f"{c.get('staff_rate', '')}: {c['how']} It is kept out of the cash totals, as round 17's yearly figure "
-                "was \"before people's time\", and shown in its own row.", ""]
+    out += ["- **Staff time** (in-house hours: writing, inspecting, training, drills, on call) is priced by role and "
+            "kept out of the cash totals, as round 17's yearly figure was \"before people's time\":",
+            f"  - safety and administrative time at {c.get('staff_rate', '').split(' for ')[0]}: BLS OEWS May 2025, SOC 19-5011, the "
+            "Provo-Orem median ($39.60) and 75th percentile ($51.32), times 1.511 for BYU's payroll benefit rate for "
+            "regular staff (51.1 %, its 2025 rate sheet; BLS ECEC's private-college figure, 45.8 % of wages, is the "
+            "cross-check);",
+            f"  - {c.get('other_staff_rates', '')}.",
+            "  - Where a doc gives no head count for a training, 3-6 people (the operator and cover, 1-4 remote operators "
+            "or students).",
+            f"- **Contractors:** electricians at {cut(c.get('contractors', ''), 200)}",
+            "- **Already paid elsewhere, priced at $0 with the line that carries it:** the horn/strobes (in the fire-alarm "
+            "work, L311), the cylinder chains (L196's brackets), the Shuttles' lowered disconnect handles (the isolation "
+            "boards, L133), the on-call line L128 (the rota, L326) and three rules or records inside other lines. The "
+            "sprinklers (L073) come with the building's shell; a building without them would add $4,600-32,400 for "
+            "this floor's share.", ""]
     rows = ["| Group | Lines priced | Cash, one-time | Cash, yearly | Staff, one-time | Staff, yearly |",
             "| --- | --- | --- | --- | --- | --- |"]
     groups = {}
     for ln in r18:
-        groups.setdefault(ln["group"], []).append(ln)
+        groups.setdefault("electrical fit-out (not a safety cost; outside the totals)" if ln["where"] == "fitout"
+                          else ln["group"], []).append(ln)
     tot = [0, 0.0, 0.0, 0.0, 0.0]
-    for g, sel in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+    for g, sel in sorted(groups.items(), key=lambda kv: (kv[0].startswith("electrical fit-out"), -len(kv[1]))):
+        if g.startswith("electrical fit-out"):
+            rows.append(_row(["**in #318's totals**", f"**{tot[0]}**", f"**{money(tot[1], rng=False)}**",
+                              f"**{money(tot[2], rng=False)}**", f"**{money(tot[3], rng=False)}**",
+                              f"**{money(tot[4], rng=False)}**"]))
+            fo_o = sum(_part(ln, "one_time", "cash")[0] for ln in sel)
+            rows.append(_row([g, str(len(sel)), money(fo_o, rng=False), "-", "-", "-"]))
+            tot = None
+            continue
         cash_o = sum(_part(ln, "one_time", "cash")[0] for ln in sel)
         cash_y = sum(_part(ln, "yearly", "cash")[0] for ln in sel)
         st_o = sum(_part(ln, "one_time", "staff")[0] for ln in sel)
@@ -407,18 +454,22 @@ def priced_section(bill: dict) -> str:
         tot = [tot[0] + len(sel), tot[1] + cash_o, tot[2] + cash_y, tot[3] + st_o, tot[4] + st_y]
         rows.append(_row([g, str(len(sel)), money(cash_o, rng=False), money(cash_y, rng=False), money(st_o, rng=False),
                           money(st_y, rng=False)]))
-    rows.append(_row(["**all**", f"**{tot[0]}**", f"**{money(tot[1], rng=False)}**", f"**{money(tot[2], rng=False)}**",
-                      f"**{money(tot[3], rng=False)}**", f"**{money(tot[4], rng=False)}**"]))
+    if tot is not None:
+        rows.append(_row(["**in #318's totals**", f"**{tot[0]}**", f"**{money(tot[1], rng=False)}**",
+                          f"**{money(tot[2], rng=False)}**", f"**{money(tot[3], rng=False)}**",
+                          f"**{money(tot[4], rng=False)}**"]))
     out += rows + [""]
     big = sorted(r18, key=lambda ln: -((ln["one_time_usd"] or 0) + 5 * (ln["yearly_usd"] or 0)))[:12]
     out += ["The largest of them (one-time, or yearly where that is what it costs):", "",
             "| Line | Item | Count | One-time | Yearly | Kind | Basis | Source |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for ln in big:
         src = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(ln.get("urls") or []))
-        out.append(_row([ln["id"], ln["item"][:70], str(ln.get("count") if ln.get("count") is not None else "-"),
+        out.append(_row([ln["id"], cut(ln["item"], 70) + (" *(fit-out, outside the totals)*" if ln["where"] == "fitout"
+                                                           else ""),
+                         str(ln.get("count") if ln.get("count") is not None else "-"),
                          money(ln["one_time_usd"], ln["one_time_lo"], ln["one_time_hi"]),
                          money(ln["yearly_usd"], ln["yearly_lo"], ln["yearly_hi"]), ln.get("cost_kind", ""),
-                         (ln.get("price_basis") or "").replace("round 18: ", "")[:90].replace("|", "/"), src]))
+                         cut((ln.get("price_basis") or "").replace("round 18: ", ""), 110), src]))
     left = bill["unpriced"]
     out += ["", f"Every other line, with its source, is in [`out/pricing_r18.json`](out/pricing_r18.json). "
                 + (f"Left unpriced: {', '.join(u['line'] for u in left)}." if left else "No line is left unpriced.")]
