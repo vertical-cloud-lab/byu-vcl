@@ -790,6 +790,10 @@ def _mats():
         "sb_cyl_n2": (0.10, 0.10, 0.11, 1.0, 0.5), "sb_duct": (0.80, 0.82, 0.84, 1.0, 0.6),
         "sb_white": (0.95, 0.95, 0.93, 1.0, 0.3), "sb_blue": (0.12, 0.35, 0.75, 1.0, 0.3),
         "sb_green": (0.00, 0.55, 0.30, 1.0, 0.3), "sb_orange": (0.97, 0.45, 0.05, 1.0, 0.3),
+        # round 18: the 3 mm bond plates in a material of their own (sb_steel's colour), so floor_meshes merges them
+        # into a mesh 3 mm tall, which collide.Movers takes as floor (FLOOR_MM): merged with the batch's tall steel
+        # parts, a MiR250 driving onto a plate read as 32 frames of collision in chapter 5's first round-18 render
+        "sb_plate": (0.74, 0.76, 0.78, 1.0, 0.7),
     })
     return S
 
@@ -1080,7 +1084,7 @@ def roofbox_parts(e) -> dict:
 def plate_parts(e) -> dict:
     """A flush 304 stainless bonding plate under a dock (#485, atom_ground.py's design)."""
     p: dict = {}
-    _a(p, "bond plate", _b(-300, 300, -200, 200, 0, 3), "sb_steel")
+    _a(p, "bond plate", _b(-300, 300, -200, 200, 0, 3), "sb_plate")
     return p
 
 
