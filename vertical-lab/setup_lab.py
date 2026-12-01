@@ -1269,6 +1269,15 @@ def build(data, idata, mp4=True, name="setup_lab", title=TITLE, highlight=None):
         for nm, (mesh, col, spec) in safety_other.floor_meshes().items():
             sc.add(f"util/{nm}", mesh, col, "util", specular=spec)
             util[nm] = f"util/{nm}"
+    # #452 (Sterling, 2026-12-01: eyewash and showers "in the right places", "how many", PPE and gowning): a third
+    # G1902 at the west end and the east one built in any case, hand-wash sinks with drench hoses, an eyewash-bottle
+    # station between the Shuttles, the PPE boards, ESD coat stands and tacky mats at the powder boundaries, spill kits,
+    # dry-sand bins, e-stops, a pedestrian crossing (point_of_use.WATER, ITEMS). VLAB_POINT_OF_USE=0 leaves them out.
+    if os.environ.get("VLAB_POINT_OF_USE", "1") != "0":
+        import point_of_use
+        for nm, (mesh, col, spec) in point_of_use.floor_meshes().items():
+            sc.add(f"util/{nm}", mesh, col, "util", specular=spec)
+            util[nm] = f"util/{nm}"
     L.apply_state()
     sc.apply()
     sc.add("footprints", footprints(sc, F), W.TAPE_W, "tape", specular=0.0, ambient=0.5)

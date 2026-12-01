@@ -1,0 +1,818 @@
+{
+ "water": {
+  "fume hood": {
+   "at": [
+    1500.0,
+    -6000.0
+   ],
+   "cls": "strong",
+   "what": "Weck's reagent (4 g KMnO4 and 1 g NaOH in 100 mL; UN3266, class 8, OX) mixed and used; the waste station's acid and solvent cabinets under it (#368): spent etchant, acid aqueous, IPA",
+   "source": "notes/waste.md; notes/lab_r8.md",
+   "rule": "a combination unit (shower and eyewash) immediately adjacent (3 m here), no door (ANSI Z358.1 B5; OSHA 1910.151(c))",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 1.22,
+    "east end": 9.79,
+    "west end": 14.3
+   },
+   "nearest": "fume hood",
+   "nearest_m": 1.22,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "fume hood",
+   "nearest_no_crossing_m": 1.22,
+   "need_m": 3.0,
+   "ok": true,
+   "pr318_m": 1.22,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 13.8,
+    "sink, door": 7.3,
+    "bottles": 4.7
+   }
+  },
+  "ICP-MS hood": {
+   "at": [
+    10665.0,
+    -6000.0
+   ],
+   "cls": "strong",
+   "what": "concentrated HNO3 and HCl, aqua regia, a 450 C hot block (if the station is built)",
+   "source": "notes/icpms.md",
+   "rule": "a combination unit (shower and eyewash) immediately adjacent (3 m here), no door (ANSI Z358.1 B5; OSHA 1910.151(c))",
+   "conditional": "the ICP-MS station (notes/icpms.md's suggestion; facility/needs.md sends ICP-MS to campus instead)",
+   "walks_m": {
+    "fume hood": 10.89,
+    "east end": 0.95,
+    "west end": 23.5
+   },
+   "nearest": "east end",
+   "nearest_m": 0.95,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "east end",
+   "nearest_no_crossing_m": 0.95,
+   "need_m": 3.0,
+   "ok": true,
+   "pr318_m": 0.95,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 23.0,
+    "sink, door": 12.0,
+    "bottles": 10.9
+   }
+  },
+  "Shuttle 1's opening": {
+   "at": [
+    0.0,
+    -1750.0
+   ],
+   "cls": "capped",
+   "what": "tray A: a capped 20 mL vial of 1 M HNO3 (about 6 %, skin corrosion 1B) and a 12 mL trough of 2 % HNO3, swapped by hand; tray F: polishing slurry, the furnace and quench; trays B, D, E: powder",
+   "source": "notes/cubxl_corrosion.md; setup_lab.TRAYS",
+   "rule": "an eyewash within 10 s (16.8 m); OSHA 1910.151(c) 'within the work area'. Ours: the vial is only ever opened by the CubXL's capper or in the fume hood, so nothing corrosive is open at the opening",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 5.03,
+    "east end": 12.29,
+    "west end": 11.56
+   },
+   "nearest": "fume hood",
+   "nearest_m": 5.03,
+   "crosses_aisle": true,
+   "nearest_no_crossing": "west end",
+   "nearest_no_crossing_m": 11.56,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 5.03,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 11.5,
+    "sink, door": 12.0,
+    "bottles": 2.2
+   }
+  },
+  "Shuttle 2's opening": {
+   "at": [
+    3630.0,
+    -1750.0
+   ],
+   "cls": "irritant",
+   "what": "tray G: Form 4 resin and the Form Wash's IPA (litres); tray H: flux and IPA; trays K, I, M, N-Q: the glovebox, powder",
+   "source": "setup_lab.TRAYS; notes/floor_cleaning.md",
+   "rule": "an eyewash within 10 s (16.8 m); one non-locking door opening the right way allowed",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 6.1,
+    "east end": 8.69,
+    "west end": 15.16
+   },
+   "nearest": "fume hood",
+   "nearest_m": 6.1,
+   "crosses_aisle": true,
+   "nearest_no_crossing": "east end",
+   "nearest_no_crossing_m": 8.69,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 6.1,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 15.1,
+    "sink, door": 11.0,
+    "bottles": 2.1
+   }
+  },
+  "glovebox": {
+   "at": [
+    -7300.0,
+    -1350.0
+   ],
+   "cls": "powder",
+   "what": "powder in and out through the antechamber; the dewar for its first N2 purge (cryogen)",
+   "source": "notes/instruments_r7.md",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 9.91,
+    "east end": 19.75,
+    "west end": 3.85
+   },
+   "nearest": "west end",
+   "nearest_m": 3.85,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "west end",
+   "nearest_no_crossing_m": 3.85,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 9.91,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 4.4,
+    "sink, door": 16.1,
+    "bottles": 10.1
+   }
+  },
+  "powder point": {
+   "at": [
+    -5400.0,
+    750.0
+   ],
+   "cls": "powder",
+   "what": "the 118EXP vacuums' liners changed, sealed and set in their pails (#368's waste clip): the finest powder in the lab",
+   "source": "notes/waste_clip.md; powder_point.py",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 12.44,
+    "east end": 21.22,
+    "west end": 7.23
+   },
+   "nearest": "west end",
+   "nearest_m": 7.23,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "west end",
+   "nearest_no_crossing_m": 7.23,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 12.44,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 8.4,
+    "sink, door": 18.6,
+    "bottles": 10.9
+   }
+  },
+  "rePowder": {
+   "at": [
+    -3500.0,
+    -3350.0
+   ],
+   "cls": "hot",
+   "what": "the container off, the chamber vacuumed, the crucible hour (hot graphite, the melt's leftovers)",
+   "source": "notes/floor_cleaning.md; notes/upkeep.md",
+   "rule": "an eyewash and a shower within 10 s (a burn, a clothing fire); never water on the powder itself",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 5.37,
+    "east end": 15.2,
+    "west end": 8.3
+   },
+   "nearest": "fume hood",
+   "nearest_m": 5.37,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "fume hood",
+   "nearest_no_crossing_m": 5.37,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 5.37,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 7.8,
+    "sink, door": 11.9,
+    "bottles": 6.3
+   }
+  },
+  "sieving cell": {
+   "at": [
+    -1982.0,
+    -1800.0
+   ],
+   "cls": "powder",
+   "what": "jars, sieves, the tipper; the sieve wash's IPA",
+   "source": "notes/alloy_print.md",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 5.85,
+    "east end": 14.29,
+    "west end": 9.57
+   },
+   "nearest": "fume hood",
+   "nearest_m": 5.85,
+   "crosses_aisle": true,
+   "nearest_no_crossing": "west end",
+   "nearest_no_crossing_m": 9.57,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 5.85,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 9.5,
+    "sink, door": 12.8,
+    "bottles": 4.2
+   }
+  },
+  "Aconity MIDI": {
+   "at": [
+    6950.0,
+    -1800.0
+   ],
+   "cls": "powder",
+   "what": "the 55 mm kit's powder change, unloading, the depowdering box",
+   "source": "notes/alloy_workflow.md",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 8.7,
+    "east end": 5.39,
+    "west end": 18.46
+   },
+   "nearest": "east end",
+   "nearest_m": 5.39,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "east end",
+   "nearest_no_crossing_m": 5.39,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 8.7,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 18.4,
+    "sink, door": 11.3,
+    "bottles": 5.4
+   }
+  },
+  "packaging": {
+   "at": [
+    10050.0,
+    -1850.0
+   ],
+   "cls": "powder",
+   "what": "jars of powder packed for shipping",
+   "source": "setup_lab.FLOOR_PLAN",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 11.9,
+    "east end": 3.59,
+    "west end": 21.66
+   },
+   "nearest": "east end",
+   "nearest_m": 3.59,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "east end",
+   "nearest_no_crossing_m": 3.59,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 11.9,
+   "pr318_crosses_aisle": true,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 21.6,
+    "sink, door": 13.0,
+    "bottles": 8.6
+   }
+  },
+  "DED": {
+   "at": [
+    3900.0,
+    -6050.0
+   ],
+   "cls": "powder",
+   "what": "the powder-fed DED's hoppers",
+   "source": "notes/instruments_lab.md",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 4.09,
+    "east end": 7.39,
+    "west end": 16.7
+   },
+   "nearest": "fume hood",
+   "nearest_m": 4.09,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "fume hood",
+   "nearest_no_crossing_m": 4.09,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 4.09,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 16.2,
+    "sink, door": 7.4,
+    "bottles": 5.3
+   }
+  },
+  "EOS M 400-4": {
+   "at": [
+    -9450.0,
+    -9550.0
+   ],
+   "cls": "powder",
+   "what": "powder by the 100 kg in EOS's containers, by people (no MiR dock)",
+   "source": "notes/scaleup.md",
+   "rule": "an eyewash within 10 s (16.8 m) (the AlSi10Mg SDS: 'eyewash stations and safety showers close')",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 11.12,
+    "east end": 22.28,
+    "west end": 8.48
+   },
+   "nearest": "west end",
+   "nearest_m": 8.48,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "west end",
+   "nearest_no_crossing_m": 8.48,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 11.12,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 7.2,
+    "sink, door": 15.1,
+    "bottles": 14.8
+   }
+  },
+  "machining cell": {
+   "at": [
+    -2935.0,
+    -8300.0
+   ],
+   "cls": "irritant",
+   "what": "the west bench's two IPA baths and vacuum dryer, the blow-off, chips (Al, Cu) in the bins: entered for upkeep only",
+   "source": "notes/machining.md; machining_cell.py",
+   "rule": "an eyewash within 10 s (16.8 m); one non-locking door opening the right way allowed",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 3.98,
+    "east end": 15.14,
+    "west end": 11.2
+   },
+   "nearest": "fume hood",
+   "nearest_m": 3.98,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "fume hood",
+   "nearest_no_crossing_m": 3.98,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 3.98,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 10.7,
+    "sink, door": 9.1,
+    "bottles": 8.8
+   }
+  },
+  "wire EDM": {
+   "at": [
+    6600.0,
+    -6050.0
+   ],
+   "cls": "irritant",
+   "what": "deionised water, its resin cartridges, brass wire",
+   "source": "notes/instruments_r7.md",
+   "rule": "an eyewash within 10 s (16.8 m); one non-locking door opening the right way allowed",
+   "conditional": null,
+   "walks_m": {
+    "fume hood": 6.79,
+    "east end": 4.69,
+    "west end": 19.4
+   },
+   "nearest": "east end",
+   "nearest_m": 4.69,
+   "crosses_aisle": false,
+   "nearest_no_crossing": "east end",
+   "nearest_no_crossing_m": 4.69,
+   "need_m": 16.8,
+   "ok": true,
+   "pr318_m": 6.79,
+   "pr318_crosses_aisle": false,
+   "pr318_ok": true,
+   "supplemental_m": {
+    "sink, west": 18.9,
+    "sink, door": 7.9,
+    "bottles": 6.8
+   }
+  }
+ },
+ "reach": {
+  "pr318": {
+   "worst_m": 16.66,
+   "worst_at": [
+    -12500.0,
+    -13000.0
+   ],
+   "within_10s_pct": 100.0,
+   "within_5s_pct": 46.6
+  },
+  "this": {
+   "worst_m": 13.39,
+   "worst_at": [
+    -9300.0,
+    -13000.0
+   ],
+   "within_10s_pct": 100.0,
+   "within_5s_pct": 83.2
+  }
+ },
+ "places": [
+  {
+   "key": "west end",
+   "kind": "g1902",
+   "solid": [
+    -11807,
+    -10946,
+    -1824,
+    -1411
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sink, west",
+   "kind": "sink",
+   "solid": [
+    -11783,
+    -11223,
+    -3330,
+    -2670
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sink, door",
+   "kind": "sink",
+   "solid": [
+    3970,
+    4630,
+    -12800,
+    -12240
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "board, door",
+   "kind": "board",
+   "solid": [
+    650,
+    1950,
+    -12860,
+    -12420
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "e-stop, door",
+   "kind": "estop",
+   "solid": [
+    3190,
+    3410,
+    -12860,
+    -12640
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "e-stop, west",
+   "kind": "estop",
+   "solid": [
+    -11793,
+    -11573,
+    -2410,
+    -2190
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "board, west",
+   "kind": "board",
+   "solid": [
+    -11793,
+    -11353,
+    250,
+    1550
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ESD stand, north-west",
+   "kind": "esd",
+   "solid": [
+    -7380,
+    -6620,
+    2230,
+    2750
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "powder spill kit, north-west",
+   "kind": "spill",
+   "solid": [
+    -6560,
+    -5940,
+    2130,
+    2750
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sand bin, north-west",
+   "kind": "sand",
+   "solid": [
+    -5850,
+    -5050,
+    2270,
+    2750
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ESD stand, EOS",
+   "kind": "esd",
+   "solid": [
+    -12600,
+    -12080,
+    -9980,
+    -9220
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sand bin, EOS",
+   "kind": "sand",
+   "solid": [
+    -12400,
+    -11920,
+    -10900,
+    -10100
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "powder spill kit, EOS",
+   "kind": "spill",
+   "solid": [
+    -12400,
+    -11780,
+    -11610,
+    -10990
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ESD stand, MIDI",
+   "kind": "esd",
+   "solid": [
+    5920,
+    6680,
+    -200,
+    320
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sand bin, MIDI",
+   "kind": "sand",
+   "solid": [
+    7200,
+    8000,
+    2270,
+    2750
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ESD stand, DED",
+   "kind": "esd",
+   "solid": [
+    3920,
+    4680,
+    -8120,
+    -7600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "chemical spill kit, hood",
+   "kind": "spill",
+   "solid": [
+    1390,
+    2010,
+    -8070,
+    -7450
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "board, machining",
+   "kind": "board",
+   "solid": [
+    -5780,
+    -5340,
+    -10450,
+    -9150
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "oil spill kit, machining",
+   "kind": "spill",
+   "solid": [
+    -6070,
+    -5450,
+    -11210,
+    -10590
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "sand bin, machining",
+   "kind": "sand",
+   "solid": [
+    -6630,
+    -6150,
+    -11700,
+    -10900
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "e-stop, east",
+   "kind": "estop",
+   "solid": [
+    11540,
+    11760,
+    -3110,
+    -2890
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "e-stop, north",
+   "kind": "estop",
+   "solid": [
+    1690,
+    1910,
+    2540,
+    2760
+   ],
+   "hits": [],
+   "ok": true
+  }
+ ],
+ "extinguishers": {
+  "class_d_m": {
+   "glovebox": 0.89,
+   "repowder": 2.23,
+   "sieve_cell": 3.95,
+   "vlm": 1.99,
+   "vlm2": 1.93,
+   "aconity": 1.69,
+   "packaging": 1.06,
+   "ded": 1.29,
+   "eos_m400": 0.5,
+   "machining cell (chip bins)": 7.04
+  },
+  "class_d_ok": true,
+  "class_b_m": {
+   "fume hood": 9.77,
+   "machining cell": 10.32,
+   "Shuttle 2's opening": 7.38
+  },
+  "class_b_ok": true,
+  "class_a_worst_m": 18.99,
+  "class_a_ok": true,
+  "counts": {
+   "class_d_fixed": 7,
+   "class_d_on_mirs": 2,
+   "wheeled_680r": 2,
+   "abc": 3
+  },
+  "source": "NFPA 10 (2022) 6.5 (Class D: 75 ft of travel to the hazard), Table 6.2.1.1 (Class A: 75 ft), Table 6.3.1.1 (Class B: an 80-B unit within 50 ft, ordinary or extra hazard)"
+ },
+ "aed": {
+  "worst_m": 21.1,
+  "worst_s": 18.0,
+  "ok": true,
+  "rule": "ours, after the AHA: within 90 s of walking"
+ },
+ "first_aid": {
+  "kits": 2,
+  "worst_m": 18.9
+ },
+ "ansi": {
+  "travel_s": 10.0,
+  "travel_m": 16.8,
+  "adjacent_m": 3.0,
+  "head_min": 2082.7999999999997,
+  "head_max": 2438.3999999999996,
+  "spray_d": 508.0,
+  "spray_clear": 406.4,
+  "eye_min": 838.1999999999999,
+  "eye_max": 1346.1999999999998,
+  "actuator_max": 1752.6,
+  "shower_gpm": 20.0,
+  "eye_gpm": 0.4,
+  "minutes": 15,
+  "tepid_f": [
+   60,
+   100
+  ],
+  "source": "ANSI/ISEA Z358.1-2014 (Bradley's quick compliance guide; Minnesota DLI): reached within 10 s (about 55 ft, 16.8 m, at a normal walk), on the same level, unobstructed; immediately adjacent where the hazard is a strong acid or caustic (Appendix B5, read here as within 3 m); the shower's column of water 82-96 in up, 20 in across at 60 in, its centre at least 16 in from any obstruction, 20 gpm for 15 min; the eyewash's heads 33-53 in up, 0.4 gpm for 15 min; tepid water, 60-100 F; the actuator at most 69 in up, on in 1 s; a highly visible sign; activated weekly",
+  "door": "a door is an obstruction; for a non-corrosive hazard one door may be in the way if it opens in the direction of travel and can't be locked; for a corrosive, no door",
+  "weekly": "plumbed units activated weekly, long enough to clear the supply line; inspected yearly to the standard; self-contained units serviced as the maker says",
+  "drain": "not required by the standard; a design question (water on the floor, a slip, metal powder)"
+ },
+ "staff": {
+  "round 11": {
+   "fte": 1.0,
+   "people": 2,
+   "powder": 2,
+   "visitors": 6,
+   "note": "needs.md: one person on the weekday day shift (31 h a week); ours: a second trained person for cover and two-person tasks, and up to six visitors on a tour"
+  },
+  "ten a day": {
+   "fte": 6.0,
+   "people": 6,
+   "powder": 5,
+   "visitors": 6,
+   "note": "needs.md: 5-6 FTE for ten alloys a day (2.5-3 with crucible robots); ours: five of them work powder"
+  }
+ },
+ "door": {
+  "x": [
+   2000.0,
+   3000.0
+  ],
+  "y": -12900.0,
+  "what": "the people's door (ours): in the south wall, south of the fume hood and the DED; people walk north through the 1,128 mm gap between them to the aisle"
+ },
+ "bom": [],
+ "totals": {
+  "total_usd": 0.0,
+  "required_usd": 0.0,
+  "by_group": {}
+ },
+ "places_ok": true
+}
