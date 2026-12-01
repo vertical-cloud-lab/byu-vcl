@@ -43,11 +43,11 @@ into props. No scene file is edited here.
   flow-restricting orifice, not a cabinet.
 - **No detection beyond the oxygen monitors already planned**
   ([`notes/safety.md`](../notes/safety.md#oxygen-monitors-where-argon-and-nitrogen-are-used): eight PureAire units, one
-  of them at the cylinder manifold), with three changes: the manifold's monitor moves with the bank if the bank moves
-  into a plant room: in the 6,000 ft² layout's 20 × 18 ft room, **one argon cylinder emptying can take the bottom
-  2 m to about 18 % O₂** (*ours*,
-  [§5](#5-oxygen-and-the-other-gas-detection)); a sensor inside Shuttle 2 if the helium cylinder rides on tray M, as
-  `safety.md` already asks Kardex; and a hydrogen detector only if a flammable forming gas or pure hydrogen comes in.
+  of them at the cylinder manifold), with three changes. The manifold's monitor moves with the bank into a plant
+  room, where it matters more: in the 6,000 ft² layout's 20 × 18 ft room, **one argon cylinder emptying can take the
+  bottom 2 m to about 18 % O₂** (*ours*, [§5](#5-oxygen-and-the-other-gas-detection)). A sensor goes inside Shuttle 2
+  if the helium cylinder rides on tray M, as `safety.md` already asks Kardex. A hydrogen detector only if a flammable
+  forming gas or pure hydrogen comes in.
 - **Restraints:** every cylinder held by **two chains or straps, at about a third and two thirds of its height**, to a
   wall or a floor-anchored stand. The code asks for one or more restraints (IFC §5303.5.3); two is practice where the
   ground shakes, and the site is Seismic Design Category D. **Valve caps on** whenever a cylinder isn't connected
@@ -59,8 +59,8 @@ into props. No scene file is edited here.
   ([§6](#6-where-it-goes)).
 - **Cost:** about **$11,000-16,000** one-off for the bank's brackets, its two switchover manifolds, the point-of-use
   panels, an excess-flow valve, carts, tags and signs (*ours*, [§7](#7-the-list)), on top of the gas supply and the O₂
-  monitors already costed elsewhere. Recurring:
-  cylinder rental and a weekly walk-round of ten minutes.
+  monitors already costed elsewhere. Recurring: cylinder rental (about $30-60 a month) and a weekly ten-minute
+  walk-round.
 
 ## 1. What is already settled
 
