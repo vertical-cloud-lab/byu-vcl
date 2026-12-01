@@ -403,6 +403,18 @@
     "uploaded": "2026-12-01T12:50:34Z",
     "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
     "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "s4WpdMcxdis",
+    "superseded_why": "f7 now says the areas have room for the safety rules (Sterling, PR 406, 2026-12-01): working space behind each Shuttle, and at least two meters wherever robots and people share an aisle; the picture is the same stream"
+   },
+   {
+    "id": "s4WpdMcxdis",
+    "sha256": "f47ed7e2f7ce3f2c5440a0202dbc83081e5e6a12acc6f8f2cab97517b64e373d",
+    "bytes": 32708557,
+    "commit": "5ec7f10",
+    "uploaded": "2026-12-01T13:24:08Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
     "notified_subscribers": false
    }
   ],

@@ -22,6 +22,10 @@ narration that quote the old figure. PR 318's round 17 folded 18 safety topics i
 layouts' rules, and every figure below, the segment's and the cuts' included, has them
 ([below](#with-the-safety-batchs-floor-rules)).
 
+Sterling, on PR 406 (2026-12-01, a follow-up): the narrated text-free cut never says the floor figures include the
+safety rules, so add a short clause to f7, check the timing, speak it again, mux the narrated cut again and upload it
+unlisted, with `_3i0YrG4JXQ` marked superseded ([the narration](#the-segment), [the cuts](#the-text-free-cuts)).
+
 **Everything here is a design layout, not a built lab.** The equipment is the 3-D lab's (PR 318's scene). The floor
 plans, their rules and their areas are ours.
 
@@ -374,11 +378,28 @@ checks, and that every decimal and thousands number has its respelling).
   - f11, as above.
   f8 came out 0.3 s longer, which left 0.48 s of silence before f11, so f11 starts 0.2 s later, 13.0 s into the plans
   phase (0.68 s of silence). "And by capacity" starts 6.5 s into the new f11, so the second row still comes in with it.
+- **f7 names the safety rules (2026-12-01, later; Sterling's follow-up).** The narrated text-free cut has no captions,
+  so nothing in it said the areas include the safety rules. f7 now reads: "The floor machines rearrange along one robot
+  aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each
+  Shuttle, and at least two meters wherever robots and people share an aisle."
+  - **"At least two meters":** the vertical lab's own aisle is 3.0 m, which the rule doesn't change. The 2.0 m aisles
+    are the layouts for robots'. "Two-meter shared aisles" would have been wrong for the lab on screen.
+  - **Timing:** f7 is 15.68 s (7.59 before) and still starts 14.5 s into the vertical phase (1:05.5). It ends at 1:21.18,
+    1.8 s before the plans phase and 4.8 s before f8. Nothing on screen is timed from f7's end, and no other line moves.
+  - **Voice:** the same voice path (Kokoro v1.0, `af_heart`, 0.96), on this run's packages (kokoro-onnx 0.4.7,
+    onnxruntime 1.32). Spoken with them, the old f7's text gets the committed recording's phonemes exactly, but its
+    audio comes out 0.03 s longer, so a recording is reproducible only on the packages that made it. Only f7 was spoken
+    again; the other ten recordings are the committed ones.
+  - **The preview** ([XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8)) was built with the earlier f7 and
+    isn't uploaded again. Its captions name both rules, and `floorspace_preview.json` and `.srt` record that build.
+    Building it again now would speak the new f7 while the vertical lab's rules box, which lists the working space
+    behind each Shuttle and the 3.0 m aisle, is on screen (from f7's start to the cross-fade).
 
-**Heard back:** every line by faster-whisper small.en, 1.02 % word error over the script
-(`out/floorspace/narration/check.json`, 2026-12-01). f7 and f11 are word-perfect, and f8's only miss is "27%" for "27
-percent". The rest is as before: "Kardex" written "cardiac" (a word small.en doesn't know), "South, San Francisco",
-"100" for "a hundred". When the first preview was made, two lines were reworded after the first pass: "Now automate it
+**Heard back:** every line by faster-whisper small.en, 0.94 % word error over the script
+(`out/floorspace/narration/check.json`, 2026-12-01, with f7's clause; 1.02 % before it). f7, with the clause, and f11
+are word-perfect, and f8's only miss is "27%" for "27 percent". This run's faster-whisper (1.2.1, ctranslate2 4.9.1)
+hears the other ten lines exactly as the run before did. The rest is as before: "Kardex" written "cardiac" (a word
+small.en doesn't know), "South, San Francisco", "100" for "a hundred". When the first preview was made, two lines were reworded after the first pass: "Now automate it
 on the same floor plan" came back as "now automated on the same floor plan", and "Emerald Cloud Lab's lab" read
 awkwardly. The encoded file's own audio, transcribed whole (the preview of 2026-12-01): 1.7 % word error
 (`out/floorspace/narration/encoded_check.json`), all of it spelling ("27%", "1,000" for "thousand", "100" for "a
@@ -402,19 +423,27 @@ first shown and in the side-by-side; the visuals that carry the comparison witho
 is, and a beat that only made sense through its text carried by the picture or trimmed. Two cuts, one with the
 existing narration and one silent (he may narrate it himself), both uploaded unlisted as new videos.
 
-- **Narrated:** [_3i0YrG4JXQ](https://www.youtube.com/watch?v=_3i0YrG4JXQ), **unlisted** (2:09.6, uploaded
-  2026-12-01 from commit ac9aee6, with the safety rules' figures; `out/youtube.json`, key
+- **Narrated:** [s4WpdMcxdis](https://www.youtube.com/watch?v=s4WpdMcxdis), **unlisted** (2:09.6, uploaded
+  2026-12-01 from commit 5ec7f10, with the safety rules' figures and f7 naming the rules; `out/youtube.json`, key
   `floorspace/floorspace_textfree.mp4`).
 - **Silent:** [q-FbOyCOH5g](https://www.youtube.com/watch?v=q-FbOyCOH5g), **unlisted** (the same picture and a silent
-  track; key `floorspace/floorspace_textfree_silent.mp4`).
-- **The cuts before them** ([48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w) narrated,
+  track, from ac9aee6; key `floorspace/floorspace_textfree_silent.mp4`). Not uploaded again: its picture is the new
+  narrated cut's, stream for stream. Its description links the narrated cut it went up with, `_3i0YrG4JXQ`, which the
+  upload token can't change.
+- **The narrated cut before it,** [_3i0YrG4JXQ](https://www.youtube.com/watch?v=_3i0YrG4JXQ) (from ac9aee6), has the
+  same picture and the safety rules' figures, but its f7 doesn't say the areas include the rules. It is marked
+  superseded in `out/youtube.json` and is still up.
+- **The cuts before those** ([48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w) narrated,
   [GzBlGIG0HOI](https://www.youtube.com/watch?v=GzBlGIG0HOI) silent, from f0d7171) have the plans and bars without the
   safety rules, and the narration's 29 %.
 - **The silent cut's file is committed** (`out/floorspace/floorspace_textfree_silent.mp4`, 30 MB), for a narrator's
   own voice. Its picture is the narrated cut's, stream for stream, so `python -m twin.video.floorspace_textfree mux
-  out/floorspace/floorspace_textfree_silent.mp4` rebuilds the narrated cut from git alone (checked again 2026-12-01:
-  the same video and audio MD5s as the uploaded file). The narrated file is on YouTube only, its sha256 in `out/youtube.json`, as the
-  preview's is.
+  out/floorspace/floorspace_textfree_silent.mp4` rebuilds the narrated cut from git alone.
+  - Checked again on 2026-12-01, before f7's clause: on this run's packages (ffmpeg 8.0.1), the narrated cut came out
+    byte for byte as uploaded (`_3i0YrG4JXQ`'s sha256).
+  - `s4WpdMcxdis` was built from the same file with the new f7. Its picture is the same stream (video MD5
+    `09168208…`), still 3,888 frames and 129.6 s.
+  - The narrated file is on YouTube only, its sha256 in `out/youtube.json`, as the preview's is.
 - The record is [`out/floorspace/floorspace_textfree.json`](../out/floorspace/floorspace_textfree.json), the contact
   sheet [`out/floorspace/sheet_textfree.png`](../out/floorspace/sheet_textfree.png), the narrated cut's subtitles
   `out/floorspace/floorspace_textfree.srt`. `twin/video/floorspace_textfree.py` (`CutTF`, a subclass of the preview's
@@ -452,6 +481,16 @@ the bars.
   checked for placement instead: speech in each line's window (-15 to -20 dB RMS), silence between (below -117 dB),
   -16.0 LUFS integrated, -1.5 dBTP. Checked again on 2026-12-01, with the new f7, f8 and f11: -15.2 to -19.6 dB in
   the windows, digital silence between, -16.0 LUFS and -1.5 dBTP.
+- **With f7's clause (2026-12-01, later):**
+  - **Placement:** -15.3 to -19.6 dB RMS in the windows (f7, 1:05.50-1:21.18, at -16.3), and digital silence between
+    them, the 4.8 s from f7 to f8 included. The track measures -16.0 LUFS; `loudnorm` gives -1.50 dBTP, and ffmpeg's
+    meter reads -1.4 dBFS true peak in the AAC file (-1.5 in the earlier cut).
+  - **Outside f7's window** (1:05.3-1:21.4), the track is the earlier cut's to -60 dB. The loudness pass's gain moved
+    0.014 dB.
+  - **Heard back whole:** the encoded narrated cut is now also transcribed whole, against its own lines (f1-f9):
+    0.34 % word error (`out/floorspace/narration/encoded_check_textfree.json`,
+    `python -m twin.video.floorspace_voice check_textfree`). f7 comes back word for word, and the only miss is "27%"
+    for "27 percent".
 - **Taken out with nothing in their place:** the title, the area panel and its count-down, the "unchanged" and -27 %
   tags, the rules boxes, the room labels, the automation panel, the aisle and Shuttle captions, the area figures under
   the plans and their tags, the legend, the second row's sub-line and the "where the floor goes" chart's labels and
@@ -487,6 +526,9 @@ python -m twin.video.floorspace_cut sheet    # out/floorspace/sheet.png
 python -m twin.video.floorspace_textfree final   # the text-free cuts from the same renders: out/floorspace/
                                                  # floorspace_textfree.mp4 (narrated), _silent.mp4, .srt, .json
 python -m twin.video.floorspace_textfree sheet   # out/floorspace/sheet_textfree.png
+# a narration change alone, with no new renders: the narrated cut from the committed silent one, heard back whole
+python -m twin.video.floorspace_textfree mux out/floorspace/floorspace_textfree_silent.mp4
+python -m twin.video.floorspace_voice check_textfree   # out/floorspace/narration/encoded_check_textfree.json
 python -m pytest -q twin/tests/test_floorspace.py twin/tests/test_floorspace_textfree.py
 ```
 
