@@ -1,0 +1,41 @@
+[
+ {
+  "object": "Main entrance door leaf (wood, below the lite)",
+  "frame": "t0013_B",
+  "stretch": "desk",
+  "known_width_m": 0.914,
+  "width_px": 614,
+  "focal_px": 1055.9,
+  "range_from_size_m": 1.572,
+  "depth_network_m": 2.182,
+  "model_m": 2.14,
+  "model_error_pct": 36.2,
+  "source": "36 in commercial door leaf"
+ },
+ {
+  "object": "Door 154-2 leaf",
+  "frame": "t0217_B",
+  "stretch": "benches2",
+  "known_width_m": 0.914,
+  "width_px": 310,
+  "focal_px": 1055.9,
+  "range_from_size_m": 3.113,
+  "depth_network_m": 3.096,
+  "model_m": 3.677,
+  "model_error_pct": 18.1,
+  "source": "36 in commercial door leaf"
+ },
+ {
+  "object": "Bambu Lab H2D, front",
+  "frame": "t0419_B",
+  "stretch": "corner",
+  "known_width_m": 0.492,
+  "width_px": 302,
+  "focal_px": 1055.9,
+  "range_from_size_m": 1.72,
+  "depth_network_m": 1.759,
+  "model_m": 2.27,
+  "model_error_pct": 31.9,
+  "source": "Bambu spec, 492 mm wide"
+ }
+]

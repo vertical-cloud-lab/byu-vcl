@@ -350,12 +350,12 @@
    "kind": "towelDispenser"
   },
   {
-   "id": "fire-alarm-by-the-shutter",
-   "name": "Fire alarm by the shutter",
+   "id": "fire-alarm-by-the-entrance",
+   "name": "Fire alarm by the entrance",
    "group": "fixtures",
-   "x": 6.0,
+   "x": 4.58,
    "y": 9.535,
-   "elev": 2.0,
+   "elev": 2.15,
    "facing": "up",
    "rot": 0,
    "source": {
@@ -370,12 +370,12 @@
    "kind": "fireAlarm"
   },
   {
-   "id": "fire-alarm-by-the-entrance",
-   "name": "Fire alarm by the entrance",
+   "id": "green-sign-holder-by-the-entrance",
+   "name": "Green sign holder by the entrance",
    "group": "fixtures",
-   "x": 3.55,
-   "y": 9.535,
-   "elev": 2.05,
+   "x": 4.78,
+   "y": 9.555,
+   "elev": 1.32,
    "facing": "up",
    "rot": 0,
    "source": {
@@ -387,7 +387,38 @@
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "fireAlarm"
+   "kind": "wallSign",
+   "opts": {
+    "w": 0.14,
+    "h": 0.2,
+    "color": "#1f2226",
+    "accent": "#5cc93f"
+   }
+  },
+  {
+   "id": "light-switch-by-the-entrance",
+   "name": "Light switch by the entrance",
+   "group": "fixtures",
+   "x": 4.45,
+   "y": 9.555,
+   "elev": 1.2,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallSign",
+   "opts": {
+    "w": 0.08,
+    "h": 0.12,
+    "color": "#f4f4f2"
+   }
   },
   {
    "id": "disconnect-switch-1--atomizer-supply",

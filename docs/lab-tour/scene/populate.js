@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as MD from './models.js';
 import { ASSET_BUILDERS } from './assets.js';
 import { ROOM, ENCLOSURE } from './lab.js';
@@ -20,11 +21,11 @@ const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
 const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS };
 const overlay = document.getElementById('overlay');
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: Q.get('aa') !== '0', preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = Q.get('shadow') !== '0';
+renderer.shadowMap.type = Q.get('soft') === '0' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -200,15 +201,52 @@ async function buildItem(it) {
   return g;
 }
 
+
+// one mesh per material per object: SwiftShader's cost is mostly draw calls, and the objects never deform
+function mergeItem(g) {
+  g.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  const groups = new Map(), drop = [];
+  g.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || !o.visible) return;
+    const m = o.material;
+    if (Array.isArray(m)) return;
+    const geo = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone());
+    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && !(k === 'color' && m.vertexColors)) geo.deleteAttribute(k);
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    const key = m.uuid;
+    if (!groups.has(key)) groups.set(key, { m, geos: [] });
+    groups.get(key).geos.push(geo);
+    drop.push(o);
+  });
+  if (drop.length < 2) return g;
+  for (const o of drop) o.parent.remove(o);
+  for (const { m, geos } of groups.values()) {
+    const merged = geos.length === 1 ? geos[0] : mergeGeometries(geos, false);
+    if (!merged) continue;
+    const mesh = new THREE.Mesh(merged, m);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    if (m.transparent) mesh.renderOrder = 3;
+    g.add(mesh);
+  }
+  // drop now-empty groups
+  const empty = [];
+  g.traverse((o) => { if (o !== g && o.isGroup && o.children.length === 0) empty.push(o); });
+  for (const o of empty) o.parent && o.parent.remove(o);
+  return g;
+}
+
 // ------------------------------------------------------------------ inventory and the timeline
 const INV = await (await fetch('../populate/inventory.json')).json();
 buildRoom();
-for (const f of INV.fixtures) scene.add(await buildItem(f));
+for (const f of INV.fixtures) { const g = await buildItem(f); scene.add(g); mergeItem(g); }
 const ITEMS = [];
 for (const it of INV.items) {
   const g = await buildItem(it);
   g.userData.base = g.position.clone();
   scene.add(g);
+  if (Q.get('merge') !== '0') mergeItem(g);
   const bb = new THREE.Box3().setFromObject(g);
   ITEMS.push({ it, g, bb, size: bb.getSize(new THREE.Vector3()).length() });
 }
@@ -438,6 +476,14 @@ if (MODE === 'lineup') {
     ? { pos: new THREE.Vector3(...Q.get('cam').split(',').map(Number)), at: new THREE.Vector3(...Q.get('at').split(',').map(Number)), fov: +(Q.get('fov') || 60) }
     : OVER;
   still(view);
-  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
+  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }),
+    // exact camera (a phone's solved pose): position, 3x3 rotation whose columns are the camera's right, up and back axes
+    viewM: (pos, cols, fov) => {
+      for (const x of ITEMS) { x.g.visible = true; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
+      camera.position.set(...pos); camera.fov = fov; camera.updateProjectionMatrix();
+      const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(...cols[0]), new THREE.Vector3(...cols[1]), new THREE.Vector3(...cols[2]));
+      camera.quaternion.setFromRotationMatrix(m); camera.updateMatrixWorld(true);
+      updateCutaway(camera.position); renderer.render(scene, camera);
+    } };
 }
 window.READY = true;
