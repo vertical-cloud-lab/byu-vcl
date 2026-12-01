@@ -66,6 +66,8 @@ at the end names them).
     Shuttles, lockouts on every powered tray and behind each Shuttle, hydrogen and leak sensing inside the units, and
     work at height. That is about $94,000 ($70,000-119,000) once and $3,300 ($2,800-3,800) a year (section 5), and it
     brings the two Shuttles to the price of about four mobile manipulators.
+  - Over ten years, less the floor if we pay for it, the Shuttles come to about $0.26-1.04M against about $0.2-0.3M
+    for another unit (section 5).
 - **No precedent.** Neither our searches nor Edison found any lab that runs instruments inside a VLM.
   - The group that got furthest, the Acceleration Consortium, had its Kardex lab's technical requirements met, then
     dropped it in November 2025 "due to perceived risks" ([ac-dev-lab #471](https://github.com/AccelerationConsortium/ac-dev-lab/issues/471)).
