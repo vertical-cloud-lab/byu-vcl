@@ -114,7 +114,9 @@ The numbers come from `out/tray_plan.json` and ISO 3691-4's 0.5 m beside a drive
 ## Not checked
 
 - **No clip drives the route or docks there**, so there is no `ARM_AUDIT` of a MiR250 + UR12e reversing in or taking
-  the cassette at this dock. The cell-to-dock geometry is PR #373's, unchanged.
+  the cassette at this dock. The cell-to-dock geometry is PR #373's, unchanged. Round 19 swept the route in plan
+  against the safety batch's props, the machines and the target posts (`../mcell_route_check.py`): it clears every
+  prop by 590 mm or more (`round19.md`).
 - **The walk from the cell to the nearest extinguisher** (`safety.py`'s map) wasn't recomputed. The cell's IPA review
   is still machining.md's open item 8.
 - **Floor cleaning** (`floor_cleaning.py` reads `out/tray_plan.json`) wasn't re-run. The cell and its corridor are new
