@@ -540,7 +540,7 @@
  },
  {
   "chapter": "checks",
-  "part": "collisions/round16_table.png",
+  "part": "collisions/round17_table.png",
   "offset": 0.5,
   "text": "This video's own check: each clip was checked frame by frame as it rendered, this round's and round fifteen's alike. The table lists, clip by clip, the frames where something still touches.",
   "source": "out/collisions/round16_summary.json (longform.py audit, round 16)"

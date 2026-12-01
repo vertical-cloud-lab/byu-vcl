@@ -23,302 +23,310 @@ Each powered tray has its own UPS. Docks in the side wall, in its slot and at th
 Earth makes first and a monitoring pair last, and power is switched only once that pair closes. The couplings are catalogue parts; the dock that drives them is our own design.
 
 7
-00:05:41,200 --> 00:05:54,230
+00:05:42,000 --> 00:05:55,030
 Three real Vertiv lithium units, sized per tray; the online ones go wherever a computer or measurement can't be interrupted. Each runs ten minutes or more, so a stranded tray can shut down cleanly.
 
 8
-00:07:22,170 --> 00:07:37,530
+00:07:22,970 --> 00:07:38,350
 Each mobile base now carries three cameras, after a cell in the lab's robot-arms work: two low on the cabinet's ends, one on a mast over the arm's shoulder. They check the docking and watch the arm from outside; none of them is a safety device.
 
 9
-00:08:07,670 --> 00:08:19,380
+00:08:08,470 --> 00:08:20,180
 Off-the-shelf security cameras were costed too, in place of the Pi units: about nine to nineteen thousand dollars for the lab. Under the bay's roof most PTZ cameras don't fit.
 
 10
-00:08:19,980 --> 00:08:31,910
+00:08:20,780 --> 00:08:32,710
 A metal powder fire needs a Class D agent, not water or carbon dioxide. Every station that handles powder has one within four metres, and each mobile base carries its own.
 
 11
-00:09:02,000 --> 00:09:14,910
+00:09:02,800 --> 00:09:15,710
 On the robot it rides on the aisle side, where it widens the circle the base turns in by only five millimetres. It leaves three kilograms of the MiR250's payload when the arm holds a full load.
 
 12
-00:09:31,930 --> 00:09:42,850
+00:09:32,730 --> 00:09:43,650
 The building's own extinguishers hang on the racking, four metres or more from any Class D unit and signed differently. BYU's safety office still has to confirm the plan.
 
 13
-00:09:43,450 --> 00:09:53,950
-The first tray is a corrosion station: the OT-2 makes up the sulfide stock, and the CubXL runs the alloy lab's copper corrosion screen, spot by spot.
+00:09:44,250 --> 00:09:59,100
+Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes and the walks to the three doors.
 
 14
-00:10:08,930 --> 00:10:24,010
-The OT-2's maker says to keep corrosive materials away from it, so its deck now holds only seawater and sulfide. The tenfold dilution for ICP-MS is made at the ICP-MS station, in its own fume hood.
+00:10:51,330 --> 00:11:05,880
+Where the topics disagreed, one place won. The west exit keeps its bay and the visitors' window moves one along; the chargers keep their three feet clear, so the solvent cabinets go behind the fume hood; three spill kits became one.
 
 15
-00:10:24,610 --> 00:10:35,620
-The second pipette, a P300 on its own small lift, is a proposal: it cuts a spot's thirty-three transfers to six. The alloy lab's protocol itself is unchanged.
+00:11:19,330 --> 00:11:29,830
+The first tray is a corrosion station: the OT-2 makes up the sulfide stock, and the CubXL runs the alloy lab's copper corrosion screen, spot by spot.
 
 16
-00:10:57,230 --> 00:11:08,240
-The protocol includes impedance spectroscopy, which needs the potentiostat the lab has requested. Until it arrives, the open-circuit step runs thirty minutes instead.
+00:11:45,330 --> 00:12:00,410
+The OT-2's maker says to keep corrosive materials away from it, so its deck now holds only seawater and sulfide. The tenfold dilution for ICP-MS is made at the ICP-MS station, in its own fume hood.
 
 17
-00:11:57,830 --> 00:12:12,910
-By a first-order estimate the well loses only one to three percent of its water a spot. The sulfide is another matter: as hydrogen sulfide escapes, the metal sees about a tenth of the planned dose unless the well is mixed or sealed.
+00:12:01,010 --> 00:12:12,020
+The second pipette, a P300 on its own small lift, is a proposal: it cuts a spot's thirty-three transfers to six. The alloy lab's protocol itself is unchanged.
 
 18
-00:12:37,700 --> 00:12:51,520
-The concentrated acids stay in this hood, in a dilutor with an all-fluoropolymer path: Hamilton's own tables advise against nitric acid on its pipetting heads. The arm, in its cover, only moves racks.
+00:12:33,630 --> 00:12:44,640
+The protocol includes impedance spectroscopy, which needs the potentiostat the lab has requested. Until it arrives, the open-circuit step runs thirty minutes instead.
 
 19
-00:14:24,970 --> 00:14:36,110
-This dose is for the alloy lab's powder reactivity test. The doser works to weight, a quarter auger turn at a time, to twenty-five milligrams; the readings are illustrative.
+00:13:34,230 --> 00:13:49,310
+By a first-order estimate the well loses only one to three percent of its water a spot. The sulfide is another matter: as hydrogen sulfide escapes, the metal sees about a tenth of the planned dose unless the well is mixed or sealed.
 
 20
-00:15:14,500 --> 00:15:25,640
-The CubXL's second pipette, the proposed P300, now puts the test's two hundred microlitres of seawater on the powder in one transfer. The small one alone took ten.
+00:14:14,100 --> 00:14:27,920
+The concentrated acids stay in this hood, in a dilutor with an all-fluoropolymer path: Hamilton's own tables advise against nitric acid on its pipetting heads. The arm, in its cover, only moves racks.
 
 21
-00:15:36,700 --> 00:15:47,520
-The alloy route follows one alloy from its charge to the finished measurements. First the charge: cups turned from bar, dosed with powder by weight, then pressed shut under vacuum.
+00:16:01,370 --> 00:16:12,510
+This dose is for the alloy lab's powder reactivity test. The doser works to weight, a quarter auger turn at a time, to twenty-five milligrams; the readings are illustrative.
 
 22
-00:15:56,200 --> 00:16:09,600
-The alloy lab's seventeen steps, and what this design does with each: fifteen are automated and shown in this video, two have no station yet, and the last column says what is still by hand, in progress, or open.
+00:16:50,900 --> 00:17:02,040
+The CubXL's second pipette, the proposed P300, now puts the test's two hundred microlitres of seawater on the powder in one transfer. The small one alone took ten.
 
 23
-00:16:10,700 --> 00:16:21,710
-The cups start as bar. No other machine here can turn one, so this cell is new: a bar-fed lathe, the same arm on a pedestal, two IPA washes and a vacuum dryer.
+00:17:13,100 --> 00:17:23,960
+The alloy route follows one alloy from its charge to the finished measurements. First the charge: cups turned from bar, dosed with powder by weight, then pressed shut under vacuum.
 
 24
-00:17:09,470 --> 00:17:24,170
-The IPA stays in closed vessels standing in the baths' water, as the bath's maker requires for a flammable liquid. On the lathe, alcohol is the only lubricant, and aluminium and copper run on separate days with their own tools.
+00:17:32,600 --> 00:17:46,020
+The alloy lab's seventeen steps, and what this design does with each: fifteen are automated and shown in this video, two have no station yet, and the last column says what is still by hand, in progress, or open.
 
 25
-00:18:45,800 --> 00:18:58,450
-Simulated part by part, the cell makes about a hundred and fourteen pairs a day against the sixty-seven needed. The dryer and the baskets set the pace, not the lathe, and the stoppage rates are estimates.
+00:17:47,100 --> 00:17:58,130
+The cups start as bar. No other machine here can turn one, so this cell is new: a bar-fed lathe, the same arm on a pedestal, two IPA washes and a vacuum dryer.
 
 26
-00:19:21,200 --> 00:19:28,240
-The balance stands under the doser's outlet without touching it, so each dose falls straight into the cup and is weighed as it lands.
+00:18:45,870 --> 00:19:00,570
+The IPA stays in closed vessels standing in the baths' water, as the bath's maker requires for a flammable liquid. On the lathe, alcohol is the only lubricant, and aluminium and copper run on separate days with their own tools.
 
 27
-00:24:14,530 --> 00:24:27,910
-A post on the balance pan now brings the cup up to forty-five millimetres under the outlet, inside a clear draft shield of our own. Before, the powder fell a hundred and fifty-three millimetres, most of it in open air.
+00:20:22,200 --> 00:20:34,850
+Simulated part by part, the cell makes about a hundred and fourteen pairs a day against the sixty-seven needed. The dryer and the baskets set the pace, not the lathe, and the stoppage rates are estimates.
 
 28
-00:24:28,510 --> 00:24:42,100
-This is the powder doser project's own render of its newest design: the beaker sits eighteen millimetres under the auger's exit. This lab's animation hasn't caught up; it still shows version five with the dose post.
+00:20:57,600 --> 00:21:04,640
+The balance stands under the doser's outlet without touching it, so each dose falls straight into the cup and is weighed as it lands.
 
 29
-00:24:42,700 --> 00:24:51,230
-Both mobile robots, each a Universal Robots arm on a ballasted MiR250, go to the atomizer and open its furnace together.
+00:25:50,930 --> 00:26:04,310
+A post on the balance pan now brings the cup up to forty-five millimetres under the outlet, inside a clear draft shield of our own. Before, the powder fell a hundred and fifty-three millimetres, most of it in open air.
 
 30
-00:27:58,800 --> 00:28:10,000
-The stack under the charge is built between runs by the two arms: one holds the graphite crucible still while the other threads the thin nut on from below. The next chapter shows it.
+00:26:04,910 --> 00:26:18,500
+This is the powder doser project's own render of its newest design: the beaker sits eighteen millimetres under the auger's exit. This lab's animation hasn't caught up; it still shows version five with the dose post.
 
 31
-00:29:00,660 --> 00:29:14,290
-Four cups make about a hundred and fifty-seven grams of powder, some twenty-nine grams of it in the printer's size range. A fuller crucible, or the larger four-hundred cubic centimetre one, makes several times more a run.
+00:26:19,100 --> 00:26:27,630
+Both mobile robots, each a Universal Robots arm on a ballasted MiR250, go to the atomizer and open its furnace together.
 
 32
-00:29:54,470 --> 00:30:05,260
-Between runs the atomizer is cooled, opened, cleaned and rebuilt, all by hand today. These clips give the lab's own procedure, step by step, to two mobile arms.
+00:29:35,200 --> 00:29:46,420
+The stack under the charge is built between runs by the two arms: one holds the graphite crucible still while the other threads the thin nut on from below. The next chapter shows it.
 
 33
-00:32:05,870 --> 00:32:17,620
-Unlatching follows the training video: with the lever eased open, the arm lifts the loop off the keeper's hook, lets the lever down and lets the loop fall over it. No arm presses on the lid.
+00:30:37,060 --> 00:30:50,690
+Four cups make about a hundred and fifty-seven grams of powder, some twenty-nine grams of it in the printer's size range. A fuller crucible, or the larger four-hundred cubic centimetre one, makes several times more a run.
 
 34
-00:34:13,000 --> 00:34:25,050
-Taking the container off isn't animated yet. At an estimated four kilograms empty, it is near or past the gripper's five-kilogram limit with powder, so a second arm would hold it from below.
+00:31:30,870 --> 00:31:41,660
+Between runs the atomizer is cooled, opened, cleaned and rebuilt, all by hand today. These clips give the lab's own procedure, step by step, to two mobile arms.
 
 35
-00:34:58,130 --> 00:35:09,780
-Each joint of the vacuum's ground path must read a tenth of an ohm or less, or the run stops. These readings are illustrative; the lab's own crevice tool failed this check in August.
+00:33:42,270 --> 00:33:54,020
+Unlatching follows the training video: with the lever eased open, the arm lifts the loop off the keeper's hook, lets the lever down and lets the loop fall over it. No arm presses on the lid.
 
 36
-00:37:21,270 --> 00:37:31,490
-This joint takes fifty newton metres, close to the rating of the arm's wrist, so the wrench holds both flats and takes its own reaction. The arm only places it.
+00:35:49,400 --> 00:36:01,450
+Taking the container off isn't animated yet. At an estimated four kilograms empty, it is near or past the gripper's five-kilogram limit with powder, so a second arm would hold it from below.
 
 37
-00:40:33,660 --> 00:40:44,520
-The arm's own sensor can't tell a snug joint from a cracked one, so each arm carries a finer wrist sensor and logs every breakaway. None of these torques has been measured yet.
+00:36:34,530 --> 00:36:46,180
+Each joint of the vacuum's ground path must read a tenth of an ohm or less, or the run stops. These readings are illustrative; the lab's own crevice tool failed this check in August.
 
 38
-00:42:31,950 --> 00:42:42,600
-Boron nitride goes on as an aerosol, so the recoat happens in a fume hood: the arm scrapes off what has cracked or lifted, then sprays thin coats over the scraped spots.
+00:38:57,670 --> 00:39:07,890
+This joint takes fifty newton metres, close to the rating of the arm's wrist, so the wrench holds both flats and takes its own reaction. The arm only places it.
 
 39
-00:45:52,700 --> 00:46:01,750
-Here the arm presses the machine's own keys. A direct link to the atomizer's controls would need the maker's agreement, and is the first question for them.
+00:42:10,060 --> 00:42:20,940
+The arm's own sensor can't tell a snug joint from a cracked one, so each arm carries a finer wrist sensor and logs every breakaway. None of these torques has been measured yet.
 
 40
-00:46:29,700 --> 00:46:37,170
-The arm runs the sieving cell on its own, then pours the fine cut into the Aconity printer, which prints the tensile bars.
+00:44:08,350 --> 00:44:19,000
+Boron nitride goes on as an aerosol, so the recoat happens in a fume hood: the arm scrapes off what has cracked or lifted, then sprays thin coats over the scraped spots.
 
 41
-00:47:28,800 --> 00:47:35,370
-No sieve shaker found is sold for robot loading, so the arm turns the lid's clamp knobs as a person would.
+00:47:29,100 --> 00:47:38,150
+Here the arm presses the machine's own keys. A direct link to the atomizer's controls would need the maker's agreement, and is the first question for them.
 
 42
-00:49:52,530 --> 00:50:05,160
-That photo is real: the lab's bronze powder from October, sieved by hand. Of nearly two kilograms melted in two runs, a hundred and eighty-eight grams came out under sixty-three microns.
+00:48:06,100 --> 00:48:13,590
+The arm runs the sieving cell on its own, then pours the fine cut into the Aconity printer, which prints the tensile bars.
 
 43
-00:51:10,470 --> 00:51:20,840
-While the build prints, a retained sample of the sieved powder goes round the trays: size distribution, X-ray diffraction, X-ray fluorescence and the SEM.
+00:49:05,200 --> 00:49:11,790
+No sieve shaker found is sold for robot loading, so the arm turns the lid's clamp knobs as a person would.
 
 44
-00:52:57,370 --> 00:53:10,300
-These SEM images are real: the lab's own atomized aluminium alloy powder. The diffraction pattern, size curve and composition panel in this chapter are computed or illustrative.
+00:51:28,930 --> 00:51:41,560
+That photo is real: the lab's bronze powder from October, sieved by hand. Of nearly two kilograms melted in two runs, a hundred and eighty-eight grams came out under sixty-three microns.
 
 45
-00:54:57,370 --> 00:55:06,860
-The build is cleared of powder, its bars cut off in the wire EDM, rinsed and heat treated, then pulled at room temperature and at two hundred degrees.
+00:52:46,870 --> 00:52:57,260
+While the build prints, a retained sample of the sieved powder goes round the trays: size distribution, X-ray diffraction, X-ray fluorescence and the SEM.
 
 46
-00:58:50,270 --> 00:58:59,780
-The alloy lab's heat-treatment schedule is still to be set, so the hour at five hundred and thirty degrees shown here, before the quench and ageing, is an assumption.
+00:54:33,770 --> 00:54:46,700
+These SEM images are real: the lab's own atomized aluminium alloy powder. The diffraction pattern, size curve and composition panel in this chapter are computed or illustrative.
 
 47
-01:00:10,670 --> 01:00:16,920
-The stress-strain curve is illustrative, taken from a printer maker's data sheet for this alloy, not measured.
+00:56:33,770 --> 00:56:43,280
+The build is cleared of powder, its bars cut off in the wire EDM, rinsed and heat treated, then pulled at room temperature and at two hundred degrees.
 
 48
-01:01:35,930 --> 01:01:45,400
-Printed bars behave differently along and across the layers, so the lab wants flat, vertical and forty-five degree bars, each cut off with the plate on edge.
+01:00:26,670 --> 01:00:36,180
+The alloy lab's heat-treatment schedule is still to be set, so the hour at five hundred and thirty degrees shown here, before the quench and ageing, is an assumption.
 
 49
-01:01:49,930 --> 01:01:57,400
-Sections are cut from the build, mounted and polished. Polishing is the hardest step to automate, and the chapter shows where.
+01:01:47,070 --> 01:01:53,320
+The stress-strain curve is illustrative, taken from a printer maker's data sheet for this alloy, not measured.
 
 50
-01:04:40,630 --> 01:04:51,060
-Re-papering a disc means prying off a ring, peeling, laying new paper flat and refitting the ring. No robot has been shown doing that, so each grit gets its own disc.
+01:03:12,330 --> 01:03:21,800
+Printed bars behave differently along and across the layers, so the lab wants flat, vertical and forty-five degree bars, each cut off with the plate on edge.
 
 51
-01:06:44,430 --> 01:06:54,200
-The trays come to the opening in turn: the SEM, the nanoindenter, the indentation plastometer, micro-Vickers hardness and the digital microscope.
+01:03:26,330 --> 01:03:33,840
+Sections are cut from the build, mounted and polished. Polishing is the hardest step to automate, and the chapter shows where.
 
 52
-01:07:23,460 --> 01:07:34,190
-No section of the lab's own prints has been imaged yet, so these data panels are illustrative or computed; only the SEM inset, of the lab's powder, is real.
+01:06:17,030 --> 01:06:27,460
+Re-papering a disc means prying off a ring, peeling, laying new paper flat and refitting the ring. No robot has been shown doing that, so each grit gets its own disc.
 
 53
-01:11:04,000 --> 01:11:14,150
-Then the stations the alloy route doesn't use: a tensile tester on its side, two gloveboxes, fume hoods, the sample and powder stores, and packaging for shipping.
+01:08:20,830 --> 01:08:30,600
+The trays come to the opening in turn: the SEM, the nanoindenter, the indentation plastometer, micro-Vickers hardness and the digital microscope.
 
 54
-01:11:18,800 --> 01:11:30,260
-A proposal for names: each station a stone whose own property is its job, like fluorite for the X-ray fluorescence, and the two Shuttles the peaks over Provo, Timp and Nebo.
+01:08:59,860 --> 01:09:10,590
+No section of the lab's own prints has been imaged yet, so these data panels are illustrative or computed; only the SEM inset, of the lab's powder, is real.
 
 55
-01:11:30,860 --> 01:11:42,080
-Colour goes only where a person decides which tool touches which powder: blue for the aluminium family, orange for copper, always with a word, and checked for colour-blind readers.
+01:12:40,400 --> 01:12:50,550
+Then the stations the alloy route doesn't use: a tensile tester on its side, two gloveboxes, fume hoods, the sample and powder stores, and packaging for shipping.
 
 56
-01:11:55,300 --> 01:12:05,950
-It takes thin bars only: the route's six by six millimetre bar needs nearly fifteen kilonewtons, and no motorized horizontal machine with a published size pulls that.
+01:12:55,200 --> 01:13:06,660
+A proposal for names: each station a stone whose own property is its job, like fluorite for the X-ray fluorescence, and the two Shuttles the peaks over Provo, Timp and Nebo.
 
 57
-01:14:53,900 --> 01:15:04,500
-Fabrication next. Of three compact metal printers only the smallest fits on a tray, and it isn't shipping yet; the resin printers and a circuit-board line do fit.
+01:13:07,260 --> 01:13:18,500
+Colour goes only where a person decides which tool touches which powder: blue for the aluminium family, orange for copper, always with a word, and checked for colour-blind readers.
 
 58
-01:18:01,400 --> 01:18:08,100
-The MX-Lab feeds up to six powders to one nozzle, so a single build can hold six different compositions.
+01:13:31,700 --> 01:13:42,350
+It takes thin bars only: the route's six by six millimetre bar needs nearly fifteen kilonewtons, and no motorized horizontal machine with a published size pulls that.
 
 59
-01:18:25,300 --> 01:18:34,000
-An alloy that passes the route goes on to a large-format printer for real parts, and to a robot cell that repairs worn ship parts.
+01:16:30,300 --> 01:16:40,920
+Fabrication next. Of three compact metal printers only the smallest fits on a tray, and it isn't shipping yet; the resin printers and a circuit-board line do fit.
 
 60
-01:18:40,430 --> 01:18:51,400
-At this scale the powder is bought, not atomized: a hundred-millimetre build in this bed takes about twenty-two kilograms, against four hundred and forty grams for the lab's printer.
+01:19:37,800 --> 01:19:44,500
+The MX-Lab feeds up to six powders to one nozzle, so a single build can hold six different compositions.
 
 61
-01:20:26,230 --> 01:20:35,380
-Some things don't fit: a hot isostatic press is too tall, too deep and too heavy for a tray, and its cooling can't stop for a ride in the lift.
+01:20:01,700 --> 01:20:10,400
+An alloy that passes the route goes on to a large-format printer for real parts, and to a robot cell that repairs worn ship parts.
 
 62
-01:20:49,930 --> 01:21:02,050
-The opening used throughout, just under a metre tall, comes from one used unit's listing. Kardex publishes about seventy-three centimetres of goods height; a taller bay is a question for Kardex.
+01:20:16,830 --> 01:20:27,840
+At this scale the powder is bought, not atomized: a hundred-millimetre build in this bed takes about twenty-two kilograms, against four hundred and forty grams for the lab's printer.
 
 63
-01:21:13,930 --> 01:21:25,020
-Ten models were fitted to frames of the real machines; one still fails its held-out check, the digital microscope's stand. Every instrument's motion also ran through MuJoCo.
+01:22:02,630 --> 01:22:11,780
+Some things don't fit: a hot isostatic press is too tall, too deep and too heavy for a tray, and its cooling can't stop for a ride in the lift.
 
 64
-01:21:46,730 --> 01:21:57,870
-A stricter audit caught contacts the old rules missed. After its fixes, six clips were down to two frames or fewer; the powder checks, sample prep and scale-up still had some.
+01:22:26,330 --> 01:22:38,450
+The opening used throughout, just under a metre tall, comes from one used unit's listing. Kardex publishes about seventy-three centimetres of goods height; a taller bay is a question for Kardex.
 
 65
-01:21:58,930 --> 01:22:10,620
-This video's own check: each clip was checked frame by frame as it rendered, this round's and round fifteen's alike. The table lists, clip by clip, the frames where something still touches.
+01:22:50,330 --> 01:23:01,420
+Ten models were fitted to frames of the real machines; one still fails its held-out check, the digital microscope's stand. Every instrument's motion also ran through MuJoCo.
 
 66
-01:22:17,430 --> 01:22:27,010
-Maintenance is booked into the same schedule as the experiments: calendar service, consumables by use, checks the arm runs between jobs, and repairs.
+01:23:23,130 --> 01:23:34,270
+A stricter audit caught contacts the old rules missed. After its fixes, six clips were down to two frames or fewer; the powder checks, sample prep and scale-up still had some.
 
 67
-01:24:29,130 --> 01:24:40,480
-In this modelled year, upkeep and failures cost fifteen of three hundred and twenty-four alloys; other random draws, as few as three. Most intervals and every failure rate are assumed.
+01:23:35,330 --> 01:23:47,020
+This video's own check: each clip was checked frame by frame as it rendered, this round's and round fifteen's alike. The table lists, clip by clip, the frames where something still touches.
 
 68
-01:24:43,130 --> 01:24:56,930
-No floor-cleaning robot on the market is rated for metal dust; the makers that address it forbid it. So this is one option, explored, not decided: what may clean this floor is for the lab's dust hazard analysis.
+01:23:53,830 --> 01:24:03,430
+Maintenance is booked into the same schedule as the experiments: calendar service, consumables by use, checks the arm runs between jobs, and repairs.
 
 69
-01:25:01,660 --> 01:25:14,870
-A visible spill stays a person's job, as the lab's vacuum procedure says: the robot stops and messages them. The person sweeps up the bulk with a natural-bristle broom and leaves the residue to the robot.
+01:26:05,530 --> 01:26:16,880
+In this modelled year, upkeep and failures cost fifteen of three hundred and twenty-four alloys; other random draws, as few as three. Most intervals and every failure rate are assumed.
 
 70
-01:25:22,970 --> 01:25:34,320
-The whole night's pass, seen from above: fifty-two work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty-one minutes to nearly an hour and a half.
+01:26:19,530 --> 01:26:33,350
+No floor-cleaning robot on the market is rated for metal dust; the makers that address it forbid it. So this is one option, explored, not decided: what may clean this floor is for the lab's dust hazard analysis.
 
 71
-01:26:37,970 --> 01:26:45,930
-Its two spills are illustrations, since the model has no spill rate. Whatever the robot leaves goes on the person's list for the morning.
+01:26:38,060 --> 01:26:51,270
+A visible spill stays a person's job, as the lab's vacuum procedure says: the robot stops and messages them. The person sweeps up the bulk with a natural-bristle broom and leaves the residue to the robot.
 
 72
-01:26:51,130 --> 01:27:03,950
-The largest hazardous stream would be powder the route never uses: about three quarters of every run comes out too coarse for the printer. What happens to it is undecided, and the amounts are modelled, not weighed.
+01:26:59,370 --> 01:27:10,720
+The whole night's pass, seen from above: fifty-two work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty-one minutes to nearly an hour and a half.
 
 73
-01:27:05,130 --> 01:27:18,190
-Liquid waste leaves a station in the capped bottle it was made in, one class a trip. At the fume hood the arm sets it in the intake tray, under the sash, and takes an empty back. It never opens or pours.
+01:28:14,370 --> 01:28:22,330
+Its two spills are illustrations, since the model has no spill rate. Whatever the robot leaves goes on the person's list for the morning.
 
 74
-01:27:57,730 --> 01:28:05,940
-A person moves the bottles into the hood's vented cabinets each day shift: solvents on the left, acids on the right, a shelf apart.
+01:28:27,530 --> 01:28:40,350
+The largest hazardous stream would be powder the route never uses: about three quarters of every run comes out too coarse for the printer. What happens to it is undecided, and the amounts are modelled, not weighed.
 
 75
-01:28:08,200 --> 01:28:22,000
-Powder waste stays by the atomizer: a vacuum and a pail for each alloy family, a bucket for sweepings, used filters in dry sand. A person seals and carries the liners; powder never rides a robot.
+01:28:41,530 --> 01:28:54,630
+Liquid waste leaves a station in the capped bottle it was made in, one class a trip. At the fume hood the arm sets it in the intake tray, under the sash, and takes an empty back. It never opens or pours.
 
 76
-01:28:26,200 --> 01:28:35,330
-Changing a vacuum's liner is a person's job: they seal it where it is, lift it out and set it in its family's pail, the lid set on but not crimped.
+01:29:34,130 --> 01:29:42,390
+A person moves the bottles into the hood's vented cabinets each day shift: solvents on the left, acids on the right, a shelf apart.
 
 77
-01:28:53,330 --> 01:29:01,930
-Everything hazardous leaves through BYU Risk Management's pickups: about one a month at one alloy a day, one every week or two at ten.
+01:29:44,600 --> 01:29:58,420
+Powder waste stays by the atomizer: a vacuum and a pail for each alloy family, a bucket for sweepings, used filters in dry sand. A person seals and carries the liners; powder never rides a robot.
 
 78
-01:29:02,530 --> 01:29:11,830
-The modelled lab fully tests about one alloy a day, a pace set by staffing: an atomizer run starts only when someone can change the crucible.
+01:30:02,600 --> 01:30:11,730
+Changing a vacuum's liner is a person's job: they seal it where it is, lift it out and set it in its family's pail, the lid set on but not crimped.
 
 79
-01:29:15,400 --> 01:29:24,700
-Ten a day would take crucible changes round the clock, by people or robots, three atomizers, four printers, and floor cells with their own arms.
+01:30:29,730 --> 01:30:38,350
+Everything hazardous leaves through BYU Risk Management's pickups: about one a month at one alloy a day, one every week or two at ten.
 
 80
-01:30:32,930 --> 01:30:42,890
-By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred terabytes of video if every stream is kept.
+01:30:38,950 --> 01:30:48,250
+The modelled lab fully tests about one alloy a day, a pace set by staffing: an atomizer run starts only when someone can change the crucible.
 
 81
-01:30:48,930 --> 01:30:56,610
+01:30:51,800 --> 01:31:01,100
+Ten a day would take crucible changes round the clock, by people or robots, three atomizers, four printers, and floor cells with their own arms.
+
+82
+01:32:09,330 --> 01:32:19,310
+By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred terabytes of video if every stream is kept.
+
+83
+01:32:25,330 --> 01:32:33,010
 All of it is a model, not a measurement. The code, the notes and every source are public, in the lab's GitHub repository.
 
