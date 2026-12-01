@@ -40,7 +40,7 @@ const RC = new THREE.Vector3(ROOM.w / 2, 0, ROOM.l / 2);
 sun.position.set(RC.x - 4, 12, RC.z - 6);
 sun.target.position.copy(RC);
 sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
@@ -402,7 +402,7 @@ if (MODE === 'lineup') {
   window.LAB = { ready: true };
 } else if (MODE === 'populate') {
   setupOverlay();
-  window.LAB = { duration: DURATION, frame, ready: true, items: ITEMS.length, groups: GROUPS.map((g) => [g.id, g.tMove.toFixed(1)]), size: { width: W, height: H } };
+  window.LAB = { duration: DURATION, frame, ready: true, items: ITEMS.length, groups: GROUPS.map((g) => [g.id, g.tMove.toFixed(1)]), size: { width: W, height: H }, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries }) };
 } else if (MODE === 'plan') {
   const cam = new THREE.OrthographicCamera(-ROOM.w / 2 - 0.6, ROOM.w / 2 + 0.6, (ROOM.l / 2 + 0.4) * 1.0, -(ROOM.l / 2 + 0.4), 0.1, 50);
   const asp = W / H, span = ROOM.l + 0.8;

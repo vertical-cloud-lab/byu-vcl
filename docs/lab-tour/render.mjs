@@ -87,7 +87,7 @@ if (doit('tour')) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
   console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
-async function frames(mode, viewport, fps, dir, base = BASE) {
+async function frames(mode, viewport, fps, dir, base = BASE, ext = 'png') {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const probe = await open(mode, viewport, base);
@@ -102,7 +102,7 @@ async function frames(mode, viewport, fps, dir, base = BASE) {
     const page = await open(mode, viewport, base);
     for (let i = w * chunk; i < Math.min(n, (w + 1) * chunk); i++) {
       await page.evaluate((t) => window.LAB.frame(t), Math.min(i / fps, duration));
-      await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.png`) });
+      await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.${ext}`), ...(ext === 'jpg' ? { type: 'jpeg', quality: 95 } : {}) });
       if (i % 100 === 0) console.log(`  frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
     await page.close();
@@ -154,8 +154,8 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/fet
   }
   const PFPS = Number(process.env.POP_FPS || 30);
   const dir = path.join(ROOT, 'frames', 'populate');
-  const t0 = await frames('populate', undefined, PFPS, dir, POP);
-  const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.png')];
+  const t0 = await frames('populate', undefined, PFPS, dir, POP, 'jpg');   // JPEG frames: 0.1 s to grab instead of 0.5 s
+  const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.jpg')];
   execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(PD, 'populate.mp4')]);
   // GIF: the whole run at 6 fps, 720 px wide, 128 colours (about 8 MB)
   execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
