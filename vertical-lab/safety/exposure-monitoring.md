@@ -550,12 +550,14 @@ None of these has been asked.
    1910.1000 and hazard communication for the rest?
 3. **Will the university's industrial hygienist do the baseline and the follow-ups,** at what charge, and with which
    accredited lab? Or does the lab hire a consultant?
-4. **Is the full-face P3 at the atomizer required use or voluntary,** once the arms open the chamber and people stay
-   out through the settle? That decides who needs a 1910.134 medical evaluation (#453 asks the same).
+4. **Is the full-face P3 required use or voluntary,** now that DAL's SOP asks for it before opening the chamber or
+   handling powder, and once the arms open the chamber and people stay out through the settle? That decides who needs a 1910.134 medical evaluation (#453 asks the same).
 5. **Can a dust alarm stay a process alarm on the dashboard,** as §6 proposes, or does the fire marshal want any dust
    signal tied to the fire alarm panel? May an unlisted monitor stand beside a classified area?
 6. **Would objective data from the SDSs settle the substance-specific standards** (hexavalent chromium, beryllium,
-   lead) for the alloys in §2.1, or does the CIH want air samples for them during the first runs?
+   lead) for the alloys in §2.1, or does the CIH want air samples for them during the first runs? And is chromium in
+   an oxidized metal fine judged against the chromium-metal TLV (0.5 mg/m³) or the chromium(III) one (0.003)? For a
+   2 % Cr alloy that is the difference between 25 and 0.15 mg/m³ of dust (§2.2).
 7. **If a listed wet collector returns air to the room,** what monitoring of that air would they want?
 8. **For the city:** would a conditional use need a noise study for roof fans, the dust collector and chillers at night?
 
