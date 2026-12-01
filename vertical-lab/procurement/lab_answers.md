@@ -26,8 +26,10 @@ A self-driving laboratory for metal alloy development: the "digital alloy lab". 
 atomized into powder, sieved, printed by laser powder bed fusion, cut, heat treated, tensile tested, sectioned,
 mounted and polished, then characterized. The loop runs largely unattended.
 
-- **Instruments sit on the trays of two vertical lift modules** (Kardex Shuttle XP 500, 2450 × 864 mm trays), 15
-  trays in all.
+- **Instruments sit on the trays of two vertical lift modules,** each 9,150 mm (30 ft) tall (Kardex Shuttle XP 500,
+  sold now as the Shuttle 250/500; 2450 × 864 mm trays). There are 18 trays to start: 12 powered instrument trays and
+  six passive stores. The columns have room for about 48. The model drew the units 3,950 mm tall until round 14
+  (2026-11-20).
 - **The VLM brings a tray to its opening.** A mobile manipulator (a UR10e on a MiR250, with a Robotiq 2F-85 gripper
   and a RealSense D405 wrist camera) then loads or unloads the instrument on it.
 - **Large machines stand on the floor:** the atomizer, LPBF printer, wire EDM, tensile frame, depowdering, sieving
@@ -53,7 +55,8 @@ numbers, not commitments; the round-10 maintenance model (`out/upkeep_model.json
 | Powder made | about 170 kg |
 
 Most instruments are wanted as **one unit**. The VLMs, mobile manipulators and grippers are wanted as **two**. The
-UPSs and tray couplings are wanted as **15**, one per tray. Quantities are in each vendor's section.
+UPSs and tray couplings are quoted as **15** (`infrastructure.md` sections 7 and 8). The model now powers 12 trays,
+since the passive stores carry none, so that count is to be rechecked. Quantities are in each vendor's section.
 
 ## Automation: what we need from an instrument
 
@@ -74,10 +77,10 @@ Ranked from must to nice. Each vendor section asks which apply.
 | Question | Answer |
 |---|---|
 | Building, room, floor | **[to confirm]**, BYU campus, Provo, UT 84602 |
-| Ceiling height | At least 4.0 m needed. The VLM is planned at 3950 mm, under the 13 ft (3962 mm) in issue #53 **[to confirm the room]**. The safety plan (`vertical-lab/safety/`, 2026-12-01) assumes a 3,000-10,000 ft² high bay with 36 ft clear and the model's 9.15 m (30 ft) Shuttles (10.5 m only in PR #344's 13-unit array), serviced from a rented 32 ft scissor lift **[to confirm which building the quote is for]** |
-| Floor | Concrete slab **[to confirm load rating; a loaded Shuttle XP 500 and a wire EDM are the heaviest items]** |
-| Access for delivery | **[to confirm door widths, loading dock, freight elevator]** |
-| Seismic | Utah, Wasatch Front **[to confirm the seismic design category with BYU Facilities]** |
+| Ceiling height | **A 36 ft (10.97 m) clear high bay,** 3,000-10,000 ft² of floor, as the safety plan (`vertical-lab/safety/`, 2026-12-01) assumes. The VLMs are 9,150 mm (30 ft) tall, so the room must be at least 9,170 mm (Kardex: the unit's height plus 20 mm). They need 31.5 ft to the sprinkler deflectors under NFPA 13's 18 in, or 33.0 ft under ESFR's 36 in (`notes/kardex_height.md`). Under 36 ft that leaves 1.82 m (6.0 ft) over a unit. Roof work is done from a rented 32 ft scissor lift. A 32 ft building takes the units only without ESFR: under ESFR the tallest is 8,750 mm. 10.5 m units are only PR #344's 13-unit array. Until round 14 (2026-11-20) the model drew 3,950 mm units, under the 13 ft (3,962 mm) in issue #53, and the April 2026 quotes were for units under 13 ft **[to confirm the building]** |
+| Floor | Concrete slab **[to confirm load rating]**. The heaviest items are the VLMs. At 9,150 mm each is about 4.0 t empty. The fuller one is about 11 kN/m² (230 psf) with 10 strong trays each at their 490 kg rating, and 20 kN/m² (410 psf) with its column filled (24 trays). Kardex's 70 t unit capacity would be about 85 kN/m² (*ours*, from `notes/kardex_height.md`). The wire EDM is next |
+| Access for delivery | **[to confirm door widths, loading dock, freight elevator]**. A 9.15 m VLM arrives in modules; each quote asks for the largest module and the door and lifts its installers need |
+| Seismic | Utah, Wasatch Front: two 9.15 m (30 ft) VLMs to anchor, standing 800 mm apart. Kardex designs Shuttles up to 15 m for 0.5 g to Eurocode 8 **[to confirm the seismic design category with BYU Facilities]** |
 | Electrical | 120 V single-phase and 208 V three-phase. The VLM, wire EDM and atomizer need three-phase; the atomizer's 400 V needs a transformer (`notes/services.md`) **[to confirm panel capacity]** |
 | Compressed air | House air **[to confirm pressure and dew point]** |
 | Nitrogen | An N₂ generator beside the VLM, piped to each tray's coupling |
@@ -111,7 +114,7 @@ Ranked from must to nice. Each vendor section asks which apply.
 | W-9, vendor registration, payment terms | BYU Purchasing's vendor-setup forms and payment terms **[to confirm with BYU Purchasing]**. Ask the vendor for its W-9 and remit-to details |
 | Incoterms and imports | For EU and Asian makers, ask for a delivered-duty-paid price to Provo, UT; customs broker and import duty on the vendor **[to confirm with BYU Purchasing]** |
 | Export and end-use | Academic research use only, no re-export, no military end use. EU powder and laser equipment may ask for an end-user statement, which BYU's export-control office would sign **[to confirm]** |
-| Dock, lift gate, crane | Whether the receiving dock takes a truck with a lift gate, pallet jack and forklift access, and the route to the lab room **[to confirm with BYU facilities]** |
+| Dock, lift gate, crane | Whether the receiving dock takes a truck with a lift gate, pallet jack and forklift access, and the route to the lab room **[to confirm with BYU facilities]**. Erecting 9.15 m VLMs also needs lifts; each VLM quote asks whose |
 | Hazardous materials | Reactive aluminium fines (NFPA 484-type), argon, IPA and fine metal powders are on site, with mL-scale nitric and hydrochloric acid, Weck's reagent (KMnO₄ and NaOH), nitrogen, helium and forming gas (5 % H₂ in N₂). Vendor service staff get an EHS briefing first, bring their own locks under the lab's lockout procedure (29 CFR 1910.147(f)(2)), and do hot work only on a permit **[to confirm]** |
 | Insurance, references | A certificate of insurance for installers and two university references per large item are welcome |
 

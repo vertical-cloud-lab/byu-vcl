@@ -90,7 +90,7 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
     over a unit's roof, under roof steel the model hangs its high-bay lights from at 10.2 m. A 9.15 m unit needs 31.5 ft
     to the sprinkler deflectors under NFPA 13's 18 in, or 33.0 ft under ESFR's 36 in (`notes/kardex_height.md`).
   - **Earlier rounds:** rounds 3-13 drew the unit 3,950 mm tall, the tallest under #53's 13 ft. The April 2026 quote was
-    for that unit.
+    for a unit under 13 ft.
 - **Trays: 18 to start,** 8 in Shuttle 1 and 10 in Shuttle 2 (`notes/tray_plan.md`, round 14).
   - The 15 trays of rounds 7-11 keep their slots. Round 14 added three passive stores at the new height: a second sample
     store (S) and two more powder racks (P, Q).
@@ -224,7 +224,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 | Model and quantity | Shuttle XP 500 (Shuttle 250/500), 2 units, each 9,150 mm tall; 18 trays to start, 8 and 10 (slots per unit: see `notes/tray_plan.md`), with room for about 48 |
 | Tray size and load | 2450 × 864 mm; heaviest tray load per the model about 236-500 kg; the HIP and a wire EDM are the heavy items **[to confirm]**. A unit is about 4.0 t empty at 9,150 mm (*ours*), well under the 70 t unit capacity |
 | Product height | 727.5 mm standard; we need 856.5 mm (the 996 mm opening) |
-| Unit height | **9,150 mm (30 ft 0.2 in)**, on your 100 mm grid (9,050 mm if 30 ft is a cap). The room must be at least 9,170 mm. We plan a 36 ft (10.97 m) clear high bay: 1.82 m over a unit, and 31.5 ft to the sprinkler deflectors under NFPA 13's 18 in (33.0 ft under ESFR's 36 in) **[to confirm the building]**. The April 2026 quote was for 3,950 mm, under 13 ft |
+| Unit height | **9,150 mm (30 ft 0.2 in)**, on your 100 mm grid (9,050 mm if 30 ft is a cap). The room must be at least 9,170 mm. We plan a 36 ft (10.97 m) clear high bay: 1.82 m over a unit, and 31.5 ft to the sprinkler deflectors under NFPA 13's 18 in (33.0 ft under ESFR's 36 in) **[to confirm the building]**. The April 2026 quote was for a unit under 13 ft, when the model drew 3,950 mm |
 | What is stored | Instruments, mostly electric, not goods, on 12 powered trays; and six passive stores on short trays (1,506 powder jars in four racks, and two sample stores) |
 | Environment | Indoor, temperature-controlled; heat from instruments up to about 7 kW into the unit with everything on |
 | Hazards | Al fines as combustible dust (NFPA 484); sealed jars only; no HF |
@@ -409,7 +409,7 @@ OPC-UA **[to confirm]**; **robot** UR10e on a MiR250 at the opening; **power** p
 ### 1. What we'd buy
 One or two used Shuttle XP 500 (or equivalent) units, trays about 2450 × 864 mm, ideally with a tall opening. #53 records two
 used units from Outsource Equipment (on behalf of Vertical Storage USA) at $110,000 and $120,000, "far too large for us" (comment
-4165070381), and four earlier ones that are gone. #53 was looking for units under 13 ft (3,950 mm). The lab now plans 9,150 mm
+4165070381), and four earlier ones that are gone. #53 was looking for units under 13 ft (the model then drew 3,950 mm). The lab now plans 9,150 mm
 (section 1), so a used unit should be that tall, or able to be built up to it.
 - **The two "far too large" units:** #53 doesn't say whether they were too tall or too wide. If it was height, they may suit a
   36 ft building now. Ask Outsource Equipment for their heights and tray sizes.
