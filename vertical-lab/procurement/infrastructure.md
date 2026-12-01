@@ -1525,7 +1525,10 @@ A 36 ft clear building, rare ceiling jobs (lights, sprinkler heads, a damper eve
 Two restraints per cylinder (IFC §5303.5.3; SDC D); caps on (§5303.6); pipe labels at valves, penetrations and every 20 ft (§5303.4.3, ASME A13.1); the excess-flow valve set well above the peak draw (about 30 m³/h at ten a day, *ours*).
 
 ### 3. Contact
-Airgas (most items): 866-935-3370; Airgas Store Salt Lake City (801) 288-5010 (section 11). Matheson and USA Safety: **to find** (the docs link their online stores).
+- **Airgas** (most items): 866-935-3370; Airgas Store Salt Lake City (801) 288-5010 (section 11).
+- **Matheson** now trades as **Nippon Sanso Matheson**: **800-416-2505**, `info@us.nipponsanso.com`, form <https://us.nipponsanso.com/contact-us/>, online store store.mathesongas.com (verified, 2026-12-01). It has **no Utah store**: the nearest are Farmington, NM (505-326-4359) and Denver (303-373-5633).
+- **Victor** (ESAB): **1-800-372-2123**, form <https://esab.com/us/nam_en/contact-us/> (verified, 2026-12-01). ESAB's own dealer locator for Provo lists **Norco Welding, Orem, 801-471-2478**; **Rocky Mountain Air Solutions, Orem, 801-224-7495**; Humphries Inc, Spanish Fork 801-794-0334 and American Fork 801-756-3566; DJB Gas Services, Pleasant Grove, 801-373-8872. Whether they stock the VM1000 manifold is to ask.
+- **Saf-T-Cart** (Clarksdale, MS): 800-542-2278, `sales@saftcart.com` (verified, 2026-12-01); it doesn't sell to the public, so buy through Airgas. **Harper Trucks** (Wichita, KS): 800-835-4099, `sales@harpertrucks.com` (verified, 2026-12-01). **USA Safety** (Madison, WI): 1-877-805-8650, "Write Us" form <https://www.usasafety.com/contact> (verified, 2026-12-01); it sells direct. **Accuform** (AccuformNMC, the cylinder tags): (800) 237-1001, `customerservice@accuformnmc.com` (unverified: accuform.com is behind a bot wall, 2026-12-01).
 
 ### 4. Open questions
 Airgas's academic or contract price for the carts, tags and manifolds; the SwitchPro's flow for the house line; a restrictive flow orifice price (section 11).
@@ -1534,7 +1537,7 @@ Airgas's academic or contract price for the carts, tags and manifolds; the Switc
 An 8-position bank (2 argon reserve, 2 N₂ buffer, 1 forming gas, 3 swaps and empties) by the west door at 3,000 ft², in the plant room at 6,000-10,000 ft²; argon 5N to 8 bar.
 
 ### 6. Draft email
-> **To:** Airgas Salt Lake City ((801) 288-5010) and Matheson **[contact to find]**
+> **To:** Airgas Salt Lake City ((801) 288-5010), and Nippon Sanso Matheson (`info@us.nipponsanso.com`) for the SwitchPro manifolds
 > **Subject:** Quote: 2 × SwitchPro manifolds, a 6290 excess-flow valve, cylinder carts, a dewar dolly and tags, BYU
 >
 > Hello, please quote these with our cylinder contract, and advise on the manifold for a house argon line at 8 bar. [name, email **[to confirm]**]
@@ -1559,7 +1562,10 @@ An 8-position bank (2 argon reserve, 2 N₂ buffer, 1 forming gas, 3 swaps and e
 0.5 gpm at the spout; 34 in rim and knee clearance at S1 (ADA §606); a 20-30 s wash uses about 0.2 gal of mixed water (*ours*); hot water within the IPC's 50 ft rule is why each sink has its own tank.
 
 ### 3. Contact
-Makers: **to find**. Sellers in the docs: WebstaurantStore, SupplyHouse, Home Depot, Zoro, Staples, Global Industrial. A plumbing contractor: to find (a quote at the building tour).
+- **A plumbing contractor** for the heater, runs and drains: **[to choose]**, with a quote at the building tour; none was looked up.
+- **Utah reps the makers' own locators name** (verified, 2026-12-01): American Standard (LIXIL), **RKR, 631 W 3900 S #B1, Salt Lake City, (303) 321-7610**; Bosch commercial water heaters, **Mechanical Products NSW, Midvale, 801-352-9003**, or Pacwest, Salt Lake City, 425-493-9717; Advance Tabco, plumbing rep **Best Western Marketing, 801-888-7260**, food-service rep Johnson Pike, 303-572-0084. Rubbermaid Commercial lists 45 Utah sellers, among them Hy-Ko Supply in Orem and WAXIE in Salt Lake City. Sloan's Utah rep looks to be **R.E. Fitzpatrick Sales, West Jordan** (partial: only in a 2023 rep list seen as a snippet).
+- **Makers' lines:** American Standard wholesale and trade 800-442-1902; Sloan customer care 800-982-5839; Bosch commercial 800-326-1400, `commercial.salessupport@us.bosch.com`; Watts 1-978-689-6066 (its rep finder needs a search, not run); GOJO (Purell) 1-800-321-9647; Advance Tabco 631-242-4800, `customer@advancetabco.com`; Rubbermaid Commercial 800-347-9800 (all verified, 2026-12-01). Georgia-Pacific (GP PRO) 1-866-435-5647 and Saniflo 1-800-571-8191 are unverified (bot walls); Sani-Lav's site didn't answer. Regency is WebstaurantStore's own brand (717-392-7472).
+- Sellers in the docs: WebstaurantStore, SupplyHouse, Home Depot, Zoro, Staples, Global Industrial.
 
 ### 4. Open questions
 Whether the showers' supply may also feed the sinks (emergency fixtures usually kept apart); a deck eyewash on S2 needs a larger heater; drains and vents in the slab, or an existing wet wall.
@@ -1568,7 +1574,7 @@ Whether the showers' supply may also feed the sinks (emergency fixtures usually 
 1-3 sinks, hands only (no tools, sieves or spill debris), at a powder boundary; 3 emergency showers at 20 gpm each for 15 minutes.
 
 ### 6. Draft email
-> **To:** a plumbing contractor **[to find]**
+> **To:** a plumbing contractor **[to choose; quote at the building tour]**
 > **Subject:** Quote: 3 emergency showers on tempered water (about 120 gal at 140 °F, 18 kW), 3 floor drains, 1-3 hand-wash sinks, Provo
 >
 > Hello, please quote a dedicated tempered-water heater and runs for three combination showers, three floor drains, and one to three hand-wash sinks with point-of-use heaters, for a slab-on-grade high bay, and the heater's and mixing valves' yearly service with its price. [name, email **[to confirm]**]
@@ -1593,7 +1599,8 @@ Whether the showers' supply may also feed the sinks (emergency fixtures usually 
 5 cu ft, about 600 × 650 × 850 mm (*ours*), 115 V at about 1.2 A; seismic floor brackets (SDC D).
 
 ### 3. Contact
-American Biotech Supply and Corepoint: **to find** (Global Industrial lists both).
+- **American Biotech Supply** and **Corepoint Scientific** are both brands of **Horizon Scientific** (Summerville, SC, a Standex business; verified: <https://horizonscientific.com/>, 2026-12-01). Their own sites are behind bot walls, so the line **843-821-8010** (option 1 sales, per snippets) and the Contact Sales forms <https://americanbiotechsupply.com/contact-us/> and <https://corepointscientific.com/contact/> are **unverified**. American Biotech Supply sells only through authorized distributors: ask which serves Utah, or buy through Global Industrial, which lists both.
+- The temperature alarm's parts: **Adafruit** publishes no phone or sales email, only a log-in form (verified: <https://www.adafruit.com/contact_us>, 2026-12-01). The break-room fridge is retail (Home Depot; Whirlpool 1-866-698-2538). The no-food signs: **Lyle** `sales@lylesigns.com` (verified, 2026-12-01); National Marker is now part of AccuformNMC (800) 237-1001 (unverified).
 
 ### 4. Open questions
 Alarm contacts on the ABT-FRP-04; the listing for flammable storage (UL); a seismic bracket kit; lead time.
@@ -1602,7 +1609,7 @@ Alarm contacts on the ABT-FRP-04; the listing for flammable storage (UL); a seis
 One small fridge, no robot access, on the general floor; nothing flammable planned in it.
 
 ### 6. Draft email
-> **To:** Global Industrial, or American Biotech Supply **[contact to find]**
+> **To:** Horizon Scientific for American Biotech Supply (843-821-8010, unverified; Contact Sales form), for a Utah distributor; or Global Industrial
 > **Subject:** Quote: ABT-FRP-04 under-counter flammable-storage fridge with alarm contacts, BYU
 >
 > Hello, please quote one ABT-FRP-04 with alarm contacts and seismic brackets, delivered to Provo, with the warranty and spares with prices. [name, email **[to confirm]**]
@@ -1630,7 +1637,11 @@ Counts are for 3,000 / 6,000 / 10,000 ft²; prices are listings seen in search r
 90 min emergency light at 1 fc average (IBC §1008.3); pull stations within 5 ft of each exit, 42-48 in up (IFC §907.4.2); a multi-line phone system must dial 911 directly and send the location (47 CFR 9.16).
 
 ### 3. Contact
-**To find** for every maker; a fire-alarm contractor to find. Sellers in the docs: Home Depot, Zoro, 1000Bulbs, FireAlarm.com, Nassau National Cable, HD Supply, Uline (section 19), Standard Electric Supply, Steiner Electric.
+- **A fire-alarm contractor** in Utah County: **[to choose]**; none was looked up. It buys and fits the Fire-Lite parts.
+- **Utah channels the makers' own locators name** (verified, 2026-12-01): Viking, **Graybar Orem, 24 S 1500 W, 801-919-2900**, and Graybar, ADI and Wesco in Salt Lake City; Bodine (Signify), agent **Stevens Sales Company, Salt Lake City, 801-487-8971**; Banner, distributor **Heitek Automation, Sandy, 801-618-0108**, with factory-direct sales from Parker, CO (720-648-6988).
+- **Knox** (key box): ordered direct from <https://www.knoxbox.com/how-to-buy> after choosing the fire department for the address, which decides what is allowed; customer service 800-566-9269 (verified, 2026-12-01). Confirm with Provo Fire & Rescue; no Provo Knox page turned up.
+- **Makers' lines** (verified, 2026-12-01): Fire-Lite (Honeywell) 203-484-7161 and a Contact Sales form, sold through distributors such as ADI and Wesco; AlarmRelay sales (800) 624-6866, `customerservice@alarmrelay.com`; Viking (715) 386-8861, `info@vikingelectronics.com`; Banner 1-888-373-6767; Bodine 1-888-263-4638, `BodineTech@Signify.com`; Schneider 888-778-2733 and a sales form; Beyond LED (866) 786-1117, `sales@beyondledtechnology.com`; Creative Safety Supply 1-866-777-1360, `info@creativesafetysupply.com`; Hanwha Vision 877-213-1222; Reolink +1 888-895-1558. **Unverified** (bot walls): Lithonia (Acuity) 1-800-705-7378, whose Utah agent looks to be JRC (snippet); HD Supply 1-877-694-4932; Accuform (800) 237-1001.
+- Sellers in the docs: Home Depot, Zoro, 1000Bulbs, FireAlarm.com, Nassau National Cable, Uline (section 19), Standard Electric Supply, Steiner Electric.
 
 ### 4. Open questions
 The CRF-300's current equivalent; the fire-alarm panel in the building's shell and what it can take; Kardex's fire-alarm input (section 1) and MiR Fleet's (section 4).
@@ -1639,7 +1650,7 @@ The CRF-300's current equivalent; the fire-alarm panel in the building's shell a
 A 3,000-10,000 ft² high bay with two exits, two or thirteen Shuttles, two or three MiR250s, one person on the day shift.
 
 ### 6. Draft email
-> **To:** a fire-alarm contractor in Utah County **[to find]**
+> **To:** a fire-alarm contractor in Utah County **[to choose]**
 > **Subject:** Quote: pull stations, relay modules to robots and storage lifts, monitoring, in a 3,000-10,000 ft² lab, Provo
 >
 > Hello, please quote extending (or installing) a fire-alarm system with pull stations at two exits, six or seven relay modules (robots, storage lifts, gas, lighting), monitoring and yearly inspection, and the emergency lighting in our list. [name, email **[to confirm]**]
@@ -1666,7 +1677,10 @@ Counts: round 11, then with the EOS and Meltio cell.
 Fire blankets at least 1.2 × 1.8 m for a person (EN 1869:2019); gel dressings expire 5 years from manufacture; FM 4950 classes: pad (under the work), blanket (flat), curtain (vertical only).
 
 ### 3. Contact
-Makers: **to find**. Uline (section 19) and Airgas (section 11) carry several; Webstaurant, Global Industrial, Quill, Northern Safety, Zoro, usmadesupply.com, Sheffield Pottery list the rest.
+- **ZOLL** (the AED): US customer service **800-348-9011**, `esales@zoll.com`, sales form <https://www.zoll.com/en-us/contact>; pads and batteries at <https://zollwebstore.com/> (verified, 2026-12-01). No sales-rep locator is published.
+- **Tillman** (welding blankets and screens): **800-255-5480**, `customerservice@jtillman.com` (verified, 2026-12-01). Its locator's nearest dealers to Provo: **Linde Gas & Equipment, 1211 S Industrial Parkway, Provo, (801) 374-2556**; Norco, Orem, (801) 471-2478; Rocky Mountain Air Solutions, Orem, (801) 224-7495; and Airgas.
+- **Water-Jel** now redirects to **Safeguard Medical**: 855-428-6074, `sales@safeguardmedical.com`; the Medi-First kits' packager is Medique Products, 800-634-7680. **First Aid Only** (Acme United): 800-835-2263, form only. **First Aid Supplies Online:** 1-800-874-8767, `customerservice@firstaidsuppliesonline.com`. **Sheffield Pottery:** 1-888-774-2529, form (all verified, 2026-12-01). **Auburn Manufacturing:** 800-264-6689 (unverified: auburnmfg.com answered 403).
+- Uline (section 19) and Airgas (section 11) carry several; Webstaurant, Global Industrial, Quill, Northern Safety, Zoro and usmadesupply.com list the rest.
 
 ### 4. Open questions
 The AED's pads and battery prices and dates; Z308.1-2026 refills. (Fire blankets and the first-aid cabinets are settled in the combined bill.)
@@ -1700,7 +1714,11 @@ Catalogue items, ordered online with the part numbers; the CSV has a row for eac
 Z87.1+ eyewear everywhere on the floor; D3 splash goggles for corrosives; ANSI/ISEA 105 A4 cut gloves; EN 1149-5 and ASTM F1506 for the coveralls.
 
 ### 3. Contact
-Uline: customer.service@uline.com, 1-800-295-5510 (section 19). Others: **to find** (Zoro, Flinn, New Pig, Spill911, PK Safety, Fullsource, Global Industrial, Thermo Fisher, Genius Lab Gear, Phillips Safety, Tractor Supply list them).
+- **Uline** (most items): `customer.service@uline.com`, 1-800-295-5510 (section 19).
+- **Uvex and Howard Leight** have moved from Honeywell to **PIP Global Safety** (verified: <https://automation.honeywell.com/us/en/pip-hsp>, 2026-12-01); PIP's US site answered a bot check, so its +1 855 284 6800 is from a snippet. Three of those rows are bought at Uline anyway.
+- **Makers' lines** (verified, 2026-12-01): Ansul (Johnson Controls) 800-862-6785, `portables.us@jci.com` (its distributor locator needs a search); Ampco Safety Tools 800-580-9835; Flinn Scientific 800-452-1261, `flinn@flinnsci.com` (partial: read in the site's own script); Ansell 800-800-0444; Phillips Safety 1-866-575-1307, `service@phillips-safety.com`; Chicago Protective Apparel (now on Mechanix Wear's B2B site) 847-674-7900, `sales@chicagoprotective.com`; Tempshield 1-800-680-2796 (no Utah dealer; McMaster-Carr carries it); National Safety Apparel 800-553-0672; Portwest US +1 844 992 0111, `customerservice@portwest.us`; Genius Lab Gear `orders@geniuslabgear.com`; Allegro 800-622-3530, whose Utah rep firm is **Shur-Sales and Marketing** (Englewood, CO); Durham Mfg 800-243-3774; Mighty Line 800-714-9980; ComplianceSigns 800-578-1245; MySafetySign (800) 952-1457; Penn Tool Co 800-526-4956, `quotes@penntoolco.com`; Behrens (800) 657-4939; Multicomp Pro via Newark 1 800 463 9275; Lyle (877) 898-5852.
+- **Unverified** (2026-12-01): New Pig 1-855-493-4647, `hothogs@newpig.com` (its site is behind a bot wall); BDG has no maker site found, so buy it from the Zoro listing.
+- Others in the docs: Zoro, Spill911, PK Safety, Fullsource, Global Industrial, Thermo Fisher, Tractor Supply.
 
 ### 4. Open questions
 Academic pricing at Uline; whether BYU's stores carry the gloves and glasses; Flinn's Broken Glass boxes in bulk.
@@ -1730,7 +1748,10 @@ Every item is linked in its row of `notes/point_of_use.md` §5, `safety/sharps-b
 SDSs readily accessible on every shift (1910.1200(g)(8)); stations cache the library and run on the UPS; polyester labels that survive IPA and dilute acids.
 
 ### 3. Contact
-**To find** for all (the docs link their pricing pages and CDW). Zebra: section 18. Primera: section 17.
+- **Inventory and SDS software** (verified, 2026-12-01): **ChemicalSafety** sales +1 (510) 594-1000, `sales@chemicalsafety.com`; **Quartzy** 855-782-7899, `sales@quartzy.com`; **SDS Manager** +1 252 370 9657, `support_en@mail.sdsmanager.com`; **VelocityEHS** 1.866.919.7922 and a demo form; **ChemInventory** `support@antipodes.dev`; **eLabFTW** (Deltablot) `contact@deltablot.email`.
+- **Compulocks:** `sales@compulocks.com` (in its own 2026 US catalogue), 1.562.600.9721 (partial: the phones from a snippet, 2026-12-01); also through CDW.
+- **TSI (Alnor)**, for the thermoanemometer: 800-680-1220, form <https://tsi.com/contact-us/>; TSI's locator for the 9545-A at Provo returns **TruTech Tools** (Mogadore, OH, +1 888-224-3437, `support@trutechtools.com`) (verified, 2026-12-01). **Dwyer** (DwyerOmega): 1-800-872-9141 (unverified: dwyeromega.com answered 403); Alpha Controls lists the 670. **Avery:** (800) 462-8379 (verified, 2026-12-01).
+- A hood certifier: **[to choose]**. Zebra: section 18. Primera: section 17.
 
 ### 4. Open questions
 Offline caching and kiosk mode on the tablets; label printing from Python (ZPL, section 18); the hood monitors' alarm outputs to the dashboard.
@@ -1739,7 +1760,7 @@ Offline caching and kiosk mode on the tablets; label printing from Python (ZPL, 
 About 14 SOPs, a few dozen chemicals, 581+ powder jars, 1-3 entrances, 3 ducted hoods and 1 ductless.
 
 ### 6. Draft email
-> **To:** ChemicalSafety and SDS Manager (pricing pages), CDW (Compulocks, Zebra) **[contacts to find]**
+> **To:** ChemicalSafety (`sales@chemicalsafety.com`) and SDS Manager (`support_en@mail.sdsmanager.com`); Compulocks (`sales@compulocks.com`) or CDW for the kiosks and the printer
 > **Subject:** Quote: chemical inventory and SDS service for a university lab; 3 tablet kiosks; a ZD421t with polyester labels
 >
 > Hello, please quote an inventory with barcode labels and an SDS library for about 50 products and 600 containers, academic price. [name, email **[to confirm]**]
@@ -1762,7 +1783,11 @@ About 14 SOPs, a few dozen chemicals, 581+ powder jars, 1-3 entrances, 3 ducted 
 As above; every figure is from a public page read on 2026-12-01 (search snippets where marked in the docs).
 
 ### 3. Contact
-**To find**: a CIH (or BYU's or the U's industrial hygienist), WOHL, a Utah occupational clinic, Red Cross classes in Utah County.
+- **BYU Risk Management and Safety**, RMB, 795 N. 500 E., Provo: main line 801-422-4468, Industrial Hygiene Office 801-422-4897, `risk_mgmt@byu.edu` (unverified: risk.byu.edu answered 403, so these come from a snippet of its contact page, 2026-12-01). A snippet also says the College of Engineering has its own health and safety office.
+- **A CIH:** **[to choose]**, through AIHA's consultants directory, <https://www.aiha.org/consultants-directory> (verified, 2026-12-01).
+- **WOHL** (Wisconsin Occupational Health Laboratory): **800-446-0403**, `WOHLservice@slh.wisc.edu`, media orders <https://www.slh.wisc.edu/occupational/wohl/customer-service/> (verified, 2026-12-01).
+- **Clinics:** **Intermountain Health WorkMed, Orem**, 830 North 980 West, **(801) 724-4000**, and Springville (801) 491-6400; there is no Provo WorkMed (verified, 2026-12-01). BlueHive lists three Orem fit-test providers ((260) 217-5328). **RespiratorTest:** 1-866-898-0484, `sales@respiratortest.com`. **Quest** via FindLabTest, `support@findlabtest.com`.
+- **Training:** American Red Cross workplace training 1-800-567-1487, `support@redcrosstraining.org` (classes by ZIP; groups of 8 or more); the **Mountain West OSHA Education Center**, Salt Lake City (Rocky Mountain Center for Occupational and Environmental Health), 801-581-4055, for OSHA 7115; Lion Technology (888) 546-6511; OSHAcampus (360training) 888.360.8764; Brainfiller 800-874-8883 (all verified, 2026-12-01).
 
 ### 4. Open questions
 Whether BYU EHS or the U's EHS does the baseline and pays for evaluations and fit tests; WOHL's turnaround and media, and its digestion recovery for every element ordered (`safety/README.md`, "Questions", 2026-12-01, "For vendors" 4); clinics near the building.
@@ -1771,7 +1796,7 @@ Whether BYU EHS or the U's EHS does the baseline and pays for evaluations and fi
 1-2 workers at round 11 (5-6 at ten a day), aluminium, copper-nickel and nickel-aluminium bronze powders, IPA, a lathe and an atomizer for noise.
 
 ### 6. Draft email
-> **To:** BYU EHS's industrial hygienist, or a CIH in Utah **[to find]**
+> **To:** BYU Risk Management and Safety's Industrial Hygiene Office (801-422-4897, `risk_mgmt@byu.edu`; unverified), or a CIH from AIHA's directory **[to choose]**
 > **Subject:** Baseline exposure and noise assessment for a metal-powder lab: design review, commissioning and a follow-up
 >
 > Hello, we would like a baseline assessment (respirable and inhalable dust, ten metals, wipes, IPA, a noise map and a dosimeter) at design review, at commissioning and 3-6 months later. Please quote your time and the analyses. [name, email **[to confirm]**]
