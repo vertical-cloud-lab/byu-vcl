@@ -14,11 +14,13 @@ and gowning). So it stays on respirators. Gowning and the rest of the PPE are #4
 
 - **Read on 2026-12-01** from public pages and this repo. **Nobody was contacted and nothing was ordered.**
 - **Planning research, not legal or medical advice.** The university's industrial hygienist, an occupational-health
-  clinic and the fire marshal would settle each point ([questions](#7-questions-for-a-safety-professional-or-the-fire-marshal)).
+  clinic and the fire marshal would settle each point
+  ([questions](#7-questions-for-a-safety-professional-or-the-fire-marshal)).
 - *(ours)* marks our own estimate or reading; *(snippet)* a fact seen only in a search result.
 - **Building assumptions,** from [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343): about 36 ft clear,
   so the Shuttles top out around 34 ft (13 units of 10.5 m, the
-  [height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)),
+  [height
+  table](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)),
   and a floor of 3,000 to 10,000 ft²
   ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
   Neither changes who wears a respirator. They change how many powder boundaries there are, so how many cabinets
@@ -60,13 +62,20 @@ and gowning). So it stays on respirators. Gowning and the rest of the PPE are #4
      calls for them, a cartridge change schedule comes with them ([§2](#2-which-respirator-for-each-task)).
 4. **The program** ([§4](#4-what-a-written-program-takes)): an administrator, an exposure assessment, a medical
    evaluation, an annual fit test (quantitative for a full face used at APF 50), training, cleaning and storage rules,
-   filter rules, records and a yearly review. About **$150-350 a year for an occasional wearer and about $2,000 for the main one**, most of it P100 filters and PAPR parts, plus 3-4 h of each wearer's time *(ours)*. **The universities near the sites already run programs:** BYU's Risk Management has one, with an administrator, and asks for medical clearance, training and fit testing every year; the U of U's EHS pays for medical evaluations and fit tests, and the PI buys the respirators. So the lab writes an annex to whichever program applies, rather than one of its own.
+   filter rules, records and a yearly review. About **$150-350 a year for an occasional wearer and about $2,000 for
+   the main one**, most of it P100 filters and PAPR parts, plus 3-4 h of each wearer's time *(ours)*. **The
+   universities near the sites already run programs:** BYU's Risk Management has one, with an administrator, and asks
+   for medical clearance, training and fit testing every year; the U of U's EHS pays for medical evaluations and fit
+   tests, and the PI buys the respirators. So the lab writes an annex to whichever program applies, rather than one of
+   its own.
 5. **Where** ([§5](#5-where-respirators-are-kept-and-cleaned)): **a respirator cabinet on the clean side of each powder
    boundary,** beside #452's gowning station: one in a 3,000 ft² building, two at 6,000-10,000 ft² (the lab floor and
    the powder room). The respirator comes off last, after the coat and gloves. It is wiped at the boundary, and
    washed at a small sink beside the cabinet, not at #462's hand-wash sink. Loaded filters go into the grounded metal
    pail as powder waste.
-6. **Cost** ([§6](#6-the-table)): **about $6,300-7,000 up front** for three wearers (three full faces and a spare, four half masks, one intrinsically safe PAPR with a spare battery, the cabinet, the wash kit and a fit-test kit), and **about $2,500-4,000 a year**, before the exposure assessment, which needs a quote.
+6. **Cost** ([§6](#6-the-table)): **about $6,300-7,000 up front** for three wearers (three full faces and a spare,
+   four half masks, one intrinsically safe PAPR with a spare battery, the cabinet, the wash kit and a fit-test kit),
+   and **about $2,500-4,000 a year**, before the exposure assessment, which needs a quote.
 
 ## 1. Who would wear one, and when
 
@@ -94,10 +103,10 @@ modelled year: 667 atomizer runs, about 600 sievings and 309 prints.
 
 | Task | Where | How often | Person-hours a year | What's in the air | Respirator |
 | --- | --- | --- | --- | --- | --- |
-| **The crucible hour** (strip and rebuild, every run) | rePowder: "furnace cold, lid open, chamber door open", the nut put on "through the chamber's left door" ([`crucible_automation.md`](../notes/crucible_automation.md)) | every run | about 585 (13.3 h a week) | graphite; BN flakes; alumina-silica insulation, "dusty" (the same note); what settled in the chamber | by the SOP's rule as written, full face P100, as the chamber is open; **a PAPR is the practical choice for 13 h a week**. Sampling may let it step down ([§3](#3-mandatory-or-voluntary)) |
+| **The crucible hour** (strip and rebuild, every run) | rePowder: "furnace cold, lid open, chamber door open", the nut put on "through the chamber's left door" ([`crucible_automation.md`](../notes/crucible_automation.md)) | every run | about 585 (13.3 h a week after the ramp) | graphite; BN flakes; alumina-silica insulation, "dusty" (the same note); what settled in the chamber | by the SOP's rule as written, full face P100, as the chamber is open; **a PAPR is the practical choice for 13 h a week**. Sampling may let it step down ([§3](#3-mandatory-or-voluntary)) |
 | Atomizer weekly clean (`rp_clean`) | rePowder: chamber, cyclone and powder catch | weekly, 1.5 h | 78 | "the most metal and the finest powder in the lab" ([`notes/safety.md`](../notes/safety.md)) | full face P100, or the PAPR |
 | Aconity chamber clean (`ac_weekly`) | Aconity MIDI: chamber, laser window, recoater blade | weekly, 1 h | 52 | AlSi10Mg in the build chamber; spatter and condensate | full face P100, or the PAPR |
-| Vacuum liners (`waste`) | the atomizer's vacuum; the pails at the hood | weekly, 1 h | 52 | fines when the liner is sealed ("a gooseneck twist and conductive tape or two steel ties", [`notes/waste.md`](../notes/waste.md)) | half mask P100; full face if a liner is over the SOP's 25 % |
+| Vacuum liners (`waste`) | the stations' vacuums; the family pails | weekly, 1 h | 52 | fines when the liner is sealed ("a gooseneck twist and conductive tape or two steel ties", [`notes/waste.md`](../notes/waste.md)) | half mask P100; full face if a liner is over the SOP's 25 % |
 | Sieving cell IPA and wash-module filter (`sv_ipa`) | sieving cell, inside its downdraft enclosure | weekly, 0.5 h | 26 | IPA vapour; the filter cake, about 2 g of fines a run (`waste.md`) | half mask P100 under the enclosure's extraction |
 | Doser and press clean (`dose_clean`) | tray B at Shuttle 1's opening | weekly, 0.5 h | 26 | powder left in funnels, cup nests and the die | half mask P100 (or #461's exhausted enclosure, which might remove the need) |
 | DED service (`pm_ded`) | MX-Lab DED: nozzle, window, powder feeders | 4-weekly, 1 h | 13 | open feeders; whatever families it runs | full face P100 |
@@ -129,14 +138,15 @@ comes to the opening on its tray, and the rare job inside a 34 ft unit is fall p
 | Material | Where | OSHA limit (8 h) | Other limit | Notes |
 | --- | --- | --- | --- | --- |
 | Aluminium (AlSi10Mg and the lab's own Al alloys) | most powder tasks | 15 mg/m³ total, 5 respirable ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#uosh-which-parts-of-29-cfr-1910-matter)) | | the main powder; flammable solid, water-reactive (its SDS) |
-| Copper | the Cu family at the atomizer; OFE Cu at #367's lathe | 1 mg/m³ (dusts and mists) | | a fifteenth of aluminium's respirable limit |
+| Copper | the Cu family at the atomizer; OFE Cu at #367's lathe | 1 mg/m³ (dusts and mists) | | a fifth of aluminium's respirable limit, a fifteenth of its total |
 | 316L (Ni 10-14 %, Cr 16-18 %, Mn up to 2 %) | the EOS and the DED, if they run it | Ni 1 mg/m³; Cr metal 1 mg/m³; Mn 5 mg/m³ ceiling | NIOSH REL for nickel 0.015 mg/m³, as a carcinogen | a laser melting stainless may make some hexavalent chromium, which has its own standard (1910.1026); a question for sampling |
 | Refractory ceramic fibre (the atomizer's alumina-silica insulation) | the crucible hour, `rp_insulation` | none of its own | NIOSH REL 0.5 fibres/cm³ | fibre heated past about 1,000 °C can turn partly to cristobalite (crystalline silica); the copper runs come near that, so sample the used insulation |
 | Graphite, boron nitride | the crucible hour | synthetic graphite 15 total, 5 respirable | | low toxicity; dust |
 | Isopropanol | sieve wash, #367's baths | 400 ppm | | in closed vessels and under extraction; its smell is noticed far below the limit |
 | Argon, nitrogen | the stations' gas, the N₂ generator | none: they displace oxygen | | **no air-purifying respirator helps**; leave on an O₂ alarm |
 
-The limits for copper and 316L's nickel are 5 to more than 300 times tighter than aluminium's respirable one. That, rather than aluminium, is
+The limits for copper and 316L's nickel are 5 to more than 300 times tighter than aluminium's respirable one. That,
+rather than aluminium, is
 what pushes the open-powder tasks to a full face or a PAPR once the lab runs more than one family.
 
 ### The respirators
@@ -149,7 +159,7 @@ to cut down to the limit. A half mask is trusted to cut it tenfold, a full face 
 | **Full facepiece, P100 filters** (3M 6800 or FF-402 with 2091 or 7093) | 50 | yearly, **quantitative** (a qualitative test only clears a fit factor of 100, so only APF 10: 1910.134(f)(6)) | the SOP's chamber work, LPBF filters, spills, the DED, open Cu or 316L | the SOP's "full-face P3"; covers the eyes too; APF 50 is the margin the tighter limits need |
 | **Half mask, P100 filters** (3M 6500QL or 7500 series) | 10 | yearly, qualitative is enough | short, contained jobs (the table's "half mask" rows) | cheaper, lighter, easy to fit-test in-house |
 | **PAPR with a hood** (3M Versaflo TR-800 with an S-series hood, or similar) | 25; 1,000 for a hood the maker has tested to that level (Table 1, note 4) | none for a loose-fitting hood | the crucible hour and the weekly cleans for the main wearer; anyone who fails a fit test or has a beard | blown air is far easier to wear for hours than breathing through filters; no seal, so no fit test and no facial-hair rule (1910.134(g)(1)(i)(A) applies to tight-fitting facepieces only) |
-| **N95 filtering facepiece** (3M 8210, or 8511 with a valve) | 10 | not for voluntary use | voluntary use only | the cheapest; no oil resistance, so not for the pump oil |
+| **N95 filtering facepiece** (3M 8210, or 8511 with a valve) | 10 | none needed for voluntary use | voluntary use only | the cheapest; no oil resistance, so not for the pump oil |
 
 **Why P100 and not N95 on the elastomerics.** 1910.134(d)(3)(iv) accepts any NIOSH-certified particulate filter, but:
 the condensate in an LPBF filter is far finer than the powder; P100 stops 99.97 % at the most penetrating size,
@@ -157,7 +167,12 @@ N95 95 %; P-series filters are oil-proof (the pump oil); and a pair costs only a
 
 **A PAPR is an electrical device.** The dust hazard analysis decides which areas are classified. Where Group E metal
 dust is present in hazardous quantities the area is Class II **Division 1** (`floor_cleaning.md`, quoting the NEC and
-OSHA's technical manual). A PAPR worn there should be listed intrinsically safe for it. 3M's Versaflo TR-800 is: with its TR-830 battery it is classified by UL as intrinsically safe for "Class I, II, III; Division 1 (Includes Division 2); Groups C, D, E, F, G; T4" (3M's TR-800N user instructions). The same instructions say its charger is not intrinsically safe, and that batteries and filters are changed "in non-hazardous locations only". 3M's Versaflo FAQ says the cheaper TR-600 is not intrinsically safe *(snippet)*, so a TR-600 stays in unclassified areas. Its batteries charge
+OSHA's technical manual). A PAPR worn there should be listed intrinsically safe for it. 3M's Versaflo TR-800 is: with
+its TR-830 battery it is classified by UL as intrinsically safe for "Class I, II, III; Division 1 (Includes Division
+2); Groups C, D, E, F, G; T4" (3M's TR-800N user instructions). The same instructions say its charger is not
+intrinsically safe, and that batteries and filters are changed "in non-hazardous locations only". 3M's Versaflo FAQ
+says the cheaper TR-600 is not intrinsically safe *(snippet)*, so a TR-600 stays in unclassified areas. Its batteries
+charge
 on the clean side, outside any classified area (#466).
 
 **No vapour cartridges.** IPA is the only solvent in quantity: under about 20 L on site (`needs.md`), in closed vessels,
@@ -203,12 +218,28 @@ Utah runs its own OSHA plan. UOSH adopts all of 29 CFR 1910 by reference (R614-1
 2. **For the rest, it depends on the estimate, and there are no measurements yet.** The lab doesn't exist, so the
    estimate has to come from objective data: published measurements at similar operations, and the makers' own
    instructions. What there is points the same way:
-   - **NIOSH's health hazard evaluation of a metal powder-bed and DED facility** (HHE 2023-0034-3409, February 2025; 316L, Inconel 718, Ti-6Al-4V and AlSi10Mg among its powders) found that "none of the personal breathing zone concentrations of elements exceeded their respective occupational exposure limits", and still recommended that "all staff present in the PBF room should wear PAPRs", because the particle counts gave no reason to drop the company's rule. Management and workers ranked "cleaning/bag swap on dry tiger vacs" (a dry vacuum's liner) as the task with the highest exposure potential, ahead of sieving and loading powder. Wipes from PAPRs kept on the clean side of the change room "all showed contamination with metals".
-   - **NIOSH's guide for metal AM** (publication 2020-114) lists manual powder loading, sieving outside the machine and "removing/installing high efficiency particulate air (HEPA) filters" as the tasks with the higher potential for exposure.
-   - **A Swedish LPBF plant** (Ljunggren et al. 2019; a nickel-cobalt superalloy) found exposure peaks at sawing parts off the plate and removing excess powder. After the plant required PAPRs with P3 filters for open powder handling, the workers' biomonitoring no longer rose over the working week.
-   - **Makers and agencies:** SLM Solutions' facility paper asks for a "NIOSH full face respirator or powered air purifying respirator (PAPR)" whenever the machine's doors are open or powder is handled; the UK HSE found its sites issuing loose-fitting powered respirators with P3 filters (and warns that respirators come after containment and extraction, not instead of them); Finland's FIOH says "use a powered air-purifying respirator with particle filters" during metal 3D printing work.
+   - **NIOSH's health hazard evaluation of a metal powder-bed and DED facility** (HHE 2023-0034-3409, February 2025;
+     316L, Inconel 718, Ti-6Al-4V and AlSi10Mg among its powders) found that "none of the personal breathing zone
+     concentrations of elements exceeded their respective occupational exposure limits", and still recommended that
+     "all staff present in the PBF room should wear PAPRs", because the particle counts gave no reason to drop the
+     company's rule. Management and workers ranked "cleaning/bag swap on dry tiger vacs" (a dry vacuum's liner) as the
+     task with the highest exposure potential, ahead of sieving and loading powder. Of the wipes taken from PAPRs,
+     some kept on the clean side of the change room, "all samples showed contamination with metals".
+   - **NIOSH's guide for metal AM** (publication 2020-114) lists manual powder loading, sieving outside the machine
+     and "removing/installing high efficiency particulate air (HEPA) filters" as the tasks with the higher potential
+     for exposure.
+   - **A Swedish LPBF plant** (Ljunggren et al. 2019; Hastelloy X, a nickel-based superalloy) found exposure peaks at
+     sawing parts off the plate and removing excess powder. After the plant required PAPRs with P3 filters for open
+     powder handling, the workers' biomonitoring no longer rose over the working week.
+   - **Makers and agencies:** SLM Solutions' facility paper asks for a "NIOSH full face respirator or powered air
+     purifying respirator (PAPR)" whenever the machine's doors are open or powder is handled; the UK HSE found its
+     sites issuing loose-fitting powered respirators with P3 filters (and warns that respirators come after
+     containment and extraction, not instead of them); Finland's FIOH says "use a powered air-purifying respirator
+     with particle filters" during metal 3D printing work.
 
-   Most of §1's tasks are on those lists: the filter changes, the vacuum liners, the sieves, loading the EOS. And (d)(1)(iii) treats an exposure the employer can't estimate as IDLH. So until there are measurements, the respirator is "necessary to protect the health of the employee" for those tasks as well.
+   Most of §1's tasks are on those lists: the filter changes, the vacuum liners, the sieves, loading the EOS. And
+   (d)(1)(iii) treats an exposure the employer can't estimate as IDLH. So until there are measurements, the respirator
+   is "necessary to protect the health of the employee" for those tasks as well.
 3. **So: required use for the tasks in §1's table from the first day** *(ours)*, then **air sampling at
    commissioning** for each task: personal breathing-zone samples for total and respirable dust and the metals, fibres
    on the insulation jobs, and Cr(VI) where stainless is melted. Where results are well under the limits, the
@@ -219,9 +250,17 @@ Utah runs its own OSHA plan. UOSH adopts all of 29 CFR 1910 by reference (R614-1
 
 ### Students
 
-**OSHA, and so UOSH, covers employees.** OSHA's interpretations say its coverage "does not extend to unpaid students" (1999) and that "if a student receives no monetary or other compensation for work performed, it is Federal OSHA's view they are not an employee" (2017; the same letter notes some states treat them as employees of public universities). Paid students are employees: BYU's Laboratory and Chemical Safety Program says "OSHA considers graduate students who get paid for working in a lab as employees".
+**OSHA, and so UOSH, covers employees.** OSHA's interpretations say its coverage "does not extend to unpaid students"
+(1999) and that "if a student receives no monetary or other compensation for work performed, it is Federal OSHA's view
+they are not an employee" (2017; the same letter notes some states treat them as employees of public universities).
+Paid students are employees: BYU's Laboratory and Chemical Safety Program says "OSHA considers graduate students who
+get paid for working in a lab as employees".
 
-**It shouldn't matter here.** Whoever does §1's tasks needs the same respirator, clearance and fit test, paid or not. BYU's own procedure already speaks of "employees/students" for voluntary use, and other universities' programs cover "employees, students and visitors" (Utah State) or "all employees, students, volunteers, and contractors" (Florida). The U of U's program page names only employees. **Enrol every wearer, and ask the program to confirm it takes unpaid students** ([question 1](#7-questions-for-a-safety-professional-or-the-fire-marshal)).
+**It shouldn't matter here.** Whoever does §1's tasks needs the same respirator, clearance and fit test, paid or not.
+BYU's own procedure already speaks of "employees/students" for voluntary use, and other universities' programs cover
+"employees, students and visitors" (Utah State) or "all employees, students, volunteers, and contractors" (Florida).
+The U of U's program page names only employees. **Enrol every wearer, and ask the program to confirm it takes unpaid
+students** ([question 1](#7-questions-for-a-safety-professional-or-the-fire-marshal)).
 
 ## 4. What a written program takes
 
@@ -231,7 +270,7 @@ Utah runs its own OSHA plan. UOSH adopts all of 29 CFR 1910 by reference (R614-1
 | **An administrator**, "qualified by appropriate training or experience" | (c)(3) | runs the program, and evaluates it every year | the university's program administrator; a lab respirator lead for the annex |
 | **An exposure assessment** | (d)(1)(iii) | §3: objective data first, sampling at commissioning, again when a process changes | the industrial hygienist |
 | **A medical evaluation** before the fit test or first use | (e)(1)-(e)(2) | the Appendix C questionnaire, reviewed by a physician or other licensed health care professional, with an exam if they want one | an occupational-health provider |
-| **Re-evaluation** when symptoms, the clinician, the fit test or a change in work call for it | (e)(7) | not on a fixed calendar in the rule; many programs repeat it every few years | the same |
+| **Re-evaluation** when symptoms, the clinician, the fit test or a change in work call for it | (e)(7) | not on a fixed calendar in the rule; BYU's and the U's programs repeat it every year ([below](#a-university-program-or-the-labs-own)) | the same |
 | **Fit testing** before first use, with any new facepiece, and yearly | (f)(2) | qualitative for half masks; **quantitative for a full face used at APF 50** ((f)(6)-(f)(7): fit factor 500); none for a loose-fitting PAPR hood | the program, or a clinic |
 | **Use rules** | (g) | no facial hair under a tight-fitting seal; a seal check each time it goes on (Appendix B-1); leave the area to change filters or wash | each wearer |
 | **Cleaning, storage, inspection, repair** | (h), Appendix B-2 | §5 | each wearer; the lead checks |
@@ -243,7 +282,8 @@ Utah runs its own OSHA plan. UOSH adopts all of 29 CFR 1910 by reference (R614-1
 
 ### Cost per wearer per year
 
-*(ours)*, from the prices in [§6](#6-the-table). The exposure assessment and the administrator's time are the program's, so they are left out.
+*(ours)*, from the prices in [§6](#6-the-table). The exposure assessment and the administrator's time are the
+program's, so they are left out.
 
 | | Occasional wearer (the cover) | Main wearer (the day-shift person) |
 | --- | --- | --- |
@@ -256,11 +296,14 @@ Utah runs its own OSHA plan. UOSH adopts all of 29 CFR 1910 by reference (R614-1
 | Time | 3-4 h: training, the fit test, the questionnaire | the same, plus the daily wipe and weekly wash |
 | **A year** | **about $150-350** after the respirators | **about $1,900-2,400** after the PAPR |
 
-OSHA proposed in July 2025 to drop the medical evaluation for filtering facepieces and loose-fitting PAPRs ([Federal Register](https://www.govinfo.gov/content/pkg/FR-2025-07-01/html/2025-12235.htm)). Whether that became final wasn't checked, and the universities' own rules would still apply.
+OSHA proposed in July 2025 to drop the medical evaluation for filtering facepieces and loose-fitting PAPRs ([Federal
+Register](https://www.govinfo.gov/content/pkg/FR-2025-07-01/html/2025-12235.htm)). Whether that became final wasn't
+checked, and the universities' own rules would still apply.
 
 ### A university program, or the lab's own?
 
-**The program follows the employer, not the building.** An off-campus lease is still a worksite of whoever employs the people in it.
+**The program follows the employer, not the building.** An off-campus lease is still a worksite of whoever employs the
+people in it.
 
 | If the lab is run by | Its program | What it gives | What's left to the lab |
 | --- | --- | --- | --- |
@@ -268,9 +311,12 @@ OSHA proposed in July 2025 to drop the medical evaluation for filtering facepiec
 | **The U of U** (`small-high-bay.md`'s "part of the U" option) | EHS's Respiratory Protection Program ([guidelines](https://www.ehs.utah.edu/guidelines/respiratory-protection/)), for "all employees who are required to wear air-purifying respirators" and voluntary users | "A DOEH physician will review respirator medical questionnaires. Quantitative fit testing is completed at the RedMed clinic" ([clearance](https://www.ehs.utah.edu/guidelines/respirator-medical-clearance-fit-testing/)). EHS will "fund medical evaluations and fit tests"; medical evaluations "upon initial employment and annually thereafter" ([SOP, 2017](https://d2vxd53ymoe6ju.cloudfront.net/wp-content/uploads/sites/4/20170602091127/Respiratory-Protection-SOP-04.14.2017-signed.pdf)) | the PI will "purchase and provide approved respirators and replacement cartridges" (the same SOP); the annex |
 | **Neither** (a company or consortium of its own) | its own | nothing | everything in the table above: a written program (one commercial service lists one at $250, undated: [price sheet](https://leadingageil.org/resources/enews/NATIONALFIT.pdf)), a qualified administrator, a clinic for evaluations and fit tests, and training. UOSH's consultation service is free and issues no citations ([OSHA](https://www.osha.gov/stateplans/ut)) |
 
-**Both universities ask for more than OSHA:** a medical evaluation every year, where 1910.134(e)(7) asks for one only when something changes. Plan on the stricter rule.
+**Both universities ask for more than OSHA:** a medical evaluation every year, where 1910.134(e)(7) asks for one only
+when something changes. Plan on the stricter rule.
 
-**Recommended** *(ours)*: join the university's program. The lab's own part is small: the annex (§1-§2 and §5 of this page, cut down), one person as the lab's respirator lead (stock, the filter rule, records, the cabinet), and the commissioning samples.
+**Recommended** *(ours)*: join the university's program. The lab's own part is small: the annex (§1-§2 and §5 of this
+page, cut down), one person as the lab's respirator lead (stock, the filter rule, records, the cabinet), and the
+commissioning samples.
 
 ## 5. Where respirators are kept and cleaned
 
@@ -292,7 +338,7 @@ apart, wash in warm water (43 °C, 110 °F, at most) with a mild detergent, rins
 
 **How many.**
 
-| Building ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#1-what-3000-10000-ft-holds-from-the-new-estimates)) | Powder boundaries | Cabinets |
+| Building ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)) | Powder boundaries | Cabinets |
 | --- | --- | --- |
 | about 3,000 ft² (round 11's floor; no powder room, stock in cabinets) | one: the lab floor | 1 |
 | about 6,000 ft² (adds a 440 ft² powder room on an outside wall, the EOS and the Meltio cell) | two: the lab floor and the powder room | 2 |
@@ -301,9 +347,11 @@ apart, wash in warm water (43 °C, 110 °F, at most) with a mild detergent, rins
 
 **Where in the scene.** The powder boundary isn't drawn yet. #452 sets it, and the cabinet goes on its clean side.
 In the current scene ([`out/safety.json`](../out/safety.json), coordinates in mm), the powder stations run along the
-north row (the glovebox at x -8,050, the rePowder -5,150, the Shuttles 1,750, the Aconity 5,380), with the DED at
-(4,900, -6,650) and the EOS at (-9,450, -9,550). The aisle's west end, where `safety_other.py` hung an ABC unit "on
-the paths people walk to the exits", is the likely entry. The combining step should fit the cabinet with the same
+north row (their Class D units stand at x -8,050 by the glovebox, -5,150 by the rePowder, 1,750 between the Shuttles
+and 5,380 by the Aconity, all near y -1,200), with the DED's at (4,900, -6,650) and the EOS's at (-9,450, -9,550). The
+aisle's west end, where `safety_other.py` hung an ABC unit (at -11,833, -3,714) "on
+the paths people walk to the exits" ([`notes/safety.md`](../notes/safety.md)), is the likely entry. The combining step
+should fit the cabinet with the same
 `places_check` the extinguishers used, clear of docks, lanes and pivot circles.
 
 ### The order at the boundary
@@ -368,7 +416,13 @@ metal-powder spill kit. There is no "emergency respirator" in the rule's sense
 | Used-filter can: lidded, grounded steel | Recommended: loaded filters are combustible metal waste (`waste.md`) | 1 a boundary, or #371's metal pail if it is at the doffing point | the dirty side, at the doffing point | in the waste station's list | emptied with the powder waste |
 | Signs: "Respirator required for the listed tasks" at the boundary; "Respirators" on the cabinet | Recommended | 2 a boundary | the boundary; the cabinet | about $20 each *(ours)* | none |
 
-**About $6,300-7,000 up front** for three wearers with one cabinet (two cabinets add about $300), of which the PAPR and its spare battery are about $4,000-4,300. Leaving out the fit-test kit and the spare battery: about $4,200-4,800. **About $2,500-4,000 a year:** filters $1,200, PAPR parts $780-1,170, wipes and N95s $250-600, and $240-540 for medical evaluations and fit tests if the university doesn't pay for them. Not priced: the exposure assessment, and the wash station's sink and plumbing. People's time: 3-4 h a year for each wearer, 20-40 h for the lead *(ours)*. Prices were read on 2026-12-01; those marked *snippet* came from search results, as the shop's page refused automated reading.
+**About $6,300-7,000 up front** for three wearers with one cabinet (two cabinets add about $300), of which the PAPR
+and its spare battery are about $4,000-4,300. Leaving out the fit-test kit and the spare battery: about $4,200-4,800.
+**About $2,500-4,000 a year:** filters $1,200, PAPR parts $780-1,170, wipes and N95s $250-600, and $240-540 for
+medical evaluations and fit tests if the university doesn't pay for them. Not priced: the exposure assessment, and the
+wash station's sink and plumbing. People's time: 3-4 h a year for each wearer, 20-40 h for the lead *(ours)*. Prices
+were read on 2026-12-01; those marked *snippet* came from search results, as the shop's page refused automated
+reading.
 
 ## 7. Questions for a safety professional or the fire marshal
 
@@ -399,14 +453,19 @@ metal-powder spill kit. There is no "emergency respirator" in the rule's sense
 **This repo** (PR #318's branch unless a link says otherwise):
 - [`notes/atomizer_automation.md`](../notes/atomizer_automation.md): the SOP's full-face P3 rule and the 60 s settle;
   [`notes/atom_sleeve.md`](../notes/atom_sleeve.md): fines "settle all over the booth";
-  [`notes/crucible_automation.md`](../notes/crucible_automation.md): the crucible hour, the chamber door open, the dusty insulation.
-- [`upkeep.py`](../upkeep.py) `TASKS` and [`notes/upkeep.md`](../notes/upkeep.md): every person's task, interval and duration; the one person's 31 h week.
+  [`notes/crucible_automation.md`](../notes/crucible_automation.md): the crucible hour, the chamber door open, the
+  dusty insulation.
+- [`upkeep.py`](../upkeep.py) `TASKS` and [`notes/upkeep.md`](../notes/upkeep.md): every person's task, interval and
+  duration; the one person's 31 h week.
 - [`notes/safety.md`](../notes/safety.md): the stations, their coordinates, the O₂ monitors and their signs.
-- [`notes/floor_cleaning.md`](../notes/floor_cleaning.md) (#366): the vacuum SOP's spill rule, NFPA 484's vacuum and wet-separator rules, Division 1 for Group E dust.
+- [`notes/floor_cleaning.md`](../notes/floor_cleaning.md) (#366): the vacuum SOP's spill rule, NFPA 484's vacuum and
+  wet-separator rules, Division 1 for Group E dust.
 - [`notes/machining.md`](../notes/machining.md) (#367): the enclosed lathe, the closed IPA vessels.
 - [`notes/waste.md`](../notes/waste.md): liners, the metal pail, refractory ceramic fibre to be bagged.
 - [`notes/scaleup.md`](../notes/scaleup.md): the EOS's 100 kg containers handled by people.
-- PR #344: [`facility/zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md) (UOSH, R614-1-4, 1910.134, the aluminium limit, the powder room),
+- PR #344:
+  [`facility/zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md)
+  (UOSH, R614-1-4, 1910.134, the aluminium limit, the powder room),
   [`facility/needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md) (people, IPA on site),
   [`facility/utilities.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/utilities.md) (water and drains, read for the wash station),
   [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md) (the height table) and
@@ -416,17 +475,23 @@ metal-powder spill kit. There is no "emergency respirator" in the rule's sense
 - OSHA, 29 CFR 1910.134: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134; Appendix D:
   https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134AppD; Appendix B-1 and B-2 (seal checks, cleaning):
   https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134AppB1, https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134AppB2
-- OSHA Table Z-1 (copper, nickel, chromium, manganese, graphite, isopropanol): https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TABLEZ-1
+- OSHA Table Z-1 (copper, nickel, chromium, manganese, graphite, isopropanol):
+  https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TABLEZ-1
 - NIOSH, refractory ceramic fibres, publication 2006-123 (REL 0.5 fibres/cm³): https://www.cdc.gov/niosh/docs/2006-123
-- Utah's state plan: https://www.osha.gov/stateplans/ut; R614-1-4: https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R614-1-4
-- OSHA on students: https://www.osha.gov/laws-regs/standardinterpretations/1999-03-05, https://www.osha.gov/laws-regs/standardinterpretations/2017-04-10-0
-- OSHA's July 2025 proposal on medical evaluations: https://www.govinfo.gov/content/pkg/FR-2025-07-01/html/2025-12235.htm
+- Utah's state plan: https://www.osha.gov/stateplans/ut; R614-1-4:
+  https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R614-1-4
+- OSHA on students: https://www.osha.gov/laws-regs/standardinterpretations/1999-03-05,
+  https://www.osha.gov/laws-regs/standardinterpretations/2017-04-10-0
+- OSHA's July 2025 proposal on medical evaluations:
+  https://www.govinfo.gov/content/pkg/FR-2025-07-01/html/2025-12235.htm
 
 **The universities:**
-- BYU Risk Management: https://risk.byu.edu/risk-tip/respiratory-protection, https://risk.byu.edu/risk-tip/inhalation-hazard-protection-fundamentals,
+- BYU Risk Management: https://risk.byu.edu/risk-tip/respiratory-protection,
+  https://risk.byu.edu/risk-tip/inhalation-hazard-protection-fundamentals,
   https://risk.byu.edu/00000176-909b-deb6-a77f-f4fb13420001/respiratory-training-and-fit-test-request-procedures,
   https://risk.byu.edu/00000177-ac92-d076-ab7f-aed6c1b00001/laboratory-and-chemical-safety-program
-- University of Utah EHS: https://www.ehs.utah.edu/guidelines/respiratory-protection/, https://www.ehs.utah.edu/guidelines/respirator-medical-clearance-fit-testing/,
+- University of Utah EHS: https://www.ehs.utah.edu/guidelines/respiratory-protection/,
+  https://www.ehs.utah.edu/guidelines/respirator-medical-clearance-fit-testing/,
   https://d2vxd53ymoe6ju.cloudfront.net/wp-content/uploads/sites/4/20170602091127/Respiratory-Protection-SOP-04.14.2017-signed.pdf
 - Utah State EHS: https://research.usu.edu/ehs/training-and-resources/respiratory-protection; University of Florida EHS:
   https://www.ehs.ufl.edu/departments/occupational-safety-risk/industrial-hygiene-occupational-safety/respirator-protection-policy/
@@ -435,12 +500,15 @@ metal-powder spill kit. There is no "emergency respirator" in the rule's sense
 - NIOSH HHE 2023-0034-3409 (February 2025): https://www.cdc.gov/niosh/hhe/reports/pdfs/2023-0034-3409.pdf
 - NIOSH publication 2020-114: https://stacks.cdc.gov/view/cdc/86045
 - Ljunggren et al. 2019, Safety and Health at Work: https://pmc.ncbi.nlm.nih.gov/articles/PMC6933169/
-- SLM Solutions, preparing the AM facility (archived): https://web.archive.org/web/20231022061609/https://www.slm-solutions.com/fileadmin/Content/Additive_Manufacturing/SLMSolutionsWhitePaper_PreparingTheAMFacility.pdf
+- SLM Solutions, preparing the AM facility (archived):
+  https://web.archive.org/web/20231022061609/https://www.slm-solutions.com/fileadmin/Content/Additive_Manufacturing/SLMSolutionsWhitePaper_PreparingTheAMFacility.pdf
 - HSE RR1195: https://www.hse.gov.uk/Research/assets/docs/rr1195.pdf
-- FIOH (2025): https://www.ttl.fi/sites/default/files/2025-04/control-approach_exposure-control-in-metal-3d-printing-work.pdf
+- FIOH (2025):
+  https://www.ttl.fi/sites/default/files/2025-04/control-approach_exposure-control-in-metal-3d-printing-work.pdf
 
 **Equipment:** 3M's TR-800N user instructions, May 2025 (Uline's copy), for the intrinsic-safety listing and its
 conditions: https://img.uline.com/is/content/uline/IH-12623VNDpdf. Prices: the links in [§6](#6-the-table); costs of
-evaluations and fit tests: https://respexam.com/faq.asp, https://bluehive.com/states/utah/services/respirator-fit-testing/,
+evaluations and fit tests: https://respexam.com/faq.asp,
+https://bluehive.com/states/utah/services/respirator-fit-testing/,
 https://leadingageil.org/resources/enews/NATIONALFIT.pdf.
 
