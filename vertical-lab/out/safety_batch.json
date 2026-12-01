@@ -601,12 +601,17 @@
    "kind": "gaspanel",
    "at": [
     -7100.0,
-    -632.0
+    1230.0
    ],
-   "solid": null,
+   "solid": [
+    -7250,
+    -6950,
+    1205,
+    1365
+   ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved: on a post behind the glovebox (#470's spot is inside it)",
    "topics": [
     "gas-cylinders"
    ]
@@ -615,13 +620,18 @@
    "key": "gas panel, rePowder",
    "kind": "gaspanel",
    "at": [
-    -3440.0,
-    -632.0
+    -3750.0,
+    -615.0
    ],
-   "solid": null,
+   "solid": [
+    -3900,
+    -3600,
+    -640,
+    -480
+   ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved: on a post behind the rePowder, beside #379's O2 monitor (#470's spot is against its back)",
    "topics": [
     "gas-cylinders"
    ]
@@ -630,13 +640,18 @@
    "key": "gas panel, Aconity",
    "kind": "gaspanel",
    "at": [
-    7500.0,
-    -632.0
+    7175.0,
+    -245.0
    ],
-   "solid": null,
+   "solid": [
+    7025,
+    7325,
+    -270,
+    -110
+   ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved: on a post behind the Aconity, beside #379's O2 monitor (#470's spot is inside it)",
    "topics": [
     "gas-cylinders"
    ]
@@ -645,13 +660,18 @@
    "key": "gas panel, DED",
    "kind": "gaspanel",
    "at": [
-    4100.0,
-    -7038.0
+    4425.0,
+    -7100.0
    ],
-   "solid": null,
+   "solid": [
+    4275,
+    4575,
+    -7235,
+    -7075
+   ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved: on a post behind the DED, facing away from it (#470's faced into it)",
    "topics": [
     "gas-cylinders"
    ]
@@ -975,13 +995,13 @@
    "key": "ground bar and lamp, Shuttle 1",
    "kind": "bondpoint",
    "at": [
-    -1300.0,
-    -1562.0
+    -1307.5,
+    -1592.0
    ],
    "solid": null,
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "as proposed (beside the opening): on its left post",
    "topics": [
     "powder-grounding-bonding"
    ]
@@ -990,13 +1010,13 @@
    "key": "ground bar and lamp, Shuttle 2",
    "kind": "bondpoint",
    "at": [
-    4930.0,
-    -1562.0
+    4937.5,
+    -1592.0
    ],
    "solid": null,
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "as proposed (beside the opening): on its right post",
    "topics": [
     "powder-grounding-bonding"
    ]
@@ -1241,6 +1261,489 @@
   }
  ],
  "places_ok": true,
+ "hung": [
+  {
+   "key": "exit door W",
+   "footprint": [
+    -12960,
+    -12760,
+    -6381,
+    -3620
+   ],
+   "z": [
+    0,
+    3600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "exit door E",
+   "footprint": [
+    12760,
+    12960,
+    -6381,
+    -3620
+   ],
+   "z": [
+    0,
+    3600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "exit sign, north-west",
+   "footprint": [
+    -5664,
+    -5499,
+    2490,
+    2810
+   ],
+   "z": [
+    2400,
+    2610
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "exit sign, north-east",
+   "footprint": [
+    5308,
+    5473,
+    2490,
+    2810
+   ],
+   "z": [
+    2400,
+    2610
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "exit sign, south-west",
+   "footprint": [
+    -9160,
+    -8840,
+    -8015,
+    -7985
+   ],
+   "z": [
+    2400,
+    10200
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "exit sign, south-east",
+   "footprint": [
+    9340,
+    9660,
+    -8015,
+    -7985
+   ],
+   "z": [
+    2400,
+    10200
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "horn/strobe, north",
+   "footprint": [
+    5436,
+    5556,
+    2730,
+    2800
+   ],
+   "z": [
+    2300,
+    2440
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "horn/strobe, south",
+   "footprint": [
+    1440,
+    1560,
+    -12850,
+    -12780
+   ],
+   "z": [
+    2300,
+    2440
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "camera, north corridor",
+   "footprint": [
+    -10960,
+    -10820,
+    2730,
+    2870
+   ],
+   "z": [
+    2800,
+    2940
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "camera, south wall",
+   "footprint": [
+    -70,
+    70,
+    -12850,
+    -12710
+   ],
+   "z": [
+    3500,
+    3640
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "gallery glazing",
+   "footprint": [
+    -12960,
+    -12900,
+    -9124,
+    -6456
+   ],
+   "z": [
+    0,
+    3600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "isolation board, Shuttle 1",
+   "footprint": [
+    380,
+    1420,
+    1604,
+    1702
+   ],
+   "z": [
+    760,
+    1900
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "isolation board, Shuttle 2",
+   "footprint": [
+    4010,
+    5050,
+    1604,
+    1702
+   ],
+   "z": [
+    760,
+    1900
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "EPO, west",
+   "footprint": [
+    -11712,
+    -11583,
+    -2279,
+    -2085
+   ],
+   "z": [
+    1125,
+    1295
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "EPO, east",
+   "footprint": [
+    11550,
+    11679,
+    -3215,
+    -3021
+   ],
+   "z": [
+    1125,
+    1295
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "GFCI box, plant",
+   "footprint": [
+    1180,
+    1420,
+    1562,
+    1682
+   ],
+   "z": [
+    1100,
+    1280
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ABC, chargers",
+   "footprint": [
+    1611,
+    1796,
+    -7338,
+    -7197
+   ],
+   "z": [
+    692,
+    2151
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "blade bank, hood",
+   "footprint": [
+    1925,
+    2075,
+    -7257,
+    -7197
+   ],
+   "z": [
+    1000,
+    1220
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "airflow monitor, hood",
+   "footprint": [
+    1995,
+    2105,
+    -6238,
+    -6198
+   ],
+   "z": [
+    1500,
+    1610
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "burn station",
+   "footprint": [
+    1050,
+    1450,
+    -7457,
+    -7197
+   ],
+   "z": [
+    0,
+    1500
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "respirator cabinet",
+   "footprint": [
+    -11833,
+    -11531,
+    1645,
+    2255
+   ],
+   "z": [
+    900,
+    1800
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "H2 horn/strobe, west",
+   "footprint": [
+    -11833,
+    -11763,
+    -3774,
+    -3654
+   ],
+   "z": [
+    2500,
+    2640
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "H2 horn/strobe, east",
+   "footprint": [
+    11763,
+    11833,
+    -6517,
+    -6397
+   ],
+   "z": [
+    2500,
+    2640
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ground bar and lamp, Shuttle 1",
+   "footprint": [
+    -1348,
+    -1268,
+    -1666,
+    -1592
+   ],
+   "z": [
+    940,
+    1660
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "ground bar and lamp, Shuttle 2",
+   "footprint": [
+    4898,
+    4978,
+    -1666,
+    -1592
+   ],
+   "z": [
+    940,
+    1660
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "AirGradient, machining cell",
+   "footprint": [
+    -3666,
+    -3534,
+    -8426,
+    -8388
+   ],
+   "z": [
+    1500,
+    1631
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, rePowder",
+   "footprint": [
+    -5590,
+    -5170,
+    -1561,
+    -1379
+   ],
+   "z": [
+    1120,
+    1850
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, between the Shuttles",
+   "footprint": [
+    1770,
+    2190,
+    -1311,
+    -1129
+   ],
+   "z": [
+    1120,
+    1850
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, Aconity MIDI",
+   "footprint": [
+    5170,
+    5590,
+    -1229,
+    -1089
+   ],
+   "z": [
+    1120,
+    1820
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, DED",
+   "footprint": [
+    4920,
+    5340,
+    -6671,
+    -6506
+   ],
+   "z": [
+    1120,
+    1850
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, EOS M 400-4",
+   "footprint": [
+    -9430,
+    -9010,
+    -9571,
+    -9406
+   ],
+   "z": [
+    1120,
+    1850
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "kits, glovebox",
+   "footprint": [
+    -8490,
+    -8070,
+    -1231,
+    -1129
+   ],
+   "z": [
+    1120,
+    1850
+   ],
+   "hits": [],
+   "ok": true
+  }
+ ],
+ "hung_ok": true,
  "arms": [
   {
    "dock": "glovebox",
@@ -1266,6 +1769,15 @@
    "plan_gap_mm": 1300,
    "base": [
     1500,
+    -5998
+   ]
+  },
+  {
+   "dock": "ded",
+   "prop": "gas panel, DED",
+   "plan_gap_mm": 1140,
+   "base": [
+    3900,
     -5998
    ]
   },
@@ -1376,7 +1888,7 @@
     -8371.0,
     -5400.0
    ],
-   "style": "dash",
+   "style": "check",
    "topics": [
     "egress-and-emergency-info"
    ],

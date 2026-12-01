@@ -268,7 +268,7 @@ ENTRIES = {
                  mat="pou_orange", band="pou_white", settled="moved: as the glass box"),
     "blade bank, hood": E("wallcase", 2000.0, -7197.0, 0.0, ("sharps-broken-glass",), z=1000.0, w=150.0, d=60.0,
                           h=220.0, mat="pou_red", settled="moved: onto the hood's back, out of the walkway"),
-    "airflow monitor, hood": E("wallcase", 2050.0, -6238.0, 0.0, ("chemical-hygiene-plan",), z=1500.0, w=110.0,
+    "airflow monitor, hood": E("wallcase", 2050.0, -6238.0, 180.0, ("chemical-hygiene-plan",), z=1500.0, w=110.0,
                                d=40.0, h=110.0, mat="pou_green"),
     # ---- #478 the burn-cooling point at the hood's shower
     "burn station": E("wallcase", 1250.0, -7197.0, 0.0, ("fire-blanket-burn-kit",), z=1000.0, w=400.0, d=160.0,
@@ -283,10 +283,23 @@ ENTRIES = {
                              settled="moved: #470's spot (-9800, 1950) is in the bank's frame; chained beside its north end"),
     "argon shut-off": E("wallcase", -10560.0, 1950.0, 90.0, ("gas-cylinders",), z=1350.0, w=150.0, d=150.0, h=300.0,
                         mat="pou_yellow", post=True),
-    "gas panel, glovebox": E("gaspanel", -7100.0, -632.0, 0.0, ("gas-cylinders",), z=1500.0),
-    "gas panel, rePowder": E("gaspanel", -3440.0, -632.0, 0.0, ("gas-cylinders",), z=1500.0),
-    "gas panel, Aconity": E("gaspanel", 7500.0, -632.0, 0.0, ("gas-cylinders",), z=1500.0),
-    "gas panel, DED": E("gaspanel", 4100.0, -7038.0, 180.0, ("gas-cylinders",), z=1500.0),
+    # #470 put each point-of-use panel at the foot of its argon drop (y -632 on the north row), which stands inside
+    # the glovebox's and the Aconity's footprints and against the rePowder's back (the set-up movie's audit found the
+    # Aconity's body in its valve): each is on a post of its own just behind its machine, where its line comes down
+    "gas panel, glovebox": E("gaspanel", -7100.0, 1230.0, 180.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
+                             post=True, search=(-7700.0, -6500.0, 1220.0, 1700.0),
+                             settled="moved: on a post behind the glovebox (#470's spot is inside it)"),
+    "gas panel, rePowder": E("gaspanel", -3750.0, -615.0, 180.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
+                             post=True, search=(-4300.0, -2900.0, -640.0, -300.0),
+                             settled="moved: on a post behind the rePowder, beside #379's O2 monitor (#470's spot "
+                                     "is against its back)"),
+    "gas panel, Aconity": E("gaspanel", 7175.0, -245.0, 180.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
+                            post=True, search=(7000.0, 8000.0, -270.0, 200.0),
+                            settled="moved: on a post behind the Aconity, beside #379's O2 monitor (#470's spot is "
+                                    "inside it)"),
+    "gas panel, DED": E("gaspanel", 4425.0, -7100.0, 0.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
+                        post=True, search=(3950.0, 4600.0, -7400.0, -7080.0),
+                        settled="moved: on a post behind the DED, facing away from it (#470's faced into it)"),
     # ---- #474 lockout: station B in the powder area (station A is on Shuttle 1's isolation board)
     "lockout station B": E("wallcase", -5925.0, -1725.0, 0.0, ("lockout-tagout",), z=1000.0, w=420.0, d=110.0,
                            h=520.0, mat="pou_red", post=True, search=(-6400.0, -4500.0, -1900.0, -1260.0)),
@@ -323,10 +336,11 @@ ENTRIES = {
     "bond plate, Aconity": E("plate", 6520.0, -2082.0, 0.0, ("powder-grounding-bonding",)),
     "bond plate, glovebox": E("plate", -7300.0, -1932.0, 0.0, ("powder-grounding-bonding",)),
     "bond plate, DED": E("plate", 3900.0, -5868.0, 0.0, ("powder-grounding-bonding",)),
-    "ground bar and lamp, Shuttle 1": E("bondpoint", -1300.0, -1562.0, 0.0, ("powder-grounding-bonding",),
-                                        z=1500.0),
-    "ground bar and lamp, Shuttle 2": E("bondpoint", 4930.0, -1562.0, 0.0, ("powder-grounding-bonding",),
-                                        z=1500.0),
+    # on the opening's side post (vlm.OPEN_W 2500, POST_W 115): anything between the posts is in the trays' way
+    "ground bar and lamp, Shuttle 1": E("bondpoint", -1307.5, -1592.0, 0.0, ("powder-grounding-bonding",),
+                                        z=1500.0, settled="as proposed (beside the opening): on its left post"),
+    "ground bar and lamp, Shuttle 2": E("bondpoint", 4937.5, -1592.0, 0.0, ("powder-grounding-bonding",),
+                                        z=1500.0, settled="as proposed (beside the opening): on its right post"),
     # ---- #487 exposure monitoring
     "AirGradient, machining cell": E("airgradient", -3600.0, -8426.0, 180.0, ("exposure-monitoring",), z=1500.0,
                                      in_rect=("machining",),
@@ -539,6 +553,52 @@ def hits(key, e, ob, placed) -> list:
     return h
 
 
+OPENINGS = {"Shuttle 1's opening": (-1250.0, 1250.0, -1700.0, -1500.0),     # vlm.OPEN_W: what slides onto a tray
+             "Shuttle 2's opening": (3630.0 - 1250.0, 3630.0 + 1250.0, -1700.0, -1500.0)}   # passes here
+
+
+def mesh_footprints() -> dict:
+    """{entry: (x0, x1, y0, y1)} of every prop's drawn meshes, world plan, for the props that hang on a wall, a post or
+    a machine (they have no floor footprint in local_rects, so place_check alone can't see them over a machine)."""
+    from scene import T
+    import safety_other as SO
+    _mats()
+    out = {}
+    for k, e in ENTRIES.items():
+        if e["kind"] in WORLD_KINDS or local_rects(e)[0] is not None or e["kind"] in ("plate", "h2", "roofbox"):
+            continue
+        M = T((e["x"], e["y"], 0.0)) @ SO._rot(e["face"])
+        b = None
+        for name, (mesh, mat) in BUILDERS[e["kind"]](e).items():
+            if "strut" in name or "post" in name:          # the post itself stands where its own spot is
+                continue
+            bb = mesh.transform(M, inplace=False).bounds
+            b = bb if b is None else (min(b[0], bb[0]), max(b[1], bb[1]), min(b[2], bb[2]), max(b[3], bb[3]),
+                                      min(b[4], bb[4]), max(b[5], bb[5]))
+        if b is not None:
+            out[k] = (b[0], b[1], b[2], b[3], b[4], b[5])
+    return out
+
+
+def hanging_check(ob=None) -> list:
+    """The hung props' drawn footprints against the machines (except the one each is mounted on, in_rect) and the
+    span of each Shuttle's opening (what is slid onto a tray passes through it; the set-up movie's audit found a ground
+    bar there, 2026-12-01)."""
+    import safety_render as SR
+    fl = SR.floor()
+    out = []
+    for k, (x0, x1, y0, y1, z0, z1) in mesh_footprints().items():
+        e = ENTRIES[k]
+        inside = set(e.get("in_rect", ()))
+        h = [f"machine {m}" for m, rr in fl["machines"].items()
+             if m not in inside and not m.startswith("charger") and _rh((x0, x1, y0, y1), rr, -1.0)]
+        h += [f"{o} (z {z0:.0f}-{z1:.0f})" for o, rr in OPENINGS.items() if _rh((x0, x1, y0, y1), rr, 0.0)
+              and z0 < 2000.0]
+        out.append(dict(key=k, footprint=[round(v) for v in (x0, x1, y0, y1)], z=[round(z0), round(z1)], hits=h,
+                        ok=not h))
+    return out
+
+
 def place_check() -> list:
     ob = obstacles()
     placed = [(k, world_rects(e)[0]) for k, e in ENTRIES.items() if world_rects(e)[0] is not None]
@@ -680,13 +740,15 @@ def egress_check() -> dict:
 
 def report() -> dict:
     places = place_check()
-    rep = dict(places=places, places_ok=all(p["ok"] for p in places), arms=arm_check(), egress=egress_check(),
+    hung = hanging_check()
+    rep = dict(places=places, places_ok=all(p["ok"] for p in places), hung=hung, hung_ok=all(h["ok"] for h in hung),
+               arms=arm_check(), egress=egress_check(),
                rack_open={f"{r}{b}": v for (r, b), v in RACK_OPEN.items()},
                zones={k: dict(rect=list(v[:4]), style=v[4], topics=list(v[5]), what=v[6]) for k, v in ZONES.items()},
                off_floor=[dict(topic=t, item=i, why=w) for t, i, w in ROWS_OFF_FLOOR],
                counts=count_by_topic())
     (OUT / "safety_batch.json").write_text(json.dumps(rep, indent=1, default=float) + "\n")
-    bad = [(p["key"], p["hits"]) for p in places if p["hits"]]
+    bad = [(p["key"], p["hits"]) for p in places if p["hits"]] + [(h["key"], h["hits"]) for h in hung if h["hits"]]
     print(json.dumps(dict(bad=bad, arms=rep["arms"], egress=rep["egress"]), indent=1, default=float))
     print("->", (OUT / "safety_batch.json").relative_to(HERE))
     return rep
@@ -977,6 +1039,17 @@ def handtruck_parts(e) -> dict:
 def gaspanel_parts(e) -> dict:
     p: dict = {}
     z = e["z"]
+    if e.get("post"):
+        _post(p, z + 550.0)
+        y0 = -21.0
+        q = {}
+        _a(q, "gas panel", _b(-150, 150, -70, 0, z, z + 400), "sb_grey")
+        for x in (-70, 70):
+            _a(q, "gas gauges", _c(x, -70, z + 300, 35, 15, d=(0, -1, 0), res=16), "sb_white")
+        _a(q, "gas valve", _b(-25, 25, -110, -70, z + 120, z + 170), "sb_yellow")
+        for n_, (m_, mat_) in q.items():
+            _a(p, n_, m_.translate((0.0, y0, 0.0), inplace=False), mat_)
+        return p
     _a(p, "gas panel", _b(-150, 150, -70, 0, z, z + 400), "sb_grey")
     for x in (-70, 70):
         _a(p, "gas gauges", _c(x, -70, z + 300, 35, 15, d=(0, -1, 0), res=16), "sb_white")
@@ -1015,12 +1088,12 @@ def bondpoint_parts(e) -> dict:
     amber/green bond lamp at eye height."""
     p: dict = {}
     z = e["z"]
-    _a(p, "ground bar", _b(-150, 150, -45, -25, z - 400, z - 350), "sb_copper")
-    for x in (-130, 130):
-        _a(p, "ground bar standoffs", _c(x, -25, z - 395, 12, 40, d=(0, 1, 0), res=8), "sb_dark")
-    _a(p, "bond lamp", _b(-50, 50, -80, 0, z, z + 160), "sb_dark")
-    _a(p, "bond lamp lens", _b(-30, 30, -84, -80, z + 90, z + 140), "sb_green")
-    _a(p, "bond lamp lens", _b(-30, 30, -84, -80, z + 20, z + 70), "sb_amber")
+    _a(p, "ground bar", _b(-20, 20, -45, -25, z - 560, z - 260), "sb_copper")
+    for zz in (z - 540, z - 280):
+        _a(p, "ground bar standoffs", _c(0, -25, zz, 12, 25, d=(0, 1, 0), res=8), "sb_dark")
+    _a(p, "bond lamp", _b(-40, 40, -70, 0, z, z + 160), "sb_dark")
+    _a(p, "bond lamp lens", _b(-25, 25, -74, -70, z + 90, z + 140), "sb_green")
+    _a(p, "bond lamp lens", _b(-25, 25, -74, -70, z + 20, z + 70), "sb_amber")
     return p
 
 
