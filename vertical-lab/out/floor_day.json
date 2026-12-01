@@ -182,52 +182,52 @@
   "unit3": [
    [
     1.0,
-    1.715,
+    1.675,
     "night"
    ],
    [
     1.75,
-    1.862,
+    1.855,
     "midi"
    ],
    [
     11.5,
-    11.597,
+    11.615,
     "atomizer"
    ],
    [
     11.25,
-    11.332,
+    11.328,
     "sieving"
    ],
    [
     14.0,
-    14.097,
+    14.115,
     "atomizer"
    ],
    [
     13.75,
-    13.832,
+    13.828,
     "sieving"
    ],
    [
     15.5,
-    15.597,
+    15.615,
     "atomizer"
    ],
    [
-    15.597,
-    15.708,
+    15.615,
+    15.72,
     "midi"
    ],
    [
     16.35,
-    16.432,
+    16.428,
     "sieving"
    ],
    [
     21.0,
-    21.112,
+    21.105,
     "midi"
    ]
   ],
@@ -246,7 +246,7 @@
    ],
    [
     15.5,
-    15.597,
+    15.615,
     "midi",
     "busy"
    ]
@@ -255,7 +255,7 @@
  "callouts": [
   [
    1.15,
-   "01:00: the nightly sweep, every zone and the aisle (43 min in the model; floor_pass.py's route, bonding at every spot, takes 89). Nobody is in."
+   "01:00: the nightly sweep, every zone and the aisle (40 min in the model; floor_pass.py's route, bonding at every spot, takes 89). Nobody is in."
   ],
   [
    8.02,
@@ -271,7 +271,7 @@
   ],
   [
    15.52,
-   "15:30: run 3's and a depowdering's passes fall due together; the MIDI's zone waits 6 min for unit 3 to finish the atomizer's. No crucible hour follows the last run, so that one goes straight away."
+   "15:30: run 3's and a depowdering's passes fall due together; the MIDI's zone waits 7 min for unit 3 to finish the atomizer's. No crucible hour follows the last run, so that one goes straight away."
   ],
   [
    16.02,

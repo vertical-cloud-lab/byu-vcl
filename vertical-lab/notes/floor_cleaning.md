@@ -34,6 +34,29 @@ python3 floor_pass.py                  # the whole nightly pass -> out/floor_pas
 python3 runner_guard.py slot --label fcppl --mem 5000 -- env VIZ3D_FPS=10 xvfb-run -a python3 floor_clean_people.py
 ```
 
+## Round 19 (2026-12-01): the lab's floor props in the model
+
+The model's floor (`floor_cleaning.Floor`) had the machines, the docks' target posts and the powder point, not the
+Class D units or the safety batch's posts, boards, cabinets and stands. Since round 19 they are obstacles too
+(`lab_props.rects`: each prop's plan box, leaving out what lies on the floor, such as bond plates and KEEP CLEAR
+markings; `VLAB_LAB_PROPS=0` gives the old floor), and everything below this section that comes from the model was
+re-run on it (`out/floor_cleaning.json`, the reach and year figures, `floor_pass.py`, `floor_day.py`). The text keeps
+round 16's figures where it quotes them; the changes, this round's code with and without the props:
+
+| | Without the props | With them |
+| --- | --- | --- |
+| Free floor in the model | 283.0 m² | 268.8 m² |
+| Powder zones | 85.0 m² | 82.1 m² |
+| Share of the zones reached: disc / pad / plain MiR250 | 99.2 / 96.1 / 94.8 % | 97.2 / 93.1 / 92.4 % |
+| The same with an arm (unit 3) / the stations' wands | 100 / 91.1 % | 100 / 91.7 % |
+| The night pass (`floor_pass.py`) | 52 spots, 40 studs, 86.0 min, 155 m driven | 51 spots, 40 studs, 85.3 min, 182 m driven |
+| The nightly sweep in the model (`floor_day.py`) | 43 min | 40 min |
+
+The props cost the cleaners without an arm most at the MIDI (99 to 88 % of its zone for the disc), the glovebox (100
+to 81 %), the DED (99 to 91 %) and the EOS (94 to 89 %), where Class D posts, kit boards and ESD stands stand inside
+the zones; unit 3's arm reaches all of it, which strengthens the case for option C. Details:
+[`round19.md`](round19.md).
+
 ## The short answer
 
 1. **No floor-cleaning robot on the market is rated for this powder.**
