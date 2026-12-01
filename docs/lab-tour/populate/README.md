@@ -18,6 +18,7 @@ this pass. The counter at the top right keeps the tally.
 | [`assets.png`](assets.png) | One tile for each of the 86 kinds of asset behind the 296 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
+| [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
 | [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`assets.js`](../scene/assets.js) | The scene and the new parametric models |
 
 ![The finished room](full.png)
@@ -109,6 +110,19 @@ which is ordinary for two units of the same model. In the short pieces (the encl
 focal lengths came out 3–4% longer, so [`remap_fixed.py`](remap_fixed.py) re-solved every piece with the lenses
 held at the long model's values.
 
+**The room's right angles give the same answer independently.** In a frame that shows two perpendicular
+directions converging (block courses along one wall and the edges of the next, a door frame, a bench), the two
+vanishing points v1 and v2 satisfy (v1 − c)·(v2 − c) = −f² ([`vp_focal.py`](vp_focal.py), line segments from
+OpenCV's LSD on each phone's 200 sharpest frames; [`vp_focal.json`](vp_focal.json)):
+
+| Phone | Frames with two usable vanishing points | f from right angles (median, interquartile) | f from the camera path |
+| --- | --- | --- | --- |
+| Right hand (A) | 37 | 1069 px (966–1212) | 1038 px |
+| Left hand (B) | 134 | 1040 px (985–1084) | 1056 px |
+
+Each agrees with the camera-path value to within its own spread (A's frames are blurrier, so fewer of them count),
+and the two phones' lenses are the same to within the precision either method has.
+
 **Known sizes then check the distances.** For three objects of known width seen nearly face-on, the distance
 follows from the focal length alone (Z = f·W / w). Against it ([`knownsize.json`](knownsize.json)):
 
@@ -153,6 +167,7 @@ python populate/remap_fixed.py OUT                                           # e
 python take2/depth.py infer OUT --step 1                                     # metric depth per frame
 python populate/fuse_stretch.py OUT --piece 0 --name corner --t0 134 --t1 159
 python populate/knownsize.py OUT
+python populate/vp_focal.py OUT --per-phone 200
 ```
 
 ## Caveats
