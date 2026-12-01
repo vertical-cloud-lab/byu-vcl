@@ -162,6 +162,8 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/bui
     console.log(`populate/populate.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
   // GIF: the same run from one fixed view of the whole room, so that each GIF frame only stores what changed
+  // (POP_SKIP_GIF=1 leaves populate.gif as it is)
+  if (!process.env.POP_SKIP_GIF) {
   const GFPS = 8;
   const gdir = path.join(ROOT, 'frames', 'populate_wide');
   const t1 = await frames('populate&cam=wide', undefined, GFPS, gdir, POP, 'jpg');
@@ -169,6 +171,7 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/bui
     '-vf', 'scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
     '-loop', '0', path.join(PD, 'populate.gif')]);
   console.log(`populate/populate.gif (${((Date.now() - t1) / 1000).toFixed(0)} s)`);
+  }
 }
 await browser.close();
 server.close();
