@@ -50,13 +50,15 @@ code; the support rooms are one illustrative way to use the rest of the floor.
 - **Smaller, with a high ceiling ([`small-high-bay.md`](small-high-bay.md), 2026-11-28):**
   - **What fits:** 3,000 ft² holds round 11's floor; 6,000 ft² adds the EOS, the Meltio cell and a powder room;
     10,000 ft² adds the 50 ft array if there is a high bay. In a small building height is the only way to add trays:
-    two Shuttles hold 14 at 3.95 m, 40 at 28 ft clear and 58 at 36 ft.
+    two Shuttles hold 14 at round 11's 3.95 m, 40 at 28 ft clear, 48 at #318's own 9.15 m (31.5 ft clear, 33 under
+    ESFR) and 56 at 36 ft.
   - **Small spaces top out at 28 ft** near Provo and near the U, and are often wired for only 200-400 A at 208 V.
     Axia (Herriman) now offers only a 28,177 ft² suite.
-  - **Best fits:** Mountain Point Bldg 3, Bluffdale, the one 36 ft suite in the size range (from 9,158 ft²,
-    2,400 A at 480/277 V, halfway between the universities); Hobble Creek Business Park, Springville (28 ft,
-    2,000 A at 480 V in the building, 4.6 mi from BYU); and Skyline Commerce Center Bldg 1 in Salt Lake City
-    (9,563 ft², 28 ft, 3.8 mi from the U of U).
+  - **Best fits:** Mountain Point Bldg 3, Bluffdale, the one 36 ft suite in the size range and so the only one that
+    takes #318's 9.15 m Shuttles as drawn (from 9,158 ft², 2,400 A at 480/277 V, halfway between the universities);
+    Hobble Creek Business Park, Springville (28 ft, 2,000 A at 480 V in the building, 4.6 mi from BYU); and Skyline
+    Commerce Center Bldg 1 in Salt Lake City (9,563 ft², 28 ft, 3.8 mi from the U of U). At 28 ft the Shuttles would
+    be 8.05 m, 40 trays in two instead of 48.
   - **Hangars are out** (FAA policy), but Provo's Airport Industrial zone allows 55 ft buildings off the airfield.
   - **The U** already runs metal powder, laser powder-bed printing and an H-occupancy gas room: a precedent and a
     possible partner. Research Park has no high bay and caps height at 45 ft (snippet).

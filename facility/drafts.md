@@ -296,15 +296,16 @@ facility/out/small_footprint.png].
 
 In rough order, we'd look for:
 
-1. **Clear height:** as much as possible. 24 ft works, 32-36 ft is better, and anything taller (a crane bay or a
-   hangar) is worth a look.
-2. **Power:** about 400 A at 480 V three-phase for the space, or 800 A at 208 V.
+1. **Clear height:** as much as possible. Our two storage units are 30 ft tall and need about 32 ft clear (33 ft
+   under ESFR sprinklers), so 32-36 ft is best. 24-28 ft works with shorter units, and anything taller (a crane bay or
+   a hangar) is worth a look.
+2. **Power:** about 400 A at 480 V three-phase for the space, or 900 A at 208 V.
 3. **A grade-level door** at least 12 ft tall, and ideally a dock.
 4. **An end unit or a freestanding building,** with an exterior wall for a powder room and room outside for a small
    gas tank (a 7 × 7 ft pad).
 5. **Zoning** that permits research and development or laboratories.
 6. **A landlord open to** hazardous materials under a plan (aluminium alloy powders, argon), and to cutting the slab
-   for one machine footing.
+   for one machine footing and floor drains under three emergency showers.
 
 Is there anything on or off market that fits most of this?
 
