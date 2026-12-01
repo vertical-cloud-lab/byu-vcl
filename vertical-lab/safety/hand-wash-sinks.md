@@ -28,7 +28,7 @@ step to draw. No scene file was edited.
     side of the powder room's door.
   - **Any size:** one more at receiving, if people use its door as an everyday way out.
 - **Where:** a sink goes wherever gloves come off for good. That means the lab side of each door people use every day
-  to leave for a clean area, and the clean side of the powder room's door. Emergency-only exits don't get one.
+  to leave for a clean area, and just outside the powder room's door. Emergency-only exits don't get one.
 - **What each sink has:**
   - hands-free operation: a knee valve, plus a sensor faucet on the one accessible sink in each room;
   - hot water from a 4 gal point-of-use heater, through a thermostatic mixing valve set to about 105 °F;
@@ -90,7 +90,7 @@ sets the accessible one.
 **The principle:** a sink wherever gloves come off for good, which means:
 1. the lab side of each door people use every day to leave the lab floor for a clean area (lockers, control room,
    offices, the way out);
-2. the clean side of the powder room's door.
+2. just outside the powder room's door, on the lab floor.
 
 Doors between lab-side rooms (the floor, workshop, staging, plant) don't need one, nor do emergency-only exits. In an
 emergency nobody stops to wash, and an unused sink's trap dries out.
@@ -207,7 +207,7 @@ No. 32's nine steps, with the fixtures named. Items marked #452 are that issue's
    them forearm-first; No. 32 wants them static-dissipative.
 7. **Tacky mat** (#452).
 
-**Clean side:**
+**Outside the powder room:**
 
 8. **Wash at S2,** 1.5-3 m on:
    - knee valve on, touch-free soap, at least 20 s, hands and face as the SDS asks;
@@ -215,8 +215,8 @@ No. 32's nine steps, with the fixtures named. Items marked #452 are that issue's
    - Nothing between the door and the sink should need a hand.
 9. **Clean coat on,** from hooks past the sink (#452). Only then touch anything else.
 
-**At the lab's exit (S1)** the last steps repeat: gloves into the bin by the door, the lab coat on its rack by the
-door, wash, and out through a door that can be pushed open (#467). At 3,000 ft², where S1 is the powder boundary, all
+**At the lab's exit (S1)** the same order repeats: the lab coat on its rack by the door, then gloves into the bin
+beside it, wash, and out through a door that can be pushed open (#467). At 3,000 ft², where S1 is the powder boundary, all
 nine steps happen there, with #452's coat hooks and glove bin in the gowning bay inside the exit. Nobody washes on the
 way in; the sinks are for the way out.
 
@@ -264,8 +264,8 @@ way in; the sinks are for the way out.
 
 1. **Every everyday exit, or the powder boundary only?** Does EHS want a hand-wash sink at each everyday lab exit as
    well as the restroom lavatories, and is it right to leave emergency-only exits without one?
-2. **How close to an H-3 room?** If the powder room becomes an H-3 room for water-reactive powder, how close to its
-   door may a sink and its splash be? May the sink's pipes run in the room's own wall, on its outer face, or must they
+2. **How close to an H room?** If the powder room becomes an H room for water-reactive powder, how close to its door
+   may a sink and its splash be? May the sink's pipes run in the room's own wall, on its outer face, or must they
    stay off that wall?
 3. **Is the lab an employee work area?** Is the lab floor an "employee work area" under ADA §203.9, given that
    students work there? If not, one sink per room must meet §606, which is why S1 has a sensor faucet.
