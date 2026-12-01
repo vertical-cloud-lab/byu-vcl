@@ -39,7 +39,7 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 | 4 | Teradyne Robotics: MiR250 and UR10e | 2 + 2 | tried (JS pages) |
 | 5 | Robotiq 2F-85 | 2 | no |
 | 6 | Intel RealSense D405 | 2 | tried |
-| 7 | Stäubli CombiTac | 15 sets + 15 docks + bay | tried |
+| 7 | Stäubli CombiTac | 12 tray halves + 14 docks (12 slots, 2 bays) | tried |
 | 8 | Eaton 5PX1500RTNG2, and lithium-ion UPSs | 15 | no |
 | 9 | Parker Balston UHPN2-1100 nitrogen generator | 1 | no |
 | 10 | Thermo ThermoFlex 900 chiller | 1 | no |
@@ -180,7 +180,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
    **9,150 mm** unit (the model's upper front column starts at 1,950 mm, over the opening's header)?
 6. A **powered tray** at the opening: the dealer offered a quick-connect cord; we want a tray that docks at the opening
    (CombiTac, section 7) without voiding the warranty.
-7. **Dock windows** in the column side walls (60 mm stroke, 108 mm deep housing) and a **riser** for air, N2 and water:
+7. **Dock windows** in the column side walls (for the CombiTac dock, about 290 × 165 mm with about 140 mm of depth behind the tray's side and a 75 mm stroke, `notes/coupling.md`; at the 8 exhausted slots and both bays, a second for the duct dock, Ø64 mm and two rod holes, #480) and a **riser** for air, N2, water and vacuum:
    allowed? **Heat:** a stored tray gives off 60-2,800 W; what temperature limit does the enclosure have?
 8. **A robot at the opening:** a shutter or light curtain interface (I/O or fieldbus) the robot controller can read.
 9. **Seismic anchoring** and the floor load (point loads) for a 9,150 mm unit at a Utah site (details in question 17).
@@ -631,18 +631,41 @@ Quantity 2; use: robot wrist at 10-30 cm; reflective metals and glass jars; indo
 
 ---
 
-## 7. Stäubli CombiTac (docks for 15 trays and the bay)
+## 7. Stäubli CombiTac (12 powered trays; 14 docks: 12 slots and 2 bays)
 
 ### 1. What we'd buy
-One **CombiTac** mating set per tray plus a dock per slot a tray uses and the bay (15 plates, the docks in the VLM's side walls), as in
-`notes/services.md`: **4 × Ø3 mm power units (39 A, 600 V)**, a **10 Gbit Cat 6A module** (RJ45), **RCT06** compressed air (shut-off one side,
-15 bar), **SCT03** nitrogen (G1/8, shut-off both sides), **2 × LCT06** chilled water (G1/4, shut-off both sides), and **CombiTac align 4** guide
-pins with conical sockets (4 mm radial, ±2° misalignment, **100,000 cycles**). The product is now sold as **CombiTac uniq**: use both names.
+One **CombiTac uniq** coupling for each powered tray, and a dock for each slot a powered tray uses and for each Shuttle's bay: **12 tray halves and 14 dock halves**, the docks in the VLMs' side walls (`notes/services.md`, `notes/coupling.md`).
+- **Which trays:** the 12 powered trays, A-F in Shuttle 1 and G, H, I, K, L and M in Shuttle 2 (`setup_lab.TRAYS` on PR #318, [`fb00a1d`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/setup_lab.py)). The six passive stores carry no plate, and their slots get no dock: J, N and O since round 11, and S, P and Q, which round 14 added at the new height (`notes/tray_plan.md`, `setup_lab.PASSIVE`).
+- **Until 2026-12-01 this section counted 15 plates and 16 docks:** round 8's 15 trays, all powered, and one bay. Round 11 took the plates and docks off the three stores, and the second Shuttle has a bay of its own.
+- **The coupling as the model now has it** (`notes/coupling.md`, 2026-11-18, and its vacuum module, 2026-11-20, from Stäubli's [CombiTac uniq catalogue CT-Main-11014009-en](https://www.staubli.com/content/dam/spot/CT-Main-11014009-en.pdf), 08.2026). Two frames, the electrical one above the fluid one, as Stäubli asks for fixed installations (p. 137). The sockets and the cones go on the tray, so nothing stands proud of an unmated tray; the pins and the plugs go on the dock.
+
+| Frame | Module | Carries |
+|---|---|---|
+| Electrical | CT-LMFB | the last-mate-first-break pair: the dock closes its contactor only once it is made |
+| | CT-E3-2+PE | PE on a Ø3 mm contact, the long pin that mates first; two spare poles, blind-plugged |
+| | CT-E3-3 | L1, L2 and N on Ø3 mm contacts, 39 A each: 208Y/120 V on a 30 A breaker |
+| | CT-DIP4 | a spacer |
+| | CT-10GBIT-RJ45 | Ethernet, Cat 6A, 10 Gbit/s |
+| Fluid | CT-E8-2 + 2 × SCT03 | compressed air and N₂: G1/8, shut-off both sides (round 4's list had an RCT06 for the air) |
+| | CT-E-UCT08-2 + 2 × LCT06 | chilled water in and out: G1/4, shut-off both sides, 8.48 L/min at 5 m/s |
+| | CT-E-UCT08-1 + UCT08/10 | vacuum: 8 mm bore, open flow, for a 10 mm tube. The socket (CT-B-UCT08/10, 33.0194) only on trays B, K and M; the plug (CT-S-UCT08/10, 33.0594) only on their slots' docks (R3, 2R1, 2R3) and both bays. Elsewhere the carrier is empty and blind-plugged, so every tray's frames are the same and any tray can stand in either bay |
+| Ends | CombiTac align 4, at both ends of each frame | CT-HME-B/4 cones on the tray, CT-HME-S/4 pins on the dock: 4 mm radial and ±2° of misalignment, 100,000 mating cycles; CT-SHR-HS hard-stop screws |
+
+- **So the quantities are:** 12 tray halves and 14 dock halves; 24 SCT03 sockets and 28 plugs, and the same of LCT06; 3 UCT08/10 sockets and 5 plugs; 48 align 4 cones and 56 pins. The product is now sold as **CombiTac uniq**: use both names.
+- **The duct dock (#480) changes nothing in the coupling.** CombiTac's largest bore is 8 mm, so each exhausted tray's 160 m³/h gets a dock of its own: a 2 in nose with its own 30 mm stroke, on the far side of the column's service riser (y −25 mm in the slot's frame, against the CombiTac dock's y 170-442), run in the same docking cycle (`safety/exhausted-enclosures-combitac-exhaust.md` §3-4: "Not changed: the CombiTac frames, modules, plate and dock"). It needs no new contacts: the tray's exhaust class comes over the coupling's Ethernet, its interlock is local to the tray, its cylinders use the dock's own air, and the tray is earthed through the CombiTac's PE pin, which mates first. What it does change:
+  - the **sequence:** the nose runs inside the CombiTac's cycle, and, letting go, the damper shuts and the nose pulls back before the CombiTac head does;
+  - two **questions for Stäubli** (question 8): the PE contact as the tray's bond path, and which modules suit a classified interior;
+  - a **second window** in each exhausted slot's side wall (Ø64 mm and two rod holes), which is Kardex's to allow (section 1, question 7).
+
+  The duct docks are ours, priced in section 31.
+- **Price:** none published. Stäubli's online configurator shows prices only to a logged-in account, and distributors list only loose parts: RS lists the Ø3 mm contacts at about £3-6 each (search snippets, 2026-12-01). The only figure the project has is the safety batch's hand-off for PR #410, which counts **14 couplings at about $4,000 each** (its estimate; `safety/handoffs.md`, "410-6"). The quote is what settles it.
+- **Order numbers,** as the configurator's parts data gives them (read 2026-12-01; to confirm with Stäubli), tray side / dock side: CT-LMFB 33.4557 / 33.4257; CT-E3-2+PE 33.4149 / 33.4132; CT-E3-3 33.4001; the Ø3 mm contacts 33.0131 / 33.0531; CT-DIP4 33.4042; CT-10GBIT-RJ45 33.0130 / 33.0530; CT-E8-2 33.4000 (not its IP2X version, 33.4139, which takes no SCT03); SCT03 33.0198 / 33.0598; CT-E-UCT08-2 33.4031; LCT06 33.0229 / 33.0629; CT-E-UCT08-1 33.4032; UCT08/10 33.0194 / 33.0594; CT-HME-B/4 33.0244 / CT-HME-S/4 33.0245. The configurator lists the hard stop with end pieces of its own (13003361 / 13003360), not with align 4's, so ask how the two go together.
 - **Model check (2026-11-07):** **current**. Stäubli's CombiTac uniq page is still live in search results; uniq is the name the original CombiTac took when Stäubli split the family into uniq and direqt in 2020. No successor or end-of-life notice was found; the maker's page was not read (403 to the runner). (<https://www.staubli.com/en/electrical-connectors/modular-connector-combitac/combitac-uniq>)
 
 ### 2. Specs
-As above. Stäubli prohibits connecting or disconnecting the pneumatic and fluid inserts **under pressure**: the dock shuts and vents before it
-pulls back, so the valves are ours. The dock's housing is 108 mm deep, stroke 60 mm (the model).
+As above. The frames are 138 mm (electrical) and 168 mm (fluid, with the vacuum carrier) long, each in Stäubli's L + 54 × 41 mm cut-out, on a 180 mm plate. **The dock is ours** (`notes/coupling.md`): the dock half on a floating plate on a carriage on two HIWIN MGN12H guides, driven **75 mm** by a slider-crank and a 24 V worm gearmotor, with an igus chain down to a valve bank under the dock (the contactor, the LMFB relay, a solenoid valve and a pressure sensor for each fluid line, and a vacuum block in the bays and the slots of B, K and M). It needs a window about 290 × 165 mm in the side wall, and about 140 mm of depth behind the tray's side. Plugging force about 302 N with the vacuum pair (286 N without).
+
+Stäubli prohibits connecting or disconnecting the pneumatic and fluid inserts **under pressure**, and the power **under load**. So the dock opens its contactor, and shuts and vents its valves, before it pulls back. The valves are ours. Stäubli rates its couplings to 14 mbar absolute, with "Vacuum compatibility only when mated" (p. 62, p. 75).
 
 ### 3. Contact
 - **Stäubli Electrical Connectors, Inc.**, 100 Market Street, Windsor, CA 95492, **+1 707 838 0530**; no sales email published; e-mail
@@ -656,31 +679,38 @@ pulls back, so the valves are ours. The dock's housing is 108 mm deep, stroke 60
 - **Distributors:** none found for Utah (the North America page lists sales staff in Michigan, South Carolina, the West Coast, Canada and Mexico, but no distributor).
 
 ### 4. Open questions
-1. **Mating cycles** per insert, and the **life of the water and air inserts** at 100 docking cycles a day.
-2. Whether a **single plate** can carry mains + Cat 6A + air + N2 + 2 water in the footprint the model uses, and which modules to pick.
-3. **Misalignment** a tray's side plate will see in the VLM's extractor (4 mm / ±2° is the published limit).
-4. **Hot-plugging** power (39 A) vs our contactor; the **dry-break** rule for water (no drip).
-5. Quote per set, and a **mock-up kit** to test a dock and a plate on a bench; PM, spares, service.
-6. **Safety batch** (`safety/README.md`, "Questions", 2026-12-01, "For Stäubli"; the hand-off had none for Stäubli): confirm that no CombiTac module carries exhaust (the largest bore is 8 mm; the large bores are single couplings), and whether a 2 in duct nose may sit in the slot's side wall beside the CombiTac frame; whether the two spare poles may carry a bond loop that proves the tray body's bond through the coupling, and the PE contact's resistance as a static ground path; and, if a Shuttle's interior is classified (Class II) once trays are exhausted, which modules are rated for it.
+1. **Mating cycles** per insert, and the **life of the water, air, N₂ and vacuum inserts.** In the model's year (`out/upkeep_model.json`), Shuttle 1's bay dock mates about **9,400 times** (10.6 years to the 100,000 rating), Shuttle 2's 4,855, and the busiest tray half (D) 4,546.
+2. The **module list** above: right as a whole? May one align 4 frame carry both rows, if the fluid row is below? Do the align 4 end pieces float in the cut-out, or must the panel float? (Our plate floats, so either works.) Can align 4's end pieces take the hard stop (CT-SHR-HS), which the configurator lists only with end pieces of its own?
+3. **Misalignment** at the slots and the bays: the model's tray stopped 2.9 mm off (2.5 mm across, 1.5 mm low), inside align 4's 4 mm. Kardex is asked for the extractor's repeatability.
+4. **Pin lengths:** how many mm apart PE, power and LMFB make. Stäubli permits connecting live but not under load; our contactor opens before any pin parts, and the LMFB pair breaks first if it doesn't.
+5. **Water:** for 3 bar and 8 L/min, is an LCT06 pair right, or a larger bore in a second frame? And the **dry-break** rule (no drip).
+6. **Vacuum:** the UCT08 pair's leak rate under 14 mbar (the vacuum press holds its die under 1 mbar), or leave to helium-leak-test one; and may it mate and part with N₂ at atmospheric pressure on both sides, as planned?
+7. Quote per tray half and per dock half, with and without the vacuum pair, and a **mock-up kit** to test a dock and a plate on a bench; PM, spares, service.
+8. **Safety batch** (`safety/README.md`, "Questions", 2026-12-01, "For Stäubli"; the hand-off had none for Stäubli): confirm that no CombiTac module carries exhaust (the largest bore is 8 mm; the large bores are single couplings), so each exhausted slot keeps the separate 2 in duct dock described above, beside the CombiTac dock (#480), and whether Stäubli makes a self-closing DN50 coupling for a docking plate (#480 found only hand-operated single couplings, GPL DN25-50 and RVS DN33, and RMI plates up to 16 mm, in search snippets); whether the two spare poles may carry a bond loop that proves the tray body's bond through the coupling, and the PE contact's resistance as a static ground path, which the duct dock's bond relies on too; and, if a Shuttle's interior is classified (Class II) once trays are exhausted, which modules are rated for it.
 
 ### 5. Intake
-Quantity: 15 plates and 16 docks (15 slots plus the bay) **[to confirm]**; cycles: an assumed 100 a day at the openings **[to confirm]**; media as listed; ambient 15-40 °C;
-supply: 120 V single-phase per tray (5 kVA continuous at 80 %); N2 99.9999 % at low flow; chilled water at 20 °C.
+Quantity: 12 tray halves and 14 dock halves (12 slots plus the two bays), with the vacuum pair on 3 tray halves and 5 dock halves. Cycles: up to about 9,400 a year at the busier bay's dock and 4,546 at the busiest tray half (`out/upkeep_model.json`). Media as listed; ambient 15-40 °C. Supply: 208Y/120 V per tray on a 30 A breaker (L1, L2, N and PE; 5 kVA continuous at 80 %); N₂ 99.9999 % at low flow; chilled water at 20 °C; vacuum from a scroll pump on the floor, one per Shuttle, to about 0.05 mbar.
 
 ### 6. Draft email
-> **To:** Stäubli Electrical Connectors, Windsor CA (website form; +1 707 838 0530)
-> **Subject:** Budgetary quote: CombiTac uniq docking set (4 power, Cat 6A, air, N2, 2 × water), 16 docks and 15 plates
+> **To:** Stäubli Electrical Connectors, Windsor CA (website form or the CombiTac team contact; +1 707 838 0530)
+> **Subject:** Budgetary quote: CombiTac uniq docking couplings, 12 tray halves and 14 dock halves (power, 10 Gbit, air, N2, water, vacuum)
 >
-> We are building a docking coupling for instrument trays in a vertical lift module: four Ø3 mm power units, one 10 Gbit RJ45 module, an RCT06 air, an SCT03
-> nitrogen and two LCT06 water inserts on a CombiTac align 4 plate, mated an assumed 100 times a day. Please quote 15 plates and 16 docks (budgetary, academic),
-> and tell us the rated cycles per insert, the allowed misalignment, whether you offer a bench kit, and who supplies the fluid inserts in Utah.
-> Three more for our safety plan: we understand no module carries an exhaust duct, so may a 2 in duct nose sit in the slot's side wall beside the CombiTac frame? May the two spare poles carry a bond loop that proves the tray's bond through the coupling, and what is the PE contact's resistance as a static ground path? Which modules are rated for a Class II location, if the lift's interior is classified?
+> We are building docking couplings for the instrument trays of two vertical lift modules. Each coupling is two CombiTac align 4 frames, the electrical one above the fluid one:
+> CT-LMFB, CT-E3-2+PE, CT-E3-3, CT-DIP4 and CT-10GBIT-RJ45; then CT-E8-2 with two SCT03 (air, N2), CT-E-UCT08-2 with two LCT06 (water) and CT-E-UCT08-1 with a UCT08/10 (vacuum).
+> Please quote 12 tray halves (sockets and CT-HME-B/4 ends; the UCT08/10 socket on 3 of them, the carrier blind-plugged on the other 9) and 14 dock halves (pins, plugs and CT-HME-S/4 ends;
+> the UCT08/10 plug on 5 of them), budgetary, academic. The busiest dock mates about 9,400 times a year. Please confirm the module list, and tell us the rated cycles per insert, the allowed misalignment,
+> the pin lengths (how far apart PE, power and LMFB make), whether an LCT06 pair suits water at 3 bar and 8 L/min, the UCT08 pair's leak rate under 14 mbar and whether it may mate with N2 at atmospheric pressure on both sides,
+> whether align 4 end pieces can take your hard stop, whether you offer a bench kit, and who supplies the fluid inserts in Utah. The order numbers we read from your configurator, to confirm:
+> 33.4557/33.4257, 33.4149/33.4132, 33.4001 with contacts 33.0131/33.0531, 33.4042, 33.0130/33.0530, 33.4000, 33.0198/33.0598, 33.4031, 33.0229/33.0629, 33.4032, 33.0194/33.0594, 33.0244/33.0245.
+> Three more for our safety plan. We understand no module can carry a tray's exhaust (160 m3/h), so each exhausted slot gets its own 2 in duct dock beside yours, run in the same docking cycle: please confirm, and tell us if you make a self-closing DN50 coupling for a docking plate. May the two spare poles carry a bond loop that proves the tray's bond through the coupling, and what is the PE contact's resistance as a static ground path? Which modules are rated for a Class II location, if the lift's interior is classified?
 > Please include maintenance intervals, spares and prices. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Stäubli North America](https://staubli.com/us/en/about-us/who-we-are/staubli-north-america.html) (search snippet; the runner got 403, and the Pi's fetch of
 the electrical-connectors page returned a stub), [CombiTac catalogue](https://m.keiconn.com/assets/pdf/Staubli-CombiTac-MainCatalog.pdf) (search result).
 - Model check: [Stäubli CombiTac uniq page](https://www.staubli.com/en/electrical-connectors/modular-connector-combitac/combitac-uniq) and [CombiTac direqt launch, 2020](https://www.news-medical.net/news/20200724/Staubli-Introduces-CombiTac-direqt.aspx) (2026-11-07, search snippet; the CombiTac uniq page gave the runner 403).
+- Counts and modules (2026-12-01): PR #318 at [`fb00a1d`](https://github.com/vertical-cloud-lab/byu-vcl/tree/fb00a1d/vertical-lab): `setup_lab.py` (`TRAYS`, `PASSIVE`, `TALL_TRAYS`), `notes/tray_plan.md`, [`notes/coupling.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/notes/coupling.md) and `out/upkeep_model.json` (`realism.bay_docks`, `realism.tray_couplings`); the duct dock, [`safety/exhausted-enclosures-combitac-exhaust.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md) §3-4 (#480); Stäubli's [CombiTac uniq catalogue CT-Main-11014009-en](https://www.staubli.com/content/dam/spot/CT-Main-11014009-en.pdf) (as `notes/coupling.md` read it, 2026-11-18; not re-read here).
+- Order numbers and prices (2026-12-01): the parts data of Stäubli's [CombiTac configurator](https://configurator.combitac.com/) (v1.7.3, read from its script; no prices without an account); RS [33.0131](https://uk.rs-online.com/web/p/heavy-duty-power-connector-contacts/1792444) and [33.0531](https://uk.rs-online.com/web/p/heavy-duty-power-connector-contacts/1792450) (search snippets; RS answered 403). Mouser, Digi-Key, Newark, Allied, Heilind, TTI, Conrad and Distrelec showed no CombiTac price.
 
 ---
 
@@ -787,7 +817,7 @@ Up to 900 W at 60 Hz (750 W at 50 Hz); 5-40 °C; CE and CSA. Resellers give **co
 Thermo Fisher Scientific US: the order page <https://www.thermofisher.com/order/catalog/product/TF900>; Fisher Scientific customer service **1-800-766-7000** (partial: shown as the number to call in Fisher's own page text, <https://www.fishersci.com/us/en/contact-us.html>, via the Pi's Chromium, 2026-11-07; the page lists no sales-specific line). thermofisher.com's contact page lists no number in its page text (the TF900 order page loaded but gave no phone). No Utah rep found (unverified).
 
 ### 4. Open questions
-Dimensions, weight, **electrical input (120 V circuit, A)**, **heat rejected into the room**, pump pressure/flow at the trays' 2 × LCT06 inserts (8.48 L/min at 5 m/s is the insert's rating), coolant (water + inhibitor), whether 900 W is enough for 15 trays, PM, spares and service.
+Dimensions, weight, **electrical input (120 V circuit, A)**, **heat rejected into the room**, pump pressure/flow at the trays' 2 × LCT06 inserts (8.48 L/min at 5 m/s is the insert's rating), coolant (water + inhibitor), whether 900 W is enough for the 12 powered trays (14 docks, with the two bays), PM, spares and service.
 
 **Safety batch (2026-12-01):** quote the **TF900-LN** (low noise) beside the TF900 and give both **sound levels at 1 m**; a **low-level alarm contact** the gas-detection controller can read as a leak (section 25); and whether it may stand on a GFCI receptacle (`electrical-safety.md` §2 puts the plant on one).
 
@@ -799,7 +829,7 @@ Heat load: up to about 7 kW into the VLM with everything on (most is **air**, no
 > **Subject:** TF900 specifications and quote for a laboratory tray cooling loop
 >
 > Please send the TF900's dimensions, weight, input current at 120 V, flow and pressure curve, and a budgetary quote with a coolant kit and a PM schedule, spares and service price. We will tap about
-> 2 × G1/4 per tray for up to 15 trays, **[to confirm]** total water load. Please quote the TF900-LN (low noise) beside it, with both
+> 2 × G1/4 at each of 14 docks (12 instrument trays and two loading bays), **[to confirm]** total water load. Please quote the TF900-LN (low noise) beside it, with both
 > sound levels at 1 m, a low-level alarm contact we can wire to a leak input, and whether it may run from a GFCI receptacle. [name, email]
 
 ### 7. Sources
