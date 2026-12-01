@@ -17,8 +17,11 @@ import render_r16 as R
 R.R16 = R.OUT / "r17"
 R.COMMON["VIZ3D_HD_DIR"] = "r17"
 R.LOGS = R.Path("/tmp/rl17")
-R.JOBS["safety_batch"] = (["point_of_use_batch.py", "clip"], {"VLAB_ONLY_TRAYS": ""}, 6000, R.FPS_HEAVY,
+R.JOBS["safety_batch"] = (["point_of_use_batch.py", "clip"], {"VLAB_ONLY_TRAYS": ""}, 4500, R.FPS_HEAVY,
                           ["safety_batch.mp4"])
+# round 17: the memory each actually took here (RSS 3.0-4.0 GB), so they run beside the set-up movie's 7.7 GB
+for _k in ("svc_services", "svc_hookups"):
+    R.JOBS[_k] = R.JOBS[_k][:2] + (4000,) + R.JOBS[_k][3:]
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("list", [])

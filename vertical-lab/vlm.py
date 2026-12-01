@@ -419,6 +419,10 @@ def opening() -> dict:
     # over its underside), as its pulled-back head passes through it (the hookups clip's audit: 50 mm "into bay side
     # walls"); the column walls' windows at the slots are drawn by the clips that show the slot docks
     walls = walls.cut(box(ow - 9, Y_OPEN + 165, Z_OPEN - 22, ow + 13, Y_OPEN + 447, Z_OPEN + 165))
+    # the safety batch (PR #318, 2026-12-01; #480): the bay's 2 in exhaust nose and its two rods come through the same
+    # wall, 305 mm ahead of the CombiTac dock (coupling.EXH: y -25, z 65 on the tray, rods 44 mm above and below); the
+    # hookups clip's audit found its rods 50 mm into the wall
+    walls = walls.cut(box(ow - 9, Y_OPEN - 25 - 42, Z_OPEN + 65 - 58, ow + 13, Y_OPEN - 25 + 42, Z_OPEN + 65 + 58))
     p["bay side walls"] = (walls, "vlm_bay", "bay")
     # round 14: the roof, between the side walls, from the front panel to 1 mm short of the shutter's front face
     roof = box(-ow, yb0, BAY_ROOF_Z, ow, yb1, BAY_ROOF_Z + BAY_ROOF_T)
