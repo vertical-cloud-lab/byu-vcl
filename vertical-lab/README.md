@@ -18,6 +18,12 @@ sinks, lockout/tagout, visitors, sharps, egress and emergency information, fire 
 and food, exhausted enclosures and an exhaust dock, electrical safety, flammable and corrosive storage, working at
 height, grounding and bonding, the chemical hygiene plan and exposure monitoring.
 
+- **The video:** [round 17's long-form](https://www.youtube.com/watch?v=cZq1quLN-gE), **unlisted** (as round 16's; no
+  visibility was named), subscribers not notified: 1:32:41, 72 chapters, 1280 x 720 at 30 fps, narrated (83 lines, two
+  of them new). The safety chapter now ends with the batch: the walk round it (9:43), the layout from above and the
+  same floor in 3-D. The set-up movie, the docking clips and chapter 2 are this round's renders; the other 50 clips
+  are round 16's, cut back out of its YouTube copy (`r15_recover.py` with round 16's video and commit, through the
+  CubXL Pi; all 54 frame counts matched).
 - **The index:** [`safety/README.md`](safety/README.md) links every topic. It has the de-duplication table, one combined
   bill (one-time and yearly; what PR #318 already had, what is new) and one merged list of questions for EHS, a
   fire-protection engineer and the fire marshal.
