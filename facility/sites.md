@@ -44,10 +44,10 @@ row is the Spring Heights entry in the [site table](README.md#lease-the-short-te
 
 | Clear height | Units for 352 trays | Lehi sites with that height |
 |---|---|---|
-| 18 ft | about 32 × 5.0 m | 4 (1657 N State St, 17-18 ft) |
-| 24 ft | 21 × 6.8 m | 5 (Millplace Park) |
+| 18 ft | about 32 × 4.95 m | 4 (1657 N State St, 17-18 ft) |
+| 24 ft | 21 × 6.85 m | 5 (Millplace Park) |
 | 26-33 ft | 15-21 units | 3 (Thanksgiving Way) |
-| 32 ft | 15 × 9.2 m | 1 and 2 (Holbrook, Lewis Landing) |
+| 32 ft | 15 × 9.25 m | 1 and 2 (Holbrook, Lewis Landing) |
 | 36 ft | 13 × 10.45 m at most; 15 × 9.15 m at the height of #318's own two units since round 14 | none in Lehi; Springville, Bluffdale, Herriman |
 | about 51 ft | 8 × 15.15 m (as drawn) | none; a pit or a purpose-built high bay |
 
@@ -57,7 +57,7 @@ Kardex's price per unit and upkeep, which draft 2 asks for.
 
 **The lab floor's own two Shuttles are 9.15 m (30 ft) since #318's round 14** (2026-11-20), drawn under roof steel at
 10.97 m, a 36 ft building
-([`kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/kardex_height.md)):
+([`kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/notes/kardex_height.md)):
 - **What a 9.15 m unit needs:** a room at least 9,170 mm tall (Kardex: the unit plus 20 mm), and the sprinkler
   deflectors at 31.5 ft or higher with NFPA 13's 18 in, or 33.0 ft with ESFR's 36 in.
 - **Under 36 ft** that leaves about 1.8 m (6 ft) between a unit's top and the roof steel, for the sprinklers, the
@@ -126,7 +126,9 @@ Maps, March 2025). It shows the bare tilt-up shell: open joists and deck, a rack
   - Power already in, which saves 40-80 weeks of switchgear lead time.
   - Lehi runs its own power utility.
   - A new tilt-up with room to take 20,000 ft² now and the next bay later.
-- **Height:** 15 units of 9.2 m.
+- **Height:** 15 units of 9.25 m for the array, or 16 of 8.75 m under the ESFR both buildings list. #318's own 9.15 m
+  Shuttles fit at 32 ft only without ESFR, so ask about the sprinklers over our suite
+  ([above](#height-is-a-variable-not-a-cut-off)).
 - **Watch:** Point of the Mountain, where two segments of the Wasatch fault meet, is about 6 km north. Check the UGS
   hazard maps for fault and liquefaction zones before signing (zoning-and-safety.md, item 7).
 
@@ -149,7 +151,8 @@ June 2026). The courts fill a clear-span bay under open joists.
 - **Status:** no longer advertised on LoopNet (2026-11-12), so ask whether any of it is still open.
 - **Listings:** [Zwick Construction](https://www.zwickconstruction.com/lewis-landing),
   [LoopNet](https://www.loopnet.com/Listing/4170-W-2100-N-Lehi-UT/25155322) (blocks both the runner and the Pi).
-- **Height:** 15 units of 9.2 m.
+- **Height:** 15 units of 9.25 m. #318's own 9.15 m Shuttles fit at 32 ft only without ESFR, which the listing
+  doesn't mention: ask.
 
 ### 3. 4425 N Thanksgiving Way (a sublease, north Lehi by I-15)
 
@@ -204,7 +207,7 @@ being fitted out, and shows long-span steel trusses over a bare slab.
   Lana Howell.
 - **Why look:** too small for the whole lab, but cheap and available now. It could take a pilot cell while a bigger
   building is fitted out.
-- **Height:** 21 units of 6.8 m.
+- **Height:** 21 units of 6.85 m. #318's two Shuttles would be 6.85 m here too, holding 34 trays instead of 48.
 
 ### 6. Texas Instruments LFAB1 and LFAB2 (not for lease)
 
@@ -216,7 +219,7 @@ chemicals already run in Lehi, and the city has permitted them. Gage has asked B
 
 Details for each are in the [site table](README.md#2-candidate-sites).
 
-- **36 ft clear with 2,000-4,000 A already in** (13 units of 10.5 m):
+- **36 ft clear with 2,000-4,000 A already in** (13 units of 10.45 m; #318's own 9.15 m Shuttles fit as drawn):
   - Center Street Industrial, Springville (12);
   - Mountain Point Bldg 3, Bluffdale (14);
   - Axia Business Park, Herriman (15).
