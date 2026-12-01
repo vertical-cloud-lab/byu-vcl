@@ -190,7 +190,11 @@ CHAPTERS = [
                  "numbered; each G1902's 10 s radius; the zones the batch keeps clear (point_of_use_batch.py, "
                  "safety/README.md)", "The safety layout from above"),
                 ("still", "safety_top.png", 12.0, "The same floor in 3-D from above, every prop drawn, the batch's "
-                 "numbered", "The same floor, in 3-D")]),
+                 "numbered", "The same floor, in 3-D"),
+                # round 18: #484's clear floor at the Shuttles' side panels, measured (point_of_use_batch.py panels)
+                ("still", "service_panels.png", 11.0, "#484, measured: the sieving cell and the Aconity take only the "
+                 "front of the Shuttles' outer sides; the back of each is clear. Where Kardex's swinging panel sits is "
+                 "the question for Kardex", "The Shuttles' side panels: the floor, measured")]),
     dict(key="corrosion", title="Tray A: the corrosion station, OT-2 and CubXL, and an ICP-MS station",
          card=["The OT-2 makes up the CubXL's sulfide stock. The CubXL runs DAL's copper corrosion screen spot by "
                "spot (DAL PR #180) with its P20 and, proposed, a P300 on a lift of its own (PR #372), which also "
