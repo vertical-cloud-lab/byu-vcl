@@ -716,8 +716,14 @@ def stage_fill():
     sec = whole(track.add_section())
     ch = sec.get_all_channels()[0]
     lin = enum("MovieSceneKeyInterpolation", "LINEAR")
-    for f, w in keys:
-        ch.add_key(unreal.FrameNumber(int(f)), lux * float(w), interpolation=lin)
+    const = enum("MovieSceneKeyInterpolation", "CONSTANT")
+    for i, (f, w) in enumerate(keys):
+        # A hard edge (two keys one frame apart, at a camera cut) is held, not ramped: the renderer draws frame N
+        # from a moment just before N (see the README: every picture shows the record's frame before), so a ramp
+        # between N-1 and N would light the last picture of the old shot and leave the first of the new one dim.
+        nxt = keys[i + 1] if i + 1 < len(keys) else None
+        hard = nxt is not None and int(nxt[0]) - int(f) == 1 and abs(float(nxt[1]) - float(w)) > 0.2
+        ch.add_key(unreal.FrameNumber(int(f)), lux * float(w), interpolation=const if hard else lin)
     on = [f for f, w in keys if w > 0]
     RESULT["fill"] = dict(keys=len(keys), lux=lux, first=min(on) if on else None, last=max(on) if on else None)
     log("fill light: %d keys, up to %.2f lux, frames %s..%s" % (len(keys), lux, RESULT["fill"]["first"], RESULT["fill"]["last"]))
