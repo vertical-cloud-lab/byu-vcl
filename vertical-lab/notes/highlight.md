@@ -123,14 +123,205 @@ python3 highlight_overview.py upload           # unlisted; refuses a file alread
 
 ## The longer highlights
 
-Two editions. The current one, asked for on PR #390 (2026-11-28,
-https://github.com/vertical-cloud-lab/byu-vcl/pull/390): "can we get this updated with the most recent vertical lab
-progress across all of this repo (see all issue and PR comments via gh API) and DAL (if applicable)? Re-uploaded to
-YouTube. Public with notify subscribers." The first edition, round 15's alloy route in eight shots, is further down;
-its script is [`highlight.py` at d349073](https://github.com/vertical-cloud-lab/byu-vcl/blob/d349073/vertical-lab/highlight.py)
-and its outputs stay where they were, in [`out/highlight/`](../out/highlight/).
+Three editions, newest first. The current one, 2026-12-01, recuts the 2026-11-28 edition from round 18's long-form
+and adds the safety batch. The 2026-11-28 edition's script is
+[`highlight.py` at b30f836](https://github.com/vertical-cloud-lab/byu-vcl/blob/b30f836/vertical-lab/highlight.py),
+and the first edition's (round 15's alloy route in eight shots) is
+[`highlight.py` at d349073](https://github.com/vertical-cloud-lab/byu-vcl/blob/d349073/vertical-lab/highlight.py).
+Each edition's outputs stay where they were: [`out/highlight/2026-11-28/`](../out/highlight/2026-11-28/) and
+[`out/highlight/`](../out/highlight/).
+
+## The 2026-12-01 edition: round 18's long-form, with the safety batch
+
+Asked for on PR #390 (2026-12-01): "recut the highlight from round 18's long-form of PR #318, which now shows the
+vertical lab's safety batch on the floor ... The recipe: `safety/handoffs.md`, "PR #390 (the highlight)" at `f6153c0`
+on PR #318's branch ... Add the safety walk-round (9:43-10:50) or the layout still, and keep the cut about as long as
+it is now. Before cutting: check every still frame against frame, as that doc says, and re-run `bandscan` where a
+caption moved. Fetch through the CubXL Pi, as earlier rounds did. Upload the new cut unlisted, as before, and say which
+earlier cut it supersedes ... Leave PR #318's branch alone."
+
+- The cut: [`out/highlight/2026-12-01/vertical_lab_highlight_2026-12-01.mp4`](../out/highlight/2026-12-01/vertical_lab_highlight_2026-12-01.mp4),
+  3:46 (226.0 s), 1280 × 720 at 30 fps, silent, 19 shots, a YouTube chapter for each. On YouTube, **unlisted**,
+  subscribers not notified: [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) (uploaded 2026-12-01 18:08
+  UTC). **It supersedes the 2026-11-28 edition, [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo), which is
+  still public**: the run's upload token can't change a video's privacy (`youtube/README.md`; that takes
+  `@claude-youtube` or YouTube Studio). Its record (each shot's round 18 times, the same shot's round 16 times and the
+  recipe's, the MP4's sha256, the upload) is [`highlight.json`](../out/highlight/2026-12-01/highlight.json), and the
+  description as uploaded is [`youtube_description.txt`](../out/highlight/2026-12-01/youtube_description.txt).
+- The stills: [`out/highlight/2026-12-01/stills/`](../out/highlight/2026-12-01/stills/), one 1280 × 720 PNG per shot,
+  each the cut's own frame with its band, side by side in [`highlight_sheet.png`](../out/highlight/2026-12-01/highlight_sheet.png).
+- The check: [`check/framecheck.json`](../out/highlight/2026-12-01/check/framecheck.json) and
+  [`check/framecheck_sheet.png`](../out/highlight/2026-12-01/check/framecheck_sheet.png) (below).
+- The script: [`highlight.py`](../highlight.py) (`fetch`, `framecheck`, `sheets`, `bandscan`, `build`, `upload`).
+
+### What changed from the 2026-11-28 edition
+
+| | 2026-11-28 | 2026-12-01 |
+|---|---|---|
+| Source of the lab model's shots | round 16's long-form, [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) (1:31:05) | round 18's, [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) (1:32:52, unlisted), at the recipe's times, except prep (below) |
+| What the alloy route shows | round 16's renders (prep: round 15's) | round 18's renders of all seven, with the safety batch's props on the floor: Class D posts and their kits, the "combustible metal powder in use" sign at the atomizer, a Class D post and its kit box by the polisher |
+| The safety batch (PRs #470-#487, rounds 17-18) | not yet drawn | **new shot 12**, from the walk round the batch (below) |
+| The real atomizer, the twin | shot 8; shots 15-17 | unchanged (shot 8; shots 16-18), the same frames: their stills differ from the last edition's by under 0.4 of 255 |
+| Length | 3:37, 18 shots | 3:46, 19 shots |
+| On YouTube | public, subscribers notified | unlisted, not notified |
+
+Eight of the 14 carried shots are round 18's own renders (charge, atomize, sieve, powder, tensile, prep, characterize,
+waste). The recipe says seven; its own table lists eight. Five are round 16's frames in both videos (plate, coupling,
+safety, floor, scaleup), and the finale is round 17's render of the time-lapse.
+
+### The recipe, checked frame against frame
+
+The recipe ([`safety/handoffs.md` § PR #390](https://github.com/vertical-cloud-lab/byu-vcl/blob/f6153c0/vertical-lab/safety/handoffs.md#pr-390-the-highlight),
+from [`out/r18_highlight_map.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f6153c0/vertical-lab/out/r18_highlight_map.json),
+both at `f6153c0`) carried each shot from round 16 to round 18 by its sub-step. `highlight.py framecheck` tests each
+shot against the same shot in round 16 (`was` in `SHOTS`), fetched for the purpose. It measures three things:
+
+- **The two stills' difference**, above the caption band.
+- **Where round 16's still lands in round 18:** the best-matching frame within 3 s of ours, at 30 fps.
+- **The lag that lines up the two windows' motion:** the frame-to-frame change at 30 fps over each ~20 s window. This
+  holds where a still sits in a static stretch, where the best single frame can be a second or two off without
+  meaning anything.
+
+| Shot | Round 16 still | Round 18 still | Offset | Still diff (of 255) | Motion lag, r |
+|---|---|---|---|---|---|
+| charge | 1167.27 | 1274.67 | +107.4 | 4.87 | 0, 1.000 |
+| atomize | 1723.96 | 1831.36 | +107.4 | 6.30 | 0, 0.998 |
+| sieve | 2872.07 | 2979.47 | +107.4 | 1.65 | 0, 1.000 |
+| powder | 3160.07 | 3267.47 | +107.4 | 1.06 | 0, 1.000 |
+| tensile | 3618.97 | 3726.37 | +107.4 | 1.76 | 0, 0.999 |
+| **prep** | 3895.86 | **4003.26** (recipe 4000.86) | **+107.4** (recipe +105.0) | 3.27 (7.39 at the recipe's) | 0, 1.000 (recipe: +2.4 s) |
+| characterize | 4050.06 | 4157.46 | +107.4 | 1.98 | 0, 0.999 |
+| plate | 2265.40 | 2372.80 | +107.4 | 1.05 | 0, 1.000 |
+| coupling | 262.00 | 262.00 | 0 | 1.50 | 0, 1.000 |
+| safety | 545.00 | 545.80 | +0.8 | 0.64 | 0, 1.000 |
+| floor | 5094.00 | 5201.40 | +107.4 | 1.44 | -1 frame, 0.998 |
+| waste | 5320.00 | 5427.40 | +107.4 | 3.83 | 0, 1.000 |
+| scaleup | 4744.00 | 4851.40 | +107.4 | 0.86 | 0, 0.999 |
+| lab | 5442.43 | 5549.83 | +107.4 | 13.43 | 0, 0.795 |
+
+- **13 of the 14 are where the recipe puts them.** The differences that remain are the new props (charge, atomize,
+  waste) and round 17's re-render of the time-lapse (lab: its counters and the scene are drawn again, at the same
+  pace). Floor's one-frame lag doesn't move its still: the still differs by 1.44 at the recipe's time and 1.49 a frame
+  earlier.
+- **Prep is 2.4 s off.** Round 18's prep render keeps round 16's timeline, 107.4 s later, like every other alloy shot:
+  its dissolve to the pistons' close-up is at 4009.3 against round 16's 3901.9, and the next at 4013.8 against 3906.4.
+  The recipe matched prep by its caption instead ("The 320-grit disc from the bottom shelf..."), because round 16's
+  prep frames were round 15's render, whose sub-steps no file records. It expected that to land "about a second from
+  the old pose"; it lands 2.4 s early, so its still (4000.86) has the arm mid-move. The cut uses 4001.4-4013.6, still
+  4003.26: round 16's in, out and still moved by 107.4 s, ending 0.1 s before the dissolve as before.
+- **Every shot's edges were checked for cuts in round 18:** none has a hard cut within 0.5 s inside its in or out
+  point. Atomize ends 0.27 s before the cut to the real run, prep 0.23 s before its dissolve, and floor starts 0.63 s
+  after a cut, as in the last edition.
+
+The recipe's prep times in `handoffs.md` and `r18_highlight_map.json` on PR #318's branch are left as they are, since
+this run was asked to leave that branch alone.
+
+### `bandscan`
+
+Re-run on every round 18 shot. No caption band reaches higher than its `band_top`. The highest rule in each shot is at
+the same height as in round 16 (596 for atomize, 620 for charge, tensile, scaleup and the finale, 644 for the rest),
+so every `band_top` stays. The walk-round's own band has its rule at 644 in all 404 frames scanned. `bandscan` also
+reported rows from 520 to 643 at 617 s: that is a blue cabinet filling the frame mid-move, not a band (its rows aren't
+uniform across the width).
+
+### The safety batch's shot
+
+The walk round the batch is round 17's render (`point_of_use_batch.py`'s `STOPS`), 9:43.23-10:50.83 in round 18's
+long-form: a hold on the whole floor from above, then seven stops, each a camera move and a 3-4 s hold. They are Exit
+W, the gas bank, the kits on a station's post, the electrical bay, behind the fume hood, the visitors' door, and the
+floor from above. Shot 12 is 587.7-599.7 (12.0 s):
+
+- **3.8 s of the whole floor from above.** The batch's props are on it: the gas bank, Class D posts and kit boards, the
+  chemical corner's cabinets, the exits' hatched floor, the visitor bay's stanchions.
+- **The 4.9 s flight down to Exit W, the main entrance (#477), then its hold.** By the long-form's caption, that stop
+  shows the exit sign and its emergency light, a pull station, a horn and strobe, the evacuation map and a 911 phone.
+
+It starts 4.5 s into the floor hold, so not on the long-form's hard cut at 583.23. It ends 0.2 s before the camera
+moves on to the gas bank (599.9). Its still is the whole floor (589.0). It sits after #379's Class D shot, in a section
+of its own, "New in rounds 17-18".
+
+The layout still (10:50.83) and the Shuttles' side-panel floor (#484, 11:18.83) were left out. They are plans with many
+figures, and the cut has room for one safety shot.
+
+### Length
+
+The walk-round adds 11.5 s (12.0 s, less a 0.5 s dissolve). Waste starts 1 s later (after the person reaches the
+vacuum) and the finale 2 s later (into the time-lapse), so the cut grows by 8.5 s, from 3:37 to 3:46. Trimming more
+was tried and undone. Taking coupling, safety and scaleup to 10 s each brought the cut to 3:43, but it left 9 s
+between two chapter stamps. YouTube makes chapters only if every one is at least 10 s, so it would have dropped them
+all. Every shot is 11 s or more, as in the last edition. The alloy route's shots keep the recipe's times (prep's
+corrected), and none was trimmed into its action.
+
+### The shots
+
+| # | In the cut | Round 18 (or source) | Caption |
+|---|---|---|---|
+| 1 | 0:00 | [21:14](https://youtu.be/ivSOQAFFWHM?t=1274) | powder-doser's chain carousel v5 · A&D HR-202i balance · Specac Atlas Autotouch 15T vacuum press |
+| 2 | 0:15 | [30:20](https://youtu.be/ivSOQAFFWHM?t=1820) | AMAZEMET rePowder ultrasonic atomizer, cut open for the pour |
+| 3 | 0:27 | [49:28](https://youtu.be/ivSOQAFFWHM?t=2968) | Retsch AS 200 sieve shaker, in a downdraft enclosure |
+| 4 | 0:39 | [54:14](https://youtu.be/ivSOQAFFWHM?t=3254) | Rigaku MiniFlex benchtop powder XRD, its housing drawn see-through |
+| 5 | 0:52 | [1:01:55](https://youtu.be/ivSOQAFFWHM?t=3714) | Instron 68FM-100 · 3119-608 environmental chamber · AVE 2 video extensometer |
+| 6 | 1:04 | [1:06:41](https://youtu.be/ivSOQAFFWHM?t=4001) | LECO PX500 grinder-polisher and its magazine of pre-loaded discs |
+| 7 | 1:15 | [1:09:06](https://youtu.be/ivSOQAFFWHM?t=4146) | Hitachi TM4000PlusII tabletop SEM · Oxford Instruments AZtecOne EDS |
+| 8 | 1:27 | [2brsz-90seg, 5:29 and 8:17](https://youtu.be/2brsz-90seg?t=497), real | AMAZEMET rePowder, 27 Oct 2026: 630 bronze molten, then atomizing; with 28 Oct's run, 1,015 g sieved under 250 µm from 1,938 g charged (DAL PR 286) |
+| 9 | 1:37 | [39:32](https://youtu.be/ivSOQAFFWHM?t=2371) | The arm swaps rePowder's ultrasonic plate: the old one off its M8 stud, a W-coated plate on (#353) |
+| 10 | 1:48 | [4:14](https://youtu.be/ivSOQAFFWHM?t=254) | Stäubli CombiTac dock: power, Ethernet, air, N2 and chilled water mate in a set order; each powered tray has a UPS |
+| 11 | 1:59 | [9:01](https://youtu.be/ivSOQAFFWHM?t=540) | Amerex B570 Class D extinguishers, 30 lb of Super D: on every MiR250 in an 811 bracket, and at each powder station |
+| 12 | 2:09 | [9:48](https://youtu.be/ivSOQAFFWHM?t=587) | **New:** eighteen safety topics in one floor layout: exits, the gas bank, Class D posts and kits, the chemical corner, the visitor bay |
+| 13 | 2:21 | [1:26:37](https://youtu.be/ivSOQAFFWHM?t=5196) | Unit 3 squeegees the floor on a Nilfisk CFM 118EXP explosion-proof vacuum's hose, then its camera checks the colour |
+| 14 | 2:31 | [1:30:18](https://youtu.be/ivSOQAFFWHM?t=5418) | A person changes the 118EXP's liner: sealed in place, lifted out to the Al-family pail |
+| 15 | 2:42 | [1:20:43](https://youtu.be/ivSOQAFFWHM?t=4843) | EOS M 400-4: four lasers on one 400 x 400 mm build, two Sentinel-1 antenna brackets after RUAG's case study |
+| 16 | 2:52 | [twin 9:16](https://youtu.be/Ty6njW-GF74?t=556) | From day 161 the run's own bookings move the 3-D lab (seed 1 of 16) |
+| 17 | 3:03 | [twin 14:18](https://youtu.be/Ty6njW-GF74?t=858) | Copper 1.5-2.1x sooner in the automated lab with the funnel, 2x or more with BOFN or pKGFN; aluminium's first target a tie |
+| 18 | 3:14 | [twin 18:20](https://youtu.be/Ty6njW-GF74?t=1100) | The same 45 tray positions: 3,029 sq ft in the vertical lab against 6,192 laid out flat for robots |
+| 19 | 3:24 | [1:32:25](https://youtu.be/ivSOQAFFWHM?t=5545) | The whole lab at speed, month by month, ending on the long-form's own "first year" card |
+
+### What it says, and what it doesn't
+
+As in the 2026-11-28 edition (below): only shot 8 is real, the twin's figures are round 5's like-for-like ones with
+the ties shown as ties, and the description gives DAL's status and PR #410's answer. Three things are updated:
+
+- **DAL** (read 2026-12-01): no atomizer run since 13 Nov. The collection cup (DAL #269) is still open, and a lab-built
+  cup is designed in DAL PR 302, with nothing ordered or cut yet.
+- **Twin round 6:** its tier-1 rows landed on PR #427 on 29 Nov, but no results are written up. The end card and the
+  description say so instead of "running".
+- **The safety batch** is described as a design, not an installation.
+
+### How it was made
+
+- **Fetched through the CubXL Pi** over an SSH SOCKS tunnel, capped at 1.2 MB/s, with nothing installed or written on
+  the Pi. It took about 100 MB of 720p and 1080p segments:
+  - round 18's windows;
+  - round 16's for the check;
+  - the walk-round's whole 115 s, to choose from;
+  - the twin's three.
+- **Round 18 had been on YouTube for 12 minutes** when this run started, and YouTube was still processing it at 17:38
+  UTC. Its first upload of the same round, NZ3JGQmEdEU, was used to choose the walk-round's excerpt meanwhile. That
+  clip is the same in both: five frames compared differ by 0.0. Every frame in the cut is from ivSOQAFFWHM, fetched
+  once it was ready (17:43).
+- Cut, banded and joined as the 2026-11-28 edition was (below).
+
+### Rebuilding it
+
+```bash
+cd vertical-lab
+ssh -D 127.0.0.1:1080 -N -f "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME"   # or any lab Pi this run can reach
+pip install "yt-dlp[default]"                                         # node is the JS runtime here
+python3 highlight.py fetch --was --rate 1200K  # into $HIGHLIGHT_CACHE (default /tmp/vertical_lab_highlight); --was: round 16's too
+python3 highlight.py framecheck                # check/framecheck.json and its sheet
+python3 highlight.py sheets                    # 1 fps contact sheets of each window
+python3 highlight.py bandscan                  # each band_top should cover the long-form's band
+python3 highlight.py build                     # out/highlight/2026-12-01/
+python3 highlight.py upload --privacy unlisted # refuses a file already uploaded, or a description over 5,000 bytes
+```
 
 ## The 2026-11-28 edition: the alloy route, the real atomizer, what's new, the twin
+
+Superseded by the 2026-12-01 edition (above), which is the same cut from round 18 plus the safety batch. Its script is
+[`highlight.py` at b30f836](https://github.com/vertical-cloud-lab/byu-vcl/blob/b30f836/vertical-lab/highlight.py).
+Asked for on PR #390 (2026-11-28, https://github.com/vertical-cloud-lab/byu-vcl/pull/390): "can we get this updated
+with the most recent vertical lab progress across all of this repo (see all issue and PR comments via gh API) and DAL
+(if applicable)? Re-uploaded to YouTube. Public with notify subscribers."
 
 - The cut: [`out/highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4`](../out/highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4),
   3:37, 1280 × 720 at 30 fps, silent, 18 shots, a YouTube chapter for each. On YouTube, **public, subscribers
@@ -142,7 +333,8 @@ and its outputs stay where they were, in [`out/highlight/`](../out/highlight/).
 - The stills: [`out/highlight/2026-11-28/stills/`](../out/highlight/2026-11-28/stills/), one 1280 × 720 PNG per shot,
   each the cut's own frame with its band; [`highlight_sheet.png`](../out/highlight/2026-11-28/highlight_sheet.png)
   puts them side by side.
-- The script: [`highlight.py`](../highlight.py) (`fetch`, `sheets`, `bandscan`, `build`, `upload`).
+- The script: [`highlight.py` at b30f836](https://github.com/vertical-cloud-lab/byu-vcl/blob/b30f836/vertical-lab/highlight.py)
+  (`fetch`, `sheets`, `bandscan`, `build`, `upload`); the file on the branch now builds the 2026-12-01 edition.
 
 ### What "the most recent progress" was, and where it came from
 
@@ -237,7 +429,8 @@ python3 highlight.py build                     # out/highlight/2026-11-28/
 python3 highlight.py upload --privacy public --notify     # refuses a file already uploaded
 ```
 
-A shot's times are its `t0`/`t1` in `SHOTS`, in seconds of its source; `still` picks its still.
+With `highlight.py` as it was at b30f836 (the file now builds the 2026-12-01 edition). A shot's times are its
+`t0`/`t1` in `SHOTS`, in seconds of its source; `still` picks its still.
 
 ## The first edition: round 15's alloy route (2026-11-25)
 
