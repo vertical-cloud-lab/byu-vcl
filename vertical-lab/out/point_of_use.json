@@ -962,10 +962,10 @@
   {
    "group": "building work",
    "item": "Tempered water: a dedicated electric storage heater, about 120 gal at 140 F with 18 kW of recovery, for one shower's 15 min at a time",
-   "need": "required in effect: the three G1902s need 300 gal of 85 F water in 15 min, about 117 gal of it 140 F (ours); a building's domestic heater won't do. A tankless unit would need about 100 kW for 20 gpm in a Utah winter (Eemax's 41 kW shower unit gives about 14 F of rise at 20 gpm)",
+   "need": "required in effect: one G1902's shower needs 300 gal of 85 F water in 15 min, about 117 gal of it 140 F (ours); a building's domestic heater won't do. A tankless unit would need about 100 kW for 20 gpm in a Utah winter (Eemax's 41 kW shower unit gives about 14 F of rise at 20 gpm)",
    "count": 1,
    "where": "the mechanical room, nearest the west end",
-   "services": "a 480 V circuit of about 25 A; cold water in",
+   "services": "a 480 V three-phase circuit of about 25 A; cold water in",
    "unit_usd": 9000.0,
    "vendor": "a plumbing contractor",
    "url": "",

@@ -95,14 +95,14 @@ overhead hidden (cable trays, lights, the roof steel, the argon line). Drawn on 
 
 | Rule | Value | Source |
 | --- | --- | --- |
-| Reach | No more than 10 s; "the average person covers a distance of approximately 55 feet in 10 seconds" (16.8 m) | ANSI/ISEA Z358.1-2014 (R2020), 4.5.2 and Appendix B5, as ISHN and ILPI reproduce it. 2014 (R2020) is still the current edition |
+| Reach | No more than 10 s; "the average person covers a distance of approximately 55 feet in 10 seconds" (16.8 m) | ANSI/ISEA Z358.1-2014 (R2020) and its Appendix B5, as ISHN and ILPI reproduce them. 2014 (R2020) is still the current edition |
 | Same level, clear path | "on the same level as the hazard and the path of travel shall be free of obstructions that may inhibit its immediate use" | same |
 | Doors | "A door is considered to be an obstruction. Where the hazard is not corrosive, one intervening door can be present so long as it opens in the same direction of travel ... and the door is equipped with a closing mechanism that cannot be locked" | Appendix B5 (2004 wording, via ILPI). It is in the informative appendix |
 | Strong acids and caustics | "immediately adjacent to the hazard" (pH ≤ 1 or ≥ 12) | Minnesota DLI, on Appendix B. Read here as a walk of 3 m or less, as `safety_other.py` does |
 | Corrosives in general | "suitable facilities for quick drenching or flushing of the eyes and body shall be provided within the work area for immediate emergency use" | OSHA 29 CFR 1910.151(c) |
-| Flow | Shower 20 gpm for 15 min; eyewash 0.4 gpm; eye/face wash 3 gpm. A combination unit must deliver both at once | Z358.1 4.1.2, 5.1.6, 7.4.4 (Guardian's checklist) |
-| Temperature | "tepid": 60-100 F | Z358.1 4.5.6, 5.4.6; Appendix B6 |
-| Upkeep | Plumbed units "activated weekly for a period long enough to verify operation and ensure that flushing fluid is available"; "inspected annually"; self-contained units serviced as the maker says | Z358.1 4.6.2, 4.6.5 |
+| Flow | Shower 20 gpm for 15 min; eyewash 0.4 gpm; eye/face wash 3 gpm. A combination unit must deliver both at once | Z358.1 (ISHN); Guardian's checklist (sections 5.1.6, 6.1.6, 6.4.5; 4.5.5, 7.4.4) |
+| Temperature | "tepid": 60-100 F | Z358.1; Guardian's checklist (7.4.5; Appendix B6) |
+| Upkeep | Plumbed units "activated weekly for a period long enough to verify operation and ensure that flushing fluid is available"; "inspected annually"; self-contained units serviced as the maker says | Z358.1 (ISHN) |
 | Drains | "not required unless special hazards are noted" | Minnesota DLI |
 | Drench hoses | They "support plumbed and self-contained emergency eyewash and shower stations, but cannot replace them". Guardian rates its two-head hoses to Z358.1 "as both an eyewash and a drench hose" (0.4 gpm), not as an eye/face wash | Guardian |
 
@@ -147,7 +147,7 @@ the MiR250s' aisle within its length. Walking round its ends doesn't count.
 | --- | --- | --- | --- | --- |
 | Fume hood (kept from PR #318) | Combination shower and eyewash, Guardian G1902 | Plumbed, a G6040 mixing valve, a floor drain | West of the hood, 1.2 m from it | Weck's and the waste station: a strong caustic, immediately adjacent. Also the machining cell (4.0 m), the DED (4.1 m) and the rePowder's front (5.4 m) |
 | East end (PR #318's ICP-MS spot, now unconditional) | G1902 | Plumbed, G6040, drain | (11,015, −5,750), south-east, beyond the aisle's end | The east half without crossing the aisle: MIDI 5.4 m, packaging 3.6 m, Shuttle 2's opening 8.7 m, wire EDM 4.7 m. The ICP-MS hood (0.9 m) if it is built |
-| **West end (new)** | G1902 | Plumbed, G6040, drain | (−11,683, −1,700), against rack W, north of the aisle, out of every lane | The north row's west half and the EOS without crossing the aisle: glovebox 3.9 m, powder point 7.2 m, sieving 9.6 m, Shuttle 1's opening 11.6 m, EOS 8.5 m. It is 4.4 m from the glovebox's tape and 7.2 m from the powder point, so its water lands away from open powder |
+| **West end (new)** | G1902 | Plumbed, G6040, drain | (−11,683, −1,700), against rack W, north of the aisle, out of every lane | The north row's west half and the EOS without crossing the aisle: glovebox 3.9 m, powder point 7.2 m, sieving 9.6 m, Shuttle 1's opening 11.6 m, EOS 8.5 m. Its 36 in floor square is 2.9 m from the glovebox (sealed; powder goes through its antechamber) and 4.4 m from the powder point, with a drain under it |
 | Sink, powder area's clean side (new) | Hand-wash sink, knee valve, Guardian G5022 two-head deck drench hose | Plumbed, a G6020 mixing valve for the hose | (−11,783, −3,000), the west strip, rack W | The SDS's hand and face wash after powder, No. 32's last step. The hose is a Z358.1 eyewash per Guardian and supplements the G1902 beside it |
 | Sink, people's door (new) | Same | Plumbed | (4,300, −12,800), south wall | Hands washed on the way out; a hose for a hand splash |
 | Eyewash bottles (new) | Two-bottle personal station | None (bottles by date) | Shuttle 1's east side at the gap's mouth, 1.1-1.5 m up | A first flush at either opening while walking to a G1902 (2.2 and 2.1 m away). Supplemental only |
@@ -265,10 +265,10 @@ agent: whether Met-L-X, Super D or Lith-X is listed for aluminium powder.
 - **An SDS station:** a QR code to the SDS folder on each board.
 - **Shower flow alarms,** in §1.5.
 - **Tempered water,** in §6.
-- **Cylinder restraints** for the argon manifold: chains are in `setup_lab`'s manifold; the seismic bracing is in
-  `facility/zoning-and-safety.md`.
+- **Cylinder restraints** for the argon manifold: every cylinder chained (IFC 5303.5.3, in `facility/zoning-and-safety.md`).
+  The model draws the cylinders without chains.
 - **No fire blankets.** Wrapping a person whose clothes carry burning aluminium powder can hold the fire against them,
-  and NFPA doesn't ask for blankets. Use Class D agent or the shower, never water on the powder itself.
+  and nothing here requires one. Use Class D agent or the shower, never water on the powder itself.
 - **Not modelled, and for the building:** exit signs, emergency lighting, fire alarm pull stations and the sprinklers
   (`facility/zoning-and-safety.md`).
 
@@ -330,8 +330,8 @@ because #344's footprint puts the offices and support rooms south of the lab flo
 
 **The FR question.** The AlSi10Mg SDS asks for antistatic garments, and the lab's three Portwest AS10 coats meet EN
 1149-5 (Portwest also lists EN 61340-5-1). EN 61340-5-1 itself "does not apply to ... flammable liquids, gases, and
-powders": for dust, EN 1149-5 is the standard. The AS10s are 65 % polyester, and polyester melts. NFPA 660 (2025),
-which absorbed NFPA 484, says at 8.3.2 that procedures "shall address personal protective equipment (PPE), including
+powders": for dust, EN 1149-5 is the standard. The AS10s are 65 % polyester, and polyester melts. NFPA 660, whose
+2025 edition absorbed NFPA 484, says at 8.3.2 of its second draft that procedures "shall address personal protective equipment (PPE), including
 flame-resistant garments, in accordance with the workplace hazard assessment". NFPA 484-2015 (5.3.3.1, via an
 unofficial preview) said: "Primary PPE for dust flash fires shall include flame-resistant garments".
 - **So the bill budgets an FR-and-antistatic coverall for powder work:** Portwest UFR21, EN 1149-5 and ASTM F1506.
@@ -404,7 +404,7 @@ from `safety.md` so the total is whole. The building work is our estimate, and a
 | EMERGENCY SHOWER / EYE WASH sign, aluminium, 10 x 14 in (for the sinks and the bottles; each G1902 comes with its own) | Required: ANSI/ISEA Z358.1-2014 (R2020) 'a highly visible sign'. | 3 | over each sink, over the bottles | none | $31.61 | $95 | [Airgas](https://www.airgas.com/product/Safety-Products/Area-Protection/Safety-Signs/p/A81MFSD550VA) (snippet) |
 | Eyewash inspection tags, pack of 25 | Required in effect: ANSI/ISEA Z358.1-2014 (R2020) weekly activation, annual inspection (the tag is the record). | 1 | one per unit | none | $44.00 | $44 | [Uline](https://www.uline.com/BL_1411/Eyewash-Station-Inspection-Tags) (published) |
 | **building work** | | | | | | | |
-| Tempered water: a dedicated electric storage heater, about 120 gal at 140 F with 18 kW of recovery, for one shower's 15 min at a time | Required in effect: the three G1902s need 300 gal of 85 F water in 15 min, about 117 gal of it 140 F (ours); a building's domestic heater won't do. A tankless unit would need about 100 kW for 20 gpm in a Utah winter (Eemax's 41 kW shower unit gives about 14 F of rise at 20 gpm). | 1 | the mechanical room, nearest the west end | a 480 V circuit of about 25 A; cold water in | $9,000 | $9,000 | a plumbing contractor (estimate) |
+| Tempered water: a dedicated electric storage heater, about 120 gal at 140 F with 18 kW of recovery, for one shower's 15 min at a time | Required in effect: one G1902's shower needs 300 gal of 85 F water in 15 min, about 117 gal of it 140 F (ours); a building's domestic heater won't do. A tankless unit would need about 100 kW for 20 gpm in a Utah winter (Eemax's 41 kW shower unit gives about 14 F of rise at 20 gpm). | 1 | the mechanical room, nearest the west end | a 480 V three-phase circuit of about 25 A; cold water in | $9,000 | $9,000 | a plumbing contractor (estimate) |
 | Plumbing runs: hot and cold (or tempered) water to each fixture, drains for the sinks | Required for the fixtures above. | 5 | three G1902s, two sinks (the hood's G1902 is already in PR #318's plan, unpriced there) | from the mechanical room, down from the roof steel as safety_other draws it; never over powder | $2,500 | $12,500 | a plumbing contractor (estimate) |
 | The e-stop network: a safety relay, cable to each station, wiring into the MiR250s' and machines' stop circuits | Recommended: facility/zoning-and-safety.md 'one emergency-stop network across the floor'; ANSI/A3 R15.06 and R15.08 risk assessments; a local, hard-wired stop a remote user can't override. | 1 | a panel by the door; cable in the trays | 24 VDC, safety-rated inputs | $2,750 | $2,750 | an electrical contractor (estimate) |
 | **fire** | | | | | | | |
@@ -464,7 +464,7 @@ from `safety.md` so the total is whole. The building work is our estimate, and a
 | Laser safety eyewear, OD 9+ at 950-1000 nm and OD 10+ at 1000-1550 nm (Phillips Safety KG5+ 9014) | Required for service with the beam reachable: ANSI Z136.1 (eyewear labelled with OD and wavelength); the LSO's. The vendors' field engineers bring their own. | 2 | kept by the LSO | none | $290 | $580 | [Phillips Safety](https://phillips-safety.com/shop/laser/laser-safety-glasses/kg5-glass-filters/kg5-laser-safety-glasses-9014-2/) (published) |
 | Earplug dispenser (Howard Leight LS-500) and a 500-pair refill; 2 earmuffs (Peltor Optime 105) | Recommended until a noise survey: OSHA 1910.95(c) at 85 dBA (8 h TWA); no published figure for a Haas ST-10; open blow guns 'in excess of 100 dBA' (EXAIR). Ours: an engineered blow-off nozzle (and 1910.242(b)'s 30 psi). | 1 | the machining board | none | $462 | $462 | [Uline](https://www.uline.com/Product/Detail/H-5103/Earplug-Dispensers/Leight-Source-LS-500-Earplug-Dispenser) (published) |
 
-**Total: about $125,180**, of which $56,704 is already in PR #318's safety bills (the Class D units, the ABC units, the O2 monitors) and **$68,476 is new here**. By group: emergency water $24,002; building work $24,250; fire $58,184; spills and first aid $6,387; robots and signs $2,655; PPE and gowning $9,703. For ten alloys a day, where the PPE that scales with people grows, about $131,080. The building work, about a fifth of it, is our estimate.
+**Total: about $125,180**, of which $56,704 is already in PR #318's safety bills (the Class D units, the ABC units, the O2 monitors) and **$68,476 is new here**. By group: emergency water $24,002; building work $24,250; fire $58,184 (all but the sand bins' $1,480 carried); spills and first aid $6,387; robots and signs $2,655; PPE and gowning $9,703. For ten alloys a day, where the PPE that scales with people grows, about $131,080. The building work, about a fifth of it, is our estimate.
 
 ## 6. For PR #344: what changes in the building's requirements
 
@@ -477,7 +477,7 @@ in:
 > each end of the floor) and two hand-wash sinks with drench hoses (the powder exits and the door), all on **tempered
 > water** (ANSI Z358.1: 60-100 F). One shower runs 20 gpm for 15 minutes, 300 gal at 85 F, about 117 gal of it 140 F
 > water, so the units need a **dedicated heater of about 120 gal at 140 F** with 18 kW of recovery and a 480 V circuit
-> of about 25 A. A tankless unit for 20 gpm would need about 100 kW in a Utah winter. Add **a floor drain under each
+> of about 25 A, three-phase. A tankless unit for 20 gpm would need about 100 kW in a Utah winter. Add **a floor drain under each
 > shower** (three), trenched to the sanitary line: ANSI doesn't require them, but 1,100 L landing near metal powder
 > needs somewhere to go. Add **drains at the two sinks**. Weekly activation adds a few hundred litres a week. Bring
 > **no water line over a powder station or the Shuttles' powder trays**: drops come down from the roof steel at each

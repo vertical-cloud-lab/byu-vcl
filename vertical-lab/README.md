@@ -340,6 +340,24 @@ the write-up is in [`notes/safety.md`](notes/safety.md#the-other-safety-assets-o
 | --- | --- |
 | ![](out/safety_other_plan.png) | ![](out/safety_other_lab.png) |
 
+### Point-of-use safety and PPE: how many, where, what they cost (#452)
+
+Sterling (#452, 2026-12-01): "I don't think the design has eyewash stations, safety showers, etc. in the right places,
+and I'm not sure how many we'd need." [`notes/point_of_use.md`](notes/point_of_use.md) re-checks the emergency water on
+the round-16 floor ([`point_of_use.py`](point_of_use.py)).
+- **What was wrong:** the hood's G1902 already reached every work point within ANSI's 10 s (12.4 m at most). But it was
+  the only unit on the floor, and seven of the fourteen work points reached it only by crossing the MiR250s' aisle.
+- **What's added:**
+  - a third G1902 at the west end, and the east one built in any case;
+  - two hand-wash sinks with Guardian drench hoses (No. 18);
+  - an eyewash-bottle station between the Shuttles;
+  - the PPE boards, and ESD coat stands with tacky mats at four powder boundaries (No. 32);
+  - spill kits, dry-sand bins, first aid, an AED, five e-stops on one network, a crossing.
+- **The bill and the note for #344:** about $68,000 new, with a vendor link for each row, and a note for PR #344's
+  `needs.md` (tempered water, three floor drains). `VLAB_POINT_OF_USE=0` leaves the props out.
+
+![The lab from above with ANSI's radii](out/point_of_use_top.png)
+
 ## Round 14 (A): the lab, the VLM and its services (2026-11-20)
 
 Sterling's notes on round 12's video, handed to run A of four (the lab, the VLM and its services; B, C and D took the
