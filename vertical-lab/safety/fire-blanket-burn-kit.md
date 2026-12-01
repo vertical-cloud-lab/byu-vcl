@@ -34,8 +34,8 @@ floor options of 3,000 to 10,000 ft²
 - **A fire blanket and a hydrogel burn kit at each,** hung on the Class D post #318 already stands there
   (`out/safety.json`), so each station has one fire point: four posts for round 11 (the Shuttles share one), six with
   the EOS and the Meltio cell (one new post).
-- **The water conflict, resolved by place and by order.** Water on the *person* is fine: the powder's own SDS says to wash
-  skin with soap and water. Water on *powder, a metal fire or molten metal* is not. So:
+- **The water conflict, resolved by place and by order.** Water on the *person* is fine: the powder's own SDS says to
+  wash skin with soap and water. Water on *powder, a metal fire or molten metal* is not. So:
   - **at the hot work:** sealed gel dressings only, no free water;
   - **water in one place:** a cold-water hand spray on the fume hood's shower, which #318 already put on the side away
     from the powder. It is 2.3-2.8 m from the DED and 4.5 m or more from every other powder machine, and **4.3-11.7 m
@@ -52,7 +52,8 @@ floor options of 3,000 to 10,000 ft²
   floor means closing up and cleaning around the powder first. Better: take the part to a designated hot-work area (a
   walled workshop in 6,000 ft² or more; on campus for 3,000 ft²) or use cold methods.
 - **About $4,300-5,300 for round 11 and $5,400-6,400 with the scale-up,** mostly the burn kits, the cooling point's
-  plumbing and the welding blankets. Upkeep is a few minutes a month, added to the Class D units' monthly check, and dressings replaced on expiry.
+  plumbing and the welding blankets. Upkeep is a few minutes a month, added to the Class D units' monthly check, and
+  dressings replaced on expiry.
 
 ## 1. What's already settled
 
@@ -104,9 +105,9 @@ suitable for a person (§7). Three points for training and the sign:
 
 **What the burn kit is: sealed hydrogel dressings and nothing that spills.** Gel dressings cool and cover a burn when
 running water isn't at hand, but they are "not as effective as cool running water" (ANZBA) and the evidence for them
-"is limited" (British Burn Association). The kit at each station holds gel
-dressings in hand, arm and face sizes, a burn sheet, non-adherent pads, gloves, and the card in §4. The larger burn
-station at the cooling point adds cling film and a foil blanket (cooling a big burn chills the person).
+"is limited" (British Burn Association). The kit at each station holds gel dressings in hand, arm and face sizes,
+gauze, gloves and the card in §4. The larger burn station at the cooling point adds a 36 × 30 in burn wrap, cling film
+and a foil blanket (cooling a big burn chills the person).
 
 **Where: on the station's Class D post.** #318 placed each post outside its station's own powder area, seen from the
 aisle and clear of every dock and lane ([`notes/safety.md`](../notes/safety.md#where-each-unit-stands-a-search-not-a-guess)).
@@ -133,16 +134,16 @@ of this set.
 **The two rules collide only if they share a place.** Burns want cool running water, soon and for a long time: 20
 minutes, within 3 hours (British Burn Association; ANZBA, best within the first hour); "cooled immediately,
 preferably with clean running water", for 5 to 20 minutes (AHA and Red Cross, 2024); at least 10 and ideally 20, and
-not over 40 for fear of hypothermia (Red Cross, 2019). Aluminium powder wants none: it makes
-hydrogen with water (H261), water spreads a metal fire (SDS §5.2; AA F-1 p. 7), and water under molten metal flashes to
-steam (zoning §3). But the powder's own first aid for skin is soap and water (SDS §4.2): water on a person is fine. The
+not over 40 for fear of hypothermia (Red Cross, 2019). Aluminium powder wants none: it makes hydrogen with water
+(H261), water spreads a metal fire (SDS §5.2; AA F-1 p. 7), and water under molten metal flashes to steam (zoning
+§3). But the powder's own first aid for skin is soap and water (SDS §4.2): water on a person is fine. The
 hazard is water reaching powder, a metal fire or a melt. So keep the water in one place away from them, and keep the
 order:
 
 1. **Stop the burning.** Stop, drop and roll; the fire blanket. Never water on burning metal or powder.
 2. **Leave the powder area and the hot work.** Walk to the cooling point. A gel dressing is for the walk only if it is
    long or help is slow; it doesn't replace the water.
-3. **Brush powder off dry,** never with compressed air (SDS §8). Take off contaminated clothing, rings and watches,
+3. **Brush powder off dry,** never with compressed air (SDS §8.2). Take off contaminated clothing, rings and watches,
    but leave molten or stuck clothing in place (BBA).
 4. **Cool the burn under cool running water for 20 minutes.** No ice or iced water. Keep the rest of the person warm.
 5. **Cover it** with loose strips of cling film (not round a limb, not on the face) or a non-adherent pad (BBA). Get
@@ -169,11 +170,11 @@ order:
   | Meltio cell (scale-up; its door not modelled) | 11.7 m (38 ft) | 10 s |
 
 - **A hand spray, not the drench.** The drench is 20 gpm for the whole body, and its mixing valve holds 85 °F
-  (`notes/safety.md`): tepid for a 15-minute eyewash, but the guidance asks for cool tap water. A hand spray on its own **cold**
-  feed, teed off before the mixing valve, aims cool water at the burn alone, and drains to the same floor drain. Add a
-  folding stool and the burn station cabinet on the column, both out of the 32 in spray square.
-- **The water stays on the clean side.** The spray reaches no machine; the drain takes it, not the floor towards the
-  DED. #464 should count this drain among its wet places.
+  (`notes/safety.md`): tepid for a 15-minute eyewash, but the guidance asks for cool tap water. A hand spray on its
+  own **cold** feed, teed off before the mixing valve, aims cool water at the burn alone, and drains to the same floor
+  drain. Add a folding stool and the burn station cabinet on the column, both out of the 32 in spray square.
+- **The water stays on the clean side.** The spray reaches no powder machine; the drain takes it, not the floor
+  towards the DED. #464 should count this drain among its wet places.
 
 **What doesn't change:** the only open water at a hot station stays tray F's quench tank, on a tray with no powder.
 No wet cloths, spray bottles or water to cool hot parts at any powder station: hot parts cool on the landing plates (§5).
