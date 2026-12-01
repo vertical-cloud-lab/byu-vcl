@@ -2,9 +2,9 @@
 
 ![The empty lab filling up, area by area](populate.gif)
 
-[`populate.mp4`](populate.mp4) (86 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
+[`populate.mp4`](populate.mp4) (89 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
 built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
-of 30 November shows: **297 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
+of 30 November shows: **313 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
 photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
 from: <b>blue</b> for CAD that already existed (the lab's repos or the vendor's), <b>green</b> for a model made for
 this pass. The counter at the top right keeps the tally.
@@ -15,7 +15,7 @@ this pass. The counter at the top right keeps the tally.
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four walk frames beside the model from about the same spot |
 | [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
-| [`assets.png`](assets.png) | One tile for each of the 86 kinds of asset behind the 297 objects, with its source |
+| [`assets.png`](assets.png) | One tile for each of the 88 kinds of asset behind the 313 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
@@ -34,6 +34,17 @@ added, and the cartons and bags are boxes and pillows of the right size and colo
 
 ## The assets
 
+| Area | Objects | From existing CAD | What's there |
+| --- | --- | --- | --- |
+| The atomizer enclosure | 68 | 7 | The rePowder, three gas cylinders, the ATEX vacuum, the heat exchanger with the AirGradient on it, the consumables desk and its cartons, the prep table with the doser, balance and vials, a second work table, chairs, cabinet, bins |
+| The PiPER corner | 55 | 4 | The arm cell on its pine table (PiPER, A1 mini, AMS lite and the mock deck inside), the H2D and its bench, the AprilTag bench, two cabinets, the transformer |
+| By the entrance | 23 | 0 | The table with the analytical balance, the ladder, a pile of shipping cartons, coats, cardboard tubes, the 5-gallon jug |
+| The L-desk corner | 70 | 4 | The OT-2, the CubXL and EZstat Pro, the lab PCs, every bottle and box on the open shelves, the things on run A, chairs and stools |
+| In front of the whiteboard | 39 | 1 | Two black-top benches on open wood shelves, the second A1 mini, cartons, printed parts and everything on their shelves, the big bin, the Class D extinguisher |
+| The island | 38 | 0 | The double bench with its raised shelf, what's on both tops and under the shelf, the blue and black cabinets, chairs, stools, the cable ramp |
+| The sink counter | 20 | 0 | Tools, tape, wipes and a phone on the counter; the chair and two bins by door 154-2 |
+| **All** | **313** | **16** | plus 19 built-ins (counters, desks, shelves, whiteboards, the shutter, signs) |
+
 ![Every kind of asset](assets.png)
 
 **Existing CAD, used where it exists.** Before modelling anything, every branch of byu-vcl, digital-alloy-lab,
@@ -49,8 +60,8 @@ CAD and mesh files, 3,272 of them distinct. The scene reuses these:
 | Powder doser | powder-doser's full assembly (auger, servos, mounting plate) | [powder-doser `cad/full-assembly`](https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly) |
 | AprilTag cube collar | robot-arms' printed tag cube, white and black parts | [robot-arms `AprilTags/Tag Cubes`](https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes/print) |
 
-38 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the enclosure,
-the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 243 are new parametric models in
+37 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the enclosure,
+the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 260 are new parametric models in
 [`../scene/assets.js`](../scene/assets.js) (bottles, jugs, cartons, bags, tools, chairs, stools, benches, bins,
 cables, printed parts…). Each takes the size and colour of the one object it stands for, so no two cartons or
 bottles are the same asset unless they are the same in the room.
