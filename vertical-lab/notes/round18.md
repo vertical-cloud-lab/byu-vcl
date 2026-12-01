@@ -64,7 +64,7 @@ The clips' own audits, as they rendered (collide.py's strict rules, every frame 
 | bay cameras | 358 | 0 | 0 | |
 | base cameras, VLM half | 289 | 0 | 0 | |
 | maintenance | 1,513 | 0 | 0 | the person included |
-| the 9:22 clip | {{WF}} | | | |
+| the 9:22 clip | 1,425 | 0 | 0 | |
 
 **The bond-plate artifact.** collide.Movers takes any body whose top is within 6 mm of z = 0 as floor (`FLOOR_MM`).
 #485's bond plates are 3 mm, but `point_of_use.floor_meshes` (and `lab_props.add`) merge props by material, and the
@@ -157,3 +157,27 @@ unchanged bill gave round 17's totals to the cent.
   estimated from published integration day rates), the conductive aluminium containers (one US price; it needs a quote),
   Provo's permit fees (neighbouring schedules), and about a third of the hardware prices, read from search results where
   the shop refused automated reading.
+
+## 5. The long-form
+
+`longform.py` with `LONGFORM_HD_DIR=r18,r17,r16`: a clip comes from this round's renders (`out/r18/`, 12), else round
+17's (6: the set-up movie, the docking clips, chapter 2, the finale, the batch's walk, cut from round 17's video), else
+round 16's (37, cut from its video). Rounds 16's and 17's renders were git-ignored and went with their runners, so both
+long-forms were fetched back through the CubXL Pi (720p, itag 232, 750 kB/s a segment) and cut frame by frame
+(`r15_recover.py`, every count matched). `LONGFORM_RECOVERED_LIST` (new) gives each recovered folder the commit whose
+narration placed it, so a line over a recovered clip keeps that round's timing.
+
+- 1:32:52, 107 parts, 73 chapters, 83 narration lines (one changed: the checks chapter names round 18's table; heard back
+  by faster-whisper base.en and small.en, 0 words wrong). #484's plan is a new still in the safety chapter. The safety
+  card was shortened: its last line had been cut off.
+- On YouTube unlisted, subscribers not notified: [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU). It
+  supersedes round 17's [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA).
+- The audit table (`out/collisions/round18_table.png`) now names the round a recovered clip came from.
+- Before/after: `r18_compare.py` cuts round 16's frame from its stream on the stream's own timestamps (a plain seek on
+  the .ts landed 1.4 s late; the recovered clips were already cut on timestamps).
+
+## 6. The highlight (#390)
+
+Not touched. `r18_highlight_map.py` carries each of its shots from round 16's long-form to round 18's by sub-step (the
+same caption's same occurrence), and `safety/handoffs.md` lists the new times. One shot, `prep`, is matched by its
+on-screen caption: round 16's video used round 15's chapter 6 frames, whose sub-steps no committed file records.
