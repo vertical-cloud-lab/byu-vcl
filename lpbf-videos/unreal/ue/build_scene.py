@@ -376,24 +376,46 @@ def add_visibility_keys(binding, vis):
     return len(vis)
 
 
-PARAM_KEY_EXTRA = None
+PARAM_KEY_FORM = None
+
+
+def param_info(name):
+    """A material parameter's name as the struct Unreal 5.8's sections ask for (a global parameter, no layer)."""
+    info = unreal.MaterialParameterInfo()
+    info.set_editor_property("name", name)
+    info.set_editor_property("association", enum("MaterialParameterAssociation", "GLOBAL_PARAMETER"))
+    info.set_editor_property("index", -1)
+    return info
 
 
 def param_key(sec, kind, name, t, value):
-    """One scalar or colour parameter key. Unreal 5.8 added two required arguments, the material layer's name and
-    the asset's, to add_scalar_parameter_key and add_color_parameter_key (found 2026-12-01: 'required argument
-    layer_name (pos 4) not found'); both are empty for a plain material. Earlier versions take three arguments."""
-    global PARAM_KEY_EXTRA
+    """One scalar or colour parameter key on a component-material section. The call changed between engine
+    versions, so each form is tried once and the one that works is remembered:
+      0  (name, time, value)                        up to 5.6
+      1  (name, time, value, layer, asset)
+      2  (parameter info, time, value, layer, asset) 5.8.4: 'required argument layer_name (pos 4)' for form 0,
+                                                     then 'failed to convert parameter parameter_info' for form 1
+      3  (parameter info, time, value)
+    Layer and asset names are empty for a plain material."""
+    global PARAM_KEY_FORM
     fn = getattr(sec, "add_%s_parameter_key" % kind)
-    if PARAM_KEY_EXTRA is None:
+    forms = (lambda: fn(name, t, value), lambda: fn(name, t, value, "", ""),
+             lambda: fn(param_info(name), t, value, "", ""), lambda: fn(param_info(name), t, value))
+    if PARAM_KEY_FORM is not None:
+        forms[PARAM_KEY_FORM]()
+        return
+    err = None
+    for i, f in enumerate(forms):
         try:
-            fn(name, t, value)
-            PARAM_KEY_EXTRA = ()
-            return
-        except TypeError:
-            PARAM_KEY_EXTRA = ("", "")
-            note("parameter keys take a layer name and an asset name in this engine: passed empty")
-    fn(name, t, value, *PARAM_KEY_EXTRA)
+            f()
+        except Exception as e:
+            err = e
+            continue
+        PARAM_KEY_FORM = i
+        if i:
+            note("parameter keys: call form %d is the one this engine takes" % i)
+        return
+    raise err
 
 
 def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
