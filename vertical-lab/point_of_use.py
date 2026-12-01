@@ -454,18 +454,23 @@ def bom() -> list:
 
 
 def totals(rows) -> dict:
+    """The bill added up: all of it, what is already in PR #318's bills (carried), what is new here, by group; and the
+    total for ten alloys a day, where the PPE that scales with people changes."""
     by: dict = {}
-    tot = 0.0
-    req = 0.0
+    tot = carried = req = ten = 0.0
     for r in rows:
         if r.get("unit_usd") is None:
             continue
         v = r["count"] * r["unit_usd"]
         tot += v
+        ten += (r["ten_a_day"] if r.get("ten_a_day") is not None else r["count"]) * r["unit_usd"]
         by[r["group"]] = by.get(r["group"], 0.0) + v
+        if r.get("in_pr318"):
+            carried += v
         if r["need"].startswith("required"):
             req += v
-    return dict(total_usd=round(tot, 0), required_usd=round(req, 0),
+    return dict(total_usd=round(tot, 0), carried_from_pr318_usd=round(carried, 0), new_usd=round(tot - carried, 0),
+                rows_marked_required_usd=round(req, 0), ten_a_day_total_usd=round(ten, 0),
                 by_group={k: round(v, 0) for k, v in by.items()})
 
 

@@ -218,7 +218,8 @@ def top() -> str:
     hidden = 0
     for nm, act in sc.actors.items():
         b = act.GetBounds()
-        if b[4] > 2300.0 and sc.alpha.get(nm, 1.0) > 0.0:
+        drops = any(k in nm for k in ("argon line", "dock supply line"))     # overhead runs with drops to the floor
+        if (b[4] > 2300.0 or drops) and sc.alpha.get(nm, 1.0) > 0.0:
             sc.alpha[nm] = 0.0
             hidden += 1
     print(f"point_of_use top: {hidden} overhead actors hidden", flush=True)
