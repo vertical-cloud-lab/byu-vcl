@@ -24,6 +24,7 @@
     "pc"
   ],
   "opacity_scale": {},
+  "keyed_opacity": 0.6,
   "point_radius_mm": 0.8,
   "emissive_strength": 4.0,
   "specular": 0.5,

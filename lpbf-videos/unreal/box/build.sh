@@ -9,6 +9,8 @@
 #              render can sit side by side
 #   --relight  keep the level and its keys; redo only the light, the materials' look values and the render job
 #   --look     a look.json to use in place of the one cooked into the bundle
+#
+# LPBF_MATERIAL_KEYS=1 in the environment asks build_scene.py for the fade and colour keys (see its docstring).
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/common.sh"
 NAME="${1:?usage: build.sh NAME [options]}"; shift
@@ -28,4 +30,4 @@ done
 RES="$BUNDLES/$NAME/build_result$TAG.json"
 if [[ -e "$RES" ]]; then mv -f "$RES" "$RES.prev"; fi
 start "build_$NAME$TAG" "$LOGS/ue_build_$NAME$TAG.log" \
-  "$UE_ENV LPBF_BUNDLE='$BUNDLES/$NAME' LPBF_FRAMES='$FRAMES/$NAME$TAG' LPBF_LOG='$LOGS/build_$NAME$TAG.log' LPBF_TAG='$TAG' LPBF_STILLS='$STILLS' LPBF_RANGE='$RANGE' LPBF_RELIGHT='$RELIGHT' LPBF_LOOK='$LOOK' '$EDITOR' '$PROJ/Lpbf.uproject' -ExecutePythonScript='$UNREAL_DIR/ue/build_scene.py' $UE_FLAGS"
+  "$UE_ENV LPBF_BUNDLE='$BUNDLES/$NAME' LPBF_FRAMES='$FRAMES/$NAME$TAG' LPBF_LOG='$LOGS/build_$NAME$TAG.log' LPBF_TAG='$TAG' LPBF_STILLS='$STILLS' LPBF_RANGE='$RANGE' LPBF_RELIGHT='$RELIGHT' LPBF_LOOK='$LOOK' LPBF_MATERIAL_KEYS='${LPBF_MATERIAL_KEYS:-}' '$EDITOR' '$PROJ/Lpbf.uproject' -ExecutePythonScript='$UNREAL_DIR/ue/build_scene.py' $UE_FLAGS"

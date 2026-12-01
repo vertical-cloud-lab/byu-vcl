@@ -6,6 +6,8 @@
 #   bash chain.sh --watch            only keep the status file fresh (for a build or render started by hand)
 #
 #   --join1   after the last scene, join video 1's seven chapters (join_video1.sh) and encode nothing else
+#   --matkeys ask for the fade and colour keys (LPBF_MATERIAL_KEYS=1). If a build dies with them on, that build is
+#             done again without them, and the rest of the chain goes without them too.
 #
 # While it runs, and for as long as anything of ours is running, status.sh's screen is written every 15 s to
 # /outputs/lpbf/status.txt, and each step's start, end and exit code to /outputs/lpbf/timing.tsv (also in out/).
@@ -34,6 +36,7 @@ while [[ $# -gt 0 ]]; do
     --relight) RELIGHT=1; shift ;;
     --join1) JOIN1=1; shift ;;
     --watch) WATCH=1; shift ;;
+    --matkeys) export LPBF_MATERIAL_KEYS=1; shift ;;
     *) NAMES+=("$1"); shift ;;
   esac
 done
@@ -89,6 +92,18 @@ for NAME in ${NAMES[@]+"${NAMES[@]}"}; do
   ok="$(python3 -c "import json,sys; print(int(bool(json.load(open(sys.argv[1])).get('ok'))))" "$BUNDLES/$NAME/build_result$TAG.json" 2>/dev/null || echo 0)"
   cp -f "$BUNDLES/$NAME/build_result$TAG.json" "$PUB/build_result_$NAME$TAG.json" 2>/dev/null || true
   cp -f "$LOGS/build_$NAME$TAG.log" "$PUB/build_$NAME$TAG.log" 2>/dev/null || true
+  if [[ "$ok" != "1" && "${LPBF_MATERIAL_KEYS:-}" == "1" ]]; then
+    say "build $NAME$TAG did not finish (exit $rc) with the material keys on: building it again without them"
+    tail -n 150 "$LOGS/ue_build_$NAME$TAG.log" | cut -c1-400 >"$PUB/ue_build_$NAME${TAG}_matkeys_tail.txt" 2>/dev/null
+    export LPBF_MATERIAL_KEYS=0
+    t0="$(date +%s)"
+    bash "$HERE/build.sh" "$NAME" ${OPTS[@]+"${OPTS[@]}"} || { say "build.sh $NAME refused"; FAILED="build $NAME"; break; }
+    wait_for "build_$NAME$TAG"; rc=$?
+    timing rebuild "$NAME$TAG" "$t0" "$(date +%s)" "$rc"
+    ok="$(python3 -c "import json,sys; print(int(bool(json.load(open(sys.argv[1])).get('ok'))))" "$BUNDLES/$NAME/build_result$TAG.json" 2>/dev/null || echo 0)"
+    cp -f "$BUNDLES/$NAME/build_result$TAG.json" "$PUB/build_result_$NAME$TAG.json" 2>/dev/null || true
+    cp -f "$LOGS/build_$NAME$TAG.log" "$PUB/build_$NAME$TAG.log" 2>/dev/null || true
+  fi
   if [[ "$ok" != "1" ]]; then
     say "build $NAME$TAG did not finish (exit $rc): see build_result"
     grep -aE "Error:|Fatal|LogPython: Error" "$LOGS/ue_build_$NAME$TAG.log" | tail -n 60 | cut -c1-400 >"$PUB/ue_build_$NAME${TAG}_errors.txt" 2>/dev/null

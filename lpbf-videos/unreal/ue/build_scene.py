@@ -16,6 +16,11 @@ Environment
   LPBF_RELIGHT  1: keep the level, its actors and the Level Sequence as they are; redo only the light, the
                 materials' look values (specular, glow) and the render job. For trying a look without importing
                 every mesh again.
+  LPBF_MATERIAL_KEYS  1: add the record's opacity and colour keys (fades, colour changes) as material parameter
+                tracks. Off by default: on 5.8.4 the editor died with a memory fault in its Python layer a moment
+                after the first such keys went in (2026-12-01). With it off, a part that fades in is shown
+                half see-through (look.json's keyed_opacity) for the frames of its fade and solid after, and a
+                surface that changes colour keeps its first colour.
 
 What it makes, under /Game/Lpbf/<name>/:
   Meshes/       one StaticMesh per distinct mesh in the bundle
@@ -115,6 +120,7 @@ if os.environ.get("LPBF_LOOK"):
     with open(os.environ["LPBF_LOOK"]) as fh:
         LOOK = json.load(fh)
 RELIGHT = bool(os.environ.get("LPBF_RELIGHT"))
+MAT_KEYS = os.environ.get("LPBF_MATERIAL_KEYS", "") == "1"
 XS, CS = int(SC["xf_stride"]), int(SC["cam_stride"])
 ROOT = "/Game/Lpbf/%s" % NAME
 SHARED = "/Game/Lpbf/Shared"
@@ -317,7 +323,10 @@ def stage_materials():
         if e > 0:
             MEL.set_material_instance_vector_parameter_value(mic, "Emissive", unreal.LinearColor(r * e, g * e, b * e, 1.0))
         if tr:
-            MEL.set_material_instance_scalar_parameter_value(mic, "Opacity", float(m["opacity"] if m["opacity"] is not None else 1.0))
+            # opacity None: the record changes it over time (a fade). With the keys it starts from 1; without them
+            # it stands at one in-between value for the frames the fade lasts.
+            op = m["opacity"] if m["opacity"] is not None else (1.0 if MAT_KEYS else float(LOOK.get("keyed_opacity", 0.6)))
+            MEL.set_material_instance_scalar_parameter_value(mic, "Opacity", float(op))
         MEL.update_material_instance(mic)
         out[m["id"]] = mic
     RESULT["materials"] = len(out)
@@ -390,32 +399,20 @@ def param_info(name):
 
 def param_key(sec, kind, name, t, value):
     """One scalar or colour parameter key on a component-material section. The call changed between engine
-    versions, so each form is tried once and the one that works is remembered:
-      0  (name, time, value)                        up to 5.6
-      1  (name, time, value, layer, asset)
-      2  (parameter info, time, value, layer, asset) 5.8.4: 'required argument layer_name (pos 4)' for form 0,
-                                                     then 'failed to convert parameter parameter_info' for form 1
-      3  (parameter info, time, value)
-    Layer and asset names are empty for a plain material."""
+    versions: (name, time, value) up to 5.6; (parameter info, time, value, layer name, asset name) in 5.8.4, where
+    the old form fails with 'required argument layer_name (pos 4)'. The form is chosen from the engine's version
+    and never by trying: a call with a name where 5.8.4 wants the struct fails with 'failed to convert parameter
+    parameter_info', and failed conversions are a suspect for the memory fault noted under LPBF_MATERIAL_KEYS."""
     global PARAM_KEY_FORM
+    if PARAM_KEY_FORM is None:
+        m = re.match(r"(\d+)\.(\d+)", str(unreal.SystemLibrary.get_engine_version()))
+        PARAM_KEY_FORM = 2 if m and (int(m.group(1)), int(m.group(2))) >= (5, 8) else 0
+        note("parameter keys: call form %d for this engine" % PARAM_KEY_FORM)
     fn = getattr(sec, "add_%s_parameter_key" % kind)
-    forms = (lambda: fn(name, t, value), lambda: fn(name, t, value, "", ""),
-             lambda: fn(param_info(name), t, value, "", ""), lambda: fn(param_info(name), t, value))
-    if PARAM_KEY_FORM is not None:
-        forms[PARAM_KEY_FORM]()
-        return
-    err = None
-    for i, f in enumerate(forms):
-        try:
-            f()
-        except Exception as e:
-            err = e
-            continue
-        PARAM_KEY_FORM = i
-        if i:
-            note("parameter keys: call form %d is the one this engine takes" % i)
-        return
-    raise err
+    if PARAM_KEY_FORM == 2:
+        fn(param_info(name), t, value, "", "")
+    else:
+        fn(name, t, value)
 
 
 def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
@@ -494,7 +491,9 @@ def stage_actors(seq, ticks, found, mats, calib):
                 counts["transform_keys"] += add_transform_keys(b, keys)
             if o["vis"] is not None:
                 counts["visibility_keys"] += add_visibility_keys(b, o["vis"])
-            if o.get("opacity") or o.get("color"):
+            if (o.get("opacity") or o.get("color")) and not MAT_KEYS:
+                counts["material_keys_skipped"] = counts.get("material_keys_skipped", 0) + 1
+            elif o.get("opacity") or o.get("color"):
                 try:
                     glow = float(SC["materials"][o["mat"]]["emissive"]) * float(LOOK.get("emissive_strength", 6.0))
                     counts["material_keys"] += add_material_keys(seq, comp, o.get("opacity"), o.get("color"), ticks, glow)
@@ -791,6 +790,7 @@ def main():
     RESULT["engine"] = str(unreal.SystemLibrary.get_engine_version())
     RESULT["name"] = NAME
     RESULT["relight"] = RELIGHT
+    RESULT["material_keys"] = MAT_KEYS
     st = {}
 
     def meshes():
