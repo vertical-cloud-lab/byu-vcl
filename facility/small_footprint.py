@@ -8,9 +8,13 @@ Sterling asked on #343 (2026-11-28) to look at options of 3,000-10,000 ft2 and t
   (``setup_lab.FLOOR_PLAN``, ``r8_scale``), with the rooms a small building can't do without. Everything outside the
   #318 floor and the array is an illustrative allocation, not a design.
 - **Section.** What height buys on the same floor: two Shuttles, as in #318, at the tallest height under each clear
-  height, and how many trays they hold by ``scale.py``'s slot rule (re-implemented in ``footprint.py``).
+  height, and how many trays they hold by ``scale.py``'s slot rule (re-implemented in ``footprint.py``). Heights are on
+  Kardex's grid (2,550 mm, then whole 100 mm steps; ``footprint.tallest_under``), and the first two pairs are #318's
+  own: 3.95 m to round 13 (``footprint.H_LAB_R11``) and 9.15 m since round 14 (``footprint.H_LAB``, ``vlm.UNIT_H``).
 
-Reuses ``footprint.py``'s geometry, slot rule and colours, so the two figures agree.
+Reuses ``footprint.py``'s geometry, slot rule and colours, so the two figures agree. Re-run 2026-12-01 after merging
+PR #344's branch, which moved ``footprint.py`` onto Kardex's grid and set ``H_LAB`` to #318's 9.15 m Shuttles: until
+then the 36 ft pair was 10.5 m and 58 trays, and the "as in #318" pair 3.95 m.
 """
 from __future__ import annotations
 
@@ -21,9 +25,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footprint as fp  # noqa: E402
-from footprint import (AISLE_318, ARRAY_D, AQUA, BLUE, GRID, H_LAB, H_TALL, INK, INK2, MM_FT, MUTED,  # noqa: E402
-                       N_UNITS, ORANGE, PITCH_X, SKIN, SURFACE, UNIT_D, UNIT_W, Y_UNIT, box, machine_rects, tint,
-                       trays_per_unit, tallest_under)
+from footprint import (AISLE_318, ARRAY_D, AQUA, BLUE, ESFR, GRID, H_LAB, H_TALL, INK, INK2, MM_FT,  # noqa: E402
+                       MUTED, N_UNITS, ORANGE, PITCH_X, SKIN, SPRINKLER, SURFACE, UNIT_D, UNIT_W, Y_UNIT, box,
+                       machine_rects, tint, trays_per_unit, tallest_under)
 
 import matplotlib.pyplot as plt  # noqa: E402  (footprint has already chosen the Agg backend)
 from matplotlib.patches import Rectangle  # noqa: E402
@@ -60,7 +64,8 @@ BUILDINGS = [
                 ("workshop", 28.0, 50.0, 24.0, 30.0),
                 ("receiving and\nstaging", 52.0, 50.0, 28.0, 30.0)],
          note="The array needs 51-53 ft clear over its 956 ft²; the rest of the building can be lower.\n"
-              "Under 36 ft, 13 units of 10.5 m hold the same 352 trays in 20.9 x 7.4 m (1,672 ft²)."),
+              "Under 36 ft, 13 units of 10.45 m hold the same 352 trays in 20.9 x 7.4 m (1,672 ft²),\n"
+              "or 15 at #318's own 9.15 m in 23.8 x 7.4 m (1,911 ft²)."),
 ]
 SCALE_X0 = 0.0  # all plans share one scale: the axes are sized in proportion to each building's width
 
@@ -119,27 +124,41 @@ def plan(ax, b: dict) -> dict:
 
 
 NOTES = ("Notes (ours, from facility/needs.md):\n"
-         "- Power: about 230 A at 480 V for round 11, 350 A with the EOS and\n"
-         "  the Meltio cell; the array adds eight Shuttles of up to 8.6 kVA each\n"
-         "  and whatever its trays draw.\n"
-         "- The lab as drawn needs 16-18 ft clear. More height buys trays,\n"
-         "  not floor: 36 ft is the usual top for warehouses here, and the\n"
-         "  15.15 m array needs 51-53 ft.\n"
-         "- Under 36 ft, two 10.5 m Shuttles hold 58 trays, four times the\n"
-         "  14-15 of #318's pair, on the same 220 ft².\n"
+         "- Power: about 270 A at 480 V for round 11 and 390 A with the EOS\n"
+         "  and the Meltio cell, PR #318's safety equipment included (230 and\n"
+         "  350 A without it); the array adds eight Shuttles of up to 8.6 kVA\n"
+         "  each and whatever its trays draw.\n"
+         "- #318's two Shuttles are 9.15 m since round 14 and need 31.5 ft\n"
+         "  clear, or 33 ft under ESFR (16-18 ft at round 11's 3.95 m). More\n"
+         "  height buys trays, not floor: 36 ft is the usual top for\n"
+         "  warehouses here, and the 15.15 m array needs 51-53 ft.\n"
+         "- Under 36 ft, two 10.45 m Shuttles hold 56 trays: four times the\n"
+         "  14-15 of #318's pair to round 13, and 8 more than the 48 of its\n"
+         "  9.15 m pair, on the same 220 ft². Under 28 ft, two 8.05 m units\n"
+         "  hold 40.\n"
+         "- Heights on Kardex's grid: 2,550 mm, then whole 100 mm steps.\n"
          "- Grade-level doors (dark bars) about 14 ft wide; argon pads 7 x 7 ft\n"
          "  for a 1,500 L microbulk tank.\n"
          "- Trays by footprint.py's copy of scale.py's slot rule, which gives\n"
          "  14 for #318's two 3.95 m units against #318's 15.")
-CASES = [("as in #318", None), ("18 ft", 18), ("24 ft", 24), ("32 ft", 32), ("36 ft", 36), ("51 ft", 51.2)]
+# (label, clear height in ft, or the unit height in mm for #318's own pairs)
+CASES = [("#318 to round 13", None, fp.H_LAB_R11), ("#318 since round 14", None, H_LAB), ("18 ft", 18, None),
+         ("24 ft", 24, None), ("32 ft", 32, None), ("36 ft", 36, None), ("51 ft", 51.2, None)]
 
 
 def tray_table() -> list[dict]:
     rows = []
-    for label, clear in CASES:
-        h = H_LAB if clear is None else (H_TALL if clear == 51.2 else tallest_under(clear))
+    for label, clear, own in CASES:
+        h = own if clear is None else (H_TALL if clear == 51.2 else tallest_under(clear))
         n = trays_per_unit(h)
-        rows.append(dict(case=label, clear_ft=clear, unit_mm=h, trays_per_unit=n, trays_two_units=2 * n))
+        row = dict(case=label, clear_ft=clear, unit_mm=h, trays_per_unit=n, trays_two_units=2 * n)
+        if clear is None:                                  # what #318's own pair needs
+            row.update(clear_needed_ft=round((h + SPRINKLER) / MM_FT, 1),
+                       clear_needed_esfr_ft=round((h + ESFR) / MM_FT, 1))
+        elif clear != 51.2:                                # the same clear height under ESFR's 36 in
+            he = tallest_under(clear, ESFR)
+            row.update(esfr_unit_mm=he, esfr_trays_two_units=2 * trays_per_unit(he))
+        rows.append(row)
     return rows
 
 
@@ -164,9 +183,14 @@ def section(ax, rows: list[dict]) -> None:
         ax.text(x + pair / 2, -1.0, f"{m} m units", ha="center", va="top", fontsize=5.6, color=INK2)
         ax.text(x + pair / 2, -4.2, f"{r['trays_two_units']} trays", ha="center", va="top", fontsize=6.8,
                 color=INK, fontweight="bold")
-        if r["clear_ft"] is None:
-            ax.text(x + pair / 2, h + 0.8, "#318 today\n(15 trays)", ha="center", va="bottom", fontsize=5.6,
-                    color=INK2, linespacing=1.1)
+        if r["clear_ft"] is None and r["unit_mm"] == fp.H_LAB_R11:
+            ax.text(x + pair / 2, h + 0.8, "#318 to\nround 13\n(#318: 15 trays)", ha="center", va="bottom",
+                    fontsize=5.6, color=INK2, linespacing=1.1)
+        elif r["clear_ft"] is None:                       # #318 since round 14: the clear height it needs
+            c, ce = r["clear_needed_ft"], r["clear_needed_esfr_ft"]
+            ax.plot([x - 1.2, x + pair + 1.2], [c, c], color=BLUE, lw=0.8, ls=(0, (1, 1.5)), zorder=4)
+            ax.text(x + pair / 2, c + 0.6, f"#318 since round 14:\nneeds {c:g} ft clear\n({ce:g} ft under ESFR)",
+                    ha="center", va="bottom", fontsize=5.6, color=INK2, linespacing=1.1)
     for c in (10, 20, 30, 40, 50):
         ax.plot([-3, len(rows) * step - 6], [c, c], color=GRID, lw=0.4, ls=(0, (1, 3)), zorder=0.5)
         ax.text(-3.5, c, f"{c} ft", ha="right", va="center", fontsize=5.6, color=MUTED)
@@ -175,7 +199,7 @@ def section(ax, rows: list[dict]) -> None:
     ax.set_aspect("equal")
     ax.set_anchor("N")
     ax.axis("off")
-    ax.set_title("Same floor, more trays: two Shuttles at the tallest\nheight under each clear height "
+    ax.set_title("Same floor, more trays: #318's own pairs (blue), then the\ntallest pair under each clear height "
                  "(18 in under sprinklers)", fontsize=8.6, color=INK, loc="left", pad=4)
 
 
@@ -198,11 +222,13 @@ def main() -> dict:
                  "ceiling", x=0.01, ha="left", fontsize=11.0, color=INK, y=0.985)
     fig.text(0.01, 0.958, "Plans to one scale. The #318 floor (blue) and the array (orange) are placed from the "
              "repo's own figures (footprint.py); the green rooms are one way the rest could go, not a design.\n"
-             "Height costs no floor: on the same two footprints, Shuttles of 10.5 m hold about four times the trays "
-             "of #318's 3.95 m units, and 15.15 m units six times.", fontsize=7.0, color=INK2, ha="left", va="top",
-             linespacing=1.3)
-    items = [(tint(BLUE, 0.30), BLUE, "PR #318's floor: round 11, or with round 8's EOS and Meltio cell"),
-             (tint(ORANGE, 0.35), ORANGE, "Kardex Shuttles taller than #318's (scale.py's slot rule)"),
+             "Height costs no floor: on the same two footprints, #318's own 9.15 m Shuttles (since round 14) hold 3.4 "
+             "times the trays of its 3.95 m units to round 13, 10.45 m units four times, and 15.15 m units six times.",
+             fontsize=7.0, color=INK2, ha="left", va="top", linespacing=1.3)
+    items = [(tint(BLUE, 0.30), BLUE, "PR #318's floor (round 11, or with round 8's EOS and Meltio cell) and its own "
+              "Shuttles"),
+             (tint(ORANGE, 0.35), ORANGE, "Shuttles at the tallest height under each clear height (scale.py's slot "
+              "rule)"),
              (tint(AQUA, 0.14), AQUA, "support rooms: illustrative")]
     handles = [Rectangle((0, 0), 1, 1, facecolor=fc, edgecolor=ec, linewidth=0.8) for fc, ec, _ in items]
     fig.legend(handles, [t for *_, t in items], loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False,
