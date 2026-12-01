@@ -367,6 +367,18 @@
     "uploaded": "2026-11-27T07:48:42Z",
     "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
     "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "XFzvSJ7Flh8",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "XFzvSJ7Flh8",
+    "sha256": "496139ef8ef08258ec1807e677e43162a35d7ef89f97037a5e26c89fc6ea6eb4",
+    "bytes": 35038250,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:16Z",
+    "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
+    "privacy": "unlisted",
     "notified_subscribers": false
    }
   ],
@@ -379,6 +391,18 @@
     "uploaded": "2026-11-30T15:48:55Z",
     "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
     "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "_3i0YrG4JXQ",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "_3i0YrG4JXQ",
+    "sha256": "41654a6f31e5c6410539f799c416a7d3720b8b4abb65196d0354cde6680b60f9",
+    "bytes": 32504687,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:34Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
     "notified_subscribers": false
    }
   ],
@@ -389,6 +413,18 @@
     "bytes": 30132177,
     "commit": "f0d7171",
     "uploaded": "2026-11-30T15:49:02Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "q-FbOyCOH5g",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "q-FbOyCOH5g",
+    "sha256": "e3526e37a3f4b636f573a5a46bdca2983ac6e5d342f2e063f4c6a3cfc044e2c9",
+    "bytes": 30074434,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:39Z",
     "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
     "privacy": "unlisted",
     "notified_subscribers": false

@@ -25,12 +25,15 @@ layouts' rules, and every figure below, the segment's and the cuts' included, ha
 **Everything here is a design layout, not a built lab.** The equipment is the 3-D lab's (PR 318's scene). The floor
 plans, their rules and their areas are ours.
 
-**Preview:** [RCcNL1mthBE](https://www.youtube.com/watch?v=RCcNL1mthBE), **unlisted** (2:18, uploaded 2026-11-27
-from commit f18dd48; `out/youtube.json`, key `floorspace/floorspace_preview.mp4`). The record is
-[`out/floorspace/floorspace_preview.json`](../out/floorspace/floorspace_preview.json) and the contact sheet
-[`out/floorspace/sheet.png`](../out/floorspace/sheet.png). The first preview,
-[RUXoZQPodyU](https://www.youtube.com/watch?v=RUXoZQPodyU) (1:58, from 0902898), had the three layouts only. It
-went up private, and YouTube reads it as unlisted now; the upload token can't change or remove it.
+**Preview:** [XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8), **unlisted** (2:18, uploaded 2026-12-01
+from commit ac9aee6, with the safety rules' figures; `out/youtube.json`, key `floorspace/floorspace_preview.mp4`). The
+record is [`out/floorspace/floorspace_preview.json`](../out/floorspace/floorspace_preview.json) and the contact sheet
+[`out/floorspace/sheet.png`](../out/floorspace/sheet.png).
+- **The previews before it** had the figures without the safety rules (the vertical lab 29 % smaller):
+  [RCcNL1mthBE](https://www.youtube.com/watch?v=RCcNL1mthBE) (2:18, uploaded 2026-11-27 from f18dd48), and the first,
+  [RUXoZQPodyU](https://www.youtube.com/watch?v=RUXoZQPodyU) (1:58, from 0902898), which had the three layouts only.
+- **RUXoZQPodyU went up private,** and YouTube reads it as unlisted now. The upload token can't change or remove any
+  of them, and the new preview went up under RCcNL1mthBE's title; its description says it has the safety rules.
 
 ![Contact sheet of the floor-space preview](../out/floorspace/sheet.png)
 
@@ -376,9 +379,9 @@ checks, and that every decimal and thousands number has its respelling).
 percent". The rest is as before: "Kardex" written "cardiac" (a word small.en doesn't know), "South, San Francisco",
 "100" for "a hundred". When the first preview was made, two lines were reworded after the first pass: "Now automate it
 on the same floor plan" came back as "now automated on the same floor plan", and "Emerald Cloud Lab's lab" read
-awkwardly. The encoded file's own audio, transcribed whole: 1.7 % word error
-(`out/floorspace/narration/encoded_check.json`), all of it spelling ("29%", "1,000" for "thousand", "100" for "a
-hundred") and "cardiac" again. In the new line "And by capacity" starts 6.7 s in, so the second row is in by 7.6 s.
+awkwardly. The encoded file's own audio, transcribed whole (the preview of 2026-12-01): 1.7 % word error
+(`out/floorspace/narration/encoded_check.json`), all of it spelling ("27%", "1,000" for "thousand", "100" for "a
+hundred", "cardex"). In the new line "And by capacity" starts 6.7 s in, so the second row is in by 7.6 s.
 
 **The track:** each line levelled to -19 dBFS RMS at its time, 48 kHz, then ffmpeg's `loudnorm` in two passes to -16
 LUFS and -1.5 dBTP. A single linear gain would have put the peaks over -1.5 dBTP, so `loudnorm` used its dynamic mode.
@@ -398,14 +401,18 @@ first shown and in the side-by-side; the visuals that carry the comparison witho
 is, and a beat that only made sense through its text carried by the picture or trimmed. Two cuts, one with the
 existing narration and one silent (he may narrate it himself), both uploaded unlisted as new videos.
 
-- **Narrated:** [48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w), **unlisted** (2:09.6, from commit
-  f0d7171; `out/youtube.json`, key `floorspace/floorspace_textfree.mp4`).
-- **Silent:** [GzBlGIG0HOI](https://www.youtube.com/watch?v=GzBlGIG0HOI), **unlisted** (the same picture and a silent
+- **Narrated:** [_3i0YrG4JXQ](https://www.youtube.com/watch?v=_3i0YrG4JXQ), **unlisted** (2:09.6, uploaded
+  2026-12-01 from commit ac9aee6, with the safety rules' figures; `out/youtube.json`, key
+  `floorspace/floorspace_textfree.mp4`).
+- **Silent:** [q-FbOyCOH5g](https://www.youtube.com/watch?v=q-FbOyCOH5g), **unlisted** (the same picture and a silent
   track; key `floorspace/floorspace_textfree_silent.mp4`).
+- **The cuts before them** ([48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w) narrated,
+  [GzBlGIG0HOI](https://www.youtube.com/watch?v=GzBlGIG0HOI) silent, from f0d7171) have the plans and bars without the
+  safety rules, and the narration's 29 %.
 - **The silent cut's file is committed** (`out/floorspace/floorspace_textfree_silent.mp4`, 30 MB), for a narrator's
   own voice. Its picture is the narrated cut's, stream for stream, so `python -m twin.video.floorspace_textfree mux
-  out/floorspace/floorspace_textfree_silent.mp4` rebuilds the narrated cut from git alone (checked: the same video and
-  audio MD5s as the uploaded file). The narrated file is on YouTube only, its sha256 in `out/youtube.json`, as the
+  out/floorspace/floorspace_textfree_silent.mp4` rebuilds the narrated cut from git alone (checked again 2026-12-01:
+  the same video and audio MD5s as the uploaded file). The narrated file is on YouTube only, its sha256 in `out/youtube.json`, as the
   preview's is.
 - The record is [`out/floorspace/floorspace_textfree.json`](../out/floorspace/floorspace_textfree.json), the contact
   sheet [`out/floorspace/sheet_textfree.png`](../out/floorspace/sheet_textfree.png), the narrated cut's subtitles
@@ -459,6 +466,10 @@ the bars.
 
 **What it cost on the runner** (2026-11-30, 4 cores, Python 3.12, VTK 9.6.2): the scene built from nothing in 6.4 min
 (the tessellation then cached in `.cache/`), the 1,284 renders in 9.6-10.9 min on three workers side by side (each first building the scene from the cache, 3.1-3.3 min), and the cut in 1.9 min (one encode; both cuts muxed from it).
+Again on 2026-12-01 for the safety rules: the same 6.4 min from nothing, then 3.1-3.2 min a worker from the cache and
+9.4-10.5 min for the renders. The frames before the vertical phase match the earlier cut's to the encoder's noise (at
+0:20 and 0:40, a mean difference of 1.4 levels and 0.04 % of pixels over 20, outside the label); at 1:15, where the
+vertical lab's floor moved, 2.3 % of pixels differ.
 
 ## Rebuilding it
 
