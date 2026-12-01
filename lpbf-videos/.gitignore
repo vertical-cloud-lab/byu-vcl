@@ -6,3 +6,8 @@ __pycache__/
 *.mp4
 *.png
 *.gif
+# runner/desktop.py keeps the rented desktop's address and password beside itself; never commit them
+unreal/runner/url
+unreal/runner/pass
+unreal/runner/shots/
+unreal/runner/raw.png

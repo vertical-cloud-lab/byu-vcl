@@ -6,7 +6,7 @@ narrate:
 | Script | Video |
 | --- | --- |
 | `video1_build.py` | Machining and assembly of the desktop LPBF printer, as a first-time viewer would see it |
-| `video2_install.py` | Bringing it into CB154 and installing it on the island, across from the atomizer |
+| `video2_install.py` | Bringing it into CB154 and installing it on a bench in the atomizer enclosure, opposite the atomizer |
 | `video3_robots.py` | Two UR12e arms, each on a MiR250, arriving in CB154 |
 | `video4a_powder.py` + `video4b_print.py` | One full iteration of the cycle: multi-doser → atomizer → printer, with the build-plate swap and cleaning |
 
@@ -22,6 +22,8 @@ Nothing is modelled twice. Everything on screen comes from three other branches,
 
 ```bash
 cd lpbf-videos
+pip install pyvista vtk cadquery numpy pillow pycollada python-fcl    # pycollada, python-fcl: PR 318's arm and its checks
+sudo apt-get install -y ffmpeg tesseract-ocr zstd
 ./fetch_sources.sh                                     # the three trees, into .sources/ (git-ignored)
 (cd .sources/lab-tour && npm ci) && node export_cb154.mjs .sources/lab-tour .cache/cb154.json
 python -m lpbfvid.build_printer                        # tessellates the printer once, into .cache/
@@ -68,45 +70,36 @@ dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/l
 
 ## Where the printer stands (corrected 2026-11-30)
 
-The four videos uploaded on 2026-11-30 show the printer on the black-top island, the first run's guess. Sterling
-corrected that the same day: **the printer goes inside the atomizer enclosure, opposite the atomizer.**
-`lpbfvid/stage.py` now has both layouts, chosen by `LPBF_LAYOUT`:
+The four videos uploaded first on 2026-11-30 show the printer on the black-top island, the first run's guess.
+Sterling corrected that the same day: **the printer goes inside the atomizer enclosure, opposite the atomizer**, and
+confirmed the layout below. `lpbfvid/stage.py` has both layouts, chosen by `LPBF_LAYOUT`; `enclosure` is the
+default, and videos 2, 3 and 4 were reworked and rendered again for it (video 1 has no room in it).
 
-- `enclosure`: the printer on the plain bench video 1 ends on (2.7 × 0.94 m, top 857 mm up), against the
-  enclosure's page-bottom wall, the one facing the atomizer, with its front to the atomizer across the aisle.
-  PR 441 draws the prep table on that wall, so **the prep table, the powder doser and AirGradient monitor on it, and
-  the small bin beside it move 0.87 m straight out through the wall** to stand against its outside face. Nothing
-  else moves. The bench stops 68 mm short of the strip doorway in that wall, so the printer's centre is 0.58 m to
-  the left of the atomizer's.
-- `island` (still the default): as uploaded.
+- **The printer** stands on the plain bench video 1 ends on (2.7 x 0.94 m, top 857 mm up), against the enclosure's
+  page-bottom wall, the one facing the atomizer, its front to the atomizer across the aisle.
+- **The prep table** that PR 441 draws on that wall moves out of the enclosure with what stands on it (the powder
+  doser, which video 4's multi-doser stands in for, and the AirGradient monitor) and the small bin under it. It is
+  turned round to face the room and stands with its back 30 mm off the building column PR 441 draws against that wall
+  (`stage.PREP_AT`). The first drawing of this layout (`previews/enclosure_layout.jpg`) moved it 0.87 m straight out,
+  which put it half inside that column, facing the wall.
+- **The two frame posts inside the strip doorways are left out** (`lpbfvid/cb154.py`, `LPBF_DOORWAY_POSTS=1` keeps
+  them). PR 441 spaces the enclosure's posts every 1.067 m along each side regardless of the doorways, so one lands
+  inside each opening, leaving 0.77 m and 0.75 m clear. A MiR250 with its Class D unit is 0.79 m across
+  (`v3_plan.footprint`), so with them no unit can get in at any position or heading, and with the printer inside
+  both arms must. Whether the real doorways have a post in them is for Sterling to confirm.
+- **Three loose items move aside** (`stage.AISLE_PROPS`): the chair just inside the page-bottom doorway and the tall
+  bin beside it go to the far end of the aisle, by the cabinet and the heat exchanger; the stool in the corner
+  between the two doorways goes outside, by the transformer.
+- `v3_plan.obstacles()` applies the same layout, so every route check sees the room as it is drawn.
 
-![The enclosure layout: across the enclosure, and from above the atomizer](previews/enclosure_layout.jpg)
+The island layout (`LPBF_LAYOUT=island`) still builds the shared set as first uploaded, but the reworked scripts are
+written for the enclosure (video 2 refuses to run with it); the first versions are in git history.
 
-**Videos 2, 3 and 4 are not moved to the new layout yet.** Only the shared set is. Each script still names the
-island in its routes, docks and cameras, so running one with `LPBF_LAYOUT=enclosure` today gives the right room and
-the wrong action. What each needs:
-
-| Script | What still assumes the island |
-| --- | --- |
-| `video2_install.py` | the whole install: the lift table's route to the island's edge, where each module is set down (`ISL`, `EDGE_Y`, `DOCK_Y`), the services run, most cameras. The modules now have to come through a strip doorway to the bench. |
-| `video3_robots.py` | unit 2's route to `stage.PRINTER_DOCK` (the dock itself follows the layout) and the cameras on it. The dock is now inside the enclosure, and as PR 441 draws the doorways a MiR250 does not fit through until the chair and bin just inside are moved, as video 4 already does for arm 1. |
-| `video4a_powder.py` | `ISLAND_STOP`, the `C_ISLAND` camera, arm 2 waiting at the dock, and the multi-doser's place: use `Set.station_xy("doser")`, since the prep table moved. |
-| `video4b_print.py` | `EDGE`, `DOCK2`, the fill dock on the island's edge, the cameras. |
-| `lpbfvid/powdercan.py` | `HANDOFF`: the container is set down on the island's top between the two halves. |
-
-When all three are reworked and rendered, make `enclosure` the default in `stage.py`.
-
-**One thing to settle first: can a mobile arm get into the enclosure at all?** With the printer inside, both arms
-have to. `v3_plan.py` measures the unit at 0.79 m across with its extinguisher. As PR 441 draws the enclosure, a
-frame post stands 0.16 m inside each strip doorway (`enclosure:side:0/panelEdge/3` at x 3180..3220 mm, and
-`side:1/panelEdge/2` at y -2113..-2073 mm), which leaves 0.77 m clear in the page-bottom doorway and 0.75 m in the
-page-right one. `v3_plan.clearance` gives 0 mm for a unit crossing either wall line, at any position and heading.
-Video 3 keeps its unit outside for that reason. Video 4a, as uploaded, drives arm 1 in at x = 3340 mm, where its
-outline overlaps that post. So either the real doorways have no post in the opening and PR 441's model should lose
-it, or the arms cannot drive in and the printer has to be served some other way. Sterling knows the room.
+![The enclosure layout as first drawn: across the enclosure, and from above the atomizer](previews/enclosure_layout.jpg)
 
 ## Assumptions
 
-Nothing documents where the printer goes in CB154, how the arms get around, or how powder reaches the printer.
+Sterling placed the printer (2026-11-30, above). Nothing documents how the arms get around or how powder reaches the printer.
 What each video assumes is listed in its own docstring or `NOTES`/`ASSUMPTIONS`, and in `lpbfvid/stage.py` for the
-shared set (printer on the island, parking spot of the two arms).
+shared set (where the printer and the moved items stand, the parking spot of the two arms), and
+`lpbfvid/powdercan.py` for the hand-off between video 4's halves (the powder container on the printer's bench).

@@ -8,8 +8,8 @@ and not to the Pi. First used 2026-11-30 (issue 444).
 
     google-chrome --headless=new --no-sandbox --remote-debugging-port=9333 --user-data-dir=/tmp/work/vnc/profile \
         --window-size=1920,1080 about:blank &
-    # put the desktop's address in ./url and its password in ./pass (mode 600) beside this script's working copy;
-    # the login name is "unreal". Neither file belongs in the repo.
+    # put the desktop's address in ./url, its password in ./pass and its login name in ./user (default "unreal"),
+    # mode 600, beside a working copy of this script outside the repo. None of them belongs in the repo.
     python desktop.py open                 open the desktop (address and password read from the files, never printed)
     python desktop.py shot NAME            screenshot to shots/NAME.png with e-mail-like text blacked out
     python desktop.py pclick X Y           left click at screenshot pixel X, Y
@@ -77,9 +77,15 @@ def main():
         if cmd == "open":
             url = open(os.path.join(HERE, "url")).read().strip()
             pw_ = open(os.path.join(HERE, "pass")).read().strip()
-            u = url.replace("https://", "https://unreal:%s@" % pw_, 1)
+            uf = os.path.join(HERE, "user")              # the desktop's login name, if not "unreal"
+            user = open(uf).read().strip() if os.path.exists(uf) else "unreal"
             pg.set_viewport_size({"width": W, "height": H})
-            pg.goto(u, wait_until="domcontentloaded", timeout=60000)
+            # basic auth through the browser context, never in the URL (an error message would print the URL)
+            pg.context.set_extra_http_headers({"Authorization": "Basic " + base64.b64encode(("%s:%s" % (user, pw_)).encode()).decode()})
+            try:
+                pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+            except Exception as e:
+                sys.exit("open failed: " + str(e).replace(pw_, "<pass>").splitlines()[0][:200])
             time.sleep(6)
             print("opened; canvases:", pg.evaluate("document.querySelectorAll('canvas').length"))
         elif cmd == "shot":

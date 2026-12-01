@@ -35,6 +35,8 @@ are also copied to `/outputs/lpbf` by `encode.sh`.
 Steps 1 and 3 ran as written on an RTX PRO 6000 computer. For step 2 the agent, asked for it, put a browser
 desktop on the computer (noVNC behind a login, through a tunnel) with Chrome open on Epic's Linux page, and sent
 the link, login and password in the chat. Epic then showed that computer a human check, so step 2 stopped there.
+The same afternoon Epic showed the lab's own browser (a residential BYU address) an hCaptcha challenge once the
+e-mail was entered, so a person clicks the check on this computer's desktop.
 
 ## Steps
 
@@ -46,11 +48,17 @@ The operator sends these one at a time, with `REF` (a commit) and the bundle URL
    curl -fsSL https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/REF/lpbf-videos/unreal/box/setup.sh | bash -s -- REF
    ```
 
-2. **Unreal Engine 5** (Linux build). Bring up a browser desktop on the computer (noVNC behind a login) with a web
-   browser open on Epic's Linux download page, and send its link, login and password. Do not download or install
-   the engine yourself, and do not start an editor or Pixel Streaming. The operator downloads Epic's Linux zip in
-   that desktop's browser. Then run `bash B/engine.sh /path/to/Linux_Unreal_Engine_5.x.y.zip`, wait for
-   `status.sh` to show `engine: finished, exit 0`, and run `bash B/engine.sh`.
+2. **Unreal Engine 5** (Linux build). Bring up a browser desktop on the computer (noVNC behind a login, through a
+   tunnel) with Chrome open on https://www.unrealengine.com/en-US/linux, and send its link, login and password.
+   Before starting Chrome, make the desktop user's `~/Downloads` a symlink to `W/downloads`, so the engine's zip
+   (about 30 GB) lands on the big disk. Do not click anything on that desktop, do not download or install the
+   engine yourself, and do not start an editor or Pixel Streaming. A person clicks Epic's human check there and the
+   operator signs in and downloads Epic's Linux zip. Then run `bash B/engine.sh W/downloads/Linux_Unreal_Engine_5.x.y.zip`,
+   wait for `status.sh` to show `engine: finished, exit 0`, and run `bash B/engine.sh`.
+
+   **Results.** Also serve `/outputs/lpbf` read-only over HTTP (for example `python3 -m http.server` bound to
+   127.0.0.1, behind basic auth) through the same kind of tunnel, and send that link, login and password too, so
+   the operator can download finished videos directly instead of through this chat.
 
 3. **Bundles:** `bash B/fetch.sh URL [URL ...]`
 

@@ -15,12 +15,13 @@ fresh sign-in also sends a code to the account's inbox, which this script ignore
 
 On a new device Clerk then asks for a second factor: a 6-digit e-mail code (the only second
 factor this account has). The script stops there (exit 10) and leaves the browser on the code
-screen. Whoever can read the account's inbox then types the code from their own terminal, so it
-never passes through GitHub:
+screen. The code then goes in with --code: in a run, from Sterling's reply to a comment
+(code_from_comment.py pipes it straight here), or from his own terminal:
 
     ssh -t "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'python3 ~/higgsfield/sign_in.py --code'
 
-(prompts without echo; or pipe the code in on stdin). Codes expire after about 10 minutes.
+(prompts without echo; or pipe the code in on stdin). Codes expire 10 minutes after they are
+sent (status.py prints code_expires_at). --code worked on its first real use, 2026-11-30.
 Run interactively with `ssh -t` and no stdin, the main mode prompts for e-mail and password too.
 
 Exit codes: 0 signed in (or already was); 2 bad input; 3 page not as expected;
@@ -30,6 +31,7 @@ Exit codes: 0 signed in (or already was); 2 bad input; 3 page not as expected;
 """
 import getpass
 import os
+import re
 import sys
 import time
 
@@ -120,7 +122,10 @@ def enter_code():
             return 0
         low = (st["dialog"] or "").lower()
         if any(w in low for w in ("incorrect", "invalid", "expired", "too many", "wrong")):
-            say("ERROR from Higgsfield: " + " | ".join(l.strip() for l in (st["dialog"] or "").splitlines() if l.strip())[:300])
+            # The code screen draws each digit in its own box, so the dialog text can hold the
+            # code. Mask every digit before printing it.
+            msg = " | ".join(l.strip() for l in (st["dialog"] or "").splitlines() if l.strip())[:300]
+            say("ERROR from Higgsfield: " + re.sub(r"\d", "#", msg))
             return 11
     if find(cdp, "button[type=submit]", "Continue"):
         click(cdp, "button[type=submit]", "Continue")

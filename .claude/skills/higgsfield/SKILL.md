@@ -17,8 +17,9 @@ so all work goes through the website.
 - The **Generate button shows the cost** before you click. Read it, and if a single
   generation costs more than about 50 credits, or the whole request more than about 200,
   stop and post the estimate in the thread before you spend it.
-- Report the credit balance before and after in your comment. `status.py` lists the page
-  texts that mention credits; the first signed-in run should pin down which one is the balance.
+- Report the credit balance before and after in your comment. `status.py` prints it as
+  `credits_left`, with the `plan`, read from the account menu on `https://higgsfield.ai/`. On
+  2026-11-30 it was 1,210 credits on the **Plus Plan**.
 - Completed but unwanted results are still billed. Failed generations are usually refunded
   within a few minutes, though some models don't refund. Check Manage Account → Usage.
 - Subscription credits reset each billing cycle and do not roll over.
@@ -65,9 +66,9 @@ boots to `multi-user.target`, so there is no desktop session to stay away from.
   build had been replaced by a security update, so run `apt-get update` first. Both steps
   were rate-capped (`-o Acquire::http::Dl-Limit=1500`).
 - **Scripts:** `~/higgsfield/` on the Pi, mode 700. They are copies of
-  [`scripts/`](scripts/) here. Nothing on the Pi is version-controlled, so change both
-  together and compare with `sha256sum`. Deploy with
-  `scp .claude/skills/higgsfield/scripts/* "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME:higgsfield/"`.
+  [`scripts/`](scripts/) here, except `code_from_comment.py`, which runs on the runner. Nothing on
+  the Pi is version-controlled, so change both together and compare with `sha256sum`. Deploy with
+  `cd .claude/skills/higgsfield/scripts && scp cdp.py hf.sh shot.py sign_in.py status.py "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME:higgsfield/"`.
 - **Profile:** `~/.config/higgsfield-chromium` and only that one (about 140 MB after the
   first session). PID files and logs go in `~/higgsfield/run/`.
 
@@ -76,8 +77,9 @@ boots to `multi-user.target`, so there is no desktop session to stay away from.
 | `hf.sh start [URL]` / `stop` / `status` / `shot OUT.png` | Preflight checks, then Xvfb `:90` and Chromium with DevTools on `127.0.0.1:9222`. `stop` uses CDP `Browser.close`, a clean shutdown that writes the cookie store (a SIGKILL can lose the session). `shot` is a raw screenshot, for your eyes only. |
 | `cdp.py` | `url`, `nav URL`, `text`, `inputs`, `clickables [FILTER]`, `box`/`click SELECTOR [TEXT]`, `type-stdin SELECTOR`, `key`, `close`. Reads the page over CDP, clicks and types through xdotool. It prints e-mail addresses as `<email>`, and `type-stdin` prints only a length and whether the field now holds the right value. |
 | `sign_in.py` | The sign-in below. `--code` types the e-mailed code. |
-| `status.py [--wait N]` | Signed in or not, and the Clerk session's expiry, read from `window.Clerk`. If signed in, it also prints short page texts that mention credits (a heuristic until a signed-in run confirms where the balance is). |
-| `shot.py OUT.png [--crop WxH+X+Y]` | Screenshot with e-mail addresses, filled-in fields and password fields blacked out. Use this for anything you post. |
+| `status.py [--wait N] [--no-credits]` | Signed in or not, the Clerk session's expiry and, while a sign-in waits on the e-mailed code, `code_expires_at`, all read from `window.Clerk`. If signed in, it also prints `{"credits_left": …, "plan": …}` from the account menu (see [Signed in](#signed-in)). |
+| `shot.py OUT.png [--crop WxH+X+Y]` | Screenshot with e-mail addresses, filled-in fields, password fields and the account's identity blacked out. It finds that identity on the page itself: Clerk's e-mail and Higgsfield's own username. Use this for anything you post. |
+| `code_from_comment.py ISSUE --since T --until T` | **Runs on the runner.** Waits for Sterling's reply holding the code, pipes it to `sign_in.py --code` and deletes the reply (step 3 below). |
 
 **Driving it.**
 
@@ -102,8 +104,8 @@ ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" '~/higgsfield/hf.sh stop'
 - Pace yourself like a person: wait for each page to settle, then run one generation at a time.
 - `python3 ~/higgsfield/shot.py /tmp/hf.png` on the Pi, then `scp` it to the runner and look at
   it before you act on it or post it. To post one, add `--crop 1440x813+0+87`. This also drops
-  the browser's own toolbar, which the DOM-based redaction can't see. Delete screenshots from
-  the Pi's `/tmp` when you're done.
+  the browser's own toolbar, which the DOM-based redaction can't see and which shows the
+  username on the profile page. Delete screenshots from the Pi's `/tmp` when you're done.
 
 ## Signing in
 
@@ -133,28 +135,39 @@ fresh sign-in needs a 6-digit code from the account's inbox**, even with the rig
    gets a new code sent to an inbox they can't read, so a code in a public comment is low-risk.
    It is still never printed, logged or kept:
 
-   1. Post a comment like: "At the code screen. Reply with **only the 6 digits** from the newest
-      Higgsfield e-mail (sent HH:MM UTC), without `@claude`, within 10 minutes." Each sign-in
-      sends two codes (see the flow below); the newest one is the one that works. Note the
-      comment's `created_at` as `READY_AT`.
-   2. Poll in the foreground (one Bash call, at most about 10 minutes). Accept only comments
-      **by `sgbaird`** whose whole body is six digits. Pipe the code straight to the Pi so it
-      never reaches the terminal or the Actions log, then delete the comment:
+   1. Run `status.py --no-credits`. Its `code_expires_at` is when the code stops working; the
+      code was sent 10 minutes before. Have the comment and the poller (sub-steps 2 and 3)
+      ready before you run `sign_in.py`, because the clock starts when it submits the password.
+   2. Post a **new** comment, not an edit of the tracking comment, because only a new comment
+      notifies Sterling. Something like: "@sgbaird At the code screen. Reply with **only the 6
+      digits** from the **newest** Higgsfield e-mail, sent HH:MM:SS UTC, and leave out the
+      `@claude` tag. It expires at HH:MM:SS UTC." Each sign-in sends two codes a few seconds
+      apart (see the flow below), and only the newest works. Give its send time, and say that
+      older e-mails won't work. (`claude.yml` ignores comments by bots, so the tag in your own
+      comment starts nothing.)
+   3. Wait in one foreground Bash call. Start `--since` at the code's send time, so a reply that
+      beats your comment still counts, and set `--until` a few seconds before `code_expires_at`:
 
       ```bash
-      C="repos/$GITHUB_REPOSITORY/issues"
-      for i in $(seq 1 60); do
-        ID=$(gh api "$C/<issue>/comments?since=$READY_AT" --jq '[.[] | select(.user.login=="sgbaird" and (.body|test("^\\s*[0-9]{6}\\s*$")))] | last | .id // empty')
-        [ -n "$ID" ] && break; sleep 10
-      done
-      [ -n "$ID" ] && gh api "$C/comments/$ID" --jq '.body|gsub("\\s";"")' |
-        ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'python3 ~/higgsfield/sign_in.py --code'
-      [ -n "$ID" ] && gh api -X DELETE "$C/comments/$ID" >/dev/null && echo "code comment deleted"
+      python3 -u .claude/skills/higgsfield/scripts/code_from_comment.py <issue> \
+        --since 2026-11-30T12:23:36Z --until 2026-11-30T12:33:30Z
       ```
 
-   3. Confirm `"signed_in": true` with `status.py`. If no code arrived in time, or it was
-      rejected, run `hf.sh stop` and say so. Don't restart the sign-in on your own, because
-      each attempt e-mails two more codes.
+      It accepts only replies **by `sgbaird`**, pipes the code straight to the Pi so it never
+      reaches the terminal or the Actions log, and then deletes the reply. It masks every digit
+      in `sign_in.py`'s output, because the code screen draws each digit in its own box and an
+      error message read from the dialog could hold them. It's Python rather than a shell loop
+      because the harness can block `sleep` in foreground Bash calls. Afterwards, edit your
+      ready comment to say the code was used and the reply deleted.
+   4. Confirm `"signed_in": true` with `status.py`. If no code arrived in time, run `hf.sh stop`
+      and say so. If the code was rejected because it came from an older e-mail, you may ask
+      once more for the newest one while it is still valid, since that sends no new e-mail.
+      Otherwise don't restart the sign-in on your own, because each attempt e-mails two more
+      codes.
+
+   First used 2026-11-30 ([#442](https://github.com/vertical-cloud-lab/byu-vcl/issues/442)).
+   The code was sent at 12:23:41 UTC and the ready comment went up at 12:23:53. Sterling replied
+   at 12:24:10, and the profile was signed in by 12:24:19.
 
    Without a run, Sterling can do it from a terminal on the lab tailnet: `hf.sh start`,
    `ssh -t … sign_in.py` (prompts for e-mail and password), `ssh -t … sign_in.py --code`
@@ -163,8 +176,20 @@ fresh sign-in needs a 6-digit code from the account's inbox**, even with the rig
    and `status.py`. It should still say signed in. Record `session_expires_at` here; it says
    how often a person will have to enter a code.
 
-What the flow looks like (selectors confirmed 2026-11-30, up to the code step; `--code` hasn't
-yet been run against a real code):
+**Current session: signed in 2026-11-30 12:24 UTC, `session_expires_at` 2026-12-30T12:24:15Z.**
+It survived a clean `hf.sh stop` / `start` as the same session. Higgsfield gives Clerk sessions a
+**30-day** lifetime, where Clerk's default is 7. Clerk's `abandonAt` is in 2094, so there is no
+inactivity timeout, and the 30 days don't stretch with use. Plan on a person entering a code
+about once a month. A run on or after 2026-12-30 12:24 UTC will find `"signed_in": false` and
+has to go through steps 2–3. Sterling has to be able to reply within 10 minutes, so make sure
+he is before starting a sign-in. Update this paragraph after each sign-in.
+
+A sign-in that was left waiting stays on the Clerk client. A fresh launch then shows
+`"sign_in_status": "needs_second_factor"` while `signed_in` is false, and once 10 minutes have
+passed its code has expired. `sign_in.py` starts a new sign-in over it, which worked on
+2026-11-30.
+
+What the flow looks like (selectors confirmed 2026-11-30, including `--code` with a real code):
 
 - **No "Sign in" link.** The header's **Get started** button opens the dialog. On a new
   profile a cookie banner comes first; `sign_in.py` clicks **Reject Advertising Cookies**,
@@ -174,9 +199,9 @@ yet been run against a real code):
   (first factor `email_code`). Higgsfield's UI always does this, so each sign-in sends two
   codes, and the first one goes unused.
 - A Cloudflare Turnstile **"Verify you are human"** box (inside `#clerk-captcha`) appears
-  while the button says "Sending code…". On 2026-11-30 it **passed by itself** within about a
-  minute, with no click. `sign_in.py` waits up to 3 minutes, then stops (exit 12). Don't click
-  it in a loop, and don't try to get around it.
+  while the button says "Sending code…". On 2026-11-30 it **passed by itself**, with no click:
+  in about a minute the first time and in about 16 s the second. `sign_in.py` waits up to 3
+  minutes, then stops (exit 12). Don't click it in a loop, and don't try to get around it.
 - **Code screen:** "Enter the code", `input[name='code'][autocomplete='one-time-code']`
   (`maxlength=6`, opacity 0 with the boxes drawn over it), **Resend code**, an e-mail chip
   with **Edit**, and **Continue with a password**.
@@ -188,11 +213,33 @@ yet been run against a real code):
   `reset_password_email_code`, and no second factor is required in general. The
   `needs_second_factor` after the password is Clerk's new-device check.
 
-**Screenshots and the account e-mail.** The code step shows the address split across two
-spans (local part, then `@domain`), so a per-text-node redaction misses half of it. `shot.py`
-handles that case. `hf.sh shot` doesn't redact anything, so never post its output. Never take
-a screenshot while the form is filled in, even with `shot.py`. **This repo is public**: look
-at every image before you commit it.
+### Signed in
+
+Confirmed on 2026-11-30:
+
+- The header's avatar is `button[aria-label="Account menu"]`. **Hovering** over it opens the
+  account menu, a `[role=dialog]` holding the username, the plan (**Plus Plan**),
+  **Credits: "1,210 left"**, Top-up credits, View profile, Manage Account, …, **Sign Out**. The
+  menu closes again after about 2 s, even with the pointer still on the avatar. `status.py`
+  reads the balance and the plan from it and prints nothing else. It works on the home page.
+  On `/asset/all` the hover didn't open the menu.
+- **Don't click the avatar.** That opens the account's profile page, `/@<username>`, and the
+  username then shows in the URL and the tab title.
+- **Never click Sign Out.** It ends the 30-day session, and the next sign-in needs a code from
+  Sterling.
+- The username is Higgsfield's own handle. It isn't derived from the e-mail, and Clerk's user
+  record has no username or name. Treat it like the e-mail and don't post it.
+- A promo on the home page said the account had been granted 60 free Seedance 2.5 seconds and
+  10 free credits, expiring 7 days later.
+
+**Screenshots and the account's identity.** The code step shows the e-mail address split
+across two spans (local part, then `@domain`), so a per-text-node redaction misses half of it.
+`shot.py` handles that case. It also blacks out the username, which it finds on the page in
+`/@<username>` links (the account menu's View profile is one) and in the profile page's path.
+Here is the account menu as `shot.py` saw it, cropped:
+[`img/2026-11-30-account-menu.png`](img/2026-11-30-account-menu.png). `hf.sh shot` doesn't
+redact anything, so never post its output. Never take a screenshot while the form is filled
+in, even with `shot.py`. **This repo is public**: look at every image before you commit it.
 
 ## Picking a model
 
@@ -248,6 +295,70 @@ Higgsfield guidance.
   the requester says.
 - Higgsfield's terms govern how outputs can be used. Note the model used on anything that
   gets published.
+
+## Unreal Engine on the GPU Harness
+
+Higgsfield's **GPU Harness** (launched around 2026-11-13) rents a cloud GPU desktop through
+`/gpu` in **Supercomputer** (`higgsfield.ai/supercomputer`, in the signed-in browser on the Pi).
+Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve on it.
+
+- **Billing** is per second from plan credits: about 71 credits/hour on an L40S up to about
+  197 on a B300 (vendor figures, 2026-11). The machine shuts itself down after 10 minutes
+  idle. The L40S and RTX PRO 6000 are the ones meant for rendering. Post an estimate under
+  the credit rules above, and shut the machine down as soon as a render finishes. Unlimited
+  and free-generation pools don't apply to Supercomputer.
+- **Blender needs no account.** Use it unless Unreal clearly adds something.
+- **Unreal needs an Epic Games account.** Use the lab's dedicated one (`EPIC_EMAIL`,
+  `EPIC_PASSWORD`, `EPIC_TOTP_SEED`, made 2026-11-30 for this alone). Its 2FA is an
+  authenticator app, so generate the 6-digit code yourself instead of asking anyone.
+- **Credentials:** type them into the Epic sign-in form **on the remote desktop**, through
+  the streamed desktop view with `xdotool type --file -` fed over ssh stdin, the same way
+  `sign_in.py` does. **Never paste them into the Supercomputer chat**, where they would
+  sit in Higgsfield's chat history. If the chat is the only route, stop and ask Sterling.
+- **Epic shows a human check on every route tried so far, and only a person may solve it.**
+  On 2026-11-30 (issue 444): the rented computer's datacenter address got Cloudflare's
+  "Verify you are human" on page load (afternoon), then an hCaptcha puzzle ("One more
+  step: please complete a security check") as soon as the e-mail was submitted (evening).
+  The Pi's BYU address loaded the plain e-mail form, but got the same hCaptcha after the
+  e-mail too. Sterling's rule (2026-11-30): sign in on the Pi first (`HF_PROFILE` gives
+  Epic its own Chromium profile there, separate from Higgsfield's), and hand the rented
+  computer only what it needs to fetch the engine. If a check appears, never click or work
+  around it: ask Sterling, in a **new** comment so he is notified, to open the rented
+  computer's browser desktop from the Supercomputer chat and solve it, then type the
+  password and code yourself. Ask before renting if you can, because the computer bills
+  while it waits (68 credits for 37 minutes of nobody coming on 2026-11-30).
+- **Driving the rented computer.** The `/gpu` agent rents it after a click on **Run** in its
+  *Approve GPU launch* card (an RTX PRO 6000 with 16 vCPU and 64 GiB quoted 112.32
+  credits an hour on 2026-11-30), runs commands you send in the chat, and, asked for it,
+  puts a noVNC desktop and a read-only file server for `/outputs` behind basic auth on
+  `trycloudflare.com` tunnels, with the links and logins in the chat. Read those into
+  files on the runner with `cdp.py`'s page text, never into the terminal, and drive the
+  desktop from the runner's own headless Chrome with byu-vcl's
+  `lpbf-videos/unreal/runner/desktop.py` (it puts the login in a header, never in a URL).
+  The repo's scripts reach the computer as `curl …/<full commit hash>/…`: GitHub will not
+  serve an abbreviated hash to a `git fetch`.
+- **`/workspace` is kept between rentals** of the same kind of computer, contrary to what
+  the agent first said: on 2026-11-30 the second rental found the first one's files there,
+  owned by the first one's user. So an engine unpacked into `/workspace` should survive a
+  stop; the browser profile and the desktop do not.
+- **The code:** pipe it the same way, without printing it:
+
+  ```bash
+  python3 - <<'PY' | ssh "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'xdotool type --delay 120 --file -'
+  import base64, hmac, hashlib, os, struct, time
+  k = base64.b32decode(os.environ["EPIC_TOTP_SEED"] + "=" * (-len(os.environ["EPIC_TOTP_SEED"]) % 8))
+  h = hmac.new(k, struct.pack(">Q", int(time.time()) // 30), hashlib.sha1).digest()
+  o = h[-1] & 15
+  print(f"{(struct.unpack('>I', h[o:o + 4])[0] & 0x7fffffff) % 1000000:06d}", end="")
+  PY
+  ```
+
+  Generate it right before typing; a code lasts 30 seconds. Set `DISPLAY=:90` on the Pi
+  side if your shell doesn't have it.
+- **Logins don't carry over:** the browser lives outside `/workspace`, so expect to sign in to
+  Epic again on each rental. Accept the Unreal Engine EULA when the launcher asks. Educational use is free.
+- **Transfers:** move scenes in and renders out the way the harness documents, and record
+  the route that works here. Don't upload anything from this repo's private sources.
 
 ## The API is a separate product
 

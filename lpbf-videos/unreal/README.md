@@ -5,18 +5,14 @@ bounced light and reflections. The machines, their motion and every camera move 
 modelled or animated again here. Each stage-1 script is recorded, the record is cooked into meshes and per-frame
 keys, and an Unreal script rebuilds the scene from those.
 
-**Status (2026-11-30): everything up to Unreal is done and checked; nothing has rendered in Unreal yet.** All
-eleven scenes were recorded, cooked, checked against their records and uploaded for the GPU computer to fetch.
-**Only video 1's seven bundles are current.** Sterling corrected the printer's place the same day (inside the
-enclosure, not on the island; see [`../README.md`](../README.md#where-the-printer-stands-corrected-2026-11-30)), so
-the bundles of videos 2, 3 and 4 show the superseded layout. They are kept in the dataset under
-`unreal/island-layout/` as test scenes and must be recorded and cooked again once those videos are reworked. A GPU
-computer was rented and set up, and then Epic's sign-in page showed that computer a human check ("Verify you are
-human"), which an agent does not click through. So no engine was downloaded, and the Unreal half of this folder
-(`ue/build_scene.py`, `box/build.sh`, `box/render.sh`) has still only been checked against Epic's Python API pages
-and a published 5.6 API stub, and dry-run against a stand-in module. See
-[What happened on the GPU Harness](#what-happened-on-the-gpu-harness-2026-11-30) and
-[What the next run does](#what-the-next-run-does).
+**Status (2026-11-30, evening): every bundle is current; nothing has rendered in Unreal yet.** Videos 2, 3 and 4
+were reworked for the enclosure layout (the printer inside the atomizer enclosure, Sterling's correction), rendered
+again, recorded, cooked, checked against their records and uploaded to the dataset's `unreal/` folder, replacing the
+island-layout ones (kept under `unreal/island-layout/`). Video 1's seven bundles did not change. The Unreal half of
+this folder (`ue/build_scene.py`, `box/build.sh`, `box/render.sh`) has still only been checked against Epic's
+Python API pages and a published 5.6 API stub, and dry-run against a stand-in module, because Epic's sign-in has
+shown a human check on every route tried: see [What happened on the GPU Harness](#what-happened-on-the-gpu-harness-2026-11-30)
+and [What the next run does](#what-the-next-run-does).
 
 ## The route
 
@@ -112,18 +108,29 @@ What that showed:
   "Verify you are human" and did not clear on its own in 80 seconds. Loaded from the Pi (BYU's address), the same
   page went straight to the e-mail and password form with no check. Nothing was typed in either place.
 
+Evening, after Sterling chose to sign in on the Pi (option B) with the rented computer's desktop as the fallback
+(option A):
+
+| When | What | Credits |
+| --- | --- | --- |
+| 18:27 | The Pi's browser, in its own profile (`HF_PROFILE`): Epic's plain e-mail form; once the e-mail was submitted, an hCaptcha puzzle ("One more step: please complete a security check") that did not clear in 60 s. Nothing more typed; the profile deleted | 0 |
+| 18:34 | RTX PRO 6000, 16 vCPU, 64 GiB (112.32 an hour). `/workspace` still held the 16:57 rental's files, owned by its `ue4` user, so `setup.sh` failed on git's ownership check, and again on the short hash (GitHub serves only full hashes to a fetch); both fixed in `setup.sh`. Desktop and a results server up on `trycloudflare.com` tunnels | |
+| 18:41 | On that desktop, Epic's sign-in showed no Cloudflare check this time, and the same hCaptcha after the e-mail. Sterling asked in the thread to solve it | |
+| 19:11 | Nobody had opened the desktop; the computer stopped to save credits | 68.46 |
+
+So the human check comes after the e-mail on both routes, and a person has to solve it. A second rental of the same
+kind of computer finds `/workspace` as the first left it, so an engine unpacked there should survive a stop.
+
 ## What the next run does
 
-0. **Rework videos 2, 3 and 4 for the enclosure layout** (`../README.md` lists what each script still assumes),
-   render them, then record, cook, check and pack them again. Video 1 does not change, and its bundles are ready,
-   so the Unreal test can run on video 1 before any of that.
-1. **Decide the Epic sign-in** (Sterling): a person clicks the human check on the rented computer's desktop (open
-   the link from the Supercomputer chat), or the sign-in is typed in the Pi's browser, where no check appeared, and
-   only the download address is typed into a terminal on the rented computer, or Blender is used instead
-   (`../blender/render_record.py`, no account).
-2. **Rent** through `/gpu`, RTX PRO 6000 or L40S, with 16 cores and 64 GiB: Unreal's shader build wants the cores.
-3. **Set up:** the `curl ... setup.sh | bash -s -- REF` line in [`box/AGENT.md`](box/AGENT.md), the engine, then
-   `box/fetch.sh` with the bundle addresses. All eleven bundles are already in the dataset's `unreal/` folder.
+1. **Have a person ready for Epic's hCaptcha** before renting, since the computer bills while it waits. Rent through
+   `/gpu` (an RTX PRO 6000 with 16 vCPU and 64 GiB worked twice; four L40S starts failed in the afternoon), then
+   [`box/AGENT.md`](box/AGENT.md) steps 1 and 2 with a **full** commit hash. Read the desktop's link and logins
+   from the chat into files with `hfx js`, never into the terminal, and open the desktop with
+   [`runner/desktop.py`](runner/desktop.py) from the runner. Type the e-mail, let the person solve the puzzle on the
+   same desktop (they open its link from the Supercomputer chat), then type the password and `desktop.py totp`.
+2. **Download the Linux zip** in that desktop's Chrome (it lands in `/workspace/downloads`), then `box/engine.sh`.
+3. **Fetch the bundles**: all eleven are in the dataset's `unreal/` folder and current.
 4. **First build on the smallest scene,** `video1_module` (65 objects), with `--stills 100,300 --tag _stills`. It
    proves the import, the calibration, the keys and the render job in a few minutes. Read
    `bundles/video1_module/build_result_stills.json`: `fallbacks` lists every Unreal call that did not work as
@@ -131,8 +138,8 @@ What that showed:
 5. **Stills of `video1_tray`** (the finished machine on its bench) to settle the look ([`look.json`](look.json):
    exposure and sun are reasoned, not seen), then all seven chapters of video 1 and `box/join_video1.sh` as the
    paid test, then the estimate.
-6. **Then** videos 2 to 4 once they are re-exported, video 4's two halves joined end to end, the text check
-   (`../check_text.py`), the uploads, and video 1's label overlay from the labelled-cut run.
+6. **Then** videos 2, 3 and 4 (video 4's two halves joined end to end), the text check (`../check_text.py`), the
+   uploads, and video 1's label overlay (`../labels/overlay.py draw`, see `../labels/README.md`).
 
 ## Files
 

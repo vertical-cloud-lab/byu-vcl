@@ -3,14 +3,21 @@
     cd lpbf-videos; export PATH=/tmp/bin:$PATH
     xvfb-run -a -s "-screen 0 1920x1080x24" python video4b_print.py          # -> out/clean/video4b_print.mp4
     VIZ3D_SIZE=640x360 VIZ3D_FPS=10 ...                                         # a draft
+    python video4b_print.py audit                                               # the two drives' floor clearances only
 
-Text-free. It starts where video4a_powder.py ends: the rePowder's container stands on the island beside the
-printer (lpbfvid.powdercan.HANDOFF_AT), arm 1 has backed away, arm 2 waits at the printer.
+Text-free. In the shared set's enclosure layout (lpbfvid/stage.py): the printer stands on its bench inside the
+atomizer enclosure, against the wall that faces the atomizer. It starts where video4a_powder.py ends: the
+rePowder's container stands on that bench at its free right-hand end (lpbfvid.powdercan.HANDOFF_AT), arm 1 waits
+arm-folded on the open floor right of the bench (powdercan.A1_END) and arm 2 is on its charger outside
+(powdercan.A2_WAIT).
 
-   1  arm 1 drives back to the multi-doser; arm 2 moves up to the printer
+   1  arm 1 backs out through the strip doorway in the enclosure's page-bottom face and goes round to the
+      multi-doser on the prep table outside (powdercan.DOSER_STOP); arm 2 leaves its charger, comes in through the
+      page-right doorway and drives up to the printer
    2  arm 2 slides the guard door open and takes the printer's reservoir out on its dovetail
-   3  the reservoir goes into a fill dock on the island's edge; the container is turned valve-down onto the
-      dock's funnel, the valve is opened and the powder runs across; container back, reservoir back in
+   3  the reservoir goes into a fill dock on the bench's front edge, at its free end; the container is turned
+      valve-down onto the dock's funnel, the valve is opened and the powder runs across; container back, reservoir
+      back in
    4  guard door shut, argon purge
    5  the print: dose, spread, laser, piston down; two layers at their own pace, then the build runs fast
    6  cool; guard door open; arm 2 pulls the chamber door down
@@ -47,16 +54,22 @@ import ur_arm                   # noqa: E402
 NAME = "video4b_print"
 STOP_AFTER = int(os.environ.get("V4B_STOP", "99"))       # draft: stop after this beat
 FPS = base.FPS
-EDGE = stage.ISLAND_EDGE_Y
+EDGE = stage.BENCH_FRONT_Y              # the front edge of the printer's bench (world y)
+TOP = stage.BENCH["h"]                  # the bench's top, 857 mm
 
 NOTES = [
     "Powder hand-off. Nothing in the repos designs how powder gets from the atomizer's container into the printer's "
-    "reservoir (DAL PR 266 fills reservoirs by hand in a glovebox). Drawn here: a fill dock clamped to the island's "
-    "front edge, a copy of the printer's dovetail dock under a funnel; arm 2 turns the container valve-down onto the "
-    "funnel and opens its valve. The dock, the funnel and the valve-down pour are assumptions.",
+    "reservoir (DAL PR 266 fills reservoirs by hand in a glovebox). Drawn here: a fill dock clamped to the front edge "
+    "of the printer's bench at its free right-hand end, in front of the container, a copy of the printer's dovetail "
+    "dock under a funnel; arm 2 turns the container valve-down onto the funnel and opens its valve. The dock, the "
+    "funnel and the valve-down pour are assumptions.",
     "The container is carried by its valve lever, as video4a and PR 318 do (PR 318 notes the lever is not a lifting point).",
-    "Arm 2 stands 720 mm off the island's edge, 400 mm right of stage.PRINTER_DOCK: from PRINTER_DOCK the guard-door "
-    "handle is too close to the arm's base for a level grasp, and the container is out of reach.",
+    "Arm 2 works the whole cycle from one stop in the enclosure's aisle, in front of the atomizer: 400 mm right of the "
+    "printer's centre, as it stood at the island, and 949 mm in front of it (103 mm nearer than at the island, so its "
+    "MiR clears the heat exchanger by 66 mm; 117 mm off the bench).",
+    "Arm 1 backs out through the page-bottom strip doorway and arm 2 comes in through the page-right one, one after "
+    "the other; neither doorway has room for two. Both doorways are drawn without the frame post PR 441 puts in each "
+    "opening (see lpbfvid/cb154.py).",
     "Plates, jars and the tools ride on a rack on arm 2's cabinet top (DAL PR 266: tools on a stand on the MiR; where "
     "fresh and finished plates are kept is not documented).",
     "Order of work after the build: vacuum first, then the plate swap, then jar and drawer, so the fresh plate goes "
@@ -70,10 +83,53 @@ NOTES = [
 ]
 
 # ---------------------------------------------------------------------------------------------- places (world, mm)
-DOCK2 = (stage.PRINTER_DOCK[0] + 400.0, EDGE + 720.0, 180.0)        # where arm 2 works
-A1_START = (float(powdercan.HANDOFF[0]), EDGE + 634.0 + 900.0, 270.0)   # where video4a leaves arm 1
-A1_SPOT = (2180.0, -1640.0, 180.0)                                   # video4a's stop at the multi-doser
-BR = np.array([3640.0, EDGE + 70.0, 922.0])                           # fill dock: the reservoir's base centre when docked
+# where arm 2 works: in the aisle between the bench and the atomizer, its arm side (+y of the MiR) to the printer.
+# Relative to the printer this is the island's spot (400 mm to the right of its centre) brought 103 mm nearer, so the
+# MiR's corner clears the heat exchanger (station hx, x 1133..1733, y -1402..-797) by 66 mm; 117 mm off the bench.
+DOCK2 = (stage.PRINTER_XY[0] + 400.0, -1760.0, 180.0)
+A1_START = powdercan.A1_END             # where video4a leaves arm 1 (read here, video4a owns it)
+A1_SPOT = powdercan.DOSER_STOP          # arm 1's stop at the multi-doser, in front of the prep table outside
+A2_START = powdercan.A2_WAIT            # arm 2 on its charger outside
+# fill dock: the reservoir's base centre when docked, at the bench's free right-hand end (x 2600..2950), its front edge
+BR = np.array([2760.0, EDGE + 70.0, TOP + 12.0])
+# the strip doorways (posts left out, lpbfvid.cb154): the page-bottom one (x 3018..3993) and the page-right one
+# (y -2865..-1890): a MiR250 with its Class D unit (0.79 m across) centred in either has 92 mm each side
+DOOR_S_X = 3410.0                       # heading +-90 through the page-bottom doorway, centred
+DOOR_E_Y = -2481.0                      # heading 180 through the page-right doorway, centred
+A1_TURN = (DOOR_S_X, -2550.0)           # in front of the page-bottom doorway, inside
+A1_OUT_Y = -3900.0                      # outside, past the doorway
+A2_TURN_X = 3600.0                      # inside the page-right doorway, where arm 2 turns north
+
+
+def a1_legs(a1_spot=None):
+    """Arm 1 from A1_START out to the multi-doser: [(points, end heading, reverse the first leg), ...]. It backs
+    through the page-bottom doorway (its Class D unit then rides on the side away from the bench and the prep table),
+    goes on backing down the lane right of the prep table and turns in front of it."""
+    sx, sy, sh = A1_SPOT if a1_spot is None else a1_spot
+    return [([A1_TURN], 90.0, True), ([(DOOR_S_X, A1_OUT_Y)], None, True), ([(DOOR_S_X, sy)], None, True),
+            ([(sx, sy)], sh, True)]
+
+
+def a2_legs():
+    """Arm 2 from its charger to DOCK2: backing out of the charger, west through the page-right doorway, north on
+    the open floor right of the bench, then west along the aisle in front of the atomizer."""
+    return [([(A2_START[0], DOOR_E_Y)], None, True), ([(A2_TURN_X, DOOR_E_Y)], None, False),
+            ([(A2_TURN_X, DOCK2[1]), DOCK2[:2]], DOCK2[2], False)]
+
+
+def print_audit():
+    import v3_plan
+    obs = v3_plan.obstacles()
+    d1 = v3_plan.audit(A1_START, a1_legs(), obs)
+    d2 = v3_plan.audit(A2_START, a2_legs(), obs, v3_plan.unit_box(tuple(A1_SPOT)) if A1_SPOT[2] % 90 == 0 else ())
+    for nm, (d, what, pose, end) in (("arm 1 out", d1), ("arm 2 in", d2)):
+        print(f"{nm:10s} least clearance {d:5.0f} mm to {what} at ({pose[0]:.0f}, {pose[1]:.0f}, {pose[2] % 360:.0f} deg); "
+              f"ends at ({end[0]:.0f}, {end[1]:.0f}, {end[2] % 360:.0f} deg)", flush=True)
+    pts, rects = v3_plan.footprint()
+    print("arm 2 at DOCK2:", v3_plan.clearance(DOCK2, obs, pts, rects))
+    return min(d1[0], d2[0])
+
+
 PART_H = 28.0
 LAYER = 0.5
 
@@ -129,6 +185,19 @@ def merge(ms):
 
 def main():
     sc = base.new_scene(NAME)
+    stills = os.environ.get("V4B_STILLS")              # "12.5,40": only those video times, as PNGs in /tmp, no MP4
+    if stills:
+        from PIL import Image
+        want = {int(round(float(t) * FPS)): t for t in stills.split(",")}
+
+        def snap(n_=1):
+            for k in range(sc.n, sc.n + n_):
+                if k in want:
+                    Image.fromarray(sc.render_base()).save(f"/tmp/v4b_still_{want[k]}.png")
+                    print("still", want[k], flush=True)
+            sc.n += n_
+            return None
+        sc.snap = snap
     try:                                   # the same set as video4a: PR 318's rePowder and multi-doser in the enclosure
         from lpbfvid import atomizer
         st = stage.build(sc, skip_stations=("atomizer", "doser"))
@@ -164,7 +233,7 @@ def main():
 
     # ------------------------------------------------------------------------------------------ the arms
     a1 = robots.MobileArm(sc, "arm1", A1_START)
-    a2 = robots.MobileArm(sc, "arm2", stage.PRINTER_DOCK)
+    a2 = robots.MobileArm(sc, "arm2", DOCK2)             # at its work spot while the cabinet's rack is laid out
     rb = a2.rb
     cab = a2.cab
 
@@ -187,7 +256,7 @@ def main():
     # ------------------------------------------------------------------------------------------ the fill dock
     bx, by, bz = BR
     alu, dark = (0.72, 0.74, 0.77), (0.20, 0.21, 0.23)
-    dock = merge([box(bx - 40, bx + 40, EDGE - 45, EDGE + 8, 910, 916), box(bx - 40, bx + 40, EDGE, EDGE + 8, 850, 916),
+    dock = merge([box(bx - 40, bx + 40, EDGE - 45, EDGE + 8, TOP, TOP + 6), box(bx - 40, bx + 40, EDGE, EDGE + 8, TOP - 60, TOP + 6),
                   box(bx - 26, bx + 26, EDGE, by + 62, bz - 16, bz),
                   box(bx - 21, bx - 16.5, by - 56, by + 56, bz, bz + 6), box(bx + 16.5, bx + 21, by - 56, by + 56, bz, bz + 6)])
     sc.add("v4b/fill dock", dock, alu, "v4b:dock", specular=0.4)
@@ -402,7 +471,6 @@ def main():
     (wv, wf), wtip = eoat.wand_mesh()
     sc.add("v4b/wand", base.poly(wv, wf), (0.16, 0.17, 0.19), "v4b:wand", specular=0.35)
     sc.parent["v4b:wand"] = cab
-    Mw = sc.world(a2.name)                                               # the MiR's frame now (at PRINTER_DOCK)
 
     def cab_pt(p):
         """A MiR-local point -> world, for where arm 2 stands when it is called."""
@@ -419,6 +487,21 @@ def main():
                  box(WAND_AT[0] + 24, WAND_AT[0] + 32, wy - 8, wy + 8, P.AMR_TOP + 7, P.AMR_TOP + 135),
                  ring(20.0, 24.5, P.AMR_TOP + 120, P.AMR_TOP + 135, WAND_AT[0], wy)])
     sc.add("v4b/wand holster", hol, dark, "v4b:rack", specular=0.3)
+
+    def camtest(var):
+        """V4B_CAMTEST0 / V4B_CAMTEST="name:ex,ey,ez:tx,ty,tz:fov;...": stills from extra cameras (drafting only)."""
+        spec = os.environ.get(var)
+        if not spec:
+            return
+        from PIL import Image
+        keep = ([tuple(v) for v in sc.cam], sc.view_angle)
+        for item in spec.split(";"):
+            nm, e, t, fv = item.split(":")
+            sc.cam = [tuple(float(v) for v in e.split(",")), tuple(float(v) for v in t.split(",")), (0, 0, 1)]
+            sc.view_angle = float(fv)
+            room.cutaway()
+            Image.fromarray(sc.render_base()).save(f"/tmp/v4b_cam_{nm}.png")
+        sc.cam, sc.view_angle = keep
 
     # ------------------------------------------------------------------------------------------ helpers
     beat = {"n": 0}
@@ -507,6 +590,10 @@ def main():
     def cam_at(eye, at):
         return [tuple(map(float, eye)), tuple(map(float, at)), (0, 0, 1)]
 
+    def cut(cam, fov):
+        """A camera cut: the view jumps, nothing moves between the two."""
+        sc.cam, sc.view_angle = [tuple(v) for v in cam], float(fov)
+
     def cam_p(eye, at):
         """A camera given in the printer's frame."""
         return cam_at(pw(eye), pw(at))
@@ -552,12 +639,16 @@ def main():
     base_a = {n: sc.alpha[n] for n in SHELL + BELOW}
 
     # ------------------------------------------------------------------------------------------ cameras
-    C_WIDE = cam_at((2700, -3350, 2700), (4350, -5750, 950))
-    C_FRONT = cam_at((2950, -4250, 2050), (4050, -5900, 1150))
-    C_GUARD = cam_at((3350, -4700, 1750), (4150, -5950, 1230))
-    C_FILL = cam_at((2850, -5050, 1560), (3780, -5850, 1090))
-    C_FILL2 = cam_at((3000, -5250, 1350), (3660, -5850, 1050))
-    C_CAN = cam_at((4500, -4300, 1900), (4950, -5950, 1100))
+    # (world mm; the printer stands on its bench against the enclosure's page-bottom wall, centre x 1600, its front
+    # to +y; arm 2 works from DOCK2 in the aisle; the fill dock and the container are on the bench's right-hand end)
+    C_WIDE = cam_at((7500, -6900, 5400), (3300, -2800, 600))          # high, from the room's south-east: both doorways
+    C_WIDE2 = cam_at((6700, -5700, 4500), (3300, -2600, 700))         # the same, nearer (still outside the enclosure)
+    C_IN2 = cam_at((4050, -1350, 2150), (2500, -2150, 850))           # inside the enclosure, by its page-right wall
+    C_FRONT = cam_at((950, -1200, 2250), (1900, -2350, 1050))         # arm 2 at the printer, from the left (its mast out of view)
+    C_GUARD = cam_at((1150, -1300, 1800), (1700, -2400, 1200))        # the guard door, from the left, over the hx
+    C_FILL = cam_at((3450, -1550, 1300), (2740, -2180, 1020))         # the fill dock, low, from the open floor
+    C_FILL2 = cam_at((3300, -1750, 1400), (2760, -2150, 1000))
+    C_CAN = cam_at((3650, -1850, 1800), (2700, -2650, 1100))          # the container at the back of the bench's end
     C_IN = cam_p((265, -470, 300), (-5, 0, 22))
     C_TOP = cam_p((150, -235, 250), (-5, 5, 8))
     C_XRAY = cam_p((330, -560, 62), (0, 0, -8))
@@ -566,30 +657,73 @@ def main():
     # the bayonet turns: higher and further left than C_SWAP, over the arm's wrist (from C_SWAP the wrist filled the
     # frame for three seconds), looking down through the shell, which turns see-through as it does for the build
     C_BAYO = cam_p((160, -380, 300), (0, -30, 8))
-    C_RACK = cam_at((3300, -4500, 1900), (4250, -5500, 1050))
+    C_RACK = cam_at((877, -1046, 1900), (1827, -2046, 1050))          # arm 2's cabinet rack, from the left
     C_JAR = cam_p((430, -620, 60), (80, -120, -50))
-    C_END = cam_at((6900, -7300, 4300), (3500, -3900, 500))
+    C_END = cam_at((7600, -4600, 5600), (2200, -2900, 400))           # the room: the enclosure and the prep table
 
     # ============================================================================================ 1
     sc.cam = C_WIDE
     sc.view_angle = 40.0
-    if mark("arm 1 drives back to the multi-doser; arm 2 moves up"):
+    a2.set(A2_START)                                     # on its charger outside, arm folded
+    camtest("V4B_CAMTEST0")
+    if mark("arm 1 out to the multi-doser; arm 2 in to the printer"):
         return finish(sc, marks)
 
-    def a1_strips(pose):
-        room.push_strips(0, pose[:2])
+    def legs_track(arm, legs, on_move=None):
+        """[(update, secs), ...] to drive `legs` one after another; the unit is left where it starts."""
+        start, out = arm.pose, []
+        for pts, eh, rev in legs:
+            up, secs = arm.route(pts, end_heading=eh, reverse_first=rev, on_move=on_move)
+            up(1.0)
+            out.append((up, secs))
+        arm.set(start)
+        return out
 
-    up1, secs1 = a1.route([(3340.0, -3700.0), (3340.0, A1_SPOT[1]), A1_SPOT[:2]], end_heading=A1_SPOT[2], on_move=a1_strips)
-    background(lambda u: up1(base.ease(u)), secs1 / 1.6)                 # shown at 1.6x
-    step(1.6, None)
-    up, secs = a2.route([DOCK2[:2]], end_heading=DOCK2[2], reverse_first=True)
-    step(secs / 1.3, up, cam=C_FRONT, fov=38.0)
+    def queue(track, delay, speedup):
+        t = delay
+        for up, secs in track:
+            background(lambda u, up=up: up(base.ease(u)), secs / speedup, delay=t)
+            t += secs / speedup
+        return t
+
+    tr1 = legs_track(a1, a1_legs(), on_move=lambda pose: room.push_strips(0, pose[:2]))
+    tr2 = legs_track(a2, a2_legs(), on_move=lambda pose: room.push_strips(1, pose[:2]))
+    room.rest_strips()
+    # arm 1 backs out first; arm 2 leaves its charger when arm 1 is through the doorway (it reaches the page-right
+    # doorway well after that): both drives shown 2.4x
+    sp = 2.4
+    t1_end = queue(tr1, 0.3, sp)
+    t2_0 = 0.3 + sum(secs for _, secs in tr1[:2]) / sp
+    t2_end = queue(tr2, t2_0, sp)
+    near = {"d": 1e9}
+    fp_pts, fp_rects = _footprint()
+
+    def nearest(sc_):
+        near["d"] = min(near["d"], _unit_gap(a1.pose, a2.pose, fp_pts, fp_rects))
+    sc.frame_hooks.append(nearest)
+    t_end = max(t1_end, t2_end)
+    # outside: a slow push in while arm 1 backs out and arm 2 drives round to the page-right doorway; cut inside as
+    # arm 2 comes through it; cut to the printer for its last metres (cuts, so the camera never flies through a panel)
+    t_door = t2_0 + (tr2[0][1] + 0.55 * tr2[1][1]) / sp
+    t_dock = max(t_door + 2.0, t2_end - 2.4)
+    step(0.8, None)
+    step(t_door - 0.8, None, cam=C_WIDE2, fov=40.0)
+    cut(C_IN2, 44.0)
+    step(t_dock - t_door, None)
+    cut(C_FRONT, 38.0)
+    step(max(t_end - t_dock, 0.6), None, hold=0.3)
+    sc.frame_hooks.remove(nearest)
+    a1.set(A1_SPOT)
+    a2.set(DOCK2)
+    room.rest_strips()
+    print(f"  the two units never nearer than {near['d']:.0f} mm", flush=True)
 
     # ============================================================================================ 2
     if mark("guard door open; reservoir out"):
         return finish(sc, marks)
     hg0, hg1 = tl((-312, -318.5, 105)), tl((-312 + 515, -318.5, 105))
-    J(hg0 @ T((0, 0, -110)), 1.5, "at the guard door's handle", also=rb.grip_to(OPEN), cam=C_GUARD, fov=36.0)
+    HG0_BACK = 60.0      # the shut guard door's handle is nearly in front of the arm's base here: 110 mm back is out of reach
+    J(hg0 @ T((0, 0, -HG0_BACK)), 1.5, "at the guard door's handle", also=rb.grip_to(OPEN), cam=C_GUARD, fov=36.0)
     L(hg0, 0.6, "onto the handle")
     G(GRIP_BAR)
     L(hg1, 1.7, "guard door open", also=pr.to(gdoor=515.0))
@@ -629,9 +763,10 @@ def main():
     seat = np.array([port[0], port[1], zc1])
     g_dock = T(seat - face) @ gi
     lift0 = T((0, 0, 190)) @ g0
-    via1 = T(np.array([4750.0, EDGE + 330.0, 1400.0]) - lift0[:3, 3]) @ lift0                      # drawn back toward the arm, upright
-    via2 = T(np.array([4050.0, EDGE + 330.0, 1400.0]) - g_dock[:3, 3]) @ g_dock @ R((0, 0, 1), -90.0)   # half turned
-    J(via1, 1.3, "container back from the island", plan=False)
+    # drawn back toward the aisle, upright, clear of the rack module's front (world y -2355 up to z 1437)
+    via1 = T(np.array([2620.0, EDGE - 80.0, 1420.0]) - lift0[:3, 3]) @ lift0
+    via2 = T(np.array([2560.0, EDGE + 120.0, 1450.0]) - g_dock[:3, 3]) @ g_dock @ R((0, 0, 1), -90.0)   # half turned
+    J(via1, 1.3, "container back from the bench's end", plan=False)
     J(via2, 1.5, "container across, turning", cam=C_FILL, fov=38.0, plan=False)
     J(T((0, 0, 70)) @ g_dock, 1.5, "container over the funnel, valve down", plan=False)
     L(g_dock, 0.8, "valve onto the collar", cam=C_FILL2, fov=34.0)
@@ -701,7 +836,7 @@ def main():
     G(GRIP_BAR)
     L(hg0, 1.6, "guard door shut", also=pr.to(gdoor=0.0))
     G(OPEN)
-    L(hg0 @ T((0, 0, -110)), 0.5, "off the handle")
+    L(hg0 @ T((0, 0, -HG0_BACK)), 0.5, "off the handle")
     Jq(PARK, 1.6, cam=C_FRONT, fov=38.0)
     # go in: the shell turns see-through, argon fills the chamber
     sc.alpha["v4b/argon"] = 0.0
@@ -811,7 +946,7 @@ def main():
     sc.alpha["v4b/melt"] = 0.0
     restore = base.both(*[fade([n], base_a[n]) for n in SHELL + BELOW])
     step(1.8, restore, cam=C_DOOR, fov=36.0)
-    J(hg0 @ T((0, 0, -110)), 1.3, "at the guard door's handle", also=rb.grip_to(OPEN))
+    J(hg0 @ T((0, 0, -HG0_BACK)), 1.3, "at the guard door's handle", also=rb.grip_to(OPEN))
     L(hg0, 0.5, "onto the handle")
     G(GRIP_BAR)
     L(hg1, 1.5, "guard door open", also=pr.to(gdoor=515.0))
@@ -859,8 +994,10 @@ def main():
     tipv = np.asarray(wtip, float)                                        # the nozzle's tip in the tool frame
 
     def wand_at(x, y, z=6.0):
-        """Tool pose with the wand level, pointing into the chamber, its nozzle tip at printer-frame (x, y, z)."""
-        M4 = P.tcp_frame((0, 0, 0), (0, 1, 0), 0.0)
+        """Tool pose with the wand level, pointing into the chamber, its nozzle tip at printer-frame (x, y, z). The
+        wand is rolled 6 degrees about its own tube: with no roll, one of its axes stands exactly upright, and the
+        Unreal export's Euler angles lose 0.1-0.2 mm near that (unreal/check.py, importer 'x forward')."""
+        M4 = P.tcp_frame((0, 0, 0), (0, 1, 0), 6.0)
         M4[:3, 3] = np.array([x, y, z]) - M4[:3, :3] @ tipv
         return PF @ M4
 
@@ -1000,50 +1137,84 @@ def main():
     G(GRIP_BAR)
     L(hg0, 1.5, "guard door shut", also=pr.to(gdoor=0.0))
     G(OPEN)
-    L(hg0 @ T((0, 0, -110)), 0.5, "off the handle")
+    L(hg0 @ T((0, 0, -HG0_BACK)), 0.5, "off the handle")
     a1.set(A1_SPOT)
     room.rest_strips()
-    Jq(PARK, 1.8, cam=C_END, fov=34.0)
-    step(2.5, None)
+    Jq(PARK, 1.8)
+    cut(C_END, 42.0)
+    step(3.0, None)
+    camtest("V4B_CAMTEST")
     mark("end")
     return finish(sc, marks)
 
 
 def dress_enclosure(sc, room, atomizer):
-    """The enclosure as video4a leaves it: PR 318's rePowder at the atomizer's spot and its multi-doser on the prep
-    table, the two loose items video4a moves out of the MiR's lane moved the same way."""
-    import alloy_atomize as AA
+    """The enclosure as video4a leaves it: PR 318's rePowder at the atomizer's spot, its container gone (it stands on
+    the printer's bench in this half), and the multi-doser on the prep table, which the shared set has turned round
+    and stood outside the enclosure (stage.PREP_AT); video4a places the rig the same way. The loose items that stood
+    in the MiRs' way are moved by the shared set (stage.AISLE_PROPS)."""
     atom = atomizer.Atomizer(sc, room, effects=False)
-    for n in list(sc.actors):                                  # the container is on the island in this half
+    for n in list(sc.actors):
         if sc.group_of.get(n) == atom.container_group:
             sc.alpha[n] = 0.0
-
-    def move_prop(tag, M4):
-        grp = f"v4a:{tag}"
-        for n in room.names.get(tag, []):
-            sc.group_of[n] = grp
+    # the rack of ready crucibles on the prep table, as video4a draws it (its RACK_X, RACK_Y, RACK_T), less the one
+    # this cycle took (video4a's crucible 3, now in the furnace)
+    table = room.station("doser")["elev"]
+    rack_x, rack_y, rack_t = (1520.0, 1625.0, 1730.0, 1835.0), -2450.0, 15.0
+    rack = pv.Box(bounds=(rack_x[0] - 60, rack_x[-1] + 60, rack_y - 60, rack_y + 60, table, table + rack_t)).triangulate()
+    sc.add("v4b/crucible rack", rack, (0.72, 0.74, 0.77), "v4b:crucibles", specular=0.4)
+    sc.parent["v4b:crucibles"] = room.group
+    sc.gmat["v4b:crucibles"] = stage.PREP_AT
+    cr_mesh = atom.crucible_mesh()
+    for k, x in enumerate(rack_x[:3]):
+        grp = f"v4b:cr{k}"
+        sc.add(f"v4b/crucible{k}", cr_mesh.copy(), atomizer.M.GRAPHITE, grp,
+               specular=0.25)
+        sc.gmat[grp] = stage.PREP_AT @ T((x, rack_y, table + rack_t))
         sc.parent[grp] = room.group
-        sc.gmat[grp] = M4
-    cx, cy = room.ft(12.0, 8.0)
-    move_prop("prop:5:chair", T((830.0, -1130.0, 0.0)) @ R((0, 0, 1), -20.0) @ T((-cx, -cy, 0.0)))
-    bx, by = room.ft(13.0, 6.9)
-    move_prop("prop:6:trash", T((1130.0 - bx, -2790.0 - by, 0.0)))
     try:
         import carousel as CA
         CA.STATION = "pan"
         CA.SEAT_Z = 160.0
         CA.PORT = (-8.0, 75.0, 100.0, 300.0)
-        dx, dy = room.station("doser")["xy"]
+        dx, dy = room.station("doser")["xy"]                          # PR 441's spot, before the table was moved
         table = room.station("doser")["elev"]
-        sc.gmat["md"] = T((dx, -2822.0, table)) @ R((0, 0, 1), 180.0)
+        sc.gmat["md"] = stage.PREP_AT @ T((dx, -2822.0, table)) @ R((0, 0, 1), 180.0)
         sc.parent["md"] = room.group
         CA.Carousel(sc, "md", shuttle=1.0)
     except Exception as e:
         print(f"video4b: the multi-doser did not load ({e!r}); the prep table stands empty", flush=True)
 
 
+def _footprint():
+    import v3_plan
+    return v3_plan.footprint(step=40.0)
+
+
+def _unit_gap(pa, pb, pts, rects):
+    """Least distance between two units' plan outlines (v3_plan.footprint), in mm."""
+    x, y, hd = pa
+    c, s_ = math.cos(math.radians(hd)), math.sin(math.radians(hd))
+    w = np.column_stack([x + pts[:, 0] * c - pts[:, 1] * s_, y + pts[:, 0] * s_ + pts[:, 1] * c])
+    x2, y2, h2 = pb
+    c2, s2 = math.cos(math.radians(h2)), math.sin(math.radians(h2))
+    lx = (w[:, 0] - x2) * c2 + (w[:, 1] - y2) * s2
+    ly = -(w[:, 0] - x2) * s2 + (w[:, 1] - y2) * c2
+    best = 1e9
+    for x0, x1, y0, y1 in rects:
+        dx = np.maximum(np.maximum(x0 - lx, lx - x1), 0.0)
+        dy = np.maximum(np.maximum(y0 - ly, ly - y1), 0.0)
+        best = min(best, float(np.hypot(dx, dy).min()))
+    return best
+
+
 def finish(sc, marks):
-    sc.save()
+    if os.environ.get("V4B_STILLS"):
+        if sc.mp4 is not None:
+            sc.mp4.kill()
+        sc.pl.close()
+    else:
+        sc.save()
     print("\nbeats:")
     for n, label, t in marks:
         print(f"  {n:2d}  {t:6.1f} s  {label}")
@@ -1053,4 +1224,7 @@ def finish(sc, marks):
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["audit"]:
+        print_audit()
+    else:
+        main()

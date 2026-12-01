@@ -23,6 +23,47 @@ Z_MAX = 1850.0            # the unit's mast camera tops out at 1797 mm: anything
 ROUND = ("chair", "trash", "stool", "extinguisher")     # props drawn as round things: checked as circles
 
 
+def _in_doorway(meta, tag, q):
+    """Is this 24-vertex box of 'enclosure:side:N'/panelEdge a frame post standing inside a strip-curtain opening?
+    lpbfvid.cb154 leaves those two posts out of the scene (see KEEP_DOORWAY_POSTS there); this mirrors it."""
+    import os
+    if os.environ.get("LPBF_DOORWAY_POSTS", "") == "1" or not tag.startswith("enclosure:side:") or q[:, 2].min() > 100.0:
+        return False
+    s = meta["enclosure"]["sides"][int(tag.split(":")[2])]
+    a, b = np.array(s["a"], float), np.array(s["b"], float)
+    u = (b - a) / np.linalg.norm(b - a)
+    c = q[:, :2].mean(0) / 1000.0
+    along = float((np.array([c[0], -c[1]]) - a) @ u)
+    return any(float(o["from"]) < along < float(o["to"]) for o in s.get("openings", []))
+
+
+def _layout(out):
+    """The shared set's layout (lpbfvid.stage.LAYOUT) applied to PR 441's obstacles. In "enclosure": the prep table,
+    what stands on it and the small bin under it are turned round and moved out of the enclosure (stage.PREP_AT), the
+    chair, the tall bin and the stool move aside (stage.AISLE_PROPS), and the printer's bench is added."""
+    import os
+    if os.environ.get("LPBF_LAYOUT", "enclosure") != "enclosure":
+        return out
+    c0, c1 = (2209.8, -2697.48), (2209.8, -3617.0 - 30.0 - 380.0)       # stage.PREP_C0, PREP_C1 (a 180 deg turn)
+    moved = ("station:prep", "station:doser", "station:airgradient", "prop:4:")
+    aisle = {"prop:5:chair": (850.0, -1820.0), "prop:6:trash": (830.0, -1100.0), "prop:7:stool": (900.0, -3800.0)}
+    res = []
+    for name, kind, data in out:
+        if any(name.startswith(t) for t in moved):
+            if kind == "box":
+                x0, x1, y0, y1 = data
+                data = (2 * c0[0] - x1 + c1[0] - c0[0], 2 * c0[0] - x0 + c1[0] - c0[0],
+                        2 * c0[1] - y1 + c1[1] - c0[1], 2 * c0[1] - y0 + c1[1] - c0[1])
+            else:
+                data = (2 * c0[0] - data[0] + c1[0] - c0[0], 2 * c0[1] - data[1] + c1[1] - c0[1], data[2])
+        elif name in aisle and kind == "circle":
+            data = (aisle[name][0], aisle[name][1], data[2])
+        res.append((name, kind, data))
+    wall_y = -10.3 * 304.8                             # lpbfvid.stage.BENCH: 2.7 x 0.94 m, 30 mm off that wall
+    res.append(("bench (the printer's)", "box", (250.0, 2950.0, wall_y + 30.0, wall_y + 30.0 + 940.0)))
+    return res
+
+
 def _world(m):
     v = np.frombuffer(base64.b64decode(m["v"]), dtype=np.float32).reshape(-1, 3).astype(float)
     return np.column_stack([v[:, 0], -v[:, 2], v[:, 1]]) * 1000.0
@@ -62,6 +103,8 @@ def obstacles(entrance_open=True):
                 lo, hi = q.min(0), q.max(0)
                 if lo[2] > Z_MAX or hi[2] < 15.0:
                     continue
+                if mat == "panelEdge" and _in_doorway(d["meta"], tag, q):     # left out of the scene (lpbfvid.cb154)
+                    continue
                 out.append((f"{tag}/{mat}/{k}", "box", (lo[0], hi[0], lo[1], hi[1])))
             continue
         lo, hi = p.min(0), p.max(0)
@@ -72,6 +115,7 @@ def obstacles(entrance_open=True):
             out.append((tag, "circle", ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, max(hi[0] - lo[0], hi[1] - lo[1]) / 2)))
         else:
             out.append((name, "box", (lo[0], hi[0], lo[1], hi[1])))
+    out = _layout(out)
     # one circle per round prop, one box per (tag, material) otherwise: merge duplicates of round props
     seen, uniq = {}, []
     for name, kind, data in out:

@@ -14,8 +14,9 @@ y = -94, z = 215, and is taken at its outer end (68, -94, 215), level, from the 
 right, fingers closing vertically. PR 318 notes that the lever is the valve's handle, not a lifting point: a
 stand-in there, and so here.
 
-video4a ends by setting the rePowder's container down at HANDOFF on the island's top, lever toward the enclosure
-(yaw HANDOFF_YAW about z); the second half of the cycle starts with `add_can` at the same spot.
+video4a ends by setting the rePowder's container down at HANDOFF (on the printer's bench in the enclosure layout,
+on the island's top in the old one), lever toward the aisle (yaw HANDOFF_YAW about z); the second half of the cycle
+starts with `add_can` at the same spot, and with the two arms where video4a leaves them (A1_END, A2_WAIT).
 """
 from __future__ import annotations
 
@@ -37,9 +38,28 @@ HANDLE = np.array([356.0, -94.0, 275.0]) - BASE_AT        # (68, -94, 215): the 
 APPROACH = np.array([math.sin(math.radians(-15.0)), math.cos(math.radians(-15.0)), 0.0])   # the tool's z, can frame
 GRIP = AA.GRIP_HANDLE                                     # 2F-85 closure on the 12 mm bar
 OPEN = AA.GRIP_CUP                                        # opened only this far near the machine (PR 318)
-# where the first half of the cycle leaves the can and the second half finds it: on the island's top, at its free
-# end beside the printer's rack; the lever toward the enclosure (+y), so an arm standing on that side can take it
-HANDOFF = np.array([stage.ISLAND["x"] + 1150.0, stage.ISLAND_EDGE_Y - 150.0, stage.ISLAND["h"]])
+# where the first half of the cycle leaves the can and the second half finds it, and where it leaves the two arms.
+if stage.LAYOUT == "enclosure":
+    # on the printer's bench, at its free right-hand end beside the rack module (the printer covers world x 600..2600,
+    # the bench 250..2950), toward the back so the front of that end stays free for the fill dock; lever toward the
+    # aisle (+y), so an arm standing there can take it
+    HANDOFF = np.array([2790.0, -2800.0, stage.BENCH["h"]])
+    # arm 1's stop in front of the prep table (outside the enclosure, its front to the room since it was turned
+    # round): the MiR parallel to the table, arm side (+y) toward it. video4a owns this value; video4b reads it.
+    # x 2240 keeps the arm where it stood relative to the rig and rack before the table was turned (the whole
+    # arrangement turned 180 deg); y -4940 is as near the table as the closet's wall allows (72 mm behind the unit)
+    DOSER_STOP = (2240.0, -4940.0, 0.0)
+    # where video4a leaves arm 1 (inside the enclosure, on the open floor right of the bench, arm folded) and where
+    # arm 2 is all through video4a (on its charger outside). video4a owns these; video4b starts from them.
+    # (x 3402 is the lane centred in the page-bottom doorway, so 4b can back arm 1 straight out through it)
+    A1_END = (3402.0, -2000.0, 90.0)
+    A2_WAIT = tuple(stage.PARK[1])
+else:
+    # on the island's top, at its free end beside the printer's rack; the lever toward the enclosure (+y)
+    HANDOFF = np.array([stage.ISLAND["x"] + 1150.0, stage.ISLAND_EDGE_Y - 150.0, stage.ISLAND["h"]])
+    DOSER_STOP = (2180.0, -1640.0, 180.0)
+    A1_END = (float(HANDOFF[0]), stage.ISLAND_EDGE_Y + 634.0 + 900.0, 270.0)
+    A2_WAIT = tuple(stage.PRINTER_DOCK)
 HANDOFF_YAW = 180.0
 HANDOFF_AT = T(HANDOFF) @ R((0, 0, 1), HANDOFF_YAW)       # 4x4 world: the can's frame at the hand-off
 

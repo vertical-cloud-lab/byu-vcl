@@ -2,6 +2,9 @@
 # Higgsfield browser on the CubXL Pi: Xvfb + headed Chromium with the persistent profile.
 #
 #   ~/higgsfield/hf.sh start [URL]   preflight checks, then Xvfb :90 and Chromium (DevTools on 127.0.0.1:9222)
+#   HF_PROFILE=~/.config/epic-chromium ~/higgsfield/hf.sh start URL
+#                                    the same with another profile (the Epic sign-in for Unreal keeps its own);
+#                                    stop and status find the running profile by themselves
 #   ~/higgsfield/hf.sh stop          close Chromium cleanly (flushes cookies), then stop Xvfb
 #   ~/higgsfield/hf.sh status        what is running, and memory
 #   ~/higgsfield/hf.sh shot OUT.png  raw screenshot of the display (may show the account e-mail;
@@ -13,7 +16,7 @@ set -euo pipefail
 
 HF_DIR="$HOME/higgsfield"
 RUN="$HF_DIR/run"
-PROFILE="$HOME/.config/higgsfield-chromium"
+PROFILE="${HF_PROFILE:-$HOME/.config/higgsfield-chromium}"
 # Not :99. ~/ezrdp/x on this Pi drives the potentiostat PC's Remote Desktop session on :99, and
 # sharing it would let Higgsfield's clicks land in EZware.
 DISP="${HF_DISPLAY:-:90}"
@@ -23,6 +26,8 @@ PORT=9222
 MIN_AVAIL_MIB="${HF_MIN_AVAIL_MIB:-450}"
 
 mkdir -p "$RUN"
+# stop and status act on whichever profile start launched
+if [[ "${1:-}" != "start" && -s "$RUN/chromium.profile" ]]; then PROFILE="$(<"$RUN/chromium.profile")"; fi
 
 # alive PIDFILE NEEDLE: the recorded PID is running and its command line contains NEEDLE.
 # Matching on the command line guards against a recycled PID.
@@ -81,6 +86,7 @@ start)
     --autoplay-policy=user-gesture-required \
     "$url" </dev/null >"$RUN/chromium.log" 2>&1 &
   echo $! >"$RUN/chromium.pid"
+  echo "$PROFILE" >"$RUN/chromium.profile"
   for _ in $(seq 1 60); do devtools_up && break; sleep 0.5; done
   devtools_up || { echo "DevTools did not come up; see $RUN/chromium.log" >&2; exit 6; }
   echo "started: chromium pid $(<"$RUN/chromium.pid"), display $DISP ($GEOM), DevTools 127.0.0.1:$PORT"
@@ -105,7 +111,7 @@ stop)
   else
     echo "chromium not running"
   fi
-  rm -f "$RUN/chromium.pid"
+  rm -f "$RUN/chromium.pid" "$RUN/chromium.profile"
   if alive "$RUN/xvfb.pid" "Xvfb $DISP"; then
     kill -TERM "$(<"$RUN/xvfb.pid")" 2>/dev/null || true
     echo "Xvfb $DISP stopped"
@@ -115,7 +121,7 @@ stop)
   ;;
 status)
   if alive "$RUN/chromium.pid" "--user-data-dir=$PROFILE"; then
-    echo "chromium: running, pid $(<"$RUN/chromium.pid")"
+    echo "chromium: running, pid $(<"$RUN/chromium.pid"), profile ${PROFILE##*/}"
   else
     echo "chromium: not running"
   fi

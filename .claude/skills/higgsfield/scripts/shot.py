@@ -7,13 +7,17 @@
 Blacks out, in screen coordinates: any text on the page that looks like an e-mail address,
 including one split across elements (Higgsfield's code step shows the local part and "@domain"
 in separate spans, which a per-text-node check misses), every filled-in text field (so a
-half-filled sign-in form never shows), every password field, and, with --needles-stdin, any
-text containing a line read from stdin. If a line is an e-mail address, its local part and its
-"@domain" are used as needles too, which catches a display name derived from it. Then crops if
-asked.
+half-filled sign-in form never shows), every password field, and any text holding the
+account's identity. The page supplies that identity itself: Clerk's e-mail address (and its
+local part and "@domain") and names, and Higgsfield's own username. The username is not derived
+from the e-mail. It is the first line of the account menu and the NAME in every /@NAME profile
+link and in the profile page's path. --needles-stdin adds lines read from stdin, with the same
+local-part and "@domain" split for an e-mail address. Then crops if asked.
 
 This only sees the DOM. It can't see text drawn inside images, canvases or cross-origin
-iframes, so look at the result before posting it: this repo is public.
+iframes, or Chromium's own tab strip and address bar, which show the username on the profile
+page. To post a screenshot, always add --crop 1440x813+0+87 (or a tighter crop inside it) so
+the browser's toolbar is dropped, and look at the result first: this repo is public.
 """
 import json
 import os
@@ -27,7 +31,22 @@ RECTS_JS = """(needles) => {
 """ + OFFSET_JS + """
   const re = /[^\\s@<>()"',;:\\/]+@[a-z0-9.-]+\\.[a-z]{2,}/i;
   const dom = /(^|[^\\w\\/])@[a-z0-9.-]+\\.[a-z]{2,}/i;
-  const low = needles.map((s) => s.toLowerCase()).filter((s) => s.length >= 3);
+  // The account's identity, read from the page, so a caller can't forget to pass it.
+  const auto = [];
+  const U = window.Clerk && window.Clerk.user;
+  if (U) {
+    for (const v of [U.username, U.firstName, U.lastName, U.fullName]) if (v) auto.push(String(v));
+    const em = U.primaryEmailAddress && U.primaryEmailAddress.emailAddress;
+    if (em && em.includes('@')) { const i = em.indexOf('@'); auto.push(em, em.slice(0, i), em.slice(i)); }
+  }
+  // Higgsfield's own username, from /@NAME profile links (the account menu's "View profile"
+  // is one) and the profile page's path. Other people's handles get blacked out too.
+  const slug = (h) => { const m = (h || '').match(/^(?:https?:\\/\\/(?:www\\.)?higgsfield\\.ai)?\\/@([^\\/?#]+)/i); return m ? decodeURIComponent(m[1]) : null; };
+  for (const h of [location.pathname, ...[...document.querySelectorAll('a[href*="/@"]')].map((a) => a.getAttribute('href'))]) {
+    const s = slug(h);
+    if (s) auto.push(s, '@' + s);
+  }
+  const low = [...needles, ...auto].map((s) => s.toLowerCase()).filter((s) => s.length >= 3);
   const hit = (t) => re.test(t) || dom.test(t) || low.some((s) => t.toLowerCase().includes(s));
   const squeeze = (t) => (t || '').replace(/\\s+/g, '');
   const out = [];
