@@ -411,6 +411,9 @@ class Mir2:
         return max(1.4, P.ramp_secs(s[-1], AW.MIR_SPEED))
 
 
+LAB_PROPS_BOX = (-8000.0, 8300.0, -2400.0, 2700.0)   # round 18: the north row, glovebox to Aconity, aisle edge to rack N
+
+
 def build():
     AW.NAME, AW.TITLE, AW.AlloyScene = NAME, TITLE, PrintScene      # chapter 4's build(), our name and scene class
     with FL.two_shuttle():                  # round 8: setup_lab's floor, two Shuttles, the Aconity at x = 6950
@@ -426,6 +429,12 @@ def build():
         if nm.startswith(gone) or nm in fixtures:
             sc.set_mesh(nm, pv.PolyData())
             sc.alpha[nm] = 0.0
+    # round 18 (#303, PR #318): the lab's own floor props on the north row this scene stands on (lab_props.py), which
+    # it never drew: #379's Class D posts (the one between the Shuttles, the Aconity's), #452's units, the safety
+    # batch's kit boards, gas panels, bond plates, ground bars and ESD stands, and the powder point by the rePowder.
+    # Only what stands on the floor from the glovebox to the Aconity; nothing hung on the racking or the roof
+    import lab_props
+    lab_props.add(sc, lab_props.box(*LAB_PROPS_BOX), powder_point=True)
     # the bench and the AS 200 on it
     top, legs = bench_mesh()
     sc.add("bench top", top, (0.28, 0.29, 0.31), "bench", specular=0.2)

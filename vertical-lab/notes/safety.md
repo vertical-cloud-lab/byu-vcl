@@ -71,6 +71,25 @@ its own doc and placements file under [`../safety/`](../safety/). They are folde
 Two things the floor can't give, for Kardex: #484's clear floor beside each Shuttle's swinging service panel (the
 sieving cell stands west of Shuttle 1, the Aconity east of Shuttle 2), and where its own panel swings.
 
+**Round 18 measured it** (`python3 point_of_use_batch.py panels` -> [`../out/service_panels.json`](../out/service_panels.json),
+every machine, rack, Class D unit, target post and placed prop with its own clear floor; MiR traffic reported, not
+counted, since a Kardex visit holds the robots off). Both blockers stand only at the front of the outer sides:
+
+| Side (3,124 mm deep) | Clear 800 mm deep | Clear 914 mm (36 in) deep | Clear 1 m deep | What stands in the rest |
+| --- | --- | --- | --- | --- |
+| Shuttle 1, west | the back 2.50 m | the back 2.50 m | the back 2.50 m | the sieving cell, 20 mm off the skin, over the front 0.62 m |
+| The gap between the units (800 mm wide) | 2.35 m in two stretches | - | - | the Class D unit at the front, an O2 monitor on the wall |
+| Shuttle 2, east | the back 1.87 m | 0.82 m (two stretches) | 0.82 m | the Aconity MIDI, 669 mm off the skin, over the front 1.23 m; its ESD stand mid-side |
+
+Kardex publishes no clearance (round 18 read the Shuttle XP brochure, the product page and two order sheets): the
+order sheet gives only "One side Swing / one side Fixed", a box for "Customer has no lateral access to the unit",
+and external supports "only for stand-alone units (not for units positioned side by side)", so side-by-side
+installations, with no floor between units, are normal for Kardex. Nothing was moved: if the panel can be ordered
+on the back half of an outer side, both units already have the floor. The question, item by item, is Kardex
+question 2 in [`../safety/README.md`](../safety/README.md#for-kardex). Only a panel at the front of an outer side
+would move a machine: the Aconity has 820 mm to the packaging station to go east into; the sieving cell can't go
+west without the rePowder.
+
 **#480's exhaust dock** is in `services.py`'s scenes: its fixed part at every exhausted slot and in both bays, its nose
 on its own 30 mm stroke, pulled back before the CombiTac head. Every powered tray has the port, blanked on A, D, K
 and L. MuJoCo ([`../interference.py`](../interference.py) `tray_dock`) found two faults in the dock as #480 drew it,

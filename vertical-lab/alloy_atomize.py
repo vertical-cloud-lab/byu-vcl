@@ -1770,6 +1770,12 @@ def build():
         for n, e in ents.items():
             sc.add(n, e["mesh"], e["color"], "aconity", opacity=e["opacity"])
         sc.gmat["aconity"] = FL.floor_at("aconity", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]))     # x = 6950
+        # round 18 (#303, PR #318): the lab's own floor props on the north row (lab_props.py), which this chapter
+        # never drew: the rePowder's B570 post with the batch's kit board, its 680R and pail, the powder point behind
+        # them, the gas panel, the Class D posts between the Shuttles and at the Aconity, ESD stands, bond plates.
+        # The same floor as chapter 3's (alloy_print.LAB_PROPS_BOX); nothing hung on the racking or the roof
+        import lab_props
+        lab_props.add(sc, lab_props.box(-8000.0, 8300.0, -2400.0, 2700.0), powder_point=True)
     for n in list(sc.actors):                   # the merged rePowder: replaced by its parts
         if n.startswith("repowder:"):
             sc.alpha[n] = 0.0

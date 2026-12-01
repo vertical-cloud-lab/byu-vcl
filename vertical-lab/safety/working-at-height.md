@@ -151,7 +151,10 @@ installation or service manual.
    ([`maintenance.md`](../notes/maintenance.md)). The side whose panel swings needs its own clear floor, which a row
    of thirteen units side by side has only at its ends. The model's two Shuttles stand 800 mm apart, a gap the MiRs
    turn in; whether a panel can swing into it, and how wide a gap the array needs, are Kardex's figures to get before
-   the array is laid out.
+   the array is laid out. Round 18 measured #318's floor ([`../out/service_panels.json`](../out/service_panels.json)):
+   the back 2.50 m of Shuttle 1's west side is clear 1 m deep and the back 1.87 m of Shuttle 2's east side 800 mm
+   deep, since the sieving cell and the Aconity stand only at the sides' fronts. So the panel's place along the
+   side decides it; that is Kardex question 2 in [`README.md`](README.md#for-kardex).
 4. **Own the lockouts, the gas and the floor** while the technician works (section 6), and put the confined-space
    question to the safety professional before the first visit, not during it.
 

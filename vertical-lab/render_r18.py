@@ -12,7 +12,9 @@ so only the clips built on it can show them: chapters 1 and 4-7, the 9:22 clip (
 clip, the maintenance clip, the waste clip, the set-up movie, the finale and the batch's own walk (the last three
 were round 17's). Chapters 2 and 3, the turnaround (atom_base.build), the floor-cleaning scenes, the base-camera,
 safety, ICP-MS, machining-cell and scale-up clips build floors of their own that never drew setup_lab's stations, so
-drawing them again would give the same frames (round 16 found chapter 2 byte-identical): notes/round18.md.
+drawing them again would give the same frames (round 16 found chapter 2 byte-identical): notes/round18.md. This
+round, chapters 3 and 2 take the lab's own floor props on the north row from lab_props.py (#379's Class D posts,
+#452's units, the batch's floor props, the powder point), so they are drawn again too, last.
 
     python3 render_r18.py list | queue JOB ... | check [JOB ...]     # as render_r16.py
     LONGFORM_HD_DIR=r18,r17,r16 LONGFORM_AUDIT_TAG=round18 python3 longform.py
@@ -33,7 +35,7 @@ R.AUDITED.discard("ch6")
 # the order the safety batch shows most in (notes/round18.md): the waste clip looks at the hood's back, where the
 # chemical corner now is; chapter 5 crosses the whole floor (the Aconity, the EDM, the Instrons, the cell behind
 # them); chapter 1 and the 9:22 clip stand at Shuttle 1's bay; the cabling clip flies over everything
-ORDER = ["waste", "ch5", "ch1", "svc_cabling", "workflow", "ch4", "ch7", "ch6", "upkeep"]
+ORDER = ["waste", "ch5", "ch1", "svc_cabling", "workflow", "ch4", "ch7", "ch6", "upkeep", "ch3", "ch2"]
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("list", [])
