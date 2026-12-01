@@ -67,6 +67,54 @@
      ]
     ]
    }
+  },
+  {
+   "i": 1,
+   "chapter": "finale",
+   "part": "timelapse",
+   "text": "By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred and ten terabytes of video if every stream is kept.",
+   "spoken": "By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred and ten terabytes of video if every stream is kept.",
+   "phonemes": "baɪ ðɪ ˈɛnd ʌvðə fˈɜːst jˈɪɹ: ɐbˌaʊt θɹˈiː hˈʌndɹɪd ˈælɔɪz fˈʊli tˈɛstᵻd, ɐ hˈʌndɹɪd ænd sˈɪksti kˈɪləɡɹˌæmz ʌv pˈaʊdɚ, ænd ɐ hˈʌndɹɪd ænd tˈɛn tˈɛɹəbˌaɪts ʌv vˈɪdɪoʊ ɪf ˈɛvɹi stɹˈiːm ɪz kˈɛpt.",
+   "seconds": 10.24,
+   "base.en": {
+    "heard": "By the end of the first year, about 300 alloys fully tested, 160 kilograms of powder, and 110 terabytes of video if every stream is kept.",
+    "wer": 0.061,
+    "diffs": [
+     [
+      "substitute",
+      "a",
+      "one"
+     ],
+     [
+      "substitute",
+      "a",
+      "one"
+     ]
+    ],
+    "unsure": [
+     [
+      "By",
+      0.28
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "by the end of the first year. About 300 alloys fully tested, 160 kilograms of powder, and 110 terabytes of video if every stream is kept.",
+    "wer": 0.061,
+    "diffs": [
+     [
+      "substitute",
+      "a",
+      "one"
+     ],
+     [
+      "substitute",
+      "a",
+      "one"
+     ]
+    ],
+    "unsure": []
+   }
   }
  ]
 }

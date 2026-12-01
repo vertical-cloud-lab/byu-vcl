@@ -61,7 +61,9 @@ into props. No scene file is edited here.
   (IFC §5303.6). **FULL / IN USE / EMPTY** tags, and empties restrained in their own signed row
   ([§4](#4-restraints-carts-caps-and-full-or-empty)).
 - **Where:** cylinders stay where the truck leaves them, and gas reaches the floor by pipe. In the 3,000 ft² layout that
-  is the west-end bank `setup_lab.py` already draws, just inside the west door; in the 6,000 and 10,000 ft² layouts it
+  is the west-end bank `setup_lab.py` already draws, just inside the west door (round 19: 490 mm further north than
+  the scene's, its first position 154 mm clear of the grade-level door's north jamb, which it stood in before;
+  [`small_layout_check.py`](small_layout_check.py)); in the 6,000 and 10,000 ft² layouts it
   is the plant room beside receiving and the argon pad. **A cylinder cart never enters the 3 m MiR aisle or a dock**
   ([§6](#6-where-it-goes)).
 - **Cost:** about **$11,000-16,000** one-off for the bank's brackets, its two switchover manifolds, the point-of-use
