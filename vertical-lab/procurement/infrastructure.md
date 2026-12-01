@@ -1362,7 +1362,9 @@ Academic pricing at Uline or a 3M distributor; the TR-800's lead time; whether B
 ONE: Plantower PMS5003, Senseair S8, Sensirion SGP41 and SHT40; Wi-Fi only (no Ethernet or PoE); USB-C, needs a 5 V supply of at least 2 A; about 1 W typical (*ours*); limit about 50 °C from its parts. Open Air: PMS5003T, reads warm; parts stop at about −10 °C.
 
 ### 3. Contact
-AirGradient: **to find** (the docs link only <https://www.airgradient.com/indoor/> and <https://www.airgradient.com/outdoor/>). DustTrak: Field Environmental (rental) and Raeco (used), contacts to find.
+- **AirGradient** (Chiang Mai, Thailand) sells direct from its site and publishes **no sales email or phone**: the route is the Support Form, <https://www.airgradient.com/support/>, and its schools page says "Volume discounts available for schools" (ONE kit $138, assembled $230). Its reseller page lists no US reseller (verified: <https://www.airgradient.com/professional/schools/>, <https://www.airgradient.com/professional/resellers/>, 2026-12-01).
+- **TSI** (Shoreview, MN): **1-800-680-1220**, +1 651-490-2860, `answers@tsi.com`, form <https://tsi.com/contact-us/> (verified: <https://tsi.com/contact-us/locations/>, 2026-12-01). Its distributor locator answers only a search, so no Utah result was read.
+- **Renting the DustTrak:** **Field Environmental Instruments** (Pittsburgh, 800-393-4009; nearest branches Los Angeles 866-278-2382, Portland, Seattle; no Utah branch): a DustTrak II 8530 at $150 a day, $400 a week, $1,200 a month; a DRX 8533 at $315, $735 and $2,100 (verified with curl after WebFetch got 403, <https://www.fieldenvironmental.com/equipment-rentals/air-rentals/air-quality/particulate-monitors-personal/tsi-dusttrak-ii-aerosol-monitor.html>, 2026-12-01). **RAECO Rents** has a Utah office, 154 East Ford Ave, Suite B, **South Salt Lake**, 866-736-8347, `rents@raecorents.com` (verified: <https://www.raecorents.com/contact-us>, 2026-12-01); whether it rents DustTraks, or still sells used ones, isn't on that page.
 
 ### 4. Open questions
 The price of the **no-display ONE** the spec sheet says exists ("Also available without display") for the trays; a bulk price for 27 units; firmware support for local MQTT; the PM sensor's replacement (MTTF at least 3 years: budget a third of the units a year, about $2,000, *ours*).
@@ -1371,7 +1373,7 @@ The price of the **no-display ONE** the spec sheet says exists ("Also available 
 27 indoor units (24 on the lab floor's trays and stations, 3 in the building's rooms), 1 outdoor; readings every 60 s to the lab's MQTT and MongoDB.
 
 ### 6. Draft email
-> **To:** AirGradient **[contact to find]**
+> **To:** AirGradient, through its Support Form (<https://www.airgradient.com/support/>; no sales email published), for the education team
 > **Subject:** 27 × ONE (some without display) and 1 × Open Air, university lab
 >
 > Hello, please quote 27 assembled ONE monitors, some without the display, and one Open Air, with a volume price and the lead time, the sensors' expected life, and spare sensors with prices. [name, email **[to confirm]**]
@@ -1396,7 +1398,10 @@ The price of the **no-display ONE** the spec sheet says exists ("Also available 
 160 m³/h a tray; 2 in tube at 24 m/s, above the Aluminum Association's 4,500 ft/min; powder trays (B, E, I, M) and fume trays (C, F, G, H) on separate systems; sludge out daily as hazardous waste.
 
 ### 3. Contact
-**To find** for Diversitech, Ruwac and Fike. Sellers in the docs: airpurifiersandcleaners.com (WX-1200), DirectIndustry (Ruwac). Labconco: section 12.
+- **Diversitech** (Montreal; part of the Absolent Air Care Group): **1-855-976-5195**, technical support 1-888-241-3993, `info@diversitech.ca`; "Request a Quote" form <https://www.diversitech-air.com/contact-us/> (verified, 2026-12-01). No US distributor is published; the contact page names a US sales director for the West (not copied). Its wet collectors: <https://www.diversitech-air.com/products/wet-dust-collectors/> (not read).
+- **Ruwac USA** (Holyoke, MA): **(800) 736-6288**, (413) 532-4030, `info@ruwac.com`, application-specialist form <https://www.ruwac.com/contact/> (verified, 2026-12-01). No western rep is published; whether Ruwac USA sells the NA 35 wasn't checked.
+- **Fike** (Blue Springs, MO), for the RICO Ventex ESI valve: **1-800-937-3453** (1-800-YES-FIKE), +1 816-229-3405; form <https://www.fike.com/contact-us/> with "Request a quote (EP|PR|FR)"; no email or rep list published (verified, 2026-12-01). Ask which rep covers Utah for explosion isolation.
+- **Labconco** (the XPert enclosure): section 12. Sellers in the docs: airpurifiersandcleaners.com (WX-1200), DirectIndustry (Ruwac).
 
 ### 4. Open questions
 Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); its water and airflow interlocks and hydrogen venting; the DN100 valve's price and whether one valve serves all powder branches; **sound level at 1 m** (`exposure-monitoring.md` §4); sludge handling and water use.
@@ -1405,7 +1410,7 @@ Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); i
 640 m³/h of aluminium-laden air from up to 6 downcomers, the hand-weighing enclosure and the sieving cell's downdraft; collector outside on the exterior wall by the powder room.
 
 ### 6. Draft email
-> **To:** Diversitech and Ruwac **[contacts to find]**, copy Fike
+> **To:** Diversitech (quote form, `info@diversitech.ca`) and Ruwac USA (`info@ruwac.com`); copy Fike (quote form, 1-800-937-3453)
 > **Subject:** Wet collector for aluminium powder, about 640 m³/h, with DN100 isolation, BYU
 >
 > Hello, please quote a wet collector listed for aluminium dust at about 640 m³/h, with its fan, interlocks and sump vent, and a DN100 passive isolation valve; give the listing, the sound level at 1 m, the PM schedule (sludge and water upkeep), spares with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
@@ -1431,7 +1436,13 @@ Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); i
 Targets: 10 Ω or less through a clamp; floor under 10⁸ Ω to ground (NFPA 77 8.2.2.1); ASTM F2413 SD 35 is 10⁶-3.5 × 10⁷ Ω. Powder kept at about 25 % RH.
 
 ### 3. Contact
-**To find** for every maker. Sellers in the docs: McMaster-Carr, DENIOS US, JME, Ace Industries, MatterHackers, Hisco, Red Wing, DigiKey, TestEquity, Instrumart.
+- **McMaster-Carr** (a catalogue seller, not the maker): orders `chi.sales@mcmaster.com` or **(630) 833-0300** (the line its site shows without JavaScript); the nearest branch to Utah is Los Angeles (Santa Fe Springs), 562-692-5911 (partial: the branch from a search snippet and a directory; the site picks the branch from the visitor's location, 2026-12-01).
+- **DENIOS US** (Louisville, KY): **1-877-388-0187**, `info1@denios-us.com`, form and chat <https://www.denios-us.com/contact> (verified, 2026-12-01). **Newson Gale** (IEP Technologies, Marlborough, MA): **+1 732 961 7610**, `groundit@newson-gale.com`, form <https://www.newson-gale.com/contact-us> (verified, 2026-12-01). Neither publishes a western rep.
+- **Desco, SCS and Statguard** (all Desco Industries): every Desco Industries site answered **403** to the runner, so their contacts are **unverified**: Desco West (Chino, CA) (909) 627-8178 and `Service@Desco.com` from snippets; SCS 919-718-0000 and `service@staticcontrol.com` from directories. Their parts are stocked by DigiKey, TestEquity and Hisco (the docs' sources). Recheck from a browser.
+- **Conductix** (Omaha, NE): order hotline **+1 (402) 339-9300**, form <https://www.conductix.us/en/global-contact-search> (partial: (800) 521-4888 and `info.us@conductix.com` only in a snippet; its distributor and rep finders answer only a form, 2026-12-01). Ace Industries stocks the 11157 shoe.
+- **GW Kent** (Milan, MI): **734-572-1300**, `info@gwkent.com`, quote link <https://www.gwkent.com/contact/>; the ST-1513 shows out of stock at **$206.99** (verified, 2026-12-01). **MatterHackers** (Lake Forest, CA; it makes the PETG-ESD): **+1 (800) 613-4290**, `support@matterhackers.com`, education store <https://www.matterhackers.com/education> (verified, 2026-12-01).
+- **Red Wing for Business:** **1 (800) 239-1064**, form <https://www.redwingforbusiness.com/contact> ("interested in a safety program") (verified, 2026-12-01); Utah stores in Draper, Layton, South Jordan and West Valley City (the Orem page is gone). **Transforming Technologies** (Toledo, OH): 419-841-9552, form <https://transforming-technologies.com/contact-us/> (verified, 2026-12-01). **Botron** (Phoenix, AZ): (623) 582-6700, (888) 257-3680, "Contact Sales" <https://www.botron.com/contact-us> (partial: `sales@botron.com` only in a catalogue on TestEquity's site, 2026-12-01). **Extech** (Teledyne FLIR): +1 (866) 477-3687 from a snippet (unverified: extech.com timed out, then 403, 2026-12-01); Instrumart stocks the 380560.
+- Other sellers in the docs: JME, Ace Industries, Hisco, DigiKey, TestEquity, Instrumart.
 
 ### 4. Open questions
 Stainless or aluminium containers with gasketed lids in stock; the self-testing clamp's listing; the epoxy floor's tested resistance after cleaning; footwear testers' calibration; ESD filament resistance figures.
@@ -1440,7 +1451,7 @@ Stainless or aluminium containers with gasketed lids in stock; the self-testing 
 About 12 bars, 5-7 clamps, 6-10 people in the zones, a 1,400-3,700 ft² floor, aluminium powder with a low MIE.
 
 ### 6. Draft email
-> **To:** McMaster-Carr (order online), DENIOS and Newson Gale distributors **[to find]**
+> **To:** DENIOS US (`info1@denios-us.com`, 1-877-388-0187) and Newson Gale (`groundit@newson-gale.com`); McMaster-Carr online for the catalogue parts
 > **Subject:** Quote: grounding and bonding for metal-powder stations, BYU
 >
 > Hello, please quote the clamps, leads and self-testing clamps in our list, and say which are FM approved and their lead times. [name, email **[to confirm]**]
@@ -1464,7 +1475,10 @@ About 12 bars, 5-7 clamps, 6-10 people in the zones, a 1,400-3,700 ft² floor, a
 GS-3246: 32 ft 1 in platform, 38 ft 1 in working height, 3 ft 10 in × 8 ft, 5,218 lb, up to 2,227 lb a tire (210 psf overall), 700 lb and 2 people indoors, 115 V charger. Z-33/18: 38 ft 10 in working, 14 ft 1 in up and over, 8,094 lb.
 
 ### 3. Contact
-DOZR, Sunbelt Rentals and Guardian Fall Protection: **to find** (the docs link their Provo rental, course and training pages). Bilco, Fall Protect, MSA: to find.
+- **DOZR** (a rental marketplace): sales **1-888-598-6510**, support 1-877-638-1898, `equipment@dozr.com`, <https://help.dozr.com/contact> (verified: its Provo listings, <https://dozr.com/rent/scissor-lift/32-ft-electric/Provo-UT>, 2026-12-01). For Provo it shows a 32 ft electric scissor from **Wheeler Machinery (CAT), Lindon, UT** at $565 a day, $1,244 a week, $2,737 for 4 weeks, and from its unnamed supplier network at $328, $738 and $1,501: the range in section 1. A 34 ft electric boom (Genie Z-33/18 class) is $270-835 a day. Its FAQ also names Sunstate, Patriot and United Rentals for Provo.
+- **Sunbelt Rentals, Provo** (branch #1117): 1281 S Industrial Pkwy, Provo, UT 84606, **801-607-9664**, Mon-Fri 7-5, aerial work platforms in stock. Training: **1-888-846-1078**, `customersafetytraining@sunbeltrentals.com`, MEWP course page <https://www.sunbeltrentals.com/training/safety/mewp-training/> (verified, 2026-12-01; the course price sits behind a CAPTCHA).
+- **Guardian Fall Protection** (training): **+1-800-466-6385**, `Customer.Service@guardianfall.com`, training form <https://guardianfall.com/training/inquiry>; EDU-100 $360 and EDU-120 $1,150 a person; its training sites are in Pasadena, TX and Franklin, MA, none in the West (verified, 2026-12-01).
+- **Fall Protect** (Diversified Fall Protection) has a **Utah office: 875 S 600 W, Heber City, UT 84032, (801) 839-2900**; main 1-844-958-1144; quote form <https://www.fallprotect.com/contact> (verified, 2026-12-01; closed Dec 24 to Jan 1). **Bilco** (commercial products): (800) 366-6530, `commercial@quanex.com`, <https://www.bilco.com/Contactus> (verified, 2026-12-01; its rep locator answers only a form). **MSA:** 1-800-672-2222, `us.cs@msasafety.com` (verified: <https://us.msasafety.com/contact-us>, 2026-12-01). **Ergodyne:** 800-225-8238, `Support@ergodyne.com` (verified, 2026-12-01). **Genie** (Terex AWP), for model questions: sales 800-536-1810, form <https://www.genielift.com/en/about-genie/contact-us> (verified, 2026-12-01).
 
 ### 4. Open questions
 Delivery to the site, the lift's anti-entrapment option and battery type (AGM or lithium, not flooded lead-acid indoors); familiarization on each rented model; who carries the frequent and annual inspections (the rental house); training on site for 3 people.
@@ -1473,7 +1487,7 @@ Delivery to the site, the lift's anti-entrapment option and battery type (AGM or
 A 36 ft clear building, rare ceiling jobs (lights, sprinkler heads, a damper every four years), 14 × 16 ft grade-level doors.
 
 ### 6. Draft email
-> **To:** a Provo rental branch (via DOZR) and Sunbelt training **[to find]**
+> **To:** DOZR (1-888-598-6510; Wheeler Machinery in Lindon is its Provo partner) or Sunbelt Rentals Provo (801-607-9664), and Sunbelt training (`customersafetytraining@sunbeltrentals.com`)
 > **Subject:** Rental: 32 ft electric slab scissor with anti-entrapment, about two weeks a year; MEWP training for 3, Provo
 >
 > Hello, please quote day, week and 4-week rates for a GS-3246-class scissor with anti-entrapment, delivered to Provo, and MEWP training for three people. [name, email **[to confirm]**]
