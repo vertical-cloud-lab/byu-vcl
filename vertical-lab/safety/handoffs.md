@@ -83,7 +83,7 @@ one over each cluster of sources (5, 7 or 9 by building size)
 
 #### PR #489 · `facility/small-high-bay.md`
 
-**Why:** PR #489's own finding, fixed in `vertical-lab/safety/placements/` (round 19): at 3,000 ft² the gas bank's first position stood in the grade-level door's opening (the door's north jamb is at 30.0 ft), so the bank moves 490 mm north (`gas-cylinders.tsv`; `vertical-lab/safety/small_layout_check.py`).
+**Why:** found by round 19's check of PR #489's layout and fixed in `vertical-lab/safety/placements/`: at 3,000 ft² the gas bank's first position stood in the grade-level door's opening (the door's north jamb is at 30.0 ft), so the bank moves 490 mm north (`gas-cylinders.tsv`; `vertical-lab/safety/small_layout_check.py`).
 
 **Replace**
 ````text
