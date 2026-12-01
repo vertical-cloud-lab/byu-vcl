@@ -184,7 +184,11 @@ ITEMS = {
     "ESD stand, DED": ("esd", 4300.0, -7600.0, 0.0, "behind the DED, its dirty side", "esd"),
     "mat, DED": ("mat", 4300.0, -8550.0, 0.0, "on the DED's way out to the south", "mat"),
     # chemicals: the fume hood and the waste station
-    "chemical spill kit, hood": ("spill", 1700.0, -7450.0, 0.0, "behind the fume hood, off the walkway", "spill_chem"),
+    # the safety batch (PR #318, 2026-12-01) settled one acid and caustic kit for the hood and the cabinets: #483 had it
+    # behind the hood at (1700, -7450), #482 between its cabinets, #486 beside the hood; it stands between the
+    # flammable and corrosives cabinets in the chemical corner behind the hood (point_of_use_batch.py)
+    "chemical spill kit, hood": ("spill", 410.0, -9300.0, 90.0, "the chemical corner behind the fume hood, between "
+                                 "the flammable and corrosives cabinets", "spill_chem"),
     "splash board, hood": ("wallboard", 2110.0, -6700.0, 90.0, "on the fume hood's east side, 1.2-1.8 m up",
                            "hood"),
     # the machining cell (#367)
@@ -732,6 +736,10 @@ def floor_parts() -> dict:
             feeds = [pv.Cylinder(center=(x_, 0.0, (z0 + SO.ROOF_Z) / 2), direction=(0, 0, 1), radius=17.0,
                                  height=SO.ROOF_Z - z0, resolution=12).triangulate() for x_ in (-90.0, 90.0)]
             S._add(out, "g1902 supply", S._merge(feeds).transform(M, inplace=False), "galv")
+    # the safety batch (PR #318, 2026-12-01): the 17 placements files of PRs #470-#487, settled into one registry
+    # (point_of_use_batch.ENTRIES and ZONES); VLAB_SAFETY_BATCH=0 leaves them out
+    import point_of_use_batch as PB
+    out.update(PB.floor_parts())
     return out
 
 
@@ -742,9 +750,11 @@ def floor_meshes() -> dict:
     import pickle
     cache = HERE / ".cache"
     cache.mkdir(exist_ok=True)
-    h = hashlib.sha256(b"".join((HERE / f).read_bytes() for f in ("point_of_use.py", "safety_other.py",
-                                                                   "safety.py"))).hexdigest()[:16]
-    path = cache / f"point_of_use_floor_{h}_{int(SO.ICPMS_ON_FLOOR)}.pkl"
+    h = hashlib.sha256(b"".join((HERE / f).read_bytes() for f in ("point_of_use.py", "safety_other.py", "safety.py",
+                                                                   "point_of_use_batch.py",
+                                                                   "safety/electrical_plan.py"))).hexdigest()[:16]
+    path = cache / (f"point_of_use_floor_{h}_{int(SO.ICPMS_ON_FLOOR)}"
+                    f"_{os.environ.get('VLAB_SAFETY_BATCH', '1')}.pkl")
     if path.exists():
         return pickle.loads(path.read_bytes())
     by: dict = {}

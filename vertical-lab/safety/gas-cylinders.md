@@ -13,8 +13,10 @@ Everything was read from public pages and this repo on 2026-12-01. **Nobody was 
 IFC with Utah amendments, in force from 2026-07-01** ([facility README](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/README.md#everything-else-a-building-has-to-provide)).
 
 **Building assumptions**, as #458 sets them: about **36 ft clear** (the Newmark feedback on
-[#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343)), so the Shuttles top out at about 34 ft, the 10.5 m
-units of the height table in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off);
+[#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343)), with the Shuttles at the model's 9.15 m, about 30 ft
+([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m (the 10.5 m units of the height table in
+[`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+are PR #344's 13-unit array at its own height);
 and a floor of **3,000 to 10,000 ft²** (the 2026-11-28 request on #343), laid out as in
 [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#1-what-3000-10000-ft-holds-from-the-new-estimates)
 and its `small_footprint.py`.
@@ -94,7 +96,7 @@ Cited here, not redone:
 | **Liquid nitrogen** | none in #318; the glovebox's first purge "needs a dewar or a bigger generator" | | | **Not needed** if the buffer is cylinders. A dewar would follow the ICP-MS dewar's rules, its O₂ sensor at 5 ft |
 | **CO₂** | none ([`needs.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/needs.md#3-gases)) | | | none. Never on the powder (the SDS, [`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#3-safety-systems-wed-build-in)). A CO₂ cylinder would fall under §5307.2 like argon; §5307.3's CO₂ detection is for beverage systems over 100 lb. The AirGradient ONEs already read room CO₂ ([`notes/airgradient.md`](../notes/airgradient.md)) |
 | **Oxygen, fuel gases** | none | | | none. If one ever comes (a torch in the workshop, an ICP-MS option), it brings the separation rule in [§4](#separation-of-oxidizers-from-flammables) |
-| **Fire-suppression gas** | only the 50 ft array, or the 13 units of 10.5 m under 36 ft, in the 10,000 ft² layout | | | sold with the array as its own listed cylinder bank (Kardex's ENGEL uses nitrogen; argon where trays hold magnesium, [`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#argon-and-nitrogen-running-out-of-oxygen)). Out of scope here, except that its room needs the same restraints and oxygen monitoring |
+| **Fire-suppression gas** | only PR #344's array, at its own heights: the 50 ft one, or 13 units of 10.5 m under 36 ft, in the 10,000 ft² layout | | | sold with the array as its own listed cylinder bank (Kardex's ENGEL uses nitrogen; argon where trays hold magnesium, [`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#argon-and-nitrogen-running-out-of-oxygen)). Out of scope here, except that its room needs the same restraints and oxygen monitoring |
 
 ### The nitrogen generator's buffer
 
@@ -238,9 +240,11 @@ room; that is an assumption, not a standard. One full argon cylinder is about 9.
   layout's room one cylinder alone can take the bottom layer below 19.5 %.
 - **The dewar is the biggest store indoors,** fifteen cylinders' worth. Its monitor is already planned. Piping the
   ICP-MS from the tank ([§2](#2-every-gas-and-how-it-should-arrive)) removes it.
-- **Inside a Shuttle.** A 10.5 m Shuttle holds about 90 m³ (2.78 × 3.07 × 10.5 m, *ours*). A full 8.2 m³ helium
-  cylinder emptying into it gives 19.1 % if mixed, and less at the top, where helium collects. Keeping tray M's
-  cylinder to about 2 m³ (an 80 ft³ size) holds it above 20.4 %; the limit is about 6 m³. `safety.md` already asks
+- **Inside a Shuttle.** A 9.15 m Shuttle holds about 78 m³ (2.78 × 3.07 × 9.15 m, *ours*). A full 8.2 m³ helium cylinder
+  emptying into it gives 18.8 % if mixed (20.9 % × e^(−8.2/78)), and less at the top, where helium collects. Keeping
+  tray M's cylinder to about 2 m³ (an 80 ft³ size) holds it at about 20.4 %; the limit, for 19.5 %, is about 5.4 m³ (78
+  × ln(20.9/19.5)). *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear
+  roof:* this said 90 m³, 19.1 % and 6 m³, for a 10.5 m unit. The 2 m³ cylinder still holds. `safety.md` already asks
   Kardex about an O₂ sensor inside, at the service door. The cylinder is one more reason.
 - **An excess-flow valve where the house line enters** (*recommended*, not required for an inert gas): the
   microbulk tank can feed a broken line far faster than any machine draws. Set it well above the peak legitimate draw
@@ -300,9 +304,9 @@ the east side, the pad outside the east wall):
 - **Point-of-use panels at the drops** `setup_lab.py` already draws: the glovebox (x −7,300), the rePowder (−3,640), the
   MIDI (7,300) and the DED (3,900), each at the top of its drop at 1.8 m. Add the EOS and the ICP-MS once they go on
   the house line.
-- **The line goes round the backs of the 10.5 m Shuttles** at 4.15 m, as `setup_lab.py` routes it, hung from the
+- **The line goes round the backs of the 9.15 m Shuttles** at 4.15 m, as `setup_lab.py` routes it, hung from the
   building. **Where it meets a Shuttle** (the nitrogen into each Shuttle's side cavity at 2.6 m), a flexible hose loop,
-  so the building and a 34 ft Shuttle can move differently in an earthquake without shearing the line (the facility
+  so the building and a 30 ft Shuttle can move differently in an earthquake without shearing the line (the facility
   README leaves open whether the Shuttles are braced to the building).
 - **Bollards** where a forklift works near the bank (receiving, the plant room): "guard posts or other approved
   means" (IFC §5303.5.2, built to §312).
@@ -356,7 +360,7 @@ rides there. The gas supply itself and the O₂ monitors already planned are cos
    low-level exhaust as well?
 4. **Restraints:** may restraints be fixed to pallet-rack uprights, or only to the building's walls or to stands
    anchored in the slab? Are two per cylinder expected here?
-5. **Inside a Shuttle:** is a helium cylinder that rides on a tray inside a 34 ft Shuttle acceptable? What restraint,
+5. **Inside a Shuttle:** is a helium cylinder that rides on a tray inside a 30 ft Shuttle acceptable? What restraint,
    size limit and sensor would you want?
 6. **Outdoors:** may the reserve cylinders live on the argon pad, behind its screen, instead of indoors? What
    setbacks and weather cover would apply?

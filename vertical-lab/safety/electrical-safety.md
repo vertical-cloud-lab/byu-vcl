@@ -18,8 +18,11 @@ and the city's building official, electrical inspector and fire marshal would se
 
 **Building assumptions.** About 36 ft clear, the most these buildings offer (Newmark's feedback on #343,
 [`zoning-and-safety.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#4-what-else-to-look-for-in-a-building)),
-so the Shuttles top out at about 34 ft: 10.5 m units, per the height table in
-[`sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off).
+with the Shuttles at the model's 9.15 m, about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m.
+The 10.5 m units in the height table in
+[`sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+are PR #344's 13-unit array at its own height. *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles
+under a 36 ft (10.97 m) clear roof:* the drive bay is at 8.9-9.15 m, not 10.2-10.5 m (below, and question 8).
 Floor options of 3,000 to 10,000 ft² ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md),
 the 2026-11-28 request on #343). Utah enforces the **2023 NEC and the 2024 IFC** from 2026-07-01
 ([facility README](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/README.md#codes-that-decide-the-building)).
@@ -250,9 +253,9 @@ stay clear. The 1.3 m between the faces also clears the 48 in of Condition 3 at 
 3. **A sign on the north wall:** ELECTRICAL EQUIPMENT, QUALIFIED PERSONS ONLY, KEEP CLEAR.
 4. **The panels' directories filled in,** and each disconnect marked with what it feeds (IFC 603.4.2; OSHA 1910.303(f)).
 
-**With 10.5 m Shuttles in a 36 ft building:**
+**With 9.15 m Shuttles in a 36 ft building:**
 - **The drive.** Kardex doesn't publish where a unit's drive and control cabinet sit. `kardex_height.md` keeps a
-  260 mm drive bay at the top as *our inference*, about 10.2-10.5 m up on a 10.5 m unit.
+  260 mm drive bay at the top as *our inference*, about 8.9-9.15 m up on a 9.15 m unit (`vlm.Z_TOP_IN` 8,890 mm).
 - **Reaching it.** Its working space is then a lift's platform, and the floor behind or beside each unit needs room
   for a scissor lift. A 13-unit array would have a disconnect at the floor and a drive cabinet at the top of each.
   Ask Kardex (question 8).
@@ -574,7 +577,7 @@ $35,000.
    landlord's 110.16(B) and 110.24 labels?
 7. **For Vertiv:** do the GXT5LI and PSI5 lithium units accept a hard-wired remote emergency power-off, and does a
    GFCI downstream of a GXT5's output still trip while it runs on battery?
-8. **For Kardex:** where are the drive cabinet and main switch on a 10.5 m Shuttle, and can the drive be serviced
+8. **For Kardex:** where are the drive cabinet and main switch on a 9.15 m Shuttle, and can the drive be serviced
    from inside the unit, or only from a lift?
 
 ## How the plan and its checks were made

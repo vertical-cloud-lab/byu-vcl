@@ -7,11 +7,16 @@ garments, wrist straps and tacky mats belong to #452 and are only cited here. Ph
 [`placements/powder-grounding-bonding.tsv`](placements/powder-grounding-bonding.tsv) for the step that will combine the
 safety PRs; no shared scene file is edited.
 
-Building assumptions, from #343: about 36 ft clear, so the Shuttles are 10.5 m (34 ft) units, and two of them hold
-58 trays ([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off),
-[`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md));
-3,000-10,000 ft² of floor. In a 3,000 ft² building there is no powder room, and the jar store and the cabinets sit on
-the lab floor. The 6,000 ft² layout has a 440 ft² powder room on an outside wall.
+Building assumptions, from #343: about 36 ft clear, with the Shuttles at the model's 9.15 m (30 ft;
+[`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m, and two of them hold about 48 trays by PR #344's slot rule
+(its 9.2 m row in
+[`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md);
+the 10.5 m units in
+[`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+are PR #344's 13-unit array at its own height); 3,000-10,000 ft² of floor. In a 3,000 ft² building there is no powder
+room, and the jar store and the cabinets sit on the lab floor. The 6,000 ft² layout has a 440 ft² powder room on an
+outside wall. *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* 58
+trays and 34 ft became about 48 and 30 ft; no item or count below changes.
 
 "Ours" marks a design choice or estimate made here and not taken from a standard or a vendor.
 - **Quoted clauses** were read in the public preview of NFPA 484 (2015), or in NFPA's second-draft report for NFPA 77
@@ -42,7 +47,7 @@ the lab floor. The 6,000 ft² layout has a 440 ft² powder room on an outside wa
   - **Proposed (ours):** a bare stainless strip on each powder tray. Two sprung copper-graphite shoes on each
     Shuttle's lift ride the strip, with the same two-reading check `atom_ground.py` uses at the atomizer, and
     nothing on a tray is opened until that bond reads. The shoes are on the lift, which comes down to the opening,
-    so nobody works at 34 ft to service them (#456).
+    so nobody works at 30 ft to service them (#456).
 - **Six more MiR250 spots need floor plates:** the sieving cell, both Shuttle openings, the Aconity MIDI, the
   glovebox and the DED. That uses the atomizer's design unchanged.
 - **Containers: metal for every aluminium lot, not just the fines.** NFPA 484 (2015) 12.4.1.4: "Each container for
@@ -158,7 +163,7 @@ transit.
 | The CombiTac's PE alone | exists; mates first | none on storage trays; none in transit; it proves the mains earth, not the tray's body |
 | **A ground strip on each powder tray, and two sprung copper-graphite shoes on each Shuttle's lift (chosen, ours)** | grounds every tray, storage trays too, in transit and at the opening; the same two-reading check as the atomizer's plates; nothing trails; the shoes come down to the opening for service | a wear part on each lift that Kardex must accept; the strip has to stay clean (it is inside the Shuttle, away from the powder) |
 | A carbon-fibre or wire bonding brush instead of shoes | cheap, tolerant of misalignment | higher and more variable contact resistance than a solid shoe; can shed fibres where powder is open |
-| Contacts at every slot | grounded in storage too | two per slot, up to 58 slots and 34 ft up (#456); no need, since nothing is open in a slot except on a docked active tray |
+| Contacts at every slot | grounded in storage too | two per slot, up to about 48 slots and 30 ft up (#456); no need, since nothing is open in a slot except on a docked active tray |
 | The CombiTac's two spare poles as a bond loop | proves the tray body's bond through the coupling | active trays only; Stäubli and the electrician must agree |
 
 **The design (ours, for Kardex and EHS).**

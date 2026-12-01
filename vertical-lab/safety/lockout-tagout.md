@@ -17,12 +17,18 @@ machines' makers would supply their own lockout steps.
 
 **The building assumed.**
 - **Height:** about 36 ft clear (the Newmark feedback on
-  [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343)). So the Shuttles top out around 34 ft: 10.5 m
-  units, per the height table in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off).
+  [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343)), with the Shuttles at the model's 9.15 m, about
+  30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m. The 10.5 m units in the height table in
+  [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+  are PR #344's 13-unit array at its own height.
+  *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* two units
+  hold about 48 trays, not 58, and the lift travels about 8.6 m, not 10. No lockout point or count changes.
 - **Floor:** 3,000 to 10,000 ft² (the 2026-11-28 request on #343,
   [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#1-what-3000-10000-ft-holds-from-the-new-estimates)).
-  - At 3,000-6,000 ft²: #318's two Shuttles. At 10.5 m they hold up to 58 trays, 12 of them powered in #318 today.
-  - At 10,000 ft²: the array, 13 Shuttles of 10.5 m holding 352 powered trays.
+  - At 3,000-6,000 ft²: #318's two Shuttles. At 9.15 m they hold about 48 trays by PR #344's slot rule (its 9.2 m
+    row; the model's own plan uses 18 slots and leaves 21.4 m of column free, `notes/tray_plan.md`), 12 of them
+    powered in #318 today.
+  - At 10,000 ft²: PR #344's array, at its own height: 13 Shuttles of 10.5 m holding 352 powered trays.
 - Counts below are for **two Shuttles**, with the 13-Shuttle figure in brackets where it differs.
 
 ## Short answer
@@ -49,7 +55,8 @@ machines' makers would supply their own lockout steps.
   - The air, N₂, chilled-water and vacuum lines have no manual valves.
   - **Add one isolation board per Shuttle, at floor level** (P2): a breaker per dock with lock-offs, and padlockable
     valves with bleeds on each riser and on the bay dock.
-- **The Shuttle stores energy in its lift.** A tray of up to 1,080 lb can sit on the extractor some 10 m up.
+- **The Shuttle stores energy in its lift.** A tray of up to 1,080 lb can sit on the extractor nearly 9 m up (the column
+  ends at 8.89 m).
   - Kardex's main switch should take a padlock; ask Kardex to confirm.
   - The lift has to be lowered or blocked, to Kardex's procedure, before anyone works in the shaft.
   - The inert-gas suppression has to be locked off before anyone enters a unit.
@@ -134,7 +141,7 @@ what the design in PR #318 provides; P1-P8 are the additions in [§3](#3-where-t
 | Energy | Size | Today | Missing |
 |---|---|---|---|
 | Electrical: the Shuttle's own supply | 208 V three-phase, about 35 A and up to 8.6 kVA a unit ([`notes/voltage.md`](../notes/voltage.md#what-this-means-for-the-dock), [`facility/needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/needs.md)) | Kardex's own main switch; its place on the XP 500 isn't in our documents | Confirm it takes a padlock in OFF, and has an auxiliary contact for P7 (P5) |
-| **Gravity:** the extractor platform with a tray | Trays up to 1,080 lb (strong), 794 lb (medium) or 502 lb (light); about 10 m of travel at 10.5 m; 2.0 m/s vertical ([README](../README.md#the-kardex-shuttle-xp-500)) | The drive's brake (not a lockout device) | Kardex's procedure to park the lift at the bottom, or block it mechanically, before anyone enters the shaft; and whether it is counterweighted (P5) |
+| **Gravity:** the extractor platform with a tray | Trays up to 1,080 lb (strong), 794 lb (medium) or 502 lb (light); about 8.6 m of travel at 9.15 m (0.3 to 8.89 m, `vlm.Z_LOW` to `Z_TOP_IN`); 2.0 m/s vertical ([README](../README.md#the-kardex-shuttle-xp-500)) | The drive's brake (not a lockout device) | Kardex's procedure to park the lift at the bottom, or block it mechanically, before anyone enters the shaft; and whether it is counterweighted (P5) |
 | Motion: the extractor in and out (0.7 m/s); the safety shutter at the back of the bay | | Kardex's safeguards at the opening, the shutter among them: for operation, not servicing | Covered by the main switch, once confirmed |
 | Stored gas: the array's suppression | A nitrogen (Kardex ENGEL) or argon (IG-01) flood of the unit ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#argon-and-nitrogen-running-out-of-oxygen)) | "a pre-discharge alarm and a lockout for maintenance", called for and not designed | The suppression maker's lockout, used before anyone enters a protected unit (P5) |
 | Everything on the trays inside | Each powered tray is live from its own UPS, slot or no slot | — | **Locking out the Shuttle and every dock leaves every tray inside it live.** Hands go into a tray only at the opening or on the cart, after P1 |

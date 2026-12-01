@@ -18,13 +18,16 @@ and gowning). So it stays on respirators. Gowning and the rest of the PPE are #4
   ([questions](#7-questions-for-a-safety-professional-or-the-fire-marshal)).
 - *(ours)* marks our own estimate or reading; *(snippet)* a fact seen only in a search result.
 - **Building assumptions,** from [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343): about 36 ft clear,
-  so the Shuttles top out around 34 ft (13 units of 10.5 m, the
-  [height
-  table](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)),
+  with the Shuttles at the model's 9.15 m, about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m
+  (the 13 units of 10.5 m in the [height
+  table](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+  are PR #344's array at its own height),
   and a floor of 3,000 to 10,000 ft²
   ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
   Neither changes who wears a respirator. They change how many powder boundaries there are, so how many cabinets
   ([§5](#5-where-respirators-are-kept-and-cleaned)).
+- *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* "34 ft"
+  became "30 ft", and the 10,000 ft² row in §5 now names PR #344's array. Who wears what doesn't change.
 
 | File | What |
 | --- | --- |
@@ -128,7 +131,7 @@ modelled year: 667 atomizer runs, about 600 sievings and 309 prints.
 
 **Not in the list:** loading a crucible charge (solid feedstock, not powder), the jars in the Shuttles (sealed, moved
 by the arms), and the arms' own work. **The VLMs' height doesn't add a respirator task:** a jar broken in a Shuttle
-comes to the opening on its tray, and the rare job inside a 34 ft unit is fall protection's question
+comes to the opening on its tray, and the rare job inside a 30 ft unit is fall protection's question
 ([#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456)) before it is a respirator's.
 
 ## 2. Which respirator for each task
@@ -342,7 +345,7 @@ apart, wash in warm water (43 °C, 110 °F, at most) with a mild detergent, rins
 | --- | --- | --- |
 | about 3,000 ft² (round 11's floor; no powder room, stock in cabinets) | one: the lab floor | 1 |
 | about 6,000 ft² (adds a 440 ft² powder room on an outside wall, the EOS and the Meltio cell) | two: the lab floor and the powder room | 2 |
-| about 10,000 ft² (the same, bigger rooms, the 50 ft or 34 ft array) | two | 2 |
+| about 10,000 ft² (the same, bigger rooms, PR #344's array: 8 units of 15.15 m, or 13 of 10.5 m under 36 ft) | two | 2 |
 | ten a day (20,000-25,000 ft², [`needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#short-answer)) | as #452 draws them | one per gowning station |
 
 **Where in the scene.** The powder boundary isn't drawn yet. #452 sets it, and the cabinet goes on its clean side.

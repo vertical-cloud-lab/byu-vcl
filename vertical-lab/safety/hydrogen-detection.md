@@ -15,9 +15,13 @@ a search result. The 2024 IFC was read on UpCodes' GSA edition, and §916 on the
 based on it. Utah's amendments weren't checked.
 
 **The building assumed**, as [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343) now stands:
-- **About 36 ft clear** (the Newmark feedback). So a Shuttle tops out around 34 ft: 10.5 m units in the height table
-  in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off).
-  The scene draws 9.15 m units under roof steel at 10.97 m (`setup_lab.Z_CEIL`, [`notes/kardex_height.md`](../notes/kardex_height.md)).
+- **About 36 ft clear** (the Newmark feedback), with the Shuttles at the model's 9.15 m (30 ft, `vlm.UNIT_H`) under
+  roof steel at 10.97 m (`setup_lab.Z_CEIL`, [`notes/kardex_height.md`](../notes/kardex_height.md)). The 10.5 m units
+  in the height table in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+  are PR #344's 13-unit array at its own height, not the model's pair.
+- **Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:** the
+  volumes and the in-unit sensors were already at 9.15 m. Only the 10.5 m alternative is gone, so the gap over a unit
+  is 1.82 m, not 0.5-1.8 m.
 - **3,000-10,000 ft² of floor** (the 2026-11-28 request,
   [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
   At 36 ft that is about 3,060-10,190 m³ of air.
@@ -220,9 +224,10 @@ lights and piping, not in exhaust ducts
   - The head goes **in the top section, under the cladding's roof** (in the model, the 260 mm drive bay;
     [`notes/kardex_height.md`](../notes/kardex_height.md)), on the side away from the extractor's path. Its cable
     leaves through the roof.
-  - For the 9.15 m units that is about 9.0 m up, and about 10.3 m for 10.5 m units. **The 0.5-1.8 m between a
-    Shuttle's top and the roof steel** is where a ceiling head over the Shuttles catches anything that leaks out
-    through the roof seams.
+  - For the 9.15 m units that is about 9.0 m up: inside the drive bay (8.89-9.15 m), 125 mm under the inside of the
+    25 mm roof panel, so within the top 0.5 m that §3 counts. **The 1.82 m between a Shuttle's top and the roof
+    steel** (10.97 − 9.15 m) is where a ceiling head over the Shuttles catches anything that leaks out through the
+    roof seams.
   - Kardex has to agree to the penetration. It is the same question as the aspirating smoke detection the facility
     doc puts inside the units, and one sample pipe could serve both.
 - **A powder room** (the 6,000 and 10,000 ft² options): one head at its own ceiling, over the stock.

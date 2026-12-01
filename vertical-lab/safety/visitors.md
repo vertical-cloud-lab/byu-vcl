@@ -11,8 +11,13 @@ for the combining step. No scene file is changed.
 **The building assumed** (from [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343) and
 [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344)):
 - **About 36 ft clear,** from [the Newmark feedback on #343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343#issuecomment-6837686929).
-  So the two VLMs are **10.5 m units, topping out around 34 ft** (the 36 ft row of the
-  [height table in `facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)).
+  The two VLMs are the model's **9.15 m units, about 30 ft** ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at
+  10.97 m. The 36 ft row of the
+  [height table in `facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off),
+  13 units of 10.5 m, is PR #344's array at its own height.
+- *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* this note
+  first said 10.5 m units. The gallery's glass now shows a unit's top from 2.1 m back under a 9 ft head, not 1.7 m
+  (§3), so a 9 ft head is enough with more room to spare.
 - **3,000 to 10,000 ft²,** from [the 2026-11-28 request](https://github.com/vertical-cloud-lab/byu-vcl/issues/343#issuecomment-7236695997),
   answered in [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md).
   PR #344's 20,000 ft² plan is the large case.
@@ -69,7 +74,7 @@ safety advice. The questions at the end are for the people who decide.
 The sibling issues cover the rest, and this doc points to them instead of repeating them:
 - staff gowning, eyewash, showers, extinguishers and first aid: [#452](https://github.com/vertical-cloud-lab/byu-vcl/issues/452);
 - egress, maps, door cards, the assembly point and what the robots do on an alarm: [#467](https://github.com/vertical-cloud-lab/byu-vcl/issues/467);
-- work at height on the 34 ft units: [#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456);
+- work at height on the 30 ft units: [#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456);
 - food and drink: [#459](https://github.com/vertical-cloud-lab/byu-vcl/issues/459);
 - hand-wash sinks at the exits: [#462](https://github.com/vertical-cloud-lab/byu-vcl/issues/462);
 - lockout for contractors' work: [#455](https://github.com/vertical-cloud-lab/byu-vcl/issues/455).
@@ -119,14 +124,16 @@ since a shoe cover over a sandal protects nothing (ours).
     north and east sides, and the EOS, the machining cell and the Meltio cell fill the south side
     (`out/tray_plan.json`; the plans in [`notes/safety.md`](../notes/safety.md)).
   - From the west end, a visitor sees the whole 20.4 m of the aisle, the units docking along both rows, and both
-    10.5 m units standing over the north row.
+    9.15 m units standing over the north row.
 - **What has to change for it:** rack W's shelves come out across the aisle's width (y -5,400 to -2,400, up to 2.74 m),
   so that visitors don't look through stored goods. Its uprights stay, and so does the ABC extinguisher hung there on
   the aisle's axis ([`notes/safety.md`](../notes/safety.md)), which is small and on an upright.
 - **The robots keep working.** The glass is the separation, so nobody in the gallery needs PPE or the dress code.
-- **How tall the glass has to be** (ours, from geometry): with eyes at 1.6 m, the top of the nearer 10.5 m unit is
-  12.8 m away. It shows under a **9 ft (2.74 m) head** to anyone standing within 1.7 m of the glass, and under a 10 ft
-  head within 2.3 m.
+- **How tall the glass has to be** (ours, from geometry): with eyes at 1.6 m, the top of the nearer 9.15 m unit is
+  12.8 m away. It shows under a **9 ft (2.74 m) head** to anyone standing within 2.1 m of the glass, and under a 10 ft
+  head within 2.7 m. (From the glazing's south end the unit's corner is 12.8 m off on the slant, 11.6 m of that
+  straight out from the glass. The sight line rises 1.14 m to a 9 ft head and 7.55 m to the unit's top, so
+  1.14 × 11.6 / (7.55 − 1.14) = 2.1 m. For PR #344's 10.5 m units it was 1.7 and 2.3 m.)
 - **The glazing:**
   - **It has to be safety glazing.** A pane is in a hazardous location when it is over 9 ft², its bottom edge is under
     18 in, its top edge is over 36 in and a walking surface is within 36 in (IBC §2406.4.3, (snippet):
@@ -162,7 +169,7 @@ since a shoe cover over a sandal protects nothing (ours).
   - **It keeps clear of the safety equipment.** It is 2.6 m from the fume hood and doesn't block the path to its shower,
     and the nearest O2 monitor, the DED's, is about 2.4 m north of it.
 - **What it shows:** the backs of the fume hood, the DED and the EDM up close; the lathe and its arm through the
-  machining cell's guarding; the Meltio cell; the 10.5 m units above the south row; and the aisle through the gaps
+  machining cell's guarding; the Meltio cell; the 9.15 m units above the south row; and the aisle through the gaps
   between the south row's machines. That is less than the gallery shows, but it is from inside the room.
 - **The robots keep working.** Three things keep them out of the bay, and the visitors' good behaviour is not one of
   them:
@@ -204,7 +211,7 @@ since a shoe cover over a sandal protects nothing (ours).
 | Size | Gallery | Bay | Notes |
 |---|---|---|---|
 | **3,000 ft²** (74 × 41 ft) | **None.** The building has no support rooms; the offices are on campus | probably none, since the floor fills the building | a vision panel in a door at the aisle's west end, the floor walk, and remote tours as the default |
-| **6,000 ft²** (100 × 60 ft) | The figure puts the control room along the north wall, behind the north row. Its view would be the backs of the glovebox and the rePowder, with the 10.5 m units beside it. Move the control room to the west end, or glaze a corridor there | behind the EDM, as above | |
+| **6,000 ft²** (100 × 60 ft) | The figure puts the control room along the north wall, behind the north row. Its view would be the backs of the glovebox and the rePowder, with the 9.15 m units beside it. Move the control room to the west end, or glaze a corridor there | behind the EDM, as above | |
 | **10,000 ft²** (125 × 80 ft) | as for 6,000 ft². The 50 ft array's high bay needs its own window if it is to be seen | as above | |
 | **20,000 ft²** (`footprint.py`) | drawn in the south-west office block, about 70 ft from the floor, while the floor's west end faces the mechanical room. Swap them | as above | a note for PR #344 |
 

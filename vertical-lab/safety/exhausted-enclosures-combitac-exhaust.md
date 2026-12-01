@@ -13,11 +13,18 @@ xvfb-run -a python3 coupling.py exhaust      # out/coupling_exhaust.json and the
 python3 coupling.py exhaust --no-render      # the numbers only
 ```
 
-**Building assumptions** (from #343 and PR #344): about 36 ft clear, so the Shuttles are 10.5 m (34 ft) units, 13 of
-them for 352 trays ([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off));
+**Building assumptions** (from #343 and PR #344): about 36 ft clear, with the Shuttles at the model's 9.15 m (30 ft;
+[`vlm.py`](../vlm.py) `UNIT_H`) under roof steel at 10.97 m ([`setup_lab.py`](../setup_lab.py) `Z_CEIL`). PR #344's
+[`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+puts 13 units of 10.5 m under 36 ft for its 352-tray array; that is the array's height, not the model's;
 3,000-10,000 ft² of floor ([`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
 Round 11's two Shuttles are what is sized here. Altitude matters for fans: air at about 1,400 m (Lehi, Provo) is
 1.02 kg/m³, not sea level's 1.20.
+
+**Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:** the longest
+branch drops 9 m, not 10, so it loses 2.5 kPa, not 2.7, and the powder fan needs 5.8 kPa and 1.7 kW, not 5.9 and 1.8.
+Over a unit there is now 1.82 m to the roof steel, not 18 in; the header stays at the floor for its cleanouts and the
+collector.
 
 ![Docked: the CombiTac head and the duct nose mated, the damper open, the tray's flap pulled open](../out/vlm_coupling_exhaust_still.png)
 
@@ -43,8 +50,8 @@ Round 11's two Shuttles are what is sized here. Altitude matters for fans: air a
   F, G, H: printers, furnace, resin and IPA, flux) go to a separate fan. Each slot's branch has a normally closed damper
   that opens only once mated, and closes before the tray leaves. The bay's dock has one damper for each system.
 - **Down, not up.** Each branch drops in its own 2 in downcomer inside the column to a header at the floor. Over a
-  10.5 m unit under 36 ft clear, the 18 in left belong to the sprinklers, and the collector's sludge has to come out
-  daily, so it belongs at grade.
+  9.15 m unit under 36 ft clear there is 1.82 m to the roof steel, so a header would fit, but its cleanouts would be
+  30 ft up, out of reach over the units, and the collector's sludge has to come out daily, so it belongs at grade.
 - **The collector:** the facility docs already settle it: outside, or a wet-type collector listed for the dust indoors,
   interlocked to water and airflow, its sump vented for hydrogen. For 640 m³/h (377 cfm), a wet separator of the Ruwac
   NA class, isolated from the header by a DN100 passive flap valve, the smallest size found.
@@ -182,7 +189,7 @@ pressures for each fitting (ours, rules of thumb), with Swamee-Jain friction, 0.
 | Branch duct | **2 in OD stainless, 1.2 mm wall (48.4 mm bore)** | |
 | Branch velocity | **24.2 m/s (4,760 ft/min)** | at least 4,500 ft/min for aluminium fines ([AA F-1](https://www.aluminum.org/sites/default/files/2021-11/Safe_Handling-Aluminum_Fine_Particles.pdf): "a minimum velocity of 4500 f.p.m. should be maintained in the conveying ductwork"); the 2024 IFC's Table 2203.3.1.2 lists 4,000 ft/min for "aluminum and magnesium powder" |
 | Friction | 144 Pa/m | |
-| One branch, tray to the header | 1.8 kPa with a 4 m drop; **2.7 kPa with a 10 m drop** (the top slots of a 10.5 m unit) | fittings 3.9 velocity pressures: outlet, flap, port, sliding joint, three elbows, damper, junction |
+| One branch, tray to the header | 1.8 kPa with a 4 m drop; **2.5 kPa with a 9 m drop** (the top slots of a 9.15 m unit, under the drive bay at 8.89 m): 9.6 m of duct at 144 Pa/m (1,385 Pa) + 1,161 Pa of fittings = 2,546 Pa (ours, `exhaust_line()`'s formula; its default is still a 10 m riser, 2,690 Pa, in the JSON) | fittings 3.9 velocity pressures: outlet, flap, port, sliding joint, three elbows, damper, junction |
 | Powder header | **DN100 (98 mm bore), 23.6 m/s at 640 m³/h**, 57 Pa/m | the smallest passive isolation flap valve is DN100 (§6) |
 | Bleed at the header's far end | 640, 480, 320, 160, 0 m³/h with 0-4 trays open | holds 23 m/s in the header whatever is docked |
 | Fume branches | 3 in downcomers (73 mm), 10.6 m/s; a 5 in header | no conveying velocity needed |
@@ -203,11 +210,13 @@ floor ([`notes/coupling.md`](../notes/coupling.md#the-pump-a-scroll-on-the-floor
 | Shuttle 2, rear (2R1-2R4) | M (2R3) | H (2R4) |
 | Shuttle 2, front (2F1, 2F2) and its bay | I (2F2), the bay | G (2F1), the bay |
 
-That makes 6 powder and 6 fume downcomers, at most about 10 m each.
+That makes 6 powder and 6 fume downcomers, at most about 9 m each (from under the drive bay at 8.89 m).
 
 **Why down, not up:**
-- **The sprinklers.** Under 36 ft clear, a 10.5 m unit leaves 18 in, which is NFPA 13's clearance under the
-  deflectors (`facility/README.md`). A header there would sit in the sprinklers' space.
+- **The reach, more than the sprinklers.** Under 36 ft clear, a 9.15 m unit leaves 1.82 m to the roof steel
+  (10.97 − 9.15 m), more than NFPA 13's 18 in under the deflectors (`facility/README.md`) or ESFR's 36 in, so a header
+  would fit over the units. But nobody can reach it there (`working-at-height.md` §3), and its cleanouts and dampers
+  need reaching. (With PR #344's 10.5 m units only the 18 in was left, which is what this bullet first said.)
 - **The collector belongs at grade.** AA F-1 has its sludge out daily, and a roof is the wrong place for daily wet
   work, or for water in a Utah winter.
 - **Cleanouts at the floor.** The IFC asks for cleanouts (2203.3.3), and at the floor they can be reached.
@@ -239,7 +248,9 @@ sees a constant flow, which suits a wet collector's scrubbing, and the header ne
      snippet). So it is one per Shuttle, or one larger unit for both.
    - Diversitech's Typhoon WX-1200 is an "Explosion Proof Wet Dust Collector" for 1,200 cfm, at USD 23,331.60
      (snippet; the page is gone). It is too big for 377 cfm, but it gives the price class.
-4. **The fan, on the clean side** (AA F-1): 640 m³/h at about **5.9 kPa (24 in w.c.)**, 1.8 kW at the shaft, so a 3 kW
+4. **The fan, on the clean side** (AA F-1): 640 m³/h at about **5.8 kPa (23 in w.c.)**: the 9 m branch's 2,546 Pa,
+   the header's 1,000, the flap valve's 300, the collector's 1,800 and the stack's 150. That is 1.7 kW at the shaft
+   (0.178 m³/s × 5,796 Pa / 0.6, ours), so a 3 kW
    spark-resistant pressure blower, unless the separator has its own. It runs 3-4 minutes before powder work and at
    least 2 hours after (AA F-1).
 5. **The wet collector's own rules** (AA F-1; [`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#metal-powder-fire-and-dust-explosion)):
@@ -285,12 +296,12 @@ Shuttles.
 | Airflow monitor on each exhausted enclosure, alarming below 50 fpm | Recommended (Labconco, above); the interlock in `EXH_SEQUENCE` | 8 | each exhausted tray | about USD 300-600 each (not quoted) | a test each month |
 | Tray port, flap and bracket (blanked where unused) | Recommended: any tray can stand in the bay | 12 | every powered tray | ours, about USD 300-600 each | flap and spring checked at each tray service |
 | Duct dock: nose, seal, cylinders, damper, flow switch | **Required** to exhaust a docked tray; dampers that close on undocking (#461) | 8 slots + 2 bays (the bays with 2 dampers) | right-hand side wall, y −25 mm of the slot frame | ours, about USD 2,000-3,500 each (not quoted); CombiTac has no module for it ([Stäubli](https://www.staubli.com/content/dam/spot/CT-Overview-11014010-en.pdf)) | seal replaced on wear; damper stroke-tested each month |
-| 2 in stainless downcomers (powder) | **Required:** 4,500 ft/min (AA F-1); metal duct, bonded, cleanouts (IFC 2203.3.2-2203.3.3, 2203.4.2) | 6, up to 10 m each | the columns' cavities | about USD 1,000-2,000 each installed (estimate) | inspect and clean as the DHA sets |
+| 2 in stainless downcomers (powder) | **Required:** 4,500 ft/min (AA F-1); metal duct, bonded, cleanouts (IFC 2203.3.2-2203.3.3, 2203.4.2) | 6, up to 9 m each | the columns' cavities | about USD 1,000-2,000 each installed (estimate) | inspect and clean as the DHA sets |
 | 3 in downcomers (fume) | Recommended | 6 | the columns' cavities | about USD 800-1,500 each (estimate) | |
 | DN100 powder header with cleanouts, and a bleed damper at its far end | **Required** (same rules) | about 20 m, 1 bleed | at the floor, along the Shuttles to the exterior wall | about USD 5,000-10,000 (estimate) | cleanouts opened as the DHA sets |
 | Passive isolation flap valve, DN100 | Probably required: NFPA 660's draft 9.8.2.1 protects equipment over 8 ft³ with an explosion hazard, and isolation keeps a collector's explosion out of the process (NFPA 69). Ask (§9) | 1 | where the header leaves the building | price not found ([Fike/RICO Ventex ESI](https://my.fike.com/_fike_docs/New_Docs_System/Explosion%20Protection/Explosion%20Isolation/Ventex%20Type%206/Ventex/Datasheets/ET0412GB_VENTEX_ESI_06112019.pdf)) | inspection each year per the maker |
 | Wet collector for aluminium, about 640 m³/h | **Required:** outside, or listed wet-type indoors (IFC 2203.3.1.1); interlocks, sump vent (AA F-1; `zoning-and-safety.md` §3) | 1 (or 2 of the Ruwac NA 35 class) | outside, on the exterior wall by the powder room | about USD 20,000-30,000 ([Diversitech WX-1200](https://www.airpurifiersandcleaners.com/diversitech-wx-1200-wet-dust-collector) at USD 23,332, snippet; [Ruwac NA 35](https://directindustry.com/prod/ruwac-industriesauger-gmbh/product-196384-1979840.html), price not found) | **sludge out daily** (AA F-1), as hazardous waste; water topped up; fan runs 2 h after powder work |
-| Spark-resistant fan on its clean side, 640 m³/h at about 5.9 kPa | Recommended (AA F-1), unless part of the separator | 1 | with the collector | about USD 3,000-8,000 (estimate). [Global Industrial HADP9](https://www.globalindustrial.com/p/hazardous-location-blower-hadp9-12-hp-1-ph-explosion-proof-ccw-top-horizontal) is AMCA Type B at USD 1,609, but only 1 in of static | about 1.8 kW running: about USD 1,400 a year at USD 0.09/kWh, continuous |
+| Spark-resistant fan on its clean side, 640 m³/h at about 5.8 kPa | Recommended (AA F-1), unless part of the separator | 1 | with the collector | about USD 3,000-8,000 (estimate). [Global Industrial HADP9](https://www.globalindustrial.com/p/hazardous-location-blower-hadp9-12-hp-1-ph-explosion-proof-ccw-top-horizontal) is AMCA Type B at USD 1,609, but only 1 in of static | about 1.7 kW running: about USD 1,350 a year at USD 0.09/kWh, continuous (1.72 kW × 8,760 h × USD 0.09) |
 | Fume fan and stack, 640 m³/h at 0.9 kPa | Recommended | 1 | roof, or the wall with a stack above the roof | about USD 3,000-8,000 (estimate) | about 0.3 kW |
 | Heated make-up air for the added 1,280 m³/h (750 cfm) | Required with the exhaust; already in `needs.md`'s total | | the make-up air units | inside `needs.md`'s figures | gas heat in winter |
 | Ducted 3 ft balance enclosure for weighing by hand | Recommended: not recirculating, for aluminium (OSHA 2016 on NFPA 484 §9.4.13.15) | 1 | the powder room | from USD 8,040 at Fisher (search snippet; [the XPert family](https://www.fishersci.com/shop/products/labconco-xpert-filtered-balance-systems-without-airflow-monitors-230v-14/p-3640962)); the recirculating 3 ft System is about USD 10,320 there | face-velocity check each year |

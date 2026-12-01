@@ -1,0 +1,1752 @@
+{
+ "places": [
+  {
+   "key": "exit door W",
+   "kind": "door",
+   "at": [
+    -12900.0,
+    -4300.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed; the H2 alarm's amber horn/strobe (#471) and the no-food sign (#479) share its wall panel",
+   "topics": [
+    "egress-and-emergency-info",
+    "cold-storage-and-food",
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "exit door E",
+   "kind": "door",
+   "at": [
+    12900.0,
+    -4300.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "egress-and-emergency-info",
+    "cold-storage-and-food",
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "exit sign, north-west",
+   "kind": "exitsign",
+   "at": [
+    -5514.0,
+    2650.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on rack N's upright at x -5514",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "exit sign, north-east",
+   "kind": "exitsign",
+   "at": [
+    5458.0,
+    2650.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on rack N's upright at x 5458, which the electrical bay keeps",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "exit sign, south-west",
+   "kind": "exitsign",
+   "at": [
+    -9000.0,
+    -8000.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "exit sign, south-east",
+   "kind": "exitsign",
+   "at": [
+    9500.0,
+    -8000.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "horn/strobe, north",
+   "kind": "hornstrobe",
+   "at": [
+    5496.0,
+    2800.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #477 put it on rack N's upright at x 2715, which #481's electrical bay takes out; on the upright at x 5458 instead",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "horn/strobe, south",
+   "kind": "hornstrobe",
+   "at": [
+    1500.0,
+    -12850.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on the south wall beside the people's door",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "camera, north corridor",
+   "kind": "dome",
+   "at": [
+    -10960.0,
+    2800.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "camera, south wall",
+   "kind": "dome",
+   "at": [
+    0.0,
+    -12850.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
+   "key": "gallery glazing",
+   "kind": "glazing",
+   "at": [
+    -12900.0,
+    -7790.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #475 put it in rack W's bays 1-2 (y -5400 to -2400), where #477's west exit is; in bay 0 (y -9124 to -6457) it looks at the EOS strip and the aisle's west end",
+   "topics": [
+    "visitors"
+   ]
+  },
+  {
+   "key": "viewing bay",
+   "kind": "stanchions",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: the people's door is the visitors' door; a post added at x 3300 so the belt from x 1900 to 3300 is the staff gate onto the walkway",
+   "topics": [
+    "visitors"
+   ]
+  },
+  {
+   "key": "floor sign, bay west",
+   "kind": "floorsign",
+   "at": [
+    2700.0,
+    -10300.0
+   ],
+   "solid": [
+    2500,
+    2900,
+    -10500,
+    -10100
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "visitors"
+   ]
+  },
+  {
+   "key": "floor sign, bay east",
+   "kind": "floorsign",
+   "at": [
+    5700.0,
+    -10300.0
+   ],
+   "solid": [
+    5500,
+    5900,
+    -10500,
+    -10100
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "visitors"
+   ]
+  },
+  {
+   "key": "electrical bay",
+   "kind": "elecbay",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: rack N's bays 5 and 6 out; T1, LP-N, LP-S, T2, PP-4 on strut 150 mm off the north wall",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "isolation board, Shuttle 1",
+   "kind": "isoboard",
+   "at": [
+    900.0,
+    1562.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: #474's P2 board and #481's DS-1 are one panel on the Shuttle's back (the lockable main is the disconnect), its handle at 1.5 m; on #474's floor frame at y +1.9 m its face would be 0.9 m from T1's, under the 36 in NEC asks. Lockout station A on its side",
+   "topics": [
+    "lockout-tagout",
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "isolation board, Shuttle 2",
+   "kind": "isoboard",
+   "at": [
+    4530.0,
+    1562.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: #474's P2 board and #481's DS-2",
+   "topics": [
+    "lockout-tagout",
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "EPO, west",
+   "kind": "epo",
+   "at": [
+    -11733.0,
+    -2050.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on rack W beside #483's west e-stop (one emergency point), not #481's own post at (-11300, -2200)",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "EPO, east",
+   "kind": "epo",
+   "at": [
+    11733.0,
+    -2750.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on rack E beside #483's east e-stop, not #481's post at (11350, -2200)",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "GFCI box, plant",
+   "kind": "wallcase",
+   "at": [
+    1300.0,
+    1562.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #481's post at (1815, 1900) stands in the north corridor and lengthens walks by up to 5 m; on Shuttle 1's back at its right-hand corner, by the gap",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "battery pail",
+   "kind": "can",
+   "at": [
+    -2300.0,
+    -7850.0
+   ],
+   "solid": [
+    -2490,
+    -2110,
+    -8040,
+    -7660
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "ABC, chargers",
+   "kind": "abcwall",
+   "at": [
+    1700.0,
+    -7197.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #481's candidate (-2300, -12150) is behind the machining cell, a dead end; a B456 on the hood's back, 2.6 to 4.3 m from the three chargers (IFC 309.5: 20 ft)",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "splash shield, hood shower",
+   "kind": "shield",
+   "at": [
+    20.0,
+    -6680.0
+   ],
+   "solid": [
+    20,
+    40,
+    -7100,
+    -6260
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: between the hood's G1902 and charger 1",
+   "topics": [
+    "electrical-safety"
+   ]
+  },
+  {
+   "key": "flammable cabinet",
+   "kind": "cab",
+   "at": [
+    410.0,
+    -8380.0
+   ],
+   "solid": [
+    410,
+    867,
+    -8926,
+    -7834
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #482's spot is in the chargers' no-storage area; against the machining cell's east fence, 2.3 m from the hood",
+   "topics": [
+    "flammable-corrosive-storage"
+   ]
+  },
+  {
+   "key": "corrosives cabinet",
+   "kind": "cab",
+   "at": [
+    410.0,
+    -10020.0
+   ],
+   "solid": [
+    410,
+    867,
+    -10312,
+    -9728
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: with the flammable cabinet, the spill kit between them (#482's order)",
+   "topics": [
+    "flammable-corrosive-storage"
+   ]
+  },
+  {
+   "key": "lab fridge",
+   "kind": "cab",
+   "at": [
+    410.0,
+    -10720.0
+   ],
+   "solid": [
+    410,
+    1020,
+    -11020,
+    -10420
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #479's spot (200, -9100) is inside the machining cell; at the corner's south end, door to the walkway",
+   "topics": [
+    "cold-storage-and-food"
+   ]
+  },
+  {
+   "key": "IPA waste can",
+   "kind": "can",
+   "at": [
+    1800.0,
+    -7450.0
+   ],
+   "solid": [
+    1640,
+    1960,
+    -7610,
+    -7290
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #482's spot (2350, -6700) is in the walkway between the hood and the DED; behind the hood, where #483's spill kit was",
+   "topics": [
+    "flammable-corrosive-storage"
+   ]
+  },
+  {
+   "key": "broken glass box",
+   "kind": "fbox",
+   "at": [
+    1100.0,
+    -7460.0
+   ],
+   "solid": [
+    950,
+    1250,
+    -7760,
+    -7460
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #476's spot (2400, -6750) is in the walkway; behind the hood",
+   "topics": [
+    "sharps-broken-glass"
+   ]
+  },
+  {
+   "key": "tip box",
+   "kind": "fbox",
+   "at": [
+    1450.0,
+    -7400.0
+   ],
+   "solid": [
+    1350,
+    1550,
+    -7600,
+    -7400
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: as the glass box",
+   "topics": [
+    "sharps-broken-glass"
+   ]
+  },
+  {
+   "key": "blade bank, hood",
+   "kind": "wallcase",
+   "at": [
+    2000.0,
+    -7197.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: onto the hood's back, out of the walkway",
+   "topics": [
+    "sharps-broken-glass"
+   ]
+  },
+  {
+   "key": "airflow monitor, hood",
+   "kind": "wallcase",
+   "at": [
+    2050.0,
+    -6238.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "chemical-hygiene-plan"
+   ]
+  },
+  {
+   "key": "burn station",
+   "kind": "wallcase",
+   "at": [
+    1250.0,
+    -7197.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #478 puts it at the hood's G1902 (450, -7300), which stands in #481's chargers' 3 ft area with no wall beside it; on the hood's back, 1 m round the hood's west end from the shower, with its folding stool",
+   "topics": [
+    "fire-blanket-burn-kit"
+   ]
+  },
+  {
+   "key": "gas bank",
+   "kind": "gasbank",
+   "at": [
+    -10350.0,
+    820.0
+   ],
+   "solid": [
+    -10350,
+    -10020,
+    -160,
+    1800
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: x -10350, y -160 to 1800, chained in a strut frame",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "cylinder hand truck",
+   "kind": "handtruck",
+   "at": [
+    -9650.0,
+    2200.0
+   ],
+   "solid": [
+    -9950,
+    -9350,
+    1850,
+    2550
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #470's spot (-9800, 1950) is in the bank's frame; chained beside its north end",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "argon shut-off",
+   "kind": "wallcase",
+   "at": [
+    -10560.0,
+    1950.0
+   ],
+   "solid": [
+    -10585,
+    -10385,
+    1850,
+    2050
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "gas panel, glovebox",
+   "kind": "gaspanel",
+   "at": [
+    -7100.0,
+    -632.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "gas panel, rePowder",
+   "kind": "gaspanel",
+   "at": [
+    -3440.0,
+    -632.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "gas panel, Aconity",
+   "kind": "gaspanel",
+   "at": [
+    7500.0,
+    -632.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "gas panel, DED",
+   "kind": "gaspanel",
+   "at": [
+    4100.0,
+    -7038.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "gas-cylinders"
+   ]
+  },
+  {
+   "key": "lockout station B",
+   "kind": "wallcase",
+   "at": [
+    -5925.0,
+    -1725.0
+   ],
+   "solid": [
+    -6135,
+    -5715,
+    -1860,
+    -1700
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "lockout-tagout"
+   ]
+  },
+  {
+   "key": "respirator cabinet",
+   "kind": "wallcase",
+   "at": [
+    -11833.0,
+    1950.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed (#452's clean side): on rack W beside #483's west PPE board, with the PAPR charging shelf on top",
+   "topics": [
+    "respiratory-protection"
+   ]
+  },
+  {
+   "key": "used-filter can",
+   "kind": "can",
+   "at": [
+    -7650.0,
+    2550.0
+   ],
+   "solid": [
+    -7810,
+    -7490,
+    2390,
+    2710
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "respiratory-protection"
+   ]
+  },
+  {
+   "key": "sharps shelf, packaging",
+   "kind": "wallcase",
+   "at": [
+    10300.0,
+    -620.0
+   ],
+   "solid": [
+    9950,
+    10650,
+    -645,
+    -395
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: the benchtop glass box, a blade bank and cut gloves on a shelf behind the packaging bench",
+   "topics": [
+    "sharps-broken-glass"
+   ]
+  },
+  {
+   "key": "H2 head, Shuttles' gap",
+   "kind": "h2",
+   "at": [
+    1815.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 head, rePowder",
+   "kind": "h2",
+   "at": [
+    -2900.0,
+    -800.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 head, Aconity",
+   "kind": "h2",
+   "at": [
+    6950.0,
+    -500.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 head, south row",
+   "kind": "h2",
+   "at": [
+    5250.0,
+    -7000.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 head, EOS",
+   "kind": "h2",
+   "at": [
+    -9450.0,
+    -10600.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 head, glovebox and gas bank",
+   "kind": "h2",
+   "at": [
+    -8400.0,
+    -400.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "vent fan, Shuttle 1",
+   "kind": "roofbox",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "vent fan, Shuttle 2",
+   "kind": "roofbox",
+   "at": [
+    3630.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 horn/strobe, west",
+   "kind": "hornstrobe",
+   "at": [
+    -11833.0,
+    -3714.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "H2 horn/strobe, east",
+   "kind": "hornstrobe",
+   "at": [
+    11833.0,
+    -6457.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "hydrogen-detection"
+   ]
+  },
+  {
+   "key": "bond plate, sieving cell",
+   "kind": "plate",
+   "at": [
+    -1700.0,
+    -2232.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "bond plate, Shuttle 1",
+   "kind": "plate",
+   "at": [
+    0.0,
+    -1932.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "bond plate, Shuttle 2",
+   "kind": "plate",
+   "at": [
+    3630.0,
+    -1932.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "bond plate, Aconity",
+   "kind": "plate",
+   "at": [
+    6520.0,
+    -2082.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "bond plate, glovebox",
+   "kind": "plate",
+   "at": [
+    -7300.0,
+    -1932.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "bond plate, DED",
+   "kind": "plate",
+   "at": [
+    3900.0,
+    -5868.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "ground bar and lamp, Shuttle 1",
+   "kind": "bondpoint",
+   "at": [
+    -1300.0,
+    -1562.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "ground bar and lamp, Shuttle 2",
+   "kind": "bondpoint",
+   "at": [
+    4930.0,
+    -1562.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "powder-grounding-bonding"
+   ]
+  },
+  {
+   "key": "AirGradient, machining cell",
+   "kind": "airgradient",
+   "at": [
+    -3600.0,
+    -8426.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on the cell's guard by its dock",
+   "topics": [
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "earplugs, rePowder",
+   "kind": "wallcase",
+   "at": [
+    -2525.0,
+    -200.0
+   ],
+   "solid": [
+    -2625,
+    -2425,
+    -345,
+    -175
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: on a post at the rePowder's back corner, where people come to it",
+   "topics": [
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "post, Meltio cell",
+   "kind": "kitpost",
+   "at": [
+    7100.0,
+    -9600.0
+   ],
+   "solid": [
+    6890,
+    7310,
+    -9800,
+    -9500
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "fire-blanket-burn-kit"
+   ]
+  },
+  {
+   "key": "landing plate, Aconity",
+   "kind": "table",
+   "at": [
+    7600.0,
+    1500.0
+   ],
+   "solid": [
+    7300,
+    7900,
+    1300,
+    1700
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: by the depowdering box (#478) it closes the 820 mm passage between the Aconity and the packaging bench; behind the Aconity instead",
+   "topics": [
+    "fire-blanket-burn-kit"
+   ]
+  },
+  {
+   "key": "landing plate, DED",
+   "kind": "table",
+   "at": [
+    3625.0,
+    -7350.0
+   ],
+   "solid": [
+    3325,
+    3925,
+    -7550,
+    -7150
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: east of the DED (#478) it closes the 0.98 m passage between the DED and the wire EDM; behind the DED, on its dirty side",
+   "topics": [
+    "fire-blanket-burn-kit"
+   ]
+  },
+  {
+   "key": "landing plate, EOS",
+   "kind": "table",
+   "at": [
+    -8825.0,
+    -9200.0
+   ],
+   "solid": [
+    -9125,
+    -8525,
+    -9400,
+    -9000
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed",
+   "topics": [
+    "fire-blanket-burn-kit"
+   ]
+  },
+  {
+   "key": "exhaust headers",
+   "kind": "headers",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #480 runs the DN100 powder header and the 5 in fume header at floor level and out to the powder room's wall; here they rise at each Shuttle's back-right corner and cross the north corridor at 2.7 m, so nothing lies across a walkway",
+   "topics": [
+    "exhausted-enclosures-combitac-exhaust"
+   ]
+  },
+  {
+   "key": "kits, rePowder",
+   "kind": "kitboard",
+   "at": [
+    -5150.0,
+    -1400.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "kits, between the Shuttles",
+   "kind": "kitboard",
+   "at": [
+    1750.0,
+    -1150.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "kits, Aconity MIDI",
+   "kind": "kitboard",
+   "at": [
+    5380.0,
+    -1250.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "kits, DED",
+   "kind": "kitboard",
+   "at": [
+    4900.0,
+    -6650.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "kits, EOS M 400-4",
+   "kind": "kitboard",
+   "at": [
+    -9450.0,
+    -9550.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "kits, glovebox",
+   "kind": "kitboard",
+   "at": [
+    -8050.0,
+    -1150.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "merged: on the B570's post (safety.PLACES), above the extinguisher: one point per hot or powder station",
+   "topics": [
+    "fire-blanket-burn-kit",
+    "sharps-broken-glass",
+    "powder-grounding-bonding",
+    "exposure-monitoring"
+   ]
+  }
+ ],
+ "places_ok": true,
+ "arms": [
+  {
+   "dock": "glovebox",
+   "prop": "lockout station B",
+   "plan_gap_mm": 1165,
+   "base": [
+    -7300,
+    -1802
+   ]
+  },
+  {
+   "dock": "packaging",
+   "prop": "sharps shelf, packaging",
+   "plan_gap_mm": 1157,
+   "base": [
+    10050,
+    -1802
+   ]
+  },
+  {
+   "dock": "fumehood",
+   "prop": "IPA waste can",
+   "plan_gap_mm": 1300,
+   "base": [
+    1500,
+    -5998
+   ]
+  },
+  {
+   "dock": "ded",
+   "prop": "landing plate, DED",
+   "plan_gap_mm": 1152,
+   "base": [
+    3900,
+    -5998
+   ]
+  },
+  {
+   "dock": "machining",
+   "prop": "battery pail",
+   "plan_gap_mm": 477,
+   "base": [
+    -2935,
+    -8211
+   ]
+  }
+ ],
+ "egress": {
+  "doors": [
+   [
+    -12800.0,
+    -4300.0
+   ],
+   [
+    12800.0,
+    -4300.0
+   ],
+   [
+    2500.0,
+    -12800.0
+   ]
+  ],
+  "farthest_before_m": 16.7,
+  "rule": "no floor cell cut off from every door; the farthest walk to a door within 100 ft (30.5 m), IBC 1017.2's limit for a sprinklered H-2 room, the strictest that could apply if the powder area were classed H (F-1 and S-1 allow 250 ft); no prop in the aisle, the walkway, a door's keep-clear area. The added walk per cell is reported, not limited.",
+  "normal": {
+   "belts_up": false,
+   "farthest_m": 16.5,
+   "cells_cut_off": 0,
+   "worst_added_m": 5.04,
+   "cells_over_1m_added": 1059,
+   "ok": true
+  },
+  "tour": {
+   "belts_up": true,
+   "farthest_m": 16.5,
+   "cells_cut_off": 0,
+   "worst_added_m": 6.62,
+   "cells_over_1m_added": 2363,
+   "ok": true
+  }
+ },
+ "rack_open": {
+  "W0": "the visitors' gallery glazing (#475). Moved here from rack W's bays 1-2 (y -5400 to -2400), where #477 puts the west exit: an exit can't lead out through the gallery room",
+  "W1": "exit door W, the main entrance (#477): a 36 in door at y -4300",
+  "E1": "exit door E (#477): a 36 in door at y -4300",
+  "N4": "the electrical bay (#481): T1, LP-N, LP-S",
+  "N5": "the electrical bay (#481): T2, PP-4"
+ },
+ "zones": {
+  "keep-clear, exit W": {
+   "rect": [
+    -12900.0,
+    -11400.0,
+    -5207.0,
+    -3714.0
+   ],
+   "style": "hatch_y",
+   "topics": [
+    "egress-and-emergency-info"
+   ],
+   "what": "inside exit W, 1.5 m deep: no storage, no MiR (a forbidden zone in MiR Fleet)"
+  },
+  "keep-clear, exit E": {
+   "rect": [
+    11400.0,
+    12900.0,
+    -5207.0,
+    -3714.0
+   ],
+   "style": "hatch_y",
+   "topics": [
+    "egress-and-emergency-info"
+   ],
+   "what": "inside exit E"
+  },
+  "chargers, no storage": {
+   "rect": [
+    -4325.0,
+    925.0,
+    -7639.0,
+    -6238.0
+   ],
+   "style": "line_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "3 ft round each MiR charger (IFC 309.3): no combustible storage; the union of #481's three areas"
+  },
+  "walkway, hood to DED": {
+   "rect": [
+    2110.0,
+    3238.0,
+    -9800.0,
+    -6238.0
+   ],
+   "style": "dash",
+   "topics": [
+    "point-of-use",
+    "egress-and-emergency-info"
+   ],
+   "what": "the people's way from their door to the aisle, between the fume hood and the DED (#483): nothing stands in it"
+  },
+  "visitor bay": {
+   "rect": [
+    1900.0,
+    6400.0,
+    -12800.0,
+    -9800.0
+   ],
+   "style": "line_y",
+   "topics": [
+    "visitors"
+   ],
+   "what": "the railed viewing bay, 4.5 x 3.0 m, no robots (#475); the people's door at its west end"
+  },
+  "gas bank, keep-out": {
+   "rect": [
+    -10965.0,
+    -9735.0,
+    -660.0,
+    2300.0
+   ],
+   "style": "line_r",
+   "topics": [
+    "gas-cylinders"
+   ],
+   "what": "the bank's footprint plus 0.5 m: no MiR, no storage (#470)"
+  },
+  "service panel, Shuttle 1 (west)": {
+   "rect": [
+    -2215.0,
+    -1415.0,
+    -1562.0,
+    1562.0
+   ],
+   "style": "dash",
+   "topics": [
+    "working-at-height"
+   ],
+   "what": "#484: clear floor at a Shuttle's swinging service panel. Not clear here: the sieving cell stands in it (an open question for Kardex)"
+  },
+  "service panel, Shuttle 2 (east)": {
+   "rect": [
+    5045.0,
+    5845.0,
+    -1562.0,
+    1562.0
+   ],
+   "style": "dash",
+   "topics": [
+    "working-at-height"
+   ],
+   "what": "#484's, Shuttle 2's east side. Not clear: the Aconity MIDI's corner is in it (an open question for Kardex)"
+  },
+  "working space, T1": {
+   "rect": [
+    250.0,
+    1114.0,
+    1939.2,
+    3006.0
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of T1 480-208Y/120 V, 112.5 kVA"
+  },
+  "working space, LP-N": {
+   "rect": [
+    1400.0,
+    2416.0,
+    2656.6,
+    3571.0
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of LP-N 208Y/120 V (2 sections)"
+  },
+  "working space, LP-S": {
+   "rect": [
+    2573.0,
+    3335.0,
+    2656.6,
+    3571.0
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of LP-S 208Y/120 V"
+  },
+  "working space, T2": {
+   "rect": [
+    3500.0,
+    4364.0,
+    1939.2,
+    3006.0
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of T2 480-400Y/230 V, 112.5 kVA"
+  },
+  "working space, PP-4": {
+   "rect": [
+    4523.0,
+    5285.0,
+    2504.2,
+    3571.0
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of PP-4 400Y/230 V"
+  },
+  "working space, DS-1": {
+   "rect": [
+    519.0,
+    1281.0,
+    1702.0,
+    2616.4
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of Shuttle 1 disconnect"
+  },
+  "working space, DS-2": {
+   "rect": [
+    4149.0,
+    4911.0,
+    1702.0,
+    2616.4
+   ],
+   "style": "hatch_r",
+   "topics": [
+    "electrical-safety"
+   ],
+   "what": "NEC 110.26 working space in front of Shuttle 2 disconnect"
+  }
+ },
+ "off_floor": [
+  {
+   "topic": "cold-storage-and-food",
+   "item": "break room, its fridge, sink, drinking water, bin, microwave",
+   "why": "a room outside the lab zone in PR #344's buildings; not on #318's floor"
+  },
+  {
+   "topic": "hand-wash-sinks",
+   "item": "S2 (the powder room's door) and S3 (receiving)",
+   "why": "rooms in PR #344's 6,000 and 10,000 ft2 buildings; on #318's floor the powder boundary's sink is #483's west sink"
+  },
+  {
+   "topic": "respiratory-protection",
+   "item": "respirator wash station, fit-test kit",
+   "why": "the gowning or control room (PR #344)"
+  },
+  {
+   "topic": "working-at-height",
+   "item": "lift bay, gear cabinet, drop-zone kit, roof hatch, skylight screens",
+   "why": "receiving and the roof (PR #344)"
+  },
+  {
+   "topic": "exhausted-enclosures-combitac-exhaust",
+   "item": "wet collector, fume fan and stack, ducted balance enclosure",
+   "why": "outside, on the roof, and in the powder room (PR #344)"
+  },
+  {
+   "topic": "exhausted-enclosures-combitac-exhaust",
+   "item": "duct docks, tray ports, downcomers",
+   "why": "in the slots, on the trays and in the columns' cavities: services.py and coupling.py"
+  },
+  {
+   "topic": "egress-and-emergency-info",
+   "item": "door cards, NFPA 704 placards, key box, wall packs, assembly point",
+   "why": "outside the building"
+  },
+  {
+   "topic": "egress-and-emergency-info",
+   "item": "emergency drivers in 8 high-bay fixtures, relays, MiR Fleet zones",
+   "why": "inside the fixtures, in the controls, in map data"
+  },
+  {
+   "topic": "hydrogen-detection",
+   "item": "ppm heads inside the Shuttles' tops, leak cables and spot sensors, solenoid valves",
+   "why": "inside the units and their side cavities"
+  },
+  {
+   "topic": "gas-cylinders",
+   "item": "ICP-MS dewar, dolly and helium; tray M's helium and its O2 sensor; pipe labels",
+   "why": "the ICP-MS station isn't on the floor; on tray M; labels"
+  },
+  {
+   "topic": "chemical-hygiene-plan",
+   "item": "SDS tablet stations",
+   "why": "one on the people's door's board (#483's entrance board); the rest at PR #344's building doors"
+  },
+  {
+   "topic": "lockout-tagout",
+   "item": "P1 cut-offs, P3 valves, P4 receptacles, P6 covers, labels, placards",
+   "why": "on the trays, inline on the supplies, on the MiR250s, on the machines"
+  },
+  {
+   "topic": "sharps-broken-glass",
+   "item": "cans and tongs inside the glovebox and the depowdering box; chip bins, hooks, blade bank and gloves inside the machining cell",
+   "why": "inside machines this scene models whole"
+  },
+  {
+   "topic": "powder-grounding-bonding",
+   "item": "tray ground bars and strips, the lifts' ground shoes, footwear testers, the ESD floor",
+   "why": "on the trays, in the lifts, at the building's doors; the floor is a finish, not a prop"
+  },
+  {
+   "topic": "electrical-safety",
+   "item": "arc-flash labels, GFCI receptacles in the junction boxes, tray F's breakers",
+   "why": "labels and parts of existing boxes"
+  },
+  {
+   "topic": "exposure-monitoring",
+   "item": "the powder room's two AirGradients, the outdoor Open Air, the DustTrak",
+   "why": "PR #344's rooms, the roof, the control room"
+  },
+  {
+   "topic": "visitors",
+   "item": "gallery room and screen, PPE station, bins, beacon, sign-in, briefing cards",
+   "why": "on the corridor side of the wall, outside this floor"
+  },
+  {
+   "topic": "flammable-corrosive-storage",
+   "item": "ICP-MS hood's trays and spill kit; tray A's spill cups and leak sensor; the Form Wash solution",
+   "why": "the ICP-MS station isn't on the floor; on trays A and G"
+  }
+ ],
+ "counts": {
+  "egress-and-emergency-info": [
+   "exit door W",
+   "exit door E",
+   "exit sign, north-west",
+   "exit sign, north-east",
+   "exit sign, south-west",
+   "exit sign, south-east",
+   "horn/strobe, north",
+   "horn/strobe, south",
+   "camera, north corridor",
+   "camera, south wall"
+  ],
+  "cold-storage-and-food": [
+   "exit door W",
+   "exit door E",
+   "lab fridge"
+  ],
+  "hydrogen-detection": [
+   "exit door W",
+   "exit door E",
+   "H2 head, Shuttles' gap",
+   "H2 head, rePowder",
+   "H2 head, Aconity",
+   "H2 head, south row",
+   "H2 head, EOS",
+   "H2 head, glovebox and gas bank",
+   "vent fan, Shuttle 1",
+   "vent fan, Shuttle 2",
+   "H2 horn/strobe, west",
+   "H2 horn/strobe, east"
+  ],
+  "visitors": [
+   "gallery glazing",
+   "viewing bay",
+   "floor sign, bay west",
+   "floor sign, bay east"
+  ],
+  "electrical-safety": [
+   "electrical bay",
+   "isolation board, Shuttle 1",
+   "isolation board, Shuttle 2",
+   "EPO, west",
+   "EPO, east",
+   "GFCI box, plant",
+   "battery pail",
+   "ABC, chargers",
+   "splash shield, hood shower"
+  ],
+  "lockout-tagout": [
+   "isolation board, Shuttle 1",
+   "isolation board, Shuttle 2",
+   "lockout station B"
+  ],
+  "flammable-corrosive-storage": [
+   "flammable cabinet",
+   "corrosives cabinet",
+   "IPA waste can"
+  ],
+  "sharps-broken-glass": [
+   "broken glass box",
+   "tip box",
+   "blade bank, hood",
+   "sharps shelf, packaging",
+   "kits, rePowder",
+   "kits, between the Shuttles",
+   "kits, Aconity MIDI",
+   "kits, DED",
+   "kits, EOS M 400-4",
+   "kits, glovebox"
+  ],
+  "chemical-hygiene-plan": [
+   "airflow monitor, hood"
+  ],
+  "fire-blanket-burn-kit": [
+   "burn station",
+   "post, Meltio cell",
+   "landing plate, Aconity",
+   "landing plate, DED",
+   "landing plate, EOS",
+   "kits, rePowder",
+   "kits, between the Shuttles",
+   "kits, Aconity MIDI",
+   "kits, DED",
+   "kits, EOS M 400-4",
+   "kits, glovebox"
+  ],
+  "gas-cylinders": [
+   "gas bank",
+   "cylinder hand truck",
+   "argon shut-off",
+   "gas panel, glovebox",
+   "gas panel, rePowder",
+   "gas panel, Aconity",
+   "gas panel, DED"
+  ],
+  "respiratory-protection": [
+   "respirator cabinet",
+   "used-filter can"
+  ],
+  "powder-grounding-bonding": [
+   "bond plate, sieving cell",
+   "bond plate, Shuttle 1",
+   "bond plate, Shuttle 2",
+   "bond plate, Aconity",
+   "bond plate, glovebox",
+   "bond plate, DED",
+   "ground bar and lamp, Shuttle 1",
+   "ground bar and lamp, Shuttle 2",
+   "kits, rePowder",
+   "kits, between the Shuttles",
+   "kits, Aconity MIDI",
+   "kits, DED",
+   "kits, EOS M 400-4",
+   "kits, glovebox"
+  ],
+  "exposure-monitoring": [
+   "AirGradient, machining cell",
+   "earplugs, rePowder",
+   "kits, rePowder",
+   "kits, between the Shuttles",
+   "kits, Aconity MIDI",
+   "kits, DED",
+   "kits, EOS M 400-4",
+   "kits, glovebox"
+  ],
+  "exhausted-enclosures-combitac-exhaust": [
+   "exhaust headers"
+  ]
+ }
+}

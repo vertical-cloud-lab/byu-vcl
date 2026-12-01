@@ -999,8 +999,8 @@ def utilities(hood=None) -> tuple[dict, tuple]:
     label = None
     yv = V.UNIT_D / 2 + V.SKIN                   # the Shuttles' backs
     for key, x in north.items():
-        if key.startswith("vlm"):                # round 14: down behind the Shuttle to a disconnect on its back
-            z_end = 2650.0
+        if key.startswith("vlm"):                # round 14: down behind the Shuttle to a disconnect on its back;
+            z_end = 1560.0 if os.environ.get("VLAB_SAFETY_BATCH", "1") != "0" else 2650.0     # #481: box 1.3-1.76 m
             drops.append(_pipe([(x, yb, zn), (x, yb, z_end + 150.0), (x, yv + 140.0, z_end + 150.0)], 22.0, 16))
             add({"junction boxes": (W._box(x - 160, yv, z_end - 260, x + 160, yv + 140, z_end + 200),
                                     (0.62, 0.64, 0.66))})

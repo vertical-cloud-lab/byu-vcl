@@ -11,8 +11,11 @@ each other and with #452 (eyewash, safety showers, extinguishers, PPE and gownin
 Anything physical is listed in [`placements/hand-wash-sinks.tsv`](placements/hand-wash-sinks.tsv) for the combining
 step to draw. No scene file was edited.
 
-- **Building assumed:** about 36 ft clear (the Newmark feedback on #343), so the Shuttles top out at 10.5 m, about
-  34 ft ([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md)). The
+- **Building assumed:** about 36 ft clear (the Newmark feedback on #343), with the Shuttles at the model's 9.15 m,
+  about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m (the 10.5 m units in
+  [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md) are PR #344's
+  13-unit array at its own height). *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft
+  (10.97 m) clear roof:* only this line changed; nothing about the sinks depends on the unit height. The
   floor is 3,000-10,000 ft², in the three layouts of
   [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)
   (the 2026-11-28 request on #343).

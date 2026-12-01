@@ -178,13 +178,27 @@ def tag(size=TAG_CUBE, ident=0):
     return black, _merge(whites)
 
 
+def _rack_open() -> set:
+    """{(index in RACKS, bay)} the safety batch takes out: the two exits and the gallery's glazing in racks W and E, the
+    electrical bay in rack N (point_of_use_batch.RACK_OPEN; VLAB_SAFETY_BATCH=0 keeps every bay)."""
+    try:
+        import point_of_use_batch as PB
+        return PB.rack_open_set()
+    except Exception:                                   # noqa: BLE001  (the racking still gets drawn)
+        return set()
+
+
 def racking():
-    """The pallet racking round the edge: uprights, beams, pallets and boxes, one mesh each."""
+    """The pallet racking round the edge: uprights, beams, pallets and boxes, one mesh each. The bays in _rack_open()
+    have no beams or pallets, and an upright between two opened bays goes too."""
     up, beams, pal, boxes, boxes2 = [], [], [], [], []
     rng = np.random.default_rng(303)
     b, d, h, u = RACK["bay"], RACK["depth"], RACK["height"], RACK["upright"]
-    for x0, y0, n, along in RACKS:
+    opened = _rack_open()
+    for ri, (x0, y0, n, along) in enumerate(RACKS):
         for i in range(n + 1):
+            if (ri, i - 1) in opened and (ri, i) in opened:
+                continue
             for j in (0, 1):
                 if along == "x":
                     px, py = x0 + i * b, y0 + j * (d - u)
@@ -192,6 +206,9 @@ def racking():
                     px, py = x0 + j * (d - u), y0 + i * b
                 up.append(_box(px, py, 0, px + u, py + u, h))
         for i in range(n):
+            if (ri, i) in opened:
+                rng.random(12)                           # keep the other bays' pallets where they were
+                continue
             for lv in RACK["levels"]:
                 z = lv + (RACK["beam_h"] if lv == 0 else 0.0)
                 for j in (0, 1):

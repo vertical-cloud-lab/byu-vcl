@@ -19,8 +19,11 @@ what is posted at the doors, and what do the robots and the remote operators do 
 - **Placements** are in [`placements/egress-and-emergency-info.tsv`](placements/egress-and-emergency-info.tsv), not in
   `props.py`. The combining step adds the props.
 - **The building**, from PR #344's folder:
-  - about 36 ft clear (the Newmark feedback on #343), so a Shuttle tops out around 34 ft: 10.5 m units by the
-    [height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off);
+  - about 36 ft clear (the Newmark feedback on #343), with the Shuttles at the model's 9.15 m, about 30 ft
+    ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m. The 10.5 m units of the
+    [height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)
+    are PR #344's 13-unit array at its own height. *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles
+    under a 36 ft (10.97 m) clear roof:* "34 ft" became "30 ft" here and in two places below; nothing else moved;
   - 3,000, 6,000 or 10,000 ft², the three buildings in
     [`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)
     (74 × 41, 100 × 60 and 125 × 80 ft).
@@ -357,7 +360,7 @@ when power fails.
   - **Add a combined exit sign and emergency light inside each exit,** and a battery wall pack outside it for the
     landing and the path to the assembly point.
   - **The electrical engineer's photometric calculation** sets the final count.
-- **Racking and 34 ft Shuttles block sight lines.**
+- **Racking and 30 ft Shuttles block sight lines.**
   - The two end exits are in plain view from the aisle.
   - The corridor behind the north row and the floor south of the south row aren't, so each gets directional signs.
   - Hang them at about 2.4 m, over a MiR (1.8 m tall at most) and well below the racking's top.
@@ -464,7 +467,7 @@ card carries:
   - **heat:** furnaces to 650 °C and molten metal at the atomizer.
   - **chemicals:** HNO₃ and HCl at the ICP-MS hood, and IPA.
   - **robots that move without warning.** On a fire alarm they park and stop. The red button on top stops one.
-  - **34 ft storage units with gas fire suppression.** Leave the area at their pre-discharge alarm.
+  - **30 ft storage units with gas fire suppression.** Leave the area at their pre-discharge alarm.
 - **An NFPA 704 diamond.**
   - **Required:** the IFC asks for NFPA 704 signs at entrances to places that store or use hazardous materials in
     quantities needing a permit (§5003.5, already in

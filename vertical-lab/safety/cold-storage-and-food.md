@@ -17,7 +17,10 @@ What's physical is listed in [`placements/cold-storage-and-food.tsv`](placements
 combining step; no scene file was edited.
 
 - **Building assumptions** (from [#343](https://github.com/vertical-cloud-lab/byu-vcl/issues/343)):
-  - about 36 ft clear, so the Shuttles top out at about 34 ft, 10.5 m units ([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off));
+  - about 36 ft clear, with the Shuttles at the model's 9.15 m, about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof
+    steel at 10.97 m; the 10.5 m units in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md#height-is-a-variable-not-a-cut-off)
+    are PR #344's 13-unit array at its own height. *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles
+    under a 36 ft (10.97 m) clear roof:* only this line changed (it said 34 ft, 10.5 m units);
   - 3,000-10,000 ft² of floor, laid out in [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)
     (on the branch stacked on PR #344).
 - **Read on 2026-12-01 from public pages. Nobody was contacted and nothing was ordered.** Prices are list prices on
@@ -240,7 +243,7 @@ design", and so is this.
 |---|---|---|---|
 | **About 3,000 ft²** (74 × 41 ft) | **Not on the floor.** Round 11's floor and the 5.6 ft service strip take all of it. **Take a unit with a built office** and use that: the small units listed come with 357-1,644 ft² of office (Ironworks Bldg 2, Skyline Bldg 1, the Orem sublease, [`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)). Otherwise the building has to be about 100 ft² bigger, or the person takes breaks off site | 100 ft² | the floor itself, through one door |
 | **About 6,000 ft²** (100 × 60 ft) | **The west end of "control room, lockers":** x 0-12, y 48.6-60, with outside walls north and west. The control room and lockers keep 22 × 11.4 ft (251 ft²), and stand between the break room and the floor, so de-gowning comes first | 137 ft² | the powder room, about 73 ft away |
-| **About 10,000 ft²** (125 × 80 ft) | **The north-west corner of "control room, offices":** x 0-14, y 68-80, outside walls north and west. The offices keep 672 ft² | 168 ft² | the powder room, about 82 ft away; the array is across the building, whether 8 units of 15.15 m or, under 36 ft, 13 of 10.5 m |
+| **About 10,000 ft²** (125 × 80 ft) | **The north-west corner of "control room, offices":** x 0-14, y 68-80, outside walls north and west. The offices keep 672 ft² | 168 ft² | the powder room, about 82 ft away; PR #344's array is across the building, at its own heights: 8 units of 15.15 m or, under 36 ft, 13 of 10.5 m |
 | 20,000 ft² ([`footprint.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/footprint.py)) | In the 1,980 ft² of offices, control room and gallery ([`needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#6-floor-area)) | 170 ft² | |
 
 **Things that follow from the building:**

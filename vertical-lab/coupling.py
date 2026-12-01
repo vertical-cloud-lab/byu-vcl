@@ -1129,8 +1129,9 @@ EXH = dict(
     stroke=30.0,                          # the nose's own stroke: the seal 18 mm clear of the tray's side, pulled back
     fixed_x=(1252.0, 1300.0), elbow_r=45.0,           # the fixed tube, then a 0.9 D elbow towards -y
     riser_y=-165.0, riser_end=-230.0,     # this slot's 2 in downcomer, down the column's cavity to the floor header
-                                          # (not up: over a 10.5 m unit under 36 ft clear, the 18 in left is the
-                                          # sprinklers'; the collector is at grade, where its sludge comes out daily)
+                                          # (not up: the collector is at grade, where its sludge comes out daily;
+                                          # over the model's 9.15 m units the 1.82 m to the roof steel would only
+                                          # add a riser and a drop; heights rechecked 2026-12-01, they were 10.5 m)
     window_d=64.0, rod_dz=44.0, rod_d=8.0, cyl_d=22.0, cyl_x=(1288.0, 1366.0),
     damper_y=(-112.0, -92.0),
     encl=(850.0, -95.0, 1080.0, 150.0, 390.0),   # a tray enclosure, drawn as a hint (x0, y0, x1, y1, z1), not a design
@@ -1181,7 +1182,7 @@ def _duct(d_mm: float, q_m3h: float, l_m: float, k_vp: float) -> dict:
                 total_pa=round(fr + k_vp * vp))
 
 
-def exhaust_line(riser_m=(4.0, 10.0), header_m=12.0) -> dict:
+def exhaust_line(riser_m=(4.0, 9.0), header_m=12.0) -> dict:
     """The exhaust branch of one tray, its riser, the headers and the fans: flows, velocities and pressure drops.
     Losses in velocity pressures (ours, rules of thumb): the enclosure's outlet 0.5, the open flap 1.0, port and nose
     0.5, the sliding joint 0.2, three elbows 0.4 each, the open damper 0.3, the junction with the header 0.2."""

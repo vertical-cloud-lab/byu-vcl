@@ -12,7 +12,7 @@ topic and points to the others:
 - hydrogen from wet powder: [#464](https://github.com/vertical-cloud-lab/byu-vcl/issues/464);
 - hand-wash sinks: [#462](https://github.com/vertical-cloud-lab/byu-vcl/issues/462);
 - lockout/tagout: [#455](https://github.com/vertical-cloud-lab/byu-vcl/issues/455);
-- working at height on the 34 ft Shuttles: [#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456).
+- working at height on the 30 ft Shuttles: [#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456).
 
 Physical items are listed in [`placements/fire-blanket-burn-kit.tsv`](placements/fire-blanket-burn-kit.tsv) with #318's
 scene coordinates (mm, `setup_lab.py`'s floor: x along the aisle, the north row's fronts at y -1562, the south row's at
@@ -21,10 +21,14 @@ scene coordinates (mm, `setup_lab.py`'s floor: x along the aisle, the north row'
 was contacted.** This is planning, not legal, medical or engineering advice: the fire marshal, a safety professional
 and the lab's first-aid trainer would settle each point.
 
-**Building assumptions** (from #343): about 36 ft clear, so the Shuttles are the 10.5 m units and top out around 34 ft
-([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md)'s height table);
+**Building assumptions** (from #343): about 36 ft clear, with the Shuttles at the model's 9.15 m, about 30 ft
+([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m (the 10.5 m units in
+[`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md)'s height table are
+PR #344's 13-unit array at its own height);
 floor options of 3,000 to 10,000 ft²
 ([`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
+*Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* "34 ft" became
+"30 ft" in four places. NFPA 51B's 35 ft is a horizontal distance and is unchanged.
 
 ## Short answer
 
@@ -232,7 +236,7 @@ settled (zoning §2); the burn kit at the printer covers the first aid, and an e
   falls inside the 35 ft that NFPA 51B and OSHA want cleared or covered.
 - **3,000 ft² is too small for a hot-work area.** At 74 × 41 ft, a 35 ft circle from the middle of the floor reaches to
   within 2 ft of both end walls.
-- **34 ft Shuttles.** Sparks from work at height fall into the whole aisle and through tray openings. NFPA 51B's 35 ft
+- **30 ft Shuttles.** Sparks from work at height fall into the whole aisle and through tray openings. NFPA 51B's 35 ft
   is a minimum; for elevated work an NFPA staff engineer has written of hot-work residue travelling more than 100 ft
   ([NFPA Journal, May/June 2017](https://nxtbook.com/nxtbooks/nfpa/journal_20170506/index.php?startid=45), snippet).
 - **OSHA bars cutting and welding where combustible dust can make an explosive atmosphere** (1910.252(a)(2)(vi)(C)).
@@ -296,7 +300,7 @@ at most for the Meltio cell or the workshop, never at a powder station.
 2. **Hot work in a powder building.** Is in-place hot work allowed at all while combustible metal powder is in the
    building, and on what terms: how clean, how far the powder goes, whether the dust collector and the Shuttles' gas
    suppression and aspirating detection may be impaired for the work, and under what procedure?
-3. **At height.** For work on or above the 34 ft Shuttles, how far beyond 35 ft should the cleared area reach, and must
+3. **At height.** For work on or above the 30 ft Shuttles, how far beyond 35 ft should the cleared area reach, and must
    powder trays leave a unit before anyone works on it?
 4. **Process heat.** NFPA 51B-2019's scope names heat treating. Are the induction melt, the 650 °C furnace and its
    water quench, and the laser printers process equipment under their own rules (NFPA 86 for the furnace? not checked

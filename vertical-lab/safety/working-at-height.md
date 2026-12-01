@@ -1,4 +1,4 @@
-# Working at height around 34 ft VLMs: service access, aerial lifts and fall protection
+# Working at height around 30 ft VLMs: service access, aerial lifts and fall protection
 
 byu-vcl #456, for the vertical lab (#303, PR #318). It is one of a set of standard lab items the design doesn't cover
 yet, opened together on 2026-12-01, to be combined later with each other and with #452 (eyewash, showers,
@@ -15,30 +15,36 @@ second person on the floor for rescue.
 
 - **36 ft clear,** the most these buildings usually have (Newmark Mountain West, in
   [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md)).
-- **Shuttles of about 10.5 m (34.4 ft),** the tallest under 36 ft with NFPA 13's 18 in kept under the sprinkler
-  deflectors ([height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/README.md#height)).
-  On Kardex's grid (2,550 mm plus whole 100 mm steps) the tallest is 10,450 mm, applying the rounding note in
-  [`kardex_height.md`](../notes/kardex_height.md) to 36 ft.
-- **3,000-10,000 ft² of floor** (the 2026-11-28 request on #343): two such units, holding 58 trays, at the small end,
-  and all thirteen that hold the array's 352 trays (1,672 ft² of floor) at about 10,000 ft²
+- **Shuttles of 9.15 m (30 ft),** the model's ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m, with 20
+  LED high-bays at 10.2 m ([`setup_lab.py`](../setup_lab.py), round 14: `Z_CEIL`, `LIGHT`). A 9.15 m unit needs 31.5 ft
+  to the sprinkler deflectors under NFPA 13's 18 in, or 33 ft under ESFR's 36 in
+  ([`kardex_height.md`](../notes/kardex_height.md)), so a 36 ft building takes it under either. Its roof is 1.82 m
+  (6.0 ft) under the roof steel (10.97 − 9.15 m, ours). The tallest unit under 36 ft with NFPA 13's 18 in would be
+  about 10.5 m (10,450 mm on Kardex's grid); that is PR #344's height for its 13-unit array
+  ([height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/README.md#height)), not the
+  model's pair.
+- **3,000-10,000 ft² of floor** (the 2026-11-28 request on #343): the model's two units at the small end (about 48
+  trays by PR #344's slot rule, its 9.2 m row), and at about 10,000 ft² PR #344's array, thirteen units of 10.5 m at
+  that array's own height for its 352 trays (1,672 ft² of floor)
   ([`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#what-the-high-ceiling-buys-in-a-small-building)).
   At 3,000 ft² there is no receiving room or workshop, so a lift comes in for the job and leaves; from about 6,000 ft²
   there is receiving and staging behind a grade-level door, where one can park.
-- **The model is a step behind.** It draws 9.15 m Shuttles ([`vlm.py`](../vlm.py) `UNIT_H`) under roof steel at
-  10.97 m, with 20 LED high-bays at 10.2 m ([`setup_lab.py`](../setup_lab.py), round 14: `Z_CEIL`, `LIGHT`). Its floor
-  (the 3.0 m main aisle at y = -2,400 to -5,400 mm, the north row's fronts at -1,562 mm, the south row's at -6,238 mm)
-  is used below where positions matter.
+- **The model's floor** (the 3.0 m main aisle at y = -2,400 to -5,400 mm, the north row's fronts at -1,562 mm, the
+  south row's at -6,238 mm) is used below where positions matter.
+- **Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:** this note
+  first assumed 10.5 m units, copied from PR #344's table. A unit's roof now has 1.82 m over it, not 18-20 in. Nobody
+  works up there all the same, and the lift class doesn't change: the roof items still need the 32 ft scissor.
 
 ## Short answer
 
-1. **Nobody works on a Shuttle's roof.** Under 36 ft, a 10.5 m unit's roof is 18-20 in below the sprinkler
-   deflectors: no room to kneel, no platform fits, and nothing up there is a rated anchor. The top of a unit is the
-   maker's technician's, under the service contract, but neither Kardex nor Modula publishes how the technician gets
-   there. Kardex shows side service panels; Modula's technicians climb to 45 ft "via ladder or lift"; the European
-   standard has a clause on carrying people in the lift during maintenance, while the US one (ANSI MH24.2) says the
-   units aren't for people. **Ask both in writing before the order, and prefer the unit whose routine work is done
-   from the floor or the opening.** Ours is the floor at the service panel, the lockouts of the drive and the gas
-   suppression, an O₂ check at the door, and the robots kept away.
+1. **Nobody works on a Shuttle's roof.** Under 36 ft, a 9.15 m unit's roof is 1.82 m (6.0 ft) below the roof steel, less
+   under the sprinkler pipe and joists. That is room to kneel, but the roof is an unprotected edge 30 ft up and nothing
+   up there is a rated anchor (section 5). The top of a unit is the maker's technician's, under the service contract,
+   but neither Kardex nor Modula publishes how the technician gets there. Kardex shows side service panels; Modula's
+   technicians climb to 45 ft "via ladder or lift"; the European standard has a clause on carrying people in the lift
+   during maintenance, while the US one (ANSI MH24.2) says the units aren't for people. **Ask both in writing before the
+   order, and prefer the unit whose routine work is done from the floor or the opening.** Ours is the floor at the
+   service panel, the lockouts of the drive and the gas suppression, an O₂ check at the door, and the robots kept away.
 2. **Nothing but sprinklers over the array,** since nothing there can be reached. Whether even heads are needed over
    enclosed units with their own suppression is the first question for the fire marshal.
 3. **Everything else at the roof is rare work for one rented 32 ft electric scissor** (Genie GS-3246 class,
@@ -79,12 +85,13 @@ Searched on 2026-12-01: maker pages, catalogues, dealer copies of order sheets, 
 sit behind a [request form](https://info.kardex.com/kardex-manuals/), which was not filled in, and Modula publishes no
 installation or service manual.
 
-- **A 10.5 m unit is standard for both.** Kardex's Shuttle 250/500 comes in 2,550-30,050 mm in 100 mm steps,
+- **A 9.15 m unit is standard for both.** Kardex's Shuttle 250/500 comes in 2,550-30,050 mm in 100 mm steps,
   "Heights of up to 40 meters are possible on request"
   ([Kardex](https://www.kardex.com/products/vertical-lift/kardex-shuttle)).
   The Modula Lift runs 3,300-21,000 mm in 200 mm steps
   ([2025 catalogue](https://modula.us/wp-content/uploads/2025/11/USA_MODULA_CAT-LIFT_SEPT2025_WEB.pdf); its web page
-  says 20,000), the Modula Next 3,700-16,100 mm, and the Modula Slim only up to 7,000 mm, so the Slim is out. Neither
+  says 20,000), so 9,100 or 9,300 mm (ours, from those steps), the Modula Next 3,700-16,100 mm, and the Modula Slim
+  only up to 7,000 mm, so the Slim is out. Neither
   maker names a height above which it adds access features.
 - **Where the drive is, neither says.** Both lift the extractor on toothed belts. A Kardex visit includes "Belt and
   chain tension checks with adjustments as needed" and a "Control drawer inspection"
@@ -126,14 +133,15 @@ installation or service manual.
 
 ### What that leaves the owner to do
 
-1. **Ask both makers, in writing, before the order** (PR #331's quote requests are the place): on a 10.5 m unit in the
+1. **Ask both makers, in writing, before the order** (PR #331's quote requests are the place): on a 9.15 m unit in the
    US, how does a technician reach the drive, the belts, the sensors and the top of the column? An internal ladder,
    and with what fall protection? Riding the extractor under EN 15095 §5.2.3.5, and does the US procedure allow it? A
    lift outside the unit, and how much floor beside or in front of it? Are there rated anchors on the unit? What does
    the in-unit fire protection (Kardex offers water or gas) need at height?
 2. **Make the answer a selection criterion.** Prefer the unit whose routine work (belt tension, sensors, the control
    drawer) is done from the floor or the access opening, and whose top-of-column work has access and fall protection
-   built in. A method that puts a person on the roof is out: under 36 ft it has 18-20 in of headroom.
+   built in. A method that puts a person on the roof is out: under 36 ft it has 1.82 m to the roof steel, but it is an
+   unprotected edge 30 ft up with no rated anchor (section 5).
 3. **Keep the floor the method needs.** The front stays clear for extraction already
    ([`maintenance.md`](../notes/maintenance.md)). The side whose panel swings needs its own clear floor, which a row
    of thirteen units side by side has only at its ends. The model's two Shuttles stand 800 mm apart, a gap the MiRs
@@ -158,11 +166,14 @@ all. The table is what each item needs, and how to keep it off a lift.
 | **Aspirating smoke detection** inside the units | `zoning-and-safety.md` §3 | The detector and its test points are at the floor; the pipes inside the unit are the maker's | the floor | Ask for the test points at the floor |
 | **Cable trays, the argon line, the dock supply** | 2.6-4.3 m round the backs of the Shuttles; hangers to the roof steel ([`services.md`](../notes/services.md)) | Changes, not routine | a platform ladder, or the scissor | Nothing to add |
 
-**Nothing can be serviced over the array.** A 10.5 m Shuttle leaves 18-20 in between its roof and the sprinkler
-deflectors. No platform fits in that gap, and nobody can kneel on the roof under it, so a sprinkler head, light or
-sensor over a unit's roof is out of reach for good. NFPA 13 doesn't let anything be stored in that space either. So:
-nothing but the sprinklers goes over the units, and whether heads are needed over enclosed steel units that have
-their own suppression is the first question for the fire marshal.
+**Nothing can be serviced over a unit's roof.** A 9.15 m Shuttle leaves 1.82 m (6.0 ft) between its roof and the roof
+steel. That is room to kneel, but not a place to work: the roof is an unprotected edge 30 ft up (section 5). A 32 ft
+scissor beside a unit puts its deck only 0.63 m above the unit's roof (9.78 − 9.15 m, ours), so a person reaches over
+the edge, not to the middle of a 2.78 × 3.07 m roof, and the compact booms reach only 12-14 ft up and over (section 4).
+So a sprinkler head, light or sensor over the middle of a unit is out of reach once the units are in. NFPA 13 keeps
+the 18 in under the deflectors (36 in under ESFR) clear of storage as well. So: nothing but the sprinklers goes over
+the units, and whether heads are needed over enclosed steel units that have their own suppression is the first
+question for the fire marshal. (Before the 2026-12-01 recheck this said 18-20 in, for PR #344's 10.5 m units.)
 
 ## 4. Which lift
 
@@ -171,7 +182,9 @@ their own suppression is the first question for the fire marshal.
 - **A 32 ft electric slab scissor does nearly everything.** Its platform rises to 32 ft and a person works to 38 ft,
   so the roof steel at 36 ft is within reach. It carries two people and 700 lb indoors, it is the cheapest to rent, and
   its guardrails are the fall protection. It only goes straight up, so it has to stand under the work, which is why
-  section 3 puts serviceable items over an aisle: from the model's 3.0 m aisle it reaches 10 of the 20 lights.
+  section 3 puts serviceable items over an aisle: from the model's 3.0 m aisle it reaches 10 of the 20 lights. A
+  unit's top at 30 ft is lower than the lights (10.2 m) and the roof steel (10.97 m), so the roof items, not the units,
+  set this class (ours).
 - **A compact electric articulating boom** reaches up and over, for the lights behind the rows or a head over a
   machine. Of the compact electric booms checked, only Genie's Z-30/20N (36 ft working height) and Z-33/18 (38 ft 10 in)
   reach a
@@ -239,7 +252,7 @@ year (ours). Buy a used one only if the lab finds itself renting for more than a
 | The roof-access ladder | 36-40 ft to the hatch | A fixed ladder over 24 ft installed on or after 2018-11-19 needs a ladder safety system or personal fall arrest; an older one may keep its cage until 2036-11-18, then needs one too ([1910.28(b)(9)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28)). The system must leave both hands free and connect within 9 in ([1910.29(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.29)) | Whatever the building has, checked on the tour; if it has only a cage, add a rail or cable system now rather than in 2036. A ladder safety system, not the cage, is what stops a fall |
 | The roof hatch | at the roof | Guardrails round a hatchway ([1910.28(b)(3)(v)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28)), with a self-closing gate where it is the way in ([1910.29(b)(13)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.29)) | A hatch rail with a self-closing gate, if the building lacks one |
 | On the roof (fans, make-up air) | at the roof | Under 6 ft from the edge: guardrail, net, travel restraint or fall arrest. 6-15 ft: the same, or a designated area for infrequent and temporary work. 15 ft or more: the same or a designated area, none if the work is infrequent and temporary, and always a work rule keeping people 15 ft back ([1910.28(b)(13)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28)). Skylights count as holes ((b)(3)(i)) | Units placed at least 15 ft from the edge, and screens over any skylight on the way to them |
-| Inside a Shuttle, on the maker's ladder or platforms | up to about 10 m | Neither maker publishes its method (section 2). A fixed ladder inside that runs over 24 ft needs a ladder safety system or fall arrest like any other (1910.28(b)(9)). ANSI MH24.2 says the units are not for carrying people. The inside of a unit may be a confined space (1910.146; question 1) | The maker's written US method, agreed before the order. Nobody rides the extractor unless that method allows it and the safety professional agrees |
+| Inside a Shuttle, on the maker's ladder or platforms | up to about 9 m (the drive bay at 8.89-9.15 m) | Neither maker publishes its method (section 2). A fixed ladder inside that runs over 24 ft needs a ladder safety system or fall arrest like any other (1910.28(b)(9)). ANSI MH24.2 says the units are not for carrying people. The inside of a unit may be a confined space (1910.146; question 1) | The maker's written US method, agreed before the order. Nobody rides the extractor unless that method allows it and the safety professional agrees |
 | Low items (trays, junction boxes, cameras on columns) | under about 14 ft | Inspect before each shift, tag out defects ([1910.23(b)(9)-(10)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.23)); a ladder to an upper landing reaches 3 ft above it ((c)(11)) | Platform ladders, or the scissor |
 
 **Never the Shuttle's roof.** Even where a lower unit leaves room to climb on, its roof is an unprotected edge more
@@ -371,7 +384,7 @@ with three people trained.
 | Lift bay with a 120 V, 20 A GFCI receptacle | Recommended | 1 | receiving and staging (TSV) | $500-1,500 for the circuit (ours) | none |
 | Calibration tubes, or sample-draw detection, for any gas head at the roof | Recommended | per #464 | under each head (TSV) | $100-300 a head (ours) | saves a lift at every calibration |
 | The two light rows a scissor can't reach moved over reachable floor; LED fixtures with a 10-year warranty | Recommended | 10 fixtures (model) | TSV | nothing, if decided before installation (ours) | saves boom rentals |
-| Kardex's and Modula's written answer on reaching the top of a 10.5 m unit in the US | Recommended, as a selection criterion | 2 makers | PR #331's quote requests | none | once, before the order |
+| Kardex's and Modula's written answer on reaching the top of a 9.15 m unit in the US | Recommended, as a selection criterion | 2 makers | PR #331's quote requests | none | once, before the order |
 | Clear floor at each unit's swinging side service panel | Recommended (the maker's panels) | 2 or 13 | TSV | none | kept clear |
 
 ## 8. Questions for a safety professional or the fire marshal
@@ -390,11 +403,13 @@ For a safety professional:
    harnesses: right for a lab that rents a lift a week or two a year?
 
 For the fire marshal:
-1. **Heads over the Shuttles.** Once the units are in, a head 18-20 in over a unit's roof can't be reached. May heads
+1. **Heads over the Shuttles.** Once the units are in, a head over the middle of a unit's roof, up to 1.82 m above
+   it, can't be reached from the floor or a lift beside the unit (section 3). May heads
    be left out over enclosed steel units that have their own gas suppression and aspirating smoke detection, or must
    the branch lines run over the aisles and the gaps between units?
-2. **ESFR over an enclosed unit.** Does ESFR's 36 in apply to a closed VLM, as to open storage? That decides between
-   units of 10.05 m and 10.45 m on Kardex's grid, and how much room is left over each one.
+2. **ESFR over an enclosed unit.** Does ESFR's 36 in apply to a closed VLM, as to open storage? The model's 9.15 m
+   units meet it either way (33 ft needed under ESFR, `kardex_height.md`). It decides only PR #344's 13-unit array
+   under 36 ft: units of 10.05 m or 10.45 m on Kardex's grid, and how much room is left over each one.
 3. **Gas detectors at the roof.** Will you accept hydrogen detection by sample draw, or heads with calibration tubes
    to the floor, so nobody goes up for each test (#464)?
 4. **The lift indoors.** Any limit on where an electric lift parks and charges in the building, relative to the powder

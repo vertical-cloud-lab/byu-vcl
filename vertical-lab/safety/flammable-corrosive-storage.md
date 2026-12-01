@@ -35,9 +35,12 @@ for the combining step to add as props.
 - The 2026-11-20 decision on PR #318 that "it would be very risky to try to put high-hazard chemicals on a tray"
   ([README](https://github.com/vertical-cloud-lab/byu-vcl/blob/0425020/vertical-lab/README.md#L157)).
 
-**The building assumed** (#343): about 36 ft clear (the Newmark feedback), so 13 Shuttles of 10.5 m topping out around
-34 ft (the height table in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md));
+**The building assumed** (#343): about 36 ft clear (the Newmark feedback), with #318's two Shuttles at the model's
+9.15 m, about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m; PR #344's array would be 13 Shuttles
+of 10.5 m, at its own height (the height table in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/sites.md));
 3,000 to 10,000 ft² on one ground floor (the 2026-11-28 request); sprinklered or not, so both are worked out.
+*Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* the Shuttles
+were 34 ft here; they are 30 ft, and the top tray rides about 28 ft up. No quantity or cabinet depends on it.
 
 ## Short answer
 
@@ -325,7 +328,7 @@ permanganate and hydrochloric acid, which make chlorine.
 
 **What the code says:**
 - **A Shuttle is neither a flammable-liquid cabinet (§5704.3.2) nor a hazardous-materials cabinet (§5003.8.7).** A
-  liquid in a tray counts as open storage in its control area: it doubles nothing, and it is 34 ft of steel box with
+  liquid in a tray counts as open storage in its control area: it doubles nothing, and it is 30 ft of steel box with
   motors, lights and a tray station's electronics around it.
 - **No sprinkler criteria for liquids inside a VLM were found.** FM Global sends ignitable liquids to Data Sheet 7-29 and
   automated storage to 8-34 as separate subjects
@@ -333,8 +336,9 @@ permanganate and hydrochloric acid, which make chlorine.
   was found in NFPA 13 or NFPA 30 for liquids in an enclosed automated unit. The array's own suppression would be
   designed for what the trays hold, and the fire marshal may treat the units as high-piled or automated storage
   (IFC Chapter 32, §3209; `small-high-bay.md`).
-- **BYU's plan:** "Do not store chemicals above shoulder level." A tray parked 30 ft up is above every shoulder, though
-  it comes down to the opening to be worked. Ask Risk Management how they read it.
+- **BYU's plan:** "Do not store chemicals above shoulder level." A tray parked near the top, about 28 ft up (under the
+  drive bay at 8.89 m), is above every shoulder, though it comes down to the opening to be worked. Ask Risk Management
+  how they read it.
 
 **So, the rule for the trays:**
 1. **No stock, no waste and no open container of a flammable or corrosive liquid in any tray.** A tray holds only what
@@ -398,7 +402,7 @@ yearly look at the inventory against the limits in §2 when the Hazardous Materi
    reason to make the chemical storage or the ICP-MS station a control area of its own?
 2. **Liquids in a Shuttle.** Kardex says volatile or combustible materials "should never be stored in a VLM" unless
    it is designed for them. Would you accept a capped 20 mL vial of 1 M nitric acid in a tray, and the Form Wash on its
-   tray if its solvent were a Class IIIB liquid (Resin Washing Solution or TPM) rather than IPA? Do you treat 34 ft
+   tray if its solvent were a Class IIIB liquid (Resin Washing Solution or TPM) rather than IPA? Do you treat 30 ft
    Shuttles as high-piled or automated storage under IFC Chapter 32, and does that change what may ride in them?
 3. **Incompatibles in one cabinet.** Does §5003.9.8's 0.5 gal / 5 lb threshold apply container by container, so that a
    1 L bottle of Weck's reagent could share a cabinet with a 5 gal acid-waste container, or should they be in separate

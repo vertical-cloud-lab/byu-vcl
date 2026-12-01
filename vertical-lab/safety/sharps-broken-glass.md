@@ -60,7 +60,7 @@ fire marshal and a safety professional decide. Prices are list prices seen on 20
     paper towel on aluminium.
   - **The waste** goes in a steel can, which waits at the powder point for RMS.
 - **Inside a VLM it is a different job.** Only Kardex service or someone Kardex has trained does it, under lockout,
-  with the array's gas suppression locked out. Debris on an upper tray of a 10.5 m unit is also a working-at-height
+  with the array's gas suppression locked out. Debris on an upper tray of a 9.15 m unit is also a working-at-height
   job ([#455](https://github.com/vertical-cloud-lab/byu-vcl/issues/455),
   [#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456)).
 - **Cheapest prevention:** plastisol-coated glass jars (the coating holds the pieces and most of the powder), plastic
@@ -70,19 +70,23 @@ fire marshal and a safety professional decide. Prices are list prices seen on 20
 ## The building this assumes
 
 - **About 36 ft clear,** which a commercial broker on #343 called the usual maximum for this kind of building
-  ([comment](https://github.com/vertical-cloud-lab/byu-vcl/issues/343#issuecomment-6837686929)). So the VLMs top out
-  around 34 ft: **10.5 m units**, 13 of them for the 352 trays, from the
+  ([comment](https://github.com/vertical-cloud-lab/byu-vcl/issues/343#issuecomment-6837686929)). The VLMs are the
+  model's **9.15 m units**, about 30 ft ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m. The 13 units of
+  10.5 m for the 352 trays in the
   [height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)
-  in `sites.md`.
+  in `sites.md` are PR #344's array at its own height.
+- *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* this note
+  first said 10.5 m units and 58 trays. A jar can still fall several metres inside a unit; no item or count changes.
 - **3,000-10,000 ft² of floor** (the [2026-11-28 request](https://github.com/vertical-cloud-lab/byu-vcl/issues/343#issuecomment-7236695997)).
   [`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#short-answer):
   - 3,000 ft² holds round 11's floor and nothing else;
   - 6,000 ft² adds the EOS, the Meltio cell, a powder room, a plant room and receiving;
   - 10,000 ft² adds the array, if the building has a high bay;
-  - on the same floor, two Shuttles hold 58 trays at 36 ft against 14 at the drawn 3.95 m.
+  - on the same floor, two 9.15 m Shuttles hold about 48 trays (PR #344's slot rule, its 9.2 m row) against 14 at the
+    3.95 m drawn before round 14.
 
 **What that changes here.**
-- A jar that falls inside a 10.5 m unit can fall several metres, not one, and its debris can rest on a tray far above
+- A jar that falls inside a 9.15 m unit can fall several metres, not one, and its debris can rest on a tray far above
   the floor.
 - More trays at the openings means more glass handed between trays and robots.
 - The containers follow the **work areas**, not the floor area. A 3,000 ft² building has round 11's areas. The
@@ -285,7 +289,7 @@ each jar ([`multidoser.md`](../notes/multidoser.md): `props.pocket_block`) and K
    ask Kardex and Fike.
 3. **Kardex service, or a person Kardex has trained,** works through the service door:
    - The fallen jar is found from the store's record, which shows the missing jar's tray.
-   - Debris on an upper tray of a 10.5 m unit is a working-at-height job
+   - Debris on an upper tray of a 9.15 m unit is a working-at-height job
      ([#456](https://github.com/vertical-cloud-lab/byu-vcl/issues/456)).
    - Whether going into the column is a permit-required confined space (1910.146) is a question below.
 4. **Clean the trays at the opening.** Once the column is clear, bring each tray below the drop to the opening one at
@@ -364,7 +368,7 @@ rows above). Coated jars cost about $4,500-6,000 for all 753; plain jars cost le
    own?
 5. **Static.** Should the cut-resistant gloves be static-dissipative? Do plastisol-coated jars charge differently from
    bare glass, for the dust hazard analysis?
-6. **A jar broken inside a 10.5 m Shuttle.** Is going into the column a permit-required confined space (1910.146), with
+6. **A jar broken inside a 9.15 m Shuttle.** Is going into the column a permit-required confined space (1910.146), with
    the gas suppression locked out? Does a powder cloud trip the aspirating detection? Does Kardex allow anyone but
    its own service inside?
 7. **Chips.** Must alcohol-damp Al and Cu chips stand in covered steel bins, and for how long before recycling? Which

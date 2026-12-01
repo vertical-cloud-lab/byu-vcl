@@ -11,10 +11,14 @@ to its siblings for the rest: respirators and their program (#453), exhausted en
 - **Read on 2026-12-01** from public pages and this repo. **Nobody was contacted and nothing was ordered.** This is
   planning research, not industrial-hygiene or medical advice. A certified industrial hygienist (CIH), an
   occupational-medicine physician and the fire marshal would settle each point.
-- **The building**, as the issue asks: about **36 ft clear** (the Newmark feedback on #343), so the VLMs top out at
-  about **34 ft, 13 units of 10.5 m** ([`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)),
+- **The building**, as the issue asks: about **36 ft clear** (the Newmark feedback on #343), with the VLMs at the
+  model's **9.15 m, about 30 ft** ([`vlm.py`](../vlm.py) `UNIT_H`), under roof steel at 10.97 m; the 13 units of 10.5 m
+  in [`facility/sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)
+  are PR #344's array at its own height,
   and **3,000-10,000 ft² of floor** (the 2026-11-28 request on #343, worked out in
   [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)).
+- *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear roof:* the VLMs
+  were 34 ft (10.5 m) here, and the high-surface cleaning row now says 30 ft. No sample, count or cost depends on it.
 - **Labels** as in the facility folder: *published* (read on the maker's or regulator's own page), *snippet* (seen only
   in a search result) and *ours* (our estimate or arithmetic).
 - **Short names for the facility docs**, all on PR #344's branch:
@@ -212,7 +216,7 @@ In #318 the post-processing is automated and mostly wet (wire EDM, machining wit
 | **Filling and closing jars** | packaging bench | arm | fines | area |
 | **Turning aluminium and OFE copper with alcohol MQL; IPA baths; vacuum drying** ([`notes/machining.md`](../notes/machining.md)) | machining cell | arm | IPA vapour and mist; few metal fines (chips are coarse) | area; IPA badge |
 | **Boron nitride spraying, graphite work, drilling out a closed nozzle** | the atomizer's furnace | arm, under extraction; a person drills | BN, graphite | task for the drilling |
-| **Cleaning the high surfaces:** the Shuttles' roofs at about 34 ft, the cable trays at 4.3 m, the joists | everywhere | a person on a lift (#456) | settled fines, stirred back into the air at the person's face | task. **In a 36 ft room this may be the dirtiest job in the lab:** fines that escape settle on every high surface, and the 1/32 in housekeeping rule covers those too |
+| **Cleaning the high surfaces:** the Shuttles' roofs at about 30 ft (9.15 m), the cable trays at 4.3 m, the joists | everywhere | a person on a lift (#456) | settled fines, stirred back into the air at the person's face | task. **In a 36 ft room this may be the dirtiest job in the lab:** fines that escape settle on every high surface, and the 1/32 in housekeeping rule covers those too |
 | **Spill clean-up** | anywhere | a person, or the floor-cleaning MiR250 with the stations' ATEX vacuums (#366) | the spill | task whenever it happens during the survey |
 | **Etching (Weck's), polishing, ICP-MS digestion** | trays, the fume hood | arm, person | mists inside a hood | under the chemical hygiene plan; no routine air sampling |
 | **DED and wire EDM** | south row | the machines | fume inside the DED's enclosure; the EDM works under deionised water | area at the DED's door |

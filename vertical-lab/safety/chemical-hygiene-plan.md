@@ -21,16 +21,20 @@ Anything physical this page needs is listed in [`placements/chemical-hygiene-pla
 for the combining step, not added to the scenes.
 
 **The building assumed:** 3,000-10,000 ft² (the 2026-11-28 request on #343) at about 36 ft clear (the Newmark feedback
-on #343), so the vertical lift modules (VLMs, the Kardex Shuttles) top out at 10.5 m, about 34 ft
-([`sites.md`'s height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)).
+on #343), with the vertical lift modules (VLMs, the Kardex Shuttles) at the model's 9.15 m, about 30 ft
+([`vlm.py`](../vlm.py) `UNIT_H`, [`kardex_height.md`](../notes/kardex_height.md)). The 10.5 m units in
+[`sites.md`'s height table](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md#height-is-a-variable-not-a-cut-off)
+are PR #344's 13-unit array at its own height.
 [`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md)
 lays out three such buildings (3,000, 6,000 and 10,000 ft²). The plan barely depends on which: the size changes how
-many entrances need an SDS station (§4), and little else. The height matters in one way: a 10.5 m Shuttle holds about
-four times the trays of #318's 3.95 m one, and every tray's chemicals count against the control area the Shuttle
+many entrances need an SDS station (§4), and little else. The height matters in one way: a 9.15 m Shuttle holds about
+three and a half times the trays of the 3.95 m one #318 drew before round 14 (48 against 14 in two units, by PR #344's
+slot rule at 9.2 m), and every tray's chemicals count against the control area the Shuttle
 stands in, since "one Shuttle can't be split between them"
 ([`small-high-bay.md` §1](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#what-changes-when-the-building-is-small)).
 The inventory's limit check (§3) is what keeps that honest. Nobody handles a tray at height: the Shuttle brings it to
-the access opening.
+the access opening. *Heights rechecked 2026-12-01 against the model's 9.15 m Shuttles under a 36 ft (10.97 m) clear
+roof:* this paragraph first said 10.5 m units and four times the trays; nothing else in the plan depends on it.
 
 Read from this repo and public pages on 2026-12-01. **Nobody was contacted and nothing was ordered.** This is planning
 research, not legal or safety advice: a safety professional (BYU Risk Management and Safety, if BYU runs the lab), UOSH

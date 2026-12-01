@@ -652,10 +652,10 @@
    "key": "chemical spill kit, hood",
    "kind": "spill",
    "solid": [
-    1390,
-    2010,
-    -8070,
-    -7450
+    410,
+    1030,
+    -9610,
+    -8990
    ],
    "hits": [],
    "ok": true

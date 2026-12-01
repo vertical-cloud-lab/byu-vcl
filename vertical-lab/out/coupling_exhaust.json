@@ -15,15 +15,15 @@
    "fittings_pa": 1161,
    "total_pa": 1824
   },
-  "10 m riser": {
+  "9 m riser": {
    "d_mm": 48.4,
    "q_m3h": 160.0,
    "v_m_s": 24.2,
    "vp_pa": 298,
    "friction_pa_per_m": 144,
-   "friction_pa": 1529,
+   "friction_pa": 1385,
    "fittings_pa": 1161,
-   "total_pa": 2690
+   "total_pa": 2546
   }
  },
  "trays": {
@@ -88,15 +88,15 @@
  "powder_fan": {
   "flow_m3h": 640.0,
   "flow_cfm": 377,
-  "static_pa": 5940,
+  "static_pa": 5796,
   "parts_pa": {
-   "branch": 2690,
+   "branch": 2546,
    "header": 1000,
    "isolation_valve": 300,
    "wet_collector": 1800,
    "stack": 150
   },
-  "shaft_kw_at_60pct": 1.76
+  "shaft_kw_at_60pct": 1.72
  },
  "fume_branch": {
   "4 m riser": {
@@ -109,15 +109,15 @@
    "fittings_pa": 224,
    "total_pa": 310
   },
-  "10 m riser": {
+  "9 m riser": {
    "d_mm": 73.0,
    "q_m3h": 160.0,
    "v_m_s": 10.6,
    "vp_pa": 58,
    "friction_pa_per_m": 19,
-   "friction_pa": 198,
+   "friction_pa": 180,
    "fittings_pa": 224,
-   "total_pa": 423
+   "total_pa": 404
   }
  },
  "fume_header": {
@@ -133,8 +133,8 @@
  "fume_fan": {
   "flow_m3h": 640.0,
   "flow_cfm": 377,
-  "static_pa": 895,
-  "shaft_kw_at_60pct": 0.27
+  "static_pa": 876,
+  "shaft_kw_at_60pct": 0.26
  },
  "hatch": {
   "60 fpm": {
