@@ -51,6 +51,17 @@ with `cgroup_disable=memory`, so a `systemd-run -p MemoryMax=` cap does nothing.
 Chromium first, never `deckcam` or `tailscaled`. `hf.sh start` refuses to start with less than
 450 MiB available or while `xfreerdp3` is running.
 
+**It also has a 1-minute hardware watchdog, so keep browser sessions short.** systemd pets the
+Pi's watchdog (`RuntimeWatchdogUSec=1min`), and a Pi too starved to do that is reset. On
+2026-12-01 (issue 444) the Pi restarted itself at 06:55 UTC, 75 minutes into a session with the
+long Supercomputer chat open; Chromium's log shows the compositor starving two minutes before.
+Nothing held the CubXL's serial ports or the potentiostat link at the time, `deckcam.service`
+came back by itself, and the Higgsfield session survived. The journal is not kept across boots,
+so memory pressure is the likely cause, not a proven one. Since then: open the browser, do one
+thing, `hf.sh stop`. Don't leave a heavy page (a long chat, the home page's video wall) open
+while you wait for something. After an unclean stop Chromium shows a "Restore pages?" bubble:
+leave it alone.
+
 **Display `:90`, never `:99`.** On this Pi, `~/ezrdp/x` is the xdotool wrapper for the
 potentiostat PC's Remote Desktop session, and it is hard-wired to `DISPLAY=:99`. If Higgsfield
 shared that display, its clicks could land in EZware mid-run. `hf.sh` uses its own
@@ -315,28 +326,42 @@ Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve
   the streamed desktop view with `xdotool type --file -` fed over ssh stdin, the same way
   `sign_in.py` does. **Never paste them into the Supercomputer chat**, where they would
   sit in Higgsfield's chat history. If the chat is the only route, stop and ask Sterling.
-- **Epic shows a human check on every route tried so far, and only a person may solve it.**
-  On 2026-11-30 (issue 444): the rented computer's datacenter address got Cloudflare's
-  "Verify you are human" on page load (afternoon), then an hCaptcha puzzle ("One more
-  step: please complete a security check") as soon as the e-mail was submitted (evening).
-  The Pi's BYU address loaded the plain e-mail form, but got the same hCaptcha after the
-  e-mail too. Sterling's rule (2026-11-30): sign in on the Pi first (`HF_PROFILE` gives
-  Epic its own Chromium profile there, separate from Higgsfield's), and hand the rented
-  computer only what it needs to fetch the engine. If a check appears, never click or work
-  around it: ask Sterling, in a **new** comment so he is notified, to open the rented
-  computer's browser desktop from the Supercomputer chat and solve it, then type the
-  password and code yourself. Ask before renting if you can, because the computer bills
-  while it waits (68 credits for 37 minutes of nobody coming on 2026-11-30).
+- **Epic's sign-in does not work on the rented computer or on the Pi. Don't start it.** Epic
+  shows a human check on every route (Cloudflare's "Verify you are human", then an hCaptcha
+  picture puzzle once the e-mail is in), and only a person may solve those: never click or work
+  around one. On 2026-12-01 (issue 444) Sterling solved them himself on the rented computer's
+  desktop, three times, and Epic answered "Incorrect response. Please refresh the page." each
+  time: it judges the browser's datacenter address, not the answers. A puzzle also closes by
+  itself after about 2 minutes. No password or code has ever been typed on a rented computer.
+- **How the engine gets there instead: a download link from a person's own browser.** Ask
+  Sterling, in a **new** comment so he is notified, to sign in at
+  `https://www.unrealengine.com/en-US/linux` on his own computer with the lab's Epic account,
+  start the newest Linux download, copy its link from the browser's download list, cancel the
+  download, and paste the link into the Supercomputer chat (not into a public thread). The
+  link is pre-signed, needs no account and lasts under an hour. The `/gpu` agent fetches it with
+  `aria2c -x 8 -s 8` (37 GiB in under 8 minutes on 2026-12-01) and unpacks it (16 minutes,
+  72 GB). An engine unpacked into `/workspace` has been there again on the next rental, so
+  check for it before asking anyone for a link.
 - **Driving the rented computer.** The `/gpu` agent rents it after a click on **Run** in its
-  *Approve GPU launch* card (an RTX PRO 6000 with 16 vCPU and 64 GiB quoted 112.32
-  credits an hour on 2026-11-30), runs commands you send in the chat, and, asked for it,
-  puts a noVNC desktop and a read-only file server for `/outputs` behind basic auth on
-  `trycloudflare.com` tunnels, with the links and logins in the chat. Read those into
-  files on the runner with `cdp.py`'s page text, never into the terminal, and drive the
-  desktop from the runner's own headless Chrome with byu-vcl's
-  `lpbf-videos/unreal/runner/desktop.py` (it puts the login in a header, never in a URL).
-  The repo's scripts reach the computer as `curl …/<full commit hash>/…`: GitHub will not
-  serve an abbreviated hash to a `git fetch`.
+  *Approve GPU launch* card (an RTX PRO 6000 with 16 vCPU and 64 GiB: 112.32 credits an hour
+  on 2026-11-30 and 2026-12-01; find the button by the text `/min`, because its label has a
+  line break in it), runs commands you send in the chat, and, asked for it, puts a read-only
+  file server for `/outputs` (and a noVNC desktop) behind basic auth on `trycloudflare.com`
+  tunnels, with the links and logins in the chat. byu-vcl's `lpbf-videos/unreal/runner/` has
+  what worked: `send.sh` (one message and its reply, the Pi's browser open only for that),
+  `chat_creds.py` (the links and logins into private files, never the terminal), `results.sh`
+  and `follow.py` (read results, logs and frames over HTTP, so a long render needs neither the
+  agent nor the Pi), and `desktop.py` for the noVNC desktop (its VNC server took two viewers
+  at once, so a person and the run can both be on it). The repo's scripts reach the computer
+  as `curl …/<full commit hash>/…`: GitHub will not serve an abbreviated hash to a `git fetch`.
+- **Before typing into the chat, check that the page is the chat.** On start-up a promotion
+  covers Supercomputer and swallows clicks: press Escape, click the chat's name in the side
+  bar, and check that the address is `/supercomputer/<id>` before typing. Typed into the home
+  page's box, a message starts a **new** chat with a new agent, which may rent another computer.
+- **It does not pause by itself while anything of yours runs.** By the agent's account the
+  10-minute auto-pause looks for a free GPU and nothing but system processes, twice in a row;
+  a desktop's browser counts as a process. Ask the agent to stop the computer, and check the
+  GPU history afterwards.
 - **`/workspace` is kept between rentals** of the same kind of computer, contrary to what
   the agent first said: on 2026-11-30 the second rental found the first one's files there,
   owned by the first one's user. So an engine unpacked into `/workspace` should survive a
@@ -355,8 +380,9 @@ Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve
 
   Generate it right before typing; a code lasts 30 seconds. Set `DISPLAY=:90` on the Pi
   side if your shell doesn't have it.
-- **Logins don't carry over:** the browser lives outside `/workspace`, so expect to sign in to
-  Epic again on each rental. Accept the Unreal Engine EULA when the launcher asks. Educational use is free.
+- **Nothing signs in to Epic on the rented computer** (see above), so there is no login to carry
+  over. The person who fetches the link accepts the Unreal Engine EULA on Epic's site.
+  Educational use is free.
 - **Transfers:** move scenes in and renders out the way the harness documents, and record
   the route that works here. Don't upload anything from this repo's private sources.
 

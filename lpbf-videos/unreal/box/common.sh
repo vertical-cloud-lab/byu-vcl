@@ -2,8 +2,8 @@
 #
 # LPBF_WORK is the computer's working folder: /workspace on the machines Higgsfield's agent rents (382 GB free on
 # 2026-11-30). Everything of ours goes under $LPBF_WORK/lpbf and the engine under $LPBF_WORK/ue/UnrealEngine.
-# Nothing here survives a stop: the agent says only /outputs comes back, so encode.sh copies results there, and
-# every rental starts with setup.sh, the engine and the bundles again.
+# The agent said nothing under it survives a stop, but it has (2026-11-30, 2026-12-01): the next rental of the same
+# kind of computer found it as it was left, engine included. encode.sh copies results to /outputs all the same.
 set -euo pipefail
 
 if [[ -z "${LPBF_WORK:-}" ]]; then
