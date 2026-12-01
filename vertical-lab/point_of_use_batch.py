@@ -293,10 +293,11 @@ ENTRIES = {
                              post=True, search=(-4300.0, -2900.0, -640.0, -300.0),
                              settled="moved: on a post behind the rePowder, beside #379's O2 monitor (#470's spot "
                                      "is against its back)"),
-    "gas panel, Aconity": E("gaspanel", 7175.0, -245.0, 180.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
+    "gas panel, Aconity": E("gaspanel", 7175.0, -100.0, 180.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
                             post=True, search=(7000.0, 8000.0, -270.0, 200.0),
                             settled="moved: on a post behind the Aconity, beside #379's O2 monitor (#470's spot is "
-                                    "inside it)"),
+                                    "inside it); 145 mm further back after round 17's set-up movie set the Aconity's "
+                                    "steel 12 mm into the post at (7175, -245)"),
     "gas panel, DED": E("gaspanel", 4425.0, -7100.0, 0.0, ("gas-cylinders",), z=1300.0, w=300.0, d=110.0,
                         post=True, search=(3950.0, 4600.0, -7400.0, -7080.0),
                         settled="moved: on a post behind the DED, facing away from it (#470's faced into it)"),

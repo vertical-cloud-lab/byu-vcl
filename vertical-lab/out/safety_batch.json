@@ -641,17 +641,17 @@
    "kind": "gaspanel",
    "at": [
     7175.0,
-    -245.0
+    -100.0
    ],
    "solid": [
     7025,
     7325,
-    -270,
-    -110
+    -125,
+    35
    ],
    "hits": [],
    "ok": true,
-   "settled": "moved: on a post behind the Aconity, beside #379's O2 monitor (#470's spot is inside it)",
+   "settled": "moved: on a post behind the Aconity, beside #379's O2 monitor (#470's spot is inside it); 145 mm further back after round 17's set-up movie set the Aconity's steel 12 mm into the post at (7175, -245)",
    "topics": [
     "gas-cylinders"
    ]
