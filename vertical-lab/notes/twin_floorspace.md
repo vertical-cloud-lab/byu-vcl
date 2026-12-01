@@ -449,7 +449,8 @@ the bars.
   it, so the cut ends 2.5 s after f9, at 2:09.6. The narrated cut has the preview's lines f1-f9, levelled the same way;
   f10 is out with its beat. Not transcribed again (the recordings are the preview's, heard back then); the track was
   checked for placement instead: speech in each line's window (-15 to -20 dB RMS), silence between (below -117 dB),
-  -16.0 LUFS integrated, -1.5 dBTP.
+  -16.0 LUFS integrated, -1.5 dBTP. Checked again on 2026-12-01, with the new f7, f8 and f11: -15.2 to -19.6 dB in
+  the windows, digital silence between, -16.0 LUFS and -1.5 dBTP.
 - **Taken out with nothing in their place:** the title, the area panel and its count-down, the "unchanged" and -27 %
   tags, the rules boxes, the room labels, the automation panel, the aisle and Shuttle captions, the area figures under
   the plans and their tags, the legend, the second row's sub-line and the "where the floor goes" chart's labels and
