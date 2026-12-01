@@ -59,8 +59,10 @@ Nothing held the CubXL's serial ports or the potentiostat link at the time, `dec
 came back by itself, and the Higgsfield session survived. The journal is not kept across boots,
 so memory pressure is the likely cause, not a proven one. Since then: open the browser, do one
 thing, `hf.sh stop`. Don't leave a heavy page (a long chat, the home page's video wall) open
-while you wait for something. After an unclean stop Chromium shows a "Restore pages?" bubble:
-leave it alone.
+while you wait for something. After an unclean stop Chromium shows a "Restore pages?" bubble
+at the top right. Never click **Restore**. The bubble covers the account menu, so `status.py`
+reports `credits_left: null` until it is closed: click its X (`xdotool mousemove --sync 1405
+111 click 1` on `:90`), then run `status.py` again.
 
 **Display `:90`, never `:99`.** On this Pi, `~/ezrdp/x` is the xdotool wrapper for the
 potentiostat PC's Remote Desktop session, and it is hard-wired to `DISPLAY=:99`. If Higgsfield
@@ -341,11 +343,16 @@ Its agent can install Unreal Engine 5, Blender, Houdini, Nuke or DaVinci Resolve
   link is pre-signed, needs no account and lasts under an hour. The `/gpu` agent fetches it with
   `aria2c -x 8 -s 8` (37 GiB in under 8 minutes on 2026-12-01) and unpacks it (16 minutes,
   72 GB). An engine unpacked into `/workspace` has been there again on the next rental, so
-  check for it before asking anyone for a link.
+  check for it before asking anyone for a link. Only `/workspace` is kept: the `ue4` user's
+  home folder, where the editor put its shader cache, was gone on the next rental, which cost
+  6 minutes of compiling again.
 - **Driving the rented computer.** The `/gpu` agent rents it after a click on **Run** in its
   *Approve GPU launch* card (an RTX PRO 6000 with 16 vCPU and 64 GiB: 112.32 credits an hour
   on 2026-11-30 and 2026-12-01; find the button by the text `/min`, because its label has a
-  line break in it), runs commands you send in the chat, and, asked for it, puts a read-only
+  line break in it; **read the card before clicking**: on 2026-12-01 a second rental's card
+  came up with an L40S selected, at 1.183 a minute, where the RTX PRO 6000 had been asked
+  for, and the card's **Next GPU** button had to be clicked until the name and the 1.633 a
+  minute were right), runs commands you send in the chat, and, asked for it, puts a read-only
   file server for `/outputs` (and a noVNC desktop) behind basic auth on `trycloudflare.com`
   tunnels, with the links and logins in the chat. byu-vcl's `lpbf-videos/unreal/runner/` has
   what worked: `send.sh` (one message and its reply, the Pi's browser open only for that),

@@ -68,6 +68,12 @@ format. Both feed:
 So a re-render keeps the stage-1 geometry and camera moves exactly. The exports for issue #444 are in the Hugging Face
 dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2).
 
+**Done on 2026-12-01: all four videos are rendered in Unreal Engine 5.8.4** on a rented GPU, through the route in
+[`unreal/`](unreal/README.md) (the record cooked into a bundle, an Unreal script that rebuilds the scene from it,
+Movie Render Queue). That README lists the uploads, what had to be fixed on first contact with the engine, the
+measured times and credits, and how to run it again. The labelled cut of video 1 is PR 449's overlay
+(`labels/overlay.py draw`) over the Unreal render.
+
 ## Where the printer stands (corrected 2026-11-30)
 
 The four videos uploaded first on 2026-11-30 show the printer on the black-top island, the first run's guess.
