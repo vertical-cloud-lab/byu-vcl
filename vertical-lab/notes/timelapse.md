@@ -178,8 +178,9 @@ and two room-temperature and two hot E8 tests on the 68FM-100 (all assumed).
 | Screening build: logs and powder-bed images | 0.35 |
 | Tensile with the extensometer's record | 0.1-0.3 |
 
-The powder data are small. Stream video: the 26 cameras the set-up puts in (24 on the twelve powered trays, 2 over the
-bays; round 10 counted 32, before the stores J, N and O lost theirs), each kept at 1 Mbit/s, 24 h a day (assumed).
+The powder data are small. Stream video: the 28 cameras the set-up puts in (24 on the twelve powered trays, 4 in the
+bays, two each since round 14; round 10 counted 32, before the stores J, N and O lost theirs, and rounds 11-18 counted
+one a bay, 26), each kept at 1 Mbit/s, 24 h a day (assumed).
 
 ## What it gives
 

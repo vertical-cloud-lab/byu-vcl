@@ -36,7 +36,7 @@ def _on() -> bool:
     return os.environ.get("VLAB_LAB_PROPS", "1") != "0"
 
 
-def parts(keep, rects: list | None = None) -> dict:
+def parts(keep, rects: list | None = None, below: float | None = None) -> dict:
     """{material: [PolyData, ...]} in the world, of every prop whose anchor (x, y) keep() accepts. rects (round 19): if
     given a list, each prop's plan box is appended to it as (label, (x0, x1, y0, y1), top z), for a check that works in
     plan (floor_clean_people's person)."""
@@ -52,7 +52,7 @@ def parts(keep, rects: list | None = None) -> dict:
         by.setdefault(mat, []).append(mesh)
         # the plan box leaves out what lies on the floor (a B570's 1 mm KEEP CLEAR marking runs 935 mm out in front of
         # its post, a bond plate is 3 mm): floor to walk and drive on, as collide.Movers' FLOOR_MM has it
-        if rects is not None and mesh.n_points and mesh.bounds[5] > 6.0:
+        if rects is not None and mesh.n_points and mesh.bounds[5] > 6.0 and (below is None or mesh.bounds[4] < below):
             b = mesh.bounds
             lo, hi = cur.setdefault("lo", [b[0], b[2], b[4]]), cur.setdefault("hi", [b[1], b[3], b[5]])
             lo[:] = [min(lo[0], b[0]), min(lo[1], b[2]), min(lo[2], b[4])]
@@ -150,12 +150,13 @@ def add(sc, keep, group: str = "util", powder_point: bool = False, M=None) -> li
     return names
 
 
-def rects(keep, min_top: float = 6.0) -> list:
+def rects(keep, min_top: float = 6.0, below: float | None = None) -> list:
     """[(label, (x0, x1, y0, y1)), ...]: the plan box of each prop keep() accepts that stands more than min_top mm off
     the floor (a 3 mm bond plate is floor to walk or drive on, as collide.Movers' FLOOR_MM has it); powder point not
-    included (powder_point.RECT is its own)."""
+    included (powder_point.RECT is its own). below: only the parts that start lower than that (mm), e.g. a MiR250 and
+    its cabinet's 780 mm, so a sign over it doesn't count."""
     out: list = []
-    parts(keep, rects=out)
+    parts(keep, rects=out, below=below)
     return [(k, r) for k, r, top in out if top > min_top]
 
 

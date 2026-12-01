@@ -87,7 +87,7 @@ calibration. That weight lives in tray J's store and rides on the MiR's deck.
 **Round 11: the stores are passive.** Since b3a4d42 trays J, N and O have no UPS, dock plate or cameras
 (`setup_lab.PASSIVE`, `r8_store.PASSIVE_TRAYS`). The per-tray tasks (`dock_inspect`, `ups_test`, `cams_wipe`) and the
 trays' Pi or dock failures now run on the twelve powered trays (`upkeep.POWERED`), not all fifteen. Their restocking
-tasks (`store_j`, `store_n`, `store_o`) stay. The finale counts 26 stream cameras, not 32. The spares tray's proposed
+tasks (`store_j`, `store_n`, `store_o`) stay. The finale counts 26 stream cameras, not 32 (28 since round 19: two in each bay since round 14). The spares tray's proposed
 slot moved to Shuttle 2's 515 mm at the top of its rear column. Re-run, the year moved from 304 to 309 alloys fully
 tested (354 to 360 atomized). Part of that is the seed: 12 tray assets instead of 15 change the order of the random
 failure draws. The person's mean week stayed at 31.0 h.

@@ -1,0 +1,385 @@
+{
+ "what": "the turnaround's MiR250 parks (model frame, footprint 800 x 580 mm) against the lab's floor props round the rePowder, in plan; gap_mm < 0 would be an overlap",
+ "rows": [
+  {
+   "park": "atom_base.PARK['left'] (most clips)",
+   "model_xy_yaw": [
+    -760.0,
+    -40.0,
+    90.0
+   ],
+   "world_box": [
+    -4825,
+    -2140,
+    -4245,
+    -1340
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 10,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 118,
+   "nearest_below_cabinet": "the powder point (not in the vacuum clip)",
+   "gap_below_cabinet_mm": 118
+  },
+  {
+   "park": "atom_crucible.MIR2_AT",
+   "model_xy_yaw": [
+    -960.0,
+    -340.0,
+    90.0
+   ],
+   "world_box": [
+    -5025,
+    -2440,
+    -4445,
+    -1640
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 10,
+   "next": "kits, rePowder",
+   "next_gap_mm": 165,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 10
+  },
+  {
+   "park": "atom_container.A_LEFT",
+   "model_xy_yaw": [
+    -700.0,
+    -420.0,
+    -45.0
+   ],
+   "world_box": [
+    -4963,
+    -2608,
+    -3987,
+    -1632
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 201,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 410,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 305
+  },
+  {
+   "park": "atom_base.PARK['front_left'] (most clips)",
+   "model_xy_yaw": [
+    -560.0,
+    -620.0,
+    0.0
+   ],
+   "world_box": [
+    -4735,
+    -2610,
+    -3935,
+    -2030
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 412,
+   "next": "kits, rePowder",
+   "next_gap_mm": 640,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 470
+  },
+  {
+   "park": "atom_latch.B_AT",
+   "model_xy_yaw": [
+    -500.0,
+    -600.0,
+    0.0
+   ],
+   "world_box": [
+    -4675,
+    -2590,
+    -3875,
+    -2010
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 412,
+   "next": "kits, rePowder",
+   "next_gap_mm": 668,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 489
+  },
+  {
+   "park": "atom_plate (MiR250 2, in)",
+   "model_xy_yaw": [
+    -600.0,
+    -720.0,
+    0.0
+   ],
+   "world_box": [
+    -4775,
+    -2710,
+    -3975,
+    -2130
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 503,
+   "next": "kits, rePowder",
+   "next_gap_mm": 693,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 541
+  },
+  {
+   "park": "atom_cameras (MiR250 1's swing spot)",
+   "model_xy_yaw": [
+    100.0,
+    -620.0,
+    0.0
+   ],
+   "world_box": [
+    -4075,
+    -2610,
+    -3275,
+    -2030
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 859,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 915,
+   "nearest_below_cabinet": "the powder point (not in the vacuum clip)",
+   "gap_below_cabinet_mm": 915
+  },
+  {
+   "park": "atom_vacuum.MIR_PARK",
+   "model_xy_yaw": [
+    -520.0,
+    -1150.0,
+    0.0
+   ],
+   "world_box": [
+    -4695,
+    -3140,
+    -3895,
+    -2560
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 940,
+   "next": "kits, rePowder",
+   "next_gap_mm": 1106,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 973
+  },
+  {
+   "park": "atom_container.A_FRONT",
+   "model_xy_yaw": [
+    -32.0,
+    -950.0,
+    0.0
+   ],
+   "world_box": [
+    -4207,
+    -2940,
+    -3407,
+    -2360
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 963,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 1176,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 1065
+  },
+  {
+   "park": "atom_base.PARK['front'] (most clips)",
+   "model_xy_yaw": [
+    150.0,
+    -760.0,
+    0.0
+   ],
+   "world_box": [
+    -4025,
+    -2750,
+    -3225,
+    -2170
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 974,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 1063,
+   "nearest_below_cabinet": "the powder point (not in the vacuum clip)",
+   "gap_below_cabinet_mm": 1063
+  },
+  {
+   "park": "atom_plate (MiR250 2)",
+   "model_xy_yaw": [
+    -600.0,
+    -1250.0,
+    0.0
+   ],
+   "world_box": [
+    -4775,
+    -3240,
+    -3975,
+    -2660
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 1031,
+   "next": "kits, rePowder",
+   "next_gap_mm": 1168,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 1050
+  },
+  {
+   "park": "atom_container.B_FRONT",
+   "model_xy_yaw": [
+    800.0,
+    -600.0,
+    90.0
+   ],
+   "world_box": [
+    -3265,
+    -2700,
+    -2685,
+    -1900
+   ],
+   "nearest": "gas panel, rePowder",
+   "gap_mm": 1231,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 1413,
+   "nearest_below_cabinet": "gas panel, rePowder",
+   "gap_below_cabinet_mm": 1246
+  },
+  {
+   "park": "atom_latch.A_AT",
+   "model_xy_yaw": [
+    650.0,
+    -560.0,
+    0.0
+   ],
+   "world_box": [
+    -3525,
+    -2550,
+    -2725,
+    -1970
+   ],
+   "nearest": "the powder point (not in the vacuum clip)",
+   "gap_mm": 1233,
+   "next": "gas panel, rePowder",
+   "next_gap_mm": 1257,
+   "nearest_below_cabinet": "the powder point (not in the vacuum clip)",
+   "gap_below_cabinet_mm": 1233
+  },
+  {
+   "park": "atom_base.PARK['right'] (most clips)",
+   "model_xy_yaw": [
+    760.0,
+    -560.0,
+    0.0
+   ],
+   "world_box": [
+    -3415,
+    -2550,
+    -2615,
+    -1970
+   ],
+   "nearest": "gas panel, rePowder",
+   "gap_mm": 1269,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 1322,
+   "nearest_below_cabinet": "gas panel, rePowder",
+   "gap_below_cabinet_mm": 1277
+  },
+  {
+   "park": "atom_cameras (MiR250 1, after)",
+   "model_xy_yaw": [
+    250.0,
+    -1250.0,
+    0.0
+   ],
+   "world_box": [
+    -3925,
+    -3240,
+    -3125,
+    -2660
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 1374,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 1551,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 1476
+  },
+  {
+   "park": "atom_cameras (MiR250 2, parked)",
+   "model_xy_yaw": [
+    1150.0,
+    -950.0,
+    90.0
+   ],
+   "world_box": [
+    -2915,
+    -3050,
+    -2335,
+    -2250
+   ],
+   "nearest": "gas panel, rePowder",
+   "gap_mm": 1681,
+   "next": "repowder o2",
+   "next_gap_mm": 1838,
+   "nearest_below_cabinet": "gas panel, rePowder",
+   "gap_below_cabinet_mm": 1702
+  },
+  {
+   "park": "atom_bn.BENCH_SPOT",
+   "model_xy_yaw": [
+    2150.0,
+    -850.0,
+    0.0
+   ],
+   "world_box": [
+    -2025,
+    -2840,
+    -1225,
+    -2260
+   ],
+   "nearest": "earplugs, rePowder",
+   "gap_mm": 1960,
+   "next": "gas panel, rePowder",
+   "next_gap_mm": 2206,
+   "nearest_below_cabinet": "earplugs, rePowder",
+   "gap_below_cabinet_mm": 2000
+  },
+  {
+   "park": "atom_bn.HOOD_SPOT",
+   "model_xy_yaw": [
+    2850.0,
+    -1130.0,
+    0.0
+   ],
+   "world_box": [
+    -1325,
+    -3120,
+    -525,
+    -2540
+   ],
+   "nearest": "earplugs, rePowder",
+   "gap_mm": 2459,
+   "next": "repowder o2",
+   "next_gap_mm": 2894,
+   "nearest_below_cabinet": "earplugs, rePowder",
+   "gap_below_cabinet_mm": 2496
+  },
+  {
+   "park": "atom_vacuum.MIR_START",
+   "model_xy_yaw": [
+    900.0,
+    -2300.0,
+    0.0
+   ],
+   "world_box": [
+    -3275,
+    -4290,
+    -2475,
+    -3710
+   ],
+   "nearest": "repowder b570",
+   "gap_mm": 2600,
+   "next": "the powder point (not in the vacuum clip)",
+   "next_gap_mm": 2775,
+   "nearest_below_cabinet": "repowder b570",
+   "gap_below_cabinet_mm": 2691
+  }
+ ]
+}
