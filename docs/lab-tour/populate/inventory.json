@@ -114,16 +114,16 @@
   {
    "id": "island",
    "title": "The island",
-   "sub": "Black-top bench and raised wood shelf, mid-room",
+   "sub": "Two black-top benches either side of a raised wood shelf, mid-room",
    "cam": [
-    6.3,
-    2.5,
-    8.1
+    7.0,
+    2.6,
+    8.7
    ],
    "at": [
-    3.9,
+    4.6,
     0.9,
-    6.3
+    6.2
    ],
    "fov": 50,
    "drift": -8,
@@ -424,6 +424,31 @@
    }
   },
   {
+   "id": "byu-plaque-above-the-ot-2",
+   "name": "BYU plaque above the OT-2",
+   "group": "fixtures",
+   "x": 4.98,
+   "y": 9.553,
+   "elev": 1.85,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallSign",
+   "opts": {
+    "w": 0.26,
+    "h": 0.32,
+    "color": "#1f2226"
+   }
+  },
+  {
    "id": "light-switch-by-the-entrance",
    "name": "Light switch by the entrance",
    "group": "fixtures",
@@ -613,7 +638,8 @@
    "label": true,
    "wall": true,
    "kind": "enclosure",
-   "seq": -10
+   "seq": -10,
+   "short": "Atomizer enclosure"
   },
   {
    "id": "amazemet-repowder-ultrasonic-atomizer",
@@ -645,7 +671,8 @@
     "chamber": "#c8cdd2",
     "chute": "#c8cdd2",
     "clamp": "#c8cdd2"
-   }
+   },
+   "short": "rePowder atomizer"
   },
   {
    "id": "repowder-stainless-housing-and-hopper",
@@ -692,7 +719,8 @@
     "body": "#1f2b5c",
     "cap": "#c9a54a"
    },
-   "seq": -8
+   "seq": -8,
+   "short": "Gas cylinders"
   },
   {
    "id": "argon-cylinder-2--5n---orange-top-regula",
@@ -792,7 +820,8 @@
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "vacuum"
+   "kind": "vacuum",
+   "short": "ATEX vacuum"
   },
   {
    "id": "heat-exchanger--black-amazemet-cabinet",
@@ -818,7 +847,8 @@
     "d": 0.62,
     "h": 0.74,
     "color": "#2a2d31"
-   }
+   },
+   "short": "Heat exchanger"
   },
   {
    "id": "airgradient-one-air-monitor--on-the-heat",
@@ -838,7 +868,8 @@
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "airgradient"
+   "kind": "airgradient",
+   "short": "AirGradient"
   },
   {
    "id": "carton-on-the-heat-exchanger---this-side",
@@ -916,7 +947,8 @@
     "h": 0.74,
     "top": "#d9c29a",
     "legs": "#8a929b"
-   }
+   },
+   "short": "Consumables desk"
   },
   {
    "id": "black-hard-case",
@@ -1494,7 +1526,8 @@
     "w": 0.91,
     "d": 0.51,
     "h": 1.9
-   }
+   },
+   "short": "Powder cabinet"
   },
   {
    "id": "rubber-floor-mat",
@@ -1617,7 +1650,8 @@
     "h": 0.76,
     "top": "#f4f4f2",
     "legs": "#c5cad0"
-   }
+   },
+   "short": "Prep table + doser"
   },
   {
    "id": "a-d-hr-100a-balance-with-breeze-break",
@@ -1639,7 +1673,8 @@
    "wall": false,
    "glb": "../populate/assets/lw_balance_hr100a.glb",
    "up": "z",
-   "seq": 1
+   "seq": 1,
+   "short": "HR-100A balance"
   },
   {
    "id": "powder-doser--auger--servos-and-mounting",
@@ -1661,7 +1696,8 @@
    "wall": false,
    "glb": "../populate/assets/full_assembly_165.glb",
    "scale": 0.001,
-   "seq": 2
+   "seq": 2,
+   "short": "Powder doser"
   },
   {
    "id": "doser-frame--blue-printed-uprights-and-b",
@@ -2364,7 +2400,8 @@
    "opts": {
     "s": 1.278,
     "left": false
-   }
+   },
+   "short": "PiPER cell"
   },
   {
    "id": "agilex-piper-arm",
@@ -2384,7 +2421,8 @@
    "est": false,
    "label": true,
    "wall": false,
-   "glb": "../populate/assets/piper_rest.glb"
+   "glb": "../populate/assets/piper_rest.glb",
+   "short": "PiPER arm"
   },
   {
    "id": "bambu-lab-a1-mini--thumbelina",
@@ -2405,7 +2443,8 @@
    "label": true,
    "wall": false,
    "glb": "../populate/assets/a1mini.glb",
-   "up": "z"
+   "up": "z",
+   "short": "A1 mini"
   },
   {
    "id": "ams-lite-with-four-spools",
@@ -2843,7 +2882,8 @@
     "front strip": "#d5d9de",
     "door glass": "#1d2630",
     "lid glass": "#2a3440"
-   }
+   },
+   "short": "H2D"
   },
   {
    "id": "ams-2-pro-on-the-h2d",
@@ -3054,60 +3094,6 @@
    }
   },
   {
-   "id": "black-gloves-on-the-blue-cabinet",
-   "name": "Black gloves on the blue cabinet",
-   "group": "piper",
-   "x": 1.45,
-   "y": 3.95,
-   "elev": 0.72,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0477_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "bag",
-   "opts": {
-    "w": 0.2,
-    "d": 0.15,
-    "h": 0.06,
-    "color": "#1f2226",
-    "opacity": 1
-   }
-  },
-  {
-   "id": "carton-of-blue-printed-parts--floor",
-   "name": "Carton of blue printed parts (floor)",
-   "group": "piper",
-   "x": 1.8,
-   "y": 4.75,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": -15,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0477_A, t0479_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "box",
-   "opts": {
-    "w": 0.35,
-    "d": 0.3,
-    "h": 0.2,
-    "color": "#b68a58",
-    "open": true
-   }
-  },
-  {
    "id": "small-translucent-bin",
    "name": "Small translucent bin",
    "group": "piper",
@@ -3209,7 +3195,8 @@
     "w": 1.29,
     "d": 0.68,
     "h": 0.9
-   }
+   },
+   "short": "AprilTag bench"
   },
   {
    "id": "apriltag-sheet",
@@ -3637,7 +3624,8 @@
     "h": 0.74,
     "top": "#efe9dc",
     "legs": "#f4f4f2"
-   }
+   },
+   "short": "Balance table"
   },
   {
    "id": "analytical-balance-with-draft-shield",
@@ -3657,7 +3645,8 @@
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "analyticalBalance"
+   "kind": "analyticalBalance",
+   "short": "Analytical balance"
   },
   {
    "id": "network-cable-and-small-parts",
@@ -4144,7 +4133,8 @@
    "label": true,
    "wall": false,
    "glb": "../populate/assets/ot2.glb",
-   "tint": "#1d1f23"
+   "tint": "#1d1f23",
+   "short": "OT-2"
   },
   {
    "id": "white-tray-beside-the-ot-2",
@@ -4373,7 +4363,8 @@
    "kind": "monitor",
    "opts": {
     "w": 0.6
-   }
+   },
+   "short": "Lab PCs"
   },
   {
    "id": "monitor-2",
@@ -4523,7 +4514,8 @@
    "label": true,
    "wall": false,
    "glb": "../populate/assets/cubxl.glb",
-   "up": "z"
+   "up": "z",
+   "short": "CubXL"
   },
   {
    "id": "ezstat-pro-potentiostat",
@@ -4543,7 +4535,8 @@
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "potentiostat"
+   "kind": "potentiostat",
+   "short": "EZstat Pro"
   },
   {
    "id": "cubxl-pi-5",
@@ -5941,7 +5934,8 @@
     "w": 1.15,
     "d": 0.76,
     "h": 0.91
-   }
+   },
+   "short": "Whiteboard benches"
   },
   {
    "id": "black-top-bench-on-wood-open-shelves--2",
@@ -6667,7 +6661,8 @@
    "label": true,
    "wall": false,
    "glb": "../populate/assets/a1mini.glb",
-   "up": "z"
+   "up": "z",
+   "short": "A1 mini (2nd)"
   },
   {
    "id": "big-grey-trash-can-with-black-liner",
@@ -6712,74 +6707,127 @@
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "extinguisher"
+   "kind": "extinguisher",
+   "short": "Class D extinguisher"
   },
   {
-   "id": "island--black-top-bench---raised-wood-sh",
-   "name": "Island: black-top bench + raised wood shelf",
+   "id": "island--two-black-top-benches-and-a-rais",
+   "name": "Island: two black-top benches and a raised wood shelf",
    "group": "island",
-   "x": 4.023,
-   "y": 6.584,
+   "x": 4.6,
+   "y": 6.45,
    "elev": 0.0,
-   "facing": "up",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
-   "est": false,
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": true,
    "label": true,
    "wall": false,
    "kind": "islandBench",
    "opts": {
     "w": 2.6,
-    "dB": 0.85,
-    "dW": 0.5
-   }
+    "dB": 0.6,
+    "dW": 0.32
+   },
+   "short": "Island"
   },
   {
-   "id": "blue-plastic-case",
-   "name": "Blue plastic case",
+   "id": "bench-vise--orange-handle",
+   "name": "Bench vise (orange handle)",
    "group": "island",
-   "x": 3.123,
-   "y": 6.434,
+   "x": 5.01,
+   "y": 5.33,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "caseBox",
+   "kind": "printedPart",
    "opts": {
-    "w": 0.32,
-    "d": 0.24,
-    "h": 0.11,
-    "color": "#2f6fbf"
+    "w": 0.22,
+    "d": 0.14,
+    "h": 0.16,
+    "color": "#6b7076"
+   }
+  },
+  {
+   "id": "label-printer--white",
+   "name": "Label printer (white)",
+   "group": "island",
+   "x": 5.11,
+   "y": 5.7,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.18,
+    "d": 0.08,
+    "h": 0.05,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "scissors-2",
+   "name": "Scissors",
+   "group": "island",
+   "x": 4.88,
+   "y": 5.6,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "scissors",
+    "color": "#e8772e",
+    "l": 0.18
    }
   },
   {
    "id": "blue-printed-fixture",
    "name": "Blue printed fixture",
    "group": "island",
-   "x": 3.523,
-   "y": 6.284,
+   "x": 5.16,
+   "y": 6.0,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6796,17 +6844,17 @@
    "id": "blue-printed-part",
    "name": "Blue printed part",
    "group": "island",
-   "x": 3.723,
-   "y": 6.534,
+   "x": 4.94,
+   "y": 6.2,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6819,99 +6867,20 @@
    }
   },
   {
-   "id": "label-printer--white",
-   "name": "Label printer (white)",
-   "group": "island",
-   "x": 4.073,
-   "y": 6.384,
-   "elev": 0.9,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_A, t0173_B, t0189_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "printedPart",
-   "opts": {
-    "w": 0.18,
-    "d": 0.08,
-    "h": 0.05,
-    "color": "#f4f4f2"
-   }
-  },
-  {
-   "id": "bench-vise--orange-handle",
-   "name": "Bench vise (orange handle)",
-   "group": "island",
-   "x": 5.143,
-   "y": 6.214,
-   "elev": 0.9,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_A, t0173_B, t0189_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "printedPart",
-   "opts": {
-    "w": 0.22,
-    "d": 0.14,
-    "h": 0.16,
-    "color": "#6b7076"
-   }
-  },
-  {
-   "id": "orange-pouch",
-   "name": "Orange pouch",
-   "group": "island",
-   "x": 4.323,
-   "y": 6.584,
-   "elev": 0.9,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_A, t0173_B, t0189_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "bag",
-   "opts": {
-    "w": 0.1,
-    "d": 0.07,
-    "h": 0.02,
-    "color": "#e8772e",
-    "opacity": 1
-   }
-  },
-  {
    "id": "foil-bags",
    "name": "Foil bags",
    "group": "island",
-   "x": 4.523,
-   "y": 6.234,
+   "x": 5.18,
+   "y": 6.35,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6925,20 +6894,125 @@
    }
   },
   {
-   "id": "sheet-metal-tray-of-rods",
-   "name": "Sheet-metal tray of rods",
+   "id": "orange-pouch",
+   "name": "Orange pouch",
    "group": "island",
-   "x": 4.873,
-   "y": 6.334,
+   "x": 5.01,
+   "y": 6.6,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.1,
+    "d": 0.07,
+    "h": 0.02,
+    "color": "#e8772e",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "black-parts-box",
+   "name": "Black parts box",
+   "group": "island",
+   "x": 5.21,
+   "y": 6.95,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "h": 0.04,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "blue-plastic-case",
+   "name": "Blue plastic case",
+   "group": "island",
+   "x": 4.19,
+   "y": 5.55,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.32,
+    "d": 0.24,
+    "h": 0.11,
+    "color": "#2f6fbf"
+   }
+  },
+  {
+   "id": "blue-printed-spiral",
+   "name": "Blue printed spiral",
+   "group": "island",
+   "x": 4.04,
+   "y": 6.0,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.1,
+    "h": 0.04,
+    "color": "#2f6fe0",
+    "kind": "disc"
+   }
+  },
+  {
+   "id": "sheet-metal-tray-of-rods",
+   "name": "Sheet-metal tray of rods",
+   "group": "island",
+   "x": 4.24,
+   "y": 6.35,
+   "elev": 0.9,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6952,72 +7026,46 @@
    }
   },
   {
-   "id": "blue-printed-spiral",
-   "name": "Blue printed spiral",
+   "id": "handheld-meter--white--blue",
+   "name": "Handheld meter (white, blue)",
    "group": "island",
-   "x": 5.073,
-   "y": 6.534,
+   "x": 4.04,
+   "y": 6.8,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "printedPart",
    "opts": {
-    "w": 0.1,
-    "h": 0.04,
-    "color": "#2f6fe0",
-    "kind": "disc"
-   }
-  },
-  {
-   "id": "black-parts-box",
-   "name": "Black parts box",
-   "group": "island",
-   "x": 2.923,
-   "y": 6.184,
-   "elev": 0.9,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_A, t0173_B, t0189_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "box",
-   "opts": {
-    "w": 0.12,
+    "w": 0.18,
     "d": 0.08,
-    "h": 0.04,
-    "color": "#1f2226"
+    "h": 0.05,
+    "color": "#f4f4f2"
    }
   },
   {
    "id": "red-tag",
    "name": "Red tag",
    "group": "island",
-   "x": 4.673,
-   "y": 6.634,
+   "x": 4.24,
+   "y": 7.25,
    "elev": 0.9,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B, t0189_A",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7029,97 +7077,97 @@
    }
   },
   {
-   "id": "sparc-nitrogen-regulator-box",
-   "name": "SPARC nitrogen regulator box",
+   "id": "foil-bags--west",
+   "name": "Foil bags (west)",
    "group": "island",
-   "x": 3.073,
-   "y": 7.009,
-   "elev": 1.03,
-   "facing": "down",
+   "x": 4.02,
+   "y": 7.45,
+   "elev": 0.9,
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.18,
+    "d": 0.14,
+    "h": 0.03,
+    "color": "#c5cad0",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "sparc-nitrogen-regulator-box",
+   "name": "SPARC nitrogen regulator box",
+   "group": "island",
+   "x": 4.6,
+   "y": 5.4,
+   "elev": 1.03,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "regulatorBox"
   },
   {
-   "id": "papers",
-   "name": "Papers",
+   "id": "blue-ethernet-cable-coil",
+   "name": "Blue Ethernet cable coil",
    "group": "island",
-   "x": 3.573,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 5.2,
    "elev": 1.03,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "sheet",
+   "kind": "cableCoil",
    "opts": {
-    "w": 0.3,
-    "d": 0.4,
-    "n": 3
-   }
-  },
-  {
-   "id": "papers-2",
-   "name": "Papers 2",
-   "group": "island",
-   "x": 3.923,
-   "y": 7.009,
-   "elev": 1.03,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0173_B, t0485_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "sheet",
-   "opts": {
-    "w": 0.28,
-    "d": 0.35,
-    "n": 2,
-    "color": "#f4efe1"
+    "d": 0.3,
+    "color": "#2563eb"
    }
   },
   {
    "id": "parts-tray--clear",
    "name": "Parts tray (clear)",
    "group": "island",
-   "x": 4.273,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 5.9,
    "elev": 1.03,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "box",
    "opts": {
-    "w": 0.3,
+    "w": 0.28,
     "d": 0.2,
     "h": 0.04,
     "color": "#dfe6ee",
@@ -7127,20 +7175,71 @@
    }
   },
   {
-   "id": "manila-folder",
-   "name": "Manila folder",
+   "id": "papers",
+   "name": "Papers",
    "group": "island",
-   "x": 4.623,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 6.3,
    "elev": 1.03,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.28,
+    "d": 0.36,
+    "n": 3
+   }
+  },
+  {
+   "id": "papers-2",
+   "name": "Papers 2",
+   "group": "island",
+   "x": 4.6,
+   "y": 6.7,
+   "elev": 1.03,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.26,
+    "d": 0.33,
+    "n": 2,
+    "color": "#f4efe1"
+   }
+  },
+  {
+   "id": "manila-folder",
+   "name": "Manila folder",
+   "group": "island",
+   "x": 4.6,
+   "y": 7.1,
+   "elev": 1.03,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7152,44 +7251,20 @@
    }
   },
   {
-   "id": "blue-ethernet-cable-coil",
-   "name": "Blue Ethernet cable coil",
-   "group": "island",
-   "x": 5.073,
-   "y": 7.009,
-   "elev": 1.03,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0173_B, t0485_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "cableCoil",
-   "opts": {
-    "d": 0.32,
-    "color": "#2563eb"
-   }
-  },
-  {
    "id": "carton-on-the-raised-shelf",
    "name": "Carton on the raised shelf",
    "group": "island",
-   "x": 2.823,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 7.55,
    "elev": 1.03,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0169_B, t0189_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7206,25 +7281,25 @@
    "id": "carton-under-the-raised-shelf",
    "name": "Carton under the raised shelf",
    "group": "island",
-   "x": 3.223,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 5.65,
    "elev": 0.07,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B",
+   "ev": "t0169_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "box",
    "opts": {
     "w": 0.4,
-    "d": 0.4,
-    "h": 0.32,
+    "d": 0.28,
+    "h": 0.3,
     "color": "#b68a58"
    }
   },
@@ -7232,25 +7307,25 @@
    "id": "carton-under-the-raised-shelf-2",
    "name": "Carton under the raised shelf 2",
    "group": "island",
-   "x": 4.023,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 6.45,
    "elev": 0.07,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B",
+   "ev": "t0169_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "box",
    "opts": {
     "w": 0.36,
-    "d": 0.35,
-    "h": 0.3,
+    "d": 0.28,
+    "h": 0.28,
     "color": "#b68a58"
    }
   },
@@ -7258,24 +7333,24 @@
    "id": "box-of-supplies",
    "name": "Box of supplies",
    "group": "island",
-   "x": 4.773,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 7.15,
    "elev": 0.52,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B",
+   "ev": "t0169_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "box",
    "opts": {
     "w": 0.3,
-    "d": 0.3,
+    "d": 0.26,
     "h": 0.2,
     "color": "#f4f4f2"
    }
@@ -7284,34 +7359,59 @@
    "id": "poly-bags--under-the-shelf",
    "name": "Poly bags (under the shelf)",
    "group": "island",
-   "x": 3.623,
-   "y": 7.009,
+   "x": 4.6,
+   "y": 5.95,
    "elev": 0.52,
-   "facing": "down",
+   "facing": "right",
    "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0173_B",
+   "ev": "t0169_B, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "bag",
    "opts": {
     "w": 0.3,
-    "d": 0.3,
+    "d": 0.25,
     "h": 0.12
    }
   },
   {
-   "id": "black-lab-stool-with-foot-ring--island",
-   "name": "Black lab stool with foot ring (island)",
+   "id": "blue-two-drawer-cabinet-with-a-black-glo",
+   "name": "Blue two-drawer cabinet with a black glove bag",
    "group": "island",
-   "x": 3.023,
-   "y": 5.634,
+   "x": 5.6,
+   "y": 5.25,
    "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0477_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fileCabinet",
+   "opts": {
+    "w": 0.38,
+    "d": 0.45,
+    "h": 0.72
+   }
+  },
+  {
+   "id": "black-glove-bag-on-the-blue-cabinet",
+   "name": "Black glove bag on the blue cabinet",
+   "group": "island",
+   "x": 5.6,
+   "y": 5.25,
+   "elev": 0.72,
    "facing": "down",
    "rot": 0,
    "source": {
@@ -7319,27 +7419,88 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0477_A, t0481_A",
+   "ev": "t0477_B",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "labStool"
+   "kind": "bag",
+   "opts": {
+    "w": 0.22,
+    "d": 0.16,
+    "h": 0.07,
+    "color": "#1f2226",
+    "opacity": 1
+   }
   },
   {
-   "id": "black-mesh-office-chair--island",
-   "name": "Black mesh office chair (island)",
+   "id": "carton-of-blue-printed-parts--floor",
+   "name": "Carton of blue printed parts (floor)",
    "group": "island",
-   "x": 4.323,
-   "y": 5.584,
+   "x": 6.05,
+   "y": 5.25,
    "elev": 0.0,
    "facing": "down",
-   "rot": 170,
+   "rot": -15,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0173_B, t0485_B",
+   "ev": "t0477_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.2,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "black-drawer-cabinet-under-the-vise-end",
+   "name": "Black drawer cabinet under the vise end",
+   "group": "island",
+   "x": 5.06,
+   "y": 5.45,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0189_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fileCabinet",
+   "opts": {
+    "w": 0.45,
+    "d": 0.5,
+    "h": 0.78,
+    "color": "#2a2d31",
+    "n": 4
+   }
+  },
+  {
+   "id": "black-mesh-office-chair--island--south-e",
+   "name": "Black mesh office chair (island, south end)",
+   "group": "island",
+   "x": 4.7,
+   "y": 8.0,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7349,20 +7510,20 @@
    }
   },
   {
-   "id": "black-office-chair--island--2",
-   "name": "Black office chair (island) 2",
+   "id": "black-office-chair--island--east",
+   "name": "Black office chair (island, east)",
    "group": "island",
-   "x": 5.123,
-   "y": 5.634,
+   "x": 5.65,
+   "y": 6.75,
    "elev": 0.0,
    "facing": "down",
-   "rot": 200,
+   "rot": 90,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0181_A",
+   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7370,10 +7531,10 @@
   },
   {
    "id": "black-lab-stool-with-foot-ring--island--",
-   "name": "Black lab stool with foot ring (island) 2",
+   "name": "Black lab stool with foot ring (island, east)",
    "group": "island",
-   "x": 5.623,
-   "y": 6.884,
+   "x": 5.6,
+   "y": 5.85,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -7382,27 +7543,47 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0181_A, t0185_A",
+   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "labStool"
   },
   {
-   "id": "grey-office-chair",
-   "name": "Grey office chair",
+   "id": "black-lab-stool-with-foot-ring--island---2",
+   "name": "Black lab stool with foot ring (island, west)",
    "group": "island",
-   "x": 3.523,
-   "y": 7.634,
+   "x": 3.6,
+   "y": 6.65,
    "elev": 0.0,
    "facing": "down",
-   "rot": -30,
+   "rot": 0,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0473_A",
+   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "labStool"
+  },
+  {
+   "id": "grey-office-chair--island--west",
+   "name": "Grey office chair (island, west)",
+   "group": "island",
+   "x": 3.55,
+   "y": 5.75,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": -90,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7414,11 +7595,31 @@
    }
   },
   {
+   "id": "black-backpack-with-a-jacket--floor",
+   "name": "Black backpack with a jacket (floor)",
+   "group": "island",
+   "x": 5.35,
+   "y": 7.9,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 70,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0181_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "backpack"
+  },
+  {
    "id": "white-side-table",
    "name": "White side table",
    "group": "island",
-   "x": 4.323,
-   "y": 7.834,
+   "x": 3.0,
+   "y": 6.65,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -7439,90 +7640,11 @@
    }
   },
   {
-   "id": "black-drawer-cabinet-under-the-vise-end",
-   "name": "Black drawer cabinet under the vise end",
-   "group": "island",
-   "x": 3.023,
-   "y": 6.484,
-   "elev": 0.0,
-   "facing": "up",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0189_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "fileCabinet",
-   "opts": {
-    "w": 0.45,
-    "d": 0.55,
-    "h": 0.78,
-    "color": "#2a2d31",
-    "n": 4
-   }
-  },
-  {
-   "id": "blue-foam-block-with-a-black-bag",
-   "name": "Blue foam block with a black bag",
-   "group": "island",
-   "x": 3.123,
-   "y": 7.534,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 15,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_B, t0189_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "tote",
-   "opts": {
-    "w": 0.42,
-    "d": 0.3,
-    "h": 0.32,
-    "color": "#3b72c4",
-    "lid": false
-   }
-  },
-  {
-   "id": "wood-frame-leaning-under-the-shelf",
-   "name": "Wood frame leaning under the shelf",
-   "group": "island",
-   "x": 4.623,
-   "y": 7.334,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "sheet",
-   "opts": {
-    "w": 0.5,
-    "d": 0.6,
-    "color": "#c89a62"
-   }
-  },
-  {
    "id": "yellow-and-black-cable-ramp",
    "name": "Yellow-and-black cable ramp",
    "group": "island",
-   "x": 2.95,
-   "y": 5.35,
+   "x": 3.4,
+   "y": 5.0,
    "elev": 0.0,
    "facing": "down",
    "rot": 75,
@@ -7531,7 +7653,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_A, t0409_A",
+   "ev": "t0169_B, t0409_A",
    "est": false,
    "label": false,
    "wall": false,
@@ -7539,26 +7661,6 @@
    "opts": {
     "l": 0.9
    }
-  },
-  {
-   "id": "black-backpack--floor",
-   "name": "Black backpack (floor)",
-   "group": "island",
-   "x": 5.423,
-   "y": 5.834,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 70,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0185_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "backpack"
   },
   {
    "id": "black-touchscreen-on-a-stand",
@@ -7996,8 +8098,8 @@
    }
   },
   {
-   "id": "black-mesh-office-chair-by-door-154-2",
-   "name": "Black mesh office chair by door 154-2",
+   "id": "black-mesh-drafting-chair-by-door-154-2",
+   "name": "Black mesh drafting chair by door 154-2",
    "group": "sink",
    "x": 6.55,
    "y": 0.75,
@@ -8009,13 +8111,14 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0209_A, t0217_A",
+   "ev": "t0209_A, t0213_B",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "officeChair",
+   "kind": "labStool",
    "opts": {
-    "mesh": true
+    "back": true,
+    "h": 0.72
    }
   },
   {
@@ -8041,33 +8144,6 @@
     "d": 0.3,
     "h": 0.45,
     "color": "#8a929b",
-    "square": true,
-    "bag": null
-   }
-  },
-  {
-   "id": "grey-square-bin-by-door-154-2--2",
-   "name": "Grey square bin by door 154-2 (2)",
-   "group": "sink",
-   "x": 5.4,
-   "y": 0.25,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0213_A, t0225_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "trashCan",
-   "opts": {
-    "d": 0.3,
-    "h": 0.45,
-    "color": "#9aa1a9",
     "square": true,
     "bag": null
    }

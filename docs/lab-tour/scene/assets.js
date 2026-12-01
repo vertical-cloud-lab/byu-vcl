@@ -489,22 +489,21 @@ export function rackVials({ n = 6, pitch = 0.04, cap = '#c0262d' } = {}) {
 }
 
 
-// the island (spot E): a black-top bench with a raised dark-wood shelf-table along its far side, on black box
-// pedestals, with open wood shelves under the raised part (t0173 / t0485 frames)
-export function islandBench({ w = 2.6, dB = 0.85, dW = 0.5, hB = 0.9, hW = 1.03 } = {}) {
+// the island (spot E): a raised dark-wood shelf along its middle on black box pedestals, with a black-top bench on each
+// side (t0169_B and t0189_B from its south-east, t0485_B from its west); open wood shelves under the raised part
+export function islandBench({ w = 2.6, dB = 0.6, dW = 0.32, hB = 0.9, hW = 1.03 } = {}) {
   const g = G();
-  const zB = -(dB + dW) / 2 + dB / 2 + dW, zW = -(dB + dW) / 2 + dW / 2;   // black part in front (+z), wood behind
-  bx(g, w, 0.035, dB, col('#2b2f35', { rough: 0.35 }), 0, hB - 0.035, zB);
-  for (const sx of [-1, 1]) bx(g, 0.06, hB - 0.035, dB - 0.1, '#1f2226', sx * (w / 2 - 0.06), 0, zB);
-  bx(g, w - 0.1, 0.02, dB - 0.1, '#1f2226', 0, 0.15, zB);
-  bx(g, w + 0.05, 0.045, dW, col('#5a3618', { rough: 0.45 }), 0, hW - 0.045, zW);
-  for (const sx of [-1, 0, 1]) bx(g, 0.16, hW - 0.045, 0.3, '#17191c', sx * (w / 2 - 0.12), 0, zW, 0.01);
-  for (const y of [0.06, 0.5]) bx(g, w - 0.4, 0.02, dW - 0.08, col('#a8692e', { rough: 0.6 }), 0, y, zW);
+  for (const s of [-1, 1]) {
+    const z = s * (dW / 2 + dB / 2);
+    bx(g, w, 0.035, dB, col('#2b2f35', { rough: 0.35 }), 0, hB - 0.035, z);
+    for (const sx of [-1, 1]) bx(g, 0.05, hB - 0.035, dB - 0.08, '#1f2226', sx * (w / 2 - 0.05), 0, z);
+    bx(g, w - 0.1, 0.02, dB - 0.08, '#1f2226', 0, 0.12, z);
+  }
+  bx(g, w + 0.04, 0.045, dW + 0.06, col('#5a3618', { rough: 0.45 }), 0, hW - 0.045, 0);
+  for (const sx of [-1, 0, 1]) bx(g, 0.18, hW - 0.045, dW, '#17191c', sx * (w / 2 - 0.12), 0, 0, 0.01);
+  for (const y of [0.06, 0.5]) bx(g, w - 0.45, 0.02, dW - 0.04, col('#a8692e', { rough: 0.6 }), 0, y, 0);
   return g;
 }
-
-// the rePowder's stainless housing in front of its blue cabinet (t0317_B): a rounded lower body with vents and a hopper
-// with a small touch display on top
 export function steelHousing({ w = 0.62, d = 0.42, h = 0.95, hopperD = 0.3, hopperH = 0.42 } = {}) {
   const g = G();
   const st = col('#c8cdd2', { metal: 0.75, rough: 0.28 });

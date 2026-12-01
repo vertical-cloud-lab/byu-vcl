@@ -4,7 +4,7 @@
 
 [`populate.mp4`](populate.mp4) (86.5 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
 built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
-of 30 November shows: **296 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
+of 30 November shows: **297 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
 photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
 from: <b>blue</b> for CAD that already existed (the lab's repos or the vendor's), <b>green</b> for a model made for
 this pass. The counter at the top right keeps the tally.
@@ -15,7 +15,7 @@ this pass. The counter at the top right keeps the tally.
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four walk frames beside the model from about the same spot |
 | [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
-| [`assets.png`](assets.png) | One tile for each of the 86 kinds of asset behind the 296 objects, with its source |
+| [`assets.png`](assets.png) | One tile for each of the 86 kinds of asset behind the 297 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
@@ -49,7 +49,7 @@ CAD and mesh files, 3,272 of them distinct. The scene reuses these:
 | AprilTag cube collar | robot-arms' printed tag cube, white and black parts | [robot-arms `AprilTags/Tag Cubes`](https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes/print) |
 
 38 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the enclosure,
-the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 242 are new parametric models in
+the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 243 are new parametric models in
 [`../scene/assets.js`](../scene/assets.js) (bottles, jugs, cartons, bags, tools, chairs, stools, benches, bins,
 cables, printed parts…). Each takes the size and colour of the one object it stands for, so no two cartons or
 bottles are the same asset unless they are the same in the room.
@@ -78,8 +78,9 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
   that met at 76–87° instead of 90° ([`walls2d.py`](walls2d.py) finds them). The stretches are bent, not just
   scaled, so they are used locally, never as a whole.
 - **Accuracy.** Documented stations: as before. New furniture: about ±0.3 m. Small objects: about ±0.1 m along the
-  surface they sit on. Three positions have no direct evidence and are flagged `est` (the dehumidifier on the roof,
-  the transformer, the enclosure camera).
+  surface they sit on. Four positions are flagged `est` (≈ in the captions, dashed in the plan): the dehumidifier on
+  the roof, the transformer and the enclosure camera, which the walk doesn't show, and the island, whose east–west
+  position is only good to about ±0.6 m.
 
 ### What the walk settled
 
@@ -94,8 +95,12 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
 - **There are three gas cylinders** in the rack, not two; the third is maroon with a teal cap (t0293, t0309).
 - **Whiteboards on CB158:** one above the AprilTag bench ("Robot Arm Workflow") and one by the entrance, above the
   table with the analytical balance.
-- **The island runs along x**, its black top toward the enclosure and its raised wood shelf toward the entrance
-  (t0173, t0485), with a bench vise and a drawer cabinet at its page-right end.
+- **The island runs north–south, with a raised wood shelf down its middle and a black-top bench on each side.**
+  t0485_B looks across it from the west, with the run A shelves and the page-right whiteboard behind it; t0169_B and
+  t0189_B look along it from the south-east, with the H2D, the PiPER cell and the enclosure ahead. The SPARC
+  regulator box sits at the shelf's north end in both, and a bench vise and a drawer cabinet at the north end of the
+  east bench. The earlier model had it east–west with the shelf on one side. A blue two-drawer cabinet with a bag of
+  gloves on it stands at its north-east corner, a second one in the PiPER corner.
 - **Between the enclosure and door 154-2** the frames show about 0.7 m of block wall with two disconnect switches
   (t0217). That fits open question 4's photos rather than the 1.8 m the plan's door position leaves, but nothing
   in the walk measures it, so the model keeps the plan.

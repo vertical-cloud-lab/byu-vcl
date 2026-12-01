@@ -335,7 +335,7 @@ style.textContent = `
  .cap .l{font-size:32px;line-height:44px;color:#e5e7eb;white-space:nowrap;overflow:hidden}
  .cap .l b{color:#fde68a}
  .tag{display:inline-block;font-size:26px;font-weight:700;border-radius:8px;padding:0 10px;margin-left:12px;vertical-align:4px;line-height:36px}
- .tag.cad{background:#2563eb}.tag.new{background:#0d9488}.tag.est{background:#b45309}
+ .tag.cad{background:#2563eb}.tag.new{background:#0d9488}.tag.tour{background:#64748b}.tag.est{background:#b45309}
  .pip{position:absolute;right:40px;bottom:150px;width:420px;height:236px;border:4px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.28);background:#000}
  .pip img{width:100%;height:100%;display:block}
  .pip span{position:absolute;left:0;top:0;background:rgba(15,23,42,.82);color:#fde68a;font-size:22px;font-weight:700;padding:2px 10px 4px;border-bottom-right-radius:8px}
@@ -371,7 +371,7 @@ function overlayAt(time) {
     let line = gr.sub || '';
     if (cur && time < cur.tIn + 2.2) {
       const s = cur.it.source || {};
-      line = `<b>${cur.it.name}</b>${s.cad ? `<span class="tag cad">${s.label}</span>` : `<span class="tag new">new model</span>`}${cur.it.est ? '<span class="tag est">≈ position</span>' : ''}`;
+      line = `<b>${cur.it.name}</b>${s.cad ? `<span class="tag cad">${s.label}</span>` : s.label === 'lab-tour model' ? '<span class="tag tour">lab-tour model</span>' : '<span class="tag new">new model</span>'}${cur.it.est ? '<span class="tag est">≈ position</span>' : ''}`;
     }
     html = `<div class="g">${gr.title}</div><div class="l">${line}</div>`;
   }
@@ -422,6 +422,12 @@ function still(view) {
   renderer.render(scene, camera);
 }
 
+
+function shortName(n) {   // plan labels: up to the first bracket or comma, at most ~24 characters on a word boundary
+  let t = n.split(/[(,"]/)[0].trim();
+  if (t.length > 24) t = t.slice(0, 25).replace(/\s+\S*$/, '');
+  return t;
+}
 
 // ------------------------------------------------------------------ lineup: one tile per asset, scaled to fit, true colours
 async function lineup() {
@@ -496,7 +502,7 @@ if (MODE === 'lineup') {
     if (placed.some((q) => Math.hypot(q.x - c.x, q.z - c.z) < 0.75)) continue;
     placed.push(c);
     const v = c.clone().project(cam);
-    const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.name.replace(/ \(.*\)$/, '').replace(/ ".*"$/, '').slice(0, 30));
+    const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.short || shortName(x.it.name));
     d.style.left = `${(v.x + 1) / 2 * W}px`; d.style.top = `${(1 - v.y) / 2 * H}px`;
   }
   window.LAB = { ready: true };
