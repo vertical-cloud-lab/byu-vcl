@@ -75,6 +75,7 @@ Envelope about 1000 x 800 x 1600 mm (`REPOWDER`, from the O&MM p. 42 and facilit
 - Can the adapter be pinned on after loading the cups (`notes/alloy_atomize.md`)?
 - Which routine maintenance (graphite parts, insulation, seals, vacuum/argon lines, ultrasonic converter and sonotrode wear) and at what interval; sonotrode lifetime and price.
 - Service contract and remote support terms for a customer in the US; spare-part stocking in the US.
+- Sound level at 1 m in dB(A) during a melt and with the ultrasonics running, and the ultrasound bands (a noise survey is planned; DAL's hearing-protection rule stays at the rePowder until then) (safety batch, 2026-12-01, `vertical-lab/safety/exposure-monitoring.md` §4).
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -105,6 +106,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > 3. Price of a crucible, nozzle plate, sealing rod, brass adapter and thermocouple; recommended spare set.
 > 4. Does the SEALING ROD button accept a PLC signal? Is there a remote start/stop, status or data interface (DAL #151)? Can the lid latch be sensed or actuated?
 > 5. Can the adapter be pinned on after loading the cups?
+> 6. The sound level at 1 m during a melt with the ultrasonics running, and the ultrasound frequency bands.
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >
@@ -960,6 +962,7 @@ M450 1400 mm tall; the substrate plate enters via a front door; argon shield gas
 ### 4. Our open questions for them
 
 - Which Meltio parts and wires for Al-Si, Cu-Ni and NAB; is the 630 bronze wire available?
+- A house argon-line inlet in place of the cell's three 50 L bottles (the lab plans a microbulk tank and a house line at 8 bar); if the bottles stay, how the cell's rack restrains them (safety batch, 2026-12-01, `vertical-lab/safety/gas-cylinders.md` §2).
 - Door, plate loading and a start signal for a UR10e; the cell's price and software.
 - Argon use, power, PM schedule, consumables, service plan.
 - The M450 address on your site now shows the M600: is the M450 still sold? If not, the M600's price, size (1,050 x 1,050 x 1,950 mm), weight (800-1,000 kg), 400 V 3-phase supply, chiller, and start/status interface for a robot.
@@ -1155,6 +1158,7 @@ Form 4 cover open 407 x 478 x 844 mm, 18.3 kg; Form Wash 315 x 293 x 405 mm; For
 
 - Remote start by API (PreForm Dashboard), cover opening by a robot, and cartridge exchange.
 - Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans.
+- **Resin Washing Solution** (a Class IIIB liquid) in the Form Wash in place of IPA, since the Wash rides a tray inside a storage lift: 3 × 5 L to fill its 14.4 L, $75 per 5 L, $225 to fill (<https://formlabs.com/store/resin-washing-solution>, 2026-12-01), replaced at 20 % resin; whether the Wash may move with solvent in it; and the resins' storage temperature from their SDSs (safety batch, `vertical-lab/safety/flammable-corrosive-storage.md` §7, `vertical-lab/safety/cold-storage-and-food.md` §1).
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -1180,6 +1184,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > Questions:
 > 1. Remote start by API (PreForm Dashboard), cover opening by a robot, and cartridge exchange.
 > 2. Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans.
+> 3. Resin Washing Solution in the Form Wash in place of IPA, for a Wash that rides a tray inside a storage lift: is it supported, and may the Wash move with solvent in it? And the storage temperature of the resins we would use.
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >

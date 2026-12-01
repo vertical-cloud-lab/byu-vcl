@@ -74,7 +74,7 @@ Ranked from must to nice. Each vendor section asks which apply.
 | Question | Answer |
 |---|---|
 | Building, room, floor | **[to confirm]**, BYU campus, Provo, UT 84602 |
-| Ceiling height | At least 4.0 m needed. The VLM is planned at 3950 mm, under the 13 ft (3962 mm) in issue #53 **[to confirm the room]** |
+| Ceiling height | At least 4.0 m needed. The VLM is planned at 3950 mm, under the 13 ft (3962 mm) in issue #53 **[to confirm the room]**. The safety plan (`vertical-lab/safety/`, 2026-12-01) assumes a 3,000-10,000 ft² high bay with 36 ft clear and 9.15-10.5 m Shuttles, serviced from a rented 32 ft scissor lift **[to confirm which building the quote is for]** |
 | Floor | Concrete slab **[to confirm load rating; a loaded Shuttle XP 500 and a wire EDM are the heaviest items]** |
 | Access for delivery | **[to confirm door widths, loading dock, freight elevator]** |
 | Seismic | Utah, Wasatch Front **[to confirm the seismic design category with BYU Facilities]** |
@@ -84,9 +84,16 @@ Ranked from must to nice. Each vendor section asks which apply.
 | Argon | Cylinders or a bulk supply for the atomizer and LPBF printer **[to confirm]** |
 | Chilled water | A recirculating chiller beside the VLM (Thermo ThermoFlex 900 class) |
 | Exhaust | A ducted fume hood and a downdraft enclosure for sieving **[to confirm duct routing and capacity]** |
+| Dust collection and tray exhaust | Powder trays exhausted at about 160 m³/h each through their own docks to a **wet collector for aluminium (about 640 m³/h) outside**, with a DN100 isolation valve; the fume trays on a separate fan and stack; about 1,280 m³/h (750 cfm) of heated make-up air added (`vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md`) **[to confirm with the landlord and the fire marshal]** |
+| Emergency water | Three plumbed shower and eyewash units (Guardian G1902: the fume hood and each end of the floor) and 1-3 hand-wash sinks at the exits and the powder boundary, on **tempered water** (ANSI Z358.1: 60-100 °F). One shower runs 20 gpm for 15 minutes, so a **dedicated heater of about 120 gal at 140 °F** (18 kW, 480 V three-phase about 25 A); a floor drain under each shower; no water line over a powder station or the Shuttles' powder trays (`vertical-lab/notes/point_of_use.md` §6) **[to confirm with BYU Facilities or the landlord]** |
+| Gases and cylinders | A microbulk argon tank on our own pad feeding the house line; an 8-position cylinder bank (argon reserve on automatic switchover, a nitrogen buffer for the generator, forming gas as 5 % H₂ in N₂), every cylinder chained (IFC §5303.5.3); in a plant room by receiving at 6,000-10,000 ft² (`vertical-lab/safety/gas-cylinders.md`) |
+| Gas detection | Eight O₂ monitors (PureAire 99028) where argon and nitrogen are used, and one inside a Shuttle if helium rides there; hydrogen detection at the roof deck and in each Shuttle's top is recommended, not found to be required (`vertical-lab/notes/safety.md`, `vertical-lab/safety/hydrogen-detection.md`) **[to confirm with the fire marshal]** |
+| Electrical bay | A 480 V feeder of about 400 A to an electrical bay: 480-208Y/120 V and 480-400Y/230 V transformers (112.5 kVA each) and three panelboards, with NEC 110.26 working space kept clear of robots; GFCI near the showers and wet processes; two EPO stations at the exits (recommended); lockable isolation on every tray, board and floor machine (`vertical-lab/safety/electrical-safety.md`, `vertical-lab/safety/lockout-tagout.md`) **[to confirm with the landlord]** |
+| Fire protection | Class D extinguishers at every powder station and on each MiR250, ABC units on the racking; a fire alarm with pull stations at the exits and relays to the robots and Shuttles; a key box and NFPA 704 placards (`vertical-lab/notes/safety.md`, `vertical-lab/safety/egress-and-emergency-info.md`) **[to confirm with the fire marshal]** |
+| Floor (powder zones) | Static-dissipative, under 10⁸ Ω to ground: measure the bare slab first, else an ESD epoxy with a grounding grid (about 1,400 ft² on the powder side) (`vertical-lab/safety/powder-grounding-bonding.md` §6) **[to confirm]** |
 | Heat | About 7 kW into the VLM with everything on, so it needs forced ventilation of roughly 700-4,200 m³/h (`notes/services.md`) |
 | Network | Wired Ethernet to every tray through its coupling; the BYU network **[to confirm VLAN and remote-access policy]** |
-| Safety review | BYU Engineering's lab safety plan and EHS sign-off before install |
+| Safety review | BYU Engineering's lab safety plan and EHS sign-off before install; the lab's chemical hygiene plan, a dust hazard analysis, a baseline exposure survey by a CIH, and the fire marshal's answers to the questions in `vertical-lab/safety/*.md` (2026-12-01) |
 
 ## Money, timing, buying
 
@@ -105,7 +112,7 @@ Ranked from must to nice. Each vendor section asks which apply.
 | Incoterms and imports | For EU and Asian makers, ask for a delivered-duty-paid price to Provo, UT; customs broker and import duty on the vendor **[to confirm with BYU Purchasing]** |
 | Export and end-use | Academic research use only, no re-export, no military end use. EU powder and laser equipment may ask for an end-user statement, which BYU's export-control office would sign **[to confirm]** |
 | Dock, lift gate, crane | Whether the receiving dock takes a truck with a lift gate, pallet jack and forklift access, and the route to the lab room **[to confirm with BYU facilities]** |
-| Hazardous materials | Reactive aluminium fines (NFPA 484-type), argon, IPA and fine metal powders are on site; vendor service staff get an EHS briefing first **[to confirm]** |
+| Hazardous materials | Reactive aluminium fines (NFPA 484-type), argon, IPA and fine metal powders are on site, with mL-scale nitric and hydrochloric acid, Weck's reagent (KMnO₄ and NaOH), nitrogen, helium and forming gas (5 % H₂ in N₂). Vendor service staff get an EHS briefing first, bring their own locks under the lab's lockout procedure (29 CFR 1910.147(f)(2)), and do hot work only on a permit **[to confirm]** |
 | Insurance, references | A certificate of insurance for installers and two university references per large item are welcome |
 
 ## Service, training, upkeep
@@ -121,3 +128,4 @@ The lab is planning the instruments' upkeep over years (`notes/upkeep.md`), so e
 - **Service contract:** the price per year, and response times in Utah.
 - **Remote diagnostics:** if offered, and what network access they need.
 - **The nearest service engineer.**
+- **Sound level at 1 m** in dB(A), for the lab's noise survey (`vertical-lab/safety/exposure-monitoring.md` §4).
