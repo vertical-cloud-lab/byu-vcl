@@ -234,7 +234,7 @@ Shuttles would hold 16 trays there.
 
 **What the list says:**
 - **28 ft is the top,** at Hobble Creek, the Provo Airpark (snippet) and Spanish Springs. Two 8.05 m Shuttles hold 40
-  trays there, nearly three times #318's pair to round 13, but not its 9.15 m pair since round 14.
+  trays there, nearly three times #318's pair to round 13. Its 9.15 m pair since round 14 doesn't fit.
 - **Power is the catch in small units.**
   - **Round 11 wants about 270 A at 480 V** with PR #318's safety equipment (about 600 A at 208 V), and the EOS and
     the Meltio cell take it to about 390 A at 480 V ([`needs.md`](needs.md#2-electricity)). The safety equipment's
