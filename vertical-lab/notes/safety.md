@@ -8,6 +8,11 @@ each station that deals with powder."
 The code is [`safety.py`](../safety.py) (the models, where they go) and [`safety_render.py`](../safety_render.py) (the
 checks, the figures, the clip). The numbers below are in [`out/safety.json`](../out/safety.json).
 
+**How many eyewash and shower units, and where (#452):** [`point_of_use.md`](point_of_use.md) re-checks the two G1902s
+below on the round-16 floor. It adds a third at the west end, builds the east one in any case, and adds sinks with
+drench hoses, spill kits, sand, first aid, an AED, e-stops, PPE and gowning, with a bill. It re-runs NFPA 10's walks
+for the units here: no new extinguisher is needed.
+
 ## What's in the lab now
 
 | Where | What | Why there |
