@@ -24,6 +24,8 @@ to its siblings for the rest: respirators and their program (#453), exhausted en
   [`sites.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/sites.md), plus
   [`small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md) on the
   branch stacked on it.
+- **DAL** is [digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab), the alloy lab whose work the
+  vertical lab automates, and **CB 154** is the lab's room on campus today, with DAL's atomizer in its own enclosure.
 
 ## Short answer
 
@@ -50,7 +52,7 @@ to its siblings for the rest: respirators and their program (#453), exhausted en
   powder-room door, the clean side), **an outdoor reference** for inversions and smoke, and **a rented DustTrak** to
   calibrate them. They stop at about 500 µg/m³, half aluminium's TLV, so they are leak detectors, not exposure meters.
   They **feed the dashboard and an on-call notice that holds powder steps at that station,** not the fire, O₂ or
-  hydrogen alarms (§6). CB 154's own unit passed 25 µg/m³ in one episode in five months, so a threshold near there
+  hydrogen alarms (§6). The current lab's own unit, in CB 154, passed 25 µg/m³ in one episode in five months, so a threshold near there
   stays quiet.
 
 ## 1. What the other docs already settle
@@ -59,9 +61,9 @@ to its siblings for the rest: respirators and their program (#453), exhausted en
 |---|---|
 | **UOSH, not federal OSHA, enforces,** and it adopts all of 29 CFR 1910 by reference (Utah Admin. Code R614-1-4) | [`zoning-and-safety.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#2-safety-regulations-who-regulates-what) |
 | **Atomizing, printing and bulk powder come under hazard communication (1910.1200) and the general-industry limits,** not the lab standard (1910.1450), which covers only "laboratory use". The etching and polishing bench may count as a laboratory | [`zoning-and-safety.md`, "UOSH"](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#uosh-which-parts-of-29-cfr-1910-matter) |
-| **OSHA on the lab standard's scope:** "Most quality control laboratories and pilot plants would not qualify" as laboratory use, and anything outside it falls under the full Subpart Z standards | [OSHA interpretation, 1991-02-08](https://www.osha.gov/laws-regs/standardinterpretations/1991-02-08); [1910.1450(a)(3)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450) |
 | **A respirator worn for powder handling or filter changes** needs a written program, medical evaluation and fit testing (1910.134) | the same; the program itself is #453's |
 | **OSHA's aluminium limit:** 15 mg/m³ total and 5 mg/m³ respirable, 8-hour average | the same |
+| **OSHA on the lab standard's scope:** "Most quality control laboratories and pilot plants would not qualify" as laboratory use, and anything outside it falls under the full Subpart Z standards | [OSHA interpretation, 1991-02-08](https://www.osha.gov/laws-regs/standardinterpretations/1991-02-08); [1910.1450(a)(3)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450) |
 | **Open powder only in inerted enclosures or under local exhaust;** dust collectors outside, or a listed wet collector indoors; no more than 1/32 in of dust on any surface | [`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#metal-powder-fire-and-dust-explosion); flows and enclosures are #461's |
 | **Alarms go to people on call and to the dashboard, and each drives a safe state:** stop atomizing, close the gas valves, park the robots, keep the exhaust running. Safety functions stay local and hard-wired | [`zoning-and-safety.md`, "Running it remotely"](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#running-it-remotely) |
 | **People:** one person on the weekday day shift (31 h a week) in round 11; 5-6 FTE at ten a day | [`needs.md`, Short answer](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#short-answer) |
@@ -79,7 +81,7 @@ So this page adds the measuring: what, how, when, and what it costs.
 
 ### 2.1 The materials, and what is in them
 
-From digital-alloy-lab (DAL), which makes the alloys the vertical lab automates, and the three SDSs in this repo's root.
+From DAL's repo and the three SDSs in this repo's root.
 Where DAL gives a range, the table gives the specification's limits; "≤" is a maximum.
 
 | Material | Where in the lab | What is in it besides aluminium, wt % | Size | Source |
