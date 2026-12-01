@@ -65,6 +65,7 @@ The clips' own audits, as they rendered (collide.py's strict rules, every frame 
 | base cameras, VLM half | 289 | 0 | 0 | |
 | maintenance | 1,513 | 0 | 0 | the person included |
 | the 9:22 clip | 1,425 | 0 | 0 | |
+| chapter 2 (with the lab's props) | 3,391 | 76 | 76 | rounds 15-17's checker artifact: the held cup against its own cutaway copy |
 
 **The bond-plate artifact.** collide.Movers takes any body whose top is within 6 mm of z = 0 as floor (`FLOOR_MM`).
 #485's bond plates are 3 mm, but `point_of_use.floor_meshes` (and `lab_props.add`) merge props by material, and the
@@ -160,9 +161,9 @@ unchanged bill gave round 17's totals to the cent.
 
 ## 5. The long-form
 
-`longform.py` with `LONGFORM_HD_DIR=r18,r17,r16`: a clip comes from this round's renders (`out/r18/`, 12), else round
-17's (6: the set-up movie, the docking clips, chapter 2, the finale, the batch's walk, cut from round 17's video), else
-round 16's (37, cut from its video). Rounds 16's and 17's renders were git-ignored and went with their runners, so both
+`longform.py` with `LONGFORM_HD_DIR=r18,r17,r16`: a clip comes from this round's renders (`out/r18/`, 13), else round
+17's (5: the set-up movie, the docking clips, the finale, the batch's walk, cut from round 17's video), else round 16's
+(37, cut from its video). Rounds 16's and 17's renders were git-ignored and went with their runners, so both
 long-forms were fetched back through the CubXL Pi (720p, itag 232, 750 kB/s a segment) and cut frame by frame
 (`r15_recover.py`, every count matched). `LONGFORM_RECOVERED_LIST` (new) gives each recovered folder the commit whose
 narration placed it, so a line over a recovered clip keeps that round's timing.
@@ -170,8 +171,10 @@ narration placed it, so a line over a recovered clip keeps that round's timing.
 - 1:32:52, 107 parts, 73 chapters, 83 narration lines (one changed: the checks chapter names round 18's table; heard back
   by faster-whisper base.en and small.en, 0 words wrong). #484's plan is a new still in the safety chapter. The safety
   card was shortened: its last line had been cut off.
-- On YouTube unlisted, subscribers not notified: [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU). It
-  supersedes round 17's [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA).
+- On YouTube unlisted, subscribers not notified: [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM). It
+  supersedes round 17's [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) and this round's first upload,
+  [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU), made an hour earlier while chapter 2 was still drawing
+  (it had round 17's chapter 2).
 - The audit table (`out/collisions/round18_table.png`) now names the round a recovered clip came from.
 - Before/after: `r18_compare.py` cuts round 16's frame from its stream on the stream's own timestamps (a plain seek on
   the .ts landed 1.4 s late; the recovered clips were already cut on timestamps).

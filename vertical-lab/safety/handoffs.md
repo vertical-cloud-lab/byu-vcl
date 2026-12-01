@@ -4013,20 +4013,20 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 ## PR #390 (the highlight)
 
 No text to change on PR #390's branch (this run didn't touch it). Its next edition should take its shots from round 18's
-long-form, [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) (unlisted, 1:32:52; `out/longform.json` has every
+long-form, [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) (unlisted, 1:32:52; `out/longform.json` has every
 part's start), in place of round 16's (`SOURCES["r16"]`, YWbplBXPC84): add a source `r18` with that id, the same itag 232
 and size (1280, 720), and move each shot's `t0`, `t1` and `still` as below.
 
 Each shot was carried from round 16's video by its sub-step ([`../r18_highlight_map.py`](../r18_highlight_map.py),
 [`../out/r18_highlight_map.json`](../out/r18_highlight_map.json)): the step under the old time in the render round 16
 used, the same step (same caption, same occurrence) in the render round 18 uses, and that part's start in round 18's
-long-form. Six of the shots' clips are this round's renders, which now show the safety batch's props on the floor; in
+long-form. Seven of the shots' clips are this round's renders, which now show the safety batch's props on the floor; in
 chapter 3 (`sieve`) the lab's Class D posts and kit boards stand between the Shuttles and by the Aconity.
 
 | Shot (`SHOTS` key) | Clip in round 18's long-form | Its render | Round 16: t0-t1 (still) | **Round 18: t0-t1 (still)** | Matched by |
 | --- | --- | --- | --- | --- | --- |
 | `charge` (The charge) | `alloy_charge` | round 18 | 1167.0-1178.0 (1167.27) | **1274.4-1285.4 (1274.67)**, 21:14.40 | sub-step 13 -> 13 (2/6: The UR10e takes an empty 5N Al cup from the rack, ) |
-| `atomize` (Melt and atomize) | `alloy_atomize` | round 17 | 1713.0-1725.6 (1723.96) | **1820.4-1833.0 (1831.36)**, 30:20.40 | sub-step 151 -> 151 (4/5), round 17's render |
+| `atomize` (Melt and atomize) | `alloy_atomize` | round 18 | 1713.0-1725.6 (1723.96) | **1820.4-1833.0 (1831.36)**, 30:20.40 | sub-step 151 -> 151 (4/5: Droplets fly off the plate, freeze |
 | `sieve` (Sieve and print) | `alloy_print` | round 18 | 2861.0-2873.0 (2872.07) | **2968.4-2980.4 (2979.47)**, 49:28.40 | sub-step 100 -> 100 (2/5: Coloured now only to tell them apart: the fraction) |
 | `powder` (The powder, checked) | `alloy_powder` | round 18 | 3147.0-3160.5 (3160.07) | **3254.4-3267.9 (3267.47)**, 54:14.40 | sub-step 65 -> 65 (3/7: The pattern: aluminium's fcc peaks and silicon's d) |
 | `tensile` (Depowder, cut, heat treat, test) | `alloy_workflow` | round 18 | 3607.5-3620.0 (3618.97) | **3714.9-3727.39 (3726.37)**, 61:54.90 | sub-step 262 -> 262 (7/7: The pull: the crosshead rises at a constant rate a) |
@@ -4047,7 +4047,7 @@ chapter 3 (`sieve`) the lab's Class D posts and kit boards stand between the Shu
   9:43.20-10:50.80; the layout still at 10:50.80; the Shuttles' side-panel floor (#484, new this round)
   at 11:18.83; the waste clip's hood with the chemical corner behind it at 89:49.00.
 - **Kept from earlier rounds:** `plate`, `coupling`, `safety`, `floor` and `scaleup` are round 16's frames in both
-  videos (they build their own floor), `atomize` and `lab` are round 17's renders.
+  videos (they build their own floor); `lab` is round 17's render.
 
 ## Placeholders
 

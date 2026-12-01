@@ -1,10 +1,10 @@
 A design study of an automated alloy lab at BYU's Vertical Cloud Lab: two Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in 2025) on MiR250 mobile bases work at their openings and at the floor machines. The alloy route runs from machining the charge cups through atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, and the way from one alloy a day to ten.
 
-New in this version (round 18; it supersedes round 17's https://youtu.be/9H5qam-p6tA): the 18-topic safety batch on the floor of every clip built on the whole lab, each drawn again with its own collision audit: the waste clip, chapters 1 and 4-7, the 9:22 powder test for the CubXL, cabling, maintenance, and the bay and base cameras with the trays' exhaust dock. Chapter 3 now draws the lab's own Class D posts, kit boards and floor props, which it never had. The floor at the Shuttles' side service panels is measured (#484). The set-up movie, docking clips, chapter 2 and the finale are round 17's renders, the rest round 16's.
+New in this version (round 18; it supersedes round 17's https://youtu.be/9H5qam-p6tA and this round's first upload, https://youtu.be/NZ3JGQmEdEU): the 18-topic safety batch on the floor of every clip built on the whole lab, each drawn again with its own collision audit: the waste clip, chapters 1 and 4-7, the 9:22 powder test for the CubXL, cabling, maintenance, and the bay and base cameras with the trays' exhaust dock. Chapters 2 and 3 now draw the lab's own Class D posts, kit boards and floor props, which they never had. The floor at the Shuttles' side service panels is measured (#484). The set-up movie, docking clips and finale are round 17's renders, the rest round 16's.
 
 A 3-D animation, not footage of a working lab: makers' published sizes and photos, our own designs where nothing exists yet, every arm move checked for collisions. Real footage, photos and data are badged; the voice is synthetic (Kokoro).
 
-Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/6362926b/vertical-lab
+Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/fb80f5e2/vertical-lab
 PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/318
 
 1280 x 720 at 30 fps, the 3-D drawn at 15-30 frames a second: the chapters, the turnaround and the whole-lab clips at 15, the instrument and fabrication clips at 30.

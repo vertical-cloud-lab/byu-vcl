@@ -7,7 +7,7 @@
   720
  ],
  "card_seconds": 6.0,
- "built": "2026-12-01T16:21:50Z",
+ "built": "2026-12-01T17:24:32Z",
  "parts": [
   {
    "chapter": "intro",
@@ -360,10 +360,8 @@
    "kind": "mp4",
    "start_s": 1596.83,
    "seconds": 304.53,
-   "src": "out/r17/alloy_atomize.mp4",
-   "label": null,
-   "earlier_render": true,
-   "round15_recovered": true
+   "src": "out/r18/alloy_atomize.mp4",
+   "label": null
   },
   {
    "chapter": "atomizer",
