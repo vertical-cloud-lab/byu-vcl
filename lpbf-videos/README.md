@@ -82,11 +82,14 @@ default, and videos 2, 3 and 4 were reworked and rendered again for it (video 1 
   turned round to face the room and stands with its back 30 mm off the building column PR 441 draws against that wall
   (`stage.PREP_AT`). The first drawing of this layout (`previews/enclosure_layout.jpg`) moved it 0.87 m straight out,
   which put it half inside that column, facing the wall.
-- **The two frame posts inside the strip doorways are left out** (`lpbfvid/cb154.py`, `LPBF_DOORWAY_POSTS=1` keeps
-  them). PR 441 spaces the enclosure's posts every 1.067 m along each side regardless of the doorways, so one lands
-  inside each opening, leaving 0.77 m and 0.75 m clear. A MiR250 with its Class D unit is 0.79 m across
-  (`v3_plan.footprint`), so with them no unit can get in at any position or heading, and with the printer inside
-  both arms must. Whether the real doorways have a post in them is for Sterling to confirm.
+- **The two frame posts inside the strip doorways are left out, and that is settled** (Sterling, 2026-12-01;
+  `lpbfvid/cb154.py`, `LPBF_DOORWAY_POSTS=1` puts them back). The real doorways are vinyl strip curtains about
+  3.2 ft (0.975 m) wide (PR 441's README, station 2), and a MiR250 with its Class D unit is 0.79 m across
+  (`v3_plan.footprint`), so it fits. The posts were never real: PR 441's `docs/lab-tour/scene/main.js` draws a post
+  every `len / round(len / 1.2)` metres along each enclosure side whether or not a doorway is there, which puts one
+  at 3.200 m in the page-bottom side's opening (3.018 to 3.993 m) and one at 2.093 m in the page-right side's
+  (1.890 to 2.865 m). One line in its `buildEnclosure` post loop would stop that:
+  `if (ops.some((o) => (i * len) / nPost > o.from + 0.02 && (i * len) / nPost < o.to - 0.02)) continue;`
 - **Three loose items move aside** (`stage.AISLE_PROPS`): the chair just inside the page-bottom doorway and the tall
   bin beside it go to the far end of the aisle, by the cabinet and the heat exchanger; the stool in the corner
   between the two doorways goes outside, by the transformer.
