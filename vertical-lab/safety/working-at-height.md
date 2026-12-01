@@ -1,5 +1,10 @@
 # Working at height around 30 ft VLMs: service access, aerial lifts and fall protection
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 byu-vcl #456, for the vertical lab (#303, PR #318). It is one of a set of standard lab items the design doesn't cover
 yet, opened together on 2026-12-01, to be combined later with each other and with #452 (eyewash, showers,
 extinguishers, PPE and gowning). Physical items are listed in

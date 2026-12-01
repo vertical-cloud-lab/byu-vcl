@@ -1,5 +1,10 @@
 # Cold storage, and keeping food and drink out of the lab (#459)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 *If we were to build a facility like the [#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303)
 visualizations* ([PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318)): what needs a refrigerator, which
 kind, how lab refrigerators are labelled, the rule on eating and drinking, and where a break room goes.

@@ -1,5 +1,10 @@
 # Compressed gas cylinders: restraints, carts, storage and gas cabinets (#458, for #303 and PR #318)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 *If we were to build the vertical cloud lab* of [#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303) and
 [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318), how would it store, move, restrain and pipe its
 compressed gases? This is one of a set of single-topic safety notes opened on 2026-12-01 (#452-#469), to be combined

@@ -1,5 +1,10 @@
 # Sharps, broken glass, and a dropped vial of powder (#465, #303, PR #318)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 Asked on [#465](https://github.com/vertical-cloud-lab/byu-vcl/issues/465): where the vertical lab's sharps and glass
 come from; how many sharps containers and broken-glass boxes it needs, where, and where they are emptied
 ([#368](https://github.com/vertical-cloud-lab/byu-vcl/issues/368)); and what happens when **a robot or a VLM drops a

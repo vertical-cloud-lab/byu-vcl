@@ -42,6 +42,7 @@ those threads needs, for Sterling to pass on. Nothing was posted, pushed or sent
 | PR #331 | the same | `vertical-lab/procurement/lab_answers.md` | 5 | the building the safety plan assumes; site rows for emergency water, gases, gas detection, the electrical bay, dust collection, fire and the floor; the safety review; hazardous materials; a sound level on every quote |
 | PR #331 | the same | `vertical-lab/procurement/production.md` | 5 | AMAZEMET's sound level, Meltio's house argon inlet, Formlabs' Resin Washing Solution |
 | PR #331 | the same | `vertical-lab/procurement/production.csv` | 3 | the same three questions in their rows |
+| PR #390 | its own branch | the highlight's next edition | 0 | no text change: where its safety shot can come from in round 17's long-form (below) |
 ## PR #344: facility sites (#343)
 
 [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344), head `13e3002` (2026-11-17). Its latest comment
@@ -3924,6 +3925,13 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 - **The sink count is reconciled, not settled.** `point_of_use.md` puts two sinks with drench hoses on #318's floor;
   `hand-wash-sinks.md` asks for one in a 3,000 ft² building and two from 6,000 ft². The blocks say "two, one at
   3,000 ft²". Whether a sink may share the emergency tempered water is `hand-wash-sinks.md`'s question 4.
+
+## PR #390 (the highlight)
+
+No text to change. The highlight's next edition can take its safety shot from round 17's long-form (unlisted;
+`out/longform.json` has the times): the walk round the batch at 9:43-10:51 (`out/r17/safety_batch.mp4`, its own
+captions), or the layout still from 10:51. This run didn't recut the highlight: its script and editions live on
+PR #390's branch.
 
 ## Placeholders
 

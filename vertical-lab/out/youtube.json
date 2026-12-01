@@ -915,6 +915,16 @@
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 16)",
     "privacy": "unlisted",
     "notified_subscribers": false
+   },
+   {
+    "id": "cZq1quLN-gE",
+    "sha256": "efe0b3e930a9959365c226982c293623a706479ac62ea615f181cea8f900e7f4",
+    "bytes": 743637368,
+    "commit": "6750c055",
+    "uploaded": "2026-12-01T10:54:07Z",
+    "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 17)",
+    "privacy": "unlisted",
+    "notified_subscribers": false
    }
   ],
   "vlm_assembly.mp4": [

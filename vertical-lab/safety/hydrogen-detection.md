@@ -1,5 +1,10 @@
 # Hydrogen detection: where wet aluminium powder can make hydrogen
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 For the vertical lab ([#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303),
 [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318)), asked on
 [#464](https://github.com/vertical-cloud-lab/byu-vcl/issues/464). This is one of a set of standard lab items that the

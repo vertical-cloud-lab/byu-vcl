@@ -1,5 +1,10 @@
 # Visitors and tours: visitor PPE, a dress code and a safe viewing route
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 *For [#468](https://github.com/vertical-cloud-lab/byu-vcl/issues/468), one of the standard lab items the vertical lab
 ([#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303), [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318))
 doesn't cover yet.* It will be combined with the other items opened the same day and with

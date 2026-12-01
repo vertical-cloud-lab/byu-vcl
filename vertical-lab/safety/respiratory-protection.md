@@ -1,5 +1,10 @@
 # Respirators and a respiratory protection program for the vertical lab (#453)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 *For the vertical lab of [#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303) and
 [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318): who would wear a respirator, which one, whether the
 rule makes it mandatory, what a written program takes and costs, and where respirators are kept and cleaned.*

@@ -1,5 +1,10 @@
 # Lockout/tagout: every energy source, the isolation points, and the procedures
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 *For [#455](https://github.com/vertical-cloud-lab/byu-vcl/issues/455), part of the vertical lab
 ([#303](https://github.com/vertical-cloud-lab/byu-vcl/issues/303), [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318)).*
 It is one of a set of safety write-ups opened together (#452 to #469), to be combined later. This one stays on

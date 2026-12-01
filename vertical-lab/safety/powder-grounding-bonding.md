@@ -1,5 +1,10 @@
 # Grounding, bonding and static control at every powder transfer (#460, #303, PR #318)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 The request (#460): list every place powder moves in the vertical lab, decide whether a tray undocked from its
 CombiTac is ungrounded in transit, and cover bonding cables and clamps, conductive or dissipative containers, scoops
 and liners, ground checks (resistance targets and how often), dissipative flooring and footwear, and humidity. ESD

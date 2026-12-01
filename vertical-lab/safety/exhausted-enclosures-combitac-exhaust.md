@@ -1,5 +1,10 @@
 # Exhausted weighing enclosures, and an exhaust line through the tray docks (#461)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 Sterling's request (#461, from the list of standard lab items the #303 design doesn't cover yet): exhausted enclosures
 where powder is weighed, and "we probably want the option for exhaust in the combitac setups": any tray (doser,
 weighing, etching, furnace) exhausted while docked, in its slot and in the picking bay.

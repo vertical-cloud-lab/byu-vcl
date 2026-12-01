@@ -1,5 +1,10 @@
 # Hand-wash sinks at the lab exits and the powder boundary (#462, for #303 and PR #318)
 
+**Folded in (2026-12-01):** this topic is one of 18 merged into PR #318 and settled into one layout
+([`../point_of_use_batch.py`](../point_of_use_batch.py)), one bill and one question list ([`README.md`](README.md)).
+Where an item here ended up in another spot, merged with another topic's or counted once, [README.md's "One count and
+one spot"](README.md#one-count-and-one-spot) says so.
+
 This page covers the vertical lab's hand-wash sinks: how many, where, what each needs, how they are plumbed, and how
 they fit the doffing order at the powder boundary. It is one of a set of single-topic pages that will be combined with
 each other and with #452 (eyewash, safety showers, extinguishers, PPE and gowning). So it stops at the sink:
