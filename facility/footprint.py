@@ -18,13 +18,19 @@ Sources for the figures used here (all pinned commits on byu-vcl PR branches, as
 - ``vertical-lab/setup_lab.py`` @ PR #318's head: ``FLOOR_PLAN`` (x of each station, its row); ``warehouse.py``: the
   row fronts (y = -1562 mm north, -6238 mm south), the 3.0 m aisle (-2400 to -5400 mm), the aisle's ends (+-10.2 m).
 - ``vertical-lab/r8_scale.py``: where the EOS M 400-4 and the Meltio cell stand (their plan extents, in its comments).
+- ``vertical-lab/vlm.py`` @ 66ca58e (PR #318, round 14 on): ``UNIT_H`` 9150 mm, the lab floor's two Shuttles since
+  2026-11-20 (3950 mm to round 13); Kardex's heights run from 2550 mm in whole 100 mm steps (``UNIT_H_53``'s comment).
+- ``vertical-lab/safety/visitors.md`` §3 @ 66ca58e (PR #318's safety batch, 2026-12-01): the visitor gallery has to
+  touch the lab floor's west end and look down the aisle, so the offices and gallery sit there and the mechanical
+  room, with the gas yard outside it, takes the south-west corner (swapped 2026-12-01; until then the reverse).
 - Machine sizes: ``lab_models/equipment.py`` (rePowder 1000 x 800, Aconity MIDI 2450 x 1500), ``instruments.py``
   (Instron 68FM-100 1140 x 786, 68SC-2 460 x 615, FANUC wire EDM 2120 x 2540, glovebox 2005 x 834),
   ``warehouse.RESERVED`` (DED 3000 x 2400, packaging 2400 x 1500), ``setup_lab.SIEVE_BENCH`` (1065 x 600), Labconco
   hood 63.5 in wide (``LABCONCO``; 900 mm deep assumed here).
 
-NFPA 13's 18 in between sprinkler deflectors and the top of storage is used as the clearance over a unit. Kardex's
-own installation clearances will differ; treat the clear heights below as a screen, not a specification.
+NFPA 13's 18 in between sprinkler deflectors and the top of storage is used as the clearance over a unit (36 in under
+ESFR, reported alongside). Kardex's own installation clearances will differ; treat the clear heights below as a screen,
+not a specification.
 """
 from __future__ import annotations
 
@@ -48,9 +54,12 @@ AISLE, LIP = 1100.0, 50.0
 Y_UNIT = AISLE / 2 + LIP + SKIN + UNIT_D / 2              # a unit's centre from the aisle's centre line
 ARRAY_D = 2 * (Y_UNIT + UNIT_D / 2 + SKIN)                # 7448 mm, both rows and the aisle
 H_TALL = 15150.0                                          # the tallest Shuttle under 50 ft, 100 mm steps
-H_LAB = 3950.0                                            # the lab floor's Shuttle (under 13 ft, #53)
+H_LAB = 9150.0                                            # the lab floor's Shuttle since #318's round 14 (vlm.UNIT_H)
+H_LAB_R11 = 3950.0                                        # ... and to round 13 (under 13 ft, #53)
 N_UNITS = 8
 SPRINKLER = 18 * 25.4                                     # NFPA 13: 18 in under the deflectors
+ESFR = 36 * 25.4                                          # ESFR sprinklers: 36 in
+KARDEX_MIN, KARDEX_STEP = 2550.0, 100.0                   # Shuttle XP heights: 2550 mm, then whole 100 mm steps
 
 # scale.py's slot rule (vlm.py @ 03801d8): both columns from the bottom, each slot its load's height + ~50 mm on the
 # 25 mm pitch; the front column loses the opening's height
@@ -81,9 +90,13 @@ def trays_per_unit(H: float) -> int:
     return n
 
 
-def tallest_under(clear_ft: float) -> float:
-    """The tallest Shuttle (100 mm steps from 2550 mm) whose top stays SPRINKLER under a clear height."""
-    return math.floor((clear_ft * MM_FT - SPRINKLER) / 100.0) * 100.0
+def tallest_under(clear_ft: float, clearance: float = SPRINKLER) -> float:
+    """The tallest Shuttle (100 mm steps from 2550 mm) whose top stays ``clearance`` under a clear height.
+
+    Until 2026-12-01 this rounded to whole 100 mm from zero, which put 36 ft at 10.5 m, off Kardex's grid; on the grid
+    it is 10.45 m. The other rows move by 50 mm and keep their tray and unit counts.
+    """
+    return KARDEX_MIN + math.floor((clear_ft * MM_FT - clearance - KARDEX_MIN) / KARDEX_STEP) * KARDEX_STEP
 
 
 def height_table() -> dict:
@@ -95,16 +108,31 @@ def height_table() -> dict:
         n = trays_per_unit(h)
         units = math.ceil(total / n)
         per_row = math.ceil(units / 2)
+        he = tallest_under(clear, ESFR)
         rows.append(dict(clear_ft=clear, unit_mm=h, unit_ft=round(h / MM_FT, 1), trays_per_unit=n,
                          units_for_same_trays=units, array_m=(round(per_row * PITCH_X / 1000, 1),
                                                               round(ARRAY_D / 1000, 1)),
-                         array_ft2=round(per_row * PITCH_X * ARRAY_D / MM_FT ** 2)))
+                         array_ft2=round(per_row * PITCH_X * ARRAY_D / MM_FT ** 2),
+                         esfr_unit_mm=he, esfr_trays_per_unit=trays_per_unit(he),
+                         esfr_units_for_same_trays=math.ceil(total / trays_per_unit(he))))
+    # the lab floor's own two Shuttles (#318 since round 14), and round 11's
+    lab = {}
+    for key, h in (("lab_unit", H_LAB), ("lab_unit_round11", H_LAB_R11)):
+        n = trays_per_unit(h)
+        units = math.ceil(total / n)
+        per_row = math.ceil(units / 2)
+        lab[key] = dict(unit_mm=h, trays_per_unit=n, trays_in_two_units=2 * n,
+                        clear_needed_ft=round((h + SPRINKLER) / MM_FT, 1),
+                        clear_needed_esfr_ft=round((h + ESFR) / MM_FT, 1),
+                        units_for_same_trays=units, array_m=(round(per_row * PITCH_X / 1000, 1),
+                                                             round(ARRAY_D / 1000, 1)),
+                        array_ft2=round(per_row * PITCH_X * ARRAY_D / MM_FT ** 2))
     need_ft = (H_TALL + SPRINKLER) / MM_FT
     return dict(tall_unit_mm=H_TALL, trays_per_tall_unit=per_tall, trays_total=total,
                 clear_needed_ft=round(need_ft, 1),
                 pit_under_40ft_m=round((H_TALL + SPRINKLER - 40 * MM_FT) / 1000, 2),
                 array_m=(round(N_UNITS / 2 * PITCH_X / 1000, 2), round(ARRAY_D / 1000, 2)),
-                array_ft2=round(N_UNITS / 2 * PITCH_X * ARRAY_D / MM_FT ** 2), shorter_units=rows)
+                array_ft2=round(N_UNITS / 2 * PITCH_X * ARRAY_D / MM_FT ** 2), shorter_units=rows, **lab)
 
 
 # --------------------------------------------------------------------------------------------- the #318 floor
@@ -165,12 +193,12 @@ def box(ax, x0, y0, w, h, fc, ec, lw=0.8, ls="-", hatch=None, z=2):
 def plan(ax, tab: dict) -> None:
     BW, BD = 250.0, 160.0
     ax.set_facecolor(SURFACE)
-    # yard outside the west wall: gas and the transformer
-    box(ax, -40, 104, 36, 56, tint(INK2, 0.06), INK2, 0.6, "--", hatch="////", z=1)
-    ax.text(-22, 132, "gas yard:\nbulk Ar, N$_2$,\ncylinders", ha="center", va="center", fontsize=6.0, color=INK2,
+    # yard outside the west wall, by the mechanical room: gas and the transformer
+    box(ax, -40, 0, 36, 30, tint(INK2, 0.06), INK2, 0.6, "--", hatch="////", z=1)
+    ax.text(-22, 15, "gas yard:\nbulk Ar, N$_2$,\ncylinders", ha="center", va="center", fontsize=6.0, color=INK2,
             zorder=5, bbox=dict(fc=SURFACE, ec="none", pad=0.6))
-    box(ax, -30, 60, 26, 20, tint(INK2, 0.06), INK2, 0.6, "--", hatch="////", z=1)
-    ax.text(-17, 70, "trans-\nformer", ha="center", va="center", fontsize=6.0, color=INK2, zorder=5,
+    box(ax, -30, 33, 26, 18, tint(INK2, 0.06), INK2, 0.6, "--", hatch="////", z=1)
+    ax.text(-17, 42, "trans-\nformer", ha="center", va="center", fontsize=6.0, color=INK2, zorder=5,
             bbox=dict(fc=SURFACE, ec="none", pad=0.4))
     # column grid (typical, illustrative)
     for x in range(0, 251, 50):
@@ -183,9 +211,10 @@ def plan(ax, tab: dict) -> None:
             "4 MIDIs, five floor cells with\nfixed arms), or a second array", ha="center", va="center",
             fontsize=7.0, color=INK2, linespacing=1.25)
     # support rooms (west half)
-    sup = [("mechanical,\nelectrical:\nswitchgear,\nchiller, air,\nN$_2$ gen., UPS", 0, 106, 34, 54),
+    sup = [("offices,\ncontrol room,\nbreak room;\nvisitor gallery\nat the lab\nfloor's west end", 0, 106, 34, 54),
            ("powder room:\nNFPA 484, maybe\nan H-2/H-3 room;\noutside wall", 0, 53, 41, 43),
-           ("offices, control room,\nvisitor gallery", 0, 0, 45, 44),
+           ("mechanical and\nelectrical:\nswitchgear,\nchiller, air,\nN$_2$ gen., UPS,\ngas bank,\nwater heater", 0,
+            0, 45, 44),
            ("workshop", 45, 0, 30, 44),
            ("receiving and\nstaging", 75, 0, 50, 44)]
     for label, x0, y0, w, h in sup:
@@ -212,8 +241,8 @@ def plan(ax, tab: dict) -> None:
                 name, name)
             ax.text(ox + f((x0 + x1) / 2), oy + f((y0 + y1) / 2), short, ha="center", va="center",
                     fontsize=5.4 if len(short) < 9 else 5.0, color=INK, zorder=6)
-    ax.text(ox, oy + f(-12415.0) - 1.5, "PR #318's lab floor as setup_lab places it:\ntwo 3.95 m Shuttles, the "
-            "floor machines,\nround 8's EOS M 400-4 and Meltio cell", ha="center", va="top", fontsize=6.3,
+    ax.text(ox, oy + f(-12415.0) - 1.5, "PR #318's lab floor as setup_lab places it:\ntwo Shuttles (9.15 m since "
+            "round 14), the floor\nmachines, round 8's EOS M 400-4 and Meltio cell", ha="center", va="top", fontsize=6.3,
             color=INK, zorder=8, linespacing=1.15)
     # the array (scale.py), plan
     aw, ad = f(N_UNITS / 2 * PITCH_X), f(ARRAY_D)
@@ -300,18 +329,20 @@ def section(ax, tab: dict) -> None:
     x = 105.0
     building(x, 40, 40)
     array_side(x + 6, 0, ft(row40["unit_mm"]))
-    ax.text(x + 20, -2.5, f"c) {row40['unit_mm'] / 1000:.1f} m units under 40 ft:\n"
+    ax.text(x + 20, -2.5, f"c) {row40['unit_mm'] / 1000:.2f} m units under 40 ft:\n"
             f"{row40['units_for_same_trays']} units for the same {tab['trays_total']} trays",
             ha="center", va="top", fontsize=6.6, color=INK)
     # for scale: the lab Shuttle and a person
     box(ax, x + 34.0, 0, ft(UNIT_D + 2 * SKIN) / 2.2, ft(H_LAB), tint(BLUE, 0.30), BLUE, 0.8, z=5)
-    ax.text(x + 36.3, ft(H_LAB) + 0.8, "3.95 m\nlab VLM", ha="center", va="bottom", fontsize=5.8, color=INK,
-            linespacing=1.1, zorder=8, bbox=dict(fc=SURFACE, ec="none", pad=0.3))
+    lab = tab["lab_unit"]
+    ax.text(x + 41.5, ft(H_LAB), f"{H_LAB / 1000:.2f} m lab\nVLM (#318,\nround 14):\n"
+            f"{lab['clear_needed_ft']:.1f} ft clear,\n{lab['clear_needed_esfr_ft']:.0f} ft with\nESFR", ha="left",
+            va="top", fontsize=5.4, color=INK, linespacing=1.1, zorder=8, bbox=dict(fc=SURFACE, ec="none", pad=0.3))
     px = x + 2.5
     ax.add_patch(FancyBboxPatch((px - 0.6, 0), 1.2, 4.6, boxstyle="round,pad=0.1,rounding_size=0.5",
                                 facecolor=INK2, edgecolor="none", zorder=6))
     ax.add_patch(plt.Circle((px, 5.3), 0.6, color=INK2, zorder=6))
-    ax.set_xlim(-14, 156)
+    ax.set_xlim(-14, 160)
     ax.set_ylim(-pit - 9, need + 7)
     ax.set_aspect("equal")
     ax.axis("off")

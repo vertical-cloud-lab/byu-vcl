@@ -36,15 +36,17 @@ code; the support rooms are one illustrative way to use the rest of the floor.
 - **What the #318 lab needs, added up ([`needs.md`](needs.md)):**
   - **Power:** about 186 kVA connected with the EOS and the Meltio cell, and about 318 kVA for ten a day. With
     cooling, fans and lights and a 25 % margin, that is about **350 A and 600 A at 480 V**, not the 2,000-3,000 A
-    estimated before.
-  - **Height:** the lab as #318 draws it needs about **16-18 ft clear**. The 50 ft array below isn't part of the latest
-    #318.
+    estimated before. PR #318's safety equipment (2026-12-01) adds about 25 kVA, or 40 A: about 390 A and 640 A.
+  - **Height:** since round 14 (2026-11-20) #318 draws its two Shuttles 9.15 m tall, which needs about **31.5 ft
+    clear, or 33 ft under ESFR** ([`needs.md` §7](needs.md#7-ceiling-height)). Round 11's 3.95 m units needed about
+    16-18 ft. The 50 ft array below isn't part of the latest #318.
   - **Area:** about **13,000-15,000 ft²**, support rooms included, or 20,000-25,000 ft² for ten a day.
   - **Argon:** about 5 m³ a day (microbulk), or about 50 m³ a day for ten a day. #318 itself gives no gas consumption,
     so these are estimates.
   - **What decides between sites:** how many amps the landlord gives our suite, a grade-level door about 12 ft tall for
     the EOS and the Meltio cell, a slab we may cut, an outside wall for a powder room, a gas pad and zoning. Power in
-    the building and height don't decide it.
+    the building doesn't decide it. Height does again: the 36 ft buildings take the 9.15 m Shuttles, a 32 ft one only
+    without ESFR.
 - **Smaller, with a high ceiling ([`small-high-bay.md`](small-high-bay.md), 2026-11-28):**
   - **What fits:** 3,000 ft² holds round 11's floor; 6,000 ft² adds the EOS, the Meltio cell and a powder room;
     10,000 ft² adds the 50 ft array if there is a high bay. In a small building height is the only way to add trays:
@@ -58,12 +60,13 @@ code; the support rooms are one illustrative way to use the rest of the floor.
   - **Hangars are out** (FAA policy), but Provo's Airport Industrial zone allows 55 ft buildings off the airfield.
   - **The U** already runs metal powder, laser powder-bed printing and an H-occupancy gas room: a precedent and a
     possible partner. Research Park has no high bay and caps height at 45 ft (snippet).
-- **Height decides only whether the trays could go into the tall array.**
+- **Height also decides whether the trays could go into the tall array.**
   - **The 50 ft array** needs about **51-53 ft clear** (depending on the sprinklers), but nothing available near BYU
     is over **36 ft**, except two large buildings listing 36-40 ft found on 2026-11-28 (Payson Central Tech, and
     Spanish Fork Skypark in a snippet; [`small-high-bay.md`](small-high-bay.md#taller-but-bigger-than-10000-square-feet)).
   - **Three ways round it:** an 11 ft (3.4 m) pit in a 40 ft clear building, a high bay in a purpose-built building, or
-    more, shorter units (13 units at 10.5 m under 36 ft, or 15 at 9.2 m under 32 ft) for the same 352 trays.
+    more, shorter units (at most 13 of 10.45 m under 36 ft, or 15 at the 9.15 m of #318's own units; 15 of 9.25 m
+    under 32 ft) for the same 352 trays.
   - **Area is easy:** the #318 floor fits in about 3,500 ft² and the array in under 1,000 ft². 20,000 ft² is enough
     to start and about enough for ten alloys a day ([`needs.md`](needs.md#6-floor-area)), and 40,000 ft² leaves room for
     the array or a second line.
@@ -115,8 +118,9 @@ Height, not floor area, is what rules buildings out.
   NFPA 13's 18 in between sprinkler deflectors and the top of storage, that is **51.2 ft of clear height**. ESFR
   sprinklers need 36 in, making it 52.7 ft. Whatever Kardex itself asks for over a unit comes on top; that is a
   question for Kardex (draft 2).
-- **The lab floor's two Shuttles** are 3.95 m (under 13 ft), and PR #331's site table asks for at least 4.0 m. Any
-  warehouse clears that.
+- **The lab floor's two Shuttles** were 3.95 m (under 13 ft) to round 13, and PR #331's site table asks for at least
+  4.0 m. Since round 14 (2026-11-20) #318 draws them 9.15 m (30 ft), which needs about 31.5 ft clear, or 33 ft under
+  ESFR ([`needs.md` §7](needs.md#7-ceiling-height)).
 - **Three ways to fit the array in a 40 ft building** (the section in the figure):
   - **A pit** about 3.4 m (11 ft) deep under the array. It needs a structural engineer, a dry site, a sump and the
     landlord's consent, so it is more realistic in a building we own.
@@ -127,12 +131,20 @@ Height, not floor area, is what rules buildings out.
 
     | Clear height | Tallest Shuttle (18 in under sprinklers) | Trays a unit | Units for 352 trays | Array (two rows) |
     |---|---|---|---|---|
-    | 24 ft | 6.8 m | 17 | 21 | 32.8 × 7.4 m, 2,628 ft² |
-    | 28 ft | 8.0 m | 20 | 18 | 26.8 × 7.4 m, 2,150 ft² |
-    | 32 ft | 9.2 m | 24 | 15 | 23.8 × 7.4 m, 1,911 ft² |
-    | 36 ft | 10.5 m | 29 | 13 | 20.9 × 7.4 m, 1,672 ft² |
-    | 40 ft | 11.7 m | 32 | 11 | 17.9 × 7.4 m, 1,433 ft² |
+    | 24 ft | 6.85 m | 17 | 21 | 32.8 × 7.4 m, 2,628 ft² |
+    | 28 ft | 8.05 m | 20 | 18 | 26.8 × 7.4 m, 2,150 ft² |
+    | 32 ft | 9.25 m | 24 | 15 | 23.8 × 7.4 m, 1,911 ft² |
+    | 36 ft | 10.45 m | 28 | 13 | 20.9 × 7.4 m, 1,672 ft² |
+    | 36 ft, at the height of #318's own two units since round 14 | 9.15 m | 24 | 15 | 23.8 × 7.4 m, 1,911 ft² |
+    | 40 ft | 11.65 m | 32 | 11 | 17.9 × 7.4 m, 1,433 ft² |
     | 51.2 ft (the array as drawn) | 15.15 m | 44 | 8 | 11.9 × 7.5 m, 956 ft² |
+
+    Kardex's heights run from 2,550 mm in whole 100 mm steps, and every row is on that grid. Until 2026-12-01
+    [`footprint.py`](footprint.py) rounded to whole 100 mm instead, which put 36 ft at 10.5 m (29 trays); the other
+    rows moved by 50 mm and kept their tray and unit counts. **Under ESFR's 36 in** a unit is 0.5 m shorter: 32 ft
+    takes 8.75 m (23 trays, 16 units) and 36 ft 10.05 m (27 trays, 14 units)
+    ([`out/footprint.json`](out/footprint.json)). Holbrook Bldgs 5 and 2, American Fork Industrial 1, 310 N Geneva Rd,
+    Hamilton and Lone Peak list ESFR.
 
     Floor area is cheap next to height, so **in a 36-40 ft building, 11-13 shorter units match the tall array's
     capacity**. The cost is 3-5 more units, each with its own extractor to maintain, and a longer rail. Whether that
@@ -162,10 +174,10 @@ Everything else is from the sources linked. Which of these we could hook into, a
 | Need | What a facility like this needs | Why, and where the number comes from |
 |---|---|---|
 | **Slab and floor loading** | A heavy, flat slab; new tilt-ups here list 6-7 in, reinforced (310 N Geneva Rd, Axia, Center Street). A thickened slab or a pit under the array, sized by a structural engineer | The heaviest items are a loaded Shuttle and the wire EDM (#331). Kardex gives a maximum load of 67 t per Shuttle 500, and our estimate is about 86-94 kN/m² under each loaded 15 m unit. The FANUC ROBOCUT α-C400iC is about 2,200-2,400 kg and wants at least 400 mm of concrete. The EOS M 400-4 is about 4,835-4,900 kg on 4.2 × 1.6 m (about 720 kg/m² averaged, more under its feet). The Meltio cell is about 4,000 kg. A 15 m Shuttle with 44 instrument trays is far heavier than the 3.95 m unit; ask Kardex for the figure (draft 2) |
-| **Electrical service** | **About 600 A at 480Y/277 V for ten a day, and about 350 A for the #318 lab with its EOS and Meltio cell**, with 25 % margin; ask for an allocation of 800 A. Added up machine by machine in [`needs.md`](needs.md#2-electricity): about 186 kVA connected for the #318 lab with the EOS and the Meltio cell, about 318 kVA for ten a day, plus cooling, fans and lights. This replaces an earlier top-down guess of 2,000-3,000 A. Plus a 480-400 V transformer of about 110-150 kVA for the European machines, and 208Y/120 V panels | The VLMs are 208 V three-phase (#53; a used XP 500 lists 8.6 kVA). The rePowder takes 400 V three-phase and 230 V on 32 A plugs, and its optimizer draws up to about 60 A ([install call](../rePowder-BYU-Installation-Details.txt)). The wire EDM is 13 kVA. The EOS M 400-4 is 3 × 50 A, 45 kW peak and 22 kW typical. The Meltio cell is 400 V, 20 kW peak. Trays are up to 3.5 kW each (PR #318 `out/cabling.json`). Ten a day means 3 rePowders and 4 MIDIs (PR #332). **A building that already has the power avoids 40-80 weeks of switchgear and transformer lead time. Every candidate with a stated service has enough in the building; what matters is how much the landlord allocates to our suite ([`needs.md`](needs.md#power)).** In Lehi the city's impact fee is $232k for 2,000 A and $464k for 4,000 A ([§3](#3-renovate-or-build)) |
+| **Electrical service** | **About 600 A at 480Y/277 V for ten a day, and about 350 A for the #318 lab with its EOS and Meltio cell**, with 25 % margin, or about 640 A and 390 A with PR #318's safety equipment; ask for an allocation of 800 A. Added up machine by machine in [`needs.md`](needs.md#2-electricity): about 186 kVA connected for the #318 lab with the EOS and the Meltio cell, about 318 kVA for ten a day, plus cooling, fans and lights. This replaces an earlier top-down guess of 2,000-3,000 A. Plus a 480-400 V transformer of about 110-150 kVA for the European machines, and 208Y/120 V panels | The VLMs are 208 V three-phase (#53; a used XP 500 lists 8.6 kVA). The rePowder takes 400 V three-phase and 230 V on 32 A plugs, and its optimizer draws up to about 60 A ([install call](../rePowder-BYU-Installation-Details.txt)). The wire EDM is 13 kVA. The EOS M 400-4 is 3 × 50 A, 45 kW peak and 22 kW typical. The Meltio cell is 400 V, 20 kW peak. Trays are up to 3.5 kW each (PR #318 `out/cabling.json`). Ten a day means 3 rePowders and 4 MIDIs (PR #332). **A building that already has the power avoids 40-80 weeks of switchgear and transformer lead time. Every candidate with a stated service has enough in the building; what matters is how much the landlord allocates to our suite ([`needs.md`](needs.md#power)).** In Lehi the city's impact fee is $232k for 2,000 A and $464k for 4,000 A ([§3](#3-renovate-or-build)) |
 | **Argon** | Microbulk or a bulk liquid tank outside, with a vaporizer and piping. 5N (99.999 %) at up to 8 bar for the atomizers | The rePowder, an ultrasonic atomizer using about 10 L/min of noble gas ([AMAZEMET](https://amazemet.com/repowder/)), needs 5N argon at up to 8 bar (install call). Three atomizers, four MIDIs, the EOS and the Meltio cell's three 50 L bottles are past cylinders; PR #332 flags bulk argon as not modelled. Bulk is worth it above about one liquid cylinder a week (Rocky Mountain Air). Local suppliers are in the sites section |
 | **Nitrogen** | An N₂ generator fed by house air (#331), or bulk | Piped to every tray's coupling (PR #318 `notes/services.md`) |
-| **Oxygen-depletion monitoring** | O₂ monitors wherever argon or nitrogen can collect: the powder room, near the gloveboxes, any pit | IFC §5307.2.1 accepts an oxygen-depletion alarm in place of ventilation. CB 154 needed an O₂ detector (#31). A pit under the array would be a low point for argon, and nitrogen fire protection in the units adds to the hazard |
+| **Oxygen-depletion monitoring** | O₂ monitors wherever argon or nitrogen can collect: the powder room, near the gloveboxes, any pit | IFC §5307.2.1 accepts an oxygen-depletion alarm in place of ventilation. CB 154 needed an O₂ detector (#31), and PR #318 now places nine ([`needs.md` §10](needs.md#10-gaps-worth-filling-and-who-to-ask)). A pit under the array would be a low point for argon, and nitrogen fire protection in the units adds to the hazard |
 | **Chilled water** | A central loop, or one chiller per cluster | The rePowder's heat exchanger and the EOS need it; the trays need it through their couplings. #331 sizes a Thermo ThermoFlex 900-class chiller beside each VLM |
 | **Compressed air** | Dry house air at 7 bar or more | The EOS takes 7 bar, 20 m³/h. The rePowder's optimizer takes 6 mm push-fit. The N₂ generator needs 60-125 psig (`out/cabling.json`) |
 | **Exhaust and ventilation** | Ducted exhaust for fume hoods and a downdraft sieving enclosure, local exhaust at the atomizers and printers, matching make-up air, dehumidification and HEPA | About 700-4,200 m³/h of ventilation per VLM, for about 7 kW of heat with everything on (#331). On campus, exhaust was the bottleneck: one building had run out ([#29](https://github.com/vertical-cloud-lab/byu-vcl/issues/29)). CB 154 also took a dehumidifier and HEPA filtration (DAL [#131](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/131), [#127](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/127)). Warehouse roofs often can't carry heavy rooftop units ([BD+C](https://bdcnetwork.com/3-key-considerations-when-converting-warehouse-laboratory?page=12)) |
@@ -282,28 +294,28 @@ purpose-built high bay, or the shorter units in the [table above](#height). The 
 
 | Site | City | Area: building / available (ft²) | Clear | Power | Docks | Zoning | Status, rate | Listing (brokers) | Array fit |
 |---|---|---|---|---|---|---|---|---|---|
-| **Holbrook Industrial Park Bldg 5**, 4866 S Hudson Way (Boyer) | **Lehi** | 247,078 / 247,078, **divisible to ±46,368** | 32' | **4,000 A, 277/480 V, 3-ph** | 40 DH (9×10), 8 GL (14×16) | PC-FLEX | complete, ready for occupancy; rate on request; ESFR; columns 56' × 43'3" | [Crexi](https://www.crexi.com/lease/properties/942551/utah-holbrook-industrial-park-building-5) (Colliers SLC: Tom Freeman, Travis Healey, Jeremy Jensen, Jeremy Terry) | 15 × 9.2 m units, or a pit |
-| Holbrook Bldg 2, 5025 W Hudson Way | Lehi | 109,572 / 29,724 sublease | 32' | 277/480 V, 3-ph | 6 DH, 3 GL | PC-FLEX | rate on request; ESFR; the C&W flyer is gone (HTTP 410), so status unverified | [IndustrialSpaces](https://industrialspaces.net/lehi-ut/warehouse-for-rent/5025-west-hudson-way/33149) (C&W: Tyson Fowler) | 15 × 9.2 m |
+| **Holbrook Industrial Park Bldg 5**, 4866 S Hudson Way (Boyer) | **Lehi** | 247,078 / 247,078, **divisible to ±46,368** | 32' | **4,000 A, 277/480 V, 3-ph** | 40 DH (9×10), 8 GL (14×16) | PC-FLEX | complete, ready for occupancy; rate on request; ESFR; columns 56' × 43'3" | [Crexi](https://www.crexi.com/lease/properties/942551/utah-holbrook-industrial-park-building-5) (Colliers SLC: Tom Freeman, Travis Healey, Jeremy Jensen, Jeremy Terry) | 15 × 9.25 m units, or a pit |
+| Holbrook Bldg 2, 5025 W Hudson Way | Lehi | 109,572 / 29,724 sublease | 32' | 277/480 V, 3-ph | 6 DH, 3 GL | PC-FLEX | rate on request; ESFR; the C&W flyer is gone (HTTP 410), so status unverified | [IndustrialSpaces](https://industrialspaces.net/lehi-ut/warehouse-for-rent/5025-west-hudson-way/33149) (C&W: Tyson Fowler) | 15 × 9.25 m |
 | 4425 N Thanksgiving Way (a sublease) | Lehi | 75,300-80,098 | 26-33' | 2,400 A, 480 V, 3-ph | 3 DH, 2 GL | not stated | NNN sublease; racking included (snippet only) | CityFeet/LoopNet, blocked | 14-19 units |
 | Millplace Park, 305 S 850 E | Lehi | 98,000 / 10,753 | 24' | 3-ph | 2 GL (14×14) | not stated | $1.05/ft²/mo; HVAC in the warehouse; first two months free | [Crexi](https://www.crexi.com/lease/properties/836927/utah-millplace-park) (Colliers: Jarrod Hunt, Lana Howell) | too small alone |
-| Lewis Landing Bldg A, 4170 W 2100 N (Gardner) | Lehi | 86,916 | 32' | not stated | 18 DH, 4 drive-in | "general industrial" (snippet) | no longer advertised on LoopNet | [Zwick](https://www.zwickconstruction.com/lewis-landing) | 15 × 9.2 m |
-| American Fork Industrial Bldg 1, 860 E 930 S | American Fork | 33,020 / 33,020 | 32' | 1,200 A, 277/480 V, 3-ph | 5 DH, 1 GL | not stated | available now; ESFR; 52' × 45' columns | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/american-fork/american-fork-industrial-building-1/) (Newmark Mountain West: Jeffrey Heaton, Lucas Burbank, Ben Richardson) | 15 × 9.2 m |
+| Lewis Landing Bldg A, 4170 W 2100 N (Gardner) | Lehi | 86,916 | 32' | not stated | 18 DH, 4 drive-in | "general industrial" (snippet) | no longer advertised on LoopNet | [Zwick](https://www.zwickconstruction.com/lewis-landing) | 15 × 9.25 m |
+| American Fork Industrial Bldg 1, 860 E 930 S | American Fork | 33,020 / 33,020 | 32' | 1,200 A, 277/480 V, 3-ph | 5 DH, 1 GL | not stated | available now; ESFR; 52' × 45' columns | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/american-fork/american-fork-industrial-building-1/) (Newmark Mountain West: Jeffrey Heaton, Lucas Burbank, Ben Richardson) | 15 × 9.25 m |
 | **Catalyst Business Park Ph. 3, Bldg 6**, 68 E 1600 S | American Fork | 122,381 / 22,447-122,381 | 28-32' | not stated | 30 DH, 4 drive-in | not stated | **under construction, pre-leasing**, so utilities could go in during the build; 56' columns, 50' × 60' bays | [Crexi](https://www.crexi.com/lease/properties/1086826/utah-catalyst-business-park-phase-3) (Colliers: Jarrod Hunt, Andy Blunt, Lana Howell) | 15-18 units |
-| Price American Fork Bldg 1, 860-864 E 1300 S | American Fork | 271,055, divisible to 33,882 | 32' | not stated | 62 DH, 8 GL | not stated | build-to-suit offered on Bldgs 3-4 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/american-fork/price-american-fork-building-1/) (Newmark: Ben Richardson, Kyle Roberts) | 15 × 9.2 m |
-| 310 N Geneva Rd, Bldg 1 | Lindon | 140,986, minimum 31,808 | 32' | 480 V, 3-ph | 28 DH, 4 GL | Light Industrial (a steel plant operates in the zone) | new 2026; ESFR; **6" slab**; 56' × 59' columns | [flyer](https://www.commercialsearch.com/pdfs/8D0138B9-3A81-4551-91CA-0A75594B9D17), [city packet](https://www.utah.gov/pmn/files/1294931.pdf) (Colliers: Jarrod Hunt, Andy Blunt) | 15 × 9.2 m |
-| Pioneer Crossing Industrial, Lazaret Ave | Saratoga Springs | 48,160 (six 8,000 units) | 28' | 480 V, 3-ph, 4-wire | 6 docks, 6 drive-in | HC (Heavy Commercial) | deliverable summer 2026; 90' deep | [Crexi](https://www.crexi.com/lease/properties/989481/utah-pioneer-crossing-industrial-development) (Legend Commercial: Skyler Peterson, Tre Bourdeaux, Parker Taggart, Connor DeBry) | 18 × 8.0 m |
+| Price American Fork Bldg 1, 860-864 E 1300 S | American Fork | 271,055, divisible to 33,882 | 32' | not stated | 62 DH, 8 GL | not stated | build-to-suit offered on Bldgs 3-4 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/american-fork/price-american-fork-building-1/) (Newmark: Ben Richardson, Kyle Roberts) | 15 × 9.25 m |
+| 310 N Geneva Rd, Bldg 1 | Lindon | 140,986, minimum 31,808 | 32' | 480 V, 3-ph | 28 DH, 4 GL | Light Industrial (a steel plant operates in the zone) | new 2026; ESFR; **6" slab**; 56' × 59' columns | [flyer](https://www.commercialsearch.com/pdfs/8D0138B9-3A81-4551-91CA-0A75594B9D17), [city packet](https://www.utah.gov/pmn/files/1294931.pdf) (Colliers: Jarrod Hunt, Andy Blunt) | 15 × 9.25 m |
+| Pioneer Crossing Industrial, Lazaret Ave | Saratoga Springs | 48,160 (six 8,000 units) | 28' | 480 V, 3-ph, 4-wire | 6 docks, 6 drive-in | HC (Heavy Commercial) | deliverable summer 2026; 90' deep | [Crexi](https://www.crexi.com/lease/properties/989481/utah-pioneer-crossing-industrial-development) (Legend Commercial: Skyler Peterson, Tre Bourdeaux, Parker Taggart, Connor DeBry) | 18 × 8.05 m |
 | Northshore Commerce Center, 593-659 N Saratoga Rd | Saratoga Springs | 339,009 / 66,520, from 12,504 | 28-32' | not stated | not stated | not stated | completed 2024; available now | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/saratoga-springs/northshore-commerce-center/) (Colliers) | 15-18 units |
-| Spring Heights Bldg B (flex/R&D), 2559 N Redwood Rd | Saratoga Springs | 53,640, from 2,760 | 18' | not stated | dock and drive-in | not stated | vacant | [Crexi](https://www.crexi.com/lease/properties/837924/utah-redwood-road-at-hardman), [brochure](https://sjpi.com/wp-content/uploads/2023/05/Spring-Heights_Brochure.pdf) (St. John Properties: Scott Gifford, Daniel Thomas) | 5.0 m units at most (32 of them) |
+| Spring Heights Bldg B (flex/R&D), 2559 N Redwood Rd | Saratoga Springs | 53,640, from 2,760 | 18' | not stated | dock and drive-in | not stated | vacant | [Crexi](https://www.crexi.com/lease/properties/837924/utah-redwood-road-at-hardman), [brochure](https://sjpi.com/wp-content/uploads/2023/05/Spring-Heights_Brochure.pdf) (St. John Properties: Scott Gifford, Daniel Thomas) | 4.95 m units at most (32 of them) |
 | **BlendTec Building**, 1206 S 1680 W | Orem | 264,816 / 211,665 | 23' | "heavy power service" | 8 DH, 1 GL | CM | available now; **clean rooms, compressed-air lines, generator**, climate-controlled; turnkey | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/orem/blendtec-building/) (Colliers: Jarrod Hunt, Lana Howell) | larger than needed |
-| **Provo Manufacturing Facility with Yard**, 225 E 900 S | **Provo**, closest to BYU | 155,140 / 107,225, divisible to 25,000 | 15-25' | 1,750 A, 480/277 V, 3-ph | 13 DH, 3 GL | not stated | Class C manufacturing building with a yard | [Crexi](https://www.crexi.com/lease/properties/816137/utah-provo-manufacturing-facility-with-yard) (Newmark Mountain West: Eli Priest, Ben Richardson, Kolby Long) | 20 × 7.1 m under the 25' part, or a pit |
-| Vista Heights Industrial, 3500 S Mountain Vista Pkwy | Provo | 219,870, from 43,974 | 30' | 3,000 A, 3-ph | 8 DH, 10 GL | not stated | available now | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/vista-heights-industrial-1/) (Colliers) | 16 × 8.6 m |
-| Hamilton Commerce Center, 2303 W 500 N | Springville | 192,360, bays of ±21,840 | 32' | not stated | 43 DH, 8 GL | not stated | delivery May 2027; ESFR | [flyer](https://www.hamiltonpartners.com/wp-content/uploads/2026/06/Hamilton-Commerce-Center-Springville.pdf) (Colliers) | 15 × 9.2 m |
-| **Center Street Industrial**, 168 N 1750 W | Springville | 327,184 build-to-suit, from 81,796 | **36'** | 2,000 A, 277/480 V, 3-ph | 90 DH, 4 GL | not stated | vacant; **7" reinforced slab** | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/springville/colmeana-springville/) (Newmark) | 13 × 10.5 m |
+| **Provo Manufacturing Facility with Yard**, 225 E 900 S | **Provo**, closest to BYU | 155,140 / 107,225, divisible to 25,000 | 15-25' | 1,750 A, 480/277 V, 3-ph | 13 DH, 3 GL | not stated | Class C manufacturing building with a yard | [Crexi](https://www.crexi.com/lease/properties/816137/utah-provo-manufacturing-facility-with-yard) (Newmark Mountain West: Eli Priest, Ben Richardson, Kolby Long) | 20 × 7.15 m under the 25' part, or a pit |
+| Vista Heights Industrial, 3500 S Mountain Vista Pkwy | Provo | 219,870, from 43,974 | 30' | 3,000 A, 3-ph | 8 DH, 10 GL | not stated | available now | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/vista-heights-industrial-1/) (Colliers) | 16 × 8.65 m |
+| Hamilton Commerce Center, 2303 W 500 N | Springville | 192,360, bays of ±21,840 | 32' | not stated | 43 DH, 8 GL | not stated | delivery May 2027; ESFR | [flyer](https://www.hamiltonpartners.com/wp-content/uploads/2026/06/Hamilton-Commerce-Center-Springville.pdf) (Colliers) | 15 × 9.25 m |
+| **Center Street Industrial**, 168 N 1750 W | Springville | 327,184 build-to-suit, from 81,796 | **36'** | 2,000 A, 277/480 V, 3-ph | 90 DH, 4 GL | not stated | vacant; **7" reinforced slab** | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/springville/colmeana-springville/) (Newmark) | 13 × 10.45 m |
 | **Global Logistics HQ**, 2100 N 700 W | Spanish Fork | 1.9M in 8-13 buildings; Bldg 2 from 26,060 | 32-36' | 4,000 A, 480 V, 3-ph | 83 DH | not stated | pre-leasing; $7.50-8.00/ft²/yr NNN (snippet) | [Crexi](https://www.crexi.com/lease/properties/771339/utah-global-logistics-headquarters-bldgs-1---8), [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/spanish-fork/global-logistics-headquarters-9/) (Colliers) | 13-15 units |
-| El Tenedor Logistics Center, 1401 N 300 W | Spanish Fork | 800,766 in 2 buildings | 32-36' | 3,000 A (snippet) | 43 DH, 8 drive-in | not stated | Bldg C at 36' available 2027-01-01 (snippet) | [Crexi](https://www.crexi.com/lease/properties/676904/utah-el-tenedor-logistics-center-phase-1) (Newmark: Ben Richardson, Kyle Roberts, Jeff Heaton, Kolby Long) | 13 × 10.5 m |
-| Mountain Point Business Center Bldg 3, 860 W 14600 S | Bluffdale (Point of the Mountain) | 100,534 / 27,081, from 9,158 | **36'** | 2,400 A, 480/277 V, 3-ph | 4 DH, 3 GL | not stated | under construction (2026); 56' × 58' columns | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/bluffdale/mountain-point-business-center-building-3-for-lease/) (Colliers: Freeman, Healey, Jensen, Terry) | 13 × 10.5 m |
-| **Axia Business Park**, 15897 S Axia Dr | Herriman | ~232,000 / 49,942, from 10,234 | **36'** | **4,000 A, 480 V, 3-ph** | 30 DH, 6 drive-in | **M1 Light Industrial** | available now; 6" reinforced slab | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/herriman/axia-business-park/) (Colliers) | 13 × 10.5 m |
-| Lone Peak Business Park "Fuji", 301 W Lifescience Way | Draper | 52,308, from 8,661 | 28' | 1,200 A, 277/480 V, 3-ph | 12 DH, 6 GL | not stated | available 2026-10-01; ESFR | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/draper/lone-peak-business-park-fuji/) (Newmark) | 18 × 8.0 m |
+| El Tenedor Logistics Center, 1401 N 300 W | Spanish Fork | 800,766 in 2 buildings | 32-36' | 3,000 A (snippet) | 43 DH, 8 drive-in | not stated | Bldg C at 36' available 2027-01-01 (snippet) | [Crexi](https://www.crexi.com/lease/properties/676904/utah-el-tenedor-logistics-center-phase-1) (Newmark: Ben Richardson, Kyle Roberts, Jeff Heaton, Kolby Long) | 13 × 10.45 m |
+| Mountain Point Business Center Bldg 3, 860 W 14600 S | Bluffdale (Point of the Mountain) | 100,534 / 27,081, from 9,158 | **36'** | 2,400 A, 480/277 V, 3-ph | 4 DH, 3 GL | not stated | under construction (2026); 56' × 58' columns | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/bluffdale/mountain-point-business-center-building-3-for-lease/) (Colliers: Freeman, Healey, Jensen, Terry) | 13 × 10.45 m |
+| **Axia Business Park**, 15897 S Axia Dr | Herriman | ~232,000 / 49,942, from 10,234 | **36'** | **4,000 A, 480 V, 3-ph** | 30 DH, 6 drive-in | **M1 Light Industrial** | available now; 6" reinforced slab | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/herriman/axia-business-park/) (Colliers) | 13 × 10.45 m |
+| Lone Peak Business Park "Fuji", 301 W Lifescience Way | Draper | 52,308, from 8,661 | 28' | 1,200 A, 277/480 V, 3-ph | 12 DH, 6 GL | not stated | available 2026-10-01; ESFR | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/draper/lone-peak-business-park-fuji/) (Newmark) | 18 × 8.05 m |
 
 ### For sale (to own, and later build on)
 
@@ -436,7 +448,7 @@ estimates for a mix of lab and high-bay space that isn't defined yet, so the ran
     Medium-voltage switchgear runs 52-80 weeks and pad-mount transformers 40-65 weeks
     ([Terrapin, 2026](https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026), a contractor's
     figures, also cited by [Foley](https://www.foley.com/insights/publications/2026/09/the-grids-bottleneck-isnt-just-money-its-materials/)).
-  - **So a building that already has the power in is worth a lot.** The lab needs about 350-600 A at 480 V ([`needs.md`](needs.md#2-electricity)), so any building with 1,200 A or more has it, if the landlord allocates it to our suite.
+  - **So a building that already has the power in is worth a lot.** The lab needs about 350-600 A at 480 V, or 390-640 A with PR #318's safety equipment ([`needs.md`](needs.md#2-electricity)), so any building with 1,200 A or more has it, if the landlord allocates it to our suite.
 - **Electricity prices.** Lehi City Power's commercial demand rate is $29/month + 6.97¢/kWh + $9.00/kW
   ([2027 fee schedule](https://www.lehi-ut.gov/media/cringa52/2027-fee-schedule-approved.pdf)). Rocky Mountain Power's
   Schedule 8 (1,000 kW and over) is in [its tariff](https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/utah/rates/008_Large_General_Service_1_000_kW_and_Over_Distribution_Voltage.pdf).
