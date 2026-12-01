@@ -1,0 +1,21 @@
+item	count	area_or_scene_mm	mounting	utilities	notes
+gallery glazing	1 wall, about 6.0 x 2.74 m	x -13000; y -6900 to -900; z 0 to 2740 (the lab's west wall, behind rack W, across the aisle's west end); the gallery room itself outside it, about x -16000 to -13000	storefront frame in the wall, with one staff door	none	safety glazing (IBC 2406.4.3); fire-rated if the wall is a fire barrier (ask)
+rack W shelves taken out	2 bays	x -12800 to -11800; y -5400 to -2400; z 0 to 2740	remove shelves and beams; keep the uprights	none	opens the view down the aisle; the ABC extinguisher on rack W's upright at the aisle's axis stays
+gallery screen (optional)	1	gallery wall, about x -14500, y -6950, z 1500	wall	120 V, network	the dashboard and the VLMs' stream cameras
+viewing bay	1, 4.5 x 3.0 m	x 1900 to 6400; y -12800 to -9800	floor area	none	no dock, turning circle, lane or charger within 3 m; 1.5 m from the machining cell; 1.0 m from the wire EDM and the Meltio cell; outside every powder zone
+visitor door	1	x 4150, y -12900 (south wall), centred on the bay	door with a vision panel and a closer	optional access control	swings outward if the lab is a Group H room (IBC 1010.1.2.1)
+bay stanchions, black/yellow retractable belt, 10 ft	6 posts (5 used, 1 spare)	posts at (1900,-12800), (1900,-9800), (4150,-9800), (6400,-9800), (6400,-12800)	floor-standing, concrete-filled bases	none	belts: west, north (two), east; the wall closes the south side
+yellow floor line, 3 in	about 17 m	the bay's edge (15 m) and the door to the bay	floor tape	none	1910.176(a), 1910.144(a)(3)
+MiR forbidden zone	1	x 1400 to 6900; y -12900 to -9300	the fleet's map (software)	none	the bay plus 0.5 m
+visitor PPE station	1	corridor side of the visitor door: x 2600 to 3900, y -13300 to -12950	wall: glasses dispenser (32 pairs), cover and hair-tie dispenser, 48 in coat rack (12 coats); 48 in bench below	none	visitors only; #452's staff gowning stations are elsewhere
+PPE station bins	3	corridor side, exit side of the door: x 4500 to 5500, y -13300 to -12950	floor	none	used covers, coat hamper, tray for used glasses
+tour beacon, red/green stack light with key switch	1	over the visitor door, corridor side: x 4150, y -12950, z 2400	wall	24 V DC; the fleet's status over the network	shows state only; not a safety device
+sign: visitors must sign in, escort required	1	the visitor entrance (building)	wall	none	ANSI Z535.2 NOTICE
+sign: this lab is livestreamed	1	the visitor entrance or the gallery	wall	none	ANSI Z535.2 NOTICE
+sign: PPE and dress code required	1	visitor door, corridor side: x 3500, y -12950, z 1500	wall	none	mandatory-action sign with ISO 7010 eye-protection and footwear symbols
+sign: authorized staff and escorted visitors only	1	on the visitor door, z 1500	door	none	ANSI Z535.2 NOTICE
+sign: automated robots beyond this rail	2	on the stanchions at (1900,-9800) and (6400,-9800)	stanchion sign holder	none	ANSI Z535.2 CAUTION
+floor sign: stay inside the yellow line	2	inside the bay, near (2600,-10300) and (5700,-10300)	floor	none	
+tour route on the evacuation map	1	gallery wall	wall	none	drawn on #467's evacuation map
+sign-in point	1	the visitor entrance (building)	tabletop	120 V and Wi-Fi if a tablet	paper log first; the log is personal data and stays private
+briefing card, laminated	3	gallery, PPE station, escort	loose or wall pocket	none	the nine points in visitors.md section 6
