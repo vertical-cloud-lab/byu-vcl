@@ -1073,7 +1073,10 @@ Elements and ranges (Al, Si, Cu, Ni, Fe, Mg, Li, Ce) **[to confirm]**; volume (h
 G1902: 20 gpm shower and 0.4 gpm eyewash at once, 1-1/4 in NPT top inlet at 30 psi, showerhead underside 84 in up, eyewash heads 37.5 in, pull rod 65.5 in, 9 in floor flange (spec sheet rev. 0615). Each needs **tempered water at 60-100 °F**: one shower's 15 minutes is 300 gal at 85 °F, about 117 gal of it 140 °F water, from a dedicated heater (section 35), and a floor drain under each (*ours*: 1,100 L near metal powder).
 
 ### 3. Contact
-Not looked up (2026-12-01): **to find**. The docs name resellers only: WebstaurantStore (list prices; its own price shows only in the cart, about 10 % lower) and Global Industrial.
+- **Guardian Equipment** (Chicago): customer service **312-447-8100**, `customerservice@gesafety.com` (parts, service, pricing), purchase orders `orders@gesafety.com` (fax 312-447-8101); form <https://www.gesafety.com/contact/contact.shtml> (verified: <https://www.gesafety.com/contact/customer-service.shtml>, 2026-12-01).
+- **No Utah distributor is published.** Guardian sells factory-direct by region: Utah is in its Northwest plumbing region and its West safety region, each with one factory sales manager (<https://www.gesafety.com/contact/regional_plumbing.shtml>, <https://www.gesafety.com/contact/regional_safety.shtml>; verified, 2026-12-01, names not copied). Ask customer service for the Utah stocking distributor, or the regional manager for a quote on several units.
+- **The Pure Flow 1000 fallback is now PIP's,** sold as the Fendall Pure Flow 1000: Honeywell's US PPE pages redirect to PIP. Sales form <https://campaign.pipglobal.com/fendall-pure-flow-1000> (partial: PIP's US site answered 403, so its phones, +1 855 284 6800 and (518) 861-0133, come from search snippets, 2026-12-01).
+- Resellers in the docs: WebstaurantStore (list prices; its own price shows only in the cart, about 10 % lower) and Global Industrial.
 
 ### 4. Open questions
 The G6040's flow at three units; the AP275-705's contacts into the on-call alarms; whether the G5022 counts as an eyewash on a hand sink (Guardian rates two-head units "as both an eyewash and a drench hose"); yearly inspection and mixing-valve service as Guardian says; the lead time, and a distributor in Utah.
@@ -1082,7 +1085,7 @@ The G6040's flow at three units; the AP275-705's contacts into the on-call alarm
 3 units on 1-1/4 in tempered water, plumbed down from the roof steel, never over powder; weekly activation (about 5 min a unit); one person on the day shift, lights-out at night.
 
 ### 6. Draft email
-> **To:** Guardian Equipment, or its Utah distributor **[to find]**
+> **To:** Guardian Equipment customer service (`customerservice@gesafety.com`, 312-447-8100), for the West-region sales manager or a Utah stocking distributor
 > **Subject:** Quote: 3 × G1902 with G6040 valves and AP275-705 flow alarms, 2 × G5022 with G6020 valves, 1 × G5025, BYU
 >
 > Hello, please quote three G1902 combination units with G6040 mixing valves in cabinets and AP275-705 flow alarms, two G5022 deck drench hoses with G6020 valves, and one G5025 drench hose, academic price, delivered to Provo, UT. Please give the lead time, the inspection and valve-service schedule, spares with prices, a service-contract price and the response time to Provo, and a Utah distributor. [name, email **[to confirm]**]
@@ -1109,7 +1112,9 @@ The G6040's flow at three units; the AP275-705's contacts into the on-call alarm
 B570: 35 × 13 × 8 in (the 35 in includes the hose coil), 53 lb shipping, 195 psig, 3-6 ft range, 24 s. 680R: 52 × 28 × 45 in, 444 lb shipping, argon-driven at 125 psi, 25 ft hose. B456: 4-A:80-B:C, 20 × 7.75 × 5 in. Heights to NFPA 10 6.1.3.8.
 
 ### 3. Contact
-Amerex: **to find**. Resellers in the docs: Grainger, Fire Supply Depot, Tiger Medical, All Security Equipment, absupply.net, Webstaurant. Associated Fire Protection (Salt Lake City): **to find**.
+- **Amerex** (Trussville, AL): **205-655-3271**; form <https://amerex-fire.com/about/contact-us> (Customer Service, Industrial Systems Sales); no email published (verified, 2026-12-01). Amerex sells through distributors; its locator (<https://amerex-fire.com/distributors/find-a-distributor>) shows results only after a name-and-email form, which was not filled in.
+- **Associated Fire Protection, Inc.:** its Utah office is at **404 W 6110 S, Murray, UT 84107**, about 40 mi from Provo (the docs say Salt Lake City): **801-973-4306** (Mon-Fri 8:00-4:30), `info@associatedfire.com`; service requests <https://www.associatedfire.com/schedule-appointment/> (verified: <https://www.associatedfire.com/contact-salt-lake-city-ut/>, 2026-12-01). Its own page says it distributes Amerex, Ansul, Badger, Buckeye and Kidde (<https://www.associatedfire.com/fire-protection-services/fire-equipment/>), so it can quote the units as well as service them. Whether it services Class D and wheeled units, and its price a unit, are to ask.
+- The 50 lb pail is listed by its reseller as Brooks 50DPAIL: confirm with Amerex or Associated that it is Amerex Super D. Other resellers in the docs: Grainger, Fire Supply Depot, Tiger Medical, All Security Equipment, absupply.net, Webstaurant.
 
 ### 4. Open questions
 Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a B570 ride vertical in an 811 on a MiR250 that accelerates at 0.3 m/s² and turns on the spot? The 680R's real cylinder sizes. Who services wheeled and Class D units in Utah, and at what price a unit a year.
@@ -1118,7 +1123,7 @@ Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a
 9 Class D + 2 wheeled + 4 ABC; two units ride mobile robots; aluminium and copper alloy powders; no water, no CO₂ on the powder.
 
 ### 6. Draft email
-> **To:** Amerex (contact **[to find]**), copy Associated Fire Protection (Salt Lake City)
+> **To:** Associated Fire Protection, Murray, UT (`info@associatedfire.com`, 801-973-4306), an Amerex distributor; copy Amerex customer service (205-655-3271, web form)
 > **Subject:** Class D for aluminium powder: 9 × B570, 2 × 680R, 2 × 811, 4 × B456, and annual service, BYU
 >
 > Hello, please quote nine B570s, two 680Rs, two 811 brackets, two 50 lb Super D pails and four B456s, academic price, and an annual service price in Utah. Is Super D listed for aluminium powder, and may a B570 ride vertical in an 811 on a mobile robot? [name, email **[to confirm]**]
@@ -1140,7 +1145,8 @@ Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a
 99028: zirconium-oxide sensor, over 10 years' life, 10-30 ft cable, two relays and a fault relay, 90 dB horn, 4-20 mA, 24 VDC. The sensor goes 12 in up for argon (PureAire's lowest), at 5 ft for nitrogen.
 
 ### 3. Contact
-**To find** (the docs link only PureAire's product pages).
+- **PureAire Monitoring Systems** (Lake Zurich, IL): **1-888-788-8050** and 1-847-726-6000, `info@pureaire.net`, form <https://www.pureairemonitoring.com/request-information/> (verified, 2026-12-01).
+- It sells direct by territory: Utah is in its in-house Rockies territory, with no Utah distributor listed (<https://www.pureairemonitoring.com/map-page/>, "as of August 26, 2026"; verified 2026-12-01, the rep's name not copied).
 
 ### 4. Open questions
 The sensor head's size, and a mounting height for argon (`notes/safety.md`); a central panel and alarms at the entrances instead of standalone units; a strobe colour apart from the hydrogen alarms' amber; the MPS head's "zero calibration" and "15+ years" claims, its listing (UL 2075 or FM 6320) and a bump test at 36 ft; calibration intervals.
@@ -1149,7 +1155,7 @@ The sensor head's size, and a mounting height for argon (`notes/safety.md`); a c
 Argon (5N) and nitrogen in a lab with a 36 ft roof; 8-9 monitors, one inside a Shuttle; the alarms reach an on-call person.
 
 ### 6. Draft email
-> **To:** PureAire **[contact to find]**
+> **To:** PureAire (`info@pureaire.net`, 1-888-788-8050), for the Rockies territory
 > **Subject:** Quote: 9 × 99028 O₂ monitors with 42002 strobes, and 98001 MPS hydrogen heads, BYU
 >
 > Hello, please quote nine 99028 monitors with 42002 horn/strobes, and six 98001 MPS LEL heads for hydrogen at a 36 ft roof deck, academic price. Please give the sensor head's size, the mounting height you advise for argon, the 98001's listing, the PM schedule (calibration and bump tests), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
@@ -1179,7 +1185,15 @@ All **recommended**, none found to be required (the fire marshal may require it 
 Setpoints: early 400 ppm for 5 minutes (Shuttle ppm heads), warning 10 % LEL (4,000 ppm), alarm 25 % LEL (10,000 ppm; IFC §916.8), fault. Alarms latch. Interlocks by relay, locally: water shut, docking stopped, exhaust to full, power to the alarming Shuttle cut from outside it (`hydrogen-detection.md` §6).
 
 ### 3. Contact
-**To find** for every maker. Sellers in the docs: Keep Supply, Kele, Building Controls Group, Zoro, absupply.net, Gas Detectors USA, Sensidyne.
+- **CTI (Calibration Technologies)**, Columbia, MO: **866-394-5861**, `sales@ctigas.com`, quote form <https://ctigas.com/quote-request/> (verified: <https://ctigas.com/contact-cti/>, 2026-12-01). No Utah rep is published: factory-direct.
+- **ACI (Automation Components Inc.)**, Middleton, WI: **1-888-967-5224**, form <https://www.workaci.com/contact-us>, no email published. Its locator lists **Utah distributors:** Building Controls & Solutions and Relevant Solutions, 3186 S. Washington St., Salt Lake City, **801-214-3300** (Relevant Solutions also in St George, (435) 319-8620), and RSP Supply, North Salt Lake, (801) 532-2706 (verified: <https://www.workaci.com/resources/distributor-locator?location=101>, 2026-12-01).
+- **Macurco** (now a DwyerOmega brand), Sioux Falls, SD: **1-877-367-7891**, `Macurco_info@dwyeromega.com`, form <https://macurco.com/contact/> (verified, 2026-12-01). It publishes no Utah rep: the form or the phone connects you to the local distributor.
+- **Honeywell, VESDA** (Xtralis Americas): **(800) 229-4434**, `customerservice@xtralis.com`, sales form <https://xtralis.com/page/1176/request-information> (verified, 2026-12-01). VESDA is sold through certified dealers, whose list isn't published: ask for the Utah one.
+- **Honeywell gas detection** (the Touchpoint Plus): sales form <https://automation.honeywell.com/us/en/contact-us/detection-measurement-control/gas-detection> (verified, 2026-12-01); +1 800 538 0363 and `detectgas@honeywell.com` come from a Honeywell brochure dated 12/2020, so confirm them. Its partner locator is a JavaScript map that showed no Utah result.
+- **RLE Technologies**, now **Parameter** after merging with Cellwatch, Fort Collins, CO: **(800) 518-1519**, `sales@parameter-tech.com`, form <https://parameter-tech.com/contact/> (verified, 2026-12-01). No Utah partner is published.
+- **ASCO** (Emerson Discrete Automation): sales form <https://cloud.emersondiscreteautomation.com/contact-sales>, support form <https://discreteautomation.emerson.com/services-support/contact-support>, Emerson's general line +1 888 889 9170 (partial: 1-800-972-2726 appears only in search snippets of older brochures, and the distributor locator needs an interactive search, 2026-12-01). The docs price the valve at Zoro.
+- **Calibration gas:** Portagas is now sold through **Linde Direct**: **1-800-225-8247**, `lindedirect@linde.com`, quote form <https://www.lindedirect.com/request-a-quote>; Linde's **Provo** store is at 1211 S Industrial Parkway, **(801) 374-2556** (verified, 2026-12-01; whether it stocks Portagas wasn't checked). **Sensidyne**, St. Petersburg, FL: **800-451-9444**, `info@sensidyne.com`; its Utah partner for fixed gas detection is **FLW** (888-267-6280) (verified: <https://sensidyne.com/about-us/distributors/>, 2026-12-01).
+- Other sellers in the docs: Keep Supply, Kele, Building Controls Group, Zoro, absupply.net, Gas Detectors USA.
 
 ### 4. Open questions
 Listing (UL 2075 or FM 6310/6320) and Class I, Division 2, Group B where needed; hydrogen calibration intervals and remote calibration through a tube at 36 ft; the electrochemical cell's humidity rating for dry Utah winters; Modbus or BACnet to the dashboard; standby power or a trouble signal (IFC §916.5); a supervisory signal through the fire alarm, if the fire marshal approves (§916.10).
@@ -1188,7 +1202,7 @@ Listing (UL 2075 or FM 6310/6320) and Class I, Division 2, Group B where needed;
 A 36 ft high bay, two 9.15 m Shuttles (13 of 10.5 m in PR #344's array) holding powder and chilled water, 4-9 roof heads, 2 Shuttle heads, one controller, horns at each zone and entrance.
 
 ### 6. Draft email
-> **To:** a gas-detection distributor for CTI, ACI and Macurco **[to find]**
+> **To:** ACI's Utah distributor (Building Controls & Solutions or Relevant Solutions, Salt Lake City, 801-214-3300); CTI (`sales@ctigas.com`) and Macurco (`Macurco_info@dwyeromega.com`) for their heads
 > **Subject:** Budgetary quote: hydrogen detection at a 36 ft roof and inside two storage lifts, with leak interlocks, BYU
 >
 > Hello, please quote 6 roof-deck %LEL hydrogen heads, 2 ppm heads, a controller with relays and Modbus, 4 amber horn/strobes, an entrance monitor, leak sensing for two units and calibration gas, installed if you install. Please give listings, the PM schedule (calibration intervals, and remote calibration at 36 ft), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
