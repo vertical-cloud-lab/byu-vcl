@@ -1,6 +1,8 @@
 // Renders docs/lab-tour/{overview.png, floorplan.png, tour.mp4, capture.mp4, capture.gif} from scene/
 // with headless Chrome.
 //   npm ci && node render.mjs [overview] [plan] [tour] [capture]     (no argument: all four)
+//   node render.mjs populate  the empty room filled object by object from populate/inventory.json: populate/populate.mp4,
+//                             populate/populate.gif and the stills populate/{full,empty,plan,assets}.png (populate/README.md)
 //   node render.mjs recon     the reconstruction from the two-phone walk: recon_overview.png, recon_plan.png,
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
@@ -21,7 +23,7 @@ const CAPTURE_FPS = Number(process.env.CAPTURE_FPS || 20);
 const want = process.argv.slice(2);
 const doit = (k) => want.length === 0 || want.includes(k);
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
   const p = path.normalize(decodeURIComponent(req.url.split('?')[0]));
   const f = path.join(ROOT, p);
@@ -137,6 +139,28 @@ if (want.includes('recon')) { // opt-in: needs recon/cloud.ply and recon/path.js
   execFileSync(FFMPEG, [...input, '-t', '20', '-vf', 'fps=6,scale=560:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'recon_tour.gif')]);
   console.log(`recon_tour.mp4, recon_tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+}
+if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/fetch_assets.sh) and populate/inventory.json
+  const POP = BASE.replace('index.html', 'populate.html');
+  const PD = path.join(ROOT, 'populate');
+  for (const [mode, file] of [['full', 'full.png'], ['empty', 'empty.png'], ['plan', 'plan.png'], ['lineup', 'assets.png']]) {
+    const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    p.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
+    await p.goto(`${POP}?mode=${mode}${mode === 'lineup' ? '&cols=12' : ''}`);
+    await p.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
+    await p.screenshot({ path: path.join(PD, file) });
+    await p.close();
+    console.log(`populate/${file}`);
+  }
+  const PFPS = Number(process.env.POP_FPS || 30);
+  const dir = path.join(ROOT, 'frames', 'populate');
+  const t0 = await frames('populate', undefined, PFPS, dir, POP);
+  const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.png')];
+  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(PD, 'populate.mp4')]);
+  // GIF: the whole run at 6 fps, 720 px wide, 128 colours (about 8 MB)
+  execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+    + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(PD, 'populate.gif')]);
+  console.log(`populate/populate.mp4, populate/populate.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 await browser.close();
 server.close();

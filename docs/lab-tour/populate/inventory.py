@@ -101,7 +101,7 @@ fx('Built-in L-desk, run A, with open shelves', kind='wallDesk', opts=dict(w=9.1
 fx('Built-in L-desk, run B', kind='wallDesk', opts=dict(w=7.85 * F, d=2.625 * F, h=DESK_H), x=15.1 * F + 7.85 * F / 2, y=L - 2.625 * F / 2, facing='up')
 fx('Pass-through shutter', kind='shutter', opts=dict(w=1.17, h=1.04, y=DESK_H + 0.15, frameW=1.3, hood=0.4, ledge=0.2), x=21.1 * F, y=L - 0.02, facing='up')
 fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=2.2, h=1.15), x=W - 0.012, y=18.95 * F, elev=0.95, facing='left')
-fx('Whiteboard "Robot Arm Workflow", on CB158', kind='wallBoard', opts=dict(w=1.8, h=1.15), x=X158 + 0.012, y=7.05, elev=0.95, facing='right')
+fx('Whiteboard "Robot Arm Workflow", on CB158 above the AprilTag bench', kind='wallBoard', opts=dict(w=1.5, h=1.0), x=1.85, y=Y158 - 0.012, elev=1.02, facing='up')
 fx('Chilled-water and power drops', kind='wallPipes', opts=dict(h=3.4, y0=1.62), x=6.3 * F, y=0.0)
 fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 - 0.11, y=11.0 * F, elev=1.25, facing='left')
 fx('Paper-towel dispenser by the entrance', kind='towelDispenser', x=W - 0.11, y=2.9 * F, elev=1.25, facing='left')
@@ -115,7 +115,7 @@ fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.
 
 # ============================================================================ 1. the atomizer enclosure
 g = group('enclosure', 'The atomizer enclosure', '14 × 10.3 × 9 ft galvanized booth, two strip doors at the free corner',
-          cam=[6.6, 4.6, 6.0], at=[1.9, 0.7, 1.4], fov=44, drift=8)
+          cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
 add(g, 'Atomizer enclosure, 14 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
 add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder.glb', up='z', x=7.15 * F, y=1.65 * F, src='lab', label=True, seq=-9, ev='t0317_A, t0341_A',
     tint={'cabinet': '#2338b5', 'hmi screen': '#0e1a2b'})
@@ -184,7 +184,7 @@ add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=di
 add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F, y=9.85 * F, elev=2.59, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
 
 # ============================================================================ 2. the PiPER corner
-g = group('piper', 'The PiPER corner', 'Arm cell on its pine table, the H2D, and the AprilTag bench', cam=[4.3, 3.2, 7.2], at=[1.25, 0.8, 4.45], fov=46, drift=10)
+g = group('piper', 'The PiPER corner', 'Arm cell on its pine table, the H2D, and the AprilTag bench', cam=[4.7, 2.9, 4.9], at=[1.3, 0.85, 4.45], fov=50, drift=-10)
 cell = S(2.1 * F, 15.95 * F, 1.22, 1.22, 0.78, 'right')
 add(g, 'Pine X-leg table under the cell', kind='pineTable', opts=dict(w=1.22, d=1.22, h=0.76), x=cell.x, y=cell.y, facing='right', src='tour', ev='t0429_A, t0457_A')
 add(g, 'Plywood top', kind='bin', opts=dict(w=1.22, d=1.22, h=0.019, m='plywood'), x=cell.x, y=cell.y, elev=0.76, facing='right', src='tour', ev='t0457_A')
@@ -206,23 +206,28 @@ for k, (dz, r) in enumerate([(0.62, -135), (-0.62, -45)]):
     on(g, cell, 0.61, dz, f'Cell camera {k + 1} (Pi camera on its post)', elev=0.78 + 1.18, kind='camera', opts=dict(cone=0.0, fov=90, tilt=-30), rot=r, src='tour', wall=True, ev='robot-arms#38')
     on(g, cell, 0.5, dz * 0.8, f'Pi 5 for cell camera {k + 1}', kind='pi', src='tour', ev='robot-arms#38')
 on(g, cell, 0.6, 0.6, 'Yellow E-stop on the front-right leg', elev=0.45, kind='bin', opts=dict(w=0.08, d=0.08, h=0.08, m='yellow'), src='tour', wall=True, ev='t0457_A')
-h2b = S(1.92, 4.0, 1.29, 0.68, 0.91, 'down', rot=180)
-add(g, 'Black-top bench with wood cabinet (H2D bench)', kind='labBench', opts=dict(w=1.29, d=0.68, h=0.91, base='woodCab'), x=h2b.x, y=h2b.y, facing='up', src='tour', ev='t0413_A, t0417_A')
-on(g, h2b, 0.25, 0.0, 'Bambu Lab H2D "Théoden"', glb='h2d.glb', up='z', src='lab', label=True, ev='t0417_A, t0425_A: the H2D is in CB154 now',
+# measured in the corner stretch (control points: the pillar's two edges, the cell's E-stop leg and front post): the
+# bench's left end is just right of the pillar and its front about 0.8 m off the enclosure face
+h2b = S(2.565, 3.6, 1.29, 0.68, 0.91, 'down')
+add(g, 'Black-top bench with wood cabinet (H2D bench)', kind='labBench', opts=dict(w=1.29, d=0.68, h=0.91, base='woodCab'), x=h2b.x, y=h2b.y, src='tour', ev='t0413_A, t0415_B, t0417_A')
+on(g, h2b, -0.27, -0.03, 'Bambu Lab H2D "Théoden"', glb='h2d.glb', up='z', src='lab', label=True, ev='t0417_A, t0425_A: the H2D is in CB154 now',
    tint={'frame': '#2a2d31', 'front strip': '#c5cad0', 'door glass': '#1d2630'})
-on(g, h2b, 0.25, 0.0, 'AMS 2 Pro on the H2D', elev=0.91 + 0.626, kind='amsTop', opts=dict(w=0.38, d=0.27, h=0.2), ev='t0425_A')
+on(g, h2b, -0.27, -0.03, 'AMS 2 Pro on the H2D', elev=0.91 + 0.626, kind='amsTop', opts=dict(w=0.38, d=0.27, h=0.2), ev='t0425_A')
 for u, v, nm, spec in [
-    (-0.3, 0.05, 'White printed stand, blue tape', dict(kind='printedPart', opts=dict(w=0.18, d=0.16, h=0.2, color='#f4f4f2', kind='stand'))),
-    (-0.45, 0.2, 'Bambu accessory box', B(0.14, 0.12, 0.08, '#f4f4f2', label='#e8772e')),
-    (-0.2, 0.22, 'Bambu accessory box, flat', B(0.2, 0.14, 0.05, '#f4f4f2', label='#e8772e')),
-    (-0.55, -0.1, 'White box', B(0.09, 0.09, 0.09, '#f4f4f2')),
-    (-0.05, 0.27, 'Red-handled cutters', dict(kind='tool', opts=dict(kind='pliers', color='#c0262d', l=0.16))),
+    (0.1, 0.05, 'White printed stand, blue tape', dict(kind='printedPart', opts=dict(w=0.18, d=0.16, h=0.2, color='#f4f4f2', kind='stand'))),
+    (0.3, 0.2, 'Bambu accessory box', B(0.14, 0.12, 0.08, '#f4f4f2', label='#e8772e')),
+    (0.42, 0.0, 'Bambu accessory box, flat', B(0.2, 0.14, 0.05, '#f4f4f2', label='#e8772e')),
+    (0.55, -0.15, 'White box', B(0.09, 0.09, 0.09, '#f4f4f2')),
+    (0.22, 0.27, 'Red-handled cutters', dict(kind='tool', opts=dict(kind='pliers', color='#c0262d', l=0.16))),
 ]:
     on(g, h2b, u, v, nm, ev='t0417_A', **spec)
-add(g, 'Tall carton beside the H2D bench', **B(0.42, 0.42, 1.02), x=2.72, y=3.95, rot=5, ev='t0417_A')
-add(g, 'Blue storage tote', kind='tote', opts=dict(w=0.42, d=0.4, h=0.4, color='#2f6fbf', lid=True), x=1.15, y=3.62, rot=10, ev='t0421_A, t0425_A')
-add(g, 'Small translucent bin', kind='trashCan', opts=dict(d=0.25, h=0.3, color='#dfe6ee', bag=None, square=True), x=2.3, y=4.62, ev='t0433_A')
-add(g, 'Black step stool', kind='sideTable', opts=dict(w=0.42, d=0.32, h=0.42, top='#1f2226'), x=2.45, y=4.95, rot=15, ev='t0433_A, t0469_A')
+add(g, 'Tall carton beside the H2D bench', **B(0.42, 0.42, 1.02), x=3.45, y=3.62, rot=5, ev='t0417_A, t0419_B')
+add(g, 'Blue two-drawer cabinet', kind='fileCabinet', opts=dict(w=0.38, d=0.45, h=0.72), x=1.45, y=3.95, facing='right', ev='t0415_B, t0419_B, t0427_B')
+add(g, 'Black gloves on the blue cabinet', kind='bag', opts=dict(w=0.2, d=0.15, h=0.06, color='#1f2226', opacity=1), x=1.45, y=3.95, elev=0.72, ev='t0477_A')
+add(g, 'Carton of blue printed parts (floor)', **B(0.35, 0.3, 0.2, open=True), x=1.8, y=4.75, rot=-15, ev='t0477_A, t0479_B')
+add(g, 'Small translucent bin', kind='trashCan', opts=dict(d=0.25, h=0.3, color='#dfe6ee', bag=None, square=True), x=1.72, y=4.3, ev='t0415_B, t0433_A')
+add(g, 'Black step stool', kind='sideTable', opts=dict(w=0.42, d=0.32, h=0.42, top='#1f2226'), x=2.0, y=4.5, rot=15, ev='t0415_B, t0469_A')
+add(g, 'Black power supply on the conduit', kind='caseBox', opts=dict(w=0.16, d=0.1, h=0.28, handle=False), x=3.05, y=BY + 0.08, elev=1.35, wall=True, ev='t0423_B')
 atb = S(6.4 * F, 16.95 * F, 1.29, 0.68, 0.9, 'up')
 add(g, 'Black-top bench on wood open shelves (AprilTag bench)', kind='shelfBench', opts=dict(w=1.29, d=0.68, h=0.9), x=atb.x, y=atb.y, facing='up', label=True, ev='t0461_A, t0465_A')
 for u, v, nm, spec in [
@@ -248,15 +253,15 @@ for k, (u, v, e, nm, spec) in enumerate([
 add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0.8, m='greyDark'), x=2.0 * F, y=12.1 * F, src='tour', est=True, ev='robot-arms#2, 10-09 cell frames')
 
 # ============================================================================ 3. the closet wall and the entrance
-g = group('entrance', 'By the entrance', 'Balance table, ladder, cartons and coats along CB158', cam=[5.6, 2.6, 6.2], at=[3.0, 0.9, 8.1], fov=48, drift=-8)
-bt = S(X158 + 0.33, 7.05, 1.4, 0.65, 0.74, 'right')
-add(g, 'White work table under the whiteboard', kind='deskTable', opts=dict(w=1.4, d=0.65, h=0.74, top='#efe9dc', legs='#f4f4f2'), x=bt.x, y=bt.y, facing='right', label=True, ev='t0173_B, t0529_A')
-on(g, bt, 0.45, 0.0, 'Analytical balance with draft shield', kind='analyticalBalance', label=True, ev='t0529_A')
+g = group('entrance', 'By the entrance', 'Balance table, ladder, cartons and coats along CB158', cam=[5.4, 2.4, 6.6], at=[3.0, 0.9, 8.3], fov=50, drift=-8)
+bt = S(X158 + 0.31, 7.85, 1.2, 0.6, 0.74, 'right')
+add(g, 'White work table with the analytical balance', kind='deskTable', opts=dict(w=1.2, d=0.6, h=0.74, top='#efe9dc', legs='#f4f4f2'), x=bt.x, y=bt.y, facing='right', label=True, ev='t0505_A, t0529_A')
+on(g, bt, 0.35, 0.0, 'Analytical balance with draft shield', kind='analyticalBalance', label=True, ev='t0529_A')
 on(g, bt, -0.1, 0.1, 'Network cable and small parts', kind='cableCoil', opts=dict(d=0.18, color='#2563eb', t=0.03), ev='t0173_B')
 on(g, bt, -0.4, -0.1, 'Clear bag of parts', kind='bag', opts=dict(w=0.2, d=0.15, h=0.04), ev='t0529_A')
 on(g, bt, 0.1, 0.2, 'Black remote / meter', kind='printedPart', opts=dict(w=0.05, d=0.12, h=0.02, color='#1f2226'), ev='t0529_A')
 on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12), ev='t0529_A')
-add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 1.0, y=7.6, rot=-100, ev='t0505_A, t0529_A')
+add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=7.95, rot=-100, ev='t0505_A, t0529_A')
 add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=8.85, facing='right', ev='t0509_A, t0517_A')
 for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 9.25, 0, 0.5, 0.4, 0.4, True), (0.3, 9.25, 0.4, 0.45, 0.35, 0.3, True), (0.85, 9.2, 0, 0.45, 0.4, 0.45, True), (0.55, 8.6, 0, 0.6, 0.4, 0.35, False), (0.55, 8.6, 0.35, 0.4, 0.3, 0.25, True)]):
     add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=8 * k - 10, ev='t0497_A, t0501_A, t0505_A')
@@ -270,8 +275,9 @@ g = group('desk', 'The L-desk corner', 'OT-2, CubXL + EZstat Pro, the lab PCs, a
 runB = S(15.1 * F + 7.85 * F / 2, L - 2.625 * F / 2, 7.85 * F, 2.625 * F, DESK_H, 'up')
 runA = S(W - 0.4, 22.25 * F + 9.13 * F / 2, 9.13 * F, 0.8, DESK_H, 'left')
 add(g, 'Opentrons OT-2 (blacked out with cardboard)', glb='ot2.glb', x=17.5 * F, y=L - 0.33, elev=DESK_H, facing='up', src='ot2', label=True, tint='#1d1f23', ev='t0001_A, t0013_B, t0537_A')
-add(g, 'White benchtop unit beside the OT-2', kind='benchScale', opts=dict(w=0.45, d=0.32, h=0.09, pan=False, color='#f4f4f2'), x=16.0 * F, y=L - 0.38, elev=DESK_H, facing='up', ev='t0013_A, t0537_A')
-add(g, 'Black bar on the white unit', kind='printedPart', opts=dict(w=0.3, d=0.05, h=0.03, color='#1f2226'), x=16.0 * F, y=L - 0.43, elev=DESK_H + 0.09, facing='up', ev='t0013_A')
+add(g, 'White tray beside the OT-2', kind='box', opts=dict(w=0.45, d=0.3, h=0.07, color='#f4f4f2'), x=16.0 * F, y=L - 0.38, elev=DESK_H, facing='up', rot=-8, ev='t0013_A, t0535_B, t0537_A')
+add(g, 'Black tube rack on the white tray', kind='printedPart', opts=dict(w=0.12, d=0.08, h=0.04, color='#1f2226'), x=16.0 * F + 0.05, y=L - 0.4, elev=DESK_H + 0.07, facing='up', ev='t0535_B')
+add(g, 'Black divider strip on the white tray', kind='printedPart', opts=dict(w=0.4, d=0.04, h=0.015, color='#1f2226'), x=16.0 * F, y=L - 0.48, elev=DESK_H + 0.07, facing='up', rot=-8, ev='t0535_B')
 for k, (dx, nm) in enumerate([(0.0, 'Paper slips (teal)'), (0.25, 'Paper slips 2'), (0.5, 'Sticky notes')]):
     add(g, nm, kind='sheet', opts=dict(w=0.12, d=0.08, color='#bfe6e0'), x=15.6 * F + dx, y=L - 0.12 - 0.05 * k, elev=DESK_H, facing='up', ev='t0001_A, t0537_A')
 add(g, 'Small white cup', kind='tub', opts=dict(d=0.06, h=0.07, body='#f4f4f2', lid='#f4f4f2'), x=15.3 * F, y=L - 0.2, elev=DESK_H, ev='t0013_A')
@@ -391,9 +397,11 @@ add(g, 'Yellow Class D extinguisher', kind='extinguisher', x=W - 0.2, y=12.15 * 
 add(g, 'Grey bin under the towel dispenser', kind='trashCan', opts=dict(d=0.4, h=0.6, color='#8a929b', square=True), x=W - 0.35, y=10.95 * F, ev='t0217_A')
 
 # ============================================================================ 6. the island
-g = group('island', 'The island', 'Black-top bench and raised wood shelf, mid-room', cam=[1.9, 2.4, 8.4], at=[4.1, 0.9, 6.4], fov=48, drift=8)
-isl = S(13.2 * F, 21.6 * F, 2.6, 1.35, 0.9, 'down')
-add(g, 'Island: black-top bench + raised wood shelf', kind='islandBench', opts=dict(w=2.6, dB=0.85, dW=0.5), x=isl.x, y=isl.y, label=True, ev='t0173_B, t0485_B')
+g = group('island', 'The island', 'Black-top bench and raised wood shelf, mid-room', cam=[6.3, 2.5, 8.1], at=[3.9, 0.9, 6.3], fov=50, drift=-8)
+# long side along x, the black top toward the enclosure and the raised wood shelf toward the entrance (t0173_B looks
+# along it from its page-right end; t0485_B looks across it toward the whiteboard)
+isl = S(13.2 * F, 21.6 * F, 2.6, 1.35, 0.9, 'up')
+add(g, 'Island: black-top bench + raised wood shelf', kind='islandBench', opts=dict(w=2.6, dB=0.85, dW=0.5), x=isl.x, y=isl.y, facing='up', label=True, ev='t0173_B, t0485_B')
 blk = S(*isl.at(0, 0.25), 2.6, 0.85, 0.9, 'down')
 wd = S(*isl.at(0, -0.425), 2.6, 0.5, 1.03, 'down')
 for u, v, nm, spec in [
@@ -422,16 +430,14 @@ for u, v, nm, spec in [
 for k, (u, e, nm, spec) in enumerate([(-0.8, 0.07, 'Carton under the raised shelf', B(0.4, 0.4, 0.32)), (0.0, 0.07, 'Carton under the raised shelf 2', B(0.36, 0.35, 0.3)),
                                       (0.75, 0.52, 'Box of supplies', B(0.3, 0.3, 0.2, '#f4f4f2')), (-0.4, 0.52, 'Poly bags (under the shelf)', dict(kind='bag', opts=dict(w=0.3, d=0.3, h=0.12)))]):
     on(g, wd, u, 0.0, nm, elev=e, ev='t0169_A, t0173_B', **spec)
-add(g, 'Blue two-drawer cabinet', kind='fileCabinet', opts=dict(w=0.38, d=0.45, h=0.72), x=isl.x - 1.6, y=isl.y + 0.15, facing='right', ev='t0477_A, t0481_A, t0479_B')
-add(g, 'Carton of blue printed parts (floor)', **B(0.35, 0.3, 0.2, open=True), x=isl.x - 1.55, y=isl.y + 0.62, ev='t0477_A, t0479_B')
-add(g, 'Black lab stool with foot ring (island)', kind='labStool', x=isl.x - 1.0, y=isl.y + 0.85, ev='t0477_A, t0481_A')
-add(g, 'Black mesh office chair (island)', kind='officeChair', opts=dict(mesh=True), x=isl.x + 0.3, y=isl.y + 0.95, rot=10, ev='t0173_B, t0485_B')
-add(g, 'Black office chair (island) 2', kind='officeChair', x=isl.x + 1.1, y=isl.y + 0.9, rot=-20, ev='t0181_A')
-add(g, 'Black lab stool with foot ring (island) 2', kind='labStool', x=isl.x + 1.55, y=isl.y - 0.3, ev='t0181_A, t0185_A')
-add(g, 'Grey office chair', kind='officeChair', opts=dict(seat='#5b6168', back='#5b6168', arms=False), x=isl.x - 0.6, y=isl.y - 1.05, rot=150, ev='t0473_A')
-add(g, 'White side table', kind='sideTable', opts=dict(w=0.55, d=0.55, h=0.45), x=isl.x - 0.1, y=isl.y - 1.25, ev='t0473_A')
+add(g, 'Black lab stool with foot ring (island)', kind='labStool', x=isl.x - 1.0, y=isl.y - 0.95, ev='t0477_A, t0481_A')
+add(g, 'Black mesh office chair (island)', kind='officeChair', opts=dict(mesh=True), x=isl.x + 0.3, y=isl.y - 1.0, rot=170, ev='t0173_B, t0485_B')
+add(g, 'Black office chair (island) 2', kind='officeChair', x=isl.x + 1.1, y=isl.y - 0.95, rot=200, ev='t0181_A')
+add(g, 'Black lab stool with foot ring (island) 2', kind='labStool', x=isl.x + 1.6, y=isl.y + 0.3, ev='t0181_A, t0185_A')
+add(g, 'Grey office chair', kind='officeChair', opts=dict(seat='#5b6168', back='#5b6168', arms=False), x=isl.x - 0.5, y=isl.y + 1.05, rot=-30, ev='t0473_A')
+add(g, 'White side table', kind='sideTable', opts=dict(w=0.55, d=0.55, h=0.45), x=isl.x + 0.3, y=isl.y + 1.25, ev='t0473_A')
 add(g, 'Yellow-and-black cable ramp', kind='cableRamp', opts=dict(l=0.9), x=2.95, y=5.35, rot=75, ev='t0169_A, t0409_A')
-add(g, 'Black backpack (floor)', kind='backpack', x=isl.x + 1.35, y=isl.y + 0.75, rot=70, ev='t0185_A')
+add(g, 'Black backpack (floor)', kind='backpack', x=isl.x + 1.4, y=isl.y - 0.75, rot=70, ev='t0185_A')
 
 # ============================================================================ 7. the sink counter and door 154-2
 g = group('sink', 'The sink counter', 'Tools on the counter; bins and a chair by door 154-2', cam=[4.6, 2.6, 3.9], at=[7.2, 0.9, 1.5], fov=46, drift=-8)

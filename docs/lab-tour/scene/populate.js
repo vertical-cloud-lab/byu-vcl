@@ -69,7 +69,9 @@ function buildWall(w) {
   const t = w.t ?? ROOM.wallT, h = w.h ?? ROOM.h;
   const full = new THREE.Group(), curb = new THREE.Group();
   let s = 0;
-  for (const o of (w.openings || []).slice().sort((p, q) => p.from - q.from)) {
+  // the closet's own door (page-bottom wall, inside CB158) isn't the lab's: leave that stretch of wall solid
+  const ops = (w.openings || []).filter((o) => !(w.n[1] === 1 && a.x + o.to <= ROOM.blocked[0].x1 + 1e-6 && w.a[0] === 0));
+  for (const o of ops.slice().sort((p, q) => p.from - q.from)) {
     slab(full, a, dir, n, s, o.from, t, 0, h, wallMats());
     slab(curb, a, dir, n, s, o.from, t, 0, ROOM.curb, wallMats());
     slab(full, a, dir, n, o.from, o.to, t, 2.13, h, wallMats());
@@ -108,7 +110,7 @@ function buildRoom() {
 function updateCutaway(camPos) {
   const c = v2(camPos.x, camPos.z);
   for (const w of WALLS) {
-    const cut = c.clone().sub(w.a).dot(w.n) > 0.01 || w.closet;
+    const cut = c.clone().sub(w.a).dot(w.n) > 0.01 || (w.closet && camPos.y > 5);   // closet walls only for the high views
     w.full.visible = !cut; w.curb.visible = cut;
   }
 }
@@ -239,7 +241,7 @@ function groupView(gr) {
   const az = (gr.az ?? 30) * DEG, el = (gr.el ?? 35) * DEG;
   return { pos: new THREE.Vector3(c.x + r * Math.cos(el) * Math.sin(az), c.y + r * Math.sin(el), c.z + r * Math.cos(el) * Math.cos(az)), at: c, fov: gr.fov || 42 };
 }
-const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 9.5, 11.5, ROOM.l / 2 + 10.5), at: new THREE.Vector3(ROOM.w / 2, 0.2, ROOM.l / 2 + 0.3), fov: 34 };
+const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 9.5, 11.5, ROOM.l / 2 + 10.5), at: new THREE.Vector3(ROOM.w / 2 - 0.4, 1.4, ROOM.l / 2 - 0.2), fov: 34 };
 for (const gr of GROUPS) gr.view = groupView(gr);
 
 function camAt(time) {
@@ -283,9 +285,9 @@ style.textContent = `
  .cap .l b{color:#fde68a}
  .tag{display:inline-block;font-size:26px;font-weight:700;border-radius:8px;padding:0 10px;margin-left:12px;vertical-align:4px;line-height:36px}
  .tag.cad{background:#2563eb}.tag.new{background:#0d9488}.tag.est{background:#b45309}
- .big{position:absolute;left:0;right:0;top:380px;text-align:center}
- .big .a{font-size:70px;font-weight:900;color:#0f172a;text-shadow:0 2px 14px rgba(255,255,255,.95)}
- .big .b{font-size:38px;font-weight:700;color:#1e293b;text-shadow:0 2px 10px rgba(255,255,255,.95)}
+ .big{position:absolute;left:50%;transform:translateX(-50%);top:118px;text-align:center;background:rgba(255,255,255,.9);border-radius:18px;padding:14px 40px 18px;box-shadow:0 4px 18px rgba(0,0,0,.12);white-space:nowrap}
+ .big .a{font-size:64px;font-weight:900;color:#0f172a}
+ .big .b{font-size:34px;font-weight:700;color:#1e293b}
 `;
 document.head.appendChild(style);
 const UI = {};
@@ -316,13 +318,13 @@ function overlayAt(time) {
   if (time < TL.intro) {
     const o = Math.min(1, time / 0.6) * Math.min(1, (TL.intro - time) / 0.6);
     UI.big.innerHTML = `<div class="a">${INV.meta.introA}</div><div class="b">${INV.meta.introB}</div>`;
-    UI.big.style.opacity = o;
+    UI.big.style.opacity = o; UI.big.style.display = 'block';
   } else if (time > DURATION - TL.outro + 1.8) {
     const o = Math.min(1, (time - (DURATION - TL.outro + 1.8)) / 0.8);
     UI.big.innerHTML = `<div class="a">${ITEMS.length} objects</div><div class="b">${nCad} from the lab's own CAD and vendor files · ${ITEMS.length - nCad} modelled from the walk</div>`;
-    UI.big.style.opacity = o;
+    UI.big.style.opacity = o; UI.big.style.display = 'block';
     UI.cap.style.display = 'none';
-  } else UI.big.style.opacity = 0;
+  } else UI.big.style.display = 'none';
 }
 
 // ------------------------------------------------------------------ one frame
@@ -353,7 +355,52 @@ function still(view) {
   renderer.render(scene, camera);
 }
 
-if (MODE === 'populate') {
+
+// ------------------------------------------------------------------ lineup: one tile per asset, scaled to fit, true colours
+async function lineup() {
+  const pick = new Map();
+  for (const x of ITEMS) {
+    const key = x.it.glb || `${x.it.kind}:${x.it.opts?.kind || ''}`;
+    if (x.it.kind === 'enclosure') continue;
+    if (!pick.has(key) || (x.it.source.cad && !pick.get(key).it.source.cad)) pick.set(key, x);
+  }
+  const list = [...pick.values()].sort((a, b) => (b.it.source.cad - a.it.source.cad) || b.size - a.size);
+  const cols = +(Q.get('cols') || 10), rows = Math.ceil(list.length / cols);
+  const cw = W / cols, ch = (H - 120) / rows;
+  renderer.setScissorTest(true);
+  renderer.setClearColor(0xf3f4f6, 1);
+  renderer.clear();
+  for (const o of scene.children) if (!o.isLight) o.visible = false;
+  const lbl = document.createElement('style');
+  lbl.textContent = '.tile{position:absolute;font-size:15px;line-height:17px;font-weight:700;color:#111827;text-align:center;overflow:hidden}.tile b,.tile i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.tile i{font-style:normal;font-weight:400;color:#2563eb}.tile i.n{color:#0d9488}';
+  document.head.appendChild(lbl);
+  div('ttl', `${list.length} kinds of asset behind the ${ITEMS.length} objects`).style.top = '18px';
+  for (const [k, x] of list.entries()) {
+    const g = x.g;
+    g.visible = true;
+    g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1);
+    g.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(g), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+    const r = Math.max(sz.x, sz.y, sz.z);
+    const cam = new THREE.PerspectiveCamera(28, cw / (ch - 34), r / 50, r * 50);
+    cam.position.copy(c).add(new THREE.Vector3(0.75, 0.62, 1.25).normalize().multiplyScalar(r * 2.35)); cam.lookAt(c);
+    const col = k % cols, row = Math.floor(k / cols);
+    const x0 = col * cw, y0 = H - 100 - (row + 1) * ch + 34;
+    renderer.setViewport(x0, y0, cw, ch - 34); renderer.setScissor(x0, y0, cw, ch - 34);
+    renderer.render(scene, cam);
+    g.visible = false;
+    const t = document.createElement('div'); t.className = 'tile';
+    Object.assign(t.style, { left: `${x0}px`, top: `${H - y0}px`, width: `${cw}px`, height: '34px' });
+    const nm = x.it.name;
+    t.innerHTML = `<b>${nm}</b><i class="${x.it.source.cad ? '' : 'n'}">${x.it.source.cad ? x.it.source.label : (x.it.source.label === 'lab-tour model' ? 'lab-tour model' : 'new model')}</i>`;
+    overlay.appendChild(t);
+  }
+}
+
+if (MODE === 'lineup') {
+  await lineup();
+  window.LAB = { ready: true };
+} else if (MODE === 'populate') {
   setupOverlay();
   window.LAB = { duration: DURATION, frame, ready: true, items: ITEMS.length, groups: GROUPS.map((g) => [g.id, g.tMove.toFixed(1)]), size: { width: W, height: H } };
 } else if (MODE === 'plan') {
@@ -364,6 +411,27 @@ if (MODE === 'populate') {
   for (const w of WALLS) { w.full.visible = false; w.curb.visible = true; }
   for (const x of ITEMS) if (x.it.kind === 'enclosure') x.g.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth > 3) o.visible = false; });
   renderer.render(scene, cam);
+  const st = document.createElement('style');
+  st.textContent = '.pl{position:absolute;font-size:17px;font-weight:700;color:#111827;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(-50%,-50%)}.pl.cad{border:2px solid #2563eb}.pl.est{border:2px dashed #b45309}.ptl{position:absolute;left:40px;top:30px;font-size:40px;font-weight:900;color:#0f172a}.pst{position:absolute;left:40px;top:84px;font-size:24px;color:#334155;width:470px;line-height:32px}';
+  document.head.appendChild(st);
+  div('ptl', 'CB154, every object placed');
+  div('pst', `${ITEMS.length} freestanding objects, from above. Labels: the bigger pieces; <b style="color:#2563eb">blue</b> = the lab's own or vendor CAD; dashed = position estimated. Grid: 1 m.`);
+  const g = new THREE.Group();
+  const lm = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+  for (let x = 0; x <= ROOM.w; x += 1) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 3.5, 0), new THREE.Vector3(x, 3.5, ROOM.l)]), lm));
+  for (let z = 0; z <= ROOM.l; z += 1) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 3.5, z), new THREE.Vector3(ROOM.w, 3.5, z)]), lm));
+  scene.add(g);
+  renderer.render(scene, cam);
+  const placed = [];
+  for (const x of ITEMS.filter((x) => x.it.label)) {
+    const c = x.bb.getCenter(new THREE.Vector3());
+    const v = c.clone().project(cam);
+    let px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H;
+    for (let k = 0; k < 8 && placed.some(([qx, qy]) => Math.abs(qx - px) < 150 && Math.abs(qy - py) < 22); k++) py += 22;
+    placed.push([px, py]);
+    const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.name.replace(/ \(.*\)$/, '').slice(0, 34));
+    d.style.left = `${px}px`; d.style.top = `${py}px`;
+  }
   window.LAB = { ready: true };
 } else {
   const view = MODE === 'view'

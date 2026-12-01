@@ -19,14 +19,17 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--src', default='sparse/0')
     ap.add_argument('--to', default='sparse_fixed')
+    ap.add_argument('--focal-scale', type=float, default=1.0, help='multiply both focal lengths (to test which one keeps the walls square)')
     a = ap.parse_args()
     ref = pycolmap.Reconstruction(os.path.join(a.out, a.src))
     db = os.path.join(a.out, 'database.db')
-    work = os.path.join(a.out, 'database_fixed.db')
+    work = os.path.join(a.out, f'database_{a.to}.db')
     shutil.copy(db, work)
     d = pycolmap.Database.open(work)
     for cam in d.read_all_cameras():
-        cam.params = list(ref.cameras[cam.camera_id].params)
+        prm = list(ref.cameras[cam.camera_id].params)
+        prm[0] *= a.focal_scale
+        cam.params = prm
         cam.has_prior_focal_length = True
         d.update_camera(cam)
         print('camera', cam.camera_id, [round(p, 4) for p in cam.params])
