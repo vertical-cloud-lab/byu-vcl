@@ -993,6 +993,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > 1. Which Meltio parts and wires for Al-Si, Cu-Ni and NAB; is the 630 bronze wire available?
 > 2. Door, plate loading and a start signal for a UR10e; the cell's price and software.
 > 3. Argon use, power, PM schedule, consumables, service plan.
+> 4. A house argon-line inlet in place of the cell's three 50 L bottles (we plan a house line at 8 bar); if the bottles stay, how the cell's rack restrains them.
 >
 > Your site now shows the M600 where the M450 was: if the M450 is no longer sold, please quote the current model and say what changed in size, weight, utilities and remote control.
 >

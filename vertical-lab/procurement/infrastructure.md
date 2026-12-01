@@ -21,7 +21,11 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
   [4179678435](https://github.com/vertical-cloud-lab/byu-vcl/issues/53#issuecomment-4179678435).
 - **Every vendor is also asked** (and every draft below says so in one line): the preventive-maintenance schedule,
   consumables and spares with prices, a service-contract price, and the response time in Utah. The lab is modelling
-  upkeep over years (`notes/upkeep.md`).
+  upkeep over years (`notes/upkeep.md`). The safety batch's drafts (sections 22-41) ask only the parts that apply:
+  all of it for the showers, the gas detection, the collector and the plumbing; less, or nothing, for catalogue
+  goods, rentals and services. Since 2026-12-01 [`lab_answers.md`](lab_answers.md) also asks every quote for the
+  **sound level at 1 m**, and the drafts for the loud machines (the VLMs, the compressor, the chiller, the
+  collector) ask it outright (`safety/exposure-monitoring.md` §4).
 - Specs are the maker's published figures where cited, and the model's numbers (`vertical-lab/notes/`) where it says so.
 - **Safety batch (sections 22-41, 2026-12-01).** Items, counts, prices and links come from the safety docs merged into PR #318 (`vertical-lab/safety/*.md`, their `placements/*.tsv`, `notes/point_of_use.md` and `notes/safety.md`). Their prices were read on vendor or reseller pages, or only in search snippets (marked), on 2026-12-01; *ours* marks the docs' own estimates. **No maker contact was looked up for these sections**: a contact is **to find** unless this pack already verified the seller (Uline §19, Airgas §11, Labconco §12). Counts are for #318's two Shuttles in a 3,000 ft² building unless a row says "3,000 / 6,000 / 10,000 ft²". Nothing was sent.
 
@@ -615,7 +619,8 @@ N2 demand: purge-only glovebox plus inerting vessels, about 1-5 L/min peak **[to
 > **Subject:** Quote: UHPN2-1100 with compressor, university lab, Utah
 >
 > Please quote a UHPN2-1100 nitrogen generator with a matching air compressor, academic price, delivery to Provo, UT. Our N2 demand is about 1-5 L/min peak to a purge-only glovebox and
-> instrument purges. Please advise if a larger model is needed, and the filter and catalyst PM schedule with prices and a service contract. [name, email **[to confirm]**]
+> instrument purges. Please advise if a larger model is needed, and the filter and catalyst PM schedule with prices and a service contract.
+> For our safety plan: the compressor's sound level at 1 m (and an enclosed version), and whether two N2 cylinders on a changeover regulator may tee into the generator's outlet through a check valve as a buffer. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Marshall Scientific](https://new.marshallscientific.com/Parker-Balston-UHPN2-1100-Ultra-Pure-Nitrogen-Gas-p/uhpn2-1100.htm), [Chromtech](https://chromtech.com/uhpn2-1100-nitrogen-generator-11lpm-with-catalyst-mod),
@@ -650,7 +655,8 @@ Heat load: up to about 7 kW into the VLM with everything on (most is **air**, no
 > **Subject:** TF900 specifications and quote for a laboratory tray cooling loop
 >
 > Please send the TF900's dimensions, weight, input current at 120 V, flow and pressure curve, and a budgetary quote with a coolant kit and a PM schedule, spares and service price. We will tap about
-> 2 × G1/4 per tray for up to 15 trays, **[to confirm]** total water load. [name, email]
+> 2 × G1/4 per tray for up to 15 trays, **[to confirm]** total water load. Please quote the TF900-LN (low noise) beside it, with both
+> sound levels at 1 m, a low-level alarm contact we can wire to a leak input, and whether it may run from a GFCI receptacle. [name, email]
 
 ### 7. Sources
 [Thermo TF900 page](https://www.thermofisher.com/order/catalog/product/TF900), [Fisher listing](https://www.fishersci.com/shop/products/thermoflex-recirculating-chillers/13875057), a used listing (search results, 2026-11-07).
@@ -690,7 +696,9 @@ Gases and purity; usage per month **[to confirm]**; delivery address and dock; c
 > **Subject:** Argon and nitrogen supply for a university metal-powder laboratory, Provo UT
 >
 > We need UHP argon (atomizer and LPBF printer) and nitrogen, about **[to confirm]** cylinders a month, delivered to BYU in Provo. Please quote cylinder rental, MicroBulk or a bulk argon tank if the volume
-> justifies it, delivery schedule and regulators/manifold options, and the BYU academic price. [name, email **[to confirm]**]
+> justifies it, delivery schedule and regulators/manifold options, and the BYU academic price.
+>
+> Our safety plan settles on a MicroBulk argon tank on our own pad feeding a house line: please give its rent, telemetry, fill schedule and setbacks, with two argon cylinders on automatic switchover as the reserve. Please also quote two N2 cylinders as a buffer for a nitrogen generator, helium in a cylinder of 2 m3 (80 ft3) or less, forming gas as 5 % H2 in nitrogen (and the price of a restrictive flow orifice in its valve), and our cylinder hardware list (carts, a dewar dolly, FULL / IN USE / EMPTY tags, manifolds, an excess-flow valve, welding blankets and screens). [name, email **[to confirm]**]
 
 ### 7. Sources
 [Airgas Utah locator](https://locations.airgas.com/ut/), [SLC branch](https://locations.airgas.com/ut/saltlakecity/airgas-store-c250.html), [Airgas locator](https://locations.airgas.com/ut/saltlakecity/) and [Linde contact page](https://www.lindeus.com/contact-us) (runner, 2026-11-07); Norco and Linde Utah addresses from directory listings and job postings (search snippets).
@@ -721,7 +729,7 @@ service after install: certification (ASHRAE 110 test) and PM; consumables (filt
 **Model (2026-11-07):** catalog 110410000 replaces the 4 ft XStream 9840400-9840403. What changed in dimensions, weight, exhaust flow and static pressure, and the airflow monitor and its BMS output?
 
 **Safety batch (2026-12-01):**
-- **Acid cabinet under the hood:** Protector acid storage cabinet **9901000**, two doors, manual close, **$2,493** (Core & Main, search snippet), acid waste only; the solvent cabinet beside it is about $2,500 (*est.*). Both are in #371's waste-station design and vent into the hood's exhaust if the fire marshal agrees.
+- **Acid cabinet under the hood:** Protector acid storage cabinet **9901000**, two doors, manual close, **$2,493** (Core & Main, search snippet), acid waste only; the solvent cabinet beside it is about $2,500 (*ours*). Both are in #371's waste-station design and vent into the hood's exhaust if the fire marshal agrees.
 - **A ducted 3 ft XPert Filtered Balance System** for weighing powder by hand in the powder room: from **USD 8,040** at Fisher (search snippet; the recirculating 3 ft System is about USD 10,320, and must not be used for aluminium). Face velocity 60-80 fpm, alarm below 50 fpm (Labconco's figures, as `exhausted-enclosures-combitac-exhaust.md` cites them).
 - **An airflow monitor on each ducted hood** (three), alarmed locally and to the dashboard: usually a factory option; the retrofit priced in the docs is a Dwyer 670 at $1,205 (section 40). Hood tests: ASHRAE 110 as installed, then face velocity and smoke yearly ($200-500 a hood a year, one vendor's figure).
 
@@ -735,7 +743,9 @@ Hood use: acids, solvents, IPA; **no HF**, no perchloric; ducted exhaust **[to c
 > Labconco lists the 4 ft XStream catalog numbers 9840400-9840403 as discontinued, with 110410000 as the replacement: please quote the current model and say what changed in size, weight, utilities (exhaust flow, static pressure, electrical) and remote monitoring.
 >
 > Please quote a 4 ft Protector XStream with the 18 in sash stop, a base cabinet (acid or flammable), a sash-position sensor and a motorised sash if available, and a blower. Please give the exhaust flow and static pressure,
-> the BMS interface, and the ASHRAE 110 certification, PM schedule, spares and a service contract in Utah. [name, email **[to confirm]**]
+> the BMS interface, and the ASHRAE 110 certification, PM schedule, spares and a service contract in Utah.
+>
+> For our safety plan, please also quote a Protector acid storage cabinet 9901000 for under the hood, a ducted 3 ft XPert Filtered Balance System (for weighing aluminium powder, so not the recirculating one), and an airflow monitor with an alarm output on each of three ducted hoods. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Labconco contact page](https://www.labconco.com/contact) and [US & Canada sales](https://www.labconco.com/sales/us-and-canada-sales) (runner, 2026-11-07); [product page](https://www.labconco.com/p/protector-xstream-laboratory-hoods) as cited in `notes/instruments_r7.md`.
@@ -769,7 +779,7 @@ Chemicals and volumes (IPA, ethanol; no HF); duty cycle; on a tray with 15 mm cl
 > **Subject:** Quote: 24 in ductless hood (low profile) for a laboratory tray, BYU
 >
 > We want a 24 in ductless hood that fits under 856 mm total height (your standard is 635 mm outside). Please quote it with the blower and carbon filter set, state the filter life for IPA and ethanol, whether a motorised sash is possible,
-> the PM schedule, filter and spare prices and a service contract. [name, email **[to confirm]**]
+> the PM schedule, filter and spare prices and a service contract, and a filter-saturation sensor with an alarm output we can wire to our dashboard. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Sentry Air page](https://www.sentryair.com/dfhapp.htm) as cited in `notes/instruments_r7.md`; contact details from a [Cal-Pac listing](https://calpaclab.com/24-ductless-fume-hood-acrylic-80-cfm/sas-224-dch) and a search snippet quoting the product sheet (2026-11-07).
@@ -802,11 +812,12 @@ for the antechamber; a **catalyst/regeneration** option; PM, spares, a leak-test
 Application: handling Mg, Li master alloys and fines in sealed cans; atmosphere N2 with O2 under **[to confirm]** ppm; interior size; weight limit on a tray (about 140 kg); glove ports; robot access; gas supply (the N2 coupling); power 120 V.
 
 ### 6. Draft email
-> **To:** Vigor Tech USA (website form), MBraun and Plas-Labs
+> **To:** Vigor Tech USA (website form), MBraun and Plas-Labs; Inert Technology (PureLab) for the purifier question
 > **Subject:** Custom purge-only glovebox, 810 mm tall, for a laboratory tray: budgetary quote
 >
 > We need a glovebox no taller than 810 mm, 1390 mm long, 830 mm deep, with a mini antechamber at the front that a robot (not a person) loads, and N2 purge only. Please quote it with an O2 sensor and a door actuator,
-> state the N2 consumption, glove-port options, and the PM and leak-test schedule, spares and service price. [name, email **[to confirm]**]
+> state the N2 consumption, glove-port options, and the PM and leak-test schedule, spares and service price. If you quote a purifier, may it
+> regenerate with 5 % H2 in nitrogen, or with argon holding under 3 % H2, rather than 5 % H2 in argon? [name, email **[to confirm]**]
 
 ### 7. Sources
 [Vigor Tech USA standard gloveboxes](https://www.pharmaceutical-tech.com/products/vigor-tech-usa/standard-gloveboxes) (runner, 2026-11-07); `notes/instruments_r7.md`.
@@ -1002,7 +1013,7 @@ Quantity: 581 jars at the start, then growth **[to confirm]**; size mix **[to co
 > **To:** Uline (1-800-295-5510), Qorpak (`Qorpak@BerlinPackaging.com`, 800-922-7558) and Berlin Packaging
 > **Subject:** Quote: 600 glass jars, PTFE-lined caps (30, 60, 125, 250, 500 mL), 100 steel gasketed cans
 >
-> We store metal powders in sealed glass jars (clear, wide-mouth, PTFE-lined caps) and in gasketed metal cans for fines. Please quote 600 jars in these sizes and 100 cans with silicone or Viton gaskets, and tell us whether you have static-dissipative options, lot certificates and the lead time. [name, email **[to confirm]**]
+> We store metal powders in sealed glass jars (clear, wide-mouth, PTFE-lined caps) and in gasketed metal cans for fines. Please quote 600 jars in these sizes and 100 cans with silicone or Viton gaskets, and tell us whether you have static-dissipative options, lot certificates and the lead time. Our safety plan also needs stainless or aluminium containers with gasketed lids for 30-500 mL of aluminium powder (price at 300-600), plastisol-coated clear jars at 125 and 500 mL (price at 750), and static-dissipative or metal racks. [name, email **[to confirm]**]
 
 ### 7. Sources
 `notes/lab_r8.md` (jars, 2026-11-05 and 2026-11-07); Uline phone number from the runner fetch, 2026-11-07.
@@ -1070,7 +1081,7 @@ The G6040's flow at three units; the AP275-705's contacts into the on-call alarm
 > **To:** Guardian Equipment, or its Utah distributor **[to find]**
 > **Subject:** Quote: 3 × G1902 with G6040 valves and AP275-705 flow alarms, 2 × G5022 with G6020 valves, 1 × G5025, BYU
 >
-> Hello, please quote three G1902 combination units with G6040 mixing valves in cabinets and AP275-705 flow alarms, two G5022 deck drench hoses with G6020 valves, and one G5025 drench hose, academic price, delivered to Provo, UT. Please give the lead time, the inspection and valve-service schedule, spares with prices, and a Utah distributor. [name, email **[to confirm]**]
+> Hello, please quote three G1902 combination units with G6040 mixing valves in cabinets and AP275-705 flow alarms, two G5022 deck drench hoses with G6020 valves, and one G5025 drench hose, academic price, delivered to Provo, UT. Please give the lead time, the inspection and valve-service schedule, spares with prices, a service-contract price and the response time to Provo, and a Utah distributor. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the safety docs)
 - `notes/point_of_use.md` §1.3-§1.5 and §5 (its bill links each item); [G1902 at Webstaurant](https://www.webstaurantstore.com/guardian-equipment-g1902-safety-station-with-eyewash-and-stainless-steel-bowl/436G1902.html); [G5022 at Global Industrial](https://www.globalindustrial.com/p/eye-wash-drench-hose-unit-deck-mounted-g5022); [G1902 spec sheet](https://www.cooneybrothers.com/userfiles/ad/documents/Guardian_G1902_Specification_Sheet.pdf) (via `notes/safety.md`).
@@ -1137,7 +1148,7 @@ Argon (5N) and nitrogen in a lab with a 36 ft roof; 8-9 monitors, one inside a S
 > **To:** PureAire **[contact to find]**
 > **Subject:** Quote: 9 × 99028 O₂ monitors with 42002 strobes, and 98001 MPS hydrogen heads, BYU
 >
-> Hello, please quote nine 99028 monitors with 42002 horn/strobes, and six 98001 MPS LEL heads for hydrogen at a 36 ft roof deck, academic price. Please give the sensor head's size, the mounting height you advise for argon, calibration and bump-test intervals, the 98001's listing, and spares. [name, email **[to confirm]**]
+> Hello, please quote nine 99028 monitors with 42002 horn/strobes, and six 98001 MPS LEL heads for hydrogen at a 36 ft roof deck, academic price. Please give the sensor head's size, the mounting height you advise for argon, the 98001's listing, the PM schedule (calibration and bump tests), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 or earlier in the docs)
 [99028 product page](https://www.pureairemonitoring.com/product/oxygen-deficiency-monitor-with-remote-sensor/) and [manual](https://www.pureairemonitoring.com/wp-content/uploads/2024/04/99028-Air-Check-O2-Remote-25-Manual.pdf) (via `notes/safety.md`); [O₂ monitors](https://www.pureairemonitoring.com/product-category/oxygen-monitors-o2/) (`gas-cylinders.md` §7); [98001 MPS](https://www.pureairemonitoring.com/mps-lel-flammable-gas-monitor/) (`hydrogen-detection.md`).
@@ -1176,7 +1187,7 @@ A 36 ft high bay, two 9-10.5 m Shuttles holding powder and chilled water, 4-9 ro
 > **To:** a gas-detection distributor for CTI, ACI and Macurco **[to find]**
 > **Subject:** Budgetary quote: hydrogen detection at a 36 ft roof and inside two storage lifts, with leak interlocks, BYU
 >
-> Hello, please quote 6 roof-deck %LEL hydrogen heads, 2 ppm heads, a controller with relays and Modbus, 6 amber horn/strobes, an entrance monitor, leak sensing for two units and calibration gas, installed if you install. Please give listings, calibration intervals (and remote calibration at 36 ft) and spares. [name, email **[to confirm]**]
+> Hello, please quote 6 roof-deck %LEL hydrogen heads, 2 ppm heads, a controller with relays and Modbus, 6 amber horn/strobes, an entrance monitor, leak sensing for two units and calibration gas, installed if you install. Please give listings, the PM schedule (calibration intervals, and remote calibration at 36 ft), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/hydrogen-detection.md` "What to buy and do" links each item: [CTI GG-LEL2-H2](https://www.keepsupply.com/cti-gg-lel2-h2-gas-sensor-hydrogen-0-100-lel-4-20-ma-output-explosion-proof-housing), [ACI Q5-H2-100L-0-X](https://www.kele.com/product/gas-and-specialty-sensors/toxic-combustible/aci/q5h2100l0x), [CTI GG-H2-EC-1000](https://www.keepsupply.com/gg-h2-ec-1000-cti-gas-sensor-hydrogen-0-1-000-ppm-electrochemical-4-20-ma-output), [VESDA Sensepoint XCL](https://buildings.honeywell.com/gb/en/products/by-category/sensors/air-quality-sensors/vesda-sensepoint-xcl-xrl-replacement-h2-gas-sensor), [Macurco DVP-120M](https://buildingcontrolsgroup.com/products/dvp-120m), [Macurco HS-A](https://www.kele.com/product/gas-and-specialty-sensors/gas-accessories/macurco/hs-a), [CTI EM2-24](https://www.keepsupply.com/em2-24-calibration-technologies-gas-detection-entrance-monitor-lcd-24vdc-does-not-include-sensor-or-power-supply), [RLE LD310](https://www.kele.com/product/leak/leak-detection/rle-technologies/ld310), [ASCO 8210G004LF](https://zoro.com/redhat-24v-dc-brass-solenoid-valve-normally-closed-1-in-pipe-size-8210g004lf-24dc/i/G7718691), [Portagas](https://www.gasdetectorsusa.com/GDUSA/Product.asp?pid=2453), [Sensidyne](https://sensidyne.com/shop/hydrogen-h2-500-ppm-in-air-103-sl/); `gas-cylinders.md` §7: [Macurco HD-11](https://absupply.net/macurco-hd11-hydrogen-gas-detector.aspx).
@@ -1313,7 +1324,7 @@ Academic pricing at Uline or a 3M distributor; the TR-800's lead time; whether B
 > **To:** Uline (1-800-295-5510) or a 3M distributor **[to find]**
 > **Subject:** Quote: 4 × 6800, 4 × 6502QL, 1 × TR-800-ECK with spare TR-830, filters, hoods, N95s, wipes; 2 harnesses and lanyards, BYU
 >
-> Hello, please quote these with academic pricing and lead times. [name, email **[to confirm]**]
+> Hello, please quote these with academic pricing and lead times, and the PAPR's maintenance schedule with battery, filter and spare prices. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/respiratory-protection.md` §6 ([6800](https://www.uline.com/Product/Detail/H-1471/3M-Reusable-Respirators/3M-6800-Full-Face-Respirator-Medium), [2091](https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100), [6502QL](https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium), [TR-800-ECK](https://envirosafetyproducts.com/3m-versaflo-tr-800-eck-powered-air-purifying-respirator-easy-clean-kit.html), [TR-830](https://www.uline.com/Product/Detail/S-26518/Reusable-Respirators/3M-TR-830-Intrinsically-Safe-Battery), [8210](https://www.uline.com/Product/Detail/S-5688/Disposable-Masks/3M-8210-N95-Industrial-Respirator), [504](https://www.uline.com/Product/Detail/S-19288/Reusable-Respirators/3M-504-Respirator-Cleaning-Wipes), [FT-30](https://www.uline.com/Product/Detail/S-20379/Reusable-Respirators/3M-FT-30-Fit-Test-Kit-Bitter), [RespExam](https://respexam.com/faq.asp)); `safety/working-at-height.md` §7 ([1107813](https://www.globalindustrial.com/p/hi-visibility-orange-vest-style-harness-1107813-w-front-back-d-ring-x-large), [1231104](https://www.globalindustrial.com/p/1231104-web-lanyard-4l-310-cap-lbs), [6118040](https://www.globalindustrial.com/p/dbi-sala-lad-saf-40-ft-vertical-safety-system-galvanized-steel-cable-6118040), [6160054](https://envirosafetyproducts.com/products/3m-dbi-sala-6160054-lad-saf-x3-detachable-cable-sleeve-9-5mm-1-each)).
@@ -1345,7 +1356,7 @@ The price of the **no-display ONE** the spec sheet says exists ("Also available 
 > **To:** AirGradient **[contact to find]**
 > **Subject:** 28 × ONE (some without display) and 1 × Open Air, university lab
 >
-> Hello, please quote 28 assembled ONE monitors, some without the display, and one Open Air, with a volume price and the lead time. [name, email **[to confirm]**]
+> Hello, please quote 28 assembled ONE monitors, some without the display, and one Open Air, with a volume price and the lead time, the sensors' expected life, and spare sensors with prices. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01; `notes/airgradient.md` 2026-11-20)
 [AirGradient ONE](https://www.airgradient.com/indoor/), [Open Air](https://www.airgradient.com/outdoor/), [ONE spec sheet](https://www.airgradient.com/documents/spec-sheets/Spec_Sheet_AirGradient_ONE_I-9PSL.pdf); [DustTrak rental](https://www.fieldenvironmental.com/equipment-rentals/air-rentals/air-quality/particulate-monitors-personal/tsi-dusttrak-ii-aerosol-monitor.html), [used DRX 8533](https://raecorents.com/products/dusttrak-drx-8533-by-tsi-area-particulate-monitors) (`exposure-monitoring.md` §7).
@@ -1379,7 +1390,7 @@ Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); i
 > **To:** Diversitech and Ruwac **[contacts to find]**, copy Fike
 > **Subject:** Wet collector for aluminium powder, about 640 m³/h, with DN100 isolation, BYU
 >
-> Hello, please quote a wet collector listed for aluminium dust at about 640 m³/h, with its fan, interlocks and sump vent, and a DN100 passive isolation valve; give the listing, the sound level at 1 m and the sludge and water upkeep. [name, email **[to confirm]**]
+> Hello, please quote a wet collector listed for aluminium dust at about 640 m³/h, with its fan, interlocks and sump vent, and a DN100 passive isolation valve; give the listing, the sound level at 1 m, the PM schedule (sludge and water upkeep), spares with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
 
 ### 7. Sources (2026-12-01, search snippets as marked)
 `safety/exhausted-enclosures-combitac-exhaust.md` §8: [Diversitech WX-1200](https://www.airpurifiersandcleaners.com/diversitech-wx-1200-wet-dust-collector), [Ruwac NA 35](https://directindustry.com/prod/ruwac-industriesauger-gmbh/product-196384-1979840.html), [Fike/RICO Ventex ESI](https://my.fike.com/_fike_docs/New_Docs_System/Explosion%20Protection/Explosion%20Isolation/Ventex%20Type%206/Ventex/Datasheets/ET0412GB_VENTEX_ESI_06112019.pdf), [Global Industrial HADP9](https://www.globalindustrial.com/p/hazardous-location-blower-hadp9-12-hp-1-ph-explosion-proof-ccw-top-horizontal), [Labconco XPert at Fisher](https://www.fishersci.com/shop/products/labconco-xpert-filtered-balance-systems-without-airflow-monitors-230v-14/p-3640962); [Stäubli CT-Overview](https://www.staubli.com/content/dam/spot/CT-Overview-11014010-en.pdf) (§3).
@@ -1517,7 +1528,7 @@ Whether the showers' supply may also feed the sinks (emergency fixtures usually 
 > **To:** a plumbing contractor **[to find]**
 > **Subject:** Quote: 3 emergency showers on tempered water (about 120 gal at 140 °F, 18 kW), 3 floor drains, 1-3 hand-wash sinks, Provo
 >
-> Hello, please quote a dedicated tempered-water heater and runs for three combination showers, three floor drains, and one to three hand-wash sinks with point-of-use heaters, for a slab-on-grade high bay. [name, email **[to confirm]**]
+> Hello, please quote a dedicated tempered-water heater and runs for three combination showers, three floor drains, and one to three hand-wash sinks with point-of-use heaters, for a slab-on-grade high bay, and the heater's and mixing valves' yearly service with its price. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/hand-wash-sinks.md` §8 ([Lucerne](https://www.webstaurantstore.com/american-standard-0355012-020-lucerne-21-1-4-x-18-1-4-white-vitreous-china-wall-mounted-lavatory-with-4-centers-and-wall-hanger/76A0355012020.html), [EAF-275](https://www.supplyhouse.com/Sloan-3335017-Optima-EAF-275-Solar-Powered-Deck-Mounted-Bathroom-Faucet-w-Integrated-Side-Mixer-Polished-Chrome), [Sani-Lav 5251](https://www.webstaurantstore.com/sani-lav-model-5251-with-flow-rate-of-0-5-gpm/484525105.html), [ES4](https://www.homedepot.com/p/Bosch-4-Gal-Mini-Tank-Electric-Water-Heater-ES-4/206393135), [LFUSG-B](https://zoro.com/watts-thermostatic-mixing-valve-38-lfusg-b-m3/i/G809112628), [enMotion](https://www.zoro.com/georgia-pacific-enmotion-automated-touchless-paper-towel-dispenser-gray-59460a/i/G0393863), [Saniswift](https://www.supplyhouse.com/Saniflo-021-Saniswift-Residential-Water-Pump-Grey)); `notes/point_of_use.md` §5-§6 ([Global Industrial sink](https://www.globalindustrial.com/p/stainless-steel-hands-free-wall-mount-sink-14-x-10-x-5-deep)).
@@ -1551,7 +1562,7 @@ One small fridge, no robot access, on the general floor; nothing flammable plann
 > **To:** Global Industrial, or American Biotech Supply **[contact to find]**
 > **Subject:** Quote: ABT-FRP-04 under-counter flammable-storage fridge with alarm contacts, BYU
 >
-> Hello, please quote one ABT-FRP-04 with alarm contacts and seismic brackets, delivered to Provo. [name, email **[to confirm]**]
+> Hello, please quote one ABT-FRP-04 with alarm contacts and seismic brackets, delivered to Provo, with the warranty and spares with prices. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/cold-storage-and-food.md` §5 ([ABT-FRP-04](https://www.globalindustrial.com/p/premier-undercounter-freestanding-flammable-storage-refrigerator-5-cu-ft-abt-frp-04), [White Diamond](https://www.globalindustrial.com/p/white-diamond-series-undercounter-flammable-storage-refrigerator-5-cu-ft), [ABT-HC-ERP-14](https://www.zoro.com/american-biotech-supply-refrigerator-explosion-proof-application-abt-hc-erp-14/i/G802485835/), [Pico W](https://www.adafruit.com/product/5526), [DS18B20](https://www.adafruit.com/product/381), [Lyle sign](https://www.zoro.com/lyle-notice-no-eating-or-drinking-in-this-area-14-in-w-x-10-in-h-aluminum-lcu5-0166-na14x10-lcu5-0166-na14x10/i/G9176636/), [WRT318FZDW](https://www.homedepot.com/p/Whirlpool-18-2-cu-ft-Top-Freezer-Refrigerator-in-White-WRT318FZDW/205730499)).
