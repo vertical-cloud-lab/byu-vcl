@@ -47,7 +47,7 @@ Round 11's two Shuttles are what is sized here. Altitude matters for fans: air a
   daily, so it belongs at grade.
 - **The collector:** the facility docs already settle it: outside, or a wet-type collector listed for the dust indoors,
   interlocked to water and airflow, its sump vented for hydrogen. For 640 m³/h (377 cfm), a wet separator of the Ruwac
-  NA class, isolated from the header by a DN100 passive flap valve, the smallest size made.
+  NA class, isolated from the header by a DN100 passive flap valve, the smallest size found.
 
 ## 1. What already exists
 
@@ -221,7 +221,8 @@ sees a constant flow, which suits a wet collector's scrubbing, and the header ne
 1. **The DN100 floor header**, all metal, lap joints facing the flow, as few bends as possible, cleanouts (AA F-1; IFC
    2203.3.2-2203.3.3).
 2. **A passive explosion-isolation flap valve, DN100,** where the header leaves the building. Fike's RICO Ventex ESI
-   starts at DN100 and lists aluminium dust; it "closes ... without external energy supply"
+   starts at DN100 and has a "Metallic dust (Aluminium)" row; "the pressure wave pushes the closing device (without
+   externel energy supply) against the valve gasket"
    ([datasheet](https://my.fike.com/_fike_docs/New_Docs_System/Explosion%20Protection/Explosion%20Isolation/Ventex%20Type%206/Ventex/Datasheets/ET0412GB_VENTEX_ESI_06112019.pdf)).
    Rembe's Q-Flap starts at DN140 (snippet). Whether a wet collector needs it is a question for §8.
 3. **A wet collector,** outside on the exterior wall by the powder room, or indoors if it is listed for this dust.
@@ -287,7 +288,7 @@ Shuttles.
 | 2 in stainless downcomers (powder) | **Required:** 4,500 ft/min (AA F-1); metal duct, bonded, cleanouts (IFC 2203.3.2-2203.3.3, 2203.4.2) | 6, up to 10 m each | the columns' cavities | about USD 1,000-2,000 each installed (estimate) | inspect and clean as the DHA sets |
 | 3 in downcomers (fume) | Recommended | 6 | the columns' cavities | about USD 800-1,500 each (estimate) | |
 | DN100 powder header with cleanouts, and a bleed damper at its far end | **Required** (same rules) | about 20 m, 1 bleed | at the floor, along the Shuttles to the exterior wall | about USD 5,000-10,000 (estimate) | cleanouts opened as the DHA sets |
-| Passive isolation flap valve, DN100 | Likely required between the collector and the process (NFPA 660 9.8.2, NFPA 69). Ask (§9) | 1 | where the header leaves the building | price not found ([Fike/RICO Ventex ESI](https://my.fike.com/_fike_docs/New_Docs_System/Explosion%20Protection/Explosion%20Isolation/Ventex%20Type%206/Ventex/Datasheets/ET0412GB_VENTEX_ESI_06112019.pdf)) | inspection each year per the maker |
+| Passive isolation flap valve, DN100 | Probably required: NFPA 660's draft 9.8.2.1 protects equipment over 8 ft³ with an explosion hazard, and isolation keeps a collector's explosion out of the process (NFPA 69). Ask (§9) | 1 | where the header leaves the building | price not found ([Fike/RICO Ventex ESI](https://my.fike.com/_fike_docs/New_Docs_System/Explosion%20Protection/Explosion%20Isolation/Ventex%20Type%206/Ventex/Datasheets/ET0412GB_VENTEX_ESI_06112019.pdf)) | inspection each year per the maker |
 | Wet collector for aluminium, about 640 m³/h | **Required:** outside, or listed wet-type indoors (IFC 2203.3.1.1); interlocks, sump vent (AA F-1; `zoning-and-safety.md` §3) | 1 (or 2 of the Ruwac NA 35 class) | outside, on the exterior wall by the powder room | about USD 20,000-30,000 ([Diversitech WX-1200](https://www.airpurifiersandcleaners.com/diversitech-wx-1200-wet-dust-collector) at USD 23,332, snippet; [Ruwac NA 35](https://directindustry.com/prod/ruwac-industriesauger-gmbh/product-196384-1979840.html), price not found) | **sludge out daily** (AA F-1), as hazardous waste; water topped up; fan runs 2 h after powder work |
 | Spark-resistant fan on its clean side, 640 m³/h at about 5.9 kPa | Recommended (AA F-1), unless part of the separator | 1 | with the collector | about USD 3,000-8,000 (estimate). [Global Industrial HADP9](https://www.globalindustrial.com/p/hazardous-location-blower-hadp9-12-hp-1-ph-explosion-proof-ccw-top-horizontal) is AMCA Type B at USD 1,609, but only 1 in of static | about 1.8 kW running: about USD 1,400 a year at USD 0.09/kWh, continuous |
 | Fume fan and stack, 640 m³/h at 0.9 kPa | Recommended | 1 | roof, or the wall with a stack above the roof | about USD 3,000-8,000 (estimate) | about 0.3 kW |
@@ -303,7 +304,8 @@ Shuttles.
 2. Indoors or outside: will you accept a wet-type collector listed for aluminium indoors (the IFC 2203.3.1.1
    exception), and which listing do you want to see?
 3. Isolation: does a wet collector still need the DN100 passive flap valve on its inlet, or a chemical barrier? Is one
-   valve on the header enough for twelve branches?
+   valve on the header enough for all the powder branches (six downcomers, the hand-weighing enclosure and the
+   sieving cell)?
 4. The dock's face seal (conductive silicone, under 10⁶ Ω) and its bonded sliding joint: do they count as
    "connections" within the 18 in flexible-hose rule (IFC 2203.3.2)?
 5. With exhaust drawn from trays inside a Shuttle, is the Shuttle's interior a classified location? Does that change
