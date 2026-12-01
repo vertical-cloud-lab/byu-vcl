@@ -21,7 +21,8 @@ if [[ -z "${LPBF_UE:-}" && -s "$ROOT/ue_path" ]]; then
   UE="$(<"$ROOT/ue_path")"
 fi
 EDITOR="$UE/Engine/Binaries/Linux/UnrealEditor-Cmd"
-PROJ="$ROOT/project"
+# LPBF_PROJ: another copy of the project, for a chain that runs beside the first (chain.sh --lane)
+PROJ="${LPBF_PROJ:-$ROOT/project}"
 BUNDLES="$ROOT/bundles"
 FRAMES="$ROOT/frames"
 OUT="$ROOT/out"

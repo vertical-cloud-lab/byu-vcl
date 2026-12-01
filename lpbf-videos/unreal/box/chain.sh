@@ -6,6 +6,11 @@
 #   bash chain.sh --watch            only keep the status file fresh (for a build or render started by hand)
 #
 #   --join1   after the last scene, join video 1's seven chapters (join_video1.sh) and encode nothing else
+#   --lane X  a second (third...) chain that runs beside the others: its own queue, named X in the log, and its
+#             own copy of the Unreal project (lpbf/project_X: the same settings, its own Content and Saved), so
+#             that two editors never save into one project at once. The shader cache is shared, so a lane's first
+#             start compiles nothing again. On 2026-12-01 a render used a quarter to a half of the GPU and a few
+#             of the cores, which is what makes a second lane worth having.
 #   --matkeys ask for the fade and colour keys (LPBF_MATERIAL_KEYS=1). If a build dies with them on, that build is
 #             done again without them, and the rest of the chain goes without them too.
 #
@@ -25,7 +30,7 @@ if [[ "${1:-}" != "--inner" ]]; then
 fi
 shift
 set +e
-TAG="" STILLS="" RANGE="" RELIGHT="" LOOK="" JOIN1="" WATCH=""
+TAG="" STILLS="" RANGE="" RELIGHT="" LOOK="" JOIN1="" WATCH="" LANE=""
 NAMES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -36,13 +41,14 @@ while [[ $# -gt 0 ]]; do
     --relight) RELIGHT=1; shift ;;
     --join1) JOIN1=1; shift ;;
     --watch) WATCH=1; shift ;;
+    --lane) LANE="$2"; shift 2 ;;
     --matkeys) export LPBF_MATERIAL_KEYS=1; shift ;;
     *) NAMES+=("$1"); shift ;;
   esac
 done
 
 stamp() { date -u +%H:%M:%S; }
-say() { echo "[$(stamp)] chain: $*"; }
+say() { echo "[$(stamp)] chain${LANE:+[$LANE]}: $*"; }
 publish() {
   bash "$HERE/status.sh" 6 >"$PUB/status.txt.new" 2>&1
   { echo "--- chain.log"; tail -n 12 "$LOGS/chain.log" 2>/dev/null | cut -c1-300; } >>"$PUB/status.txt.new"
@@ -71,8 +77,15 @@ if [[ -n "$WATCH" ]]; then
   exit 0
 fi
 
-# one chain at a time
-LOCK="$RUN/chain.lock"
+# one chain at a time in each lane; a lane other than the first works in its own copy of the project
+LOCK="$RUN/chain${LANE:+_$LANE}.lock"
+if [[ -n "$LANE" ]]; then
+  export LPBF_PROJ="$ROOT/project_$LANE"
+  if [[ ! -f "$LPBF_PROJ/Lpbf.uproject" ]]; then
+    mkdir -p "$LPBF_PROJ"
+    cp -r "$ROOT/project/Lpbf.uproject" "$ROOT/project/Config" "$LPBF_PROJ/"
+  fi
+fi
 while [[ -f "$LOCK" ]] && kill -0 "$(<"$LOCK")" 2>/dev/null; do sleep 10; done
 echo $$ >"$LOCK"
 say "scenes: ${NAMES[*]:-} tag='$TAG' stills='$STILLS' range='$RANGE' relight='$RELIGHT'"
