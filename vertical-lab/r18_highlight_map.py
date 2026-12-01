@@ -20,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 R16_COMMIT, R17_COMMIT = "c59d73ad", "66ca58ee"
+R15_COMMIT = "4f9ec11e"           # round 15's long-form build: round 16's video used its frames for clips under out/r15/
 R16_VIDEO = "YWbplBXPC84"
 
 
@@ -39,6 +40,17 @@ def shots(path: Path) -> list[dict]:
         title = re.search(r'title="([^"]+)"', body)
         out.append(dict(key=key, title=title.group(1) if title else key, **g))
     return out
+
+
+def match_sub(old: list, i: int, new: list) -> int | None:
+    """The new render's sub-step for the old one's i-th: the same occurrence of the same caption and label (a clip
+    whose steps were re-planned keeps its captions, not its indices), else the same index if its label agrees."""
+    key = (old[i].get("label"), (old[i].get("caption") or "")[:80])
+    k = sum(1 for sb in old[:i] if (sb.get("label"), (sb.get("caption") or "")[:80]) == key)
+    hits = [j for j, sb in enumerate(new) if (sb.get("label"), (sb.get("caption") or "")[:80]) == key]
+    if len(hits) > k:
+        return hits[k]
+    return i if i < len(new) and new[i].get("label") == old[i].get("label") else None
 
 
 def part_at(meta: dict, t: float) -> dict | None:
@@ -94,23 +106,25 @@ def main(hl: Path) -> list[dict]:
                 continue
             src18 = p18.get("src") or ""
             if p16["kind"] == "mp4" and "out/r18/" in src18:
-                s16, f16 = subs_of(p16["src"], R16_COMMIT)
+                s16, f16 = subs_of(p16["src"], R15_COMMIT if "out/r15/" in p16["src"] else R16_COMMIT)
                 s18, f18 = subs_of(src18, None)
                 i = next((j for j, sb in enumerate(s16) if sb["start_frame"] / f16 <= off < (sb["end_frame"] + 1) / f16),
                          None)
-                if i is not None and i < len(s18) and s18[i]["label"] == s16[i]["label"]:
+                j = match_sub(s16, i, s18) if i is not None else None
+                if j is not None:
                     d = off - s16[i]["start_frame"] / f16
-                    off = min(s18[i]["start_frame"] / f18 + d, (s18[i]["end_frame"] + 1) / f18 - 0.05)
-                    row["matched_by"] = f"sub-step {i} ({s18[i]['label']})"
+                    off = min(s18[j]["start_frame"] / f18 + d, (s18[j]["end_frame"] + 1) / f18 - 0.05)
+                    row["matched_by"] = f"sub-step {i} -> {j} ({s18[j]['label']}: {(s18[j].get('caption') or '')[:50]})"
             elif p16["kind"] == "mp4" and "out/r17/" in src18:
-                s16, f16 = subs_of(p16["src"], R16_COMMIT)
+                s16, f16 = subs_of(p16["src"], R15_COMMIT if "out/r15/" in p16["src"] else R16_COMMIT)
                 s17, f17 = subs_of(src18, R17_COMMIT)
                 i = next((j for j, sb in enumerate(s16) if sb["start_frame"] / f16 <= off < (sb["end_frame"] + 1) / f16),
                          None)
-                if i is not None and i < len(s17) and s17[i]["label"] == s16[i]["label"]:
+                j = match_sub(s16, i, s17) if i is not None else None
+                if j is not None:
                     d = off - s16[i]["start_frame"] / f16
-                    off = min(s17[i]["start_frame"] / f17 + d, (s17[i]["end_frame"] + 1) / f17 - 0.05)
-                    row["matched_by"] = f"sub-step {i} ({s17[i]['label']}), round 17's render"
+                    off = min(s17[j]["start_frame"] / f17 + d, (s17[j]["end_frame"] + 1) / f17 - 0.05)
+                    row["matched_by"] = f"sub-step {i} -> {j} ({s17[j]['label']}), round 17's render"
             row[f"{k}_18"] = round(p18["start_s"] + off, 2)
             row["clip"] = stem(p18)
             row["render"] = ("round 18" if "out/r18/" in src18 else "round 17" if "out/r17/" in src18 else

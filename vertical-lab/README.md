@@ -9,6 +9,105 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## Round 18: the safety batch finished: the clips on the current floor, every bill line priced, the side panels measured (2026-12-01)
+
+Sterling on #318 (2026-12-01): "round 18: finish what round 17 left open on the safety batch": the clips still on round
+16's floor drawn again, each passing its own audit, and the long-form rebuilt and uploaded unlisted; the 102 bill lines
+with no price priced; #484's clear floor at each Shuttle's swinging service panel; and, for the highlight (#390), which
+of this round's clips and timestamps to use. [`notes/round18.md`](notes/round18.md) has the detail.
+
+- **The video:** [round 18's long-form](https://www.youtube.com/watch?v=NZ3JGQmEdEU), **unlisted** (as rounds 16 and 17),
+  subscribers not notified: 1:32:52, 73 chapters, 1280 x 720 at 30 fps, narrated (83 lines; the one changed line
+  heard back by faster-whisper base.en and small.en with no word wrong). It supersedes round 17's
+  [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA). 12 of its clips are this round's renders; round 17's
+  6 (the set-up movie, the docking clips, chapter 2, the finale, the batch's walk) and round 16's other 37 are cut
+  from those rounds' YouTube copies through the CubXL Pi (`r15_recover.py`, every frame count matched).
+- **Which clips can show the batch at all.** `setup_lab.build` draws its props, so only the clips built on it can show
+  them: chapters 1 and 4-7, the 9:22 clip, cabling, maintenance and waste, all drawn again this round (with round 17's
+  set-up movie, finale and walk). Chapters 2 and 3 and the turnaround build floors of their own that never drew the
+  lab's stations; round 16 found chapter 2 byte-identical when it drew it again. So [`lab_props.py`](lab_props.py)
+  now draws the lab's own floor props into chapters 2 and 3, prop by prop and only on the floor those scenes have
+  (nothing hung on racking or a roof they don't draw). Chapter 3 is drawn again with them: the gap between the
+  Shuttles and the floor by the Aconity, where the lab has B570 posts with the batch's kit boards, had been empty since
+  round 15. Chapter 2's redraw is ready (`render_r18.py queue ch2`) but didn't fit the six hours, so the video keeps
+  round 17's render of it. The turnaround's eight clips are mostly inside the machine and keep round 16's frames.
+- **The bill, every line priced** ([`safety/README.md`](safety/README.md#priced-in-round-18)). Three helper agents
+  priced the 102 lines round 17 left without a price, with the page each figure is on
+  ([`safety/out/pricing_r18.json`](safety/out/pricing_r18.json)); [`safety/price_r18.py`](safety/price_r18.py) merges
+  them and rewrites the bill's figures. #318's floor is now **$620,919 ($450,174-795,397) one-time and $34,773 a year in
+  cash** (round 17: $484,740 and $26,057, with the 102 lines unpriced). Staff time is priced beside it, not in it:
+  $76,236 once and $92,932 a year, more than half of the yearly part someone on call round the clock while the lab runs
+  lights-out. The electrical fit-out the batch places (the bay, T1 and T2, three panelboards, $60,244) is priced too, but
+  stays out of the safety totals, as round 17 ruled. `handoffs.md` carries the new figures, with a round-18 block for
+  the threads that already applied round 17's text.
+- **#484's side panels: measured, nothing moved** ([`out/service_panels.png`](out/service_panels.png)). Kardex publishes
+  no clearance; its order sheets make the swinging side a choice ("One side Swing / one side Fixed") and have a box for
+  "Customer has no lateral access to the unit". The sieving cell and the Aconity take only the front of the Shuttles'
+  outer sides: the back 2.50 m of Shuttle 1's west side (of 3.12 m) is clear 1 m deep, the back 1.87 m of Shuttle 2's
+  east side 800 mm deep, and the 800 mm gap between the units is clear for 2.35 m. Where the panel sits along the side,
+  its leaf and the floor it needs are Kardex question 2 in [`safety/README.md`](safety/README.md#for-kardex). Only a
+  panel at the front of an outer side would move a machine.
+
+- **The highlight (#390):** its branch is untouched. [`safety/handoffs.md`](safety/handoffs.md#pr-390-the-highlight)
+  gives each of its shots' times in this long-form, carried from round 16's by sub-step
+  ([`r18_highlight_map.py`](r18_highlight_map.py)), and the batch's new shots.
+
+![#484: the floor at the Shuttles' sides](out/service_panels.png)
+
+### Renders (round 18)
+
+At 1280 x 720 into `out/r18/` (git-ignored; [`render_r18.py`](render_r18.py)), drawn at 15 fps, each checking its own
+frames as it rendered (collide.py's strict rules), three or four at once through `runner_guard.py`:
+
+| Clip | Length | Frames checked | Arm frames in collision | Moving-part frames | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `waste_clip` | 117.3 s | 1,399 | 0 | 0 | the third pass: the first two caught round 17's kit board on the glovebox's B570 post (3 frames of the person's coat) and then the argon cylinders at the west end (5 frames) in the person's walk to the powder point; the walk now goes north at x -8,900 past the board and over to x -8,600 before the cylinders, 155-160 mm clear of each |
+| `alloy_charge` (ch. 1) | 307.7 s | 3,435 | 4 | 4 | as in rounds 15 and 16: a fingertip 12 mm into the base camera's case, setting a cup in the carrier |
+| `alloy_print` (ch. 3) | 267.9 s | 3,410 | 0 (round 16: 1) | 192 | now with the lab's own floor props (`lab_props.py`); every moving-part frame is the MiR250's skirt over #485's 3 mm bond plates at its docks: a checker artifact (below) |
+| `alloy_powder` (ch. 4) | 214.0 s | 2,625 | 0 | 0 | |
+| `alloy_workflow` (ch. 5) | 385.7 s | 5,249 | 2 | 35 | round 16's 2 and 3 (the plate 3 mm into the depowdering rotor, a bar 6 mm into its trough), and 32 of the bond-plate artifact at Shuttle 1 |
+| `alloy_prep` (ch. 6) | 281.6 s | 3,565 | 0 | 2 | the work itself: the holder lowered into the alumina on the cloth |
+| `alloy_characterize` (ch. 7) | 246.7 s | 3,198 | 0 | 0 | |
+| `vlm_cabling` | 35.4 s | 327 | 0 | 0 | |
+| `bay_camera` | 33.3 s | 358 | 0 | 0 | #480's exhaust dock in the bay (round 16's frames lacked it) |
+| `base_cameras` (VLM half) | 24.8 s of 46.0 s | 289 | 0 | 0 | the same; joined to round 16's atomizer half (an `atom_base` scene, no docks) |
+| `upkeep_clip` | 126.2 s | 1,513 | 0 | 0 | the person included |
+| `vlm_workflow` (9:22) | 108.5 s | 1,425 | 0 | 0 | |
+
+- **The bond-plate artifact.** The movers check takes anything whose top is within 6 mm of the floor as floor (tape is
+  paint; a MiR250's skirt is drawn down to the floor). #485's bond plates are 3 mm, but they were merged by material
+  into one mesh with the batch's tall steel parts (panic bars, gas-bank chains, table legs), so the check saw one tall
+  body. Chapters 3 and 5 rendered before the fix; the plates have their own material since
+  (`point_of_use_batch.py`, `sb_plate`), and no later clip reports them. The only floor-level steel on chapter 3's route
+  is the five plates at its docks, and each contact is 3 mm, the plate's thickness.
+- **Not drawn again:** chapter 2 with the lab's props (`lab_props.py` is in it, `render_r18.py queue ch2`), which did
+  not fit the six hours: the long-form keeps round 17's render of it. The turnaround's eight clips, the floor cleaning,
+  ICP-MS, the machining cell and the scale-up build floors of their own and keep round 16's frames. The set-up movie,
+  the docking clips, the finale and the batch's walk are round 17's renders, cut from its video.
+- **Round 16 against round 18, the same moment** (`r18_compare.py`, from round 16's YouTube copy on the stream's own
+  timestamps):
+
+![Chapter 3](out/r18_compare_alloy_print.png)
+![Chapter 5](out/r18_compare_alloy_workflow.png)
+![The waste clip](out/r18_compare_waste_clip.png)
+
+### Running it (round 18)
+
+```
+python3 point_of_use_batch.py panels && python3 service_panels_plan.py   # #484: out/service_panels.json, .png
+python3 safety/price_r18.py                # the priced lines into safety/out/bill.json and safety/README.md
+python3 render_r18.py queue                # 720p into out/r18/, each clip auditing itself; `table` lists the audits
+python3 render_r18.py basecams             # the base cameras' new VLM half + round 16's atomizer half
+# rounds 16's and 17's long-forms back as clips (through a lab Pi's SOCKS tunnel), then the rebuild
+R15_URL=https://www.youtube.com/watch?v=9H5qam-p6tA R15_COMMIT=66ca58ee R15_YT=/tmp/r17yt R15_OUT=r17 \
+    python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080     # then `cut setup_lab vlm_hookups ...`
+LONGFORM_HD_DIR=r18,r17,r16 LONGFORM_RECOVERED_LIST=r17:66ca58ee,r16:c59d73ad LONGFORM_AUDIT_TAG=round18 \
+    ROUND_BASE=66ca58ee python3 longform.py audit && python3 longform.py && python3 longform.py upload
+python3 r18_compare.py alloy_print 262 "..."   # round 16 against round 18 at one moment
+python3 r18_highlight_map.py highlight.py      # #390's shots carried into this long-form (safety/handoffs.md)
+```
+
+
 ## Round 17: the safety batch folded into the lab, the renders and these docs (2026-12-01)
 
 Sterling on #318 (2026-12-01): "fold the vertical lab's safety batch into the main renders and the top-level docs.

@@ -125,7 +125,7 @@ plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,80
 | PR #331 | the same | `vertical-lab/procurement/lab_answers.md` | 5 | the building the safety plan assumes; site rows for emergency water, gases, gas detection, the electrical bay, dust collection, fire and the floor; the safety review; hazardous materials; a sound level on every quote |
 | PR #331 | the same | `vertical-lab/procurement/production.md` | 5 | AMAZEMET's sound level, Meltio's house argon inlet, Formlabs' Resin Washing Solution |
 | PR #331 | the same | `vertical-lab/procurement/production.csv` | 3 | the same three questions in their rows |
-| PR #390 | its own branch | the highlight's next edition | 0 | no text change: where its safety shot can come from in round 17's long-form (below) |
+| PR #390 | its own branch | the highlight's next edition | 0 | no text change: every shot's time in round 18's long-form, carried by sub-step, and new safety shots (below) |
 ## PR #344: facility sites (#343)
 
 [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344), head `13e3002` (2026-11-17). Its latest comment
@@ -4012,10 +4012,42 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 
 ## PR #390 (the highlight)
 
-No text to change. The highlight's next edition can take its safety shot from round 17's long-form (unlisted;
-`out/longform.json` has the times): the walk round the batch at 9:43-10:51 (`out/r17/safety_batch.mp4`, its own
-captions), or the layout still from 10:51. This run didn't recut the highlight: its script and editions live on
-PR #390's branch.
+No text to change on PR #390's branch (this run didn't touch it). Its next edition should take its shots from round 18's
+long-form, [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) (unlisted, 1:32:52; `out/longform.json` has every
+part's start), in place of round 16's (`SOURCES["r16"]`, YWbplBXPC84): add a source `r18` with that id, the same itag 232
+and size (1280, 720), and move each shot's `t0`, `t1` and `still` as below.
+
+Each shot was carried from round 16's video by its sub-step ([`../r18_highlight_map.py`](../r18_highlight_map.py),
+[`../out/r18_highlight_map.json`](../out/r18_highlight_map.json)): the step under the old time in the render round 16
+used, the same step (same caption, same occurrence) in the render round 18 uses, and that part's start in round 18's
+long-form. Six of the shots' clips are this round's renders, which now show the safety batch's props on the floor; in
+chapter 3 (`sieve`) the lab's Class D posts and kit boards stand between the Shuttles and by the Aconity.
+
+| Shot (`SHOTS` key) | Clip in round 18's long-form | Its render | Round 16: t0-t1 (still) | **Round 18: t0-t1 (still)** | Matched by |
+| --- | --- | --- | --- | --- | --- |
+| `charge` (The charge) | `alloy_charge` | round 18 | 1167.0-1178.0 (1167.27) | **1274.4-1285.4 (1274.67)**, 21:14.40 | sub-step 13 -> 13 (2/6: The UR10e takes an empty 5N Al cup from the rack, ) |
+| `atomize` (Melt and atomize) | `alloy_atomize` | round 17 | 1713.0-1725.6 (1723.96) | **1820.4-1833.0 (1831.36)**, 30:20.40 | sub-step 151 -> 151 (4/5), round 17's render |
+| `sieve` (Sieve and print) | `alloy_print` | round 18 | 2861.0-2873.0 (2872.07) | **2968.4-2980.4 (2979.47)**, 49:28.40 | sub-step 100 -> 100 (2/5: Coloured now only to tell them apart: the fraction) |
+| `powder` (The powder, checked) | `alloy_powder` | round 18 | 3147.0-3160.5 (3160.07) | **3254.4-3267.9 (3267.47)**, 54:14.40 | sub-step 65 -> 65 (3/7: The pattern: aluminium's fcc peaks and silicon's d) |
+| `tensile` (Depowder, cut, heat treat, test) | `alloy_workflow` | round 18 | 3607.5-3620.0 (3618.97) | **3714.9-3727.39 (3726.37)**, 61:54.90 | sub-step 262 -> 262 (7/7: The pull: the crosshead rises at a constant rate a) |
+| `prep` (Sample prep) | `alloy_prep` | round 18 | 3894.0-3906.2 (3895.86) | **3999.0-4011.2 (4000.86)**, 66:39.00 | by its caption ("The 320-grit disc from the bottom shelf..."): round 16's frames were round 15's render, whose sub-steps |
+| `characterize` (Characterizing the build) | `alloy_characterize` | round 18 | 4039.0-4051.0 (4050.06) | **4146.4-4158.4 (4157.46)**, 69:06.40 | sub-step 22 -> 22 (SEM: Door in, EVAC: about three minutes to vacuum. Then) |
+| `plate` (Automating the atomizer (#353)) | `atom_plate` | round 16 (recovered) | 2264.4-2275.7 (2265.4) | **2371.8-2383.1 (2372.8)**, 39:31.80 | the same offset in the same recovered frames |
+| `coupling` (Services on every tray) | `vlm_coupling` | round 16 (recovered) | 254.0-265.0 (262.0) | **254.0-265.0 (262.0)**, 4:14.00 | the same offset in the same recovered frames |
+| `safety` (Safety assets (#379)) | `safety` | round 16 (recovered) | 539.8-550.8 (545.0) | **540.6-551.6 (545.8)**, 9:00.60 | the same offset in the same recovered frames |
+| `floor` (Cleaning the floor (#369)) | `floor_clean_people` | round 16 (recovered) | 5089.2-5100.2 (5094.0) | **5196.6-5207.6 (5201.4)**, 86:36.60 | the same offset in the same recovered frames |
+| `waste` (Waste (#371)) | `waste_clip` | round 18 | 5310.0-5322.0 (5320.0) | **5417.4-5429.4 (5427.4)**, 90:17.40 | sub-step 36 -> 36 (3/4 The vacuum liners: The sealed liner comes out by its neck, over the v) |
+| `scaleup` (Scaling up) | `scaleup` | round 16 (recovered) | 4736.0-4747.0 (4744.0) | **4843.4-4854.4 (4851.4)**, 80:43.40 | the same offset in the same recovered frames |
+| `lab` (The whole lab at speed: a model year, week by week) | `timelapse` | round 17 | 5436.0-5453.4 (5442.43) | **5543.4-5560.8 (5549.83)**, 92:23.40 | sub-step 4 -> 4 (4/4  Month by month), round 17's render |
+
+- **Check before cutting:** the stills of `sieve` and `prep` were compared frame against frame; the others follow the
+  same rule. `prep` is matched by its caption and lands about a second from the old pose. `band_top` (where the
+  long-form's caption band starts) may move where a caption changed: re-run its `bandscan` on the new source.
+- **New shots it could take** for the safety batch: the walk round the batch (`safety_batch`, round 17's render) at
+  9:43.20-10:50.80; the layout still at 10:50.80; the Shuttles' side-panel floor (#484, new this round)
+  at 11:18.83; the waste clip's hood with the chemical corner behind it at 89:49.00.
+- **Kept from earlier rounds:** `plate`, `coupling`, `safety`, `floor` and `scaleup` are round 16's frames in both
+  videos (they build their own floor), `atomize` and `lab` are round 17's renders.
 
 ## Placeholders
 
