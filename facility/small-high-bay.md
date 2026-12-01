@@ -444,7 +444,7 @@ without ESFR. Research Park itself has office and lab space but no high bay, and
    - **The sublease** is built and available now, but its 400 A at 208 V needs an upgrade before the cooling and fans,
      and the slab cuts for the EDM and the showers' drains would need both the tenant's and the landlord's consent.
    - **R&H** is 1.9 miles from BYU, zoned M-2, with a crane bay of unknown height. Ask Colliers for the bay's eave and
-     hook height, and whether part could be leased.
+     hook height (31.5 ft clear takes #318's 9.15 m Shuttles, 33 ft under ESFR), and whether part could be leased.
 
 **For the purpose-built high bay later,** Provo's Airport Industrial zone (55 ft) joins Eagle Mountain's industrial
 land ([README](README.md#land-for-a-purpose-built-building-with-a-high-bay)) as a place where 51-53 ft clear is
@@ -455,6 +455,20 @@ labs, or a shared research building, could host a pilot cell while a building is
 
 ## How this was made, and what's missing
 
+- **Re-checked 2026-12-01,** after merging PR #344's branch: #318's Shuttles at 9.15 m since round 14, Kardex's height
+  grid, and PR #318's safety equipment (its power, emergency water, drains, exits and rooms). What changed:
+  - **Height:** only Mountain Point Bldg 3 takes #318's Shuttles as drawn. The 28 ft best fits (Hobble Creek, Skyline
+    Bldg 1) take 8.05 m units, 40 trays in two instead of 48, and the 32 ft spaces near the U take them only without
+    ESFR. On the grid only the 36 ft count moved (58 to 56 trays).
+  - **Power:** round 11 is about 270 A at 480 V with the safety load. Hobble Creek's and Mountain Point's suite shares
+    (about 200 and 220 A) now fall short of it rather than matching it, so ask for 300-400 and about 400 A. The condos
+    and subleases needed an upgrade before, and need a bigger one now.
+  - **Water and drains:** no listing states its water service or lets the slab be cut. Both are now in each site's
+    asks, with a second personnel door at 6,000 ft² and up.
+  - **The safety floor changes no site's fit.** The safety rooms fit inside the three layouts
+    ([§1](#what-changes-when-the-building-is-small)), and each recommended site is 6,720 ft² or more, room for the
+    6,000 ft² one.
+  - **Sprinklers:** PR #318's docs lean towards them, so an unsprinklered small unit may need them added.
 - **Searches:** web searches across CommercialCafe, CommercialSearch, CBRE and broker pages, city and University
   pages, and FAA and airport documents. The listings this page leans on were re-read on their own pages on 2026-11-28:
   Hobble Creek Bldg 1, the Orem sublease, Ironworks Bldg 2, 1664 N 400 E, Payson Central Tech, R&H Provo, Mountain
