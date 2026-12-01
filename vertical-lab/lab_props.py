@@ -50,7 +50,9 @@ def parts(keep, rects: list | None = None) -> dict:
 
     def put(mesh, mat):
         by.setdefault(mat, []).append(mesh)
-        if rects is not None and mesh.n_points:
+        # the plan box leaves out what lies on the floor (a B570's 1 mm KEEP CLEAR marking runs 935 mm out in front of
+        # its post, a bond plate is 3 mm): floor to walk and drive on, as collide.Movers' FLOOR_MM has it
+        if rects is not None and mesh.n_points and mesh.bounds[5] > 6.0:
             b = mesh.bounds
             lo, hi = cur.setdefault("lo", [b[0], b[2], b[4]]), cur.setdefault("hi", [b[1], b[3], b[5]])
             lo[:] = [min(lo[0], b[0]), min(lo[1], b[2]), min(lo[2], b[4])]

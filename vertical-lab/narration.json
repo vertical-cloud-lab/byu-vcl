@@ -540,10 +540,10 @@
  },
  {
   "chapter": "checks",
-  "part": "collisions/round18_table.png",
+  "part": "collisions/round19_table.png",
   "offset": 0.5,
   "text": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
-  "source": "out/collisions/round18_summary.json (longform.py audit, round 18)"
+  "source": "out/collisions/round19_summary.json (longform.py audit, round 19)"
  },
  {
   "chapter": "upkeep",
@@ -580,8 +580,8 @@
   "chapter": "floor",
   "part": "floor_pass",
   "at": 1.0,
-  "text": "The whole night's pass, seen from above: fifty-two work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty-one minutes to nearly an hour and a half.",
-  "source": "out/floor_pass.json (summary: 53 spots, 45 studs, 88.7 against 42.9 min), PR #369; round 16: re-run with the powder point and the machining cell (out/floor_pass.json)"
+  "text": "The whole night's pass, seen from above: fifty-one work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty minutes to nearly an hour and a half.",
+  "source": "out/floor_pass.json (summary: 53 spots, 45 studs, 88.7 against 42.9 min), PR #369; round 16: re-run with the powder point and the machining cell (out/floor_pass.json); round 19: with the lab's floor props in the floor model, 51 spots, 40 studs, 85.3 against 40.5 min"
  },
  {
   "chapter": "floor",

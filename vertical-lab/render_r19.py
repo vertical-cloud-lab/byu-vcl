@@ -40,14 +40,15 @@ R.AUDITED.clear()
 
 # the longest first, so the three slots finish together
 ORDER = ["atom_bn", "atom_plate", "atom_vacuum", "atom_crucible_in", "atom_crucible_out", "atom_cameras",
-         "atom_latch", "atom_container", "floorclean", "basecams_atom", "machining"]
+         "atom_latch", "atom_container", "floorclean", "basecams_atom", "machining", "finale"]
 
 WHAT = {"atom_cameras": "the melt-chamber and melt-stream cameras", "atom_latch": "the furnace latch",
         "atom_container": "the powder container off, a clean one on", "atom_vacuum": "vacuuming the chamber",
         "atom_plate": "swapping the atomizing plate", "atom_crucible_out": "the crucible out",
         "atom_bn": "cleaning the crucible, recoating it with BN", "atom_crucible_in": "the rebuild",
         "floorclean": "floor cleaning: a visible spill, the person's part", "machining": "the charge-cup cell",
-        "basecams_atom": "base cameras, the atomizer half"}
+        "basecams_atom": "base cameras, the atomizer half",
+        "finale": "the whole lab at speed: its video counter for 28 stream cameras (round 17's counted 26)"}
 
 
 def basecams() -> None:

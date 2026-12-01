@@ -121,6 +121,19 @@ class Floor:
             px, py = dk["target_post"]
             self.posts.append((px, py))
             occ |= self.rect(px - POST_FOOT, px + POST_FOOT, py - POST_FOOT, py + POST_FOOT)
+        # round 19 (#303, PR #318): the lab's floor props (lab_props.rects: #379's Class D units, the showers and O2
+        # posts, #452's units, the safety batch's posts, boards, cabinets and stands; not what lies on the floor, such
+        # as bond plates and KEEP CLEAR markings, nor what hangs on the racking or the roof), which unit 3 drives round
+        # and doesn't clean under. VLAB_LAB_PROPS=0: the floor as round 16 had it
+        self.props = {}
+        try:
+            import lab_props
+            if lab_props._on():
+                for k, r in lab_props.rects(lambda x, y: True):
+                    self.props[k] = tuple(float(v) for v in r)
+                    occ |= self.rect(*r)
+        except Exception as ex:                                     # noqa: BLE001
+            print("floor_cleaning: the lab's floor props left out:", ex, flush=True)
         vs = tuple(self.rects.pop("powder_point", VAC_STATION))     # round 16: the lab's own, measured by fit
         self.rects["vacuum station"] = vs
         occ |= self.rect(*vs)
