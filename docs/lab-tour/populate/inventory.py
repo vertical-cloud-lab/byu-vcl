@@ -30,6 +30,7 @@ SRC = {
     'lab': dict(cad=True, label='lab-models CAD (byu-vcl PR #240)', url='https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models'),
     'labware': dict(cad=True, label='lab-models labware CAD', url='https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware'),
     'piper': dict(cad=True, label='robot-arms PiPER twin meshes', url='https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/Digital%20Twin/assets/piper'),
+    'arms_tag': dict(cad=True, label='robot-arms AprilTag cube print', url='https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes'),
     'doser': dict(cad=True, label='powder-doser CAD', url='https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly'),
     'tour': dict(cad=False, label='lab-tour model', url='../scene/models.js'),
     'new': dict(cad=False, label='new model', url='../scene/assets.js'),
@@ -118,8 +119,9 @@ fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.
 g = group('enclosure', 'The atomizer enclosure', '14 × 10.3 × 9 ft galvanized booth, two strip doors at the free corner',
           cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
 add(g, 'Atomizer enclosure, 14 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
-add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder.glb', up='z', x=7.15 * F, y=1.65 * F, src='lab', label=True, seq=-9, ev='t0317_A, t0341_A',
-    tint={'cabinet': '#2338b5', 'hmi screen': '#0e1a2b'})
+add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder.glb', up='z', x=7.15 * F, y=1.65 * F, src='lab', label=True, seq=-9, ev='t0317_A, t0317_B, t0341_A',
+    tint={'cabinet': '#2338b5', 'hmi screen': '#0e1a2b', 'furnace': '#c8cdd2', 'collar': '#c8cdd2', 'neck': '#c8cdd2', 'chamber': '#c8cdd2', 'chute': '#c8cdd2', 'clamp': '#c8cdd2'})
+add(g, 'rePowder stainless housing and hopper', kind='steelHousing', x=7.15 * F - 0.22, y=1.65 * F + 0.3, src='new', ev='t0317_B: the silver housing in front of the blue cabinet')
 add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a'), x=11.55 * F, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
 add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e'), x=12.4 * F, y=0.2, seq=-8, ev='t0309_A')
 add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#5a2a2a', cap='#2a8a8a'), x=13.25 * F, y=0.2, seq=-8, ev='t0293_A, t0309_A')
@@ -165,12 +167,14 @@ add(g, 'Black backpack', kind='backpack', x=11.0 * F, y=3.2 * F, rot=20, ev='t02
 prep = S(7.25 * F, 8.85 * F, 1.52, 0.76, 0.76, 'up')
 add(g, 'Prep table (white top)', kind='deskTable', opts=dict(w=1.52, d=0.76, h=0.76, top='#f4f4f2', legs='#c5cad0'), x=prep.x, y=prep.y, facing='up', label=True, ev='t0365_A, t0381_B')
 on(g, prep, -0.05, 0.02, 'A&D HR-100A balance with breeze break', glb='lw_balance_hr100a.glb', up='z', src='labware', label=True, seq=1, ev='t0381_B')
-on(g, prep, -0.05, 0.02, 'Powder doser (auger on printed frame)', elev=0.76 + 0.18, glb='full_assembly_165.glb', up='z', scale=0.001, src='doser', label=True, seq=2,
-   tint={'*': '#2f6fe0'}, ev='t0365_A, t0381_B: the doser stands on the prep table inside the enclosure')
+on(g, prep, -0.05, 0.02, 'Powder doser (auger, servos and mounting plate)', elev=0.76 + 0.2, glb='full_assembly_165.glb', scale=0.001, src='doser', label=True, seq=2,
+   ev='t0365_A, t0381_B: the doser stands on the prep table inside the enclosure')
+on(g, prep, -0.05, 0.02, 'Doser frame (blue printed uprights and bridge)', kind='printedPart', opts=dict(w=0.34, d=0.3, h=0.52, color='#2f6fe0', kind='rack'), ev='t0381_B')
 on(g, prep, 0.35, -0.15, 'Doser camera pole', kind='printedPart', opts=dict(w=0.025, d=0.025, h=0.45, color='#17191c'), ev='t0381_B')
 on(g, prep, 0.45, 0.15, 'Doser control board', kind='pcbBoard', opts=dict(w=0.1, d=0.07), ev='t0381_B')
 on(g, prep, 0.55, -0.12, 'Wood block', kind='printedPart', opts=dict(w=0.18, d=0.07, h=0.07, color='#d9b27c'), rot=25, ev='t0381_B')
-on(g, prep, -0.45, 0.1, 'Vials, red caps', kind='rackVials', opts=dict(n=4, pitch=0.035), rot=70, ev='t0381_B')
+for k in range(4):
+    on(g, prep, -0.42 + 0.035 * k, 0.12 + 0.012 * k, f'20 mL vial with powder ({k + 1})', glb='lw_vial_20ml_powder.glb', up='z', src='labware', tint={'cap': '#c0262d'}, ev='t0381_B')
 on(g, prep, -0.6, -0.2, 'Wire spool and USB hub', kind='printedPart', opts=dict(w=0.08, d=0.08, h=0.05, color='#1f2226'), ev='t0381_B')
 on(g, prep, 0.15, 0.25, 'Tweezers and probe', kind='tool', opts=dict(kind='marker', color='#c5cad0', l=0.16), ev='t0381_B')
 t2 = S(3.05 * F, 8.85 * F, 1.2, 0.6, 0.74, 'up')
@@ -220,9 +224,9 @@ on(g, cell, 0.6, 0.6, 'Yellow E-stop on the front-right leg', elev=0.45, kind='b
 # bench's left end is just right of the pillar and its front about 0.8 m off the enclosure face
 h2b = S(2.565, 3.6, 1.29, 0.68, 0.91, 'down')
 add(g, 'Black-top bench with wood cabinet (H2D bench)', kind='labBench', opts=dict(w=1.29, d=0.68, h=0.91, base='woodCab'), x=h2b.x, y=h2b.y, src='tour', ev='t0413_A, t0415_B, t0417_A')
-on(g, h2b, -0.27, -0.03, 'Bambu Lab H2D "Théoden"', glb='h2d.glb', up='z', src='lab', label=True, ev='t0417_A, t0425_A: the H2D is in CB154 now',
-   tint={'frame': '#2a2d31', 'front strip': '#c5cad0', 'door glass': '#1d2630'})
-on(g, h2b, -0.27, -0.03, 'AMS 2 Pro on the H2D', elev=0.91 + 0.626, kind='amsTop', opts=dict(w=0.38, d=0.27, h=0.2), ev='t0425_A')
+on(g, h2b, -0.36, -0.03, 'Bambu Lab H2D "Théoden"', glb='h2d.glb', up='z', src='lab', label=True, ev='t0417_A, t0425_A: the H2D is in CB154 now',
+   tint={'frame': '#a3a9b0', 'front strip': '#d5d9de', 'door glass': '#1d2630', 'lid glass': '#2a3440'})
+on(g, h2b, -0.36, -0.03, 'AMS 2 Pro on the H2D', elev=0.91 + 0.626, kind='amsTop', opts=dict(w=0.38, d=0.27, h=0.2), ev='t0425_A')
 for u, v, nm, spec in [
     (0.1, 0.05, 'White printed stand, blue tape', dict(kind='printedPart', opts=dict(w=0.18, d=0.16, h=0.2, color='#f4f4f2', kind='stand'))),
     (0.3, 0.2, 'Bambu accessory box', B(0.14, 0.12, 0.08, '#f4f4f2', label='#e8772e')),
@@ -249,6 +253,7 @@ for u, v, nm, spec in [
     (0.1, 0.18, 'Scissors', dict(kind='tool', opts=dict(kind='scissors', color='#e8772e', l=0.18))),
     (0.45, 0.1, 'White rod on a blue holder', dict(kind='printedPart', opts=dict(w=0.2, d=0.05, h=0.05, color='#f4f4f2'))),
     (0.35, -0.2, 'Black parts', dict(kind='printedPart', opts=dict(w=0.08, d=0.05, h=0.04, color='#17191c'))),
+    (-0.05, -0.22, 'AprilTag cube collar (A)', dict(glb='tag_collar.glb', up='z', src='arms_tag')),
 ]:
     on(g, atb, u, v, nm, ev='t0461_A', **spec)
 for k, (u, v, e, nm, spec) in enumerate([
@@ -260,7 +265,7 @@ for k, (u, v, e, nm, spec) in enumerate([
     (-0.4, 0.0, 0.45, 'Carton (middle shelf)', B(0.28, 0.25, 0.12, '#c9a678')),
 ]):
     on(g, atb, u, v, nm, elev=e, ev='t0465_A, t0469_A', **spec)
-add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0.8, m='greyDark'), x=2.0 * F, y=12.1 * F, src='tour', est=True, ev='robot-arms#2, 10-09 cell frames')
+add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0.8, m='greyDark'), x=0.5, y=3.55, src='tour', est=True, ev='robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet')
 
 # ============================================================================ 3. the closet wall and the entrance
 g = group('entrance', 'By the entrance', 'Balance table, ladder, cartons and coats along CB158', cam=[5.6, 3.0, 6.3], at=[2.9, 0.8, 8.5], fov=50, drift=-10)
@@ -414,7 +419,6 @@ for surf, u, e, nm, spec in [
 on(g, b2, 0.3, 0.05, 'Bambu Lab A1 mini (on the whiteboard bench)', glb='a1mini.glb', up='z', rot=0, src='lab', label=True, ev='t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead')
 add(g, 'Big grey trash can with black liner', kind='trashCan', opts=dict(d=0.56, h=0.8, color='#5f6369'), x=W - 0.45, y=4.22, ev='t0157_A, t0161_A')
 add(g, 'Yellow Class D extinguisher', kind='extinguisher', x=W - 0.2, y=12.15 * F, facing='left', src='tour', label=True, ev='t0157_A, gripper cam 11-05')
-add(g, 'Grey bin under the towel dispenser', kind='trashCan', opts=dict(d=0.4, h=0.6, color='#8a929b', square=True), x=W - 0.35, y=10.95 * F, ev='t0217_A')
 
 # ============================================================================ 6. the island
 g = group('island', 'The island', 'Black-top bench and raised wood shelf, mid-room', cam=[6.3, 2.5, 8.1], at=[3.9, 0.9, 6.3], fov=50, drift=-8)
@@ -489,7 +493,6 @@ for u, v, nm, spec in [
 add(g, 'Black mesh office chair by door 154-2', kind='officeChair', opts=dict(mesh=True), x=6.55, y=0.75, rot=200, ev='t0209_A, t0217_A')
 add(g, 'Grey square bin by door 154-2', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#8a929b', square=True, bag=None), x=5.75, y=0.25, ev='t0213_A, t0225_A')
 add(g, 'Grey square bin by door 154-2 (2)', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#9aa1a9', square=True, bag=None), x=5.4, y=0.25, ev='t0213_A, t0225_A')
-add(g, 'Black trash can by the sink', kind='trashCan', opts=dict(d=0.45, h=0.7, color='#24272c'), x=W - 0.95, y=3.0, ev='t0209_A, t0489_A')
 
 
 # ============================================================================ write

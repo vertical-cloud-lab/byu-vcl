@@ -157,8 +157,8 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/fet
   const t0 = await frames('populate', undefined, PFPS, dir, POP, 'jpg');   // JPEG frames: 0.1 s to grab instead of 0.5 s
   const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.jpg')];
   execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(PD, 'populate.mp4')]);
-  // GIF: the whole run at 6 fps, 720 px wide, 128 colours (about 8 MB)
-  execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+  // GIF: the whole run at 4 fps, 640 px wide, 96 colours, to stay under GitHub's 10 MB for images in comments
+  execFileSync(FFMPEG, [...input, '-vf', 'fps=4,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(PD, 'populate.gif')]);
   console.log(`populate/populate.mp4, populate/populate.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }

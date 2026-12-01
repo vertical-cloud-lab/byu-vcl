@@ -601,7 +601,7 @@
     "label": "lab-models CAD (byu-vcl PR #240)",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
    },
-   "ev": "t0317_A, t0341_A",
+   "ev": "t0317_A, t0317_B, t0341_A",
    "est": false,
    "label": true,
    "wall": false,
@@ -610,8 +610,34 @@
    "seq": -9,
    "tint": {
     "cabinet": "#2338b5",
-    "hmi screen": "#0e1a2b"
+    "hmi screen": "#0e1a2b",
+    "furnace": "#c8cdd2",
+    "collar": "#c8cdd2",
+    "neck": "#c8cdd2",
+    "chamber": "#c8cdd2",
+    "chute": "#c8cdd2",
+    "clamp": "#c8cdd2"
    }
+  },
+  {
+   "id": "repowder-stainless-housing-and-hopper",
+   "name": "rePowder stainless housing and hopper",
+   "group": "enclosure",
+   "x": 1.959,
+   "y": 0.803,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0317_B: the silver housing in front of the blue cabinet",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "steelHousing"
   },
   {
    "id": "argon-cylinder-1--5n---brass-regulator",
@@ -1588,12 +1614,12 @@
    "seq": 1
   },
   {
-   "id": "powder-doser--auger-on-printed-frame",
-   "name": "Powder doser (auger on printed frame)",
+   "id": "powder-doser--auger--servos-and-mounting",
+   "name": "Powder doser (auger, servos and mounting plate)",
    "group": "enclosure",
    "x": 2.26,
    "y": 2.677,
-   "elev": 0.94,
+   "elev": 0.96,
    "facing": "up",
    "rot": 0,
    "source": {
@@ -1606,11 +1632,34 @@
    "label": true,
    "wall": false,
    "glb": "../populate/assets/full_assembly_165.glb",
-   "up": "z",
    "scale": 0.001,
-   "seq": 2,
-   "tint": {
-    "*": "#2f6fe0"
+   "seq": 2
+  },
+  {
+   "id": "doser-frame--blue-printed-uprights-and-b",
+   "name": "Doser frame (blue printed uprights and bridge)",
+   "group": "enclosure",
+   "x": 2.26,
+   "y": 2.677,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.34,
+    "d": 0.3,
+    "h": 0.52,
+    "color": "#2f6fe0",
+    "kind": "rack"
    }
   },
   {
@@ -1690,27 +1739,99 @@
    }
   },
   {
-   "id": "vials--red-caps",
-   "name": "Vials, red caps",
+   "id": "20-ml-vial-with-powder--1",
+   "name": "20 mL vial with powder (1)",
    "group": "enclosure",
-   "x": 2.66,
-   "y": 2.597,
+   "x": 2.63,
+   "y": 2.577,
    "elev": 0.76,
    "facing": "up",
-   "rot": 70,
+   "rot": 0,
    "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
    },
    "ev": "t0381_B",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "rackVials",
-   "opts": {
-    "n": 4,
-    "pitch": 0.035
+   "glb": "../populate/assets/lw_vial_20ml_powder.glb",
+   "up": "z",
+   "tint": {
+    "cap": "#c0262d"
+   }
+  },
+  {
+   "id": "20-ml-vial-with-powder--2",
+   "name": "20 mL vial with powder (2)",
+   "group": "enclosure",
+   "x": 2.595,
+   "y": 2.565,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/lw_vial_20ml_powder.glb",
+   "up": "z",
+   "tint": {
+    "cap": "#c0262d"
+   }
+  },
+  {
+   "id": "20-ml-vial-with-powder--3",
+   "name": "20 mL vial with powder (3)",
+   "group": "enclosure",
+   "x": 2.56,
+   "y": 2.553,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/lw_vial_20ml_powder.glb",
+   "up": "z",
+   "tint": {
+    "cap": "#c0262d"
+   }
+  },
+  {
+   "id": "20-ml-vial-with-powder--4",
+   "name": "20 mL vial with powder (4)",
+   "group": "enclosure",
+   "x": 2.525,
+   "y": 2.541,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/lw_vial_20ml_powder.glb",
+   "up": "z",
+   "tint": {
+    "cap": "#c0262d"
    }
   },
   {
@@ -2673,7 +2794,7 @@
    "id": "bambu-lab-h2d--th\u00e9oden",
    "name": "Bambu Lab H2D \"Th\u00e9oden\"",
    "group": "piper",
-   "x": 2.295,
+   "x": 2.205,
    "y": 3.57,
    "elev": 0.91,
    "facing": "down",
@@ -2690,16 +2811,17 @@
    "glb": "../populate/assets/h2d.glb",
    "up": "z",
    "tint": {
-    "frame": "#2a2d31",
-    "front strip": "#c5cad0",
-    "door glass": "#1d2630"
+    "frame": "#a3a9b0",
+    "front strip": "#d5d9de",
+    "door glass": "#1d2630",
+    "lid glass": "#2a3440"
    }
   },
   {
    "id": "ams-2-pro-on-the-h2d",
    "name": "AMS 2 Pro on the H2D",
    "group": "piper",
-   "x": 2.295,
+   "x": 2.205,
    "y": 3.57,
    "elev": 1.536,
    "facing": "down",
@@ -3270,6 +3392,27 @@
    }
   },
   {
+   "id": "apriltag-cube-collar--a",
+   "name": "AprilTag cube collar (A)",
+   "group": "piper",
+   "x": 2.001,
+   "y": 5.386,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "robot-arms AprilTag cube print",
+    "url": "https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/tag_collar.glb",
+   "up": "z"
+  },
+  {
    "id": "f-clamp--orange",
    "name": "F-clamp (orange)",
    "group": "piper",
@@ -3419,8 +3562,8 @@
    "id": "atomizer-transformer",
    "name": "Atomizer transformer",
    "group": "piper",
-   "x": 0.61,
-   "y": 3.688,
+   "x": 0.5,
+   "y": 3.55,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -3429,7 +3572,7 @@
     "label": "lab-tour model",
     "url": "../scene/models.js"
    },
-   "ev": "robot-arms#2, 10-09 cell frames",
+   "ev": "robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet",
    "est": true,
    "label": false,
    "wall": false,
@@ -6544,32 +6687,6 @@
    "kind": "extinguisher"
   },
   {
-   "id": "grey-bin-under-the-towel-dispenser",
-   "name": "Grey bin under the towel dispenser",
-   "group": "board",
-   "x": 7.508,
-   "y": 3.338,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0217_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "trashCan",
-   "opts": {
-    "d": 0.4,
-    "h": 0.6,
-    "color": "#8a929b",
-    "square": true
-   }
-  },
-  {
    "id": "island--black-top-bench---raised-wood-sh",
    "name": "Island: black-top bench + raised wood shelf",
    "group": "island",
@@ -7925,31 +8042,6 @@
     "color": "#9aa1a9",
     "square": true,
     "bag": null
-   }
-  },
-  {
-   "id": "black-trash-can-by-the-sink",
-   "name": "Black trash can by the sink",
-   "group": "sink",
-   "x": 6.908,
-   "y": 3.0,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0209_A, t0489_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "trashCan",
-   "opts": {
-    "d": 0.45,
-    "h": 0.7,
-    "color": "#24272c"
    }
   }
  ]

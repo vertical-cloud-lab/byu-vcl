@@ -502,10 +502,24 @@ export function islandBench({ w = 2.6, dB = 0.85, dW = 0.5, hB = 0.9, hW = 1.03 
   for (const y of [0.06, 0.5]) bx(g, w - 0.4, 0.02, dW - 0.08, col('#a8692e', { rough: 0.6 }), 0, y, zW);
   return g;
 }
+
+// the rePowder's stainless housing in front of its blue cabinet (t0317_B): a rounded lower body with vents and a hopper
+// with a small touch display on top
+export function steelHousing({ w = 0.62, d = 0.42, h = 0.95, hopperD = 0.3, hopperH = 0.42 } = {}) {
+  const g = G();
+  const st = col('#c8cdd2', { metal: 0.75, rough: 0.28 });
+  bx(g, w, h, d, st, 0, 0.12, 0, 0.08);
+  for (let i = 0; i < 7; i++) bx(g, 0.012, h * 0.35, 0.004, col('#5b6168'), -w * 0.35 + i * w * 0.08, 0.2, d / 2 + 0.002);
+  cy(g, hopperD / 2, hopperH, st, -w * 0.15, 0.12 + h, -d * 0.05, 28, hopperD * 0.42);
+  bx(g, hopperD * 0.55, hopperD * 0.38, 0.01, '#0e1a2b', -w * 0.15, 0.12 + h + hopperH * 0.45, hopperD / 2 - 0.02);
+  const ring = sh(new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.04, 10, 20), col('#4b525a', { rough: 0.8 })));
+  ring.position.set(w / 2 + 0.03, 0.12 + h * 0.85, d * 0.1); ring.rotation.y = Math.PI / 2; g.add(ring);
+  return g;
+}
 export const ASSET_BUILDERS = {
   bottle, jug, can, tub, bucket, box, bag, sheet, tote, caseBox, officeChair, labStool, sideTable, deskTable, shelfBench,
   woodShelf, drawerCabinet, fileCabinet, ladder, coat, backpack, trashCan, wallSign, benchScale, analyticalBalance,
   regulatorBox, cableCoil, cableRamp, floorMatTile, funnel, tool, clamp, pipeBundle, printedPart, breadboard, keyboard,
   mouse, laptop, spool, amsTop, towelDispenser, disconnect, fireAlarm, hook, wallBoard, regulator, cylinder, heatSink,
-  pcbBoard, rackVials, islandBench,
+  pcbBoard, rackVials, islandBench, steelHousing,
 };

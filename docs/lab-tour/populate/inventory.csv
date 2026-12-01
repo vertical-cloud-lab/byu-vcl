@@ -18,7 +18,8 @@ led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.13
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
 whiteboard-on-cb158-by-the-entrance,Whiteboard on CB158 by the entrance,fixtures,2.612,7.95,1.05,wallBoard,lab-tour model,,
 atomizer-enclosure--14---10-3---9-ft,"Atomizer enclosure, 14 × 10.3 × 9 ft",enclosure,2.134,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
-amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0341_A"
+amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0317_B, t0341_A"
+repowder-stainless-housing-and-hopper,rePowder stainless housing and hopper,enclosure,1.959,0.803,0.0,steelHousing,new model,,t0317_B: the silver housing in front of the blue cabinet
 argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,3.52,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
 argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,3.78,0.2,0.0,cylinder,new model,,t0309_A
 gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.039,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
@@ -57,11 +58,15 @@ big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,3.658,1.34
 black-backpack,Black backpack,enclosure,3.353,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"
 prep-table--white-top,Prep table (white top),enclosure,2.21,2.697,0.0,deskTable,new model,,"t0365_A, t0381_B"
 a-d-hr-100a-balance-with-breeze-break,A&D HR-100A balance with breeze break,enclosure,2.26,2.677,0.76,lw_balance_hr100a.glb,lab-models labware CAD,,t0381_B
-powder-doser--auger-on-printed-frame,Powder doser (auger on printed frame),enclosure,2.26,2.677,0.94,full_assembly_165.glb,powder-doser CAD,,"t0365_A, t0381_B: the doser stands on the prep table inside the enclosure"
+powder-doser--auger--servos-and-mounting,"Powder doser (auger, servos and mounting plate)",enclosure,2.26,2.677,0.96,full_assembly_165.glb,powder-doser CAD,,"t0365_A, t0381_B: the doser stands on the prep table inside the enclosure"
+doser-frame--blue-printed-uprights-and-b,Doser frame (blue printed uprights and bridge),enclosure,2.26,2.677,0.76,printedPart,new model,,t0381_B
 doser-camera-pole,Doser camera pole,enclosure,1.86,2.847,0.76,printedPart,new model,,t0381_B
 doser-control-board,Doser control board,enclosure,1.76,2.547,0.76,pcbBoard,new model,,t0381_B
 wood-block,Wood block,enclosure,1.66,2.817,0.76,printedPart,new model,,t0381_B
-vials--red-caps,"Vials, red caps",enclosure,2.66,2.597,0.76,rackVials,new model,,t0381_B
+20-ml-vial-with-powder--1,20 mL vial with powder (1),enclosure,2.63,2.577,0.76,lw_vial_20ml_powder.glb,lab-models labware CAD,,t0381_B
+20-ml-vial-with-powder--2,20 mL vial with powder (2),enclosure,2.595,2.565,0.76,lw_vial_20ml_powder.glb,lab-models labware CAD,,t0381_B
+20-ml-vial-with-powder--3,20 mL vial with powder (3),enclosure,2.56,2.553,0.76,lw_vial_20ml_powder.glb,lab-models labware CAD,,t0381_B
+20-ml-vial-with-powder--4,20 mL vial with powder (4),enclosure,2.525,2.541,0.76,lw_vial_20ml_powder.glb,lab-models labware CAD,,t0381_B
 wire-spool-and-usb-hub,Wire spool and USB hub,enclosure,2.81,2.897,0.76,printedPart,new model,,t0381_B
 tweezers-and-probe,Tweezers and probe,enclosure,2.06,2.447,0.76,tool,new model,,t0381_B
 work-table-2--white-top,Work table 2 (white top),enclosure,0.93,2.697,0.0,deskTable,new model,,"t0389_B, t0401_B"
@@ -101,8 +106,8 @@ cell-camera-2--pi-camera-on-its-post,Cell camera 2 (Pi camera on its post),piper
 pi-5-for-cell-camera-2,Pi 5 for cell camera 2,piper,0.144,4.362,0.78,pi,lab-tour model,,robot-arms#38
 yellow-e-stop-on-the-front-right-leg,Yellow E-stop on the front-right leg,piper,1.24,4.262,0.45,bin,lab-tour model,,t0457_A
 black-top-bench-with-wood-cabinet--h2d-b,Black-top bench with wood cabinet (H2D bench),piper,2.565,3.6,0.0,labBench,lab-tour model,,"t0413_A, t0415_B, t0417_A"
-bambu-lab-h2d--théoden,"Bambu Lab H2D ""Théoden""",piper,2.295,3.57,0.91,h2d.glb,lab-models CAD (byu-vcl PR #240),,"t0417_A, t0425_A: the H2D is in CB154 now"
-ams-2-pro-on-the-h2d,AMS 2 Pro on the H2D,piper,2.295,3.57,1.536,amsTop,new model,,t0425_A
+bambu-lab-h2d--théoden,"Bambu Lab H2D ""Théoden""",piper,2.205,3.57,0.91,h2d.glb,lab-models CAD (byu-vcl PR #240),,"t0417_A, t0425_A: the H2D is in CB154 now"
+ams-2-pro-on-the-h2d,AMS 2 Pro on the H2D,piper,2.205,3.57,1.536,amsTop,new model,,t0425_A
 white-printed-stand--blue-tape,"White printed stand, blue tape",piper,2.665,3.65,0.91,printedPart,new model,,t0417_A
 bambu-accessory-box,Bambu accessory box,piper,2.865,3.8,0.91,box,new model,,t0417_A
 bambu-accessory-box--flat,"Bambu accessory box, flat",piper,2.985,3.6,0.91,box,new model,,t0417_A
@@ -124,13 +129,14 @@ blue-tag-cube-collar,Blue tag-cube collar,piper,2.151,5.366,0.9,printedPart,new 
 scissors,Scissors,piper,1.851,4.986,0.9,tool,new model,,t0461_A
 white-rod-on-a-blue-holder,White rod on a blue holder,piper,1.501,5.066,0.9,printedPart,new model,,t0461_A
 black-parts,Black parts,piper,1.601,5.366,0.9,printedPart,new model,,t0461_A
+apriltag-cube-collar--a,AprilTag cube collar (A),piper,2.001,5.386,0.9,tag_collar.glb,robot-arms AprilTag cube print,,t0461_A
 f-clamp--orange,F-clamp (orange),piper,2.151,5.166,0.45,clamp,new model,,"t0465_A, t0469_A"
 f-clamp--orange--2,F-clamp (orange) 2,piper,1.951,5.116,0.45,clamp,new model,,"t0465_A, t0469_A"
 f-clamp--black,F-clamp (black),piper,1.801,5.216,0.45,clamp,new model,,"t0465_A, t0469_A"
 pvc-pipe-offcuts,PVC pipe offcuts,piper,1.651,5.166,0.1,pipeBundle,new model,,"t0465_A, t0469_A"
 carton--lower-shelf,Carton (lower shelf),piper,2.301,5.166,0.1,box,new model,,"t0465_A, t0469_A"
 carton--middle-shelf,Carton (middle shelf),piper,2.351,5.166,0.45,box,new model,,"t0465_A, t0469_A"
-atomizer-transformer,Atomizer transformer,piper,0.61,3.688,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames"
+atomizer-transformer,Atomizer transformer,piper,0.5,3.55,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet"
 white-work-table-with-the-analytical-bal,White work table with the analytical balance,entrance,2.91,7.85,0.0,deskTable,new model,,"t0505_A, t0529_A"
 analytical-balance-with-draft-shield,Analytical balance with draft shield,entrance,2.91,7.5,0.74,analyticalBalance,new model,,t0529_A
 network-cable-and-small-parts,Network cable and small parts,entrance,3.01,7.95,0.74,cableCoil,new model,,t0173_B
@@ -253,7 +259,6 @@ bags-of-parts,Bags of parts,board,7.478,6.42,0.1,bag,new model,,"t0089_A, t0105_
 bambu-lab-a1-mini--on-the-whiteboard-ben,Bambu Lab A1 mini (on the whiteboard bench),board,7.428,6.57,0.91,a1mini.glb,lab-models CAD (byu-vcl PR #240),,"t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead"
 big-grey-trash-can-with-black-liner,Big grey trash can with black liner,board,7.408,4.22,0.0,trashCan,new model,,"t0157_A, t0161_A"
 yellow-class-d-extinguisher,Yellow Class D extinguisher,board,7.658,3.703,0.0,extinguisher,lab-tour model,,"t0157_A, gripper cam 11-05"
-grey-bin-under-the-towel-dispenser,Grey bin under the towel dispenser,board,7.508,3.338,0.0,trashCan,new model,,t0217_A
 island--black-top-bench---raised-wood-sh,Island: black-top bench + raised wood shelf,island,4.023,6.584,0.0,islandBench,new model,,"t0173_B, t0485_B"
 blue-plastic-case,Blue plastic case,island,3.123,6.434,0.9,caseBox,new model,,"t0169_A, t0173_B, t0189_A"
 blue-printed-fixture,Blue printed fixture,island,3.523,6.284,0.9,printedPart,new model,,"t0169_A, t0173_B, t0189_A"
@@ -308,4 +313,3 @@ clear-bag-of-parts-2,Clear bag of parts,sink,7.578,2.551,0.91,bag,new model,,t02
 black-mesh-office-chair-by-door-154-2,Black mesh office chair by door 154-2,sink,6.55,0.75,0.0,officeChair,new model,,"t0209_A, t0217_A"
 grey-square-bin-by-door-154-2,Grey square bin by door 154-2,sink,5.75,0.25,0.0,trashCan,new model,,"t0213_A, t0225_A"
 grey-square-bin-by-door-154-2--2,Grey square bin by door 154-2 (2),sink,5.4,0.25,0.0,trashCan,new model,,"t0213_A, t0225_A"
-black-trash-can-by-the-sink,Black trash can by the sink,sink,6.908,3.0,0.0,trashCan,new model,,"t0209_A, t0489_A"
