@@ -1128,7 +1128,9 @@ EXH = dict(
     seal_od=66.0, seal_id=52.0, seal_free=12.0, seal_squeeze=6.0,   # conductive silicone lip seal on the nose
     stroke=30.0,                          # the nose's own stroke: the seal 18 mm clear of the tray's side, pulled back
     fixed_x=(1252.0, 1300.0), elbow_r=45.0,           # the fixed tube, then a 0.9 D elbow towards -y
-    riser_y=-165.0, riser_top=280.0,      # this slot's 2 in riser, up the column's cavity to the header
+    riser_y=-165.0, riser_end=-230.0,     # this slot's 2 in downcomer, down the column's cavity to the floor header
+                                          # (not up: over a 10.5 m unit under 36 ft clear, the 18 in left is the
+                                          # sprinklers'; the collector is at grade, where its sludge comes out daily)
     window_d=64.0, rod_dz=44.0, rod_d=8.0, cyl_d=22.0, cyl_x=(1288.0, 1366.0),
     damper_y=(-112.0, -92.0),
     encl=(850.0, -95.0, 1080.0, 150.0, 390.0),   # a tray enclosure, drawn as a hint (x0, y0, x1, y1, z1), not a design
@@ -1283,9 +1285,9 @@ def exhaust_parts(se: float = 0.0, flap_open: bool = True) -> dict:
     arc = [(fx1 + R_ * math.sin(math.radians(a)), y - R_ + R_ * math.cos(math.radians(a)), z) for a in range(0, 91, 10)]
     xr = fx1 + R_
     run = [(xr, y - R_, z), (xr, e["riser_y"] + R_, z)]
-    up = [(xr, e["riser_y"] + R_ - R_ * math.sin(math.radians(a)), z + R_ - R_ * math.cos(math.radians(a)))
-          for a in range(0, 91, 10)]
-    fixed["exh elbow and run"] = (poly_tube(arc + run[1:] + up[1:] + [(xr, e["riser_y"], e["riser_top"])], e["od"]),
+    down = [(xr, e["riser_y"] + R_ - R_ * math.sin(math.radians(a)), z - R_ + R_ * math.cos(math.radians(a)))
+            for a in range(0, 91, 10)]
+    fixed["exh elbow and run"] = (poly_tube(arc + run[1:] + down[1:] + [(xr, e["riser_y"], e["riser_end"])], e["od"]),
                                   "cpl_stainless")
     d0, d1 = e["damper_y"]
     fixed["exh damper"] = (ycyl(72.0, d0, d1, xr, z).union(zcyl(10.0, z, z + 42.0, xr, (d0 + d1) / 2)), "cpl_valve")
@@ -1853,7 +1855,8 @@ def exhaust_stills() -> list:
                 ("normally closed damper,\nspring return", (xr, (e["damper_y"][0] + e["damper_y"][1]) / 2, z + 70.0),
                  (0.30, 0.13)),
                 ("flow switch", (xr, -79.0, z + 40.0), (0.52, 0.13)),
-                ("2 in riser to the header,\n>= 23 m/s at 160 m3/h", (xr, e["riser_y"], 240.0), (0.10, 0.13)),
+                ("2 in downcomer to the floor header,\n>= 23 m/s at 160 m3/h", (xr, e["riser_y"], -120.0),
+                 (0.10, 0.13)),
                 ("the column's service riser\n(between the two docks)", (1335.0, YC - 175.0, 220.0), (0.66, 0.13)),
                 ("CombiTac dock (unchanged)", (1330.0, YC + 60.0, 158.0), (0.80, 0.30)),
                 ("bonding strap across\nthe sliding joint", (SIDE + 30.0 + (0.0 if mated else e["stroke"]), y + 40.0,
