@@ -138,6 +138,16 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
 - **Doors.** The EOS and the Meltio cell need a grade-level door about 12 ft tall
   ([`needs.md`](needs.md#8-floor-weight-doors-and-logistics)). The 3,000 ft² version has neither; its biggest
   one-piece item is the wire EDM, which a 9 × 10 ft door takes.
+- **Emergency water and drains** (PR #318's safety docs, 2026-12-01, via
+  [`needs.md` §4](needs.md#4-water-and-other-liquids)).
+  - **Three plumbed shower and eyewash units** on the lab floor, at the hood and at each end, fed from a dedicated
+    120 gal tempered-water heater (18 kW at 480 V). One shower runs 20 gpm for 15 minutes.
+  - **One or two hand-wash sinks** (below), each with its own 4 gal heater.
+  - **A floor drain under each shower** and a drain at each sink, trenched to the sanitary line. ANSI doesn't ask for
+    the shower drains, and whether EHS wants floor drains near powder at all is open. Where the slab can't be cut, a
+    gray-water pump under a sink is the fallback for the sinks.
+  - **No listing here states its water service, or lets the slab be cut.** In a multi-tenant building both are the
+    landlord's call, so they join the EDM's footing on the list of things to ask.
 - **Argon.** Round 11's roughly 5 m³ a day is 15-20 cylinders a month, past the point where suppliers suggest
   microbulk. A 1,500 L tank sits on a 7 × 7 ft pad, at least 5 ft from lot lines and 10 ft from exits and air intakes
   ([README](README.md#codes-that-decide-the-building)). In a multi-tenant park that means the truck court, with the
@@ -390,18 +400,21 @@ without ESFR. Research Park itself has office and lab space but no high bay, and
 1. **Mountain Point Bldg 3, Bluffdale, for the height** (draft 1 to Colliers). Ask:
    - whether a 9,158 ft² bay is still free, ideally an end bay with an exterior wall and room for an argon pad;
    - how many of the 2,400 A the landlord would allocate (about 400 A at 480 V);
-   - the zoning, the slab (the EDM's footing and three shower drains) and the roof.
+   - the zoning, the slab (the EDM's footing and three shower drains) and the roof;
+   - personnel doors at both ends of the bay, since 6,000 ft² and up needs two exits.
 2. **Hobble Creek Business Park, Springville, nearest BYU** (draft 1 to Newmark, or draft 12). Ask:
    - which bays are left;
    - whether the landlord would allocate 300-400 A at 480 V to one;
    - the zoning, door sizes, slab (the same cuts) and roof;
-   - whether an end bay is free, for the powder room and an argon pad.
+   - whether an end bay is free, for the powder room, an argon pad and a second personnel door.
 3. **Skyline Commerce Center Bldg 1, Ste 600, Salt Lake City, nearest the U** (draft 1 to CBRE). Ask:
    - its power;
    - whether the landlord allows hazardous materials;
+   - the slab (the same cuts), and a second personnel door;
    - whether Salt Lake City would read atomizing and printing as R&D in MU-11 (draft 3, adapted).
 4. **Also: for speed, the Orem sublease; for a crane bay close to BYU, R&H Provo.**
-   - **The sublease** is built and available now, but its 400 A at 208 V needs an upgrade before the cooling and fans.
+   - **The sublease** is built and available now, but its 400 A at 208 V needs an upgrade before the cooling and fans,
+     and the slab cuts for the EDM and the showers' drains would need both the tenant's and the landlord's consent.
    - **R&H** is 1.9 miles from BYU, zoned M-2, with a crane bay of unknown height. Ask Colliers for the bay's eave and
      hook height, and whether part could be leased.
 
