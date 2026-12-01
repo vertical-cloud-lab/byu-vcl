@@ -49,12 +49,43 @@ is where the batch shows most: the waste clip (it looks at the fume hood's back,
 chapter 5 (it crosses the whole floor), chapter 1, cabling (over everything), the 9:22 clip, chapters 4, 7 and 6, and
 maintenance. Chapter 6 audits itself again: round 15's helper audit predates the batch's props on its floor.
 
-### The waste clip's first pass
+The clips' own audits, as they rendered (collide.py's strict rules, every frame at 15 fps):
 
-Its own audit caught a fault of round 17's: 3 frames of the person's coat in the kit board the batch hung on the
-glovebox's B570 post (`point_of_use_batch.POSTS`, 440 mm off the post's west side at 1.12-1.82 m), on the walk in past
-the glovebox at x -8,600. The walk's first leg moved 300 mm west (`waste_clip.liner_change`): 160 mm clear of the board,
-735 mm of the gas bank's keep-out. The arm had 0 frames in collision. The clip was drawn again.
+| Clip | Frames checked | Arm frames | Moving-part frames | What remains |
+| --- | --- | --- | --- | --- |
+| waste | 1,399 | 0 | 0 | (third pass; below) |
+| chapter 1 | 3,435 | 4 | 4 | rounds 15-16's fingertip on the base camera's case |
+| chapter 3 (with the lab's props) | 3,410 | 0 (round 16: 1) | 192 | the bond-plate artifact (below) |
+| chapter 4 | 2,625 | 0 | 0 | |
+| chapter 5 | 5,249 | 2 | 35 | round 16's plate in the rotor and bar in its trough; 32 frames of the bond-plate artifact |
+| chapter 6 | 3,565 | 0 | 2 | the holder in the alumina on the cloth: the work itself |
+| chapter 7 | 3,198 | 0 | 0 | |
+| cabling | 327 | 0 | 0 | |
+| bay cameras | 358 | 0 | 0 | |
+| base cameras, VLM half | 289 | 0 | 0 | |
+| maintenance | 1,513 | 0 | 0 | the person included |
+| the 9:22 clip | {{WF}} | | | |
+
+**The bond-plate artifact.** collide.Movers takes any body whose top is within 6 mm of z = 0 as floor (`FLOOR_MM`).
+#485's bond plates are 3 mm, but `point_of_use.floor_meshes` (and `lab_props.add`) merge props by material, and the
+plates shared `sb_steel` with the batch's tall steel parts, so the merged body stood 2 m tall and a MiR250 driving onto a
+plate read as a 3 mm collision. Every such frame is the MiR's skirt (drawn down to the floor) over a plate at a dock:
+in chapter 3 the five plates on its route (the sieving cell, both Shuttles, the Aconity, the glovebox) are the only
+floor-level steel there, and each contact is the plate's 3 mm. The plates have their own material since
+(`point_of_use_batch._mats`, `sb_plate`, the same colour); chapters 4, 6 and 7, maintenance and the 9:22 clip rendered
+after the change and report none.
+
+### The waste clip's three passes
+
+Its own audit caught two faults of round 17's in the person's walk to the powder point, on the way in past the glovebox:
+- first, 3 frames of the coat in the kit board the batch hung on the glovebox's B570 post (`point_of_use_batch.POSTS`,
+  440 mm off the post's west side, x -8,490, at 1.12-1.82 m up), at x -8,600;
+- then, with that leg moved to x -8,900, 5 frames of the trousers, coat and shoes in the argon cylinders at the west end
+  (x -9,235 to -9,005 round y -160).
+
+The walk now goes north at x -8,900 to y -900, past the board, then over to x -8,600 before the cylinders
+(`waste_clip.liner_change`): 160 mm clear of the board, 155 mm of the cylinders. The third pass has 0 frames in
+collision, arm or moving. The arm had 0 in all three.
 
 ### The bay-camera and base-camera clips
 

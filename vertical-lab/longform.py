@@ -175,9 +175,8 @@ CHAPTERS = [
                "within 4 m of every station that handles powder, one rides on each MiR250, and 150 lb wheeled units "
                "stand at the rePowder and the EOS.",
                "The building's ordinary extinguishers are kept apart and signed differently, a shower and eyewash "
-               "stands at each fume hood, and an oxygen monitor wherever argon or nitrogen is used (PR #379). Then "
-               "eighteen more topics, from the exits and the electrical bay to fire blankets and visitors, each item "
-               "given one count and one spot (PRs #470-#487)."],
+               "stands at each fume hood, and an oxygen monitor wherever argon or nitrogen is used (#379). Then "
+               "eighteen more topics, from exits to visitors, each given one count and one spot (#470-#487)."],
          parts=[("mp4", "safety.mp4", None),
                 ("still", "safety_plan.png", 11.0, "Class D on the floor: seven B570s on posts, two 150 lb 680Rs, two "
                  "pails, one B570 on each MiR250. The longest walk from a powder station to a fixed unit is 4.0 m "
