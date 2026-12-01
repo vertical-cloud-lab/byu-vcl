@@ -400,6 +400,32 @@
    }
   },
   {
+   "id": "notice-sign--no-food-or-drink---cb158-wa",
+   "name": "NOTICE sign (no food or drink), CB158 wall",
+   "group": "fixtures",
+   "x": 2.61,
+   "y": 9.1,
+   "elev": 1.45,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallSign",
+   "opts": {
+    "w": 0.25,
+    "h": 0.18,
+    "color": "#f4f4f2",
+    "accent": "#1f4fa8"
+   }
+  },
+  {
    "id": "byu-plaque-above-the-ot-2",
    "name": "BYU plaque above the OT-2",
    "group": "fixtures",
@@ -1426,6 +1452,31 @@
     "d": 0.35,
     "h": 0.3,
     "color": "#b68a58"
+   }
+  },
+  {
+   "id": "hoses-and-cables-from-the-heat-exchanger",
+   "name": "Hoses and cables from the heat exchanger to the drops",
+   "group": "enclosure",
+   "x": 1.75,
+   "y": 0.25,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0345_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cableCoil",
+   "opts": {
+    "d": 0.45,
+    "color": "#24272c",
+    "t": 0.06
    }
   },
   {
@@ -3357,6 +3408,113 @@
    }
   },
   {
+   "id": "blue-printed-mini-robot-arm--servo",
+   "name": "Blue printed mini robot arm (servo)",
+   "group": "piper",
+   "x": 2.451,
+   "y": 5.316,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.16,
+    "d": 0.1,
+    "h": 0.18,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "blue-printed-mini-robot-arm--servo---sec",
+   "name": "Blue printed mini robot arm (servo), second",
+   "group": "piper",
+   "x": 2.001,
+   "y": 5.116,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.16,
+    "d": 0.1,
+    "h": 0.18,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "power-adapter",
+   "name": "Power adapter",
+   "group": "piper",
+   "x": 2.201,
+   "y": 4.966,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.06,
+    "d": 0.05,
+    "h": 0.03,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "gripper-sleeve-carton",
+   "name": "Gripper-sleeve carton",
+   "group": "piper",
+   "x": 1.801,
+   "y": 5.316,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.06,
+    "d": 0.04,
+    "h": 0.14,
+    "color": "#f4f4f2",
+    "label": "#2563eb"
+   }
+  },
+  {
    "id": "black-parts",
    "name": "Black parts",
    "group": "piper",
@@ -4015,6 +4173,83 @@
     "body": "#f4f4f2",
     "cap": "#1f2226",
     "label": "#c0262d"
+   }
+  },
+  {
+   "id": "cardboard-tube-leaning-in-the-corner",
+   "name": "Cardboard tube leaning in the corner",
+   "group": "entrance",
+   "x": 2.72,
+   "y": 9.365,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0049_B, t0521_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tube",
+   "opts": {
+    "l": 1.6,
+    "d": 0.08,
+    "lean": 0.15
+   }
+  },
+  {
+   "id": "cardboard-tube-leaning-in-the-corner--se",
+   "name": "Cardboard tube leaning in the corner (second)",
+   "group": "entrance",
+   "x": 2.8,
+   "y": 9.405,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0521_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tube",
+   "opts": {
+    "l": 1.45,
+    "d": 0.07,
+    "color": "#a87d4e",
+    "lean": 0.13
+   }
+  },
+  {
+   "id": "black-foam-boards-leaning-on-the-wall",
+   "name": "Black foam boards leaning on the wall",
+   "group": "entrance",
+   "x": 2.72,
+   "y": 8.945,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0521_B, t0533_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "panel",
+   "opts": {
+    "w": 0.5,
+    "h": 0.6,
+    "n": 3,
+    "lean": 0.1
    }
   },
   {
@@ -4947,31 +5182,6 @@
     "d": 0.4,
     "h": 0.3,
     "m": "greyDark"
-   }
-  },
-  {
-   "id": "white-5-gallon-jug-under-run-b",
-   "name": "White 5-gallon jug under run B",
-   "group": "desk",
-   "x": 4.999,
-   "y": 9.265,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "lab-tour model",
-    "url": "../scene/models.js"
-   },
-   "ev": "robot-arms#2, byu-vcl#133",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "trash",
-   "opts": {
-    "r": 0.14,
-    "h": 0.48,
-    "m": "white"
    }
   },
   {
@@ -6619,6 +6829,217 @@
    }
   },
   {
+   "id": "clear-acrylic-box-with-a-printed-part",
+   "name": "Clear acrylic box with a printed part",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.02,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.16,
+    "d": 0.16,
+    "h": 0.2,
+    "color": "#dfe6ee"
+   }
+  },
+  {
+   "id": "black-rubber-mat-with-a-white-plate",
+   "name": "Black rubber mat with a white plate",
+   "group": "board",
+   "x": 7.478,
+   "y": 4.67,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.3,
+    "d": 0.25,
+    "color": "#1f2226",
+    "n": 2
+   }
+  },
+  {
+   "id": "clear-printed-lattice-parts",
+   "name": "Clear printed lattice parts",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.24,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.06,
+    "h": 0.1,
+    "color": "#e6e8f0",
+    "kind": "rack"
+   }
+  },
+  {
+   "id": "carton-tray-of-capped-vials",
+   "name": "Carton tray of capped vials",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.32,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "rackVials",
+   "opts": {
+    "n": 5,
+    "pitch": 0.03,
+    "cap": "#3f444b"
+   }
+  },
+  {
+   "id": "stack-of-white-boxes",
+   "name": "Stack of white boxes",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.85,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.2,
+    "d": 0.15,
+    "h": 0.18,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "blue-pololu-box",
+   "name": "Blue Pololu box",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.09,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.22,
+    "d": 0.15,
+    "h": 0.12,
+    "color": "#1f4fa8"
+   }
+  },
+  {
+   "id": "carton-with-an-orange-label--electronics",
+   "name": "Carton with an orange label (electronics)",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.39,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.24,
+    "h": 0.14,
+    "color": "#b68a58",
+    "open": true,
+    "label": "#e8772e"
+   }
+  },
+  {
+   "id": "white-plastic-tray-with-a-funnel",
+   "name": "White plastic tray with a funnel",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.97,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tote",
+   "opts": {
+    "w": 0.4,
+    "d": 0.3,
+    "h": 0.08,
+    "color": "#f4f4f2",
+    "lid": false
+   }
+  },
+  {
    "id": "bambu-lab-a1-mini--on-the-whiteboard-ben",
    "name": "Bambu Lab A1 mini (on the whiteboard bench)",
    "group": "board",
@@ -8111,7 +8532,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0213_A, t0225_A",
+   "ev": "t0213_A, t0229_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -8120,6 +8541,33 @@
     "d": 0.3,
     "h": 0.45,
     "color": "#8a929b",
+    "square": true,
+    "bag": null
+   }
+  },
+  {
+   "id": "grey-square-bin-by-door-154-2--second",
+   "name": "Grey square bin by door 154-2 (second)",
+   "group": "sink",
+   "x": 5.4,
+   "y": 0.22,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0229_B, t0233_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.3,
+    "h": 0.42,
+    "color": "#a3a9b0",
     "square": true,
     "bag": null
    }

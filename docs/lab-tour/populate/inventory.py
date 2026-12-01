@@ -107,6 +107,7 @@ fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 -
 fx('Paper-towel dispenser by the entrance', kind='towelDispenser', x=W - 0.11, y=2.9 * F, elev=1.25, facing='left')
 fx('Fire alarm by the entrance', kind='fireAlarm', x=4.58, y=L - 0.03, elev=2.15, facing='up')
 fx('Green sign holder by the entrance', kind='wallSign', opts=dict(w=0.14, h=0.2, color='#1f2226', accent='#5cc93f'), x=4.78, y=L - 0.01, elev=1.32, facing='up')
+fx('NOTICE sign (no food or drink), CB158 wall', kind='wallSign', opts=dict(w=0.25, h=0.18, color='#f4f4f2', accent='#1f4fa8'), x=X158 + 0.01, y=9.1, elev=1.45, facing='right')
 fx('BYU plaque above the OT-2', kind='wallSign', opts=dict(w=0.26, h=0.32, color='#1f2226'), x=4.98, y=L - 0.012, elev=1.85, facing='up')
 fx('Light switch by the entrance', kind='wallSign', opts=dict(w=0.08, h=0.12, color='#f4f4f2'), x=4.45, y=L - 0.01, elev=1.2, facing='up')
 fx('Disconnect switch 1 (atomizer supply)', kind='disconnect', x=BX + 0.45, y=0.08, elev=1.45, facing='down')
@@ -157,6 +158,7 @@ for u, v, nm, spec in [
 on(g, desk, -0.45, 0.0, 'Clamp-lid pail under the desk', elev=0, kind='bucket', opts=dict(d=0.3, h=0.36, body='#1f2226', lid='#1f2226'), ev='t0313_B, t0317_B')
 on(g, desk, 0.05, -0.05, 'Carton of tape rolls under the desk', elev=0, **B(0.42, 0.32, 0.25, open=True), ev='t0339_B')
 on(g, desk, 0.45, -0.1, 'AMAZEMET carton under the desk', elev=0, **B(0.4, 0.35, 0.3), ev='#288 photos, t0313_B')
+add(g, 'Hoses and cables from the heat exchanger to the drops', kind='cableCoil', opts=dict(d=0.45, color='#24272c', t=0.06), x=1.75, y=0.25, ev='t0345_B')
 add(g, 'Open carton beside the heat exchanger', **B(0.45, 0.35, 0.3, open=True), x=1.0, y=1.25, rot=-20, ev='t0313_B, t0317_B')
 add(g, 'Red office chair', kind='officeChair', opts=dict(seat='#a61e24', back='#1f2226'), x=3.2 * F, y=4.0 * F, rot=160, ev='t0313_A, t0317_A')
 add(g, 'Powder storage cabinet (steel)', kind='cabinet', opts=dict(w=0.91, d=0.51, h=1.9), x=0.85 * F, y=4.2 * F, facing='right', src='tour', label=True, ev='t0353_A, t0357_A')
@@ -250,6 +252,10 @@ for u, v, nm, spec in [
     (-0.2, -0.2, 'Blue tag-cube collar', dict(kind='printedPart', opts=dict(w=0.06, d=0.06, h=0.08, color='#2f6fe0'))),
     (0.1, 0.18, 'Scissors', dict(kind='tool', opts=dict(kind='scissors', color='#e8772e', l=0.18))),
     (0.45, 0.1, 'White rod on a blue holder', dict(kind='printedPart', opts=dict(w=0.2, d=0.05, h=0.05, color='#f4f4f2'))),
+    (-0.5, -0.15, 'Blue printed mini robot arm (servo)', dict(kind='printedPart', opts=dict(w=0.16, d=0.1, h=0.18, color='#2f6fe0', kind='gripper'))),
+    (-0.05, 0.05, 'Blue printed mini robot arm (servo), second', dict(kind='printedPart', opts=dict(w=0.16, d=0.1, h=0.18, color='#2f6fe0', kind='gripper'))),
+    (-0.25, 0.2, 'Power adapter', dict(kind='printedPart', opts=dict(w=0.06, d=0.05, h=0.03, color='#1f2226'))),
+    (0.15, -0.15, 'Gripper-sleeve carton', B(0.06, 0.04, 0.14, '#f4f4f2', label='#2563eb')),
     (0.35, -0.2, 'Black parts', dict(kind='printedPart', opts=dict(w=0.08, d=0.05, h=0.04, color='#17191c'))),
     (-0.05, -0.22, 'AprilTag cube collar (A)', dict(glb='tag_collar.glb', up='z', src='arms_tag')),
 ]:
@@ -283,6 +289,9 @@ add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5
 add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 1.1, y=9.3, ev='t0503_B')
 add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 1.2, y=8.85, rot=-8, ev='t0503_B')
 add(g, 'White 5-gallon jug, red label', kind='jug', opts=dict(w=0.26, d=0.26, h=0.48, body='#f4f4f2', cap='#1f2226', label='#c0262d'), x=4.55, y=L - 0.3, ev='t0497_A, t0501_A, t0525_A')
+add(g, 'Cardboard tube leaning in the corner', kind='tube', opts=dict(l=1.6, d=0.08, lean=0.15), x=2.72, y=L - 0.2, facing='up', ev='t0049_B, t0521_B')
+add(g, 'Cardboard tube leaning in the corner (second)', kind='tube', opts=dict(l=1.45, d=0.07, color='#a87d4e', lean=0.13), x=2.8, y=L - 0.16, facing='up', ev='t0521_B')
+add(g, 'Black foam boards leaning on the wall', kind='panel', opts=dict(w=0.5, h=0.6, n=3, lean=0.1), x=2.72, y=L - 0.62, facing='right', ev='t0521_B, t0533_B')
 add(g, 'White lab coat', kind='coat', opts=dict(color='#f4f4f2', h=1.0), x=2.78, y=L - 0.12, elev=1.66, facing='up', wall=True, ev='t0013_B, t0533_A')
 add(g, 'Black coat', kind='coat', opts=dict(color='#1f2226', h=1.05, w=0.5), x=2.98, y=L - 0.12, elev=1.66, facing='up', wall=True, ev='t0013_B, t0533_A')
 add(g, 'Black office chair', kind='officeChair', opts=dict(seat='#24272c', back='#24272c'), x=3.9, y=8.15, rot=160, ev='t0497_A')
@@ -329,7 +338,6 @@ for u, v, nm, spec in [
 ]:
     on(g, runA, u, v, nm, ev='t0033_A, t0057_B', **spec)
 add(g, 'Grey bin under run A', kind='bin', opts=dict(w=0.55, d=0.4, h=0.3, m='greyDark'), x=W - 0.4, y=24.0 * F, src='tour', ev='t0029_A')
-add(g, 'White 5-gallon jug under run B', kind='trash', opts=dict(r=0.14, h=0.48, m='white'), x=16.4 * F, y=L - 0.3, src='tour', ev='robot-arms#2, byu-vcl#133')
 add(g, 'Open wood shelf unit under run A', kind='woodShelf', opts=dict(w=0.9, d=0.45, h=0.75), x=W - 0.3, y=26.5 * F, facing='left', ev='t0029_A')
 for k, (dy, e, nm, spec) in enumerate([(-0.25, 0.06, 'Carton (under run A)', B(0.35, 0.3, 0.2)), (0.2, 0.06, 'Poly bags (under run A)', dict(kind='bag', opts=dict(w=0.35, d=0.3, h=0.12))),
                                        (-0.2, 0.42, 'Bubble-wrap bag', dict(kind='bag', opts=dict(w=0.3, d=0.3, h=0.1, color='#eef2f5'))), (0.2, 0.42, 'Carton of parts', B(0.3, 0.3, 0.16, open=True))]):
@@ -412,6 +420,14 @@ for surf, u, e, nm, spec in [
     (b2, 0.35, 0.45, 'Carton (middle shelf)', B(0.28, 0.25, 0.12)),
     (b2, -0.3, 0.1, 'White tote', dict(kind='tote', opts=dict(w=0.35, d=0.3, h=0.2, color='#f4f4f2', lid=False))),
     (b2, 0.15, 0.1, 'Bags of parts', dict(kind='bag', opts=dict(w=0.3, d=0.3, h=0.12))),
+    (b1, -0.1, 0.45, 'Clear acrylic box with a printed part', dict(kind='box', opts=dict(w=0.16, d=0.16, h=0.2, color='#dfe6ee'))),
+    (b1, -0.45, 0.45, 'Black rubber mat with a white plate', dict(kind='sheet', opts=dict(w=0.3, d=0.25, color='#1f2226', n=2))),
+    (b1, 0.12, 0.45, 'Clear printed lattice parts', dict(kind='printedPart', opts=dict(w=0.12, d=0.06, h=0.1, color='#e6e8f0', kind='rack'))),
+    (b1, 0.2, 0.45, 'Carton tray of capped vials', dict(kind='rackVials', opts=dict(n=5, pitch=0.03, cap='#3f444b'))),
+    (b2, -0.42, 0.45, 'Stack of white boxes', B(0.2, 0.15, 0.18, '#f4f4f2')),
+    (b2, -0.18, 0.45, 'Blue Pololu box', B(0.22, 0.15, 0.12, '#1f4fa8')),
+    (b2, 0.12, 0.45, 'Carton with an orange label (electronics)', B(0.3, 0.24, 0.14, open=True, label='#e8772e')),
+    (b2, -0.3, 0.1, 'White plastic tray with a funnel', dict(kind='tote', opts=dict(w=0.4, d=0.3, h=0.08, color='#f4f4f2', lid=False))),
 ]:
     on(g, surf, u, 0.0, nm, elev=e, ev='t0089_A, t0105_A, t0145_A', **spec)
 on(g, b2, 0.3, 0.05, 'Bambu Lab A1 mini (on the whiteboard bench)', glb='a1mini.glb', up='z', rot=0, src='lab', label=True, ev='t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead')
@@ -503,7 +519,8 @@ for u, v, nm, spec in [
 ]:
     on(g, snk, u, v, nm, ev='t0237_A', **spec)
 add(g, 'Black mesh drafting chair by door 154-2', kind='labStool', opts=dict(back=True, h=0.72), x=6.55, y=0.75, rot=200, ev='t0209_A, t0213_B')
-add(g, 'Grey square bin by door 154-2', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#8a929b', square=True, bag=None), x=5.75, y=0.25, ev='t0213_A, t0225_A')
+add(g, 'Grey square bin by door 154-2', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#8a929b', square=True, bag=None), x=5.75, y=0.25, ev='t0213_A, t0229_B')
+add(g, 'Grey square bin by door 154-2 (second)', kind='trashCan', opts=dict(d=0.3, h=0.42, color='#a3a9b0', square=True, bag=None), x=5.4, y=0.22, ev='t0229_B, t0233_B')
 
 
 # ============================================================================ write

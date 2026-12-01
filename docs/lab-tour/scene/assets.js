@@ -515,10 +515,27 @@ export function steelHousing({ w = 0.62, d = 0.42, h = 0.95, hopperD = 0.3, hopp
   ring.position.set(w / 2 + 0.03, 0.12 + h * 0.85, d * 0.1); ring.rotation.y = Math.PI / 2; g.add(ring);
   return g;
 }
+
+// things that lean on a wall: a cardboard tube, and flat boards (lean = how far the top leans toward -z, in metres)
+export function tube({ d = 0.08, l = 1.6, color = '#b68a58', lean = 0.12 } = {}) {
+  const g = G();
+  rod(g, [0, d / 2, lean], [0, l, 0], d / 2, col(color, { rough: 0.85 }), 14);
+  return g;
+}
+export function panel({ w = 0.5, h = 0.6, t = 0.01, color = '#1f2226', lean = 0.1, n = 1 } = {}) {
+  const g = G();
+  for (let i = 0; i < n; i++) {
+    const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, t), col(color, { rough: 0.8 })));
+    m.position.set(i * 0.01, h / 2, lean / 2 + i * 0.012);
+    m.rotation.x = -Math.atan2(lean, h);
+    g.add(m);
+  }
+  return g;
+}
 export const ASSET_BUILDERS = {
   bottle, jug, can, tub, bucket, box, bag, sheet, tote, caseBox, officeChair, labStool, sideTable, deskTable, shelfBench,
   woodShelf, drawerCabinet, fileCabinet, ladder, coat, backpack, trashCan, wallSign, benchScale, analyticalBalance,
   regulatorBox, cableCoil, cableRamp, floorMatTile, funnel, tool, clamp, pipeBundle, printedPart, breadboard, keyboard,
   mouse, laptop, spool, amsTop, towelDispenser, disconnect, fireAlarm, hook, wallBoard, regulator, cylinder, heatSink,
-  pcbBoard, rackVials, islandBench, steelHousing,
+  pcbBoard, rackVials, islandBench, steelHousing, tube, panel,
 };
