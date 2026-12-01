@@ -99,11 +99,12 @@ Where the floor goes (m², rasterized at 25 mm; `floorspace.breakdown`):
 "Other floor" is room the rules leave over: in the conventional lab, mostly where a room is deeper than its rows need
 because rooms along one side of the corridor share one depth (the metal AM bay's sets it, at 7.4 m); in the vertical
 lab and the layout for robots, mostly the rows' floor behind the shallower machines, beyond their 0.6 m service space,
-since each row is as deep as its deepest machine (and, for robots, a 1.0 m strip under the bench block).
+since each row is as deep as its deepest machine.
 - **With the safety rules,** the vertical lab's working space behind each Shuttle (as wide as it, 1,054 mm to the
   wall) counts as service clearance. The rest of that strip, behind the north row's shallower machines, is other floor.
-- **For robots,** the bench block's 2.0 m aisles make it 11.26 m deep, 80 mm deeper than the floor machines' block,
-  so the strip under the bench block is gone. The aisles take 177 m², against 154 m² with 1.45 m aisles.
+- **For robots,** the bench block's 2.0 m aisles make it 11.26 m deep, 80 mm deeper than the floor machines' block.
+  So the 1.0 m strip that was left under the bench block with 1.45 m aisles is gone. The aisles take 177 m², against
+  154 m² with 1.45 m aisles.
 
 ## With the safety batch's floor rules
 
