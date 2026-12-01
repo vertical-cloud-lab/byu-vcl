@@ -1207,8 +1207,21 @@ def audit_rows() -> list[dict]:
         w, h, rate = probe(srcp)
         if r.get("round15"):        # round 16: a recovered clip is at the long-form's 30 fps; the rate it was drawn at
             rate = _R15_DRAWN.get(name, rate)       # is round 15's own summary's
+            # round 18: the summary of the round whose video it was cut from (round16_summary.json, round17_...)
+            for d_, _c in RECOVERED:
+                if _under(srcp, d_):
+                    try:
+                        rs = {x["clip"]: x for x in json.loads((OUT / "collisions" /
+                                                               f"round{d_.name[1:]}_summary.json").read_text())}
+                        rate = (rs.get(name) or {}).get("drawn_fps") or rate
+                    except (OSError, ValueError, KeyError):
+                        pass
+                    break
         cm = clip_meta(str(r["src"])) or {}
+        # round 18: which round's video a recovered clip was cut from (r16, r17: RECOVERED), for the table's label
+        rec_from = next((f"round {d.name[1:]}" for d, _ in RECOVERED if r.get("round15") and _under(srcp, d)), None)
         rows.append(dict(clip=name, chapter=r["chapter"], this_pass=not r.get("earlier"), round15=bool(r.get("round15")),
+                         recovered_from=rec_from,
                          seconds=round(r["seconds"], 1),
                          height=h, drawn_fps=round(rate) if rate else cm.get("fps"),
                          audit_this_round=bool(have) and fresh, fps=have[0].get("fps") if have else None,
@@ -1245,11 +1258,15 @@ AUDIT_NOTES = {   # what the frames that remain are, where it is known (round 13
     "alloy_atomize": "checker artifact: the held cup's cutaway half against its own whole copy, as the tong lowers it",
     "ot2_corrosion_prep": "the nozzle seated in its tip at pick-up (the tips are drawn solid)",
     "cubxl_corrosion": "the nozzle seated in its tip at pick-up (the tips are drawn solid)",
-    "alloy_workflow": "the plate 3 mm into the depowdering box's rotor; a bar 6 mm into its trough",
+    "alloy_workflow": "the plate 3 mm into the depowdering box's rotor; a bar 6 mm into its trough; 32 frames of a "
+                      "MiR250's skirt over a 3 mm bond plate (checker artifact, read as floor since)",
     "setup_lab": "rigging: machines set down over their drops; the MiR250 onto its charger; tray B's racks sliding in",
     "meltio_m450": "the work itself: the deposition on the wall",
     # round 16
     "fabrication_tour": "the work itself: parts in the IPA and the UV glow, the laser in the bed, the wall's glow",
+    # round 18: a MiR250's skirt over #485's 3 mm bond plates at the docks. Merged into one mesh with the batch's taller
+    # steel, the plates weren't read as floor (collide.FLOOR_MM); their own material since (point_of_use_batch sb_plate)
+    "alloy_print": "checker artifact: a MiR250's skirt over the 3 mm bond plates at its docks (read as floor since)",
     "base_cameras": "",
 }
 
@@ -1284,10 +1301,12 @@ def audit_table(path: Path):
         # round 15: the clip's own height and the rate it was drawn at (720p30, 720p15), as the file has them
         size = f"{r['height']}p{r['drawn_fps'] or ''}" if r.get("height") else "-"
         # round 16: a clip recovered from round 15's video says so, with round 15's own audit
-        d.text((440, yy), size + ("" if r["this_pass"] else ", round 15" if r.get("round15") else ", earlier"),
+        d.text((440, yy), size + ("" if r["this_pass"] else f", {r.get('recovered_from') or 'round 15'}" if
+                                  r.get("round15") else ", earlier"),
                font=fb, fill=INK if r["this_pass"] or r.get("round15") else GREY)
         fc = r["frames_checked"]
-        d.text((760, yy), "-" if fc is None else f"{fc}" + ("" if r["audit_this_round"] else " (round 15)" if
+        d.text((760, yy), "-" if fc is None else f"{fc}" + ("" if r["audit_this_round"] else
+                                                            f" ({r.get('recovered_from') or 'round 15'})" if
                                                             r.get("round15") else " (earlier)"), font=fb,
                fill=INK if r["audit_this_round"] or r.get("round15") else GREY)
         for x, key in ((980, "arm_frames"), (1200, "all_frames")):
@@ -1298,7 +1317,7 @@ def audit_table(path: Path):
         while note and d.textlength(note, font=fn) > W - 1420 - 40:
             note = note[:-2].rstrip() + "…"
         d.text((1420, yy + 2), note, font=fn, fill=INK)
-    d.text((40, H - 50), "Rendered: height and rate as drawn; round 15: its render, cut from its video. "
+    d.text((40, H - 50), "Rendered: height and rate as drawn; round 16, round 17: that round's render, cut from its video. "
            "Frames checked: every frame as shown, once however many parts touch. \"Anything moving\" adds trays, "
            "doors, MiRs, tables and people.", font=font(20), fill=GREY)
     im.save(path, optimize=True)
