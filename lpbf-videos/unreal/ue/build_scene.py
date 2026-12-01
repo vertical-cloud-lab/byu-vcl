@@ -376,6 +376,26 @@ def add_visibility_keys(binding, vis):
     return len(vis)
 
 
+PARAM_KEY_EXTRA = None
+
+
+def param_key(sec, kind, name, t, value):
+    """One scalar or colour parameter key. Unreal 5.8 added two required arguments, the material layer's name and
+    the asset's, to add_scalar_parameter_key and add_color_parameter_key (found 2026-12-01: 'required argument
+    layer_name (pos 4) not found'); both are empty for a plain material. Earlier versions take three arguments."""
+    global PARAM_KEY_EXTRA
+    fn = getattr(sec, "add_%s_parameter_key" % kind)
+    if PARAM_KEY_EXTRA is None:
+        try:
+            fn(name, t, value)
+            PARAM_KEY_EXTRA = ()
+            return
+        except TypeError:
+            PARAM_KEY_EXTRA = ("", "")
+            note("parameter keys take a layer name and an asset name in this engine: passed empty")
+    fn(name, t, value, *PARAM_KEY_EXTRA)
+
+
 def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
     """Opacity and colour keys on the component's material (slot 0). -> number of keys.
     glow: the material's emissive strength; a surface that glows keeps glowing in its new colour."""
@@ -389,13 +409,13 @@ def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
     sec = whole(track.add_section())
     n = 0
     for f, v in opacity or []:
-        sec.add_scalar_parameter_key("Opacity", unreal.FrameNumber(int(f) * ticks), float(v))
+        param_key(sec, "scalar", "Opacity", unreal.FrameNumber(int(f) * ticks), float(v))
         n += 1
     for f, r, g, b_ in color or []:
         t = unreal.FrameNumber(int(f) * ticks)
-        sec.add_color_parameter_key("BaseColor", t, unreal.LinearColor(r, g, b_, 1.0))
+        param_key(sec, "color", "BaseColor", t, unreal.LinearColor(r, g, b_, 1.0))
         if glow > 0:
-            sec.add_color_parameter_key("Emissive", t, unreal.LinearColor(r * glow, g * glow, b_ * glow, 1.0))
+            param_key(sec, "color", "Emissive", t, unreal.LinearColor(r * glow, g * glow, b_ * glow, 1.0))
         n += 1
     return n
 
