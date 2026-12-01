@@ -1,10 +1,10 @@
 A design study of an automated alloy lab at BYU's Vertical Cloud Lab: two Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in 2025) on MiR250 mobile bases work at their openings and at the floor machines. The alloy route runs from machining the charge cups through atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, and the way from one alloy a day to ten.
 
-New in this version (round 17): the lab's safety batch, eighteen topics from the exits, the electrical bay and the gas cylinders to fire blankets, grounding, lockout and visitors, settled into one layout and drawn on the floor, with a walk round it; the set-up movie, the docking clips and chapter 2 drawn again on it, each checking its own frames. The rest are round 16's renders, cut back out of its YouTube copy.
+New in this version (round 17): the lab's safety batch, eighteen topics from the exits, the electrical bay and the gas cylinders to fire blankets, grounding, lockout and visitors, settled into one layout and drawn on the floor, with a walk round it; the set-up movie, the docking clips, chapter 2 and the finale drawn again on it. The rest are round 16's renders, cut back out of its YouTube copy.
 
 A 3-D animation, not footage of a working lab: makers' published sizes and photos, our own designs where nothing exists yet, every arm move checked for collisions. Real footage, photos and data are badged; the voice is synthetic (Kokoro).
 
-Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/6750c055/vertical-lab
+Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/d9c9859a/vertical-lab
 PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/318
 
 1280 x 720 at 30 fps, the 3-D drawn at 15-30 frames a second: the chapters, the turnaround and the whole-lab clips at 15, the instrument and fabrication clips at 30.
@@ -22,7 +22,7 @@ Chapters
 6:48 The cameras under the bay's roof, and what each sees
 7:22 Three cameras on each MiR250
 8:08 Considered: security cameras instead
-8:20 Safety: Class D, showers, oxygen monitors, and eighteen more topics on
+8:20 Safety: Class D, showers, oxygen monitors, and eighteen more topics on one floor
 9:21 Where the Class D units go
 9:32 Ordinary extinguishers, showers and O2 monitors
 9:43 Eighteen more topics, one layout: a walk round the floor
@@ -33,7 +33,7 @@ Chapters
 13:33 The well: evaporation and sulfide loss
 13:44 An ICP-MS station, its acids in a fume hood
 15:24 Atomized powder dosed for the CubXL
-17:12 Alloy route 1/7: the charge cups, machined, dosed, weighed and pressed
+17:12 Alloy route 1/7: the charge cups, machined, dosed, weighed and pressed under vacuum
 17:32 DAL's 17 steps, and where each runs
 17:46 Machining the cups and plugs: a lathe, an IPA wash, a vacuum dryer
 20:31 The cell's place on the floor
@@ -51,11 +51,11 @@ Chapters
 47:53 The turnaround, timed
 48:05 Alloy route 3/7: sieve and print
 52:46 Alloy route 4/7: the powder, checked
-56:33 Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevat
+56:33 Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature
 1:03:11 Three build orientations through the wire EDM (PR #328)
 1:03:25 Alloy route 6/7: sample prep: section, mount, grind and polish
 1:08:20 Alloy route 7/7: characterizing the build
-1:12:39 The other stations: a tensile tester on its side, gloveboxes, fume hoo
+1:12:39 The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping
 1:12:54 A name for everything: stones and peaks
 1:13:05 Colour coding: blue for Al, orange for Cu
 1:13:16 A tensile tester on its side: zwickiLine Z5.0 TN

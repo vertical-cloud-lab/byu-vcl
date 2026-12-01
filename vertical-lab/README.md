@@ -18,12 +18,14 @@ sinks, lockout/tagout, visitors, sharps, egress and emergency information, fire 
 and food, exhausted enclosures and an exhaust dock, electrical safety, flammable and corrosive storage, working at
 height, grounding and bonding, the chemical hygiene plan and exposure monitoring.
 
-- **The video:** [round 17's long-form](https://www.youtube.com/watch?v=cZq1quLN-gE), **unlisted** (as round 16's; no
+- **The video:** [round 17's long-form](https://www.youtube.com/watch?v=9H5qam-p6tA), **unlisted** (as round 16's; no
   visibility was named), subscribers not notified: 1:32:41, 72 chapters, 1280 x 720 at 30 fps, narrated (83 lines, two
   of them new). The safety chapter now ends with the batch: the walk round it (9:43), the layout from above and the
-  same floor in 3-D. The set-up movie, the docking clips and chapter 2 are this round's renders; the other 50 clips
-  are round 16's, cut back out of its YouTube copy (`r15_recover.py` with round 16's video and commit, through the
-  CubXL Pi; all 54 frame counts matched).
+  same floor in 3-D. The set-up movie, the docking clips, chapter 2 and the finale are this round's renders. The other
+  49 clips are round 16's, cut back out of its YouTube copy (`r15_recover.py` with round 16's video and commit,
+  through the CubXL Pi; all 54 frame counts matched). An earlier upload of this round,
+  [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE), is superseded: its set-up movie still had the Aconity's
+  gas panel 12 mm in its way, and its finale was round 16's.
 - **The index:** [`safety/README.md`](safety/README.md) links every topic. It has the de-duplication table, one combined
   bill (one-time and yearly; what PR #318 already had, what is new) and one merged list of questions for EHS, a
   fire-protection engineer and the fire marshal.
@@ -68,15 +70,17 @@ rendered (collide.py's strict rules):
 | Clip | Length | Arm frames in collision | Moving-part frames | What |
 | --- | --- | --- | --- | --- |
 | `safety_batch` (new) | 67.6 s | 0 | 0 | a walk round the batch: exit W, the gas bank, the kits on a Class D post, the electrical bay, the chemical corner behind the hood, the people's door and the viewing bay, then the floor from above |
-| `setup_lab` | 137.7 s | 0 | 45 | round 16's 39 (its own rigging), and 6 of the Aconity set down 12 mm into its new gas panel's post. The post is moved 145 mm in `point_of_use_batch.py`; this render keeps it |
+| `setup_lab` | 137.7 s | 0 | 39 | round 16's 39, its own rigging: the batch adds none. (The render before had 45: 6 frames of the Aconity set down 12 mm into its new gas panel's post, moved 145 mm and rendered again) |
 | `vlm_hookups` | 39.7 s | 0 | 2 | the bay's exhaust nose: its lip seal squeezed 6 mm on the tray's port, by design |
 | `vlm_services` | 37.8 s | 0 | 2 | the same |
 | `alloy_atomize` (chapter 2) | 304.5 s | 76 | 0 | the held cup against its own cutaway copy (the same cup drawn twice), as in rounds 15 and 16; the lab's footage spliced in |
+| `timelapse` (the finale) | 87.5 s | not audited (as in round 16) | | the whole lab at speed, now with the batch on its floor |
 
-The renders' own audits caught three faults of this round's first pass, all fixed before the renders above:
+The renders' own audits caught four faults of this round's first passes, all fixed before the renders above:
 - #470's gas panels stood inside the glovebox and the Aconity.
 - The ground bars hung across the openings' span.
 - The bay's wall had no window for the exhaust nose.
+- The Aconity's gas panel post, once moved, stood 12 mm in the Aconity's way.
 
 ![The walk](out/safety_batch.gif)
 
