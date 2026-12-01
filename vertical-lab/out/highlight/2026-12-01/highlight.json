@@ -630,5 +630,17 @@
    "start_s": 218.99,
    "seconds": 7.0
   }
+ ],
+ "youtube": [
+  {
+   "id": "q08kX-WFmWQ",
+   "url": "https://www.youtube.com/watch?v=q08kX-WFmWQ",
+   "sha256": "62ce9f2e7506907566a15b3b0bc335c50ab4bd1a134de4a7d7f421d2bde898bd",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab, December 2026: the alloy route, the safety batch and the digital twin (3-D)",
+   "notified_subscribers": false,
+   "description_commit": "35431b2",
+   "uploaded": "2026-12-01T18:08:35Z"
+  }
  ]
 }
