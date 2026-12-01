@@ -1519,7 +1519,7 @@ def sheet(record, dst: Path, tmp: Path):
 # ===================================================================================================== YouTube
 # round 15: the round in the title, as round 13's upload had it, so it is told apart from the earlier uploads
 TITLE = os.environ.get("LONGFORM_TITLE",
-                       "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 16)")
+                       "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 17)")
 # round 16: Sterling, 2026-11-26: "rerender and get on YouTube", no visibility named, so unlisted as this PR's uploads are
 # unless asked (round 12 and 15 were asked for public); subscribers aren't notified of an unlisted video
 PRIVACY = os.environ.get("LONGFORM_PRIVACY", "unlisted")
@@ -1536,10 +1536,12 @@ def description(meta: dict, commit: str) -> str:
             "at their openings and at the floor machines. The alloy route runs from machining the charge cups through "
             "atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, and the "
             "way from one alloy a day to ten.\n\n"
-            "New in this version (round 16): the waste handled on screen, a bottle's trip to the fume hood and a person "
-            "changing a vacuum's liner at the powder-waste point by the atomizer; the machining cell on the floor; the "
-            "CubXL's P300 in the powder test; the clips round 15 kept from earlier renders, the set-up movie, the "
-            "finale and chapters 1, 2, 4, 5 and 7 drawn again on the current lab. The rest are round 15's renders.\n\n"
+            + (os.environ.get("LONGFORM_NEW") or
+               "New in this version (round 16): the waste handled on screen, a bottle's trip to the fume hood and a "
+               "person changing a vacuum's liner at the powder-waste point by the atomizer; the machining cell on the "
+               "floor; the CubXL's P300 in the powder test; the clips round 15 kept from earlier renders, the set-up "
+               "movie, the finale and chapters 1, 2, 4, 5 and 7 drawn again on the current lab. The rest are round "
+               "15's renders.") + "\n\n" +
             "A 3-D animation, not footage of a working lab: makers' published sizes and photos, our own designs where "
             "nothing exists yet, every arm move checked for collisions. Real footage, photos and data are badged; the "
             "voice is synthetic (Kokoro).\n\n"

@@ -23,7 +23,8 @@ its own doc and placements file under [`../safety/`](../safety/). They are folde
   also merges the questions for EHS, a fire-protection engineer and the fire marshal.
 - **One registry of props:** [`../point_of_use_batch.py`](../point_of_use_batch.py), drawn by
   `point_of_use.floor_parts` in every whole-lab scene (`VLAB_SAFETY_BATCH=0` leaves it out). It has 74 props and
-  13 zones. Every row of the 17 placements files is either a prop or listed with why it isn't one (`ROWS_OFF_FLOOR`:
+  16 zones (15 taped; the machining cell's MiR route is checked, not taped). Every row of the 17 placements files is
+  either a prop or listed with why it isn't one (`ROWS_OFF_FLOOR`:
   a room in PR #344's building, a tray, inside a machine, a label, a programme).
 - **The checks** ([`../out/safety_batch.json`](../out/safety_batch.json)):
   - **Clearances:** every prop clears the machines, the racking, the docked MiR250s with their Class D units, the

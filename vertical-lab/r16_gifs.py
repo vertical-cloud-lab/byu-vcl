@@ -11,6 +11,7 @@ through).
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -34,9 +35,10 @@ def main(names):
     import scene
     from scene import write_gif
     for name in names:
-        mp4 = OUT / "r16" / f"{name}.mp4"
+        d = os.environ.get("GIFS_DIR", "r16")          # round 17: GIFS_DIR=r17, the safety batch's renders
+        mp4 = OUT / d / f"{name}.mp4"
         if not mp4.exists():
-            print(f"{name}: no out/r16/{name}.mp4", flush=True)
+            print(f"{name}: no out/{d}/{name}.mp4", flush=True)
             continue
         gif = OUT / f"{name}.gif"
         gif.parent.mkdir(parents=True, exist_ok=True)

@@ -276,7 +276,7 @@
    "kind": "epo",
    "at": [
     -11733.0,
-    -2050.0
+    -2300.0
    ],
    "solid": null,
    "hits": [],
@@ -290,8 +290,8 @@
    "key": "EPO, east",
    "kind": "epo",
    "at": [
-    11733.0,
-    -2750.0
+    11700.0,
+    -3000.0
    ],
    "solid": null,
    "hits": [],
@@ -320,18 +320,18 @@
    "key": "battery pail",
    "kind": "can",
    "at": [
-    -2300.0,
+    -1500.0,
     -7850.0
    ],
    "solid": [
-    -2490,
-    -2110,
+    -1690,
+    -1310,
     -8040,
     -7660
    ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved: #481's spot (-2300, -7750) is 3 ft inside the chargers' area and beside the machining cell's MiR250 dock; behind charger 0, outside the area, 5 ft from any exit",
    "topics": [
     "electrical-safety"
    ]
@@ -1281,7 +1281,7 @@
   {
    "dock": "machining",
    "prop": "battery pail",
-   "plan_gap_mm": 477,
+   "plan_gap_mm": 1257,
    "base": [
     -2935,
     -8211
@@ -1368,6 +1368,19 @@
     "electrical-safety"
    ],
    "what": "3 ft round each MiR charger (IFC 309.3): no combustible storage; the union of #481's three areas"
+  },
+  "MiR route, machining cell": {
+   "rect": [
+    -8267.0,
+    -7687.0,
+    -8371.0,
+    -5400.0
+   ],
+   "style": "dash",
+   "topics": [
+    "egress-and-emergency-info"
+   ],
+   "what": "the machining cell's MiR250 comes down from the aisle's west end (notes/lab_r16.md; #477's MiR Fleet zones) and along to its dock (the dock check's lane)"
   },
   "walkway, hood to DED": {
    "rect": [

@@ -130,6 +130,9 @@ ZONES = {
     "chargers, no storage": (-4325.0, 925.0, -7639.0, -6238.0, "line_r", ("electrical-safety",),
                              "3 ft round each MiR charger (IFC 309.3): no combustible storage; the union of #481's "
                              "three areas"),
+    "MiR route, machining cell": (-8267.0, -7687.0, -8371.0, -5400.0, "check", ("egress-and-emergency-info",),
+                                  "the machining cell's MiR250 comes down from the aisle's west end (notes/lab_r16.md; "
+                                  "#477's MiR Fleet zones) and along to its dock (the dock check's lane)"),
     "walkway, hood to DED": (2110.0, 3238.0, -9800.0, -6238.0, "dash", ("point-of-use", "egress-and-emergency-info"),
                              "the people's way from their door to the aisle, between the fume hood and the DED (#483): "
                              "nothing stands in it"),
@@ -152,7 +155,7 @@ ZONE_RULE = {  # what may stand in each kind of zone
     "keep-clear": ("door", "doorkit"), "chargers": ("shield",),
     "working space": (), "visitor bay": ("stanchions", "floorsign", "sink"), "walkway": (),
     "gas bank": ("gasbank", "handtruck", "wallcase"),
-    "service panel": (),
+    "service panel": (), "MiR route": (),
 }
 
 # ================================================================================================ the props
@@ -1141,6 +1144,8 @@ def zone_parts() -> dict:
     """World: the zones as floor tape, 1.5 mm up: hatched ones as stripes, outlined ones as 50 mm lines."""
     p: dict = {}
     for k, (x0, x1, y0, y1, st, tp, what) in ZONES.items():
+        if st == "check":                               # checked against, not taped (MiR Fleet map data)
+            continue
         if st.startswith("hatch"):
             a_, b_ = ("sb_hatch_r", "sb_hatch_w") if st == "hatch_r" else ("sb_hatch_y", "sb_hatch_k")
             step = 150.0
@@ -1234,7 +1239,7 @@ def plan(path=None) -> str:
         ax.add_patch(Rectangle((a, c), b - a, d - c, fc="#dfe5ef", ec="#9aa7bd", lw=0.8, zorder=2))
     # zones
     zc = {"hatch_r": ("#c8201a", "////"), "hatch_y": ("#d4a000", "\\\\\\\\"), "line_y": ("#d4a000", None),
-          "line_r": ("#c8201a", None), "dash": ("#55554f", None)}
+          "line_r": ("#c8201a", None), "dash": ("#55554f", None), "check": ("#2f6db5", None)}
     for k, (a, b, c, d, st, tp, what) in ZONES.items():
         col, hatch = zc[st]
         ax.add_patch(Rectangle((a, c), b - a, d - c, fill=False, ec=col, lw=1.3 if st != "dash" else 1.0,
@@ -1444,7 +1449,7 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
     ("The electrical bay (#481) and the isolation boards (#474)",
      "Behind the Shuttles, in two bays of racking: T1 and T2 on pads, LP-N, LP-S and PP-4 on strut, the NEC working "
      "space hatched in front of each. Each Shuttle's disconnect is lowered to 1.3-1.8 m on its back, with its valves "
-     "and lockout station A.", [(6500.0, 1450.0, 1750.0), (2400.0, 3250.0, 1150.0), (0, 0, 1)], 5.5, 3.5),
+     "and lockout station A.", [(-1500.0, 2000.0, 2500.0), (2700.0, 3350.0, 1000.0), (0, 0, 1)], 5.5, 3.5),
     ("Behind the fume hood (#482, #486, #479, #476)",
      "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
      "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "

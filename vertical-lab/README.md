@@ -27,7 +27,8 @@ height, grounding and bonding, the chemical hygiene plan and exposure monitoring
   - a unit's roof is 1.82 m under the roof steel;
   - the exhaust's longest riser is 9 m (the powder fan 5.8 kPa, 1.7 kW).
 - **One registry, in the scene.** [`point_of_use_batch.py`](point_of_use_batch.py) extends `point_of_use.py`'s pattern:
-  - 74 props and 13 floor zones, drawn in every whole-lab scene;
+  - 74 props and 16 floor zones (15 taped, the machining cell's MiR route checked only), drawn in every whole-lab
+    scene;
   - the racking bays opened for the two exits, the gallery's glazing and the electrical bay;
   - the Shuttles' disconnects lowered to 1.3-1.76 m.
   
