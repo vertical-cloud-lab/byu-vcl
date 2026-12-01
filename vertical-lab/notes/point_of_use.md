@@ -370,7 +370,9 @@ as `safety_other.py`'s): every machine, docked MiR250, approach lane and pivot c
 Shuttles' fronts, every Class D unit and keep-clear area, every `safety_other` unit, the EOS's 2.77 m clear strip, the
 south wall, and each other. **All 22 that stand on the floor clear**; the other 10 hang on a wall or lie flat (the mats, the crossing, the bottles, the hood's board and e-stop) or are `safety_other`'s own (the hood's and the east end's G1902s, checked there). They stand where no dock, lane or pivot circle reaches, so the arms'
 clips shouldn't meet them. That isn't re-audited here: no chapter was re-rendered, as #452 asked. The next full
-render's inline audit is the check.
+render's inline audit is the check. The MIDI's coat stand stands inside the MIDI's floor-cleaning zone, behind the machine where the robot
+doesn't reach, and the EOS's and the DED's touch theirs by 60 and 15 mm. `floor_cleaning.py`'s reach wasn't
+re-run.
 
 ![The props](../out/point_of_use_props.png)
 
