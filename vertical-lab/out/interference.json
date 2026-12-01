@@ -1,30 +1,31 @@
 {
  "summary": {
+  "models_checked": 46,
   "models_skipped": [
    "openflexure_array",
    "openflexure_delta",
    "openflexure_v7"
   ],
-  "intended": 334,
   "frames": 11797,
-  "seconds": 3421.5,
-  "models_checked": 46,
-  "moving_faults": 204,
-  "rejected_by_exact": 11227,
-  "mujoco_geoms": 8537,
-  "confirmed": 60173,
+  "mujoco_geoms": 8793,
+  "candidates": 129171,
+  "confirmed": 60215,
+  "rejected_by_exact": 16151,
   "faults": 368,
   "minor": 129,
+  "moving_faults": 204,
+  "intended": 336,
   "loose": 18,
-  "candidates": 118914
+  "seconds": 2759.3
  },
  "method": {
-  "touching_below_mm": 0.6,
   "tessellation_mm_rad": [
    0.4,
    0.2
   ],
-  "mujoco": "4.0.1",
+  "touching_below_mm": 0.6,
+  "fault_from_mm": 2.0,
+  "fps": 15,
   "visual_materials_left_out": [
    "fl_resin",
    "glow",
@@ -47,8 +48,7 @@
    "water",
    "xray"
   ],
-  "fault_from_mm": 2.0,
-  "fps": 15
+  "mujoco": "4.0.1"
  },
  "models": {
   "hip": {
@@ -32849,20 +32849,26 @@
    "nonconvex_parts": 17
   },
   "tray_dock": {
-   "frames": 196,
-   "seconds": {
-    "loose": 1.8,
-    "total": 27.7,
-    "sweep": 4.3,
-    "geometry": 20.0
-   },
-   "intended_not_rechecked": 1745,
-   "module": "services",
-   "model": "Staubli CombiTac frames (align 4), on a floating dock",
+   "key": "tray_dock",
    "title": "Tray service dock",
-   "rejected_by_exact": 1700,
-   "mujoco_geoms": 1340,
-   "confirmed": 490,
+   "model": "Staubli CombiTac frames (align 4), on a floating dock",
+   "module": "services",
+   "frames": 196,
+   "parts": 209,
+   "nonconvex_parts": 141,
+   "mujoco_geoms": 1533,
+   "moving_pieces": 16,
+   "pose_error_mm": 0.0,
+   "candidates": 5776,
+   "confirmed": 532,
+   "intended_not_rechecked": 2095,
+   "rejected_by_exact": 3149,
+   "seconds": {
+    "geometry": 29.8,
+    "sweep": 5.2,
+    "loose": 2.7,
+    "total": 39.0
+   },
    "findings": [
     {
      "a": "body / side wall",
@@ -32878,7 +32884,7 @@
      "all_frames": false,
      "thickness_mm": 0.0,
      "volume_mm3": 0.0,
-     "mujoco_depth_mm": 0.53,
+     "mujoco_depth_mm": 6.93,
      "frames": 41,
      "first_frame": 0,
      "last_frame": 235,
@@ -32909,7 +32915,7 @@
      "all_frames": false,
      "thickness_mm": 0.0,
      "volume_mm3": 0.0,
-     "mujoco_depth_mm": 0.4,
+     "mujoco_depth_mm": 6.81,
      "frames": 41,
      "first_frame": 0,
      "last_frame": 235,
@@ -33031,6 +33037,88 @@
       4
      ],
      "captions": [
+      "Before the tray moves: the contactor opens (the tray's UPS takes the load), air, N2 and wa",
+      "The extractor pulls the tray out, past the dock, whose align pins are now 19 mm clear of t",
+      "At the opening an identical dock waits in the bay's side wall. The tray stops in front of ",
+      "... the align 4 pins find their cones and the floating plate follows; PE makes first and t"
+     ]
+    },
+    {
+     "a": "body / exh cylinder lower",
+     "b": "exh_nose / exh rod lower",
+     "pieces": [
+      "body",
+      "exh_nose"
+     ],
+     "level": "fault",
+     "kind": "built in",
+     "intended": "the nose's two rods run in their cylinders",
+     "at_rest": true,
+     "all_frames": false,
+     "thickness_mm": 7.3,
+     "volume_mm3": 2107.7,
+     "mujoco_depth_mm": 16.75,
+     "frames": 21,
+     "first_frame": 0,
+     "last_frame": 230,
+     "worst_frame": 130,
+     "at_mm": [
+      90.0,
+      -305.0,
+      21.0
+     ],
+     "actions": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "captions": [
+      "as modelled",
+      "In its slot the tray's half is held against the dock's: mains, Ethernet, compressed air, N",
+      "Before the tray moves: the contactor opens (the tray's UPS takes the load), air, N2 and wa",
+      "The extractor pulls the tray out, past the dock, whose align pins are now 19 mm clear of t",
+      "At the opening an identical dock waits in the bay's side wall. The tray stops in front of ",
+      "... the align 4 pins find their cones and the floating plate follows; PE makes first and t"
+     ]
+    },
+    {
+     "a": "body / exh cylinder upper",
+     "b": "exh_nose / exh rod upper",
+     "pieces": [
+      "body",
+      "exh_nose"
+     ],
+     "level": "fault",
+     "kind": "built in",
+     "intended": "the nose's two rods run in their cylinders",
+     "at_rest": true,
+     "all_frames": false,
+     "thickness_mm": 7.3,
+     "volume_mm3": 2107.7,
+     "mujoco_depth_mm": 16.75,
+     "frames": 21,
+     "first_frame": 0,
+     "last_frame": 230,
+     "worst_frame": 130,
+     "at_mm": [
+      90.0,
+      -305.0,
+      109.0
+     ],
+     "actions": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "captions": [
+      "as modelled",
+      "In its slot the tray's half is held against the dock's: mains, Ethernet, compressed air, N",
       "Before the tray moves: the contactor opens (the tray's UPS takes the load), air, N2 and wa",
       "The extractor pulls the tray out, past the dock, whose align pins are now 19 mm clear of t",
       "At the opening an identical dock waits in the bay's side wall. The tray stops in front of ",
@@ -33222,7 +33310,7 @@
      "worst_frame": 100,
      "at_mm": [
       156.7,
-      -46.0,
+      18.0,
       -46.8
      ],
      "actions": [
@@ -33260,11 +33348,11 @@
      "frames": 21,
      "first_frame": 0,
      "last_frame": 230,
-     "worst_frame": 0,
+     "worst_frame": 60,
      "at_mm": [
-      123.7,
-      18.0,
-      -32.0
+      125.1,
+      -46.0,
+      -32.7
      ],
      "actions": [
       -1,
@@ -33304,7 +33392,7 @@
      "worst_frame": 80,
      "at_mm": [
       134.5,
-      18.0,
+      -46.0,
       -49.9
      ],
      "actions": [
@@ -33593,22 +33681,16 @@
      ]
     }
    ],
-   "moving_pieces": 15,
-   "parts": 187,
    "loose": [
     {
      "piece": "tray",
      "gap_at_rest_mm": 0.0,
-     "worst_gap_mm": 108.0,
+     "worst_gap_mm": 53.0,
      "worst_frame": 141,
      "when": "The extractor pulls the tray out, past the dock, whose align pins are now 19 mm clear of t"
     }
    ],
-   "key": "tray_dock",
-   "pose_error_mm": 0.0,
-   "candidates": 3935,
-   "not_rigid_left_out": [],
-   "nonconvex_parts": 124
+   "not_rigid_left_out": []
   },
   "wire_edm": {
    "frames": 148,
