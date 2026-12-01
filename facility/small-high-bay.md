@@ -84,15 +84,17 @@ sprinklers, holds:
 
 | Clear height | Tallest Shuttle | Trays in two Shuttles | Against #318's pair |
 |---|---|---|---|
-| (#318 as drawn) | 3.95 m | 14 (#318 has 15) | 1 × |
+| (#318 to round 13) | 3.95 m | 14 (#318 had 15) | 1 × |
+| (#318 since round 14) | 9.15 m | 48 | 3.4 × |
 | 18 ft | 5.0 m | 22 | 1.6 × |
 | 24 ft | 6.8 m | 34 | 2.4 × |
 | 32 ft | 9.2 m | 48 | 3.4 × |
-| 36 ft | 10.5 m | 58 | 4.1 × |
+| 36 ft | 10.45 m (Kardex's 100 mm grid) | 56 | 4.0 × |
 | 51.2 ft | 15.15 m (the array's unit) | 88 | 6.3 × |
 
-- **The lab as #318 draws it still needs only 16-18 ft** ([`needs.md`](needs.md#7-ceiling-height)). Height above that
-  buys trays, not floor.
+- **The lab as #318 draws it since round 14 needs about 31.5 ft, or 33 ft under ESFR,** for its two 9.15 m Shuttles
+  ([`needs.md` §7](needs.md#7-ceiling-height)). At round 11's 3.95 m it needed 16-18 ft. Height above what the units
+  need buys trays, not floor.
 - **In a small building that matters more than in a big one.** A 20,000 ft² building can add trays by adding Shuttles
   on the floor; a 3,000-6,000 ft² building can't spare the floor.
 - **36 ft is the usual top for warehouses here** (Gage's Newmark contact). The only taller listings found are two big
@@ -131,6 +133,21 @@ sprinklers, holds:
   microbulk. A 1,500 L tank sits on a 7 × 7 ft pad, at least 5 ft from lot lines and 10 ft from exits and air intakes
   ([README](README.md#codes-that-decide-the-building)). In a multi-tenant park that means the truck court, with the
   landlord's consent.
+- **What PR #318's safety docs add in each layout** (2026-12-01; each item's position, in feet in this page's frame,
+  is in [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety/placements)):
+
+  | | About 3,000 ft² | About 6,000 ft² | About 10,000 ft² |
+  |---|---|---|---|
+  | **Personnel exits** | two recommended, one at each end of the aisle; one is allowed if every point is within 75-100 ft of it | two required (about 60 occupants by the code's arithmetic) | two required (about 100); a third by the control room is worth having |
+  | **Powder room, if it's an H room** | none | 440 ft²: one door works if the room is about 30 × 15 ft | 1,008 ft²: two exit-access doors, or a smaller room |
+  | **Hand-wash sinks** | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
+  | **Break room, 100-170 ft²** | not on the floor: take a unit with a built office | the west end of "control room, lockers" (137 ft²) | the north-west corner of "control room, offices" (168 ft²) |
+  | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | the control room moves to the west end, or a corridor there is glazed; a viewing bay behind the EDM | the same |
+  | **Gas bank** | at the west end of the north row, just inside the west door | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
+  | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution | the same; panic hardware on its door at 800 A or more |
+  | **The lift for ceiling work** | rented for each job, with nowhere to park | a 2.4 × 3.6 m bay in receiving, with a 120 V GFCI receptacle | the same |
+  | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
+  | **Hydrogen heads at the roof deck** | 4-5 | 6-7 | 8-9 |
 
 ## 2. Closer to Provo
 
