@@ -1163,8 +1163,11 @@ def bom(cands: dict, gear: dict, tiers: dict) -> dict:
                          pi5_count=len(n_tray) + n_bays)
     today = gear["_pi_unit"]
     unit = sum(gear[g]["price"] * q for g, q in today["items"])
-    out["today"] = dict(per_point=round(unit), points=n_cams + n_bays, total=round(unit * (n_cams + n_bays)),
-                        pi5_count=n_cams + n_bays)
+    # round 19 (PR #331's per-tray pass): since round 14 each bay has two HQ/Wide units (services.BAY_UNITS: ceiling
+    # middle back and middle front), so today's count is 24 on the trays and 4 in the bays, 28 (was n_cams + n_bays, 26)
+    import services as S
+    n_today = n_cams + n_bays * len(S.BAY_UNITS)
+    out["today"] = dict(per_point=round(unit), points=n_today, total=round(unit * n_today), pi5_count=n_today)
     return out
 
 

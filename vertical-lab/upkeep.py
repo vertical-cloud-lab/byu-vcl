@@ -147,8 +147,8 @@ SRC = {
                 "CT-align docking frame 100,000 (search snippet)",
     "eaton": "Eaton 5PX manual 614-07977-00: automatic battery test 'Every week' by default; 3-5 years float life at "
              "25 °C (Eaton, search snippet); 9PX Li-ion (LFP) 8-10 years (eps-dc)",
-    "vertiv": "round 12's units (ups.py, notes/ups.md): Vertiv Liebert PSI5-800SRT2ULIN, GXT5LI-1500LVRT2UXL and "
-              "GXT5LI-3000LVRT2UXL, LiFePO4; Vertiv: 'up to 10 years' battery life, '5-year standard warranty on UPS "
+    "vertiv": "round 12's units (ups.py, notes/ups.md): Vertiv Liebert PSI5-800SRT2ULIN, GXT5LI-1500LVRT2UXLN and "
+              "GXT5LI-3000LVRT2UXLN, LiFePO4; Vertiv: 'up to 10 years' battery life, '5-year standard warranty on UPS "
               "and batteries' (PSI5 Lithium-Ion data sheets SL-70581, SL-70889); the weekly self-test interval is "
               "Eaton's default, not checked for the Vertiv units",
     "picam": "ac-training-lab picam docs: systemd Restart=always, RestartSec=10; cron reboot at 05, 13 and 21 h",

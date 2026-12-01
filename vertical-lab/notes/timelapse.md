@@ -183,27 +183,27 @@ bays; round 10 counted 32, before the stores J, N and O lost theirs), each kept 
 
 ## What it gives
 
-With upkeep and failures booked (round 11's re-run, what the finale now shows):
+With upkeep and failures booked (round 11's re-run, what the finale now shows); round 19: the video column for 28 stream cameras, two in each bay since round 14, where `cameras()` had counted one, 26):
 
 | By | Atomized | Printed | Fully tested | Promoted | Runs | Powder | Tensile tests | Instrument data | Video |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.28 TB |
-| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.0 TB |
-| 4 weeks | 19 | 16 | 16 | 0 | 30 | 7.4 kg | 64 | 95 GB | 7.9 TB |
-| 13 weeks | 77 | 66 | 66 | 6 | 139 | 34 kg | 288 | 0.42 TB | 26 TB |
-| 26 weeks | 173 | 149 | 149 | 14 | 318 | 78 kg | 652 | 0.96 TB | 51 TB |
-| 52 weeks | 360 | 309 | 309 | 30 | 667 | 164 kg | 1,356 | 2.0 TB | 102 TB |
+| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.30 TB |
+| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.1 TB |
+| 4 weeks | 19 | 16 | 16 | 0 | 30 | 7.4 kg | 64 | 95 GB | 8.5 TB |
+| 13 weeks | 77 | 66 | 66 | 6 | 139 | 34 kg | 288 | 0.42 TB | 28 TB |
+| 26 weeks | 173 | 149 | 149 | 14 | 318 | 78 kg | 652 | 0.96 TB | 55 TB |
+| 52 weeks | 360 | 309 | 309 | 30 | 667 | 164 kg | 1,356 | 2.0 TB | 110 TB |
 
 With no maintenance (round 8, kept in `out/timelapse_model.json` as `totals_without_upkeep`):
 
 | By | Atomized | Printed | Fully tested | Promoted | Runs | Powder | Tensile tests | Instrument data | Video |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.28 TB |
-| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.0 TB |
-| 4 weeks | 19 | 17 | 17 | 1 | 30 | 7.4 kg | 72 | 99 GB | 7.9 TB |
-| 13 weeks | 86 | 74 | 74 | 6 | 156 | 38 kg | 320 | 0.47 TB | 26 TB |
-| 26 weeks | 184 | 158 | 158 | 15 | 338 | 83 kg | 692 | 1.0 TB | 51 TB |
-| 52 weeks | 378 | 324 | 324 | 31 | 702 | 173 kg | 1,420 | 2.1 TB | 102 TB |
+| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.30 TB |
+| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.1 TB |
+| 4 weeks | 19 | 17 | 17 | 1 | 30 | 7.4 kg | 72 | 99 GB | 8.5 TB |
+| 13 weeks | 86 | 74 | 74 | 6 | 156 | 38 kg | 320 | 0.47 TB | 28 TB |
+| 26 weeks | 184 | 158 | 158 | 15 | 338 | 83 kg | 692 | 1.0 TB | 55 TB |
+| 52 weeks | 378 | 324 | 324 | 31 | 702 | 173 kg | 1,420 | 2.1 TB | 110 TB |
 
 - **With upkeep, the first alloy is fully tested 16 h after the lab starts,** the same as with none (round 10's draw
   put the MIDI's weekly clean and a recoater crash on day 1, and said 23 h).

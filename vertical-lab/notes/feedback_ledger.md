@@ -266,7 +266,7 @@ Round 10's outcome for each open point is in the last column.
 
 | Point | Status |
 |---|---|
-| Identify real UPSs rather than a placeholder; several types, sized by each tray's needs | ✅ `ups.py`, [`ups.md`](ups.md): every powered tray split into a backed branch (through its UPS) and an unbacked one (straight from the dock), and given the smallest real unit that carries its backed branch at rating and runs 10 min at its typical draw. Three Vertiv Liebert lithium units: PSI5-800SRT2ULIN (B, C, F, G, H, I), GXT5LI-1500LVRT2UXL (A, E, K, L, M), GXT5LI-3000LVRT2UXL (D); each drawn from the maker's photos and size, in a bolted cradle. Not yet in the set-up movie or the chapters, which aren't re-rendered |
+| Identify real UPSs rather than a placeholder; several types, sized by each tray's needs | ✅ `ups.py`, [`ups.md`](ups.md): every powered tray split into a backed branch (through its UPS) and an unbacked one (straight from the dock), and given the smallest real unit that carries its backed branch at rating and runs 10 min at its typical draw. Three Vertiv Liebert lithium units: PSI5-800SRT2ULIN (B, C, F, G, H, I), GXT5LI-1500LVRT2UXLN (A, E, K, L, M), GXT5LI-3000LVRT2UXLN (D); each drawn from the maker's photos and size, in a bolted cradle. Not yet in the set-up movie or the chapters, which aren't re-rendered |
 
 ### Nov 18 21:20: the transfer modules
 

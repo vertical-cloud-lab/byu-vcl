@@ -1138,8 +1138,8 @@ load never sees a transfer.
 | Unit (all Vertiv Liebert, LiFePO4, RDU120 card) | Rating | Kind | Standing, H x thickness x depth | kg | Trays |
 |---|---|---|---|---|---|
 | PSI5-800SRT2ULIN | 800 VA / 720 W | line-interactive | 439 x 86 x 300 mm | 8.4 | B, C, F, G, H, I |
-| GXT5LI-1500LVRT2UXL | 1500 VA / 1350 W | online | 430 x 85 x 476 mm | 18.0 | A, E, K, L, M |
-| GXT5LI-3000LVRT2UXL | 3000 VA / 2700 W | online | 430 x 85 x 546 mm | 21.5 | D |
+| GXT5LI-1500LVRT2UXLN | 1500 VA / 1350 W | online | 430 x 85 x 476 mm | 18.0 | A, E, K, L, M |
+| GXT5LI-3000LVRT2UXLN | 3000 VA / 2700 W | online | 430 x 85 x 546 mm | 21.5 | D |
 
 ![Each tray's backed branch against its unit](out/ups_sizing.png)
 
@@ -2398,7 +2398,7 @@ Code: [`instruments_r7.py`](instruments_r7.py). Sources: [`notes/instruments_r7.
   - The nearest dock is 158 mm from the extractor at any height, empty or carrying any tray, docked or pulled back.
   - A tray passes its own pulled-back dock 22 mm clear.
   - The one tight spot was the plate's inserts against the extractor's carriages, 3.5 mm. The plate face is now sunk
-    6 mm and the stroke is 60 mm.
+    6 mm and the stroke is 60 mm (75 mm since round 12's CombiTac dock, `notes/coupling.md`).
 
   ![The docks against the lift](out/dock_lift_clearance.png)
 - **The retractable line is dropped.** While its tray was out, the line spanned the shaft.

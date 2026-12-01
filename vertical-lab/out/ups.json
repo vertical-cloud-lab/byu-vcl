@@ -71,7 +71,7 @@
     "M"
    ],
    "maker": "Vertiv",
-   "model": "Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Liebert GXT5LI-1500LVRT2UXLN",
    "topology": "online double conversion",
    "chemistry": "LiFePO4 lithium-ion",
    "va": 1500,
@@ -123,7 +123,7 @@
     "D"
    ],
    "maker": "Vertiv",
-   "model": "Liebert GXT5LI-3000LVRT2UXL",
+   "model": "Liebert GXT5LI-3000LVRT2UXLN",
    "topology": "online double conversion",
    "chemistry": "LiFePO4 lithium-ion",
    "va": 3000,
@@ -175,7 +175,7 @@
    "slot": "R2",
    "shuttle": 1,
    "ups": "gxt5li_1500",
-   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_w": 641,
    "backed_typical_w": 221,
    "unbacked_rated_w": 0,
@@ -194,9 +194,9 @@
    "mass_kg": 18.0,
    "box_on_tray_mm": [
     581,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -331,9 +331,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -453,9 +453,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -527,7 +527,7 @@
    "slot": "R1",
    "shuttle": 1,
    "ups": "gxt5li_3000",
-   "model": "Vertiv Liebert GXT5LI-3000LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-3000LVRT2UXLN",
    "backed_rated_w": 2541,
    "backed_typical_w": 540,
    "unbacked_rated_w": 0,
@@ -546,9 +546,9 @@
    "mass_kg": 21.5,
    "box_on_tray_mm": [
     511,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -663,7 +663,7 @@
    "slot": "R4",
    "shuttle": 1,
    "ups": "gxt5li_1500",
-   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_w": 991,
    "backed_typical_w": 325,
    "unbacked_rated_w": 1200,
@@ -682,9 +682,9 @@
    "mass_kg": 18.0,
    "box_on_tray_mm": [
     581,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -819,9 +819,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -921,7 +921,7 @@
    "slot": "2R1",
    "shuttle": 2,
    "ups": "gxt5li_1500",
-   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_w": 820,
    "backed_typical_w": 214,
    "unbacked_rated_w": 550,
@@ -940,9 +940,9 @@
    "mass_kg": 18.0,
    "box_on_tray_mm": [
     581,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -1136,7 +1136,7 @@
    "slot": "2R2",
    "shuttle": 2,
    "ups": "gxt5li_1500",
-   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_w": 1004,
    "backed_typical_w": 176,
    "unbacked_rated_w": 0,
@@ -1155,9 +1155,9 @@
    "mass_kg": 18.0,
    "box_on_tray_mm": [
     581,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -1254,7 +1254,7 @@
    "slot": "2R3",
    "shuttle": 2,
    "ups": "gxt5li_1500",
-   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Vertiv Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_w": 749,
    "backed_typical_w": 171,
    "unbacked_rated_w": 730,
@@ -1273,9 +1273,9 @@
    "mass_kg": 18.0,
    "box_on_tray_mm": [
     581,
-    1118,
+    1090,
     251,
-    406,
+    387,
     3,
     435
    ],
@@ -1394,9 +1394,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -1513,9 +1513,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -1619,9 +1619,9 @@
    "mass_kg": 8.4,
    "box_on_tray_mm": [
     757,
-    1118,
+    1091,
     250,
-    406,
+    388,
     3,
     444
    ],
@@ -1753,7 +1753,7 @@
   },
   "gxt5li_1500": {
    "maker": "Vertiv",
-   "model": "Liebert GXT5LI-1500LVRT2UXL",
+   "model": "Liebert GXT5LI-1500LVRT2UXLN",
    "short": "GXT5LI-1500",
    "family": "gxt5li",
    "topology": "online double conversion",
@@ -1814,7 +1814,8 @@
    "price_usd": 2707,
    "notes": [
     "Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load. Vertiv's guide gives 14 min at full load and a retailer 28 min at half; the lower is used.",
-    "Price: CDW, $2,706.99 (search snippet, undated)."
+    "Price: CDW, $2,706.99 (search snippet, undated), for the GXT5LI-1500LVRT2UXL without the card.",
+    "Ordered as the N bundle (round 19, PR #331's per-tray pass, read on Vertiv's pages): the GXT5LI-1500LVRT2UXLN includes the RDU120 card, which the UXL takes only as an option."
    ],
    "sources": [
     "Vertiv, Liebert GXT5 Lithium-Ion 1000-3000VA rack/tower guide specifications, REV0 04-2022 (prep.vertiv.com/491871/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert--gxt5-lithium-ion-1000-3000va-rack-tower-guide-specifications.pdf, fetched)",
@@ -1825,7 +1826,7 @@
   },
   "gxt5li_3000": {
    "maker": "Vertiv",
-   "model": "Liebert GXT5LI-3000LVRT2UXL",
+   "model": "Liebert GXT5LI-3000LVRT2UXLN",
    "short": "GXT5LI-3000",
    "family": "gxt5li",
    "topology": "online double conversion",
@@ -1882,7 +1883,8 @@
    "price_usd": null,
    "notes": [
     "Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load (Vertiv's guide: 6 min at full load).",
-    "Its L5-30P takes up to 22.5 A at 120 V: tray D's backed branch is all it feeds, inside the dock's 30 A."
+    "Its L5-30P takes up to 22.5 A at 120 V: tray D's backed branch is all it feeds, inside the dock's 30 A.",
+    "Ordered as the N bundle (round 19, PR #331): the GXT5LI-3000LVRT2UXLN includes the RDU120 card, which the UXL takes only as an option."
    ],
    "sources": [
     "Vertiv, Liebert GXT5 Lithium-Ion 1000-3000VA rack/tower guide specifications, REV0 04-2022 (prep.vertiv.com/491871/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert--gxt5-lithium-ion-1000-3000va-rack-tower-guide-specifications.pdf, fetched)",

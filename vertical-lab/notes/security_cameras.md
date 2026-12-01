@@ -24,9 +24,9 @@ unchanged. [`security_cams.py`](../security_cams.py) does the geometry, the powe
 
 - **Cost.** About **$17,300** for the whole lab with NDAA-compliant cameras (24 tray points at **$513** each with their
   share of a Pi 5, two bay sets at **$2,364**), **$19,000** with Axis mini domes on the trays too, or **$8,600** with
-  Reolink turrets on the trays and in the strip. Today's 26 HQ/Wide units come to $9,000 at today's prices
+  Reolink turrets on the trays and in the strip. Today's 28 HQ/Wide units (24 on the trays, two in each bay since round 14) come to $9,700 at today's prices
   ([cost](#bill-of-materials-and-cost)).
-- **One Pi 5 per powered tray and one per bay: 14, not 26.** It only copies H.264 streams to YouTube, as aurora's does
+- **One Pi 5 per powered tray and one per bay: 14, not 28.** It only copies H.264 streams to YouTube, as aurora's does
   at 3 % of a core per camera, and drives the PTZ over ONVIF.
 - **Power is not a problem.** The fixed cameras draw 4.2-7.4 W at most (802.3af Class 2-3), the PTZ 9.5 W. A Pi 5 can't
   power them, but every powered tray already has a PoE switch on its UPS-backed branch (`ups.py`): three cameras use
@@ -244,8 +244,8 @@ camera does decide is **each tray's slot**, since a slot is the tray's tallest t
 | K | 2R1 | 850 | Custom N2 glovebox (purge-only) (813) | 679 | 830 | 850 |
 | L | 2R2 | 725 | Mitutoyo HM-220 Type D (AVPAK) (598) | 696 | 705 | 625 |
 | M | 2R3 | 750 | Sentry Air Systems ductless hood, 24 in (717) | 691 | 730 | 750 |
-| H | 2R4 | 550 | DDM Novastar SPR-45VA (519) | 411 | 530 | 550 |
-| G | 2F1 | 725 | Formlabs Form 4 (557) | 699 | 705 | 600 |
+| H | 2R4 | 625 | AirGradient ONE (583) | 411 | 605 | 625 |
+| G | 2F1 | 725 | AirGradient ONE (583) | 699 | 705 | 625 |
 | I | 2F2 | 725 | SnowX SnowPod (663) | 689 | 705 | 700 |
 <!-- END:HEADROOM_TABLE -->
 
@@ -350,15 +350,15 @@ switch, which `ups.py` already puts on every powered tray's UPS-backed branch (a
 <!-- BEGIN:POWER_TABLE -->
 | Tray | Cameras | UPS | Backed, rated W | Backed, typical W | Change | Runtime, min | PoE from the switch | Still fits |
 |---|---|---|---|---|---|---|---|---|
-| A | 2 | GXT5LI-1500LVRT2UXL | 641 -> 614 | 221 -> 230 | +10 | 27 -> 26 | 15 W, 2 ports | yes |
+| A | 2 | GXT5LI-1500LVRT2UXLN | 641 -> 614 | 221 -> 230 | +10 | 27 -> 26 | 15 W, 2 ports | yes |
 | B | 1 | PSI5-800SRT2ULIN | 493 -> 493 | 48 -> 55 | +7 | 120 -> 104 | 7 W, 1 port | yes |
 | C | 2 | PSI5-800SRT2ULIN | 114 -> 87 | 16 -> 26 | +10 | 360 -> 226 | 15 W, 2 ports | yes |
-| D | 3 | GXT5LI-3000LVRT2UXL | 2541 -> 2487 | 540 -> 552 | +12 | 22 -> 22 | 22 W, 3 ports | yes |
-| E | 3 | GXT5LI-1500LVRT2UXL | 991 -> 937 | 325 -> 337 | +12 | 19 -> 18 | 22 W, 3 ports | yes |
+| D | 3 | GXT5LI-3000LVRT2UXLN | 2541 -> 2487 | 540 -> 552 | +12 | 22 -> 22 | 22 W, 3 ports | yes |
+| E | 3 | GXT5LI-1500LVRT2UXLN | 991 -> 937 | 325 -> 337 | +12 | 19 -> 18 | 22 W, 3 ports | yes |
 | F | 2 | PSI5-800SRT2ULIN | 114 -> 87 | 16 -> 26 | +10 | 360 -> 226 | 15 W, 2 ports | yes |
-| K | 1 | GXT5LI-1500LVRT2UXL | 820 -> 820 | 214 -> 221 | +7 | 28 -> 27 | 7 W, 1 port | yes |
-| L | 2 | GXT5LI-1500LVRT2UXL | 1004 -> 977 | 176 -> 186 | +10 | 35 -> 33 | 15 W, 2 ports | yes |
-| M | 2 | GXT5LI-1500LVRT2UXL | 749 -> 722 | 171 -> 180 | +10 | 36 -> 34 | 15 W, 2 ports | yes |
+| K | 1 | GXT5LI-1500LVRT2UXLN | 820 -> 820 | 214 -> 221 | +7 | 28 -> 27 | 7 W, 1 port | yes |
+| L | 2 | GXT5LI-1500LVRT2UXLN | 1004 -> 977 | 176 -> 186 | +10 | 35 -> 33 | 15 W, 2 ports | yes |
+| M | 2 | GXT5LI-1500LVRT2UXLN | 749 -> 722 | 171 -> 180 | +10 | 36 -> 34 | 15 W, 2 ports | yes |
 | H | 2 | PSI5-800SRT2ULIN | 514 -> 487 | 56 -> 66 | +10 | 103 -> 88 | 15 W, 2 ports | yes |
 | G | 2 | PSI5-800SRT2ULIN | 114 -> 87 | 16 -> 26 | +10 | 360 -> 226 | 15 W, 2 ports | yes |
 | I | 2 | PSI5-800SRT2ULIN | 114 -> 87 | 16 -> 26 | +10 | 360 -> 226 | 15 W, 2 ports | yes |
@@ -409,7 +409,7 @@ the totals.
 | A. NDAA: Hanwha turrets on the trays, Axis in the bay | $513 | $2,364 | 14 | **$17,263** |
 | B. NDAA, smallest: Axis mini domes everywhere (no IR on the trays) | $587 | $2,364 | 14 | **$19,044** |
 | C. Low cost: Reolink turrets on the trays and the strip, Axis on the roof | $184 | $1,961 | 14 | **$8,566** |
-| today: HQ + Wide units (for comparison) | $346 | - | 26 | $8,991 |
+| today: HQ + Wide units (for comparison) | $346 | - | 28 | $9,682 |
 <!-- END:COST_TABLE -->
 
 **What's in each line** (`security_cams.GEAR`, all on 2026-11-20):

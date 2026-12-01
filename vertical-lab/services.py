@@ -219,7 +219,7 @@ MEDIA = [   # (key, label for the leader lines, material, coupling)
 # One plate per tray, at its back right corner, facing out through the tray's right-hand side (+x). A plate on the
 # back edge itself would face the rear wall in a rear-column slot but the shaft in a front-column slot and at the
 # opening, where the dock would sit in the extractor's path and the shutter's (see notes/services.md). Trays are
-# never turned, so a side plate meets an identical dock in every slot and in the bay, and the dock's 60 mm stroke is
+# never turned, so a side plate meets an identical dock in every slot and in the bay, and the dock's 75 mm stroke is
 # across the tray's travel, out of the way of the extractor and the shutter.
 # The plate's face is sunk 6 mm inside the tray's side (PR #318 review, "are any of the docks going to interfere with
 # the lift itself?", dock_clearance()): the tray rides the extractor 5 mm from its carriages, and with the face flush

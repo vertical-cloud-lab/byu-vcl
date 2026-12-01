@@ -345,7 +345,7 @@ Shuttles.
   - The dock isn't in `services.py`'s scenes or `interference.py`'s MuJoCo check; only these two stills draw it.
   - The extractor's clearance to the exhaust dock (y −95 to 45) wasn't re-run with `services.py clearance`. Pulled
     back, the dock stands no further out than the CombiTac dock does.
-  - Kardex hasn't been asked about a second window in each slot's side wall (Ø64 mm, and two rod holes).
+  - Kardex hasn't been asked about a second window in each slot's side wall (Ø64 mm, and two rod holes). It is now in the questions: PR #331's Kardex question 7 and [`README.md`](README.md#for-kardex)'s question 4 (round 19).
   - The tray enclosures are hints, not designs. No hatch, bleed or HEPA is drawn.
   - Malvern's Aero S extraction flow, and the SnowPods' own exhaust, weren't checked.
   - NFPA 484's own wording for 4,500 ft/min, and its wet-collector clauses, weren't seen. The figure comes from the

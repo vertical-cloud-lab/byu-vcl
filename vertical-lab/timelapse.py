@@ -165,8 +165,9 @@ def _shuttles() -> dict:
 
 
 def cameras() -> int:
-    """The stream cameras the set-up movie puts in: every tray's (services.TRAY_CAMS, setup_lab.CAMS) and the two
-    over the bays."""
+    """The stream cameras the set-up movie puts in: every tray's (services.TRAY_CAMS, setup_lab.CAMS) and the bays'.
+    Round 19 (PR #331's per-tray pass): two in each bay since round 14 (services.BAY_UNITS: ceiling middle back and
+    middle front), so 24 + 4 = 28; it counted one a bay (26)."""
     try:
         import services
         import setup_lab as SL
@@ -177,9 +178,10 @@ def cameras() -> int:
                 n += len(services.TRAY_CAMS[k])
             elif k in SL.CAMS:
                 n += len(SL.CAMS[k][0])
-        return n + 2
+        import vlm
+        return n + len(vlm.SHUTTLE_X) * len(services.BAY_UNITS)
     except Exception:                                  # noqa: BLE001
-        return 32
+        return 28
 
 
 def runs_today(day: int) -> int:

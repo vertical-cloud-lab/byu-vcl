@@ -205,8 +205,8 @@ The person's hours by kind, weekly mean after the ramp (weeks 9-52):
      10 years by Vertiv's figure, against 3-5 for the lead-acid box they replaced.
 6. **Unit 1 does 70 % of the transfers,** because the greedy schedule takes the first free unit. It would wear out its
    battery's 3,000 cycles in 2.5 years against unit 2's 4.9. Alternate the units, as a real fleet manager would.
-7. **Stream video.** Kept whole it is 102 TB a year from 26 cameras (round 11: the passive stores have none) against
-   2 TB of instrument data. The assumed retention policy keeps 1.9 TB a year:
+7. **Stream video.** Kept whole it is 110 TB a year from 28 cameras (round 11: the passive stores have none; round 19: two in each bay since round 14, where the count had one, 102 TB from 26) against
+   2 TB of instrument data. The assumed retention policy keeps 2.0 TB a year (1.9 TB before round 19):
    - a 30-day rolling buffer;
    - a clip round each of the year's 231 anomalies;
    - a time-lapse.

@@ -357,7 +357,7 @@ FACES = {
                  buttons=[(0.445, 0.18, 6.0), (0.475, 0.18, 6.0), (0.505, 0.18, 6.0), (0.535, 0.18, 6.0)],
                  power=(0.565, 0.18, 6.0), leds=(0.62, 0.80), badge=(0.76, 0.84, 0.30, 0.70, "ups_blue"),
                  logos=[("EATON", 0.765, 0.47, 0.13, "white")]),
-    # Vertiv Liebert GXT5 lithium-ion (GXT5LI-...LVRT2UXL, 2U): black diamond-mesh grilles either side of a display
+    # Vertiv Liebert GXT5 lithium-ion (GXT5LI-...LVRT2UXLN, 2U; the N bundles carry the network card): black diamond-mesh grilles either side of a display
     # module with a colour LCD, keys at its left and the power key at its right; an orange stripe and the Vertiv badge
     # on the left grille, a purple stripe and "Liebert GXT5 / Lithium-ion" on the right one.
     "gxt5li": dict(bezel="ups_bezel", body="ups_body",
@@ -1036,7 +1036,7 @@ CATALOGUE = {
         sources=[SRC["psi5sd"], SRC["es"], SRC["psi5_ds"], SRC["photos"]]),
     # the trays whose PCs and instruments must not see even a 4 ms transfer, thousands of times a year
     "gxt5li_1500": dict(
-        maker="Vertiv", model="Liebert GXT5LI-1500LVRT2UXL", short="GXT5LI-1500", family="gxt5li",
+        maker="Vertiv", model="Liebert GXT5LI-1500LVRT2UXLN", short="GXT5LI-1500", family="gxt5li",
         topology="online double conversion", chemistry="LiFePO4 lithium-ion", chem_short="LiFePO4", va=1500, w=1350,
         front_mm=(430.0, 85.0), depth_mm=476.0, kg=18.0, transfer_ms="0 (online)",
         runtime=[(675, 9.0), (1350, 3.0)], runtime_datasheet=[(675, 28.0), (1350, 14.0)],
@@ -1046,11 +1046,13 @@ CATALOGUE = {
         card="IntelliSlot RDU120", price_usd=2707,
         notes=["Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load. Vertiv's guide gives "
                "14 min at full load and a retailer 28 min at half; the lower is used.",
-               "Price: CDW, $2,706.99 (search snippet, undated)."],
+               "Price: CDW, $2,706.99 (search snippet, undated), for the GXT5LI-1500LVRT2UXL without the card.",
+               "Ordered as the N bundle (round 19, PR #331's per-tray pass, read on Vertiv's pages): the "
+               "GXT5LI-1500LVRT2UXLN includes the RDU120 card, which the UXL takes only as an option."],
         sources=[SRC["gxt5li_gs"], SRC["gxt5li_pp"], SRC["es"], SRC["photos"]]),
     # tray D: the SEM, its EDS, the MiniFlex and two PCs, about 2.5 kVA at their nameplates
     "gxt5li_3000": dict(
-        maker="Vertiv", model="Liebert GXT5LI-3000LVRT2UXL", short="GXT5LI-3000", family="gxt5li",
+        maker="Vertiv", model="Liebert GXT5LI-3000LVRT2UXLN", short="GXT5LI-3000", family="gxt5li",
         topology="online double conversion", chemistry="LiFePO4 lithium-ion", chem_short="LiFePO4", va=3000, w=2700,
         front_mm=(430.0, 85.0), depth_mm=546.0, kg=21.5, transfer_ms="0 (online)",
         runtime=[(1350, 9.0), (2700, 3.0)], runtime_datasheet=[(2700, 6.0)],
@@ -1060,7 +1062,9 @@ CATALOGUE = {
         price_usd=None,
         notes=["Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load (Vertiv's guide: 6 min "
                "at full load).", "Its L5-30P takes up to 22.5 A at 120 V: tray D's backed branch is all it feeds, "
-               "inside the dock's 30 A."],
+               "inside the dock's 30 A.",
+               "Ordered as the N bundle (round 19, PR #331): the GXT5LI-3000LVRT2UXLN includes the RDU120 card, "
+               "which the UXL takes only as an option."],
         sources=[SRC["gxt5li_gs"], SRC["es"], SRC["photos"]]),
 }
 FAMILIES = {"vertiv_li": ["psi5_800", "gxt5li_1500", "gxt5li_3000"]}

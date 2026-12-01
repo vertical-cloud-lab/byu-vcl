@@ -69,8 +69,8 @@ more than their whole branch (16 W on C, F, G and I).
 | Unit | Size | Kind | Size as it stands (H x thickness x depth) | kg | Trays |
 |---|---|---|---|---|---|
 | Vertiv Liebert **PSI5-800SRT2ULIN** | 800 VA / 720 W | line-interactive, 4–6 ms | 439 x 86 x 300 mm (2U, short depth) | 8.4 | B, C, F, G, H, I |
-| Vertiv Liebert **GXT5LI-1500LVRT2UXL** | 1500 VA / 1350 W | online | 430 x 85 x 476 mm (2U) | 18.0 | A, E, K, L, M |
-| Vertiv Liebert **GXT5LI-3000LVRT2UXL** | 3000 VA / 2700 W | online | 430 x 85 x 546 mm (2U) | 21.5 | D |
+| Vertiv Liebert **GXT5LI-1500LVRT2UXLN** | 1500 VA / 1350 W | online | 430 x 85 x 476 mm (2U) | 18.0 | A, E, K, L, M |
+| Vertiv Liebert **GXT5LI-3000LVRT2UXLN** | 3000 VA / 2700 W | online | 430 x 85 x 546 mm (2U) | 21.5 | D |
 
 All three use lithium iron phosphate batteries, carry Vertiv's 5-year warranty on the unit and battery, and take the
 same IntelliSlot RDU120 network card (the "N" bundles). So one card, one piece of software (SNMP, or NUT for the lab's
@@ -96,6 +96,17 @@ fraction of a percent of the battery. Cycles aren't what wears a battery here, b
 
 Eaton's 9PX Li-ion (1500 and 3000 VA, online, 450 and 605 mm deep) is the close alternative for the online trays. It
 publishes the fullest runtime tables of any, but has nothing small enough for the light trays.
+
+**Two corrections from PR #331's per-tray pass (round 19):**
+- **Order the GXT5s as the N bundles,** GXT5LI-1500LVRT2UXLN and GXT5LI-3000LVRT2UXLN. The UXL models this page named
+  until now take the RDU120 network card only as an option; the N bundles, which the paragraph above meant, include
+  it (read on Vertiv's own pages by PR #331). `ups.py` and the tables here now name the N versions; the sources below
+  keep the product pages that were read.
+- **Eaton's 3 kVA unit may be too small for tray D.** CDW lists the 9PX3000RTN-L at 2,400 W; Eaton's own page gives
+  2,700 W, seen only in a search snippet. Tray D's backed branch is 2,541 W at its machines' ratings: 106 % of
+  2,400 W, so by this page's first rule it would not do there, and 94 % of 2,700 W, as the GXT5LI-3000. Until Eaton
+  confirms its rating, the Eaton alternative for tray D is an open question, not a like-for-like swap; PR #331's
+  Eaton draft asks.
 
 **The runtimes are the conservative ones.** Where a datasheet and ENERGY STAR's certification database disagree, the
 sizing uses the lower:
@@ -172,7 +183,7 @@ ratchet straps hooked into them. The angles stay when a unit is changed.
 
 The two status LEDs on each front are separate parts, so a clip lights them: green on mains, amber on battery
 (`services.set_ups`). The side towards the front of the tray carries an asset label: "UPS D Vertiv Liebert
-GXT5LI-3000LVRT2UXL", with its rating and chemistry.
+GXT5LI-3000LVRT2UXLN", with its rating and chemistry.
 
 `python3 ups.py` writes [`out/ups.json`](../out/ups.json) and prints the table above. `python3 ups.py figure` draws
 the sizing chart, `xvfb-run -a python3 ups.py lineup` the three units to scale, `xvfb-run -a python3 ups.py trays D A

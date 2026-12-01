@@ -133,8 +133,8 @@ whole of it.** In short:
 | Unit | Trays | Backed branch, rated / typical |
 |---|---|---|
 | PSI5-800SRT2ULIN, 800 VA, line-interactive | B, C, F, G, H, I | 114-514 W / 16-56 W |
-| GXT5LI-1500LVRT2UXL, 1500 VA, online | A, E, K, L, M | 641-1004 W / 171-325 W |
-| GXT5LI-3000LVRT2UXL, 3000 VA, online | D | 2541 W / 540 W |
+| GXT5LI-1500LVRT2UXLN, 1500 VA, online | A, E, K, L, M | 641-1004 W / 171-325 W |
+| GXT5LI-3000LVRT2UXLN, 3000 VA, online | D | 2541 W / 540 W |
 
 Each stands on its side at the tray's back right, its back where round 4's box had its back (x = 1060 mm, so the
 tray's mains line still ends there), in a bolted cradle. Its front's two status LEDs go green on mains and amber on
@@ -544,7 +544,7 @@ S.add_bay_camera(sc)                         # the overhead unit at the bay; ret
 S.rig_pose(x, y, (ax, ay, az))               # a unit at (x, y) aimed at a point: (post yaw, pan, tilt), degrees
 S.head_point(x, y, ax, ay, az)               # where that unit's head is, tray frame; S.bay_cam_point() for the bay's
 S.add_docks(sc, ["R2", "open"])              # docks (and the two risers) at slots / the bay; returns {pos: head group}
-S.set_dock(sc, "open", u)                    # 0 engaged, 1 pulled back 60 mm
+S.set_dock(sc, "open", u)                    # 0 engaged, 1 pulled back 75 mm (60 mm until round 12's CombiTac dock)
 S.set_switches(sc, "open", on)               # the dock's valves, contactor and link light: True / False or {medium: bool}
 names = S.add_tray_services(sc, "A")         # plate, lines, UPS with its label and strip on tray A; the line actors
 S.set_live(sc, names, f)                     # lines grey (0, shut) to coloured (1, live)

@@ -1249,7 +1249,7 @@
   "hanwha_qne8011r": {
    "A": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 641,
     "backed_rated_w": 614,
     "backed_typical_now_w": 221,
@@ -1294,7 +1294,7 @@
    },
    "D": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-3000LVRT2UXL",
+    "ups": "Liebert GXT5LI-3000LVRT2UXLN",
     "backed_rated_now_w": 2541,
     "backed_rated_w": 2487,
     "backed_typical_now_w": 540,
@@ -1309,7 +1309,7 @@
    },
    "E": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 991,
     "backed_rated_w": 937,
     "backed_typical_now_w": 325,
@@ -1339,7 +1339,7 @@
    },
    "K": {
     "cameras": 1,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 820,
     "backed_rated_w": 820,
     "backed_typical_now_w": 214,
@@ -1354,7 +1354,7 @@
    },
    "L": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 1004,
     "backed_rated_w": 977,
     "backed_typical_now_w": 176,
@@ -1369,7 +1369,7 @@
    },
    "M": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 749,
     "backed_rated_w": 722,
     "backed_typical_now_w": 171,
@@ -1431,7 +1431,7 @@
   "axis_m3086v": {
    "A": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 641,
     "backed_rated_w": 614,
     "backed_typical_now_w": 221,
@@ -1476,7 +1476,7 @@
    },
    "D": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-3000LVRT2UXL",
+    "ups": "Liebert GXT5LI-3000LVRT2UXLN",
     "backed_rated_now_w": 2541,
     "backed_rated_w": 2487,
     "backed_typical_now_w": 540,
@@ -1491,7 +1491,7 @@
    },
    "E": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 991,
     "backed_rated_w": 937,
     "backed_typical_now_w": 325,
@@ -1521,7 +1521,7 @@
    },
    "K": {
     "cameras": 1,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 820,
     "backed_rated_w": 820,
     "backed_typical_now_w": 214,
@@ -1536,7 +1536,7 @@
    },
    "L": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 1004,
     "backed_rated_w": 977,
     "backed_typical_now_w": 176,
@@ -1551,7 +1551,7 @@
    },
    "M": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 749,
     "backed_rated_w": 722,
     "backed_typical_now_w": 171,
@@ -1613,7 +1613,7 @@
   "reolink_520a": {
    "A": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 641,
     "backed_rated_w": 614,
     "backed_typical_now_w": 221,
@@ -1658,7 +1658,7 @@
    },
    "D": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-3000LVRT2UXL",
+    "ups": "Liebert GXT5LI-3000LVRT2UXLN",
     "backed_rated_now_w": 2541,
     "backed_rated_w": 2487,
     "backed_typical_now_w": 540,
@@ -1673,7 +1673,7 @@
    },
    "E": {
     "cameras": 3,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 991,
     "backed_rated_w": 937,
     "backed_typical_now_w": 325,
@@ -1703,7 +1703,7 @@
    },
    "K": {
     "cameras": 1,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 820,
     "backed_rated_w": 820,
     "backed_typical_now_w": 214,
@@ -1718,7 +1718,7 @@
    },
    "L": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 1004,
     "backed_rated_w": 977,
     "backed_typical_now_w": 176,
@@ -1733,7 +1733,7 @@
    },
    "M": {
     "cameras": 2,
-    "ups": "Liebert GXT5LI-1500LVRT2UXL",
+    "ups": "Liebert GXT5LI-1500LVRT2UXLN",
     "backed_rated_now_w": 749,
     "backed_rated_w": 722,
     "backed_typical_now_w": 171,
@@ -1796,7 +1796,7 @@
  "tray_power_pi_on_poe": {
   "A": {
    "cameras": 2,
-   "ups": "Liebert GXT5LI-1500LVRT2UXL",
+   "ups": "Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_now_w": 641,
    "backed_rated_w": 587,
    "backed_typical_now_w": 221,
@@ -1841,7 +1841,7 @@
   },
   "D": {
    "cameras": 3,
-   "ups": "Liebert GXT5LI-3000LVRT2UXL",
+   "ups": "Liebert GXT5LI-3000LVRT2UXLN",
    "backed_rated_now_w": 2541,
    "backed_rated_w": 2460,
    "backed_typical_now_w": 540,
@@ -1856,7 +1856,7 @@
   },
   "E": {
    "cameras": 3,
-   "ups": "Liebert GXT5LI-1500LVRT2UXL",
+   "ups": "Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_now_w": 991,
    "backed_rated_w": 910,
    "backed_typical_now_w": 325,
@@ -1886,7 +1886,7 @@
   },
   "K": {
    "cameras": 1,
-   "ups": "Liebert GXT5LI-1500LVRT2UXL",
+   "ups": "Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_now_w": 820,
    "backed_rated_w": 793,
    "backed_typical_now_w": 214,
@@ -1901,7 +1901,7 @@
   },
   "L": {
    "cameras": 2,
-   "ups": "Liebert GXT5LI-1500LVRT2UXL",
+   "ups": "Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_now_w": 1004,
    "backed_rated_w": 950,
    "backed_typical_now_w": 176,
@@ -1916,7 +1916,7 @@
   },
   "M": {
    "cameras": 2,
-   "ups": "Liebert GXT5LI-1500LVRT2UXL",
+   "ups": "Liebert GXT5LI-1500LVRT2UXLN",
    "backed_rated_now_w": 749,
    "backed_rated_w": 695,
    "backed_typical_now_w": 171,
@@ -2098,9 +2098,9 @@
   },
   "today": {
    "per_point": 346,
-   "points": 26,
-   "total": 8991,
-   "pi5_count": 26
+   "points": 28,
+   "total": 9682,
+   "pi5_count": 28
   }
  },
  "tiers": {

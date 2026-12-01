@@ -200,7 +200,10 @@ alone, so a change in `coupling.py` didn't rebuild it. Both now key it on `coupl
   - For water at 3 bar and 8 L/min, is an LCT06 pair right, or is a larger bore in a second frame better?
   - Would one CombiTac align 4 frame with both rows be allowed, if the fluid row is below?
 - **Ask Kardex:** Can a dock be built into the side wall of a slot and of the bay? This one needs a window about
-  290 × 165 mm and about 140 mm of depth behind the tray's side; the cladding stays where it is.
+  290 × 165 mm and about 140 mm of depth behind the tray's side, for a 75 mm stroke; the cladding stays where it is.
+  At the 8 exhausted slots and both bays (#480's duct dock, `../safety/exhausted-enclosures-combitac-exhaust.md`) a
+  second window goes beside it: Ø64 mm and two 12 mm rod holes, for the duct nose. Round 19: this is PR #331's Kardex
+  question 7 and `../safety/README.md`'s Kardex question 4, worded the same in all three.
 - **Not done:**
   - The hookups clip shows this dock only once it is re-rendered. The UPS run planned to re-render it with its new
     UPSs.
