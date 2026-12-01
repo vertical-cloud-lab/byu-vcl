@@ -35,7 +35,11 @@ R.AUDITED.discard("ch6")
 # the order the safety batch shows most in (notes/round18.md): the waste clip looks at the hood's back, where the
 # chemical corner now is; chapter 5 crosses the whole floor (the Aconity, the EDM, the Instrons, the cell behind
 # them); chapter 1 and the 9:22 clip stand at Shuttle 1's bay; the cabling clip flies over everything
-ORDER = ["waste", "ch5", "ch1", "svc_cabling", "workflow", "ch4", "ch7", "ch6", "upkeep", "ch3", "ch2"]
+ORDER = ["waste", "ch5", "ch1", "ch3", "svc_cabling", "svc_baycam", "basecams_vlm", "workflow", "ch4", "ch7", "ch6",
+         "upkeep"]
+# chapter 2 (with lab_props.py's floor props) is ready to draw (`queue ch2`), but didn't fit round 18's six hours; the
+# long-form keeps round 17's render of it. The bay- and base-camera clips are services.build_vlm scenes, which have
+# drawn #480's exhaust dock in every exhausted slot and the bay since round 17; round 16's frames don't have it
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("list", [])

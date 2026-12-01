@@ -210,11 +210,14 @@ def liner_change(sc, worker, say, step, cam_from):
     vx, vy = PP.VAC["Al"]
     px, py = PP.PAIL["Al"]
     P_W = np.array([-5620.0, 260.0])                  # where the person stands, at the vacuum's handle side
-    # round 18: the leg past the glovebox moved 300 mm west, from x -8600: the safety batch's kit board on the
-    # glovebox's B570 post (point_of_use_batch POSTS, #478/#476, 440 mm off the post's west side at 1.12-1.82 m) stood
-    # in the person's way (the waste clip's own audit, 3 frames of the coat in it); now 160 mm clear of the board and
-    # 735 mm of the gas bank's keep-out
-    route_in = [np.array(p_, float) for p_ in ((-8900.0, -2650.0), (-8900.0, 1650.0), (-5620.0, 1650.0), tuple(P_W))]
+    # round 18: past the glovebox 300 mm further west, then back to x -8600 north of it. The safety batch's kit board
+    # on the glovebox's B570 post (point_of_use_batch POSTS, #478/#476: 440 mm off the post's west side, x -8490, at
+    # y -1190 and 1.12-1.82 m up) stood in the person's way at x -8600 (the clip's own audit: 3 frames of the coat in
+    # it); x -8900 all the way north ran into the argon cylinders at the west end (x -9235 to -9005 round y -160: 5
+    # frames, the second pass). So north at x -8900 to y -900, 160 mm clear of the board, then over to x -8600, 155 mm
+    # clear of the cylinders, before reaching them
+    route_in = [np.array(p_, float) for p_ in ((-8900.0, -2650.0), (-8900.0, -900.0), (-8600.0, -650.0),
+                                               (-8600.0, 1650.0), (-5620.0, 1650.0), tuple(P_W))]
     z_bag = N.Z_BIN[0] + 20.0
     st = {"head": np.zeros(3), "bag": np.array([vx, vy, z_bag]), "lid": np.zeros(3)}
     HD_S, HD_W = 180.0, 90.0                          # facing south (the vacuum), west (the pail)
