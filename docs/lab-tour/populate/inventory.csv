@@ -4,7 +4,6 @@ built-in-l-desk--run-a--with-open-shelve,"Built-in L-desk, run A, with open shel
 built-in-l-desk--run-b,"Built-in L-desk, run B",fixtures,5.799,9.165,0.0,wallDesk,lab-tour model,,
 pass-through-shutter,Pass-through shutter,fixtures,6.431,9.545,0.0,shutter,lab-tour model,,
 whiteboard--page-right-wall,"Whiteboard, page-right wall",fixtures,7.846,5.776,0.95,wallBoard,lab-tour model,,
-whiteboard--robot-arm-workflow---on-cb15,"Whiteboard ""Robot Arm Workflow"", on CB158 above the AprilTag bench",fixtures,1.85,5.499,1.02,wallBoard,lab-tour model,,
 chilled-water-and-power-drops,Chilled-water and power drops,fixtures,1.92,0.0,0.0,wallPipes,lab-tour model,,
 paper-towel-dispenser-by-the-154a-door,Paper-towel dispenser by the 154A door,fixtures,7.418,3.353,1.25,towelDispenser,lab-tour model,,
 paper-towel-dispenser-by-the-entrance,Paper-towel dispenser by the entrance,fixtures,7.748,0.884,1.25,towelDispenser,lab-tour model,,
@@ -17,7 +16,7 @@ disconnect-switch-2,Disconnect switch 2,fixtures,5.117,0.08,1.45,disconnect,lab-
 coat-hook-rail-by-the-entrance,Coat-hook rail by the entrance,fixtures,2.88,9.553,1.62,hook,lab-tour model,,
 led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.134,1.036,2.69,bin,lab-tour model,,
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
-whiteboard-on-cb158-by-the-entrance,Whiteboard on CB158 by the entrance,fixtures,2.612,7.95,1.05,wallBoard,lab-tour model,,
+whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,7.85,1.05,wallBoard,lab-tour model,,
 atomizer-enclosure--14---10-3---9-ft,"Atomizer enclosure, 14 × 10.3 × 9 ft",enclosure,2.134,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
 amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0317_B, t0341_A"
 repowder-stainless-housing-and-hopper,rePowder stainless housing and hopper,enclosure,1.959,0.803,0.0,steelHousing,new model,,t0317_B: the silver housing in front of the blue cabinet

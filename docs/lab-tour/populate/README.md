@@ -2,7 +2,7 @@
 
 ![The empty lab filling up, area by area](populate.gif)
 
-[`populate.mp4`](populate.mp4) (86.5 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
+[`populate.mp4`](populate.mp4) (86 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
 built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
 of 30 November shows: **297 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
 photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
@@ -11,7 +11,7 @@ this pass. The counter at the top right keeps the tally.
 
 | File | What |
 | --- | --- |
-| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation (the GIF is the same run at 640 px and 4 fps) |
+| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 8 fps) |
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four walk frames beside the model from about the same spot |
 | [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
@@ -20,6 +20,7 @@ this pass. The counter at the top right keeps the tally.
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
 | [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`assets.js`](../scene/assets.js) | The scene and the new parametric models |
+| [`gallery.html`](gallery.html), [`shoot.mjs`](shoot.mjs), [`views.mjs`](views.mjs), [`preview.mjs`](preview.mjs) | Small tools: preview GLBs side by side, screenshot a page, stills from any camera, a contact sheet of the animation |
 
 ![The finished room](full.png)
 
@@ -93,8 +94,8 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
 - **The H2D "Théoden" is in CB154**, on a black-top bench in front of the enclosure, beside the PiPER cell, with an
   AMS 2 Pro on top (its label is readable in t0427 and t0431). Open question 5.
 - **There are three gas cylinders** in the rack, not two; the third is maroon with a teal cap (t0293, t0309).
-- **Whiteboards on CB158:** one above the AprilTag bench ("Robot Arm Workflow") and one by the entrance, above the
-  table with the analytical balance.
+- **A whiteboard on CB158's wall** ("Robot Arm Workflow"), above the white table with the analytical balance, by
+  the entrance (t0169_B, t0503_B).
 - **The island runs north–south, with a raised wood shelf down its middle and a black-top bench on each side.**
   t0485_B looks across it from the west, with the run A shelves and the page-right whiteboard behind it; t0169_B and
   t0189_B look along it from the south-east, with the H2D, the PiPER cell and the enclosure ahead. The SPARC
@@ -164,7 +165,7 @@ cd docs/lab-tour
 npm ci
 pip install cascadio trimesh pyyaml numpy && python populate/build_assets.py   # populate/assets/*.glb
 python populate/inventory.py                                                    # inventory.json, inventory.csv
-POP_FPS=24 node render.mjs populate     # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png
+POP_FPS=24 node render.mjs populate     # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png (~45 min on 4 CPU cores)
 ```
 
 `scene/populate.html?mode=full` (or `empty`, `plan`, `lineup`) opens the scene in a browser.

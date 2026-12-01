@@ -102,7 +102,6 @@ fx('Built-in L-desk, run A, with open shelves', kind='wallDesk', opts=dict(w=9.1
 fx('Built-in L-desk, run B', kind='wallDesk', opts=dict(w=7.85 * F, d=2.625 * F, h=DESK_H), x=15.1 * F + 7.85 * F / 2, y=L - 2.625 * F / 2, facing='up')
 fx('Pass-through shutter', kind='shutter', opts=dict(w=1.17, h=1.04, y=DESK_H + 0.15, frameW=1.3, hood=0.4, ledge=0.2), x=21.1 * F, y=L - 0.02, facing='up')
 fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=2.2, h=1.15), x=W - 0.012, y=18.95 * F, elev=0.95, facing='left')
-fx('Whiteboard "Robot Arm Workflow", on CB158 above the AprilTag bench', kind='wallBoard', opts=dict(w=1.5, h=1.0), x=1.85, y=Y158 - 0.012, elev=1.02, facing='up')
 fx('Chilled-water and power drops', kind='wallPipes', opts=dict(h=3.4, y0=1.62), x=6.3 * F, y=0.0)
 fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 - 0.11, y=11.0 * F, elev=1.25, facing='left')
 fx('Paper-towel dispenser by the entrance', kind='towelDispenser', x=W - 0.11, y=2.9 * F, elev=1.25, facing='left')
@@ -279,7 +278,7 @@ add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back
 add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=8.85, facing='right', ev='t0509_A, t0517_A')
 for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 9.25, 0, 0.5, 0.4, 0.4, True), (0.3, 9.25, 0.4, 0.45, 0.35, 0.3, True), (0.85, 9.2, 0, 0.45, 0.4, 0.45, True), (0.55, 8.6, 0, 0.6, 0.4, 0.35, False), (0.55, 8.6, 0.35, 0.4, 0.3, 0.25, True)]):
     add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=8 * k - 10, ev='t0497_A, t0501_A, t0505_A')
-fx('Whiteboard on CB158 by the entrance', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=7.95, elev=1.05, facing='right')
+fx('Whiteboard "Robot Arm Workflow" on CB158, above the balance table', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=7.85, elev=1.05, facing='right')
 add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.75, y=9.15, rot=12, ev='t0503_B')
 add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 1.1, y=9.3, ev='t0503_B')
 add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 1.2, y=8.85, rot=-8, ev='t0503_B')

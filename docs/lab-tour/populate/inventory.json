@@ -290,30 +290,6 @@
    }
   },
   {
-   "id": "whiteboard--robot-arm-workflow---on-cb15",
-   "name": "Whiteboard \"Robot Arm Workflow\", on CB158 above the AprilTag bench",
-   "group": "fixtures",
-   "x": 1.85,
-   "y": 5.499,
-   "elev": 1.02,
-   "facing": "up",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "lab-tour model",
-    "url": "../scene/models.js"
-   },
-   "ev": "",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "wallBoard",
-   "opts": {
-    "w": 1.5,
-    "h": 1.0
-   }
-  },
-  {
    "id": "chilled-water-and-power-drops",
    "name": "Chilled-water and power drops",
    "group": "fixtures",
@@ -594,11 +570,11 @@
    }
   },
   {
-   "id": "whiteboard-on-cb158-by-the-entrance",
-   "name": "Whiteboard on CB158 by the entrance",
+   "id": "whiteboard--robot-arm-workflow--on-cb158",
+   "name": "Whiteboard \"Robot Arm Workflow\" on CB158, above the balance table",
    "group": "fixtures",
    "x": 2.612,
-   "y": 7.95,
+   "y": 7.85,
    "elev": 1.05,
    "facing": "right",
    "rot": 0,

@@ -140,10 +140,11 @@ if (want.includes('recon')) { // opt-in: needs recon/cloud.ply and recon/path.js
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'recon_tour.gif')]);
   console.log(`recon_tour.mp4, recon_tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
-if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/fetch_assets.sh) and populate/inventory.json
+if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/build_assets.py) and populate/inventory.json
   const POP = BASE.replace('index.html', 'populate.html');
   const PD = path.join(ROOT, 'populate');
-  for (const [mode, file] of [['full', 'full.png'], ['empty', 'empty.png'], ['plan', 'plan.png'], ['lineup', 'assets.png']]) {
+  const GIF_ONLY = !!process.env.POP_GIF_ONLY;   // POP_GIF_ONLY=1: only the wide-view GIF
+  for (const [mode, file] of GIF_ONLY ? [] : [['full', 'full.png'], ['empty', 'empty.png'], ['plan', 'plan.png'], ['lineup', 'assets.png']]) {
     const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
     p.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
     await p.goto(`${POP}?mode=${mode}${mode === 'lineup' ? '&cols=12' : ''}`);
@@ -152,15 +153,22 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/fet
     await p.close();
     console.log(`populate/${file}`);
   }
-  const PFPS = Number(process.env.POP_FPS || 30);
-  const dir = path.join(ROOT, 'frames', 'populate');
-  const t0 = await frames('populate', undefined, PFPS, dir, POP, 'jpg');   // JPEG frames: 0.1 s to grab instead of 0.5 s
-  const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.jpg')];
-  execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(PD, 'populate.mp4')]);
-  // GIF: the whole run at 4 fps, 640 px wide, 96 colours, to stay under GitHub's 10 MB for images in comments
-  execFileSync(FFMPEG, [...input, '-vf', 'fps=4,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
-    + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(PD, 'populate.gif')]);
-  console.log(`populate/populate.mp4, populate/populate.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  if (!GIF_ONLY) {
+    const PFPS = Number(process.env.POP_FPS || 30);
+    const dir = path.join(ROOT, 'frames', 'populate');
+    const t0 = await frames('populate', undefined, PFPS, dir, POP, 'jpg');   // JPEG frames: 0.1 s to grab instead of 0.5 s
+    const input = ['-y', '-loglevel', 'error', '-framerate', String(PFPS), '-i', path.join(dir, 'f%05d.jpg')];
+    execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(PD, 'populate.mp4')]);
+    console.log(`populate/populate.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  }
+  // GIF: the same run from one fixed view of the whole room, so that each GIF frame only stores what changed
+  const GFPS = 8;
+  const gdir = path.join(ROOT, 'frames', 'populate_wide');
+  const t1 = await frames('populate&cam=wide', undefined, GFPS, gdir, POP, 'jpg');
+  execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(GFPS), '-i', path.join(gdir, 'f%05d.jpg'),
+    '-vf', 'scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+    '-loop', '0', path.join(PD, 'populate.gif')]);
+  console.log(`populate/populate.gif (${((Date.now() - t1) / 1000).toFixed(0)} s)`);
 }
 await browser.close();
 server.close();

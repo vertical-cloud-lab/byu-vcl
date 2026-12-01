@@ -295,7 +295,9 @@ function groupView(gr) {
 const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 10.2, 12.2, ROOM.l / 2 + 11.2), at: new THREE.Vector3(ROOM.w / 2 - 0.3, 0.9, ROOM.l / 2 - 0.1), fov: 34 };
 for (const gr of GROUPS) gr.view = groupView(gr);
 
+const WIDE = { pos: new THREE.Vector3(ROOM.w / 2 + 8.6, 10.6, ROOM.l / 2 + 9.6), at: new THREE.Vector3(ROOM.w / 2 - 0.2, 0.7, ROOM.l / 2 - 0.1), fov: 36 };
 function camAt(time) {
+  if (Q.get('cam') === 'wide') return WIDE;    // one fixed view of the whole room (for the GIF: only what changes is stored)
   if (time < TL.intro) {   // slow push over the empty room
     const u = time / TL.intro;
     const a = (-12 + 10 * u) * DEG, base = OVER.pos.clone().sub(OVER.at);
