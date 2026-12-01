@@ -93,6 +93,7 @@ INTENDED = [
     ("tray_dock", "head/drive pin", "crank", "the drive pin turns in the rod's eye beside the crank"),
     ("tray_dock", "exh_nose", "tray", "#461's duct nose: its lip seal is squeezed 6 mm on the tray's port face when "
                                       "docked (the safety batch, PR #480)"),
+    ("tray_dock", "exh_nose/exh rod", "body/exh cylinder", "the nose's two rods run in their cylinders"),
     ("form4", "holder/carrier", "load/build platform", "the build platform's spine slots into the carrier"),
     ("form_wash", "holder/carriage", "load/build platform", "the build platform's spine slots into the elevator"),
 ]

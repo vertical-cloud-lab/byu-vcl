@@ -1132,7 +1132,10 @@ EXH = dict(
                                           # (not up: the collector is at grade, where its sludge comes out daily;
                                           # over the model's 9.15 m units the 1.82 m to the roof steel would only
                                           # add a riser and a drop; heights rechecked 2026-12-01, they were 10.5 m)
-    window_d=64.0, rod_dz=44.0, rod_d=8.0, cyl_d=22.0, cyl_x=(1288.0, 1366.0),
+    window_d=76.0, rod_dz=44.0, rod_d=8.0, cyl_d=22.0, cyl_x=(1288.0, 1366.0),
+    # the safety batch (PR #318, 2026-12-01): MuJoCo (interference.py tray_dock) found the nose running through the
+    # wall flange for its last 18 mm and the bonding strap through the side wall; the window is 76 mm (was 64), the
+    # strap goes through it outside the nose, and the fixed tube is clamped at the elbow, past the nose's travel
     damper_y=(-112.0, -92.0),
     encl=(850.0, -95.0, 1080.0, 150.0, 390.0),   # a tray enclosure, drawn as a hint (x0, y0, x1, y1, z1), not a design
 )
@@ -1276,12 +1279,12 @@ def exhaust_parts(se: float = 0.0, flap_open: bool = True) -> dict:
                                   max(zr, z + sz * 34.0) + (8.0 if sz > 0 else 0.0)))
         nose[f"exh rod {'upper' if sz > 0 else 'lower'}"] = (xcyl(e["rod_d"], xn + 8.0, xn + 75.0, y, zr), "cpl_steel")
     nose["exh nose collar"] = (collar, "cpl_alu_dark")
-    nose["exh bonding strap"] = (poly_tube([(xn + 6.0, y + 34.0, z + 18.0), (xn + 30.0, y + 40.0, z + 30.0),
-                                            (1284.0, y + 36.0, z + 28.0)], 4.0), "cpl_wire_pe")
+    nose["exh bonding strap"] = (poly_tube([(xn + 6.0, y + 24.0, z + 22.0), (xn + 65.0, y + 24.0, z + 22.0),
+                                            (xn + 75.0, y + 36.0, z + 28.0)], 4.0), "cpl_wire_pe")
     # --- the dock's fixed part: tube, flange on the wall, elbow, damper, flow switch, riser, cylinders and brackets
     fx0, fx1 = e["fixed_x"]
     fixed["exh fixed tube"] = (xtube(e["od"], e["id"], fx0, fx1, y, z), "cpl_stainless")
-    fixed["exh wall flange"] = (xtube(60.0, e["od"], WALL_X + 12.0, WALL_X + 18.0, y, z), "cpl_alu_dark")
+    fixed["exh tube clamp"] = (xtube(60.0, e["od"], fx1 + 2.0, fx1 + 8.0, y, z), "cpl_alu_dark")
     R_ = e["elbow_r"]
     arc = [(fx1 + R_ * math.sin(math.radians(a)), y - R_ + R_ * math.cos(math.radians(a)), z) for a in range(0, 91, 10)]
     xr = fx1 + R_

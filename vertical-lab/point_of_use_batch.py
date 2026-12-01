@@ -1359,6 +1359,69 @@ def plan(path=None) -> str:
     return str(Path(path).relative_to(HERE))
 
 
+def top() -> str:
+    """out/safety_top.png: point_of_use_render.top's 3-D render of the floor from above (it saves its image in .cache),
+    with the batch's items numbered as in out/safety_layout.png, the zones outlined and each G1902's radii."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patheffects as pe
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+    import point_of_use as PU
+    import point_of_use_render as PR
+    img_p, ext_p = HERE / ".cache" / "point_of_use_top_img.npy", HERE / ".cache" / "point_of_use_top_ext.json"
+    if not img_p.exists():
+        PR.top()
+    img, ext = np.load(img_p), json.loads(ext_p.read_text())
+    halo = [pe.withStroke(linewidth=2.8, foreground="white")]
+    fig = plt.figure(figsize=(26.0, 13.6), dpi=100)
+    fig.patch.set_facecolor(PR.SURF)
+    ax = fig.add_axes([0.01, 0.03, 0.735, 0.88])
+    lg = fig.add_axes([0.755, 0.03, 0.24, 0.88])
+    lg.axis("off")
+    ax.imshow(img, extent=ext, origin="upper", zorder=1, interpolation="lanczos")
+    for k, kind, (tx, ty) in PU.water_units("ansi"):
+        ax.add_patch(Circle((tx, ty), PU.WALK_10S, fill=False, ec=PR.GREEN, lw=1.6, ls=(0, (7, 5)), alpha=0.9,
+                            zorder=5))
+        ax.add_patch(Circle((tx, ty), PU.WALK_ADJ, fill=True, fc=PR.GREEN, alpha=0.12, ec=PR.GREEN, lw=1.2,
+                            zorder=5))
+    for i, (k, e) in enumerate(ENTRIES.items(), 1):
+        sol, cl = world_rects(e)
+        if e["kind"] in ("stanchions", "elecbay", "headers"):
+            px, py = {"stanchions": (4150.0, -11300.0), "elecbay": (2700.0, 3300.0),
+                      "headers": (1900.0, 2300.0)}[e["kind"]]
+        elif sol is not None:
+            px, py = (sol[0] + sol[1]) / 2, (sol[2] + sol[3]) / 2
+        else:
+            px, py = e["x"], e["y"]
+        c = TOPIC_COLOUR.get(e["topics"][0], PR.GREY)
+        ax.plot(px, py, marker="o", ms=4, color=c, mec="white", mew=0.6, zorder=8, ls="none")
+        ax.text(px + 90, py + 90, str(i), fontsize=8, color=c, weight="bold", zorder=9, path_effects=halo)
+    ax.set_xlim(ext[0], ext[1])
+    ax.set_ylim(ext[2], ext[3])
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    lg.text(0.0, 1.0, "The safety batch, numbered as on out/safety_layout.png", fontsize=11, weight="bold",
+            color=PR.INK, va="top", transform=lg.transAxes)
+    items = list(ENTRIES.items())
+    per = (len(items) + 1) // 2
+    for j, (k, e) in enumerate(items):
+        cx_ = 0.0 if j < per else 0.52
+        cy_ = 0.97 - (j if j < per else j - per) * 0.0123
+        c = TOPIC_COLOUR.get(e["topics"][0], PR.GREY)
+        lg.text(cx_, cy_, f"{j + 1:>2}", fontsize=7.4, color=c, weight="bold", va="top", transform=lg.transAxes)
+        lg.text(cx_ + 0.06, cy_, k[:40], fontsize=7.4, color=PR.INK, va="top", transform=lg.transAxes)
+    fig.suptitle("The lab from above with every safety item drawn: #379's Class D units, #452's water, PPE and e-stops, "
+                 "and the 18-topic batch (numbered), with each G1902's 55 ft (16.8 m) radius dashed and 3 m shaded "
+                 "(setup_lab.build, parallel projection, what hangs overhead hidden)", fontsize=14.5, color=PR.INK,
+                 x=0.01, ha="left", y=0.985, wrap=True)
+    path = OUT / "safety_top.png"
+    fig.savefig(path, facecolor=PR.SURF)
+    plt.close(fig)
+    return str(path.relative_to(HERE))
+
+
 # ================================================================================================ the clip
 STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
     ("The safety batch, on the floor",
@@ -1425,6 +1488,8 @@ if __name__ == "__main__":
             print(f"{k:40s} {v}")
     elif len(sys.argv) > 1 and sys.argv[1] == "plan":
         print("->", plan())
+    elif len(sys.argv) > 1 and sys.argv[1] == "top":
+        print("->", top())
     elif len(sys.argv) > 1 and sys.argv[1] == "clip":
         print("->", clip())
     else:

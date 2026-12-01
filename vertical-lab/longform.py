@@ -158,19 +158,29 @@ CHAPTERS = [
     # Round 15: PR #379 (Sterling, 2026-11-20: "Class D fire extinguishers at each station ... mounted at all times to
     # the MiR250"; 2026-11-22, of the building's extinguishers, showers and O2 monitors: "Do these"). Right after the
     # services: every clip from here on has the units on the floor and on the MiR250s
-    dict(key="safety", title="Safety: Class D extinguishers, showers and oxygen monitors",
+    # Round 17: the safety batch (PRs #470-#487 with #483, merged 2026-12-01; point_of_use_batch.py): eighteen topics
+    # settled into one layout, drawn on the floor of every clip rendered since, and shown here as one walk round it
+    dict(key="safety", title="Safety: Class D, showers, oxygen monitors, and eighteen more topics on one floor",
          card=["Burning metal powder needs a Class D agent, not water or CO2. An Amerex B570, 30 lb of Super D, stands "
                "within 4 m of every station that handles powder, one rides on each MiR250, and 150 lb wheeled units "
                "stand at the rePowder and the EOS.",
                "The building's ordinary extinguishers are kept apart and signed differently, a shower and eyewash "
-               "stands at each fume hood, and an oxygen monitor wherever argon or nitrogen is used (PR #379)."],
+               "stands at each fume hood, and an oxygen monitor wherever argon or nitrogen is used (PR #379). Then "
+               "eighteen more topics, from the exits and the electrical bay to fire blankets and visitors, each item "
+               "given one count and one spot (PRs #470-#487)."],
          parts=[("mp4", "safety.mp4", None),
                 ("still", "safety_plan.png", 11.0, "Class D on the floor: seven B570s on posts, two 150 lb 680Rs, two "
                  "pails, one B570 on each MiR250. The longest walk from a powder station to a fixed unit is 4.0 m "
                  "(NFPA 10: 75 ft)", "Where the Class D units go"),
                 ("still", "safety_other_assets.png", 11.0, "The building's ABC units on the racking, 4.3 m or more from "
                  "any Class D unit and signed differently; a shower and eyewash at each hood; O2 monitors "
-                 "(notes/safety.md)", "Ordinary extinguishers, showers and O2 monitors")]),
+                 "(notes/safety.md)", "Ordinary extinguishers, showers and O2 monitors"),
+                ("mp4", "safety_batch.mp4", "Eighteen more topics, one layout: a walk round the floor"),
+                ("still", "safety_layout.png", 16.0, "Every safety item on one plan: #379's, #452's and the batch's, "
+                 "numbered; each G1902's 10 s radius; the zones the batch keeps clear (point_of_use_batch.py, "
+                 "safety/README.md)", "The safety layout from above"),
+                ("still", "safety_top.png", 12.0, "The same floor in 3-D from above, every prop drawn, the batch's "
+                 "numbered", "The same floor, in 3-D")]),
     dict(key="corrosion", title="Tray A: the corrosion station, OT-2 and CubXL, and an ICP-MS station",
          card=["The OT-2 makes up the CubXL's sulfide stock. The CubXL runs DAL's copper corrosion screen spot by "
                "spot (DAL PR #180) with its P20 and, proposed, a P300 on a lift of its own (PR #372), which also "

@@ -238,6 +238,9 @@ def top() -> str:
     img = sc.render_base()
     sc.pl.close()
     ext = (cx - half_w, cx + half_w, cy - half_h, cy + half_h)
+    (HERE / ".cache").mkdir(exist_ok=True)              # the safety batch's own overlay (point_of_use_batch.top) reuses
+    np.save(HERE / ".cache" / "point_of_use_top_img.npy", np.asarray(img))      # the render
+    (HERE / ".cache" / "point_of_use_top_ext.json").write_text(json.dumps(list(ext)))
     fig = plt.figure(figsize=(26.0, 13.6), dpi=100)
     fig.patch.set_facecolor(SURF)
     ax = fig.add_axes([0.01, 0.03, 0.735, 0.90])
@@ -251,8 +254,9 @@ def top() -> str:
     ax.set_yticks([])
     rep = json.loads((OUT / "point_of_use.json").read_text())
     r = rep["reach"]
-    fig.suptitle("The lab from above (setup_lab.build, parallel projection, what hangs overhead hidden) with the new "
-                 "emergency water, gowning, spill, sand and e-stop props, and ANSI Z358.1's travel radii round each "
+    fig.suptitle("The lab from above (setup_lab.build, parallel projection, what hangs overhead hidden) with #452's "
+                 "emergency water, gowning, spill, sand and e-stop props numbered (the safety batch's are drawn too: "
+                 "out/safety_top.png numbers them), and ANSI Z358.1's travel radii round each "
                  f"G1902: farthest walk {r['this']['worst_m']} m, every work point within 10 s without crossing the "
                  "aisle", fontsize=14.5, color=INK, x=0.01, ha="left", y=0.985, wrap=True)
     path = OUT / "point_of_use_top.png"

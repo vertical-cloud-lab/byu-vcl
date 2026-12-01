@@ -93,6 +93,20 @@
   "source": "notes/safety.md (The other safety assets; Open: BYU EHS), PR #379"
  },
  {
+  "chapter": "safety",
+  "part": "safety_batch",
+  "offset": 0.5,
+  "text": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes and the walks to the three doors.",
+  "source": "point_of_use_batch.py; out/safety_batch.json (places_ok, egress: nobody cut off, farthest walk 16.5 m); safety/README.md; round 17"
+ },
+ {
+  "chapter": "safety",
+  "part": "safety_layout.png",
+  "offset": 0.5,
+  "text": "Where the topics disagreed, one place won. The west exit keeps its bay and the visitors' window moves one along; the chargers keep their three feet clear, so the solvent cabinets go behind the fume hood; three spill kits became one.",
+  "source": "point_of_use_batch.py (RACK_OPEN, ENTRIES' settled notes); safety/README.md (One count and one spot); round 17"
+ },
+ {
   "chapter": "corrosion",
   "part": "card",
   "offset": 0.5,
