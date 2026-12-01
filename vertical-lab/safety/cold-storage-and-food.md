@@ -68,13 +68,15 @@ hydraulic oils, the EDM's deionised water" ([`facility/needs.md`](https://github
 |---|---|---|---|
 | **Lead-free solder paste** (SAC305) | Tray H, the PCB line (stencil printer) | **Yes, 3-8 °C** | Chip Quik's SMD291SNL, a typical SAC305 no-clean paste: refrigerate at 3-8 °C, shelf life 6 months ([Digi-Key](https://www.digikey.com/en/products/detail/chip-quik-inc/SMD291SNL10/2057272)). Little is used: paste and stencil wipes come to 0.3 kg of waste a year ([`waste.md`](../notes/waste.md#the-streams)). **Two-part paste** keeps more than 24 months at 3-25 °C before it is mixed ([Mouser](https://www.mouser.com/new/chip-quick/chipquick-two-piece-solder-paste/), [TestEquity](https://www.testequity.com/product/319SO607-SMD291SNL15T4)), so buying it in small kits would remove the need |
 | **CubXL electrolyte stocks:** 0.6, 0.06 and 0.006 M NaCl; ASTM D1141 seawater; 10 mg/L sulfide (as Na₂S) in seawater; a FeSO₄ vial | Tray A | **No** | DAL makes the sulfide stocks fresh every night ([`waste.md`](../notes/waste.md#solvents-and-chemicals), [`cubxl_pipettes.md`](../notes/cubxl_pipettes.md)). The sulfide is lost by opening the vial, about 0.47 % per draw, which cold doesn't fix. The NaCl and seawater stocks are salt solutions, kept capped at room temperature (*ours*). A cold stock would also need warming before a measurement at room temperature, and would sweat on the deck |
+| **The CubXL's reference electrode** (a leak-free Ag/AgCl element, [#365](https://github.com/vertical-cloud-lab/byu-vcl/issues/365)) | Tray A | **No** | Parked in sulfide-free seawater on the deck between nights, about 50 µL to refill a week ([`cubxl_pipettes.md`](../notes/cubxl_pipettes.md)) |
 | **Solid Na₂S** for the sulfide stock | Made up on tray A | **No** | "Keep it dry, away from acids" ([`waste.md`](../notes/waste.md#solvents-and-chemicals)): a corrosives cabinet ([#457](https://github.com/vertical-cloud-lab/byu-vcl/issues/457)), not a fridge, where it would pick up moisture |
 | **ICP-MS tubes:** 0.5 mL, 320 µL each with 20 µL of 1 M HNO₃, capped, nine a night | CubXL to the ICP-MS station, or sent to the Spectroscopic Facility | **No** | Acidified. For metals preserved with HNO₃ to pH < 2, EPA's holding time is 6 months with no cooling ([40 CFR 136.3](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-136/section-136.3), Table II). The open-tube losses in [`cubxl_pipettes.md`](../notes/cubxl_pipettes.md) are evaporation, which caps fix |
 | **ICP-MS acids, tune and calibration standards** | The ICP-MS station ([`icpms.md`](../notes/icpms.md)) | **No** (*ours*) | Acids stay in the hood and the acid cabinet. Check each standard's certificate: if one ever asks for 2-8 °C, it goes in the lab fridge, in a sealed bag apart from the paste |
-| **Alloy powders:** 204 feedstock jars, 377 atomized lots ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#metal-powder-fire-and-dust-explosion)) | The Shuttles' jar trays, the powder room | **Never** | AlSi10Mg is a flammable solid that releases flammable gas in contact with water (H228, H261; [`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#3-safety-systems-wed-build-in)). A jar taken cold into room air collects condensation, which oxidises fine powder and can make hydrogen. A fridge's compressor and fan are also an ignition source, and a dust collector on their coils. Powder stays dry, at room temperature, under argon |
+| **Alloy powders:** 204 feedstock jars, 377 atomized lots ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#metal-powder-fire-and-dust-explosion)) | The Shuttles' jar trays, the powder room | **Never** | AlSi10Mg is a flammable solid that releases flammable gas in contact with water (H228, H261; [`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#3-safety-systems-wed-build-in)). A jar taken cold into room air collects condensation, which oxidises fine powder and can make hydrogen. A fridge's compressor and fan are also an ignition source, and its coils gather dust. Powder stays dry, at room temperature, under argon |
 | **IPA:** sieve wash, bar rinse, Form Wash | Sieving cell, wire EDM, tray G | **No** | Nothing about IPA needs cold. BYU's plan: "Flammable chemicals are to be stored in Flammable Storage Cabinets unless permission by the College is otherwise granted" ([lab safety plan](../../byu-engineering-lab-safety-plan-chemical-hygiene-plan-2024.pdf), p. 9). See [#457](https://github.com/vertical-cloud-lab/byu-vcl/issues/457) |
 | **Weck's etchant** (KMnO₄ and NaOH) | Fume hood | **No** | About 5 mL an alloy tested, so mixed as needed. An oxidizer: "away from IPA and every organic" ([`waste.md`](../notes/waste.md#solvents-and-chemicals)), which a shared fridge can't promise |
 | **Form 4 resin** | Tray G | Not checked | Room-temperature storage is usual for SLA resin (*ours*). Check Formlabs' SDS before tray G is bought |
+| **BN spray** (aerosol cans) | The atomizer's crucibles | **No** | Room temperature, with the flammables if its propellant is flammable ([#457](https://github.com/vertical-cloud-lab/byu-vcl/issues/457)). A leaking can in a household fridge is the classic way one ignites (*ours*) |
 | **Specimens, mounts, retained plates** | Tray J (sample storage) | **No** | Metal at room temperature |
 | **Liquid argon** (the ICP-MS station's 180 L dewar) | ICP-MS station | Not this topic | A cryogenic gas, not cold storage. Covered with cylinders ([#458](https://github.com/vertical-cloud-lab/byu-vcl/issues/458)) and its O₂ monitor ([`notes/safety.md`](../notes/safety.md#the-other-safety-assets-ordinary-extinguishers-showers-o2-monitors)) |
 | **Food and drink** | | **Never in the lab zone** | §3 |
@@ -140,14 +142,15 @@ offices paraphrase it:
 
 **Where on #318's floor** ([`placements/cold-storage-and-food.tsv`](placements/cold-storage-and-food.tsv)): x 200,
 y −9100 mm, south of the fume hood, door facing north. It is near the hood, the shower and the chemistry, and:
-- 1.5 m from the hood's shower and eyewash, and behind it, out of its path ([`safety_other.py`](../safety_other.py));
+- 1.5 m south of the hood's shower and eyewash, on the side away from the aisle, so not in the way to it
+  ([`safety_other.py`](../safety_other.py));
 - 1.7 m from the machining cell's fence, and off the MiR corridor to its dock ([`machining.py`](../machining.py));
 - about 3.2 m from the DED, the nearest powder station, and 7 m or more from the rest.
 
 It needs one 115 V receptacle (a 5 cu ft unit draws about 1.2 A,
 [VWR](https://www.avantorsciences.com/ca/en/product/18374775/vwr-plus-series-flammable-storage-undercounter-refrigerators)),
-on a power drop from the cable tray like the stations'. In the 3,000-10,000 ft² buildings it goes the same way, on the
-lab floor near the fume hood.
+on a power drop from the cable tray like the stations'. In the 6,000 and 10,000 ft² buildings it takes the same spot.
+In the 3,000 ft² one that spot is the south wall, so it stands against the wall behind the hood (the TSV gives both).
 
 ## 3. Labels, signs and the rule on eating and drinking
 
@@ -168,7 +171,8 @@ non-mandatory, from the National Research Council's 2011 *Prudent Practices*):
   (§5.1); "Do not store food or beverages in the laboratory refrigerator" (§4.2).
 
 **Why it matters here:**
-- The powder is the obvious exposure: aluminium dust has a PEL of 15 mg/m³ total.
+- The powder is the obvious exposure: aluminium dust has a PEL of 15 mg/m³ total
+  ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#uosh-which-parts-of-29-cfr-1910-matter)).
 - The CubXL's corrosion coupons are copper-nickel and nickel aluminium bronze (C71500 and C95800,
   [`cubxl_corrosion.md`](../notes/cubxl_corrosion.md)), and the benches hold nitric acid and permanganate.
 - Hand to mouth is the route this rule closes.
@@ -272,7 +276,7 @@ design", and so is this.
 | Covered food-waste bin | **Required** where food is allowed: smooth, cleanable, tight cover, emptied each working day (1910.141(g)(3)) | 1 | Break room | Tens of dollars (*ours*) | Emptied every working day |
 | Microwave, kettle, table and chairs | Optional (*ours*) | 1 set | Break room | A few hundred dollars (*ours*) | None |
 
-**In total:** about $2,400-2,900 on the lab side, or under $100 with two-part paste and no fridge. About $500-850 plus
+**In total:** about $2,400-2,900 on the lab side, or about $100 of labels and signs with two-part paste and no fridge. About $500-850 plus
 the sink's plumbing on the break-room side, if the unit already has an office to put it in.
 
 ## 6. Questions for a safety professional or the fire marshal
