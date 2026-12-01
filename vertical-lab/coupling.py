@@ -274,6 +274,8 @@ MATERIALS = {
     "cpl_tray": (0.42, 0.45, 0.50, 1.0, 0.3),
     "cpl_rib": (0.66, 0.68, 0.71, 1.0, 0.3),
     "cpl_water": (0.35, 0.60, 0.85, 0.7, 0.6),
+    "exh_clear": (0.80, 0.86, 0.92, 0.35, 0.3),        # the tray's flap housing, drawn see-through to show the flap
+    "exh_encl": (0.80, 0.86, 0.92, 0.14, 0.2),         # a tray enclosure, a hint only
 }
 TUBE_MAT = {"air": "cpl_tube_air", "n2": "cpl_tube_n2", "cws": "cpl_tube_cws", "cwr": "cpl_tube_cwr",
             "vac": "cpl_tube_vac"}
@@ -1107,6 +1109,204 @@ def vacuum_line(riser_m=(6.0, 10.0, 15.0)) -> dict:
     return out
 
 
+# ===================================================================================================== exhaust (#461)
+# Sterling (#461, 2026-12-01): "we probably want the option for exhaust in the combitac setups", for any tray (doser,
+# weighing, etching, furnace), in its slot and in the bay. No CombiTac module can carry it: the largest bore in the
+# range is the UCT08's 8 mm (notes/coupling.md, "Vacuum"; Staubli's CT-Overview 11014010-en: pneumatic "Nom. O contact
+# 3 mm - 8 mm"). So the exhaust has a dock of its own: a 2 in duct nose with a face seal, beside the CombiTac dock.
+# The column's service riser (context_parts(), y 65-145) stands between the two, so the nose can't ride the CombiTac
+# carriage; it has its own 30 mm stroke (two small cylinders), run inside the CombiTac's docking cycle (EXH_SEQUENCE).
+# The reasoning, the rules and the costs: ../vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md.
+EXH = dict(
+    y=-25.0, z=65.0,                      # the duct's axis, slot frame: on the -y side of the service riser
+    od=50.8, id=48.4,                     # 2 in stainless tube, 1.2 mm wall
+    face_d=96.0, block_x0=X_M - 14.0,     # the tray's flat port face at X_M (6 mm inside the tray's side, like the
+                                          # CombiTac faces), on a 14 mm port block
+    flange=(110.0, 100.0),                # the port's square flange, y x z
+    flap_x=1165.0, flap_d=47.0, flap_open_deg=60.0,    # the tray's flap, hinged at the top of the bore
+    nose_od=57.0, nose_id=51.6, nose_len=45.0,         # the dock's nose: a sleeve sliding over the fixed tube
+    seal_od=66.0, seal_id=52.0, seal_free=12.0, seal_squeeze=6.0,   # conductive silicone lip seal on the nose
+    stroke=30.0,                          # the nose's own stroke: the seal 18 mm clear of the tray's side, pulled back
+    fixed_x=(1252.0, 1300.0), elbow_r=45.0,           # the fixed tube, then a 0.9 D elbow towards -y
+    riser_y=-165.0, riser_end=-230.0,     # this slot's 2 in downcomer, down the column's cavity to the floor header
+                                          # (not up: over a 10.5 m unit under 36 ft clear, the 18 in left is the
+                                          # sprinklers'; the collector is at grade, where its sludge comes out daily)
+    window_d=64.0, rod_dz=44.0, rod_d=8.0, cyl_d=22.0, cyl_x=(1288.0, 1366.0),
+    damper_y=(-112.0, -92.0),
+    encl=(850.0, -95.0, 1080.0, 150.0, 390.0),   # a tray enclosure, drawn as a hint (x0, y0, x1, y1, z1), not a design
+)
+EXH_FLOW_M3H = 160.0     # per tray: a 2 ft ventilated balance enclosure at 80 fpm draws 95 cfm (Labconco's white paper)
+EXH_V_MIN = 23.0         # m/s: 4,500 ft/min, the minimum duct velocity for aluminium dust (safety note, NFPA 484)
+EXH_RHO, EXH_NU = 1.02, 1.78e-5    # air at 20 C and about 1,400 m (Lehi, Provo), not sea level's 1.20 kg/m3
+EXH_EPS_MM = 0.05        # welded stainless or smooth galvanized duct (an assumption)
+# Which trays get an exhaust branch, and which system it joins. "powder": the dedicated aluminium-dust system (a wet
+# collector, isolation, nothing else in it). "fume": heat, resin and solvent vapour, flux; a separate exhaust fan.
+# The two never share a duct (the Aluminum Association: aluminium dust collection "should be dedicated for that use
+# only", notes/colour_sources.md). Any tray can still stand in the bay: every powered tray has the port (blanked on
+# the rest), and the bay's dock has a damper for each system and opens only the one that matches the tray.
+EXH_TRAYS = {
+    "B": ("powder", "the multi-doser and its HR-202i balance, the press's die filling: open aluminium powder"),
+    "E": ("powder", "the Mastersizer's Aero S: its extraction unit could exhaust through the dock, not into the VLM"),
+    "I": ("powder", "the two SnowPod desktop LPBF printers: loading, unpacking and sieving their powder"),
+    "M": ("powder", "the Carvera milling aluminium, and its ductless hood made ducted (it returns air into the VLM)"),
+    "C": ("fume", "the two Bambu printers: particles and VOCs from FDM"),
+    "F": ("fume", "the NAT 15/65 furnace's vent and the MX400 hot mounting press"),
+    "G": ("fume", "the Form 4s' resin and the Form Wash's IPA"),
+    "H": ("fume", "the reflow oven's flux fumes"),
+}
+EXH_SEQUENCE = [
+    "docking: the CombiTac head mates (PE first, LMFB last); the duct nose runs its 30 mm in the same cycle, its seal "
+    "touching the tray's face with 6 mm to go and squeezed 6 mm at the end, both end sensors made",
+    "the dock reads the tray's class (powder, fume or none) over the tray's network link; a tray of the other class or "
+    "of none never opens a damper",
+    "the damper of the matching system opens (normally closed, spring return); suction pulls the tray's flap open",
+    "the flow switch must see the branch's flow, and the tray's own enclosure gauge its negative pressure, before the "
+    "tray may open powder or heat anything: no exhaust, no process",
+    "letting go: the tray's process stops; 60 s of purge (about 4 enclosure volumes at 160 m3/h for a 0.6 m3 "
+    "enclosure); the damper shuts; the flap falls shut on its spring; the nose pulls back; then the CombiTac head",
+    "power or air lost, or a fire or spark alarm at the collector: every damper shuts on its spring",
+]
+
+
+def _duct(d_mm: float, q_m3h: float, l_m: float, k_vp: float) -> dict:
+    """One round duct: velocity, velocity pressure, Darcy friction (Swamee-Jain) and fitting losses, in Pa."""
+    a = math.pi * (d_mm / 1000.0) ** 2 / 4
+    v = q_m3h / 3600.0 / a
+    vp = 0.5 * EXH_RHO * v * v
+    re = v * d_mm / 1000.0 / EXH_NU
+    f = 0.25 / math.log10(EXH_EPS_MM / (3.7 * d_mm) + 5.74 / re ** 0.9) ** 2
+    fr = f / (d_mm / 1000.0) * vp * l_m
+    return dict(d_mm=d_mm, q_m3h=round(q_m3h, 1), v_m_s=round(v, 1), vp_pa=round(vp), friction_pa_per_m=round(fr / l_m
+                if l_m else f / (d_mm / 1000.0) * vp), friction_pa=round(fr), fittings_pa=round(k_vp * vp),
+                total_pa=round(fr + k_vp * vp))
+
+
+def exhaust_line(riser_m=(4.0, 10.0), header_m=12.0) -> dict:
+    """The exhaust branch of one tray, its riser, the headers and the fans: flows, velocities and pressure drops.
+    Losses in velocity pressures (ours, rules of thumb): the enclosure's outlet 0.5, the open flap 1.0, port and nose
+    0.5, the sliding joint 0.2, three elbows 0.4 each, the open damper 0.3, the junction with the header 0.2."""
+    k_branch = 0.5 + 1.0 + 0.5 + 0.2 + 3 * 0.4 + 0.3 + 0.2
+    out = dict(flow_per_tray_m3h=EXH_FLOW_M3H, flow_per_tray_cfm=round(EXH_FLOW_M3H / 1.699),
+               v_min_m_s=EXH_V_MIN, air_density=EXH_RHO, branch_k_vp=k_branch, branch={}, trays=EXH_TRAYS)
+    for h in riser_m:
+        out["branch"][f"{h:g} m riser"] = _duct(EXH["id"], EXH_FLOW_M3H, h + 0.6, k_branch)
+    n = {c: sum(1 for k, (cc, _) in EXH_TRAYS.items() if cc == c) for c in ("powder", "fume")}
+    q = {c: n[c] * EXH_FLOW_M3H for c in n}
+    out["trays_per_system"] = n
+    out["constant_flow_m3h"] = q
+    # the powder header: DN100, the smallest passive explosion-isolation flap valve (Ventex ESI starts at DN100), and
+    # 23 m/s or more at every tray's flow, with a bleed damper at its far end making up for closed branches
+    hp = _duct(98.0, q["powder"], header_m, 0.4 * 2 + 0.3)
+    out["powder_header"] = hp
+    out["powder_bleed_m3h"] = {f"{k} of {n['powder']} trays open": round(q["powder"] - k * EXH_FLOW_M3H)
+                               for k in range(0, n["powder"] + 1)}
+    worst = out["branch"][f"{max(riser_m):g} m riser"]["total_pa"]
+    iso, collector, stack = 300, 1800, 150          # Pa: the flap valve open, a wet separator, the stack (assumed)
+    out["powder_fan"] = dict(flow_m3h=q["powder"], flow_cfm=round(q["powder"] / 1.699),
+                             static_pa=worst + hp["total_pa"] + iso + collector + stack,
+                             parts_pa=dict(branch=worst, header=hp["total_pa"], isolation_valve=iso,
+                                           wet_collector=collector, stack=stack),
+                             shaft_kw_at_60pct=round(q["powder"] / 3600 * (worst + hp["total_pa"] + iso + collector
+                                                                            + stack) / 0.6 / 1000, 2))
+    # the fume system: no conveying velocity, so 3 in risers and a 5 in header at low loss
+    fb = {f"{h:g} m riser": _duct(73.0, EXH_FLOW_M3H, h + 0.6, k_branch) for h in riser_m}
+    hf = _duct(125.0, q["fume"], header_m, 0.4 * 2 + 0.3)
+    wf = fb[f"{max(riser_m):g} m riser"]["total_pa"]
+    out["fume_branch"] = fb
+    out["fume_header"] = hf
+    out["fume_fan"] = dict(flow_m3h=q["fume"], flow_cfm=round(q["fume"] / 1.699), static_pa=wf + hf["total_pa"] + 150,
+                           shaft_kw_at_60pct=round(q["fume"] / 3600 * (wf + hf["total_pa"] + 150) / 0.6 / 1000, 2))
+    # the tray's face velocity at the hatch the arm reaches through, and the bleed that keeps the duct at 160 m3/h
+    # while the hatch is shut (so the balance sees little air)
+    out["hatch"] = {f"{fpm} fpm": dict(m_s=round(fpm * 0.00508, 3),
+                                       open_area_m2=round(EXH_FLOW_M3H / 3600 / (fpm * 0.00508), 3))
+                    for fpm in (60, 80, 100)}
+    out["sequence"] = EXH_SEQUENCE
+    out["nose"] = dict(stroke_mm=EXH["stroke"], seal_squeeze_mm=EXH["seal_squeeze"],
+                       seal_gap_to_tray_side_pulled_back_mm=round(X_M - EXH["seal_free"] + EXH["seal_squeeze"]
+                                                                  + EXH["stroke"] - SIDE, 1),
+                       suction_force_n_at_2kpa=round(2000 * math.pi * (EXH["seal_od"] / 1000) ** 2 / 4, 1))
+    return out
+
+
+def exhaust_parts(se: float = 0.0, flap_open: bool = True) -> dict:
+    """The exhaust dock and the tray's exhaust port, slot frame, the nose at travel se (0 mated .. EXH['stroke']
+    pulled back): {"tray": {...}, "flap": {...}, "nose": {...}, "fixed": {...}}, each {name: (shape, material)}.
+    Drawn to fit, not selected parts; the flap is drawn closed (Coupling rotates its group)."""
+    e = EXH
+    y, z, X = e["y"], e["z"], X_M
+    tray, flap, nose, fixed = {}, {}, {}, {}
+    # --- the tray: port block and flange, bracket, the duct back into the enclosure, the flap's housing
+    block = xtube(e["face_d"], e["id"], e["block_x0"], X, y, z)
+    fw, fh = e["flange"]
+    flange = box(e["block_x0"] - 6.0, y - fw / 2, z - fh / 2, e["block_x0"], y + fw / 2, z + fh / 2).cut(
+        xcyl(e["id"], e["block_x0"] - 7.0, e["block_x0"] + 1.0, y, z))
+    tray["exh port"] = (block.union(flange), "cpl_alu")
+    xb = e["block_x0"] - 6.0
+    base = box(xb - 70.0, y - fw / 2, V.T_FLOOR, xb, y + fw / 2, V.T_FLOOR + 5.0).cut(
+        box(xb - 71.0, y - 27.0, V.T_FLOOR - 1.0, xb + 1.0, y + 27.0, V.T_FLOOR + 6.0))
+    gus = None
+    for yg in (y - fw / 2, y + fw / 2 - 4.0):
+        g = cq.Workplane("XZ").polyline([(xb - 70.0, V.T_FLOOR + 5), (xb, V.T_FLOOR + 5), (xb, z + 40.0),
+                                         (xb - 10.0, z + 40.0)]).close().extrude(-4.0).translate((0, yg, 0))
+        gus = g if gus is None else gus.union(g)
+    tray["exh port bracket"] = (base.union(gus), "cpl_alu_dark")
+    x0e = e["encl"][2]
+    tray["exh tray duct"] = (xtube(e["od"], e["id"], x0e, e["flap_x"] - 25.0, y, z), "cpl_stainless")
+    tray["exh flap housing"] = (xtube(e["od"], e["id"], e["flap_x"] - 25.0, xb, y, z), "exh_clear")
+    tray["exh flap hinge"] = (ycyl(5.0, y - 27.0, y + 27.0, e["flap_x"], z + e["flap_d"] / 2 - 1.0), "cpl_steel")
+    ex0, ey0, ex1, ey1, ez1 = e["encl"]
+    shell = box(ex0, ey0, V.T_FLOOR, ex1, ey1, ez1).cut(box(ex0 + 3, ey0 + 3, V.T_FLOOR + 3, ex1 - 3, ey1 - 3, ez1 - 3))
+    tray["exh enclosure (hint)"] = (shell.cut(xcyl(e["od"], ex1 - 5.0, ex1 + 1.0, y, z)), "exh_encl")
+    tray["exh enclosure gauge"] = (box(ex1 - 3.0, ey1 - 70.0, ez1 - 90.0, ex1 + 12.0, ey1 - 20.0, ez1 - 40.0),
+                                   "cpl_gauge")
+    # --- the flap: a 47 mm disc behind the port, hinged at the top; suction opens it, its spring shuts it
+    flap["exh flap"] = (xcyl(e["flap_d"], e["flap_x"] - 0.75, e["flap_x"] + 0.75, y, z), "cpl_stainless")
+    # --- the dock's moving part: nose, its seal, the collar and lugs, the two rods
+    squeeze = e["seal_squeeze"] if se <= 0.0 else max(0.0, e["seal_squeeze"] - se)
+    xn = SIDE + se                                     # the nose's front rim
+    seal_len = e["seal_free"] - squeeze
+    nose["exh nose"] = (xtube(e["nose_od"], e["nose_id"], xn, xn + e["nose_len"], y, z), "cpl_stainless")
+    nose["exh nose seal"] = (xtube(e["seal_od"], e["seal_id"], xn - seal_len, xn, y, z), "cpl_seal")
+    collar = xtube(75.0, e["nose_od"] - 0.5, xn, xn + 8.0, y, z)
+    for sz in (-1, 1):
+        zr = z + sz * e["rod_dz"]
+        collar = collar.union(box(xn, y - 8.0, min(zr, z + sz * 34.0) - (8.0 if sz < 0 else 0.0), xn + 8.0, y + 8.0,
+                                  max(zr, z + sz * 34.0) + (8.0 if sz > 0 else 0.0)))
+        nose[f"exh rod {'upper' if sz > 0 else 'lower'}"] = (xcyl(e["rod_d"], xn + 8.0, xn + 75.0, y, zr), "cpl_steel")
+    nose["exh nose collar"] = (collar, "cpl_alu_dark")
+    nose["exh bonding strap"] = (poly_tube([(xn + 6.0, y + 34.0, z + 18.0), (xn + 30.0, y + 40.0, z + 30.0),
+                                            (1284.0, y + 36.0, z + 28.0)], 4.0), "cpl_wire_pe")
+    # --- the dock's fixed part: tube, flange on the wall, elbow, damper, flow switch, riser, cylinders and brackets
+    fx0, fx1 = e["fixed_x"]
+    fixed["exh fixed tube"] = (xtube(e["od"], e["id"], fx0, fx1, y, z), "cpl_stainless")
+    fixed["exh wall flange"] = (xtube(60.0, e["od"], WALL_X + 12.0, WALL_X + 18.0, y, z), "cpl_alu_dark")
+    R_ = e["elbow_r"]
+    arc = [(fx1 + R_ * math.sin(math.radians(a)), y - R_ + R_ * math.cos(math.radians(a)), z) for a in range(0, 91, 10)]
+    xr = fx1 + R_
+    run = [(xr, y - R_, z), (xr, e["riser_y"] + R_, z)]
+    down = [(xr, e["riser_y"] + R_ - R_ * math.sin(math.radians(a)), z - R_ + R_ * math.cos(math.radians(a)))
+            for a in range(0, 91, 10)]
+    fixed["exh elbow and run"] = (poly_tube(arc + run[1:] + down[1:] + [(xr, e["riser_y"], e["riser_end"])], e["od"]),
+                                  "cpl_stainless")
+    d0, d1 = e["damper_y"]
+    fixed["exh damper"] = (ycyl(72.0, d0, d1, xr, z).union(zcyl(10.0, z, z + 42.0, xr, (d0 + d1) / 2)), "cpl_valve")
+    fixed["exh damper actuator"] = (box(xr - 18.0, d0 - 4.0, z + 40.0, xr + 18.0, d1 + 4.0, z + 82.0).union(
+        ycyl(30.0, d1 + 4.0, d1 + 20.0, xr, z + 61.0)), "cpl_coil")
+    fixed["exh flow switch"] = (box(xr - 15.0, -86.0, z + 27.0, xr + 15.0, -72.0, z + 47.0).union(
+        zcyl(4.0, z + 24.0, z + 28.0, xr, -79.0)), "cpl_gauge")
+    for sz in (-1, 1):
+        zr = z + sz * e["rod_dz"]
+        cx0, cx1 = e["cyl_x"]
+        fixed[f"exh cylinder {'upper' if sz > 0 else 'lower'}"] = (
+            xcyl(e["cyl_d"], cx0, cx1, y, zr).union(xcyl(e["cyl_d"] + 4.0, cx1 - 6.0, cx1, y, zr)).union(
+                xcyl(e["cyl_d"] + 4.0, cx0, cx0 + 6.0, y, zr)), "cpl_alu")
+        fixed[f"exh cylinder bracket {'upper' if sz > 0 else 'lower'}"] = (
+            box(WALL_X + 12.0, y - 14.0, zr - 12.0, cx0, y + 14.0, zr + 12.0).cut(xcyl(e["rod_d"] + 2.0, WALL_X + 11.0,
+                                                                                    cx0 + 1.0, y, zr)), "cpl_alu_dark")
+    return dict(tray=tray, flap=flap, nose=nose, fixed=fixed)
+
+
 def clear_mm() -> dict:
     """How far the dock's parts stand from a passing tray, pulled back, and from the cladding."""
     tip_mated = X_M - END["pin_l"]
@@ -1200,21 +1400,30 @@ def split_tray(p: dict) -> dict:
     return out
 
 
-def context_parts() -> dict:
+def context_parts(exhaust: bool = False) -> dict:
     """The tray's corner, the support it rests on, the column's side wall with the dock's window and the service
-    riser, slot frame (as vlm.py draws them, cut down to the corner)."""
+    riser, slot frame (as vlm.py draws them, cut down to the corner). exhaust=True (#461): the rim cut for the
+    exhaust port, the wall's window for the duct nose and the holes for its rods, and the wall reaching further -y."""
     p = {}
     y_lo, y_hi = YC - 380.0, V.TRAY_D / 2
     pan = box(SIDE - 420.0, y_lo, 0.0, SIDE, y_hi, V.T_FLOOR)
     rim = box(SIDE - 12.0, y_lo, 0.0, SIDE, y_hi, V.T_FLOOR + V.T_RIM)
     rim = rim.cut(box(SIDE - 13.0, PANEL["y0"] - 3.0, PANEL["z0"] - 3.0, SIDE + 1.0, PANEL["y1"] + 3.0, 80.0))
+    if exhaust:
+        rim = rim.cut(box(SIDE - 13.0, EXH["y"] - EXH["flange"][0] / 2 - 3.0, 12.0, SIDE + 1.0,
+                          EXH["y"] + EXH["flange"][0] / 2 + 3.0, 80.0))
     back = box(SIDE - 420.0, y_hi - 12.0, 0.0, SIDE, y_hi, V.T_FLOOR + V.T_RIM)
     p["tray pan"] = (pan.union(rim).union(back), "cpl_tray")
     sup = box(SIDE - 30.0, y_lo - 60.0, -3.0, WALL_X, y_hi + 120.0, 0.0).union(
         box(WALL_X - 3.0, y_lo - 60.0, -28.0, WALL_X, y_hi + 120.0, 0.0))
     p["tray support"] = (sup, "cpl_rib")
-    wall = box(WALL_X, y_lo - 60.0, -230.0, WALL_X + 12.0, y_hi + 260.0, 280.0)
+    wall = box(WALL_X, y_lo - (140.0 if exhaust else 60.0), -230.0, WALL_X + 12.0, y_hi + 260.0, 280.0)
     wall = wall.cut(box(WALL_X - 1, DOCK["y0"] - 2.0, -2.0, WALL_X + 13.0, DOCK["y1"] + 2.0, DOCK["z1"] + 4.0))
+    if exhaust:
+        wall = wall.cut(xcyl(EXH["window_d"], WALL_X - 1.0, WALL_X + 13.0, EXH["y"], EXH["z"]))
+        for sz in (-1, 1):
+            wall = wall.cut(xcyl(EXH["rod_d"] + 4.0, WALL_X - 1.0, WALL_X + 13.0, EXH["y"],
+                                 EXH["z"] + sz * EXH["rod_dz"]))
     p["side wall"] = (wall, "cpl_wall")
     ry = YC - 175.0
     p["service riser"] = (box(1305.0, ry - 40.0, -230.0, 1365.0, ry + 40.0, 280.0), "cpl_wall")
@@ -1237,10 +1446,11 @@ class Coupling:
 
     OFFSET = (0.0, 2.5, -1.5)            # where this tray stopped, against the dock's centre: within align 4's 4 mm
 
-    def __init__(self, sc, tol=0.12):
+    def __init__(self, sc, tol=0.12, exhaust=False):
         import lab
         self.sc = sc
         self.names = {}                  # group -> {material: actor name}
+        self.exhaust = exhaust           # #461: the exhaust dock beside the CombiTac one (exhaust_parts())
         M = MATERIALS
         tray = split_tray(tray_half())
         head = split_head(head_parts())
@@ -1249,8 +1459,15 @@ class Coupling:
         groups["dock"] = dock_fixed()
         groups["crank"] = crank_parts()
         groups["rod"] = rod_parts()
-        groups["ctx"] = {k: v for k, v in context_parts().items() if k != "tray pan"}
-        groups["tray"]["tray pan"] = context_parts()["tray pan"]
+        ctx = context_parts(exhaust=exhaust)
+        groups["ctx"] = {k: v for k, v in ctx.items() if k != "tray pan"}
+        groups["tray"]["tray pan"] = ctx["tray pan"]
+        if exhaust:
+            ex = exhaust_parts(0.0)
+            groups["tray"].update(ex["tray"])
+            groups["exh_flap"] = ex["flap"]
+            groups["exh_nose"] = ex["nose"]
+            groups["exh_fixed"] = ex["fixed"]
         for g, parts in groups.items():
             by = {}
             for n, (s, mat) in parts.items():
@@ -1264,6 +1481,8 @@ class Coupling:
         for child, parent in (("sleeve_sct", "tray"), ("sleeve_lct", "tray"), ("float", "carriage"),
                               ("poppet_sct", "float"), ("poppet_lct", "float")):
             sc.parent[child] = parent
+        if exhaust:
+            sc.parent["exh_flap"] = "tray"
         sc.add("chain", chain_mesh(STROKE), M["cpl_chain"][:3], "dock", specular=0.2)
         import pyvista as pv
         self.leds = {}
@@ -1304,6 +1523,14 @@ class Coupling:
         sc.gmat["crank"] = crank_matrix(phi)
         sc.gmat["rod"] = rod_matrix(phi)
         sc.set_mesh("chain", chain_mesh(s))
+
+    def set_exhaust(self, se: float, flap_deg: float):
+        """The exhaust nose at travel se (0 mated .. EXH['stroke']) and the tray's flap opened by flap_deg (#461). The
+        nose's parts are drawn mated, seal squeezed; pulled back, the seal is drawn squeezed too (6 mm short)."""
+        from scene import T, R as Rm
+        self.sc.gmat["exh_nose"] = T((se, 0.0, 0.0))
+        piv = (EXH["flap_x"], EXH["y"], EXH["z"] + EXH["flap_d"] / 2 - 1.0)
+        self.sc.gmat["exh_flap"] = Rm((0, 1, 0), -flap_deg, piv)
 
     def made(self, s: float) -> dict:
         """Which contacts are made at travel s: a pin is made once it is 3 mm into its socket's contact zone, which
@@ -1585,9 +1812,91 @@ def movie():
     return sc.save()
 
 
+def exhaust_stills() -> list:
+    """out/vlm_coupling_exhaust_open.png (pulled back) and out/vlm_coupling_exhaust_still.png (docked): the CombiTac
+    coupling with the exhaust dock beside it (#461), from the tray's side, the wall and the dock frames see-through."""
+    from scene import Scene
+    e = EXH
+    y, z = e["y"], e["z"]
+    xr = e["fixed_x"][1] + e["elbow_r"]
+    cam = [(640.0, -760.0, 620.0), (1285.0, 40.0, 50.0), (0, 0, 1)]
+    out = []
+    for name, mated in (("vlm_coupling_exhaust_open", False), ("vlm_coupling_exhaust_still", True)):
+        sc = Scene(name, "Tray coupling with an exhaust dock: a 2 in duct beside the CombiTac (#461)", size=(1920, 1080),
+                   gif=False, mp4=False)
+        C = Coupling(sc, exhaust=True)
+        sc.view_angle = 30.0
+        if mated:
+            C.set(0.0)
+            C.set_exhaust(0.0, e["flap_open_deg"])
+            C.leds_to(**{k: True for k in C.leds})
+            sc.label = "2/2"
+            sc.caption = ("Docked: the CombiTac head mated, the duct nose's seal squeezed 6 mm on the tray's port, the "
+                          "damper open, the flap pulled open by the suction. 160 m3/h (94 cfm) a tray, 24 m/s in the "
+                          "2 in duct: above the 23 m/s (4,500 ft/min) aluminium dust needs.")
+            sc.gauges = [("CombiTac", "mated, LMFB made"), ("nose", "mated, seal squeezed 6 mm"),
+                         ("damper", "open (powder system)"), ("flap", "open, held by suction"),
+                         ("flow", "160 m3/h: process allowed")]
+        else:
+            C.set(STROKE)
+            C.set_exhaust(e["stroke"], 0.0)
+            sc.label = "1/2"
+            sc.caption = ("Pulled back: no CombiTac module is big enough (8 mm is the largest bore), so a 2 in duct "
+                          "dock sits beside it, past the column's service riser, on its own 30 mm stroke. Both ends "
+                          "are shut: the dock's damper and the tray's spring flap.")
+            sc.gauges = [("CombiTac", "pulled back 75 mm"), ("nose", "pulled back 30 mm, 18 mm clear"),
+                         ("damper", "shut (spring return)"), ("flap", "shut (spring)"),
+                         ("flow", "none: no process")]
+        labs = [("tray: the exhaust port, a flat face,\n48 mm bore, 6 mm inside the tray's side",
+                 (X_M, y, z + 40.0), (0.02, 0.36)),
+                ("the tray's flap: suction opens it,\na spring shuts it", (e["flap_x"], y, z + 10.0), (0.02, 0.52)),
+                ("duct nose: conductive lip seal,\nits own 30 mm stroke (two cylinders)",
+                 (SIDE + 20.0 + (0.0 if mated else e["stroke"]), y - 28.0, z), (0.02, 0.68)),
+                ("normally closed damper,\nspring return", (xr, (e["damper_y"][0] + e["damper_y"][1]) / 2, z + 70.0),
+                 (0.30, 0.13)),
+                ("flow switch", (xr, -79.0, z + 40.0), (0.52, 0.13)),
+                ("2 in downcomer to the floor header,\n>= 23 m/s at 160 m3/h", (xr, e["riser_y"], -120.0),
+                 (0.10, 0.13)),
+                ("the column's service riser\n(between the two docks)", (1335.0, YC - 175.0, 220.0), (0.66, 0.13)),
+                ("CombiTac dock (unchanged)", (1330.0, YC + 60.0, 158.0), (0.80, 0.30)),
+                ("bonding strap across\nthe sliding joint", (SIDE + 30.0 + (0.0 if mated else e["stroke"]), y + 40.0,
+                                                              z + 30.0), (0.80, 0.62))]
+        sc.cam = cam
+        sc.view_angle = 27.0
+        sc.render_base()                           # sets the camera, so the anchors can be projected
+        # each label on the side of the frame its anchor is on, spread down that side so no two overlap
+        sides = {0: [], 1: []}
+        for t, xyz, _ in labs:
+            ax, ay = sc.project(xyz)
+            sides[int(ax > 0.5)].append([ay, t, xyz])
+        placed = []
+        for side, items in sides.items():
+            items.sort()
+            prev = 0.17 if side == 0 else 0.06
+            for it in items:
+                it[0] = min(0.84, max(it[0] - 0.03, prev + 0.085))
+                prev = it[0]
+                placed.append((it[1], it[2], (0.02 if side == 0 else 0.995, it[0])))
+        sc.labels = [(t, xyz, at, 1.0) for t, xyz, at in placed]
+        img = sc.snap()
+        path = OUT / f"{name}.png"
+        img.convert("RGB").save(path, optimize=True)
+        sc.pl.close()
+        out.append(str(path))
+    return out
+
+
 def _main():
     args = sys.argv[1:] or ["json"]
     for a in args:
+        if a == "exhaust":                         # #461: the exhaust dock's numbers and its two stills
+            OUT.mkdir(exist_ok=True)
+            d = exhaust_line()
+            (OUT / "coupling_exhaust.json").write_text(json.dumps(d, indent=1) + "\n")
+            print(json.dumps({k: d[k] for k in ("branch", "powder_header", "powder_fan", "fume_fan", "nose")}))
+            if "--no-render" not in args:
+                print(exhaust_stills(), flush=True)
+            continue
         if a == "movie":
             print(movie(), flush=True)
             import services
