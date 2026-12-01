@@ -33,8 +33,8 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 
 | # | Section | Qty | Pi needed |
 |---|---|---|---|
-| 1 | Kardex Shuttle XP 500 and Shuttle 700/1000 | 2 | yes (contact page) |
-| 2 | Modula Lift (MC50D, MC75D, MC1000D; Bay M and XL) | 2 | yes (contact, dealers) |
+| 1 | Kardex Shuttle XP 500 (9,150 mm) and Shuttle 700/1000 | 2 | yes (contact page) |
+| 2 | Modula Lift (9,100 or 9,300 mm; MC50D, MC75D, MC1000D; Bay M and XL) | 2 | yes (contact, dealers) |
 | 3 | Used-VLM dealers | 1-2 | no |
 | 4 | Teradyne Robotics: MiR250 and UR10e | 2 + 2 | tried (JS pages) |
 | 5 | Robotiq 2F-85 | 2 | no |
@@ -77,12 +77,44 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 
 ---
 
-## 1. Kardex: Shuttle XP 500 (two), and the Shuttle 700/1000
+## 1. Kardex: Shuttle XP 500 (two, 9,150 mm tall), and the Shuttle 700/1000
 
 ### 1. What we'd buy
-- **Maker and model:** Kardex Shuttle XP 500, **two units**, trays **2450 × 864 mm**, **15 trays** in all (the split between the two units is in
-  `notes/tray_plan.md`), the unit **3950 mm** tall (under the 13 ft
-  in #53). The tray type quoted in #53 is the Strong, 500 kg per tray (the quote says 490).
+- **Maker and model:** Kardex Shuttle XP 500 (sold now as the Shuttle 250/500; see the model check), **two units**,
+  each **9,150 mm (30 ft 0.2 in) tall**, trays **2450 × 864 mm**.
+  - **The height is the model's since round 14** (`vlm.UNIT_H`; Sterling, PR #318, 2026-11-20: "maybe something
+    closer to 30'"). It is 2,550 mm plus 66 steps of 100 mm, so it is on Kardex's grid, inside the Shuttle 250/500's
+    published 2,550-30,050 mm (`notes/kardex_height.md`). If 30 ft is a cap rather than a target, the grid gives
+    9,050 mm.
+  - **The building:** a 36 ft (10.97 m) clear high bay, the one the safety sections (22-41) assume. That leaves 1.82 m
+    over a unit's roof, under roof steel the model hangs its high-bay lights from at 10.2 m. A 9.15 m unit needs 31.5 ft
+    to the sprinkler deflectors under NFPA 13's 18 in, or 33.0 ft under ESFR's 36 in (`notes/kardex_height.md`).
+  - **Earlier rounds:** rounds 3-13 drew the unit 3,950 mm tall, the tallest under #53's 13 ft. The April 2026 quote was
+    for that unit.
+- **Trays: 18 to start,** 8 in Shuttle 1 and 10 in Shuttle 2 (`notes/tray_plan.md`, round 14).
+  - The 15 trays of rounds 7-11 keep their slots. Round 14 added three passive stores at the new height: a second sample
+    store (S) and two more powder racks (P, Q).
+  - **12 trays are powered** and carry instruments. **6 are passive stores:** 1,506 powder jars in four racks, and
+    two sample stores.
+  - **21.4 m of column is left free,** 5.1-5.5 m in each of the four columns. That is room for about **48 trays in the
+    two units**, 24 a unit, by PR #344's slot rule at 9,150 mm (*ours*, re-run from `facility/footprint.py`).
+  - The tray type quoted in #53 is the Strong, 500 kg per tray (the quote says 490).
+- **Load at 9,150 mm** (*ours*, from the figures in `notes/kardex_height.md`):
+  - **About 4.0 t a unit, empty.** Kardex's order sheet gives 2,936 kg without trays at 6,750 mm, scaled here by height.
+  - **The trays** weigh 35, 47 or 58 kg each (light, medium or strong), from the same order sheets.
+  - **Shuttle 2, the fuller unit,** with 10 strong trays each at #53's 490 kg: about 9.5 t, or **11 kN/m² (230 psf)** on
+    the 2,780 × 3,074 mm footprint. With its column filled (24 trays): about 17 t, 20 kN/m² (410 psf).
+  - **Kardex's cap,** "TOTAL UNIT LOAD (Unit Capacity): 70000 kg", would be about 85 kN/m² (1,770 psf). So the trays
+    and the floor limit the load, not the unit.
+- **Price per vertical foot (published):** Kardex's cost guide (2025-12-11) says a VLM "will cost you around
+  $6,000 - $8,000 per vertical foot, as a starting point", and "The baseline price for a standard Vertical Lift Module
+  is around $95,000".
+  - **By that rule,** a 30 ft unit is about **$180,000-240,000** (*ours*). The April 2026 quote was $97,000 for one unit
+    under 13 ft, about $7,500 a foot (*ours*).
+  - **The same guide says height is the cheap part:** "Extending the static storage height is relatively
+    inexpensive", and "Most of the expense is in the controls, lift mechanism, and access opening". So the 17 ft
+    added may cost less than the rule implies.
+  - **Ask for the price at 9,150 mm,** and per 100 mm step (question 17).
 - **Options we need (open):** a **996 mm opening** (the used XP 500 listing, "Bedienöffnung frontseitig auf 833 mm,
   Höhe 996 mm") where the usual product height is 727.5 mm; **full tray extraction** at the opening; a **rear opening**
   for a second robot; powered tray at the opening (Kardex powers a tray in its slot and at the opening but not in
@@ -94,6 +126,22 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 - **Model check (2026-11-07):** **current**. Kardex's Shuttle page now lists the line as the Kardex Shuttle 250/500, 700 and 1000 (560, 725 and 1,000 kg per tray), without "XP" in the name, and names no successor. Since 2025 the Shuttle ships with Kardex's new TIC control system, "a significant update" to Logicontrol, with a 12.1 in touch panel, the ILA application programming interface and a faster shutter (North America from spring 2025), so the interface our scheduler and robot talk to has changed. Ask whether today's Shuttle 500 is the XP 500 we priced, whether its 560 kg tray rating replaces the 490 kg in the quote, and for the ILA documentation. (<https://www.kardex.com/products/vertical-lift/kardex-shuttle>, <https://www.kardex.com/en/company/news/kardex-introduces-the-upgraded-vertical-lift-module>)
 
 ### 2. Published specs that matter for integration
+- **Height:** Shuttle 250/500 units come 2,550-30,050 mm tall in 100 mm steps; the Shuttle 700 and 1000 come
+  2,550-20,050 mm (factsheet 8103-US-2112, 2024; Shuttle XP brochure, 2014). Kardex's global page adds "standard device
+  heights extending up to 30 m" (`notes/kardex_height.md`).
+- **The room over a unit:** "The required room height (unit height + 20mm /0.79") is the absolute minimum measure"
+  (the order sheet). For ours that is 9,170 mm. How the top modules go in with 20 mm to spare is not published.
+- **Raising a unit later:** the 2014 brochure says "The height of the unit can be modified quickly and easily, and
+  additional access openings can be retrofitted to meet future needs". Kardex's page now says only that the Shuttle
+  "can be expanded or adapted at any time without disrupting ongoing operations". No procedure, cost or downtime is
+  published.
+- **Load per unit:** "TOTAL UNIT LOAD (Unit Capacity): 70000 kg" (the 2026 order sheet), and "Unit Weight without
+  Trays: 2936 kg" for a 6,750 mm unit (SHUTTLE-01-500-2450x864x6750). **No floor pressure or slab specification is
+  published.**
+- **Seismic:** Kardex lists "Vertical Lift Module Kardex Shuttles up to 15 meters in height" among its standard
+  solutions "designed for peak ground acceleration up to 0.5 g-force in accordance with Eurocode 8", with "Robust wall
+  bracing and floor anchoring". The order sheet: "External supports are Only for stand-alone units (not for units
+  positioned side by side)!" (`notes/kardex_height.md`).
 - **Trays:** the POF order sheets give the 2450 × 864 mm Strong tray 500 kg (the #53 quote says 490), and
   992 lb per tray with a 32.8 in floor-to-tray height on the AC's XP 500 quote (#372; `notes/kardex_opening.md`).
   Ratings fall as width grows (265 kg at 3050 mm). **Point-load ratings are not published.**
@@ -102,7 +150,9 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
   priced by the host software).
 - **Robot loading and doors:** the opening is at a delivery height of 833 mm with a shutter; there is no published
   robot interface and no door actuation beyond the shutter.
-- **Size:** the enclosure is about 2.83 × 3.12 × 3.95 m (the model); weight is not published.
+- **Size:** the enclosure is about 2.83 × 3.12 × 9.15 m with its cladding (the model: a 2,780 × 3,074 mm module,
+  9,150 mm tall). The model puts the drive bay at 8,890-9,150 mm, its own guess, since Kardex publishes no
+  top-section height. Weight: see "Load per unit" above.
 
 ### 3. Contact
 - **Web form (US):** <https://www.kardex.com/en-us/company/get-in-touch> ("I have a question regarding a system or
@@ -126,13 +176,14 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 3. The **extraction table's size**, and the **trolley's load** (can it take a 500 kg tray with a 250 kg point load on
    0.47 m²?).
 4. The product height and **concentrated-load rating** of the Shuttle 1000's pallet and mesh-box trays.
-5. Does a tall opening change the **833 mm delivery height** or the **3950 mm unit height**?
+5. Does a tall opening change the **833 mm delivery height**, or the slots it leaves in the front column of a
+   **9,150 mm** unit (the model's upper front column starts at 1,950 mm, over the opening's header)?
 6. A **powered tray** at the opening: the dealer offered a quick-connect cord; we want a tray that docks at the opening
    (CombiTac, section 7) without voiding the warranty.
 7. **Dock windows** in the column side walls (60 mm stroke, 108 mm deep housing) and a **riser** for air, N2 and water:
    allowed? **Heat:** a stored tray gives off 60-2,800 W; what temperature limit does the enclosure have?
 8. **A robot at the opening:** a shutter or light curtain interface (I/O or fieldbus) the robot controller can read.
-9. **Seismic anchoring** and the floor load (point loads) for a Utah site.
+9. **Seismic anchoring** and the floor load (point loads) for a 9,150 mm unit at a Utah site (details in question 17).
 10. PM schedule, consumables and spares with prices, a service contract price, response time in Utah.
 11. **Reaching the top of a unit (safety batch, 2026-12-01).** On a 9.15 m (30 ft) unit in the US, the height #318's model now draws, how does a technician reach the drive, the belts, the sensors and the top of the column: an internal ladder or platforms, and with what fall protection? Does Kardex's US procedure allow riding the extractor (EN 15095 §5.2.3.5)? If a lift works outside the unit, how much floor beside or in front of it, and where does the side service panel swing? Are there rated anchors on the unit? What does in-unit fire protection need at height? Where are the drive cabinet and main switch on a 9.15 m Shuttle (the model's drive bay is at 8.89-9.15 m), and can the drive be serviced from inside? (`safety/working-at-height.md` §2 makes the answer a selection criterion.)
 12. **Lockout and fire alarm.** Is the main switch lockable; how is the lift parked or blocked for service; is there a lockout on the suppression? Will the unit take a fire-alarm input that stores the tray at the opening and closes it ("store and close"), and shut down on sprinkler flow (IFC §3209)? What suppression inside the unit suits trays of aluminium powder (no water, no CO₂)?
@@ -140,42 +191,76 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 14. **What may ride in a tray,** given Kardex's rule that volatile materials "should never be stored in a VLM": a capped 20 mL vial of 1 M nitric acid, and the Form Wash with Resin Washing Solution (Class IIIB) in place of IPA. And the procedure, and Kardex's service rate, for a glass vial of powder dropped inside a unit.
 15. **Sound level at 1 m** in the quote, for a noise survey (`safety/exposure-monitoring.md` §4).
 16. **From the combined question list** (`safety/README.md`, "Questions", 2026-12-01, "For Kardex"): does the main switch lock in OFF with an auxiliary contact; is the lift counterweighted; what is Kardex's own lockout procedure, and may anyone but Kardex's technicians enter the column? The clear floor at each unit's swinging service panel isn't clear on #318's floor (the sieving cell stands west of Shuttle 1, the Aconity east of Shuttle 2): how much does the panel need, and can it swing into the 800 mm gap between the units? The aspirating detector's test points at the floor, and one roof penetration for a hydrogen sample pipe that could serve the aspirating smoke detection too; a top vent and fan sized for the trays' heat (460-790 m³/h a unit). Is the lift earthed through its supply cable, and are a tray's bearing surfaces bare metal or coated? How rare is a dropped jar with pocketed racks and the height check; does a powder cloud in a unit trip the aspirating detection and so the suppression (with Fike); on an alarm from the column's own detector, should a tray move at all; and what do the shutter and the extractor do when power fails?
+17. **The 9,150 mm configuration (2026-12-01).** The model now draws 30 ft units (section 1), so before the order:
+    - **Price:** each unit at 9,150 mm with our 18 trays, and with its column filled (about 24 trays). The price per
+      100 mm step (or per vertical foot) added or taken off, and per extra tray; and, if 30 ft is a cap, the price at
+      9,050 mm. Your cost guide's "$6,000 - $8,000 per vertical foot" is the only figure we have.
+    - **Trays:** how many trays of our heights (slots 150-900 mm tall) a 9,150 mm unit holds by your own layout, and
+      whether the support profiles can be fitted only at our slot heights (`notes/tray_plan.md`).
+    - **Load and floor:** the unit's weight at 9,150 mm without trays, the point loads under its feet, and the slab,
+      flatness and levelness it needs. Does the 70,000 kg unit capacity change with height?
+    - **Seismic:** does a 9,150 mm unit meet IBC and ASCE 7 at Provo (seismic design category D, per PR #344; to
+      confirm)? Your earthquake page gives 0.5 g to Eurocode 8 for Shuttles up to 15 m. Wall bracing, floor anchoring,
+      or both? Do two units 800 mm apart count as "stand-alone" and need external supports? Those would stand in the
+      gap a MiR250 turns in. Or does the "additional seismic absorption structure" serve? And stamped calculations for
+      the building permit.
+    - **Delivery and installation:** how a 9,150 mm unit ships (how many modules, the largest piece's size and
+      weight). The door and the floor the installers need, and the lifts and rigging they bring or need from us. How
+      the top modules go in when the minimum room is the unit plus 20 mm. Whether the roof's lights (hung at 10.2 m
+      in the model, their undersides about 1 m over a unit's roof) or the sprinkler branch lines must move during
+      erection. The days on site for two units.
+    - **Raising or lowering later:** the procedure, price and downtime to add or remove modules on a unit in service.
+      The building isn't chosen: in a 32 ft building under ESFR the tallest unit is 8,750 mm.
+    - **Speed, drive and heat:** the time from the top slot (about 8.9 m) to the opening, and the mean delivery time at
+      this height, since every tray goes through one opening (#332). Do the drive, its supply (208 V three-phase) or a
+      counterweight change with height? How much warmer is the top of the column than the bottom, with a top vent
+      (question 16)?
+    - **Service:** do the PM schedule, a visit's length or the service-contract price change with height, beyond
+      question 11's access to the top?
 
 ### 5. Their intake questions, answered
 | They will ask | Answer |
 |---|---|
-| Model and quantity | Shuttle XP 500, 2 units, 15 trays in total (slots per unit: see `notes/tray_plan.md`) |
-| Tray size and load | 2450 × 864 mm; heaviest tray load per the model about 236-500 kg; the HIP and a wire EDM are the heavy items **[to confirm]** |
+| Model and quantity | Shuttle XP 500 (Shuttle 250/500), 2 units, each 9,150 mm tall; 18 trays to start, 8 and 10 (slots per unit: see `notes/tray_plan.md`), with room for about 48 |
+| Tray size and load | 2450 × 864 mm; heaviest tray load per the model about 236-500 kg; the HIP and a wire EDM are the heavy items **[to confirm]**. A unit is about 4.0 t empty at 9,150 mm (*ours*), well under the 70 t unit capacity |
 | Product height | 727.5 mm standard; we need 856.5 mm (the 996 mm opening) |
-| Unit height | 3950 mm; ceiling at least 4.0 m **[to confirm the room]** |
-| What is stored | Instruments, mostly electric, not goods; a few (the powder store, 581 jars) on short trays |
+| Unit height | **9,150 mm (30 ft 0.2 in)**, on your 100 mm grid (9,050 mm if 30 ft is a cap). The room must be at least 9,170 mm. We plan a 36 ft (10.97 m) clear high bay: 1.82 m over a unit, and 31.5 ft to the sprinkler deflectors under NFPA 13's 18 in (33.0 ft under ESFR's 36 in) **[to confirm the building]**. The April 2026 quote was for 3,950 mm, under 13 ft |
+| What is stored | Instruments, mostly electric, not goods, on 12 powered trays; and six passive stores on short trays (1,506 powder jars in four racks, and two sample stores) |
 | Environment | Indoor, temperature-controlled; heat from instruments up to about 7 kW into the unit with everything on |
 | Hazards | Al fines as combustible dust (NFPA 484); sealed jars only; no HF |
 | Throughput | Low: a tray fetch every few minutes, not picks per hour |
 | Access | One robot opening per unit, plus a rear opening if available |
 | Software | Our own scheduler (Python) over an API; no WMS **[to confirm]** |
 | Power | 208 V three-phase **[to confirm the panel]** |
-| Floor and seismic | Concrete slab **[to confirm]**; Wasatch Front, seismic design category D-E likely **[to confirm with BYU Facilities]** |
-| Install | Delivered to Provo; rigging and installation itemised |
+| Floor and seismic | Concrete slab **[to confirm]**. At 9,150 mm, about 11 kN/m² (230 psf) under the fuller unit with 10 strong trays at 490 kg each, and 20 kN/m² (410 psf) with its column filled (*ours*). Wasatch Front, seismic design category D-E likely **[to confirm with BYU Facilities]** |
+| Install | Delivered to Provo; rigging and installation itemised. Erected under a 36 ft roof, with 1.82 m over each unit **[to confirm the building, its doors and the route in]** |
 
 ### 6. Draft email
 > **To:** Kardex Remstar US sales (web form, <https://www.kardex.com/en-us/company/get-in-touch>), copy Hoj Engineering
-> **Subject:** Budgetary quote: 2 × Shuttle XP 500, 2450 × 864 mm, 996 mm opening, robot loading, BYU (Provo, UT)
+> **Subject:** Budgetary quote: 2 × Shuttle 500 at 9,150 mm (30 ft), 2450 × 864 mm, 996 mm opening, robot loading, BYU (Provo, UT)
 >
 > Hello,
 >
-> The BYU Vertical Cloud Lab is planning two Shuttle XP 500 units (2450 × 864 mm trays, 15 trays, 3950 mm tall) to hold
-> laboratory instruments that a mobile robot loads at the opening. You quoted one earlier through Hoj Engineering
+> The BYU Vertical Cloud Lab is planning two Shuttle XP 500 (Shuttle 250/500) units, each 9,150 mm (30 ft) tall, with
+> 2450 × 864 mm trays: 18 trays to start (8 and 10), with room for about 48. They hold laboratory instruments that a
+> mobile robot loads at the opening, in a 36 ft clear high bay. You quoted one unit under 13 ft through Hoj Engineering
 > (April 2026). We would like a budgetary quote, list and academic, valid 90 days, for two, and answers to these:
-> 1. The tallest product height through the opening on the XP 500 (is the 996 mm opening orderable?) and on the Shuttle
+> 1. The price of a unit at 9,150 mm, and per 100 mm (or vertical foot) added or taken off and per extra tray, now and
+>    as a later change. The procedure and downtime to raise or lower a unit in service.
+> 2. The tallest product height through the opening on the XP 500 (is the 996 mm opening orderable?) and on the Shuttle
 >    700 and 1000.
-> 2. Full tray extraction at the front opening and at a rear opening on the XP 500; the extraction table size and the
+> 3. Full tray extraction at the front opening and at a rear opening on the XP 500; the extraction table size and the
 >    trolley's load.
-> 3. Point-load ratings (for example 250 kg on 0.47 m²), and a powered or docked tray at the opening.
-> 4. An I/O or fieldbus interface for a robot to read the shutter and tray state.
-> 5. On a 9.15 m (30 ft) unit in the US, the height our model now draws, how a technician reaches the drive, belts, sensors and top of the column (ladder or platforms, fall protection, rated anchors, riding the extractor, lift and floor needed), and where the drive cabinet and main switch are.
-> 6. A lockable main switch, a lift block and a suppression lockout; a fire-alarm input that stores and closes; suppression suited to aluminium powder; your consent to a hydrogen head, a top vent, an O₂ sensor, lift collector shoes and a second slot-wall window; and the sound level at 1 m.
-> 7. Whether the lift is counterweighted; your own lockout procedure, and who may enter the column; the clear floor your swinging service panel needs, and whether it can swing into an 800 mm gap between two units; whether the lift is earthed through its supply cable and a tray's bearing surfaces are bare metal; and what the shutter and the extractor do on a fire alarm and on a power failure.
+> 4. Point-load ratings (for example 250 kg on 0.47 m²), and a powered or docked tray at the opening.
+> 5. An I/O or fieldbus interface for a robot to read the shutter and tray state.
+> 6. At 9,150 mm: the unit's weight, the point loads under its feet and the slab it needs. The seismic anchorage for
+>    Provo, Utah (category D likely), and whether two units 800 mm apart need external supports. How the units ship and
+>    go in: the largest module, the door, lifts and days on site, and the top modules under the roof. The time from the
+>    top slot to the opening. And whether the drive, the supply, the temperature at the top or the service price change
+>    with height.
+> 7. On a 9.15 m (30 ft) unit in the US, how a technician reaches the drive, belts, sensors and top of the column (ladder or platforms, fall protection, rated anchors, riding the extractor, lift and floor needed), and where the drive cabinet and main switch are.
+> 8. A lockable main switch, a lift block and a suppression lockout; a fire-alarm input that stores and closes; suppression suited to aluminium powder; your consent to a hydrogen head, a top vent, an O₂ sensor, lift collector shoes and a second slot-wall window; and the sound level at 1 m.
+> 9. Whether the lift is counterweighted; your own lockout procedure, and who may enter the column; the clear floor your swinging service panel needs, and whether it can swing into an 800 mm gap between two units; whether the lift is earthed through its supply cable and a tray's bearing surfaces are bare metal; and what the shutter and the extractor do on a fire alarm and on a power failure.
 >
 > Please include the preventive-maintenance schedule, consumables and spares with prices, a service-contract price and
 > the response time to Provo, Utah. Our site answers are in the attached sheet. Thank you.
@@ -189,15 +274,32 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 - [The used XP 500 listing with a 996 mm opening](https://www.lagersysteme-paternoster.de/gebrauchte-lagertechnik/kardex-shuttle-xp500-3050x864-pos-89/), cited in the notes.
 - Issue #53 comments cited above.
 - Model check: [Kardex Shuttle page, current models](https://www.kardex.com/products/vertical-lift/kardex-shuttle) and [Kardex news, 30 January 2025, upgraded VLM with TIC](https://www.kardex.com/en/company/news/kardex-introduces-the-upgraded-vertical-lift-module) (2026-11-07, runner).
+- **The 9,150 mm configuration (2026-12-01, runner):**
+  - Kardex's cost guide, ["How Much Does a Vertical Lift Module Cost?"](https://www.kardex.com/en-us/blog/how-much-does-a-vertical-lift-module-cost) (dated 2025-12-11), for the price per vertical foot and the quotes on height.
+  - The height range, the room over a unit, raising a unit, the unit's weight and capacity, and seismic, all from PR #318's [`notes/kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bc3a756/vertical-lab/notes/kardex_height.md) and the sources it quotes. Those are Kardex's factsheet 8103-US-2112, the 2014 Shuttle XP brochure, the POF order sheets at StoreMoreStore, and Kardex's earthquake page.
+  - The trays and slots from [`notes/tray_plan.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bc3a756/vertical-lab/notes/tray_plan.md) (round 14) and `vlm.COLUMNS`.
+  - The 24 trays a unit from PR #344's slot rule (`facility/footprint.py` at [`a8c4d41`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/footprint.py), re-run at 9,150 mm).
+  - The building, the 1.82 m and the lights from [`safety/out/heights_recheck.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bc3a756/vertical-lab/safety/out/heights_recheck.md).
 
 ---
 
-## 2. Modula: Lift VLMs (MC50D, MC75D, MC1000D; Bay M and XL)
+## 2. Modula: Lift VLMs (9,100 or 9,300 mm; MC50D, MC75D, MC1000D; Bay M and XL)
 
 ### 1. What we'd buy
 - **Maker and model:** Modula Lift, **two units**; tray types **MC50D (500 kg), MC75D (750 kg) and MC1000D (990 kg)**,
   2,500 × 857 mm; **Bay M (895 mm)** or **Bay XL (1,295 mm)** of product height, against Bay S (695 mm) in the April 2026 quote
   (`notes/lab_r8.md`, "Modula's taller bays").
+- **Height: about 9.15 m, to match the Kardex units (section 1).** Modula builds in 200 mm steps from 3,300 mm, so the
+  nearest are **9,100 mm (29 ft 10 in) or 9,300 mm (30 ft 6 in)** (*ours*, from the catalogue's steps;
+  `safety/working-at-height.md` §2).
+  - Under the 36 ft (10.97 m) roof both fit. 9,300 mm needs 32.0 ft to the sprinkler deflectors under NFPA 13's 18 in,
+    or 33.5 ft under ESFR's 36 in (*ours*).
+  - Modula publishes no clearance over a unit.
+  - The April 2026 quote was for one unit under #53's 13 ft.
+- **Trays:** the same **18 to start** (8 and 10; section 1), with room for more. How many of our trays a 9,100 or
+  9,300 mm Lift holds is Modula's to say: PR #344's slot rule is for Kardex's columns.
+- **Price:** the April 2026 quote was $118,000 for one unit under 13 ft (#53). Modula publishes no price per foot;
+  ask for the price per 200 mm module.
 - **Role:** the alternative to Kardex. A taller bay would fit the Lasefinity Fusion X and the Parker Balston generator
   (Bay M), and the Sharebot MetalONE and Kings 3D DiMetal-100 (Bay XL).
 - **Options to ask:** Modula's **Robot Interface** (anthropomorphic robots) and **AMR integration**, Modula
@@ -205,12 +307,21 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 - **Model check (2026-11-07):** **current**. Modula's September 2025 US Lift catalogue still lists the MC50D, MC75D and MC1000D (500, 750 and 990 kg, 857 mm deep) and Bay S, M and XL (695, 895 and 1,295 mm). It gives the MC1000D tray as 2,460 mm wide, not 2,500, and the unit footprint as 2,917 × 3,165 mm with an internal bay. (<https://modula.us/wp-content/uploads/2025/11/USA_MODULA_CAT-LIFT_SEPT2025_WEB.pdf>)
 
 ### 2. Published specs
+- **Height and capacity** (US Lift catalogue, September 2025, read 2026-12-01):
+  - Unit heights "from 10’10” (3,300 mm) to 68’11” (21,000 mm)", in a "UNIT HEIGHT INCREMENT" of "7.87” (200 mm)".
+  - "GROSS TOTAL PAYLOAD up to 200,000 lbs (90,000 kg) depending on the configuration".
+  - Throughput "up to 120 trays/hr".
+  - Tray positions adjust in 25 mm steps.
+  - On a later change: "The height can be modified and adjusted to optimize the unit for the ceiling height by adding
+    or removing modules".
+  - The MC75D and MC1000D footprint with an internal bay is 2,917 × 3,165 mm.
 - **Trays:** 500, 750, 990 kg at 2,500 × 857 mm; Bay S, M, XL = 695, 895, 1,295 mm (Modula's brochure, found by
   Sterling, PR #318 2026-11-04). Tray fitting to Kardex's 2450 × 864 mm is open.
 - **Software and interfaces:** Modula WMS packages, Modula Web Analytics (remote support), **OPC-UA Telemetry**,
   a **Robot Interface** and an **AMR** page on modula.us (page list fetched via Pi, 2026-11-07).
 - **Made in the USA:** Franklin, Ohio and Lewiston, Maine production facilities.
-- Power, weight and footprint: **not published** on the pages read.
+- Power, the unit's own weight and a floor or seismic specification: **not published** on the pages read. The
+  footprint is above.
 
 ### 3. Contact
 - **Email:** `info.usa@modula.com` (a mailto link on the contact page) (verified: <https://modula.us/contact/> (the old `/contact-us/` redirects there), maker's page, read in **headed Chromium on the stream-cam Pi**, 2026-11-07 22:44 UTC, past the Cloudflare block that stopped the runner, curl and headless Chromium).
@@ -234,31 +345,50 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 4. The **Robot Interface** and **AMR Integration** pages: what does the robot's controller see (shutter, tray position,
    a door actuator)?
 5. A **powered tray** at the opening (Modula Lift tray options), the dock windows in the column walls, and heat limits.
-6. **Point loads** of the 750/990 kg trays; weight and footprint; floor loading.
+6. **Point loads** of the 750/990 kg trays; weight and footprint; floor loading (details for the 9.15 m unit in question 10).
 7. Software: which of the WMS packages is the lightest, and the API or **OPC-UA** nodes for a Python scheduler (the
    question in #53: "what software do we want to run the machine").
 8. PM schedule, consumables, spares, service contract price, Utah response time.
 9. **Reaching the top of a unit (safety batch, 2026-12-01).** On a Modula Lift of about 9.15 m (30 ft) in the US (9,100 or 9,300 mm in Modula's 200 mm steps): how a technician reaches the drive (a Bonfiglioli gearmotor, brake and inverter), the belts and the top of the column; ladders or platforms, fall protection and rated anchors; whether anyone rides the extractor; and the floor a lift needs. The answer is a selection criterion (`safety/working-at-height.md` §2). And the sound level at 1 m.
+10. **The 9.15 m configuration (2026-12-01).** The same questions as Kardex's question 17:
+    - **Height:** 9,100 or 9,300 mm, and which Modula would advise under a 36 ft roof. What clearance does a unit need
+      over it?
+    - **Trays and price:** how many trays of our heights (slots 150-900 mm tall) each height holds. The price at that
+      height, per 200 mm module (or vertical foot) added or taken off, and per extra tray.
+    - **Load and seismic:** the unit's weight, the point loads and the slab. Seismic anchorage for Provo (category D,
+      per PR #344; to confirm), and two units 800 mm apart.
+    - **Delivery and installation:** the largest module, the door, the lifts and the days on site. And the price and
+      downtime of adding or removing modules later, which the catalogue offers.
+    - **Speed, drive, heat and service:** the delivery time from the top tray; and whether the drive, the supply, the
+      temperature at the top or the service price change with height.
 
 ### 5. Their intake questions, answered
-As Kardex (section 1), plus: **tray type** MC75D or MC1000D (the HIP and the Aconity MIDI exceed even 990 kg); **bay**
-M or XL; **number of units** 2; **WMS** minimal, our own scheduler over OPC-UA **[to confirm]**; **robot** UR10e on a MiR250
-at the opening; **power** per `lab_answers.md`.
+As Kardex (section 1), plus: **height** about 9.15 m, so 9,100 or 9,300 mm in your steps, in a 36 ft clear high bay
+**[to confirm the building]**; **trays** 18 to start, with room for more; **tray type** MC75D or MC1000D (the HIP and
+the Aconity MIDI exceed even 990 kg); **bay** M or XL; **number of units** 2; **WMS** minimal, our own scheduler over
+OPC-UA **[to confirm]**; **robot** UR10e on a MiR250 at the opening; **power** per `lab_answers.md`.
 
 ### 6. Draft email
 > **To:** `info.usa@modula.com`; copy Outsource Equipment
-> **Subject:** Budgetary re-quote: 2 × Modula Lift, Bay M or XL, MC75D/MC1000D, robot loading, BYU (Provo, UT)
+> **Subject:** Budgetary re-quote: 2 × Modula Lift at 9,100 or 9,300 mm (30 ft), Bay M or XL, MC75D/MC1000D, robot loading, BYU (Provo, UT)
 >
 > Hello,
 >
-> We received a Modula quote in April 2026 through Outsource Equipment (Bay S, 695 mm). Our instruments are taller: please
-> quote **two Modula Lifts with Bay M (895 mm) and Bay XL (1,295 mm)**, MC75D or MC1000D trays, a robot loading opening, and
-> a rear opening if possible, as a budgetary list and academic price valid 90 days. Please tell us:
+> We received a Modula quote in April 2026 through Outsource Equipment (one unit under 13 ft, Bay S, 695 mm). Our
+> instruments are taller, and we now plan 30 ft units in a 36 ft clear high bay. Please quote **two Modula Lifts of
+> 9,100 or 9,300 mm, with Bay M (895 mm) and Bay XL (1,295 mm)**, MC75D or MC1000D trays, 18 trays to start, a robot
+> loading opening, and a rear opening if possible, as a budgetary list and academic price valid 90 days. Please tell us:
 > 1. Whether the trays can follow a 2450 × 864 mm layout, and the point-load ratings.
 > 2. What the Robot Interface and AMR Integration options give a UR10e/MiR250 pair: shutter and tray status, door actuation.
 > 3. A powered tray at the opening, and the OPC-UA data a Python scheduler can read.
-> 4. Weight, footprint and the electrical supply.
+> 4. Weight at that height, footprint and the electrical supply.
 > 5. On a unit of about 9.15 m (30 ft) in the US, how a technician reaches the drive, belts and top of the column (ladder or platforms, fall protection, anchors, riding the extractor, lift floor), and the sound level at 1 m.
+> 6. Which of the two heights you'd advise, the clearance over a unit, and how many trays of our heights it holds. The
+>    price per 200 mm module (or vertical foot) and per extra tray, and the price and downtime of adding or removing
+>    modules later.
+> 7. The point loads and slab; seismic anchorage for Provo, Utah, for two units 800 mm apart; how the units ship and
+>    go in (the largest module, the door, lifts and days on site); the delivery time from the top tray; and whether
+>    the drive, the temperature at the top or the service price change with height.
 >
 > Please include the PM schedule, consumables and spares with prices, a service-contract price and the response time to
 > Provo, Utah. Thank you.
@@ -270,6 +400,7 @@ at the opening; **power** per `lab_answers.md`.
 - [Modula's government capability statement](https://modula.us/wp-content/uploads/2021/04/Modula-Inc-Government-Capability-Statement.pdf), downloaded 2026-11-07 (200) but the PDF text could not be extracted here, so nothing in it is relied on.
 - `notes/lab_r8.md`; issue #53 comments.
 - Model check: [Modula Lift US catalogue, September 2025](https://modula.us/wp-content/uploads/2025/11/USA_MODULA_CAT-LIFT_SEPT2025_WEB.pdf) (2026-11-07, runner; the PDF downloaded although modula.us pages give a Cloudflare challenge).
+- The 9.15 m configuration: the same catalogue, downloaded again on 2026-12-01 from the runner and read for its height range, height step, gross payload, throughput and footprint (page 2 and the MC table). The 9,100 and 9,300 mm heights are *ours*, from its steps, as in `safety/working-at-height.md` §2.
 
 ---
 
@@ -278,7 +409,13 @@ at the opening; **power** per `lab_answers.md`.
 ### 1. What we'd buy
 One or two used Shuttle XP 500 (or equivalent) units, trays about 2450 × 864 mm, ideally with a tall opening. #53 records two
 used units from Outsource Equipment (on behalf of Vertical Storage USA) at $110,000 and $120,000, "far too large for us" (comment
-4165070381), and four earlier ones that are gone.
+4165070381), and four earlier ones that are gone. #53 was looking for units under 13 ft (3,950 mm). The lab now plans 9,150 mm
+(section 1), so a used unit should be that tall, or able to be built up to it.
+- **The two "far too large" units:** #53 doesn't say whether they were too tall or too wide. If it was height, they may suit a
+  36 ft building now. Ask Outsource Equipment for their heights and tray sizes.
+- **Building a used unit up:** Kardex's 2014 brochure says a Shuttle's height "can be modified quickly and easily", and a dealer
+  writes "(height Kardex is adjustable to available height)" (`notes/kardex_height.md`). So a shorter unit may be raised
+  with new modules, and a taller one lowered. The cost, and whether Kardex US would do it on an imported unit, are open.
 - **Model check (2026-11-07):** n/a: dealers, not a model. The used units are the Shuttle XP 500 of section 1, which Kardex now lists as the Kardex Shuttle 250/500.
 
 ### 2. Specs and prices found
@@ -301,20 +438,23 @@ in these asks (`build_our_own_vlm.md` prices them as estimates).
   (California) sells new VLMs (unverified: not fetched). For a used Kardex unit in Utah, **Hoj Innovations** (Salt Lake City, 801-266-8881, `inquiry@hoj.net`; verified: <https://hoj.net/pages/contact-us>, 2026-11-07) services Kardex systems and may know of units; ask.
 
 ### 4. Open questions
-Year, tray count and **tray load**, the **opening height** (996 mm?), controller and software version and whether it is supported,
+The unit's **height** and how many modules it has, and whether it can be built up to (or down to) **9,150 mm**. Year, tray count and
+**tray load**, the **opening height** (996 mm?), controller and software version and whether it is supported,
 service history, **voltage** (400 V three-phase vs 208 V), **EN to US** conversion, whether Kardex US will **service** a unit imported from
-Europe, and whether the seller dismantles and loads.
+Europe, and re-erect or raise it, and whether the seller dismantles and loads.
 
 ### 5. Their intake questions, answered
-Pickup or delivery to Provo, UT; **[to confirm]** whether the lab has a forklift or crane and a dock; ceiling at least 4.0 m; purchase
+Pickup or delivery to Provo, UT; **[to confirm]** whether the lab has a forklift or crane and a dock; a 36 ft (10.97 m) clear high bay,
+so a unit up to 9,150 mm (the room must be the unit's height plus 20 mm) **[to confirm the building]**; purchase
 by BYU purchase order; payment terms **[to confirm]**.
 
 ### 6. Draft email
-> **Subject:** Enquiry: Kardex Shuttle XP 500, 2450 × 864 mm, tall opening, shipping to Utah, USA
+> **Subject:** Enquiry: Kardex Shuttle XP 500, 2450 × 864 mm, tall opening, up to 9,150 mm, shipping to Utah, USA
 >
 > Hello, we are a university laboratory (BYU, Provo, Utah, USA) looking for one or two Shuttle XP 500 units with 2450 × 864 mm
-> trays, an opening of about 996 mm and full-extraction trays if available. For your unit: the year, tray count and load, the
-> opening height, the voltage, the service history and the price dismantled and loaded; and whether it can be inspected under power.
+> trays, an opening of about 996 mm and full-extraction trays if available. We plan units 9,150 mm (30 ft) tall and would raise a
+> shorter one. For your unit: its height and number of modules, the year, tray count and load, the opening height, the voltage,
+> the service history and the price dismantled and loaded; and whether it can be inspected under power.
 > We would ship to Utah and re-commission with a US Kardex service engineer. Thank you. [name, email **[to confirm]**]
 
 ### 7. Sources (2026-11-07 UTC, search snippets, not fetched)
