@@ -2010,3 +2010,14 @@ Every planned product was checked against the maker's pages, or distributors and
 - **To choose, not looked up:** the plumbing and fire-alarm contractors, the arc-flash engineer and the electrical fit-out, a hood certifier, an ESD-floor installer and a CIH.
 
 **No price was found** for: the Ruwac NA 35, the Fike/RICO Ventex ESI DN100 valve (a float valve, not a flap valve), the A&D AD-1683 ionizer, the VESDA Sensepoint XCL (quote only), the restrictive flow orifice, a Meltric plug for 32 A, a metal scoop for the Super D pails, and the transformers and panelboards.
+
+**The 9.15 m Shuttles (2026-12-01).** Sections 1-3 now quote the model's height, 9,150 mm in a 36 ft high bay, as the
+safety sections already did. 3,950 mm is kept only where a line is about the earlier rounds or the April 2026 quotes.
+What neither maker publishes for that height:
+- **A price,** beyond Kardex's "$6,000 - $8,000 per vertical foot, as a starting point".
+- **The floor and installation:** a slab specification, the unit's weight at that height, and how the units are
+  shipped and erected under a roof.
+- **Changing the height later:** the procedure, cost and downtime of raising or lowering a unit.
+- **Speed:** the delivery time from the top of a 30 ft column.
+
+Kardex's question 17 and Modula's question 10 ask for them.
