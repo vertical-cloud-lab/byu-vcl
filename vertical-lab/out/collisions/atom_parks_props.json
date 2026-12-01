@@ -25,21 +25,21 @@
    "park": "atom_crucible.MIR2_AT",
    "model_xy_yaw": [
     -960.0,
-    -340.0,
+    -440.0,
     90.0
    ],
    "world_box": [
     -5025,
-    -2440,
+    -2540,
     -4445,
-    -1640
+    -1740
    ],
    "nearest": "repowder b570",
-   "gap_mm": 10,
+   "gap_mm": 110,
    "next": "kits, rePowder",
-   "next_gap_mm": 165,
+   "next_gap_mm": 230,
    "nearest_below_cabinet": "repowder b570",
-   "gap_below_cabinet_mm": 10
+   "gap_below_cabinet_mm": 110
   },
   {
    "park": "atom_container.A_LEFT",

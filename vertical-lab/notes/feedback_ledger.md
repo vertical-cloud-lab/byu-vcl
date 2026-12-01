@@ -314,3 +314,18 @@ The check: [#371, 2026-11-26](https://github.com/vertical-cloud-lab/byu-vcl/pull
 | #374, #379: their clips predate the merges; the control box through the Class D unit | ✅ re-rendered; the box goes on before the cabinet |
 | #376 names, #377 colours need a decision | 🟡 #377's blue and orange (okayed 2026-11-22) at the powder point; the neutral for "ours" not done (needs ~40 min of video re-rendered); #376 waits for a decision |
 | README overstates where the merged PRs appear | ✅ corrected |
+
+### Dec 1: "round 19: finish the safety batch's last pieces" (round 19)
+
+The request: [PR #318, 2026-12-01](https://github.com/vertical-cloud-lab/byu-vcl/pull/318), from round 18's summary, PR
+#489's comment and PR #331's per-tray pass. Details: [`round19.md`](round19.md).
+
+| Point | Status |
+|---|---|
+| `lab_props` in `atom_base.build`; the turnaround's eight clips drawn again, its MiR parks checked against the props | ✅ the props round the rePowder (the vacuum clip less the powder point, which its own station stands in for); all eight at 0 arm and 0 moving-part frames; the parks measured in plan (`atom_parks_check.py`): the crucible clips' MiR250 2 stood 10 mm from the rePowder's B570, moved 100 mm forward and both clips drawn again |
+| The same for floor cleaning, ICP-MS, the machining cell and the scale-up, wherever the lab's floor is in frame | ✅ floor cleaning (the person's clip, and the night pass's floor model: 51 spots, 40 studs, 85 min), the machining cell (its AirGradient on the fence); 💬 ICP-MS and the scale-up stand on studio floors of their own, so no lab prop is in their frame |
+| Chapter 5's GIF is still round 15's | ✅ from round 18's render, cut from its video |
+| PR #489: the 3,000 ft² SDS station in the gas bank's run; exit W's leaf over the grade-level door; `visitors.tsv`'s gallery glass | ✅ all three, and a fourth the new check found (the gas bank's first cylinder in the door's opening); `safety/small_layout_check.py`; #318's own checks re-run unchanged |
+| Hydrogen heads: one count per layout | ✅ 5 / 7 / 9, the glovebox's head firm; `safety/handoffs.md`'s round-19 block for #344, #489 and #331 |
+| PR #331: the GXT5s' N bundles; Eaton's 9PX3000RTN-L against tray D; 28 cameras; Kardex question 7 and the 75 mm stroke | ✅ all four |
+| The long-form rebuilt, unlisted, what it supersedes; #390's table | see the README's round-19 section |
