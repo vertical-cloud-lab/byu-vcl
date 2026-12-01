@@ -77,7 +77,7 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
 | Building (ours) | What it holds | What goes elsewhere, or is left out | Service to ask for (from `needs.md`) |
 |---|---|---|---|
 | **About 3,000 ft²** (74 × 41 ft in the figure) | Round 11's floor, with gas and powder cabinets, an eyewash, panels and the chiller along one wall | The EOS and the Meltio cell. Offices, receiving and the workshop, on campus. A powder room: stock stays in cabinets and the jar store under the code's limits (below) | about 270 A at 480 V (about 600 A at 208 V), with PR #318's safety equipment |
-| **About 6,000 ft²** (100 × 60 ft) | Adds the EOS and the Meltio cell, a 440 ft² powder room on an outside wall, a plant room (chiller, air, N₂, the 400 V transformer), receiving behind a grade-level door, a control room, a workshop and staging | Offices | about 390 A at 480 V |
+| **About 6,000 ft²** (100 × 60 ft) | Adds the EOS and the Meltio cell, a 440 ft² powder room on an outside wall, a plant room (chiller, air, N₂, both transformers, the gas bank and the showers' water heater), receiving behind a grade-level door, a control room, a workshop and staging | Offices | about 390 A at 480 V |
 | **About 10,000 ft²** (125 × 80 ft) | The same, with bigger powder and plant rooms, a small office, and the 50 ft array: eight 15.15 m Shuttles, 352 trays, 956 ft² under 51-53 ft clear. Under 36 ft, 13 units of 10.45 m hold the same trays in 1,672 ft², or 15 at #318's own 9.15 m in 1,911 ft² | Most offices | about 390 A plus the array. The eight Shuttles alone are up to 69 kVA (8.6 kVA each); the trays' draw isn't in `needs.md`. Ask for 600 A (ours) |
 | Ten a day | Doesn't fit. Its lab floor alone is 7,500-9,500 ft², and `needs.md` puts the building at 20,000-25,000 ft² | | about 640 A, ask for 800 A |
 
@@ -132,6 +132,12 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   - **The 18 in in the height table assumes sprinklers.** Without them a unit could go a little taller, but the fire
     marshal may treat a tall Shuttle as high-piled storage (IFC Chapter 32), which brings fire protection of its own.
     A question for draft 10.
+  - **PR #318's safety docs lean towards sprinklers anyway** (2026-12-01). An H room can't be unsprinklered (the
+    IBC's travel-distance table has no unsprinklered H-2 or H-3), NFPA 45 expects every new lab to be sprinklered, and
+    the IFC's Chapter 38 route for higher-education labs needs the building sprinklered throughout
+    ([`flammable-corrosive-storage.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/flammable-corrosive-storage.md),
+    [`egress-and-emergency-info.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/egress-and-emergency-info.md)).
+    So an unsprinklered unit may have to be sprinklered for the lab, at the landlord's cost or ours.
 - **Neighbours.** Most small units are in multi-tenant buildings, sharing walls, a roof and a sprinkler system. The
   landlord's insurance and the other leases may limit hazardous materials. An end unit gives the outside wall a powder
   room needs (25 % of its perimeter) and a place for the argon pad.
@@ -142,7 +148,7 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   [`needs.md` §4](needs.md#4-water-and-other-liquids)).
   - **Three plumbed shower and eyewash units** on the lab floor, at the hood and at each end, fed from a dedicated
     120 gal tempered-water heater (18 kW at 480 V). One shower runs 20 gpm for 15 minutes.
-  - **One or two hand-wash sinks** (below), each with its own 4 gal heater.
+  - **One to three hand-wash sinks** (below), each with its own 4 gal heater.
   - **A floor drain under each shower** and a drain at each sink, trenched to the sanitary line. ANSI doesn't ask for
     the shower drains, and whether EHS wants floor drains near powder at all is open. Where the slab can't be cut, a
     gray-water pump under a sink is the fallback for the sinks.
@@ -152,21 +158,43 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   microbulk. A 1,500 L tank sits on a 7 × 7 ft pad, at least 5 ft from lot lines and 10 ft from exits and air intakes
   ([README](README.md#codes-that-decide-the-building)). In a multi-tenant park that means the truck court, with the
   landlord's consent.
-- **What PR #318's safety docs add in each layout** (2026-12-01; each item's position, in feet in this page's frame,
-  is in [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety/placements)):
+- **What PR #318's safety docs add in each layout** (2026-12-01, as settled at `66ca58e`). Positions are in
+  [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/66ca58e/vertical-lab/safety/placements):
+  in feet in this page's frame for the break room, the SDS stations and the larger layouts' gas bank, and elsewhere in
+  mm in #318's scene, or by room.
 
   | | About 3,000 ft² | About 6,000 ft² | About 10,000 ft² |
   |---|---|---|---|
   | **Personnel exits** | two recommended, one at each end of the aisle; one is allowed if every point is within 75-100 ft of it | two required (about 60 occupants by the code's arithmetic) | two required (about 100); a third by the control room is worth having |
   | **Powder room, if it's an H room** | none | 440 ft²: one door works if the room is about 30 × 15 ft | 1,008 ft²: two exit-access doors, or a smaller room |
-  | **Hand-wash sinks** | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
+  | **Hand-wash sinks** (at any size, one more at receiving if its door is an everyday way out) | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
   | **Break room, 100-170 ft²** | not on the floor: take a unit with a built office | the west end of "control room, lockers" (137 ft²) | the north-west corner of "control room, offices" (168 ft²) |
-  | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | the control room moves to the west end, or a corridor there is glazed; a viewing bay behind the EDM | the same |
-  | **Gas bank** | at the west end of the north row, just inside the west door | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
-  | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution | the same; panic hardware on its door at 800 A or more |
+  | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | a gallery at the west end, its glass beside the west exit rather than across the aisle's end, since an exit can't lead out through a gallery room: the control room moves there, or a corridor is glazed; a viewing bay behind the EDM | the same; the array's high bay needs its own window if it is to be seen |
+  | **Gas bank** | at the west end of the north row, just inside the west door | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner, with its own O₂ monitor; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
+  | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution; panic hardware on its door at 800 A or more | the same, in "plant and electrical" |
   | **The lift for ceiling work** | rented for each job, with nowhere to park | a 2.4 × 3.6 m bay in receiving, with a 120 V GFCI receptacle | the same |
   | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
   | **Hydrogen heads at the roof deck** | 4-5 | 6-7 | 8-9 |
+
+- **What else PR #318's safety docs say about these layouts** (`66ca58e`):
+  - **At 3,000 ft²:**
+    - whether one exit is enough is a question for the fire marshal (question 1 in
+      [`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md#for-the-fire-marshal-and-the-city));
+    - the floor is too small for a hot-work area;
+    - the compressor and chiller share the lab room, so they should be quiet ones;
+    - the ICP-MS's dewar, emptied, could take the floor's bottom 2 m to 16.2 % O₂ (*ours* there;
+      [`gas-cylinders.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/gas-cylinders.md)).
+      Its O₂ monitor is already planned.
+  - **New exit doors** through a tilt-up panel need a structural engineer (not priced;
+    [`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/egress-and-emergency-info.md)).
+    In this page's 6,000 and 10,000 ft² layouts the plant room closes the aisle's east end, so the second exit would go
+    in the south wall instead (*ours*).
+  - **Outside each building:** the wet dust collector, on the exterior wall by the powder room unless it is listed
+    for indoor use ($20,000-30,000), and spark-resistant roof fans or a duct from the joist bays for hydrogen
+    ($5,000-30,000).
+  - **The array at 10,000 ft²** is not in #318's bill: aspirating hydrogen detection at $15,000 a detector, one per
+    3-4 units (two or three for its eight, *ours*), and padlockable switches on its 352 trays ($88,000-141,000)
+    ([`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md)).
 
 ## 2. Closer to Provo
 

@@ -26,7 +26,7 @@
    ],
    "rooms_ft2": {
     "powder room (outside wall; H room if over the limits)": 440,
-    "plant: chiller, air, N$_2$, 400 V transformer": 360,
+    "plant: chiller, air, N$_2$, transformers, gas bank, water heater": 360,
     "receiving": 400,
     "control room, lockers": 388,
     "workshop": 274,
@@ -45,7 +45,7 @@
    ],
    "rooms_ft2": {
     "powder room (outside wall)": 1008,
-    "plant and electrical": 1050,
+    "plant and electrical: transformers, gas bank, water heater": 1050,
     "control room, offices": 840,
     "workshop": 720,
     "receiving and staging": 840
