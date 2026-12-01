@@ -15,6 +15,24 @@ The code is [`point_of_use.py`](../point_of_use.py) (the hazards, the placements
 (the figures). The numbers are in [`out/point_of_use.json`](../out/point_of_use.json). Prices were read on public pages
 on 2026-12-01. Nothing was ordered and nobody was contacted.
 
+**Round 17 (2026-12-01): the safety batch.** Seventeen more topics (PRs #470-#487) merged after this one, and the
+lab now folds all of them into one layout ([`../point_of_use_batch.py`](../point_of_use_batch.py), drawn with this
+file's props by `floor_parts`) and one bill ([`../safety/README.md`](../safety/README.md)). What changed for the items
+here:
+- **The chemical spill kit** behind the hood is the one acid and caustic kit for the hood and the cabinets (#482 and
+  #486 drew more). It stands in the chemical corner behind the hood at (410, -9300), between #482's flammable and
+  corrosives cabinets, which moved there out of #481's chargers' 3 ft.
+- **The two sinks** are #473's S1 (the people's door) and the floor's powder-boundary sink, fitted out as #473 says:
+  a 4 gal point-of-use heater each, touch-free soap and towels, a step can. The drench hoses stay.
+- **The e-stops** at the aisle's ends carry #481's EPO stations on the same post.
+- **The people's door** is also #475's visitors' door, at the west end of its railed viewing bay.
+- **Fire blankets:** #478 puts one, with a hydrogel burn kit, on each hot station's B570 post, which supersedes "no fire
+  blankets" below. This file's burn kit on the clean-side board stays.
+- **Visitors' PPE** is #475's station (reusable coats, conductive shoe covers), in place of the disposable coats and
+  the six over-the-glasses specs here.
+- **A fourth ABC unit** (#481, for the MiR chargers, IFC 309.5) hangs on the hood's back. NFPA 10's walks here still
+  need no other.
+
 ## Short answer
 
 - **Distance alone wasn't the problem.** The fume hood's G1902 is within ANSI's 10 s walk (16.8 m) of every place people

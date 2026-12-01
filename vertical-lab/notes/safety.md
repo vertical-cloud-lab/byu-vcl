@@ -250,6 +250,12 @@ The JSONs are `out/collisions/<clip>_classd.json` and `<clip>_noclassd.json`. Ch
 
 ## The bill (out/safety.json, "bom")
 
+These are #379's units alone. Since round 17 (2026-12-01) one combined bill covers them, #452's and the 17-topic batch,
+de-duplicated: [`../safety/README.md`](../safety/README.md#the-combined-bill). For #318's floor it comes to $484,740
+one-time ($374,256-598,955) and $26,057 a year ($18,981-33,094), midpoints. $82,294 and $300 a year of that were already
+in PR #318's bills before the batch, this table among them, and $402,446 and $25,757 a year are new. PR #344's building
+rooms add $20,407 and $546 a year.
+
 | Item | Qty | Each | Source |
 | --- | --- | --- | --- |
 | Amerex B570, 30 lb Class D, with its wall hook | 9 (7 fixed, 2 on MiRs) | $958.01 | Grainger 8C249 (DAL #126) |
