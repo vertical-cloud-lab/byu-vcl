@@ -113,9 +113,9 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
   regulator box sits at the shelf's north end in both, and a bench vise and a drawer cabinet at the north end of the
   east bench. The earlier model had it east–west with the shelf on one side. A blue two-drawer cabinet with a bag of
   gloves on it stands at its north-east corner, a second one in the PiPER corner.
-- **Between the enclosure and door 154-2** the frames show about 0.7 m of block wall with two disconnect switches
-  (t0217). That fits open question 4's photos rather than the 1.8 m the plan's door position leaves, but nothing
-  in the walk measures it, so the model keeps the plan.
+- **Between the enclosure and door 154-2** the frames show roughly 0.8–1 m of block wall: room for three disconnect
+  switches above two small bins (t0217, t0229, t0233). That fits open question 4's photos rather than the 1.8 m the
+  plan's door position leaves, but nothing in the walk measures it, so the model keeps the plan.
 
 ## The phones' intrinsics, and how far the distances can be trusted
 

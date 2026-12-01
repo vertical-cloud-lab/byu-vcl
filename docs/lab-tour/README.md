@@ -134,7 +134,7 @@ the machine yet, so they aren't drawn.
 
 ## Open questions (a quick look in the room would settle them)
 
-**Update, 1 December: the second two-phone walk answers 1, 2, 3 (the AirGradient) and 5** ([`populate/README.md`](populate/README.md#what-the-walk-settled)). The doser is on the prep table inside the enclosure; the "table" under the whiteboard is two black-top benches on open wood shelves; the AirGradient sits on the heat exchanger; and the H2D is in CB154, beside the PiPER cell. For 4, the frames show about 0.7 m of block wall between the enclosure and door 154-2, which agrees with the October photos rather than the plan. The scene in `scene/lab.js` still draws the earlier answers; `scene/populate.html` draws the new ones.
+**Update, 1 December: the second two-phone walk answers 1, 2, 3 (the AirGradient) and 5** ([`populate/README.md`](populate/README.md#what-the-walk-settled)). The doser is on the prep table inside the enclosure; the "table" under the whiteboard is two black-top benches on open wood shelves; the AirGradient sits on the heat exchanger; and the H2D is in CB154, beside the PiPER cell. For 4, the frames show roughly 0.8–1 m of block wall between the enclosure and door 154-2, which agrees with the October photos rather than the plan. The scene in `scene/lab.js` still draws the earlier answers; `scene/populate.html` draws the new ones.
 
 1. **Which side of the enclosure's steel is the powder doser on?** From 10-26 it stands on a white top against
    galvanized sheet. It is drawn on the prep table inside; a white table against the outside of a face is the
