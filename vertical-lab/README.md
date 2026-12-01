@@ -39,6 +39,7 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
     rail with nothing under it).
   - **Not ICP-MS or the scale-up:** both stand on studio floors of their own (the ICP-MS station has no place on the
     floor yet; the scale-up stands the EOS, the Meltio cell and the DED in a row), so no lab prop is in their frame.
+  - **The machining cell's MiR250 route,** never animated, swept in plan against the props ([`mcell_route_check.py`](mcell_route_check.py)): clear of every prop, the nearest 590 mm.
   - **Chapter 5's GIF** is round 18's render, cut from its video (it was round 15's).
 - **PR #489's clashes on the 3,000 ft² west wall, fixed** ([`safety/small_layout_check.py`](safety/small_layout_check.py)):
   exit W moves south (its leaf 12.0-15.0 ft, 1 ft of wall from the 14 ft grade-level door, its pull station, phone,

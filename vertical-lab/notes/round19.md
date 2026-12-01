@@ -114,6 +114,17 @@ MiR250 docks to without markers. It parks 100 mm further forward (y -340 to -440
 both crucible clips were drawn again, each still at 0 frames. `PARK['left']`, 10 mm from the B570's flag sign at
 1.85-2.07 m (118 mm at body height), is used by no clip now.
 
+### The machining cell's route
+
+Round 16 left the cell's MiR250 route (from the aisle down the row's west end, then along the corridor behind the row
+to its dock; `machining.FLOOR`) neither animated nor audited, and the safety batch put props on that floor since.
+[`../mcell_route_check.py`](../mcell_route_check.py) sweeps it in plan (the unit's half-width along each leg, a turn on
+the spot at each end and at the corner) against every floor prop below the unit's cabinet top, the machines and the
+target posts ([`../out/collisions/mcell_route_props.json`](../out/collisions/mcell_route_props.json)): it clears every
+prop, the nearest the EOS's landing plate at 590 mm and the battery pail at 744 mm; the nearest machine is the
+68FM-100 at 500 mm. Only its own target post comes close, 8 mm, if the unit turns on the spot at the dock rather than
+backing in.
+
 ## 2. PR #489's clashes on the 3,000 ft² west wall
 
 PR #489 put #318's floor into `facility/small_footprint.py`'s 3,000 ft² building (74 x 41 ft, Shuttle 1's centre at
