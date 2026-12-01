@@ -39,7 +39,8 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
     rail with nothing under it).
   - **Not ICP-MS or the scale-up:** both stand on studio floors of their own (the ICP-MS station has no place on the
     floor yet; the scale-up stands the EOS, the Meltio cell and the DED in a row), so no lab prop is in their frame.
-  - **The machining cell's MiR250 route,** never animated, swept in plan against the props ([`mcell_route_check.py`](mcell_route_check.py)): clear of every prop, the nearest 590 mm.
+  - **The machining cell's MiR250 route,** never animated, swept in plan against the props
+    ([`mcell_route_check.py`](mcell_route_check.py)): clear of every prop, the nearest 590 mm.
   - **Chapter 5's GIF** is round 18's render, cut from its video (it was round 15's).
 - **PR #489's clashes on the 3,000 ft² west wall, fixed** ([`safety/small_layout_check.py`](safety/small_layout_check.py)):
   exit W moves south (its leaf 12.0-15.0 ft, 1 ft of wall from the 14 ft grade-level door, its pull station, phone,
@@ -59,7 +60,9 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
 - **The highlight (#390):** its branch is untouched; [`safety/handoffs.md`](safety/handoffs.md#pr-390-the-highlight)
   gives each shot's time in this long-form ([`r19_highlight_map.py`](r19_highlight_map.py)).
 
-Round 18's video against this round's render, the same moment ([`r19_compare.py`](r19_compare.py)): [the latch clip](out/r19_compare_atom_latch.png), [floor cleaning](out/r19_compare_floor_clean_people.png), [the night pass](out/r19_compare_floor_pass.png). [Audit table](out/collisions/round19_table.png).
+Round 18's video against this round's render, the same moment ([`r19_compare.py`](r19_compare.py)):
+[the latch clip](out/r19_compare_atom_latch.png), [floor cleaning](out/r19_compare_floor_clean_people.png),
+[the night pass](out/r19_compare_floor_pass.png). [Audit table](out/collisions/round19_table.png).
 
 ![The latch clip: round 16's frames in round 18's video, and round 19's with the lab's floor props](out/r19_compare_atom_latch.png)
 

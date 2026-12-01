@@ -76,7 +76,9 @@ helper audits, which let them skip it, predate the props. At most three at once 
 | `machining_cell` | the charge-cup cell | 155.6 s | 15 fps | 2169 | 0 | 0 |
 | `timelapse` | the whole lab at speed: its video counter for 28 stream cameras (round 17's counted 26) | 87.5 s | 15 fps | - | - | - |
 
-The finale is drawn as rounds 16 and 17 drew it, without the audit (the whole lab at speed, the units driving between jobs in a time-lapse). #369's night pass is a 2-D plan (`floor_pass.py`), redrawn on the new floor model. In all, 0 frames with anything in collision in this round's 11 audited renders (15,581 frames).
+The finale is drawn as rounds 16 and 17 drew it, without the audit (the whole lab at speed, the units driving between
+jobs in a time-lapse). #369's night pass is a 2-D plan (`floor_pass.py`), redrawn on the new floor model. In all, 0
+frames with anything in collision in this round's 11 audited renders (15,581 frames).
 
 ### The MiR parks against the props
 
