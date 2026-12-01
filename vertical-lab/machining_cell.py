@@ -960,6 +960,15 @@ def movie():
         sc.add(name, m, c, grp, opacity=op, specular=0.2)                  # one group per station, for the audit
     for nm in ("bath/water", "bath/ipa"):
         sc.fluids.add(nm)
+    # round 19 (#303, PR #318): the lab's floor props on this clip's patch of the lab's floor (lab_props.py), in the
+    # cell's frame: the safety batch's AirGradient on the fence by the dock (#486). Not the battery pail at the patch's
+    # north edge (world y -7850, half off the patch, behind a charger this clip doesn't draw)
+    if not lab:
+        import lab_props
+        import machining as MA
+        X, Y = MA.FLOOR["x"], MA.FLOOR["y"]
+        lab_props.add(sc, lab_props.box(X - 1700.0, X + 2700.0, Y - 3900.0, -8000.0), group="labprops",
+                      M=T((-X, -Y, 0.0)))
     # --- moving parts
     for name, (m, c, op) in collet_parts().items():
         sc.add(name, m, c, "spindle", opacity=op)

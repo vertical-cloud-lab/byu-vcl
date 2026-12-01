@@ -122,16 +122,20 @@ since a shoe cover over a sandal protects nothing (ours).
 
 ### The gallery: behind glass, and the default
 
-- **Where:** outside the lab's west wall, across the aisle's west end. The glazing is at x about -13,000, from y -6,900
-  to -900.
+- **Where:** outside the lab's west wall, in rack W's bay 0 (y -9,124 to -6,457), the bay south of exit W's. Round 19
+  (#318): the combining step settled it there ([README](README.md), "Gallery and viewing bay"), because #477's west exit
+  takes bay 1 and an exit can't lead out through the gallery room; this page and `placements/visitors.tsv` still said
+  "across the aisle's west end, y -6,900 to -900" until PR #489 noticed. The rest of this section was written for that
+  first spot: from bay 0 the view is up the aisle's west end at a slant and across the EOS strip, not straight down the
+  aisle.
 - **Why there:**
   - **In the model's floor, the only clear view at eye height is straight down the aisle.** Racking lines the west,
     north and east sides, and the EOS, the machining cell and the Meltio cell fill the south side
     (`out/tray_plan.json`; the plans in [`notes/safety.md`](../notes/safety.md)).
   - From the west end, a visitor sees the whole 20.4 m of the aisle, the units docking along both rows, and both
     9.15 m units standing over the north row.
-- **What has to change for it:** rack W's shelves come out across the aisle's width (y -5,400 to -2,400, up to 2.74 m),
-  so that visitors don't look through stored goods. Its uprights stay, and so does the ABC extinguisher hung there on
+- **What has to change for it:** rack W's shelves come out of bay 0 (y -9,124 to -6,457, up to 3.6 m), so that
+  visitors don't look through stored goods. Its uprights stay, and so does the ABC extinguisher hung there on
   the aisle's axis ([`notes/safety.md`](../notes/safety.md)), which is small and on an upright.
 - **The robots keep working.** The glass is the separation, so nobody in the gallery needs PPE or the dress code.
 - **How tall the glass has to be** (ours, from geometry): with eyes at 1.6 m, the top of the nearer 9.15 m unit is
@@ -322,7 +326,7 @@ mm.
 
 | Item | Required or recommended (rule) | Count | Location | Rough cost (vendor) | Recurring cost or effort |
 |---|---|---|---|---|---|
-| **Gallery glazing,** about 6 m × 2.74 m (9 ft), with a staff door | Recommended (ours). Once it's there, safety glazing is required (IBC §2406.4.3) | 1 wall, about 175 ft² | the west wall, x about -13,000, y -6,900 to -900 | **$8,000-14,000** as framed interior glass at $45-80/ft² ((snippet): [Doors22](https://doors22.com/how-much-do-glass-office-walls-cost/)). **$26,000-53,000** if it must be fire-rated, at $150-300/ft² ((snippet): [LatestCost](https://latestcost.com/fire-rated-glass-cost-per-square-foot/)) | cleaning |
+| **Gallery glazing,** about 6 m × 2.74 m (9 ft), with a staff door; as settled, one rack bay, about 2.67 × 2.14 m of glass (61 ft²) | Recommended (ours). Once it's there, safety glazing is required (IBC §2406.4.3) | 1 wall, about 175 ft² as first proposed, priced so in the bill | the west wall, x -12,900, y -9,124 to -6,457 (rack W's bay 0; round 19) | **$8,000-14,000** as framed interior glass at $45-80/ft² ((snippet): [Doors22](https://doors22.com/how-much-do-glass-office-walls-cost/)). **$26,000-53,000** if it must be fire-rated, at $150-300/ft² ((snippet): [LatestCost](https://latestcost.com/fire-rated-glass-cost-per-square-foot/)) | cleaning |
 | Rack W's shelves taken out across the aisle | Recommended (ours) | 2 bays | x -12,800 to -11,800, y -5,400 to -2,400 | $0, less storage | none |
 | Gallery screen, optional | Recommended (ours) | 1 | the gallery wall | about $400-700 (ours) | none |
 | **Bay stanchions,** black and yellow belts, 10 ft | Recommended: a marked passageway (1910.176(a)) | 6 posts (3 cartons of 2) | the bay's corners and north side | **$357** ([Uline H-3736B/Y](https://www.uline.com/Product/Detail/H-3736B~Y/Crowd-Control/Uline-Black-Crowd-Control-Posts-with-Retractable-Belt-Black-Yellow-10), $119 a carton) | look over monthly |

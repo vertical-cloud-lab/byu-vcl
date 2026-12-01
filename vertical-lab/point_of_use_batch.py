@@ -343,7 +343,7 @@ ENTRIES = {
     "ground bar and lamp, Shuttle 2": E("bondpoint", 4937.5, -1592.0, 0.0, ("powder-grounding-bonding",),
                                         z=1500.0, settled="as proposed (beside the opening): on its right post"),
     # ---- #487 exposure monitoring
-    "AirGradient, machining cell": E("airgradient", -3600.0, -8426.0, 180.0, ("exposure-monitoring",), z=1500.0,
+    "AirGradient, machining cell": E("airgradient", -3600.0, -8426.0, 180.0, ("exposure-monitoring",), z=1200.0,
                                      in_rect=("machining",),
                                      settled="as proposed: on the cell's guard by its dock"),
     "earplugs, rePowder": E("wallcase", -2525.0, -200.0, 0.0, ("exposure-monitoring",), z=1300.0, w=180.0,
