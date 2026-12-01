@@ -91,6 +91,8 @@ INTENDED = [
     ("tray_dock", "chain*", "chain*", "the energy chain's links overlap where they pivot on each other"),
     ("tray_dock", "head", "chain0", "the dock's lines run into the chain's first link, bolted to its bracket"),
     ("tray_dock", "head/drive pin", "crank", "the drive pin turns in the rod's eye beside the crank"),
+    ("tray_dock", "exh_nose", "tray", "#461's duct nose: its lip seal is squeezed 6 mm on the tray's port face when "
+                                      "docked (the safety batch, PR #480)"),
     ("form4", "holder/carrier", "load/build platform", "the build platform's spine slots into the carrier"),
     ("form_wash", "holder/carriage", "load/build platform", "the build platform's spine slots into the elevator"),
 ]

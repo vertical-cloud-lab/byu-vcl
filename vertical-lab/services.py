@@ -28,6 +28,7 @@ Every figure with a source is in ``SOURCES``. Estimates say so.
 from __future__ import annotations
 
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -398,6 +399,47 @@ def dock_parts(head=True, tray: str | None = None) -> dict:
             continue
         p[f"supply {key}"] = (hose([(x, CP.YC - 60.0, z - 30.0), (x, ry + 6.0, z - 30.0), (x, ry, z - 30.0)], 6.0), mat)
     return p
+
+
+# ===================================================================================================== exhaust (#461)
+# The safety batch (PR #318, 2026-12-01; PR #480): #461's duct dock (coupling.exhaust_parts) in the scenes. Its fixed
+# part (tube, elbow, damper, flow switch, the cylinders) stands beside the CombiTac dock in every exhausted tray's slot
+# (coupling.EXH_TRAYS) and in both bays; its nose rides on two small cylinders, its own 30 mm stroke, and lets go first
+# (the CombiTac head after it, coupling.EXH_SEQUENCE). Every powered tray carries the port; on the trays that have no
+# exhaust (A, D, K, L: coupling.EXH_TRAYS) it is blanked. VLAB_SAFETY_BATCH=0 leaves all of it out.
+EXH_ON = os.environ.get("VLAB_SAFETY_BATCH", "1") != "0"
+
+
+def exh_dock(pos: str) -> bool:
+    """Whether the dock at `pos` has the exhaust: the bays always, a slot if its tray is exhausted."""
+    if not EXH_ON:
+        return False
+    if pos == "open":
+        return True
+    return tray_in(pos) in CP.EXH_TRAYS
+
+
+def exh_fixed_parts() -> dict:
+    return CP.exhaust_parts(0.0)["fixed"]
+
+
+def exh_nose_parts() -> dict:
+    return CP.exhaust_parts(0.0)["nose"]
+
+
+def exh_port_parts(tray: str | None) -> dict:
+    """The tray's half: the port, its flange and bracket, the duct into the tray and the flap (drawn shut); on a tray
+    with no exhaust the port is blanked with a flat plate. The enclosure #461 draws as a hint is left out."""
+    ex = CP.exhaust_parts(0.0)
+    keep = {k: v for k, v in ex["tray"].items() if "enclosure" not in k}
+    if tray is not None and tray not in CP.EXH_TRAYS:
+        e = CP.EXH
+        keep = {k: v for k, v in keep.items() if k in ("exh port", "exh port bracket")}
+        keep["exh blank"] = (CP.box(e["block_x0"] - 8.0, e["y"] - 30.0, e["z"] - 30.0, e["block_x0"] - 6.0,
+                                    e["y"] + 30.0, e["z"] + 30.0), "cpl_alu_dark")
+        return keep
+    keep.update(ex["flap"])
+    return keep
 
 
 def dock_crank_parts() -> dict:
@@ -827,18 +869,28 @@ def tray_dock() -> Instrument:
                       "10 Gbit, align 4 end pieces, cut-outs, mating rules); Kardex #53 (power in a slot and at the "
                       "opening); the plates, dock, drive, chain and valve bank are ours (coupling.py)")
     body = _piece(inst, "body")
-    for n, (s, m) in CP.context_parts().items():
+    ctx = CP.context_parts(exhaust=EXH_ON)                 # the safety batch: the rim cut and the wall's window
+    for n, (s, m) in ctx.items():
         if n in ("tray pan", "service riser"):
             continue
         body.add(n, _shape(s).moved(off), m)
+    if EXH_ON:                                             # #461's duct dock (the safety batch, PR #480)
+        for n, (s, m) in exh_fixed_parts().items():
+            body.add(n, _shape(s).moved(off), m)
     for n, (s, m) in dock_parts(head=False).items():
         if n.startswith("supply "):
             continue
         body.add(n, _shape(s).moved(off), m)
     tray = _piece(inst, "tray")
-    tray.add("tray corner", _shape(CP.context_parts()["tray pan"][0]).moved(off), "cpl_tray")
+    tray.add("tray corner", _shape(ctx["tray pan"][0]).moved(off), "cpl_tray")
     for n, (s, m) in plate_parts().items():
         tray.add(n, _shape(s).moved(off), m)
+    if EXH_ON:
+        for n, (s, m) in exh_port_parts(None).items():
+            tray.add(n, _shape(s).moved(off), m)
+        nose = _piece(inst, "exh_nose")
+        for n, (s, m) in exh_nose_parts().items():
+            nose.add(n, _shape(s).moved(off), m)
     live = _piece(inst, "live")
     for n, (s, m) in tray_lines().items():
         live.add(n, _shape(s).moved(off), m)
@@ -847,6 +899,8 @@ def tray_dock() -> Instrument:
         head.add(n, _shape(s).moved(off), m)
     joints = {"head": Joint("slide", vec=(STROKE, 0, 0)), "tray": Joint("slide", vec=(0, -700, 0)),
               "live": Joint("fade", parent="tray", v0=1.0)}
+    if EXH_ON:
+        joints["exh_nose"] = Joint("slide", vec=(CP.EXH["stroke"], 0, 0))
     drive = []
     for k, parts in dock_crank_parts().items():
         pc = _piece(inst, k)
@@ -862,7 +916,7 @@ def tray_dock() -> Instrument:
     inst.joints = joints
 
     def with_drive(d, a, b):
-        d.update({k: (a, b) for k in ["head"] + drive})
+        d.update({k: (a, b) for k in ["head"] + drive + (["exh_nose"] if EXH_ON else [])})
         return d
     inst.actions = [
         ("In its slot the tray's half is held against the dock's: mains, Ethernet, compressed air, N2 and chilled "
@@ -1287,6 +1341,12 @@ def add_docks(sc, positions) -> dict:
             sc.gmat[gk] = np.eye(4)
         r, gg, b, _, _ = MATERIALS["cpl_chain"]
         sc.add(f"dockchain_{pos}", CP.chain_mesh(0.0), (r, gg, b), g, specular=0.2)
+        if exh_dock(pos):                           # the safety batch: #461's duct dock beside the CombiTac's
+            add_meshes(sc, f"dockexhf_{pos}", meshes_of("exh_fixed", exh_fixed_parts, 0.4), g)
+            gx = f"dockexh_{pos}"
+            add_meshes(sc, gx, meshes_of("exh_nose", exh_nose_parts, 0.3), gx)
+            sc.parent[gx] = g
+            sc.gmat[gx] = np.eye(4)
         for key, *_ in MEDIA:
             if key == "vac" and not vac:
                 continue
@@ -1306,6 +1366,8 @@ def set_dock(sc, pos, u):
     from scene import T
     s = STROKE * min(max(u, 0.0), 1.0)
     sc.gmat[f"dockhead_{pos}"] = T((s, 0, 0))
+    if f"dockexh_{pos}" in sc.gmat:                 # the exhaust nose: its 30 mm in the first half of the head's move
+        sc.gmat[f"dockexh_{pos}"] = T((CP.EXH["stroke"] * min(max(2.0 * u, 0.0), 1.0), 0, 0))
     for k, m in crank_pose(s).items():
         if f"dock{k}_{pos}" in sc.gmat:
             sc.gmat[f"dock{k}_{pos}"] = m
@@ -1372,6 +1434,10 @@ def add_tray_services(sc, tray: str, ups=True) -> list:
     group tray_<k>."""
     vac = int(CP.has_vacuum(tray))                     # round 14: the vacuum socket and line only on VAC_TRAYS
     add_meshes(sc, f"plate_{tray}", meshes_of(f"plate_{vac}", lambda: plate_parts(tray), 0.4), f"tray_{tray}")
+    if EXH_ON:                                         # the safety batch: #461's exhaust port (blanked off EXH_TRAYS)
+        ex = int(tray in CP.EXH_TRAYS)
+        add_meshes(sc, f"exhport_{tray}", meshes_of(f"exh_port_{ex}", lambda: exh_port_parts(tray), 0.4),
+                   f"tray_{tray}")
     names = add_meshes(sc, f"lines_{tray}", meshes_of(f"lines_{vac}", lambda: tray_lines(True, tray), 0.5),
                        f"tray_{tray}")
     if ups:

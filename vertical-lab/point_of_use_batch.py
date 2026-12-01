@@ -230,8 +230,10 @@ ENTRIES = {
                          h=180.0, mat="pou_board",
                          settled="moved: #481's post at (1815, 1900) stands in the north corridor and lengthens walks "
                                  "by up to 5 m; on Shuttle 1's back at its right-hand corner, by the gap"),
-    "battery pail": E("can", -2300.0, -7850.0, 0.0, ("electrical-safety",), r=190.0, h=420.0, mat="pou_board",
-                      lid="pou_red", search=(-4300.0, 900.0, -8300.0, -7650.0)),
+    "battery pail": E("can", -1500.0, -7850.0, 0.0, ("electrical-safety",), r=190.0, h=420.0, mat="pou_board",
+                      lid="pou_red",
+                      settled="moved: #481's spot (-2300, -7750) is 3 ft inside the chargers' area and beside the "
+                              "machining cell's MiR250 dock; behind charger 0, outside the area, 5 ft from any exit"),
     "ABC, chargers": E("abcwall", 1700.0, -7197.0, 0.0, ("electrical-safety",),
                        settled="moved: #481's candidate (-2300, -12150) is behind the machining cell, a dead end; a "
                                "B456 on the hood's back, 2.6 to 4.3 m from the three chargers (IFC 309.5: 20 ft)"),
@@ -694,14 +696,6 @@ def count_by_topic() -> dict:
             out.setdefault(t, []).append(k)
     return out
 
-
-if __name__ == "__main__":
-    import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "solve":
-        for k, v in solve().items():
-            print(f"{k:40s} {v}")
-    else:
-        report()
 
 
 # ================================================================================================ the props (3-D)
@@ -1193,3 +1187,245 @@ def floor_parts() -> dict:
     for name, (mesh, mat) in zone_parts().items():
         _a(out, f"batch {name} {mat}", mesh, mat)
     return out
+
+
+# ================================================================================================ the plan figure
+TOPIC_COLOUR = {  # one colour per family of topics, for the plan's markers
+    "egress-and-emergency-info": "#2f6db5", "visitors": "#d4a000", "electrical-safety": "#c8201a",
+    "lockout-tagout": "#c8201a", "flammable-corrosive-storage": "#e07b00", "sharps-broken-glass": "#7a5c99",
+    "cold-storage-and-food": "#7a5c99", "chemical-hygiene-plan": "#7a5c99", "fire-blanket-burn-kit": "#b3261e",
+    "gas-cylinders": "#2c8c5a", "hydrogen-detection": "#2c8c5a", "powder-grounding-bonding": "#a0522d",
+    "exposure-monitoring": "#0e8f8a", "respiratory-protection": "#0e8f8a",
+    "exhausted-enclosures-combitac-exhaust": "#55554f", "working-at-height": "#55554f",
+    "hand-wash-sinks": "#0e8f8a", "point-of-use": "#0f8a4a",
+}
+
+
+def plan(path=None) -> str:
+    """out/safety_layout.png: the round-16 floor from above with every safety item of #379, #452 and the batch, the
+    batch's zones and opened racking, each G1902's 10 s (16.8 m) and 3 m radii, and the walk contour at 10 s."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patheffects as pe
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+    import point_of_use as PU
+    import point_of_use_render as PR
+    import safety as S
+    import safety_other as SO
+    import safety_render as SR
+    halo = [pe.withStroke(linewidth=2.6, foreground="white")]
+    fl = SR.floor()
+    fig = plt.figure(figsize=(26.0, 15.0), dpi=100)
+    fig.patch.set_facecolor(PR.SURF)
+    ax = fig.add_axes([0.015, 0.035, 0.665, 0.86])
+    lg = fig.add_axes([0.69, 0.02, 0.305, 0.86])
+    lg.axis("off")
+    ax.set_facecolor(PR.SURF)
+    for x0_, x1_, y0_, y1_ in ((WALL_W - 60, WALL_W, WALL_S, WALL_N), (WALL_E, WALL_E + 60, WALL_S, WALL_N),
+                               (WALL_W, WALL_E, WALL_N, WALL_N + 60), (WALL_W, WALL_E, WALL_S - 60, WALL_S)):
+        ax.add_patch(Rectangle((x0_, y0_), x1_ - x0_, y1_ - y0_, fc=PR.INK, ec="none", zorder=3))
+    for k, (a, b, c, d) in fl["machines"].items():
+        ax.add_patch(Rectangle((a, c), b - a, d - c, fc="#d7d7d2" if not k.startswith("charger") else "#ebebe7",
+                               ec=PR.GREY, lw=0.8, zorder=2))
+        ax.text((a + b) / 2, (c + d) / 2, {"vlm": "Shuttle 1", "vlm2": "Shuttle 2"}.get(k, k), ha="center",
+                va="center", fontsize=8, color=PR.INK2, zorder=3)
+    for k, (a, b, c, d) in racking_rects().items():
+        ax.add_patch(Rectangle((a, c), b - a, d - c, fc="#dfe5ef", ec="#9aa7bd", lw=0.8, zorder=2))
+    # zones
+    zc = {"hatch_r": ("#c8201a", "////"), "hatch_y": ("#d4a000", "\\\\\\\\"), "line_y": ("#d4a000", None),
+          "line_r": ("#c8201a", None), "dash": ("#55554f", None)}
+    for k, (a, b, c, d, st, tp, what) in ZONES.items():
+        col, hatch = zc[st]
+        ax.add_patch(Rectangle((a, c), b - a, d - c, fill=False, ec=col, lw=1.3 if st != "dash" else 1.0,
+                               ls="-" if st != "dash" else (0, (4, 3)), hatch=hatch, zorder=4))
+    # each G1902: the 10 s straight-line radius and the 3 m disc; the walk contour at 10 s
+    dist, x0, y0, block = PR._walk_nearest()
+    reach = SO.checked((dist, x0, y0, block))
+    dd = np.where(reach, dist, np.nan).T / 1000.0
+    xs = x0 + np.arange(dist.shape[0]) * 100.0
+    ys = y0 + np.arange(dist.shape[1]) * 100.0
+    within10 = float(np.nanmean(dd[np.isfinite(dd)] <= PU.WALK_10S / 1000.0)) * 100.0
+    cs = ax.contour(xs, ys, dd, levels=[PU.WALK_10S / 2000.0], colors=[PR.RED], linewidths=[1.6],
+                    linestyles=[(0, (5, 3))], zorder=6)
+    ax.clabel(cs, fmt={PU.WALK_10S / 2000.0: "5 s walk (8.4 m)"}, fontsize=9, inline=True)
+    for k, kind, (tx, ty) in PU.water_units("ansi"):
+        ax.add_patch(Circle((tx, ty), PU.WALK_10S, fill=False, ec=PR.GREEN, lw=1.4, ls=(0, (7, 5)), alpha=0.8,
+                            zorder=5))
+        ax.add_patch(Circle((tx, ty), PU.WALK_ADJ, fill=True, fc=PR.GREEN, alpha=0.10, ec=PR.GREEN, lw=1.2,
+                            zorder=5))
+        ax.plot(tx, ty, marker="P", color=PR.GREEN, ms=14, mec=PR.INK, mew=0.8, zorder=9, ls="none")
+    # the earlier safety items: Class D (#379), ABC, showers, O2 (#379), #452's
+    for st, k, x, y, f, what in S.PLACES:
+        if k in ("b570", "680r"):
+            ax.plot(x, y, marker="o", color=PR.YEL, ms=7, mec=PR.INK2, mew=0.6, zorder=7, ls="none")
+    for st, k, x, y, f, what, ex in SO.PLACES:
+        if ex.get("icpms") and not SO.ICPMS_ON_FLOOR or k == "shower":
+            continue
+        ax.plot(x, y, marker={"abc": "s", "o2": "^", "o2wall": "v"}[k], color={"abc": PR.RED, "o2": "#3a6fb0",
+                                                                             "o2wall": "#6b4fb0"}[k],
+                ms=6, mec="white", mew=0.6, zorder=7, ls="none")
+    for key, kind, x, y, f in PU.placed_all():
+        if kind in ("g1902", "crossing"):
+            continue
+        m, c, s_ = PR.SYMBOL.get(kind, ("o", PR.GREY, 8))
+        ax.plot(x, y, marker=m, color=c, ms=s_ * 0.7, mec=PR.INK, mew=0.5, zorder=7, ls="none")
+    # the batch, numbered
+    num = []
+    for i, (k, e) in enumerate(ENTRIES.items(), 1):
+        col = TOPIC_COLOUR.get(e["topics"][0], PR.GREY)
+        sol, cl = world_rects(e)
+        for r in extra_solids(e):
+            ax.add_patch(Rectangle((r[0], r[2]), r[1] - r[0], r[3] - r[2], fc=col, ec=PR.INK, lw=0.4, alpha=0.75,
+                                   zorder=8))
+        if e["kind"] in ("stanchions", "elecbay", "headers"):
+            px, py = {"stanchions": (4150.0, -11300.0), "elecbay": (2700.0, 3300.0),
+                      "headers": (1900.0, 2300.0)}[e["kind"]]
+        elif sol is not None:
+            ax.add_patch(Rectangle((sol[0], sol[2]), sol[1] - sol[0], sol[3] - sol[2], fc=col, ec=PR.INK, lw=0.5,
+                                   alpha=0.85, zorder=8))
+            px, py = (sol[0] + sol[1]) / 2, (sol[2] + sol[3]) / 2
+        else:
+            px, py = e["x"], e["y"]
+            ax.plot(px, py, marker="D" if e.get("z", 0) < 5000 else "*", color=col, ms=7 if e.get("z", 0) < 5000
+                    else 11, mec=PR.INK, mew=0.5, zorder=9, ls="none")
+        ax.text(px + 120, py + 120, str(i), fontsize=7.5, color=PR.INK, zorder=10, path_effects=halo)
+        num.append((i, k, e))
+    if True:
+        for pk, (x, y, f, kits) in POSTS.items():
+            pass
+    for nm, d in DOORS.items():
+        ax.text(d["x"] + (350 if d["x"] < 0 else -350 if d["x"] > 0 else 0), d["y"] + (300 if d["y"] < -12000 else 0),
+                nm, fontsize=9, color=PR.BLUE, ha="left" if d["x"] < 0 else "right" if d["x"] > 0 else "center",
+                zorder=10, path_effects=halo, weight="bold")
+    a = PU.AISLE
+    ax.add_patch(Rectangle((a[0], a[2]), a[1] - a[0], a[3] - a[2], fill=False, ec=PR.BLUE, lw=1.0, ls=(0, (4, 3)),
+                           zorder=4))
+    ax.set_xlim(-13300, 13300)
+    ax.set_ylim(-13300, 4300)
+    ax.set_aspect("equal")
+    ax.tick_params(labelsize=8, colors=PR.INK2)
+    rep = json.loads((OUT / "safety_batch.json").read_text()) if (OUT / "safety_batch.json").exists() else {}
+    eg = rep.get("egress", {}).get("normal", {})
+    fig.text(0.015, 0.965, "Safety on the round-16 floor, every topic in one layout: #379's Class D units, #452's water, "
+             "PPE and e-stops, and the 18-topic batch (numbered)", fontsize=15, color=PR.INK, weight="bold")
+    fig.text(0.015, 0.940, f"Green: each G1902's 55 ft (16.8 m) in a straight line, dashed, and 3 m shaded; red "
+             f"dashed: a 5 s walk round the machines ({within10:.0f} % of the floor is within a 10 s walk). Every prop "
+             f"clears the machines, MiR docks, lanes,\npivots, Class D units and the zones; no floor is cut off from a "
+             f"door (the farthest walk to one: {eg.get('farthest_m', '?')} m). Doors: exit W and exit E (#477), the "
+             f"people's door (#483), also the visitors' (#475).", fontsize=10.5, color=PR.INK2, va="top")
+    # the legend: numbered entries by topic
+    y = 1.0
+    lg.text(0.0, y, "The batch (numbered on the plan)", fontsize=11, weight="bold", color=PR.INK, va="top",
+            transform=lg.transAxes)
+    y -= 0.022
+    col_x = [0.0, 0.52]
+    per = (len(num) + 1) // 2
+    for j, (i, k, e) in enumerate(num):
+        cx = col_x[0] if j < per else col_x[1]
+        cy = y - (j if j < per else j - per) * 0.0118
+        c = TOPIC_COLOUR.get(e["topics"][0], PR.GREY)
+        lg.text(cx, cy, f"{i:>2}", fontsize=7.2, color=c, weight="bold", va="top", transform=lg.transAxes)
+        lg.text(cx + 0.045, cy, k[:44], fontsize=7.2, color=PR.INK, va="top", transform=lg.transAxes)
+    yb = y - per * 0.0118 - 0.02
+    lg.text(0.0, yb, "Colour: the topic", fontsize=9.5, weight="bold", color=PR.INK, va="top", transform=lg.transAxes)
+    fam = {}
+    for t, c in TOPIC_COLOUR.items():
+        fam.setdefault(c, []).append(TOPICS[t][0])
+    for j, (c, prs) in enumerate(fam.items()):
+        lg.text(0.0 + (j % 2) * 0.52, yb - 0.02 - (j // 2) * 0.016, "■ " + ", ".join(prs), color=c, fontsize=8,
+                va="top", transform=lg.transAxes)
+    yb2 = yb - 0.02 - ((len(fam) + 1) // 2) * 0.016 - 0.01
+    keys = [("o", PR.YEL, "Class D unit (#379)"), ("s", PR.RED, "ABC extinguisher (#379)"),
+            ("^", "#3a6fb0", "O2 monitor (#379)"), ("P", PR.GREEN, "G1902 shower and eyewash (#379, #452)"),
+            ("o", PR.TEAL, "sink with drench hose (#452, fitted out as #473)"), ("X", PR.RED, "e-stop (#452)"),
+            ("s", PR.BLUE, "PPE board (#452)"), ("D", PR.GREY, "batch item on a wall, post or machine"),
+            ("*", PR.GREY, "batch item at the roof (H2 heads)")]
+    for j, (m, c, t) in enumerate(keys):
+        lg.plot([0.01 + (j % 2) * 0.52], [yb2 - (j // 2) * 0.017 - 0.006], marker=m, color=c, ms=7, mec=PR.INK, mew=0.5,
+                transform=lg.transAxes, ls="none")
+        lg.text(0.04 + (j % 2) * 0.52, yb2 - (j // 2) * 0.017, t, fontsize=8, color=PR.INK, va="top",
+                transform=lg.transAxes)
+    yb3 = yb2 - ((len(keys) + 1) // 2) * 0.017 - 0.012
+    for j, (k, (a_, b_, c_, d_, st, tp, what)) in enumerate([(k, v) for k, v in ZONES.items()][:12]):
+        pass
+    lg.text(0.0, yb3, "Hatched red: NEC working space (#481). Hatched yellow: exit keep-clear (#477). Red outline: the "
+                      "chargers' 3 ft and the gas bank's keep-out. Yellow outline: the visitor bay (#475). Dashed: the "
+                      "walkway and #484's service-panel floor.", fontsize=8, color=PR.INK2, va="top", wrap=True,
+            transform=lg.transAxes)
+    path = path or OUT / "safety_layout.png"
+    fig.savefig(path, facecolor=PR.SURF)
+    plt.close(fig)
+    return str(Path(path).relative_to(HERE))
+
+
+# ================================================================================================ the clip
+STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
+    ("The safety batch, on the floor",
+     "Eighteen safety topics (PRs #470-#487) settled into one layout: one count and one spot per item, every prop "
+     "checked against the machines, the MiR250s' docks, lanes and turning circles, the arms' reach and the walks to "
+     "the three doors.", [(9000.0, -27000.0, 21000.0), (0.0, -4500.0, 0.0), (0, 0, 1)], 4.0, 3.5),
+    ("Exit W, the main entrance (#477)",
+     "A 36 in door in rack W's second bay: the exit sign and its emergency light, a pull station, a horn and strobe, "
+     "the evacuation map, a phone that dials 911. The floor inside it is hatched and kept clear; the gallery's glass "
+     "(#475) is in the bay south of it, not this one.", [(-8300.0, -2600.0, 2300.0), (-12900.0, -5600.0, 1500.0),
+                                                        (0, 0, 1)], 5.0, 3.5),
+    ("The gas bank (#470)",
+     "Eight cylinders chained in a strut frame west of the glovebox, the argon changeover over two of them, the "
+     "cylinder truck chained at its end, the shut-off where the line comes in; its keep-out is taped.",
+     [(-7700.0, -1500.0, 2200.0), (-10350.0, 900.0, 900.0), (0, 0, 1)], 4.5, 3.0),
+    ("Kits on the station's post (#478, #476, #485)",
+     "On each hot or powder station's Class D post, above the B570: a fire blanket and a hydrogel burn kit, a "
+     "dropped-vial kit, a copper ground bar. One point for all of it.",
+     [(-4900.0, -3300.0, 1650.0), (-5350.0, -1450.0, 1350.0), (0, 0, 1)], 4.5, 3.5),
+    ("The electrical bay (#481) and the isolation boards (#474)",
+     "Behind the Shuttles, in two bays of racking: T1 and T2 on pads, LP-N, LP-S and PP-4 on strut, the NEC working "
+     "space hatched in front of each. Each Shuttle's disconnect is lowered to 1.3-1.8 m on its back, with its valves "
+     "and lockout station A.", [(2600.0, 600.0, 2700.0), (2600.0, 3500.0, 1100.0), (0, 0, 1)], 5.5, 3.5),
+    ("Behind the fume hood (#482, #486, #479, #476)",
+     "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
+     "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "
+     "burn station and an ABC unit on the hood's back.", [(2700.0, -10100.0, 2200.0), (800.0, -8300.0, 700.0),
+                                                          (0, 0, 1)], 5.5, 3.5),
+    ("The people's door, also the visitors' (#483, #475)",
+     "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the "
+     "walkway between the fume hood and the DED. The belts are up only during a tour.",
+     [(4300.0, -6400.0, 3600.0), (3900.0, -11400.0, 400.0), (0, 0, 1)], 5.0, 3.5),
+    ("From above",
+     "Hatched red: NEC working space. Hatched yellow: an exit's keep-clear floor. Red outline: the chargers' 3 ft and "
+     "the gas bank's keep-out. Yellow: the visitor bay. Nobody is cut off from a door; the farthest walk to one is "
+     "16.5 m.", [(0.0, -4300.0, 52000.0), (0.0, -4299.0, 0.0), (0, 1, 0)], 5.0, 4.0),
+]
+
+
+def clip() -> str:
+    """out/mp4/safety_batch.mp4 (or out/<VIZ3D_HD_DIR>/ with VIZ3D_HD=1): a walk round the floor's safety batch, in
+    the whole lab (setup_lab.build, the trays' instruments left out, the Shuttles clad)."""
+    os.environ.setdefault("VLAB_ONLY_TRAYS", "")
+    import lab
+    import setup_lab as SL
+    data = lab.meshes()
+    idata = SL.load_all()
+    sc, L, F, items, rigs, units, util, ulabel, vp = SL.build(
+        data, idata, mp4=True, name="safety_batch",
+        title="The safety batch on the floor: exits, the electrical bay, storage, kits, the visitor bay")
+    sc.apply()
+    sc.cam = STOPS[0][2]
+    sc.intro = 0.8
+    for label, caption, cam, sec, hold in STOPS:
+        sc.step(label, caption, sec, None, hold=hold, cam_to=cam)
+    sc.save()
+    return "safety_batch"
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "solve":
+        for k, v in solve().items():
+            print(f"{k:40s} {v}")
+    elif len(sys.argv) > 1 and sys.argv[1] == "plan":
+        print("->", plan())
+    elif len(sys.argv) > 1 and sys.argv[1] == "clip":
+        print("->", clip())
+    else:
+        report()
