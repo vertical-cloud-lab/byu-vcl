@@ -44,60 +44,27 @@
  "lines": [
   {
    "i": 0,
-   "chapter": "safety",
-   "part": "safety_batch",
-   "text": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes and the walks to the three doors.",
-   "spoken": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes and the walks to the three doors.",
-   "phonemes": "ˈeɪtiːn mˈɔːɹ sˈeɪfti tˈɑːpɪks fˈɑːloʊd, fɹʌmðɪ ˈɛɡzɪts ænd ðɪ ᵻlˈɛktɹɪkəl bˈeɪ tə fˈaɪɚ blˈæŋkɪts ænd vˈɪzɪɾɚz. ˈiːtʃ ˈaɪɾəm nˈaʊ hɐz wˈʌn kˈaʊnt ænd wˈʌn plˈeɪs ɔnðə flˈɔːɹ, tʃˈɛkt ɐɡˈɛnst ðə ɹˈoʊbɑːts dˈɑːks ænd lˈeɪnz ænd ðə wˈɔːks tə ðə θɹˈiː dˈɔːɹz.",
-   "seconds": 14.85,
+   "chapter": "checks",
+   "part": "collisions/round18_table.png",
+   "text": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
+   "spoken": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
+   "phonemes": "ðɪs vˈɪdɪoʊz ˈoʊn tʃˈɛk: ˈiːtʃ klˈɪp wʌz tʃˈɛkt fɹˈeɪm baɪ fɹˈeɪm æz ɪt ɹˈɛndɚd, ðɪs ɹˈaʊndz ænd ðɪ ˈɜːlɪɚ ɹˈaʊndz ɐlˈaɪk. ðə tˈeɪbəl lˈɪsts, klˈɪp baɪ klˈɪp, ðə fɹˈeɪmz wˌɛɹ sˈʌmθɪŋ stˈɪl tˈʌtʃᵻz.",
+   "seconds": 11.65,
    "base.en": {
-    "heard": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes, and the walks to the three doors.",
+    "heard": "This video's own check. Each clip was checked frame by frame as it rendered. This rounds and the earlier rounds alike. The table lists clip by clip. The frames where something still touches.",
     "wer": 0.0,
     "diffs": [],
-    "unsure": []
-   },
-   "small.en": {
-    "heard": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes, and the walks to the three doors.",
-    "wer": 0.0,
-    "diffs": [],
-    "unsure": []
-   }
-  },
-  {
-   "i": 1,
-   "chapter": "safety",
-   "part": "safety_layout.png",
-   "text": "Where the topics disagreed, one place won. The west exit keeps its bay and the visitors' window moves one along; the chargers keep their three feet clear, so the solvent cabinets go behind the fume hood; three spill kits became one.",
-   "spoken": "Where the topics disagreed, one place won. The west exit keeps its bay and the visitors' window moves one along; the chargers keep their three feet clear, so the solvent cabinets go behind the fume hood; three spill kits became one.",
-   "phonemes": "wˌɛɹ ðə tˈɑːpɪks dˌɪsɐɡɹˈiːd, wˈʌn plˈeɪs wˈʌn. ðə wˈɛst ˈɛɡzɪt kˈiːps ɪts bˈeɪ ænd ðə vˈɪzɪɾɚz wˈɪndoʊ mˈuːvz wˈʌn ɐlˈɔŋ; ðə tʃˈɑːɹdʒɚz kˈiːp ðɛɹ θɹˈiː fˈiːt klˈɪɹ, sˌoʊ ðə sˈɑːlvənt kˈæbᵻnəts ɡˌoʊ bᵻhˌaɪnd ðə fjˈuːm hˈʊd; θɹˈiː spˈɪl kˈɪts bɪkˈeɪm wˌʌn.",
-   "seconds": 14.55,
-   "base.en": {
-    "heard": "where the topics disagreed, one place one. The west exit keeps its bay, and the visitor's window moves one along. The chargers keep their three feet clear, so the solvent cabinets go behind the fume hood. Three spill kits became one.",
-    "wer": 0.024,
-    "diffs": [
-     [
-      "substitute",
-      "won",
-      "one"
-     ]
-    ],
     "unsure": [
      [
-      "west",
-      0.36
+      "clip",
+      0.43
      ]
     ]
    },
    "small.en": {
-    "heard": "where the topics disagreed, one place one. The west exit keeps its bay and the visitor's window moves one along. The chargers keep their three feet clear, so the solvent cabinets go behind the fume hood. Three spill kits became one.",
-    "wer": 0.024,
-    "diffs": [
-     [
-      "substitute",
-      "won",
-      "one"
-     ]
-    ],
+    "heard": "This video's own check. Each clip was checked frame by frame as it rendered, this rounds and the earlier rounds alike. The table lists clip by clip, the frames where something still touches.",
+    "wer": 0.0,
+    "diffs": [],
     "unsure": []
    }
   }

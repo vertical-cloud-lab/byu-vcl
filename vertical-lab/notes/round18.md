@@ -30,6 +30,17 @@ post 1.4 m west, the earplug case, a lockout station, the sieving cell's bond pl
 turnaround's cameras are mostly inside the machine. Putting them into `atom_base.build` would be the change, with the
 turnaround's MiR parks audited against them.
 
+Round 18 changes that for chapters 2 and 3. [`../lab_props.py`](../lab_props.py) draws the lab's own floor props in a
+scene that builds its own floor, prop by prop (not the merged meshes `floor_meshes` caches, which can't be split):
+#379's Class D posts, pails and 680Rs (`safety.PLACES`), the showers and O2 posts of `safety_other.PLACES` (not the ABC
+units and O2 monitors on the racking), #452's units and items (`point_of_use.WATER`, `ITEMS`; not the wall boards, wall
+e-stops or the aisle crossing), the safety batch's props (`point_of_use_batch.ENTRIES`; not the kinds on walls, racking
+or the roof: exit signs, horn/strobes, the glazing and doors, ABC wall units, the electrical bay, the headers, hydrogen
+heads, roof boxes, or a wall case without its own post) and the powder point. A scene passes the part of the floor it
+has: chapters 2 and 3 take x -8,000 to 8,300 and y -2,400 (the aisle's north edge) to 2,700 (rack N's face), the north
+row from the glovebox to the Aconity, which both draw. Each prop is a static part of the scene, so each chapter's own
+audit checks it. `VLAB_LAB_PROPS=0` gives the chapters as they were.
+
 ## 2. Renders
 
 `render_r18.py` (round 17's job table into `out/r18/`, git-ignored), 1280 x 720 drawn at 15 fps, every clip auditing
@@ -37,6 +48,21 @@ its own frames as it renders (collide.py's strict rules), at most three at once 
 is where the batch shows most: the waste clip (it looks at the fume hood's back, where the chemical corner now is),
 chapter 5 (it crosses the whole floor), chapter 1, cabling (over everything), the 9:22 clip, chapters 4, 7 and 6, and
 maintenance. Chapter 6 audits itself again: round 15's helper audit predates the batch's props on its floor.
+
+### The waste clip's first pass
+
+Its own audit caught a fault of round 17's: 3 frames of the person's coat in the kit board the batch hung on the
+glovebox's B570 post (`point_of_use_batch.POSTS`, 440 mm off the post's west side at 1.12-1.82 m), on the walk in past
+the glovebox at x -8,600. The walk's first leg moved 300 mm west (`waste_clip.liner_change`): 160 mm clear of the board,
+735 mm of the gas bank's keep-out. The arm had 0 frames in collision. The clip was drawn again.
+
+### The bay-camera and base-camera clips
+
+Both are `services.build_vlm` scenes with every dock drawn, and round 17 added #480's exhaust dock to those docks (the
+fixed part in each exhausted slot and the bay, the nose, a port on every powered tray), so round 16's frames lack it. The
+bay-camera clip is drawn again whole; the base-camera clip's VLM half (24.8 s, 372 frames at 15 fps) is drawn again and
+joined to its atomizer half as round 16 rendered it (an `atom_base` scene: no docks, no floor), cut from the recovered
+clip.
 
 ## 3. #484: the side service panels
 
@@ -63,3 +89,40 @@ the floor; if it can swing into the gap, 2.35 m of it is clear. Only a panel tha
 side would move a machine: the Aconity has 820 mm to go east before the packaging station (and every clip that shows
 it would be redrawn); the sieving cell can't go west without the rePowder. The question, item by item, is Kardex
 question 2 in [`../safety/README.md`](../safety/README.md#for-kardex).
+
+## 4. The bill: the 102 unpriced lines priced
+
+Round 17's combined bill (`safety/out/bill.json`) left 102 lines on #318's floor without a price: 60 programmes and
+staff time, the rest building work, vendor integration and small hardware. Three helper agents priced them, each line
+with its count, low and high, kind (cash, staff or both) and the page its figure is on
+([`../safety/out/pricing_r18.json`](../safety/out/pricing_r18.json)); [`../safety/price_r18.py`](../safety/price_r18.py)
+merges them into the bill, recomputes every total from the lines (round 17's totals kept under `before_r18`) and
+rewrites the bill's figures in [`../safety/README.md`](../safety/README.md#priced-in-round-18). Its test on the
+unchanged bill gave round 17's totals to the cent.
+
+| #318's floor | One-time | Yearly |
+| --- | --- | --- |
+| Cash, round 17 (102 lines unpriced) | $484,740 ($374,256-598,955) | $26,057 ($18,981-33,094) |
+| **Cash, round 18 (every line priced)** | **$620,919 ($450,174-795,397)** | **$34,773 ($22,759-46,747)** |
+| Staff time, priced apart | $76,236 ($42,671-109,802) | $92,932 ($57,317-128,548) |
+| The electrical fit-out (bay, T1 and T2, three panelboards), outside the totals | $60,244 ($46,827-73,660) | - |
+| VLM-only items (handoffs.md's placeholder) | $106,092 ($72,284-139,900), was $94,204 | $3,318 (unchanged) |
+
+- **Staff time** is kept out of the cash totals (round 17's yearly figure was "before people's time") and priced by role:
+  safety and administrative time at $59.84-77.54 an hour (BLS OEWS May 2025, SOC 19-5011, the Provo-Orem median and 75th
+  percentile, times BYU's 51.1 % payroll benefit rate for regular staff); controls and software programming at $89.19 an
+  hour and maintenance at $37.09 (BLS Utah means over BLS ECEC's 70 % wage share). One batch had used a university
+  facilities rate ($50.75) for two lines, and one the officer's own rate; both were put on these.
+- **The largest new costs:** the on-call rota for lights-out running ($34,368-69,140 a year, staff), the dust hazard
+  analysis ($12,957-27,481, then $1,096-2,748 a year to revalidate every 5 years), the two exit doors cut into the end
+  walls ($9,176-30,554), heated make-up air for the docks' added exhaust ($10,499-22,000 and $720-2,000 a year), the
+  chemical inventory software (120-240 h), the chemical hygiene officer (2-4 h a week and a deputy).
+- **Priced at $0 with the line that carries them:** the horn/strobes (in the fire-alarm work), the cylinder chains (the
+  brackets), the Shuttles' lowered disconnect handles (the isolation boards), the second on-call line, three rules or
+  records inside other lines. The sprinklers come with the building's shell ($4,600-32,400 for this floor's share
+  where a building lacks them).
+- **Thin evidence, marked in each line's basis:** the DN100 explosion-isolation valve (no public price; built from
+  comparables), Kardex's lockable main switch and fire-alarm input and MiR Fleet's evacuation zones (vendor work,
+  estimated from published integration day rates), the conductive aluminium containers (one US price; it needs a quote),
+  Provo's permit fees (neighbouring schedules), and about a third of the hardware prices, read from search results where
+  the shop refused automated reading.
