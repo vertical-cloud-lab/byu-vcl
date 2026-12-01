@@ -1,0 +1,282 @@
+id,name,group,x_m,y_m,elev_m,asset,source,estimated,evidence
+sink-and-eye-rinse-counter--upper-cabine,"Sink and eye-rinse counter, upper cabinet",fixtures,7.478,1.951,0.0,counter,lab-tour model,,
+built-in-l-desk--run-a--with-open-shelve,"Built-in L-desk, run A, with open shelves",fixtures,7.458,8.173,0.0,wallDesk,lab-tour model,,
+built-in-l-desk--run-b,"Built-in L-desk, run B",fixtures,5.799,9.165,0.0,wallDesk,lab-tour model,,
+pass-through-shutter,Pass-through shutter,fixtures,6.431,9.545,0.0,shutter,lab-tour model,,
+whiteboard--page-right-wall,"Whiteboard, page-right wall",fixtures,7.846,5.776,0.95,wallBoard,lab-tour model,,
+whiteboard--robot-arm-workflow---on-cb15,"Whiteboard ""Robot Arm Workflow"", on CB158",fixtures,2.612,7.05,0.95,wallBoard,lab-tour model,,
+chilled-water-and-power-drops,Chilled-water and power drops,fixtures,1.92,0.0,0.0,wallPipes,lab-tour model,,
+paper-towel-dispenser-by-the-154a-door,Paper-towel dispenser by the 154A door,fixtures,7.418,3.353,1.25,towelDispenser,lab-tour model,,
+paper-towel-dispenser-by-the-entrance,Paper-towel dispenser by the entrance,fixtures,7.748,0.884,1.25,towelDispenser,lab-tour model,,
+fire-alarm-by-the-shutter,Fire alarm by the shutter,fixtures,6.0,9.535,2.0,fireAlarm,lab-tour model,,
+fire-alarm-by-the-entrance,Fire alarm by the entrance,fixtures,3.55,9.535,2.05,fireAlarm,lab-tour model,,
+disconnect-switch-1--atomizer-supply,Disconnect switch 1 (atomizer supply),fixtures,4.717,0.08,1.45,disconnect,lab-tour model,,
+disconnect-switch-2,Disconnect switch 2,fixtures,5.117,0.08,1.45,disconnect,lab-tour model,,
+coat-hook-rail-by-the-entrance,Coat-hook rail by the entrance,fixtures,2.88,9.553,1.62,hook,lab-tour model,,
+led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.134,1.036,2.69,bin,lab-tour model,,
+led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
+atomizer-enclosure--14---10-3---9-ft,"Atomizer enclosure, 14 × 10.3 × 9 ft",enclosure,2.134,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
+amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0341_A"
+argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,3.52,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
+argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,3.78,0.2,0.0,cylinder,new model,,t0309_A
+gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.039,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
+three-place-cylinder-wall-rack-and-chain,Three-place cylinder wall rack and chains,enclosure,3.78,0.04,1.05,bin,lab-tour model,,t0309_A
+nilfisk-cfm-118exp-atex-vacuum,Nilfisk CFM 118EXP ATEX vacuum,enclosure,3.932,0.762,0.0,vacuum,lab-tour model,,t0309_A
+heat-exchanger--chiller-loop,Heat exchanger (chiller loop),enclosure,1.433,1.097,0.0,heatSink,new model,,"t0337_A, t0341_A"
+airgradient-one-air-monitor--on-the-heat,AirGradient ONE air monitor (on the heat exchanger),enclosure,1.333,1.217,0.72,airgradient,lab-tour model,,t0341_A: white monitor on the heat exchanger
+carton-on-the-heat-exchanger---this-side,"Carton on the heat exchanger (""this side up"")",enclosure,1.553,0.977,0.72,box,new model,,t0337_A
+consumables-desk--light-wood-top,Consumables desk (light wood top),enclosure,0.853,0.442,0.0,deskTable,new model,,"t0329_A, t0333_A"
+black-hard-case,Black hard case,enclosure,0.303,0.292,0.74,caseBox,new model,,t0329_A
+black-hard-case--small,"Black hard case, small",enclosure,0.703,0.242,0.74,caseBox,new model,,t0329_A
+wash-bottle--blue-cap,"Wash bottle, blue cap",enclosure,1.003,0.492,0.74,bottle,new model,,t0329_A
+hdpe-bottle--blue-cap,"HDPE bottle, blue cap",enclosure,1.093,0.512,0.74,bottle,new model,,t0329_A
+ear-defenders,Ear defenders,enclosure,1.303,0.292,0.74,printedPart,new model,,t0329_A
+orange-handled-tool,Orange-handled tool,enclosure,0.453,0.642,0.74,tool,new model,,t0329_A
+zip-bags-of-parts,Zip bags of parts,enclosure,0.853,0.662,0.74,bag,new model,,t0329_A
+white-box,White box,enclosure,1.433,0.562,0.74,box,new model,,t0329_A
+white-box--small,"White box, small",enclosure,1.203,0.662,0.74,box,new model,,t0329_A
+roll-of-paper-towel,Roll of paper towel,enclosure,0.753,0.392,0.74,bottle,new model,,t0329_A
+black-bag,Black bag,enclosure,1.453,0.222,0.74,bag,new model,,t0329_A
+clamp-lid-pail-under-the-desk,Clamp-lid pail under the desk,enclosure,0.353,0.442,0,bucket,new model,,t0333_A
+carton-of-tape-rolls-under-the-desk,Carton of tape rolls under the desk,enclosure,0.853,0.392,0,box,new model,,t0333_A
+amazemet-carton-under-the-desk,AMAZEMET carton under the desk,enclosure,1.303,0.392,0,box,new model,,"#288 photos, t0333_A"
+red-office-chair,Red office chair,enclosure,0.975,1.219,0.0,officeChair,new model,,"t0313_A, t0317_A"
+powder-storage-cabinet--steel,Powder storage cabinet (steel),enclosure,0.259,1.28,0.0,cabinet,lab-tour model,,"t0353_A, t0357_A"
+rubber-floor-mat,Rubber floor mat,enclosure,2.195,1.402,0.0,floorMatTile,new model,,10/01 frame
+vacuum-pump-box,Vacuum pump box,enclosure,2.758,0.152,0.0,crate,lab-tour model,,10/01 frame
+big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,3.658,1.341,0.0,trashCan,new model,,"t0301_A, t0309_A"
+black-backpack,Black backpack,enclosure,3.353,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"
+prep-table--white-top,Prep table (white top),enclosure,2.21,2.697,0.0,deskTable,new model,,"t0365_A, t0381_B"
+a-d-hr-100a-balance-with-breeze-break,A&D HR-100A balance with breeze break,enclosure,2.26,2.677,0.76,lw_balance_hr100a.glb,lab-models labware CAD,,t0381_B
+powder-doser--auger-on-printed-frame,Powder doser (auger on printed frame),enclosure,2.26,2.677,0.94,full_assembly_165.glb,powder-doser CAD,,"t0365_A, t0381_B: the doser stands on the prep table inside the enclosure"
+doser-camera-pole,Doser camera pole,enclosure,1.86,2.847,0.76,printedPart,new model,,t0381_B
+doser-control-board,Doser control board,enclosure,1.76,2.547,0.76,pcbBoard,new model,,t0381_B
+wood-block,Wood block,enclosure,1.66,2.817,0.76,printedPart,new model,,t0381_B
+vials--red-caps,"Vials, red caps",enclosure,2.66,2.597,0.76,rackVials,new model,,t0381_B
+wire-spool-and-usb-hub,Wire spool and USB hub,enclosure,2.81,2.897,0.76,printedPart,new model,,t0381_B
+tweezers-and-probe,Tweezers and probe,enclosure,2.06,2.447,0.76,tool,new model,,t0381_B
+work-table-2--white-top,Work table 2 (white top),enclosure,0.93,2.697,0.0,deskTable,new model,,"t0389_B, t0401_B"
+gilson-pipette-tip-carton,Gilson pipette-tip carton,enclosure,1.28,2.747,0.74,box,new model,,"t0385_A, t0389_B"
+purple-tool-case,Purple tool case,enclosure,0.83,2.647,0.74,caseBox,new model,,"t0385_A, t0389_B"
+flashlight,Flashlight,enclosure,0.68,2.797,0.74,tool,new model,,"t0385_A, t0389_B"
+screwdriver,Screwdriver,enclosure,0.93,2.847,0.74,tool,new model,,"t0385_A, t0389_B"
+black-marker-pens,Black marker pens,enclosure,0.58,2.577,0.74,tool,new model,,"t0385_A, t0389_B"
+printed-sheets,Printed sheets,enclosure,1.03,2.497,0.74,sheet,new model,,"t0385_A, t0389_B"
+insulated-bottle--black,Insulated bottle (black),enclosure,0.45,2.817,0.74,bottle,new model,,"t0385_A, t0389_B"
+wash-bottle--blue,"Wash bottle, blue",enclosure,0.45,2.577,0.74,bottle,new model,,"t0385_A, t0389_B"
+white-cup,White cup,enclosure,1.43,2.517,0.74,tub,new model,,"t0385_A, t0389_B"
+white-bucket-under-table-2,White bucket under table 2,enclosure,0.63,2.647,0,bucket,new model,,t0401_B
+purple-office-chair,Purple office chair,enclosure,1.006,2.134,0.0,officeChair,new model,,"t0389_B, t0393_B"
+black-drafting-stool-holding-the-power-s,Black drafting stool holding the power strip,enclosure,4.054,2.926,0.0,stool,lab-tour model,,#288 photos
+quest-dual-155-dehumidifier--on-the-roof,Quest Dual 155 dehumidifier (on the roof),enclosure,3.292,0.732,2.84,dehumidifier,lab-tour model,yes,w02MRlZhpNk thumbnail
+enclosure-camera-picam-ot2--offline-sinc,Enclosure camera picam-ot2 (offline since 11-09),enclosure,4.13,3.002,2.59,camera,lab-tour model,yes,10/01 frame
+pine-x-leg-table-under-the-cell,Pine X-leg table under the cell,piper,0.64,4.862,0.0,pineTable,lab-tour model,,"t0429_A, t0457_A"
+plywood-top,Plywood top,piper,0.64,4.862,0.76,bin,lab-tour model,,t0457_A
+pvc-and-canvas-arm-cell--50-in,PVC-and-canvas arm cell (50 in),piper,0.64,4.862,0.78,pvcCell,lab-tour model,,"t0425_A, t0441_A, t0449_A"
+agilex-piper-arm,AgileX PiPER arm,piper,0.61,4.882,0.78,piper_rest.glb,robot-arms PiPER twin meshes,,t0429_A
+bambu-lab-a1-mini--thumbelina,"Bambu Lab A1 mini ""Thumbelina""",piper,0.82,5.212,0.78,a1mini.glb,lab-models CAD (byu-vcl PR #240),,h5TJ0nLUljU 11-29 frame
+ams-lite-with-four-spools,AMS lite with four spools,piper,0.31,5.102,0.78,amsLite,lab-tour model,,t0453_A
+plywood-box,Plywood box,piper,0.14,4.862,0.78,bin,lab-tour model,,t0453_A
+large-open-carton,Large open carton,piper,0.3,4.592,0.78,carton,lab-tour model,,t0453_A
+black-mock-up-of-the-cubxl-deck,Black mock-up of the CubXL deck,piper,0.94,4.942,0.78,mockDeck,lab-tour model,,t0457_A
+pink-bin,Pink bin,piper,1.1,5.312,0.78,bin,lab-tour model,,11-29 frame
+blue-build-plate,Blue build plate,piper,0.7,4.762,0.78,bin,lab-tour model,,11-29 frame
+black-tray,Black tray,piper,0.67,4.332,0.78,bin,lab-tour model,,11-29 frame
+plywood-offcut,Plywood offcut,piper,0.88,4.632,0.78,bin,lab-tour model,,11-29 frame
+pi-5-board,Pi 5 board,piper,0.08,4.392,0.78,bin,lab-tour model,,11-29 frame
+red-parts-tray,Red parts tray,piper,1.09,4.742,0.78,printedPart,new model,,t0457_A
+blue-printed-gripper-part,Blue printed gripper part,piper,1.06,5.062,0.78,printedPart,new model,,t0457_A
+cell-camera-1--pi-camera-on-its-post,Cell camera 1 (Pi camera on its post),piper,1.26,4.252,1.96,camera,lab-tour model,,robot-arms#38
+pi-5-for-cell-camera-1,Pi 5 for cell camera 1,piper,1.136,4.362,0.78,pi,lab-tour model,,robot-arms#38
+cell-camera-2--pi-camera-on-its-post,Cell camera 2 (Pi camera on its post),piper,0.02,4.252,1.96,camera,lab-tour model,,robot-arms#38
+pi-5-for-cell-camera-2,Pi 5 for cell camera 2,piper,0.144,4.362,0.78,pi,lab-tour model,,robot-arms#38
+yellow-e-stop-on-the-front-right-leg,Yellow E-stop on the front-right leg,piper,1.24,4.262,0.45,bin,lab-tour model,,t0457_A
+black-top-bench-with-wood-cabinet--h2d-b,Black-top bench with wood cabinet (H2D bench),piper,1.92,4.0,0.0,labBench,lab-tour model,,"t0413_A, t0417_A"
+bambu-lab-h2d--théoden,"Bambu Lab H2D ""Théoden""",piper,1.67,4.0,0.91,h2d.glb,lab-models CAD (byu-vcl PR #240),,"t0417_A, t0425_A: the H2D is in CB154 now"
+ams-2-pro-on-the-h2d,AMS 2 Pro on the H2D,piper,1.67,4.0,1.536,amsTop,new model,,t0425_A
+white-printed-stand--blue-tape,"White printed stand, blue tape",piper,2.22,3.95,0.91,printedPart,new model,,t0417_A
+bambu-accessory-box,Bambu accessory box,piper,2.37,3.8,0.91,box,new model,,t0417_A
+bambu-accessory-box--flat,"Bambu accessory box, flat",piper,2.12,3.78,0.91,box,new model,,t0417_A
+white-box-2,White box,piper,2.47,4.1,0.91,box,new model,,t0417_A
+red-handled-cutters,Red-handled cutters,piper,1.97,3.73,0.91,tool,new model,,t0417_A
+tall-carton-beside-the-h2d-bench,Tall carton beside the H2D bench,piper,2.72,3.95,0.0,box,new model,,t0417_A
+blue-storage-tote,Blue storage tote,piper,1.15,3.62,0.0,tote,new model,,"t0421_A, t0425_A"
+small-translucent-bin,Small translucent bin,piper,2.3,4.62,0.0,trashCan,new model,,t0433_A
+black-step-stool,Black step stool,piper,2.45,4.95,0.0,sideTable,new model,,"t0433_A, t0469_A"
+black-top-bench-on-wood-open-shelves--ap,Black-top bench on wood open shelves (AprilTag bench),piper,1.951,5.166,0.0,shelfBench,new model,,"t0461_A, t0465_A"
+apriltag-sheet,AprilTag sheet,piper,2.101,5.116,0.9,sheet,new model,,t0461_A
+white-acrylic-plate,White acrylic plate,piper,1.701,5.216,0.9,sheet,new model,,t0461_A
+blue-printed-gripper-finger,Blue printed gripper finger,piper,2.401,5.046,0.9,printedPart,new model,,t0461_A
+blue-printed-gripper-finger-2,Blue printed gripper finger 2,piper,2.331,5.286,0.9,printedPart,new model,,t0461_A
+blue-tag-cube-collar,Blue tag-cube collar,piper,2.151,5.366,0.9,printedPart,new model,,t0461_A
+scissors,Scissors,piper,1.851,4.986,0.9,tool,new model,,t0461_A
+white-rod-on-a-blue-holder,White rod on a blue holder,piper,1.501,5.066,0.9,printedPart,new model,,t0461_A
+black-parts,Black parts,piper,1.601,5.366,0.9,printedPart,new model,,t0461_A
+f-clamp--orange,F-clamp (orange),piper,2.151,5.166,0.45,clamp,new model,,"t0465_A, t0469_A"
+f-clamp--orange--2,F-clamp (orange) 2,piper,1.951,5.116,0.45,clamp,new model,,"t0465_A, t0469_A"
+f-clamp--black,F-clamp (black),piper,1.801,5.216,0.45,clamp,new model,,"t0465_A, t0469_A"
+pvc-pipe-offcuts,PVC pipe offcuts,piper,1.651,5.166,0.1,pipeBundle,new model,,"t0465_A, t0469_A"
+carton--lower-shelf,Carton (lower shelf),piper,2.301,5.166,0.1,box,new model,,"t0465_A, t0469_A"
+carton--middle-shelf,Carton (middle shelf),piper,2.351,5.166,0.45,box,new model,,"t0465_A, t0469_A"
+atomizer-transformer,Atomizer transformer,piper,0.61,3.688,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames"
+white-work-table-under-the-whiteboard,White work table under the whiteboard,entrance,2.93,7.05,0.0,deskTable,new model,,"t0173_B, t0529_A"
+analytical-balance-with-draft-shield,Analytical balance with draft shield,entrance,2.93,6.6,0.74,analyticalBalance,new model,,t0529_A
+network-cable-and-small-parts,Network cable and small parts,entrance,3.03,7.15,0.74,cableCoil,new model,,t0173_B
+clear-bag-of-parts,Clear bag of parts,entrance,2.83,7.45,0.74,bag,new model,,t0529_A
+black-remote---meter,Black remote / meter,entrance,3.13,6.95,0.74,printedPart,new model,,t0529_A
+orange-lanyard,Orange lanyard,entrance,2.73,6.8,0.74,tool,new model,,t0529_A
+maroon-office-chair,Maroon office chair,entrance,3.6,7.6,0.0,officeChair,new model,,"t0505_A, t0529_A"
+aluminium-step-ladder,Aluminium step ladder,entrance,2.72,8.85,0.0,ladder,new model,,"t0509_A, t0517_A"
+shipping-carton-1,Shipping carton 1,entrance,2.9,9.25,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-2,Shipping carton 2,entrance,2.9,9.25,0.4,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-3,Shipping carton 3,entrance,3.45,9.2,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-4,Shipping carton 4,entrance,3.15,8.6,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-5,Shipping carton 5,entrance,3.15,8.6,0.35,box,new model,,"t0497_A, t0501_A, t0505_A"
+white-5-gallon-jug--red-label,"White 5-gallon jug, red label",entrance,4.55,9.265,0.0,jug,new model,,"t0497_A, t0501_A, t0525_A"
+white-lab-coat,White lab coat,entrance,2.78,9.445,1.66,coat,new model,,"t0013_B, t0533_A"
+black-coat,Black coat,entrance,2.98,9.445,1.66,coat,new model,,"t0013_B, t0533_A"
+black-office-chair,Black office chair,entrance,3.9,8.15,0.0,officeChair,new model,,t0497_A
+opentrons-ot-2--blacked-out-with-cardboa,Opentrons OT-2 (blacked out with cardboard),desk,5.334,9.235,0.9,ot2.glb,Opentrons' reference STEP,,"t0001_A, t0013_B, t0537_A"
+white-benchtop-unit-beside-the-ot-2,White benchtop unit beside the OT-2,desk,4.877,9.185,0.9,benchScale,new model,,"t0013_A, t0537_A"
+black-bar-on-the-white-unit,Black bar on the white unit,desk,4.877,9.135,0.99,printedPart,new model,,t0013_A
+paper-slips--teal,Paper slips (teal),desk,4.755,9.445,0.9,sheet,new model,,"t0001_A, t0537_A"
+paper-slips-2,Paper slips 2,desk,5.005,9.395,0.9,sheet,new model,,"t0001_A, t0537_A"
+sticky-notes,Sticky notes,desk,5.255,9.345,0.9,sheet,new model,,"t0001_A, t0537_A"
+small-white-cup,Small white cup,desk,4.663,9.365,0.9,tub,new model,,t0013_A
+tip-rack-box,Tip-rack box,desk,5.791,8.945,0.9,box,new model,,t0017_A
+monitor--facing-the-room,Monitor (facing the room),desk,6.462,9.065,0.9,monitor,lab-tour model,,"t0021_A, t0053_A"
+monitor-2,Monitor 2,desk,5.912,9.165,0.9,monitor,lab-tour model,,t0021_A
+keyboard,Keyboard,desk,6.462,8.865,0.9,keyboard,new model,,t0021_A
+mouse,Mouse,desk,6.162,8.845,0.9,mouse,new model,,t0021_A
+pc-tower--caedm-workstation,PC tower (CAEDM workstation),desk,7.012,9.135,0.9,pcTower,lab-tour model,,"robot-arms#2 photo B, t0053_A"
+box-on-the-tower,Box on the tower,desk,7.012,9.135,1.32,box,new model,,robot-arms#2 photo B
+pc-tower--ezstat-windows-7-pc,PC tower (EZstat Windows 7 PC),desk,5.512,9.165,0.9,pcTower,lab-tour model,,t0021_A
+cubxl-liquid-handler--proverxl-4030-fram,CubXL liquid handler (PROVerXL 4030 frame),desk,7.438,8.534,0.9,cubxl.glb,lab-models CAD (byu-vcl PR #240),,"t0033_A, t0057_B"
+ezstat-pro-potentiostat,EZstat Pro potentiostat,desk,7.458,7.754,0.9,potentiostat,lab-tour model,,#133 photos
+cubxl-pi-5,CubXL Pi 5,desk,7.658,8.834,0.9,pi,lab-tour model,,#133
+cubxl-deck-camera,CubXL deck camera,desk,7.138,8.534,1.52,camera,lab-tour model,,#133
+carton-on-run-a--by-the-whiteboard,Carton on run A (by the whiteboard),desk,7.408,7.023,0.9,box,new model,,"t0033_A, t0057_B"
+carton-on-run-a--small,"Carton on run A, small",desk,7.358,7.323,0.9,box,new model,,"t0033_A, t0057_B"
+white-acrylic-sheet,White acrylic sheet,desk,7.408,7.723,0.9,sheet,new model,,"t0033_A, t0057_B"
+pink-and-purple-kit-box,Pink-and-purple kit box,desk,7.458,7.973,0.9,box,new model,,"t0033_A, t0057_B"
+media-bottle-1--gl45--blue-cap,"Media bottle 1 (GL45, blue cap)",desk,7.378,8.223,0.9,lw_media_bottle_gl45.glb,lab-models labware CAD,,"t0033_A, t0057_B"
+media-bottle-2--gl45--blue-cap,"Media bottle 2 (GL45, blue cap)",desk,7.408,8.313,0.9,lw_media_bottle_gl45.glb,lab-models labware CAD,,"t0033_A, t0057_B"
+hotplate-stirrer--white,Hotplate stirrer (white),desk,7.408,8.493,0.9,benchScale,new model,,"t0033_A, t0057_B"
+orange-tip-box,Orange tip box,desk,7.308,8.673,0.9,box,new model,,"t0033_A, t0057_B"
+blue-screwdriver,Blue screwdriver,desk,7.338,8.773,0.9,tool,new model,,"t0033_A, t0057_B"
+blue-label-tape,Blue label tape,desk,7.158,8.453,0.9,tool,new model,,"t0033_A, t0057_B"
+grey-bin-under-run-a,Grey bin under run A,desk,7.458,7.315,0.0,bin,lab-tour model,,t0029_A
+white-5-gallon-jug-under-run-b,White 5-gallon jug under run B,desk,4.999,9.265,0.0,trash,lab-tour model,,"robot-arms#2, byu-vcl#133"
+open-wood-shelf-unit-under-run-a,Open wood shelf unit under run A,desk,7.558,8.077,0.0,woodShelf,new model,,t0029_A
+carton--under-run-a,Carton (under run A),desk,7.538,7.827,0.06,box,new model,,t0029_A
+poly-bags--under-run-a,Poly bags (under run A),desk,7.538,8.277,0.06,bag,new model,,t0029_A
+bubble-wrap-bag,Bubble-wrap bag,desk,7.538,7.877,0.42,bag,new model,,t0029_A
+carton-of-parts,Carton of parts,desk,7.538,8.277,0.42,box,new model,,t0029_A
+black-office-chair--corner,Black office chair (corner),desk,6.25,8.65,0.0,officeChair,new model,,t0021_A
+black-office-chair-2--corner,Black office chair 2 (corner),desk,6.75,7.85,0.0,officeChair,new model,,"t0021_A, t0029_A"
+black-lab-stool-with-foot-ring,Black lab stool with foot ring,desk,6.0,8.05,0.0,labStool,new model,,t0025_A
+mason-jar,Mason jar,desk,7.678,6.882,1.78,bottle,new model,,"t0037_B, t0057_B"
+zip-bag-of-tools,Zip bag of tools,desk,7.678,7.032,1.78,bag,new model,,"t0037_B, t0057_B"
+aerosol-can,Aerosol can,desk,7.678,7.212,1.78,can,new model,,"t0037_B, t0057_B"
+wash-bottle--green-cap,"Wash bottle, green cap",desk,7.678,7.312,1.78,bottle,new model,,"t0037_B, t0057_B"
+tub--blue-lid,"Tub, blue lid",desk,7.678,7.432,1.78,tub,new model,,"t0037_B, t0057_B"
+pipe-fittings,Pipe fittings,desk,7.678,6.882,1.47,printedPart,new model,,"t0037_B, t0057_B"
+metal-parts,Metal parts,desk,7.678,7.012,1.47,printedPart,new model,,"t0037_B, t0057_B"
+wash-bottle--red-cap,"Wash bottle, red cap",desk,7.678,7.192,1.47,bottle,new model,,"t0037_B, t0057_B"
+pink-bag,Pink bag,desk,7.678,7.282,1.47,bag,new model,,"t0037_B, t0057_B"
+tall-hdpe-bottle,Tall HDPE bottle,desk,7.678,7.382,1.47,bottle,new model,,"t0037_B, t0057_B"
+white-bottle--blue-label,"White bottle, blue label",desk,7.678,7.472,1.47,bottle,new model,,"t0037_B, t0057_B"
+yellow-capped-vial,Yellow-capped vial,desk,7.678,7.552,1.47,bottle,new model,,"t0037_B, t0057_B"
+black-filament-bag,Black filament bag,desk,7.678,7.732,1.78,bag,new model,,"t0037_B, t0057_B"
+black-printed-rack,Black printed rack,desk,7.678,7.902,1.78,printedPart,new model,,"t0037_B, t0057_B"
+black-printed-rack-2,Black printed rack 2,desk,7.678,8.052,1.78,printedPart,new model,,"t0037_B, t0057_B"
+white-box-3,White box,desk,7.678,8.162,1.78,box,new model,,"t0037_B, t0057_B"
+carton---this-side-up,"Carton (""this side up"")",desk,7.678,8.312,1.78,box,new model,,"t0037_B, t0057_B"
+chemical-box--red-label,"Chemical box, red label",desk,7.678,7.712,1.47,box,new model,,"t0037_B, t0057_B"
+amber-glass-bottle,Amber glass bottle,desk,7.678,7.812,1.47,bottle,new model,,"t0037_B, t0057_B"
+chemical-bottle--red-cap,"Chemical bottle, red cap",desk,7.678,7.932,1.47,bottle,new model,,"t0037_B, t0057_B"
+carton--orange-label,"Carton, orange label",desk,7.678,8.032,1.47,box,new model,,"t0037_B, t0057_B"
+wire-coil,Wire coil,desk,7.678,8.162,1.47,tub,new model,,"t0037_B, t0057_B"
+white-tray,White tray,desk,7.678,8.252,1.47,tub,new model,,"t0037_B, t0057_B"
+gallon-jug--translucent,Gallon jug (translucent),desk,7.678,8.352,1.47,jug,new model,,"t0037_B, t0057_B"
+yellow-powder-pouch,Yellow powder pouch,desk,7.678,8.582,1.78,bag,new model,,"t0037_B, t0057_B"
+yellow-powder-pouch-2,Yellow powder pouch 2,desk,7.678,8.712,1.78,bag,new model,,"t0037_B, t0057_B"
+small-parts,Small parts,desk,7.678,8.632,1.47,printedPart,new model,,"t0037_B, t0057_B"
+black-top-bench-on-wood-open-shelves--1,Black-top bench on wood open shelves (1),board,7.478,5.12,0.0,shelfBench,new model,,"t0141_A, t0153_A"
+black-top-bench-on-wood-open-shelves--2,Black-top bench on wood open shelves (2),board,7.478,6.27,0.0,shelfBench,new model,,"t0141_A, t0201_A"
+open-carton,Open carton,board,7.528,5.52,0.91,box,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+open-carton-2,Open carton 2,board,7.578,5.17,0.91,box,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+zip-bags-of-parts-2,Zip bags of parts,board,7.378,4.82,0.91,bag,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+orange-case,Orange case,board,7.228,4.87,0.91,caseBox,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+white-tag-card,White tag card,board,7.228,5.07,0.91,sheet,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+carton-with-label,Carton with label,board,7.628,4.67,0.91,box,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+open-carton-3,Open carton 3,board,7.528,5.92,0.91,box,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+white-printed-stand,White printed stand,board,7.378,6.17,0.91,printedPart,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+blue-printed-disc,Blue printed disc,board,7.228,6.32,0.91,printedPart,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+blue-printed-gripper,Blue printed gripper,board,7.478,6.39,0.91,printedPart,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+blue-printed-bracket,Blue printed bracket,board,7.358,6.49,0.91,printedPart,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+digital-bench-scale,Digital bench scale,board,7.528,6.67,0.91,benchScale,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+carton,Carton,board,7.678,6.32,0.91,box,new model,,"t0077_A, t0081_A, t0117_A, t0141_A"
+yellow-padded-envelope,Yellow padded envelope,board,7.478,4.77,0.45,bag,new model,,"t0089_A, t0105_A, t0145_A"
+poly-bags,Poly bags,board,7.478,5.07,0.45,bag,new model,,"t0089_A, t0105_A, t0145_A"
+white-funnel--large,White funnel (large),board,7.478,5.42,0.45,funnel,new model,,"t0089_A, t0105_A, t0145_A"
+bubble-wrap-bags,Bubble-wrap bags,board,7.478,4.82,0.1,bag,new model,,"t0089_A, t0105_A, t0145_A"
+flat-carton,Flat carton,board,7.478,5.22,0.1,box,new model,,"t0089_A, t0105_A, t0145_A"
+poly-bagged-tubes,Poly-bagged tubes,board,7.478,5.52,0.1,bag,new model,,"t0089_A, t0105_A, t0145_A"
+yellow-padded-envelope-2,Yellow padded envelope 2,board,7.478,5.92,0.45,bag,new model,,"t0089_A, t0105_A, t0145_A"
+zip-bags,Zip bags,board,7.478,6.27,0.45,bag,new model,,"t0089_A, t0105_A, t0145_A"
+carton--middle-shelf-2,Carton (middle shelf),board,7.478,6.62,0.45,box,new model,,"t0089_A, t0105_A, t0145_A"
+white-tote,White tote,board,7.478,5.97,0.1,tote,new model,,"t0089_A, t0105_A, t0145_A"
+bags-of-parts,Bags of parts,board,7.478,6.42,0.1,bag,new model,,"t0089_A, t0105_A, t0145_A"
+small-gantry--aluminium-frame--white-car,"Small gantry (aluminium frame, white carriage)",board,7.438,6.62,0.91,cubxl,lab-tour model,yes,t0201_A
+big-grey-trash-can-with-black-liner,Big grey trash can with black liner,board,7.408,4.22,0.0,trashCan,new model,,"t0157_A, t0161_A"
+yellow-class-d-extinguisher,Yellow Class D extinguisher,board,7.658,3.703,0.0,extinguisher,lab-tour model,,"t0157_A, gripper cam 11-05"
+grey-bin-under-the-towel-dispenser,Grey bin under the towel dispenser,board,7.508,3.338,0.0,trashCan,new model,,t0217_A
+island--black-top-bench---raised-wood-sh,Island: black-top bench + raised wood shelf,island,4.023,6.584,0.0,islandBench,new model,,"t0173_B, t0485_B"
+blue-plastic-case,Blue plastic case,island,3.123,6.934,0.9,caseBox,new model,,"t0169_A, t0173_B, t0189_A"
+blue-printed-fixture,Blue printed fixture,island,3.523,6.784,0.9,printedPart,new model,,"t0169_A, t0173_B, t0189_A"
+blue-printed-part,Blue printed part,island,3.723,7.034,0.9,printedPart,new model,,"t0169_A, t0173_B, t0189_A"
+handheld-device--white--blue,"Handheld device (white, blue)",island,4.073,6.884,0.9,printedPart,new model,,"t0169_A, t0173_B, t0189_A"
+orange-pouch,Orange pouch,island,4.323,7.084,0.9,bag,new model,,"t0169_A, t0173_B, t0189_A"
+foil-bags,Foil bags,island,4.523,6.734,0.9,bag,new model,,"t0169_A, t0173_B, t0189_A"
+sheet-metal-tray-of-rods,Sheet-metal tray of rods,island,4.873,6.834,0.9,box,new model,,"t0169_A, t0173_B, t0189_A"
+blue-printed-spiral,Blue printed spiral,island,5.073,7.034,0.9,printedPart,new model,,"t0169_A, t0173_B, t0189_A"
+black-parts-box,Black parts box,island,2.923,6.684,0.9,box,new model,,"t0169_A, t0173_B, t0189_A"
+red-tag,Red tag,island,4.673,7.134,0.9,sheet,new model,,"t0169_A, t0173_B, t0189_A"
+sparc-nitrogen-regulator-box,SPARC nitrogen regulator box,island,3.073,6.159,1.03,regulatorBox,new model,,"t0173_B, t0485_B"
+papers,Papers,island,3.573,6.159,1.03,sheet,new model,,"t0173_B, t0485_B"
+papers-2,Papers 2,island,3.923,6.159,1.03,sheet,new model,,"t0173_B, t0485_B"
+parts-tray--clear,Parts tray (clear),island,4.273,6.159,1.03,box,new model,,"t0173_B, t0485_B"
+manila-folder,Manila folder,island,4.623,6.159,1.03,sheet,new model,,"t0173_B, t0485_B"
+blue-ethernet-cable-coil,Blue Ethernet cable coil,island,5.073,6.159,1.03,cableCoil,new model,,"t0173_B, t0485_B"
+carton-on-the-raised-shelf,Carton on the raised shelf,island,2.823,6.159,1.03,box,new model,,"t0173_B, t0485_B"
+carton-under-the-raised-shelf,Carton under the raised shelf,island,3.223,6.159,0.07,box,new model,,"t0169_A, t0173_B"
+carton-under-the-raised-shelf-2,Carton under the raised shelf 2,island,4.023,6.159,0.07,box,new model,,"t0169_A, t0173_B"
+box-of-supplies,Box of supplies,island,4.773,6.159,0.52,box,new model,,"t0169_A, t0173_B"
+poly-bags--under-the-shelf,Poly bags (under the shelf),island,3.623,6.159,0.52,bag,new model,,"t0169_A, t0173_B"
+blue-two-drawer-cabinet,Blue two-drawer cabinet,island,2.423,6.734,0.0,fileCabinet,new model,,"t0477_A, t0481_A, t0479_B"
+carton-of-blue-printed-parts--floor,Carton of blue printed parts (floor),island,2.473,7.204,0.0,box,new model,,"t0477_A, t0479_B"
+black-lab-stool-with-foot-ring--island,Black lab stool with foot ring (island),island,3.023,7.434,0.0,labStool,new model,,"t0477_A, t0481_A"
+black-mesh-office-chair--island,Black mesh office chair (island),island,4.323,7.534,0.0,officeChair,new model,,"t0173_B, t0485_B"
+black-office-chair--island--2,Black office chair (island) 2,island,5.123,7.484,0.0,officeChair,new model,,t0181_A
+black-lab-stool-with-foot-ring--island--,Black lab stool with foot ring (island) 2,island,5.573,6.284,0.0,labStool,new model,,"t0181_A, t0185_A"
+grey-office-chair,Grey office chair,island,3.423,5.534,0.0,officeChair,new model,,t0473_A
+white-side-table,White side table,island,3.923,5.334,0.0,sideTable,new model,,t0473_A
+yellow-and-black-cable-ramp,Yellow-and-black cable ramp,island,2.95,5.35,0.0,cableRamp,new model,,"t0169_A, t0409_A"
+black-backpack--floor,Black backpack (floor),island,5.373,7.334,0.0,backpack,new model,,t0185_A
+black-touchscreen-on-a-stand,Black touchscreen on a stand,sink,7.478,1.201,0.91,laptop,new model,,t0237_A
+red-and-white-safety-strip,Red-and-white safety strip,sink,7.328,1.451,0.91,sheet,new model,,t0237_A
+white-cable-coil,White cable coil,sink,7.528,1.601,0.91,cableCoil,new model,,t0237_A
+blue-tape-dispenser,Blue tape dispenser,sink,7.278,1.751,0.91,printedPart,new model,,t0237_A
+green-tape-roll,Green tape roll,sink,7.578,1.851,0.91,tool,new model,,t0237_A
+orange-handled-cutters,Orange-handled cutters,sink,7.378,2.001,0.91,tool,new model,,t0237_A
+orange-handled-cutters-2,Orange-handled cutters 2,sink,7.478,2.101,0.91,tool,new model,,t0237_A
+white-paper-bag,White paper bag,sink,7.658,1.951,0.91,bag,new model,,t0237_A
+green-handled-screwdriver,Green-handled screwdriver,sink,7.278,2.301,0.91,tool,new model,,t0237_A
+green-handled-screwdriver-2,Green-handled screwdriver 2,sink,7.378,2.401,0.91,tool,new model,,t0237_A
+black-pen-tray,Black pen tray,sink,7.678,1.351,0.91,printedPart,new model,,t0237_A
+clear-bag-of-parts-2,Clear bag of parts,sink,7.578,2.551,0.91,bag,new model,,t0237_A
+black-mesh-office-chair-by-door-154-2,Black mesh office chair by door 154-2,sink,6.55,0.75,0.0,officeChair,new model,,"t0209_A, t0217_A"
+grey-square-bin-by-door-154-2,Grey square bin by door 154-2,sink,5.75,0.25,0.0,trashCan,new model,,"t0213_A, t0225_A"
+grey-square-bin-by-door-154-2--2,Grey square bin by door 154-2 (2),sink,5.4,0.25,0.0,trashCan,new model,,"t0213_A, t0225_A"
+black-trash-can-by-the-sink,Black trash can by the sink,sink,6.908,3.0,0.0,trashCan,new model,,"t0209_A, t0489_A"

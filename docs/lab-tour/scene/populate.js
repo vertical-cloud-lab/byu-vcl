@@ -1,0 +1,375 @@
+// CB154, emptied and filled again one object at a time, from ../populate/inventory.json.
+//   populate.html?mode=populate   the animation; render.mjs calls LAB.frame(t) per frame
+//   populate.html?mode=full       the finished room, three-quarter still
+//   populate.html?mode=plan       the finished room from above, every object numbered by group
+//   populate.html?mode=empty      the empty room still
+//   populate.html?mode=view&cam=x,y,z&at=x,y,z&fov=60   any view of the finished room (to compare with a frame)
+// Plan coordinates are metres: x right of the Facilities plan's page-left wall, y down the page. World: X = x,
+// Z = y, Y up (as main.js).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as MD from './models.js';
+import { ASSET_BUILDERS } from './assets.js';
+import { ROOM, ENCLOSURE } from './lab.js';
+
+const W = 1920, H = 1080, DEG = Math.PI / 180;
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get('mode') || 'populate';
+const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
+const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS };
+const overlay = document.getElementById('overlay');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(MODE === 'plan' ? 0xffffff : 0xeef1f4);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.4;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b2a6, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+const RC = new THREE.Vector3(ROOM.w / 2, 0, ROOM.l / 2);
+sun.position.set(RC.x - 4, 12, RC.z - 6);
+sun.target.position.copy(RC);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
+
+const v2 = (x, y) => new THREE.Vector2(x, y);
+function div(cls, html, parent = overlay) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; }
+const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+const easeOutBack = (u) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+
+// ------------------------------------------------------------------ the empty room (walls, floor, doors, built-ins)
+const WALLS = [];
+const wallMats = () => [MD.mat('wall'), MD.mat('wall'), MD.mat('wallTop'), MD.mat('wall'), MD.mat('wall'), MD.mat('wall')];
+function slab(group, a, dir, n, s0, s1, t, y0, y1, mats) {
+  const len = s1 - s0;
+  if (len <= 0.001 || y1 - y0 <= 0.001) return;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(len, y1 - y0, t), mats);
+  m.position.set(a.x + dir.x * (s0 + len / 2) + n.x * t / 2, (y0 + y1) / 2, a.y + dir.y * (s0 + len / 2) + n.y * t / 2);
+  m.rotation.y = Math.atan2(-dir.y, dir.x);
+  m.castShadow = true; m.receiveShadow = true;
+  group.add(m);
+}
+function buildWall(w) {
+  const a = v2(...w.a), b = v2(...w.b), n = v2(...w.n), len = a.distanceTo(b), dir = b.clone().sub(a).normalize();
+  const t = w.t ?? ROOM.wallT, h = w.h ?? ROOM.h;
+  const full = new THREE.Group(), curb = new THREE.Group();
+  let s = 0;
+  for (const o of (w.openings || []).slice().sort((p, q) => p.from - q.from)) {
+    slab(full, a, dir, n, s, o.from, t, 0, h, wallMats());
+    slab(curb, a, dir, n, s, o.from, t, 0, ROOM.curb, wallMats());
+    slab(full, a, dir, n, o.from, o.to, t, 2.13, h, wallMats());
+    const door = Array(6).fill(MD.mat('door'));
+    slab(full, a, dir, n, o.from + 0.03, o.to - 0.03, 0.045, 0, 2.11, door);
+    slab(curb, a, dir, n, o.from + 0.03, o.to - 0.03, 0.045, 0, ROOM.curb, door);
+    s = o.to;
+  }
+  slab(full, a, dir, n, s, len, t, 0, h, wallMats());
+  slab(curb, a, dir, n, s, len, t, 0, ROOM.curb, wallMats());
+  scene.add(full, curb);
+  curb.visible = false;
+  WALLS.push({ full, curb, a, n, closet: !!w.closet });
+}
+function buildRoom() {
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2 * ROOM.wallT, ROOM.l + 2 * ROOM.wallT), MD.mat('floor'));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(ROOM.w / 2, 0, ROOM.l / 2); fl.receiveShadow = true;
+  scene.add(fl);
+  for (const w of ROOM.walls) buildWall(w);
+  for (const p of ROOM.pilasters || []) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(p.x1 - p.x0, ROOM.h, p.y1 - p.y0), wallMats());
+    m.position.set((p.x0 + p.x1) / 2, ROOM.h / 2, (p.y0 + p.y1) / 2); m.castShadow = true; m.receiveShadow = true;
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(p.x1 - p.x0, ROOM.curb, p.y1 - p.y0), wallMats());
+    curb.position.set((p.x0 + p.x1) / 2, ROOM.curb / 2, (p.y0 + p.y1) / 2); curb.visible = false;
+    scene.add(m, curb);
+    const nx = p.x1 >= ROOM.w - 1e-3 ? 1 : p.x0 <= 1e-3 ? -1 : 0, nz = p.y1 >= ROOM.l - 1e-3 ? 1 : p.y0 <= 1e-3 ? -1 : 0;
+    WALLS.push({ full: m, curb, a: v2(nx > 0 ? ROOM.w : 0, nz > 0 ? ROOM.l : 0), n: v2(nx, nz), closet: false });
+  }
+  for (const c of ROOM.columns || []) { const g = MD.column({ s: c.s, h: ROOM.h }); g.position.set(c.x, 0, c.y); scene.add(g); }
+  for (const r of ROOM.blocked || []) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(r.x1 - r.x0, 0.02, r.y1 - r.y0), MD.mat('wallTop'));
+    m.position.set((r.x0 + r.x1) / 2, ROOM.curb + 0.01, (r.y0 + r.y1) / 2);
+    scene.add(m);
+  }
+}
+function updateCutaway(camPos) {
+  const c = v2(camPos.x, camPos.z);
+  for (const w of WALLS) {
+    const cut = c.clone().sub(w.a).dot(w.n) > 0.01 || w.closet;
+    w.full.visible = !cut; w.curb.visible = cut;
+  }
+}
+
+// ------------------------------------------------------------------ the enclosure (an asset: it rises in the animation)
+function buildEnclosure() {
+  const E = ENCLOSURE, h = E.h, root = new THREE.Group();
+  for (const s of E.sides) {
+    const a = v2(...s.a), b = v2(...s.b), len = a.distanceTo(b), dir = b.clone().sub(a).normalize(), ang = Math.atan2(-dir.y, dir.x);
+    const put = (mesh, sAlong, y) => { mesh.position.set(a.x + dir.x * sAlong, y, a.y + dir.y * sAlong); mesh.rotation.y = ang; root.add(mesh); return mesh; };
+    const ops = (s.openings || []).slice().sort((p, q) => p.from - q.from);
+    const panel = (s0, s1, y0 = 0, y1 = h) => { if (s1 - s0 < 0.01) return; const m = new THREE.Mesh(new THREE.BoxGeometry(s1 - s0, y1 - y0, 0.02), MD.mat('panel')); m.renderOrder = 3; put(m, (s0 + s1) / 2, (y0 + y1) / 2); };
+    let cur = 0;
+    for (const o of ops) { panel(cur, o.from); cur = o.to; }
+    panel(cur, len);
+    const nPost = Math.max(1, Math.round(len / 1.2));
+    for (let i = 0; i <= nPost; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.04, h, 0.04), MD.mat('panelEdge')); p.castShadow = true; put(p, (i * len) / nPost, h / 2); }
+    put(new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, 0.05), MD.mat('panelEdge')), len / 2, h - 0.025);
+    for (const o of ops) {
+      const c = MD.stripCurtain(o.to - o.from, o.h ?? h);
+      c.position.set(a.x + dir.x * (o.from + o.to) / 2, 0, a.y + dir.y * (o.from + o.to) / 2); c.rotation.y = ang; root.add(c);
+      if ((o.h ?? h) < h) panel(o.from, o.to, o.h, h);
+    }
+  }
+  const [x0, y0] = E.outline[0], [x1, y1] = E.outline[2];
+  const beam = (len, x, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.06), MD.mat('panelEdge')); m.position.set(x, h - 0.03, z); m.rotation.y = ry; m.castShadow = true; root.add(m); };
+  beam(x1 - x0, (x0 + x1) / 2, y0 + 0.03, 0); beam(x1 - x0, (x0 + x1) / 2, y1, 0);
+  beam(y1 - y0, x0 + 0.03, (y0 + y1) / 2, Math.PI / 2); beam(y1 - y0, x1, (y0 + y1) / 2, Math.PI / 2);
+  for (const f of [0.33, 0.66]) beam(y1 - y0, x0 + f * (x1 - x0), (y0 + y1) / 2, Math.PI / 2);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.01, y1 - y0), MD.mat('roof'));
+  roof.position.set((x0 + x1) / 2, h, (y0 + y1) / 2); roof.renderOrder = 6; root.add(roof);
+  return root;
+}
+
+// ------------------------------------------------------------------ assets
+const loader = new GLTFLoader();
+const GLB = new Map();
+async function glb(url) {
+  if (!GLB.has(url)) GLB.set(url, loader.loadAsync(url).then((g) => g.scene));
+  return (await GLB.get(url)).clone(true);
+}
+async function buildItem(it) {
+  let obj;
+  if (it.glb) {
+    const raw = await glb(it.glb);
+    const holder = new THREE.Group();
+    if (it.up === 'z') raw.rotation.x = -Math.PI / 2;
+    raw.rotation.y = (it.glbYaw || 0) * DEG;
+    holder.add(raw);
+    holder.updateMatrixWorld(true);
+    let bb = new THREE.Box3().setFromObject(holder);
+    if (it.fit) {   // scale (uniformly, or per axis with fitAxes) to the measured size [w, h, d]
+      const sz = bb.getSize(new THREE.Vector3());
+      if (it.fitAxes) raw.scale.multiply(new THREE.Vector3(it.fit[0] / sz.x, it.fit[1] / sz.y, it.fit[2] / sz.z));
+      else { const k = Math.min(it.fit[0] / sz.x, it.fit[1] / sz.y, it.fit[2] / sz.z); raw.scale.multiplyScalar(k); }
+      holder.updateMatrixWorld(true);
+      bb = new THREE.Box3().setFromObject(holder);
+    } else if (it.scale) { raw.scale.multiplyScalar(it.scale); holder.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(holder); }
+    const c = bb.getCenter(new THREE.Vector3());
+    raw.position.x -= c.x; raw.position.z -= c.z; raw.position.y -= bb.min.y;
+    const tints = it.tint ? (typeof it.tint === 'string' ? { '*': it.tint } : it.tint) : null;
+    raw.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      if (tints) {
+        const key = Object.keys(tints).find((k) => k !== '*' && (o.name || '').toLowerCase().includes(k.toLowerCase())) || (tints['*'] ? '*' : null);
+        if (key) { o.material = o.material.clone(); o.material.color = new THREE.Color(tints[key]); if (o.material.map) o.material.map = null; o.material.metalness = Math.min(o.material.metalness ?? 0, 0.3); }
+      }
+    });
+    obj = holder;
+  } else if (it.kind === 'enclosure') {
+    obj = buildEnclosure();
+  } else {
+    const f = BUILDERS[it.kind];
+    if (!f) { console.error('no builder', it.kind, it.id); obj = new THREE.Group(); } else obj = f(it.opts || {});
+    if (it.scale) obj.scale.setScalar(it.scale);
+  }
+  const g = new THREE.Group();
+  g.add(obj);
+  for (const p of it.parts || []) {
+    const sub = await buildItem({ ...p, x: 0, y: 0 });
+    sub.position.set(p.dx || 0, p.elev || 0, p.dz || 0);
+    sub.rotation.y = (p.rot || 0) * DEG;
+    g.add(sub);
+  }
+  if (it.kind !== 'enclosure') { g.position.set(it.x ?? 0, it.elev || 0, it.y ?? 0); g.rotation.y = FACING[it.facing || 'down'] + (it.rot || 0) * DEG; }
+  return g;
+}
+
+// ------------------------------------------------------------------ inventory and the timeline
+const INV = await (await fetch('../populate/inventory.json')).json();
+buildRoom();
+for (const f of INV.fixtures) scene.add(await buildItem(f));
+const ITEMS = [];
+for (const it of INV.items) {
+  const g = await buildItem(it);
+  g.userData.base = g.position.clone();
+  scene.add(g);
+  const bb = new THREE.Box3().setFromObject(g);
+  ITEMS.push({ it, g, bb, size: bb.getSize(new THREE.Vector3()).length() });
+}
+const GROUPS = INV.groups.map((gr) => ({ ...gr, items: ITEMS.filter((x) => x.it.group === gr.id) }));
+for (const x of ITEMS) if (!GROUPS.find((gr) => gr.id === x.it.group)) console.error('item in unknown group', x.it.id, x.it.group);
+
+// timeline: per group, the camera moves (1.4 s), then its items drop in, big ones first; each waits for the one before
+const TL = { intro: 4.0, move: 1.5, after: 0.8, outro: 7.5 };
+let t = TL.intro;
+for (const gr of GROUPS) {
+  gr.tMove = t;
+  t += TL.move;
+  gr.items.sort((p, q) => (p.it.seq ?? 0) - (q.it.seq ?? 0) || q.size - p.size);
+  for (const x of gr.items) {
+    x.tIn = t;
+    const big = x.size > 1.2 || x.it.label;
+    t += big ? 0.55 : x.size > 0.45 ? 0.2 : 0.09;
+  }
+  gr.tEnd = t + 0.5;
+  t += TL.after;
+}
+const DURATION = t + TL.outro;
+
+function groupView(gr) {
+  if (gr.cam) return { pos: new THREE.Vector3(...gr.cam), at: new THREE.Vector3(...gr.at), fov: gr.fov || 42 };
+  const bb = new THREE.Box3();
+  for (const x of gr.items) bb.union(x.bb);
+  const c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
+  const r = Math.max(1.6, 0.75 * Math.hypot(s.x, s.z) + 0.6 * s.y);
+  const az = (gr.az ?? 30) * DEG, el = (gr.el ?? 35) * DEG;
+  return { pos: new THREE.Vector3(c.x + r * Math.cos(el) * Math.sin(az), c.y + r * Math.sin(el), c.z + r * Math.cos(el) * Math.cos(az)), at: c, fov: gr.fov || 42 };
+}
+const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 9.5, 11.5, ROOM.l / 2 + 10.5), at: new THREE.Vector3(ROOM.w / 2, 0.2, ROOM.l / 2 + 0.3), fov: 34 };
+for (const gr of GROUPS) gr.view = groupView(gr);
+
+function camAt(time) {
+  if (time < TL.intro) {   // slow push over the empty room
+    const u = time / TL.intro;
+    const a = (-12 + 10 * u) * DEG, base = OVER.pos.clone().sub(OVER.at);
+    const p = base.applyAxisAngle(new THREE.Vector3(0, 1, 0), a).add(OVER.at);
+    return { pos: p, at: OVER.at, fov: OVER.fov };
+  }
+  let prev = { pos: OVER.pos.clone().sub(OVER.at).applyAxisAngle(new THREE.Vector3(0, 1, 0), -2 * DEG).add(OVER.at), at: OVER.at, fov: OVER.fov };
+  for (const gr of GROUPS) {
+    if (time < gr.tMove + TL.move) {
+      const u = ease((time - gr.tMove) / TL.move);
+      return { pos: prev.pos.clone().lerp(gr.view.pos, u), at: prev.at.clone().lerp(gr.view.at, u), fov: prev.fov + (gr.view.fov - prev.fov) * u };
+    }
+    const next = GROUPS[GROUPS.indexOf(gr) + 1];
+    const tEnd = next ? next.tMove : DURATION - TL.outro;
+    if (time < tEnd) {   // drift slowly while the group fills
+      const u = (time - gr.tMove - TL.move) / Math.max(1, tEnd - gr.tMove - TL.move);
+      const p = gr.view.pos.clone().sub(gr.view.at).applyAxisAngle(new THREE.Vector3(0, 1, 0), (gr.drift ?? 6) * DEG * u).add(gr.view.at);
+      return { pos: p, at: gr.view.at, fov: gr.view.fov };
+    }
+    const p = gr.view.pos.clone().sub(gr.view.at).applyAxisAngle(new THREE.Vector3(0, 1, 0), (gr.drift ?? 6) * DEG).add(gr.view.at);
+    prev = { pos: p, at: gr.view.at, fov: gr.view.fov };
+  }
+  const u = ease((time - (DURATION - TL.outro)) / 1.8), w = (time - (DURATION - TL.outro)) / TL.outro;
+  const end = OVER.pos.clone().sub(OVER.at).applyAxisAngle(new THREE.Vector3(0, 1, 0), (-25 + 40 * w) * DEG).add(OVER.at);
+  return { pos: prev.pos.clone().lerp(end, u), at: prev.at.clone().lerp(OVER.at, u), fov: prev.fov + (OVER.fov - prev.fov) * u };
+}
+
+// ------------------------------------------------------------------ overlay
+const style = document.createElement('style');
+style.textContent = `
+ .ttl{position:absolute;left:44px;top:30px;font-size:46px;font-weight:900;color:#0f172a;text-shadow:0 2px 10px rgba(255,255,255,.9)}
+ .sub{position:absolute;left:46px;top:88px;font-size:32px;color:#334155;text-shadow:0 2px 8px rgba(255,255,255,.9)}
+ .cnt{position:absolute;right:44px;top:30px;text-align:right;font-size:34px;font-weight:700;color:#0f172a;background:rgba(255,255,255,.88);border-radius:12px;padding:8px 18px;line-height:44px}
+ .cnt small{display:block;font-size:24px;font-weight:400;color:#475569;line-height:30px}
+ .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 48px 22px;background:linear-gradient(rgba(15,23,42,0),rgba(15,23,42,.86) 24%);color:#fff}
+ .cap .g{font-size:44px;font-weight:900;line-height:56px}
+ .cap .l{font-size:32px;line-height:44px;color:#e5e7eb;white-space:nowrap;overflow:hidden}
+ .cap .l b{color:#fde68a}
+ .tag{display:inline-block;font-size:26px;font-weight:700;border-radius:8px;padding:0 10px;margin-left:12px;vertical-align:4px;line-height:36px}
+ .tag.cad{background:#2563eb}.tag.new{background:#0d9488}.tag.est{background:#b45309}
+ .big{position:absolute;left:0;right:0;top:380px;text-align:center}
+ .big .a{font-size:70px;font-weight:900;color:#0f172a;text-shadow:0 2px 14px rgba(255,255,255,.95)}
+ .big .b{font-size:38px;font-weight:700;color:#1e293b;text-shadow:0 2px 10px rgba(255,255,255,.95)}
+`;
+document.head.appendChild(style);
+const UI = {};
+function setupOverlay() {
+  UI.ttl = div('ttl', INV.meta.title);
+  UI.sub = div('sub', INV.meta.subtitle);
+  UI.cnt = div('cnt', '');
+  UI.cap = div('cap', '');
+  UI.big = div('big', '');
+}
+const nCad = ITEMS.filter((x) => x.it.source && x.it.source.cad).length;
+function overlayAt(time) {
+  const placed = ITEMS.filter((x) => time >= x.tIn).length;
+  UI.cnt.innerHTML = `${placed} / ${ITEMS.length} objects<small>${ITEMS.filter((x) => time >= x.tIn && x.it.source && x.it.source.cad).length} from the lab's CAD and vendor files</small>`;
+  let html = '';
+  const gr = GROUPS.find((g) => time >= g.tMove && time < (GROUPS[GROUPS.indexOf(g) + 1]?.tMove ?? DURATION - TL.outro));
+  if (gr) {
+    const cur = [...gr.items].reverse().find((x) => time >= x.tIn && (x.it.label || x.size > 1.2));
+    let line = gr.sub || '';
+    if (cur && time < cur.tIn + 2.2) {
+      const s = cur.it.source || {};
+      line = `<b>${cur.it.name}</b>${s.cad ? `<span class="tag cad">${s.label}</span>` : `<span class="tag new">new model</span>`}${cur.it.est ? '<span class="tag est">≈ position</span>' : ''}`;
+    }
+    html = `<div class="g">${gr.title}</div><div class="l">${line}</div>`;
+  }
+  UI.cap.innerHTML = html;
+  UI.cap.style.display = html ? 'block' : 'none';
+  if (time < TL.intro) {
+    const o = Math.min(1, time / 0.6) * Math.min(1, (TL.intro - time) / 0.6);
+    UI.big.innerHTML = `<div class="a">${INV.meta.introA}</div><div class="b">${INV.meta.introB}</div>`;
+    UI.big.style.opacity = o;
+  } else if (time > DURATION - TL.outro + 1.8) {
+    const o = Math.min(1, (time - (DURATION - TL.outro + 1.8)) / 0.8);
+    UI.big.innerHTML = `<div class="a">${ITEMS.length} objects</div><div class="b">${nCad} from the lab's own CAD and vendor files · ${ITEMS.length - nCad} modelled from the walk</div>`;
+    UI.big.style.opacity = o;
+    UI.cap.style.display = 'none';
+  } else UI.big.style.opacity = 0;
+}
+
+// ------------------------------------------------------------------ one frame
+function frame(time) {
+  for (const x of ITEMS) {
+    const u = (time - x.tIn) / 0.45;
+    if (u < 0) { x.g.visible = false; continue; }
+    x.g.visible = true;
+    const k = Math.min(1, u);
+    const drop = x.it.wall ? 0 : 0.7 * (1 - easeOutBack(k));
+    x.g.position.copy(x.g.userData.base);
+    x.g.position.y += drop;
+    const s = 0.6 + 0.4 * ease(k);
+    x.g.scale.setScalar(x.it.kind === 'enclosure' ? 1 : s);
+    if (x.it.kind === 'enclosure') x.g.scale.set(1, Math.max(0.02, ease(k)), 1);
+  }
+  const v = camAt(time);
+  camera.position.copy(v.pos); camera.fov = v.fov; camera.updateProjectionMatrix(); camera.lookAt(v.at);
+  updateCutaway(v.pos);
+  overlayAt(time);
+  renderer.render(scene, camera);
+}
+
+function still(view) {
+  for (const x of ITEMS) { x.g.visible = MODE !== 'empty'; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
+  camera.position.copy(view.pos); camera.fov = view.fov; camera.updateProjectionMatrix(); camera.lookAt(view.at);
+  updateCutaway(view.pos);
+  renderer.render(scene, camera);
+}
+
+if (MODE === 'populate') {
+  setupOverlay();
+  window.LAB = { duration: DURATION, frame, ready: true, items: ITEMS.length, groups: GROUPS.map((g) => [g.id, g.tMove.toFixed(1)]), size: { width: W, height: H } };
+} else if (MODE === 'plan') {
+  const cam = new THREE.OrthographicCamera(-ROOM.w / 2 - 0.6, ROOM.w / 2 + 0.6, (ROOM.l / 2 + 0.4) * 1.0, -(ROOM.l / 2 + 0.4), 0.1, 50);
+  const asp = W / H, span = ROOM.l + 0.8;
+  Object.assign(cam, { left: -span * asp / 2, right: span * asp / 2, top: span / 2, bottom: -span / 2 });
+  cam.position.set(ROOM.w / 2, 20, ROOM.l / 2); cam.up.set(0, 0, -1); cam.lookAt(ROOM.w / 2, 0, ROOM.l / 2); cam.updateProjectionMatrix();
+  for (const w of WALLS) { w.full.visible = false; w.curb.visible = true; }
+  for (const x of ITEMS) if (x.it.kind === 'enclosure') x.g.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth > 3) o.visible = false; });
+  renderer.render(scene, cam);
+  window.LAB = { ready: true };
+} else {
+  const view = MODE === 'view'
+    ? { pos: new THREE.Vector3(...Q.get('cam').split(',').map(Number)), at: new THREE.Vector3(...Q.get('at').split(',').map(Number)), fov: +(Q.get('fov') || 60) }
+    : OVER;
+  still(view);
+  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
+}
+window.READY = true;

@@ -1,0 +1,7180 @@
+{
+ "meta": {
+  "title": "BYU Vertical Cloud Lab \u00b7 CB154",
+  "subtitle": "Every freestanding object from the 30 November walk, as its own 3-D asset",
+  "introA": "The empty lab",
+  "introB": "CB154 \u00b7 walls, doors and built-ins only"
+ },
+ "groups": [
+  {
+   "id": "enclosure",
+   "title": "The atomizer enclosure",
+   "sub": "14 \u00d7 10.3 \u00d7 9 ft galvanized booth, two strip doors at the free corner",
+   "cam": [
+    6.6,
+    4.6,
+    6.0
+   ],
+   "at": [
+    1.9,
+    0.7,
+    1.4
+   ],
+   "fov": 44,
+   "drift": 8
+  },
+  {
+   "id": "piper",
+   "title": "The PiPER corner",
+   "sub": "Arm cell on its pine table, the H2D, and the AprilTag bench",
+   "cam": [
+    4.3,
+    3.2,
+    7.2
+   ],
+   "at": [
+    1.25,
+    0.8,
+    4.45
+   ],
+   "fov": 46,
+   "drift": 10
+  },
+  {
+   "id": "entrance",
+   "title": "By the entrance",
+   "sub": "Balance table, ladder, cartons and coats along CB158",
+   "cam": [
+    5.6,
+    2.6,
+    6.2
+   ],
+   "at": [
+    3.0,
+    0.9,
+    8.1
+   ],
+   "fov": 48,
+   "drift": -8
+  },
+  {
+   "id": "desk",
+   "title": "The L-desk corner",
+   "sub": "OT-2, CubXL + EZstat Pro, the lab PCs, and the open shelves",
+   "cam": [
+    3.6,
+    2.7,
+    6.6
+   ],
+   "at": [
+    6.6,
+    1.1,
+    8.6
+   ],
+   "fov": 48,
+   "drift": 10
+  },
+  {
+   "id": "board",
+   "title": "In front of the whiteboard",
+   "sub": "Two black-top benches on open wood shelves, and what is on and under them",
+   "cam": [
+    4.4,
+    2.5,
+    4.4
+   ],
+   "at": [
+    7.2,
+    0.8,
+    5.6
+   ],
+   "fov": 46,
+   "drift": -8
+  },
+  {
+   "id": "island",
+   "title": "The island",
+   "sub": "Black-top bench and raised wood shelf, mid-room",
+   "cam": [
+    1.9,
+    2.4,
+    8.4
+   ],
+   "at": [
+    4.1,
+    0.9,
+    6.4
+   ],
+   "fov": 48,
+   "drift": 8
+  },
+  {
+   "id": "sink",
+   "title": "The sink counter",
+   "sub": "Tools on the counter; bins and a chair by door 154-2",
+   "cam": [
+    4.6,
+    2.6,
+    3.9
+   ],
+   "at": [
+    7.2,
+    0.9,
+    1.5
+   ],
+   "fov": 46,
+   "drift": -8
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "sink-and-eye-rinse-counter--upper-cabine",
+   "name": "Sink and eye-rinse counter, upper cabinet",
+   "group": "fixtures",
+   "x": 7.478,
+   "y": 1.951,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "counter",
+   "opts": {
+    "w": 2.31648,
+    "d": 0.76,
+    "h": 0.91,
+    "sink": true,
+    "upper": true
+   }
+  },
+  {
+   "id": "built-in-l-desk--run-a--with-open-shelve",
+   "name": "Built-in L-desk, run A, with open shelves",
+   "group": "fixtures",
+   "x": 7.458,
+   "y": 8.173,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallDesk",
+   "opts": {
+    "w": 2.782824,
+    "d": 0.8,
+    "h": 0.9,
+    "shelves": true,
+    "shelfY": 1.4500000000000002,
+    "shelfH": 0.62,
+    "shelfW": 2.4170640000000003,
+    "shelfDx": -0.18288000000000001
+   }
+  },
+  {
+   "id": "built-in-l-desk--run-b",
+   "name": "Built-in L-desk, run B",
+   "group": "fixtures",
+   "x": 5.799,
+   "y": 9.165,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallDesk",
+   "opts": {
+    "w": 2.39268,
+    "d": 0.8001,
+    "h": 0.9
+   }
+  },
+  {
+   "id": "pass-through-shutter",
+   "name": "Pass-through shutter",
+   "group": "fixtures",
+   "x": 6.431,
+   "y": 9.545,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "shutter",
+   "opts": {
+    "w": 1.17,
+    "h": 1.04,
+    "y": 1.05,
+    "frameW": 1.3,
+    "hood": 0.4,
+    "ledge": 0.2
+   }
+  },
+  {
+   "id": "whiteboard--page-right-wall",
+   "name": "Whiteboard, page-right wall",
+   "group": "fixtures",
+   "x": 7.846,
+   "y": 5.776,
+   "elev": 0.95,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallBoard",
+   "opts": {
+    "w": 2.2,
+    "h": 1.15
+   }
+  },
+  {
+   "id": "whiteboard--robot-arm-workflow---on-cb15",
+   "name": "Whiteboard \"Robot Arm Workflow\", on CB158",
+   "group": "fixtures",
+   "x": 2.612,
+   "y": 7.05,
+   "elev": 0.95,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallBoard",
+   "opts": {
+    "w": 1.8,
+    "h": 1.15
+   }
+  },
+  {
+   "id": "chilled-water-and-power-drops",
+   "name": "Chilled-water and power drops",
+   "group": "fixtures",
+   "x": 1.92,
+   "y": 0.0,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "wallPipes",
+   "opts": {
+    "h": 3.4,
+    "y0": 1.62
+   }
+  },
+  {
+   "id": "paper-towel-dispenser-by-the-154a-door",
+   "name": "Paper-towel dispenser by the 154A door",
+   "group": "fixtures",
+   "x": 7.418,
+   "y": 3.353,
+   "elev": 1.25,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "towelDispenser"
+  },
+  {
+   "id": "paper-towel-dispenser-by-the-entrance",
+   "name": "Paper-towel dispenser by the entrance",
+   "group": "fixtures",
+   "x": 7.748,
+   "y": 0.884,
+   "elev": 1.25,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "towelDispenser"
+  },
+  {
+   "id": "fire-alarm-by-the-shutter",
+   "name": "Fire alarm by the shutter",
+   "group": "fixtures",
+   "x": 6.0,
+   "y": 9.535,
+   "elev": 2.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fireAlarm"
+  },
+  {
+   "id": "fire-alarm-by-the-entrance",
+   "name": "Fire alarm by the entrance",
+   "group": "fixtures",
+   "x": 3.55,
+   "y": 9.535,
+   "elev": 2.05,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fireAlarm"
+  },
+  {
+   "id": "disconnect-switch-1--atomizer-supply",
+   "name": "Disconnect switch 1 (atomizer supply)",
+   "group": "fixtures",
+   "x": 4.717,
+   "y": 0.08,
+   "elev": 1.45,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "disconnect"
+  },
+  {
+   "id": "disconnect-switch-2",
+   "name": "Disconnect switch 2",
+   "group": "fixtures",
+   "x": 5.117,
+   "y": 0.08,
+   "elev": 1.45,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "disconnect",
+   "opts": {
+    "w": 0.26,
+    "h": 0.34
+   }
+  },
+  {
+   "id": "coat-hook-rail-by-the-entrance",
+   "name": "Coat-hook rail by the entrance",
+   "group": "fixtures",
+   "x": 2.88,
+   "y": 9.553,
+   "elev": 1.62,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "hook",
+   "opts": {
+    "n": 3,
+    "w": 0.45
+   }
+  },
+  {
+   "id": "led-strip--enclosure-ceiling--1",
+   "name": "LED strip, enclosure ceiling (1)",
+   "group": "fixtures",
+   "x": 2.134,
+   "y": 1.036,
+   "elev": 2.69,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 1.2,
+    "d": 0.08,
+    "h": 0.04,
+    "m": "ledLight"
+   }
+  },
+  {
+   "id": "led-strip--enclosure-ceiling--2",
+   "name": "LED strip, enclosure ceiling (2)",
+   "group": "fixtures",
+   "x": 2.134,
+   "y": 2.103,
+   "elev": 2.69,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 1.2,
+    "d": 0.08,
+    "h": 0.04,
+    "m": "ledLight"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "atomizer-enclosure--14---10-3---9-ft",
+   "name": "Atomizer enclosure, 14 \u00d7 10.3 \u00d7 9 ft",
+   "group": "enclosure",
+   "x": 2.134,
+   "y": 1.57,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0281_A, t0321_A",
+   "est": false,
+   "label": true,
+   "wall": true,
+   "kind": "enclosure",
+   "seq": -10
+  },
+  {
+   "id": "amazemet-repowder-ultrasonic-atomizer",
+   "name": "AMAZEMET rePowder ultrasonic atomizer",
+   "group": "enclosure",
+   "x": 2.179,
+   "y": 0.503,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models CAD (byu-vcl PR #240)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
+   },
+   "ev": "t0317_A, t0341_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/repowder.glb",
+   "up": "z",
+   "seq": -9,
+   "tint": {
+    "cabinet": "#2338b5",
+    "hmi screen": "#0e1a2b"
+   }
+  },
+  {
+   "id": "argon-cylinder-1--5n---brass-regulator",
+   "name": "Argon cylinder 1 (5N), brass regulator",
+   "group": "enclosure",
+   "x": 3.52,
+   "y": 0.2,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0293_A, t0309_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "cylinder",
+   "opts": {
+    "d": 0.23,
+    "h": 1.45,
+    "body": "#1f2b5c",
+    "cap": "#c9a54a"
+   },
+   "seq": -8
+  },
+  {
+   "id": "argon-cylinder-2--5n---orange-top-regula",
+   "name": "Argon cylinder 2 (5N), orange-top regulator",
+   "group": "enclosure",
+   "x": 3.78,
+   "y": 0.2,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0309_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cylinder",
+   "opts": {
+    "d": 0.23,
+    "h": 1.45,
+    "body": "#22306a",
+    "cap": "#e8772e"
+   },
+   "seq": -8
+  },
+  {
+   "id": "gas-cylinder-3--maroon--teal-cap",
+   "name": "Gas cylinder 3, maroon, teal cap",
+   "group": "enclosure",
+   "x": 4.039,
+   "y": 0.2,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0293_A, t0309_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cylinder",
+   "opts": {
+    "d": 0.23,
+    "h": 1.42,
+    "body": "#5a2a2a",
+    "cap": "#2a8a8a"
+   },
+   "seq": -8
+  },
+  {
+   "id": "three-place-cylinder-wall-rack-and-chain",
+   "name": "Three-place cylinder wall rack and chains",
+   "group": "enclosure",
+   "x": 3.78,
+   "y": 0.04,
+   "elev": 1.05,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0309_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.85,
+    "d": 0.06,
+    "h": 0.05,
+    "m": "steelDark"
+   }
+  },
+  {
+   "id": "nilfisk-cfm-118exp-atex-vacuum",
+   "name": "Nilfisk CFM 118EXP ATEX vacuum",
+   "group": "enclosure",
+   "x": 3.932,
+   "y": 0.762,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0309_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "vacuum"
+  },
+  {
+   "id": "heat-exchanger--chiller-loop",
+   "name": "Heat exchanger (chiller loop)",
+   "group": "enclosure",
+   "x": 1.433,
+   "y": 1.097,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0337_A, t0341_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "heatSink"
+  },
+  {
+   "id": "airgradient-one-air-monitor--on-the-heat",
+   "name": "AirGradient ONE air monitor (on the heat exchanger)",
+   "group": "enclosure",
+   "x": 1.333,
+   "y": 1.217,
+   "elev": 0.72,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0341_A: white monitor on the heat exchanger",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "airgradient"
+  },
+  {
+   "id": "carton-on-the-heat-exchanger---this-side",
+   "name": "Carton on the heat exchanger (\"this side up\")",
+   "group": "enclosure",
+   "x": 1.553,
+   "y": 0.977,
+   "elev": 0.72,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0337_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.24,
+    "d": 0.2,
+    "h": 0.32,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "consumables-desk--light-wood-top",
+   "name": "Consumables desk (light wood top)",
+   "group": "enclosure",
+   "x": 0.853,
+   "y": 0.442,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A, t0333_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "deskTable",
+   "opts": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.74,
+    "top": "#d9c29a",
+    "legs": "#3f444b"
+   }
+  },
+  {
+   "id": "black-hard-case",
+   "name": "Black hard case",
+   "group": "enclosure",
+   "x": 0.303,
+   "y": 0.292,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.42,
+    "d": 0.3,
+    "h": 0.14
+   }
+  },
+  {
+   "id": "black-hard-case--small",
+   "name": "Black hard case, small",
+   "group": "enclosure",
+   "x": 0.703,
+   "y": 0.242,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.32,
+    "d": 0.24,
+    "h": 0.11
+   }
+  },
+  {
+   "id": "wash-bottle--blue-cap",
+   "name": "Wash bottle, blue cap",
+   "group": "enclosure",
+   "x": 1.003,
+   "y": 0.492,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.07,
+    "h": 0.19,
+    "body": "#f2f2ee",
+    "cap": "#2563eb",
+    "kind": "round"
+   }
+  },
+  {
+   "id": "hdpe-bottle--blue-cap",
+   "name": "HDPE bottle, blue cap",
+   "group": "enclosure",
+   "x": 1.093,
+   "y": 0.512,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.075,
+    "h": 0.2,
+    "body": "#f2f2ee",
+    "cap": "#2563eb",
+    "kind": "square"
+   }
+  },
+  {
+   "id": "ear-defenders",
+   "name": "Ear defenders",
+   "group": "enclosure",
+   "x": 1.303,
+   "y": 0.292,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.18,
+    "d": 0.1,
+    "h": 0.16,
+    "color": "#17191c",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "orange-handled-tool",
+   "name": "Orange-handled tool",
+   "group": "enclosure",
+   "x": 0.453,
+   "y": 0.642,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "screwdriver",
+    "color": "#e8772e",
+    "l": 0.24
+   }
+  },
+  {
+   "id": "zip-bags-of-parts",
+   "name": "Zip bags of parts",
+   "group": "enclosure",
+   "x": 0.853,
+   "y": 0.662,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.2,
+    "h": 0.05,
+    "color": "#dfe6ee"
+   }
+  },
+  {
+   "id": "white-box",
+   "name": "White box",
+   "group": "enclosure",
+   "x": 1.433,
+   "y": 0.562,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.16,
+    "d": 0.12,
+    "h": 0.08,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "white-box--small",
+   "name": "White box, small",
+   "group": "enclosure",
+   "x": 1.203,
+   "y": 0.662,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.11,
+    "d": 0.09,
+    "h": 0.06,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "roll-of-paper-towel",
+   "name": "Roll of paper towel",
+   "group": "enclosure",
+   "x": 0.753,
+   "y": 0.392,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.11,
+    "h": 0.25,
+    "body": "#fafafa",
+    "cap": "#fafafa",
+    "kind": "jar"
+   }
+  },
+  {
+   "id": "black-bag",
+   "name": "Black bag",
+   "group": "enclosure",
+   "x": 1.453,
+   "y": 0.222,
+   "elev": 0.74,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0329_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.22,
+    "h": 0.08,
+    "color": "#1f2226",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "clamp-lid-pail-under-the-desk",
+   "name": "Clamp-lid pail under the desk",
+   "group": "enclosure",
+   "x": 0.353,
+   "y": 0.442,
+   "elev": 0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0333_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bucket",
+   "opts": {
+    "d": 0.3,
+    "h": 0.36,
+    "body": "#1f2226",
+    "lid": "#1f2226"
+   }
+  },
+  {
+   "id": "carton-of-tape-rolls-under-the-desk",
+   "name": "Carton of tape rolls under the desk",
+   "group": "enclosure",
+   "x": 0.853,
+   "y": 0.392,
+   "elev": 0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0333_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.42,
+    "d": 0.32,
+    "h": 0.25,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "amazemet-carton-under-the-desk",
+   "name": "AMAZEMET carton under the desk",
+   "group": "enclosure",
+   "x": 1.303,
+   "y": 0.392,
+   "elev": 0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "#288 photos, t0333_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.4,
+    "d": 0.35,
+    "h": 0.3,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "red-office-chair",
+   "name": "Red office chair",
+   "group": "enclosure",
+   "x": 0.975,
+   "y": 1.219,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 160,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0313_A, t0317_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#a61e24",
+    "back": "#1f2226"
+   }
+  },
+  {
+   "id": "powder-storage-cabinet--steel",
+   "name": "Powder storage cabinet (steel)",
+   "group": "enclosure",
+   "x": 0.259,
+   "y": 1.28,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0353_A, t0357_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "cabinet",
+   "opts": {
+    "w": 0.91,
+    "d": 0.51,
+    "h": 1.9
+   }
+  },
+  {
+   "id": "rubber-floor-mat",
+   "name": "Rubber floor mat",
+   "group": "enclosure",
+   "x": 2.195,
+   "y": 1.402,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "10/01 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "floorMatTile",
+   "opts": {
+    "w": 0.9,
+    "d": 1.2,
+    "color": "#3f444b"
+   }
+  },
+  {
+   "id": "vacuum-pump-box",
+   "name": "Vacuum pump box",
+   "group": "enclosure",
+   "x": 2.758,
+   "y": 0.152,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "10/01 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "crate",
+   "opts": {
+    "w": 0.3,
+    "d": 0.22,
+    "h": 0.2,
+    "m": "grey"
+   }
+  },
+  {
+   "id": "big-grey-trash-can-with-liner",
+   "name": "Big grey trash can with liner",
+   "group": "enclosure",
+   "x": 3.658,
+   "y": 1.341,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0301_A, t0309_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.56,
+    "h": 0.69,
+    "color": "#6b7076"
+   }
+  },
+  {
+   "id": "black-backpack",
+   "name": "Black backpack",
+   "group": "enclosure",
+   "x": 3.353,
+   "y": 0.975,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 20,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0297_A, t0309_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "backpack"
+  },
+  {
+   "id": "prep-table--white-top",
+   "name": "Prep table (white top)",
+   "group": "enclosure",
+   "x": 2.21,
+   "y": 2.697,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0365_A, t0381_B",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "deskTable",
+   "opts": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.76,
+    "top": "#f4f4f2",
+    "legs": "#c5cad0"
+   }
+  },
+  {
+   "id": "a-d-hr-100a-balance-with-breeze-break",
+   "name": "A&D HR-100A balance with breeze break",
+   "group": "enclosure",
+   "x": 2.26,
+   "y": 2.677,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/lw_balance_hr100a.glb",
+   "up": "z",
+   "seq": 1
+  },
+  {
+   "id": "powder-doser--auger-on-printed-frame",
+   "name": "Powder doser (auger on printed frame)",
+   "group": "enclosure",
+   "x": 2.26,
+   "y": 2.677,
+   "elev": 0.94,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "powder-doser CAD",
+    "url": "https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly"
+   },
+   "ev": "t0365_A, t0381_B: the doser stands on the prep table inside the enclosure",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/full_assembly_165.glb",
+   "up": "z",
+   "scale": 0.001,
+   "seq": 2,
+   "tint": {
+    "*": "#2f6fe0"
+   }
+  },
+  {
+   "id": "doser-camera-pole",
+   "name": "Doser camera pole",
+   "group": "enclosure",
+   "x": 1.86,
+   "y": 2.847,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.025,
+    "d": 0.025,
+    "h": 0.45,
+    "color": "#17191c"
+   }
+  },
+  {
+   "id": "doser-control-board",
+   "name": "Doser control board",
+   "group": "enclosure",
+   "x": 1.76,
+   "y": 2.547,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pcbBoard",
+   "opts": {
+    "w": 0.1,
+    "d": 0.07
+   }
+  },
+  {
+   "id": "wood-block",
+   "name": "Wood block",
+   "group": "enclosure",
+   "x": 1.66,
+   "y": 2.817,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 25,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.18,
+    "d": 0.07,
+    "h": 0.07,
+    "color": "#d9b27c"
+   }
+  },
+  {
+   "id": "vials--red-caps",
+   "name": "Vials, red caps",
+   "group": "enclosure",
+   "x": 2.66,
+   "y": 2.597,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 70,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "rackVials",
+   "opts": {
+    "n": 4,
+    "pitch": 0.035
+   }
+  },
+  {
+   "id": "wire-spool-and-usb-hub",
+   "name": "Wire spool and USB hub",
+   "group": "enclosure",
+   "x": 2.81,
+   "y": 2.897,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.08,
+    "d": 0.08,
+    "h": 0.05,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "tweezers-and-probe",
+   "name": "Tweezers and probe",
+   "group": "enclosure",
+   "x": 2.06,
+   "y": 2.447,
+   "elev": 0.76,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0381_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "marker",
+    "color": "#c5cad0",
+    "l": 0.16
+   }
+  },
+  {
+   "id": "work-table-2--white-top",
+   "name": "Work table 2 (white top)",
+   "group": "enclosure",
+   "x": 0.93,
+   "y": 2.697,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0389_B, t0401_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "deskTable",
+   "opts": {
+    "w": 1.2,
+    "d": 0.6,
+    "h": 0.74,
+    "top": "#efe9dc",
+    "legs": "#c5cad0"
+   }
+  },
+  {
+   "id": "gilson-pipette-tip-carton",
+   "name": "Gilson pipette-tip carton",
+   "group": "enclosure",
+   "x": 1.28,
+   "y": 2.747,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.24,
+    "h": 0.16,
+    "color": "#f4f4f2",
+    "label": "#2563eb"
+   }
+  },
+  {
+   "id": "purple-tool-case",
+   "name": "Purple tool case",
+   "group": "enclosure",
+   "x": 0.83,
+   "y": 2.647,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.24,
+    "d": 0.12,
+    "h": 0.06,
+    "color": "#6b2a8a"
+   }
+  },
+  {
+   "id": "flashlight",
+   "name": "Flashlight",
+   "group": "enclosure",
+   "x": 0.68,
+   "y": 2.797,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "flashlight",
+    "color": "#1f2226",
+    "l": 0.25
+   }
+  },
+  {
+   "id": "screwdriver",
+   "name": "Screwdriver",
+   "group": "enclosure",
+   "x": 0.93,
+   "y": 2.847,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "screwdriver",
+    "color": "#1f2226",
+    "l": 0.22
+   }
+  },
+  {
+   "id": "black-marker-pens",
+   "name": "Black marker pens",
+   "group": "enclosure",
+   "x": 0.58,
+   "y": 2.577,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "marker",
+    "color": "#1f2226",
+    "l": 0.14
+   }
+  },
+  {
+   "id": "printed-sheets",
+   "name": "Printed sheets",
+   "group": "enclosure",
+   "x": 1.03,
+   "y": 2.497,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "n": 3
+   }
+  },
+  {
+   "id": "insulated-bottle--black",
+   "name": "Insulated bottle (black)",
+   "group": "enclosure",
+   "x": 0.45,
+   "y": 2.817,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.075,
+    "h": 0.24,
+    "body": "#1f2226",
+    "cap": "#3f444b"
+   }
+  },
+  {
+   "id": "wash-bottle--blue",
+   "name": "Wash bottle, blue",
+   "group": "enclosure",
+   "x": 0.45,
+   "y": 2.577,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.07,
+    "h": 0.18,
+    "body": "#9fd0f0",
+    "cap": "#2563eb",
+    "kind": "wash"
+   }
+  },
+  {
+   "id": "white-cup",
+   "name": "White cup",
+   "group": "enclosure",
+   "x": 1.43,
+   "y": 2.517,
+   "elev": 0.74,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0385_A, t0389_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tub",
+   "opts": {
+    "d": 0.08,
+    "h": 0.09,
+    "body": "#f4f4f2",
+    "lid": "#f4f4f2"
+   }
+  },
+  {
+   "id": "white-bucket-under-table-2",
+   "name": "White bucket under table 2",
+   "group": "enclosure",
+   "x": 0.63,
+   "y": 2.647,
+   "elev": 0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0401_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bucket",
+   "opts": {
+    "d": 0.28,
+    "h": 0.36,
+    "body": "#f4f4f2",
+    "lid": "#f2c230"
+   }
+  },
+  {
+   "id": "purple-office-chair",
+   "name": "Purple office chair",
+   "group": "enclosure",
+   "x": 1.006,
+   "y": 2.134,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 200,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0389_B, t0393_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#6b2a6a",
+    "back": "#24272c"
+   }
+  },
+  {
+   "id": "black-drafting-stool-holding-the-power-s",
+   "name": "Black drafting stool holding the power strip",
+   "group": "enclosure",
+   "x": 4.054,
+   "y": 2.926,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "#288 photos",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "stool"
+  },
+  {
+   "id": "quest-dual-155-dehumidifier--on-the-roof",
+   "name": "Quest Dual 155 dehumidifier (on the roof)",
+   "group": "enclosure",
+   "x": 3.292,
+   "y": 0.732,
+   "elev": 2.84,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "w02MRlZhpNk thumbnail",
+   "est": true,
+   "label": false,
+   "wall": false,
+   "kind": "dehumidifier",
+   "opts": {
+    "w": 0.81,
+    "d": 0.43,
+    "h": 0.47,
+    "rods": 0.5
+   }
+  },
+  {
+   "id": "enclosure-camera-picam-ot2--offline-sinc",
+   "name": "Enclosure camera picam-ot2 (offline since 11-09)",
+   "group": "enclosure",
+   "x": 4.13,
+   "y": 3.002,
+   "elev": 2.59,
+   "facing": "down",
+   "rot": -126,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "10/01 frame",
+   "est": true,
+   "label": false,
+   "wall": true,
+   "kind": "camera",
+   "opts": {
+    "cone": 0.0,
+    "fov": 95,
+    "tilt": -38
+   }
+  },
+  {
+   "id": "pine-x-leg-table-under-the-cell",
+   "name": "Pine X-leg table under the cell",
+   "group": "piper",
+   "x": 0.64,
+   "y": 4.862,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0429_A, t0457_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pineTable",
+   "opts": {
+    "w": 1.22,
+    "d": 1.22,
+    "h": 0.76
+   }
+  },
+  {
+   "id": "plywood-top",
+   "name": "Plywood top",
+   "group": "piper",
+   "x": 0.64,
+   "y": 4.862,
+   "elev": 0.76,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0457_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 1.22,
+    "d": 1.22,
+    "h": 0.019,
+    "m": "plywood"
+   }
+  },
+  {
+   "id": "pvc-and-canvas-arm-cell--50-in",
+   "name": "PVC-and-canvas arm cell (50 in)",
+   "group": "piper",
+   "x": 0.64,
+   "y": 4.862,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0425_A, t0441_A, t0449_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "pvcCell",
+   "opts": {
+    "s": 1.278,
+    "left": false
+   }
+  },
+  {
+   "id": "agilex-piper-arm",
+   "name": "AgileX PiPER arm",
+   "group": "piper",
+   "x": 0.61,
+   "y": 4.882,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": -40,
+   "source": {
+    "cad": true,
+    "label": "robot-arms PiPER twin meshes",
+    "url": "https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/Digital%20Twin/assets/piper"
+   },
+   "ev": "t0429_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/piper_rest.glb"
+  },
+  {
+   "id": "bambu-lab-a1-mini--thumbelina",
+   "name": "Bambu Lab A1 mini \"Thumbelina\"",
+   "group": "piper",
+   "x": 0.82,
+   "y": 5.212,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 45,
+   "source": {
+    "cad": true,
+    "label": "lab-models CAD (byu-vcl PR #240)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
+   },
+   "ev": "h5TJ0nLUljU 11-29 frame",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/a1mini.glb",
+   "up": "z"
+  },
+  {
+   "id": "ams-lite-with-four-spools",
+   "name": "AMS lite with four spools",
+   "group": "piper",
+   "x": 0.31,
+   "y": 5.102,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 45,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0453_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "amsLite"
+  },
+  {
+   "id": "plywood-box",
+   "name": "Plywood box",
+   "group": "piper",
+   "x": 0.14,
+   "y": 4.862,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0453_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.5,
+    "d": 0.22,
+    "h": 0.16,
+    "m": "plywood"
+   }
+  },
+  {
+   "id": "large-open-carton",
+   "name": "Large open carton",
+   "group": "piper",
+   "x": 0.3,
+   "y": 4.592,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 10,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0453_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "carton"
+  },
+  {
+   "id": "black-mock-up-of-the-cubxl-deck",
+   "name": "Black mock-up of the CubXL deck",
+   "group": "piper",
+   "x": 0.94,
+   "y": 4.942,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 15,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0457_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "mockDeck"
+  },
+  {
+   "id": "pink-bin",
+   "name": "Pink bin",
+   "group": "piper",
+   "x": 1.1,
+   "y": 5.312,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 80,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "11-29 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.2,
+    "d": 0.14,
+    "h": 0.07,
+    "m": "pink"
+   }
+  },
+  {
+   "id": "blue-build-plate",
+   "name": "Blue build plate",
+   "group": "piper",
+   "x": 0.7,
+   "y": 4.762,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 25,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "11-29 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.2,
+    "d": 0.09,
+    "h": 0.03,
+    "m": "bluePlate"
+   }
+  },
+  {
+   "id": "black-tray",
+   "name": "Black tray",
+   "group": "piper",
+   "x": 0.67,
+   "y": 4.332,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "11-29 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.05,
+    "d": 0.3,
+    "h": 0.06,
+    "m": "black"
+   }
+  },
+  {
+   "id": "plywood-offcut",
+   "name": "Plywood offcut",
+   "group": "piper",
+   "x": 0.88,
+   "y": 4.632,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "11-29 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.33,
+    "d": 0.2,
+    "h": 0.02,
+    "m": "plywood"
+   }
+  },
+  {
+   "id": "pi-5-board",
+   "name": "Pi 5 board",
+   "group": "piper",
+   "x": 0.08,
+   "y": 4.392,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "11-29 frame",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.09,
+    "d": 0.06,
+    "h": 0.02,
+    "m": "pcb"
+   }
+  },
+  {
+   "id": "red-parts-tray",
+   "name": "Red parts tray",
+   "group": "piper",
+   "x": 1.09,
+   "y": 4.742,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0457_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "h": 0.03,
+    "color": "#c0262d"
+   }
+  },
+  {
+   "id": "blue-printed-gripper-part",
+   "name": "Blue printed gripper part",
+   "group": "piper",
+   "x": 1.06,
+   "y": 5.062,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0457_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.08,
+    "d": 0.06,
+    "h": 0.05,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "cell-camera-1--pi-camera-on-its-post",
+   "name": "Cell camera 1 (Pi camera on its post)",
+   "group": "piper",
+   "x": 1.26,
+   "y": 4.252,
+   "elev": 1.96,
+   "facing": "right",
+   "rot": -135,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#38",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "camera",
+   "opts": {
+    "cone": 0.0,
+    "fov": 90,
+    "tilt": -30
+   }
+  },
+  {
+   "id": "pi-5-for-cell-camera-1",
+   "name": "Pi 5 for cell camera 1",
+   "group": "piper",
+   "x": 1.136,
+   "y": 4.362,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#38",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pi"
+  },
+  {
+   "id": "cell-camera-2--pi-camera-on-its-post",
+   "name": "Cell camera 2 (Pi camera on its post)",
+   "group": "piper",
+   "x": 0.02,
+   "y": 4.252,
+   "elev": 1.96,
+   "facing": "right",
+   "rot": -45,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#38",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "camera",
+   "opts": {
+    "cone": 0.0,
+    "fov": 90,
+    "tilt": -30
+   }
+  },
+  {
+   "id": "pi-5-for-cell-camera-2",
+   "name": "Pi 5 for cell camera 2",
+   "group": "piper",
+   "x": 0.144,
+   "y": 4.362,
+   "elev": 0.78,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#38",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pi"
+  },
+  {
+   "id": "yellow-e-stop-on-the-front-right-leg",
+   "name": "Yellow E-stop on the front-right leg",
+   "group": "piper",
+   "x": 1.24,
+   "y": 4.262,
+   "elev": 0.45,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0457_A",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "bin",
+   "opts": {
+    "w": 0.08,
+    "d": 0.08,
+    "h": 0.08,
+    "m": "yellow"
+   }
+  },
+  {
+   "id": "black-top-bench-with-wood-cabinet--h2d-b",
+   "name": "Black-top bench with wood cabinet (H2D bench)",
+   "group": "piper",
+   "x": 1.92,
+   "y": 4.0,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0413_A, t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "labBench",
+   "opts": {
+    "w": 1.29,
+    "d": 0.68,
+    "h": 0.91,
+    "base": "woodCab"
+   }
+  },
+  {
+   "id": "bambu-lab-h2d--th\u00e9oden",
+   "name": "Bambu Lab H2D \"Th\u00e9oden\"",
+   "group": "piper",
+   "x": 1.67,
+   "y": 4.0,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": true,
+    "label": "lab-models CAD (byu-vcl PR #240)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
+   },
+   "ev": "t0417_A, t0425_A: the H2D is in CB154 now",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/h2d.glb",
+   "up": "z",
+   "tint": {
+    "frame": "#2a2d31",
+    "front strip": "#c5cad0",
+    "door glass": "#1d2630"
+   }
+  },
+  {
+   "id": "ams-2-pro-on-the-h2d",
+   "name": "AMS 2 Pro on the H2D",
+   "group": "piper",
+   "x": 1.67,
+   "y": 4.0,
+   "elev": 1.536,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0425_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "amsTop",
+   "opts": {
+    "w": 0.38,
+    "d": 0.27,
+    "h": 0.2
+   }
+  },
+  {
+   "id": "white-printed-stand--blue-tape",
+   "name": "White printed stand, blue tape",
+   "group": "piper",
+   "x": 2.22,
+   "y": 3.95,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.18,
+    "d": 0.16,
+    "h": 0.2,
+    "color": "#f4f4f2",
+    "kind": "stand"
+   }
+  },
+  {
+   "id": "bambu-accessory-box",
+   "name": "Bambu accessory box",
+   "group": "piper",
+   "x": 2.37,
+   "y": 3.8,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.14,
+    "d": 0.12,
+    "h": 0.08,
+    "color": "#f4f4f2",
+    "label": "#e8772e"
+   }
+  },
+  {
+   "id": "bambu-accessory-box--flat",
+   "name": "Bambu accessory box, flat",
+   "group": "piper",
+   "x": 2.12,
+   "y": 3.78,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.2,
+    "d": 0.14,
+    "h": 0.05,
+    "color": "#f4f4f2",
+    "label": "#e8772e"
+   }
+  },
+  {
+   "id": "white-box-2",
+   "name": "White box",
+   "group": "piper",
+   "x": 2.47,
+   "y": 4.1,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.09,
+    "d": 0.09,
+    "h": 0.09,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "red-handled-cutters",
+   "name": "Red-handled cutters",
+   "group": "piper",
+   "x": 1.97,
+   "y": 3.73,
+   "elev": 0.91,
+   "facing": "down",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "pliers",
+    "color": "#c0262d",
+    "l": 0.16
+   }
+  },
+  {
+   "id": "tall-carton-beside-the-h2d-bench",
+   "name": "Tall carton beside the H2D bench",
+   "group": "piper",
+   "x": 2.72,
+   "y": 3.95,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 5,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0417_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.42,
+    "d": 0.42,
+    "h": 1.02,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "blue-storage-tote",
+   "name": "Blue storage tote",
+   "group": "piper",
+   "x": 1.15,
+   "y": 3.62,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 10,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0421_A, t0425_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tote",
+   "opts": {
+    "w": 0.42,
+    "d": 0.4,
+    "h": 0.4,
+    "color": "#2f6fbf",
+    "lid": true
+   }
+  },
+  {
+   "id": "small-translucent-bin",
+   "name": "Small translucent bin",
+   "group": "piper",
+   "x": 2.3,
+   "y": 4.62,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0433_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.25,
+    "h": 0.3,
+    "color": "#dfe6ee",
+    "bag": null,
+    "square": true
+   }
+  },
+  {
+   "id": "black-step-stool",
+   "name": "Black step stool",
+   "group": "piper",
+   "x": 2.45,
+   "y": 4.95,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 15,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0433_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sideTable",
+   "opts": {
+    "w": 0.42,
+    "d": 0.32,
+    "h": 0.42,
+    "top": "#1f2226"
+   }
+  },
+  {
+   "id": "black-top-bench-on-wood-open-shelves--ap",
+   "name": "Black-top bench on wood open shelves (AprilTag bench)",
+   "group": "piper",
+   "x": 1.951,
+   "y": 5.166,
+   "elev": 0.0,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A, t0465_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "shelfBench",
+   "opts": {
+    "w": 1.29,
+    "d": 0.68,
+    "h": 0.9
+   }
+  },
+  {
+   "id": "apriltag-sheet",
+   "name": "AprilTag sheet",
+   "group": "piper",
+   "x": 2.101,
+   "y": 5.116,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.43,
+    "d": 0.28,
+    "color": "#f7f7f7",
+    "n": 2
+   }
+  },
+  {
+   "id": "white-acrylic-plate",
+   "name": "White acrylic plate",
+   "group": "piper",
+   "x": 1.701,
+   "y": 5.216,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "color": "#eef2f5"
+   }
+  },
+  {
+   "id": "blue-printed-gripper-finger",
+   "name": "Blue printed gripper finger",
+   "group": "piper",
+   "x": 2.401,
+   "y": 5.046,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.1,
+    "d": 0.07,
+    "h": 0.06,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "blue-printed-gripper-finger-2",
+   "name": "Blue printed gripper finger 2",
+   "group": "piper",
+   "x": 2.331,
+   "y": 5.286,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.1,
+    "d": 0.07,
+    "h": 0.06,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "blue-tag-cube-collar",
+   "name": "Blue tag-cube collar",
+   "group": "piper",
+   "x": 2.151,
+   "y": 5.366,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.06,
+    "d": 0.06,
+    "h": 0.08,
+    "color": "#2f6fe0"
+   }
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "group": "piper",
+   "x": 1.851,
+   "y": 4.986,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "scissors",
+    "color": "#e8772e",
+    "l": 0.18
+   }
+  },
+  {
+   "id": "white-rod-on-a-blue-holder",
+   "name": "White rod on a blue holder",
+   "group": "piper",
+   "x": 1.501,
+   "y": 5.066,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.2,
+    "d": 0.05,
+    "h": 0.05,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "black-parts",
+   "name": "Black parts",
+   "group": "piper",
+   "x": 1.601,
+   "y": 5.366,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0461_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.08,
+    "d": 0.05,
+    "h": 0.04,
+    "color": "#17191c"
+   }
+  },
+  {
+   "id": "f-clamp--orange",
+   "name": "F-clamp (orange)",
+   "group": "piper",
+   "x": 2.151,
+   "y": 5.166,
+   "elev": 0.45,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "clamp",
+   "opts": {
+    "l": 0.3
+   }
+  },
+  {
+   "id": "f-clamp--orange--2",
+   "name": "F-clamp (orange) 2",
+   "group": "piper",
+   "x": 1.951,
+   "y": 5.116,
+   "elev": 0.45,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "clamp",
+   "opts": {
+    "l": 0.3
+   }
+  },
+  {
+   "id": "f-clamp--black",
+   "name": "F-clamp (black)",
+   "group": "piper",
+   "x": 1.801,
+   "y": 5.216,
+   "elev": 0.45,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "clamp",
+   "opts": {
+    "l": 0.25,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "pvc-pipe-offcuts",
+   "name": "PVC pipe offcuts",
+   "group": "piper",
+   "x": 1.651,
+   "y": 5.166,
+   "elev": 0.1,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pipeBundle",
+   "opts": {
+    "l": 0.55,
+    "n": 6
+   }
+  },
+  {
+   "id": "carton--lower-shelf",
+   "name": "Carton (lower shelf)",
+   "group": "piper",
+   "x": 2.301,
+   "y": 5.166,
+   "elev": 0.1,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.34,
+    "d": 0.3,
+    "h": 0.14,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "carton--middle-shelf",
+   "name": "Carton (middle shelf)",
+   "group": "piper",
+   "x": 2.351,
+   "y": 5.166,
+   "elev": 0.45,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0465_A, t0469_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.28,
+    "d": 0.25,
+    "h": 0.12,
+    "color": "#c9a678"
+   }
+  },
+  {
+   "id": "atomizer-transformer",
+   "name": "Atomizer transformer",
+   "group": "piper",
+   "x": 0.61,
+   "y": 3.688,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#2, 10-09 cell frames",
+   "est": true,
+   "label": false,
+   "wall": false,
+   "kind": "genericUnit",
+   "opts": {
+    "w": 0.85,
+    "d": 0.55,
+    "h": 0.8,
+    "m": "greyDark"
+   }
+  },
+  {
+   "id": "white-work-table-under-the-whiteboard",
+   "name": "White work table under the whiteboard",
+   "group": "entrance",
+   "x": 2.93,
+   "y": 7.05,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0529_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "deskTable",
+   "opts": {
+    "w": 1.4,
+    "d": 0.65,
+    "h": 0.74,
+    "top": "#efe9dc",
+    "legs": "#f4f4f2"
+   }
+  },
+  {
+   "id": "analytical-balance-with-draft-shield",
+   "name": "Analytical balance with draft shield",
+   "group": "entrance",
+   "x": 2.93,
+   "y": 6.6,
+   "elev": 0.74,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0529_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "analyticalBalance"
+  },
+  {
+   "id": "network-cable-and-small-parts",
+   "name": "Network cable and small parts",
+   "group": "entrance",
+   "x": 3.03,
+   "y": 7.15,
+   "elev": 0.74,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cableCoil",
+   "opts": {
+    "d": 0.18,
+    "color": "#2563eb",
+    "t": 0.03
+   }
+  },
+  {
+   "id": "clear-bag-of-parts",
+   "name": "Clear bag of parts",
+   "group": "entrance",
+   "x": 2.83,
+   "y": 7.45,
+   "elev": 0.74,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0529_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.2,
+    "d": 0.15,
+    "h": 0.04
+   }
+  },
+  {
+   "id": "black-remote---meter",
+   "name": "Black remote / meter",
+   "group": "entrance",
+   "x": 3.13,
+   "y": 6.95,
+   "elev": 0.74,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0529_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.05,
+    "d": 0.12,
+    "h": 0.02,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "orange-lanyard",
+   "name": "Orange lanyard",
+   "group": "entrance",
+   "x": 2.73,
+   "y": 6.8,
+   "elev": 0.74,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0529_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "marker",
+    "color": "#e8772e",
+    "l": 0.12
+   }
+  },
+  {
+   "id": "maroon-office-chair",
+   "name": "Maroon office chair",
+   "group": "entrance",
+   "x": 3.6,
+   "y": 7.6,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": -100,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0505_A, t0529_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#6e1f2c",
+    "back": "#6e1f2c"
+   }
+  },
+  {
+   "id": "aluminium-step-ladder",
+   "name": "Aluminium step ladder",
+   "group": "entrance",
+   "x": 2.72,
+   "y": 8.85,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0509_A, t0517_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "ladder",
+   "opts": {
+    "h": 1.8,
+    "w": 0.48
+   }
+  },
+  {
+   "id": "shipping-carton-1",
+   "name": "Shipping carton 1",
+   "group": "entrance",
+   "x": 2.9,
+   "y": 9.25,
+   "elev": 0,
+   "facing": "down",
+   "rot": -10,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0505_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.5,
+    "d": 0.4,
+    "h": 0.4,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "shipping-carton-2",
+   "name": "Shipping carton 2",
+   "group": "entrance",
+   "x": 2.9,
+   "y": 9.25,
+   "elev": 0.4,
+   "facing": "down",
+   "rot": -2,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0505_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.45,
+    "d": 0.35,
+    "h": 0.3,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "shipping-carton-3",
+   "name": "Shipping carton 3",
+   "group": "entrance",
+   "x": 3.45,
+   "y": 9.2,
+   "elev": 0,
+   "facing": "down",
+   "rot": 6,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0505_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.45,
+    "d": 0.4,
+    "h": 0.45,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "shipping-carton-4",
+   "name": "Shipping carton 4",
+   "group": "entrance",
+   "x": 3.15,
+   "y": 8.6,
+   "elev": 0,
+   "facing": "down",
+   "rot": 14,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0505_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.6,
+    "d": 0.4,
+    "h": 0.35,
+    "color": "#b68a58",
+    "open": false
+   }
+  },
+  {
+   "id": "shipping-carton-5",
+   "name": "Shipping carton 5",
+   "group": "entrance",
+   "x": 3.15,
+   "y": 8.6,
+   "elev": 0.35,
+   "facing": "down",
+   "rot": 22,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0505_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.4,
+    "d": 0.3,
+    "h": 0.25,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "white-5-gallon-jug--red-label",
+   "name": "White 5-gallon jug, red label",
+   "group": "entrance",
+   "x": 4.55,
+   "y": 9.265,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A, t0501_A, t0525_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "jug",
+   "opts": {
+    "w": 0.26,
+    "d": 0.26,
+    "h": 0.48,
+    "body": "#f4f4f2",
+    "cap": "#1f2226",
+    "label": "#c0262d"
+   }
+  },
+  {
+   "id": "white-lab-coat",
+   "name": "White lab coat",
+   "group": "entrance",
+   "x": 2.78,
+   "y": 9.445,
+   "elev": 1.66,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0013_B, t0533_A",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "coat",
+   "opts": {
+    "color": "#f4f4f2",
+    "h": 1.0
+   }
+  },
+  {
+   "id": "black-coat",
+   "name": "Black coat",
+   "group": "entrance",
+   "x": 2.98,
+   "y": 9.445,
+   "elev": 1.66,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0013_B, t0533_A",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "coat",
+   "opts": {
+    "color": "#1f2226",
+    "h": 1.05,
+    "w": 0.5
+   }
+  },
+  {
+   "id": "black-office-chair",
+   "name": "Black office chair",
+   "group": "entrance",
+   "x": 3.9,
+   "y": 8.15,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 160,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0497_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#24272c",
+    "back": "#24272c"
+   }
+  },
+  {
+   "id": "opentrons-ot-2--blacked-out-with-cardboa",
+   "name": "Opentrons OT-2 (blacked out with cardboard)",
+   "group": "desk",
+   "x": 5.334,
+   "y": 9.235,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "Opentrons' reference STEP",
+    "url": "https://github.com/Opentrons/ot2"
+   },
+   "ev": "t0001_A, t0013_B, t0537_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/ot2.glb",
+   "tint": "#1d1f23"
+  },
+  {
+   "id": "white-benchtop-unit-beside-the-ot-2",
+   "name": "White benchtop unit beside the OT-2",
+   "group": "desk",
+   "x": 4.877,
+   "y": 9.185,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0013_A, t0537_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "benchScale",
+   "opts": {
+    "w": 0.45,
+    "d": 0.32,
+    "h": 0.09,
+    "pan": false,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "black-bar-on-the-white-unit",
+   "name": "Black bar on the white unit",
+   "group": "desk",
+   "x": 4.877,
+   "y": 9.135,
+   "elev": 0.99,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0013_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.3,
+    "d": 0.05,
+    "h": 0.03,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "paper-slips--teal",
+   "name": "Paper slips (teal)",
+   "group": "desk",
+   "x": 4.755,
+   "y": 9.445,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0001_A, t0537_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "color": "#bfe6e0"
+   }
+  },
+  {
+   "id": "paper-slips-2",
+   "name": "Paper slips 2",
+   "group": "desk",
+   "x": 5.005,
+   "y": 9.395,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0001_A, t0537_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "color": "#bfe6e0"
+   }
+  },
+  {
+   "id": "sticky-notes",
+   "name": "Sticky notes",
+   "group": "desk",
+   "x": 5.255,
+   "y": 9.345,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0001_A, t0537_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "color": "#bfe6e0"
+   }
+  },
+  {
+   "id": "small-white-cup",
+   "name": "Small white cup",
+   "group": "desk",
+   "x": 4.663,
+   "y": 9.365,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0013_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tub",
+   "opts": {
+    "d": 0.06,
+    "h": 0.07,
+    "body": "#f4f4f2",
+    "lid": "#f4f4f2"
+   }
+  },
+  {
+   "id": "tip-rack-box",
+   "name": "Tip-rack box",
+   "group": "desk",
+   "x": 5.791,
+   "y": 8.945,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 10,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0017_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.13,
+    "d": 0.09,
+    "h": 0.07,
+    "color": "#f4f4f2",
+    "label": "#2563eb"
+   }
+  },
+  {
+   "id": "monitor--facing-the-room",
+   "name": "Monitor (facing the room)",
+   "group": "desk",
+   "x": 6.462,
+   "y": 9.065,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0021_A, t0053_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "monitor",
+   "opts": {
+    "w": 0.6
+   }
+  },
+  {
+   "id": "monitor-2",
+   "name": "Monitor 2",
+   "group": "desk",
+   "x": 5.912,
+   "y": 9.165,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": -25,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0021_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "monitor",
+   "opts": {
+    "w": 0.55
+   }
+  },
+  {
+   "id": "keyboard",
+   "name": "Keyboard",
+   "group": "desk",
+   "x": 6.462,
+   "y": 8.865,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0021_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "keyboard"
+  },
+  {
+   "id": "mouse",
+   "name": "Mouse",
+   "group": "desk",
+   "x": 6.162,
+   "y": 8.845,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0021_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "mouse"
+  },
+  {
+   "id": "pc-tower--caedm-workstation",
+   "name": "PC tower (CAEDM workstation)",
+   "group": "desk",
+   "x": 7.012,
+   "y": 9.135,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#2 photo B, t0053_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pcTower"
+  },
+  {
+   "id": "box-on-the-tower",
+   "name": "Box on the tower",
+   "group": "desk",
+   "x": 7.012,
+   "y": 9.135,
+   "elev": 1.32,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "robot-arms#2 photo B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.22,
+    "d": 0.3,
+    "h": 0.12,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "pc-tower--ezstat-windows-7-pc",
+   "name": "PC tower (EZstat Windows 7 PC)",
+   "group": "desk",
+   "x": 5.512,
+   "y": 9.165,
+   "elev": 0.9,
+   "facing": "up",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0021_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pcTower"
+  },
+  {
+   "id": "cubxl-liquid-handler--proverxl-4030-fram",
+   "name": "CubXL liquid handler (PROVerXL 4030 frame)",
+   "group": "desk",
+   "x": 7.438,
+   "y": 8.534,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models CAD (byu-vcl PR #240)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "glb": "../populate/assets/cubxl.glb",
+   "up": "z"
+  },
+  {
+   "id": "ezstat-pro-potentiostat",
+   "name": "EZstat Pro potentiostat",
+   "group": "desk",
+   "x": 7.458,
+   "y": 7.754,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "#133 photos",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "potentiostat"
+  },
+  {
+   "id": "cubxl-pi-5",
+   "name": "CubXL Pi 5",
+   "group": "desk",
+   "x": 7.658,
+   "y": 8.834,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "#133",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "pi"
+  },
+  {
+   "id": "cubxl-deck-camera",
+   "name": "CubXL deck camera",
+   "group": "desk",
+   "x": 7.138,
+   "y": 8.534,
+   "elev": 1.52,
+   "facing": "left",
+   "rot": 180,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "#133",
+   "est": false,
+   "label": false,
+   "wall": true,
+   "kind": "camera",
+   "opts": {
+    "cone": 0.0,
+    "fov": 100,
+    "tilt": -70
+   }
+  },
+  {
+   "id": "carton-on-run-a--by-the-whiteboard",
+   "name": "Carton on run A (by the whiteboard)",
+   "group": "desk",
+   "x": 7.408,
+   "y": 7.023,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.36,
+    "d": 0.3,
+    "h": 0.26,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "carton-on-run-a--small",
+   "name": "Carton on run A, small",
+   "group": "desk",
+   "x": 7.358,
+   "y": 7.323,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.24,
+    "d": 0.2,
+    "h": 0.18,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "white-acrylic-sheet",
+   "name": "White acrylic sheet",
+   "group": "desk",
+   "x": 7.408,
+   "y": 7.723,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.4,
+    "d": 0.3,
+    "color": "#eef2f5"
+   }
+  },
+  {
+   "id": "pink-and-purple-kit-box",
+   "name": "Pink-and-purple kit box",
+   "group": "desk",
+   "x": 7.458,
+   "y": 7.973,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.2,
+    "h": 0.08,
+    "color": "#9b3d8c"
+   }
+  },
+  {
+   "id": "media-bottle-1--gl45--blue-cap",
+   "name": "Media bottle 1 (GL45, blue cap)",
+   "group": "desk",
+   "x": 7.378,
+   "y": 8.223,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/lw_media_bottle_gl45.glb",
+   "up": "z",
+   "fit": [
+    0.085,
+    0.2,
+    0.085
+   ]
+  },
+  {
+   "id": "media-bottle-2--gl45--blue-cap",
+   "name": "Media bottle 2 (GL45, blue cap)",
+   "group": "desk",
+   "x": 7.408,
+   "y": 8.313,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "lab-models labware CAD",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "glb": "../populate/assets/lw_media_bottle_gl45.glb",
+   "up": "z",
+   "fit": [
+    0.085,
+    0.2,
+    0.085
+   ]
+  },
+  {
+   "id": "hotplate-stirrer--white",
+   "name": "Hotplate stirrer (white)",
+   "group": "desk",
+   "x": 7.408,
+   "y": 8.493,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "benchScale",
+   "opts": {
+    "w": 0.22,
+    "d": 0.32,
+    "h": 0.11,
+    "pan": true,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "orange-tip-box",
+   "name": "Orange tip box",
+   "group": "desk",
+   "x": 7.308,
+   "y": 8.673,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.13,
+    "d": 0.09,
+    "h": 0.08,
+    "color": "#e8772e"
+   }
+  },
+  {
+   "id": "blue-screwdriver",
+   "name": "Blue screwdriver",
+   "group": "desk",
+   "x": 7.338,
+   "y": 8.773,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "screwdriver",
+    "color": "#2563eb",
+    "l": 0.2
+   }
+  },
+  {
+   "id": "blue-label-tape",
+   "name": "Blue label tape",
+   "group": "desk",
+   "x": 7.158,
+   "y": 8.453,
+   "elev": 0.9,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0033_A, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "tape",
+    "color": "#2563eb"
+   }
+  },
+  {
+   "id": "grey-bin-under-run-a",
+   "name": "Grey bin under run A",
+   "group": "desk",
+   "x": 7.458,
+   "y": 7.315,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bin",
+   "opts": {
+    "w": 0.55,
+    "d": 0.4,
+    "h": 0.3,
+    "m": "greyDark"
+   }
+  },
+  {
+   "id": "white-5-gallon-jug-under-run-b",
+   "name": "White 5-gallon jug under run B",
+   "group": "desk",
+   "x": 4.999,
+   "y": 9.265,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "robot-arms#2, byu-vcl#133",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trash",
+   "opts": {
+    "r": 0.14,
+    "h": 0.48,
+    "m": "white"
+   }
+  },
+  {
+   "id": "open-wood-shelf-unit-under-run-a",
+   "name": "Open wood shelf unit under run A",
+   "group": "desk",
+   "x": 7.558,
+   "y": 8.077,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "woodShelf",
+   "opts": {
+    "w": 0.9,
+    "d": 0.45,
+    "h": 0.75
+   }
+  },
+  {
+   "id": "carton--under-run-a",
+   "name": "Carton (under run A)",
+   "group": "desk",
+   "x": 7.538,
+   "y": 7.827,
+   "elev": 0.06,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.2,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "poly-bags--under-run-a",
+   "name": "Poly bags (under run A)",
+   "group": "desk",
+   "x": 7.538,
+   "y": 8.277,
+   "elev": 0.06,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.12
+   }
+  },
+  {
+   "id": "bubble-wrap-bag",
+   "name": "Bubble-wrap bag",
+   "group": "desk",
+   "x": 7.538,
+   "y": 7.877,
+   "elev": 0.42,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.1,
+    "color": "#eef2f5"
+   }
+  },
+  {
+   "id": "carton-of-parts",
+   "name": "Carton of parts",
+   "group": "desk",
+   "x": 7.538,
+   "y": 8.277,
+   "elev": 0.42,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.16,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "black-office-chair--corner",
+   "name": "Black office chair (corner)",
+   "group": "desk",
+   "x": 6.25,
+   "y": 8.65,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 200,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0021_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#24272c",
+    "back": "#24272c",
+    "mesh": true
+   }
+  },
+  {
+   "id": "black-office-chair-2--corner",
+   "name": "Black office chair 2 (corner)",
+   "group": "desk",
+   "x": 6.75,
+   "y": 7.85,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 250,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0021_A, t0029_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#24272c",
+    "back": "#24272c"
+   }
+  },
+  {
+   "id": "black-lab-stool-with-foot-ring",
+   "name": "Black lab stool with foot ring",
+   "group": "desk",
+   "x": 6.0,
+   "y": 8.05,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0025_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "labStool"
+  },
+  {
+   "id": "mason-jar",
+   "name": "Mason jar",
+   "group": "desk",
+   "x": 7.678,
+   "y": 6.882,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.08,
+    "h": 0.13,
+    "body": "#e7dcc8",
+    "cap": "#c9a54a",
+    "kind": "jar",
+    "opacity": 0.7
+   }
+  },
+  {
+   "id": "zip-bag-of-tools",
+   "name": "Zip bag of tools",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.032,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.25,
+    "d": 0.2,
+    "h": 0.08,
+    "color": "#7d8aa0"
+   }
+  },
+  {
+   "id": "aerosol-can",
+   "name": "Aerosol can",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.212,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "can",
+   "opts": {
+    "d": 0.065,
+    "h": 0.2,
+    "body": "#e6e2da",
+    "cap": "#3f444b"
+   }
+  },
+  {
+   "id": "wash-bottle--green-cap",
+   "name": "Wash bottle, green cap",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.312,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.07,
+    "h": 0.2,
+    "body": "#f2f2ee",
+    "cap": "#2f7d4a",
+    "kind": "wash"
+   }
+  },
+  {
+   "id": "tub--blue-lid",
+   "name": "Tub, blue lid",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.432,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tub",
+   "opts": {
+    "d": 0.13,
+    "h": 0.11,
+    "body": "#f4f4f2",
+    "lid": "#2563eb"
+   }
+  },
+  {
+   "id": "pipe-fittings",
+   "name": "Pipe fittings",
+   "group": "desk",
+   "x": 7.678,
+   "y": 6.882,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.1,
+    "h": 0.06,
+    "color": "#b9bec3"
+   }
+  },
+  {
+   "id": "metal-parts",
+   "name": "Metal parts",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.012,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.1,
+    "d": 0.08,
+    "h": 0.05,
+    "color": "#9aa1a9"
+   }
+  },
+  {
+   "id": "wash-bottle--red-cap",
+   "name": "Wash bottle, red cap",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.192,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.07,
+    "h": 0.19,
+    "body": "#f2f2ee",
+    "cap": "#c0262d",
+    "kind": "wash"
+   }
+  },
+  {
+   "id": "pink-bag",
+   "name": "Pink bag",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.282,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.12,
+    "d": 0.1,
+    "h": 0.1,
+    "color": "#d98bb5"
+   }
+  },
+  {
+   "id": "tall-hdpe-bottle",
+   "name": "Tall HDPE bottle",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.382,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.085,
+    "h": 0.26,
+    "body": "#f2f2ee",
+    "cap": "#ffffff"
+   }
+  },
+  {
+   "id": "white-bottle--blue-label",
+   "name": "White bottle, blue label",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.472,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.06,
+    "h": 0.16,
+    "body": "#f2f2ee",
+    "cap": "#ffffff",
+    "label": "#2563eb"
+   }
+  },
+  {
+   "id": "yellow-capped-vial",
+   "name": "Yellow-capped vial",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.552,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.03,
+    "h": 0.06,
+    "body": "#f2f2ee",
+    "cap": "#f2c230"
+   }
+  },
+  {
+   "id": "black-filament-bag",
+   "name": "Black filament bag",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.732,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.25,
+    "d": 0.2,
+    "h": 0.1,
+    "color": "#1f2226",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "black-printed-rack",
+   "name": "Black printed rack",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.902,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.14,
+    "d": 0.14,
+    "h": 0.12,
+    "color": "#17191c",
+    "kind": "rack"
+   }
+  },
+  {
+   "id": "black-printed-rack-2",
+   "name": "Black printed rack 2",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.052,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.14,
+    "d": 0.14,
+    "h": 0.12,
+    "color": "#17191c",
+    "kind": "rack"
+   }
+  },
+  {
+   "id": "white-box-3",
+   "name": "White box",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.162,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.08,
+    "d": 0.06,
+    "h": 0.08,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "carton---this-side-up",
+   "name": "Carton (\"this side up\")",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.312,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.2,
+    "d": 0.16,
+    "h": 0.24,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "chemical-box--red-label",
+   "name": "Chemical box, red label",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.712,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.12,
+    "d": 0.1,
+    "h": 0.06,
+    "color": "#f4f4f2",
+    "label": "#c0262d"
+   }
+  },
+  {
+   "id": "amber-glass-bottle",
+   "name": "Amber glass bottle",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.812,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.06,
+    "h": 0.13,
+    "body": "#6b3a12",
+    "cap": "#1f2226",
+    "kind": "amber"
+   }
+  },
+  {
+   "id": "chemical-bottle--red-cap",
+   "name": "Chemical bottle, red cap",
+   "group": "desk",
+   "x": 7.678,
+   "y": 7.932,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bottle",
+   "opts": {
+    "d": 0.1,
+    "h": 0.2,
+    "body": "#f2f2ee",
+    "cap": "#c0262d",
+    "label": "#c0262d"
+   }
+  },
+  {
+   "id": "carton--orange-label",
+   "name": "Carton, orange label",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.032,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.24,
+    "d": 0.2,
+    "h": 0.11,
+    "color": "#b68a58",
+    "label": "#e8772e"
+   }
+  },
+  {
+   "id": "wire-coil",
+   "name": "Wire coil",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.162,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tub",
+   "opts": {
+    "d": 0.08,
+    "h": 0.08,
+    "body": "#9aa1a9",
+    "lid": "#9aa1a9"
+   }
+  },
+  {
+   "id": "white-tray",
+   "name": "White tray",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.252,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tub",
+   "opts": {
+    "d": 0.12,
+    "h": 0.04,
+    "body": "#f4f4f2",
+    "lid": "#f4f4f2"
+   }
+  },
+  {
+   "id": "gallon-jug--translucent",
+   "name": "Gallon jug (translucent)",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.352,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "jug",
+   "opts": {
+    "w": 0.15,
+    "d": 0.15,
+    "h": 0.27
+   }
+  },
+  {
+   "id": "yellow-powder-pouch",
+   "name": "Yellow powder pouch",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.582,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.12,
+    "d": 0.06,
+    "h": 0.2,
+    "color": "#e9c46a",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "yellow-powder-pouch-2",
+   "name": "Yellow powder pouch 2",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.712,
+   "elev": 1.78,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.12,
+    "d": 0.06,
+    "h": 0.2,
+    "color": "#e9c46a",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "small-parts",
+   "name": "Small parts",
+   "group": "desk",
+   "x": 7.678,
+   "y": 8.632,
+   "elev": 1.47,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0037_B, t0057_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.08,
+    "d": 0.06,
+    "h": 0.04,
+    "color": "#9aa1a9"
+   }
+  },
+  {
+   "id": "black-top-bench-on-wood-open-shelves--1",
+   "name": "Black-top bench on wood open shelves (1)",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.12,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0141_A, t0153_A",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "shelfBench",
+   "opts": {
+    "w": 1.15,
+    "d": 0.76,
+    "h": 0.91
+   }
+  },
+  {
+   "id": "black-top-bench-on-wood-open-shelves--2",
+   "name": "Black-top bench on wood open shelves (2)",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.27,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0141_A, t0201_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "shelfBench",
+   "opts": {
+    "w": 1.15,
+    "d": 0.76,
+    "h": 0.91
+   }
+  },
+  {
+   "id": "open-carton",
+   "name": "Open carton",
+   "group": "board",
+   "x": 7.528,
+   "y": 5.52,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.38,
+    "d": 0.3,
+    "h": 0.26,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "open-carton-2",
+   "name": "Open carton 2",
+   "group": "board",
+   "x": 7.578,
+   "y": 5.17,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.34,
+    "d": 0.28,
+    "h": 0.22,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "zip-bags-of-parts-2",
+   "name": "Zip bags of parts",
+   "group": "board",
+   "x": 7.378,
+   "y": 4.82,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.25,
+    "d": 0.2,
+    "h": 0.05
+   }
+  },
+  {
+   "id": "orange-case",
+   "name": "Orange case",
+   "group": "board",
+   "x": 7.228,
+   "y": 4.87,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.16,
+    "d": 0.06,
+    "h": 0.04,
+    "color": "#e8772e",
+    "handle": false
+   }
+  },
+  {
+   "id": "white-tag-card",
+   "name": "White tag card",
+   "group": "board",
+   "x": 7.228,
+   "y": 5.07,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08
+   }
+  },
+  {
+   "id": "carton-with-label",
+   "name": "Carton with label",
+   "group": "board",
+   "x": 7.628,
+   "y": 4.67,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.26,
+    "d": 0.22,
+    "h": 0.2,
+    "color": "#b68a58",
+    "label": "#f4f4f2"
+   }
+  },
+  {
+   "id": "open-carton-3",
+   "name": "Open carton 3",
+   "group": "board",
+   "x": 7.528,
+   "y": 5.92,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.36,
+    "d": 0.3,
+    "h": 0.24,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "white-printed-stand",
+   "name": "White printed stand",
+   "group": "board",
+   "x": 7.378,
+   "y": 6.17,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.26,
+    "d": 0.18,
+    "h": 0.14,
+    "color": "#f4f4f2",
+    "kind": "stand"
+   }
+  },
+  {
+   "id": "blue-printed-disc",
+   "name": "Blue printed disc",
+   "group": "board",
+   "x": 7.228,
+   "y": 6.32,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "h": 0.03,
+    "color": "#2f6fe0",
+    "kind": "disc"
+   }
+  },
+  {
+   "id": "blue-printed-gripper",
+   "name": "Blue printed gripper",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.39,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "h": 0.07,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "blue-printed-bracket",
+   "name": "Blue printed bracket",
+   "group": "board",
+   "x": 7.358,
+   "y": 6.49,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.05,
+    "d": 0.05,
+    "h": 0.08,
+    "color": "#2f6fe0"
+   }
+  },
+  {
+   "id": "digital-bench-scale",
+   "name": "Digital bench scale",
+   "group": "board",
+   "x": 7.528,
+   "y": 6.67,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "benchScale",
+   "opts": {
+    "w": 0.3,
+    "d": 0.33,
+    "h": 0.1
+   }
+  },
+  {
+   "id": "carton",
+   "name": "Carton",
+   "group": "board",
+   "x": 7.678,
+   "y": 6.32,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.24,
+    "h": 0.2,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "yellow-padded-envelope",
+   "name": "Yellow padded envelope",
+   "group": "board",
+   "x": 7.478,
+   "y": 4.77,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.25,
+    "d": 0.18,
+    "h": 0.03,
+    "color": "#e9c46a",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "poly-bags",
+   "name": "Poly bags",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.07,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.25,
+    "h": 0.1
+   }
+  },
+  {
+   "id": "white-funnel--large",
+   "name": "White funnel (large)",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.42,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "funnel",
+   "opts": {
+    "d": 0.25,
+    "h": 0.28
+   }
+  },
+  {
+   "id": "bubble-wrap-bags",
+   "name": "Bubble-wrap bags",
+   "group": "board",
+   "x": 7.478,
+   "y": 4.82,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.12,
+    "color": "#eef2f5"
+   }
+  },
+  {
+   "id": "flat-carton",
+   "name": "Flat carton",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.22,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.32,
+    "d": 0.25,
+    "h": 0.08,
+    "color": "#c9a678"
+   }
+  },
+  {
+   "id": "poly-bagged-tubes",
+   "name": "Poly-bagged tubes",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.52,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.2,
+    "d": 0.25,
+    "h": 0.15
+   }
+  },
+  {
+   "id": "yellow-padded-envelope-2",
+   "name": "Yellow padded envelope 2",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.92,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.25,
+    "d": 0.18,
+    "h": 0.03,
+    "color": "#e9c46a",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "zip-bags",
+   "name": "Zip bags",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.27,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.25,
+    "h": 0.08
+   }
+  },
+  {
+   "id": "carton--middle-shelf-2",
+   "name": "Carton (middle shelf)",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.62,
+   "elev": 0.45,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.28,
+    "d": 0.25,
+    "h": 0.12,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "white-tote",
+   "name": "White tote",
+   "group": "board",
+   "x": 7.478,
+   "y": 5.97,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tote",
+   "opts": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.2,
+    "color": "#f4f4f2",
+    "lid": false
+   }
+  },
+  {
+   "id": "bags-of-parts",
+   "name": "Bags of parts",
+   "group": "board",
+   "x": 7.478,
+   "y": 6.42,
+   "elev": 0.1,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0089_A, t0105_A, t0145_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.12
+   }
+  },
+  {
+   "id": "small-gantry--aluminium-frame--white-car",
+   "name": "Small gantry (aluminium frame, white carriage)",
+   "group": "board",
+   "x": 7.438,
+   "y": 6.62,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0201_A",
+   "est": true,
+   "label": false,
+   "wall": false,
+   "kind": "cubxl",
+   "opts": {
+    "ctrl": 0
+   },
+   "scale": 0.6
+  },
+  {
+   "id": "big-grey-trash-can-with-black-liner",
+   "name": "Big grey trash can with black liner",
+   "group": "board",
+   "x": 7.408,
+   "y": 4.22,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0157_A, t0161_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.56,
+    "h": 0.8,
+    "color": "#5f6369"
+   }
+  },
+  {
+   "id": "yellow-class-d-extinguisher",
+   "name": "Yellow Class D extinguisher",
+   "group": "board",
+   "x": 7.658,
+   "y": 3.703,
+   "elev": 0.0,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "lab-tour model",
+    "url": "../scene/models.js"
+   },
+   "ev": "t0157_A, gripper cam 11-05",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "extinguisher"
+  },
+  {
+   "id": "grey-bin-under-the-towel-dispenser",
+   "name": "Grey bin under the towel dispenser",
+   "group": "board",
+   "x": 7.508,
+   "y": 3.338,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0217_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.4,
+    "h": 0.6,
+    "color": "#8a929b",
+    "square": true
+   }
+  },
+  {
+   "id": "island--black-top-bench---raised-wood-sh",
+   "name": "Island: black-top bench + raised wood shelf",
+   "group": "island",
+   "x": 4.023,
+   "y": 6.584,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": true,
+   "wall": false,
+   "kind": "islandBench",
+   "opts": {
+    "w": 2.6,
+    "dB": 0.85,
+    "dW": 0.5
+   }
+  },
+  {
+   "id": "blue-plastic-case",
+   "name": "Blue plastic case",
+   "group": "island",
+   "x": 3.123,
+   "y": 6.934,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "caseBox",
+   "opts": {
+    "w": 0.32,
+    "d": 0.24,
+    "h": 0.11,
+    "color": "#2f6fbf"
+   }
+  },
+  {
+   "id": "blue-printed-fixture",
+   "name": "Blue printed fixture",
+   "group": "island",
+   "x": 3.523,
+   "y": 6.784,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "h": 0.1,
+    "color": "#2f6fe0",
+    "kind": "gripper"
+   }
+  },
+  {
+   "id": "blue-printed-part",
+   "name": "Blue printed part",
+   "group": "island",
+   "x": 3.723,
+   "y": 7.034,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.08,
+    "d": 0.06,
+    "h": 0.04,
+    "color": "#2f6fe0"
+   }
+  },
+  {
+   "id": "handheld-device--white--blue",
+   "name": "Handheld device (white, blue)",
+   "group": "island",
+   "x": 4.073,
+   "y": 6.884,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.18,
+    "d": 0.08,
+    "h": 0.05,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "orange-pouch",
+   "name": "Orange pouch",
+   "group": "island",
+   "x": 4.323,
+   "y": 7.084,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.1,
+    "d": 0.07,
+    "h": 0.02,
+    "color": "#e8772e",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "foil-bags",
+   "name": "Foil bags",
+   "group": "island",
+   "x": 4.523,
+   "y": 6.734,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.2,
+    "d": 0.15,
+    "h": 0.03,
+    "color": "#c5cad0",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "sheet-metal-tray-of-rods",
+   "name": "Sheet-metal tray of rods",
+   "group": "island",
+   "x": 4.873,
+   "y": 6.834,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.2,
+    "d": 0.16,
+    "h": 0.12,
+    "color": "#b9bec3",
+    "open": true
+   }
+  },
+  {
+   "id": "blue-printed-spiral",
+   "name": "Blue printed spiral",
+   "group": "island",
+   "x": 5.073,
+   "y": 7.034,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.1,
+    "h": 0.04,
+    "color": "#2f6fe0",
+    "kind": "disc"
+   }
+  },
+  {
+   "id": "black-parts-box",
+   "name": "Black parts box",
+   "group": "island",
+   "x": 2.923,
+   "y": 6.684,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.12,
+    "d": 0.08,
+    "h": 0.04,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "red-tag",
+   "name": "Red tag",
+   "group": "island",
+   "x": 4.673,
+   "y": 7.134,
+   "elev": 0.9,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B, t0189_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.06,
+    "d": 0.04,
+    "color": "#c0262d"
+   }
+  },
+  {
+   "id": "sparc-nitrogen-regulator-box",
+   "name": "SPARC nitrogen regulator box",
+   "group": "island",
+   "x": 3.073,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "regulatorBox"
+  },
+  {
+   "id": "papers",
+   "name": "Papers",
+   "group": "island",
+   "x": 3.573,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.3,
+    "d": 0.4,
+    "n": 3
+   }
+  },
+  {
+   "id": "papers-2",
+   "name": "Papers 2",
+   "group": "island",
+   "x": 3.923,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.28,
+    "d": 0.35,
+    "n": 2,
+    "color": "#f4efe1"
+   }
+  },
+  {
+   "id": "parts-tray--clear",
+   "name": "Parts tray (clear)",
+   "group": "island",
+   "x": 4.273,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.2,
+    "h": 0.04,
+    "color": "#dfe6ee",
+    "open": true
+   }
+  },
+  {
+   "id": "manila-folder",
+   "name": "Manila folder",
+   "group": "island",
+   "x": 4.623,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.3,
+    "d": 0.23,
+    "color": "#e9d9a6"
+   }
+  },
+  {
+   "id": "blue-ethernet-cable-coil",
+   "name": "Blue Ethernet cable coil",
+   "group": "island",
+   "x": 5.073,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cableCoil",
+   "opts": {
+    "d": 0.32,
+    "color": "#2563eb"
+   }
+  },
+  {
+   "id": "carton-on-the-raised-shelf",
+   "name": "Carton on the raised shelf",
+   "group": "island",
+   "x": 2.823,
+   "y": 6.159,
+   "elev": 1.03,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.26,
+    "h": 0.24,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "carton-under-the-raised-shelf",
+   "name": "Carton under the raised shelf",
+   "group": "island",
+   "x": 3.223,
+   "y": 6.159,
+   "elev": 0.07,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.32,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "carton-under-the-raised-shelf-2",
+   "name": "Carton under the raised shelf 2",
+   "group": "island",
+   "x": 4.023,
+   "y": 6.159,
+   "elev": 0.07,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.36,
+    "d": 0.35,
+    "h": 0.3,
+    "color": "#b68a58"
+   }
+  },
+  {
+   "id": "box-of-supplies",
+   "name": "Box of supplies",
+   "group": "island",
+   "x": 4.773,
+   "y": 6.159,
+   "elev": 0.52,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.2,
+    "color": "#f4f4f2"
+   }
+  },
+  {
+   "id": "poly-bags--under-the-shelf",
+   "name": "Poly bags (under the shelf)",
+   "group": "island",
+   "x": 3.623,
+   "y": 6.159,
+   "elev": 0.52,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0173_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.12
+   }
+  },
+  {
+   "id": "blue-two-drawer-cabinet",
+   "name": "Blue two-drawer cabinet",
+   "group": "island",
+   "x": 2.423,
+   "y": 6.734,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0477_A, t0481_A, t0479_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fileCabinet",
+   "opts": {
+    "w": 0.38,
+    "d": 0.45,
+    "h": 0.72
+   }
+  },
+  {
+   "id": "carton-of-blue-printed-parts--floor",
+   "name": "Carton of blue printed parts (floor)",
+   "group": "island",
+   "x": 2.473,
+   "y": 7.204,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0477_A, t0479_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "box",
+   "opts": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.2,
+    "color": "#b68a58",
+    "open": true
+   }
+  },
+  {
+   "id": "black-lab-stool-with-foot-ring--island",
+   "name": "Black lab stool with foot ring (island)",
+   "group": "island",
+   "x": 3.023,
+   "y": 7.434,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0477_A, t0481_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "labStool"
+  },
+  {
+   "id": "black-mesh-office-chair--island",
+   "name": "Black mesh office chair (island)",
+   "group": "island",
+   "x": 4.323,
+   "y": 7.534,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 10,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0173_B, t0485_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "mesh": true
+   }
+  },
+  {
+   "id": "black-office-chair--island--2",
+   "name": "Black office chair (island) 2",
+   "group": "island",
+   "x": 5.123,
+   "y": 7.484,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": -20,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0181_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair"
+  },
+  {
+   "id": "black-lab-stool-with-foot-ring--island--",
+   "name": "Black lab stool with foot ring (island) 2",
+   "group": "island",
+   "x": 5.573,
+   "y": 6.284,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0181_A, t0185_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "labStool"
+  },
+  {
+   "id": "grey-office-chair",
+   "name": "Grey office chair",
+   "group": "island",
+   "x": 3.423,
+   "y": 5.534,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 150,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0473_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "seat": "#5b6168",
+    "back": "#5b6168",
+    "arms": false
+   }
+  },
+  {
+   "id": "white-side-table",
+   "name": "White side table",
+   "group": "island",
+   "x": 3.923,
+   "y": 5.334,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0473_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sideTable",
+   "opts": {
+    "w": 0.55,
+    "d": 0.55,
+    "h": 0.45
+   }
+  },
+  {
+   "id": "yellow-and-black-cable-ramp",
+   "name": "Yellow-and-black cable ramp",
+   "group": "island",
+   "x": 2.95,
+   "y": 5.35,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 75,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_A, t0409_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cableRamp",
+   "opts": {
+    "l": 0.9
+   }
+  },
+  {
+   "id": "black-backpack--floor",
+   "name": "Black backpack (floor)",
+   "group": "island",
+   "x": 5.373,
+   "y": 7.334,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 70,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0185_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "backpack"
+  },
+  {
+   "id": "black-touchscreen-on-a-stand",
+   "name": "Black touchscreen on a stand",
+   "group": "sink",
+   "x": 7.478,
+   "y": 1.201,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "laptop",
+   "opts": {
+    "w": 0.22,
+    "d": 0.15,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "red-and-white-safety-strip",
+   "name": "Red-and-white safety strip",
+   "group": "sink",
+   "x": 7.328,
+   "y": 1.451,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "sheet",
+   "opts": {
+    "w": 0.3,
+    "d": 0.06,
+    "color": "#c0262d"
+   }
+  },
+  {
+   "id": "white-cable-coil",
+   "name": "White cable coil",
+   "group": "sink",
+   "x": 7.528,
+   "y": 1.601,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "cableCoil",
+   "opts": {
+    "d": 0.2,
+    "color": "#f4f4f2",
+    "t": 0.02
+   }
+  },
+  {
+   "id": "blue-tape-dispenser",
+   "name": "Blue tape dispenser",
+   "group": "sink",
+   "x": 7.278,
+   "y": 1.751,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.06,
+    "h": 0.08,
+    "color": "#2563eb"
+   }
+  },
+  {
+   "id": "green-tape-roll",
+   "name": "Green tape roll",
+   "group": "sink",
+   "x": 7.578,
+   "y": 1.851,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "tape",
+    "color": "#2f7d4a"
+   }
+  },
+  {
+   "id": "orange-handled-cutters",
+   "name": "Orange-handled cutters",
+   "group": "sink",
+   "x": 7.378,
+   "y": 2.001,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "pliers",
+    "color": "#e8772e",
+    "l": 0.2
+   }
+  },
+  {
+   "id": "orange-handled-cutters-2",
+   "name": "Orange-handled cutters 2",
+   "group": "sink",
+   "x": 7.478,
+   "y": 2.101,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "pliers",
+    "color": "#e8772e",
+    "l": 0.18
+   }
+  },
+  {
+   "id": "white-paper-bag",
+   "name": "White paper bag",
+   "group": "sink",
+   "x": 7.658,
+   "y": 1.951,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.15,
+    "d": 0.1,
+    "h": 0.12,
+    "color": "#f4f4f2",
+    "opacity": 1
+   }
+  },
+  {
+   "id": "green-handled-screwdriver",
+   "name": "Green-handled screwdriver",
+   "group": "sink",
+   "x": 7.278,
+   "y": 2.301,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "screwdriver",
+    "color": "#2f7d4a",
+    "l": 0.22
+   }
+  },
+  {
+   "id": "green-handled-screwdriver-2",
+   "name": "Green-handled screwdriver 2",
+   "group": "sink",
+   "x": 7.378,
+   "y": 2.401,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "tool",
+   "opts": {
+    "kind": "screwdriver",
+    "color": "#2f7d4a",
+    "l": 0.2
+   }
+  },
+  {
+   "id": "black-pen-tray",
+   "name": "Black pen tray",
+   "group": "sink",
+   "x": 7.678,
+   "y": 1.351,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "printedPart",
+   "opts": {
+    "w": 0.12,
+    "d": 0.06,
+    "h": 0.03,
+    "color": "#1f2226"
+   }
+  },
+  {
+   "id": "clear-bag-of-parts-2",
+   "name": "Clear bag of parts",
+   "group": "sink",
+   "x": 7.578,
+   "y": 2.551,
+   "elev": 0.91,
+   "facing": "left",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0237_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "bag",
+   "opts": {
+    "w": 0.15,
+    "d": 0.12,
+    "h": 0.04
+   }
+  },
+  {
+   "id": "black-mesh-office-chair-by-door-154-2",
+   "name": "Black mesh office chair by door 154-2",
+   "group": "sink",
+   "x": 6.55,
+   "y": 0.75,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 200,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0209_A, t0217_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "officeChair",
+   "opts": {
+    "mesh": true
+   }
+  },
+  {
+   "id": "grey-square-bin-by-door-154-2",
+   "name": "Grey square bin by door 154-2",
+   "group": "sink",
+   "x": 5.75,
+   "y": 0.25,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0213_A, t0225_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.3,
+    "h": 0.45,
+    "color": "#8a929b",
+    "square": true,
+    "bag": null
+   }
+  },
+  {
+   "id": "grey-square-bin-by-door-154-2--2",
+   "name": "Grey square bin by door 154-2 (2)",
+   "group": "sink",
+   "x": 5.4,
+   "y": 0.25,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0213_A, t0225_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.3,
+    "h": 0.45,
+    "color": "#9aa1a9",
+    "square": true,
+    "bag": null
+   }
+  },
+  {
+   "id": "black-trash-can-by-the-sink",
+   "name": "Black trash can by the sink",
+   "group": "sink",
+   "x": 6.908,
+   "y": 3.0,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0209_A, t0489_A",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "trashCan",
+   "opts": {
+    "d": 0.45,
+    "h": 0.7,
+    "color": "#24272c"
+   }
+  }
+ ]
+}
