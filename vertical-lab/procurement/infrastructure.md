@@ -134,7 +134,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 8. **A robot at the opening:** a shutter or light curtain interface (I/O or fieldbus) the robot controller can read.
 9. **Seismic anchoring** and the floor load (point loads) for a Utah site.
 10. PM schedule, consumables and spares with prices, a service contract price, response time in Utah.
-11. **Reaching the top of a unit (safety batch, 2026-12-01).** On a 10.5 m unit in the US, how does a technician reach the drive, the belts, the sensors and the top of the column: an internal ladder or platforms, and with what fall protection? Does Kardex's US procedure allow riding the extractor (EN 15095 §5.2.3.5)? If a lift works outside the unit, how much floor beside or in front of it, and where does the side service panel swing? Are there rated anchors on the unit? What does in-unit fire protection need at height? Where are the drive cabinet and main switch on a 10.5 m Shuttle, and can the drive be serviced from inside? (`safety/working-at-height.md` §2 makes the answer a selection criterion.)
+11. **Reaching the top of a unit (safety batch, 2026-12-01).** On a 9.15 m (30 ft) unit in the US, the height #318's model now draws, how does a technician reach the drive, the belts, the sensors and the top of the column: an internal ladder or platforms, and with what fall protection? Does Kardex's US procedure allow riding the extractor (EN 15095 §5.2.3.5)? If a lift works outside the unit, how much floor beside or in front of it, and where does the side service panel swing? Are there rated anchors on the unit? What does in-unit fire protection need at height? Where are the drive cabinet and main switch on a 9.15 m Shuttle (the model's drive bay is at 8.89-9.15 m), and can the drive be serviced from inside? (`safety/working-at-height.md` §2 makes the answer a selection criterion.)
 12. **Lockout and fire alarm.** Is the main switch lockable; how is the lift parked or blocked for service; is there a lockout on the suppression? Will the unit take a fire-alarm input that stores the tray at the opening and closes it ("store and close"), and shut down on sprinkler flow (IFC §3209)? What suppression inside the unit suits trays of aluminium powder (no water, no CO₂)?
 13. **Penetrations and fittings, each needing Kardex's consent:** a hydrogen detector (ppm) in each unit's top section with its cable out through the roof, and a top vent and fan; an O₂ sensor at the service door (nitrogen through the docks; helium on tray M); copper-graphite collector shoes and a bond meter on the lift, so a tray is grounded at the opening; a second window (Ø64 mm, two rod holes) in each slot's side wall for an exhaust dock.
 14. **What may ride in a tray,** given Kardex's rule that volatile materials "should never be stored in a VLM": a capped 20 mL vial of 1 M nitric acid, and the Form Wash with Resin Washing Solution (Class IIIB) in place of IPA. And the procedure, and Kardex's service rate, for a glass vial of powder dropped inside a unit.
@@ -172,7 +172,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 >    trolley's load.
 > 3. Point-load ratings (for example 250 kg on 0.47 m²), and a powered or docked tray at the opening.
 > 4. An I/O or fieldbus interface for a robot to read the shutter and tray state.
-> 5. On a 10.5 m unit in the US, how a technician reaches the drive, belts, sensors and top of the column (ladder or platforms, fall protection, rated anchors, riding the extractor, lift and floor needed), and where the drive cabinet and main switch are.
+> 5. On a 9.15 m (30 ft) unit in the US, the height our model now draws, how a technician reaches the drive, belts, sensors and top of the column (ladder or platforms, fall protection, rated anchors, riding the extractor, lift and floor needed), and where the drive cabinet and main switch are.
 > 6. A lockable main switch, a lift block and a suppression lockout; a fire-alarm input that stores and closes; suppression suited to aluminium powder; your consent to a hydrogen head, a top vent, an O₂ sensor, lift collector shoes and a second slot-wall window; and the sound level at 1 m.
 >
 > Please include the preventive-maintenance schedule, consumables and spares with prices, a service-contract price and
@@ -236,7 +236,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 7. Software: which of the WMS packages is the lightest, and the API or **OPC-UA** nodes for a Python scheduler (the
    question in #53: "what software do we want to run the machine").
 8. PM schedule, consumables, spares, service contract price, Utah response time.
-9. **Reaching the top of a unit (safety batch, 2026-12-01).** On a Modula Lift of about 10.5 m in the US: how a technician reaches the drive (a Bonfiglioli gearmotor, brake and inverter), the belts and the top of the column; ladders or platforms, fall protection and rated anchors; whether anyone rides the extractor; and the floor a lift needs. The answer is a selection criterion (`safety/working-at-height.md` §2). And the sound level at 1 m.
+9. **Reaching the top of a unit (safety batch, 2026-12-01).** On a Modula Lift of about 9.15 m (30 ft) in the US (9,100 or 9,300 mm in Modula's 200 mm steps): how a technician reaches the drive (a Bonfiglioli gearmotor, brake and inverter), the belts and the top of the column; ladders or platforms, fall protection and rated anchors; whether anyone rides the extractor; and the floor a lift needs. The answer is a selection criterion (`safety/working-at-height.md` §2). And the sound level at 1 m.
 
 ### 5. Their intake questions, answered
 As Kardex (section 1), plus: **tray type** MC75D or MC1000D (the HIP and the Aconity MIDI exceed even 990 kg); **bay**
@@ -256,7 +256,7 @@ at the opening; **power** per `lab_answers.md`.
 > 2. What the Robot Interface and AMR Integration options give a UR10e/MiR250 pair: shutter and tray status, door actuation.
 > 3. A powered tray at the opening, and the OPC-UA data a Python scheduler can read.
 > 4. Weight, footprint and the electrical supply.
-> 5. On a unit of about 10.5 m in the US, how a technician reaches the drive, belts and top of the column (ladder or platforms, fall protection, anchors, riding the extractor, lift floor), and the sound level at 1 m.
+> 5. On a unit of about 9.15 m (30 ft) in the US, how a technician reaches the drive, belts and top of the column (ladder or platforms, fall protection, anchors, riding the extractor, lift floor), and the sound level at 1 m.
 >
 > Please include the PM schedule, consumables and spares with prices, a service-contract price and the response time to
 > Provo, Utah. Thank you.
@@ -1181,7 +1181,7 @@ Setpoints: early 400 ppm for 5 minutes (Shuttle ppm heads), warning 10 % LEL (4,
 Listing (UL 2075 or FM 6310/6320) and Class I, Division 2, Group B where needed; hydrogen calibration intervals and remote calibration through a tube at 36 ft; the electrochemical cell's humidity rating for dry Utah winters; Modbus or BACnet to the dashboard; standby power or a trouble signal (IFC §916.5); a supervisory signal through the fire alarm, if the fire marshal approves (§916.10).
 
 ### 5. Intake
-A 36 ft high bay, two 9-10.5 m Shuttles holding powder and chilled water, 4-9 roof heads, 2 Shuttle heads, one controller, horns at each zone and entrance.
+A 36 ft high bay, two 9.15 m Shuttles (13 of 10.5 m in PR #344's array) holding powder and chilled water, 4-9 roof heads, 2 Shuttle heads, one controller, horns at each zone and entrance.
 
 ### 6. Draft email
 > **To:** a gas-detection distributor for CTI, ACI and Macurco **[to find]**

@@ -74,7 +74,7 @@ Ranked from must to nice. Each vendor section asks which apply.
 | Question | Answer |
 |---|---|
 | Building, room, floor | **[to confirm]**, BYU campus, Provo, UT 84602 |
-| Ceiling height | At least 4.0 m needed. The VLM is planned at 3950 mm, under the 13 ft (3962 mm) in issue #53 **[to confirm the room]**. The safety plan (`vertical-lab/safety/`, 2026-12-01) assumes a 3,000-10,000 ft² high bay with 36 ft clear and 9.15-10.5 m Shuttles, serviced from a rented 32 ft scissor lift **[to confirm which building the quote is for]** |
+| Ceiling height | At least 4.0 m needed. The VLM is planned at 3950 mm, under the 13 ft (3962 mm) in issue #53 **[to confirm the room]**. The safety plan (`vertical-lab/safety/`, 2026-12-01) assumes a 3,000-10,000 ft² high bay with 36 ft clear and the model's 9.15 m (30 ft) Shuttles (10.5 m only in PR #344's 13-unit array), serviced from a rented 32 ft scissor lift **[to confirm which building the quote is for]** |
 | Floor | Concrete slab **[to confirm load rating; a loaded Shuttle XP 500 and a wire EDM are the heaviest items]** |
 | Access for delivery | **[to confirm door widths, loading dock, freight elevator]** |
 | Seismic | Utah, Wasatch Front **[to confirm the seismic design category with BYU Facilities]** |
