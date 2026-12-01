@@ -392,8 +392,9 @@ done. Remote work resumes only after the "locks off" notice.
 - cylinder valve lockouts and pneumatic quick-disconnect lockouts.
 
 **Group lockout, for a Kardex visit on Shuttle 1 (an example):**
-1. The lab's authorized person in charge locks the P2 main, the riser and bay valves and the Shuttle's main switch,
-   each with an operations lock.
+1. Kardex parks or blocks the lift by its own steps. The lab's authorized person in charge then locks the P2 main,
+   the riser and bay valves, the Shuttle's main switch and the suppression's lockout (if one is fitted), each with an
+   operations lock.
 2. The keys go into the group box, and the box is locked with that person's own lock.
 3. Each Kardex technician and each lab person working adds their own lock to the box ((f)(3)(ii)(D)).
 4. The trays inside stay live on their UPSs. Nobody touches a tray in the shaft.
@@ -425,8 +426,8 @@ done. Remote work resumes only after the "locks off" notice.
   - that each P1 switch drops its UPS through REPO.
 - **About 40 procedures at 30-60 minutes each** is 20-40 hours a year (*ours*).
 - **Grouping keeps the array affordable.** OSHA counts a group of same or similar procedures as one for the
-  inspection, and lets the inspector watch "a representative number" within each group, varying which members year to
-  year ([CPL 02-00-147](https://www.osha.gov/sites/default/files/enforcement/directives/CPL_02-00-147.pdf), ch. 3,
+  inspection, and lets the inspector watch "a representative number" within each group, suggesting different
+  members each year ([CPL 02-00-147](https://www.osha.gov/sites/default/files/enforcement/directives/CPL_02-00-147.pdf), ch. 3,
   p. 3-66). So 352 trays don't mean 352 inspections. A deviation found in one member is fixed in every member of
   the group.
 
