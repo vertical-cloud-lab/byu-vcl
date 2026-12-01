@@ -36,17 +36,30 @@ def _on() -> bool:
     return os.environ.get("VLAB_LAB_PROPS", "1") != "0"
 
 
-def parts(keep) -> dict:
-    """{material: [PolyData, ...]} in the world, of every prop whose anchor (x, y) keep() accepts."""
+def parts(keep, rects: list | None = None) -> dict:
+    """{material: [PolyData, ...]} in the world, of every prop whose anchor (x, y) keep() accepts. rects (round 19): if
+    given a list, each prop's plan box is appended to it as (label, (x0, x1, y0, y1), top z), for a check that works in
+    plan (floor_clean_people's person)."""
     import point_of_use as PU
     import point_of_use_batch as PB
     import safety as S
     import safety_other as SO
     from scene import T, R
     by: dict = {}
+    cur: dict = {}
 
     def put(mesh, mat):
         by.setdefault(mat, []).append(mesh)
+        if rects is not None and mesh.n_points:
+            b = mesh.bounds
+            lo, hi = cur.setdefault("lo", [b[0], b[2], b[4]]), cur.setdefault("hi", [b[1], b[3], b[5]])
+            lo[:] = [min(lo[0], b[0]), min(lo[1], b[2]), min(lo[2], b[4])]
+            hi[:] = [max(hi[0], b[1]), max(hi[1], b[3]), max(hi[2], b[5])]
+
+    def done(label):
+        if rects is not None and cur:
+            rects.append((label, (cur["lo"][0], cur["hi"][0], cur["lo"][1], cur["hi"][1]), cur["hi"][2]))
+        cur.clear()
 
     # #379's Class D units (safety.floor_parts, filtered)
     built = {}
@@ -59,6 +72,7 @@ def parts(keep) -> dict:
         M = T((x, y, 0.0)) @ R((0, 0, 1), 0.0 if face < 0 else 180.0)
         for name, (mesh, mat) in built[kind].items():
             put(mesh.transform(M, inplace=False), mat)
+        done(f"{station} {kind}")
     # the building's other assets (safety_other.floor_parts, filtered): showers, O2 posts; not what hangs on the racking
     built = {}
     for st, kind, x, y, face, _, ex in SO.PLACES:
@@ -77,6 +91,7 @@ def parts(keep) -> dict:
             feeds = [pvm.Cylinder(center=(x_, 0.0, (z0 + SO.ROOF_Z) / 2), direction=(0, 0, 1), radius=17.0,
                                   height=SO.ROOF_Z - z0, resolution=12).triangulate() for x_ in (-90.0, 90.0)]
             put(S._merge(feeds).transform(M, inplace=False), "galv")
+        done(f"{st} {kind}")
     # #452's point-of-use units and items (point_of_use.floor_parts, filtered)
     cache: dict = {}
     entries = [(k, v[0], v[1], v[2], v[3], None) for k, v in PU.WATER.items()]
@@ -90,6 +105,7 @@ def parts(keep) -> dict:
         M = T((x, y, 0.0)) @ SO._rot(face)
         for name, (mesh, mat) in cache[ck].items():
             put(mesh.transform(M, inplace=False), mat)
+        done(key)
     # the safety batch (point_of_use_batch.floor_parts, filtered; no zones' tape: it marks the lab's own floor plan)
     if PB.ON:
         PB._mats()
@@ -101,27 +117,44 @@ def parts(keep) -> dict:
             M = T((e["x"], e["y"], 0.0)) @ SO._rot(e["face"])
             for name, (mesh, mat) in PB.BUILDERS[e["kind"]](e).items():
                 put(mesh.transform(M, inplace=False), mat)
+            done(key)
     return by
 
 
-def add(sc, keep, group: str = "util", powder_point: bool = False) -> list:
+def add(sc, keep, group: str = "util", powder_point: bool = False, M=None) -> list:
     """The props keep() accepts, merged by material, added to `sc` in `group`. -> the actor names. powder_point: also
-    #369's powder point by the rePowder (powder_point.parts), as setup_lab.Floor draws it."""
+    #369's powder point by the rePowder (powder_point.parts), as setup_lab.Floor draws it. M (round 19): a 4 x 4 taking
+    the lab's world to the scene's frame, for a scene drawn in a frame of its own (the machining cell's, origin at its
+    arm's pedestal); keep() still takes the props' world anchors."""
     if not _on():
         return []
     import safety as S
+    Mx = None if M is None else np.asarray(M, float)
     names = []
     for mat, ms in parts(keep).items():
         m = S._merge(ms).clean().triangulate()
+        if Mx is not None:
+            m = m.transform(Mx, inplace=False)
         nm = f"labprops/{mat}"
         sc.add(nm, m, S.colour(mat), group, specular=S.MATS[mat][4])
         names.append(nm)
     if powder_point:
         import powder_point as PP
         for nm, (mesh, col, op) in PP.parts().items():
+            if Mx is not None:
+                mesh = mesh.transform(Mx, inplace=False)
             sc.add(f"powder_point/{nm}", mesh, col, group, opacity=op, specular=0.3)
             names.append(f"powder_point/{nm}")
     return names
+
+
+def rects(keep, min_top: float = 6.0) -> list:
+    """[(label, (x0, x1, y0, y1)), ...]: the plan box of each prop keep() accepts that stands more than min_top mm off
+    the floor (a 3 mm bond plate is floor to walk or drive on, as collide.Movers' FLOOR_MM has it); powder point not
+    included (powder_point.RECT is its own)."""
+    out: list = []
+    parts(keep, rects=out)
+    return [(k, r) for k, r, top in out if top > min_top]
 
 
 def box(x0: float, x1: float, y0: float, y1: float):

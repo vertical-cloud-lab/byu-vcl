@@ -158,7 +158,10 @@ def tcp_of(wand_world) -> np.ndarray:
 
 
 def main():
-    sc, ma, mb = AB.build(NAME, "Vertical cloud lab: the explosion-proof vacuum, and the arm vacuuming the chamber")
+    # round 19: the lab's floor props round the rePowder (atom_base.LAB_PROPS_BOX), but not #369's powder point behind
+    # it: this clip's own station (#353's, in front of the machine's west end) stands in for it (notes/waste_clip.md)
+    sc, ma, mb = AB.build(NAME, "Vertical cloud lab: the explosion-proof vacuum, and the arm vacuuming the chamber",
+                          powder_point=False)
     AB.set_joints(sc, door=1.0, clamp0=1.0, clamp1=1.0)
     for grp in ("container", "splash"):
         sc.show(sc.members(AB.g(grp)), 0.0)

@@ -17,3 +17,5 @@ out/r16/
 out/r17/
 # round 18: the clips redrawn with the safety batch (render_r18.py), the long-form's first choice
 out/r18/
+# round 19: the clips that build their own floor, redrawn with the lab's floor props (render_r19.py)
+out/r19/

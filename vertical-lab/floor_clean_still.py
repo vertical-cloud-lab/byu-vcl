@@ -61,6 +61,10 @@ PAIL_AL, PAIL_CU = np.array(PP.PAIL["Al"]), np.array(PP.PAIL["Cu"])
 EXT_AT = np.array([-5150.0, -1400.0])            # the rePowder's fire point: the safety PR's B570 (safety.PLACES)
 STUD = np.array([-3020.0, -2380.0])              # ours: the floor ground stud the unit's bonding lead clips to
 
+# round 19: the part of the lab's floor whose props this scene draws (lab_props.box): from the 680R's west side to the
+# gap between the Shuttles (Shuttle 2 starts at x 2215), from the aisle's north edge to the floor's north edge. The
+# glovebox (x <= -7100) and Shuttle 2 aren't drawn here, so their posts and plates are left out
+LAB_PROPS_BOX = (-6800.0, 2215.0, -2400.0, 1300.0)
 UNIT3 = (-3950.0, -2860.0, 0.0)                  # x, y, heading: in the aisle's north lane, its left (arm) side north
 SQ_AT = np.array([-3270.0, -2090.0])             # the squeegee head's centre: its end 13 mm off the rePowder's
 #                                                  front (out/tray_plan.json's y -1899)
@@ -174,8 +178,17 @@ def build(clip: bool = False, name: str | None = None, title: str | None = None)
     # utilities and this scene otherwise lacks
     for nm, (mesh, col, op) in PP.parts(skip=("Al wand", "Al crevice", "Al hose")).items():
         sc.add(f"pp/{nm}", mesh, col, "pp", opacity=op, specular=0.3)
-    for nm, (mesh, col, spec) in PP.fire_point().items():
-        sc.add(f"pp/{nm}", mesh, col, "pp", specular=spec)
+    # round 19 (#303, PR #318): the lab's floor props from the 680R to the gap between the Shuttles (lab_props.py,
+    # LAB_PROPS_BOX), which take in the rePowder's fire point as well (safety.PLACES, the same units PP.fire_point()
+    # drew), the batch's kit boards on the B570 posts, the rePowder's gas panel and O2 post, lockout station B, the
+    # earplug case, the bond plates and Shuttle 1's ground bar and lamp, the B570 between the Shuttles, and #452's
+    # bottles on Shuttle 1's side. VLAB_LAB_PROPS=0: round 16's fire point only, as before
+    import lab_props
+    if lab_props._on():
+        lab_props.add(sc, lab_props.box(*LAB_PROPS_BOX), group="pp")
+    else:
+        for nm, (mesh, col, spec) in PP.fire_point().items():
+            sc.add(f"pp/{nm}", mesh, col, "pp", specular=spec)
 
     # ---- unit 1 at Shuttle 1's opening (setup_lab: the VLM's dock, x 0, y -1932), arm parked
     u1 = AA.Mir(sc, g="amr", prefix="ur", cargo=True)
@@ -357,6 +370,11 @@ def build(clip: bool = False, name: str | None = None, title: str | None = None)
                  (STN_AT[0] - 32, STN_AT[0] + 32, STN_AT[1] - 32, STN_AT[1] + 32, 0, 1090),        # the post
                  (*nb["B570 post"], 0, 2150), (-5248.0, -5052.0, -1627.0, -1431.0, 0, 1044),       # its B570
                  (*nb["Super D pail"], 0, 480), (*nb["680R"], 0, 1322)]
+    # round 19: and the lab's floor props this scene now draws (lab_props.rects: each prop's plan box, floor to top;
+    # the bond plates are floor), so the hose lies round the kit board, the gas panel and lockout station B too
+    import lab_props
+    if lab_props._on():
+        pp_boxes += [(*r, 0, 2200) for _, r in lab_props.rects(lab_props.box(*LAB_PROPS_BOX))]
     fixed_boxes = [(x3 - 400, x3 + 400, y3 - 290, y3 + 290, 0, 800),                   # unit 3 and its cabinet
                    (rpx0, rpx1, rpy0, rpy1, 0, 2000),
                    (STUD[0] - 45, STUD[0] + 45, STUD[1] - 45, STUD[1] + 45, 0, 40)] + pp_boxes

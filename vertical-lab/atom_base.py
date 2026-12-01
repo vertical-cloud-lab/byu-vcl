@@ -55,6 +55,13 @@ TAPE_C = (0.95, 0.78, 0.10)          # the yellow floor tape round the atomizer'
 # and the container; LEFT: beside the door, facing it, for the chamber, the stack and the nut under the crucible.
 PARK = dict(front=(150.0, -760.0, 0.0), front_left=(-560.0, -620.0, 0.0), left=(-760.0, -40.0, 90.0),
             right=(760.0, -560.0, 0.0))
+# round 19 (#303, PR #318): the lab's own floor props round the rePowder (lab_props.py), world mm: from the 680R's
+# west side to the rePowder's back corner, from the aisle's north edge to rack N's side of the gas panel. In it:
+# #379's fire point (the B570 on its post, the 680R, the Super D pail), the batch's kit board on the post, the
+# rePowder's gas panel and O2 post, lockout station B, the earplug case, and #369's powder point. Not the glovebox's
+# (x <= -7100), the sieving cell's or Shuttle 1's (x >= -1700): this scene draws none of those machines, so their posts
+# and plates would stand by nothing. Nothing hung on the racking or the roof (lab_props.SKIP_*)
+LAB_PROPS_BOX = (-6800.0, -2300.0, -2400.0, 1250.0)
 
 
 def W(p) -> np.ndarray:
@@ -145,10 +152,13 @@ def part_world(name: str, Mx=None) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------------------------- the scene
-def build(name: str, title: str, *, mirs: int = 2, ghost: dict | None = None, tape: bool = True):
+def build(name: str, title: str, *, mirs: int = 2, ghost: dict | None = None, tape: bool = True,
+          props: bool = True, powder_point: bool = True):
     """The rePowder on its floor with the two MiR250 + UR10e units (ballasted, round 9): (sc, mir_a, mir_b).
     mir_a carries chapter 1's cup carrier and the container's cradle (alloy_atomize.Mir); mir_b carries nothing.
-    The units start at PARK["front"] and PARK["front_left"]."""
+    The units start at PARK["front"] and PARK["front_left"]. Round 19: props draws the lab's floor props round the
+    rePowder (LAB_PROPS_BOX), and powder_point #369's powder point among them; atom_vacuum leaves the powder point out,
+    since its own station (#353's, in front of the machine) stands in for it there. VLAB_LAB_PROPS=0: as before."""
     sc = Scene(name, title)
     sc.add("atom floor", pv.Plane(center=(RP[0], RP[1] - 600, -1.5), direction=(0, 0, 1), i_size=9000, j_size=7000),
            FLOOR_C, "floor", ambient=1.0, diffuse=0.0, specular=0.0, smooth_shading=False)
@@ -162,6 +172,9 @@ def build(name: str, title: str, *, mirs: int = 2, ghost: dict | None = None, ta
                                                      c[1] - (25 if horiz else ln / 2), c[1] + (25 if horiz else ln / 2),
                                                      -1.0, 0.5)).translate((RP[0], RP[1], 0), inplace=False),
                    TAPE_C, "floor", ambient=0.9, diffuse=0.2, specular=0.0)
+    if props:                                     # round 19: the lab's floor props round the machine (lab_props.py)
+        import lab_props
+        lab_props.add(sc, lab_props.box(*LAB_PROPS_BOX), powder_point=powder_point)
     for k in range(4):
         sc.parent.setdefault(g(f"slug{k}"), "rp")
     AA.load_rp(sc, ghost=ghost if ghost is not None else {"stack_cover": 0.35})

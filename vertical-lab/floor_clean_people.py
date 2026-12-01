@@ -152,6 +152,11 @@ def main():
     F = FC.Floor()
     obst = [(k, r) for k, r in F.rects.items()] + [(f"post {i}", (px - 150, px + 150, py - 150, py + 150))
                                                      for i, (px, py) in enumerate(F.posts)]
+    # round 19: and the lab's floor props this scene now draws (floor_clean_still.LAB_PROPS_BOX), each prop's plan box;
+    # the 3 mm bond plates are floor (lab_props.rects)
+    import lab_props
+    if lab_props._on():
+        obst += [(f"prop {k}", r) for k, r in lab_props.rects(lab_props.box(*FS.LAB_PROPS_BOX))]
     robot_groups = [g for g in set(sc.group_of.values()) if g.startswith(("amrC", "urC", "amr", "ur"))
                     and not g.startswith("urCvac")]
     pclear = dict(min_mm=1e9, where=None, frames=0)
