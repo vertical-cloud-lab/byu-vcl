@@ -97,7 +97,8 @@
   "part": "safety_batch",
   "offset": 0.5,
   "text": "Eighteen more safety topics followed, from the exits and the electrical bay to fire blankets and visitors. Each item now has one count and one place on the floor, checked against the robots' docks and lanes and the walks to the three doors.",
-  "source": "point_of_use_batch.py; out/safety_batch.json (places_ok, egress: nobody cut off, farthest walk 16.5 m); safety/README.md; round 17"
+  "source": "point_of_use_batch.py; out/safety_batch.json (places_ok, egress: nobody cut off, farthest walk 16.5 m); safety/README.md; round 17",
+  "match": "Eighteen safety topics"
  },
  {
   "chapter": "safety",
