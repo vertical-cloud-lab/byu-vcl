@@ -44,28 +44,28 @@
  "lines": [
   {
    "i": 0,
-   "chapter": "checks",
-   "part": "collisions/round18_table.png",
-   "text": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
-   "spoken": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
-   "phonemes": "ðɪs vˈɪdɪoʊz ˈoʊn tʃˈɛk: ˈiːtʃ klˈɪp wʌz tʃˈɛkt fɹˈeɪm baɪ fɹˈeɪm æz ɪt ɹˈɛndɚd, ðɪs ɹˈaʊndz ænd ðɪ ˈɜːlɪɚ ɹˈaʊndz ɐlˈaɪk. ðə tˈeɪbəl lˈɪsts, klˈɪp baɪ klˈɪp, ðə fɹˈeɪmz wˌɛɹ sˈʌmθɪŋ stˈɪl tˈʌtʃᵻz.",
-   "seconds": 11.65,
+   "chapter": "floor",
+   "part": "floor_pass",
+   "text": "The whole night's pass, seen from above: fifty-one work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty minutes to nearly an hour and a half.",
+   "spoken": "The whole night's pass, seen from above: fifty-one work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty minutes to nearly an hour and a half.",
+   "phonemes": "ðə hˈoʊl nˈaɪts pˈæs, sˈiːn fɹʌm əbˈʌv: fˈɪftiwˈʌn wˈɜːk spˈɑːts ænd fˈɔːɹɾi ɡɹˈaʊnd stˈʌdz. bˈɑːndɪŋ ænd tʃˈɛkɪŋ æɾ ˈɛvɹi spˈɑːt dˈʌbəlz ðə mˈɑːdəlz fˈɔːɹɾi mˈɪnɪts tə nˌɪɹli ɐn ˈaʊɚ ænd ɐ hˈæf.",
+   "seconds": 10.97,
    "base.en": {
-    "heard": "This video's own check. Each clip was checked frame by frame as it rendered. This rounds and the earlier rounds alike. The table lists clip by clip. The frames where something still touches.",
+    "heard": "The whole night's pass, seen from above, 51 work spots and 40 ground studs. Bonding and checking at every spot doubles the model's 40 minutes to nearly an hour and a half.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "the whole night's pass, seen from above, 51 work spots and 40 ground studs. Bonding and checking at every spot doubles the model's 40 minutes to nearly an hour and a half.",
     "wer": 0.0,
     "diffs": [],
     "unsure": [
      [
-      "clip",
-      0.43
+      "the",
+      0.2
      ]
     ]
-   },
-   "small.en": {
-    "heard": "This video's own check. Each clip was checked frame by frame as it rendered, this rounds and the earlier rounds alike. The table lists clip by clip, the frames where something still touches.",
-    "wer": 0.0,
-    "diffs": [],
-    "unsure": []
    }
   }
  ]

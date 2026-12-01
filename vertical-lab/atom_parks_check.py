@@ -38,7 +38,9 @@ def _const(path: str, name: str):
 
 def parks() -> list[tuple[str, tuple]]:
     import atom_base as AB
-    out = [(f"atom_base.PARK['{k}'] (most clips)", v) for k, v in AB.PARK.items()]
+    used = {"front": "every clip's start", "front_left": "every clip's start", "right": "vacuum, plate",
+            "left": "no clip parks here now"}
+    out = [(f"atom_base.PARK['{k}'] ({used.get(k, '')})", v) for k, v in AB.PARK.items()]
     import repowder.model as M
     cx = float(M.CHUTE_X)
     for path, names in (("atom_bn.py", ("BENCH_SPOT", "HOOD_SPOT")), ("atom_container.py", ("A_LEFT", "B_FRONT")),

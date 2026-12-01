@@ -1,0 +1,485 @@
+{
+ "source": "https://www.youtube.com/watch?v=ivSOQAFFWHM (round 18's long-form), itag 232 (720p30 H.264), fetched through the CubXL Pi's SOCKS tunnel; cut frame by frame by round 18's out/longform.json at f6153c0b (r15_recover.py, R15_OUT=r18). Round 19 skipped the clips it drew again (the turnaround, floor cleaning, the night pass, the machining cell, the finale), except the four turnaround clips cut before that was decided, kept for the before/after stills",
+ "clips": [
+  {
+   "rel": "setup_lab.mp4",
+   "frames": [
+    894,
+    5026
+   ],
+   "n": 4132,
+   "got": 4132,
+   "ok": true
+  },
+  {
+   "rel": "vlm_hookups.mp4",
+   "frames": [
+    5626,
+    6816
+   ],
+   "n": 1190,
+   "got": 1190,
+   "ok": true
+  },
+  {
+   "rel": "vlm_coupling.mp4",
+   "frames": [
+    6816,
+    9111
+   ],
+   "n": 2295,
+   "got": 2295,
+   "ok": true
+  },
+  {
+   "rel": "vlm_services.mp4",
+   "frames": [
+    9111,
+    10245
+   ],
+   "n": 1134,
+   "got": 1134,
+   "ok": true
+  },
+  {
+   "rel": "vlm_cabling.mp4",
+   "frames": [
+    10605,
+    11667
+   ],
+   "n": 1062,
+   "got": 1062,
+   "ok": true
+  },
+  {
+   "rel": "instruments/stream_cam.mp4",
+   "frames": [
+    11667,
+    12261
+   ],
+   "n": 594,
+   "got": 594,
+   "ok": true
+  },
+  {
+   "rel": "bay_camera.mp4",
+   "frames": [
+    12261,
+    13259
+   ],
+   "n": 998,
+   "got": 998,
+   "ok": true
+  },
+  {
+   "rel": "base_cameras.mp4",
+   "frames": [
+    13259,
+    14639
+   ],
+   "n": 1380,
+   "got": 1380,
+   "ok": true
+  },
+  {
+   "rel": "safety.mp4",
+   "frames": [
+    15179,
+    16837
+   ],
+   "n": 1658,
+   "got": 1658,
+   "ok": true
+  },
+  {
+   "rel": "safety_batch.mp4",
+   "frames": [
+    17497,
+    19525
+   ],
+   "n": 2028,
+   "got": 2028,
+   "ok": true
+  },
+  {
+   "rel": "instruments/ot2_corrosion_prep.mp4",
+   "frames": [
+    20875,
+    21670
+   ],
+   "n": 795,
+   "got": 795,
+   "ok": true
+  },
+  {
+   "rel": "instruments/cubxl_corrosion.mp4",
+   "frames": [
+    21670,
+    24742
+   ],
+   "n": 3072,
+   "got": 3072,
+   "ok": true
+  },
+  {
+   "rel": "icpms.mp4",
+   "frames": [
+    25072,
+    28052
+   ],
+   "n": 2980,
+   "got": 2980,
+   "ok": true
+  },
+  {
+   "rel": "vlm_workflow.mp4",
+   "frames": [
+    28052,
+    31308
+   ],
+   "n": 3256,
+   "got": 3256,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch1.mp4",
+   "frames": [
+    31488,
+    31893
+   ],
+   "n": 405,
+   "got": 405,
+   "ok": true
+  },
+  {
+   "rel": "machining_cell.mp4",
+   "frames": [
+    32313,
+    36981
+   ],
+   "n": 4668,
+   "got": 4668,
+   "ok": true
+  },
+  {
+   "rel": "alloy_charge.mp4",
+   "frames": [
+    37611,
+    46843
+   ],
+   "n": 9232,
+   "got": 9232,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch2.mp4",
+   "frames": [
+    47698,
+    47905
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_atomize.mp4",
+   "frames": [
+    47905,
+    57041
+   ],
+   "n": 9136,
+   "got": 9136,
+   "ok": true
+  },
+  {
+   "rel": "atom_cameras.mp4",
+   "frames": [
+    57221,
+    60383
+   ],
+   "n": 3162,
+   "got": 3162,
+   "ok": true
+  },
+  {
+   "rel": "atom_latch.mp4",
+   "frames": [
+    60383,
+    63183
+   ],
+   "n": 2800,
+   "got": 2800,
+   "ok": true
+  },
+  {
+   "rel": "atom_container.mp4",
+   "frames": [
+    63183,
+    65053
+   ],
+   "n": 1870,
+   "got": 1870,
+   "ok": true
+  },
+  {
+   "rel": "atom_vacuum.mp4",
+   "frames": [
+    65053,
+    69533
+   ],
+   "n": 4480,
+   "got": 4480,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch3.mp4",
+   "frames": [
+    87078,
+    87285
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_print.mp4",
+   "frames": [
+    87285,
+    95321
+   ],
+   "n": 8036,
+   "got": 8036,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch4.mp4",
+   "frames": [
+    95501,
+    95708
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_powder.mp4",
+   "frames": [
+    95708,
+    102128
+   ],
+   "n": 6420,
+   "got": 6420,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch5.mp4",
+   "frames": [
+    102308,
+    102515
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_workflow.mp4",
+   "frames": [
+    102515,
+    114085
+   ],
+   "n": 11570,
+   "got": 11570,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch6.mp4",
+   "frames": [
+    114685,
+    114892
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_prep.mp4",
+   "frames": [
+    114892,
+    123340
+   ],
+   "n": 8448,
+   "got": 8448,
+   "ok": true
+  },
+  {
+   "rel": "dag/route_dag_ch7.mp4",
+   "frames": [
+    123520,
+    123727
+   ],
+   "n": 207,
+   "got": 207,
+   "ok": true
+  },
+  {
+   "rel": "alloy_characterize.mp4",
+   "frames": [
+    123727,
+    131127
+   ],
+   "n": 7400,
+   "got": 7400,
+   "ok": true
+  },
+  {
+   "rel": "instruments/tensile_h.mp4",
+   "frames": [
+    132237,
+    132759
+   ],
+   "n": 522,
+   "got": 522,
+   "ok": true
+  },
+  {
+   "rel": "instruments/glovebox_tray.mp4",
+   "frames": [
+    132759,
+    133692
+   ],
+   "n": 933,
+   "got": 933,
+   "ok": true
+  },
+  {
+   "rel": "instruments/glovebox.mp4",
+   "frames": [
+    133692,
+    133986
+   ],
+   "n": 294,
+   "got": 294,
+   "ok": true
+  },
+  {
+   "rel": "instruments/fumehood.mp4",
+   "frames": [
+    133986,
+    134499
+   ],
+   "n": 513,
+   "got": 513,
+   "ok": true
+  },
+  {
+   "rel": "instruments/fumehood_tray.mp4",
+   "frames": [
+    134499,
+    134919
+   ],
+   "n": 420,
+   "got": 420,
+   "ok": true
+  },
+  {
+   "rel": "instruments/storage.mp4",
+   "frames": [
+    134919,
+    135843
+   ],
+   "n": 924,
+   "got": 924,
+   "ok": true
+  },
+  {
+   "rel": "instruments/powder_store_feed.mp4",
+   "frames": [
+    135843,
+    136500
+   ],
+   "n": 657,
+   "got": 657,
+   "ok": true
+  },
+  {
+   "rel": "instruments/powder_store_lots.mp4",
+   "frames": [
+    136500,
+    137151
+   ],
+   "n": 651,
+   "got": 651,
+   "ok": true
+  },
+  {
+   "rel": "instruments/packaging.mp4",
+   "frames": [
+    137151,
+    138024
+   ],
+   "n": 873,
+   "got": 873,
+   "ok": true
+  },
+  {
+   "rel": "fabrication_tour.mp4",
+   "frames": [
+    138204,
+    143634
+   ],
+   "n": 5430,
+   "got": 5430,
+   "ok": true
+  },
+  {
+   "rel": "instruments/ded.mp4",
+   "frames": [
+    143634,
+    144366
+   ],
+   "n": 732,
+   "got": 732,
+   "ok": true
+  },
+  {
+   "rel": "scaleup.mp4",
+   "frames": [
+    144546,
+    147994
+   ],
+   "n": 3448,
+   "got": 3448,
+   "ok": true
+  },
+  {
+   "rel": "instruments/hip.mp4",
+   "frames": [
+    148174,
+    148705
+   ],
+   "n": 531,
+   "got": 531,
+   "ok": true
+  },
+  {
+   "rel": "upkeep_clip.mp4",
+   "frames": [
+    151495,
+    155281
+   ],
+   "n": 3786,
+   "got": 3786,
+   "ok": true
+  },
+  {
+   "rel": "waste_clip.mp4",
+   "frames": [
+    159961,
+    163479
+   ],
+   "n": 3518,
+   "got": 3518,
+   "ok": true
+  }
+ ]
+}

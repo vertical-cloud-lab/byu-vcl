@@ -2,7 +2,7 @@
  "what": "the turnaround's MiR250 parks (model frame, footprint 800 x 580 mm) against the lab's floor props round the rePowder, in plan; gap_mm < 0 would be an overlap",
  "rows": [
   {
-   "park": "atom_base.PARK['left'] (most clips)",
+   "park": "atom_base.PARK['left'] (no clip parks here now)",
    "model_xy_yaw": [
     -760.0,
     -40.0,
@@ -62,7 +62,7 @@
    "gap_below_cabinet_mm": 305
   },
   {
-   "park": "atom_base.PARK['front_left'] (most clips)",
+   "park": "atom_base.PARK['front_left'] (every clip's start)",
    "model_xy_yaw": [
     -560.0,
     -620.0,
@@ -182,7 +182,7 @@
    "gap_below_cabinet_mm": 1065
   },
   {
-   "park": "atom_base.PARK['front'] (most clips)",
+   "park": "atom_base.PARK['front'] (every clip's start)",
    "model_xy_yaw": [
     150.0,
     -760.0,
@@ -262,7 +262,7 @@
    "gap_below_cabinet_mm": 1233
   },
   {
-   "park": "atom_base.PARK['right'] (most clips)",
+   "park": "atom_base.PARK['right'] (vacuum, plate)",
    "model_xy_yaw": [
     760.0,
     -560.0,
