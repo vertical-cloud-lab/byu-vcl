@@ -7,7 +7,7 @@
   720
  ],
  "card_seconds": 6.0,
- "built": "2026-12-01T10:51:45Z",
+ "built": "2026-12-01T11:43:45Z",
  "parts": [
   {
    "chapter": "intro",
@@ -944,10 +944,8 @@
    "kind": "mp4",
    "start_s": 5466.3,
    "seconds": 87.53,
-   "src": "out/r16/timelapse.mp4",
-   "label": null,
-   "earlier_render": true,
-   "round15_recovered": true
+   "src": "out/r17/timelapse.mp4",
+   "label": null
   },
   {
    "chapter": "outro",
