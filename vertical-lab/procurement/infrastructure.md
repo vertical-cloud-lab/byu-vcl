@@ -1228,7 +1228,8 @@ A 36 ft high bay, two 9.15 m Shuttles (13 of 10.5 m in PR #344's array) holding 
 894520: 1092 × 457 × 1651 mm, anchored to the slab; unvented with its bungs in unless the fire marshal asks for a vent. At most 60 gal of Category 1-3 liquid inside (OSHA 1910.106(d)(3)(i)). Safety cans listed to UL 30.
 
 ### 3. Contact
-Justrite: **to find**. Resellers in the docs: Global Industrial, Zoro, Hisco, Airgas (Airgas's contacts in section 11), TestEquity, CP Lab Safety, DK Hardware, Gempler's.
+- **Justrite** (Justrite Safety Group; made in Mattoon, IL): customer service **800-798-9250**, group form <https://www.justritesafetygroup.com/contact-us/> (partial: read on the group's site, 2026-12-01; justrite.com and its distributor locator sit behind a Cloudflare check, so no Utah distributor was read). Justrite sells through distributors: ask the 800 line for the Utah one.
+- Resellers in the docs: Global Industrial, Zoro, Hisco, Airgas (section 11), TestEquity, CP Lab Safety, DK Hardware, Gempler's.
 
 ### 4. Open questions
 Whether the 12 gal steel cabinet counts as a §5003.8.7 cabinet; venting into the hood's duct (NFPA 30 §9.5); a divided cabinet as two; seismic anchoring kits; lead times.
@@ -1237,7 +1238,7 @@ Whether the 12 gal steel cabinet counts as a §5003.8.7 cabinet; venting into th
 IPA under about 20 L on site, mL-scale acids, Weck's reagent (an oxidizer), a 5 gal acid-waste container; Seismic Design Category D.
 
 ### 6. Draft email
-> **To:** a Justrite distributor **[to find]**
+> **To:** Justrite customer service (800-798-9250, or the group's form), for its Utah distributor; or Airgas Salt Lake City with the gas order
 > **Subject:** Quote: 894520, 891222, 9 × 29053, safety cans, 8 × 35268, 4 × 35254, BYU
 >
 > Hello, please quote these with seismic anchoring and delivery to Provo, UT, academic price, and say whether the 891222 is a steel cabinet to NFPA 30. [name, email **[to confirm]**]
@@ -1259,7 +1260,9 @@ IPA under about 20 L on site, mL-scale acids, Weck's reagent (an oxidizer), a 5 
 Personal locks keyed differently, one key each, labelled with the holder's name and photo; operations locks keyed alike; tags "DANGER, DO NOT OPERATE" on every lock (1910.147(c)(5)(ii)(C)). Arc-flash labels come from the study (section 28).
 
 ### 3. Contact
-Master Lock and Brady: **to find** (the docs link their product pages and Zoro, CDW, mc-mc.com).
+- **Master Lock** (lockout): US customer service **1-800-308-9244**, form <https://masterlock.custhelp.com/app/contactus/ask>, and a "contact a Master Lock safety expert" form for lockout programs and a free assessment on <https://www.masterlock.com/lockout-tagout-solutions/professional-safety-services/professional-lockout-services> (partial: a safety line, 800-604-9258, only in a snippet; the distributor page lists online sellers only, 2026-12-01).
+- **Brady:** US line **888-250-3082** (unverified: bradyid.com sits behind a captcha, so the number is from a snippet and no Utah distributor was read, 2026-12-01). Brady also sells direct on bradyid.com.
+- Resellers in the docs: Zoro, CDW, mc-mc.com.
 
 ### 4. Open questions
 Breaker lock-offs that fit the chosen panels; a plug lockout for 32 A CEE plugs; keyed-alike sets in a third colour; arc-flash label stock that survives the plant room; label printer software on Linux.
@@ -1268,7 +1271,7 @@ Breaker lock-offs that fit the chosen panels; a plug lockout for 32 A CEE plugs;
 2 lockout stations, 6-10 authorized people, about 50 isolation points (about 550 with the 13-unit array); contractors bring their own locks.
 
 ### 6. Draft email
-> **To:** a Master Lock and Brady distributor **[to find]**
+> **To:** Master Lock's safety team (the lockout-services form; 1-800-308-9244) and Brady (888-250-3082)
 > **Subject:** Quote: lockout program hardware (2 × 1483BP410, 30 × 410RED, 10 keyed-alike, devices, tags) and Brady labels, BYU
 >
 > Hello, please quote the items in our list (attached), academic price, with keyed-alike and keyed-different options and lead times. [name, email **[to confirm]**]
@@ -1297,7 +1300,11 @@ Breaker lock-offs that fit the chosen panels; a plug lockout for 32 A CEE plugs;
 Working space per NEC 110.26 (42 in at Condition 2 over 150 V); disconnect handles at most 2.0 m, 1.5 m recommended for lockout; GFCI within 6 ft of the showers if the inspector reads them as wet locations (NEC 210.8(B)).
 
 ### 3. Contact
-**To find** for every maker and for the engineer. Sellers in the docs: Leviton's store, SupplyHouse, ichome, Webstaurant, Vesco, TestEquity, Zoro, MRO Supply, CDW, Mouser, Staples.
+- **The arc-flash study and the fit-out:** an electrical engineer and an electrical contractor **[to choose]**; BYU Facilities or the landlord may name them (`lab_answers.md`). None was looked up.
+- **Meltric** (Franklin, WI): **414-433-2700**, sales `mail@meltric.com` ("connect with a MELTRIC sales representative"), `engineering@meltric.com` for sizing (verified: its microsite <https://pages.meltric.com/meltric-microsite>, 2026-12-01; meltric.com says it is "temporarily unavailable", so the rep locator is too). Ask for the Utah rep and the DS size for 32 A plugs.
+- **STI (Safety Technology International):** **248-673-9898**, `sales@sti-usa.com`, form <https://www.sti-global.com/en-us/contact-us> (verified, 2026-12-01). **Fluke:** sales **877-864-5880**, <https://www.fluke.com/en-us/support/about-us/contact-us>, GSA page <https://www.fluke.com/en-us/where-to-buy/gsa> (verified, 2026-12-01). **Leviton:** B2B customer service **1-800-323-8920** (verified: <https://leviton.com/support>, 2026-12-01). **Square D (Schneider Electric):** **888-778-2733** (888-SQUARED), sales form <https://www.se.com/us/en/work/support/customer-care/contact-sales.jsp> (verified, 2026-12-01). **Vesco** (the battery pail): **1-800-527-5358**, `batteryhelp@vescocleanenergy.com` (verified: <https://vescooil.com/products-services/environmental-services/battery-management-packaging-solutions>, 2026-12-01). **Superior Mark** (Stop-Painting.com): (866) 284-1541, `sales@stop-painting.com` (verified, 2026-12-01).
+- **Unverified** (their sites answered 403 or a bot check, 2026-12-01; numbers from snippets or directories): Littelfuse 773-628-1000; Altech (908) 806-9400; ARO (Ingersoll Rand) 800-495-0276; Accuform 800-237-1001 (partial, read on the Justrite group's site).
+- Every distributor locator reached (Leviton, Schneider, Fluke, STI) builds its list by script, so **no Utah distributor was read**. Sellers in the docs: Leviton's store, SupplyHouse, ichome, Webstaurant, Vesco, TestEquity, Zoro, MRO Supply, CDW, Mouser, Staples.
 
 ### 4. Open questions
 Breaker lock-offs and shunt trips that fit the panels chosen; whether the tray's distribution box can be bought with the KEM325UL in it (at 352 trays); Meltric's size for 32 A plugs; who owns the arc-flash labels, us or the landlord.
@@ -1306,7 +1313,7 @@ Breaker lock-offs and shunt trips that fit the panels chosen; whether the tray's
 About 117 kVA connected at round 11, 186 kVA with the EOS and Meltio cell; 480 V service; 208Y/120 V and 400Y/230 V panels; 12 powered trays on UPSs.
 
 ### 6. Draft email
-> **To:** an electrical engineer for the arc-flash study, and an electrical distributor **[to find]**
+> **To:** an electrical engineer for the arc-flash study, and an electrical distributor for the hardware **[both to choose; BYU Facilities may name them]**
 > **Subject:** Arc-flash study for a 480 V lab fit-out, and GFCI, EPO and lockout hardware, BYU
 >
 > Hello, please quote an arc-flash and coordination study for a 480 V feeder, two 112.5 kVA transformers and three panelboards, and the hardware in our list (attached). [name, email **[to confirm]**]
@@ -1330,19 +1337,23 @@ About 117 kVA connected at round 11, 186 kVA with the EOS and Meltio cell; 480 V
 APF 50 (full face, quantitative fit test), 10 (half mask), 25 or 1,000 (PAPR hood). The TR-800 with the TR-830 battery is UL-classified intrinsically safe for Class I, II, III, Division 1, Groups C-G, T4; its charger is not, and batteries and filters are changed only in non-hazardous locations.
 
 ### 3. Contact
-3M: **to find**. Uline (most items): customer.service@uline.com, 1-800-295-5510 (section 19). Global Industrial, Enviro Safety Products, Zoro and Airgas list others.
+- **Uline** (most items): `customer.service@uline.com`, 1-800-295-5510 (section 19).
+- **3M Personal Safety:** customer service **1-800-328-1667**, technical service 1-800-243-4630; **3M Fall Protection (DBI-SALA):** +1 800-328-6146 (unverified: 3m.com answered 403 to every request, so these come from snippets of 3M documents, 2026-12-01). Contact pages: <https://www.3m.com/3M/en_US/personal-safety-us/contact-us/> and <https://www.3m.com/3M/en_US/fall-protection-us/contact-us/>.
+- **3M RespExam** (run by Damarco Solutions): account support **952-767-9613**, forms <https://www.respexam.com/contactus.asp> (verified, 2026-12-01).
+- **Before buying the TR-800:** a search snippet of a 3M advisory (the page answered 403) says some Versaflo TR-800 blowers made September 2024 to April 2025 may not meet their intrinsic-safety rating, with a follow-up dated 2026-03-24 (<https://www.3m.com/3M/en_US/worker-health-safety-us/safety-resources-training-news/safety-news/ppe-notifications-and-advisories/versaflotr800-replace/>). Intrinsic safety is why the TR-800 is chosen, so ask (section 4).
+- Global Industrial, Enviro Safety Products, Zoro and Airgas list the rest.
 
 ### 4. Open questions
-Academic pricing at Uline or a 3M distributor; the TR-800's lead time; whether BYU Risk Management supplies respirators and cartridges (its procedure says it will) so the lab buys only the PAPR and stock.
+Academic pricing at Uline or a 3M distributor; the TR-800's lead time, and whether the unit shipped is outside 3M's advisory on blowers made September 2024 to April 2025 that may not meet their intrinsic-safety rating (contacts pass, 2026-12-01; snippet); whether BYU Risk Management supplies respirators and cartridges (its procedure says it will) so the lab buys only the PAPR and stock.
 
 ### 5. Intake
 3 wearers, aluminium and copper alloy powder, no vapour cartridges needed (IPA under 20 L in closed vessels); classified (Class II Div 1) areas possible.
 
 ### 6. Draft email
-> **To:** Uline (1-800-295-5510) or a 3M distributor **[to find]**
+> **To:** Uline (1-800-295-5510, `customer.service@uline.com`); for the TR-800, Enviro Safety Products or 3M Personal Safety (1-800-328-1667)
 > **Subject:** Quote: 4 × 6800, 4 × 6502QL, 1 × TR-800-ECK with spare TR-830, filters, hoods, N95s, wipes; 2 harnesses and lanyards, BYU
 >
-> Hello, please quote these with academic pricing and lead times, and the PAPR's maintenance schedule with battery, filter and spare prices. [name, email **[to confirm]**]
+> Hello, please quote these with academic pricing and lead times, and the PAPR's maintenance schedule with battery, filter and spare prices. Please confirm the TR-800 you would ship is not among the blowers made September 2024 to April 2025 in 3M's intrinsic-safety advisory. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/respiratory-protection.md` §6 ([6800](https://www.uline.com/Product/Detail/H-1471/3M-Reusable-Respirators/3M-6800-Full-Face-Respirator-Medium), [2091](https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100), [6502QL](https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium), [TR-800-ECK](https://envirosafetyproducts.com/3m-versaflo-tr-800-eck-powered-air-purifying-respirator-easy-clean-kit.html), [TR-830](https://www.uline.com/Product/Detail/S-26518/Reusable-Respirators/3M-TR-830-Intrinsically-Safe-Battery), [8210](https://www.uline.com/Product/Detail/S-5688/Disposable-Masks/3M-8210-N95-Industrial-Respirator), [504](https://www.uline.com/Product/Detail/S-19288/Reusable-Respirators/3M-504-Respirator-Cleaning-Wipes), [FT-30](https://www.uline.com/Product/Detail/S-20379/Reusable-Respirators/3M-FT-30-Fit-Test-Kit-Bitter), [RespExam](https://respexam.com/faq.asp)); `safety/working-at-height.md` §7 ([1107813](https://www.globalindustrial.com/p/hi-visibility-orange-vest-style-harness-1107813-w-front-back-d-ring-x-large), [1231104](https://www.globalindustrial.com/p/1231104-web-lanyard-4l-310-cap-lbs), [6118040](https://www.globalindustrial.com/p/dbi-sala-lad-saf-40-ft-vertical-safety-system-galvanized-steel-cable-6118040), [6160054](https://envirosafetyproducts.com/products/3m-dbi-sala-6160054-lad-saf-x3-detachable-cable-sleeve-9-5mm-1-each)).
