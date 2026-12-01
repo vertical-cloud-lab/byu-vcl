@@ -1708,7 +1708,7 @@ Catalogue items, ordered online with the part numbers; the CSV has a row for eac
 - **Visitor station** (`visitors.md` §8, about $2,400 up front without the glazing): Uline **H-3736B/Y** stanchions (3 cartons, $357), **S-16870** yellow tape ($35), 24 **S-7022** Visitor Specs ($48), an **H-3572** dispenser ($182), 12 reusable coats (about $35 each), an **H-2515** coat rack ($335), an **H-8473** dispenser ($108), an **H-3009ST** bench ($170); Transforming Technologies shoe covers (section 32).
 - **Signs:** EMERGENCY SHOWER/EYE WASH (Accuform MFSD550VA, $31.61, Airgas), SAFETY GLASSES REQUIRED (Uline S-9962A, $32), an ESD-area sign (about $30, custom), DO NOT USE WATER ON FIRES (MySafetySign S-1659, $19.67), the visitor route's 9 signs ($12-38 each, about $250).
 - **Settled in the combined bill** (decision 10): `visitors.md`'s station at the people's door (24 Uline S-7022 visitor specs, 12 reusable coats, 150 pairs of conductive shoe covers) replaces `notes/point_of_use.md`'s 6 Uvex Ultra-spec 2001 OTG specs ($9.49) and its disposable polypropylene visitor coats (Uline S-10483, $39 a box), which charge up and melt.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** New Pig's KIT311, Ansul's Spill-X 78774, Ampco's S-43, D-50 and S-81FG, Flinn's AP8830 and AP8829, the Uline parts (the H-8473 dispenser is now $114), the Uvex glasses, goggles and shield (now PIP's), Ansell's gloves (the Sol-Vex 37-175 is now sold as AlphaTec Solvex, same number), the Tillman and Chicago Protective heat gear, the Tempshield cryo gloves, Portwest's UFR21, Genius Lab Gear's coat, the hearing items, the Durham and Allegro respirator cabinets and kits, and Phillips Safety's laser eyewear and sign. **Renamed:** Behrens' 1211 can is stock number **1211K**. **Unconfirmed:** NSA's H58NLHG hood (its site blocks; Airgas sells the H58 family), and the custom signs and the bin, which have no part number.
 
 ### 2. Specs
 Z87.1+ eyewear everywhere on the floor; D3 splash goggles for corrosives; ANSI/ISEA 105 A4 cut gloves; EN 1149-5 and ASTM F1506 for the coveralls.
@@ -1742,7 +1742,7 @@ Every item is linked in its row of `notes/point_of_use.md` §5, `safety/sharps-b
 - **SDS stations:** a Compulocks **Apex** lockable tablet enclosure ($114.99, CDW) and a tablet (about $350): about **$465** each, 1 at 3,000 ft², 3 at 6,000-10,000 ft². A Uline **S-15383** SDS center ($86) for the printed set.
 - **Labels:** the packaging station's Primera LX500c already prints GHS pictograms on jar labels (section 17; $64 for 750 labels, `notes/colour_bom.md`). For bottles, racks and cylinders, a **Zebra ZD421t** ($723.94, CDW) with Z-Ultimate 3000T polyester labels ($525.99 for 16,560), or a Brady M611 ($1,089.99, section 27); Avery **60505** GHS labels ($83.76 for 500).
 - **Hoods:** an airflow monitor on the fume hood, and on the ICP-MS and BN coating hoods only if they are built (the combined bill cut the doc's 3 to 1 now), usually a factory option (section 12); as a retrofit a Dwyer **670** ($1,205, Alpha Controls). A TSI **VelociCalc 9545-A** thermoanemometer ($1,768.50; Alnor AVM440-A $1,769) for quarterly checks. Certification: ASHRAE 110 as installed, then $200-500 a hood a year (one vendor's figure, not verified) on 2 hoods now, the fume hood and tray M's ductless hood (about $400-1,000, *ours*; the doc's $800-2,000 was for 4).
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** ChemInventory, ChemicalSafety, Quartzy Academia, eLabFTW, SDS Manager's free plan and VelocityEHS (by quote); the Compulocks Apex enclosure (209APXB); Uline's S-15383; Zebra's ZD421t (ZD4A042-301E00EZ); Avery's 60505; Dwyer's 670; TSI's VelociCalc 9545-A ($1,768.50 at TruTech). **Unconfirmed:** the Alnor AVM440-A (no TSI page found, and not on TSI's discontinued list).
 
 ### 2. Specs
 SDSs readily accessible on every shift (1910.1200(g)(8)); stations cache the library and run on the UPS; polyester labels that survive IPA and dilute acids.
@@ -1806,7 +1806,7 @@ Whether BYU EHS or the U's EHS does the baseline and pays for evaluations and fi
 
 ---
 
-## Superseded or discontinued (model check, 2026-11-07)
+## Superseded or discontinued (model check, 2026-11-07; the safety sections 22-41, 2026-12-01)
 
 Every planned product was checked against the maker's pages, or distributors and search results where the maker's site blocked the runner. Everything not listed here is **current**; each section's "Model check" line has the detail. The powder jars and cans (section 20) have no part numbers yet, so there was nothing to check.
 
@@ -1841,6 +1841,7 @@ Every planned product was checked against the maker's pages, or distributors and
 | Emergency LED driver (§37; model check) | Bodine BSL20 | superseded (snippet of Signify's page) | BSL20B | [Signify](https://www.signify.com/en-us/brands/bodine) |
 | Manual pull station (§37; model check) | Fire-Lite BG-12 / BG-12LX | discontinued (Honeywell's own pages; distributors still stock it) | none named; the fire-alarm contractor picks one | [Honeywell](https://buildings.honeywell.com/us/en/products/by-category/fire-life-safety/manual-call-points-pull-stations-and-panic-buttons) |
 | Gel fire blanket (§38; model check) | Water-Jel Fire Blanket Plus | renamed | Waterjel First Responder Fire Blankets (Safeguard Medical) | [Safeguard Medical](https://safeguardmedical.com/collections/burn-management) |
+| Sand bin can (§39; model check) | Behrens 1211 | renamed | 1211K | [Behrens](https://www.behrens.com/product/20-gallon-galvanized-steel-trash-can/) |
 
 ---
 
