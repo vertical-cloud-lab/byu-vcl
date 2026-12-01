@@ -23,9 +23,9 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
   - **6,000 ft²** adds the EOS, the Meltio cell, a powder room, a plant room and receiving.
   - **10,000 ft²** adds the 50 ft array as well, if it has a high bay.
   - **Ten a day doesn't fit.** Its lab floor alone is 7,500-9,500 ft².
-- **Height is worth more in a small building.** Two Shuttles on the same 220 ft² hold 14 trays at #318's 3.95 m to
-  round 13 and 48 at its 9.15 m since round 14, 40 at 28 ft clear, 56 at 36 ft and 88 at 51 ft. A small building can't
-  add trays any other way.
+- **Height is worth more in a small building.** Two Shuttles on the same 220 ft² hold 14 trays at #318's 3.95 m (to
+  round 13), 40 at 28 ft clear, 48 at #318's own 9.15 m (since round 14; they need 31.5 ft clear, 33 under ESFR), 56 at
+  36 ft and 88 at 51 ft. A small building can't add trays any other way.
 - **Halfway between, one suite fits the size and keeps 36 ft:** **Mountain Point Business Center Bldg 3, Bluffdale**,
   from 9,158 ft², 36 ft clear, 2,400 A at 480/277 V, 14 × 16 ft grade-level doors, about 27 road miles from each
   university (28-45 min midday). It is the only space in the size range that takes #318's 9.15 m Shuttles as drawn.
