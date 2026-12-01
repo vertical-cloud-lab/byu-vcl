@@ -204,6 +204,7 @@ From `notes/refine_mastersizer.md`, `notes/alloy_characterize.md`:
 7. PM schedule, lens and optics cleaning, consumables (the Aero S wear parts, filters) with prices, service contract
    price, response time in Utah.
 8. **Mastersizer 3000+** (model check, 2026-11-07): the 3000 has been followed by the 3000+. Which version takes the **Aero S** (the Lab lists manual dispersion units only), and what changed in size, weight, utilities and remote control?
+9. **Extraction** (safety batch, 2026-12-01, `vertical-lab/safety/README.md` "For vendors" 2): the Aero S's extraction flow, to size the dust extraction it vents to.
 
 ### 5. Their intake questions, answered
 | They will ask | Answer |
@@ -230,7 +231,8 @@ From `notes/refine_mastersizer.md`, `notes/alloy_characterize.md`:
 > 2. The air supply the Aero S needs, and whether the cover, hopper and cleaning can be driven by software or an actuator.
 > 3. Can a measurement be started and read by an API or command line, with no dialogs?
 > 4. Reactive Al fines: any guidance for dry dispersion?
-> 5. Preventive maintenance, verification standards, consumables with prices, a service contract price, and the
+> 5. The Aero S's extraction flow, so we can size the dust extraction it vents to.
+> 6. Preventive maintenance, verification standards, consumables with prices, a service contract price, and the
 >    response time to Provo, UT.
 >
 > If the Mastersizer 3000 is no longer sold, please quote the Mastersizer 3000+ version (Lab, Pro or Ultra) that takes the Aero S, and say what changed in size, weight, utilities and remote control.

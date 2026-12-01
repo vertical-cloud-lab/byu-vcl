@@ -495,6 +495,7 @@ Footprint about 2450 x 1500 x 2320 mm (model), older design 2170 x 1590 x 2340; 
 - Remote start, job loading, status and data export (OPC UA, REST) for automation; the build plate unload route and who clamps it for the Solukon.
 - Power, argon flow and exhaust; the inert glovebox's power and size.
 - Price of MIDI vs MIDI+, the 55 mm kit, and the PM schedule (filter, optics, recoater blades), service contract.
+- Does the main switch take a padlock (lockout), and can the machine close its argon supply on a hydrogen alarm from our gas detection (safety batch, 2026-12-01, `vertical-lab/safety/README.md` "For vendors" 2)?
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -524,6 +525,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > 3. Remote start, job loading, status and data export (OPC UA, REST) for automation; the build plate unload route and who clamps it for the Solukon.
 > 4. Power, argon flow and exhaust; the inert glovebox's power and size.
 > 5. Price of MIDI vs MIDI+, the 55 mm kit, and the PM schedule (filter, optics, recoater blades), service contract.
+> 6. Does the main switch take a padlock, and can the machine close its argon supply on a hydrogen alarm from our gas detection?
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >
@@ -628,6 +630,7 @@ Max workpiece weight 60 kg (page); automatic wire threading 10 s; unattended wir
 - Dielectric: DI water consumption, filter and resin schedule; wire cost per coupon; cutting rate (FANUC publishes no rate).
 - Utilities: confirm 200 V 3-phase 13 kVA, chiller, and compressed air.
 - PM schedule, consumables list and prices, service contract with a Utah engineer.
+- Do the breakers take a lockout, and how long does the generator take to discharge after power-off (safety batch, 2026-12-01, `vertical-lab/safety/README.md` "For vendors" 2)?
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -657,6 +660,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > 3. Dielectric: DI water consumption, filter and resin schedule; wire cost per coupon; cutting rate (FANUC publishes no rate).
 > 4. Utilities: confirm 200 V 3-phase 13 kVA, chiller, and compressed air.
 > 5. PM schedule, consumables list and prices, service contract with a Utah engineer.
+> 6. Do the breakers take a lockout, and how long does the generator take to discharge after power-off?
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >
@@ -1035,6 +1039,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 - What the base cabinet holds and its height; footprint with accessories.
 - Door actuation and start for automation; powder and Ar consumption.
 - Price, PM and service contract in the US via Phillips.
+- Does the main switch take a padlock, and can the machine close its argon supply on a hydrogen alarm from our gas detection (safety batch, 2026-12-01, `vertical-lab/safety/README.md` "For vendors" 2)?
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -1062,6 +1067,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > 1. What the base cabinet holds and its height; footprint with accessories.
 > 2. Door actuation and start for automation; powder and Ar consumption.
 > 3. Price, PM and service contract in the US via Phillips.
+> 4. Does the main switch take a padlock, and can the machine close its argon supply on a hydrogen alarm from our gas detection?
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >
@@ -1098,6 +1104,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 
 - Ship date, US warranty and service, and whether Al-Si and Cu alloys are validated.
 - Interface for remote start and door actuation.
+- The SnowPod's exhaust: its flow and connection, and whether it must be ducted (safety batch, 2026-12-01, `vertical-lab/safety/README.md` "For vendors" 2).
 - (standard) Preventive-maintenance schedule (intervals, hours, who does it) and what a visit costs.
 - (standard) Consumables and spares we should hold, with part numbers and prices.
 - (standard) Price of a service contract (annual), what it covers, and the response time to Utah **[to confirm site]**.
@@ -1123,6 +1130,7 @@ Standard answers shared by every vendor are in the [common answers](#common-answ
 > Questions:
 > 1. Ship date, US warranty and service, and whether Al-Si and Cu alloys are validated.
 > 2. Interface for remote start and door actuation.
+> 3. The SnowPod's exhaust: its flow and connection, and whether it must be ducted.
 >
 > Please also send: the preventive-maintenance schedule; consumables and spares with part numbers and prices; the annual service-contract price and response time; lead time, installation and training, warranty and academic pricing.
 >

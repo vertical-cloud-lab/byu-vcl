@@ -139,6 +139,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 13. **Penetrations and fittings, each needing Kardex's consent:** a hydrogen detector (ppm) in each unit's top section with its cable out through the roof, and a top vent and fan; an O₂ sensor at the service door (nitrogen through the docks; helium on tray M); copper-graphite collector shoes and a bond meter on the lift, so a tray is grounded at the opening; a second window (Ø64 mm, two rod holes) in each slot's side wall for an exhaust dock.
 14. **What may ride in a tray,** given Kardex's rule that volatile materials "should never be stored in a VLM": a capped 20 mL vial of 1 M nitric acid, and the Form Wash with Resin Washing Solution (Class IIIB) in place of IPA. And the procedure, and Kardex's service rate, for a glass vial of powder dropped inside a unit.
 15. **Sound level at 1 m** in the quote, for a noise survey (`safety/exposure-monitoring.md` §4).
+16. **From the combined question list** (`safety/README.md`, "Questions", 2026-12-01, "For Kardex"): does the main switch lock in OFF with an auxiliary contact; is the lift counterweighted; what is Kardex's own lockout procedure, and may anyone but Kardex's technicians enter the column? The clear floor at each unit's swinging service panel isn't clear on #318's floor (the sieving cell stands west of Shuttle 1, the Aconity east of Shuttle 2): how much does the panel need, and can it swing into the 800 mm gap between the units? The aspirating detector's test points at the floor, and one roof penetration for a hydrogen sample pipe that could serve the aspirating smoke detection too; a top vent and fan sized for the trays' heat (460-790 m³/h a unit). Is the lift earthed through its supply cable, and are a tray's bearing surfaces bare metal or coated? How rare is a dropped jar with pocketed racks and the height check; does a powder cloud in a unit trip the aspirating detection and so the suppression (with Fike); on an alarm from the column's own detector, should a tray move at all; and what do the shutter and the extractor do when power fails?
 
 ### 5. Their intake questions, answered
 | They will ask | Answer |
@@ -174,6 +175,7 @@ From `notes/kardex_opening.md` "Ask Kardex" and `notes/lab_r8.md`:
 > 4. An I/O or fieldbus interface for a robot to read the shutter and tray state.
 > 5. On a 9.15 m (30 ft) unit in the US, the height our model now draws, how a technician reaches the drive, belts, sensors and top of the column (ladder or platforms, fall protection, rated anchors, riding the extractor, lift and floor needed), and where the drive cabinet and main switch are.
 > 6. A lockable main switch, a lift block and a suppression lockout; a fire-alarm input that stores and closes; suppression suited to aluminium powder; your consent to a hydrogen head, a top vent, an O₂ sensor, lift collector shoes and a second slot-wall window; and the sound level at 1 m.
+> 7. Whether the lift is counterweighted; your own lockout procedure, and who may enter the column; the clear floor your swinging service panel needs, and whether it can swing into an 800 mm gap between two units; whether the lift is earthed through its supply cable and a tray's bearing surfaces are bare metal; and what the shutter and the extractor do on a fire alarm and on a power failure.
 >
 > Please include the preventive-maintenance schedule, consumables and spares with prices, a service-contract price and
 > the response time to Provo, Utah. Our site answers are in the attached sheet. Thank you.
@@ -368,7 +370,7 @@ by BYU purchase order; payment terms **[to confirm]**.
 7. The URCap for MiR-UR synchronisation, and what the VLM's controller (OPC-UA or I/O) can tell the robot.
 8. PM schedule, consumables (MiR wheels, battery), spares, service contract, **Utah response time**.
 9. **UR12e in place of the UR10e** (renamed in 2025): what changed in arm and control-box size and weight (the Gen 7 CB7 box is said to be 30% smaller), power, and the remote interfaces (PolyScope X, RTDE, Dashboard, the Robotiq URCap); is an e-Series UR10e with the older controller still orderable?
-10. **Safety batch (2026-12-01):** a lockable cover for the MiR250's battery lever, and a lockable breaker on any inverter or pack (lockout); a fire-alarm input to MiR Fleet with evacuation zones that park the robots off the exit routes (MiR's fire-alarm module is not priced); the 1 m hazard-zone marking where two docks share floor (the Shuttles' openings, the rePowder and sieving cell) and speed and sound zones at a pedestrian crossing; a 200 mm overhang on the top module for a Class D extinguisher, and the footprint and protective-field settings for it; whether a blue pedestrian spot light can run from the 48 V supply.
+10. **Safety batch (2026-12-01):** a lockable cover for the MiR250's battery lever, and a lockable breaker on any inverter or pack (lockout); a fire-alarm input to MiR Fleet with evacuation zones that park the robots off the exit routes (MiR's fire-alarm module is not priced); the 1 m hazard-zone marking where two docks share floor (the Shuttles' openings, the rePowder and sieving cell) and speed and sound zones at a pedestrian crossing; a 200 mm overhang on the top module for a Class D extinguisher, and the footprint and protective-field settings for it; whether a blue pedestrian spot light can run from the 48 V supply; and a bare-metal bond point MiR approves on the anodized top plate (`safety/README.md`, "Questions", 2026-12-01, "For vendors" 1).
 
 ### 5. Their intake questions, answered
 | They will ask | Answer |
@@ -397,7 +399,7 @@ by BYU purchase order; payment terms **[to confirm]**.
 > 3. Who certifies the combined machine's safety; is a Utah or Mountain West integrator available?
 > 4. UR10e vs UR12e availability.
 > 5. Universal Robots now sells the UR10e as the UR12e: please quote the UR12e and say what changed against the UR10e in size, weight, utilities (power to the control box) and remote control (the CB7 controller, PolyScope X, RTDE and the Dashboard server).
-> 6. For our safety plan: a lockable cover for the battery lever, a fire-alarm input and evacuation zones in MiR Fleet, the 1 m hazard-zone marking where docks share floor, and the protective-field settings for a 200 mm overhang carrying a Class D extinguisher.
+> 6. For our safety plan: a lockable cover for the battery lever, a fire-alarm input and evacuation zones in MiR Fleet, the 1 m hazard-zone marking where docks share floor, and the protective-field settings for a 200 mm overhang carrying a Class D extinguisher; the input range of a blue pedestrian spot light against the 48 V supply; and a bare-metal bond point you approve on the anodized top plate.
 >
 > Please include the PM schedule, consumables and spares with prices, a service-contract price and the response time to Provo, Utah.
 > [name, BYU Mechanical Engineering, email, phone **[to confirm]**]
@@ -519,6 +521,7 @@ pulls back, so the valves are ours. The dock's housing is 108 mm deep, stroke 60
 3. **Misalignment** a tray's side plate will see in the VLM's extractor (4 mm / ±2° is the published limit).
 4. **Hot-plugging** power (39 A) vs our contactor; the **dry-break** rule for water (no drip).
 5. Quote per set, and a **mock-up kit** to test a dock and a plate on a bench; PM, spares, service.
+6. **Safety batch** (`safety/README.md`, "Questions", 2026-12-01, "For Stäubli"; the hand-off had none for Stäubli): confirm that no CombiTac module carries exhaust (the largest bore is 8 mm; the large bores are single couplings), and whether a 2 in duct nose may sit in the slot's side wall beside the CombiTac frame; whether the two spare poles may carry a bond loop that proves the tray body's bond through the coupling, and the PE contact's resistance as a static ground path; and, if a Shuttle's interior is classified (Class II) once trays are exhausted, which modules are rated for it.
 
 ### 5. Intake
 Quantity: 15 plates and 16 docks (15 slots plus the bay) **[to confirm]**; cycles: an assumed 100 a day at the openings **[to confirm]**; media as listed; ambient 15-40 °C;
@@ -531,6 +534,7 @@ supply: 120 V single-phase per tray (5 kVA continuous at 80 %); N2 99.9999 % at 
 > We are building a docking coupling for instrument trays in a vertical lift module: four Ø3 mm power units, one 10 Gbit RJ45 module, an RCT06 air, an SCT03
 > nitrogen and two LCT06 water inserts on a CombiTac align 4 plate, mated an assumed 100 times a day. Please quote 15 plates and 16 docks (budgetary, academic),
 > and tell us the rated cycles per insert, the allowed misalignment, whether you offer a bench kit, and who supplies the fluid inserts in Utah.
+> Three more for our safety plan: we understand no module carries an exhaust duct, so may a 2 in duct nose sit in the slot's side wall beside the CombiTac frame? May the two spare poles carry a bond loop that proves the tray's bond through the coupling, and what is the PE contact's resistance as a static ground path? Which modules are rated for a Class II location, if the lift's interior is classified?
 > Please include maintenance intervals, spares and prices. [name, email **[to confirm]**]
 
 ### 7. Sources
@@ -1722,7 +1726,7 @@ As above; every figure is from a public page read on 2026-12-01 (search snippets
 **To find**: a CIH (or BYU's or the U's industrial hygienist), WOHL, a Utah occupational clinic, Red Cross classes in Utah County.
 
 ### 4. Open questions
-Whether BYU EHS or the U's EHS does the baseline and pays for evaluations and fit tests; WOHL's turnaround and media; clinics near the building.
+Whether BYU EHS or the U's EHS does the baseline and pays for evaluations and fit tests; WOHL's turnaround and media, and its digestion recovery for every element ordered (`safety/README.md`, "Questions", 2026-12-01, "For vendors" 4); clinics near the building.
 
 ### 5. Intake
 1-2 workers at round 11 (5-6 at ten a day), aluminium, copper-nickel and nickel-aluminium bronze powders, IPA, a lathe and an atomizer for noise.
