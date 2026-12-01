@@ -67,9 +67,10 @@ and the fire marshal would settle each point. *Ours* marks our own estimates.
   "developed in the laboratory", and a lot sent elsewhere needs a full SDS and label.
 - **Training** (§6) by role: operator, student, remote operator, visitor and maintenance. Remote operators touch
   nothing but start what others meet, so the job queue only takes jobs their training covers.
-- **What exists** (§7): three SDSs (AlSi10Mg powder, aluminium wire, silicon powder), BYU Engineering's plan, SOP
-  template and hazard forms, two FDM SOPs, and the design's own safety notes in byu-vcl; DAL's SOPs, in open pull
-  requests. No SDS yet for the gases, solvents, acids or most of the feedstock.
+- **What exists** (§7): only three SDSs in all three repos, and the AlSi10Mg one is another vendor's stand-in for
+  the powder the lab actually holds. BYU Engineering's 2024 plan, its SOP template and hazard forms are here, and
+  DAL's SOPs sit in open pull requests, none signed off. BYU's plan has no chemical hygiene officer, hood checks,
+  prior-approval list or annual review: the parts §2 drafts.
 - **Cost** (§9): mostly people's time. About 100-190 h to finish the plan and its SOPs, 3-6 weeks of software
   for the inventory, then 2-4 h a week for the chemical hygiene officer. About $5,000-9,000 of hardware (SDS stations, a
   label printer, an anemometer, hood monitors where the hoods lack them), $800-2,000 a year of hood tests, and $0-1,800
@@ -313,7 +314,8 @@ physician is given the chemical's identity, the conditions of the exposure and t
 opinion that leaves out findings unrelated to the exposure ((g)(4)). For this lab the plan would:
 - **Name the clinic** (an occupational-medicine provider near the building, or the university's) and how to reach it
   out of hours.
-- **List the likely triggers:** a metal-powder flash or burn, an acid splash at either hood, resin on skin
+- **List the likely triggers:** breathing symptoms after powder work (the AlSi10Mg SDS carries H334, a respiratory
+  sensitizer), a metal-powder flash or burn, an acid splash at either hood, resin on skin
   (sensitization), an oxygen alarm with someone in the room, fume from an opened melt, skin reactions to nickel (in the
   feedstock, and in the SnowPods' 316L).
 - **Route every incident to the chemical hygiene officer,** who decides whether (g)(1)(iii) applies, and who reports
@@ -331,7 +333,7 @@ training or experience" ((b)), and optionally a committee. It can't be an outsid
 
 | Role | Does |
 |---|---|
-| **Chemical hygiene officer** (if BYU runs the lab, as BYU's plan assigns; otherwise the lab's own) | owns the plan and its annual review; grants prior approvals; reviews SOPs; keeps the inventory honest against the fire code's limits; investigates incidents |
+| **Chemical hygiene officer** (BYU's 2024 plan names none, §7, so the lab names its own either way) | owns the plan and its annual review; grants prior approvals; reviews SOPs; keeps the inventory honest against the fire code's limits; investigates incidents |
 | **Lab supervisor** (the PI or lab manager) | makes sure people are trained before access; approves jobs within the SOPs; first call for the on-site operator |
 | **Operator on site** (one person, 08:00-16:00 on weekdays, for round 11 ([`notes/upkeep.md`](../notes/upkeep.md)); 5-6 at ten a day ([`needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#short-answer))) | runs the SOPs, receives and logs chemicals, does the daily checks, answers local alarms |
 | **On call** when the lab runs lights-out. **The design has nobody** ("nobody is on call", [`notes/upkeep.md`](../notes/upkeep.md)); [`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#running-it-remotely) asks for "someone reachable round the clock", and so does this plan | answers remote alarms; decides whether anyone goes in; the fire department's contact |
@@ -413,7 +415,7 @@ boron-nitride cans, oils, cylinders and dewars) and the hazard fields on every r
 | ID (the QR code or barcode on the container) | the jar label's code; a cylinder tag | what the robots and people scan |
 | Product identifier, as on the SDS; components and CAS numbers | "AlSi10Mg powder": Al, Si about 10 %, Mg 0.2-0.5 % | hazard communication's list; label text |
 | Supplier, SDS revision and link | the PDF in the library (§4) | SDS access |
-| GHS classes and H-codes; signal word | flammable solid, H228; water-reactive, H261 | labels; §2.8's flag |
+| GHS classes and H-codes; signal word | flammable solid, H228; water-reactive, H261; H334, H373 | labels; §2.8's flag |
 | Fire-code class | flammable solid; water-reactive class 1-3; flammable liquid IB; oxidizer; corrosive; inert or flammable gas | the HMIS and the limits per control area |
 | Quantity and unit; container size and type; whether it is in storage, in a closed system or in open use | 150 g in a 125 mL glass jar, in storage | the totals; the HMIS lists exactly these: product, component, CAS number, location, container size, hazard class, and the amounts in storage, closed use and open use |
 | Location | building, control area, room, Shuttle, tray and seat, cabinet or hood | where it is; which limit it counts against |
@@ -553,33 +555,114 @@ station or the job, not the person out of the building. Visitors sign the log at
 
 ## 7. What already exists to build on
 
-**In byu-vcl** (this repo's root, the same on `main` and on this branch):
+Surveyed on 2026-12-01 across 177 branch tips: byu-vcl `main` and PR #318, and digital-alloy-lab (DAL) and
+powder-doser, each `main` plus every open pull request's branch. In short:
+- **Only three SDSs exist in all three repos,** all loose at byu-vcl's root, and **the AlSi10Mg one is a stand-in:**
+  it is Heeger Materials' sheet, while the lab's powder came from MSE Supplies (DAL's
+  [`alloy-workflow-review.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecac08e/alloy-workflow-review.md),
+  line 23). So the lab has no SDS for the powder it actually holds, though three DAL SOPs cite this one as if it were.
+  The stand-in also carries more than the facility docs quote: H334 (may cause allergy or asthma symptoms if inhaled)
+  and H373, besides H228 and H261.
+- **DAL defers to "the byu-vcl repo SDS folder"**, which doesn't exist
+  ([#88](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6630e76/powder-master-alloy-shopping-list.md),
+  line 699). §4's library is that folder, made real and indexed by the inventory.
+- **Almost every procedure is on an unmerged branch,** and **none records an approval.** The one SOP in BYU's
+  template format has a blank sign-off; the powder-disposal SOP was drafted by AI and asks for EHS approval; the vacuum
+  SOP's gates (the dust hazard analysis, EHS and PI sign-off) were still open in September.
+- **Two rulings are on record for CB 154** (DAL [#178, `SOP/lab-safety.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/SOP/lab-safety.md)):
+  metal-powder waste goes to Risk Management's *Solid Material* bucket, and the inert-gas booth may hold "at most 2"
+  argon or nitrogen cylinders, not manifolded, and no dewar, so needs no oxygen detection (the College's industrial
+  hygienist, 8 October 2026). **The vertical lab goes past that ruling** (a four-cylinder manifold, a nitrogen
+  generator, the ICP-MS's 180 L dewar), so it needs a new one (§10), with the oxygen monitors
+  [`notes/safety.md`](../notes/safety.md#oxygen-monitors-where-argon-and-nitrogen-are-used) already proposes.
+- **One draft contradicts the no-HF rule:** DAL #263's single-track metallography SOP etches in Keller's reagent
+  ([`02-single-track-melt-pool.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a3b2c16/thermo-calc-measurements/sops/02-single-track-melt-pool.md),
+  line 32). §2.5's prior approval is where that gets caught.
+- **No training records exist anywhere,** only video indexes. **Exposure data** is area PM2.5 from the AirGradients in
+  CB 154 ([`docs/airgradient/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f1deaa4/docs/airgradient/README.md)),
+  not personal sampling (#469).
 
-| File | What it is | What it feeds |
+### BYU Engineering's plan, and what it leaves to each lab
+
+[*Laboratory & Shop Safety Plan (Including Chemical Hygiene Plan)*](../../byu-engineering-lab-safety-plan-chemical-hygiene-plan-2024.pdf),
+23 pages, dated 26 March 2024. It covers every laboratory and shop in the College of Engineering, with OSHA's chemical
+hygiene plan folded in (p. 3). If BYU runs the vertical lab, this page becomes the lab's part of it.
+- **Its process:** a job hazard analysis by a review team, then written SOPs, then documented training, then review
+  (p. 4). It provides a risk matrix (p. 6) and the hierarchy of controls (pp. 6-7), and job hazard analyses and SOPs
+  are reviewed "at least every other year" (pp. 7-8).
+- **What each lab must have:**
+  - SOPs in any format, the template optional, each with an emergency section (p. 8);
+  - training based on the hazard analysis, SOPs and SDSs; no courses or frequency are set, and departments keep the
+    records (pp. 8, 18);
+  - current SDSs "with an accompanying inventory", electronic copies allowed (p. 9);
+  - compatible, earthquake-restrained storage, and small quantities (p. 9);
+  - labels on containers the lab fills, with the name and the hazards from the SDS, and on the holder when the container
+    is too small (p. 10). Risk Management hosts an online label maker (p. 10);
+  - waste to Chemicals Management (p. 10); a spill kit and spill procedures (p. 11);
+  - medical consultation on the three OSHA triggers (p. 17), with no way to request it written down.
+- **What it leaves out, measured against 1910.1450(e):** no chemical hygiene officer and no committee; no hood checks
+  or frequency; no prior-approval list beyond radiation and biosafety approvals; nothing for particularly hazardous
+  substances; no annual review of the plan. **Those are exactly the parts §2 drafts,** so the lab's supplement is not
+  a repeat of the college plan but its missing half.
+- **Its forms:** Appendix A, a hazard checklist (p. 19); the SOP template, Appendix B (pp. 20-21; also
+  [`byu-engineering-sop-template.md`](../../byu-engineering-sop-template.md)); hazard-evaluation methods, Appendix C
+  (pp. 22-23); and the one-page [hazard checklist](../../byu-engineering-safety-and-health-hazard-checklist.pdf) and
+  [risk matrix](../../byu-engineering-safety-and-health-risk-assessment-matrix-v2.pdf) from 2017.
+
+### The files
+
+**SDSs** (byu-vcl `main`, [`f1deaa4`](https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4); the same on this
+branch):
+
+| File | Product, maker, revision | Headline | Use in the plan |
+|---|---|---|---|
+| [`AlSi10Mg-sds-from-heegermaterials [not MSE supplies].pdf`](../../AlSi10Mg-sds-from-heegermaterials%20%5Bnot%20MSE%20supplies%5D.pdf) | AlSi10Mg powder, Heeger Materials, rev. 4, 2024-03-26 | Warning; H228, H261, H334, H373; handle and store under inert gas; Class D or dry sand only | a placeholder until MSE Supplies' sheet replaces it. Its own sections disagree (§2.1 against §3; §13 copied from another maker; §14 gives no UN number) |
+| [`aluminum-1100-wire-sds-0217200 SDS Alum 041116.pdf`](../../aluminum-1100-wire-sds-0217200%20SDS%20Alum%20041116.pdf) | wrought 1XXX aluminium, Malin Co., v1, 2015 | Warning; H228. Not combustible as supplied, but fines and dust are; molten aluminium and water explode | keep; a scan with no text layer, so re-key it into the inventory |
+| [`silicon-powder-mcmaster-carr-sds-2014400 SDS SI101 011020.pdf`](../../silicon-powder-mcmaster-carr-sds-2014400%20SDS%20SI101%20011020.pdf) | silicon powder SI-100/101, Atlantic Equipment Engineers via McMaster-Carr, rev. 2016 | combustible dust; not water-reactive. It allows CO₂, which the AlSi10Mg sheet forbids: for a blend, the stricter rule wins | check the bottle: DAL's notes disagree on the maker |
+
+**Procedures in byu-vcl** (`main` unless noted):
+
+| File | What | Note |
 |---|---|---|
-| [`AlSi10Mg-sds-from-heegermaterials [not MSE supplies].pdf`](../../AlSi10Mg-sds-from-heegermaterials%20%5Bnot%20MSE%20supplies%5D.pdf) | SDS, AlSi10Mg powder: flammable solid (H228), gives off flammable gas with water (H261) ([`zoning-and-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#3-safety-systems-wed-build-in)). From Heeger Materials, which its name says is not the lab's supplier | the powder SOP; the library's first entry, until the actual supplier's SDS replaces it |
-| [`aluminum-1100-wire-sds-0217200 SDS Alum 041116.pdf`](../../aluminum-1100-wire-sds-0217200%20SDS%20Alum%20041116.pdf) | SDS, aluminium 1100 wire | the library |
-| [`silicon-powder-mcmaster-carr-sds-2014400 SDS SI101 011020.pdf`](../../silicon-powder-mcmaster-carr-sds-2014400%20SDS%20SI101%20011020.pdf) | SDS, silicon powder | the library |
-| [`byu-engineering-lab-safety-plan-chemical-hygiene-plan-2024.pdf`](../../byu-engineering-lab-safety-plan-chemical-hygiene-plan-2024.pdf) | BYU Engineering's lab safety plan and chemical hygiene plan, 2024 | the host plan, if BYU runs the lab |
-| [`byu-engineering-safety-and-health-hazard-checklist.pdf`](../../byu-engineering-safety-and-health-hazard-checklist.pdf), [`byu-engineering-safety-and-health-risk-assessment-matrix-v2.pdf`](../../byu-engineering-safety-and-health-risk-assessment-matrix-v2.pdf) | the hazard review CB 154 went through | prior approval (§2.5) |
-| [`byu-engineering-sop-template.md`](../../byu-engineering-sop-template.md) (and `.docx`) | BYU's SOP template | every SOP (§2.1) |
-| [`SOP/3d-printing-sop.md`](../../SOP/3d-printing-sop.md), [`SOP/tpu.md`](../../SOP/tpu.md) | FDM printing | the H2D and A1 mini on tray C |
-| The design's own notes: [`notes/safety.md`](../notes/safety.md), [`notes/waste.md`](../notes/waste.md), [`notes/atom_vacuum.md`](../notes/atom_vacuum.md), [`notes/atomizer_automation.md`](../notes/atomizer_automation.md), [`notes/floor_cleaning.md`](../notes/floor_cleaning.md), [`notes/icpms.md`](../notes/icpms.md), [`upkeep.py`](../upkeep.py) | Class D units, showers, O₂ monitors, waste streams, the vacuum procedure, the atomizer cell's rules, spills, the acid station, the upkeep and compliance schedule | §2's SOPs, checks and roles |
+| [`byu-engineering-sop-template.md`](../../byu-engineering-sop-template.md) (and `.docx`) | BYU's SOP template | every SOP in §2.1 |
+| [`SOP/3d-printing-sop.md`](../../SOP/3d-printing-sop.md), [`SOP/tpu.md`](../../SOP/tpu.md) | FDM printing on the H2D | the extinguisher's location is still a placeholder |
+| [`potentiostat/ezstat-pro/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f1deaa4/potentiostat/ezstat-pro/README.md) | the CubXL's potentiostat | its safety section is electrical only, silent on the electrolytes it plans |
+| [`docs/lab-supplies.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f1deaa4/docs/lab-supplies.md) | supply orders | leaded 63/37 solder was ordered: lead belongs in the inventory |
+| [`cb154-annotated.pdf`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f1deaa4/cb154-annotated.pdf) | CB 154's floor plan | the template's "lab layout" attachment for today's lab |
+| PR #318's notes: [`safety.md`](../notes/safety.md), [`waste.md`](../notes/waste.md), [`floor_cleaning.md`](../notes/floor_cleaning.md), [`atomizer_automation.md`](../notes/atomizer_automation.md), [`icpms.md`](../notes/icpms.md), [`colour_coding.md`](../notes/colour_coding.md), [`lab_r8.md`](../notes/lab_r8.md) | the design's own safety rules | throughout §2 |
+| PR #258: [`SOP/sem-eds-polishing-sop.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/c6a3050/SOP/sem-eds-polishing-sop.md) | polishing for SEM and EDS | the metallography SOP's start |
 
-**In digital-alloy-lab** (DAL), the SOPs are in open pull requests: the atomizer SOP, consolidated
-([#178](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/178)) and as a checklist ([#253](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253)); powder dispensing
-([#187](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/187)); SEM sample preparation ([#181](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/181)); the vacuum's
-emptying and powder-disposal procedures ([#186](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/186)); the safety office's
-oxygen-detection ruling for the CB 154 inert-gas booth ([#190](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/190)); and the
-corrosion set-up on the CubXL ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)).
+**Procedures in digital-alloy-lab** (`main` has none; all on open pull requests):
 
-**In powder-doser,** nothing on `main` is an SDS or a safety procedure: its `hardware/vendor-files` hold datasheets
-for motors and drivers.
+| Pull request: file | What | Note |
+|---|---|---|
+| #253: [`SOP/atomizer-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d/SOP/atomizer-sop.md) | the atomizer run day, as a checklist | the newest; grounding, hearing protection, full-face P3, venting before opening, no compressed air, Class D, the Al/Cu thermite pair |
+| #178: [`atomizer-training/sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/atomizer-training/sop.md), [`daily-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/atomizer-training/daily-sop.md), [`manual.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/atomizer-training/manual.md), [`equipment.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/atomizer-training/equipment.md), [`README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/atomizer-training/README.md); [`SOP/lab-safety.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb54/SOP/lab-safety.md) | the full atomizer SOP, roles on a run day, the maker's manual distilled, consumables, the training videos; the CB 154 rulings | the videos are the nearest thing to training evidence |
+| #187: [`powder-dispensing-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/fc594f9/powder-dispensing-sop.md) | weighing and blending by hand | the only SOP on BYU's template; sign-off blank |
+| #186: [`vacuum-operating-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/19f638c/vacuum-operating-sop.md), [`powder-disposal-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/19f638c/edison/powder-disposal-sop/powder-disposal-sop.md) | the explosion-proof vacuum; emptying and disposal | gates open; the disposal SOP awaits EHS |
+| #181: [`SOP/atomized-powder-sem-prep-sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8376ea5/SOP/atomized-powder-sem-prep-sop.md) | SEM stubs and cross-sections of powder | a draft nobody has run |
+| #264: [`alloy-corrosion/protocol.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/249056b/alloy-corrosion/protocol.md), [`copper/protocol.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/249056b/alloy-corrosion/copper/protocol.md) | the CubXL corrosion tests | Na₂S gives H₂S with acid; concentrated HNO₃ only in the hood; later HCl, NaOH and H₂SO₄ "each needs its own SOP entry" |
+| #263: [`thermo-calc-measurements/sops/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a3b2c16/thermo-calc-measurements/sops/02-single-track-melt-pool.md) (five drafts) | DSC, single-track metallography, density, hardness, outside ICP | SOP 02's Keller's reagent breaks the no-HF rule |
+| #294: [`desktop-lpbf/safety.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/555a01d/desktop-lpbf/safety.md) | a desktop LPBF cell's safety review, with an SOP outline | laser, argon, powder, condensate fire |
+| #302, #179, #172, #175, #220: the [collection cup](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/05ee31b/atomizer-collection-cup/procedure.md), the [charge process sheet](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/32a0ee9/atomizer-charge/process-sheet/process_sheet.md), the [rePowder reference's safety notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c/atomizer-charge/repowder-reference/README.md), [sieving](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/da674fe/docs/sieve-order.md), the [bronze run plan](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/25cc027/atomizer-runs/2026-10-630-bronze-run-plan.md) | building and testing the cup; machining and cleaning charges (IPA, heptane); the maker's rules; sieving with bonding and a P100; BN coating in the hood | the BN spray is extremely flammable and contains methanol |
+| #106: [`explosibility-extraction/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/e56c00e/edison-trajectories/explosibility-extraction/README.md) | the Bureau of Mines' metal-powder explosibility data (RI 6516, 1964) | for the dust hazard analysis |
+| #117: [`onr-yip/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d1ca727/near-term-submissions/onr-yip/README.md), line 446 | a summary of the BN Spray II SDS | read but not stored: fetch it at receiving |
 
-**Gaps: no SDS in any of the three repos** for argon, nitrogen, helium, forming gas, IPA, ethanol, methanol, acetone,
-HNO₃, HCl, Weck's reagent's KMnO₄ and NaOH, Na₂S, the Form 4 resins, SAC305 solder paste and flux, the BN spray, the
-polishing suspensions, the refractory fibre, pump oil, or DAL's other feedstock (Mn, Cr, Zr, Mg, Cu, Ti, Fe, Ni, Ce,
-Sc, Er, Zn, Sn, Al-Li, Al-Sc and Al-Zr). Each comes from its actual supplier at receiving (§3), which is the point of
+**In powder-doser** (`main` and open pull requests), nothing is an SDS or a full SOP. What bears on the plan:
+[`docs/candidate-powders.md`](https://github.com/vertical-cloud-lab/powder-doser/blob/8fc099f/docs/candidate-powders.md)
+(handling and storage of the candidate powders), the new-student
+[`ORIENTATION.md`](https://github.com/vertical-cloud-lab/powder-doser/blob/e9be13e/docs/ORIENTATION.md) (#198), the
+firmware's safety notes ([#100](https://github.com/vertical-cloud-lab/powder-doser/blob/d3a42d7/hardware/test-module/firmware/README.md):
+the "!" stop doesn't cut motor power), and the paper draft's safety section
+([#97](https://github.com/vertical-cloud-lab/powder-doser/blob/9ecde75/paper/main.tex)), which lists the test
+powders, barium chloride (toxic) among them.
+
+**Gaps: no SDS in any of the three repos** for the AlSi10Mg actually in use; argon, nitrogen, helium, forming gas and
+liquid argon; IPA, ethanol, methanol, acetone and heptane; HNO₃, HCl, aqua regia's parts, NaOH, KMnO₄ (Weck's), Na₂S,
+FeSO₄, potassium ferricyanide and the seawater salts; the BN spray; the Form 4 resins; SAC305 paste and the leaded
+solder; the polishing suspensions and mounting compound; pump oil; the quartz sand that buries used filters; indicating
+silica gel (the blue kind is cobalt chloride); and DAL's other feedstock (Mn, Cr, Zr, Mg, Cu, Ti, Fe, Ni, Ce, Sc, Er,
+Zn, Sn, Al-Li, Al-Sc, Al-Zr) and the bronzes. Each comes from its actual supplier at receiving (§3): the point of
 *no SDS, no entry*.
 
 ## 8. How this was made, and what's missing
@@ -639,19 +722,20 @@ prices without a link, are *ours*.
 None of these has been asked.
 
 **For a safety professional (or BYU Risk Management and Safety):**
-1. Is §1's split right? In particular, are the atomizer, the sieving cell and the LPBF printers general industry, and
-   are the doser, resin printing and the PCB line laboratory use? Would UOSH accept one plan that is also the hazard
-   communication program?
-2. If BYU runs the lab: does BYU's chemical hygiene plan cover an off-campus building, who is its chemical hygiene
-   officer there, and does BYU already have a chemical inventory system and SDS service the lab should feed?
-3. Do unpaid students, remote operators and outside users fall under the plan's training, and may a remote operator's
-   access be gated on training as §6 proposes?
-4. Which of DAL's feedstock elements, and which alloys, should count as particularly hazardous (§2.8)? Is the H-code
-   screen enough, or should nickel- and cobalt-bearing powders be listed by name?
-5. What face velocity and test schedule for the two ducted hoods, and is a 24 in ductless hood inside a Shuttle
-   acceptable at all, given that it returns its air into the VLM?
-6. Which occupational clinic for §2.6, and does the lab need an agreement with it before start-up?
-7. How long should training records be kept where no rule sets a period?
+1. Is §1's split right: the atomizer, sieving and the metal printers under hazard communication, the doser, resin
+   printing and the PCB line under the Lab Standard? Would UOSH accept one plan that is also the hazard communication
+   program?
+2. If BYU runs the lab, does its plan reach an off-campus building, who would be the chemical hygiene officer, and is
+   there a campus chemical inventory and SDS service the lab should feed instead of building its own?
+3. May unpaid students and remote operators be held to §6's training, with access gated in the job queue?
+4. Should nickel-bearing powders (the feedstock, 316L) count as particularly hazardous, though nickel is only
+   "suspected" (H351)?
+5. What face velocity and test schedule for the three ducted hoods, and is a ductless hood inside a Shuttle, returning
+   its air into the VLM, acceptable at all?
+6. CB 154's inert-gas booth was ruled to need no oxygen detection with at most two cylinders, no manifold and no dewar
+   (§7). What do the vertical lab's manifold, nitrogen generator and 180 L dewar need, and who rules on it?
+7. Does Utah's R614-4-1 (conductive floors and footwear "in the processing of metal powders") cover the whole floor or
+   only the powder areas, and does a static-dissipative floor meet it?
 
 **For the fire marshal:**
 1. Will an HMIS produced live from the inventory, by control area, satisfy the permit, and how often do you want it
