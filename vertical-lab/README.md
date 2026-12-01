@@ -54,6 +54,26 @@ height, grounding and bonding, the chemical hygiene plan and exposure monitoring
 
 ![Every safety item on one plan](out/safety_layout.png)
 
+### Renders (round 17)
+
+At 1280 x 720 into `out/r17/` (git-ignored; `render_r17.py`), drawn at 15 fps, each checking its own frames as it
+rendered (collide.py's strict rules):
+
+| Clip | Length | Arm frames in collision | Moving-part frames | What |
+| --- | --- | --- | --- | --- |
+| `safety_batch` (new) | 67.6 s | 0 | 0 | a walk round the batch: exit W, the gas bank, the kits on a Class D post, the electrical bay, the chemical corner behind the hood, the people's door and the viewing bay, then the floor from above |
+| `setup_lab` | 137.7 s | 0 | 45 | round 16's 39 (its own rigging), and 6 of the Aconity set down 12 mm into its new gas panel's post. The post is moved 145 mm in `point_of_use_batch.py`; this render keeps it |
+| `vlm_hookups` | 39.7 s | 0 | 2 | the bay's exhaust nose: its lip seal squeezed 6 mm on the tray's port, by design |
+| `vlm_services` | 37.8 s | 0 | 2 | the same |
+| `alloy_atomize` (chapter 2) | 304.5 s | 76 | 0 | the held cup against its own cutaway copy (the same cup drawn twice), as in rounds 15 and 16; the lab's footage spliced in |
+
+The renders' own audits caught three faults of this round's first pass, all fixed before the renders above:
+- #470's gas panels stood inside the glovebox and the Aconity.
+- The ground bars hung across the openings' span.
+- The bay's wall had no window for the exhaust nose.
+
+![The walk](out/safety_batch.gif)
+
 ### Running it (round 17)
 
 ```
