@@ -147,27 +147,30 @@ Two Utah rules go further and belong in the plan:
 - **So write one document for the whole floor:** a chemical hygiene plan for the lab-use stations that is also the
   written hazard communication program for the rest, run the same way everywhere. People move between the hood and the
   atomizer in the same hour; two rulebooks would be followed as one anyway. OSHA accepts a comprehensive plan "if all
-  requirements of the Laboratory Standard … are met" ([1991-04-24](https://www.osha.gov/laws-regs/standardinterpretations/1991-04-24)) and a plan folded into
-  other manuals "as long as ALL information in 29 CFR 1910.1450 is covered, easily identified and readily accessible"
-  ([1990-09-07](https://www.osha.gov/laws-regs/standardinterpretations/1990-09-07)). If BYU runs the lab it is a lab-specific supplement to BYU Engineering's 2024
-  lab safety plan and chemical hygiene plan, already in this repo (§7).
+  requirements of the Laboratory Standard … are met"
+  ([1991-04-24](https://www.osha.gov/laws-regs/standardinterpretations/1991-04-24)), and a plan folded into other
+  manuals "as long as ALL information in 29 CFR 1910.1450 is covered, easily identified and readily accessible"
+  ([1990-09-07](https://www.osha.gov/laws-regs/standardinterpretations/1990-09-07)). If BYU runs the lab it is a
+  lab-specific supplement to BYU Engineering's 2024 lab safety plan and chemical hygiene plan, already in this repo
+  (§7).
 - **The two rules also draw "hazardous" differently.** The Lab Standard's hazardous chemical is one classed as a health
-  hazard or simple asphyxiant ((b)), so argon counts and a powder that is only a flammable solid does not; hazard
+  hazard or simple asphyxiant ((b)), so on the definition's face argon counts and a powder that is only a flammable
+  solid does not; hazard
   communication covers physical hazards too. One plan avoids having to decide, container by container, which rule a
   jar falls under.
 - **Robots don't take the lab out of scope.** OSHA meant automated work to be covered (above), and the exclusion for
   uses "which provide no potential for employee exposure" ((a)(3)(ii)) gives dip-and-read tests and commercially
-  prepared kits as its examples. Here people refill
-  the doser and the OT-2, clear jams, change filters, clean up spills and service every machine. The plan is written
-  around those moments, not around the robots' routine.
+  prepared kits as its examples. Here people refill the doser and the OT-2, clear jams, change filters, clean up
+  spills and service every machine. The plan is written around those moments, not around the robots' routine.
 - **Powder the lab makes is a chemical "developed in the laboratory".** Where its composition is known, the employer
   decides whether it is hazardous and trains people on it ((h)(2)(i)). An atomized lot sent to another lab or a
   partner makes the lab its manufacturer: it then needs a full SDS and a shipping label under hazard communication
   ((h)(2)(iii); 1910.1200(b)(3)(iv)), and DOT rules for the powder
   ([`zoning-and-safety.md` §2, "Shipping"](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#2-safety-regulations-who-regulates-what)).
-- **Students and remote operators.** OSHA covers employees: "OSHA coverage does not extend to unpaid students"
-  ([1999-03-05](https://www.osha.gov/laws-regs/standardinterpretations/1999-03-05)), while "a student receiving compensation in exchange for performing work
-  activities would be considered an employee" ([2017-04-10](https://www.osha.gov/laws-regs/standardinterpretations/2017-04-10-0)). The plan covers both anyway (§6).
+- **Students and remote operators.** OSHA covers employees. A 1999 letter is titled "OSHA coverage does not extend to
+  unpaid students" ([1999-03-05](https://www.osha.gov/laws-regs/standardinterpretations/1999-03-05)), and "a student
+  receiving compensation in exchange for performing work activities would be considered an employee"
+  ([2017-04-10](https://www.osha.gov/laws-regs/standardinterpretations/2017-04-10-0)). The plan covers both anyway (§6).
   A remote operator is never in the work area, but sets up what others meet there, so §6 gives them their own training
   and permissions.
 
@@ -189,7 +192,7 @@ referenced by the SOP, and changing it is a prior-approval item (§2.5).
 | SOP | Covers | Builds on |
 |---|---|---|
 | Receiving a chemical | barcode, SDS check, inventory entry, label, put-away (§3) | new |
-| Metal powder handling | jars, doser loading, glovebox transfers, sieving, the explosion-proof vacuums, no water, Class D response; the alloy families kept apart (aluminium and copper oxide are a thermite pair: [`notes/waste.md`](../notes/waste.md)) | the AlSi10Mg SDS; [`notes/safety.md`](../notes/safety.md); §7's SOPs from powder-doser and digital-alloy-lab |
+| Metal powder handling | jars, doser loading, glovebox transfers, sieving, the explosion-proof vacuums, no water, Class D response; the alloy families kept apart (aluminium and copper oxide are a thermite pair: [`notes/waste.md`](../notes/waste.md)) | the AlSi10Mg SDS; [`notes/safety.md`](../notes/safety.md); §7's SOPs from digital-alloy-lab |
 | The atomizer | charging, the argon chamber, opening after a run, crucible and plate changes, boron-nitride coating in its own hood, the refractory fibre bagged, the IPA sieve wash | AMAZEMET's training; [`notes/atomizer_automation.md`](../notes/atomizer_automation.md) |
 | LPBF, DED and Meltio powder handling | filling, depowdering, sieving, filter changes, inerting | the makers' manuals |
 | Metallography | polishing slurries, ethanol or methanol cleaning, Weck's reagent mixed fresh (about 25 mL a session), the tint etch in the hood, Weck's kept away from IPA and organics | [`r8_store.py`](../r8_store.py) |
@@ -225,8 +228,9 @@ attention" going to extremely hazardous chemicals. Proposed:
    for, and nothing else goes in it.
 4. **Keep people away while robots work with chemicals,** and schedule the chemical steps people would otherwise share
    a room with, as the machining cell already does with its IPA ([`notes/machining.md`](../notes/machining.md)).
-5. **Measure, then add controls.** If monitoring (#469) finds an exposure at half its OSHA limit or ACGIH value, the
-   task gets a better engineering control before anyone reaches for a respirator (#453).
+5. **Measure, then add controls.** If monitoring (#469) finds an exposure at half its OSHA limit or ACGIH value
+   (*ours*, the usual action level), the task gets a better engineering control before anyone reaches for a
+   respirator (#453).
 6. **PPE last,** chosen per task (#452).
 7. **Hygiene:** no food or drink on the floor (#459), hand-washing at the exits and the powder boundary (#462).
 8. **Particularly hazardous substances get §2.8's extra steps,** found automatically from their SDS hazard codes.
@@ -238,7 +242,8 @@ made sure of. OSHA leaves the how to others: its non-mandatory Appendix A now sa
 maintained, monitored and routinely tested for proper performance" (the "60-100 lfm" and "every 3 months" often quoted
 are from the version replaced in 2013, [78 FR 4324](https://www.federalregister.gov/documents/2013/01/22/2013-00788/occupational-exposure-to-hazardous-chemicals-in-laboratories-non-mandatory-appendix-technical)).
 The consensus standards supply the numbers:
-- **NFPA 45 (2024)**, which the fire code brings in for labs: hoods, *including ductless ones*, inspected and tested "when
+- **NFPA 45 (2024)**, the fire standard for labs that use chemicals (it covers any lab unit with more than 4 L of
+  flammable or combustible liquid, as the IPA here is, 1.1.3): hoods, *including ductless ones*, inspected and tested "when
   installed or modified and at least annually thereafter" (7.14.2); a failed test means "immediate suspension of all
   activities inside the hood" (7.14.3); an airflow measuring device on every chemical fume hood (7.8.7.1); a sign or log
   of the last test (7.13.2); 80-120 fpm "generally" contains (A.7.4.7)
@@ -247,7 +252,7 @@ The consensus standards supply the numbers:
   a flow alarm on every hood, calibrated "at least annually" (4.3.3); a tracer-gas test "as installed" (7.2.3.4.7,
   the ASHRAE 110 method); routine tests "at least annually" (7.3.5), a hood more than "10% below the designated average
   face velocity" labelled out of service or restricted; the date of the last test posted on the hood (7.5); a design
-  face velocity of 80-100 fpm, never below 60 (4.3.1).
+  face velocity of 80-100 fpm, and below 60 fpm "not recommended" (4.3.1).
 
 What the design has, and the check each gets (*ours*, to the standards cited). The upkeep model already budgets a
 yearly face-velocity certification by a vendor ([`upkeep.py`](../upkeep.py)); the rest is new:
@@ -265,8 +270,9 @@ yearly face-velocity certification by a vendor ([`upkeep.py`](../upkeep.py)); th
 
 Every check is logged against the device's asset number ([`notes/naming.md`](../notes/naming.md)), and a dated tag on
 each hood shows the last test (NFPA 45 7.13.2; Z9.5 7.5). A remote user sees the same status, and **a hood whose
-monitor is in alarm takes its station out of the job queue**: NFPA 45's "immediate suspension", done by software. **The AirGradient monitors are not part of this:** their particle reading is "an alarm
-for powder escaping", not an exposure measurement ([`notes/airgradient.md`](../notes/airgradient.md)); exposure is
+monitor is in alarm takes its station out of the job queue**: NFPA 45's "immediate suspension", done by software.
+**The AirGradient monitors are not part of this:** their particle reading is "an alarm for powder escaping", not an
+exposure measurement ([`notes/airgradient.md`](../notes/airgradient.md)); exposure is
 #469's.
 
 ### 2.4 Information and training ((e)(3)(iv), (f))
@@ -308,8 +314,8 @@ opinion that leaves out findings unrelated to the exposure ((g)(4)). For this la
 - **Name the clinic** (an occupational-medicine provider near the building, or the university's) and how to reach it
   out of hours.
 - **List the likely triggers:** a metal-powder flash or burn, an acid splash at either hood, resin on skin
-  (sensitization), an oxygen alarm with someone in the room, fume from an opened melt, skin reactions to nickel or
-  cobalt.
+  (sensitization), an oxygen alarm with someone in the room, fume from an opened melt, skin reactions to nickel (in the
+  feedstock, and in the SnowPods' 316L).
 - **Route every incident to the chemical hygiene officer,** who decides whether (g)(1)(iii) applies, and who reports
   to UOSH within 8 hours where R614-1-5 requires it.
 - **Leave surveillance to #469** (which metals, how often) **and respirator medical evaluations to #453.**
@@ -364,9 +370,10 @@ closed records are archived, not deleted.
 
 **Why the plan needs one.** The Lab Standard doesn't ask for an inventory in so many words, but everything around it
 does: hazard communication's written program needs "a list of the hazardous chemicals known to be present"
-(1910.1200(e)(1)(i)); the fire code (the 2024 IFC in Utah since 2026-07-01) can ask with the permit for a Hazardous Materials Management Plan
-and Inventory Statement (§5001.5.1-5001.5.2; [UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/50/hazardous-materials-general-provisions)),
-and the quantity limits per control area decide the building
+(1910.1200(e)(1)(i)); the fire code (the 2024 IFC in Utah since 2026-07-01) can ask with the permit for a Hazardous
+Materials Management Plan and Inventory Statement (§5001.5.1-5001.5.2;
+[UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/50/hazardous-materials-general-provisions)), and the quantity
+limits per control area decide the building
 ([`zoning-and-safety.md` §2](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#2-safety-regulations-who-regulates-what),
 [`small-high-bay.md` §1](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small-high-bay.md#what-changes-when-the-building-is-small));
 Tier II counts the gases; and the SDS library (§4) and labels (§5) are only as good as the list behind them.
@@ -472,8 +479,9 @@ created" (1910.1200(g)(8); in labs, (b)(3)(ii) and 1910.1450(h)(1)(ii)). They "m
   (1910.1200(f)(6)). Stationary process containers may use a sign or batch ticket instead ((f)(7)), and a container
   "intended only for the immediate use" of the person who filled it needs none ((f)(8)). That is the rule in the
   general-industry areas. In the lab-use areas the Lab Standard asks only that incoming labels stay on; labelling every
-  secondary container there as well is the plan's choice, so that the whole floor works one way. OSHA has said as much: a lab under the Lab Standard "does not have a specific labeling
-  requirement for secondary containers" ([2014-11-10](https://www.osha.gov/laws-regs/standardinterpretations/2014-11-10-0)).
+  secondary container there as well is the plan's choice, so that the whole floor works one way. OSHA has said as
+  much: a lab under the Lab Standard "does not have a specific labeling requirement for secondary containers"
+  ([2014-11-10](https://www.osha.gov/laws-regs/standardinterpretations/2014-11-10-0)).
 - **A label may come off only if the container is re-marked at once** ((f)(9)), and it must be "legible, in English, and
   prominently displayed" ((f)(10)).
 - **The 2024 update's deadlines for employers:** workplace labels, the written program and training for *substances*
@@ -495,8 +503,8 @@ created" (1910.1200(g)(8); in labs, (b)(3)(ii) and 1910.1450(h)(1)(ii)). They "m
 **How:** the packaging station's colour printer already does the jars, so GHS's red-framed pictograms cost nothing
 extra there ([`notes/colour_bom.md`](../notes/colour_bom.md): "No new printer is needed for the jars"). Add one
 portable label printer for bottles, vials' racks and cylinders, used at receiving and at the hoods, on polyester
-labels that survive IPA and dilute acids (§9). The label carries human-readable text *and* the code the robots read, so a person never has to trust a camera's
-reading. **Colour is a help, not the label:** the alloy-family code ([`notes/colour_coding.md`](../notes/colour_coding.md))
+labels that survive IPA and dilute acids (§9). The label carries human-readable text *and* the code the robots read,
+so a person never has to trust a camera's reading. **Colour is a help, not the label:** the alloy-family code ([`notes/colour_coding.md`](../notes/colour_coding.md))
 helps sorting, but hazard communication needs the words and pictograms, and a colour-blind reader needs them too.
 
 ## 6. Training by role, and its records
@@ -559,10 +567,11 @@ station or the job, not the person out of the building. Visitors sign the log at
 | The design's own notes: [`notes/safety.md`](../notes/safety.md), [`notes/waste.md`](../notes/waste.md), [`notes/atom_vacuum.md`](../notes/atom_vacuum.md), [`notes/atomizer_automation.md`](../notes/atomizer_automation.md), [`notes/floor_cleaning.md`](../notes/floor_cleaning.md), [`notes/icpms.md`](../notes/icpms.md), [`upkeep.py`](../upkeep.py) | Class D units, showers, O₂ monitors, waste streams, the vacuum procedure, the atomizer cell's rules, spills, the acid station, the upkeep and compliance schedule | §2's SOPs, checks and roles |
 
 **In digital-alloy-lab** (DAL), the SOPs are in open pull requests: the atomizer SOP, consolidated
-([#178](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/178)) and as a checklist ([#253](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253)); powder dispensing ([#187](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/187));
-SEM sample preparation ([#181](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/181)); the vacuum's emptying and powder-disposal procedures
-([#186](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/186)); the safety office's oxygen-detection ruling for the CB 154 inert-gas booth
-([#190](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/190)); and the corrosion set-up on the CubXL ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)).
+([#178](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/178)) and as a checklist ([#253](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253)); powder dispensing
+([#187](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/187)); SEM sample preparation ([#181](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/181)); the vacuum's
+emptying and powder-disposal procedures ([#186](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/186)); the safety office's
+oxygen-detection ruling for the CB 154 inert-gas booth ([#190](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/190)); and the
+corrosion set-up on the CubXL ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)).
 
 **In powder-doser,** nothing on `main` is an SDS or a safety procedure: its `hardware/vendor-files` hold datasheets
 for motors and drivers.
@@ -582,12 +591,14 @@ Sc, Er, Zn, Sn, Al-Li, Al-Sc and Al-Zr). Each comes from its actual supplier at 
   [`a8c4d41`](https://github.com/vertical-cloud-lab/byu-vcl/tree/a8c4d41/facility). Nothing was rendered.
 - **The regulations** were read on eCFR and osha.gov on 2026-12-01. Paragraph references are to 29 CFR 1910.1450 unless
   another rule is named.
-- **The placements** ([`placements/chemical-hygiene-plan.tsv`](placements/chemical-hygiene-plan.tsv)) use two frames:
-  `scene_mm` is PR #318's floor (x along the main aisle, y away from it, the first VLM at the origin, as `setup_lab.py`
-  and `safety_other.py` use it); `small_footprint_ft` is the illustrative 3,000, 6,000 and 10,000 ft² buildings of
+- **The placements** ([`placements/chemical-hygiene-plan.tsv`](placements/chemical-hygiene-plan.tsv)) give each item's
+  frame. `scene_mm` is PR #318's floor in millimetres: +x east along the main aisle, +y north, the origin at
+  Shuttle 1's centre, as `setup_lab.py` and `safety_other.py` use it. `small_footprint_ft` is the illustrative 3,000,
+  6,000 and 10,000 ft² buildings of
   [`small_footprint.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/small_footprint.py)
-  (x east, y north, from the building's south-west corner). Neither frame has walls for the entrances in #318's own
-  scene, so the stations are placed in the building frames; the combining step decides which to draw.
+  in feet: x east, y north, from the building's south-west corner. #318's scene has no walls or doors, so the
+  entrance stations are placed in the building frames, and the combining step decides which to draw. `tray` means on
+  the named tray; `not placed` means the item's station isn't on the floor plan yet.
 - **Not done:**
   - no SDS was fetched for the products the lab lacks (§7's gap list); each comes from its actual supplier at receiving;
   - the training hours and stocktake times are *ours*, not measured;
