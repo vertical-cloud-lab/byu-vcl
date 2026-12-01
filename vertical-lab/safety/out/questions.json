@@ -1,0 +1,1560 @@
+{
+ "what": "The safety batch's questions, merged by subject from safety/out/questions_1.json and questions_2.json (198 questions). Each merged question appears once, under its main audience; 'also' names the others.",
+ "counts": {
+  "EHS": 34,
+  "fire-protection engineer": 6,
+  "fire marshal": 19,
+  "Kardex": 6,
+  "Stäubli": 3,
+  "BYU Facilities": 3,
+  "vendors": 4
+ },
+ "settled_not_asked": [
+  {
+   "id": "q1_009",
+   "question": "Not drawn: a door or a wall anywhere. The people's door is ours, and so are the powder areas' lines. A real building's rooms would move both, and the walks would need re-running.",
+   "topic": "point-of-use",
+   "why": "settled by the batch: the doors are drawn and the walks re-run (point_of_use_batch.py, out/safety_batch.json)"
+  },
+  {
+   "id": "q1_026",
+   "question": "The powder boundary isn't drawn yet. #452 sets it, and the cabinet goes on its clean side. The combining step should fit the cabinet with the same places_check the extinguishers used, clear of docks, lanes and pivot circles.",
+   "topic": "respiratory-protection",
+   "why": "settled by the batch: the cabinet is placed and checked on rack W beside #483's west board (decision 9)"
+  }
+ ],
+ "questions": [
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "lab-standard-scope",
+   "question": "Lab Standard or general industry: is the split right (atomizing, sieving and the metal printers under hazard communication; the doser, resin printing and the PCB line under 1910.1450)? Does 1910.1450's exposure determination and medical consultation reach the powder floor? Would UOSH accept one plan that is also the hazard communication program?",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#486",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_027",
+    "q2_040"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "chemical-hygiene-officer-campus",
+   "question": "If BYU runs the lab: does its plan reach an off-campus building, who is the chemical hygiene officer, and is there a campus chemical inventory and SDS service to feed instead of building one?",
+   "from_topics": [
+    "chemical-hygiene-plan"
+   ],
+   "from_prs": [
+    "#486"
+   ],
+   "source_ids": [
+    "q1_028"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "training-students-remote",
+   "question": "May unpaid students and remote operators be held to the training, with access gated in the job queue? Who is trained enough to clean up glass with powder in it, and does a student need more than the procedure, the vacuum SOP and PPE training?",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "sharps-broken-glass"
+   ],
+   "from_prs": [
+    "#486",
+    "#476"
+   ],
+   "source_ids": [
+    "q1_029",
+    "q2_021"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "nickel-particularly-hazardous",
+   "question": "Should nickel-bearing powders (the feedstock, 316L) count as particularly hazardous substances, though nickel is only 'suspected' (H351)?",
+   "from_topics": [
+    "chemical-hygiene-plan"
+   ],
+   "from_prs": [
+    "#486"
+   ],
+   "source_ids": [
+    "q1_030"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "hoods-face-velocity-ductless",
+   "question": "Hoods: what face velocity and test schedule for the ducted hoods (the fume hood now; the ICP-MS and BN coating hoods later)? Is the ductless hood on tray M, inside a Shuttle and returning its air into it, acceptable at all?",
+   "from_topics": [
+    "chemical-hygiene-plan"
+   ],
+   "from_prs": [
+    "#486"
+   ],
+   "source_ids": [
+    "q1_031"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "exposure-limits",
+   "question": "Which limits does the university hold the lab to: OSHA's PELs, or the lower of the PEL and the ACGIH TLV (aluminium: 5 against 1 mg/m³ respirable)? That decides whether routine sampling is needed.",
+   "from_topics": [
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#487"
+   ],
+   "source_ids": [
+    "q2_039"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "vendors"
+   ],
+   "subject_key": "baseline-exposure-assessment",
+   "question": "The baseline exposure assessment (billed once, #487's, $14,000-25,000): will the university's industrial hygienist do it and the follow-ups, at what charge and with which accredited lab, or does the lab hire a CIH? Which tasks and agents at commissioning (total and respirable dust; Al, Cu, Ni, Cr, Mn; fibres and cristobalite on the insulation jobs; Cr(VI) on stainless)? Do the SDSs' objective data settle Cr(VI), beryllium and lead, or does the CIH want air samples in the first runs?",
+   "from_topics": [
+    "respiratory-protection",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#472",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_013",
+    "q1_023",
+    "q2_041",
+    "q2_044"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "noise-survey",
+   "question": "Noise: a survey of the machining cell, the rePowder and the baths (#487 prices it inside the baseline; #483's earplugs and earmuffs until then). Visitors' hearing protection in the bay only if it measures over 85 dBA.",
+   "from_topics": [
+    "point-of-use",
+    "exposure-monitoring",
+    "visitors"
+   ],
+   "from_prs": [
+    "#483",
+    "#487",
+    "#475"
+   ],
+   "source_ids": [
+    "q1_005"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "respirator-program",
+   "question": "The respirator program: will the university's program enrol staff, student employees, unpaid students and visiting researchers? Is a lab annex enough? Who pays for the evaluations and fit tests (billed once here, #472's, about $380 a year for three wearers)?",
+   "from_topics": [
+    "respiratory-protection",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#472",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_012",
+    "q1_022"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "respirator-required-or-voluntary",
+   "question": "Is the full-face P100 required or voluntary use, now that DAL's SOP asks for it before opening the chamber or handling powder? Can the atomizer SOP's full-face rule step down for the crucible hour once the arms' vacuuming and the settle are measured?",
+   "from_topics": [
+    "respiratory-protection",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#472",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_014",
+    "q2_042"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "papr-hood-apf",
+   "question": "Is a hooded PAPR acceptable in place of the full face for the long tasks, with the maker's APF 1,000 for its hood?",
+   "from_topics": [
+    "respiratory-protection"
+   ],
+   "from_prs": [
+    "#472"
+   ],
+   "source_ids": [
+    "q1_015"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "respirator-medical-p100",
+   "question": "How often should someone wearing a respirator 15-20 h a week be medically re-evaluated? Is the P100 rule (new after each heavy task, otherwise weekly) right for combustible metal fines?",
+   "from_topics": [
+    "respiratory-protection"
+   ],
+   "from_prs": [
+    "#472"
+   ],
+   "source_ids": [
+    "q1_016",
+    "q1_017"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "respirator-wash-and-doffing",
+   "question": "Respirator care and doffing: is a wash sink of its own needed, or wipes at the cabinet and a weekly wash elsewhere? (Settled for #318's floor: the wash station is in PR #344's gowning or control room.) #472 wants the respirator on first and off last; #452's doffing order (No. 32) has no respirator step: which order?",
+   "from_topics": [
+    "respiratory-protection",
+    "point-of-use"
+   ],
+   "from_prs": [
+    "#472",
+    "#483"
+   ],
+   "source_ids": [
+    "q1_018",
+    "q1_025"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "eyewash-at-openings-west-unit",
+   "question": "Emergency water: is a strong-acid hazard at the Shuttles' openings really avoided by the vial rule? Is the west G1902 wanted, or the cheaper G1760 eye/face wash? Are floor drains wanted under the showers, and where do they go (#379 asked this too)?",
+   "from_topics": [
+    "point-of-use",
+    "safety (#379)"
+   ],
+   "from_prs": [
+    "#483",
+    "#379"
+   ],
+   "source_ids": [
+    "q1_000",
+    "q1_001",
+    "q1_004"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "hand-sinks-water",
+   "question": "Hand-wash sinks: may a hand sink tee off the emergency tempered water, or must the emergency loop serve emergency fixtures alone? Settled for now: separate, each sink on its own 4 gal heater, and #483's 120 gal heater sized for the emergency units only, as #483 has it; is that sizing right (with a plumber)? Is #483's 14 x 10 in knee-valve bowl at the powder boundary big enough for the SDS's 'hands and face', or should it be #473's 21 x 20 in? A sink at every everyday exit, or the powder boundary only? Paper towels only, and into which bin if they show powder?",
+   "from_topics": [
+    "hand-wash-sinks",
+    "point-of-use",
+    "the merge"
+   ],
+   "from_prs": [
+    "#473",
+    "#483",
+    "-"
+   ],
+   "source_ids": [
+    "q2_000",
+    "q2_003",
+    "q2_005"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "fr-antistatic-garments",
+   "question": "Powder garments, after the hazard assessment: FR and antistatic coveralls (Portwest UFR21), the lab's AS10 antistatic coats (not FR), or an NFPA 2112 lab coat (not rated antistatic)? A coverall comes off slower than No. 32's front-stud coat.",
+   "from_topics": [
+    "point-of-use"
+   ],
+   "from_prs": [
+    "#483"
+   ],
+   "source_ids": [
+    "q1_002",
+    "q1_010"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "conductive-floor",
+   "question": "Floors: does Utah's R614-4-1 (conductive floors and footwear 'in the processing of metal powders') cover the whole floor or only the powder areas, and does a static-dissipative floor meet it? Will a bare slab under 10^8 ohm do? (The floor is listed as an option: $8,000-21,000 powder side, $22,000-56,000 whole floor.)",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#486",
+    "#485"
+   ],
+   "source_ids": [
+    "q1_033",
+    "q1_103"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "bonding-trays-limits-conductors",
+   "question": "Bonding, for the dust hazard analysis: is a Shuttle tray 'movable process equipment' that must be bonded before use, and is a lift-mounted shoe on a tray strip read at 1 ohm acceptable? 1 ohm on machine readings, or NFPA 77's 10 ohm and 1 megohm? May static grounds use the equipment grounding conductor (the CombiTac's PE, the lift's PE), or dedicated conductors? Who may do the yearly bond, footwear and floor tests, and what records?",
+   "from_topics": [
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#485"
+   ],
+   "source_ids": [
+    "q1_098",
+    "q1_101",
+    "q1_102",
+    "q1_106"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "powder-containers-mie",
+   "question": "Must every aluminium container be conductive and covered (NFPA 484 (2015) 12.4.1.4), which would rule out the glass jars? Should the lab's own cuts and the atomizer's filter fines be MIE-tested (the 30 mJ line decides the bonding rules)?",
+   "from_topics": [
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#485"
+   ],
+   "source_ids": [
+    "q1_099",
+    "q1_100"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "spark-resistant-tools-static-materials",
+   "question": "Tools and materials: stainless spatulas for aluminium, or every hand tool spark-resistant? ESD-grade printed parts at the doser? Static-dissipative cut gloves? Do plastisol-coated jars charge differently from bare glass? Is about 25 % RH acceptable in the powder room, and an ionizer at the doser's balance?",
+   "from_topics": [
+    "powder-grounding-bonding",
+    "sharps-broken-glass"
+   ],
+   "from_prs": [
+    "#485",
+    "#476"
+   ],
+   "source_ids": [
+    "q1_104",
+    "q1_105",
+    "q2_018"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "unit3-shoes-plates",
+   "question": "Floor cleaning: sprung shoes on unit 3 would need plates at its 45 spots; a DHA and cost question.",
+   "from_topics": [
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#485"
+   ],
+   "source_ids": [
+    "q1_112"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "lockout-tray-isolation",
+   "question": "Lockout on a tray: is P1, the UPS's output switch with the battery still charged inside, an acceptable energy-isolating device? Once a tray is on Kardex's cart, may its CombiTac plug count as 'cord and plug' so P1 is its only lock?",
+   "from_topics": [
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#474"
+   ],
+   "source_ids": [
+    "q1_038",
+    "q1_039"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "Kardex"
+   ],
+   "subject_key": "shuttle-confined-space",
+   "question": "Inside a Shuttle: is a unit with inert-gas suppression a permit-required confined space (1910.146), for a technician on a ladder or the extractor, or for a jar broken in the column? Who may enter: Kardex's technicians only, or trained staff too, with the suppression locked out?",
+   "from_topics": [
+    "lockout-tagout",
+    "working-at-height",
+    "sharps-broken-glass"
+   ],
+   "from_prs": [
+    "#474",
+    "#484",
+    "#476"
+   ],
+   "source_ids": [
+    "q1_040",
+    "q1_054",
+    "q2_019"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "minor-servicing-remote-notice",
+   "question": "Which tasks at the opening are minor servicing under (a)(2)(ii) (a tipped jar, a sieve swap, a window wipe), done under the light curtain and safety-rated stops? Is a dashboard and on-call post enough notice to remote operators under (c)(9), and who may remove an absent person's lock in a lab that runs round the clock?",
+   "from_topics": [
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#474"
+   ],
+   "source_ids": [
+    "q1_041",
+    "q1_042"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "epo-scope",
+   "question": "Which loads should the EPO cut (the rePowder mid-melt, a MIDI build, a Shuttle mid-move, the glovebox's purge each react differently), and should it also close the argon? Is the floor round an emergency shower an indoor wet location under NEC 210.8(B) (settled for now: a splash shield between the hood's shower and charger 1)?",
+   "from_topics": [
+    "electrical-safety"
+   ],
+   "from_prs": [
+    "#481"
+   ],
+   "source_ids": [
+    "q2_050",
+    "q2_048"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "tray-ups-floating-earth",
+   "question": "An active tray's electronics run from its UPS while unplugged, so their earth floats in transit: #485 left this to the electrical topic (#466), and electrical-safety.md doesn't mention it. Is a floating earth on a tray in transit acceptable?",
+   "from_topics": [
+    "powder-grounding-bonding",
+    "electrical-safety"
+   ],
+   "from_prs": [
+    "#485",
+    "#481"
+   ],
+   "source_ids": [
+    "q1_110"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "working-at-height-rules",
+   "question": "Ceiling work: is the lift's footprint plus 3 m enough as a drop zone for work 9-11 m up with tethered tools, and should it grow over open powder? Guardrails only in a scissor, or clip in? Is a second person at the ground controls enough for rescue, or do the roof ladder and the units' insides need a kit and a drill? MEWP training every 3 years and a yearly harness check, for a lift rented a week or two a year?",
+   "from_topics": [
+    "working-at-height"
+   ],
+   "from_prs": [
+    "#484"
+   ],
+   "source_ids": [
+    "q1_055",
+    "q1_056",
+    "q1_057",
+    "q1_058"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "powder-glass-cleanup",
+   "question": "Dropped powder and glass: is every dropped jar of Al-family powder a call to RMS ('any visible layer'), or may trained staff clean up below an agreed amount and report? Scoop and natural-bristle brush (NFPA 484 11.5.1) alongside the SOP's 'never sweep', and a Group E vacuum on residue with glass slivers? May the powder-glass can (bag in a 1 gal steel can, lid set on) wait by the family's pail? Clean blades: biohazard stream, chemical pickup or trash?",
+   "from_topics": [
+    "sharps-broken-glass"
+   ],
+   "from_prs": [
+    "#476"
+   ],
+   "source_ids": [
+    "q2_014",
+    "q2_017",
+    "q2_015",
+    "q2_016"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "lab-fridge",
+   "question": "The lab fridge: must every new lab fridge be flammable-rated even when nothing flammable is planned for it? Would the College permit a flammable in it?",
+   "from_topics": [
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#479"
+   ],
+   "source_ids": [
+    "q1_089"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "food-rule",
+   "question": "Where the food rule ends: may closed drinks be kept in a walled-off control room entered after de-gowning, or is the break room the only place?",
+   "from_topics": [
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#479"
+   ],
+   "source_ids": [
+    "q1_091"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "byu-cabinet-rule",
+   "question": "For BYU Risk Management: do the closed in-use vessels outside the cabinets (the sieve cell's few hundred mL, the machining cell's two 0.7 L vessels, the EDM's 65 mL jar) need the College's permission under its cabinet rule?",
+   "from_topics": [
+    "flammable-corrosive-storage"
+   ],
+   "from_prs": [
+    "#482"
+   ],
+   "source_ids": [
+    "q1_076"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "fire-blankets-burns-first-aid",
+   "question": "Fire blankets and burns: blankets at the hot stations (settled: on the B570 posts, superseding #483's 'no fire blankets'), or stop, drop and roll? Is a cold, untempered hand spray on the hood's G1902 supply acceptable, and is the one water outlet 2.3-2.8 m from the DED far enough? How many people need first-aid training, which kit class per station, and does a fire watch mean hot work always needs two people?",
+   "from_topics": [
+    "fire-blanket-burn-kit",
+    "point-of-use"
+   ],
+   "from_prs": [
+    "#478",
+    "#483"
+   ],
+   "source_ids": [
+    "q2_059",
+    "q2_060",
+    "q2_061"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "visitors-policy",
+   "question": "Visitors: may they stand in the railed bay while the robots run (no lane, a forbidden zone), or must the robots stop (R15.08)? Conductive shoe covers (settled for now), heel grounders, or nothing? Minors: age and ratio? Is the escort's paper log enough to account for visitors at the assembly point?",
+   "from_topics": [
+    "visitors",
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#475",
+    "#485"
+   ],
+   "source_ids": [
+    "q2_034",
+    "q2_036",
+    "q2_037",
+    "q2_038"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "EHS",
+   "also": [],
+   "subject_key": "exit-camera-privacy",
+   "question": "Campus policy: may cameras that see people at the exits be used, privately, for emergencies? Who may view them?",
+   "from_topics": [
+    "egress-and-emergency-info"
+   ],
+   "from_prs": [
+    "#477"
+   ],
+   "source_ids": [
+    "q2_031"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "area-classification",
+   "question": "Area classification (with the dust hazard analysis): which areas are Class II Division 1 or 2, and is any area Class I Division 2 Group B for hydrogen? Is a Shuttle's interior classified once exhaust is drawn from its trays (the CombiTac, the dock's sensors, the flow switch)? Is the electrical bay acceptable in the powder stations' room if it is unclassified? Must a PAPR there be intrinsically safe, and where may its batteries charge? Is the lab fridge, now in the chemical corner at (410, -10720), outside any classified area, and how often should its coils be cleaned?",
+   "from_topics": [
+    "respiratory-protection",
+    "cold-storage-and-food",
+    "electrical-safety",
+    "exhausted-enclosures-combitac-exhaust",
+    "hydrogen-detection"
+   ],
+   "from_prs": [
+    "#472",
+    "#479",
+    "#481",
+    "#480",
+    "#471"
+   ],
+   "source_ids": [
+    "q1_019",
+    "q1_090",
+    "q2_051",
+    "q2_067",
+    "q2_008"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "sprinklers-over-vlms",
+   "question": "Sprinklers over the Shuttles: may heads be left out over enclosed steel units (a head over the middle of a roof, up to 1.82 m above it, can't be reached from the floor or a lift)? Does ESFR's 36 in apply to a closed VLM as to open storage (the 9.15 m units meet it either way; it decides PR #344's 13-unit array)? Does a break room built inside a 36 ft ESFR building need heads under its lid?",
+   "from_topics": [
+    "working-at-height",
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#484",
+    "#479"
+   ],
+   "source_ids": [
+    "q1_059",
+    "q1_060",
+    "q1_092"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [
+    "fire marshal",
+    "Kardex"
+   ],
+   "subject_key": "suppression-lockout",
+   "question": "The Shuttles' suppression in maintenance: how is it locked out (a supervised valve, a trouble signal, a fire watch), and does that differ for nitrogen and argon?",
+   "from_topics": [
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#474"
+   ],
+   "source_ids": [
+    "q1_043"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [
+    "fire marshal",
+    "Kardex"
+   ],
+   "subject_key": "hydrogen-setpoints-actions",
+   "question": "Hydrogen: are 10 % and 25 % of the LEL the right setpoints, with full exhaust and the Shuttle's water off at 10 %, power cut from outside the unit and evacuation at 25 %? Should a Shuttle holding powder trays and chilled water be treated as an enclosure needing its own vent and detection, given that the trays' UPSs keep them live after a power cut?",
+   "from_topics": [
+    "hydrogen-detection"
+   ],
+   "from_prs": [
+    "#471"
+   ],
+   "source_ids": [
+    "q2_007",
+    "q2_010"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [
+    "fire marshal"
+   ],
+   "subject_key": "explosion-isolation",
+   "question": "Does a wet collector still need the DN100 passive flap valve on its inlet, or a chemical barrier? Is one valve on the header enough for all the powder branches (six downcomers, the hand-weighing enclosure, the sieving cell)?",
+   "from_topics": [
+    "exhausted-enclosures-combitac-exhaust"
+   ],
+   "from_prs": [
+    "#480"
+   ],
+   "source_ids": [
+    "q2_065"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire-protection engineer",
+   "also": [],
+   "subject_key": "signals-distinct",
+   "question": "Five signals on one floor: #477's fire-alarm horn/strobes (4), #471's amber hydrogen horn/strobes (2 inside, 2 outside), the eight PureAire O2 strobes, #483's three shower flow alarms and #475's tour beacon. Are their colours and tones distinct enough (IFC 916.8 asks it of hydrogen)?",
+   "from_topics": [
+    "egress-and-emergency-info",
+    "hydrogen-detection",
+    "point-of-use",
+    "visitors",
+    "the merge"
+   ],
+   "from_prs": [
+    "#477",
+    "#471",
+    "#483",
+    "#475",
+    "-"
+   ],
+   "source_ids": [],
+   "note": "from the merge (decision 3), not a doc's question list"
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS"
+   ],
+   "subject_key": "occupancy-control-areas",
+   "question": "Occupancy and control areas: is the lab floor F-1, B (a higher-education lab under IFC chapter 38, sprinklered throughout, NFPA 45 per 100 ft²) or S-1? Which occupant load factor? One control area holding the powder, the IPA and the acids, or more? Which NFPA 45 edition does Utah call up? Does a 3,000 ft² version need a second exit?",
+   "from_topics": [
+    "flammable-corrosive-storage",
+    "cold-storage-and-food",
+    "egress-and-emergency-info"
+   ],
+   "from_prs": [
+    "#482",
+    "#479",
+    "#477"
+   ],
+   "source_ids": [
+    "q1_068",
+    "q1_073",
+    "q1_094",
+    "q2_022"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "permits",
+   "question": "Permits, in one application if possible: the operational permit for Class I liquids, the hazardous-materials permits and management plan; compressed gases (our reading: none for the inert cylinders, the 180 L dewar or a 1,500 L tank outside; one for an argon-blend forming gas); and the hot work program permit (IFC 105.5.25 item 6), so the lab signs its own, and who may authorize them.",
+   "from_topics": [
+    "flammable-corrosive-storage",
+    "gas-cylinders",
+    "fire-blanket-burn-kit"
+   ],
+   "from_prs": [
+    "#482",
+    "#470",
+    "#478"
+   ],
+   "source_ids": [
+    "q1_074",
+    "q1_079",
+    "q2_055"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "hmis-sds-mixtures",
+   "question": "Will a hazardous materials inventory statement produced live from the inventory, by control area, satisfy the permit, and how often updated? Do mixtures made on site (atomized lots, doser charges) count by their main component? SDS stations at the entrances and a printed set for the fire department, or a paper cabinet too? Is a jar or two of SAC305 paste worth listing?",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#486",
+    "#479"
+   ],
+   "source_ids": [
+    "q1_034",
+    "q1_035",
+    "q1_036",
+    "q1_093"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS",
+    "Kardex"
+   ],
+   "subject_key": "powder-in-shuttles",
+   "question": "Powder and liquids inside the Shuttles: does a tray of powder jars count as storage in that control area, and toward a cabinet's allowance if the tray is enclosed? Who sets the powder each exhausted tray may hold against the 25 lb open-use limit? Would you accept a capped 20 mL vial of 1 M nitric acid in a tray, the Form Wash's IPA on tray G, and a 2 m³ helium cylinder on tray M (its restraint, size limit and sensor)?",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "exhausted-enclosures-combitac-exhaust",
+    "flammable-corrosive-storage",
+    "gas-cylinders"
+   ],
+   "from_prs": [
+    "#486",
+    "#480",
+    "#482",
+    "#470"
+   ],
+   "source_ids": [
+    "q1_037",
+    "q2_069",
+    "q1_069",
+    "q1_077",
+    "q1_082"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "flammable-storage-details",
+   "question": "Flammable storage: does 5003.9.8's 0.5 gal / 5 lb threshold apply container by container (a 1 L bottle of Weck's beside a 5 gal acid-waste container)? Vent the flammable cabinets at all, and does the hood's duct count as a safe location outdoors (NFPA 30 9.5)? Reagent IPA in 4 L glass (9.4.3.4), or metal? For the city: does a Provo M1 site's 25 ft setback reach a 45 gal cabinet indoors?",
+   "from_topics": [
+    "flammable-corrosive-storage"
+   ],
+   "from_prs": [
+    "#482"
+   ],
+   "source_ids": [
+    "q1_070",
+    "q1_071",
+    "q1_072",
+    "q1_075"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS",
+    "Kardex"
+   ],
+   "subject_key": "oxygen-detection",
+   "question": "Oxygen: what do the manifold, the nitrogen generator and the 180 L dewar need, and who rules (CB 154's booth was ruled to need none with two cylinders)? Is an O2 alarm acceptable in place of mechanical ventilation for the bank and the dewar (IFC 5307.2.1), on standby power and monitored round the clock, with low-level exhaust in a small plant room? Is a sensor wanted inside Shuttle 2, at its service door ($2,500 in the bill, for tray M's helium)?",
+   "from_topics": [
+    "chemical-hygiene-plan",
+    "gas-cylinders",
+    "working-at-height",
+    "safety (#379)"
+   ],
+   "from_prs": [
+    "#486",
+    "#470",
+    "#484",
+    "#379"
+   ],
+   "source_ids": [
+    "q1_032",
+    "q1_080",
+    "q1_067"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "forming-gas",
+   "question": "Forming gas: is 5 % H2 in nitrogen accepted as non-flammable, and would a single argon-balance cylinder be a flammable gas for the permit and the inventory, needing a gas cabinet or exhausted enclosure (conditional in the bill: $2,695 and a $349 detector)?",
+   "from_topics": [
+    "gas-cylinders",
+    "hydrogen-detection"
+   ],
+   "from_prs": [
+    "#470",
+    "#471"
+   ],
+   "source_ids": [
+    "q1_078",
+    "q2_012"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "cylinders",
+   "question": "Cylinders: may restraints be fixed to pallet-rack uprights, or only to walls or slab-anchored stands, and two per cylinder? Is a taped keep-out in the robots' map enough to protect the bank, or a physical barrier? May the reserve cylinders live on the argon pad outside? Do the gas lines need seismic bracing and flexible connections at the Shuttles, and is the bank's stand designed to the IBC's seismic rules (5003.9.9)? May the argon emergency shut-off ever be padlocked, or must lockout be at P3's valves?",
+   "from_topics": [
+    "gas-cylinders",
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#470",
+    "#474"
+   ],
+   "source_ids": [
+    "q1_081",
+    "q1_085",
+    "q1_083",
+    "q1_084",
+    "q1_045"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "hydrogen-detection",
+   "question": "Is hydrogen detection required here, or voluntary (through the DHA, for the Shuttles, or for an H-2/H-3 powder room); if voluntary, may it send a supervisory signal? Which sensors and listings at the roof and inside the Shuttles (catalytic bead, MPS or electrochemical; UL 2075 or FM 6320)? Remote calibration through a tube or sample draw at 36 ft, and what bump-test and calibration intervals?",
+   "from_topics": [
+    "hydrogen-detection",
+    "working-at-height"
+   ],
+   "from_prs": [
+    "#471",
+    "#484"
+   ],
+   "source_ids": [
+    "q2_006",
+    "q2_008",
+    "q1_061",
+    "q2_009"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS"
+   ],
+   "subject_key": "pre-plan",
+   "question": "The pre-plan and what is at the door: what goes in the key box and the pre-plan; where the assembly point, key box and NFPA 704 placards go, and the 704 numbers (with W); a metal-powder fire with no water; an annunciator or readouts for hydrogen and how responders check for it before re-entry; and what to say about water on a lithium-ion fire beside aluminium powder (the chargers, a MiR carrying jars, the UPSs in the Shuttles).",
+   "from_topics": [
+    "point-of-use",
+    "egress-and-emergency-info",
+    "hydrogen-detection",
+    "electrical-safety"
+   ],
+   "from_prs": [
+    "#483",
+    "#477",
+    "#471",
+    "#481"
+   ],
+   "source_ids": [
+    "q1_003",
+    "q2_029",
+    "q2_013",
+    "q2_049"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "Kardex"
+   ],
+   "subject_key": "robots-and-alarm",
+   "question": "Robots and the alarm: is a 3.0 m aisle shared by robots acceptable as an exit route if they never stop in it and leave it on alarm? Robots in the fire-alarm sequence, or simply stopped? Pull stations (not required, as read) that also trigger the robots' and Shuttles' safe states? Should an alarm return a presented tray and close the shutter, or freeze everything, and does it change when the column's own detection or suppression trips?",
+   "from_topics": [
+    "egress-and-emergency-info"
+   ],
+   "from_prs": [
+    "#477"
+   ],
+   "source_ids": [
+    "q2_024",
+    "q2_027",
+    "q2_025"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "egress-lighting-plans-dispatch",
+   "question": "Battery emergency lighting or generator-fed (NEC 700), and must the alarm switch lights on where occupancy sensors control them? Does IFC 403-405 require a written fire safety and evacuation plan or drills? Which dispatch centre serves the address, and what 10-digit number should a remote caller use? With a standby generator, what labelling at panels fed through the transfer switch, and may lockout be downstream of it?",
+   "from_topics": [
+    "egress-and-emergency-info",
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#477",
+    "#474"
+   ],
+   "source_ids": [
+    "q2_026",
+    "q2_028",
+    "q2_030",
+    "q1_044"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "powder-room-h",
+   "question": "If the powder room (PR #344) is H-2 or H-3: two exit access doors for 1,008 ft²? Does 5004.9's emergency alarm apply, and does a pull station meet it? May visitors enter it, and does the bay count toward its occupant load? How close to its door may a sink and its splash be, and may the sink's pipes run in its wall?",
+   "from_topics": [
+    "egress-and-emergency-info",
+    "visitors",
+    "hand-wash-sinks"
+   ],
+   "from_prs": [
+    "#477",
+    "#475",
+    "#473"
+   ],
+   "source_ids": [
+    "q2_023",
+    "q2_035",
+    "q2_001"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "gallery",
+   "question": "The gallery (its glazing now in rack W's bay 0): is the west wall a fire barrier, so the glazing must be fire-rated ($26,000-53,000 instead of $8,000-14,000), and how large may it be? Is its occupant load standing space or part of the offices, how many exits, and does it stay Group B?",
+   "from_topics": [
+    "visitors"
+   ],
+   "from_prs": [
+    "#475"
+   ],
+   "source_ids": [
+    "q2_032",
+    "q2_033"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS",
+    "fire-protection engineer"
+   ],
+   "subject_key": "dust-collection",
+   "question": "Dust collection: are the tray enclosures and their 2 in branches a dust collection system under IFC 2203 and NFPA 484, with velocity and cleanout rules inside the VLM? A wet collector listed for aluminium indoors, or outside (the bill has it outside), and which listing? If indoors, what venting, hydrogen detection and return-air monitoring? Do a recirculating HEPA balance enclosure or the ductless hood on tray M count as indoor dry collectors? Does the dock's face seal and sliding joint fall under the 18 in flexible-hose rule? May the fume system carry the furnace vent, resin, IPA and flux together, and how high its stack? Does the powder fan need standby power if the lab is F-1 with control areas?",
+   "from_topics": [
+    "exhausted-enclosures-combitac-exhaust",
+    "hydrogen-detection",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#480",
+    "#471",
+    "#487"
+   ],
+   "source_ids": [
+    "q2_063",
+    "q2_064",
+    "q2_011",
+    "q2_045",
+    "q2_068",
+    "q2_066",
+    "q2_070",
+    "q2_071"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS"
+   ],
+   "subject_key": "dust-alarm",
+   "question": "May a dust alarm (the AirGradients) stay a process alarm on the dashboard, or must any dust signal reach the fire alarm panel? May an unlisted monitor stand beside a classified area?",
+   "from_topics": [
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#487"
+   ],
+   "source_ids": [
+    "q2_043"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "EHS"
+   ],
+   "subject_key": "hot-work",
+   "question": "Hot work in a powder building: allowed at all, and on what terms (how clean, how far the powder goes, the collector and the Shuttles' suppression)? How far beyond 35 ft above and around the 30 ft Shuttles, and must powder trays leave a unit first? Are the induction melt, the 650 °C furnace and quench, and the printers process equipment outside NFPA 51B? For a melt breach, a dry-sand tray under the chamber door, and are the rePowder's bonded floor plates an acceptable surface for molten metal?",
+   "from_topics": [
+    "fire-blanket-burn-kit"
+   ],
+   "from_prs": [
+    "#478"
+   ],
+   "source_ids": [
+    "q2_056",
+    "q2_057",
+    "q2_058",
+    "q2_062"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [],
+   "subject_key": "chips-mir-charging-lift",
+   "question": "Must alcohol-damp Al and Cu chips stand in covered steel bins, and for how long? Is a MiR250 a powered industrial truck under IFC 309 (the bill adds a fourth ABC unit for the chargers, decision 7)? Any limit on where an electric lift parks and charges, relative to the powder room and the argon users?",
+   "from_topics": [
+    "sharps-broken-glass",
+    "electrical-safety",
+    "working-at-height"
+   ],
+   "from_prs": [
+    "#476",
+    "#481",
+    "#484"
+   ],
+   "source_ids": [
+    "q2_020",
+    "q2_047",
+    "q1_062"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "fire marshal",
+   "also": [
+    "fire-protection engineer"
+   ],
+   "subject_key": "respirators-at-boundary",
+   "question": "May respirators and spare filters be kept inside the powder room, and do PAPR batteries and alcohol wipes in the cabinet change what may stand at the powder boundary?",
+   "from_topics": [
+    "respiratory-protection"
+   ],
+   "from_prs": [
+    "#472"
+   ],
+   "source_ids": [
+    "q1_020",
+    "q1_021"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-lockout",
+   "question": "Lockout: does the main switch lock in OFF with an auxiliary contact, and where are the drive cabinet and main switch on a 9.15 m Shuttle (served from inside or only from a lift)? How is the lift parked or blocked for entry; is it counterweighted? Which lockout does the suppression offer? What is Kardex's own lockout procedure (ask before the order)? May anyone but Kardex's technicians enter the column?",
+   "from_topics": [
+    "lockout-tagout",
+    "electrical-safety",
+    "sharps-broken-glass"
+   ],
+   "from_prs": [
+    "#474",
+    "#481",
+    "#476"
+   ],
+   "source_ids": [
+    "q1_046",
+    "q2_054",
+    "q1_047",
+    "q1_048",
+    "q1_049",
+    "q2_019"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-service-access",
+   "question": "Service access (Kardex and Modula, in writing, before the order): how does a technician reach the drive, belts, sensors and the column's top on a 9.15 m unit; a lift outside, how much floor, rated anchors; what in-unit fire protection needs at height? The clear floor at each Shuttle's swinging service panel is not clear on #318's floor (the sieving cell stands west of Shuttle 1, the Aconity east of Shuttle 2): how much does the panel need, and can it swing into the 800 mm gap between the units?",
+   "from_topics": [
+    "working-at-height",
+    "the merge"
+   ],
+   "from_prs": [
+    "#484",
+    "-"
+   ],
+   "source_ids": [
+    "q1_063",
+    "q1_064",
+    "q1_065"
+   ],
+   "note": "decision 14"
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-detection-venting",
+   "question": "Detection and venting: the aspirating detector's test points at the floor; an O2 sensor inside at the service door; a roof penetration for a hydrogen sample pipe (one pipe could serve the aspirating smoke detection too) and a top vent and fan on each unit (the trays' heat already needs 460-790 m³/h a unit).",
+   "from_topics": [
+    "working-at-height",
+    "gas-cylinders",
+    "hydrogen-detection"
+   ],
+   "from_prs": [
+    "#484",
+    "#470",
+    "#471"
+   ],
+   "source_ids": [
+    "q1_066",
+    "q1_088",
+    "q2_074",
+    "q2_075"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-grounding-dock",
+   "question": "Grounding and the exhaust dock: may shoes be fitted to a Shuttle's lift, and is the lift earthed through its supply cable? Are a tray's bearing surfaces bare metal or coated? A second window (Ø64 mm and two rod holes) in each slot's side wall for the duct dock?",
+   "from_topics": [
+    "powder-grounding-bonding",
+    "exhausted-enclosures-combitac-exhaust"
+   ],
+   "from_prs": [
+    "#485",
+    "#480"
+   ],
+   "source_ids": [
+    "q1_107",
+    "q1_108",
+    "q2_083"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-drops-alarm",
+   "question": "Drops and alarms: how rare is a dropped jar with pocketed racks and the height check? Does a powder cloud in a unit trip the aspirating detection and so the suppression (with Fike)? On an alarm from the column's own detector, should a tray move at all, and what do the shutter and the extractor do when power fails?",
+   "from_topics": [
+    "sharps-broken-glass",
+    "egress-and-emergency-info"
+   ],
+   "from_prs": [
+    "#476",
+    "#477"
+   ],
+   "source_ids": [
+    "q2_077",
+    "q2_078",
+    "q2_080",
+    "q2_025"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Kardex",
+   "also": [],
+   "subject_key": "kardex-liquids-sound",
+   "question": "Liquids in a tray: may the Form Wash's IPA and a capped acid vial ride in a unit designed as it is? And a sound level at 1 m in the quote.",
+   "from_topics": [
+    "flammable-corrosive-storage",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#482",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_077",
+    "q2_081"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "Stäubli",
+   "also": [],
+   "subject_key": "staubli-exhaust-module",
+   "question": "No CombiTac module carries exhaust (largest bore 8 mm; the large bores are single couplings): confirm, and whether a 2 in duct nose may sit in the slot's side wall beside the CombiTac frame.",
+   "from_topics": [
+    "exhausted-enclosures-combitac-exhaust"
+   ],
+   "from_prs": [
+    "#480"
+   ],
+   "source_ids": [],
+   "note": "from exhausted-enclosures-combitac-exhaust.md's text, not its question list"
+  },
+  {
+   "audience": "Stäubli",
+   "also": [],
+   "subject_key": "staubli-bond-loop",
+   "question": "May the CombiTac's two spare poles carry a bond loop that proves the tray body's bond through the coupling, and what is the PE contact's resistance as a static ground path?",
+   "from_topics": [
+    "powder-grounding-bonding"
+   ],
+   "from_prs": [
+    "#485"
+   ],
+   "source_ids": [],
+   "note": "from powder-grounding-bonding.md's text ('Stäubli and the electrician must agree')"
+  },
+  {
+   "audience": "Stäubli",
+   "also": [],
+   "subject_key": "staubli-classified",
+   "question": "If a Shuttle's interior is classified (Class II) once trays are exhausted, which CombiTac modules are rated for it?",
+   "from_topics": [
+    "exhausted-enclosures-combitac-exhaust",
+    "the merge"
+   ],
+   "from_prs": [
+    "#480",
+    "-"
+   ],
+   "source_ids": [],
+   "note": "follows from q2_067"
+  },
+  {
+   "audience": "BYU Facilities",
+   "also": [],
+   "subject_key": "plumbing",
+   "question": "Plumbing: tempered water at 20 gpm to three G1902s and two drench hoses, three floor drains, the 120 gal 140 °F heater (480 V three-phase, about 25 A) for the emergency units only; each hand sink's own cold branch, drain and 4 gal heater, and the tempered feed to the door sink's drench hose (unpriced). Can S1 back onto the restroom core's wet wall? Where the slab can't be cut, will the plumbing official accept a gray-water pump and an air admittance valve? The break room's and the respirator wash sink's drains (PR #344).",
+   "from_topics": [
+    "point-of-use",
+    "hand-wash-sinks",
+    "cold-storage-and-food",
+    "respiratory-protection",
+    "the merge"
+   ],
+   "from_prs": [
+    "#483",
+    "#473",
+    "#479",
+    "#472",
+    "-"
+   ],
+   "source_ids": [
+    "q1_006",
+    "q2_072",
+    "q2_004",
+    "q1_097",
+    "q1_024"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "BYU Facilities",
+   "also": [],
+   "subject_key": "exit-doors",
+   "question": "Two 36 in exterior exit doors cut into the west and east walls at the aisle's ends (#477, in racking bays opened for them): a quote. The visitors' door is the people's door.",
+   "from_topics": [
+    "egress-and-emergency-info",
+    "the merge"
+   ],
+   "from_prs": [
+    "#477",
+    "-"
+   ],
+   "source_ids": [],
+   "note": "b050 is quote-needed"
+  },
+  {
+   "audience": "BYU Facilities",
+   "also": [],
+   "subject_key": "ada-arc-flash-noise-break-room",
+   "question": "Is the lab floor an ADA 'employee work area' (203.9), or must one sink per room meet 606 (why S1 has a sensor faucet)? Who does the arc-flash study and owns its labels, and does our feeder change the landlord's labels? For the city: would a conditional use need a noise study for the roof fans, the collector and chillers at night? A break room built as a room in the high bay (PR #344): walls, door, lid, light, a sprinkler head.",
+   "from_topics": [
+    "hand-wash-sinks",
+    "electrical-safety",
+    "exposure-monitoring",
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#473",
+    "#481",
+    "#487",
+    "#479"
+   ],
+   "source_ids": [
+    "q2_002",
+    "q2_052",
+    "q2_046",
+    "q1_096"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "vendors",
+   "also": [],
+   "subject_key": "mir",
+   "question": "MiR: the 1 m hazard-zone marking where two docks share floor and speed and sound zones at the crossing; the blue spot light's input range against 48 V; a padlockable cover for the battery lever; a bare-metal bond point MiR approves on the anodized top plate; evacuation zones and a fire-alarm input in today's Fleet.",
+   "from_topics": [
+    "point-of-use",
+    "lockout-tagout",
+    "powder-grounding-bonding",
+    "egress-and-emergency-info"
+   ],
+   "from_prs": [
+    "#483",
+    "#474",
+    "#485",
+    "#477"
+   ],
+   "source_ids": [
+    "q1_007",
+    "q1_011",
+    "q1_050",
+    "q1_109",
+    "q2_079"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "vendors",
+   "also": [],
+   "subject_key": "machine-makers",
+   "question": "Machine makers: FANUC's EDM breaker locks and its discharge time; the Aconity's, InssTek DED's and Haas's main switches take a padlock; each closes its argon or forming gas on a hydrogen alarm where it can; Meltio a house-argon inlet; Malvern's Aero S extraction flow and the SnowPods' exhaust; every maker's sound level at 1 m in the quote.",
+   "from_topics": [
+    "lockout-tagout",
+    "hydrogen-detection",
+    "gas-cylinders",
+    "exhausted-enclosures-combitac-exhaust",
+    "exposure-monitoring"
+   ],
+   "from_prs": [
+    "#474",
+    "#471",
+    "#470",
+    "#480",
+    "#487"
+   ],
+   "source_ids": [
+    "q1_051",
+    "q1_052",
+    "q2_076",
+    "q1_087",
+    "q2_084",
+    "q2_081"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "vendors",
+   "also": [],
+   "subject_key": "gases-agents-ups",
+   "question": "Inert: may the PureLab's purifier regenerate with 5 % H2 in nitrogen (or argon under 3 % H2)? Ansul or Amerex: is the Class D agent listed for aluminium powder before more is bought? Vertiv: do the GXT5LI and PSI5 take a hard-wired remote EPO, and does a GFCI downstream of a GXT5 trip on battery? Formlabs: Form 4 resin storage per its SDS.",
+   "from_topics": [
+    "gas-cylinders",
+    "hydrogen-detection",
+    "point-of-use",
+    "electrical-safety",
+    "cold-storage-and-food"
+   ],
+   "from_prs": [
+    "#470",
+    "#471",
+    "#483",
+    "#481",
+    "#479"
+   ],
+   "source_ids": [
+    "q1_086",
+    "q2_073",
+    "q1_008",
+    "q2_053",
+    "q1_095"
+   ],
+   "note": ""
+  },
+  {
+   "audience": "vendors",
+   "also": [],
+   "subject_key": "quotes-misc",
+   "question": "Quotes and suppliers: conductive covered stainless containers for aluminium (quote-only); the analytical lab's digestion recovery for every element ordered; a tray box with the lockout switch built in (PR #344's 352 trays).",
+   "from_topics": [
+    "powder-grounding-bonding",
+    "exposure-monitoring",
+    "lockout-tagout"
+   ],
+   "from_prs": [
+    "#485",
+    "#487",
+    "#474"
+   ],
+   "source_ids": [
+    "q1_111",
+    "q2_082",
+    "q1_053"
+   ],
+   "note": ""
+  }
+ ]
+}

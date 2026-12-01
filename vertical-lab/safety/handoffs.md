@@ -21,8 +21,9 @@ those threads needs, for Sterling to pass on. Nothing was posted, pushed or sent
 - *Ours* marks our own estimate, arithmetic or layout choice. Everything else comes from the safety doc each **Why**
   line cites.
 - Links in the new text point at PR #318's head when this was written, `7887575`.
-- `{{...}}` placeholders stand for totals the combined bill will settle. They are listed at the end, each with our
-  estimate.
+- The totals that the combined bill settled were placeholders while it was written. They are filled in (2026-12-01,
+  from [`out/bill.json`](out/bill.json) and [`../point_of_use_batch.py`](../point_of_use_batch.py)), and the table at
+  the end says what each became.
 
 ## Summary
 
@@ -425,7 +426,7 @@ the break room (`vertical-lab/safety/cold-storage-and-food.md` §4). That it all
 **Insert**
 ````text
 - **The safety equipment fits inside these figures** (PR #318's safety docs, 2026-12-01; *ours*: about
-  {{SAFETY_FLOOR_M2}} m² of fixtures on the lab floor, and {{SAFETY_ROOMS_M2}} m² of rooms and bays):
+  21 m² (36 m² with #452's units and their clear floor) of fixtures on the lab floor, and 50-62 m² (0-9 m² at 3,000 ft²) of rooms and bays):
   - on the lab floor: a 36 in square kept clear at each of the three showers, 30 × 48 in in front of each sink, the
     cabinets and the PPE and spill stations;
   - the electrical bay takes rack N's bays 5 and 6, and each personnel exit takes one bay of the side racking;
@@ -636,7 +637,7 @@ with their own sources: the heater (`vertical-lab/notes/point_of_use.md` §5, "b
 ````
 **Insert**
 ````text
-| Safety equipment for the #318 lab, all of it: emergency water, sinks, detection, exits and alarms, the docks' exhaust and its wet collector, lockout, the gas bank, PPE and the rest | about {{SAFETY_ONE_TIME_USD}} one-time and {{SAFETY_YEARLY_USD}} a year | weeks, apart from the electrical items above | [PR #318's safety docs](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety), 2026-12-01 (estimates, de-duplicated) |
+| Safety equipment for the #318 lab, all of it: emergency water, sinks, detection, exits and alarms, the docks' exhaust and its wet collector, lockout, the gas bank, PPE and the rest | about $485,000 ($374,000-599,000) one-time and $26,000 ($19,000-33,000) a year | weeks, apart from the electrical items above | [PR #318's safety docs](https://github.com/vertical-cloud-lab/byu-vcl/tree/7887575/vertical-lab/safety), 2026-12-01 (estimates, de-duplicated) |
 | Tempered-water heater for the emergency showers, about 120 gal at 140 °F, 18 kW | about $9,000 (estimate) | | [`point_of_use.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md) |
 | Wet dust collector listed for aluminium, about 640 m³/h | about $20,000-30,000 | | [`exhausted-enclosures-combitac-exhaust.md` §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md) (Diversitech WX-1200 at $23,332, snippet) |
 | Hydrogen detection for the #318 floor, installed | about $30,000-60,000, and $3,000-6,000 a year to calibrate | | [`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md) |
@@ -1314,7 +1315,7 @@ The same arithmetic gives back the 384, 575, 496 and 723 m² above exactly. They
   working in it (*ours*, from where each doc places its items):
   - **On the floor:** the gas bank, the electrical bay's transformers and panels, the showers and eyewashes, the
     hand-wash sinks, the flammable and corrosive cabinets, the exits' keep-clear zones, the PPE boards and the lab
-    fridge. Together they take about {{SAFETY_FLOOR_M2}} m². Each layout has 69-111 m² of "other floor" where most of it
+    fridge. Together they take about 21 m² (36 m² with #452's units and their clear floor). Each layout has 69-111 m² of "other floor" where most of it
     can stand.
   - **Placed on PR 318's floor only:** the showers. They are placed by walking distance and by never crossing the robot
     aisle ([`notes/point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md#1-eyewash-safety-showers-and-drench-hoses)).
@@ -1411,7 +1412,7 @@ These changes take PR 406's figures from its Changes 1-2 above (292 m², 27 %).
 ````text
   - **The safety batch (2026-12-01) adds items only the VLM needs:** exhaust docks and downcomers through the
     Shuttles, lockouts on every powered tray and behind each Shuttle, hydrogen and leak sensing inside the units, and
-    work at height. That is about {{SAFETY_VLM_ONLY_ONE_TIME_USD}} once and {{SAFETY_VLM_ONLY_YEARLY_USD}} a year
+    work at height. That is about $94,000 ($70,000-119,000) once and $3,300 ($2,800-3,800) a year
     (section 5).
 ````
 
@@ -1465,7 +1466,7 @@ Three things count against the VLM in the same table:
     work inside a unit may be a permit-required confined space
     ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md#8-questions-for-a-safety-professional-or-the-fire-marshal)).
 
-  Together they come to about {{SAFETY_VLM_ONLY_ONE_TIME_USD}} once and {{SAFETY_VLM_ONLY_YEARLY_USD}} a year
+  Together they come to about $94,000 ($70,000-119,000) once and $3,300 ($2,800-3,800) a year
   (section 5).
 ````
 
@@ -1500,7 +1501,7 @@ Three things count against the VLM in the same table:
 ````
 **Insert**
 ````text
-| Safety items only one option needs (the safety batch, 2026-12-01; estimates are its docs', mostly theirs) | Exhaust docks, tray ports and downcomers for the 8 exhausted trays, $34-63k ([`exhausted-enclosures-combitac-exhaust.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md#8-the-bill)); padlockable switches on the 12 powered trays and a lockout board behind each Shuttle, $9-17k ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md#8-the-table)); a hydrogen head, leak sensors, shut-off valves and a vent for each unit, $10-15k ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md#what-to-buy-and-do)); work at height in the 36 ft room, $5.0-6.5k to set up ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md#7-what-it-adds-up-to)); grounding in the lift and on the trays, $2-3.5k; air monitors on the trays, $2.8k (in PR 318's bill); smaller items, about $1-2k. **About {{SAFETY_VLM_ONLY_ONE_TIME_USD}}**, then about {{SAFETY_VLM_ONLY_YEARLY_USD}} a year: lift rentals, the in-unit hydrogen heads and the tray monitors | A Class D unit on its bracket, about $1.1k, a lock for its battery lever and a warning light, about $0.15k ([`safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/safety.md#the-bill-outsafetyjson-bom), [`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md#5-the-bill)). On benches, a bonded floor plate at each dock where powder is handled, $1-2k each, against the VLM's two at the openings ([`powder-grounding-bonding.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/powder-grounding-bonding.md#8-the-table); ours: trays B, E, I and M's docks, so two more) |
+| Safety items only one option needs (the safety batch, 2026-12-01; estimates are its docs', mostly theirs) | Exhaust docks, tray ports and downcomers for the 8 exhausted trays, $34-63k ([`exhausted-enclosures-combitac-exhaust.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md#8-the-bill)); padlockable switches on the 12 powered trays and a lockout board behind each Shuttle, $9-17k ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/lockout-tagout.md#8-the-table)); a hydrogen head, leak sensors, shut-off valves and a vent for each unit, $10-15k ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md#what-to-buy-and-do)); work at height in the 36 ft room, $5.0-6.5k to set up ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md#7-what-it-adds-up-to)); grounding in the lift and on the trays, $2-3.5k; air monitors on the trays, $2.8k (in PR 318's bill); smaller items, about $1-2k. **About $94,000 ($70,000-119,000)**, then about $3,300 ($2,800-3,800) a year: lift rentals, the in-unit hydrogen heads and the tray monitors | A Class D unit on its bracket, about $1.1k, a lock for its battery lever and a warning light, about $0.15k ([`safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/safety.md#the-bill-outsafetyjson-bom), [`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/point_of_use.md#5-the-bill)). On benches, a bonded floor plate at each dock where powder is handled, $1-2k each, against the VLM's two at the openings ([`powder-grounding-bonding.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/powder-grounding-bonding.md#8-the-table); ours: trays B, E, I and M's docks, so two more) |
 ````
 
 #### 410-7. Section 5's table, capital
@@ -1513,7 +1514,7 @@ Three things count against the VLM in the same table:
 ````
 **With**
 ````text
-| Capital | **about $0.50M**, plus {{SAFETY_VLM_ONLY_ONE_TIME_USD}} of safety items | **about $0.14-0.16M** |
+| Capital | **about $0.50M**, plus $94,000 ($70,000-119,000) of safety items | **about $0.14-0.16M** |
 ````
 
 #### 410-8. Section 5's table, floor
@@ -1542,7 +1543,7 @@ Three things count against the VLM in the same table:
 ````
 **With**
 ````text
-| **Ten years** | $0.62M (the twin's 3 % service) to $1.34M (Kardex's 20 %), plus the safety items, {{SAFETY_VLM_ONLY_ONE_TIME_USD}} and ten years of {{SAFETY_VLM_ONLY_YEARLY_USD}} (about $0.10-0.17M); **less $0.46M of floor** (105 m²), if it is paid for at the twin's rates: **about $0.26M to $1.05M** | **about $0.2-0.3M** |
+| **Ten years** | $0.62M (the twin's 3 % service) to $1.34M (Kardex's 20 %), plus the safety items, $94,000 ($70,000-119,000) and ten years of $3,300 ($2,800-3,800) (about $0.10-0.17M); **less $0.46M of floor** (105 m²), if it is paid for at the twin's rates: **about $0.26M to $1.05M** | **about $0.2-0.3M** |
 ````
 
 #### 410-10. The paragraph under the table
@@ -1571,7 +1572,7 @@ manipulator" holds per Shuttle only within a factor of two: about $250k against 
 PR 318 has two Shuttles.
 
 The rest of the safety batch is about the same for both options, so it is left out here: about
-{{SAFETY_ONE_TIME_USD}} once and {{SAFETY_YEARLY_USD}} a year.
+$485,000 ($374,000-599,000) once and $26,000 ($19,000-33,000) a year.
 ````
 
 #### 410-11. The decision table, floor
@@ -3926,17 +3927,18 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 
 ## Placeholders
 
-The main session will settle one de-duplicated bill and scene layout. Replace each placeholder with its figure before
-passing a block on; until then, our estimate from the docs is beside it.
+The main session settled one de-duplicated bill ([`README.md`](README.md), [`out/bill.json`](out/bill.json)) and the
+scene layout ([`../point_of_use_batch.py`](../point_of_use_batch.py)); each placeholder is filled in the text above with
+the figure below. The estimates from the docs, made before the bill was merged, are kept beside it.
 
 | Placeholder | What it means | Used in | Our estimate (*ours*) | How we got it |
 |---|---|---|---|---|
-| `{{SAFETY_ONE_TIME_USD}}` | The whole safety batch's one-time cost for #318's lab (two Shuttles, round 11's floor), de-duplicated | 344-U6 (`utilities.md` §4); 410-10 | **about $300,000-700,000** before removing overlaps | The docs' own one-time totals, low to high: the dock exhaust about $89,000-166,000 (the sum of its §8 rows); `point_of_use.md`'s new $68,000; hydrogen $30,000-60,000 (more with the high-exhaust fans); grounding and bonding $15,000-29,000 plus a dissipative floor of $8,000-56,000; egress devices $6,000-17,000 plus fire-alarm work of $1-7/ft²; lockout $19,000-32,000; electrical $8,000-27,000 (to $35,000); the exposure baseline $14,000-25,000; gas cylinders $11,000-16,000; the gallery and visitor kit $10,400-16,400 ($55,000 with fire-rated glass); hand-wash sinks $5,000-22,000; flammable and corrosive storage about $5,900 (plus about $5,000 of hood-base cabinets); respirators $6,300-7,000; chemical hygiene plan hardware $5,000-9,000; work at height $5,000-11,500; fire blankets and burn kits $4,300-6,400; cold storage and the break room $2,900-3,800; sharps about $2,100. Overlaps: the sinks (`point_of_use.md` and `hand-wash-sinks.md` both price them), plumbing runs, first-aid kits, the fire alarm, lockout and electrical |
-| `{{SAFETY_YEARLY_USD}}` | The same, per year, de-duplicated, before staff time | 344-U6; 410-10 | **about $13,000-35,000 a year**, plus people's time (the chemical hygiene officer's 2-4 h a week, 20-40 h of lockout inspections, an on-call rota) | Hydrogen calibration $3,000-6,000; respirators $2,500-4,000; exposure follow-up $1,500-4,000; hood tests and inventory $800-3,800; lift rentals $1,500-2,500; gloves, tacky mats and AirGradients about $1,000-2,000; the powder blower's power about $1,350; monitoring and a phone line $600-1,800; cylinder rental $360-720; sinks' soap and towels $120-720 |
-| `{{SAFETY_FLOOR_M2}}` | Floor the safety fixtures take on the lab floor itself, de-duplicated: the electrical bay with its working spaces, the gas bank, the exits' keep-clear zones, the showers' and sinks' clear floor, cabinets, PPE and spill stations, the lab fridge | 344-N14 (`needs.md` §6); 406-2 | **about 30 m²** | Electrical bay 10.6 m² (5.49 × 1.93 m); gas bank with its keep-out about 4.2 m²; exits' keep-clear zones 4.5 m²; three shower squares 2.5 m²; two sinks' clear floor 1.9 m²; cabinets and a spill kit about 1.5 m²; PPE boards, ESD stands, sand bins and kits about 4.5 m²; the fridge 0.4 m² (from the placements files) |
-| `{{SAFETY_ROOMS_M2}}` | Rooms and bays the safety docs add: the break room, the visitor gallery, the viewing bay and the lift's bay | 344-N14 | **about 50-62 m²** in the 6,000 and 10,000 ft² layouts; **0-9 m²** at 3,000 ft² | Break room 9-16 m² (100-170 ft²); gallery 19-24 m² (200-260 ft²); viewing bay 13.5 m²; lift bay 8.6 m² (2.4 × 3.6 m). At 3,000 ft² there is no gallery, viewing bay or lift bay, and the break room is a built office or 9 m² more |
-| `{{SAFETY_VLM_ONLY_ONE_TIME_USD}}` | One-time cost of the safety items only the VLM option needs (exhaust docks, tray lockouts, in-unit hydrogen and leak sensing, work at height, tray grounding and monitors) | 410-2, 410-4, 410-6, 410-7, 410-9 | **about $65,000-110,000** | Exhaust docks, ports and downcomers $34,400-63,200; lockout P1 and P2 $9,000-16,800; hydrogen and leaks at the Shuttles $9,600-15,000; work-at-height set-up $5,000-6,500; lift and tray grounding $2,000-3,500; tray AirGradients $2,800; small items $1,000-2,000. Up to $7,500 more for a roof ladder's safety system and an O₂ sensor inside Shuttle 2 |
-| `{{SAFETY_VLM_ONLY_YEARLY_USD}}` | The same, per year | 410-2, 410-4, 410-6, 410-9 | **about $3,500-6,000 a year**, plus a few hours of lockout inspection | Lift rentals $1,500-2,500; the in-unit hydrogen heads' share of calibration $1,000-2,500; a third of the 12 tray AirGradients replaced a year, about $900 |
+| `SAFETY_ONE_TIME_USD`, filled: **$484,740 ($374,257-598,955), #318's floor, de-duplicated (out/bill.json)** | The whole safety batch's one-time cost for #318's lab (two Shuttles, round 11's floor), de-duplicated | 344-U6 (`utilities.md` §4); 410-10 | **about $300,000-700,000** before removing overlaps | The docs' own one-time totals, low to high: the dock exhaust about $89,000-166,000 (the sum of its §8 rows); `point_of_use.md`'s new $68,000; hydrogen $30,000-60,000 (more with the high-exhaust fans); grounding and bonding $15,000-29,000 plus a dissipative floor of $8,000-56,000; egress devices $6,000-17,000 plus fire-alarm work of $1-7/ft²; lockout $19,000-32,000; electrical $8,000-27,000 (to $35,000); the exposure baseline $14,000-25,000; gas cylinders $11,000-16,000; the gallery and visitor kit $10,400-16,400 ($55,000 with fire-rated glass); hand-wash sinks $5,000-22,000; flammable and corrosive storage about $5,900 (plus about $5,000 of hood-base cabinets); respirators $6,300-7,000; chemical hygiene plan hardware $5,000-9,000; work at height $5,000-11,500; fire blankets and burn kits $4,300-6,400; cold storage and the break room $2,900-3,800; sharps about $2,100. Overlaps: the sinks (`point_of_use.md` and `hand-wash-sinks.md` both price them), plumbing runs, first-aid kits, the fire alarm, lockout and electrical |
+| `SAFETY_YEARLY_USD`, filled: **$26,057 ($18,981-33,094) a year (out/bill.json)** | The same, per year, de-duplicated, before staff time | 344-U6; 410-10 | **about $13,000-35,000 a year**, plus people's time (the chemical hygiene officer's 2-4 h a week, 20-40 h of lockout inspections, an on-call rota) | Hydrogen calibration $3,000-6,000; respirators $2,500-4,000; exposure follow-up $1,500-4,000; hood tests and inventory $800-3,800; lift rentals $1,500-2,500; gloves, tacky mats and AirGradients about $1,000-2,000; the powder blower's power about $1,350; monitoring and a phone line $600-1,800; cylinder rental $360-720; sinks' soap and towels $120-720 |
+| `SAFETY_FLOOR_M2`, filled: **21 m² for the batch's props, their clear floor and the exits', gas bank's and electrical bay's zones; 36 m² with #452's units (point_of_use_batch.py, a 50 mm raster)** | Floor the safety fixtures take on the lab floor itself, de-duplicated: the electrical bay with its working spaces, the gas bank, the exits' keep-clear zones, the showers' and sinks' clear floor, cabinets, PPE and spill stations, the lab fridge | 344-N14 (`needs.md` §6); 406-2 | **about 30 m²** | Electrical bay 10.6 m² (5.49 × 1.93 m); gas bank with its keep-out about 4.2 m²; exits' keep-clear zones 4.5 m²; three shower squares 2.5 m²; two sinks' clear floor 1.9 m²; cabinets and a spill kit about 1.5 m²; PPE boards, ESD stands, sand bins and kits about 4.5 m²; the fridge 0.4 m² (from the placements files) |
+| `SAFETY_ROOMS_M2`, filled: **50-62 m², this file's own estimate from the docs (not re-measured)** | Rooms and bays the safety docs add: the break room, the visitor gallery, the viewing bay and the lift's bay | 344-N14 | **about 50-62 m²** in the 6,000 and 10,000 ft² layouts; **0-9 m²** at 3,000 ft² | Break room 9-16 m² (100-170 ft²); gallery 19-24 m² (200-260 ft²); viewing bay 13.5 m²; lift bay 8.6 m² (2.4 × 3.6 m). At 3,000 ft² there is no gallery, viewing bay or lift bay, and the break room is a built office or 9 m² more |
+| `SAFETY_VLM_ONLY_ONE_TIME_USD`, filled: **$94,204 ($69,784-118,624), 30 bill lines (out/bill.json, handoff_placeholders)** | One-time cost of the safety items only the VLM option needs (exhaust docks, tray lockouts, in-unit hydrogen and leak sensing, work at height, tray grounding and monitors) | 410-2, 410-4, 410-6, 410-7, 410-9 | **about $65,000-110,000** | Exhaust docks, ports and downcomers $34,400-63,200; lockout P1 and P2 $9,000-16,800; hydrogen and leaks at the Shuttles $9,600-15,000; work-at-height set-up $5,000-6,500; lift and tray grounding $2,000-3,500; tray AirGradients $2,800; small items $1,000-2,000. Up to $7,500 more for a roof ladder's safety system and an O₂ sensor inside Shuttle 2 |
+| `SAFETY_VLM_ONLY_YEARLY_USD`, filled: **$3,318 ($2,818-3,818) a year (out/bill.json)** | The same, per year | 410-2, 410-4, 410-6, 410-9 | **about $3,500-6,000 a year**, plus a few hours of lockout inspection | Lift rentals $1,500-2,500; the in-unit hydrogen heads' share of calibration $1,000-2,500; a third of the 12 tray AirGradients replaced a year, about $900 |
 
 **A cross-check, not a settlement:** the two machine-readable bill files the other agents are writing
 (`out/bill_rows_1.json` and `out/bill_rows_2.json`, 456 rows when read at about 08:40 UTC, not yet de-duplicated)
