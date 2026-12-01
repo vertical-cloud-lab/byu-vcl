@@ -330,8 +330,15 @@ def sheet():
     print("wrote", OUTD / "sheet_textfree.png")
 
 
+def latest_preview() -> str:
+    """The newest upload of the preview with the numbers on screen (out/youtube.json)."""
+    rec = json.loads((OUTD.parent / "youtube.json").read_text())["videos"]["floorspace/floorspace_preview.mp4"]
+    return max(rec, key=lambda v: v["uploaded"])["id"]
+
+
 def meta(commit: str, narrated_id: str | None = None):
-    """Both cuts' YouTube metadata; the silent one links the narrated one once it is up (narrated_id)."""
+    """Both cuts' YouTube metadata; the silent one links the narrated one once it is up (narrated_id), and both link
+    the newest preview with the numbers on screen."""
     cut = CutTF()
     c, r, v = (cut.rows[n] for n in ("conventional", "robots", "vertical"))
     cp = cut.cap
@@ -340,7 +347,9 @@ def meta(commit: str, narrated_id: str | None = None):
 
 The figures behind it (not on screen): {c['area_sqft']:,} sq ft for the conventional lab, {r['area_sqft']:,} laid out for robots and {v['area_sqft']:,} for the vertical lab, which needs {pc['vertical_vs_conventional']} % less floor than the conventional lab and {pc['vertical_vs_robots']} % less than the layout for robots. For the same capacity, {fl['area_sqft']:,} sq ft laid out flat against the vertical lab's {vv['area_sqft']:,}: {pc['vertical_vs_flat_capacity']} % less, {vv['positions_per_1000_sqft']:.1f} against {fl['positions_per_1000_sqft']:.1f} tray positions per 1,000 sq ft.
 
-The version with the numbers on screen: https://www.youtube.com/watch?v=RCcNL1mthBE
+The areas include the safety rules' floor (PR 318's safety docs, 2026-12-01): 36 in of working space in front of each Shuttle's disconnect, and 2.0 m aisles where robots and people share them. Before them the vertical lab needed {cut.js['before_safety']['percent']['vertical_vs_conventional']} % less than the conventional lab.
+
+The version with the numbers on screen: https://www.youtube.com/watch?v={latest_preview()}
 
 Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/{commit}/vertical-lab (twin/video/floorspace_textfree.py, notes/twin_floorspace.md)."""
     tags = ["vertical lab", "self-driving lab", "lab automation", "floor space", "Kardex", "MiR250"]

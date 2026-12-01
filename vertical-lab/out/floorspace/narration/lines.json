@@ -51,25 +51,25 @@
    "sha256": "cf57fa3e9ed8c3880c361ccd39fdf51c7eebc535374e32d664ff5470183353b3"
   },
   "f7": {
-   "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,029 square feet.",
-   "spoken": "The floor machines rearrange along one robot aisle, and the floor area falls to three thousand twenty-nine square feet.",
-   "phonemes": "ðə flˈɔːɹ məʃˈiːnz ɹˌiːɚɹˈeɪndʒ ɐlˈɔŋ wˈʌn ɹˈoʊbɑːt ˈaɪəl, ænd ðə flˈɔːɹ ˈɛɹiə fˈɔːlz tə θɹˈiː θˈaʊzənd twˈɛntinˈaɪn skwˈɛɹ fˈiːt.",
-   "seconds": 6.91,
-   "sha256": "278f43ec05f0ed7f6db3700fbf54ff76fc19befae492376eeb6ce998a7dec37c"
+   "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet.",
+   "spoken": "The floor machines rearrange along one robot aisle, and the floor area falls to three thousand one hundred forty-five square feet.",
+   "phonemes": "ðə flˈɔːɹ məʃˈiːnz ɹˌiːɚɹˈeɪndʒ ɐlˈɔŋ wˈʌn ɹˈoʊbɑːt ˈaɪəl, ænd ðə flˈɔːɹ ˈɛɹiə fˈɔːlz tə θɹˈiː θˈaʊzənd wˈʌn hˈʌndɹɪd fˈɔːɹɾifˈaɪv skwˈɛɹ fˈiːt.",
+   "seconds": 7.59,
+   "sha256": "286320c5fc3b9da2a241b9bad075df5f21658c5f0ad6ae4fe5d99d6b6718eb42"
   },
   "f8": {
-   "text": "Side by side, the vertical lab needs 29 percent less floor: 14.2 instruments per thousand square feet, against 10.0.",
-   "spoken": "Side by side, the vertical lab needs 29 percent less floor: fourteen point two instruments per thousand square feet, against ten point oh.",
-   "phonemes": "sˈaɪd baɪ sˈaɪd, ðə vˈɜːɾɪkəl lˈæb nˈiːdz twˈɛnti nˈaɪn pɚsˈɛnt lˈɛs flˈɔːɹ: fˈɔːɹtiːn pˈɔɪnt tˈuː ˈɪnstɹəmənts pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst tˈɛn pˈɔɪnt ˈoʊ.",
-   "seconds": 9.13,
-   "sha256": "d07f50162c3e27e2a6fc093339983350c73d395a7cecf28de1213543709bd529"
+   "text": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.",
+   "spoken": "Side by side, the vertical lab needs 27 percent less floor: thirteen point seven instruments per thousand square feet, against ten point oh.",
+   "phonemes": "sˈaɪd baɪ sˈaɪd, ðə vˈɜːɾɪkəl lˈæb nˈiːdz twˈɛnti sˈɛvən pɚsˈɛnt lˈɛs flˈɔːɹ: θˈɜːtiːn pˈɔɪnt sˈɛvən ˈɪnstɹəmənts pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst tˈɛn pˈɔɪnt ˈoʊ.",
+   "seconds": 9.43,
+   "sha256": "9b5145a85a8bec158c07636654390cdbefb315d62b6788c76a00bff3ce86a120"
   },
   "f11": {
-   "text": "Laid out so robots can dock and pass, a flat lab needs 4,128 square feet. And by capacity, the Shuttles hold 45 trays: 14.9 tray positions per thousand square feet, against 7.3 laid out flat.",
-   "spoken": "Laid out so robots can dock and pass, a flat lab needs four thousand one hundred twenty-eight square feet. And by capacity, the Shuttles hold 45 trays: fourteen point nine tray positions per thousand square feet, against seven point three laid out flat.",
-   "phonemes": "lˈeɪd ˈaʊt sˌoʊ ɹˈoʊbɑːts kæn dˈɑːk ænd pˈæs, ɐ flˈæt lˈæb nˈiːdz fˈɔːɹ θˈaʊzənd wˈʌn hˈʌndɹɪd twˈɛntiˈeɪt skwˈɛɹ fˈiːt. ænd baɪ kəpˈæsᵻɾi, ðə ʃˈʌɾəlz hˈoʊld fˈɔːɹɾi fˈaɪv tɹˈeɪz: fˈɔːɹtiːn pˈɔɪnt nˈaɪn tɹˈeɪ pəzˈɪʃənz pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst sˈɛvən pˈɔɪnt θɹˈiː lˈeɪd ˈaʊt flˈæt.",
-   "seconds": 16.6,
-   "sha256": "991ad5b39425eb307b79d237f92b66e204b61c5c4d302a0f10c2a3dfa6754a25"
+   "text": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.",
+   "spoken": "Laid out so robots can dock and pass, a flat lab needs four thousand two hundred ninety square feet. And by capacity, the Shuttles hold 45 trays: fourteen point three tray positions per thousand square feet, against seven point one laid out flat.",
+   "phonemes": "lˈeɪd ˈaʊt sˌoʊ ɹˈoʊbɑːts kæn dˈɑːk ænd pˈæs, ɐ flˈæt lˈæb nˈiːdz fˈɔːɹ θˈaʊzənd tˈuː hˈʌndɹɪd nˈaɪnti skwˈɛɹ fˈiːt. ænd baɪ kəpˈæsᵻɾi, ðə ʃˈʌɾəlz hˈoʊld fˈɔːɹɾi fˈaɪv tɹˈeɪz: fˈɔːɹtiːn pˈɔɪnt θɹˈiː tɹˈeɪ pəzˈɪʃənz pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst sˈɛvən pˈɔɪnt wˈʌn lˈeɪd ˈaʊt flˈæt.",
+   "seconds": 16.49,
+   "sha256": "30e2a58533737f2fb774aa3494020681ab242f600279740e14b6f13b14b9db17"
   },
   "f9": {
    "text": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.",

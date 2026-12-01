@@ -181,6 +181,7 @@ class Cut:
                    "Two Kardex Shuttle XP 500s, 9.15 m tall, hold the benchtop instruments",
                    "One MiR aisle, 3.0 m: two MiR250s pass (MiR250 spec sheet)",
                    "Service space 0.6 m beside and behind every floor machine",
+                   f"Behind each Shuttle {FS.ASSUME['vlm_back'] / 1000:.2f} m: its disconnect's 36 in working space",
                    "Area to the walls' outer faces"]
         f6_ = next(ln for ln in self.lines if ln["id"] == "f6")["t0"]
         for rules, a, top in ((rules_c, ST.window(t, f3, f6_ + 0.2, 0.6), False),
@@ -404,15 +405,19 @@ class Cut:
         green = (10, 110, 30)
         if a_txt > 0:
             self.text(d, (46, 24), "Floor space, compared two ways", ST.font(34, bold=True), fill=DARK, a=a_txt)
-            self.text(d, (46, 72), "At one scale, north up. Design layouts, not built labs.", ST.font(20), fill=DARK2,
-                      a=a_txt)
+            self.text(d, (46, 72), "At one scale, north up. Design layouts, not built labs, with the safety rules' "
+                                   "working space and shared aisles.", ST.font(20), fill=DARK2, a=a_txt)
             self.text(d, (46, 116), "Same equipment: today's 43 instruments", ST.font(24, bold=True), fill=DARK,
                       a=a_txt)
+            aisle_m = FS.TRAY_BENCH["one_way"] / 1000
             extra = {"flat": (f"+ {FS.FLAT_UNITS} robots, {rows['flat']['arms']} fixed arms, {rows['flat']['docks']} "
-                              "docks", "a docked robot leaves 0.94 m of a 5 ft aisle", False),
+                              "docks", "a docked robot leaves 0.94 m of a 5 ft aisle, an exit route", False),
                      "robots": (f"{rows['robots']['positions']} tray-sized positions, a dock lane each",
-                                "one-way 1.45 m robot aisles; floor machines as in the vertical lab", False),
-                     "vertical": ("Shuttles 9.15 m tall: it needs a high bay", "", True), "conventional": ("", "", False)}
+                                f"{aisle_m:.1f} m one-way aisles, shared with people; machines as in the vertical lab",
+                                False),
+                     "vertical": ("Shuttles 9.15 m tall: it needs a high bay",
+                                  "36 in of working space behind each Shuttle", True),
+                     "conventional": ("", "", False)}
             yl = 192 + hA + 8
             for n in ROW_A:
                 r = rows[n]
@@ -515,11 +520,11 @@ class Cut:
             mbm = cp["machine_block"]["area_m2"]
             self.text(d, (x0, y0), "Where the floor goes (m²)", ST.font(19, bold=True), fill=DARK, a=a9)
             bars = [("Conventional lab: rooms mix machines and benches", None, c["area_m2"]),
-                    ("Vertical lab: + the two Shuttles", mbm, v["area_m2"] - mbm),
+                    ("Vertical lab: + the two Shuttles and their working space", mbm, v["area_m2"] - mbm),
                     ("Laid out for robots: + 18 tray positions", mbm, rb["area_m2"] - mbm),
                     (f"{cp['same_capacity']['flat']['positions']} tray positions, flat", mbm,
                      cp["same_capacity"]["flat"]["area_m2"] - mbm)]
-            sc = (1880 - x0) / 600.0
+            sc = (1880 - 60 - x0) / max((m_ or 0.0) + rest for _, m_, rest in bars)   # the longest and its label fit
             yy = y0 + 34
             for lab_, m_, rest in bars:
                 self.text(d, (x0, yy), lab_, ST.font(14), fill=DARK2, a=a9)
@@ -748,17 +753,20 @@ def meta(commit: str):
     c, f, r, v = (cut.rows[n] for n in ("conventional", "flat", "robots", "vertical"))
     cp = cut.cap
     tr, fl, vv, pc = cp["trays"], cp["same_capacity"]["flat"], cp["same_capacity"]["vertical"], cp["percent"]
+    A, TB = FS.ASSUME, FS.TRAY_BENCH
+    pb = cut.js["before_safety"]["percent"]
+    bv = next(x for x in cut.js["before_safety"]["rows"] if x["name"] == "vertical")
     desc = f"""A preview segment for review (unlisted): the vertical lab's equipment laid out four ways, the floor area each layout takes, and the Shuttles' tray capacity laid out flat. Design layouts, not built labs.
 
 Same equipment: today's 43 instruments (31 benchtop, 12 floor machines), from the 3-D lab of PR 318:
 1. Conventional materials lab, grouped by workflow: {c['length_m']:.1f} x {c['width_m']:.1f} m, {c['area_m2']:.0f} m2 ({c['area_sqft']:,} sq ft), {c['per_1000_sqft']:.1f} instruments per 1,000 sq ft.
-2. The same plan automated ({FS.FLAT_UNITS} MiR250 + UR12e mobile manipulators, {f['docks']} docking targets, {f['arms']} fixed arms with sample racks, {f['chargers']} chargers): the same {f['area_sqft']:,} sq ft, but a docked robot leaves 0.94 m of a 5 ft aisle, under the 1.45 m another needs to pass.
-3. Automated, laid out for robots: the {r['positions']} trays in use as tray-sized bench positions (864 mm benches, a dock lane in front of each row, one-way 1.45 m MiR aisles in loops), the floor machines as in the vertical lab: {r['length_m']:.1f} x {r['width_m']:.1f} m, {r['area_m2']:.0f} m2 ({r['area_sqft']:,} sq ft).
+2. The same plan automated ({FS.FLAT_UNITS} MiR250 + UR12e mobile manipulators, {f['docks']} docking targets, {f['arms']} fixed arms with sample racks, {f['chargers']} chargers): the same {f['area_sqft']:,} sq ft, but a docked robot leaves 0.94 m of a 5 ft aisle, under the 1.45 m another needs to pass, and it docks in the people's aisles, which are exit routes.
+3. Automated, laid out for robots: the {r['positions']} trays in use as tray-sized bench positions (864 mm benches, a dock lane in front of each row, one-way {TB['one_way'] / 1000:.1f} m MiR aisles in loops, which people share), the floor machines as in the vertical lab: {r['length_m']:.1f} x {r['width_m']:.1f} m, {r['area_m2']:.0f} m2 ({r['area_sqft']:,} sq ft).
 4. Vertical lab (two Kardex Shuttle XP 500s, 9.15 m tall, with the benchtop instruments on their trays; the floor machines along one 3.0 m MiR aisle): {v['length_m']:.1f} x {v['width_m']:.1f} m, {v['area_m2']:.0f} m2 ({v['area_sqft']:,} sq ft), {v['per_1000_sqft']:.1f} instruments per 1,000 sq ft: {pc['vertical_vs_conventional']} % less floor than the conventional lab and {pc['vertical_vs_robots']} % less than the layout for robots, but it needs a high bay.
 
 Same capacity: the two Shuttles hold {tr['trays']} trays at 9.15 m with the tray plan's slot spans ({tr['in_use']} in use, {tr['added']} more at {tr['span_mm']:.0f} mm), {tr['surface_m2']:.0f} m2 of tray. Laid out flat by the same rules, they need {fl['area_m2']:.0f} m2 ({fl['area_sqft']:,} sq ft) against the vertical lab's {vv['area_m2']:.0f} m2: {vv['positions_per_1000_sqft']:.1f} tray positions per 1,000 sq ft against {fl['positions_per_1000_sqft']:.1f}. The floor machines' block ({cp['machine_block']['area_m2']:.0f} m2) is the same in the vertical lab and both layouts for robots.
 
-Rules: benches 30 in deep (36 in for deeper instruments), aisles 5 ft (NIH Office of Research Facilities, Lab Module Design Considerations, 2013), a 6 ft corridor, 0.6 m service space beside and behind every floor machine, 150 mm walls, no room narrower than one 11 ft module; for robots, the trays' own 2,450 x 864 mm per position, an 838 mm dock lane, MiR aisles of 1.45 m one way and 3.0 m to pass (MiR250 spec sheet); area to the walls' outer faces.
+Rules: benches 30 in deep (36 in for deeper instruments), aisles 5 ft (NIH Office of Research Facilities, Lab Module Design Considerations, 2013), a 6 ft corridor, 0.6 m service space beside and behind every floor machine, 150 mm walls, no room narrower than one 11 ft module; for robots, the trays' own 2,450 x 864 mm per position, an 838 mm dock lane, and MiR aisles 3.0 m to pass (MiR250 spec sheet); area to the walls' outer faces. With the safety rules (PR 318's safety docs, 2026-12-01): {A['vlm_back']:,.0f} mm behind each Shuttle, its disconnect and 36 in of working space in front of it (NEC 110.26), and aisles that robots and people share no narrower than {A['shared_aisle'] / 1000:.1f} m (44 in beside a stopped MiR250 with its extinguisher), so the robots' one-way aisles are {TB['one_way'] / 1000:.1f} m, not 1.45 m. Before them, the vertical lab needed {pb['vertical_vs_conventional']} % less floor than the conventional lab ({bv['area_sqft']:,} sq ft), as the earlier previews have it.
 
 For scale: Emerald Cloud Lab's South San Francisco lab, about 15,000 sq ft with more than 100 items of equipment (The Guardian, 11 September 2022); its Austin facility, 105,000 sq ft for over 230 instrument types (Emerald Cloud Lab press release, 28 February 2023).
 

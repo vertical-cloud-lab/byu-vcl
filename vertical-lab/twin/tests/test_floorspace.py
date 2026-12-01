@@ -228,3 +228,35 @@ def test_capacity_in_layouts_json(four):
     for k in ("robots", "vertical"):
         assert rows[k]["benchtop_m2"] == pytest.approx(rows[k]["area_m2"] - c["machine_block"]["area_m2"], abs=0.11)
     assert lays["capacity"].area_m2 > rob.area_m2 > ver.area_m2
+
+
+# ============================================================================================ the safety batch's rules
+def test_safety_rules(four):
+    """The two floor rules from PR 318's safety batch (its hand-off to PR 406, 2026-12-01): 36 in of working space
+    behind each Shuttle's disconnect, and 2.0 m aisles where robots and people share them. The hand-off worked the
+    areas by hand from this module's rules: 292, 399 and 592 m2, the vertical lab 27 % and 51 % smaller."""
+    inv, (conv, _, rob, ver), cap, lays = four
+    A = FS.ASSUME
+    assert A["vlm_back"] == 140.0 + 914.0 and A["shared_aisle"] == 2000.0
+    # behind the Shuttles, to the north wall's inner face: the disconnect and its working space
+    y_back = FS.VLM["y"] + FS.VLM["d"] / 2
+    assert ver.envelope[3] - A["wall"] - y_back == pytest.approx(A["vlm_back"])
+    # the robots' one-way aisles and cross-aisles: no narrower than the shared-aisle rule
+    mb = FS.machine_block(inv)
+    for lay in (rob, lays["capacity"]):
+        assert lay.meta["aisle_mm"] == FS.TRAY_BENCH["one_way"] == A["shared_aisle"]
+        widths = [min(a["rect"][2] - a["rect"][0], a["rect"][3] - a["rect"][1]) for a in lay.aisles
+                  if a not in mb.aisles and a["kind"] == "mir1"]
+        assert widths and min(widths) >= A["shared_aisle"] - 1
+    assert (round(ver.area_m2), round(rob.area_m2), round(lays["capacity"].area_m2)) == (292, 399, 592)
+    pc = cap["percent"]
+    assert (pc["vertical_vs_conventional"], pc["vertical_vs_robots"], pc["vertical_vs_flat_capacity"]) == (27, 27, 51)
+    # the rules before them give back the earlier previews' areas, as layouts.json's before_safety has them
+    _, (c0, _, r0, v0), cap0, lays0 = FS.build_four(back=FS.BEFORE_SAFETY["vlm_back"], aisle=FS.BEFORE_SAFETY["aisle"])
+    assert (round(v0.area_m2, 1), round(r0.area_m2, 1), round(lays0["capacity"].area_m2, 1)) == (281.4, 383.5, 575.2)
+    assert cap0["percent"]["vertical_vs_conventional"] == 29
+    js = json.loads((HERE / "out" / "floorspace" / "layouts.json").read_text())
+    before = {r["name"]: r for r in js["before_safety"]["rows"]}
+    assert before["vertical"]["area_sqft"] == round(v0.area_sqft) == 3029
+    assert js["before_safety"]["percent"] == cap0["percent"]
+    assert js["safety_rules"]["vlm_back_mm"] == A["vlm_back"]
