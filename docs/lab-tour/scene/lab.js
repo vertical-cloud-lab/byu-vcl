@@ -50,12 +50,18 @@ export const ROOM = {
   ],
 };
 
+// Galvanized sheet-steel panels about 2 ft wide on the two free faces, a galvanized ceiling, and a clear PVC strip
+// curtain in each free face. Both doorways are at the free corner with 0.9 ft of steel on each face between them
+// (#288 photo, the walk's 1:33-1:35 from inside). Each is about 4.3 x 7 ft, two panels wide with two transom panels
+// over it (Jun 18 build photo, digital-alloy-lab#142; the walk at 1:13 from outside).
+const DOOR_W = F(4.3), DOOR_H = F(7), CORNER = F(0.9);
 export const ENCLOSURE = {
   h: BOOTH.h,
+  panelW: F(2),
   outline: [[0, 0], [BOOTH.x1, 0], [BOOTH.x1, BOOTH.y1], [0, BOOTH.y1]],
   sides: [
-    { a: [0, BOOTH.y1], b: [BOOTH.x1, BOOTH.y1], n: [0, 1], openings: [{ from: F(9.9), to: F(13.1), kind: 'strip', h: F(7) }] },
-    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: F(6.2), to: F(9.4), kind: 'strip', h: F(7) }] },
+    { a: [0, BOOTH.y1], b: [BOOTH.x1, BOOTH.y1], n: [0, 1], openings: [{ from: BOOTH.x1 - CORNER - DOOR_W, to: BOOTH.x1 - CORNER, kind: 'strip', h: DOOR_H }] },
+    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: BOOTH.y1 - CORNER - DOOR_W, to: BOOTH.y1 - CORNER, kind: 'strip', h: DOOR_H }] },
   ],
   roof: true,
 };
@@ -242,7 +248,7 @@ export const TOUR = {
 export const META = {
   title: 'BYU Vertical Cloud Lab · CB154',
   subtitle: 'The lab as it is on 29 November 2026 (true scale)',
-  overviewFoot: '<b>≈</b> dashed = position estimated · enclosure walls drawn see-through',
+  overviewFoot: '<b>≈</b> dashed = position estimated · enclosure walls cut away at 1.1 m',
   planTitle: 'CB154 floor plan',
   planSubtitle: '25.78 × 31.38 ft interior · 29 Nov 2026',
   planFoot: 'solid = documented position · dashed = estimated',

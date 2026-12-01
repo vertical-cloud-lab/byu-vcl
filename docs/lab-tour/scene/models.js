@@ -17,7 +17,10 @@ const SPEC = {
   steelDark: { color: 0x6f767e, roughness: 0.45, metalness: 0.5 },
   panel:     { color: 0x8a929b, roughness: 0.5, metalness: 0.4, transparent: true, opacity: 0.28, depthWrite: false },
   panelEdge: { color: 0x4b525a, roughness: 0.5, metalness: 0.4 },
-  strip:     { color: 0xcfe6f2, roughness: 0.2, transparent: true, opacity: 0.32, depthWrite: false },
+  // clear PVC strip curtain: 8 in strips at 50% overlap, so the fill is two layers thick everywhere and the strip
+  // edges read as faint vertical lines (the walk's frames 1:13 and 1:34, the Aug 19 build photo)
+  strip:     { color: 0xd3e3ea, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide },
+  stripEdge: { color: 0xa7bac4, roughness: 0.2, transparent: true, opacity: 0.28, depthWrite: false },
   blue:      { color: 0x2338b5, roughness: 0.45, metalness: 0.15 },
   white:     { color: 0xf4f4f2, roughness: 0.6 },
   offwhite:  { color: 0xe6e2da, roughness: 0.7 },
@@ -57,6 +60,12 @@ const SPEC = {
   beige:     { color: 0xcdbf9f, roughness: 0.45, metalness: 0.3 },
   ledLight:  { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.6, roughness: 0.3 },
   galv:      { color: 0xb9bec3, roughness: 0.45, metalness: 0.55 },
+  // the enclosure's sheet: unpainted galvanized steel, dull silver with a soft sheen
+  galvSheet: { color: 0xc9ced3, roughness: 0.42, metalness: 0.35 },
+  galvSeam:  { color: 0xa3aab1, roughness: 0.45, metalness: 0.35 },
+  galvTrim:  { color: 0xd9dde1, roughness: 0.35, metalness: 0.45 },
+  galvCut:   { color: 0x6f767e, roughness: 0.6, metalness: 0.3 },
+  galvGhost: { color: 0xc9ced3, roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.08, depthWrite: false },
 };
 
 export function mat(name) {
@@ -398,18 +407,150 @@ export function pi({ m = 'red' } = {}) {
   return g;
 }
 
-export function stripCurtain(width, height, strip = 0.2) {
+// Clear PVC strip curtain across a doorway `width` wide whose head is at `height`, centred on x = 0, hanging in the
+// plane z = 0 from a bolted steel bar on its +z side. 8 in (0.2 m) strips at 50% overlap, each with its two edges
+// drawn as faint lines; the strips stop 15 mm off the floor. `top` cuts the curtain (and drops the bar) for cutaways.
+export function stripCurtain(width, height, { strip = 0.2, pitch = 0.1, top = Infinity } = {}) {
   const g = new THREE.Group();
-  const n = Math.max(2, Math.round(width / (strip * 0.55)));
-  for (let i = 0; i < n; i++) {
-    const x = -width / 2 + strip / 2 + (i * (width - strip)) / (n - 1);
-    const s = new THREE.Mesh(new THREE.BoxGeometry(strip, height - 0.06, 0.003), mat('strip'));
-    s.position.set(x, (height - 0.06) / 2 + 0.01, (i % 2) * 0.008);
-    s.renderOrder = 4;
-    g.add(s);
+  const y1 = Math.min(height - 0.06, top), y0 = 0.015;
+  if (y1 > y0) {
+    const n = Math.max(2, Math.ceil((width - strip) / pitch) + 1);
+    const step = (width - strip) / (n - 1);
+    for (let i = 0; i < n; i++) {
+      const x = -width / 2 + strip / 2 + i * step, z = -0.004 * (i % 2);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(strip, y1 - y0, 0.002), mat('strip'));
+      s.position.set(x, (y0 + y1) / 2, z); s.renderOrder = 4;
+      g.add(s);
+      for (const e of [-1, 1]) {
+        const l = new THREE.Mesh(new THREE.BoxGeometry(0.003, y1 - y0, 0.003), mat('stripEdge'));
+        l.position.set(x + e * (strip / 2 - 0.0015), (y0 + y1) / 2, z); l.renderOrder = 4;
+        g.add(l);
+      }
+    }
   }
-  box(g, width + 0.06, 0.05, 0.05, 'steelDark', 0, height - 0.05, 0);
+  if (height <= top) {   // mounting bar: a galvanized angle with a row of bolts, on the inside face above the strips
+    box(g, width + 0.04, 0.075, 0.045, 'galvTrim', 0, height - 0.075, 0.03);
+    for (let x = -width / 2 + 0.06; x < width / 2 - 0.03; x += 0.1) cyl(g, 0.007, 0.012, 'steelDark', x, height - 0.045, 0.055, 6).rotation.x = Math.PI / 2;
+  }
   return g;
+}
+
+// ---------------------------------------------------------------- the atomizer enclosure
+// Galvanized sheet-steel panels, built against the room's two block walls so that only the two free faces and the
+// ceiling are steel; a clear strip curtain in each free face (Jun-Aug build photos, digital-alloy-lab#142; #288;
+// the 30 November walk). E is lab.js's ENCLOSURE: h, outline, sides [{a, b, n, openings: [{from, to, h}]}], panelW.
+// Each face is built twice, full height and cut down to `cutH` with a faint ghost above the cut;
+// enclosureCutaway() picks one per face for each view, and hides the ceiling from above.
+export function enclosure(E, { cutH = 1.1 } = {}) {
+  const root = new THREE.Group();
+  const h = E.h, T = E.t ?? 0.05, pw = E.panelW ?? 0.61;
+  const faces = [];
+  for (const side of E.sides) {
+    let a = new THREE.Vector2(...side.a), b = new THREE.Vector2(...side.b);
+    const n = new THREE.Vector2(...side.n), len = a.distanceTo(b);
+    let ops = (side.openings || []).map((o) => ({ ...o }));
+    // local +x runs a -> b and local +z must be the outward normal; flip the face if it isn't
+    let dir = b.clone().sub(a).normalize();
+    if (-dir.y * n.x + dir.x * n.y < 0) {
+      [a, b] = [b, a];
+      dir = b.clone().sub(a).normalize();
+      ops = ops.map((o) => ({ ...o, from: len - o.to, to: len - o.from }));
+    }
+    ops.sort((p, q) => p.from - q.from);
+    const place = (g) => { g.position.set(a.x, 0, a.y); g.rotation.y = Math.atan2(-dir.y, dir.x); root.add(g); return g; };
+    const full = place(enclosureFace(len, h, T, pw, ops, h));
+    const cut = place(enclosureFace(len, h, T, pw, ops, cutH));
+    cut.visible = false;
+    faces.push({ full, cut, a: new THREE.Vector2(...side.a), n });
+  }
+  // ceiling: galvanized panels on top of the walls, seams every panel width
+  const xs = E.outline.map((p) => p[0]), ys = E.outline.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const roof = new THREE.Group();
+  box(roof, x1 - x0, 0.03, y1 - y0, 'galvSheet', (x0 + x1) / 2, h, (y0 + y1) / 2);
+  const k = Math.max(1, Math.round((x1 - x0) / pw));
+  for (let i = 1; i < k; i++) box(roof, 0.03, 0.012, y1 - y0, 'galvSeam', x0 + (i * (x1 - x0)) / k, h + 0.03, (y0 + y1) / 2);
+  root.add(roof);
+  const poly = E.outline;
+  const inside = (x, y) => {   // point in the footprint polygon (even-odd)
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  root.userData = { faces, roof, h, inside };
+  return root;
+}
+
+// One free face in local coordinates: x from 0 to len along it, y up, the inside surface at z = 0 and the outside
+// at z = T. Panels of about `pw` between the doorways' jambs, transom panels over each doorway, galvanized trim
+// round the doorways and along the ends, the strip curtain on the inside. Everything stops at yTop.
+function enclosureFace(len, h, T, pw, ops, yTop) {
+  const g = new THREE.Group();
+  const cutDown = yTop < h - 1e-6;
+  const at = (s0, s1, y0, y1, z0, z1, m) => {
+    if (s1 - s0 < 0.002 || y1 - y0 < 0.002) return;
+    const mesh = shadow(new THREE.Mesh(new THREE.BoxGeometry(s1 - s0, y1 - y0, z1 - z0), mat(m)));
+    mesh.position.set((s0 + s1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    g.add(mesh);
+  };
+  // sheet, and the seams between panels (a batten on each side)
+  const seam = (s, y0, y1) => { at(s - 0.015, s + 0.015, y0, y1, T, T + 0.008, 'galvSeam'); at(s - 0.015, s + 0.015, y0, y1, -0.008, 0, 'galvSeam'); };
+  let cur = 0;
+  const solid = [];
+  for (const o of ops) { solid.push([cur, o.from]); cur = o.to; }
+  solid.push([cur, len]);
+  for (const [s0, s1] of solid) {
+    at(s0, s1, 0, yTop, 0, T, 'galvSheet');
+    const k = Math.max(1, Math.round((s1 - s0) / pw));
+    for (let i = 1; i < k; i++) seam(s0 + (i * (s1 - s0)) / k, 0, yTop);
+  }
+  for (const o of ops) {
+    const dh = o.h;
+    if (yTop > dh) {   // transom over the doorway, with its own panel seams
+      at(o.from, o.to, dh, yTop, 0, T, 'galvSheet');
+      const k = Math.max(1, Math.round((o.to - o.from) / pw));
+      for (let i = 1; i < k; i++) seam(o.from + (i * (o.to - o.from)) / k, dh, yTop);
+    }
+    // trim: a U-channel up each jamb and across the head, proud of both faces
+    for (const s of [o.from, o.to]) at(s - (s === o.from ? 0.045 : 0), s + (s === o.to ? 0.045 : 0), 0, Math.min(dh, yTop), -0.012, T + 0.012, 'galvTrim');
+    if (yTop >= dh + 0.05) at(o.from - 0.045, o.to + 0.045, dh, dh + 0.05, -0.012, T + 0.012, 'galvTrim');
+    // the curtain hangs just inside the wall
+    const c = stripCurtain(o.to - o.from, dh, { top: yTop });
+    c.position.set((o.from + o.to) / 2, 0, -0.035);
+    g.add(c);
+  }
+  // corner angles at both ends, a base angle along the floor
+  for (const s of [0, len]) at(s - 0.03, s + 0.03, 0, yTop, T - 0.002, T + 0.01, 'galvTrim');
+  for (const [s0, s1] of solid) at(s0, s1, 0, 0.05, T, T + 0.006, 'galvTrim');
+  if (cutDown) {
+    at(0, len, yTop - 0.012, yTop + 0.004, -0.004, T + 0.004, 'galvCut');   // the cut edge reads as a section
+    at(0, len, yTop, h, 0, T, 'galvGhost');
+    at(0, len, h - 0.03, h, T - 0.002, T + 0.01, 'galvTrim');
+    for (const s of [0, len]) at(s - 0.015, s + 0.015, yTop, h, T - 0.002, T + 0.01, 'galvTrim');
+  } else {
+    at(0, len, h - 0.04, h, T - 0.002, T + 0.012, 'galvTrim');   // top edge angle
+  }
+  return g;
+}
+
+// Cut away the faces between the camera and the enclosure's inside when the view is from above the roof or looks
+// into the enclosure from outside; from above, the ceiling goes too. Otherwise everything stands full height.
+export function enclosureCutaway(g, camPos, target = null) {
+  const d = g && g.userData;
+  if (!d || !d.faces) return;
+  const above = camPos.y > d.h + 0.15;
+  const lookIn = !!target && d.inside(target.x, target.z) && !d.inside(camPos.x, camPos.z);
+  d.roof.visible = !above;
+  for (const o of d.withRoof || []) o.visible = !above;
+  for (const f of d.faces) {
+    const out = (camPos.x - f.a.x) * f.n.x + (camPos.z - f.a.y) * f.n.y > 0.01;
+    const cut = out && (above || lookIn);
+    f.full.visible = !cut;
+    f.cut.visible = cut;
+  }
 }
 
 // ---------------------------------------------------------------- liquid handling

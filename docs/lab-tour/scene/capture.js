@@ -214,7 +214,7 @@ export function setup({ renderer, scene, updateCutaway }) {
   // strip curtains are held aside while the walker passes through them
   const strips = [];
   scene.updateMatrixWorld(true);
-  scene.traverse((o) => { if (o.isMesh && o.material === MD.mat('strip')) strips.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld) }); });
+  scene.traverse((o) => { if (o.isMesh && (o.material === MD.mat('strip') || o.material === MD.mat('stripEdge'))) strips.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld) }); });
   const xz = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
   // cameras

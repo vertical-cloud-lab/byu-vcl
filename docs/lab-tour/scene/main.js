@@ -154,62 +154,10 @@ function buildRoom() {
 }
 
 // ------------------------------------------------------------------ atomizer enclosure
-const ENC_PANELS = [];
-function buildEnclosure() {
-  if (!ENCLOSURE) return;
-  const E = ENCLOSURE, h = E.h;
-  for (const s of E.sides) {
-    if (s.kind === 'wall') continue;
-    const a = v2(...s.a), b = v2(...s.b), len = a.distanceTo(b), dir = b.clone().sub(a).normalize();
-    const g = new THREE.Group();
-    const ang = Math.atan2(-dir.y, dir.x);
-    const put = (mesh, sAlong, y) => {
-      mesh.position.set(a.x + dir.x * sAlong, y, a.y + dir.y * sAlong);
-      mesh.rotation.y = ang; g.add(mesh); return mesh;
-    };
-    const ops = (s.openings || []).slice().sort((p, q) => p.from - q.from);
-    let cur = 0;
-    const panel = (s0, s1, y0 = 0, y1 = h) => {
-      if (s1 - s0 < 0.01) return;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(s1 - s0, y1 - y0, 0.02), MD.mat('panel'));
-      m.renderOrder = 3; m.userData.noBounds = true;
-      put(m, (s0 + s1) / 2, (y0 + y1) / 2);
-    };
-    for (const o of ops) { panel(cur, o.from); cur = o.to; }
-    panel(cur, len);
-    // frame: posts every ~1.2 m and a top rail, drawn opaque so the outline reads
-    const nPost = Math.max(1, Math.round(len / 1.2));
-    for (let i = 0; i <= nPost; i++) {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(0.04, h, 0.04), MD.mat('panelEdge'));
-      p.castShadow = true; put(p, (i * len) / nPost, h / 2);
-    }
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, 0.05), MD.mat('panelEdge'));
-    put(rail, len / 2, h - 0.025);
-    // strip-curtain doorways
-    for (const o of ops) {
-      if (o.kind !== 'strip') continue;
-      const c = MD.stripCurtain(o.to - o.from, o.h ?? h);
-      c.position.set(a.x + dir.x * (o.from + o.to) / 2, 0, a.y + dir.y * (o.from + o.to) / 2);
-      c.rotation.y = ang; g.add(c);
-      if ((o.h ?? h) < h) panel(o.from, o.to, o.h, h);
-    }
-    scene.add(g);
-    ENC_PANELS.push({ g, a, n: v2(...s.n) });
-  }
-  if (E.roof) {
-    const [x0, y0] = E.outline[0], [x1, y1] = E.outline[2];
-    const g = new THREE.Group();
-    const beam = (len, x, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.06), MD.mat('panelEdge')); m.position.set(x, h - 0.03, z); m.rotation.y = ry; m.castShadow = true; g.add(m); };
-    beam(x1 - x0, (x0 + x1) / 2, y0 + 0.03, 0); beam(x1 - x0, (x0 + x1) / 2, y1, 0);
-    beam(y1 - y0, x0 + 0.03, (y0 + y1) / 2, Math.PI / 2); beam(y1 - y0, x1, (y0 + y1) / 2, Math.PI / 2);
-    for (const f of [0.33, 0.66]) beam(y1 - y0, x0 + f * (x1 - x0), (y0 + y1) / 2, Math.PI / 2);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.01, y1 - y0), MD.mat('roof'));
-    roof.position.set((x0 + x1) / 2, h, (y0 + y1) / 2); roof.renderOrder = 6; roof.userData.noBounds = true;
-    g.add(roof);
-    scene.add(g);
-    ENCLOSURE.roofMesh = roof;
-  }
-}
+// galvanized panels and strip doors (models.js); enclosureCutaway() cuts the faces down for views from above or
+// looking in, the same way the room's walls are cut
+const ENC = ENCLOSURE ? MD.enclosure(ENCLOSURE) : null;
+function buildEnclosure() { if (ENC) scene.add(ENC); }
 
 // ------------------------------------------------------------------ stations and props
 function place(item, parent = scene) {
@@ -231,7 +179,7 @@ function place(item, parent = scene) {
 
 buildRoom();
 buildEnclosure();
-for (const p of PROPS) place(p);
+for (const p of PROPS) { const g = place(p); if (ENC && p.opts && p.opts.m === 'ledLight') (ENC.userData.withRoof ||= []).push(g); }
 STATIONS.forEach((s, i) => {
   place(s);
   s.num = i + 1;
@@ -243,8 +191,9 @@ STATIONS.forEach((s, i) => {
 });
 
 // ------------------------------------------------------------------ cutaway walls
-function updateCutaway(camPos, forceAll = false) {
+function updateCutaway(camPos, forceAll = false, target = null) {
   const c = v2(camPos.x, camPos.z);
+  MD.enclosureCutaway(ENC, camPos, target);
   for (const w of WALLS) {
     const outside = c.clone().sub(w.a).dot(w.n) > 0.01;
     const cut = w.cut && (forceAll || outside || w.closet);
@@ -337,7 +286,6 @@ function renderPlan() {
   ortho.updateProjectionMatrix();
   updateCutaway(ortho.position, false);
   for (const r of ROOM.blocked || []) r.mesh.visible = true;
-  // hide the enclosure's see-through panels' fill on the plan, keep its frame
   sun.position.set(RC.x - 0.6, 16, RC.z - 1.0);
   sun.intensity = 1.2;
   renderer.render(scene, ortho);
@@ -504,7 +452,7 @@ function frame(t) {
   }
   persp.fov = fov; persp.updateProjectionMatrix();
   persp.position.copy(pos); persp.lookAt(target);
-  updateCutaway(pos);
+  updateCutaway(pos, false, target);
   // which stop is "current", and how visible its caption is
   let cur = null, alpha = 0;
   if (seg.stop !== undefined) {

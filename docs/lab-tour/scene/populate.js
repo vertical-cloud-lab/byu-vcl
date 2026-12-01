@@ -127,33 +127,11 @@ function updateCutaway(camPos) {
 }
 
 // ------------------------------------------------------------------ the enclosure (an asset: it rises in the animation)
+// galvanized panels and strip doors from models.js; MD.enclosureCutaway() cuts its faces down per view
+let ENC = null;
 function buildEnclosure() {
-  const E = ENCLOSURE, h = E.h, root = new THREE.Group();
-  for (const s of E.sides) {
-    const a = v2(...s.a), b = v2(...s.b), len = a.distanceTo(b), dir = b.clone().sub(a).normalize(), ang = Math.atan2(-dir.y, dir.x);
-    const put = (mesh, sAlong, y) => { mesh.position.set(a.x + dir.x * sAlong, y, a.y + dir.y * sAlong); mesh.rotation.y = ang; root.add(mesh); return mesh; };
-    const ops = (s.openings || []).slice().sort((p, q) => p.from - q.from);
-    const panel = (s0, s1, y0 = 0, y1 = h) => { if (s1 - s0 < 0.01) return; const m = new THREE.Mesh(new THREE.BoxGeometry(s1 - s0, y1 - y0, 0.02), MD.mat('panel')); m.renderOrder = 3; put(m, (s0 + s1) / 2, (y0 + y1) / 2); };
-    let cur = 0;
-    for (const o of ops) { panel(cur, o.from); cur = o.to; }
-    panel(cur, len);
-    const nPost = Math.max(1, Math.round(len / 1.2));
-    for (let i = 0; i <= nPost; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.04, h, 0.04), MD.mat('panelEdge')); p.castShadow = true; put(p, (i * len) / nPost, h / 2); }
-    put(new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, 0.05), MD.mat('panelEdge')), len / 2, h - 0.025);
-    for (const o of ops) {
-      const c = MD.stripCurtain(o.to - o.from, o.h ?? h);
-      c.position.set(a.x + dir.x * (o.from + o.to) / 2, 0, a.y + dir.y * (o.from + o.to) / 2); c.rotation.y = ang; root.add(c);
-      if ((o.h ?? h) < h) panel(o.from, o.to, o.h, h);
-    }
-  }
-  const [x0, y0] = E.outline[0], [x1, y1] = E.outline[2];
-  const beam = (len, x, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.06), MD.mat('panelEdge')); m.position.set(x, h - 0.03, z); m.rotation.y = ry; m.castShadow = true; root.add(m); };
-  beam(x1 - x0, (x0 + x1) / 2, y0 + 0.03, 0); beam(x1 - x0, (x0 + x1) / 2, y1, 0);
-  beam(y1 - y0, x0 + 0.03, (y0 + y1) / 2, Math.PI / 2); beam(y1 - y0, x1, (y0 + y1) / 2, Math.PI / 2);
-  for (const f of [0.33, 0.66]) beam(y1 - y0, x0 + f * (x1 - x0), (y0 + y1) / 2, Math.PI / 2);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.01, y1 - y0), MD.mat('roof'));
-  roof.position.set((x0 + x1) / 2, h, (y0 + y1) / 2); roof.renderOrder = 6; root.add(roof);
-  return root;
+  ENC = MD.enclosure(ENCLOSURE);
+  return ENC;
 }
 
 // ------------------------------------------------------------------ assets
@@ -250,8 +228,10 @@ function mergeItem(g) {
 // ------------------------------------------------------------------ inventory and the timeline
 const INV = await (await fetch('../populate/inventory.json')).json();
 buildRoom();
+const CEILING_FIX = [];   // fixtures on the enclosure's ceiling: hidden with it in the views from above
 for (const f of INV.fixtures) {
   const g = await buildItem(f); scene.add(g); mergeItem(g);
+  if (/enclosure ceiling/.test(f.name)) CEILING_FIX.push(g);
   if (['wallBoard', 'towelDispenser', 'fireAlarm', 'wallSign', 'disconnect', 'hook', 'shutter', 'wallPipes'].includes(f.kind)) WALL_FIX.push({ g, p: v2(f.x, f.y) });
 }
 const ITEMS = [];
@@ -259,10 +239,14 @@ for (const it of INV.items) {
   const g = await buildItem(it);
   g.userData.base = g.position.clone();
   scene.add(g);
-  if (Q.get('merge') !== '0') mergeItem(g);
+  if (Q.get('merge') !== '0') {
+    if (it.kind === 'enclosure') for (const part of [...ENC.userData.faces.flatMap((f) => [f.full, f.cut]), ENC.userData.roof]) { const v = part.visible; part.visible = true; mergeItem(part); part.visible = v; }
+    else mergeItem(g);
+  }
   const bb = new THREE.Box3().setFromObject(g);
   ITEMS.push({ it, g, bb, size: bb.getSize(new THREE.Vector3()).length() });
 }
+if (ENC) ENC.userData.withRoof = CEILING_FIX;
 const GROUPS = INV.groups.map((gr) => ({ ...gr, items: ITEMS.filter((x) => x.it.group === gr.id) }));
 for (const x of ITEMS) if (!GROUPS.find((gr) => gr.id === x.it.group)) console.error('item in unknown group', x.it.id, x.it.group);
 
@@ -413,6 +397,7 @@ function frame(time) {
   const v = camAt(time);
   camera.position.copy(v.pos); camera.fov = v.fov; camera.updateProjectionMatrix(); camera.lookAt(v.at);
   updateCutaway(v.pos);
+  MD.enclosureCutaway(ENC, v.pos, v.at);
   overlayAt(time);
   renderer.render(scene, camera);
 }
@@ -421,6 +406,7 @@ function still(view) {
   for (const x of ITEMS) { x.g.visible = MODE !== 'empty'; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
   camera.position.copy(view.pos); camera.fov = view.fov; camera.updateProjectionMatrix(); camera.lookAt(view.at);
   updateCutaway(view.pos);
+  MD.enclosureCutaway(ENC, view.pos);   // stills stand at full height unless seen from above, as in the room
   renderer.render(scene, camera);
 }
 
@@ -484,7 +470,7 @@ if (MODE === 'lineup') {
   Object.assign(cam, { left: -span * asp / 2, right: span * asp / 2, top: span / 2, bottom: -span / 2 });
   cam.position.set(ROOM.w / 2, 20, ROOM.l / 2); cam.up.set(0, 0, -1); cam.lookAt(ROOM.w / 2, 0, ROOM.l / 2); cam.updateProjectionMatrix();
   for (const w of WALLS) { w.full.visible = false; w.curb.visible = true; }
-  for (const x of ITEMS) if (x.it.kind === 'enclosure') x.g.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth > 3) o.visible = false; });
+  MD.enclosureCutaway(ENC, cam.position);
   renderer.render(scene, cam);
   const st = document.createElement('style');
   st.textContent = '.pl{position:absolute;font-size:17px;font-weight:700;color:#111827;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(-50%,-50%)}.pl.cad{border:2px solid #2563eb}.pl.est{border:2px dashed #b45309}.ptl{position:absolute;left:40px;top:30px;font-size:40px;font-weight:900;color:#0f172a}.pst{position:absolute;left:40px;top:84px;font-size:24px;color:#334155;width:470px;line-height:32px}';
