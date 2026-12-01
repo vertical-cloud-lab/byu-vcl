@@ -1316,9 +1316,9 @@ def audit_table(path: Path):
         while note and d.textlength(note, font=fn) > W - 1420 - 40:
             note = note[:-2].rstrip() + "…"
         d.text((1420, yy + 2), note, font=fn, fill=INK)
-    d.text((40, H - 50), "Rendered: height and rate as drawn; round 16, round 17: that round's render, cut from its video. "
-           "Frames checked: every frame as shown, once however many parts touch. \"Anything moving\" adds trays, "
-           "doors, MiRs, tables and people.", font=font(20), fill=GREY)
+    d.text((40, H - 50), "Rendered: as drawn; round 16 or 17: that round's render, cut from its video. "
+           "Frames checked: each frame once. \"Anything moving\" adds trays, doors, MiRs, tables and people.",
+           font=font(20), fill=GREY)
     im.save(path, optimize=True)
     return rows
 
