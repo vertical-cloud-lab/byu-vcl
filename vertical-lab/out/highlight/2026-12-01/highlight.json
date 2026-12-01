@@ -1,13 +1,13 @@
 {
  "name": "vertical_lab_highlight_2026-12-01",
  "edition": "2026-12-01",
- "seconds": 222.99,
+ "seconds": 225.99,
  "size": [
   1280,
   720
  ],
  "fps": 30,
- "built": "2026-12-01T18:01:58Z",
+ "built": "2026-12-01T18:07:40Z",
  "sources": {
   "r18": {
    "video": "https://www.youtube.com/watch?v=ivSOQAFFWHM",
@@ -46,8 +46,8 @@
  "first_edition": "out/highlight/highlight.json (round 15, https://www.youtube.com/watch?v=lnpVq8JvnJM)",
  "supersedes": "out/highlight/2026-11-28/highlight.json (round 16, https://www.youtube.com/watch?v=b3kamYpyCpo)",
  "framecheck": "check/framecheck.json, check/framecheck_sheet.png",
- "mp4_sha256": "59fd38fb3cd0cc60f3d1e47fc247773eda58050602454adeadeb4ff724e2224f",
- "mp4_bytes": 25891497,
+ "mp4_sha256": "62ce9f2e7506907566a15b3b0bc335c50ab4bd1a134de4a7d7f421d2bde898bd",
+ "mp4_bytes": 26057386,
  "parts": [
   {
    "part": "title card",
@@ -360,17 +360,17 @@
    "section": "New in the lab",
    "chapter": "Services on every tray",
    "start_s": 108.09,
-   "seconds": 10.0,
+   "seconds": 11.0,
    "caption": "Stäubli CombiTac dock: power, Ethernet, air, N2 and chilled water mate in a set order; each powered tray has a UPS",
    "arm": "",
    "what": "The dock's head comes in; the last 15 mm of the electrical frame at Staubli's mating speed.",
    "still": "stills/10_coupling.png",
    "src": "r18",
    "src_s": [
-    255.0,
+    254.0,
     265.0
    ],
-   "src_link": "https://youtu.be/ivSOQAFFWHM?t=255",
+   "src_link": "https://youtu.be/ivSOQAFFWHM?t=254",
    "still_src_s": 262.0,
    "was": {
     "src": "r16",
@@ -392,18 +392,18 @@
    "part": "safety",
    "section": "New in the lab",
    "chapter": "Safety assets (#379)",
-   "start_s": 117.59,
-   "seconds": 10.0,
+   "start_s": 118.59,
+   "seconds": 11.0,
    "caption": "Amerex B570 Class D extinguishers, 30 lb of Super D: on every MiR250 in an 811 bracket, and at each powder station",
    "arm": "",
    "what": "The B570 strapped into its 811 bracket on the MiR250's cabinet, ready for anyone near the robot.",
    "still": "stills/11_safety.png",
    "src": "r18",
    "src_s": [
-    541.6,
+    540.6,
     551.6
    ],
-   "src_link": "https://youtu.be/ivSOQAFFWHM?t=541",
+   "src_link": "https://youtu.be/ivSOQAFFWHM?t=540",
    "still_src_s": 545.8,
    "was": {
     "src": "r16",
@@ -425,7 +425,7 @@
    "part": "batch",
    "section": "New in rounds 17-18",
    "chapter": "The safety batch (#470-#487)",
-   "start_s": 127.09,
+   "start_s": 129.09,
    "seconds": 12.0,
    "caption": "Eighteen safety topics in one floor layout: exits, the gas bank, Class D posts and kits, the chemical corner, the visitor bay",
    "arm": "",
@@ -443,7 +443,7 @@
    "part": "floor",
    "section": "New in the lab",
    "chapter": "Cleaning the floor (#369)",
-   "start_s": 138.59,
+   "start_s": 140.59,
    "seconds": 11.0,
    "caption": "Unit 3 squeegees the floor on a Nilfisk CFM 118EXP explosion-proof vacuum's hose, then its camera checks the colour",
    "arm": "unit 3: UR12e on a MiR250",
@@ -476,7 +476,7 @@
    "part": "waste",
    "section": "New in round 16",
    "chapter": "Waste (#371)",
-   "start_s": 149.09,
+   "start_s": 151.09,
    "seconds": 11.0,
    "caption": "A person changes the 118EXP's liner: sealed in place, lifted out to the Al-family pail. Powder waste never rides a MiR250",
    "arm": "a person, not an arm",
@@ -509,18 +509,18 @@
    "part": "scaleup",
    "section": "New in the lab",
    "chapter": "Scaling up",
-   "start_s": 159.59,
-   "seconds": 10.0,
+   "start_s": 161.59,
+   "seconds": 11.0,
    "caption": "EOS M 400-4: four lasers on one 400 x 400 mm build, two Sentinel-1 antenna brackets after RUAG's case study (shape ours)",
    "arm": "",
    "what": "The EOS's four lasers on the case study's two brackets, drawn see-through.",
    "still": "stills/15_scaleup.png",
    "src": "r18",
    "src_s": [
-    4844.4,
+    4843.4,
     4854.4
    ],
-   "src_link": "https://youtu.be/ivSOQAFFWHM?t=4844",
+   "src_link": "https://youtu.be/ivSOQAFFWHM?t=4843",
    "still_src_s": 4851.4,
    "was": {
     "src": "r16",
@@ -542,7 +542,7 @@
    "part": "replay",
    "section": "The digital twin, round 5",
    "chapter": "Two simulated years",
-   "start_s": 169.09,
+   "start_s": 172.09,
    "seconds": 11.5,
    "caption": "From day 161 the run's own bookings move the 3-D lab: trays to the openings, units to the docks (seed 1 of 16)",
    "arm": "simulated",
@@ -560,7 +560,7 @@
    "part": "compare",
    "section": "The digital twin, round 5",
    "chapter": "The two labs, like for like",
-   "start_s": 180.09,
+   "start_s": 183.09,
    "seconds": 11.0,
    "caption": "Copper: 1.5-2.1x sooner in the automated lab with the funnel, 2x or more with BOFN or pKGFN. Aluminium's first: a tie",
    "arm": "simulated, 16 runs an arm",
@@ -578,7 +578,7 @@
    "part": "floorspace",
    "section": "The digital twin, round 5",
    "chapter": "Floor space (#406)",
-   "start_s": 190.59,
+   "start_s": 193.59,
    "seconds": 11.0,
    "caption": "The same 45 tray positions: 3,029 sq ft in the vertical lab against 6,192 laid out flat for robots, 51 % less floor",
    "arm": "design layouts",
@@ -595,8 +595,8 @@
   {
    "part": "lab",
    "section": "",
-   "chapter": "The whole lab at speed: a model year, week by week, then month by month",
-   "start_s": 201.09,
+   "chapter": "The whole lab at speed: a model year, month by month",
+   "start_s": 204.09,
    "seconds": 15.4,
    "caption": "Two 30 ft Kardex Shuttle XP 500s, the floor machines, two UR12e arms on MiR250s and unit 3, the floor cleaner",
    "arm": "",
@@ -627,7 +627,7 @@
   },
   {
    "part": "end card",
-   "start_s": 215.99,
+   "start_s": 218.99,
    "seconds": 7.0
   }
  ]

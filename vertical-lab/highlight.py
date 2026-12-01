@@ -10,9 +10,9 @@ Before cutting: check every still frame against frame, as that doc says, and re-
 Fetch through the CubXL Pi, as earlier rounds did. Upload the new cut unlisted, as before, and say which earlier cut it
 supersedes."
 
-Earlier editions: 2026-11-28 (round 16, public as b3kamYpyCpo; this file at b30f836, outputs in out/highlight/2026-11-28/)
-and the first, 2026-11-25 (round 15; this file at d349073, outputs in out/highlight/). This edition's go to
-out/highlight/2026-12-01/.
+Earlier editions: 2026-11-28 (round 16, public as b3kamYpyCpo; this file at b30f836, its outputs in
+out/highlight/2026-11-28/) and the first, 2026-11-25 (round 15; this file at d349073, its outputs in out/highlight/).
+This edition's go to out/highlight/2026-12-01/.
 
 No renders survive their runners (out/r18/ and the twin's video folders are git-ignored), so every shot is cut from a
 video as YouTube serves it, fetched only around each shot: its HLS stream (H.264 at 30 fps, the highest bitrate YouTube
@@ -82,11 +82,12 @@ def url(src: str, t: float | None = None) -> str:
 
 # The recipe (safety/handoffs.md at f6153c0 on PR #318's branch, from out/r18_highlight_map.json there): each round-16
 # shot's t0, t1 and still in round 18's long-form, carried by its sub-step. `framecheck` tests it against round 16.
-RECIPE = {"charge": (1274.4, 1285.4, 1274.67), "atomize": (1820.4, 1833.0, 1831.36), "sieve": (2968.4, 2980.4, 2979.47),
-          "powder": (3254.4, 3267.9, 3267.47), "tensile": (3714.9, 3727.39, 3726.37), "prep": (3999.0, 4011.2, 4000.86),
-          "characterize": (4146.4, 4158.4, 4157.46), "plate": (2371.8, 2383.1, 2372.8), "coupling": (254.0, 265.0, 262.0),
-          "safety": (540.6, 551.6, 545.8), "floor": (5196.6, 5207.6, 5201.4), "waste": (5417.4, 5429.4, 5427.4),
-          "scaleup": (4843.4, 4854.4, 4851.4), "lab": (5543.4, 5560.8, 5549.83)}
+RECIPE = {"charge": (1274.4, 1285.4, 1274.67), "atomize": (1820.4, 1833.0, 1831.36),
+          "sieve": (2968.4, 2980.4, 2979.47), "powder": (3254.4, 3267.9, 3267.47),
+          "tensile": (3714.9, 3727.39, 3726.37), "prep": (3999.0, 4011.2, 4000.86),
+          "characterize": (4146.4, 4158.4, 4157.46), "plate": (2371.8, 2383.1, 2372.8),
+          "coupling": (254.0, 265.0, 262.0), "safety": (540.6, 551.6, 545.8), "floor": (5196.6, 5207.6, 5201.4),
+          "waste": (5417.4, 5429.4, 5427.4), "scaleup": (4843.4, 4854.4, 4851.4), "lab": (5543.4, 5560.8, 5549.83)}
 
 # t0/t1/still: seconds in the source. band_top: 2 px above the highest the source's caption band reaches in the shot
 # (the long-form's navy rule is at 668, 644, 620 or 596 for one to four lines; `bandscan` measures it), so one band of
@@ -94,9 +95,10 @@ RECIPE = {"charge": (1274.4, 1285.4, 1274.67), "atomize": (1820.4, 1833.0, 1831.
 # seconds are the long-form's own "first year" card, which has no band). sec: the section, named in the band.
 # was: the same shot in round 16 (the 2026-11-28 edition's t0, t1, still), for `framecheck`.
 # Against the recipe: prep is 2.4 s later (`framecheck`: round 18's prep runs 107.4 s after round 16's, as every other
-# alloy shot does; the recipe's 105.0, matched by caption, put the still mid-move); coupling, safety, waste and
-# scaleup start 1 s later and the finale 2 s later, so the cut stays near the 2026-11-28 edition's 3:37 with the
-# safety walk-round added.
+# alloy shot does; the recipe's 105.0, matched by caption, put the still mid-move); waste starts 1 s later and the
+# finale 2 s later, to keep the cut near the 2026-11-28 edition's 3:37 with the safety walk-round added. No shot is
+# shorter than 11 s: YouTube makes chapters only if every one is at least 10 s, and a 10 s shot after a 0.5 s
+# dissolve gives 9-10 s between whole-second stamps.
 SHOTS = [
     # ---- the alloy route, round 18 (the first edition's moments; the props of the safety batch are on the floor)
     dict(key="charge", src="r18", sec="The alloy route", tag="1/7", title="The charge", arm=ARM,
@@ -148,12 +150,12 @@ SHOTS = [
                  "a W-coated plate on",
          what="One of eight atomizer turnaround clips: the old plate slid off its stud, the new one slid on."),
     dict(key="coupling", src="r18", sec="New in the lab", tag="", title="Services on every tray", arm="",
-         t0=255.0, t1=265.0, still=262.0, was=("r16", 254.0, 265.0, 262.0),
+         t0=254.0, t1=265.0, still=262.0, was=("r16", 254.0, 265.0, 262.0),
          caption="Stäubli CombiTac dock: power, Ethernet, air, N2 and "
                  "chilled water mate in a set order; each powered tray has a UPS",
          what="The dock's head comes in; the last 15 mm of the electrical frame at Staubli's mating speed."),
     dict(key="safety", src="r18", sec="New in the lab", tag="", title="Safety assets (#379)", arm="",
-         t0=541.6, t1=551.6, still=545.8, was=("r16", 539.8, 550.8, 545.0),
+         t0=540.6, t1=551.6, still=545.8, was=("r16", 539.8, 550.8, 545.0),
          caption="Amerex B570 Class D extinguishers, 30 lb of Super D: on "
                  "every MiR250 in an 811 bracket, and at each powder station",
          what="The B570 strapped into its 811 bracket on the MiR250's cabinet, ready for anyone near the robot."),
@@ -174,7 +176,7 @@ SHOTS = [
                  "lifted out to the Al-family pail. Powder waste never rides a MiR250",
          what="Vacuum unplugged, head off, the liner sealed in place and carried to its family's pail."),
     dict(key="scaleup", src="r18", sec="New in the lab", tag="", title="Scaling up", arm="",
-         t0=4844.4, t1=4854.4, still=4851.4, band_top=618, was=("r16", 4736.0, 4747.0, 4744.0),
+         t0=4843.4, t1=4854.4, still=4851.4, band_top=618, was=("r16", 4736.0, 4747.0, 4744.0),
          caption="EOS M 400-4: four lasers on one 400 x 400 mm build, two Sentinel-1 antenna brackets after RUAG's "
                  "case study (shape ours)",
          what="The EOS's four lasers on the case study's two brackets, drawn see-through."),
@@ -195,8 +197,8 @@ SHOTS = [
                  "51 % less floor",
          what="Three layouts side by side, then the Shuttles' 45 trays as bench positions."),
     # ---- the finale (round 17's render of the time-lapse, as round 18's long-form plays it)
-    dict(key="lab", src="r18", sec="", tag="", title="The whole lab at speed: a model year, week by week, "
-         "then month by month", arm="", t0=5545.4, t1=5560.8, still=5549.83, band_top=618, band_until=10.38,
+    dict(key="lab", src="r18", sec="", tag="", title="The whole lab at speed: a model year, month by month", arm="",
+         t0=5545.4, t1=5560.8, still=5549.83, band_top=618, band_until=10.38,
          was=("r16", 5436.0, 5453.4, 5442.43),
          caption="Two 30 ft Kardex Shuttle XP 500s, the floor machines, two UR12e arms on MiR250s and unit 3, "
                  "the floor cleaner",
@@ -685,14 +687,11 @@ def build():
 # ===================================================================================================== upload
 def description(rec: dict, commit: str) -> str:
     r18, tw = SOURCES["r18"], SOURCES["twin"]
-    lines = ["Where BYU's vertical cloud lab design study stands on 1 December 2026: seven shots of the alloy route "
-             "in 3-D from round 18's long-form, which now has the safety batch's props on the floor; one of the "
-             "lab's own atomizer; seven of what the lab model gained since round 15, the newest the safety batch of "
-             "rounds 17-18; three from the digital twin's latest finished round; then the whole lab at speed. Each "
-             "caption names the instruments or the result in the shot; the sources' own captions and narration are "
-             "left out.",
+    lines = ["BYU's vertical cloud lab design study on 1 December 2026, in 3-D: the alloy route from round 18's "
+             "long-form, now with the safety batch's props on the floor; the lab's own atomizer; what the lab model "
+             "gained since round 15, the newest the safety batch; the digital twin; the whole lab at speed.",
              "",
-             "It replaces the 28 November edition, cut from round 16 (https://www.youtube.com/watch?v=b3kamYpyCpo).",
+             "It replaces the 28 November edition, cut from round 16: https://www.youtube.com/watch?v=b3kamYpyCpo",
              ""]
     shots = [p for p in rec["parts"] if "caption" in p]
     for i, p in enumerate(shots):
@@ -709,26 +708,25 @@ def description(rec: dict, commit: str) -> str:
               "vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in "
               "2025) on MiR250 mobile bases work at their openings and at the floor machines. Panels that aren't "
               "measured are badged computed or illustrative.",
-              "The safety batch (PRs #470-#487): eighteen safety topics, from the exits, the gas bank and the "
-              "electrical bay to fire blankets, the chemical corner and a visitor bay, settled into one floor layout, "
-              "each prop checked against the robots' docks, lanes, turning circles and reach and the walks to the "
-              "doors. It is a design, not an installation.",
+              "The safety batch (PRs #470-#487): eighteen safety topics, from exits and the gas bank to fire "
+              "blankets and a visitor bay, in one floor layout, each prop checked against the robots' docks, lanes "
+              "and reach. A design, not an installation.",
               "The digital twin's results are simulated: synthetic truths, simulated instruments, and assumed "
               "capacities, prices, lead times and schedules. Its atomizer rates are design targets, not the lab's "
-              "record. Round 5 is its latest finished round (16 runs an arm, like for like); round 6 has no results "
-              "written up yet.",
+              "record. Round 5 is its latest finished round (16 runs an arm, like for like); round 6 isn't written up "
+              "yet.",
               "",
               "In the real lab (https://github.com/" + DAL + "): the AMAZEMET rePowder logged 10 runs from 2 Oct to "
               "13 Nov 2026, five of aluminium alloys and five of 630 nickel aluminium bronze. The bronze of 27 and 28 "
               "Oct, sieved together, gave 1,015 g under 250 um from 1,938 g charged (DAL PR 286). It hasn't run since "
-              "13 Nov, when a run burned the collection cup's seals; the next runs wait on a new cup (DAL #269; a "
-              "lab-built one is designed in DAL PR 302). The lab's own powder hasn't been printed yet; AlSi10Mg "
+              "13 Nov, when a run burned the collection cup's seals; the next runs wait on a new cup (DAL #269). "
+              "The lab's own powder hasn't been printed yet; AlSi10Mg "
               "printed at the University of Utah from bought powder gave a yield strength of 228 +/- 13 MPa and a "
               "UTS of 376 +/- 10 MPa (DAL PR 288).",
               "",
-              "An open question, in PR #410 (under review): is the vertical lift worth it? In the twin's own logs the "
-              "mobile manipulators are 1-2 % busy, so transport doesn't bind; the gain is floor space (29 % less "
-              "for today's 43 instruments, 51 % at the Shuttles' full 45 trays). "
+              "Open in PR #410: is the vertical lift worth it? In the twin's logs the mobile manipulators are 1-2 % "
+              "busy, so transport doesn't bind; the gain is floor space (29 % less for today's 43 instruments, 51 % "
+              "at the Shuttles' full 45 trays). "
               f"https://github.com/{REPO}/pull/410",
               "",
               f"Cut with https://github.com/{REPO}/blob/{commit}/vertical-lab/highlight.py from the videos as YouTube "
@@ -760,6 +758,9 @@ def upload(privacy: str = "unlisted", notify: bool = False):
     title = "The vertical cloud lab, December 2026: the alloy route, the safety batch and the digital twin (3-D)"
     assert len(title) <= 100, len(title)
     desc = with_triggering_link(description(rec, commit))
+    if len(desc.encode()) > 5000 or "<" in desc or ">" in desc:
+        raise SystemExit(f"the description is {len(desc.encode())} bytes or has angle brackets; YouTube takes "
+                         "5,000 bytes at most and no < or >")
     body = {"snippet": {"title": title, "description": desc,
                         "tags": Y.TAGS + ["highlights", "digital twin", "lab safety"],
                         "categoryId": "28", "defaultLanguage": "en"},
