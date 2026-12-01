@@ -14,6 +14,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | [`render.mjs`](render.mjs) | Renders all of them with headless Chrome |
 | [`recon_tour.mp4`](recon_tour.mp4), [`recon_tour.gif`](recon_tour.gif), [`recon_overview.png`](recon_overview.png), [`recon_plan.png`](recon_plan.png) | **The real room**, rebuilt as a point cloud from the two-phone walk of 30 November ([`recon/`](recon/README.md)). The fly-through follows the walk at 8× with both phones' frames inset. [`scene/recon.js`](scene/recon.js) draws it |
 | [`take2/`](take2/README.md) | **The second walk**, filmed the same day (right `ThrgsDuzFO0`, left `TAVhYo-cam0`) and rebuilt on its own. [`take2/tour.mp4`](take2/tour.mp4) (55 s) follows that walk as a smooth fused mesh with no empty pixels, including the PiPER cell and the 3D printers, then orbits that corner. [`take2/compare.jpg`](take2/compare.jpg) puts real frames beside the mesh rendered from the same pose |
+| [`populate/`](populate/README.md) | **Every freestanding object as its own 3-D asset.** [`populate/populate.mp4`](populate/populate.mp4) (86.5 s) starts from the empty room and puts back the 296 objects that take 2 shows, area by area, with the lab's own CAD and Opentrons' OT-2 model wherever they exist. [`populate/inventory.csv`](populate/inventory.csv) lists each one with its position, asset, source and the frame it was read from. The walk also settled four of the open questions below |
 
 ![Overview](overview.png)
 
@@ -107,7 +108,7 @@ the machine yet, so they aren't drawn.
 
 ## Not in the pictures, and why
 
-- **H2D "Théoden" and the second A1 mini "Tinkerbell": in CB 152A, not CB154.**
+- **H2D "Théoden" and the second A1 mini "Tinkerbell": in CB 152A, not CB154.** *(Out of date: on 30 November the H2D was in CB154, on a bench beside the PiPER cell, and a second A1 mini, presumably Tinkerbell, stood on a whiteboard bench. See [`populate/`](populate/README.md).)*
   - me-madsen, [#132](https://github.com/vertical-cloud-lab/byu-vcl/issues/132), 2026-06-22, on the printers' filament order: "It's currently in CB 152A underneath the counter where the 3D printers are located."
   - [#181](https://github.com/vertical-cloud-lab/byu-vcl/issues/181), the printers' maintenance tracker: TPU and PTFE tube "placed in CB152A" (10-05).
   - The H2D's own camera shows CB 152A's yellow walls and tensegrity specimens. Tinkerbell's shows windows, which CB154 doesn't have.
@@ -132,6 +133,8 @@ the machine yet, so they aren't drawn.
   9/1 video thumbnail, but nothing records where, so it isn't drawn.
 
 ## Open questions (a quick look in the room would settle them)
+
+**Update, 1 December: the second two-phone walk answers 1, 2, 3 (the AirGradient) and 5** ([`populate/README.md`](populate/README.md#what-the-walk-settled)). The doser is on the prep table inside the enclosure; the "table" under the whiteboard is two black-top benches on open wood shelves; the AirGradient sits on the heat exchanger; and the H2D is in CB154, beside the PiPER cell. For 4, the frames show about 0.7 m of block wall between the enclosure and door 154-2, which agrees with the October photos rather than the plan. The scene in `scene/lab.js` still draws the earlier answers; `scene/populate.html` draws the new ones.
 
 1. **Which side of the enclosure's steel is the powder doser on?** From 10-26 it stands on a white top against
    galvanized sheet. It is drawn on the prep table inside; a white table against the outside of a face is the

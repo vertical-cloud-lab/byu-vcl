@@ -2,18 +2,20 @@
 
 ![The empty lab filling up, area by area](populate.gif)
 
-[`populate.mp4`](populate.mp4) (1920 × 1080, 24 fps) starts from the empty room (walls, doors and the built-in
-counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk of
-30 November shows: **296 objects, each its own 3-D asset**, area by area. A caption names each larger object as it
-lands, with a tag for where its model came from: <b>blue</b> for CAD that already existed (the lab's own repos or the
-vendor's), <b>green</b> for a model made for this pass. The counter at the top right keeps the tally.
+[`populate.mp4`](populate.mp4) (86.5 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
+built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
+of 30 November shows: **296 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
+photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
+from: <b>blue</b> for CAD that already existed (the lab's repos or the vendor's), <b>green</b> for a model made for
+this pass. The counter at the top right keeps the tally.
 
 | File | What |
 | --- | --- |
-| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation (the GIF is 720 px at 6 fps) |
+| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation (the GIF is the same run at 640 px and 4 fps) |
+| [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four walk frames beside the model from about the same spot |
 | [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
-| [`assets.png`](assets.png) | One tile per kind of asset behind the 296 objects, with its source |
+| [`assets.png`](assets.png) | One tile for each of the 86 kinds of asset behind the 296 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`assets.js`](../scene/assets.js) | The scene and the new parametric models |
@@ -21,6 +23,12 @@ vendor's), <b>green</b> for a model made for this pass. The counter at the top r
 ![The finished room](full.png)
 
 ![From above](plan.png)
+
+![Walk frames beside the model](compare.jpg)
+
+*Left: the walk. Right: the model from about the same spot, placed by hand (the walk's own camera poses are too distorted to
+reuse, see below). Differences that remain: the model's atomizer is the lab-models envelope with a stainless housing
+added, and the cartons and bags are boxes and pillows of the right size and colour.*
 
 ## The assets
 

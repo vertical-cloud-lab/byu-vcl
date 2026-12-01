@@ -496,8 +496,16 @@ add(g, 'Grey square bin by door 154-2 (2)', kind='trashCan', opts=dict(d=0.3, h=
 
 
 # ============================================================================ write
+# one walk frame per area, shown as an inset while that area fills (copies in populate/photos/, 560 x 315)
+PHOTOS = {'enclosure': ('t0317_B', '1:45'), 'piper': ('t0415_B', '2:18'), 'entrance': ('t0503_B', '2:47'), 'desk': ('t0021_B', '0:07'),
+          'board': ('t0201_B', '1:07'), 'island': ('t0173_B', '0:57'), 'sink': ('t0237_B', '1:19')}
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
+    for gr in GROUPS:
+        if gr['id'] in PHOTOS:
+            gr['photo'] = dict(frame=PHOTOS[gr['id']][0], t=PHOTOS[gr['id']][1])
     meta = dict(title='BYU Vertical Cloud Lab · CB154', subtitle='Every freestanding object from the 30 November walk, as its own 3-D asset',
                 introA='The empty lab', introB='CB154 · walls, doors and built-ins only')
     out = dict(meta=meta, groups=GROUPS, fixtures=FIXTURES, items=ITEMS)

@@ -85,7 +85,7 @@ function buildWall(w) {
   slab(curb, a, dir, n, s, len, t, 0, ROOM.curb, wallMats());
   scene.add(full, curb);
   curb.visible = false;
-  WALLS.push({ full, curb, a, n, closet: !!w.closet });
+  WALLS.push({ full, curb, a, b, n, closet: !!w.closet });
 }
 function buildRoom() {
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2 * ROOM.wallT, ROOM.l + 2 * ROOM.wallT), MD.mat('floor'));
@@ -108,11 +108,21 @@ function buildRoom() {
     scene.add(m);
   }
 }
+const WALL_FIX = [];   // wall-mounted fixtures: hidden with the wall they hang on when it is cut down
 function updateCutaway(camPos) {
   const c = v2(camPos.x, camPos.z);
+  for (const f of WALL_FIX) f.g.visible = true;
   for (const w of WALLS) {
     const cut = c.clone().sub(w.a).dot(w.n) > 0.01 || (w.closet && camPos.y > 5);   // closet walls only for the high views
     w.full.visible = !cut; w.curb.visible = cut;
+    if (cut && w.b) {
+      const dir = w.b.clone().sub(w.a), len = dir.length();
+      dir.normalize();
+      for (const f of WALL_FIX) {
+        const d = f.p.clone().sub(w.a);
+        if (Math.abs(d.dot(w.n)) < 0.4 && d.dot(dir) > -0.3 && d.dot(dir) < len + 0.3) f.g.visible = false;
+      }
+    }
   }
 }
 
@@ -240,7 +250,10 @@ function mergeItem(g) {
 // ------------------------------------------------------------------ inventory and the timeline
 const INV = await (await fetch('../populate/inventory.json')).json();
 buildRoom();
-for (const f of INV.fixtures) { const g = await buildItem(f); scene.add(g); mergeItem(g); }
+for (const f of INV.fixtures) {
+  const g = await buildItem(f); scene.add(g); mergeItem(g);
+  if (['wallBoard', 'towelDispenser', 'fireAlarm', 'wallSign', 'disconnect', 'hook', 'shutter', 'wallPipes'].includes(f.kind)) WALL_FIX.push({ g, p: v2(f.x, f.y) });
+}
 const ITEMS = [];
 for (const it of INV.items) {
   const g = await buildItem(it);
@@ -279,7 +292,7 @@ function groupView(gr) {
   const az = (gr.az ?? 30) * DEG, el = (gr.el ?? 35) * DEG;
   return { pos: new THREE.Vector3(c.x + r * Math.cos(el) * Math.sin(az), c.y + r * Math.sin(el), c.z + r * Math.cos(el) * Math.cos(az)), at: c, fov: gr.fov || 42 };
 }
-const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 9.5, 11.5, ROOM.l / 2 + 10.5), at: new THREE.Vector3(ROOM.w / 2 - 0.4, 1.4, ROOM.l / 2 - 0.2), fov: 34 };
+const OVER = { pos: new THREE.Vector3(ROOM.w / 2 + 10.2, 12.2, ROOM.l / 2 + 11.2), at: new THREE.Vector3(ROOM.w / 2 - 0.3, 0.9, ROOM.l / 2 - 0.1), fov: 34 };
 for (const gr of GROUPS) gr.view = groupView(gr);
 
 function camAt(time) {
@@ -323,18 +336,29 @@ style.textContent = `
  .cap .l b{color:#fde68a}
  .tag{display:inline-block;font-size:26px;font-weight:700;border-radius:8px;padding:0 10px;margin-left:12px;vertical-align:4px;line-height:36px}
  .tag.cad{background:#2563eb}.tag.new{background:#0d9488}.tag.est{background:#b45309}
+ .pip{position:absolute;right:40px;bottom:150px;width:420px;height:236px;border:4px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.28);background:#000}
+ .pip img{width:100%;height:100%;display:block}
+ .pip span{position:absolute;left:0;top:0;background:rgba(15,23,42,.82);color:#fde68a;font-size:22px;font-weight:700;padding:2px 10px 4px;border-bottom-right-radius:8px}
  .big{position:absolute;left:50%;transform:translateX(-50%);top:118px;text-align:center;background:rgba(255,255,255,.9);border-radius:18px;padding:14px 40px 18px;box-shadow:0 4px 18px rgba(0,0,0,.12);white-space:nowrap}
  .big .a{font-size:64px;font-weight:900;color:#0f172a}
  .big .b{font-size:34px;font-weight:700;color:#1e293b}
 `;
 document.head.appendChild(style);
 const UI = {};
-function setupOverlay() {
+async function setupOverlay() {
   UI.ttl = div('ttl', INV.meta.title);
   UI.sub = div('sub', INV.meta.subtitle);
   UI.cnt = div('cnt', '');
   UI.cap = div('cap', '');
   UI.big = div('big', '');
+  // the walk's own photo of each area, preloaded so that every frame shows it from the first
+  UI.pip = {};
+  for (const gr of GROUPS.filter((g) => g.photo)) {
+    const box = div('pip', `<img src="../populate/photos/${gr.photo.frame}.jpg"><span>the walk, ${gr.photo.t}</span>`);
+    box.style.opacity = 0;
+    await box.querySelector('img').decode();
+    UI.pip[gr.id] = box;
+  }
 }
 const nCad = ITEMS.filter((x) => x.it.source && x.it.source.cad).length;
 function overlayAt(time) {
@@ -353,6 +377,11 @@ function overlayAt(time) {
   }
   UI.cap.innerHTML = html;
   UI.cap.style.display = html ? 'block' : 'none';
+  for (const [id, box] of Object.entries(UI.pip)) {
+    const g = GROUPS.find((x) => x.id === id), next = GROUPS[GROUPS.indexOf(g) + 1];
+    const t0 = g.tMove + TL.move * 0.6, t1 = next ? next.tMove : DURATION - TL.outro;
+    box.style.opacity = Math.max(0, Math.min(1, (time - t0) / 0.4, (t1 - time) / 0.4));
+  }
   if (time < TL.intro) {
     const o = Math.min(1, time / 0.6) * Math.min(1, (TL.intro - time) / 0.6);
     UI.big.innerHTML = `<div class="a">${INV.meta.introA}</div><div class="b">${INV.meta.introB}</div>`;
@@ -439,7 +468,7 @@ if (MODE === 'lineup') {
   await lineup();
   window.LAB = { ready: true };
 } else if (MODE === 'populate') {
-  setupOverlay();
+  await setupOverlay();
   window.LAB = { duration: DURATION, frame, ready: true, items: ITEMS.length, groups: GROUPS.map((g) => [g.id, g.tMove.toFixed(1)]), size: { width: W, height: H }, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries }) };
 } else if (MODE === 'plan') {
   const cam = new THREE.OrthographicCamera(-ROOM.w / 2 - 0.6, ROOM.w / 2 + 0.6, (ROOM.l / 2 + 0.4) * 1.0, -(ROOM.l / 2 + 0.4), 0.1, 50);
@@ -453,22 +482,22 @@ if (MODE === 'lineup') {
   st.textContent = '.pl{position:absolute;font-size:17px;font-weight:700;color:#111827;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(-50%,-50%)}.pl.cad{border:2px solid #2563eb}.pl.est{border:2px dashed #b45309}.ptl{position:absolute;left:40px;top:30px;font-size:40px;font-weight:900;color:#0f172a}.pst{position:absolute;left:40px;top:84px;font-size:24px;color:#334155;width:470px;line-height:32px}';
   document.head.appendChild(st);
   div('ptl', 'CB154, every object placed');
-  div('pst', `${ITEMS.length} freestanding objects, from above. Labels: the bigger pieces; <b style="color:#2563eb">blue</b> = the lab's own or vendor CAD; dashed = position estimated. Grid: 1 m.`);
+  div('pst', `${ITEMS.length} freestanding objects, from above. Labels: the biggest piece in each spot; <b style="color:#2563eb">blue</b> outline = the lab's own or vendor CAD; dashed = position estimated. Grid: 1 m. The atomizer enclosure is the frame at the top left.`);
   const g = new THREE.Group();
   const lm = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
   for (let x = 0; x <= ROOM.w; x += 1) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 3.5, 0), new THREE.Vector3(x, 3.5, ROOM.l)]), lm));
   for (let z = 0; z <= ROOM.l; z += 1) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 3.5, z), new THREE.Vector3(ROOM.w, 3.5, z)]), lm));
   scene.add(g);
   renderer.render(scene, cam);
+  // one label per neighbourhood: the biggest labelled object wins, the rest are left to the animation's captions
   const placed = [];
-  for (const x of ITEMS.filter((x) => x.it.label)) {
+  for (const x of ITEMS.filter((x) => x.it.label && x.it.kind !== 'enclosure').sort((a, b) => b.size - a.size)) {
     const c = x.bb.getCenter(new THREE.Vector3());
+    if (placed.some((q) => Math.hypot(q.x - c.x, q.z - c.z) < 0.75)) continue;
+    placed.push(c);
     const v = c.clone().project(cam);
-    let px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H;
-    for (let k = 0; k < 8 && placed.some(([qx, qy]) => Math.abs(qx - px) < 150 && Math.abs(qy - py) < 22); k++) py += 22;
-    placed.push([px, py]);
-    const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.name.replace(/ \(.*\)$/, '').slice(0, 34));
-    d.style.left = `${px}px`; d.style.top = `${py}px`;
+    const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.name.replace(/ \(.*\)$/, '').replace(/ ".*"$/, '').slice(0, 30));
+    d.style.left = `${(v.x + 1) / 2 * W}px`; d.style.top = `${(1 - v.y) / 2 * H}px`;
   }
   window.LAB = { ready: true };
 } else {
@@ -476,14 +505,6 @@ if (MODE === 'lineup') {
     ? { pos: new THREE.Vector3(...Q.get('cam').split(',').map(Number)), at: new THREE.Vector3(...Q.get('at').split(',').map(Number)), fov: +(Q.get('fov') || 60) }
     : OVER;
   still(view);
-  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }),
-    // exact camera (a phone's solved pose): position, 3x3 rotation whose columns are the camera's right, up and back axes
-    viewM: (pos, cols, fov) => {
-      for (const x of ITEMS) { x.g.visible = true; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
-      camera.position.set(...pos); camera.fov = fov; camera.updateProjectionMatrix();
-      const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(...cols[0]), new THREE.Vector3(...cols[1]), new THREE.Vector3(...cols[2]));
-      camera.quaternion.setFromRotationMatrix(m); camera.updateMatrixWorld(true);
-      updateCutaway(camera.position); renderer.render(scene, camera);
-    } };
+  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
 }
 window.READY = true;
