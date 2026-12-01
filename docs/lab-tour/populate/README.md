@@ -68,9 +68,15 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
 - **What is on each bench, shelf and floor** comes from the walk. [`inventory.py`](inventory.py) places each object
   on the surface it stands on, at the place along it where the frames show it, so a bench that moves takes its
   contents with it. Every row names the frame(s) it was read from (`ev` in the JSON, `evidence` in the CSV).
-- **The PiPER corner was measured.** Four points of known plan position (the pillar's two front edges, the cell's
-  E-stop leg and its front post) were clicked in the corner's frames and lifted through each frame's depth, which
-  pins the H2D bench (its left end just clear of the pillar), the blue cabinet, the step stool and the bin.
+- **The PiPER corner was measured** ([`corner_measure.py`](corner_measure.py), [`corner_measure.json`](corner_measure.json)).
+  Four points of known plan position (the pillar's two front edges, the cell's E-stop leg and its front post) were
+  clicked in the corner's frames and lifted through each frame's depth; the map that puts them on the plan (residuals
+  0.16–0.29 m) places the H2D bench, its left end just clear of the pillar, and the blue cabinet, the step stool and
+  the bin beside it.
+- **Mapping whole stretches onto the plan didn't work.** Fitting each stretch's wall-height points to the plan's
+  walls, automatically or from clicked room corners, gave scales that disagreed with the known sizes below and walls
+  that met at 76–87° instead of 90° ([`walls2d.py`](walls2d.py) finds them). The stretches are bent, not just
+  scaled, so they are used locally, never as a whole.
 - **Accuracy.** Documented stations: as before. New furniture: about ±0.3 m. Small objects: about ±0.1 m along the
   surface they sit on. Three positions have no direct evidence and are flagged `est` (the dehumidifier on the roof,
   the transformer, the enclosure camera).
@@ -165,7 +171,8 @@ python take2/frames.py right.mp4 left.mp4 take2/sync.json OUT --every 10    # th
 python populate/sfm2.py OUT --overlap 24                                     # one camera per phone
 python populate/remap_fixed.py OUT                                           # every piece with the long model's lenses
 python take2/depth.py infer OUT --step 1                                     # metric depth per frame
-python populate/fuse_stretch.py OUT --piece 0 --name corner --t0 134 --t1 159
+python populate/fuse_stretch.py OUT --piece 0 --name corner --t0 134 --t1 159   # also desk 0-23, benches2 52-86, ...
+python populate/corner_measure.py OUT
 python populate/knownsize.py OUT
 python populate/vp_focal.py OUT --per-phone 200
 ```
@@ -179,5 +186,7 @@ python populate/vp_focal.py OUT --per-phone 200
   pillow; tools lie flat. What is inside closed cabinets, drawers and cartons isn't modelled.
 - **The first 20 s and the end of the walk** (the entrance, the desk corner) solve with the rest of the walk but
   at a different scale; their contents come from the frames and lab.js, not from measurement.
-- **Not everything that stands in the room was filmed.** The walk skips some corners (behind the sink-side door, the
-  top of the enclosure); nothing is invented for them.
+- **Only what the walk filmed is there.** The tops of the tall cabinets, the inside of the PiPER cell's far side and
+  the space behind the strip doors' frames are barely in view, so anything there is missing rather than invented.
+- **Fixtures** (counters, the wall desk and its shelves, whiteboards, the shutter, dispensers) belong to the room and
+  are there from the first frame; the enclosure counts as an object and rises first.

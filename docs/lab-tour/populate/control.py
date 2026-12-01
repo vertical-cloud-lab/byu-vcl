@@ -1,5 +1,6 @@
-"""Pin each stretch of the walk to the floor plan with control points: features whose plan position is known
-(room corners, door jambs, pilaster and enclosure edges, the pillar), clicked in the walk's frames.
+"""Lift clicked pixels into a stretch's metric frame (lift_local) and fit a 2-D map onto the plan (fit). corner_measure.py
+uses both for the PiPER corner. As a script it pins whole stretches to the plan from control points: features whose
+plan position is known (room corners, door jambs, pilaster and enclosure edges, the pillar), clicked in the frames.
 
     python populate/control.py OUT populate/control.json [--model affine|similarity]
 

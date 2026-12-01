@@ -1,4 +1,4 @@
-"""Metric, levelled points and cameras for one stretch of take 2's walk, ready to register to the floor plan.
+"""Metric, levelled points and cameras for one stretch of take 2's walk.
 
     python populate/fuse_stretch.py OUT --piece 0 --name start --t0 20 --t1 86   # models from remap_fixed.py
 
@@ -11,7 +11,7 @@ Like ../take2/mesh.py's first two steps, but for a model with one camera per pho
    points are averaged on a 3 cm grid, keeping cells seen by 2+ frames.
 Writes OUT/stretch/<name>/points.npz (xyz in metres, z up, floor at 0; rgb; views) and frame.json (the
 transform from COLMAP, every camera's pose in this frame, and each depth map's fitted correction, so
-populate/lift.py can turn any pixel into a 3-D point).
+control.lift_local can turn any pixel into a 3-D point, as corner_measure.py does).
 """
 import argparse
 import csv
