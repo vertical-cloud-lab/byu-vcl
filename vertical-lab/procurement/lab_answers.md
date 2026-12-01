@@ -54,9 +54,11 @@ numbers, not commitments; the round-10 maintenance model (`out/upkeep_model.json
 | XRD, XRF and laser-diffraction measurements | about 380 each |
 | Powder made | about 170 kg |
 
-Most instruments are wanted as **one unit**. The VLMs, mobile manipulators and grippers are wanted as **two**. The
-UPSs and tray couplings are quoted as **15** (`infrastructure.md` sections 7 and 8). The model now powers 12 trays,
-since the passive stores carry none, so that count is to be rechecked. Quantities are in each vendor's section.
+Most instruments are wanted as **one unit**. The VLMs, mobile manipulators and grippers are wanted as **two**. What
+goes on every powered tray is wanted for the **12 powered trays**; the six passive stores carry none. That is 12 UPSs
+in three sizes (`infrastructure.md` section 8); 12 tray couplings with 14 docks, one in each slot a powered tray uses
+and one in each Shuttle's bay (section 7); and 28 stream cameras, 24 on the trays and 2 in each bay (section 15).
+Quantities are in each vendor's section.
 
 ## Automation: what we need from an instrument
 

@@ -47,7 +47,7 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 | 12 | Labconco Protector XStream, 4 ft | 1 | no |
 | 13 | Sentry Air 24 in ductless hood | 1 | no |
 | 14 | Tray glovebox: Vigor and others | 1 | no |
-| 15 | Stream cameras: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide | 15 trays, 2-3 each | no |
+| 15 | Stream cameras: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide | 28 (24 on 12 trays, 2 in each bay) | no |
 | 16 | PiKVM V4 Mini | 1+ | no |
 | 17 | Primera LX500c + AP380 | 1 + 1 | no |
 | 18 | Zebra ZD621t | 1 | tried |
@@ -1051,15 +1051,21 @@ Application: handling Mg, Li master alloys and fines in sealed cans; atmosphere 
 
 ---
 
-## 15. Stream cameras: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide
+## 15. Stream cameras: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide (28 units)
 
 ### 1. What we'd buy
-Per tray, 2-3 camera units: **Raspberry Pi 5** (16 GB or 8 GB), **Raspberry Pi HQ Camera** with a **16 mm C-mount lens** (22.2 × 16.8° view) and **Camera Module 3 Wide** (102 × 67°; 120° diagonal), a PoE or USB-C supply, a case and 2020 posts (`notes/services.md`).
-The lab already runs Pi streams (picam-ot2 at 144p; `CLAUDE.md`).
+**28 camera units: 24 on the 12 powered trays and 2 in each Shuttle's bay** (`notes/services.md`).
+- **On the trays:** A 2, B 1, C 2, D 3, E 3 and F 2 in Shuttle 1; G 2, H 2, I 2, K 1, L 2 and M 2 in Shuttle 2 (`services.TRAY_CAMS` and `setup_lab.CAMS` on PR #318, [`fb00a1d`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/services.py)).
+- **In the bays** (round 14): each bay now has a roof, and two units hang from it, middle back and middle front (`services.BAY_UNITS`; both bays get both, `setup_lab.py`).
+- **The six passive stores have none:** J, N and O since round 11, and S, P and Q since round 14. A store changes only at the opening, where the bay's units see it and the D405 on the arm's wrist sees each seat it picks from.
+- **Until 2026-12-01 this section counted 15 trays × 2-3 units, 30-45 sets.** Round 11 took the six units off the stores, and round 14 put a second unit in each bay. (`timelapse.cameras()` and `notes/security_cameras.md` still count one unit a bay, 26 in all.)
+- **Each unit** (`notes/services.md`, `notes/security_cameras.md`): a **Raspberry Pi 5** with its Active Cooler, a **Raspberry Pi HQ Camera** with the **16 mm C-mount lens** (22.2 × 16.8° view), a **Camera Module 3 Wide** (102 × 67°; 120° diagonal), two ribbons, a microSD card, and the 27 W USB-C supply on the tray's power strip. A PoE HAT is the other way to power it, but Raspberry Pi's PoE+ HAT lists only the Pi 4 and 3B+, so for a Pi 5 it would be Waveshare's (H) or (J). The unit stands on a 2020 post with a printed pan-tilt head (ours). The lab already runs Pi streams (picam-ot2 at 144p; `CLAUDE.md`).
+- **Price: $345.80 a unit** at PiShop's prices of 2026-11-20 (`notes/security_cameras.md`, "Bill of materials and cost"): a 4 GB Pi 5 $110.00, the Active Cooler $12.95, the 27 W supply $12.95, a 64 GB high-endurance microSD $29.00 (snippet), the HQ Camera $55.00, the 16 mm lens $62.50, the Camera Module 3 Wide $38.50, two ribbons at $2.45, and the post and printed head $15 (ours). So about **$9,700 for 28, or $10,400 with two spares** (*ours*).
+- **Under study, not adopted:** `notes/security_cameras.md` (PR #318, 2026-11-20) recommends IP cameras instead: Hanwha QNE-8011R turrets on the trays' 24 posts and Axis cameras in the bays, with one Pi 5 for each powered tray and each bay (14) only relaying the streams. That comes to about $17,300 for the lab with NDAA-compliant cameras, or $8,600 with Reolink turrets. The model keeps the Pi units until that is decided; if it changes, this section's order becomes 14 Pi 5s and those cameras.
 - **Model check (2026-11-07):** **current**. Raspberry Pi's pages sell all three: the Pi 5 "will remain in production until at least January 2036", and the HQ Camera and Camera Module 3 (Wide included) until at least January 2030. No successors are named. (<https://www.raspberrypi.com/products/raspberry-pi-5/>)
 
 ### 2. Specs
-Raspberry Pi's figures (`notes/services.md`). **Price shock:** the 16 GB Pi 5 rose to **$385** on 2 Nov 2026 (reported), from $305; the 8 GB model's price **[to confirm]**. Consider the **8 GB** Pi 5 or a Pi 4 for stream-only duty.
+Raspberry Pi's figures (`notes/services.md`). A Pi 5 takes about 4 W typical (800 mA at 5 V) on its 27 W supply. **Price shock:** Raspberry Pi raised its prices in April 2026 because of memory costs. The 4 GB Pi 5 is $110.00 at PiShop (2026-11-20), and the 16 GB rose to **$385** on 2 Nov 2026 (reported), from $305. The camera study prices the 4 GB for a stream unit; the 8 GB's price is **[to confirm]**.
 
 ### 3. Contact
 No sales email: buy from **Raspberry Pi Approved Resellers** (<https://www.raspberrypi.com/resellers/>; unverified: raspberrypi.com returned 403 to the runner and a bot page to the Pi, 2026-11-07). US: **PiShop.us**, **Adafruit**, **SparkFun**, **CanaKit**, **Digi-Key**.
@@ -1067,20 +1073,22 @@ No sales email: buy from **Raspberry Pi Approved Resellers** (<https://www.raspb
 `compliance@raspberrypi.com` is for compliance questions only (first pass; unverified now). Education: Raspberry Pi has an education programme (unverified).
 
 ### 4. Open questions
-Stock and lead time for **30-45 Pis**, the price if bought in bulk (Raspberry Pi's "industrial" sales team for 100+), the **HQ Camera**'s availability, lens options, the **Pi 5's power draw** inside the enclosure's heat (60 W per tray idle), and an industrial Pi (Compute Module 5) alternative.
+Stock and lead time for **28-30** Pi 5s and as many HQ Cameras, 16 mm lenses and Camera Module 3 Wides; the price in bulk (Raspberry Pi's "industrial" sales team for 100+); the **HQ Camera**'s availability, and lens options; the **Pi 5's heat** inside the enclosure (about 4 W each, typical; with the UPSs and every backed branch, about 1.3 kW idle in Shuttle 1 and 0.8 kW in Shuttle 2, `notes/ups.md`); a PoE HAT for the Pi 5; and an industrial Pi (Compute Module 5) alternative.
 
 ### 5. Intake
-Quantity: 15 trays × 2-3 units = 30-45 sets, plus spares; use: streaming and QA to YouTube and a scheduler over Ethernet; environment up to 40 °C inside a VLM.
+Quantity: 28 units (24 on the 12 powered trays, 2 in each of the two bays), plus 2 spares; use: streaming and QA to YouTube and a scheduler over Ethernet; environment up to 40 °C inside a VLM.
 
 ### 6. Draft email
 > **To:** PiShop.us and Adafruit sales (their quote forms)
-> **Subject:** Quote: 40 × Raspberry Pi 5, 20 × HQ Camera with 16 mm lens, 25 × Camera Module 3 Wide, PoE HATs
+> **Subject:** Quote: 30 × Raspberry Pi 5 (4 GB), 30 × HQ Camera, 30 × 16 mm C-mount lens, 30 × Camera Module 3 Wide, 30 × Active Cooler, 30 × 27 W USB-C supply
 >
-> Please quote these with academic pricing and tell us the stock, the lead time and whether a volume discount applies. [name, email **[to confirm]**]
+> These are for 28 camera units in a laboratory (24 on instrument trays, 4 in two loading bays) and 2 spares. Please quote them with academic pricing, and tell us the stock, the lead time,
+> whether a volume discount applies, and which PoE HAT you sell for the Pi 5. [name, email **[to confirm]**]
 
 ### 7. Sources
 [Raspberry Pi 5 product page](https://www.raspberrypi.com/products/raspberry-pi-5/) (runner), price news [techenclave](https://techenclave.com/news/items/raspberry-pi-raises-the-16gb-pi-5-price-by-80-to-385) (search snippet), 2026-11-07.
 - Model check: [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/), [HQ Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/) and [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) pages (2026-11-07, runner).
+- Counts and prices (2026-12-01): PR #318 at [`fb00a1d`](https://github.com/vertical-cloud-lab/byu-vcl/tree/fb00a1d/vertical-lab): `services.py` (`TRAY_CAMS`, `BAY_UNITS`, `add_bay_camera`), `setup_lab.py` (`CAMS`, `PASSIVE`), [`notes/services.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/notes/services.md) (round 11 and round 14) and [`notes/security_cameras.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/fb00a1d/vertical-lab/notes/security_cameras.md), whose prices were read on [PiShop](https://www.pishop.us/product/raspberry-pi-hq-camera/) on 2026-11-20 (not re-read here).
 
 ---
 
