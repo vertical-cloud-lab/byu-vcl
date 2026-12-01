@@ -246,11 +246,21 @@ lights and piping, not in exhaust ducts
 | The Aconity MIDI | the wetted condensate, its chiller, vacuum 3's pail | 1 | 1 | 1 |
 | The south row: wire EDM, DED, fume hood | the EDM's tank and filters, the DED's powder and cooling, the etchant waste | 1 | 1 | 1 |
 | The EOS M 400-4 | 100 kg of powder, its chiller | | 1 | 1 |
-| The glovebox and gas manifold | forming gas, only if the argon mix is chosen or the regeneration vent isn't ducted | (1) | (1) | (1) |
+| The glovebox and gas manifold | forming gas; counted firm since round 19 (#318), as the registry draws it, until Inert confirms the nitrogen-balance mix and a ducted regeneration vent (§3) | 1 | 1 | 1 |
 | The powder room, at its own ceiling | the stock | | 1 | 1 |
 | The 13-unit array, between its rows | as for the Shuttles, at 352 trays | | | 2 |
-| **Roof heads** | | **4-5** | **6-7** | **8-9** |
+| **Roof heads** | | **5** | **7** | **9** |
 | **Shuttle tops** | | **2** | **2** | **2, plus a pipe hole in each of the 13 array units** |
+
+**One count per layout (round 19, #318):** **5, 7 and 9** roof heads at 3,000, 6,000 and 10,000 ft². This page had
+the glovebox's head in brackets, 4-5 / 6-7 / 8-9, while the combined registry draws it and the bill prices it (6 on
+#318's own floor: the four clusters, the EOS and the glovebox; `../point_of_use_batch.py`, [`README.md`](README.md)), so
+each layout was really at the top of its range. It stays firm: the two things that would make it unnecessary, a
+nitrogen-balance forming gas the glovebox accepts and its purifier's regeneration vent ducted to the exhaust, are both
+questions for Inert (§3), and a head is $2,500-4,500 installed. If Inert confirms both, every count drops by one
+(4 / 6 / 8, and 5 on #318's floor). At 6,000 and 10,000 ft², where the gas bank is in the plant room, the head goes over
+the glovebox and its vent; a forming-gas cylinder of the argon blend gets its own detector at the bank
+([`placements/gas-cylinders.tsv`](placements/gas-cylinders.tsv)).
 
 ## 5. Setpoints
 
@@ -366,7 +376,7 @@ with any installer.
 | The pre-plan page, alarm-response procedure and a yearly drill | **Recommended.** The facility doc's pre-plan with the fire department | | | Staff time | About a day a year |
 
 **Totals (ours):**
-- **#318's floor in a 3,000-6,000 ft² building: about $30,000-60,000** before the exhaust fans. That covers 4-7 roof
+- **#318's floor in a 3,000-6,000 ft² building: about $30,000-60,000** before the exhaust fans. That covers 5-7 roof
   heads, 2 Shuttle heads, the controller, alarms, the annunciator, leak sensors, 4 valves and 2 Shuttle vents. The
   range is mostly catalytic against MPS roof heads.
 - **A 10,000 ft² building with the 13-unit array: about $100,000-150,000.** The extra is mostly leak sensors, valves

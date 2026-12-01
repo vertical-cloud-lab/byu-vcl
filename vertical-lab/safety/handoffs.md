@@ -25,6 +25,142 @@ those threads needs, for Sterling to pass on. Nothing was posted, pushed or sent
   from [`out/bill.json`](out/bill.json) and [`../point_of_use_batch.py`](../point_of_use_batch.py)), and the table at
   the end says what each became.
 
+## Round 19 (2026-12-01): one hydrogen-head count per layout, and the 3,000 ft² west wall
+
+Round 19 settles the roof's hydrogen heads at **5 / 7 / 9** for the 3,000 / 6,000 / 10,000 ft² layouts: PR #489 kept 344-H2's 4-5 / 6-7 / 8-9, while #318's registry draws the glovebox's head and its bill prices it, which put each layout at the top of its range ([`hydrogen-detection.md`](hydrogen-detection.md) §4). It also fixes the clashes PR #489 found on the 3,000 ft² west wall, and one more its check turned up ([`small_layout_check.py`](small_layout_check.py), [`out/small_3k_check.json`](out/small_3k_check.json)). #318's own bill is unchanged: it already counted the glovebox's head (6 roof heads on its floor, with the EOS's). Apply these on top of any earlier block; each Replace text and anchor was applied in order, by script, to the file at the SHA named and matched exactly once (#344 at `99076e5`, #489 at `ab33d3b`, #331 at `72444b8`). The blocks further down this file carry the same changes, for a thread applying them fresh.
+
+#### PR #344 · `facility/needs.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+hydrogen heads within 12 in of the roof deck, 4-9 by building size,
+````
+**With**
+````text
+hydrogen heads within 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²),
+````
+
+#### PR #344 · `facility/utilities.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+hydrogen heads within about 12 in of the roof deck, 4-9 by building size,
+````
+**With**
+````text
+hydrogen heads within about 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²),
+````
+
+#### PR #344 · `facility/zoning-and-safety.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+one over each cluster of sources (4-9 by building size)
+````
+**With**
+````text
+one over each cluster of sources (5, 7 or 9 by building size)
+````
+
+#### PR #489 · `facility/small-high-bay.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+| **Hydrogen heads at the roof deck** | 4-5 | 6-7 | 8-9 |
+````
+**With**
+````text
+| **Hydrogen heads at the roof deck** | 5 | 7 | 9 |
+````
+
+#### PR #489 · `facility/small-high-bay.md`
+
+**Why:** PR #489's own finding, fixed in `vertical-lab/safety/placements/` (round 19): at 3,000 ft² the gas bank's first position stood in the grade-level door's opening (the door's north jamb is at 30.0 ft), so the bank moves 490 mm north (`gas-cylinders.tsv`; `vertical-lab/safety/small_layout_check.py`).
+
+**Replace**
+````text
+| **Gas bank** | at the west end of the north row, just inside the west door |
+````
+**With**
+````text
+| **Gas bank** | at the west end of the north row, along the west wall just north of the grade-level door: its eight positions from 30.9 to 37.3 ft, the first 154 mm clear of the door's north jamb |
+````
+
+#### PR #489 · `facility/small-high-bay.md`
+
+**Why:** PR #489's two clashes on the 3,000 ft² west wall, fixed in `vertical-lab/safety/placements/` (round 19): exit W's leaf ran 363 mm over the grade-level door, and the SDS station stood in the gas bank's run. Checked by `vertical-lab/safety/small_layout_check.py` (`safety/out/small_3k_check.json`): no wall item in a door's opening or the bank's run, every aisle cell reaches an exit.
+
+**Add after**
+````text
+    - the floor is too small for a hot-work area;
+````
+**Insert**
+````text
+    - the west wall, from south to north (*ours*): the SDS station at 6.6 ft; exit W's map, horn/strobe, phone and
+      pull station; exit W, its leaf from 12.0 to 15.0 ft, with 1 ft of wall to the 14 ft grade-level door
+      (16.0-30.0 ft); the gas bank from 30.9 to 37.3 ft. The farthest walk to an exit is then 15.5 m (51 ft);
+````
+
+#### PR #331 · `vertical-lab/procurement/infrastructure.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+4-5 / 6-7 / 8-9 heads for 3,000 / 6,000 / 10,000 ft²
+````
+**With**
+````text
+5 / 7 / 9 heads for 3,000 / 6,000 / 10,000 ft²
+````
+
+#### PR #331 · `vertical-lab/procurement/infrastructure.md`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+**4-5 / 6-7 / 8-9** heads (3,000 / 6,000 / 10,000 ft²;
+````
+**With**
+````text
+**5 / 7 / 9** heads (3,000 / 6,000 / 10,000 ft², each with the glovebox's;
+````
+
+#### PR #331 · `vertical-lab/procurement/infrastructure.csv`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+"4-5 / 6-7 / 8-9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen"
+````
+**With**
+````text
+"5 / 7 / 9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen"
+````
+
+#### PR #331 · `vertical-lab/procurement/infrastructure.csv`
+
+**Why:** one hydrogen-head count per layout ([`hydrogen-detection.md`](hydrogen-detection.md) §4, round 19): the glovebox's head counted firm, as #318's registry draws it and its bill prices it, so 5 / 7 / 9 roof heads at 3,000 / 6,000 / 10,000 ft² rather than 4-5 / 6-7 / 8-9 (one fewer each if Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent).
+
+**Replace**
+````text
+"4-5 / 6-7 / 8-9 roof heads, if catalytic is chosen"
+````
+**With**
+````text
+"5 / 7 / 9 roof heads, if catalytic is chosen"
+````
+
 ## Round 18 (2026-12-01): the totals with every line priced
 
 Round 18 priced the 102 bill lines round 17 had left without a price ([`README.md`](README.md#priced-in-round-18), [`out/pricing_r18.json`](out/pricing_r18.json)). The cash totals rose and staff time is now priced beside them; the VLM-only items rose by $12,000 (two Kardex integration lines). The blocks below already carry the new figures. For a thread that applied round 17's text before this round, these are the only changes: apply them on top. PRs #406 and #331 have none (#406's are floor areas; #331's vendor rows are round 17's, and the vendors behind round 18's prices are linked from each line of `out/pricing_r18.json`).
@@ -207,7 +343,7 @@ strobes, emergency lighting and the key box (`vertical-lab/safety/egress-and-eme
 **With**
 ````text
 | **Exhaust** (ours, beyond the hood's 440 CFM) | about 2,000-4,000 CFM, with matching heated make-up air. Inside it: the tray docks' two systems, 377 CFM each, *powder* to a wet collector listed for aluminium outside the powder room's wall and *fume* to a roof fan; and a hydrogen pick-up at the roof's high point on spark-resistant fans | the same | the same | about 4,000-8,000 CFM |
-| **Detection, alarms and exits** (PR #318's safety docs) | eight O₂ monitors, one of them moving with the gas bank into the plant room; hydrogen heads within 12 in of the roof deck, 4-9 by building size, and a ppm sensor in each Shuttle's top; two personnel exits, each with a pull station, an EPO station and an exit sign; horns and strobes in every room; battery drivers in about a third of the high-bay lights; a key box | the same, and one more roof head, over the EOS | the same | the same |
+| **Detection, alarms and exits** (PR #318's safety docs) | eight O₂ monitors, one of them moving with the gas bank into the plant room; hydrogen heads within 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²), and a ppm sensor in each Shuttle's top; two personnel exits, each with a pull station, an EPO station and an exit sign; horns and strobes in every room; battery drivers in about a third of the high-bay lights; a key box | the same, and one more roof head, over the EOS | the same | the same |
 ````
 
 #### 344-N5. Short answer table: clear height and doors
@@ -703,7 +839,7 @@ alarm's lab side, lighting and the key box (`vertical-lab/safety/egress-and-emer
 ````
 **With**
 ````text
-| **Gas and oxygen monitoring** | Wherever argon or nitrogen can collect: the powder room, gloveboxes, the gas bank's room, any pit under the array. Hydrogen wherever wet aluminium powder can occur | Eight PureAire O₂ monitors in #318 ([`notes/safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/safety.md)); hydrogen heads within about 12 in of the roof deck, 4-9 by building size, and a ppm sensor in each Shuttle's top ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)) | **Build**. CB 154 needed an O₂ detector ([#31](https://github.com/vertical-cloud-lab/byu-vcl/issues/31)). Choose hydrogen heads with a calibration tube down to about 5 ft, so a 36 ft roof doesn't mean a lift every six months ([`working-at-height.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md)) |
+| **Gas and oxygen monitoring** | Wherever argon or nitrogen can collect: the powder room, gloveboxes, the gas bank's room, any pit under the array. Hydrogen wherever wet aluminium powder can occur | Eight PureAire O₂ monitors in #318 ([`notes/safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/notes/safety.md)); hydrogen heads within about 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²), and a ppm sensor in each Shuttle's top ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)) | **Build**. CB 154 needed an O₂ detector ([#31](https://github.com/vertical-cloud-lab/byu-vcl/issues/31)). Choose hydrogen heads with a calibration tube down to about 5 ft, so a 36 ft roof doesn't mean a lift every six months ([`working-at-height.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/working-at-height.md)) |
 | **Fire protection** | The building, the array, the powder | | **Hook up** to the building's sprinklers and alarm. **Build** the changes for lab rooms, Class D extinguishers, and the array's own nitrogen system, since NFPA 13 limits ceiling-only ESFR heads to 45 ft ceilings ([README](README.md#codes-that-decide-the-building)). **Build** the alarm's lab side too: a pull station inside each exit, horns and strobes in every room, a relay that switches every light on, battery emergency lights and exit signs, and a key box for the fire department ([`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/egress-and-emergency-info.md)) |
 ````
 
@@ -912,7 +1048,7 @@ A wet collector interlocked so the process can't run without exhaust and water, 
 ````text
 - **Hydrogen detection where wet powder can occur,** recommended, since no code found requires it
   ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7887575/vertical-lab/safety/hydrogen-detection.md)):
-  %LEL heads within about 12 in of the roof deck, one over each cluster of sources (4-9 by building size), and a ppm
+  %LEL heads within about 12 in of the roof deck, one over each cluster of sources (5, 7 or 9 by building size), and a ppm
   sensor in the top of each Shuttle, whose chilled-water docks sit beside trays of powder. A warning at 10 % of the
   LEL runs the high exhaust at full speed, shuts that Shuttle's chilled water and stops its docking. An alarm at 25 %
   (IFC §916.8's default) cuts its power from outside the unit and sends people out. Leak sensors at each Shuttle's
@@ -1245,11 +1381,11 @@ answer); hydrogen heads (`vertical-lab/safety/hydrogen-detection.md` §4). Posit
   | **Hand-wash sinks** | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
   | **Break room, 100-170 ft²** | not on the floor: take a unit with a built office | the west end of "control room, lockers" (137 ft²) | the north-west corner of "control room, offices" (168 ft²) |
   | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | the control room moves to the west end, or a corridor there is glazed; a viewing bay behind the EDM | the same |
-  | **Gas bank** | at the west end of the north row, just inside the west door | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
+  | **Gas bank** | at the west end of the north row, along the west wall just north of the grade-level door: its eight positions from 30.9 to 37.3 ft, the first 154 mm clear of the door's north jamb | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
   | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution | the same; panic hardware on its door at 800 A or more |
   | **The lift for ceiling work** | rented for each job, with nowhere to park | a 2.4 × 3.6 m bay in receiving, with a 120 V GFCI receptacle | the same |
   | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
-  | **Hydrogen heads at the roof deck** | 4-5 | 6-7 | 8-9 |
+  | **Hydrogen heads at the roof deck** | 5 | 7 | 9 |
 ````
 
 ## PR #406 and PR #410: floor space, and whether the vertical lab is worth it
@@ -2168,7 +2304,7 @@ Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a
 ### 1. What we'd buy
 - **Eight 99028 O₂ deficiency monitors with remote sensors** (zirconium oxide, 0-25 % O₂, alarms at 19.5 % and 18.0 %), each with a **42002 horn/strobe**, a post and a CAUTION sign: the gas manifold, glovebox, rePowder, MIDI, DED, EOS, the ICP-MS dewar, and the N₂ generator. **$2,375** each ($2,375-2,755; **$2,255** on PureAire's page on 2026-12-01) and **$220** a strobe ($220-315). In PR #318's bill; about $26,100 with the showers and ABC units (`notes/safety.md`). In the 6,000 and 10,000 ft² layouts the manifold's unit moves to the plant room with the gas bank (0 new).
 - **One more, inside Shuttle 2** at its service door, only if helium rides on tray M: about **$2,500** with its horn and strobe (`gas-cylinders.md` §5).
-- **Option: MPS hydrogen heads (98001)** for the roof deck, **$2,765** each, if MPS is chosen over catalytic beads (section 25): 4-5 / 6-7 / 8-9 heads for 3,000 / 6,000 / 10,000 ft², $2,500-4,500 each installed (*ours*).
+- **Option: MPS hydrogen heads (98001)** for the roof deck, **$2,765** each, if MPS is chosen over catalytic beads (section 25): 5 / 7 / 9 heads for 3,000 / 6,000 / 10,000 ft², $2,500-4,500 each installed (*ours*).
 - **Model check (2026-12-01):** not checked for #331.
 
 ### 2. Specs
@@ -2212,7 +2348,7 @@ Argon (5N) and nitrogen in a lab with a 36 ft roof; 8-9 monitors, one inside a S
 
 ### 1. What we'd buy
 All **recommended**, none found to be required (the fire marshal may require it through the dust hazard analysis). Wet aluminium powder can make hydrogen; it collects at the roof deck and in the Shuttles' tops.
-- **Roof-deck %LEL heads**, catalytic bead or MPS, calibrated on hydrogen: **4-5 / 6-7 / 8-9** heads (3,000 / 6,000 / 10,000 ft²), one in the joist bay over each source cluster, within 12 in of the deck. CTI **GG-LEL2-H2** (CTI lists the GG-LEL2 line at $1,275-2,051, snippet) or ACI **Q5-H2-100L-0-X** (about $1,050-1,100, snippet), or PureAire's MPS 98001 (section 24). About $2,500-4,500 each installed (*ours*).
+- **Roof-deck %LEL heads**, catalytic bead or MPS, calibrated on hydrogen: **5 / 7 / 9** heads (3,000 / 6,000 / 10,000 ft², each with the glovebox's), one in the joist bay over each source cluster, within 12 in of the deck. CTI **GG-LEL2-H2** (CTI lists the GG-LEL2 line at $1,275-2,051, snippet) or ACI **Q5-H2-100L-0-X** (about $1,050-1,100, snippet), or PureAire's MPS 98001 (section 24). About $2,500-4,500 each installed (*ours*).
 - **Shuttle-top ppm heads, 2:** CTI **GG-H2-EC-1000** (0-1,000 ppm, $1,249, snippet; a new cell $444) or ACI **Q5-H2-1000P-O-X** with Modbus ($1,700, snippet). About $1,800-2,500 each installed.
 - **For the 13-unit array only:** a Honeywell **VESDA Sensepoint XCL** with the XCL-LB-H2 cartridge on short sample pipes (quote only; about $10,000-20,000 if it shares the smoke detection's pipes, *ours*). It replaced the discontinued VESDA ECO.
 - **One controller:** Macurco **DVP-120M** (12 analog and 87 Modbus inputs, 3 relays, **$1,913**) or Honeywell **Touchpoint Plus** with battery backup ($4,404, snippet); $4,000-8,000 installed with relay modules and programming.
@@ -3271,7 +3407,7 @@ Vehicle bracket for a 30 lb Class D unit,Amerex,811 (Buckeye 700229),2,Holds the
 O2 deficiency monitor with remote sensor,PureAire Monitoring Systems,"99028 (zirconium oxide, 0-25 % O2)",8 (in PR #318's bill),Alarms at 19.5 % and 18.0 % O2 where argon and N2 are used,"gas manifold, glovebox, rePowder, MIDI, DED, EOS, ICP-MS dewar, N2 generator",to find,to find,to find,"PureAire ($2,375-2,755); $2,255 on PureAire's page on 2026-12-01","not requested; $2,375 each in notes/safety.md; $2,255 seen 2026-12-01 (gas-cylinders.md)",sensor head size; mounting height for argon (12 in used); a central panel and alarms at the entrances,https://www.pureairemonitoring.com/product/oxygen-deficiency-monitor-with-remote-sensor/,2026-12-01,no,unverified,"maker contact not looked up for #331; price and link from notes/safety.md (The bill; The arms, the docks, the bill); safety/gas-cylinders.md sec. 7",unconfirmed,"not model-checked for #331; notes/safety.md (The bill; The arms, the docks, the bill); safety/gas-cylinders.md sec. 7 read the listing on 2026-12-01"
 Horn/strobe for the O2 monitor,PureAire Monitoring Systems,42002,8,Local alarm over each monitor,over each monitor,to find,to find,to find,PureAire ($220-315),not requested; $220 each ($220-315),pick a strobe colour the hydrogen alarms don't use,https://www.pureairemonitoring.com/product/oxygen-deficiency-monitor-with-remote-sensor/,2026-12-01,no,unverified,"maker contact not looked up for #331; price and link from notes/safety.md (The bill; The arms, the docks, the bill)",unconfirmed,"not model-checked for #331; notes/safety.md (The bill; The arms, the docks, the bill) read the listing on 2026-12-01"
 "O2 sensor inside Shuttle 2, with horn and strobe",PureAire Monitoring Systems,99028 class,1 (only if helium rides on tray M),Helium leak inside a closed Shuttle,Shuttle 2's service door,to find,to find,to find,PureAire,"not requested; about $2,500 with its horn and strobe",Kardex to agree the mounting at the service door,https://www.pureairemonitoring.com/product-category/oxygen-monitors-o2/,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/gas-cylinders.md sec. 5 and 7,unconfirmed,not model-checked for #331; safety/gas-cylinders.md sec. 5 and 7 read the listing on 2026-12-01
-"Hydrogen %LEL head, MPS (roof deck option)",PureAire Monitoring Systems,98001 (MPS LEL flammable gas monitor),"4-5 / 6-7 / 8-9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen",Roof-deck hydrogen detection (recommended),"joist bays over each source cluster, within 12 in of the deck",to find,to find,to find,"PureAire ($2,765)","not requested; $2,765 each; $2,500-4,500 installed (ours)",evidence for 'zero calibration' and '15+ years'; UL 2075 or FM 6320; bump test at 36 ft,https://www.pureairemonitoring.com/mps-lel-flammable-gas-monitor/,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) read the listing on 2026-12-01
+"Hydrogen %LEL head, MPS (roof deck option)",PureAire Monitoring Systems,98001 (MPS LEL flammable gas monitor),"5 / 7 / 9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen",Roof-deck hydrogen detection (recommended),"joist bays over each source cluster, within 12 in of the deck",to find,to find,to find,"PureAire ($2,765)","not requested; $2,765 each; $2,500-4,500 installed (ours)",evidence for 'zero calibration' and '15+ years'; UL 2075 or FM 6320; bump test at 36 ft,https://www.pureairemonitoring.com/mps-lel-flammable-gas-monitor/,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) read the listing on 2026-12-01
 ````
 
 #### 331-csv-14. rows for Hydrogen and leak detection: CTI, ACI, Honeywell, Macurco, RLE, ASCO, calibration gas
@@ -3281,12 +3417,12 @@ Horn/strobe for the O2 monitor,PureAire Monitoring Systems,42002,8,Local alarm o
 **Add after**
 
 ````text
-"Hydrogen %LEL head, MPS (roof deck option)",PureAire Monitoring Systems,98001 (MPS LEL flammable gas monitor),"4-5 / 6-7 / 8-9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen",Roof-deck hydrogen detection (recommended),"joist bays over each source cluster, within 12 in of the deck",to find,to find,to find,"PureAire ($2,765)","not requested; $2,765 each; $2,500-4,500 installed (ours)",evidence for 'zero calibration' and '15+ years'; UL 2075 or FM 6320; bump test at 36 ft,https://www.pureairemonitoring.com/mps-lel-flammable-gas-monitor/,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) read the listing on 2026-12-01
+"Hydrogen %LEL head, MPS (roof deck option)",PureAire Monitoring Systems,98001 (MPS LEL flammable gas monitor),"5 / 7 / 9 roof heads (3,000 / 6,000 / 10,000 ft2), if MPS is chosen",Roof-deck hydrogen detection (recommended),"joist bays over each source cluster, within 12 in of the deck",to find,to find,to find,"PureAire ($2,765)","not requested; $2,765 each; $2,500-4,500 installed (ours)",evidence for 'zero calibration' and '15+ years'; UL 2075 or FM 6320; bump test at 36 ft,https://www.pureairemonitoring.com/mps-lel-flammable-gas-monitor/,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) read the listing on 2026-12-01
 ````
 
 **Insert**
 ````csv
-"Hydrogen %LEL head, catalytic bead, 4-20 mA, explosion-proof",CTI (Calibration Technologies),GG-LEL2-H2,"4-5 / 6-7 / 8-9 roof heads, if catalytic is chosen",Roof-deck hydrogen detection (recommended),joist bays over each source cluster,to find,to find,to find,Keep Supply,"not requested; CTI lists the GG-LEL2 line at $1,275-2,051 (search snippet); $2,500-4,500 installed (ours)",hydrogen calibration interval (3-6 months assumed); remote calibration tube at 36 ft; UL 2075 or FM 6320,https://www.keepsupply.com/cti-gg-lel2-h2-gas-sensor-hydrogen-0-100-lel-4-20-ma-output-explosion-proof-housing,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) saw it in a search snippet on 2026-12-01
+"Hydrogen %LEL head, catalytic bead, 4-20 mA, explosion-proof",CTI (Calibration Technologies),GG-LEL2-H2,"5 / 7 / 9 roof heads, if catalytic is chosen",Roof-deck hydrogen detection (recommended),joist bays over each source cluster,to find,to find,to find,Keep Supply,"not requested; CTI lists the GG-LEL2 line at $1,275-2,051 (search snippet); $2,500-4,500 installed (ours)",hydrogen calibration interval (3-6 months assumed); remote calibration tube at 36 ft; UL 2075 or FM 6320,https://www.keepsupply.com/cti-gg-lel2-h2-gas-sensor-hydrogen-0-100-lel-4-20-ma-output-explosion-proof-housing,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) saw it in a search snippet on 2026-12-01
 "Hydrogen %LEL head, catalytic",ACI (Automation Components Inc),Q5-H2-100L-0-X,alternative to the CTI head,Roof-deck hydrogen detection,as above,to find,to find,to find,Kele,"not requested; about $1,050-1,100 (search snippet)",as above,https://www.kele.com/product/gas-and-specialty-sensors/toxic-combustible/aci/q5h2100l0x,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) saw it in a search snippet on 2026-12-01
 "Hydrogen ppm head, electrochemical, 0-1,000 ppm, 4-20 mA",CTI (Calibration Technologies),GG-H2-EC-1000,2 (one in each Shuttle's top),Early warning inside each Shuttle (400 ppm for 5 min),"top section of each Shuttle, cable out through the roof (Kardex to agree)",to find,to find,to find,Keep Supply,"not requested; $1,249 (search snippet), a new cell $444; $1,800-2,500 installed (ours)",humidity rating for dry Utah winters; cell life,https://www.keepsupply.com/gg-h2-ec-1000-cti-gas-sensor-hydrogen-0-1-000-ppm-electrochemical-4-20-ma-output,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) saw it in a search snippet on 2026-12-01
 Hydrogen ppm head with Modbus and relays,ACI (Automation Components Inc),Q5-H2-1000P-O-X,alternative to the CTI ppm head,as above,as above,to find,to find,to find,Keep Supply,"not requested; $1,700 (search snippet)",,https://www.keepsupply.com/q5-h2-1000p-o-x-automation-components-inc-aci-smart-sensor-hydrogen-0-1000-ppm-3-spdt-relays-nema-4x-4-20ma-2-10v-or-modbus-rtu-130484,2026-12-01,no,unverified,maker contact not looked up for #331; price and link from safety/hydrogen-detection.md (What to buy and do),unconfirmed,not model-checked for #331; safety/hydrogen-detection.md (What to buy and do) saw it in a search snippet on 2026-12-01
