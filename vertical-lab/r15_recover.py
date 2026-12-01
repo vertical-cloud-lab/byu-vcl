@@ -31,7 +31,9 @@ HERE = Path(__file__).resolve().parent
 # which long-form to take clips back from, and the commit whose out/longform.json says where each part is. Round 16's
 # video can be recovered the same way: R15_URL=https://www.youtube.com/watch?v=YWbplBXPC84 R15_COMMIT=c59d73ad
 # R15_YT=/tmp/r16yt R15_OUT=r16 (its out/longform.json names its clips under out/r16/ and out/r15/; each is written
-# under out/<R15_OUT>/ with its own relative name)
+# under out/<R15_OUT>/ with its own relative name). Round 18 cut round 17's own renders the same way (R15_URL=
+# https://www.youtube.com/watch?v=9H5qam-p6tA R15_COMMIT=66ca58ee R15_OUT=r17, `cut setup_lab vlm_hookups ...`); round
+# 18's long-form (out/longform.json at its upload commit) names its renders under out/r18/
 R15_URL = os.environ.get("R15_URL", "https://www.youtube.com/watch?v=79FL6mTFSsI")
 R15_COMMIT = os.environ.get("R15_COMMIT", "4f9ec11e")     # round 15's long-form build: its out/longform.json
 OUT_DIR = os.environ.get("R15_OUT", "r15")
@@ -91,7 +93,8 @@ def cut(only=()) -> list[dict]:
         if r["kind"] != "mp4":
             continue
         src = r["src"]
-        rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r16", "r15", "mp4") if f"out/{d}/" in src), Path(src).name)
+        rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r18", "r17", "r16", "r15", "mp4") if f"out/{d}/" in src),
+                   Path(src).name)
         if only and rel not in only and Path(rel).stem not in only:
             continue
         n0, n1 = round(r["start_s"] * 30), round((r["start_s"] + r["seconds"]) * 30)
