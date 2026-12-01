@@ -11,6 +11,9 @@
 #             that two editors never save into one project at once. The shader cache is shared, so a lane's first
 #             start compiles nothing again. On 2026-12-01 a render used a quarter to a half of the GPU and a few
 #             of the cores, which is what makes a second lane worth having.
+#   --proj Y  work in lane Y's copy of the project (for a relight or a re-render of a scene that lane Y built)
+#             while queueing in this chain's own lane. Two chains on one project must not build at the same time:
+#             start the second a couple of minutes after the first.
 #   --matkeys ask for the fade and colour keys (LPBF_MATERIAL_KEYS=1). If a build dies with them on, that build is
 #             done again without them, and the rest of the chain goes without them too.
 #
@@ -30,7 +33,7 @@ if [[ "${1:-}" != "--inner" ]]; then
 fi
 shift
 set +e
-TAG="" STILLS="" RANGE="" RELIGHT="" LOOK="" JOIN1="" WATCH="" LANE=""
+TAG="" STILLS="" RANGE="" RELIGHT="" LOOK="" JOIN1="" WATCH="" LANE="" PROJ_OF=""
 NAMES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -42,6 +45,7 @@ while [[ $# -gt 0 ]]; do
     --join1) JOIN1=1; shift ;;
     --watch) WATCH=1; shift ;;
     --lane) LANE="$2"; shift 2 ;;
+    --proj) PROJ_OF="$2"; shift 2 ;;
     --matkeys) export LPBF_MATERIAL_KEYS=1; shift ;;
     *) NAMES+=("$1"); shift ;;
   esac
@@ -81,8 +85,8 @@ fi
 
 # one chain at a time in each lane; a lane other than the first works in its own copy of the project
 LOCK="$RUN/chain${LANE:+_$LANE}.lock"
-if [[ -n "$LANE" ]]; then
-  export LPBF_PROJ="$ROOT/project_$LANE"
+if [[ -n "${PROJ_OF:-$LANE}" ]]; then
+  export LPBF_PROJ="$ROOT/project_${PROJ_OF:-$LANE}"
   if [[ ! -f "$LPBF_PROJ/Lpbf.uproject" ]]; then
     mkdir -p "$LPBF_PROJ"
     cp -r "$ROOT/project/Lpbf.uproject" "$ROOT/project/Config" "$LPBF_PROJ/"

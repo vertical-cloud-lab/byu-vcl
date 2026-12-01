@@ -47,7 +47,7 @@
   },
   "fill": {
     "_about": "A soft light that travels with the camera, like the headlight of the stage-1 renderer, for the shots inside the printer's chamber. In Unreal an enclosed chamber gets almost no light of its own, so with the chamber drawn see-through its layers came out as a dark veil (2026-12-01: 27 s of video 2 and about 100 s of video 4 at a mean brightness of 35 to 75 out of 255, against 100 to 150 elsewhere). The weight per frame (0 to 1) comes from the first render's own brightness (unreal/fill_keys.py): full where a frame was dark, none where it was bright enough. A scene not named here has no fill light.",
-    "lux": 2.0,
+    "lux": 2.5,
     "tilt": [
       -10.0,
       15.0
