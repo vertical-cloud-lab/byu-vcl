@@ -131,14 +131,14 @@ Two things in #318 work against this topic:
     -3,714).
   - The aisle runs on 2.7 m to each door.
 - **Why there:**
-  - The exits are the only straight, unobstructed 3 m paths on the floor.
-  - They are visible from the whole aisle.
+  - The aisle is the floor's only straight, unobstructed 3 m path, and it already runs nearly wall to wall.
+  - The doors are visible from the whole aisle.
   - They are 25.8 m (85 ft) apart, well over the code's minimum separation.
-  - Each lands beside one of [#452's](https://github.com/vertical-cloud-lab/byu-vcl/issues/452) ABC extinguishers
-    already on those rack uprights.
+  - Each lands beside one of the ABC extinguishers #318 already hangs on those rack uprights
+    ([`safety_other.py`](../safety_other.py)): the west one 0.1 m north of its door, the east one 1.7 m south.
 - **The west door** is also the main entrance, near the glovebox's ports, where people work.
 - **Both doors and their fittings** are in the placements file. The same pattern fits each of `small_footprint.py`'s
-  buildings, with the door positions on its plans moved to the aisle's ends.
+  buildings: the doors on its plans are the freight doors, and the personnel exits go at the aisle's ends.
 
 ### How many exits, and how far apart
 
@@ -199,8 +199,7 @@ If the powder room goes over the quantity limits and becomes H-2 or H-3 ([`zonin
   - **These are straight lines,** and a walk round benches is longer.
 - **Its doors swing out** (IBC §1010.1.2.1 requires it for Group H). Any latch must be panic hardware (§1010.2.9).
 - **An emergency alarm outside each door** (IFC §5004.9; [§5](#5-fire-alarm-pull-stations-and-notification)).
-- **Not into the main exit routes:** its doors open onto an aisle that leads straight to an exit, not into the robot
-  aisle's door zones.
+- **Its doors open onto a route that leads straight to an exit,** not into an exit's keep-clear zone.
 
 ## 3. Keeping exit routes clear of robots and trays
 
@@ -220,8 +219,8 @@ the main exit route. Sharing is unavoidable in a two-row plan. These rules make 
    - **Two spots break this today:** the atomizer's waiting position B_HOME (-5,275, -2,450) "in the aisle", and work
      spots on the rePowder's floor plates that reach into it ([`alloy_atomize.py`](../alloy_atomize.py),
      [`atom_base.py`](../atom_base.py)). Short work there is traffic. Waiting there is not.
-2. **A keep-clear zone inside each exit:** the door's width plus 450 mm each side, 1.5 m deep (1.8 × 1.5 m), hatched
-   on the floor. It goes into the MiR map as a forbidden zone, so no route crosses it. MiR's manuals say such zones
+2. **A keep-clear zone inside each exit:** about 1.5 × 1.5 m, from the rack upright beside the door's hinge side to
+   450 mm past its latch side, hatched on the floor. It goes into the MiR map as a forbidden zone, so no route crosses it. MiR's manuals say such zones
    are **not safety-rated**
    ([MiR](https://mirsupport.netlify.app/manuals/mir1200_pallet_jack/manual/safety/general_safety_precautions)), so
    the floor marking and the route design carry the rule, and the robots' own scanners protect people.
@@ -231,8 +230,8 @@ the main exit route. Sharing is unavoidable in a two-row plan. These rules make 
    the 44 in an exit route needs. **Don't let a later layout narrow the aisle below about 2 m** (*ours*: 44 in, plus
    a stopped robot).
 4. **Trays and lift tables stay out of the aisle.**
-   - The 864 mm in front of each Shuttle's opening is for Kardex's extraction table. It sits in the dock band at
-     y -2,762 to -1,562, partly in the aisle.
+   - The floor in front of each Shuttle's opening is kept clear for Kardex's extraction table (at least 864 mm). The
+     scene keeps y -2,762 to -1,562 clear, which reaches 362 mm into the aisle. The table comes out only for service.
    - The scissor lift table that loads trays ([`needs.md` §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#8-floor-weight-doors-and-logistics))
      is out only while a person is there, and goes back to its spot after.
 
@@ -253,7 +252,7 @@ the main exit route. Sharing is unavoidable in a two-row plan. These rules make 
 - **What the robots do** (*ours*):
   - Each robot in a zone drives at reduced speed to its **evacuation position**, then stops and stays.
     - The positions are its own charger: the rest poses at (-1,500, -5,818), (-300, -5,818) and (-3,100, -5,818).
-    - If a charger is farther, the nearest free dock in a dock band.
+    - Or the nearest free dock in a dock band, if that is closer.
   - The arm goes to its stowed pose, and anything the robot carries stays on it.
   - Robots outside the zones stop where they are.
   - No position is in an exit route, and none is near a door: robots never drive towards the exits, where people
@@ -596,13 +595,14 @@ Lone-worker check-ins were left out of this issue.
 - **Positions in the scene are ours.** The scene has no walls, so everything at a door assumes the two exits in
   [§2](#the-scenes-coordinates-and-where-wed-put-the-exits).
 - **Items in rooms the scene doesn't have** (the powder room, plant room, control room) are given by area.
-- **The combining step** adds the props, reconciles the door bays with #452's extinguishers on rack W's and rack E's
-  uprights, and moves the doors to each building's own walls in `small_footprint.py`.
+- **The combining step** adds the props, checks the door bays against #318's ABC extinguishers on rack W's and
+  rack E's uprights (and #452's, if it moves them), and moves the doors to each building's own walls in
+  `small_footprint.py`.
 
 ## 10. The table
 
-Counts are for the 3,000 / 6,000 / 10,000 ft² buildings. Prices are listed ones, not quotes, as seen on 2026-12-01
-(*snippet* where only a search result showed them), and exclude installation unless they say so.
+Counts are for the 3,000 / 6,000 / 10,000 ft² buildings. Prices are listings seen in search results on 2026-12-01
+(*snippet*), not quotes, and exclude installation unless they say so. The links go to the listings.
 
 | Item | Required or recommended (rule) | Count | Location | Rough cost (vendor) | Recurring cost or effort |
 |---|---|---|---|---|---|
@@ -614,18 +614,18 @@ Counts are for the 3,000 / 6,000 / 10,000 ft² buildings. Prices are listed ones
 | Lighting control: alarm turns all lights on; occupancy sensors | **Recommended**, *ours* (IBC §1008.2 wants egress light whenever occupied) | 1 relay; sensors per zone | lighting panel | in the lighting controls | test at each fire drill |
 | Pull stations | **Recommended**: not required here by IFC §907.2.2, §907.2.4 or §907.2.5; if fitted, within 5 ft of each exit, 200 ft apart at most, 42-48 in up (§907.4.2) | 2 / 2 / 3 | inside each exit, latch side | $35-48: Fire-Lite BG-12 ([FireAlarm.com](https://firealarm.com/series/bg-12-series-non-coded-manual-pull-stations/?add-to-cart=30553)); about $95-146 addressable | yearly alarm test (NFPA 72) |
 | Emergency alarm at the powder room door | **Required** if the room stores hazardous materials over the limits (IFC §5004.9) | 0 / 1 / 2 | outside each powder-room door | as above | as above |
-| Fire-alarm work: panel, horns and strobes, wiring, programming | **Required** where a system is required; otherwise recommended for the above | 1 | whole building | $1-7/ft² for a standard system ([Safe and Sound, 2026](https://getsafeandsound.com/blog/commercial-fire-alarm-system-installation-cost/)): about $3,000-21,000 / $6,000-42,000 / $10,000-70,000; extending a shell's panel is the low end | yearly inspection $200-1,000 (same source) |
+| Fire-alarm work: panel, horns and strobes, wiring, programming | **Required** where a system is required; otherwise recommended for the above | 1 | whole building | $1-7/ft² for a standard system ([Safe and Sound, 2026](https://getsafeandsound.com/blog/commercial-fire-alarm-system-installation-cost/)): about $3,000-21,000 / $6,000-42,000 / $10,000-70,000; extending a shell's panel is the low end | yearly inspection $200-1,000 (vendor guides) |
 | Supervising-station monitoring | **Required** for a required system (IFC §907.6.6); asked for in `zoning-and-safety.md` | 1 | | $25-110/month; from $29.95 ([AlarmRelay](https://alarmrelay.com/monitoring/commercial/)) | monthly fee |
 | Fire-alarm relay modules (robots, Shuttles, gas and atomizer, lighting, dashboard) | **Recommended** (*ours*); IFC §3209 asks for automated storage to shut down; NFPA 72 Ch. 21 | 6 / 6 / 7 | within about 3 ft of each controlled cabinet | $52-97 each: Fire-Lite CRF-300 ([FireAlarm.com](https://firealarm.com/product/fire-lite-crf-300/)); Honeywell lists it as discontinued, so the contractor picks the equivalent | tested with the alarm |
 | MiR Fleet evacuation zones and fire-alarm input | **Recommended** (*ours*; OSHA 1910.37(a)(3) keeps routes clear) | 1 Fleet; zones per route | Fleet server | the Fleet feature, plus about 1-2 days of integrator time (*ours*); the dealer module isn't priced ([MiRGo](https://mobile-industrial-robots.com/products/mir-go/ai-automation-ai-smart-fire-alarm-module)) | re-check the zones after every layout change; run at each drill |
 | Fire-alarm input to each Shuttle: store and close | **Required** in part (IFC §3209 shutdown); "store and close" is recommended (*ours*) | 2 / 2 / 15 (2 + the 13-unit array) | each Shuttle's controller | ask Kardex | tested yearly with Kardex's service |
 | Floor keep-clear zones at exits; aisle extended to the doors | **Recommended** (*ours*; OSHA 1910.37(a)(3)) | 1 / 2 / 2 rolls | inside each exit | about $94 per 4 in × 100 ft roll: Brady ([Zoro](https://zoro.com/brady-floor-marking-tape-roll-4in-w-100-ft-l-104371/i/G4297605)) | re-tape as worn, about yearly (*ours*) |
 | Evacuation maps | **Recommended** (OSHA 1910.38 plan; ISO 23601 layout) | 2 / 6 / 8 | every exit and interior room door | $82-110 per 11 × 17 in holder: Accuform ([Zoro](https://www.zoro.com/zoro-select-evacuation-map-holder-11-in-x-17-in-dta241/i/G7947484/)); drawn in-house from the scene, or about $50 a map freelance (*snippet*) | redraw when the floor changes; review yearly |
-| Door cards | **Recommended** (practice at university labs); the 704 part is required (below) | 2 / 4 / 5 | every entrance; powder and plant rooms | about $7 a holder: pack of 10 for $65.99 ([HD Supply](https://hdsupplysolutions.com/p/law-and-rate-card-holder-plastic-5-x-13-in-package-of-10-p757122)) | update when contacts or hazards change; check quarterly (*ours*) |
+| Door cards | **Recommended** (practice at university labs); the 704 part is required (below) | 2 / 4 / 5 | every entrance; powder and plant rooms | about $7 a holder: 5 × 13 in card holders, 10 for $65.99 ([HD Supply](https://hdsupplysolutions.com/p/law-and-rate-card-holder-plastic-5-x-13-in-package-of-10-p757122)) | update when contacts or hazards change; check quarterly (*ours*) |
 | NFPA 704 placards | **Required** (IFC §5003.5) | 2 / 4 / 5 | the same doors, plus where the fire marshal says | $89 for a 15 in aluminium placard, fixed numerals: Accuform ([Zoro](https://www.zoro.com/accuform-nfpa-safety-placard-15-in-diamond-15-in-zfd515pa/i/G711744504/)); custom from about $163 ([SafetySign](https://www.safetysign.com/products/1453/custom-nfpa-sign)) | update with the inventory |
 | Assembly point signs on posts | **Recommended** (OSHA 1910.38(c)(4), accounting for everyone) | 2 | outside, 100 ft or more out | $28-32 for 12 × 18 in aluminium ([Uline](https://www.uline.com/Product/Detail/S-23490A/Workplace-Signs/Evacuation-Assembly-Point-Sign-Aluminum)); a post about $30-60 (*ours*) | check at each drill |
 | Key box | **Fire marshal may require** (IFC §506.1); asked for in `zoning-and-safety.md` | 1 | outside the main entrance | about $308-354: Knox 3200 (an undated order form, [CRFR](https://crfr.com/_files/ugd/663325_244ccf264be64eba9afe03f562ed2bba.pdf)); ordered through the fire department | update the keys and the pre-plan when they change |
-| Emergency phone with E911 | **Recommended**; any multi-line system must dial 911 directly and send the location ([47 CFR 9.16](https://www.law.cornell.edu/cfr/text/47/9.16)) | 1 / 2 / 2 | inside the main entrance; control room | $40 (a plain red wall phone, [Walmart](https://www.walmart.com/c/brand/viking-electronics-viking-electronics-collection) listings) to $198 (a Viking hotline phone, [Nassau National Cable](https://nassaunationalcable.com/products/red-hot-line-wall-phone-vik-k-1900w-2)) | a line at about $20-40/month (*ours*); test call quarterly |
+| Emergency phone with E911 | **Recommended**; any multi-line system must dial 911 directly and send the location ([47 CFR 9.16](https://www.law.cornell.edu/cfr/text/47/9.16)) | 1 / 2 / 2 | inside the main entrance; control room | about $40 for a plain corded red wall phone, to about $198 for a Viking K-1900W-2 hotline phone ([product](https://nassaunationalcable.com/products/red-hot-line-wall-phone-vik-k-1900w-2)) | a line at about $20-40/month (*ours*); test call quarterly |
 | Exit and floor cameras, private, infrared, PoE | **Recommended** (*ours*; `zoning-and-safety.md`: cameras let someone look before anyone walks in) | 4 / 4 / 6 | both aisle ends, north corridor, south floor | $389 Hanwha QNE-8011R, or $60 Reolink RLC-520A off federal money ([`notes/security_cameras.md`](../notes/security_cameras.md)) | part of the camera system's upkeep |
 | UPS for the network, Fleet server, exit cameras and phone | **Recommended** (*ours*) | 1 | network rack | about $2,700: Vertiv GXT5LI-1500 at CDW (*snippet*, via [`notes/ups.md`](../notes/ups.md)) | battery check yearly |
 | On-call rota for alarms | **Recommended**; `zoning-and-safety.md` asks for someone reachable round the clock | 1 rota | | staff time | a weekly rota; a test page monthly (*ours*) |
