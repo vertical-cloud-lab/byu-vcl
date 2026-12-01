@@ -45,7 +45,12 @@ def main(clip: str, t: float, label: str = "") -> Path:
     t0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=start_time", "-of", "csv=p=0",
                                str(TS)], capture_output=True, text=True).stdout)
     tmp = Path(tempfile.mkdtemp(prefix="r18cmp_"))
-    frame_at(TS, part["start_s"] + t, tmp / "before.png")
+    # as r15_recover.cut does: on the stream's own timestamps (-copyts), from t0, so its 1.43 s start offset doesn't
+    # shift the frame (a plain input seek on the .ts landed 1.4 s late)
+    ta = t0 + part["start_s"] + t
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, part['start_s'] + t - 6.0):.3f}", "-copyts", "-i",
+                    str(TS), "-vf", f"select='gte(t,{ta:.4f})',scale=1280:720", "-frames:v", "1",
+                    str(tmp / "before.png")], check=True)
     frame_at(OUT / "r18" / f"{clip}.mp4", t, tmp / "after.png")
     a, b = Image.open(tmp / "before.png").convert("RGB"), Image.open(tmp / "after.png").convert("RGB")
     W, H = a.size
