@@ -35,7 +35,8 @@ the lab floor. The 6,000 ft² layout has a 440 ft² powder room on an outside wa
   - An active tray's only designed ground is the CombiTac's PE pin. It is the long pin, so it mates first and
     breaks last, but it is connected only in the slot and at the opening, never in transit.
   - The storage trays have no CombiTac plate at all, so no designed ground anywhere: J, N and O now, plus P, Q and
-    S in taller Shuttles. They hold the jar store: about 80 kg of powder in its 753 jars when full (`facility/needs.md`).
+    S in taller Shuttles. They hold the jar store: about 80 kg of powder in its 753 jars when full
+    (`facility/needs.md`).
   - Nothing pours in transit: the jars are shut and the doser is idle. The hazard is the first contact at the
     opening, by an arm or a person, next to open powder, with a tray that may have floated.
   - **Proposed (ours):** a bare stainless strip on each powder tray. Two sprung copper-graphite shoes on each
@@ -237,10 +238,12 @@ transit.
     [`../notes/floor_cleaning.md`](../notes/floor_cleaning.md)).
 - **Printed parts that touch powder.** Most of the multi-doser is printed: its CAD says "Printed parts are the design
   itself", and the riser on the balance's pan is PETG. The charge funnels are printed too. PETG and PP are
-  insulators, and NFPA 660 allows nonconductive components only where "Conductive particulate solids are not handled"
-  (9.6.6.1.2(2)). Print every part that powder touches in an ESD-grade filament (carbon-filled PETG, about 10⁷-10⁹ ohm on
-  the surface), and give each a metal insert that bonds through its seat. The auger bonds through the EC dock, with a
-  sprung contact on its shaft or coupling (ours).
+  insulators, and NFPA 660 allows nonconductive components only where "Conductive particulate solids are not
+  handled" (9.6.6.1.2(2)).
+  - Print every part that powder touches in an ESD-grade filament (carbon-filled PETG, about 10⁷-10⁹ ohm on the
+    surface). The filament we priced gives no resistance figure, so measure each print.
+  - Give each part a metal insert that bonds through its seat.
+  - The auger bonds through the EC dock, with a sprung contact on its shaft or coupling (ours).
 - **The balance.** The HR-202i runs from an AC adapter, so nothing earths its chassis, but it has a grounding
   terminal. A&D's manual says to "Ground the balance chassis for discharging static electricity", and for weighing:
   "Ground the balance, and Eliminate the static electricity using the optional AD-1683. Try to keep the ambient
@@ -277,7 +280,8 @@ are ours. They follow AA F-1, JNIOSH TR-42 and NFPA 660's after-each-movement ru
   open floor (#366's zones: atomizer 3.9, sieving 1.9, MIDI 5.8, opening 1 2.1, opening 2 2.1, glovebox 1.9, DED
   3.9, EOS 7.6 and the aisle 61.2 m²). Add the powder room where the building has one (440 ft² at 6,000 ft²).
   - **The powder side:** the zones, the aisle and the powder room, about 1,400 ft².
-  - **The whole open floor** (305 m², about 3,300 ft²) has no boundary to manage. It costs about 2.5 times as much.
+  - **The whole open floor** (305 m², about 3,300 ft², or 3,700 ft² with the powder room) has no boundary to manage.
+    It costs nearly three times as much.
 - **Measure the slab first.** NFPA 77: "Clean uncoated concrete floors typically have a resistance to ground of
   1 × 10⁶ to 1 × 10⁸ ohms", so a bare warehouse slab may already pass. An ordinary sealer or epoxy would not.
 - **If it needs a coating:** seamless static-dissipative epoxy, because powder doesn't lodge in it and it vacuums
@@ -402,8 +406,8 @@ ordered and nobody has been contacted.
   [`facility/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/README.md).
 - [`../README.md`](../README.md) ("Quick disconnects, UPS, N₂, chilled water and heat"; "Tray services"; "The storage
   trays are passive"), [`../notes/atom_vacuum.md`](../notes/atom_vacuum.md), [`../atom_ground.py`](../atom_ground.py),
-  [`../notes/atom_sleeve.md`](../notes/atom_sleeve.md), [`../notes/atom_latch_container.md`](../notes/atom_latch_container.md),
-  [`../notes/atom_bn.md`](../notes/atom_bn.md), [`../notes/alloy_print.md`](../notes/alloy_print.md),
+  [`../notes/atom_sleeve.md`](../notes/atom_sleeve.md),
+  [`../notes/atom_latch_container.md`](../notes/atom_latch_container.md), [`../notes/atom_bn.md`](../notes/atom_bn.md), [`../notes/alloy_print.md`](../notes/alloy_print.md),
   [`../notes/lab_r8.md`](../notes/lab_r8.md), [`../notes/colour_bom.md`](../notes/colour_bom.md),
   [`../notes/floor_cleaning.md`](../notes/floor_cleaning.md), [`../notes/coupling.md`](../notes/coupling.md),
   [`../notes/multidoser.md`](../notes/multidoser.md), [`../notes/tray_plan.md`](../notes/tray_plan.md),
