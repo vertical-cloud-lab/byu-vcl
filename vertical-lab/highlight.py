@@ -1,27 +1,31 @@
-"""A short highlight of the vertical lab's latest work: the alloy route from round 16's long-form, what the lab model
-gained since round 15, the digital twin's latest results, and the whole lab at speed, each shot under a caption naming
-the instruments in it.
+"""A short highlight of the vertical lab's latest work: the alloy route from round 18's long-form (which now shows the
+safety batch's props on the floor), the lab's own atomizer, what the lab model gained since round 15 (the latest,
+rounds 17-18's safety batch), the digital twin's latest results, and the whole lab at speed, each shot under a caption
+naming the instruments in it.
 
-Sterling, PR #390 (2026-11-28): "can we get this updated with the most recent vertical lab progress across all of this
-repo (see all issue and PR comments via gh API) and DAL (if applicable)? Re-uploaded to YouTube. Public with notify
-subscribers."
+Sterling, PR #390 (2026-12-01): "recut the highlight from round 18's long-form of PR #318, which now shows the vertical
+lab's safety batch on the floor ... The recipe: safety/handoffs.md, "PR #390 (the highlight)" at f6153c0 on PR #318's
+branch ... Add the safety walk-round (9:43-10:50) or the layout still, and keep the cut about as long as it is now.
+Before cutting: check every still frame against frame, as that doc says, and re-run bandscan where a caption moved.
+Fetch through the CubXL Pi, as earlier rounds did. Upload the new cut unlisted, as before, and say which earlier cut it
+supersedes."
 
-It replaces the first edition, Sterling's PR #318 request of 2026-11-25 ("Cut a 2 to 3 minute highlight of round 15's
-long-form: one shot from each chapter of the alloy route ..., then the whole lab at speed, with short captions naming
-each instrument"). That edition's script is this file at d349073 and its outputs stay in out/highlight/ (the MP4,
-stills/, highlight.json); this edition's go to out/highlight/2026-11-28/.
+Earlier editions: 2026-11-28 (round 16, public as b3kamYpyCpo; this file at b30f836, outputs in out/highlight/2026-11-28/)
+and the first, 2026-11-25 (round 15; this file at d349073, outputs in out/highlight/). This edition's go to
+out/highlight/2026-12-01/.
 
-No renders survive their runners (out/r16/ and the twin's video folders are git-ignored), so every shot is cut from a
+No renders survive their runners (out/r18/ and the twin's video folders are git-ignored), so every shot is cut from a
 video as YouTube serves it, fetched only around each shot: its HLS stream (H.264 at 30 fps, the highest bitrate YouTube
 offers for it). YouTube refuses player requests from GitHub's runners, so `fetch` goes through a lab Pi's network over
 an SSH SOCKS tunnel, rate-capped for the Pi's Wi-Fi:
 
     ssh -D 127.0.0.1:1080 -N -f <user>@<pi>                       # any lab Pi this run can reach
-    python3 highlight.py fetch --proxy socks5h://127.0.0.1:1080   # each shot's segments, into $HIGHLIGHT_CACHE
-    python3 highlight.py sheets                                    # 2 fps contact sheets, to set in and out points
+    python3 highlight.py fetch --was --proxy socks5h://127.0.0.1:1080   # each shot's segments, and round 16's
+    python3 highlight.py framecheck                                # each shot against round 16's, frame against frame
+    python3 highlight.py sheets                                    # 1 fps contact sheets, to set in and out points
     python3 highlight.py bandscan                                  # each shot's band covers the source's own band
-    python3 highlight.py build                                     # out/highlight/2026-11-28/: MP4, stills, sheet
-    python3 highlight.py upload --privacy public --notify          # on the lab's channel
+    python3 highlight.py build                                     # out/highlight/2026-12-01/: MP4, stills, sheet
+    python3 highlight.py upload --privacy unlisted                 # on the lab's channel
 
 Each shot keeps its source's picture as it was, with its title bar and status panel. Only the source's caption band
 (a sentence that a highlight would cut off mid-step) is covered, by a band in the long-form's style naming the
@@ -45,7 +49,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import longform as L  # noqa: E402  (its card style and fonts, so the cards match the long-form's)
 
-EDITION = "2026-11-28"
+EDITION = "2026-12-01"
 OUT = HERE / "out" / "highlight" / EDITION
 CACHE = Path(os.environ.get("HIGHLIGHT_CACHE", "/tmp/vertical_lab_highlight"))
 NAME = f"vertical_lab_highlight_{EDITION}"
@@ -58,8 +62,11 @@ DAL = "vertical-cloud-lab/digital-alloy-lab"
 ARM = "arm: UR12e on a MiR250"
 
 # Every source is on the lab's channel. itag: the HLS stream cut from (1080p sources are scaled to 720p once, when the
-# window is cut).
+# window is cut). r16 is the 2026-11-28 edition's source, kept for `framecheck` and for highlight_overview.py.
 SOURCES = {
+    "r18": dict(id="ivSOQAFFWHM", itag="232", size=(1280, 720), short="round 18's long-form",
+                title="The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 18)",
+                length="1:32:52", pr=318),
     "r16": dict(id="YWbplBXPC84", itag="232", size=(1280, 720), short="round 16's long-form",
                 title="The vertical cloud lab, start to finish (3-D, round 16)", length="1:31:05", pr=318),
     "twin": dict(id="Ty6njW-GF74", itag="270", size=(1920, 1080), short="the twin's two-year cut",
@@ -73,41 +80,55 @@ def url(src: str, t: float | None = None) -> str:
     return f"https://youtu.be/{vid}" + (f"?t={int(t)}" if t is not None else "")
 
 
+# The recipe (safety/handoffs.md at f6153c0 on PR #318's branch, from out/r18_highlight_map.json there): each round-16
+# shot's t0, t1 and still in round 18's long-form, carried by its sub-step. `framecheck` tests it against round 16.
+RECIPE = {"charge": (1274.4, 1285.4, 1274.67), "atomize": (1820.4, 1833.0, 1831.36), "sieve": (2968.4, 2980.4, 2979.47),
+          "powder": (3254.4, 3267.9, 3267.47), "tensile": (3714.9, 3727.39, 3726.37), "prep": (3999.0, 4011.2, 4000.86),
+          "characterize": (4146.4, 4158.4, 4157.46), "plate": (2371.8, 2383.1, 2372.8), "coupling": (254.0, 265.0, 262.0),
+          "safety": (540.6, 551.6, 545.8), "floor": (5196.6, 5207.6, 5201.4), "waste": (5417.4, 5429.4, 5427.4),
+          "scaleup": (4843.4, 4854.4, 4851.4), "lab": (5543.4, 5560.8, 5549.83)}
+
 # t0/t1/still: seconds in the source. band_top: 2 px above the highest the source's caption band reaches in the shot
 # (the long-form's navy rule is at 668, 644, 620 or 596 for one to four lines; `bandscan` measures it), so one band of
 # ours covers it for the whole shot. band_until: shot seconds after which the band comes off (the finale's last
-# seconds are the long-form's own "first year" card, which has no caption band). sec: the section, named in the band.
+# seconds are the long-form's own "first year" card, which has no band). sec: the section, named in the band.
+# was: the same shot in round 16 (the 2026-11-28 edition's t0, t1, still), for `framecheck`.
+# Against the recipe: prep is 2.4 s later (`framecheck`: round 18's prep runs 107.4 s after round 16's, as every other
+# alloy shot does; the recipe's 105.0, matched by caption, put the still mid-move); coupling, safety, waste and
+# scaleup start 1 s later and the finale 2 s later, so the cut stays near the 2026-11-28 edition's 3:37 with the
+# safety walk-round added.
 SHOTS = [
-    # ---- the alloy route, round 16 (the first edition's moments, in round 16's renders where it has them)
-    dict(key="charge", src="r16", sec="The alloy route", tag="1/7", title="The charge", arm=ARM,
-         t0=1167.0, t1=1178.0, still=1167.27, band_top=618,
+    # ---- the alloy route, round 18 (the first edition's moments; the props of the safety batch are on the floor)
+    dict(key="charge", src="r18", sec="The alloy route", tag="1/7", title="The charge", arm=ARM,
+         t0=1274.4, t1=1285.4, still=1274.67, band_top=618, was=("r16", 1167.0, 1178.0, 1167.27),
          caption="powder-doser's chain carousel v5 · A&D HR-202i balance · Specac Atlas Autotouch 15T vacuum press",
          what="A 5N Al cup from the rack to the doser's shuttle; module 6 docks, tilts and doses Si onto the balance."),
-    dict(key="atomize", src="r16", sec="The alloy route", tag="2/7", title="Melt and atomize",
-         arm="arms: two UR12e on MiR250s", t0=1713.0, t1=1725.6, still=1723.96, band_top=594,
+    dict(key="atomize", src="r18", sec="The alloy route", tag="2/7", title="Melt and atomize",
+         arm="arms: two UR12e on MiR250s", t0=1820.4, t1=1833.0, still=1831.36, band_top=594,
+         was=("r16", 1713.0, 1725.6, 1723.96),
          caption="AMAZEMET rePowder ultrasonic atomizer, cut open for the pour",
          what="Both arms on the plate's landing stage; the melt pours onto the vibrating plate and atomizes."),
-    dict(key="sieve", src="r16", sec="The alloy route", tag="3/7", title="Sieve and print", arm=ARM,
-         t0=2861.0, t1=2873.0, still=2872.07,
+    dict(key="sieve", src="r18", sec="The alloy route", tag="3/7", title="Sieve and print", arm=ARM,
+         t0=2968.4, t1=2980.4, still=2979.47, was=("r16", 2861.0, 2873.0, 2872.07),
          caption="Retsch AS 200 sieve shaker, in a downdraft enclosure",
          what="The stack sieves under its clamped lid, drawn see-through; each fraction tinted under a legend."),
-    dict(key="powder", src="r16", sec="The alloy route", tag="4/7", title="The powder, checked", arm=ARM,
-         t0=3147.0, t1=3160.5, still=3160.07,
+    dict(key="powder", src="r18", sec="The alloy route", tag="4/7", title="The powder, checked", arm=ARM,
+         t0=3254.4, t1=3267.9, still=3267.47, was=("r16", 3147.0, 3160.5, 3160.07),
          caption="Rigaku MiniFlex benchtop powder XRD, its housing drawn see-through",
          what="The holder in, the door shut; the scan; the pattern (computed, not measured)."),
-    dict(key="tensile", src="r16", sec="The alloy route", tag="5/7", title="Depowder, cut, heat treat, test", arm=ARM,
-         t0=3607.5, t1=3620.0, still=3618.97, band_top=618,
+    dict(key="tensile", src="r18", sec="The alloy route", tag="5/7", title="Depowder, cut, heat treat, test", arm=ARM,
+         t0=3714.9, t1=3727.39, still=3726.37, band_top=618, was=("r16", 3607.5, 3620.0, 3618.97),
          caption="Instron 68FM-100 · 3119-608 environmental chamber · AVE 2 video extensometer",
          what="A bar in the grips, the chamber cut away, the pull (curve illustrative), broken."),
-    dict(key="prep", src="r16", sec="The alloy route", tag="6/7", title="Sample prep", arm=ARM,
-         t0=3894.0, t1=3906.2, still=3895.86,
+    dict(key="prep", src="r18", sec="The alloy route", tag="6/7", title="Sample prep", arm=ARM,
+         t0=4001.4, t1=4013.6, still=4003.26, was=("r16", 3894.0, 3906.2, 3895.86),
          caption="LECO PX500 grinder-polisher and its magazine of pre-loaded discs",
          what="The arm puts the 320-grit disc on the magnetic platen; the pistons press the mounts down."),
-    dict(key="characterize", src="r16", sec="The alloy route", tag="7/7", title="Characterizing the build", arm=ARM,
-         t0=4039.0, t1=4051.0, still=4050.06,
+    dict(key="characterize", src="r18", sec="The alloy route", tag="7/7", title="Characterizing the build", arm=ARM,
+         t0=4146.4, t1=4158.4, still=4157.46, was=("r16", 4039.0, 4051.0, 4050.06),
          caption="Hitachi TM4000PlusII tabletop SEM · Oxford Instruments AZtecOne EDS",
          what="The conductive mount into the SEM's grounded holder cup; pump-down; a BSE image (illustrative)."),
-    # ---- the real lab (DAL): the excerpts of the lab's own Oct 27 run that round 16's chapter 2 also uses
+    # ---- the real lab (DAL): the excerpts of the lab's own Oct 27 run that the long-form's chapter 2 also uses
     dict(key="real", kind="real", sec="In the real lab", tag="", title="The lab's own atomizer (DAL)",
          arm="real footage and photo", band_top=618, still=6.0,
          clips=[("out/footage/nab_melt3.mp4", 1.0, 4.5), ("out/footage/nab_pour1.mp4", 0.0, 7.5)],
@@ -119,34 +140,41 @@ SHOTS = [
                  "· with 28 Oct's run, 1,015 g sieved under 250 µm from 1,938 g charged (DAL PR 286)",
          what="The lab's own run k7m2q9: the melt through the furnace port, the jet atomizing through the view port, "
               "and its sieved powder."),
-    # ---- what the lab model gained since round 15 (PRs #353, #369-#379 merged into #318, and #371 in round 16)
-    dict(key="plate", src="r16", sec="New in the lab", tag="", title="Automating the atomizer (#353)", arm=ARM,
-         t0=2264.4, t1=2275.7, still=2265.4,
+    # ---- what the lab model gained since round 15 (PRs #353, #369-#379 merged into #318, #371 in round 16, and the
+    #      safety batch, PRs #470-#487, in rounds 17-18)
+    dict(key="plate", src="r18", sec="New in the lab", tag="", title="Automating the atomizer (#353)", arm=ARM,
+         t0=2371.8, t1=2383.1, still=2372.8, was=("r16", 2264.4, 2275.7, 2265.4),
          caption="The arm swaps rePowder's ultrasonic plate: the old one off its M8 stud to its labelled slot, "
                  "a W-coated plate on",
          what="One of eight atomizer turnaround clips: the old plate slid off its stud, the new one slid on."),
-    dict(key="coupling", src="r16", sec="New in the lab", tag="", title="Services on every tray", arm="",
-         t0=254.0, t1=265.0, still=262.0,
+    dict(key="coupling", src="r18", sec="New in the lab", tag="", title="Services on every tray", arm="",
+         t0=255.0, t1=265.0, still=262.0, was=("r16", 254.0, 265.0, 262.0),
          caption="Stäubli CombiTac dock: power, Ethernet, air, N2 and "
                  "chilled water mate in a set order; each powered tray has a UPS",
          what="The dock's head comes in; the last 15 mm of the electrical frame at Staubli's mating speed."),
-    dict(key="safety", src="r16", sec="New in the lab", tag="", title="Safety assets (#379)", arm="",
-         t0=539.8, t1=550.8, still=545.0,
+    dict(key="safety", src="r18", sec="New in the lab", tag="", title="Safety assets (#379)", arm="",
+         t0=541.6, t1=551.6, still=545.8, was=("r16", 539.8, 550.8, 545.0),
          caption="Amerex B570 Class D extinguishers, 30 lb of Super D: on "
                  "every MiR250 in an 811 bracket, and at each powder station",
          what="The B570 strapped into its 811 bracket on the MiR250's cabinet, ready for anyone near the robot."),
-    dict(key="floor", src="r16", sec="New in the lab", tag="", title="Cleaning the floor (#369)",
-         arm="unit 3: UR12e on a MiR250", t0=5089.2, t1=5100.2, still=5094.0,
+    dict(key="batch", src="r18", sec="New in rounds 17-18", tag="", title="The safety batch (#470-#487)", arm="",
+         t0=587.7, t1=599.7, still=589.0, band_top=642,
+         caption="Eighteen safety topics in one floor layout: exits, the gas bank, Class D posts and kits, "
+                 "the chemical corner, the visitor bay",
+         what="The floor from above with every prop of the batch, each checked against the MiR250s' docks, lanes and "
+              "turning circles; then the camera flies to exit W, the main entrance (#477), and holds."),
+    dict(key="floor", src="r18", sec="New in the lab", tag="", title="Cleaning the floor (#369)",
+         arm="unit 3: UR12e on a MiR250", t0=5196.6, t1=5207.6, still=5201.4, was=("r16", 5089.2, 5100.2, 5094.0),
          caption="Unit 3 squeegees the floor on a Nilfisk CFM 118EXP "
                  "explosion-proof vacuum's hose, then its camera checks the colour",
          what="Two lanes of the squeegee along the atomizer's front, then the colour check (NFPA 484)."),
-    dict(key="waste", src="r16", sec="New in round 16", tag="", title="Waste (#371)", arm="a person, not an arm",
-         t0=5310.0, t1=5322.0, still=5320.0,
+    dict(key="waste", src="r18", sec="New in round 16", tag="", title="Waste (#371)", arm="a person, not an arm",
+         t0=5418.4, t1=5429.4, still=5427.4, was=("r16", 5310.0, 5322.0, 5320.0),
          caption="A person changes the 118EXP's liner: sealed in place, "
                  "lifted out to the Al-family pail. Powder waste never rides a MiR250",
          what="Vacuum unplugged, head off, the liner sealed in place and carried to its family's pail."),
-    dict(key="scaleup", src="r16", sec="New in the lab", tag="", title="Scaling up", arm="",
-         t0=4736.0, t1=4747.0, still=4744.0, band_top=618,
+    dict(key="scaleup", src="r18", sec="New in the lab", tag="", title="Scaling up", arm="",
+         t0=4844.4, t1=4854.4, still=4851.4, band_top=618, was=("r16", 4736.0, 4747.0, 4744.0),
          caption="EOS M 400-4: four lasers on one 400 x 400 mm build, two Sentinel-1 antenna brackets after RUAG's "
                  "case study (shape ours)",
          what="The EOS's four lasers on the case study's two brackets, drawn see-through."),
@@ -166,9 +194,10 @@ SHOTS = [
          caption="The same 45 tray positions: 3,029 sq ft in the vertical lab against 6,192 laid out flat for robots, "
                  "51 % less floor",
          what="Three layouts side by side, then the Shuttles' 45 trays as bench positions."),
-    # ---- the finale
-    dict(key="lab", src="r16", sec="", tag="", title="The whole lab at speed: a model year, week by week, "
-         "then month by month", arm="", t0=5436.0, t1=5453.4, still=5442.43, band_top=618, band_until=12.38,
+    # ---- the finale (round 17's render of the time-lapse, as round 18's long-form plays it)
+    dict(key="lab", src="r18", sec="", tag="", title="The whole lab at speed: a model year, week by week, "
+         "then month by month", arm="", t0=5545.4, t1=5560.8, still=5549.83, band_top=618, band_until=10.38,
+         was=("r16", 5436.0, 5453.4, 5442.43),
          caption="Two 30 ft Kardex Shuttle XP 500s, the floor machines, two UR12e arms on MiR250s and unit 3, "
                  "the floor cleaner",
          what="The counters run to the first year's totals, then the long-form's own 'first year' card."),
@@ -238,10 +267,17 @@ def source(src: str, proxy: str) -> list[tuple[float, float, str]]:
     return hls_segments(playlist)
 
 
-def fetch(proxy: str, rate: str = "1M", only: set | None = None):
-    """Only the HLS segments that cover each shot (plus PAD), through `proxy`, at most `rate` bytes/s each."""
-    for s in SHOTS:
-        if (only and s["key"] not in only) or not cut(s):
+def was_shots() -> list[dict]:
+    """Each shot as it was in the 2026-11-28 edition (round 16), cached as was_<key>, for `framecheck`."""
+    return [dict(key=f"was_{s['key']}", src=s["was"][0], t0=s["was"][1], t1=s["was"][2], still=s["was"][3])
+            for s in SHOTS if s.get("was")]
+
+
+def fetch(proxy: str, rate: str = "1M", only: set | None = None, was: bool = False):
+    """Only the HLS segments that cover each shot (plus PAD), through `proxy`, at most `rate` bytes/s each; with `was`,
+    round 16's windows of the same shots too."""
+    for s in SHOTS + (was_shots() if was else []):
+        if (only and s["key"].removeprefix("was_") not in only) or not cut(s):
             continue
         segs = source(s["src"], proxy)
         seg_dir = CACHE / s["src"] / "seg"
@@ -287,6 +323,8 @@ def window(s: dict) -> tuple[Path, float]:
     if not p.exists():
         raise SystemExit(f"{p} missing: run `python3 highlight.py fetch` first")
     m = json.loads((CACHE / f"{s['key']}.json").read_text())
+    if s.get("src") and m.get("src") != s["src"]:
+        raise SystemExit(f"{s['key']}: the cached window is from {m.get('src')}, not {s['src']}; fetch again")
     if not (m["start"] <= s["t0"] + 1e-6 and s["t1"] <= m["end"] + 0.05):
         raise SystemExit(f"{s['key']}: the window {m['start']:.2f}-{m['end']:.2f} doesn't cover the shot; fetch again")
     return p, m["start"]
@@ -318,6 +356,93 @@ def sheets(only: set | None = None, fps: float = 1.0, cols: int = 10):
                    else (190, 0, 0), font=L.font(13))
         sheet.save(out / f"{s['key']}.jpg", quality=78)
         print(out / f"{s['key']}.jpg")
+
+
+def _gray(src: Path, start: float, t: float | None = None, n: int | None = None, fps: float | None = None):
+    """Frames of a window as small greyscale arrays (320 x 148), the caption band left out (y < 590)."""
+    import numpy as np
+    args = ["ffmpeg", "-v", "error"] + (["-ss", f"{t - start:.4f}"] if t is not None else []) + ["-i", src]
+    vf = ([f"fps={fps}"] if fps else []) + ["crop=1280:590:0:0", "scale=320:148:flags=area"]
+    args += ["-vf", ",".join(vf)] + (["-frames:v", str(n)] if n else []) + ["-f", "rawvideo", "-pix_fmt", "gray", "-"]
+    r = run(*args, capture_output=True)
+    return np.frombuffer(r.stdout, np.uint8).reshape(-1, 148, 320).astype(np.int16)
+
+
+def framecheck():
+    """Each round-18 shot against the same shot in round 16 (`was`), frame against frame, and against the recipe.
+
+    For each shot: the two stills' mean difference above the band; where round 16's still lands in round 18 (the best
+    match within 3 s of our still, 30 fps); and the lag that best lines up the two windows' motion (frame-to-frame
+    change at 30 fps over the whole windows), which also holds where a still is in a static stretch. A shot whose
+    render is new (round 18's props on the floor) differs in picture but not in timing; a lag of 0 means our times
+    are the round 16 moment's. Writes check/framecheck.json and check/framecheck_sheet.png under OUT."""
+    import numpy as np
+    out = OUT / "check"
+    out.mkdir(parents=True, exist_ok=True)
+    rows, recs = [], []
+    for s in SHOTS:
+        if not s.get("was"):
+            continue
+        w = dict(key=f"was_{s['key']}", src=s["was"][0], t0=s["was"][1], t1=s["was"][2])
+        (so, ao), (sn, an) = window(w), window(s)
+        d_off = s["still"] - s["was"][3]               # our offset from round 16, by the stills
+        old = np.asarray(frame(so, s["was"][3] - ao).crop((0, 0, W, 590)), np.int16)
+        new = np.asarray(frame(sn, s["still"] - an).crop((0, 0, W, 590)), np.int16)
+        still_diff = float(np.abs(old - new).mean())
+        # round 16's still among round 18's frames, 3 s either side of ours
+        ref = _gray(so, ao, s["was"][3], 1)[0]
+        a = max(an, s["still"] - 3.0)
+        cand = _gray(sn, an, a, 181)
+        ds = np.abs(cand - ref).mean(axis=(1, 2))
+        j = int(np.argmin(ds))
+        at = min(len(ds) - 1, int(round((s["still"] - a) * 30)))
+        # the windows' motion, lined up
+        fo, fn = _gray(so, ao, fps=30), _gray(sn, an, fps=30)
+        mo, mn = np.abs(np.diff(fo, axis=0)).mean(axis=(1, 2)), np.abs(np.diff(fn, axis=0)).mean(axis=(1, 2))
+        base = int(round((ao + d_off - an) * 30))     # old sample i sits at new sample i + base at lag 0
+        best = None
+        for lag in range(-120, 121):
+            sh = base + lag
+            i0, i1 = max(0, -sh), min(len(mo), len(mn) - sh)
+            if i1 - i0 < 240 or mo[i0:i1].std() < 1e-6 or mn[i0 + sh:i1 + sh].std() < 1e-6:
+                continue
+            c = float(np.corrcoef(mo[i0:i1], mn[i0 + sh:i1 + sh])[0, 1])
+            if best is None or c > best[1]:
+                best = (lag, c, i0, i1, sh)
+        lag, corr, i0, i1, sh = best
+        pic = float(np.mean([np.abs(fo[i + 1] - fn[i + 1 + sh]).mean() for i in range(i0, i1, 10)]))
+        r0, r1, rs = RECIPE.get(s["key"], (None, None, None))
+        rec = dict(key=s["key"], src=s["src"], t0=s["t0"], t1=s["t1"], still=s["still"],
+                   was=dict(src=s["was"][0], t0=s["was"][1], t1=s["was"][2], still=s["was"][3]),
+                   recipe=dict(t0=r0, t1=r1, still=rs), offset_from_round16_s=round(d_off, 3),
+                   recipe_offset_s=round(rs - s["was"][3], 3) if rs is not None else None,
+                   still_diff=round(still_diff, 2), round16_still_best_at=round(a + j / 30, 3),
+                   round16_still_best_diff=round(float(ds[j]), 2), round16_still_diff_at_ours=round(float(ds[at]), 2),
+                   motion_lag_s=round(lag / 30, 3), motion_corr=round(corr, 3), picture_diff_lined_up=round(pic, 2))
+        recs.append(rec)
+        print(f"{s['key']:13s} +{d_off:7.2f} s (recipe +{rec['recipe_offset_s']:7.2f})  still diff {still_diff:5.2f}  "
+              f"motion lag {lag / 30:+.2f} s (r {corr:.3f}), picture diff {pic:5.2f}", flush=True)
+        rows.append((s, rec, old.astype(np.uint8), new.astype(np.uint8)))
+    (out / "framecheck.json").write_text(json.dumps(
+        {"what": framecheck.__doc__.split("\n\n")[0], "sources": {k: SOURCES[k]["id"] for k in ("r16", "r18")},
+         "recipe": "vertical-lab/safety/handoffs.md and out/r18_highlight_map.json at f6153c0 (PR #318's branch)",
+         "shots": recs}, indent=1, ensure_ascii=False) + "\n")
+    # the sheet: round 16's still | round 18's | their difference (x3), one row a shot
+    tw, th, lab = 420, 194, 26
+    sheet = Image.new("RGB", (3 * tw + 4 * 8, len(rows) * (th + lab + 8) + 8 + 34), (246, 247, 249))
+    d = ImageDraw.Draw(sheet)
+    d.text((8, 8), f"Round 16 ({SOURCES['r16']['id']}) | round 18 ({SOURCES['r18']['id']}) | difference x3, above "
+                   "the caption band", font=L.font(20, bold=True), fill=L.INK)
+    for n, (s, rec, old, new) in enumerate(rows):
+        y = 42 + n * (th + lab + 8)
+        diff = np.clip(np.abs(old.astype(int) - new.astype(int)).sum(axis=2) * 3, 0, 255).astype(np.uint8)
+        for i, im in enumerate((old, new, np.stack([diff] * 3, axis=2))):
+            sheet.paste(Image.fromarray(im).resize((tw, th), Image.LANCZOS), (8 + i * (tw + 8), y + lab))
+        d.text((8, y + 2), f"{s['key']}: {stamp(s['was'][3])} -> {stamp(s['still'])} in round 18 "
+               f"(+{rec['offset_from_round16_s']:.2f} s); still diff {rec['still_diff']:.2f}; motion lag "
+               f"{rec['motion_lag_s']:+.2f} s, r {rec['motion_corr']:.3f}", font=L.font(17), fill=L.INK)
+    sheet.save(out / "framecheck_sheet.png", optimize=True)
+    print(out / "framecheck_sheet.png")
 
 
 # ===================================================================================================== build
@@ -451,20 +576,22 @@ def part_real(s: dict, tmp: Path) -> Path:
 
 
 def cards() -> tuple[Image.Image, Image.Image]:
-    title = L.card_image("The vertical cloud lab, as of 28 November 2026",
-                         "The alloy route, what's new, and the digital twin",
-                         ["Seven shots of the alloy route from round 16's long-form, one of the lab's own atomizer, "
-                          "six of what the lab model gained since round 15, three from the digital twin's round 5, "
-                          "then the whole lab at speed.",
+    title = L.card_image("The vertical cloud lab, as of 1 December 2026",
+                         "The alloy route, the safety batch, what's new, and the digital twin",
+                         ["Seven shots of the alloy route from round 18's long-form, with the safety batch's props on "
+                          "the floor; one of the lab's own atomizer; seven of what the lab model gained since round "
+                          "15, the newest the safety batch; three from the digital twin's round 5; then the whole lab "
+                          "at speed.",
                           "Apart from the real atomizer, a 3-D animation of a design study and a simulated benchmark, "
                           "not footage of a working lab."])
+    r18 = SOURCES["r18"]
     end = L.card_image("The full videos", "Where every shot comes from",
-                       [f"The lab, start to finish (round 16, 1:31:05): youtu.be/{SOURCES['r16']['id']}",
+                       [f"The lab, start to finish (round 18, {r18['length']}): youtu.be/{r18['id']}",
                         f"The twin's two years (round 5, 19:54): youtu.be/{SOURCES['twin']['id']}",
                         "Code and notes: github.com/vertical-cloud-lab/byu-vcl (folder vertical-lab/, PRs #318, "
                         "#390, #405, #428); the atomizer's real runs: vertical-cloud-lab/digital-alloy-lab.",
                         "The twin's figures are simulated: synthetic truths, simulated instruments, assumed "
-                        "capacities and prices. Its round 6 is running."])
+                        "capacities and prices. Its round 6 has no results written up yet."])
     return title, end
 
 
@@ -532,13 +659,19 @@ def build():
                         "size": list(v["size"]), "title": v["title"], "length": v["length"], "pr": v["pr"]}
                     for k, v in SOURCES.items()},
         "first_edition": "out/highlight/highlight.json (round 15, https://www.youtube.com/watch?v=lnpVq8JvnJM)",
+        "supersedes": "out/highlight/2026-11-28/highlight.json (round 16, https://www.youtube.com/watch?v=b3kamYpyCpo)",
+        "framecheck": "check/framecheck.json, check/framecheck_sheet.png",
         "mp4_sha256": sha256(mp4), "mp4_bytes": mp4.stat().st_size,
         "parts": [{"part": "title card", "start_s": 0.0, "seconds": TITLE_S}] + [
             {"part": s["key"], "section": s["sec"], "chapter": f"{s['tag']} {s['title']}".strip(),
              "start_s": round(starts[i + 1], 2), "seconds": round(dur(s), 2), "caption": s["caption"],
              "arm": s["arm"], "what": s["what"], "still": f"stills/{i + 1:02d}_{s['key']}.png",
              **({"src": s["src"], "src_s": [s["t0"], s["t1"]], "src_link": url(s["src"], s["t0"]),
-                 "still_src_s": s["still"]} if cut(s) else
+                 "still_src_s": s["still"],
+                 **({"was": {"src": s["was"][0], "src_s": [s["was"][1], s["was"][2]], "still_src_s": s["was"][3]}}
+                    if s.get("was") else {}),
+                 **({"recipe": {"src_s": list(RECIPE[s["key"]][:2]), "still_src_s": RECIPE[s["key"]][2]}}
+                    if s["key"] in RECIPE else {})} if cut(s) else
                 {"src": "committed excerpts", "clips": [list(c) for c in s["clips"]], "photo": s["photo"],
                  "source": "https://youtu.be/2brsz-90seg", "source_s": s["source_s"],
                  "src_link": f"https://youtu.be/2brsz-90seg?t={int(s['source_s'][-1][0])}"})}
@@ -551,11 +684,16 @@ def build():
 
 # ===================================================================================================== upload
 def description(rec: dict, commit: str) -> str:
-    r16, tw = SOURCES["r16"], SOURCES["twin"]
-    lines = ["Where BYU's vertical cloud lab design study stands on 28 November 2026: seven shots of the alloy route "
-             "in 3-D, one of the lab's own atomizer, six of what the lab model gained since round 15, three from the "
-             "digital twin's latest finished round, then the whole lab at speed. Each caption names the instruments "
-             "or the result in the shot; the sources' own captions and narration are left out.", ""]
+    r18, tw = SOURCES["r18"], SOURCES["twin"]
+    lines = ["Where BYU's vertical cloud lab design study stands on 1 December 2026: seven shots of the alloy route "
+             "in 3-D from round 18's long-form, which now has the safety batch's props on the floor; one of the "
+             "lab's own atomizer; seven of what the lab model gained since round 15, the newest the safety batch of "
+             "rounds 17-18; three from the digital twin's latest finished round; then the whole lab at speed. Each "
+             "caption names the instruments or the result in the shot; the sources' own captions and narration are "
+             "left out.",
+             "",
+             "It replaces the 28 November edition, cut from round 16 (https://www.youtube.com/watch?v=b3kamYpyCpo).",
+             ""]
     shots = [p for p in rec["parts"] if "caption" in p]
     for i, p in enumerate(shots):
         t = 0.0 if i == 0 else p["start_s"]          # the first chapter takes in the title card
@@ -564,23 +702,29 @@ def description(rec: dict, commit: str) -> str:
     lines += ["", "Each shot in its full video:"]
     lines += [f"{p['chapter']}: {p['src_link']}" for p in shots]
     lines += ["",
-              f"The lab, start to finish (round 16, {r16['length']}): https://www.youtube.com/watch?v={r16['id']}",
+              f"The lab, start to finish (round 18, {r18['length']}): https://www.youtube.com/watch?v={r18['id']}",
               f"The twin's two simulated years (round 5, {tw['length']}): https://www.youtube.com/watch?v={tw['id']}",
               "",
               "A 3-D animation of a design study at BYU's Vertical Cloud Lab, not footage of a working lab: two Kardex "
               "vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in "
               "2025) on MiR250 mobile bases work at their openings and at the floor machines. Panels that aren't "
               "measured are badged computed or illustrative.",
+              "The safety batch (PRs #470-#487): eighteen safety topics, from the exits, the gas bank and the "
+              "electrical bay to fire blankets, the chemical corner and a visitor bay, settled into one floor layout, "
+              "each prop checked against the robots' docks, lanes, turning circles and reach and the walks to the "
+              "doors. It is a design, not an installation.",
               "The digital twin's results are simulated: synthetic truths, simulated instruments, and assumed "
               "capacities, prices, lead times and schedules. Its atomizer rates are design targets, not the lab's "
-              "record. Round 5 is its latest finished round (16 runs an arm, like for like); round 6 is running.",
+              "record. Round 5 is its latest finished round (16 runs an arm, like for like); round 6 has no results "
+              "written up yet.",
               "",
               "In the real lab (https://github.com/" + DAL + "): the AMAZEMET rePowder logged 10 runs from 2 Oct to "
               "13 Nov 2026, five of aluminium alloys and five of 630 nickel aluminium bronze. The bronze of 27 and 28 "
               "Oct, sieved together, gave 1,015 g under 250 um from 1,938 g charged (DAL PR 286). It hasn't run since "
-              "13 Nov, when a run burned the collection cup's seals; the next runs wait on a new cup (DAL #269). The "
-              "lab's own powder hasn't been printed yet; AlSi10Mg printed at the University of Utah from bought powder "
-              "gave a yield strength of 228 +/- 13 MPa and a UTS of 376 +/- 10 MPa (DAL PR 288).",
+              "13 Nov, when a run burned the collection cup's seals; the next runs wait on a new cup (DAL #269; a "
+              "lab-built one is designed in DAL PR 302). The lab's own powder hasn't been printed yet; AlSi10Mg "
+              "printed at the University of Utah from bought powder gave a yield strength of 228 +/- 13 MPa and a "
+              "UTS of 376 +/- 10 MPa (DAL PR 288).",
               "",
               "An open question, in PR #410 (under review): is the vertical lift worth it? In the twin's own logs the "
               "mobile manipulators are 1-2 % busy, so transport doesn't bind; the gain is floor space (29 % less "
@@ -594,7 +738,7 @@ def description(rec: dict, commit: str) -> str:
     return "\n".join(lines)
 
 
-def upload(privacy: str = "public", notify: bool = True):
+def upload(privacy: str = "unlisted", notify: bool = False):
     import youtube_upload as Y
     from googleapiclient.http import MediaFileUpload
     sys.path.insert(0, str(HERE.parent))
@@ -613,9 +757,11 @@ def upload(privacy: str = "public", notify: bool = True):
     me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     if me != Y.CHANNEL:
         raise SystemExit(f"the token is for channel {me}, not {Y.CHANNEL}")
-    title = "The vertical cloud lab, November 2026: the alloy route, what's new, and the digital twin (3-D)"[:100]
+    title = "The vertical cloud lab, December 2026: the alloy route, the safety batch and the digital twin (3-D)"
+    assert len(title) <= 100, len(title)
     desc = with_triggering_link(description(rec, commit))
-    body = {"snippet": {"title": title, "description": desc, "tags": Y.TAGS + ["highlights", "digital twin"],
+    body = {"snippet": {"title": title, "description": desc,
+                        "tags": Y.TAGS + ["highlights", "digital twin", "lab safety"],
                         "categoryId": "28", "defaultLanguage": "en"},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}}
     req = yt.videos().insert(part="snippet,status", body=body, notifySubscribers=notify,
@@ -639,16 +785,19 @@ def upload(privacy: str = "public", notify: bool = True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["fetch", "sheets", "build", "upload", "bands", "bandscan", "cards"])
+    ap.add_argument("cmd", choices=["fetch", "framecheck", "sheets", "build", "upload", "bands", "bandscan", "cards"])
     ap.add_argument("keys", nargs="*", help="only these shots (fetch, sheets)")
     ap.add_argument("--proxy", default="socks5h://127.0.0.1:1080")
     ap.add_argument("--rate", default="1M")
-    ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--privacy", default="unlisted", choices=["public", "unlisted", "private"])
     ap.add_argument("--notify", action="store_true", help="notify the channel's subscribers (upload)")
+    ap.add_argument("--was", action="store_true", help="fetch round 16's windows of the shots too (framecheck)")
     a = ap.parse_args()
     only = set(a.keys) or None
     if a.cmd == "fetch":
-        fetch(a.proxy, a.rate, only)
+        fetch(a.proxy, a.rate, only, a.was)
+    elif a.cmd == "framecheck":
+        framecheck()
     elif a.cmd == "sheets":
         sheets(only)
     elif a.cmd == "build":
