@@ -1067,7 +1067,7 @@ Elements and ranges (Al, Si, Cu, Ni, Fe, Mg, Li, Ce) **[to confirm]**; volume (h
 - **One G5025 wall drench hose with squeeze valve** as the burn-cooling hand spray on the fume hood's shower column (list **$246.97**), on its own cold feed with a vacuum breaker; the plumber's tee is $500-1,500 (*ours*). Not an ANSI Z358.1 device.
 - **Options:** a G1805 deck-mounted eyewash on sink S2 ($325-456, snippet; 6,000 and 10,000 ft² only; not added in the combined bill, decision 8, since the drench hoses stay); a G1760 pedestal eye/face wash ($502) instead of the west G1902; a self-contained G1540 ($324) or Honeywell Pure Flow 1000 ($675) only if a drain or supply can't reach the west end.
 - **Role:** ANSI/ISEA Z358.1-2014 (R2020): reached within 10 s, immediately adjacent to the strong caustic (Weck's) at the hood and the acids at the ICP-MS hood (`notes/point_of_use.md` §1.2-§1.3).
-- **Model check (2026-12-01):** not checked for #331. The G1902's spec sheet (rev. 0615) says it is tested to ANSI Z358.1-2014; Guardian says its faucet-mounted G1100 does not meet Z358.1 as an eyewash, which is why the G1805 or G5022 is used on sinks.
+- **Model check (2026-12-01):** **current** on Guardian's own pages: the G1902, AP275-705, G5022, G5025, G1805, G1760 and G1540, and the G6040 and G6020 lines (the G3800LF is gone from them). The G6040 in a cabinet has model numbers of its own, **G6041-G6044**: quote one of those. The Pure Flow 1000 is current as **PIP's Fendall Pure Flow 1000**. The G1902's spec sheet (rev. 0615) says it is tested to ANSI Z358.1-2014; Guardian says its faucet-mounted G1100 does not meet Z358.1 as an eyewash, which is why the G1805 or G5022 is used on sinks.
 
 ### 2. Specs
 G1902: 20 gpm shower and 0.4 gpm eyewash at once, 1-1/4 in NPT top inlet at 30 psi, showerhead underside 84 in up, eyewash heads 37.5 in, pull rod 65.5 in, 9 in floor flange (spec sheet rev. 0615). Each needs **tempered water at 60-100 °F**: one shower's 15 minutes is 300 gal at 85 °F, about 117 gal of it 140 °F water, from a dedicated heater (section 35), and a floor drain under each (*ours*: 1,100 L near metal powder).
@@ -1106,7 +1106,7 @@ The G6040's flow at three units; the AP275-705's contacts into the on-call alarm
 - **Three B456** 10 lb ABC units with 801 brackets on the racking (**$92.99**, Webstaurant; in PR #318's bill), and **a fourth** within 20 ft of the MiR chargers (IFC §309.5): the combined bill puts it on the fume hood's back, 2.6-4.3 m from the three chargers, since `electrical-safety.md` §5's spot (x −2300, y −12150) was a dead end behind the machining cell.
 - Posts, signs, flag signs and tape are *ours* (about $150, $20, $35 and $30 each). In all about **$34,500** for the Class D set and **$444** for the ABC units (`notes/safety.md`).
 - **Service:** monthly checks; an annual service by a contractor (BYU Risk Management doesn't service Class D; the College's industrial hygienist suggested **Associated Fire Protection, Salt Lake City**); 6-year maintenance and 12-year hydrostatic test; recharge after any use.
-- **Model check (2026-12-01):** not checked for #331. `notes/safety.md` corrected an earlier B402 (a 5 lb unit) to the B456.
+- **Model check (2026-12-01):** **current** on Amerex's own pages and catalogues: the B570 (P/N 16882), the 680R (P/N 10897), the 811 bracket, the B456 (P/N 14967) and Super D in 50 lb pails (Amerex Charge 545; Brooks 50DPAIL is Brooks' number for it). `notes/safety.md` corrected an earlier B402 (a 5 lb unit) to the B456.
 
 ### 2. Specs
 B570: 35 × 13 × 8 in (the 35 in includes the hose coil), 53 lb shipping, 195 psig, 3-6 ft range, 24 s. 680R: 52 × 28 × 45 in, 444 lb shipping, argon-driven at 125 psi, 25 ft hose. B456: 4-A:80-B:C, 20 × 7.75 × 5 in. Heights to NFPA 10 6.1.3.8.
@@ -1139,7 +1139,7 @@ Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a
 - **Eight 99028 O₂ deficiency monitors with remote sensors** (zirconium oxide, 0-25 % O₂, alarms at 19.5 % and 18.0 %), each with a **42002 horn/strobe**, a post and a CAUTION sign: the gas manifold, glovebox, rePowder, MIDI, DED, EOS, the ICP-MS dewar, and the N₂ generator. **$2,375** each ($2,375-2,755; **$2,255** on PureAire's page on 2026-12-01) and **$220** a strobe ($220-315). In PR #318's bill; about $26,100 with the showers and ABC units (`notes/safety.md`). In the 6,000 and 10,000 ft² layouts the manifold's unit moves to the plant room with the gas bank (0 new).
 - **One more, inside Shuttle 2** at its service door, since tray M carries the XRF's helium (the combined bill, decision 12): about **$2,500** with its horn and strobe (`gas-cylinders.md` §5).
 - **Option: MPS hydrogen heads (98001)** for the roof deck, **$2,765** each, if MPS is chosen over catalytic beads (section 25): 4-5 / 6-7 / 8-9 heads for 3,000 / 6,000 / 10,000 ft², $2,500-4,500 each installed (*ours*).
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current** on PureAire's own pages: the 99028 ($2,375 list), the 42002 horn and strobe, and the 98001 MPS hydrogen head ($2,765, in stock).
 
 ### 2. Specs
 99028: zirconium-oxide sensor, over 10 years' life, 10-30 ft cable, two relays and a fault relay, 90 dB horn, 4-20 mA, 24 VDC. The sensor goes 12 in up for argon (PureAire's lowest), at 5 ft for nitrogen.
@@ -1179,7 +1179,7 @@ All **recommended**, none found to be required (the fire marshal may require it 
 - **Calibration gas:** Portagas 2 % H₂ in air (50 % of the LEL), 100 L, **$158**, with a 0.5 L/min regulator, **$136**; Sensidyne 500 ppm H₂, 103 L, **$271**; 1-2 cylinders a year.
 - **At the forming-gas cylinder, only if it is argon-based:** a Macurco **HD-11** ($348.54, `gas-cylinders.md` §7).
 - **Totals (*ours*):** about $30,000-60,000 for #318's floor in a 3,000-6,000 ft² building before the exhaust fans; $100,000-150,000 with the 13-unit array; upkeep $3,000-6,000 a year.
-- **Model check (2026-12-01):** not checked for #331, except the VESDA ECO's replacement above (snippet).
+- **Model check (2026-12-01):** **current:** CTI's GG-LEL2-H2 ($1,275), GG-H2-EC-1000 ($1,249) and EM2-24 ($758) on CTI's own pages; ACI's two heads at a distributor, whose part numbers have a letter O (**Q5-H2-100L-O-X**, Q5-H2-1000P-O-X); Macurco's DVP-120M and HS-A; Honeywell's Touchpoint Plus (the code TPPLBAWA4NNBNNN includes **no relay module**: add one); Parameter's LD310 and SC-50 ($490.08); the ASCO 8210G004 line (the lead-free 24 VDC part only at resellers); both calibration gases. **Discontinued:** the **VESDA Sensepoint XCL and its H₂ cartridge**, on Honeywell's own pages, with no successor named, so the aspirating option for the 13-unit array needs another product. **Superseded:** Macurco's **HD-11, by the GD-6** (or the hydrogen-specific HD-6), so the HD-11's price is for a discontinued unit.
 
 ### 2. Specs
 Setpoints: early 400 ppm for 5 minutes (Shuttle ppm heads), warning 10 % LEL (4,000 ppm), alarm 25 % LEL (10,000 ppm; IFC §916.8), fault. Alarms latch. Interlocks by relay, locally: water shut, docking stopped, exhaust to full, power to the alarming Shuttle cut from outside it (`hydrogen-detection.md` §6).
@@ -1222,7 +1222,7 @@ A 36 ft high bay, two 9.15 m Shuttles (13 of 10.5 m in PR #344's array) holding 
 - **Cylinder brackets with chains:** eight two-cylinder **35268** ($178.47, CP Lab Safety) and four one-cylinder **35254** ($70.79, DK Hardware), about **$1,710**, two restraints per cylinder for Seismic Design Category D.
 - **Option:** a lithium-ion charging cabinet **231703** ($2,950-3,600, snippet), only if spare or tool batteries are kept.
 - In all about **$5,900** new for the storage items (`flammable-corrosive-storage.md` §7), plus about **$5,000** for #371's two hood-base cabinets (Labconco's acid cabinet, section 12, and a solvent cabinet, about $2,500).
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current**, from search snippets of Justrite's own pages (justrite.com answers a Cloudflare check): the 894520, 891222, 29053, 7110100, 7250130, 14765 (temporarily out of stock), 08496, 09100, 35268, 35254 and 231703. The 231703 battery cabinet is now rated **4 kWh** where older listings say 2 kWh.
 
 ### 2. Specs
 894520: 1092 × 457 × 1651 mm, anchored to the slab; unvented with its bungs in unless the fire marshal asks for a vent. At most 60 gal of Category 1-3 liquid inside (OSHA 1910.106(d)(3)(i)). Safety cans listed to UL 30.
@@ -1254,7 +1254,7 @@ IPA under about 20 L on site, mL-scale acids, Weck's reagent (an oxidizer), a 5 
 **Master Lock** (lockout, `lockout-tagout.md` §8): two covered ten-lock **1483BP410** stations with ten padlocks ($321 each, snippet); **50 red 410RED** personal padlocks, 20 of which come with the stations ($19.64 list; about $590 for 30); **10 keyed-alike** operations locks in a third colour (about $200); two **498A** group lockout boxes ($56.49, snippet); twelve **420** hasps ($7.20 list); 24 **493B** breaker lock-offs ($8-11, snippet; check the fit once the panels are chosen); ten **S3068** universal valve lockouts ($55.55 list), plus those on the P2 isolation boards; ten **487** plug lockouts ($19.04 list), one large enough for the rePowder's 32 A plugs; four **S3910** cylinder-valve lockouts ($23.39, snippet); 120 **497A** tags with 50 lb ties ($15.15 for 12, snippet). The stations, locks, devices and testers come to about **$4,000** (*ours*).
 
 **Brady:** **121104** arc-flash labels, 4 × 6 in, for 16 points (18 with the EOS and Meltio cell; 26 more with a 13-unit array), $2.76-3.15 each in packs of 5 (Zoro); small warning labels on the 14 dock contactor boxes (about $3); an electrical lockout kit **153669/153670** ($65-116; dropped in the combined bill, since the two lockout stations cover it); six **65645** pneumatic quick-disconnect lockouts (about $111 for six, snippet); **SKH-20** 20 gal chemical spill kits ($269.99, snippet; neutralizer not priced): none on #318's floor, where the combined bill makes the hood's KIT311 (section 39) the kit between the cabinets, and one only with the ICP-MS station; **45233** "No food or drink to be stored in this refrigerator" labels ($31.79 for 100); **104371** 4 in floor tape for the exits' keep-clear zones (1 / 2 / 2 rolls, about $94); and an **M611** portable label printer kit for GHS labels on bottles, racks and cylinders ($1,089.99, CDW), or a Zebra ZD421t (section 40).
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current** on Master Lock's own pages: the 1483BP410 ($451.84 list), 410RED, 410KAYLW (the yellow keyed-alike Zenex), 498A, 420, 493B, S3068, 487, S3910 and 497A. Master Lock calls the **S3068 a handle-on ball-valve lockout**, not a universal one: check it fits the lab's valves. Brady's 153669/153670, 65645 (sold in **packs of 6**), SKH-20, 104371 and the M611-SFID kit are current at distributors (bradyid.com blocks automated reads; Brady has retired older M611 part numbers). **Unconfirmed:** Brady 121104 and 45233.
 
 ### 2. Specs
 Personal locks keyed differently, one key each, labelled with the holder's name and photo; operations locks keyed alike; tags "DANGER, DO NOT OPERATE" on every lock (1910.147(c)(5)(ii)(C)). Arc-flash labels come from the study (section 28).
@@ -1294,7 +1294,7 @@ Breaker lock-offs that fit the chosen panels; a plug lockout for 32 A CEE plugs;
 - **Working-space marking:** 7 KEEP CLEAR 36/42 IN kits ($63-150: Superior Mark at Webstaurant, Accuform stencil at Staples).
 - In all about **$8,000-27,000** for `electrical-safety.md`'s list, and about $19,000-32,000 for the lockout hardware with two Shuttles (`lockout-tagout.md` §8).
 - **Vertiv** (the tray UPSs in `notes/ups.md`): not added here; its question (does a GFCI downstream of a GXT5 trip on battery; a remote EPO input) stays in `electrical-safety.md` §10 Q7.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** Leviton's GFNT2 (its store link now 404s, so re-source the price), Square D's QO230GFI, STI's SS2231PO-EN (active at a distributor; STI's own page redirects to its search), Vesco's CellSafe pail, Altech's KEM325UL, Meltric's DS series, Fluke's PRV240FS, and the floor-marking kit. **Superseded:** the **Fluke T6-1000, by the T6-1000 PRO** ($391.99; the PRV240FS proves it too). **Unconfirmed:** the Littelfuse SB6100-200-0 (only a broker says active; Littelfuse lists other SB6100 parts as obsolete) and the ARO 104390-2.
 
 ### 2. Specs
 Working space per NEC 110.26 (42 in at Condition 2 over 150 V); disconnect handles at most 2.0 m, 1.5 m recommended for lockout; GFCI within 6 ft of the showers if the inspector reads them as wet locations (NEC 210.8(B)).
@@ -1331,7 +1331,7 @@ About 117 kVA connected at round 11, 186 kVA with the EOS and Meltio cell; 480 V
 - **Fall protection** (`working-at-height.md` §7): two DBI-SALA **ExoFit 1107813** harnesses (**$249.95**, Global Industrial), two **1231104** 4 ft restraint lanyards (**$165.95**), and only if the building's roof ladder lacks one, a **Lad-Saf 6118040** 40 ft cable kit (**$799**) with two **6160054** sleeves ($615-766).
 - **Hearing:** two Peltor Optime 105 earmuffs come in the machining board's earplug set (section 39).
 - About **$6,300-7,000** up front for the respirators (two cabinets add about $300) and **$2,500-4,000 a year** (`respiratory-protection.md` §6).
-- **Model check (2026-12-01):** not checked for #331. The TR-600 is not intrinsically safe (3M's FAQ, snippet), so the TR-800 is chosen for Class II Division 1 areas.
+- **Model check (2026-12-01):** **current** at distributors (3m.com blocks automated reads): the 6800, 2091, 6502QL, TR-800-ECK kit (Envirosafety, $2,386.49), TR-6710N, S-433L, TR-830, 8210, 504 and FT-30, RespExam, and the DBI-SALA 1107813 harness, 1231104 lanyard and Lad-Saf 6118040 and 6160054. Two sibling ExoFit vests have been replaced by the **ExoFit X200**, so confirm the 1107813 with 3M or the distributor. **The TR-800 advisory** (3M's letter of November 2025, read from a copy on Air Liquide's site): some blowers made September 2024 to April 2025, a broken run of serials between **TR802N665329 and TR802N676563** (on the label under the blower), have a battery contact that can overheat past the intrinsic-safety rating. They must not be used where intrinsic safety is required, and replacements go through 3M's form at 3m.com/VersafloTR800-Replace. The Easy Clean Kit is on the list, so check the delivered blower's serial. The TR-600 is not intrinsically safe (3M's FAQ, snippet), so the TR-800 is chosen for Class II Division 1 areas.
 
 ### 2. Specs
 APF 50 (full face, quantitative fit test), 10 (half mask), 25 or 1,000 (PAPR hood). The TR-800 with the TR-830 battery is UL-classified intrinsically safe for Class I, II, III, Division 1, Groups C-G, T4; its charger is not, and batteries and filters are changed only in non-hazardous locations.
@@ -1340,11 +1340,11 @@ APF 50 (full face, quantitative fit test), 10 (half mask), 25 or 1,000 (PAPR hoo
 - **Uline** (most items): `customer.service@uline.com`, 1-800-295-5510 (section 19).
 - **3M Personal Safety:** customer service **1-800-328-1667**, technical service 1-800-243-4630; **3M Fall Protection (DBI-SALA):** +1 800-328-6146 (unverified: 3m.com answered 403 to every request, so these come from snippets of 3M documents, 2026-12-01). Contact pages: <https://www.3m.com/3M/en_US/personal-safety-us/contact-us/> and <https://www.3m.com/3M/en_US/fall-protection-us/contact-us/>.
 - **3M RespExam** (run by Damarco Solutions): account support **952-767-9613**, forms <https://www.respexam.com/contactus.asp> (verified, 2026-12-01).
-- **Before buying the TR-800:** a search snippet of a 3M advisory (the page answered 403) says some Versaflo TR-800 blowers made September 2024 to April 2025 may not meet their intrinsic-safety rating, with a follow-up dated 2026-03-24 (<https://www.3m.com/3M/en_US/worker-health-safety-us/safety-resources-training-news/safety-news/ppe-notifications-and-advisories/versaflotr800-replace/>). Intrinsic safety is why the TR-800 is chosen, so ask (section 4).
+- **Before buying the TR-800:** 3M's advisory on blowers made September 2024 to April 2025 (section 1's Model check; 3M's page <https://www.3m.com/3M/en_US/worker-health-safety-us/safety-resources-training-news/safety-news/ppe-notifications-and-advisories/versaflotr800-replace/> answered 403; a follow-up is dated 2026-03-24). Intrinsic safety is why the TR-800 is chosen, so ask (section 4).
 - Global Industrial, Enviro Safety Products, Zoro and Airgas list the rest.
 
 ### 4. Open questions
-Academic pricing at Uline or a 3M distributor; the TR-800's lead time, and whether the unit shipped is outside 3M's advisory on blowers made September 2024 to April 2025 that may not meet their intrinsic-safety rating (contacts pass, 2026-12-01; snippet); whether BYU Risk Management supplies respirators and cartridges (its procedure says it will) so the lab buys only the PAPR and stock.
+Academic pricing at Uline or a 3M distributor; the TR-800's lead time, and whether the unit shipped is outside 3M's advisory on blowers made September 2024 to April 2025 (serials between TR802N665329 and TR802N676563, not all of them) that may not meet their intrinsic-safety rating (section 1, Model check); whether BYU Risk Management supplies respirators and cartridges (its procedure says it will) so the lab buys only the PAPR and stock.
 
 ### 5. Intake
 3 wearers, aluminium and copper alloy powder, no vapour cartridges needed (IPA under 20 L in closed vessels); classified (Class II Div 1) areas possible.
@@ -1367,7 +1367,7 @@ Academic pricing at Uline or a 3M distributor; the TR-800's lead time, and wheth
 - **AirGradient Open Air (O-1PST), $225:** 1 outdoors at the make-up air intake, the reference the alarms subtract.
 - **A TSI DustTrak II 8530 or DRX 8533, rented** for the baseline month: $1,200 or $2,100 a month (Field Environmental); new by quote only; a used DRX 8533 about $9,500 (Raeco).
 - **Use:** a process alarm (notice at about 25 µg/m³ PM2.5 over the outdoor reference; stop powder work at about 250 µg/m³), never a life-safety alarm (`exposure-monitoring.md` §6).
-- **Model check (2026-12-01):** not checked for #331. `notes/airgradient.md` (2026-11-20) found only the ONE and the Open Air on sale; the DIY kits are marked "Replaced by newer instructions".
+- **Model check (2026-12-01):** **current:** the ONE I-9PSL and the Open Air O-1PST on AirGradient's pages, and the DustTrak II 8530 and DRX 8533. `notes/airgradient.md` (2026-11-20) found only the ONE and the Open Air on sale; the DIY kits are marked "Replaced by newer instructions".
 
 ### 2. Specs
 ONE: Plantower PMS5003, Senseair S8, Sensirion SGP41 and SHT40; Wi-Fi only (no Ethernet or PoE); USB-C, needs a 5 V supply of at least 2 A; about 1 W typical (*ours*); limit about 50 °C from its parts. Open Air: PMS5003T, reads warm; parts stop at about −10 °C.
@@ -1398,19 +1398,19 @@ The price of the **no-display ONE** the spec sheet says exists ("Also available 
 
 ### 1. What we'd buy
 - **A wet collector for aluminium, about 640 m³/h (377 cfm):** outside, or a wet-type listed for the dust indoors, interlocked to water and airflow, its sump vented for hydrogen. Diversitech **Typhoon WX-1200** (explosion proof, 1,200 cfm), **USD 23,332** (snippet), or a Ruwac **NA 35**-class wet separator (price not found): about USD 20,000-30,000.
-- **A passive isolation flap valve, DN100**, Fike/RICO **Ventex ESI**, where the header leaves the building (price not found; probably required, ask).
+- **A passive explosion-isolation valve, DN100**, Fike/RICO **Ventex ESI**, where the header leaves the building (price not found; probably required, ask). The docs call it a flap valve, but the Ventex is a float (poppet) valve; Fike's flap valve is the DFI (model check, 2026-12-01).
 - **A spark-resistant fan** on the collector's clean side, 640 m³/h at about 5.8 kPa (23 in w.c.) and 1.7 kW (USD 3,000-8,000, *ours*; Global Industrial's HADP9 at USD 1,609 has only 1 in of static), and **a fume fan and stack**, 640 m³/h at 0.9 kPa (USD 3,000-8,000, *ours*).
 - **A ducted 3 ft Labconco XPert** filtered balance enclosure in the powder room, from USD 8,040 at Fisher (section 12).
 - **Ours, no maker:** tray enclosures (about USD 3,000-5,000 for tray B; 2,000-5,000 each on E, I and M; 1,000-3,000 each on the fume trays), airflow monitors (about USD 300-600 each, not quoted), the duct docks (USD 2,000-3,500 each), 2 in and 3 in downcomers and a DN100 header.
 - **Stäubli: none.** CombiTac's largest bore is 8 mm (a tray's 160 m³/h through it would be about 880 m/s), so the exhaust gets a dock of its own beside the CombiTac dock (`exhausted-enclosures-combitac-exhaust.md` §3-§4). Nothing is added to section 7.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **the Diversitech Typhoon WX-1200 looks discontinued**: Diversitech's wet-collector page lists only the WX-3000 (3,000 cfm) and larger, its WX-1200 link redirects there, and resellers show it sold out (inferred; no notice). Ask whether a 1,200 cfm unit is still built to order. Ruwac's NA 35 is current in Germany, but **Ruwac USA sells the MX200 and MX360EX instead** (a 2023 blog says the MX360 was formerly the NA35-HD). Fike's Ventex ESI is current, and it is a **float (poppet) valve, not a flap valve**: Fike's flap valve is the DFI, so ask which suits the header. The HADP9 blower is current at Americraft, its maker.
 
 ### 2. Specs
 160 m³/h a tray; 2 in tube at 24 m/s, above the Aluminum Association's 4,500 ft/min; powder trays (B, E, I, M) and fume trays (C, F, G, H) on separate systems; sludge out daily as hazardous waste.
 
 ### 3. Contact
 - **Diversitech** (Montreal; part of the Absolent Air Care Group): **1-855-976-5195**, technical support 1-888-241-3993, `info@diversitech.ca`; "Request a Quote" form <https://www.diversitech-air.com/contact-us/> (verified, 2026-12-01). No US distributor is published; the contact page names a US sales director for the West (not copied). Its wet collectors: <https://www.diversitech-air.com/products/wet-dust-collectors/> (not read).
-- **Ruwac USA** (Holyoke, MA): **(800) 736-6288**, (413) 532-4030, `info@ruwac.com`, application-specialist form <https://www.ruwac.com/contact/> (verified, 2026-12-01). No western rep is published; whether Ruwac USA sells the NA 35 wasn't checked.
+- **Ruwac USA** (Holyoke, MA): **(800) 736-6288**, (413) 532-4030, `info@ruwac.com`, application-specialist form <https://www.ruwac.com/contact/> (verified, 2026-12-01). No western rep is published. Ruwac USA lists no NA 35: it sells the MX200 and MX360EX (model check, 2026-12-01).
 - **Fike** (Blue Springs, MO), for the RICO Ventex ESI valve: **1-800-937-3453** (1-800-YES-FIKE), +1 816-229-3405; form <https://www.fike.com/contact-us/> with "Request a quote (EP|PR|FR)"; no email or rep list published (verified, 2026-12-01). Ask which rep covers Utah for explosion isolation.
 - **Labconco** (the XPert enclosure): section 12. Sellers in the docs: airpurifiersandcleaners.com (WX-1200), DirectIndustry (Ruwac).
 
@@ -1441,7 +1441,7 @@ Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); i
 - **People:** 6-10 pairs of Red Wing **5497** SD 35 shoes ($159.99); 10 Desco **17250** heel grounders ($15.86); 1 Desco **19282** footwear tester ($510.86) at the clean-side board, and a second at the powder room's door with PR #344's rooms (the combined bill; the doc had 2 on the floor), or a Botron **B88015** turnstile ($7,125); 6 Desco **09100** wrist straps ($25.11, snippet; 9 at ten a day); Transforming Technologies **SC1207C** conductive shoe covers for visitors (150 pairs, $113).
 - **Meters:** an Extech **380560** milliohm meter (from $619) and an SCS **SRMETER2** surface-resistance meter ($428.35) or a Desco **19784** kit ($825.15).
 - In all about **$15-29k** without the floor and containers (`powder-grounding-bonding.md` §8).
-- **Model check (2026-12-01):** not checked for #331; the GW Kent container was out of stock.
+- **Model check (2026-12-01):** **current:** DENIOS's M320075W and M320115W, Newson Gale's Cen-Stat and Bond-Rite, Conductix's 11157, GW Kent's ST-1513 (out of stock, $206.99; it holds 2 L, though its page title says 15 L), MatterHackers' PETG-ESD, Red Wing's 5497, Desco's 17250 (it has **no resistor**: the 17260 is the 2 MΩ one), 19282 and 09100, Botron's B88015, Extech's 380560 and SCS's SRMETER2, at the makers or at DigiKey and TestEquity where Desco's sites block. **Superseded, softly:** the A&D **AD-1683, by the AD-1683A** ("new and improved" for lab balances; the AD-1683 is still sold). **Renamed:** Transforming Technologies' **SC1207C** is ordered as **SC1207C-CA300** (150 pairs, $115.79). **Unconfirmed:** the seven McMaster-Carr parts, whose pages show nothing without JavaScript.
 
 ### 2. Specs
 Targets: 10 Ω or less through a clamp; floor under 10⁸ Ω to ground (NFPA 77 8.2.2.1); ASTM F2413 SD 35 is 10⁶-3.5 × 10⁷ Ω. Powder kept at about 25 % RH.
@@ -1480,7 +1480,7 @@ About 12 bars, 5-7 clamps, 6-10 people in the zones, a 1,400-3,700 ft² floor, a
 - **Training:** MEWP operator training (ANSI/SAIA A92.24) for 3 people at **Sunbelt**, $275 a seat in person (United Rentals' virtual course is $299 plus a hands-on check); fall-protection training at **Guardian Fall Protection**, $360 a person (authorized, 3) and $1,150 (competent person, 1).
 - **If the building lacks them:** a Bilco **Bil-Guard 2.0** hatch rail with a self-closing gate ($1,675-2,060, Big Rock Supply) and skylight screens ($460 each, Fall Protect).
 - **Gear:** four MSA **V-Gard 475367** hard hats ($26.19, Zoro); two Ergodyne **Squids 3182** tether kits ($55-75); a Uline barricade kit (posts $38, chain $10 per 8 ft; about $400 with signs, *ours*); a gear cabinet (about $400, *ours*). The harnesses and lanyards are 3M's (section 29).
-- **Model check (2026-12-01):** not checked for #331. Spec sheets were read on 2026-12-01 (`working-at-height.md` §4).
+- **Model check (2026-12-01):** **current:** the Genie GS-3246 and Z-33/18, the Bil-Guard 2.0, Fall Protect's skylight screen, MSA's V-Gard 475367, Ergodyne's Squids 3182 and Guardian's EDU-100 and EDU-120; the Sunbelt course page is behind a bot check. Spec sheets were read on 2026-12-01 (`working-at-height.md` §4).
 
 ### 2. Specs
 GS-3246: 32 ft 1 in platform, 38 ft 1 in working height, 3 ft 10 in × 8 ft, 5,218 lb, up to 2,227 lb a tire (210 psf overall), 700 lb and 2 people indoors, 115 V charger. Z-33/18: 38 ft 10 in working, 14 ft 1 in up and over, 8,094 lb.
@@ -1519,7 +1519,7 @@ A 36 ft clear building, rare ceiling jobs (lights, sprinkler heads, a damper eve
 - **Point-of-use panels** (isolation valve, regulator, gauge): 4 now, 6 with the EOS and ICP-MS, about $300-800 each (*ours*, no maker). Pipe labels, about 40 at $5 (*ours*); flexible hose loops into the Shuttles, $100-300 each (*ours*); bollards in the larger layouts, $200-400 each (*ours*).
 - **Not required:** an exhausted gas cabinet, USA Safety 1-cylinder (**$2,695** plus its duct), only for an argon-based forming gas.
 - In all about **$11,000-16,000** one-off (*ours*), most of it the two manifolds and the panels.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** Nippon Sanso Matheson's SwitchPro and 6290; Victor's VM1000; Saf-T-Cart's 750-10 and LCT-12-6 (which has a caster trail wheel, so it isn't strictly a two-wheel truck); Harper's 8547; Accuform's cylinder tags; Uline's H-9680; USA Safety's cabinet. **Unconfirmed:** the Parker FS190SBP (Parker and Zoro block automated reads).
 
 ### 2. Specs
 Two restraints per cylinder (IFC §5303.5.3; SDC D); caps on (§5303.6); pipe labels at valves, penetrations and every 20 ft (§5303.4.3, ASME A13.1); the excess-flow valve set well above the peak draw (about 30 m³/h at ten a day, *ours*).
@@ -1556,7 +1556,7 @@ An 8-position bank (2 argon reserve, 2 N₂ buffer, 1 forming gas, 3 swaps and e
 - **Two sinks on #318's floor,** as the combined bill settles them (decision 8): S1 at the people's door is the accessible one above (sensor faucet), and the powder boundary's (west) is `notes/point_of_use.md`'s Global Industrial hands-free 14 × 10 × 5 in stainless knee-valve sink ($376, snippet). Each has its own 4 gal heater, ASSE 1070 valve, soap and towel dispensers, step can, GFCI and a Guardian G5022 drench hose (section 22). `point_of_use.md`'s second sink at the door is dropped ($376); S2 and S3 go with PR #344's rooms.
 - **The showers' tempered water** (`notes/point_of_use.md` §5-§6): a **dedicated electric storage heater of about 120 gal at 140 °F with 18 kW recovery** on a 480 V three-phase circuit of about 25 A ($9,000, *ours*); plumbing runs to the 3 showers ($2,500 each, *ours*) and 3 floor drains ($3,000 each, *ours*). The heater serves the emergency units only: the combined bill dropped `point_of_use.md`'s 2 sink runs, since each sink has its own plumbing and heater. A tankless unit for 20 gpm would need about 100 kW in a Utah winter.
 - **Totals (*ours*):** sinks installed about $5,000-11,000 (3,000 ft², S1), $9,000-22,000 (S1 and S2), $13,000-33,000 with S3. `notes/point_of_use.md` §5 puts emergency water (units, valves, alarms, drains) at about $24,000 and building work (the heater, the plumbing runs and the e-stop network) at about $24,000.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** American Standard's Lucerne 0355.012, Sloan's Optima EAF-275 (code 3335017), Sani-Lav's 5251-0.5, Global Industrial's hands-free sink, Rubbermaid's Slim Jim 1883551, the soap dispensers, and Watts' LFUSG-B: order the **M3** (0204152 for 3/8 in compression), since the M2 is discontinued. Bosch's catalogue still lists the Tronic 3000 T, but Zoro marks part **7738004997** discontinued: confirm the ES4's part number. **Renamed:** Regency's **600HS17KO is now 600HS17KOC** ($286.99). **Unconfirmed:** GP PRO's enMotion 59460A and the Saniflo Saniswift 021 (both sites block).
 
 ### 2. Specs
 0.5 gpm at the spout; 34 in rim and knee clearance at S1 (ADA §606); a 20-30 s wash uses about 0.2 gal of mixed water (*ours*); hot water within the IPC's 50 ft rule is why each sink has its own tank.
@@ -1593,7 +1593,7 @@ Whether the showers' supply may also feed the sinks (emergency fixtures usually 
 - **Labels and signs:** Brady 45233 labels (section 27); "No eating or drinking in this area" signs, Lyle LCU5-0166-NA ($10.49, Zoro) or National Marker N306AB ($26.79, Staples): 3, one at each person door (exits W and E and the people's door), as the combined bill settles it (the doc had 1-2 at 3,000 ft², 2-3 at 6,000-10,000 ft²).
 - **Break room** (outside the lab zone): a household top-freezer fridge, Vissani **MDTF18WH** ($449) to Whirlpool **WRT318FZDW** ($808) at Home Depot; a sink (a plumber's quote); a covered bin.
 - In all about **$2,400-2,900** on the lab side.
-- **Model check (2026-12-01):** not checked for #331.
+- **Model check (2026-12-01):** **current:** American Biotech Supply's ABT-FRP-04 and ABT-HC-ERP-14, Corepoint's White Diamond Series, Whirlpool's WRT318FZDW (temporarily out of stock), and the Pico W and DS18B20 (both out of stock at Adafruit, not discontinued). **Unconfirmed:** the no-food signs (Zoro blocks).
 
 ### 2. Specs
 5 cu ft, about 600 × 650 × 850 mm (*ours*), 115 V at about 1.2 A; seismic floor brackets (SDC D).
@@ -1631,7 +1631,7 @@ Counts are for 3,000 / 6,000 / 10,000 ft²; prices are listings seen in search r
 - **Visitors:** a Banner **TL50GRQ** tour beacon ($106; about $250 with a key switch and wiring, *ours*).
 - **Cameras** at the exits (Hanwha QNE-8011R $389, or Reolink RLC-520A $60) are `notes/security_cameras.md`'s; the network UPS is Vertiv's (`notes/ups.md`).
 - **Totals (*ours*):** devices, signs, cameras and the UPS about $5,700-9,200 at 3,000 ft² and $9,400-16,800 at 10,000 ft²; the fire-alarm work $3,000-70,000.
-- **Model check (2026-12-01):** not checked for #331, except the CRF-300 (discontinued, above).
+- **Model check (2026-12-01):** **current:** the Lithonia LHQM, the Beyond LED wall pack, the Knox 3200, Viking's K-1900W-2, Schneider's XALK178FH7, Banner's TL50GRQ, the cameras, the floor and wall signs. **Discontinued, on Honeywell's own pages, with no successor:** the Fire-Lite **CRF-300** relay module and the **BG-12** pull stations (distributors still stock the BG-12LX, about $134); the fire-alarm contractor picks the equivalents. **Superseded:** Bodine's **BSL20, by the BSL20B** (the Zoro part BSL20B2UEK55C1I1 already is one). **Unconfirmed:** the Accuform placards and map holder, and HD Supply's card holder (both sites block).
 
 ### 2. Specs
 90 min emergency light at 1 fc average (IBC §1008.3); pull stations within 5 ft of each exit, 42-48 in up (IFC §907.4.2); a multi-line phone system must dial 911 directly and send the location (47 CFR 9.16).
@@ -1671,7 +1671,7 @@ Counts: round 11, then with the EOS and Meltio cell.
 - **Hot work:** four Tillman **594B68** 6 × 8 ft silica welding blankets ($101.83, Airgas), one Auburn **AS3600** pad ($114), two Tillman **6031068** 6 × 8 ft screens with frames ($175.87, Airgas); landing plates of Sheffield Pottery super-duty firebrick ($70.03 per 4 delivered; tray and stand about $150, *ours*): 4, behind the Aconity, behind the DED, at the EOS, and the rePowder's on its own bench (the combined bill, decision 5).
 - **Not at a powder station:** Water-Jel's gel-soaked Fire Blanket Plus ($199.95, Darley) puts water on the scene.
 - **Totals:** about $4,300-5,300 for round 11 and $5,400-6,400 with the scale-up (`fire-blanket-burn-kit.md` §7); spills, first aid and the AED about $6,400 in `notes/point_of_use.md` §5.
-- **Model check (2026-12-01):** not checked for #331. ANSI/ISEA Z308.1-2026 takes effect 2027-03-15 with the same burn items.
+- **Model check (2026-12-01):** **current:** Uline's S-18904, H-4172 and S-21990; the Water-Jel kits 86401 and 86601; the burn station; First Aid Only's 91376 and 91338; ZOLL's AED Plus (8000-004007-01) and its cabinet; Tillman's 594B68 and 6031068; Auburn's AS3600 (out of stock); Sheffield Pottery's firebrick. **Renamed:** Water-Jel's **Fire Blanket Plus** is sold as **Waterjel First Responder Fire Blankets**. **Unconfirmed:** the First Voice kit. ANSI/ISEA Z308.1-2026 takes effect 2027-03-15 with the same burn items.
 
 ### 2. Specs
 Fire blankets at least 1.2 × 1.8 m for a person (EN 1869:2019); gel dressings expire 5 years from manufacture; FM 4950 classes: pad (under the work), blanket (flat), curtain (vertical only).
@@ -1830,6 +1830,17 @@ Every planned product was checked against the maker's pages, or distributors and
 | Cylinder manifolds (§34; contacts pass) | Matheson SwitchPro | maker renamed | Nippon Sanso Matheson; the products weren't re-checked | [Nippon Sanso Matheson](https://us.nipponsanso.com/contact-us/) |
 | Burn dressings (§38; contacts pass) | Water-Jel | maker changed | Safeguard Medical (waterjel.com redirects there) | [Safeguard Medical](https://safeguardmedical.com/pages/contact) |
 | Glasses, goggles, earplugs (§39; contacts pass) | Uvex, Howard Leight (Honeywell) | maker changed | PIP Global Safety | [Honeywell](https://automation.honeywell.com/us/en/pip-hsp) |
+| Aspirating hydrogen detection (§25; model check, 2026-12-01) | VESDA Sensepoint XCL, XCL-LB-H2 cartridge | discontinued (Honeywell's own pages) | none named: the aspirating option needs another product | [Honeywell](https://buildings.honeywell.com/gb/en/products/by-category/sensors/air-quality-sensors/vesda-sensepoint-xcl-xrl-replacement-h2-gas-sensor) |
+| Hydrogen detector at the forming-gas cylinder (§25; model check) | Macurco HD-11 | superseded | GD-6, or the hydrogen-specific HD-6 | [Macurco](https://macurco.com/) |
+| Voltage tester (§28; model check) | Fluke T6-1000 | superseded (Fluke's own page) | T6-1000 PRO, $391.99 | [Fluke](https://www.fluke.com/en-us/product/electrical-testing/basic-testers/fluke-t6-1000) |
+| Wet dust collector (§31; model check) | Diversitech Typhoon WX-1200 | discontinued (inferred: gone from Diversitech's range, sold out at resellers) | none at 1,200 cfm; the smallest Typhoon is the WX-3000. Ruwac USA's MX200 / MX360EX are the other route | [Diversitech](https://www.diversitech-air.com/products/wet-dust-collectors) |
+| Balance ionizer (§32; model check) | A&D AD-1683 | superseded, softly (still sold) | AD-1683A | [A&D](https://aandd.jp/products/peripheral/ad1683a.html) |
+| Conductive shoe covers (§32; model check) | Transforming Technologies SC1207C | renamed | SC1207C-CA300 (150 pairs) or SC1207C-PK | [Transforming Technologies](https://transforming-technologies.com/) |
+| Hand sink, smaller option (§35; model check) | Regency 600HS17KO | renamed | 600HS17KOC, $286.99 | [WebstaurantStore](https://www.webstaurantstore.com/) |
+| Sink mixing valve (§35; model check) | Watts LFUSG-B M2 | superseded (Watts) | LFUSG-B M3 (0204152) | [Watts](https://www.watts.com/products/plumbing-flow-control-solutions/mixing-valves/lavatory-mixing-valves/lfusg-b) |
+| Emergency LED driver (§37; model check) | Bodine BSL20 | superseded (snippet of Signify's page) | BSL20B | [Signify](https://www.signify.com/en-us/brands/bodine) |
+| Manual pull station (§37; model check) | Fire-Lite BG-12 / BG-12LX | discontinued (Honeywell's own pages; distributors still stock it) | none named; the fire-alarm contractor picks one | [Honeywell](https://buildings.honeywell.com/us/en/products/by-category/fire-life-safety/manual-call-points-pull-stations-and-panic-buttons) |
+| Gel fire blanket (§38; model check) | Water-Jel Fire Blanket Plus | renamed | Waterjel First Responder Fire Blankets (Safeguard Medical) | [Safeguard Medical](https://safeguardmedical.com/collections/burn-management) |
 
 ---
 
@@ -1857,4 +1868,4 @@ Every planned product was checked against the maker's pages, or distributors and
 - **Locators not read:** Justrite's (behind Cloudflare), Amerex's (it wants a name and email first), and those that build their lists by script (Leviton, Schneider, Fluke, STI, Watts, Sloan, Honeywell gas detection, Master Lock, Bilco, Conductix). Guardian, PureAire and CTI sell factory-direct; AirGradient publishes no sales email or phone.
 - **To choose, not looked up:** the plumbing and fire-alarm contractors, the arc-flash engineer and the electrical fit-out, a hood certifier, an ESD-floor installer and a CIH.
 
-**No price was found** for: the Ruwac NA 35, the Fike/RICO Ventex ESI DN100 valve, the A&D AD-1683 ionizer, the VESDA Sensepoint XCL (quote only), the restrictive flow orifice, a Meltric plug for 32 A, a metal scoop for the Super D pails, and the transformers and panelboards.
+**No price was found** for: the Ruwac NA 35, the Fike/RICO Ventex ESI DN100 valve (a float valve, not a flap valve), the A&D AD-1683 ionizer, the VESDA Sensepoint XCL (quote only), the restrictive flow orifice, a Meltric plug for 32 A, a metal scoop for the Super D pails, and the transformers and panelboards.
