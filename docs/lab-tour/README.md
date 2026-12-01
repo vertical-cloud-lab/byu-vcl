@@ -24,8 +24,9 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 
 - **Solid outline or label: the position is documented** by a drawing, a photo or a camera frame (sources below).
   **Dashed, with ≈: estimated.** The thread record pins down the room or the wall, but not the spot.
-- The atomizer enclosure's steel walls are drawn see-through so you can see inside. Its real walls are opaque
-  galvanized sheet.
+- The atomizer enclosure is drawn as it is built: opaque galvanized sheet and clear PVC strip doors. In views from
+  above, or looking in from outside, its two free faces are cut down to 1.1 m (a faint ghost shows the full 9 ft) so
+  that you can see inside.
 - The walls nearest the camera are cut down to a low curb, dollhouse style.
 - Numbers on the labels match between the overview and the plan. The plan keeps the Facilities drawing's orientation.
   Its north arrow points page-left, so page-top is east, page-right south, page-bottom west (corridor 101).
@@ -57,7 +58,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | # | Station | What it does | Driven by | Where, and the evidence |
 | --- | --- | --- | --- | --- |
 | 1 | **Ultrasonic atomizer** (AMAZEMET rePowder), 1000 × 800 × 1600 mm | Melts an alloy rod and atomizes the melt into powder on an ultrasonic plate | Run by hand by the atomizer team. Alloys are picked in [digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab) (BOFN). | Inside the enclosure, against the page-top wall, under the chilled-water and power drops. Sources: 9/28 install photo, 10/01 [`picam-ot2` frame](../images/stream-cam-picam-ot2-720p-2026-10-01.jpg), 9/17 install call. Envelope from the O&M manual. |
-| 2 | **Atomizer enclosure**, 14 × 10.3 ft, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31). The plan's 10.29 ft annotation is the enclosure's depth. Galvanized sheet panels about 2 ft wide with screwed seams, a solid steel ceiling with two LED strips, and one strip doorway in each face at the free corner, about 3.2 × 7 ft, with a 0.9 ft solid corner panel between them (Jun–Aug build photos and video, [digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142); [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos). |
+| 2 | **Atomizer enclosure**, 14 × 10.3 ft, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31). The plan's 10.29 ft annotation is the enclosure's depth. Galvanized sheet panels about 2 ft wide with screwed seams, a solid steel ceiling with two LED strips, and one strip doorway in each face at the free corner, with 0.9 ft of steel on each face between them (Jun–Aug build photos and video, [digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142); [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos). Each doorway is about 4.3 × 7 ft: two panels wide with two transom panels over it, framed in galvanized trim (Jun 18 build photo; the walk at 1:13). The strips are clear PVC, about 8 in wide at 50% overlap, hung to the floor from a bolted galvanized bar on the inside face (the walk at 1:32–1:34; Aug 19 build photo). See [`populate/enclosure_compare.jpg`](populate/enclosure_compare.jpg). |
 | 3 | Heat exchanger (chiller loop) | Closed cooling loop between building chilled water and the atomizer | Part of the rePowder | At the desk's right end, front-left of the atomizer. Sources: 9/28 frames, 10/01 frame. |
 | 4 | Argon cylinders | Process gas, chained to a wall rack (two-cylinder limit, [PR #271](https://github.com/vertical-cloud-lab/byu-vcl/pull/271)) | Atomizer SOP | Page-top wall, right of the atomizer and its pump, next to the x = 14 face. **Two** dark-blue cylinders in a two-place rack since at least 10-21 ([`p6Itg-ngMZA`](https://www.youtube.com/watch?v=p6Itg-ngMZA) thumbnail; 11-11 photo, [digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)). One on 10/01. |
 | 5 | Nilfisk CFM 118EXP vacuum, 24 × 24 × 42 in | Explosion-proof (ATEX) powder clean-up | Atomizer SOP | On wheels. Along the page-left wall on 10/01; parked beside the argon cylinders on 11-11 ([digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)), which is where it is drawn. |
@@ -146,6 +147,12 @@ the machine yet, so they aren't drawn.
 4. **How much page-top wall is there between the enclosure and door 154-2?** The 10-22 photos of the PiPER cube being
    built show only about 1.6–2.9 ft there, with two grey disconnect switches and a trash can. The model has 5.9 ft:
    the enclosure is 14 ft wide (#31) and the door is placed from the Facilities plan. One of the two is off.
+   The two-phone walk sharpens this but doesn't settle it (1 December). Its 1:14 frame looks square at door 154-2. It
+   puts the enclosure's corner about 2.6–3.5 ft left of the door frame, and the room's south-east corner about
+   1.4–2.1 ft right of it, so the face would be about 16.5–18 ft from the north wall. The Jun 18 build photo,
+   taken from that face's doorway with a 13 mm-equivalent ultra-wide, spans the north wall's 10.3 ft at about 15 ft,
+   which puts the doorway about 13–15 ft from the north wall. A tape measure from the north wall to the face, and from
+   the face to door 154-2, would settle it.
 5. **Is the H2D really still in CB 152A?** The latest record says so, but no photo after June shows its surroundings.
 
 ## Filming the lab with two phones

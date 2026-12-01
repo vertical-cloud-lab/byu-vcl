@@ -73,6 +73,15 @@ show (tip racks, plates, conicals, coupons, SEM stubs); and the tensegrity model
 `populate/assets/` is git-ignored: [`build_assets.py`](build_assets.py) fetches each source at a pinned commit and
 converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and the PiPER with trimesh).
 
+**The enclosure** (`MD.enclosure` in [`../scene/models.js`](../scene/models.js), shared with the lab-tour scene) is
+opaque galvanized sheet: panels about 2 ft wide with seams, galvanized trim round each doorway and corner, and transom
+panels over the doorways. Each strip door is a 4.3 × 7 ft opening at the free corner, hung with clear 8 in PVC strips at
+50% overlap from a bolted bar on the inside. It used to be see-through grey "glass" between dark posts, with 3.2 ft
+pale-blue strips. Seen from above, or looking in from outside, its two free faces are cut down to 1.1 m, like the
+room's walls, so that the inside shows.
+
+![Walk frames, the old enclosure and the new one from about the same spots](enclosure_compare.jpg)
+
 ## Where everything is, and how sure
 
 - **The room and the documented stations** keep their places from [`../scene/lab.js`](../scene/lab.js): the
