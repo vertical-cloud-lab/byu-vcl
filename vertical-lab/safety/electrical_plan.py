@@ -121,7 +121,7 @@ EPO = [("EPO-W", "EPO, west end", (-11300.0, -2200.0), "on a post at the aisle's
 JB_N, JB_S = -862.0 - 60.0, -6838.0 + 60.0               # setup_lab.utilities: the junction boxes' y, north and south
 GFCI = [("G-charg", "chargers' box", (-900.0, JB_S), "the chargers' junction box: 1.4 m from the hood's shower"),
         ("G-hood", "hood's box", (900.0, JB_S), "the fume hood's junction box: 0.7 m from its shower"),
-        ("G-edm", "EDM's box", (6600.0, JB_S), "over the wire EDM's dielectric tank"),
+        ("G-edm", "EDM's box", (6600.0, JB_S), "over the wire EDM's front, where its work tank is (ours)"),
         ("G-plant", "plant box", (1815.0, 1900.0), "new: the chiller, compressor and N2 generator in the Shuttles' gap"),
         ("G-icp", "ICP-MS station", (10400.0, -6000.0), "the station's own receptacles, when it goes in")]
 WATER = [("shower, fume hood", (450.0, -7300.0)), ("shower, ICP-MS", (11015.0, -5750.0)),
@@ -206,9 +206,11 @@ def check():
     spray = (head[0] - 16 * IN_MM, head[0] + 16 * IN_MM, head[1] - 16 * IN_MM, head[1] + 16 * IN_MM)
     res["shower_vs_chargers"] = {
         f"charger {i}": dict(plate_mm=round(rect_dist(spray, CHARGER_PLATE[i])),
-                             parked_mir_mm=round(rect_dist(spray, mir_rect(*CHARGER_PARK[i]))))
+                             parked_mir_mm=round(rect_dist(spray, mir_rect(*CHARGER_PARK[i], unit=False))))
         for i in range(len(CHARGER_X))}
     res["shower_vs_chargers"]["spray_square_mm"] = [round(v) for v in spray]
+    res["shower_vs_chargers"]["note"] = ("the 32 in spray square round the head, 24 in from the pipe (safety_other); "
+                                         "the parked MiR250's body only: its Class D unit rides on its far side")
     # the charging area: 3 ft round each plate, what stands in it
     res["charging_area"] = {}
     for i, plate in enumerate(CHARGER_PLATE):

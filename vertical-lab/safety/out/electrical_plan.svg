@@ -150,7 +150,7 @@
 <text x="720.6" y="817.2" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">MiR chargers: 3 ft kept clear</text>
 <rect x="857.8" y="760.5" width="50.8" height="50.8" fill="none" stroke="#00b894" stroke-width="1.6" />
 <text x="867.5" y="859.0" font-size="10.5" fill="#191919" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">hood's shower: its spray square is 33 mm from charger 1</text>
-<text x="867.5" y="873.0" font-size="10.5" fill="#191919" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">and 66 mm from the MiR250 charging there</text>
+<text x="867.5" y="873.0" font-size="10.5" fill="#191919" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">and 85 mm from the MiR250 charging there</text>
 <rect x="870.6" y="179.9" width="54.0" height="66.7" fill="url(#nopark)" stroke="#dc3c3d" stroke-width="1.0" />
 <rect x="942.5" y="144.6" width="63.5" height="57.2" fill="url(#nopark)" stroke="#dc3c3d" stroke-width="1.0" />
 <rect x="1015.8" y="144.6" width="47.6" height="57.2" fill="url(#nopark)" stroke="#dc3c3d" stroke-width="1.0" />

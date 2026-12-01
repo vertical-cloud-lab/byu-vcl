@@ -48,9 +48,9 @@ Files:
 
   The NEC requires GFCI only on circuits of 150 V or less to ground, so the 480 V and 400 V machines would need
   special-purpose units if they need any.
-- **Found on the plan.** The fume hood's shower sprays **33 mm from MiR charger 1's plate and 66 mm from the MiR250
-  charging there**. That needs a GFCI on the chargers' circuit and either a splash shield or a new spot for the
-  charger.
+- **Found on the plan.** The fume hood's emergency shower's spray area comes within **33 mm of MiR charger 1's plate
+  and 85 mm of the MiR250 charging there**. That needs a GFCI on the chargers' circuit and either a splash shield or
+  a new spot for the charger.
 - **Working space ([§3](#3-working-space-in-front-of-panels-and-the-electrical-bay)).** The plan puts the panels and
   both transformers in an **electrical bay behind the Shuttles**, where two bays of rack N now stand. In front of each
   item is a hatched working space, 36 in at 208Y/120 V and 42 in at 480 V and 400 V. The check finds every one clear:
@@ -60,7 +60,7 @@ Files:
   NEC 404.8(A)'s 2.0 m. Bring each handle down to about 1.5 m so a person can lock it out from the floor.
 - **Arc flash ([§4](#4-arc-flash-labels)).** Commission a short-circuit, coordination and incident-energy study once
   the design is fixed, then put NFPA 70E labels on 16 items on the lab floor. Each Shuttle needs two (its disconnect and
-  its drive cabinet near the top), and a 36 ft array of 13 units would add 26 more. Small warning labels go on the 14
+  its drive cabinet, probably at the top), and a 36 ft array of 13 units would add 26 more. Small warning labels go on the 14
   dock contactor boxes.
 - **Stored energy ([§5](#5-stored-energy-the-trays-upss-and-the-lithium-ion-batteries)).** Every powered tray has
   **two sources**: the dock, and its own lithium UPS. Pulling a tray or locking off its breaker leaves its outlets live.
@@ -87,8 +87,8 @@ Files:
   - a few designated, NFPA 70E-trained staff do lockout and testing;
   - a licensed electrical contractor does new wiring, under permit;
   - each vendor services its own machines.
-- **Cost ([§9](#9-the-list)).** About $17,000-29,000 on top of the electrical fit-out, half of it the arc-flash
-  study and the EPO wiring.
+- **Cost ([§9](#9-the-list)).** About $8,000-27,000 on top of the electrical fit-out, most of it the arc-flash study
+  and the EPO wiring. The optional special-purpose GFCI and battery cabinet would take it to about $35,000.
 
 ![The plan](out/electrical_plan.png)
 
@@ -137,29 +137,30 @@ What follows for this lab:
 |---|---|---|---|
 | The chargers' junction box (x -900, south row) | the fume hood's shower | 1.45 m | required if the shower counts as a wet location or a shower stall (210.8(B)); recommended either way |
 | The fume hood's junction box (x 900) | the same shower | 0.69 m | the same |
-| The ICP-MS station's receptacles | its own shower | 0.66 m | the same; they go in with the station (`safety_other.ICPMS_ON_FLOOR`) |
+| The ICP-MS station's receptacles | its own shower | under 1 m (the station's spot is `icpms.md`'s suggestion) | the same; they go in with the station (`safety_other.ICPMS_ON_FLOOR`) |
 | A new box for the plant in the gap between the Shuttles: the ThermoFlex 900 chiller, the compressor (condensate) and the N₂ generator | the chiller | 0.44 m | recommended. Today the plant has no receptacle drawn |
-| The wire EDM's junction box (x 6600) | its dielectric tank, under it | under 1 m | recommended. The EDM's own 200 V three-phase supply takes no GFCI: its drives' leakage would trip one, so it relies on bonding and its maker's protection |
+| The wire EDM's junction box (x 6600) | its deionised water: the box hangs over the machine's front, where the work tank is (ours) | about 1-2 m (ours) | recommended. The EDM's own 200 V three-phase supply takes no GFCI: its drives' leakage would trip one, so it relies on bonding and its maker's protection |
 | Tray F's distribution box: the LECO PX500A2 polisher (230 V across L1-L2) and the quench lift (120 V) | the polisher's water, the 7.5 L quench tank | on the tray | recommended: a 2-pole and a 1-pole GFCI branch breaker in the tray's box ([`voltage.md`](../notes/voltage.md) already asks for branch breakers there) |
 | Restrooms, break-room sinks, drinking fountains, outdoor and roof receptacles (chillers, the gas pad) | | | required (210.8(B)); the electrician's normal work |
 
 **Not on GFCI:**
-- **The docks' own 30 A feeds.** The twelve UPSs and their switch-mode supplies leak a few milliamps each, against a
-  Class A GFCI's 4-6 mA trip, so these feeds would nuisance-trip.
+- **The docks' own 30 A feeds.** A tray's UPS and its machines' switch-mode supplies leak current to ground, a
+  milliamp or more each (ours), against a Class A GFCI's 4-6 mA trip, so these feeds would nuisance-trip.
 - **The dock water.** #318 already designs out the risk: the water couplings sit below the power contacts, and the
   power is dead whenever the dock moves.
-- **Tray A** carries only mL of liquid, all on its UPS's backed branch. A GFCI upstream of a UPS doesn't protect
+- **Tray A** carries small volumes of liquid (mL-scale electrolytes and a seawater bottle), all on its UPS's backed
+  branch. A GFCI upstream of a UPS doesn't protect
   anyone while the UPS runs on battery, and whether one downstream still trips depends on how the UPS's output is
   bonded (a question for Vertiv, [§10](#10-questions-for-a-safety-professional-or-the-fire-marshal)).
 
 **The shower and the chargers (found on the plan).**
 - **Where the shower is.** `safety_other.py` put the fume hood's G1902 west of the hood, into the 880 mm gap by the
   chargers, to keep its water away from the DED's powder.
-- **What the plan shows.** Its 32 in spray square comes within **33 mm of charger 1's plate**. A MiR250 charging
-  there stands **66 mm** from it. The charger's 3 ft area also takes in the hood and the shower itself.
+- **What the plan shows.** Its 32 in spray square comes within **33 mm of charger 1's plate**. The body of a MiR250
+  charging there stands **85 mm** from it. The charger's 3 ft area also takes in the hood and the shower itself.
 - **What we'd do.** A GFCI on the chargers' circuit (above), and either a floor-anchored splash shield about 1.8 m
-  tall on the shower's west side, or a new spot for charger 1. Its neighbours leave no room nearby: charger 0 is
-  1.2 m west, centre to centre.
+  tall on the shower's west side, or a new spot for charger 1. Its neighbours leave little room: charger 0 is 1.2 m
+  west, centre to centre, and each plate is 622 mm wide.
 - **Moving the shower east instead** puts its water by the DED's powder, which is what `safety_other.py` avoided. The
   combining step with #452 decides which.
 
@@ -167,8 +168,9 @@ What follows for this lab:
 
 ## 3. Working space in front of panels, and the electrical bay
 
-**The rules** (NEC 2023 110.26; OSHA 1910.303(g)(1) is the same for UOSH; IFC 2024 603.4 repeats the 30 x 36 x 78 in
-and the no-storage rule, [UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/6/building-services-and-systems)):
+**The rules** (NEC 2023 110.26; OSHA 1910.303(g)(1) is the same for UOSH; IFC 2024 603.4 asks the same 30 x 36 x
+78 in, with no storage, in front of electrical service equipment,
+[UpCodes](https://up.codes/viewer/utah/ifc-2024/chapter/6/building-services-and-systems)):
 - **Depth** (Table 110.26(A)(1), OSHA Table S-1):
   - 36 in at 0-150 V to ground, in every condition.
   - At 151-600 V: 36 in when nothing live or grounded is opposite (Condition 1); 42 in with grounded parts opposite,
@@ -219,7 +221,7 @@ No MiR approach lane crosses one, and none of the gear stands in a powder zone. 
 above their 6.5 ft, but not over any panel or transformer, so the dedicated space stays clear.
 
 **Why there:**
-- it is the one stretch of wall with no station, dock or powder zone in front of it;
+- it is a stretch of wall with no station, dock or powder zone in front of it;
 - it is beside the biggest loads, the Shuttles and their docks;
 - its feeders reach every row through the trays already drawn;
 - people reach it along the back corridor, and robots never go there.
@@ -282,9 +284,10 @@ stay clear. The 1.3 m between the faces also clears the 48 in of Condition 3 at 
 - **Enforcement.** UOSH enforces 1910.331-.335; NFPA 70E is the consensus standard it measures against.
 
 **The study.** A short-circuit, coordination and incident-energy study by an electrical engineer, once the design is
-fixed. Labels come from it, so it goes in with the fit-out, before anyone works on the panels. One guide gives
-$2,500-14,000 for a facility, about $6,000 on average, or $150-1,000 a panel
-([e-Hazard](https://e-hazard.com/how-much-does-an-arc-flash-study-cost/), snippet).
+fixed. Labels come from it, so it goes in with the fit-out, before anyone works on the panels. e-Hazard's two
+examples were just under $3,000 for a small housing development and about $70,000 for a large food plant
+([e-Hazard](https://e-hazard.com/how-much-does-an-arc-flash-study-cost/)). This lab, with about 16 labelled items, is
+nearer the small end: $3,000-10,000 (ours).
 
 **What gets a label on the lab floor (16):**
 - the 480 V distribution panel feeding the bay;
@@ -322,7 +325,7 @@ alone (trays C, F, G and I) to 2.5 kVA of SEM and XRD (tray D). So:
 1. The schedule parks the tray: nothing on its unbacked branch is working.
 2. The tray goes to the extraction table. If the work is at the dock, the dock's breaker in LP-N is locked off as well.
 3. Turn the UPS's output off from its display, then the UPS itself.
-4. Disconnect its battery as Vertiv's manual describes.
+4. If the work is on the UPS or its wiring, disconnect its battery as Vertiv's manual describes.
 5. Tag the UPS.
 6. Test for absence of voltage at the tray's distribution box before touching anything.
 
@@ -339,7 +342,7 @@ not a hard-wired safety function.
 
 | Battery | Chemistry, energy | Where it charges | Where it's stored |
 |---|---|---|---|
-| Tray UPSs (12) | lithium iron phosphate (ups.md), a few hundred Wh each (not published on the product pages) | in place, on the dock, inside the Shuttles | in their units, about 10 years |
+| Tray UPSs (12) | lithium iron phosphate (ups.md), a few hundred Wh each (ours; not on the product pages) | in place, on the dock, inside the Shuttles | in their units, about 10 years |
 | MiR250 packs (2, and a third for floor cleaning) | Li-NMC, 47.7 V, 34.2 Ah, **1.63 kWh**, about 11 kg (`upkeep.MIR_KWH`, `waste.py`) | MiR Charge 48V, 48 V at up to 40 A, about 1.9 kW, three on the south row (`warehouse.CHARGERS`, `floor_cleaning.BAY`) | in the robots |
 | Spent and damaged cells | mixed | none | the battery pail (waste.md), about 14 kg a year |
 
@@ -387,8 +390,9 @@ not a hard-wired safety function.
 - **The Class D unit on each MiR250 is for metal powder** (safety.md), not for its own battery. Class D salt
   smothers, it doesn't cool.
 - **Water is the agent for the battery and never for the powder.** The SDS and AA F-1 say no water on aluminium
-  powder (`zoning-and-safety.md` §3). A MiR may be carrying jars, and the chargers stand 3-5 m from the nearest powder
-  zone. So for a MiR battery that smokes, swells, hisses or burns:
+  powder (`zoning-and-safety.md` §3). A MiR may be carrying jars, and the chargers stand 0.8 m from the aisle the
+  units carry jars along and 2.6 m from the DED's powder zone. So for a MiR battery that smokes, swells, hisses or
+  burns:
   1. stop the robot with its own E-stop if that can be done safely;
   2. clear the floor and pull the fire alarm;
   3. call 911 and tell the fire department there is aluminium powder nearby;
@@ -470,7 +474,7 @@ mid-move, the glovebox's purge) decides whether it belongs on the EPO; that's qu
 4. **Power strips:**
    - UL 1363 relocatable power taps only, with their own breaker, plugged straight into a permanent receptacle
      (IFC 603.5.1-603.5.2);
-   - never chained, and never through a wall, floor or door or under a mat (603.5.3);
+   - never chained (603.5.2), and never through a wall, floor or door or under a mat (603.5.3);
    - only on light loads such as PCs, monitors, Pis and switches.
 
    **Never on a strip:** a heater, the furnace, the reflow oven, the Form Cure, a vacuum pump, a compressor, a chiller,
@@ -488,14 +492,15 @@ mid-move, the glovebox's purge) decides whether it belongs on the EPO; that's qu
   knowledge in the construction and operation of electric equipment and installations and the hazards involved".
 - **NFPA 70E (2024) Article 100** says much the same.
 - **Training.** OSHA 1910.332 asks for it for both qualified and unqualified persons. NFPA 70E Article 110 asks for
-  retraining at least every 3 years, and for annual training in releasing someone from contact and in first aid.
+  retraining at least every 3 years, a yearly refresher in releasing someone from contact with live parts, and first
+  aid and CPR kept current, checked every year.
 - **Qualification is per task and per equipment,** and the employer designates it.
 
 **Licensing in Utah:**
 - **The maintenance exemption.** Utah exempts "owners and lessees of property and persons regularly employed for
   wages by owners or lessees of property or their agents for the purpose of maintaining the property", when doing
   work upon the property ([Utah Code 58-55-305(1)(j)](https://le.utah.gov/xcode/Title58/Chapter55/C58-55-S305_2025050720250507.html)).
-  So a lab's own employee may maintain its electrical equipment without a licence.
+  On its face, then, a lab's own employee may maintain its electrical equipment without a licence.
 - **Installation is different.** New circuits, panels, receptacles, GFCI changes, hard-wired machine hook-ups and the
   EPO wiring are installation under the city's electrical permit, done by a licensed electrical contractor and
   inspected.
@@ -524,7 +529,7 @@ fit-out (`utilities.md` §4) and are not repeated here.
 
 | Item | Required or recommended (rule) | Count | Location | Rough cost (vendor) | Recurring cost or effort |
 |---|---|---|---|---|---|
-| Short-circuit, coordination and arc-flash study | required: NEC 110.16(A) warnings; NFPA 70E 130.5 risk assessment and 130.5(H) labels, the standard UOSH measures against | 1 | the lab's distribution, from the 480 V feeder down | $2,500-14,000, about $6,000 average ([e-Hazard](https://e-hazard.com/how-much-does-an-arc-flash-study-cost/), snippet) | reviewed at least every 5 years and after any change (70E) |
+| Short-circuit, coordination and arc-flash study | required: NEC 110.16(A) warnings; NFPA 70E 130.5 risk assessment and 130.5(H) labels, the standard UOSH measures against | 1 | the lab's distribution, from the 480 V feeder down | $3,000-10,000 (ours, between [e-Hazard's](https://e-hazard.com/how-much-does-an-arc-flash-study-cost/) $3,000 and $70,000 examples) | reviewed at least every 5 years and after any change (70E) |
 | Arc-flash labels, 4 x 6 in | required (same) | 16; 18 with the EOS and the Meltio cell; +26 with a 13-unit array | §4's list | $2.76-3.15 each in packs of 5 ([Zoro, Brady 121104](https://zoro.com/brady-label-vinyl-4inhx6inw-danger-pk5-121104/i/G9387287)) | replaced with each study update |
 | Warning labels on the dock contactor boxes | required where serviced energized: NEC 110.16(A) | 14 | under each dock | about $3 each (same) | none |
 | The electrical bay: rack N's bays 5-6 out, the panels and transformers there | recommended (ours) | 1 | x -28 to 5458, north wall | part of the fit-out | none |
@@ -546,7 +551,9 @@ fit-out (`utilities.md` §4) and are not repeated here.
 | Electrical safety training for everyone else | required (OSHA 1910.332(b)(2)) | all staff and remote users | | in-house (ours) | yearly |
 | The cord and power-strip rule, posted | IFC 603.5-603.6; OSHA 1910.305(g), 1910.334(a)(2) | 1 | posted at the entrances | none | the monthly walk-through |
 
-**Total:** about **$17,000-29,000** on top of the electrical fit-out, half of it the study and the EPO wiring.
+**Total:** about **$8,000-27,000** on top of the electrical fit-out, most of it the study, the EPO wiring and the
+electrician's time on the GFCIs. The optional special-purpose GFCI and battery cabinet would take it to about
+$35,000.
 
 ## 10. Questions for a safety professional or the fire marshal
 
@@ -577,8 +584,9 @@ fit-out (`utilities.md` §4) and are not repeated here.
   - **Chargers and the MiR250s on them:** from `warehouse.CHARGERS`, `warehouse.charger_pose` and
     `floor_cleaning.BAY`.
   - **The shower's spray square:** 32 in round a head 24 in from its pipe, as in `safety_other.py`.
-- **Each MiR250** is drawn 800 x 580 mm and grown by its Class D unit's 208 mm on both sides, which is conservative.
-  Pivot spots are circles of 499 mm.
+- **Each MiR250** is drawn 800 x 580 mm. For the working-space check it is grown by its Class D unit's 208 mm on
+  both sides, which is conservative. The shower's distance is to the charging robot's body, since its unit rides on
+  the far side. Pivot spots are circles of 499 mm.
 - **The working spaces** are NEC 110.26's depth for the voltage to ground, at Condition 2 (42 in) for anything over
   150 V. Their width is the equipment's or 30 in, centred on the equipment. They were checked by rectangle overlap.
 - **Not checked:**

@@ -248,7 +248,7 @@
     6600.0,
     -6778.0
    ],
-   "note": "over the wire EDM's dielectric tank",
+   "note": "over the wire EDM's front, where its work tank is (ours)",
    "to_water_mm": {
     "shower, fume hood": 6172,
     "shower, ICP-MS": 4533,
@@ -292,22 +292,23 @@
  "shower_vs_chargers": {
   "charger 0": {
    "plate_mm": 1233,
-   "parked_mir_mm": 1047
+   "parked_mir_mm": 1255
   },
   "charger 1": {
    "plate_mm": 33,
-   "parked_mir_mm": 66
+   "parked_mir_mm": 85
   },
   "charger 2": {
    "plate_mm": 2833,
-   "parked_mir_mm": 2646
+   "parked_mir_mm": 2854
   },
   "spray_square_mm": [
    44,
    856,
    -7097,
    -6284
-  ]
+  ],
+  "note": "the 32 in spray square round the head, 24 in from the pipe (safety_other); the parked MiR250's body only: its Class D unit rides on its far side"
  },
  "charging_area": {
   "charger 0": {
