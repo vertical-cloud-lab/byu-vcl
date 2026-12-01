@@ -50,6 +50,21 @@ height, grounding and bonding, the chemical hygiene plan and exposure monitoring
 
 ![Every safety item on one plan](out/safety_layout.png)
 
+### Running it (round 17)
+
+```
+python3 point_of_use_batch.py              # the checks -> out/safety_batch.json; `solve` finds a clear spot
+python3 point_of_use_batch.py plan         # out/safety_layout.png
+VLAB_ONLY_TRAYS= xvfb-run -a python3 point_of_use.py top && python3 point_of_use_batch.py top   # out/safety_top.png
+python3 interference.py tray_dock          # the coupling with #480's exhaust dock, in MuJoCo
+python3 render_r17.py queue safety_batch setup svc_hookups svc_services ch2 waste   # 720p into out/r17/, audited
+# round 16's long-form back as clips (YouTube refuses runners: through a lab Pi's SOCKS tunnel), then the rebuild
+R15_URL=https://www.youtube.com/watch?v=YWbplBXPC84 R15_COMMIT=c59d73ad R15_YT=/tmp/r16yt R15_OUT=r16 \
+    python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080    # then the same with `cut`
+LONGFORM_HD_DIR=r17,r16 LONGFORM_RECOVERED=r16 LONGFORM_R15_COMMIT=c59d73ad LONGFORM_AUDIT_TAG=round17 \
+    python3 longform.py                    # then `upload`
+```
+
 ## Round 16: #371's check addressed: the waste on screen, the machining cell on the floor, the kept clips redrawn (2026-11-26)
 
 Sterling on #318 (2026-11-26): "address https://github.com/vertical-cloud-lab/byu-vcl/pull/371#issuecomment-7184403979
