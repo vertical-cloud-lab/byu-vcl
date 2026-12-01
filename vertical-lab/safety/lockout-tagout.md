@@ -79,7 +79,7 @@ machines' makers would supply their own lockout steps.
 | (a)(2)(iii)(A) | Cord-and-plug equipment is exempt when unplugging it controls the hazard and the plug stays under the exclusive control of the person doing the work | Covers most single instruments, the ThermoFlex chiller, the N₂ generator, the glovebox and the MiR chargers. It does **not** cover a tray, whose UPS is a second source, or a plug behind a machine and out of sight; those take a plug lockout |
 | (b) "energy isolating device" | A mechanical device that physically blocks energy: a manually operated breaker, a disconnect switch, a line valve, a block. "Push buttons, selector switches and other control circuit type devices are not energy isolating devices" | None of these counts: the dock contactor, its solenoid valves, the UPS's power key, REPO and network card, the Shuttle's console, the e-stop network, a MiR's or UR's software stop, or the lab's scheduler |
 | (c)(2)(iii) | New, replaced or rebuilt machines must have isolation devices designed to accept a lock | Every purchase spec says "lockable in the off position", and our own designs (docks, tray boxes) include one |
-| (c)(4) | A written procedure for each machine, giving its scope, steps, lock placement and removal, and how isolation is verified. A procedure needn't be written only when all eight listed conditions hold: one source, no stored energy, one lock, and the rest | That exemption fits only a simple plug-in item. Trays, docks, Shuttles, robots and the big floor machines all need written procedures. OSHA's enforcement directive lets "similar machines and/or equipment (such as those using the same type and magnitude of energy), which have the same or similar types of controls, and which can be rendered safe using the same sequential procedural steps" share one procedure, supplemented by checklists or placards where they differ ([CPL 02-00-147](https://www.osha.gov/sites/default/files/enforcement/directives/CPL_02-00-147.pdf), ch. 3, p. 3-44). So the twelve trays can share one core procedure with a page each |
+| (c)(4) | A written procedure for each machine, giving its scope, steps, lock placement and removal, and how isolation is verified. The one exception to writing it down needs all eight listed conditions to hold: one source, no stored energy, one lock, and the rest | That exemption fits only a simple plug-in item. Trays, docks, Shuttles, robots and the big floor machines all need written procedures. OSHA's enforcement directive lets "similar machines and/or equipment (such as those using the same type and magnitude of energy), which have the same or similar types of controls, and which can be rendered safe using the same sequential procedural steps" share one procedure, supplemented by checklists or placards where they differ ([CPL 02-00-147](https://www.osha.gov/sites/default/files/enforcement/directives/CPL_02-00-147.pdf), ch. 3, p. 3-44). So the twelve trays can share one core procedure with a page each |
 | (c)(5) | Locks and tags are supplied by the employer, used only for energy control, standardized by colour, shape or size, durable, substantial, and they identify who put them on. Tag ties are non-reusable, self-locking and hold at least 50 lb | [§5](#5-the-lockout-station-and-the-hardware) |
 | (c)(6) | A periodic inspection of every procedure at least once a year, by an authorized employee other than the ones using it, and certified | [§6](#6-people-training-and-the-annual-inspection) |
 | (c)(7) | Training for authorized employees (the sources, their magnitudes, the means of isolation); for affected employees (the purpose and use of the procedures); and for everyone else in the area (don't restart anything locked out). Retraining when jobs, machines or procedures change. Certified with names and dates | [§6](#6-people-training-and-the-annual-inspection) |
@@ -100,7 +100,8 @@ machines' makers would supply their own lockout steps.
 - **A 1910.147 program satisfies it** if it addresses the electrical hazards and adds two things (Note 2 to (b)(2)):
   - a tag used without a lock is backed by one more measure as good as a lock ((b)(2)(iii)(D));
   - a qualified person tests with test equipment that the parts are dead, including against backfeed and induced
-    voltage ((b)(2)(iv)(B)). A UPS is exactly such a backfeed.
+    voltage ((b)(2)(iv)(B)). A tray's UPS, or the generator, is the kind of second source that test is there to
+    catch.
 - **Checking the tester on a known source before and after** ("live-dead-live") is NFPA 70E practice. Arc-flash labels
   and NFPA 70E belong to #466.
 
@@ -114,11 +115,13 @@ machines' makers would supply their own lockout steps.
   [Federal Register](https://www.osha.gov/laws-regs/federalregister/2019-05-20)). A proposed update has been reported on
   its regulatory agenda for late 2026 ([Safety+Health](https://www.safetyandhealthmagazine.com/?p=56252), snippet), but
   none was found published. **Until one is, plan on locks.**
-- **The machines' own standards** ask for a supply disconnect that can be locked off:
-  - NFPA 79 for industrial machinery, and EN 60204-1 for the CE-marked machines;
-  - EN 15095 for the Shuttles ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#robots-and-machines));
-  - ANSI/A3 R15.06-2025 and R15.08 for the robot cells and the mobile robots;
-  - ANSI Z136.1 for lasers. Servicing a printer with the beam exposed needs a laser safety officer
+- **The machines' own standards** bear on it too:
+  - NFPA 79 for industrial machinery, and EN 60204-1 for the CE-marked machines, each ask for a supply disconnect
+    that can be locked off;
+  - EN 15095 covers the Shuttles as storage lifts
+    ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#robots-and-machines));
+  - ANSI/A3 R15.06-2025 and R15.08 cover the robot cells and the mobile robots;
+  - ANSI Z136.1 covers lasers. Servicing a printer with the beam exposed needs a laser safety officer
     ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#2-safety-regulations-who-regulates-what)).
 
 ## 2. Every energy source, machine by machine
@@ -178,7 +181,7 @@ are in [`notes/ups.md`](../notes/ups.md#tray-by-tray) and the registry:
 |---|---|---|---|
 | A (R2) | GXT5LI-1500, 28 min | OT-2 (aquamarine), CubXL gantry and EZstat Pro (halite), their PC and Pi | Gantry motion. A cell under potential: end the measurement before isolating |
 | B (R3) | PSI5-800, 120 min | multi-doser on an HR-202i (talc); Atlas Autotouch 15T press (sandstone), RV3 pump | **The doser's chain carousel can creep when its NEMA 34 is off.** That is why the motor stays energized in transit ([`notes/ups.md`](../notes/ups.md#tray-by-tray)), so block the chain before cutting power. **The press is hydraulic, 15 t:** release to zero and lower the ram by Specac's steps. Vent the die's vacuum with N₂ |
-| C (F1) | PSI5-800, 360 min | H2D (shale) and A1 mini (mica) | Hot ends and heated beds; let them cool. The H2D's optional laser module isn't in the design; if it is ever fitted, it is a Class 4 laser and goes under 2.5 |
+| C (F1) | PSI5-800, 360 min | cameras only; H2D (shale) and A1 mini (mica) | Hot ends and heated beds; let them cool. The H2D's optional laser module isn't in the design; if it is ever fitted, it is a Class 4 laser and goes under 2.5 |
 | D (R1) | GXT5LI-3000, 22 min | TM4000 SEM with EDS (pyrite), MiniFlex XRD (quartz), their PCs | High voltage in the SEM's gun and the X-ray generator. The X-rays must be off 5 min before any move ([`notes/ups.md`](../notes/ups.md#findings)). The SEM's vacuum: vent it by the instrument's own steps. Water in the MiniFlex's internal chiller. X-ray tube work is vendor work |
 | E (R4) | GXT5LI-1500, 19 min | PLX-Benchtop (marble), iMicro (sapphire), Mastersizer 3000 (opal) and PC; the Aero S extractor | The Mastersizer's laser is a Class 1 product: don't open its optics. Dispersing air at 0-4 bar from the dock |
 | F (F2) | PSI5-800, 360 min | cameras only; PX500 (emery), NAT 15/65 furnace and quench lift (obsidian), MX400 hot mounting press (fossil) | **Heat:** the furnace and the press stay hot for hours, so verify with a thermometer, not a clock. The PX500's pneumatic pistons: bleed them. The quench lift: lower it (gravity) |
@@ -245,9 +248,9 @@ All of these are *ours*: proposals for the combining step and for the makers to 
 - **What:** a padlockable two-pole rotary switch, 25-32 A, UL 508 (UL 98 for a true disconnect), between the UPS's
   output and the backed branch.
   - The backed instruments then plug into receptacles fed through the switch, not into the UPS itself.
-  - One UPS output feeds the switch: on the GXT5LI-3000, its largest outlet; on tray D, both of its units if
-    [`notes/voltage.md`](../notes/voltage.md#what-this-means-for-the-dock)'s pair replaces it.
-  - The switch is rated for the UPS's full output.
+  - One UPS output feeds the switch, and the switch is rated for the UPS's full output. On tray D that is the
+    GXT5LI-3000's largest outlet, or one switch pole pair per unit if
+    [`notes/voltage.md`](../notes/voltage.md#what-this-means-for-the-dock)'s pair of smaller units replaces it.
 - **Where:** on the tray's front rim at its right-hand end, so it can be reached at the opening and on the cart.
   The distribution box at the back right corner is out of reach from the opening, behind the instruments.
   - Recessed inside the tray's envelope, so its handle can't catch the Shuttle's frame.
@@ -270,7 +273,7 @@ It holds:
 - **The fluids:** on each riser (front column, rear column) and on the bay dock's own branch, a padlockable
   quarter-turn valve with a bleed downstream on each of air, N₂, chilled-water supply and chilled-water return, and on
   the vacuum line where there is one, each with a gauge.
-  - That is about 13 valves a Shuttle.
+  - That is about 14 valves a Shuttle: 12, plus vacuum on one riser and the bay.
 - **Why the bay dock gets its own branch:** a tray at the opening is where most hands-on work happens. Isolating it
   shouldn't stop every tray in the column.
 - **Its own lockout-point list and photo,** and auxiliary contacts on the main and on each valve (P7).
@@ -326,8 +329,9 @@ It holds:
 **The principle.** In a cloud lab, a person in the building is working on machines that people elsewhere can command.
 1910.147 has one answer to that, and it is the right one: **the lock goes on the energy path, so no command can get
 round it.** A remote user can press anything in the web interface. A tray whose P1 switch is locked has no power on
-its backed branch, and a Shuttle whose main switch is locked can't move. The software layers below come second and
-exist for convenience, not safety. Most of them are already the lab's stated policy:
+its backed branch, and a Shuttle whose main switch is locked can't move. The software layers below come second:
+they carry the notices and keep runs from stalling on a locked machine, but they protect nobody on their own. The
+local restart is already the lab's stated policy:
 [`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/a8c4d41/facility/zoning-and-safety.md#running-it-remotely)
 says "A remote user can't override a stop, open an interlocked door, or restart after an alarm; that takes a local
 reset."
@@ -335,7 +339,7 @@ reset."
 | Who or what could restart it remotely | What stops them during a lockout |
 |---|---|
 | The scheduler, or a user's queued job | The lock. P7 also keeps the job queued and shows the lockout |
-| Kardex's own software, the console, a call from the stores system | The Shuttle's main switch, locked (P5) |
+| Kardex's own software and console, or the lab's software calling for a tray | The Shuttle's main switch, locked (P5) |
 | The dock's controller (contactor, valves, crank) | The dock panel's breakers and the P2 valves, locked |
 | **The tray's UPS card** (SNMP or web: output on, off, reboot) | P1, locked. Its auxiliary contact also holds the UPS's REPO open, so the UPS stays off whatever the card is told |
 | Instrument PCs (remote desktop, tray K's PiKVM), the instruments' own remote start | The backed branch is dead behind P1 |
@@ -518,7 +522,7 @@ listing (snippet), for one unit. Counts and recurring effort are *ours*.
 | Written energy-control program | Required: 1910.147(c)(1), (c)(4) | 1 | the lab's documents; a copy at each station | no hardware; 40-80 h to write (*ours*), or a consultant | review once a year with the inspection |
 | Machine procedures from the template (§7) | Required: (c)(4)(i)-(ii) | about 40 | at each machine, laminated, and online | label printing about $300 (*ours*) | update on every tray re-plan or new machine |
 | **P1: padlockable UPS cut-off on each powered tray**, with auxiliary contacts | Required for new equipment: (c)(2)(iii), (d)(5)(i) | 12 (352) | each tray's front rim, right-hand end | a 25 A padlockable enclosed switch, [Altech KEM325UL](https://www.testequity.com/category/Electronic-Production-Supplies/Electromechanical/Switches/Disconnect-Switches/10106178-KEM325UL) $124 (snippet); about $250-400 a tray with contacts, receptacles and wiring (*ours*): $3,000-4,800 ($88,000-141,000) | tested at the annual inspection |
-| **P2: isolation board per Shuttle**: dock panel with lockable main and lock-offs, about 13 padlockable valves with bleeds, gauges, labels | Required: (c)(2)(iii); (d)(3)-(d)(5); 1910.333(b)(2) | 2 (13) | behind each Shuttle, beside the plant | valves at about $75-95 each (a ball valve plus a [Master Lock S3068](https://www.masterlock.com/products/product/S3068), $55.55 list, or an [ARO 104390-2 lockout valve](https://zoro.com/aro-lockout-valve-14-in-61-cfm-250-psi-104390-2/i/G2843827), about $50, snippet); about $3,000-6,000 a board before the electrician (*ours*) | annual inspection; valve seats checked |
+| **P2: isolation board per Shuttle**: dock panel with lockable main and lock-offs, about 14 padlockable valves with bleeds, gauges, labels | Required: (c)(2)(iii); (d)(3)-(d)(5); 1910.333(b)(2) | 2 (13) | behind each Shuttle, beside the plant | valves at about $75-95 each (a ball valve plus a [Master Lock S3068](https://www.masterlock.com/products/product/S3068), $55.55 list, or an [ARO 104390-2 lockout valve](https://zoro.com/aro-lockout-valve-14-in-61-cfm-250-psi-104390-2/i/G2843827), about $50, snippet); about $3,000-6,000 a board before the electrician (*ours*) | annual inspection; valve seats checked |
 | **P3: padlockable valves with bleeds at the floor users** | Required: (c)(2)(iii), (d)(5) | about 25 | at the rePowder, Aconity, DED, EOS, Meltio, glovebox, ICP-MS, machining cell, BN station | as above: about $1,900-2,400 | — |
 | **P4: switch-rated receptacles with padlock pawls**, or lockable disconnects | Required where the plug isn't under exclusive control: (a)(2)(iii)(A), (c)(2)(iii) | about 4 | rePowder (2), 68FM-100, DED | [Meltric DS series](https://www.mrosupply.com/products/96743361/as-markdown/), 30 A: $205-394 (snippets); the rePowder's 32 A plugs need the next size, price not found | — |
 | **P5: Kardex main switch confirmed lockable; lift parking or block; suppression lockout** | Required: (c)(2)(iii), (d)(5)(i) | 2 (13) | each Shuttle | ask Kardex with the quote | Kardex service visits under (f)(2) |
