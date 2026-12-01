@@ -39,7 +39,11 @@ height, grounding and bonding, the chemical hygiene plan and exposure monitoring
   - every prop clears the machines, the MiR250s' docks, lanes, turning circles and target posts, the Class D units,
     #452's units and the zones;
   - no floor cell is cut off from the three doors, and the farthest walk to one is 16.5 m;
-  - the four props within an arm's reach of a docked base are low or wall-mounted.
+  - each prop hung on a wall, a post or a machine is checked by its drawn footprint against the machines and the
+    openings' span (`hanging_check`);
+  - the six props within an arm's reach of a docked base are low or wall-mounted;
+  - the renders' own audits caught three faults of the first pass, all fixed: gas panels inside two machines, the
+    ground bars across the openings, no window in the bay's wall for the exhaust nose.
 - **#480's exhaust dock:** in `services.py`'s scenes (the fixed part at every exhausted slot and both bays, the nose
   pulled back first, a port on every powered tray), and in the `tray_dock` model MuJoCo checks.
   - MuJoCo found the nose running through its wall flange and the bonding strap through the side wall. Both are fixed.

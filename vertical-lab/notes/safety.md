@@ -30,8 +30,17 @@ its own doc and placements file under [`../safety/`](../safety/). They are folde
   - **Clearances:** every prop clears the machines, the racking, the docked MiR250s with their Class D units, the
     approach lanes and pivot circles, the target posts, the aisle, the Shuttles' fronts, every Class D unit, #452's
     units and their clear floor, the batch's zones and each other.
-  - **The arms:** four props stand within a UR12e's 1.3 m of a docked arm's base, all low or wall-mounted. The clips
+  - **Hung props:** each prop on a wall, a post or a machine is checked by its drawn footprint against the machines
+    and the span of each Shuttle's opening (`hanging_check`). The plan check alone can't see them.
+  - **The arms:** six props stand within a UR12e's 1.3 m of a docked arm's base, all low or wall-mounted. The clips
     rendered since audit their own frames against them.
+  - **What the renders' own audits caught**, all fixed (round 17's first set-up render, 66 moving-part frames against
+    round 16's 39):
+    - #470's gas panels stood inside the glovebox and the Aconity, at the foot of their argon drops. Each is now on a
+      post behind its machine, beside #379's O2 monitor.
+    - The ground bars and bond lamps hung across each opening's span, where a person slides instruments onto a
+      tray. They are now on the openings' side posts.
+    - The bay's side wall had no window for #480's exhaust nose and its rods (the hookups clip).
   - **Egress:** no floor cell is cut off from the three doors. The farthest walk to one is 16.5 m, under the 30.5 m
     (100 ft) of IBC 1017.2 for a sprinklered H-2 room, the strictest that could apply.
 - **One unit height:** 17 docs had copied PR #344's 10.5 m row, which is its 13-unit array's. They now use the
