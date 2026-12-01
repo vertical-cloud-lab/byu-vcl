@@ -328,4 +328,4 @@ The request: [PR #318, 2026-12-01](https://github.com/vertical-cloud-lab/byu-vcl
 | PR #489: the 3,000 ft² SDS station in the gas bank's run; exit W's leaf over the grade-level door; `visitors.tsv`'s gallery glass | ✅ all three, and a fourth the new check found (the gas bank's first cylinder in the door's opening); `safety/small_layout_check.py`; #318's own checks re-run unchanged |
 | Hydrogen heads: one count per layout | ✅ 5 / 7 / 9, the glovebox's head firm; `safety/handoffs.md`'s round-19 block for #344, #489 and #331 |
 | PR #331: the GXT5s' N bundles; Eaton's 9PX3000RTN-L against tray D; 28 cameras; Kardex question 7 and the 75 mm stroke | ✅ all four |
-| The long-form rebuilt, unlisted, what it supersedes; #390's table | see the README's round-19 section |
+| The long-form rebuilt, unlisted, what it supersedes; #390's table | ✅ [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) (1:32:55, 73 chapters), superseding round 18's ivSOQAFFWHM; `safety/handoffs.md`'s #390 section has every shot's time in it |

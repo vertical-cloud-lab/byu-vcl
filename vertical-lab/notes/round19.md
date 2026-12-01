@@ -208,6 +208,10 @@ weren't cut, except four turnaround clips and floor cleaning's two, for the befo
   [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU), and round 17's
   [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA), already superseded). The upload token can't unlist or
   delete them; a `@claude-youtube` run can.
+- **Checked on YouTube once processed** (HD, 20:05 UTC): three segments of its 720p stream fetched through the CubXL
+  Pi show this round's frames: the latch clip with the fire point and the powder point, the floor-cleaning clip with
+  the props, and the finale's year with 110 TB of video from 28 cameras. googlevideo now answers the segments with a
+  redirect, so `r15_recover.py` follows redirects (`curl -L`) for the next round's recovery.
 - **Before and after** (`r19_compare.py`: round 18's video against this round's render, the same moment): the latch
   clip ([`../out/r19_compare_atom_latch.png`](../out/r19_compare_atom_latch.png): the fire point and the powder point by
   the furnace), floor cleaning ([`../out/r19_compare_floor_clean_people.png`](../out/r19_compare_floor_clean_people.png))

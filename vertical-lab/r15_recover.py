@@ -33,7 +33,9 @@ HERE = Path(__file__).resolve().parent
 # R15_YT=/tmp/r16yt R15_OUT=r16 (its out/longform.json names its clips under out/r16/ and out/r15/; each is written
 # under out/<R15_OUT>/ with its own relative name). Round 18 cut round 17's own renders the same way (R15_URL=
 # https://www.youtube.com/watch?v=9H5qam-p6tA R15_COMMIT=66ca58ee R15_OUT=r17, `cut setup_lab vlm_hookups ...`); round
-# 18's long-form (out/longform.json at its upload commit) names its renders under out/r18/
+# 18's long-form (out/longform.json at its upload commit) names its renders under out/r18/. Round 19 cut round 18's
+# video (R15_URL=https://www.youtube.com/watch?v=ivSOQAFFWHM R15_COMMIT=f6153c0b R15_YT=/tmp/r18yt R15_OUT=r18); round
+# 19's own is IGm5YZ55c0I, its out/longform.json at the commit that uploaded it (6aa9c096), its renders under out/r19/
 R15_URL = os.environ.get("R15_URL", "https://www.youtube.com/watch?v=79FL6mTFSsI")
 R15_COMMIT = os.environ.get("R15_COMMIT", "4f9ec11e")     # round 15's long-form build: its out/longform.json
 OUT_DIR = os.environ.get("R15_OUT", "r15")
@@ -53,7 +55,7 @@ def fetch(proxy: str, rate: str = "750K", workers: int = 2) -> Path:
     fmt = next(f for f in json.loads(info.read_text())["formats"] if f["format_id"] == ITAG)
     playlist = YT / f"itag{ITAG}.m3u8"
     if not playlist.exists():
-        subprocess.run(["curl", "-sf", "--max-time", "60", "--proxy", proxy, "-o", str(playlist), fmt["url"]],
+        subprocess.run(["curl", "-sfL", "--max-time", "60", "--proxy", proxy, "-o", str(playlist), fmt["url"]],
                        check=True)
     urls = [ln.strip() for ln in playlist.read_text().splitlines() if ln.strip() and not ln.startswith("#")]
 
@@ -63,8 +65,9 @@ def fetch(proxy: str, rate: str = "750K", workers: int = 2) -> Path:
             return True
         tmp = p.with_suffix(".part")
         for _ in range(4):
-            r = subprocess.run(["curl", "-sf", "--retry", "3", "--max-time", "300", "--proxy", proxy, "--limit-rate", rate,
-                                "-o", str(tmp), urls[i]])
+            # round 19: -L, as googlevideo answered round 19's video's segments with a redirect and an empty body
+            r = subprocess.run(["curl", "-sfL", "--retry", "3", "--max-time", "300", "--proxy", proxy, "--limit-rate",
+                                rate, "-o", str(tmp), urls[i]])
             if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 1000:
                 tmp.rename(p)
                 return True
@@ -93,7 +96,8 @@ def cut(only=()) -> list[dict]:
         if r["kind"] != "mp4":
             continue
         src = r["src"]
-        rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r18", "r17", "r16", "r15", "mp4") if f"out/{d}/" in src),
+        dirs = ("r19", "r18", "r17", "r16", "r15", "mp4")
+        rel = next((src.split(f"out/{d}/", 1)[1] for d in dirs if f"out/{d}/" in src),
                    Path(src).name)
         if only and rel not in only and Path(rel).stem not in only:
             continue
