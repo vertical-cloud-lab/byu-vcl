@@ -32,7 +32,8 @@ and <bundle>/build_result.json: what was built, the importer's calibration, and 
 
 Nothing here decides where a machine is or how it moves: every key is the bundle's. Every key is constant
 (stepped), so frame f of the render shows exactly the record's frame f. The only things added are the light
-(a pale backdrop that also lights the scene, one soft sun), a ground plane if the look asks for one, and the lens.
+(a pale backdrop that also lights the scene, one soft sun, and for the scenes the look names a fill light that
+travels with the camera), a ground plane if the look asks for one, and the lens.
 No text of any kind is created: no burn-in setting, no on-screen messages, actor labels are editor-only names.
 """
 import array
@@ -675,6 +676,54 @@ def stage_light():
     log("light: backdrop, sky light, sun, lens")
 
 
+def stage_fill():
+    """The camera's fill light (look.json, "fill"): a soft, shadowless directional light fixed to the camera, with its
+    strength keyed over time in the Level Sequence. Only for the scenes the look names; it is at zero everywhere
+    else in time, so the frames outside its keys render as they did without it."""
+    fl = LOOK.get("fill") or {}
+    keys = (fl.get("keys") or {}).get(NAME) or []
+    seq = unreal.load_asset(SEQ)
+    # a binding left by an earlier relight points at a light that no longer exists
+    try:
+        for b in list(seq.get_bindings()):
+            if str(b.get_display_name()) in ("Fill", "FillLight"):
+                for c in list(b.get_child_possessables()):
+                    c.remove()
+                b.remove()
+    except Exception as e:
+        note("old fill-light bindings: %s" % str(e).splitlines()[0][:120], True)
+    if not keys:
+        RESULT["fill"] = None
+        return
+    eas = subsystem("EditorActorSubsystem")
+    cams = [a for a in eas.get_all_level_actors() if a.get_actor_label() == "ShotCamera"]
+    if not cams:
+        note("no ShotCamera in the level: no fill light", True)
+        return
+    fill = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 0), unreal.Rotator())
+    fill.set_actor_label("Fill")
+    fc = fill.light_component
+    fc.set_mobility(enum("ComponentMobility", "MOVABLE"))
+    setp(fc, intensity=0.0, cast_shadows=False, light_source_angle=20.0)
+    rule = unreal.AttachmentRule
+    fill.attach_to_actor(cams[0], "", rule.SNAP_TO_TARGET, rule.SNAP_TO_TARGET, rule.KEEP_WORLD, False)
+    tilt = fl.get("tilt") or [0.0, 0.0]
+    fill.set_actor_relative_rotation(unreal.Rotator(roll=0.0, pitch=float(tilt[0]), yaw=float(tilt[1])), False, False)
+    lux = float(fl.get("lux", 2.0))
+    b = seq.add_possessable(fc)
+    track = b.add_track(unreal.MovieSceneFloatTrack)
+    track.set_property_name_and_path("Intensity", "Intensity")
+    sec = whole(track.add_section())
+    ch = sec.get_all_channels()[0]
+    lin = enum("MovieSceneKeyInterpolation", "LINEAR")
+    for f, w in keys:
+        ch.add_key(unreal.FrameNumber(int(f)), lux * float(w), interpolation=lin)
+    on = [f for f, w in keys if w > 0]
+    RESULT["fill"] = dict(keys=len(keys), lux=lux, first=min(on) if on else None, last=max(on) if on else None)
+    log("fill light: %d keys, up to %.2f lux, frames %s..%s" % (len(keys), lux, RESULT["fill"]["first"], RESULT["fill"]["last"]))
+    EAL.save_loaded_asset(seq)
+
+
 # --------------------------------------------------------------------------------------------- 6. render job
 def job_ranges():
     stills = os.environ.get("LPBF_STILLS", "").strip()
@@ -778,7 +827,7 @@ def stage_relight():
     eas = subsystem("EditorActorSubsystem")
     gone = 0
     for a in list(eas.get_all_level_actors()):
-        if a.get_actor_label() in ("Backdrop", "Ground", "Sky", "Sun", "Lens"):
+        if a.get_actor_label() in ("Backdrop", "Ground", "Sky", "Sun", "Lens", "Fill"):
             eas.destroy_actor(a)
             gone += 1
     log("relight: %s opened, %d light actors removed" % (LEVEL, gone))
@@ -813,12 +862,12 @@ def main():
         stage_camera(st["seq"])
 
     if RELIGHT:
-        stages = [("relight", stage_relight), ("materials", materials), ("light", stage_light), ("save", stage_save),
-                  ("queue", stage_queue), ("save", stage_save)]
+        stages = [("relight", stage_relight), ("materials", materials), ("light", stage_light), ("fill", stage_fill),
+                  ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
     else:
         stages = [("level", stage_level), ("meshes", meshes), ("calibrate", calibrate), ("materials", materials),
                   ("sequence", sequence), ("actors", actors), ("camera", camera), ("light", stage_light),
-                  ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
+                  ("fill", stage_fill), ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
     try:
         for name, fn in stages:
             RESULT["stage"] = name
