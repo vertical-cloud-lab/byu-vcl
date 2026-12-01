@@ -1665,7 +1665,8 @@ def movie_services(data, idata):
                  (0.86, 0.14 + 0.07 * i)) for i, t in enumerate(("E", "C", "B", "A", "D", "F"))]
     sc.step(f"1/{n}", "Every service a tray needs goes through one automatic coupling. The plate is on the tray's back "
             "right corner; each slot a powered tray uses, and the bay, has a matching dock in its right-hand side "
-            "wall, fed by a riser in the side of the machine.", 3.6, None, hold=1.6, cam_to=CAM_S_WIDE,
+            "wall, fed by a riser in the side of the machine. Where a tray weighs powder or heats things, and in the "
+            "bay, a 2 in exhaust dock stands beside it (#480).", 4.2, None, hold=1.8, cam_to=CAM_S_WIDE,
             labels=dock_lbl + [("dock in the bay", (1330, V.Y_OPEN + PLATE_Y, V.Z_OPEN + 160), (0.86, 0.60)),
                                ("service risers", (RISER["x"], V.Y_REAR + PLATE_Y + RISER["dy"], 3200), (0.30, 0.16))])
     yc, zs = V.SLOTS[slot]
@@ -1971,7 +1972,9 @@ def movie_hookups(data, idata):
     lbl6 = [("tray A's UPS", A.tray_world(k, (UPS_AT[0] - 80, UPS_AT[1], V.T_FLOOR + UPS["h"])), (0.86, 0.20)),
             ("bay dock", A.tray_world(k, (X_FACE + 40, PLATE_Y, PLATE_Z0 + PLATE_H)), (0.86, 0.36))]
     sc.step(f"6/{n}", "Docked at the opening, as in its slot: on mains, with air, N2 and water. Where the tray is "
-            "stored and where it is worked on, the same coupling; only the seconds between run on the tray's UPS.",
+            "stored and where it is worked on, the same coupling; only the seconds between run on the tray's UPS. "
+            "Beside it the bay's 2 in exhaust nose (#480) docks too; tray A's port is blanked, so its dampers stay "
+            "shut.",
             3.0, lambda u: None, hold=2.6, cam_to=CAM_H_END, labels=lbl6, still=True, live=True)
     return sc.save()
 

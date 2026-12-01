@@ -64,8 +64,12 @@ K = SIZE[1] / 720              # the pixel sizes below were chosen at 1280 x 720
 # from its YouTube copy), then out/mp4/
 HD_DIRS = [OUT / d.strip() for d in os.environ.get("LONGFORM_HD_DIR", "r16,r15").split(",") if d.strip()]
 HD = HD_DIRS[0]
-R15 = OUT / "r15"                  # round 15's clips, recovered (out/r15/recovered.json)
-R15_COMMIT = os.environ.get("LONGFORM_R15_COMMIT", "4f9ec11e")    # round 15's long-form build: its parts and narration
+# the folder of clips recovered from an earlier long-form's YouTube copy (r15_recover.py), and the commit whose
+# out/longform.json and narration placed them. Round 16: round 15's, in out/r15/ (4f9ec11e). Round 17: round 16's, in
+# out/r16/ (LONGFORM_RECOVERED=r16 LONGFORM_R15_COMMIT=c59d73ad); round 16's parts were under out/r16/ and out/r15/,
+# and r15_recover.py wrote both under out/r16/ by their own relative names
+R15 = OUT / os.environ.get("LONGFORM_RECOVERED", "r15")
+R15_COMMIT = os.environ.get("LONGFORM_R15_COMMIT", "4f9ec11e")    # that long-form's build: its parts and narration
 CARD_S = 6.0
 AUDIT_TAG = os.environ.get("LONGFORM_AUDIT_TAG", "round16")   # out/collisions/<tag>_table.png, _summary.json
 # every part is encoded with the same settings, so the join is a stream copy
@@ -1022,7 +1026,8 @@ def r15_offsets() -> dict:
         for q in clips:
             if q["start_s"] <= t0 < q["start_s"] + q["seconds"]:
                 src = q["src"]
-                rel = src.split("out/r15/", 1)[1] if "out/r15/" in src else src.split("out/mp4/", 1)[-1]
+                rel = next((src.split(f"out/{d}/", 1)[1] for d in ("r16", "r15", "mp4") if f"out/{d}/" in src),
+                           Path(src).name)
                 _R15OFF[(rel, text)] = t0 - q["start_s"]
                 break
     return _R15OFF
@@ -1053,8 +1058,9 @@ def narration_times(meta: dict) -> list[dict]:
             t = None
             # round 16: over a clip recovered from round 15's video, where round 15 spoke it (its offset included)
             src_r = (r or {}).get("src") or ""
-            if r is not None and "out/r15/" in src_r:
-                off = r15_offsets().get((src_r.split("out/r15/", 1)[1], ln["text"]))
+            rec = f"out/{R15.name}/"
+            if r is not None and rec in src_r:
+                off = r15_offsets().get((src_r.split(rec, 1)[1], ln["text"]))
                 if off is not None:
                     out.append(dict(ln, t=round(r["start_s"] + off, 2)))
                     continue

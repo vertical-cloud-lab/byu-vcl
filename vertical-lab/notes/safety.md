@@ -13,6 +13,58 @@ below on the round-16 floor. It adds a third at the west end, builds the east on
 drench hoses, spill kits, sand, first aid, an AED, e-stops, PPE and gowning, with a bill. It re-runs NFPA 10's walks
 for the units here: no new extinguisher is needed.
 
+## The safety batch on the floor (round 17, 2026-12-01)
+
+Seventeen more topics followed #452, one PR each (#470-#487), all merged into this branch on 2026-12-01. Each wrote
+its own doc and placements file under [`../safety/`](../safety/). They are folded into the lab as one layout:
+
+- **The index, one bill and one question list:** [`../safety/README.md`](../safety/README.md). It has every topic,
+  the de-duplication table and the combined bill (one-time and yearly, what PR #318 already had and what is new). It
+  also merges the questions for EHS, a fire-protection engineer and the fire marshal.
+- **One registry of props:** [`../point_of_use_batch.py`](../point_of_use_batch.py), drawn by
+  `point_of_use.floor_parts` in every whole-lab scene (`VLAB_SAFETY_BATCH=0` leaves it out). It has 74 props and
+  13 zones. Every row of the 17 placements files is either a prop or listed with why it isn't one (`ROWS_OFF_FLOOR`:
+  a room in PR #344's building, a tray, inside a machine, a label, a programme).
+- **The checks** ([`../out/safety_batch.json`](../out/safety_batch.json)):
+  - **Clearances:** every prop clears the machines, the racking, the docked MiR250s with their Class D units, the
+    approach lanes and pivot circles, the target posts, the aisle, the Shuttles' fronts, every Class D unit, #452's
+    units and their clear floor, the batch's zones and each other.
+  - **The arms:** four props stand within a UR12e's 1.3 m of a docked arm's base, all low or wall-mounted. The clips
+    rendered since audit their own frames against them.
+  - **Egress:** no floor cell is cut off from the three doors. The farthest walk to one is 16.5 m, under the 30.5 m
+    (100 ft) of IBC 1017.2 for a sprinklered H-2 room, the strictest that could apply.
+- **One unit height:** 17 docs had copied PR #344's 10.5 m row, which is its 13-unit array's. They now use the
+  model's 9.15 m Shuttles under the 10.97 m roof steel ([`../safety/out/heights_recheck.md`](../safety/out/heights_recheck.md)).
+- **What other PRs need:** [`../safety/handoffs.md`](../safety/handoffs.md) has exact replacement text for PR #344
+  (`needs.md`, `utilities.md`, `zoning-and-safety.md`, the `sites.md` height row), PR #406's floor areas, PR #410's
+  worth-it analysis and PR #331's procurement lists.
+
+![Every safety item on one plan](../out/safety_layout.png)
+
+**Where the topics disagreed, and what was settled:**
+
+| What | The topics said | Settled |
+| --- | --- | --- |
+| The west wall | #477's main exit and #475's gallery glazing both took rack W's second bay | The exit keeps it; the glazing moves to the bay south of it (an exit can't lead out through the gallery room) |
+| The south wall | #483's people's door (x 2,000-3,000) stood inside #475's viewing bay, whose own door was at x 4,150 | One door, the people's door, is also the visitors'. The bay keeps its spot, with a post added so its west belt is the staff gate; the belts go up only for a tour |
+| Rack N behind the Shuttles | #481's electrical bay takes its bays 5 and 6; #477 hung a horn/strobe on the upright between them | The horn/strobe moves to the upright that stays |
+| Each Shuttle's isolation | #474's P2 board on a floor frame at y +1.9 m; #481's disconnect on the Shuttle's back, lowered | One panel on the Shuttle's back: the lockable main is the disconnect. On #474's frame its face would be 0.9 m from T1's, under NEC's 36 in. The docks' breakers are in #481's LP-N |
+| The fume hood's corner | #482's flammable and corrosives cabinets and #479's fridge stood in #481's 3 ft round the MiR chargers (the fridge's spot was inside the machining cell); #476's glass and tip boxes in the 1.13 m walkway between the hood and the DED | A chemical corner behind the hood, against the machining cell's fence: both cabinets, the spill kit between them, the fridge; the boxes, the IPA can, the burn station and a fourth ABC unit (#481, for the chargers) on or by the hood's back |
+| Chemical spill kits | #483 one behind the hood, #482 two, #486 two | One for the hood and the cabinets, one more only with the ICP-MS station |
+| Emergency stops | #483's e-stops at the aisle's ends; #481's EPO stations on posts of their own | The EPO goes on the e-stop's post: one emergency point at each end. Pull stations stay at the exits |
+| Fire blankets, burn kits, dropped-vial kits | #483 "no fire blankets", one burn kit; #478 a blanket and a burn kit at each hot station; #476 a dropped-vial kit at three powder points | On each hot or powder station's B570 post, on a board above the extinguisher; a new post at the Meltio cell. #483's burn kit stays on its board |
+| Hand-wash sinks | #483 two sinks with drench hoses on its 120 gal heater; #473 S1-S3, each with its own 4 gal heater | #483's two are #473's S1 (the people's door) and the floor's powder-boundary sink, fitted out as #473 says. S2 and S3 are PR #344's rooms |
+| Gas | #470's bank at x -10,350 | As proposed, with its keep-out taped; the truck chained at its north end, not in its frame |
+
+Two things the floor can't give, for Kardex: #484's clear floor beside each Shuttle's swinging service panel (the
+sieving cell stands west of Shuttle 1, the Aconity east of Shuttle 2), and where its own panel swings.
+
+**#480's exhaust dock** is in `services.py`'s scenes: its fixed part at every exhausted slot and in both bays, its nose
+on its own 30 mm stroke, pulled back before the CombiTac head. Every powered tray has the port, blanked on A, D, K
+and L. MuJoCo ([`../interference.py`](../interference.py) `tray_dock`) found two faults in the dock as #480 drew it,
+both fixed: the nose ran through its wall flange for its last 18 mm, and the bonding strap through the side wall. The
+window is now 76 mm, the strap goes through it, and the fixed tube is clamped at the elbow, past the nose's travel.
+
 ## What's in the lab now
 
 | Where | What | Why there |

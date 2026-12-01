@@ -9,6 +9,46 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## Round 17: the safety batch folded into the lab, the renders and these docs (2026-12-01)
+
+Sterling on #318 (2026-12-01): "fold the vertical lab's safety batch into the main renders and the top-level docs.
+Eighteen child PRs are now merged into this branch, one per safety topic". The batch is #483 (eyewash, showers,
+extinguishers, PPE and gowning, #452) and PRs #470-#487: gas cylinders, hydrogen detection, respirators, hand-wash
+sinks, lockout/tagout, visitors, sharps, egress and emergency information, fire blankets and burn kits, cold storage
+and food, exhausted enclosures and an exhaust dock, electrical safety, flammable and corrosive storage, working at
+height, grounding and bonding, the chemical hygiene plan and exposure monitoring.
+
+- **The index:** [`safety/README.md`](safety/README.md) links every topic. It has the de-duplication table, one combined
+  bill (one-time and yearly; what PR #318 already had, what is new) and one merged list of questions for EHS, a
+  fire-protection engineer and the fire marshal.
+- **One unit height.** 17 docs had copied PR #344's 10.5 m row, which is its 13-unit array's. They now use the model's
+  9.15 m Shuttles under 36 ft clear ([`safety/out/heights_recheck.md`](safety/out/heights_recheck.md)):
+  - the scissor lift class is unchanged;
+  - a unit's roof is 1.82 m under the roof steel;
+  - the exhaust's longest riser is 9 m (the powder fan 5.8 kPa, 1.7 kW).
+- **One registry, in the scene.** [`point_of_use_batch.py`](point_of_use_batch.py) extends `point_of_use.py`'s pattern:
+  - 74 props and 13 floor zones, drawn in every whole-lab scene;
+  - the racking bays opened for the two exits, the gallery's glazing and the electrical bay;
+  - the Shuttles' disconnects lowered to 1.3-1.76 m.
+  
+  Every row of the 17 placements files is a prop or is listed with why it isn't one (a room in PR #344's building, a
+  tray, inside a machine, a label, a programme). [`notes/safety.md`](notes/safety.md#the-safety-batch-on-the-floor-round-17-2026-12-01)
+  has the conflicts and what was settled.
+- **The checks** ([`out/safety_batch.json`](out/safety_batch.json)):
+  - every prop clears the machines, the MiR250s' docks, lanes, turning circles and target posts, the Class D units,
+    #452's units and the zones;
+  - no floor cell is cut off from the three doors, and the farthest walk to one is 16.5 m;
+  - the four props within an arm's reach of a docked base are low or wall-mounted.
+- **#480's exhaust dock:** in `services.py`'s scenes (the fixed part at every exhausted slot and both bays, the nose
+  pulled back first, a port on every powered tray), and in the `tray_dock` model MuJoCo checks.
+  - MuJoCo found the nose running through its wall flange and the bonding strap through the side wall. Both are fixed.
+  - The dock now shows only the CombiTac's three earlier contacts.
+- **The figures:** [`out/safety_layout.png`](out/safety_layout.png), every safety item on one plan with each G1902's
+  10 s radius, and [`out/safety_top.png`](out/safety_top.png), the same floor in 3-D from above.
+- **Other PRs:** [`safety/handoffs.md`](safety/handoffs.md) has the exact text PR #344, #406, #410 and #331 need.
+
+![Every safety item on one plan](out/safety_layout.png)
+
 ## Round 16: #371's check addressed: the waste on screen, the machining cell on the floor, the kept clips redrawn (2026-11-26)
 
 Sterling on #318 (2026-11-26): "address https://github.com/vertical-cloud-lab/byu-vcl/pull/371#issuecomment-7184403979

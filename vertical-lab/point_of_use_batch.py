@@ -1436,7 +1436,7 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
     ("The gas bank (#470)",
      "Eight cylinders chained in a strut frame west of the glovebox, the argon changeover over two of them, the "
      "cylinder truck chained at its end, the shut-off where the line comes in; its keep-out is taped.",
-     [(-7700.0, -1500.0, 2200.0), (-10350.0, 900.0, 900.0), (0, 0, 1)], 4.5, 3.0),
+     [(-6600.0, 3100.0, 3300.0), (-10350.0, 600.0, 700.0), (0, 0, 1)], 4.5, 3.0),
     ("Kits on the station's post (#478, #476, #485)",
      "On each hot or powder station's Class D post, above the B570: a fire blanket and a hydrogel burn kit, a "
      "dropped-vial kit, a copper ground bar. One point for all of it.",
@@ -1444,20 +1444,20 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
     ("The electrical bay (#481) and the isolation boards (#474)",
      "Behind the Shuttles, in two bays of racking: T1 and T2 on pads, LP-N, LP-S and PP-4 on strut, the NEC working "
      "space hatched in front of each. Each Shuttle's disconnect is lowered to 1.3-1.8 m on its back, with its valves "
-     "and lockout station A.", [(2600.0, 600.0, 2700.0), (2600.0, 3500.0, 1100.0), (0, 0, 1)], 5.5, 3.5),
+     "and lockout station A.", [(6500.0, 1450.0, 1750.0), (2400.0, 3250.0, 1150.0), (0, 0, 1)], 5.5, 3.5),
     ("Behind the fume hood (#482, #486, #479, #476)",
      "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
      "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "
-     "burn station and an ABC unit on the hood's back.", [(2700.0, -10100.0, 2200.0), (800.0, -8300.0, 700.0),
+     "burn station and an ABC unit on the hood's back.", [(3500.0, -10900.0, 3200.0), (1000.0, -8500.0, 600.0),
                                                           (0, 0, 1)], 5.5, 3.5),
     ("The people's door, also the visitors' (#483, #475)",
      "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the "
      "walkway between the fume hood and the DED. The belts are up only during a tour.",
-     [(4300.0, -6400.0, 3600.0), (3900.0, -11400.0, 400.0), (0, 0, 1)], 5.0, 3.5),
+     [(5900.0, -8100.0, 4800.0), (3900.0, -11700.0, 200.0), (0, 0, 1)], 5.0, 3.5),
     ("From above",
      "Hatched red: NEC working space. Hatched yellow: an exit's keep-clear floor. Red outline: the chargers' 3 ft and "
      "the gas bank's keep-out. Yellow: the visitor bay. Nobody is cut off from a door; the farthest walk to one is "
-     "16.5 m.", [(0.0, -4300.0, 52000.0), (0.0, -4299.0, 0.0), (0, 1, 0)], 5.0, 4.0),
+     "16.5 m.", [(0.0, -4500.0, 34000.0), (0.0, -4499.0, 0.0), (0, 1, 0)], 5.0, 4.0),
 ]
 
 
@@ -1471,7 +1471,7 @@ def clip() -> str:
     idata = SL.load_all()
     sc, L, F, items, rigs, units, util, ulabel, vp = SL.build(
         data, idata, mp4=True, name="safety_batch",
-        title="The safety batch on the floor: exits, the electrical bay, storage, kits, the visitor bay")
+        title="The safety batch on the floor")
     sc.apply()
     sc.cam = STOPS[0][2]
     sc.intro = 0.8
