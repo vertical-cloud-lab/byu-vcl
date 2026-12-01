@@ -143,7 +143,7 @@ NOTES = ("Notes (ours, from facility/needs.md):\n"
          "  14 for #318's two 3.95 m units against #318's 15.")
 # (label, clear height in ft, or the unit height in mm for #318's own pairs)
 CASES = [("#318 to round 13", None, fp.H_LAB_R11), ("#318 since round 14", None, H_LAB), ("18 ft", 18, None),
-         ("24 ft", 24, None), ("32 ft", 32, None), ("36 ft", 36, None), ("51 ft", 51.2, None)]
+         ("24 ft", 24, None), ("28 ft", 28, None), ("32 ft", 32, None), ("36 ft", 36, None), ("51 ft", 51.2, None)]
 
 
 def tray_table() -> list[dict]:
@@ -180,7 +180,7 @@ def section(ax, rows: list[dict]) -> None:
             ax.plot([x - 1.2, x + pair + 1.2], [c, c], color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=4)
             ax.text(x + pair / 2, c + 0.6, f"{c:g} ft clear", ha="center", va="bottom", fontsize=5.9, color=INK2)
         m = f"{r['unit_mm'] / 1000:.2f}".rstrip("0").rstrip(".")
-        ax.text(x + pair / 2, -1.0, f"{m} m units", ha="center", va="top", fontsize=5.6, color=INK2)
+        ax.text(x + pair / 2, -1.0, f"{m} m", ha="center", va="top", fontsize=5.8, color=INK2)
         ax.text(x + pair / 2, -4.2, f"{r['trays_two_units']} trays", ha="center", va="top", fontsize=6.8,
                 color=INK, fontweight="bold")
         if r["clear_ft"] is None and r["unit_mm"] == fp.H_LAB_R11:

@@ -90,6 +90,15 @@
    "esfr_trays_two_units": 32
   },
   {
+   "case": "28 ft",
+   "clear_ft": 28,
+   "unit_mm": 8050.0,
+   "trays_per_unit": 20,
+   "trays_two_units": 40,
+   "esfr_unit_mm": 7550.0,
+   "esfr_trays_two_units": 40
+  },
+  {
    "case": "32 ft",
    "clear_ft": 32,
    "unit_mm": 9250.0,

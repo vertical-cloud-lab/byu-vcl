@@ -5,9 +5,11 @@ visualizations*, smaller. Sterling asked on [#343](https://github.com/vertical-c
 (2026-11-28) to look at the new estimates and requirements, take another look at locations closer to Provo, consider
 options of 3,000-10,000 ft², keep the high ceiling, and look at places close to or part of the University of Utah.
 
-- **The new estimates** are [`needs.md`](needs.md) (2026-11-17): PR #318's lab added up, machine by machine.
+- **The new estimates** are [`needs.md`](needs.md) (2026-11-17): PR #318's lab added up, machine by machine. Since
+  2026-12-01 they include #318's safety equipment and its round-14 Shuttles (PR #344).
 - **"Keep the high ceiling"** is read here as: a tall building is still the filter, because in a small building height
-  is the only way to add instrument trays without adding floor.
+  is the only way to add instrument trays without adding floor. Since round 14 (2026-11-20) it is also what #318's own
+  two 9.15 m Shuttles need: about 31.5 ft clear, or 33 ft under ESFR.
 - **Read on 2026-11-28** from public pages. Listings change weekly. **Nobody was contacted.** Draft emails for
   Sterling and Gage are in [`drafts.md`](drafts.md) (drafts 12-14).
 - Labels as elsewhere in this folder: *published* (read on the page), *snippet* (seen only in a search result),
@@ -21,16 +23,19 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
   - **6,000 ft²** adds the EOS, the Meltio cell, a powder room, a plant room and receiving.
   - **10,000 ft²** adds the 50 ft array as well, if it has a high bay.
   - **Ten a day doesn't fit.** Its lab floor alone is 7,500-9,500 ft².
-- **Height is worth more in a small building.** Two Shuttles on the same 220 ft² hold 14 trays at #318's 3.95 m, 40
-  at 28 ft clear, 58 at 36 ft and 88 at 51 ft. A small building can't add trays any other way.
+- **Height is worth more in a small building.** Two Shuttles on the same 220 ft² hold 14 trays at #318's 3.95 m to
+  round 13 and 48 at its 9.15 m since round 14, 40 at 28 ft clear, 56 at 36 ft and 88 at 51 ft. A small building can't
+  add trays any other way.
 - **Halfway between, one suite fits the size and keeps 36 ft:** **Mountain Point Business Center Bldg 3, Bluffdale**,
   from 9,158 ft², 36 ft clear, 2,400 A at 480/277 V, 14 × 16 ft grade-level doors, about 27 road miles from each
-  university (28-45 min midday).
-- **Otherwise small spaces top out at 28 ft,** near Provo and near the U alike. Every 32-40 ft building is a big one: two
-  near Provo list 36-40 ft (Payson Central Tech, published; Spanish Fork Skypark, snippet), the first listings above
-  36 ft near BYU in any pass, and both far over 10,000 ft².
-- **Power is the catch in small units.** Condos and subleases have 200-400 A at 208 V. Round 11 wants about 520 A at
-  208 V (230 A at 480 V); with the EOS and the Meltio cell, about 350 A at 480 V.
+  university (28-45 min midday). It is the only space in the size range that takes #318's 9.15 m Shuttles as drawn.
+- **Otherwise small spaces top out at 28 ft,** near Provo and near the U alike. That takes two 8.05 m Shuttles
+  holding 40 trays, not #318's 9.15 m pair (48). Every 32-40 ft building is a big one: two near Provo list 36-40 ft
+  (Payson Central Tech, published; Spanish Fork Skypark, snippet), the first listings above 36 ft near BYU in any
+  pass, and both far over 10,000 ft².
+- **Power is the catch in small units.** Condos and subleases have 200-400 A at 208 V. Round 11 wants about 270 A at
+  480 V with PR #318's safety equipment (about 600 A at 208 V); with the EOS and the Meltio cell, about 390 A at 480 V.
+  Without the safety equipment those were 230 A (520 A at 208 V) and 350 A.
 - **Closer to Provo, best fits:**
   - **Hobble Creek Business Park, Springville** (4.6 mi): 28 ft, bays of 6,720-8,400 ft², 2,000 A at 480 V in the
     building, grade-level doors.
@@ -71,30 +76,34 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
 
 | Building (ours) | What it holds | What goes elsewhere, or is left out | Service to ask for (from `needs.md`) |
 |---|---|---|---|
-| **About 3,000 ft²** (74 × 41 ft in the figure) | Round 11's floor, with gas and powder cabinets, an eyewash, panels and the chiller along one wall | The EOS and the Meltio cell. Offices, receiving and the workshop, on campus. A powder room: stock stays in cabinets and the jar store under the code's limits (below) | about 230 A at 480 V (520 A at 208 V) |
-| **About 6,000 ft²** (100 × 60 ft) | Adds the EOS and the Meltio cell, a 440 ft² powder room on an outside wall, a plant room (chiller, air, N₂, the 400 V transformer), receiving behind a grade-level door, a control room, a workshop and staging | Offices | about 350 A at 480 V |
-| **About 10,000 ft²** (125 × 80 ft) | The same, with bigger powder and plant rooms, a small office, and the 50 ft array: eight 15.15 m Shuttles, 352 trays, 956 ft² under 51-53 ft clear. Under 36 ft, 13 units of 10.5 m hold the same trays in 1,672 ft² | Most offices | about 350 A plus the array. The eight Shuttles alone are up to 69 kVA (8.6 kVA each); the trays' draw isn't in `needs.md`. Ask for 600 A (ours) |
-| Ten a day | Doesn't fit. Its lab floor alone is 7,500-9,500 ft², and `needs.md` puts the building at 20,000-25,000 ft² | | about 600 A, ask for 800 A |
+| **About 3,000 ft²** (74 × 41 ft in the figure) | Round 11's floor, with gas and powder cabinets, an eyewash, panels and the chiller along one wall | The EOS and the Meltio cell. Offices, receiving and the workshop, on campus. A powder room: stock stays in cabinets and the jar store under the code's limits (below) | about 270 A at 480 V (about 600 A at 208 V), with PR #318's safety equipment |
+| **About 6,000 ft²** (100 × 60 ft) | Adds the EOS and the Meltio cell, a 440 ft² powder room on an outside wall, a plant room (chiller, air, N₂, the 400 V transformer), receiving behind a grade-level door, a control room, a workshop and staging | Offices | about 390 A at 480 V |
+| **About 10,000 ft²** (125 × 80 ft) | The same, with bigger powder and plant rooms, a small office, and the 50 ft array: eight 15.15 m Shuttles, 352 trays, 956 ft² under 51-53 ft clear. Under 36 ft, 13 units of 10.45 m hold the same trays in 1,672 ft², or 15 at #318's own 9.15 m in 1,911 ft² | Most offices | about 390 A plus the array. The eight Shuttles alone are up to 69 kVA (8.6 kVA each); the trays' draw isn't in `needs.md`. Ask for 600 A (ours) |
+| Ten a day | Doesn't fit. Its lab floor alone is 7,500-9,500 ft², and `needs.md` puts the building at 20,000-25,000 ft² | | about 640 A, ask for 800 A |
 
 ### What the high ceiling buys in a small building
 
 **Height costs no floor.** Two Shuttles, as in #318, stand on about 220 ft². By `scale.py`'s slot rule (as
-`footprint.py` re-implements it), the tallest Shuttle under each clear height, with NFPA 13's 18 in under the
-sprinklers, holds:
+`footprint.py` re-implements it), the tallest Shuttle under each clear height on Kardex's grid (2,550 mm, then whole
+100 mm steps), with NFPA 13's 18 in under the sprinklers, holds (ESFR's 36 in alongside):
 
-| Clear height | Tallest Shuttle | Trays in two Shuttles | Against #318's pair |
-|---|---|---|---|
-| (#318 to round 13) | 3.95 m | 14 (#318 had 15) | 1 × |
-| (#318 since round 14) | 9.15 m | 48 | 3.4 × |
-| 18 ft | 5.0 m | 22 | 1.6 × |
-| 24 ft | 6.8 m | 34 | 2.4 × |
-| 32 ft | 9.2 m | 48 | 3.4 × |
-| 36 ft | 10.45 m (Kardex's 100 mm grid) | 56 | 4.0 × |
-| 51.2 ft | 15.15 m (the array's unit) | 88 | 6.3 × |
+| Clear height | Tallest Shuttle | Trays in two Shuttles | Against #318's pair to round 13 | Under ESFR instead |
+|---|---|---|---|---|
+| (#318 to round 13) | 3.95 m | 14 (#318 had 15) | 1 × | (needs 16 ft) |
+| (#318 since round 14) | 9.15 m | 48 | 3.4 × | (needs 33 ft) |
+| 18 ft | 4.95 m | 22 | 1.6 × | 4.55 m, 20 trays |
+| 24 ft | 6.85 m | 34 | 2.4 × | 6.35 m, 32 |
+| 28 ft | 8.05 m | 40 | 2.9 × | 7.55 m, 40 |
+| 32 ft | 9.25 m | 48 | 3.4 × | 8.75 m, 46 |
+| 36 ft | 10.45 m | 56 | 4.0 × | 10.05 m, 54 |
+| 51.2 ft | 15.15 m (the array's unit) | 88 | 6.3 × | |
 
 - **The lab as #318 draws it since round 14 needs about 31.5 ft, or 33 ft under ESFR,** for its two 9.15 m Shuttles
   ([`needs.md` §7](needs.md#7-ceiling-height)). At round 11's 3.95 m it needed 16-18 ft. Height above what the units
   need buys trays, not floor.
+- **So in the size range only a 36 ft space takes #318's Shuttles as drawn,** and Mountain Point Bldg 3
+  ([§4](#4-halfway-between-the-one-36-ft-suite-in-the-size-range)) is the one found. A 32 ft space takes them only
+  without ESFR. The 28 ft spaces take two 8.05 m units, 40 trays instead of 48.
 - **In a small building that matters more than in a big one.** A 20,000 ft² building can add trays by adding Shuttles
   on the floor; a 3,000-6,000 ft² building can't spare the floor.
 - **36 ft is the usual top for warehouses here** (Gage's Newmark contact). The only taller listings found are two big
@@ -105,8 +114,8 @@ sprinklers, holds:
 
 - **Power becomes a filter again.** In the big buildings every listed service was several times the lab's need, and
   the question was the suite's share ([`needs.md`](needs.md#power)). Small units are often wired for much less: the
-  condos and subleases in [§2](#2-closer-to-provo) have 200-400 A at 208 V (72-144 kVA), against round 11's
-  520 A at 208 V.
+  condos and subleases in [§2](#2-closer-to-provo) have 200-400 A at 208 V (72-144 kVA), against round 11's about
+  600 A at 208 V with PR #318's safety equipment (520 A without).
 - **Sprinklers may not be required, which cuts both ways.**
   - **The rule:** the 2024 IBC requires sprinklers in a Group F-1 fire area only over 12,000 ft² (§903.2.4), and has
     no area trigger for Group B, where research labs usually fall
@@ -164,15 +173,15 @@ is 28 ft. The one suite in the size range at 36 ft is halfway to Salt Lake City 
 ### Small-bay industrial and flex, tallest first
 
 "Two Shuttles hold" applies the [tray table](#what-the-high-ceiling-buys-in-a-small-building) at the listing's clear
-height.
+height. None of these takes #318's 9.15 m Shuttles, which need 31.5 ft.
 
 | Pin | Site | Miles | Space (ft²) | Clear | Two Shuttles hold | Power | Doors | Status, rate | Listing (brokers) |
 |---|---|---|---|---|---|---|---|---|---|
-| P1 | **Hobble Creek Business Park Bldg 1**, 1156 N 1750 W, Springville | 4.6 | 6,720 of 67,200 (listed twice; maybe one space) | **28 ft** | 40 trays (8.0 m) | **2,000 A, 480 V, 3-ph** for the building | 2 dock-high, 1 grade-level a space (sizes not stated) | available now; built 2023; rate on request | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/springville/hi-electric-building-1-4/) (Newmark Mountain West: Ben Richardson, Kolby Long, Lucas M. Burbank) |
+| P1 | **Hobble Creek Business Park Bldg 1**, 1156 N 1750 W, Springville | 4.6 | 6,720 of 67,200 (listed twice; maybe one space) | **28 ft** | 40 trays (8.05 m) | **2,000 A, 480 V, 3-ph** for the building | 2 dock-high, 1 grade-level a space (sizes not stated) | available now; built 2023; rate on request | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/springville/hi-electric-building-1-4/) (Newmark Mountain West: Ben Richardson, Kolby Long, Lucas M. Burbank) |
 | P1 | Hobble Creek Bldgs 4 and 5, same street | 4.6 | bays of 8,400 (Bldg 4) and 7,952 (Bldg 5) | 28 ft | 40 | Bldg 4: 2,000 A, 480 V; Bldg 5 not stated | 2-4 dock-high; some bays 1 grade-level | delivery Q2 2027; $11.40/ft²/yr | [Bldg 4](https://www.commercialcafe.com/commercial-property/us/ut/springville/hi-electric-building-4-2/), [Bldg 5](https://www.commercialcafe.com/commercial-property/us/ut/springville/hi-electric-building-5-3/) (same team) |
 | P2 | Provo Airpark Industrial Bldg 1, 3550 W Center St, Provo | 3.8 | 97,720, down to 5,740 (snippet) | 28 ft (snippet) | 40 | not stated | 20 dock-high, 13 grade-level (snippet) | planned, three buildings; the land "currently zoned A110" (snippet) | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/provo-airport-industrial-1/), LoopNet blocked (Newmark: Kolby Long) |
-| | Spanish Springs Ph. 3, 2821 N 170 E, Spanish Fork | about 7 | 117,945, from 7,374 | 28 ft in the larger building, 24 ft in the smaller (snippet) | 34-40 | not stated | not stated | completed spring 2026; ESFR; rate on request | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/spanish-fork/spanish-springs-business-park/) (Colliers: Jarrod Hunt, Andy Blunt, Lana Howell) |
-| P3 | Ironworks Bldg 2, 2601 Mountain Vista Pkwy, Provo (Ironton) | about 4 | 2,424, plus 357 of office | 26 ft | 38 (7.4 m) | 200 A, 208 V, 3-ph (72 kVA) | two 12 × 14 ft grade-level | ready; NNN fee $0.22 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/ironworks-industrial-condos/) (Colliers: Dan Donaldson) |
+| | Spanish Springs Ph. 3, 2821 N 170 E, Spanish Fork | about 7 | 117,945, from 7,374 | 28 ft in the larger building, 24 ft in the smaller (snippet) | 34-40 (32-40 under its ESFR) | not stated | not stated | completed spring 2026; ESFR; rate on request | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/spanish-fork/spanish-springs-business-park/) (Colliers: Jarrod Hunt, Andy Blunt, Lana Howell) |
+| P3 | Ironworks Bldg 2, 2601 Mountain Vista Pkwy, Provo (Ironton) | about 4 | 2,424, plus 357 of office | 26 ft | 38 (7.45 m) | 200 A, 208 V, 3-ph (72 kVA) | two 12 × 14 ft grade-level | ready; NNN fee $0.22 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/ironworks-industrial-condos/) (Colliers: Dan Donaldson) |
 | P3 | New Ironworks condos, same street | about 4 | units of 2,879-26,911 | 26 ft | 38 | 200 A, 208 V, 3-ph | 12 × 14 ft grade-level | for sale at $240-270/ft², done April 2027 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/new-ironworks-industrial-condos-for-sale-or-lease/) (Dan Donaldson) |
 | P4 | Orem industrial warehouse sublease, 1153 N 1430 W | 6.1 | 10,573 (7,285 warehouse, 1,644 office, 1,644 mezzanine) | 26 ft | 38 | 400 A, 208 V, 3-ph (144 kVA) | 12 × 14 ft grade-level, 9 × 10 ft dock | sublease at $1.10/ft²/mo NNN, to 2031-10-31 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/orem/orem-industrial-warehouse-sublease/) (Core Utah: Aaron Cook, Kevin Ford) |
 | P5 | Canyon Creek Bldg 3, 863 E 1950 N, Spanish Fork | about 8 | from 8,955 of 54,039 (the page also says 8,855 and 17,385) | 24 ft | 34 | not stated | 6 dock-high, 3 grade-level | Light Industrial; built 2023; rate on request | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/spanish-fork/canyon-creek-business-park-bldg-3-industrial-for-lease/) (Colliers: Hunt, Blunt, Howell) |
@@ -182,24 +191,28 @@ height.
 
 **Not tall enough, but closest:** the earlier Provo Manufacturing Facility at 225 E 900 S (pin 11, 1.9 mi) now lists
 suites of 5,021, 5,381 and 8,275 ft², at 15 ft clear and $10.20/ft²/yr, in a 1947 building
-([CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/225-east-900-south/)). Two 4.1 m
+([CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/provo/225-east-900-south/)). Two 4.05 m
 Shuttles would hold 16 trays there.
 
 **What the list says:**
-- **28 ft is the top,** at Hobble Creek, the Provo Airpark (snippet) and Spanish Springs. Two 8.0 m Shuttles hold 40
-  trays there, nearly three times #318's pair.
+- **28 ft is the top,** at Hobble Creek, the Provo Airpark (snippet) and Spanish Springs. Two 8.05 m Shuttles hold 40
+  trays there, nearly three times #318's pair to round 13, but not its 9.15 m pair since round 14.
 - **Power is the catch in small units.**
-  - **Round 11 wants about 520 A at 208 V** (230 A at 480 V), and the EOS and the Meltio cell take it to about 350 A
-    at 480 V ([`needs.md`](needs.md#2-electricity)).
+  - **Round 11 wants about 270 A at 480 V** with PR #318's safety equipment (about 600 A at 208 V), and the EOS and
+    the Meltio cell take it to about 390 A at 480 V ([`needs.md`](needs.md#2-electricity)). The safety equipment's
+    25 kVA is mostly the emergency showers' 18 kW water heater.
   - **The condos and subleases have 200-400 A at 208 V** (72-144 kVA): Ironworks, the Orem sublease, Spanish Fork
     Industrial and McCoard. That runs the machines (about 45 kW running) but not the cooling and fans on top, so a
     utility upgrade would come first.
   - **The exception is a suite in a big new building.** Hobble Creek Bldg 1 has 2,000 A at 480 V for 67,200 ft². By
-    floor area a 6,720 ft² suite's share is about 200 A at 480 V, close to round 11's need. Ask the landlord for 300-400 A
-    at 480 V.
+    floor area a 6,720 ft² suite's share is about 200 A at 480 V, short of round 11's 270 A. Ask the landlord for
+    300-400 A at 480 V: 300 A covers round 11, 400 A the 6,000 ft² version.
 - **Hobble Creek is the best fit found:** 28 ft, 480 V power in the building, grade-level doors, bays from 6,720 to
   8,400 ft², 4.6 mi from BYU, and Springville runs its own power utility ([`utilities.md`](utilities.md)). Zoning isn't
   stated; Springville's use tables weren't read ([`zoning-and-safety.md`](zoning-and-safety.md)).
+  - **At 28 ft it takes 8.05 m Shuttles,** 40 trays in two, not #318's 9.15 m ones.
+  - **Its slabs are new** (2023, and 2027 for Bldgs 4 and 5), so ask whether one may be trenched for the showers'
+    three floor drains and cut for the EDM's footing ([`needs.md` §4](needs.md#4-water-and-other-liquids)).
 - **The Orem sublease is the quickest:** 10,573 ft² at 26 ft, available, with an office and mezzanine built. Power
   (400 A at 208 V) would need an upgrade for anything past the machines.
 
@@ -213,7 +226,7 @@ Shuttles would hold 16 trays there.
 
 - **These are the first listings near BYU above 36 ft.** The README's "nothing available near BYU is over 36 ft"
   needs a footnote: Payson's 36-40 ft is on the listing itself, Skypark's 40 ft only in a snippet.
-- **At 40 ft,** 11 units of 11.7 m hold the array's 352 trays ([height table](README.md#height)), or a 3.4 m pit takes
+- **At 40 ft,** 11 units of 11.65 m hold the array's 352 trays ([height table](README.md#height)), or a 3.4 m pit takes
   the 15.15 m array as drawn.
 
 ### Crane buildings near BYU
@@ -264,7 +277,8 @@ Read on 2026-11-28. Miles are straight lines from the Warnock Engineering Buildi
 
 **Nothing within about 6 miles of the U is taller than 32 ft, and every 32 ft space there is 19,000 ft² or more.**
 The best fit for the brief is a 28 ft suite in Salt Lake City's industrial strip along I-15, 3-4 miles west of
-campus. Research Park itself has office and lab space but no high bay, and its rules cap buildings at 45 ft.
+campus, which takes two 8.05 m Shuttles (40 trays) but not #318's 9.15 m pair. The 32 ft spaces take that pair only
+without ESFR. Research Park itself has office and lab space but no high bay, and its rules cap buildings at 45 ft.
 
 ### Spaces, tallest first
 
@@ -310,7 +324,8 @@ campus. Research Park itself has office and lab space but no high bay, and its r
   high-tech R&D, caps height at **45 ft** and bans outdoor storage (snippet; the city code returned 403). Its use
   table permits R&D and laboratories, not light manufacturing. Protective covenants and an advisory board of review
   also apply.
-  - **45 ft is under the array's 51-53 ft,** but over the 36 ft that holds 13 units of 10.5 m.
+  - **45 ft is under the array's 51-53 ft,** but over the 36 ft that holds 13 units of 10.45 m, and over the
+    31.5-33 ft #318's own 9.15 m Shuttles need.
   - **No outdoor storage** may bear on an argon tank pad. Ask.
 - **What's there:** office and lab only. The one lab listing found is the 577 S Chipeta Way sublease above, a GMP
   pharmaceutical lab with no high bay.
@@ -356,11 +371,15 @@ campus. Research Park itself has office and lab space but no high bay, and its r
 |---|---|---|---|---|---|---|---|
 | **Mountain Point Business Center Bldg 3**, 860 W 14600 S, Bluffdale (Point of the Mountain; pin 14 on the [region map](sites.md#where-the-sites-are)) | 21.5 from BYU, 19.8 from Warnock (straight); 26.7 and 27.1 by road | 27,081, **divisible from 9,158** | **36 ft** | **2,400 A, 480/277 V, 3-ph** | three 14 × 16 ft grade-level, four 9 × 10 ft dock-high | "Under Construction", available "Immediate"; rate on request; page updated 2026-11-25 | [CommercialCafe](https://www.commercialcafe.com/commercial-property/us/ut/bluffdale/mountain-point-business-center-building-3-for-lease/) (Colliers: Tom Freeman, Travis Healey, Jeremy Jensen, Jeremy Terry) |
 
-- **It meets the brief on size, height and doors.** At 36 ft, two 10.5 m Shuttles hold 58 trays on the floor #318's
-  pair takes, and 13 of them hold the array's 352 trays in 1,672 ft². A 9,158 ft² suite has room for the 6,000 ft²
-  version in the figure, plus 3,000 ft² to spare.
-- **Power:** by floor area a 9,158 ft² suite's share of the 2,400 A is about 220 A at 480 V, about round 11's need. Ask
-  for 350-400 A.
+- **It meets the brief on size, height and doors, and it is the only space in the size range that takes #318's two
+  9.15 m Shuttles as drawn** (31.5 ft clear, or 33 ft under ESFR). At 36 ft, two 10.45 m units would hold 56 trays on
+  the same floor (54 under ESFR), and 13 of them hold the array's 352 trays in 1,672 ft². A 9,158 ft² suite has room
+  for the 6,000 ft² version in the figure, plus 3,000 ft² to spare.
+- **Power:** by floor area a 9,158 ft² suite's share of the 2,400 A (in a 100,534 ft² building) is about 220 A at
+  480 V, short of round 11's 270 A with PR #318's safety equipment. Ask for about 400 A, which covers the 6,000 ft²
+  version's 390 A.
+- **Slab and drains:** the building is "Under Construction", so ask whether our bay's slab can take the EDM's footing
+  and three shower drains to the sanitary line before it is finished.
 - **Travel** ([`travel-times.md`](travel-times.md)): 28-40 min to the BYU Engineering Building and 30-45 min to the
   U of U's Warnock building at midday, 30-80 min at rush hour. No transit route.
 - **Axia Business Park, Herriman,** the other 36 ft building in the README's list, now offers only one 28,177 ft²
@@ -370,12 +389,12 @@ campus. Research Park itself has office and lab space but no high bay, and its r
 
 1. **Mountain Point Bldg 3, Bluffdale, for the height** (draft 1 to Colliers). Ask:
    - whether a 9,158 ft² bay is still free, ideally an end bay with an exterior wall and room for an argon pad;
-   - how many of the 2,400 A the landlord would allocate (350-400 A at 480 V);
-   - the zoning, the slab and the roof.
+   - how many of the 2,400 A the landlord would allocate (about 400 A at 480 V);
+   - the zoning, the slab (the EDM's footing and three shower drains) and the roof.
 2. **Hobble Creek Business Park, Springville, nearest BYU** (draft 1 to Newmark, or draft 12). Ask:
    - which bays are left;
    - whether the landlord would allocate 300-400 A at 480 V to one;
-   - the zoning, door sizes, slab and roof;
+   - the zoning, door sizes, slab (the same cuts) and roof;
    - whether an end bay is free, for the powder room and an argon pad.
 3. **Skyline Commerce Center Bldg 1, Ste 600, Salt Lake City, nearest the U** (draft 1 to CBRE). Ask:
    - its power;
