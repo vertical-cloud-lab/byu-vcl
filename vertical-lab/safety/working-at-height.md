@@ -80,7 +80,8 @@ sit behind a [request form](https://info.kardex.com/kardex-manuals/), which was 
 installation or service manual.
 
 - **A 10.5 m unit is standard for both.** Kardex's Shuttle 250/500 comes in 2,550-30,050 mm in 100 mm steps,
-  "Heights of up to 40 meters are possible on request" ([Kardex](https://www.kardex.com/products/vertical-lift/kardex-shuttle)).
+  "Heights of up to 40 meters are possible on request"
+  ([Kardex](https://www.kardex.com/products/vertical-lift/kardex-shuttle)).
   The Modula Lift runs 3,300-21,000 mm in 200 mm steps
   ([2025 catalogue](https://modula.us/wp-content/uploads/2025/11/USA_MODULA_CAT-LIFT_SEPT2025_WEB.pdf); its web page
   says 20,000), the Modula Next 3,700-16,100 mm, and the Modula Slim only up to 7,000 mm, so the Slim is out. Neither
@@ -88,11 +89,13 @@ installation or service manual.
 - **Where the drive is, neither says.** Both lift the extractor on toothed belts. A Kardex visit includes "Belt and
   chain tension checks with adjustments as needed" and a "Control drawer inspection"
   ([Kardex](https://www.kardex.com/en-us/blog/vertical-lift-module-maintenance)); Modula's lift drive is a Bonfiglioli
-  gearmotor with a brake and an inverter ([Bonfiglioli](https://www.bonfiglioli.com/vietnam/vi/stories/success-stories/modula-a-story-of-a-successful-partnership)).
+  gearmotor with a brake and an inverter
+  ([Bonfiglioli](https://www.bonfiglioli.com/vietnam/vi/stories/success-stories/modula-a-story-of-a-successful-partnership)).
   The model's 260 mm drive bay at the top is its own guess ([`kardex_height.md`](../notes/kardex_height.md)).
 - **Built-in access: only side panels are published.** Kardex's order sheet lists "Side Service Panels : … One side
   Swing / one side Fixed (Standard Maintenance and Side Panels)", and has a box for "Customer has no lateral access to
-  the unit" ([order sheet](https://products.storemorestore.com/hubfs/StoreMoreStore/Kardex-Vertical-Lift-Module/VLM-Option-1-96x34-Light-Specification-Sheet.pdf)).
+  the unit" ([order
+  sheet](https://products.storemorestore.com/hubfs/StoreMoreStore/Kardex-Vertical-Lift-Module/VLM-Option-1-96x34-Light-Specification-Sheet.pdf)).
   Nothing public, from either maker, on ladders, platforms or doors at height, guardrails or anchors on the roof, or
   fall arrest. The only figure for the room over a unit is Kardex's 20 mm.
 - **The makers' own people do work at height.** Modula's field-technician posting asks for the "Ability to safely
@@ -101,15 +104,18 @@ installation or service manual.
   ([posting](https://career.com/job/modula-inc/field-technician-texas/j202501180037538673469)).
 - **The standards point two ways.** EN 15095, the European standard for storage lifts, covers hazards "during
   installation, starting up, operation, maintenance, testing and dismantling", and its §5.2.3.5 is about carrying
-  people in the lift during installation, maintenance and troubleshooting ([AFNOR's amendment notice](https://www.boutique.afnor.org/en-gb/standard/nf-en-15095-in1/poweroperated-mobile-racking-and-shelving-carousels-and-storage-lifts-safet/fa156350/32729);
+  people in the lift during installation, maintenance and troubleshooting ([AFNOR's amendment
+  notice](https://www.boutique.afnor.org/en-gb/standard/nf-en-15095-in1/poweroperated-mobile-racking-and-shelving-carousels-and-storage-lifts-safet/fa156350/32729);
   its text is not public). The US standard, ANSI MH24.2-2023 "Power-Operated Vertical Carousels and Vertical Lift
   Modules", says the units "are not designed as passenger lifts and are not intended for human occupancy or transport"
   ([MHI catalogue](https://og.mhi.org/downloads/learning/standards/standardsCatalog_August2023.pdf); its requirements
   were not read). So a European technician may ride the extractor to the top in some conditions, and whether a US one
   may is a question.
-- **Service:** Kardex "visit[s] your facility 2x a year" ([cost guide](https://www.kardex.com/en-us/blog/how-much-does-a-vertical-lift-module-cost)),
+- **Service:** Kardex "visit[s] your facility 2x a year" ([cost
+  guide](https://www.kardex.com/en-us/blog/how-much-does-a-vertical-lift-module-cost)),
   as [`upkeep.md`](../notes/upkeep.md) models, by certified technicians, who must do all the work in the first two years
-  to keep the warranty ([Kardex Remstar](https://info.kardex-remstar.com/knowledge/who-can-perform-maintenance-on-kardex-remstar-equipment)).
+  to keep the warranty ([Kardex
+  Remstar](https://info.kardex-remstar.com/knowledge/who-can-perform-maintenance-on-kardex-remstar-equipment)).
   Modula's are "always performed by certified technicians"
   ([Modula](https://modula.us/sales-and-support/maintenance-services/)). So the work at the top of a unit is the
   maker's, under the service contract, and nothing up there is ours to do.
@@ -143,9 +149,9 @@ all. The table is what each item needs, and how to keep it off a lift.
 
 | Item | In the design | How often someone goes up | From where | How to keep it off the lift |
 |---|---|---|---|---|
-| **Sprinklers** (the building's, ESFR in most candidates) | at the roof | Inspected **from the floor** once a year (NFPA 25 §5.2.1.1). A lift only to replace a damaged, painted, loaded or corroded head, and for the sample test: fast-response heads such as ESFR at 20 years, standard heads at 50, then every 10 (NFPA 25 §5.3.1) | the sprinkler contractor's lift, over open floor | Nothing over the array can be reached at all (below). Lay branch lines so heads sit over aisles and the gaps between units where the code allows |
+| **Sprinklers** (the building's, ESFR in several candidates) | at the roof | Inspected **from the floor** once a year (NFPA 25 §5.2.1.1). A lift only to replace a damaged, painted, loaded or corroded head, and for the sample test: fast-response heads such as ESFR at 20 years, standard heads at 50, then every 10 (NFPA 25 §5.3.1) | the sprinkler contractor's lift, over open floor | Nothing over the array can be reached at all (below). Lay branch lines so heads sit over aisles and the gaps between units where the code allows |
 | **LED high-bays** | 20 UFO fixtures, 150 W, at 10.2 m on a 4.0 × 3.6 m grid (`setup_lab.LIGHT`, ours) | Rarely: an LED fixture is rated 50,000-100,000 h to 70 % output, 6-11 years if it burns round the clock for the cameras, and drivers usually fail first | a scissor in the aisle reaches the rows at y = -1,800 and -5,400 mm (0.6 m and 0 m outside the aisle); the rows at +1,800 and -9,000 mm are 4.2 m and 3.6 m outside it, behind the north and south rows | Move those two rows over floor a scissor can stand on (a back corridor, a gap), or accept a boom rental for them. Buy fixtures with a 10-year warranty |
-| **Cameras** (#363) | PR #370's hang from each Shuttle's bay roof, about 1.7-1.8 m up ([`security_cameras.md`](../notes/security_cameras.md)); PR #374's ride the MiR250s, up to 1.8 m | never at height | the floor | Already off the lift. If room cameras are added (to look before anyone walks in, as `zoning-and-safety.md` asks), put them on columns or walls at 12-14 ft over an aisle, where a platform ladder reaches: from the roof steel a camera sees the tops of the Shuttles |
+| **Cameras** (#363) | PR #370's hang from each Shuttle's bay roof, about 1.7-1.8 m up ([`security_cameras.md`](../notes/security_cameras.md)); PR #374's ride the MiR250s, up to 1.8 m | never at height | the floor | Already off the lift. If room cameras are added (to look before anyone walks in, which `zoning-and-safety.md`'s remote-operation rules count on), put them on columns or walls at 12-14 ft over an aisle, where a platform ladder reaches: from the roof steel a camera sees the tops of the Shuttles |
 | **Exhaust** | The hood's duct to the roof steel ([`setup_lab.py`](../setup_lab.py)); fans and make-up air units on the roof or the ground ([`utilities.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/utilities.md)) | Fans: belts, bearings and filters, monthly to yearly, **on the roof**. In the room: dampers. Fire dampers where a duct crosses a rated wall (the powder room's) are tested a year after installation, then every 4 years (NFPA 80, chapter 19; §19.4 in the 2010 edition, §19.5.1 in 2019) | the roof (below); a lift for dampers | Put duct crossings and their access doors low and over an aisle. Put rooftop units at least 15 ft from the roof edge (below) |
 | **O₂ sensors** | 12 in up for argon, at 5 ft for nitrogen ([`safety.md`](../notes/safety.md)) | never at height | the floor | Already off the lift. Argon sinks, so nothing about it belongs high |
 | **Hydrogen sensors** (#464) | not yet placed | Hydrogen rises, so #464 may put heads high. Catalytic and electrochemical heads are typically bump-tested and calibrated every 3-6 months, per their makers | a lift each time, if a head is at the roof | Choose heads with a calibration tube run down to about 5 ft, or an aspirated (sample-draw) unit with the sensor at the floor, like the array's aspirating smoke detection. Keep any head over an aisle |
@@ -167,7 +173,8 @@ their own suppression is the first question for the fire marshal.
   its guardrails are the fall protection. It only goes straight up, so it has to stand under the work, which is why
   section 3 puts serviceable items over an aisle: from the model's 3.0 m aisle it reaches 10 of the 20 lights.
 - **A compact electric articulating boom** reaches up and over, for the lights behind the rows or a head over a
-  machine. Of the narrow electric booms only Genie's Z-30/20N (36 ft working height) and Z-33/18 (38 ft 10 in) reach a
+  machine. Of the compact electric booms checked, only Genie's Z-30/20N (36 ft working height) and Z-33/18 (38 ft 10 in)
+  reach a
   36 ft ceiling; JLG's E300AJP and the Z-30/20N RJ fall about a foot short. The Z-33/18 weighs 8,094 lb, about half the
   others, and goes 14 ft 1 in up and over, so it is the one to rent. It needs a harness and lanyard (section 5).
 - **Not a mast lift or a ladder.** One-person mast lifts stop well short of 36 ft, and no portable ladder belongs at
@@ -188,10 +195,11 @@ Specification sheets read on 2026-12-01; rental rates quoted for Provo for 2026-
 | Genie Z-30/20N, boom ([sheet](https://www.genielift.com/docs/default-source/product-specifications/articulated-boom-lift/en/2026/z-3020n-z-3020n-rj---product-specifications-2026.pdf)) | 30 ft / 36 ft; 21 ft 5 in out, 12 ft 8 in up and over | 3 ft 11 in × 16 ft 9 in | 14,421 lb | 103 psi; 535 psf | 500 lb | 48 V lead-acid or AGM | not found; JLG's E300AJP, a foot short, is $64,850 ([Aerial Titans](https://www.aerialtitans.com/products/new-2026-jlg-e300ajp-articulating-boom-lift)) | as above |
 
 Used, the GS-3246 sold at auction for a median $3,750 across 126 sales in 2026, and dealers ask $8,728 on average; the
-Z-30/20N's median was $6,000, with dealers asking $26,104
-([Construction Equipment Guide](https://www.constructionequipmentguide.com/auction-results/aerial-lifts/genie/gs-3246)).
-The New and Aerial Titans prices were read from a search engine's copy of the page, since the site blocks automated
-reading; check them before relying on them.
+Z-30/20N's median was $6,000, with dealers asking $26,104 (Construction Equipment Guide:
+[GS-3246](https://www.constructionequipmentguide.com/auction-results/aerial-lifts/genie/gs-3246),
+[Z-30/20N](https://www.constructionequipmentguide.com/auction-results/aerial-lifts/genie/z-30%7C20n)).
+The Aerial Titans prices come from a search engine's copy of the page, since the site blocks automated reading; check
+them before relying on them.
 
 ### Where it parks and charges
 
@@ -235,7 +243,8 @@ year (ours). Buy a used one only if the lab finds itself renting for more than a
 | Low items (trays, junction boxes, cameras on columns) | under about 14 ft | Inspect before each shift, tag out defects ([1910.23(b)(9)-(10)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.23)); a ladder to an upper landing reaches 3 ft above it ((c)(11)) | Platform ladders, or the scissor |
 
 **Never the Shuttle's roof.** Even where a lower unit leaves room to climb on, its roof is an unprotected edge more
-than 4 ft up, which needs a guardrail, a net or personal fall protection ([1910.28(b)(1)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28)),
+than 4 ft up, which needs a guardrail, a net or personal fall protection
+([1910.28(b)(1)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28)),
 and nothing on it is a rated anchor.
 
 ### Anchors, harnesses and inspection
@@ -248,8 +257,18 @@ and nothing on it is a rated anchor.
   than 6 ft freely, and keep the person off the level below (1910.140(d)).
 - **Inspection:** every harness, lanyard and lifeline before first use in each shift
   ([1910.140(c)(18)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.140)), and out of service
-  for good after it has arrested a fall ((c)(17)). A competent person inspects and records everything at least once a year, or as its maker asks (ANSI Z359.2-2023 §4.4.15, as quoted in an [LJB checklist](https://kittyhawk.assp.org/wp-content/uploads/sites/361/2026/01/FP-Handout-03.-LJB-CP-Assessment-Checklist.pdf); MSA asks for every 6 months).
-- **The lift:** a pre-start inspection before each day's use and at every change of operator; a frequent inspection after 3 months or 150 hours in service, whichever comes first; and an annual one no later than 13 months after the last. The last two are for "a person qualified as a mechanic" (ANSI/SAIA A92.22, as [JLG's manual](https://www.manualslib.com/manual/1085674/Jlg-1930es.html?page=21) and [Genie](https://www.genielift.com/en/aerialpros/inspection) restate it; the standard itself is paywalled). A boom's controls are also tested each day before use ([1910.67(c)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.67)). A rented lift comes with the frequent and annual inspections done; the pre-start is ours.
+  for good after it has arrested a fall ((c)(17)). A competent person inspects and records everything at least once a
+  year, or as its maker asks (ANSI Z359.2-2023 §4.4.15, as quoted in an [LJB
+  checklist](https://kittyhawk.assp.org/wp-content/uploads/sites/361/2026/01/FP-Handout-03.-LJB-CP-Assessment-Checklist.pdf);
+  MSA asks for every 6 months).
+- **The lift:** a pre-start inspection before each day's use and at every change of operator; a frequent inspection
+  after 3 months or 150 hours in service, whichever comes first; and an annual one no later than 13 months after the
+  last. The last two are for "a person qualified as a mechanic" (ANSI/SAIA A92.22, as [JLG's
+  manual](https://www.manualslib.com/manual/1085674/Jlg-1930es.html?page=21) and
+  [Genie](https://www.genielift.com/en/aerialpros/inspection) restate it; the standard itself is paywalled). A boom's
+  controls are also tested each day before use
+  ([1910.67(c)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.67)). A rented lift comes with
+  the frequent and annual inspections done; the pre-start is ours.
 
 ### Training and the program
 
@@ -257,8 +276,14 @@ and nothing on it is a rated anchor.
   inspect and look after it ([1910.30(a)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.30));
   in the proper care and use of the equipment (b); again when someone shows they don't have the skill (c); "in a
   manner that the employee understands" (d).
-- **"Only trained persons shall operate an aerial lift"** ([1910.67(c)(2)(ii)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.67)).
-  A scissor's users are trained as scaffold users (1926.454, through 1910.27(a)). For either kind of lift: ANSI/SAIA A92.24 training, then familiarization on the model actually rented, for the operator and for anyone riding along. Sunbelt's in-person scissor and boom course is $275 a seat ([Sunbelt](https://training.sunbeltrentals.com/products/mewp-boom-3b-and-scissor-3a-lift-operator-certification.aspx)); United Rentals' virtual one is $299 plus a hands-on check ([United Rentals](https://www.unitedrentals.com/training/equipment-operator-training/aerial-boom-lift-3b-scissor-lift-3a-operator-certification-virtual)).
+- **"Only trained persons shall operate an aerial lift"**
+  ([1910.67(c)(2)(ii)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.67)).
+  A scissor's users are trained as scaffold users (1926.454, through 1910.27(a)). For either kind of lift: ANSI/SAIA
+  A92.24 training, then familiarization on the model actually rented, for the operator and for anyone riding along.
+  Sunbelt's in-person scissor and boom course is $275 a seat
+  ([Sunbelt](https://training.sunbeltrentals.com/products/mewp-boom-3b-and-scissor-3a-lift-operator-certification.aspx));
+  United Rentals' virtual one is $299 plus a hands-on check ([United
+  Rentals](https://www.unitedrentals.com/training/equipment-operator-training/aerial-boom-lift-3b-scissor-lift-3a-operator-certification-virtual)).
 - **A written ceiling-work procedure,** one page, in the lab's SOPs: the permit to go up, the drop zone, the robots'
   hold, the gear check, the rescue plan, and who signs the area back to the robots.
 - **Contractors** (Kardex's technician, the sprinkler and HVAC firms) bring their own fall-protection program, but we
@@ -267,7 +292,12 @@ and nothing on it is a rated anchor.
 ### Rescue
 
 The employer "must provide for prompt rescue of each employee in the event of a fall"
-([1910.140(c)(21)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.140)). ANSI/SAIA A92.22 also requires a written rescue plan for anyone on a raised platform, covering a lift that breaks down as well as a fall from it ([IPAF](https://www.ipaf.org/sites/default/files/2019-02/IPAF%20ANSI%20Standards%20User%20Guidance%20%28TE-730-0219-2-en-US%29.pdf); [Genie](https://www.genielift.com/en/aerialpros/mewp-safe-use-rescue-plans)), and ANSI Z359.2 asks for one wherever personal fall protection is used.
+([1910.140(c)(21)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.140)). ANSI/SAIA A92.22 also
+requires a written rescue plan for anyone on a raised platform, covering a lift that breaks down as well as a fall from
+it
+([IPAF](https://www.ipaf.org/sites/default/files/2019-02/IPAF%20ANSI%20Standards%20User%20Guidance%20%28TE-730-0219-2-en-US%29.pdf);
+[Genie](https://www.genielift.com/en/aerialpros/mewp-safe-use-rescue-plans)), and ANSI Z359.2 asks for one wherever
+personal fall protection is used (§4.4.11 in the same LJB checklist).
 From a lift, rescue is lowering the platform from the ground controls or the emergency lowering, so **nobody goes up
 alone**: a second trained person stays on the floor, knows that model's lowering, and keeps the zone. That person is
 also who calls 911: hanging in a harness after a fall can cause suspension trauma within minutes (OSHA's bulletin
@@ -284,8 +314,8 @@ SHIB 03-24-2004).
 - **Ours:** a barricade round the lift's footprint plus about 3 m (10 ft) each way, more where the work is over open
   powder or an open tray. OSHA gives no distance; 3 m is our figure for work 9-11 m up, with tools tethered, and a
   question for the safety professional. A 1 kg spanner dropped from 10 m arrives at 14 m/s with about 100 J.
-- **Tools tethered** to the person or the platform and parts carried in a lidded bag (ANSI/ISEA 121-2018, dropped
-  object prevention). Hard hats to ANSI Z89.1 for the person on the floor
+- **Tools tethered** to the person or the platform and parts carried in a lidded bag (ANSI/ISEA 121, dropped object
+  prevention). Hard hats to ANSI Z89.1 for the person on the floor
   ([1910.135](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.135)).
 
 ### The robots stay out
