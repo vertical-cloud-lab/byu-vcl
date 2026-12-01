@@ -43,9 +43,14 @@ fire marshal and a safety professional decide. Prices are list prices seen on 20
      ([`waste.md`](../notes/waste.md#metal-to-recycle)). It needs tools and gloves to handle, not a sharps container.
 - **Pipette tips aren't sharps** ([`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees): ordinary
   trash if RMS agrees). They pierce bags, though, so they go in a lidded box rather than a loose bag.
-- **How many, on round 11's floor (3,000 ft²):** 3 broken-glass boxes, 2 blade containers, 3 dropped-vial kits and 2
-  small cans inside the enclosures, plus a tip box. In a **6,000-10,000 ft²** building, add the machining cell's set and
-  a box at receiving. [§3](#3-how-many-and-where) has the details and the table at the end has the costs.
+- **How many, on round 11's floor (3,000 ft²):**
+  - 2 Broken Glass boxes (hood, packaging) and 2 blade containers;
+  - 3 dropped-vial kits on the existing B570 posts;
+  - 2 steel cans at the powder point, and a can with tongs inside each of the 2 enclosures;
+  - a tip box at the hood.
+
+  In a **6,000-10,000 ft²** building, add the machining cell's set and a box at receiving.
+  [§3](#3-how-many-and-where) has the details and [the bill](#the-bill) has the costs.
 - **A dropped vial or jar of powder is a spill with glass in it, so a person cleans it up.**
   - **Robots:** the robot stops, stays where it is, fences off the spot and calls a person. It never picks up glass and
     never drives through it ([`floor_cleaning.md`](../notes/floor_cleaning.md): "The robot's part is to see the spill,
@@ -80,9 +85,9 @@ fire marshal and a safety professional decide. Prices are list prices seen on 20
 - A jar that falls inside a 10.5 m unit can fall several metres, not one, and its debris can rest on a tray far above
   the floor.
 - More trays at the openings means more glass handed between trays and robots.
-- The containers follow the **work areas**, not the floor area. A 3,000 ft² building has round 11's areas; the
-  machining cell (#367), which stands south of the south row next to the EOS and the Meltio cell, needs about
-  6,000 ft². Until it is built, the cups and plugs are bought in, as chapter 1 already assumes
+- The containers follow the **work areas**, not the floor area. A 3,000 ft² building has round 11's areas. The
+  machining cell (#367) stands south of the south row, in the band the EOS and the Meltio cell take, so it is counted
+  here from 6,000 ft² (ours). Until it is built, the cups and plugs are bought in, as chapter 1 already assumes
   ([`machining.md`](../notes/machining.md)).
 - In a small building the chemical waste station, the powder point and the lab floor share one room. That makes the
   rule "unwanted material stays in the room where it was made" (RMS, in
@@ -92,14 +97,14 @@ fire marshal and a safety professional decide. Prices are list prices seen on 20
 
 | Source | What it is | Where in the lab | How much | Its stream |
 |---|---|---|---|---|
-| **Powder and feedstock jars** | Clear glass, black caps ("Keep them all a normal black lid with transparent glass", [`alloy_print.md`](../notes/alloy_print.md)). Tray O: 489 atomized lots in 125 mL jars. Tray N: 264 feedstock jars of 500 mL, the elements and master alloys (Mg and the Al-Li master alloy among them) ([`tray_plan.md`](../notes/tray_plan.md); README) | Both stores are in Shuttle 2. Jars move by MiR250 + UR10e between the openings, the sieve cell, the Aconity, the doser and packaging | 753 jars, up to 1,506 with more racks. A 125 mL lot holds at most a run's 222 g of 63-250 µm surplus ([`waste.md`](../notes/waste.md)). Ten a day is about 8 times the jar traffic ([`needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#short-answer)) | Broken with powder in it: the **powder-glass can**. Broken and clean (new, or washed): the **Broken Glass box** |
+| **Powder and feedstock jars** | Clear glass, black caps ("Keep them all a normal black lid with transparent glass", [`alloy_print.md`](../notes/alloy_print.md)). Tray O: atomized lots, each run's five sieve fractions in jars of up to 125 mL. Tray N: feedstock jars of up to 500 mL, the elements and master alloys, with lids coloured by element ([`tray_plan.md`](../notes/tray_plan.md); [README](../README.md)). [`waste.md`](../notes/waste.md) names magnesium and an Al-Li master alloy among the lab's metals | Both stores are in Shuttle 2. Jars move by MiR250 + UR10e between the openings, the sieve cell, the Aconity, the doser and packaging | 753 jars in round 11 (489 lots, 264 feedstock), up to 1,506 with more racks. A lot's jar holds one fraction of a 300 g run ([`waste.md`](../notes/waste.md)). Ten a day is about 8 times the jar traffic ([`needs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/needs.md#short-answer)) | Broken with powder in it: the **powder-glass can**. Broken and clean (new, or washed): the **Broken Glass box** |
 | **20 mL vials** | Glass, 61 mm tall and 28 mm across ([`multidoser.md`](../notes/multidoser.md)): the doser's vials on tray B, the CubXL's stock vials (seawater, sulfide stock, 1 M HNO₃) in its 9-vial holder, and the powder-reactivity vial ([`cubxl_corrosion.md`](../notes/cubxl_corrosion.md)) | Trays A and B, at the openings | Not counted in the repo | With powder: the powder-glass can. With seawater, sulfide or acid: chemical waste, at the hood. Never mix the sulfide with the acid ([`waste.md`](../notes/waste.md)) |
 | **Microscope slides** | Glass slides carrying polished coupons into the six OpenFlexure microscopes ([`instruments_char.md`](../notes/instruments_char.md)) | Their tray, at an opening | Not counted | Broken Glass box. The coupon is kept as the record, then scrapped as metal |
 | **Pipette tips (#365)** | Plastic. The CubXL uses 3 new tips a spot and about 17 a night under its tip rule, dropped into a Ø 30 mm tip waste on its deck ([`cubxl_pipettes.md`](../notes/cubxl_pipettes.md), [`cubxl_corrosion.md`](../notes/cubxl_corrosion.md)); the OT-2 uses more for the ICP-MS dilutions | Tray A | Tens a night | **Not sharps.** Ordinary trash if RMS agrees, in a lidded tip box. A tip with visible powder goes in the metal pail |
 | **Glassware at the hood** | Beakers and cylinders for Weck's reagent (made 25 mL at a time), the acid, the seawater ([`waste.md`](../notes/waste.md#solvents-and-chemicals)), and the IPA jars at the EDM's rinse ("clear glass", [`alloy_workflow.md`](../notes/alloy_workflow.md)) | Fume hood, south row; the EDM | Not counted | Empty ("under 3 % left", BYU; 40 CFR 261.7(b)(1)) and broken: the Broken Glass box. With residue: chemical waste |
 | **Blades** | Utility knives at packaging and receiving; razor blades if carbon tape is cut by hand (SEM stubs, [`dal_workflow.md`](../notes/dal_workflow.md)); the BN station's scraper ([`atom_bn.md`](../notes/atom_bn.md)) and tray D's strike-off blade ([`alloy_powder.md`](../notes/alloy_powder.md)), which are kept tools; the needle gripper's four heads of 0.8 mm needles for the crucible insulation ([`atom_crucible.md`](../notes/atom_crucible.md)) | Packaging, the hood, the atomizer cell | A few a month | Blade container. The needle heads are a hazard while the gripper is being serviced: guard them when it is off the arm |
 | **Machining chips (#367)** | About 6.4 kg a day at 67 pairs (1.5 kg Al, 4.9 kg OFE Cu, which comes off in "long tubular chips"), damp with the alcohol lubricant. A conveyor drops them into a bin per metal. People empty the bins and clear the chip jams (0.4 % of Al parts) ([`machining.md`](../notes/machining.md)) | Machining cell | 1.6 t a year at one a day | Scrap, kept clean and separate by metal |
-| **Inserts and tools** | Carbide or PCD inserts, changed weekly for Cu and monthly for Al ([`machining.md`](../notes/machining.md)); drills | Machining cell | About 50 a year (ours) | A small labelled can, then carbide recycling or back to the vendor |
+| **Inserts and tools** | Carbide or PCD inserts, changed weekly for Cu and monthly for Al ([`machining.md`](../notes/machining.md)); drills | Machining cell | 60 or more a year (ours: weekly for Cu, monthly for Al) | A small labelled can, then carbide recycling or back to the vendor |
 | **Wire EDM** | 0.25 mm brass wire, chopped into its bin, 51 kg a year at one a day ([`waste.md`](../notes/waste.md#metal-to-recycle)); cut edges on the sections | Wire EDM | | Brass scrap |
 | **Metallographic prep and testing** | The EDM sections in place of a diamond saw, so there are no cut-off wheels ([`alloy_prep.md`](../notes/alloy_prep.md)). SiC papers and cloths go to the trash; the polishing slurry carries aluminium swarf ([`waste.md`](../notes/waste.md)); broken tensile halves have jagged fracture faces ([`alloy_workflow.md`](../notes/alloy_workflow.md)) | Trays F and E; the Instrons | | Specimens become scrap by family. The only glass here is the etch glassware, which is covered above |
 | **Instruments** | The balance's glass top door (the doser design replaces it with an antistatic plate, [`multidoser.md`](../notes/multidoser.md)) and the XRD's zero-background silicon holder, which is brittle | Doser station, tray D | Rare | Broken Glass box if clean, otherwise the powder-glass can |
@@ -114,8 +119,8 @@ them, and the powder decides how they are cleaned up and where they go.
 | **Clean broken glass** | Glass with no powder and no chemical residue: new jars, washed glassware, slides, empty bottles | Lined cardboard box marked "Broken Glass", benchtop or floor size | A trained person tapes it shut when it is ¾ full and takes it to the **outside dumpster**. Never custodial staff, and never the lab trash | BYU: broken glass in a box marked "Broken Glass" ([`waste.md`](../notes/waste.md#who-picks-it-up-and-how)); OSHA 1910.22(a)(3): walking-working surfaces kept "free of hazards such as sharp or protruding objects" |
 | **Sharps** | Utility knife, razor and scalpel blades, needles | Rigid, puncture-resistant, closable container; a blade bank for utility blades | Closed when ¾ full. **RMS decides the route**: BYU says sharps are "always biohazardous", so ask whether clean blades go through its biohazard stream, the chemical pickup or the trash | BYU's FAQ ([`waste.md`](../notes/waste.md#who-picks-it-up-and-how)); 1910.22(a)(3) |
 | **Glass with powder (new)** | A broken jar or vial with powder, the glass fines swept up with the powder, the cut-resistant gloves used for that cleanup | **1 gal unlined steel can, lid set on, not hammered tight**, one for each alloy family, labelled in words ("Al family alloy powder, lot …, with broken glass") | Carried to the **powder point** and stood beside its family's pail. It leaves with the next RMS pickup, which lists it ([`waste.md`](../notes/waste.md#who-picks-it-up-and-how)) | "Nothing powder-contaminated goes into ordinary trash" (DAL, in [`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees)); the liners' "lid set on but not crimped" rule, so that trace hydrogen vents; glass would cut a liner or a bag |
-| **Glass with chemicals** | Broken vials or glassware that hold seawater, sulfide stock, acid, Weck's reagent or IPA | A rigid container from RMS, one per class, at the chemical waste station | The day-shift person who already consolidates the bottles there ([`waste.md`](../notes/waste.md#the-waste-station-where-waste-waits-and-how-the-arms-and-mirs-move-it)) | Classes kept apart: the acid away from the sulfide, the oxidizer away from IPA ([`waste.md`](../notes/waste.md)) |
-| **Plastic tips and tubes** | CubXL and OT-2 tips, 0.5 mL tubes | A lidded box at the VLM gap; the deck's tip waste is emptied into it when tray A is at the opening | The person, with the trash, if RMS agrees; otherwise collected | [`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees) |
+| **Glass with chemicals** | Broken vials or glassware that hold seawater, sulfide stock, acid, Weck's reagent or IPA | A rigid, labelled container per class at the chemical waste station (RMS supplies containers, [`waste.md`](../notes/waste.md#who-picks-it-up-and-how)) | The day-shift person who already consolidates the bottles there ([`waste.md`](../notes/waste.md#the-waste-station-where-waste-waits-and-how-the-arms-and-mirs-move-it)) | Classes kept apart: the acid away from the sulfide, the oxidizer away from IPA ([`waste.md`](../notes/waste.md)) |
+| **Plastic tips and tubes** | CubXL and OT-2 tips, 0.5 mL tubes | A lidded box at the hood's waste station. The deck's tip waste is emptied into it when tray A is at the opening, 5 m across the aisle | The person, with the trash, if RMS agrees; otherwise collected | [`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees) |
 | **Sharp metal** | Chips by metal; EDM wire; broken tensile halves; used inserts | Chips in a **lidded steel bin per metal**; inserts in a 1 qt can | To scrap recycling by metal and family ([`waste.md`](../notes/waste.md#metal-to-recycle)); inserts to a carbide recycler | Chips handled with a chip hook and gloves, never bare hands, never compressed air (1910.242(b), and never on metal powder); chips damp with alcohol are kept covered (ours; see questions) |
 
 ## 3. How many, and where
@@ -125,19 +130,19 @@ Each station's count is set by where the glass or blades are made, so nothing wa
 
 | Where | What | Why there |
 |---|---|---|
-| **The gap between the Shuttles** (x 1,415-2,215; the B570 on its post at (1,750, -1,150), [`safety.md`](../notes/safety.md#whats-in-the-lab-now)) | A dropped-vial kit on the B570's post, above the extinguisher. A floor-size Broken Glass box and the tip box behind the post | Every jar, vial and slide changes hands at the two openings. The floor in front of the openings stays clear for Kardex's extraction table ([`safety.md`](../notes/safety.md)) |
+| **The gap between the Shuttles** (x 1,415-2,215; the B570 on its post at (1,750, -1,150), [`safety.md`](../notes/safety.md#whats-in-the-lab-now)) | A dropped-vial kit on the B570's post, above the extinguisher. Nothing on the floor | Every jar, vial and slide changes hands at the two openings. The floor in front of them stays clear for Kardex's extraction table ([`safety.md`](../notes/safety.md)), and the B570 leaves 175 and 305 mm on either side in the gap, too little to reach a box behind it. So clean glass from the openings goes 5 m across the aisle to the hood's box |
 | **The powder point** (x -6,220 to -4,505, y -1,222 to 490) | Two 1 gal steel cans, Al and Cu, beside their families' pails, which is where the filled cans wait. The west kit on the fire point's B570 post at (-5,150, -1,400) | The combustible-metal waste waits here ([`waste.md`](../notes/waste.md#the-waste-station-where-waste-waits-and-how-the-arms-and-mirs-move-it)); the kit covers the glovebox, the rePowder and the sieve cell |
 | **The Aconity's post** (the B570 at (5,380, -1,250)) | The east kit | It covers the MIDI, its depowdering box, Shuttle 2's opening and the packaging station, 5.4 m away |
-| **The fume hood** (x 890-2,110, south row) | A benchtop Broken Glass box and a blade container beside the hood. RMS's containers for glass with chemicals go in its cabinets | The etch glassware is here, and so is the chemical waste station |
+| **The fume hood** (x 890-2,110, south row) | East of the hood, in the 1.1 m before the DED: a floor-size Broken Glass box, the tip box and a blade container. RMS's containers for glass with chemicals go in the hood's cabinets | The etch glassware is here, and so is the chemical waste station, where a person already handles waste every day shift ([`waste.md`](../notes/waste.md#the-waste-station-where-waste-waits-and-how-the-arms-and-mirs-move-it)) |
 | **The packaging station** (x 9,006-11,094) | A benchtop Broken Glass box and a blade container | Jars are filled, labelled and packed here; boxes are opened with knives |
 | **Inside the glovebox and the depowdering box** | A 1 qt steel can with a lid and 300 mm tongs in each | Glass inside a box can cut its gloves and breach the inert atmosphere. The pieces stay inside until the box's next planned transfer out |
 | **Machining cell** (x -5,055 to 357; 6,000 ft² and up) | Lidded steel chip bins (one per metal, plus a spare of each), 2 chip hooks, cut-resistant gloves, an insert can and a blade container | Chips, inserts and deburring blades |
 | **Receiving** (6,000 ft² and up) | A floor-size Broken Glass box and a blade container | Deliveries arrive in glass and get opened with knives |
 | **Each MiR250** | Nothing new. The B570 already rides there, and the MiR's payload has 3 kg of margin with a part held ([`out/safety.json`](../out/safety.json)) | The kit stays on the posts |
 
-**Totals.** On round 11's floor (3,000 ft²): 3 Broken Glass boxes, 2 blade containers, 3 kits, 2 standing cans, 2 cans
-inside the enclosures and 1 tip box. At 6,000-10,000 ft²: 4 boxes and 4 blade containers, plus the machining set.
-**Ten a day** (7,500-9,500 ft² of lab floor alone) adds a kit and a box at each further powder cell, by the same rule.
+**Totals.** On round 11's floor (3,000 ft²): 2 Broken Glass boxes, 2 blade containers, 3 kits, 2 standing cans, 2 cans
+inside the enclosures and 1 tip box. At 6,000-10,000 ft²: 3 boxes and 4 blade containers, plus the machining set.
+**Ten a day** (7,500-9,500 ft² of lab floor alone) adds a kit at each further powder cell, by the same rule.
 
 ## 4. When a robot or a VLM drops a glass vial of powder
 
@@ -147,7 +152,7 @@ A 20 mL vial, a 125 mL lot or a 500 mL feedstock jar breaks, and the floor or a 
 - **glass:** shards, and fines mixed into the powder;
 - **combustible metal powder:** Al-family powders are flammable solids that give off flammable gas with water (H228
   and H261, [`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#3-safety-systems-wed-build-in)).
-  Fine aluminium ignites at 3-5 mJ ([`floor_cleaning.md`](../notes/floor_cleaning.md)). Magnesium and the Al-Li master
+  Fine aluminium's minimum ignition energy is 3-5 mJ ([`floor_cleaning.md`](../notes/floor_cleaning.md)). Magnesium and the Al-Li master
   alloy in tray N are worse ([`waste.md`](../notes/waste.md#combustible-metal-fines-liners-filters-lpbf-leftovers-characterization-powder));
 - **sometimes a toxic dust:** for example Cr-bearing alloys, Ni and Cu. That is for the respiratory program
   ([#453](https://github.com/vertical-cloud-lab/byu-vcl/issues/453)).
@@ -189,8 +194,8 @@ Practise once a year on a mock spill of sand and broken plastic (ours). The trai
 
 1. **Notice.**
    - The Robotiq 2F-85 reports whether it holds an object. A lost object in the middle of a move stops the arm.
-   - The MiR250's base cameras ([`base_cameras.md`](../notes/base_cameras.md)) and the bay camera see the floor and the
-     tray.
+   - The MiR250's mast camera sees the arm, the station and what the gripper holds
+     ([`base_cameras.md`](../notes/base_cameras.md)). The bay camera sees the tray at the opening.
 2. **Stop and hold.** The MiR doesn't drive away through the spot: wheels crush glass, spread powder and carry it to
    other trays.
 3. **Fence it off.** The fleet software marks a forbidden zone 1 m round the spot, as unit 3 keeps 1 m from a visible
@@ -269,7 +274,7 @@ gloves for cuts before the next use. The can comes out through the antechamber w
 
 How a jar could fall inside: it isn't seated in its pocket, or it rides too high for its slot. Racks with a pocket for
 each jar ([`multidoser.md`](../notes/multidoser.md): `props.pocket_block`) and Kardex's height check at the opening
-make it rare. Nobody has asked Kardex how rare.
+([README](../README.md)) make it rare. Nobody has asked Kardex how rare.
 
 1. **The unit stops,** on its own fault or by hand. **Don't run trays to shake it loose:** moving trays grind glass
    into the powder, and the column's drives are not rated for metal dust.
@@ -292,8 +297,8 @@ make it rare. Nobody has asked Kardex how rare.
 A wall cabinet or bag, its bottom over 1.15 m so the extinguisher's hose top (1,044 mm,
 [`out/safety.json`](../out/safety.json)) and its clear zone stay free:
 - the procedure on one card;
-- cut-resistant gloves (A4 or higher, two pairs in each size), nitrile gloves, goggles, and the respirators the program
-  names;
+- cut-resistant gloves (A4 or higher, two pairs in each of two sizes), nitrile gloves, goggles, and the respirators
+  the program names;
 - 300 mm plastic tongs;
 - a conductive non-sparking scoop and a natural-bristle brush **for each family**, labelled with the family's colour
   ([`colour_coding.md`](../notes/colour_coding.md)). The lab has already ordered a StaticTec STS1345 ESD brush and
@@ -323,15 +328,15 @@ Not in the kit: paper towels, water, a dustpan for general use, or any vacuum.
 
 | Item | Required or recommended | Count | Location | Rough cost (vendor) | Recurring cost or effort |
 |---|---|---|---|---|---|
-| Broken Glass box, lined (floor size) | **Required at BYU** (glass goes in a box marked "Broken Glass", RMS FAQ in [`waste.md`](../notes/waste.md#who-picks-it-up-and-how)); OSHA 1910.22(a)(3) | 1 (2 from 6,000 ft²) | VLM gap; receiving | $79-85 ([Flinn AP8830](https://www.flinnsci.com/glass-disposal-container-floor-model/ap8830)) | A box every few months; 5 min to tape and carry to the dumpster |
-| Broken Glass box, benchtop | Required at BYU, as above | 2 | Fume hood; packaging | $59-65 ([Flinn AP8829](https://www.flinnsci.com/glass-disposal-container-benchtop-model/ap8829/)); 6 for $79 (Scienceware, [School Specialty](https://www.schoolspecialty.com/scienceware-glass-disposal-box-for-benchtop-model-small-2-mil-thickness-12-lb-cardboard-polypropylene-clear-pack-of-6-581598)) | As above |
+| Broken Glass box, lined (floor size) | **Required at BYU** (glass goes in a box marked "Broken Glass", RMS FAQ in [`waste.md`](../notes/waste.md#who-picks-it-up-and-how)); OSHA 1910.22(a)(3) | 1 (2 from 6,000 ft²) | East of the fume hood; receiving | $79-85 ([Flinn AP8830](https://www.flinnsci.com/glass-disposal-container-floor-model/ap8830)) | A box every few months; 5 min to tape and carry to the dumpster |
+| Broken Glass box, benchtop | Required at BYU, as above | 1 | Packaging | $59-65 ([Flinn AP8829](https://www.flinnsci.com/glass-disposal-container-benchtop-model/ap8829/)); 6 for $79 (Scienceware, [School Specialty](https://www.schoolspecialty.com/scienceware-glass-disposal-box-for-benchtop-model-small-2-mil-thickness-12-lb-cardboard-polypropylene-clear-pack-of-6-581598)) | As above |
 | Blade container (blade bank) | **Required at BYU** (sharps in a sharps container; RMS sets the route); 1910.22(a)(3) | 2 (4 from 6,000 ft²) | Fume hood; packaging; receiving; machining cell | $16 ([Uline H-839](https://www.uline.com/Product/Detail/H-839/Utility-Knives-and-Cutters/Blade-Disposal-Container)); $19 for 1,000 blades ([Uline S-18775](https://www.uline.com/Product/Detail/S-18775/Blades-and-Dispensers/Jumbo-Blade-Disposal-Container)); 1 qt sharps containers $42 for 10 ([Uline S-15307](https://www.uline.com/Product/Detail/S-15307/First-Aid/Sharps-Container-1-Quart)) | One a year each; RMS's route |
 | 1 gal unlined steel can with lid, for glass with powder | Recommended (ours; "nothing powder-contaminated" in the trash, DAL; glass cuts liners) | 2 standing + 2 in each kit, so 8, and a carton in stock | Powder point; kits | $156 for 34 ([Uline S-7342](https://uline.com/product/detail/S-7342)), about $4.60 each | Used per drop; leaves with RMS's pickup |
-| Dropped-vial kit (contents in [§4](#the-kit-one-per-powder-area-on-the-b570s-post-above-it)) | The tools are **required** for any combustible-metal spill (NFPA 484 11.5.1); the kit is recommended (ours); "spill kits" ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#chemicals)) | 3 (+1 per added powder cell) | B570 posts: fire point (-5,150, -1,400), VLM gap (1,750, -1,150), Aconity (5,380, -1,250) | About $150-250 each (ours: the parts in this table, a wall cabinet, cones and the family scoops) | Monthly look, with the extinguisher's monthly check (1910.157(e)(2)); restock after each use |
-| Cut-resistant gloves, ANSI/ISEA 105 A4+ | **Required** where cuts are a hazard: 1910.132(d) hazard assessment and 1910.138(a) | 12 pairs per kit; 12 at the machining cell, packaging and receiving | Kits; machining; packaging | $11.69 a pair ([BDG on Zoro](https://www.zoro.com/bdg-cut-resistant-coated-gloves-cut-level-a4-nitrile-sandy-s-1-pr-99-1-9778-7-k/i/G201843748/)) to $28.55 ([Ansell 97-505](https://www.zoro.com/ansell-cut-resistant-coated-gloves-a4-cut-level-nitrile-s-1-pr-97-505/i/G0063752/)) | About a pair a month per person handling chips or blades; powder-soiled pairs go to the can |
+| Dropped-vial kit (contents in [§4](#the-kit-one-per-powder-area-on-the-b570s-post-above-it)) | The tools are **required** for any combustible-metal spill (NFPA 484 11.5.1); the kit is recommended (ours); "spill kits" ([`zoning-and-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/13e3002/facility/zoning-and-safety.md#chemicals)) | 3 (+1 per added powder cell) | B570 posts: fire point (-5,150, -1,400), VLM gap (1,750, -1,150), Aconity (5,380, -1,250) | About $150-300 each (ours: a wall cabinet, cones, tape and sign, a scoop and brush per family, a flashlight, bags, labels; the gloves, cans and tongs are in their own rows) | Monthly look, with the extinguisher's monthly check (1910.157(e)(2)); restock after each use |
+| Cut-resistant gloves, ANSI/ISEA 105 A4+ | **Required** where cuts are a hazard: 1910.132(d) hazard assessment and 1910.138(a) | 4 pairs per kit (two sizes) and a box of 12 at packaging; from 6,000 ft², a box of 12 each at the machining cell and receiving | Kits; packaging; machining; receiving | $11.69 a pair ([BDG on Zoro](https://www.zoro.com/bdg-cut-resistant-coated-gloves-cut-level-a4-nitrile-sandy-s-1-pr-99-1-9778-7-k/i/G201843748/)) to $28.55 ([Ansell 97-505](https://www.zoro.com/ansell-cut-resistant-coated-gloves-a4-cut-level-nitrile-s-1-pr-97-505/i/G0063752/)) | About a pair a month per person handling chips or blades; powder-soiled pairs go to the can |
 | Plastic tongs, 300 mm | Recommended, as 1910.1030(d)(4)(ii)(D)'s method | 1 per kit + 1 in each enclosure = 5 | Kits; glovebox; depowdering box | About $10-20 each (lab suppliers; not priced here) | None |
 | 1 qt steel can with lid, inside each enclosure | Recommended (ours: glass cuts glovebox gloves) | 2 | Floor glovebox; MIDI depowdering box | A few dollars ([Uline S-7343](https://www.uline.com/Product/Detail/S-7343/Hazardous-Materials-Packaging/Unlined-Metal-Paint-Can-with-Lid-1-Quart)) | Out with the box's next transfer |
-| Lidded tip box | Recommended (tips aren't sharps, but they pierce bags; [`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees)) | 1 | VLM gap | A benchtop glass box serves, $59-65 (Flinn, above) | Emptied with the trash, if RMS agrees |
+| Lidded tip box | Recommended (tips aren't sharps, but they pierce bags; [`waste.md`](../notes/waste.md#ordinary-trash-if-risk-management-agrees)) | 1 | East of the fume hood | A benchtop glass box serves, $59-65 (Flinn, above) | Emptied with the trash, if RMS agrees |
 | Lidded steel chip bins, one per metal plus a spare of each | Recommended (ours; chips damp with alcohol; NFPA 484's machining and storage text to be checked) | 4 | Machining cell | $24 each, sold by 5 ([Uline S-7344](https://www.uline.com/Product/Detail/S-7344/Hazardous-Materials-Packaging/Steel-Pail-with-Lid-5-Gallon), the powder point's pail) | Emptied daily or so (6.4 kg of chips a day at 67 pairs, [`machining.md`](../notes/machining.md)) |
 | Chip hooks | **Required in effect:** no compressed air (1910.242(b)) and no hands; guarding against flying chips (1910.212(a)(1)) | 2 | Machining cell | $30-45 ([Penn Tool CP450/CP660](https://penntoolco.com/precise-chip-removal-tools)) | None |
 | Used-insert can, labelled | Recommended (ours) | 1 | Machining cell | A few dollars (Uline S-7343, above) | Sent to a carbide recycler a few times a year; carbide scrap pays |
@@ -341,8 +346,8 @@ Not in the kit: paper towels, water, a dustpan for general use, or any vacuum.
 | Training and a yearly drill | **Required:** 1910.132(f), 1910.157(g), 1910.1200(h) | Everyone allowed to clean up | | Staff time | About 1 h per person a year, plus the drill |
 | Inside-a-VLM procedure | Recommended; lockout under 1910.147 (#455) | Every Shuttle | Shuttles | Kardex service rates (quote) | Only after a drop |
 
-**Roughly:** about $1,000-1,500 for round 11's floor, and about $500 more for the machining cell and receiving.
-Coated jars add about $5,000-6,000 if all 753 are bought coated.
+**Roughly:** about $1,500 for round 11's floor, and about $600 more for the machining cell and receiving (ours, from the
+rows above). Coated jars cost about $4,500-6,000 for all 753; plain jars cost less, and the difference wasn't priced.
 
 ## Questions for a safety professional or the fire marshal
 
