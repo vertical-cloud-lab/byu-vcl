@@ -1060,7 +1060,7 @@ Elements and ranges (Al, Si, Cu, Ni, Fe, Mg, Li, Ce) **[to confirm]**; volume (h
 ## 22. Guardian Equipment: showers, eyewashes, mixing valves, drench hoses, flow alarms
 
 ### 1. What we'd buy
-- **Three plumbed G1902 combination shower and eyewash units** (stainless bowl, with their signs): the fume hood's (in PR #318's bill), the east end's at the ICP-MS spot, and a new one at the west end against rack W, so no work point crosses the MiR aisle to reach water. List $967.75 each at Webstaurant (Global Industrial $1,025.81): **$2,903**.
+- **Three plumbed G1902 combination shower and eyewash units** (stainless bowl, with their signs): the fume hood's and the east end's at the ICP-MS spot (both in PR #318's bill; the combined bill builds the east end's whether or not the ICP-MS station is), and a new one at the west end against rack W, so no work point crosses the MiR aisle to reach water. List $967.75 each at Webstaurant (Global Industrial $1,025.81): **$2,903**.
 - **Three G6040 thermostatic mixing valves** in cabinets, one per G1902 (list $1,073.04 each, **$3,219**). The G3800LF that `notes/safety.md` first drew is discontinued; the G6040 is its successor.
 - **Three AP275-705 flow alarms** (1-1/4 in flow switch, strobe, 100 dB horn, contacts) so a person under a shower at night is noticed (list $1,941 each, **$5,822**).
 - **Two G5022 two-head deck drench hoses**, one on each hand-wash sink ($450 each published at Global Industrial, **$900**), on **two G6020 mixing valves** (list $583 each, **$1,166**).
