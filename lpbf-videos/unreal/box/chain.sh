@@ -50,9 +50,11 @@ done
 stamp() { date -u +%H:%M:%S; }
 say() { echo "[$(stamp)] chain${LANE:+[$LANE]}: $*"; }
 publish() {
-  bash "$HERE/status.sh" 6 >"$PUB/status.txt.new" 2>&1
-  { echo "--- chain.log"; tail -n 12 "$LOGS/chain.log" 2>/dev/null | cut -c1-300; } >>"$PUB/status.txt.new"
-  mv -f "$PUB/status.txt.new" "$PUB/status.txt"
+  # a temporary file of this chain's own: two lanes writing one file cut each other's status short (2026-12-01)
+  local tmp="$PUB/.status.$$"
+  bash "$HERE/status.sh" 6 >"$tmp" 2>&1
+  { echo "--- chain.log"; tail -n 12 "$LOGS/chain.log" 2>/dev/null | cut -c1-300; } >>"$tmp"
+  mv -f "$tmp" "$PUB/status.txt"
   cp -f "$OUT/timing.tsv" "$PUB/timing.tsv" 2>/dev/null || true
 }
 timing() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5" >>"$OUT/timing.tsv"; }   # step name start end exit
