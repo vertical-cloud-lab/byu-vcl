@@ -7,14 +7,17 @@ on the deck, held by a holder that isn't under it. On 2026-11-20: *"can you chan
 for the stirrers to sit side by side? There is nothing under the deck right now, and there plenty of
 clearance for the stir module."*
 
-**Status: built once, and a v2 frame is drawn.** Two frames and two collars were printed in PLA on
+**Status: built once; two v2 modules printed, not yet built.** Two frames and two collars were printed in PLA on
 the H2D on 2026-11-20 ([record](../print/2026-11-20-h2d-under-deck/README.md)). The frames were
 printed without their 0.5 mm pads, so they need four 0.5 mm M3 washers (see [the parts](#the-parts)).
 **First stir test, 2026-11-24** ([record](../../../cubos/results/stir_under_deck_20261124/README.md)):
 once turning, it held 600 rpm through CubOS and reached 870–1080 rpm, but hands-off it started
 from rest only once in nine tries, and barely moved with the vial out. The record lists what to
 check on the drive. For the next modules, the frame has a
-[v2](#v2-of-the-frame-2026-11-24-the-hall-sensors-hole-the-cable-a-wider-bore), not printed yet.
+[v2](#v2-of-the-frame-2026-11-24-the-hall-sensors-hole-the-cable-a-wider-bore). The printed parts of
+two v2 modules (two each of `frame_v2`, the 11-04 `base_compact`, `collar` and `magnet_carrier`) were
+printed in black PLA on the A1 mini on 2026-11-30, with supports under the collars only
+([record](../print/2026-11-30-a1mini-under-deck-v2/README.md)).
 The magnet numbers come from the same model as
 [`../analysis/coupling_vs_height.py`](../analysis/coupling_vs_height.py), calibrated on the same
 observations. The first version, at commit `c549ed6`, reached into the far half of each slot. Its
@@ -115,7 +118,8 @@ The order changes, because the sensor goes on the board first:
    touches nothing.
 7. **Under the deck**, as before: the collar from the top and two M3 × 12 clamp screws.
 
-**Not done:** v2 isn't printed or test-fitted, and its Hall numbers are the model's, not measured.
+**Not done:** v2 was printed on 2026-11-30 ([record](../print/2026-11-30-a1mini-under-deck-v2/README.md))
+but isn't assembled or test-fitted yet, and its Hall numbers are the model's, not measured.
 
 ![Six modules on the slot grid, from above, to scale](../img/under_deck_side_by_side_plan.png)
 
