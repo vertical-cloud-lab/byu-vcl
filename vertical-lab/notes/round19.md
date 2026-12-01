@@ -53,7 +53,9 @@ same `lab_props.rects`; `VLAB_LAB_PROPS=0` gives the old floor):
 The props cost the arm-less robots most at the MIDI (99 to 88 % of its zone for the disc), the glovebox (100 to 81 %),
 the DED (99 to 91 %) and the EOS (94 to 89 %), where Class D posts, kit boards and ESD stands stand inside the zones;
 unit 3's arm still reaches all of them, which is the case `notes/floor_cleaning.md` makes for option C. The narration
-line over the night pass now says fifty-one spots and forty minutes.
+line over the night pass now says fifty-one spots and forty minutes. Also re-run on it: `floor_day.py` (a weekday of
+unit 3's passes; the nightly sweep is 40 min in the model, was 43), and `floor_clean_still.py`'s two stills and short
+squeegee clip, which aren't in the long-form (0 of 132 frames in collision).
 
 ### Renders
 
