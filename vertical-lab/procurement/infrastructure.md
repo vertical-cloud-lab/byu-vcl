@@ -27,7 +27,7 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
   **sound level at 1 m**, and the drafts for the loud machines (the VLMs, the compressor, the chiller, the
   collector) ask it outright (`safety/exposure-monitoring.md` §4).
 - Specs are the maker's published figures where cited, and the model's numbers (`vertical-lab/notes/`) where it says so.
-- **Safety batch (sections 22-41, 2026-12-01).** Items, counts, prices and links come from the safety docs merged into PR #318 (`vertical-lab/safety/*.md`, their `placements/*.tsv`, `notes/point_of_use.md` and `notes/safety.md`). Their prices were read on vendor or reseller pages, or only in search snippets (marked), on 2026-12-01; *ours* marks the docs' own estimates. **No maker contact was looked up for these sections**: a contact is **to find** unless this pack already verified the seller (Uline §19, Airgas §11, Labconco §12). Counts are for #318's two Shuttles in a 3,000 ft² building unless a row says "3,000 / 6,000 / 10,000 ft²". Nothing was sent.
+- **Safety batch (sections 22-41, 2026-12-01).** Items, counts, prices and links come from the safety docs merged into PR #318 (`vertical-lab/safety/*.md`, their `placements/*.tsv`, `notes/point_of_use.md` and `notes/safety.md`). Their prices were read on vendor or reseller pages, or only in search snippets (marked), on 2026-12-01; *ours* marks the docs' own estimates. **No maker contact was looked up for these sections**: a contact is **to find** unless this pack already verified the seller (Uline §19, Airgas §11, Labconco §12). Counts are for #318's two Shuttles in a 3,000 ft² building unless a row says "3,000 / 6,000 / 10,000 ft²". Where the docs disagreed or left a count open, the count is the **combined bill's** (`safety/README.md` and `safety/out/bill.json`, 2026-12-01, "One count and one spot"), and the text says so. Nothing was sent.
 
 ## Contents
 
@@ -55,22 +55,22 @@ The machine-readable list is [`infrastructure.csv`](infrastructure.csv). The bui
 | 20 | Powder jars, grounded racks, gasketed cans | hundreds | no |
 | 21 | BYU Spectroscopic Facility (Agilent 8900 ICP-MS/MS) | service | yes |
 | 22 | Guardian Equipment: showers, eyewashes, mixing valves, drench hoses | 3 showers, 2 hoses, valves | no |
-| 23 | Amerex: Class D and ABC extinguishers, and their service | 9 + 2 wheeled + 3-4 ABC | no |
-| 24 | PureAire: oxygen monitors, an MPS hydrogen head | 8 (+1) | no |
+| 23 | Amerex: Class D and ABC extinguishers, and their service | 9 + 2 wheeled + 4 ABC | no |
+| 24 | PureAire: oxygen monitors, an MPS hydrogen head | 8 + 1 | no |
 | 25 | Hydrogen and leak detection: CTI, ACI, Honeywell, Macurco, RLE, ASCO | 6-11 heads, 1 controller | no |
 | 26 | Justrite: cabinets, safety cans, cylinder brackets | 2 cabinets, 9 trays, 12 brackets | no |
 | 27 | Master Lock and Brady: lockout, labels, spill kits, tape | 2 stations, 50 locks | no |
 | 28 | Electrical safety hardware and the arc-flash study | 1 study, 12 tray switches | no |
 | 29 | 3M: respirators, PAPR, fall protection | 3 wearers, 1 PAPR, 2 harnesses | no |
-| 30 | AirGradient monitors and a rented TSI DustTrak | 23 + 4 (+1) | no |
+| 30 | AirGradient monitors and a rented TSI DustTrak | 27 + 1 outdoor | no |
 | 31 | Dust collection: Diversitech, Ruwac, Fike/RICO, Labconco XPert (Stäubli: none) | 1 collector | no |
 | 32 | Static control and bonding: McMaster-Carr, DENIOS, Newson Gale, Desco and others | 12 bars, 5 leads, floor | no |
 | 33 | Aerial lift rental and fall-protection training | rent 2 weeks a year | no |
 | 34 | Gas-cylinder hardware: Matheson, Saf-T-Cart, Harper, Victor, Accuform | 2 manifolds, 1 valve | no |
-| 35 | Hand-wash sinks and tempered water | 1-3 sinks, 1 heater | no |
+| 35 | Hand-wash sinks and tempered water | 2 sinks (1-3 by building), 1 heater | no |
 | 36 | Lab-safe fridge and break-room items | 1 | no |
 | 37 | Egress, fire alarm, e-stops and emergency information | building-dependent | no |
-| 38 | First aid, burn care, AED, hot-work blankets | 4-6 posts | no |
+| 38 | First aid, burn care, AED, hot-work blankets | 6 posts | no |
 | 39 | Spill, sharps, PPE, gowning, visitor and sign supplies | many | no |
 | 40 | Chemical inventory, SDS stations, labels, hood checks | 1-3 stations | no |
 | 41 | Services: CIH survey, lab analyses, clinics, training | service | no |
@@ -731,7 +731,7 @@ service after install: certification (ASHRAE 110 test) and PM; consumables (filt
 **Safety batch (2026-12-01):**
 - **Acid cabinet under the hood:** Protector acid storage cabinet **9901000**, two doors, manual close, **$2,493** (Core & Main, search snippet), acid waste only; the solvent cabinet beside it is about $2,500 (*ours*). Both are in #371's waste-station design and vent into the hood's exhaust if the fire marshal agrees.
 - **A ducted 3 ft XPert Filtered Balance System** for weighing powder by hand in the powder room: from **USD 8,040** at Fisher (search snippet; the recirculating 3 ft System is about USD 10,320, and must not be used for aluminium). Face velocity 60-80 fpm, alarm below 50 fpm (Labconco's figures, as `exhausted-enclosures-combitac-exhaust.md` cites them).
-- **An airflow monitor on each ducted hood** (three), alarmed locally and to the dashboard: usually a factory option; the retrofit priced in the docs is a Dwyer 670 at $1,205 (section 40). Hood tests: ASHRAE 110 as installed, then face velocity and smoke yearly ($200-500 a hood a year, one vendor's figure).
+- **An airflow monitor on this hood**, alarmed locally and to the dashboard, and on two more ducted hoods only if the ICP-MS station and the BN coating hood are built (the combined bill cut the doc's three to one now): usually a factory option; the retrofit priced in the docs is a Dwyer 670 at $1,205 (section 40). Hood tests: ASHRAE 110 as installed, then face velocity and smoke yearly ($200-500 a hood a year, one vendor's figure), on this hood and tray M's ductless hood now.
 
 ### 5. Intake
 Hood use: acids, solvents, IPA; **no HF**, no perchloric; ducted exhaust **[to confirm routing and capacity]**; floor load; ceiling height 2581 mm hood fits; compliance with ANSI/AIHA Z9.5 **[to confirm]**.
@@ -745,7 +745,7 @@ Hood use: acids, solvents, IPA; **no HF**, no perchloric; ducted exhaust **[to c
 > Please quote a 4 ft Protector XStream with the 18 in sash stop, a base cabinet (acid or flammable), a sash-position sensor and a motorised sash if available, and a blower. Please give the exhaust flow and static pressure,
 > the BMS interface, and the ASHRAE 110 certification, PM schedule, spares and a service contract in Utah.
 >
-> For our safety plan, please also quote a Protector acid storage cabinet 9901000 for under the hood, a ducted 3 ft XPert Filtered Balance System (for weighing aluminium powder, so not the recirculating one), and an airflow monitor with an alarm output on each of three ducted hoods. [name, email **[to confirm]**]
+> For our safety plan, please also quote a Protector acid storage cabinet 9901000 for under the hood, a ducted 3 ft XPert Filtered Balance System (for weighing aluminium powder, so not the recirculating one), and an airflow monitor with an alarm output on this hood (and on two more ducted hoods later, if we build them). [name, email **[to confirm]**]
 
 ### 7. Sources
 [Labconco contact page](https://www.labconco.com/contact) and [US & Canada sales](https://www.labconco.com/sales/us-and-canada-sales) (runner, 2026-11-07); [product page](https://www.labconco.com/p/protector-xstream-laboratory-hoods) as cited in `notes/instruments_r7.md`.
@@ -1061,7 +1061,7 @@ Elements and ranges (Al, Si, Cu, Ni, Fe, Mg, Li, Ce) **[to confirm]**; volume (h
 - **Three AP275-705 flow alarms** (1-1/4 in flow switch, strobe, 100 dB horn, contacts) so a person under a shower at night is noticed (list $1,941 each, **$5,822**).
 - **Two G5022 two-head deck drench hoses**, one on each hand-wash sink ($450 each published at Global Industrial, **$900**), on **two G6020 mixing valves** (list $583 each, **$1,166**).
 - **One G5025 wall drench hose with squeeze valve** as the burn-cooling hand spray on the fume hood's shower column (list **$246.97**), on its own cold feed with a vacuum breaker; the plumber's tee is $500-1,500 (*ours*). Not an ANSI Z358.1 device.
-- **Options:** a G1805 deck-mounted eyewash on sink S2 ($325-456, snippet; 6,000 and 10,000 ft² only); a G1760 pedestal eye/face wash ($502) instead of the west G1902; a self-contained G1540 ($324) or Honeywell Pure Flow 1000 ($675) only if a drain or supply can't reach the west end.
+- **Options:** a G1805 deck-mounted eyewash on sink S2 ($325-456, snippet; 6,000 and 10,000 ft² only; not added in the combined bill, decision 8, since the drench hoses stay); a G1760 pedestal eye/face wash ($502) instead of the west G1902; a self-contained G1540 ($324) or Honeywell Pure Flow 1000 ($675) only if a drain or supply can't reach the west end.
 - **Role:** ANSI/ISEA Z358.1-2014 (R2020): reached within 10 s, immediately adjacent to the strong caustic (Weck's) at the hood and the acids at the ICP-MS hood (`notes/point_of_use.md` §1.2-§1.3).
 - **Model check (2026-12-01):** not checked for #331. The G1902's spec sheet (rev. 0615) says it is tested to ANSI Z358.1-2014; Guardian says its faucet-mounted G1100 does not meet Z358.1 as an eyewash, which is why the G1805 or G5022 is used on sinks.
 
@@ -1096,7 +1096,7 @@ The G6040's flow at three units; the AP275-705's contacts into the on-call alarm
 - **Two 811 vehicle brackets** for the MiR units ($79.95, Fire Supply Depot), each with an adapter plate (about $60, *ours*).
 - **Two 680R** 150 lb wheeled Class D units (P/N 10897) at the atomizer and the EOS: **$11,541** each (Tiger Medical's sale price; list $16,589.79; All Security Equipment $10,932; up to $22,573). EHS to confirm they are wanted.
 - **Two 50 lb Super D pails** (Brooks 50DPAIL, about **$519**, absupply.net) and metal scoops (Safety Emporium 09461, price not found).
-- **Three B456** 10 lb ABC units with 801 brackets on the racking (**$92.99**, Webstaurant; in PR #318's bill), and **a fourth** within 20 ft of the MiR chargers if the fire marshal treats a MiR250 as a powered industrial truck (IFC §309.5; candidate x −2300, y −12150, `electrical-safety.md` §5).
+- **Three B456** 10 lb ABC units with 801 brackets on the racking (**$92.99**, Webstaurant; in PR #318's bill), and **a fourth** within 20 ft of the MiR chargers (IFC §309.5): the combined bill puts it on the fume hood's back, 2.6-4.3 m from the three chargers, since `electrical-safety.md` §5's spot (x −2300, y −12150) was a dead end behind the machining cell.
 - Posts, signs, flag signs and tape are *ours* (about $150, $20, $35 and $30 each). In all about **$34,500** for the Class D set and **$444** for the ABC units (`notes/safety.md`).
 - **Service:** monthly checks; an annual service by a contractor (BYU Risk Management doesn't service Class D; the College's industrial hygienist suggested **Associated Fire Protection, Salt Lake City**); 6-year maintenance and 12-year hydrostatic test; recharge after any use.
 - **Model check (2026-12-01):** not checked for #331. `notes/safety.md` corrected an earlier B402 (a 5 lb unit) to the B456.
@@ -1111,11 +1111,11 @@ Amerex: **to find**. Resellers in the docs: Grainger, Fire Supply Depot, Tiger M
 Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a B570 ride vertical in an 811 on a MiR250 that accelerates at 0.3 m/s² and turns on the spot? The 680R's real cylinder sizes. Who services wheeled and Class D units in Utah, and at what price a unit a year.
 
 ### 5. Intake
-9 Class D + 2 wheeled + 3-4 ABC; two units ride mobile robots; aluminium and copper alloy powders; no water, no CO₂ on the powder.
+9 Class D + 2 wheeled + 4 ABC; two units ride mobile robots; aluminium and copper alloy powders; no water, no CO₂ on the powder.
 
 ### 6. Draft email
 > **To:** Amerex (contact **[to find]**), copy Associated Fire Protection (Salt Lake City)
-> **Subject:** Class D for aluminium powder: 9 × B570, 2 × 680R, 2 × 811, 3-4 × B456, and annual service, BYU
+> **Subject:** Class D for aluminium powder: 9 × B570, 2 × 680R, 2 × 811, 4 × B456, and annual service, BYU
 >
 > Hello, please quote nine B570s, two 680Rs, two 811 brackets, two 50 lb Super D pails and four B456s, academic price, and an annual service price in Utah. Is Super D listed for aluminium powder, and may a B570 ride vertical in an 811 on a mobile robot? [name, email **[to confirm]**]
 
@@ -1128,7 +1128,7 @@ Is Super D (or Ansul's Met-L-X or Lith-X) **listed for aluminium powder**? May a
 
 ### 1. What we'd buy
 - **Eight 99028 O₂ deficiency monitors with remote sensors** (zirconium oxide, 0-25 % O₂, alarms at 19.5 % and 18.0 %), each with a **42002 horn/strobe**, a post and a CAUTION sign: the gas manifold, glovebox, rePowder, MIDI, DED, EOS, the ICP-MS dewar, and the N₂ generator. **$2,375** each ($2,375-2,755; **$2,255** on PureAire's page on 2026-12-01) and **$220** a strobe ($220-315). In PR #318's bill; about $26,100 with the showers and ABC units (`notes/safety.md`). In the 6,000 and 10,000 ft² layouts the manifold's unit moves to the plant room with the gas bank (0 new).
-- **One more, inside Shuttle 2** at its service door, only if helium rides on tray M: about **$2,500** with its horn and strobe (`gas-cylinders.md` §5).
+- **One more, inside Shuttle 2** at its service door, since tray M carries the XRF's helium (the combined bill, decision 12): about **$2,500** with its horn and strobe (`gas-cylinders.md` §5).
 - **Option: MPS hydrogen heads (98001)** for the roof deck, **$2,765** each, if MPS is chosen over catalytic beads (section 25): 4-5 / 6-7 / 8-9 heads for 3,000 / 6,000 / 10,000 ft², $2,500-4,500 each installed (*ours*).
 - **Model check (2026-12-01):** not checked for #331.
 
@@ -1163,7 +1163,7 @@ All **recommended**, none found to be required (the fire marshal may require it 
 - **Shuttle-top ppm heads, 2:** CTI **GG-H2-EC-1000** (0-1,000 ppm, $1,249, snippet; a new cell $444) or ACI **Q5-H2-1000P-O-X** with Modbus ($1,700, snippet). About $1,800-2,500 each installed.
 - **For the 13-unit array only:** a Honeywell **VESDA Sensepoint XCL** with the XCL-LB-H2 cartridge on short sample pipes (quote only; about $10,000-20,000 if it shares the smoke detection's pipes, *ours*). It replaced the discontinued VESDA ECO.
 - **One controller:** Macurco **DVP-120M** (12 analog and 87 Modbus inputs, 3 relays, **$1,913**) or Honeywell **Touchpoint Plus** with battery backup ($4,404, snippet); $4,000-8,000 installed with relay modules and programming.
-- **4-6 amber horn/strobes**, Macurco **HS-A** ($203, snippet), signs about $20; an **entrance monitor**, CTI **EM2-24** ($993, snippet).
+- **4 amber horn/strobes**, 2 on the floor at racks W and E and 2 outside the exits (the combined bill; the doc said 4-6), Macurco **HS-A** ($203, snippet), signs about $20; an **entrance monitor**, CTI **EM2-24** ($993, snippet).
 - **Leak sensors:** RLE **LD310** controllers ($267-312, snippet) and **SC-50** cable ($531 for 50 ft, snippet): a cable and a spot per Shuttle, a spot under each chiller (about 6 on #318's floor); $800-1,200 per Shuttle installed.
 - **Four normally closed valves** on the Shuttles' chilled water, ASCO **Redhat 8210G004LF**, 1 in, 24 VDC ($314, snippet; $600-900 each installed).
 - **Calibration gas:** Portagas 2 % H₂ in air (50 % of the LEL), 100 L, **$158**, with a 0.5 L/min regulator, **$136**; Sensidyne 500 ppm H₂, 103 L, **$271**; 1-2 cylinders a year.
@@ -1187,7 +1187,7 @@ A 36 ft high bay, two 9.15 m Shuttles (13 of 10.5 m in PR #344's array) holding 
 > **To:** a gas-detection distributor for CTI, ACI and Macurco **[to find]**
 > **Subject:** Budgetary quote: hydrogen detection at a 36 ft roof and inside two storage lifts, with leak interlocks, BYU
 >
-> Hello, please quote 6 roof-deck %LEL hydrogen heads, 2 ppm heads, a controller with relays and Modbus, 6 amber horn/strobes, an entrance monitor, leak sensing for two units and calibration gas, installed if you install. Please give listings, the PM schedule (calibration intervals, and remote calibration at 36 ft), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
+> Hello, please quote 6 roof-deck %LEL hydrogen heads, 2 ppm heads, a controller with relays and Modbus, 4 amber horn/strobes, an entrance monitor, leak sensing for two units and calibration gas, installed if you install. Please give listings, the PM schedule (calibration intervals, and remote calibration at 36 ft), spare sensors with prices, a service-contract price and the response time to Provo. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01 in the docs)
 `safety/hydrogen-detection.md` "What to buy and do" links each item: [CTI GG-LEL2-H2](https://www.keepsupply.com/cti-gg-lel2-h2-gas-sensor-hydrogen-0-100-lel-4-20-ma-output-explosion-proof-housing), [ACI Q5-H2-100L-0-X](https://www.kele.com/product/gas-and-specialty-sensors/toxic-combustible/aci/q5h2100l0x), [CTI GG-H2-EC-1000](https://www.keepsupply.com/gg-h2-ec-1000-cti-gas-sensor-hydrogen-0-1-000-ppm-electrochemical-4-20-ma-output), [VESDA Sensepoint XCL](https://buildings.honeywell.com/gb/en/products/by-category/sensors/air-quality-sensors/vesda-sensepoint-xcl-xrl-replacement-h2-gas-sensor), [Macurco DVP-120M](https://buildingcontrolsgroup.com/products/dvp-120m), [Macurco HS-A](https://www.kele.com/product/gas-and-specialty-sensors/gas-accessories/macurco/hs-a), [CTI EM2-24](https://www.keepsupply.com/em2-24-calibration-technologies-gas-detection-entrance-monitor-lcd-24vdc-does-not-include-sensor-or-power-supply), [RLE LD310](https://www.kele.com/product/leak/leak-detection/rle-technologies/ld310), [ASCO 8210G004LF](https://zoro.com/redhat-24v-dc-brass-solenoid-valve-normally-closed-1-in-pipe-size-8210g004lf-24dc/i/G7718691), [Portagas](https://www.gasdetectorsusa.com/GDUSA/Product.asp?pid=2453), [Sensidyne](https://sensidyne.com/shop/hydrogen-h2-500-ppm-in-air-103-sl/); `gas-cylinders.md` §7: [Macurco HD-11](https://absupply.net/macurco-hd11-hydrogen-gas-detector.aspx).
@@ -1234,7 +1234,7 @@ IPA under about 20 L on site, mL-scale acids, Weck's reagent (an oxidizer), a 5 
 ### 1. What we'd buy
 **Master Lock** (lockout, `lockout-tagout.md` §8): two covered ten-lock **1483BP410** stations with ten padlocks ($321 each, snippet); **50 red 410RED** personal padlocks, 20 of which come with the stations ($19.64 list; about $590 for 30); **10 keyed-alike** operations locks in a third colour (about $200); two **498A** group lockout boxes ($56.49, snippet); twelve **420** hasps ($7.20 list); 24 **493B** breaker lock-offs ($8-11, snippet; check the fit once the panels are chosen); ten **S3068** universal valve lockouts ($55.55 list), plus those on the P2 isolation boards; ten **487** plug lockouts ($19.04 list), one large enough for the rePowder's 32 A plugs; four **S3910** cylinder-valve lockouts ($23.39, snippet); 120 **497A** tags with 50 lb ties ($15.15 for 12, snippet). The stations, locks, devices and testers come to about **$4,000** (*ours*).
 
-**Brady:** **121104** arc-flash labels, 4 × 6 in, for 16 points (18 with the EOS and Meltio cell; 26 more with a 13-unit array), $2.76-3.15 each in packs of 5 (Zoro); small warning labels on the 14 dock contactor boxes (about $3); an electrical lockout kit **153669/153670** ($65-116); six **65645** pneumatic quick-disconnect lockouts (about $111 for six, snippet); two **SKH-20** 20 gal chemical spill kits ($269.99, snippet; neutralizer not priced); **45233** "No food or drink to be stored in this refrigerator" labels ($31.79 for 100); **104371** 4 in floor tape for the exits' keep-clear zones (1 / 2 / 2 rolls, about $94); and an **M611** portable label printer kit for GHS labels on bottles, racks and cylinders ($1,089.99, CDW), or a Zebra ZD421t (section 40).
+**Brady:** **121104** arc-flash labels, 4 × 6 in, for 16 points (18 with the EOS and Meltio cell; 26 more with a 13-unit array), $2.76-3.15 each in packs of 5 (Zoro); small warning labels on the 14 dock contactor boxes (about $3); an electrical lockout kit **153669/153670** ($65-116; dropped in the combined bill, since the two lockout stations cover it); six **65645** pneumatic quick-disconnect lockouts (about $111 for six, snippet); **SKH-20** 20 gal chemical spill kits ($269.99, snippet; neutralizer not priced): none on #318's floor, where the combined bill makes the hood's KIT311 (section 39) the kit between the cabinets, and one only with the ICP-MS station; **45233** "No food or drink to be stored in this refrigerator" labels ($31.79 for 100); **104371** 4 in floor tape for the exits' keep-clear zones (1 / 2 / 2 rolls, about $94); and an **M611** portable label printer kit for GHS labels on bottles, racks and cylinders ($1,089.99, CDW), or a Zebra ZD421t (section 40).
 - **Model check (2026-12-01):** not checked for #331.
 
 ### 2. Specs
@@ -1334,7 +1334,7 @@ Academic pricing at Uline or a 3M distributor; the TR-800's lead time; whether B
 ## 30. AirGradient monitors, and a TSI DustTrak to calibrate them (rented)
 
 ### 1. What we'd buy
-- **AirGradient ONE (I-9PSL), assembled, $230:** the **23** already in #318's bill (12 powered trays, 11 floor stations; $5,290); **3 more** (2 at 3,000 ft²) at the machining cell, outside the powder-room door and on the clean side of the lab door ($690); and **1 in the powder room** to log RH (`powder-grounding-bonding.md` §8), which may be the same unit as the one outside its door.
+- **AirGradient ONE (I-9PSL), assembled, $230:** the **23** already in #318's bill (12 powered trays, 11 floor stations; $5,290); **1 more** on the lab floor, at the machining cell ($230); and **3** with PR #344's rooms: outside the powder-room door, on the clean side of the lab door, and in the powder room to log RH (`powder-grounding-bonding.md` §8) ($690). The combined bill (decision 15) settled that split; the docs had 3 more (2 at 3,000 ft²) and the powder room's.
 - **AirGradient Open Air (O-1PST), $225:** 1 outdoors at the make-up air intake, the reference the alarms subtract.
 - **A TSI DustTrak II 8530 or DRX 8533, rented** for the baseline month: $1,200 or $2,100 a month (Field Environmental); new by quote only; a used DRX 8533 about $9,500 (Raeco).
 - **Use:** a process alarm (notice at about 25 µg/m³ PM2.5 over the outdoor reference; stop powder work at about 250 µg/m³), never a life-safety alarm (`exposure-monitoring.md` §6).
@@ -1347,16 +1347,16 @@ ONE: Plantower PMS5003, Senseair S8, Sensirion SGP41 and SHT40; Wi-Fi only (no E
 AirGradient: **to find** (the docs link only <https://www.airgradient.com/indoor/> and <https://www.airgradient.com/outdoor/>). DustTrak: Field Environmental (rental) and Raeco (used), contacts to find.
 
 ### 4. Open questions
-The price of the **no-display ONE** the spec sheet says exists ("Also available without display") for the trays; a bulk price for 27-28 units; firmware support for local MQTT; the PM sensor's replacement (MTTF at least 3 years: budget a third of the units a year, about $2,000, *ours*).
+The price of the **no-display ONE** the spec sheet says exists ("Also available without display") for the trays; a bulk price for 27 units; firmware support for local MQTT; the PM sensor's replacement (MTTF at least 3 years: budget a third of the units a year, about $2,000, *ours*).
 
 ### 5. Intake
-27-28 indoor units on trays and stations, 1 outdoor; readings every 60 s to the lab's MQTT and MongoDB.
+27 indoor units (24 on the lab floor's trays and stations, 3 in the building's rooms), 1 outdoor; readings every 60 s to the lab's MQTT and MongoDB.
 
 ### 6. Draft email
 > **To:** AirGradient **[contact to find]**
-> **Subject:** 28 × ONE (some without display) and 1 × Open Air, university lab
+> **Subject:** 27 × ONE (some without display) and 1 × Open Air, university lab
 >
-> Hello, please quote 28 assembled ONE monitors, some without the display, and one Open Air, with a volume price and the lead time, the sensors' expected life, and spare sensors with prices. [name, email **[to confirm]**]
+> Hello, please quote 27 assembled ONE monitors, some without the display, and one Open Air, with a volume price and the lead time, the sensors' expected life, and spare sensors with prices. [name, email **[to confirm]**]
 
 ### 7. Sources (prices read 2026-12-01; `notes/airgradient.md` 2026-11-20)
 [AirGradient ONE](https://www.airgradient.com/indoor/), [Open Air](https://www.airgradient.com/outdoor/), [ONE spec sheet](https://www.airgradient.com/documents/spec-sheets/Spec_Sheet_AirGradient_ONE_I-9PSL.pdf); [DustTrak rental](https://www.fieldenvironmental.com/equipment-rentals/air-rentals/air-quality/particulate-monitors-personal/tsi-dusttrak-ii-aerosol-monitor.html), [used DRX 8533](https://raecorents.com/products/dusttrak-drx-8533-by-tsi-area-particulate-monitors) (`exposure-monitoring.md` §7).
@@ -1404,7 +1404,7 @@ Listing of the wet collector for aluminium indoors (IFC 2203.3.1.1 exception); i
 - **The Shuttles' lifts (needs Kardex's consent):** two Conductix **11157** copper-graphite shoes a lift ($58.20) or McMaster **65705K28** carbon brushes ($19.09 a pair); meter, relay, lamp and chain conductor $500-1,000 a Shuttle (*ours*). Bonded floor plates at six more MiR spots are *ours* ($1,000-2,000 a spot).
 - **Containers and consumables:** stainless containers (GW Kent **ST-1513**, quote-only, out of stock) and a 304 funnel **4359T5** ($69.86); conductive drum liners **9772T25/9772T53** ($19.19/$12.73) and antistatic bags **2053T26** ($12.57 per 25); two aluminium-bronze FM-approved scoops **6535A3** ($276.54); about 3 kg of MatterHackers **PETG-ESD** ($37.99/kg); an A&D **AD-1683** ionizer for the balance (not priced; optional after the DHA).
 - **Floor:** a static-dissipative epoxy with a grounding grid if the bare slab fails: **$6-15/ft² installed** (DG Floors guide, 2026), $8-21k for the powder side (about 1,400 ft²) or $22-56k for the whole floor; material about $2.76/ft² a coat (Statguard **46057**, Hisco).
-- **People:** 6-10 pairs of Red Wing **5497** SD 35 shoes ($159.99); 10 Desco **17250** heel grounders ($15.86); 2 Desco **19282** footwear testers ($510.86), or a Botron **B88015** turnstile ($7,125); 6 Desco **09100** wrist straps ($25.11, snippet; 9 at ten a day); Transforming Technologies **SC1207C** conductive shoe covers for visitors (150 pairs, $113).
+- **People:** 6-10 pairs of Red Wing **5497** SD 35 shoes ($159.99); 10 Desco **17250** heel grounders ($15.86); 1 Desco **19282** footwear tester ($510.86) at the clean-side board, and a second at the powder room's door with PR #344's rooms (the combined bill; the doc had 2 on the floor), or a Botron **B88015** turnstile ($7,125); 6 Desco **09100** wrist straps ($25.11, snippet; 9 at ten a day); Transforming Technologies **SC1207C** conductive shoe covers for visitors (150 pairs, $113).
 - **Meters:** an Extech **380560** milliohm meter (from $619) and an SCS **SRMETER2** surface-resistance meter ($428.35) or a Desco **19784** kit ($825.15).
 - In all about **$15-29k** without the floor and containers (`powder-grounding-bonding.md` §8).
 - **Model check (2026-12-01):** not checked for #331; the GW Kent container was out of stock.
@@ -1507,8 +1507,8 @@ An 8-position bank (2 argon reserve, 2 N₂ buffer, 1 forming gas, 3 swaps and e
 - **S1, accessible, at the lab exit** (every layout): an American Standard **Lucerne 0355.012** basin ($75-190, snippet) with a Sloan **Optima EAF-275** sensor faucet and side mixer ($820-1,010, snippet).
 - **S2 at the powder room's door** (6,000 and 10,000 ft²) and **S3 at receiving** (only if that door is an everyday exit): a Sani-Lav **5251-0.5** wall-hung stainless sink with a knee valve (about $1,020, snippet), or the smaller Regency **600HS17KO** ($320-390, snippet).
 - **Per sink:** a Bosch **Tronic 3000 T ES4** 4 gal mini-tank ($180-260, snippet) on a GFCI receptacle; a Watts **LFUSG-B** ASSE 1070 mixing valve at about 105 °F ($160-260, snippet); a touch-free soap dispenser (Purell CS6 $55 to Advance Tabco 7-PS-104 $209); a Georgia-Pacific **enMotion 59460A** towel dispenser, no air dryer ($72-150, snippet); a Rubbermaid **Slim Jim 1883551** step-on can ($150-180, snippet); a HAND WASH ONLY sign (about $15, *ours*); a Saniflo **Saniswift 021** gray-water pump only where the slab can't be cut ($290-350, snippet, plus $500-1,500 to fit).
-- **`notes/point_of_use.md` prices two sinks differently:** a Global Industrial hands-free 14 × 10 × 5 in stainless sink ($376, snippet) with a Guardian G5022 drench hose (section 22), at the powder area's clean side and the people's door. These are probably the same two sinks as S1 and S2; the combining step picks one spec.
-- **The showers' tempered water** (`notes/point_of_use.md` §5-§6): a **dedicated electric storage heater of about 120 gal at 140 °F with 18 kW recovery** on a 480 V three-phase circuit of about 25 A ($9,000, *ours*); plumbing runs to 5 fixtures ($2,500 each, *ours*) and 3 floor drains ($3,000 each, *ours*). A tankless unit for 20 gpm would need about 100 kW in a Utah winter.
+- **Two sinks on #318's floor,** as the combined bill settles them (decision 8): S1 at the people's door is the accessible one above (sensor faucet), and the powder boundary's (west) is `notes/point_of_use.md`'s Global Industrial hands-free 14 × 10 × 5 in stainless knee-valve sink ($376, snippet). Each has its own 4 gal heater, ASSE 1070 valve, soap and towel dispensers, step can, GFCI and a Guardian G5022 drench hose (section 22). `point_of_use.md`'s second sink at the door is dropped ($376); S2 and S3 go with PR #344's rooms.
+- **The showers' tempered water** (`notes/point_of_use.md` §5-§6): a **dedicated electric storage heater of about 120 gal at 140 °F with 18 kW recovery** on a 480 V three-phase circuit of about 25 A ($9,000, *ours*); plumbing runs to the 3 showers ($2,500 each, *ours*) and 3 floor drains ($3,000 each, *ours*). The heater serves the emergency units only: the combined bill dropped `point_of_use.md`'s 2 sink runs, since each sink has its own plumbing and heater. A tankless unit for 20 gpm would need about 100 kW in a Utah winter.
 - **Totals (*ours*):** sinks installed about $5,000-11,000 (3,000 ft², S1), $9,000-22,000 (S1 and S2), $13,000-33,000 with S3. `notes/point_of_use.md` §5 puts emergency water (units, valves, alarms, drains) at about $24,000 and building work (the heater, the plumbing runs and the e-stop network) at about $24,000.
 - **Model check (2026-12-01):** not checked for #331.
 
@@ -1541,7 +1541,7 @@ Whether the showers' supply may also feed the sinks (emergency fixtures usually 
 - **One lab-safe (flammable-material storage) under-counter fridge, about 5 cu ft:** American Biotech Supply **ABT-FRP-04** (**$2,349**) or Corepoint **White Diamond** (**$2,779**), both at Global Industrial. It holds lead-free solder paste at 3-8 °C and little else; it stands at x 200, y −9100 mm south of the fume hood, never in the powder room or a classified area. Two-part paste would remove the need.
 - **Not needed:** an explosion-proof fridge (ABT-HC-ERP-14, $4,528 plus a $245 surcharge, Zoro): none on the market is rated for metal dust (Class II, Group E).
 - **A temperature alarm:** the unit's own alarm contacts, or a Pico W and DS18B20 probe outside the cabinet (Adafruit, under $20) on the lab's MQTT.
-- **Labels and signs:** Brady 45233 labels (section 27); "No eating or drinking in this area" signs, Lyle LCU5-0166-NA ($10.49, Zoro) or National Marker N306AB ($26.79, Staples), 1-2 at 3,000 ft², 2-3 at 6,000-10,000 ft².
+- **Labels and signs:** Brady 45233 labels (section 27); "No eating or drinking in this area" signs, Lyle LCU5-0166-NA ($10.49, Zoro) or National Marker N306AB ($26.79, Staples): 3, one at each person door (exits W and E and the people's door), as the combined bill settles it (the doc had 1-2 at 3,000 ft², 2-3 at 6,000-10,000 ft²).
 - **Break room** (outside the lab zone): a household top-freezer fridge, Vissani **MDTF18WH** ($449) to Whirlpool **WRT318FZDW** ($808) at Home Depot; a sink (a plumber's quote); a covered bin.
 - In all about **$2,400-2,900** on the lab side.
 - **Model check (2026-12-01):** not checked for #331.
@@ -1575,7 +1575,7 @@ One small fridge, no robot access, on the general floor; nothing flammable plann
 Counts are for 3,000 / 6,000 / 10,000 ft²; prices are listings seen in search results on 2026-12-01 unless marked.
 - **Egress lighting:** Lithonia **LHQM LED** exit and emergency combos (2 / 2 / 3) and directional signs (2 / 4 / 6), $108-256 each; Bodine **BSL20** emergency drivers in about a third of the high bays (4 / 8 / 13), $212-375; 15 W battery wall packs outside each exit (2 / 2 / 3), about $93.
 - **Fire alarm:** Fire-Lite **BG-12** pull stations (2 / 2 / 3, plus 0 / 1 / 2 at the powder-room doors), $35-48 ($95-146 addressable); Fire-Lite **CRF-300** relay modules for the robots, Shuttles, gas, lighting and dashboard (6 / 6 / 7), $52-97, **listed as discontinued by Honeywell**, so the contractor picks the equivalent; the system work at $1-7/ft² (about $3,000-70,000 by building, extending the shell's panel at the low end); monitoring from $29.95 a month (AlarmRelay).
-- **For the fire department:** a Knox **3200** key box ($308-354, ordered through the fire department); NFPA 704 placards (Accuform, $89-91.69; 2 / 4 / 5 here and 3 in `point_of_use.md`, probably the same).
+- **For the fire department:** a Knox **3200** key box ($308-354, ordered through the fire department); NFPA 704 placards (Accuform, $89-91.69): 4 on #318's floor, outside exits W and E, at the people's door and on the clean side; the plant room's goes with PR #344's rooms (the combined bill; the docs had 2 / 4 / 5 and 3).
 - **Information:** evacuation map holders (Accuform/Zoro Select DTA241, $82-110; 2 / 6 / 8), door card holders (HD Supply, 10 for $65.99), assembly point signs (Uline S-23490A, $28-32, 2), a Viking **K-1900W-2** E911 hotline phone ($198; a plain red phone about $40; 1 / 2 / 2).
 - **Robots and the floor** (`notes/point_of_use.md` §5): five Schneider **XALK178FH7** e-stop stations ($108.13) on one network (safety relay and wiring $2,750, *ours*); Mighty Line 3 in yellow/black tape round the 13 docks (5 rolls at $153, Uline); a blue spot light on each MiR250 ($83.95, Global Industrial); AMR CROSSING and CAUTION AGVs signs ($18.50, $18.99, Creative Safety Supply).
 - **Visitors:** a Banner **TL50GRQ** tour beacon ($106; about $250 with a key switch and wiring, *ours*).
@@ -1610,11 +1610,11 @@ A 3,000-10,000 ft² high bay with two exits, two or thirteen Shuttles, two or th
 
 ### 1. What we'd buy
 Counts: round 11, then with the EOS and Meltio cell.
-- **Fire blankets** (wool, about 66 × 90 in, quick-release pouch), Uline **S-18904**, $110: 4; 6, on each hot station's Class D post. **`notes/point_of_use.md` §2.5 said "No fire blankets"; `fire-blanket-burn-kit.md` (later, #463) recommends them, for a person whose clothing is alight where no shower may stand. The combining step settles it.**
-- **Hydrogel burn kits,** Water-Jel **86401** (small), $116.49: 4; 6, on the same posts. A **burn station** by the burn-cooling hand spray (section 22): First Aid Supplies Online **20 IND 01** ($253.93) and Water-Jel **86601** large kit ($236.49). Uline **H-4172** single-use burn kit ($56) on the powder area's clean-side board.
-- **First aid** (OSHA 1910.151(b)): First Aid Only **91376** Class B 50-person cabinets ($365.95, Global Industrial; 2) or **91338** 75-person ($186.99, Webstaurant; 1, at the burn station); a First Voice Class B kit ($88, Zoro) for lacerations. These may overlap: the combining step picks the count.
+- **Fire blankets** (wool, about 66 × 90 in, quick-release pouch), Uline **S-18904**, $110: **6**, on the posts at the rePowder, between the Shuttles, the Aconity, the DED, the EOS and a new post at the Meltio cell. `notes/point_of_use.md` §2.5 said "No fire blankets"; `fire-blanket-burn-kit.md` (later, #463) recommends them, for a person whose clothing is alight where no shower may stand; the combined bill settles on 6 (decision 5).
+- **Hydrogel burn kits,** Water-Jel **86401** (small), $116.49: 6, on the same posts (with the Uline kit below, 7 burn kits). A **burn station** by the burn-cooling hand spray (section 22): First Aid Supplies Online **20 IND 01** ($253.93) and Water-Jel **86601** large kit ($236.49). Uline **H-4172** single-use burn kit ($56) on the powder area's clean-side board.
+- **First aid** (OSHA 1910.151(b)): two First Aid Only **91376** Class B 50-person cabinets ($365.95, Global Industrial), with a First Voice Class B kit's laceration supplies ($88, Zoro) put in them. The combined bill (decision 6) dropped the **91338** 75-person cabinet at the burn station ($186.99, Webstaurant) and the separate kit.
 - **AED:** a ZOLL **AED Plus** ($2,583.99, Quill), its alarmed wall cabinet with strobe ($476.20, Northern Safety) and a 3-way sign (Uline S-21990, $28).
-- **Hot work:** four Tillman **594B68** 6 × 8 ft silica welding blankets ($101.83, Airgas), one Auburn **AS3600** pad ($114), two Tillman **6031068** 6 × 8 ft screens with frames ($175.87, Airgas); landing plates of Sheffield Pottery super-duty firebrick ($70.03 per 4 delivered; tray and stand about $150, *ours*): 3; 5.
+- **Hot work:** four Tillman **594B68** 6 × 8 ft silica welding blankets ($101.83, Airgas), one Auburn **AS3600** pad ($114), two Tillman **6031068** 6 × 8 ft screens with frames ($175.87, Airgas); landing plates of Sheffield Pottery super-duty firebrick ($70.03 per 4 delivered; tray and stand about $150, *ours*): 4, behind the Aconity, behind the DED, at the EOS, and the rePowder's on its own bench (the combined bill, decision 5).
 - **Not at a powder station:** Water-Jel's gel-soaked Fire Blanket Plus ($199.95, Darley) puts water on the scene.
 - **Totals:** about $4,300-5,300 for round 11 and $5,400-6,400 with the scale-up (`fire-blanket-burn-kit.md` §7); spills, first aid and the AED about $6,400 in `notes/point_of_use.md` §5.
 - **Model check (2026-12-01):** not checked for #331. ANSI/ISEA Z308.1-2026 takes effect 2027-03-15 with the same burn items.
@@ -1626,10 +1626,10 @@ Fire blankets at least 1.2 × 1.8 m for a person (EN 1869:2019); gel dressings e
 Makers: **to find**. Uline (section 19) and Airgas (section 11) carry several; Webstaurant, Global Industrial, Quill, Northern Safety, Zoro, usmadesupply.com, Sheffield Pottery list the rest.
 
 ### 4. Open questions
-Fire blankets: yes or no (above); one first-aid cabinet type; the AED's pads and battery prices and dates; Z308.1-2026 refills.
+The AED's pads and battery prices and dates; Z308.1-2026 refills. (Fire blankets and the first-aid cabinets are settled in the combined bill.)
 
 ### 5. Intake
-4-6 hot stations (the rePowder's melt, the printers, the DED, the Meltio cell); one person on shift; no water at the powder stations.
+6 posts at the hot stations (the rePowder, between the Shuttles, the Aconity, the DED, the EOS, the Meltio cell); one person on shift; no water at the powder stations.
 
 ### 6. Draft email
 Order online (Uline, Webstaurant, Global Industrial, Quill, Airgas) with the part numbers above; no quote needed. Ask Airgas for the Tillman items with the gas order.
@@ -1645,12 +1645,12 @@ Order online (Uline, Webstaurant, Global Industrial, Quill, Airgas) with the par
 Catalogue items, ordered online with the part numbers; the CSV has a row for each.
 - **Spills** (`notes/point_of_use.md` §5): New Pig **KIT311** HazMat drum kit ($419.99, snippet) with Ansul **Spill-X 78774** neutralizers ($812.15, Spill911); two metal-powder kits with an Ampco **S-43** scoop and **D-50** dustpan (about $430 a kit, snippet); Uline **S-6597** antistatic bags (1,000, $189); a Uline **S-18303** oil and coolant kit ($230); four dry-sand bins (Behrens 1211 can $37.99, Quikrete sand $9.99 a bag, Ampco **S-81FG** shovel $311.99: about $370 a bin).
 - **Sharps and glass** (`sharps-broken-glass.md`): Flinn **AP8830** floor and **AP8829** benchtop Broken Glass boxes ($79-85, $59-65); Uline **H-839** blade banks ($16); Uline **S-7342** 1 gal unlined steel cans ($156 for 34), **S-7343** 1 qt cans, **S-7344** 5 gal pails ($24, for chips); A4 cut-resistant gloves (BDG $11.69 to Ansell 97-505 $28.55 a pair); Penn Tool chip hooks ($30-45). The kits themselves are $150-300 each (*ours*). About **$1,500** for round 11's floor, $600 more with the machining cell and receiving.
-- **PPE and gowning** (`notes/point_of_use.md` §5, about $9,700): Uvex **Genesis S3200** glasses ($136 a box of 10), **Ultra-spec 2001 OTG** ($9.49), **Stealth S3960HS** goggles ($23), **Bionic S8510** face shields ($35.59); Ansell **Sol-Vex 37-175** gloves ($33 for 12 pairs) and **HyFlex 11-738** ($13.39); Uline nitrile gloves (50 boxes a year at $17); Chicago Protective **234-ZP** ZetexPlus gloves ($79.99); a Tempshield cryogen set ($632); an aluminized set (Tillman 8230 jacket, 993 gloves, NSA H58NLHG hood, $858); 8 Portwest **UFR21** FR and antistatic coveralls ($107; the lab's three Portwest AS10 coats are antistatic but not FR); Uline **H-1239** tacky mats (12 cartons a year, $89); Genius Lab Gear **Louis** coats ($87.95); Phillips Safety **KG5+ 9014** laser eyewear ($290) and its laser sign kit ($239); Uline coat racks, glasses and glove dispensers; a two-bottle eyewash station (about $100) and eyewash tags ($44).
+- **PPE and gowning** (`notes/point_of_use.md` §5, about $9,700): Uvex **Genesis S3200** glasses ($136 a box of 10), **Stealth S3960HS** goggles ($23), **Bionic S8510** face shields ($35.59); Ansell **Sol-Vex 37-175** gloves ($33 for 12 pairs) and **HyFlex 11-738** ($13.39); Uline nitrile gloves (50 boxes a year at $17); Chicago Protective **234-ZP** ZetexPlus gloves ($79.99); a Tempshield cryogen set ($632); an aluminized set (Tillman 8230 jacket, 993 gloves, NSA H58NLHG hood, $858); 8 Portwest **UFR21** FR and antistatic coveralls ($107; the lab's three Portwest AS10 coats are antistatic but not FR); Uline **H-1239** tacky mats (12 cartons a year, $89); Genius Lab Gear **Louis** coats ($87.95); Phillips Safety **KG5+ 9014** laser eyewear ($290) and its laser sign kit ($239); Uline coat racks, glasses and glove dispensers; a two-bottle eyewash station (about $100) and eyewash tags ($44).
 - **Hearing:** a Howard Leight **LS-500** dispenser with a refill and two **Peltor Optime 105** earmuffs on the machining board ($462, Uline H-5103), and a dispenser at the rePowder ($270; refills $83 per 500 pairs) (`exposure-monitoring.md` §7).
 - **Respirator storage** (`respiratory-protection.md` §6): a Durham **052-50** cabinet (about $180, snippet) or an Allegro **4500** case ($145); Allegro **2000** bags ($8.69) and an **4001** cleaning kit ($134).
 - **Visitor station** (`visitors.md` §8, about $2,400 up front without the glazing): Uline **H-3736B/Y** stanchions (3 cartons, $357), **S-16870** yellow tape ($35), 24 **S-7022** Visitor Specs ($48), an **H-3572** dispenser ($182), 12 reusable coats (about $35 each), an **H-2515** coat rack ($335), an **H-8473** dispenser ($108), an **H-3009ST** bench ($170); Transforming Technologies shoe covers (section 32).
 - **Signs:** EMERGENCY SHOWER/EYE WASH (Accuform MFSD550VA, $31.61, Airgas), SAFETY GLASSES REQUIRED (Uline S-9962A, $32), an ESD-area sign (about $30, custom), DO NOT USE WATER ON FIRES (MySafetySign S-1659, $19.67), the visitor route's 9 signs ($12-38 each, about $250).
-- **Not decided:** `notes/point_of_use.md` stocks disposable polypropylene visitor coats (Uline S-10483, $39 a box); `visitors.md` rejects polypropylene ("charges up and melts") for reusable coats. The combining step settles it.
+- **Settled in the combined bill** (decision 10): `visitors.md`'s station at the people's door (24 Uline S-7022 visitor specs, 12 reusable coats, 150 pairs of conductive shoe covers) replaces `notes/point_of_use.md`'s 6 Uvex Ultra-spec 2001 OTG specs ($9.49) and its disposable polypropylene visitor coats (Uline S-10483, $39 a box), which charge up and melt.
 - **Model check (2026-12-01):** not checked for #331.
 
 ### 2. Specs
@@ -1680,7 +1680,7 @@ Every item is linked in its row of `notes/point_of_use.md` §5, `safety/sharps-b
 - **An SDS service:** SDS Manager (free to 200 SDSs), ChemicalSafety ($699 a year for 1,000) or VelocityEHS (by quote).
 - **SDS stations:** a Compulocks **Apex** lockable tablet enclosure ($114.99, CDW) and a tablet (about $350): about **$465** each, 1 at 3,000 ft², 3 at 6,000-10,000 ft². A Uline **S-15383** SDS center ($86) for the printed set.
 - **Labels:** the packaging station's Primera LX500c already prints GHS pictograms on jar labels (section 17; $64 for 750 labels, `notes/colour_bom.md`). For bottles, racks and cylinders, a **Zebra ZD421t** ($723.94, CDW) with Z-Ultimate 3000T polyester labels ($525.99 for 16,560), or a Brady M611 ($1,089.99, section 27); Avery **60505** GHS labels ($83.76 for 500).
-- **Hoods:** an airflow monitor on each of the 3 ducted hoods, usually a factory option (section 12); as a retrofit a Dwyer **670** ($1,205, Alpha Controls). A TSI **VelociCalc 9545-A** thermoanemometer ($1,768.50; Alnor AVM440-A $1,769) for quarterly checks. Certification: ASHRAE 110 as installed, then $200-500 a hood a year (one vendor's figure, not verified), about $800-2,000.
+- **Hoods:** an airflow monitor on the fume hood, and on the ICP-MS and BN coating hoods only if they are built (the combined bill cut the doc's 3 to 1 now), usually a factory option (section 12); as a retrofit a Dwyer **670** ($1,205, Alpha Controls). A TSI **VelociCalc 9545-A** thermoanemometer ($1,768.50; Alnor AVM440-A $1,769) for quarterly checks. Certification: ASHRAE 110 as installed, then $200-500 a hood a year (one vendor's figure, not verified) on 2 hoods now, the fume hood and tray M's ductless hood (about $400-1,000, *ours*; the doc's $800-2,000 was for 4).
 - **Model check (2026-12-01):** not checked for #331.
 
 ### 2. Specs
