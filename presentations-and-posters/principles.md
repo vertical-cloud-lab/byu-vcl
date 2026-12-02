@@ -154,8 +154,12 @@ good analogy, but it hasn't been tested there. The capacity limit is real and ti
 **Evidence, and its limits** (sources and numbers in [`literature/`](literature/README.md)). Morrison
 places #betterposter at "theory-informed, tested", not "replicated" (OSF teaching slide 12), and
 that is still fair. None of the sixteen studies his video cites tests a poster; they are the theory
-the design was built from. The tests since then are field surveys and small experiments:
+the design was built from. The tests since then are one randomised trial, field surveys and small
+experiments:
 
+- In the one randomised trial, 94 family-medicine conference-goers saw the same case report as a
+  traditional poster or a #betterposter. The #betterposter group scored better on the two questions
+  about its question and conclusion, and no better on the topic overall (Lewis et al. 2025).
 - At two conferences, attendees preferred billboard posters for getting the main message (82%)
   and for looks, but preferred IMRaD posters for details and rigour (67%). Presenters at billboard
   posters reported more interaction (4.2 against 3.7 of 5; OSF slide 19) but saved no preparation
@@ -168,11 +172,16 @@ the design was built from. The tests since then are field surveys and small expe
   17.2 of 20). Engineering faculty preferred them to both IMRD and #betterposter, and #betterposter
   split them: some loved it, some never wanted to see it again (Wolfe et al. 2025).
 
-So the finding-first centre is well supported by what people say, and by the slide research
-below; what passers-by actually learn from it has never been measured. The eye-tracking heat maps
-on OSF slides 16–18 have no published write-up, so we can't tell how many people were tracked or
-whether the maps were recorded or predicted by software. The steady complaint is missing methods and
-rigour, which the silent presenter has to answer. One respondent named the one advantage of old
+- In a lab eye-tracking pilot (13 academics, 20 s per poster), cutting content pulled the gaze to
+  the main parts, and Generation 2's "presenter" layout best matched top-left-first reading
+  (Pfosser & Morrison 2024). OSF slides 16–18 don't say where their heat maps come from.
+
+So the finding-first centre gets the message across and people like it; whether it teaches more
+overall is not shown. The steady complaint is missing methods and rigour, which the silent
+presenter has to answer. The case against the old format is stronger: at a meeting of 1,800,
+fewer than 5% of delegates read any of seven traditional posters that were watched, and experts
+phoned two weeks later recalled little even of the prize-winner (Goodhand et al. 2011). One
+respondent named the one advantage of old
 formats: "I know WHERE to look for extra information" (slide 24), which argues for keeping a
 consistent template rather than inventing a new layout each time.
 
