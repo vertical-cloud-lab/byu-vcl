@@ -127,3 +127,7 @@ if __name__ == "__main__":
     seen = {position(z) for z, *_ in ELEMENTS}
     assert len(seen) == 118
     print("ok")
+
+
+# Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
+NO_CONCENTRATION = {"Ne", "Kr", "Xe"}

@@ -10,8 +10,8 @@ bound) and the electric-arc-furnace share.
 
 The tonnage-weighted total for the engineered materials (everything but construction
 minerals, bricks and tiles) applies each share to that material's mass in
-data/material_flows_resolved.csv. Materials without a usable world figure (wood, cast
-iron, cotton and the rest) count as none recycled, which understates the total. It is
+data/material_flows_resolved.csv. Materials without a usable world figure (mostly wood)
+count as none recycled, which understates the total. It is
 written to the output with UNEP's figure for everything the economy uses.
 
 Inputs : data/production.csv, data/forms.csv, data/material_flows_resolved.csv
@@ -259,7 +259,7 @@ def main() -> None:
               handlelength=1.1, handletextpad=0.5, columnspacing=1.5, borderaxespad=0.3)
     foot = (f"¹ Shares applied to the {eng_mt / 1e3:.1f} Gt of engineered materials (everything but construction "
             f"minerals, bricks and tiles; section 1a), counting materials without a usable world figure "
-            f"({none_mt / 1e3:.1f} Gt: wood, cast iron, cotton and the rest) as none recycled. With steel at the rate of "
+            f"({none_mt / 1e3:.1f} Gt, mostly wood) as none recycled. With steel at the rate of "
             f"BIR's key countries, {rec_alt / eng_mt:.0%}. ² UNEP IRP Global Resources Outlook 2024: recycled and "
             f"recovered resources, {gro_rec:.1f} of the {gro_tot:.1f} Gt consumed. ³ Bureau of International Recycling "
             f"(BIR): some {k['steel_bir']:,.0f} Mt of recycled steel used each year, against {k['steel_bir_crude']:,.0f} Mt "

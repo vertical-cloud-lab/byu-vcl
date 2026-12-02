@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from elements import ELEMENTS, frac
+from elements import ELEMENTS, NO_CONCENTRATION, frac
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 MCS = "USGS Mineral Commodity Summaries 2026, doi:10.3133/mcs2026"
@@ -264,6 +264,9 @@ def main() -> None:
     el.loc[el.symbol == "U", ["principal_commodity", "top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = [
         "Uranium (WNA)", us.idxmax(), round(us.max(), 4), round(us.nlargest(3).sum(), 4), round((us**2).sum(), 4),
         round((us**2).sum() + (1 - us.sum()) ** 2, 4)]
+    # Ne, Kr and Xe share one USGS rare-gas series, so a country share per gas means nothing
+    el.loc[el.symbol.isin(NO_CONCENTRATION), ["top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = [
+        "", np.nan, np.nan, np.nan, np.nan]
     el.to_csv(DATA / "element_production.csv", index=False)
 
     have = el.dropna(subset=["tonnes"]).sort_values("tonnes", ascending=False)

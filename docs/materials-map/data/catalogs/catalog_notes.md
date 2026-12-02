@@ -17,9 +17,9 @@ Sitemaps retrieved 2026-12-02, 18:40–19:08 UTC. Classifier: [`scripts/catalog_
 
 ## robots.txt findings
 - **McMaster-Carr** (fetched 19:01:49Z):
-  - `User-agent: ClaudeBot` and 13 other AI agents (GPTBot, CCBot, Google-Extended…) get `Disallow: /`. The header says content "may not be used to train or fine-tune artificial intelligence".
+  - 13 AI crawlers, `ClaudeBot` among them (also GPTBot, CCBot, Google-Extended…), get `Disallow: /`. The header says content "may not be used to train or fine-tune artificial intelligence".
   - All other agents may crawl `/products/` and the sitemap index (`/prerenderstable/sitemapindex.xml`); `/catalog/`, orders, search, spec search and PDFs are disallowed.
-  - **Verdict:** this census runs as an Anthropic model, so McMaster is off-limits to it. Nothing was counted and no sitemap was fetched. Three public landing pages (raw materials, metals, plastics) were each read once with WebFetch as a cross-check: `catalog_mcmaster_crosscheck.csv`.
+  - **Verdict:** this census runs as an Anthropic model, so McMaster is off-limits to it. Nothing was counted and no sitemap was fetched. Three public landing pages under `/products/` (raw materials, metals, plastics) were each read once with Claude Code's WebFetch as a cross-check: `catalog_mcmaster_crosscheck.csv`. WebFetch sends the user agent `Claude-User` (checked 2 December 2026), which the file doesn't name, so the `User-agent: *` rules apply, and they allow `/products/`.
 - **ClaudeBot `Disallow: /`, not fetched:** TAP Plastics, Midwest Steel & Aluminum, Grainger. **Interstate Plastics** names ClaudeBot, Claude-User and Claude-SearchBot and disallows only cart and query-parameter URLs.
 - **Blocked or missing sitemaps:** bot wall (403) at Online Metals and Curbell (and Coremark's robots.txt itself); 404 at Speedy Metals, eplastics and Thermo Fisher's product index.
 - **Opaque URLs, not classified:** US Plastic (59,055 `itemid` URLs); Sigma-Aldrich (only the sitemap index was fetched; product URLs are catalog numbers); Rock West product pages (its category pages are counted).

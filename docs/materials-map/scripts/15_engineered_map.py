@@ -135,8 +135,8 @@ def plot(t: pd.DataFrame) -> None:
     ax.legend(handles, present, loc="upper left", bbox_to_anchor=(0, -0.008), ncol=len(present), fontsize=9.5)
     fig.text(0.6 / 16, 0.012, "Totals: data/material_flows_resolved.csv, row by row (steel 2024 USGS; aluminium and "
              "copper include recycled metal; plastics Plastics Europe 2024; wood and paper FAOSTAT 2024; glass 2014). "
-             "Forms: worldsteel 2014 hot-rolled detail,\nAL Circle 2024, ICSG 2025, Harder 2018 (glass), FAOSTAT "
-             "(paper grades, panels), Textile Exchange 2025 (fibres), Soinski and Jakubus 2026 (cast iron). Unlabelled "
+             "Forms, by data year: worldsteel 2014 hot-rolled detail,\nAL Circle 2024, ICSG 2025, Harder 2014 (glass), "
+             "FAOSTAT (paper grades, panels), Textile Exchange 2024 (fibres), Soinski and Jakubus 2021 (cast iron). Unlabelled "
              "tiles and every number: data/engineered_map.csv.", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "engineered_map.png")
     plt.close(fig)

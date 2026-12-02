@@ -295,7 +295,7 @@ def plot(t: pd.DataFrame) -> None:
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in series]
     fig.legend(handles, [s[1] for s in series], loc="upper left", bbox_to_anchor=(0.015, 0.875), ncol=3,
                fontsize=9.5)
-    fig.text(0.015, 0.015, "Listings: one URL per product in each seller's XML sitemap, December 2026 "
+    fig.text(0.015, 0.015, "Listings: product or category URLs in each seller's XML sitemap (section 4b), December 2026 "
              "(data/catalogs/). Metals: Alro, Industrial Metal Supply, Metal Supermarkets, Metals Depot, Ryerson. "
              "Plastics: Boedeker, Professional Plastics,\nInterstate, Alro, Plastics International, Emco. McMaster-Carr: "
              "product counts shown on its public metals page, read once. World: worldsteel, worldstainless, IAI, ICSG, "

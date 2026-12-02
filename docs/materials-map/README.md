@@ -10,7 +10,7 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 
 - **We make about 51 Gt of material a year, and about 1,150 Gt is in use.** That is
   about 6 tonnes per person per year, and nearly 150 tonnes per person in use, for a world
-  population of about 8.2 billion in 2024 and 7.8 billion in 2020. Food, feed and fuel
+  population of about 8.1 billion in 2024 and 7.9 billion in 2020 (World Bank). Food, feed and fuel
   are not counted. The categories in Elhacham et al. 2020 add up to 1,154 Gt in use in
   2020 (dry mass), about as much as all living biomass (1.1 Tt, also dry mass). Doubling
   roughly every 20 years, man-made mass passed it around 2020 (±6 years).
@@ -55,7 +55,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   of the 65 elements with country data. Fourteen of those are rare earths, which share one
   country split. A single country supplies at least 70% of
   gallium, mercury, niobium (Brazil), silicon metal, bismuth, graphite, tungsten,
-  tellurium, cobalt (DR Congo), vanadium, the rare earths and platinum (South Africa).
+  tellurium, cobalt (DR Congo), vanadium, the rare earths and platinum (South Africa). China's 69.7% of indium falls
+  just short.
 
 - **Processed, steel leaves the mill about half as long products and half as flat.**
   Long means bar, rod, rebar and sections; flat means coil, sheet and plate. Copper is
@@ -78,8 +79,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   chemicals ($17.1bn), and Würth ($23.4bn) and Grainger ($17.9bn) in industrial supply.
 - **No company makes much of the bulk materials.** The largest steelmaker, China Baowu,
   makes 7% of the world's steel, and the largest cement maker, CNBM, has 12% of the
-  world's capacity. Concentration rises as tonnage falls: CMOC mines 45% of the world's
-  cobalt and Nornickel refines 40% of its palladium. Countries are far more
+  world's capacity. Concentration is highest for cobalt and the platinum-group metals:
+  CMOC mines 45% of the world's cobalt and Nornickel refines 40% of its palladium. Countries are far more
   concentrated than companies: China makes 54% of the world's steel, through many firms.
 
 ![A year of man-made materials, split three ways: by class, mass against value; by element, all materials against engineered materials; and metals, world output against what stockists list](figures/overview.png)
@@ -306,11 +307,12 @@ next to every other per-element number in
 - **Aggregates are the largest single raw material.** Sand, gravel and crushed stone come
   to about 39 Gt in 2024. That is GAIN's estimate; UNEP gives 40–50 Gt. Roughly 29% of it
   is limestone or dolomite, by the estimate in section 1a. Next come coal
-  (9.1 Gt), oil (4.6 Gt), natural gas (3.1 Gt) and iron ore (2.6 Gt). Every other mined
-  mineral is below 0.5 Gt.
+  (9.1 Gt), oil (4.6 Gt), natural gas (3.1 Gt), iron ore (2.6 Gt), wood fuel (1.1 Gt) and
+  industrial roundwood (1.0 Gt). Every other raw material with a world figure here is below
+  0.5 Gt. Common clay and cement limestone have no world figure.
 - **Only part of extraction becomes material.** Krausmann et al. 2018 estimate that 59%
-  of extraction (52 Gt in 2015) is stock-building material. The other 41% goes to energy,
-  feed and food.
+  of extraction (52 Gt in 2015) is stock-building material. The other 41% goes mostly to
+  energy, feed and food.
 
 The ranked list is in [`data/raw_materials.csv`](data/raw_materials.csv). The tidy USGS
 release behind it is [`data/usgs_world_totals.csv`](data/usgs_world_totals.csv): 97 world
@@ -325,8 +327,8 @@ production series, all converted to tonnes, with the country rows in
   material.** Each material's recycled share, applied to its tonnage, gives about 1.0 Gt
   of the 3.9 Gt (26%). Steel is 0.63 Gt of that and paper 0.24 Gt. With steel at 30%
   instead (see steel, below), the total is 0.94 Gt (24%). Materials without
-  a usable world figure, 0.7 Gt in all, count as none recycled: wood, cast iron and
-  cotton above all.
+  a usable world figure, 0.7 Gt in all, count as none recycled: wood above all (0.51 Gt),
+  then cast iron, alloying metals and refractories.
 - **The shares are not all measured the same way.** Plastics count post-consumer
   recyclate only. Aluminium's figure includes scrap from manufacturing, and zinc's
   residues from galvanizing; the other sources don't say which scrap they count.
@@ -342,7 +344,8 @@ production series, all converted to tonnes, with the country rows in
   - Steel: 33% by the estimate of the Bureau of International Recycling (BIR), or 30% at
     the rate of its key countries. From its own and worldsteel's calculations, BIR puts
     the recycled steel used in steelmaking at some 630 Mt a year, against 1,883 Mt of
-    crude steel in 2024 (worldsteel's figure as BIR cites it). Two checks:
+    crude steel in 2024 (worldsteel's figure as BIR cites it; worldsteel's figure in
+    section 7 is 1,884.6 Mt). Two checks:
     - BIR's seven key countries and regions, which made 1,548 Mt of crude steel (82% of
       the world's), used 461 Mt of recycled steel (30%). BIR says the verified data in
       its statistics cover around 76% of world steelmaking. To reach 630 Mt, the rest of
@@ -410,7 +413,8 @@ Left out on purpose, to avoid counting the same mass twice:
 - bitumen, which is inside asphalt
 - pig iron and direct-reduced iron, which become steel
 - castings of steel and aluminium, which are part of steel and aluminium output
-- synthetic rubber (16.8 Mt), which Plastics Europe's total already covers
+- synthetic rubber (16.8 Mt), assumed to be inside Plastics Europe's total (its scope note
+  doesn't mention elastomers)
 - lime (420 Mt), which mostly goes into steelmaking and chemicals
 - textile fibres that Plastics Europe already counts (polypropylene fibre and elastane)
 
@@ -479,13 +483,16 @@ mined commodities, before they are made into materials. The numbers are in
   International Aluminium Institute doesn't publish one for free.
 - **Copper, 2025 first use.** Wire 63%, tube 12%, sheet and strip 11%, rod and bar 9%,
   foil 5% (ICSG).
-- **Glass, 2014.** Containers 48%, flat glass 42%, fibre and other 6%, tableware 5%.
+- **Glass, 2014.** Containers 48%, flat glass 42%, fibre and other 6%, tableware 5%. These
+  are the shares Westbroek et al. 2021 cite from Harder. They add up to 101%, so the figure
+  scales them to 100%. The same paper's flow analysis has 79 Mt of container glass and
+  71 Mt of flat glass, together its whole 150 Mt.
 - **Plastics.** No credible world split by product form (film, sheet, pipe, profile,
   moulding) was found, only splits by polymer and by end use.
 
 The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
 rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
-source quote for each number. World and regional production figures, 381 sourced rows
+source quote for each number. World and regional production figures, 383 sourced rows
 from bulk chemicals to carbon fibre, are in [`data/production.csv`](data/production.csv).
 
 ![A map of engineered materials, by material and form](figures/engineered_map.png)
@@ -526,9 +533,9 @@ itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
   share of tonnage.
   - Carbon and alloy steel is 85% of the metal made, and 46% of their listings (35–80%
     by seller).
-  - Aluminium is 6% of the tonnage and 22% of the listings; stainless steel 3% and 17%;
-    copper and its alloys 2% and 11%.
-  - Cast iron, 3% of the tonnage, is almost absent: most of it is sold as castings made
+  - Aluminium is 5.5% of the tonnage and 22% of the listings; stainless steel 3.1% and
+    17%; copper and its alloys 1.6% and 11%.
+  - Cast iron, 3.3% of the tonnage, is almost absent: most of it is sold as castings made
     to order, not as stock.
 - **Plastics distributors** (Boedeker, Professional Plastics, Interstate, Alro, Plastics
   International, Emco) are mostly engineering plastics.
@@ -540,11 +547,12 @@ itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
     polystyrene and polyurethane under 1% each.
   - Commodity plastics are sold by the tonne, as pellets, to converters. Distributors sell
     machinable sheet, rod and tube.
-- **McMaster-Carr** was not crawled or counted. Its robots.txt bars ClaudeBot and 13 other
-  AI agents from the whole site, and this census was run by an AI agent. Three public
-  landing pages (raw materials, metals and plastics), which the same file leaves open to
-  other agents, were each read once, as a cross-check, for the product counts they
-  display. That is the
+- **McMaster-Carr** was not crawled or counted. Its robots.txt bars 13 AI crawlers,
+  ClaudeBot among them, from the whole site, and this census was run by an AI agent.
+  Three public landing pages (raw materials, metals and plastics) were each read once, as
+  a cross-check, for the product counts they display. They were fetched with Claude Code's
+  web-fetch tool, whose user agent, Claude-User, the file doesn't name, so its rules for
+  all other agents apply, and those allow these pages. That is the
   green bar in the figure: steel 33%, stainless steel 28%, aluminium 23%, copper alloys
   11%. The tilt is the same as the service centres'. McMaster shows 48,513 metal products
   and 23,172 plastic products.
@@ -565,8 +573,8 @@ itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
 | foil | <1% | 1% | 36% |
 | powder | | | 24% |
 
-Service centres sell structural shapes, and research suppliers sell foil, wire and
-powder.
+Service centres sell structural shapes. Goodfellow, the one research supplier counted,
+sells mostly foil, powder, rod and wire.
 
 ![Metal forms: world output against stockists' listings](figures/metal_forms_vs_listings.png)
 
@@ -612,8 +620,9 @@ quote from its filing or results release.
   handled 70–75 Mt of steel in 2024, about 4% of world output each (their "handled"
   volumes can double count).
 - **Commodity traders** (Vitol, Trafigura and Glencore's marketing arm) turn over
-  $220–343bn, mostly oil, gas and coal, at thin margins. Trafigura and Glencore each move
-  more than 100 Mt of metals and minerals a year.
+  $220–343bn, mostly oil, gas and coal, at thin margins. Glencore's marketing arm sold
+  126 Mt of metals and minerals in 2025, not counting coal. Trafigura traded 104 Mt, coal
+  included.
 - **Chemical distributors.** Brenntag ($17.1bn), Tricon ($14.0bn) and Univar ($11.5bn)
   lead. Brenntag keeps a quarter of its sales as gross profit (€3.8bn on €15.2bn).
 - **Plastics distributors** are smaller: Vinmar about $4bn, and Inabata's plastics segment
@@ -683,10 +692,13 @@ What the figure shows:
   - Vale mines 11.6% of the world's iron ore.
   - Chalco makes 10.5% of its primary aluminium.
   - Freeport mines 8.3% of its copper, and Jiangxi Copper refines 8.3%.
-- **Battery, nuclear and precious metals are the most concentrated.** CMOC mines 45% of
-  the world's cobalt, Nornickel refines 40% of its palladium, Anglo American Platinum (now
-  Valterra) 32% of its platinum, Kazatomprom 21% of its uranium, Tsingshan 19% of its
-  primary nickel and SQM 17% of its lithium.
+- **Cobalt and the platinum-group metals are the most concentrated.** CMOC mines 45% of
+  the world's cobalt, Nornickel refines 40% of its palladium and Anglo American Platinum
+  (now Valterra) 32% of its platinum.
+- **Uranium, carbon fibre, nickel and lithium are concentrated too.** Kazatomprom mines
+  21% of the world's uranium, Toray has 20% of its carbon-fibre capacity, Tsingshan makes
+  19% of its primary nickel and SQM mines 17% of its lithium. Gold and silver are not:
+  Newmont mines 5.8% of the world's gold and Fresnillo 6.6% of its silver.
 - **Some building products are oligopolies.** Knauf has 25% of the world's gypsum
   wallboard capacity, and the five largest makers 75%.
 - **Revenue-only lists** cover chemicals (BASF $70.6bn, then Sinopec and Dow), industrial
@@ -701,7 +713,7 @@ Fourteen materials have both a company list and a USGS country table. For 13 of 
 largest producing country holds 1.7 to 8 times the share of the largest company:
 
 - China makes 54% of the world's steel, but its largest steelmaker, Baowu, makes 7%. The
-  same holds for its aluminium (60% against Chalco's 10%), cement and refined copper.
+  same holds for its aluminium (60% against Chalco's 10.5%), cement and refined copper.
 - Where mining is concentrated, so are companies: the DR Congo mines 75% of the world's
   cobalt, and CMOC 45%.
 - Palladium is the exception. Russia's 41% is almost all Nornickel's 40%.
@@ -734,7 +746,7 @@ Independent figures that the numbers above can be checked against:
 | Primary aluminium | 72.8 Mt (USGS, 2024) | 73.8 Mt (IAI, 2025) | 1.4%, a year apart |
 | Iron | 1.6 Gt in iron ore (2024) | pig iron 1,271 Mt and DRI 153 Mt (2025), about 1.33 Gt of iron | ore is about 20% higher; it also goes to stocks, losses and other uses |
 | Plastics and fibres | 431 + 86 = 517 Mt (2024) | 460 Mt including fibres (OECD, 2019) | consistent with growth since 2019 |
-| Concrete | 29.9 Gt, from 2024 cement | 32.5 Gt in 2020 (14.0 billion m³ at 2.32 t/m³, GCCA) | cement fell from 4.2 to 3.9 Gt |
+| Concrete | 29.9 Gt, from 2024 cement | 32.5 Gt in 2020 (GCCA's 14.0 billion m³, converted here at 2.32 t/m³, the midpoint of NRMCA's range) | cement fell from 4.2 to 3.9 Gt |
 | Aggregates bound in concrete | 24 Gt | 25.9–29.6 Gt in 2012 (UNEP) | close |
 | Concrete's composition | O 47–48%, Si 14–24%, Ca 9–22% | NIST "ordinary concrete": O 57.5%, Si 30.5%, Ca 4.3% | NIST's mix is nearly all quartz sand, which has more silicon than the crustal rock of the silicate scenario |
 | Metals service centres' mix | listings: carbon and alloy steel 46%, aluminium 22%, stainless steel 17% | Reliance's 2025 sales: carbon steel 53%, aluminium 17%, stainless steel 13% | same tilt away from tonnage |
@@ -744,10 +756,11 @@ Independent figures that the numbers above can be checked against:
 
 - **What the world's aggregates are made of.** No world statistic says how much is
   limestone and how much is silicate rock. National statistics cover 9% of world tonnage,
-  and China's 39% is assumed. That one unknown moves silicon between 14% and 24% and
-  calcium between 7% and 19% of all man-made mass. The estimate's own range, 17–42%
-  carbonate, spans the point where calcium passes silicon. China's split of aggregates by
-  rock type would remove most of the uncertainty in section 1a.
+  and China's 39% is assumed. Across the estimate's own range, 17–42% carbonate, silicon
+  is 15–20% of all man-made mass and calcium 12–18%, so the range spans the point where
+  calcium passes silicon (34%). The bounding scenarios, all silicate rock and 44%
+  carbonate, give silicon 14–24% and calcium 7–19%. China's split of aggregates by rock
+  type would remove most of the uncertainty in section 1a.
 - **Old or thin world totals:**
   - Glass: 2014 is the latest world total.
   - Refractories: a 2019 forecast.
@@ -756,8 +769,8 @@ Independent figures that the numbers above can be checked against:
 - **Recycled content.** Steel's 33% rests on the Bureau of International Recycling's
   rounded estimate of 630 Mt a year, which implies about half scrap outside its seven key
   countries and regions, against 30% inside them. The glass share is from 2014, and
-  recycled aggregates are shown for Europe only. Wood, cast iron, cotton and the rest,
-  0.7 Gt in all, have no usable world figure and count as none recycled. The shares also
+  recycled aggregates are shown for Europe only. Materials with no usable world figure,
+  0.7 Gt in all and mostly wood (0.51 Gt), count as none recycled. The shares also
   differ in what they count (section 2b).
 - **Product forms:**
   - Plastics: no world split by form (film, sheet, pipe, profile) was found.
@@ -823,7 +836,7 @@ quote. The scripts above only read them. The catalog counts can be rebuilt from 
 sitemaps with [`scripts/catalog_census/`](scripts/catalog_census/). The sitemaps
 themselves are not committed.
 
-Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
+Python 3.11 or later, with pandas, numpy, matplotlib and squarify. The catalog census's fetch scripts also need requests, beautifulsoup4 and lxml.
 
 | File | What it holds |
 | --- | --- |
@@ -837,7 +850,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/material_prices.csv`](data/material_prices.csv), [`value_by_material.csv`](data/value_by_material.csv) | 2024 first-sale prices per tonne, 40 sourced rows with a low and a high; each material's tonnage, price and value |
 | [`data/recycled_content.csv`](data/recycled_content.csv) | the share of each material made from recycled feedstock, with the production and forms rows it draws on, and the two totals |
-| [`data/production.csv`](data/production.csv) | world and regional production figures, 381 sourced rows |
+| [`data/production.csv`](data/production.csv) | world and regional production figures, 383 sourced rows |
 | [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv), [`engineered_map.csv`](data/engineered_map.csv) | product-form and end-use splits, 290 sourced rows; the engineered-materials map, tile by tile |
 | [`data/catalogs/`](data/catalogs/), [`catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv), [`catalog_forms.csv`](data/catalog_forms.csv), [`metal_forms_vs_listings.csv`](data/metal_forms_vs_listings.csv), [`catalog_element_availability.csv`](data/catalog_element_availability.csv) | the catalog census and what is derived from it |
 | [`data/distributors.csv`](data/distributors.csv), [`distribution_channels.csv`](data/distribution_channels.csv) | 116 distributors in 9 segments; channel shares |

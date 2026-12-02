@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from elements import CRITICAL_2025
+from elements import CRITICAL_2025, NO_CONCENTRATION
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -32,6 +32,8 @@ def main() -> None:
                                                  "flow_share_max", "stock_central", "stock_share_central",
                                                  "stock_share_min", "stock_share_max"]].rename(columns={
         "flow_central": "manmade_flow_t", "stock_central": "manmade_stock_t"})
+    # one USGS series covers neon, krypton and xenon together, so no per-gas country shares (as in the maps)
+    out.loc[out.symbol.isin(NO_CONCENTRATION), ["top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = None
     out = out.merge(v, on="symbol", how="left").merge(s, on="symbol", how="left")
     eng = pd.read_csv(DATA / "class_composition.csv").set_index("symbol")["Engineered materials"]
     out["engineered_share"] = out.symbol.map(eng)  # share of the engineered materials' mass; blank if not modelled

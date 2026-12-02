@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 import style as S
-from elements import CRITICAL_2025
+from elements import CRITICAL_2025, NO_CONCENTRATION
 from ptable import ptable
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,8 +28,6 @@ ISO2 = {"Australia": "AU", "Brazil": "BR", "Canada": "CA", "Chile": "CL", "China
 X_A = 0.70 * 1500 / 2370  # carbonate share of aggregates in the carbonate-rich scenario (04_material_flows.py)
 EST = DATA / "aggregates_rock_types_estimate.csv"
 X_C = float(pd.read_csv(EST).central.iloc[0]) if EST.exists() else X_A / 2
-# Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
-NO_CONCENTRATION = {"Ne", "Kr", "Xe"}
 
 
 def main() -> None:
@@ -41,7 +39,7 @@ def main() -> None:
                     "it contains. Grey: no world figure.",
            fmt=S.fmt_tonnes, out=str(FIG / "pt_primary_production.png"), cbar_label="tonnes of element per year (log scale)",
            marks=low,
-           footnote="Sources: USGS Mineral Commodity Summaries 2026 for 69 elements; IEA (H), Johnson Matthey (Ru, Rh, Ir), "
+           footnote=f"Sources: USGS Mineral Commodity Summaries 2026 for {int(prod.tonnes.gt(0).sum()) - 7} elements; IEA (H), Johnson Matthey (Ru, Rh, Ir), "
                     "World Nuclear Association (U), older estimates for Ar and Ge. * = low confidence: converted with an "
                     "assumed ore grade, or (rare earths) split from total rare-earth oxide by deposit type. "
                     "O, Si (as silica) and the bulk of C and Ca are not commodities in this sense; see the man-made mass map.")

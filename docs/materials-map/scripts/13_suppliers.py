@@ -159,8 +159,9 @@ def plot_country_company(c: pd.DataFrame) -> None:
                label="Largest producing country")
     for yi, r in zip(y, c.itertuples()):
         x = max(r.country_share_pct, r.company_share_pct)
+        cs = f"{r.company_share_pct:.1f}" if r.company_share_pct < 20 else f"{r.company_share_pct:.0f}"
         ax.text(x + 1.6, yi, f"{r.top_country} {r.country_share_pct:.0f}%  ·  {r.top_company} "
-                f"{r.company_share_pct:.0f}%", va="center", fontsize=8.5, color=S.INK2)
+                f"{cs}%", va="center", fontsize=8.5, color=S.INK2)
     ax.set_yticks(y, c.label, fontsize=9.5)
     ax.set_xlim(0, 100)
     ax.set_ylim(-0.6, len(c) - 0.4)

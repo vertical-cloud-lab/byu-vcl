@@ -132,8 +132,8 @@ def plot(t: pd.DataFrame) -> None:
     for s_ in ("top", "right", "left"):
         ax.spines[s_].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    fig.text(0.01, 0.01, "Sources: worldsteel Steel Statistical Yearbook 2018 (steel); AL Circle 2026, demand by product "
-             "(aluminium, a trade-press estimate); ICSG World Copper Factbook 2026, first use (copper); Westbroek et al. 2021 "
+    fig.text(0.01, 0.01, "Sources: worldsteel Steel Statistical Yearbook 2018 (steel); AL Circle, 2024 demand by product "
+             "(aluminium, a trade-press estimate); ICSG World Copper Factbook, 2025 first use (copper); Westbroek et al. 2021 "
              "(glass: shares from Harder 2018\nof about 150 Mt in 2014); FAOSTAT Forestry (wood, paper); Plastics Europe 2025 (plastics). "
              "Steel 2014 counts hot-rolled products only; coated sheet and welded tube are made from them. "
              "Unlabelled segments: data/forms_figure.csv.", fontsize=7.5, color=S.INK2)

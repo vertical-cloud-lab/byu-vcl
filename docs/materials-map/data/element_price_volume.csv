@@ -1,70 +1,70 @@
-Z,symbol,name,tonnes,usd_per_kg_element,value_usd,local_price,price_basis
-3,Li,Lithium,222000.0,62.81544668587896,13945029164.26513,False,"battery-grade lithium carbonate, per unit Li"
-4,Be,Beryllium,433.0,1500.0,649500000.0,False,Be contained in beryllium-copper master alloy
-5,B,Boron,444406.10770357813,4.126698459381309,1833930000.0,False,"combined borate imports, gross weight"
-6,C,Carbon,1550000.0,1.05,1627500000.0,False,"flake graphite, import unit value"
-7,N,Nitrogen,156000000.0,0.5897275868065966,91997503541.82907,False,"ammonia, Gulf Coast, per unit N"
-9,F,Fluorine,4511398.416886543,1.059361102338258,4779200000.0,False,"acid-grade fluorspar, import unit value"
-11,Na,Sodium,116165944.74153918,0.07613558359636281,8844361996.919918,True,"US rock salt unit value, split with Cl by mass; US natural soda ash, f.o.b."
-12,Mg,Magnesium,7162519.896101431,0.429737026165241,3078000000.0,False,"magnesium metal, European free market"
-13,Al,Aluminium,75155088.71038926,2.8549829,214566493116.14438,False,"aluminium ingot price, per unit of the Al in alumina"
-14,Si,Silicon,10070000.0,3.3713548199245285,33949543036.64,False,"silicon metal, per unit Si; ferrosilicon 75%, per unit Si"
-15,P,Phosphorus,31291938.313266594,0.7332239943178149,22944000000.0,False,"phosphate rock, f.o.b. mine"
-16,S,Sulfur,83900000.0,0.04642,3894638000.0,False,"elemental sulfur, f.o.b."
-17,Cl,Chlorine,166816392.88158798,0.052950000000000004,8832928003.080084,True,"US rock salt unit value, split with Na by mass"
-19,K,Potassium,38768015.28743564,0.8311748682797073,32223000000.0,False,"muriate of potash, per unit K2O"
-20,Ca,Calcium,1913773733.445329,0.058519666166794174,111993399999.99998,True,"US quicklime value at plant; US crude gypsum, f.o.b. mine"
-21,Sc,Scandium,52.15729212741736,1019.9916029006139,53200000.0,False,"scandium oxide, per unit Sc"
-22,Ti,Titanium,5801697.364302261,1.1011949777508512,6388800000.0,False,"ilmenite unit value, ASSUMED 50% TiO2"
-23,V,Vanadium,118000.0,21.409632528475523,2526336638.3601117,False,"vanadium pentoxide, per unit V"
-24,Cr,Chromium,14932142.510313245,1.0994805325934165,16417600000.0,False,"chromite ore, gross weight"
-25,Mn,Manganese,18700000.0,0.553,10341100000.0,False,"ore, per metric ton unit of Mn (1 mtu = 10 kg)"
-26,Fe,Iron,1600000000.0,0.1626625,260260000000.0,False,iron ore unit value on usable ore (62% Fe implied by the world totals)
-27,Co,Cobalt,302000.0,26.102700799999997,7883015641.599999,False,LME cash
-28,Ni,Nickel,3710000.0,16.812,62372520000.0,False,LME cash
-29,Cu,Copper,23000000.0,9.14255914,210278860220.0,False,LME grade A cash
-30,Zn,Zinc,11900000.0,2.7778212,33056072280.0,False,LME cash
-31,Ga,Gallium,848.0,439.0,372272000.0,False,import unit value
-32,Ge,Germanium,140.0,1991.0,278740000.0,False,germanium metal
-33,As,Arsenic,47337.25567501175,4.343101399999999,205590501.39430147,False,"arsenic metal price, per unit of the As in As2O3"
-34,Se,Selenium,3670.0,24.19,88777300.0,False,"selenium, US"
-35,Br,Bromine,440000.0,2.7,1188000000.0,False,import unit value
-38,Sr,Strontium,171732.83390317732,1.8796638514798754,322800000.0,False,"celestite, import unit value"
-39,Y,Yttrium,9843.053199828173,7.619586979506446,75000000.0,False,"yttrium oxide, per unit Y"
-40,Zr,Zirconium,634021.8542865716,4.1008050155079125,2600000000.0,False,"zircon, gross weight"
-41,Nb,Niobium,112000.0,40.0,4480000000.0,False,"ferroniobium unit value, ASSUMED 65% Nb"
-42,Mo,Molybdenum,256000.0,47.72,12216320000.0,False,"molybdenum, contained"
-44,Ru,Ruthenium,28.7,14500.608714,416167470.0918,False,ruthenium price
-45,Rh,Rhodium,21.8,149836.408308,3266433701.1144,False,rhodium price
-46,Pd,Palladium,217.0,31986.731429999996,6941120720.309999,False,palladium price
-47,Ag,Silver,25300.0,912.115359,23076518582.7,False,bullion
-48,Cd,Cadmium,22800.0,4.12,93936000.0,False,cadmium metal
-49,In,Indium,1090.0,351.0,382590000.0,False,"indium, US warehouse"
-50,Sn,Tin,294000.0,30.1592016,8866805270.4,False,LME cash
-51,Sb,Antimony,119000.0,22.5753088,2686461747.2,False,antimony metal
-52,Te,Tellurium,981.0,74.77,73349370.0,False,"tellurium, US"
-53,I,Iodine,33400.0,61.84,2065456000.0,False,"crude iodine, import unit value"
-56,Ba,Barium,4236655.154979304,0.3965392363892328,1680000000.0,False,ground barite
-57,La,Lanthanum,80133.65100752427,1.1375800518321215,91158442.8666366,False,"lanthanum oxide, per unit metal"
-58,Ce,Cerium,138086.6262677009,1.4863172994576075,205240541.44542113,False,"cerium oxide, per unit metal"
-59,Pr,Praseodymium,17830.307126462914,67.65683060109289,1206342068.8205607,False,"praseodymium oxide, per unit metal"
-60,Nd,Neodymium,57176.00822651723,65.31722129783694,3734577982.2583714,False,"neodymium oxide, per unit metal"
-62,Sm,Samarium,4151.347431966915,2.330809956105347,9676001.92568085,False,"samarium oxide, per unit metal"
-63,Eu,Europium,704.3348248090367,31.264013556199004,22020333.510932773,False,"europium oxide, per unit metal"
-64,Gd,Gadolinium,3939.734431769196,32.27318282988871,127147769.61769497,False,"gadolinium oxide, per unit metal"
-65,Tb,Terbium,503.054311797612,955.0477505820173,480440888.90289414,False,"terbium oxide, per unit metal"
-66,Dy,Dysprosium,1653.131488290687,294.9545507692308,487598655.49124956,False,"dysprosium oxide, per unit metal"
-67,Ho,Holmium,345.84944372121686,76.74898138604256,26543592.518532846,False,"holmium oxide, per unit metal"
-68,Er,Erbium,1044.9866518236963,49.1696490493842,51381626.93146218,False,"erbium oxide, per unit metal"
-70,Yb,Ytterbium,591.9382746802945,15.941514013290956,9436392.300819186,False,"ytterbium oxide, per unit metal"
-71,Lu,Lutetium,100.89408713946554,886.9830828141968,89491348.44868736,False,"lutetium oxide, per unit metal"
-73,Ta,Tantalum,2500.0,203.91396794694668,509784919.8673667,False,"tantalite, per unit Ta"
-74,W,Tungsten,82000.0,31.779223237597908,2605896305.4830284,False,"concentrate, per unit W"
-75,Re,Rhenium,79.8,1360.0,108528000.0,False,rhenium metal
-77,Ir,Iridium,7.0,154657.72728,1082604090.96,False,iridium price
-78,Pt,Platinum,179.0,30887.17749,5528804770.71,False,platinum price
-79,Au,Gold,3280.0,76775.87160000001,251824858848.00003,False,gold price
-80,Hg,Mercury,212.0,50.0,10600000.0,False,import unit value
-81,Tl,Thallium,10.0,9500.0,95000000.0,False,thallium metal
-82,Pb,Lead,4600000.0,2.39862656,11033682175.999998,False,North American average
-83,Bi,Bismuth,16300.0,11.904948000000001,194050652.4,False,bismuth metal
+Z,symbol,name,tonnes,valued_tonnes,usd_per_kg_element,value_usd,local_price,price_basis
+3,Li,Lithium,222000.0,222000.0,62.81544668587896,13945029164.26513,False,"battery-grade lithium carbonate, per unit Li"
+4,Be,Beryllium,433.0,433.0,1500.0,649500000.0,False,Be contained in beryllium-copper master alloy
+5,B,Boron,444406.10770357813,444406.10770357813,4.126698459381309,1833930000.0,False,"combined borate imports, gross weight"
+6,C,Carbon,1550000.0,1550000.0,1.05,1627500000.0,False,"flake graphite, import unit value"
+7,N,Nitrogen,156000000.0,156000000.0,0.5897275868065966,91997503541.82907,False,"ammonia, Gulf Coast, per unit N"
+9,F,Fluorine,4511398.416886543,4511398.416886543,1.059361102338258,4779200000.0,False,"acid-grade fluorspar, import unit value"
+11,Na,Sodium,116165944.74153918,116165944.74153918,0.07613558359636281,8844361996.919918,True,"US rock salt unit value, split with Cl by mass; US natural soda ash, f.o.b."
+12,Mg,Magnesium,7162519.896101431,1080000.0,2.85,3078000000.0,False,"magnesium metal, European free market"
+13,Al,Aluminium,75155088.71038926,75155088.71038926,2.8549829,214566493116.14438,False,"aluminium ingot price, per unit of the Al in alumina"
+14,Si,Silicon,10070000.0,10070000.0,3.3713548199245285,33949543036.64,False,"silicon metal, per unit Si; ferrosilicon 75%, per unit Si"
+15,P,Phosphorus,31291938.313266594,31291938.313266594,0.7332239943178149,22944000000.0,False,"phosphate rock, f.o.b. mine"
+16,S,Sulfur,83900000.0,83900000.0,0.04642,3894638000.0,False,"elemental sulfur, f.o.b."
+17,Cl,Chlorine,166816392.88158798,166816392.88158798,0.052950000000000004,8832928003.080084,True,"US rock salt unit value, split with Na by mass"
+19,K,Potassium,38768015.28743564,38768015.28743564,0.8311748682797073,32223000000.0,False,"muriate of potash, per unit K2O"
+20,Ca,Calcium,1913773733.445329,308510188.94067407,0.3630136183979846,111993399999.99998,True,"US quicklime value at plant; US crude gypsum, f.o.b. mine"
+21,Sc,Scandium,52.15729212741736,52.15729212741736,1019.9916029006139,53200000.0,False,"scandium oxide, per unit Sc"
+22,Ti,Titanium,5801697.364302261,5801697.364302261,1.1011949777508512,6388800000.0,False,"ilmenite unit value, ASSUMED 50% TiO2"
+23,V,Vanadium,118000.0,118000.0,21.409632528475523,2526336638.3601117,False,"vanadium pentoxide, per unit V"
+24,Cr,Chromium,14932142.510313245,14932142.510313245,1.0994805325934165,16417600000.0,False,"chromite ore, gross weight"
+25,Mn,Manganese,18700000.0,18700000.0,0.553,10341100000.0,False,"ore, per metric ton unit of Mn (1 mtu = 10 kg)"
+26,Fe,Iron,1600000000.0,1600000000.0,0.1626625,260260000000.0,False,iron ore unit value on usable ore (62% Fe implied by the world totals)
+27,Co,Cobalt,302000.0,302000.0,26.102700799999997,7883015641.599999,False,LME cash
+28,Ni,Nickel,3710000.0,3710000.0,16.812,62372520000.0,False,LME cash
+29,Cu,Copper,23000000.0,23000000.0,9.14255914,210278860220.0,False,LME grade A cash
+30,Zn,Zinc,11900000.0,11900000.0,2.7778212,33056072280.0,False,LME cash
+31,Ga,Gallium,848.0,848.0,439.0,372272000.0,False,import unit value
+32,Ge,Germanium,140.0,140.0,1991.0,278740000.0,False,germanium metal
+33,As,Arsenic,47337.25567501175,47337.25567501175,4.343101399999999,205590501.39430147,False,"arsenic metal price, per unit of the As in As2O3"
+34,Se,Selenium,3670.0,3670.0,24.19,88777300.0,False,"selenium, US"
+35,Br,Bromine,440000.0,440000.0,2.7,1188000000.0,False,import unit value
+38,Sr,Strontium,171732.83390317732,171732.83390317732,1.8796638514798754,322800000.0,False,"celestite, import unit value"
+39,Y,Yttrium,9843.053199828173,9843.053199828173,7.619586979506446,75000000.0,False,"yttrium oxide, per unit Y"
+40,Zr,Zirconium,634021.8542865716,634021.8542865716,4.1008050155079125,2600000000.0,False,"zircon, gross weight"
+41,Nb,Niobium,112000.0,112000.0,40.0,4480000000.0,False,"ferroniobium unit value, ASSUMED 65% Nb"
+42,Mo,Molybdenum,256000.0,256000.0,47.72,12216320000.0,False,"molybdenum, contained"
+44,Ru,Ruthenium,28.7,28.7,14500.608714,416167470.0918,False,ruthenium price
+45,Rh,Rhodium,21.8,21.8,149836.408308,3266433701.1144,False,rhodium price
+46,Pd,Palladium,217.0,217.0,31986.731429999996,6941120720.309999,False,palladium price
+47,Ag,Silver,25300.0,25300.0,912.115359,23076518582.7,False,bullion
+48,Cd,Cadmium,22800.0,22800.0,4.12,93936000.0,False,cadmium metal
+49,In,Indium,1090.0,1090.0,351.0,382590000.0,False,"indium, US warehouse"
+50,Sn,Tin,294000.0,294000.0,30.1592016,8866805270.4,False,LME cash
+51,Sb,Antimony,119000.0,119000.0,22.5753088,2686461747.2,False,antimony metal
+52,Te,Tellurium,981.0,981.0,74.77,73349370.0,False,"tellurium, US"
+53,I,Iodine,33400.0,33400.0,61.84,2065456000.0,False,"crude iodine, import unit value"
+56,Ba,Barium,4236655.154979304,4236655.154979304,0.3965392363892328,1680000000.0,False,ground barite
+57,La,Lanthanum,80133.65100752427,80133.65100752427,1.1375800518321215,91158442.8666366,False,"lanthanum oxide, per unit metal"
+58,Ce,Cerium,138086.6262677009,138086.6262677009,1.4863172994576075,205240541.44542113,False,"cerium oxide, per unit metal"
+59,Pr,Praseodymium,17830.307126462914,17830.307126462914,67.65683060109289,1206342068.8205607,False,"praseodymium oxide, per unit metal"
+60,Nd,Neodymium,57176.00822651723,57176.00822651723,65.31722129783694,3734577982.2583714,False,"neodymium oxide, per unit metal"
+62,Sm,Samarium,4151.347431966915,4151.347431966915,2.330809956105347,9676001.92568085,False,"samarium oxide, per unit metal"
+63,Eu,Europium,704.3348248090367,704.3348248090367,31.264013556199004,22020333.510932773,False,"europium oxide, per unit metal"
+64,Gd,Gadolinium,3939.734431769196,3939.734431769196,32.27318282988871,127147769.61769497,False,"gadolinium oxide, per unit metal"
+65,Tb,Terbium,503.054311797612,503.054311797612,955.0477505820173,480440888.90289414,False,"terbium oxide, per unit metal"
+66,Dy,Dysprosium,1653.131488290687,1653.131488290687,294.9545507692308,487598655.49124956,False,"dysprosium oxide, per unit metal"
+67,Ho,Holmium,345.84944372121686,345.84944372121686,76.74898138604256,26543592.518532846,False,"holmium oxide, per unit metal"
+68,Er,Erbium,1044.9866518236963,1044.9866518236963,49.1696490493842,51381626.93146218,False,"erbium oxide, per unit metal"
+70,Yb,Ytterbium,591.9382746802945,591.9382746802945,15.941514013290956,9436392.300819186,False,"ytterbium oxide, per unit metal"
+71,Lu,Lutetium,100.89408713946554,100.89408713946554,886.9830828141968,89491348.44868736,False,"lutetium oxide, per unit metal"
+73,Ta,Tantalum,2500.0,2500.0,203.91396794694668,509784919.8673667,False,"tantalite, per unit Ta"
+74,W,Tungsten,82000.0,82000.0,31.779223237597908,2605896305.4830284,False,"concentrate, per unit W"
+75,Re,Rhenium,79.8,79.8,1360.0,108528000.0,False,rhenium metal
+77,Ir,Iridium,7.0,7.0,154657.72728,1082604090.96,False,iridium price
+78,Pt,Platinum,179.0,179.0,30887.17749,5528804770.71,False,platinum price
+79,Au,Gold,3280.0,3280.0,76775.87160000001,251824858848.00003,False,gold price
+80,Hg,Mercury,212.0,212.0,50.0,10600000.0,False,import unit value
+81,Tl,Thallium,10.0,10.0,9500.0,95000000.0,False,thallium metal
+82,Pb,Lead,4600000.0,4600000.0,2.39862656,11033682175.999998,False,North American average
+83,Bi,Bismuth,16300.0,16300.0,11.904948000000001,194050652.4,False,bismuth metal

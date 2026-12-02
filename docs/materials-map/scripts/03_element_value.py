@@ -172,14 +172,18 @@ def main() -> None:
             continue
         rows.append(dict(symbol=r.symbol, commodity=r.commodity or "(external figure)", series=r.series, quantity_t=qty,
                          quantity_is="reported commodity" if gross else "contained element",
-                         usd_per_t=usd_t, value_usd=qty * usd_t, price_basis=basis, local_price=local))
+                         usd_per_t=usd_t, value_usd=qty * usd_t, price_basis=basis, local_price=local,
+                         element_t=r.element_tonnes))
     v = pd.DataFrame(rows)
-    v.to_csv(DATA / "element_value_chains.csv", index=False)
-    el = v.groupby("symbol").agg(value_usd=("value_usd", "sum"), local_price=("local_price", "any"),
+    v.drop(columns="element_t").to_csv(DATA / "element_value_chains.csv", index=False)
+    el = v.groupby("symbol").agg(value_usd=("value_usd", "sum"), valued_tonnes=("element_t", "sum"),
+                                 local_price=("local_price", "any"),
                                  price_basis=("price_basis", lambda s: "; ".join(dict.fromkeys(s)))).reset_index()
     prod = pd.read_csv(DATA / "element_production.csv")[["Z", "symbol", "name", "tonnes"]]
     el = prod.merge(el, on="symbol", how="left")
-    el["usd_per_kg_element"] = el["value_usd"] / el["tonnes"] / 1e3
+    # Price per kg over the element that was valued. For calcium (lime and gypsum, not cement) and
+    # magnesium (metal, not magnesite) that is less than the element's whole production.
+    el["usd_per_kg_element"] = el["value_usd"] / el["valued_tonnes"] / 1e3
     el.to_csv(DATA / "element_value.csv", index=False)
     top = el.dropna(subset=["value_usd"]).sort_values("value_usd", ascending=False)
     print(f"elements valued: {len(top)}; total ${top.value_usd.sum()/1e12:.2f} trillion")

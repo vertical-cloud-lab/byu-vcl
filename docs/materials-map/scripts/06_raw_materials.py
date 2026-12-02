@@ -137,7 +137,7 @@ def plot(d: pd.DataFrame) -> None:
     ax2.legend(handles, CATS, loc="lower right", fontsize=9)
     fig.text(0.03, 0.012, "Sources: UNEP IRP GRO 2024; GAIN 2025 (aggregates); Energy Institute Statistical Review 2026 "
              "(fuels; gas converted at an assumed 0.75 kg/m3);\nFAOSTAT (wood, converted from m3 with FAO factors); "
-             "USGS MCS 2026 (minerals). Metal ores other than iron and bauxite: see the element maps (contained metal).",
+             "USGS MCS 2026 (minerals). Metal ores not shown here are in the element maps, as contained metal.",
              fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "raw_materials.png")
     plt.close(fig)

@@ -5,10 +5,11 @@ three earlier tables (bulk inorganic, plastics, wood/bio-based, metals forms) pl
 `scripts/add_rows.py`, which checks each quote against the locally extracted source text where one exists (`_check`).
 Exact duplicates are dropped. Rows from different sources for the same material are kept on purpose as cross-checks, so filter by source before summing.
 
-Four rows were added by hand afterwards (2 December 2026), so the table now has 381 rows:
+Six rows were added by hand afterwards (2 December 2026), so the table now has 383 rows:
 
 - living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass, quoted from the paper's abstract as read from PubMed, with the main text's statement that both masses are dry weight;
 - three rows from the Bureau of International Recycling's *World Steel Recycling in Figures 2020-2024* for section 2b: recycled steel used each year worldwide (a rounded estimate, about 630 Mt), use in BIR's seven key countries and regions (460.6 Mt in their 1,548.1 Mt of crude steel, 82% of the world's; BIR says the verified data in its statistics cover around 76% of world steelmaking), and the 2024 crude steel total BIR cites (1,882.6 Mt). The two scrap rows are tagged `Iron and steel (intermediate)`, like pig iron and DRI: they are inputs to steel, not additions to it. The PDF's text comes in two columns, so the quotes were read column by column.
+- two rows of world population (World Bank indicator SP.POP.TOTL, read from its API: 8,140,897,523 in 2024 and 7,853,863,139 in 2020), for the short answer's tonnes per person. They are tagged `context: comparison (not man-made)` and have no `value_Mt`.
 
 ## Class mapping
 - `Metals`: steel, pig iron and DRI (tagged `intermediate`, do not add to steel), Al, Cu, Zn, Pb, Ni, Mg, Ti sponge, Si metal, castings.

@@ -3,6 +3,8 @@
 Each element at its primary production (02_element_production.py) and its 2024 price per
 kilogram of contained element (03_element_value.py). The diagonals are lines of equal
 yearly value, so an element's distance along them is what its production is worth.
+Calcium and magnesium are placed at the part of their production that is valued (lime and
+gypsum; magnesium metal), so that tonnage times price is still their value.
 
 Input : data/element_value.csv
 Output: figures/element_price_volume.png, data/element_price_volume.csv
@@ -29,12 +31,14 @@ def main() -> None:
     v = pd.read_csv(DATA / "element_value.csv")
     v = v[v.tonnes.gt(0) & v.usd_per_kg_element.gt(0)].copy()
     v["local_price"] = v.local_price.astype(str).eq("True")
-    v[["Z", "symbol", "name", "tonnes", "usd_per_kg_element", "value_usd", "local_price", "price_basis"]].to_csv(
-        DATA / "element_price_volume.csv", index=False)
+    v[["Z", "symbol", "name", "tonnes", "valued_tonnes", "usd_per_kg_element", "value_usd", "local_price",
+       "price_basis"]].to_csv(DATA / "element_price_volume.csv", index=False)
+    part = v[v.valued_tonnes.lt(v.tonnes * 0.999)].set_index("symbol")  # valued on part of their production
+    v["tonnes"] = v.valued_tonnes  # plot where tonnage x price = value
 
     S.setup()
     fig, ax = plt.subplots(figsize=(13, 9))
-    fig.subplots_adjust(left=0.09, right=0.97, top=0.86, bottom=0.12)
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.86, bottom=0.13)
     fig.text(0.015, 0.97, "A map of the elements: how much is made, and what a kilogram costs", fontsize=17,
              fontweight="bold", va="top")
     fig.text(0.015, 0.925, f"{len(v)} elements: world primary production against the 2024 price per kg of contained "
@@ -72,7 +76,10 @@ def main() -> None:
     fig.text(0.015, 0.015, "Production and prices: USGS Mineral Commodity Summaries 2026 data release, plus Johnson "
              "Matthey for Ru, Rh and Ir production; conversions in element_contributions.csv and "
              "element_value_chains.csv.\nElements without a price in the release (H, U, the noble gases and others) "
-             "are left out. Calcium is valued as lime and gypsum, not cement.", fontsize=7.5, color=S.INK2)
+             "are left out. Calcium and magnesium sit at the part of production that is valued: the calcium in lime and "
+             f"gypsum ({part.loc['Ca', 'valued_tonnes'] / 1e9:.2f} of {part.loc['Ca', 'tonnes'] / 1e9:.1f} Gt; cement is not "
+             f"valued) and\nmagnesium metal ({part.loc['Mg', 'valued_tonnes'] / 1e6:.1f} of "
+             f"{part.loc['Mg', 'tonnes'] / 1e6:.1f} Mt; magnesite is not valued).", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "element_price_volume.png")
     plt.close(fig)
     fit = np.polyfit(np.log10(v.tonnes), np.log10(v.usd_per_kg_element), 1)
