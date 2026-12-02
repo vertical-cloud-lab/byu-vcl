@@ -24,6 +24,10 @@ ISO2 = {"Australia": "AU", "Brazil": "BR", "Canada": "CA", "Chile": "CL", "China
         "Peru": "PE", "Russia": "RU", "South Africa": "ZA", "Turkey": "TR", "United States": "US", "Gabon": "GA",
         "Mozambique": "MZ", "Burma": "MM", "Guinea": "GN", "Morocco": "MA", "Japan": "JP", "Korea, Republic of": "KR",
         "Rwanda": "RW", "Argentina": "AR", "Bolivia": "BO", "Philippines": "PH", "Norway": "NO", "Germany": "DE"}
+# Elements whose commodity carries "Is critical mineral 2025 = Yes" in the USGS MCS 2026 data
+# release (the 2025 US critical minerals list). Tm is covered only as part of "Rare Earths".
+CRITICAL_2025 = set("Al Sb As Ba Be Bi B Ce Cs Cr Co Cu Dy Er Eu F Gd Ga Ge C Hf Ho In Ir La Pb Li Lu Mg Mn Nd Ni Nb "
+                    "Pd P Pt K Pr Re Rh Rb Ru Sm Sc Si Ag Ta Te Tb Ti Sn W V Yb Y Zn Zr Tm".split())
 # Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
 NO_CONCENTRATION = {"Ne", "Kr", "Xe"}
 
@@ -81,9 +85,11 @@ def main() -> None:
            subtitle="Share of world primary production from the single largest producing country, about 2024.",
            fmt=lambda x: f"{x*100:.0f}%", out=str(FIG / "pt_top_country_share.png"), log=False, vmin=0, vmax=1,
            labels=lab, cbar_label="top country's share of world production",
+           marks={k: "◆" for k in CRITICAL_2025},
            footnote="Country shares from USGS MCS 2026 country tables (World Nuclear Association for U). For rare earths "
                     "the share is of total rare-earth oxide. Elements counted through a compound (Al via alumina, Mg via "
-                    "magnesite, Ca via cement) take that compound's country split.")
+                    "magnesite, Ca via cement) take that compound's country split. ◆ = on the 2025 US critical minerals list "
+                    "(flag in the USGS MCS 2026 data release).")
 
     av = DATA / "catalog_element_availability.csv"
     if av.exists():

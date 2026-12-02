@@ -129,6 +129,10 @@ EXTERNAL = [
      "World Nuclear Association, World Uranium Mining Production (updated 23 Oct 2026), https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production"),
 ]
 
+# Where the tonnage series has no country rows, the country split of a close series is used:
+# ilmenite is about 95% of ilmenite plus rutile.
+CONC_SERIES = {"Ti": ("Titanium Mineral Concentrates", "Mine production: ilmenite")}
+
 # Elements with no figure, and why (shown as blank cells)
 NO_DATA = {
     "O": "oxygen is not tracked as a commodity; it is the largest element in materials by mass (see the composition tables)",
@@ -245,7 +249,8 @@ def main() -> None:
                        confidence=max(g.confidence, key=order.get),
                        basis=" + ".join(f"{r.commodity or 'external'}: {r.basis}" for r in g.itertuples()),
                        principal_commodity=p.commodity)
-            cc = conc[(conc.commodity == p.commodity) & (conc.series == p.series)]
+            com, ser = CONC_SERIES.get(sym, (p.commodity, p.series))
+            cc = conc[(conc.commodity == com) & (conc.series == ser)]
             if len(cc) == 1:
                 cc = cc.iloc[0]
                 rec.update(top1_country=cc.top1_country, top1_share=cc.top1_share, top3_share_sum=cc.top3_share_sum,

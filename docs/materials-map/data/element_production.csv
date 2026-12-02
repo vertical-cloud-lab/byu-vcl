@@ -20,7 +20,7 @@ Z,symbol,name,tonnes,year,confidence,basis,chains,principal_commodity,top1_count
 19,K,Potassium,38768015.28743564,2024,medium,Potash: K2O equivalent x K in K2O,1,Potash,Canada,0.3084,0.6574,0.1802,0.1802,
 20,Ca,Calcium,1913773733.445329,2024,low,"Cement: cement, ASSUMED 55% CaO as produced (clinker is about 65% CaO; world cement is about 72% clinker plus limestone, slag, gypsum), x Ca in CaO + Lime: lime, ASSUMED 90% CaO equivalent (includes hydrated and dolomitic lime), x Ca in CaO + Phosphate Rock: Ca accompanying P in fluorapatite Ca5(PO4)3F, same 30% P2O5 assumption + Gypsum: gypsum counted as CaSO4.2H2O x Ca + Fluorspar: Ca in fluorspar, same 90% CaF2 assumption",5,Cement,China,0.4615,0.5977,0.2292,0.2813,
 21,Sc,Scandium,52.15729212741736,2025,medium,external: about 80 t of scandium oxide x Sc in Sc2O3,1,,,,,,,
-22,Ti,Titanium,5801697.364302261,2024,medium,Titanium Mineral Concentrates: TiO2 content of ilmenite and rutile x Ti in TiO2,1,Titanium Mineral Concentrates,,,,,,
+22,Ti,Titanium,5801697.364302261,2024,medium,Titanium Mineral Concentrates: TiO2 content of ilmenite and rutile x Ti in TiO2,1,Titanium Mineral Concentrates,China,0.3301,0.6764,0.1837,0.185,
 23,V,Vanadium,118000.0,2024,high,Vanadium: V content,1,Vanadium,China,0.7119,0.9581,0.545,0.545,
 24,Cr,Chromium,14932142.510313245,2024,low,"Chromium: chromite ore gross weight, ASSUMED 44% Cr2O3 (marketable ores run about 40-50%), x Cr in Cr2O3",1,Chromium,South Africa,0.4617,0.7722,0.2714,0.2751,
 25,Mn,Manganese,18700000.0,2024,high,Manganese: Mn content of ore,1,Manganese,South Africa,0.4005,0.7342,0.2386,0.2429,
