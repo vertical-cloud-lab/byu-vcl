@@ -86,7 +86,7 @@ def load_costs():
     return pd.read_csv(p).set_index("slug") if os.path.exists(p) else pd.DataFrame()
 
 
-def sessions(rows, days):
+def sessions(rows, days, override=None):
     rt = pd.read_csv(os.path.join(HERE, "data", "record_times.csv"))
     rt["t"] = pd.to_datetime(rt.created_utc, utc=True, format="mixed").dt.tz_convert(TZ).dt.tz_localize(None)
     rt = rt.set_index("link")
@@ -128,6 +128,8 @@ def sessions(rows, days):
             dur, basis = video, "video length"
         if d.slug == "cubxl" and cub_h.get(str(D.date()), 0) > dur:
             dur, basis = float(cub_h[str(D.date())]), "device log"
+        if override and (d.slug, d.category) in override:
+            dur, basis = override[(d.slug, d.category)], "sensitivity override"
         dur = min(dur, 24.0)
         m = START_RE.search(str(d.what or ""))
         H = pd.Timedelta(hours=dur)
@@ -313,7 +315,8 @@ def fig_cost(T, t, path):
     ax.set_yticks(y)
     ax.set_yticklabels(L.name, fontsize=8.5, color=INK)
     ax.set_ylim(-0.7, n - 0.3)
-    ax.set_xlim(0, xmax * 1.45)
+    ax.set_xlim(0, min(125, xmax * 1.45))
+    ax.set_xticks([v for v in range(0, 101, 20) if v <= xmax * 1.45])
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0f}%"))
     ax.tick_params(axis="x", colors=INK2, labelsize=8)
     ax.tick_params(axis="y", length=0)
@@ -321,15 +324,16 @@ def fig_cost(T, t, path):
     for s in ax.spines.values():
         s.set_visible(False)
     ax.legend(loc="lower right", frameon=False, fontsize=8.5, labelcolor=INK)
-    ax.set_title(f"Where the money is versus where the science hours are. Cost-weighted science utilization: "
-                 f"{pct(t.get('science_cw_bh'))} of business hours, {pct(t.get('science_cw_week'))} of the week",
-                 loc="left", fontsize=10, color=INK)
-    fig.subplots_adjust(left=0.24, right=0.98, top=1 - 0.55 / fig_h, bottom=0.35 / fig_h)
+    ax.set_title("Where the equipment money is, and where the science hours are", loc="left", fontsize=11, color=INK, pad=22)
+    ax.text(0, 1.0, f"Cost-weighted science utilization: {pct(t.get('science_cw_bh'))} of business hours, "
+            f"{pct(t.get('science_cw_week'))} of the whole week. Total cost ${t.get('cost_total', 0) / 1000:,.0f}k.",
+            transform=ax.transAxes, fontsize=8.5, color=INK2, va="bottom")
+    fig.subplots_adjust(left=0.24, right=0.98, top=1 - 0.7 / fig_h, bottom=0.35 / fig_h)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
 
 
-def write_md(T, t, S, path):
+def write_md(T, t, S, path, sens=None):
     L = T[T.group == "instrument"].sort_values("science_util_bh", ascending=False)
     has_cost = "cost_usd" in L and L.cost_usd.notna().all()
     o = ["# Equipment utilization in hours, and weighted by cost", "",
@@ -356,6 +360,12 @@ def write_md(T, t, S, path):
               f"{pct(t['any_cwt_bh'], 2)} | {pct(t['any_cwt_week'], 2)} | | |"]
     o += [f"| All {t['n']}, unweighted mean | | | | {pct(t['science_mean_bh'], 2)} | {pct(t['science_mean_week'], 2)} | "
           f"{pct(t['any_mean_bh'], 2)} | {pct(t['any_mean_week'], 2)} | | |", ""]
+    if sens:
+        ts, label = sens
+        o += [f"**Sensitivity: {label}.** The atomizer is {100 * L.set_index('slug').cost_usd.get('repowder-atomizer', 0) / t['cost_total']:.0f}% "
+              f"of the cost, so this moves the cost-weighted science figures to **{pct(ts['science_cw_bh'], 2)}** of business hours "
+              f"and **{pct(ts['science_cw_week'], 2)}** of the week (pooled, unweighted: {pct(ts['science_util_bh'], 2)} and "
+              f"{pct(ts['science_util_week'], 2)}).", ""] if has_cost else []
     sh = T[T.group == "shared"]
     if len(sh):
         o += ["## Shared instruments (not lab-owned; hours from the lab's first use)", "",
@@ -382,7 +392,11 @@ def main():
     S.sort_values(["slug", "date"]).to_csv(os.path.join(HERE, "sessions.csv"), index=False, float_format="%.3f")
     T.sort_values(["group", "science_util_week"], ascending=[True, False]).to_csv(
         os.path.join(HERE, "time_utilization.csv"), index=False, float_format="%.5f")
-    write_md(T, t, S, os.path.join(HERE, "RESULTS_time.md"))
+    # Sensitivity: the PI's planning figure of about 6 h per atomizer run (byu-vcl#107) instead of logged/footage lengths.
+    S6 = sessions(rows, days, override={("repowder-atomizer", "science"): 6.0})
+    T6, _ = per_instrument(rows, S6, costs)
+    t6 = totals(T6)
+    write_md(T, t, S, os.path.join(HERE, "RESULTS_time.md"), sens=(t6, "every atomizer run occupying it for 6 h, the planning figure in byu-vcl#107"))
     fig_time(T, os.path.join(HERE, "fig_time_utilization.png"))
     fig_week(grids, None, os.path.join(HERE, "fig_hour_of_week.png"))
     if "cost_usd" in T and T[T.group == "instrument"].cost_usd.notna().all():
@@ -392,6 +406,7 @@ def main():
                  "any_hours", "any_util_bh", "any_util_week", "science_hours_logged_share"]].round(4).to_string(index=False))
     for k, v in t.items():
         print(k, round(v, 5) if isinstance(v, float) else v)
+    print("6 h atomizer:", {k: round(v, 5) for k, v in t6.items() if "science" in k and isinstance(v, float)})
 
 
 if __name__ == "__main__":

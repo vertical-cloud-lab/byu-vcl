@@ -62,7 +62,7 @@ TOKEN_PATTERNS = {
     "private key block": r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)",
 }
 URI_PASSWORD = re.compile(r"((?:mongodb(?:\+srv)?|mqtts?|postgres(?:ql)?|mysql|redis|amqps?)://[^:/\s@]+:)([^@\s]+)(@)")
-SECRET_ENV = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|_KEY$|_PAT|_URI$|HOSTNAME|ACCESS_CODE|SEED|PICKLE|BROKER|TAILNET|_IP$|_EMAIL$")
+SECRET_ENV = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|_KEY$|_PAT$|_URI$|HOSTNAME|ACCESS_CODE|SEED|PICKLE|BROKER|TAILNET|_IP$|_EMAIL$")
 
 
 def redactor():
