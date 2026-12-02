@@ -1,0 +1,2 @@
+timestamp,locationId,locationName,pm01,pm02,pm10,pm01_corrected,pm02_corrected,pm10_corrected,pm003Count,atmp,rhum,rco2,atmp_corrected,rhum_corrected,rco2_corrected,wifi,model,firmwareVersion,tvoc,tvocIndex,noxIndex,batteryVoltage,panelVoltage,datapoints,fetched_at
+2026-12-01T00:00:00.000Z,184200,CB 154,0.0,0.0,0.0,0.0,0.1,0.0,5,25.9,23,444,25.9,23,444,-57,I-9PSL-DE,3.7.1,187.3,147,1,,,1439,2026-12-02T09:36:16Z
