@@ -289,7 +289,7 @@ Left out on purpose, to avoid counting the same mass twice:
 - **Steel.** In 2017, long products (bar, rod, rebar and sections) were 49% of hot-rolled
   output and flat products (coil, sheet and plate) 47%. The more detailed 2014 split of
   hot-rolled products puts sheet and coil at 23%, rebar 17%, plate 16% and wire rod 12%,
-  and leaves 12% unitemised. Coated sheet (121 Mt) and welded tube (91 Mt) are made from
+  and leaves 12% not itemised. Coated sheet (121 Mt) and welded tube (91 Mt) are made from
   those products, so they are not added on top. worldsteel's free yearbooks stop there,
   and China stopped reporting the detail in 2015.
 - **Aluminium, 2024 demand.** Extrusions 34%, flat-rolled products including foil 32%,
@@ -300,6 +300,11 @@ Left out on purpose, to avoid counting the same mass twice:
 - **Glass, 2014.** Containers 48%, flat glass 42%, fibre and other 6%, tableware 5%.
 - **Plastics.** No credible world split by product form (film, sheet, pipe, profile,
   moulding) was found, only splits by polymer and by end use.
+
+The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
+rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
+source quote for each number. World and regional production figures, 377 sourced rows
+from bulk chemicals to carbon fibre, are in [`data/production.csv`](data/production.csv).
 
 ![A map of engineered materials, by material and form](figures/engineered_map.png)
 
@@ -315,11 +320,6 @@ year:
 Form shares come from other years than the totals they divide: steel's are 2014 shares of
 hot-rolled products applied to 2024 raw steel, and 12% of that hot-rolled output is not
 itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
-
-The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
-rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
-source quote for each number. World and regional production figures, 377 sourced rows
-from bulk chemicals to carbon fibre, are in [`data/production.csv`](data/production.csv).
 
 ### 4b. What stock sellers list (the McMaster view)
 

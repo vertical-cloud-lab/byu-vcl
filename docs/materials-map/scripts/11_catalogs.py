@@ -209,7 +209,7 @@ def plot_forms(t: pd.DataFrame) -> None:
     fig.text(0.015, 0.97, "Metal forms: stockists list more tube and shapes, and no castings", fontsize=17,
              fontweight="bold", va="top")
     fig.text(0.015, 0.905, "Steel, aluminium, copper and cast iron by product form: share of world output by mass, "
-             "against share of\nthe listings of five US metals service centres. Line: range across the sellers.",
+             "against share of\nthe listings of five North American metals service centres. Line: range across the sellers.",
              fontsize=10.5, color=S.INK2, va="top")
     y = np.arange(len(t))
     for k, (col, lab, color) in enumerate([("world_share", "World output, by mass", S.SLOTS[0]),
@@ -290,7 +290,7 @@ def plot(t: pd.DataFrame) -> None:
         S.tidy_axes(ax, "x")
         ax.tick_params(axis="y", length=0)
         n = int(g.n_sellers.iloc[0])
-        ax.set_title(f"{panel}: {n} {'US metals service centres' if panel == 'Metals' else 'plastics distributors'}",
+        ax.set_title(f"{panel}: {n} {'North American metals service centres' if panel == 'Metals' else 'plastics distributors'}",
                      fontsize=12, loc="left")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in series]
     fig.legend(handles, [s[1] for s in series], loc="upper left", bbox_to_anchor=(0.015, 0.875), ncol=3,
