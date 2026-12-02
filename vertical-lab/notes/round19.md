@@ -231,3 +231,6 @@ into the same frames where round 19 cut the clip back out of round 18's video, a
 again (`plate`, `floor`, `lab`). The shots after the turnaround move 0.6 s later: the BN clip, drawn at 20 fps in
 round 15, is 0.6 s longer at 15. A recut from round 18's video stays right except for those three shots, whose frames
 now show the lab's props.
+
+**Corrected in round 20:** `prep` carried on round 18's caption match, 2.4 s early (`notes/round18.md` §6). In this
+video it is 4002.04-4014.24, still 4003.9 (it was given as 3999.64-4011.84 / 4001.5); the other shots are unchanged.

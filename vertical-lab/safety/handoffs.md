@@ -4158,7 +4158,10 @@ Each shot was carried on from round 18's long-form ([`../r19_highlight_map.py`](
 [`../out/r19_highlight_map.json`](../out/r19_highlight_map.json)): where round 19 cut the clip back out of round 18's
 video, by the same offset into the same frames; where it drew the clip again with the lab's floor props
 (`plate`, `floor`, `lab`), by its sub-step (same caption, same occurrence), then that part's start
-in round 19's long-form. Round 18's times are those the round-18 block of this section gave.
+in round 19's long-form. Round 18's times are those the round-18 block of this section gave, except `prep`'s, which
+round 20 corrected (below). Of the 14 shots, **eight** are in round 18's renders (`charge`, `atomize`, `sieve`, `powder`,
+`tensile`, `prep`, `characterize`, `waste`), three in round 19's (`plate`, `floor`, `lab`) and three in round 16's
+(`coupling`, `safety`, `scaleup`). The round-18 block said seven were its renders; its table listed these same eight.
 
 | Shot (`SHOTS` key) | Clip in round 19's long-form | Its frames | Round 18: t0-t1 (still) | **Round 19: t0-t1 (still)** | Matched by |
 | --- | --- | --- | --- | --- | --- |
@@ -4167,7 +4170,7 @@ in round 19's long-form. Round 18's times are those the round-18 block of this s
 | `sieve` (Sieve and print) | `alloy_print` | round 18's render, cut from round 18's video | 2968.4-2980.4 (2979.47) | **2969.03-2981.03 (2980.1)**, 49:29 | the same offset in the same frames (cut from round 18's video) |
 | `powder` (The powder, checked) | `alloy_powder` | round 18's render, cut from round 18's video | 3254.4-3267.9 (3267.47) | **3255.03-3268.53 (3268.1)**, 54:15 | the same offset in the same frames (cut from round 18's video) |
 | `tensile` (Depowder, cut, heat treat, test) | `alloy_workflow` | round 18's render, cut from round 18's video | 3714.9-3727.39 (3726.37) | **3715.53-3728.02 (3727.0)**, 61:55 | the same offset in the same frames (cut from round 18's video) |
-| `prep` (Sample prep) | `alloy_prep` | round 18's render, cut from round 18's video | 3999.0-4011.2 (4000.86) | **3999.64-4011.84 (4001.5)**, 66:39 | the same offset in the same frames (cut from round 18's video) |
+| `prep` (Sample prep) | `alloy_prep` | round 18's render, cut from round 18's video | 4001.4-4013.6 (4003.26); round 18's block had 3999.0-4011.2 (4000.86) | **4002.04-4014.24 (4003.9)**, 66:42 | the same offset in the same frames (cut from round 18's video); round 18's time corrected in round 20 (below) |
 | `characterize` (Characterizing the build) | `alloy_characterize` | round 18's render, cut from round 18's video | 4146.4-4158.4 (4157.46) | **4147.04-4159.04 (4158.1)**, 69:07 | the same offset in the same frames (cut from round 18's video) |
 | `plate` (Automating the atomizer (#353)) | `atom_plate` | round 19's render | 2371.8-2383.1 (2372.8) | **2371.8-2383.05 (2372.8)**, 39:31 | sub-step 100 -> 100 (7/12: It takes the old plate near its free end, the pads) |
 | `coupling` (Services on every tray) | `vlm_coupling` | round 16's render, cut from round 18's video | 254.0-265.0 (262.0) | **254.0-265.0 (262.0)**, 4:14 | the same offset in the same frames (cut from round 18's video) |
@@ -4181,6 +4184,12 @@ in round 19's long-form. Round 18's times are those the round-18 block of this s
   powder point by the rePowder; `floor`: the kit boards, gas panel and lockout station round the spill; `lab`: the year's
   video counter for 28 cameras). `band_top` (where the long-form's caption band starts) may move where a caption
   changed: re-run its `bandscan` on the new source.
+- **`prep`, corrected in round 20.** PR #390's recut found the shot at **4001.4-4013.6, still 4003.26** in round 18's
+  video. Round 18's prep render keeps round 16's timeline (round 15's render; both parts are 281.6 s), 107.4 s later,
+  as the other alloy shots do, so the shot keeps its offset into the part. Round 18 had matched it by its on-screen
+  caption instead, which landed 2.4 s early (3999.0-4011.2, 4000.86), and round 19 carried that on as 3999.64-4011.84
+  (4001.5). The right times in round 19's video are 4002.04-4014.24 (4003.9). `out/r18_highlight_map.json` is corrected
+  and `out/r19_highlight_map.json` regenerated from it; no other shot moved.
 - **The batch's own shots** in this long-form: the walk round the batch (`safety_batch`) at
   9:43.23-10:50.83; the layout still at
   10:50.83; the Shuttles' side-panel floor (#484) at

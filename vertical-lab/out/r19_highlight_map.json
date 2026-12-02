@@ -72,16 +72,16 @@
  {
   "key": "prep",
   "title": "Sample prep",
-  "t0_18": 3999.0,
-  "t1_18": 4011.2,
-  "still_18": 4000.86,
+  "t0_18": 4001.4,
+  "t1_18": 4013.6,
+  "still_18": 4003.26,
   "matched_by": "the same offset in the same frames (cut from round 18's video)",
-  "t0_19": 3999.64,
+  "t0_19": 4002.04,
   "clip": "alloy_prep",
   "render": "round 18's video",
   "render_18": "round 18",
-  "t1_19": 4011.84,
-  "still_19": 4001.5
+  "t1_19": 4014.24,
+  "still_19": 4003.9
  },
  {
   "key": "characterize",

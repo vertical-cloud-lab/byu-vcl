@@ -70,12 +70,12 @@
   "t0": 3894.0,
   "t1": 3906.2,
   "still": 3895.86,
-  "matched_by": "by its caption (\"The 320-grit disc from the bottom shelf...\"): round 16's frames were round 15's render, whose sub-steps no committed file records",
-  "t0_18": 3999.0,
+  "matched_by": "the same offset into the part, 107.4 s later, as the other alloy shots: round 18's prep render keeps round 16's timeline (round 15's render; both parts 281.6 s). Corrected in round 20 after PR #390's recut; round 18 had matched its caption (\"The 320-grit disc from the bottom shelf...\"), which landed 2.4 s early: 3999.0-4011.2 (4000.86)",
+  "t0_18": 4001.4,
   "clip": "alloy_prep",
   "render": "round 18",
-  "t1_18": 4011.2,
-  "still_18": 4000.86
+  "t1_18": 4013.6,
+  "still_18": 4003.26
  },
  {
   "key": "characterize",

@@ -184,3 +184,9 @@ narration placed it, so a line over a recovered clip keeps that round's timing.
 Not touched. `r18_highlight_map.py` carries each of its shots from round 16's long-form to round 18's by sub-step (the
 same caption's same occurrence), and `safety/handoffs.md` lists the new times. One shot, `prep`, is matched by its
 on-screen caption: round 16's video used round 15's chapter 6 frames, whose sub-steps no committed file records.
+
+**Corrected in round 20:** matching `prep` by its caption landed 2.4 s early. Round 18's prep render keeps round 16's
+timeline (both parts are 281.6 s), 107.4 s later, as the other alloy shots do, so the shot keeps its offset into the
+part: 4001.4-4013.6, still 4003.26, not 3999.0-4011.2 / 4000.86 (PR #390's recut found it). The section of
+`safety/handoffs.md` written this round also said seven of the shots were this round's renders; its table listed eight.
+`out/r18_highlight_map.json` and `safety/handoffs.md` carry the corrected times.

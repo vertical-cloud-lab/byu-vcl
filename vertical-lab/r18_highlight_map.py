@@ -5,7 +5,10 @@ A shot's time in round 16's video lies in one of its parts (round 16's out/longf
 moment is found by its sub-step in that render (its sub-step JSON as round 16 committed it) and carried to the same
 sub-step of the render round 18's long-form uses (this round's out/clean/<clip>.json for a clip drawn again; round 17's
 for one of its renders; round 16's own for a clip whose frames are round 16's), then to that part's start in round 18's
-out/longform.json. A still or card keeps its offset.
+out/longform.json. A still or card keeps its offset. A part whose old render's sub-steps no committed file records
+(round 16's `prep`: round 15's frames) keeps its offset too, which is right where the new render keeps the old
+timeline. Round 18 matched `prep` by its caption by hand instead, 2.4 s early; round 20 put the offset times in
+out/r18_highlight_map.json (notes/round18.md, section 6).
 
     python3 r18_highlight_map.py /path/to/highlight.py      # -> out/r18_highlight_map.json and a markdown table
 """
