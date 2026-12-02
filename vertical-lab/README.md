@@ -9,6 +9,31 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## Round 20: tidy-ups after round 19 (2026-12-02)
+
+Sterling on #318 (2026-12-02): four short fixes. Nothing was rendered, and the long-form stays round 19's.
+
+- **The prep shot's time** (PR #390's recut): round 18's prep render keeps round 16's timeline, 107.4 s later, like the
+  other alloy shots. Its time in round 18's video is therefore **4001.4-4013.6 (still 4003.26)**, not
+  3999.0-4011.2 (4000.86): matching by caption had landed 2.4 s early. Round 19's time follows, **4002.04-4014.24
+  (4003.9)**, and no other shot moves ([`out/r18_highlight_map.json`](out/r18_highlight_map.json),
+  [`out/r19_highlight_map.json`](out/r19_highlight_map.json), [`safety/handoffs.md`](safety/handoffs.md) § PR #390,
+  which now says eight shots are round 18's renders, as its table lists).
+- **Chapters 3 and 5's audits**, re-run on round 18's frames with the bond plates read as floor: chapter 3 has
+  **0** of 3,410 frames (192 as rendered) and chapter 5 has **3** (35), round 16's plate in the rotor and bar in its
+  trough. With the plates put back on `sb_steel`, the same audit gives the 192 frame for frame. `sb_plate` has the
+  same colour and finish, so the frames themselves are unchanged and the long-form was not rebuilt
+  ([table](#renders-round-18)).
+- **The gallery glazing** is priced for the glass as settled, one rack bay (61 ft²), and its staff door (21 ft²), at
+  the first proposal's $45-80/ft²: **$5,125 ($3,690-6,560)**, not $11,000 for 175 ft², or $12,300-24,600 if fire-rated
+  ([`safety/price_r20.py`](safety/price_r20.py)). #318's floor comes to **$615,044 ($445,864-787,957)** one-time in cash
+  ($5,875 less), with the yearly figure unchanged. [`safety/handoffs.md`](safety/handoffs.md) opens with a round-20
+  block for 344-U6, 344-Z10 and 410-10.
+- **The turnaround's `PARK['left']`** (-760, -40, 90) is deleted from [`atom_base.py`](atom_base.py), along with its copy in
+  `atom_ground.ATOMIZER_SPOTS`. No clip parked there, and it stood on the model's vacuum pump, 10 mm from the
+  rePowder's B570 sign. The drawn plates are byte-identical. [`atom_parks_check.py`](atom_parks_check.py) re-run: 18
+  parks, the nearest 110 mm from a prop.
+
 ## Round 19: the safety batch's last pieces: the own-floor clips with the lab's props, PR #489's clashes, one hydrogen count, PR #331's points (2026-12-01)
 
 Sterling on #318 (2026-12-01): "round 19: finish the safety batch's last pieces": the clips that build their own floor
