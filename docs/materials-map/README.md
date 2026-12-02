@@ -12,7 +12,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   about 6 tonnes per person per year, and nearly 150 tonnes per person in use, for a world
   population of about 8.2 billion in 2024 and 7.8 billion in 2020. The categories in
   Elhacham et al. 2020 add up to 1,154 Gt in use in 2020, which the paper rounds to
-  1.1 Tt. Food, feed and fuel are not counted.
+  1.1 Tt. That is about as much as all living biomass: doubling roughly every 20 years,
+  man-made mass passed it around 2020 (±6 years). Food, feed and fuel are not counted.
 - **By mass, man-made material is mostly rock.** Concrete, aggregates and asphalt are
   87% of what is made each year, and of what is in use. Bricks, tiles and glass add 5–8%.
   Metals are about 4%, wood and paper 2%, and plastics 1%.
@@ -25,7 +26,7 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
   and carbon.** The metals, plastics, glass, wood, paper and fibres, the kind of material
   a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
-  3% aluminium and 3% hydrogen.
+  3% aluminium and 3% hydrogen. They are 7.5% of the mass and two-thirds of the value.
 - **As commodities, two elements are mined at the gigatonne scale.** Iron is 1.6 Gt a
   year (as iron ore) and calcium 1.9 Gt (mostly in cement). Next come chlorine, nitrogen,
   sodium and hydrogen at 100–170 Mt. Seventy-seven elements have a world production
@@ -332,6 +333,9 @@ over:
 - Construction minerals are 88% of the mass but 30% of the value. Metals are 4% of the
   mass and 38% of the value. Polymers, and wood, paper and fibres, are 1–2% of the mass
   and 12–13% of the value each.
+- The 3.9 Gt of engineered materials (everything but construction minerals, bricks and
+  tiles) are 7.5% of the mass and two-thirds of the value. They average about $1,000 a
+  tonne, against $43 for the rest.
 - Concrete ($1.4 trillion) and steel ($1.0 trillion) lead, as they do by mass. But
   concrete takes an EU price ($47 a tonne, ready-mixed), and most concrete is made in
   Asia. In China, cement sells for about a third of the EU price ($41 against $128 a
