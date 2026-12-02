@@ -16,6 +16,14 @@ Timestamps such as `M1 11:38` link into the transcripts and videos. The template
 [`poster-template/`](poster-template/) and [`slide-template/`](slide-template/) apply these
 rules, and their `build.py` checks the ones a script can check.
 
+The rules were then checked against the research literature, with Edison and by hand
+([`literature/`](literature/README.md), December 2026). Each rule in §2 ends with what the evidence
+says: **tested** (experiments or field studies of the advice itself), **supported** (strong
+evidence from neighbouring settings, mostly multimedia-learning experiments with students),
+**qualified** (the evidence backs a narrower version, given), **theory** (a sound mechanism, not
+tested for posters or talks) or **untested**. Author–year citations are listed in
+[`literature/README.md`](literature/README.md).
+
 ## 1. The idea under all of it
 
 **Communication succeeds when the audience gets the message, not when you have said
@@ -64,7 +72,7 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
 6. **Control the reading order with hierarchy.** Size, weight, position and contrast decide what is
    read first (OSF teaching slide 13: "You will read this first … then this one … and this last").
    Eye-tracking heat maps of billboard-style posters cluster on the finding; on wall-of-text posters
-   they scatter (OSF teaching slides 16–18).
+   they scatter (OSF teaching slides 16–18, unpublished, method not stated).
 7. **One font family; weights for hierarchy.** Left-align anything longer than two lines: centred text
    reads slower (OSF slide 15). Align everything to one or two axes (D: "Foresee sharp alignment axes,
    just one or two", 39:07–39:51).
@@ -120,6 +128,12 @@ So the design goals are low interaction cost, low cognitive load, strong informa
 "some unexpected fun stuff" (M2 10:33). Morrison's golden rules (M2 19:17–19:25): **#1 Don't put
 things on your poster that people will ignore. #2 People will ignore most things.**
 
+How far to trust the theory: information foraging, scent and interaction cost were worked out for
+people browsing documents and websites (Pirolli & Card 1995; Chi et al. 2001), and the "negative
+attitude" result comes from an experiment on websites (Moody & Galletta 2015). A poster session is a
+good analogy, but it hasn't been tested there. The capacity limit is real and tighter than M2's
+"seven, plus or minus two" (6:36): working memory holds about four chunks (Cowan 2001).
+
 **Easy mode, challenge mode, next level** (M2 10:45–19:10).
 
 - *Easy mode* (10:48): keep your usual poster and replace the title with the finding, even if
@@ -137,18 +151,41 @@ things on your poster that people will ignore. #2 People will ignore most things
   move along as they do in a museum. Examples are a fast data visualisation like the warming
   stripes (OSF slide 5) or a 30-second story. Credits go at the bottom, as on a film poster.
 
-**Evidence, and its limits.** Morrison places #betterposter at "theory-informed, tested", not
-"replicated" (OSF teaching slide 12). In eye tracking, billboard posters draw the eye to the key
-information faster (slides 16–18). Attendees rated #betterposter easiest to gain information from (mean
-4.0 of 5, against 2.9 for a traditional poster; slide 24). Presenters reported more interaction with
-attendees at billboard posters than at IMRaD posters (slide 19). One respondent noted the one advantage of
-old formats: "I know WHERE to look for extra information" (slide 24), which argues for keeping a
+**Evidence, and its limits** (sources and numbers in [`literature/`](literature/README.md)). Morrison
+places #betterposter at "theory-informed, tested", not "replicated" (OSF teaching slide 12), and
+that is still fair. None of the sixteen studies his video cites tests a poster; they are the theory
+the design was built from. The tests since then are field surveys and small experiments:
+
+- At two conferences, attendees preferred billboard posters for getting the main message (82%)
+  and for looks, but preferred IMRaD posters for details and rigour (67%). Presenters at billboard
+  posters reported more interaction (4.2 against 3.7 of 5; OSF slide 19) but saved no preparation
+  time (Oronje, Morrison et al. 2024, preprint).
+- In an online survey of 493 conference-goers, #betterposter was rated easiest to learn from (4.0 of
+  5, against 2.9 for a traditional poster; Wells et al. 2023, the source of OSF slide 24).
+- At the 2023 Cochrane Colloquium, posters on a minimal, accessible template drew somewhat more
+  engagement than traditional ones (p = 0.054; Messina et al. 2024).
+- Full-sentence section headings raised undergraduates' comprehension of a poster (18.4 against
+  17.2 of 20). Engineering faculty preferred them to both IMRD and #betterposter, and #betterposter
+  split them: some loved it, some never wanted to see it again (Wolfe et al. 2025).
+
+So the finding-first centre is well supported by what people say, and by the slide research
+below; what passers-by actually learn from it has never been measured. The eye-tracking heat maps
+on OSF slides 16–18 have no published write-up, so we can't tell how many people were tracked or
+whether the maps were recorded or predicted by software. The steady complaint is missing methods and
+rigour, which the silent presenter has to answer. One respondent named the one advantage of old
+formats: "I know WHERE to look for extra information" (slide 24), which argues for keeping a
 consistent template rather than inventing a new layout each time.
 
 **Template rules worth remembering** (OSF speaker notes):
 
 - Keep text inside the gutter guides. Body text never below 28 pt; if there's room, increase the
   size until the space is full.
+- *Added from the research:* write the silent presenter's headings as sentences that state each
+  section's point ("Weighing powders by hand limits how many recipes we can test", not
+  "Background"), and make the
+  methods visible: design, sample size and one honest limitation. Attendees' main complaint about
+  billboard posters is missing methods and rigour (Oronje et al. 2024), and sentence headings
+  improved comprehension (Wolfe et al. 2025).
 - No colour in the sidebars except in figures.
 - Never split an author's name over two lines. Bold the first names of authors presenting in person.
 - If your graph or picture is the finding, move the QR code to the silent presenter and give the
@@ -238,9 +275,15 @@ the content.
   in a lit room and warns that a dark background means inverting every graph (D 58:59–60:07). The
   dark centre works because it holds one sentence and one simple figure, made for it (transparent
   background, light lines). A talk with many graphs is easier on a light background.
-- **Evidence.** Neither approach has been tested as well as its advocates would like. Treat the
-  rules as strong defaults with reasons attached, and test them (a hallway test: show the poster for
-  five seconds and ask what it found).
+- **Billboard or sentence headings?** In the one independent comparison, engineering faculty
+  preferred a conventional poster with full-sentence headings to both IMRD and #betterposter, and
+  #betterposter split them (Wolfe et al. 2025). The two combine: keep the billboard centre for the
+  passer-by, and write the silent presenter's headings as sentences, as the powder-doser poster
+  already does ([reviews](reviews/)).
+- **Evidence.** Neither approach has been tested as well as its advocates would like: the slide
+  rules rest on classroom experiments, the poster rules on surveys and theory
+  ([`literature/`](literature/README.md)). Treat the rules as strong defaults with reasons attached,
+  and test them (a hallway test: show the poster for five seconds and ask what it found).
 
 ## 6. Checklists
 
