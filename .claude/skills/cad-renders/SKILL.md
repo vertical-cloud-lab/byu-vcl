@@ -55,6 +55,22 @@ the vertical lab's `scene.py` (see the `vertical-lab-design` skill).
 
 [`scripts/demo_box.py`](scripts/demo_box.py) runs steps 3–8 on a hinged box in about 11 s.
 
+## What people sent back
+
+These came up in more than one thread ([examples.md §5](examples.md#5-what-went-wrong-across-the-threads)):
+
+- **Bought parts drawn from a datasheet, a photo or a simple envelope.** The render looked right and the
+  print didn't fit: a camera board 2.0 mm thick where the drawing said 1.4, a lens drawn as a plain cylinder,
+  a set screw placed from photos. Use the maker's STEP or drawing, and ask for a measurement of whatever a
+  fit depends on. Treat a margin smaller than your inputs' uncertainty as a failure.
+- **Parts passing through each other**: a lens flown in through a circuit board, a self-intersecting
+  revolve, about 240 runs of interference across ten animations. Step 2 catches these.
+- **A cutaway from the first frame**: "the cut-out should be introduced at the appropriate time".
+- **A person in the scene**: "I don't think the users of the atomizer will have Elastigirl / Mr. Fantastic powers."
+- **Stale media**: say in every reply which renders were not redone after a change.
+- **Long runs**: push each piece as it's finished, and keep long renders in the foreground. A run that
+  backgrounded its render and ended its turn lost the render.
+
 ## Files here
 
 - [techniques.md](techniques.md): each step above with the code that ran, quoted with links, plus
