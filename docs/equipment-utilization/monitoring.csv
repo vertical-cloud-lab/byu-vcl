@@ -1,0 +1,12 @@
+device,what,first,last,broadcasts,hours_recorded,span_hours,uptime
+hqcam-ot2-lid,"livestream camera, workflow 'OT-2'",2026-10-18,2026-11-10,84.0000,548.9000,568.4000,0.9658
+picam,"livestream camera, workflow 'piper arm back cam'",2026-11-03,2026-11-06,2.0000,0.0000,51.9000,0.0004
+picam,"livestream camera, workflow 'piper arm front cam'",2026-11-04,2026-12-02,2.0000,287.5000,664.6000,0.4326
+picam,"livestream camera, workflow 'piper arm gripper hq cam'",2026-11-05,2026-11-11,3.0000,22.0000,162.7000,0.1353
+picam,"livestream camera, workflow 'piper arm gripper wide cam'",2026-11-05,2026-11-11,3.0000,22.0000,162.7000,0.1354
+picam-d1pr,"livestream camera, workflow 'd1pr'",2026-04-10,2026-04-10,1.0000,0.1000,0.1000,1.0000
+picam-d1pr,"livestream camera, workflow 'pose-2026'",2026-06-24,2026-07-01,3.0000,167.9000,167.9000,0.9999
+picam-d1pr,"livestream camera, workflow 'powder doser'",2026-07-30,2026-11-24,357.0000,2679.7000,2808.6000,0.9541
+picam-ot2,"livestream camera, workflow 'OT-2'",2026-07-31,2026-10-01,193.0000,1441.2000,1505.6000,0.9572
+picam-ot2,"livestream camera, workflow 'atomizer'",2026-10-01,2026-12-02,128.0000,948.9000,1479.4000,0.6414
+AirGradient ONE (CB 154),"air-quality monitor, one reading a minute",2026-02-05,2026-11-29,,6247.0000,7113.0000,0.8783

@@ -1,0 +1,316 @@
+{
+ "instrument": "CALIBER (lab-built AI parameter-selection platform for SEM/EDS/EBSD); measurements run on the shared BYU Electron Microscopy Facility Thermo Fisher (FEI) Apreo SEM with EDAX Octane Plus EDS (TEAM software) and its EBSD system",
+ "slug": "caliber",
+ "category": "characterization (SEM/EDS/EBSD)",
+ "ownership": "shared-facility (not lab-owned); CALIBER itself is lab-built software",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "No purchase: the Apreo SEM, EDAX detector, Faraday cup/picoammeter, plasma cleaner and bake-out oven belong to the BYU Electron Microscopy Facility, billed hourly (~$30/h, BYU-subsidized). Lab-bought items for CALIBER are consumables: EDS standards (ME order 13279, 2026-09-01, approved 09-08; Al pellets arrived 09-22, MgO cube + Si wafer 09-29), SEM stubs + tweezers (ME order 13327, 2026-09-14, arrived 09-17), carbon tape (arrived 09-30)."
+ },
+ "arrived": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/caliber/issues/1",
+  "note": "Nothing arrived; CALIBER repo/project created 2026-07-16. The lab's SEM training on this microscope began March 2026 (byu-vcl#48)."
+ },
+ "first_operated": {
+  "date": "2026-07-27",
+  "evidence": "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5093196163"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "ongoing; no session evidenced after 2026-11-20 through 2026-12-02"
+ },
+ "days": [
+  {
+   "date": "2026-07-27",
+   "category": "demo",
+   "what": "EDS training with Mike Standing on the facility EDAX system (export of .msa/TIFF)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5093196163",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5104823969",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5105122496"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-19",
+   "category": "science",
+   "what": "EDS session on polished LPBF AlSi10Mg sample, 5 kV, 3.2 nA, map + sum spectrum",
+   "outcome": "AlSi10Mg EDS map/.msa/CSV + report; Mg over-reported ~1-2 wt%; carbon-deposition image",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5269718936",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5346216971",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-5347045034",
+    "https://github.com/vertical-cloud-lab/caliber/issues/1#issuecomment-5347137497"
+   ],
+   "hours": 2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-16",
+   "category": "science",
+   "what": "Acquisition-time series at 5 kV, 3.2 nA (Faraday cup 3.30 nA) on AlSi10Mg sample",
+   "outcome": "Spectra at 0.77M, 1.54M, 3.08M counts (50/100/200 s live time)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/13#issuecomment-5691161176",
+    "https://github.com/vertical-cloud-lab/caliber/pull/13#issuecomment-5701751088",
+    "https://github.com/vertical-cloud-lab/caliber/issues/1#issuecomment-5702080598"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-23",
+   "category": "science",
+   "what": "EDS acquisition-time spectra collected, beam 3.29 nA by Faraday cup",
+   "outcome": "Long-live-time spectra (up to ~8M counts at ~380 s)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/13#issuecomment-5837656956",
+    "https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-5900872608"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "science",
+   "what": "8 x 1M-count spectra from different areas of AlSi10Mg sample, beam 3.24 nA",
+   "outcome": "Eight 1M-count spectra for combining/statistics",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/13#issuecomment-5916402610",
+    "https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-5902529416"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-21",
+   "category": "science",
+   "what": "Sobol-condition EDS runs on 'dirty' AlSi10Mg sample (20 kV/0.4 nA; 25 kV/0.8 nA)",
+   "outcome": "7.7M and 14.4M-count spectra with metadata; detector limit ~6.4 nA found",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/24#issuecomment-6322602458"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-27",
+   "category": "science",
+   "what": "SEM/EDS of first atomized NAB (C63000) powder: 10/15/20 kV at 3.2 nA, 16 images",
+   "outcome": "3 EDS spectra + Apreo TIFFs; quantified in caliber#27/#28",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/27",
+    "https://github.com/vertical-cloud-lab/caliber/issues/27#issuecomment-6460551496"
+   ],
+   "hours": 1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-06",
+   "category": "science",
+   "what": "First EDS run on newly polished AlSi10Mg sample: Sobol trials 1-6 at 5-25 kV",
+   "outcome": "6 .msa spectra seeding the CALIBER model; Mg 0.17-0.63 wt%",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-6693202365",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-6694708228",
+    "https://github.com/vertical-cloud-lab/caliber/pull/6#issuecomment-6750568812",
+    "https://github.com/vertical-cloud-lab/caliber/issues/35"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-11",
+   "category": "science",
+   "what": "MgO and Si standard spectra at 5/10/15/20/25 kV, ~3.2 nA",
+   "outcome": "10 standard .msa files (MgO, Si) with dead time/ICPS/current",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-6803490926"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-11-13",
+   "category": "science",
+   "what": "Pure Al standard spectra at 5-25 kV, ~3.2 nA",
+   "outcome": "5 Al standard .msa files (Al standards.zip)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-6865364302"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-18",
+   "category": "science",
+   "what": "BO/Sobol EDS trials 6-14 on AlSi10Mg with Faraday-cup currents",
+   "outcome": "9 spectra + DTSA-II report (Trials6_14.zip)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/35#issuecomment-6987771897",
+    "https://github.com/vertical-cloud-lab/caliber/issues/35#issuecomment-6990574698"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-20",
+   "category": "science",
+   "what": "EDS trials 15-17 (15 kV/3.2 nA, 10 kV/6.4 nA, 25 kV/0.1 nA)",
+   "outcome": "3 spectra; trials6_17.zip and DTSA-II report",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/35#issuecomment-7044827089",
+    "https://github.com/vertical-cloud-lab/caliber/issues/35#issuecomment-7048995111"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  }
+ ],
+ "related_sem_days_not_caliber": [
+  {
+   "date": "2026-03-13",
+   "category": "demo",
+   "what": "Facility SEM trainings 1-3 (exact dates unknown, week of 03-09)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4042768410",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4058781531"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-04-02",
+   "category": "science",
+   "what": "Final SEM training: prepared and imaged 5 lab powder samples (Si, AlSi10Mg)",
+   "outcome": "SEM TIFFs + 64-min video",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4181050982",
+    "https://youtu.be/QC0i_jEU9DM"
+   ],
+   "hours": 1.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-14",
+   "category": "demo",
+   "what": "Gage's EDS training at the facility",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4248704009"
+   ],
+   "hours": 2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-17",
+   "category": "science",
+   "what": "SEM/EDS session 2:00-3:30 on lab powders",
+   "outcome": "SEM images + .msa spectra",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4261816411",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4271464500"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-21",
+   "category": "science",
+   "what": "SEM/EDS mapping of Si 100, Si 40, AlSi10Mg powders",
+   "outcome": "Mapping reports (PDF)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4292343222",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/49#issuecomment-4292356704"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-30",
+   "category": "science",
+   "what": "SEM/EDS of broken U of U AlSi10Mg tensile coupon",
+   "outcome": "5 SEM images, EDS maps, video",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353373709",
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353373819",
+    "https://youtu.be/MSbpdgFadnA"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-22",
+   "category": "science",
+   "what": "SEM/EDS of polished U of U AlSi10Mg sample",
+   "outcome": "EDS reports, surface images",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353376021"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-04",
+   "category": "demo",
+   "what": "EBSD training at the facility",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/48#issuecomment-4624189528"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-02",
+   "category": "science",
+   "what": "EBSD session with Paul on AlSi10Mg; custom phase gave CI 0.94",
+   "outcome": "EBSD map/report (patterns later analysed in caliber#8)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/95#issuecomment-4872247166"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-07",
+   "category": "science",
+   "what": "EBSD session with Paul; beam current raised 1.6 to 6.4 nA",
+   "outcome": "EBSD patterns (2 GB, Globus) + video",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/95#issuecomment-4907520175",
+    "https://youtu.be/N-GOT6mGU18"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "science",
+   "what": "Microscope session on atomizer material with Felipe (melted dots in Y)",
+   "outcome": "Micrographs held by facility staff",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/268#issuecomment-6180430628"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-26",
+   "category": "science",
+   "what": "SEM imaging of 4 atomizer powder lots (DAL#159)",
+   "outcome": "Particle size/sphericity images and videos",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6428096492"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "CALIBER owns no instrument: it is software/method work run on the BYU Electron Microscopy Facility's shared Apreo SEM + EDAX Octane Plus EDS (billed hourly), so purchase/arrival are null and days/owned utilization is undefined. `days` lists CALIBER-era sessions (2026-07-16 on); `related_sem_days_not_caliber` (extra key) lists the lab's earlier training/EDS/EBSD sessions and DAL atomizer-powder imaging on the same microscope; CALIBER reused the April/May EDS and July EBSD data. 11-11 standards date is the post date; 11-20 may be 11-19. Sample prep (cutting, Bakelite mounting, belt sanding, Vibromet 2 vibratory polishing, ultrasonic cleaning) used the shared polishing lab and PSC equipment and is not logged. Ronnie's SEM-class lab time (2 h/week) is not evidenced as CALIBER data. Lab-owned stub vacuum desiccator in sem-stub-vacuum-desiccator.json."
+}

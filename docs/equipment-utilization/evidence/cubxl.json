@@ -1,0 +1,530 @@
+{
+ "instrument": "CubXL (Ursa Laboratories CubXL kit on a SainSmart Genmitsu PROVerXL 4030 V2 gantry, GRBL; CubOS; capper/decapper + Opentrons P20 GEN2)",
+ "slug": "cubxl",
+ "category": "liquid handling",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "No order, PO, quote or invoice for the CubXL itself in the corpus; ownership type unverified. Ursa Laboratories shipped the kit (onboarding email quoted in byu-vcl#133); Alex's 'feedback as part of our grant' hints at an early-user unit. Lab add-on orders: capper parts ME 13040 (07-09), pipette driver ME 13133 (07-28), PSU ME 13186 (08-07), driver ME 13382 (09-25)."
+ },
+ "arrived": {
+  "date": "2026-06-18",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/133",
+  "note": "'Package arrived!', put in the SMASH Lab during CB154 renovation; moved to CB154 on 2026-09-21 (https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5769300117)."
+ },
+ "first_operated": {
+  "date": "2026-06-26",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4814671243"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Still in the lab (CB154) as of 2026-12-02."
+ },
+ "days": [
+  {
+   "date": "2026-06-26",
+   "category": "engineering",
+   "what": "Kit assembled from Ursa package; gantry bring-up and jogging via UGS; CubOS calibration could not connect",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4814124985",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4814145514",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4814671243",
+    "https://youtu.be/XUobYYZ1vzQ"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-29",
+   "category": "engineering",
+   "what": "Gantry calibrated with CubOS scripts after closing UGS (done between 06-27 and 06-29 morning)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4835310594",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4836080379",
+    "https://youtu.be/Kr37dRIVfqo"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-22",
+   "category": "engineering",
+   "what": "Recalibration attempt; axes failed to pull off limit switches, Y motors dropped out",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5052773308"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-23",
+   "category": "engineering",
+   "what": "Misaligned X rail reseated; first protocol run on the CubXL (capper unpowered)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5064265016",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5064306868",
+    "https://youtu.be/vPCfPpj7zpE"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "engineering",
+   "what": "CubOS installed on OT-2 Pi; Claude ran a 12-step vial-scan protocol on the CubXL remotely",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/165#issuecomment-5096643505",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5096738218"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-31",
+   "category": "engineering",
+   "what": "Gantry calibrated with capper/decapper and screwdriver stand-in pipette in updated CubOS",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5148579798"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-03",
+   "category": "engineering",
+   "what": "Capper/decapper protocol runs: six vials decapped, probed, recapped (27/27, campaign 13)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5171144754",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5171519875",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5171653616",
+    "https://youtu.be/2hO6YA_nxx8"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-05",
+   "category": "engineering",
+   "what": "Calibration through CubOS web UI; limit-switch overruns needed power cycles",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5197976778",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5198247075",
+    "https://youtu.be/Gi3pt3BvIug"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-06",
+   "category": "engineering",
+   "what": "Gantry calibration re-run; limit-recovery procedure worked out",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5209008324"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-07",
+   "category": "engineering",
+   "what": "Calibration from the UI filmed; X-limit homing error after power cycle",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5223440772",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5223659853",
+    "https://youtu.be/QKO2XJMX-oM"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-25",
+   "category": "engineering",
+   "what": "Deck-tour motion protocol run three times; E-stop tested twice, worked",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/182#issuecomment-5418461946",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/182#issuecomment-5418600872"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-26",
+   "category": "engineering",
+   "what": "XY-square protocol run twice for E-stop tests; pipette driver current tested",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/182#issuecomment-5432049994",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5428756073"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-27",
+   "category": "engineering",
+   "what": "pipette_test steps 0-5 on hardware (campaign 25): decap, tip into vial_1",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5446494084",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260827"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-31",
+   "category": "engineering",
+   "what": "pipette_test 18/18 (campaign 33) with hand-held P20; plunger bench test",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5481964468",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5482845374",
+    "https://youtu.be/lmQbUWNqTmM",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260831",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_bench_20260831"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-01",
+   "category": "engineering",
+   "what": "Four pipette_test runs (campaigns 54, 69, 73, 77) between plunger rewiring passes",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5498250321",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5498859855",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5499082972",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5499477489",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260901e"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "engineering",
+   "what": "pipette_test 12/12 (campaign 83) with step-trace probe; plunger still not turning",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5591997774",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260908"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-15",
+   "category": "engineering",
+   "what": "pipette_test 12/12 on new Pi (campaign 26); TMC2209 UART probe",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5688528247",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260915",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 26"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-16",
+   "category": "engineering",
+   "what": "pipette_test 11/12 (campaign 36); closing home failed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5705362338",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 36"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-17",
+   "category": "engineering",
+   "what": "Homing fault, diagnostic jog overran Y, then pipette_test 12/12 (campaign 54)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5722398630",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5722611202",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5722987717",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5723190142",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 46, 50, 54"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-24",
+   "category": "engineering",
+   "what": "Trio with P20 GEN2 firmware; gantry travel unplugged the Pi; E-stopped",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5822861449",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5823552267",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260924"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-25",
+   "category": "engineering",
+   "what": "Pi repaired; gantry recalibrated and tip-rack A1 measured by jogging; CubXL moved near power",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5841565269",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5841810841",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-5836841107",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260926b"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "engineering",
+   "what": "Tic T500 driver set up; first plunger moves; trio stopped at step 2 (USB drop)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5899644020",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5901302031",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5901370277",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/tic_t500_first_moves_20260929",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 64"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "engineering",
+   "what": "pipette_test 12/12 (campaign 68): P20 aspirated, dispensed and dropped tip for first time",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5920408032",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5920817851",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20260930b",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 68"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-01",
+   "category": "engineering",
+   "what": "pipette_test 12/12 in 124 s after speed-ups (campaign 75); gantry recalibrated",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5940601365",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-5941662945",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20261001",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 75"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-02",
+   "category": "engineering",
+   "what": "Recalibrated; one run E-stopped; pipette_test 12/12 (campaign 98); jog test with cameras",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-5960336695",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-5960425984",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/165#issuecomment-5961889577",
+    "https://youtu.be/wlEIIyHLlxs",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 98"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-05",
+   "category": "engineering",
+   "what": "TMC2209 plunger probe showed no motion; pipette rewired back to Tic T500",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6003841525",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6004258108",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/tmc2209_probe_20261005"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "engineering",
+   "what": "pipette_test 12/12 on Tic T500 (campaign 108); TMC2209 probe repeated",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6025513476",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6025724766",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/260#issuecomment-6026768884",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_20261006",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 108"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-07",
+   "category": "engineering",
+   "what": "TMC2209 spreadCycle firmware flashed; probe passed; pipette_test 12/12 (campaign 112)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/260#issuecomment-6044021078",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/260#issuecomment-6044470813",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/tmc2209_spreadcycle_20261007",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 112"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-08",
+   "category": "engineering",
+   "what": "Systems check after recabling; TMC2209 plunger probe passed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/165#issuecomment-6069871000",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/165#issuecomment-6070369561"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-09",
+   "category": "engineering",
+   "what": "pipette_test_mix: capper miswired, then 12/12 (campaigns 120, 124); paint barely mixed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6089412187",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6089848323",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_mix_20261009b",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 120, 124"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-12",
+   "category": "engineering",
+   "what": "Tip-stirring protocol 74/74 (campaign 132); gantry too slow to mix",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6130238324",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6130813801",
+    "https://youtu.be/wLhKt2Qzj70",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/pipette_test_stir_20261012",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 132"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-20",
+   "category": "engineering",
+   "what": "pipette_test 12/12, repeat of the 10-07 run (campaign 139)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-6302742576",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 139"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-30",
+   "category": "demo",
+   "what": "Lab-o-ween visitor demo: capper 'labowee' protocols run (campaigns 149, 153, 161)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/312",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/312#issuecomment-6534736887",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 149, 153, 161"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-05",
+   "category": "engineering",
+   "what": "First CubOS protocol with stir module on deck: 11/11 (campaign 165), then stir",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6671310430",
+    "https://youtu.be/0IfUjj3Lzdk",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/stir_module_trial_20261105",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 165"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-17",
+   "category": "engineering",
+   "what": "Stirring added to CubOS: 5x transfer protocol 45/45 (campaigns 183, 188); stirrer stalled",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6962539937",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 183, 188"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-18",
+   "category": "engineering",
+   "what": "5x protocol repeated with paint (campaigns 192, 196); stirred intermittently, tip clogged",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6994614654",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7000926440",
+    "https://youtu.be/qdPD-ZMnid0",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 192, 196"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-19",
+   "category": "engineering",
+   "what": "CubOS stir-only check after rewiring (campaign 200); gantry role unclear",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7025363683",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 200"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-24",
+   "category": "engineering",
+   "what": "CubOS stir-only check of under-deck stir module (campaign 204)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147003381",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147364427",
+    "https://youtu.be/x3PcckP6Dm4",
+    "CubXL Pi ~/.cubos/panda_data.db campaigns 204"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  }
+ ],
+ "notes": "0 science days: every documented run was commissioning, calibration, pipette/driver debugging, mixing or stirring capability tests, plus one demo. The CubOS database on the CubXL Pi (09-14 onward) has empty measurement tables; protocol time totals 1.45 h. Runs before 09-14 (Ben's laptop, then the OT-2 lid-camera Pi, which has since left the lab) are known only from GitHub and YouTube. In August Ursa noted 'lots of protocols', so some local runs are probably undocumented. Days left out for lack of proof: 07-30 and 08-24 position finding, 08-04 UI use. Also left out: 09-11 and 09-14 Pi setup (no motion), the 09-21 move, 09-23 multimeter checks, 11-03 and 11-04 stirrer-only trials (see vial-stirrer), 11-20 and 11-30 deck-key fit checks, and the 08-14 PDMS caps poured by hand. The capper and P20 are CubXL modules, so their use is counted here."
+}

@@ -1,0 +1,834 @@
+{
+ "instrument": "A&D HR-100A analytical balance (102 g x 0.1 mg)",
+ "slug": "ad-hr-100a-balance",
+ "category": "weighing",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/2",
+  "note": "Bought from CE Products; the listing was linked in a 2026-01-06 setup issue. No order or PO date is in the record."
+ },
+ "arrived": {
+  "date": "2026-01-12",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/2#issuecomment-3739673997",
+  "note": "In the lab by 01-12 (photo of its bench spot) and set up 01-13. It may already have been on hand on 01-06."
+ },
+ "first_operated": {
+  "date": "2026-01-13",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/2#issuecomment-3746628274"
+ },
+ "end": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/powder-doser/issues/157#issuecomment-5686518259",
+  "note": "Still in the lab under the d1pr doser. Drift repaired 2026-09-15 by cleaning powder from under the dust plate."
+ },
+ "days": [
+  {
+   "date": "2026-01-13",
+   "category": "engineering",
+   "what": "Balance unboxed, set up and powered in the lab ahead of calibration",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/2#issuecomment-3746628274",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/2#issuecomment-3746689694"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-01-26",
+   "category": "science",
+   "what": "Weighed Al wire, Si and AlSi10Mg powder for the first atomization proof-of-concept test mixture (filmed)",
+   "outcome": "Masses recorded: Al wire 4.9222 g, Si 2.6189 g, AlSi10Mg 5.3604 g",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3801906233",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3819060893",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/2#issuecomment-3811911698"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-01-30",
+   "category": "science",
+   "what": "Three more atomization test mixtures weighed into vials (date is 01-29 or 01-30)",
+   "outcome": "Four sample mixtures with measured masses (spreadsheet)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3825457462",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3825557800",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3857207254"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-02-05",
+   "category": "science",
+   "what": "Weighed the ~100 g master-alloy batch and small samples for the AMAZEMET shipment",
+   "outcome": "Samples with recorded component masses (filmed)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3856321886",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3857026616",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/16#issuecomment-3855634179"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-02-27",
+   "category": "engineering",
+   "what": "Used as the AutoTrickler's scale for the first fine-silicon dispensing (on or before this date)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/58",
+    "https://youtu.be/FZ-rRSlxzFM"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-03-05",
+   "category": "science",
+   "what": "Weighed reagents for the first digital-wetlab stock solution; hit the 102 g capacity limit",
+   "outcome": "Stock solution prepared; need for a higher-capacity balance identified",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/issues/1#issuecomment-4006372713",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4001371924"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-03-24",
+   "category": "engineering",
+   "what": "AutoTrickler scale during coarser-silicon and silicon+silica flow trials",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/136#issuecomment-6353368569"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-04-10",
+   "category": "engineering",
+   "what": "AutoTrickler scale during AlSi10Mg dispensing trials in the fume hood (large auger jammed)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4225720240",
+    "https://youtu.be/3YhId8N1Me8"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-23",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: First try of scale-integrated dosing scripts with HR-100A over RS-232: no response, loop hung",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4785628073"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-24",
+   "category": "demo",
+   "what": "In the d1pr doser loop: Live demo of first prototype beside poster, Utah AI Convergence 2026 (Univ. of Utah, SLC)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/101",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/101#issuecomment-4776153789",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/66#issuecomment-4803161403",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/117"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-30",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Wired HR-100A to Pico RS-232 module via cut AutoTrickler cable; main firmware errored",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4848096200",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4847335164",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4848223210"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-06",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Ran Claude's 'next bench run' scale-contact tests on the rig; still no RS-232 data",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4895862118",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5828232933"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-07",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Hand auger tests with AlSi10Mg and xanthan gum; local Claude bench session fixed HR-100A RS-232",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-4929212820",
+    "https://youtu.be/LnQZbVpLXvo",
+    "https://youtu.be/1TDkgV6Aeno",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4909739940"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-09",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: First working closed-loop dosing with HR-100A feedback and dual tilt servos; test filmed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4927430310",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4928244655",
+    "https://youtu.be/Bn4VV70iK1I"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-10",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Filmed feedback-loop capability run; observed tilt/tap effects on dose rate for controller design",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4937182515",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/124#issuecomment-4937505546",
+    "https://youtu.be/iOfgusBteS4"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-14",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Three-phase scale-feedback dosing test filmed; Pi Zero 2 W + Tailscale SSH added to the",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/124#issuecomment-4972355376",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/100#issuecomment-4972396370",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/127",
+    "https://youtu.be/qYwFWl76y3c"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-22",
+   "category": "science",
+   "what": "In the d1pr doser loop: First remote doses over Tailscale SSH via Pi Zero: 1 g closed-loop, 2 g three-phase",
+   "outcome": "1 g -> 0.9972 g (-2.8 mg); 2 g -> 2.0260 g (+26 mg)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5048413047",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5048636436",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5828232933"
+   ],
+   "hours": 0.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-23",
+   "category": "science",
+   "what": "In the d1pr doser loop: Three-phase 1 g salt doses incl. lab-tour demo; salt-bridge jam cleared; Wi-Fi switched for travel",
+   "outcome": "1.0676 g; 0.9993 g (first within +/-1 mg); 1.000 g",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5061077805",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5061923498",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/132#issuecomment-5063728957"
+   ],
+   "hours": 0.6,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-24",
+   "category": "science",
+   "what": "In the d1pr doser loop: Doser taken to U of U Lessard lab glovebox; actuator checks, salt and AIBN/monomer dosing",
+   "outcome": "1 g salt -> 0.9956 g; AIBN/monomer dosing lessons (arching, nuts shaking loose)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5071645768",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5072562522",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5072828095",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/117#issuecomment-5074182337"
+   ],
+   "hours": 3,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-28",
+   "category": "demo",
+   "what": "In the d1pr doser loop: Visitor demo: fast three-phase 1 g salt dose (dose also logged to MongoDB)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5109495724",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5828232933"
+   ],
+   "hours": 0.4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-29",
+   "category": "science",
+   "what": "In the d1pr doser loop: PID-controlled 1 g and 0.5 g salt doses with full telemetry; camera stream first up",
+   "outcome": "1.0012 g (+1.2 mg); 0.5014 g (+1.4 mg); MongoDB + data/pid-dose",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5123190612",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5124314682",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5122561032",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/329e70e/data/pid-dose/2026-07-29_salt"
+   ],
+   "hours": 1.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-30",
+   "category": "science",
+   "what": "In the d1pr doser loop: Quick three-phase 0.5 g dose; dead solenoid found in logs and repaired; stock-PID n=3 experiment",
+   "outcome": "0.4973 g; PID 1 g x3 overshoot +56.8 +/- 18.4 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5134085894",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5134225990",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5135084266",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5136031844"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-31",
+   "category": "science",
+   "what": "Balance-only 20-min idle capture plus tap characterization with the d1pr doser",
+   "outcome": "360 single taps; lip-inventory hypothesis confirmed",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/126#issuecomment-5140067564",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5144898440",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5145409527",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/b6521db/data/tap-characterization/2026-07-31_salt_angles",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/b6521db/data/tap-characterization/2026-07-31_salt/trials_summary.csv"
+   ],
+   "hours": 0.9,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-04",
+   "category": "science",
+   "what": "In the d1pr doser loop: Uniform powder battery runs: brown rice flour (x2), white rice flour",
+   "outcome": "Feed factors per tilt; brown rice flour no conveyance; WRF 3.25 g dispensed",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5184344406",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5184673908",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5185281958",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv"
+   ],
+   "hours": 1.03,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-05",
+   "category": "science",
+   "what": "In the d1pr doser loop: Battery runs: sodium alginate, brown rice flour auger 2, calcium lactate, CMC (preflight abort, rerun)",
+   "outcome": "Four valid runs with feed factors and dose errors",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5193376492",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5195888334",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5196672726",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5197775922"
+   ],
+   "hours": 1.92,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-06",
+   "category": "science",
+   "what": "In the d1pr doser loop: Battery runs: xanthan gum and salt control",
+   "outcome": "Xanthan 7.88 g; salt 2/3 doses ok, mean +0.2 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5205663088",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5206331455",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv"
+   ],
+   "hours": 0.55,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-07",
+   "category": "science",
+   "what": "In the d1pr doser loop: Rapid-dispense stop-response characterization, 10 trials at 25-70 deg, salt",
+   "outcome": "Stop-response traces and summary",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/2c98f59/data/stop-response/2026-08-07_salt/trials_summary.csv",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5828232933",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/127#issuecomment-5220078870",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5221180886"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-11",
+   "category": "science",
+   "what": "In the d1pr doser loop: Rig moved to fume hood; connectivity check; AlSi10Mg battery run (tilt servos failed)",
+   "outcome": "5.97 g dispensed at 0 deg only; run marked invalid",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5257061007",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5257186572",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5259483789",
+    "https://youtu.be/Elgle_1Ys1M"
+   ],
+   "hours": 0.37,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-12",
+   "category": "science",
+   "what": "In the d1pr doser loop: Servo fix confirmed; salt repeat battery; afterflow battery (partial, 18 trials)",
+   "outcome": "Salt 3/3 doses ok, mean -4.1 mg; afterflow trials",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5273064523",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/6110adc/data/afterflow/2026-08-12_salt/afterflow_trials.csv",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5268219429"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-13",
+   "category": "science",
+   "what": "In the d1pr doser loop: Afterflow battery restart (58 trials) and phase-resolved afterflow (42 trials), salt",
+   "outcome": "Delivery 360-deg periodic in auger angle; afterflow model data",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/d860945/data/afterflow-phase/2026-08-13_salt/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5828232933",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5284456165",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5284985311"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-14",
+   "category": "science",
+   "what": "Balance only (doser idle): Known-mass drop/lay-down step-response tests on the balance (47 events), doser idle; rig moved back to lab",
+   "outcome": "tau_bal = 0.16 s, settle to 2 mg in 0.8 s",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5298057906",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/b13b184/data/balance-step/2026-08-14/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5297531375",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5298061787",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/b13b184/data/balance-step/2026-08-14"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-15",
+   "category": "demo",
+   "what": "In the d1pr doser loop: Weekend remote demo for a child: 1 g and 5 g salt doses over livestream",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/145#issuecomment-5302682524",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/145#issuecomment-5302800102"
+   ],
+   "hours": 0.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-17",
+   "category": "science",
+   "what": "In the d1pr doser loop: KF bang-bang stop tests (24 trials) and low-rpm stop/quantum-vs-tilt battery (28+108), salt; new augers loaded",
+   "outcome": "Stop-rule accuracy; afterflow vs rpm and tilt",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/3952216/data/kf-bangbang/2026-08-17_salt/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/9a42ab9/data/lowrpm-quantum/2026-08-17_salt/summary.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/141#issuecomment-5318299638",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5317950740"
+   ],
+   "hours": 1.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-19",
+   "category": "engineering",
+   "what": "In the d1pr doser loop: Doser moved back into fume hood; post-move rig checks, balance power-on, overload and draft-noise checks",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5344177683",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5345690049",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5347267096",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5348362954"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-20",
+   "category": "science",
+   "what": "In the d1pr doser loop: Balance Error-1/CAL fixes and environment survey; salt artifact-rejection run; sodium sulfate and Si -110/+200 batteries",
+   "outcome": "Na2SO4 and Si -110/+200 feed factors, valid QC",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5356911453",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5358891531",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5359457497",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5360527579"
+   ],
+   "hours": 0.93,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-21",
+   "category": "science",
+   "what": "In the d1pr doser loop: Battery runs: AlSi10Mg, Si -325, barium chloride, fumed silica, salt control; draft cage built",
+   "outcome": "Five runs; AlSi10Mg 9.12 g valid; Si -325 and fumed silica barely convey",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5371604726",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5372257814",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5372817219",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5373414333"
+   ],
+   "hours": 1.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-01",
+   "category": "demo",
+   "what": "In the d1pr doser loop: Visitor demo: 2 g salt dose (first attempt failed, balance in standby), logged to MongoDB",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/148#issuecomment-5497223977",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/148#issuecomment-5497334982",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/2706b76/docs/rig-checks/2026-09-01-issue148-salt-demo.md"
+   ],
+   "hours": 0.4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-03",
+   "category": "science",
+   "what": "In the d1pr doser loop: Block H (50/200 mg) salt runs; relocated to new fume hood EB B125; evening 1",
+   "outcome": "200 mg 3x +2.8 mg; 50 mg 3x +4.2 mg; 1.0040 g",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5528661410",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5529102139",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5531825264",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/148#issuecomment-5533802075"
+   ],
+   "hours": 0.15,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-04",
+   "category": "science",
+   "what": "In the d1pr doser loop: Block H runs: white rice flour and xanthan gum",
+   "outcome": "WRF 200 mg -4.9, 50 mg -4.7 mg; xanthan 200 mg +2.9 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5544943576",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5545930757",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/156#issuecomment-5545980270",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv"
+   ],
+   "hours": 0.86,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-07",
+   "category": "engineering",
+   "what": "Balance only (doser idle): Balance drift filmed in new fume hood; overnight 30-min serial drift observation with doser idle",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/157",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/157#issuecomment-5579207778",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/47aee46/docs/issue-157-drift/README.md",
+    "https://youtu.be/IG-ccaCY740"
+   ],
+   "hours": 0.6,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "science",
+   "what": "In the d1pr doser loop: CMC Block H (misaligned run, then valid rerun); first hardware PI trim run on CMC",
+   "outcome": "CMC 200 mg -22.6, 50 mg -2.2 mg; PI trim all undershoot",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5588686080",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5590598698",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/a53d636/data/pi-trim/2026-09-08_carboxymethyl-cellulose/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv"
+   ],
+   "hours": 2.23,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-09",
+   "category": "science",
+   "what": "In the d1pr doser loop: Block H runs: sodium alginate and calcium lactate (completes food-safe Block H)",
+   "outcome": "Alginate 200 mg -101.5 mg; Ca lactate 50 mg +9.9 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5606851396",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5609012161",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/105f0eb/docs/battery-runs/run-log.csv"
+   ],
+   "hours": 1.66,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-10",
+   "category": "science",
+   "what": "In the d1pr doser loop: Blocks G+H: sodium sulfate, barium chloride (arched), AlSi10Mg, Si -325; Si -110/+200 stood down",
+   "outcome": "AlSi10Mg 1000 mg +1.9, 200 mg -0.3 mg; Na2SO4 1000 mg -4.2 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5619383507",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5622273948",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5623309132",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5625482642"
+   ],
+   "hours": 0.53,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-14",
+   "category": "science",
+   "what": "In the d1pr doser loop: Si -110/+200 G+H: three gate stand-downs, then attempt 5 completed at night; blocked-auger noise battery",
+   "outcome": "1000 mg +0.2, 200 mg +9.8, 50 mg +1.1 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5668530343",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5671072772",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5673425201",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5673671255"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-15",
+   "category": "science",
+   "what": "In the d1pr doser loop: Balance-disturbance batteries r2/r3 under actuation; salt 0.5 g demo dose; balance moved and dust plate",
+   "outcome": "Disturbance map (best noise dataset); 0.4963 g (-3.7 mg)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5683919348",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/2522858/docs/battery-runs/2026-09-15-salt-0p5g-demo.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/de53bb2/data/balance-noise/2026-09-15_blocked-auger-r2/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/dc85935/data/balance-noise/2026-09-15_empty-auger/README.md"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-16",
+   "category": "engineering",
+   "what": "Balance only (doser idle): Post-repair shake and added-mass checks; balance troubleshooting video (dust-plate removal) recorded",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/157#issuecomment-5704243434",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-5703049853",
+    "https://youtu.be/KZsi69gYXbg"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-28",
+   "category": "science",
+   "what": "In the d1pr doser loop: First Ax/Bayesian-optimization campaign run on salt (0.5 g target), run by Claude overnight",
+   "outcome": "42 campaign trial records (salt-20260929T014732Z)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5881925337",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/9b40cc1/data/opt/salt-20260929T014732Z/campaign_records.jsonl",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5881930157",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/9b40cc1/data/opt/salt-20260929T014732Z"
+   ],
+   "hours": 2.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "science",
+   "what": "In the d1pr doser loop: Production dose: 8 g AlSi10Mg with optimized parameters",
+   "outcome": "AlSi10Mg production dose trace recorded",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5900407034",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/77b00e0/data/opt/production-alsi10mg/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5900419828",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/77b00e0/data/opt/production-alsi10mg"
+   ],
+   "hours": 0.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "science",
+   "what": "In the d1pr doser loop: Production dose: 8 g freshly atomized Al 4047 (9fxeqt); clog, firmware bulk-only mode added",
+   "outcome": "8.001 g Al 4047 after three passes",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5919458255",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5920101018",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/964ec6c/data/opt/production-al4047-9fxeqt/README.md",
+    "https://youtu.be/OExTmSPncQ8"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-05",
+   "category": "science",
+   "what": "In the d1pr doser loop: Validation of salt profiles bo-005 and corner-09, 8 doses each (0.5 g)",
+   "outcome": "bo-005 8/8 ok median 78 s 1.8 mg; corner-09 8/8 median 202 s",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6008601186",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6009269922"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "science",
+   "what": "In the d1pr doser loop: Hand-run production salt doses on the Zero at five targets (0.005-10 g), bo-005 profile",
+   "outcome": "errors -2.2 to -2.7 mg; 10 g dose fw-error after scoring",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/5bc4cc9/data/opt/production-salt",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-6808667883",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6020745468"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-07",
+   "category": "science",
+   "what": "In the d1pr doser loop: Hand-run 0.5 g salt dose with bo-005 profile (evening, 01:07 UTC 10-08)",
+   "outcome": "0.4997 g (-0.3 mg)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/5bc4cc9/data/opt/production-salt/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6050096344"
+   ],
+   "hours": 0.1,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-13",
+   "category": "science",
+   "what": "In the d1pr doser loop: Margin campaign (9th knob, cutoff_margin_g) on salt: 16 corners + 6 BO doses; Pico flash",
+   "outcome": "salt-margin-20261013T191339Z; comparison with Sept campaign",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6153020102",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/7771e61/data/opt/salt-margin-20261013T191339Z"
+   ],
+   "hours": 2.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-15",
+   "category": "science",
+   "what": "In the d1pr doser loop: Margin campaign resumed: 13 more BO doses; RESULT-line firmware fix; paused on collapsing salt feed",
+   "outcome": "bo-006..bo-018 added",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-6201054351"
+   ],
+   "hours": 1.9,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-19",
+   "category": "science",
+   "what": "In the d1pr doser loop: Al 4047 dose into atomizer charge cup (7.5 wt% point); stall, 60/75 deg retries, reverse",
+   "outcome": "cup dosed to 3.0432 g (target 3.0407 g)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6279379873",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6280920161",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6281871091",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/5252021/data/opt/production-al4047-atomizer-cups"
+   ],
+   "hours": 1.4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-20",
+   "category": "science",
+   "what": "In the d1pr doser loop: Al 4047 dose into second atomizer cup (15 wt%), auger cleared by hand mid-way",
+   "outcome": "6.5676 g vs 6.5674 g target",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6301408560",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6302887672",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6305814412"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-17",
+   "category": "science",
+   "what": "In the d1pr doser loop: Stepped-tilt 1 g salt trials (bulk 60-40 deg), late evening 23:45 MST",
+   "outcome": "4 trials, all stalled in bulk (tube packed)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-6970813461",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/1671c3f/data/stepped-tilt-trials/salt"
+   ],
+   "hours": 0.6,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-18",
+   "category": "science",
+   "what": "In the d1pr doser loop: Stepped-tilt 1 g salt trials, bulk 50-30 deg",
+   "outcome": "4 trials, all stalled; no salt reached beaker",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-6983841013",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/1671c3f/data/stepped-tilt-trials/salt"
+   ],
+   "hours": 0.4,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-19",
+   "category": "science",
+   "what": "In the d1pr doser loop: Stepped-tilt trials: salt (new/old auger, bulk taps, 80 rpm), AlSi10Mg 2 g, calcium lactate 2",
+   "outcome": "salt 24 doses (+7.4 mg median); AlSi10Mg 9/16 within 1 mg; CaLac 18 doses",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7019961070",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7021426322",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7022890707",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7023937149"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-20",
+   "category": "science",
+   "what": "In the d1pr doser loop: Stepped-tilt trials: barium chloride 1.5 g, sodium sulfate 1.5 g, xanthan gum 2 g",
+   "outcome": "BaCl2 no feed; Na2SO4 23 doses +65.5 mg; xanthan 18 doses +5.0 mg",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7046084835",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7046783706",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7047956472"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-24",
+   "category": "science",
+   "what": "In the d1pr doser loop: Fixed-tilt 3 g carboxymethyl cellulose dose at 60 deg with taps, plus top-up",
+   "outcome": "2.9989 g (-1.1 mg)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/131#issuecomment-7142509242",
+    "https://github.com/vertical-cloud-lab/powder-doser/tree/401815e/data/fixed-tilt-dose"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  }
+ ],
+ "notes": "There is one 0.1 mg A&D balance. It ran with the AutoTrickler (Feb to Apr) and has been the d1pr doser's feedback scale since 06-23 (RS-232, AutoTrickler preset). The early science days are weighings of atomization proof-of-concept mixtures (byu-vcl#16) and a digital-wetlab stock solution. Other Jan to Jun weighing is likely but undocumented. Doser-linked days copy the doser's category. 07-24 (U of U glovebox) is low confidence because it is unclear whether this balance travelled. 07-02 is excluded because no balance use is recorded. Balance-only days: 08-14 step-response, 09-07 drift and 09-16 post-repair checks. A granite isolation paver (#146/#147) was planned, but its delivery was never confirmed. Ethan's 11-23 mention of an 'A&D HR-250AZ' ('the new scale') hints at a second balance; this is unverified."
+}

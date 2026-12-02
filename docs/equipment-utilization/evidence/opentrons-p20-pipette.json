@@ -1,0 +1,437 @@
+{
+ "instrument": "Opentrons P20 Single-Channel GEN2 pipette, bought with the OT-2; on the CubXL since 07-28",
+ "slug": "opentrons-p20-pipette",
+ "category": "liquid handling",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-01-08",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4",
+  "note": "A $1,500 line in the used OT-2 order from Microvessel Inc. (LabX). The exact PO date is not recorded."
+ },
+ "arrived": {
+  "date": "2026-01-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806988323",
+  "note": "Arrived with the OT-2 and was mounted and calibrated on 01-27. Removed from the OT-2 on 07-28, when the P300 replaced it, and installed on the CubXL gantry on 07-28/29 (issue 133 comments 5110197539 and 5121701796)."
+ },
+ "first_operated": {
+  "date": "2026-01-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806988323"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Still in the lab, on the CubXL."
+ },
+ "days": [
+  {
+   "date": "2026-01-27",
+   "category": "engineering",
+   "what": "On OT-2: Unboxed, P20 mounted, deck calibrated; tip pick-up and return test (videos)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806988323",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806190329"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-02-21",
+   "category": "demo",
+   "what": "On OT-2: Sterling ran a simple test protocol as a demo for his family (video, not on lab channels)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-3939276244"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-02-26",
+   "category": "engineering",
+   "what": "On OT-2: Simple test repeated dry on the resin-printed 384-well plate (custom labware check); may have run 02-25",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-3967480304"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-03-05",
+   "category": "science",
+   "what": "On OT-2: BaSO4 precipitation plate: dry run, then P20 dispensed DI water/NaCl/BaCl2/Na2SO4 into 98 wells (80 LHS conditions + controls)",
+   "outcome": "Lab's first 98-well BaSO4 plate; photos, well-level precipitation observations, run videos",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/issues/1#issuecomment-4005965449",
+    "https://github.com/vertical-cloud-lab/digital-wetlab/issues/1#issuecomment-4008876464",
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/3#issuecomment-4009395589",
+    "https://youtu.be/C1bBdnj6Woc",
+    "https://youtu.be/5YclrRKohhE",
+    "https://youtu.be/AV-GIge7NV8",
+    "https://youtu.be/SPRbNKGM4pw"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-27",
+   "category": "engineering",
+   "what": "On OT-2: 20 uL water transfer (Water_Demo.py) video uploaded; recording date unknown, upload date used",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/NI57yfUHGKA",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-4328931108",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-4628082557"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-04",
+   "category": "engineering",
+   "what": "On OT-2: Robot software downgraded to 8.8.1; calibration with colour-sensor tip rack errors; sensor pickup fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4626373005",
+    "https://youtu.be/bWD3QiWLzYE"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-09",
+   "category": "engineering",
+   "what": "On OT-2: Pick-and-place protocol run over the HTTP API from VS Code; recalibration edits not taking effect",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4665074566"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-10",
+   "category": "engineering",
+   "what": "On OT-2: Colour-sensor housing picked up consistently, drop-off fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4674889238",
+    "https://youtu.be/mZGKGnL-FYQ"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-23",
+   "category": "engineering",
+   "what": "On OT-2: Printed fake-tip test array tried tip by tip with the P20; script spacing/depth fixes needed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4783716550",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4784213453"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-24",
+   "category": "engineering",
+   "what": "On OT-2: Slitted and solid fake-tip arrays pickup tests (videos); one tip broke",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4792192694",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4792616426",
+    "https://youtu.be/qi_fUC_InB8",
+    "https://youtu.be/ewEeYGN9qGg"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-09",
+   "category": "engineering",
+   "what": "On OT-2: Cyclic-loading fake-tip protocol run (stopped after 1 h 16 min); overnight run started",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4930181888",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4930890938",
+    "https://youtu.be/fEX5a1rmwb0"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-10",
+   "category": "engineering",
+   "what": "On OT-2: Overnight cyclic run checked; rerun froze after about 1 h 40 min",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4938225938",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4939058335"
+   ],
+   "hours": 1.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-18",
+   "category": "engineering",
+   "what": "On OT-2: Several hours of pickup attempts with the electronics-loaded sensor housing; only one pickup succeeded",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5014286391",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5027591415"
+   ],
+   "hours": 3.0,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "engineering",
+   "what": "On OT-2: Camera-guided sensor-housing pickups with the P20 (inserted, no grip); calibration tests",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5097091813",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5097447419"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-31",
+   "category": "engineering",
+   "what": "On CubXL: hand-held P20 wired to CubXL Arduino; 18-step test; no plunger motion",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5481964468",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5482357822",
+    "https://youtu.be/lmQbUWNqTmM"
+   ],
+   "hours": 0.1,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-01",
+   "category": "engineering",
+   "what": "On CubXL bench: rewired, four pipette_test runs; plunger never turned",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5498250321",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5499477489"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "engineering",
+   "what": "On CubXL bench: pipette_test campaign 12/12 in software; P20 not actuating",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5591997774"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-15",
+   "category": "engineering",
+   "what": "P20 firmware flashed; pipette_test 12/12; driver not communicating, no motion",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5688528247"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-16",
+   "category": "engineering",
+   "what": "pipette_test 11/12 with bench-tethered P20; no motion",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5705362338"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-17",
+   "category": "engineering",
+   "what": "pipette_test 12/12 plus hand test; still no physical P20 actuation",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5723190142",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-5723280806"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-24",
+   "category": "engineering",
+   "what": "Test cut short by Pi power loss; bench plunger test, no movement",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5822861449",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5823552267"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "engineering",
+   "what": "Tic T500 driver fitted; first real plunger motion and homing; protocol stopped at step 2",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5901298358",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5901370277"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "engineering",
+   "what": "pipette_test 12/12 on CubXL: first aspirate, dispense and tip drop with liquid",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5920408032",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5920817851"
+   ],
+   "hours": 0.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-01",
+   "category": "engineering",
+   "what": "Speed changes; pipette_test 12/12 in 124 s, no lost plunger steps",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/228#issuecomment-5940601365"
+   ],
+   "hours": 0.05,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-02",
+   "category": "engineering",
+   "what": "First fully successful CubXL pipette test run (video); earlier attempt E-stopped",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-5961527112",
+    "https://youtu.be/wlEIIyHLlxs"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-05",
+   "category": "engineering",
+   "what": "TMC2209 driver retry: no plunger motion; reverted to Tic T500 and rewired",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6003841525",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6004258108"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "engineering",
+   "what": "pipette_test 12/12 on Tic T500 with liquid; last drop clung to tip",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6025513476",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6025724766"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-07",
+   "category": "engineering",
+   "what": "TMC2209 spreadCycle firmware fix; plunger moves; pipette_test 12/12",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/260#issuecomment-6044021078",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/260#issuecomment-6044470813"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-09",
+   "category": "engineering",
+   "what": "Mix variant of pipette_test 12/12; P20 mixing paint in a vial mixed only locally",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6089412187",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/169#issuecomment-6089848323"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-12",
+   "category": "engineering",
+   "what": "Tip-stirring protocol in vial 2, 74/74 steps; too slow to mix",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6130238324",
+    "https://youtu.be/wLhKt2Qzj70"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-20",
+   "category": "engineering",
+   "what": "pipette_test 12/12, repeat of the 10-07 run",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/171#issuecomment-6302742576"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-05",
+   "category": "engineering",
+   "what": "Stir-module protocol 11/11: uncap, tip pickup, aspirate, stir",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6671310430",
+    "https://youtu.be/0IfUjj3Lzdk"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-17",
+   "category": "engineering",
+   "what": "45-step protocol: tip pickup, five 20 uL transfers vial 2 to vial 1",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6962539937"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-18",
+   "category": "engineering",
+   "what": "45-step transfer protocol repeated with paint; tip clogged at first",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6994614654",
+    "https://youtu.be/qdPD-ZMnid0"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "These days repeat the host instrument's entries: ot2.json up to 07-27 and cubxl.json from 08-31. Do not add them to the host totals. On the CubXL, a screwdriver and then a printed dummy pipette stood in during August, so the real P20 is first evidenced there on 08-31. It had no physical plunger motion until 09-29. The low-confidence days from 08-31 to 09-24 and on 10-05 were firmware and driver debugging with no motion. No use after 11-18 found. Its one science day is the 03-05 BaSO4 plate on the OT-2."
+}

@@ -1,0 +1,27 @@
+{
+ "instrument": "Multi-Doser V1 3D-printed prototype (lab-built carriage/auger mock-up, Sam Charles)",
+ "slug": "powder-doser-multi-doser-v1",
+ "category": "powder dispensing",
+ "ownership": "lab-built",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "Printed in-house; no purchase."
+ },
+ "arrived": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/powder-doser/issues/128#issuecomment-5444579610",
+  "note": "Printed 2026-08-27 and shown by hand. It was never powered and never dispensed powder, so no working unit exists."
+ },
+ "first_operated": {
+  "date": null,
+  "evidence": null
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Superseded by chain-carousel designs, which are CAD and simulation only."
+ },
+ "days": [],
+ "notes": "This is a printed mock-up, not a working doser. 08-27: parts shown by hand (https://youtu.be/liB6YNSN8-Q); the 7 s 'functionality demo' is a CAD fit animation. 10-08: a smaller carriage was reprinted and fit-checked with a stepper and solenoid while unpowered. Neither day is counted. Chain carousel v1 to v12 (PR 185), the three-auger fixed base (#204/#225), the CubXL miniature doser and the 'doser inside the atomizer' are CAD or simulation only, with no physical units. A NEMA 34 motor and driver bought by UofU for the carousel arrived by 09-22 but were never bench-tested."
+}

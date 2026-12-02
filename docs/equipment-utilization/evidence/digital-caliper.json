@@ -1,0 +1,61 @@
+{
+ "instrument": "Husky 6-in 3-mode digital fractional caliper (1467H), ordered as 'micrometer' (byu-vcl#119)",
+ "slug": "digital-caliper",
+ "category": "dimensional measurement",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-06-02",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/119",
+  "note": "ME order 12862 (Home Depot listing). The order date isn't stated: 06-02 is when the 'Order micrometer' issue was opened."
+ },
+ "arrived": {
+  "date": "2026-06-09",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/119#issuecomment-4699888459",
+  "note": "Marcus Madsen: 'The order arrived on Tuesday, June 9th.'"
+ },
+ "first_operated": {
+  "date": "2026-06-24",
+  "evidence": "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/74#issuecomment-4792400480"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": null
+ },
+ "days": [
+  {
+   "date": "2026-06-24",
+   "category": "engineering",
+   "what": "Measured tri-axis accelerometer (6 x 6 x 5.94 mm) to size the specimen's accelerometer housing.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/74#issuecomment-4792400480"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-29",
+   "category": "engineering",
+   "what": "Calipers used to measure the CubXL calibration block height while calibrating.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-4835310594"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-30",
+   "category": "engineering",
+   "what": "Measured the OT-2 overhead-camera lens and Pi adapter threads for the lid mount.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-6531983092"
+   ],
+   "hours": null,
+   "confidence": "low"
+  }
+ ],
+ "notes": "A hand tool, not a micrometer, despite the issue title. Logged only because the brief named byu-vcl#119. Comments say 'a caliper' or 'calipers on hand' without naming this unit, so tying them to it is inferred. On 06-25 sgbaird pointed Timothy to 'calipers that Marcus got #119' (byu-vcl PR 60), which supports that inference. Most uses were probably never posted. All logged uses are fit or design measurements, none science."
+}

@@ -1,0 +1,39 @@
+{
+  "instrument": "AirGradient ONE indoor air-quality monitor (PM, RH, T, CO2, VOC) in CB 154, moved into the powder enclosure; the outdoor unit planned for the enclosure (DAL#150) was never documented as ordered",
+  "slug": "airgradient-powder-enclosure",
+  "category": "sensing (environmental monitoring)",
+  "ownership": "purchased",
+  "purchased": {
+    "date": "2026-01-29",
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/35",
+    "note": "ME order for the AirGradient ONE (indoor). For the outdoor version requested on 2026-09-17 (DAL#150), no order or arrival record was found."
+  },
+  "arrived": {
+    "date": "2026-02-05",
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/35#issuecomment-3856214587",
+    "note": "Installed 2026-02-05."
+  },
+  "first_operated": {
+    "date": "2026-02-05",
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/35#issuecomment-3856214587"
+  },
+  "end": {
+    "date": null,
+    "evidence": null,
+    "note": null
+  },
+  "days": [
+    {
+      "date": "2026-02-05",
+      "category": "engineering",
+      "what": "Installed in CB 154; account and dashboard set up",
+      "outcome": null,
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/byu-vcl/issues/35#issuecomment-3856214587"
+      ],
+      "hours": null,
+      "confidence": "high"
+    }
+  ],
+  "notes": "On 2026-09-29 a move into the enclosure was planned but had not happened yet ('I haven't moved it yet'). Continuous logger: it uploads every minute and has been archived daily since byu-vcl PR 436. Its logging days are not listed one by one, because the device runs all the time and is not operated per run. The data were used to corroborate a particle-concentration alert during the Oct 27-28 atomizer runs (byu-vcl#305) and to compare enclosure and room humidity (DAL PR 188). Claude advised against mounting an unrated unit inside the Al-powder enclosure (NFPA 484), and no outdoor unit appears in any record."
+}

@@ -1,0 +1,379 @@
+{
+ "instrument": "Opentrons OT-2 (OT-2R) liquid-handling robot, serial OT2CEP20210722R13 ('Gary the Gantry'), bought used",
+ "slug": "ot2",
+ "category": "liquid handling",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-01-08",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4",
+  "note": "Used unit from Microvessel Inc. (LabX seller). Order 'in process' on 01-08; the $6,900 quote covers the OT-2, a P20 GEN2, a Temperature Module GEN1 with two aluminium blocks, and freight. The exact PO date is not recorded. The serial suggests it was built in 2021, so it was never new to the lab."
+ },
+ "arrived": {
+  "date": "2026-01-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806190329",
+  "note": "FedEx delivery was estimated for 01-23, then 'coming Monday' (01-26). The first photo in the lab, set-up and calibration are all on 01-27. Moved into CB154 on 2026-09-10 after the renovation; it was staged elsewhere (likely SMASH Lab) from about 06-18."
+ },
+ "first_operated": {
+  "date": "2026-01-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806988323"
+ },
+ "end": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/437#issuecomment-7251610130",
+  "note": "Still in CB154. Its only network link, the lid-camera Pi, left for the Borys lab on 11-10 (byu-vcl PR 340). After the 11-16 USB session it was left faulted (HTTP 500, open calibration session, per a read-only check on 11-28). The rebuild of the link is pending (digital-wetlab#92)."
+ },
+ "days": [
+  {
+   "date": "2026-01-27",
+   "category": "engineering",
+   "what": "Unboxed, P20 mounted, deck calibrated; tip pick-up and return test (videos)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806988323",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806190329"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-02-21",
+   "category": "demo",
+   "what": "Sterling ran a simple test protocol as a demo for his family (video, not on lab channels)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-3939276244"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-02-26",
+   "category": "engineering",
+   "what": "Simple test repeated dry on the resin-printed 384-well plate (custom labware check); may have run 02-25",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-3967480304"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-03-05",
+   "category": "science",
+   "what": "BaSO4 precipitation plate: dry run, then P20 dispensed DI water/NaCl/BaCl2/Na2SO4 into 98 wells (80 LHS conditions + controls)",
+   "outcome": "Lab's first 98-well BaSO4 plate; photos, well-level precipitation observations, run videos",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/issues/1#issuecomment-4005965449",
+    "https://github.com/vertical-cloud-lab/digital-wetlab/issues/1#issuecomment-4008876464",
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/3#issuecomment-4009395589",
+    "https://youtu.be/C1bBdnj6Woc",
+    "https://youtu.be/5YclrRKohhE",
+    "https://youtu.be/AV-GIge7NV8",
+    "https://youtu.be/SPRbNKGM4pw"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-27",
+   "category": "engineering",
+   "what": "20 uL water transfer (Water_Demo.py) video uploaded; recording date unknown, upload date used",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/NI57yfUHGKA",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-4328931108",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/39#issuecomment-4628082557"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-04",
+   "category": "engineering",
+   "what": "Robot software downgraded to 8.8.1; calibration with colour-sensor tip rack errors; sensor pickup fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4626373005",
+    "https://youtu.be/bWD3QiWLzYE"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-09",
+   "category": "engineering",
+   "what": "Pick-and-place protocol run over the HTTP API from VS Code; recalibration edits not taking effect",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4665074566"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-10",
+   "category": "engineering",
+   "what": "Colour-sensor housing picked up consistently, drop-off fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4674889238",
+    "https://youtu.be/mZGKGnL-FYQ"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-23",
+   "category": "engineering",
+   "what": "Printed fake-tip test array tried tip by tip with the P20; script spacing/depth fixes needed",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4783716550",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4784213453"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-24",
+   "category": "engineering",
+   "what": "Slitted and solid fake-tip arrays pickup tests (videos); one tip broke",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4792192694",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4792616426",
+    "https://youtu.be/qi_fUC_InB8",
+    "https://youtu.be/ewEeYGN9qGg"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-09",
+   "category": "engineering",
+   "what": "Cyclic-loading fake-tip protocol run (stopped after 1 h 16 min); overnight run started",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4930181888",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4930890938",
+    "https://youtu.be/fEX5a1rmwb0"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-10",
+   "category": "engineering",
+   "what": "Overnight cyclic run checked; rerun froze after about 1 h 40 min",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4938225938",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-4939058335"
+   ],
+   "hours": 1.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-18",
+   "category": "engineering",
+   "what": "Several hours of pickup attempts with the electronics-loaded sensor housing; only one pickup succeeded",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5014286391",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5027591415"
+   ],
+   "hours": 3.0,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-22",
+   "category": "engineering",
+   "what": "Claude, via the RPi-5 link, homed the gantry and jogged X (remote-control connectivity check)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5049618448"
+   ],
+   "hours": 0.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "engineering",
+   "what": "Camera-guided sensor-housing pickups with the P20 (inserted, no grip); calibration tests",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5097091813",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5097447419"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-28",
+   "category": "engineering",
+   "what": "P300 GEN2 installed; ~12 Claude-driven pickup/carry/reseat cycles of the housing, ending 5/5",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108337725",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108542439",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5110132205"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-30",
+   "category": "engineering",
+   "what": "Full pickup/carry/reseat cycle with the real sensor electronics aboard (6/6)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5135317648"
+   ],
+   "hours": 0.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-31",
+   "category": "engineering",
+   "what": "Drop-offset run, wire-attached run (module fell), deeper press succeeded",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148006087",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148089054",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148178643"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-10",
+   "category": "engineering",
+   "what": "Pickup, AS7341 read while module hung on nozzle, reseat after Pi outage; recipe 9/9",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5242879052",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5246794684"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "science",
+   "what": "First pick-scan-reseat X-scans: empty-slot baseline, height series, scan over red/yellow/blue paint vials",
+   "outcome": "7 x-scan JSON runs, 114 readings; yellow vial resolved; deck-lighting artefact quantified",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5594185019",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5594524982",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/681231a/wireless-color-sensor/ot2/xscan-slot7-paint-2026-09-09.json"
+   ],
+   "hours": 1.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-10",
+   "category": "engineering",
+   "what": "After move to CB154: link restored, rail lights tested, two background scan cycles lights on/off",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5624543478",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-5625025097",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/3ac9c07/wireless-color-sensor/ot2/background-lightson-2026-09-10.json"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-25",
+   "category": "engineering",
+   "what": "Sensor-enclosure pickup calibration from right socket; jam, re-home, enclosure fell during carry",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5840017842",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/a36840a/wireless-color-sensor/ot2/enclosure-height-2026-09-25.json"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "engineering",
+   "what": "Grip shake tests, read-height search; P300 tip pickup and air dispense into well A1",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5900627042",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5901846879",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/bd42d39/wireless-color-sensor/ot2/tip-pickup-2026-09-29.json"
+   ],
+   "hours": 2.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "science",
+   "what": "P300 pipetted 200 uL yellow/red/blue paint into plate; sensor read paint, white/black reference wells, spaced-well run",
+   "outcome": "3 plate-reading datasets; yellow and red resolved, colours read too light",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5916950681",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5921822955",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/943e17a/wireless-color-sensor/ot2/paint-plate-2026-09-30.json",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/c27dd4d/wireless-color-sensor/ot2/paint-spaced-2026-09-30.json"
+   ],
+   "hours": 5.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-01",
+   "category": "science",
+   "what": "Six paint/reference wells read at ten enclosure heights under cardboard blackout (maintenance run 13:43-14:10)",
+   "outcome": "Read height about 12 mm above plate most accurate (error 0.12)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5938995360",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5944470834",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/9eb70f6/wireless-color-sensor/ot2/height-series-2026-10-01.json"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "science",
+   "what": "P300 refilled yellow/red/blue wells (200 uL); sensor re-read over white then black paper",
+   "outcome": "Error at z92 fell to 0.12 on black paper; red/blue improved",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6023379200",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6025826460",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/490feff/wireless-color-sensor/ot2/black-paper-2026-10-06.json"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "science",
+   "what": "Sensor LED on/off test (rail lights off) and per-well empty-then-painted background subtraction with P300 transfers",
+   "outcome": "LED rejected; per-well blank subtraction worse (28 vs 18 points)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6177541839",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6178729199",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/2073bc1/wireless-color-sensor/ot2/background-subtraction-2026-10-14.json"
+   ],
+   "hours": 3.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-16",
+   "category": "engineering",
+   "what": "Recommissioned over USB from CubXL Pi: homed, lights, P300 offset calibration step 1, Z stall, re-home",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/349#issuecomment-6935312729",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/349#issuecomment-6935654281",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/349#issuecomment-6936317028"
+   ],
+   "hours": 1.3,
+   "confidence": "high"
+  }
+ ],
+ "notes": "6 science days: 1 BaSO4 plate (03-05) and 5 paint colour-accuracy trials with the wireless sensor (09-08 to 10-14, data in byu-vcl wireless-color-sensor/ot2/). Most other use was engineering of the press-fit sensor pickup. Not counted: livestream-only days; days when only the rail lights were switched for lid-camera focusing (10-15, 10-17, 10-22, 10-23, 10-30); accessory or camera work with no command (10-09, 10-13, 10-18, 10-19, 10-27); plate A (11-16 to 11-20), which was filled by hand inside the enclosure, so the OT-2 never ran it; and undated runs (the 'Protocol Trial 1' video, a sensor pickup in the week of 05-25). The Lab-o-ween demo (10-30) was planned but has no record of a run. Hands-on Opentrons App use that nobody posted would be missed. An A&D HR-100A balance was used for stock prep on 03-05 and 11-16."
+}

@@ -1,0 +1,93 @@
+{
+ "instrument": "AutoTrickler V4 powder trickler (autotrickler.com), run with the lab's A&D HR-100A",
+ "slug": "autotrickler-v4",
+ "category": "powder dispensing",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/10",
+  "note": "Ordered on or before 2026-01-15 ('This was ordered, but hasn't arrived yet'). No order or PO record."
+ },
+ "arrived": {
+  "date": "2026-02-09",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/10#issuecomment-3874282057",
+  "note": "Assembled and set up 02-10. Not yet tested on 02-12."
+ },
+ "first_operated": {
+  "date": "2026-02-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/58"
+ },
+ "end": {
+  "date": "2026-06-19",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4756195495",
+  "note": "Retired from use: the lab switched to its own doser. Its RS-232 cable was cut for the doser on 06-30, and its clear lid is used on the doser's balance. The unit itself presumably remains in the lab."
+ },
+ "days": [
+  {
+   "date": "2026-02-27",
+   "category": "engineering",
+   "what": "First fine (~45 um) silicon runs gummed up the large auger; SOP videos filmed (on or before this date)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/58",
+    "https://youtu.be/FZ-rRSlxzFM",
+    "https://youtu.be/2BOku0eveQo",
+    "https://youtu.be/936pr-Webzw",
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/136#issuecomment-6353368122"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-03-03",
+   "category": "engineering",
+   "what": "Jammed large auger examined; run attempts filmed and sent to the manufacturer for support",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-3993914975",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-3994054397"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-03-04",
+   "category": "engineering",
+   "what": "Jammed auger tube removed and cleaned of metal powder; unit working again",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4000257315",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4001527728"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-03-24",
+   "category": "engineering",
+   "what": "Coarser silicon, then silicon plus fumed silica, tried; large auger stalled and then would not spin",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/136#issuecomment-6353368569",
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/136#issuecomment-6353368388"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-04-10",
+   "category": "engineering",
+   "what": "Empty-run checks, then AlSi10Mg with and without silica in the fume hood; large auger jammed, small auger worked",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4225720240",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/63#issuecomment-4226491295",
+    "https://youtu.be/3YhId8N1Me8",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/83#issuecomment-4225564904"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "All five operating days were feasibility or troubleshooting runs with fine Si, coarser Si, Si plus fumed silica, and AlSi10Mg. The large auger jammed repeatedly while the small one worked. No dispensed masses were recorded, so there are no science days. The first-run date is uncertain: on or before 02-27, with the SOP videos uploaded 03-05. The 03-03 entry rests on filmed run attempts sent to support. After 04-10 there was no further use. Mid-2026 papers describe it as impractical for fine metal powders. OpenTrickler (digital-alloy-lab#125) was proposed 01-20 but never ordered or built, so it has no entry."
+}

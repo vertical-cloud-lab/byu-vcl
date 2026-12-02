@@ -1,0 +1,167 @@
+{
+ "instrument": "AgileX PiPER 6-DOF robot arm with AgileX parallel gripper (plus Pi 5 controller, fixed/wrist Pi cameras, IoT Relay II and E-stop as accessories)",
+ "slug": "piper-arm",
+ "category": "robotics",
+ "ownership": "loaned",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/robot-arms/issues/1#issuecomment-6089391974",
+  "note": "No purchase/ME order for the arm. On loan: 'Taylor agreed to loan us the PiPER robot arm' (2026-09-18). Lab bought only accessories: US power cord (by 10-08), Pi 5 8GB/HQ camera (ME 13469/13477, approved 10-12), POWERTEC E-stop (installed by 10-26), IoT Relay II (approved 10-26, arrived 11-02)."
+ },
+ "arrived": {
+  "date": "2026-10-01",
+  "evidence": "https://youtu.be/rBNFbRZgIR0",
+  "note": "Pickup from the lender is not recorded. On 09-21 the team still asked which model 'we are picking up'; by 09-30 its plywood base had been cut; 10-01 fixturing video shows it bolted to the plywood topper. 10-01 is the earliest documented date it was physically in the lab (could be a few days earlier)."
+ },
+ "first_operated": {
+  "date": "2026-10-01",
+  "evidence": "https://github.com/vertical-cloud-lab/robot-arms/issues/6"
+ },
+ "end": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/robot-arms/pull/83#issuecomment-7329675425",
+  "note": "Still in the lab (seen on the front-cam stream 2026-12-01). No return to lender recorded. No powered operation after 2026-11-13."
+ },
+ "days": [
+  {
+   "date": "2026-10-01",
+   "category": "engineering",
+   "what": "Bolted to plywood topper; first power-up; record/playback (teach) and ArmRobotUA computer-control mode tried",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/6",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/5",
+    "https://youtu.be/rBNFbRZgIR0",
+    "https://youtu.be/9mcZy_H5R2E",
+    "https://youtu.be/kSh7w3_QGEA",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/7#issuecomment-6089393424"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-02",
+   "category": "demo",
+   "what": "'PiPER, can I have a coke?' lead-and-follow (record/playback) demo video",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/jB_BuqAK0xs",
+    "https://youtu.be/A3GhipWPi3Q"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-09",
+   "category": "engineering",
+   "what": "Arm wired to Pi 5/CAN; first Claude-commanded motion (up/down x2); tape-pick stages 1-3 (grasp failed)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/16#issuecomment-6090632198",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/16#issuecomment-6090683728",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/19#issuecomment-6091831436",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/19#issuecomment-6091917164",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6202757985"
+   ],
+   "hours": 3.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "engineering",
+   "what": "CAN debugging of powered arm: firmware query answered, follower-mode setting written; no motion",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/25#issuecomment-6179239663"
+   ],
+   "hours": 0.2,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-15",
+   "category": "science",
+   "what": "'Tape grabbing experiments': camera-guided tape-roll picks, shelf places, shelf-to-start and hidden-roll seek tests",
+   "outcome": "9 of poster's 10 logged grasps (6/10 succeeded overall); logs, 100 Hz traces, vision CSVs, videos",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6203175976",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/30#issuecomment-6203807072",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/29#issuecomment-6203503431",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6205733011",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6207992243",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/6#issuecomment-6220567889",
+    "https://youtu.be/M5MEyZLKfgI",
+    "https://youtu.be/h-RWI4O_RuE",
+    "https://youtu.be/sOJP0MevjFI",
+    "https://youtu.be/FZmB7gCEZ0k",
+    "https://youtu.be/7SfAP1tXYOI",
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/311"
+   ],
+   "hours": 6.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-29",
+   "category": "engineering",
+   "what": "Raise/lower/park runs 1-4 with wrist-camera Pi fitted; J6 cable jam, safe landing tuned",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/54#issuecomment-6514063980",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/54#issuecomment-6514656728",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/54#issuecomment-6515079421",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/54#issuecomment-6515378408"
+   ],
+   "hours": 1.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-02",
+   "category": "engineering",
+   "what": "IoT Relay II power-control commissioning: relay on/off tests plus two up-and-down runs via arm_power.py",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/60#issuecomment-6592765858"
+   ],
+   "hours": 0.75,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-05",
+   "category": "engineering",
+   "what": "Relay reboot safety test: arm powered via relay, mpzy rebooted, power cut confirmed; arm not moved",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/60#issuecomment-6675357204"
+   ],
+   "hours": 0.33,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-12",
+   "category": "engineering",
+   "what": "First SO-101-leader teleop sessions on the real arm; joint ranges measured by hand; fixes",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/73",
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/47#issuecomment-6846329256",
+    "https://youtu.be/E3Q9NqakqIE"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-13",
+   "category": "engineering",
+   "what": "Teleop sessions with updated teleop.py, teleoperated A1-mini print-removal attempt, J1 re-zero",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/QHEysggd8S4",
+    "https://youtu.be/iP7FLfve1CI",
+    "https://github.com/vertical-cloud-lab/robot-arms/commit/d36efc85106ff4dfd90444b5fd01871faed1a34b",
+    "https://github.com/vertical-cloud-lab/robot-arms/issues/86#issuecomment-7174991697"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "10 operated days: 1 science, 8 engineering, 1 demo; nothing powered after 11-13. 10-15 counts as science because the team called the runs 'tape grabbing experiments' and its 6/10 grasp result is on the Dec-15 poster, but the poster calls them development runs with changing code (could be engineering). Reliability campaign (#21) is only pre-registered; the auger repeatability test (PR #83, 3x30 trials) aborted 12-01 before power-on. 10-02 coke video may be 10-01 footage. Lab-o-ween (10-30) and 11-03 demos were planned, no motion recorded. 10-14, 11-05: powered, not moved. Early-Oct team sessions (teach mode, WSL2/ArmRobotUA) likely occurred undocumented. Camera-only days excluded. 'pose-2026' playlist is the POSE workshop cam in Toronto, unrelated. SO-101 leader is jss265's own; the cell's A1 mini is a separate instrument; no other lab-owned arm or mobile base exists (UR/MiR only in renders)."
+}

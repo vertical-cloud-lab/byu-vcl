@@ -1,0 +1,27 @@
+{
+ "instrument": "Opentrons Temperature Module GEN1 with 96-well and 1.5/2 mL aluminium blocks, bought with the OT-2",
+ "slug": "ot2-temperature-module",
+ "category": "liquid handling (OT-2 temperature module)",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-01-08",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4",
+  "note": "Part of the used OT-2 order from Microvessel Inc. (LabX): module $1,200 plus two aluminium blocks at $150 each. Seller's pre-shipment cycling video only."
+ },
+ "arrived": {
+  "date": "2026-01-27",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/4#issuecomment-3806190329",
+  "note": "Arrived with the OT-2."
+ },
+ "first_operated": {
+  "date": null,
+  "evidence": null
+ },
+ "end": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/81#issuecomment-6157219356",
+  "note": "Taken off the OT-2 deck and boxed on 10-13 (still in the lab)."
+ },
+ "days": [],
+ "notes": "No recorded use. On 03-04 it was removed from the BaSO4 protocol because setup failed when the module was missing from the deck (digital-wetlab PR 8). It appears on the deck in a 04-27 photo (byu-vcl issue 50) and was boxed on 10-13."
+}

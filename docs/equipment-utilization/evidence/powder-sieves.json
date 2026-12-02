@@ -1,0 +1,42 @@
+{
+  "instrument": "Test sieves for atomized powder: McMaster 8 in 304 SS stack (No. 60 / 250 um, No. 230 / 63 um, pan, cover; plus No. 100, 140, 325) and Gilson 3 in SS stack",
+  "slug": "powder-sieves",
+  "category": "powder processing",
+  "ownership": "purchased",
+  "purchased": {
+    "date": "2026-10-23",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175#issuecomment-6369869740",
+    "note": "ME Order 13553 (8 in McMaster stack) approved 2026-10-23. ME Order 13552 (Gilson 3 in stack) was placed alongside it, and 13589 (three more 8 in sieves: No. 100, 140, 325) was on order by 2026-10-28."
+  },
+  "arrived": {
+    "date": "2026-10-27",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175#issuecomment-6449705005",
+    "note": "The 8 in stack arrived 2026-10-27. The Gilson 3 in stack and three extra 8 in sieves arrived 2026-11-04 (PR 175 comments, 2026-11-04 and 2026-11-11)."
+  },
+  "first_operated": {
+    "date": "2026-10-29",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104"
+  },
+  "end": {
+    "date": null,
+    "evidence": null,
+    "note": null
+  },
+  "days": [
+    {
+      "date": "2026-10-29",
+      "category": "science",
+      "what": "Hand-sieved the pooled Oct 27 and Oct 28 630 bronze powder at 250 and 63 um",
+      "outcome": "<63 um 188.0 g; 63-250 um 827.1 g; >251 um 181.9 g; 52% two-run yield",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104",
+        "https://youtu.be/7pqPt9xbV8E",
+        "https://youtu.be/sN0xzUjTDKE",
+        "https://youtu.be/Dni35K9VWck"
+      ],
+      "hours": null,
+      "confidence": "high"
+    }
+  ],
+  "notes": "Hand sieving only. The lab owns no sieve shaker: the Retsch AS 200 appears only in CAD animations. The No. 230 and No. 60 sieves were used once, on bronze (DAL#234, Nov 3, asks how to clean them before running Al). No later sieving is recorded, and the Nov 10 lot is logged as unsieved."
+}

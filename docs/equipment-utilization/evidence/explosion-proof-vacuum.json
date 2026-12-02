@@ -1,0 +1,52 @@
+{
+  "instrument": "Nilfisk CFM 118EXP explosion-proof (combustible-dust) vacuum",
+  "slug": "explosion-proof-vacuum",
+  "category": "powder handling / safety",
+  "ownership": "purchased",
+  "purchased": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128",
+    "note": "Model narrowed down on 2026-02-10 (DAL#128); order date not recorded."
+  },
+  "arrived": {
+    "date": "2026-04-01",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128#issuecomment-6353362101",
+    "note": "'Vacuum has arrived'."
+  },
+  "first_operated": {
+    "date": "2026-04-10",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139#issuecomment-6353372554"
+  },
+  "end": {
+    "date": null,
+    "evidence": null,
+    "note": null
+  },
+  "days": [
+    {
+      "date": "2026-04-10",
+      "category": "engineering",
+      "what": "Powered on and demonstrated on video (switch, disposable bags)",
+      "outcome": null,
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139#issuecomment-6353372460",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139#issuecomment-6353372554"
+      ],
+      "hours": null,
+      "confidence": "medium"
+    },
+    {
+      "date": "2026-09-08",
+      "category": "engineering",
+      "what": "First powder test: picked up AlSi10Mg with the anti-static dust brush; no visible residue",
+      "outcome": null,
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/byu-vcl/pull/80#issuecomment-5590658694",
+        "https://youtu.be/cKwQbKdE22Q"
+      ],
+      "hours": null,
+      "confidence": "high"
+    }
+  ],
+  "notes": "Probably used for powder clean-up around the atomizer after September, but no specific later use is recorded."
+}

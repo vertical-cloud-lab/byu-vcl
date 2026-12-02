@@ -1,0 +1,27 @@
+{
+  "instrument": "Desktop laser powder bed fusion (LPBF) printer, lab-designed (CAD design study only)",
+  "slug": "desktop-lpbf",
+  "category": "3D printing (metal additive manufacturing)",
+  "ownership": "lab-built",
+  "purchased": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260",
+    "note": "Not purchased or built. Design study started 2026-11-13 (DAL#260, PRs 266/270/281/294); no parts ordered as of 2026-12-02."
+  },
+  "arrived": {
+    "date": null,
+    "evidence": "https://youtu.be/L1aFSqDeqPw",
+    "note": "The 'installation in the atomizer enclosure' videos (Nov 30-Dec 1) are Unreal/CAD animations, not footage; their descriptions say nothing has been built."
+  },
+  "first_operated": {
+    "date": null,
+    "evidence": null
+  },
+  "end": {
+    "date": null,
+    "evidence": null,
+    "note": "Never existed physically."
+  },
+  "days": [],
+  "notes": "No desktop LPBF machine is physically in the lab. Every LPBF video on the lab channels is a concept or CAD render (e.g. youtu.be/54KqThbeVOg: 'Nothing has been built, quoted by a shop, or reviewed by BYU's Laser Safety Officer'; youtu.be/8y1sigvjh1A: '245 models before we bought one part'). Earlier purchase ideas (DAL#133; Mastrex MX 120 power drop in the Apr 30 work order; Sharebot/One Click/SnowPod in VLM renders) were never bought. Real LPBF printing used non-owned machines: BYU's campus Concept Laser M2 Cusing (Carl Robison, stainless single-track prints, Nov 2026, DAL PR 243; youtu.be/_I83xLHXTtg) and the University of Utah Aconity MIDI via collaboration (DAL#138). Treat as not acquired; exclude from utilization."
+}

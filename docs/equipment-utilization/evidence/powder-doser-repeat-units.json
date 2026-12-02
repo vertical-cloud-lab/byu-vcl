@@ -1,0 +1,27 @@
+{
+ "instrument": "Repeat single-auger powder dosers ('new dosers', a batch of up to 25 built from PR 181/200 files)",
+ "slug": "powder-doser-repeat-units",
+ "category": "powder dispensing",
+ "ownership": "lab-built",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/powder-doser/pull/181#issuecomment-6671271179",
+  "note": "Parts for 25 units were bought through University of Utah purchasing (collaborator kinstonwithoutg, PR 115); Tic T500 x25 and others arrived 2026-09-15. Order date not recorded; ownership of the parts may be shared with UofU."
+ },
+ "arrived": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/powder-doser/pull/200",
+  "note": "No working unit as of 2026-12-02. Prints ran 10-22 to 12-01, the first assembly started 11-05, and on 12-01 PCB capacitors were still being sourced."
+ },
+ "first_operated": {
+  "date": null,
+  "evidence": null
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Under construction."
+ },
+ "days": [],
+ "notes": "None of these units has been powered or has dosed, so there are no days. Printing and assembly days are deliberately not listed (they are not instrument operation). The 11-10 'Powder Doser electronics setup tutorial' video is a build tutorial. Once one works, its first dose sets its acquisition date."
+}

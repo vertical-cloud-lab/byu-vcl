@@ -1,0 +1,173 @@
+{
+ "instrument": "Opentrons P300 Single-Channel GEN2 pipette for the OT-2, serial P3HSV212021083111",
+ "slug": "opentrons-p300-pipette",
+ "category": "liquid handling",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/152#issuecomment-4918532927",
+  "note": "Sterling decided to buy a used P300 on 07-08 ('otherwise I'll go with the normal used supplier'). Vendor, price and order date are not recorded."
+ },
+ "arrived": {
+  "date": "2026-07-22",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5054921224",
+  "note": "'Says it was delivered' on 07-22. Tim took it to the lab by 07-27 and mounted it on the OT-2 left mount on 07-28, replacing the P20, which went to the CubXL."
+ },
+ "first_operated": {
+  "date": "2026-07-28",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108337725"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "On the OT-2. Its pipette-offset calibration was never completed (the 11-16 attempt failed)."
+ },
+ "days": [
+  {
+   "date": "2026-07-28",
+   "category": "engineering",
+   "what": "Installed on OT-2; ~12 sensor-housing pickup/carry/reseat cycles on the P300 nozzle",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108337725",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108542439"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-30",
+   "category": "engineering",
+   "what": "Housing cycles with real sensor electronics aboard (6/6)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5135317648"
+   ],
+   "hours": 0.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-31",
+   "category": "engineering",
+   "what": "Wire-attached module pickup/eject runs",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148006087"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-10",
+   "category": "engineering",
+   "what": "Pickup, mid-air sensor read and reseat (dropTipInPlace eject)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5246794684"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "science",
+   "what": "Carried colour sensor for X-scans over paint vials (OT-2 run)",
+   "outcome": "7 x-scan runs, 114 readings",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5594185019"
+   ],
+   "hours": 1.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-10",
+   "category": "engineering",
+   "what": "Carried sensor for background scan cycles after move to CB154",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5624543478"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-25",
+   "category": "engineering",
+   "what": "Enclosure pickup calibration; enclosure fell during carry",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5840017842"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "engineering",
+   "what": "Grip shake tests; first P300 tip pickup and air dispense into well A1",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5900627042",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5901846879"
+   ],
+   "hours": 2.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "science",
+   "what": "Pipetted 200 uL yellow/red/blue paint into plate wells for sensor reads",
+   "outcome": "3 plate-reading datasets",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5916950681"
+   ],
+   "hours": 5.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-01",
+   "category": "science",
+   "what": "Carried sensor through ten-height read series over paint wells",
+   "outcome": "~12 mm above plate most accurate",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5938995360"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "science",
+   "what": "Refilled paint wells (200 uL each) for re-reads over white/black paper",
+   "outcome": "Error 0.12 at z92 on black paper",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6023379200"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "science",
+   "what": "Paint transfers into empty-read wells for background-subtraction test",
+   "outcome": "Blank subtraction worse (28 vs 18 points)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6178729199"
+   ],
+   "hours": 3.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-16",
+   "category": "engineering",
+   "what": "Pipette-offset calibration attempt over USB from CubXL Pi; Z stall",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/349#issuecomment-6936317028"
+   ],
+   "hours": 1.3,
+   "confidence": "high"
+  }
+ ],
+ "notes": "These are OT-2 days on which the P300 was the mounted tool, so they repeat the matching entries in ot2.json and should not be added to them. On most engineering days it acted only as the nozzle that grips the sensor housing, not as a pipette. It aspirated and dispensed on 09-29, 09-30, 10-06 and 10-14."
+}

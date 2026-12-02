@@ -1,0 +1,409 @@
+{
+ "instrument": "Wireless colour sensor tool: Raspberry Pi Pico W + AS7341 8-channel spectral sensor, LiPo SHIM, 3D-printed pipette-mounted housing (Acceleration Consortium design, rebuilt in-house)",
+ "slug": "color-sensor",
+ "category": "sensing",
+ "ownership": "lab-built",
+ "purchased": {
+  "date": "2026-02-05",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-3857152239",
+  "note": "Parts on ME order 12159, approved 02-05; they arrived 02-12. A LiPo SHIM was re-ordered on 03-02 and on ME order 13086 (07-17, again 08-12). Housing prints came from the ME Prototyping Lab and the lab's A1 mini/H2D."
+ },
+ "arrived": {
+  "date": "2026-03-24",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4121481744",
+  "note": "Lab-built. Assembly was finished on 03-23 (issue 33 comment 4111418027); the first working test was 03-24. A second Pico W replaced the original board from 05-05; the original was declared broken on 09-04."
+ },
+ "first_operated": {
+  "date": "2026-03-24",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4121481744"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Presumably still in the lab. Last evidenced use is 10-14. Its USB/serial host (the OT-2 lid-camera Pi) left on 11-10, so no remote use has been possible since."
+ },
+ "days": [
+  {
+   "date": "2026-03-24",
+   "category": "engineering",
+   "what": "First bench test of assembled sensor with Xavier: test code gave correct readings; main.py then failed (no ssl)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4121481744",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4121890075"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-03-26",
+   "category": "engineering",
+   "what": "Screen-recorded MicroPython set-up/flash attempt on the Pico W (ssl import error troubleshooting)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4136354048",
+    "https://youtube.com/shorts/kXqLnJhWZDY"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-04-03",
+   "category": "engineering",
+   "what": "Tried re-flashing MicroPython 1.26; board only enumerates on certain USB ports",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4184951677",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4185628243"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-04",
+   "category": "engineering",
+   "what": "Battery removed; BOOTSEL/re-plug attempts, original Pico W unresponsive",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4373885442"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-05",
+   "category": "engineering",
+   "what": "Original board ran testing.py and took readings; second Pico W ran AC main.py and connected to broker",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4382418181",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4383487726"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-06",
+   "category": "engineering",
+   "what": "AC Colab test_sensor notebook round trip succeeded on the new (hard-wired) Pico W",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4390242898"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-13",
+   "category": "engineering",
+   "what": "main.py connects to Wi-Fi and broker; AS7341 I2C EIO errors; bus scan finds 0x39",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4445306038",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4445677018"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-27",
+   "category": "engineering",
+   "what": "Video of Pico W exchanging readings with the Colab notebook (may have been recorded 05-26)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4556294147",
+    "https://youtube.com/shorts/8daR0_Y4y50"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-01",
+   "category": "engineering",
+   "what": "Video of sensor on wall power sending data to the Colab notebook",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-4596874439",
+    "https://youtu.be/ZHfqBocXbno"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-04",
+   "category": "engineering",
+   "what": "OT-2 calibration/pickup of the sensor package as a custom tip fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-4626373005",
+    "https://youtu.be/bWD3QiWLzYE"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-09",
+   "category": "engineering",
+   "what": "Pick-and-place protocol for the sensor package run on the OT-2 over HTTP from VS Code",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4665074566"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-10",
+   "category": "engineering",
+   "what": "OT-2 picks up the sensor package consistently; drop-off fails (video)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/116#issuecomment-4674889238",
+    "https://youtu.be/mZGKGnL-FYQ"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-18",
+   "category": "engineering",
+   "what": "Hours of OT-2 pickup attempts with the electronics-loaded sensor housing; one pickup succeeded",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5014286391",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5027591415"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "engineering",
+   "what": "Camera-guided OT-2 pickups of the sensor housing with the P20 (no grip)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5097091813"
+   ],
+   "hours": 1.0,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-28",
+   "category": "engineering",
+   "what": "About 12 pickup/carry/reseat cycles of the housing on the new P300, ending 5/5",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5108542439",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5110132205"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-30",
+   "category": "engineering",
+   "what": "Full OT-2 pickup/carry/reseat cycle with the real electronics aboard (6/6)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5135317648"
+   ],
+   "hours": 0.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-31",
+   "category": "engineering",
+   "what": "Wire-attached module pickup runs; module fell once, deeper press held",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148006087",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5148178643"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-10",
+   "category": "engineering",
+   "what": "AS7341 read over MQTT while held mid-air on the nozzle vs seated baseline; full reseat cycle",
+   "outcome": "8-channel counts seated vs mid-air (lifting ~4x counts)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5242879052",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5246794684"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-28",
+   "category": "engineering",
+   "what": "Repowered sensor: 6/6 MQTT reads seated in its base, uploaded to MongoDB end to end",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/60#issuecomment-5455480381"
+   ],
+   "hours": 0.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-02",
+   "category": "engineering",
+   "what": "Tim connected to the sensor with the AC Colab test notebook (may be 09-01)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-5513046709"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-03",
+   "category": "engineering",
+   "what": "Both Pico Ws reflashed to MicroPython 1.29 (I2C regression fix); live MQTT read, all 8 channels",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/88#issuecomment-5528826629",
+    "https://github.com/vertical-cloud-lab/byu-vcl/commit/b910759"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-04",
+   "category": "engineering",
+   "what": "LiPo SHIM soldered (video), shorted I2C clock found and fixed; 15/15 MQTT replies on battery",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/33#issuecomment-5547072759",
+    "https://youtu.be/vMARaCfO2Do"
+   ],
+   "hours": 4.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "science",
+   "what": "OT-2 X-scans: sensor read empty-slot baseline, height series, and red/yellow/blue paint vials",
+   "outcome": "7 x-scan JSON runs, 114 readings; yellow resolved; deck-lighting artefact found",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5594185019",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5594524982",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/681231a/wireless-color-sensor/ot2/xscan-slot7-paint-2026-09-09.json"
+   ],
+   "hours": 1.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-10",
+   "category": "engineering",
+   "what": "Background scan cycles with rail lights on/off after the move to CB154",
+   "outcome": "Lights on gives 5.6x signal",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/197#issuecomment-5624543478",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/3ac9c07/wireless-color-sensor/ot2/background-lightson-2026-09-10.json"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-25",
+   "category": "engineering",
+   "what": "Sensor-enclosure pickup calibration from right socket on the OT-2; enclosure fell",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5840017842",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/a36840a/wireless-color-sensor/ot2/enclosure-height-2026-09-25.json"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "engineering",
+   "what": "Grip shake tests and read-height search with the sensor on the OT-2",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5900627042",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/bd42d39/wireless-color-sensor/ot2/tip-pickup-2026-09-29.json"
+   ],
+   "hours": 2.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-30",
+   "category": "science",
+   "what": "Read 200 uL yellow/red/blue paint wells plus white/black references; spaced-well run",
+   "outcome": "3 plate datasets; yellow and red resolved",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5916950681",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5921822955",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/943e17a/wireless-color-sensor/ot2/paint-plate-2026-09-30.json"
+   ],
+   "hours": 5.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-01",
+   "category": "science",
+   "what": "Six wells read at ten enclosure heights under cardboard blackout",
+   "outcome": "~12 mm above plate most accurate (error 0.12)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-5938995360",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/9eb70f6/wireless-color-sensor/ot2/height-series-2026-10-01.json"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "science",
+   "what": "Refilled paint wells re-read over white then black paper",
+   "outcome": "z92 error 0.12 on black paper",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6023379200",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6025826460",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/490feff/wireless-color-sensor/ot2/black-paper-2026-10-06.json"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-09",
+   "category": "engineering",
+   "what": "Board backed up; gain-only firmware installed over USB; gain sweep 32x-512x; on-board LED test",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6090611929",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/d896b7d/wireless-color-sensor/pico/gain-test-2026-10-09.json"
+   ],
+   "hours": 0.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-10",
+   "category": "engineering",
+   "what": "LED-current and integration-time firmware installed; bench tests",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6099657057",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/387a49e/wireless-color-sensor/pico/led-currents-2026-10-10.json"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "science",
+   "what": "LED on/off test and per-well empty-vs-painted background subtraction (F3/F6/F9)",
+   "outcome": "LED rejected; blank subtraction worse (28 vs 18 points off)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6177541839",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/202#issuecomment-6178729199",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/2073bc1/wireless-color-sensor/ot2/background-subtraction-2026-10-14.json"
+   ],
+   "hours": 3.0,
+   "confidence": "high"
+  }
+ ],
+ "notes": "Science days (5) are the OT-2 paint colour-accuracy trials, whose data is in byu-vcl wireless-color-sensor/ot2/. MongoDB was not accessible. Engineering days include OT-2 pickup/fit tests of the sensor housing (06-04 to 07-31), where the sensor was handled but often not reading. Drop them if only electronic operation should count. Fake-tip coupon tests (06-23/24, 07-09/10) are not listed here. About six months (02-12 to 09-04) went into firmware and I2C debugging. The root cause was a MicroPython 1.26-1.28 RP2040 I2C regression plus a shorted clock line. Not counted: an undated pickup in the week of 05-25 (the sensor was left hanging overnight), days with only remote reachability checks, and livestreams."
+}

@@ -1,0 +1,686 @@
+{
+ "instrument": "Lansmont Model 23 Shock Test System (drop tower) with TouchTest Shock II controller, Test Partner 4 DAQ and ICP accelerometers (Dytran 3133A4 tri-axis + single-axis), SMASH Lab CB 152A",
+ "slug": "drop-tower",
+ "category": "mechanical testing",
+ "ownership": "shared (not lab-owned)",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/27#issuecomment-4408498939",
+  "note": "No purchase. Tower, DAQ, PC and accelerometers belong to Jeff Hill's SMASH Lab (CB 152A), booked by at least four research teams (#115). Lab bought only accessories: Wi-Fi adapter + replacement locking pin (ME order 13142, 07-30), Sony RM-VPR1 camera remote (ME 13149, 07-31), second screwdriver pin (ME 13193, 08-10), polyurethane mats (#88)."
+ },
+ "arrived": {
+  "date": null,
+  "evidence": "https://youtu.be/RNjpAmWWmkQ",
+  "note": "Never in the lab's own space. Shared access began with Jeff Hill's training on 2026-05-19."
+ },
+ "first_operated": {
+  "date": "2026-05-19",
+  "evidence": "https://youtu.be/RNjpAmWWmkQ"
+ },
+ "end": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/115#issuecomment-6277017048",
+  "note": "Still in SMASH Lab. Lab use halted 2026-10-19 after the 10,000 g single-axis accelerometer broke; no drops evidenced 10-18 to 12-02."
+ },
+ "days": [
+  {
+   "date": "2026-05-19",
+   "category": "demo",
+   "what": "Training on the drop tower with Jeff Hill (recorded 17-min video); Jinkwan taught to run drops.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/RNjpAmWWmkQ",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4484048978"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-22",
+   "category": "science",
+   "what": "First instrumented drops: PETG print, 'audrey' T3 print x3, no-specimen control, in new acrylic cage.",
+   "outcome": "TP4 Signals 10-14 (accelerometer traces) analysed as first drop-test data in PR #67.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4568785386",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/README.md"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-26",
+   "category": "engineering",
+   "what": "Video-only fixture/tolerance checks: specimen alone, plate on top, accelerometer with/without bottom plate.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4547220915",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4547152777"
+   ],
+   "hours": 1,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-29",
+   "category": "demo",
+   "what": "Recorded how-to videos: running a drop test and setting up auto-drop recording.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4577444576"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-02",
+   "category": "engineering",
+   "what": "Accelerometer tuning: tri-axis vs single-axis disagreement, sensors swapped, 13 TP4 events.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/71",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/fd14204/data/drop-tests/accelerometer-tuning/raw"
+   ],
+   "hours": 1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-08",
+   "category": "engineering",
+   "what": "Co-located accelerometer calibration series (500 G / 1000 G triggers), bare rig.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/74#issuecomment-4663450421"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-09",
+   "category": "engineering",
+   "what": "Calibration series 2: certificate sensitivities entered, 10/15/20 in height sweep.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/74#issuecomment-4664234492"
+   ],
+   "hours": 1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-10",
+   "category": "engineering",
+   "what": "Calibration series 3 (AC3): added low-sensitivity single-axis on CH5, height sweep.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/74#issuecomment-4673864934"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-22",
+   "category": "engineering",
+   "what": "Mount comparison: vertex vs acrylic-plate mounting, 4 specimens x 2 configs.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4783408053",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/vertex-acrylic/README.md"
+   ],
+   "hours": 2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-24",
+   "category": "engineering",
+   "what": "Clip-height sweep (video only, untriggered) and base-plate accelerometer check.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4794351098",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/clip-height/README.md"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-25",
+   "category": "engineering",
+   "what": "Input-output accelerometer design check: 4 geometries x 5 drops, bungees removed.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4804858562",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/input-output/README.md"
+   ],
+   "hours": 1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-26",
+   "category": "engineering",
+   "what": "Quick fixity check of specimens on bottom acrylic plate (video).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4813080485"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-06-29",
+   "category": "engineering",
+   "what": "Key-seat accelerometer mount validation and wax-retainer retest on failed print prc1kn.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4837240958",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4838901017",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/key-mounted/README.md"
+   ],
+   "hours": 5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-30",
+   "category": "engineering",
+   "what": "Burn-in wax drift check, prc1kn, 3 burn-in + 5 recorded drops.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4849968630",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/burn-in-wax/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-01",
+   "category": "engineering",
+   "what": "Drift calibration: 30 auto-drops on dummy prc1kn.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4861564582",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/drift-calibration/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-02",
+   "category": "engineering",
+   "what": "Drift calibration 2 (50 auto-drops) and 30 drops on near-real failed print.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4870839517",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4872786485"
+   ],
+   "hours": 1.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-06",
+   "category": "engineering",
+   "what": "100-drop repeatability run on failed print RW5F61, then CH4-trigger check (50 drops).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4897632381",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4898336565"
+   ],
+   "hours": 1.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-08",
+   "category": "engineering",
+   "what": "100 drops at 5 in to stop channel clipping (height/clipping check).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4918818168",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/5in-100drops/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-13",
+   "category": "science",
+   "what": "200-drop campaign on fresh print 7xadt6, plus two 30-drop diagnostic check runs.",
+   "outcome": "260 TP4 captures of first long campaign on an intact T3-prism specimen.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4961087426",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4961982027",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/200drops/README.md"
+   ],
+   "hours": 5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-14",
+   "category": "engineering",
+   "what": "5 in vs 10 in drop-height comparison, 30 drops each, trigger lowered.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/82#issuecomment-4973983998",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/5vs10/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-15",
+   "category": "science",
+   "what": "500-drop failure test on bubbled-TPU print, stopped by TP4 overload at drop 256.",
+   "outcome": "256 recorded drops of cyclic/failure response.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/82#issuecomment-4983665345",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/500drops/README.md"
+   ],
+   "hours": 1,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-16",
+   "category": "science",
+   "what": "Second 500-drop cyclic failure test, same specimen, completed 500/500.",
+   "outcome": "500 recorded drops; cyclic-test video published.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/82#issuecomment-4996703024",
+    "https://youtu.be/uqn3qnJPfN8",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/500drops-nobot/README.md"
+   ],
+   "hours": 2.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-17",
+   "category": "engineering",
+   "what": "Felt-sheet cushioning/saturation sweep: 9 height x felt conditions x 5 drops.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/82#issuecomment-5007713855",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/felt-sheet/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-20",
+   "category": "science",
+   "what": "60 in / 5-felt validation campaigns on specimens 7xadt6 and 9GMQYQ, ~100 drops each, slo-mo video.",
+   "outcome": "201 recorded drops plus 960 fps videos; specimen discrimination analysis.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5036314157",
+    "https://youtu.be/Nab3hfuF4Dw",
+    "https://youtu.be/zkum2JlHpYk"
+   ],
+   "hours": 2.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-21",
+   "category": "science",
+   "what": "prc1kn 60 in campaign, 101 drops, with slo-mo video.",
+   "outcome": "101 recorded drops; transmissibility comparison.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5039931689",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/prc1kn-60in-5felt/README.md"
+   ],
+   "hours": 1.2,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-22",
+   "category": "science",
+   "what": "prc1kn second 100-drop 60 in campaign; release hook stuck, rails cleaned and lubricated.",
+   "outcome": "100 recorded drops (4-channel).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5051515083",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5052025749",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5052596421"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-23",
+   "category": "science",
+   "what": "RW5F61 60 in campaign (CH5-only export).",
+   "outcome": "~100 drops; later flagged for regathering (sensors not re-enabled).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5107654539",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5121788190"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "science",
+   "what": "Re-runs of 7xadt6 and 9GMQYQ at 60 in (CH5-only export).",
+   "outcome": "~200 drops; later flagged for regathering (CH5 only).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5107654539",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5121788190"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-28",
+   "category": "science",
+   "what": "Print-defect study: specimens 57vqhx, mdt6ja, j1crxg, ~100 drops each at 60 in.",
+   "outcome": "~300 recorded drops measuring print-to-print scatter.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5136111762",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/print-defects/README.md"
+   ],
+   "hours": 4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-29",
+   "category": "science",
+   "what": "Print-defect study continued: specimens cruela and bpx68c, ~100 drops each.",
+   "outcome": "~200 recorded drops; print-defect comparison video.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5136111762",
+    "https://youtu.be/n7wlCLvXLmI"
+   ],
+   "hours": 3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-30",
+   "category": "engineering",
+   "what": "Polyurethane vs felt absorber A/B and PU arrangement sweep on bpx68c; locking pin snapped.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5134418379",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/92",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/88#issuecomment-5134564783",
+    "https://youtu.be/Jms6X5P0fGU"
+   ],
+   "hours": 2.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-03",
+   "category": "engineering",
+   "what": "Blind ABC x 123 mat-arrangement crossover, session 1 (18:15-21:16 local); second pin broke.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5172951924",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5199261361",
+    "https://youtu.be/WF_z-YF8KPE",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/abc123-blind/README.md"
+   ],
+   "hours": 3,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-05",
+   "category": "engineering",
+   "what": "Safety interlock re-commissioned, then blind crossover session 2 (17:42-18:40 local).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/92#issuecomment-5198107974",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5199261361",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/abc123-blind/README.md"
+   ],
+   "hours": 1.5,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-10",
+   "category": "engineering",
+   "what": "Guide-rod cleaning/greasing A/B: 5 drops before, 5 after maintenance.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5246421075",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/pre-post-grease/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-11",
+   "category": "engineering",
+   "what": "Impact-velocity decay check, 55 drops (interrupted after 39).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5271808762",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/speed-decay/README.md"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-12",
+   "category": "engineering",
+   "what": "Velocity-decay check, 100 uninterrupted drops; tower cleared to resume testing.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5271808762",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5272431047"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-13",
+   "category": "science",
+   "what": "Sobol BO campaign specimen bag26v, 101 drops at 60 in.",
+   "outcome": "101 recorded drops; T and rebound objectives for BO.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5364260352",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/sobol-campaign/README.md"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-17",
+   "category": "science",
+   "what": "Sobol campaign: amdjwm (87 + 101 drops) and S0 reference bpx68c (101 drops).",
+   "outcome": "289 recorded drops for BO round 1.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5364260352",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/sobol-campaign/README.md"
+   ],
+   "hours": 5.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-18",
+   "category": "engineering",
+   "what": "Cleared TP4 accelerometer settings re-entered at tower PC (screenshot 17:20).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5335325282",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5347154331"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-19",
+   "category": "science",
+   "what": "30-drop post-reset calibration check, then Sobol specimens autv5r (103) and 6lhxfy (35, interrupted).",
+   "outcome": "168 recorded drops; sensitivity continuity verified.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5347154331",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5348907091",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/calibration-check/README.md"
+   ],
+   "hours": 4.4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-20",
+   "category": "science",
+   "what": "Sobol specimens 6lhxfy, 9hhbkp, nvxsrv, 6nheas, 101 drops each.",
+   "outcome": "404 recorded drops; 8/9 Sobol specimens done.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5364260352",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/sobol-campaign/README.md"
+   ],
+   "hours": 6,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-21",
+   "category": "science",
+   "what": "Ninth Sobol specimen (ajhby6) tested 'tomorrow morning' per 08-20 post; DB how-to video.",
+   "outcome": "~101 drops; ajhby6 session later found on Box.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5364260352",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5400901177",
+    "https://youtu.be/BSK_UcERTVw"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-24",
+   "category": "science",
+   "what": "BO round-2 batch r2d2c1-c9, ~20 drops each, run by Ronnie/Timothy while Marcus away.",
+   "outcome": "9 sessions, 172 stabilized drops; BO refit.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5402810247",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5400971624",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5404643129",
+    "https://youtu.be/W2-wyqP9DH8"
+   ],
+   "hours": 4,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-02",
+   "category": "science",
+   "what": "Round-3 BO batch, first print: drran1-7, 20 drops each, ~14:20-19:00.",
+   "outcome": "7 sessions x 20 drops.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5554174451",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/drran-checkin/README.md"
+   ],
+   "hours": 4.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-03",
+   "category": "science",
+   "what": "drran8-9 sessions, ~09:05-09:37.",
+   "outcome": "2 sessions x 20 drops; batch 180/180 clean captures.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5554174451",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/drran-checkin/README.md"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-05",
+   "category": "science",
+   "what": "2dran1-2 (second print of round-3 plate), 20 drops each, ~14:29-15:00.",
+   "outcome": "2 sessions x 20 drops.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5621136137",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/2dran-checkin/README.md"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-08",
+   "category": "science",
+   "what": "2dran3-5 sessions, ~09:25-12:08.",
+   "outcome": "3 sessions x 20 drops.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5621136137",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/2dran-checkin/README.md"
+   ],
+   "hours": 2.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-09",
+   "category": "science",
+   "what": "2dran6-9 sessions, ~09:48-11:02.",
+   "outcome": "4 sessions x 20 drops; round-3 print-to-print comparison.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5621136137",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/2dran-checkin/README.md"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-12",
+   "category": "science",
+   "what": "Round-4 BO batch corny1-3, 20 drops each, 14:09-14:56.",
+   "outcome": "3 sessions x 20 drops, filmed drops 1/10/20.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5672929482",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/corny-checkin/README.md"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-14",
+   "category": "science",
+   "what": "corny4-9 sessions, 10:11-11:52.",
+   "outcome": "6 sessions x 20 drops; corny7 T=0.803 record.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5672929482",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/corny-checkin/README.md"
+   ],
+   "hours": 1.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-28",
+   "category": "science",
+   "what": "Third print of round-3 plate: dran31-32, 20 drops each, 18:53-19:38.",
+   "outcome": "2 sessions x 20 drops.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5963613628",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/dran3-checkin/README.md"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-29",
+   "category": "science",
+   "what": "dran33-36 sessions, 18:42-19:55.",
+   "outcome": "4 sessions x 20 drops.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5963613628",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/dran3-checkin/README.md"
+   ],
+   "hours": 1.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-02",
+   "category": "science",
+   "what": "dran37-39 sessions, 16:29-17:14.",
+   "outcome": "3 sessions x 20 drops; three-print comparison of round-3 designs.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5963613628",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/dran3-checkin/README.md"
+   ],
+   "hours": 0.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-17",
+   "category": "science",
+   "what": "Replicate study plate 1: 1sne21-83, 9 x 20 drops, 16:55-22:09; CH5 fault 17:18-18:17.",
+   "outcome": "180 captures (about 56 mistimed); replicate statistics for corny2/7/8.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-6275759786",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f6471ad/data/drop-tests/1sne-checkin/README.md",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/115#issuecomment-6277017048"
+   ],
+   "hours": 5.2,
+   "confidence": "high"
+  }
+ ],
+ "notes": "Not lab-owned: Jeff Hill's shared tower, so days-owned utilization does not apply; access window 05-19 to 10-19. Dates come from TP4 EventTime (UTC; converted to MDT) and series-table (local) stamps on branch copilot/add-drop-test-protocol-again, else post dates. Rule: specimen-response campaigns = science; sensor tuning, mount/height/trigger/absorber selection, drift and tower-health checks = engineering, even with a specimen loaded. Borderline days are marked medium. Gaps: an undated ebdna8 101-drop session (08-13 to 08-18, not uploaded); the 07-10 TP4 session was only created. About 3,660 drops through 08-19 (#101), plus about 1,590 from 08-20 to 10-17. Shared facilities also used: high-speed camera (Sony RX100 IV, 960 fps), checked out daily from BYU PSC. The PSC Instron (#49) and Jeff's Polytec QTec vibrometer were never used."
+}

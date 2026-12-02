@@ -1,0 +1,62 @@
+{
+  "instrument": "Custom computer-controlled RF induction annealing furnace (retrofitted commercial RF generator, vacuum/argon, IMPAC pyrometer, LabVIEW/NI DAQ)",
+  "slug": "induction-furnace",
+  "category": "thermal processing (high-temperature annealing / grain growth)",
+  "ownership": "lab-built",
+  "purchased": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/custom-induction-furnace/tree/7b43a1c/docs/quotes",
+    "note": "Built in Oliver Johnson's BYU lab (Sterling Baird's PhD work) around 2019, before the VCL existed; component quotes only, no VCL purchase."
+  },
+  "arrived": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/125#issuecomment-4692341518",
+    "note": "Never in the VCL lab (CB 154). In 2026 it is dismantled, parts split between Dr. Ran's and Dr. Rappleye's labs."
+  },
+  "first_operated": {
+    "date": "2019-11-11",
+    "evidence": "https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun001-020/Ni200_001_IFrun001.lvm"
+  },
+  "end": {
+    "date": "2026-06-12",
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/125#issuecomment-4692341518",
+    "note": "Date it was reported dismantled (actual dismantling date unknown; last logged run about May 2020)."
+  },
+  "days": [
+    {
+      "date": "2019-11-11",
+      "category": "science",
+      "what": "IFrun001-003: first heatings, Ni200_001 specimen (pre-VCL, Johnson lab)",
+      "outcome": "LabVIEW temperature logs; Ni200_001 later imaged optically",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun001-020/Ni200_001_IFrun003.lvm"
+      ],
+      "hours": null,
+      "confidence": "medium"
+    },
+    {
+      "date": "2019-11-15",
+      "category": "science",
+      "what": "IFrun004 on Ni200_001 (pre-VCL, Johnson lab)",
+      "outcome": "Logged thermal trace; specimen characterized (Table S1)",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun001-020/Ni200_001_IFrun004.lvm",
+        "https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/specimen-run-linkage.md"
+      ],
+      "hours": null,
+      "confidence": "medium"
+    },
+    {
+      "date": "2019-11-16",
+      "category": "science",
+      "what": "IFrun005 on Ni200_001 (pre-VCL, Johnson lab)",
+      "outcome": "Logged thermal trace; specimen characterized (Table S1)",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun001-020/Ni200_001_IFrun005.lvm"
+      ],
+      "hours": null,
+      "confidence": "medium"
+    }
+  ],
+  "notes": "Not a VCL instrument: exclude from VCL utilization. It was built and run in the Johnson lab. Logged runs IFrun001-085 (Ni200/Ni4N5 grain-growth anneals at 1200-1400 C, crucible tests, Pd evaporation) span 2019-11-11 to about 2020-05. Only IFrun001-005 carry exact dates in LabVIEW headers. The rest are dated only by spreadsheet save times (e.g. IFrun034-035 about 2020-01-22, IFrun052-057 about 2020-02-26 to 03-03, IFrun081-084 about 2020-05-05 to 05-08), so they are omitted. Later YSZ/Ta runs by Weber and Nyborg are undated here. The furnace was not operated in 2026: the 2026 repo activity is the manuscript only (arXiv 2609.22118, RSI submission). The 'induction furnace' used in 2026 alloy work is the rePOWDER's built-in induction unit, which belongs to the atomizer record."
+}

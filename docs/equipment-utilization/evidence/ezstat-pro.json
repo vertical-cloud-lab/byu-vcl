@@ -1,0 +1,102 @@
+{
+ "instrument": "NuVant EZstat-Pro potentiostat (serial EZST15073101 V2, no EIS) with its Windows 7 PC and EZware",
+ "slug": "ezstat-pro",
+ "category": "electrochemistry",
+ "ownership": "loaned",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "Not purchased: Dr. Jason Porter's (BYU) instrument and PC, lent to the lab. Purchase options (Rodeostat HC, MYSTAT, EmStat Pico, used PAR 273A) were only evaluated (byu-vcl#231, PR #57)."
+ },
+ "arrived": {
+  "date": "2026-10-20",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/231#issuecomment-6302307202",
+  "note": "Expected 'next week' on 10-15 (https://github.com/vertical-cloud-lab/byu-vcl/issues/231#issuecomment-6203553612); in the lab with serial number, cable and PC by 10-20."
+ },
+ "first_operated": {
+  "date": "2026-10-21",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6330814092"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Still beside the CubXL as of late November 2026 (loan end not recorded)."
+ },
+ "days": [
+  {
+   "date": "2026-10-21",
+   "category": "engineering",
+   "what": "Installed NI-DAQmx; PC restarted with EZstat on; EZware configured to its DAQ board",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6328282107",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6330814092",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6331015216",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6332109723"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-22",
+   "category": "engineering",
+   "what": "R2: cyclic voltammetry on a 10 kOhm dummy load, run remotely over Remote Desktop",
+   "outcome": "Linear I-V; 10,108 Ohm vs meter 10.00 kOhm (+1.08 %)",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6351698251",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/potentiostat/ezstat-pro/results/20261022_dummy-loads"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-23",
+   "category": "engineering",
+   "what": "D1-D2 dummy runs on open leads: LSV and OCP+LPR corrosion method",
+   "outcome": "Current floors and method behaviour recorded; no cell",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6380433234",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/potentiostat/ezstat-pro/results/20261024_dummy-runs"
+   ],
+   "hours": 0.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-24",
+   "category": "engineering",
+   "what": "D3 chronoamperometry on open leads at 00:09, end of the 10-23 session",
+   "outcome": "Offset and noise of the 100 uA range",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6380433234",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/potentiostat/ezstat-pro/results/20261024_dummy-runs"
+   ],
+   "hours": 0.2,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-26",
+   "category": "engineering",
+   "what": "C1 checks on 10 kOhm resistor: OCP, LPR, +40 mV hold",
+   "outcome": "Rp 10,000 Ohm (limit 3 %); hold passes after offset correction",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6425732470",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/potentiostat/ezstat-pro/results/20261026_c1-10k"
+   ],
+   "hours": 1.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-27",
+   "category": "engineering",
+   "what": "C2 low-current LPR on 100 kOhm, 1 MOhm and 10 MOhm resistors",
+   "outcome": "100k and 1M within 1.6 %; 10M runs -2.6 % and +2.5 %",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/291#issuecomment-6453951031",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/potentiostat/ezstat-pro/results/20261027_c2-low-currents"
+   ],
+   "hours": 0.5,
+   "confidence": "high"
+  }
+ ],
+ "notes": "All 13 runs in run-log.csv were dummy-load or open-lead checks (R2, D1-D3, C1, C2) to validate EZware for the planned copper-corrosion screen, so they are counted as engineering. DAL#288 lists them as preliminary data ('13 potentiostat checks'), which makes them a borderline science case. No cell or electrode has been measured yet. The reference electrode was ordered on 11-20 (ME 13760), and the corrosion build (DAL#264) has not run. Runs are driven over Remote Desktop from the CubXL Pi, not through CubOS, whose potentiostat table is empty. 11-06 was only a connectivity test and a PC restart. Other electrochemistry: a Squidstat Cycler auction bid (03-31) was cancelled and a refurbished one was put on hold, so none was received. The electrolysis-ast repo has no hardware records, and Dr. Porter's conductivity probe was never used."
+}

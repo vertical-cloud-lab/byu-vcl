@@ -1,0 +1,52 @@
+{
+ "instrument": "Ted Pella PELCO SEM Pin Stub Vacuum Desiccator (Prod #16179)",
+ "slug": "sem-stub-vacuum-desiccator",
+ "category": "sample storage (characterization prep)",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-07-17",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/112#issuecomment-5005903350",
+  "note": "ME order 13084 placed and approved 2026-07-17 (~$267.50); purchase first proposed 2026-05-21 and okayed 2026-06-19 (byu-vcl#112) instead of a resin-printed chamber."
+ },
+ "arrived": {
+  "date": "2026-07-30",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/111#issuecomment-5134313416",
+  "note": "'We got a vacuum stub holder! ... Ted Pella Catalog Number: 16179'"
+ },
+ "first_operated": {
+  "date": "2026-08-31",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/110#issuecomment-5483218378"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "still in use (named as storage step in DAL#181 SOP, 2026-10-22)"
+ },
+ "days": [
+  {
+   "date": "2026-08-31",
+   "category": "engineering",
+   "what": "First pump-down to -26 inHg with borrowed PSC vacuum pump; polished sample stored",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/110#issuecomment-5483218378",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/110#issuecomment-5483230772"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-14",
+   "category": "engineering",
+   "what": "Seal lost; re-pumped several times, leak troubleshooting, new flange/O-ring from PSC",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/caliber/issues/16#issuecomment-5670797146",
+    "https://github.com/vertical-cloud-lab/caliber/issues/16#issuecomment-5670848233"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "Passive storage for polished SEM samples/stubs; no data of its own, so no science days. Needs a borrowed PSC vacuum pump (no lab pump or gauge bought as of the record). Vacuum loss noticed 2026-09-11; seal checks on 09-15, 09-18 and 09-30 (held 16 days) were inspections only and are not counted. Other CALIBER purchases (Al/MgO/Si standards, stubs, tweezers, carbon tape, polishing pads, diamond suspension) are consumables and are not given entries. The 3D-printable stub-storage insert (caliber#17) exists only as CAD; no print is evidenced."
+}

@@ -1,0 +1,261 @@
+{
+  "instrument": "AMAZEMET rePOWDER ultrasonic atomizer (40 kHz ultrasonic plate, induction-melt furnace, max 1300 C)",
+  "slug": "repowder-atomizer",
+  "category": "powder processing",
+  "ownership": "purchased",
+  "purchased": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/31#issuecomment-4270827060",
+    "note": "No PO/order date in any public record. Already on order by 2026-04-02 ('when the atomizer gets here', DAL#139) and 2026-04-17 ('the atomizer model we ordered'). AMAZEMET quote linked only on private Slack (DAL#142, 2026-06-12)."
+  },
+  "arrived": {
+    "date": "2026-06-11",
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142",
+    "note": "Crated machine in CB 154 by 2026-06-11 (photos); accessories crate unboxed 2026-06-15 (youtu.be/hbaD2ii6f3c). Placed in finished enclosure 2026-09-03; installed and commissioned by AMAZEMET 2026-09-28."
+  },
+  "first_operated": {
+    "date": "2026-09-28",
+    "evidence": "https://youtu.be/2wMgeI-E7zw"
+  },
+  "end": {
+    "date": null,
+    "evidence": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269",
+    "note": "Still in lab, but out of service since the 2026-11-13 collection-cup failure (no replacement cup as of 2026-12-02)."
+  },
+  "days": [
+    {
+      "date": "2026-09-28",
+      "category": "engineering",
+      "what": "AMAZEMET installation and commissioning: utilities connected, heat-exchanger first start-up, control-panel walk-through",
+      "outcome": null,
+      "evidence": [
+        "https://youtu.be/2wMgeI-E7zw",
+        "https://github.com/vertical-cloud-lab/byu-vcl/blob/56fae38/docs/meetings/2026-09-17-repowder-install/transcript.md"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-09-29",
+      "category": "engineering",
+      "what": "Vendor training day 1: first Al 4047 rod runs, several runs incl. Mo-plate last run of day",
+      "outcome": null,
+      "evidence": [
+        "https://youtu.be/58wJ_Khwgyk",
+        "https://youtu.be/naePD8o9_Gk",
+        "https://youtu.be/txH397FGTAU",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/152#issuecomment-6353388037"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-09-30",
+      "category": "engineering",
+      "what": "Vendor training day 2: first custom charge (AlSi10Mg in Al 6063 cup), full run, nozzle/booster changes",
+      "outcome": null,
+      "evidence": [
+        "https://youtu.be/TFpU4uqVF9c",
+        "https://youtu.be/9kn-HhXCr1o",
+        "https://youtu.be/FDRTt68Vfvo",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/157#issuecomment-6353391135"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-02",
+      "category": "science",
+      "what": "First unsupervised run: Al 4047 powder packed in Al 6063 cup, Mo plate, 830 C",
+      "outcome": "Lot u23y78; most of charge not atomized; little powder, kept for EDS mixing test",
+      "evidence": [
+        "https://youtu.be/qYyT39D5Yzo",
+        "https://youtu.be/of5-LhkX_VQ",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/157#issuecomment-6353391236",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv"
+      ],
+      "hours": 2,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-06",
+      "category": "science",
+      "what": "Repeatability run 1: 180 g Al 6063, carbon-fibre plate, 1:1 booster, 840 C",
+      "outcome": "Lot 4yghtr; little powder (stream hit upper sonotrode), enough for SEM",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353392712",
+        "https://youtu.be/dnPs56DPt6I",
+        "https://youtu.be/DWH1CEygsTI"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-08",
+      "category": "science",
+      "what": "Run with three Al rods, carbon-fibre plate, 1.5:1 reducing booster, 92-100% amplitude",
+      "outcome": "Lot kj0461; melt dripped onto plate; a little fine powder for SEM",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353393764",
+        "https://youtu.be/bWkP5YcsJTc",
+        "https://youtu.be/dTyuZmqYxHA",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-20",
+      "category": "engineering",
+      "what": "Set-up only: empty argon replaced, Mo plate and 1.5:1 booster fitted, furnace cleaned, air leak fixed",
+      "outcome": null,
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353393906",
+        "https://youtu.be/7c8iHQInI_A",
+        "https://youtu.be/vPhZTvfIu7s",
+        "https://youtu.be/OFS_PLxoV94"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-21",
+      "category": "science",
+      "what": "169 g Al 4047, small Mo plate, 100% amplitude, 810 C; then cleaned and re-prepped",
+      "outcome": "Lot k7m2qx; very little powder; lowest O2 so far (13 ppm)",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353394270",
+        "https://youtu.be/p6Itg-ngMZA",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-22",
+      "category": "science",
+      "what": "169 g Al 4047, small Mo plate, 90-100% amplitude, 810 C",
+      "outcome": "Lot c3k0n5; more powder than Oct 21, still below target",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353395276",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353788099",
+        "https://youtu.be/2gQk-Syj7Yc"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-27",
+      "category": "science",
+      "what": "1080 g 630 Ni-Al bronze (C63000), W-dipped carbon-fibre plate, 1300 C",
+      "outcome": "Lot k7m2q9: about 91% usable powder (984.6 g < 250 um); SEM/EDS same day",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6457884447",
+        "https://youtu.be/Ha7lIHP9X9g",
+        "https://youtu.be/rM3yT03IIwo",
+        "https://github.com/vertical-cloud-lab/caliber/issues/27"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-28",
+      "category": "science",
+      "what": "858 g 630 bronze, reused W-dipped plate, 1300 C",
+      "outcome": "Failed: about 3% usable powder; plate wear identified as cause",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6483417674",
+        "https://youtu.be/NZWmk5PqQhg",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-10-29",
+      "category": "engineering",
+      "what": "Chamber and collection cleaned after two bronze runs; powder recovered (sieving logged under powder-sieves)",
+      "outcome": null,
+      "evidence": [
+        "https://youtu.be/7pqPt9xbV8E",
+        "https://youtu.be/sN0xzUjTDKE",
+        "https://youtu.be/Dni35K9VWck",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-11-05",
+      "category": "science",
+      "what": "952 g 630 bronze, new W-dipped plate, 1300 C",
+      "outcome": "Generator tripped mid-pour; partial powder; SEM sample n05oun",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6670680314",
+        "https://youtu.be/EG-Gd858JFg",
+        "https://youtu.be/QoWMVCIWrPw",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-11-07",
+      "category": "engineering",
+      "what": "Saturday prep: furnace torn down, new BN nozzle and sealing pin, chamber cleaned, new plate tested",
+      "outcome": null,
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782571216",
+        "https://youtu.be/KPV-cUyTFBk",
+        "https://youtu.be/MorgzORVxQc"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-11-10",
+      "category": "science",
+      "what": "816 g 630 bronze, new W-dipped plate, 1300 C, 2 min hold",
+      "outcome": "Good run, about 75% yield (estimate, unweighed); SEM sample 834try",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747",
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6808493954",
+        "https://youtu.be/VKdGf9Ahrss"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-11-13",
+      "category": "science",
+      "what": "816 g 630 bronze, flipped W-dipped plate, 5 min hold",
+      "outcome": "Barely any powder (pellets); collection cup seals burned and glass cracked",
+      "evidence": [
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6869334131",
+        "https://youtu.be/Gm3gC8SXMo8",
+        "https://youtu.be/0sDd-eE_uqE",
+        "https://youtu.be/boWsO0rxHvU"
+      ],
+      "hours": null,
+      "confidence": "high"
+    },
+    {
+      "date": "2026-11-17",
+      "category": "engineering",
+      "what": "Post-failure clean-up of chamber and damaged collection cup (six videos)",
+      "outcome": null,
+      "evidence": [
+        "https://youtu.be/ZpxmPxR995g",
+        "https://youtu.be/rvXQ87AALTM",
+        "https://youtu.be/LpvrzaWELpE",
+        "https://youtu.be/FRzaz9f7L1E",
+        "https://youtu.be/3tZqXeIqPDU",
+        "https://youtu.be/4g59T8JxwsU"
+      ],
+      "hours": null,
+      "confidence": "high"
+    }
+  ],
+  "notes": "Purchase date unknown (quote only on private Slack). Delivered crated by Jun 11; idle Jun-Sep while CB 154 was renovated (electrical Jul 7, enclosure Sep). 10 logged runs Oct 2-Nov 13 (DAL PR 286 runs.csv, 5 Al, 5 bronze); lab's own tally: 8 of 10 had problems. Sep 29-30 vendor-training runs counted as engineering, though their Al 4047 powder (lot 9fxeqt) fed the Oct 2 charge and powder-doser trials; a looser reading would make them science. Not counted: crucible BN coating (Oct 26, Nov 2 videos), lathe-made Al cups (Sep 26), campus SEM/EDS of powders (Oct 26-27, Nov 9; shared facility), atomizer-room livestreams. Down since the Nov 13 collection-cup failure; replacement cup designed (DAL PR 302) but not built by Dec 2. Arc melting of master alloys was planned at U of Utah (DAL#153); the lab owns no arc melter."
+}

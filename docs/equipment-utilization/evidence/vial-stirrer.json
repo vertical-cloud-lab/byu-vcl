@@ -1,0 +1,118 @@
+{
+ "instrument": "Single-vial magnetic stir module for the CubXL (lab-built, Pioreactor-style 40 mm fan + magnets, Hall feedback; byu-vcl hardware/vial-stirrer-cubxl)",
+ "slug": "vial-stirrer",
+ "category": "liquid handling",
+ "ownership": "lab-built",
+ "purchased": {
+  "date": null,
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6279761375",
+  "note": "Lab-built. Parts on ME order 13518 (2026-10-19, approved 10-20); acquisition taken as first working unit (arrived)."
+ },
+ "arrived": {
+  "date": "2026-11-03",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6617105283",
+  "note": "First assembled unit spun on the CubXL's Uno with the holder off. It first stirred water on 11-04 and ran reliably with a spacer on 11-05."
+ },
+ "first_operated": {
+  "date": "2026-11-03",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6617105283"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Under redesign: v2 under-deck modules printed 2026-11-30, not yet run."
+ },
+ "days": [
+  {
+   "date": "2026-11-03",
+   "category": "engineering",
+   "what": "Stirrer firmware flashed to CubXL Uno; first no-vial spins, holder off then on",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6617105283",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/stirrer_first_spins_20261103"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-04",
+   "category": "engineering",
+   "what": "After a fix it spins with holder on; water and stir-bar test",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6643777328",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6644627356",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6645312905",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/stirrer_spin_20261104",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/stirrer_water_20261104"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-05",
+   "category": "engineering",
+   "what": "Spacer tests: starts from rest, holds 300-1200 rpm; first stir inside a CubOS protocol",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6670819543",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/269#issuecomment-6671310430",
+    "https://youtu.be/0IfUjj3Lzdk",
+    "https://github.com/vertical-cloud-lab/byu-vcl/tree/f1deaa4/cubos/results/stirrer_spacer_20261105"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-17",
+   "category": "engineering",
+   "what": "Stir commands in CubOS protocol; stirrer stalled at 0 rpm (loose fan ground)",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6962539937"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-18",
+   "category": "engineering",
+   "what": "Fan ground resoldered; paint stirred intermittently in protocol; Hall pulses missing, shorts found",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6994614654",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6994903235",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-6995296436",
+    "https://youtu.be/qdPD-ZMnid0"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-19",
+   "category": "engineering",
+   "what": "Rewired: Hall counts up to 510 rpm, but fan will not self-start",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7025363683"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-24",
+   "category": "engineering",
+   "what": "Under-deck stir module v1 test: holds speed, self-started once in nine tries",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147003381",
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147364427",
+    "https://youtu.be/x3PcckP6Dm4"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "It runs from the CubXL's Arduino Uno (D10 PWM, D2 Hall), so the 11-05 and 11-17 to 11-24 days are also CubXL days. The 11-03 and 11-04 trials were stirrer-only. All runs were development tests (start from rest, Hall feedback, spacer height, paint mixing), and none produced research data. Parts were printed on the A1 mini (10-21, 10-28, 10-30), spacers on 11-06, and under-deck frames on the H2D on 11-20. Those are printer use, not stirrer use. The 10-19 assembly video (YQJY8HC4F-w) is a CAD render. Four modules for the copper-corrosion deck (DAL#264) are planned."
+}

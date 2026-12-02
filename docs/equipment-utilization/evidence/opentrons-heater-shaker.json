@@ -1,0 +1,40 @@
+{
+ "instrument": "Opentrons Heater-Shaker Module GEN1 (made 2024), for the OT-2; bought used",
+ "slug": "opentrons-heater-shaker",
+ "category": "liquid handling (OT-2 heating/shaking module)",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-04-02",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/81",
+  "note": "Bought for $2.9k from Microvessel Inc. (Mike Ferguson); the seller tested heating. The record is dated 04-02 and says 'expect by Thursday', so the order was placed a few days earlier. The exact order date is not recorded."
+ },
+ "arrived": {
+  "date": "2026-04-02",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/81#issuecomment-4180705726",
+  "note": "Arrival photo 04-02; Marcus brought it to the lab 04-10 (issue 81 comment 4224800561). It went missing during the CB154 renovation, was found under a desk on 10-13, and was placed in the OT-2 deck (issue 81 comment 6157219356)."
+ },
+ "first_operated": {
+  "date": "2026-11-16",
+  "evidence": "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6938984057"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Still on the OT-2 deck."
+ },
+ "days": [
+  {
+   "date": "2026-11-16",
+   "category": "engineering",
+   "what": "Switched on as an idle plate stand under hand-filled BaSO4 plate A; start-up latch/homing shake only",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6938984057",
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6938999977"
+   ],
+   "hours": null,
+   "confidence": "low"
+  }
+ ],
+ "notes": "It has never heated or shaken anything for an experiment. For about 6 months of ownership it was misplaced (around 04-10 to 10-13). On 10-13 it was installed in the OT-2 but not powered or commanded, so that day is not counted. Its only power-on was 11-16, as a passive stand under a plate the OT-2 did not run. Merged from two agents' entries; digital-wetlab #80/#84 plans list it for later use and only simulate it."
+}
