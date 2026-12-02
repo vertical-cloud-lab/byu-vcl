@@ -5,6 +5,8 @@ three earlier tables (bulk inorganic, plastics, wood/bio-based, metals forms) pl
 `scripts/add_rows.py`, which checks each quote against the locally extracted source text where one exists (`_check`).
 Exact duplicates are dropped. Rows from different sources for the same material are kept on purpose as cross-checks, so filter by source before summing.
 
+One row was added by hand afterwards (2 December 2026), so the table now has 378 rows: living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass. Its quote is from the paper's abstract, read from PubMed.
+
 ## Class mapping
 - `Metals`: steel, pig iron and DRI (tagged `intermediate`, do not add to steel), Al, Cu, Zn, Pb, Ni, Mg, Ti sponge, Si metal, castings.
 - `Construction minerals`: aggregates, concrete, asphalt mixture, dimension stone, plus binders (cement, lime, gypsum, gypsum board, bitumen). Bitumen is petroleum-derived and lime goes mostly to steel and chemicals. Both are grouped here by use.

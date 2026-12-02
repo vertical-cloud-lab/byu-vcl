@@ -18,15 +18,17 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   aggregates and asphalt, with a little plasterboard) are 88% of what is made each year
   and 87% of what is in use. Bricks, tiles and glass add 5–8%. Metals are about 4%, wood
   and paper 2%, and plastics 1%.
-- **So by element it is mostly oxygen.** Oxygen is 45% of the mass made each year (46%
-  of what is in use). Then come silicon at 17%, calcium at 15%, iron at 7.1%, aluminium
-  at 5.5% and carbon at 4.5%. Those six make up 94%, and with magnesium and sodium, 97%.
-  Silicon and calcium trade places depending on how much of the world's sand, gravel and
-  crushed stone is limestone, which no world statistic records. The five countries that
-  publish a split, 9% of world tonnage, average 31%. With assumed mixes for the rest,
-  China's above all, the world comes to about 29% (17–42%). Across that range silicon is
-  15–20% and calcium 12–18%; between the two bounding scenarios of section 1a, they span
-  14–24% and 7–19%.
+- **So by element it is mostly oxygen.** Oxygen is 45% of the mass made each year. Then
+  come silicon at 17%, calcium at 15%, iron at 7.1%, aluminium at 5.5% and carbon at
+  4.5%. Those six make up 94%, and with magnesium and sodium, 97%. What is in use is much
+  the same (oxygen 46%, silicon 18%, calcium 14%).
+  - Silicon against calcium hangs on how much of the world's sand, gravel and crushed
+    stone is limestone, which no world statistic records.
+  - The five countries that publish a split, 9% of world tonnage, average 31%. With
+    assumed mixes for the rest, China's above all, the world comes to about 29% (17–42%).
+  - Across that range, silicon is 15–20% and calcium 12–18%. Between the bounding
+    scenarios of section 1a (all silicate rock, and a US-style mix), they span 14–24%
+    and 7–19%.
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
   and carbon.** The metals, plastics, glass, wood, paper and fibres, the kind of material
   a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
