@@ -1,9 +1,13 @@
 """One row per element: every per-element number in the map, side by side.
 
-This is the table view behind all the periodic-table figures.
+This is the table view behind all the periodic-table figures: for each element, its share
+of the yearly flow, of the in-use stock and of the engineered materials (everything but
+construction minerals, bricks and tiles), its primary production, value and largest
+producing country, and the catalog counts. Run it after 11_catalogs.py, which writes the
+catalog counts.
 
 Inputs : data/element_production.csv, data/element_value.csv, data/element_share.csv,
-         data/catalog_element_availability.csv (optional)
+         data/class_composition.csv, data/catalog_element_availability.csv
 Output : data/element_facts.csv
 """
 
@@ -29,12 +33,14 @@ def main() -> None:
                                                  "stock_share_min", "stock_share_max"]].rename(columns={
         "flow_central": "manmade_flow_t", "stock_central": "manmade_stock_t"})
     out = out.merge(v, on="symbol", how="left").merge(s, on="symbol", how="left")
+    eng = pd.read_csv(DATA / "class_composition.csv").set_index("symbol")["Engineered materials"]
+    out["engineered_share"] = out.symbol.map(eng)  # share of the engineered materials' mass; blank if not modelled
     out["critical_mineral_us_2025"] = out.symbol.isin(CRITICAL_2025)
     av = DATA / "catalog_element_availability.csv"
-    if av.exists():
-        a = pd.read_csv(av)
-        keep = [c for c in a.columns if c != "name"]
-        out = out.merge(a[keep], on="symbol", how="left")
+    assert av.exists(), "run 11_catalogs.py first: it writes the catalog counts"
+    a = pd.read_csv(av)
+    keep = [c for c in a.columns if c != "name"]
+    out = out.merge(a[keep], on="symbol", how="left")
     out.to_csv(DATA / "element_facts.csv", index=False)
     print(f"{len(out)} elements, {out.primary_production_t.notna().sum()} with production, "
           f"{out.manmade_flow_t.gt(0).sum()} in the man-made mass model")

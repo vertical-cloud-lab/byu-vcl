@@ -29,6 +29,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   - Across that range, silicon is 15–20% and calcium 12–18%. Between the bounding
     scenarios of section 1a (all silicate rock, and 44% carbonate, from US crushed-stone
     averages), they span 14–24% and 7–19%.
+  - Every element's share, with its production, value and largest producer, is in
+    [`data/element_facts.csv`](data/element_facts.csv).
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
   and carbon.** The metals, plastics, glass, wood, paper and fibres, the kind of material
   a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
@@ -794,9 +796,9 @@ python 05_periodic_tables.py    # the periodic-table maps
 python 06_raw_materials.py      # raw-materials ranking
 python 07_material_classes.py   # classes and subclasses
 python 08_class_composition.py  # element shares within each class
-python 09_element_facts.py      # one table with every per-element number
 python 10_forms.py              # product forms
 python 11_catalogs.py           # stock sellers' listings against tonnage, metals and forms; element availability
+python 09_element_facts.py      # one table with every per-element number (after 11, whose counts it includes)
 python 05_periodic_tables.py    # again, to draw the availability map from 11's output
 python 12_distributors.py       # distributors and channel shares
 python 13_suppliers.py          # largest producers, and largest country against largest company
@@ -825,7 +827,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
 | [`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv), [`aggregates_rock_types_estimate.csv`](data/aggregates_rock_types_estimate.csv) | the carbonate share of aggregates in 14 country and regional rows, each sourced or marked assumed; the weighted world estimate |
 | [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both bounding scenarios and the central estimate), of each class (in `class_composition.csv`, the plain `Construction minerals` column is the carbonate-rich scenario), and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
-| [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
+| [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows): shares of the yearly flow, the in-use stock and the engineered materials, primary production, value, largest producer, catalog counts |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/material_prices.csv`](data/material_prices.csv), [`value_by_material.csv`](data/value_by_material.csv) | 2024 first-sale prices per tonne, 40 sourced rows with a low and a high; each material's tonnage, price and value |
 | [`data/recycled_content.csv`](data/recycled_content.csv) | the share of each material made from recycled feedstock, with the production and forms rows it draws on, and the two totals |
