@@ -6,7 +6,6 @@ pass-through-shutter,Pass-through shutter,fixtures,6.431,9.545,0.0,shutter,lab-t
 whiteboard--page-right-wall,"Whiteboard, page-right wall",fixtures,7.846,5.715,0.9,wallBoard,lab-tour model,,
 chilled-water-and-power-drops,Chilled-water and power drops,fixtures,1.92,0.0,0.0,wallPipes,lab-tour model,,
 paper-towel-dispenser-by-the-154a-door,Paper-towel dispenser by the 154A door,fixtures,7.418,3.353,1.25,towelDispenser,lab-tour model,,
-paper-towel-dispenser-by-the-entrance,Paper-towel dispenser by the entrance,fixtures,7.748,0.884,1.25,towelDispenser,lab-tour model,,
 fire-alarm-by-the-entrance,Fire alarm by the entrance,fixtures,4.58,9.535,2.15,fireAlarm,lab-tour model,,
 green-sign-holder-by-the-entrance,Green sign holder by the entrance,fixtures,4.78,9.555,1.32,wallSign,lab-tour model,,
 notice-sign--no-food-or-drink---cb158-wa,"NOTICE sign (no food or drink), CB158 wall",fixtures,2.61,9.1,1.45,wallSign,lab-tour model,,
@@ -17,7 +16,7 @@ disconnect-switch-2,Disconnect switch 2,fixtures,5.62,0.08,1.4,disconnect,lab-to
 coat-hook-rail-by-the-entrance,Coat-hook rail by the entrance,fixtures,2.88,9.553,1.62,hook,lab-tour model,,
 led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.134,1.036,2.69,bin,lab-tour model,,
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
-whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,7.85,1.05,wallBoard,lab-tour model,,
+whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,6.52,1.05,wallBoard,lab-tour model,,
 atomizer-enclosure--17---10-3---9-ft,"Atomizer enclosure, 17 × 10.3 × 9 ft",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
 amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder,new model,,"t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step"
 argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.453,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
@@ -140,13 +139,13 @@ pvc-pipe-offcuts,PVC pipe offcuts,piper,1.651,5.166,0.1,pipeBundle,new model,,"t
 carton--lower-shelf,Carton (lower shelf),piper,2.301,5.166,0.1,box,new model,,"t0465_A, t0469_A"
 carton--middle-shelf,Carton (middle shelf),piper,2.351,5.166,0.45,box,new model,,"t0465_A, t0469_A"
 atomizer-transformer,Atomizer transformer,piper,0.5,3.55,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet"
-white-work-table-with-the-analytical-bal,White work table with the analytical balance,entrance,2.91,7.85,0.0,deskTable,new model,,"t0505_A, t0529_A"
-analytical-balance-with-draft-shield,Analytical balance with draft shield,entrance,2.91,7.5,0.74,analyticalBalance,new model,,t0529_A
-network-cable-and-small-parts,Network cable and small parts,entrance,3.01,7.95,0.74,cableCoil,new model,,t0173_B
-clear-bag-of-parts,Clear bag of parts,entrance,2.81,8.25,0.74,bag,new model,,t0529_A
-black-remote---meter,Black remote / meter,entrance,3.11,7.75,0.74,printedPart,new model,,t0529_A
-orange-lanyard,Orange lanyard,entrance,2.71,7.6,0.74,tool,new model,,t0529_A
-maroon-office-chair,Maroon office chair,entrance,3.55,7.95,0.0,officeChair,new model,,"t0505_A, t0529_A"
+white-work-table-with-the-analytical-bal,White work table with the analytical balance,entrance,2.91,6.55,0.0,deskTable,new model,,"t0505_A, t0529_A"
+analytical-balance-with-draft-shield,Analytical balance with draft shield,entrance,2.91,6.2,0.74,analyticalBalance,new model,,t0529_A
+network-cable-and-small-parts,Network cable and small parts,entrance,3.01,6.65,0.74,cableCoil,new model,,t0173_B
+clear-bag-of-parts,Clear bag of parts,entrance,2.81,6.95,0.74,bag,new model,,t0529_A
+black-remote---meter,Black remote / meter,entrance,3.11,6.45,0.74,printedPart,new model,,t0529_A
+orange-lanyard,Orange lanyard,entrance,2.71,6.3,0.74,tool,new model,,t0529_A
+maroon-office-chair,Maroon office chair,entrance,3.55,6.65,0.0,officeChair,new model,,"t0505_A, t0529_A"
 aluminium-step-ladder,Aluminium step ladder,entrance,2.72,8.85,0.0,ladder,new model,,"t0509_A, t0517_A"
 shipping-carton-1,Shipping carton 1,entrance,2.9,9.25,0,box,new model,,"t0497_A, t0501_A, t0505_A"
 shipping-carton-2,Shipping carton 2,entrance,2.9,9.25,0.4,box,new model,,"t0497_A, t0501_A, t0505_A"
@@ -272,43 +271,43 @@ white-plastic-tray-with-a-funnel,White plastic tray with a funnel,board,7.478,5.
 bambu-lab-a1-mini--on-the-whiteboard-ben,Bambu Lab A1 mini (on the whiteboard bench),board,7.428,6.57,0.91,a1mini.glb,lab-models CAD (byu-vcl PR #240),,"t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead"
 big-grey-trash-can-with-black-liner,Big grey trash can with black liner,board,7.358,3.64,0.0,trashCan,new model,,"t0157_A, t0161_A; rim measured in t0209_B (posed)"
 yellow-class-d-extinguisher,Yellow Class D extinguisher,board,7.708,4.0,0.0,extinguisher,lab-tour model,,"t0157_A, gripper cam 11-05; right of the big can in t0489_B"
-island--two-black-top-benches-and-a-rais,Island: two black-top benches and a raised wood shelf,island,4.6,6.45,0.0,islandBench,new model,yes,"t0169_B, t0189_B, t0485_B"
-bench-vise--orange-handle,Bench vise (orange handle),island,5.01,5.33,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-label-printer--white,Label printer (white),island,5.11,5.7,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-scissors-2,Scissors,island,4.88,5.6,0.9,tool,new model,,"t0169_B, t0189_B, t0485_B"
-blue-printed-fixture,Blue printed fixture,island,5.16,6.0,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-blue-printed-part,Blue printed part,island,4.94,6.2,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-foil-bags,Foil bags,island,5.18,6.35,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
-orange-pouch,Orange pouch,island,5.01,6.6,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
-black-parts-box,Black parts box,island,5.21,6.95,0.9,box,new model,,"t0169_B, t0189_B, t0485_B"
-blue-plastic-case,Blue plastic case,island,4.19,5.55,0.9,caseBox,new model,,"t0169_B, t0189_B, t0485_B"
-blue-printed-spiral,Blue printed spiral,island,4.04,6.0,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-sheet-metal-tray-of-rods,Sheet-metal tray of rods,island,4.24,6.35,0.9,box,new model,,"t0169_B, t0189_B, t0485_B"
-handheld-meter--white--blue,"Handheld meter (white, blue)",island,4.04,6.8,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
-red-tag,Red tag,island,4.24,7.25,0.9,sheet,new model,,"t0169_B, t0189_B, t0485_B"
-foil-bags--west,Foil bags (west),island,4.02,7.45,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
-sparc-nitrogen-regulator-box,SPARC nitrogen regulator box,island,4.6,5.4,1.03,regulatorBox,new model,,"t0169_B, t0189_B, t0485_B"
-blue-ethernet-cable-coil,Blue Ethernet cable coil,island,4.6,5.2,1.03,cableCoil,new model,,"t0169_B, t0189_B, t0485_B"
-parts-tray--clear,Parts tray (clear),island,4.6,5.9,1.03,box,new model,,"t0169_B, t0189_B, t0485_B"
-papers,Papers,island,4.6,6.3,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
-papers-2,Papers 2,island,4.6,6.7,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
-manila-folder,Manila folder,island,4.6,7.1,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
-carton-on-the-raised-shelf,Carton on the raised shelf,island,4.6,7.55,1.03,box,new model,,"t0169_B, t0189_B, t0485_B"
-carton-under-the-raised-shelf,Carton under the raised shelf,island,4.6,5.65,0.07,box,new model,,"t0169_B, t0485_B"
-carton-under-the-raised-shelf-2,Carton under the raised shelf 2,island,4.6,6.45,0.07,box,new model,,"t0169_B, t0485_B"
-box-of-supplies,Box of supplies,island,4.6,7.15,0.52,box,new model,,"t0169_B, t0485_B"
-poly-bags--under-the-shelf,Poly bags (under the shelf),island,4.6,5.95,0.52,bag,new model,,"t0169_B, t0485_B"
-blue-two-drawer-cabinet-with-a-black-glo,Blue two-drawer cabinet with a black glove bag,island,5.6,5.25,0.0,fileCabinet,new model,,"t0169_B, t0477_B"
-black-glove-bag-on-the-blue-cabinet,Black glove bag on the blue cabinet,island,5.6,5.25,0.72,bag,new model,,t0477_B
-carton-of-blue-printed-parts--floor,Carton of blue printed parts (floor),island,6.05,5.25,0.0,box,new model,,t0477_B
-black-drawer-cabinet-under-the-vise-end,Black drawer cabinet under the vise end,island,5.06,5.45,0.0,fileCabinet,new model,,t0189_B
-black-mesh-office-chair--island--south-e,"Black mesh office chair (island, south end)",island,4.7,8.0,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
-black-office-chair--island--east,"Black office chair (island, east)",island,5.65,6.75,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
-black-lab-stool-with-foot-ring--island--,"Black lab stool with foot ring (island, east)",island,5.6,5.85,0.0,labStool,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
-black-lab-stool-with-foot-ring--island---2,"Black lab stool with foot ring (island, west)",island,3.6,6.65,0.0,labStool,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
-grey-office-chair--island--west,"Grey office chair (island, west)",island,3.55,5.75,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
-black-backpack-with-a-jacket--floor,Black backpack with a jacket (floor),island,5.35,7.9,0.0,backpack,new model,,t0181_B
-white-side-table,White side table,island,3.0,6.65,0.0,sideTable,new model,,t0473_A
+island--two-black-top-benches-and-a-rais,Island: two black-top benches and a raised wood shelf,island,5.2,4.95,0.0,islandBench,new model,yes,"t0169_B, t0189_B, t0485_B"
+bench-vise--orange-handle,Bench vise (orange handle),island,5.61,3.83,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+label-printer--white,Label printer (white),island,5.71,4.2,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+scissors-2,Scissors,island,5.48,4.1,0.9,tool,new model,,"t0169_B, t0189_B, t0485_B"
+blue-printed-fixture,Blue printed fixture,island,5.76,4.5,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+blue-printed-part,Blue printed part,island,5.54,4.7,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+foil-bags,Foil bags,island,5.78,4.85,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
+orange-pouch,Orange pouch,island,5.61,5.1,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
+black-parts-box,Black parts box,island,5.81,5.45,0.9,box,new model,,"t0169_B, t0189_B, t0485_B"
+blue-plastic-case,Blue plastic case,island,4.79,4.05,0.9,caseBox,new model,,"t0169_B, t0189_B, t0485_B"
+blue-printed-spiral,Blue printed spiral,island,4.64,4.5,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+sheet-metal-tray-of-rods,Sheet-metal tray of rods,island,4.84,4.85,0.9,box,new model,,"t0169_B, t0189_B, t0485_B"
+handheld-meter--white--blue,"Handheld meter (white, blue)",island,4.64,5.3,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
+red-tag,Red tag,island,4.84,5.75,0.9,sheet,new model,,"t0169_B, t0189_B, t0485_B"
+foil-bags--west,Foil bags (west),island,4.62,5.95,0.9,bag,new model,,"t0169_B, t0189_B, t0485_B"
+sparc-nitrogen-regulator-box,SPARC nitrogen regulator box,island,5.2,3.9,1.03,regulatorBox,new model,,"t0169_B, t0189_B, t0485_B"
+blue-ethernet-cable-coil,Blue Ethernet cable coil,island,5.2,3.7,1.03,cableCoil,new model,,"t0169_B, t0189_B, t0485_B"
+parts-tray--clear,Parts tray (clear),island,5.2,4.4,1.03,box,new model,,"t0169_B, t0189_B, t0485_B"
+papers,Papers,island,5.2,4.8,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
+papers-2,Papers 2,island,5.2,5.2,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
+manila-folder,Manila folder,island,5.2,5.6,1.03,sheet,new model,,"t0169_B, t0189_B, t0485_B"
+carton-on-the-raised-shelf,Carton on the raised shelf,island,5.2,6.05,1.03,box,new model,,"t0169_B, t0189_B, t0485_B"
+carton-under-the-raised-shelf,Carton under the raised shelf,island,5.2,4.15,0.07,box,new model,,"t0169_B, t0485_B"
+carton-under-the-raised-shelf-2,Carton under the raised shelf 2,island,5.2,4.95,0.07,box,new model,,"t0169_B, t0485_B"
+box-of-supplies,Box of supplies,island,5.2,5.65,0.52,box,new model,,"t0169_B, t0485_B"
+poly-bags--under-the-shelf,Poly bags (under the shelf),island,5.2,4.45,0.52,bag,new model,,"t0169_B, t0485_B"
+blue-two-drawer-cabinet-with-a-black-glo,Blue two-drawer cabinet with a black glove bag,island,6.2,3.75,0.0,fileCabinet,new model,,"t0169_B, t0477_B"
+black-glove-bag-on-the-blue-cabinet,Black glove bag on the blue cabinet,island,6.2,3.75,0.72,bag,new model,,t0477_B
+carton-of-blue-printed-parts--floor,Carton of blue printed parts (floor),island,6.65,3.75,0.0,box,new model,,t0477_B
+black-drawer-cabinet-under-the-vise-end,Black drawer cabinet under the vise end,island,5.66,3.95,0.0,fileCabinet,new model,,t0189_B
+black-mesh-office-chair--island--south-e,"Black mesh office chair (island, south end)",island,5.3,6.5,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
+black-office-chair--island--east,"Black office chair (island, east)",island,6.25,5.25,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
+black-lab-stool-with-foot-ring--island--,"Black lab stool with foot ring (island, east)",island,6.2,4.35,0.0,labStool,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
+black-lab-stool-with-foot-ring--island---2,"Black lab stool with foot ring (island, west)",island,4.2,5.15,0.0,labStool,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
+grey-office-chair--island--west,"Grey office chair (island, west)",island,4.15,4.25,0.0,officeChair,new model,,"t0169_B, t0181_B, t0473_A, t0485_B"
+black-backpack-with-a-jacket--floor,Black backpack with a jacket (floor),island,5.95,6.4,0.0,backpack,new model,,t0181_B
+white-side-table,White side table,island,3.6,5.15,0.0,sideTable,new model,,t0473_A
 yellow-and-black-cable-ramp,Yellow-and-black cable ramp,island,3.4,5.0,0.0,cableRamp,new model,,"t0169_B, t0409_A"
 black-touchscreen-on-a-stand,Black touchscreen on a stand,sink,7.478,0.865,0.91,laptop,new model,,t0237_A
 red-and-white-sticker-sheet,Red-and-white sticker sheet,sink,7.328,1.115,0.91,sheet,new model,,t0237_A

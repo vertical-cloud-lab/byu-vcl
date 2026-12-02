@@ -101,7 +101,7 @@ def main():
     out_poses, all_pts = {}, []
     for path in sys.argv[1:]:
         rec, frames, xyz, rgb, ntrack = load(path)
-        obs = {}
+        obs, skip = {}, set(os.environ.get('LM_EXCLUDE', '').split(','))   # LM_EXCLUDE=t0489_B: fit without it, report it
         for name in frames:
             if name in lm:
                 K, dist = K_of(name[-1])
@@ -118,7 +118,12 @@ def main():
                 Q = Rp.T @ Rs
                 for s in (1.0,):
                     init = np.r_[Rotation.from_matrix(Q).as_rotvec(), Cp - s * Q @ Cs, np.log(s)]
+        held = {k: v for k, v in obs.items() if k in skip}
+        obs = {k: v for k, v in obs.items() if k not in skip}
         q = fit(frames, obs, init)
+        for name, o in {**obs, **held}.items():
+            rr = np.abs(residuals(q, {name: frames[name]}, {name: o}, 0.0)[:-2])
+            print(f'    {name}{" (held out)" if name in held else ""}: {rr.mean():.1f} px mean / {rr.max():.1f} max')
         Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
         r = residuals(q, frames, obs, 0.0)
         nl = sum(2 * len(p) + len(l) for p, l, _, _ in obs.values())

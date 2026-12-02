@@ -10,6 +10,10 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as MD from './models.js';
 import { ASSET_BUILDERS } from './assets.js';
 import { BUILDERS as FURNITURE } from './assets_furniture.js';
@@ -53,6 +57,20 @@ sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
+// ambient occlusion (?ao=1): darkens corners, the floor under furniture and between packed objects, as room light does
+let composer = null;
+if (Q.get('ao') === '1') {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const ao = new GTAOPass(scene, camera, W, H);
+  ao.output = GTAOPass.OUTPUT.Default;
+  ao.blendIntensity = +(Q.get('aoi') || 0.85);
+  ao.updateGtaoMaterial({ radius: +(Q.get('aor') || 0.35), distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: +(Q.get('aos') || 12), distanceFallOff: 1.0 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
+  composer.addPass(ao);
+  composer.addPass(new OutputPass());
+}
+const draw = () => (composer ? composer.render() : renderer.render(scene, camera));
 
 const v2 = (x, y) => new THREE.Vector2(x, y);
 function div(cls, html, parent = overlay) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; }
@@ -444,7 +462,7 @@ function frame(time) {
   updateCutaway(v.pos);
   MD.enclosureCutaway(ENC, v.pos, v.at);
   overlayAt(time);
-  renderer.render(scene, camera);
+  draw();
 }
 
 function still(view) {
@@ -452,7 +470,7 @@ function still(view) {
   camera.position.copy(view.pos); camera.fov = view.fov; camera.updateProjectionMatrix(); camera.lookAt(view.at);
   updateCutaway(view.pos);
   MD.enclosureCutaway(ENC, view.pos);   // stills stand at full height unless seen from above, as in the room
-  renderer.render(scene, camera);
+  draw();
 }
 
 
@@ -553,7 +571,7 @@ if (MODE === 'lineup') {
     camera.fov = fovY; camera.near = 0.03; camera.updateProjectionMatrix();
     updateCutaway(camera.position);
     MD.enclosureCutaway(ENC, camera.position);
-    renderer.render(scene, camera);
+    draw();
   };
   window.LAB = { ready: true, pose, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
 }

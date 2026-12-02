@@ -41,8 +41,8 @@ def render(poses_path, names):
 
 def plan_panel(boxes, poses, upto, cur, size=(960, 540)):
     Wp, Hp = size
-    s = min((Wp - 40) / L_ROOM, (Hp - 40) / W_ROOM)          # plan drawn with y (down the page) running left-right
-    ox, oy = (Wp - L_ROOM * s) / 2, (Hp - W_ROOM * s) / 2
+    s = min((Wp - 40) / L_ROOM, (Hp - 100) / W_ROOM)          # plan drawn with y (down the page) running left-right
+    ox, oy = (Wp - L_ROOM * s) / 2, 60 + (Hp - 80 - W_ROOM * s) / 2
     P = lambda x, y: (int(ox + y * s), int(oy + (W_ROOM - x) * s))   # rotate so the page's long side is horizontal
     img = np.full((Hp, Wp, 3), 248, np.uint8)
     for b in boxes:
@@ -78,7 +78,8 @@ def main():
     poses_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'sfm_poses.json')
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'walk_compare.mp4')
     poses = json.load(open(poses_path))
-    names = sorted(poses, key=lambda n: (n[-1], n))
+    maxp = float(os.environ.get('MAXPITCH', 28))   # close-ups looking down into shelves say little about the layout
+    names = sorted((n for n in poses if abs(poses[n]['plan']['pitch_deg']) <= maxp), key=lambda n: (n[-1], n))
     os.makedirs(RDIR, exist_ok=True)
     render(poses_path, names)
     boxes = json.load(open(os.environ.get('BOXES', '/tmp/work/boxes.json')))

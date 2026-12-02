@@ -108,7 +108,7 @@ fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=1.83, h=1.22), x
    decals=[dict(src='tex/whiteboard_right.jpg', w=1.79, h=1.18, y=0.61, rough=0.25)])
 fx('Chilled-water and power drops', kind='wallPipes', opts=dict(h=3.4, y0=1.62), x=6.3 * F, y=0.0)
 fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 - 0.11, y=11.0 * F, elev=1.25, facing='left')
-fx('Paper-towel dispenser by the entrance', kind='towelDispenser', x=W - 0.11, y=2.9 * F, elev=1.25, facing='left')
+# (a second towel dispenser, at the counter's far end, is not there: t0209_B looks straight at that wall)
 fx('Fire alarm by the entrance', kind='fireAlarm', x=4.58, y=L - 0.03, elev=2.15, facing='up')
 fx('Green sign holder by the entrance', kind='wallSign', opts=dict(w=0.14, h=0.2, color='#1f2226', accent='#5cc93f'), x=4.78, y=L - 0.01, elev=1.32, facing='up')
 fx('NOTICE sign (no food or drink), CB158 wall', kind='wallSign', opts=dict(w=0.25, h=0.18, color='#f4f4f2', accent='#1f4fa8'), x=X158 + 0.01, y=9.1, elev=1.45, facing='right')
@@ -278,18 +278,19 @@ add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0
 
 # ============================================================================ 3. the closet wall and the entrance
 g = group('entrance', 'By the entrance', 'Balance table, ladder, cartons and coats along CB158', cam=[5.6, 3.0, 6.3], at=[2.9, 0.8, 8.5], fov=50, drift=-10)
-bt = S(X158 + 0.31, 7.85, 1.2, 0.6, 0.74, 'right')
+# t0169_B (SfM pose) sees the board's north edge ~0.2 m from the closet's corner: board and table sit at y ~6.5, not 7.85
+bt = S(X158 + 0.31, 6.55, 1.2, 0.6, 0.74, 'right')
 add(g, 'White work table with the analytical balance', kind='deskTable', opts=dict(w=1.2, d=0.6, h=0.74, top='#efe9dc', legs='#f4f4f2'), x=bt.x, y=bt.y, facing='right', label=True, ev='t0505_A, t0529_A')
 on(g, bt, 0.35, 0.0, 'Analytical balance with draft shield', kind='analyticalBalance', label=True, ev='t0529_A')
 on(g, bt, -0.1, 0.1, 'Network cable and small parts', kind='cableCoil', opts=dict(d=0.18, color='#2563eb', t=0.03), ev='t0173_B')
 on(g, bt, -0.4, -0.1, 'Clear bag of parts', kind='bag', opts=dict(w=0.2, d=0.15, h=0.04), ev='t0529_A')
 on(g, bt, 0.1, 0.2, 'Black remote / meter', kind='printedPart', opts=dict(w=0.05, d=0.12, h=0.02, color='#1f2226'), ev='t0529_A')
 on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12, look='lanyard'), ev='t0529_A')
-add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=7.95, rot=-100, ev='t0505_A, t0529_A')
+add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=6.65, rot=-100, ev='t0505_A, t0529_A')
 add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=8.85, facing='right', ev='t0509_A, t0517_A')
 for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 9.25, 0, 0.5, 0.4, 0.4, True), (0.3, 9.25, 0.4, 0.45, 0.35, 0.3, True), (0.85, 9.2, 0, 0.45, 0.4, 0.45, True), (0.55, 8.6, 0, 0.6, 0.4, 0.35, False), (0.55, 8.6, 0.35, 0.4, 0.3, 0.25, True)]):
     add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=8 * k - 10, ev='t0497_A, t0501_A, t0505_A')
-fx('Whiteboard "Robot Arm Workflow" on CB158, above the balance table', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=7.85, elev=1.05, facing='right')
+fx('Whiteboard "Robot Arm Workflow" on CB158, above the balance table', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=6.52, elev=1.05, facing='right')
 add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.75, y=9.15, rot=12, ev='t0503_B')
 add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 1.1, y=9.3, ev='t0503_B')
 add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 1.2, y=8.85, rot=-8, ev='t0503_B')
@@ -445,9 +446,12 @@ g = group('island', 'The island', 'Two black-top benches either side of a raised
 # the island runs north-south (along y), a raised wood shelf down its middle and a black-top bench on each side: t0485_B
 # looks across it from the west (the run A shelves and the page-right whiteboard behind it), t0169_B and t0189_B along it
 # from its south-east (the H2D, the PiPER cell and the enclosure ahead). The SPARC box is at the shelf's north end in both.
-# Its x is the least certain position in the room (about +-0.6 m): lab.js had 4.0 m, which would leave no gap to the balance
-# table; the sizes in t0485_B put the raised shelf 2-2.7 m from a camera about 4.3 m from the page-right wall.
-isl = S(4.6, 6.45, 2.6, 1.52, 0.9, 'right')     # width along y; front = east
+# Placed from posed frames (2 Dec): in t0169_B (pose from the phone-B SfM model, sfm_align.py, which fits the door
+# 154-2 landmarks to 3 px) the raised shelf's south end is at about (5.34, 6.23) and the SPARC box near its north end at
+# about (5.07, 4.08), so the shelf runs north-south at x ~5.2; the walkers pass along its east side at x 6.3-6.7
+# (t0193-t0225). t0489_B's single-frame pose reads its north end further south, but that pose is the least reliable
+# (27 px against the SfM model). It was at x 4.6, y 6.45 before.
+isl = S(5.2, 4.95, 2.6, 1.52, 0.9, 'right')     # width along y; front = east
 add(g, 'Island: two black-top benches and a raised wood shelf', kind='islandBench', opts=dict(w=2.6, dB=0.6, dW=0.32), x=isl.x, y=isl.y, facing='right', label=True, est=True, ev='t0169_B, t0189_B, t0485_B')
 east = S(*isl.at(0, 0.46), 2.6, 0.6, 0.9, 'right')
 west = S(*isl.at(0, -0.46), 2.6, 0.6, 0.9, 'right')
