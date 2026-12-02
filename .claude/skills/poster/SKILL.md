@@ -11,7 +11,8 @@ The template, the reasons behind it and worked critiques all live in
 - [`principles.md`](../../../presentations-and-posters/principles.md): why each rule exists, with
   timestamps into the source talks. Read §1–3 before designing.
 - [`poster-template/`](../../../presentations-and-posters/poster-template/): `poster.html`
-  (Original landscape: silent presenter | main finding | ammo bar), `poster-portrait.html`,
+  (Original landscape: silent presenter | main finding | ammo bar), `poster-figure-hero.html`
+  (landscape: silent presenter | takeaway banner over one big figure), `poster-portrait.html`,
   `betterposter.css`, `build.py`.
 - [`reviews/`](../../../presentations-and-posters/reviews/): two lab posters critiqued. Use them as
   examples of the feedback format.
@@ -32,7 +33,8 @@ that fits neither goes behind the QR code.
 ## 2. Build it
 
 1. Copy the whole `poster-template/` folder next to the project (it is self-contained: fonts,
-   assets, CSS, `build.py`). Pick `poster.html` (landscape) or `poster-portrait.html`.
+   assets, CSS, `build.py`). Pick `poster.html` (landscape, finding in words),
+   `poster-figure-hero.html` (landscape, when one figure *is* the finding) or `poster-portrait.html`.
 2. Set the size class on `<body>` **and** the `@page` rule to the conference's size
    (`size-54x36`, `size-48x36`, `size-a0-landscape`, `size-36x48`, `size-a0-portrait`). If the
    conference gives a size not in the list, add a `.size-…` class with `--w`, `--h` and a type scale

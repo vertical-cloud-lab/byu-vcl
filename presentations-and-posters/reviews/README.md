@@ -20,7 +20,7 @@ are good to a few points.
 **Keep**
 - **The headline is the finding, in plain English, and it's funny.** "(maybe)" is honest hedging in
   grey, and the yellow clause lands the punchline. This is the #betterposter main finding done well
-  (Morrison 2019, 14:13–14:44; OSF template slide 6).
+  (Morrison 2019, 13:20–13:53; OSF template slide 6).
 - **Every panel heading is a sentence with the key phrase in bold** ("AI can get you X% of the way,
   **but an expert is needed for it to be usable**"). That's Doumont's "state the message, not the
   topic", applied to the panels, and it means the headings alone tell the story.

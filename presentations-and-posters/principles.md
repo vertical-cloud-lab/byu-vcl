@@ -12,7 +12,7 @@ Distilled from three talks and one template collection (details and licences in
 - **OSF**: Morrison's [#betterposter templates and teaching slides](https://osf.io/ef53g/) (CC0),
   including the speaker notes inside the templates
 
-Timestamps such as `M1 11:49` link into the transcripts and videos. The templates in
+Timestamps such as `M1 11:38` link into the transcripts and videos. The templates in
 [`poster-template/`](poster-template/) and [`slide-template/`](slide-template/) apply these
 rules, and their `build.py` checks the ones a script can check.
 
@@ -30,7 +30,7 @@ That gives one test for every element on a slide or poster: *does it help this a
 message?* If not, it's noise, however true, hard-won or pretty it is.
 
 > "Perfection is achieved not when there is nothing more to add, but when there is nothing left to
-> take away." (Saint-Exupéry, quoted by M1 11:49 and on D's closing slide)
+> take away." (Saint-Exupéry, quoted by M1 11:38 and by D at the end)
 >
 > "When it looks too simple to represent the amount of time you put into it, you're done."
 > (OSF slide 32)
@@ -41,10 +41,10 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
    "Hyperparameter optimization of CrabNet") is not a message. A message is a claim the audience can
    repeat: "Bayesian optimization tuned 23 hyperparameters at once and cut error by 12%". On a slide
    it goes in the title area (D: "State the message in the title area", 34:53). On a poster it is the
-   main finding in the centre (M1 13:10–14:44).
+   main finding in the centre (M1 11:59–13:53).
 2. **Adapt to the audience** (Doumont's first law). Write for the smart colleague from another
    subfield, in plain language. Plain, conversational language is processed faster than formal
-   language, and jargon is the first thing that fails at a distance (M2 description citations;
+   language, and jargon is the first thing that fails at a distance (M1 13:22–13:53, M2 11:53–12:16;
    OSF slide 29: "Plain language is interpreted faster").
 3. **Maximise the signal-to-noise ratio** (Doumont's second law). Remove what doesn't carry the
    message: logos on every slide, decorative backgrounds, borders, gridlines, repeated titles,
@@ -82,15 +82,16 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
 
 ## 3. Posters: the #betterposter approach
 
-**The problem** (M1 0:43–6:12, M2 0:00–3:10). Poster sessions are meant to be "a big social
+**The problem** (M1 0:16–6:12, M2 0:00–1:25). Poster sessions are meant to be "a big social
 knowledge update for the whole field", but the standard poster is the paper pasted onto a board:
 title, author list, then a wall of text. Presenters stand next to it waiting for someone to stop;
 attendees walk past dozens of identical walls, can't tell in passing what any of them found, and
 leave having learned a couple of things. The design process makes it worse: we start from the
-paper, copy sections in, and spend hours on formatting (M1 6:12–9:00).
+paper, copy sections in, and spend hours on formatting (M1 6:12–8:50). Even polished infographic
+posters commit "the cardinal sin": they expect people to come up close and read them (M1 8:49–9:30).
 
-**The goals** (M1 11:04–11:32): *maximise insight* (the main finding reaches people who only walk
-past), *keep the good stuff* (details stay available for people who stop) and *make it easy* (a
+**The goals** (M1 10:47–11:31): *maximise insight* (an attendee could take in what every poster in the
+session found in under 50 minutes), *keep the good stuff* (details stay available for people who stop) and *make it easy* (a
 template, so it takes less time than the old way).
 
 **The anatomy** (OSF slide 6, [template render](sources/osf-betterposter/renders/original-layout-slide-06.jpg)):
@@ -102,19 +103,36 @@ template, so it takes less time than the old way).
 | **Right: ammo bar** | Extra graphs, tables, caveats, references, authors, logo | for you and for the people who stop to ask; "keep it messy" |
 | **QR code** | Links to the paper (and poster, code, video) | label it with what you get: "Take a picture to download the full paper" |
 
+**Design for the reader you actually get** (M2 4:20–5:46). Desire paths across a lawn tell a
+designer where to pave, not where to put up signs. Scientists picture their reader as a brilliant
+judge who will take in the whole poster and note what's missing. The real reader is "Dummy": lazy,
+distracted, after the most reward for the least effort, but also open, in a mood for something
+new or funny.
+
 **Why it works: information foraging** (M2 5:48–10:46). Attendees behave like foragers choosing which
 patch to visit. They follow *information scent* (cues that a patch holds what they want) and avoid
 *interaction cost* (effort to extract it). A wall of text has weak scent and high cost, and
-under time pressure that combination breeds a negative attitude: poster fatigue (M2 10:05–10:46).
-Morrison's golden rules (M2 19:29): **#1 Don't put things on your poster that people will ignore.
-#2 People will ignore most things.**
+under time pressure that combination breeds a negative attitude: poster fatigue (M2 10:05–10:32).
+So the design goals are low interaction cost, low cognitive load, strong information scent and
+"some unexpected fun stuff" (M2 10:33). Morrison's golden rules (M2 19:17–19:25): **#1 Don't put
+things on your poster that people will ignore. #2 People will ignore most things.**
 
-**Easy mode and challenge mode** (M2 10:55–16:20). Easy mode is the template: finding, figure, QR,
-sidebars. Challenge mode makes the finding memorable as well as fast: trigger an emotion, make the
-reader elaborate (a question, a surprising contrast, a "hat" icon that encodes the finding), aim
-for "surprise and delight", or go fully visual ("data art", like the warming stripes on OSF slide 5).
-His closing summary (M2 20:10): minimise cognitive load, minimise interaction cost, maximise
-information scent, trigger emotion, surprise and delight.
+**Easy mode, challenge mode, next level** (M2 10:45–19:10).
+
+- *Easy mode* (10:48): keep your usual poster and replace the title with the finding, even if
+  that's just the last sentence of the abstract. A title's only job is information scent, and now
+  the poster teaches everyone who walks by, not just the few who stop.
+- *Challenge mode* (11:38–16:20): design for the five seconds people actually give it. Write the
+  finding as one short sentence in casual language. Add an image that can be read at walking pace,
+  often a notional one, since most real data is too slow. Choose colour, type and imagery to
+  trigger an emotion that fits the finding, rather than defaulting to the school's colours. Then add
+  something that surprises and delights (13:22). One insight that lands beats a thousand that
+  don't, and people who do stop arrive with a better question. For what they see once they've
+  stopped, he offers the v1 sidebar, the *hero figure* layout (15:57), and *the presenter*: a few big
+  key figures, each with a punchline written on it.
+- *Next level* (16:20–19:10): under 30 seconds of content, readable from a distance, so people
+  move along as they do in a museum. Examples are a fast data visualisation like the warming
+  stripes (OSF slide 5) or a 30-second story. Credits go at the bottom, as on a film poster.
 
 **Evidence, and its limits.** Morrison places #betterposter at "theory-informed, tested", not
 "replicated" (OSF teaching slide 12). In eye tracking, billboard posters draw the eye to the key
