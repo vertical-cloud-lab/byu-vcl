@@ -1,0 +1,74 @@
+level1,level2,material,mt,year,recipe,basis,source,source_url
+Construction minerals,Concrete,"Concrete (cement, aggregates, water)",29900.0,2024,concrete,"DERIVED: 3,900 Mt of cement (USGS) x GCCA's 2020 ratio of 14.0 billion m3 of concrete per 4.2 Gt of cement x 2.3 t/m3 (NIST ordinary concrete)",USGS MCS 2026; GCCA Concrete Future roadmap (2021); NIST,https://gccassociation.org/concretefuture/wp-content/uploads/2021/10/GCCA-Concrete-Future-Roadmap-Document-AW.pdf
+Ceramics and glass,Fired clay,Fired clay bricks,2180.0,2020,brick,fired clay brick production,"Olsson et al. 2025, Environ. Sci. Technol.",https://eprints.whiterose.ac.uk/id/eprint/223190/2/olsson-et-al-2025-greenhouse-gas-emissions-and-decarbonization-potential-of-global-fired-clay-brick-production.pdf
+Metals,Ferrous,Steel (raw steel),1880.0,2024,steel,"raw steel, incl. steel made from scrap","USGS MCS 2026, Iron and Steel",https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-steel.pdf
+Metals,Non-ferrous,Aluminium (primary),72.8,2024,Al,primary smelter production; secondary (recycled) aluminium is not added,"USGS MCS 2026, Aluminum",https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf
+Metals,Non-ferrous,Copper (refined),27.6,2024,Cu,"refinery production, incl. refined from scrap","USGS MCS 2026, Copper",https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf
+Polymers,Plastics,Polypropylene (PP),81.9,2024,PP,19.0% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,"Polyethylene, low and linear low density",59.9,2024,PE,13.9% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Polyvinyl chloride (PVC),55.2,2024,PVC,12.8% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,"Polyethylene, high and medium density",52.1,2024,PE,12.1% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Polyethylene terephthalate (PET),26.7,2024,PET,6.2% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Polyurethane (PUR),22.8,2024,PUR,5.3% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Polystyrene and EPS (PS),22.0,2024,PS,5.1% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Other thermosets,35.8,2024,thermoset_other,8.3% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,Other thermoplastics,30.6,2024,thermoplastic_other,7.1% of 430.9 Mt,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Plastics,"Recycled, bio-based and other plastics (not split by polymer)",43.9,2024,PE,430.9 Mt minus the nine polymer rows above (Plastics Europe's polymer split covers 89.8%); ASSUMED polyethylene-like,"Plastics Europe, Plastics - the fast Facts 2025",https://plasticseurope.org/wp-content/uploads/2025/09/PE_TheFacts_25_digital-1pager-scrollable.pdf
+Polymers,Elastomers,Natural rubber,14.8,2024,rubber,natural rubber production,FAOSTAT,https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Area_Groups.zip
+Bio-based,Wood products,Sawnwood,255.6,2024,wood,"445 million m3 x FAO/ITTO/UNECE (2020) average shipping weights (516 kg/m3 coniferous, 724 kg/m3 non-coniferous)",FAO Forest Products Statistics (FAOSTAT Forestry),https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+Bio-based,Wood products,Wood-based panels,256.2,2024,wood,"393 million m3, each panel type x its FAO/ITTO/UNECE (2020) density",FAO Forest Products Statistics (FAOSTAT Forestry),https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+Bio-based,Paper,Paper and paperboard,423.0,2024,paper,paper and paperboard production,FAO Forest Products Statistics (FAOSTAT Forestry),https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+Bio-based,Natural fibres,Cotton lint,24.7,2023,cellulose,cotton lint,FAOSTAT,https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Area_Groups.zip
+Construction minerals,Aggregates,"Unbound aggregates (fill, road base, ballast)",20950.0,2019,aggregates,"DERIVED: 45,000 Mt of aggregates (UNEP 40-50 Gt midpoint) minus 80.4% of concrete and 95% of asphalt",UNEP (2019) Sand and sustainability,https://unepgrid.ch/storage/app/media/documents/Sand_and_sustainability_UNEP_2019.pdf
+Metals,Alloying elements (mostly into steel),Manganese,18.7,2024,Mn,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Chromium,14.932142510313245,2024,Cr,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Nickel,3.71,2024,Ni,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Zinc,11.9,2024,Zn,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Lead,4.6,2024,Pb,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Tin,0.294,2024,Sn,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Molybdenum,0.256,2024,Mo,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Vanadium,0.118,2024,V,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Niobium,0.112,2024,Nb,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Cobalt,0.302,2024,Co,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Alloying elements (mostly into steel),Tungsten,0.082,2024,W,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Antimony,0.119,2024,Sb,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Bismuth,0.0163,2024,Bi,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Cadmium,0.0228,2024,Cd,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Indium,0.00109,2024,In,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Gallium,0.000848,2024,Ga,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Germanium,0.00014,2020,Ge,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Tantalum,0.0025,2024,Ta,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Rhenium,7.98e-05,2024,Re,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Mercury,0.000212,2024,Hg,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Silver,0.0253,2024,Ag,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Gold,0.00328,2024,Au,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Platinum,0.000179,2024,Pt,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Palladium,0.000217,2024,Pd,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Rhodium,2.18e-05,2023,Rh,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Ruthenium,2.87e-05,2023,Ru,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Iridium,7e-06,2023,Ir,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Beryllium,0.000433,2024,Be,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Lithium,0.222,2024,Li,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Boron,0.44440610770357813,2024,B,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Scandium,5.215729212741736e-05,2025,Sc,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Yttrium,0.009843053199828172,2025,Y,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Zirconium,0.6340218542865717,2024,Zr,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Lanthanum,0.08013365100752427,2024,La,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Cerium,0.13808662626770088,2024,Ce,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Praseodymium,0.017830307126462913,2024,Pr,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Neodymium,0.05717600822651723,2024,Nd,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Samarium,0.004151347431966915,2024,Sm,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Europium,0.0007043348248090368,2024,Eu,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Gadolinium,0.003939734431769196,2024,Gd,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Terbium,0.000503054311797612,2024,Tb,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Dysprosium,0.001653131488290687,2024,Dy,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Holmium,0.00034584944372121685,2024,Ho,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Erbium,0.0010449866518236963,2024,Er,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Thulium,0.00014064518847464253,2024,Tm,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Ytterbium,0.0005919382746802945,2024,Yb,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Lutetium,0.00010089408713946554,2024,Lu,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Selenium,0.00367,2024,Se,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Tellurium,0.000981,2024,Te,primary production of the element (element_production.csv),see element_contributions.csv,
+Other materials,Functional and specialty elements,Natural graphite,1.55,2024,C,primary production of the element (element_production.csv),see element_contributions.csv,
+Metals,Non-ferrous,Magnesium,1.08,2024,Mg,"magnesium metal, smelter production 2024 (USGS)",USGS MCS 2026,
+Metals,Non-ferrous,Titanium,0.38,2024,Ti,titanium sponge production 2024 (USGS),USGS MCS 2026,

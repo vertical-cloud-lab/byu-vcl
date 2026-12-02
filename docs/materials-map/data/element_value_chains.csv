@@ -1,0 +1,73 @@
+symbol,commodity,series,quantity_t,quantity_is,usd_per_t,value_usd,price_basis,local_price
+Li,Lithium,Mine production,222000.0,contained element,62815.44668587896,13945029164.26513,"battery-grade lithium carbonate, per unit Li",False
+Be,Beryllium,Mine production,433.0,contained element,1500000.0,649500000.0,Be contained in beryllium-copper master alloy,False
+N,Nitrogen (Fixed)—Ammonia,Plant production,156000000.0,contained element,589.7275868065966,91997503541.82907,"ammonia, Gulf Coast, per unit N",False
+S,Sulfur,"Production, all forms",83900000.0,contained element,46.42,3894638000.0,"elemental sulfur, f.o.b.",False
+V,Vanadium,Mine production,118000.0,contained element,21409.632528475522,2526336638.3601117,"vanadium pentoxide, per unit V",False
+Mn,Manganese,Mine production,18700000.0,contained element,553.0,10341100000.0,"ore, per metric ton unit of Mn (1 mtu = 10 kg)",False
+Fe,Iron Ore,Mine production: iron content,1600000000.0,reported commodity,162.6625,260260000000.0,iron ore unit value on usable ore (62% Fe implied by the world totals),False
+Co,Cobalt,Mine production,302000.0,contained element,26102.7008,7883015641.599999,LME cash,False
+Ni,Nickel,Mine production,3710000.0,contained element,16812.0,62372520000.0,LME cash,False
+Cu,Copper,Mine production,23000000.0,contained element,9142.55914,210278860220.0,LME grade A cash,False
+Zn,Zinc,Mine production,11900000.0,contained element,2777.8212,33056072280.0,LME cash,False
+Ga,Gallium,Primary production,848.0,contained element,439000.0,372272000.0,import unit value,False
+Se,Selenium,Refinery production,3670.0,contained element,24190.0,88777300.0,"selenium, US",False
+Br,Bromine,Production,440000.0,contained element,2700.0,1188000000.0,import unit value,False
+Nb,Niobium (Columbium),Mine production,112000.0,contained element,40000.0,4480000000.0,"ferroniobium unit value, ASSUMED 65% Nb",False
+Mo,Molybdenum,Mine production,256000.0,contained element,47720.0,12216320000.0,"molybdenum, contained",False
+Pd,Palladium,Mine production: palladium,217.0,contained element,31986731.43,6941120720.309999,palladium price,False
+Ag,Silver,Mine production,25300.0,contained element,912115.359,23076518582.7,bullion,False
+Cd,Cadmium,Refinery production,22800.0,contained element,4120.0,93936000.0,cadmium metal,False
+In,Indium,Refinery production,1090.0,contained element,351000.0,382590000.0,"indium, US warehouse",False
+Sn,Tin,Mine production,294000.0,contained element,30159.2016,8866805270.4,LME cash,False
+Sb,Antimony,Mine production,119000.0,contained element,22575.3088,2686461747.2,antimony metal,False
+Te,Tellurium,Refinery production,981.0,contained element,74770.0,73349370.0,"tellurium, US",False
+I,Iodine,Mine production,33400.0,contained element,61840.0,2065456000.0,"crude iodine, import unit value",False
+Ta,Tantalum,Mine production,2500.0,contained element,203913.96794694668,509784919.8673667,"tantalite, per unit Ta",False
+W,Tungsten,Mine production,82000.0,contained element,31779.223237597907,2605896305.4830284,"concentrate, per unit W",False
+Re,Rhenium,Mine production,79.8,contained element,1360000.0,108528000.0,rhenium metal,False
+Pt,Platinum,Mine production: platinum,179.0,contained element,30887177.490000002,5528804770.71,platinum price,False
+Au,Gold,Mine production,3280.0,contained element,76775871.60000001,251824858848.00003,gold price,False
+Hg,Mercury,Mine production,212.0,contained element,50000.0,10600000.0,import unit value,False
+Pb,Lead,Mine production,4600000.0,contained element,2398.6265599999997,11033682175.999998,North American average,False
+Bi,Bismuth,Refinery production,16300.0,contained element,11904.948,194050652.4,bismuth metal,False
+Si,Silicon,Silicon metal,5500000.0,contained element,3755.3497079999997,20654423394.0,"silicon metal, per unit Si",False
+Si,Silicon,Ferrosilicon,4570000.0,contained element,2909.216552,13295119642.64,"ferrosilicon 75%, per unit Si",False
+C,Graphite (Natural),Mine production,1550000.0,reported commodity,1050.0,1627500000.0,"flake graphite, import unit value",False
+Mg,Magnesium Metal,Smelter production,1080000.0,contained element,2850.0,3078000000.0,"magnesium metal, European free market",False
+Al,Alumina,"Alumina, refinery production",75155088.71038926,contained element,2854.9829,214566493116.14438,"aluminium ingot price, per unit of the Al in alumina",False
+K,Potash,Mine production,46700000.0,reported commodity,690.0,32223000000.0,"muriate of potash, per unit K2O",False
+Ti,Titanium Mineral Concentrates,Mine production: ilmenite and rutile,9680000.0,reported commodity,660.0,6388800000.0,"ilmenite unit value, ASSUMED 50% TiO2",False
+As,Arsenic,"Production (arsenic trioxide, gross weight)",47337.25567501175,contained element,4343.1014,205590501.39430147,"arsenic metal price, per unit of the As in As2O3",False
+Na,Salt,Mine production,275000000.0,reported commodity,20.830261806981518,5728321996.919917,"US rock salt unit value, split with Cl by mass",True
+Na,Soda Ash,Mine production: natural,18400000.0,reported commodity,169.35,3116040000.0,"US natural soda ash, f.o.b.",True
+Cl,Salt,Mine production,275000000.0,reported commodity,32.119738193018485,8832928003.080084,"US rock salt unit value, split with Na by mass",True
+F,Fluorspar,Mine production,10300000.0,reported commodity,464.0,4779200000.0,"acid-grade fluorspar, import unit value",False
+P,Phosphate Rock,Mine production,239000000.0,reported commodity,96.0,22944000000.0,"phosphate rock, f.o.b. mine",False
+Cr,Chromium,Mine production,49600000.0,reported commodity,331.0,16417600000.0,"chromite ore, gross weight",False
+Sr,Strontium,Mine production,400000.0,reported commodity,807.0,322800000.0,"celestite, import unit value",False
+Zr,Zirconium,"Zirconium mineral concentrates, mine production (thousand metric tons, gross weight)",1300000.0,reported commodity,2000.0,2600000000.0,"zircon, gross weight",False
+Ba,Barite,Mine production,8000000.0,reported commodity,210.0,1680000000.0,ground barite,False
+Ca,Lime,Production,421000000.0,reported commodity,261.4,110049399999.99998,US quicklime value at plant,True
+Ca,Gypsum,Mine production,162000000.0,reported commodity,12.0,1944000000.0,"US crude gypsum, f.o.b. mine",True
+B,Boron,Production—All forms,3195000.0,reported commodity,574.0,1833930000.0,"combined borate imports, gross weight",False
+La,Rare Earths,Mine production,80133.65100752427,contained element,1137.5800518321216,91158442.8666366,"lanthanum oxide, per unit metal",False
+Ce,Rare Earths,Mine production,138086.6262677009,contained element,1486.3172994576075,205240541.44542113,"cerium oxide, per unit metal",False
+Pr,Rare Earths,Mine production,17830.307126462914,contained element,67656.8306010929,1206342068.8205607,"praseodymium oxide, per unit metal",False
+Nd,Rare Earths,Mine production,57176.00822651723,contained element,65317.22129783694,3734577982.2583714,"neodymium oxide, per unit metal",False
+Sm,Rare Earths,Mine production,4151.347431966915,contained element,2330.809956105347,9676001.92568085,"samarium oxide, per unit metal",False
+Eu,Rare Earths,Mine production,704.3348248090367,contained element,31264.013556199003,22020333.510932773,"europium oxide, per unit metal",False
+Gd,Rare Earths,Mine production,3939.734431769196,contained element,32273.182829888712,127147769.61769497,"gadolinium oxide, per unit metal",False
+Tb,Rare Earths,Mine production,503.054311797612,contained element,955047.7505820174,480440888.90289414,"terbium oxide, per unit metal",False
+Dy,Rare Earths,Mine production,1653.131488290687,contained element,294954.5507692308,487598655.49124956,"dysprosium oxide, per unit metal",False
+Ho,Rare Earths,Mine production,345.84944372121686,contained element,76748.98138604256,26543592.518532846,"holmium oxide, per unit metal",False
+Er,Rare Earths,Mine production,1044.9866518236963,contained element,49169.6490493842,51381626.93146218,"erbium oxide, per unit metal",False
+Yb,Rare Earths,Mine production,591.9382746802945,contained element,15941.514013290958,9436392.300819186,"ytterbium oxide, per unit metal",False
+Lu,Rare Earths,Mine production,100.89408713946554,contained element,886983.0828141968,89491348.44868736,"lutetium oxide, per unit metal",False
+Sc,(external figure),,52.15729212741736,contained element,1019991.6029006139,53200000.0,"scandium oxide, per unit Sc",False
+Y,(external figure),,9843.053199828173,contained element,7619.5869795064455,75000000.0,"yttrium oxide, per unit Y",False
+Ge,(external figure),,140.0,contained element,1991000.0,278740000.0,germanium metal,False
+Ru,(external figure),,28.7,contained element,14500608.714,416167470.0918,ruthenium price,False
+Rh,(external figure),,21.8,contained element,149836408.308,3266433701.1144,rhodium price,False
+Ir,(external figure),,7.0,contained element,154657727.28,1082604090.96,iridium price,False
+Tl,(external figure),,10.0,contained element,9500000.0,95000000.0,thallium metal,False

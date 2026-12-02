@@ -6,7 +6,7 @@ value = world production of the commodity chain (data/element_contributions.csv)
 The prices are the ones USGS prints in each chapter's US salient statistics: exchange
 prices for traded metals (LME, COMEX), and US unit values for bulk minerals. US unit
 values overstate the world average for commodities that are sold locally (cement,
-lime, salt), so those rows are marked `local_price`.
+lime, salt), so those rows are marked `local_price`. Cement is not valued (see build()).
 
 Outputs: data/element_value.csv
 """
@@ -87,11 +87,11 @@ def build(p: pd.DataFrame) -> dict[tuple[str, str], tuple[float, str, bool]]:
     add("Hg", "Mercury", price(p, "Mercury"), "import unit value")
     add("Tl", "", price(p, "Thallium"), "thallium metal")
     add("Be", "Beryllium", price(p, "Beryllium"), "Be contained in beryllium-copper master alloy")
-    add("As", "Arsenic", price(p, "Arsenic") * frac("As2O3", "As"), "arsenic metal price applied to the As in As2O3")
+    add("As", "Arsenic", price(p, "Arsenic"), "arsenic metal price, per unit of the As in As2O3")
     add("Mg", "Magnesium Metal", price(p, "Magnesium Metal", "European"), "magnesium metal, European free market")
     add("Si", "Silicon", price(p, "Silicon", "Silicon metal"), "silicon metal, per unit Si")
     # second silicon chain (ferrosilicon) is priced separately below by series
-    add("Al", "Alumina", price(p, "Aluminum") * frac("Al2O3", "Al"), "aluminium ingot price applied to the Al in alumina")
+    add("Al", "Alumina", price(p, "Aluminum"), "aluminium ingot price, per unit of the Al in alumina")
     add("Li", "Lithium", price(p, "Lithium") / frac("Li2CO3", "Li"), "battery-grade lithium carbonate, per unit Li")
     add("V", "Vanadium", price(p, "Vanadium") / frac("V2O5", "V"), "vanadium pentoxide, per unit V")
     add("Ta", "Tantalum", price(p, "Tantalum") / frac("Ta2O5", "Ta"), "tantalite, per unit Ta")
@@ -118,10 +118,11 @@ def build(p: pd.DataFrame) -> dict[tuple[str, str], tuple[float, str, bool]]:
     add("Sc", "", price(p, "Scandium", "Scandium oxide") / frac("Sc2O3", "Sc"), "scandium oxide, per unit Sc")
     add("Y", "", price(p, "Yttrium", "Y2O3") / frac("Y2O3", "Y"), "yttrium oxide, per unit Y")
     # sold locally: US unit values overstate the world average
-    add("Ca", "Cement", price(p, "Cement"), "US mill unit value", True)
+    # Cement is left out on purpose: it is a processed material, not a calcium commodity, and at the
+    # US mill value (the only price USGS gives) its 3.9 Gt would make calcium look like the most
+    # valuable element in the table. Calcium is valued through lime and gypsum only.
     add("Ca", "Lime", price(p, "Lime", "Quicklime"), "US quicklime value at plant", True)
     add("Ca", "Gypsum", price(p, "Gypsum", "Crude"), "US crude gypsum, f.o.b. mine", True)
-    add("Na", "Salt", price(p, "Salt", "f.o.b.) mine and p") if False else np.nan, "", True)  # replaced below
     # rare earth oxides, per unit metal
     for sym, com, oxide in [("La", "Lanthanum", "La2O3"), ("Ce", "Cerium", "CeO2"), ("Pr", "Praseodymium", "Pr6O11"),
                             ("Nd", "Neodymium", "Nd2O3"), ("Sm", "Samarium", "Sm2O3"), ("Eu", "Europium", "Eu2O3"),
@@ -135,6 +136,7 @@ def build(p: pd.DataFrame) -> dict[tuple[str, str], tuple[float, str, bool]]:
 def main() -> None:
     p = load_prices()
     P = build(p)
+    # Salt and soda ash need a custom pick, so they are added here rather than in build().
     # salt: four product types are priced; rock salt is used as the representative world price
     salt = p[p["Commodity"] == "Salt"]
     rock = salt[salt["Statistics_detail"].str.contains("ock salt", regex=False)]
@@ -144,7 +146,6 @@ def main() -> None:
         rock_price = vals[1]
     P[("Na", "Salt")] = (rock_price * frac("NaCl", "Na"), "US rock salt unit value, split with Cl by mass", True)
     P[("Cl", "Salt")] = (rock_price * frac("NaCl", "Cl"), "US rock salt unit value, split with Na by mass", True)
-    P[("Na", "Soda Ash")] = (price(p, "Soda Ash", "Doll") if False else np.nan, "", True)
     soda = p[(p["Commodity"] == "Soda Ash") & (p["Unit"] == "dollars per metric ton")]
     P[("Na", "Soda Ash")] = (float(str(soda["Value"].iloc[0]).replace(",", "")), "US natural soda ash, f.o.b.", True)
     fesi = price(p, "Silicon", "Ferrosilicon, 75% silicon")
