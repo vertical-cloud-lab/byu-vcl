@@ -18,7 +18,12 @@ Run from this folder with the Python 3.12 venv described in [`../README.md`](../
 | H14. robots.txt of 107 hosts, live and from the Wayback Machine (2023-06, 2024-06, 2025-06) | `scripts/robots_txt.py` | `data/e_robots.csv`, `data/e_robots_snapshots.jsonl.gz` |
 | H15–H17. Sourced tables (rules: [`research_rules.md`](research_rules.md)), research agents | by hand (agents) | `data/f_licensing.csv`, `data/g_companies_*.csv`, `data/h_budgets.csv` |
 | Analysis and figures | `scripts/part4_analysis.py`, `scripts/part4_figures.py` | `data/h1x_*.csv`, `data/results_summary.json`, `figures/` |
-| Edison | `../scripts/edison_submit.py`, `../scripts/edison_fetch.py` | `../edison/inv_data_*` |
+| Edison: two literature questions, and blind audits of the H12 and H16 classifications | `../scripts/edison_submit.py`, `../scripts/edison_fetch.py`, `../scripts/edison_files.py`; `scripts/audit_prep.py` draws the samples and `scripts/audit_compare.py` compares the classes | `../edison/inv_data_*`, `data/c_classify/audit_comparison.csv`, `data/h12_audit_summary.json` |
+
+The two literature tasks also left PaperQA document indexes in Edison's storage (Python pickles of 93 MB and 81 MB
+holding chunks of the papers' full text). They are not committed: the text is copyrighted, this repository is public,
+and loading a pickle runs code. `edison_files.py` downloads them again from the task ids in `_task_ids.json`; the
+`_listing.json` in each task's folder records that they exist.
 
 The Wayback Machine refuses clients that ask too fast, so `robots_txt.py` asks it one request at a time, five
 seconds apart, and caches every answer in `/tmp/robots_cache.jsonl` so a restart doesn't ask again. Hugging Face

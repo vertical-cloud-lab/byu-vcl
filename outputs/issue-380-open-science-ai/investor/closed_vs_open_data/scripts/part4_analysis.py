@@ -266,7 +266,41 @@ def h17():
     gov = float((ft == "government").sum() / ft.ne("unknown").sum()) if ft.ne("unknown").any() else np.nan
     cl = b[b.group.eq("closed")].dropna(subset=["budget_usd"])
     verdict = ("stands" if med < 10e6 and gov >= .5 else "weakened" if med >= 10e6 or gov < 1 / 3 else "on the line")
+    # bounds on the median if every blank budget sat below the smallest known one, or above the largest
+    n_blank = int(op.budget_usd.isna().sum())
+    kv = known.budget_usd.to_numpy(float)
+    med_low = float(np.median(np.concatenate([kv, np.full(n_blank, 0.0)])))
+    med_high = float(np.median(np.concatenate([kv, np.full(n_blank, 1e12)])))
+    # sensitivity: OurResearch's Form 990 puts all contributions on the government line, though Arcadia (a charity)
+    # paid for OpenAlex; class it as philanthropy instead
+    ft2 = ft.copy()
+    ft2[op.org.str.contains("OurResearch")] = "philanthropy"
+    gov2 = float((ft2 == "government").sum() / ft2.ne("unknown").sum())
+    # exploratory: real growth since FY2019 or FY2020 (CPI-U annual averages, the series part 2 used)
+    cpi = {}
+    for f in ("../owners/data/cpi_u_bls.json", "../owners/data/cpi_u_bls_2009_2017.json"):
+        for x in json.load(open(f))["Results"]["series"][0]["data"]:
+            if x["period"].startswith("M") and x["period"] != "M13" and x["value"] != "-":
+                cpi.setdefault(int(x["year"]), []).append(float(x["value"]))
+    cpi = {y: sum(v) / len(v) for y, v in cpi.items()}
+
+    def year(v):
+        m = re.search(r"(20\d\d)", str(v))
+        return int(m.group(1)) if m else None
+
+    g = b.dropna(subset=["budget_usd", "fy2019_2020_budget_usd"]).copy()
+    g["y1"] = g.fiscal_year.apply(year)
+    g["y0"] = g.fy2019_2020_year.apply(year)
+    g["nominal_growth"] = g.budget_usd / g.fy2019_2020_budget_usd - 1
+    g["real_growth"] = (g.budget_usd / g.y1.map(cpi)) / (g.fy2019_2020_budget_usd / g.y0.map(cpi)) - 1
+    g[["org", "group", "y0", "fy2019_2020_budget_usd", "y1", "budget_usd", "measure", "nominal_growth",
+       "real_growth"]].to_csv("data/h17_growth.csv", index=False)
+    go = g[g.group.eq("open")]
     return {"run": True, "open_n": int(len(op)), "open_n_with_budget": int(len(known)),
+            "open_median_bounds_if_blanks_lowest_or_highest": [med_low, med_high], "open_n_blank": n_blank,
+            "open_gov_majority_share_ourresearch_as_philanthropy": round(gov2, 4),
+            "exploratory_open_real_growth": {"n": int(len(go)), "n_grew": int((go.real_growth > 0).sum()),
+                                             "median": round(float(go.real_growth.median()), 4)},
             "open_median_budget_usd": med, "open_total_usd": float(known.budget_usd.sum()),
             "open_largest_funder_types": ft.value_counts().to_dict(), "open_gov_majority_share": round(gov, 4),
             "closed_n_with_revenue": int(len(cl)), "closed_total_revenue_usd": float(cl.budget_usd.sum()),

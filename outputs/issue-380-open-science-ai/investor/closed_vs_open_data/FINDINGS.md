@@ -38,7 +38,13 @@ organizations by part 2's classes applied to data ([rules](classify_rules_data.m
 - **Licences:** 65% of likes are on datasets whose licence permits commercial use, 8% non-commercial or
   restricted, 13% state none and 14% state another. 15% of likes are on gated datasets (the user must accept terms).
   The data sellers have the highest non-commercial share (14%).
-- **Edison's blind re-classification** of 60 random organizations: *(pending)*.
+- **Edison's blind re-classification** of 60 random organizations
+  ([answer](../edison/inv_data_owner_audit_answer.md), [files](../edison/inv_data_owner_audit_files/),
+  [comparison](data/c_classify/audit_comparison.csv)) agrees on 53 (88%, Cohen's κ = 0.84), and on 59 of 60
+  for the class the test turns on, whether the company sells data (κ = 0.90). The one disagreement there is
+  paperswithbacktest, which bundles market data with a backtesting platform and which both of us flagged as a judgment
+  call. All seven disagreements were flagged by one side or the other. With Edison's classes swapped in for the 60, the
+  share is 10.0% instead of 9.9%.
 
 ![Who releases popular open software and open data](figures/who_releases_open_data.png)
 
@@ -67,4 +73,36 @@ materials science; 55 name their training data. Each of the 39 datasets named wa
 
 ![Science models trained on open data, by who can use the weights](figures/science_models_open_data.png)
 
-<!-- H14-H17 -->
+<!-- H14-H16 -->
+
+## H17: how large, and how public, are the budgets of open data infrastructure?
+
+The 24 open data infrastructures fixed in the pre-registration, each with its latest annual budget from its accounts,
+Form 990 or grant records, and the revenue of the seven closed scholarly-data businesses for scale
+([`h_budgets.csv`](data/h_budgets.csv), every figure with its source).
+
+- **Median latest budget of the 16 with a published figure: $6.2M**, under the $10M bar. Eight publish none: GBIF,
+  the Materials Project, NOMAD/FAIRmat, AFLOW, OQMD, the Crystallography Open Database, Zenodo and Software
+  Heritage. If all eight spent less than the smallest known budget the median would be $3.6M; if all spent more than
+  the largest, $12.1M. Five of the eight are government-funded, so the known figures lean toward the nonprofits that
+  file accounts.
+- **Government is the largest funder of 9 of the 21 whose funders are known (43%):** the PDB, UniProt, EMBL-EBI,
+  the Materials Project, NOMAD, the COD, Zenodo, GBIF and OurResearch. OurResearch's Form 990 books its
+  contributions as government grants although a charity, Arcadia, paid for OpenAlex. Counted as philanthropy, the
+  share is 38%. Philanthropy is the largest funder of 7 (Wikimedia, the Internet Archive, arXiv, openRxiv, the
+  Center for Open Science, Common Crawl, Our World in Data), members' fees of 4 (Crossref, ORCID, Dryad, the
+  OpenStreetMap Foundation), and DataCite is mixed.
+- **Verdict: on the line.** The median clears its bar; the government share falls between a third and a half.
+- **The 16 together spend $427M a year, 3.7% of the $11.5B revenue of the seven closed businesses** (Elsevier's
+  STM segment $3.6B, Clarivate $2.5B, Springer Nature $2.2B, Wiley $1.7B, Taylor & Francis $0.9B, CAS with ACS
+  Publications $0.7B, the CCDC $14M). Clarivate, Springer Nature and Wiley are whole-company figures that include
+  education or patent services, so the ratio is a rough scale, not a like-for-like comparison. Wikimedia ($205M)
+  and EMBL-EBI ($123M) are 77% of the open total.
+- **Exploratory, not pre-registered: most grew.** 11 of the 14 with an FY2019 figure grew in real terms (median
+  +34%; [`h17_growth.csv`](data/h17_growth.csv)), several from small bases: OurResearch fourfold, arXiv and
+  DataCite more than doubled. Three shrank: the Internet Archive (−49% real, to $23.7M, net of a $4.8M loss on
+  asset sales in 2025), UniProt's NIH grant (−38%; NIH is only part of its funding) and Dryad (−7%). Edison's
+  literature answer describes a different picture for specialist biological databases outside this frame: FlyBase,
+  PomBase and the HGNC each faced a funding crisis in 2024–26, NIAID did not renew VEuPathDB's main award in 2024,
+  and NIH support for model-organism databases has roughly halved since 2016. The frame was fixed on large,
+  well-known infrastructures, so it describes the ones that survived and grew.
