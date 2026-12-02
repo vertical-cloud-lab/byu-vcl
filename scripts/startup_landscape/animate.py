@@ -611,7 +611,7 @@ def draw_turnover(fig, c, n, cos):
     for i, (big, small) in enumerate(items):
         a = fade(n, i, 0.6)
         if a > 0:
-            y = 0.66 - i * 0.185
+            y = 0.685 - i * 0.215
             ftext(fig, 0.605, y, big, fontsize=34, fontweight="bold", color=INK, alpha=a, va="center")
             ftext(fig, 0.605, y - 0.045, small, fontsize=12.5, color=INK2, alpha=a, va="top", linespacing=1.4)
 

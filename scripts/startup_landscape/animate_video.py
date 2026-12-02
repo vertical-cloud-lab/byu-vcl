@@ -3,7 +3,8 @@
 
     python scripts/startup_landscape/animate.py tts      # speak NARRATION -> $SL_VIDEO_DIR/narration/*.flac, lines.json
     python scripts/startup_landscape/animate.py video    # render, mix and mux -> $SL_VIDEO_DIR/startup_landscape_readout.mp4
-    python scripts/startup_landscape/animate.py check    # the encoded file's audio heard back (faster-whisper)
+    python scripts/startup_landscape/animate.py check-lines   # each line heard back on its own (faster-whisper)
+    python scripts/startup_landscape/animate.py check    # the encoded file's audio heard back whole
 
 Each scene is one of animate.py's drawings, driven by the narration: a scene lasts as long as its
 lines, and what moves on screen is timed to the line that describes it. A line says only what is on
@@ -322,7 +323,7 @@ def audio_track(scenes, wav):
             y[i0:i0 + len(x)] += x
     y = y[:int(round(total * OUT_SR))]
     raw = wav.replace(".wav", "_raw.wav")
-    sf.write(raw, y, OUT_SR, subtype="PCM_16")
+    sf.write(raw, y, OUT_SR, subtype="FLOAT")            # float, so a peak over full scale is not clipped here
     base = "loudnorm=I=-16:TP=-1.5:LRA=11"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", raw, "-af", base + ":print_format=json", "-f", "null",
                         "-"], capture_output=True, text=True)
@@ -422,6 +423,33 @@ def check(model="small.en"):
     return out
 
 
+def check_lines(model="small.en"):
+    """Each line's recording transcribed on its own and compared with its script. Recognisers make more
+    mistakes on a long file than on one sentence, so this is the check that says whether a word is wrong."""
+    import jiwer
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
+    wm = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=3)
+    res, refs, hyps = {}, [], []
+    for _, lid, text, say in NARRATION:
+        y, sr = sf.read(os.path.join(NDIR, lid + ".flac"), dtype="float32")
+        segs, _ = wm.transcribe(resample_poly(y, 2, 3).astype(np.float32), language="en", beam_size=5)
+        heard = " ".join(sg.text.strip() for sg in segs)
+        r, h = norm_words(say or text), norm_words(heard)
+        al = jiwer.process_words(r, h)
+        diffs = [f"{' '.join(al.references[0][c.ref_start_idx:c.ref_end_idx])} -> "
+                 f"{' '.join(al.hypotheses[0][c.hyp_start_idx:c.hyp_end_idx])}" for c in al.alignments[0] if c.type != "equal"]
+        res[lid] = {"heard": heard, "wer": round(al.wer, 4), "differences": diffs}
+        refs.append(r)
+        hyps.append(h)
+        print(lid, res[lid]["wer"], diffs, flush=True)
+    out = {"model": model, "wer": round(jiwer.wer(" ".join(refs), " ".join(hyps)), 4), "lines": res}
+    json.dump(out, open(os.path.join(NDIR, "check.json"), "w"), indent=1, ensure_ascii=False)
+    print("word error rate over the script", out["wer"])
+    return out
+
+
 def main(cmd):
     if cmd == "tts":
         rec = tts(force="--force" in sys.argv)
@@ -433,5 +461,7 @@ def main(cmd):
         print(contact_sheet([float(a) for a in sys.argv[2:]] or None))
     elif cmd == "check":
         check(sys.argv[2] if sys.argv[2:] else "small.en")
+    elif cmd == "check-lines":
+        check_lines(sys.argv[2] if sys.argv[2:] else "small.en")
     else:
         raise SystemExit(__doc__)
