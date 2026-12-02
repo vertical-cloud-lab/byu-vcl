@@ -9,6 +9,7 @@ print-ready PDF.
 | File | What it is |
 | --- | --- |
 | `poster.html` | **Original** landscape layout: silent presenter, main finding, ammo bar. Starts at 54 × 36 in, the template's size |
+| `poster-figure-hero.html` | **Figure Hero** landscape: silent presenter beside a takeaway banner over one big figure, for findings that are a picture |
 | `poster-portrait.html` | **Portrait**: takeaway band, title, background, two result cards, methods, limitation, footer with QR |
 | `betterposter.css` | Layouts, sizes, themes. Every rule that encodes a principle says where it comes from |
 | `build.py` | Fills QR codes, checks the design, exports `build/<name>.pdf` and a PNG preview |
@@ -27,7 +28,7 @@ python build.py poster.html        # -> build/poster.pdf, build/poster.png, and 
 
 Open `poster.html` in a browser to see it while you edit (the QR box stays empty until you build).
 
-**Size and colour** are classes on `<body>`: `size-54x36`, `size-48x36`, `size-a0-landscape`,
+**Layout, size and colour** are classes on `<body>`: `layout-original`, `layout-figure-hero`, `layout-portrait`; `size-54x36`, `size-48x36`, `size-a0-landscape`,
 `size-36x48`, `size-a0-portrait`; `theme-charcoal`, `theme-green`, `theme-navy`, `theme-plum`,
 `theme-light`, or set `--center-bg` yourself. Keep the `@page` rule in `<head>` the same size as
 the class. A size not listed needs a new `.size-…` rule with `--w`, `--h` and a type scale `--k`.

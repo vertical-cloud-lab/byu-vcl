@@ -6,7 +6,7 @@
  * betterposter-template-portrait.pptx. Every rule that encodes a principle says where it comes from.
  *
  * Pick one class from each group on <body>:
- *   layout:  layout-original | layout-portrait
+ *   layout:  layout-original | layout-portrait | layout-figure-hero
  *   size:    size-54x36 | size-48x36 | size-a0-landscape | size-36x48 | size-a0-portrait
  *   theme:   theme-charcoal | theme-green | theme-navy | theme-plum | theme-light
  * ...and keep the @page rule in the HTML <head> equal to the size (build.py reads the real size).
@@ -167,6 +167,28 @@ h1, h2, h3 { margin: 0; }
 .layout-portrait .footer .authors b { font-weight: 700; }
 .layout-portrait .footer .affil { display: block; font-size: 0.6em; color: var(--center-muted); }
 .layout-portrait .footer .logo { max-height: calc(2.6in * var(--k)); max-width: 6in; }
+
+/* ======================================================================================
+   FIGURE HERO (landscape): silent presenter | takeaway banner over one big figure.
+   For findings that *are* a picture (OSF template slide 4; Layout FAQ: "if I have a really
+   important graph or picture ... put your graph/image in the middle").
+   ====================================================================================== */
+.layout-figure-hero .poster-page { display: grid; grid-template-columns: 25% 1fr; }
+.layout-figure-hero .sidebar { padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); }
+.layout-figure-hero .hero { display: flex; flex-direction: column; min-height: 0; }
+.layout-figure-hero .banner { background: var(--center-bg); color: var(--center-ink);
+                              padding: calc(1.3in * var(--k)) calc(1.6in * var(--k)); }
+.layout-figure-hero .banner .main-finding { font-size: calc(110pt * var(--k)); }
+.layout-figure-hero .hero-figure { flex: 1 1 auto; min-height: 0; margin: 0; display: flex; flex-direction: column;
+                                   padding: calc(1in * var(--k)) calc(1.6in * var(--k)) calc(0.5in * var(--k)); }
+.layout-figure-hero .hero-figure img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; }
+.layout-figure-hero .hero-figure figcaption { font-size: var(--fs-caption); color: var(--muted); margin-top: 0.3in; }
+.layout-figure-hero .hero-footer { display: flex; align-items: center; gap: calc(0.7in * var(--k));
+                                   padding: 0 calc(1.6in * var(--k)) calc(1in * var(--k)); }
+.layout-figure-hero .hero-footer .qr-label { font-size: calc(40pt * var(--k)); }
+.layout-figure-hero .hero-footer .authors { margin-left: auto; text-align: right; font-size: var(--fs-authors); line-height: 1.25; }
+.layout-figure-hero .hero-footer .affil { display: block; font-size: 0.72em; color: var(--muted); }
+.layout-figure-hero .hero-footer .logo { max-height: calc(2.4in * var(--k)); }
 
 /* ---------- small helpers ---------- */
 .muted { color: var(--muted); }
