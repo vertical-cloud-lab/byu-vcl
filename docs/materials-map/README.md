@@ -34,6 +34,10 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **The value sits in a few elements.** Iron, gold, aluminium, copper and calcium (as
   lime) are 69% of the roughly $1.5 trillion a year that primary element production is
   worth at 2024 prices.
+- **By value, metals overtake rock.** The materials made in a year are worth about $6.2
+  trillion at 2024 prices. Construction minerals are 88% of the mass and 29% of the
+  value; metals are 4% of the mass and 40% of the value. Concrete and steel lead, at
+  $1.2–1.4 trillion each.
 - **Supply is concentrated, and mostly in China.** China is the largest producer of 41
   of the 65 elements with country data. Fourteen of those are rare earths, which share one
   country split. A single country supplies at least 70% of
@@ -313,6 +317,40 @@ Left out on purpose, to avoid counting the same mass twice:
 - synthetic rubber (16.8 Mt), which Plastics Europe's total already covers
 - lime (420 Mt), which mostly goes into steelmaking and chemicals
 - textile fibres that Plastics Europe already counts (polypropylene fibre and elastane)
+
+**By value.** At 2024 prices, the materials made in a year are worth about $6.2 trillion
+($4.6–9.4 trillion on low and high prices), or $120 a tonne on average. By value the mix
+turns over:
+
+![By value, metals overtake rock](figures/value_by_material.png)
+
+- Construction minerals are 88% of the mass but 29% of the value. Metals are 4% of the
+  mass and 40% of the value. Polymers, and wood, paper and fibres, are 1–2% of the mass
+  and 12% of the value each.
+- Concrete ($1.4 trillion) and steel ($1.2 trillion) lead, as they do by mass. But
+  concrete takes an EU price ($47 a tonne, ready-mixed), and most concrete is made in
+  Asia, where it is probably cheaper. So steel may well be the larger.
+- Next come plastics ($585bn), paper and board ($391bn), copper ($306bn), the precious
+  metals ($292bn) and aluminium ($279bn). Gold alone, 3,300 t a year, is worth $252bn,
+  and the 29,000 t of gold, silver and platinum metals are worth more than the 115 Mt of
+  aluminium.
+- Unbound aggregates are a quarter of the mass and under 3% of the value, at about $13 a
+  tonne.
+
+Each price is a first-sale price per tonne with its source, a low and a high, in
+[`data/material_prices.csv`](data/material_prices.csv):
+
+- LME metals, rubber and cotton: World Bank Pink Sheet averages for 2024.
+- Steel, polymers, fibres, glass, tiles, refractories, castings and ferroalloys: world
+  export unit values from UN Comtrade.
+- Concrete, asphalt and bricks: Eurostat PRODCOM, EU only. Aggregates: USGS and PRODCOM.
+  Wood and paper: FAOSTAT.
+
+The weakest rows are bricks, whose price per m³ needs an assumed density, and the local
+products priced in Europe ([`data/material_prices_notes.md`](data/material_prices_notes.md)).
+This is not the same as the $1.5 trillion of section 1c, which values the elements as
+mined commodities, before they are made into materials. The numbers are in
+[`data/value_by_material.csv`](data/value_by_material.csv).
 
 ## 4. Processed materials and stock supply
 
@@ -631,8 +669,10 @@ Independent figures that the numbers above can be checked against:
 - **Left out by definition:** food, feed and fuel; fertilisers and process chemicals;
   paints, coatings and adhesives (no usable world tonnage); synthetic rubber (assumed
   inside the plastics total).
-- **Value (section 1c)** uses US prices for bulk minerals sold locally, marked `†`, and
-  leaves out cement.
+- **Value.** Section 1c uses US prices for bulk minerals sold locally, marked `†`, and
+  leaves out cement. Section 3 prices concrete, asphalt and bricks in the EU, though most
+  are made in Asia, and converts brick prices from m³ with an assumed density. Steel is
+  priced as hot-rolled products, which crude steel is not yet.
 
 ## 9. Files and how to rebuild
 
@@ -655,6 +695,7 @@ python 13_suppliers.py          # largest producers, and largest country against
 python 14_price_volume.py       # production against price, per element
 python 15_engineered_map.py     # engineered materials by material and form
 python 16_element_classes.py    # the class of material that holds each element
+python 17_value_by_material.py  # mass against value, material by material
 python 18_aggregate_sensitivity.py # element shares against the carbonate share of aggregates
 ```
 
@@ -676,6 +717,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both scenarios), of each class, and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
 | [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
+| [`data/material_prices.csv`](data/material_prices.csv), [`value_by_material.csv`](data/value_by_material.csv) | 2024 first-sale prices per tonne, 40 sourced rows with a low and a high; each material's tonnage, price and value |
 | [`data/production.csv`](data/production.csv) | world and regional production figures, 377 sourced rows |
 | [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv), [`engineered_map.csv`](data/engineered_map.csv) | product-form and end-use splits, 290 sourced rows; the engineered-materials map, tile by tile |
 | [`data/catalogs/`](data/catalogs/), [`catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv), [`catalog_forms.csv`](data/catalog_forms.csv), [`metal_forms_vs_listings.csv`](data/metal_forms_vs_listings.csv), [`catalog_element_availability.csv`](data/catalog_element_availability.csv) | the catalog census and what is derived from it |
