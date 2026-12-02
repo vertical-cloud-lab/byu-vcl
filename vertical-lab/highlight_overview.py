@@ -86,7 +86,7 @@ SHOTS = [
          chapter="The vertical cloud lab and its safety layout", title="The vertical cloud lab",
          caption="A 3-D design study at BYU: instruments on trays in vertical lift modules, worked by arms on "
                  "mobile bases"),
-    # new: the walk round the safety batch (PRs #470-#487, round 18's render), its floor from above. The camera holds
+    # new: the walk round the safety batch (PRs #470-#487, round 17's render), its floor from above. The camera holds
     # from the cut at 583.2 to 591.47, where it starts its flight to exit W and the label names #477
     dict(key="safety", seg="safety", t0=584.5, t1=591.0, still=588.0, band_top=642,
          title="Safety", caption="exits, gas cylinders, extinguishers and chemical cabinets, placed around the floor"),
@@ -470,7 +470,8 @@ def use_shots(only: set | None = None, was: bool = False, same: bool = False, ex
     HL.SHOTS += extra or []
 
 
-# The walk round the safety batch, whole, to choose the safety shot from (round 19 cut it from round 18's video).
+# The walk round the safety batch, whole, to choose the safety shot from (round 17's render; round 19 cut it from round
+# 18's video).
 WALK = dict(key="ov_walk", name="walk", src=SRC, t0=583.3, t1=650.8, still=588.0, band_top=642,
             title="Safety", caption="")
 

@@ -1,6 +1,163 @@
 # Highlights of the vertical lab
 
+## The 2026-12-02 overview: round 19's long-form, with a safety shot
+
+Asked for on PR #390 (2026-12-02): "recut the 1:14 overview (Wv_pjhXhscs) the way you recut the highlight. Take its
+station shots from PR #318's newest long-form, round 19's IGm5YZ55c0I, so the safety batch's props are on the floor,
+and add a short safety shot if it fits without breaking YouTube's 10 s chapter rule. Times: `safety/handoffs.md` §
+PR #390 on #318's branch at `0b3a493` gives round 19's times. Verify every shot frame against frame, as `framecheck`
+did. Prep is known to be 2.4 s early in the recipe: use the timeline offset you found. The highlight: don't make a new
+highlight edition. Its round-18 cut stays unless a shot in it is wrong. Upload unlisted, say which edition it
+supersedes ..."
+
+- The cut: [`out/highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4`](../out/highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4),
+  1:21 (80.7 s), 1280 × 720 at 30 fps, silent: eleven shots and an end card, six YouTube chapters. On YouTube,
+  **unlisted**, subscribers not notified: [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) (uploaded
+  2026-12-02 23:29 UTC, processed in HD; its watch page shows the six chapters). **It supersedes the 2026-11-30
+  overview, [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs)**, which is still unlisted, as is that edition's
+  first upload, [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo): the run's upload token can't change a
+  video's privacy. The record (each shot's times in rounds 19, 18 and 16, the chapters, the MP4's sha256, the upload)
+  is [`overview.json`](../out/highlight/2026-12-02-overview/overview.json), and the description as uploaded is
+  [`youtube_description.txt`](../out/highlight/2026-12-02-overview/youtube_description.txt).
+- The stills: [`stills/`](../out/highlight/2026-12-02-overview/stills/), one 1280 × 720 PNG per shot, each the cut's
+  own frame with its band, side by side in [`overview_sheet.png`](../out/highlight/2026-12-02-overview/overview_sheet.png).
+- The checks: [`check/framecheck.json`](../out/highlight/2026-12-02-overview/check/framecheck.json) with its
+  [sheet](../out/highlight/2026-12-02-overview/check/framecheck_sheet.png) (each shot against round 16's), and
+  [`check/samecheck.json`](../out/highlight/2026-12-02-overview/check/samecheck.json) (against round 18's).
+- The script: [`highlight_overview.py`](../highlight_overview.py) (`fetch`, `framecheck`, `samecheck`, `sheets`,
+  `walk`, `bandscan`, `build`, `upload`). The 2026-11-30 edition's is
+  [the same file at c942b60](https://github.com/vertical-cloud-lab/byu-vcl/blob/c942b60/vertical-lab/highlight_overview.py).
+
+### What changed from the 2026-11-30 overview
+
+| | 2026-11-30 | 2026-12-02 |
+|---|---|---|
+| Source of the cut shots | round 16's long-form, [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | round 19's, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) (1:32:55, unlisted), at the timeline offset |
+| What they show | round 16's renders | the batch's props on the floor: round 17's set-up movie (the opening), round 18's alloy route (the stations) |
+| Safety | not in it | **new shot 2**, the walk round's floor from above (below) |
+| The closing shot | the render of 30 Nov (`overview_speed.py`) | the same render, unchanged |
+| YouTube chapters | nine, one a shot, five of them under 10 s | six, each 11 s or more: the stations in pairs, the opening with the safety shot |
+| Print | 6.0 s | 7.0 s, into the recoater's sweep, so "Sieve and print" is an 11 s chapter |
+| End card and description | link round 16's long-form | link round 19's, and say which cut this replaces |
+| Length | 1:14 (73.7 s) | 1:21 (80.7 s) |
+
+### The shots, checked frame against frame
+
+The recipe in `safety/handoffs.md` at `0b3a493` gives round 19's times for the highlight's shots, not the overview's,
+which are shorter windows of the same chapters. So each overview shot is moved from round 16 by the **timeline
+offset**: the difference between its part's start in round 16's `out/longform.json` (this branch) and round 19's (at
+`0b3a493`). Nothing before the alloy route moved. Its chapters 1 and 2 are 107.4 s later (3,222 frames: mostly the
+safety batch's walk round and plans, added before them in rounds 17 and 18). Everything after the atomizer's turnaround is 19 frames later again,
+108.0333 s (3,241 frames): round 19 drew the turnaround's BN clip at 15 fps, and it came out 0.63 s longer than at round
+15's 20. Those are the offsets the recipe's own shots take too, except prep, which the recipe matched by its caption
+and puts 2.4 s early (3999.64 for the highlight's prep; the timeline offset gives 4002.03). The overview's prep takes
+the timeline offset.
+
+| # | In the cut | Round 19 | Round 16 (was) | Offset | Still diff; motion lag (frames), r | Against round 18: PSNR, sharpness |
+|---|---|---|---|---|---|---|
+| 1 | 0:00 | [2:35.6-2:46.4](https://youtu.be/IGm5YZ55c0I?t=155) | 155.6-166.4 | 0 | 13.65; 0, 0.961 | 34.7 dB, 0.94 |
+| 2 | 0:10 | [9:44.5-9:51.0](https://youtu.be/IGm5YZ55c0I?t=584), **new** | - | - | - | 37.3 dB, 0.95 |
+| 3 | 0:16 | [21:13](https://youtu.be/IGm5YZ55c0I?t=1273) | 1165.8-1173.0 | +107.4 | 5.00; 0, 1.000 | 38.8 dB, 0.96 |
+| 4 | 0:23 | [30:27](https://youtu.be/IGm5YZ55c0I?t=1827) | 1720.15-1725.65 | +107.4 | 6.44; 0, 0.997 | 39.0 dB, 0.97 |
+| 5 | 0:28 | [49:29](https://youtu.be/IGm5YZ55c0I?t=2969) | 2861.0-2866.0 | +108.03 | 1.52; 0, 1.000 | 40.4 dB, 0.95 |
+| 6 | 0:32 | [52:36](https://youtu.be/IGm5YZ55c0I?t=3156) | 3048.5-3054.5 | +108.03 | 3.85; 0, 0.981 | 42.2 dB, 0.94 |
+| 7 | 0:39 | [54:12](https://youtu.be/IGm5YZ55c0I?t=3252) | 3144.0-3151.0 | +108.03 | 1.35; 0, 1.000 | 40.3 dB, 0.97 |
+| 8 | 0:46 | [1:01:53](https://youtu.be/IGm5YZ55c0I?t=3713) | 3605.5-3612.5 | +108.03 | 2.60; 0, 0.999 | 40.1 dB, 0.96 |
+| 9 | 0:52 | [1:06:42](https://youtu.be/IGm5YZ55c0I?t=4002) | 3894.0-3901.0 | +108.03 | 3.40; 0, 1.000 | 39.7 dB, 0.97 |
+| 10 | 0:58 | [1:09:04](https://youtu.be/IGm5YZ55c0I?t=4144) | 4036.0-4043.0 | +108.03 | 2.31; 0, 1.000 | 39.3 dB, 0.96 |
+| 11 | 1:05 | the 30 Nov render, 0-11.2 s | | | | |
+
+- **`framecheck`** (`highlight.py`'s, run on these shots): all nine cut shots line up with round 16's at a motion lag
+  of 0 frames. The still differences are what round 17 and 18 drew: the batch's props (the opening's floor; a Class D
+  post beside charge, atomize and prep), and print's recoater in a slightly different place in round 18's render
+  (r 0.981).
+- **The first pass used 108.03 s, and the late shots came out one frame early.** The motion lag was +1 frame and each of
+  round 16's stills matched best one frame later. 108.03 s is a tenth of a frame short of 3,241 frames, and a window
+  starts on the first frame at or after its start, so the windows began a frame early. The six late shots now carry
+  four decimals (2969.0333 and so on), and every lag is 0.
+- **Round 19 has round 18's frames for every one of these shots.** Round 19 drew again only the turnaround, floor
+  cleaning, the machining cell and the finale; everything here it cut back out of round 18's video (`notes/round19.md`
+  § 5). `samecheck` lines each shot up with round 18's (lag 0 for all ten) and compares eight full frames per shot:
+  34.7-42.2 dB, with round 19's 3-7 % less sharp by the mean Laplacian, from its one more encode. Round 18's video
+  would give the same pictures a little sharper; the cut takes round 19's, as asked, and links round 19's long-form.
+- **`bandscan`:** every band covers the long-form's own (rules at 596, 620, 644 or 668, each at least 2 px below its
+  `band_top`).
+
+### The safety shot
+
+The walk round the batch (round 17's render, cut back out of round 18's video) is 9:43.23-10:50.83 in round 19's
+long-form. It opens on the whole floor from above, and the camera holds there from the cut at 583.2 until 591.47, when
+it starts its flight to exit W and the top label changes to "Exit W, the main entrance (#477)" (measured frame by frame:
+the camera holds still in between). Shot 2 is 584.5-591.0 (6.5 s) of that hold, its still at 588.0: the gas bank, the Class D
+posts and kit boards, the chemical cabinets, the exits' hatched floor and the visitor bay's stanchions. It ends before
+the flight, so the shot has no PR number on screen, and the band names it plainly: **Safety** · exits, gas cylinders,
+extinguishers and chemical cabinets, placed around the floor. The layout still (10:50.83) is a plan full of figures,
+so it was left out, as in the highlight.
+
+It comes straight after the opening fly-through, two views of the whole lab in a row, and shares its chapter.
+
+### YouTube's chapters
+
+YouTube's documented rule is that every chapter must be at least 10 s. The stations are 5-7 s each, so a chapter is a
+pair of shots, and `build` refuses a cut with a chapter under 10 s between its whole-second stamps:
+
+| Chapter | Shots | Length |
+|---|---|---|
+| 0:00 The vertical cloud lab and its safety layout | the opening, safety | 16 s |
+| 0:16 Charge and atomize | 3, 4 | 12 s |
+| 0:28 Sieve and print | 5, 6 | 11 s |
+| 0:39 Powder checks, machining and tensile | 7, 8 | 13 s |
+| 0:52 Sample prep and characterization | 9, 10 | 13 s |
+| 1:05 The whole lab at speed | 11 and the end card | 15 s |
+
+The uploaded video's watch page has all six (its `chapterRenderer` entries, read through the CubXL Pi on 2026-12-02).
+
+**A correction to the 30 November reply.** It said YouTube wouldn't make chapters of the 2026-11-30 overview's
+timestamps, since most were 5-7 s apart. Its watch page, read the same way on 2026-12-02, has all nine as chapters, five
+of them under 10 s. So YouTube doesn't drop every chapter when one is short, at least not now. This edition meets the
+documented minimum anyway. The highlight's 2026-12-01 notes make the same assumption (below); its chapters are all 11 s
+or more, so nothing there changes.
+
+### The highlight
+
+Not recut, as asked. Round 19's notes (`notes/round19.md` at `0b3a493`) list no error in a frame the 2026-12-01
+highlight uses. Round 19 drew three of its shots again with the lab's props (the plate swap, floor cleaning and the
+finale) and moved everything after the turnaround 0.63 s later; round 18's frames of those shots aren't wrong, just
+without the props. One slip it fixed in code is in both cuts: the machining cell's AirGradient hung 100 mm above its
+fence's top rail in every scene that drew it, the walk round included (the highlight's shot 12 and this overview's
+shot 2). From above, at the walk round's distance, it doesn't show.
+
+### Not done
+
+- **The closing shot is still the 30 November render, without the batch's props.** It was drawn from this branch's
+  scene, which is round 16's (`setup_lab.build`). The props arrived in round 17 through `point_of_use.floor_meshes` on
+  #318's branch. Drawing them in means merging that branch into this one, rendering again and re-running the collision
+  audit with the props as obstacles.
+- **Wv_pjhXhscs and -TYKu-9WcVo are still unlisted.** Making them private takes `@claude-youtube` or YouTube Studio.
+- **The stills carry at least two YouTube encodes** (round 18's, then round 19's; the opening, round 17's render, three),
+  not fresh renders.
+
+### Rebuilding it
+
+```bash
+cd vertical-lab
+ssh -D 127.0.0.1:1080 -N -f "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME"   # or any lab Pi this run can reach
+pip install "yt-dlp[default]"                                         # node is the JS runtime here
+python3 highlight_overview.py fetch --was --same   # round 19's windows, round 16's and round 18's; the walk round
+python3 highlight_overview.py framecheck           # check/framecheck.json and its sheet
+python3 highlight_overview.py samecheck            # check/samecheck.json
+python3 highlight_overview.py walk                 # the walk round at 2 fps, to choose the safety shot
+python3 highlight_overview.py bandscan             # each band_top should cover the long-form's band
+python3 highlight_overview.py build                # out/highlight/2026-12-02-overview/; refuses a chapter under 10 s
+python3 highlight_overview.py upload               # unlisted; refuses a file already uploaded
+```
+
+The closing shot is read from `out/highlight/2026-11-30-overview/speed_render.mp4`.
+
 ## The 2026-11-30 overview: what the lab is, in 74 seconds
+
+Superseded by the 2026-12-02 overview (above), the same cut from round 19's long-form with a safety shot. Its script is
+[`highlight_overview.py` at c942b60](https://github.com/vertical-cloud-lab/byu-vcl/blob/c942b60/vertical-lab/highlight_overview.py).
 
 Asked for on PR #390 (2026-11-30): "Cut a short, overview-only version of the vertical lab highlight: 60 to 90 seconds
 that shows what the lab is, not the latest progress. Keep: an establishing shot of the whole lab ..., a quick pass
