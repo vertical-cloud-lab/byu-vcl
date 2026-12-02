@@ -123,8 +123,8 @@ fx('Light switch by the entrance', kind='wallSign', opts=dict(w=0.08, h=0.12, co
 fx('Disconnect switch 1 (atomizer supply)', kind='disconnect', x=5.33, y=0.08, elev=1.33, facing='down')   # t0209_B: x 5.19-5.57, h 1.33-1.90
 fx('Disconnect switch 2', kind='disconnect', x=5.62, y=0.08, elev=1.4, facing='down', opts=dict(w=0.26, h=0.34))
 fx('Coat-hook rail by the entrance', kind='hook', opts=dict(n=3, w=0.45), x=2.88, y=L - 0.012, elev=1.62, facing='up')
-fx('LED strip, enclosure ceiling (1)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=3.4 * F, elev=2.69)
-fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=6.9 * F, elev=2.69)
+fx('LED strip, enclosure ceiling (1)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=3.4 * F, elev=3.15)
+fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=6.9 * F, elev=3.15)
 
 # ============================================================================ 1. the atomizer enclosure
 g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), 9 ft tall, two clear strip doors',
@@ -207,8 +207,8 @@ for u, v, nm, spec in [
 on(g, t2, 0.3, 0.05, 'White bucket under table 2', elev=0, kind='bucket', opts=dict(d=0.28, h=0.36, body='#f4f4f2', lid='#f2c230'), ev='t0401_B')
 add(g, 'Purple office chair', kind='officeChair', opts=dict(seat='#6b2a6a', back='#6b2a6a'), x=3.3 * F, y=7.0 * F, rot=200, ev='t0389_B, t0393_B')
 add(g, 'Black drafting stool holding the power strip', kind='stool', x=13.3 * F + DX, y=9.6 * F, src='tour', ev='#288 photos')
-add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=dict(w=0.81, d=0.43, h=0.47, rods=0.5), x=10.8 * F + DX, y=2.4 * F, elev=2.84, src='tour', est=True, ev='w02MRlZhpNk thumbnail')
-add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F + DX, y=9.85 * F, elev=2.59, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
+add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=dict(w=0.81, d=0.43, h=0.47, rods=0.5), x=10.8 * F + DX, y=2.4 * F, elev=3.3, src='tour', est=True, ev='w02MRlZhpNk thumbnail')
+add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F + DX, y=9.85 * F, elev=3.05, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
 
 # ============================================================================ 2. the PiPER corner
 g = group('piper', 'The PiPER corner', 'Arm cell on its pine table, the H2D, and the AprilTag bench', cam=[4.7, 2.9, 4.9], at=[1.3, 0.85, 4.45], fov=50, drift=-10)
@@ -417,8 +417,7 @@ for surf, u, v, nm, spec in [
     (b2, 0.05, 0.25, 'Blue printed disc', dict(kind='printedPart', opts=dict(w=0.12, h=0.03, color='#2f6fe0', kind='disc'))),
     (b2, 0.02, 0.22, 'Blue printed gripper', dict(kind='printedPart', opts=dict(w=0.12, d=0.08, h=0.07, color='#2f6fe0', kind='gripper'))),
     (b2, -0.18, 0.28, 'Blue printed bracket', dict(kind='printedPart', opts=dict(w=0.05, d=0.05, h=0.08, color='#2f6fe0'))),
-    (b2, -0.05, -0.18, 'Digital bench scale', dict(kind='benchScale', opts=dict(w=0.3, d=0.33, h=0.1))),
-    (b1, 0.25, 0.22, 'Carton (FRAGILE)', B(0.3, 0.24, 0.2, label='#c0262d')),
+    (b1, 0.25, 0.22, 'Open carton (FRAGILE)', B(0.3, 0.24, 0.2, open=True, label='#c0262d')),   # open, tubes inside: t0076_B, t0141_A
     (b1, -0.1, 0.2, 'Carton with hazard label', B(0.24, 0.2, 0.22, open=True, label='#f4f4f2')),
     (b1, 0.45, 0.22, 'Amazon paper mailer', dict(kind='bag', opts=dict(w=0.3, d=0.22, h=0.06, color='#b68a58', opacity=1))),
 ]:
@@ -460,20 +459,27 @@ g = group('island', 'The island', 'Two black-top benches either side of a raised
 # about (5.07, 4.08), so the shelf runs north-south at x ~5.2; the walkers pass along its east side at x 6.3-6.7
 # (t0193-t0225). t0489_B's single-frame pose reads its north end further south, but that pose is the least reliable
 # (27 px against the SfM model). It was at x 4.6, y 6.45 before.
+# The black-top bench with the vise is a separate table east of the island, with floor between them, not a second
+# bench against the shelf: rays from t0169_B, t0189_B and t0191_B (all three posed by the joint SfM model) put its west
+# edge at x 5.93-6.00, its wood-trimmed east edge at x 6.45-6.55, its vise end at y 4.68-4.75 and its south end near
+# y 6.05, while the raised shelf's east edge lands at x 5.30-5.39 (1.03 m high). The orange pouch on it lands at
+# (6.08, 5.52) in both t0169_B and t0189_B, the label printer at (6.27, 5.05) in both t0189_B and t0191_B. In the gap
+# a black chair stands at (5.64, 5.96) (t0169_B, t0189_B) and the blue two-drawer cabinet north of it.
 isl = S(5.2, 4.95, 2.6, 1.52, 0.9, 'right')     # width along y; front = east
-add(g, 'Island: two black-top benches and a raised wood shelf', kind='islandBench', opts=dict(w=2.6, dB=0.6, dW=0.32), x=isl.x, y=isl.y, facing='right', label=True, est=True, ev='t0169_B, t0189_B, t0485_B')
-east = S(*isl.at(0, 0.46), 2.6, 0.6, 0.9, 'right')
+add(g, 'Island: a raised wood shelf and a black-top bench', kind='islandBench', opts=dict(w=2.6, dB=0.6, dW=0.32, sides=[-1]), x=isl.x, y=isl.y, facing='right', label=True, est=True, ev='t0169_B, t0189_B, t0485_B')
+east = S(6.25, 5.37, 1.4, 0.6, 0.9, 'right')    # u: north along the bench, v: east
+add(g, 'Black-top bench with the vise (east of the island)', kind='islandBench', opts=dict(w=1.4, dB=0.6, sides=[0], shelf=False), x=east.x, y=east.y, facing='right', ev='t0169_B, t0189_B, t0191_B')
 west = S(*isl.at(0, -0.46), 2.6, 0.6, 0.9, 'right')
 mid = S(*isl.at(0, 0), 2.6, 0.32, 1.03, 'right')
 for surf, u, v, nm, spec in [
-    (east, 1.12, -0.05, 'Bench vise (orange handle)', dict(kind='printedPart', opts=dict(w=0.22, d=0.14, h=0.16, color='#6b7076'))),
-    (east, 0.75, 0.05, 'Label printer (white)', dict(kind='printedPart', opts=dict(w=0.18, d=0.08, h=0.05, color='#f4f4f2'))),
-    (east, 0.85, -0.18, 'Scissors', dict(kind='tool', opts=dict(kind='scissors', color='#e8772e', l=0.18))),
-    (east, 0.45, 0.1, 'Blue printed fixture', dict(kind='printedPart', opts=dict(w=0.12, d=0.08, h=0.1, color='#2f6fe0', kind='gripper'))),
-    (east, 0.25, -0.12, 'Blue printed part', dict(kind='printedPart', opts=dict(w=0.08, d=0.06, h=0.04, color='#2f6fe0'))),
-    (east, 0.1, 0.12, 'Foil bags', dict(kind='bag', opts=dict(w=0.2, d=0.15, h=0.03, color='#c5cad0', opacity=1))),
-    (east, -0.15, -0.05, 'Orange pouch', dict(kind='bag', opts=dict(w=0.1, d=0.07, h=0.02, color='#e8772e', opacity=1))),
-    (east, -0.5, 0.15, 'Black parts box', B(0.12, 0.08, 0.04, '#1f2226')),
+    (east, 0.6, 0.12, 'Bench vise (orange handle)', dict(kind='printedPart', opts=dict(w=0.22, d=0.14, h=0.16, color='#6b7076'))),
+    (east, 0.32, 0.02, 'Label printer (white)', dict(kind='printedPart', opts=dict(w=0.18, d=0.08, h=0.05, color='#f4f4f2'))),
+    (east, 0.42, 0.2, 'Scissors', dict(kind='tool', opts=dict(kind='scissors', color='#e8772e', l=0.18))),
+    (east, 0.17, -0.1, 'Blue printed fixture', dict(kind='printedPart', opts=dict(w=0.12, d=0.08, h=0.1, color='#2f6fe0', kind='gripper'))),
+    (east, 0.03, -0.2, 'Blue printed part', dict(kind='printedPart', opts=dict(w=0.08, d=0.06, h=0.04, color='#2f6fe0'))),
+    (east, 0.25, -0.2, 'Foil bags', dict(kind='bag', opts=dict(w=0.2, d=0.15, h=0.03, color='#c5cad0', opacity=1))),
+    (east, -0.15, -0.17, 'Orange pouch', dict(kind='bag', opts=dict(w=0.1, d=0.07, h=0.02, color='#e8772e', opacity=1))),
+    (east, -0.3, 0.1, 'Black parts box', B(0.12, 0.08, 0.04, '#1f2226')),
     (west, 0.9, 0.05, 'Blue plastic case', dict(kind='caseBox', opts=dict(w=0.32, d=0.24, h=0.11, color='#2f6fbf'))),
     (west, 0.45, -0.1, 'Blue printed spiral', dict(kind='printedPart', opts=dict(w=0.1, h=0.04, color='#2f6fe0', kind='disc'))),
     (west, 0.1, 0.1, 'Sheet-metal tray of rods', dict(kind='box', opts=dict(w=0.2, d=0.16, h=0.12, color='#b9bec3', open=True))),
@@ -486,23 +492,21 @@ for surf, u, v, nm, spec in [
     (mid, 0.15, 0.0, 'Papers', dict(kind='sheet', opts=dict(w=0.28, d=0.36, n=3))),
     (mid, -0.25, 0.0, 'Papers 2', dict(kind='sheet', opts=dict(w=0.26, d=0.33, n=2, color='#f4efe1'))),
     (mid, -0.65, 0.0, 'Manila folder', dict(kind='sheet', opts=dict(w=0.3, d=0.23, color='#e9d9a6'))),
-    (mid, -1.1, 0.0, 'Carton on the raised shelf', B(0.3, 0.26, 0.24, open=True)),
 ]:
     on(g, surf, u, v, nm, ev='t0169_B, t0189_B, t0485_B', **spec)
 for u, e, nm, spec in [(0.8, 0.07, 'Carton under the raised shelf', B(0.4, 0.28, 0.3)), (0.0, 0.07, 'Carton under the raised shelf 2', B(0.36, 0.28, 0.28)),
-                       (-0.7, 0.52, 'Box of supplies', B(0.3, 0.26, 0.2, '#f4f4f2')), (0.5, 0.52, 'Poly bags (under the shelf)', dict(kind='bag', opts=dict(w=0.3, d=0.25, h=0.12)))]:
+                       (0.92, 0.52, 'Box of supplies', B(0.3, 0.26, 0.2, '#f4f4f2')), (0.5, 0.52, 'Poly bags (under the shelf)', dict(kind='bag', opts=dict(w=0.3, d=0.25, h=0.12)))]:
     on(g, mid, u, 0.0, nm, elev=e, ev='t0169_B, t0485_B', **spec)
-nx, ny = isl.at(1.2, 1.0)
-add(g, 'Blue two-drawer cabinet with a black glove bag', kind='fileCabinet', opts=dict(w=0.38, d=0.45, h=0.72), x=nx, y=ny, facing='left', ev='t0169_B, t0477_B')
-add(g, 'Black glove bag on the blue cabinet', kind='bag', opts=dict(w=0.22, d=0.16, h=0.07, color='#1f2226', opacity=1), x=nx, y=ny, elev=0.72, ev='t0477_B')
-cx2, cy2 = isl.at(1.2, 1.45)
-add(g, 'Carton of blue printed parts (floor)', **B(0.35, 0.3, 0.2, open=True), x=cx2, y=cy2, rot=-15, ev='t0477_B')
-dx_, dy_ = isl.at(1.0, 0.46)
-add(g, 'Black drawer cabinet under the vise end', kind='fileCabinet', opts=dict(w=0.45, d=0.5, h=0.78, color='#2a2d31', n=4), x=dx_, y=dy_, facing='right', ev='t0189_B')
+# the cabinet's top lands 0.86-0.93 m high if it stands in the gap (rays from t0169_B and t0189_B), and the bench hides its
+# lower half from both; t0477_B looks down at its drawer front with the bench behind it
+add(g, 'Blue two-drawer cabinet with a black glove bag', kind='fileCabinet', opts=dict(w=0.38, d=0.45, h=0.86), x=5.62, y=4.88, facing='down', ev='t0169_B, t0189_B, t0477_B')
+add(g, 'Black glove bag on the blue cabinet', kind='bag', opts=dict(w=0.22, d=0.16, h=0.07, color='#1f2226', opacity=1), x=5.62, y=4.88, elev=0.86, ev='t0169_B, t0477_B')
+add(g, 'Carton of blue printed parts (floor)', **B(0.35, 0.3, 0.2, open=True), x=5.68, y=4.36, rot=-15, ev='t0477_B')
+# below the vise: its drawers face east under the bench's north end (t0189_B; t0181_B from close by)
+add(g, 'Black drawer cabinet under the vise end', kind='fileCabinet', opts=dict(w=0.45, d=0.5, h=0.78, color='#2a2d31', n=4), x=6.25, y=4.95, facing='right', ev='t0181_B, t0189_B')
+add(g, 'Black mesh office chair (between the island and the bench)', kind='officeChair', opts=dict(mesh=True), x=5.62, y=6.06, rot=200, ev='t0169_B, t0189_B')
+add(g, 'Black lab stool with foot ring (bench, south end)', kind='labStool', opts=dict(back='pad'), x=6.3, y=6.3, ev='t0181_B')
 for nm, (u, v), kind, opts, r in [
-    ('Black mesh office chair (island, south end)', (-1.55, 0.1), 'officeChair', dict(mesh=True), 180),
-    ('Black office chair (island, east)', (-0.3, 1.05), 'officeChair', {}, 90),
-    ('Black lab stool with foot ring (island, east)', (0.6, 1.0), 'labStool', dict(back='pad'), 0),
     ('Black lab stool with foot ring (island, west)', (-0.2, -1.0), 'labStool', dict(back='pad'), 0),
     ('Grey office chair (island, west)', (0.7, -1.05), 'officeChair', dict(seat='#5b6168', back='#5b6168', arms=False), -90),
 ]:
@@ -561,7 +565,7 @@ SHORT = {
     'Opentrons OT-2 (blacked out with cardboard)': 'OT-2', 'Monitor (facing the room)': 'Lab PCs',
     'CubXL liquid handler (PROVerXL 4030 frame)': 'CubXL', 'EZstat Pro potentiostat': 'EZstat Pro',
     'Black-top bench on wood open shelves (1)': 'Whiteboard benches', 'Bambu Lab A1 mini (on the whiteboard bench)': 'A1 mini (2nd)',
-    'Yellow Class D extinguisher': 'Class D extinguisher', 'Island: two black-top benches and a raised wood shelf': 'Island',
+    'Yellow Class D extinguisher': 'Class D extinguisher', 'Island: a raised wood shelf and a black-top bench': 'Island',
     'Atomizer enclosure, 14 × 10.3 × 9 ft': 'Atomizer enclosure',
 }
 

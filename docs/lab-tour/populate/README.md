@@ -4,7 +4,7 @@
 
 [`populate.mp4`](populate.mp4) (89 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
 built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
-of 30 November shows: **313 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
+of 30 November shows: **310 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
 photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
 from: <b>blue</b> for CAD that already existed (the lab's repos or the vendor's), <b>green</b> for a model made for
 this pass. The counter at the top right keeps the tally.
@@ -12,14 +12,20 @@ this pass. The counter at the top right keeps the tally.
 | File | What |
 | --- | --- |
 | [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 8 fps) |
-| [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four walk frames beside the model from about the same spot |
+| [`walk_compare.mp4`](walk_compare.mp4) ([`walk_compare.py`](walk_compare.py)) | Every walk frame that has a solved camera pose, beside the model rendered from that same pose, with the model's edges drawn over the frame and the camera on the plan |
+| [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four of them as a still |
+| [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 173 frames |
+| [`register.py`](register.py), [`landmarks.json`](landmarks.json) → [`poses.json`](poses.json) | Single-frame poses from features of known position (door frames, jambs, counter edges); the same landmarks anchor `sfm_align.py` |
+| [`posecheck.mjs`](posecheck.mjs) | Renders the finished room from any solved pose, at that phone's focal length |
+| [`phototex.py`](phototex.py) → [`tex/whiteboard_right.jpg`](tex/whiteboard_right.jpg) | The whiteboard's photo texture, rectified from three walk frames |
 | [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
-| [`assets.png`](assets.png) | One tile for each of the 88 kinds of asset behind the 313 objects, with its source |
+| [`assets.png`](assets.png) | One tile for each kind of asset behind the 310 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
-| [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`assets.js`](../scene/assets.js) | The scene and the new parametric models |
+| [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`tex.js`](../scene/tex.js) | The scene, and its procedural, seeded textures (painted block, sealed concrete, oak, epoxy, galvanized sheet); soft shadows and ambient occlusion (`?ao=0` turns it off) |
+| [`assets_room.js`](../scene/assets_room.js), [`assets_furniture.js`](../scene/assets_furniture.js), [`assets_equipment.js`](../scene/assets_equipment.js), [`assets_clutter.js`](../scene/assets_clutter.js), [`assets.js`](../scene/assets.js) | The parametric models: built-ins, furniture, instruments, clutter, and the first set. [`asset_preview.html`](../scene/asset_preview.html) shows one module's models side by side |
 | [`gallery.html`](gallery.html), [`shoot.mjs`](shoot.mjs), [`views.mjs`](views.mjs), [`preview.mjs`](preview.mjs) | Small tools: preview GLBs side by side, screenshot a page, stills from any camera, a contact sheet of the animation |
 
 ![The finished room](full.png)
@@ -28,22 +34,24 @@ this pass. The counter at the top right keeps the tally.
 
 ![Walk frames beside the model](compare.jpg)
 
-*Left: the walk. Right: the model from about the same spot, placed by hand (the walk's own camera poses are too distorted to
-reuse, see below). Differences that remain: the model's atomizer is the lab-models envelope with a stainless housing
-added, and the cartons and bags are boxes and pillows of the right size and colour.*
+*Left: the walk frame, undistorted. Right: the model rendered from that frame's solved camera pose, at the phone's
+focal length (see [Camera poses from the walk](#camera-poses-from-the-walk)), so this checks positions rather than an
+eye-matched view. [`walk_compare.mp4`](walk_compare.mp4) does the same for every posed frame. Differences that
+remain: the cartons and bags are boxes and pillows of the right size and colour, and the clutter is in the right
+place on each surface rather than item for item.*
 
 ## The assets
 
 | Area | Objects | From existing CAD | What's there |
 | --- | --- | --- | --- |
-| The atomizer enclosure | 68 | 7 | The rePowder, three gas cylinders, the ATEX vacuum, the heat exchanger with the AirGradient on it, the consumables desk and its cartons, the prep table with the doser, balance and vials, a second work table, chairs, cabinet, bins |
-| The PiPER corner | 55 | 4 | The arm cell on its pine table (PiPER, A1 mini, AMS lite and the mock deck inside), the H2D and its bench, the AprilTag bench, two cabinets, the transformer |
+| The atomizer enclosure | 67 | 6 | The rePowder, three gas cylinders, the ATEX vacuum, the heat exchanger with the AirGradient on it, the consumables desk and its cartons, the prep table with the doser, balance and vials, a second work table, chairs, cabinet, bins |
+| The PiPER corner | 55 | 3 | The arm cell on its pine table (PiPER, A1 mini, AMS lite and the mock deck inside), the H2D and its bench, the AprilTag bench, two cabinets, the transformer |
 | By the entrance | 23 | 0 | The table with the analytical balance, the ladder, a pile of shipping cartons, coats, cardboard tubes, the 5-gallon jug |
-| The L-desk corner | 70 | 4 | The OT-2, the CubXL and EZstat Pro, the lab PCs, every bottle and box on the open shelves, the things on run A, chairs and stools |
-| In front of the whiteboard | 39 | 1 | Two black-top benches on open wood shelves, the second A1 mini, cartons, printed parts and everything on their shelves, the big bin, the Class D extinguisher |
-| The island | 38 | 0 | The double bench with its raised shelf, what's on both tops and under the shelf, the blue and black cabinets, chairs, stools, the cable ramp |
+| The L-desk corner | 70 | 3 | The OT-2, the CubXL and EZstat Pro, the lab PCs, every bottle and box on the open shelves, the things on run A, chairs and stools |
+| In front of the whiteboard | 38 | 1 | Two black-top benches on open wood shelves, the second A1 mini, cartons, printed parts and everything on their shelves, the big bin, the Class D extinguisher |
+| The island | 37 | 0 | The raised wood shelf and its bench, the separate bench with the vise, what's on them and under the shelf, the blue and black cabinets, a chair, stools, the cable ramp |
 | The sink counter | 20 | 0 | Tools, tape, wipes and a phone on the counter; the chair and two bins by door 154-2 |
-| **All** | **313** | **16** | plus 19 built-ins (counters, desks, shelves, whiteboards, the shutter, signs) |
+| **All** | **310** | **13** | plus 18 built-ins (counters, desks, shelves, whiteboards, the shutter, signs) |
 
 ![Every kind of asset](assets.png)
 
@@ -53,18 +61,20 @@ CAD and mesh files, 3,272 of them distinct. The scene reuses these:
 
 | Object | Model | Source |
 | --- | --- | --- |
-| Opentrons OT-2 | Opentrons' reference model ("Detailed" STEP), tinted black for the cardboard blackout | [Opentrons/ot2](https://github.com/Opentrons/ot2), fetched at build time as [lab-models](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models) does |
 | AgileX PiPER | The robot-arms digital twin's link meshes (MuJoCo Menagerie, MIT), posed in the rest pose with the twin's own DH table ([`build_piper.py`](build_piper.py)) | [robot-arms](https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/Digital%20Twin/assets/piper) |
-| CubXL, both A1 minis, H2D, AMAZEMET rePowder | byu-vcl lab-models (PR #240): spec envelopes plus photos | [`lab-models/exports`](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports) |
+| CubXL, both A1 minis | byu-vcl lab-models (PR #240): spec envelopes plus photos | [`lab-models/exports`](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports) |
 | A&D HR-100A balance, two GL45 media bottles, four 20 mL vials | lab-models labware, from vendor drawings | [`lab-models/exports/labware`](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware) |
 | Powder doser | powder-doser's full assembly (auger, servos, mounting plate) | [powder-doser `cad/full-assembly`](https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly) |
 | AprilTag cube collar | robot-arms' printed tag cube, white and black parts | [robot-arms `AprilTags/Tag Cubes`](https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes/print) |
 
-37 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the enclosure,
-the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 260 are new parametric models in
-[`../scene/assets.js`](../scene/assets.js) (bottles, jugs, cartons, bags, tools, chairs, stools, benches, bins,
-cables, printed parts…). Each takes the size and colour of the one object it stands for, so no two cartons or
-bottles are the same asset unless they are the same in the room.
+The OT-2 (in its cardboard blackout), the H2D and the rePowder used to be those CAD files too. They are now built
+to the walk's frames at the CAD's envelope size, because the STEP approximations had the wrong colours and
+proportions. 37 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the
+enclosure, the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 260 are new parametric
+models (bottles, jugs, cartons with tape and labels, bags, tools, chairs, stools, benches, bins, cables, printed
+parts…) in the `assets_*.js` modules, textured with procedural wood grain, block, concrete, epoxy, galvanized sheet
+and fabric weaves. Each takes the size and colour of the one object it stands for, so no two cartons or bottles are
+the same asset unless they are the same in the room.
 
 Not reused, and why: the PiPER-cell **dome / hutch / shelf GLBs** in byu-vcl `robot-arm/enclosure/` are design
 options, not the cell as built (a PVC frame with canvas on a pine X-leg table); the labware that the walk doesn't
@@ -75,17 +85,31 @@ converts it (STEP with [cascadio](https://github.com/trimesh/cascadio), STL and 
 
 **The enclosure** (`MD.enclosure` in [`../scene/models.js`](../scene/models.js), shared with the lab-tour scene) is
 opaque galvanized sheet: panels about 2 ft wide with seams, galvanized trim round each doorway and corner, and transom
-panels over the doorways. Each strip door is a 4.3 × 7 ft opening at the free corner, hung with clear 8 in PVC strips at
-50% overlap from a bolted bar on the inside. It used to be see-through grey "glass" between dark posts, with 3.2 ft
-pale-blue strips. Seen from above, or looking in from outside, its two free faces are cut down to 1.1 m, like the
-room's walls, so that the inside shows.
+panels over the doorways. It is **5.2 × 3.14 m (17 × 10.3 ft) and at least 3.2 m tall**: the length is measured from
+door 154-2's frame, which t0209_B sees square-on, and leaves 0.85 m of block wall between the enclosure's face and that
+door, not the 14 ft of the plan sketch. The height is a lower bound: in t0218_B–t0221_B, whose poses put door
+154-2's head within 4 cm, the sink-side face's sheet runs on above 3.2 m with no top edge in view, so the 9 ft of the
+work order is too low (the model also raises the unmeasured ceiling to 4.2 m, since pipes on that wall show at
+3.3–4.1 m). **The strip door in the face toward the sink is at the wall end, not the corner:** 1.7 m wide, from
+0.55 to 2.25 m off the wall, with its head at 2.3 m (rays from the solved poses of t0217_B and t0219_B; door 154-2's
+frame lands within 1 cm in t0219_B). The other face's strip door is a 4.3 × 7 ft opening at the free corner. Both are
+hung with clear 8 in PVC strips at 50% overlap from a bolted bar on the inside. Seen from above, or looking in from
+outside, its two free faces are cut down to 1.1 m, like the room's walls, so that the inside shows.
 
 ![Walk frames, the old enclosure and the new one from about the same spots](enclosure_compare.jpg)
+
+*From 1 December, when the enclosure first became galvanized sheet; the "new" column still has the strip door at the
+corner and the 14 ft length. [`compare.jpg`](compare.jpg) and [`walk_compare.mp4`](walk_compare.mp4) show it as it
+is now.*
 
 ## Where everything is, and how sure
 
 - **The room and the documented stations** keep their places from [`../scene/lab.js`](../scene/lab.js): the
   Facilities plan, Gage's tape and the photo and camera-frame evidence listed in [`../README.md`](../README.md).
+- **Where the walk's solved camera poses reach, they decide** ([below](#camera-poses-from-the-walk)): the
+  enclosure's length and its sink-side strip door, the sink counter and the disconnect switches, the whiteboard's
+  size and height, run A's open shelves, the island and the bench with the vise, the CB158 whiteboard, the balance
+  table and the second A1 mini were all moved or resized to match rays from posed frames.
 - **What is on each bench, shelf and floor** comes from the walk. [`inventory.py`](inventory.py) places each object
   on the surface it stands on, at the place along it where the frames show it, so a bench that moves takes its
   contents with it. Every row names the frame(s) it was read from (`ev` in the JSON, `evidence` in the CSV).
@@ -94,14 +118,15 @@ room's walls, so that the inside shows.
   clicked in the corner's frames and lifted through each frame's depth; the map that puts them on the plan (residuals
   0.16–0.29 m) places the H2D bench, its left end just clear of the pillar, and the blue cabinet, the step stool and
   the bin beside it.
-- **Mapping whole stretches onto the plan didn't work.** Fitting each stretch's wall-height points to the plan's
-  walls, automatically or from clicked room corners, gave scales that disagreed with the known sizes below and walls
-  that met at 76–87° instead of 90° ([`walls2d.py`](walls2d.py) finds them). The stretches are bent, not just
-  scaled, so they are used locally, never as a whole.
-- **Accuracy.** Documented stations: as before. New furniture: about ±0.3 m. Small objects: about ±0.1 m along the
-  surface they sit on. Four positions are flagged `est` (≈ in the captions, dashed in the plan): the dehumidifier on
-  the roof, the transformer and the enclosure camera, which the walk doesn't show, and the island, whose east–west
-  position is only good to about ±0.6 m.
+- **Mapping the depth-fused stretches onto the plan didn't work.** Fitting each stretch's wall-height points to
+  the plan's walls, automatically or from clicked room corners, gave scales that disagreed with the known sizes below
+  and walls that met at 76–87° instead of 90° ([`walls2d.py`](walls2d.py) finds them). Those stretches are bent by the
+  per-frame depth, so they are used locally, never as a whole. Structure from motion of the frames themselves, pinned
+  to the plan by landmarks, does hold together (next section).
+- **Accuracy.** Where posed frames see a thing: about ±0.1 m within 2 m of the camera. Documented stations: as
+  before. Other furniture: about ±0.3 m. Small objects: about ±0.1 m along the surface they sit on. Four positions
+  are flagged `est` (≈ in the captions, dashed in the plan): the dehumidifier on the roof, the transformer and the
+  enclosure camera, which the walk doesn't show, and the island (see the caveat on t0488_B below).
 
 ### What the walk settled
 
@@ -116,15 +141,48 @@ room's walls, so that the inside shows.
 - **There are three gas cylinders** in the rack, not two; the third is maroon with a teal cap (t0293, t0309).
 - **A whiteboard on CB158's wall** ("Robot Arm Workflow"), above the white table with the analytical balance, by
   the entrance (t0169_B, t0503_B).
-- **The island runs north–south, with a raised wood shelf down its middle and a black-top bench on each side.**
-  t0485_B looks across it from the west, with the run A shelves and the page-right whiteboard behind it; t0169_B and
-  t0189_B look along it from the south-east, with the H2D, the PiPER cell and the enclosure ahead. The SPARC
-  regulator box sits at the shelf's north end in both, and a bench vise and a drawer cabinet at the north end of the
-  east bench. The earlier model had it east–west with the shelf on one side. A blue two-drawer cabinet with a bag of
-  gloves on it stands at its north-east corner, a second one in the PiPER corner.
-- **Between the enclosure and door 154-2** the frames show roughly 0.8–1 m of block wall: room for three disconnect
-  switches above two small bins (t0217, t0229, t0233). That fits open question 4's photos rather than the 1.8 m the
-  plan's door position leaves, but nothing in the walk measures it, so the model keeps the plan.
+- **The island runs north–south: a raised wood shelf with a black-top bench on its west side, and a separate
+  black-top bench with a vise about 0.6 m east of the shelf.** t0485_B looks across it from the west, with the run A
+  shelves and the page-right whiteboard behind it; t0169_B, t0189_B and t0191_B look along it from the south-east.
+  Rays from those three frames' solved poses put the vise bench at x 5.95–6.55 m, y 4.7–6.05 m (the orange pouch on
+  it lands at the same spot, (6.08, 5.52), from two of them), the shelf's east edge at x 5.35 m, and bare floor in
+  between, where a black mesh chair and the blue two-drawer cabinet with a bag of gloves on it stand. A drawer cabinet
+  sits under the vise end, the SPARC regulator box on the shelf's north end. Until 2 December the model had the vise
+  bench against the shelf.
+- **Between the enclosure and door 154-2 there is 0.85 m of block wall** (open question 4): t0209_B, registered to
+  door 154-2's frame and jambs (2.9 px), puts the enclosure's face at x 5.15–5.20 m, so the enclosure is 17 ft long,
+  not 14. The three disconnect switches hang above two small bins there (t0217, t0229, t0233).
+
+## Camera poses from the walk
+
+**One frame at a time** ([`register.py`](register.py)): in a frame that shows features of known plan position (door
+154-2's frame and jambs, door 154A's frame, counter edges, wall corners), the clicked pixels in
+[`landmarks.json`](landmarks.json) (points, or lines a pixel lies on) fix the camera by least squares, with two weak
+priors that hold for the walk: each phone held level (roll 0 ± 6°) at chest height (1.45 ± 0.3 m). t0209_B solves to
+2.9 px.
+
+**Whole stretches** ([`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py)): COLMAP (through pycolmap)
+reconstructs phone B's frames with its lens held at the calibrated values below. Each model it returns has its own
+scale and origin, so `sfm_align.py` fits one similarity transform (rotation, translation, scale) per model, minimising
+the landmarks' reprojection error in every frame of the model that sees them, plus the same height and roll priors
+over all its frames. A model whose landmarks are all in one or two frames can take two more constraints: the floor
+(the lowest layer of its points) and known planes (the marker strokes on the whiteboard lie on its wall).
+[`sfm_poses.json`](sfm_poses.json) holds 173 posed frames, all phone B:
+
+| Model | Frames | Walk time | What they see |
+| --- | --- | --- | --- |
+| `phone B`, piece 2 | t0060–t0082 (23) | 1:00–1:22 | Run A's shelves and the whiteboard; landmarks in t0068_B (1.2 px) plus the whiteboard plane. Its earlier frames, t0024–t0059, came out about 0.7 m off and are left out |
+| `phone B`, piece 0 | t0084–t0149 (66) | 1:24–2:29 | The two whiteboard benches, close up |
+| `joint` | t0150–t0230 and t0488–t0489 (76) | 2:30–3:50, 8:08 | The island, the bench with the vise, the sink counter, door 154-2 and the enclosure's sink-side face |
+| `phone B`, piece 10 | t0484–t0493 (8) | 8:04–8:13 | The whiteboard and run A from the island |
+
+[`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
+about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
+the camera on the plan.
+
+**What they don't cover:** phone A's frames, the PiPER corner and the inside of the enclosure have SfM pieces that
+were not pinned to the plan in this pass, and the entrance and run B (the OT-2, the CubXL, the PCs) have none. Those
+areas keep the placement from the frames described above.
 
 ## The phones' intrinsics, and how far the distances can be trusted
 
@@ -165,9 +223,10 @@ follows from the focal length alone (Z = f·W / w). Against it ([`knownsize.json
 | Main entrance door leaf, 0.914 m | t0013_B | 1.57 m | 2.18 m | 2.14 m (+36%) |
 
 So the lenses are not the limit. The monocular depth network is within 2% on two of the three (it is fooled by the
-flat door with a window on the third), but the walk's model, which scales each depth map to the drifting camera
-path, comes out 18–36% long. A sweep that held both focal lengths 8% shorter or longer didn't square the room's
-walls up either. That is why the model takes its distances from the plan and uses the walk for what is where.
+flat door with a window on the third), but the walk's depth-fused model, which scales each depth map to the drifting
+camera path, comes out 18–36% long. A sweep that held both focal lengths 8% shorter or longer didn't square the
+room's walls up either. That is why distances come from the plan and from the landmark-pinned poses above, not from
+the fused depth.
 
 **What would make the next walk measure the room directly:** a few printed AprilTags of known size (robot-arms
 already has a tag set) on the walls and benches before filming, so that every stretch carries its own scale; or
@@ -185,7 +244,7 @@ cd docs/lab-tour
 npm ci
 pip install cascadio trimesh pyyaml numpy && python populate/build_assets.py   # populate/assets/*.glb
 python populate/inventory.py                                                    # inventory.json, inventory.csv
-POP_FPS=24 node render.mjs populate     # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png (~45 min on 4 CPU cores)
+POP_FPS=24 node render.mjs populate     # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png (~50 min on 4 CPU cores)
 ```
 
 `scene/populate.html?mode=full` (or `empty`, `plan`, `lineup`) opens the scene in a browser.
@@ -201,13 +260,33 @@ python populate/fuse_stretch.py OUT --piece 0 --name corner --t0 134 --t1 159   
 python populate/corner_measure.py OUT
 python populate/knownsize.py OUT
 python populate/vp_focal.py OUT --per-phone 200
+
+# camera poses: structure from motion, then the fit to the plan (needs pycolmap, scipy, opencv)
+python populate/sfm_models.py OUT/images SFM/B phone B
+python populate/sfm_models.py OUT/images SFM/JB joint B:150-232,470-505
+python populate/register.py                                                  # single-frame poses -> poses.json
+SFM_OUT=SFM/a0 python populate/sfm_align.py SFM/B/sparse/0 SFM/B/sparse/10   # each writes sfm_poses.json;
+SFM_OUT=SFM/a1 python populate/sfm_align.py SFM/JB/sparse/0                  # merge them by hand
+FLOOR=1 PLANES='[{"axis":0,"value":7.858,"box":[[6.9,0.5,5.0],[8.3,2.5,7.0]]}]' \
+  SFM_OUT=SFM/a2 python populate/sfm_align.py SFM/B/sparse/2                  # keep t0060-t0082
+python populate/compare.py OUT/images                                        # compare.jpg
+BOXES=boxes.json node populate/still.mjs mode=plan plan.png                  # the plan's boxes, for the next line
+FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # walk_compare.mp4 (~15 min)
 ```
 
 ## Caveats
 
-- **Positions of the new furniture are estimates** from the frames and the plan, good to about ±0.3 m, except the
-  PiPER corner, which was measured. The walk's own model is too distorted (18–36% long, and bent along the walk) to
-  place things directly.
+- **Positions away from the posed stretches are estimates** from the frames and the plan, good to about ±0.3 m,
+  except the PiPER corner, which was measured. Within the posed stretches, rays from the solved poses place things to
+  about ±0.1 m near the camera.
+- **The posed models don't always agree with each other.** Piece 10's poses (t0484–t0493) fit the far wall but put
+  the island about 0.6–0.9 m too close to the camera, so they are used for the whiteboard and run A only. In the joint
+  model, t0488_B (8:08) sees a wood-topped table with an orange box, a blue cable coil and the SPARC box in front of
+  the whiteboard; from its pose that table would stand about 1.5 m east of where t0169_B and t0189_B (2:49–3:09) put
+  the island's shelf. Either that pose is off or the shelf's things were on another table by then; the model follows
+  the three frames that agree.
+- **The enclosure's height** (3.2 m) is a lower bound from frames that look up at its sink-side face without
+  reaching the top edge, and the ceiling (4.2 m) is a guess above the highest pipe in view.
 - **Small objects are representative, not exact.** A carton is a box of the right size and colour; a bag is a soft
   pillow; tools lie flat. What is inside closed cabinets, drawers and cartons isn't modelled.
 - **The first 20 s and the end of the walk** (the entrance, the desk corner) solve with the rest of the walk but

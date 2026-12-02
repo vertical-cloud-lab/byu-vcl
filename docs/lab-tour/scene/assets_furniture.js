@@ -691,10 +691,12 @@ export function cabinet({ w = 0.9, d = 0.45, h = 1.83, m = 'cabinetGrey', doors 
 
 // the island (t0169_B, t0181_B, t0189_B, t0485_B): a raised walnut shelf with a bolted black steel edge on black box
 // pedestals, and on each side a black-top bench with a wood edge band on dark steel panel ends
-export function islandBench({ w = 2.6, dB = 0.6, dW = 0.32, hB = 0.9, hW = 1.03 } = {}) {
+// sides: which black-top benches to build (-1 the local -z side, 1 the +z side, 0 one bench centred on the origin);
+// shelf: false leaves out the raised wood shelf, so { sides: [0], shelf: false } is a lone bench
+export function islandBench({ w = 2.6, dB = 0.6, dW = 0.32, hB = 0.9, hW = 1.03, sides = [-1, 1], shelf = true } = {}) {
   const g = new THREE.Group(), R = seeded('islandBench', arguments[0]);
   const edge = MAT.wood('#6a3d1c', 'walnut', 0.4), ep = MAT.epoxy('#2b2f35'), steel = MAT.paint('#2a2d31', 0.5), blk = MAT.paint('#17191c', 0.5);
-  for (const s of [-1, 1]) {
+  for (const s of sides) {
     const z = s * (dW / 2 + dB / 2);
     B(g, w, 0.038, dB, edge, 0, hB - 0.038, z, { r: 0.008, uv: GRAIN('x'), R });
     B(g, w - 0.05, 0.004, dB - 0.05, ep, 0, hB - 0.0025, z, { uv: { su: 0.8 }, R });
@@ -702,8 +704,9 @@ export function islandBench({ w = 2.6, dB = 0.6, dW = 0.32, hB = 0.9, hW = 1.03 
       B(g, 0.04, hB - 0.038, dB - 0.12, steel, sx * (w / 2 - 0.09), 0, z, { r: 0.004 });
       B(g, 0.07, 0.02, dB - 0.08, steel, sx * (w / 2 - 0.09), 0, z, { r: 0.004 });
     }
-    B(g, w - 0.22, 0.05, 0.03, steel, 0, hB - 0.09, z + s * (dB / 2 - 0.08), { r: 0.004 });
+    B(g, w - 0.22, 0.05, 0.03, steel, 0, hB - 0.09, z + (s || 1) * (dB / 2 - 0.08), { r: 0.004 });
   }
+  if (!shelf) return g;
   const wood = MAT.wood('#5a3618', 'walnut', 0.42);
   B(g, w + 0.04, 0.045, dW + 0.06, wood, 0, hW - 0.045, 0, { r: 0.006, uv: GRAIN('x'), R });
   for (const s of [-1, 1]) {

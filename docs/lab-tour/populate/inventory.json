@@ -544,7 +544,7 @@
    "group": "fixtures",
    "x": 2.134,
    "y": 1.036,
-   "elev": 2.69,
+   "elev": 3.15,
    "facing": "down",
    "rot": 0,
    "source": {
@@ -570,7 +570,7 @@
    "group": "fixtures",
    "x": 2.134,
    "y": 2.103,
-   "elev": 2.69,
+   "elev": 3.15,
    "facing": "down",
    "rot": 0,
    "source": {
@@ -2282,7 +2282,7 @@
    "group": "enclosure",
    "x": 4.225,
    "y": 0.732,
-   "elev": 2.84,
+   "elev": 3.3,
    "facing": "down",
    "rot": 0,
    "source": {
@@ -2308,7 +2308,7 @@
    "group": "enclosure",
    "x": 5.063,
    "y": 3.002,
-   "elev": 2.59,
+   "elev": 3.05,
    "facing": "down",
    "rot": -126,
    "source": {
@@ -6415,33 +6415,8 @@
    }
   },
   {
-   "id": "digital-bench-scale",
-   "name": "Digital bench scale",
-   "group": "board",
-   "x": 7.658,
-   "y": 6.22,
-   "elev": 0.91,
-   "facing": "left",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0077_A, t0081_A, t0117_A, t0141_A",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "benchScale",
-   "opts": {
-    "w": 0.3,
-    "d": 0.33,
-    "h": 0.1
-   }
-  },
-  {
-   "id": "carton--fragile",
-   "name": "Carton (FRAGILE)",
+   "id": "open-carton--fragile",
+   "name": "Open carton (FRAGILE)",
    "group": "board",
    "x": 7.258,
    "y": 5.37,
@@ -6463,6 +6438,7 @@
     "d": 0.24,
     "h": 0.2,
     "color": "#b68a58",
+    "open": true,
     "label": "#c0262d"
    }
   },
@@ -7085,8 +7061,8 @@
    "short": "Class D extinguisher"
   },
   {
-   "id": "island--two-black-top-benches-and-a-rais",
-   "name": "Island: two black-top benches and a raised wood shelf",
+   "id": "island--a-raised-wood-shelf-and-a-black-",
+   "name": "Island: a raised wood shelf and a black-top bench",
    "group": "island",
    "x": 5.2,
    "y": 4.95,
@@ -7106,16 +7082,47 @@
    "opts": {
     "w": 2.6,
     "dB": 0.6,
-    "dW": 0.32
+    "dW": 0.32,
+    "sides": [
+     -1
+    ]
    },
    "short": "Island"
+  },
+  {
+   "id": "black-top-bench-with-the-vise--east-of-t",
+   "name": "Black-top bench with the vise (east of the island)",
+   "group": "island",
+   "x": 6.25,
+   "y": 5.37,
+   "elev": 0.0,
+   "facing": "right",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0189_B, t0191_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "islandBench",
+   "opts": {
+    "w": 1.4,
+    "dB": 0.6,
+    "sides": [
+     0
+    ],
+    "shelf": false
+   }
   },
   {
    "id": "bench-vise--orange-handle",
    "name": "Bench vise (orange handle)",
    "group": "island",
-   "x": 5.61,
-   "y": 3.83,
+   "x": 6.37,
+   "y": 4.77,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7140,8 +7147,8 @@
    "id": "label-printer--white",
    "name": "Label printer (white)",
    "group": "island",
-   "x": 5.71,
-   "y": 4.2,
+   "x": 6.27,
+   "y": 5.05,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7166,8 +7173,8 @@
    "id": "scissors-2",
    "name": "Scissors",
    "group": "island",
-   "x": 5.48,
-   "y": 4.1,
+   "x": 6.45,
+   "y": 4.95,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7191,8 +7198,8 @@
    "id": "blue-printed-fixture",
    "name": "Blue printed fixture",
    "group": "island",
-   "x": 5.76,
-   "y": 4.5,
+   "x": 6.15,
+   "y": 5.2,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7218,8 +7225,8 @@
    "id": "blue-printed-part",
    "name": "Blue printed part",
    "group": "island",
-   "x": 5.54,
-   "y": 4.7,
+   "x": 6.05,
+   "y": 5.34,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7244,8 +7251,8 @@
    "id": "foil-bags",
    "name": "Foil bags",
    "group": "island",
-   "x": 5.78,
-   "y": 4.85,
+   "x": 6.05,
+   "y": 5.12,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7271,8 +7278,8 @@
    "id": "orange-pouch",
    "name": "Orange pouch",
    "group": "island",
-   "x": 5.61,
-   "y": 5.1,
+   "x": 6.08,
+   "y": 5.52,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7298,8 +7305,8 @@
    "id": "black-parts-box",
    "name": "Black parts box",
    "group": "island",
-   "x": 5.81,
-   "y": 5.45,
+   "x": 6.35,
+   "y": 5.67,
    "elev": 0.9,
    "facing": "right",
    "rot": 0,
@@ -7625,33 +7632,6 @@
    }
   },
   {
-   "id": "carton-on-the-raised-shelf",
-   "name": "Carton on the raised shelf",
-   "group": "island",
-   "x": 5.2,
-   "y": 6.05,
-   "elev": 1.03,
-   "facing": "right",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_B, t0189_B, t0485_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "box",
-   "opts": {
-    "w": 0.3,
-    "d": 0.26,
-    "h": 0.24,
-    "color": "#b68a58",
-    "open": true
-   }
-  },
-  {
    "id": "carton-under-the-raised-shelf",
    "name": "Carton under the raised shelf",
    "group": "island",
@@ -7708,7 +7688,7 @@
    "name": "Box of supplies",
    "group": "island",
    "x": 5.2,
-   "y": 5.65,
+   "y": 4.03,
    "elev": 0.52,
    "facing": "right",
    "rot": 0,
@@ -7758,34 +7738,9 @@
    "id": "blue-two-drawer-cabinet-with-a-black-glo",
    "name": "Blue two-drawer cabinet with a black glove bag",
    "group": "island",
-   "x": 6.2,
-   "y": 3.75,
+   "x": 5.62,
+   "y": 4.88,
    "elev": 0.0,
-   "facing": "left",
-   "rot": 0,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_B, t0477_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "fileCabinet",
-   "opts": {
-    "w": 0.38,
-    "d": 0.45,
-    "h": 0.72
-   }
-  },
-  {
-   "id": "black-glove-bag-on-the-blue-cabinet",
-   "name": "Black glove bag on the blue cabinet",
-   "group": "island",
-   "x": 6.2,
-   "y": 3.75,
-   "elev": 0.72,
    "facing": "down",
    "rot": 0,
    "source": {
@@ -7793,7 +7748,32 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0477_B",
+   "ev": "t0169_B, t0189_B, t0477_B",
+   "est": false,
+   "label": false,
+   "wall": false,
+   "kind": "fileCabinet",
+   "opts": {
+    "w": 0.38,
+    "d": 0.45,
+    "h": 0.86
+   }
+  },
+  {
+   "id": "black-glove-bag-on-the-blue-cabinet",
+   "name": "Black glove bag on the blue cabinet",
+   "group": "island",
+   "x": 5.62,
+   "y": 4.88,
+   "elev": 0.86,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
+   },
+   "ev": "t0169_B, t0477_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7810,8 +7790,8 @@
    "id": "carton-of-blue-printed-parts--floor",
    "name": "Carton of blue printed parts (floor)",
    "group": "island",
-   "x": 6.65,
-   "y": 3.75,
+   "x": 5.68,
+   "y": 4.36,
    "elev": 0.0,
    "facing": "down",
    "rot": -15,
@@ -7837,8 +7817,8 @@
    "id": "black-drawer-cabinet-under-the-vise-end",
    "name": "Black drawer cabinet under the vise end",
    "group": "island",
-   "x": 5.66,
-   "y": 3.95,
+   "x": 6.25,
+   "y": 4.95,
    "elev": 0.0,
    "facing": "right",
    "rot": 0,
@@ -7847,7 +7827,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0189_B",
+   "ev": "t0181_B, t0189_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7861,20 +7841,20 @@
    }
   },
   {
-   "id": "black-mesh-office-chair--island--south-e",
-   "name": "Black mesh office chair (island, south end)",
+   "id": "black-mesh-office-chair--between-the-isl",
+   "name": "Black mesh office chair (between the island and the bench)",
    "group": "island",
-   "x": 5.3,
-   "y": 6.5,
+   "x": 5.62,
+   "y": 6.06,
    "elev": 0.0,
    "facing": "down",
-   "rot": 180,
+   "rot": 200,
    "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
+   "ev": "t0169_B, t0189_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7884,31 +7864,11 @@
    }
   },
   {
-   "id": "black-office-chair--island--east",
-   "name": "Black office chair (island, east)",
+   "id": "black-lab-stool-with-foot-ring--bench--s",
+   "name": "Black lab stool with foot ring (bench, south end)",
    "group": "island",
-   "x": 6.25,
-   "y": 5.25,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 90,
-   "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
-   },
-   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
-   "est": false,
-   "label": false,
-   "wall": false,
-   "kind": "officeChair"
-  },
-  {
-   "id": "black-lab-stool-with-foot-ring--island--",
-   "name": "Black lab stool with foot ring (island, east)",
-   "group": "island",
-   "x": 6.2,
-   "y": 4.35,
+   "x": 6.3,
+   "y": 6.3,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -7917,7 +7877,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0169_B, t0181_B, t0473_A, t0485_B",
+   "ev": "t0181_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -7927,7 +7887,7 @@
    }
   },
   {
-   "id": "black-lab-stool-with-foot-ring--island---2",
+   "id": "black-lab-stool-with-foot-ring--island--",
    "name": "Black lab stool with foot ring (island, west)",
    "group": "island",
    "x": 4.2,

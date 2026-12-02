@@ -10,13 +10,15 @@ const F = (v) => v * 0.3048;
 
 const W = F(25.78), L = F(31.38);           // interior, Facilities plan (cb154-annotated.pdf)
 const X158 = F(8.53), Y158 = F(18.08);      // closet CB158 (not the lab): plan width + Gage's 160 in
-// 5.2 x 3.14 x 2.74 m. The length is measured, not the 14 ft of the plan sketch (#31): walk frame t0209_B sees door
+// 5.2 x 3.14 x 3.2 m. The length is measured, not the 14 ft of the plan sketch (#31): walk frame t0209_B sees door
 // 154-2 square-on, and with that door's frame as the scale the enclosure's face toward the sink meets the wall at
 // x = 5.15-5.20 m, leaving 0.85 m of block wall before the door (populate/register.py, populate/poses.json).
-// Width 10.3 ft as before; height 9 ft from the Apr 30 work order and a Jun 18 build photo.
-const BOOTH = { x1: 5.2, y1: F(10.3), h: 2.74 };
+// Width 10.3 ft as before. Height 3.2 m, not the 9 ft of the Apr 30 work order: from t0218_B-t0221_B (posed by the
+// joint SfM model; door 154-2's head lands within 4 cm) the sink-side face's galvanized sheet runs on above 3.2 m
+// with no top edge in view, while a pipe on the wall above its corner shows at about 3.8 m. 3.2 m is the lower bound.
+const BOOTH = { x1: 5.2, y1: F(10.3), h: 3.2 };
 const DESK_H = 0.9;                         // built-in wood desk: about 4.5 block courses (Feb 4 photos, byu-vcl#7)
-const ROOM_H = 3.4;                         // ceiling NOT measured: at least ~11 ft, since a 9 ft booth has a dehumidifier hung above it
+const ROOM_H = 4.2;                         // ceiling NOT measured: pipes on the page-top wall show at 3.3-4.1 m (t0220_B, t0221_B)
 const RUN_A = 0.8;                          // run A's depth, 800 mm (jss265, robot-arms#2)
 
 export const AREAS = {
@@ -55,9 +57,9 @@ export const ROOM = {
 };
 
 // Galvanized sheet-steel panels about 2 ft wide on the two free faces, a galvanized ceiling, and a clear PVC strip
-// curtain in each free face. Both doorways are at the free corner with 0.9 ft of steel on each face between them
-// (#288 photo, the walk's 1:33-1:35 from inside). Each is about 4.3 x 7 ft, two panels wide with two transom panels
-// over it (Jun 18 build photo, digital-alloy-lab#142; the walk at 1:13 from outside).
+// curtain in each free face. The page-bottom face's doorway is at the free corner with 0.9 ft of steel beside it
+// (#288 photo, the walk's 1:33-1:35 from inside), about 4.3 x 7 ft, two panels wide with two transom panels over it
+// (Jun 18 build photo, digital-alloy-lab#142; the walk at 1:13 from outside). The other face's is at the wall end.
 const DOOR_W = F(4.3), DOOR_H = F(7), CORNER = F(0.9);
 export const ENCLOSURE = {
   h: BOOTH.h,

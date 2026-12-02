@@ -14,7 +14,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 | [`render.mjs`](render.mjs) | Renders all of them with headless Chrome |
 | [`recon_tour.mp4`](recon_tour.mp4), [`recon_tour.gif`](recon_tour.gif), [`recon_overview.png`](recon_overview.png), [`recon_plan.png`](recon_plan.png) | **The real room**, rebuilt as a point cloud from the two-phone walk of 30 November ([`recon/`](recon/README.md)). The fly-through follows the walk at 8× with both phones' frames inset. [`scene/recon.js`](scene/recon.js) draws it |
 | [`take2/`](take2/README.md) | **The second walk**, filmed the same day (right `ThrgsDuzFO0`, left `TAVhYo-cam0`) and rebuilt on its own. [`take2/tour.mp4`](take2/tour.mp4) (55 s) follows that walk as a smooth fused mesh with no empty pixels, including the PiPER cell and the 3D printers, then orbits that corner. [`take2/compare.jpg`](take2/compare.jpg) puts real frames beside the mesh rendered from the same pose |
-| [`populate/`](populate/README.md) | **Every freestanding object as its own 3-D asset.** [`populate/populate.mp4`](populate/populate.mp4) (89 s) starts from the empty room and puts back the 313 objects that take 2 shows, area by area, with the lab's own CAD and Opentrons' OT-2 model wherever they exist. [`populate/inventory.csv`](populate/inventory.csv) lists each one with its position, asset, source and the frame it was read from. The walk also settled four of the open questions below |
+| [`populate/`](populate/README.md) | **Every freestanding object as its own 3-D asset.** [`populate/populate.mp4`](populate/populate.mp4) (89 s) starts from the empty room and puts back the 310 objects that take 2 shows, area by area, with the lab's own CAD wherever it exists. [`populate/inventory.csv`](populate/inventory.csv) lists each one with its position, asset, source and the frame it was read from. 173 walk frames have solved camera poses in the room, and [`populate/walk_compare.mp4`](populate/walk_compare.mp4) renders the model from each of them beside the frame. The walk also settled five of the open questions below |
 
 ![Overview](overview.png)
 
@@ -25,7 +25,7 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 - **Solid outline or label: the position is documented** by a drawing, a photo or a camera frame (sources below).
   **Dashed, with ≈: estimated.** The thread record pins down the room or the wall, but not the spot.
 - The atomizer enclosure is drawn as it is built: opaque galvanized sheet and clear PVC strip doors. In views from
-  above, or looking in from outside, its two free faces are cut down to 1.1 m (a faint ghost shows the full 9 ft) so
+  above, or looking in from outside, its two free faces are cut down to 1.1 m (a faint ghost shows the full height) so
   that you can see inside.
 - The walls nearest the camera are cut down to a low curb, dollhouse style.
 - Numbers on the labels match between the overview and the plan. The plan keeps the Facilities drawing's orientation.
@@ -48,17 +48,20 @@ vertical-lab design: nothing that isn't in the room today, and no people.
   - A door on the page-right wall, to 154A.
 - **Structure.** A free-standing 19 in pillar sits just outside the enclosure, plus two wall pilasters, all from Gage's
   sketch and the Revit plan.
-- **Heights.** The enclosure is drawn **9 ft** (2.74 m). The Apr 30 work order says "14x10x9", and in a Jun 18 build
-  photo its inside back wall is about 0.91 as tall as its 10.3 ft width ([digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142)).
-  The ceiling has not been measured. It is drawn 11.2 ft, because the dehumidifier hangs above the 9 ft roof. Gage's
-  "useable height ≈103″" is presumably the clearance under the ducts.
+- **Heights.** The enclosure is drawn **3.2 m** (10.5 ft) tall from outside. The Apr 30 work order says "14x10x9",
+  and in a Jun 18 build photo its inside back wall is about 0.91 as tall as its 10.3 ft width ([digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142)),
+  so inside it may be about 9 ft. But in the walk's frames t0218_B–t0221_B, whose solved poses put door 154-2's head
+  within 4 cm, the sink-side face's sheet runs on above 3.2 m with no top edge in view, and the work order's 14 ft
+  length turned out to be 17 ft. 3.2 m is a lower bound. The ceiling has not been measured. It is drawn 4.2 m
+  (13.8 ft): pipes on the page-top wall show at 3.3–4.1 m in the same frames, and the dehumidifier hangs above the
+  roof. Gage's "useable height ≈103″" is presumably the clearance under the ducts.
 
 ## Stations
 
 | # | Station | What it does | Driven by | Where, and the evidence |
 | --- | --- | --- | --- | --- |
 | 1 | **Ultrasonic atomizer** (AMAZEMET rePowder), 1000 × 800 × 1600 mm | Melts an alloy rod and atomizes the melt into powder on an ultrasonic plate | Run by hand by the atomizer team. Alloys are picked in [digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab) (BOFN). | Inside the enclosure, against the page-top wall, under the chilled-water and power drops. Sources: 9/28 install photo, 10/01 [`picam-ot2` frame](../images/stream-cam-picam-ot2-720p-2026-10-01.jpg), 9/17 install call. Envelope from the O&M manual. |
-| 2 | **Atomizer enclosure**, 14 × 10.3 ft, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31). The plan's 10.29 ft annotation is the enclosure's depth. Galvanized sheet panels about 2 ft wide with screwed seams, a solid steel ceiling with two LED strips, and one strip doorway in each face at the free corner, with 0.9 ft of steel on each face between them (Jun–Aug build photos and video, [digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142); [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos). Each doorway is about 4.3 × 7 ft: two panels wide with two transom panels over it, framed in galvanized trim (Jun 18 build photo; the walk at 1:13). The strips are clear PVC, about 8 in wide at 50% overlap, hung to the floor from a bolted galvanized bar on the inside face (the walk at 1:32–1:34; Aug 19 build photo). See [`populate/enclosure_compare.jpg`](populate/enclosure_compare.jpg). |
+| 2 | **Atomizer enclosure**, 17 × 10.3 ft, at least 10.5 ft tall, two strip-curtain doors | Steel booth with exhaust and dehumidified air that keeps metal powder in | Daily SOP; air monitored and streamed from byu-vcl | Page-top-left corner, closed by two galvanized faces. Gage: "The area to the pillar and over to the edge of the red line is about 14' W x 10' D" (#31), but the walk measures 17 ft: frame t0209_B, registered to door 154-2's frame (2.9 px), puts the face toward the sink 5.15–5.20 m from the page-left wall, 0.85 m short of door 154-2 ([`populate/`](populate/README.md#camera-poses-from-the-walk)). The plan's 10.29 ft annotation is the enclosure's depth. Galvanized sheet panels about 2 ft wide with screwed seams, a solid steel ceiling with two LED strips, and one strip doorway in each face. The page-bottom face's is at the free corner, 0.9 ft in from it (Jun–Aug build photos and video, [digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142); [#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288) photos), about 4.3 × 7 ft: two panels wide with two transom panels over it, framed in galvanized trim (Jun 18 build photo; the walk at 1:13). The face toward the sink has its doorway at the wall end instead, 0.55–2.25 m from the page-top wall with its head at 2.3 m (rays from the walk's solved poses at 3:37–3:39). The strips are clear PVC, about 8 in wide at 50% overlap, hung to the floor from a bolted galvanized bar on the inside face (the walk at 1:32–1:34; Aug 19 build photo). See [`populate/enclosure_compare.jpg`](populate/enclosure_compare.jpg). |
 | 3 | Heat exchanger (chiller loop) | Closed cooling loop between building chilled water and the atomizer | Part of the rePowder | At the desk's right end, front-left of the atomizer. Sources: 9/28 frames, 10/01 frame. |
 | 4 | Argon cylinders | Process gas, chained to a wall rack (two-cylinder limit, [PR #271](https://github.com/vertical-cloud-lab/byu-vcl/pull/271)) | Atomizer SOP | Page-top wall, right of the atomizer and its pump, next to the x = 14 face. **Two** dark-blue cylinders in a two-place rack since at least 10-21 ([`p6Itg-ngMZA`](https://www.youtube.com/watch?v=p6Itg-ngMZA) thumbnail; 11-11 photo, [digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)). One on 10/01. |
 | 5 | Nilfisk CFM 118EXP vacuum, 24 × 24 × 42 in | Explosion-proof (ATEX) powder clean-up | Atomizer SOP | On wheels. Along the page-left wall on 10/01; parked beside the argon cylinders on 11-11 ([digital-alloy-lab#163](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/163)), which is where it is drawn. |
@@ -137,6 +140,8 @@ the machine yet, so they aren't drawn.
 
 **Update, 1 December: the second two-phone walk answers 1, 2, 3 (the AirGradient) and 5** ([`populate/README.md`](populate/README.md#what-the-walk-settled)). The doser is on the prep table inside the enclosure; the "table" under the whiteboard is two black-top benches on open wood shelves; the AirGradient sits on the heat exchanger; and the H2D is in CB154, beside the PiPER cell. For 4, the frames show roughly 0.8–1 m of block wall between the enclosure and door 154-2, which agrees with the October photos rather than the plan. The scene in `scene/lab.js` still draws the earlier answers; `scene/populate.html` draws the new ones.
 
+**Update, 2 December: 4 is measured.** Camera poses solved from the walk put the enclosure's face 5.15–5.20 m (17 ft) from the page-left wall and leave 0.85 m (2.8 ft) of block wall before door 154-2's frame, in line with the 10-22 photos. `scene/lab.js` now draws the enclosure 17 ft long, with that face's strip door at the wall end.
+
 1. **Which side of the enclosure's steel is the powder doser on?** From 10-26 it stands on a white top against
    galvanized sheet. It is drawn on the prep table inside; a white table against the outside of a face is the
    alternative. Its camera has been down since 11-28.
@@ -152,7 +157,9 @@ the machine yet, so they aren't drawn.
    1.4–2.1 ft right of it, so the face would be about 16.5–18 ft from the north wall. The Jun 18 build photo,
    taken from that face's doorway with a 13 mm-equivalent ultra-wide, spans the north wall's 10.3 ft at about 15 ft,
    which puts the doorway about 13–15 ft from the north wall. A tape measure from the north wall to the face, and from
-   the face to door 154-2, would settle it.
+   the face to door 154-2, would settle it. *Measured on 2 December from the walk's solved camera poses: the face is
+   5.15–5.20 m (17 ft) from the north wall, 0.85 m (2.8 ft) of block wall before door 154-2, which the model now
+   draws. A tape measure would still confirm it.*
 5. **Is the H2D really still in CB 152A?** The latest record says so, but no photo after June shows its surroundings.
 
 ## Filming the lab with two phones
