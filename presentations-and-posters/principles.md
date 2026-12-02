@@ -1,0 +1,218 @@
+# Principles for lab posters and talks
+
+Distilled from three talks and one template collection (details and licences in
+[`sources/`](sources/)):
+
+- **D**: Jean-luc Doumont, *Creating effective slides: Design, Construction, and Use in Science*,
+  Stanford, 2013 ([video](https://www.youtube.com/watch?v=meBXuTIPJQk), [notes](sources/doumont-2013-creating-effective-slides/notes.md))
+- **M1**: Mike Morrison, *How to create a better research poster in less time*, 2019
+  ([video](https://www.youtube.com/watch?v=1RwJbhkCA58), [transcript](sources/morrison-2019-betterposter/transcript.md))
+- **M2**: Mike Morrison, *How to create a WAY better research poster in less time*, 2020
+  ([video](https://www.youtube.com/watch?v=SYk29tnxASs), [transcript](sources/morrison-2020-betterposter-gen2/transcript.md))
+- **OSF**: Morrison's [#betterposter templates and teaching slides](https://osf.io/ef53g/) (CC0),
+  including the speaker notes inside the templates
+
+Timestamps such as `M1 11:49` link into the transcripts and videos. The templates in
+[`poster-template/`](poster-template/) and [`slide-template/`](slide-template/) apply these
+rules, and their `build.py` checks the ones a script can check.
+
+## 1. The idea under all of it
+
+**Communication succeeds when the audience gets the message, not when you have said
+everything.** Doumont defines effective communication as getting the audience to *pay attention to,
+understand, and be able to act upon* a maximum of messages, given constraints (D 15:11–17:29).
+Morrison's version is a poster session's arithmetic: hundreds of posters, a few hours, and an
+audience of foragers with limited time and energy (M2 5:48–10:46). Either way, the scarce resource is
+the audience's attention, so design is the job of **directing attention** (OSF slide 32: "Design isn't
+about making things look pretty. It's about directing attention.").
+
+That gives one test for every element on a slide or poster: *does it help this audience get this
+message?* If not, it's noise, however true, hard-won or pretty it is.
+
+> "Perfection is achieved not when there is nothing more to add, but when there is nothing left to
+> take away." (Saint-Exupéry, quoted by M1 11:49 and on D's closing slide)
+>
+> "When it looks too simple to represent the amount of time you put into it, you're done."
+> (OSF slide 32)
+
+## 2. Rules shared by slides and posters
+
+1. **Know your message before you design, and write it as a sentence.** A topic ("Results",
+   "Hyperparameter optimization of CrabNet") is not a message. A message is a claim the audience can
+   repeat: "Bayesian optimization tuned 23 hyperparameters at once and cut error by 12%". On a slide
+   it goes in the title area (D: "State the message in the title area", 34:53). On a poster it is the
+   main finding in the centre (M1 13:10–14:44).
+2. **Adapt to the audience** (Doumont's first law). Write for the smart colleague from another
+   subfield, in plain language. Plain, conversational language is processed faster than formal
+   language, and jargon is the first thing that fails at a distance (M2 description citations;
+   OSF slide 29: "Plain language is interpreted faster").
+3. **Maximise the signal-to-noise ratio** (Doumont's second law). Remove what doesn't carry the
+   message: logos on every slide, decorative backgrounds, borders, gridlines, repeated titles,
+   unneeded significant figures, the third example. Noise costs the audience attention that the
+   message needed.
+4. **Use effective redundancy** (Doumont's third law). Say the message more than once, in different
+   ways and channels, so it survives a lapse of attention. The slide should make its point to someone
+   who can't hear you, and your words to someone who can't see the slide (D 25:47). The poster's
+   centre should work for a passer-by, its sidebars for someone who stops while you're away, and you
+   for the rest.
+5. **Need to know before nice to know** (inverted pyramid; OSF slide 29). Lead with the conclusion
+   and make it the biggest thing. Details go lower, smaller, to the side, in the handout or behind the
+   QR code. Ranking by importance, not by IMRaD order, is the whole design.
+6. **Control the reading order with hierarchy.** Size, weight, position and contrast decide what is
+   read first (OSF teaching slide 13: "You will read this first … then this one … and this last").
+   Eye-tracking heat maps of billboard-style posters cluster on the finding; on wall-of-text posters
+   they scatter (OSF teaching slides 16–18).
+7. **One font family; weights for hierarchy.** Left-align anything longer than two lines: centred text
+   reads slower (OSF slide 15). Align everything to one or two axes (D: "Foresee sharp alignment axes,
+   just one or two", 39:48).
+8. **Colour carries meaning, not decoration.** One accent colour for what matters, grey for the rest.
+   On posters, keep the sidebars black and grey so the centre wins (OSF template notes). Choose the
+   accent from the key figure or the mood of the finding rather than defaulting to the school colours
+   (M1 description, correcting the colour advice in the video).
+9. **Figures are evidence, so give each one a job.** One message per figure, labels on the data
+   (no legend to decode), big type, and text connected visually to what it describes (D: "Connect
+   text items visually to pictures", 41:39). Figures made for a paper almost always need a
+   poster or slide version.
+10. **Don't fill space; conserve it.** If it doesn't fit, cut rather than shrink (OSF Layout FAQ: "If
+    you're trying to put so much into that bar that it doesn't fit, they won't have time to read it
+    anyway … cut cut cut. Instead of trying to fill space, you're trying to conserve space").
+11. **Use images you own.** Film stills, franchise art and other people's figures are someone's
+    copyright, and lab posters and slides end up published online. Draw your own, use the lab's
+    photos, or cite and use openly licensed material.
+
+## 3. Posters: the #betterposter approach
+
+**The problem** (M1 0:43–6:12, M2 0:00–3:10). Poster sessions are meant to be "a big social
+knowledge update for the whole field", but the standard poster is the paper pasted onto a board:
+title, author list, then a wall of text. Presenters stand next to it waiting for someone to stop;
+attendees walk past dozens of identical walls, can't tell in passing what any of them found, and
+leave having learned a couple of things. The design process makes it worse: we start from the
+paper, copy sections in, and spend hours on formatting (M1 6:12–9:00).
+
+**The goals** (M1 11:04–11:32): *maximise insight* (the main finding reaches people who only walk
+past), *keep the good stuff* (details stay available for people who stop) and *make it easy* (a
+template, so it takes less time than the old way).
+
+**The anatomy** (OSF slide 6, [template render](sources/osf-betterposter/renders/original-layout-slide-06.jpg)):
+
+| Region | Holds | Rules |
+| --- | --- | --- |
+| **Centre: main finding** | The finding as one plain-English sentence; the 2–5 key words in a heavy weight; one key figure; the QR code | ~125 pt at 54 × 36 in; left-aligned past two lines; colour lives here |
+| **Left: silent presenter** | Formal title (small), presenter, background as "who cares?", 3–4 method steps, essential results | ≥ 28 pt, and enlarge to fill rather than add words; black/grey only |
+| **Right: ammo bar** | Extra graphs, tables, caveats, references, authors, logo | for you and for the people who stop to ask; "keep it messy" |
+| **QR code** | Links to the paper (and poster, code, video) | label it with what you get: "Take a picture to download the full paper" |
+
+**Why it works: information foraging** (M2 5:48–10:46). Attendees behave like foragers choosing which
+patch to visit. They follow *information scent* (cues that a patch holds what they want) and avoid
+*interaction cost* (effort to extract it). A wall of text has weak scent and high cost, and
+under time pressure that combination breeds a negative attitude: poster fatigue (M2 10:05–10:46).
+Morrison's golden rules (M2 19:29): **#1 Don't put things on your poster that people will ignore.
+#2 People will ignore most things.**
+
+**Easy mode and challenge mode** (M2 10:55–16:20). Easy mode is the template: finding, figure, QR,
+sidebars. Challenge mode makes the finding memorable as well as fast: trigger an emotion, make the
+reader elaborate (a question, a surprising contrast, a "hat" icon that encodes the finding), aim
+for "surprise and delight", or go fully visual ("data art", like the warming stripes on OSF slide 5).
+His closing summary (M2 20:10): minimise cognitive load, minimise interaction cost, maximise
+information scent, trigger emotion, surprise and delight.
+
+**Evidence, and its limits.** Morrison places #betterposter at "theory-informed, tested", not
+"replicated" (OSF teaching slide 12). In eye tracking, billboard posters draw the eye to the key
+information faster (slides 16–18). Attendees rated #betterposter easiest to gain information from (mean
+4.0 of 5, against 2.9 for a traditional poster; slide 24). Presenters reported more interaction with
+attendees at billboard posters than at IMRaD posters (slide 19). One respondent noted the one advantage of
+old formats: "I know WHERE to look for extra information" (slide 24), which argues for keeping a
+consistent template rather than inventing a new layout each time.
+
+**Template rules worth remembering** (OSF speaker notes):
+
+- Keep text inside the gutter guides. Body text never below 28 pt; if there's room, increase the
+  size until the space is full.
+- No colour in the sidebars except in figures.
+- Never split an author's name over two lines. Bold the first names of authors presenting in person.
+- If your graph or picture is the finding, move the QR code to the silent presenter and give the
+  figure the centre (Layout FAQ).
+- QR codes: use a generator whose links don't expire. A link page (paper, poster PDF, contact) can
+  sit behind one code.
+- Portrait layouts put the takeaway in a top band and add a limitations box (OSF portrait template;
+  teaching slide 7).
+
+## 4. Slides: Doumont's approach
+
+**Why most slides fail** (D 26:30–31:00). They have too much information, and specifically too much
+text, because they try to be three things: notes for the speaker, a written report for later and
+something produced in a hurry, often pasted from elsewhere. Slides are for the audience, during the
+talk. The speaker's notes belong elsewhere, and the report becomes a handout.
+
+**Planning comes first** (D closing slide: "do slides right, or not at all: first plan, structure, and
+practice"). Build the message tree: main message, main points, subpoints. In a first approximation,
+**one message is one slide**: convey each subpoint with a slide (D 31:00–32:38).
+
+**Constructing a slide** (D 32:53–46:16):
+
+- **State the message in the title area**, as a sentence: the "so what", not the topic. The title
+  area is the most prominent spot on the slide, so it should hold the most important thing (32:53, 38:38).
+- **A template formats content; it doesn't decide it.** Start from a template with no noise: no
+  logo bar, no footer, no background graphics (35:55, 37:41).
+- **Don't put content in list format**, and don't write an obvious title as an afterthought. Rebuild
+  the bullet slide as a message plus evidence (37:20–38:00).
+- **One or two sharp alignment axes**, everything starting on them (39:48).
+- **Maximise the signal-to-noise ratio**: strip gridlines, borders, redundant labels and decoration
+  from graphs until only the evidence for the message remains (40:23).
+- **Connect text visually to pictures**: labels on the curves, annotations next to what they
+  explain (41:39).
+- **Logo on the title slide only.** Required mentions and branding go outside the slides, in the
+  handout (43:15).
+- **A wallpaper slide for Q&A**: something to leave up during questions, not a slide that says
+  "Questions?" (43:39).
+- **Provide a handout, not a set of slides**: details, references and the full graphs go in a
+  document people can read (45:30).
+
+**Using slides** (D 46:16–56:00): see the [notes](sources/doumont-2013-creating-effective-slides/notes.md) for the
+delivery advice in full. The short version: the slide supports what you say, so let the audience
+look at it, then talk, and don't read it to them.
+
+**His closing summary** (D 55:41): for an effective talk, optimise your slides. *Do slides right, or
+not at all* (first plan, structure and practice). *With each slide, convey one message* (state it,
+then support it visually). *Be concise, both verbally and visually*: not when there is nothing more
+to add, but when there is nothing more to take away.
+
+## 5. Where the sources pull in different directions
+
+- **Humour and on-theme imagery.** Morrison encourages fun backgrounds, hat icons and memorable
+  visuals (OSF slides 8–10, M2 challenge mode). Doumont would ask whether each one carries the
+  message. Both are right: an image that *encodes the finding* (the hat) is signal; an unrelated
+  pop-culture image is noise that competes with the finding, as in both lab posters
+  ([reviews](reviews/)).
+- **How much text belongs on a slide.** Doumont's slides carry a full-sentence message and little
+  else. A poster's silent presenter deliberately carries a few hundred words. The difference is the
+  medium: a talk has you as the second channel, while a poster has to work when you aren't there.
+- **Colour.** Morrison retracted his colour advice after publishing M1 (see the video description).
+  Pick colours to fit the finding's mood or to echo the key figure, then keep everything else neutral.
+- **Evidence.** Neither approach has been tested as well as its advocates would like. Treat the
+  rules as strong defaults with reasons attached, and test them (a hallway test: show the poster for
+  five seconds and ask what it found).
+
+## 6. Checklists
+
+**Poster** (the [poster skill](../.claude/skills/poster/SKILL.md) runs these):
+
+- [ ] The centre states the finding as one plain-English sentence (≤ ~25 words, key words bold),
+      readable from 3 m
+- [ ] The first thing the eye lands on is the finding, not a picture, title or logo
+- [ ] Silent presenter: ≥ 28 pt, black/grey, readable in under a minute
+- [ ] Every figure has a poster version: one message, direct labels, ≥ 28 pt
+- [ ] One font family, one accent colour, one or two alignment axes
+- [ ] QR code is permanent, labelled, and scans from 1 m on a phone
+- [ ] Author names unbroken; in-person presenters' first names bold
+- [ ] All images are yours or licensed for reuse
+- [ ] `build.py` reports no errors
+
+**Talk** (the [slides skill](../.claude/skills/slides/SKILL.md)):
+
+- [ ] Main message in one sentence; message tree drawn before any slide exists
+- [ ] Every slide title is a message sentence; read in order, the titles tell the story
+- [ ] Each slide's body is evidence for its title, labelled directly, ≤ ~40 words
+- [ ] No logo, footer or decoration after the title slide; a map slide at transitions
+- [ ] A wallpaper slide for Q&A and a handout for details
+- [ ] Rehearsed out loud, with time to spare

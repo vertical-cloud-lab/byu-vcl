@@ -28,9 +28,9 @@ are good to a few points.
   next to the ✓/✗ part comparison and explains the problem faster than a paragraph would.
 
 **Change**
-1. **Two titles compete.** "SPATIAL REASONING: THE FINAL AI FRONTIER" and the starship (≈ 64 pt and
-   the largest image on the page) sit right under the real takeaway and pull the eye away from it.
-   On an eye-tracking heat map this would be the second hot spot, ahead of the evidence. Either cut
+1. **Two titles compete.** "SPATIAL REASONING: THE FINAL AI FRONTIER" (an image whose letters are about as
+   tall as the headline's) and the starship sit right under the real takeaway and pull the eye away from it.
+   On an eye-tracking heat map it would probably be the second hot spot, ahead of the evidence. Either cut
    it or make it the "hat" for the finding (OSF template slide 9: a hat icon "reinforces your
    finding … can be interpreted at a glance"). A franchise image is also someone else's copyrighted
    artwork, so it is worth replacing on a poster that is published online.
@@ -45,9 +45,22 @@ are good to a few points.
    panels, and grey for qualifiers, which the headings already do well.
 5. **Three QR codes compete with the demo QR.** Keep one big "VIDEO DEMO" code and one preprint code.
    Move the two quote QR codes to the preprint page, or collect everything behind one link page.
-6. **The finding doesn't say how good the dispenser is.** "the best powder dispenser (maybe)" asks
+6. **Two QR codes point at feature branches.** Decoded, the preprint code opens
+   `powder-doser/blob/copilot/draft-base-manuscript-digital-discovery/paper/main.pdf` and a quote
+   code opens `blob/copilot/record-of-designs/DESIGN-LOG.md`. Both stop working when those branches
+   are merged or deleted, and posters live on in PDFs and photos. Point codes at `main`, a release,
+   a DOI, or the project's GitHub Pages site (which already hosts the poster). The other two codes
+   (the YouTube playlist and issue 60) are fine.
+7. **The finding doesn't say how good the dispenser is.** "the best powder dispenser (maybe)" asks
    for the number: dispense accuracy or time against the $75k balance. One number in the headline
    or the hero panel would turn the joke into a result.
+
+**What it looks like with these changes:** [`poster-template/examples/powder-doser/`](../poster-template/examples/powder-doser/poster.html)
+rebuilds the poster in the portrait template, using only the poster's own text and figures: the
+finding as the one headline, the cartoon as the hat in place of the starship, one typeface, a
+two-column grid, and one QR code to the project site.
+
+<img src="../poster-template/examples/powder-doser/preview.jpg" width="420" alt="powder-doser poster rebuilt in the portrait template">
 
 ## CrabNet / SAASBO: *Stop using design of experiments! Use Bayesian optimization instead.*
 
@@ -79,9 +92,10 @@ are good to a few points.
    10–15 pt, rotated, and the right-hand plot is dark-themed on a light poster. Re-export them with
    ≥ 28 pt labels, direct labels instead of rotated tick names, and the poster's own background.
    Keep the "Lower is better" arrow: it is the best annotation on the poster.
-5. **The truncated author line** ("Taylor D.") and the unlabeled QR code ("All the things"): give the
-   QR code a promise ("Paper, code and data") and keep every name on one line (OSF template notes:
-   "don't split names onto two lines").
+5. **The truncated author line** ("Taylor D.") and the QR code labelled only "All the things"
+   (it opens `linktr.ee/crabnet_hyperparameter`, a good use of a link page): say what's behind it
+   ("Paper, code and data") and keep every name on one line (OSF template notes: "don't split names
+   onto two lines").
 
 ## What both posters suggest for the lab template
 
