@@ -1,0 +1,25 @@
+# Closed data vs. open data (issue #380, round 2, part 4)
+
+Sterling asked to "consider from the angle of what is closed vs. open … through the lens of data, closed data vs.
+open data". This folder does that with six pre-registered tests (H12–H17). Read [`FINDINGS.md`](FINDINGS.md) first;
+the hypotheses, frames, classes and bars were fixed beforehand in [`PREREGISTRATION.md`](PREREGISTRATION.md)
+(committed in [`451c55e`](https://github.com/vertical-cloud-lab/byu-vcl/commit/451c55e) before any data was fetched).
+
+## Pipeline
+
+Run from this folder with the Python 3.12 venv described in [`../README.md`](../README.md) (plus `beautifulsoup4`,
+`lxml` and `curl_cffi`, as for part 2).
+
+| Step | Script or rules | Output |
+| --- | --- | --- |
+| H12. The 1,000 most-liked Hugging Face datasets and their owners' profiles (public API, 2026-12-02) | `scripts/hf_harvest.py` | `data/c_datasets.csv`, `data/c_owners.csv`, `data/c_harvest_log.json` |
+| H12. Classify the 338 organizations (rules: [`classify_rules_data.md`](classify_rules_data.md)), four agents, blind to finances | by hand (agents) | `data/c_classify/output_*.csv` |
+| H13. Epoch AI's notable-models database (2026-12-02), science domains; every named training dataset classed by access | `scripts/h13_epoch.py` | `data/d_epoch/` |
+| H14. robots.txt of 107 hosts, live and from the Wayback Machine (2023-06, 2024-06, 2025-06) | `scripts/robots_txt.py` | `data/e_robots.csv`, `data/e_robots_snapshots.jsonl.gz` |
+| H15–H17. Sourced tables (rules: [`research_rules.md`](research_rules.md)), research agents | by hand (agents) | `data/f_licensing.csv`, `data/g_companies_*.csv`, `data/h_budgets.csv` |
+| Analysis and figures | `scripts/part4_analysis.py`, `scripts/part4_figures.py` | `data/h1x_*.csv`, `data/results_summary.json`, `figures/` |
+| Edison | `../scripts/edison_submit.py`, `../scripts/edison_fetch.py` | `../edison/inv_data_*` |
+
+The Wayback Machine refuses clients that ask too fast, so `robots_txt.py` asks it one request at a time, five
+seconds apart, and caches every answer in `/tmp/robots_cache.jsonl` so a restart doesn't ask again. Hugging Face
+likes and downloads, Epoch's database and live robots.txt files all change; the dates above are when they were read.

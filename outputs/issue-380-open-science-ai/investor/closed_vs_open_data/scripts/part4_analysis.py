@@ -65,6 +65,13 @@ def h12():
     j.loc[j.cls.eq("complement") & j.judgment.eq(1), "cls"] = "core"
     _, toward = shares(j, "likes")
     sens = {"likes_primary": core_share, "judgment_against_core": against, "judgment_toward_core": toward}
+    # namespaces kept by Hugging Face staff for legacy datasets, classed by the data's creators in the primary
+    # analysis; here they are Hugging Face's (complement)
+    hf_held = ["ILSVRC", "li2017dailydialog", "hotpotqa", "arxiv-community", "cornell-movie-review-data",
+               "edinburghcstr", "bookcorpus", "openslr", "truthfulqa", "statmt"]
+    j = own.copy()
+    j.loc[j.owner.isin(hf_held), "cls"] = "complement"
+    sens["hf_held_namespaces_as_hugging_face"] = shares(j, "likes")[1]
     for w in ("downloads_30d", "downloads_all_time"):
         sens[w] = shares(own, w)[1]
     ng = ds[~ds.gated.astype(str).str.lower().isin(["true", "auto", "manual"])]

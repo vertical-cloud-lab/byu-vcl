@@ -100,5 +100,13 @@
  "inv_data_licensing_commons": {
   "job": "LITERATURE_HIGH",
   "query": "What does the evidence show, as of 2026, about (1) the market for licensing content and data to AI developers: disclosed deal values, terms and the share of the licensor's revenue that AI licensing represents, for scholarly publishers, news organizations, image libraries, social platforms and data companies; (2) measured trends in restricting access to web, scholarly and scientific-data content for AI training and AI crawling (robots.txt directives, API closures and price changes, licence changes, network-level bot blocking), and the measured effects on open repositories and on the data available to train models; (3) how open scientific data infrastructure (for example protein, genomic and materials databases, preprint servers, scholarly metadata registries, Wikipedia and the Internet Archive) is funded, how large those budgets are, how stable the funding has been since 2020, and what happens when funding lapses. Report numbers, sources, years and limitations, and weigh evidence that cuts in each direction."
+ },
+ "inv_data_owner_audit": {
+  "job": "ANALYSIS",
+  "files": [
+   "audit_h12_sample.csv",
+   "classify_rules_data.md"
+  ],
+  "query": "You are auditing a classification step in a pre-registered study of who releases popular open datasets. audit_h12_sample.csv lists 60 Hugging Face organizations drawn at random from the 338 organizations that own at least one of the 1,000 most-liked datasets on the Hugging Face Hub, with each organization's profile fields, notes on its top datasets and its Hugging Face URL. classify_rules_data.md gives the classes (core, complement, nonprofit, academic, government, community, unknown) and the tie-breakers. Classify every organization independently by those rules, checking its Hugging Face page or website where you are unsure. Do not use any financial outcome (funding, valuation, revenue) to decide a class. Output a CSV named data_owner_audit.csv with columns owner, cls, entity, parent, basis (at most 15 words), judgment (1 if a judgment call), source_url, one row per input organization in input order, and report the counts by class and the organizations you found hardest to classify, with reasons."
  }
 }

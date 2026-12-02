@@ -192,5 +192,19 @@
   "files": [],
   "data_entries": [],
   "submitted_utc": "2026-12-02T18:35:49.610282+00:00"
+ },
+ "inv_data_owner_audit": {
+  "task_id": "0ebc82f5-22f5-4ac3-8228-2bf59424175b",
+  "job": "job-futurehouse-data-analysis-crow-high",
+  "query": "You are auditing a classification step in a pre-registered study of who releases popular open datasets. audit_h12_sample.csv lists 60 Hugging Face organizations drawn at random from the 338 organizations that own at least one of the 1,000 most-liked datasets on the Hugging Face Hub, with each organization's profile fields, notes on its top datasets and its Hugging Face URL. classify_rules_data.md gives the classes (core, complement, nonprofit, academic, government, community, unknown) and the tie-breakers. Classify every organization independently by those rules, checking its Hugging Face page or website where you are unsure. Do not use any financial outcome (funding, valuation, revenue) to decide a class. Output a CSV named data_owner_audit.csv with columns owner, cls, entity, parent, basis (at most 15 words), judgment (1 if a judgment call), source_url, one row per input organization in input order, and report the counts by class and the organizations you found hardest to classify, with reasons.",
+  "files": [
+   "audit_h12_sample.csv",
+   "classify_rules_data.md"
+  ],
+  "data_entries": [
+   "data_entry:2dc2b8cd-f7a7-4c7d-9b7e-55820ec675e5",
+   "data_entry:39f7420d-64e8-4bd3-bb05-ead73764e88a"
+  ],
+  "submitted_utc": "2026-12-02T18:59:04.096252+00:00"
  }
 }

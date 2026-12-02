@@ -17,6 +17,59 @@
  "exploratory_a_2018_on": 0.8889,
  "exploratory_n_2018_on": 54,
  "verdict": "on the line",
+ "exploratory_industry_open_only_by_period": {
+  "2016-22": {
+   "n": 17,
+   "unrestricted": 10,
+   "any_open": 11
+  },
+  "2023-26": {
+   "n": 14,
+   "unrestricted": 1,
+   "any_open": 7
+  }
+ },
+ "exploratory_alphabet_share_of_industry_open_only": [
+  14,
+  31
+ ],
+ "exploratory_era5_models": [
+  {
+   "Model": "WeatherNext 3",
+   "Organization": "Google DeepMind,Google Research",
+   "Model accessibility": "Hosted access (no API)"
+  },
+  {
+   "Model": "FGN",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "GenCast",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "GraphCast",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "Pangu-Weather",
+   "Organization": "Huawei",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "FourCastNet",
+   "Organization": "Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "DLWP",
+   "Organization": "University of Washington,Microsoft Research",
+   "Model accessibility": "Unreleased"
+  }
+ ],
  "uses_closed_models": [
   "EXAONE Path 2.0",
   "o1-preview",

@@ -11,6 +11,7 @@ data/d_epoch/dataset_classes.csv. Run from closed_vs_open_data/:
 Writes data/d_epoch/h13_models.csv (one row per model with its data class) and data/d_epoch/h13_summary.json.
 """
 import json, sys
+import numpy as np
 import pandas as pd
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "data/d_epoch/frame_d_models.csv"
@@ -60,6 +61,12 @@ a_sens = len(open_only) / len(d)
 # modern era only (2018+), where the field's practice is relevant to an investor now
 mod = stated[stated.year >= 2018]
 a_mod = (mod.data_class == "open only").mean()
+# exploratory: by period, and concentration in Alphabet (Google, DeepMind, Isomorphic Labs)
+ind_open = ind_open.assign(period=np.where(ind_open.year >= 2023, "2023-26", "2016-22"))
+by_period = ind_open.groupby("period").agg(
+    n=("Model", "count"), unrestricted=("open_weights_unrestricted", "sum"), any_open=("open_weights_any", "sum"))
+alphabet = ind_open["Organization"].str.contains("Google|DeepMind|Isomorphic", case=False)
+era5 = stated["Training dataset"].fillna("").str.contains("ERA5")
 verdict = ("stands" if a >= .70 and b >= .50 and c >= .50 else
            "weakened" if a < .50 or b < .33 or c < .33 else "on the line")
 out = {
@@ -72,6 +79,9 @@ out = {
     "sensitivity_a_unstated_as_closed": round(a_sens, 4),
     "exploratory_a_2018_on": round(float(a_mod), 4), "exploratory_n_2018_on": int(len(mod)),
     "verdict": verdict,
+    "exploratory_industry_open_only_by_period": by_period.to_dict("index"),
+    "exploratory_alphabet_share_of_industry_open_only": [int(alphabet.sum()), int(len(ind_open))],
+    "exploratory_era5_models": stated[era5][["Model", "Organization", "Model accessibility"]].to_dict("records"),
     "uses_closed_models": stated[stated.data_class == "uses closed"]["Model"].tolist(),
     "industry_open_only_models": ind_open[["Model", "Organization", "Model accessibility"]].to_dict("records"),
 }
