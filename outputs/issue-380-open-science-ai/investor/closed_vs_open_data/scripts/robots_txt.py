@@ -150,7 +150,7 @@ def live(host):
 
 import threading
 _wb_lock, _wb_last = threading.Lock(), [0.0]
-_runner_refused = [0]
+_runner_refused = [3 if os.environ.get("WB_VIA_PI") else 0]  # WB_VIA_PI=1: a second lane through the Pi
 CACHE = os.environ.get("ROBOTS_CACHE", "/tmp/robots_cache.jsonl")
 
 
@@ -168,7 +168,7 @@ def _wb_get(url, params=None, gap=None):
                 if _runner_refused[0] < 3:
                     r = requests.get(url, params=params, headers={"User-Agent": "open-data-study research-script"},
                                      timeout=(6, 30))
-                    _runner_refused[0] = 0
+                    _runner_refused[0] = 0 if not os.environ.get("WB_VIA_PI") else 3
                 else:
                     with _Gap("pi", 3):
                         r = cr.get(url, params=params, impersonate="chrome", timeout=40,
