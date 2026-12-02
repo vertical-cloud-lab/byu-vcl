@@ -131,6 +131,15 @@ primary production, and so do lithium, boron, the rare earths, zirconium and gra
 
 ![What each class of material is made of](figures/class_composition.png)
 
+Take away construction minerals, bricks and tiles, and what is left is the kind of
+material a parts catalog stocks: metals, glass, refractories, polymers, wood, paper and
+fibres. That comes to about 3.9 Gt a year. It is half iron, 22% carbon and 15% oxygen.
+After those come aluminium (3.2%), hydrogen (2.8%) and silicon (1.6%), then copper,
+chlorine (from PVC), calcium, manganese, sodium, chromium, magnesium, zinc and lead, at
+0.3–0.9% each.
+
+![What engineered materials are made of](figures/pt_engineered_share.png)
+
 ### 1b. How much of each element is produced as a commodity
 
 ![Primary production by element](figures/pt_primary_production.png)

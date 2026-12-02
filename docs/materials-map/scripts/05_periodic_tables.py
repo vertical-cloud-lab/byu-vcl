@@ -59,8 +59,22 @@ def main() -> None:
            cbar_label="share of man-made mass (log scale)",
            footnote="Ranges show the two aggregate scenarios: carbonate-rich (US crushed stone, 70% limestone) versus "
                     "silicate (crust-like); calcium and silicon trade places between them. Bulk materials use cited "
-                    "oxide or element analyses (compositions.py); metals other than steel, Al and Cu enter as their own "
-                    "primary production. Elements used only as chemicals, fertilisers or fuels are not counted.")
+                    "oxide or element analyses (compositions.py). Steel, cast iron, Al, Cu, Zn and Pb enter at their own "
+                    "production, recycled metal included; other metals at primary production. Elements used only as "
+                    "chemicals, fertilisers or fuels are not counted.")
+
+    cc = pd.read_csv(DATA / "class_composition.csv").set_index("symbol")["Engineered materials"]
+    flows = pd.read_csv(DATA / "material_flows_resolved.csv")
+    eng_gt = flows[~flows.level1.eq("Construction minerals")
+                   & ~flows.level2.isin(["Fired clay", "Ceramic tiles"])].mt.sum() / 1e3
+    ptable({k: v for k, v in cc.items() if v > 0}, title="What engineered materials are made of",
+           subtitle=f"Share of the mass of metals, glass, refractories, polymers, wood, paper and fibres made in a year "
+                    f"(about {eng_gt:.1f} Gt; no construction minerals, bricks or tiles), by element.",
+           fmt=S.fmt_share, out=str(FIG / "pt_engineered_share.png"), vmin=1e-9,
+           cbar_label="share of engineered-material mass (log scale)",
+           footnote="The kind of material a parts catalog stocks. Same recipes and production figures as the previous "
+                    "map. Recipes cover the main elements only; alloying elements enter at their primary production, "
+                    "so steel's Mn, Cr, Ni and Mo appear here.")
 
     if (DATA / "element_value.csv").exists():
         val = pd.read_csv(DATA / "element_value.csv")
