@@ -241,84 +241,84 @@
  "H8": [
   {
    "measure": "latest value (disclosed)",
-   "n": 44,
-   "spearman_rho": 0.132,
-   "ci_low": -0.181,
-   "ci_high": 0.435,
-   "median_usd_per_star": 30818.0,
-   "p75_over_p25_usd_per_star": 7.5
+   "n": 49,
+   "spearman_rho": 0.184,
+   "ci_low": -0.107,
+   "ci_high": 0.45,
+   "median_usd_per_star": 34048.0,
+   "p75_over_p25_usd_per_star": 5.6
   },
   {
    "measure": "latest value, shutdowns at zero",
-   "n": 52,
-   "spearman_rho": 0.235,
-   "ci_low": -0.053,
-   "ci_high": 0.488,
-   "median_usd_per_star": 30818.0,
-   "p75_over_p25_usd_per_star": 7.5
+   "n": 59,
+   "spearman_rho": 0.278,
+   "ci_low": 0.009,
+   "ci_high": 0.52,
+   "median_usd_per_star": 34048.0,
+   "p75_over_p25_usd_per_star": 5.6
   },
   {
    "measure": "peak disclosed value",
-   "n": 47,
-   "spearman_rho": 0.233,
-   "ci_low": -0.063,
-   "ci_high": 0.493,
-   "median_usd_per_star": 31128.0,
-   "p75_over_p25_usd_per_star": 7.1
+   "n": 53,
+   "spearman_rho": 0.258,
+   "ci_low": -0.029,
+   "ci_high": 0.514,
+   "median_usd_per_star": 34048.0,
+   "p75_over_p25_usd_per_star": 6.0
   },
   {
    "measure": "disclosed equity funding",
-   "n": 160,
-   "spearman_rho": 0.058,
-   "ci_low": -0.109,
-   "ci_high": 0.227,
-   "median_usd_per_star": 435.0,
-   "p75_over_p25_usd_per_star": 13.4
+   "n": 195,
+   "spearman_rho": 0.062,
+   "ci_low": -0.088,
+   "ci_high": 0.208,
+   "median_usd_per_star": 445.0,
+   "p75_over_p25_usd_per_star": 16.1
   },
   {
    "measure": "capital raised, larger of disclosed and Form D",
-   "n": 171,
-   "spearman_rho": 0.074,
-   "ci_low": -0.089,
-   "ci_high": 0.229,
-   "median_usd_per_star": 445.0,
-   "p75_over_p25_usd_per_star": 12.7
+   "n": 197,
+   "spearman_rho": 0.08,
+   "ci_low": -0.073,
+   "ci_high": 0.233,
+   "median_usd_per_star": 468.0,
+   "p75_over_p25_usd_per_star": 16.0
   },
   {
    "measure": "exploratory: latest value, stars on repos created before 2025",
-   "n": 42,
-   "spearman_rho": 0.06,
-   "ci_low": -0.251,
-   "ci_high": 0.364,
-   "median_usd_per_star": 32588.0,
-   "p75_over_p25_usd_per_star": 6.9
+   "n": 47,
+   "spearman_rho": 0.127,
+   "ci_low": -0.172,
+   "ci_high": 0.41,
+   "median_usd_per_star": 36601.0,
+   "p75_over_p25_usd_per_star": 6.0
   }
  ],
  "H9": {
   "n_core_companies_frame_a": 339,
   "status": {
-   "private": 283,
-   "acquired": 33,
-   "unknown": 12,
-   "shut_down": 7,
+   "private": 279,
+   "acquired": 38,
+   "shut_down": 9,
+   "unknown": 9,
    "listed": 4
   },
   "ever_1b": {
-   "no": 251,
-   "unknown": 53,
-   "yes": 35
+   "no": 259,
+   "unknown": 43,
+   "yes": 37
   },
-  "share_ever_1b_of_all": 0.103,
-  "share_ever_1b_of_known": 0.122,
-  "share_shut_down": 0.021,
+  "share_ever_1b_of_all": 0.109,
+  "share_ever_1b_of_known": 0.125,
+  "share_shut_down": 0.027,
   "handed_to_foundation": 5,
-  "acquisitions": 33,
-  "acquisitions_with_disclosed_price": 5,
-  "acquisitions_with_price_and_funding": 5,
-  "acquired_above_capital_raised": 5,
-  "with_disclosed_funding": 163,
+  "acquisitions": 38,
+  "acquisitions_with_disclosed_price": 8,
+  "acquisitions_with_price_and_funding": 8,
+  "acquired_above_capital_raised": 8,
+  "with_disclosed_funding": 195,
   "with_form_d": 43,
-  "capital_raised_sum_usd": 23277625457.0,
+  "capital_raised_sum_usd": 42348397676.0,
   "median_raised_usd_where_disclosed": 25000000.0
  },
  "H9_exploratory": [
@@ -326,90 +326,93 @@
    "cohort": "2014 or earlier",
    "companies": "50",
    "ever_1b": "12",
-   "ever_1b_unknown": "6",
+   "ever_1b_unknown": "4",
    "acquired": "8",
    "shut_down": "1",
-   "with_disclosed_capital": "26",
+   "with_disclosed_capital": "28",
    "share_ever_1b": "0.24"
   },
   {
    "cohort": "2015-19",
    "companies": "97",
-   "ever_1b": "11",
-   "ever_1b_unknown": "15",
-   "acquired": "10",
+   "ever_1b": "12",
+   "ever_1b_unknown": "12",
+   "acquired": "12",
    "shut_down": "1",
-   "with_disclosed_capital": "49",
-   "share_ever_1b": "0.113"
+   "with_disclosed_capital": "55",
+   "share_ever_1b": "0.124"
   },
   {
    "cohort": "2020-22",
    "companies": "73",
-   "ever_1b": "3",
-   "ever_1b_unknown": "13",
-   "acquired": "6",
-   "shut_down": "4",
-   "with_disclosed_capital": "46",
-   "share_ever_1b": "0.041"
+   "ever_1b": "4",
+   "ever_1b_unknown": "11",
+   "acquired": "8",
+   "shut_down": "5",
+   "with_disclosed_capital": "52",
+   "share_ever_1b": "0.055"
   },
   {
    "cohort": "2023-24",
    "companies": "81",
    "ever_1b": "7",
-   "ever_1b_unknown": "15",
-   "acquired": "8",
+   "ever_1b_unknown": "13",
+   "acquired": "9",
    "shut_down": "1",
-   "with_disclosed_capital": "41",
+   "with_disclosed_capital": "51",
    "share_ever_1b": "0.086"
   },
   {
    "cohort": "2025-26",
    "companies": "38",
    "ever_1b": "2",
-   "ever_1b_unknown": "4",
+   "ever_1b_unknown": "3",
    "acquired": "1",
-   "shut_down": "0",
+   "shut_down": "1",
    "with_disclosed_capital": "10",
    "share_ever_1b": "0.053"
   },
   {
    "cohort": "subset: all",
    "companies": "339",
-   "ever_1b": "35",
-   "ever_1b_unknown": "53",
-   "acquired": "33",
-   "shut_down": "7",
-   "with_disclosed_capital": "172",
-   "share_ever_1b": "0.103"
+   "ever_1b": "37",
+   "ever_1b_unknown": "43",
+   "acquired": "38",
+   "shut_down": "9",
+   "with_disclosed_capital": "196",
+   "share_ever_1b": "0.109"
   },
   {
    "cohort": "subset: disclosed capital raised",
-   "companies": "172",
-   "ever_1b": "30",
-   "ever_1b_unknown": "24",
-   "acquired": "19",
-   "shut_down": "4",
-   "with_disclosed_capital": "172",
-   "share_ever_1b": "0.174"
+   "companies": "196",
+   "ever_1b": "36",
+   "ever_1b_unknown": "29",
+   "acquired": "25",
+   "shut_down": "6",
+   "with_disclosed_capital": "196",
+   "share_ever_1b": "0.184"
   },
   {
    "cohort": "subset: raised $10M or more",
-   "companies": "113",
-   "ever_1b": "30",
-   "ever_1b_unknown": "19",
-   "acquired": "12",
-   "shut_down": "0",
-   "with_disclosed_capital": "113",
-   "share_ever_1b": "0.265"
+   "companies": "129",
+   "ever_1b": "36",
+   "ever_1b_unknown": "24",
+   "acquired": "17",
+   "shut_down": "1",
+   "with_disclosed_capital": "129",
+   "share_ever_1b": "0.279"
   }
  ],
  "H10_companies": {
   "core_companies_in_frame_b": 55,
-  "raised_10m_or_more": 5,
+  "raised_10m_or_more": 8,
   "names_raised_10m_or_more": [
    "Hugging Face",
+   "Charm (Charmbracelet)",
    "HPC-AI Tech",
    "comma.ai",
+   "Seqera",
+   "Layabox",
    "TileDB, Inc.",
    "Opentrons Labworks"
   ],
@@ -419,51 +422,49 @@
    "yes": 2
   },
   "status": {
-   "private": 51,
-   "unknown": 3,
+   "private": 53,
+   "acquired": 1,
    "shut_down": 1
   }
  },
  "H11": {
   "form990_owners": {
-   "n": 21,
-   "excluded_stale_latest_before_2021": [
-    "Openjs Foundation"
-   ],
+   "n": 23,
+   "excluded_stale_latest_before_2021": [],
    "median_latest_revenue": 2452180.0,
-   "median_latest_revenue_excl_linux_foundation": 1773032.5,
+   "median_latest_revenue_excl_linux_foundation": 2432323.5,
    "n_at_least_10m": 5,
-   "n_with_2019_base": 15,
+   "n_with_2019_base": 16,
    "n_real_growth": 9,
-   "share_real_growth": 0.6,
-   "sum_latest_revenue": 367873756.0
+   "share_real_growth": 0.562,
+   "sum_latest_revenue": 375561130.0
   },
   "form990_fiscal_hosts": [
    {
     "name": "Software In The Public Interest Inc",
     "latest_year": 2024,
-    "latest_revenue": 685055,
+    "latest_revenue": 685055.0,
     "base_revenue": 970474.0,
     "real_growth": -0.42469139092271047
    },
    {
     "name": "Software Freedom Conservancy Inc",
     "latest_year": 2024,
-    "latest_revenue": 2487144,
+    "latest_revenue": 2487144.0,
     "base_revenue": 3325377.0,
     "real_growth": -0.39043590322236166
    },
    {
     "name": "Numfocus Inc",
     "latest_year": 2024,
-    "latest_revenue": 8376226,
+    "latest_revenue": 8376226.0,
     "base_revenue": 5070529.0,
     "real_growth": 0.34633908210195297
    },
    {
     "name": "Open Source Collective",
     "latest_year": 2024,
-    "latest_revenue": 12114478,
+    "latest_revenue": 12114478.0,
     "base_revenue": 3682266.0,
     "real_growth": 1.6813214648943764
    }

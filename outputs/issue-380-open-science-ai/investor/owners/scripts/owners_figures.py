@@ -18,7 +18,7 @@ mpl.rcParams.update({
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.grid": True,
     "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
     "font.size": 10.5, "axes.titlesize": 12.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
-    "legend.frameon": False, "figure.dpi": 110, "savefig.dpi": 160, "savefig.bbox": "tight"})
+    "legend.frameon": False, "axes.axisbelow": True, "figure.dpi": 110, "savefig.dpi": 160, "savefig.bbox": "tight"})
 
 exec(open("scripts/owners_analysis.py").read().split("if __name__")[0])
 GROUPS = [("Company that sells it", ["core"]), ("Company that gives it away\n(complement)", ["complement"]),
