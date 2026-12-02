@@ -1,0 +1,35 @@
+material,category,mt,year,basis,source,source_url
+"Sand, gravel and crushed stone (aggregates)",Non-metallic minerals,39000.0,2024,GAIN estimate; UNEP (2019) gives 40-50 Gt,"Global Aggregates Information Network, via Indian Cement Review (2025)",https://indiancementreview.com/2025/05/global-aggregates-production/
+Coal,Fossil fuels,9057.0,2024,commercial solid fuels,Energy Institute Statistical Review 2026,https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+Crude oil and NGLs,Fossil fuels,4555.2,2024,"incl. condensate, NGLs and oil sands",Energy Institute Statistical Review 2026,https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+Natural gas,Fossil fuels,3107.3999999999996,2024,"4,143 billion m3 x ASSUMED 0.75 kg/m3",Energy Institute Statistical Review 2026,https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+Iron ore (usable ore),Metal ores,2600.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Wood fuel,Biomass,1143.6,2024,1.95 billion m3 converted with FAO factors,FAOSTAT Forestry,https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+Industrial roundwood,Biomass,997.5,2024,1.96 billion m3 converted with FAO factors,FAOSTAT Forestry,https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+Industrial sand and gravel,Non-metallic minerals,434.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Bauxite,Metal ores,428.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Salt,Non-metallic minerals,275.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Phosphate rock,Non-metallic minerals,239.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Gypsum,Non-metallic minerals,162.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Sulfur (mostly recovered from oil and gas),Non-metallic minerals,83.9,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Chromite,Metal ores,49.6,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Kaolin,Non-metallic minerals,49.1,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Potash (K2O equivalent),Non-metallic minerals,46.7,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Feldspar and nepheline syenite,Non-metallic minerals,31.1,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Magnesite,Non-metallic minerals,21.1,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Pumice,Non-metallic minerals,20.2,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Bentonite,Non-metallic minerals,19.4,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+"Soda ash, natural (trona)",Non-metallic minerals,18.4,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Fluorspar,Non-metallic minerals,10.3,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Ilmenite and rutile,Metal ores,9.68,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Barite,Non-metallic minerals,8.0,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Talc and pyrophyllite,Non-metallic minerals,7.2,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Perlite,Non-metallic minerals,4.52,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Fuller's earth,Non-metallic minerals,4.43,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Diatomite,Non-metallic minerals,2.53,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Natural graphite,Non-metallic minerals,1.55,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Zircon concentrate,Metal ores,1.3,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Zeolites,Non-metallic minerals,1.24,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Asbestos,Non-metallic minerals,0.949,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Wollastonite,Non-metallic minerals,0.858,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026
+Garnet (industrial),Non-metallic minerals,0.734,2024,gross weight,USGS Mineral Commodity Summaries 2026,https://doi.org/10.3133/mcs2026

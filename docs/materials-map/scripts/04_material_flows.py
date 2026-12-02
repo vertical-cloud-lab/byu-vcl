@@ -33,7 +33,7 @@ from elements import ELEMENTS
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 # --- inputs for the derived rows -------------------------------------------------------
-AGGREGATES_TOTAL_MT = 45_000  # UNEP (2019) "40-50 billion tonnes" a year; midpoint
+AGGREGATES_TOTAL_MT = 39_000  # GAIN, 2024 (via Indian Cement Review, 2025); UNEP (2019) gives 40-50 Gt
 CONCRETE_AGG_SHARE = 1850 / 2300  # mass share of aggregates in concrete (compositions.R["concrete"])
 ASPHALT_AGG_SHARE = 0.95  # [BIT] 5% bitumen
 
@@ -78,12 +78,12 @@ def resolve_flows() -> pd.DataFrame:
     if not f.recipe.eq("aggregates").any():
         unbound = AGGREGATES_TOTAL_MT - CONCRETE_AGG_SHARE * concrete - ASPHALT_AGG_SHARE * asphalt
         add.append(dict(level1="Construction minerals", level2="Aggregates",
-                             material="Unbound aggregates (fill, road base, ballast)", mt=round(unbound), year=2019,
+                             material="Unbound aggregates (fill, road base, ballast)", mt=round(unbound), year=2024,
                              recipe="aggregates",
-                             basis=f"DERIVED: {AGGREGATES_TOTAL_MT:,} Mt of aggregates (UNEP 40-50 Gt midpoint) minus "
+                             basis=f"DERIVED: {AGGREGATES_TOTAL_MT:,} Mt of aggregates (GAIN 2024) minus "
                                    f"{CONCRETE_AGG_SHARE:.1%} of concrete and {ASPHALT_AGG_SHARE:.0%} of asphalt",
-                             source="UNEP (2019) Sand and sustainability",
-                             source_url="https://unepgrid.ch/storage/app/media/documents/Sand_and_sustainability_UNEP_2019.pdf"))
+                             source="Global Aggregates Information Network, via Indian Cement Review (2025)",
+                             source_url="https://indiancementreview.com/2025/05/global-aggregates-production/"))
     el = pd.read_csv(DATA / "element_production.csv").set_index("symbol")
     for sym in OTHER_METALS:
         t = el.loc[sym, "tonnes"]
