@@ -1,0 +1,185 @@
+{
+ "n_frame": 66,
+ "n_stated": 55,
+ "data_class_counts": {
+  "open only": 49,
+  "unstated": 11,
+  "uses closed": 6
+ },
+ "a_open_only_share": 0.8909,
+ "a_open_only_n": 49,
+ "b_industry_share_of_open_only": 0.6327,
+ "b_industry_n": 31,
+ "c_no_open_weights_share_of_industry_open_only": 0.4194,
+ "c_n_with_known_accessibility": 31,
+ "c_strict_not_unrestricted_share": 0.6452,
+ "sensitivity_a_unstated_as_closed": 0.7424,
+ "exploratory_a_2018_on": 0.8889,
+ "exploratory_n_2018_on": 54,
+ "verdict": "on the line",
+ "uses_closed_models": [
+  "EXAONE Path 2.0",
+  "o1-preview",
+  "Harrison.rad.1",
+  "RoseTTAFold All-Atom (RFAA)",
+  "Galactica",
+  "MedBERT"
+ ],
+ "industry_open_only_models": [
+  {
+   "Model": "WeatherNext 3",
+   "Organization": "Google DeepMind,Google Research",
+   "Model accessibility": "Hosted access (no API)"
+  },
+  {
+   "Model": "FGN",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "CHAI-1",
+   "Organization": "Chai discovery",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "AlphaProteo",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "ESM3 (98B)",
+   "Organization": "EvolutionaryScale,University of California (UC) Berkeley",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "AlphaFold 3",
+   "Organization": "Google DeepMind,Isomorphic Labs",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "GenCast",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "GraphCast",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "AlphaMissense",
+   "Organization": "Google DeepMind",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "xTrimoPGLM -100B",
+   "Organization": "Tsinghua University,BioMap Research",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "Pangu-Weather",
+   "Organization": "Huawei",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "Med-PaLM 2",
+   "Organization": "Google Research,DeepMind",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "ProteinDT",
+   "Organization": "University of California (UC) Berkeley,California Institute of Technology,University of Toronto,University of Wisconsin Madison,Texas A&M,Nvidia,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "Nucleotide Transformer",
+   "Organization": "Nvidia,Technical University of Munich,InstaDeep",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "GenSLM",
+   "Organization": "University of Chicago,Nvidia,Harvard University,Cerebras Systems,Technical University of Munich,California Institute of Technology",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "ESM2-15B",
+   "Organization": "Meta AI,New York University (NYU),Stanford University,Massachusetts Institute of Technology (MIT)",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "ProGen2-xlarge",
+   "Organization": "Salesforce Research,Columbia University,Johns Hopkins University",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "Tranception",
+   "Organization": "University of Oxford,Harvard Medical School,Cohere",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "MegaSyn",
+   "Organization": "Collaborations Pharmaceuticals",
+   "Model accessibility": "Hosted access (no API)"
+  },
+  {
+   "Model": "FourCastNet",
+   "Organization": "Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "ProteinBERT",
+   "Organization": "Hebrew University of Jerusalem,Ben-Gurion University of the Negev,Deep Trading",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "AlphaFold-Multimer",
+   "Organization": "Google DeepMind,DeepMind",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "Fold2Seq",
+   "Organization": "IBM,Texas A&M",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "ProtT5-XL-U50",
+   "Organization": "Technical University of Munich,Med AI Technology,Nvidia,Oak Ridge National Laboratory,Google,Seoul National University",
+   "Model accessibility": "Open weights (non-commercial)"
+  },
+  {
+   "Model": "ProtBERT-BFD",
+   "Organization": "Technical University of Munich,Nvidia,Seoul National University,Google,Oak Ridge National Laboratory,Med AI Technology",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "MSA Transformer",
+   "Organization": "Facebook AI Research,University of California (UC) Berkeley,New York University (NYU)",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "DLWP",
+   "Organization": "University of Washington,Microsoft Research",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "ESM1b",
+   "Organization": "Facebook AI Research,New York University (NYU)",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "AlphaFold 2",
+   "Organization": "DeepMind",
+   "Model accessibility": "Open weights (unrestricted)"
+  },
+  {
+   "Model": "MetNet",
+   "Organization": "Google",
+   "Model accessibility": "Unreleased"
+  },
+  {
+   "Model": "AlphaFold",
+   "Organization": "DeepMind",
+   "Model accessibility": "Unreleased"
+  }
+ ]
+}
