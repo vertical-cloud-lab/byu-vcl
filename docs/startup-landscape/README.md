@@ -104,6 +104,8 @@ Seven weeks after the first snapshot, the survey was refreshed with the tool the
 | Business and operations | $155K | $156K |
 | Leadership | $282K | $255K |
 
+Periodic's Laboratory Technician posting changed between the two snapshots. On 10 October it gave an annual range of $100–130K, the figure in finding 5 below. On 28 November it was a contract at $45–67 an hour, about $94–139K over a 2,080-hour year. With no annual range, it is not in the 28 November medians.
+
 The 10 October medians differ from finding 5 below because the title classifier was corrected. It had filed Lila's new "AI Safety" scientist and engineer roles under lab automation, because their titles contain "safety". It also filed an equipment-accounting manager there. Both now go where they belong, for both dates.
 
 ## Findings

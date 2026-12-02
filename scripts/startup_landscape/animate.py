@@ -188,9 +188,10 @@ def quarter(d):
     return f"{d[:4]}Q{(int(d[5:7]) - 1) // 3 + 1}"
 
 
-def prep_postings(rows):
+def prep_postings(rows, f=None):
     """New postings per quarter by function. DP Technology is left out: its board lists only roles
-    still open (publish dates 2022-26), so its history is not comparable with the captured boards."""
+    still open (publish dates 2022-26), so its history is not comparable with the captured boards.
+    f: facts(), for the numbers the callouts quote."""
     counts = {q: Counter() for q in QUARTERS}
     by_co = {q: Counter() for q in QUARTERS}
     earlier = 0
@@ -203,7 +204,7 @@ def prep_postings(rows):
             by_co[q][r["company"]] += 1
         else:
             earlier += 1
-    return counts, by_co, earlier
+    return counts, by_co, earlier, f
 
 
 PAY_ROWS = [  # (company, exact title, first seen, group, label); groups: 0 operators and technicians, 1 engineers, 2 scientists
@@ -291,7 +292,7 @@ def facts(cos=None, rows=None):
     f["medra_growth_in_a_year"] = round(within("medra", 200, 366), 2)
     f["cuspai_growth_in_a_year"] = round(within("cuspai", 200, 366), 2)
 
-    counts, by_co, earlier = prep_postings(rows)
+    counts, by_co, earlier, _ = prep_postings(rows)
     recent = [q for q in QUARTERS if q >= "2025Q4"]
     f["postings_per_quarter_since_2025Q4"] = [sum(counts[q].values()) for q in recent]
     f["lila_share_since_2025Q4"] = round(sum(by_co[q]["lila-sciences"] for q in recent)
@@ -308,6 +309,13 @@ def facts(cos=None, rows=None):
     for p in prep_pay(rows):
         f["pay_" + p["slug"] + "_" + re.sub(r"\W+", "_", p["title"]).strip("_").lower()] = (
             list(p["hourly"]) if p["hourly"] else [p["lo"], p["hi"]])
+    ecl = [r for r in rows if r["company"] == "emerald-cloud-lab" and "Pittsburgh" in str(r.get("location"))]
+    f["ecl_pittsburgh_roles_2024"] = sorted(r["title"] for r in ecl if r["first_seen"].startswith("2024"))
+    so = next(r for r in ecl if r["title"] == "Scientific Operations")
+    f["pay_ecl_scientific_operations"] = [so["salary"]["min"] / 1000.0, so["salary"]["max"] / 1000.0]
+    f["periodic_gain_first_3_months"] = f["periodic_after_3_months"] - per[0][1]
+    f["periodic_gain_after_that"] = per[-1][1] - f["periodic_after_3_months"]
+    f["periodic_months_after_that"] = round((per[-1][0] - [d for d, v in per if 80 <= (d - seed).days <= 110][-1]).days / 30.44)
     tp = [(h["_d"], int(h["value"])) for h in by["emerald-cloud-lab"]["_headcount"]
           if h.get("method") == "team-page" and h.get("value") is not None]
     f["ecl_team_page"] = [v for _, v in tp]
@@ -330,7 +338,11 @@ EXPECT = {  # what the narration says; check_facts() compares each with facts()
     "pay_radical-ai_automation_technician": [66.0, 103.0], "pay_radical-ai_laboratory_technician": [75.0, 115.0],
     "pay_periodic-labs_laboratory_technician": [45.0, 67.0], "pay_periodic-labs_automation_engineer": [200.0, 250.0],
     "pay_periodic-labs_research_scientist_thin_films": [250.0, 350.0],
-    "ecl_lab_ops": [40, 33, 23, 8, 6],
+    "ecl_lab_ops": [40, 33, 23, 8, 6], "pay_ecl_scientific_operations": [105.0, 115.0],
+    "periodic_gain_first_3_months": 8, "periodic_gain_after_that": 74, "periodic_months_after_that": 11,
+    "ecl_pittsburgh_roles_2024": ["IT Junior Systems Administrator", "Laboratory Development Engineer I",
+                                  "Laboratory Operations Shift Manager",
+                                  "Laboratory Operator I, II, & III (CMU Cloud Lab)", "Scientific Operations"],
 }
 
 
@@ -454,7 +466,7 @@ def draw_team(fig, ct, cb, D):
         ax = fig.add_axes([x0 + col_i * (wid + gap), 0.455 if row == 0 else 0.105, wid, 0.255])
         col = BLUE if s["new"] else ORANGE
         ymax = max(v for _, v, _ in s["pts"]) * 1.32
-        ax.set_xlim(2023.5, 2027.6)
+        ax.set_xlim(2023.5, 2027.9)                 # room on the right for the last value
         ax.set_ylim(0, ymax)
         ax.set_xticks([2024, 2025, 2026, 2027])
         ax.yaxis.set_major_locator(MaxNLocator(3, integer=True))
@@ -477,7 +489,7 @@ def draw_team(fig, ct, cb, D):
 
 def draw_postings(fig, n, D):
     """Stacked columns of new postings per quarter; n quarters are revealed (the last one growing)."""
-    counts, by_co, earlier = D
+    counts, by_co, earlier, F = D
     chrome(fig, "Postings follow the 2025 rounds, and say who gets hired",
            "New job postings per quarter by function, 22 companies (first seen on a job board or in an archived capture)",
            SRC + f"Not drawn: DP Technology's board and {earlier} postings before 2023. Q4 2026 runs to 28 Nov.")
@@ -505,13 +517,20 @@ def draw_postings(fig, n, D):
         if total:
             atext(ax, i, bottom + 2.5, f"{total}", ha="center", va="bottom", fontsize=11.5, color=INK2, alpha=g)
     q3 = QUARTERS.index("2025Q3")
-    a = fade(n, q3 + 0.8, 0.8)
+    a = fade(n, q3 + 0.5, 0.5)
     if a > 0:
         total = sum(counts["2025Q3"].values())
-        atext(ax, 0.2, 133, "September 2025: Periodic Labs posts its first 13 roles a week\nbefore announcing its $300M seed. "
-              "8 of the 13 are lab hardware\nand facilities: automation, controls, mechanical, reliability,\n"
+        k, lab = F["periodic_first_roles"], F["periodic_first_roles_lab"]
+        atext(ax, 0.2, 133, f"September 2025: Periodic Labs posts its first {k} roles a week\nbefore announcing its $300M seed. "
+              f"{lab} of the {k} are lab hardware\nand facilities: automation, controls, mechanical, reliability,\n"
               "robotics and systems engineers, and a facilities manager.", fontsize=12.5, va="top", alpha=a, linespacing=1.45)
         ax.plot([8.55, q3], [100, total + 13], color=MUTED, lw=0.9, alpha=a, zorder=2)
+    a = fade(n, len(QUARTERS) + 0.2, 0.8)
+    if a > 0:
+        k, biz = F["cuspai_roles_since_series_b"], F["cuspai_business_roles_since_series_b"]
+        atext(ax, 0.2, 74, f"July 2026: CuspAI, a computational company, closes a $450M\nSeries B. Since then, {biz} of its {k} new "
+              "roles are in partnerships,\nprogramme and product management, marketing and talent.", fontsize=12.5, va="top",
+              alpha=a, linespacing=1.45)
     q4 = QUARTERS.index("2025Q4")
     a = fade(n, len(QUARTERS) - 0.4, 0.4)
     if a > 0:
@@ -550,13 +569,13 @@ def draw_pay(fig, n, D):
 
 
 def draw_title(fig, n, F):
-    ftext(fig, 0.06, 0.80, "AI-for-materials and self-driving-lab startups", fontsize=34, fontweight="bold", va="center")
+    ftext(fig, 0.06, 0.80, "AI-for-materials and self-driving-lab startups", fontsize=29, fontweight="bold", va="center")
     ftext(fig, 0.06, 0.715, "Who they hire, when, and how it tracks their funding", fontsize=22, color=INK2, va="center")
     ftext(fig, 0.06, 0.645, "A readout of the survey on pull request 267, as of 28 November 2026", fontsize=15,
           color=MUTED, va="center")
     tiles = [(f"{F['companies']}", "companies in the US, Europe,\nCanada and Asia"),
              (f"{F['postings']}", f"job postings, 2014–2026,\n{F['postings_with_text']} with the full description"),
-             ("3", "kinds of record: registry filings,\narchived team pages, job boards")]
+             ("2010–26", "funding rounds, from filings,\nregistries and press")]
     for i, (big, small) in enumerate(tiles):
         a = fade(n, i, 0.6)
         if a > 0:
@@ -586,15 +605,15 @@ def draw_turnover(fig, c, n, cos):
     if a > 0:
         atext(ax, 2023.75, 30, "2023: the lab moves from South\nSan Francisco to Austin", fontsize=12, color=INK2,
               alpha=a, va="center", linespacing=1.4)
-    items = [("5 of 7", "Citrine's functional heads of 2019 were gone by the end of 2023,\nafter its co-founder and chief science officer left in 2022"),
+    items = [("5 of 7", "of Citrine's functional heads of 2019 were gone by the\nend of 2023, after its co-founder and chief science\nofficer left in 2022"),
              ("2", "chief executives changed: at Mattiq and at Aionics"),
-             ("2", "changes of direction: Orbital to data-centre hardware,\nTetsuwan to a biology cloud lab")]
+             ("2", "changes of direction: Orbital to data-centre\nhardware, Tetsuwan to a biology cloud lab")]
     for i, (big, small) in enumerate(items):
         a = fade(n, i, 0.6)
         if a > 0:
             y = 0.66 - i * 0.185
             ftext(fig, 0.605, y, big, fontsize=34, fontweight="bold", color=INK, alpha=a, va="center")
-            ftext(fig, 0.605, y - 0.075, small, fontsize=12.5, color=INK2, alpha=a, va="center", linespacing=1.4)
+            ftext(fig, 0.605, y - 0.045, small, fontsize=12.5, color=INK2, alpha=a, va="top", linespacing=1.4)
 
 
 def draw_cards(fig, n, title, subtitle, items, source=""):
@@ -610,17 +629,18 @@ def draw_cards(fig, n, title, subtitle, items, source=""):
 
 
 VCL_ITEMS = [
-    ("1", "Emerald's lab at Carnegie Mellon is the nearest staffing model",
-     "Operators at $20–26 an hour, a shift manager at $70–90K, a scientific operations role at $105–115K."),
+    ("1", "Nearest staffing model: Emerald Cloud Lab's hiring for Carnegie Mellon",
+     "Posted in Pittsburgh in 2024: operators, a shift manager ($70–90K), a lab development engineer and a\n"
+     "scientific operations role ($105–115K). Its operators in Austin are posted at $20–26 an hour."),
     ("2", "Plan for hiring to trail the money",
-     "Periodic's team barely moved for three months after its seed, then tripled in the next eleven."),
+     "Periodic's team grew by 8 people in the three months after its seed, and by 74 in the eleven after that."),
     ("3", "Industry money arrives as stakes and consortia, not venture rounds",
      "Bruker's stake in Atinary; CuspAI's materials foundry, with more than 45 founding partners."),
 ]
 LIMIT_ITEMS = [
     ("1", "LinkedIn counts include alumni", "They show which way a team is moving, not how many people it pays."),
     ("2", "Archive coverage is uneven", "Posting counts and team-page counts are lower bounds; trends are firmer than levels."),
-    ("3", "No per-person histories", "Only leadership is named. Who joined and left, person by person, was not collected."),
+    ("3", "No per-person histories", "Who joined and left, person by person, was not collected: that needs a signed-in LinkedIn search."),
     ("4", "Three companies have no team-size series", "Radical AI, Tetsuwan and Deep Principle."),
 ]
 
@@ -660,12 +680,12 @@ def lerp(keys, t):
 
 
 def gif_scenes(cos, rows):
-    fund, team, post, pay = prep_funding(cos), prep_team(cos), prep_postings(rows), prep_pay(rows)
+    fund, team, post, pay = prep_funding(cos), prep_team(cos), prep_postings(rows, facts(cos, rows)), prep_pay(rows)
     return {
         "funding_eras": (11.5, lambda t: (draw_funding, lerp([(0, 2010), (2.3, 2023), (8.0, END)], t), fund)),
         "team_size_after_rounds": (10.5, lambda t: (draw_team, lerp([(0, 2023.5), (7.0, END + 0.02)], t),
                                                     lerp([(0, 2023.5), (7.0, END + 0.02)], t), team)),
-        "postings_by_function": (11.5, lambda t: (draw_postings, lerp([(0, 0), (6.5, 16), (7.5, 17)], t), post)),
+        "postings_by_function": (12.5, lambda t: (draw_postings, lerp([(0, 0), (6.5, 16), (7.7, 17)], t), post)),
         "posted_pay_lab_roles": (11.0, lambda t: (draw_pay, lerp([(0, 0), (6.5, 14)], t), pay)),
     }
 

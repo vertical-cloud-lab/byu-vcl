@@ -74,7 +74,7 @@ Some points from that reading:
 - **Lab automation rarely asks for a PhD; the scientists who specify it do.** 6 of 40 lab-automation postings name a PhD, against 23 of 25 experimental materials and chemistry scientists and 15 of 16 computational scientists. The PhD lab-automation roles are mostly "translators" who turn experiments into automation specifications, plus two Lila robotics research scientists.
 - **Technicians run shifts.** 11 technician postings require nights, weekends, off-hours or on-call work, and many are contracts: 4 of Periodic's 5 technician postings and 6 Lila lab roles.
 - **Software engineers need lab experience only as a bonus.** Just 1 of 35 software postings requires hands-on hardware experience: Chemify's robotics architect, which asks for 8+ years of safety-critical C/C++. 26 list it as a bonus. 13 require hands-on use of AI coding assistants.
-- **Pay depends more on the company than on the role.** Lila posts Scientist I/II at $108–170K against $160–350K for Periodic's research scientists, and Engineer I at $75.6–100.8K against $100–130K for Periodic's Laboratory Technician.
+- **Pay depends more on the company than on the role.** Lila posts Scientist I/II at $108–170K against $160–350K for Periodic's research scientists, and Engineer I at $75.6–100.8K against $100–130K for Periodic's Laboratory Technician. (That was the technician's range on 10 October. By 28 November the same posting was a contract at $45–67 an hour, about $94–139K over a 2,080-hour year.)
 
 ### 4. What the descriptions ask for
 
@@ -105,7 +105,7 @@ These figures cover the 502 English-language postings with a description. DP Tec
 | Materials science | $162K |
 | Business and operations | $156K |
 
-Lab automation was $177K in the first version. The second pass added lower-paid lab roles: Radical AI's [Automation Technician](radical-ai.md#automation-technician-2026-08-21) ($66–103K) and [Laboratory Operations Specialist](radical-ai.md#laboratory-operations-specialist-2026-06-04) ($87–120K), and Emerald Cloud Lab's [Laboratory Operations Shift Manager](emerald-cloud-lab.md#laboratory-operations-shift-manager-2024-01-04) ($70–90K). Materials science comes out low because most of those ranges are Lila's, for its Scientist I/II and research-associate levels. Periodic posts $250–350K for research scientists, $200–250K for its [Automation Engineer](periodic-labs.md#automation-engineer-2025-09-22) and $100–130K for its [Laboratory Technician](periodic-labs.md#laboratory-technician-2026-07-16). Lila posts $75.6–100.8K for an [Engineer I, Research Operations](lila-sciences-lab-automation.md#engineer-i-research-operations-2nd-shift-2026-09-08) on its second shift.
+Lab automation was $177K in the first version. The second pass added lower-paid lab roles: Radical AI's [Automation Technician](radical-ai.md#automation-technician-2026-08-21) ($66–103K) and [Laboratory Operations Specialist](radical-ai.md#laboratory-operations-specialist-2026-06-04) ($87–120K), and Emerald Cloud Lab's [Laboratory Operations Shift Manager](emerald-cloud-lab.md#laboratory-operations-shift-manager-2024-01-04) ($70–90K). Materials science comes out low because most of those ranges are Lila's, for its Scientist I/II and research-associate levels. Periodic posts $250–350K for research scientists, $200–250K for its [Automation Engineer](periodic-labs.md#automation-engineer-2025-09-22) and $100–130K for its [Laboratory Technician](periodic-labs.md#laboratory-technician-2026-07-16) (on 10 October; a contract at $45–67 an hour by 28 November). Lila posts $75.6–100.8K for an [Engineer I, Research Operations](lila-sciences-lab-automation.md#engineer-i-research-operations-2nd-shift-2026-09-08) on its second shift.
 
 ### 5. How long a posting stays up depends on the company more than the role
 
@@ -230,7 +230,7 @@ Its partner is the bachelor's-level [Automation Engineer](periodic-labs.md#autom
 | Role | Posted pay | Notes |
 |---|---|---|
 | Lila, [Engineer I, Research Operations](lila-sciences-lab-automation.md#engineer-i-research-operations-2nd-shift-2026-09-08) | $75.6–100.8K | shift work |
-| Periodic, [Laboratory Technician](periodic-labs.md#laboratory-technician-2026-07-16) | $100–130K | |
+| Periodic, [Laboratory Technician](periodic-labs.md#laboratory-technician-2026-07-16) | $100–130K a year on 10 October; $45–67 an hour on 28 November | a contract by November, on a swing shift with weekend flexibility |
 | Medra, [Research Associate, Foundry](medra.md#research-associate-foundry-2026-04-09) | not posted | "Our robots don't sleep, so this role includes regular night and/or weekend shifts." |
 
 A university lab that runs unattended overnight will face the same staffing question.
