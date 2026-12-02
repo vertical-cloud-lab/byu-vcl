@@ -25,6 +25,9 @@ ISO2 = {"Australia": "AU", "Brazil": "BR", "Canada": "CA", "Chile": "CL", "China
         "Peru": "PE", "Russia": "RU", "South Africa": "ZA", "Turkey": "TR", "United States": "US", "Gabon": "GA",
         "Mozambique": "MZ", "Burma": "MM", "Guinea": "GN", "Morocco": "MA", "Japan": "JP", "Korea, Republic of": "KR",
         "Rwanda": "RW", "Argentina": "AR", "Bolivia": "BO", "Philippines": "PH", "Norway": "NO", "Germany": "DE"}
+X_A = 0.70 * 1500 / 2370  # carbonate share of aggregates in the carbonate-rich scenario (04_material_flows.py)
+EST = DATA / "aggregates_rock_types_estimate.csv"
+X_C = float(pd.read_csv(EST).central.iloc[0]) if EST.exists() else X_A / 2
 # Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
 NO_CONCENTRATION = {"Ne", "Kr", "Xe"}
 
@@ -57,8 +60,9 @@ def main() -> None:
                     "metals, wood, paper, plastics...), by element.",
            fmt=S.fmt_share, out=str(FIG / "pt_manmade_mass_share.png"), vmin=1e-9, labels=labels,
            cbar_label="share of man-made mass (log scale)",
-           footnote="Ranges show the two aggregate scenarios: carbonate-rich (US crushed stone, 70% limestone) versus "
-                    "silicate (crust-like); calcium and silicon trade places between them. Bulk materials use cited "
+           footnote=f"Colour: aggregates {X_C:.0%} limestone and dolomite, the central estimate. Ranges: aggregates "
+                    f"in US proportions ({X_A:.0%} carbonate) to all silicate rock; calcium and silicon trade places "
+                    "between them. Bulk materials use cited "
                     "oxide or element analyses (compositions.py). Steel, cast iron, Al, Cu, Zn and Pb enter at their own "
                     "production, recycled metal included; other metals at primary production. Elements used only as "
                     "chemicals, fertilisers or fuels are not counted.")
