@@ -78,7 +78,7 @@ the timeline offset.
 - **Round 19 has round 18's frames for every one of these shots.** Round 19 drew again only the turnaround, floor
   cleaning, the machining cell and the finale; everything here it cut back out of round 18's video (`notes/round19.md`
   § 5). `samecheck` lines each shot up with round 18's (lag 0 for all ten) and compares eight full frames per shot:
-  34.7-42.2 dB, with round 19's 3-7 % less sharp by the mean Laplacian, from its one more encode. Round 18's video
+  34.7-42.2 dB, with round 19's 3-6 % less sharp by the mean Laplacian, from its one more encode. Round 18's video
   would give the same pictures a little sharper; the cut takes round 19's, as asked, and links round 19's long-form.
 - **`bandscan`:** every band covers the long-form's own (rules at 596, 620, 644 or 668, each at least 2 px below its
   `band_top`).
