@@ -14,19 +14,26 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   Elhacham et al. 2020 add up to 1,154 Gt in use in 2020, which the paper rounds to
   1.1 Tt. That is about as much as all living biomass: doubling roughly every 20 years,
   man-made mass passed it around 2020 (±6 years). Food, feed and fuel are not counted.
-- **By mass, man-made material is mostly rock.** Concrete, aggregates and asphalt are
-  87% of what is made each year, and of what is in use. Bricks, tiles and glass add 5–8%.
-  Metals are about 4%, wood and paper 2%, and plastics 1%.
-- **So by element it is mostly oxygen.** Oxygen is 45% of all man-made mass. Then come
-  silicon at 17% (range 14–24%), calcium at 15% (7–19%), iron at 7%, aluminium at 6% and
-  carbon at 4% (2–6%). Those six make up 94%, and with magnesium and sodium, 97%. Silicon
-  and calcium trade places depending on how much of the world's sand, gravel and crushed
-  stone is limestone, which no world statistic records. National statistics suggest
-  about 29% (17–42%), but they cover only 9% of the tonnage, and China's mix is assumed.
+- **By mass, man-made material is mostly rock.** Construction minerals (concrete,
+  aggregates and asphalt, with a little plasterboard) are 88% of what is made each year
+  and 87% of what is in use. Bricks, tiles and glass add 5–8%. Metals are about 4%, wood
+  and paper 2%, and plastics 1%.
+- **So by element it is mostly oxygen.** Oxygen is 45% of the mass made each year (46%
+  of what is in use). Then come silicon at 17%, calcium at 15%, iron at 7.1%, aluminium
+  at 5.5% and carbon at 4.5%. Those six make up 94%, and with magnesium and sodium, 97%.
+  Silicon and calcium trade places depending on how much of the world's sand, gravel and
+  crushed stone is limestone, which no world statistic records. The five countries that
+  publish a split, 9% of world tonnage, average 31%. With assumed mixes for the rest,
+  China's above all, the world comes to about 29% (17–42%). Across that range silicon is
+  15–20% and calcium 12–18%; between the two bounding scenarios of section 1a, they span
+  14–24% and 7–19%.
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
   and carbon.** The metals, plastics, glass, wood, paper and fibres, the kind of material
   a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
   3% aluminium and 3% hydrogen. They are 7.5% of the mass and two-thirds of the value.
+- **At least a fifth of that engineered material is made from scrap or recovered
+  material** (21–24%), against 9% of everything the economy uses. Paper is 56% recovered
+  fibre, aluminium 36% recycled, copper 32%, steel at least 23% and plastics 10%.
 - **As commodities, two elements are mined at the gigatonne scale.** Iron is 1.6 Gt a
   year (as iron ore) and calcium 1.9 Gt (mostly in cement). Next come chlorine, nitrogen,
   sodium and hydrogen at 100–170 Mt. Seventy-seven elements have a world production
@@ -126,15 +133,16 @@ stone that make up about 80% of concrete and all of unbound fill:
   construction aggregates alone are about 36% carbonate.
 - **Silicate, no carbonate.** All aggregates as average crustal rock (CRC Handbook).
 
-The central values take the world's aggregates as 29% carbonate rock, from national
-statistics weighted by tonnage
+The central values take the world's aggregates as 29% carbonate rock: national
+statistics where they exist and assumed mixes elsewhere, weighted by tonnage
 ([`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv)):
 
 - Five countries publish a split by rock type, 9% of world tonnage between them. The US
   is 36% carbonate, Britain 41%, France 32%, Germany 22% and Japan 9%: 31% together.
 - China, with 39% of world tonnage, has no split that could be found. Its mix is assumed
-  from its geology and the countries above: 46% carbonate, with a range of 26–63%. India
-  (15% of tonnage) is assumed mostly granite, gneiss and basalt, at 5%.
+  from its geology and the countries above: 46% carbonate, with a range of 26–63%. That
+  assumption alone supplies 18 of the 29 points. India (15% of tonnage) is assumed
+  mostly granite, gneiss and basalt, at 5%.
 - Putting every row at its own low or high gives a world range of 17–42%. China alone
   moves the world between 21% and 36%.
 
@@ -184,12 +192,12 @@ chlorine (from PVC), calcium, manganese, sodium, chromium, magnesium, zinc and l
 Turned the other way, most of each major element sits in rock:
 
 - Over 90% of the oxygen, silicon, calcium, magnesium and sodium in man-made materials is
-  in concrete, aggregates and asphalt.
+  in construction minerals (concrete, aggregates, asphalt and plasterboard).
 - So is 83% of the aluminium and 45% of the iron, as oxides in rock and cement rather
   than as metal. The 115 Mt of aluminium metal made each year is about 4% of the
   aluminium in man-made materials.
 - Carbon is split between rock (limestone in aggregates and bitumen in asphalt, 63%), wood
-  and paper (20%) and polymers (17%). Chlorine is all in PVC.
+  and paper (19%) and polymers (17%). Chlorine is all in PVC.
 
 The rock share of iron, aluminium and manganese is at the high end, because the silicate
 part of aggregates is modelled as average crust, and real sand is richer in quartz. The
@@ -268,6 +276,8 @@ next to every other per-element number in
 
 ## 2. Mined and raw materials
 
+### 2a. What is extracted
+
 ![Raw materials by tonnage](figures/raw_materials.png)
 
 - **Extraction.** The world extracted 95 Gt of raw material in 2020 (UNEP IRP Global
@@ -289,6 +299,47 @@ The ranked list is in [`data/raw_materials.csv`](data/raw_materials.csv). The ti
 release behind it is [`data/usgs_world_totals.csv`](data/usgs_world_totals.csv): 97 world
 production series, all converted to tonnes, with the country rows in
 [`data/usgs_country_production.csv`](data/usgs_country_production.csv).
+
+### 2b. How much is made from recycled material
+
+![Share of each material made from scrap or recovered material](figures/recycled_content.png)
+
+- **At least a fifth of the engineered materials are made from scrap or recovered
+  material.** Each material's recycled share, applied to its tonnage, gives at least
+  0.8 Gt of the 3.9 Gt (21%). Taking steel's electric-furnace share instead of its lower
+  bound gives 0.9 Gt (24%). Materials without a world figure, such as wood, cast iron and
+  lead, count as none recycled. Polyester fibre is left out of the total, in case its
+  recycled PET is also counted in plastics' recyclate.
+- **Across everything the economy uses, the share is 9%.** UNEP's Global Resources
+  Outlook 2024 puts recycled and recovered resources at 9.5 of the 105.7 Gt consumed in
+  2019, a total that includes fuels, food and feed.
+- **Material by material:**
+  - Paper: 56% of the fibre that goes into it is recovered paper (243 of 431 Mt; FAO,
+    2024).
+  - Aluminium: 36% (42 of 116 Mt; IAI, 2025).
+  - Copper: 32%. That is 5.3 Mt refined from scrap plus 5.9 Mt of scrap melted directly
+    by fabricators, of 34.6 Mt used (ICSG, 2025).
+  - Steel: at least 23%. Nobody publishes world scrap use, so this is a mass balance.
+    Of the 1,849 Mt of crude steel made in 2025, all the pig iron (1,271 Mt) and direct
+    reduced iron (153 Mt) made could account for 1,424 Mt, which leaves at least 425 Mt
+    to scrap. It is a lower bound because steelmaking loses more metal to slag and dust
+    than the 38 Mt of alloying elements add (yields of about 90% are typical; not sourced
+    here), and some pig iron goes to foundries. Separately, 30% of crude steel is made
+    in electric arc furnaces, which run mostly on scrap (worldsteel).
+  - Glass: 21%, or 27 Mt of cullet a year (Harder 2018, cited by Westbroek et al. 2021,
+    for 2014).
+  - Zinc: 13% of refined zinc (ILZSG, 2023).
+  - Polyester fibre: 12%, mostly from PET bottles (Textile Exchange, 2024).
+  - Plastics: 10% post-consumer recyclate, nearly all of it mechanically recycled (41 of
+    431 Mt; Plastics Europe, 2024).
+  - Aggregates: 9% recycled in Europe (256 of 2,916 Mt in the EU, the UK and EFTA;
+    Aggregates Europe, 2024). No world figure was found.
+- **So most of what is made is new material.** Even at the higher figure, three-quarters
+  of the engineered material made each year comes from newly mined, extracted or harvested
+  raw material.
+
+Every share, with the rows of `data/production.csv` and `data/forms.csv` it comes from
+and their quotes, is in [`data/recycled_content.csv`](data/recycled_content.csv).
 
 ## 3. Classes and subclasses
 
@@ -338,11 +389,11 @@ over:
 - The 3.9 Gt of engineered materials (everything but construction minerals, bricks and
   tiles) are 7.5% of the mass and two-thirds of the value. They average about $1,000 a
   tonne, against $43 for the rest.
-- Concrete ($1.4 trillion) and steel ($1.0 trillion) lead, as they do by mass. But
-  concrete takes an EU price ($47 a tonne, ready-mixed), and most concrete is made in
-  Asia. In China, cement sells for about a third of the EU price ($41 against $128 a
-  tonne), so the world's concrete is probably worth less, and steel may well be the
-  larger.
+- Concrete ($1.4 trillion) and steel ($1.0 trillion) lead, though by mass steel comes
+  only fifth, after concrete, unbound aggregates, bricks and asphalt. Concrete takes an
+  EU price ($47 a tonne, ready-mixed), and most concrete is made in Asia. In China,
+  cement sells for about a third of the EU price ($41 against $128 a tonne), so the
+  world's concrete is probably worth less, and steel may well be the larger.
 - Next come plastics ($585bn), paper and board ($391bn), copper ($306bn), the precious
   metals ($292bn) and aluminium ($279bn). Gold alone, 3,300 t a year, is worth $252bn,
   and the 29,000 t of gold, silver and platinum metals are worth more than the 115 Mt of
@@ -350,16 +401,20 @@ over:
 - Unbound aggregates are a quarter of the mass and under 3% of the value, at about $13 a
   tonne.
 
-Each price is a first-sale price per tonne with its source, a low and a high, in
-[`data/material_prices.csv`](data/material_prices.csv):
+Thirty-nine of the 84 materials take a first-sale price per tonne, with its source, a
+low and a high, from the 40 rows of
+[`data/material_prices.csv`](data/material_prices.csv). Another 44, mostly precious,
+minor and specialty metals worth $363bn (6% of the total), take the element prices of
+section 1c, with no range; gold's $252bn is one of them. Thulium has no price. The
+sources:
 
 - LME metals, rubber and cotton: World Bank Pink Sheet averages for 2024.
-- Steel, polymers, fibres, glass, tiles, refractories, castings and ferroalloys: world
-  export unit values from UN Comtrade. For steel, float glass and polyester fibre, which
+- Steel, polymers, fibres, glass, tiles, plasterboard, refractories, castings and
+  ferroalloys: world export unit values from UN Comtrade. For steel, float glass and polyester fibre, which
   China makes half or more of, the central is the mean of that and China's home price
   (National Bureau of Statistics, net of VAT).
 - Concrete, asphalt and bricks: Eurostat PRODCOM, EU only. Aggregates: USGS and PRODCOM.
-  Wood and paper: FAOSTAT.
+  Wood and paper: FAOSTAT. Magnesium and titanium: USGS.
 
 The weakest rows are bricks, whose price per m³ needs an assumed density, and the local
 products priced in Europe ([`data/material_prices_notes.md`](data/material_prices_notes.md)).
@@ -376,7 +431,7 @@ mined commodities, before they are made into materials. The numbers are in
 - **Steel.** In 2017, long products (bar, rod, rebar and sections) were 49% of hot-rolled
   output and flat products (coil, sheet and plate) 47%. The more detailed 2014 split of
   hot-rolled products puts sheet and coil at 23%, rebar 17%, plate 16% and wire rod 12%,
-  and leaves 12% not itemised. Coated sheet (121 Mt) and welded tube (91 Mt) are made from
+  and leaves 12.5% not itemised. Coated sheet (121 Mt) and welded tube (91 Mt) are made from
   those products, so they are not added on top. worldsteel's free yearbooks stop there,
   and China stopped reporting the detail in 2015.
 - **Aluminium, 2024 demand.** Extrusions 34%, flat-rolled products including foil 32%,
@@ -390,7 +445,7 @@ mined commodities, before they are made into materials. The numbers are in
 
 The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
 rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
-source quote for each number. World and regional production figures, 377 sourced rows
+source quote for each number. World and regional production figures, 378 sourced rows
 from bulk chemicals to carbon fibre, are in [`data/production.csv`](data/production.csv).
 
 ![A map of engineered materials, by material and form](figures/engineered_map.png)
@@ -658,6 +713,10 @@ Independent figures that the numbers above can be checked against:
   - Refractories: a 2019 forecast.
   - Ceramic tiles: m² converted at one Spanish average weight (±25%).
   - Concrete: modelled from cement, not counted.
+- **Recycled content.** No world statistic reports steel scrap use, so steel's share is a
+  lower bound from a mass balance. The glass share is from 2014, and recycled aggregates
+  are counted for Europe only. Wood, cast iron and lead have no world figure and count as
+  none recycled.
 - **Product forms:**
   - Plastics: no world split by form (film, sheet, pipe, profile) was found.
   - Steel: forms stop in 2017 (long and flat) and 2014 (detail), and there is no
@@ -713,6 +772,7 @@ python 16_element_classes.py    # the class of material that holds each element
 python 17_value_by_material.py  # mass against value, material by material
 python 18_aggregate_sensitivity.py # element shares against the carbonate share of aggregates
 python 19_overview.py           # the summary figure at the top of this report
+python 20_recycled_content.py   # share of each material made from recycled feedstock
 ```
 
 The research tables in `data/` (production, forms, distributors, suppliers, and the
@@ -730,11 +790,12 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/element_value.csv`](data/element_value.csv), [`element_value_chains.csv`](data/element_value_chains.csv) | value of each element's production at 2024 prices |
 | [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
 | [`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv), [`aggregates_rock_types_estimate.csv`](data/aggregates_rock_types_estimate.csv) | the carbonate share of aggregates in 14 country and regional rows, each sourced or marked assumed; the weighted world estimate |
-| [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both scenarios), of each class, and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
+| [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both bounding scenarios and the central estimate), of each class (in `class_composition.csv`, the plain `Construction minerals` column is the carbonate-rich scenario), and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
 | [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/material_prices.csv`](data/material_prices.csv), [`value_by_material.csv`](data/value_by_material.csv) | 2024 first-sale prices per tonne, 40 sourced rows with a low and a high; each material's tonnage, price and value |
-| [`data/production.csv`](data/production.csv) | world and regional production figures, 377 sourced rows |
+| [`data/recycled_content.csv`](data/recycled_content.csv) | the share of each material made from recycled feedstock, with the production and forms rows it draws on |
+| [`data/production.csv`](data/production.csv) | world and regional production figures, 378 sourced rows |
 | [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv), [`engineered_map.csv`](data/engineered_map.csv) | product-form and end-use splits, 290 sourced rows; the engineered-materials map, tile by tile |
 | [`data/catalogs/`](data/catalogs/), [`catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv), [`catalog_forms.csv`](data/catalog_forms.csv), [`metal_forms_vs_listings.csv`](data/metal_forms_vs_listings.csv), [`catalog_element_availability.csv`](data/catalog_element_availability.csv) | the catalog census and what is derived from it |
 | [`data/distributors.csv`](data/distributors.csv), [`distribution_channels.csv`](data/distribution_channels.csv) | 116 distributors in 9 segments; channel shares |
