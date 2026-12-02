@@ -164,6 +164,17 @@ Cement is not valued as calcium, because it is a processed material, and at the 
 price it would top the table on its own. Per-chain detail is in
 [`data/element_value_chains.csv`](data/element_value_chains.csv).
 
+![A map of the elements: production against price](figures/element_price_volume.png)
+
+Plotted against price, the elements fall along a band: the more of an element is made,
+the cheaper a kilogram of it (a slope of about −0.6 on log-log axes). Half of the 69
+elements with a price (36) are worth between $1bn and $100bn a year, and the median is
+$2.1bn. Gold, the platinum-group metals and silver sit furthest above the band, followed by
+copper and aluminium. Furthest below it are lanthanum, samarium, ytterbium and
+europium, rare earths mined along with the valuable ones whether or not they are wanted,
+and mercury and cadmium, by-products whose uses are shrinking. The numbers are in
+[`data/element_price_volume.csv`](data/element_price_volume.csv).
+
 ### 1d. How concentrated each element's supply is
 
 ![Top producing country's share by element](figures/pt_top_country_share.png)
@@ -524,6 +535,7 @@ python 11_catalogs.py           # stock sellers' listings against tonnage; eleme
 python 05_periodic_tables.py    # again, to draw the availability map from 11's output
 python 12_distributors.py       # distributors and channel shares
 python 13_suppliers.py          # largest producers
+python 14_price_volume.py       # production against price, per element
 ```
 
 The research tables in `data/` (production, forms, distributors, suppliers, and the
