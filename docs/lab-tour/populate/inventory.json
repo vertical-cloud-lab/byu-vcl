@@ -663,48 +663,22 @@
    "facing": "down",
    "rot": 0,
    "source": {
-    "cad": true,
-    "label": "lab-models CAD (byu-vcl PR #240)",
-    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
-   },
-   "ev": "t0317_A, t0317_B, t0341_A",
-   "est": false,
-   "label": true,
-   "wall": false,
-   "glb": "../populate/assets/repowder.glb",
-   "up": "z",
-   "seq": -9,
-   "tint": {
-    "cabinet": "#2338b5",
-    "hmi screen": "#0e1a2b",
-    "furnace": "#c8cdd2",
-    "collar": "#c8cdd2",
-    "neck": "#c8cdd2",
-    "chamber": "#c8cdd2",
-    "chute": "#c8cdd2",
-    "clamp": "#c8cdd2"
-   },
-   "short": "rePowder atomizer"
-  },
-  {
-   "id": "repowder-stainless-housing-and-hopper",
-   "name": "rePowder stainless housing and hopper",
-   "group": "enclosure",
-   "x": 1.959,
-   "y": 0.803,
-   "elev": 0.0,
-   "facing": "down",
-   "rot": 0,
-   "source": {
     "cad": false,
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0317_B: the silver housing in front of the blue cabinet",
+   "ev": "t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step",
    "est": false,
-   "label": false,
+   "label": true,
    "wall": false,
-   "kind": "steelHousing"
+   "kind": "repowder",
+   "opts": {
+    "w": 1.058,
+    "h": 1.59,
+    "d": 0.835
+   },
+   "seq": -9,
+   "short": "rePowder atomizer"
   },
   {
    "id": "argon-cylinder-1--5n---brass-regulator",
@@ -729,7 +703,8 @@
     "d": 0.23,
     "h": 1.45,
     "body": "#1f2b5c",
-    "cap": "#c9a54a"
+    "cap": "#c9a54a",
+    "shoulder": "#8a4b2c"
    },
    "seq": -8,
    "short": "Gas cylinders"
@@ -757,7 +732,8 @@
     "d": 0.23,
     "h": 1.45,
     "body": "#22306a",
-    "cap": "#e8772e"
+    "cap": "#e8772e",
+    "shoulder": "#7a3f2c"
    },
    "seq": -8
   },
@@ -783,8 +759,9 @@
    "opts": {
     "d": 0.23,
     "h": 1.42,
-    "body": "#5a2a2a",
-    "cap": "#2a8a8a"
+    "body": "#22306a",
+    "cap": "#2a8a8a",
+    "shoulder": "#5a2a2a"
    },
    "seq": -8
   },
@@ -858,7 +835,7 @@
     "w": 0.6,
     "d": 0.62,
     "h": 0.74,
-    "color": "#2a2d31"
+    "color": "#3a3f46"
    },
    "short": "Heat exchanger"
   },
@@ -958,7 +935,8 @@
     "d": 0.76,
     "h": 0.74,
     "top": "#d9c29a",
-    "legs": "#8a929b"
+    "legs": "#8a929b",
+    "base": "sitstand"
    },
    "short": "Consumables desk"
   },
@@ -2290,7 +2268,7 @@
    "kind": "officeChair",
    "opts": {
     "seat": "#6b2a6a",
-    "back": "#24272c"
+    "back": "#6b2a6a"
    }
   },
   {
@@ -2904,21 +2882,19 @@
    "facing": "down",
    "rot": 0,
    "source": {
-    "cad": true,
-    "label": "lab-models CAD (byu-vcl PR #240)",
-    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
    },
-   "ev": "t0417_A, t0425_A: the H2D is in CB154 now",
+   "ev": "t0417_A, t0425_A, t0423_B: black body, light-grey front frame round a big window; size from lab-models bambu_h2d.step",
    "est": false,
    "label": true,
    "wall": false,
-   "glb": "../populate/assets/h2d.glb",
-   "up": "z",
-   "tint": {
-    "frame": "#a3a9b0",
-    "front strip": "#d5d9de",
-    "door glass": "#1d2630",
-    "lid glass": "#2a3440"
+   "kind": "h2dPrinter",
+   "opts": {
+    "w": 0.492,
+    "h": 0.626,
+    "d": 0.515
    },
    "short": "H2D"
   },
@@ -4345,16 +4321,20 @@
    "facing": "up",
    "rot": 0,
    "source": {
-    "cad": true,
-    "label": "Opentrons' reference STEP",
-    "url": "https://github.com/Opentrons/ot2"
+    "cad": false,
+    "label": "new model",
+    "url": "../scene/assets.js"
    },
-   "ev": "t0001_A, t0013_B, t0537_A",
+   "ev": "t0001_A, t0013_B, t0537_A: the black cardboard box round the robot, its back flap open, the router on top; envelope from Opentrons' STEP",
    "est": false,
    "label": true,
    "wall": false,
-   "glb": "../populate/assets/ot2.glb",
-   "tint": "#1d1f23",
+   "kind": "ot2Blackout",
+   "opts": {
+    "w": 0.624,
+    "h": 0.662,
+    "d": 0.567
+   },
    "short": "OT-2"
   },
   {
@@ -4700,7 +4680,7 @@
    "id": "pc-tower--ezstat-windows-7-pc",
    "name": "PC tower (EZstat Windows 7 PC)",
    "group": "desk",
-   "x": 5.512,
+   "x": 6.312,
    "y": 9.165,
    "elev": 0.9,
    "facing": "up",
@@ -4743,7 +4723,7 @@
    "name": "EZstat Pro potentiostat",
    "group": "desk",
    "x": 7.458,
-   "y": 7.754,
+   "y": 8.004,
    "elev": 0.9,
    "facing": "left",
    "rot": 0,
@@ -7075,8 +7055,8 @@
    "id": "big-grey-trash-can-with-black-liner",
    "name": "Big grey trash can with black liner",
    "group": "board",
-   "x": 7.408,
-   "y": 4.22,
+   "x": 7.358,
+   "y": 3.64,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -7085,7 +7065,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0157_A, t0161_A",
+   "ev": "t0157_A, t0161_A; rim measured in t0209_B (posed)",
    "est": false,
    "label": false,
    "wall": false,
@@ -7093,15 +7073,16 @@
    "opts": {
     "d": 0.56,
     "h": 0.8,
-    "color": "#5f6369"
+    "color": "#5f6369",
+    "dolly": true
    }
   },
   {
    "id": "yellow-class-d-extinguisher",
    "name": "Yellow Class D extinguisher",
    "group": "board",
-   "x": 7.658,
-   "y": 3.703,
+   "x": 7.708,
+   "y": 4.0,
    "elev": 0.0,
    "facing": "left",
    "rot": 0,
@@ -7110,7 +7091,7 @@
     "label": "lab-tour model",
     "url": "../scene/models.js"
    },
-   "ev": "t0157_A, gripper cam 11-05",
+   "ev": "t0157_A, gripper cam 11-05; right of the big can in t0489_B",
    "est": false,
    "label": true,
    "wall": false,
@@ -7954,7 +7935,10 @@
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "labStool"
+   "kind": "labStool",
+   "opts": {
+    "back": "pad"
+   }
   },
   {
    "id": "black-lab-stool-with-foot-ring--island---2",
@@ -7974,7 +7958,10 @@
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "labStool"
+   "kind": "labStool",
+   "opts": {
+    "back": "pad"
+   }
   },
   {
    "id": "grey-office-chair--island--west",

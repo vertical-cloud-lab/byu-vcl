@@ -12,13 +12,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as MD from './models.js';
 import { ASSET_BUILDERS } from './assets.js';
+import { BUILDERS as FURNITURE } from './assets_furniture.js';
+import { BUILDERS as ROOMKIT } from './assets_room.js';
+import { BUILDERS as EQUIPMENT } from './assets_equipment.js';
+import { MATERIALS } from './tex.js';
 import { ROOM, ENCLOSURE } from './lab.js';
 
 const W = 1920, H = 1080, DEG = Math.PI / 180;
 const Q = new URLSearchParams(location.search);
 const MODE = Q.get('mode') || 'populate';
 const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
-const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS };
+if (Q.get('tex') !== '0') MD.useMaterials(MATERIALS);   // procedural block, concrete, oak, epoxy, galvanized ... (?tex=0: flat colours)
+const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS, ...EQUIPMENT, ...FURNITURE, ...ROOMKIT };   // later modules win (pineTable: furniture's)
 const overlay = document.getElementById('overlay');
 
 const renderer = new THREE.WebGLRenderer({ antialias: Q.get('aa') !== '0', preserveDrawingBuffer: true });
@@ -78,6 +83,13 @@ function buildWall(w) {
     slab(full, a, dir, n, o.from, o.to, t, 2.13, h, wallMats());
     const door = Array(6).fill(MD.mat('door'));
     slab(full, a, dir, n, o.from + 0.03, o.to - 0.03, 0.045, 0, 2.11, door);
+    // hollow-metal frame: two jambs and a head standing 2 cm proud of the room-side face (n points out of the room)
+    const frame = (s0, s1, y0, y1) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(s1 - s0, y1 - y0, 0.02), MD.mat('doorFrame'));
+      m.position.set(a.x + dir.x * (s0 + s1) / 2 - n.x * 0.01, (y0 + y1) / 2, a.y + dir.y * (s0 + s1) / 2 - n.y * 0.01);
+      m.rotation.y = Math.atan2(-dir.y, dir.x); m.castShadow = true; m.receiveShadow = true; full.add(m);
+    };
+    frame(o.from - 0.05, o.from + 0.02, 0, 2.18); frame(o.to - 0.02, o.to + 0.05, 0, 2.18); frame(o.from - 0.05, o.to + 0.05, 2.11, 2.18);
     slab(curb, a, dir, n, o.from + 0.03, o.to - 0.03, 0.045, 0, ROOM.curb, door);
     s = o.to;
   }
@@ -165,7 +177,8 @@ async function buildItem(it) {
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       if (tints) {
-        const key = Object.keys(tints).find((k) => k !== '*' && (o.name || '').toLowerCase().includes(k.toLowerCase())) || (tints['*'] ? '*' : null);
+        const nm = (o.name || '').toLowerCase().replace(/_/g, ' ');   // GLTFLoader turns spaces in node names into underscores
+        const key = Object.keys(tints).find((k) => k !== '*' && nm.includes(k.toLowerCase())) || (tints['*'] ? '*' : null);
         if (key) { o.material = o.material.clone(); o.material.color = new THREE.Color(tints[key]); if (o.material.map) o.material.map = null; o.material.metalness = Math.min(o.material.metalness ?? 0, 0.3); }
       }
     });
@@ -255,7 +268,7 @@ const INV = await (await fetch('../populate/inventory.json')).json();
 buildRoom();
 const CEILING_FIX = [];   // fixtures on the enclosure's ceiling: hidden with it in the views from above
 for (const f of INV.fixtures) {
-  const g = await buildItem(f); scene.add(g); mergeItem(g);
+  const g = await buildItem(f); scene.add(g); mergeItem(g); g.userData.fixture = f.name;
   if (/enclosure ceiling/.test(f.name)) CEILING_FIX.push(g);
   if (['wallBoard', 'towelDispenser', 'fireAlarm', 'wallSign', 'disconnect', 'hook', 'shutter', 'wallPipes'].includes(f.kind)) WALL_FIX.push({ g, p: v2(f.x, f.y) });
 }
@@ -272,6 +285,11 @@ for (const it of INV.items) {
   ITEMS.push({ it, g, bb, size: bb.getSize(new THREE.Vector3()).length() });
 }
 if (ENC) ENC.userData.withRoof = CEILING_FIX;
+// world-space boxes of every object and fixture, for checking the layout against the walk (populate/still.mjs BOXES=...)
+const FIXBOX = [];
+scene.traverse((o) => { if (o.userData?.fixture) FIXBOX.push({ name: o.userData.fixture, box: new THREE.Box3().setFromObject(o) }); });
+window.BOXES = () => [...ITEMS.map((x) => ({ name: x.it.name, group: x.it.group, kind: x.it.kind || x.it.glb, box: [x.bb.min.toArray(), x.bb.max.toArray()] })),
+  ...FIXBOX.map((f) => ({ name: f.name, group: 'fixture', box: [f.box.min.toArray(), f.box.max.toArray()] }))];
 await Promise.all(PENDING);   // decal photos loaded before the first frame
 const GROUPS = INV.groups.map((gr) => ({ ...gr, items: ITEMS.filter((x) => x.it.group === gr.id) }));
 for (const x of ITEMS) if (!GROUPS.find((gr) => gr.id === x.it.group)) console.error('item in unknown group', x.it.id, x.it.group);

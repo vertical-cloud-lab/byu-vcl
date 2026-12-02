@@ -19,8 +19,7 @@ led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.13
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
 whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,7.85,1.05,wallBoard,lab-tour model,,
 atomizer-enclosure--17---10-3---9-ft,"Atomizer enclosure, 17 × 10.3 × 9 ft",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
-amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0317_B, t0341_A"
-repowder-stainless-housing-and-hopper,rePowder stainless housing and hopper,enclosure,1.959,0.803,0.0,steelHousing,new model,,t0317_B: the silver housing in front of the blue cabinet
+amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder,new model,,"t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step"
 argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.453,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
 argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,4.712,0.2,0.0,cylinder,new model,,t0309_A
 gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.971,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
@@ -108,7 +107,7 @@ cell-camera-2--pi-camera-on-its-post,Cell camera 2 (Pi camera on its post),piper
 pi-5-for-cell-camera-2,Pi 5 for cell camera 2,piper,0.144,4.362,0.78,pi,lab-tour model,,robot-arms#38
 yellow-e-stop-on-the-front-right-leg,Yellow E-stop on the front-right leg,piper,1.24,4.262,0.45,bin,lab-tour model,,t0457_A
 black-top-bench-with-wood-cabinet--h2d-b,Black-top bench with wood cabinet (H2D bench),piper,2.565,3.6,0.0,labBench,lab-tour model,,"t0413_A, t0415_B, t0417_A"
-bambu-lab-h2d--théoden,"Bambu Lab H2D ""Théoden""",piper,2.205,3.57,0.91,h2d.glb,lab-models CAD (byu-vcl PR #240),,"t0417_A, t0425_A: the H2D is in CB154 now"
+bambu-lab-h2d--théoden,"Bambu Lab H2D ""Théoden""",piper,2.205,3.57,0.91,h2dPrinter,new model,,"t0417_A, t0425_A, t0423_B: black body, light-grey front frame round a big window; size from lab-models bambu_h2d.step"
 ams-2-pro-on-the-h2d,AMS 2 Pro on the H2D,piper,2.205,3.57,1.536,amsTop,new model,,t0425_A
 white-printed-stand--blue-tape,"White printed stand, blue tape",piper,2.665,3.65,0.91,printedPart,new model,,t0417_A
 bambu-accessory-box,Bambu accessory box,piper,2.865,3.8,0.91,box,new model,,t0417_A
@@ -164,7 +163,7 @@ black-foam-boards-leaning-on-the-wall,Black foam boards leaning on the wall,entr
 white-lab-coat,White lab coat,entrance,2.78,9.445,1.66,coat,new model,,"t0013_B, t0533_A"
 black-coat,Black coat,entrance,2.98,9.445,1.66,coat,new model,,"t0013_B, t0533_A"
 black-office-chair,Black office chair,entrance,3.9,8.15,0.0,officeChair,new model,,t0497_A
-opentrons-ot-2--blacked-out-with-cardboa,Opentrons OT-2 (blacked out with cardboard),desk,5.334,9.235,0.9,ot2.glb,Opentrons' reference STEP,,"t0001_A, t0013_B, t0537_A"
+opentrons-ot-2--blacked-out-with-cardboa,Opentrons OT-2 (blacked out with cardboard),desk,5.334,9.235,0.9,ot2Blackout,new model,,"t0001_A, t0013_B, t0537_A: the black cardboard box round the robot, its back flap open, the router on top; envelope from Opentrons' STEP"
 white-tray-beside-the-ot-2,White tray beside the OT-2,desk,4.877,9.185,0.9,box,new model,,"t0013_A, t0535_B, t0537_A"
 black-tube-rack-on-the-white-tray,Black tube rack on the white tray,desk,4.927,9.165,0.97,printedPart,new model,,t0535_B
 black-divider-strip-on-the-white-tray,Black divider strip on the white tray,desk,4.877,9.085,0.97,printedPart,new model,,t0535_B
@@ -179,9 +178,9 @@ keyboard,Keyboard,desk,6.462,8.865,0.9,keyboard,new model,,t0021_A
 mouse,Mouse,desk,6.162,8.845,0.9,mouse,new model,,t0021_A
 pc-tower--caedm-workstation,PC tower (CAEDM workstation),desk,7.012,9.135,0.9,pcTower,lab-tour model,,"robot-arms#2 photo B, t0053_A"
 box-on-the-tower,Box on the tower,desk,7.012,9.135,1.32,box,new model,,robot-arms#2 photo B
-pc-tower--ezstat-windows-7-pc,PC tower (EZstat Windows 7 PC),desk,5.512,9.165,0.9,pcTower,lab-tour model,,t0021_A
+pc-tower--ezstat-windows-7-pc,PC tower (EZstat Windows 7 PC),desk,6.312,9.165,0.9,pcTower,lab-tour model,,t0021_A
 cubxl-liquid-handler--proverxl-4030-fram,CubXL liquid handler (PROVerXL 4030 frame),desk,7.438,8.534,0.9,cubxl.glb,lab-models CAD (byu-vcl PR #240),,"t0033_A, t0057_B"
-ezstat-pro-potentiostat,EZstat Pro potentiostat,desk,7.458,7.754,0.9,potentiostat,lab-tour model,,#133 photos
+ezstat-pro-potentiostat,EZstat Pro potentiostat,desk,7.458,8.004,0.9,potentiostat,lab-tour model,,#133 photos
 cubxl-pi-5,CubXL Pi 5,desk,7.658,8.834,0.9,pi,lab-tour model,,#133
 cubxl-deck-camera,CubXL deck camera,desk,7.138,8.534,1.52,camera,lab-tour model,,#133
 carton-on-run-a--by-the-whiteboard,Carton on run A (by the whiteboard),desk,7.408,7.023,0.9,box,new model,,"t0033_A, t0057_B"
@@ -271,8 +270,8 @@ blue-pololu-box,Blue Pololu box,board,7.478,6.09,0.45,box,new model,,"t0089_A, t
 carton-with-an-orange-label--electronics,Carton with an orange label (electronics),board,7.478,6.39,0.45,box,new model,,"t0089_A, t0105_A, t0145_A"
 white-plastic-tray-with-a-funnel,White plastic tray with a funnel,board,7.478,5.97,0.1,tote,new model,,"t0089_A, t0105_A, t0145_A"
 bambu-lab-a1-mini--on-the-whiteboard-ben,Bambu Lab A1 mini (on the whiteboard bench),board,7.428,6.57,0.91,a1mini.glb,lab-models CAD (byu-vcl PR #240),,"t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead"
-big-grey-trash-can-with-black-liner,Big grey trash can with black liner,board,7.408,4.22,0.0,trashCan,new model,,"t0157_A, t0161_A"
-yellow-class-d-extinguisher,Yellow Class D extinguisher,board,7.658,3.703,0.0,extinguisher,lab-tour model,,"t0157_A, gripper cam 11-05"
+big-grey-trash-can-with-black-liner,Big grey trash can with black liner,board,7.358,3.64,0.0,trashCan,new model,,"t0157_A, t0161_A; rim measured in t0209_B (posed)"
+yellow-class-d-extinguisher,Yellow Class D extinguisher,board,7.708,4.0,0.0,extinguisher,lab-tour model,,"t0157_A, gripper cam 11-05; right of the big can in t0489_B"
 island--two-black-top-benches-and-a-rais,Island: two black-top benches and a raised wood shelf,island,4.6,6.45,0.0,islandBench,new model,yes,"t0169_B, t0189_B, t0485_B"
 bench-vise--orange-handle,Bench vise (orange handle),island,5.01,5.33,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"
 label-printer--white,Label printer (white),island,5.11,5.7,0.9,printedPart,new model,,"t0169_B, t0189_B, t0485_B"

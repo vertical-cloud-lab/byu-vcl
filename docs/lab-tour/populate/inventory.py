@@ -124,22 +124,23 @@ fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.
 g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), 9 ft tall, two clear strip doors',
           cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
 add(g, 'Atomizer enclosure, 17 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
-add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder.glb', up='z', x=7.15 * F, y=1.65 * F, src='lab', label=True, seq=-9, ev='t0317_A, t0317_B, t0341_A',
-    tint={'cabinet': '#2338b5', 'hmi screen': '#0e1a2b', 'furnace': '#c8cdd2', 'collar': '#c8cdd2', 'neck': '#c8cdd2', 'chamber': '#c8cdd2', 'chute': '#c8cdd2', 'clamp': '#c8cdd2'})
-add(g, 'rePowder stainless housing and hopper', kind='steelHousing', x=7.15 * F - 0.22, y=1.65 * F + 0.3, src='new', ev='t0317_B: the silver housing in front of the blue cabinet')
-add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a'), x=11.55 * F + DX, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
-add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e'), x=12.4 * F + DX, y=0.2, seq=-8, ev='t0309_A')
-add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#5a2a2a', cap='#2a8a8a'), x=13.25 * F + DX, y=0.2, seq=-8, ev='t0293_A, t0309_A')
+# the rePowder, the H2D and the OT-2's blackout are built to the walk frames rather than from lab-models' STEP
+# approximations (byu-vcl PR #240), which had the wrong colours and proportions; the OT-2 box keeps the CAD's envelope
+add(g, 'AMAZEMET rePowder ultrasonic atomizer', kind='repowder', opts=dict(w=1.058, h=1.59, d=0.835), x=7.15 * F, y=1.65 * F, src='new', label=True, seq=-9,
+    ev='t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step')
+add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a', shoulder='#8a4b2c'), x=11.55 * F + DX, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
+add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e', shoulder='#7a3f2c'), x=12.4 * F + DX, y=0.2, seq=-8, ev='t0309_A')
+add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#22306a', cap='#2a8a8a', shoulder='#5a2a2a'), x=13.25 * F + DX, y=0.2, seq=-8, ev='t0293_A, t0309_A')
 add(g, 'Three-place cylinder wall rack and chains', kind='bin', opts=dict(w=0.85, d=0.06, h=0.05, m='steelDark'), x=12.4 * F + DX, y=0.04, elev=1.05, src='tour', ev='t0309_A')
 add(g, 'Nilfisk CFM 118EXP ATEX vacuum', kind='vacuum', x=12.9 * F + DX, y=2.5 * F, src='tour', label=True, ev='t0309_A')
 # the black AMAZEMET heat-exchanger cabinet stands against the back wall between the desk and the atomizer, with the
 # chilled-water drops behind it and the AirGradient on top (t0313_B, t0317_B, t0339_B)
-add(g, 'Heat exchanger (black AMAZEMET cabinet)', kind='heatSink', opts=dict(w=0.6, d=0.62, h=0.74, color='#2a2d31'), x=1.45, y=0.62, facing='down', label=True, ev='t0317_B, t0339_B')
+add(g, 'Heat exchanger (black AMAZEMET cabinet)', kind='heatSink', opts=dict(w=0.6, d=0.62, h=0.74, color='#3a3f46'), x=1.45, y=0.62, facing='down', label=True, ev='t0317_B, t0339_B')
 add(g, 'AirGradient ONE air monitor (on the heat exchanger)', kind='airgradient', x=1.5, y=0.66, elev=0.74, src='tour', label=True, ev='t0339_B: the white monitor on the heat exchanger')
 add(g, 'Carton on the heat exchanger ("this side up")', **B(0.24, 0.2, 0.32), x=1.62, y=0.45, elev=0.74, ev='t0339_B')
 add(g, 'Papers on the heat exchanger', kind='sheet', opts=dict(w=0.22, d=0.28, n=2), x=1.3, y=0.68, elev=0.74, rot=10, ev='t0339_B')
 desk = S(0.6, 0.42, 1.1, 0.76, 0.74, 'down')
-add(g, 'Consumables desk (sit-stand, light wood top)', kind='deskTable', opts=dict(w=1.1, d=0.76, h=0.74, top='#d9c29a', legs='#8a929b'), x=desk.x, y=desk.y, label=True, ev='t0313_B, t0329_B')
+add(g, 'Consumables desk (sit-stand, light wood top)', kind='deskTable', opts=dict(w=1.1, d=0.76, h=0.74, top='#d9c29a', legs='#8a929b', base='sitstand'), x=desk.x, y=desk.y, label=True, ev='t0313_B, t0329_B')
 for u, v, nm, spec in [
     (-0.5, -0.2, 'Black hard case', dict(kind='caseBox', opts=dict(w=0.42, d=0.3, h=0.14))),
     (-0.42, 0.12, 'Blue air hose', dict(kind='cableCoil', opts=dict(d=0.28, color='#3b82f6', t=0.03))),
@@ -198,7 +199,7 @@ for u, v, nm, spec in [
 ]:
     on(g, t2, u, v, nm, ev='t0385_A, t0389_B', **spec)
 on(g, t2, 0.3, 0.05, 'White bucket under table 2', elev=0, kind='bucket', opts=dict(d=0.28, h=0.36, body='#f4f4f2', lid='#f2c230'), ev='t0401_B')
-add(g, 'Purple office chair', kind='officeChair', opts=dict(seat='#6b2a6a', back='#24272c'), x=3.3 * F, y=7.0 * F, rot=200, ev='t0389_B, t0393_B')
+add(g, 'Purple office chair', kind='officeChair', opts=dict(seat='#6b2a6a', back='#6b2a6a'), x=3.3 * F, y=7.0 * F, rot=200, ev='t0389_B, t0393_B')
 add(g, 'Black drafting stool holding the power strip', kind='stool', x=13.3 * F + DX, y=9.6 * F, src='tour', ev='#288 photos')
 add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=dict(w=0.81, d=0.43, h=0.47, rods=0.5), x=10.8 * F + DX, y=2.4 * F, elev=2.84, src='tour', est=True, ev='w02MRlZhpNk thumbnail')
 add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F + DX, y=9.85 * F, elev=2.59, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
@@ -230,8 +231,8 @@ on(g, cell, 0.6, 0.6, 'Yellow E-stop on the front-right leg', elev=0.45, kind='b
 # bench's left end is just right of the pillar and its front about 0.8 m off the enclosure face
 h2b = S(2.565, 3.6, 1.29, 0.68, 0.91, 'down')
 add(g, 'Black-top bench with wood cabinet (H2D bench)', kind='labBench', opts=dict(w=1.29, d=0.68, h=0.91, base='woodCab'), x=h2b.x, y=h2b.y, src='tour', ev='t0413_A, t0415_B, t0417_A')
-on(g, h2b, -0.36, -0.03, 'Bambu Lab H2D "Théoden"', glb='h2d.glb', up='z', src='lab', label=True, ev='t0417_A, t0425_A: the H2D is in CB154 now',
-   tint={'frame': '#a3a9b0', 'front strip': '#d5d9de', 'door glass': '#1d2630', 'lid glass': '#2a3440'})
+on(g, h2b, -0.36, -0.03, 'Bambu Lab H2D "Théoden"', kind='h2dPrinter', opts=dict(w=0.492, h=0.626, d=0.515), src='new', label=True,
+   ev='t0417_A, t0425_A, t0423_B: black body, light-grey front frame round a big window; size from lab-models bambu_h2d.step')
 on(g, h2b, -0.36, -0.03, 'AMS 2 Pro on the H2D', elev=0.91 + 0.626, kind='amsTop', opts=dict(w=0.38, d=0.27, h=0.2), ev='t0425_A')
 for u, v, nm, spec in [
     (0.1, 0.05, 'White printed stand, blue tape', dict(kind='printedPart', opts=dict(w=0.18, d=0.16, h=0.2, color='#f4f4f2', kind='stand'))),
@@ -304,7 +305,8 @@ add(g, 'Black office chair', kind='officeChair', opts=dict(seat='#24272c', back=
 g = group('desk', 'The L-desk corner', 'OT-2, CubXL + EZstat Pro, the lab PCs, and the open shelves', cam=[3.6, 2.7, 6.6], at=[6.6, 1.1, 8.6], fov=48, drift=10)
 runB = S(15.1 * F + 7.85 * F / 2, L - 2.625 * F / 2, 7.85 * F, 2.625 * F, DESK_H, 'up')
 runA = S(W - 0.4, 22.25 * F + 9.13 * F / 2, 9.13 * F, 0.8, DESK_H, 'left')
-add(g, 'Opentrons OT-2 (blacked out with cardboard)', glb='ot2.glb', x=17.5 * F, y=L - 0.33, elev=DESK_H, facing='up', src='ot2', label=True, tint='#1d1f23', ev='t0001_A, t0013_B, t0537_A')
+add(g, 'Opentrons OT-2 (blacked out with cardboard)', kind='ot2Blackout', opts=dict(w=0.624, h=0.662, d=0.567), x=17.5 * F, y=L - 0.33, elev=DESK_H, facing='up', src='new', label=True,
+    ev="t0001_A, t0013_B, t0537_A: the black cardboard box round the robot, its back flap open, the router on top; envelope from Opentrons' STEP")
 add(g, 'White tray beside the OT-2', kind='box', opts=dict(w=0.45, d=0.3, h=0.07, color='#f4f4f2'), x=16.0 * F, y=L - 0.38, elev=DESK_H, facing='up', rot=-8, ev='t0013_A, t0535_B, t0537_A')
 add(g, 'Black tube rack on the white tray', kind='printedPart', opts=dict(w=0.12, d=0.08, h=0.04, color='#1f2226'), x=16.0 * F + 0.05, y=L - 0.4, elev=DESK_H + 0.07, facing='up', ev='t0535_B')
 add(g, 'Black divider strip on the white tray', kind='printedPart', opts=dict(w=0.4, d=0.04, h=0.015, color='#1f2226'), x=16.0 * F, y=L - 0.48, elev=DESK_H + 0.07, facing='up', rot=-8, ev='t0535_B')
@@ -319,9 +321,9 @@ on(g, pcs, 0.0, 0.25, 'Keyboard', kind='keyboard', ev='t0021_A')
 on(g, pcs, 0.3, 0.27, 'Mouse', kind='mouse', ev='t0021_A')
 on(g, pcs, -0.55, -0.02, 'PC tower (CAEDM workstation)', kind='pcTower', src='tour', ev='robot-arms#2 photo B, t0053_A')
 on(g, pcs, -0.55, -0.02, 'Box on the tower', elev=DESK_H + 0.42, **B(0.22, 0.3, 0.12), ev='robot-arms#2 photo B')
-on(g, pcs, 0.95, -0.05, 'PC tower (EZstat Windows 7 PC)', kind='pcTower', src='tour', ev='t0021_A')
+on(g, pcs, 0.15, -0.05, 'PC tower (EZstat Windows 7 PC)', kind='pcTower', src='tour', ev='t0021_A')
 add(g, 'CubXL liquid handler (PROVerXL 4030 frame)', glb='cubxl.glb', up='z', x=W - 0.42, y=28.0 * F, elev=DESK_H, facing='left', src='lab', label=True, ev='t0033_A, t0057_B')
-add(g, 'EZstat Pro potentiostat', kind='potentiostat', x=W - 0.42 + 0.02, y=28.0 * F - 0.78, elev=DESK_H, facing='left', src='tour', label=True, ev='#133 photos')
+add(g, 'EZstat Pro potentiostat', kind='potentiostat', x=W - 0.42 + 0.02, y=28.0 * F - 0.53, elev=DESK_H, facing='left', src='tour', label=True, ev='#133 photos')
 add(g, 'CubXL Pi 5', kind='pi', x=W - 0.2, y=28.0 * F + 0.3, elev=DESK_H, facing='left', src='tour', ev='#133')
 add(g, 'CubXL deck camera', kind='camera', opts=dict(cone=0.0, fov=100, tilt=-70), x=W - 0.72, y=28.0 * F, elev=DESK_H + 0.62, facing='left', rot=180, src='tour', wall=True, ev='#133')
 for u, v, nm, spec in [
@@ -435,8 +437,8 @@ for surf, u, e, nm, spec in [
 ]:
     on(g, surf, u, 0.0, nm, elev=e, ev='t0089_A, t0105_A, t0145_A', **spec)
 on(g, b2, 0.3, 0.05, 'Bambu Lab A1 mini (on the whiteboard bench)', glb='a1mini.glb', up='z', rot=0, src='lab', label=True, ev='t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead')
-add(g, 'Big grey trash can with black liner', kind='trashCan', opts=dict(d=0.56, h=0.8, color='#5f6369'), x=W - 0.45, y=4.22, ev='t0157_A, t0161_A')
-add(g, 'Yellow Class D extinguisher', kind='extinguisher', x=W - 0.2, y=12.15 * F, facing='left', src='tour', label=True, ev='t0157_A, gripper cam 11-05')
+add(g, 'Big grey trash can with black liner', kind='trashCan', opts=dict(d=0.56, h=0.8, color='#5f6369', dolly=True), x=W - 0.5, y=3.64, ev='t0157_A, t0161_A; rim measured in t0209_B (posed)')
+add(g, 'Yellow Class D extinguisher', kind='extinguisher', x=W - 0.15, y=4.0, facing='left', src='tour', label=True, ev='t0157_A, gripper cam 11-05; right of the big can in t0489_B')
 
 # ============================================================================ 6. the island
 g = group('island', 'The island', 'Two black-top benches either side of a raised wood shelf, mid-room', cam=[7.0, 2.6, 8.7], at=[4.6, 0.9, 6.2], fov=50, drift=-8)
@@ -487,8 +489,8 @@ add(g, 'Black drawer cabinet under the vise end', kind='fileCabinet', opts=dict(
 for nm, (u, v), kind, opts, r in [
     ('Black mesh office chair (island, south end)', (-1.55, 0.1), 'officeChair', dict(mesh=True), 180),
     ('Black office chair (island, east)', (-0.3, 1.05), 'officeChair', {}, 90),
-    ('Black lab stool with foot ring (island, east)', (0.6, 1.0), 'labStool', {}, 0),
-    ('Black lab stool with foot ring (island, west)', (-0.2, -1.0), 'labStool', {}, 0),
+    ('Black lab stool with foot ring (island, east)', (0.6, 1.0), 'labStool', dict(back='pad'), 0),
+    ('Black lab stool with foot ring (island, west)', (-0.2, -1.0), 'labStool', dict(back='pad'), 0),
     ('Grey office chair (island, west)', (0.7, -1.05), 'officeChair', dict(seat='#5b6168', back='#5b6168', arms=False), -90),
 ]:
     x_, y_ = isl.at(u, v)

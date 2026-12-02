@@ -68,8 +68,11 @@ const SPEC = {
   galvGhost: { color: 0xc9ced3, roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.08, depthWrite: false },
 };
 
+// Textured materials (scene/tex.js) can replace the flat SPEC colours: useMaterials(MATERIALS) before building anything.
+let OVERRIDE = null;
+export function useMaterials(m) { OVERRIDE = m; for (const k of Object.keys(MAT)) delete MAT[k]; }
 export function mat(name) {
-  if (!MAT[name]) MAT[name] = new THREE.MeshStandardMaterial(SPEC[name] || { color: 0xff00ff });
+  if (!MAT[name]) MAT[name] = (OVERRIDE && name in OVERRIDE && OVERRIDE[name]) || new THREE.MeshStandardMaterial(SPEC[name] || { color: 0xff00ff });
   return MAT[name];
 }
 
