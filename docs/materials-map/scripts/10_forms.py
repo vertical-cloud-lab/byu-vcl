@@ -21,16 +21,21 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, FIG = ROOT / "data", ROOT / "figures"
 
 # (bar label, material in forms.csv, year, {category in forms.csv: short label}); rows not
-# listed are left out; whatever the listed rows leave of 100% becomes "Other".
+# listed are left out; whatever the listed rows leave of 100% becomes "Other" (or the bar's
+# entry in REMAINDER). A category written "-name" is subtracted, e.g. seamless tube = all
+# tubes less welded tubes.
 BARS = [
     ("Steel, hot-rolled products (2017)", "Steel", "2017",
      {"Hot rolled long products": "Long (bar, rod, rebar, sections)", "Hot rolled flat products": "Flat (coil, sheet, plate)",
       "Seamless tubes (hot rolled)": "Seamless tube"}),
-    ("Steel, product detail (2014)", "Steel", "2014",
+    # hot-rolled products only: coated sheet and welded tube are made from them, so adding
+    # those rows would count the same steel twice (see the notes column of forms.csv)
+    ("Steel, hot-rolled detail (2014)", "Steel", "2014",
      {"Hot rolled coil, sheet and strip (<3 mm)": "Sheet & coil", "Concrete reinforcing bars (rebar)": "Rebar",
       "Hot rolled plate (>=3 mm)": "Plate", "Wire rod": "Wire rod", "Hot rolled bars other than rebar": "Bar",
-      "Tubes, total (seamless + welded)": "Tube", "Metallic coated sheet and strip (galvanised etc.)": "Coated sheet",
-      "Light sections (<80 mm)": "Sections", "Heavy sections (>=80 mm)": "Sections"}),
+      "Light sections (<80 mm)": "Sections", "Heavy sections (>=80 mm)": "Sections",
+      "Tubes, total (seamless + welded)": "Seamless tube", "-Welded tubes": "Seamless tube",
+      "Railway track material": "Rail"}),
     ("Aluminium semis and castings (2024)", "Aluminium", "2024",
      {"Extrusions": "Extrusions", "Flat-rolled products incl. foil": "Sheet, plate & foil", "Castings": "Castings",
       "Wire and cable": "Wire & cable"}),
@@ -50,6 +55,8 @@ BARS = [
      {"Particle board": "Particle board", "Plywood and LVL": "Plywood", "MDF/HDF": "MDF/HDF",
       "Oriented strand board (OSB)": "OSB"}),
 ]
+REMAINDER = {"Steel, hot-rolled detail (2014)": "Not itemised"}
+GREY = ("Other", "Not itemised")
 PLASTICS = ("Plastics by polymer (2024)", {"PP": 19.0, "PE-LD/LLD": 13.9, "PVC": 12.8, "PE-HD/MD": 12.1, "PET": 6.2,
                                            "PUR": 5.3, "PS": 5.1})  # Plastics Europe 2025, % of 430.9 Mt
 
@@ -62,15 +69,16 @@ def table() -> pd.DataFrame:
         g = f[(f.material == mat) & (f.year == yr)]
         seg: dict[str, float] = {}
         for cat, short in cats.items():
-            r = g[g.category == cat]
+            sign = -1.0 if cat.startswith("-") else 1.0
+            r = g[g.category == cat.lstrip("-")]
             if len(r) == 0:
                 continue
-            seg[short] = seg.get(short, 0.0) + float(r.share_pct.iloc[0])
+            seg[short] = seg.get(short, 0.0) + sign * float(r.share_pct.iloc[0])
         total = sum(seg.values())
         if total > 100.5:  # overlapping categories in the source: rescale so the bar is a split
             seg = {k: v * 100 / total for k, v in seg.items()}
         seg = dict(sorted(seg.items(), key=lambda kv: -kv[1]))
-        seg["Other"] = max(0.0, 100 - sum(seg.values()))
+        seg[REMAINDER.get(label, "Other")] = max(0.0, 100 - sum(seg.values()))
         src = g.source_url.iloc[0] if len(g) else ""
         rows += [dict(bar=label, form=k, share_pct=round(v, 2), source_url=src) for k, v in seg.items()]
     seg = dict(PLASTICS[1])
@@ -99,8 +107,9 @@ def plot(t: pd.DataFrame) -> None:
             w = r.share_pct
             if w <= 0:
                 continue
-            color = S.OTHER if r.form.startswith("Other") else S.SLOTS[k % 8]
-            if not r.form.startswith("Other"):
+            grey = r.form.startswith(GREY)
+            color = S.OTHER if grey else S.SLOTS[k % 8]
+            if not grey:
                 k += 1
             ax.barh(i, w, left=left, height=0.64, color=color, edgecolor=S.SURFACE, linewidth=2)
             ink = S.INK if color in (S.SLOTS[2], S.SLOTS[3], S.SLOTS[4], S.OTHER) else "#ffffff"
@@ -126,7 +135,8 @@ def plot(t: pd.DataFrame) -> None:
     fig.text(0.01, 0.01, "Sources: worldsteel Steel Statistical Yearbook 2018 (steel); AL Circle 2026, demand by product "
              "(aluminium, a trade-press estimate); ICSG World Copper Factbook 2026, first use (copper); Westbroek et al. 2021 "
              "(glass: shares from Harder 2018\nof about 150 Mt in 2014); FAOSTAT Forestry (wood, paper); Plastics Europe 2025 (plastics). "
-             "Unlabelled segments: see data/forms_figure.csv.", fontsize=7.5, color=S.INK2)
+             "Steel 2014 counts hot-rolled products only; coated sheet and welded tube are made from them. "
+             "Unlabelled segments: data/forms_figure.csv.", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "forms.png")
     plt.close(fig)
 

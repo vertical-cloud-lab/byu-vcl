@@ -1,6 +1,6 @@
 # Catalog census: what stock-material sellers list ("think McMaster", issue #497)
 
-Sitemaps retrieved 2026-12-02, 18:40–19:08 UTC. Classifier: `catalog_classify.py`. It runs offline on the saved files: `python -I catalog_classify.py <downloads_dir> <out_dir>`.
+Sitemaps retrieved 2026-12-02, 18:40–19:08 UTC. Classifier: [`scripts/catalog_census/classify.py`](../../scripts/catalog_census/classify.py). It runs offline on the saved sitemaps, which are not committed: `python -I scripts/catalog_census/classify.py <downloads_dir> <out_dir>`.
 
 ## Method
 - Each vendor's robots.txt was read first. Only the XML sitemaps it allows were fetched: one request at a time, at least 2.5 s apart per site, with an honest User-Agent. No product pages were crawled.
@@ -25,22 +25,24 @@ Sitemaps retrieved 2026-12-02, 18:40–19:08 UTC. Classifier: `catalog_classify.
 - **Opaque URLs, not classified:** US Plastic (59,055 `itemid` URLs); Sigma-Aldrich (only the sitemap index was fetched; product URLs are catalog numbers); Rock West product pages (its category pages are counted).
 
 ## Headline findings
+The shares in the report and in `data/catalog_vs_tonnage.csv` and `data/catalog_forms.csv` are computed by `scripts/11_catalogs.py`. It groups carbon, alloy and tool steel together, and it leaves listings whose form is unknown or "other" out of the form shares. The figures below match its output.
+
 1. **Metals stockists: four families make up about 90% of metal listings.** Five vendors, 671 metal listings. Each vendor is counted at its main URL level (for Metals Depot, category pages, because its item pages cover only a few categories).
-   - carbon steel 41%, aluminium 22%, stainless 16%, copper alloys 11%; alloy/tool steel and cast iron 8%; everything else 2%
-   - Ranges by vendor: carbon steel 21–70%, aluminium 11–30%, stainless 3–26%.
+   - carbon and alloy steel 46%, aluminium 22%, stainless 17%, copper alloys 11%, cast iron under 1%, everything else 2.5% (mean of the five vendors' shares)
+   - Ranges by vendor: carbon and alloy steel 35–80%, aluminium 11–30%, stainless 3–26%.
    - McMaster's metals page (24,314 family-tagged products): steel 33%, stainless 28%, aluminium 23%, copper/brass/bronze 11%, other 5%.
-2. **Stockist forms are structural:** sheet/plate 26%, bar 22%, tube/pipe 18%, angle/channel/beam 12%, rod 10%, mesh/grating 7%; wire and foil under 1% each.
-   - At Goodfellow (research), foil is 24%, powder 16% and wire 9%, while sheet/plate is only 3%.
+2. **Stockist forms are structural:** sheet/plate 26%, bar 22%, tube/pipe 19%, angle/channel/beam 13%, rod 11%, mesh/grating 8%; wire and foil under 1% each (shares of the listings whose form is known).
+   - At Goodfellow (research), foil is 36%, powder 24%, rod 14% and wire 13%, while sheet/plate is only 5%.
    - The bar/rod split depends on the vendor (Alro's "Bars" includes rounds), so compare bar + rod together.
 3. **Plastics distributors are dominated by machinable engineering plastics, not by tonnage.**
    - Boedeker (SKU level): acetal 16%, nylon 15%, UHMW-PE 9%, G10/FR4/phenolic laminates 8%, PTFE 8%.
    - Professional Plastics (SKU level): acrylic 18%, nylon 15%, laminates 9%, acetal 8%, PVC 7%.
    - PE + PP, the two largest-tonnage plastics, are 9–35% of classified listings (Professional Plastics 9%, Boedeker 15%, Interstate 35%). High-performance polymers (PEEK, PEI, PAI, PI, PBI, PPS, PSU) are 7–15%.
-   - Forms: sheet 53–63%, rod 14–44%, tube up to 18%.
+   - Forms, mean of the six distributors: sheet 51%, rod 19%, tube 13%, bar 12%. Single distributors differ widely; see `data/catalog_forms.csv`.
 4. **70 elements are buyable in elemental form from at least one research supplier** (Goodfellow, AE or Lesker); 65 from at least two, 50 from all three.
    - Not available as an elemental stock item: the gases (H, He, N, O, F, Ne, Cl, Ar, Kr, Xe), Br, P, Tc, Pm, and every element above Bi except Th (AE).
    - Counting compounds too, 77 elements appear in at least one research listing (Strem by catalog prefix).
-5. **Metals stockists cover 7 base metals:** Fe, Al, Cu, Ni, Ti, Zn, Pb. McMaster's metals page lists 19 metal families, adding W, Mo, Ta, Nb, Pt, Au, Co, Ga and Sn in small numbers (2–324 products each).
+5. **Metals stockists cover 6 base metals:** Fe, Al, Cu, Ni, Zn, Pb (`catalog_element_counts.csv`). McMaster's metals page lists 19 metal families, adding W, Mo, Ta, Nb, Pt, Au, Co, Ga and Sn in small numbers (2–324 products each).
 6. **Research catalogs are mostly compounds.**
    - AE: 32,315 product pages; 75% chemicals (organometallics, salts, halides), 17% metals/alloys, 8% ceramics.
    - Goodfellow: 2,881 product pages; 63% metal, 16% polymer, 10% ceramic. Lesker: 277 deposition pages; 37% metals, 28% ceramics.

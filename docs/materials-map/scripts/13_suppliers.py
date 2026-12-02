@@ -27,7 +27,7 @@ DATA, FIG = ROOT / "data", ROOT / "figures"
 # largest share shown would belong to a smaller company (see the README).
 SKIP = {"paper and board": "Nine Dragons, the largest, reports sales (about 5% of world output), not production",
         "rare earths": "China Northern holds 70% of China's mining quota; only MP Materials has a world share",
-        "niobium": "CBMM, the largest by far, publishes no production",
+        "niobium": "CBMM, the largest by far, reports gross product weight only, not niobium content",
         "nickel (Class 1)": "shown as all primary nickel instead"}
 LABEL = {"crude steel": "Crude steel", "iron ore": "Iron ore", "primary aluminium": "Primary aluminium",
          "copper (mine)": "Copper, mined", "copper (refined)": "Copper, refined", "zinc (mine)": "Zinc, mined",
