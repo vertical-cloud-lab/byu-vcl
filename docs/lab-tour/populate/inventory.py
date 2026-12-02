@@ -401,10 +401,12 @@ for dy, e, nm, spec in shelf:
 
 # ============================================================================ 5. the benches in front of the whiteboard
 g = group('board', 'In front of the whiteboard', 'Two black-top benches on open wood shelves, and what is on and under them', cam=[4.4, 2.5, 4.4], at=[7.2, 0.8, 5.6], fov=46, drift=-8)
-b1 = S(W - 0.38, 5.12, 1.15, 0.76, 0.91, 'left')
-b2 = S(W - 0.38, 6.27, 1.15, 0.76, 0.91, 'left')
-add(g, 'Black-top bench on wood open shelves (1)', kind='shelfBench', opts=dict(w=1.15, d=0.76, h=0.91), x=b1.x, y=b1.y, facing='left', label=True, ev='t0141_A, t0153_A')
-add(g, 'Black-top bench on wood open shelves (2)', kind='shelfBench', opts=dict(w=1.15, d=0.76, h=0.91), x=b2.x, y=b2.y, facing='left', ev='t0141_A, t0201_A')
+BD = 0.61      # depth: 24 in, not 30: from the walk frames posed by three models (B/2, B/0, J), the benches' fronts and
+               # what is on them sit 0.2-0.3 m farther from the camera than a 0.76 m bench put them (t0078_B, t0124_B, t0141_A)
+b1 = S(W - BD / 2, 5.12, 1.15, BD, 0.91, 'left')
+b2 = S(W - BD / 2, 6.27, 1.15, BD, 0.91, 'left')
+add(g, 'Black-top bench on wood open shelves (1)', kind='shelfBench', opts=dict(w=1.15, d=BD, h=0.91), x=b1.x, y=b1.y, facing='left', label=True, ev='t0141_A, t0153_A')
+add(g, 'Black-top bench on wood open shelves (2)', kind='shelfBench', opts=dict(w=1.15, d=BD, h=0.91), x=b2.x, y=b2.y, facing='left', ev='t0141_A, t0201_A')
 for surf, u, v, nm, spec in [
     (b1, 0.4, -0.05, 'Open carton', B(0.38, 0.3, 0.26, open=True)),
     (b1, 0.05, -0.1, 'Open carton 2', B(0.34, 0.28, 0.22, open=True)),
@@ -421,7 +423,7 @@ for surf, u, v, nm, spec in [
     (b1, -0.1, 0.2, 'Carton with hazard label', B(0.24, 0.2, 0.22, open=True, label='#f4f4f2')),
     (b1, 0.45, 0.22, 'Amazon paper mailer', dict(kind='bag', opts=dict(w=0.3, d=0.22, h=0.06, color='#b68a58', opacity=1))),
 ]:
-    on(g, surf, u, v, nm, ev='t0077_A, t0081_A, t0117_A, t0141_A', **spec)
+    on(g, surf, u, v * BD / 0.76, nm, ev='t0077_A, t0081_A, t0117_A, t0141_A', **spec)
 for surf, u, e, nm, spec in [
     (b1, -0.35, 0.45, 'Yellow padded envelope', dict(kind='bag', opts=dict(w=0.25, d=0.18, h=0.03, color='#e9c46a', opacity=1))),
     (b1, -0.05, 0.45, 'Poly bags', dict(kind='bag', opts=dict(w=0.3, d=0.25, h=0.1))),

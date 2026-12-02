@@ -79,7 +79,7 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'walk_compare.mp4')
     poses = json.load(open(poses_path))
     maxp = float(os.environ.get('MAXPITCH', 28))   # close-ups looking down into shelves say little about the layout
-    names = sorted((n for n in poses if abs(poses[n]['plan']['pitch_deg']) <= maxp), key=lambda n: (n[-1], n))
+    names = sorted((n for n in poses if abs(poses[n]['plan']['pitch_deg']) <= maxp), key=lambda n: (n[-1] != 'B', n))   # phone B's walk, then phone A's
     os.makedirs(RDIR, exist_ok=True)
     render(poses_path, names)
     boxes = json.load(open(os.environ.get('BOXES', '/tmp/work/boxes.json')))

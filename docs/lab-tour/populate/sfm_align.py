@@ -16,6 +16,10 @@ minimising, over every frame of the model at once:
   - optionally (PLANES, JSON) known planes: [{"axis": 0, "value": 7.858, "box": [[x0, h0, y0], [x1, h1, y1]]}]
     pulls the model's points that the first fit puts inside the box onto the plane x = 7.858 (axis 0: x, 1: h,
     2: y), e.g. a whiteboard's marker strokes onto its wall, then fits again.
+ANCHOR=sfm_poses.json instead fits a model through frames it shares with models already aligned (no landmarks): the
+rotation from those frames' orientations, translation and scale from their centres, and PLANES as above. That is how
+phone A's frames (a joint model of both phones) and the PiPER corner (a model joined to the island's frames) were
+posed; with its shared frames bunched at one end, the PiPER corner's scale needed the north wall as a plane.
 It writes populate/sfm_poses.json (every registered frame's pose in plan coordinates, as in poses.json) and
 populate/sfm_points.npz (the model's 3-D points in plan coordinates with their colours and track lengths), or both
 into the directory SFM_OUT (env) instead, e.g. to align one more model and merge its poses by hand.
@@ -143,12 +147,79 @@ def fit(frames, obs, init=None, floor=None, planes=(), only_init=False):
     return best[1]
 
 
+def write_model(q, path, frames, xyz, rgb, ntrack, out_poses, all_pts):
+    Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
+    hs = []
+    for name, (R0, C0) in sorted(frames.items()):
+        R, C = to_plan(q, R0, C0)
+        phone = name[-1]
+        f = LENS[phone][0]
+        fwd = R[2]
+        hs.append(C[1])
+        out_poses[name] = dict(phone=phone, f=f, fovY=float(np.degrees(2 * np.arctan(H_IMG / 2 / f))),
+                               pos=[round(float(v), 4) for v in C], R=[[round(float(v), 6) for v in row] for row in R],
+                               plan=dict(x=round(float(C[0]), 3), y=round(float(C[2]), 3), h=round(float(C[1]), 3),
+                                         heading_deg=round(float(np.degrees(np.arctan2(fwd[2], fwd[0]))), 1),
+                                         pitch_deg=round(float(np.degrees(np.arcsin(fwd[1]))), 1)),
+                               model=path)
+    print(f'  camera height {np.median(hs):.2f} m median ({np.percentile(hs, 10):.2f}-{np.percentile(hs, 90):.2f})')
+    P = (s * (Q @ xyz.T)).T + q[3:6]
+    all_pts.append(np.c_[P, rgb, ntrack])
+
+
+def fit_anchored(frames, anchor, xyz, ntrack, planes_spec):
+    """ANCHOR mode: a model that shares frames with ones already posed. The rotation is the mean of what those
+    frames' orientations ask for (better conditioned than their centres when they are bunched together), then
+    translation and scale fit their centres (2 cm) and, optionally, PLANES points (5 cm) picked by a first fit."""
+    names = [n for n in frames if n in anchor]
+    if len(names) < 3:
+        return None
+    M = sum(np.array(anchor[n]['R']).T @ frames[n][0] for n in names)
+    u, _, vt = np.linalg.svd(M)
+    Q = u @ np.diag([1, 1, np.sign(np.linalg.det(u @ vt))]) @ vt
+    X = np.array([Q @ frames[n][1] for n in names]); Y = np.array([anchor[n]['pos'] for n in names])
+    mx, my = X.mean(0), Y.mean(0)
+    s0 = np.sum((X - mx) * (Y - my)) / np.sum((X - mx) ** 2)
+    p0 = np.r_[my - s0 * mx, np.log(s0)]
+    planes = []
+    for pl in planes_spec:
+        P = np.exp(p0[3]) * (Q @ xyz.T).T + p0[:3]
+        inside = (ntrack >= 3) & np.all((P >= pl['box'][0]) & (P <= pl['box'][1]), axis=1)
+        print(f'  plane {"xhy"[pl["axis"]]} = {pl["value"]}: {inside.sum()} points, at {np.median(P[inside][:, pl["axis"]]):.3f} median from the frames alone')
+        planes.append((pl['axis'], pl['value'], Q @ xyz[inside].T))
+
+    def res(p):
+        r = [((np.exp(p[3]) * X + p[:3]) - Y).ravel() / 0.02]
+        for axis, value, pts in planes:
+            r.append((np.exp(p[3]) * pts[axis] + p[axis] - value) / 0.05)
+        return np.concatenate(r)
+    p = least_squares(res, p0, loss='soft_l1', f_scale=2.0).x
+    q = np.r_[Rotation.from_matrix(Q).as_rotvec(), p]
+    rc = np.linalg.norm(np.exp(p[3]) * X + p[:3] - Y, axis=1)
+    ang = [np.degrees(np.linalg.norm(Rotation.from_matrix(frames[n][0] @ Q.T @ np.array(anchor[n]['R']).T).as_rotvec())) for n in names]
+    print(f'  {len(names)} frames already posed: centres within {np.median(rc):.3f} m median ({rc.max():.3f} max), '
+          f'orientations within {np.median(ang):.2f} deg median ({max(ang):.2f} max); scale {np.exp(p0[3]):.4f} from the frames alone, {np.exp(p[3]):.4f} fitted')
+    for axis, value, pts in planes:
+        v = np.exp(p[3]) * pts[axis] + p[axis]
+        print(f'    plane {"xhy"[axis]} = {value}: now at {np.median(v):.3f} median ({np.percentile(v, 25):.3f} to {np.percentile(v, 75):.3f})')
+    return q
+
+
 def main():
     lm = json.load(open(os.path.join(HERE, 'landmarks.json')))
     known = json.load(open(os.path.join(HERE, 'poses.json')))
+    anchor = json.load(open(os.path.join(HERE, os.environ['ANCHOR']))) if os.environ.get('ANCHOR') else None
     out_poses, all_pts = {}, []
     for path in sys.argv[1:]:
         rec, frames, xyz, rgb, ntrack = load(path)
+        if anchor is not None:
+            print(f'{path}: {len(frames)} frames, {len(xyz)} points')
+            q = fit_anchored(frames, anchor, xyz, ntrack, json.loads(os.environ.get('PLANES', '[]')))
+            if q is None:
+                print('  fewer than 3 frames already posed: skipped')
+                continue
+            write_model(q, path, frames, xyz, rgb, ntrack, out_poses, all_pts)
+            continue
         obs, skip = {}, set(os.environ.get('LM_EXCLUDE', '').split(','))   # LM_EXCLUDE=t0489_B: fit without it, report it
         for name in frames:
             if name in lm:
@@ -199,19 +270,7 @@ def main():
             print(f'  floor points at height {np.median(fh):+.3f} m median ({np.percentile(fh, 10):+.3f} to {np.percentile(fh, 90):+.3f})')
         print(f'  scale {s:.3f}; landmark residual {lr.mean():.1f} px mean / {lr.max():.1f} max ({nl}); '
               f'camera height {np.median(hs):.2f} m median ({np.percentile(hs, 10):.2f}-{np.percentile(hs, 90):.2f})')
-        for name, (R0, C0) in sorted(frames.items()):
-            R, C = to_plan(q, R0, C0)
-            phone = name[-1]
-            f = LENS[phone][0]
-            fwd = R[2]
-            out_poses[name] = dict(phone=phone, f=f, fovY=float(np.degrees(2 * np.arctan(H_IMG / 2 / f))),
-                                   pos=[round(float(v), 4) for v in C], R=[[round(float(v), 6) for v in row] for row in R],
-                                   plan=dict(x=round(float(C[0]), 3), y=round(float(C[2]), 3), h=round(float(C[1]), 3),
-                                             heading_deg=round(float(np.degrees(np.arctan2(fwd[2], fwd[0]))), 1),
-                                             pitch_deg=round(float(np.degrees(np.arcsin(fwd[1]))), 1)),
-                                   model=path)
-        P = (s * (Q @ xyz.T)).T + q[3:6]
-        all_pts.append(np.c_[P, rgb, ntrack])
+        write_model(q, path, frames, xyz, rgb, ntrack, out_poses, all_pts)
     odir = os.environ.get('SFM_OUT', HERE)
     json.dump(out_poses, open(os.path.join(odir, 'sfm_poses.json'), 'w'), indent=1)
     if all_pts:

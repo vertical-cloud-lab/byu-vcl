@@ -1,4 +1,4 @@
-"""Four walk frames beside the populated model rendered from the same solved camera pose: populate/compare.jpg.
+"""Six walk frames beside the populated model rendered from the same solved camera pose: populate/compare.jpg.
 
     python populate/compare.py [FRAMES_DIR]      # FRAMES_DIR: take 2's frames (default /tmp/work/out/images)
 
@@ -25,6 +25,8 @@ VIEWS = [  # frame, what
     ('t0206_B', 'the sink counter and door 154-2'),
     ('t0219_B', "the enclosure's strip door on the sink side"),
     ('t0484_B', 'the whiteboard and run A, from the island'),
+    ('t0428_B', 'the arm cell, the blue cabinet and the H2D'),
+    ('t0213_A', 'phone A: door 154-2 past the strip door'),
 ]
 
 

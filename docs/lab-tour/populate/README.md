@@ -14,7 +14,7 @@ this pass. The counter at the top right keeps the tally.
 | [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 8 fps) |
 | [`walk_compare.mp4`](walk_compare.mp4) ([`walk_compare.py`](walk_compare.py)) | Every walk frame that has a solved camera pose, beside the model rendered from that same pose, with the model's edges drawn over the frame and the camera on the plan |
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four of them as a still |
-| [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 173 frames |
+| [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 320 frames, both phones |
 | [`register.py`](register.py), [`landmarks.json`](landmarks.json) → [`poses.json`](poses.json) | Single-frame poses from features of known position (door frames, jambs, counter edges); the same landmarks anchor `sfm_align.py` |
 | [`posecheck.mjs`](posecheck.mjs) | Renders the finished room from any solved pose, at that phone's focal length |
 | [`phototex.py`](phototex.py) → [`tex/whiteboard_right.jpg`](tex/whiteboard_right.jpg) | The whiteboard's photo texture, rectified from three walk frames |
@@ -167,7 +167,9 @@ scale and origin, so `sfm_align.py` fits one similarity transform (rotation, tra
 the landmarks' reprojection error in every frame of the model that sees them, plus the same height and roll priors
 over all its frames. A model whose landmarks are all in one or two frames can take two more constraints: the floor
 (the lowest layer of its points) and known planes (the marker strokes on the whiteboard lie on its wall).
-[`sfm_poses.json`](sfm_poses.json) holds 173 posed frames, all phone B:
+A model with no landmarks of its own but some frames in common with models already fitted goes on the plan through
+those frames instead (`ANCHOR=sfm_poses.json`): its rotation from their orientations, its translation and scale from
+their centres. [`sfm_poses.json`](sfm_poses.json) holds 320 posed frames, 231 from phone B and 89 from phone A:
 
 | Model | Frames | Walk time | What they see |
 | --- | --- | --- | --- |
@@ -175,14 +177,16 @@ over all its frames. A model whose landmarks are all in one or two frames can ta
 | `phone B`, piece 0 | t0084–t0149 (66) | 1:24–2:29 | The two whiteboard benches, close up |
 | `joint` | t0150–t0230 and t0488–t0489 (76) | 2:30–3:50, 8:08 | The island, the bench with the vise, the sink counter, door 154-2 and the enclosure's sink-side face |
 | `phone B`, piece 10 | t0484–t0493 (8) | 8:04–8:13 | The whiteboard and run A from the island |
+| `joint`, both phones | phone A t0125–t0226 (89) | 2:05–3:46 | Phone A beside phone B: the whiteboard benches, the island from the east, door 154-2 past the strip door. Fitted through its 66 phone-B frames already posed: 1.7 cm and 0.2° median |
+| `joint`, the PiPER corner | t0412–t0471 (56) | 6:52–7:51 | The H2D and its bench, the arm cell, the AprilTag bench. Phone B's own model of this stretch touches nothing already posed, so it was matched again with 18 island frames that see the corner from 4–6 m (2:45–3:10). Those frames are bunched within 0.25 m, which fixes the model's rotation (0.1°) but not its scale: the frames alone put the arm cell's curtain 0.28 m beyond the north wall. With the wall as a plane the scale drops 4.8 %, the curtain sits at the wall and the cameras come down to the walk's usual 1.43 m |
 
 [`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
 about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
 the camera on the plan.
 
-**What they don't cover:** phone A's frames, the PiPER corner and the inside of the enclosure have SfM pieces that
-were not pinned to the plan in this pass, and the entrance and run B (the OT-2, the CubXL, the PCs) have none. Those
-areas keep the placement from the frames described above.
+**What they don't cover:** the inside of the enclosure (its SfM pieces, t0294–t0352, did not join any posed frame
+through the strip door), phone A's other stretches, and the entrance and run B (the OT-2, the CubXL, the PCs), which
+have none. Those areas keep the placement from the frames described above.
 
 ## The phones' intrinsics, and how far the distances can be trusted
 
@@ -264,11 +268,17 @@ python populate/vp_focal.py OUT --per-phone 200
 # camera poses: structure from motion, then the fit to the plan (needs pycolmap, scipy, opencv)
 python populate/sfm_models.py OUT/images SFM/B phone B
 python populate/sfm_models.py OUT/images SFM/JB joint B:150-232,470-505
+python populate/sfm_models.py OUT/images SFM/J joint A:125-232,475-505+B:160-232,478-502
+python populate/sfm_models.py OUT/images SFM/PJ joint B:165-178,187-191,400-476
 python populate/register.py                                                  # single-frame poses -> poses.json
 SFM_OUT=SFM/a0 python populate/sfm_align.py SFM/B/sparse/0 SFM/B/sparse/10   # each writes sfm_poses.json;
 SFM_OUT=SFM/a1 python populate/sfm_align.py SFM/JB/sparse/0                  # merge them by hand
 FLOOR=1 PLANES='[{"axis":0,"value":7.858,"box":[[6.9,0.5,5.0],[8.3,2.5,7.0]]}]' \
   SFM_OUT=SFM/a2 python populate/sfm_align.py SFM/B/sparse/2                  # keep t0060-t0082
+# with those merged into sfm_poses.json, the two joint models go on through the frames they share with it
+ANCHOR=sfm_poses.json SFM_OUT=SFM/a3 python populate/sfm_align.py SFM/J/sparse/0   # add phone A's frames
+ANCHOR=sfm_poses.json PLANES='[{"axis":0,"value":0.06,"box":[[-0.6,1.0,4.0],[0.0,2.6,5.6]]}]' \
+  SFM_OUT=SFM/a4 python populate/sfm_align.py SFM/PJ/sparse/0                   # add t0412-t0471
 python populate/compare.py OUT/images                                        # compare.jpg
 BOXES=boxes.json node populate/still.mjs mode=plan plan.png                  # the plan's boxes, for the next line
 FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # walk_compare.mp4 (~15 min)

@@ -157,13 +157,16 @@ const desktopTex = () => dtex('desktop', 256, 160, (ctx, W, H) => {
 
 // ------------------------------------------------------------------ materials
 const MATS = new Map();
+// the base colours of models.js materials that are textured: their .color is white, the texture carries the colour
+const TEXTURED_COLOR = { counterBlack: '#2b2f35', woodCab: '#a8692e', woodLight: '#c89a62', oak: '#a8692e', plywood: '#d2b48c' };
 function toColor(c) {
   if (c && c.isColor) return c.clone();
   if (typeof c === 'number') return new THREE.Color(c);
   if (typeof c === 'string') {
     if (c[0] === '#' || c.startsWith('rgb') || c.startsWith('hsl')) return new THREE.Color(c);
-    const m = modelMat(c);   // a models.js material name ('woodCab', 'counterBlack', 'greyDark', ...)
-    if (m && m.color && m.color.getHex() !== 0xff00ff) return m.color.clone();
+    if (TEXTURED_COLOR[c]) return new THREE.Color(TEXTURED_COLOR[c]);
+    const m = modelMat(c);   // a models.js material name ('greyDark', ...)
+    if (m && m.color && !m.map && m.color.getHex() !== 0xff00ff) return m.color.clone();
     return new THREE.Color(c);
   }
   return new THREE.Color(0x888888);
