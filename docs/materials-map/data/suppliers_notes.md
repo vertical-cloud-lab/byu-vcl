@@ -1,6 +1,6 @@
 # Suppliers (#497): largest producing companies of each material
 
-`suppliers.csv` has 360 rows covering 42 materials, one row per company per list, in the requested columns. `scripts/merge_suppliers.py` builds it from this thread's files in `parts/` (steel, existing_nonmetals, alu_ironore, plastics, paper_glass, cu_ni_zn, li_co_ree_au, existing_metals, chem_gases, extra); the `parts/*.jsonl` files belong to other threads and are not merged.
+`suppliers.csv` has 360 rows covering 42 materials, one row per company per list, in the requested columns. A research script (not committed) merged it from per-material tables.
 - **Sources:** every row has a source URL and a verbatim quote under 200 characters, checked by script against text extracted from the downloaded file, except values read off a chart or table image (flagged in `notes`).
 - **Source quality:** 210 rows high, 140 medium, 10 low.
 
@@ -28,7 +28,7 @@ Shares are of world output on the row's own basis, my calculation unless marked 
 - **100% basis vs equity share:** copper, iron ore, aluminium, gold and cobalt lists mix the two. JV output can be counted twice: Escondida is in BHP at 100% and Rio Tinto at 30%; PGM refiners include concentrate bought from other miners; synthetic-rubber JV capacity is counted for each partner. worldsteel counts subsidiaries over 50% owned at 100%, stakes of 30-50% pro rata, and drops stakes under 30%.
 - **Fiscal years:** `year` is the year the fiscal year ends (BHP, Fortescue, Hancock, Vedanta, NMDC, Nine Dragons, Aurubis, Air Products, Nippon Sanso, Northern Star).
 - **Units:** product tonnes vs contained metal for niobium (ferroniobium gross weight vs Nb content), potash (KCl vs K2O), lithium (LCE), rare earths (REO) and gold (gold-equivalent ounces for Kinross and Gold Fields). Iron ore is mostly wet tonnes. Short tons and pounds were converted to tonnes, each flagged.
-- **`share_of_world_pct`:** filled only when the company value and the world total share basis and unit. Where the source itself gives shares (nickel, lithium, S&P's attributable cobalt, Kronos's TiO2 capacity view, plastics 2021, gypsum), the value or share is the source's.
+- **`share_of_world_pct`:** filled only when the company value and the world total share basis and unit. Where the source itself gives shares (nickel, lithium, S&P's attributable cobalt, Kronos's TiO2 capacity view, plastics 2021), the value or share is the source's.
 - **Third-party world totals:** nickel (Nornickel), cobalt (Benchmark), carbon black (PCBL), carbon fibre (my sum of a consultant's chart), PVC (a 2020 GlobalData forecast for 2024). The cement world total probably understates Chinese capacity, which inflates the Chinese firms' shares.
 - **Ranks** run within a material and basis. Lists built from company filings rank only the companies sourced; unlisted Chinese firms are the usual omission.
 - **`hq_country` and `state_owned`** are mostly my classification from general knowledge, flagged in each row's notes.
@@ -42,6 +42,7 @@ Shares are of world output on the row's own basis, my calculation unless marked 
 - **Aggregates** (the largest material by tonnage): only CRH, Vulcan and Martin Marietta (SEC 10-Ks) and Cemex (20-F). Heidelberg Materials and Holcim tonnages could not be fetched once the search budget ran out. US filers' tons are assumed to be short tons and converted.
 - **Not covered:** ready-mixed concrete, ammonia and urea, soda ash, chlor-alkali, methanol, ethylene, polyester fibre, manganese, chromium, silicon metal, magnesium, tin, lead and molybdenum.
 - **Search:** the session's web-search budget ran out near the end, so these gaps were not searched again.
+- **Steel year:** worldsteel's site now shows a 2025 company ranking ("Top Producers 2025/2024"); 2024 was used to match the request and the other materials. Its live table is served from extranet.worldsteel.org, whose robots.txt disallows crawling, so the 2024 list was taken from the WSIF 2025 PDF.
 
 ## Numbers to treat with care
 - **Global Cement table** prints "Taiwan Cement" twice; rank 6 (110 Mt/yr) is probably mislabelled.

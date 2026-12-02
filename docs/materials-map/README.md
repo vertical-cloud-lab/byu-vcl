@@ -50,7 +50,14 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **Seventy elements can be bought in pure form** from at least one of three research
   suppliers, and fifty from all three.
 
-<!-- ANGLES-5-6-SUMMARY -->
+- **A large part of the metal goes through distributors.** That is 53% of stocked steel
+  products in the EU, 32% of ordinary steel in Japan, and 23% of US mill shipments. The
+  largest distributors are Reliance among metals service centres ($14.3bn), Brenntag in
+  chemicals ($17.1bn), and Würth ($23.4bn) and Grainger ($17.9bn) in industrial supply.
+- **No company makes much of the bulk materials.** The largest steelmaker, China Baowu,
+  makes 7% of the world's steel, and the largest cement maker, CNBM, has 12% of the
+  world's capacity. Concentration rises as tonnage falls: CMOC mines 45% of the world's
+  cobalt and Nornickel refines 40% of its palladium.
 
 ## Contents
 
@@ -386,15 +393,109 @@ more than materials. Overlaps and old figures are listed in
 
 ## 6. Suppliers (producers)
 
-<!-- SUPPLIERS -->
+![How much of each material its largest producer makes](figures/suppliers.png)
+
+[`data/suppliers.csv`](data/suppliers.csv) lists the largest producers of 42 materials,
+360 company rows in all. Each row has the company's tonnage or capacity, the world total
+on the same basis where one exists, its share, and a quote from the source. The figure
+shows 27 of the 42; the rest have no share on a comparable basis (revenue-only lists,
+or the largest company publishes nothing).
+
+- **Bulk materials are spread across many companies.**
+  - China Baowu made 130 Mt of steel in 2024, 6.9% of the world's; the ten largest
+    steelmakers made 28%.
+  - CNBM and Anhui Conch have 12% and 9% of the world's cement capacity.
+  - The largest aggregates producer that reports a tonnage, CRH, quarries under 1% of the
+    world's aggregates.
+- **Plastics are nearly as spread out.** Sinopec made 5.4% of the world's polymers in 2021
+  (Wood Mackenzie), ExxonMobil 5.0% and LyondellBasell 4.5%. In polyethylene and
+  polypropylene capacity, Sinopec (30 Mt a year) and PetroChina (22 Mt) lead, by a
+  low-quality community ranking; no better company tonnages were found.
+- **Base metals are more concentrated:**
+  - Vale mines 11.6% of the world's iron ore.
+  - Chalco makes 10.5% of its primary aluminium.
+  - Freeport mines 8.3% of its copper, and Jiangxi Copper refines 8.3%.
+- **Battery, nuclear and precious metals are the most concentrated.** CMOC mines 45% of
+  the world's cobalt, Nornickel refines 40% of its palladium, Anglo American Platinum (now
+  Valterra) 32% of its platinum, Kazatomprom 21% of its uranium, Tsingshan 19% of its
+  primary nickel and SQM 17% of its lithium.
+- **Some building products are oligopolies.** Knauf has 25% of the world's gypsum
+  wallboard capacity, and the five largest makers 75%.
+- **Revenue-only lists** cover chemicals (BASF $70.6bn, then Sinopec and Dow), industrial
+  gases (Linde $33bn, Air Liquide), tyres (Michelin, Bridgestone) and container glass.
+
+Company concentration is not country concentration (section 1d). China is the largest producer
+of 41 elements, often through many companies that each have a small share. Bases differ
+from row to row (capacity or output; 100% of subsidiaries or equity share; fiscal or
+calendar year), and joint ventures can appear under two owners. See
+[`data/suppliers_notes.md`](data/suppliers_notes.md) before comparing rows. The numbers
+in the figure are in
+[`data/suppliers_concentration.csv`](data/suppliers_concentration.csv).
+
+Left out of the figure:
+
+- Paper: Nine Dragons, the largest, reports 21.5 Mt of sales (about 5% of world output),
+  not production.
+- Rare earths: China Northern holds 70% of China's mining quota, but only MP Materials
+  has a world share.
+- Niobium: CBMM, by far the largest, publishes no production.
 
 ## 7. Cross-checks
 
-<!-- CROSSCHECKS -->
+Independent figures that the numbers above can be checked against:
+
+| What | This map | Check | Agreement |
+| --- | --- | --- | --- |
+| Material made in a year | 51 Gt (about 2024) | 52 Gt of stock-building material extracted in 2015 (Krausmann et al. 2018) | close; Elhacham et al.'s 30 Gt a year is net growth of the stock, after waste |
+| Crude steel | 1,880 Mt (USGS, 2024) | 1,884.6 Mt (worldsteel, 2024) | 0.2% |
+| Primary aluminium | 72.8 Mt (USGS, 2024) | 73.8 Mt (IAI, 2025) | 1.4%, a year apart |
+| Iron | 1.6 Gt in iron ore (2024) | pig iron 1,271 Mt and DRI 153 Mt (2025), about 1.33 Gt of iron | within 20%; ore also goes to stocks, losses and other uses |
+| Plastics and fibres | 431 + 86 = 517 Mt (2024) | 460 Mt including fibres (OECD, 2019) | consistent with growth since 2019 |
+| Concrete | 29.9 Gt, from 2024 cement | 32.5 Gt in 2020 (14.0 billion m³ at 2.32 t/m³, GCCA) | cement fell from 4.2 to 3.9 Gt |
+| Aggregates bound in concrete | 24 Gt | 25.9–29.6 Gt in 2012 (UNEP) | close |
+| Concrete's composition | O 47–48%, Si 14–24%, Ca 9–22% | NIST "ordinary concrete": O 57.5%, Si 30.5%, Ca 4.3% | NIST assumes quartz aggregate; with quartz-rich sand, silicon's share would be higher still |
+| Metals service centres' mix | listings: carbon and alloy steel 46%, aluminium 22%, stainless steel 17% | Reliance's 2025 sales: carbon steel 53%, aluminium 17%, stainless steel 13% | same tilt away from tonnage |
+| McMaster-Carr | service centres' listings (above) | McMaster's metals page: steel 33%, stainless 28%, aluminium 23% | same tilt |
 
 ## 8. What is missing or weak
 
-<!-- GAPS -->
+- **What the world's aggregates are made of.** No statistic says how much is limestone
+  and how much is silicate rock. That one unknown moves silicon between 14% and 24% and
+  calcium between 7% and 19% of all man-made mass. A world split of crushed stone by rock
+  type would remove most of the uncertainty in section 1a.
+- **Old or thin world totals:**
+  - Glass: 2014 is the latest world total.
+  - Refractories: a 2019 forecast.
+  - Ceramic tiles: m² converted at one Spanish average weight (±25%).
+  - Concrete: modelled from cement, not counted.
+- **Product forms:**
+  - Plastics: no world split by form (film, sheet, pipe, profile) was found.
+  - Steel: forms stop in 2017 (long and flat) and 2014 (detail), and there is no
+    cold-rolled series.
+  - Aluminium: forms come from trade press.
+- **Distribution shares** are few and old: chemicals and resin 2015–2017, US aluminium
+  2015. There is no world figure for steel.
+- **Producers:**
+  - Aggregates cover only the four SEC filers.
+  - Polyethylene and polypropylene have only a low-quality community capacity list.
+  - Some large producers publish nothing: Chinese aluminium smelters (Xinfa, East Hope,
+    SPIC), CBMM (niobium), APP and Oji (paper).
+- **Catalogs:**
+  - Listings are not sales.
+  - The sellers counted are mostly American.
+  - McMaster-Carr and several others could not be counted because of robots.txt or bot
+    walls.
+  - Sitemaps can lag the live catalog.
+- **Assumptions in the recipes,** each marked `ASSUMED` in
+  [`scripts/compositions.py`](scripts/compositions.py). Examples: US aggregate shares
+  applied to the world, all glass treated as soda-lime, the refractory mix, and Bakelite
+  standing in for all other thermosets. They decide the large elements, not the trace
+  ones.
+- **Left out by definition:** food, feed and fuel; fertilisers and process chemicals;
+  paints, coatings and adhesives (no usable world tonnage); synthetic rubber (assumed
+  inside the plastics total).
+- **Value (section 1c)** uses US prices for bulk minerals sold locally, marked `†`, and
+  leaves out cement.
 
 ## 9. Files and how to rebuild
 
@@ -408,8 +509,34 @@ python 05_periodic_tables.py    # the periodic-table maps
 python 06_raw_materials.py      # raw-materials ranking
 python 07_material_classes.py   # classes and subclasses
 python 08_class_composition.py  # element shares within each class
+python 09_element_facts.py      # one table with every per-element number
+python 10_forms.py              # product forms
+python 11_catalogs.py           # stock sellers' listings against tonnage; element availability
+python 05_periodic_tables.py    # again, to draw the availability map from 11's output
+python 12_distributors.py       # distributors and channel shares
+python 13_suppliers.py          # largest producers
 ```
+
+The research tables in `data/` (production, forms, distributors, suppliers, and the
+catalog counts) were gathered from the web, and each row carries its source URL and a
+quote. The scripts above only read them. The catalog counts can be rebuilt from saved
+sitemaps with [`scripts/catalog_census/`](scripts/catalog_census/). The sitemaps
+themselves are not committed.
 
 Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 
-<!-- FILES-TABLE -->
+| File | What it holds |
+| --- | --- |
+| [`data/usgs_world_totals.csv`](data/usgs_world_totals.csv), [`usgs_country_production.csv`](data/usgs_country_production.csv), [`usgs_concentration.csv`](data/usgs_concentration.csv) | USGS Mineral Commodity Summaries 2026 data release, tidied to tonnes |
+| [`data/element_production.csv`](data/element_production.csv), [`element_contributions.csv`](data/element_contributions.csv) | primary production per element, and each conversion behind it |
+| [`data/element_value.csv`](data/element_value.csv), [`element_value_chains.csv`](data/element_value_chains.csv) | value of each element's production at 2024 prices |
+| [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
+| [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv) | element shares of the flow and the stock (both scenarios), and of each class |
+| [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
+| [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
+| [`data/production.csv`](data/production.csv) | world production of about 150 materials, 377 sourced rows |
+| [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv) | product-form and end-use splits, 290 sourced rows |
+| [`data/catalogs/`](data/catalogs/), [`catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv), [`catalog_forms.csv`](data/catalog_forms.csv), [`catalog_element_availability.csv`](data/catalog_element_availability.csv) | the catalog census and what is derived from it |
+| [`data/distributors.csv`](data/distributors.csv), [`distribution_channels.csv`](data/distribution_channels.csv) | 116 distributors in 9 segments; channel shares |
+| [`data/suppliers.csv`](data/suppliers.csv), [`suppliers_concentration.csv`](data/suppliers_concentration.csv) | 360 producer rows for 42 materials; the largest producer's share |
+| `data/*_notes.md` | method, definitions and known problems for each research table |
