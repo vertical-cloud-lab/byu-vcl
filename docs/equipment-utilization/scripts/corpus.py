@@ -2,6 +2,8 @@
 import json, glob, os
 import pandas as pd
 rows = []
+# A fork's commit list is mostly upstream history: keep only commits authored after the fork was made.
+FORKED = {r["name"]: r["created_at"] for r in json.load(open("/tmp/util/gh/repos.json")) if r.get("fork")}
 for f in glob.glob("/tmp/util/gh/*.json"):
     repo = os.path.basename(f)[:-5]
     if repo == "repos": continue
@@ -26,6 +28,7 @@ for f in glob.glob("/tmp/util/gh/*.json"):
                          author=(c.get("user") or {}).get("login"), body=c.get("body") or "", url=c["html_url"]))
     for c in d.get("commits", []):
         if not isinstance(c, dict) or "commit" not in c: continue
+        if repo in FORKED and c["commit"]["author"]["date"] < FORKED[repo]: continue
         rows.append(dict(repo=repo, kind="commit", number=None, title=c["commit"]["message"].split("\n")[0],
                          created=c["commit"]["author"]["date"], author=(c.get("author") or {}).get("login") or c["commit"]["author"]["name"],
                          body=c["commit"]["message"], url=c["html_url"]))
