@@ -6,7 +6,9 @@ Three pairs of 100% bars, each comparing two splits of the same thing:
      data/class_composition.csv)
   3. metals, world output against metals service centres' listings
      (data/catalog_vs_tonnage.csv)
-The 51 Gt and 3.9 Gt labels come from data/material_flows_resolved.csv.
+Panel 1's 51 Gt comes from data/value_by_material.csv, and panel 2's 51 Gt and 3.9 Gt from
+data/material_flows_resolved.csv (the same rows). Footnote 3 reads its years and totals from
+data/catalog_vs_tonnage.csv and data/material_flows_resolved.csv.
 Each panel has its own legend, and segments are labelled in place where the label fits.
 Classes keep the colours of material_classes.png, elements those of class_composition.png.
 
@@ -17,6 +19,8 @@ Output : figures/overview.png
 from __future__ import annotations
 
 from pathlib import Path
+
+import re
 
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
@@ -118,12 +122,19 @@ def main() -> None:
              fontsize=10.5, color=S.INK2, va="top")
     for ax, (title, bars, colors) in zip(axes, ps):
         draw(ax, title, bars, colors)
+    cv = pd.read_csv(DATA / "catalog_vs_tonnage.csv").set_index("family")
+    cs_year = re.search(r"worldsteel, (\d{4})", cv.loc["Carbon and alloy steel", "world_basis"]).group(1)
+    fl = pd.read_csv(DATA / "material_flows_resolved.csv")
+    met = fl[fl.level1.eq("Metals")]
+    raw = met[met.material.eq("Steel (raw steel)")].iloc[0]
+    alloy = met[met.level2.eq("Alloying elements (mostly into steel)")].mt.sum()
     fig.text(0.015, 0.012, "¹ Everything except construction minerals, bricks and tiles. ² Mean share of listings across five "
-             "North American metals service centres' sitemaps (section 4b). ³ As in section 4b: crude steel (worldsteel, "
-             "2025) and the other\nmetals' output, without the alloying elements that section 3a counts (2.2 Gt in all). "
-             "Element shares at the central estimate of what aggregates are made of. Value at 2024 prices (section 3b). "
-             "Numbers:\ndata/value_by_material.csv, data/element_share.csv, data/class_composition.csv, "
-             "data/catalog_vs_tonnage.csv, data/material_flows_resolved.csv.", fontsize=7.5, color=S.INK2)
+             f"North American metals service centres' sitemaps (section 4b). ³ As in section 4b: crude steel (worldsteel, "
+             f"{cs_year}) and the other\nmetals' output. Section 3a's metals total, {met.mt.sum() / 1e3:.1f} Gt, uses "
+             f"{raw.year} raw steel ({raw.mt:,.0f} Mt) and adds {alloy:.0f} Mt of alloying elements. Element shares at the "
+             "central estimate of what aggregates are made of. Value at 2024 prices (section 3b).\nNumbers: "
+             "data/value_by_material.csv, data/element_share.csv, data/class_composition.csv, data/catalog_vs_tonnage.csv, "
+             "data/material_flows_resolved.csv.", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "overview.png")
     plt.close(fig)
 

@@ -12,22 +12,22 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   about 6 tonnes per person per year, and nearly 150 tonnes per person in use, for a world
   population of about 8.2 billion in 2024 and 7.8 billion in 2020. Food, feed and fuel
   are not counted. The categories in Elhacham et al. 2020 add up to 1,154 Gt in use in
-  2020 (dry mass), about as much as all living biomass, about 1.1 Tt (dry mass): doubling
+  2020 (dry mass), about as much as all living biomass (1.1 Tt, also dry mass). Doubling
   roughly every 20 years, man-made mass passed it around 2020 (±6 years).
 - **By mass, man-made material is mostly rock.** Construction minerals (concrete,
   aggregates and asphalt, with a little plasterboard) are 88% of what is made each year
   and 87% of what is in use. Bricks, tiles and glass add 5–8%. Metals are about 4%, wood
   and paper 2%, and plastics 1%.
-- **So by element it is 45% oxygen.** Oxygen is 45% of the mass made each year. Then
-  come silicon at 17%, calcium at 15%, iron at 7.1%, aluminium at 5.5% and carbon at
-  4.5%. Those six make up 94%, and with magnesium and sodium, 97%. What is in use is much
+- **So by element it is 45% oxygen.** Then come silicon at 17%, calcium at 15%, iron at
+  7.1%, aluminium at 5.5% and carbon at 4.5%, by mass of what is made each year. Those
+  six make up 94%, and with magnesium and sodium, 97%. What is in use is much
   the same (oxygen 46%, silicon 18%, calcium 14%).
   - Silicon against calcium hangs on how much of the world's sand, gravel and crushed
     stone is limestone or dolomite, which no world statistic records.
   - The five countries whose split could be found, 9% of world tonnage, average 31%. With
     assumed mixes for the rest, China's above all, the world comes to about 29% (17–42%).
   - Across that range, silicon is 15–20% and calcium 12–18%. Between the bounding
-    scenarios of section 1a (all silicate rock, and 44% carbonate, from US crushed-stone
+    scenarios of section 1a (all silicate rock, and a high bound of 44% carbonate from US
     averages), they span 14–24% and 7–19%.
   - Every element's share, with its production, value and largest producer, is in
     [`data/element_facts.csv`](data/element_facts.csv).
@@ -36,10 +36,10 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
   3% aluminium and 3% hydrogen. They are 7.5% of the mass and two-thirds of the value.
 - **About a quarter of that engineered material is made from scrap or recovered
-  material** (26%), against 9% of everything the economy uses. Recovered paper is 56% of
-  the fibre in paper. Aluminium is 36% recycled, steel 33%, copper 32% and plastics 10%;
-  lead is the highest, at 67%. Steel's figure is the recycling industry's estimate, and a
-  mass balance of worldsteel's figures gives at least 23%.
+  material** (26%, or 24% with steel at the rate the recycling industry reports for its
+  seven key countries and regions), against 9% of everything the economy uses.
+  Recovered paper is 56% of the fibre in paper. Lead is 67% recycled, aluminium 36%,
+  steel 30–33%, copper 32% and plastics 10%.
 - **As commodities, two elements are mined at the gigatonne scale.** Iron is 1.6 Gt a
   year (as iron ore) and calcium 1.9 Gt (mostly in cement). Next come chlorine, nitrogen,
   sodium and hydrogen at 100–170 Mt. Seventy-seven elements have a world production
@@ -323,11 +323,13 @@ production series, all converted to tonnes, with the country rows in
 
 - **About a quarter of the engineered materials are made from scrap or recovered
   material.** Each material's recycled share, applied to its tonnage, gives about 1.0 Gt
-  of the 3.9 Gt (26%). Steel is 0.63 Gt of that and paper 0.24 Gt. Materials without a
-  usable world figure, such as wood, cast iron and cotton, count as none recycled.
+  of the 3.9 Gt (26%). Steel is 0.63 Gt of that and paper 0.24 Gt. With steel at 30%
+  instead (see steel, below), the total is 0.94 Gt (24%). Materials without
+  a usable world figure, 0.7 Gt in all, count as none recycled: wood, cast iron and
+  cotton above all.
 - **The shares are not all measured the same way.** Plastics count post-consumer
-  recyclate only. The metals and paper include scrap from manufacturing, and steel's mass
-  balance (below) includes the mills' own scrap.
+  recyclate only. Aluminium's figure includes scrap from manufacturing, and zinc's
+  residues from galvanizing; the other sources don't say which scrap they count.
 - **Across everything the economy uses, the share is 9%.** UNEP's Global Resources
   Outlook 2024 puts recycled and recovered resources at 9.5 of the 105.7 Gt consumed in
   2019, a total that includes fuels, food and feed.
@@ -337,21 +339,23 @@ production series, all converted to tonnes, with the country rows in
   - Paper: 56% of the fibre that goes into it is recovered paper (243 of 431 Mt; FAO,
     2024).
   - Aluminium: 36% (42 of 116 Mt; IAI, 2025).
-  - Steel: 33%. The Bureau of International Recycling (BIR) estimates, from its own and
-    worldsteel's calculations, that some 630 Mt of recycled steel is used in steelmaking
-    each year, against 1,883 Mt of crude steel in 2024. Two checks are consistent with
-    it:
-    - BIR's verified data, which it says cover about 76% of world steelmaking, give
-      461 Mt of recycled steel in 1,548 Mt of crude steel (30%).
-    - A mass balance gives at least 23%. Of the 1,849 Mt of crude steel made in 2025,
+  - Steel: 33% by the estimate of the Bureau of International Recycling (BIR), or 30% at
+    the rate of its key countries. From its own and worldsteel's calculations, BIR puts
+    the recycled steel used in steelmaking at some 630 Mt a year, against 1,883 Mt of
+    crude steel in 2024 (worldsteel's figure as BIR cites it). Two checks:
+    - BIR's seven key countries and regions, which made 1,548 Mt of crude steel (82% of
+      the world's), used 461 Mt of recycled steel (30%). BIR says the verified data in
+      its statistics cover around 76% of world steelmaking. To reach 630 Mt, the rest of
+      the world would have to use 169.4 Mt in its 334.5 Mt of crude steel (51%), so BIR's
+      world figure may be high.
+    - A mass balance gives at least 22.9%. Of the 1,849 Mt of crude steel made in 2025,
       all the pig iron (1,271 Mt) and direct reduced iron (153 Mt) made could account for
-      1,424 Mt, which leaves at least about 425 Mt to scrap. It is a lower bound for
-      three reasons. Steelmaking loses more metal to slag and dust than the 38 Mt of
-      alloying elements add. Pig iron and DRI carry carbon, silicon and gangue that do
-      not end up in steel. And some pig iron goes to foundries.
-
-    Separately, worldsteel reports that 30% of crude steel is made in electric arc
-    furnaces.
+      1,424 Mt, which leaves at least 424 Mt to scrap. It is a lower bound for three
+      reasons, from general steelmaking practice rather than the sources here.
+      Steelmaking loses more metal to slag and dust than the 38 Mt of alloying elements
+      add. Pig iron and DRI carry carbon, silicon and gangue that do not end up in steel.
+      And some pig iron goes to foundries. Separately, worldsteel reports that 30% of
+      crude steel is made in electric arc furnaces.
   - Copper: 32%. That is 5.3 Mt refined from scrap plus about 5.9 Mt of scrap melted
     directly by fabricators (total use less refined output), of 34.6 Mt used (ICSG, 2025).
   - Glass: 19%, or 28 Mt of cullet in the 150 Mt of glass made in 2014 (Westbroek et al.
@@ -428,7 +432,8 @@ over:
   only fifth, after concrete, unbound aggregates, bricks and asphalt. Concrete takes an
   EU price ($47 a tonne, ready-mixed), and most concrete is made in Asia. In China,
   cement sells for about a third of the EU price ($41 against $128 a tonne), so the
-  world's concrete is probably worth less, and steel may well be the larger.
+  world's concrete is probably worth less. At a third of the EU price it would be worth
+  about $0.47 trillion, under half as much as steel.
 - Next come plastics ($585bn), paper and board ($391bn), copper ($306bn), the precious
   metals ($292bn) and aluminium ($279bn). Gold alone, 3,300 t a year, is worth $252bn,
   and the 29,000 t of gold, silver and platinum metals are worth more than the 115 Mt of
@@ -748,11 +753,12 @@ Independent figures that the numbers above can be checked against:
   - Refractories: a 2019 forecast.
   - Ceramic tiles: m² converted at one Spanish average weight (±25%).
   - Concrete: modelled from cement, not counted.
-- **Recycled content.** Steel's share rests on the Bureau of International Recycling's
-  rounded estimate of 630 Mt a year; its verified data cover about 76% of world
-  steelmaking. The glass share is from 2014, and recycled aggregates are shown for Europe
-  only. Wood, cast iron and cotton have no usable world figure and count as none
-  recycled. The shares also differ in what they count (section 2b).
+- **Recycled content.** Steel's 33% rests on the Bureau of International Recycling's
+  rounded estimate of 630 Mt a year, which implies about half scrap outside its seven key
+  countries and regions, against 30% inside them. The glass share is from 2014, and
+  recycled aggregates are shown for Europe only. Wood, cast iron, cotton and the rest,
+  0.7 Gt in all, have no usable world figure and count as none recycled. The shares also
+  differ in what they count (section 2b).
 - **Product forms:**
   - Plastics: no world split by form (film, sheet, pipe, profile) was found.
   - Steel: forms stop in 2017 (long and flat) and 2014 (detail), and there is no

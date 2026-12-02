@@ -7,8 +7,8 @@ Exact duplicates are dropped. Rows from different sources for the same material 
 
 Four rows were added by hand afterwards (2 December 2026), so the table now has 381 rows:
 
-- living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass, quoted from the paper's abstract as read from PubMed;
-- three rows from the Bureau of International Recycling's *World Steel Recycling in Figures 2020-2024* for section 2b: recycled steel used each year worldwide (a rounded estimate, about 630 Mt), verified use in BIR's key countries and regions (460.6 Mt, data BIR says cover about 76% of world steelmaking), and the 2024 crude steel total BIR cites (1,882.6 Mt). The PDF's text comes in two columns, so the quotes were read column by column.
+- living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass, quoted from the paper's abstract as read from PubMed, with the main text's statement that both masses are dry weight;
+- three rows from the Bureau of International Recycling's *World Steel Recycling in Figures 2020-2024* for section 2b: recycled steel used each year worldwide (a rounded estimate, about 630 Mt), use in BIR's seven key countries and regions (460.6 Mt in their 1,548.1 Mt of crude steel, 82% of the world's; BIR says the verified data in its statistics cover around 76% of world steelmaking), and the 2024 crude steel total BIR cites (1,882.6 Mt). The two scrap rows are tagged `Iron and steel (intermediate)`, like pig iron and DRI: they are inputs to steel, not additions to it. The PDF's text comes in two columns, so the quotes were read column by column.
 
 ## Class mapping
 - `Metals`: steel, pig iron and DRI (tagged `intermediate`, do not add to steel), Al, Cu, Zn, Pb, Ni, Mg, Ti sponge, Si metal, castings.
