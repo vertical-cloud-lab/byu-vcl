@@ -160,3 +160,125 @@ road signs: left was better for complex signs, centring fine for simple ones (**
 2025**, *Visible Language* 59(2), [doi](https://doi.org/10.34314/y0wg1y79)). WCAG 2.2 (criterion 1.4.8)
 asks for no justified text, at most 80 characters a line and line spacing of 1.5. So: left-align,
 ragged right, short lines; centre only a line or two.
+
+## 5. Slides
+
+Almost all of this comes from classrooms, labs and recorded lectures with students, not from
+conference talks with expert audiences. The principles probably transfer; how large the effects are
+in a conference room is unknown.
+
+**Sentence headlines with visual evidence (assertion–evidence).** Positive, modest, and mostly from
+one group. Over four semesters of a geoscience course, students recalled 79% of the assertions
+written as sentence headlines against 69% for phrase headlines (**Alley, Schreiber, Ramsdell & Muffo
+2006**, *Tech Commun* 53:225; cohorts, not randomised). In the one randomised journal study, an
+8-minute recorded talk with assertion–evidence slides gave better essay comprehension (d = 0.81) and
+better scores a week later (d = 0.89), with no difference on immediate multiple choice (**Garner &
+Alley 2013**, *Int J Eng Educ* 29:1564; n = 51 vs 59; six design changes at once). When the bullet
+slides were given the same visuals, the advantage shrank to a non-significant trend (**Wolfe, Alley &
+Garner 2012**, ASEE, [doi](https://doi.org/10.18260/1-2--21451)), so the visuals may do much of the
+work. An independent study found lower workload (d = 0.32) but no gain in comprehension
+(**Alzayed & Alzamel 2023**, *J Eng Res* 11:329, [doi](https://doi.org/10.36909/jer.16963)). A medical
+lecture redesigned to multimedia principles raised retention (d = 1.49 immediately, 0.79 at four
+weeks) and transfer (**Issa et al. 2013**, *Med Educ* 47:388, [doi](https://doi.org/10.1111/medu.12127);
+successive cohorts). From real conference talks, the only data: in 105 continuing-education talks,
+speakers who used more image-based slides got better ratings, while words per slide didn't matter
+(**Ferguson, Phillips & Lin 2017**, *West J Emerg Med* 18:152,
+[doi](https://doi.org/10.5811/westjem.2016.10.31484); ratings, not learning).
+
+**The multimedia-learning principles behind the rules** (pooled effects; most from
+[Noetel et al. 2022](https://doi.org/10.3102/00346543211052329), a review of 29 meta-analyses and 1,189
+studies, whose mean effect is g = 0.38, larger when the presenter sets the pace, as in a talk):
+
+| Principle | Effect | What it means for slides and posters |
+| --- | --- | --- |
+| Coherence: cut interesting but irrelevant material | g ≈ 0.33, and 0.43 when it stays on screen ([Sundararajan & Adesope 2020](https://doi.org/10.1007/s10648-020-09522-4); also [Rey 2012](https://doi.org/10.1016/j.edurev.2012.05.003)) | Signal-to-noise. No experiment isolates logos, footers or templates |
+| Signalling: cue what matters | g ≈ 0.43 over 103 studies ([Schneider, Beege, Nebel & Rey 2018](https://doi.org/10.1016/j.edurev.2017.11.001)); d = 0.38 ([Alpizar, Adesope & Wong 2020](https://doi.org/10.1007/s11423-020-09748-7)); mainly for novices ([Richter, Scheiter & Eitel 2016](https://doi.org/10.1016/j.edurev.2015.12.003)) | Hierarchy, one accent colour, the headline as a cue |
+| Spatial contiguity: words next to what they describe | g = 0.63 ([Schroeder & Cenkci 2018](https://doi.org/10.1007/s10648-018-9435-9)); d = 0.72 ([Ginns 2006](https://doi.org/10.1016/j.learninstruc.2006.10.001)) | Labels on the graph, not a legend or a separate text block |
+| Modality: explain in speech, not on-screen text, beside a picture | d ≈ 0.72 ([Ginns 2005](https://doi.org/10.1016/j.learninstruc.2005.07.001)), but about 0.20 after correcting for publication bias | The explanation is yours to say |
+| Verbal redundancy | Adding on-screen text to speech helped on average (g = 0.29), mostly for novices, presenter-paced material and material **without pictures**; key terms beat verbatim text ([Adesope & Nesbit 2012](https://doi.org/10.1037/a0026147)). Abridged text beat verbatim text and narration alone ([Yue, Bjork & Bjork 2013](https://doi.org/10.1037/a0031971)); full captions on a narrated animation hurt ([Mayer, Heiser & Lonn 2001](https://doi.org/10.1037/0022-0663.93.1.187)) | A sentence headline and labels, yes; paragraphs read aloud, no |
+| Personalisation: conversational style | retention d = 0.30, transfer d = 0.54, fading in sessions over ~35 min ([Ginns, Martin & Marsh 2013](https://doi.org/10.1007/s10648-013-9228-0)) | Plain, direct language |
+| Emotional design: pleasant colours, friendly faces | d ≈ 0.3–0.4 on retention, comprehension and transfer ([Brom, Stárková & D'Mello 2018](https://doi.org/10.1016/j.edurev.2018.09.004); replicated by [Wong & Adesope 2021](https://doi.org/10.1007/s10648-020-09545-x)) | Colour and imagery may help when they serve the content |
+| Seeing the instructor | small retention gain, no transfer gain, and viewers look at the material less ([Beege et al. 2023](https://doi.org/10.1016/j.edurev.2023.100564); [Alemdag 2022](https://doi.org/10.1007/s10639-022-11154-w)) | Pointing and gaze help more than a face |
+
+**Text on slides competes with your voice.** Regular slides reduced students' retention of what was
+only spoken; concise slides avoided it (**Wecker 2012**, *Comput Educ* 59:260,
+[doi](https://doi.org/10.1016/j.compedu.2012.01.013), N = 209). With PowerPoint, students retained 15%
+less of the spoken-only information (**Savoy, Proctor & Salvendy 2009**, *Comput Educ* 52:858,
+[doi](https://doi.org/10.1016/j.compedu.2008.12.005)). PowerPoint by itself does nothing for learning
+(g = 0.07 over 48 studies; **Baker et al. 2018**, *Comput Educ* 126:376,
+[doi](https://doi.org/10.1016/j.compedu.2018.08.003)). Bullet-by-bullet builds did worse than static
+slides in one lab study (82% against 71%; **Mahar, Yaylacicegi & Janicki 2009**, *Inf Syst Educ J*
+7(82)). Every one of 140 public slideshows broke basic perceptual and memory rules (**Kosslyn,
+Kievit, Russell & Shephard 2012**, *Front Psychol* 3:230, [doi](https://doi.org/10.3389/fpsyg.2012.00230)).
+
+**Background polarity.** Dark text on a light background is read better both in darkness and in
+office light (**Buchner & Baumgartner 2007**, *Ergonomics* 50:1036,
+[doi](https://doi.org/10.1080/00140130701306413)), the advantage is larger for small text (Piepenbrock,
+Mayr & Buchner 2014, *Hum Factors* 56:942), and light text on dark was least legible in a dark room
+(**Dobres, Chahine & Reimer 2017**, *Appl Ergon* 60:68, [doi](https://doi.org/10.1016/j.apergo.2016.11.001)).
+None of these used projectors.
+
+**Pointing, handouts, rehearsal.** An instructor's pointing gestures drew viewers' eyes to the slides
+and improved learning from video lectures (**Pi, Hong & Yang 2017**, *Br J Educ Technol* 48:1020,
+[doi](https://doi.org/10.1111/bjet.12471), n = 84), and turning toward the board helped more than an
+always-visible face (**Stull, Fiorella & Mayer 2021**, *J Educ Psychol* 113:1441,
+[doi](https://doi.org/10.1037/edu0000650)). **No study compares a hand with a laser pointer.**
+Students given slide handouts took fewer notes and, in one of two studies, scored better (**Marsh &
+Sink 2010**, *Appl Cogn Psychol* 24:691, [doi](https://doi.org/10.1002/acp.1579)); nobody has compared
+a written handout with slide printouts. Rehearsing in front of an audience predicted the quality of
+student speeches (**Menzel & Carrell 1994**, *Commun Educ* 43:17,
+[doi](https://doi.org/10.1080/03634529409378958); correlational).
+
+**Accessibility.** In the survey behind OSF slide 24, conference-goers, 57% of them with an
+accessibility need, rated talks with slides mixing text and images above TED-style talks of mostly
+images (3.5 against 2.8–3.0 of 5); 42% relied on reading slide text to follow talks, and most wanted
+slides before or a recording after (Wells et al. 2023, §2). With the verbal-redundancy results above,
+that argues for keeping the one-sentence message and the labels on every slide, not for stripping
+slides to pictures.
+
+## 6. Rule by rule
+
+| Rule ([`principles.md`](../principles.md)) | Verdict | Main evidence |
+| --- | --- | --- |
+| §2.1 Message as a sentence | **Tested**, modest | Alley et al. 2006; Garner & Alley 2013; Wolfe et al. 2025; Lewis et al. 2025 (key message only) |
+| §2.2 Plain language | **Supported** | Shulman et al. 2020; Martínez & Mammola 2021; Ginns, Martin & Marsh 2013; Oppenheimer 2006 |
+| §2.3 Signal-to-noise | **Supported** in general; **untested** for logos, footers, templates | Sundararajan & Adesope 2020; Rey 2012; Mayer 2024 |
+| §2.4 Effective redundancy | **Qualified**: short text plus speech helps, verbatim text read aloud hurts | Adesope & Nesbit 2012; Yue et al. 2013; Wecker 2012; Wells et al. 2023 |
+| §2.5 Need to know first | **Tested** for the main message; costs detail | Lewis et al. 2025; Oronje et al. 2024 |
+| §2.6 Hierarchy controls reading order | **Supported** (signalling); poster eye tracking is a pilot | Schneider et al. 2018; Alpizar et al. 2020; Pfosser & Morrison 2024 |
+| §2.7 One family, left-aligned, one or two axes | **Qualified**: left-aligned and unjustified supported; serif choice irrelevant; one family and axes untested | Trollip & Sales 1986; Ling & van Schaik 2007; Arditi & Cho 2005 |
+| §2.8 Colour carries meaning | **Supported** as signalling; mood colours modestly supported by emotional design | Alpizar et al. 2020; Brom et al. 2018 |
+| §2.9 Figures: direct labels | **Supported** | Schroeder & Cenkci 2018; Ginns 2006 |
+| §2.10 Conserve space | **Supported** for ratings and attention | Goodhand et al. 2011; Khadka et al. 2024; Galibourg et al. 2026 |
+| §2.11 Images you own | Law, not evidence | |
+| §3 Billboard centre, silent presenter, ammo bar | Centre **tested** (key message, preference); sidebars and ammo bar **untested**; methods under-served | §2 above |
+| §3 Information foraging | **Theory** (web browsing) | Pirolli & Card 1995; Chi et al. 2001; Moody & Galletta 2015 |
+| §3 Trigger emotion; surprise and delight | **Untested** on posters; irrelevant extras hurt, relevant pleasant design helps a little | Sundararajan & Adesope 2020; Brom et al. 2018 |
+| §3 QR codes | About half of attendees scan; learning **untested** | Messina et al. 2025 |
+| §3 Body text ≥ 28 pt | **Supported** for reading at about 1.5 m | Legge & Bigelow 2011 |
+| §4 Light background | **Supported**, in any room | Buchner & Baumgartner 2007; Dobres et al. 2017 |
+| §4 Hand, not laser | Pointing **supported**; hand versus laser **untested** | Pi et al. 2017; Stull et al. 2021 |
+| §4 Handout, rehearsal, practising without slides | **Untested** or correlational | Marsh & Sink 2010; Menzel & Carrell 1994 |
+
+## 7. Edison and the search by hand
+
+Edison (PaperQA3, high effort) took about 33 minutes per question. Its answers are in
+[`edison/posters/answer.md`](edison/posters/answer.md) and [`edison/slides/answer.md`](edison/slides/answer.md),
+with summary tables (`artifact-00.md`) and the full trajectories (`trajectory.json`).
+
+- **They agree** on every verdict that matters: one randomised poster trial, finding-first supported
+  for the key message only, the multimedia principles strongly supported, information foraging
+  untested on posters, logos, polarity on projectors and hand versus laser untested.
+- **Edison added**: a 2026 case report from neurologic physical-therapy conferences (Ardolino,
+  Nielsen & Morrison: 147 posters, billboards rated clearer, no difference in rigour or cognitive
+  load), Rowe's 2019 finding that over 99% of posters leave nothing citable beyond an abstract,
+  Mayer's 2024 median effect sizes, the 2023 review of 63 redundancy studies (Trypke, Stebner &
+  Wirth, [doi](https://doi.org/10.3389/fpsyg.2023.1148035)), and a meta-analysis of PowerPoint, Prezi
+  and oral talks (Moulton, Türkay & Kosslyn 2017, [doi](https://doi.org/10.1371/journal.pone.0178774)).
+- **Edison missed**: Wolfe et al. 2025 (it called it "unobtainable"; the preprint is open), the
+  surveys behind OSF slides 19 and 24, Messina et al.'s QR-code counts (it reported that no study had
+  measured scan rates), the slide polarity experiments, and Wecker 2012.
+- **Edison got wrong**: it attributes a claim about QR-code use in general to Arditi & Cho 2005, a
+  paper on serifs. Its seductive-details effect (g = −0.43) comes from the 2018 thesis that preceded
+  the published meta-analysis, whose overall effect is about 0.33. Check its citations before reusing
+  them.

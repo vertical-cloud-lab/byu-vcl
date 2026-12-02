@@ -5,7 +5,8 @@ Claude skills that use the templates.
 
 | | |
 | --- | --- |
-| [`principles.md`](principles.md) | The rules and why, distilled from Doumont's *Creating effective slides* and Morrison's #betterposter videos and templates, with timestamps |
+| [`principles.md`](principles.md) | The rules and why, distilled from Doumont's *Creating effective slides* and Morrison's #betterposter videos and templates, with timestamps, and graded against the research |
+| [`literature/`](literature/README.md) | What the research says about each rule: the studies Morrison cites, the trials and surveys of billboard posters, the slide and multimedia-learning evidence, and two Edison literature reviews with their trajectories |
 | [`poster-template/`](poster-template/) | HTML/CSS #betterposter (Original and Figure Hero landscape, portrait) → PDF/PNG, with design checks |
 | [`slide-template/`](slide-template/) | HTML 16:9 slides following Doumont's rules, same build script |
 | [`reviews/`](reviews/) | The powder-doser and CrabNet/SAASBO posters read against the principles |

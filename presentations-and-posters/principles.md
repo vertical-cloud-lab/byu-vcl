@@ -51,42 +51,77 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
    repeat: "Bayesian optimization tuned 23 hyperparameters at once and cut error by 12%". On a slide
    it goes in the title area (D: "State the message in the title area", 32:35–34:59). On a poster it is the
    main finding in the centre (M1 11:59–13:53).
+   *Evidence: tested, modest.* Sentence headlines improved recall and comprehension of lectures, mostly
+   in studies by the approach's own group (79% against 69% recall; d ≈ 0.8 in the one randomised journal
+   study), and sentence headings did the same on posters (Wolfe et al. 2025). The one poster trial
+   found the key message learned better, but not the topic as a whole (Lewis et al. 2025).
 2. **Adapt to the audience** (Doumont's first law, D 18:52: "communication is not about you, it's
    about them"). Write for the smart colleague from another
    subfield, in plain language. Plain, conversational language is processed faster than formal
    language, and jargon is the first thing that fails at a distance (M1 13:22–13:53, M2 11:53–12:16;
    OSF slide 29: "Plain language is interpreted faster").
+   *Evidence: supported.* Jargon disrupts reading and lowers engagement even when it's defined
+   (Shulman et al. 2020, N = 650), papers with more jargon in title and abstract are cited less
+   (Martínez & Mammola 2021), and a conversational style improves learning (retention d = 0.30,
+   transfer d = 0.54; Ginns, Martin & Marsh 2013). Needless complexity, not precise terms, is the
+   problem (Oppenheimer 2006).
 3. **Maximise the signal-to-noise ratio** (Doumont's second law). Remove what doesn't carry the
    message: logos on every slide, decorative backgrounds, borders, gridlines, repeated titles,
    unneeded significant figures, the third example. Worst of all is anything that moves: the
    audience watches the effect instead of the content (D 20:13–21:41). Nothing is neutral, because
    the audience processes everything you show, so noise costs attention the message needed (D 22:44).
+   *Evidence: supported in general, untested in particulars.* Interesting but irrelevant material
+   lowers learning (g ≈ 0.33, more when it stays on screen; Sundararajan & Adesope 2020). No
+   experiment isolates logos, footers or templates.
 4. **Use effective redundancy** (Doumont's third law). Say the message more than once, in different
    ways and channels, so it survives a lapse of attention. The slide should make its point to someone
    who can't hear you, and your words to someone who can't see the slide (D 24:40–25:47). The poster's
    centre should work for a passer-by, its sidebars for someone who stops while you're away, and you
    for the rest.
+   *Evidence: qualified.* Short written text with speech helps, especially for novices and
+   non-native listeners: a sentence headline, key terms and labels (Adesope & Nesbit 2012; Yue, Bjork
+   & Bjork 2013). Full text that duplicates what you say hurts, and dense slides make people miss what
+   is only spoken (Mayer, Heiser & Lonn 2001; Wecker 2012). So the two channels carry the same
+   message in different forms: never paragraphs read aloud.
 5. **Need to know before nice to know** (inverted pyramid; OSF slide 29). Lead with the conclusion
    and make it the biggest thing. Details go lower, smaller, to the side, in the handout or behind the
    QR code. Ranking by importance, not by IMRaD order, is the whole design.
+   *Evidence: tested for the main message.* Billboard posters get the finding across better
+   (Lewis et al. 2025; Oronje et al. 2024); attendees then miss the methods, so keep them visible.
 6. **Control the reading order with hierarchy.** Size, weight, position and contrast decide what is
    read first (OSF teaching slide 13: "You will read this first … then this one … and this last").
    Eye-tracking heat maps of billboard-style posters cluster on the finding; on wall-of-text posters
    they scatter (OSF teaching slides 16–18, unpublished, method not stated).
+   *Evidence: supported.* Cueing what matters improves learning (g ≈ 0.4 over 103 studies; Schneider
+   et al. 2018), mostly for non-experts. The only published poster eye tracking is a 13-person pilot
+   (Pfosser & Morrison 2024).
 7. **One font family; weights for hierarchy.** Left-align anything longer than two lines: centred text
    reads slower (OSF slide 15). Align everything to one or two axes (D: "Foresee sharp alignment axes,
    just one or two", 39:07–39:51).
+   *Evidence: qualified.* Left-aligned, ragged-right text reads faster than justified (Trollip & Sales
+   1986; Ling & van Schaik 2007); centred against left is tested only on road signs. Serif or
+   sans-serif makes no difference to legibility (Arditi & Cho 2005), so one family is for a calm
+   hierarchy, not legibility. Size type for the distance: x-height ≥ 0.2° of view (Legge & Bigelow
+   2011), so 28 pt reads fluently to about 1.5 m and 125 pt to about 6.5 m.
 8. **Colour carries meaning, not decoration.** One accent colour for what matters, grey for the rest.
    On posters, keep the sidebars black and grey so the centre wins (OSF template notes). Choose the
    accent from the key figure or the mood of the finding rather than defaulting to the school colours
    (M1 description, correcting the colour advice in the video).
+   *Evidence: supported* as signalling (rule 6); pleasant colours and friendly faces also improve
+   learning a little (d ≈ 0.3–0.4; Brom, Stárková & D'Mello 2018). Colour for the finding's mood is
+   untested.
 9. **Figures are evidence, so give each one a job.** One message per figure, labels on the data
    (no legend to decode), big type, and text connected visually to what it describes (D: "Connect
    text items visually to pictures", 41:10–42:30). Figures made for a paper almost always need a
    poster or slide version.
+   *Evidence: supported.* Words placed next to what they describe beat separate legends and text
+   blocks, one of the steadiest results in multimedia learning (g = 0.63; Schroeder & Cenkci 2018).
 10. **Don't fill space; conserve it.** If it doesn't fit, cut rather than shrink (OSF Layout FAQ: "If
     you're trying to put so much into that bar that it doesn't fit, they won't have time to read it
     anyway … cut cut cut. Instead of trying to fill space, you're trying to conserve space").
+    *Evidence: supported* for attention and ratings: experts' favourite posters carried 326 words/m²,
+    their least favourite 782 (Goodhand et al. 2011), and wordiness was the strongest mark against a
+    poster in ratings of 378 (Khadka et al. 2024).
 11. **Use images you own.** Film stills, franchise art and other people's figures are someone's
     copyright, and lab posters and slides end up published online. Draw your own, use the lab's
     photos, or cite and use openly licensed material.
@@ -253,7 +288,9 @@ approximation, **one subpoint, one message, one slide** (32:11).
   the key. Stay one slide ahead in your head (47:35–48:59).
 - **Point with your hand, next to the screen, not with a laser.** The dot wanders, and when you let go
   the audience stays on the screen. With your hand and eyes you send them to the slide and bring them
-  back to you. Face the audience; "eye contact begins in the feet" (49:03–52:26).
+  back to you. Face the audience; "eye contact begins in the feet" (49:03–52:26). *Evidence:* an
+  instructor's pointing and gaze toward the content help learners in video lectures (Pi, Hong & Yang
+  2017; Stull, Fiorella & Mayer 2021); hand against laser has never been compared.
 - **Be defensive.** If the point depends on pointing at something, build that emphasis into the slide
   itself (53:56).
 
@@ -267,6 +304,16 @@ template (his slide quotes Boileau: "And sometimes add; but oft'ner take away").
 today's projectors; a dark background means inverting every graph too). Leave off slide numbers
 unless the audience will need them, as at a thesis defence, and then put them in a dark band outside
 the content.
+
+**What the research adds** ([`literature/`](literature/README.md) §5). Use a light background in any
+room: dark text on light is read better in darkness and in office light alike (Buchner & Baumgartner
+2007; Dobres, Chahine & Reimer 2017). Keep slide text to the message sentence, key terms and labels:
+students given text-heavy slides missed more of what was only spoken (Wecker 2012; Savoy, Proctor &
+Salvendy 2009), and bullet-by-bullet builds did worse than static slides in one study. Don't strip
+slides to pictures, either. Conference-goers with hearing, language or processing needs rated
+text-and-image slides above image-only TED-style slides, and 42% follow talks by reading the slide
+text (Wells et al. 2023). Share the slides or handout before the talk, and caption the recording.
+Rehearsing in front of people predicted better student speeches (Menzel & Carrell 1994).
 
 ## 5. Where the sources pull in different directions
 
@@ -283,7 +330,18 @@ the content.
 - **Dark backgrounds.** The #betterposter centre is a dark block, while Doumont prefers light slides
   in a lit room and warns that a dark background means inverting every graph (D 58:59–60:07). The
   dark centre works because it holds one sentence and one simple figure, made for it (transparent
-  background, light lines). A talk with many graphs is easier on a light background.
+  background, light lines). Reading research favours dark text on light everywhere, most of all for
+  small text (Buchner & Baumgartner 2007; Piepenbrock, Mayr & Buchner 2014), so keep the dark block
+  for very large type and use a light background for talks and for anything small.
+- **Redundancy.** Doumont's "effective redundancy" and the multimedia-learning redundancy effect
+  sound opposed and aren't. Short on-screen text with speech helps (a sentence headline, key terms,
+  labels); the same full text on screen and in your voice at once hurts (Adesope & Nesbit 2012;
+  Mayer, Heiser & Lonn 2001). Doumont's slides, a sentence and a picture, are on the right side of
+  that line.
+- **Surprise and delight.** Interesting but irrelevant additions reliably lower learning (the
+  seductive-details effect; Sundararajan & Adesope 2020), while pleasant colours and friendly faces
+  that serve the content help a little (Brom et al. 2018). Nobody has tested humour on posters. So
+  Morrison's fun must carry the finding, which is the line drawn in the first bullet above.
 - **Billboard or sentence headings?** In the one independent comparison, engineering faculty
   preferred a conventional poster with full-sentence headings to both IMRD and #betterposter, and
   #betterposter split them (Wolfe et al. 2025). The two combine: keep the billboard centre for the
@@ -306,16 +364,21 @@ the content.
 - [ ] One font family, one accent colour, one or two alignment axes
 - [ ] QR code is permanent, labelled, and scans from 1 m on a phone
 - [ ] Author names unbroken; in-person presenters' first names bold
+- [ ] Silent presenter headings are sentences stating each section's point, not "Background" or
+      "Results"; methods show design and sample size; one limitation is stated
 - [ ] All images are yours or licensed for reuse
 - [ ] `build.py` reports no errors
+- [ ] Hallway test: shown it for five seconds, a colleague can repeat the finding
 
 **Talk** (the [slides skill](../.claude/skills/slides/SKILL.md)):
 
 - [ ] Main message in one sentence; message tree drawn before any slide exists
 - [ ] Every slide title is a message sentence; read in order, the titles tell the story
-- [ ] Each slide's body is evidence for its title, labelled directly, ≤ ~40 words
+- [ ] Each slide's body is evidence for its title, labelled directly, ≤ ~40 words; nothing on it
+      you will read aloud word for word
+- [ ] Light background; text readable from the back row
 - [ ] No logo, footer or decoration after the title slide; a map slide at transitions
-- [ ] A wallpaper slide for Q&A and a handout for details
+- [ ] A wallpaper slide for Q&A and a handout for details, shared before or right after the talk
 - [ ] Rehearsed out loud, with time to spare, and at least once without the slides
 - [ ] At every slide you know what the next one is, and each transition sets it up
 - [ ] Emphasis is built into the slides, so pointing from beside the screen (hand, not laser) is enough
