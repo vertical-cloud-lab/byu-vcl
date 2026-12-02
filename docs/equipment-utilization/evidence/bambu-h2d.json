@@ -1,0 +1,1136 @@
+{
+ "instrument": "Bambu Lab H2D dual-nozzle 3D printer ('Theoden'), with AMS 2 Pro x2, AMS HT and TPU feed assist",
+ "slug": "bambu-h2d",
+ "category": "3D printing",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "No purchase record found. Bought for the tensegrity mentored-research project (Baird/Hill); parts were waiting in Jeff Hill's office."
+ },
+ "arrived": {
+  "date": "2026-04-08",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/82",
+  "note": "Issue of 04-08: 'It should be in the lab'; 04-10: 'We have an H2D in the lab now' (byu-vcl#64)."
+ },
+ "first_operated": {
+  "date": "2026-04-28",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/82#issuecomment-4339861812"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": "Still in the lab (printing 11-30)."
+ },
+ "days": [
+  {
+   "date": "2026-04-28",
+   "category": "engineering",
+   "what": "Set-up and 2 first test prints (~22 min each).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/82#issuecomment-4339861812"
+   ],
+   "hours": 0.73,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-06",
+   "category": "engineering",
+   "what": "Motion-accuracy calibration print plus wireless color-sensor parts (4 h 06 min).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/102#issuecomment-4392192546",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/100#issuecomment-4392265830"
+   ],
+   "hours": 4.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-07",
+   "category": "engineering",
+   "what": "Reprint of color-sensor parts (4 h 35 min).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/100#issuecomment-4397640118"
+   ],
+   "hours": 4.58,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-08",
+   "category": "science",
+   "what": "2 jobs: first T3-prism tensegrity in PETG (spaghetti), then supported reprint from 14:36.",
+   "outcome": "PETG T3 specimen drop-tested 05-22 (TP4 Signal 10); feasibility print.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4408684672",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4408792220",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4409344661",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4409666721",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4568785386"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-11",
+   "category": "engineering",
+   "what": "AMS HT installed; drying cycle run on TPU 85A before first TPU print.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/82#issuecomment-4426782956"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-12",
+   "category": "engineering",
+   "what": "First TPU test print; powder-doser auger v4.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/82#issuecomment-4434617299",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/16#issuecomment-4435632402",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/16#issuecomment-4445580291"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-13",
+   "category": "engineering",
+   "what": "TPU+PLA hybrid print and T4 test print.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/82#issuecomment-4443409072"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-14",
+   "category": "engineering",
+   "what": "First PLA+TPU tensegrity with hand-painted supports (rejected); geared auger.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4502126554",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/49#issuecomment-4460165741"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-15",
+   "category": "science",
+   "what": "TPU-clog failure at 17:40, then first good PLA+TPU 'audrey' T3; auger reprint.",
+   "outcome": "'audrey' specimen: training drop ~05-19, instrumented drops 05-22 (Signals 11-13).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4464541324",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4500738991",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4502140147",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/36#issuecomment-4480143502",
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/16#issuecomment-4462765405"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-18",
+   "category": "engineering",
+   "what": "New powder-doser parts printed (mounting plate, collar); print date approximate.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/51#issuecomment-4480246140"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-05-19",
+   "category": "engineering",
+   "what": "Doser bracket and auger design iterations printed; date approximate.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/46#issuecomment-4489733458",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/48#issuecomment-4490298586"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-05-21",
+   "category": "science",
+   "what": "First Sobol batch plate (3x3 PLA/TPU T3 specimens) started ~21:00.",
+   "outcome": "3 good specimens (yqpmx1, m6cyoq, n0jdwk); yqpmx1 and n0jdwk drop-tested 06-26.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4519769283",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4521380707",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4522905787",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4523232710"
+   ],
+   "hours": 3.0,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-05-22",
+   "category": "science",
+   "what": "Sobol batch plate printing overnight, finished ~noon.",
+   "outcome": "Same plate: yqpmx1, m6cyoq, n0jdwk; drop-tested 06-26.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4522905787",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4523232710",
+    "https://youtu.be/V86ctTIHKDY"
+   ],
+   "hours": 12.0,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-05-28",
+   "category": "engineering",
+   "what": "4 powder-doser test augers, one per nozzle type (tested 05-29).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/49#issuecomment-4566308356",
+    "https://youtu.be/rPkqHXSsHqU"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-02",
+   "category": "engineering",
+   "what": "Doser base plate and geared mounting plate printed for assembly; date approximate.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/72#issuecomment-4605390524"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-05",
+   "category": "engineering",
+   "what": "T3 tensegrity print photos (11:36); print itself undated.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4634008108"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-06",
+   "category": "engineering",
+   "what": "TT3 CS_001 Copilot-support trial print (photo 06-07 00:01).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794252735",
+    "https://youtu.be/JH5PSKreZGs"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-08",
+   "category": "science",
+   "what": "TT3_01 batch 1 leg (Copilot-generated T3 specimens), photo 09:02.",
+   "outcome": "Batch specimens (h8Lbev, UVcMuU, upp77a) likely used in 06-22..06-26 drop tests.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794268567",
+    "https://youtu.be/mjT7_-QtUeE"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-09",
+   "category": "science",
+   "what": "TT3_01 batch leg and CS_001 support trial, photos 00:05 and 17:09.",
+   "outcome": "Batch specimens likely used in 06-22..06-26 drop tests.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794268567",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794252735",
+    "https://youtu.be/srcjqv3RBJM"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-11",
+   "category": "science",
+   "what": "TT3_01 batch leg incl. 'audrey' and specimen 03 (photo 10:00); CS_002 support iteration.",
+   "outcome": "'audrey2' (T3_0000) drop-tested 06-22; other batch specimens 06-25/26.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794268567",
+    "https://youtu.be/ZMvNDRSppDE",
+    "https://youtu.be/7zNFI_ptzGY",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/66#issuecomment-4683399118"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-13",
+   "category": "engineering",
+   "what": "Batch of 6 T3 specimens started 22:53; spaghetti failure (humidity).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/pWzmbtuP7gs"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-22",
+   "category": "engineering",
+   "what": "Reprint of batch of 6 at lower humidity; failed again.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/D9SQQN6iXaA"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-23",
+   "category": "engineering",
+   "what": "Half batch (3 T3 types), PLA-only supports; bubbled, supports broke struts.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/8FelllY-Z4o",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4794006620"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-24",
+   "category": "science",
+   "what": "T3 print at <8% RH: first success in a while, one of six requested for testing.",
+   "outcome": "Specimen probably used in 06-25/26 drop tests.",
+   "evidence": [
+    "https://youtu.be/cOvCadGZmt4",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4835595840"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-25",
+   "category": "engineering",
+   "what": "2 jobs: two-model TPU parameter tests (stopped for bubbling; cable gaps).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/-oefWGX7R_w",
+    "https://youtu.be/Bohz0VD-1FM"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-26",
+   "category": "science",
+   "what": "T3 with accelerometer housing on top vertices for drop testing (likely specimen prc1kn).",
+   "outcome": "prc1kn drop-tested 06-29 to 07-22 (key-mount, wax, drift, 60 in sets).",
+   "evidence": [
+    "https://youtu.be/U2bJ-KOhkwU",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4835595840",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4837240958"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-06-29",
+   "category": "engineering",
+   "what": "2 jobs: TPU nozzle-temperature tests (200-225 C), jagged cables.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/AawUJDWs4nU",
+    "https://youtu.be/iThYSWBWnD8"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-06-30",
+   "category": "engineering",
+   "what": "TPU 230-235 C test print; housing QD8PWD fit test (too short).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/6bUQJ8vlHs0",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4848946178",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4848990616"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-01",
+   "category": "engineering",
+   "what": "T3 print where TPU clogged; PLA struts printed without cables.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/6M9H14IBlXk",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4884103569"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-02",
+   "category": "science",
+   "what": "T3 with accelerometer housings top and bottom, TPU 235-240 C (likely specimen RW5F61).",
+   "outcome": "RW5F61 drop-tested 07-02 to 07-23 (100-drop and 60 in sets).",
+   "evidence": [
+    "https://youtu.be/fteXT9rHe1Q",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4872786485"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-04",
+   "category": "engineering",
+   "what": "Three T3 structures at once with new TPU presets; bubbles and stringing.",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/uubkGu8Yy9g",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4884103569"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-07",
+   "category": "engineering",
+   "what": "TPU feed assist installed; housing size test and T3 (housing too low).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/AW2VSTTU5uk",
+    "https://youtu.be/Cl6jejIPrpU",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4910591253",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4927872672",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/141"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-09",
+   "category": "engineering",
+   "what": "3 jobs: accelerometer-housing size tests and full T3 (housing too tight).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/UkZZuUT2LmI",
+    "https://youtu.be/Q4tb3fipMSg",
+    "https://youtu.be/GfdPq4cLEkI",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4930026388",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4937524982"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-10",
+   "category": "science",
+   "what": "2 jobs: housing size test 3; T3 whose housing fits (specimen 7xadt6).",
+   "outcome": "7xadt6: 200-drop campaign 07-13; 60 in sets 07-21 and 07-27.",
+   "evidence": [
+    "https://youtu.be/Fls1pd37qZc",
+    "https://youtu.be/LOEmmy9idpo",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4960119866",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4961087426"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-13",
+   "category": "science",
+   "what": "Regular T3 with accelerometer housing 'for testing' (probably 9GMQYQ).",
+   "outcome": "9GMQYQ drop-tested 07-21 and 07-27 (60 in, 5 felts).",
+   "evidence": [
+    "https://youtu.be/nQNmi-NiL5I",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4971583990"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-14",
+   "category": "science",
+   "what": "T3 on new TPU roll at 9% RH; badly bubbled.",
+   "outcome": "Bubbled specimen used in 500-drop failure tests 07-15 and 07-16.",
+   "evidence": [
+    "https://youtu.be/eNE_3b6YVeI",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-4983604148",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/82#issuecomment-4983665345"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-15",
+   "category": "engineering",
+   "what": "Ten short black cylinders with tabs (2.1 h); purpose unidentified.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 2.08,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-07-16",
+   "category": "science",
+   "what": "T3 at <=8% RH with continual drying; bubbles and wobble.",
+   "outcome": "Probably one of 57vqhx/mdt6ja/j1crxg, drop-tested in 07-28/29 print-defect study.",
+   "evidence": [
+    "https://youtu.be/gDV5FfLYN_g"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-20",
+   "category": "science",
+   "what": "T3 print with wobbly cables (TPU not dry enough).",
+   "outcome": "Probably a print-defect-study specimen (drop-tested 07-28/29).",
+   "evidence": [
+    "https://youtu.be/QwQZJcRg17k"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-21",
+   "category": "science",
+   "what": "T3 print on rewound, drier TPU; slightly better.",
+   "outcome": "Probably a print-defect-study specimen (drop-tested 07-28/29).",
+   "evidence": [
+    "https://youtu.be/fqzM97NV_C4"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-07-27",
+   "category": "science",
+   "what": "2 jobs: five caps (1.2 h); 'Cruela' T3 with edge supports from 16:18.",
+   "outcome": "Cruela drop-tested 07-28/29.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/2wneIJc1WV8",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-5110159623"
+   ],
+   "hours": 1.17,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-28",
+   "category": "science",
+   "what": "Cruela finishing; bpX68c T3 (support xy distance 0.2) started 17:50.",
+   "outcome": "bpX68c reference specimen, drop-tested 07-29, 07-30, 08-17, 08-19.",
+   "evidence": [
+    "https://youtu.be/xVBunPal9Kw",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-5110159623",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-5121885731"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-07-29",
+   "category": "science",
+   "what": "bpX68c print finishing overnight (photos 10:02).",
+   "outcome": "bpX68c reference specimen (see 07-28).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-5121885731"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-03",
+   "category": "engineering",
+   "what": "16-auger calibration job: filament jam at 65% fixed, resumed.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5168132697"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-04",
+   "category": "science",
+   "what": "3 jobs: 16-auger job finished; T3 plate 12:10 (6.9 h); 'googul' T3 from 19:32.",
+   "outcome": "Sobol T3_01 specimens; batch weighed 08-12 (#98 log), bag26v drop-tested 08-13.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/134#issuecomment-5183033746",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/pdNay91Rxgc",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5270381244"
+   ],
+   "hours": 11.4,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-05",
+   "category": "science",
+   "what": "3 jobs: small part; T3 plates 12:12 (2.6 h) and 15:11 (10 h).",
+   "outcome": "Sobol T3_01 specimens; batch weighed 08-12 (#98 log), bag26v drop-tested 08-13.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/h9wXD6VOIEU",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5270381244",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5270410479"
+   ],
+   "hours": 17.13,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-06",
+   "category": "science",
+   "what": "Left-extruder jam diagnosis (2 small coupons); T3 plate from 18:40 (10 h).",
+   "outcome": "Sobol T3_01 specimens; batch weighed 08-12 (#98 log), bag26v drop-tested 08-13.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5209802244",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/sd2ZZGKNChw"
+   ],
+   "hours": 9.25,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-07",
+   "category": "science",
+   "what": "T3 plate tail to 04:38; long T3 job started 13:28 (paused, ended 08-10).",
+   "outcome": "Sobol T3_01 specimens; batch weighed 08-12 (#98 log), bag26v drop-tested 08-13.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/v2rF0yV7QYc",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5245877618"
+   ],
+   "hours": 4.63,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-08-10",
+   "category": "science",
+   "what": "Paused T3 job finished 11:34; 1zm8rv T3 printed 14:22-21:35.",
+   "outcome": "1zm8rv weighed 08-12 (#98 mass log).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/7ydt6OEJbA0",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5270381244"
+   ],
+   "hours": 7.22,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-11",
+   "category": "engineering",
+   "what": "Programmatic LAN test print of a small part (7 min).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/23#issuecomment-5260897662",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 0.12,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-12",
+   "category": "engineering",
+   "what": "1-minute job (only the toolhead in the timelapse); LAN test.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 0.02,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-08-13",
+   "category": "engineering",
+   "what": "4 short jobs while diagnosing right (TPU) nozzle jam.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5286922067",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 4.2,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-17",
+   "category": "engineering",
+   "what": "Nozzle repair: test prints, cold pull, 0.6 mm TPU hotend; T3 test print 16:44.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5319246036",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5319623743",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5321284844",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/osvRG4DKXEc"
+   ],
+   "hours": 7.1,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-18",
+   "category": "science",
+   "what": "Sobol T3 plate (autv5r, ajhby6, 9hhbkp, 6lhxfy, 6nheas, nvxsrv) from 12:37; rails lubricated.",
+   "outcome": "Specimens logged 08-19; drop-tested 08-19/20 (101 drops each).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/96#issuecomment-5332072667",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5347041332",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://youtu.be/8k8bEycrBHA"
+   ],
+   "hours": 11.38,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-19",
+   "category": "science",
+   "what": "Overnight continuation: Sobol T3 plate finished 13:09.",
+   "outcome": "Same plate; drop-tested 08-19/20.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5347041332"
+   ],
+   "hours": 13.15,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-21",
+   "category": "science",
+   "what": "BO round-1 full plate r2d2c1-9 from 15:07.",
+   "outcome": "9 specimens drop-tested 08-24 (~20 drops each).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/35#issuecomment-5374553137",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5398179948",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5399475414",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5404643129",
+    "https://youtu.be/Si-RoGM2uqA",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 8.88,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-08-22",
+   "category": "science",
+   "what": "Overnight continuation: r2d2 plate finished 09:37.",
+   "outcome": "r2d2c1-9 drop-tested 08-24.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5399475414"
+   ],
+   "hours": 9.62,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-08-31",
+   "category": "science",
+   "what": "BO round-3 plate drran1-9 from 19:06 (22 h).",
+   "outcome": "Logged 09-02; drop-tested 09-02/03.",
+   "evidence": [
+    "https://youtu.be/zWHzKMadRV0",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5512999202",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 4.9,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-01",
+   "category": "science",
+   "what": "Overnight continuation: drran plate finished 17:10.",
+   "outcome": "drran1-9 drop-tested 09-02/03.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5512999202"
+   ],
+   "hours": 17.17,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-02",
+   "category": "science",
+   "what": "Reprint plate 2dran1-9 from 11:18 (22 h).",
+   "outcome": "Logged 09-05; drop-tested 09-05, 09-08, 09-09.",
+   "evidence": [
+    "https://youtu.be/dGTpadbEuhk",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5554276602",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 12.7,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-03",
+   "category": "science",
+   "what": "Overnight continuation: 2dran plate finished 09:22.",
+   "outcome": "2dran1-9 drop-tested 09-05..09-09.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5554276602"
+   ],
+   "hours": 9.37,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-09",
+   "category": "science",
+   "what": "BO round-4 plate corny1-9 from 11:11 (28 h).",
+   "outcome": "Logged 09-11; drop-tested 09-12 and 09-14.",
+   "evidence": [
+    "https://youtu.be/BNuR580LuhE",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5637649574",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5591920178",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 12.82,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-10",
+   "category": "science",
+   "what": "Continuation: corny plate finished 15:13.",
+   "outcome": "corny1-9 drop-tested 09-12/14.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5637649574"
+   ],
+   "hours": 15.22,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-16",
+   "category": "science",
+   "what": "Unidentified T3 plate 12:20 to 09-17 17:23 (29 h); not on YouTube.",
+   "outcome": "T3 plate during BO campaign; specimen IDs and tests not found.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 11.67,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-17",
+   "category": "science",
+   "what": "Continuation of unidentified T3 plate, finished 17:23.",
+   "outcome": "T3 plate during BO campaign; specimen IDs and tests not found.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 17.38,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-09-24",
+   "category": "science",
+   "what": "Plate dran31-39 (third print of BO round 3) from 18:40.",
+   "outcome": "Logged 09-28; drop-tested 09-28/29 and 10-02.",
+   "evidence": [
+    "https://youtu.be/vhvAkXiKXCw",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5881129656",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 5.33,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-09-25",
+   "category": "science",
+   "what": "Overnight continuation: dran3 plate finished 11:29.",
+   "outcome": "dran31-39 drop-tested 09-28/29, 10-02.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-5881129656"
+   ],
+   "hours": 11.48,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-09-26",
+   "category": "engineering",
+   "what": "Black fixture plate with uprights (1.9 h); AMS jam fixed.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/181"
+   ],
+   "hours": 1.92,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-02",
+   "category": "science",
+   "what": "2 jobs: T3 reprint 10:34 (5.2 h); replicate plate 1sne (corny7/8/2 copies) from 16:17.",
+   "outcome": "1sne specimens weighed and drop-tested 10-17.",
+   "evidence": [
+    "https://youtu.be/EmCLms7-Bd8",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-6240858848",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5874150108",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 12.9,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-03",
+   "category": "science",
+   "what": "Overnight continuation: 1sne plate finished 09:18.",
+   "outcome": "1sne drop-tested 10-17.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 9.3,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-05",
+   "category": "science",
+   "what": "'funfz1' T3 reprint 15:51-21:31.",
+   "outcome": "BO validation reprint; no specimen-level test record found.",
+   "evidence": [
+    "https://youtu.be/qHncqXYosy4",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json"
+   ],
+   "hours": 5.67,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-06",
+   "category": "engineering",
+   "what": "Threaded storage auger and cap with 0.2 mm nozzle (11.6 h).",
+   "outcome": null,
+   "evidence": [
+    "https://youtu.be/pupnTi0uMsU",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 11.63,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-07",
+   "category": "engineering",
+   "what": "CubXL mock-up rack (4.8 h); sne replicate plate from 17:54, cancelled 10-08.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 4.8,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-08",
+   "category": "engineering",
+   "what": "OT-2 lid-mount deck (44 min).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-6067531078",
+    "https://youtu.be/nrGHKqr7TO0",
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/f910ed5/bambu/evidence/2026-10-08/deck-h2d-studio/README.md",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 0.73,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-09",
+   "category": "science",
+   "what": "1sne81 single-specimen reprint 10:23-16:11.",
+   "outcome": "Part of 1sne replicate set, drop-tested 10-17.",
+   "evidence": [
+    "https://youtu.be/7CrvWa9wuPQ",
+    "https://github.com/vertical-cloud-lab/powder-doser/blob/f84aa9e/sim/dem/as_printed/h2d/h2d_prints.json",
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 5.8,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-13",
+   "category": "science",
+   "what": "Replicate plate (2sne) 10:36 to 10-14 04:12.",
+   "outcome": "Weighed 10-17; not drop-tested (tower halted 10-19).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-6241852209",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-6156067024"
+   ],
+   "hours": 13.4,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-14",
+   "category": "science",
+   "what": "2sne plate finished 04:12; replicate plate 3sne from 10:17.",
+   "outcome": "Weighed 10-17; not drop-tested (tower halted 10-19).",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json",
+    "https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/98#issuecomment-6241963239"
+   ],
+   "hours": 17.92,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-15",
+   "category": "science",
+   "what": "Overnight continuation: 3sne plate finished 04:05.",
+   "outcome": "Weighed 10-17; not drop-tested.",
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json"
+   ],
+   "hours": 4.08,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-10-22",
+   "category": "engineering",
+   "what": "25-auger doser job (doser_augers_x25, ~40 h estimate) started 23:33.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/blob/9e00fd1/piper-camera-mount/slice/print_history_2026-10-24/history.json",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/144#issuecomment-6451425685"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-10-23",
+   "category": "engineering",
+   "what": "25-auger job paused at layer 75/1041; resumed by a person ~17:35 (failed later).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/f910ed5/bambu/evidence/2026-10-23/c-cs-spacer-studio/README.md",
+    "https://github.com/vertical-cloud-lab/powder-doser/issues/144#issuecomment-6451425685"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-10-28",
+   "category": "engineering",
+   "what": "Printing someone's 'Part 1' (79% at 11:43); purpose unknown.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/f910ed5/bambu/evidence/2026-10-28/c-cs-spacer-sizes-studio/README.md"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-04",
+   "category": "engineering",
+   "what": "Doser 'Base' started manually, 12:38-15:18.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-6642790988"
+   ],
+   "hours": 2.67,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-09",
+   "category": "engineering",
+   "what": "Aurora PCL camera mounts sent 17:34; failed at layer 4.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/336#issuecomment-6754079900"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-12",
+   "category": "engineering",
+   "what": "Doser baseplate and auger sent 23:25.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-6845625577"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-13",
+   "category": "engineering",
+   "what": "Overnight continuation of baseplate+auger job; paused at layer 751.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-6845625577"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-16",
+   "category": "engineering",
+   "what": "2 vial holders, 10:30-13:52.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6923485503"
+   ],
+   "hours": 3.37,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-17",
+   "category": "engineering",
+   "what": "2 augers, 11:12-16:30.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-6956144503"
+   ],
+   "hours": 5.3,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-19",
+   "category": "engineering",
+   "what": "CubXL rack, deck keys and gantry bar, 13:08 to ~17:53.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7018413387"
+   ],
+   "hours": 4.75,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-20",
+   "category": "engineering",
+   "what": "Stirrer frames and collars, 12:40-14:03.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7048369657"
+   ],
+   "hours": 1.38,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-30",
+   "category": "engineering",
+   "what": "2 jobs: auger box 13:30-16:17; corrosion-cell PETG plate sent 21:32.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/robot-arms/pull/83#issuecomment-7290459506",
+    "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945"
+   ],
+   "hours": 5.25,
+   "confidence": "high"
+  }
+ ],
+ "notes": "No purchase record. Dates come from timelapse names (printer clock is UTC+8, verified against cloud start times and posted start times), an SD listing read 10-11, Bambu cloud history (09-26..10-23) and thread comments; the stored LAN code was refused, so there is no storage listing. After 10-15 only comments remain, so use is undercounted. Overnight jobs add the next day only if >=3 h ran past midnight (skipped 05-16, 08-08/09 during a paused 70 h job, 12-01). Science = tensegrity specimens later drop-tested (on Jeff Hill's tower, not lab-owned) or weighed; June-July print-to-specimen mapping is inferred (low). Doser parts, incl. nozzle-comparison and 16/25-auger calibration jobs, are engineering per instructions (borderline). Hours = known print time split by local day (lower bounds)."
+}

@@ -35,7 +35,19 @@ GROUP = {
     "drop-tower": ("shared", "Lansmont drop tower in Jeff Hill's SMASH Lab; the lab bought only accessories"),
     "digital-caliper": ("support", "hand tool"),
     "powder-doser-multi-doser-v1": ("excluded", "printed mock-up, never powered"),
+    "bambu-s1-scanner": ("excluded", "on order (ME order 13782, 2026-11-28), not delivered yet"),
     "powder-doser-repeat-units": ("excluded", "under construction: no unit has been powered yet"),
+}
+SHORT = {
+    "ot2": "Opentrons OT-2", "opentrons-p20-pipette": "OT-2 P20 pipette", "opentrons-p300-pipette": "OT-2 P300 pipette",
+    "ot2-temperature-module": "OT-2 Temperature Module", "opentrons-heater-shaker": "OT-2 Heater-Shaker",
+    "color-sensor": "Color sensor (Pico W + AS7341)", "ad-hr-100a-balance": "A&D HR-100A balance",
+    "autotrickler-v4": "AutoTrickler V4 (retired Jun)", "powder-doser-d1pr": "Powder doser d1pr (lab-built)",
+    "repowder-atomizer": "AMAZEMET rePowder atomizer", "powder-sieves": "Test sieves", "cubxl": "CubXL gantry",
+    "vial-stirrer": "CubXL vial stirrer (lab-built)", "ezstat-pro": "EZstat Pro potentiostat (loan)",
+    "piper-arm": "AgileX PiPER arm (loan)", "bambu-h2d": "Bambu Lab H2D", "bambu-a1-mini": "Bambu Lab A1 mini #1",
+    "bambu-a1-mini-tinkerbell": "Bambu Lab A1 mini #2", "bambu-s1-scanner": "Bambu Lab S1 scanner",
+    "drop-tower": "Lansmont drop tower (shared)", "caliber": "BYU EM facility SEM (shared)",
 }
 LABEL = {"science": "Science (data, samples or specimens produced)",
          "engineering": "Engineering (setup, debugging, fixtures, maintenance)",
@@ -84,6 +96,7 @@ def summarize(recs):
         win = log[(log.date >= start) & (log.date <= end)] if len(log) else log
         owned = (end - start).days + 1
         in_lab_days = (end - in_lab).days + 1
+        since_first = (end - first).days + 1 if first is not None else None
         wd = pd.bdate_range(start, end).size
         n = {c: int((win.category == c).sum()) if len(win) else 0 for c in CATS}
         sci_wd = int(((win.category == "science") & (win.date.dt.day_of_week < 5)).sum()) if len(win) else 0
@@ -91,7 +104,7 @@ def summarize(recs):
         sci_hours = hrs[win.category == "science"].sum() if len(win) else 0
         group, why = GROUP.get(e["slug"], ("instrument", ""))
         rows.append(dict(
-            slug=e["slug"], group=group, group_note=why, instrument=e["instrument"], category=e.get("category"), ownership=e.get("ownership"),
+            slug=e["slug"], group=group, group_note=why, name=SHORT.get(e["slug"], e["instrument"][:34]), instrument=e["instrument"], category=e.get("category"), ownership=e.get("ownership"),
             purchased=purchased.date() if purchased else None, arrived=arrived.date() if arrived else None,
             first_operated=first.date() if first else None, end=end.date() if end != TODAY else None,
             start_basis=start_basis, days_owned=owned, days_in_lab=in_lab_days, weekdays_owned=wd,
@@ -99,6 +112,9 @@ def summarize(recs):
             active_days=sum(n.values()),
             util_science=n["science"] / owned, util_science_in_lab=n["science"] / max(in_lab_days, 1),
             util_science_weekdays=sci_wd / max(wd, 1), util_any=sum(n.values()) / owned,
+            days_since_first_use=since_first,
+            util_science_since_first_use=(n["science"] / since_first) if since_first else None,
+            idle_before_first_use=(first - start).days if first is not None else None,
             science_hours_logged=round(float(sci_hours), 1) if sci_hours else None,
             last_science=win[win.category == "science"].date.max().date() if n["science"] else None,
             first_science=win[win.category == "science"].date.min().date() if n["science"] else None,
@@ -161,7 +177,7 @@ def fig_timeline(rows, L, path):
         ax.text(TODAY + pd.Timedelta(days=4), y, f"{r['science_days']} science / {r['days_owned']} d  ({100 * r['util_science']:.1f}%)",
                 va="center", ha="left", fontsize=8, color=INK)
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([f"{r['instrument']}" for r in rows][::-1], fontsize=8.5, color=INK)
+    ax.set_yticklabels([r["name"] for r in rows][::-1], fontsize=8.5, color=INK)
     x0 = min(pd.Timestamp("2026-01-01"), min(r["_start"] for r in rows).to_period("M").to_timestamp())
     ax.set_xlim(x0, TODAY + pd.Timedelta(days=3))
     ax.xaxis.set_major_locator(mdates.MonthLocator())
@@ -172,13 +188,13 @@ def fig_timeline(rows, L, path):
     for s in ax.spines.values():
         s.set_visible(False)
     handles = [plt.Line2D([], [], color=COLOR[c], linewidth=3, label=LABEL[c]) for c in CATS]
-    handles += [plt.Rectangle((0, 0), 1, 1, color=OWNED, label="Owned (from purchase, or arrival if no purchase record)"),
+    handles += [plt.Rectangle((0, 0), 1, 1, color=OWNED, label="Owned (from first purchase, arrival or use)"),
                 plt.Line2D([], [], color=CAM, linewidth=1.5, label="Livestream camera on")]
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=3, frameon=False, fontsize=8, labelcolor=INK)
     ax.set_title("Documented days of use per instrument (one tick per day)", loc="left", fontsize=11, color=INK, pad=38)
     fig.text(0.01, 0.005, "Sources: all issues, PRs, comments and commits in the vertical-cloud-lab org; both lab YouTube channels; "
              "CubOS database and A1 mini storage. Undocumented use is not counted.", fontsize=7, color=INK2)
-    fig.subplots_adjust(left=0.27, right=0.86, top=1 - 0.95 / fig_h, bottom=0.45 / fig_h + 0.02)
+    fig.subplots_adjust(left=0.19, right=0.86, top=1 - 0.95 / fig_h, bottom=0.45 / fig_h + 0.02)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
 
@@ -194,11 +210,12 @@ def fig_utilization(rows, path):
             if w > 0:
                 ax.barh(y, w, left=left, height=0.6, color=COLOR[c], edgecolor="white", linewidth=1.0, zorder=2)
             left += w
-        ax.text(left + 0.6, y, f"{100 * r['util_science']:.1f}% science  ·  {100 * r['util_any']:.0f}% any use",
+        ax.text(left + 0.6, y, f"{100 * r['util_science']:.1f}% science  ·  {100 * r['util_any']:.1f}% any use",
                 va="center", fontsize=8, color=INK)
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r["instrument"] for r in rows], fontsize=8.5, color=INK)
-    ax.set_xlabel("Share of days owned (purchase or arrival to 2 Dec 2026, or until it left)", fontsize=8.5, color=INK2)
+    ax.set_yticklabels([r["name"] for r in rows], fontsize=8.5, color=INK)
+    ax.set_ylim(-0.7, len(rows) - 0.4)
+    ax.set_xlabel("Share of days owned (first purchase, arrival or use to 2 Dec 2026, or until retired)", fontsize=8.5, color=INK2)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0f}%"))
     xmax = max(100 * r["util_any"] for r in rows)
     ax.set_xlim(0, min(100, xmax * 1.45 + 5))
@@ -210,9 +227,50 @@ def fig_utilization(rows, path):
     handles = [plt.Rectangle((0, 0), 1, 1, color=COLOR[c], label=LABEL[c]) for c in CATS]
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2, frameon=False, fontsize=8, labelcolor=INK)
     ax.set_title("Utilization: documented days of use per day owned", loc="left", fontsize=11, color=INK, pad=34)
-    fig.subplots_adjust(left=0.30, right=0.97, top=1 - 0.85 / fig_h, bottom=0.55 / fig_h)
+    fig.subplots_adjust(left=0.24, right=0.97, top=1 - 0.85 / fig_h, bottom=0.55 / fig_h)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
+
+
+def pct(x):
+    return f"{100 * x:.1f}%"
+
+
+def write_results(rows, mon, path):
+    """RESULTS.md: the tables, generated so that they always match the CSVs."""
+    R = pd.DataFrame(rows)
+    out = ["# Equipment utilization: results", "",
+           "Generated by `compute_utilization.py` from `evidence/*.json`; do not edit by hand. Method and caveats are in",
+           "[README.md](README.md). A day counts once per instrument, under its highest category (science > engineering > demo).", ""]
+    inst = R[R.group == "instrument"].sort_values(["util_science", "util_any"], ascending=False)
+    out += ["## Lab equipment (bought, built or on loan)", "",
+            "| Equipment | Since (basis) | Days owned | Science days | Engineering days | Demo days | Science utilization | Any use | Science since first use | Last science day |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
+    for _, r in inst.iterrows():
+        out.append(f"| {r['name']} | {r['_start'].date()} ({r.start_basis}) | {r.days_owned} | {r.science_days} | {r.engineering_days} | "
+                   f"{r.demo_days} | **{pct(r.util_science)}** | {pct(r.util_any)} | "
+                   f"{pct(r.util_science_since_first_use) + ' (from ' + str(r.first_operated) + ')' if pd.notna(r.util_science_since_first_use) else 'never used'} | {r.last_science or '-'} |")
+    tot = inst[["days_owned", "science_days", "engineering_days", "demo_days"]].sum()
+    out += [f"| **All {len(inst)}** | | {tot.days_owned} | {tot.science_days} | {tot.engineering_days} | {tot.demo_days} | "
+            f"**{pct(tot.science_days / tot.days_owned)}** | {pct((tot.science_days + tot.engineering_days + tot.demo_days) / tot.days_owned)} | | |", ""]
+    sh = R[R.group == "shared"]
+    if len(sh):
+        out += ["## Shared instruments the lab uses but does not own", "",
+                "| Instrument | Lab's first use | Science days | Engineering days | Demo days | Note |", "| --- | --- | ---: | ---: | ---: | --- |"]
+        for _, r in sh.iterrows():
+            out.append(f"| {r['name']} | {r['_start'].date()} | {r.science_days} | {r.engineering_days} | {r.demo_days} | {r.group_note} |")
+        out.append("")
+    out += ["## Monitoring equipment (always on)", "", "| Device | What | First | Last | Broadcasts | Hours recorded | Uptime |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: |"]
+    for _, m in mon.iterrows():
+        b = "" if pd.isna(m.broadcasts) else int(m.broadcasts)
+        out.append(f"| {m.device} | {m.what} | {m.first} | {m['last']} | {b} | {m.hours_recorded:,.0f} | {pct(m.uptime)} |")
+    out.append("")
+    other = R[R.group.isin(["support", "excluded", "monitoring"])]
+    out += ["## Not in the utilization figures", "", "| Item | Group | Days logged (sci / eng / demo) | Why |", "| --- | --- | --- | --- |"]
+    for _, r in other.iterrows():
+        out.append(f"| {r['name']} | {r.group} | {r.science_days} / {r.engineering_days} / {r.demo_days} | {r.group_note} |")
+    open(path, "w").write("\n".join(out) + "\n")
 
 
 def main():
@@ -227,6 +285,7 @@ def main():
     inst = [r for r in rows if r["group"] == "instrument"]
     fig_timeline(inst, L, os.path.join(HERE, "fig_timeline.png"))
     fig_utilization(inst, os.path.join(HERE, "fig_utilization.png"))
+    write_results(rows, mon, os.path.join(HERE, "RESULTS.md"))
     show = pd.DataFrame(rows)[cols].sort_values("util_science", ascending=False)
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print(show[["slug", "group", "start_basis", "purchased", "arrived", "days_owned", "science_days", "engineering_days", "demo_days", "util_science", "util_any"]].to_string(index=False))

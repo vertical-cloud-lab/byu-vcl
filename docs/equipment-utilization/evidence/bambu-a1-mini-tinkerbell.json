@@ -1,0 +1,83 @@
+{
+ "instrument": "Bambu Lab A1 mini 3D printer #2 ('Tinkerbell')",
+ "slug": "bambu-a1-mini-tinkerbell",
+ "category": "3D printing",
+ "ownership": "purchased",
+ "purchased": {
+  "date": null,
+  "evidence": null,
+  "note": "No purchase record found."
+ },
+ "arrived": {
+  "date": "2026-11-11",
+  "evidence": "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6805057536",
+  "note": "First seen on the lab's Bambu account, printing a 3DBenchy; set-up issue byu-vcl#345 opened 11-13."
+ },
+ "first_operated": {
+  "date": "2026-11-11",
+  "evidence": "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6805057536"
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": null
+ },
+ "days": [
+  {
+   "date": "2026-11-11",
+   "category": "engineering",
+   "what": "3DBenchy test print (seen printing at 14:14).",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-6805057536"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-13",
+   "category": "engineering",
+   "what": "Set-up test print reported; vibration fixed by moving to laminate counter. Print date unclear.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/345#issuecomment-6858812043"
+   ],
+   "hours": null,
+   "confidence": "low"
+  },
+  {
+   "date": "2026-11-19",
+   "category": "engineering",
+   "what": "Doser servo pinion.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-7023351189"
+   ],
+   "hours": null,
+   "confidence": "medium"
+  },
+  {
+   "date": "2026-11-20",
+   "category": "engineering",
+   "what": "8 triangle-nub CubXL deck keys, sent 13:08.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7049228057"
+   ],
+   "hours": null,
+   "confidence": "high"
+  },
+  {
+   "date": "2026-11-23",
+   "category": "engineering",
+   "what": "4 CubXL deck keys, sent 17:35.",
+   "outcome": null,
+   "evidence": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7117502966"
+   ],
+   "hours": null,
+   "confidence": "high"
+  }
+ ],
+ "notes": "Second A1 mini, on the lab's Bambu account by 11-11; no purchase record. Only Thumbelina's storage was read and cloud history stops 10-23, so Tinkerbell's use is likely undercounted. An AOR tester and a 'Size down (19.5mm)' job ran before 11-20 (dates unknown, PD#200). All use is fabrication."
+}

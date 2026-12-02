@@ -1,0 +1,27 @@
+{
+ "instrument": "Bambu Lab S1 3D scanner (pre-order)",
+ "slug": "bambu-s1-scanner",
+ "category": "3D scanning",
+ "ownership": "purchased",
+ "purchased": {
+  "date": "2026-11-28",
+  "evidence": "https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7237151711",
+  "note": "ME order 13782 approved; pre-order shipping ~12-21."
+ },
+ "arrived": {
+  "date": null,
+  "evidence": null,
+  "note": "Not delivered as of 2026-12-02."
+ },
+ "first_operated": {
+  "date": null,
+  "evidence": null
+ },
+ "end": {
+  "date": null,
+  "evidence": null,
+  "note": null
+ },
+ "days": [],
+ "notes": "Ordered, not yet in the lab; exclude from utilization until it arrives."
+}
