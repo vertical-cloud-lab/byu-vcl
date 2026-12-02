@@ -11,16 +11,20 @@ Two views:
 Each material is turned into elements with a recipe from compositions.py. The largest
 single uncertainty is what the world's aggregates are made of (carbonate rock or
 silicate rock), which decides whether calcium or silicon comes second after oxygen.
-So everything is computed twice and reported as a range:
-  A  carbonate-rich: US crushed stone (70% limestone and dolomite) and US sand and
-     gravel, in US proportions (USGS MCS 2026)
+So the range is bounded by two scenarios:
+  A  carbonate-rich, 44% carbonate: crushed stone at the US average of 70% limestone and
+     dolomite, mixed with sand and gravel in US proportions (USGS MCS 2026). The 70%
+     includes stone quarried for cement and lime, so this is a high bound: US
+     construction aggregates alone are about 36% carbonate.
   B  silicate: all aggregates crust-like (CRC crustal abundance)
-The central value takes aggregates with the world's carbonate share as estimated from
-national statistics, in data/aggregates_rock_types_estimate.csv (the mean of A and B if
-that file is missing). Every share is linear in the carbonate share, so the mean of A
-and B is the same as aggregates that are 22% carbonate.
+The central value takes aggregates with the world's carbonate share estimated from
+national statistics: the tonnage-weighted mean of data/aggregates_rock_types.csv (29%,
+17-42%), written to data/aggregates_rock_types_estimate.csv. Without that table it falls
+back to the mean of A and B, which is the same as aggregates that are 22% carbonate,
+since every share is linear in the carbonate share.
 
 Outputs: data/material_flows_resolved.csv, data/element_share.csv, data/class_composition.csv,
+         data/aggregates_rock_types_estimate.csv (the world carbonate share: central, low, high),
          data/aggregate_sensitivity.csv (element shares of the flow for carbonate shares of
          aggregates from 0 to 70%)
 """
@@ -70,14 +74,27 @@ STOCK_GT = {"Concrete": 549, "Aggregates": 386, "Bricks": 92, "Asphalt": 65, "Me
 
 
 X_A = 0.70 * 1500 / 2370  # scenario A's carbonate share: US crushed stone, 70% carbonate, of all US aggregates
+ROCK = DATA / "aggregates_rock_types.csv"
 EST = DATA / "aggregates_rock_types_estimate.csv"
 
 
-def central_carbonate() -> float:
-    """The carbonate share of the world's aggregates used for the central value."""
-    if EST.exists():
-        return float(pd.read_csv(EST).central.iloc[0])
-    return X_A / 2
+def world_carbonate() -> dict[str, float]:
+    """The carbonate share of the world's aggregates: tonnage-weighted over the country rows.
+
+    Low and high put every row at its own low or high at once (fully correlated), as in
+    data/aggregates_rock_types_notes.md. Falls back to the mean of A and B without the table.
+    """
+    if not ROCK.exists():
+        return dict(central=X_A / 2, low=0.0, high=X_A, sourced_share=0.0, sourced_mean=np.nan)
+    d = pd.read_csv(ROCK)
+    d = d[~d.country.str.startswith("World")]
+    w = d.weight_in_world_average_Gt
+    mean = lambda col: float((d[col] * w).sum() / w.sum() / 100)
+    src = d.basis.eq("SOURCED")
+    return dict(central=mean("implied_carbonate_share_of_all_aggregates_pct"), low=mean("implied_low_pct"),
+                high=mean("implied_high_pct"), sourced_share=float(w[src].sum() / w.sum()),
+                sourced_mean=float((d.implied_carbonate_share_of_all_aggregates_pct[src] * w[src]).sum()
+                                   / w[src].sum() / 100))
 
 
 def recipes(scenario: str, carbonate: float | None = None) -> dict[str, dict[str, float]]:
@@ -149,7 +166,9 @@ def main() -> None:
     flows.to_csv(DATA / "material_flows_resolved.csv", index=False)
 
     res = {}
-    x_c = central_carbonate()
+    est = world_carbonate()
+    x_c = est["central"]
+    pd.DataFrame([dict(est, label="World estimate", world_gt=AGGREGATES_TOTAL_MT / 1e3)]).to_csv(EST, index=False)
     for sc in ("A", "B", "C"):
         R = recipes(sc, x_c)
         res[f"flow_{sc}"] = element_table(flows, R, "mt") * 1e6  # tonnes

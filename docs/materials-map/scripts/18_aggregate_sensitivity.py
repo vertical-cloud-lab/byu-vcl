@@ -5,9 +5,11 @@ year, and nobody reports their rock type for the world. This plots the element s
 the yearly flow against the carbonate share of aggregates (limestone and dolomite, the
 rest modelled as average crust), with everything else held fixed, from the sweep in
 04_material_flows.py. It marks the two scenarios the report brackets with and the
-evidence-based estimate for the world, if data/aggregates_rock_types_estimate.csv exists.
+estimate for the world from national statistics (data/aggregates_rock_types_estimate.csv,
+written by 04), with the countries that have rock-type statistics marked.
 
-Inputs : data/aggregate_sensitivity.csv, data/aggregates_rock_types_estimate.csv (optional)
+Inputs : data/aggregate_sensitivity.csv, data/aggregates_rock_types_estimate.csv and
+         data/aggregates_rock_types.csv (both optional)
 Output : figures/aggregate_sensitivity.png
 """
 
@@ -62,9 +64,17 @@ def main() -> None:
         c, lo, hi, lab = est
         ax.axvspan(lo, hi, color=S.OTHER, alpha=0.28, lw=0, zorder=0)
         ax.axvline(c, color=S.INK, lw=1.2, zorder=1)
-        ax.text(c, 0.335, f"{lab}\n{c:.0%} ({lo:.0%}–{hi:.0%})", ha="center", va="top", fontsize=9, color=S.INK,
-                bbox=dict(fc=S.SURFACE, ec="none", pad=1.5), zorder=5)
-    for x, lab in [(0.0, "Scenario B:\nall silicate rock"), (SCEN_A, "Scenario A:\nUS mix")]:
+        ax.text(c, 0.335, f"{lab}: {c:.0%}\nrange {lo * 100:.0f}–{hi:.0%}", ha="center", va="top", fontsize=9,
+                color=S.INK, bbox=dict(fc=S.SURFACE, ec="none", pad=1.5), zorder=5)
+    rock = DATA / "aggregates_rock_types.csv"
+    if rock.exists():  # the countries whose rock-type statistics the estimate rests on
+        r = pd.read_csv(rock)
+        r = r[r.basis.eq("SOURCED")]
+        short = {"United States": "US", "United Kingdom (Great Britain survey)": "Britain"}
+        for x, name in zip(r.implied_carbonate_share_of_all_aggregates_pct / 100, r.country):
+            ax.plot([x], [0.478], marker="v", ms=6, color=S.INK2, zorder=4, clip_on=False)
+            ax.text(x, 0.486, short.get(name, name), ha="center", va="bottom", fontsize=8, color=S.INK2)
+    for x, lab in [(0.0, "Scenario B:\nall silicate rock"), (SCEN_A, "Scenario A:\nUS crushed-stone mix")]:
         ax.axvline(x, color=S.INK2, lw=1, ls=(0, (3, 3)), zorder=1)
         ax.text(x + 0.006, 0.395, lab, ha="left", va="top", fontsize=8.5, color=S.INK2)
     ends = []
@@ -90,11 +100,13 @@ def main() -> None:
     ax.set_ylabel("Share of man-made mass made in a year")
     S.tidy_axes(ax, "y")
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=6, fontsize=9.5, frameon=False)
-    fig.text(0.015, 0.012, "Carbonate rock modelled as calcite, dolomite included; silicate rock as average crust "
-             "(CRC), so the rock share of Fe and Al is at the high end, since real sand is richer in quartz.\nScenario A: "
-             "US crushed stone (70% carbonate) and US sand and gravel in US proportions (USGS MCS 2026), 44% carbonate "
-             "in all. Mg, Na, K and H each stay under 2%.\nNumbers: data/aggregate_sensitivity.csv "
-             "(04_material_flows.py).", fontsize=7.5, color=S.INK2)
+    fig.text(0.015, 0.012, "World estimate: tonnage-weighted over 14 country and regional rows "
+             "(data/aggregates_rock_types.csv). Rock-type statistics exist for the five countries marked at the top, 9% of "
+             "world tonnage; China's mix, 39%,\nis assumed. Scenario A: US crushed stone (70% carbonate, including stone "
+             "quarried for cement and lime) mixed with sand and gravel in US proportions, 44% carbonate in all. Carbonate "
+             "rock modelled as calcite,\ndolomite included; silicate rock as average crust (CRC), so the rock share of Fe "
+             "and Al is at the high end. Mg, Na, K and H each stay under 2%. Numbers: data/aggregate_sensitivity.csv.",
+             fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "aggregate_sensitivity.png")
     plt.close(fig)
     print(f"Ca passes Si at {xc:.3f}")

@@ -75,7 +75,10 @@ R["crust"] = norm({"O": 46.1, "Si": 28.2, "Al": 8.23, "Fe": 5.63, "Ca": 4.15, "N
 R["limestone"] = formula("CaCO3")  # dolomite, CaMg(CO3)2, is lumped in with limestone: ASSUMED all calcite
 R["crushed_stone"] = mix([(0.70, R["limestone"]), (0.30, R["crust"])])  # [USGS-CS]
 R["sand_gravel"] = R["crust"]  # ASSUMED crust-like; real construction sand is richer in quartz (Si, O)
-R["aggregates"] = mix([(1500, R["crushed_stone"]), (870, R["sand_gravel"])])  # [USGS-SG], US shares applied to the world
+# scenario A's aggregates (44% carbonate), US shares applied to the world [USGS-SG]. The 70% counts the
+# crushed stone that goes to cement and lime too, so it is a high bound; 04_material_flows.py sets the
+# central value from data/aggregates_rock_types.csv instead
+R["aggregates"] = mix([(1500, R["crushed_stone"]), (870, R["sand_gravel"])])
 R["cement"] = from_oxides({"CaO": 64, "SiO2": 21, "Al2O3": 4.25, "Fe2O3": 3, "SO3": 3,  # [PC] midpoints
                            "MgO": 2, "K2O": 0.8, "Na2O": 0.3})  # ASSUMED minor oxides (EN 197-1 caps MgO at 5%)
 R["water"] = formula("H2O")

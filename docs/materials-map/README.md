@@ -16,11 +16,12 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **By mass, man-made material is mostly rock.** Concrete, aggregates and asphalt are
   87% of what is made each year, and of what is in use. Bricks, tiles and glass add 5–8%.
   Metals are about 4%, wood and paper 2%, and plastics 1%.
-- **So by element it is mostly oxygen.** Oxygen is 45% of all man-made mass, then
-  silicon (14–24%), calcium (7–19%), iron (6–8%), aluminium (5–7%) and carbon (2–6%).
-  Those six make up 94%, and with magnesium and sodium, 97%. Silicon and calcium swap
-  places depending on whether the world's aggregates are mostly silicate rock or
-  limestone. No world statistic records that, so both ends are shown.
+- **So by element it is mostly oxygen.** Oxygen is 45% of all man-made mass. Then come
+  silicon at 17% (range 14–24%), calcium at 15% (7–19%), iron at 7%, aluminium at 6% and
+  carbon at 4% (2–6%). Those six make up 94%, and with magnesium and sodium, 97%. Silicon
+  and calcium trade places depending on how much of the world's sand, gravel and crushed
+  stone is limestone, which no world statistic records. National statistics suggest
+  about 29% (17–42%), but they cover only 9% of the tonnage, and China's mix is assumed.
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
   and carbon.** The
   metals, plastics, glass, wood, paper and fibres, the kind of material a parts catalog
@@ -97,32 +98,51 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 
 | Element | Share of the yearly flow | Share of the in-use stock |
 | --- | --- | --- |
-| O | 45% (44.6–45.3) | 45% (45.1–45.8) |
-| Si | 19% (14.2–23.6) | 20% (15.1–24.7) |
-| Ca | 13% (6.9–19.0) | 12% (6.3–18.6) |
-| Fe | 7.4% (6.5–8.4) | 6.8% (5.9–7.8) |
-| Al | 6.0% (4.6–7.4) | 6.4% (5.0–7.8) |
-| C | 3.8% (1.8–5.9) | 3.2% (1.2–5.3) |
-| Mg | 1.5% | 1.5% |
-| Na | 1.4% | 1.5% |
-| K | 1.3% | 1.3% |
+| O | 45% (44.6–45.3) | 46% (45.1–45.8) |
+| Si | 17% (14.2–23.6) | 18% (15.1–24.7) |
+| Ca | 15% (6.9–19.0) | 14% (6.3–18.6) |
+| Fe | 7.1% (6.5–8.4) | 6.5% (5.9–7.8) |
+| Al | 5.5% (4.6–7.4) | 6.0% (5.0–7.8) |
+| C | 4.5% (1.8–5.9) | 3.9% (1.2–5.3) |
+| Mg | 1.4% | 1.4% |
+| Na | 1.3% | 1.3% |
+| K | 1.2% | 1.2% |
 | H | 0.7% | 0.6% |
 | Ti | 0.3% | 0.3% |
 | everything else | 0.6% | 0.5% |
 
-The ranges come from two scenarios for aggregates, the sand, gravel and crushed stone
-that make up about 80% of concrete and all of unbound fill. The carbonate-rich scenario
-uses US crushed stone, which is 70% limestone and dolomite (USGS MCS 2026), in US
-proportions. The silicate scenario treats all aggregates as average crustal rock (CRC
-Handbook). The truth for the world lies between them.
+The ranges come from two bounding scenarios for aggregates, the sand, gravel and crushed
+stone that make up about 80% of concrete and all of unbound fill:
+
+- **Carbonate-rich, 44% carbonate rock.** Crushed stone at the US average of 70%
+  limestone and dolomite (USGS MCS 2026), mixed with sand and gravel in US proportions.
+  That 70% includes stone quarried for cement and lime, so this is a high bound: US
+  construction aggregates alone are about 36% carbonate.
+- **Silicate, no carbonate.** All aggregates as average crustal rock (CRC Handbook).
+
+The central values take the world's aggregates as 29% carbonate rock, from national
+statistics weighted by tonnage
+([`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv)):
+
+- Five countries publish a split by rock type, 9% of world tonnage between them. The US
+  is 36% carbonate, Britain 41%, France 32%, Germany 22% and Japan 9%: 31% together.
+- China, with 39% of world tonnage, has no split that could be found. Its mix is assumed
+  from its geology and the countries above: 46% carbonate, with a range of 26–63%. India
+  (15% of tonnage) is assumed mostly granite, gneiss and basalt, at 5%.
+- Putting every row at its own low or high gives a world range of 17–42%. China alone
+  moves the world between 21% and 36%.
+
+The working, and where to look for China's numbers, are in
+[`data/aggregates_rock_types_notes.md`](data/aggregates_rock_types_notes.md).
 
 ![How the element shares move with the carbonate share of aggregates](figures/aggregate_sensitivity.png)
 
 Between the two ends, every share moves in a straight line. Calcium passes silicon once
-about a third (34%) of the world's aggregates is limestone or dolomite. Oxygen hardly
-moves, because carbonate rock and silicate rock are both just under half oxygen (48%
-and 46%). The numbers
-are in [`data/aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv).
+about a third (34%) of the world's aggregates is limestone or dolomite. That is inside the
+estimate's range, so which of the two comes second after oxygen is not settled. Oxygen
+hardly moves, because carbonate rock and silicate rock are both just under half oxygen
+(48% and 46%). The numbers are in
+[`data/aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv).
 
 Each material is converted to elements with a recipe from a cited analysis, listed in
 [`scripts/compositions.py`](scripts/compositions.py):
@@ -159,11 +179,11 @@ Turned the other way, most of each major element sits in rock:
 
 - Over 90% of the oxygen, silicon, calcium, magnesium and sodium in man-made materials is
   in concrete, aggregates and asphalt.
-- So is 84% of the aluminium and about half of the iron, as oxides in rock and cement
-  rather than as metal. The 115 Mt of aluminium metal made each year is under 4% of
-  the aluminium in man-made materials.
-- Carbon is split between rock (limestone in aggregates and bitumen in asphalt, 57%), wood
-  and paper (23%) and polymers (20%). Chlorine is all in PVC.
+- So is 83% of the aluminium and 45% of the iron, as oxides in rock and cement rather
+  than as metal. The 115 Mt of aluminium metal made each year is about 4% of the
+  aluminium in man-made materials.
+- Carbon is split between rock (limestone in aggregates and bitumen in asphalt, 63%), wood
+  and paper (20%) and polymers (17%). Chlorine is all in PVC.
 
 The rock share of iron, aluminium and manganese is at the high end, because the silicate
 part of aggregates is modelled as average crust, and real sand is richer in quartz. The
@@ -574,10 +594,12 @@ Independent figures that the numbers above can be checked against:
 
 ## 8. What is missing or weak
 
-- **What the world's aggregates are made of.** No statistic says how much is limestone
-  and how much is silicate rock. That one unknown moves silicon between 14% and 24% and
-  calcium between 7% and 19% of all man-made mass. A world split of crushed stone by rock
-  type would remove most of the uncertainty in section 1a.
+- **What the world's aggregates are made of.** No world statistic says how much is
+  limestone and how much is silicate rock. National statistics cover 9% of world tonnage,
+  and China's 39% is assumed. That one unknown moves silicon between 14% and 24% and
+  calcium between 7% and 19% of all man-made mass. The estimate's own range, 17–42%
+  carbonate, spans the point where calcium passes silicon. China's split of aggregates by
+  rock type would remove most of the uncertainty in section 1a.
 - **Old or thin world totals:**
   - Glass: 2014 is the latest world total.
   - Refractories: a 2019 forecast.
@@ -650,6 +672,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/element_production.csv`](data/element_production.csv), [`element_contributions.csv`](data/element_contributions.csv) | primary production per element, and each conversion behind it |
 | [`data/element_value.csv`](data/element_value.csv), [`element_value_chains.csv`](data/element_value_chains.csv) | value of each element's production at 2024 prices |
 | [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
+| [`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv), [`aggregates_rock_types_estimate.csv`](data/aggregates_rock_types_estimate.csv) | the carbonate share of aggregates in 14 country and regional rows, each sourced or marked assumed; the weighted world estimate |
 | [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both scenarios), of each class, and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
 | [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
