@@ -290,9 +290,9 @@ def fig_week(grids, weeks, path):
     fig.suptitle("When the lab's equipment was in use, by hour of the week (lab time, all instruments pooled)", x=0.01, ha="left",
                  fontsize=11, color=INK)
     fig.text(0.01, 0.01, "Each documented instrument-day is one session: logged or imputed length, ending at the day's last record "
-             "unless a start time was written down. Days with no same-day record start at 10:00 by assumption, which is why "
+             "unless a start time was written down.\nDays with no same-day record start at 10:00 by assumption, which is why "
              "the 10:00 column stands out.", fontsize=7, color=INK2)
-    fig.subplots_adjust(left=0.06, right=0.95, top=0.9, bottom=0.08, hspace=0.42)
+    fig.subplots_adjust(left=0.06, right=0.95, top=0.9, bottom=0.1, hspace=0.42)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
 
