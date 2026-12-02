@@ -12,7 +12,7 @@ business, not the openness label.*** The [last section](#edisons-review-of-this-
 
 **Start with:** the [bottom line](#bottom-line), the [ranked concerns](#the-concerns-ranked) and
 [part 2](#part-2-from-the-repositories-back-to-the-money), which follows the money back from GitHub's most-starred
-repositories. The supporting files are the [pre-registration](PREREGISTRATION.md) (committed before any new data, in
+repositories, and [part 4](#part-4-closed-data-vs-open-data), which asks the same questions of closed and open data. The supporting files are the [pre-registration](PREREGISTRATION.md) (committed before any new data, in
 [`80a45f4`](https://github.com/vertical-cloud-lab/byu-vcl/commit/80a45f4)), the
 [bias audit of the first round](BIAS_AUDIT.md), the [Edison answers](edison/) and the
 [sourced 2025–26 evidence](evidence/ai_and_funding_evidence.md).
@@ -82,6 +82,12 @@ premium exists.
 | H9 | Outcomes are worse than the famous examples suggest | **37 of the 339 companies selling a top-2,000 project (11%) ever had a disclosed value of $1B or more;** 28% of those that raised $10M or more did. 38 were acquired: 8 at a disclosed or reported price, all above the capital raised. 9 shut down. First published: 35 (10%), 33 acquired, 5 priced, 7 shut down | **Stands by the pre-registered 25% bar,** although 11% is above typical Series A base rates. Shutdowns are undercounted |
 | H10 | Open science attracts little private capital | Companies hold 30.3% of the stars in 22 science topics (15–39% across judgment calls). **Only 8 of the 55 companies selling a science-topic project raised $10M or more** (5 when first published) | **On the line.** The star share clears the 30% bar by 0.3 points; the capital test fails (bar: 10) |
 | H11 | The commons runs on thin, flat budgets | **Median latest revenue of 23 US nonprofits that own popular repos: $2.45M.** 9 of 16 grew in real terms since FY2019, and the Linux Foundation has 59% of the group's $376M. Of 609 community projects, 79 have an Open Collective with money; their median budget is $2,125 a year | **Concern stands** |
+| H12 | Popular open data is released by organizations that don't sell data | Of the likes that companies hold on the 1,000 most-liked Hugging Face datasets, **9.9% sit with companies that sell data** (95% CI 5.1–17.3%). For software (H7) it was 59.5%. NVIDIA alone holds 5.4% of all likes, more than the 27 data sellers together. Edison's blind re-classification of 60 owners agrees on 59 for "sells data or not" | **Concern stands** |
+| H13 | AI models for science are trained on open data, by industry, and kept closed | (a) **49 of 55 notable science models with stated training data used open data only;** (b) 31 of those had an industry developer; (c) 13 of the 31 released no weights.<br>• Exploratory: those industry models released weights for any use in 10 of 17 cases before 2023 and 1 of 14 since | **On the line:** (c) is 42%, between the bars |
+| H14 | The open commons is closing to AI crawlers | **21.3% of 61 open science hosts block an AI training crawler** in robots.txt, up 16 points since mid-2023. Preprint servers 6 of 11 (none in 2023), knowledge commons 0 of 8, subscription publishers 70% | **Stands, narrowly:** 19.4% if the unreachable hosts count as not blocking |
+| H15 | Opening data forgoes material AI licensing income | **Median disclosed AI licensing income 4.4% of revenue** across 9 licensors with company-sourced figures, from Shutterstock's 11.9% to Dotdash Meredith's 0.9%. 1.9% against group rather than division revenue. Several fell in 2025–26 | **On the line** |
+| H16 | Private capital in AI for science goes to closed data | Of $22.1B raised by 86 companies, **closed-data companies hold 33%** and companies that say nothing about their data 55% (Isomorphic Labs alone 36%); 73% leaving those out. **None is open;** the 11 that released some data hold 12% | **Weakened as pre-registered;** on the line without the unclear class |
+| H17 | Open data infrastructure runs on thin, mostly public budgets | **Median budget $6.2M** (16 of 24 publish one); government is the largest funder of 9 of 21 (43%). Together $427M a year, 3.7% of seven closed scholarly-data businesses' revenue | **On the line:** the median clears its bar, the government share doesn't |
 
 Details:
 - H1: [`data/h1_summary.csv`](data/h1_summary.csv), [`data/h1_permutation.csv`](data/h1_permutation.csv),
@@ -93,6 +99,8 @@ Details:
 - H4 and H5: the [evidence file](evidence/ai_and_funding_evidence.md).
 - H7–H11: [part 2's findings](owners/FINDINGS.md), pre-registered separately in
   [`owners/PREREGISTRATION.md`](owners/PREREGISTRATION.md) ([`608d7c2`](https://github.com/vertical-cloud-lab/byu-vcl/commit/608d7c2)).
+- H12–H17: [part 4's findings](closed_vs_open_data/FINDINGS.md), pre-registered separately in
+  [`closed_vs_open_data/PREREGISTRATION.md`](closed_vs_open_data/PREREGISTRATION.md) ([`451c55e`](https://github.com/vertical-cloud-lab/byu-vcl/commit/451c55e)).
 
 ![What public investors earned](figures/h1_listing_returns.png)
 
@@ -127,6 +135,35 @@ fourth pass, are in [`owners/FINDINGS.md`](owners/FINDINGS.md).
 ![Who owns the stars](owners/figures/who_owns_the_stars.png)
 
 ![Popularity and value](owners/figures/popularity_vs_value.png)
+
+## Part 4: closed data vs. open data
+
+Sterling asked to look at the question "through the lens of data, closed data vs. open data". Data behaves
+differently from code: once open it can't be sold again, it is what AI models are made from, and AI has created a
+market for licensing closed data. Six more tests (H12–H17) were pre-registered before any data was fetched. Full
+results, sensitivities and weak points are in [`closed_vs_open_data/FINDINGS.md`](closed_vs_open_data/FINDINGS.md).
+
+- **Open data is a complement, not a product.** Companies that sell data hold 9.9% of the likes that companies hold
+  on the most-liked Hugging Face datasets; for software it was 59.5%. The rest belongs to companies whose chips,
+  clouds or models the data helps sell: NVIDIA, Hugging Face, OpenAI, Google, Meta.
+- **Open data trains the science models, and industry keeps more of them closed.** 49 of 55 notable science models
+  used open data only (the PDB, UniProt, ERA5 and others), and most came from industry, Alphabet above all. Industry
+  releases of weights for any use fell from 10 of 17 before 2023 to 1 of 14 since.
+- **Closed data's AI income is modest and lumpy.** The median licensor's disclosed AI licensing income is 4.4% of
+  its revenue, or 1.9% against group revenue, and it fell in 2025–26 for Shutterstock, Taylor & Francis, Wiley,
+  Getty and Tempus.
+- **Capital goes to companies that make their own data and say little about it.** Of $22.1B raised by 86
+  AI-for-science companies, closed-data companies hold 33% and companies that say nothing 55%. None of the 86 opened
+  its data. The 11 that released some hold 12%, $1.6B of it with releases licensed for non-commercial use only.
+- **The commons is still open, but fraying.** 21% of open science hosts now block AI training crawlers in
+  robots.txt, led by preprint servers that publishers own; 70% of subscription publishers do. The 16 open
+  infrastructures that publish a budget spend a median $6.2M a year.
+
+The data view sharpens the memo's advice. Keeping data closed in order to license it is not a large revenue line on
+this evidence, and opening it rarely makes the opener the one who profits from it. What investors fund is the
+capacity to make data, so the decision that matters is which data to release, and when.
+
+![Capital by data policy, AI licensing income and open-data budgets](closed_vs_open_data/figures/money_in_data.png)
 
 ## The concerns, ranked
 
@@ -461,6 +498,14 @@ The audit also found no lab dataset with a DOI yet. That is worth fixing for cre
 neither proves nor disproves compliance. One written rule would serve both the funder and a future investor: what
 is filed before it is published, embargo periods, and which layers are open.
 
+**What part 4 adds for DAL's data.** DAL's data is the kind that closed AI-for-science companies claim as their
+edge: made by its own autonomous lab. Licensing it to AI developers is unlikely to be a large revenue line (H15),
+and opening all of it would mostly benefit whoever has the compute to model it (H13). The partly open companies show
+a middle course: publish the data behind each paper, benchmarks and validation sets, with a DOI, and keep the bulk
+process data for a stated embargo. Radical AI, the closest comparable, released an open benchmark while keeping its
+core data. DAL also builds on open databases, such as the Materials Project and OQMD, whose budgets are small or
+unpublished (H17). Keeping copies of the bulk downloads their licences allow is cheap insurance.
+
 **The SDL-demo kit is a teaching and outreach product, not a venture.** Its stated $2.24 margin, or $7.24 by its
 own cost table, and 39 kits sold put it far from paying for an engineer. Its reported sales and margins don't establish a venture-scale business. Grants, partnerships and commercial
 financing should be weighed against a credible plan to scale. Edison's caveat stands: one kit's margin doesn't show that services beat hardware, because
@@ -543,10 +588,11 @@ leakage, paying demand and the discovery-to-product gap at the top for an alloy 
 | --- | --- |
 | [`PREREGISTRATION.md`](PREREGISTRATION.md) | Hypotheses and tests, committed before the data |
 | [`BIAS_AUDIT.md`](BIAS_AUDIT.md) | Where the first round leaned toward openness |
-| [`edison/`](edison/) | Twelve Edison jobs: answers, references and full trajectories. Nine neutral questions; a red team of the first round (`inv_redteam_round1_files/`); two reviews of this memo (`inv_redteam_round2_files/`, `inv_redteam_round3_files/`). Part 2 adds three: a literature question on GitHub popularity and financing, and blind audits of the owner classes (`inv_owner_class_audit_files/`) and of the finances (`inv_finance_audit_files/`) |
+| [`edison/`](edison/) | Twelve Edison jobs: answers, references and full trajectories. Nine neutral questions; a red team of the first round (`inv_redteam_round1_files/`); two reviews of this memo (`inv_redteam_round2_files/`, `inv_redteam_round3_files/`). Part 2 adds three: a literature question on GitHub popularity and financing, and blind audits of the owner classes (`inv_owner_class_audit_files/`) and of the finances (`inv_finance_audit_files/`). Part 4 adds four (`inv_data_*`): two literature questions on data, and blind audits of the dataset owners' classes and of the companies' data policies |
 | [`evidence/ai_and_funding_evidence.md`](evidence/ai_and_funding_evidence.md) | Dated, sourced 2025–26 evidence on AI and open source, US science funding and relicensing |
 | [`data/cohort_listings_verified.csv`](data/cohort_listings_verified.csv) | Offer prices, deal terms, first-day closes and sources for 43 listings |
 | `data/h1_*.csv`, `data/h2_*.csv`, `data/fundamentals_*.csv`, `data/us_science_funding.csv`, `data/stackoverflow_monthly_questions.csv` | Results and inputs |
 | [`scripts/`](scripts/) | Every script, run from this folder with the Python 3.12 venv (see [`README.md`](README.md)) |
 | [`figures/`](figures/) | Charts |
 | [`owners/`](owners/) | Part 2: GitHub owners of popular open source and their finances (H7–H11). Start with [`owners/FINDINGS.md`](owners/FINDINGS.md) |
+| [`closed_vs_open_data/`](closed_vs_open_data/) | Part 4: closed data vs. open data (H12–H17). Hugging Face dataset owners, Epoch AI's science models, robots.txt of 107 hosts, AI licensing disclosures, AI-for-science companies by data policy, and open-data infrastructure budgets. Start with [`closed_vs_open_data/FINDINGS.md`](closed_vs_open_data/FINDINGS.md) |
