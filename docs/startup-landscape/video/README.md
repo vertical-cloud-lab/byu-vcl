@@ -68,6 +68,17 @@ on top of matplotlib and numpy, plus the two Kokoro model files in `/tmp/kokoro`
 
 - **Numbers.** `animate.py facts` computes each number the charts and the narration quote from the data files and
   compares it with the value written in the script (`EXPECT`). A mismatch stops the build.
+- **Statements from the survey's prose.** A few things the video says are not in a data series, so the check above
+  does not cover them. Each was re-read against its source on 2 December 2026:
+  - Citrine's co-founder and chief science officer left in 2022, and 5 of the 7 functional heads of 2019 were gone
+    by the end of 2023 ([survey README](../README.md), [Citrine profile](../companies/citrine-informatics.md)).
+  - Mattiq and Aionics changed chief executives, and Orbital moved to data-centre hardware (survey README).
+  - Tetsuwan now describes a biology cloud lab ([Tetsuwan profile](../companies/tetsuwan-scientific.md)).
+  - Emerald Cloud Lab moved from South San Francisco to Austin in 2023
+    ([Emerald Cloud Lab profile](../companies/emerald-cloud-lab.md)).
+  - Bruker took a minority stake in Atinary ([`data/atinary.json`](../data/atinary.json)), and CuspAI's materials
+    foundry has more than 45 founding partners (survey README).
+  - Radical AI, Tetsuwan and Deep Principle have no team-size series (survey README).
 - **Layout.** Every drawn frame is tested for text that runs off the canvas or overlaps other text.
 - **Voice.** Each narration line was transcribed on its own with faster-whisper (`small.en`). 7% of words differ from
   the script, all of them name spellings (Lila as "Leela", CuspAI as "CUSP AI", Aionics, Mattiq, Tetsuwan, Atinary),

@@ -8,7 +8,10 @@
 
 Each scene is one of animate.py's drawings, driven by the narration: a scene lasts as long as its
 lines, and what moves on screen is timed to the line that describes it. A line says only what is on
-screen while it is said, and every number in it is in animate.EXPECT, which is checked against the data.
+screen while it is said. Its numbers are in animate.EXPECT, which is checked against the data files. The few
+statements taken from the survey's prose instead (who left Citrine, the chief-executive and direction changes,
+Emerald Cloud Lab's move, Bruker and Atinary, CuspAI's partners, the companies with no team-size series) are
+listed in docs/startup-landscape/video/README.md, with where each was read.
 
 The voice is Kokoro v1.0 (82M parameters, Apache-2.0 open weights), stock voice af_heart at 0.96 speed,
 as in the lab's other videos: no reference audio, nobody's voice cloned. `text` is what the subtitles
