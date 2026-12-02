@@ -40,7 +40,7 @@ ASPHALT_AGG_SHARE = 0.95  # [BIT] 5% bitumen
 # Metals whose own primary production stands in for their flow into man-made materials
 # (element_production.csv). Fe, Al and Cu have rows of their own in material_flows.csv;
 # Mg and Ti use metal production instead of the ore figures (most Ti ore becomes pigment).
-OTHER_METALS = ["Mn", "Cr", "Ni", "Zn", "Pb", "Sn", "Mo", "V", "Nb", "Co", "W", "Sb", "Bi", "Cd", "In", "Ga",
+OTHER_METALS = ["Mn", "Cr", "Ni", "Sn", "Mo", "V", "Nb", "Co", "W", "Sb", "Bi", "Cd", "In", "Ga",
                 "Ge", "Ta", "Re", "Hg", "Ag", "Au", "Pt", "Pd", "Rh", "Ru", "Ir", "Be"]
 # Elements made mainly into materials (batteries, magnets, glass and ceramics, catalysts,
 # electronics), counted at their primary production; most of their uses are not dissipative.
@@ -48,8 +48,14 @@ OTHER_METALS = ["Mn", "Cr", "Ni", "Zn", "Pb", "Sn", "Mo", "V", "Nb", "Co", "W", 
 # I, H, noble gases, U, Sr, Ba, As) are left out beyond what the material recipes contain.
 FUNCTIONAL = ["Li", "B", "Sc", "Y", "Zr", "La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm",
               "Yb", "Lu", "Se", "Te", "C"]
-METAL_OVERRIDES_MT = {"Mg": (1.08, "magnesium metal, smelter production 2024 (USGS)"),
-                      "Ti": (0.38, "titanium sponge production 2024 (USGS)")}
+# Zinc and lead use refined metal, which includes metal recovered from scrap, as raw steel and
+# aluminium do (lead is mostly recycled batteries: 13.6 Mt refined against 4.6 Mt mined).
+ILZSG = "https://www.ilzsg.org/wp-content/uploads/3.PRESS%20RELEASES/ILZSG%20February%202026%20{}.pdf"
+METAL_OVERRIDES_MT = {  # symbol: (Mt, year, basis, source, url)
+    "Mg": (1.08, 2024, "magnesium metal, smelter production", "USGS MCS 2026", ""),
+    "Ti": (0.38, 2024, "titanium sponge production", "USGS MCS 2026", ""),
+    "Zn": (13.83, 2025, "refined zinc, primary and secondary", "ILZSG, February 2026", ILZSG.format("Zn")),
+    "Pb": (13.63, 2025, "refined lead, primary and secondary", "ILZSG, February 2026", ILZSG.format("Pb"))}
 
 # Elhacham et al. (2020) in-use stock, Gt, 2020; "other" split with Krausmann et al. (2018)
 # 2015 stocks (wood 15, plastics 3, glass 3 Gt); the remaining 2 Gt are ASSUMED paper.
@@ -101,9 +107,9 @@ def resolve_flows() -> pd.DataFrame:
                             year=int(el.loc[sym, "year"]), recipe=sym,
                             basis="primary production of the element (element_production.csv)",
                             source="see element_contributions.csv", source_url=""))
-    for sym, (mt, basis) in METAL_OVERRIDES_MT.items():
-        add.append(dict(level1="Metals", level2="Non-ferrous", material=el.loc[sym, "name"], mt=mt, year=2024,
-                        recipe=sym, basis=basis, source="USGS MCS 2026", source_url=""))
+    for sym, (mt, year, basis, source, url) in METAL_OVERRIDES_MT.items():
+        add.append(dict(level1="Metals", level2="Non-ferrous", material=el.loc[sym, "name"], mt=mt, year=year,
+                        recipe=sym, basis=basis, source=source, source_url=url))
     return pd.concat([f, pd.DataFrame(add)], ignore_index=True)
 
 
@@ -143,8 +149,8 @@ def main() -> None:
             g = flows[flows.level1.eq("Construction minerals")]
             s = element_table(g, RB, "mt")
             comp["Construction minerals (silicate aggregates)"] = s / s.sum()
-            # everything a parts catalog stocks: no concrete, aggregates, asphalt or bricks
-            g = flows[~flows.level1.eq("Construction minerals") & ~flows.level2.eq("Fired clay")]
+            # the kind of material a parts catalog stocks: no construction minerals, bricks or tiles
+            g = flows[~flows.level1.eq("Construction minerals") & ~flows.level2.isin(["Fired clay", "Ceramic tiles"])]
             s = element_table(g, R, "mt")
             comp["Engineered materials"] = s / s.sum()
             pd.DataFrame(comp).fillna(0).rename_axis("symbol").to_csv(DATA / "class_composition.csv")

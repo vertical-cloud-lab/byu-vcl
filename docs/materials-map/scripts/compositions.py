@@ -28,6 +28,9 @@ Sources
           https://en.wikipedia.org/wiki/Bitumen
   [WOOD]  Dry wood is about "50% carbon, 42% oxygen, 6% hydrogen, 1% nitrogen, and 1% other
           elements", https://en.wikipedia.org/wiki/Wood
+  [CI]    Grey cast iron: 2.5-4.0% carbon and 1-3% silicon, https://en.wikipedia.org/wiki/Gray_iron
+  [TE]    Textile Exchange, Materials Market Report 2025, p. 11: 2024 synthetic fibres are
+          polyester 77.7, polyamide 7.0, polypropylene 3.2, acrylic 1.6 and elastane 1.5 Mt
 """
 
 from __future__ import annotations
@@ -82,6 +85,11 @@ R["bitumen"] = norm({"C": 84, "H": 10, "S": 4, "O": 1, "N": 1})  # [BIT] 80/10/<
 R["asphalt"] = mix([(0.05, R["bitumen"]), (0.95, R["aggregates"])])  # [BIT]
 R["brick"] = from_oxides({"SiO2": 55, "Al2O3": 25, "CaO": 3.5, "Fe2O3": 5, "MgO": 0.5})  # [BRICK] midpoints
 R["ceramic_tile"] = R["brick"]  # ASSUMED: same clay-based recipe
+R["gypsum"] = formula("CaSO6H4")  # gypsum, CaSO4.2H2O
+# ASSUMED: half alumina-silicate (fireclay, high-alumina), half magnesia-based; China makes
+# two-thirds of the world's refractories and no world split by type was found.
+R["refractory"] = mix([(0.5, from_oxides({"Al2O3": 60, "SiO2": 37, "Fe2O3": 1.5, "TiO2": 1.5})),
+                       (0.5, from_oxides({"MgO": 92, "CaO": 2.5, "SiO2": 2.5, "Fe2O3": 1.5, "Al2O3": 1.5}))])
 R["glass"] = mix([(0.5, from_oxides({"SiO2": 74, "Na2O": 13, "CaO": 10.5, "MgO": 0.2, "Al2O3": 1.3, "K2O": 0.3,
                                       "Fe2O3": 0.04, "TiO2": 0.01, "SO3": 0.2})),  # [SLG] container
                   (0.5, from_oxides({"SiO2": 73, "Na2O": 14, "CaO": 9, "MgO": 4, "Al2O3": 0.15, "K2O": 0.03,
@@ -91,6 +99,7 @@ R["glass"] = mix([(0.5, from_oxides({"SiO2": 74, "Na2O": 13, "CaO": 10.5, "MgO":
 # Steel's alloying elements (Mn, Cr, Ni, Mo, V, Nb...) are NOT put in this recipe: they enter the
 # flow table as their own primary production, so that they come from data rather than a guess.
 R["steel"] = norm({"Fe": 99.5, "C": 0.2, "Si": 0.3})  # ASSUMED typical plain carbon steel, before alloying
+R["cast_iron"] = norm({"Fe": 93.7, "C": 3.4, "Si": 2.2, "Mn": 0.6, "S": 0.1})  # [CI] midpoints; ASSUMED Mn and S
 for el in ["Al", "Cu", "Zn", "Pb", "Sn", "Mg", "Ti", "Mn", "Cr", "Ni", "Mo", "V", "Nb", "Co", "W",
            "Au", "Ag", "Pt", "Pd", "Rh", "Ru", "Ir", "Sb", "Bi", "Cd", "In", "Ta", "Li", "Be", "Hg", "Ga", "Ge", "Re"]:
     R[el] = {el: 1.0}  # a metal counted as its element (alloying ignored)
@@ -104,7 +113,9 @@ R["PS"] = formula("C8H8")
 R["PUR"] = mix([(0.85, formula("C3H6O")), (0.15, formula("C15H10N2O2"))])  # ASSUMED polyether polyol + MDI
 R["thermoset_other"] = norm({"H": 5.7444, "C": 77.4589, "O": 16.7968})  # NIST Bakelite, standing in for all
 R["thermoplastic_other"] = formula("C6H11NO")  # ASSUMED nylon 6 stands in for ABS, PA, PC, PMMA...
-R["rubber"] = formula("C5H8")  # polyisoprene; ASSUMED for synthetic rubber too
+R["rubber"] = formula("C5H8")  # polyisoprene (natural rubber)
+# fibres outside Plastics Europe's scope (it already counts PP fibre and elastane) [TE]
+R["synthetic_fibre"] = mix([(77.7, R["PET"]), (7.0, R["thermoplastic_other"]), (1.6, formula("C3H3N"))])
 R["cellulose"] = formula("C6H10O5")
 R["wood"] = norm({"C": 50, "O": 42, "H": 6, "N": 1, "Ca": 0.4, "K": 0.3, "Mg": 0.1, "Na": 0.1, "Fe": 0.05,
                   "Mn": 0.05})  # [WOOD]; ASSUMED split of the 1% "other" over the six elements it names

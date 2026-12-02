@@ -96,3 +96,36 @@ def fmt_share(s: float) -> str:
     if s >= 1e-6:
         return f"{s*1e6:.0f} ppm"
     return f"{s*1e9:.0f} ppb" if s >= 1e-9 else f"{s*1e9:.1f} ppb"
+
+
+def fit_text(ax, x: float, y: float, name: str, sub: str, width: float, height: float,
+             sizes: tuple[float, ...] = (8, 6.5), shorten: bool = True, **kw):
+    """Draw "name\nsub" at (x, y), data coordinates, only if it fits in width x height.
+
+    The rendered text is measured, not estimated. The full name is tried at each font size
+    in turn; if it fits at none and shorten is set, the name is shortened with an ellipsis
+    at the smallest size. If even that does not fit, nothing is drawn and None is returned.
+    """
+    r = ax.figure.canvas.get_renderer()
+    (x0, y0), (x1, y1) = ax.transData.transform([(x, y), (x + width, y + height)])
+    wpx, hpx = abs(x1 - x0), abs(y1 - y0)
+
+    def attempt(n: str, fs: float):
+        t = ax.text(x, y, f"{n}\n{sub}" if sub else n, fontsize=fs, linespacing=1.05, **kw)
+        bb = t.get_window_extent(renderer=r)
+        if bb.width <= wpx and bb.height <= hpx:
+            return t, bb
+        t.remove()
+        return None, bb
+
+    for fs in sizes:
+        t, bb = attempt(name, fs)
+        if t is not None:
+            return t
+    n = name
+    while shorten and len(n.rstrip("…")) > 4 and bb.height <= hpx:
+        n = n.rstrip("…")[:-2].rstrip(" ,(") + "…"
+        t, bb = attempt(n, sizes[-1])
+        if t is not None:
+            return t
+    return None

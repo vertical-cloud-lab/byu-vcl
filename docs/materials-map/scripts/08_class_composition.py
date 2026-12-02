@@ -23,7 +23,7 @@ CATS = ELS + ["Other"]
 COLOR = dict(zip(CATS, S.SLOTS[:7] + [S.OTHER]))
 ROWS = [("All man-made mass, in use (2020)", "stock"), ("All materials made in a year", "flow"),
         ("Construction minerals", "Construction minerals"),
-        ("  same, silicate aggregates", "Construction minerals (silicate aggregates)"),
+        ("Construction minerals, silicate aggregates", "Construction minerals (silicate aggregates)"),
         ("Ceramics and glass", "Ceramics and glass"), ("Metals", "Metals"), ("Polymers", "Polymers"),
         ("Bio-based (wood, paper, fibres)", "Bio-based"),
         ("Engineered materials ²", "Engineered materials")]
@@ -55,6 +55,8 @@ def main() -> None:
     fig.text(0.02, 0.905, f"Mass share of each element. These seven elements make up {lo:.0%}–{hi:.0%} of every class.",
              fontsize=10.5, color=S.INK2, va="top")
     y = range(len(tab))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(len(tab) - 0.5, -0.5)  # limits first: fit_text measures segments in pixels; first row on top
     for i, (lab, row) in enumerate(tab.iterrows()):
         left = 0.0
         for e in CATS:
@@ -62,13 +64,11 @@ def main() -> None:
             if w <= 0:
                 continue
             ax.barh(i, w, left=left, height=0.66, color=COLOR[e], edgecolor=S.SURFACE, linewidth=2)
-            if w >= 0.045:
-                ax.text(left + w / 2, i, f"{e} {w*100:.0f}%", ha="center", va="center", fontsize=8,
-                        color=S.INK if e in ("Ca", "Fe", "Al", "Other") else "#ffffff")
+            if w >= 0.03:  # labelled only where the label fits inside its segment
+                S.fit_text(ax, left + w / 2, i, f"{e} {w*100:.0f}%", "", w * 0.94, 0.6, sizes=(8,), shorten=False, ha="center",
+                           va="center", color=S.INK if e in ("Ca", "Fe", "Al", "Other") else "#ffffff")
             left += w
     ax.set_yticks(list(y), tab.index, fontsize=9.5)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 1)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
     for s_ in ("top", "right", "left"):
         ax.spines[s_].set_visible(False)
@@ -77,9 +77,10 @@ def main() -> None:
     ax.legend(handles, CATS, ncol=8, loc="lower left", bbox_to_anchor=(0, 1.01), fontsize=9)
     fig.text(0.02, 0.02, "¹ Carbonate-rich aggregate scenario (US crushed stone); the silicate scenario moves about "
              "10 points from Ca, C and O to Si, Al and Fe, as in the 'silicate aggregates' row. Recipes and sources: "
-             "compositions.py.\nMetals: steel plus the primary production of each other metal. Polymers: Plastics "
-             "Europe's polymer mix. Bio-based: wood (50% C, 42% O, 6% H), paper as cellulose with 10% CaCO3 filler.\n"
-             "² Everything except concrete, aggregates, asphalt and bricks: metals, glass, polymers, wood, paper, fibres.",
+             "compositions.py.\nMetals: raw steel, cast iron, aluminium and copper (primary and recycled), refined zinc and lead, "
+             "and every other metal's primary production. Polymers: plastics, synthetic fibres, natural rubber.\nBio-based: wood (50% C, 42% O, 6% H), paper as cellulose with 10% CaCO3 filler.\n"
+             "² Everything except construction minerals, bricks and tiles: metals, glass, refractories, polymers, wood, paper, "
+             "fibres.",
              fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "class_composition.png")
     plt.close(fig)
