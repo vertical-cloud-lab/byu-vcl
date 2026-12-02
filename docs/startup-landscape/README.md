@@ -222,6 +222,7 @@ Lila's comparable lab roles are much lower: senior research associate (automated
 ## Contents
 
 - [`related.md`](related.md): issues and pull requests in byu-vcl and digital-alloy-lab that this survey builds on, overlaps with or could feed.
+- [`open-science-people.md`](open-science-people.md): who at each company has an open-science record (open code, data, models, benchmarks), and who is still releasing openly through the company.
 - [`summary.md`](summary.md): the one-row-per-company table, generated from the data.
 - [`companies/`](companies/): one profile per company, with every row linked to its source:
   - funding rounds,
@@ -257,6 +258,8 @@ This repository is public, so the profiles name **leadership only**:
 - board members and named advisors.
 
 These are people whose role and bio the company or a public register already publishes. Everyone else is recorded by title, function, first- and last-seen dates and background category, without names, and linked to the team-page capture rather than to a personal profile. Birth dates, nationality and contact details are never recorded, even where a register shows them.
+
+One exception: [`open-science-people.md`](open-science-people.md) also names researchers for their own open-science work, as published under their name (paper author lists, repository maintainers, dataset pages). It does so only where their tie to the company is public in that work or on a company page, and it records nothing else about them.
 
 ### LinkedIn: what was driven, and where it stopped
 
