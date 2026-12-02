@@ -1,11 +1,14 @@
 # World production by material, and product-form splits: notes (#497)
 
-`production.csv` (377 rows) and `forms.csv` (290 rows) were built by a research script (not committed) from the
+`production.csv` (originally 377 rows) and `forms.csv` (290 rows) were built by a research script (not committed) from the
 three earlier tables (bulk inorganic, plastics, wood/bio-based, metals forms) plus new rows in `parts/*.jsonl`. New rows were added with
 `scripts/add_rows.py`, which checks each quote against the locally extracted source text where one exists (`_check`).
 Exact duplicates are dropped. Rows from different sources for the same material are kept on purpose as cross-checks, so filter by source before summing.
 
-One row was added by hand afterwards (2 December 2026), so the table now has 378 rows: living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass. Its quote is from the paper's abstract, read from PubMed.
+Four rows were added by hand afterwards (2 December 2026), so the table now has 381 rows:
+
+- living biomass (Elhacham et al. 2020), the yardstick for the short answer's comparison of man-made mass with all living biomass, quoted from the paper's abstract as read from PubMed;
+- three rows from the Bureau of International Recycling's *World Steel Recycling in Figures 2020-2024* for section 2b: recycled steel used each year worldwide (a rounded estimate, about 630 Mt), verified use in BIR's key countries and regions (460.6 Mt, data BIR says cover about 76% of world steelmaking), and the 2024 crude steel total BIR cites (1,882.6 Mt). The PDF's text comes in two columns, so the quotes were read column by column.
 
 ## Class mapping
 - `Metals`: steel, pig iron and DRI (tagged `intermediate`, do not add to steel), Al, Cu, Zn, Pb, Ni, Mg, Ti sponge, Si metal, castings.

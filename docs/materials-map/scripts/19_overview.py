@@ -6,6 +6,7 @@ Three pairs of 100% bars, each comparing two splits of the same thing:
      data/class_composition.csv)
   3. metals, world output against metals service centres' listings
      (data/catalog_vs_tonnage.csv)
+The 51 Gt and 3.9 Gt labels come from data/material_flows_resolved.csv.
 Each panel has its own legend, and segments are labelled in place where the label fits.
 Classes keep the colours of material_classes.png, elements those of class_composition.png.
 
@@ -63,7 +64,7 @@ def panels() -> list[tuple[str, list[tuple[str, dict[str, float]]], dict[str, st
     cv = pd.read_csv(DATA / "catalog_vs_tonnage.csv")
     cv = cv[cv.panel.eq("Metals")].set_index("family")
     p3 = ("Metals: world output against what stockists list",
-          [(f"World output, {cv.world_mt.sum() / 1e3:.1f} Gt", cv.world_share.reindex(METALS).fillna(0).to_dict()),
+          [(f"World output, {cv.world_mt.sum() / 1e3:.1f} Gt ³", cv.world_share.reindex(METALS).fillna(0).to_dict()),
            ("Service-centre listings ²", cv.listing_share_mean.reindex(METALS).fillna(0).to_dict())], METAL_COLOR)
     return [p1, p2, p3]
 
@@ -88,11 +89,12 @@ def draw(ax, title: str, bars: list[tuple[str, dict[str, float]]], colors: dict[
             ax.barh(i, w, left=left, height=0.62, color=col, edgecolor=S.SURFACE, linewidth=2)
             ink = S.ink_on(mcolors.to_rgba(col))
             name = CLASS_LABEL.get(k, k)
-            pct = f"{w * 100:.0f}%" if w >= 0.0095 else "<1%"
-            if S.fit_text(ax, left + w / 2, i, f"{name} {pct}", "", w * 0.94, 0.55, sizes=(9, 8), shorten=False,
-                          ha="center", va="center_baseline", color=ink) is None and w >= 0.02:
-                S.fit_text(ax, left + w / 2, i, pct, "", w * 0.94, 0.55, sizes=(8.5, 7.5), shorten=False,
-                           ha="center", va="center_baseline", color=ink)
+            pct = f"{w * 100:.0f}%" if w >= 0.095 else f"{w * 100:.1f}%"  # one decimal below 10%, as in the text
+            tries = [(f"{name} {pct}", (9, 8)), (pct, (8.5, 7.5)), (f"{w * 100:.0f}%", (8.5, 7.5))] if w >= 0.02 else []
+            for txt, sizes in tries:
+                if S.fit_text(ax, left + w / 2, i, txt, "", w * 0.94, 0.55, sizes=sizes, shorten=False, ha="center",
+                              va="center_baseline", color=ink) is not None:
+                    break
             left += w
     ax.set_yticks(range(len(bars)), [b[0] for b in bars], fontsize=9.5)
     ax.tick_params(axis="y", length=0)
@@ -106,21 +108,22 @@ def main() -> None:
     ps = panels()
     (_, (m, v), _), (_, (_, (_, eng)), _) = ps[0], ps[1]
     fig, axes = plt.subplots(3, 1, figsize=(13, 8.6))
-    fig.subplots_adjust(left=0.19, right=0.985, top=0.855, bottom=0.075, hspace=0.30)
+    fig.subplots_adjust(left=0.19, right=0.985, top=0.855, bottom=0.085, hspace=0.30)
     fig.text(0.015, 0.975, "A year of man-made materials, split three ways", fontsize=17, fontweight="bold", va="top")
     cm, met = "Construction minerals", "Metals"
-    fig.text(0.015, 0.928, f"Each pair of bars splits the same materials two ways. Construction minerals are "
-             f"{m[1][cm]:.0%} of the mass but {v[1][cm]:.0%} of the value; metals are {m[1][met]:.0%} of the mass and "
-             f"{v[1][met]:.0%} of the value.\nLeave out construction minerals, bricks and tiles, and what is left is "
-             f"{eng['Fe']:.0%} iron. Stockists list far more stainless steel, aluminium and copper than the world makes.",
+    fig.text(0.015, 0.928, f"Three comparisons. Construction minerals are {m[1][cm]:.0%} of the mass but "
+             f"{v[1][cm]:.0%} of the value; metals are {m[1][met]:.0%} of the mass and {v[1][met]:.0%} of the value. "
+             f"Leave out construction\nminerals, bricks and tiles, and what is left is {eng['Fe']:.0%} iron. Stockists "
+             "list far more stainless steel, aluminium and copper than their share of world output.",
              fontsize=10.5, color=S.INK2, va="top")
     for ax, (title, bars, colors) in zip(axes, ps):
         draw(ax, title, bars, colors)
     fig.text(0.015, 0.012, "¹ Everything except construction minerals, bricks and tiles. ² Mean share of listings across five "
-             "North American metals service centres' sitemaps (section 4b). Element shares at the central estimate of "
-             "what aggregates are made of.\nValue at 2024 prices (section 3b). Numbers: data/value_by_material.csv, "
-             "data/element_share.csv, data/class_composition.csv, data/catalog_vs_tonnage.csv.", fontsize=7.5,
-             color=S.INK2)
+             "North American metals service centres' sitemaps (section 4b). ³ As in section 4b: crude steel (worldsteel, "
+             "2025) and the other\nmetals' output, without the alloying elements that section 3a counts (2.2 Gt in all). "
+             "Element shares at the central estimate of what aggregates are made of. Value at 2024 prices (section 3b). "
+             "Numbers:\ndata/value_by_material.csv, data/element_share.csv, data/class_composition.csv, "
+             "data/catalog_vs_tonnage.csv, data/material_flows_resolved.csv.", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "overview.png")
     plt.close(fig)
 
