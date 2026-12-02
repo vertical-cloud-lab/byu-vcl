@@ -187,13 +187,17 @@ price it would top the table on its own. Per-chain detail is in
 ![A map of the elements: production against price](figures/element_price_volume.png)
 
 Plotted against price, the elements fall along a band: the more of an element is made,
-the cheaper a kilogram of it (a slope of about −0.6 on log-log axes). Half of the 69
-elements with a price (36) are worth between $1bn and $100bn a year, and the median is
-$2.1bn. Gold, rhodium, palladium, platinum, silver and iridium sit furthest above the
-band, followed by copper and aluminium. Furthest below it are lanthanum, samarium, ytterbium and
-europium, rare earths mined along with the valuable ones whether or not they are wanted,
-and mercury and cadmium, by-products whose uses are shrinking. The numbers are in
-[`data/element_price_volume.csv`](data/element_price_volume.csv).
+the cheaper a kilogram of it (a slope of about −0.6 on log-log axes). Just over half of
+the 69 elements with a price (36) are worth between $1bn and $100bn a year, and the
+median is $2.1bn.
+
+- Furthest above the band are gold, rhodium, palladium, platinum, silver and iridium,
+  then copper and aluminium.
+- Furthest below it are lanthanum, samarium, ytterbium and europium, rare earths mined
+  along with the valuable ones whether or not they are wanted. So are mercury and
+  cadmium, by-products whose uses are shrinking.
+
+The numbers are in [`data/element_price_volume.csv`](data/element_price_volume.csv).
 
 ### 1d. How concentrated each element's supply is
 
@@ -220,7 +224,8 @@ Kurt J. Lesker), read from their XML sitemaps:
   or chloride is not counted toward O or Cl.
 
 The metals service centres in section 4 list six base metals between them in their
-sitemaps: iron (as steel and cast iron), aluminium, copper, nickel, zinc and lead. Counts per element are in
+sitemaps: iron (as steel and cast iron), aluminium, copper, nickel, zinc and lead.
+Counts per element are in
 [`data/catalog_element_availability.csv`](data/catalog_element_availability.csv), and
 next to every other per-element number in
 [`data/element_facts.csv`](data/element_facts.csv).
@@ -508,8 +513,8 @@ shows 26 of the 42. The other 16 have no share on a comparable basis:
 - **Revenue-only lists** cover chemicals (BASF $70.6bn, then Sinopec and Dow), industrial
   gases (Linde $33bn, Air Liquide), tyres (Michelin, Bridgestone) and container glass.
 
-Company concentration is not country concentration (section 1d). China is the largest producer
-of 41 elements, often through many companies that each have a small share.
+Company concentration is not country concentration (section 1d). China is the largest
+producer of 41 elements, often through many companies that each have a small share.
 
 ![The largest producing country against the largest company](figures/country_vs_company.png)
 

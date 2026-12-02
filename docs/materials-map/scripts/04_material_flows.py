@@ -17,7 +17,9 @@ So everything is computed twice and reported as a range:
   B  silicate: all aggregates crust-like (CRC crustal abundance)
 The central value is the mean of A and B.
 
-Outputs: data/material_flows_resolved.csv, data/element_share.csv, data/class_composition.csv
+Outputs: data/material_flows_resolved.csv, data/element_share.csv, data/class_composition.csv,
+         data/aggregate_sensitivity.csv (element shares of the flow for carbonate shares of
+         aggregates from 0 to 70%)
 """
 
 from __future__ import annotations
@@ -64,11 +66,18 @@ STOCK_GT = {"Concrete": 549, "Aggregates": 386, "Bricks": 92, "Asphalt": 65, "Me
             "Other: paper": 23 * 2 / 23}
 
 
-def recipes(scenario: str) -> dict[str, dict[str, float]]:
-    """Recipe book with the aggregates (and everything made from them) set by scenario."""
+def recipes(scenario: str, carbonate: float | None = None) -> dict[str, dict[str, float]]:
+    """Recipe book with the aggregates (and everything made from them) set by scenario.
+
+    "A" and "B" are the two bounds above; any other scenario takes aggregates that are
+    `carbonate` (a mass fraction) limestone and dolomite and the rest crust-like rock.
+    Scenario A is the same as carbonate = 0.443 (0.70 x 1,500 / 2,370).
+    """
     R = dict(C.R)
     if scenario == "B":
         R["aggregates"] = C.R["crust"]
+    elif scenario != "A":
+        R["aggregates"] = C.mix([(carbonate, C.R["limestone"]), (1 - carbonate, C.R["crust"])])
     R["concrete"] = C.mix([(300, R["cement"]), (150, R["water"]), (1850, R["aggregates"])])
     R["asphalt"] = C.mix([(0.05, R["bitumen"]), (0.95, R["aggregates"])])
     return R
@@ -168,6 +177,14 @@ def main() -> None:
     t.insert(1, "name", [z[s][1] for s in t.index])
     t = t.rename_axis("symbol").sort_values("flow_central", ascending=False)
     t.to_csv(DATA / "element_share.csv")
+
+    # how the element shares of the flow move with the carbonate share of aggregates
+    sweep = {}
+    for x in np.round(np.arange(0, 0.701, 0.025), 3):
+        s = element_table(flows, recipes("sweep", x), "mt")
+        sweep[x] = s / s.sum()
+    pd.DataFrame(sweep).T.rename_axis("carbonate_share_of_aggregates").fillna(0)[
+        ["O", "Si", "Ca", "C", "Fe", "Al", "Mg", "Na", "K", "H"]].to_csv(DATA / "aggregate_sensitivity.csv")
 
     tot = flows.mt.sum()
     print(f"flow rows: {len(flows)}; total {tot/1e3:,.1f} Gt/yr")
