@@ -170,17 +170,20 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   | **Hand-wash sinks** (at any size, one more at receiving if its door is an everyday way out) | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
   | **Break room, 100-170 ft²** | not on the floor: take a unit with a built office | the west end of "control room, lockers" (137 ft²) | the north-west corner of "control room, offices" (168 ft²) |
   | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | a gallery at the west end, its glass beside the west exit rather than across the aisle's end, since an exit can't lead out through a gallery room: the control room moves there, or a corridor is glazed; a viewing bay behind the EDM | the same; the array's high bay needs its own window if it is to be seen |
-  | **Gas bank** | at the west end of the north row, just inside the west door | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner, with its own O₂ monitor; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
+  | **Gas bank** | at the west end of the north row, along the west wall just north of the grade-level door: its eight positions from 30.9 to 37.3 ft, the first 154 mm clear of the door's north jamb | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner, with its own O₂ monitor; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
   | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution; panic hardware on its door at 800 A or more | the same, in "plant and electrical" |
   | **The lift for ceiling work** | rented for each job, with nowhere to park | a 2.4 × 3.6 m bay in receiving, with a 120 V GFCI receptacle | the same |
   | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
-  | **Hydrogen heads at the roof deck** | 4-5 | 6-7 | 8-9 |
+  | **Hydrogen heads at the roof deck** | 5 | 7 | 9 |
 
 - **What else PR #318's safety docs say about these layouts** (`66ca58e`):
   - **At 3,000 ft²:**
     - whether one exit is enough is a question for the fire marshal (question 1 in
       [`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md#for-the-fire-marshal-and-the-city));
     - the floor is too small for a hot-work area;
+    - the west wall, from south to north (*ours*): the SDS station at 6.6 ft; exit W's map, horn/strobe, phone and
+      pull station; exit W, its leaf from 12.0 to 15.0 ft, with 1 ft of wall to the 14 ft grade-level door
+      (16.0-30.0 ft); the gas bank from 30.9 to 37.3 ft. The farthest walk to an exit is then 15.5 m (51 ft);
     - the compressor and chiller share the lab room, so they should be quiet ones;
     - the ICP-MS's dewar, emptied, could take the floor's bottom 2 m to 16.2 % O₂ (*ours* there;
       [`gas-cylinders.md` §5](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/gas-cylinders.md)).
