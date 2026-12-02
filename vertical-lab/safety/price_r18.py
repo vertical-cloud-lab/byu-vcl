@@ -268,7 +268,7 @@ def readme(bill: dict) -> None:
     lines_s = s.split("\n")
     # 1. the short totals
     rep = {
-        "| **#318's floor, all of it** |": _row(["**#318's floor, all of it** (cash)",
+        "| **#318's floor, all of it**": _row(["**#318's floor, all of it** (cash)",
                                                   f"**{money(f['one_time_usd'], rng=False)}** "
                                                   f"(${f['one_time_lo']:,.0f}-{f['one_time_hi']:,.0f})",
                                                   f"**{money(f['yearly_usd'], rng=False)}** "
@@ -310,10 +310,11 @@ def readme(bill: dict) -> None:
              or x.startswith("- Round 18 priced the lines")]
     left = len(bill["unpriced"])
     nfo = sum(1 for ln in bill["lines"] if ln["where"] == "fitout")
+    r18 = bill["reconciliation"]["plus_priced_in_round_18"]     # round 18's own step (round 20 re-runs this)
     new_b = (f"- Round 18 priced the {bill['before_r18']['unpriced_lines']} lines round 17 had left without a price "
              f"([how, and what they came to](#priced-in-round-18)); {left or 'none'} "
-             f"{'is' if left == 1 else 'are'} left unpriced. Cash rose by ${f['one_time_usd'] - b0['pr318_floor']['one_time_usd']:,.0f} "
-             f"one-time and ${f['yearly_usd'] - b0['pr318_floor']['yearly_usd']:,.0f} a year. The staff time has its own row, "
+             f"{'is' if left == 1 else 'are'} left unpriced. Cash rose by ${r18['one_time_usd']:,.0f} "
+             f"one-time and ${r18['yearly_usd']:,.0f} a year. The staff time has its own row, "
              f"and {nfo} of the lines, the electrical fit-out, stay outside the totals as round 17 ruled.")
     for x in old_b:
         s = s.replace(x, new_b)
@@ -380,7 +381,7 @@ def readme(bill: dict) -> None:
     arow = _row([f"plus {n_in} of the {rec['lines']} lines round 17 left unpriced, priced in round 18 (cash; the staff "
                  f"time and the {rec['lines'] - n_in} fit-out lines apart)",
                  f"${rec['one_time_usd']:,.0f}", f"${rec['yearly_usd']:,.0f}"])
-    s = "\n".join(x for x in s.split("\n") if not x.startswith("| plus the ") or "round 18" not in x)
+    s = "\n".join(x for x in s.split("\n") if not (x.startswith("| plus ") and "priced in round 18" in x))
     s = s.replace("| **= #318's floor** |", arow + "\n| **= #318's floor** |", 1)
     for x in [y for y in s.split("\n") if y.startswith("| **= #318's floor** |")]:
         s = s.replace(x, _row(["**= #318's floor**", f"**${f['one_time_usd']:,.0f}**", f"**${f['yearly_usd']:,.0f}**"]))

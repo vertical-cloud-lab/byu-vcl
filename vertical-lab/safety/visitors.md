@@ -54,7 +54,8 @@ safety advice. The questions at the end are for the people who decide.
   assembly point ([#467](https://github.com/vertical-cloud-lab/byu-vcl/issues/467)). It is personal data, so it stays
   out of this repo and the streams.
 - **Cost:** about **$2,400** for the bay, the station, the signs and the beacon (ours, from vendor prices). The gallery's
-  glazing is about **$8,000-14,000**, or **$26,000-53,000** if the wall has to be fire-rated. After that, about
+  glazing, one rack bay of glass and the staff door, is about **$3,700-6,600**, or **$12,300-24,600** if the wall has to
+  be fire-rated. After that, about
   **$20 of consumables per floor group** and about an hour of an escort's time per tour.
 - **A note for PR #344:** `footprint.py` draws a "visitor gallery" in the south-west office block. That block is about
   70 ft from the #318 floor, and the floor's west end faces the mechanical room instead. The gallery has to touch the
@@ -326,7 +327,7 @@ mm.
 
 | Item | Required or recommended (rule) | Count | Location | Rough cost (vendor) | Recurring cost or effort |
 |---|---|---|---|---|---|
-| **Gallery glazing,** about 6 m × 2.74 m (9 ft), with a staff door; as settled, one rack bay, about 2.67 × 2.14 m of glass (61 ft²) | Recommended (ours). Once it's there, safety glazing is required (IBC §2406.4.3) | 1 wall, about 175 ft² as first proposed, priced so in the bill | the west wall, x -12,900, y -9,124 to -6,457 (rack W's bay 0; round 19) | **$8,000-14,000** as framed interior glass at $45-80/ft² ((snippet): [Doors22](https://doors22.com/how-much-do-glass-office-walls-cost/)). **$26,000-53,000** if it must be fire-rated, at $150-300/ft² ((snippet): [LatestCost](https://latestcost.com/fire-rated-glass-cost-per-square-foot/)) | cleaning |
+| **Gallery glazing,** one rack bay, about 2.67 × 2.14 m of glass (61 ft²) from a 0.6 m sill to 2.74 m (9 ft), with a staff door. First proposed as about 6 m × 2.74 m, door included (175 ft²) | Recommended (ours). Once it's there, safety glazing is required (IBC §2406.4.3) | 1 bay: 61 ft² of glass and a 3 × 7 ft staff door (21 ft², ours), 82 ft² | the west wall, x -12,900, y -9,124 to -6,457 (rack W's bay 0; round 19) | **$3,700-6,600** as framed interior glass at $45-80/ft² ((snippet): [Doors22](https://doors22.com/how-much-do-glass-office-walls-cost/); the page itself, read in round 20, gives $100-300 a linear foot installed instead, about $900-2,600 for the bay's 8.75 ft, so this is on the high side). **$12,300-24,600** if it must be fire-rated, at $150-300/ft² ((snippet): [LatestCost](https://latestcost.com/fire-rated-glass-cost-per-square-foot/)). Round 20: was $8,000-14,000, or $26,000-53,000 rated, for the first proposal's 175 ft² | cleaning |
 | Rack W's shelves taken out across the aisle | Recommended (ours) | 2 bays | x -12,800 to -11,800, y -5,400 to -2,400 | $0, less storage | none |
 | Gallery screen, optional | Recommended (ours) | 1 | the gallery wall | about $400-700 (ours) | none |
 | **Bay stanchions,** black and yellow belts, 10 ft | Recommended: a marked passageway (1910.176(a)) | 6 posts (3 cartons of 2) | the bay's corners and north side | **$357** ([Uline H-3736B/Y](https://www.uline.com/Product/Detail/H-3736B~Y/Crowd-Control/Uline-Black-Crowd-Control-Posts-with-Retractable-Belt-Black-Yellow-10), $119 a carton) | look over monthly |
@@ -349,7 +350,8 @@ mm.
 
 **Totals:**
 - **Up front, without the glazing: about $2,400.** With the optional tablet and screen, up to about $3,800.
-- **The glazing:** $8,000-14,000, or $26,000-53,000 if fire-rated.
+- **The glazing:** about $3,700-6,600 for the bay's glass and the staff door, or $12,300-24,600 if fire-rated (round 20;
+  the first proposal's 175 ft² was $8,000-14,000, or $26,000-53,000).
 - **Per floor group of 8 (ours):** about $6 of covers and $8-16 of coat washing, so **about $15-20.** At one tour a week
   with a floor group, that is about $1,000 a year with the glasses and tape, plus about 60 hours of escort time.
 

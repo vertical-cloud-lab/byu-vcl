@@ -282,12 +282,13 @@ The JSONs are `out/collisions/<clip>_classd.json` and `<clip>_noclassd.json`. Ch
 
 These are #379's units alone. Since round 17 (2026-12-01) one combined bill covers them, #452's and the 17-topic batch,
 de-duplicated: [`../safety/README.md`](../safety/README.md#the-combined-bill). Since round 18 every line of it has a
-price (round 17 left 102 without one). For #318's floor it comes to $620,919 one-time ($450,174-795,397) and $34,773 a
-year ($22,759-46,747) in cash, midpoints, plus staff time priced on its own: $76,236 one-time and $92,932 a year, most of
-it someone on call while the lab runs lights-out. $82,823 and $300 a year of the cash were already in PR #318's bills
-before the batch, this table among them, and $538,096 and $34,473 a year are new. PR #344's building rooms add $20,407
-and $546 a year. The electrical fit-out the batch places (the bay, two transformers, three panelboards) is priced too,
-at $60,244, but stays out of the safety totals.
+price (round 17 left 102 without one). For #318's floor it comes to $615,044 one-time ($445,864-787,957) and $34,773 a
+year ($22,759-46,747) in cash, midpoints, plus staff time priced on its own: $76,236 one-time and $92,932 a year, most
+of it someone on call while the lab runs lights-out. $82,823 and $300 a year of the cash were already in PR #318's bills
+before the batch, this table among them, and $532,221 and $34,473 a year are new. Round 20 repriced the gallery glazing
+for the one rack bay it fills, $5,875 less than round 18's $620,919. PR #344's building rooms add $20,407 and $546 a
+year. The electrical fit-out the batch places (the bay, two transformers, three panelboards) is priced too, at $60,244,
+but stays out of the safety totals.
 
 | Item | Qty | Each | Source |
 | --- | --- | --- | --- |

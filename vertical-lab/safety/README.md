@@ -10,16 +10,17 @@ Eighteen safety PRs were merged into PR #318's branch on 2026-12-01: #483 (eyewa
 - **One unit height:** the docs now use the model's 9.15 m Shuttles ([`out/heights_recheck.md`](out/heights_recheck.md)).
 - **Other PRs:** [`handoffs.md`](handoffs.md) has the text PRs #344, #406, #410 and #331 need. Its `{{...}}` placeholders are filled from this bill ([below](#for-handoffsmd)).
 - **Round 19:** PR #489's clashes on the 3,000 ft² layout's west wall are fixed in [`placements/`](placements/) (exit W south of the grade-level door, the SDS station past it, the gas bank 490 mm north), checked by [`small_layout_check.py`](small_layout_check.py) ([`out/small_3k_check.json`](out/small_3k_check.json)); `visitors.tsv` puts the gallery's glass in rack W's bay 0, as settled below; the roof's hydrogen heads are 5 / 7 / 9 by layout ([hydrogen-detection.md](hydrogen-detection.md) §4); the dock windows are asked for as PR #331's Kardex question 7 asks ([question 4](#for-kardex)). [`handoffs.md`](handoffs.md) opens with a round-19 block for #344, #489 and #331.
+- **Round 20:** the gallery glazing is priced for the glass as settled, one rack bay (61 ft²) and its staff door (21 ft²), at the first proposal's $45-80/ft²: **$5,125 ($3,690-6,560)**, not $11,000 ($8,000-14,000) for 175 ft² ([`price_r20.py`](price_r20.py), line L329 in [`out/bill.json`](out/bill.json); [visitors.md](visitors.md) §8). #318's floor drops by $5,875, to **$615,044 ($445,864-787,957)** one-time; the yearly figure is unchanged. [`handoffs.md`](handoffs.md) opens with a round-20 block for #344 and #410.
 - **The numbers here** come from [`out/bill.json`](out/bill.json) (every merged line, what it merges, the dropped rows and the arithmetic) and [`out/questions.json`](out/questions.json). Their inputs are the helpers' extractions: `out/bill_rows_1.json`, `out/bill_rows_2.json` (456 rows), `out/questions_1.json`, `out/questions_2.json` (198 questions) and `out/overlaps_1.md`, `out/overlaps_2.md`.
 
 **The short totals** (USD, midpoints, with the docs' ranges; *ours* where we did the arithmetic):
 
 | | One-time | Yearly |
 | --- | --- | --- |
-| **#318's floor, all of it** (cash) | **$620,919** ($450,174-795,397) | **$34,773** ($22,759-46,747) |
+| **#318's floor, all of it** (cash) | **$615,044** ($445,864-787,957) | **$34,773** ($22,759-46,747) |
 | of which already in PR #318 before the batch | $82,823 | $300 |
-| of which new with the batch | $538,096 ($367,537-708,587) | $34,473 |
-| of which building work (contractors' estimates) | $179,448 ($119,468-239,429) | $7,717 |
+| of which new with the batch | $532,221 ($363,227-701,147) | $34,473 |
+| of which building work (contractors' estimates) | $173,573 ($115,158-231,989) | $7,717 |
 | Staff time on #318's floor, priced in round 18 at the rates below (not in the cash totals) | $76,236 ($42,671-109,802) | $92,932 ($57,317-128,548) |
 | The electrical fit-out #481 places (the bay, T1 and T2, the panelboards), priced in round 18, not a safety cost: not in the totals | $60,244 ($46,827-73,660) | - |
 | **Needs PR #344's building** (its rooms, at the 6,000 ft² layout) | **$20,407** ($16,701-24,113) | **$546** |
@@ -28,7 +29,7 @@ Eighteen safety PRs were merged into PR #318's branch on 2026-12-01: #483 (eyewa
 
 - "Already in PR #318" is $66,076 priced in #318's bills (the Class D set, the ABC units, the O₂ monitors, two G1902s and their valves, the 23 AirGradients) and $16,748 that #318 listed or drew but never priced (two floor drains and two plumbing runs, #371's two hood-base cabinets, the battery pail; and, priced in round 18, the used-filter can and the O₂ monitors' calibration kit).
 - Round 18 priced the 102 lines round 17 had left without a price ([how, and what they came to](#priced-in-round-18)); none are left unpriced. Cash rose by $136,179 one-time and $8,716 a year. The staff time has its own row, and 3 of the lines, the electrical fit-out, stay outside the totals as round 17 ruled.
-- Ten years of #318's floor, *ours*: $620,919 one-time plus $347,731 of yearly costs, about $968,651 in cash. Staff time adds about $1,005,558 over the ten years, $517,540 of it someone on call round the clock while the lab runs lights-out (L326).
+- Ten years of #318's floor, *ours*: $615,044 one-time plus $347,731 of yearly costs, about $962,776 in cash. Staff time adds about $1,005,558 over the ten years, $517,540 of it someone on call round the clock while the lab runs lights-out (L326).
 
 ## Topics
 
@@ -42,7 +43,7 @@ Each doc's own totals, as it gives them (before de-duplication).
 | respiratory-protection | #472 | #453 | [respiratory-protection.md](respiratory-protection.md) | [tsv](placements/respiratory-protection.tsv) | A respirator program: full faces, half masks, a PAPR, filters, a cabinet at the powder boundary, evaluations and fit tests | $6,300-7,000 | $2,500-4,000 |
 | hand-wash-sinks | #473 | #462 | [hand-wash-sinks.md](hand-wash-sinks.md) | [tsv](placements/hand-wash-sinks.tsv) | Hand-wash sinks S1-S3, each with its own 4 gal heater, touch-free soap and towels | $5,000-11,000 (one sink, 3,000 ft²) | $5-15 a month |
 | lockout-tagout | #474 | #455 | [lockout-tagout.md](lockout-tagout.md) | [tsv](placements/lockout-tagout.tsv) | Energy control: tray UPS switches, an isolation board per Shuttle, lockout valves, two lockout stations, procedures | $19,000-32,000 (two Shuttles) | inspections (staff time) |
-| visitors | #475 | #468 | [visitors.md](visitors.md) | [tsv](placements/visitors.tsv) | A railed viewing bay, a gallery window, a visitor PPE station with reusable coats and conductive shoe covers | $2,400 without the glazing; glazing $8,000-14,000 | about $1,000 |
+| visitors | #475 | #468 | [visitors.md](visitors.md) | [tsv](placements/visitors.tsv) | A railed viewing bay, a gallery window, a visitor PPE station with reusable coats and conductive shoe covers | $2,400 without the glazing; glazing $3,700-6,600 (one bay and the staff door) | about $1,000 |
 | sharps-broken-glass | #476 | #465 | [sharps-broken-glass.md](sharps-broken-glass.md) | [tsv](placements/sharps-broken-glass.tsv) | Broken-glass boxes, blade banks, dropped-vial kits on the B570 posts, cut gloves, coated jars | not totalled (rows: about $6,900) | not totalled |
 | egress-and-emergency-info | #477 | #467 | [egress-and-emergency-info.md](egress-and-emergency-info.md) | [tsv](placements/egress-and-emergency-info.tsv) | Two exits at the aisle's ends, exit signs and emergency lights, pull stations, the fire alarm's lab side, maps, placards, a key box, a phone | $6,000-9,000 plus fire-alarm work at $1-7/ft² | $600-1,800 ($50-150 a month) |
 | fire-blanket-burn-kit | #478 | #463 | [fire-blanket-burn-kit.md](fire-blanket-burn-kit.md) | [tsv](placements/fire-blanket-burn-kit.tsv) | Fire blankets and hydrogel burn kits at the hot stations, a burn-cooling hand spray and burn station, landing plates, hot-work gear | $4,300-5,300 (round 11); $5,400-6,400 with the scale-up | dressings at expiry |
@@ -124,13 +125,13 @@ One line per item, after the merges above; every line and what it merges is in [
 | gas | the bank's brackets, changeovers, 4 panels, excess-flow valve, hand truck, labels, rental; round 18 priced 6 more | - | $14,021 | $14,021 ($11,818-16,224) | - | $871 | $871 ($580-1,161) |
 | electrical and lockout | isolation boards with the disconnects, tray switches, valves, stations, locks, EPOs, e-stops, GFCIs, labels; round 18 priced 5 more | - | $43,518 | $43,518 ($28,340-58,697) | - | $150 | $150 (as given) |
 | egress and emergency information | exit and directional signs, emergency drivers, maps, placards, key box, phone, cameras, UPS, floor tape; round 18 priced 4 more | - | $45,442 | $45,442 ($23,770-67,114) | - | $454 | $454 ($334-574) |
-| visitors | the gallery glazing, stanchions, the PPE station, signs, the beacon | - | $13,388 | $13,388 ($10,388-16,388) | - | $991 | $991 ($783-1,199) |
+| visitors | the gallery glazing, stanchions, the PPE station, signs, the beacon | - | $7,513 | $7,513 ($6,078-8,948) | - | $991 | $991 ($783-1,199) |
 | monitoring and detection | #379's O2 monitors, the 23 AirGradients plus 1, 6 roof and 2 Shuttle H2 heads, controller, alarms, leak sensing, Shuttle 2's O2 sensor; round 18 priced 1 more | $27,050 | $42,984 | $70,034 ($59,655-84,213) | - | $2,152 | $2,152 (as given) |
 | grounding and static | 6 bond plates, 7 ground bars, straps, clamps, lift shoes, 8 tray strips, meters, liners; round 18 priced 3 more | - | $27,784 | $27,784 ($20,331-35,236) | $300 | - | $300 (as given) |
 | exhaust | tray enclosures and canopies, monitors, ports, 10 duct docks, downcomers, headers, the wet collector and fans, H2 roof fans and Shuttle vents, the hood monitor; round 18 priced 7 more | - | $184,867 | $184,867 ($114,356-255,378) | - | $2,878 | $2,878 ($2,070-3,686) |
 | working at height | harnesses, lanyards, drop zone, hard hats, tethers, gear cabinet, lift rental; round 18 priced 1 more | - | $1,867 | $1,867 ($1,847-1,887) | - | $3,098 | $3,098 ($1,862-4,334) |
 | programmes | the CIH baseline and sampling, arc-flash study, training, medical, hood tests, H2 calibration, SDS service; round 18 priced 60 more | $445 | $65,471 | $65,916 ($44,420-87,412) | - | $15,006 | $15,006 ($8,054-21,958) |
-| **#318's floor** |  | **$82,823** | **$538,096** | **$620,919** ($450,174-795,397) | **$300** | **$34,473** | **$34,773** ($22,759-46,747) |
+| **#318's floor** |  | **$82,823** | **$532,221** | **$615,044** ($445,864-787,957) | **$300** | **$34,473** | **$34,773** ($22,759-46,747) |
 | **Needs PR #344's building** | S2 fitted out, the break room's fridge, the powder room's balance enclosure, AirGradients, footwear tester, respirator cabinet and signs, the respirator wash station and fit-test kit, the lift bay, the plant room's placard and bollards, the powder room's alarm device | - | **$20,407** | **$20,407** ($16,701-24,113) | - | **$546** | **$546** |
 
 - **Notes on "in #318":** of its $82,294, $16,218 was never priced in #318's bills: the two floor drains and plumbing runs (#483's estimates, $11,000), #371's hood-base cabinets (#482's, $4,993) and the battery pail (#481's CellSafe, $225). The two G1902 mixing valves are at #483's $1,073.04 each; `notes/safety.md` had them at $994. The yearly $300 is #485's conductive liners, which the vacuum SOP already used. #318's 23 AirGradients are in #318, but their $2,000 a year of replacements is new (#487).
@@ -161,7 +162,8 @@ One line per item, after the merges above; every line and what it merges is in [
 | less rows moved to PR #344's line, as extracted | -$11,083 | |
 | plus 23 count changes on #318's floor (below) | $13,702 | -$302 |
 | plus 99 of the 102 lines round 17 left unpriced, priced in round 18 (cash; the staff time and the 3 fit-out lines apart) | $136,179 | $8,716 |
-| **= #318's floor** | **$620,919** | **$34,773** |
+| plus the gallery glazing repriced in round 20: one rack bay of glass and the staff door, 82 ft², not the first proposal's 175 ft² | -$5,875 |  |
+| **= #318's floor** | **$615,044** | **$34,773** |
 | PR #344's line: the moved rows at its counts ($12,313) plus lines built from the rows' unit prices for its rooms ($8,094) | $20,407 | $546 |
 
 **Dropped** ($7,415 one-time, $6,515 a year):
@@ -258,7 +260,7 @@ One line per item, after the merges above; every line and what it merges is in [
 | O001 | Static-dissipative seamless epoxy floor with a copper grounding grid u (#485) | 1400 | $14,500 ($8,000-21,000) | - | decision 11: the ESD floor is a building finish, listed as an option with its range; nothing if the bare slab measures u |
 | O002 | Gallery screen (optional): the dashboard and the VLMs' stream cameras (#475) | 1 | $550 ($400-700) | - | #475 calls the gallery screen optional |
 
-Also conditional: fire-rated gallery glazing, if the west wall is a fire barrier ($26,000-53,000 instead of the $8,000-14,000 in the bill; #475's question 1), and a second cryogen PPE set with the ICP-MS station ($632, #483).
+Also conditional: fire-rated gallery glazing, if the west wall is a fire barrier ($12,300-24,600 instead of the $3,690-6,560 in the bill; #475's question 1), and a second cryogen PPE set with the ICP-MS station ($632, #483).
 
 ### Priced in round 18
 
@@ -372,7 +374,7 @@ The 198 questions in `out/questions_1.json` and `out/questions_2.json`, merged b
 11. Robots and the alarm: is a 3.0 m aisle shared by robots acceptable as an exit route if they never stop in it and leave it on alarm? Robots in the fire-alarm sequence, or simply stopped? Pull stations (not required, as read) that also trigger the robots' and Shuttles' safe states? Should an alarm return a presented tray and close the shutter, or freeze everything, and does it change when the column's own detection or suppression trips? *(#477. Also for: Kardex.)*
 12. Battery emergency lighting or generator-fed (NEC 700), and must the alarm switch lights on where occupancy sensors control them? Does IFC 403-405 require a written fire safety and evacuation plan or drills? Which dispatch centre serves the address, and what 10-digit number should a remote caller use? With a standby generator, what labelling at panels fed through the transfer switch, and may lockout be downstream of it? *(#477, #474.)*
 13. If the powder room (PR #344) is H-2 or H-3: two exit access doors for 1,008 ft²? Does 5004.9's emergency alarm apply, and does a pull station meet it? May visitors enter it, and does the bay count toward its occupant load? How close to its door may a sink and its splash be, and may the sink's pipes run in its wall? *(#477, #475, #473.)*
-14. The gallery (its glazing now in rack W's bay 0): is the west wall a fire barrier, so the glazing must be fire-rated ($26,000-53,000 instead of $8,000-14,000), and how large may it be? Is its occupant load standing space or part of the offices, how many exits, and does it stay Group B? *(#475.)*
+14. The gallery (its glazing now in rack W's bay 0): is the west wall a fire barrier, so the glazing must be fire-rated ($12,300-24,600 instead of $3,690-6,560), and how large may it be? Is its occupant load standing space or part of the offices, how many exits, and does it stay Group B? *(#475.)*
 15. Dust collection: are the tray enclosures and their 2 in branches a dust collection system under IFC 2203 and NFPA 484, with velocity and cleanout rules inside the VLM? A wet collector listed for aluminium indoors, or outside (the bill has it outside), and which listing? If indoors, what venting, hydrogen detection and return-air monitoring? Do a recirculating HEPA balance enclosure or the ductless hood on tray M count as indoor dry collectors? Does the dock's face seal and sliding joint fall under the 18 in flexible-hose rule? May the fume system carry the furnace vent, resin, IPA and flux together, and how high its stack? Does the powder fan need standby power if the lab is F-1 with control areas? *(#480, #471, #487. Also for: EHS, fire-protection engineer.)*
 16. May a dust alarm (the AirGradients) stay a process alarm on the dashboard, or must any dust signal reach the fire alarm panel? May an unlisted monitor stand beside a classified area? *(#487. Also for: EHS.)*
 17. Hot work in a powder building: allowed at all, and on what terms (how clean, how far the powder goes, the collector and the Shuttles' suppression)? How far beyond 35 ft above and around the 30 ft Shuttles, and must powder trays leave a unit first? Are the induction melt, the 650 °C furnace and quench, and the printers process equipment outside NFPA 51B? For a melt breach, a dry-sand tray under the chamber door, and are the rePowder's bonded floor plates an acceptable surface for molten metal? *(#478. Also for: EHS.)*
@@ -415,7 +417,7 @@ From the docs' text; no topic's question list names Stäubli.
 
 | Placeholder | Figure |
 | --- | --- |
-| `{SAFETY_ONE_TIME_USD}` | $620,919 ($450,174-795,397), #318's floor, de-duplicated, cash. Of it $82,823 was already in PR #318. Round 18: plus $76,236 ($42,671-109,802) of staff time |
+| `{SAFETY_ONE_TIME_USD}` | $615,044 ($445,864-787,957), #318's floor, de-duplicated, cash. Of it $82,823 was already in PR #318. Round 18: plus $76,236 ($42,671-109,802) of staff time |
 | `{SAFETY_YEARLY_USD}` | $34,773 ($22,759-46,747) a year, cash. Round 18: plus $92,932 ($57,317-128,548) a year of staff time |
 | `{SAFETY_VLM_ONLY_ONE_TIME_USD}` | $106,092 ($72,284-139,900): the duct docks, ports, downcomers and enclosure monitors, tray switches and isolation boards with their status I/O, the Shuttles' H2 heads, leak sensors, valves and vents, Shuttle 2's O₂ sensor, the hose loops, tray and lift grounding, work-at-height gear and training, and the 12 tray AirGradients |
 | `{SAFETY_VLM_ONLY_YEARLY_USD}` | $3,318 ($2,818-3,818) a year: the lift rental, MEWP refreshers, 12 tray AirGradients' replacements |

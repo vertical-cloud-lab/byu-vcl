@@ -5,22 +5,23 @@
   "in_pr318_before_batch": "'priced': in PR #318's bills before the batch (notes/safety.md, round14_a_bom.json); 'unpriced': in PR #318's scene or notes before the batch but never priced there (priced now by a batch doc); false: new with the batch",
   "where": "'318': on #318's floor, or building work and programmes #318's floor needs; '344': needs a room only PR #344's buildings have (counted at the 6,000 ft\u00b2 layout); conditional and option lines are outside every total",
   "unpriced": "a line with no price is counted as unpriced, not as zero, and listed under 'unpriced'",
-  "round_18": "the 102 lines round 17 left unpriced are priced from out/pricing_r18.json (midpoint of each line's low and high, as the others); cost_kind cash, staff or mixed; staff time (in-house hours at $59.84-77.54 an hour for in-house safety and administrative time) is in totals.pr318_floor_staff, not in the cash totals; urls: the pages the figures are on"
+  "round_18": "the 102 lines round 17 left unpriced are priced from out/pricing_r18.json (midpoint of each line's low and high, as the others); cost_kind cash, staff or mixed; staff time (in-house hours at $59.84-77.54 an hour for in-house safety and administrative time) is in totals.pr318_floor_staff, not in the cash totals; urls: the pages the figures are on",
+  "round_20": "L329, the gallery glazing, repriced for one rack bay of glass and its staff door (price_r20.py); the totals recomputed from round 17's as round 18 did"
  },
  "totals": {
   "pr318_floor": {
-   "one_time_usd": 620919.21,
-   "one_time_lo": 450174.0,
-   "one_time_hi": 795396.54,
+   "one_time_usd": 615044.21,
+   "one_time_lo": 445864.0,
+   "one_time_hi": 787956.54,
    "yearly_usd": 34773.14,
    "yearly_lo": 22759.24,
    "yearly_hi": 46747.4,
    "one_time_in_pr318": 82823.08,
    "one_time_in_pr318_priced_there": 66075.58,
    "one_time_in_pr318_unpriced_there": 16747.5,
-   "one_time_new": 538096.13,
-   "one_time_new_lo": 367537.42,
-   "one_time_new_hi": 708586.96,
+   "one_time_new": 532221.13,
+   "one_time_new_lo": 363227.42,
+   "one_time_new_hi": 701146.96,
    "yearly_in_pr318": 300.0,
    "yearly_new": 34473.14
   },
@@ -33,9 +34,9 @@
    "yearly_hi": 128547.51
   },
   "pr318_floor_building_work_part": {
-   "one_time_usd": 179448.39,
-   "one_time_lo": 119467.61,
-   "one_time_hi": 239429.15,
+   "one_time_usd": 173573.39,
+   "one_time_lo": 115157.61,
+   "one_time_hi": 231989.15,
    "yearly_usd": 7716.98,
    "yearly_lo": 5133.18,
    "yearly_hi": 10300.78
@@ -412,17 +413,17 @@
     "priced_r18": 3
    },
    "visitors": {
-    "one_time_usd": 13388.0,
-    "one_time_lo": 10388.0,
-    "one_time_hi": 16388.0,
+    "one_time_usd": 7513.0,
+    "one_time_lo": 6078.0,
+    "one_time_hi": 8948.0,
     "yearly_usd": 991.0,
     "yearly_lo": 783.0,
     "yearly_hi": 1199.0,
     "one_time_in_pr318": 0.0,
     "one_time_in_pr318_unpriced_there": 0.0,
-    "one_time_new": 13388.0,
-    "one_time_new_lo": 10388.0,
-    "one_time_new_hi": 16388.0,
+    "one_time_new": 7513.0,
+    "one_time_new_lo": 6078.0,
+    "one_time_new_hi": 8948.0,
     "yearly_in_pr318": 0,
     "yearly_new": 991.0,
     "staff": {
@@ -484,11 +485,11 @@
    "lines": 23
   },
   "equals_pr318_floor": {
-   "one_time_usd": 620919.21,
+   "one_time_usd": 615044.21,
    "yearly_usd": 34773.14
   },
   "pr318_floor_from_the_lines": {
-   "one_time_usd": 620919.21,
+   "one_time_usd": 615044.21,
    "yearly_usd": 34773.14
   },
   "pr344_note": "moved to PR #344 includes the second of #485's two footwear testers (row a276, $510.86), whose first is dropped as a duplicate",
@@ -506,6 +507,15 @@
    "staff_one_time_usd": 76236.43,
    "staff_yearly_usd": 92932.11,
    "note": "cash; staff time apart (totals.pr318_floor_staff)"
+  },
+  "plus_repriced_in_round_20": {
+   "lines": 1,
+   "line": "L329",
+   "one_time_usd": -5875.0,
+   "one_time_lo": -4310.0,
+   "one_time_hi": -7440.0,
+   "yearly_usd": 0.0,
+   "note": "the gallery glazing: one rack bay of glass and the staff door (82 ft\u00b2) instead of the first proposal's 175 ft\u00b2 wall"
   }
  },
  "count_changes": [
@@ -1213,9 +1223,9 @@
  "handoff_placeholders": {
   "note": "For safety/handoffs.md's {{...}} placeholders (ours). The floor-area ones are not a bill figure.",
   "SAFETY_ONE_TIME_USD": {
-   "mid": 620919.21,
-   "lo": 450174.0,
-   "hi": 795396.54
+   "mid": 615044.21,
+   "lo": 445864.0,
+   "hi": 787956.54
   },
   "SAFETY_YEARLY_USD": {
    "mid": 34773.14,
@@ -12847,27 +12857,41 @@
    "prs": [
     "#475"
    ],
-   "item": "Gallery glazing, about 6 m \u00d7 2.74 m (9 ft), with a staff door",
+   "item": "Gallery glazing, one rack bay: about 2.67 \u00d7 2.14 m of glass (61 ft\u00b2), framed, with a staff door",
    "key": "gallery-glazing",
    "group": "visitors",
    "scope": "building",
    "where": "318",
    "count": 1,
-   "unit_usd": null,
-   "one_time_usd": 11000.0,
-   "one_time_lo": 8000.0,
-   "one_time_hi": 14000.0,
+   "unit_usd": 5125.0,
+   "one_time_usd": 5125.0,
+   "one_time_lo": 3690.0,
+   "one_time_hi": 6560.0,
    "yearly_usd": null,
    "yearly_lo": null,
    "yearly_hi": null,
    "in_pr318_before_batch": false,
    "yearly_in_pr318": false,
-   "price_basis": "snippet",
+   "price_basis": "round 20: snippet, $45-80/ft\u00b2 framed interior glass (Doors22), as the first proposal: 61 ft\u00b2 of glass and a 3 x 7 ft staff door (21 ft\u00b2), 82 ft\u00b2",
    "settled": "moved to rack W's bay 0 (decision 1); #475 itself says none at 3,000 ft\u00b2",
-   "note": "",
+   "note": "Round 20: repriced from the first proposal's 6 m x 2.74 m wall, door included (about 175 ft\u00b2, $8,000-14,000), for the glass as settled in rack W's bay 0 (placements/visitors.tsv). The glass alone is $2,745-4,880. Fire-rated, if the west wall is a fire barrier: $12,300-24,600 at $150-300/ft\u00b2 (not in the totals). Doors22's page itself, read 2026-12-02, gives $100-300 a linear foot installed instead (about $900-2,600 for the bay's 8.75 ft), so the rate is on the high side.",
    "src": "vertical-lab/safety/visitors.md \u00a78 What it costs, item by item",
    "vlm_only": false,
-   "id": "L329"
+   "id": "L329",
+   "before_r20": {
+    "item": "Gallery glazing, about 6 m \u00d7 2.74 m (9 ft), with a staff door",
+    "one_time_usd": 11000.0,
+    "one_time_lo": 8000.0,
+    "one_time_hi": 14000.0,
+    "unit_usd": null,
+    "price_basis": "snippet",
+    "note": ""
+   },
+   "urls": [
+    "https://doors22.com/how-much-do-glass-office-walls-cost/",
+    "https://latestcost.com/fire-rated-glass-cost-per-square-foot/"
+   ],
+   "repriced_r20": true
   },
   {
    "rows": [
@@ -17233,5 +17257,525 @@
    }
   },
   "unpriced_lines": 102
+ },
+ "before_r20": {
+  "totals": {
+   "pr318_floor": {
+    "one_time_usd": 620919.21,
+    "one_time_lo": 450174.0,
+    "one_time_hi": 795396.54,
+    "yearly_usd": 34773.14,
+    "yearly_lo": 22759.24,
+    "yearly_hi": 46747.4,
+    "one_time_in_pr318": 82823.08,
+    "one_time_in_pr318_priced_there": 66075.58,
+    "one_time_in_pr318_unpriced_there": 16747.5,
+    "one_time_new": 538096.13,
+    "one_time_new_lo": 367537.42,
+    "one_time_new_hi": 708586.96,
+    "yearly_in_pr318": 300.0,
+    "yearly_new": 34473.14
+   },
+   "pr318_floor_staff": {
+    "one_time_usd": 76236.43,
+    "one_time_lo": 42670.57,
+    "one_time_hi": 109802.31,
+    "yearly_usd": 92932.11,
+    "yearly_lo": 57316.71,
+    "yearly_hi": 128547.51
+   },
+   "pr318_floor_building_work_part": {
+    "one_time_usd": 179448.39,
+    "one_time_lo": 119467.61,
+    "one_time_hi": 239429.15,
+    "yearly_usd": 7716.98,
+    "yearly_lo": 5133.18,
+    "yearly_hi": 10300.78
+   },
+   "pr344_building": {
+    "one_time_usd": 20406.86,
+    "one_time_lo": 16700.86,
+    "one_time_hi": 24112.86,
+    "yearly_usd": 546.34,
+    "yearly_lo": 255.34,
+    "yearly_hi": 837.34
+   },
+   "electrical_fitout_not_safety": {
+    "one_time_usd": 60243.5,
+    "one_time_lo": 46827.0,
+    "one_time_hi": 73660.0,
+    "yearly_usd": 0.0,
+    "yearly_lo": 0.0,
+    "yearly_hi": 0.0
+   },
+   "conditional": {
+    "one_time_usd": 21596.17,
+    "one_time_lo": 19517.67,
+    "one_time_hi": 23674.67,
+    "yearly_usd": 1110.0,
+    "yearly_lo": 810.0,
+    "yearly_hi": 1410.0
+   },
+   "options": {
+    "one_time_usd": 15050.0,
+    "one_time_lo": 8400.0,
+    "one_time_hi": 21700.0,
+    "yearly_usd": 0.0,
+    "yearly_lo": 0.0,
+    "yearly_hi": 0.0
+   },
+   "by_group": {
+    "water and first aid": {
+     "one_time_usd": 61287.77,
+     "one_time_lo": 54693.27,
+     "one_time_hi": 67882.27,
+     "yearly_usd": 925.79,
+     "yearly_lo": 304.0,
+     "yearly_hi": 1507.79,
+     "one_time_in_pr318": 15081.58,
+     "one_time_in_pr318_unpriced_there": 11000.0,
+     "one_time_new": 46206.19,
+     "one_time_new_lo": 39611.69,
+     "one_time_new_hi": 52800.69,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 925.79,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 33,
+     "unpriced_lines": 0,
+     "priced_r18": 0
+    },
+    "programmes": {
+     "one_time_usd": 65916.0,
+     "one_time_lo": 44420.0,
+     "one_time_hi": 87412.0,
+     "yearly_usd": 15005.67,
+     "yearly_lo": 8053.67,
+     "yearly_hi": 21957.67,
+     "one_time_in_pr318": 445.0,
+     "one_time_in_pr318_unpriced_there": 445.0,
+     "one_time_new": 65471.0,
+     "one_time_new_lo": 44155.0,
+     "one_time_new_hi": 86787.0,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 15005.67,
+     "staff": {
+      "one_time_usd": 64946.0,
+      "one_time_lo": 35216.0,
+      "one_time_hi": 94676.0,
+      "yearly_usd": 91237.5,
+      "yearly_lo": 56184.0,
+      "yearly_hi": 126291.0
+     },
+     "lines": 78,
+     "unpriced_lines": 0,
+     "priced_r18": 60
+    },
+    "electrical and lockout": {
+     "one_time_usd": 43518.47,
+     "one_time_lo": 28339.99,
+     "one_time_hi": 58696.94,
+     "yearly_usd": 150.0,
+     "yearly_lo": 150.0,
+     "yearly_hi": 150.0,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 43518.47,
+     "one_time_new_lo": 28339.99,
+     "one_time_new_hi": 58696.94,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 150.0,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 36,
+     "unpriced_lines": 0,
+     "priced_r18": 5
+    },
+    "fire": {
+     "one_time_usd": 52281.57,
+     "one_time_lo": 43035.57,
+     "one_time_hi": 61527.57,
+     "yearly_usd": 1542.0,
+     "yearly_lo": 632.0,
+     "yearly_hi": 2452.0,
+     "one_time_in_pr318": 35169.0,
+     "one_time_in_pr318_unpriced_there": 225.0,
+     "one_time_new": 17112.57,
+     "one_time_new_lo": 7866.57,
+     "one_time_new_hi": 26358.57,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 1542.0,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 19,
+     "unpriced_lines": 0,
+     "priced_r18": 2
+    },
+    "monitoring and detection": {
+     "one_time_usd": 70034.0,
+     "one_time_lo": 59655.0,
+     "one_time_hi": 84213.0,
+     "yearly_usd": 2151.67,
+     "yearly_lo": 2151.67,
+     "yearly_hi": 2151.67,
+     "one_time_in_pr318": 27050.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 42984.0,
+     "one_time_new_lo": 32605.0,
+     "one_time_new_hi": 53363.0,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 2151.67,
+     "staff": {
+      "one_time_usd": 2497.32,
+      "one_time_lo": 1427.04,
+      "one_time_hi": 3567.6,
+      "yearly_usd": 1159.47,
+      "yearly_lo": 775.95,
+      "yearly_hi": 1542.99
+     },
+     "lines": 15,
+     "unpriced_lines": 0,
+     "priced_r18": 1
+    },
+    "chemical storage and spills": {
+     "one_time_usd": 17440.67,
+     "one_time_lo": 17005.54,
+     "one_time_hi": 17875.81,
+     "yearly_usd": 327.78,
+     "yearly_lo": 227.78,
+     "yearly_hi": 427.78,
+     "one_time_in_pr318": 4993.0,
+     "one_time_in_pr318_unpriced_there": 4993.0,
+     "one_time_new": 12447.67,
+     "one_time_new_lo": 12012.54,
+     "one_time_new_hi": 12882.81,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 327.78,
+     "staff": {
+      "one_time_usd": 253.96,
+      "one_time_lo": 96.93,
+      "one_time_hi": 411.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 34,
+     "unpriced_lines": 0,
+     "priced_r18": 4
+    },
+    "egress and emergency information": {
+     "one_time_usd": 45442.5,
+     "one_time_lo": 23770.5,
+     "one_time_hi": 67114.5,
+     "yearly_usd": 454.0,
+     "yearly_lo": 334.0,
+     "yearly_hi": 574.0,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 45442.5,
+     "one_time_new_lo": 23770.5,
+     "one_time_new_hi": 67114.5,
+     "yearly_in_pr318": 0,
+     "yearly_new": 454.0,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 25,
+     "unpriced_lines": 0,
+     "priced_r18": 4
+    },
+    "PPE, gowning and respiratory": {
+     "one_time_usd": 15964.15,
+     "one_time_lo": 14650.45,
+     "one_time_hi": 17210.01,
+     "yearly_usd": 5784.42,
+     "yearly_lo": 5122.0,
+     "yearly_hi": 6447.0,
+     "one_time_in_pr318": 84.5,
+     "one_time_in_pr318_unpriced_there": 84.5,
+     "one_time_new": 15879.65,
+     "one_time_new_lo": 14572.45,
+     "one_time_new_hi": 17119.01,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 5784.42,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 42,
+     "unpriced_lines": 0,
+     "priced_r18": 3
+    },
+    "exhaust": {
+     "one_time_usd": 184867.0,
+     "one_time_lo": 114356.5,
+     "one_time_hi": 255377.5,
+     "yearly_usd": 2877.98,
+     "yearly_lo": 2070.0,
+     "yearly_hi": 3685.95,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 184867.0,
+     "one_time_new_lo": 114356.5,
+     "one_time_new_hi": 255377.5,
+     "yearly_in_pr318": 0,
+     "yearly_new": 2877.98,
+     "staff": {
+      "one_time_usd": 5351.4,
+      "one_time_lo": 3567.6,
+      "one_time_hi": 7135.2,
+      "yearly_usd": 535.14,
+      "yearly_lo": 356.76,
+      "yearly_hi": 713.52
+     },
+     "lines": 23,
+     "unpriced_lines": 0,
+     "priced_r18": 7
+    },
+    "gas": {
+     "one_time_usd": 14021.05,
+     "one_time_lo": 11818.24,
+     "one_time_hi": 16223.83,
+     "yearly_usd": 870.69,
+     "yearly_lo": 580.44,
+     "yearly_hi": 1160.94,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 14021.05,
+     "one_time_new_lo": 11818.24,
+     "one_time_new_hi": 16223.83,
+     "yearly_in_pr318": 0,
+     "yearly_new": 870.69,
+     "staff": {
+      "one_time_usd": 333.81,
+      "one_time_lo": 222.54,
+      "one_time_hi": 445.08,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 22,
+     "unpriced_lines": 0,
+     "priced_r18": 6
+    },
+    "working at height": {
+     "one_time_usd": 1866.56,
+     "one_time_lo": 1846.56,
+     "one_time_hi": 1886.56,
+     "yearly_usd": 3098.2,
+     "yearly_lo": 1862.4,
+     "yearly_hi": 4334.0,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 1866.56,
+     "one_time_new_lo": 1846.56,
+     "one_time_new_hi": 1886.56,
+     "yearly_in_pr318": 0.0,
+     "yearly_new": 3098.2,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 10,
+     "unpriced_lines": 0,
+     "priced_r18": 1
+    },
+    "grounding and static": {
+     "one_time_usd": 27783.73,
+     "one_time_lo": 20331.16,
+     "one_time_hi": 35236.28,
+     "yearly_usd": 300.0,
+     "yearly_lo": 300.0,
+     "yearly_hi": 300.0,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 27783.73,
+     "one_time_new_lo": 20331.16,
+     "one_time_new_hi": 35236.28,
+     "yearly_in_pr318": 300,
+     "yearly_new": 0.0,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 16,
+     "unpriced_lines": 0,
+     "priced_r18": 3
+    },
+    "sharps": {
+     "one_time_usd": 7107.74,
+     "one_time_lo": 5863.22,
+     "one_time_hi": 8352.27,
+     "yearly_usd": 293.94,
+     "yearly_lo": 188.28,
+     "yearly_hi": 399.6,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 7107.74,
+     "one_time_new_lo": 5863.22,
+     "one_time_new_hi": 8352.27,
+     "yearly_in_pr318": 0,
+     "yearly_new": 293.94,
+     "staff": {
+      "one_time_usd": 2853.94,
+      "one_time_lo": 2140.46,
+      "one_time_hi": 3567.43,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 14,
+     "unpriced_lines": 0,
+     "priced_r18": 3
+    },
+    "visitors": {
+     "one_time_usd": 13388.0,
+     "one_time_lo": 10388.0,
+     "one_time_hi": 16388.0,
+     "yearly_usd": 991.0,
+     "yearly_lo": 783.0,
+     "yearly_hi": 1199.0,
+     "one_time_in_pr318": 0.0,
+     "one_time_in_pr318_unpriced_there": 0.0,
+     "one_time_new": 13388.0,
+     "one_time_new_lo": 10388.0,
+     "one_time_new_hi": 16388.0,
+     "yearly_in_pr318": 0,
+     "yearly_new": 991.0,
+     "staff": {
+      "one_time_usd": 0.0,
+      "one_time_lo": 0.0,
+      "one_time_hi": 0.0,
+      "yearly_usd": 0.0,
+      "yearly_lo": 0.0,
+      "yearly_hi": 0.0
+     },
+     "lines": 18,
+     "unpriced_lines": 0,
+     "priced_r18": 0
+    }
+   },
+   "priced_r18": {
+    "lines": 99,
+    "cash": {
+     "one_time_usd": 136179.33,
+     "one_time_lo": 75917.5,
+     "one_time_hi": 196441.13,
+     "yearly_usd": 8715.87,
+     "yearly_lo": 3777.84,
+     "yearly_hi": 13653.89
+    },
+    "staff": {
+     "one_time_usd": 76236.43,
+     "one_time_lo": 42670.57,
+     "one_time_hi": 109802.31,
+     "yearly_usd": 92932.11,
+     "yearly_lo": 57316.71,
+     "yearly_hi": 128547.51
+    }
+   }
+  },
+  "handoff_placeholders": {
+   "note": "For safety/handoffs.md's {{...}} placeholders (ours). The floor-area ones are not a bill figure.",
+   "SAFETY_ONE_TIME_USD": {
+    "mid": 620919.21,
+    "lo": 450174.0,
+    "hi": 795396.54
+   },
+   "SAFETY_YEARLY_USD": {
+    "mid": 34773.14,
+    "lo": 22759.24,
+    "hi": 46747.4
+   },
+   "SAFETY_VLM_ONLY_ONE_TIME_USD": {
+    "mid": 106091.96,
+    "lo": 72283.96,
+    "hi": 139899.96,
+    "lines": [
+     "L132",
+     "L133",
+     "L136",
+     "L138",
+     "L160",
+     "L162",
+     "L163",
+     "L164",
+     "L165",
+     "L166",
+     "L167",
+     "L168",
+     "L169",
+     "L170",
+     "L213",
+     "L215",
+     "L235",
+     "L239",
+     "L240",
+     "L269",
+     "L274",
+     "L275",
+     "L278",
+     "L316",
+     "L393",
+     "L394",
+     "L395",
+     "L396",
+     "L397",
+     "L351 (12 tray AirGradients of 23, $2,760)"
+    ]
+   },
+   "SAFETY_VLM_ONLY_YEARLY_USD": {
+    "mid": 3318.48,
+    "lo": 2818.48,
+    "hi": 3818.48
+   },
+   "SAFETY_STAFF_ONE_TIME_USD": {
+    "mid": 76236.43,
+    "lo": 42670.57,
+    "hi": 109802.31,
+    "note": "round 18: staff time, priced at out/pricing_r18.json's rate; not in SAFETY_ONE_TIME_USD"
+   },
+   "SAFETY_STAFF_YEARLY_USD": {
+    "mid": 92932.11,
+    "lo": 57316.71,
+    "hi": 128547.51,
+    "note": "round 18: staff time a year; not in SAFETY_YEARLY_USD"
+   }
+  }
  }
 }
