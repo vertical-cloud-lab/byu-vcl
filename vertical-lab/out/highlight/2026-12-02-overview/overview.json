@@ -1,0 +1,335 @@
+{
+ "name": "vertical_lab_overview_2026-12-02",
+ "edition": "2026-12-02-overview",
+ "seconds": 80.7,
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "built": "2026-12-02T23:28:11Z",
+ "source": {
+  "video": "https://www.youtube.com/watch?v=IGm5YZ55c0I",
+  "itag": "232",
+  "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 19)",
+  "length": "1:32:55",
+  "pr": 318
+ },
+ "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/390 (2026-12-02)",
+ "supersedes": "out/highlight/2026-11-30-overview/overview.json (round 16, https://www.youtube.com/watch?v=Wv_pjhXhscs)",
+ "checks": "check/framecheck.json (each shot against round 16's), check/samecheck.json (against round 18's)",
+ "mp4_sha256": "874d80ec175b3964678c13046f5ba705ab03cde2754e5758c8a5b9cd3a6ba921",
+ "mp4_bytes": 16325214,
+ "chapters": [
+  {
+   "stamp": "0:00",
+   "chapter": "The vertical cloud lab and its safety layout",
+   "seconds": 16
+  },
+  {
+   "stamp": "0:16",
+   "chapter": "Charge and atomize",
+   "seconds": 12
+  },
+  {
+   "stamp": "0:28",
+   "chapter": "Sieve and print",
+   "seconds": 11
+  },
+  {
+   "stamp": "0:39",
+   "chapter": "Powder checks, machining and tensile",
+   "seconds": 13
+  },
+  {
+   "stamp": "0:52",
+   "chapter": "Sample prep and characterization",
+   "seconds": 13
+  },
+  {
+   "stamp": "1:05",
+   "chapter": "The whole lab at speed",
+   "seconds": 15
+  }
+ ],
+ "parts": [
+  {
+   "part": "lab",
+   "title": "The vertical cloud lab",
+   "caption": "A 3-D design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases",
+   "start_s": 0.0,
+   "seconds": 10.8,
+   "chapter": "The vertical cloud lab and its safety layout",
+   "src_s": [
+    155.6,
+    166.4
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=155",
+   "round18_s": [
+    155.6,
+    166.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     155.6,
+     166.4
+    ],
+    "still_src_s": 165.6
+   },
+   "still": "stills/01_lab.png",
+   "still_src_s": 165.6
+  },
+  {
+   "part": "safety",
+   "title": "Safety",
+   "caption": "exits, gas cylinders, extinguishers and chemical cabinets, placed around the floor",
+   "start_s": 10.3,
+   "seconds": 6.5,
+   "src_s": [
+    584.5,
+    591.0
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=584",
+   "round18_s": [
+    584.5,
+    591.0
+   ],
+   "still": "stills/02_safety.png",
+   "still_src_s": 588.0
+  },
+  {
+   "part": "charge",
+   "title": "Charge",
+   "caption": "powder doser, balance and vacuum press",
+   "start_s": 16.3,
+   "seconds": 7.2,
+   "chapter": "Charge and atomize",
+   "src_s": [
+    1273.2,
+    1280.4
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=1273",
+   "round18_s": [
+    1273.2,
+    1280.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     1165.8,
+     1173.0
+    ],
+    "still_src_s": 1168.0
+   },
+   "still": "stills/03_charge.png",
+   "still_src_s": 1275.4
+  },
+  {
+   "part": "atomize",
+   "title": "Atomize",
+   "caption": "ultrasonic atomizer",
+   "start_s": 23.0,
+   "seconds": 5.5,
+   "src_s": [
+    1827.55,
+    1833.05
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=1827",
+   "round18_s": [
+    1827.55,
+    1833.05
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     1720.15,
+     1725.65
+    ],
+    "still_src_s": 1724.0
+   },
+   "still": "stills/04_atomize.png",
+   "still_src_s": 1831.4
+  },
+  {
+   "part": "sieve",
+   "title": "Sieve and print",
+   "caption": "sieve shaker",
+   "start_s": 28.0,
+   "seconds": 5.0,
+   "chapter": "Sieve and print",
+   "src_s": [
+    2969.0333,
+    2974.0333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=2969",
+   "round18_s": [
+    2968.4,
+    2973.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     2861.0,
+     2866.0
+    ],
+    "still_src_s": 2865.0
+   },
+   "still": "stills/05_sieve.png",
+   "still_src_s": 2973.0333
+  },
+  {
+   "part": "print",
+   "title": "Sieve and print",
+   "caption": "laser powder-bed printer",
+   "start_s": 32.5,
+   "seconds": 7.0,
+   "src_s": [
+    3156.5333,
+    3163.5333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=3156",
+   "round18_s": [
+    3155.9,
+    3162.9
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     3048.5,
+     3054.5
+    ],
+    "still_src_s": 3052.0
+   },
+   "still": "stills/06_print.png",
+   "still_src_s": 3160.0333
+  },
+  {
+   "part": "powder",
+   "title": "Powder checks",
+   "caption": "X-ray diffraction",
+   "start_s": 39.0,
+   "seconds": 7.0,
+   "chapter": "Powder checks, machining and tensile",
+   "src_s": [
+    3252.0333,
+    3259.0333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=3252",
+   "round18_s": [
+    3251.4,
+    3258.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     3144.0,
+     3151.0
+    ],
+    "still_src_s": 3145.0
+   },
+   "still": "stills/07_powder.png",
+   "still_src_s": 3253.0333
+  },
+  {
+   "part": "tensile",
+   "title": "Machining and tensile",
+   "caption": "tensile tester and its heated chamber",
+   "start_s": 45.5,
+   "seconds": 7.0,
+   "src_s": [
+    3713.5333,
+    3720.5333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=3713",
+   "round18_s": [
+    3712.9,
+    3719.9
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     3605.5,
+     3612.5
+    ],
+    "still_src_s": 3606.0
+   },
+   "still": "stills/08_tensile.png",
+   "still_src_s": 3714.0333
+  },
+  {
+   "part": "prep",
+   "title": "Sample prep",
+   "caption": "grinder-polisher",
+   "start_s": 52.0,
+   "seconds": 7.0,
+   "chapter": "Sample prep and characterization",
+   "src_s": [
+    4002.0333,
+    4009.0333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=4002",
+   "round18_s": [
+    4001.4,
+    4008.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     3894.0,
+     3901.0
+    ],
+    "still_src_s": 3897.5
+   },
+   "still": "stills/09_prep.png",
+   "still_src_s": 4005.5333
+  },
+  {
+   "part": "characterize",
+   "title": "Characterization",
+   "caption": "tabletop electron microscope",
+   "start_s": 58.5,
+   "seconds": 7.0,
+   "src_s": [
+    4144.0333,
+    4151.0333
+   ],
+   "src_link": "https://youtu.be/IGm5YZ55c0I?t=4144",
+   "round18_s": [
+    4143.4,
+    4150.4
+   ],
+   "was": {
+    "src": "r16",
+    "src_s": [
+     4036.0,
+     4043.0
+    ],
+    "still_src_s": 4040.0
+   },
+   "still": "stills/10_characterize.png",
+   "still_src_s": 4148.0333
+  },
+  {
+   "part": "speed",
+   "title": "The whole lab at speed",
+   "caption": "the arms at work between the stations and the lift modules",
+   "start_s": 65.0,
+   "seconds": 11.2,
+   "chapter": "The whole lab at speed",
+   "render": "out/highlight/2026-11-30-overview/speed_render.mp4",
+   "render_s": [
+    0.0,
+    11.2
+   ],
+   "script": "overview_speed.py",
+   "still": "stills/11_speed.png",
+   "still_src_s": 3.6
+  },
+  {
+   "part": "end card",
+   "start_s": 75.7,
+   "seconds": 5.0
+  }
+ ]
+}
