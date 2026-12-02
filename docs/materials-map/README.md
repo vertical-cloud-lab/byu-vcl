@@ -23,10 +23,9 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   stone is limestone, which no world statistic records. National statistics suggest
   about 29% (17–42%), but they cover only 9% of the tonnage, and China's mix is assumed.
 - **Leave out construction minerals, bricks and tiles, and what is left is mostly iron
-  and carbon.** The
-  metals, plastics, glass, wood, paper and fibres, the kind of material a parts catalog
-  stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen, 3% aluminium
-  and 3% hydrogen.
+  and carbon.** The metals, plastics, glass, wood, paper and fibres, the kind of material
+  a parts catalog stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen,
+  3% aluminium and 3% hydrogen.
 - **As commodities, two elements are mined at the gigatonne scale.** Iron is 1.6 Gt a
   year (as iron ore) and calcium 1.9 Gt (mostly in cement). Next come chlorine, nitrogen,
   sodium and hydrogen at 100–170 Mt. Seventy-seven elements have a world production
@@ -215,7 +214,8 @@ year across 69 elements. Metals are priced as contained metal. Bulk minerals tak
 unit value, which overstates the world average for products sold locally (marked `†`).
 Cement is not valued as calcium, because it is a processed material, and at the US
 price it would top the table on its own. Per-chain detail is in
-[`data/element_value_chains.csv`](data/element_value_chains.csv).
+[`data/element_value_chains.csv`](data/element_value_chains.csv). Section 3b values the
+materials made from the elements instead, which comes to about $6.0 trillion a year.
 
 ![A map of the elements: production against price](figures/element_price_volume.png)
 
@@ -274,7 +274,8 @@ next to every other per-element number in
   - fossil fuels: 16%
   - metal ores: 10%
 - **Aggregates are the largest single raw material.** Sand, gravel and crushed stone come
-  to about 39 Gt in 2024. That is GAIN's estimate; UNEP gives 40–50 Gt. Next come coal
+  to about 39 Gt in 2024. That is GAIN's estimate; UNEP gives 40–50 Gt. Roughly 29% of it
+  is limestone and dolomite, by the estimate in section 1a. Next come coal
   (9.1 Gt), oil (4.6 Gt), natural gas (3.1 Gt) and iron ore (2.6 Gt). Every other mined
   mineral is below 0.5 Gt.
 - **Only part of extraction becomes material.** Krausmann et al. 2018 estimate that 59%
@@ -287,6 +288,8 @@ production series, all converted to tonnes, with the country rows in
 [`data/usgs_country_production.csv`](data/usgs_country_production.csv).
 
 ## 3. Classes and subclasses
+
+### 3a. By mass
 
 ![Material classes by mass](figures/material_classes.png)
 
@@ -318,9 +321,11 @@ Left out on purpose, to avoid counting the same mass twice:
 - lime (420 Mt), which mostly goes into steelmaking and chemicals
 - textile fibres that Plastics Europe already counts (polypropylene fibre and elastane)
 
-**By value.** At 2024 prices, the materials made in a year are worth about $6.0 trillion
-($4.4–9.4 trillion on low and high prices), or $116 a tonne on average. By value the mix
-turns over:
+### 3b. By value
+
+At 2024 prices, the materials made in a year are worth about $6.0 trillion ($4.4–9.4
+trillion on low and high prices), or $116 a tonne on average. By value the mix turns
+over:
 
 ![By value, metals overtake rock](figures/value_by_material.png)
 
@@ -666,15 +671,15 @@ Independent figures that the numbers above can be checked against:
     walls.
   - Sitemaps can lag the live catalog.
 - **Assumptions in the recipes,** each marked `ASSUMED` in
-  [`scripts/compositions.py`](scripts/compositions.py). Examples: US aggregate shares
-  applied to the world, all glass treated as soda-lime, the refractory mix, and Bakelite
+  [`scripts/compositions.py`](scripts/compositions.py). Examples: average crust standing
+  in for silicate rock, all glass treated as soda-lime, the refractory mix, and Bakelite
   standing in for all other thermosets. They decide the large elements, not the trace
   ones.
 - **Left out by definition:** food, feed and fuel; fertilisers and process chemicals;
   paints, coatings and adhesives (no usable world tonnage); synthetic rubber (assumed
   inside the plastics total).
 - **Value.** Section 1c uses US prices for bulk minerals sold locally, marked `†`, and
-  leaves out cement. Section 3 prices concrete, asphalt and bricks in the EU, though most
+  leaves out cement. Section 3b prices concrete, asphalt and bricks in the EU, though most
   are made in Asia, and converts brick prices from m³ with an assumed density. Steel is
   priced as hot-rolled products, which crude steel is not yet.
 
