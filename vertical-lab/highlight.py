@@ -62,13 +62,17 @@ DAL = "vertical-cloud-lab/digital-alloy-lab"
 ARM = "arm: UR12e on a MiR250"
 
 # Every source is on the lab's channel. itag: the HLS stream cut from (1080p sources are scaled to 720p once, when the
-# window is cut). r16 is the 2026-11-28 edition's source, kept for `framecheck` and for highlight_overview.py.
+# window is cut). r16 is the 2026-11-28 edition's source, kept for `framecheck`; r19 is the 2026-12-02 overview's
+# (highlight_overview.py), which this edition doesn't use.
 SOURCES = {
-    "r18": dict(id="ivSOQAFFWHM", itag="232", size=(1280, 720), short="round 18's long-form",
+    "r18": dict(id="ivSOQAFFWHM", itag="232", size=(1280, 720), short="round 18's long-form", round=18,
                 title="The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 18)",
                 length="1:32:52", pr=318),
-    "r16": dict(id="YWbplBXPC84", itag="232", size=(1280, 720), short="round 16's long-form",
+    "r16": dict(id="YWbplBXPC84", itag="232", size=(1280, 720), short="round 16's long-form", round=16,
                 title="The vertical cloud lab, start to finish (3-D, round 16)", length="1:31:05", pr=318),
+    "r19": dict(id="IGm5YZ55c0I", itag="232", size=(1280, 720), short="round 19's long-form", round=19,
+                title="The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 19)",
+                length="1:32:55", pr=318),
     "twin": dict(id="Ty6njW-GF74", itag="270", size=(1920, 1080), short="the twin's two-year cut",
                  title="Two simulated years of alloy discovery, from the day the money arrives: round 5 (preview)",
                  length="19:54", pr=428),
@@ -370,21 +374,29 @@ def _gray(src: Path, start: float, t: float | None = None, n: int | None = None,
     return np.frombuffer(r.stdout, np.uint8).reshape(-1, 148, 320).astype(np.int16)
 
 
-def framecheck():
+def framecheck(shots: list[dict] | None = None, out: Path | None = None, recipe: dict | None = None,
+               recipe_doc: str | None = None):
     """Each round-18 shot against the same shot in round 16 (`was`), frame against frame, and against the recipe.
 
     For each shot: the two stills' mean difference above the band; where round 16's still lands in round 18 (the best
     match within 3 s of our still, 30 fps); and the lag that best lines up the two windows' motion (frame-to-frame
     change at 30 fps over the whole windows), which also holds where a still is in a static stretch. A shot whose
     render is new (round 18's props on the floor) differs in picture but not in timing; a lag of 0 means our times
-    are the round 16 moment's. Writes check/framecheck.json and check/framecheck_sheet.png under OUT."""
+    are the round 16 moment's. Writes check/framecheck.json and check/framecheck_sheet.png under OUT.
+
+    highlight_overview.py runs it on its own shots (round 19 against round 16), with its own folder and expected
+    times: `shots`, `out`, `recipe` (key -> t0, t1, still) and `recipe_doc` (where those come from). A shot's `name`,
+    if it has one, labels it (its `key` names its cached windows)."""
     import numpy as np
-    out = OUT / "check"
+    shots = SHOTS if shots is None else shots
+    out = OUT / "check" if out is None else out
+    recipe = RECIPE if recipe is None else recipe
     out.mkdir(parents=True, exist_ok=True)
     rows, recs = [], []
-    for s in SHOTS:
-        if not s.get("was"):
-            continue
+    shots = [s for s in shots if s.get("was")]
+    old_src, new_src = shots[0]["was"][0], shots[0]["src"]
+    r_old, r_new = SOURCES[old_src]["round"], SOURCES[new_src]["round"]
+    for s in shots:
         w = dict(key=f"was_{s['key']}", src=s["was"][0], t0=s["was"][1], t1=s["was"][2])
         (so, ao), (sn, an) = window(w), window(s)
         d_off = s["still"] - s["was"][3]               # our offset from round 16, by the stills
@@ -413,8 +425,8 @@ def framecheck():
                 best = (lag, c, i0, i1, sh)
         lag, corr, i0, i1, sh = best
         pic = float(np.mean([np.abs(fo[i + 1] - fn[i + 1 + sh]).mean() for i in range(i0, i1, 10)]))
-        r0, r1, rs = RECIPE.get(s["key"], (None, None, None))
-        rec = dict(key=s["key"], src=s["src"], t0=s["t0"], t1=s["t1"], still=s["still"],
+        r0, r1, rs = recipe.get(s.get("name", s["key"]), (None, None, None))
+        rec = dict(key=s.get("name", s["key"]), src=s["src"], t0=s["t0"], t1=s["t1"], still=s["still"],
                    was=dict(src=s["was"][0], t0=s["was"][1], t1=s["was"][2], still=s["was"][3]),
                    recipe=dict(t0=r0, t1=r1, still=rs), offset_from_round16_s=round(d_off, 3),
                    recipe_offset_s=round(rs - s["was"][3], 3) if rs is not None else None,
@@ -422,26 +434,30 @@ def framecheck():
                    round16_still_best_diff=round(float(ds[j]), 2), round16_still_diff_at_ours=round(float(ds[at]), 2),
                    motion_lag_s=round(lag / 30, 3), motion_corr=round(corr, 3), picture_diff_lined_up=round(pic, 2))
         recs.append(rec)
-        print(f"{s['key']:13s} +{d_off:7.2f} s (recipe +{rec['recipe_offset_s']:7.2f})  still diff {still_diff:5.2f}  "
+        ro = f"{rec['recipe_offset_s']:+7.2f}" if rec["recipe_offset_s"] is not None else "      -"
+        print(f"{rec['key']:13s} {d_off:+7.2f} s (recipe {ro})  still diff {still_diff:5.2f}  "
               f"motion lag {lag / 30:+.2f} s (r {corr:.3f}), picture diff {pic:5.2f}", flush=True)
         rows.append((s, rec, old.astype(np.uint8), new.astype(np.uint8)))
     (out / "framecheck.json").write_text(json.dumps(
-        {"what": framecheck.__doc__.split("\n\n")[0], "sources": {k: SOURCES[k]["id"] for k in ("r16", "r18")},
-         "recipe": "vertical-lab/safety/handoffs.md and out/r18_highlight_map.json at f6153c0 (PR #318's branch)",
+        {"what": framecheck.__doc__.split("\n\n")[0].replace("round-18", f"round-{r_new}")
+         .replace("round 18", f"round {r_new}"),
+         "sources": {k: SOURCES[k]["id"] for k in (old_src, new_src)},
+         "recipe": recipe_doc or "vertical-lab/safety/handoffs.md and out/r18_highlight_map.json at f6153c0 "
+                                 "(PR #318's branch)",
          "shots": recs}, indent=1, ensure_ascii=False) + "\n")
     # the sheet: round 16's still | round 18's | their difference (x3), one row a shot
     tw, th, lab = 420, 194, 26
     sheet = Image.new("RGB", (3 * tw + 4 * 8, len(rows) * (th + lab + 8) + 8 + 34), (246, 247, 249))
     d = ImageDraw.Draw(sheet)
-    d.text((8, 8), f"Round 16 ({SOURCES['r16']['id']}) | round 18 ({SOURCES['r18']['id']}) | difference x3, above "
-                   "the caption band", font=L.font(20, bold=True), fill=L.INK)
+    d.text((8, 8), f"Round {r_old} ({SOURCES[old_src]['id']}) | round {r_new} ({SOURCES[new_src]['id']}) | "
+                   "difference x3, above the caption band", font=L.font(20, bold=True), fill=L.INK)
     for n, (s, rec, old, new) in enumerate(rows):
         y = 42 + n * (th + lab + 8)
         diff = np.clip(np.abs(old.astype(int) - new.astype(int)).sum(axis=2) * 3, 0, 255).astype(np.uint8)
         for i, im in enumerate((old, new, np.stack([diff] * 3, axis=2))):
             sheet.paste(Image.fromarray(im).resize((tw, th), Image.LANCZOS), (8 + i * (tw + 8), y + lab))
-        d.text((8, y + 2), f"{s['key']}: {stamp(s['was'][3])} -> {stamp(s['still'])} in round 18 "
-               f"(+{rec['offset_from_round16_s']:.2f} s); still diff {rec['still_diff']:.2f}; motion lag "
+        d.text((8, y + 2), f"{rec['key']}: {stamp(s['was'][3])} -> {stamp(s['still'])} in round {r_new} "
+               f"({rec['offset_from_round16_s']:+.2f} s); still diff {rec['still_diff']:.2f}; motion lag "
                f"{rec['motion_lag_s']:+.2f} s, r {rec['motion_corr']:.3f}", font=L.font(17), fill=L.INK)
     sheet.save(out / "framecheck_sheet.png", optimize=True)
     print(out / "framecheck_sheet.png")

@@ -1,0 +1,189 @@
+{
+ "what": "Each shot against the same shot in round 18's long-form, which round 19 cut its frames from: the lag that lines the two up (frame-to-frame change at 30 fps), then at n moments in the shot, full frames: the mean difference, the PSNR of round 19's frame against round 18's, and the sharpness of each (the mean absolute Laplacian, full frame, the caption band left out). Writes check/samecheck.json.",
+ "sources": {
+  "r18": "ivSOQAFFWHM",
+  "r19": "IGm5YZ55c0I"
+ },
+ "shots": [
+  {
+   "key": "lab",
+   "round19_s": [
+    155.6,
+    166.4
+   ],
+   "round18_s": [
+    155.6,
+    166.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.83,
+   "mean_diff": 2.63,
+   "psnr_db": 34.7,
+   "sharpness_round19": 11.21,
+   "sharpness_round18": 11.95,
+   "sharpness_ratio": 0.938
+  },
+  {
+   "key": "safety",
+   "round19_s": [
+    584.5,
+    591.0
+   ],
+   "round18_s": [
+    584.5,
+    591.0
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.62,
+   "mean_diff": 2.01,
+   "psnr_db": 37.3,
+   "sharpness_round19": 18.47,
+   "sharpness_round18": 19.34,
+   "sharpness_ratio": 0.955
+  },
+  {
+   "key": "charge",
+   "round19_s": [
+    1273.2,
+    1280.4
+   ],
+   "round18_s": [
+    1273.2,
+    1280.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.57,
+   "mean_diff": 1.57,
+   "psnr_db": 38.8,
+   "sharpness_round19": 11.68,
+   "sharpness_round18": 12.14,
+   "sharpness_ratio": 0.962
+  },
+  {
+   "key": "atomize",
+   "round19_s": [
+    1827.55,
+    1833.05
+   ],
+   "round18_s": [
+    1827.55,
+    1833.05
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.61,
+   "mean_diff": 1.38,
+   "psnr_db": 39.0,
+   "sharpness_round19": 12.22,
+   "sharpness_round18": 12.64,
+   "sharpness_ratio": 0.967
+  },
+  {
+   "key": "sieve",
+   "round19_s": [
+    2969.0333,
+    2974.0333
+   ],
+   "round18_s": [
+    2968.4,
+    2973.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.53,
+   "mean_diff": 1.2,
+   "psnr_db": 40.4,
+   "sharpness_round19": 6.33,
+   "sharpness_round18": 6.65,
+   "sharpness_ratio": 0.953
+  },
+  {
+   "key": "print",
+   "round19_s": [
+    3156.5333,
+    3163.5333
+   ],
+   "round18_s": [
+    3155.9,
+    3162.9
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.41,
+   "mean_diff": 0.87,
+   "psnr_db": 42.2,
+   "sharpness_round19": 6.59,
+   "sharpness_round18": 7.03,
+   "sharpness_ratio": 0.938
+  },
+  {
+   "key": "powder",
+   "round19_s": [
+    3252.0333,
+    3259.0333
+   ],
+   "round18_s": [
+    3251.4,
+    3258.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.52,
+   "mean_diff": 1.15,
+   "psnr_db": 40.3,
+   "sharpness_round19": 7.9,
+   "sharpness_round18": 8.13,
+   "sharpness_ratio": 0.971
+  },
+  {
+   "key": "tensile",
+   "round19_s": [
+    3713.5333,
+    3720.5333
+   ],
+   "round18_s": [
+    3712.9,
+    3719.9
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.46,
+   "mean_diff": 1.05,
+   "psnr_db": 40.1,
+   "sharpness_round19": 8.16,
+   "sharpness_round18": 8.46,
+   "sharpness_ratio": 0.965
+  },
+  {
+   "key": "prep",
+   "round19_s": [
+    4002.0333,
+    4009.0333
+   ],
+   "round18_s": [
+    4001.4,
+    4008.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.5,
+   "mean_diff": 1.34,
+   "psnr_db": 39.7,
+   "sharpness_round19": 11.04,
+   "sharpness_round18": 11.33,
+   "sharpness_ratio": 0.974
+  },
+  {
+   "key": "characterize",
+   "round19_s": [
+    4144.0333,
+    4151.0333
+   ],
+   "round18_s": [
+    4143.4,
+    4150.4
+   ],
+   "lag_frames": 0,
+   "lined_up_small_diff": 0.65,
+   "mean_diff": 1.44,
+   "psnr_db": 39.3,
+   "sharpness_round19": 9.02,
+   "sharpness_round18": 9.36,
+   "sharpness_ratio": 0.963
+  }
+ ]
+}
