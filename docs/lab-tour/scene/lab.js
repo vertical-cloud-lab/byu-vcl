@@ -10,7 +10,11 @@ const F = (v) => v * 0.3048;
 
 const W = F(25.78), L = F(31.38);           // interior, Facilities plan (cb154-annotated.pdf)
 const X158 = F(8.53), Y158 = F(18.08);      // closet CB158 (not the lab): plan width + Gage's 160 in
-const BOOTH = { x1: F(14), y1: F(10.3), h: 2.74 };   // 14 x 10.3 x 9 ft (#31, plan; height from the Apr 30 work order and a Jun 18 build photo)
+// 5.2 x 3.14 x 2.74 m. The length is measured, not the 14 ft of the plan sketch (#31): walk frame t0209_B sees door
+// 154-2 square-on, and with that door's frame as the scale the enclosure's face toward the sink meets the wall at
+// x = 5.15-5.20 m, leaving 0.85 m of block wall before the door (populate/register.py, populate/poses.json).
+// Width 10.3 ft as before; height 9 ft from the Apr 30 work order and a Jun 18 build photo.
+const BOOTH = { x1: 5.2, y1: F(10.3), h: 2.74 };
 const DESK_H = 0.9;                         // built-in wood desk: about 4.5 block courses (Feb 4 photos, byu-vcl#7)
 const ROOM_H = 3.4;                         // ceiling NOT measured: at least ~11 ft, since a 9 ft booth has a dehumidifier hung above it
 const RUN_A = 0.8;                          // run A's depth, 800 mm (jss265, robot-arms#2)
@@ -61,7 +65,8 @@ export const ENCLOSURE = {
   outline: [[0, 0], [BOOTH.x1, 0], [BOOTH.x1, BOOTH.y1], [0, BOOTH.y1]],
   sides: [
     { a: [0, BOOTH.y1], b: [BOOTH.x1, BOOTH.y1], n: [0, 1], openings: [{ from: BOOTH.x1 - CORNER - DOOR_W, to: BOOTH.x1 - CORNER, kind: 'strip', h: DOOR_H }] },
-    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: BOOTH.y1 - CORNER - DOOR_W, to: BOOTH.y1 - CORNER, kind: 'strip', h: DOOR_H }] },
+    // the face toward the sink: its strip door is at the WALL end, y = 0.32-1.72 m (t0209_B, t0217_B), not at the corner
+    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: 0.32, to: 1.72, kind: 'strip', h: DOOR_H }] },
   ],
   roof: true,
 };

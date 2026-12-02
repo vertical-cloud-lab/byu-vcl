@@ -758,7 +758,7 @@ export function column({ s = 0.35, h = 2.9 } = {}) {
 
 
 // Built-in counter: base cabinets with a worktop; optional sink and wall cabinets above.
-export function counter({ w = 1.8, d = 0.66, h = 0.91, top = 'counterBlack', base = 'woodCab', sink = false, upper = false, upperH = 0.75, upperY = 1.45, legs = false } = {}) {
+export function counter({ w = 1.8, d = 0.66, h = 0.91, top = 'counterBlack', base = 'woodCab', sink = false, upper = false, upperH = 0.75, upperY = 1.45, upperW = null, upperDx = 0, legs = false } = {}) {
   const g = new THREE.Group();
   if (legs) {
     for (const sx of [-1, 1]) sqbar(g, [sx * (w / 2 - 0.06), 0, -d / 2 + 0.08], [sx * (w / 2 - 0.06), h - 0.04, -d / 2 + 0.08], 0.04, 'steelDark');
@@ -776,9 +776,11 @@ export function counter({ w = 1.8, d = 0.66, h = 0.91, top = 'counterBlack', bas
     bar(g, [w / 2 - 0.45, h + 0.3, -d / 2 + 0.07], [w / 2 - 0.45, h + 0.3, -d / 2 + 0.24], 0.013, 'steel');
   }
   if (upper) {
-    box(g, w, upperH, 0.33, base, 0, upperY, -d / 2 + 0.165);
-    const n = Math.max(1, Math.round(w / 0.45));
-    for (let i = 1; i < n; i++) box(g, 0.006, upperH - 0.04, 0.004, 'black', -w / 2 + (i * w) / n, upperY + 0.02, -d / 2 + 0.333);
+    // wall cabinets: full length unless upperW is given, centred upperDx along the counter (+x = the counter's right end)
+    const uw = upperW ?? w;
+    box(g, uw, upperH, 0.33, base, upperDx, upperY, -d / 2 + 0.165);
+    const n = Math.max(1, Math.round(uw / 0.45));
+    for (let i = 1; i < n; i++) box(g, 0.006, upperH - 0.04, 0.004, 'black', upperDx - uw / 2 + (i * uw) / n, upperY + 0.02, -d / 2 + 0.333);
   }
   return g;
 }

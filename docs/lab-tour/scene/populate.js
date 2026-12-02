@@ -179,6 +179,7 @@ async function buildItem(it) {
   }
   const g = new THREE.Group();
   g.add(obj);
+  for (const d of it.decals || []) g.add(decal(obj, d));
   for (const p of it.parts || []) {
     const sub = await buildItem({ ...p, x: 0, y: 0 });
     sub.position.set(p.dx || 0, p.elev || 0, p.dz || 0);
@@ -190,6 +191,28 @@ async function buildItem(it) {
 }
 
 
+// decal {src, w, h, x = 0, y = h/2 (centre height), z = 'front' (just in front of the object's bounding box) | number,
+//        ry = 0 (deg), rough = 0.5}: a photo texture cut from the walk (populate/phototex.py) on the object's face
+const TEXL = new THREE.TextureLoader();
+const DECAL_TEX = new Map();
+const PENDING = [];
+function decal(obj, d) {
+  if (!DECAL_TEX.has(d.src)) {
+    const t = TEXL.load('../populate/' + d.src);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    DECAL_TEX.set(d.src, t);
+    PENDING.push(new Promise((r) => { const iv = setInterval(() => { if (t.image && t.image.complete !== false) { clearInterval(iv); r(); } }, 20); }));
+  }
+  obj.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(obj);
+  const m = new THREE.MeshStandardMaterial({ map: DECAL_TEX.get(d.src), roughness: d.rough ?? 0.5, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(d.w, d.h), m);
+  mesh.position.set(d.x ?? 0, d.y ?? d.h / 2, d.z === undefined || d.z === 'front' ? bb.max.z + 0.002 : d.z);
+  mesh.rotation.y = (d.ry || 0) * DEG;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
 // one mesh per material per object: SwiftShader's cost is mostly draw calls, and the objects never deform
 function mergeItem(g) {
   g.updateMatrixWorld(true);
@@ -200,8 +223,10 @@ function mergeItem(g) {
     const m = o.material;
     if (Array.isArray(m)) return;
     const geo = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone());
-    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && !(k === 'color' && m.vertexColors)) geo.deleteAttribute(k);
+    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv' && !(k === 'color' && m.vertexColors)) geo.deleteAttribute(k);
     if (!geo.attributes.normal) geo.computeVertexNormals();
+    if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
+    for (const k of Object.keys(geo.morphAttributes)) delete geo.morphAttributes[k];
     geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
     const key = m.uuid;
     if (!groups.has(key)) groups.set(key, { m, geos: [] });
@@ -247,6 +272,7 @@ for (const it of INV.items) {
   ITEMS.push({ it, g, bb, size: bb.getSize(new THREE.Vector3()).length() });
 }
 if (ENC) ENC.userData.withRoof = CEILING_FIX;
+await Promise.all(PENDING);   // decal photos loaded before the first frame
 const GROUPS = INV.groups.map((gr) => ({ ...gr, items: ITEMS.filter((x) => x.it.group === gr.id) }));
 for (const x of ITEMS) if (!GROUPS.find((gr) => gr.id === x.it.group)) console.error('item in unknown group', x.it.id, x.it.group);
 

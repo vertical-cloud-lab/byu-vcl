@@ -1,9 +1,9 @@
 id,name,group,x_m,y_m,elev_m,asset,source,estimated,evidence
-sink-and-eye-rinse-counter--upper-cabine,"Sink and eye-rinse counter, upper cabinet",fixtures,7.478,1.951,0.0,counter,lab-tour model,,
+sink-and-eye-rinse-counter--upper-cabine,"Sink and eye-rinse counter, upper cabinet",fixtures,7.478,1.615,0.0,counter,lab-tour model,,
 built-in-l-desk--run-a--with-open-shelve,"Built-in L-desk, run A, with open shelves",fixtures,7.458,8.173,0.0,wallDesk,lab-tour model,,
 built-in-l-desk--run-b,"Built-in L-desk, run B",fixtures,5.799,9.165,0.0,wallDesk,lab-tour model,,
 pass-through-shutter,Pass-through shutter,fixtures,6.431,9.545,0.0,shutter,lab-tour model,,
-whiteboard--page-right-wall,"Whiteboard, page-right wall",fixtures,7.846,5.776,0.95,wallBoard,lab-tour model,,
+whiteboard--page-right-wall,"Whiteboard, page-right wall",fixtures,7.846,5.715,0.9,wallBoard,lab-tour model,,
 chilled-water-and-power-drops,Chilled-water and power drops,fixtures,1.92,0.0,0.0,wallPipes,lab-tour model,,
 paper-towel-dispenser-by-the-154a-door,Paper-towel dispenser by the 154A door,fixtures,7.418,3.353,1.25,towelDispenser,lab-tour model,,
 paper-towel-dispenser-by-the-entrance,Paper-towel dispenser by the entrance,fixtures,7.748,0.884,1.25,towelDispenser,lab-tour model,,
@@ -12,20 +12,20 @@ green-sign-holder-by-the-entrance,Green sign holder by the entrance,fixtures,4.7
 notice-sign--no-food-or-drink---cb158-wa,"NOTICE sign (no food or drink), CB158 wall",fixtures,2.61,9.1,1.45,wallSign,lab-tour model,,
 byu-plaque-above-the-ot-2,BYU plaque above the OT-2,fixtures,4.98,9.553,1.85,wallSign,lab-tour model,,
 light-switch-by-the-entrance,Light switch by the entrance,fixtures,4.45,9.555,1.2,wallSign,lab-tour model,,
-disconnect-switch-1--atomizer-supply,Disconnect switch 1 (atomizer supply),fixtures,4.717,0.08,1.45,disconnect,lab-tour model,,
-disconnect-switch-2,Disconnect switch 2,fixtures,5.117,0.08,1.45,disconnect,lab-tour model,,
+disconnect-switch-1--atomizer-supply,Disconnect switch 1 (atomizer supply),fixtures,5.33,0.08,1.33,disconnect,lab-tour model,,
+disconnect-switch-2,Disconnect switch 2,fixtures,5.62,0.08,1.4,disconnect,lab-tour model,,
 coat-hook-rail-by-the-entrance,Coat-hook rail by the entrance,fixtures,2.88,9.553,1.62,hook,lab-tour model,,
 led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.134,1.036,2.69,bin,lab-tour model,,
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,2.69,bin,lab-tour model,,
 whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,7.85,1.05,wallBoard,lab-tour model,,
-atomizer-enclosure--14---10-3---9-ft,"Atomizer enclosure, 14 × 10.3 × 9 ft",enclosure,2.134,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
+atomizer-enclosure--17---10-3---9-ft,"Atomizer enclosure, 17 × 10.3 × 9 ft",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
 amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder.glb,lab-models CAD (byu-vcl PR #240),,"t0317_A, t0317_B, t0341_A"
 repowder-stainless-housing-and-hopper,rePowder stainless housing and hopper,enclosure,1.959,0.803,0.0,steelHousing,new model,,t0317_B: the silver housing in front of the blue cabinet
-argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,3.52,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
-argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,3.78,0.2,0.0,cylinder,new model,,t0309_A
-gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.039,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
-three-place-cylinder-wall-rack-and-chain,Three-place cylinder wall rack and chains,enclosure,3.78,0.04,1.05,bin,lab-tour model,,t0309_A
-nilfisk-cfm-118exp-atex-vacuum,Nilfisk CFM 118EXP ATEX vacuum,enclosure,3.932,0.762,0.0,vacuum,lab-tour model,,t0309_A
+argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.453,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
+argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,4.712,0.2,0.0,cylinder,new model,,t0309_A
+gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.971,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
+three-place-cylinder-wall-rack-and-chain,Three-place cylinder wall rack and chains,enclosure,4.712,0.04,1.05,bin,lab-tour model,,t0309_A
+nilfisk-cfm-118exp-atex-vacuum,Nilfisk CFM 118EXP ATEX vacuum,enclosure,4.865,0.762,0.0,vacuum,lab-tour model,,t0309_A
 heat-exchanger--black-amazemet-cabinet,Heat exchanger (black AMAZEMET cabinet),enclosure,1.45,0.62,0.0,heatSink,new model,,"t0317_B, t0339_B"
 airgradient-one-air-monitor--on-the-heat,AirGradient ONE air monitor (on the heat exchanger),enclosure,1.5,0.66,0.74,airgradient,lab-tour model,,t0339_B: the white monitor on the heat exchanger
 carton-on-the-heat-exchanger---this-side,"Carton on the heat exchanger (""this side up"")",enclosure,1.62,0.45,0.74,box,new model,,t0339_B
@@ -56,8 +56,8 @@ red-office-chair,Red office chair,enclosure,0.975,1.219,0.0,officeChair,new mode
 powder-storage-cabinet--steel,Powder storage cabinet (steel),enclosure,0.259,1.28,0.0,cabinet,lab-tour model,,"t0353_A, t0357_A"
 rubber-floor-mat,Rubber floor mat,enclosure,2.195,1.402,0.0,floorMatTile,new model,,10/01 frame
 vacuum-pump-box,Vacuum pump box,enclosure,2.758,0.152,0.0,crate,lab-tour model,,10/01 frame
-big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,3.658,1.341,0.0,trashCan,new model,,"t0301_A, t0309_A"
-black-backpack,Black backpack,enclosure,3.353,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"
+big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,4.59,1.341,0.0,trashCan,new model,,"t0301_A, t0309_A"
+black-backpack,Black backpack,enclosure,4.286,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"
 prep-table--white-top,Prep table (white top),enclosure,2.21,2.697,0.0,deskTable,new model,,"t0365_A, t0381_B"
 a-d-hr-100a-balance-with-breeze-break,A&D HR-100A balance with breeze break,enclosure,2.26,2.677,0.76,lw_balance_hr100a.glb,lab-models labware CAD,,t0381_B
 powder-doser--auger--servos-and-mounting,"Powder doser (auger, servos and mounting plate)",enclosure,2.26,2.677,0.96,full_assembly_165.glb,powder-doser CAD,,"t0365_A, t0381_B: the doser stands on the prep table inside the enclosure"
@@ -83,9 +83,9 @@ wash-bottle--blue,"Wash bottle, blue",enclosure,0.45,2.577,0.74,bottle,new model
 white-cup,White cup,enclosure,1.43,2.517,0.74,tub,new model,,"t0385_A, t0389_B"
 white-bucket-under-table-2,White bucket under table 2,enclosure,0.63,2.647,0,bucket,new model,,t0401_B
 purple-office-chair,Purple office chair,enclosure,1.006,2.134,0.0,officeChair,new model,,"t0389_B, t0393_B"
-black-drafting-stool-holding-the-power-s,Black drafting stool holding the power strip,enclosure,4.054,2.926,0.0,stool,lab-tour model,,#288 photos
-quest-dual-155-dehumidifier--on-the-roof,Quest Dual 155 dehumidifier (on the roof),enclosure,3.292,0.732,2.84,dehumidifier,lab-tour model,yes,w02MRlZhpNk thumbnail
-enclosure-camera-picam-ot2--offline-sinc,Enclosure camera picam-ot2 (offline since 11-09),enclosure,4.13,3.002,2.59,camera,lab-tour model,yes,10/01 frame
+black-drafting-stool-holding-the-power-s,Black drafting stool holding the power strip,enclosure,4.987,2.926,0.0,stool,lab-tour model,,#288 photos
+quest-dual-155-dehumidifier--on-the-roof,Quest Dual 155 dehumidifier (on the roof),enclosure,4.225,0.732,2.84,dehumidifier,lab-tour model,yes,w02MRlZhpNk thumbnail
+enclosure-camera-picam-ot2--offline-sinc,Enclosure camera picam-ot2 (offline since 11-09),enclosure,5.063,3.002,2.59,camera,lab-tour model,yes,10/01 frame
 pine-x-leg-table-under-the-cell,Pine X-leg table under the cell,piper,0.64,4.862,0.0,pineTable,lab-tour model,,"t0429_A, t0457_A"
 plywood-top,Plywood top,piper,0.64,4.862,0.76,bin,lab-tour model,,t0457_A
 pvc-and-canvas-arm-cell--50-in,PVC-and-canvas arm cell (50 in),piper,0.64,4.862,0.78,pvcCell,lab-tour model,,"t0425_A, t0441_A, t0449_A"
@@ -311,23 +311,23 @@ grey-office-chair--island--west,"Grey office chair (island, west)",island,3.55,5
 black-backpack-with-a-jacket--floor,Black backpack with a jacket (floor),island,5.35,7.9,0.0,backpack,new model,,t0181_B
 white-side-table,White side table,island,3.0,6.65,0.0,sideTable,new model,,t0473_A
 yellow-and-black-cable-ramp,Yellow-and-black cable ramp,island,3.4,5.0,0.0,cableRamp,new model,,"t0169_B, t0409_A"
-black-touchscreen-on-a-stand,Black touchscreen on a stand,sink,7.478,1.201,0.91,laptop,new model,,t0237_A
-red-and-white-sticker-sheet,Red-and-white sticker sheet,sink,7.328,1.451,0.91,sheet,new model,,t0237_A
-kimtech-wipes-box,Kimtech wipes box,sink,7.258,1.271,0.91,box,new model,,t0237_A
-phone-on-the-counter,Phone on the counter,sink,7.658,1.501,0.91,printedPart,new model,,t0237_A
-batteries--green,Batteries (green),sink,7.628,2.201,0.91,tool,new model,,t0237_A
-rag-by-the-faucet,Rag by the faucet,sink,7.278,2.651,0.91,bag,new model,,t0237_A
-blue-printed-stand,Blue printed stand,sink,7.178,1.901,0.91,printedPart,new model,,t0237_A
-white-cable-coil,White cable coil,sink,7.528,1.601,0.91,cableCoil,new model,,t0237_A
-blue-tape-dispenser,Blue tape dispenser,sink,7.278,1.751,0.91,printedPart,new model,,t0237_A
-green-tape-roll,Green tape roll,sink,7.578,1.851,0.91,tool,new model,,t0237_A
-orange-handled-cutters,Orange-handled cutters,sink,7.378,2.001,0.91,tool,new model,,t0237_A
-orange-handled-cutters-2,Orange-handled cutters 2,sink,7.478,2.101,0.91,tool,new model,,t0237_A
-snack-packet,Snack packet,sink,7.658,1.951,0.91,bag,new model,,t0237_A
-green-handled-screwdriver,Green-handled screwdriver,sink,7.278,2.301,0.91,tool,new model,,t0237_A
-green-handled-screwdriver-2,Green-handled screwdriver 2,sink,7.378,2.401,0.91,tool,new model,,t0237_A
-black-pen-tray,Black pen tray,sink,7.678,1.351,0.91,printedPart,new model,,t0237_A
-clear-bag-of-parts-2,Clear bag of parts,sink,7.578,2.551,0.91,bag,new model,,t0237_A
-black-mesh-drafting-chair-by-door-154-2,Black mesh drafting chair by door 154-2,sink,6.55,0.75,0.0,labStool,new model,,"t0209_A, t0213_B"
-grey-square-bin-by-door-154-2,Grey square bin by door 154-2,sink,5.75,0.25,0.0,trashCan,new model,,"t0213_A, t0229_B"
-grey-square-bin-by-door-154-2--second,Grey square bin by door 154-2 (second),sink,5.4,0.22,0.0,trashCan,new model,,"t0229_B, t0233_B"
+black-touchscreen-on-a-stand,Black touchscreen on a stand,sink,7.478,0.865,0.91,laptop,new model,,t0237_A
+red-and-white-sticker-sheet,Red-and-white sticker sheet,sink,7.328,1.115,0.91,sheet,new model,,t0237_A
+kimtech-wipes-box,Kimtech wipes box,sink,7.258,0.935,0.91,box,new model,,t0237_A
+phone-on-the-counter,Phone on the counter,sink,7.658,1.165,0.91,printedPart,new model,,t0237_A
+batteries--green,Batteries (green),sink,7.628,1.865,0.91,tool,new model,,t0237_A
+rag-by-the-faucet,Rag by the faucet,sink,7.278,2.315,0.91,bag,new model,,t0237_A
+blue-printed-stand,Blue printed stand,sink,7.178,1.565,0.91,printedPart,new model,,t0237_A
+white-cable-coil,White cable coil,sink,7.528,1.265,0.91,cableCoil,new model,,t0237_A
+blue-tape-dispenser,Blue tape dispenser,sink,7.278,1.415,0.91,printedPart,new model,,t0237_A
+green-tape-roll,Green tape roll,sink,7.578,1.515,0.91,tool,new model,,t0237_A
+orange-handled-cutters,Orange-handled cutters,sink,7.378,1.665,0.91,tool,new model,,t0237_A
+orange-handled-cutters-2,Orange-handled cutters 2,sink,7.478,1.765,0.91,tool,new model,,t0237_A
+snack-packet,Snack packet,sink,7.658,1.615,0.91,bag,new model,,t0237_A
+green-handled-screwdriver,Green-handled screwdriver,sink,7.278,1.965,0.91,tool,new model,,t0237_A
+green-handled-screwdriver-2,Green-handled screwdriver 2,sink,7.378,2.065,0.91,tool,new model,,t0237_A
+black-pen-tray,Black pen tray,sink,7.678,1.015,0.91,printedPart,new model,,t0237_A
+clear-bag-of-parts-2,Clear bag of parts,sink,7.578,2.215,0.91,bag,new model,,t0237_A
+black-mesh-drafting-chair-by-door-154-2,Black mesh drafting chair by door 154-2,sink,6.59,0.62,0.0,labStool,new model,,"t0209_A, t0213_B; floor point measured in t0209_B"
+grey-square-bin-by-door-154-2,Grey square bin by door 154-2,sink,5.68,0.33,0.0,trashCan,new model,,"t0213_A, t0229_B; measured in t0209_B (x 5.54-5.79)"
+grey-square-bin-by-door-154-2--second,Grey square bin by door 154-2 (second),sink,5.4,0.24,0.0,trashCan,new model,,"t0229_B, t0233_B"

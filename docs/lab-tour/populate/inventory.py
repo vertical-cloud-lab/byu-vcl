@@ -21,7 +21,8 @@ import os
 F = 0.3048
 W, L = 25.78 * F, 31.38 * F
 X158, Y158 = 8.53 * F, 18.08 * F
-BX, BY = 14 * F, 10.3 * F
+BX, BY = 5.2, 10.3 * F          # enclosure: 5.2 m long (measured from t0209_B, see ../scene/lab.js), 10.3 ft deep
+DX = BX - 14 * F                 # how far the face toward the sink moved out from the old 14 ft (0.93 m)
 DESK_H = 0.9
 FACING = {'down': 0.0, 'right': math.pi / 2, 'up': math.pi, 'left': -math.pi / 2}
 
@@ -97,11 +98,14 @@ def bottle(d, h, body='#f2f2ee', cap='#ffffff', **o):
 # ============================================================================ the empty room's built-ins (fixtures)
 # (from lab.js PROPS: they are part of the building, so they are there before anything is brought in)
 fx = lambda name, **kw: add('fixtures', name, fixture=True, src='tour', **kw)
-fx('Sink and eye-rinse counter, upper cabinet', kind='counter', opts=dict(w=7.6 * F, d=0.76, h=0.91, sink=True, upper=True), x=W - 0.38, y=6.4 * F, facing='left')
+# the counter runs from 0.12 m off the page-top wall to the pilaster (t0209_B: its far end at y 0.05-0.3; t0489_B)
+fx('Sink and eye-rinse counter, upper cabinet', kind='counter', opts=dict(w=2.99, d=0.76, h=0.91, sink=True, upper=True, upperW=1.0, upperDx=0.95), x=W - 0.38, y=1.615, facing='left')
 fx('Built-in L-desk, run A, with open shelves', kind='wallDesk', opts=dict(w=9.13 * F, d=0.8, h=DESK_H, shelves=True, shelfY=DESK_H + 0.55, shelfH=0.62, shelfW=(9.13 - 1.2) * F, shelfDx=-1.2 * F / 2), x=W - 0.4, y=22.25 * F + 9.13 * F / 2, facing='left')
 fx('Built-in L-desk, run B', kind='wallDesk', opts=dict(w=7.85 * F, d=2.625 * F, h=DESK_H), x=15.1 * F + 7.85 * F / 2, y=L - 2.625 * F / 2, facing='up')
 fx('Pass-through shutter', kind='shutter', opts=dict(w=1.17, h=1.04, y=DESK_H + 0.15, frameW=1.3, hood=0.4, ledge=0.2), x=21.1 * F, y=L - 0.02, facing='up')
-fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=2.2, h=1.15), x=W - 0.012, y=18.95 * F, elev=0.95, facing='left')
+# a 6 x 4 ft board (its rectified photo comes out 1.46:1 from two frames); its left edge 4.8 m down the wall (t0489_B)
+fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=1.83, h=1.22), x=W - 0.012, y=4.8 + 0.915, elev=0.9, facing='left',
+   decals=[dict(src='tex/whiteboard_right.jpg', w=1.79, h=1.18, y=0.61, rough=0.25)])
 fx('Chilled-water and power drops', kind='wallPipes', opts=dict(h=3.4, y0=1.62), x=6.3 * F, y=0.0)
 fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 - 0.11, y=11.0 * F, elev=1.25, facing='left')
 fx('Paper-towel dispenser by the entrance', kind='towelDispenser', x=W - 0.11, y=2.9 * F, elev=1.25, facing='left')
@@ -110,24 +114,24 @@ fx('Green sign holder by the entrance', kind='wallSign', opts=dict(w=0.14, h=0.2
 fx('NOTICE sign (no food or drink), CB158 wall', kind='wallSign', opts=dict(w=0.25, h=0.18, color='#f4f4f2', accent='#1f4fa8'), x=X158 + 0.01, y=9.1, elev=1.45, facing='right')
 fx('BYU plaque above the OT-2', kind='wallSign', opts=dict(w=0.26, h=0.32, color='#1f2226'), x=4.98, y=L - 0.012, elev=1.85, facing='up')
 fx('Light switch by the entrance', kind='wallSign', opts=dict(w=0.08, h=0.12, color='#f4f4f2'), x=4.45, y=L - 0.01, elev=1.2, facing='up')
-fx('Disconnect switch 1 (atomizer supply)', kind='disconnect', x=BX + 0.45, y=0.08, elev=1.45, facing='down')
-fx('Disconnect switch 2', kind='disconnect', x=BX + 0.85, y=0.08, elev=1.45, facing='down', opts=dict(w=0.26, h=0.34))
+fx('Disconnect switch 1 (atomizer supply)', kind='disconnect', x=5.33, y=0.08, elev=1.33, facing='down')   # t0209_B: x 5.19-5.57, h 1.33-1.90
+fx('Disconnect switch 2', kind='disconnect', x=5.62, y=0.08, elev=1.4, facing='down', opts=dict(w=0.26, h=0.34))
 fx('Coat-hook rail by the entrance', kind='hook', opts=dict(n=3, w=0.45), x=2.88, y=L - 0.012, elev=1.62, facing='up')
 fx('LED strip, enclosure ceiling (1)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=3.4 * F, elev=2.69)
 fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=6.9 * F, elev=2.69)
 
 # ============================================================================ 1. the atomizer enclosure
-g = group('enclosure', 'The atomizer enclosure', '14 × 10.3 × 9 ft galvanized booth, two strip doors at the free corner',
+g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), 9 ft tall, two clear strip doors',
           cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
-add(g, 'Atomizer enclosure, 14 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
+add(g, 'Atomizer enclosure, 17 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
 add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder.glb', up='z', x=7.15 * F, y=1.65 * F, src='lab', label=True, seq=-9, ev='t0317_A, t0317_B, t0341_A',
     tint={'cabinet': '#2338b5', 'hmi screen': '#0e1a2b', 'furnace': '#c8cdd2', 'collar': '#c8cdd2', 'neck': '#c8cdd2', 'chamber': '#c8cdd2', 'chute': '#c8cdd2', 'clamp': '#c8cdd2'})
 add(g, 'rePowder stainless housing and hopper', kind='steelHousing', x=7.15 * F - 0.22, y=1.65 * F + 0.3, src='new', ev='t0317_B: the silver housing in front of the blue cabinet')
-add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a'), x=11.55 * F, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
-add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e'), x=12.4 * F, y=0.2, seq=-8, ev='t0309_A')
-add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#5a2a2a', cap='#2a8a8a'), x=13.25 * F, y=0.2, seq=-8, ev='t0293_A, t0309_A')
-add(g, 'Three-place cylinder wall rack and chains', kind='bin', opts=dict(w=0.85, d=0.06, h=0.05, m='steelDark'), x=12.4 * F, y=0.04, elev=1.05, src='tour', ev='t0309_A')
-add(g, 'Nilfisk CFM 118EXP ATEX vacuum', kind='vacuum', x=12.9 * F, y=2.5 * F, src='tour', label=True, ev='t0309_A')
+add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a'), x=11.55 * F + DX, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
+add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e'), x=12.4 * F + DX, y=0.2, seq=-8, ev='t0309_A')
+add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#5a2a2a', cap='#2a8a8a'), x=13.25 * F + DX, y=0.2, seq=-8, ev='t0293_A, t0309_A')
+add(g, 'Three-place cylinder wall rack and chains', kind='bin', opts=dict(w=0.85, d=0.06, h=0.05, m='steelDark'), x=12.4 * F + DX, y=0.04, elev=1.05, src='tour', ev='t0309_A')
+add(g, 'Nilfisk CFM 118EXP ATEX vacuum', kind='vacuum', x=12.9 * F + DX, y=2.5 * F, src='tour', label=True, ev='t0309_A')
 # the black AMAZEMET heat-exchanger cabinet stands against the back wall between the desk and the atomizer, with the
 # chilled-water drops behind it and the AirGradient on top (t0313_B, t0317_B, t0339_B)
 add(g, 'Heat exchanger (black AMAZEMET cabinet)', kind='heatSink', opts=dict(w=0.6, d=0.62, h=0.74, color='#2a2d31'), x=1.45, y=0.62, facing='down', label=True, ev='t0317_B, t0339_B')
@@ -164,8 +168,8 @@ add(g, 'Red office chair', kind='officeChair', opts=dict(seat='#a61e24', back='#
 add(g, 'Powder storage cabinet (steel)', kind='cabinet', opts=dict(w=0.91, d=0.51, h=1.9), x=0.85 * F, y=4.2 * F, facing='right', src='tour', label=True, ev='t0353_A, t0357_A')
 add(g, 'Rubber floor mat', kind='floorMatTile', opts=dict(w=0.9, d=1.2, color='#3f444b'), x=7.2 * F, y=4.6 * F, ev='10/01 frame')
 add(g, 'Vacuum pump box', kind='crate', opts=dict(w=0.3, d=0.22, h=0.2, m='grey'), x=9.05 * F, y=0.5 * F, src='tour', ev='10/01 frame')
-add(g, 'Big grey trash can with liner', kind='trashCan', opts=dict(d=0.56, h=0.69, color='#6b7076'), x=12.0 * F, y=4.4 * F, ev='t0301_A, t0309_A')
-add(g, 'Black backpack', kind='backpack', x=11.0 * F, y=3.2 * F, rot=20, ev='t0297_A, t0309_A')
+add(g, 'Big grey trash can with liner', kind='trashCan', opts=dict(d=0.56, h=0.69, color='#6b7076'), x=12.0 * F + DX, y=4.4 * F, ev='t0301_A, t0309_A')
+add(g, 'Black backpack', kind='backpack', x=11.0 * F + DX, y=3.2 * F, rot=20, ev='t0297_A, t0309_A')
 prep = S(7.25 * F, 8.85 * F, 1.52, 0.76, 0.76, 'up')
 add(g, 'Prep table (white top)', kind='deskTable', opts=dict(w=1.52, d=0.76, h=0.76, top='#f4f4f2', legs='#c5cad0'), x=prep.x, y=prep.y, facing='up', label=True, ev='t0365_A, t0381_B')
 on(g, prep, -0.05, 0.02, 'A&D HR-100A balance with breeze break', glb='lw_balance_hr100a.glb', up='z', src='labware', label=True, seq=1, ev='t0381_B')
@@ -195,9 +199,9 @@ for u, v, nm, spec in [
     on(g, t2, u, v, nm, ev='t0385_A, t0389_B', **spec)
 on(g, t2, 0.3, 0.05, 'White bucket under table 2', elev=0, kind='bucket', opts=dict(d=0.28, h=0.36, body='#f4f4f2', lid='#f2c230'), ev='t0401_B')
 add(g, 'Purple office chair', kind='officeChair', opts=dict(seat='#6b2a6a', back='#24272c'), x=3.3 * F, y=7.0 * F, rot=200, ev='t0389_B, t0393_B')
-add(g, 'Black drafting stool holding the power strip', kind='stool', x=13.3 * F, y=9.6 * F, src='tour', ev='#288 photos')
-add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=dict(w=0.81, d=0.43, h=0.47, rods=0.5), x=10.8 * F, y=2.4 * F, elev=2.84, src='tour', est=True, ev='w02MRlZhpNk thumbnail')
-add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F, y=9.85 * F, elev=2.59, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
+add(g, 'Black drafting stool holding the power strip', kind='stool', x=13.3 * F + DX, y=9.6 * F, src='tour', ev='#288 photos')
+add(g, 'Quest Dual 155 dehumidifier (on the roof)', kind='dehumidifier', opts=dict(w=0.81, d=0.43, h=0.47, rods=0.5), x=10.8 * F + DX, y=2.4 * F, elev=2.84, src='tour', est=True, ev='w02MRlZhpNk thumbnail')
+add(g, 'Enclosure camera picam-ot2 (offline since 11-09)', kind='camera', opts=dict(cone=0.0, fov=95, tilt=-38), x=13.55 * F + DX, y=9.85 * F, elev=2.59, rot=-126, src='tour', est=True, wall=True, ev='10/01 frame')
 
 # ============================================================================ 2. the PiPER corner
 g = group('piper', 'The PiPER corner', 'Arm cell on its pine table, the H2D, and the AprilTag bench', cam=[4.7, 2.9, 4.9], at=[1.3, 0.85, 4.45], fov=50, drift=-10)
@@ -497,7 +501,7 @@ add(g, 'Yellow-and-black cable ramp', kind='cableRamp', opts=dict(l=0.9), x=3.4,
 
 # ============================================================================ 7. the sink counter and door 154-2
 g = group('sink', 'The sink counter', 'Tools on the counter; bins and a chair by door 154-2', cam=[4.6, 2.6, 3.9], at=[7.2, 0.9, 1.5], fov=46, drift=-8)
-snk = S(W - 0.38, 6.4 * F, 7.6 * F, 0.76, 0.91, 'left')
+snk = S(W - 0.38, 1.615, 2.99, 0.76, 0.91, 'left')
 for u, v, nm, spec in [
     (-0.75, 0.0, 'Black touchscreen on a stand', dict(kind='laptop', opts=dict(w=0.22, d=0.15, color='#1f2226'))),
     (-0.5, 0.15, 'Red-and-white sticker sheet', dict(kind='sheet', opts=dict(w=0.2, d=0.15, color='#c0262d'))),
@@ -518,9 +522,9 @@ for u, v, nm, spec in [
     (0.6, -0.1, 'Clear bag of parts', dict(kind='bag', opts=dict(w=0.15, d=0.12, h=0.04))),
 ]:
     on(g, snk, u, v, nm, ev='t0237_A', **spec)
-add(g, 'Black mesh drafting chair by door 154-2', kind='labStool', opts=dict(back=True, h=0.72), x=6.55, y=0.75, rot=200, ev='t0209_A, t0213_B')
-add(g, 'Grey square bin by door 154-2', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#8a929b', square=True, bag=None), x=5.75, y=0.25, ev='t0213_A, t0229_B')
-add(g, 'Grey square bin by door 154-2 (second)', kind='trashCan', opts=dict(d=0.3, h=0.42, color='#a3a9b0', square=True, bag=None), x=5.4, y=0.22, ev='t0229_B, t0233_B')
+add(g, 'Black mesh drafting chair by door 154-2', kind='labStool', opts=dict(back=True, h=0.72), x=6.59, y=0.62, rot=200, ev='t0209_A, t0213_B; floor point measured in t0209_B')
+add(g, 'Grey square bin by door 154-2', kind='trashCan', opts=dict(d=0.3, h=0.45, color='#8a929b', square=True, bag=None), x=5.68, y=0.33, ev='t0213_A, t0229_B; measured in t0209_B (x 5.54-5.79)')
+add(g, 'Grey square bin by door 154-2 (second)', kind='trashCan', opts=dict(d=0.3, h=0.42, color='#a3a9b0', square=True, bag=None), x=5.4, y=0.24, ev='t0229_B, t0233_B')
 
 
 # ============================================================================ write
