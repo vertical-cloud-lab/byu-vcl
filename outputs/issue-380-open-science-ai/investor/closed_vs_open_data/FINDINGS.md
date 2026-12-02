@@ -326,11 +326,11 @@ Edison reads its own sources; the claims below are its reading of them, not chec
 **For DAL.** Its data would be the kind that the closed companies claim as their edge: made by its own
 autonomous lab. The results point to selective disclosure, as the memo already recommends. Publish what makes the
 results credible and draws users in: the data behind each paper, benchmarks and validation sets, with a DOI. Keep
-the bulk process data that trains the lab's own models in-house for a stated embargo period. Several of the partly
-open companies work this way: Radical AI, an alloy self-driving lab, released an open benchmark, and CuspAI an open
-dataset made with Meta, while keeping their core data.
-The first round found no DAL dataset with a DOI yet; one deposit under a written embargo rule would put DAL where
-those peers are. Licensing the data to AI developers shouldn't be counted on as revenue (H15). Anything DAL builds on
+the bulk process data that trains the lab's own models in-house for a stated embargo period. Several AI-for-science
+companies work this way. Radical AI, an alloy self-driving lab, released an open benchmark, and CuspAI an open
+dataset made with Meta. Enveda put 1.2 million curated mass spectra on Zenodo under CC BY while keeping its
+proprietary spectra. The first round found no DAL dataset with a DOI yet; one deposit under a written embargo rule
+would put DAL where those peers are. Licensing the data to AI developers shouldn't be counted on as revenue (H15). Anything DAL builds on
 open databases, such as the Materials Project or OQMD, is a supply risk (H17), best handled by keeping copies of
 the bulk downloads their licences allow rather than relying on live access.
 
