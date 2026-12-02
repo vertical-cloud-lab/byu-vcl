@@ -57,9 +57,9 @@ sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
-// ambient occlusion (?ao=1): darkens corners, the floor under furniture and between packed objects, as room light does
+// ambient occlusion (GTAO; ?ao=0 to skip): darkens corners, the floor under furniture and between packed objects, as room light does
 let composer = null;
-if (Q.get('ao') === '1') {
+if (Q.get('ao') !== '0') {   // on by default; ?ao=0 turns it off
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const ao = new GTAOPass(scene, camera, W, H);
