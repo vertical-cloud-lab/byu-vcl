@@ -38,8 +38,9 @@ def _const(path: str, name: str):
 
 def parks() -> list[tuple[str, tuple]]:
     import atom_base as AB
-    used = {"front": "every clip's start", "front_left": "every clip's start", "right": "vacuum, plate",
-            "left": "no clip parks here now"}
+    # round 20: atom_base.PARK["left"] (-760, -40, 90), which no clip used, is deleted (round 19 had it 10 mm from the
+    # rePowder's B570 sign at 1.9 m)
+    used = {"front": "every clip's start", "front_left": "every clip's start", "right": "vacuum, plate"}
     out = [(f"atom_base.PARK['{k}'] ({used.get(k, '')})", v) for k, v in AB.PARK.items()]
     import repowder.model as M
     cx = float(M.CHUTE_X)

@@ -2,26 +2,6 @@
  "what": "the turnaround's MiR250 parks (model frame, footprint 800 x 580 mm) against the lab's floor props round the rePowder, in plan; gap_mm < 0 would be an overlap",
  "rows": [
   {
-   "park": "atom_base.PARK['left'] (no clip parks here now)",
-   "model_xy_yaw": [
-    -760.0,
-    -40.0,
-    90.0
-   ],
-   "world_box": [
-    -4825,
-    -2140,
-    -4245,
-    -1340
-   ],
-   "nearest": "repowder b570",
-   "gap_mm": 10,
-   "next": "the powder point (not in the vacuum clip)",
-   "next_gap_mm": 118,
-   "nearest_below_cabinet": "the powder point (not in the vacuum clip)",
-   "gap_below_cabinet_mm": 118
-  },
-  {
    "park": "atom_crucible.MIR2_AT",
    "model_xy_yaw": [
     -960.0,

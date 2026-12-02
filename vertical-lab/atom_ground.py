@@ -148,7 +148,6 @@ ATOMIZER_SPOTS = {
     "dock": (288.0, -530.0, 0.0),        # setup_lab.DOCK_Y / alloy_atomize.END_POSE / alloy_print.START (world y -2230)
     "front": (150.0, -760.0, 0.0),       # atom_base.PARK (atom_bn, atom_crucible MiR 1, the clips' default)
     "front_left": (-560.0, -620.0, 0.0),
-    "left": (-760.0, -40.0, 90.0),       # beside the chamber's door, facing it
     "right": (760.0, -560.0, 0.0),       # atom_plate, atom_sleeve, atom_vacuum's MiR 1
     "latch": (650.0, -560.0, 0.0),       # atom_latch.A_AT
     "lid": (-500.0, -600.0, 0.0),        # atom_latch.B_AT
@@ -187,7 +186,8 @@ for _k, (_f, _c) in SPOT_SOURCE.items():
 # y 120..340, on the floor): the lab's plates leave them out (lab._repowder, fixture_meshes). The clips that use them
 # don't check a parked MiR against the machine (collide.py checks movers only while they move), so this is a layout
 # fault of those clips, not a plate's. Round 15: worked out from the spots (in_pump), not listed, so a spot moved off
-# the pump gets its plate back ("left", "crucible_left" and atom_container's "brush" stand in it now). "fork"
+# the pump gets its plate back ("crucible_left" and atom_container's "brush" stood in it then; round 20 dropped
+# "left", atom_base's beside-the-door park, which no clip used and whose plate the pump always kept out). "fork"
 # (atom_container's MiR 2, x 510..1090, y -880..-80 at yaw 90) stands where chapter 3 (alloy_print.py) puts the sieve
 # wash module's stand, in front of the utility cabinet: left out by name.
 PUMP = (-880.0, -420.0, 120.0, 340.0)

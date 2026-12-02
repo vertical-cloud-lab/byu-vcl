@@ -52,9 +52,10 @@ JOINTS = tuple(JOINT_GROUP)
 FLOOR_C = (0.93, 0.93, 0.92)
 TAPE_C = (0.95, 0.78, 0.10)          # the yellow floor tape round the atomizer's containment area (DAL daily SOP)
 # where the two MiR250s park, model frame (x, y, yaw deg). FRONT: in front of the chamber for the furnace, the lid
-# and the container; LEFT: beside the door, facing it, for the chamber, the stack and the nut under the crucible.
-PARK = dict(front=(150.0, -760.0, 0.0), front_left=(-560.0, -620.0, 0.0), left=(-760.0, -40.0, 90.0),
-            right=(760.0, -560.0, 0.0))
+# and the container. Round 20 (#303, PR #318): LEFT, beside the door facing it (-760, -40, 90), is gone: no clip parked
+# there (the crucible clips' MiR250 2 stands at atom_crucible.MIR2_AT since round 15), it stood on the model's vacuum
+# pump, and round 19's check (atom_parks_check.py) had it 10 mm from the rePowder's B570 sign at 1.9 m.
+PARK = dict(front=(150.0, -760.0, 0.0), front_left=(-560.0, -620.0, 0.0), right=(760.0, -560.0, 0.0))
 # round 19 (#303, PR #318): the lab's own floor props round the rePowder (lab_props.py), world mm: from the 680R's
 # west side to the rePowder's back corner, from the aisle's north edge to rack N's side of the gas panel. In it:
 # #379's fire point (the B570 on its post, the 680R, the Super D pail), the batch's kit board on the post, the

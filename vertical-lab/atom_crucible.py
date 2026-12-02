@@ -55,7 +55,8 @@ ROD_SPIN = 270.0     # the rod taken with the fingers across the lever's line (y
 TURN = R((0, 0, 1), 90.0)   # the tools sit turned 90 deg on what they hold, so at the furnace the 2F-85's fingers
                             # close along y, across the lever (at 70 deg its eye is 63 mm from the axis)
 TURN_OUT, ROD_SPIN_OUT = TURN, ROD_SPIN     # the out clip with the in clip's settings (second render, 02:30)
-MIR2_AT = (-960.0, -440.0, 90.0)  # MiR250 2: 200 mm further left than PARK["left"], so the key's handle (500 mm out)
+MIR2_AT = (-960.0, -440.0, 90.0)  # MiR250 2: 200 mm further left than atom_base's beside-the-door park (x -760, gone
+                                  # since round 20), so the key's handle (500 mm out)
                                   # is a comfortable reach and arm 2's wrist stays clear of the open lid (x -375..-152);
                                   # round 15 (PR #318, "fix collisions, nonsensical parts"): 300 mm further forward, as at
                                   # y -40 it stood on the vacuum pump (x -880..-420, y 120..340) for both clips; 60 mm clear.

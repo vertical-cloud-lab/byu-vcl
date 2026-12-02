@@ -118,6 +118,10 @@ MiR250 docks to without markers. It parks 100 mm further forward (y -340 to -440
 both crucible clips were drawn again, each still at 0 frames. `PARK['left']`, 10 mm from the B570's flag sign at
 1.85-2.07 m (118 mm at body height), is used by no clip now.
 
+**Round 20:** `PARK['left']` is deleted from `atom_base.py`, with its copy in `atom_ground.ATOMIZER_SPOTS` (it stood on
+the model's vacuum pump, so the floor plates always left it out: the plates drawn are byte-identical). Re-run, the check
+lists 18 parks, the nearest `atom_crucible.MIR2_AT`, 110 mm from the B570 at any height.
+
 ### The machining cell's route
 
 Round 16 left the cell's MiR250 route (from the aisle down the row's west end, then along the corridor behind the row
