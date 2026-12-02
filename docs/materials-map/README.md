@@ -114,8 +114,17 @@ The ranges come from two scenarios for aggregates, the sand, gravel and crushed 
 that make up about 80% of concrete and all of unbound fill. The carbonate-rich scenario
 uses US crushed stone, which is 70% limestone and dolomite (USGS MCS 2026), in US
 proportions. The silicate scenario treats all aggregates as average crustal rock (CRC
-Handbook). The truth for the world lies between them. Each material is converted to
-elements with a recipe from a cited analysis, listed in
+Handbook). The truth for the world lies between them.
+
+![How the element shares move with the carbonate share of aggregates](figures/aggregate_sensitivity.png)
+
+Between the two ends, every share moves in a straight line. Calcium passes silicon once
+about a third (34%) of the world's aggregates is limestone or dolomite. Oxygen hardly
+moves, because carbonate rock and silicate rock are both just under half oxygen (48%
+and 46%). The numbers
+are in [`data/aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv).
+
+Each material is converted to elements with a recipe from a cited analysis, listed in
 [`scripts/compositions.py`](scripts/compositions.py):
 
 - cement: oxide ranges for Portland cement
@@ -622,6 +631,7 @@ python 13_suppliers.py          # largest producers, and largest country against
 python 14_price_volume.py       # production against price, per element
 python 15_engineered_map.py     # engineered materials by material and form
 python 16_element_classes.py    # the class of material that holds each element
+python 18_aggregate_sensitivity.py # element shares against the carbonate share of aggregates
 ```
 
 The research tables in `data/` (production, forms, distributors, suppliers, and the
@@ -638,7 +648,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/element_production.csv`](data/element_production.csv), [`element_contributions.csv`](data/element_contributions.csv) | primary production per element, and each conversion behind it |
 | [`data/element_value.csv`](data/element_value.csv), [`element_value_chains.csv`](data/element_value_chains.csv) | value of each element's production at 2024 prices |
 | [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
-| [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv) | element shares of the flow and the stock (both scenarios), of each class, and each element's split across classes |
+| [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both scenarios), of each class, and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
 | [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/production.csv`](data/production.csv) | world and regional production figures, 377 sourced rows |
