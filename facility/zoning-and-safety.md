@@ -231,7 +231,7 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
 - **Wet sludge and polishing slurry** kept in vented containers and settled before anything reaches a drain
   ([`utilities.md`](utilities.md)).
 - **Hydrogen detection where wet powder can occur,** recommended, since no code found requires it
-  ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md)):
+  ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/0b3a493/vertical-lab/safety/hydrogen-detection.md)):
   %LEL heads within about 12 in of the roof deck, one over each cluster of sources (5, 7 or 9 by building size), and a ppm
   sensor in the top of each Shuttle, whose chilled-water docks sit beside trays of powder. A warning at 10 % of the
   LEL runs the high exhaust at full speed, shuts that Shuttle's chilled water and stops its docking. An alarm at 25 %
