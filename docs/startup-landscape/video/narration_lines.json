@@ -1,0 +1,157 @@
+{
+ "voice": "Kokoro v1.0 af_heart (kokoro-onnx, open weights), speed 0.96",
+ "rate": 24000,
+ "model_sha256": {
+  "kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+  "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+ },
+ "lines": {
+  "t1": {
+   "scene": "title",
+   "text": "This is a readout of the lab's survey of 25 AI-for-materials and self-driving-lab startups: what they raised, how their teams grew, and who they hire. It draws on registry filings, archived team pages, and 974 job postings.",
+   "say": "This is a readout of the lab's survey of twenty-five AI for materials and self-driving-lab startups: what they raised, how their teams grew, and who they hire. It draws on registry filings, archived team pages, and nine hundred seventy-four job postings.",
+   "phonemes": "ðɪs ɪz ɐ ɹˈiːdaʊt ʌvðə lˈæbz sˈɜːveɪ ʌv twˈɛntifˈaɪv ˌeɪˈaɪ fɔːɹ mətˈɪɹiəlz ænd sˈɛlfdɹˈaɪvɪŋlˈæb stˈɑːɹɾʌps: wˌʌt ðeɪ ɹˈeɪzd, hˌaʊ ðɛɹ tˈiːmz ɡɹˈuː, ænd hˌuː ðeɪ hˈaɪɚ. ɪt dɹˈɔːz ˌɔn ɹˈɛdʒɪstɹi fˈaɪlɪŋz, ˈɑːɹkaɪvd tˈiːm pˈeɪdʒᵻz, ænd nˈaɪn hˈʌndɹɪd sˈɛvəntifˈɔːɹ dʒˈɑːb pˈoʊstɪŋz.",
+   "seconds": 16.77
+  },
+  "a1": {
+   "scene": "funding",
+   "text": "First, the money. Companies funded before 2024 raised in small steps over many years. Citrine reached $66 million across six rounds, and Emerald Cloud Lab about $100 million. No single round passed $97 million.",
+   "say": "First, the money. Companies funded before twenty twenty-four raised in small steps over many years. Citrine reached sixty-six million dollars across six rounds, and Emerald Cloud Lab about a hundred million. No single round passed ninety-seven million.",
+   "phonemes": "fˈɜːst, ðə mˈʌni. kˈʌmpəniz fˈʌndᵻd bᵻfˌɔːɹ twˈɛnti twˈɛntifˈɔːɹ ɹˈeɪzd ɪn smˈɔːl stˈɛps ˌoʊvɚ mˈɛni jˈɪɹz. sˈɪtɹiːn ɹˈiːtʃt sˈɪkstisˈɪks mˈɪliən dˈɑːlɚz əkɹˌɑːs sˈɪks ɹˈaʊndz, ænd ˈɛmɚɹəld klˈaʊd lˈæb ɐbˌaʊt ɐ hˈʌndɹɪd mˈɪliən. nˈoʊ sˈɪŋɡəl ɹˈaʊnd pˈæst nˈaɪntisˈɛvən mˈɪliən.",
+   "seconds": 16.66
+  },
+  "a2": {
+   "scene": "funding",
+   "text": "The companies funded since 2024 raise more than that at once. Periodic Labs opened with a $300 million seed. Lila Sciences raised $550 million in seven months. And CuspAI's Series B alone was $450 million.",
+   "say": "The companies funded since twenty twenty-four raise more than that at once. Periodic Labs opened with a three hundred million dollar seed. Lila Sciences raised five hundred fifty million in seven months. And CuspAI's Series B alone was four hundred fifty million.",
+   "phonemes": "ðə kˈʌmpəniz fˈʌndᵻd sˈɪns twˈɛnti twˈɛntifˈɔːɹ ɹˈeɪz mˈɔːɹ ðɐn ðæt ɐtwˈʌns. pˌiəɹɪˈɑːdɪk lˈæbz ˈoʊpənd wɪð ɐ θɹˈiː hˈʌndɹɪd mˈɪliən dˈɑːlɚ sˈiːd. lˈiːlə sˈaɪənsᵻz ɹˈeɪzd fˈaɪv hˈʌndɹɪd fˈɪfti mˈɪliən ɪn sˈɛvən mˈʌnθs. ænd kˈʌsp ˌeɪˈaɪz sˈɪɹiz bˈiː ɐlˈoʊn wʌz fˈɔːɹ hˈʌndɹɪd fˈɪfti mˈɪliən.",
+   "seconds": 17.13
+  },
+  "b1": {
+   "scene": "team",
+   "text": "Second, the people. After a round, a team does not jump; it builds. Periodic had 28 people on LinkedIn a week after its seed, 36 three months later, and 110 by late November. Lila went from 147 to 567 in sixteen months. Medra and CuspAI each more than doubled in a year.",
+   "say": "Second, the people. After a round, a team does not jump; it builds. Periodic had twenty-eight people on LinkedIn a week after its seed, thirty-six three months later, and a hundred and ten by late November. Lila went from a hundred forty-seven to five hundred sixty-seven in sixteen months. Medra and CuspAI each more than doubled in a year.",
+   "phonemes": "sˈɛkənd, ðə pˈiːpəl. ˈæftɚɹ ɐ ɹˈaʊnd, ɐ tˈiːm dʌznˌɑːt dʒˈʌmp; ɪt bˈɪldz. pˌiəɹɪˈɑːdɪk hæd twˈɛntiˈeɪt pˈiːpəl ˌɔn lˈɪŋkt ɪn ɐ wˈiːk ˈæftɚɹ ɪts sˈiːd, θˈɜːɾisˈɪks θɹˈiː mˈʌnθs lˈeɪɾɚ, ænd ɐ hˈʌndɹɪd ænd tˈɛn baɪ lˈeɪt noʊvˈɛmbɚ. lˈiːlə wɛnt fɹʌm ɐ hˈʌndɹɪd fˈɔːɹɾisˈɛvən tə fˈaɪv hˈʌndɹɪd sˈɪkstisˈɛvən ɪn sˈɪkstiːn mˈʌnθs. mˈɛdɹə ænd kˈʌsp ˌeɪˈaɪ ˈiːtʃ mˈɔːɹ ðɐn dˈʌbəld ɪn ɐ jˈɪɹ.",
+   "seconds": 21.53
+  },
+  "b2": {
+   "scene": "team",
+   "text": "Where no large round came, teams shrank. Citrine went from 84 to 68, Mitra Chem from a peak of 67 to 46, and Aionics from 17 to 12. Chemify, an older company that kept raising, kept growing.",
+   "say": "Where no large round came, teams shrank. Citrine went from eighty-four to sixty-eight, Mitra Chem from a peak of sixty-seven to forty-six, and Aionics from seventeen to twelve. Chemify, an older company that kept raising, kept growing.",
+   "phonemes": "wˌɛɹ nˈoʊ lˈɑːɹdʒ ɹˈaʊnd kˈeɪm, tˈiːmz ʃɹˈæŋk. sˈɪtɹiːn wɛnt fɹʌm ˈeɪɾifˈɔːɹ tə sˈɪkstiˈeɪt, mˈɪtɹə kˈɛm fɹʌm ɐ pˈiːk ʌv sˈɪkstisˈɛvən tə fˈɔːɹɾisˈɪks, ænd eɪˈɑːnɪks fɹʌm sˈɛvəntˌiːn tə twˈɛlv. kˈɛmᵻfˌaɪ, ɐn ˈoʊldɚ kˈʌmpəni ðæt kˈɛpt ɹˈeɪzɪŋ, kˈɛpt ɡɹˈoʊɪŋ.",
+   "seconds": 15.21
+  },
+  "b3": {
+   "scene": "team",
+   "text": "These are people who list the company on LinkedIn, read from archived pages. They show the trend, not the payroll.",
+   "say": "These are people who list the company on LinkedIn, read from archived pages. They show the trend, not the payroll.",
+   "phonemes": "ðiːz ɑːɹ pˈiːpəl hˌuː lˈɪst ðə kˈʌmpəni ˌɔn lˈɪŋkt ˈɪn, ɹˈiːd fɹʌm ˈɑːɹkaɪvd pˈeɪdʒᵻz. ðeɪ ʃˈoʊ ðə tɹˈɛnd, nˌɑːt ðə pˈeɪɹoʊl.",
+   "seconds": 7.1
+  },
+  "c1": {
+   "scene": "postings",
+   "text": "Third, the jobs. Until 2025, these companies posted a handful of roles a quarter.",
+   "say": "Third, the jobs. Until twenty twenty-five, these companies posted a handful of roles a quarter.",
+   "phonemes": "θˈɜːd, ðə dʒˈɑːbz. ʌntˈɪl twˈɛnti twˈɛntifˈaɪv, ðiːz kˈʌmpəniz pˈoʊstᵻd ɐ hˈændfəl ʌv ɹˈoʊlz ɐ kwˈɔːɹɾɚ.",
+   "seconds": 6.17
+  },
+  "c2": {
+   "scene": "postings",
+   "text": "Then Periodic Labs posted its first 13 roles, a week before it announced its seed. Eight of them were lab hardware and facilities: automation, controls, mechanical, reliability, robotics and systems engineers, and a facilities manager.",
+   "say": "Then Periodic Labs posted its first thirteen roles, a week before it announced its seed. Eight of them were lab hardware and facilities: automation, controls, mechanical, reliability, robotics and systems engineers, and a facilities manager.",
+   "phonemes": "ðˈɛn pˌiəɹɪˈɑːdɪk lˈæbz pˈoʊstᵻd ɪts fˈɜːst θˈɜːtiːn ɹˈoʊlz, ɐ wˈiːk bᵻfˌɔːɹ ɪɾ ɐnˈaʊnst ɪts sˈiːd. ˈeɪt ʌv ðˌɛm wɜː lˈæb hˈɑːɹdwɛɹ ænd fəsˈɪlᵻɾiz: ˌɔːɾəmˈeɪʃən, kəntɹˈoʊlz, mᵻkˈænɪkəl, ɹᵻlˌaɪəbˈɪlᵻɾi, ɹoʊbˈɑːɾɪks ænd sˈɪstəmz ˌɛndʒɪnˈɪɹz, ænd ɐ fəsˈɪlᵻɾiz mˈænɪdʒɚ.",
+   "seconds": 16.19
+  },
+  "c3": {
+   "scene": "postings",
+   "text": "After the 2025 rounds, postings ran at about a hundred a quarter, nearly half of them Lila's.",
+   "say": "After the twenty twenty-five rounds, postings ran at about a hundred a quarter, nearly half of them Lila's.",
+   "phonemes": "ˈæftɚ ðə twˈɛnti twˈɛntifˈaɪv ɹˈaʊndz, pˈoʊstɪŋz ɹˈæn æɾ ɐbˌaʊt ɐ hˈʌndɹɪd ɐ kwˈɔːɹɾɚ, nˌɪɹli hˈæf ʌv ðˌɛm lˈiːləz.",
+   "seconds": 6.23
+  },
+  "c4": {
+   "scene": "postings",
+   "text": "Companies that build labs hire lab people. Computational ones hire for the market: since CuspAI's Series B, 13 of its 22 new roles are in partnerships, programs, product and talent.",
+   "say": "Companies that build labs hire lab people. Computational ones hire for the market: since CuspAI's Series B, thirteen of its twenty-two new roles are in partnerships, programs, product and talent.",
+   "phonemes": "kˈʌmpəniz ðæt bˈɪld lˈæbz hˈaɪɚ lˈæb pˈiːpəl. kˌɑːmpjuːtˈeɪʃənəl wˈʌnz hˈaɪɚ fɚðə mˈɑːɹkɪt: sˈɪns kˈʌsp ˌeɪˈaɪz sˈɪɹiz bˈiː, θˈɜːtiːn ʌv ɪts twˈɛntitˈuː nˈuː ɹˈoʊlz ɑːɹ ɪn pˈɑːɹtnɚʃˌɪps, pɹˈoʊɡɹæmz, pɹˈɑːdʌkt ænd tˈælənt.",
+   "seconds": 13.25
+  },
+  "d1": {
+   "scene": "pay",
+   "text": "Fourth, what lab roles pay, from the ranges companies publish. An Emerald Cloud Lab operator: $20 to $26 an hour. Its shift manager: $70,000 to $90,000 a year. Technicians at Radical AI and Lila: from the high sixties to $115,000.",
+   "say": "Fourth, what lab roles pay, from the ranges companies publish. An Emerald Cloud Lab operator: twenty to twenty-six dollars an hour. Its shift manager: seventy to ninety thousand dollars a year. Technicians at Radical AI and Lila: from the high sixties to a hundred fifteen thousand.",
+   "phonemes": "fˈɔːɹθ, wˌʌt lˈæb ɹˈoʊlz pˈeɪ, fɹʌmðə ɹˈeɪndʒᵻz kˈʌmpəniz pˈʌblɪʃ. ɐn ˈɛmɚɹəld klˈaʊd lˈæb ˈɑːpɚɹˌeɪɾɚ: twˈɛnti tə twˈɛntisˈɪks dˈɑːlɚz ɐn ˈaʊɚ. ɪts ʃˈɪft mˈænɪdʒɚ: sˈɛvənti tə nˈaɪnti θˈaʊzənd dˈɑːlɚz ɐ jˈɪɹ. tɛknˈɪʃənz æt ɹˈædɪkəl ˌeɪˈaɪ ænd lˈiːlə: fɹʌmðə hˈaɪ sˈɪkstiz tʊ ɐ hˈʌndɹɪd fˈɪftiːn θˈaʊzənd.",
+   "seconds": 18.88
+  },
+  "d2": {
+   "scene": "pay",
+   "text": "Periodic pays more: $45 to $67 an hour for a contract lab technician, $200,000 to $250,000 for an automation engineer, and up to $350,000 for a research scientist.",
+   "say": "Periodic pays more: forty-five to sixty-seven dollars an hour for a contract lab technician, two hundred to two hundred fifty thousand for an automation engineer, and up to three hundred fifty thousand for a research scientist.",
+   "phonemes": "pˌiəɹɪˈɑːdɪk pˈeɪz mˈɔːɹ: fˈɔːɹɾifˈaɪv tə sˈɪkstisˈɛvən dˈɑːlɚz ɐn ˈaʊɚ fɚɹə kˈɑːntɹækt lˈæb tɛknˈɪʃən, tˈuː hˈʌndɹɪd tə tˈuː hˈʌndɹɪd fˈɪfti θˈaʊzənd fɚɹən ˌɔːɾəmˈeɪʃən ˌɛndʒɪnˈɪɹ, ænd ˌʌp tə θɹˈiː hˈʌndɹɪd fˈɪfti θˈaʊzənd fɚɹɚ ɹᵻsˈɜːtʃ sˈaɪəntɪst.",
+   "seconds": 14.23
+  },
+  "d3": {
+   "scene": "pay",
+   "text": "These are the figures to price a staffing plan against.",
+   "say": "These are the figures to price a staffing plan against.",
+   "phonemes": "ðiːz ɑːɹ ðə fˈɪɡjɚz tə pɹˈaɪs ɐ stˈæfɪŋ plˈæn ɐɡˈɛnst.",
+   "seconds": 2.84
+  },
+  "e1": {
+   "scene": "turnover",
+   "text": "Fifth, who leaves. Emerald Cloud Lab's team page has held near a hundred people for six years, but its laboratory operations group went from 40 to 6.",
+   "say": "Fifth, who leaves. Emerald Cloud Lab's team page has held near a hundred people for six years, but its laboratory operations group went from forty to six.",
+   "phonemes": "fˈɪfθ, hˌuː lˈiːvz. ˈɛmɚɹəld klˈaʊd lˈæbz tˈiːm pˈeɪdʒ hɐz hˈɛld nˌɪɹ ɐ hˈʌndɹɪd pˈiːpəl fɔːɹ sˈɪks jˈɪɹz, bˌʌt ɪts lˈæbɹətˌɔːɹi ˌɑːpɚɹˈeɪʃənz ɡɹˈuːp wɛnt fɹʌm fˈɔːɹɾi tə sˈɪks.",
+   "seconds": 9.98
+  },
+  "e2": {
+   "scene": "turnover",
+   "text": "At Citrine, the co-founder and chief science officer left in 2022, and five of the seven functional heads listed in 2019 were gone by the end of 2023.",
+   "say": "At Citrine, the co-founder and chief science officer left in twenty twenty-two, and five of the seven functional heads listed in twenty nineteen were gone by the end of twenty twenty-three.",
+   "phonemes": "æt sˈɪtɹiːn, ðə kˈoʊfˈaʊndɚ ænd tʃˈiːf sˈaɪəns ˈɑːfɪsɚ lˈɛft ɪn twˈɛnti twˈɛntitˈuː, ænd fˈaɪv ʌvðə sˈɛvən fˈʌŋkʃənəl hˈɛdz lˈɪstᵻd ɪn twˈɛnti nˈaɪntiːn wɜː ɡɔn baɪ ðɪ ˈɛnd ʌv twˈɛnti twˈɛntiθɹˈiː.",
+   "seconds": 10.97
+  },
+  "e3": {
+   "scene": "turnover",
+   "text": "Mattiq and Aionics changed chief executives, and Orbital and Tetsuwan changed direction.",
+   "say": "Mattiq and Aionics changed chief executives, and Orbital and Tetsuwan changed direction.",
+   "phonemes": "mˈæɾɪk ænd eɪˈɑːnɪks tʃˈeɪndʒd tʃˈiːf ɛɡzˈɛkjuːtˌɪvz, ænd ˈɔːɹbɪɾəl ænd tˈɛtsuːwən tʃˈeɪndʒd dᵻɹˈɛkʃən.",
+   "seconds": 5.35
+  },
+  "f1": {
+   "scene": "vcl",
+   "text": "For the Vertical Cloud Lab, three things carry over. One: the nearest staffing model is Emerald Cloud Lab, which hired in Pittsburgh for Carnegie Mellon's cloud lab: operators, a shift manager and a scientific operations role.",
+   "say": "For the Vertical Cloud Lab, three things carry over. One: the nearest staffing model is Emerald Cloud Lab, which hired in Pittsburgh for Carnegie Mellon's cloud lab: operators, a shift manager and a scientific operations role.",
+   "phonemes": "fɚðə vˈɜːɾɪkəl klˈaʊd lˈæb, θɹˈiː θˈɪŋz kˈæɹi ˈoʊvɚ. wˌʌn: ðə nˌɪɹɪst stˈæfɪŋ mˈɑːdəl ɪz ˈɛmɚɹəld klˈaʊd lˈæb, wˌɪtʃ hˈaɪɚd ɪn pˈɪtsbɜːɡ fɔːɹ kˈɑːɹnəɡi mˈɛlənz klˈaʊd lˈæb: ˈɑːpɚɹˌeɪɾɚz, ɐ ʃˈɪft mˈænɪdʒɚ ænd ɐ saɪəntˈɪfɪk ˌɑːpɚɹˈeɪʃənz ɹˈoʊl.",
+   "seconds": 14.76
+  },
+  "f2": {
+   "scene": "vcl",
+   "text": "Two: plan for hiring to trail the money. Periodic's team grew by 8 people in the three months after its seed, and by 74 in the eleven months after that.",
+   "say": "Two: plan for hiring to trail the money. Periodic's team grew by eight people in the three months after its seed, and by seventy-four in the eleven months after that.",
+   "phonemes": "tˈuː: plˈæn fɔːɹ hˈaɪɚɹɪŋ tə tɹˈeɪl ðə mˈʌni. pˌiəɹɪˈɑːdɪkz tˈiːm ɡɹˈuː baɪ ˈeɪt pˈiːpəl ɪnðə θɹˈiː mˈʌnθs ˈæftɚɹ ɪts sˈiːd, ænd baɪ sˈɛvəntifˈɔːɹ ɪnðɪ ᵻlˈɛvən mˈʌnθs ˈæftɚ ðˈæt.",
+   "seconds": 10.35
+  },
+  "f3": {
+   "scene": "vcl",
+   "text": "Three: industry money reaches labs like this one through strategic stakes and consortia more than venture rounds: Bruker's stake in Atinary, and CuspAI's materials foundry, with more than 45 founding partners.",
+   "say": "Three: industry money reaches labs like this one through strategic stakes and consortia more than venture rounds: Bruker's stake in Atinary, and CuspAI's materials foundry, with more than forty-five founding partners.",
+   "phonemes": "θɹˈiː: ˈɪndʌstɹi mˈʌni ɹˈiːtʃᵻz lˈæbz lˈaɪk ðˈɪswˌʌn θɹuː stɹətˈiːdʒɪk stˈeɪks ænd kənsˈɔːɹʃə mˈɔːɹ ðɐn vˈɛntʃɚ ɹˈaʊndz: bɹˈuːkɚz stˈeɪk ɪn ˈætɪnˌɛɹi, ænd kˈʌsp ˌeɪˈaɪz mətˈɪɹiəlz fˈaʊndɹi, wɪð mˈɔːɹ ðɐn fˈɔːɹɾifˈaɪv fˈaʊndɪŋ pˈɑːɹtnɚz.",
+   "seconds": 14.08
+  },
+  "g1": {
+   "scene": "limits",
+   "text": "The limits. LinkedIn counts include alumni. Archive coverage is uneven, so posting counts are lower bounds. No per-person histories were collected. And three companies still have no team-size series.",
+   "say": "The limits. LinkedIn counts include alumni. Archive coverage is uneven, so posting counts are lower bounds. No per-person histories were collected. And three companies still have no team-size series.",
+   "phonemes": "ðə lˈɪmɪts. lˈɪŋkt ɪn kˈaʊnts ɪŋklˈuːd ɐlˈʌmni. ˈɑːɹkaɪv kˈʌvɚɹɪdʒ ɪz ʌnˈiːvən, sˌoʊ pˈoʊstɪŋ kˈaʊnts ɑːɹ lˈoʊɚ bˈaʊndz. nˈoʊ pɜːpˈɜːsən hˈɪstɚɹiz wɜː kəlˈɛktᵻd. ænd θɹˈiː kˈʌmpəniz stˈɪl hæv nˈoʊ tˈiːmsˈaɪz sˈɪɹiz.",
+   "seconds": 13.23
+  },
+  "g2": {
+   "scene": "limits",
+   "text": "Every figure here is drawn from the data in the pull request, with its sources.",
+   "say": "Every figure here is drawn from the data in the pull request, with its sources.",
+   "phonemes": "ˈɛvɹi fˈɪɡjɚ hˈɪɹ ɪz dɹˈɔːn fɹʌmðə dˈeɪɾə ɪnðə pˈʊl ɹᵻkwˈɛst, wɪð ɪts sˈɔːɹsᵻz.",
+   "seconds": 4.46
+  }
+ }
+}

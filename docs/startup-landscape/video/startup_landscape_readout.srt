@@ -1,0 +1,83 @@
+1
+00:00:00,700 --> 00:00:17,470
+This is a readout of the lab's survey of 25 AI-for-materials and self-driving-lab startups: what they raised, how their teams grew, and who they hire. It draws on registry filings, archived team pages, and 974 job postings.
+
+2
+00:00:19,300 --> 00:00:35,960
+First, the money. Companies funded before 2024 raised in small steps over many years. Citrine reached $66 million across six rounds, and Emerald Cloud Lab about $100 million. No single round passed $97 million.
+
+3
+00:00:36,460 --> 00:00:53,590
+The companies funded since 2024 raise more than that at once. Periodic Labs opened with a $300 million seed. Lila Sciences raised $550 million in seven months. And CuspAI's Series B alone was $450 million.
+
+4
+00:00:55,420 --> 00:01:16,950
+Second, the people. After a round, a team does not jump; it builds. Periodic had 28 people on LinkedIn a week after its seed, 36 three months later, and 110 by late November. Lila went from 147 to 567 in sixteen months. Medra and CuspAI each more than doubled in a year.
+
+5
+00:01:17,450 --> 00:01:32,660
+Where no large round came, teams shrank. Citrine went from 84 to 68, Mitra Chem from a peak of 67 to 46, and Aionics from 17 to 12. Chemify, an older company that kept raising, kept growing.
+
+6
+00:01:33,160 --> 00:01:40,260
+These are people who list the company on LinkedIn, read from archived pages. They show the trend, not the payroll.
+
+7
+00:01:42,060 --> 00:01:48,230
+Third, the jobs. Until 2025, these companies posted a handful of roles a quarter.
+
+8
+00:01:48,730 --> 00:02:04,920
+Then Periodic Labs posted its first 13 roles, a week before it announced its seed. Eight of them were lab hardware and facilities: automation, controls, mechanical, reliability, robotics and systems engineers, and a facilities manager.
+
+9
+00:02:05,420 --> 00:02:11,650
+After the 2025 rounds, postings ran at about a hundred a quarter, nearly half of them Lila's.
+
+10
+00:02:12,150 --> 00:02:25,400
+Companies that build labs hire lab people. Computational ones hire for the market: since CuspAI's Series B, 13 of its 22 new roles are in partnerships, programs, product and talent.
+
+11
+00:02:27,220 --> 00:02:46,100
+Fourth, what lab roles pay, from the ranges companies publish. An Emerald Cloud Lab operator: $20 to $26 an hour. Its shift manager: $70,000 to $90,000 a year. Technicians at Radical AI and Lila: from the high sixties to $115,000.
+
+12
+00:02:46,600 --> 00:03:00,830
+Periodic pays more: $45 to $67 an hour for a contract lab technician, $200,000 to $250,000 for an automation engineer, and up to $350,000 for a research scientist.
+
+13
+00:03:01,330 --> 00:03:04,170
+These are the figures to price a staffing plan against.
+
+14
+00:03:05,980 --> 00:03:15,960
+Fifth, who leaves. Emerald Cloud Lab's team page has held near a hundred people for six years, but its laboratory operations group went from 40 to 6.
+
+15
+00:03:16,460 --> 00:03:27,430
+At Citrine, the co-founder and chief science officer left in 2022, and five of the seven functional heads listed in 2019 were gone by the end of 2023.
+
+16
+00:03:27,930 --> 00:03:33,280
+Mattiq and Aionics changed chief executives, and Orbital and Tetsuwan changed direction.
+
+17
+00:03:35,100 --> 00:03:49,860
+For the Vertical Cloud Lab, three things carry over. One: the nearest staffing model is Emerald Cloud Lab, which hired in Pittsburgh for Carnegie Mellon's cloud lab: operators, a shift manager and a scientific operations role.
+
+18
+00:03:50,360 --> 00:04:00,710
+Two: plan for hiring to trail the money. Periodic's team grew by 8 people in the three months after its seed, and by 74 in the eleven months after that.
+
+19
+00:04:01,210 --> 00:04:15,290
+Three: industry money reaches labs like this one through strategic stakes and consortia more than venture rounds: Bruker's stake in Atinary, and CuspAI's materials foundry, with more than 45 founding partners.
+
+20
+00:04:17,100 --> 00:04:30,330
+The limits. LinkedIn counts include alumni. Archive coverage is uneven, so posting counts are lower bounds. No per-person histories were collected. And three companies still have no team-size series.
+
+21
+00:04:30,830 --> 00:04:35,290
+Every figure here is drawn from the data in the pull request, with its sources.
