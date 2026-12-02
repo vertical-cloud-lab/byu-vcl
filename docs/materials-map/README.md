@@ -499,6 +499,8 @@ shows 26 of the 42. The other 16 have no share on a comparable basis:
 - paper, rare earths and niobium, for the reasons at the end of this section
 - Class 1 nickel is shown as all primary nickel instead
 
+What the figure shows:
+
 - **Bulk materials are spread across many companies.**
   - China Baowu made 130 Mt of steel in 2024, 6.9% of the world's; the ten largest
     steelmakers made 28%.
