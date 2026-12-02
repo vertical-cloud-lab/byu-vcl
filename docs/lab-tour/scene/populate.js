@@ -499,6 +499,17 @@ if (MODE === 'lineup') {
     ? { pos: new THREE.Vector3(...Q.get('cam').split(',').map(Number)), at: new THREE.Vector3(...Q.get('at').split(',').map(Number)), fov: +(Q.get('fov') || 60) }
     : OVER;
   still(view);
-  window.LAB = { ready: true, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
+  // pose({pos, R, fovY}): a walk frame's solved camera (populate/register.py): R is OpenCV's world-to-camera rotation
+  // (rows: camera right, down, forward in world axes), so roll is kept too; nothing is cut away
+  const pose = ({ pos, R, fovY }) => {
+    for (const x of ITEMS) { x.g.visible = true; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
+    const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(...R[0]), new THREE.Vector3(...R[1]).negate(), new THREE.Vector3(...R[2]).negate());
+    camera.position.set(...pos); camera.quaternion.setFromRotationMatrix(m);
+    camera.fov = fovY; camera.near = 0.03; camera.updateProjectionMatrix();
+    updateCutaway(camera.position);
+    MD.enclosureCutaway(ENC, camera.position);
+    renderer.render(scene, camera);
+  };
+  window.LAB = { ready: true, pose, view: (pos, at, fov = 50) => still({ pos: new THREE.Vector3(...pos), at: new THREE.Vector3(...at), fov }) };
 }
 window.READY = true;

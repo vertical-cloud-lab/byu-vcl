@@ -1,0 +1,71 @@
+{
+ "_note": "pixel u, v in the 1280 x 720 frame; plan x, height h, plan y (m); what",
+ "t0489_B": [
+  [
+   706,
+   76,
+   7.858,
+   2.134,
+   3.581,
+   "door 154A leaf, top left"
+  ],
+  [
+   917,
+   80,
+   7.858,
+   2.134,
+   4.495,
+   "door 154A leaf, top right"
+  ],
+  [
+   676,
+   585,
+   7.858,
+   0.01,
+   3.581,
+   "door 154A leaf, bottom left"
+  ],
+  [
+   530,
+   395,
+   7.098,
+   0.91,
+   3.109,
+   "sink counter top, front corner at the pilaster"
+  ]
+ ],
+ "t0209_B": [
+  [
+   550,
+   72.5,
+   6.066,
+   2.134,
+   0.0,
+   "door 154-2 leaf, top left"
+  ],
+  [
+   739,
+   72.5,
+   6.98,
+   2.134,
+   0.0,
+   "door 154-2 leaf, top right"
+  ],
+  [
+   550,
+   487.5,
+   6.066,
+   0.01,
+   0.0,
+   "door 154-2 leaf, bottom left"
+  ],
+  [
+   732.5,
+   492.5,
+   6.98,
+   0.01,
+   0.0,
+   "door 154-2 leaf, bottom right"
+  ]
+ ]
+}
