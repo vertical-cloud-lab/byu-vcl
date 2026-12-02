@@ -182,7 +182,7 @@ on(g, prep, 0.45, 0.15, 'Doser control board', kind='pcbBoard', opts=dict(w=0.1,
 on(g, prep, 0.55, -0.12, 'Wood block', kind='printedPart', opts=dict(w=0.18, d=0.07, h=0.07, color='#d9b27c'), rot=25, ev='t0381_B')
 for k in range(4):
     on(g, prep, -0.42 + 0.035 * k, 0.12 + 0.012 * k, f'20 mL vial with powder ({k + 1})', glb='lw_vial_20ml_powder.glb', up='z', src='labware', tint={'cap': '#c0262d'}, ev='t0381_B')
-on(g, prep, -0.6, -0.2, 'Wire spool and USB hub', kind='printedPart', opts=dict(w=0.08, d=0.08, h=0.05, color='#1f2226'), ev='t0381_B')
+on(g, prep, -0.6, -0.2, 'Wire spool and USB hub', kind='printedPart', opts=dict(w=0.08, d=0.08, h=0.05, color='#1f2226', look='device'), ev='t0381_B')
 on(g, prep, 0.15, 0.25, 'Tweezers and probe', kind='tool', opts=dict(kind='marker', color='#c5cad0', l=0.16), ev='t0381_B')
 t2 = S(3.05 * F, 8.85 * F, 1.2, 0.6, 0.74, 'up')
 add(g, 'Work table 2 (white top)', kind='deskTable', opts=dict(w=1.2, d=0.6, h=0.74, top='#efe9dc', legs='#c5cad0'), x=t2.x, y=t2.y, facing='up', ev='t0389_B, t0401_B')
@@ -284,7 +284,7 @@ on(g, bt, 0.35, 0.0, 'Analytical balance with draft shield', kind='analyticalBal
 on(g, bt, -0.1, 0.1, 'Network cable and small parts', kind='cableCoil', opts=dict(d=0.18, color='#2563eb', t=0.03), ev='t0173_B')
 on(g, bt, -0.4, -0.1, 'Clear bag of parts', kind='bag', opts=dict(w=0.2, d=0.15, h=0.04), ev='t0529_A')
 on(g, bt, 0.1, 0.2, 'Black remote / meter', kind='printedPart', opts=dict(w=0.05, d=0.12, h=0.02, color='#1f2226'), ev='t0529_A')
-on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12), ev='t0529_A')
+on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12, look='lanyard'), ev='t0529_A')
 add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=7.95, rot=-100, ev='t0505_A, t0529_A')
 add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=8.85, facing='right', ev='t0509_A, t0517_A')
 for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 9.25, 0, 0.5, 0.4, 0.4, True), (0.3, 9.25, 0.4, 0.45, 0.35, 0.3, True), (0.85, 9.2, 0, 0.45, 0.4, 0.45, True), (0.55, 8.6, 0, 0.6, 0.4, 0.35, False), (0.55, 8.6, 0.35, 0.4, 0.3, 0.25, True)]):
@@ -507,13 +507,13 @@ snk = S(W - 0.38, 1.615, 2.99, 0.76, 0.91, 'left')
 for u, v, nm, spec in [
     (-0.75, 0.0, 'Black touchscreen on a stand', dict(kind='laptop', opts=dict(w=0.22, d=0.15, color='#1f2226'))),
     (-0.5, 0.15, 'Red-and-white sticker sheet', dict(kind='sheet', opts=dict(w=0.2, d=0.15, color='#c0262d'))),
-    (-0.68, 0.22, 'Kimtech wipes box', B(0.12, 0.22, 0.1, '#f4f4f2', label='#2f9e7a')),
+    (-0.68, 0.22, 'Kimtech wipes box', B(0.12, 0.22, 0.1, '#f4f4f2', label='#2f9e7a', look='tissue')),
     (-0.45, -0.18, 'Phone on the counter', dict(kind='printedPart', opts=dict(w=0.08, d=0.16, h=0.01, color='#111111'))),
     (0.25, -0.15, 'Batteries (green)', dict(kind='tool', opts=dict(kind='marker', color='#2f9e4a', l=0.06))),
     (0.7, 0.2, 'Rag by the faucet', dict(kind='bag', opts=dict(w=0.15, d=0.12, h=0.03, color='#f4f4f2', opacity=1))),
     (-0.05, 0.3, 'Blue printed stand', dict(kind='printedPart', opts=dict(w=0.08, d=0.08, h=0.08, color='#2f6fe0', kind='stand'))),
     (-0.35, -0.05, 'White cable coil', dict(kind='cableCoil', opts=dict(d=0.2, color='#f4f4f2', t=0.02))),
-    (-0.2, 0.2, 'Blue tape dispenser', dict(kind='printedPart', opts=dict(w=0.12, d=0.06, h=0.08, color='#2563eb'))),
+    (-0.2, 0.2, 'Blue tape dispenser', dict(kind='printedPart', opts=dict(w=0.12, d=0.06, h=0.08, color='#2563eb', look='device'))),
     (-0.1, -0.1, 'Green tape roll', dict(kind='tool', opts=dict(kind='tape', color='#2f7d4a'))),
     (0.05, 0.1, 'Orange-handled cutters', dict(kind='tool', opts=dict(kind='pliers', color='#e8772e', l=0.2))),
     (0.15, 0.0, 'Orange-handled cutters 2', dict(kind='tool', opts=dict(kind='pliers', color='#e8772e', l=0.18))),

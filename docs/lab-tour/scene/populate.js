@@ -15,6 +15,7 @@ import { ASSET_BUILDERS } from './assets.js';
 import { BUILDERS as FURNITURE } from './assets_furniture.js';
 import { BUILDERS as ROOMKIT } from './assets_room.js';
 import { BUILDERS as EQUIPMENT } from './assets_equipment.js';
+import { BUILDERS as CLUTTER } from './assets_clutter.js';
 import { MATERIALS } from './tex.js';
 import { ROOM, ENCLOSURE } from './lab.js';
 
@@ -23,7 +24,7 @@ const Q = new URLSearchParams(location.search);
 const MODE = Q.get('mode') || 'populate';
 const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
 if (Q.get('tex') !== '0') MD.useMaterials(MATERIALS);   // procedural block, concrete, oak, epoxy, galvanized ... (?tex=0: flat colours)
-const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS, ...EQUIPMENT, ...FURNITURE, ...ROOMKIT };   // later modules win (pineTable: furniture's)
+const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS, ...CLUTTER, ...EQUIPMENT, ...FURNITURE, ...ROOMKIT };   // later modules win (benchScale: equipment's, pineTable: furniture's)
 const overlay = document.getElementById('overlay');
 
 const renderer = new THREE.WebGLRenderer({ antialias: Q.get('aa') !== '0', preserveDrawingBuffer: true });
