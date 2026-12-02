@@ -42,7 +42,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **Processed, steel leaves the mill about half as long products and half as flat.**
   Long means bar, rod, rebar and sections; flat means coil, sheet and plate. Copper is
   mostly drawn into wire (63%). Aluminium becomes extrusions (34%), sheet and foil (32%)
-  and castings (23%).
+  and castings (23%). Steel sheet and coil alone, about 440 Mt a year, weighs about as
+  much as all the world's plastics.
 - **Stock sellers list a very different mix from what the world makes.**
   - Carbon and alloy steel is 85% of the metal made, but 46% of a metals service
     centre's listings. Aluminium, stainless steel and copper alloys are 10% of the
@@ -60,7 +61,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **No company makes much of the bulk materials.** The largest steelmaker, China Baowu,
   makes 7% of the world's steel, and the largest cement maker, CNBM, has 12% of the
   world's capacity. Concentration rises as tonnage falls: CMOC mines 45% of the world's
-  cobalt and Nornickel refines 40% of its palladium.
+  cobalt and Nornickel refines 40% of its palladium. Countries are far more
+  concentrated than companies: China makes 54% of the world's steel, through many firms.
 
 ## Contents
 
@@ -283,6 +285,21 @@ Left out on purpose, to avoid counting the same mass twice:
 - **Plastics.** No credible world split by product form (film, sheet, pipe, profile,
   moulding) was found, only splits by polymer and by end use.
 
+![A map of engineered materials, by material and form](figures/engineered_map.png)
+
+Weighted by tonnage, the forms make one map of the 3.9 Gt of engineered material made in a
+year:
+
+- Half of it is steel. Hot-rolled sheet and coil alone (436 Mt) is about as heavy as all
+  plastics (431 Mt) or all paper and board (423 Mt).
+- Rebar is 8% of all engineered material and plate 7.5%.
+- Outside steel, the largest single tiles are sawnwood (256 Mt), containerboard (192 Mt)
+  and polypropylene (82 Mt).
+
+Form shares come from other years than the totals they divide: steel's are 2014 shares of
+hot-rolled products applied to 2024 raw steel, and 12% of that hot-rolled output is not
+itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
+
 The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
 rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
 source quote for each number. World and regional production figures, 377 sourced rows
@@ -476,12 +493,25 @@ shows 26 of the 42. The other 16 have no share on a comparable basis:
   gases (Linde $33bn, Air Liquide), tyres (Michelin, Bridgestone) and container glass.
 
 Company concentration is not country concentration (section 1d). China is the largest producer
-of 41 elements, often through many companies that each have a small share. Bases differ
-from row to row (capacity or output; 100% of subsidiaries or equity share; fiscal or
-calendar year), and joint ventures can appear under two owners. See
+of 41 elements, often through many companies that each have a small share.
+
+![The largest producing country against the largest company](figures/country_vs_company.png)
+
+Fourteen materials have both a company list and a USGS country table. For 13 of them the
+largest producing country holds 1.7 to 8 times the share of the largest company:
+
+- China makes 54% of the world's steel, but its largest steelmaker, Baowu, makes 7%. The
+  same holds for its aluminium (60% against Chalco's 10%), cement and refined copper.
+- Where mining is concentrated, so are companies: the DR Congo mines 75% of the world's
+  cobalt, and CMOC 45%.
+- Palladium is the exception. Russia's 41% is almost all Nornickel's 40%.
+
+Bases differ from row to row (capacity or output; 100% of subsidiaries or equity share;
+fiscal or calendar year), and joint ventures can appear under two owners. See
 [`data/suppliers_notes.md`](data/suppliers_notes.md) before comparing rows. The numbers
-in the figure are in
-[`data/suppliers_concentration.csv`](data/suppliers_concentration.csv).
+in the two figures are in
+[`data/suppliers_concentration.csv`](data/suppliers_concentration.csv) and
+[`data/country_vs_company.csv`](data/country_vs_company.csv).
 
 Left out of the figure:
 
@@ -567,8 +597,9 @@ python 10_forms.py              # product forms
 python 11_catalogs.py           # stock sellers' listings against tonnage, metals and forms; element availability
 python 05_periodic_tables.py    # again, to draw the availability map from 11's output
 python 12_distributors.py       # distributors and channel shares
-python 13_suppliers.py          # largest producers
+python 13_suppliers.py          # largest producers, and largest country against largest company
 python 14_price_volume.py       # production against price, per element
+python 15_engineered_map.py     # engineered materials by material and form
 ```
 
 The research tables in `data/` (production, forms, distributors, suppliers, and the
@@ -589,8 +620,8 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify.
 | [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows) |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/production.csv`](data/production.csv) | world and regional production figures, 377 sourced rows |
-| [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv) | product-form and end-use splits, 290 sourced rows |
+| [`data/forms.csv`](data/forms.csv), [`forms_figure.csv`](data/forms_figure.csv), [`engineered_map.csv`](data/engineered_map.csv) | product-form and end-use splits, 290 sourced rows; the engineered-materials map, tile by tile |
 | [`data/catalogs/`](data/catalogs/), [`catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv), [`catalog_forms.csv`](data/catalog_forms.csv), [`metal_forms_vs_listings.csv`](data/metal_forms_vs_listings.csv), [`catalog_element_availability.csv`](data/catalog_element_availability.csv) | the catalog census and what is derived from it |
 | [`data/distributors.csv`](data/distributors.csv), [`distribution_channels.csv`](data/distribution_channels.csv) | 116 distributors in 9 segments; channel shares |
-| [`data/suppliers.csv`](data/suppliers.csv), [`suppliers_concentration.csv`](data/suppliers_concentration.csv) | 360 producer rows for 42 materials; the largest producer's share |
+| [`data/suppliers.csv`](data/suppliers.csv), [`suppliers_concentration.csv`](data/suppliers_concentration.csv), [`country_vs_company.csv`](data/country_vs_company.csv) | 360 producer rows for 42 materials; the largest producer's share; the largest country against the largest company |
 | `data/*_notes.md` | method, definitions and known problems for each research table |

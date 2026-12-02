@@ -1,0 +1,15 @@
+material,label,top_country,country_share_pct,country_year,country_series,top_company,company_hq,company_share_pct,company_year,company_basis
+cobalt,Cobalt,DR Congo,74.8,2024,Cobalt / Mine production,CMOC,China,44.9,2024,"mine production, cobalt contained in hydroxide/concentrate, 100% of consolidated operations (company-reported unless noted)"
+platinum,Platinum,South Africa,70.4,2024,Platinum / Mine production: platinum,Anglo American Platinum,South Africa,31.7,2024,"refined production, excluding tolling (own mines, JV share and purchased concentrate)"
+titanium sponge,Titanium sponge ²,China,67.4,2024,Titanium Sponge Metal / Titanium sponge metal production,Xinjiang Xiangrun New Material,China,10.6,2024,capacity (titanium sponge production capacity)
+primary aluminium,Primary aluminium,China,60.4,2024,Aluminum / Smelter production,Chalco,China,10.5,2024,"primary aluminium (incl. alloy) production, consolidated group (subsidiaries such as Yunnan Aluminium counted in full)"
+crude steel,Crude steel,China,53.7,2024,Iron And Steel / Raw steel,China Baowu,China,6.9,2024,crude steel production (company tonnage incl. >50% subsidiaries at 100% and 30-50% affiliates pro rata)
+cement,Cement ²,China,46.2,2024,Cement / Cement production,CNBM,China,11.6,2025,installed cement capacity (Global Cement Directory 2026 Top 100 table; company totals incl. subsidiaries as attributed by the Directory)
+copper (refined),"Copper, refined",China,44.9,2024,Copper / Refinery production,Jiangxi Copper,China,8.3,2024,"copper cathode production (all feed: own and purchased concentrate, scrap)"
+palladium,Palladium,Russia,41.0,2024,Palladium / Mine production: palladium,Nornickel,Russia,39.9,2024,saleable metal production
+iron ore,Iron ore,Australia,37.8,2024,Iron Ore / Mine production: usable ore,Vale,Brazil,11.6,2024,"iron ore own production (fines, pellet feed and run-of-mine), excluding third-party purchases; Vale consolidated operations; excludes the Samarco JV"
+lithium,Lithium,Australia,37.2,2024,Lithium / Mine production,SQM,Chile,17.0,2025,"attributable mined lithium production (equity share of mine output), kt lithium carbonate equivalent (LCE); Benchmark estimate"
+zinc (mine),"Zinc, mined",China,33.6,2024,Zinc / Mine production,Glencore,Switzerland,7.6,2024,"own sourced zinc (controlled assets at 100%, incl. Kazzinc and Mount Isa/McArthur River; Antamina at 33.75% attributable)"
+copper (mine),"Copper, mined",Chile,24.0,2024,Copper / Mine production,Freeport-McMoRan,United States,8.3,2024,"consolidated recoverable copper production, calendar 2024 (100% of consolidated mines incl. PT-FI/Grasberg, Cerro Verde, Morenci)"
+silver (mine),"Silver, mined",Mexico,22.8,2024,Silver / Mine production,Fresnillo,Mexico,6.6,2024,mine production of silver by company (Silver Institute / Metals Focus 'Top 20 Producing Companies' table)
+gold,Gold,China,11.5,2024,Gold / Mine production,Newmont,United States,5.8,2024,"attributable gold production, calendar 2024 (includes equity-method shares of Pueblo Viejo 40% and Lundin Gold 32%)"

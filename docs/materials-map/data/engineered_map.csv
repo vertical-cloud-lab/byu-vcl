@@ -1,0 +1,64 @@
+cls,group,tile,mt,basis,group_mt,share_of_total
+Metals,Steel,Sheet & coil,436.15999999999997,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.11293074784678422
+Metals,Steel,Rebar,319.6,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.08275097902566086
+Metals,Steel,Plate,291.4,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.07544942205280843
+Metals,Steel,Not itemised,235.0,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.06084630810710357
+Metals,Steel,Wire rod,233.12,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.06035953764224675
+Metals,Steel,Bar,167.32000000000002,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.04332257137225775
+Metals,Steel,Sections,131.60000000000002,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.03407393253997801
+Metals,Steel,Seamless tube,52.63999999999999,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.013629573015991199
+Metals,Steel,Rail,13.159999999999998,"forms_figure.csv: Steel, hot-rolled detail (2014)",1880.0,0.0034073932539977997
+Polymers,Plastics,PP,81.9,material rows,430.9,0.021205585676475673
+Polymers,Plastics,PE-LD/LLD,59.9,material rows,430.9,0.015509335555810655
+Polymers,Plastics,PVC,55.2,material rows,430.9,0.014292409393668585
+Polymers,Plastics,PE-HD/MD,52.1,material rows,430.9,0.013489755967574877
+Polymers,Plastics,Recycled and bio-based,43.9,material rows,430.9,0.011366608195327007
+Polymers,Plastics,Thermosets,35.8,material rows,430.9,0.00926935246908216
+Polymers,Plastics,Other thermoplastics,30.6,material rows,430.9,0.007922966076924977
+Polymers,Plastics,PET,26.7,material rows,430.9,0.006913176282807087
+Polymers,Plastics,PUR,22.8,material rows,430.9,0.005903386488689198
+Polymers,Plastics,PS,22.0,material rows,430.9,0.005696250120665015
+Bio-based,Paper and board,Containerboard,192.465,forms_figure.csv: Paper and board (2024),423.0,0.04983312633971783
+Bio-based,Paper and board,Printing & writing,74.44800000000001,forms_figure.csv: Paper and board (2024),423.0,0.019276110408330414
+Bio-based,Paper and board,Cartonboard,55.836000000000006,forms_figure.csv: Paper and board (2024),423.0,0.01445708280624781
+Bio-based,Paper and board,Tissue,40.185,forms_figure.csv: Paper and board (2024),423.0,0.010404718686314712
+Bio-based,Paper and board,Other,40.185,forms_figure.csv: Paper and board (2024),423.0,0.010404718686314712
+Bio-based,Paper and board,Wrapping,19.881,forms_figure.csv: Paper and board (2024),423.0,0.005147597665860962
+Bio-based,Wood-based panels,Particle board,80.19060000000002,forms_figure.csv: Wood-based panels (2024),256.20000000000005,0.020762987042100004
+Bio-based,Wood-based panels,Plywood,73.7856,forms_figure.csv: Wood-based panels (2024),256.20000000000005,0.019104601495606388
+Bio-based,Wood-based panels,MDF/HDF,62.769000000000005,forms_figure.csv: Wood-based panels (2024),256.20000000000005,0.01625217835563738
+Bio-based,Wood-based panels,OSB,30.231600000000004,forms_figure.csv: Wood-based panels (2024),256.20000000000005,0.007827579779449841
+Bio-based,Wood-based panels,Other,9.2232,forms_figure.csv: Wood-based panels (2024),256.20000000000005,0.0023880751869507985
+Bio-based,Sawnwood,Sawnwood,255.6,material rows,255.6,0.06618006958372627
+Ceramics and glass,Glass,Containers,71.2871287128713,forms_figure.csv: Glass (2014),150.0,0.01845769616057071
+Ceramics and glass,Glass,Flat glass,62.37623762376237,forms_figure.csv: Glass (2014),150.0,0.016150484140499365
+Ceramics and glass,Glass,Fibre & other,8.910891089108912,forms_figure.csv: Glass (2014),150.0,0.0023072120200713386
+Ceramics and glass,Glass,Tableware,7.425742574257426,forms_figure.csv: Glass (2014),150.0,0.001922676683392782
+Metals,Aluminium,Extrusions,39.168,forms_figure.csv: Aluminium semis and castings (2024),115.19999999999999,0.010141396578463968
+Metals,Aluminium,"Sheet, plate & foil",36.864,forms_figure.csv: Aluminium semis and castings (2024),115.19999999999999,0.009544843838554322
+Metals,Aluminium,Castings,26.496,forms_figure.csv: Aluminium semis and castings (2024),115.19999999999999,0.00686035650896092
+Metals,Aluminium,Wire & cable,9.216,forms_figure.csv: Aluminium semis and castings (2024),115.19999999999999,0.0023862109596385806
+Metals,Aluminium,Other,3.4559999999999995,forms_figure.csv: Aluminium semis and castings (2024),115.19999999999999,0.0008948291098644678
+Polymers,Synthetic fibres,Polyester,77.7,material_flows.csv basis of the row,86.3,0.020118119744348715
+Polymers,Synthetic fibres,Polyamide (nylon),7.0,material_flows.csv basis of the row,86.3,0.0018124432202115957
+Polymers,Synthetic fibres,Acrylic,1.6,material_flows.csv basis of the row,86.3,0.00041427273604836476
+Metals,Cast iron,Grey iron,43.8,material_flows.csv basis of the row,68.6,0.011340716149323984
+Metals,Cast iron,Ductile iron,24.8,material_flows.csv basis of the row,68.6,0.006421227408749654
+Bio-based,Natural and cellulosic fibres,Cotton,24.7,material rows,40.0,0.006395335362746631
+Bio-based,Natural and cellulosic fibres,Cellulosic,8.4,material rows,40.0,0.002174931864253915
+Bio-based,Natural and cellulosic fibres,"Jute, flax, hemp...",6.9,material rows,40.0,0.001786551174208573
+Metals,Alloying metals,Mn,18.7,material rows (primary production),38.21214251031324,0.0048418126025652625
+Metals,Alloying metals,Cr,14.932142510313245,material rows (primary production),38.21214251031324,0.0038662372080072284
+Metals,Alloying metals,Ni,3.71,material rows (primary production),38.21214251031324,0.0009605949067121457
+Metals,Alloying metals,"Mo, V, Nb, Co, W",0.8699999999999974,material rows (primary production),38.21214251031324,0.00022526080022629766
+Ceramics and glass,Refractories,Refractories,37.3,material rows,37.3,0.009657733159127503
+Metals,Copper,Wire,21.105,forms_figure.csv: Copper semis (2025),33.5,0.005464516308937961
+Metals,Copper,Tube,4.02,forms_figure.csv: Copper semis (2025),33.5,0.0010408602493215163
+Metals,Copper,Sheet & strip,3.685,forms_figure.csv: Copper semis (2025),33.5,0.0009541218952113901
+Metals,Copper,Rod & bar,3.0149999999999997,forms_figure.csv: Copper semis (2025),33.5,0.0007806451869911373
+Metals,Copper,Foil,1.675,forms_figure.csv: Copper semis (2025),33.5,0.00043369177055063187
+Polymers,Natural rubber,Natural rubber,14.8,material rows,14.8,0.003832022808447374
+Metals,Zinc,Zinc,13.83,material rows,13.83,0.0035808699622180526
+Metals,Lead,Lead,13.63,material rows,13.63,0.0035290858702120074
+Other materials,Functional elements,Functional elements,3.1713766812447837,material rows,3.1713766812447837,0.0008211343092370371
+Metals,Other metals,Other metals,1.9464362999999998,material rows,1.9464362999999998,0.0005039721822155348

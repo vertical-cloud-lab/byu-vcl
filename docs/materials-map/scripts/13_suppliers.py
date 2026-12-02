@@ -5,8 +5,13 @@ source ranks at least five companies on one basis, the five largest together (li
 Shares of lists built from company filings are not added up, because their bases differ
 (100% vs equity share, capacity vs output), and joint ventures can be counted twice.
 
-Input : data/suppliers.csv (one row per company per list, each sourced and quoted)
-Output: figures/suppliers.png, data/suppliers_concentration.csv
+Second figure: for the materials that also have a USGS country table, the largest
+producing country's share against the largest company's share.
+
+Input : data/suppliers.csv (one row per company per list, each sourced and quoted),
+        data/usgs_concentration.csv (top country per USGS production series)
+Output: figures/suppliers.png, data/suppliers_concentration.csv,
+        figures/country_vs_company.png, data/country_vs_company.csv
 """
 
 from __future__ import annotations
@@ -37,6 +42,17 @@ LABEL = {"crude steel": "Crude steel", "iron ore": "Iron ore", "primary aluminiu
          "cement": "Cement", "carbon black": "Carbon black", "sawn softwood lumber": "Softwood lumber",
          "ceramic tiles": "Ceramic tiles", "silver (mine)": "Silver, mined"}
 
+
+# material in suppliers.csv -> (USGS commodity, series) at the same stage of production
+USGS_SERIES = {"cobalt": ("Cobalt", "Mine production"), "palladium": ("Palladium", "Mine production: palladium"),
+               "platinum": ("Platinum", "Mine production: platinum"), "lithium": ("Lithium", "Mine production"),
+               "cement": ("Cement", "Cement production"), "iron ore": ("Iron Ore", "Mine production: usable ore"),
+               "titanium sponge": ("Titanium Sponge Metal", "Titanium sponge metal production"),
+               "primary aluminium": ("Aluminum", "Smelter production"), "copper (mine)": ("Copper", "Mine production"),
+               "copper (refined)": ("Copper", "Refinery production"), "zinc (mine)": ("Zinc", "Mine production"),
+               "crude steel": ("Iron And Steel", "Raw steel"), "silver (mine)": ("Silver", "Mine production"),
+               "gold": ("Gold", "Mine production")}
+COUNTRY = {"Congo (Kinshasa)": "DR Congo", "United States": "US"}
 
 NAME = {"Aluminum Corporation of China (Chalco)": "Chalco",
         "Shin-Etsu Chemical (Shintech, US subsidiary only)": "Shin-Etsu (Shintech, US only)",
@@ -109,8 +125,62 @@ def plot(t: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def country_vs_company(t: pd.DataFrame) -> pd.DataFrame:
+    u = pd.read_csv(DATA / "usgs_concentration.csv")
+    u = u[u.year.eq(2024)].set_index(["commodity", "series"])
+    rows = []
+    for r in t[t.material.isin(USGS_SERIES)].itertuples():
+        c = u.loc[USGS_SERIES[r.material]]
+        rows.append(dict(material=r.material, label=r.label, top_country=COUNTRY.get(c.top1_country, c.top1_country),
+                         country_share_pct=round(100 * c.top1_share, 1), country_year=2024,
+                         country_series=" / ".join(USGS_SERIES[r.material]), top_company=company(r.top1_company),
+                         company_hq=r.top1_hq, company_share_pct=r.top1_share_pct, company_year=r.top1_year,
+                         company_basis=r.top1_basis))
+    c = pd.DataFrame(rows).sort_values("country_share_pct", ascending=False)
+    c.to_csv(DATA / "country_vs_company.csv", index=False)
+    return c
+
+
+def plot_country_company(c: pd.DataFrame) -> None:
+    S.setup()
+    c = c.sort_values("country_share_pct", ascending=True)
+    h = 0.42 * len(c) + 2.6
+    fig, ax = plt.subplots(figsize=(13, h))
+    fig.subplots_adjust(left=0.17, right=0.97, top=1 - 1.55 / h, bottom=0.85 / h)
+    fig.text(0.015, 1 - 0.2 / h, "Countries dominate supply far more than companies do", fontsize=17,
+             fontweight="bold", va="top")
+    fig.text(0.015, 1 - 0.62 / h, "Share of world output held by the largest producing country and by the largest "
+             "single company, mostly 2024.", fontsize=10.5, color=S.INK2, va="top")
+    y = np.arange(len(c))
+    ax.hlines(y, c.company_share_pct, c.country_share_pct, color=S.GRID, linewidth=2.5, zorder=1)
+    ax.scatter(c.company_share_pct, y, s=70, color=S.SLOTS[1], edgecolor=S.SURFACE, linewidth=1.5, zorder=3,
+               label="Largest company")
+    ax.scatter(c.country_share_pct, y, s=70, color=S.SLOTS[0], edgecolor=S.SURFACE, linewidth=1.5, zorder=3,
+               label="Largest producing country")
+    for yi, r in zip(y, c.itertuples()):
+        x = max(r.country_share_pct, r.company_share_pct)
+        ax.text(x + 1.6, yi, f"{r.top_country} {r.country_share_pct:.0f}%  ·  {r.top_company} "
+                f"{r.company_share_pct:.0f}%", va="center", fontsize=8.5, color=S.INK2)
+    ax.set_yticks(y, c.label, fontsize=9.5)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-0.6, len(c) - 0.4)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    S.tidy_axes(ax, "x")
+    ax.tick_params(axis="y", length=0)
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.2, 1 + 0.75 / (h - 2.4)), ncol=2, fontsize=9.5)
+    fig.text(0.015, 0.012, "Countries: USGS Mineral Commodity Summaries 2026 data release, 2024. Companies: as in the "
+             "previous figure (data/suppliers.csv). ² Company share of capacity, not output.\nA company's share can "
+             "span several countries (Glencore, Freeport). Numbers: data/country_vs_company.csv.",
+             fontsize=7.5, color=S.INK2)
+    fig.savefig(FIG / "country_vs_company.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     t = concentration()
     plot(t)
+    cc = country_vs_company(t)
+    plot_country_company(cc)
+    print(cc[["label", "top_country", "country_share_pct", "top_company", "company_share_pct"]].to_string(index=False))
     pd.set_option("display.width", 200)
     print(t[["label", "top1_company", "top1_share_pct", "top1_year", "top5_share_pct"]].to_string(index=False))
