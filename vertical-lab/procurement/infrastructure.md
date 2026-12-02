@@ -1032,7 +1032,7 @@ Lengths 1200, 1500, 1800, 2400 mm; width 750; height 900. Antechambers: large (3
 **Custom height of 810 mm** and the 1390 mm length; **robot loading** through an antechamber door or a glove-free port; **O2/H2O sensor** (purge-only: target ppm); N2 consumption (L/min) against the 1.1 L/min generator; **door actuators**
 for the antechamber; a **catalyst/regeneration** option; PM, spares, a leak-test schedule, service.
 
-**Safety batch (2026-12-01), for Inert (PureLab):** may the purifier be regenerated with **5 % H₂ in nitrogen**, or with argon holding **under 3 % H₂**? Either keeps the lab free of flammable gas; 5 % H₂ in argon is a flammable gas (UN1954) and would bring a permit, a hydrogen detector and a ducted regeneration vent. If it must be argon-based: a restrictive flow orifice in the cylinder valve and an auto shut-off valve ($300-800, *ours*, `hydrogen-detection.md`).
+**Safety batch (2026-12-01), for Inert (PureLab):** may the purifier be regenerated with **5 % H₂ in nitrogen**, or with argon holding **under 3 % H₂**? Either keeps the lab free of flammable gas; 5 % H₂ in argon is a flammable gas (UN1954) and would bring a permit, a hydrogen detector and a ducted regeneration vent. If it must be argon-based: a restrictive flow orifice in the cylinder valve and an auto shut-off valve ($300-800, *ours*, `hydrogen-detection.md`). **Round 19:** can the purifier's regeneration vent also be ducted to the exhaust? The nitrogen mix and a ducted vent together make the roof's hydrogen head over the glovebox optional: one fewer in every layout, 4 / 6 / 8 heads for 3,000 / 6,000 / 10,000 ft² rather than 5 / 7 / 9, and 5 on #318's floor rather than 6 (section 25; `hydrogen-detection.md` §4).
 
 ### 5. Intake
 Application: handling Mg, Li master alloys and fines in sealed cans; atmosphere N2 with O2 under **[to confirm]** ppm; interior size; weight limit on a tray (about 140 kg); glove ports; robot access; gas supply (the N2 coupling); power 120 V.
@@ -1043,7 +1043,7 @@ Application: handling Mg, Li master alloys and fines in sealed cans; atmosphere 
 >
 > We need a glovebox no taller than 810 mm, 1390 mm long, 830 mm deep, with a mini antechamber at the front that a robot (not a person) loads, and N2 purge only. Please quote it with an O2 sensor and a door actuator,
 > state the N2 consumption, glove-port options, and the PM and leak-test schedule, spares and service price. If you quote a purifier, may it
-> regenerate with 5 % H2 in nitrogen, or with argon holding under 3 % H2, rather than 5 % H2 in argon? [name, email **[to confirm]**]
+> regenerate with 5 % H2 in nitrogen, or with argon holding under 3 % H2, rather than 5 % H2 in argon? And can its regeneration vent be ducted to our exhaust? [name, email **[to confirm]**]
 
 ### 7. Sources
 [Vigor Tech USA standard gloveboxes](https://www.pharmaceutical-tech.com/products/vigor-tech-usa/standard-gloveboxes) (runner, 2026-11-07); `notes/instruments_r7.md`.
