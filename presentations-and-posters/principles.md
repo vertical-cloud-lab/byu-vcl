@@ -53,7 +53,7 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
    main finding in the centre (M1 11:59–13:53).
    *Evidence: tested, modest.* Sentence headlines improved recall and comprehension of lectures, mostly
    in studies by the approach's own group (79% against 69% recall; d ≈ 0.8 in the one randomised journal
-   study), and sentence headings did the same on posters (Wolfe et al. 2025). The one poster trial
+   study), and sentence headings raised comprehension of posters (Wolfe et al. 2025). The one poster trial
    found the key message learned better, but not the topic as a whole (Lewis et al. 2025).
 2. **Adapt to the audience** (Doumont's first law, D 18:52: "communication is not about you, it's
    about them"). Write for the smart colleague from another
@@ -78,9 +78,8 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
    who can't hear you, and your words to someone who can't see the slide (D 24:40–25:47). The poster's
    centre should work for a passer-by, its sidebars for someone who stops while you're away, and you
    for the rest.
-   *Evidence: qualified.* Short written text with speech helps, especially for novices and
-   non-native listeners: a sentence headline, key terms and labels (Adesope & Nesbit 2012; Yue, Bjork
-   & Bjork 2013). Full text that duplicates what you say hurts, and dense slides make people miss what
+   *Evidence: qualified.* Short written text with speech helps, especially for novices: a sentence
+   headline, key terms and labels (Adesope & Nesbit 2012; Yue, Bjork & Bjork 2013). Full text that duplicates what you say hurts, and dense slides make people miss what
    is only spoken (Mayer, Heiser & Lonn 2001; Wecker 2012). So the two channels carry the same
    message in different forms: never paragraphs read aloud.
 5. **Need to know before nice to know** (inverted pyramid; OSF slide 29). Lead with the conclusion
@@ -206,7 +205,6 @@ experiments:
 - Full-sentence section headings raised undergraduates' comprehension of a poster (18.4 against
   17.2 of 20). Engineering faculty preferred them to both IMRD and #betterposter, and #betterposter
   split them: some loved it, some never wanted to see it again (Wolfe et al. 2025).
-
 - In a lab eye-tracking pilot (13 academics, 20 s per poster), cutting content pulled the gaze to
   the main parts, and Generation 2's "presenter" layout best matched top-left-first reading
   (Pfosser & Morrison 2024). OSF slides 16–18 don't say where their heat maps come from.
