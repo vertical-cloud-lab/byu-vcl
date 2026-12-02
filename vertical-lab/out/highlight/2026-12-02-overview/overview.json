@@ -331,5 +331,18 @@
    "start_s": 75.7,
    "seconds": 5.0
   }
+ ],
+ "youtube": [
+  {
+   "id": "RR4JHfYZnk0",
+   "url": "https://www.youtube.com/watch?v=RR4JHfYZnk0",
+   "sha256": "874d80ec175b3964678c13046f5ba705ab03cde2754e5758c8a5b9cd3a6ba921",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab: an overview (3-D, December 2026)",
+   "notified_subscribers": false,
+   "description_commit": "c6761e6",
+   "supersedes": "Wv_pjhXhscs",
+   "uploaded": "2026-12-02T23:29:09Z"
+  }
  ]
 }
