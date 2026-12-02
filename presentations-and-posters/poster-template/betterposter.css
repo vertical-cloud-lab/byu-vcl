@@ -1,0 +1,181 @@
+/* betterposter.css: #betterposter layouts in plain HTML/CSS.
+ *
+ * The page *is* the poster: sizes are physical (in, pt), so a 36pt rule here is 36pt on the
+ * printed sheet. Layout and type sizes follow Mike Morrison's #betterposter templates
+ * (osf.io/ef53g, CC0), Generation 2, measured from betterposter-template-landscape.pptx and
+ * betterposter-template-portrait.pptx. Every rule that encodes a principle says where it comes from.
+ *
+ * Pick one class from each group on <body>:
+ *   layout:  layout-original | layout-portrait
+ *   size:    size-54x36 | size-48x36 | size-a0-landscape | size-36x48 | size-a0-portrait
+ *   theme:   theme-charcoal | theme-green | theme-navy | theme-plum | theme-light
+ * ...and keep the @page rule in the HTML <head> equal to the size (build.py reads the real size).
+ */
+
+@font-face { font-family: "PosterSans"; font-weight: 300; font-style: normal; src: url("fonts/PosterSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: normal; src: url("fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; font-style: normal; src: url("fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; font-style: italic; src: url("fonts/PosterSans-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; font-style: normal; src: url("fonts/PosterSans-Black.woff2") format("woff2"); }
+
+:root {
+  /* ---- page ---- */
+  --w: 54in; --h: 36in;
+  --k: 1;                               /* type scale; 1 at the template's 54 x 36 in */
+  /* ---- type: one family, weights for hierarchy (template: Lato throughout) ---- */
+  --font: "PosterSans", "Lato", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --fs-finding: calc(125pt * var(--k));  /* main finding: Lato 125pt, key words Lato Black */
+  --fs-body: calc(36pt * var(--k));      /* sidebars: 36pt; never below 28pt (template notes) */
+  --fs-title: calc(54pt * var(--k));     /* the formal title is demoted to the sidebar, 54pt */
+  --fs-ammo: calc(36pt * var(--k));
+  --fs-authors: calc(40pt * var(--k));
+  --fs-caption: calc(36pt * var(--k));
+  --fs-qr-label: calc(48pt * var(--k));
+  --qr-size: calc(4.2in * var(--k));
+  /* ---- colour: neutral sidebars, one coloured "billboard" ---- */
+  --paper: #ffffff; --ink: #1a1a1a; --muted: #767676; --rule: #d9d9d9;
+  --center-bg: #262626; --center-ink: #ffffff; --center-muted: #b8b8b8;
+  --highlight: #ffd23f;                 /* presenter's first name only */
+  /* ---- spacing ---- */
+  --pad: calc(1.1in * var(--k));
+  --center-pad-x: calc(1.6in * var(--k)); --center-pad-y: calc(1.7in * var(--k));
+  --gap: calc(0.9in * var(--k));
+}
+
+/* ---------- sizes ---------- */
+.size-54x36        { --w: 54in;   --h: 36in;   --k: 1; }
+.size-48x36        { --w: 48in;   --h: 36in;   --k: 0.92; }
+.size-a0-landscape { --w: 46.8in; --h: 33.1in; --k: 0.87; }
+.size-36x48        { --w: 36in;   --h: 48in;   --k: 1; }
+.size-a0-portrait  { --w: 33.1in; --h: 46.8in; --k: 0.94; }
+
+/* ---------- themes: pick the colour from your key figure or the mood of the punchline,
+   not by default from the school palette (Morrison, Gen 1 video description) ---------- */
+.theme-charcoal { --center-bg: #262626; }
+.theme-green    { --center-bg: #1f5c4a; }
+.theme-navy     { --center-bg: #0d2b4c; }
+.theme-plum     { --center-bg: #2e1631; }
+.theme-light    { --center-bg: #f1f1f1; --center-ink: #141414; --center-muted: #5c5c5c; }
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: #8c8c8c; font-family: var(--font); color: var(--ink);
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.poster-page { width: var(--w); height: var(--h); overflow: hidden; position: relative;
+               background: var(--paper); font-size: var(--fs-body); line-height: 1.32;
+               font-variant-numeric: lining-nums; }
+img, svg { display: block; }
+p { margin: 0 0 0.35em; }
+h1, h2, h3 { margin: 0; }
+.region { min-height: 0; min-width: 0; }   /* build.py flags any .region whose content overflows */
+
+/* QR code box: build.py fills it from data-qr. Dark on white with a quiet zone, whatever the theme. */
+.qr { width: var(--qr-size); height: var(--qr-size); flex: none; background: #fff;
+      padding: calc(var(--qr-size) * 0.07); }
+.qr svg { width: 100%; height: 100%; }
+.qr:empty { outline: 0.05in dashed #999; outline-offset: -0.05in; display: flex; align-items: center;
+            justify-content: center; }
+.qr:empty::after { content: "QR: run build.py"; color: #777; font-size: 20pt; text-align: center; }
+
+/* ======================================================================================
+   ORIGINAL (landscape): silent presenter | main finding | ammo bar
+   Column widths from the template: 12.7 in | 30.5 in | 10.8 in of 54 in.
+   ====================================================================================== */
+.layout-original .poster-page { display: grid; grid-template-columns: 23.5% 1fr 20%; }
+
+.layout-original .sidebar { padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); }
+
+/* Silent presenter: everything a passer-by needs if they stop, and no colour except in figures
+   ("Do not use color in the sidebars except in graphs/figures. It'll pull attention from the
+   center and slow interpretation for passersby" - template notes). */
+.title { font-size: var(--fs-title); font-weight: 700; font-style: italic; line-height: 1.12; }
+.title .subtitle { display: block; font-weight: 400; }
+.presenter { display: flex; align-items: center; gap: 0.25in; margin-top: 0.35in; }
+.presenter .photo { width: 1.5in; height: 1.5in; object-fit: cover; flex: none; background: #333; }
+.presenter .label { display: block; color: var(--muted); font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; }
+.presenter .name { font-size: 1.15em; }
+.presenter .first, .authors b { font-weight: 700; }
+.presenter .first { background: var(--highlight); padding: 0 0.06em; }
+.sidebar h2 { font-size: 1em; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.25em; }
+.sidebar ol, .sidebar ul { margin: 0; padding-left: 1.15em; }
+.sidebar li { margin: 0 0 0.25em; }
+.sidebar figure { margin: 0.3in 0 0; }
+.sidebar figure img { width: 100%; height: auto; }
+.sidebar figcaption { font-size: 0.8em; color: var(--muted); margin-top: 0.15in; }
+
+/* Main finding: the takeaway in plain English, left-aligned once it runs past two lines
+   ("Centered text is slower to read than left-aligned text" - template slide 15). */
+.main { background: var(--center-bg); color: var(--center-ink); display: flex; flex-direction: column;
+        padding: var(--center-pad-y) var(--center-pad-x); }
+.main-finding { font-size: var(--fs-finding); font-weight: 400; line-height: 1.22; letter-spacing: -0.005em; text-align: left; }
+.main-finding strong, .main-finding b { font-weight: 900; }
+.key-figure { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; margin: calc(1.1in * var(--k)) 0 calc(0.8in * var(--k)); }
+.key-figure > img, .key-figure > svg { flex: 1 1 auto; min-height: 0; max-width: 100%; object-fit: contain; }
+.key-figure figcaption { font-size: var(--fs-caption); color: var(--center-muted); margin-top: 0.35in; text-align: center; }
+.qr-row { display: flex; align-items: center; gap: calc(0.7in * var(--k)); }
+.qr-row .arrow { font-size: var(--fs-qr-label); color: var(--center-muted); }
+.qr-label { font-size: var(--fs-qr-label); line-height: 1.15; margin: 0; }
+.qr-label b { font-weight: 900; }
+
+/* Ammo bar: extra figures, tables and nuance for the people who stop and ask.
+   "Keep it messy! This section is just for you." */
+.ammo-bar { font-size: var(--fs-ammo); }
+.ammo-bar .authors { margin-top: auto; font-size: var(--fs-authors); line-height: 1.25; }
+.ammo-bar .authors .affil { display: block; font-size: 0.72em; color: var(--muted); margin-top: 0.2em; }
+.ammo-bar .logo { align-self: center; max-width: 62%; max-height: calc(2.8in * var(--k)); }
+.ammo-bar table { border-collapse: collapse; font-size: 0.8em; width: 100%; }
+.ammo-bar td, .ammo-bar th { border-bottom: 0.02in solid var(--rule); padding: 0.06in 0.1in; text-align: left; }
+
+/* ======================================================================================
+   PORTRAIT: takeaway band / title / background / results / methods / limitation / footer band
+   Geometry and sizes from betterposter-template-portrait.pptx (33.1 x 46.8 in).
+   ====================================================================================== */
+.layout-portrait { --fs-finding: calc(114pt * var(--k)); --fs-body: calc(42pt * var(--k)); --fs-title: calc(62pt * var(--k));
+                   --pad: calc(1.9in * var(--k)); --qr-size: calc(3.4in * var(--k)); --fs-authors: calc(56pt * var(--k)); }
+.layout-portrait .poster-page { display: flex; flex-direction: column; }
+.layout-portrait .band { background: var(--center-bg); color: var(--center-ink); padding: calc(1.3in * var(--k)) var(--pad); }
+.layout-portrait .takeaway { display: flex; align-items: center; gap: calc(1in * var(--k)); }
+.layout-portrait .takeaway .main-finding { flex: 1; }
+.layout-portrait .body { flex: 1 1 auto; display: flex; flex-direction: column; gap: calc(0.9in * var(--k));
+                         padding: calc(0.8in * var(--k)) var(--pad); }
+.layout-portrait .title { font-weight: 400; }
+.layout-portrait .callout { background: #f2f2f2; padding: calc(0.45in * var(--k)) calc(0.5in * var(--k)); }
+.layout-portrait .callout b:first-child { font-weight: 900; }
+.layout-portrait .cards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1in * var(--k)); flex: 1 1 auto; min-height: 0; }
+.layout-portrait .card { display: flex; flex-direction: column; min-height: 0; }
+.layout-portrait .card h3 { font-size: 1em; font-weight: 400; margin-bottom: 0.4em; }
+.layout-portrait .card h3 b { font-weight: 900; }
+.layout-portrait .card figure { flex: 1 1 auto; min-height: 0; margin: 0; background: #fff; display: flex;
+                                align-items: center; justify-content: center; box-shadow: 0 0.05in 0.3in rgba(0,0,0,0.16);
+                                padding: calc(0.4in * var(--k)); }
+.layout-portrait .card figure img { width: 100%; height: 100%; object-fit: contain; }
+.layout-portrait .section-head { display: flex; align-items: center; gap: 0.3in; font-size: calc(76pt * var(--k)); font-weight: 900; }
+.layout-portrait .tag { font-size: calc(36pt * var(--k)); font-weight: 400; color: #fff; background: #6b3fa0;
+                        padding: 0.08in 0.3in; border-radius: 0.12in; }
+.layout-portrait .tag:nth-of-type(2n) { background: #f28c28; }
+.layout-portrait .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr;
+                          gap: calc(1in * var(--k)); counter-reset: step; }
+.layout-portrait .steps li { counter-increment: step; font-size: calc(36pt * var(--k)); }
+.layout-portrait .steps li::before { content: counter(step); display: inline-block; background: #222; color: #fff;
+                                     font-weight: 900; width: 1.4em; text-align: center; margin-right: 0.4em; border-radius: 0.1em; }
+.layout-portrait .steps img { width: 100%; height: auto; margin-top: 0.25in; }
+.layout-portrait .footer { display: flex; align-items: center; gap: calc(0.8in * var(--k)); padding-top: calc(0.9in * var(--k)); padding-bottom: calc(0.9in * var(--k)); }
+.layout-portrait .footer .authors { flex: 1; font-size: var(--fs-authors); font-weight: 300; line-height: 1.2; }
+.layout-portrait .footer .authors b { font-weight: 700; }
+.layout-portrait .footer .affil { display: block; font-size: 0.6em; color: var(--center-muted); }
+.layout-portrait .footer .logo { max-height: calc(2.6in * var(--k)); max-width: 6in; }
+
+/* ---------- small helpers ---------- */
+.muted { color: var(--muted); }
+.fineprint { font-size: calc(20pt * var(--k)); color: var(--muted); }  /* citations, image credits only */
+.nowrap { white-space: nowrap; }                     /* keep each author's name on one line */
+
+/* ---------- screen preview (preview.js sets --preview-scale; print/build is unscaled) ---------- */
+@media screen {
+  body { min-height: 100vh; }
+  .poster-page { transform-origin: 0 0; transform: scale(var(--preview-scale, 1)); }
+  .show-guides .region { outline: 0.06in dashed #e0f; outline-offset: -0.06in; }
+}
