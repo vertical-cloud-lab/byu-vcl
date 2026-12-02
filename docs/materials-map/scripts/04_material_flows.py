@@ -143,6 +143,10 @@ def main() -> None:
             g = flows[flows.level1.eq("Construction minerals")]
             s = element_table(g, RB, "mt")
             comp["Construction minerals (silicate aggregates)"] = s / s.sum()
+            # everything a parts catalog stocks: no concrete, aggregates, asphalt or bricks
+            g = flows[~flows.level1.eq("Construction minerals") & ~flows.level2.eq("Fired clay")]
+            s = element_table(g, R, "mt")
+            comp["Engineered materials"] = s / s.sum()
             pd.DataFrame(comp).fillna(0).rename_axis("symbol").to_csv(DATA / "class_composition.csv")
 
     t = pd.DataFrame(res).fillna(0.0)

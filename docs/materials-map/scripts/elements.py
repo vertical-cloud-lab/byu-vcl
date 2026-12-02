@@ -52,6 +52,11 @@ ELEMENTS: list[tuple[int, str, str, float | None]] = [
     (118, "Og", "Oganesson", None),
 ]
 
+# Elements whose commodity carries "Is critical mineral 2025 = Yes" in the USGS MCS 2026 data
+# release (the 2025 US critical minerals list). Tm is covered only as part of "Rare Earths".
+CRITICAL_2025 = set("Al Sb As Ba Be Bi B Ce Cs Cr Co Cu Dy Er Eu F Gd Ga Ge C Hf Ho In Ir La Pb Li Lu Mg Mn Nd Ni Nb "
+                    "Pd P Pt K Pr Re Rh Rb Ru Sm Sc Si Ag Ta Te Tb Ti Sn W V Yb Y Zn Zr Tm".split())
+
 Z_OF = {sym: z for z, sym, _, _ in ELEMENTS}
 NAME_OF = {sym: name for _, sym, name, _ in ELEMENTS}
 WEIGHT = {sym: w for _, sym, _, w in ELEMENTS if w is not None}

@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 import style as S
+from elements import CRITICAL_2025
 from ptable import ptable
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,10 +25,6 @@ ISO2 = {"Australia": "AU", "Brazil": "BR", "Canada": "CA", "Chile": "CL", "China
         "Peru": "PE", "Russia": "RU", "South Africa": "ZA", "Turkey": "TR", "United States": "US", "Gabon": "GA",
         "Mozambique": "MZ", "Burma": "MM", "Guinea": "GN", "Morocco": "MA", "Japan": "JP", "Korea, Republic of": "KR",
         "Rwanda": "RW", "Argentina": "AR", "Bolivia": "BO", "Philippines": "PH", "Norway": "NO", "Germany": "DE"}
-# Elements whose commodity carries "Is critical mineral 2025 = Yes" in the USGS MCS 2026 data
-# release (the 2025 US critical minerals list). Tm is covered only as part of "Rare Earths".
-CRITICAL_2025 = set("Al Sb As Ba Be Bi B Ce Cs Cr Co Cu Dy Er Eu F Gd Ga Ge C Hf Ho In Ir La Pb Li Lu Mg Mn Nd Ni Nb "
-                    "Pd P Pt K Pr Re Rh Rb Ru Sm Sc Si Ag Ta Te Tb Ti Sn W V Yb Y Zn Zr Tm".split())
 # Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
 NO_CONCENTRATION = {"Ne", "Kr", "Xe"}
 

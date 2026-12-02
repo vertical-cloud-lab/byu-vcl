@@ -25,7 +25,8 @@ ROWS = [("All man-made mass, in use (2020)", "stock"), ("All materials made in a
         ("Construction minerals", "Construction minerals"),
         ("  same, silicate aggregates", "Construction minerals (silicate aggregates)"),
         ("Ceramics and glass", "Ceramics and glass"), ("Metals", "Metals"), ("Polymers", "Polymers"),
-        ("Bio-based (wood, paper, fibres)", "Bio-based")]
+        ("Bio-based (wood, paper, fibres)", "Bio-based"),
+        ("Engineered materials ²", "Engineered materials")]
 
 
 def main() -> None:
@@ -47,8 +48,8 @@ def main() -> None:
     tab = pd.DataFrame(shares).T[CATS]
     tab.to_csv(DATA / "class_composition_top7.csv")
 
-    fig, ax = plt.subplots(figsize=(13, 6.6))
-    fig.subplots_adjust(left=0.24, right=0.98, top=0.80, bottom=0.17)
+    fig, ax = plt.subplots(figsize=(13, 7.2))
+    fig.subplots_adjust(left=0.24, right=0.98, top=0.81, bottom=0.17)
     fig.text(0.02, 0.965, "What each class of material is made of", fontsize=17, fontweight="bold", va="top")
     lo, hi = 1 - tab.Other.max(), 1 - tab.Other.min()
     fig.text(0.02, 0.905, f"Mass share of each element. These seven elements make up {lo:.0%}–{hi:.0%} of every class.",
@@ -77,7 +78,8 @@ def main() -> None:
     fig.text(0.02, 0.02, "¹ Carbonate-rich aggregate scenario (US crushed stone); the silicate scenario moves about "
              "10 points from Ca, C and O to Si, Al and Fe, as in the 'silicate aggregates' row. Recipes and sources: "
              "compositions.py.\nMetals: steel plus the primary production of each other metal. Polymers: Plastics "
-             "Europe's polymer mix. Bio-based: wood (50% C, 42% O, 6% H), paper as cellulose with 10% CaCO3 filler.",
+             "Europe's polymer mix. Bio-based: wood (50% C, 42% O, 6% H), paper as cellulose with 10% CaCO3 filler.\n"
+             "² Everything except concrete, aggregates, asphalt and bricks: metals, glass, polymers, wood, paper, fibres.",
              fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "class_composition.png")
     plt.close(fig)
