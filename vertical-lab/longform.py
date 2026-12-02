@@ -1257,14 +1257,15 @@ AUDIT_NOTES = {   # what the frames that remain are, where it is known (round 13
     "alloy_atomize": "checker artifact: the held cup's cutaway half against its own whole copy, as the tong lowers it",
     "ot2_corrosion_prep": "the nozzle seated in its tip at pick-up (the tips are drawn solid)",
     "cubxl_corrosion": "the nozzle seated in its tip at pick-up (the tips are drawn solid)",
-    "alloy_workflow": "the plate 3 mm into the depowdering box's rotor; a bar 6 mm into its trough; 32 frames of a "
-                      "MiR250's skirt over a 3 mm bond plate (checker artifact, read as floor since)",
+    # round 20: the 32 bond-plate frames gone from its audit, re-run with the plates read as floor (sb_plate)
+    "alloy_workflow": "the plate 3 mm into the depowdering box's rotor; a bar 6 mm into its trough",
     "setup_lab": "rigging: machines set down over their drops; the MiR250 onto its charger; tray B's racks sliding in",
     "meltio_m450": "the work itself: the deposition on the wall",
     # round 16
     "fabrication_tour": "the work itself: parts in the IPA and the UV glow, the laser in the bed, the wall's glow",
     # round 18: a MiR250's skirt over #485's 3 mm bond plates at the docks. Merged into one mesh with the batch's taller
-    # steel, the plates weren't read as floor (collide.FLOOR_MM); their own material since (point_of_use_batch sb_plate)
+    # steel, the plates weren't read as floor (collide.FLOOR_MM); their own material since (point_of_use_batch sb_plate).
+    # Round 20's re-run of its audit has no frames, so this note no longer shows
     "alloy_print": "checker artifact: a MiR250's skirt over the 3 mm bond plates at its docks (read as floor since)",
     "base_cameras": "",
 }

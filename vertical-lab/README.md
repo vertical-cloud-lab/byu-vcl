@@ -156,9 +156,9 @@ frames as it rendered (collide.py's strict rules), three or four at once through
 | --- | --- | --- | --- | --- | --- |
 | `waste_clip` | 117.3 s | 1,399 | 0 | 0 | the third pass: the first two caught round 17's kit board on the glovebox's B570 post (3 frames of the person's coat) and then the argon cylinders at the west end (5 frames) in the person's walk to the powder point; the walk now goes north at x -8,900 past the board and over to x -8,600 before the cylinders, 155-160 mm clear of each |
 | `alloy_charge` (ch. 1) | 307.7 s | 3,435 | 4 | 4 | as in rounds 15 and 16: a fingertip 12 mm into the base camera's case, setting a cup in the carrier |
-| `alloy_print` (ch. 3) | 267.9 s | 3,410 | 0 (round 16: 1) | 192 | now with the lab's own floor props (`lab_props.py`); every moving-part frame is the MiR250's skirt over #485's 3 mm bond plates at its docks: a checker artifact (below) |
+| `alloy_print` (ch. 3) | 267.9 s | 3,410 | 0 (round 16: 1) | 0 (as rendered: 192) | now with the lab's own floor props (`lab_props.py`). As rendered, every moving-part frame was the MiR250's skirt over #485's 3 mm bond plates at its docks, a checker artifact (below); round 20's re-run has none |
 | `alloy_powder` (ch. 4) | 214.0 s | 2,625 | 0 | 0 | |
-| `alloy_workflow` (ch. 5) | 385.7 s | 5,249 | 2 | 35 | round 16's 2 and 3 (the plate 3 mm into the depowdering rotor, a bar 6 mm into its trough), and 32 of the bond-plate artifact at Shuttle 1 |
+| `alloy_workflow` (ch. 5) | 385.7 s | 5,249 | 2 | 3 (as rendered: 35) | round 16's 2 and 3 (the plate 3 mm into the depowdering rotor, a bar 6 mm into its trough). As rendered, also 32 frames of the bond-plate artifact at Shuttle 1; round 20's re-run has none |
 | `alloy_prep` (ch. 6) | 281.6 s | 3,565 | 0 | 2 | the work itself: the holder lowered into the alumina on the cloth |
 | `alloy_characterize` (ch. 7) | 246.7 s | 3,198 | 0 | 0 | |
 | `vlm_cabling` | 35.4 s | 327 | 0 | 0 | |
@@ -173,7 +173,13 @@ frames as it rendered (collide.py's strict rules), three or four at once through
   into one mesh with the batch's tall steel parts (panic bars, gas-bank chains, table legs), so the check saw one tall
   body. Chapters 3 and 5 rendered before the fix; the plates have their own material since
   (`point_of_use_batch.py`, `sb_plate`), and no later clip reports them. The only floor-level steel on chapter 3's route
-  is the five plates at its docks, and each contact is 3 mm, the plate's thickness.
+  is the five plates at its docks, and each contact is 3 mm, the plate's thickness. **Round 20** audited both chapters'
+  frames again with the fix (`ARM_AUDIT=1`, no render): chapter 3 has 0 of 3,410 frames and chapter 5 has round 16's 2
+  and 3. The 32 at Shuttle 1 are gone, and nothing else moved. With the plates put back on `sb_steel`, the same audit
+  gives chapter 3's 192 frame for frame ([`out/collisions/alloy_print_r20_oldplates.json`](out/collisions/alloy_print_r20_oldplates.json)).
+  `sb_plate` has `sb_steel`'s colour and finish, so the rendered frames are unchanged and the long-form is not rebuilt.
+  The two clips' reports (`out/collisions/alloy_print.json`, `alloy_workflow.json`) now hold the re-run, round 18's
+  numbers in their `round20` note.
 - **Not drawn again:** the turnaround's eight clips, the floor cleaning, ICP-MS, the machining cell and the scale-up
   build floors of their own and keep round 16's frames. The set-up movie, the docking clips, the finale and the batch's
   walk are round 17's renders, cut from its video.

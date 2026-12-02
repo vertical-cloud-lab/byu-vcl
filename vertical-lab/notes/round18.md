@@ -55,9 +55,9 @@ The clips' own audits, as they rendered (collide.py's strict rules, every frame 
 | --- | --- | --- | --- | --- |
 | waste | 1,399 | 0 | 0 | (third pass; below) |
 | chapter 1 | 3,435 | 4 | 4 | rounds 15-16's fingertip on the base camera's case |
-| chapter 3 (with the lab's props) | 3,410 | 0 (round 16: 1) | 192 | the bond-plate artifact (below) |
+| chapter 3 (with the lab's props) | 3,410 | 0 (round 16: 1) | 192; round 20's re-run: 0 | the bond-plate artifact (below) |
 | chapter 4 | 2,625 | 0 | 0 | |
-| chapter 5 | 5,249 | 2 | 35 | round 16's plate in the rotor and bar in its trough; 32 frames of the bond-plate artifact |
+| chapter 5 | 5,249 | 2 | 35; round 20's re-run: 3 | round 16's plate in the rotor and bar in its trough; 32 frames of the bond-plate artifact |
 | chapter 6 | 3,565 | 0 | 2 | the holder in the alumina on the cloth: the work itself |
 | chapter 7 | 3,198 | 0 | 0 | |
 | cabling | 327 | 0 | 0 | |
@@ -74,7 +74,9 @@ plate read as a 3 mm collision. Every such frame is the MiR's skirt (drawn down 
 in chapter 3 the five plates on its route (the sieving cell, both Shuttles, the Aconity, the glovebox) are the only
 floor-level steel there, and each contact is the plate's 3 mm. The plates have their own material since
 (`point_of_use_batch._mats`, `sb_plate`, the same colour); chapters 4, 6 and 7, maintenance and the 9:22 clip rendered
-after the change and report none.
+after the change and report none. *Round 20* audited chapters 3 and 5's frames again with the fix: 0 and 3 (round 16's
+plate and bar), the 32 at Shuttle 1 gone and nothing else changed; with the plates back on `sb_steel`, chapter 3's 192
+come back frame for frame (`out/collisions/alloy_print_r20_oldplates.json`). The frames themselves are unchanged.
 
 ### The waste clip's three passes
 
