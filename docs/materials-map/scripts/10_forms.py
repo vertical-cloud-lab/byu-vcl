@@ -88,7 +88,7 @@ def plot(t: pd.DataFrame) -> None:
     bars = list(dict.fromkeys(t.bar))
     fig, ax = plt.subplots(figsize=(14, 0.62 * len(bars) + 2.0))
     h = 0.62 * len(bars) + 2.0
-    fig.subplots_adjust(left=0.20, right=0.99, top=1 - 1.0 / h, bottom=0.75 / h)
+    fig.subplots_adjust(left=0.20, right=0.975, top=1 - 1.0 / h, bottom=0.75 / h)
     fig.text(0.01, 0.985, "What forms materials are made into", fontsize=17, fontweight="bold", va="top")
     fig.text(0.01, 0.985 - 0.45 / (0.62 * len(bars) + 2.0), "World output split by product form, mass shares. "
              "Each bar is its own breakdown; colour only separates neighbours.", fontsize=10.5, color=S.INK2, va="top")
@@ -125,7 +125,7 @@ def plot(t: pd.DataFrame) -> None:
     ax.tick_params(axis="y", length=0)
     fig.text(0.01, 0.01, "Sources: worldsteel Steel Statistical Yearbook 2018 (steel); AL Circle 2026, demand by product "
              "(aluminium, a trade-press estimate); ICSG World Copper Factbook 2026, first use (copper); Westbroek et al. 2021 "
-             "citing Harder 2018 (glass,\n~150 Mt in 2014); FAOSTAT Forestry (wood, paper); Plastics Europe 2025 (plastics). "
+             "(glass: shares from Harder 2018\nof about 150 Mt in 2014); FAOSTAT Forestry (wood, paper); Plastics Europe 2025 (plastics). "
              "Unlabelled segments: see data/forms_figure.csv.", fontsize=7.5, color=S.INK2)
     fig.savefig(FIG / "forms.png")
     plt.close(fig)
