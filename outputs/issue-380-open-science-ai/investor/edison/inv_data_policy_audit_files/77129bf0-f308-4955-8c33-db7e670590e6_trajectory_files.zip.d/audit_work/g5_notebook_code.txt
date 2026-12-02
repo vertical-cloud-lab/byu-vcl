@@ -1,0 +1,525 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+import os
+print('\nFILES',os.listdir('/workspace/audit_work') if os.path.exists('/workspace/audit_work') else 'none')
+
+# NEXT CELL
+
+from pathlib import Path
+import os
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration file is absent; use explicit H16 rules in task and report limitation.')
+print(os.listdir('/workspace'))
+Path('/workspace/audit_work').mkdir(exist_ok=True)
+
+# NEXT CELL
+
+import asyncio,json,datetime,re,httpx
+from e14c.web import web_search,fetch_parsed_page,save_citation,cite_doi
+queries=['site:xaira.com data dataset open source proprietary','site:chemlex.com data dataset proprietary','"Network Bio" data company','site:cambium-usa.com data proprietary','site:cradle.bio dataset open data proprietary','"Capable" "automated lab" drugs']
+results=await asyncio.gather(*(web_search(q,num_results=6) for q in queries))
+searchlog=[]
+for q,rs in zip(queries,results):
+ searchlog.append({'query':q,'results':rs})
+ print('\nQUERY',q)
+ for r in rs: print(r['title'],r['url'],'\n',r.get('snippet','')[:1200])
+Path('/workspace/audit_work/g5_search_log.json').write_text(json.dumps(searchlog,indent=2))
+
+# NEXT CELL
+
+for item in searchlog:
+ print('\n',item['query'])
+ for r in item['results']: print(r['title'][:90],r['url'])
+
+# NEXT CELL
+
+urls=['https://www.xaira.com/platform','https://chemlex.com/','https://www.chemlex.com/our-approach.html','https://www.network.bio/','https://www.cambium-usa.com/','https://www.cradle.bio/platform','https://www.cradle.bio/blog/antibody-ngs-data-initiative','https://www.cradle.bio/blog/benchmarking-at-cradle']
+pages={}
+async def page(url):
+ try:
+  text=await fetch_parsed_page(url);pages[url]=text;return url,text
+ except Exception as e: return url,str(e)
+for u,t in await asyncio.gather(*(page(u) for u in urls)):
+ print('\nURL',u,'\n',t[:17000])
+
+# NEXT CELL
+
+for u in urls[1:7]:
+ t=pages.get(u,'');print('\nURL',u,'LEN',len(t))
+ if 'cambium' in u or 'network' in u or 'antibody-ngs' in u: print(t[:24000])
+ else:
+  for line in t.splitlines():
+   if re.search('data|proprietary|publication|github|hugging|paper',line,re.I): print(line[:1800])
+
+# NEXT CELL
+
+print('CAMBIUM',pages.get('https://www.cambium-usa.com/','MISSING'))
+queries2=['"Capable" "peptide" "company" AI','"Capable" "nucleotide"','Cambium materials proprietary data AI datasets company','"Cradle" "dataset" "license" protein','"X-Atlas" "license"','"ChemLex" dataset github paper','"Network Bio" "proprietary"']
+rs2=await asyncio.gather(*(web_search(q,num_results=6) for q in queries2))
+for q,rs in zip(queries2,rs2):
+ searchlog.append({'query':q,'results':rs});print('\nQUERY',q)
+ for r in rs: print(r['title'][:110],r['url'],'\n',r.get('snippet','')[:900])
+
+# NEXT CELL
+
+for item in searchlog[6:]:
+ print('\n',item['query'])
+ for r in item['results']:print(r['title'][:95],r['url'])
+
+# NEXT CELL
+
+moreurls=['https://cambiumglobal.com/platform','https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Orion/blob/main/README.md','https://github.com/Chemlex-AI/bayesian-reactivity-prediction','https://zenodo.org/records/17596563','https://pmc.ncbi.nlm.nih.gov/articles/PMC12081921/','https://jobs.ashbyhq.com/Capable/53cab694-10ce-45fe-abf8-905e4cb93b29']
+for u,t in await asyncio.gather(*(page(u) for u in moreurls)):
+ print('\nURL',u,'LEN',len(t),'\n',t[:14000])
+
+# NEXT CELL
+
+for u in moreurls[1:5]:
+ t=pages.get(u,'');print('\nURL',u,'LEN',len(t))
+ for line in t.splitlines():
+  if re.search('licen|availab|data|Chemlex|million|affiliat|github|zenodo',line,re.I): print(line[:2500])
+print('\nCAPABLE HEADER',pages[moreurls[-1]][:7000])
+
+# NEXT CELL
+
+for u in ['https://zenodo.org/records/17596563','https://pmc.ncbi.nlm.nih.gov/articles/PMC12081921/']:
+ t=pages.get(u,'');print('\n',u,'LEN',len(t));
+ for term in ['Data availability','Code availability','Chemlex','ChemLex','license','Licence','License']:
+  for m in list(re.finditer(re.escape(term),t))[:5]: print(t[max(0,m.start()-200):m.start()+1600])
+print(pages[moreurls[-1]][:2500])
+
+# NEXT CELL
+
+# Inspect compact evidence sections.
+t=pages['https://pmc.ncbi.nlm.nih.gov/articles/PMC12081921/']
+for term in ['## Data availability','## Code availability','## Author information','ChemLex','Chemlex']:
+ i=t.find(term);print('\n',term,i,t[i:i+5000] if i>=0 else '')
+print('\nZENODO\n',pages['https://zenodo.org/records/17596563'][-1800:])
+print('\nCAMBIUM DATA\n',pages['https://cambiumglobal.com/platform'][4400:6600])
+queries3=['site:cradle.bio "dataset" "published"','Cradle bio github huggingface dataset zenodo antibody','site:capable.com data','"Cambium" "proprietary" "data" materials','"Xaira" "Pisces" "license"','"Network Bio" github huggingface data availability']
+rs3=await asyncio.gather(*(web_search(q,num_results=6) for q in queries3))
+for q,rs in zip(queries3,rs3):
+ searchlog.append({'query':q,'results':rs});print('\nQUERY',q)
+ for r in rs: print(r['title'][:100],r['url'],'\n',r.get('snippet','')[:600])
+
+# NEXT CELL
+
+for item in searchlog[-6:]:
+ print('\n',item['query'])
+ for r in item['results']:print(r['title'][:95],r['url'])
+print('\nZENODO END',pages['https://zenodo.org/records/17596563'][-1200:])
+
+# NEXT CELL
+
+newurls=['https://capable.com/','https://capable.com/progress/towards-autonomy','https://networkbio.github.io/blog/','https://huggingface.co/cradle-bio/datasets','https://proteinbase.com/collections/cradle-egfr-competition','https://www.cradle.bio/blog/aintibody','https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Pisces/blob/main/LICENSE.md','https://doi.org/10.25452/figshare.plus.29190726']
+for u,t in await asyncio.gather(*(page(u) for u in newurls)):
+ print('\nURL',u,'LEN',len(t))
+ if 'networkbio' in u or 'capable.com/'==u[-12:] or 'LICENSE' in u or 'figshare' in u: print(t[:15000])
+ else:
+  for line in t.splitlines():
+   if re.search('data|licen|proprietary|github|weight|model|paper|biorxiv',line,re.I):print(line[:1400])
+
+# NEXT CELL
+
+for u in newurls[1:7]:
+ t=pages.get(u,'');print('\nURL',u,'LEN',len(t))
+ if 'networkbio' in u:print(t[:21000])
+ elif 'LICENSE' in u: print(t[-14000:])
+ else:
+  for line in t.splitlines():
+   if re.search('dataset|licen|proprietary|github|weights|open.source|download|hugging|publish|public',line,re.I):print(line[:2200])
+print('\nZENODO LICENSE',[(m.start(),pages['https://zenodo.org/records/17596563'][m.start()-100:m.start()+400]) for m in re.finditer('(?i)licen',pages['https://zenodo.org/records/17596563'])])
+
+# NEXT CELL
+
+targets=['https://zenodo.org/records/12920294','https://zenodo.org/records/15401035','https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Pisces/blob/main/README.md','https://www.cradle.bio/security','https://www.cradle.bio/blog/zero-shot','https://www.cradle.bio/lab']
+for u,t in await asyncio.gather(*(page(u) for u in targets)):
+ print('\n',u,'LEN',len(t))
+ for line in t.splitlines():
+  if re.search('licen|proprietary|dataset|github|hugging|weight|public|internal|in.house|Research Institution',line,re.I):print(line[:1500])
+# Find the Exai paper reference.
+t=pages['https://networkbio.github.io/blog/'];print('\nNETWORK REFS\n',t[-6500:])
+print('\nCAPABLE RELEVANT')
+for u in ['https://capable.com/','https://capable.com/progress/towards-autonomy']:
+ for line in pages[u].splitlines():
+  if re.search('data|model|proprietary|publish|open',line,re.I):print(line[:2500])
+
+# NEXT CELL
+
+# Exact references and useful substantive statements only.
+t=pages['https://networkbio.github.io/blog/']
+i=t.rfind('Sources'); print(t[-2200:])
+for u in ['https://proteinbase.com/collections/cradle-egfr-competition','https://huggingface.co/cradle-bio/datasets','https://www.cradle.bio/lab','https://www.cradle.bio/blog/zero-shot']:
+ t=pages.get(u,'');print('\n',u)
+ if 'datasets' in u or 'proteinbase' in u:print(t[-10000:])
+ else:
+  for line in t.splitlines():
+   if re.search('dataset|proprietary|in.house|public|download|hugging|zenodo|github',line,re.I):print(line[:2000])
+print('\nCAMBIUM',pages['https://cambiumglobal.com/platform'][4400:6800])
+
+# NEXT CELL
+
+# Fetch paper and pursue repository-specific attribution/licensing evidence.
+qs=['site:cambiumglobal.com "proprietary"','site:cambiumglobal.com dataset publication','"Cradle" "antibody" "NGS" dataset release','"Chemlex-AI" "model" "pth"','"Capable" "data" "proprietary" peptides','"Network Bio" "Exai-1" github weights']
+rss=await asyncio.gather(*(web_search(q,num_results=5) for q in qs))
+for q,rs in zip(qs,rss):
+ searchlog.append({'query':q,'results':rs});print('\n',q)
+ for r in rs:print(r['title'][:100],r['url'],'\n',r.get('snippet','')[:750])
+extra=['https://www.nature.com/articles/s42256-025-01148-x','https://www.cradle.bio/whitepaper','https://huggingface.co/cradle-bio']
+for u,t in await asyncio.gather(*(page(u) for u in extra)):
+ print('\nURL',u,'LEN',len(t))
+ for term in ['Data availability','Code availability','proprietary','dataset','GitHub','license','License']:
+  for m in list(re.finditer(re.escape(term),t))[:2]:print(t[max(0,m.start()-150):m.start()+1800])
+
+# NEXT CELL
+
+t=pages['https://www.nature.com/articles/s42256-025-01148-x'];print('PAPER LENGTH',len(t))
+for term in ['Data availability','Code availability','Competing interests']:
+ i=t.find(term);print(term,t[i:i+4000])
+print('WHITEPAPER',pages.get('https://www.cradle.bio/whitepaper','')[-12000:])
+print('CHEMLEX REPO substantive')
+t=pages['https://github.com/Chemlex-AI/bayesian-reactivity-prediction'];i=t.find('## README');print(t[i:i+12000] if i>=0 else t[-12000:])
+
+# NEXT CELL
+
+u='https://zenodo.org/records/16943244'
+u,t=await page(u);print(t[:17000])
+print('\nWHITEPAPER MAIN\n',pages['https://www.cradle.bio/whitepaper'][:15000])
+print('\nCRADLE SECURITY CLAIMS')
+for line in pages['https://www.cradle.bio/security'].splitlines():
+ if re.search('train|data|proprietary|model',line,re.I):print(line[:1900])
+
+# NEXT CELL
+
+# Direct authoritative metadata APIs; no large datasets are needed for this policy audit.
+client=httpx.AsyncClient(follow_redirects=True,timeout=90)
+api_urls=['https://huggingface.co/api/models?author=cradle-bio','https://api.github.com/repos/Chemlex-AI/bayesian-reactivity-prediction/git/trees/main?recursive=1','https://api.github.com/repos/exai-oss/exai-1/git/trees/main?recursive=1','https://huggingface.co/api/models?author=Xaira-Therapeutics','https://huggingface.co/api/datasets?author=Xaira-Therapeutics']
+api_data={}
+for url in api_urls:
+ r=await client.get(url);print(url,r.status_code);api_data[url]=r.json() if r.status_code==200 else {'error':r.text[:300]}
+ if 'trees' in url:
+  print([x['path'] for x in api_data[url].get('tree',[])][:200])
+ else: print(str(api_data[url])[:5000])
+print('\nWHITEPAPER links')
+for line in pages['https://www.cradle.bio/whitepaper'].splitlines():
+ if re.search('pdf|paper|data',line,re.I):print(line[:1200])
+
+# NEXT CELL
+
+us=['https://huggingface.co/Xaira-Therapeutics/X-Cell','https://www.xaira.com/news/de-novo-design-of-progressable-antibodies-to-therapeutic-targets','https://www.biorxiv.org/content/10.64898/2026.03.06.710001v2','https://github.com/exai-oss/exai-1','https://drive.google.com/drive/folders/1yAW-vPn8cIvr2b8iHesoaLLWM3BKA3kl?usp=drive_link','https://cambiumglobal.com/newsroom/cambium-secures-100m-series-b']
+for u,t in await asyncio.gather(*(page(u) for u in us)):
+ print('\n',u,'LEN',len(t))
+ if 'biorxiv' in u:print(t[-14000:])
+ else:
+  for line in t.splitlines():
+   if re.search('weights|checkpoint|model|licen|dataset|data|coming soon|pth|\.pt|bin',line,re.I):print(line[:1900])
+
+# NEXT CELL
+
+u='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v2';t=pages[u]
+print('Biorxiv len',len(t))
+for term in ['Data Availability','Data availability','github','zenodo','full.pdf','full-text']:
+ for m in list(re.finditer(re.escape(term),t))[:4]:print(t[max(0,m.start()-150):m.start()+1700])
+print('\nCHEMLEX FILES')
+t=pages['https://github.com/Chemlex-AI/bayesian-reactivity-prediction']
+for line in t.splitlines():
+ if re.search('blob/main|tree/main',line): print(line[:1700])
+print('\nDRIVE',pages['https://drive.google.com/drive/folders/1yAW-vPn8cIvr2b8iHesoaLLWM3BKA3kl?usp=drive_link'])
+# Inspect actual public weight files on Hugging Face.
+for model in ['cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert','Xaira-Therapeutics/X-Cell']:
+ u='https://huggingface.co/api/models/'+model;r=await client.get(u);api_data[u]=r.json(); print(model,r.status_code,[(s['rfilename']) for s in r.json().get('siblings',[])])
+
+# NEXT CELL
+
+qs=['site:xaira.com "weights"','"Xaira" "open-source" "model" weights','site:chemlex.com "dataset"','site:cambiumglobal.com "data" "recipes"','"Cambium" "materials" "dataset" github zenodo','site:capable.com "open" "data"','"Cradle" "antibody" dataset zenodo figshare']
+rss=await asyncio.gather(*(web_search(q,num_results=5) for q in qs))
+for q,rs in zip(qs,rss):
+ searchlog.append({'query':q,'results':rs});print('\n',q)
+ for r in rs: print(r['title'][:100],r['url'],'\n',r.get('snippet','')[:650])
+# Check Cradle model card and direct file evidence.
+u='https://huggingface.co/cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert';print('\n',await page(u))
+
+# NEXT CELL
+
+# Persist evidence now, then fill remaining checks and citations.
+base=Path('/workspace/audit_work')
+(base/'g5_search_log.json').write_text(json.dumps(searchlog,ensure_ascii=False,indent=2))
+(base/'g5_source_snapshots.json').write_text(json.dumps({'retrieved_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'pages':pages,'api_responses':api_data},ensure_ascii=False,indent=2))
+print('Saved',len(pages),'primary-page snapshots and',len(searchlog),'queries')
+print('Date',datetime.datetime.now(datetime.UTC).isoformat())
+print('\nLAST SEARCHES')
+for item in searchlog[-7:]:
+ print(item['query'])
+ for r in item['results']:print(' ',r['title'][:85],r['url'])
+
+# NEXT CELL
+
+qs=['"Cambium" "proprietary data" materials -networks -assessment','"Cambium" "proprietary datasets"','"Capable" "dataset" "peptide"','site:capable.com github weights dataset','"ChemLex" "dataset" "CC-BY"']
+rss=await asyncio.gather(*(web_search(q,num_results=5) for q in qs))
+for q,rs in zip(qs,rss):
+ searchlog.append({'query':q,'results':rs}); print('\n',q)
+ for r in rs:print(r['title'][:90],r['url'],'\n',r.get('snippet','')[:500])
+u='https://xaira-therapeutics.github.io/X-Cell/';u,t=await page(u);print('\nX-CELL',t[:2100])
+# Read, rather than download, small public-data licence declarations.
+u='https://huggingface.co/datasets/cradle-bio/tape-fluorescence';u,t=await page(u); print('\nCRADLE DATA',t[-7500:])
+
+# NEXT CELL
+
+dois=['10.1038/s41467-025-59812-0','10.5281/zenodo.17596563','10.5281/zenodo.12920294','10.5281/zenodo.15401035','10.25452/figshare.plus.29190726','10.1101/2025.06.11.659105','10.1038/s42256-025-01148-x','10.5281/zenodo.16943244','10.64898/2026.03.06.710001']
+doi_bibs={}
+async def getbib(d):
+ try:
+  b=await cite_doi(d);doi_bibs[d]=b;return d,b[:240]
+ except Exception as e:return d,'ERROR '+str(e)
+print(await asyncio.gather(*(getbib(d) for d in dois)))
+
+# NEXT CELL
+
+print(pages['https://www.chemlex.com/our-approach.html'])
+print('\nCRADLE INTERNAL')
+for u in ['https://www.cradle.bio/lab','https://www.cradle.bio/blog/benchmarking-at-cradle','https://www.cradle.bio/platform']:
+ print(u)
+ for line in pages[u].splitlines():
+  if re.search('in.house|proprietary|internal|own data|own lab|experimental data',line,re.I):print(line[:3000])
+print('\nCAPABLE INHOUSE')
+t=pages['https://capable.com/progress/towards-autonomy']
+print(t[:4500])
+
+# NEXT CELL
+
+t=pages['https://github.com/Chemlex-AI/bayesian-reactivity-prediction']
+for line in t.splitlines():
+ if 'tree/main' in line or re.search(r'dataset|Chemlex_Acidamine|zenodo|license',line,re.I): print(line[:1800])
+# Check any later company paper version before finalizing Cradle's future-release statement.
+q='"What comes after" "CRADLE-1" "v3"'
+rs=await web_search(q,num_results=4);searchlog.append({'query':q,'results':rs});print([(r['title'],r['url']) for r in rs])
+
+# NEXT CELL
+
+us=['https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3','https://github.com/Chemlex-AI/bayesian-reactivity-prediction/tree/main/data','https://github.com/Chemlex-AI/bayesian-reactivity-prediction/blob/main/LICENSE']
+for u,t in await asyncio.gather(*(page(u) for u in us)):
+ print('\n',u,'LEN',len(t))
+ if 'biorxiv' in u:
+  for term in ['Data availability','Data Availability','github','zenodo','figshare']:
+   for m in list(re.finditer(re.escape(term),t))[:3]:print(t[max(0,m.start()-100):m.start()+1700])
+ elif '/data' in u:print(t[-9000:])
+ else:print(t[-6500:])
+
+# NEXT CELL
+
+t=pages['https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3']
+print(t[:13500]); print('\nALL data matches')
+for m in list(re.finditer('(?i)availab|open.sourc|zenodo|data and|github',t)): print(t[max(0,m.start()-90):m.start()+600])
+print('\nCHEMLEX DATA TREE END',pages['https://github.com/Chemlex-AI/bayesian-reactivity-prediction/tree/main/data'][-3500:])
+
+# NEXT CELL
+
+t=pages['https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3']
+for line in t.splitlines():
+ if re.search('full|Data|code|2026',line,re.I) and ('biorxiv.org/content' in line or 'availability' in line):print(line[:1200])
+u='https://github.com/Chemlex-AI/bayesian-reactivity-prediction/tree/main/data/wetlab';u,t=await page(u);print('\nWETLAB',t[-8000:])
+
+# NEXT CELL
+
+u='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full-text';u,t=await page(u);print('LEN',len(t))
+for term in ['Data availability','Data Availability','zenodo','figshare','github','open-sourc']:
+ for m in list(re.finditer(re.escape(term),t,re.I))[:5]:print(t[max(0,m.start()-100):m.start()+2000])
+
+# NEXT CELL
+
+rows=[
+{'company':'Xaira Therapeutics','data_class':'closed','data_basis':'X-Design was built using a combination of public and proprietary data that we have expanded and improved over the past several years.','data_source':'https://www.xaira.com/news/de-novo-design-of-progressable-antibodies-to-therapeutic-targets','open_datasets':'No qualifying unrestricted open-data licence verified under the strict interpretation used here. Substantial own public release: X-Atlas/Orion, approximately eight million single cells, CC BY-NC-SA 4.0; https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Orion and https://doi.org/10.25452/figshare.plus.29190726. Excluded ONLY because of the NonCommercial restriction, not because of size, attribution, or lack of a licence. X-Atlas/Pisces, 25.6 million cells advertised, also CC BY-NC-SA 4.0, remains a coming-soon dataset card at https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Pisces.','open_weights':'no','judgment':'Strict open-data reading: closed, with high-confidence positive proprietary-data evidence. IMPORTANT sensitivity: partial if the project counts openly downloadable NonCommercial Creative Commons data as open. The missing preregistration file prevents checking that convention. Not open-by-default: no evidence that most generated data are published.','evidence_notes':'Company-authored X-Design post dated October 2, 2026 explicitly identifies proprietary data in a core therapeutic design system. Orion is emphatically a substantial company-generated dataset, not a public-input collection. The Hugging Face README says: "The dataset is comprised of eight million HCT116 and HEK293T cells" (excerpt). Its metadata states "license: cc-by-nc-sa-4.0". The Figshare record identifies "Research Institution(s)" as "Xaira Therapeutics", supplies ci.chu@xaira.com, and states that the authors are current or former Xaira/Foresite employees with an equity interest in Xaira. Figshare independently labels the DATA licence CC BY-NC-SA 4.0. DOI 10.1101/2025.06.11.659105 links the matching company-authored preprint. Pisces README explicitly says "(Coming Soon) The following data will be uploaded to this dataset:"; do not infer completed release from launch publicity. NC means NonCommercial and SA means ShareAlike. These are valuable licensed public releases, but not unrestricted open data under this audit assumption.','weights_source':'https://huggingface.co/Xaira-Therapeutics/X-Cell ; https://xaira-therapeutics.github.io/X-Cell/ ; https://huggingface.co/api/models/Xaira-Therapeutics/X-Cell','search_notes':'Searched company platform/news, X-Atlas licences, Figshare data, company Hugging Face datasets/models, and official X-Cell documentation. Exact weight evidence: "Status: Model weights and inference code coming soon." Official documentation likewise says "Model weights and inference code are coming soon." Hugging Face API lists only .gitattributes, README.md, and x-cell-overview.png, not checkpoints. This is affirmative non-release evidence for X-Cell, not an inference from code/API availability. Some third-party search results claim downloadable weights; primary live artefacts contradict them. Baker-lab/founder academic releases are not automatically attributed to Xaira. Search is not proof that every possible Xaira-associated model is closed.'},
+{'company':'ChemLex','data_class':'closed','data_basis':'The HTE dataset generated in this study has been deposited in Zenodo at 10.5281/zenodo.12920294.','data_source':'https://pmc.ncbi.nlm.nih.gov/articles/PMC12081921/','open_datasets':'Substantial own public HTE acid-amine coupling dataset: Chemlex_Acidamine_Wetlab_Data.xlsx, 11,669 distinct reactions; Zenodo v3 https://zenodo.org/records/17596563 (DOI 10.5281/zenodo.17596563), CC BY-NC 4.0. The paper cites v1 https://zenodo.org/records/12920294; repository README cites v2 https://zenodo.org/records/15401035; all three explicitly use CC BY-NC 4.0. Strictly excluded because of NonCommercial restriction. Same-named workbook also appears inside a BSD-3-Clause GitHub software repository, but data-specific BSD licensing is not explicit; see uncertainty.','open_weights':'yes','judgment':'Closed under the strict unrestricted-open-DATA-licence interpretation, but licence-sensitive and only moderate confidence. Plausible alternate: partial if CC BY-NC releases qualify, or if the blanket GitHub BSD licence is confirmed to apply independently to the included data. Do not label this company as having released no datasets.','evidence_notes':'Company approach page https://www.chemlex.com/our-approach.html positively describes internally collected training data: "Robots in our wet lab conduct thousands of reactions daily and collect all the corresponding data, while our AI model of our dry lab gets trained with the internally collected data and autonomously makes further data collecting plans." This full supporting quote exceeds the 40-word basis limit, so the shorter exact paper sentence is used in data_basis. Nature Communications paper DOI 10.1038/s41467-025-59812-0 explicitly describes an in-house HTE platform and 11,669 reactions; competing interests name ten employees of ChemLex. Zenodo labels publisher "ChemLex" and creator Haowen Zhong, with data-specific CC BY-NC 4.0 licensing. The workbook is also verifiably present at https://github.com/Chemlex-AI/bayesian-reactivity-prediction/tree/main/data/wetlab. Root https://github.com/Chemlex-AI/bayesian-reactivity-prediction/blob/main/LICENSE is BSD 3-Clause, copyright Chemlex-AI, but uses software/source/binary language; README sends users to the NC-licensed complete wetlab data. I did not silently replace the explicit DATA licence with a software licence. Licensing scope may require author clarification. Public Suzuki HTE data in the repository are curated prior literature inputs, not ChemLex-generated qualifying data.','weights_source':'https://github.com/Chemlex-AI/bayesian-reactivity-prediction ; https://drive.google.com/drive/folders/1yAW-vPn8cIvr2b8iHesoaLLWM3BKA3kl?usp=drive_link','search_notes':'Searched official homepage/approach/products, Chemlex-AI repository, Nature/PMC paper Data availability and Code availability, all three Zenodo data versions, and linked model-download folder. README under Inference says "You can download the trained models here." The linked public folder actually lists BNN_NUTS.npz (162.6 MB), alongside feature arrays, so yes records publicly downloadable trained parameters rather than code alone. Dedicated checkpoint licence was not verified; BSD software licence and CC BY-NC dataset licence must not be assumed to settle weight reuse rights. No model checkpoint needed downloading for the policy audit. GitHub tree API returned 403; ordinary repository pages remained readable.'},
+{'company':'Network Bio','data_class':'closed','data_basis':'Other data are available from the corresponding authors upon request provided criteria for academic research use are met and data transfer agreements are in place.','data_source':'https://www.nature.com/articles/s42256-025-01148-x','open_datasets':'Substantial own public cfRNA expression matrices accompanying Exai-1: Datasets accompanying A multi-modal cell-free RNA language model for liquid biopsy applications, Zenodo v1.0.0 https://zenodo.org/records/16943244, DOI 10.5281/zenodo.16943244, CC BY-NC-ND 4.0. The 304.3 MB archive includes metadata.tsv.gz, smrna_matrix.tsv.gz, smrna_matrix_counts.tsv.gz, cfrna_with_added_noise.joblib, Exai-1_architecture.yaml and Exai-1_parameters.pt. Explicitly licensed, but NonCommercial/NoDerivatives restrictions do not qualify under the strict open-data assumption. Other clinical data require agreements/request.','open_weights':'yes','judgment':'Closed under the strict open-data definition; positive evidence of company-generated core patient data and restricted academic-request access, not just a fruitless dataset search. Plausible alternate: partial if publicly downloadable CC BY-NC-ND data count as open and the acquired Exai release is credited to Network Bio. Acquisition attribution is strong but postdates the original release.','evidence_notes':'Resolved official site as https://www.network.bio/. Company research blog https://networkbio.github.io/blog/ is signed by Mehran Karimzadeh and Hani Goodarzi and says: "Trained on a large cfRNA dataset we generated ourselves, Exai-1 uses self-supervised learning across RNA sequence, structure, and abundance to create the first multiscale cfRNA foundation model." It states: "Exai joined Network Bio in June 2026, and the architecture behind Exai-1 is being trained on multimodal patient data: tissue, blood, and longitudinal medical records from a network of leading academic medical centers, across cancer, immunology, and cardiometabolic disease." This establishes successor-company attribution rather than assuming that a founder academic paper is company output. Blog cites Nature Machine Intelligence DOI 10.1038/s42256-025-01148-x. The paper Data availability links the exact pretrained-model/matrix deposit and explicitly limits other data to approved academic requests with transfer agreements. Zenodo creator and copyright holder are Exai Bio Inc.; the DATA licence is CC BY-NC-ND 4.0, not the article or code licence. The paper states competing interests for Exai employees/cofounders. The current site describes harmonized patient tissue, paired blood, outcomes and molecular data as its core platform foundation.','weights_source':'https://www.nature.com/articles/s42256-025-01148-x#data-availability ; https://zenodo.org/records/16943244 ; https://github.com/exai-oss/exai-1','search_notes':'Searched Network Bio official platform and company GitHub blog, then followed the company-cited Exai-1 paper and scrutinized Data availability and Code availability. Zenodo file description explicitly lists Exai-1_parameters.pt and Exai-1_architecture.yaml; paper explicitly says "The pretrained model and cfRNA expression matrices are available via Zenodo" (excerpt). Thus yes means published pretrained parameters, albeit under restrictive CC BY-NC-ND, not an inference from the GPL-3.0 code repository. Distinguish earlier Exai-1 public checkpoint from Exai-2/Nexus models now under development; no broad claim that all current Network models are open. Public patient-data matrices are a real release, not access-on-request, but do not imply raw clinical data are open.'},
+{'company':'Cambium','data_class':'closed','data_basis':'Our unified data layer connects AI-driven molecular design to real synthesis, testing, qualification and manufacturing data, so every program that runs through the system makes the next one faster.','data_source':'https://www.cambium-usa.com/','open_datasets':'No substantial Cambium-generated dataset with an explicit open DATA licence found. Public product/material technical data sheets are not an identified substantial open-licensed research dataset.','open_weights':'unknown','judgment':'Closed, moderate confidence: positive company evidence treats internally accumulated experimental/manufacturing data as a reusable platform asset, and targeted searches found no qualifying own open-licensed release. Plausible alternate: unclear, because the site does not publish a comprehensive data-sharing policy and does not expressly label the data layer proprietary.','evidence_notes':'The supplied materials-company website https://www.cambium-usa.com/ resolves to the current Cambium Biomaterials site, https://cambiumglobal.com/; this is not Cambium Networks, Cambium Assessment, or the unrelated Cambium AI market-research business. Exact basis is from the supplied URL current page. Current https://cambiumglobal.com/platform says: "The loop captures what happens at every stage, from molecular design to production line to customer experience, and makes it available across the whole system." It further says: "A qualification result informs the next formulation." and "Production data feeds back into design." These establish in-house data accumulation and reuse as an asset; closed is not inferred from non-discovery alone. Platform describes synthesis/testing/qualification/manufacturing and in-house R&D centers. No evidence that data are published by default. Public technical data sheets and product catalogues lack an identified open-data licence in the evidence reviewed.','weights_source':'https://cambiumglobal.com/platform','search_notes':'Searched current and supplied company domains for data, proprietary, dataset, publications and recipes; searched company name plus materials, GitHub and Zenodo. Search hits are heavily contaminated by unrelated networking, educational-assessment and market-research firms; these were excluded. Looked for company-attributed research datasets and downloadable model parameters, not merely AI marketing. No primary positive checkpoint-release or explicit non-release statement found: unknown, not no. No financial quantity was used in classification.'},
+{'company':'Cradle','data_class':'closed','data_basis':'Your project builds on Cradle’s proprietary data foundation.','data_source':'https://www.cradle.bio/platform','open_datasets':'No verified substantial own dataset with an explicit open DATA licence. Public Cradle EGFR Competition Follow Up on Proteinbase, https://proteinbase.com/collections/cradle-egfr-competition, contains 12 company-designed sequences plus binding/computational results; collection has no explicit data licence in the retrieved page and is not substantial by comparison with the company laboratory datasets. The six cradle-bio Hugging Face datasets are TAPE/FLIP/Meltome derivatives of public inputs, not own generated data. Announced large antibody NGS dataset is a future-release initiative, not verified completed licensed data.','open_weights':'yes','judgment':'Closed, moderately high confidence: explicit proprietary data foundation plus latest company paper says internal data will be open-sourced in a future publication. Plausible alternate: partial if the promised antibody dataset has been released under a qualifying data licence outside the located sources, or if a substantial licensed own collection beyond the 12 Proteinbase variants is documented.','evidence_notes':'Company platform explicitly says proprietary data foundation. Company lab page https://www.cradle.bio/lab explains own wetlab; its statement "Because we don’t develop proprietary assets" concerns therapeutic/product IP and open workflows, not proof of default open experimental DATA licensing. Company benchmarking post https://www.cradle.bio/blog/benchmarking-at-cradle explicitly refers to "our rich and extensive collection of public and proprietary datasets" (excerpt). Company whitepaper leads to CRADLE-1 preprint DOI 10.64898/2026.03.06.710001. Latest located version v3, posted October 16, 2026, full text https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full-text states under Data availability: "All data generated internally by Cradle, for the results discussed here, will be open-sourced in a future publication." It points Section 2.1 to Proteinbase, whose collection explicitly attributes designs to Cradle but only lists 12 proteins and no licence. Article CC BY 4.0 is not automatically a licence for a separate unreleased dataset. https://www.cradle.bio/blog/antibody-ngs-data-initiative says "We’ll handle the experiments and publish the resulting data for everyone to use and build upon." It solicits targets and does not link a completed licensed deposit. Current security policy preserves customers’ sequences/results/models separately, but customer confidentiality alone was not used as proof of company core-data policy.','weights_source':'https://huggingface.co/cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert ; https://huggingface.co/api/models/cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert','search_notes':'Searched company platform/lab/security/blog and NGS announcement, public Hugging Face organisation datasets AND models, Proteinbase and latest CRADLE-1 full-text availability statement. Positive weights evidence is an actual pytorch_model.bin in a verified cradle-bio organisation model repository, whose card labels Apache-2.0. Card says: "This model is a fine-tuned version of thundaa/tape-fluorescence-evotuning-DistilProtBert on the cradle-bio/tape-fluorescence dataset." This is an older 2022 research fine-tune, not proof current CRADLE-1 commercial-platform weights are public. Deliberately did not confuse the organisation’s public-input datasets or source code with company-generated open data. Latest v3 was checked, not just the March v2.'},
+{'company':'Capable','data_class':'closed','data_basis':'We largely design, synthesize, and test on cells and animals in-house, then use the results to design the next generation.','data_source':'https://capable.com/progress/towards-autonomy','open_datasets':'No substantial company-generated dataset with an explicit open DATA licence found. Company progress articles display experimental result summaries/plots but do not identify a bulk licensed data deposit.','open_weights':'unknown','judgment':'Closed, moderate confidence: company-authored progress report directly documents in-house generation/reuse of experimental results and training of specialized models from its past runs; targeted searches found no qualifying open-licensed own release. Plausible alternate: unclear, because it is an early company with no comprehensive public data-sharing policy; absence of a repository alone would not justify closed.','evidence_notes':'Resolved identity through company-authored Capable Labs hiring page linking https://capable.com/; retained requested exact name "Capable". Company site team includes Isaak Freeman and Helena Rose. Main substantive primary source is November 23, 2026 company progress report, Towards Rapid & Autonomous Preclinical Discovery, signed by Steven Cao, Melissa Du, Elizabeth Zhang, Bo Hu and colleagues. It directly describes the internal design–synthesis–test–redesign loop. Additional exact evidence: "In the past few months, we have collected over 60,000 hours of mouse data in our lab." Another sentence says "Iris trained a model on our past purification runs to predict this property directly from the peptide\'s chemical structure and SAR, achieving an average error of 3% B in testing." This is positive in-house experimental-data/model-training evidence, not an assumption from absence. No dataset licence, bulk deposit, checkpoint or open-by-default commitment is identified in the progress report. Neither a plot nor a statement of AI model use is treated as an open dataset or open weights. The latest company account emphasizes peptides; nucleotide capability in the assignment was not independently confirmed.','weights_source':'https://capable.com/progress/towards-autonomy ; https://capable.com/','search_notes':'Searched exact name with peptide, nucleotide, automated lab, data, dataset, GitHub and weights; generic name produces considerable unrelated search noise. Identity anchored using https://jobs.ashbyhq.com/Capable/53cab694-10ce-45fe-abf8-905e4cb93b29, which links the company domain. Read official homepage and detailed latest technical progress post. Closed applies to in-house data as a stated discovery/model-training asset, with uncertainty about overall sharing policy. No affirmative public checkpoint release or explicit refusal found, so weights unknown rather than no. No financial figure used.'}
+]
+# Validate exact, short quotations against retrieved primary-page text.
+for row in rows:
+ quote=row['data_basis'];source=pages.get(row['data_source'],'')
+ print(row['company'],len(quote.split()),quote in source)
+ assert len(quote.split())<=40
+ assert quote in source
+(base/'g5.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+print('Wrote six audited rows')
+
+# NEXT CELL
+
+# Final metadata checks for candidate datasets and weight availability.
+for path in ['datasets/Xaira-Therapeutics/X-Atlas-Pisces','datasets/Xaira-Therapeutics/X-Atlas-Orion']:
+ u='https://huggingface.co/api/'+path;r=await client.get(u)
+ if r.status_code==200:
+  api_data[u]=r.json();print(path,'sha',r.json().get('sha'),'files',len(r.json().get('siblings',[])),[s['rfilename'] for s in r.json().get('siblings',[])][:8])
+print('DOI metadata verification:')
+for d,b in doi_bibs.items():print(d,b[:100].replace('\n',' '))
+# Save complete citations through required e14c tool and to a convenient local BibTeX.
+from urllib.parse import urlparse
+web_bibs=[];citation_path=None
+for i,(url,text) in enumerate(pages.items(),1):
+ host=urlparse(url).netloc
+ if any(x in url for x in ['Xaira','xaira','29190726']):author='Xaira Therapeutics'
+ elif any(x in url for x in ['Chemlex','chemlex','17596563','12920294','15401035']):author='ChemLex'
+ elif any(x in url for x in ['cradle','Cradle','proteinbase','710001']):author='Cradle'
+ elif any(x in url for x in ['network','exai','16943244']):author='Network Bio and Exai Bio Inc.'
+ elif any(x in url for x in ['capable','Capable']):author='Capable'
+ elif 'cambium' in url:author='Cambium Biomaterials Inc.'
+ elif 'PMC12081921' in url:author='Zhong, Haowen and Liu, Yilan and others'
+ elif 's42256-025-01148-x' in url:author='Karimzadeh, Mehran and others'
+ else:author=host
+ title=text.strip().splitlines()[0].replace('{','').replace('}','')
+ title=title.replace('&','\\&').replace('_','\\_')
+ entry=f'@misc{{g5_web_{i:03d},\n  author = {{{{{author}}}}},\n  title = {{{title}}},\n  howpublished = {{{host}}},\n  url = {{{url}}},\n  urldate = {{2026-12-02}},\n  note = {{Primary-source webpage or company-released repository; retrieved for independent data-policy audit. Publication date not supplied here if unverified.}}\n}}'
+ citation_path=save_citation(entry);web_bibs.append(entry)
+for i,url in enumerate(api_data,1):
+ entry=f'@misc{{g5_api_{i:03d},\n  author = {{{{Repository owner via {urlparse(url).netloc}}}}},\n  title = {{Repository metadata API response}},\n  url = {{{url}}},\n  urldate = {{2026-12-02}},\n  note = {{GET request, no authentication; response/status preserved in g5_source_snapshots.json.}}\n}}'
+ citation_path=save_citation(entry);web_bibs.append(entry)
+(base/'g5_sources.bib').write_text('\n\n'.join(list(doi_bibs.values())+web_bibs)+'\n')
+print('Citations saved:',citation_path,'DOI entries',len(doi_bibs),'web/API entries',len(web_bibs))
+(base/'g5_search_log.json').write_text(json.dumps(searchlog,ensure_ascii=False,indent=2))
+(base/'g5_source_snapshots.json').write_text(json.dumps({'retrieved_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'pages':pages,'api_responses':api_data,'doi_bibtex':doi_bibs},ensure_ascii=False,indent=2))
+
+# NEXT CELL
+
+qs=['"Capable" "peptide" "github" dataset','"Capable Labs" "weights" model','"Cambium" materials "model weights"','"Network Bio" "dataset" "license"','"ChemLex" huggingface weights']
+rss=await asyncio.gather(*(web_search(q,num_results=4) for q in qs))
+for q,rs in zip(qs,rss):
+ searchlog.append({'query':q,'results':rs});print(q,[(r['title'][:70],r['url']) for r in rs])
+(base/'g5_search_log.json').write_text(json.dumps(searchlog,ensure_ascii=False,indent=2))
+# Add final API corroboration of Xaira release status.
+rows[0]['evidence_notes']+=' Final Hugging Face metadata check https://huggingface.co/api/datasets/Xaira-Therapeutics/X-Atlas-Pisces confirms only three files (.gitattributes, LICENSE.md, README.md), commit 8ace335dfe4d23d8fb36cf0df55f7a643991475e. Orion metadata confirms 337 files including experimental-data Parquet shards, commit 53a5bc98d49247bcf967500292575c3d3602de31; this is a real public data release.'
+(base/'g5.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+
+# NEXT CELL
+
+u='https://github.com/Chemlex-AI/regioselectivity';u,t=await page(u);print(t[-19000:])
+
+# NEXT CELL
+
+# Record the final supplementary repository check, then freeze evidence/citations.
+rows[1]['search_notes']+=' Also checked https://github.com/Chemlex-AI/regioselectivity (Regio-MPNN): software/BSD repository and inference instructions, not an independently identified substantial company-generated open-DATA-licensed release.'
+(base/'g5.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+u='https://github.com/Chemlex-AI/regioselectivity'
+b='''@misc{g5_chemlex_regio,
+  author = {{ChemLex}},
+  title = {Regioselectivity for Metal-Catalyzed Cross-Coupling Reactions using Regio-MPNN},
+  url = {https://github.com/Chemlex-AI/regioselectivity},
+  howpublished = {GitHub company repository},
+  urldate = {2026-12-02},
+  note = {BSD-3-Clause software repository; checked separately from data licensing.}
+}'''
+save_citation(b)
+with (base/'g5_sources.bib').open('a') as f:f.write('\n'+b+'\n')
+(base/'g5_source_snapshots.json').write_text(json.dumps({'retrieved_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'pages':pages,'api_responses':api_data,'doi_bibtex':doi_bibs},ensure_ascii=False,indent=2))
+intro='''# Independent company data-policy audit
+
+This audit covers the six assigned companies for the data-policy hypothesis identified as H16 in the task. The evidence was retrieved on December 2, 2026. The supplied file `/workspace/part4_preregistration.md` was not present in this agent's workspace. I therefore followed the definitions in the user message, with the important licence assumption below. I did not write a root deliverables manifest. No funding, valuation, revenue, or other financial figure was used to classify any company.
+
+## Important interpretation and sensitivity
+
+The main JSON uses a **strict open-data interpretation**: the licence must permit reuse and adaptation, including commercial reuse. A NonCommercial (NC) or NoDerivatives (ND) Creative Commons licence is explicit and public, but is not counted as an unrestricted open DATA licence. This assumption was necessary because the referenced preregistration could not be inspected; it is not claimed to be a rule verified in that missing document. **If the project's intended convention counts publicly downloadable NC-licensed datasets as open, change Xaira Therapeutics and ChemLex from closed to partial. Network Bio also changes to partial if its acquired Exai release under NC-ND is included in that convention.** All three have real substantial company-generated, explicitly licensed public datasets. Their current closed labels must NEVER be reported as evidence that they have released no data.
+
+The classes mean the following. Closed means there is affirmative evidence that in-house or proprietary data are an operational asset and no substantial own dataset meeting the strict licence criterion was verified. Partial means core proprietary data coexist with at least one qualifying substantial own dataset. Open requires most generated data to be open by default or an open-data publishing business; no company met that stronger criterion. Unclear means the public evidence cannot determine the policy. Search non-discovery alone was not used to establish closed. For Cambium and Capable, unclear is a plausible alternative because internal-data generation and reuse are documented more clearly than a formal sharing policy.
+
+The open_weights field separately records whether actual trained parameters are publicly available, not whether code, APIs, or architecture descriptions exist. A yes is NOT a statement that every commercial model is available, or that the checkpoint licence is unrestricted. For Network Bio, the checkpoint is NC-ND; for ChemLex, a dedicated weight-reuse licence was not verified. For Cradle, the verified public Apache-2.0 checkpoint is an older research fine-tune, not CRADLE-1. Xaira is no because its official X-Cell card and documentation explicitly say weights are coming soon, and the actual repository contains no checkpoint. Cambium and Capable are unknown rather than no because no affirmative refusal or non-release statement was located.
+
+## Evidence selection and validation
+
+Only primary company pages, company-authored papers and company-released repositories/deposits support the classifications. Search-engine hits from secondary sources are preserved in the search log only as discovery context; they are not adopted as classification evidence. Financial language can occur incidentally in page titles or search snapshots but was not used as a predictor or decision criterion. Company attribution, data-generation provenance, substantiality, licensing scope, present release status and model-parameter availability were checked separately. The exact data_basis quotations were mechanically verified as literal substrings of the saved primary-page text and contain at most 40 whitespace-delimited words.
+
+The underlying scientific datasets and model checkpoints were not bulk-downloaded because this task asks for a policy audit rather than reanalysis. The saved evidence includes data cards, data-specific licence labels, repository file inventories, company attribution and availability statements. Hugging Face metadata APIs were retrieved with unauthenticated HTTPS GET requests. The GitHub recursive-tree API returned 403, but ordinary repository/file pages were readable and were used instead. Website snapshots are parsed text, not signed or immutable archives; commit identifiers and dataset versions are recorded where available. Dynamic sources can change after the retrieval date. No genome-coordinate transformations were performed or needed.
+
+## Results at a glance
+
+| Company | Strict data class | Public trained weights | Main sensitivity |
+|---|---|---|---|
+| Xaira Therapeutics | closed | no | Orion is substantial and CC BY-NC-SA; partial under a broader NC-inclusive convention. |
+| ChemLex | closed | yes | Substantial HTE data are CC BY-NC; a software-repository BSD licence creates a second licensing-scope uncertainty. |
+| Network Bio | closed | yes | Acquired Exai matrices and parameters are CC BY-NC-ND; other clinical data are request/agreement restricted. |
+| Cambium | closed | unknown | Strong internal-data reuse evidence but no comprehensive published sharing policy; unclear is plausible. |
+| Cradle | closed | yes | Proprietary data foundation; latest paper still promises future release; 12 public Proteinbase variants lack an identified data licence. |
+| Capable | closed | unknown | Positive in-house data/model-training evidence, but no comprehensive sharing policy; unclear is plausible. |
+
+'''
+sections=[]
+for row in rows:
+ sections.append('## '+row['company']+'\n\n'+
+  '**Classification.** '+row['judgment']+'\n\n'+
+  '**Exact data-basis sentence ('+str(len(row['data_basis'].split()))+' words).** “'+row['data_basis']+'”\n\n'+
+  '**Exact source URL.** '+row['data_source']+'\n\n'+
+  '**Dataset and licence findings.** '+row['open_datasets']+'\n\n'+
+  '**Attribution and additional primary evidence.** '+row['evidence_notes']+'\n\n'+
+  '**Weights sources.** '+row['weights_source']+'\n\n'+
+  '**Search scope, limitations and weight evidence.** '+row['search_notes']+'\n\n')
+closing=f'''## Supporting artifacts and reproduction
+
+The analysis-ready table is `/workspace/audit_work/g5.json`. It contains exactly six dictionaries with the requested company names and eleven requested fields. The long-form evidence is this file, `/workspace/audit_work/g5_notes.md`. Full BibTeX for all consulted primary page snapshots and metadata endpoints is in `/workspace/audit_work/g5_sources.bib`; nine paper/data DOI records were resolved with `e14c.web.cite_doi`, and webpage/endpoint entries were saved with `e14c.web.save_citation`. The required citation functions also wrote their agent-specific citation file at `{citation_path}`. Authoritative DOI metadata were preserved as returned, including occasional publisher markup in a title.
+
+`/workspace/audit_work/g5_search_log.json` records all targeted queries and returned discovery results. `/workspace/audit_work/g5_source_snapshots.json` preserves retrieved primary-page text, metadata API responses, retrieval time and DOI BibTeX. URLs are the request endpoints; repository versions and licence labels are retained in the responses. HTTP API failures are explicit rather than replaced with invented results.
+
+Run the saved script `/workspace/audit_work/g5_retrieve.py` with `python /workspace/audit_work/g5_retrieve.py` to re-fetch the saved source URLs and validate the six-row table. It reads the saved snapshot URL inventory and writes a new dated evidence snapshot only when executed. Classification is a documented human/agent judgment, not a deterministic inference from a search absence; the script does not overwrite judgments. The original retrieval used `e14c.web.web_search`, `e14c.web.fetch_parsed_page`, and `httpx.AsyncClient`. Search queries are reproducible from the separate search log. No genome build or organism filter applies to this company-level policy audit.
+'''
+(base/'g5_notes.md').write_text(intro+'\n'.join(sections)+closing)
+script='''"""Re-fetch g5 policy evidence; do not overwrite analyst judgments."""
+import asyncio, datetime, json
+from pathlib import Path
+import httpx
+from e14c.web import fetch_parsed_page
+
+BASE = Path('/workspace/audit_work')
+async def main():
+    old = json.loads((BASE / 'g5_source_snapshots.json').read_text())
+    rows = json.loads((BASE / 'g5.json').read_text())
+    expected = ['Xaira Therapeutics', 'ChemLex', 'Network Bio', 'Cambium', 'Cradle', 'Capable']
+    assert [r['company'] for r in rows] == expected
+    assert all(len(r['data_basis'].split()) <= 40 for r in rows)
+    for r in rows:
+        assert r['data_basis'] in old['pages'][r['data_source']]
+    out = {'retrieved_at_utc': datetime.datetime.now(datetime.UTC).isoformat(), 'pages': {}, 'api_responses': {}}
+    sem = asyncio.Semaphore(4)
+    async def get_page(url):
+        async with sem:
+            try: out['pages'][url] = await fetch_parsed_page(url)
+            except Exception as exc: out['pages'][url] = {'error': str(exc)}
+    await asyncio.gather(*(get_page(u) for u in old['pages']))
+    async with httpx.AsyncClient(follow_redirects=True, timeout=90) as client:
+        for url in old['api_responses']:
+            try:
+                response = await client.get(url)
+                out['api_responses'][url] = {'status': response.status_code, 'body': response.json()}
+            except Exception as exc: out['api_responses'][url] = {'error': str(exc)}
+    stamp = datetime.datetime.now(datetime.UTC).strftime('%Y%m%dT%H%M%SZ')
+    dest = BASE / ('g5_source_snapshots_' + stamp + '.json')
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=2))
+    print(dest)
+
+if __name__ == '__main__':
+    asyncio.run(main())
+'''
+compile(script,'g5_retrieve.py','exec')
+(base/'g5_retrieve.py').write_text(script)
+print('Created notes and reproduction script.')
+print('Source pages:',len(pages),'queries:',len(searchlog),'API responses:',len(api_data))
+
+# NEXT CELL
+
+data=json.loads((base/'g5.json').read_text())
+required=['company','data_class','data_basis','data_source','open_datasets','open_weights','judgment','evidence_notes','weights_source','search_notes']
+# The requested schema has ten fields, seven core and three supporting fields.
+assert len(data)==6
+assert [r['company'] for r in data]==['Xaira Therapeutics','ChemLex','Network Bio','Cambium','Cradle','Capable']
+assert all(list(r)==required for r in data)
+assert all(r['data_class'] in ['closed','partial','open','unclear'] for r in data)
+assert all(r['open_weights'] in ['yes','no','unknown'] for r in data)
+assert all(len(r['data_basis'].split())<=40 and r['data_basis'] in pages[r['data_source']] for r in data)
+assert len(json.loads((base/'g5_search_log.json').read_text()))==43
+assert len(json.loads((base/'g5_source_snapshots.json').read_text())['pages'])==47
+# Correct the prose schema field count before delivery.
+p=base/'g5_notes.md';text=p.read_text().replace('eleven requested fields','ten requested fields')
+text+='\n## Final validation\n\nThe JSON was reopened successfully, the six company names and ten requested fields were checked exactly, class/weight values were checked against their permitted vocabularies, and each basis sentence was verified against the saved primary source and the 40-word limit. The source snapshot contains 47 primary pages and nine API responses; the search log contains 43 targeted queries. The reproduction script compiles successfully. The main classifications are conditional on the strict NC/ND-excluding licence interpretation stated above.\n'
+p.write_text(text)
+import hashlib
+for p in sorted(base.glob('g5*')):
+ print(str(p),p.stat().st_size,'bytes','sha256',hashlib.sha256(p.read_bytes()).hexdigest())
+print('BIB ENTRIES',len(re.findall(r'^@', (base/'g5_sources.bib').read_text(),re.M)))
+print('All validations passed.')

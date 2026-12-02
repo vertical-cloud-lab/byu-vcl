@@ -39,7 +39,9 @@ def shares(frame):
     known = cap.drop("unclear", errors="ignore").sum()
     return {"closed_share": round(float(cap.get("closed", 0) / tot), 4),
             "closed_share_excluding_unclear": round(float(cap.get("closed", 0) / known), 4) if known else None,
-            "open_or_partial_share": round(float((cap.get("open", 0) + cap.get("partial", 0)) / tot), 4)}
+            "closed_share_unclear_as_closed": round(float((cap.get("closed", 0) + cap.get("unclear", 0)) / tot), 4),
+            "open_or_partial_share": round(float((cap.get("open", 0) + cap.get("partial", 0)) / tot), 4),
+            "counts": frame.data_class.value_counts().to_dict()}
 
 
 paths = sorted(glob.glob("../edison/inv_data_policy_audit_files/**/data_policy_audit.csv", recursive=True))
@@ -103,6 +105,12 @@ out = {
     "capital_audited_share": round(float(m.capital.sum() / ours.capital.sum()), 4),
     "h16_primary": shares(ours),
     "h16_with_edison_classes_for_audited": shares(sub.reset_index()),
+    # Isomorphic Labs is a third of all capital, and the only release Edison found for it is a paper supplement of
+    # model predictions (flagged by Edison as a judgment call), so the same with Isomorphic left as ours
+    "h16_with_edison_classes_isomorphic_as_ours": shares(sub.reset_index().assign(
+        data_class=lambda d: np.where(d.company.eq("Isomorphic Labs"), ours.set_index("company").loc["Isomorphic Labs", "data_class"], d.data_class))),
+    "edison_weights_yes_n": int(m.edison_open_weights.astype(str).str.lower().str.startswith("yes").sum()),
+    "ours_weights_yes_n_audited": int(m.open_weights.astype(str).str.lower().eq("yes").sum()),
     "matched_by_position": m[m.matched_by.eq("position")].company.tolist(),
 }
 json.dump(out, open("data/h16_audit_summary.json", "w"), indent=1, default=str)

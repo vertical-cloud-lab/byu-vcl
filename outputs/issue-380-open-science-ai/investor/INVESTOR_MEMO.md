@@ -86,7 +86,7 @@ premium exists.
 | H13 | AI models for science are trained on open data, by industry, and kept closed | (a) **49 of 55 notable science models with stated training data used open data only;** (b) 31 of those had an industry developer; (c) 13 of the 31 released no weights.<br>• Exploratory: those industry models released weights for any use in 10 of 17 cases before 2023 and 1 of 14 since | **On the line:** (c) is 42%, between the bars |
 | H14 | The open commons is closing to AI crawlers | **21.3% of 61 open science hosts block an AI training crawler** in robots.txt, up 16 points since mid-2023. Preprint servers 6 of 11 (none in 2023), knowledge commons 0 of 8, subscription publishers 70% | **Stands, narrowly:** 19.4% if the unreachable hosts count as not blocking |
 | H15 | Opening data forgoes material AI licensing income | **Median disclosed AI licensing income 4.4% of revenue** across 9 licensors with company-sourced figures, from Shutterstock's 11.9% to Dotdash Meredith's 0.9%. 1.9% against group rather than division revenue. Several fell in 2025–26 | **On the line** |
-| H16 | Private capital in AI for science goes to closed data | Of $22.1B raised by 86 companies, **closed-data companies hold 33%** and companies that say nothing about their data 55% (Isomorphic Labs alone 36%); 73% leaving those out. **None is open;** the 11 that released some data hold 12% | **Weakened as pre-registered;** on the line without the unclear class |
+| H16 | Private capital in AI for science goes to closed data | Of $22.1B raised by 86 companies, **closed-data companies hold 33%** (31% with Edison's blind classes for the 36 it audited), and companies that say nothing about their data 55% (Isomorphic Labs alone 36%). Edison agrees with only 16 of the 36 classes (κ = 0.15), mostly over whether data released with a paper counts. Neither reading finds a company that opens its core data | **Weakened** under both readings; finer splits depend on the reader |
 | H17 | Open data infrastructure runs on thin, mostly public budgets | **Median budget $6.2M** (16 of 24 publish one); government is the largest funder of 9 of 21 (43%). Together $427M a year, 3.7% of seven closed scholarly-data businesses' revenue | **On the line:** the median clears its bar, the government share doesn't |
 
 Details:
@@ -152,9 +152,11 @@ results, sensitivities and weak points are in [`closed_vs_open_data/FINDINGS.md`
 - **Closed data's AI income is modest and lumpy.** The median licensor's disclosed AI licensing income is 4.4% of
   its revenue, or 1.9% against group revenue, and it fell in 2025–26 for Shutterstock, Taylor & Francis, Wiley,
   Getty and Tempus.
-- **Capital goes to companies that make their own data and say little about it.** Of $22.1B raised by 86
-  AI-for-science companies, closed-data companies hold 33% and companies that say nothing 55%. None of the 86 opened
-  its data. The 11 that released some hold 12%, $1.6B of it with releases licensed for non-commercial use only.
+- **Capital goes to companies that make their own data.** Of $22.1B raised by 86 AI-for-science companies,
+  closed-data companies hold about a third under both our classes and Edison's blind ones, and companies that say
+  nothing about their data hold 55%. The two readings disagree on most companies, mainly over whether data released
+  with a paper counts. They agree that no company opens the data its business runs on, and Edison found some
+  release alongside a paper for 12 of the 36 it audited.
 - **The commons is still open, but fraying.** 21% of open science hosts now block AI training crawlers in
   robots.txt, led by preprint servers that publishers own; 70% of subscription publishers do. The 16 open
   infrastructures that publish a budget spend a median $6.2M a year.
@@ -503,7 +505,8 @@ edge: made by its own autonomous lab. Licensing it to AI developers is unlikely 
 and opening all of it would mostly benefit whoever has the compute to model it (H13). The partly open companies show
 a middle course: publish the data behind each paper, benchmarks and validation sets, with a DOI, and keep the bulk
 process data for a stated embargo. Radical AI, the closest comparable, released an open benchmark while keeping its
-core data. DAL also builds on open databases, such as the Materials Project and OQMD, whose budgets are small or
+core data. Enveda, a closed drug-discovery company, put 1.2 million curated mass spectra on Zenodo under CC BY while
+keeping its proprietary spectra. DAL also builds on open databases, such as the Materials Project and OQMD, whose budgets are small or
 unpublished (H17). Keeping copies of the bulk downloads their licences allow is cheap insurance.
 
 **The SDL-demo kit is a teaching and outreach product, not a venture.** Its stated $2.24 margin, or $7.24 by its

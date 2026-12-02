@@ -1,0 +1,38 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g6.json` | Analysis-ready audit rows for all six companies | JSON | 22.7 kB |
+| `/workspace/audit_work/g6_notes.md` | Detailed research notes, alternatives and limitations | Markdown | 32.4 kB |
+| `/workspace/audit_work/g6_sources.json` | Supporting snapshots of 50 inspected sources and access checks | JSON | 2.06 MB |
+| `/workspace/audit_work/g6_search_results.json` | Supporting results from 38 targeted searches | JSON | 1.36 MB |
+| `/workspace/audit_work/g6_citations.bib` | Full bibliography: 13 DOI references and 50 exact-page references | BibTeX | 31.2 kB |
+| `/workspace/audit_work/g6_retrieve.py` | Source-retrieval and quote-validation reproduction script | Python | 2.2 kB |
+| `/workspace/audit_work/g6_isodde_technical_report.pdf` | Supporting Isomorphic Labs technical report | PDF | 4.31 MB |
+
+### Audit results
+
+| Company | Data class |
+|---|---|
+| Outpace Bio | unclear |
+| CuspAI | partial |
+| Enveda | partial |
+| Isomorphic Labs | closed |
+| Cartography Biosciences | closed |
+| Character Biosciences | closed |
+
+All six evidence sentences were checked against retrieved source text and meet the 40-word limit. Exact company names are preserved. No financial figure informed classification.
+
+**Important limitations:** The requested preregistration file was absent, so the audit follows the explicit definitions in your assignment. CuspAI’s original ODAC25 portal is gated; its public CC BY redistribution was checked separately, and the alternative classification is recorded. Weight indicators distinguish released parameters from code/API access, but include attributed consortium releases and restricted-use weights; the notes explain where an unrestricted-licence interpretation would change a value.
+
+### File provenance and reproduction
+
+- `/workspace/audit_work/g6.json`: Synthesized judgments from primary company sites, company/author papers and repositories. Exact URLs, dataset licences, attribution, weights sources and plausible alternatives are included in each row. Observation date: **2026-12-02**. No bulk dataset processing.
+- `/workspace/audit_work/g6_notes.md`: Research narrative derived from the same evidence, with full company-level reasoning and operational definitions.
+- `/workspace/audit_work/g6_sources.json`: Exact source URLs and retrieved texts from company sites, Nature, Frontiers, preprint servers, GitHub, Hugging Face, Zenodo and AWS Open Data. Includes HTTP access checks and report-download provenance. Material versions include **Enveda-180 v3**, **IsoDDE report v2**, and the final ODAC25 publication.
+- `/workspace/audit_work/g6_search_results.json`: Results obtained through `e14c.web.web_search`; exact queries and returned discovery leads are retained. Third-party discovery hits were not used as classification evidence.
+- `/workspace/audit_work/g6_citations.bib`: Citations saved using `e14c.web.cite_doi` and `e14c.web.save_citation`, then collected locally. DOI resolution supplied canonical paper/dataset metadata; web records preserve exact inspected URLs and access date.
+- `/workspace/audit_work/g6_retrieve.py`: Repeats inspected-page retrieval, quote validation and streamed report retrieval. From a notebook, import `retrieve` and run `await retrieve()`; the script documents command-line execution too.
+- `/workspace/audit_work/g6_isodde_technical_report.pdf`: Downloaded unchanged from `https://zenodo.org/records/19699685/files/isodde_technical_report.pdf?download=1`; DOI **10.5281/zenodo.19699685**, version **v2**, CC BY 4.0. Parsed with `e14c.read`; extracted text is retained in the source bundle. The report licence was not mistaken for an underlying data-release licence.
+
+The citation tools also created `/workspace/citations/default_project/d9d0c3de-8db6-4e9d-903c-9a536ee326ac.bib` (31.1 kB), containing the same saved references. No root deliverables manifest was written.

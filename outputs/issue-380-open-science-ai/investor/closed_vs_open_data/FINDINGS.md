@@ -11,7 +11,7 @@ fetched ([`PREREGISTRATION.md`](PREREGISTRATION.md), [`451c55e`](https://github.
 | H13 | AI models for science are trained on open data, by industry, and kept closed | (a) 49 of 55 models with stated data used open data only (89%); (b) 31 of those 49 had an industry developer (63%); (c) 13 of those 31 released no weights (42%) | **On the line:** (c) falls between 33% and 50% |
 | H14 | The open commons is closing to AI crawlers | **21.3% of 61 open hosts** block at least one AI training crawler, up 16.1 points since mid-2023. Preprint servers: 0 of 11 in 2023, 6 of 11 now. Subscription publishers: 70% | **Stands, narrowly.** 19.4% if the six unreachable open hosts count as not blocking, which would be on the line |
 | H15 | Opening data forgoes material AI licensing income that closed owners earn | **Median 4.4% of revenue** across 9 licensors with a company-sourced figure. 1.9% if divisions are measured against their groups; 5.4% if lines that include more than AI licensing count | **On the line.** Several licensors' AI income fell in 2025–26 |
-| H16 | Private capital in AI for science goes to closed data | Closed-data companies hold **33% of $22.1B** raised by 86 companies. 55% sits with companies that say nothing public about their data (Isomorphic Labs alone 36%); leaving those out, 73%. **None of the 86 is open;** the 11 that released some data hold 12% | **Weakened as pre-registered;** on the line without the unclear class |
+| H16 | Private capital in AI for science goes to closed data | Closed-data companies hold **33% of $22.1B** raised by 86 companies, and 31% with Edison's blind classes for the 36 it audited. 55% sits with companies that say nothing public about their data (Isomorphic Labs alone 36%). Edison agrees with only 16 of the 36 classes (κ = 0.15). Neither reading finds a company that opens its core data | **Weakened** under both readings; finer splits depend on the reader |
 | H17 | Open data infrastructure runs on thin, mostly public budgets | **Median budget $6.2M** (16 of 24 publish one); government is the largest funder of 9 of 21 (43%). Together $427M a year, 3.7% of seven closed scholarly-data businesses' revenue | **On the line:** the median clears its bar, the government share doesn't |
 
 Every number is in [`data/results_summary.json`](data/results_summary.json), written by
@@ -200,26 +200,43 @@ before looking up any funding. Together the 86 raised $22.1B.
 
 - **Closed-data companies hold 33% of the capital (bar: 75%; weakened below 50%). Verdict: weakened, as
   pre-registered.** By count they are 47 of 86 (55%).
-- **The result turns on the companies that say nothing.** Isomorphic Labs alone raised $7.9B, including a $5B
-  Series C reported in November 2026, and is 36% of the total; it states no data asset of its own and released none.
-  Leaving the unclear class out, closed holds 73%, which is on the line. Counting it as closed, 88%. Without the three
-  largest companies (Isomorphic, Xaira, Generate:Biomedicines), 52%. Without them and the unclear class, 80%. Moving
-  every closed call flagged as a judgment call to partly open gives 14%.
-- **What doesn't depend on the classes: almost none of the capital goes to opening data.** No company is open by the
-  pre-registered rule. The 11 that released at least one dataset hold 12% of the capital, and $1.6B of their $2.7B is
-  with three whose releases are licensed for non-commercial use only: Xaira's perturbation atlases, Insilico's
-  reaction data and Deep Principle's Hessian data. The others released benchmarks or single datasets under open
-  licences, such as Tahoe Therapeutics' 100-million-cell atlas (CC0) and CuspAI's ODAC25, made with Meta (CC BY).
-- **Weights are opened more often than data.** 17 of the 86 released model weights openly, 8 of them among the 11
-  partly open companies.
+- **Most of the capital sits with companies that say nothing.** Isomorphic Labs alone raised $7.9B, including a $5B
+  Series C reported in November 2026, and is 36% of the total. Its own pages state no data asset, and our agents
+  found no release. With our classes, leaving the unclear class out, closed holds 73%, which would be on the line.
+  Counting it as closed gives 88%. Without the three largest companies (Isomorphic, Xaira, Generate:Biomedicines),
+  52%. Moving every closed call flagged as a judgment call to partly open gives 14%.
+- **Edison's blind audit disagrees with most of the classes, but not with the verdict.** Edison re-classified 36
+  companies blind: the random 30 and the six largest not drawn, together 74% of the capital
+  ([answer](../edison/inv_data_policy_audit_answer.md), [files](../edison/inv_data_policy_audit_files/),
+  [comparison](data/g_audit_comparison.csv), [summary](data/h16_audit_summary.json)). It agrees on 16 of the 36
+  (Cohen's κ = 0.15), and on 14 of the random 30. With its classes for those 36, closed-data companies hold 31% of
+  the capital, so the verdict is the same. Both sides flagged 18 of the 20 disagreements as judgment calls. They
+  come from three places:
+  - **Data released with papers.** Edison found datasets our agents missed. The clearest is Enveda's library of 1.2
+    million curated mass spectra (CC BY 4.0, 9 GB on Zenodo, July 2026; checked here). Others are MindRank's
+    PharmaBench (CC0) and paper datasets from Evozyne, Healx and Anew. It also counted as substantial some smaller
+    paper datasets that our agents had judged too small (Lila Sciences, Osmo, Generate:Biomedicines). As a judgment
+    call, it counted Isomorphic Labs' supplement to the AlphaFold 3 paper: 428 predicted structures.
+  - **Licences.** Edison doesn't count a licence that forbids commercial use as open, so Xaira's 8-million-cell
+    atlas (CC BY-NC-SA) and ChemLex's reaction data (CC BY-NC on Zenodo) don't qualify. Our agents counted them,
+    ChemLex's from a copy in a BSD-licensed GitHub repository.
+  - **Silence.** Seven companies that our agents found no statement for, Edison classed closed from statements
+    elsewhere, such as Mirador's "public and private data … is the foundation of our engine". Two of our closed
+    calls, Medra and MegaRobo, it classed unclear.
+- **How much capital goes to companies that release some data depends on the reader:** 12% with our classes, 19%
+  with Edison's for the 36 but Isomorphic left unclear, and 55% with Isomorphic counted as partly open. With
+  Edison's classes, leaving the unclear class out, closed holds 36% (63% with Isomorphic left unclear).
+- **What both readings agree on: no company opens the data its business runs on.** Neither found an open company.
+  Releasing some data alongside a paper is common: Edison found such a release for 12 of the 36. Among the releases
+  that both readings count are Tahoe Therapeutics' 100-million-cell atlas (CC0) and CuspAI's ODAC25, made with Meta
+  (CC BY).
 - **The edge claimed is data the company makes, not data it holds.** The quoted basis for 33 of the 47 closed
   companies mentions generating data or calls it proprietary, for example "we generate and optimize
-  miniprotein candidates at speed and scale, and harvest massive datasets" (AI Proteins). This fits H13 and Edison's
-  literature answer: what investors are told is the moat is the loop that makes data, not a stock of it.
+  miniprotein candidates at speed and scale, and harvest massive datasets" (AI Proteins). Edison's quoted bases read
+  the same way, for example Isomorphic's "We are generating the data, training the AI models". This fits H13 and
+  Edison's literature answer: what investors are told is the moat is the loop that makes data, not a stock of it.
 - Edison Scientific, which runs the Edison platform used for the independent checks here, is in the frame (partly
   open, for its open benchmark datasets). It was not in the audit sample.
-
-<!-- H16 AUDIT -->
 
 ![Capital by data policy, AI licensing income and open-data budgets](figures/money_in_data.png)
 
@@ -298,9 +315,10 @@ Edison reads its own sources; the claims below are its reading of them, not chec
 3. **Closed data earns real but modest, lumpy AI income** (H15). The median licensor disclosed 4.4% of revenue, and
    several saw it fall within two years. On this evidence, keeping data closed in order to license it to AI
    developers is not a large or durable revenue line, though a few sellers did well from it.
-4. **Capital goes to companies that make their own data and say little about it** (H16). How much goes to closed
-   data as such can't be told, because the largest raisers don't say. What can be told is that almost none goes to
-   companies that open their data.
+4. **Capital goes to companies that make their own data** (H16). Closed-data companies hold about a third of it
+   under both blind readings, which disagree on most companies: over whether data released with a paper counts, and
+   over what silence means. Both agree that no company opens the data its business runs on, while releasing some data
+   alongside papers is common.
 5. **The commons is still open, but fraying at the edges** (H14, H17). Preprint servers owned by publishers are
    closing to AI crawlers; the budgets of the infrastructures are small, partly undisclosed and partly
    government-funded, and specialist biological databases have had funding crises.
@@ -347,5 +365,8 @@ little to its economics.
 - **H15:** nine licensors, only three with scientific data, and disclosure is selective: companies tend to report a
   figure when it is good. The division-or-group choice changes the verdict.
 - **H16:** a compiled frame, not a census. Capital totals are sums of announced rounds, including headline-only
-  figures such as Isomorphic's $5B Series C, and the classes rest on what companies say in public.
+  figures such as Isomorphic's $5B Series C. The classes rest on what companies say in public, and two blind readings
+  agree on fewer than half of them: the rules' "substantial dataset" and "core data" need sharper definitions before
+  the classes can carry more than the headline share. Our agents also missed releases that Edison found, so the
+  partly open share is likely understated for the 50 companies it did not audit.
 - **H17:** a frame of large, well-known infrastructures that survived, with 8 of 24 budgets unpublished.

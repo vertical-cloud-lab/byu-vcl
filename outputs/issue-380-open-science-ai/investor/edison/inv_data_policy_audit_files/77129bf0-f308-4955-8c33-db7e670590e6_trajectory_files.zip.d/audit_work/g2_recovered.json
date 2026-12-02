@@ -1,0 +1,255 @@
+[
+  {
+    "company": "MegaRobo",
+    "data_class": "unclear",
+    "data_basis": "Poreva Open is initiated by Megarobo and validated at Megalaxy Lab.",
+    "data_source": "https://porevaopen.megalaxylab.com/",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "No qualifying released company-generated open-data dataset was established. Primary sources demonstrate experimental-data generation and a planned open benchmark, but do not establish a company-wide proprietary-data asset policy. Absence alone does not establish closed. Plausible alternate: closed; partial only after an attributable, openly licensed experimental release is verified.",
+    "evidence_notes": [
+      {
+        "source": "https://megalaxylab.com/",
+        "quote": "Megalaxy Lab 为 AI 药物设计持续生成高质量实验数据。",
+        "interpretation": "Company-operated experimental-data generation service; translates to continuous generation of high-quality experimental data for AI drug design. Data delivery is not a general open licence."
+      },
+      {
+        "source": "https://porevaopen.megalaxylab.com/",
+        "quote": "2027 年 4 月公布验证结果。",
+        "interpretation": "Poreva Open plans over 10,000 designs; validation runs December 2026–April 2027. As of 2026-12-02 this is a prospective release, not an existing qualifying dataset. No explicit open DATA licence was found on the overview."
+      },
+      {
+        "dataset": "MegaKG",
+        "source": "https://www.biorxiv.org/content/10.1101/2024.03.27.586981v1.full",
+        "licence": "No explicit downloadable dataset licence established.",
+        "qualifies": false,
+        "attribution": "Authors have MegaRobo affiliations; paper states: The study was fully funded by MegaRobo Technologies Co., Ltd.",
+        "reason": "Knowledge graph integrates existing biomedical sources; no substantial original wet-lab data release or explicit data licence established. https://github.com/MegaKG exposes software projects, not an independently verified licensed MegaKG data deposit."
+      },
+      {
+        "dataset": "HTE reaction dataset for Towards global reaction feasibility and robustness prediction with high throughput data and bayesian deep learning",
+        "source": "https://zenodo.org/records/12920294",
+        "licence": "CC BY-NC 4.0 (noncommercial restriction; not an open data licence)",
+        "qualifies": false,
+        "attribution": "https://www.nature.com/articles/s41467-025-59812-0 includes MegaRobo CEO Y.H.; competing-interests statement identifies MegaRobo as HTE equipment provider and ChemLex as high-throughput synthesis company. Repository publisher is ChemLex, not MegaRobo.",
+        "reason": "Do not transfer ChemLex ownership or its BSD-3-Clause code licence to MegaRobo experimental data. Zenodo data licence is explicitly noncommercial."
+      }
+    ],
+    "weights_source": [],
+    "search_notes": "Searched MegaRobo/Megarobo/镁伽, Megalaxy Lab, Poreva Open, MegaKG, GitHub and associated reaction paper/Zenodo. Reviewed actual paper availability and dataset licence. No company-attributable downloadable model weights verified; this is unknown, not no. Website supplied as megarobo.tech resolved to the Chinese company homepage at megarobo.com."
+  },
+  {
+    "company": "LabGenius",
+    "data_class": "closed",
+    "data_basis": "The datasets generated and/or analyzed during the current study are not publicly available due to commercial sensitivity.",
+    "data_source": "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Closed with high confidence: the company explicitly calls its experimental data proprietary, and a company-authored paper expressly withholds the generated datasets for commercial sensitivity. No substantial own open-licensed dataset was found. Plausible alternate: partial if an overlooked licensed experimental release exists.",
+    "evidence_notes": [
+      {
+        "source": "https://labgeniustx.com/technology/",
+        "quote": "Proprietary ML-grade experimental data build and refine predictive models, significantly increasing the number of antibodies evaluated.",
+        "interpretation": "Affirmative company statement that experimental data are a proprietary core asset, not merely proprietary software."
+      },
+      {
+        "source": "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093",
+        "quote": "Access to data may be considered upon reasonable request and subject to confidentiality agreements with the corresponding author, pending approval from LabGenius Therapeutics.",
+        "attribution": "All authors have been employees of LabGenius Therapeutics and are company shareholders.",
+        "interpretation": "The paper Engineering multispecific antibodies with complete killing selectivity through the closed-loop integration of machine learning and high-throughput experimentation provides the strongest direct restriction evidence. Availability on request or under confidentiality is excluded."
+      },
+      {
+        "source": "https://github.com/LabGenius",
+        "interpretation": "Reviewed organization repositories. Public projects include software and forks such as liminal-orm, wf-clone-validation, wf-amplicon, and a fork of Genentech walk-jump. A fork is not evidence of LabGenius-generated antibody data or LabGenius-owned pretrained weights."
+      }
+    ],
+    "weights_source": [
+      "https://github.com/LabGenius",
+      "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093"
+    ],
+    "search_notes": "Searched LabGenius datasets, Zenodo, GitHub, Bayesian-optimization antibody papers and data availability. Paper code-availability section says \"Code is not provided.\" This does not independently prove no weights have ever been released; company-level open_weights is unknown. Current website is labgeniustx.com, replacing the assigned labgeni.us."
+  },
+  {
+    "company": "Pinnacle Medicines",
+    "data_class": "unclear",
+    "data_basis": "PinFormatics marries custom cheminformatics with experimental and computational data streams, enabling seamless SAR analysis across sequence and chemical structure space, generating insights from historical data and accelerating design.",
+    "data_source": "https://www.pinnaclemedicines.com/science",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Unclear with moderate confidence: the primary science page describes experimental/computational data streams and a proprietary discovery platform, but does not state whether data themselves are proprietary, nor a release/default-openness policy. No qualifying dataset found; that absence cannot establish closed. Plausible alternate: closed.",
+    "evidence_notes": [
+      {
+        "source": "https://www.pinnaclemedicines.com/science",
+        "quote": "PinFormatics marries custom cheminformatics with experimental and computational data streams, enabling seamless SAR analysis across sequence and chemical structure space, generating insights from historical data and accelerating design.",
+        "interpretation": "PinFormatics uses experimental and historical data, but the statement does not identify ownership, accessibility or an explicit data licence."
+      },
+      {
+        "source": "https://www.pinnaclemedicines.com/",
+        "interpretation": "Resolved official company identity and website; distinguishes this oral-peptide startup from unrelated Pinnacle entities. Website describes AI/physics-based discovery, not an open-data business."
+      }
+    ],
+    "weights_source": [],
+    "search_notes": "Targeted exact-name searches for Pinnacle Medicines, PinSilico, PinFormatics, PinPoint, peptide datasets, publications, GitHub and data availability did not identify a relevant company-authored data-deposit paper or licensed own dataset. No public model-weight deposit or explicit company-wide nonrelease statement found, so unknown rather than no."
+  },
+  {
+    "company": "Orbital Materials (Orbital Industries)",
+    "data_class": "partial",
+    "data_basis": "Our researchers harness this ability to reason over multiple constraints, leveraging our proprietary dataset that includes process, wet lab data, manufacturing, and performance factors.",
+    "data_source": "https://orbital-materials.webflow.io/",
+    "open_datasets": [
+      {
+        "name": "MofasaDB",
+        "licence": "CC BY 4.0",
+        "url": "https://huggingface.co/datasets/Orbital-Materials/MofasaDB",
+        "licence_url": "https://huggingface.co/datasets/Orbital-Materials/MofasaDB#license",
+        "company_attribution": "Published under company organization Orbital-Materials; organization profile links the company website and orbital-materials GitHub; Mofasa paper authors list Orbital and @orbitalindustries.com addresses.",
+        "scope": "More than 200,000 de novo generated metal-organic framework structures and their geometry-relaxed counterparts, plus annotations and latent embeddings; repository shows 18.6 GB.",
+        "version": "Company repository release visible 2025-12-01; paper arXiv:2512.01756v1; inspected 2026-12-02.",
+        "transformation": "None. Evidence audit only; bulk 18.6 GB dataset was not downloaded."
+      }
+    ],
+    "open_weights": "yes",
+    "judgment": "Partial with high confidence: explicit core proprietary dataset plus a substantial own generated dataset under an explicit open DATA licence. The MofasaDB output structures are newly generated by the company, not merely QMOF training inputs. No evidence that most generated data are open by default; open is not justified. Plausible alternate: unclear only if historical company-hosted proprietary-data wording is deemed insufficient for the renamed business.",
+    "evidence_notes": [
+      {
+        "source": "https://orbital-materials.webflow.io/",
+        "quote": "Our researchers harness this ability to reason over multiple constraints, leveraging our proprietary dataset that includes process, wet lab data, manufacturing, and performance factors.",
+        "interpretation": "Company-authored older homepage explicitly distinguishes its proprietary process, wet-lab, manufacturing and performance dataset. Current orbitalindustries.com emphasizes CurieOS; evidence may describe a historical materials-business state."
+      },
+      {
+        "source": "https://huggingface.co/datasets/Orbital-Materials/MofasaDB",
+        "quote": "The database contains unconditionally generated MOF structures from Mofasa, along with their geometry-relaxed counterparts.",
+        "interpretation": "Dataset card names files samples.db and relaxed.db, states over 200,000 generated structures, and has a dedicated License section specifying CC-BY-4.0. It explicitly distinguishes generated outputs from training on QMOF."
+      },
+      {
+        "source": "https://arxiv.org/html/2512.01756v1",
+        "interpretation": "Company-authored paper Mofasa: A Step Change in Metal-Organic Framework Generation releases MofasaDB; supports data generation and company attribution."
+      },
+      {
+        "source": "https://huggingface.co/Orbital-Materials",
+        "interpretation": "Company organization links orbitalmaterials.com and orbital-materials GitHub, and lists MofasaDB and OrbMol."
+      },
+      {
+        "source": "https://huggingface.co/Orbital-Materials/OrbMol",
+        "quote": "There are two model checkpoints available:",
+        "interpretation": "Model card lists actual downloadable checkpoints and Apache-2.0 model licence. This supports weights=yes independently of data classification."
+      }
+    ],
+    "weights_source": [
+      "https://huggingface.co/Orbital-Materials/OrbMol",
+      "https://huggingface.co/Orbital-Materials/OrbMol/tree/main",
+      "https://github.com/orbital-materials/orb-models/blob/main/orb_models/forcefield/pretrained.py"
+    ],
+    "search_notes": "Searched Orbital Materials/Orbital Industries, Orb, Orb-v3, Mofasa, datasets, Hugging Face and GitHub. Excluded public-input OMAT/MP/QMOF training datasets as company-generated releases. Verified MofasaDB dedicated DATA licence separately from Apache-2.0 model/code licence. Model loader contains explicit company-hosted .ckpt URLs, including orb-v3-conservative-omol-20250820.ckpt."
+  },
+  {
+    "company": "Xellar Biosystems",
+    "data_class": "closed",
+    "data_basis": "At Xellar Biosystems, we recognize that the vast amount of biological and imaging data generated from our experiments requires advanced computational tools for efficient analysis and interpretation.",
+    "data_source": "https://xellarbio.com/technology/computation/",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Closed with moderate confidence: the company explicitly generates and exploits its own experimental biological/imaging data as its platform input, and its principal company-authored organ-chip study restricts supporting data to reasonable request. No substantial qualifying own open-licensed dataset was verified. Plausible alternate: unclear, because company-wide data ownership and licensing are not expressly specified.",
+    "evidence_notes": [
+      {
+        "source": "https://xellarbio.com/technology/computation/",
+        "quote": "At Xellar Biosystems, we recognize that the vast amount of biological and imaging data generated from our experiments requires advanced computational tools for efficient analysis and interpretation.",
+        "interpretation": "Affirmative in-house experimental-data generation and analysis for drug-response and biomarker prediction; not inferred from failure to find repositories."
+      },
+      {
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/advs.202516660",
+        "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+        "attribution": "Deep Learning-Powered Scalable Cancer Organ Chip for Cancer Precision Medicine: multiple authors, including Yu-Chieh Yuan, Jenna McCormack and Jingzhe Ma, are affiliated with Xellar Biosystems.",
+        "interpretation": "Actual data-availability statement is access-on-request, not a licensed public dataset. PDF/video supplements are not evidence of a substantial independently reusable dataset."
+      },
+      {
+        "source": "https://www.nature.com/articles/d42473-026-00290-3",
+        "quote": "“Our immediate goal is to generate an AI-ready dataset spanning 2,000 compounds, capturing how human tissues respond to diverse pharmacological perturbations,” says Bai.",
+        "interpretation": "Xellar partner content, expressly the partner’s responsibility, not independent Nature research. Prospective generation goal, without a released repository or data licence; does not qualify."
+      },
+      {
+        "source": "https://arxiv.org/html/2403.17615",
+        "dataset": "Grad-CAMO 3D Cell Painting study",
+        "attribution": "Vivek Gopalakrishnan, Jingzhe Ma and Zhiyong Xie list Xellar affiliations.",
+        "interpretation": "Paper uses company 3D imaging data. Linked https://github.com/eigenvivek/Grad-CAMO contains explanatory results and visualizations, but no verified substantial company 3D image deposit under an explicit data licence. Its public RxRx1 evaluation uses Recursion data, not Xellar data."
+      },
+      {
+        "source": "https://xellarbio.com/publications/",
+        "interpretation": "Reviewed company publication catalogue to locate direct papers, including organ-chip study and Grad-CAMO, rather than relying only on marketing claims."
+      }
+    ],
+    "weights_source": [
+      "https://github.com/eigenvivek/Grad-CAMO",
+      "https://arxiv.org/html/2403.17615"
+    ],
+    "search_notes": "Searched Xellar Biosystems/organ chip/Grad-CAMO, datasets, GitHub, data availability and licences; inspected principal full text, company publications and the linked repository. Deep-learning architecture and public code/results do not demonstrate downloadable Xellar-trained weights. No explicit blanket prohibition located; weights unknown."
+  },
+  {
+    "company": "MindRank AI",
+    "data_class": "closed",
+    "data_basis": "Its proprietary Molecule Arts Platform (MAP) integrates biology, chemistry, computation, experimental evidence and clinical learning into a unified R&D system designed to support the discovery and development of new medicines.",
+    "data_source": "https://www.mindrank.ai/en/news/detail/170",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Closed under the task’s strict original-company-data rule, with moderate-to-low confidence. Primary company sources describe valuable accumulated internal clinical data and proprietary MAP. Verified open releases PharmaBench and PharmKG redistribute/curate pre-existing public inputs rather than release original company experimental data. ChemSAM is an important unresolved synthetic-data candidate. Plausible alternate: partial if curated/annotated derivatives count as own data or the synthetic ChemSAM data deposit and licence are verified; unclear if the current licence/access uncertainty is considered decisive.",
+    "evidence_notes": [
+      {
+        "source": "https://www.mindrank.ai/en/news/detail/170",
+        "quote": "Its proprietary Molecule Arts Platform (MAP) integrates biology, chemistry, computation, experimental evidence and clinical learning into a unified R&D system designed to support the discovery and development of new medicines.",
+        "interpretation": "Proprietary platform combines experimental and clinical learning. This statement alone is not a data-ownership statement; read alongside the Chinese company release."
+      },
+      {
+        "source": "https://www.mindrank.ai/zh-CN/news/detail/170",
+        "quote": "截至目前，公司已累计申请专利超200项，积淀了1300例宝贵的临床试验数据，并在*Nature Biomedical Engineering,Advanced Science*等国际顶级期刊及全球顶级机器学习会议ICML (International Conference on Machine Learning)上发表了近100篇经过同行评审的AI制药相关论文，彰显了其在学术积淀与产业应用上的双重卓越行业影响力。",
+        "interpretation": "The company expressly says it has accumulated valuable clinical-trial data from 1,300 cases. Patent/paper counts in the same sentence are not classification inputs. Internal clinical-data feedback is described as part of its engine."
+      },
+      {
+        "dataset": "PharmaBench",
+        "source": "https://www.nature.com/articles/s41597-024-03793-0",
+        "repository": "https://github.com/mindrank-ai/PharmaBench",
+        "deposit": "https://doi.org/10.6084/m9.figshare.25559469.v1",
+        "licence": "CC0 1.0, verified independently through Figshare article API 25559469; GitHub also specifies CC0.",
+        "size": "52,482 final ADMET entries; 156,618 raw entries from 14,401 assays; Figshare zip size 21,986,411 bytes.",
+        "attribution": "Company release https://www.mindrank.ai/zh-CN/news/detail/96 explicitly attributes PharmaBench to MindRank; paper authors include MindRank affiliates.",
+        "qualifies": false,
+        "reason": "Substantial open-licensed company-curated benchmark, but the paper and company release explicitly describe mining existing public assay sources, not releasing company-generated experimental measurements. Excluded under strict public-input-training-set rule. If original curation counts, this is strong partial evidence."
+      },
+      {
+        "dataset": "PharmKG",
+        "source": "https://zenodo.org/records/4077338",
+        "repository": "https://github.com/MindRank-Biotech/PharmKG",
+        "licence": "CC BY 4.0 explicitly stated on Zenodo dataset.",
+        "attribution": "Repository copyright states initial development by Aladdin Healthcare Technologies Ltd., Sun Yat-sen University and Mind Rank AI.",
+        "qualifies": false,
+        "reason": "Substantial jointly developed knowledge graph derived from existing biomedical resources, not an original company experimental-data release; retained as a sensitivity case, not ignored."
+      },
+      {
+        "dataset": "ChemSAM synthetic molecular-document segmentation training set",
+        "source": "https://link.springer.com/article/10.1186/s13321-024-00823-2",
+        "repository": "https://github.com/mindrank-ai/ChemSAM",
+        "deposit": "https://drive.google.com/file/d/1RZBpDk4EkM7UI9QDV5gdP2x2iVmqtlR5/view",
+        "licence": "Article is CC BY 4.0 and states a CC0 waiver applies to data made available in the article unless otherwise stated. GitHub code is Apache-2.0; no independently verified licence attached to external Drive archive.",
+        "attribution": "MindRank-affiliated coauthors and company GitHub repository.",
+        "qualifies": false,
+        "reason": "Methods describe original synthetic pages and masks made from public patents/papers, USPTO and ZINC15 molecules. More than simple code/public-input use, and therefore a plausible qualifying own synthetic dataset. However the linked external Drive page returned 404 in this audit; data availability, substantial archive contents and applicability of the article data waiver to that external archive were not independently verified. Do not label a public/no-licence archive open merely from code licence."
+      },
+      {
+        "source": "https://github.com/mindrank-ai/mppl",
+        "quote": "Weights and labeled data live under `models/` and `data/` in this working copy. They are listed in `.gitignore` and will not be committed.",
+        "interpretation": "Explicit nonrelease evidence for this specific model repository. Its MIT code licence is not a weight release. Company-level weights remain unknown, because this does not establish absence across other models."
+      },
+      {
+        "source": "https://github.com/mindrank-ai/PharmHGT",
+        "quote": "All data used in this paper are publicly available on [Molecule-Net](http://moleculenet.org/datasets-1).",
+        "interpretation": "Public-input benchmark and training code, not a new company experimental-data or verified pretrained-weight release."
+      }
+    ],
+    "weights_source": [
+      "https://github.com/mindrank-ai/mppl",
+      "https://github.com/mindrank-ai/ChemSAM",
+      "https://github.com/mindrank-ai/PharmHGT",
+      "https://www.mindrank.ai/zh-CN/news/detail/178"
+    ],
+    "search_notes": "Searched company English/Chinese platform, clinical-data feedback, PharmaBench, PharmKG, ChemSAM, PharmHGT, MPPL, InteraFold-Chem, GitHub, Figshare and Zenodo. Inspected full papers and actual data licences. Do not mistake company wording open-sourced platform, API or third-party pretrained SAM/SciBERT for released MindRank weights. InteraFold-Chem announcement did not establish an accessible weight deposit. Financial information was not used."
+  }
+]

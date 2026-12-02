@@ -1,0 +1,27 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g3.json` | Analysis-ready evidence rows for all six companies, preserving exact input names | JSON | 23.5 KB |
+| `/workspace/audit_work/g3_notes.md` | Supporting research notes, exclusions, uncertainties and alternate classifications | Markdown | 14.6 KB |
+| `/workspace/audit_work/g3_sources.bib` | Full bibliography saved using the required e14c citation functions | BibTeX | 28.2 KB |
+| `/workspace/audit_work/g3_evidence.zip` | Supporting source snapshots, search log, actual datasets, supplements and provenance | ZIP | 32.6 MB |
+| `/workspace/audit_work/g3_retrieve.py` | HTTPS download reproduction and SHA256 verification script | Python | 1.5 KB |
+
+**Working classifications:** Latent Labs—unclear; Mirador Therapeutics—closed; Evozyne—partial; Osmo—partial; Generate:Biomedicines—partial; Healx—partial.
+
+**Important qualifications:**
+- The requested preregistration file was absent. I applied the explicit definitions in your task and documented that limitation.
+- Generate and Healx depend on accepting CC BY 4.0 article-associated supplementary/source data as openly licensed data. Both rows explicitly identify **closed** as the alternate under a stricter freestanding dataset-licence requirement.
+- Generate’s weight flag is **yes for downloadable, restricted academic/nonprofit weights**, not unrestricted licensing. The row documents **no** as the alternative if your weight definition requires unrestricted use and redistribution.
+- No financial figure informed classification. All six short basis quotations were verified verbatim and are under 40 words.
+
+### File provenance and reproduction
+
+- **`/workspace/audit_work/g3.json`** compiles primary company websites, company-authored papers, GitHub and linked repositories. Exact URLs, data licences, versions, attribution and exclusions are embedded in each row. Transformation: evidence synthesis into the requested schema.
+- **`/workspace/audit_work/g3_notes.md`** documents the same sources and audit decisions as of 2 December 2026. It distinguishes qualifying datasets from code, weights, public-input training sets and unlicensed deposits.
+- **`/workspace/audit_work/g3_sources.bib`** contains DOI-resolved citations and URL-bearing webpage/artifact records. The citation API also saved **`/workspace/citations/default_project/d12d1796-4b5e-4fa3-898a-64742193f4c1.bib`**.
+- **`/workspace/audit_work/g3_evidence.zip`** contains per-artifact source URLs, retrieval methods, applicable versions, transformations, byte sizes and SHA256 hashes in `source_provenance.json`. Actual CSV/XLSX data were parsed; PDF supplements were read with e14c. Osmo Git LFS data were resolved and verified against pointer hashes.
+- **`/workspace/audit_work/g3_retrieve.py`** reproduces artifact retrieval from the recorded HTTPS URLs and checks hashes. Run `python /workspace/audit_work/g3_retrieve.py`.
+
+No root deliverables manifest was written.

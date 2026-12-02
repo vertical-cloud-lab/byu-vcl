@@ -160,9 +160,12 @@ def fig_money():
         ax.set_xlim(0, cap.max() * 1.9)
         ax.set_xlabel("Disclosed capital raised, $B")
         ax.grid(axis="y", visible=False)
-        ax.text(0, 1.03, f"Closed holds {cap['closed'] / cap.sum():.0%} of all capital and {cap['closed'] / known:.0%} "
-                "of capital\nwhose data policy is known (pre-registered bar: 75%)", transform=ax.transAxes,
-                fontsize=9, color=INK2, va="bottom")
+        sub = f"Closed holds {cap['closed'] / cap.sum():.0%} of all capital (pre-registered bar: 75%)"
+        if os.path.exists("data/h16_audit_summary.json"):
+            au = json.load(open("data/h16_audit_summary.json"))
+            sub += (f";\n{au['h16_with_edison_classes_for_audited']['closed_share']:.0%} with Edison's blind classes "
+                    f"for the {au['all']['n']} it audited")
+        ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=9, color=INK2, va="bottom")
     ax.set_title("H16 · Capital by the company's data policy", fontsize=11.5, pad=36)
     # H15: AI licensing income as a share of revenue
     ax = axes[1]
@@ -219,7 +222,8 @@ def fig_money():
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v/1e9:g}B" if v >= 1e9 else f"${v/1e6:g}M"))
         ax.legend(handles=[mpl.lines.Line2D([], [], marker="o", ls="", color=SLOTS[0], label="Open data infrastructure"),
                            mpl.lines.Line2D([], [], marker="o", ls="", color=SLOTS[1],
-                                            label="Closed scholarly-data business")], fontsize=8.5, loc="upper left")
+                                            label="Closed scholarly-data business")], fontsize=8.5, loc="upper center",
+                  bbox_to_anchor=(0.5, -0.13), ncol=2)
         op = b[b.group.eq("open")].budget_usd
         ax.text(0, 1.03, f"Median of the {len(op)} open budgets ${op.median() / 1e6:.1f}M; together "
                 f"{op.sum() / b[b.group.eq('closed')].budget_usd.sum():.1%} of the seven\nclosed businesses' revenue",
@@ -227,7 +231,7 @@ def fig_money():
         ax.set_xlabel("Latest annual budget or revenue (log scale)")
         ax.grid(axis="y", visible=False)
     ax.set_title("H17 · What each side runs on", fontsize=11.5, pad=36)
-    fig.tight_layout(w_pad=3.5)
+    fig.tight_layout(w_pad=6)
     fig.savefig("figures/money_in_data.png")
     plt.close(fig)
 

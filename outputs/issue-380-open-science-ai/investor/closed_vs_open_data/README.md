@@ -23,7 +23,10 @@ Run from this folder with the Python 3.12 venv described in [`../README.md`](../
 The two literature tasks also left PaperQA document indexes in Edison's storage (Python pickles of 93 MB and 81 MB
 holding chunks of the papers' full text). They are not committed: the text is copyrighted, this repository is public,
 and loading a pickle runs code. `edison_files.py` downloads them again from the task ids in `_task_ids.json`; the
-`_listing.json` in each task's folder records that they exist.
+`_listing.json` in each task's folder records that they exist. The H16 audit likewise downloaded two publishers' supplements
+while checking releases, the AlphaFold 3 paper's PoseBusters archive (122 MB) and the Chroma paper's supplementary
+PDF (32 MB). They are left out for the same reason, and the first is over GitHub's 100 MB file limit;
+`edison_files.py inv_data_policy_audit` fetches them again.
 
 The Wayback Machine refuses clients that ask too fast, so `robots_txt.py` asks it one request at a time, five
 seconds apart, and caches every answer in `/tmp/robots_cache.jsonl` so a restart doesn't ask again. Hugging Face
