@@ -9,8 +9,16 @@ minimising, over every frame of the model at once:
     position) seen in any of the model's frames, through that frame's SfM pose, and
   - the two weak priors register.py uses for single frames: each camera about 1.45 +- 0.3 m above the floor, held
     level (roll 0 +- 6 degrees). With dozens of frames these pin the vertical and the floor height firmly.
+  - optionally (FLOOR=1) the floor: the lowest horizontal layer of SfM points, found by RANSAC, has to land at
+    height 0. A model whose landmarks are all in one frame otherwise has a free scale about that frame (every camera
+    at about the same height satisfies the height prior at any scale). Beware: the sealed concrete is glossy, and
+    its reflections reconstruct as a layer of points below the floor, which this can mistake for the floor.
+  - optionally (PLANES, JSON) known planes: [{"axis": 0, "value": 7.858, "box": [[x0, h0, y0], [x1, h1, y1]]}]
+    pulls the model's points that the first fit puts inside the box onto the plane x = 7.858 (axis 0: x, 1: h,
+    2: y), e.g. a whiteboard's marker strokes onto its wall, then fits again.
 It writes populate/sfm_poses.json (every registered frame's pose in plan coordinates, as in poses.json) and
-populate/sfm_points.npz (the model's 3-D points in plan coordinates with their colours and track lengths).
+populate/sfm_points.npz (the model's 3-D points in plan coordinates with their colours and track lengths), or both
+into the directory SFM_OUT (env) instead, e.g. to align one more model and merge its poses by hand.
 """
 import json
 import os
@@ -50,8 +58,45 @@ def to_plan(q, R, C):
     return R @ Q.T, s * Q @ C + q[3:6]
 
 
-def residuals(q, frames, obs, w_prior):
+def floor_points(frames, xyz, ntrack, rng=np.random.default_rng(0)):
+    """The floor's SfM points: the lowest plane, within 10 degrees of level, that a good share of the low points lie on."""
+    down = np.mean([R[1] for R, _ in frames.values()], axis=0)
+    down /= np.linalg.norm(down)
+    d, cams = xyz @ down, np.array([C @ down for _, C in frames.values()])
+    lo = np.percentile(d[ntrack >= 3], 99.5)
+    span = lo - np.median(cams)
+    cand = xyz[(ntrack >= 3) & (d > np.median(cams) + 0.5 * span)]
+    if len(cand) < 30:
+        return None
+    tol, best = 0.012 * span, None
+    for _ in range(2000):
+        a, b, c = cand[rng.choice(len(cand), 3, replace=False)]
+        n = np.cross(b - a, c - a)
+        if np.linalg.norm(n) < 1e-12:
+            continue
+        n /= np.linalg.norm(n)
+        if abs(n @ down) < np.cos(np.radians(10)):
+            continue
+        inl = np.abs((cand - a) @ n) < tol
+        score = inl.sum() * (1 + 0.5 * ((a @ down) - np.median(cams)) / span)   # prefer the lowest of similar planes
+        if best is None or score > best[0]:
+            best = (score, inl)
+    if best is None or best[1].sum() < 25:
+        return None
+    pts = cand[best[1]]
+    return pts[rng.choice(len(pts), min(150, len(pts)), replace=False)]
+
+
+def residuals(q, frames, obs, w_prior, floor=None, planes=()):
     res = []
+    for axis, value, pts in planes:
+        Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
+        v = (s * (Q @ pts.T)).T[:, axis] + q[3 + axis]
+        res.extend((v - value) / 0.03 * np.sqrt(12.0 / len(pts)))
+    if floor is not None:
+        Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
+        h = (s * (Q @ floor.T)).T[:, 1] + q[4]
+        res.extend(h / 0.03 * np.sqrt(12.0 / len(floor)))      # 3 cm per unit; the whole floor weighs about 12 observations
     for name, (pts, lines, K, dist) in obs.items():
         R, C = to_plan(q, *frames[name])
         for uv, X, _ in pts:
@@ -68,11 +113,14 @@ def residuals(q, frames, obs, w_prior):
     return np.array(res)
 
 
-def fit(frames, obs, init=None):
+def fit(frames, obs, init=None, floor=None, planes=(), only_init=False):
     w_prior = 1.0 / np.sqrt(max(1, len(frames) / 8))        # the priors of many frames count as about 8 frames' worth
     starts = []
     if init is not None:
         starts.append(init)
+    if only_init:
+        r = least_squares(residuals, init, args=(frames, obs, w_prior, floor, planes), loss='soft_l1', f_scale=6.0, max_nfev=600)
+        return r.x
     # rough starts: gravity from the mean camera "down" (image y) axis, every heading, a range of scales
     down = np.mean([R[1] for R, _ in frames.values()], axis=0)
     down /= np.linalg.norm(down)
@@ -86,7 +134,7 @@ def fit(frames, obs, init=None):
     best = None
     for q0 in starts:
         try:
-            r = least_squares(residuals, q0, args=(frames, obs, w_prior), loss='soft_l1', f_scale=6.0, max_nfev=300)
+            r = least_squares(residuals, q0, args=(frames, obs, w_prior, floor), loss='soft_l1', f_scale=6.0, max_nfev=300)
         except Exception:
             continue
         cost = np.sum(r.fun ** 2)
@@ -120,7 +168,24 @@ def main():
                     init = np.r_[Rotation.from_matrix(Q).as_rotvec(), Cp - s * Q @ Cs, np.log(s)]
         held = {k: v for k, v in obs.items() if k in skip}
         obs = {k: v for k, v in obs.items() if k not in skip}
-        q = fit(frames, obs, init)
+        floor = floor_points(frames, xyz, ntrack) if os.environ.get('FLOOR', '0') == '1' else None
+        if floor is not None:
+            print(f'  floor: {len(floor)} points')
+        q = fit(frames, obs, init, floor)
+        planes = []
+        for pl in json.loads(os.environ.get('PLANES', '[]')):
+            Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
+            P = (s * (Q @ xyz.T)).T + q[3:6]
+            inside = (ntrack >= 3) & np.all((P >= pl['box'][0]) & (P <= pl['box'][1]), axis=1)
+            print(f'  plane {"xhy"[pl["axis"]]} = {pl["value"]}: {inside.sum()} points')
+            planes.append((pl['axis'], pl['value'], xyz[inside]))
+        if planes:
+            floor = None
+            q = fit(frames, obs, q, None, planes, only_init=True)
+            Q, s = Rotation.from_rotvec(q[:3]).as_matrix(), np.exp(q[6])
+            for axis, value, pts in planes:
+                v = (s * (Q @ pts.T)).T[:, axis] + q[3 + axis]
+                print(f'    now at {np.median(v):.3f} median ({np.percentile(v, 10):.3f} to {np.percentile(v, 90):.3f})')
         for name, o in {**obs, **held}.items():
             rr = np.abs(residuals(q, {name: frames[name]}, {name: o}, 0.0)[:-2])
             print(f'    {name}{" (held out)" if name in held else ""}: {rr.mean():.1f} px mean / {rr.max():.1f} max')
@@ -129,6 +194,9 @@ def main():
         nl = sum(2 * len(p) + len(l) for p, l, _, _ in obs.values())
         lr = np.abs(r[:nl])
         hs = [to_plan(q, R, C)[1][1] for R, C in frames.values()]
+        if floor is not None:
+            fh = (s * (Q @ floor.T)).T[:, 1] + q[4]
+            print(f'  floor points at height {np.median(fh):+.3f} m median ({np.percentile(fh, 10):+.3f} to {np.percentile(fh, 90):+.3f})')
         print(f'  scale {s:.3f}; landmark residual {lr.mean():.1f} px mean / {lr.max():.1f} max ({nl}); '
               f'camera height {np.median(hs):.2f} m median ({np.percentile(hs, 10):.2f}-{np.percentile(hs, 90):.2f})')
         for name, (R0, C0) in sorted(frames.items()):
@@ -144,10 +212,11 @@ def main():
                                    model=path)
         P = (s * (Q @ xyz.T)).T + q[3:6]
         all_pts.append(np.c_[P, rgb, ntrack])
-    json.dump(out_poses, open(os.path.join(HERE, 'sfm_poses.json'), 'w'), indent=1)
+    odir = os.environ.get('SFM_OUT', HERE)
+    json.dump(out_poses, open(os.path.join(odir, 'sfm_poses.json'), 'w'), indent=1)
     if all_pts:
         A = np.concatenate(all_pts)
-        np.savez_compressed(os.path.join(HERE, 'sfm_points.npz'), xyz=A[:, :3].astype(np.float32), rgb=A[:, 3:6].astype(np.uint8),
+        np.savez_compressed(os.path.join(odir, 'sfm_points.npz'), xyz=A[:, :3].astype(np.float32), rgb=A[:, 3:6].astype(np.uint8),
                             track=A[:, 6].astype(np.int16))
         print(f'{len(out_poses)} frames, {len(A)} points -> sfm_poses.json, sfm_points.npz')
 

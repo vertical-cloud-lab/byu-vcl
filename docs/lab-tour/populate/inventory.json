@@ -208,10 +208,14 @@
     "d": 0.8,
     "h": 0.9,
     "shelves": true,
-    "shelfY": 1.4500000000000002,
-    "shelfH": 0.62,
-    "shelfW": 2.4170640000000003,
-    "shelfDx": -0.18288000000000001
+    "shelfY": 1.36,
+    "shelfH": 0.93,
+    "shelfW": 1.9999999999999991,
+    "shelfDx": 0.026787999999998036,
+    "bays": [
+     1.1100000000000003,
+     0.8899999999999988
+    ]
    }
   },
   {
@@ -272,8 +276,8 @@
    "name": "Whiteboard, page-right wall",
    "group": "fixtures",
    "x": 7.846,
-   "y": 5.715,
-   "elev": 0.9,
+   "y": 5.88,
+   "elev": 0.84,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -287,15 +291,15 @@
    "wall": false,
    "kind": "wallBoard",
    "opts": {
-    "w": 1.83,
-    "h": 1.22
+    "w": 2.16,
+    "h": 1.46
    },
    "decals": [
     {
      "src": "tex/whiteboard_right.jpg",
-     "w": 1.79,
-     "h": 1.18,
-     "y": 0.61,
+     "w": 2.12,
+     "h": 1.42,
+     "y": 0.73,
      "rough": 0.25
     }
    ]
@@ -5359,8 +5363,8 @@
    "name": "Mason jar",
    "group": "desk",
    "x": 7.678,
-   "y": 6.882,
-   "elev": 1.78,
+   "y": 7.307,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5368,7 +5372,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5387,8 +5391,8 @@
    "name": "Zip bag of tools",
    "group": "desk",
    "x": 7.678,
-   "y": 7.032,
-   "elev": 1.78,
+   "y": 7.508,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5396,7 +5400,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5413,8 +5417,8 @@
    "name": "Aerosol can",
    "group": "desk",
    "x": 7.678,
-   "y": 7.212,
-   "elev": 1.78,
+   "y": 7.748,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5422,7 +5426,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5439,8 +5443,8 @@
    "name": "Wash bottle, green cap",
    "group": "desk",
    "x": 7.678,
-   "y": 7.312,
-   "elev": 1.78,
+   "y": 7.882,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5448,7 +5452,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5466,8 +5470,8 @@
    "name": "Tub, blue lid",
    "group": "desk",
    "x": 7.678,
-   "y": 7.432,
-   "elev": 1.78,
+   "y": 8.043,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5475,7 +5479,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5492,8 +5496,8 @@
    "name": "Pipe fittings",
    "group": "desk",
    "x": 7.678,
-   "y": 6.882,
-   "elev": 1.47,
+   "y": 7.307,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5501,7 +5505,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5518,8 +5522,8 @@
    "name": "Metal parts",
    "group": "desk",
    "x": 7.678,
-   "y": 7.012,
-   "elev": 1.47,
+   "y": 7.481,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5527,7 +5531,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5544,8 +5548,8 @@
    "name": "Wash bottle, red cap",
    "group": "desk",
    "x": 7.678,
-   "y": 7.192,
-   "elev": 1.47,
+   "y": 7.721,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5553,7 +5557,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5571,8 +5575,8 @@
    "name": "Pink bag",
    "group": "desk",
    "x": 7.678,
-   "y": 7.282,
-   "elev": 1.47,
+   "y": 7.842,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5580,7 +5584,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5597,8 +5601,8 @@
    "name": "Tall HDPE bottle",
    "group": "desk",
    "x": 7.678,
-   "y": 7.382,
-   "elev": 1.47,
+   "y": 7.976,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5606,7 +5610,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5623,8 +5627,8 @@
    "name": "White bottle, blue label",
    "group": "desk",
    "x": 7.678,
-   "y": 7.472,
-   "elev": 1.47,
+   "y": 8.096,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5632,7 +5636,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5650,8 +5654,8 @@
    "name": "Yellow-capped vial",
    "group": "desk",
    "x": 7.678,
-   "y": 7.552,
-   "elev": 1.47,
+   "y": 8.203,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5659,7 +5663,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5676,8 +5680,8 @@
    "name": "Black filament bag",
    "group": "desk",
    "x": 7.678,
-   "y": 7.732,
-   "elev": 1.78,
+   "y": 8.4,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5685,7 +5689,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5703,8 +5707,8 @@
    "name": "Black printed rack",
    "group": "desk",
    "x": 7.678,
-   "y": 7.902,
-   "elev": 1.78,
+   "y": 8.485,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5712,7 +5716,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5730,8 +5734,8 @@
    "name": "Black printed rack 2",
    "group": "desk",
    "x": 7.678,
-   "y": 8.052,
-   "elev": 1.78,
+   "y": 8.56,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5739,7 +5743,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5757,8 +5761,8 @@
    "name": "White box",
    "group": "desk",
    "x": 7.678,
-   "y": 8.162,
-   "elev": 1.78,
+   "y": 8.615,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5766,7 +5770,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5783,8 +5787,8 @@
    "name": "Carton (\"this side up\")",
    "group": "desk",
    "x": 7.678,
-   "y": 8.312,
-   "elev": 1.78,
+   "y": 8.69,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5792,7 +5796,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5809,8 +5813,8 @@
    "name": "Chemical box, red label",
    "group": "desk",
    "x": 7.678,
-   "y": 7.712,
-   "elev": 1.47,
+   "y": 8.39,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5818,7 +5822,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5836,8 +5840,8 @@
    "name": "Amber glass bottle",
    "group": "desk",
    "x": 7.678,
-   "y": 7.812,
-   "elev": 1.47,
+   "y": 8.44,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5845,7 +5849,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5863,8 +5867,8 @@
    "name": "Chemical bottle, red cap",
    "group": "desk",
    "x": 7.678,
-   "y": 7.932,
-   "elev": 1.47,
+   "y": 8.5,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5872,7 +5876,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5890,8 +5894,8 @@
    "name": "Carton, orange label",
    "group": "desk",
    "x": 7.678,
-   "y": 8.032,
-   "elev": 1.47,
+   "y": 8.55,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5899,7 +5903,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5917,8 +5921,8 @@
    "name": "Wire coil",
    "group": "desk",
    "x": 7.678,
-   "y": 8.162,
-   "elev": 1.47,
+   "y": 8.615,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5926,7 +5930,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5943,8 +5947,8 @@
    "name": "White tray",
    "group": "desk",
    "x": 7.678,
-   "y": 8.252,
-   "elev": 1.47,
+   "y": 8.66,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5952,7 +5956,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5969,8 +5973,8 @@
    "name": "Gallon jug (translucent)",
    "group": "desk",
    "x": 7.678,
-   "y": 8.352,
-   "elev": 1.47,
+   "y": 8.71,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -5978,7 +5982,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -5994,8 +5998,8 @@
    "name": "Yellow powder pouch",
    "group": "desk",
    "x": 7.678,
-   "y": 8.582,
-   "elev": 1.78,
+   "y": 8.825,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -6003,7 +6007,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6021,8 +6025,8 @@
    "name": "Yellow powder pouch 2",
    "group": "desk",
    "x": 7.678,
-   "y": 8.712,
-   "elev": 1.78,
+   "y": 8.89,
+   "elev": 1.85,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -6030,7 +6034,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,
@@ -6048,8 +6052,8 @@
    "name": "Small parts",
    "group": "desk",
    "x": 7.678,
-   "y": 8.632,
-   "elev": 1.47,
+   "y": 8.85,
+   "elev": 1.385,
    "facing": "left",
    "rot": 0,
    "source": {
@@ -6057,7 +6061,7 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0037_B, t0057_B",
+   "ev": "t0037_B, t0057_B, t0062_B",
    "est": false,
    "label": false,
    "wall": false,

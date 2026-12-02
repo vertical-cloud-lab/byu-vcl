@@ -224,8 +224,8 @@ export function counter({ w = 1.8, d = 0.66, h = 0.91, top = 'counterBlack', bas
 // A glossy dark-stained top (38 mm, eased edges) on slotted wall standards and steel brackets, no base cabinets
 // (t0031_B, t0021_B). shelves: the open boxes above run A: light wood inside, black-painted front frame and outer
 // skins, a fixed middle shelf and a cleat across the back (t0037_B). Shelf tops sit where the inventory puts things:
-// shelfY + 0.025 and shelfY + shelfH / 2 + 0.025.
-export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY = 1.3, shelfH = 0.62, shelfW = 0, shelfDx = 0 } = {}) {
+// shelfY + 0.025 and shelfY + shelfH / 2 + 0.025. bays: the bays' widths left to right (default: equal, about 0.8 m).
+export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY = 1.3, shelfH = 0.62, shelfW = 0, shelfDx = 0, bays = null } = {}) {
   const g = group();
   const tt = 0.038, zb = -d / 2;
   box(g, w, tt, d, 'woodDesk', 0, h - tt, 0, 0.005);
@@ -240,24 +240,25 @@ export function wallDesk({ w = 2.8, d = 0.8, h = 0.86, shelves = false, shelfY =
   }
   if (shelves) {
     const sw = shelfW || w, sd = 0.3, sH = shelfH, y0 = shelfY, t = 0.025, x0 = shelfDx - sw / 2, x1 = shelfDx + sw / 2;
-    const z0 = zb, z1 = zb + sd, nb = Math.max(2, Math.round(sw / 0.8));
+    const z0 = zb, z1 = zb + sd, nb = bays ? bays.length : Math.max(2, Math.round(sw / 0.8));
+    const edge = (i) => x0 + (bays ? bays.slice(0, i).reduce((a, b) => a + b, 0) : (sw * i) / nb);   // left edge of bay i
     slab(g, x0, x1, y0, y0 + t, z0, z1, 'woodLight');                 // bottom
     slab(g, x0, x1, y0 + sH - t, y0 + sH, z0, z1, 'woodLight');       // top
     slab(g, x0, x0 + t, y0 + t, y0 + sH - t, z0, z1, 'woodLight');    // ends
     slab(g, x1 - t, x1, y0 + t, y0 + sH - t, z0, z1, 'woodLight');
     slab(g, x0 + t, x1 - t, y0 + t, y0 + sH - t, z0, z0 + 0.008, 'woodLight');   // back
     for (let i = 0; i < nb; i++) {
-      const a = x0 + (sw * i) / nb + (i === 0 ? t : 0.01), b = x0 + (sw * (i + 1)) / nb - (i === nb - 1 ? t : 0.01);
+      const a = edge(i) + (i === 0 ? t : 0.01), b = edge(i + 1) - (i === nb - 1 ? t : 0.01);
       slab(g, a, b, y0 + sH / 2, y0 + sH / 2 + t, z0 + 0.008, z1 - 0.012, 'woodLight');      // middle shelf
       slab(g, a, b, y0 + sH - t - 0.1, y0 + sH - t - 0.03, z0 + 0.008, z0 + 0.026, 'woodLight');   // cleat
-      if (i > 0) slab(g, x0 + (sw * i) / nb - 0.01, x0 + (sw * i) / nb + 0.01, y0 + t, y0 + sH - t, z0 + 0.008, z1, 'woodLight');
+      if (i > 0) slab(g, edge(i) - 0.01, edge(i) + 0.01, y0 + t, y0 + sH - t, z0 + 0.008, z1, 'woodLight');
     }
     // black face frame and outer skins
     const fz = z1, fw = 0.035;
     slab(g, x0, x1, y0, y0 + fw, fz, fz + 0.01, 'blackMetal');
     slab(g, x0, x1, y0 + sH - fw, y0 + sH, fz, fz + 0.01, 'blackMetal');
     for (const s of [x0, x1 - fw]) slab(g, s, s + fw, y0 + fw, y0 + sH - fw, fz, fz + 0.01, 'blackMetal');
-    for (let i = 1; i < nb; i++) { const s = x0 + (sw * i) / nb; slab(g, s - fw / 2, s + fw / 2, y0 + fw, y0 + sH - fw, fz, fz + 0.01, 'blackMetal'); }
+    for (let i = 1; i < nb; i++) { const s = edge(i); slab(g, s - fw / 2, s + fw / 2, y0 + fw, y0 + sH - fw, fz, fz + 0.01, 'blackMetal'); }
     slab(g, x0 - 0.004, x0, y0, y0 + sH, z0, fz + 0.01, 'blackMetal'); slab(g, x1, x1 + 0.004, y0, y0 + sH, z0, fz + 0.01, 'blackMetal');
     slab(g, x0, x1, y0 + sH, y0 + sH + 0.004, z0, fz + 0.01, 'blackMetal'); slab(g, x0, x1, y0 - 0.004, y0, z0, fz + 0.01, 'blackMetal');
   }

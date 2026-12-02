@@ -100,12 +100,18 @@ def bottle(d, h, body='#f2f2ee', cap='#ffffff', **o):
 fx = lambda name, **kw: add('fixtures', name, fixture=True, src='tour', **kw)
 # the counter runs from 0.12 m off the page-top wall to the pilaster (t0209_B: its far end at y 0.05-0.3; t0489_B)
 fx('Sink and eye-rinse counter, upper cabinet', kind='counter', opts=dict(w=2.99, d=0.76, h=0.91, sink=True, upper=True, upperW=1.0, upperDx=0.95), x=W - 0.38, y=1.615, facing='left')
-fx('Built-in L-desk, run A, with open shelves', kind='wallDesk', opts=dict(w=9.13 * F, d=0.8, h=DESK_H, shelves=True, shelfY=DESK_H + 0.55, shelfH=0.62, shelfW=(9.13 - 1.2) * F, shelfDx=-1.2 * F / 2), x=W - 0.4, y=22.25 * F + 9.13 * F / 2, facing='left')
+# its open shelves: two bays, y 7.20-8.31-9.20 (to the pilaster), 1.36-2.29 m high, middle shelf 1.84 (rays from the
+# SfM-posed t0060_B, t0062_B, t0064_B onto the shelves' face; the walk-in tour had three 0.8 m bays from 6.83 m, 1.45-2.07)
+SH_Y0, SH_Y1, SH_LO, SH_H = 7.20, 9.20, 1.36, 0.93
+fx('Built-in L-desk, run A, with open shelves', kind='wallDesk', opts=dict(w=9.13 * F, d=0.8, h=DESK_H, shelves=True, shelfY=SH_LO, shelfH=SH_H, shelfW=SH_Y1 - SH_Y0,
+   shelfDx=(SH_Y0 + SH_Y1) / 2 - (22.25 * F + 9.13 * F / 2), bays=[8.31 - SH_Y0, SH_Y1 - 8.31]), x=W - 0.4, y=22.25 * F + 9.13 * F / 2, facing='left')
 fx('Built-in L-desk, run B', kind='wallDesk', opts=dict(w=7.85 * F, d=2.625 * F, h=DESK_H), x=15.1 * F + 7.85 * F / 2, y=L - 2.625 * F / 2, facing='up')
 fx('Pass-through shutter', kind='shutter', opts=dict(w=1.17, h=1.04, y=DESK_H + 0.15, frameW=1.3, hood=0.4, ledge=0.2), x=21.1 * F, y=L - 0.02, facing='up')
-# a 6 x 4 ft board (its rectified photo comes out 1.46:1 from two frames); its left edge 4.8 m down the wall (t0489_B)
-fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=1.83, h=1.22), x=W - 0.012, y=4.8 + 0.915, elev=0.9, facing='left',
-   decals=[dict(src='tex/whiteboard_right.jpg', w=1.79, h=1.18, y=0.61, rough=0.25)])
+# 2.16 x 1.46 m, y 4.80-6.96, h 0.84-2.30: rays from SfM-posed frames onto the wall (left edge and top from t0068_B, which
+# the door 154A frame pins at 1.2 px; bottom from t0073_B and t0080_B; right edge from t0062_B, t0064_B and t0080_B).
+# Its rectified photo comes out 1.46:1, the same shape; it had been drawn as a 6 x 4 ft board from 0.9 m.
+fx('Whiteboard, page-right wall', kind='wallBoard', opts=dict(w=2.16, h=1.46), x=W - 0.012, y=4.80 + 1.08, elev=0.84, facing='left',
+   decals=[dict(src='tex/whiteboard_right.jpg', w=2.12, h=1.42, y=0.73, rough=0.25)])
 fx('Chilled-water and power drops', kind='wallPipes', opts=dict(h=3.4, y0=1.62), x=6.3 * F, y=0.0)
 fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 - 0.11, y=11.0 * F, elev=1.25, facing='left')
 # (a second towel dispenser, at the counter's far end, is not there: t0209_B looks straight at that wall)
@@ -352,10 +358,12 @@ for k, (dy, e, nm, spec) in enumerate([(-0.25, 0.06, 'Carton (under run A)', B(0
 add(g, 'Black office chair (corner)', kind='officeChair', opts=dict(seat='#24272c', back='#24272c', mesh=True), x=6.25, y=8.65, rot=200, ev='t0021_A')
 add(g, 'Black office chair 2 (corner)', kind='officeChair', opts=dict(seat='#24272c', back='#24272c'), x=6.75, y=7.85, rot=250, ev='t0021_A, t0029_A')
 add(g, 'Black lab stool with foot ring', kind='labStool', x=6.0, y=8.05, ev='t0025_A')
-# the open shelves over run A: three bays, a lower and an upper board (t0037_B, t0057_B, t0485_B)
+# the open shelves over run A: two bays, a lower and an upper board (t0037_B, t0057_B, t0060_B, t0062_B, t0485_B). The
+# items were listed for three 0.8 m bays; bay 1's now spread over the 1.11 m first bay, bays 2 and 3's over the 0.89 m second
 SHX = W - 0.18          # shelf front-to-back centre
-lo, up = DESK_H + 0.55 + 0.02, DESK_H + 0.55 + 0.33
-y0 = 22.25 * F + 0.05   # bay 1 starts by the whiteboard
+lo, up = SH_LO + 0.025, SH_LO + SH_H / 2 + 0.025
+y0 = SH_Y0 + 0.04       # bay 1 starts by the whiteboard
+_bay = lambda dy: dy * 1.07 / 0.8 if dy < 0.8 else 1.11 + (dy - 0.8) * 0.8 / 1.6
 shelf = [
     # bay 1 (y0 .. y0+0.8)
     (0.05, up, 'Mason jar', bottle(0.08, 0.13, body='#e7dcc8', cap='#c9a54a', kind='jar', opacity=0.7)),
@@ -389,7 +397,7 @@ shelf = [
     (1.8, lo, 'Small parts', dict(kind='printedPart', opts=dict(w=0.08, d=0.06, h=0.04, color='#9aa1a9'))),
 ]
 for dy, e, nm, spec in shelf:
-    add(g, nm, x=SHX, y=y0 + dy, elev=e, facing='left', ev='t0037_B, t0057_B', **spec)
+    add(g, nm, x=SHX, y=y0 + _bay(dy), elev=e, facing='left', ev='t0037_B, t0057_B, t0062_B', **spec)
 
 # ============================================================================ 5. the benches in front of the whiteboard
 g = group('board', 'In front of the whiteboard', 'Two black-top benches on open wood shelves, and what is on and under them', cam=[4.4, 2.5, 4.4], at=[7.2, 0.8, 5.6], fov=46, drift=-8)

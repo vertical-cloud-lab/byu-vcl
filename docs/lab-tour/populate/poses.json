@@ -140,5 +140,200 @@
     "err_px": 3.8
    }
   ]
+ },
+ "t0217_B": {
+  "phone": "B",
+  "f": 1055.92,
+  "fovY": 37.652071571344585,
+  "pos": [
+   6.3957,
+   1.1523,
+   3.6198
+  ],
+  "R": [
+   [
+    0.989131,
+    -0.009709,
+    -0.146718
+   ],
+   [
+    0.00218,
+    -0.99674,
+    0.080651
+   ],
+   [
+    -0.147023,
+    -0.080094,
+    -0.985885
+   ]
+  ],
+  "plan": {
+   "x": 6.396,
+   "y": 3.62,
+   "h": 1.152,
+   "heading_deg": -98.5,
+   "pitch_deg": -4.6,
+   "roll_deg": -0.6
+  },
+  "residual_px": {
+   "mean": 0.7,
+   "max": 1.1
+  },
+  "observations": [
+   {
+    "what": "door 154-2 leaf, bottom left",
+    "err_px": 0.6
+   },
+   {
+    "what": "door 154-2 leaf, bottom right",
+    "err_px": 0.3
+   },
+   {
+    "what": "door 154-2 left jamb",
+    "err_px": 1.0
+   },
+   {
+    "what": "door 154-2 left jamb",
+    "err_px": 0.5
+   },
+   {
+    "what": "door 154-2 right jamb",
+    "err_px": 1.1
+   },
+   {
+    "what": "door 154-2 right jamb",
+    "err_px": 0.9
+   }
+  ]
+ },
+ "t0225_B": {
+  "phone": "B",
+  "f": 1055.92,
+  "fovY": 37.652071571344585,
+  "pos": [
+   7.7033,
+   1.4502,
+   0.4843
+  ],
+  "R": [
+   [
+    0.526523,
+    -0.055582,
+    -0.848342
+   ],
+   [
+    0.152579,
+    -0.975481,
+    0.15861
+   ],
+   [
+    -0.836357,
+    -0.212951,
+    -0.505132
+   ]
+  ],
+  "plan": {
+   "x": 7.703,
+   "y": 0.484,
+   "h": 1.45,
+   "heading_deg": -148.9,
+   "pitch_deg": -12.3,
+   "roll_deg": -3.3
+  },
+  "residual_px": {
+   "mean": 1.6,
+   "max": 4.0
+  },
+  "observations": [
+   {
+    "what": "door 154-2 left jamb",
+    "err_px": 1.9
+   },
+   {
+    "what": "door 154-2 left jamb",
+    "err_px": 4.0
+   },
+   {
+    "what": "door 154-2 left jamb",
+    "err_px": 1.6
+   },
+   {
+    "what": "door 154-2 right jamb",
+    "err_px": 0.4
+   },
+   {
+    "what": "door 154-2 right jamb",
+    "err_px": 1.1
+   },
+   {
+    "what": "door 154-2 right jamb",
+    "err_px": 0.7
+   }
+  ]
+ },
+ "t0068_B": {
+  "phone": "B",
+  "f": 1055.92,
+  "fovY": 37.652071571344585,
+  "pos": [
+   6.3444,
+   1.7192,
+   6.068
+  ],
+  "R": [
+   [
+    0.540342,
+    0.019291,
+    0.841224
+   ],
+   [
+    0.022915,
+    -0.999704,
+    0.008207
+   ],
+   [
+    0.841133,
+    0.014842,
+    -0.540624
+   ]
+  ],
+  "plan": {
+   "x": 6.344,
+   "y": 6.068,
+   "h": 1.719,
+   "heading_deg": -32.7,
+   "pitch_deg": 0.9,
+   "roll_deg": 1.1
+  },
+  "residual_px": {
+   "mean": 1.0,
+   "max": 1.8
+  },
+  "observations": [
+   {
+    "what": "door 154A frame, outer top left",
+    "err_px": 0.5
+   },
+   {
+    "what": "door 154A frame, outer top right",
+    "err_px": 1.4
+   },
+   {
+    "what": "door 154A frame, left outer edge",
+    "err_px": 0.6
+   },
+   {
+    "what": "door 154A frame, left outer edge",
+    "err_px": 1.1
+   },
+   {
+    "what": "door 154A frame, right outer edge",
+    "err_px": 1.8
+   },
+   {
+    "what": "door 154A frame, right outer edge",
+    "err_px": 0.4
+   }
+  ]
  }
 }
