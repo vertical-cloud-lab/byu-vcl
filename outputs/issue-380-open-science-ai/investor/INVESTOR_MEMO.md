@@ -580,6 +580,9 @@ leakage, paying demand and the discovery-to-product gap at the top for an alloy 
   [unconfirmed] in the [evidence file](evidence/ai_and_funding_evidence.md).
 - **Search.** The session's web-search budget ran out partway through. Some sensitivity inputs were later verified
   by Edison instead.
+- **Part 4's samples are small or compiled.** H15 rests on nine licensors, and its verdict changes with the revenue
+  denominator. H16's frame is compiled, not a census, and more than half of its capital sits with companies whose
+  data policy can't be told from public sources. See part 4's [weak points](closed_vs_open_data/FINDINGS.md#weak-points).
 - **Severity rankings are judgments.**
 
 ## Files

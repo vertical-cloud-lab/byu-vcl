@@ -140,9 +140,9 @@ by RFC 9309.
 The research agent found 44 disclosures by 20 organizations from January 2023 to November 2026
 ([`f_licensing.csv`](data/f_licensing.csv)), each with the quoted sentence, its source and the licensor's revenue
 for the same period. Six news publishers' figures come only from unnamed sources (News Corp's reported $250M-plus
-over five years from OpenAI, the New York Times' reported $20–25M a year from Amazon, and others). Frame F requires the company as the
-source, so they are left out. Three disclosures give no amount (HarperCollins' $5,000 per title, Bloomsbury, and
-Taylor & Francis for 2025).
+over five years from OpenAI, the New York Times' reported $20–25M a year from Amazon, and others). Frame F requires
+the company as the source, so they are left out. Three disclosures give no amount (HarperCollins' $5,000 per title,
+Bloomsbury, and Taylor & Francis for 2025).
 
 The test takes one figure per licensor: recognized income before a contract value, a full year before part of
 one, then the latest. It leaves out the rows that the agent flagged as duplicating another row or as covering more
@@ -189,8 +189,7 @@ proteins, cells, materials or chemicals, or run autonomous labs, and that announ
 in 2023–26 ([biology](data/g_companies_bio.csv), [physical sciences](data/g_companies_physical.csv); 75 companies
 looked at and left out, each with a reason, are in the `g_exclusions_*` files). Two agents classed each company's
 data policy (one for biology, one for the physical sciences) from its own pages, papers, GitHub and Hugging Face
-before looking up any funding. Together the 86
-raised $22.1B.
+before looking up any funding. Together the 86 raised $22.1B.
 
 | Data policy | Companies | Capital | Share of capital |
 | --- | ---: | ---: | ---: |
@@ -279,12 +278,13 @@ Edison reads its own sources; the claims below are its reading of them, not chec
   2024). It is one quasi-experiment in one field.
 - **Disclosed licensing is a small, opaque market.** Of 73 publicly reported AI data deals through early 2026, 16 stated
   an amount, together at least $677M (Jia et al. 2026); 6 mentioned paying the people who made the data.
-- **The web is closing faster than science is.** In August–September 2025, 10.6% of the top million websites fully
+- **The web is closing to AI crawlers.** In August–September 2025, 10.6% of the top million websites fully
   blocked GPTBot and 9.5% blocked CCBot; 34% of news sites blocked GPTBot (Bouchaud and Ramaciotti 2025). Among the
   largest domains behind the C4, RefinedWeb and Dolma training sets, the share of tokens blocked by robots.txt rose
   from under 3% in mid-2023 to 20–33% by April 2024 (Longpre et al. 2024). 60% of reputable news sites blocked at
-  least one AI agent, against 9% of misinformation sites (Steinacker-Olsztyn et al. 2026). Under H14, science
-  hosts sit between the two: GPTBot is blocked by 18% of open science hosts and 64% of subscription publishers.
+  least one AI agent, against 9% of misinformation sites (Steinacker-Olsztyn et al. 2026). Under H14, open science
+  hosts sit between the top million and the news sites, with 18% blocking GPTBot; subscription publishers, at 64%,
+  block more often than news sites.
 - **Specialist biodata resources are fragile** (Wood et al. 2026; Imker 2025), as described under H17.
 
 ## What this means for an investor
