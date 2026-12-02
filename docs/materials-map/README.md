@@ -69,6 +69,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   cobalt and Nornickel refines 40% of its palladium. Countries are far more
   concentrated than companies: China makes 54% of the world's steel, through many firms.
 
+![A year of man-made materials, split three ways: by class, mass against value; by element, all materials against engineered materials; and metals, world output against what stockists list](figures/overview.png)
+
 ## Contents
 
 1. [Periodic tables](#1-periodic-tables)
@@ -710,6 +712,7 @@ python 15_engineered_map.py     # engineered materials by material and form
 python 16_element_classes.py    # the class of material that holds each element
 python 17_value_by_material.py  # mass against value, material by material
 python 18_aggregate_sensitivity.py # element shares against the carbonate share of aggregates
+python 19_overview.py           # the summary figure at the top of this report
 ```
 
 The research tables in `data/` (production, forms, distributors, suppliers, and the
