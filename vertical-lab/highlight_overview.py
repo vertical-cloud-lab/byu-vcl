@@ -385,9 +385,9 @@ def samecheck(n: int = 8):
 # ===================================================================================================== upload
 def description(rec: dict, commit: str) -> str:
     src = HL.SOURCES[SRC]
-    lines = ["BYU's vertical cloud lab in about a minute: the whole lab and its floor, laid out for safety; the stations "
-             "along its alloy route; then the lab at speed. A 3-D animation of a design study, not footage of a "
-             "working lab.",
+    lines = ["BYU's vertical cloud lab in under a minute and a half: the whole lab and its floor, laid out for safety; "
+             "the stations along its alloy route; then the lab at speed. A 3-D animation of a design study, not "
+             "footage of a working lab.",
              "",
              f"It replaces the 30 November cut, from an older long-form: https://www.youtube.com/watch?v={PREV['id']}",
              ""]
@@ -398,8 +398,8 @@ def description(rec: dict, commit: str) -> str:
               "The alloy route runs from weighing out powders to atomizing, sieving and printing, checking the "
               "powder, machining and testing, sample prep and characterization.",
               "",
-              "The safety layout (exits, the gas cylinders' bank, fire extinguishers for metal fires, spill and first-aid "
-              "kits, a visitors' bay) is a design, not an installation.",
+              "The safety layout on the floor (exits, a bank of gas cylinders, extinguishers for metal fires, chemical "
+              "cabinets, a visitors' bay) is a design, not an installation.",
               "",
               f"The full tour, station by station: https://www.youtube.com/watch?v={src['id']}",
               "",
@@ -434,7 +434,7 @@ def upload(privacy: str = "unlisted", notify: bool = False):
     me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     if me != Y.CHANNEL:
         raise SystemExit(f"the token is for channel {me}, not {Y.CHANNEL}")
-    title = "The vertical cloud lab in a minute: an overview (3-D, December 2026)"
+    title = "The vertical cloud lab: an overview (3-D, December 2026)"
     assert len(title) <= 100, len(title)
     desc = with_triggering_link(description(rec, commit))
     if len(desc.encode()) > 5000 or "<" in desc or ">" in desc:
