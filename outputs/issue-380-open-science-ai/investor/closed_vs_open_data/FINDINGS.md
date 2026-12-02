@@ -30,7 +30,10 @@ organizations by part 2's classes applied to data ([rules](classify_rules_data.m
   popular open software, and a rare way to own popular open data.
 - **Who gives data away:** NVIDIA alone holds 5.4% of all likes, more than all 27 data sellers together. Then
   Hugging Face (FineWeb and others), OpenAI, Anthropic, OpenBMB, Google, Meta and Salesforce. These are the
-  companies whose models, chips, cloud or hub the data helps sell.
+  companies whose models, chips, cloud or hub the data helps sell. In September 2026 NVIDIA agreed to buy Hugging
+  Face, the hub where all of this data lives, for $12.9B; the US Department of Justice is reviewing the deal
+  ([CNBC](https://www.cnbc.com/2026/10/28/doj-questions-nvidias-12point9-billion-hugging-face-deal.html)). The two
+  largest givers of popular open data would then be one company, whose business is selling chips.
 - **The data sellers in the frame are mostly new vendors of AI training data** publishing samples: synthetic data
   (Gretel, now NVIDIA's; Glaive; Pleias), expert and RL-environment data for AI labs (Turing, Mercor, Bespoke Labs),
   and recordings for robotics (Build AI's Egocentric-10K, Markov, Bones Studio, Ropedia). 62% of their datasets
@@ -106,3 +109,34 @@ Form 990 or grant records, and the revenue of the seven closed scholarly-data bu
   PomBase and the HGNC each faced a funding crisis in 2024–26, NIAID did not renew VEuPathDB's main award in 2024,
   and NIH support for model-organism databases has roughly halved since 2016. The frame was fixed on large,
   well-known infrastructures, so it describes the ones that survived and grew.
+
+## What Edison's literature answers add
+
+Two neutral questions, submitted with the pre-registration and before any result:
+[data moats in AI for science](../edison/inv_data_moats_science_answer.md) and
+[AI licensing, crawler blocking and open-infrastructure funding](../edison/inv_data_licensing_commons_answer.md).
+Edison reads its own sources; the claims below are its reading of them, not checked one by one here.
+
+- **A data moat is real only under conditions.** Proprietary data gives a lasting edge when learning from one customer
+  quickly improves the product for the next and the data is hard to copy (Hagiu and Wright 2020; Gregory et al.
+  2021). The same literature finds diminishing returns to more data and fast catch-up. In science, the academic
+  RoseTTAFold reached AlphaFold's frontier quickly (Azoulay, Krieger and Nagaraj 2024), and the open Boltz-2 came close
+  to physics-based binding calculations at about a thousandth of the run time. No study randomizes data disclosure
+  across comparable companies.
+- **Open data made the most celebrated results, and complementary assets decided who profited.** The PDB and UniProt
+  trained AlphaFold; DeepMind won half a Nobel prize, and Alphabet's Isomorphic Labs signed pharma deals with
+  multibillion-dollar headline values. AlphaFold raised research on previously unsolved proteins by an estimated
+  16–25% (Hill and Stein 2026). Azoulay, Krieger and Nagaraj's explanation, that control of compute, talent and
+  organization rather than of data decides who captures the value, fits H12 and H13.
+- **Open data can help private financing.** After the BRAIN Initiative's open neuroscience data, neurotechnology
+  startups raised 31–50% larger venture rounds at 23–41% higher valuations than comparable firms (Rezaei and Yao
+  2024). It is one quasi-experiment in one field.
+- **Disclosed licensing is a small, opaque market.** Of 73 publicly reported AI data deals through early 2026, 16 stated
+  an amount, together at least $677M (Jia et al. 2026); 6 mentioned paying the people who made the data.
+- **The web is closing faster than science is.** In August–September 2025, 10.6% of the top million websites fully
+  blocked GPTBot and 9.5% blocked CCBot; 34% of news sites blocked GPTBot (Bouchaud and Ramaciotti 2025). Among the
+  largest domains behind the C4, RefinedWeb and Dolma training sets, the share of tokens blocked by robots.txt rose
+  from under 3% in mid-2023 to 20–33% by April 2024 (Longpre et al. 2024). 60% of reputable news sites blocked at
+  least one AI agent, against 9% of misinformation sites (Steinacker-Olsztyn et al. 2026). H14 sets the science
+  hosts beside these figures.
+- **Specialist biodata resources are fragile** (Wood et al. 2026; Imker 2025), as described under H17.

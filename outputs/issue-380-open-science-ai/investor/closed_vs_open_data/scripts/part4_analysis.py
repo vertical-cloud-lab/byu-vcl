@@ -184,29 +184,102 @@ def h15():
     if not os.path.exists(p):
         return {"run": False, "why": "no licensing data"}
     f = pd.read_csv(p)
-    f["amount_usd"] = pd.to_numeric(f.amount_usd, errors="coerce")
-    f["licensor_revenue_usd"] = pd.to_numeric(f.licensor_revenue_usd, errors="coerce")
-    f["term_years"] = pd.to_numeric(f.term_years, errors="coerce")
-    f["annual_usd"] = np.where(f.kind.eq("deal") & f.term_years.gt(0), f.amount_usd / f.term_years,
-                               np.where(f.kind.eq("income"), f.amount_usd, np.nan))
+    for c in ["amount_usd", "licensor_revenue_usd", "term_years"]:
+        f[c] = pd.to_numeric(f[c], errors="coerce")
+    per_year = f.amount_period.fillna("").str.contains(r"^per year", case=False)
+    # Contract values are spread evenly over the stated term (pre-registered). A deal stated "per year" is already
+    # annual. A deal with neither is left out, with a sensitivity that spreads it over three years.
+    f["annual_usd"] = np.where(f.kind.eq("income") | per_year, f.amount_usd,
+                               np.where(f.term_years.gt(0), f.amount_usd / f.term_years, np.nan))
     f["share"] = f.annual_usd / f.licensor_revenue_usd
-    f["annual_usd_3y"] = np.where(f.kind.eq("deal") & f.term_years.isna(), f.amount_usd / 3, f.annual_usd)
+    f["annual_usd_3y"] = np.where(f.kind.eq("deal") & f.term_years.isna() & ~per_year, f.amount_usd / 3, f.annual_usd)
     f["share_3y"] = f.annual_usd_3y / f.licensor_revenue_usd
+    # Flags the research agent wrote at the start of a note (rules in research_rules.md). OUT OF FRAME: the figure
+    # comes from unnamed sources, not the company, so it fails Frame F. OVERLAP: the same income as another row.
+    # UPPER BOUND, PROXY, MIXED: a line that includes more than AI licensing. SUPERSEDED: replaced by a later row (the
+    # amended Tempus-Recursion deal's own note says "marked SUPERSEDED" of the row it replaces, so match "SUPERSEDED by").
+    notes = f.notes.fillna("")
+    for tag in ["OUT OF FRAME", "OVERLAP", "UPPER BOUND", "PROXY", "MIXED", "LOWER BOUND", "DERIVED"]:
+        f["flag_" + tag.lower().replace(" ", "_")] = notes.str.contains(r"\b" + tag + r"\b")
+    f["flag_superseded"] = notes.str.contains(r"SUPERSEDED by")
+    f["not_ai_only"] = f.flag_upper_bound | f.flag_proxy | f.flag_mixed
+
+    # One figure per licensor, so that a licensor that reports every year counts once (a rule set after seeing the
+    # rows; see FINDINGS). Recognized income beats a contract value; a full year (or a 12-month LTM) beats part of a
+    # year; then the latest period.
+    def period(v):
+        s = str(v)
+        d = re.findall(r"(20\d\d)-(\d\d)(?:-(\d\d))?", s)
+        part = bool(re.search(r"\bQ[1-4]\b|quarter|nine months|six months|half", s, re.I))
+        if re.search(r"LTM", s) and d:
+            y, m = int(d[-1][0]), int(d[-1][1])
+            return y + m / 12, True
+        if len(d) >= 2:
+            (y0, m0, _), (y1, m1, _) = d[0], d[-1]
+            months = (int(y1) - int(y0)) * 12 + int(m1) - int(m0) + 1
+            return int(y1) + int(m1) / 12, (months >= 11 and not part)
+        m = re.search(r"FY\s?(20\d\d)", s) or re.search(r"(20\d\d)", s)
+        if m:
+            return int(m.group(1)) + 1.0, not part
+        return np.nan, False
+
+    pe = f.amount_period.apply(period)
+    f["period_end"] = [p[0] for p in pe]
+    f["full_year"] = [p[1] for p in pe]
+    f["priority"] = np.where(f.kind.eq("income") & f.full_year, 2, np.where(f.kind.eq("income"), 1, 0))
+    gr = pd.read_csv("data/f_group_revenue.csv") if os.path.exists("data/f_group_revenue.csv") else None
+    if gr is not None:
+        f = f.merge(gr[["licensor", "amount_period", "group", "group_revenue_usd"]], on=["licensor", "amount_period"],
+                    how="left")
+        f["share_group"] = np.where(f.group_revenue_usd.notna(), f.annual_usd / f.group_revenue_usd, f.share)
+    in_frame = ~f.flag_out_of_frame & ~f.flag_superseded
+    primary = in_frame & ~f.flag_overlap & ~f.not_ai_only
+    f["primary"] = primary
+
+    def pick(mask, col="share"):
+        u = f[mask].dropna(subset=[col])
+        return u.sort_values(["priority", "period_end"]).groupby("licensor").tail(1)
+
+    def med(x, col="share"):
+        return round(float(x[col].median()), 4) if len(x) else None
+
+    per = pick(primary)
+    f["picked"] = f.index.isin(per.index)
     f.to_csv("data/h15_licensing_shares.csv", index=False)
-    usable = f.dropna(subset=["share"])
-    # one figure per licensor: the latest disclosure with a share (primary); a licensor's repeated years would
-    # otherwise count several times
-    per = usable.sort_values("revenue_period").groupby("licensor").tail(1)
-    med = float(per.share.median()) if len(per) else np.nan
-    per3 = f.dropna(subset=["share_3y"]).sort_values("revenue_period").groupby("licensor").tail(1)
-    verdict = ("stands" if med >= .05 else "weakened" if med < .02 else "on the line") if len(per) else "not run"
-    return {"run": True, "n_rows": int(len(f)), "n_with_share": int(len(usable)), "n_licensors_with_share": int(len(per)),
-            "median_share": round(med, 4) if len(per) else None,
+    m = float(per.share.median()) if len(per) else np.nan
+    verdict = ("stands" if m >= .05 else "weakened" if m < .02 else "on the line") if len(per) else "not run"
+    # Sensitivities, each changing one rule.
+    s_group = pick(primary, "share_group") if gr is not None else per
+    s_upper = pick(in_frame & ~f.flag_overlap)
+    # the same, but a licensor whose only figures are deals counts all its deals in force together
+    up = f[in_frame & ~f.flag_overlap].dropna(subset=["share"])
+    deal_only = up.groupby("licensor").kind.apply(lambda k: (k == "deal").all())
+    summed = (up[up.licensor.isin(deal_only[deal_only].index)].groupby("licensor")
+              .apply(lambda x: x.annual_usd.sum() / x.licensor_revenue_usd.max()).rename("share"))
+    s_upper_sum = pd.concat([s_upper[~s_upper.licensor.isin(summed.index)][["licensor", "share"]],
+                             summed.reset_index()], ignore_index=True)
+    s_overlap = pick(in_frame & ~f.not_ai_only)
+    s_unnamed = pick(primary | (f.flag_out_of_frame & ~f.flag_overlap & ~f.not_ai_only))
+    s_3y = pick(primary, "share_3y")
+    s_rows = f[primary].dropna(subset=["share"])
+    show = lambda x: x[["licensor", "amount_period", "share"]].assign(share=lambda d: d.share.round(4)).to_dict("records")
+    return {"run": True, "n_rows": int(len(f)), "n_in_frame_with_amount": int((in_frame & f.amount_usd.notna()).sum()),
+            "n_primary_rows_with_share": int(len(s_rows)), "n_licensors_with_share": int(len(per)),
+            "median_share": round(m, 4) if len(per) else None, "picked": show(per.sort_values("share")),
             "median_share_by_type": per.groupby("licensor_type").share.median().round(4).to_dict(),
             "n_by_type": per.licensor_type.value_counts().to_dict(),
-            "sensitivity_unknown_terms_over_3y_median": round(float(per3.share_3y.median()), 4) if len(per3) else None,
-            "sensitivity_all_rows_median": round(float(usable.share.median()), 4) if len(usable) else None,
-            "max_share": per.sort_values("share").tail(3)[["licensor", "share"]].to_dict("records"),
+            "sensitivity_group_revenue_for_divisions_median": med(s_group, "share_group"),
+            "sensitivity_group_revenue_picked": s_group[["licensor", "share_group"]].round(4).to_dict("records"),
+            "sensitivity_with_upper_bounds_median": med(s_upper), "n_with_upper_bounds": int(len(s_upper)),
+            "sensitivity_with_upper_bounds_picked": show(s_upper.sort_values("share")),
+            "sensitivity_with_upper_bounds_deals_summed_median": med(s_upper_sum),
+            "sensitivity_with_upper_bounds_deals_summed": s_upper_sum.round(4).to_dict("records"),
+            "sensitivity_latest_even_if_overlapping_median": med(s_overlap),
+            "sensitivity_latest_even_if_overlapping_picked": show(s_overlap.sort_values("share")),
+            "sensitivity_with_unnamed_source_figures_median": med(s_unnamed), "n_with_unnamed": int(len(s_unnamed)),
+            "sensitivity_unknown_terms_over_3y_median": med(s_3y, "share_3y"),
+            "sensitivity_all_primary_rows_median": med(s_rows),
+            "max_share": per.sort_values("share").tail(3)[["licensor", "share"]].round(4).to_dict("records"),
             "total_disclosed_annualized_usd": float(per.annual_usd.sum()), "verdict": verdict}
 
 
@@ -246,6 +319,14 @@ def h16():
             "top3": top3[["company", "data_class", "capital"]].to_dict("records"),
             "closed_share_judgment_calls_to_partial": round(float(cap3.get("closed", 0) / cap3.sum()), 4),
             "closed_share_of_companies": round(float((g.data_class == "closed").mean()), 4),
+            # The class the result turns on is `unclear` (no public statement either way about the data the company
+            # trains on). Pre-registered primary: unclear counts in the denominator as not closed.
+            "closed_share_excluding_unclear": round(float(cap.get("closed", 0) / cap.drop("unclear", errors="ignore").sum()), 4),
+            "closed_share_unclear_as_closed": round(float((cap.get("closed", 0) + cap.get("unclear", 0)) / cap.sum()), 4),
+            "open_or_partial_share_of_capital": round(float((cap.get("open", 0) + cap.get("partial", 0)) / cap.sum()), 4),
+            "unclear_share_of_capital": round(float(cap.get("unclear", 0) / cap.sum()), 4),
+            "closed_share_excluding_unclear_without_top3": round(float(cap2.get("closed", 0) / cap2.drop("unclear", errors="ignore").sum()), 4),
+            "top10": g.sort_values("capital", ascending=False).head(10)[["company", "data_class", "capital", "judgment_call"]].to_dict("records"),
             "open_weights_by_data_class": ow.to_dict(), "open_or_partial_with_100m": big_open.to_dict("records"),
             "by_half": {f"{h}|{c}": {"companies": int(v.companies), "capital": float(v.capital)}
                         for (h, c), v in tab.iterrows()},
