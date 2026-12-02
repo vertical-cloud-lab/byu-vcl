@@ -329,7 +329,60 @@ modes.
 
 ## 5. Distributors
 
-<!-- DISTRIBUTORS -->
+![The largest companies that distribute materials](figures/distributors.png)
+
+Between the producers and the people who use materials sit several kinds of
+distributor. [`data/distributors.csv`](data/distributors.csv) has 116 companies in nine
+segments. Each has its revenue, its tonnage where it publishes one, what it sells, and a
+quote from its filing or results release.
+
+- **Metals service centres** buy from mills, cut and process, and sell in small lots.
+  - Reliance ($14.3bn in 2025, 6.4 million tons) is the largest in North America, three
+    times the size of Ryerson ($4.6bn).
+  - In Europe, thyssenkrupp Materials Services ($12.9bn) and Klöckner ($7.2bn) lead.
+  - Reliance's sales are 53% carbon steel, 17% aluminium and 13% stainless steel. That is
+    close to the catalog census in section 4 and far from world tonnage.
+- **Asian steel trading houses** are much larger. Xiamen C&D and Wuchan Zhongda each
+  handled 70–75 Mt of steel in 2024, about 4% of world output each (their "handled"
+  volumes can double count).
+- **Commodity traders** (Vitol, Trafigura, Glencore) turn over $130–343bn, mostly oil,
+  gas and coal, at thin margins. Trafigura and Glencore each move more than 100 Mt of
+  metals and minerals a year.
+- **Chemical distributors.** Brenntag ($17.1bn), Tricon ($14.0bn) and Univar ($11.5bn)
+  lead. Brenntag keeps a quarter of its sales as gross profit (€3.8bn on €15.2bn).
+- **Plastics distributors** are smaller: Vinmar about $4bn, and Inabata's plastics segment
+  $2.7bn.
+- **Industrial (MRO) supply.** Würth ($23.4bn) and Grainger ($17.9bn) lead. McMaster-Carr
+  is private and publishes no revenue. Outside estimates run from $0.5bn to $17bn with no
+  stated method, so none is used.
+- **Lab and research supply.** Thermo Fisher's research and safety channel ($7.4bn),
+  Avantor/VWR ($6.6bn) and Merck's lab business ($5.1bn) lead. Specialist makers of
+  research materials are tiny by comparison: Goodfellow's group turnover was £35m.
+
+![How much material is sold through distributors](figures/distribution_channels.png)
+
+**How much material goes through distributors.** Only a few sources publish a share:
+
+- Steel:
+  - EU: 53% of stocked steel products (EUROMETAL, 2023).
+  - Japan: 32% of ordinary-steel orders (JISF, 2025).
+  - US: 23% of mill shipments (AISI via USGS, 2023). The MSCI estimate is more than 30%
+    of carbon steel and more than 50% of specialty steel, since imports bypass the mill
+    data.
+- Wrought aluminium, US: 17% (USITC, 2015).
+- Polyethylene and polypropylene resin, US and Canada: 17–19% (ACC via Plastics News,
+  2015).
+- Chemicals: 10–12% of sales, and 17% of specialty chemicals (BCG, about 2017; low
+  confidence).
+
+In dollars, US merchant wholesalers sold $199bn through metal service centres in 2024
+(US Census AIES). They also sold $240bn of lumber and construction materials, $147bn of
+chemicals (of which $35bn plastics materials) and $83bn of industrial supplies.
+
+Revenue is not comparable across segments. A trader's turnover is gross pass-through, a
+distributor's includes the material it resells, and a retailer like Home Depot sells far
+more than materials. Overlaps and old figures are listed in
+[`data/distributors_notes.md`](data/distributors_notes.md).
 
 ## 6. Suppliers (producers)
 
