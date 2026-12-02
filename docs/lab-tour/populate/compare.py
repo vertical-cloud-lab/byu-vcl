@@ -1,44 +1,57 @@
-"""Four walk frames beside the populated model seen from about the same spot: populate/compare.jpg.
+"""Four walk frames beside the populated model rendered from the same solved camera pose: populate/compare.jpg.
 
-    python populate/compare.py OUT        # OUT holds take 2's frames (images/); renders with populate/views.mjs
+    python populate/compare.py [FRAMES_DIR]      # FRAMES_DIR: take 2's frames (default /tmp/work/out/images)
 
-The model cameras are placed by hand to match each frame (plan metres, x right of the page-left wall, y down from
-the page-top wall, height up) at the left phone's vertical field of view, 37.7°, so this checks the layout by eye.
-It is not a solved pose: the walk's model is too distorted to give one (see README).
+Each model view is rendered by posecheck.mjs from the frame's pose in sfm_poses.json (structure-from-motion aligned
+to the plan by sfm_align.py), at that phone's focal length and with its roll, so this checks the layout rather than
+an eye-matched view. The walk frame is undistorted with the same lens model. Every frame of the walk with a pose is
+in walk_compare.mp4 (walk_compare.py).
 """
+import json
 import os
 import subprocess
 import sys
+import tempfile
 
-from PIL import Image, ImageDraw, ImageFont
+import cv2
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VIEWS = [  # frame, what, camera (x, height, y), target (x, height, y)
-    ('t0317_B', 'inside the enclosure', (1.6, 1.5, 1.8), (1.95, 0.8, 0.3)),
-    ('t0415_B', 'the PiPER corner', (3.9, 1.4, 4.7), (0.9, 0.8, 4.3)),
-    ('t0021_B', 'the L-desk corner', (4.8, 1.5, 7.6), (6.6, 1.0, 9.4)),
-    ('t0201_B', 'the whiteboard benches', (4.6, 1.5, 5.4), (7.6, 0.9, 4.6)),
+sys.path.insert(0, HERE)
+from register import K_of  # noqa: E402
+
+VIEWS = [  # frame, what
+    ('t0169_B', 'the island, from the page-right side'),
+    ('t0206_B', 'the sink counter and door 154-2'),
+    ('t0219_B', "the enclosure's strip door on the sink side"),
+    ('t0484_B', 'the whiteboard and run A, from the island'),
 ]
 
 
-def main(out):
-    args = ['node', os.path.join(HERE, 'views.mjs'), '/tmp/cmp_']
-    args += ['{}|{}|37.7'.format(','.join(map(str, c)), ','.join(map(str, t))) for _, _, c, t in VIEWS]
-    subprocess.run(args, check=True)
-    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
-    sheet = Image.new('RGB', (1920, 540 * len(VIEWS)))
-    for k, (fr, what, _, _) in enumerate(VIEWS):
-        row = Image.new('RGB', (1920, 540))
-        row.paste(Image.open(os.path.join(out, 'images', fr + '.jpg')).convert('RGB').resize((960, 540)), (0, 0))
-        row.paste(Image.open(f'/tmp/cmp_{k}.png').convert('RGB').resize((960, 540)), (960, 0))
-        d = ImageDraw.Draw(row)
-        for x0, txt in ((0, f'walk frame {fr}: {what}'), (960, 'the model, from about the same spot')):
-            d.rectangle([x0, 0, x0 + 12 + d.textlength(txt, font=font), 36], fill=(15, 23, 42))
-            d.text((x0 + 6, 4), txt, fill=(253, 230, 138), font=font)
-        sheet.paste(row, (0, 540 * k))
-    sheet.save(os.path.join(HERE, 'compare.jpg'), quality=82)
-    print(os.path.join(HERE, 'compare.jpg'))
+def label(img, text, x0):
+    (w, h), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.85, 2)
+    cv2.rectangle(img, (x0, 0), (x0 + w + 16, h + 20), (42, 23, 15), -1)
+    cv2.putText(img, text, (x0 + 8, h + 9), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (138, 230, 253), 2, cv2.LINE_AA)
+
+
+def main(frames):
+    poses = json.load(open(os.path.join(HERE, 'sfm_poses.json')))
+    tmp = tempfile.mkdtemp(prefix='cmp_')
+    subprocess.run(['node', os.path.join(HERE, 'posecheck.mjs'), tmp, *[f for f, _ in VIEWS]],
+                   env=dict(os.environ, POSES='sfm_poses.json'), check=True, stdout=subprocess.DEVNULL)
+    rows = []
+    for fr, what in VIEWS:
+        K, dist = K_of(fr[-1])
+        walk = cv2.resize(cv2.undistort(cv2.imread(os.path.join(frames, fr + '.jpg')), K, dist), (960, 540), interpolation=cv2.INTER_AREA)
+        model = cv2.resize(cv2.imread(os.path.join(tmp, fr + '.png')), (960, 540), interpolation=cv2.INTER_AREA)
+        p = poses[fr]['plan']
+        label(walk, f'walk frame {fr}: {what}', 0)
+        label(model, f"the model from the frame's solved pose (x {p['x']:.2f}, y {p['y']:.2f}, h {p['h']:.2f} m)", 0)
+        rows.append(np.hstack([walk, model]))
+    out = os.path.join(HERE, 'compare.jpg')
+    cv2.imwrite(out, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 84])
+    print(out)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else '/tmp/work/out/images')

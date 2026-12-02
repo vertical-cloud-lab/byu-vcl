@@ -7020,7 +7020,7 @@
    "name": "Bambu Lab A1 mini (on the whiteboard bench)",
    "group": "board",
    "x": 7.428,
-   "y": 6.57,
+   "y": 6.69,
    "elev": 0.91,
    "facing": "left",
    "rot": 0,
@@ -7029,7 +7029,7 @@
     "label": "lab-models CAD (byu-vcl PR #240)",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models"
    },
-   "ev": "t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead",
+   "ev": "t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead; at the bench's far end, y 6.45-6.85 by rays from the SfM-posed t0080_B",
    "est": false,
    "label": true,
    "wall": false,

@@ -445,7 +445,8 @@ for surf, u, e, nm, spec in [
     (b2, -0.3, 0.1, 'White plastic tray with a funnel', dict(kind='tote', opts=dict(w=0.4, d=0.3, h=0.08, color='#f4f4f2', lid=False))),
 ]:
     on(g, surf, u, 0.0, nm, elev=e, ev='t0089_A, t0105_A, t0145_A', **spec)
-on(g, b2, 0.3, 0.05, 'Bambu Lab A1 mini (on the whiteboard bench)', glb='a1mini.glb', up='z', rot=0, src='lab', label=True, ev='t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead')
+on(g, b2, 0.42, 0.05, 'Bambu Lab A1 mini (on the whiteboard bench)', glb='a1mini.glb', up='z', rot=0, src='lab', label=True,
+   ev='t0033_B, t0079_B: white base with its screen, the Z column, a blue spool, the A1 mini toolhead; at the bench\'s far end, y 6.45-6.85 by rays from the SfM-posed t0080_B')
 add(g, 'Big grey trash can with black liner', kind='trashCan', opts=dict(d=0.56, h=0.8, color='#5f6369', dolly=True), x=W - 0.5, y=3.64, ev='t0157_A, t0161_A; rim measured in t0209_B (posed)')
 add(g, 'Yellow Class D extinguisher', kind='extinguisher', x=W - 0.15, y=4.0, facing='left', src='tour', label=True, ev='t0157_A, gripper cam 11-05; right of the big can in t0489_B')
 

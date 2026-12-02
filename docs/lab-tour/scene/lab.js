@@ -65,8 +65,9 @@ export const ENCLOSURE = {
   outline: [[0, 0], [BOOTH.x1, 0], [BOOTH.x1, BOOTH.y1], [0, BOOTH.y1]],
   sides: [
     { a: [0, BOOTH.y1], b: [BOOTH.x1, BOOTH.y1], n: [0, 1], openings: [{ from: BOOTH.x1 - CORNER - DOOR_W, to: BOOTH.x1 - CORNER, kind: 'strip', h: DOOR_H }] },
-    // the face toward the sink: its strip door is at the WALL end, y = 0.32-1.72 m (t0209_B, t0217_B), not at the corner
-    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: 0.32, to: 1.72, kind: 'strip', h: DOOR_H }] },
+    // the face toward the sink: its strip door is at the WALL end, not at the corner, y = 0.55-2.25 m with its head at
+    // 2.3 m (rays from the SfM-posed t0217_B and t0219_B onto the face; door 154-2's frame lands within 1 cm in t0219_B)
+    { a: [BOOTH.x1, 0], b: [BOOTH.x1, BOOTH.y1], n: [1, 0], openings: [{ from: 0.55, to: 2.25, kind: 'strip', h: 2.3 }] },
   ],
   roof: true,
 };
