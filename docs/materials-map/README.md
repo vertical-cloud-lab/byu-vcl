@@ -8,20 +8,21 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 
 ## The short answer
 
-- **We make about 50 Gt of material a year, and about 1,150 Gt is in use.** That is
+- **We make about 51 Gt of material a year, and about 1,150 Gt is in use.** That is
   roughly 6 tonnes per person per year, and 140 tonnes per person in use (Elhacham et al.
   2020 put the in-use stock at 1.15 Tt in 2020). Food, feed and fuel are not counted.
 - **By mass, man-made material is mostly rock.** Concrete, aggregates and asphalt are
-  89% of what is made each year and 87% of what is in use. Metals are about 4%, wood and
-  paper 2%, and plastics 1%.
+  87% of what is made each year, and of what is in use. Bricks, tiles and glass add 5–8%.
+  Metals are about 4%, wood and paper 2%, and plastics 1%.
 - **So by element it is mostly oxygen.** Oxygen is 45% of all man-made mass, then
-  silicon (14–24%), calcium (7–19%), iron (6–8%), aluminium (4–7%) and carbon (2–6%).
+  silicon (14–24%), calcium (7–19%), iron (6–8%), aluminium (5–7%) and carbon (2–6%).
   Those six make up 94%, and with magnesium and sodium, 97%. Silicon and calcium swap places depending on whether the world's
   aggregates are mostly silicate rock or limestone. No world statistic records that, so
   both ends are shown.
 - **Leave out construction minerals and what is left is mostly iron and carbon.** The
-  metals, plastics, glass, wood and paper a parts catalog stocks come to about 3.4 Gt a
-  year: 54% iron, 23% carbon, 13% oxygen, 3% hydrogen and 2% aluminium.
+  metals, plastics, glass, wood, paper and fibres, the kind of material a parts catalog
+  stocks, come to about 3.9 Gt a year: 50% iron, 22% carbon, 15% oxygen, 3% aluminium
+  and 3% hydrogen.
 - **As commodities, two elements are mined at the gigatonne scale.** Iron is 1.6 Gt a
   year (as iron ore) and calcium 1.9 Gt (mostly in cement). Next come chlorine, nitrogen,
   sodium and hydrogen at 100–170 Mt. Seventy-seven elements have a world production
@@ -35,7 +36,21 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   gallium, mercury, niobium (Brazil), silicon metal, bismuth, graphite, tungsten,
   tellurium, cobalt (DR Congo), vanadium, the rare earths and platinum (South Africa).
 
-<!-- ANGLES-4-5-6-SUMMARY -->
+- **Processed, steel leaves the mill about half as long products and half as flat.**
+  Long means bar, rod, rebar and sections; flat means coil, sheet and plate. Copper is
+  mostly drawn into wire (63%). Aluminium becomes extrusions (34%), sheet and foil (32%)
+  and castings (23%).
+- **Stock sellers list a very different mix from what the world makes.**
+  - Carbon and alloy steel is 85% of the metal made, but 46% of a metals service
+    centre's listings. Aluminium, stainless steel and copper alloys are 11% of the
+    tonnage and half the listings.
+  - Engineering plastics (nylon, acetal, acrylic, PTFE and the like) are 8% of the plastic
+    made, but 64% of a plastics distributor's listings. Polypropylene is a fifth of all
+    plastic and 2% of the listings.
+- **Seventy elements can be bought in pure form** from at least one of three research
+  suppliers, and fifty from all three.
+
+<!-- ANGLES-5-6-SUMMARY -->
 
 ## Contents
 
@@ -70,18 +85,18 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 
 | Element | Share of the yearly flow | Share of the in-use stock |
 | --- | --- | --- |
-| O | 45% (44.8–45.5) | 45% (45.1–45.8) |
-| Si | 19% (14.1–23.8) | 20% (15.1–24.7) |
-| Ca | 13% (6.9–19.2) | 12% (6.3–18.6) |
-| Fe | 7.4% (6.5–8.4) | 6.9% (6.0–7.9) |
-| Al | 5.9% (4.5–7.3) | 6.4% (5.0–7.8) |
-| C | 3.6% (1.6–5.7) | 3.2% (1.2–5.3) |
+| O | 45% (44.6–45.3) | 45% (45.1–45.8) |
+| Si | 19% (14.2–23.6) | 20% (15.1–24.7) |
+| Ca | 13% (6.9–19.0) | 12% (6.3–18.6) |
+| Fe | 7.4% (6.5–8.4) | 6.8% (5.9–7.8) |
+| Al | 6.0% (4.6–7.4) | 6.4% (5.0–7.8) |
+| C | 3.8% (1.8–5.9) | 3.2% (1.2–5.3) |
 | Mg | 1.5% | 1.5% |
 | Na | 1.4% | 1.5% |
 | K | 1.3% | 1.3% |
 | H | 0.7% | 0.6% |
 | Ti | 0.3% | 0.3% |
-| everything else | 0.4% | 0.4% |
+| everything else | 0.6% | 0.5% |
 
 The ranges come from two scenarios for aggregates, the sand, gravel and crushed stone
 that make up about 80% of concrete and all of unbound fill. The carbonate-rich scenario
@@ -99,8 +114,13 @@ elements with a recipe from a cited analysis, listed in
 - plastics: the formula of each polymer
 - concrete: 300 kg of cement per m³ (GCCA) and a density of 2,300 kg/m³ (NIST)
 
-Metals other than steel, aluminium and copper enter at their own primary production.
-So do lithium, boron, the rare earths, zirconium and graphite.
+- gypsum: CaSO4·2H2O
+- cast iron: 3.4% carbon and 2.2% silicon
+- refractories: half alumina-silicate, half magnesia (assumed; no world split was found)
+
+Steel, cast iron, aluminium, copper, zinc and lead enter at their own production,
+including metal made from scrap, as raw steel already does. Other metals enter at their
+primary production, and so do lithium, boron, the rare earths, zirconium and graphite.
 
 ![What each class of material is made of](figures/class_composition.png)
 
@@ -137,7 +157,26 @@ the 2025 US critical-minerals flag in the USGS data release. Herfindahl indices 
 and an upper bound, depending on how "other countries" is treated) are in
 [`data/usgs_concentration.csv`](data/usgs_concentration.csv) for 90 production series.
 
-<!-- PT-CATALOG -->
+### 1e. Which elements you can buy in pure form
+
+![Elements sold in pure form](figures/pt_catalog_availability.png)
+
+This map counts three research suppliers' catalogs (American Elements, Goodfellow and
+Kurt J. Lesker), read from their XML sitemaps:
+
+- 70 elements are sold as the element itself (foil, wire, rod, powder, sputtering
+  targets) by at least one of them, and 50 by all three.
+- None of the three sells the gases (hydrogen, nitrogen, oxygen, fluorine, chlorine and
+  the noble gases), bromine, phosphorus, technetium, promethium, or anything heavier than
+  bismuth except thorium as the pure element. Seven of those (H, N, O, F, P, Xe, U) are
+  named in compound listings. Compounds are matched by element name only, so an oxide
+  or chloride is not counted toward O or Cl.
+
+The metals service centres in section 4 carry six base metals between them: iron,
+aluminium, copper, nickel, zinc and lead. Counts per element are in
+[`data/catalog_element_availability.csv`](data/catalog_element_availability.csv), and
+next to every other per-element number in
+[`data/element_facts.csv`](data/element_facts.csv).
 
 ## 2. Mined and raw materials
 
@@ -166,11 +205,127 @@ production series, all converted to tonnes, with the country rows in
 
 ![Material classes by mass](figures/material_classes.png)
 
-<!-- CLASSES-TABLE -->
+| Class | Made in a year (Mt) | Share | In use, 2020 (Gt) | Share | Largest subclasses, Mt a year |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Construction minerals | 45,046 | 87.6% | 1,000 | 86.7% | concrete 29,900; unbound aggregates 13,012; asphalt 2,040; plasterboard gypsum 94 |
+| Ceramics and glass | 2,677 | 5.2% | 95 | 8.2% | fired clay bricks 2,180; ceramic tiles 310; glass 150; refractories 37 |
+| Metals | 2,165 | 4.2% | 39 | 3.4% | steel 1,880; aluminium 115 (73 primary, 42 recycled); cast iron 69; copper 34; zinc 14; lead 14; manganese, chromium and other alloying elements 38 |
+| Bio-based | 975 | 1.9% | 17 | 1.5% | paper and board 423; sawnwood 256; wood-based panels 256; cotton 25; cellulosic fibres 8; other plant fibres 7 |
+| Polymers | 532 | 1.0% | 3 | 0.3% | plastics 431 (polyethylene 112, polypropylene 82, PVC 55, PET 27, PUR 23, PS 22, others and recycled 110); synthetic fibres 86; natural rubber 15 |
+| Other materials | 3 | <0.1% | | | lithium, boron, rare earths, zirconium, graphite and other functional elements |
+
+Every row of the yearly flow is in
+[`data/material_flows.csv`](data/material_flows.csv), with its year, its source and the
+recipe used to turn it into elements. Rows are from 2014 to 2025; the year each one
+describes is in the file. [`data/material_flows_resolved.csv`](data/material_flows_resolved.csv)
+adds the derived rows (unbound aggregates, the smaller metals and the functional
+elements). The in-use stock comes from Elhacham et al. 2020, whose own classes are
+coarser: its "other" (23 Gt) is split here into wood 15, plastics 3, glass 3 and paper
+2 Gt with Krausmann et al. 2018.
+
+Left out on purpose, to avoid counting the same mass twice:
+
+- cement, sand and water, which are inside concrete
+- bitumen, which is inside asphalt
+- pig iron and direct-reduced iron, which become steel
+- castings of steel and aluminium, which are part of steel and aluminium output
+- synthetic rubber (16.8 Mt), which Plastics Europe's total already covers
+- lime (420 Mt), which mostly goes into steelmaking and chemicals
+- textile fibres that Plastics Europe already counts (polypropylene fibre and elastane)
 
 ## 4. Processed materials and stock supply
 
-<!-- FORMS-AND-CATALOGS -->
+### 4a. The forms materials are made into
+
+![What forms materials are made into](figures/forms.png)
+
+- **Steel.** In 2017, long products (bar, rod, rebar and sections) were 49% of hot-rolled
+  output and flat products (coil, sheet and plate) 47%. The more detailed 2014 split puts
+  sheet and coil at 23%, rebar 17%, plate 16% and wire rod 12%. worldsteel's free
+  yearbooks stop there, and China stopped reporting the detail in 2015.
+- **Aluminium, 2024 demand.** Extrusions 34%, flat-rolled products including foil 32%,
+  castings 23%, wire and cable 8%. This split comes from trade press (AL Circle); the
+  International Aluminium Institute doesn't publish one for free.
+- **Copper, 2025 first use.** Wire 63%, tube 12%, sheet and strip 11%, rod and bar 9%,
+  foil 5% (ICSG).
+- **Glass, 2014.** Containers 48%, flat glass 42%, fibre and other 6%, tableware 5%.
+- **Plastics.** No credible world split by product form (film, sheet, pipe, profile,
+  moulding) was found, only splits by polymer and by end use.
+
+The figure's numbers are in [`data/forms_figure.csv`](data/forms_figure.csv). All 290
+rows behind it are in [`data/forms.csv`](data/forms.csv), including end-use splits and the
+source quote for each number. World production totals for about 150 materials, from
+bulk chemicals to carbon fibre, are in [`data/production.csv`](data/production.csv).
+
+### 4b. What stock sellers list (the McMaster view)
+
+![What stock sellers list against what the world makes](figures/catalog_vs_tonnage.png)
+
+**Method.** This is a census of the catalogs of companies that sell stock material.
+
+- Every product URL in each seller's published XML sitemap is sorted by material family
+  and form, using keyword rules that can be read in
+  [`scripts/catalog_census/classify.py`](scripts/catalog_census/classify.py).
+- Robots.txt was read first, and nothing it disallows was fetched. No product pages
+  were crawled.
+- Each seller is counted at the URL level closest to "one product". Its listings are
+  turned into shares, and the shares are averaged, so a seller with 17,000 SKU pages
+  counts no more than one with 100 category pages.
+- Listings measure variety on offer, not sales or tonnes.
+
+**What the census shows.**
+
+- **Metals service centres** (Alro, Industrial Metal Supply, Metal Supermarkets, Metals
+  Depot, Ryerson) list far more aluminium, stainless steel and copper alloys than their
+  share of tonnage.
+  - Carbon and alloy steel is 85% of the metal made, and 46% of their listings (35–80%
+    by seller).
+  - Aluminium is 6% of the tonnage and 22% of the listings; stainless steel 3% and 17%;
+    copper and its alloys 2% and 11%.
+  - Cast iron, 3% of the tonnage, is almost absent: most of it is sold as castings made
+    to order, not as stock.
+- **Plastics distributors** (Boedeker, Professional Plastics, Interstate, Alro, Plastics
+  International, Emco) are mostly engineering plastics.
+  - Nylon, acetal, acrylic, PTFE, polycarbonate, PEEK and the like are 64% of listings,
+    against 8% of world plastic.
+  - Polyethylene, mostly UHMW and HDPE, is 16%. Polypropylene is 2%, PVC 6%, and
+    polystyrene and polyurethane under 1% each.
+  - Commodity plastics are sold by the tonne, as pellets, to converters. Distributors sell
+    machinable sheet, rod and tube.
+- **McMaster-Carr** was not crawled or counted. Its robots.txt bars ClaudeBot and 13 other
+  AI agents from the whole site, and this census was run by an AI agent. Its public
+  metals and plastics landing pages, which the same file opens to other agents, were each
+  read once, at the user's request, for the product counts they display. That is the
+  green bar in the figure: steel 33%, stainless steel 28%, aluminium 23%, copper alloys
+  11%. The tilt is the same as the service centres'. McMaster shows 48,513 metal products
+  and 23,172 plastic products.
+- **Raw material is a small part of a general industrial catalog.** At MSC Industrial,
+  142 of 6,520 category nodes (2.2%) are raw materials.
+
+**Forms at the sellers.** Shares of listings, averaged over sellers:
+
+| Form | Metals service centres | Plastics distributors | Goodfellow (research) |
+| --- | ---: | ---: | ---: |
+| sheet and plate | 26% | 51% | 5% |
+| bar | 22% | 12% | 1% |
+| rod | 11% | 19% | 14% |
+| tube and pipe | 19% | 13% | 5% |
+| angle, channel, beam | 13% | 3% | |
+| mesh and grating | 8% | 1% | 1% |
+| wire | 1% | | 13% |
+| foil | <1% | 1% | 36% |
+| powder | | | 24% |
+
+Service centres sell structural shapes, and research suppliers sell foil, wire and
+powder. Data:
+
+- [`data/catalog_vs_tonnage.csv`](data/catalog_vs_tonnage.csv)
+- [`data/catalog_forms.csv`](data/catalog_forms.csv)
+- the raw counts by seller, family and form in [`data/catalogs/`](data/catalogs/)
+
+[`data/catalogs/catalog_notes.md`](data/catalogs/catalog_notes.md) lists every seller
+looked at, including those skipped for robots.txt or bot walls, and the known failure
+modes.
 
 ## 5. Distributors
 
