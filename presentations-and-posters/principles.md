@@ -20,7 +20,7 @@ rules, and their `build.py` checks the ones a script can check.
 
 **Communication succeeds when the audience gets the message, not when you have said
 everything.** Doumont defines effective communication as getting the audience to *pay attention to,
-understand, and be able to act upon* a maximum of messages, given constraints (D 15:11–17:29).
+understand, and be able to act upon* a maximum of messages, given constraints (D 15:32–17:52).
 Morrison's version is a poster session's arithmetic: hundreds of posters, a few hours, and an
 audience of foragers with limited time and energy (M2 5:48–10:46). Either way, the scarce resource is
 the audience's attention, so design is the job of **directing attention** (OSF slide 32: "Design isn't
@@ -30,7 +30,8 @@ That gives one test for every element on a slide or poster: *does it help this a
 message?* If not, it's noise, however true, hard-won or pretty it is.
 
 > "Perfection is achieved not when there is nothing more to add, but when there is nothing left to
-> take away." (Saint-Exupéry, quoted by M1 11:38 and by D at the end)
+> take away." (Saint-Exupéry, paraphrased at M1 11:38. D's closing slide says it with Boileau: "And
+> sometimes add; but oft'ner take away", D 56:13.)
 >
 > "When it looks too simple to represent the amount of time you put into it, you're done."
 > (OSF slide 32)
@@ -40,19 +41,21 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
 1. **Know your message before you design, and write it as a sentence.** A topic ("Results",
    "Hyperparameter optimization of CrabNet") is not a message. A message is a claim the audience can
    repeat: "Bayesian optimization tuned 23 hyperparameters at once and cut error by 12%". On a slide
-   it goes in the title area (D: "State the message in the title area", 34:53). On a poster it is the
+   it goes in the title area (D: "State the message in the title area", 32:35–34:59). On a poster it is the
    main finding in the centre (M1 11:59–13:53).
-2. **Adapt to the audience** (Doumont's first law). Write for the smart colleague from another
+2. **Adapt to the audience** (Doumont's first law, D 18:52: "communication is not about you, it's
+   about them"). Write for the smart colleague from another
    subfield, in plain language. Plain, conversational language is processed faster than formal
    language, and jargon is the first thing that fails at a distance (M1 13:22–13:53, M2 11:53–12:16;
    OSF slide 29: "Plain language is interpreted faster").
 3. **Maximise the signal-to-noise ratio** (Doumont's second law). Remove what doesn't carry the
    message: logos on every slide, decorative backgrounds, borders, gridlines, repeated titles,
-   unneeded significant figures, the third example. Noise costs the audience attention that the
-   message needed.
+   unneeded significant figures, the third example. Worst of all is anything that moves: the
+   audience watches the effect instead of the content (D 20:13–21:41). Nothing is neutral, because
+   the audience processes everything you show, so noise costs attention the message needed (D 22:44).
 4. **Use effective redundancy** (Doumont's third law). Say the message more than once, in different
    ways and channels, so it survives a lapse of attention. The slide should make its point to someone
-   who can't hear you, and your words to someone who can't see the slide (D 25:47). The poster's
+   who can't hear you, and your words to someone who can't see the slide (D 24:40–25:47). The poster's
    centre should work for a passer-by, its sidebars for someone who stops while you're away, and you
    for the rest.
 5. **Need to know before nice to know** (inverted pyramid; OSF slide 29). Lead with the conclusion
@@ -64,14 +67,14 @@ message?* If not, it's noise, however true, hard-won or pretty it is.
    they scatter (OSF teaching slides 16–18).
 7. **One font family; weights for hierarchy.** Left-align anything longer than two lines: centred text
    reads slower (OSF slide 15). Align everything to one or two axes (D: "Foresee sharp alignment axes,
-   just one or two", 39:48).
+   just one or two", 39:07–39:51).
 8. **Colour carries meaning, not decoration.** One accent colour for what matters, grey for the rest.
    On posters, keep the sidebars black and grey so the centre wins (OSF template notes). Choose the
    accent from the key figure or the mood of the finding rather than defaulting to the school colours
    (M1 description, correcting the colour advice in the video).
 9. **Figures are evidence, so give each one a job.** One message per figure, labels on the data
    (no legend to decode), big type, and text connected visually to what it describes (D: "Connect
-   text items visually to pictures", 41:39). Figures made for a paper almost always need a
+   text items visually to pictures", 41:10–42:30). Figures made for a paper almost always need a
    poster or slide version.
 10. **Don't fill space; conserve it.** If it doesn't fit, cut rather than shrink (OSF Layout FAQ: "If
     you're trying to put so much into that bar that it doesn't fit, they won't have time to read it
@@ -157,43 +160,67 @@ consistent template rather than inventing a new layout each time.
 
 ## 4. Slides: Doumont's approach
 
-**Why most slides fail** (D 26:30–31:00). They have too much information, and specifically too much
-text, because they try to be three things: notes for the speaker, a written report for later and
-something produced in a hurry, often pasted from elsewhere. Slides are for the audience, during the
-talk. The speaker's notes belong elsewhere, and the report becomes a handout.
+All of this is in the [notes on the lecture](sources/doumont-2013-creating-effective-slides/notes.md),
+with his slides.
 
-**Planning comes first** (D closing slide: "do slides right, or not at all: first plan, structure, and
-practice"). Build the message tree: main message, main points, subpoints. In a first approximation,
-**one message is one slide**: convey each subpoint with a slide (D 31:00–32:38).
+**Why most slides fail** (D 25:52–28:40). Everyone agrees slides carry too much text, and they still
+do, because slides are made to be three things at once: the speaker's notes, the written report, and
+something put together in a hurry from material pasted in from elsewhere. Slides are for the
+audience, during the talk. Keep your notes to yourself, and turn the report into a handout. A bad
+slide is worse than no slide, because it's noise (28:29).
 
-**Constructing a slide** (D 32:53–46:16):
+**Planning comes first** (D 29:02–32:34). Asked at 9 a.m. for a talk at 1 p.m., skip the slides and
+spend the morning on what matters: *plan* (who, how many, what they want, how long, which room),
+*structure* (one sheet of paper: attention-getter, need, task, main message, preview, main points,
+review, conclusion, close) and *practise* at least once. Slides are optional, a form of redundancy.
+If you make them, build the message tree first (main message, main points, subpoints): in a first
+approximation, **one subpoint, one message, one slide** (32:11).
 
-- **State the message in the title area**, as a sentence: the "so what", not the topic. The title
-  area is the most prominent spot on the slide, so it should hold the most important thing (32:53, 38:38).
-- **A template formats content; it doesn't decide it.** Start from a template with no noise: no
-  logo bar, no footer, no background graphics (35:55, 37:41).
-- **Don't put content in list format**, and don't write an obvious title as an afterthought. Rebuild
-  the bullet slide as a message plus evidence (37:20–38:00).
-- **One or two sharp alignment axes**, everything starting on them (39:48).
-- **Maximise the signal-to-noise ratio**: strip gridlines, borders, redundant labels and decoration
-  from graphs until only the evidence for the message remains (40:23).
-- **Connect text visually to pictures**: labels on the curves, annotations next to what they
-  explain (41:39).
-- **Logo on the title slide only.** Required mentions and branding go outside the slides, in the
-  handout (43:15).
-- **A wallpaper slide for Q&A**: something to leave up during questions, not a slide that says
-  "Questions?" (43:39).
-- **Provide a handout, not a set of slides**: details, references and the full graphs go in a
-  document people can read (45:30).
+**Constructing a slide** (D 32:35–45:30, a bulleted conference slide redesigned step by step):
 
-**Using slides** (D 46:16–56:00): see the [notes](sources/doumont-2013-creating-effective-slides/notes.md) for the
-delivery advice in full. The short version: the slide supports what you say, so let the audience
-look at it, then talk, and don't read it to them.
+- **State the message in the title area, as a full sentence**: the *so what*, not the *what*
+  ("Evolution of the number of candidates, 1989–2012" tells the audience nothing the graph doesn't).
+  The title area is the most visible part of the slide, so it should hold the most important thing
+  (32:35–34:59).
+- **A template formats content; it doesn't add any.** No logo, footer, date or band of colour: with no
+  content, the slide should be empty (35:55–37:35).
+- **Start from the message, not from a bulleted list.** Lists come first by habit, the graph then
+  suffocates the slide, and the title is an afterthought (37:05–37:35).
+- **Left-align the title and break its lines by hand**, keeping together what goes together (38:21–39:07).
+- **One or two sharp alignment axes**: everything starts on them. A second axis to the right keeps
+  short items from leaving the slide lopsided (39:07–39:51).
+- **Maximise the signal-to-noise ratio in the graph**: give each end of an axis a reason, add tick
+  marks only when needed (two values define an axis), and drop the grid, the separate legend and
+  rotated text (34:59–35:35, 40:04–41:05).
+- **Connect text visually to the picture.** Each bullet moves onto the graph (a value on the axis, a
+  label on the curve) or leaves the slide for the paper. Think whiteboard, not report (41:10–42:30).
+- **Logo on the title slide only**, and perhaps again on the last (42:42–43:30).
+- **A wallpaper slide for questions**: just the logo, beside you while you answer (43:37).
+- **A handout, not the slideshow.** If you give slides, print them six per page, which also tests
+  readability. Legal mentions and branding go on the handout page, outside the slides (44:09–45:30).
 
-**His closing summary** (D 55:41): for an effective talk, optimise your slides. *Do slides right, or
-not at all* (first plan, structure and practice). *With each slide, convey one message* (state it,
-then support it visually). *Be concise, both verbally and visually*: not when there is nothing more
-to add, but when there is nothing more to take away.
+**Using slides** (D 45:33–54:40):
+
+- **Practise at least once without slides.** If your computer died as you began, could you still give
+  the talk? If not, you're a "museum guide explaining paintings" (46:13–47:16).
+- **Transitions anticipate the next slide.** Raise the question the next slide answers, *then* press
+  the key. Stay one slide ahead in your head (47:35–48:59).
+- **Point with your hand, next to the screen, not with a laser.** The dot wanders, and when you let go
+  the audience stays on the screen. With your hand and eyes you send them to the slide and bring them
+  back to you. Face the audience; "eye contact begins in the feet" (49:03–52:26).
+- **Be defensive.** If the point depends on pointing at something, build that emphasis into the slide
+  itself (53:56).
+
+**His closing summary** (D 54:43–56:57): for an effective talk, optimise your slides. *Do slides
+right, or not at all*: first plan, structure and practise. *With each slide, convey one message*:
+state it verbally, develop it visually, and check before the talk that every title is a full
+sentence. *Be concise, both verbally and visually*: ask what you can remove, starting with the
+template (his slide quotes Boileau: "And sometimes add; but oft'ner take away").
+
+**From the questions** (D 58:59–62:30): match the background to the light in the room (light, with
+today's projectors; a dark background means inverting every graph too). Leave off slide numbers
+unless the audience will need them, as at a thesis defence, and then put them in a dark band outside
+the content.
 
 ## 5. Where the sources pull in different directions
 
@@ -207,6 +234,10 @@ to add, but when there is nothing more to take away.
   medium: a talk has you as the second channel, while a poster has to work when you aren't there.
 - **Colour.** Morrison retracted his colour advice after publishing M1 (see the video description).
   Pick colours to fit the finding's mood or to echo the key figure, then keep everything else neutral.
+- **Dark backgrounds.** The #betterposter centre is a dark block, while Doumont prefers light slides
+  in a lit room and warns that a dark background means inverting every graph (D 58:59–60:07). The
+  dark centre works because it holds one sentence and one simple figure, made for it (transparent
+  background, light lines). A talk with many graphs is easier on a light background.
 - **Evidence.** Neither approach has been tested as well as its advocates would like. Treat the
   rules as strong defaults with reasons attached, and test them (a hallway test: show the poster for
   five seconds and ask what it found).
@@ -233,4 +264,6 @@ to add, but when there is nothing more to take away.
 - [ ] Each slide's body is evidence for its title, labelled directly, ≤ ~40 words
 - [ ] No logo, footer or decoration after the title slide; a map slide at transitions
 - [ ] A wallpaper slide for Q&A and a handout for details
-- [ ] Rehearsed out loud, with time to spare
+- [ ] Rehearsed out loud, with time to spare, and at least once without the slides
+- [ ] At every slide you know what the next one is, and each transition sets it up
+- [ ] Emphasis is built into the slides, so pointing from beside the screen (hand, not laser) is enough

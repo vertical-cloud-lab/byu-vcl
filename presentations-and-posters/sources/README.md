@@ -40,10 +40,14 @@ Scripts are in [`../tools/`](../tools/).
 4. **Pair**: `pair.py` cuts the word stream at each key frame's shot start and at each YouTube chapter,
    snapping cuts to the nearest sentence end, so every frame sits above what was said while it was on
    screen.
-5. **Correct for intent and context**: Claude edited each draft against the frames and, for
-   Generation 1, against YouTube's human-made captions. It fixed misheard names and terms, removed
-   disfluencies, added bracketed notes where the meaning depends on what is on screen, and logged the
-   substantive fixes at the end of each transcript.
+5. **Correct for intent and context**: Claude edited each draft against the frames and YouTube's
+   captions. It fixed misheard names and terms (a poster author's name was read off her poster's
+   author line on screen), removed disfluencies, added bracketed notes where the meaning depends on
+   what is on screen, dropped frames that duplicate the one before, and logged every substantive
+   fix at the end of each transcript. Generation 1's caption track is labelled human-made, but it is
+   hand-punctuated only up to about 14:35 and machine-like after that, so it was trusted only that far.
+6. **Notes, not a transcript, for the lecture**: Claude wrote the Doumont notes from the Whisper
+   transcript and checked every quotation against it word for word. The transcript stays private.
 
 ## The two lab posters
 

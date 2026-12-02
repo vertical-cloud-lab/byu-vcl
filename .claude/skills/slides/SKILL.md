@@ -51,14 +51,27 @@ python presentations-and-posters/poster-template/build.py path/to/slides.html   
 Then look at the PNGs yourself. Each slide should make its point in the few seconds before you
 start talking about it.
 
-## 3. Converting a paper or poster into a talk
+## 3. Coach the delivery
+
+When the person asks for help with the talk itself, not just the slides (Doumont's *Using slides*,
+D 45:33–54:40 in the [notes](../../../presentations-and-posters/sources/doumont-2013-creating-effective-slides/notes.md)):
+
+- **Rehearse once without the slides.** If the laptop died at the start, could they still give it?
+- **Write the transitions**: for each slide, the sentence that raises the question the next slide
+  answers, said *before* pressing the key. Put them in `<aside class="notes">`.
+- **Point with a hand from beside the screen**, not a laser, and build any emphasis that pointing
+  would give (a highlighted point, an arrow) into the slide itself.
+- **Questions**: leave the wallpaper slide up. For a thesis defence, slide numbers can help; put them
+  in a dark band outside the content.
+
+## 4. Converting a paper or poster into a talk
 
 Start from the poster's main finding or the paper's conclusion, not from the paper's section order.
 Paper figures need a slide version: bigger labels (≥ 18–20 pt at 13.3 in wide), only the data the
 message needs, direct labels. A table almost never belongs on a slide. Show the one number, or a
 graph of it, and put the table in the handout.
 
-## 4. Critiquing slides
+## 5. Critiquing slides
 
 Render to PNG, read the titles alone in order (do they tell the story?), then per slide: Is the
 title a message? Is the evidence enough to support it, and only that? What's the noise? Is the text
