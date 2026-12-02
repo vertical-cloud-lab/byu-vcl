@@ -60,7 +60,8 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
 Drawn by [`small_footprint.py`](small_footprint.py) (`python3 facility/small_footprint.py`; numbers in
 [`out/small_footprint.json`](out/small_footprint.json)). It reuses [`footprint.py`](footprint.py)'s placement of
 PR #318's floor and its copy of `scale.py`'s slot rule. The green rooms are one way to use the rest of each building, not
-a design.
+a design. In the 3,000 ft² plan the exits, the gas bank and the SDS station are where PR #318's round 19 put them
+([below](#what-changes-when-the-building-is-small)).
 
 **The lab floor is small. Support rooms and growth made the building big.** From [`needs.md`](needs.md#6-floor-area):
 
@@ -158,10 +159,11 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   microbulk. A 1,500 L tank sits on a 7 × 7 ft pad, at least 5 ft from lot lines and 10 ft from exits and air intakes
   ([README](README.md#codes-that-decide-the-building)). In a multi-tenant park that means the truck court, with the
   landlord's consent.
-- **What PR #318's safety docs add in each layout** (2026-12-01, as settled at `66ca58e`). Positions are in
-  [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/66ca58e/vertical-lab/safety/placements):
-  in feet in this page's frame for the break room, the SDS stations and the larger layouts' gas bank, and elsewhere in
-  mm in #318's scene, or by room.
+- **What PR #318's safety docs add in each layout** (2026-12-01, as settled at `66ca58e`; the hydrogen heads and the
+  3,000 ft² west wall as its round 19 set them at `0b3a493`). Positions are in
+  [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/0b3a493/vertical-lab/safety/placements):
+  in feet in this page's frame for the break room, the SDS stations, the gas bank and the 3,000 ft² exit W, and
+  elsewhere in mm in #318's scene, or by room.
 
   | | About 3,000 ft² | About 6,000 ft² | About 10,000 ft² |
   |---|---|---|---|
@@ -176,7 +178,9 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
   | **Hydrogen heads at the roof deck** | 5 | 7 | 9 |
 
-- **What else PR #318's safety docs say about these layouts** (`66ca58e`):
+- **What else PR #318's safety docs say about these layouts** (`66ca58e`; the west wall from round 19's
+  [`small_layout_check.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/0b3a493/vertical-lab/safety/small_layout_check.py)
+  at `0b3a493`):
   - **At 3,000 ft²:**
     - whether one exit is enough is a question for the fire marshal (question 1 in
       [`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md#for-the-fire-marshal-and-the-city));
@@ -472,6 +476,10 @@ labs, or a shared research building, could host a pilot cell while a building is
     ([§1](#what-changes-when-the-building-is-small)), and each recommended site is 6,720 ft² or more, room for the
     6,000 ft² one.
   - **Sprinklers:** PR #318's docs lean towards them, so an unsprinklered small unit may need them added.
+- **Round 19 of PR #318's safety docs, applied 2026-12-02** (its hand-off at `0b3a493`, verbatim): one hydrogen-head
+  count per layout, 5 / 7 / 9, and the 3,000 ft² west wall laid out again so that nothing stands in a door's opening
+  or the gas bank's run. [`small_footprint.py`](small_footprint.py) now draws those exits, the gas bank and the SDS
+  station. No site's verdict changes: every recommended site is 6,720 ft² or more, and the 3,000 ft² layout still fits.
 - **Searches:** web searches across CommercialCafe, CommercialSearch, CBRE and broker pages, city and University
   pages, and FAA and airport documents. The listings this page leans on were re-read on their own pages on 2026-11-28:
   Hobble Creek Bldg 1, the Orem sublease, Ironworks Bldg 2, 1664 N 400 E, Payson Central Tech, R&H Provo, Mountain
