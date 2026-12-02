@@ -12,6 +12,35 @@
    ],
    "rooms_ft2": {
     "gas and powder cabinets, eyewash, panels, chiller": 414
+   },
+   "walls_round19": {
+    "source": "PR #318's round 19 (vertical-lab/safety/small_layout_check.py, placements/ at 0b3a493)",
+    "exit_w_leaf_y_ft": [
+     12.0,
+     15.0
+    ],
+    "exit_e_leaf_y_ft": [
+     14.19,
+     17.19
+    ],
+    "grade_level_door_y_ft": [
+     16.0,
+     30.0
+    ],
+    "gas_bank_positions_y_ft": [
+     30.88,
+     37.31
+    ],
+    "gas_bank_cylinders_y_ft": [
+     30.51,
+     37.69
+    ],
+    "gas_bank_clear_of_door_mm": 154,
+    "exit_w_clear_of_door_mm": 305,
+    "sds_station_ft": [
+     1.0,
+     6.6
+    ]
    }
   },
   "6k": {

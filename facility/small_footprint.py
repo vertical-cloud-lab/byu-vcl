@@ -15,6 +15,11 @@ Sterling asked on #343 (2026-11-28) to look at options of 3,000-10,000 ft2 and t
 Reuses ``footprint.py``'s geometry, slot rule and colours, so the two figures agree. Re-run 2026-12-01 after merging
 PR #344's branch, which moved ``footprint.py`` onto Kardex's grid and set ``H_LAB`` to #318's 9.15 m Shuttles: until
 then the 36 ft pair was 10.5 m and 58 trays, and the "as in #318" pair 3.95 m.
+
+Since 2026-12-02 the 3,000 ft² plan also draws its exits, its gas bank and its SDS station where PR #318's round 19 put
+them (``vertical-lab/safety/small_layout_check.py`` and ``placements/`` at ``0b3a493``). Round 19 checked this plan's
+west wall and moved three things off it: exit W's leaf, which ran 363 mm over the grade-level door; the SDS station,
+which stood in the gas bank's run; and the gas bank's first cylinder, which stood in the door's opening.
 """
 from __future__ import annotations
 
@@ -30,7 +35,7 @@ from footprint import (AISLE_318, ARRAY_D, AQUA, BLUE, ESFR, GRID, H_LAB, H_TALL
                        machine_rects, tint, trays_per_unit, tallest_under)
 
 import matplotlib.pyplot as plt  # noqa: E402  (footprint has already chosen the Agg backend)
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Arc, Circle, Rectangle  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 f = lambda v: v / MM_FT  # noqa: E731  mm -> ft
@@ -39,9 +44,17 @@ ROUND11 = {"glovebox", "rePowder", "sieving", "Shuttle 1", "Shuttle 2", "MIDI", 
 SHORT = {"Shuttle 1": "VLM", "Shuttle 2": "VLM", "EOS M 400-4": "EOS", "Meltio cell": "Meltio", "MIDI": "MIDI",
          "DED": "DED", "wire EDM": "EDM"}
 
+# The 3,000 ft² walls as PR #318's round 19 laid them out (vertical-lab/safety/small_layout_check.py and placements/ at
+# 0b3a493). Scene mm, origin Shuttle 1's centre, as #318 gives them; plan() turns them into this plan's feet.
+LEAF_FT = 3.0                                              # a 36 in personnel door's leaf
+EXIT_GAP_FT = 1.0                                          # wall between exit W's hinge jamb and the grade-level door
+EXIT_E_MM = -4300.0                                        # egress-and-emergency-info.tsv: exit E's centre (#318's)
+BANK_MM = dict(x=-10350.0, y0=330.0, y1=2290.0, pitch=280.0, r=115.0)  # gas-cylinders.tsv, 3,000 ft²: 8 positions
+SDS_3K_FT = (1.0, 6.6)                                     # chemical-hygiene-plan.tsv, 3,000 ft², in this plan's feet
+
 # Three buildings (ours, illustrative). Width x depth in ft, and where Shuttle 1's centre lands (ox, oy).
 BUILDINGS = [
-    dict(key="3k", w=74.0, d=41.0, ox=35.0, oy=29.8, scaleup=False, door=("W", 16.0), pad=(-8.5, 1.5),
+    dict(key="3k", w=74.0, d=41.0, ox=35.0, oy=29.8, scaleup=False, door=("W", 16.0), pad=(-8.5, 1.5), walls=True,
          title="3,000 ft² (74 x 41 ft): round 11's floor and nothing else",
          rooms=[("gas and powder cabinets, eyewash, panels, chiller", 0.0, 35.4, 74.0, 5.6)],
          note="Offices, receiving and a workshop stay on campus. No powder room: sprinklered, the jar store stays under one\n"
@@ -68,6 +81,43 @@ BUILDINGS = [
               "or 15 at #318's own 9.15 m in 23.8 x 7.4 m (1,911 ft²)."),
 ]
 SCALE_X0 = 0.0  # all plans share one scale: the axes are sized in proportion to each building's width
+
+
+def walls(ax, b: dict) -> dict:
+    """The 3,000 ft² plan's exits, gas bank and SDS station, where PR #318's round 19 put them (see LEAF_FT above):
+    exit W 1 ft south of the grade-level door, exit E at the aisle's east end, the bank's eight cylinders just north of
+    the door, and the SDS station south of exit W's devices. Returns their positions in this plan's feet."""
+    W, ox, oy = b["w"], b["ox"], b["oy"]
+    ft_x, ft_y = (lambda x_mm: ox + x_mm / MM_FT), (lambda y_mm: oy + y_mm / MM_FT)
+    g0 = b["door"][1]                                      # the grade-level door's south jamb; its north is g0 + 14
+    exits = {"W": (0.0, g0 - EXIT_GAP_FT - LEAF_FT, -1), "E": (W, ft_y(EXIT_E_MM) - LEAF_FT / 2, 1)}
+    for name, (x, y0, out) in exits.items():               # outswing, hinged on the north jamb (#318: latch side south)
+        y1 = y0 + LEAF_FT
+        ax.add_patch(Rectangle((x - 0.6, y0), 1.2, LEAF_FT, facecolor=SURFACE, edgecolor="none", zorder=11))
+        ax.plot([x, x + out * LEAF_FT], [y1, y1], color=INK, lw=0.7, solid_capstyle="butt", zorder=12)
+        ax.add_patch(Arc((x, y1), 2 * LEAF_FT, 2 * LEAF_FT, theta1=180 if out < 0 else 270,
+                         theta2=270 if out < 0 else 360, color=INK, lw=0.45, zorder=12))
+        lx = x + 2.2 if out < 0 else x + LEAF_FT + 0.8     # W inside (the argon pad is outside), E outside
+        ax.text(lx, (y0 + y1) / 2, f"exit {name}", ha="left", va="center", fontsize=4.6, color=INK2, zorder=12)
+    bk = BANK_MM
+    n = int(round((bk["y1"] - bk["y0"]) / bk["pitch"])) + 1
+    cx, r = ft_x(bk["x"]), bk["r"] / MM_FT
+    ys = [ft_y(bk["y0"] + k * bk["pitch"]) for k in range(n)]
+    box(ax, 0.0, ys[0] - r, cx + r + 0.15, ys[-1] - ys[0] + 2 * r, tint(INK2, 0.08), INK2, 0.5, z=7)
+    for y in ys:
+        ax.add_patch(Circle((cx, y), r, facecolor=tint(INK2, 0.45), edgecolor=INK2, linewidth=0.4, zorder=8))
+    ax.text(cx + r + 0.9, (ys[0] + ys[-1]) / 2, "gas bank", ha="left", va="center", fontsize=4.6, color=INK2, zorder=8)
+    sx, sy = SDS_3K_FT
+    ax.add_patch(Rectangle((sx - 0.5, sy - 0.5), 1.0, 1.0, facecolor=INK2, edgecolor="none", zorder=8))
+    ax.text(sx + 1.0, sy, "SDS", ha="left", va="center", fontsize=4.6, color=INK2, zorder=8)
+    rd = lambda v: round(v, 2)  # noqa: E731
+    return dict(source="PR #318's round 19 (vertical-lab/safety/small_layout_check.py, placements/ at 0b3a493)",
+                exit_w_leaf_y_ft=[rd(exits["W"][1]), rd(exits["W"][1] + LEAF_FT)],
+                exit_e_leaf_y_ft=[rd(exits["E"][1]), rd(exits["E"][1] + LEAF_FT)],
+                grade_level_door_y_ft=[g0, g0 + 14.0],
+                gas_bank_positions_y_ft=[rd(ys[0]), rd(ys[-1])], gas_bank_cylinders_y_ft=[rd(ys[0] - r), rd(ys[-1] + r)],
+                gas_bank_clear_of_door_mm=round((ys[0] - r - (g0 + 14.0)) * MM_FT),
+                exit_w_clear_of_door_mm=round((g0 - exits["W"][1] - LEAF_FT) * MM_FT), sds_station_ft=list(SDS_3K_FT))
 
 
 def plan(ax, b: dict) -> dict:
@@ -105,7 +155,8 @@ def plan(ax, b: dict) -> dict:
     side, at = b["door"]                                   # a 14 ft grade-level door (ours)
     door = {"W": (-1.2, at, 2.4, 14.0), "E": (W - 1.2, at, 2.4, 14.0), "N": (at, D - 1.2, 14.0, 2.4)}[side]
     ax.add_patch(Rectangle(door[:2], *door[2:], facecolor=INK2, edgecolor="none", zorder=10))
-    px, py = b["pad"]                                      # a 7 x 7 ft pad for a 1,500 L microbulk tank
+    wall = walls(ax, b) if b.get("walls") else None
+    px, py = b["pad"]                                    # a 7 x 7 ft pad for a 1,500 L microbulk tank
     box(ax, px, py, 7.0, 7.0, tint(INK2, 0.06), INK2, 0.6, "--", hatch="////", z=1)
     ax.text(px + 3.5, py + 8.0, "Ar\npad", ha="center", va="bottom", fontsize=4.8, color=INK2, linespacing=1.0)
     ax.add_patch(Rectangle((0, 0), W, D, facecolor="none", edgecolor=INK, linewidth=1.4, zorder=9))
@@ -118,9 +169,12 @@ def plan(ax, b: dict) -> dict:
     ax.axis("off")
     xs = [v for r in used for v in r[:2]] + [ax0, ax1]
     ys = [v for r in used for v in r[2:]]
-    return dict(building_ft=(W, D), building_ft2=round(W * D),
-                lab_bbox_m=(round((max(xs) - min(xs)) / 1000, 1), round((max(ys) - min(ys)) / 1000, 1)),
-                rooms_ft2={lbl.replace("\n", " "): round(w * h) for lbl, _, _, w, h in b["rooms"]})
+    out = dict(building_ft=(W, D), building_ft2=round(W * D),
+               lab_bbox_m=(round((max(xs) - min(xs)) / 1000, 1), round((max(ys) - min(ys)) / 1000, 1)),
+               rooms_ft2={lbl.replace("\n", " "): round(w * h) for lbl, _, _, w, h in b["rooms"]})
+    if wall:
+        out["walls_round19"] = wall
+    return out
 
 
 NOTES = ("Notes (ours, from facility/needs.md):\n"
@@ -139,6 +193,10 @@ NOTES = ("Notes (ours, from facility/needs.md):\n"
          "- Heights on Kardex's grid: 2,550 mm, then whole 100 mm steps.\n"
          "- Grade-level doors (dark bars) about 14 ft wide; argon pads 7 x 7 ft\n"
          "  for a 1,500 L microbulk tank.\n"
+         "- 3,000 ft²: an exit at each end of the aisle (door swings), and\n"
+         "  the west wall as PR #318's round 19 laid it out: the SDS station,\n"
+         "  exit W 1 ft south of the grade-level door, then the gas bank's\n"
+         "  eight cylinders, the first 154 mm clear of the door.\n"
          "- Trays by footprint.py's copy of scale.py's slot rule, which gives\n"
          "  14 for #318's two 3.95 m units against #318's 15.")
 # (label, clear height in ft, or the unit height in mm for #318's own pairs)
