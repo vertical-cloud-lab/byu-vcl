@@ -129,5 +129,6 @@ if __name__ == "__main__":
     print("ok")
 
 
-# Rare-gas "concentration" rows mix three gases in one USGS series; not meaningful per gas.
+# USGS names only the United States for Ne, Kr and Xe and lumps every other producer into 'Other countries',
+# so their largest producer is unknown: no country shares for them.
 NO_CONCENTRATION = {"Ne", "Kr", "Xe"}

@@ -27,12 +27,13 @@ def main() -> None:
     out = p[["Z", "symbol", "name", "tonnes", "year", "confidence", "principal_commodity", "top1_country", "top1_share",
              "top3_share_sum", "hhi_min", "hhi_max", "note"]].rename(columns={
         "tonnes": "primary_production_t", "year": "production_year", "confidence": "production_confidence"})
-    v = pd.read_csv(DATA / "element_value.csv")[["symbol", "value_usd", "usd_per_kg_element", "local_price"]]
+    v = pd.read_csv(DATA / "element_value.csv")[["symbol", "value_usd", "valued_tonnes", "usd_per_kg_element", "local_price"]]
     s = pd.read_csv(DATA / "element_share.csv")[["symbol", "flow_central", "flow_share_central", "flow_share_min",
                                                  "flow_share_max", "stock_central", "stock_share_central",
                                                  "stock_share_min", "stock_share_max"]].rename(columns={
         "flow_central": "manmade_flow_t", "stock_central": "manmade_stock_t"})
-    # one USGS series covers neon, krypton and xenon together, so no per-gas country shares (as in the maps)
+    # USGS names only the United States for Ne, Kr and Xe and lumps every other producer into 'Other countries',
+    # so the largest producer is unknown (as in the maps)
     out.loc[out.symbol.isin(NO_CONCENTRATION), ["top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = None
     out = out.merge(v, on="symbol", how="left").merge(s, on="symbol", how="left")
     eng = pd.read_csv(DATA / "class_composition.csv").set_index("symbol")["Engineered materials"]

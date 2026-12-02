@@ -16,8 +16,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   roughly every 20 years, man-made mass passed it around 2020 (±6 years).
 - **By mass, man-made material is mostly rock.** Construction minerals (concrete,
   aggregates and asphalt, with a little plasterboard) are 88% of what is made each year
-  and 87% of what is in use. Bricks, tiles and glass add 5–8%. Metals are about 4%, wood
-  and paper 2%, and plastics 1%.
+  and 87% of what is in use. Bricks, tiles and glass add 5–8%. Of each year's output,
+  metals are about 4%, wood and paper 2%, and plastics 1%.
 - **So by element it is 45% oxygen.** Then come silicon at 17%, calcium at 15%, iron at
   7.1%, aluminium at 5.5% and carbon at 4.5%, by mass of what is made each year. Those
   six make up 94%, and with magnesium and sodium, 97%. What is in use is much
@@ -79,8 +79,8 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
   chemicals ($17.1bn), and Würth ($23.4bn) and Grainger ($17.9bn) in industrial supply.
 - **No company makes much of the bulk materials.** The largest steelmaker, China Baowu,
   makes 7% of the world's steel, and the largest cement maker, CNBM, has 12% of the
-  world's capacity. Concentration is highest for cobalt and the platinum-group metals:
-  CMOC mines 45% of the world's cobalt and Nornickel refines 40% of its palladium. Countries are far more
+  world's capacity. The largest single producers are in cobalt and the platinum-group
+  metals: CMOC mines 45% of the world's cobalt and Nornickel refines 40% of its palladium. Countries are far more
   concentrated than companies: China makes 54% of the world's steel, through many firms.
 
 ![A year of man-made materials, split three ways: by class, mass against value; by element, all materials against engineered materials; and metals, world output against what stockists list](figures/overview.png)
@@ -242,7 +242,9 @@ Production times a 2024 price from the same USGS data release: about $1.5 trilli
 year across 69 elements. Metals are priced as contained metal. Bulk minerals take a US
 unit value, which overstates the world average for products sold locally (marked `†`).
 Cement is not valued as calcium, because it is a processed material, and at the US
-price it would top the table on its own. Per-chain detail is in
+price it would top the table on its own. Magnesite, 6.1 of magnesium's 7.2 Mt, has no
+price here either, so calcium's and magnesium's prices per kg are over the part that is
+valued. Per-chain detail is in
 [`data/element_value_chains.csv`](data/element_value_chains.csv). Section 3b values the
 materials made from the elements instead, which comes to about $6.0 trillion a year.
 
@@ -309,7 +311,7 @@ next to every other per-element number in
   is limestone or dolomite, by the estimate in section 1a. Next come coal
   (9.1 Gt), oil (4.6 Gt), natural gas (3.1 Gt), iron ore (2.6 Gt), wood fuel (1.1 Gt) and
   industrial roundwood (1.0 Gt). Every other raw material with a world figure here is below
-  0.5 Gt. Common clay and cement limestone have no world figure.
+  0.5 Gt. Common clay and cement limestone have none.
 - **Only part of extraction becomes material.** Krausmann et al. 2018 estimate that 59%
   of extraction (52 Gt in 2015) is stock-building material. The other 41% goes mostly to
   energy, feed and food.
@@ -573,8 +575,8 @@ itemised. Every tile is in [`data/engineered_map.csv`](data/engineered_map.csv).
 | foil | <1% | 1% | 36% |
 | powder | | | 24% |
 
-Service centres sell structural shapes. Goodfellow, the one research supplier counted,
-sells mostly foil, powder, rod and wire.
+Service centres sell structural shapes. Goodfellow, the only research supplier whose forms
+could be counted, lists mostly foil, powder, rod and wire.
 
 ![Metal forms: world output against stockists' listings](figures/metal_forms_vs_listings.png)
 
@@ -692,12 +694,14 @@ What the figure shows:
   - Vale mines 11.6% of the world's iron ore.
   - Chalco makes 10.5% of its primary aluminium.
   - Freeport mines 8.3% of its copper, and Jiangxi Copper refines 8.3%.
-- **Cobalt and the platinum-group metals are the most concentrated.** CMOC mines 45% of
+- **Of the materials with a comparable share, cobalt and the platinum-group metals have
+  the largest single producers.** CMOC mines 45% of
   the world's cobalt, Nornickel refines 40% of its palladium and Anglo American Platinum
   (now Valterra) 32% of its platinum.
 - **Uranium, carbon fibre, nickel and lithium are concentrated too.** Kazatomprom mines
   21% of the world's uranium, Toray has 20% of its carbon-fibre capacity, Tsingshan makes
-  19% of its primary nickel and SQM mines 17% of its lithium. Gold and silver are not:
+  19% of its primary nickel and SQM mines 17% of its lithium, and Indorama has 17% of
+  bottle-grade PET resin capacity. Gold and silver are not:
   Newmont mines 5.8% of the world's gold and Fresnillo 6.6% of its silver.
 - **Some building products are oligopolies.** Knauf has 25% of the world's gypsum
   wallboard capacity, and the five largest makers 75%.
@@ -757,8 +761,8 @@ Independent figures that the numbers above can be checked against:
 - **What the world's aggregates are made of.** No world statistic says how much is
   limestone and how much is silicate rock. National statistics cover 9% of world tonnage,
   and China's 39% is assumed. Across the estimate's own range, 17–42% carbonate, silicon
-  is 15–20% of all man-made mass and calcium 12–18%, so the range spans the point where
-  calcium passes silicon (34%). The bounding scenarios, all silicate rock and 44%
+  is 15–20% of all man-made mass and calcium 12–18%, so the range spans 34% carbonate,
+  where calcium passes silicon. The bounding scenarios, all silicate rock and 44%
   carbonate, give silicon 14–24% and calcium 7–19%. China's split of aggregates by rock
   type would remove most of the uncertainty in section 1a.
 - **Old or thin world totals:**
@@ -836,7 +840,7 @@ quote. The scripts above only read them. The catalog counts can be rebuilt from 
 sitemaps with [`scripts/catalog_census/`](scripts/catalog_census/). The sitemaps
 themselves are not committed.
 
-Python 3.11 or later, with pandas, numpy, matplotlib and squarify. The catalog census's fetch scripts also need requests, beautifulsoup4 and lxml.
+Python 3.11 or later, with pandas, numpy, matplotlib and squarify. The catalog census scripts in `scripts/catalog_census/` also need requests, beautifulsoup4 and lxml.
 
 | File | What it holds |
 | --- | --- |
@@ -846,7 +850,7 @@ Python 3.11 or later, with pandas, numpy, matplotlib and squarify. The catalog c
 | [`data/material_flows.csv`](data/material_flows.csv), [`material_flows_resolved.csv`](data/material_flows_resolved.csv) | the yearly flow, one row per material, with source and recipe |
 | [`data/aggregates_rock_types.csv`](data/aggregates_rock_types.csv), [`aggregates_rock_types_estimate.csv`](data/aggregates_rock_types_estimate.csv) | the carbonate share of aggregates in 14 country and regional rows, each sourced or marked assumed; the weighted world estimate |
 | [`data/element_share.csv`](data/element_share.csv), [`class_composition.csv`](data/class_composition.csv), [`element_classes.csv`](data/element_classes.csv), [`aggregate_sensitivity.csv`](data/aggregate_sensitivity.csv) | element shares of the flow and the stock (both bounding scenarios and the central estimate), of each class (in `class_composition.csv`, the plain `Construction minerals` column is the carbonate-rich scenario), and each element's split across classes; the flow's shares for carbonate shares of aggregates from 0 to 70% |
-| [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows): shares of the yearly flow, the in-use stock and the engineered materials, primary production, value, largest producer, catalog counts |
+| [`data/element_facts.csv`](data/element_facts.csv) | every per-element number side by side (118 rows): shares of the yearly flow, the in-use stock and the engineered materials, primary production, value (with the tonnage that is valued), largest producer, catalog counts |
 | [`data/raw_materials.csv`](data/raw_materials.csv), [`material_classes.csv`](data/material_classes.csv) | the raw-materials ranking and the class totals |
 | [`data/material_prices.csv`](data/material_prices.csv), [`value_by_material.csv`](data/value_by_material.csv) | 2024 first-sale prices per tonne, 40 sourced rows with a low and a high; each material's tonnage, price and value |
 | [`data/recycled_content.csv`](data/recycled_content.csv) | the share of each material made from recycled feedstock, with the production and forms rows it draws on, and the two totals |

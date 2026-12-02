@@ -1176,10 +1176,11 @@ EXTRA_COVERAGE = [
     dict(vendor="McMaster-Carr", vendor_type="industrial MRO", site="mcmaster.com", urls_counted=0,
          sitemap_url="https://www.mcmaster.com/prerenderstable/sitemapindex.xml (not fetched)",
          retrieved_utc="2026-12-02T19:01:49Z",
-         note="robots.txt: 'User-agent: ClaudeBot' (and 13 other AI agents) 'Disallow: /', plus a header saying "
+         note="robots.txt: 'Disallow: /' for 13 AI crawlers, ClaudeBot among them, plus a header saying "
               "content may not be used to train or fine-tune AI; generic agents may crawl /products/ and the sitemap "
               "index (Disallow: /catalog/, /orders, search, spec search, PDFs). Not counted; 3 public landing pages "
-              "(raw materials, metals, plastics) read once each with WebFetch as a qualitative cross-check"),
+              "(raw materials, metals, plastics) read once each with WebFetch (user agent Claude-User, which falls under "
+              "the generic rules) as a qualitative cross-check"),
     dict(vendor="US Plastic Corp.", vendor_type="plastics distributor", site="usplastic.com", urls_counted=0,
          urls_in_downloaded_sitemaps=59055 + 707,
          sitemap_url="https://www.usplastic.com/sitemap.xml (+5 child sitemaps)", retrieved_utc="2026-12-02T18:44:59Z",

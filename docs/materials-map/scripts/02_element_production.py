@@ -264,7 +264,8 @@ def main() -> None:
     el.loc[el.symbol == "U", ["principal_commodity", "top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = [
         "Uranium (WNA)", us.idxmax(), round(us.max(), 4), round(us.nlargest(3).sum(), 4), round((us**2).sum(), 4),
         round((us**2).sum() + (1 - us.sum()) ** 2, 4)]
-    # Ne, Kr and Xe share one USGS rare-gas series, so a country share per gas means nothing
+    # USGS names only the United States for Ne, Kr and Xe and lumps every other producer into 'Other countries',
+    # so the largest producer is unknown (elements.NO_CONCENTRATION)
     el.loc[el.symbol.isin(NO_CONCENTRATION), ["top1_country", "top1_share", "top3_share_sum", "hhi_min", "hhi_max"]] = [
         "", np.nan, np.nan, np.nan, np.nan]
     el.to_csv(DATA / "element_production.csv", index=False)
