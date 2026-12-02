@@ -90,15 +90,21 @@ def main() -> None:
 
     av = DATA / "catalog_element_availability.csv"
     if av.exists():
-        a = pd.read_csv(av)
-        n = dict(zip(a.symbol, a.n_vendors))
-        nmax = int(a.n_vendors.max())
-        ptable({k: v for k, v in n.items() if v > 0}, title="Which elements you can buy as stock",
-               subtitle=f"Number of the surveyed catalogs (of {nmax}) listing the element itself, in any form.",
-               fmt=lambda x: f"{x:.0f}", out=str(FIG / "pt_catalog_availability.png"), log=False, vmin=0, vmax=nmax,
-               cbar_label="catalogs listing the pure element",
-               footnote="Counted from the catalogs' XML sitemaps (see catalog_notes.md).")
-
+        a = pd.read_csv(av).fillna({"vendors_pure": ""})
+        n = {r.symbol: r.n_vendors for r in a.itertuples() if r.n_vendors > 0}
+        labels = {r.symbol: r.vendors_pure for r in a.itertuples() if r.n_vendors > 0}
+        labels.update({r.symbol: "compounds" for r in a.itertuples()
+                       if r.n_vendors == 0 and r.n_research_vendors_any_form > 0})
+        ptable(n, title="Which elements you can buy in pure form",
+               subtitle=f"{len(n)} elements are sold as the element itself (foil, wire, rod, powder, targets...) by "
+                        f"at least one of three research suppliers; {sum(v == 3 for v in n.values())} by all three.",
+               fmt=lambda x: f"{x:.0f}", out=str(FIG / "pt_catalog_availability.png"), log=False, vmin=0, vmax=3,
+               labels=labels, ticks=[0, 1, 2, 3], cbar_label="research suppliers listing the pure element (of 3)",
+               footnote="AE = American Elements, GF = Goodfellow, KJL = Kurt J. Lesker (deposition materials). "
+                        "'compounds': named only in compound listings. Grey: no pure listing (oxides, chlorides and the "
+                        "like are not matched to O or Cl).\nCounted from each supplier's XML sitemap, December 2026. "
+                        "Listed is not the same as in stock: many American Elements pages are made to order. Method: "
+                        "data/catalogs/catalog_notes.md.")
 
 if __name__ == "__main__":
     main()

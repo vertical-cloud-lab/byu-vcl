@@ -20,7 +20,7 @@ from elements import ELEMENTS, position
 def ptable(values: dict[str, float], *, title: str, subtitle: str, fmt: Callable[[float], str],
            out: str, log: bool = True, vmin: float | None = None, vmax: float | None = None,
            labels: dict[str, str] | None = None, cbar_label: str = "", footnote: str = "",
-           marks: dict[str, str] | None = None) -> None:
+           marks: dict[str, str] | None = None, ticks: list[float] | None = None) -> None:
     """values: symbol -> number (missing or <=0 for log => grey cell).
     labels: optional override of the value text per symbol.
     marks:  optional short flag drawn in the cell's top-right corner (e.g. '*' = low confidence)."""
@@ -63,8 +63,9 @@ def ptable(values: dict[str, float], *, title: str, subtitle: str, fmt: Callable
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=S.BLUES), cax=cax, orientation="horizontal")
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=8, color=S.AXIS, length=3)
-    if log:
+    if log and ticks is None:
         ticks = [10 ** k for k in range(int(np.ceil(np.log10(lo))), int(np.floor(np.log10(hi))) + 1)]
+    if ticks is not None:
         cb.set_ticks(ticks)
         cb.set_ticklabels([fmt(t) for t in ticks])
     if cbar_label:

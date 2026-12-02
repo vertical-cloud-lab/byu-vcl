@@ -1,0 +1,119 @@
+symbol,n_vendors,vendors_pure,n_research_vendors_any_form,n_metal_stockists
+H,0,,1,0
+He,0,,0,0
+Li,3,AE GF KJL,4,0
+Be,2,AE GF,3,0
+B,3,AE GF KJL,4,0
+C,3,AE GF KJL,4,0
+N,0,,4,0
+O,0,,4,0
+F,0,,3,0
+Ne,0,,0,0
+Na,2,AE GF,3,0
+Mg,3,AE GF KJL,4,0
+Al,3,AE GF KJL,4,5
+Si,3,AE GF KJL,4,0
+P,0,,4,0
+S,1,AE,4,0
+Cl,0,,0,0
+Ar,0,,0,0
+K,2,AE GF,3,0
+Ca,3,AE GF KJL,4,0
+Sc,3,AE GF KJL,4,0
+Ti,3,AE GF KJL,4,0
+V,3,AE GF KJL,4,0
+Cr,3,AE GF KJL,4,0
+Mn,3,AE GF KJL,4,0
+Fe,3,AE GF KJL,4,5
+Co,3,AE GF KJL,4,0
+Ni,3,AE GF KJL,4,1
+Cu,3,AE GF KJL,4,5
+Zn,3,AE GF KJL,4,1
+Ga,2,AE GF,3,0
+Ge,2,AE GF,4,0
+As,2,AE GF,3,0
+Se,3,AE GF KJL,4,0
+Br,0,,0,0
+Kr,0,,0,0
+Rb,2,AE GF,3,0
+Sr,2,AE KJL,4,0
+Y,3,AE GF KJL,4,0
+Zr,3,AE GF KJL,4,0
+Nb,3,AE GF KJL,4,0
+Mo,3,AE GF KJL,4,0
+Tc,0,,0,0
+Ru,3,AE GF KJL,4,0
+Rh,3,AE GF KJL,4,0
+Pd,3,AE GF KJL,4,0
+Ag,3,AE GF KJL,4,0
+Cd,3,AE GF KJL,4,0
+In,3,AE GF KJL,4,0
+Sn,3,AE GF KJL,4,0
+Sb,3,AE GF KJL,4,0
+Te,3,AE GF KJL,4,0
+I,1,AE,1,0
+Xe,0,,2,0
+Cs,2,AE GF,3,0
+Ba,3,AE GF KJL,4,0
+La,3,AE GF KJL,4,0
+Ce,3,AE GF KJL,4,0
+Pr,2,AE GF,3,0
+Nd,3,AE GF KJL,4,0
+Pm,0,,0,0
+Sm,3,AE GF KJL,4,0
+Eu,2,AE GF,3,0
+Gd,3,AE GF KJL,4,0
+Tb,2,AE GF,3,0
+Dy,3,AE GF KJL,4,0
+Ho,3,AE GF KJL,4,0
+Er,3,AE GF KJL,4,0
+Tm,2,AE GF,3,0
+Yb,3,AE GF KJL,4,0
+Lu,2,AE GF,3,0
+Hf,3,AE GF KJL,4,0
+Ta,3,AE GF KJL,4,0
+W,3,AE GF KJL,4,0
+Re,3,AE GF KJL,4,0
+Os,2,AE GF,3,0
+Ir,3,AE GF KJL,4,0
+Pt,3,AE GF KJL,4,0
+Au,3,AE GF KJL,4,0
+Hg,1,AE,2,0
+Tl,1,AE,2,0
+Pb,3,AE GF KJL,4,1
+Bi,3,AE GF KJL,4,0
+Po,0,,0,0
+At,0,,0,0
+Rn,0,,0,0
+Fr,0,,0,0
+Ra,0,,0,0
+Ac,0,,0,0
+Th,1,AE,2,0
+Pa,0,,0,0
+U,0,,1,0
+Np,0,,0,0
+Pu,0,,0,0
+Am,0,,0,0
+Cm,0,,0,0
+Bk,0,,0,0
+Cf,0,,0,0
+Es,0,,0,0
+Fm,0,,0,0
+Md,0,,0,0
+No,0,,0,0
+Lr,0,,0,0
+Rf,0,,0,0
+Db,0,,0,0
+Sg,0,,0,0
+Bh,0,,0,0
+Hs,0,,0,0
+Mt,0,,0,0
+Ds,0,,0,0
+Rg,0,,0,0
+Cn,0,,0,0
+Nh,0,,0,0
+Fl,0,,0,0
+Mc,0,,0,0
+Lv,0,,0,0
+Ts,0,,0,0
+Og,0,,0,0

@@ -1,0 +1,24 @@
+seller_type,form,share_mean,share_min,share_max,n_sellers
+Metals stockists,sheet/plate,0.25571568444130494,0.19791666666666666,0.42038216560509556,5
+Metals stockists,bar,0.22456634770065476,0.1875,0.3057324840764331,5
+Metals stockists,tube/pipe,0.19072315995987205,0.12101910828025478,0.24324324324324326,5
+Metals stockists,angle/channel/beam,0.12823257756988266,0.08917197452229299,0.1891891891891892,5
+Metals stockists,rod,0.10743748058403231,0.0,0.2206896551724138,5
+Metals stockists,mesh,0.08327069569019932,0.02702702702702703,0.16666666666666666,5
+Metals stockists,wire,0.006,0.0,0.03,5
+Metals stockists,foil,0.004054054054054054,0.0,0.02027027027027027,5
+Plastics distributors,sheet/plate,0.5132315188975616,0.0,0.7401960784313726,6
+Plastics distributors,rod,0.18940385049075284,0.0,0.44171543701429533,6
+Plastics distributors,tube/pipe,0.13022447909653406,0.0023026000191883333,0.25,6
+Plastics distributors,bar,0.12381628787878789,0.0,0.7272727272727273,6
+Plastics distributors,angle/channel/beam,0.030303030303030304,0.0,0.18181818181818182,6
+Plastics distributors,foil,0.0078125,0.0,0.046875,6
+Plastics distributors,mesh,0.005208333333333333,0.0,0.03125,6
+Research supplier (Goodfellow),foil,0.363588667366212,,,1
+Research supplier (Goodfellow),powder,0.2397691500524659,,,1
+Research supplier (Goodfellow),rod,0.14270724029380902,,,1
+Research supplier (Goodfellow),wire,0.13326337880377753,,,1
+Research supplier (Goodfellow),tube/pipe,0.05036726128016789,,,1
+Research supplier (Goodfellow),sheet/plate,0.048268625393494226,,,1
+Research supplier (Goodfellow),mesh,0.012591815320041973,,,1
+Research supplier (Goodfellow),bar,0.00944386149003148,,,1
