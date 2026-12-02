@@ -130,10 +130,11 @@ def plot(t: pd.DataFrame) -> None:
 
 TITLE = "By value, metals overtake rock"
 FOOTNOTE = ("Tonnage: data/material_flows_resolved.csv. Prices (data/material_prices.csv, each row sourced, with a low and a "
-            "high): World Bank Pink Sheet (LME metals, rubber, cotton), UN Comtrade export unit values,\nEurostat PRODCOM, "
-            "FAOSTAT and USGS. Concrete, asphalt and bricks take EU prices: most are made in Asia, where they are probably "
-            "cheaper. Steel is priced as hot-rolled products, manganese and\nchromium as ferroalloys. Precious, minor and "
-            "functional elements take section 1c's element prices. Numbers: data/value_by_material.csv.")
+            "high): World Bank Pink Sheet (LME metals, rubber, cotton), UN Comtrade export unit values, China NBS market\n"
+            "prices, Eurostat PRODCOM, FAOSTAT and USGS. Concrete, asphalt and bricks take EU prices: most are made in Asia, "
+            "where they are probably cheaper. Steel, float glass and polyester take the mean of China's\nhome price and the "
+            "world export price; manganese and chromium are priced as ferroalloys. Precious, minor and functional elements "
+            "take section 1c's element prices. Numbers: data/value_by_material.csv.")
 
 if __name__ == "__main__":
     t = table()

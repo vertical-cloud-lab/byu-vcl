@@ -34,10 +34,10 @@ to a source in `data/`, and every figure is rebuilt by a script in `scripts/`.
 - **The value sits in a few elements.** Iron, gold, aluminium, copper and calcium (as
   lime) are 69% of the roughly $1.5 trillion a year that primary element production is
   worth at 2024 prices.
-- **By value, metals overtake rock.** The materials made in a year are worth about $6.2
-  trillion at 2024 prices. Construction minerals are 88% of the mass and 29% of the
-  value; metals are 4% of the mass and 40% of the value. Concrete and steel lead, at
-  $1.2–1.4 trillion each.
+- **By value, metals overtake rock.** The materials made in a year are worth about $6.0
+  trillion at 2024 prices. Construction minerals are 88% of the mass and 30% of the
+  value; metals are 4% of the mass and 38% of the value. Concrete and steel lead, at
+  $1.0–1.4 trillion each.
 - **Supply is concentrated, and mostly in China.** China is the largest producer of 41
   of the 65 elements with country data. Fourteen of those are rare earths, which share one
   country split. A single country supplies at least 70% of
@@ -318,18 +318,20 @@ Left out on purpose, to avoid counting the same mass twice:
 - lime (420 Mt), which mostly goes into steelmaking and chemicals
 - textile fibres that Plastics Europe already counts (polypropylene fibre and elastane)
 
-**By value.** At 2024 prices, the materials made in a year are worth about $6.2 trillion
-($4.6–9.4 trillion on low and high prices), or $120 a tonne on average. By value the mix
+**By value.** At 2024 prices, the materials made in a year are worth about $6.0 trillion
+($4.4–9.4 trillion on low and high prices), or $116 a tonne on average. By value the mix
 turns over:
 
 ![By value, metals overtake rock](figures/value_by_material.png)
 
-- Construction minerals are 88% of the mass but 29% of the value. Metals are 4% of the
-  mass and 40% of the value. Polymers, and wood, paper and fibres, are 1–2% of the mass
-  and 12% of the value each.
-- Concrete ($1.4 trillion) and steel ($1.2 trillion) lead, as they do by mass. But
+- Construction minerals are 88% of the mass but 30% of the value. Metals are 4% of the
+  mass and 38% of the value. Polymers, and wood, paper and fibres, are 1–2% of the mass
+  and 12–13% of the value each.
+- Concrete ($1.4 trillion) and steel ($1.0 trillion) lead, as they do by mass. But
   concrete takes an EU price ($47 a tonne, ready-mixed), and most concrete is made in
-  Asia, where it is probably cheaper. So steel may well be the larger.
+  Asia. In China, cement sells for about a third of the EU price ($41 against $128 a
+  tonne), so the world's concrete is probably worth less, and steel may well be the
+  larger.
 - Next come plastics ($585bn), paper and board ($391bn), copper ($306bn), the precious
   metals ($292bn) and aluminium ($279bn). Gold alone, 3,300 t a year, is worth $252bn,
   and the 29,000 t of gold, silver and platinum metals are worth more than the 115 Mt of
@@ -342,7 +344,9 @@ Each price is a first-sale price per tonne with its source, a low and a high, in
 
 - LME metals, rubber and cotton: World Bank Pink Sheet averages for 2024.
 - Steel, polymers, fibres, glass, tiles, refractories, castings and ferroalloys: world
-  export unit values from UN Comtrade.
+  export unit values from UN Comtrade. For steel, float glass and polyester fibre, which
+  China makes half or more of, the central is the mean of that and China's home price
+  (National Bureau of Statistics, net of VAT).
 - Concrete, asphalt and bricks: Eurostat PRODCOM, EU only. Aggregates: USGS and PRODCOM.
   Wood and paper: FAOSTAT.
 
