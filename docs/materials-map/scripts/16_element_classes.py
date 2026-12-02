@@ -1,9 +1,8 @@
 """Where each element sits: the class of material that holds its man-made mass.
 
 The transpose of class_composition.png. For each element, its mass in the yearly flow is
-split by class of material (class mass x the element's share of that class), in the mean
-of the two aggregate scenarios (04_material_flows.py), which differ only in construction
-minerals.
+split by class of material (class mass x the element's share of that class), with
+construction minerals at the central carbonate share of aggregates (04_material_flows.py).
 
 Inputs : data/class_composition.csv, data/material_classes.csv, data/element_share.csv
 Outputs: figures/element_classes.png, data/element_classes.csv
@@ -34,10 +33,9 @@ def table() -> pd.DataFrame:
     cc = pd.read_csv(DATA / "class_composition.csv").set_index("symbol")
     mass = pd.read_csv(DATA / "material_classes.csv").set_index("class").flow_mt
     es = pd.read_csv(DATA / "element_share.csv").set_index("symbol")
-    a = cc[CLASSES].mul(mass.reindex(CLASSES), axis=1)  # Mt of each element in each class, scenario A
-    b = a.copy()
-    b["Construction minerals"] = cc["Construction minerals (silicate aggregates)"] * mass["Construction minerals"]
-    m = (a + b) / 2
+    c = cc[CLASSES].copy()
+    c["Construction minerals"] = cc["Construction minerals (central)"]
+    m = c.mul(mass.reindex(CLASSES), axis=1)  # Mt of each element in each class
     out = m.div(m.sum(axis=1), axis=0).reindex(SHOW)[ORDER]
     out.insert(0, "flow_mt_central", m.sum(axis=1).reindex(SHOW))
     out.insert(1, "name", es.name.reindex(SHOW))
@@ -52,7 +50,7 @@ def plot(t: pd.DataFrame) -> None:
     fig.subplots_adjust(left=0.17, right=0.97, top=1 - 1.45 / h, bottom=0.75 / h)
     fig.text(0.015, 1 - 0.2 / h, "Where each element sits", fontsize=17, fontweight="bold", va="top")
     fig.text(0.015, 1 - 0.6 / h, "Share of each element's mass in the materials made in a year, by class of material "
-             "(mean of the two aggregate scenarios).", fontsize=10.5, color=S.INK2, va="top")
+             "(central estimate of what aggregates are made of).", fontsize=10.5, color=S.INK2, va="top")
     y = np.arange(len(t))
     left = np.zeros(len(t))
     for c in ORDER:

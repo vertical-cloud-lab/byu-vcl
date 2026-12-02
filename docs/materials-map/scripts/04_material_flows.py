@@ -15,7 +15,10 @@ So everything is computed twice and reported as a range:
   A  carbonate-rich: US crushed stone (70% limestone and dolomite) and US sand and
      gravel, in US proportions (USGS MCS 2026)
   B  silicate: all aggregates crust-like (CRC crustal abundance)
-The central value is the mean of A and B.
+The central value takes aggregates with the world's carbonate share as estimated from
+national statistics, in data/aggregates_rock_types_estimate.csv (the mean of A and B if
+that file is missing). Every share is linear in the carbonate share, so the mean of A
+and B is the same as aggregates that are 22% carbonate.
 
 Outputs: data/material_flows_resolved.csv, data/element_share.csv, data/class_composition.csv,
          data/aggregate_sensitivity.csv (element shares of the flow for carbonate shares of
@@ -64,6 +67,17 @@ METAL_OVERRIDES_MT = {  # symbol: (Mt, year, basis, source, url)
 STOCK_GT = {"Concrete": 549, "Aggregates": 386, "Bricks": 92, "Asphalt": 65, "Metals": 39,
             "Other: wood": 23 * 15 / 23, "Other: plastics": 23 * 3 / 23, "Other: glass": 23 * 3 / 23,
             "Other: paper": 23 * 2 / 23}
+
+
+X_A = 0.70 * 1500 / 2370  # scenario A's carbonate share: US crushed stone, 70% carbonate, of all US aggregates
+EST = DATA / "aggregates_rock_types_estimate.csv"
+
+
+def central_carbonate() -> float:
+    """The carbonate share of the world's aggregates used for the central value."""
+    if EST.exists():
+        return float(pd.read_csv(EST).central.iloc[0])
+    return X_A / 2
 
 
 def recipes(scenario: str, carbonate: float | None = None) -> dict[str, dict[str, float]]:
@@ -135,8 +149,9 @@ def main() -> None:
     flows.to_csv(DATA / "material_flows_resolved.csv", index=False)
 
     res = {}
-    for sc in ("A", "B"):
-        R = recipes(sc)
+    x_c = central_carbonate()
+    for sc in ("A", "B", "C"):
+        R = recipes(sc, x_c)
         res[f"flow_{sc}"] = element_table(flows, R, "mt") * 1e6  # tonnes
         # stock: the metals and "other" parts take the flow's own mix of those materials
         metals = flows[flows.level1.eq("Metals")]
@@ -162,11 +177,14 @@ def main() -> None:
             g = flows[~flows.level1.eq("Construction minerals") & ~flows.level2.isin(["Fired clay", "Ceramic tiles"])]
             s = element_table(g, R, "mt")
             comp["Engineered materials"] = s / s.sum()
-            pd.DataFrame(comp).fillna(0).rename_axis("symbol").to_csv(DATA / "class_composition.csv")
+        if sc == "C":  # construction minerals at the central carbonate share (runs after A)
+            g = flows[flows.level1.eq("Construction minerals")]
+            s = element_table(g, R, "mt")
+            comp["Construction minerals (central)"] = s / s.sum()
+    pd.DataFrame(comp).fillna(0).rename_axis("symbol").to_csv(DATA / "class_composition.csv")
 
     t = pd.DataFrame(res).fillna(0.0)
-    t["flow_central"] = (t.flow_A + t.flow_B) / 2
-    t["stock_central"] = (t.stock_A + t.stock_B) / 2
+    t = t.rename(columns={"flow_C": "flow_central", "stock_C": "stock_central"})
     for v in ("flow", "stock"):
         for c in ("A", "B", "central"):
             t[f"{v}_share_{c}"] = t[f"{v}_{c}"] / t[f"{v}_{c}"].sum()
