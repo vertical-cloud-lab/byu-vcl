@@ -322,10 +322,10 @@ production series, all converted to tonnes, with the country rows in
 - **About a quarter of the engineered materials are made from scrap or recovered
   material.** Each material's recycled share, applied to its tonnage, gives about 1.0 Gt
   of the 3.9 Gt (26%). Steel is 0.63 Gt of that and paper 0.24 Gt. Materials without a
-  usable world figure, such as wood, cast iron and natural fibres, count as none recycled.
+  usable world figure, such as wood, cast iron and cotton, count as none recycled.
 - **The shares are not all measured the same way.** Plastics count post-consumer
-  recyclate only. The metals and paper include scrap from manufacturing, and steel's
-  figure includes the mills' own scrap.
+  recyclate only. The metals and paper include scrap from manufacturing, and steel's mass
+  balance (below) includes the mills' own scrap.
 - **Across everything the economy uses, the share is 9%.** UNEP's Global Resources
   Outlook 2024 puts recycled and recovered resources at 9.5 of the 105.7 Gt consumed in
   2019, a total that includes fuels, food and feed.
@@ -335,10 +335,10 @@ production series, all converted to tonnes, with the country rows in
   - Paper: 56% of the fibre that goes into it is recovered paper (243 of 431 Mt; FAO,
     2024).
   - Aluminium: 36% (42 of 116 Mt; IAI, 2025).
-  - Steel: 33%. Nobody publishes a measured world figure. The Bureau of International
-    Recycling (BIR) estimates, from its own and worldsteel's calculations, that some
-    630 Mt of recycled steel is used in steelmaking each year, against 1,883 Mt of crude
-    steel in 2024. Two checks are consistent with it:
+  - Steel: 33%. The Bureau of International Recycling (BIR) estimates, from its own and
+    worldsteel's calculations, that some 630 Mt of recycled steel is used in steelmaking
+    each year, against 1,883 Mt of crude steel in 2024. Two checks are consistent with
+    it:
     - BIR's verified data, which it says cover about 76% of world steelmaking, give
       461 Mt of recycled steel in 1,548 Mt of crude steel (30%).
     - A mass balance gives at least 23%. Of the 1,849 Mt of crude steel made in 2025,
@@ -359,6 +359,8 @@ production series, all converted to tonnes, with the country rows in
     PET bottles, and 0.1 Mt of recycled polyamide (Textile Exchange, 2024). Plastics
     Europe's total leaves out polyester, polyamide and acrylic fibres, so none of this is
     also counted under plastics.
+  - Man-made cellulosic fibres (viscose, lyocell and the like): 1.1% from recycled
+    feedstock such as pulp from textile waste (Textile Exchange, 2024).
   - Plastics: 10% post-consumer recyclate, nearly all of it mechanically recycled (41 of
     431 Mt; Plastics Europe, 2024).
   - Aggregates: 9% recycled in the EU, the UK and EFTA (256 of 2,916 Mt; Aggregates
@@ -747,8 +749,8 @@ Independent figures that the numbers above can be checked against:
 - **Recycled content.** Steel's share rests on the Bureau of International Recycling's
   rounded estimate of 630 Mt a year; its verified data cover about 76% of world
   steelmaking. The glass share is from 2014, and recycled aggregates are shown for Europe
-  only. Wood and cast iron have no usable world figure and count as none recycled. The
-  shares also differ in what they count (section 2b).
+  only. Wood, cast iron and cotton have no usable world figure and count as none
+  recycled. The shares also differ in what they count (section 2b).
 - **Product forms:**
   - Plastics: no world split by form (film, sheet, pipe, profile) was found.
   - Steel: forms stop in 2017 (long and flat) and 2014 (detail), and there is no

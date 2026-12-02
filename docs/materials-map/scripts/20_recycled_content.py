@@ -11,8 +11,8 @@ bound) and the electric-arc-furnace share.
 The tonnage-weighted total for the engineered materials (everything but construction
 minerals, bricks and tiles) applies each share to that material's mass in
 data/material_flows_resolved.csv. Materials without a usable world figure (wood, cast
-iron, natural fibres and the rest) count as none recycled, so the total is a lower
-bound. It is written to the output with UNEP's figure for everything the economy uses.
+iron, cotton and the rest) count as none recycled, which understates the total. It is
+written to the output with UNEP's figure for everything the economy uses.
 
 Inputs : data/production.csv, data/forms.csv, data/material_flows_resolved.csv
 Outputs: data/recycled_content.csv, figures/recycled_content.png
@@ -124,6 +124,11 @@ def table() -> tuple[pd.DataFrame, dict]:
         "recycled polyester (mostly from PET bottles) plus recycled polyamide, as a share of all synthetic fibre; "
         "Plastics Europe's total, and so its recyclate, leaves out polyester, polyamide and acrylic fibres", [pr, pa_, sf],
         "Synthetic fibres (polyester, nylon, acrylic)")
+    mc, mm = (frow("Man-made cellulosic fibres, by recycled content", "Recycled feedstock (e.g. textile waste pulp)", "2024"),
+              prow("Man-made cellulosic fibres (MMCF), all", "2024", 8.4))
+    add("Man-made cellulosic fibres", "Bio-based", mt(mc), mt(mm), float(mc.share_pct) / 100, "2024", "World",
+        "man-made cellulosic fibres (viscose, lyocell and the like) made from recycled feedstock such as pulp from "
+        "textile waste", [mc, mm], "Man-made cellulosic fibres (viscose, lyocell, acetate)")
     pm, pc = prow("Plastics, mechanically recycled (post-consumer)", "2024"), prow("Plastics, chemically recycled (post-consumer)", "2024")
     pt = prow("Plastics (all polymers, Plastics Europe scope)", "2024", 430.9)
     rec = mt(pm) + mt(pc)
@@ -212,8 +217,8 @@ def main() -> None:
     k = facts
     fig.text(0.015, 0.012,
              f"¹ Shares applied to the {eng_mt / 1e3:.1f} Gt of engineered materials (everything but construction minerals, "
-             "bricks and tiles; section 1a), counting materials without a usable world figure (wood, cast iron, natural "
-             f"fibres and the rest)\nas none recycled. ² UNEP IRP Global Resources Outlook 2024: recycled and recovered "
+             "bricks and tiles; section 1a), counting materials without a usable world figure (wood, cast iron, cotton "
+             f"and the rest) as\nnone recycled. ² UNEP IRP Global Resources Outlook 2024: recycled and recovered "
              f"resources, {gro_rec:.1f} of the {gro_tot:.1f} Gt consumed. ³ Bureau of International Recycling (BIR): some "
              f"{k['steel_bir']:,.0f} Mt of recycled steel used each year, against\n{k['steel_bir_crude']:,.0f} Mt of crude "
              f"steel in 2024. BIR's verified data, for 76% of world steelmaking, give {k['steel_key'] / k['steel_key_crude']:.0%}; "
