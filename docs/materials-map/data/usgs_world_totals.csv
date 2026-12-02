@@ -1,0 +1,98 @@
+chapter,commodity,series,unit,world_total_2024,world_tonnes_2024,sum_listed_tonnes_2024,n_withheld_2024,world_total_2025,world_tonnes_2025,sum_listed_tonnes_2025,n_withheld_2025,world_total_note,n_countries_listed
+ALUMINUM,Aluminum,Smelter production,thousand metric tons,72800.0,72800000.0,72828000.0,0,74000.0,74000000.0,74210000.0,0,,12
+ANTIMONY,Antimony,Mine production,metric tons,119000.0,119000.0,118990.0,0,110000.0,110000.0,110720.0,1,"In addition to the countries listed, antimony may have been produced in other countries, but available information was inadequate to make reliable estimates of output. Does not include production in the United States.",17
+ARSENIC,Arsenic,"Production (arsenic trioxide, gross weight)",metric tons,62500.0,62500.0,62540.0,0,61000.0,61000.0,60500.0,0,Estimated. -- Includes calculated arsenic trioxide equivalent of output of elemental arsenic compounds other than arsenic trioxide; inclusion of such materials would not duplicate reported arsenic trioxide production. Chile and Mexico were estimated to be significant producers of commercial-grade arsenic trioxide but have reported no production in recent years.,7
+ASBESTOS,Asbestos,Mine production,metric tons,949000.0,949000.0,949490.0,0,960000.0,960000.0,960000.0,0,,5
+BARITE,Barite,Mine production,thousand metric tons,8000.0,8000000.0,7969000.0,1,8700.0,8700000.0,8700000.0,1,Estimated. -- Excludes U.S. production.,11
+BAUXITE AND ALUMINA,Alumina,"Alumina, refinery production",thousand metric dry tons,142000.0,142000000.0,141846000.0,0,150000.0,150000000.0,150300000.0,0,Calcined equivalent weights.,19
+BAUXITE AND ALUMINA,Bauxite,"Bauxite, mine production",thousand metric dry tons,428000.0,428000000.0,428160000.0,1,440000.0,440000000.0,440960000.0,1,Excludes U.S. production.,19
+BERYLLIUM,Beryllium,Mine production,metric tons,433.0,433.0,433.0,0,430.0,430.0,432.0,0,"In addition to the countries listed, Kazakhstan and Portugal may have produced beryl ore, but available information was inadequate to make reliable estimates of output. Other nations that produced gemstone beryl ore may also have produced some industrial beryl ore. -- Based on 4% beryllium content of bertrandite and beryl sources.",7
+BISMUTH,Bismuth,Refinery production,metric tons,16300.0,16300.0,16270.0,0,16000.0,16000.0,16280.0,0,Estimated.,8
+BORON,Boron,Production—All forms,thousand metric tons,,,3195000.0,1,,,2920000.0,1,World totals cannot be calculated because production and reserves are not reported in a consistent manner by all countries.,9
+BROMINE,Bromine,Production,metric tons,440000.0,440000.0,440000.0,1,430000.0,430000.0,433000.0,1,Estimated. -- Excludes U.S. production.,7
+CADMIUM,Cadmium,Refinery production,metric tons,22800.0,22800.0,22818.0,0,23000.0,23000.0,23160.0,0,,16
+CEMENT,Cement,Cement production,thousand metric tons,3900000.0,3900000000.0,3870000000.0,0,3800000.0,3800000000.0,3802000000.0,0,Estimated.,14
+CHROMIUM,Chromium,Mine production,thousand metric tons,49600.0,49600000.0,49610000.0,0,51000.0,51000000.0,50900000.0,0,Mine production and ore reserves are reported in gross weight.,8
+CLAYS,Clays,Mine production: bentonite,thousand metric tons,19400.0,19400000.0,19417000.0,0,20000.0,20000000.0,19490000.0,0,Data may not add to totals shown because of independent rounding. -- See Appendix C for resource and reserve definitions and information concerning data sources.,12
+CLAYS,Clays,Mine production: fuller’s earth,thousand metric tons,4430.0,4430000.0,4437000.0,0,4400.0,4400000.0,4400000.0,0,Does not include U.S. production of attapulgite. -- Data may not add to totals shown because of independent rounding. -- See Appendix C for resource and reserve definitions and information concerning data sources.,12
+CLAYS,Clays,Mine production: kaolin,thousand metric tons,49100.0,49100000.0,49085000.0,0,50000.0,50000000.0,49950000.0,0,Data may not add to totals shown because of independent rounding. -- See Appendix C for resource and reserve definitions and information concerning data sources.,12
+COBALT,Cobalt,Mine production,metric tons,302000.0,302000.0,301590.0,0,310000.0,310000.0,314600.0,0,Estimated.,12
+COPPER,Copper,Mine production,thousand metric tons,23000.0,23000000.0,22981000.0,0,23000.0,23000000.0,23013000.0,0,,17
+COPPER,Copper,Refinery production,thousand metric tons,27600.0,27600000.0,27600000.0,0,29000.0,29000000.0,28970000.0,0,,17
+DIAMOND (INDUSTRIAL),Diamond (Industrial),Mine production,million carats,38.0,7.6000000000000005,7.6000000000000005,0,38.0,7.6000000000000005,7.6000000000000005,0,,7
+DIATOMITE,Diatomite,Mine production,thousand metric tons,2530.0,2530000.0,2527000.0,0,2500.0,2500000.0,2539000.0,0,Estimated.,14
+FELDSPAR AND NEPHELINE SYENITE,Feldspar And Nepheline Syenite,Mine production,thousand metric tons,31100.0,31100000.0,31074000.0,0,31000.0,31000000.0,31100000.0,0,Estimated. -- Feldspar only.,13
+FLUORSPAR,Fluorspar,Mine production,thousand metric tons,10300.0,10300000.0,10310000.0,0,10000.0,10000000.0,10235000.0,0,Estimated.,13
+GALLIUM,Gallium,Primary production,kilograms,848000.0,848.0,848.0,0,900000.0,900.0,909.0,0,,4
+GARNET (INDUSTRIAL),Garnet (Industrial),Mine production,metric tons,734000.0,734000.0,733100.0,0,730000.0,730000.0,727900.0,0,Estimated.,7
+GEMSTONES,Gemstones,Mine production,thousands of carats,68600.0,13.72,13.7158,0,69000.0,13.8,13.812000000000003,0,Data in thousands of carats of natural diamond.,13
+GOLD,Gold,Mine production,metric tons,3280.0,3280.0,3276.0,0,3300.0,3300.0,3250.0,0,,13
+GRAPHITE (NATURAL),Graphite (Natural),Mine production,metric tons,1550000.0,1550000.0,1550686.0,0,1800000.0,1800000.0,1752880.0,0,,19
+GYPSUM,Gypsum,Mine production,thousand metric tons,162000.0,162000000.0,162300000.0,0,160000.0,160000000.0,159500000.0,0,Estimated.,19
+HELIUM AND RARE GASES,Helium,Helium Production,million cubic meters,183.0,30978.041869316985,31147.320786635653,0,190.0,32162.99429054769,31316.599703954325,0,Estimated.,8
+HELIUM AND RARE GASES,Krypton,"Rare gases production, (million liters)",million liters,112.0,396.9285684076972,395.1565658701628,0,110.0,389.84055825755974,395.1565658701628,0,Estimated .-- Source: Intelligas Consulting LLC and TECHCET CA LLC.,1
+HELIUM AND RARE GASES,Neon,"Rare gases production, (million liters)",million liters,800.0,682.7659124550645,682.7659124550645,0,800.0,682.7659124550645,691.3004863607528,0,Estimated .-- Source: Intelligas Consulting LLC and TECHCET CA LLC.,1
+HELIUM AND RARE GASES,Xenon,"Rare gases production, (million liters)",million liters,12.0,66.63209980968492,67.18736730809896,0,12.0,66.63209980968492,67.18736730809896,0,Estimated .-- Source: Intelligas Consulting LLC and TECHCET CA LLC.,1
+INDIUM,Indium,Refinery production,metric tons,1090.0,1090.0,1091.0,0,1100.0,1100.0,1091.0,0,,9
+IODINE,Iodine,Mine production,metric tons,33400.0,33400.0,33445.0,1,34000.0,34000.0,33768.0,1,Estimated. -- Excludes U.S. production.,8
+IRON AND STEEL,Iron And Steel,Pig iron,million metric tons,1280.0,1280000000.0,1244600000.0,0,1300.0,1300000000.0,1238000000.0,0,,11
+IRON AND STEEL,Iron And Steel,Raw steel,million metric tons,1880.0,1880000000.0,1815500000.0,0,1900.0,1900000000.0,1823000000.0,0,,11
+IRON AND STEEL SLAG,Iron And Steel Slag,steel slag production was estimated to be between 190 million and 290 million tons,million metric tons,,,,0,240.0,240000000.0,,0,,0
+IRON AND STEEL SLAG,Iron And Steel Slag,"world iron slag production was estimated to be between 330 million and 390 million tons,",million metric tons,,,,0,360.0,360000000.0,,0,,0
+IRON ORE,Iron Ore,Mine production: iron content,thousand metric tons,1600000.0,1600000000.0,1603540000.0,0,1600000.0,1600000000.0,1596100000.0,0,,17
+IRON ORE,Iron Ore,Mine production: usable ore,thousand metric tons,2600000.0,2600000000.0,2599400000.0,0,2600000.0,2600000000.0,2609700000.0,0,,17
+IRON OXIDE PIGMENTS,Iron Oxide Pigments,Mine production,metric tons,,,3737000.0,1,,,3846000.0,1,"Several other countries, including Austria, Azerbaijan, Brazil, China, Honduras, Iran, Kazakhstan, Lithuania, Paraguay, Russia, South Africa, Turkey, Ukraine, and the United Kingdom, may have produced iron oxide pigments, but available information was inadequate to make reliable estimates of output.",8
+KYANITE AND RELATED MINERALS,Kyanite And Related Minerals,Mine production,metric tons,,,361310.0,0,,,352500.0,0,"In addition to the countries and (or) localities listed, Brazil, China, and Iran may have produced kyanite and related materials, but  information was not available to make reliable estimates of output. -- World totals cannot be calculated because production and reserves are not reported in a consistent manner by all countries.",6
+LEAD,Lead,Mine production,thousand metric tons,4600.0,4600000.0,4600000.0,0,4500.0,4500000.0,4480000.0,0,,12
+LIME,Lime,Production,thousand metric tons,421000.0,421000000.0,421500000.0,0,420000.0,420000000.0,421600000.0,0,Only countries that produced 1 million tons or more of lime are listed separately.,22
+LITHIUM,Lithium,Mine production,metric tons,222000.0,222000.0,222970.0,1,290000.0,290000.0,288380.0,1,Estimated. -- Excludes U.S. production.,10
+MAGNESIUM COMPOUNDS,Magnesium Compounds,Mine production,thousand metric tons,21100.0,21100000.0,21125000.0,1,21000.0,21000000.0,20805000.0,1,Estimated. -- Excludes U.S. production. -- Gross weight of magnesite (magnesium carbonate) in thousand tons.,13
+MAGNESIUM METAL,Magnesium Metal,Smelter production,thousand metric tons,1080.0,1080000.0,1084000.0,0,1100.0,1100000.0,1083000.0,0,Estimated.,8
+MANGANESE,Manganese,Mine production,thousand metric tons,18700.0,18700000.0,18716000.0,0,20000.0,20000000.0,20140000.0,0,,9
+MERCURY,Mercury,Mine production,metric tons,212.0,212.0,212.0,0,210.0,210.0,212.0,0,Estimated. -- Excludes U.S. production.,7
+MICA (NATURAL),Mica (Natural),Mica (Scrap and flake): production,metric tons,376000.0,376000.0,380540.0,0,350000.0,350000.0,350500.0,0,Estimated.,10
+MICA (NATURAL),Mica (Natural),Mica (Sheet): mine production,metric tons,,,1200.0,0,,,1200.0,0,,10
+MOLYBDENUM,Molybdenum,Mine production,metric tons,256000.0,256000.0,255770.0,0,260000.0,260000.0,259900.0,0,,15
+NICKEL,Nickel,Mine production,metric tons,3710000.0,3710000.0,3705990.0,0,3900000.0,3900000.0,3885000.0,0,,9
+NIOBIUM (COLUMBIUM),Niobium (Columbium),Mine production,metric tons,112000.0,112000.0,112544.0,0,112000.0,112000.0,111630.0,0,,7
+NITROGEN (FIXED)—AMMONIA,Nitrogen (Fixed)—Ammonia,Plant production,thousand metric tons,156000.0,156000000.0,156050000.0,0,160000.0,160000000.0,156300000.0,0,,22
+PEAT,Peat,Mine production,thousand metric tons,18000.0,18000000.0,18003000.0,0,17000.0,17000000.0,17000000.0,0,,12
+PERLITE,Perlite,Production,thousand metric tons,4520.0,4520000.0,4526000.0,0,4600.0,4600000.0,4580000.0,0,Estimated. -- Data may not add to totals shown because of independent rounding.,14
+PHOSPHATE ROCK,Phosphate Rock,Mine production,thousand metric tons,239000.0,239000000.0,239218000.0,0,250000.0,250000000.0,245650000.0,0,Estimated.,24
+PLATINUM-GROUP METALS,Palladium,Mine production: palladium,kilograms,217000.0,217.0,216.87,0,190000.0,190.0,194.1,0,,5
+PLATINUM-GROUP METALS,Platinum,Mine production: platinum,kilograms,179000.0,179.0,178.97000000000003,0,170000.0,170.0,168.70000000000002,0,,5
+POTASH,Potash,Mine production,thousand metric tons,46700.0,46700000.0,46734000.0,0,49000.0,49000000.0,48700000.0,0,,12
+PUMICE AND PUMICITE,Pumice And Pumicite,Mine production,thousand metric tons,20200.0,20200000.0,20230000.0,0,20000.0,20000000.0,20040000.0,0,Estimated.,16
+RARE EARTHS,Rare Earths,Mine production,metric tons,380000.0,380000.0,384000.0,0,390000.0,390000.0,389310.0,0,Estimated.,16
+RHENIUM,Rhenium,Mine production,kilograms,79800.0,79.8,79.81,0,81000.0,81.0,81.0,0,Estimated. -- Estimated amount of rhenium recovered in association with copper and molybdenum production. Secondary rhenium production not included.,9
+SALT,Salt,Mine production,thousand metric tons,275000.0,275000000.0,274700000.0,0,270000.0,270000000.0,271100000.0,0,Estimated.,23
+SAND AND GRAVEL (CONSTRUCTION),Sand And Gravel (Construction),Mine production,million metric tons,,,880000000.0,0,,,870000000.0,0,,1
+SAND AND GRAVEL (INDUSTRIAL),Sand And Gravel (Industrial),Mine production,thousand metric tons,434000.0,434000000.0,434510000.0,0,430000.0,430000000.0,425400000.0,0,Estimated.,20
+SCANDIUM,Scandium,global production,metric tons,,,,0,80.0,80.0,,0,,0
+SELENIUM,Selenium,Refinery production,metric tons,3670.0,3670.0,3671.0,1,3800.0,3800.0,3845.0,1,"Estimated. -- Unless otherwise noted, data are for refined selenium only to the extent possible. Countries that produced selenium contained in copper ore and concentrate, copper smelter products (such as blister and anodes), copper refinery residues (such as anode slimes), and (or) other selenium-containing materials but did not recover refined selenium are excluded. -- Excludes U.S. production.",17
+SILICON,Silicon,Ferrosilicon,thousand metric tons,4570.0,4570000.0,4568000.0,1,5000.0,5000000.0,4968000.0,1,Estimated. -- Excludes U.S. production.,16
+SILICON,Silicon,Silicon metal,thousand metric tons,5500.0,5500000.0,5487000.0,1,4600.0,4600000.0,4590000.0,1,Estimated. -- Excludes U.S. production.,16
+SILVER,Silver,Mine production,metric tons,25300.0,25300.0,25342.0,0,26000.0,26000.0,25930.0,0,,14
+SODA ASH,Soda Ash,Mine production: natural,thousand metric tons,18400.0,18400000.0,18381000.0,0,19000.0,19000000.0,18578000.0,0,,5
+SODA ASH,Soda Ash,Mine production: natural and synthetic,thousand metric tons,70600.0,70600000.0,,0,71000.0,71000000.0,,0,,0
+SODA ASH,Soda Ash,Mine production: synthetic,thousand metric tons,52200.0,52200000.0,,0,52000.0,52000000.0,,0,,0
+STONE (CRUSHED),Stone (Crushed),Mine production,million metric tons,,,1500000000.0,0,,,1500000000.0,0,,1
+STONE (DIMENSION),Stone (Dimension),Mine production,thousand metric tons,,,2300000.0,0,,,2300000.0,0,,1
+STRONTIUM,Strontium,Mine production,metric tons,400000.0,400000.0,399700.0,0,450000.0,450000.0,450700.0,0,Estimated. -- Gross weight of celestite in tons.,6
+SULFUR,Sulfur,"Production, all forms",thousand metric tons,83900.0,83900000.0,83250000.0,0,84000.0,84000000.0,83870000.0,0,Estimated.,17
+TALC AND PYROPHYLLITE,Talc And Pyrophyllite,Mine production,thousand metric tons,7200.0,7200000.0,7200000.0,0,6900.0,6900000.0,6900000.0,0,Estimated.,14
+TANTALUM,Tantalum,Mine production,metric tons,2500.0,2500.0,2500.0,0,2500.0,2500.0,2485.0,0,Estimated.,12
+TELLURIUM,Tellurium,Refinery production,metric tons,981.0,981.0,981.0,1,1000.0,1000.0,1028.0,1,"Estimated. -- Unless otherwise noted, data are for refined tellurium only to the extent possible. Countries that produced tellurium contained in copper ore and concentrate, copper smelter products (such as blister and anodes), copper refinery residues (such as anode slimes), and (or) other tellurium-containing materials but did not recover refined tellurium are excluded. -- Excludes U.S. production.",9
+TIN,Tin,Mine production,metric tons,294000.0,294000.0,294750.0,0,290000.0,290000.0,291100.0,0,,15
+TITANIUM AND TITANIUM DIOXIDE,Titanium Sponge Metal,Titanium sponge metal production,metric tons,380000.0,380000.0,379300.0,1,370000.0,370000.0,366300.0,0,Estimated. -- Excludes U.S. production.,13
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: ilmenite,thousand metric tons,9210.0,9210000.0,9215000.0,0,9400.0,9400000.0,9370000.0,0,Estimated. -- United States rutile production and reserves data are included with ilmenite.,11
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: ilmenite and rutile,thousand metric tons,9680.0,9680000.0,,0,9800.0,9800000.0,,0,Estimated.,0
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: rutile,thousand metric tons,460.0,460000.0,463000.0,0,450.0,450000.0,452000.0,0,Estimated. -- United States rutile production and reserves data are included with ilmenite.,8
+TUNGSTEN,Tungsten,Mine production,metric tons,82000.0,82000.0,81610.0,0,85000.0,85000.0,85140.0,0,Estimated.,12
+VANADIUM,Vanadium,Mine production,metric tons,118000.0,118000.0,118240.0,0,110000.0,110000.0,113300.0,0,,6
+VERMICULITE,Vermiculite,Mine production,thousand metric tons,470.0,470000.0,470000.0,0,460.0,460000.0,463000.0,0,,12
+WOLLASTONITE,Wollastonite,Mine production,metric tons,858000.0,858000.0,858000.0,1,860000.0,860000.0,861000.0,1,Estimated. -- Excludes U.S. production.,5
+YTTRIUM,Yttrium,mine production of Y2O3 equivalent contained in rare-earth mineral concentrates,metric tons,,,,0,12500.0,12500.0,,0,,0
+ZEOLITES (NATURAL),Zeolites (Natural),Mine production,metric tons,1240000.0,1240000.0,1242720.0,0,1300000.0,1300000.0,1271540.0,0,,13
+ZINC,Zinc,Mine production,thousand metric tons,11900.0,11900000.0,11934000.0,0,13000.0,13000000.0,12540000.0,0,Zinc content of concentrates and direct shipping ores.,10
+ZIRCONIUM AND HAFNIUM,Zirconium,"Zirconium mineral concentrates, mine production (thousand metric tons, gross weight)",thousand metric tons,1300.0,1300000.0,1290000.0,0,1200.0,1200000.0,1243000.0,0,Estimated.,9

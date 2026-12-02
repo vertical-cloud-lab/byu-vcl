@@ -1,0 +1,181 @@
+chapter,commodity,series,year,denominator,top1_country,top1_share,top2_country,top2_share,top3_country,top3_share,top3_share_sum,other_or_unlisted_share,hhi_min,hhi_max,n_countries_listed
+ALUMINUM,Aluminum,Smelter production,2024,world total,China,0.6044,India,0.0577,Russia,0.0533,0.7154,0.0914,0.3768,0.3852,12
+ALUMINUM,Aluminum,Smelter production,2025,world total,China,0.6081,India,0.0568,Russia,0.0527,0.7176,0.0918,0.381,0.3894,12
+ANTIMONY,Antimony,Mine production,2024,world total,China,0.3361,Russia,0.3361,Tajikistan,0.1849,0.8571,0.0001,0.2644,0.2644,15
+ANTIMONY,Antimony,Mine production,2025,world total,China,0.3636,Russia,0.2909,Tajikistan,0.2,0.8545,0.0,0.2616,0.2616,15
+ARSENIC,Arsenic,"Production (arsenic trioxide, gross weight)",2024,world total,Peru,0.496,China,0.384,Morocco,0.096,0.976,0.0,0.403,0.403,6
+ARSENIC,Arsenic,"Production (arsenic trioxide, gross weight)",2025,world total,Peru,0.4918,China,0.3934,Morocco,0.082,0.9672,0.0082,0.4037,0.4038,5
+ASBESTOS,Asbestos,Mine production,2024,world total,Russia,0.3234,China,0.2634,Kazakhstan,0.2378,0.8247,0.0,0.2615,0.2615,4
+ASBESTOS,Asbestos,Mine production,2025,world total,Russia,0.3229,Kazakhstan,0.2604,China,0.2604,0.8438,0.0,0.2643,0.2643,4
+BARITE,Barite,Mine production,2024,world total,India,0.325,China,0.2625,Morocco,0.1163,0.7037,0.0464,0.1998,0.2019,10
+BARITE,Barite,Mine production,2025,world total,India,0.3448,China,0.2529,Morocco,0.1149,0.7126,0.0402,0.2075,0.2092,10
+BAUXITE AND ALUMINA,Alumina,"Alumina, refinery production",2024,world total,China,0.6021,Australia,0.1204,Brazil,0.0746,0.7972,0.01,0.3874,0.3875,19
+BAUXITE AND ALUMINA,Alumina,"Alumina, refinery production",2025,world total,China,0.62,Australia,0.1133,Brazil,0.0733,0.8067,0.0067,0.4071,0.4072,19
+BAUXITE AND ALUMINA,Bauxite,"Bauxite, mine production",2024,world total,Guinea,0.3318,Australia,0.2336,China,0.1881,0.7535,0.0178,0.2107,0.211,13
+BAUXITE AND ALUMINA,Bauxite,"Bauxite, mine production",2025,world total,Guinea,0.3409,Australia,0.2205,China,0.1977,0.7591,0.016,0.2141,0.2143,13
+BERYLLIUM,Beryllium,Mine production,2024,world total,United States,0.5312,Brazil,0.1848,China,0.1801,0.8961,0.0,0.3573,0.3573,7
+BERYLLIUM,Beryllium,Mine production,2025,world total,United States,0.5349,Brazil,0.186,China,0.1791,0.9,0.0,0.3615,0.3615,7
+BISMUTH,Bismuth,Refinery production,2024,world total,China,0.8589,"Korea, Republic of",0.0613,Japan,0.0307,0.9509,0.0018,0.7435,0.7435,7
+BISMUTH,Bismuth,Refinery production,2025,world total,China,0.875,"Korea, Republic of",0.0625,Laos,0.0312,0.9688,0.0,0.7716,0.7716,7
+BORON,Boron,Production—All forms,2024,sum of listed rows,Turkey,0.5634,Chile,0.1471,Bolivia,0.072,0.7825,0.0,0.3556,0.3556,8
+BORON,Boron,Production—All forms,2025,sum of listed rows,Turkey,0.5137,Bolivia,0.1301,Chile,0.1027,0.7466,0.0,0.3076,0.3076,8
+BROMINE,Bromine,Production,2024,world total,Israel,0.4318,Jordan,0.2545,China,0.2273,0.9136,0.0,0.3059,0.3059,6
+BROMINE,Bromine,Production,2025,world total,Israel,0.4651,Jordan,0.2558,China,0.2093,0.9302,0.0,0.3282,0.3282,6
+CADMIUM,Cadmium,Refinery production,2024,world total,China,0.3904,"Korea, Republic of",0.1886,Japan,0.0693,0.6482,0.0,0.2061,0.2061,16
+CADMIUM,Cadmium,Refinery production,2025,world total,China,0.413,"Korea, Republic of",0.187,Japan,0.0565,0.6565,0.0,0.2212,0.2212,16
+CEMENT,Cement,Cement production,2024,world total,China,0.4615,India,0.1128,Vietnam,0.0233,0.5977,0.2282,0.2292,0.2813,14
+CEMENT,Cement,Cement production,2025,world total,China,0.4474,India,0.1237,Vietnam,0.0263,0.5974,0.2258,0.2192,0.2701,14
+CHROMIUM,Chromium,Mine production,2024,world total,South Africa,0.4617,Turkey,0.1875,Kazakhstan,0.123,0.7722,0.0603,0.2714,0.2751,7
+CHROMIUM,Chromium,Mine production,2025,world total,South Africa,0.451,Turkey,0.1765,Kazakhstan,0.1373,0.7647,0.0608,0.2613,0.265,7
+CLAYS,Clays,Mine production: bentonite,2024,world total,United States,0.2057,India,0.1907,Turkey,0.1304,0.5268,0.2203,0.1149,0.1634,11
+CLAYS,Clays,Mine production: bentonite,2025,world total,United States,0.205,India,0.185,Turkey,0.125,0.515,0.2405,0.1098,0.1676,11
+CLAYS,Clays,Mine production: fuller’s earth,2024,world total,United States,0.5508,India,0.1648,Spain,0.1564,0.872,0.0411,0.3577,0.3594,7
+CLAYS,Clays,Mine production: fuller’s earth,2025,world total,United States,0.5455,India,0.1659,Spain,0.1568,0.8682,0.0432,0.3524,0.3543,7
+CLAYS,Clays,Mine production: kaolin,2024,world total,India,0.1705,China,0.1589,Uzbekistan,0.11,0.4393,0.2223,0.0917,0.1411,10
+CLAYS,Clays,Mine production: kaolin,2025,world total,India,0.168,China,0.156,Uzbekistan,0.12,0.444,0.221,0.0919,0.1407,10
+COBALT,Cobalt,Mine production,2024,world total,Congo (Kinshasa),0.7483,Indonesia,0.1159,Russia,0.0265,0.8907,0.0271,0.575,0.5758,12
+COBALT,Cobalt,Mine production,2025,world total,Congo (Kinshasa),0.7419,Indonesia,0.1419,Russia,0.0248,0.9087,0.0145,0.572,0.5722,12
+COPPER,Copper,Mine production,2024,world total,Chile,0.2396,Congo (Kinshasa),0.13,Peru,0.1191,0.4887,0.1247,0.106,0.1216,14
+COPPER,Copper,Mine production,2025,world total,Chile,0.2304,Congo (Kinshasa),0.1391,Peru,0.1174,0.487,0.1299,0.1037,0.1206,14
+COPPER,Copper,Refinery production,2024,world total,China,0.4493,Congo (Kinshasa),0.0928,Chile,0.0703,0.6123,0.0837,0.224,0.231,17
+COPPER,Copper,Refinery production,2025,world total,China,0.4828,Congo (Kinshasa),0.0966,Chile,0.0586,0.6379,0.0734,0.2532,0.2585,17
+DIAMOND (INDUSTRIAL),Diamond (Industrial),Mine production,2024,world total,Russia,0.4211,Congo (Kinshasa),0.1842,Botswana,0.1316,0.7368,0.0263,0.2528,0.2535,6
+DIAMOND (INDUSTRIAL),Diamond (Industrial),Mine production,2025,world total,Russia,0.4211,Congo (Kinshasa),0.1842,Botswana,0.1316,0.7368,0.0263,0.2528,0.2535,6
+DIATOMITE,Diatomite,Mine production,2024,world total,United States,0.285,Denmark,0.1502,France,0.0988,0.534,0.0613,0.1325,0.1362,14
+DIATOMITE,Diatomite,Mine production,2025,world total,United States,0.288,Denmark,0.152,France,0.1,0.54,0.0484,0.1357,0.1381,14
+FELDSPAR AND NEPHELINE SYENITE,Feldspar And Nepheline Syenite,Mine production,2024,world total,India,0.1929,Turkey,0.1696,Iran,0.1254,0.4879,0.1102,0.108,0.1202,13
+FELDSPAR AND NEPHELINE SYENITE,Feldspar And Nepheline Syenite,Mine production,2025,world total,India,0.1935,Turkey,0.171,Iran,0.1258,0.4903,0.1065,0.109,0.1203,13
+FLUORSPAR,Fluorspar,Mine production,2024,world total,China,0.5825,Mexico,0.1466,Mongolia,0.1388,0.868,0.0297,0.3826,0.3834,12
+FLUORSPAR,Fluorspar,Mine production,2025,world total,China,0.6,Mexico,0.15,Mongolia,0.15,0.9,0.0,0.4074,0.4074,12
+GALLIUM,Gallium,Primary production,2024,world total,China,0.9894,Russia,0.0071,Japan,0.0035,1.0,0.0,0.9789,0.9789,3
+GALLIUM,Gallium,Primary production,2025,world total,China,1.0,Russia,0.0067,Japan,0.0033,1.01,0.0,1.0001,1.0001,3
+GARNET (INDUSTRIAL),Garnet (Industrial),Mine production,2024,world total,Australia,0.4741,China,0.3406,United States,0.1011,0.9158,0.0012,0.3544,0.3544,7
+GARNET (INDUSTRIAL),Garnet (Industrial),Mine production,2025,world total,Australia,0.4795,China,0.3836,United States,0.1055,0.9685,0.0029,0.3886,0.3886,6
+GEMSTONES,Gemstones,Mine production,2024,world total,Russia,0.3047,Canada,0.1939,Botswana,0.1851,0.6837,0.005,0.2016,0.2016,12
+GEMSTONES,Gemstones,Mine production,2025,world total,Russia,0.3043,Botswana,0.1884,Canada,0.1884,0.6812,0.0038,0.2022,0.2023,12
+GOLD,Gold,Mine production,2024,world total,China,0.1149,Russia,0.0945,Australia,0.0866,0.296,0.3122,0.0461,0.1436,13
+GOLD,Gold,Mine production,2025,world total,China,0.1152,Russia,0.0939,Australia,0.0848,0.2939,0.3182,0.0455,0.1467,13
+GRAPHITE (NATURAL),Graphite (Natural),Mine production,2024,world total,China,0.8194,Madagascar,0.0548,Brazil,0.0374,0.9116,0.0,0.6771,0.6771,18
+GRAPHITE (NATURAL),Graphite (Natural),Mine production,2025,world total,China,0.7778,Madagascar,0.0444,Tanzania,0.0417,0.8639,0.0262,0.6114,0.6121,18
+GYPSUM,Gypsum,Mine production,2024,world total,United States,0.1284,Iran,0.0988,Oman,0.0864,0.3136,0.134,0.0583,0.0762,19
+GYPSUM,Gypsum,Mine production,2025,world total,United States,0.125,Iran,0.1,Oman,0.0875,0.3125,0.1281,0.0585,0.0749,19
+HELIUM AND RARE GASES,Helium,Helium Production,2024,world total,United States,0.4372,Qatar,0.3497,Russia,0.0929,0.8798,0.0,0.3273,0.3273,7
+HELIUM AND RARE GASES,Helium,Helium Production,2025,world total,United States,0.4263,Qatar,0.3316,Russia,0.0947,0.8526,0.0263,0.3055,0.3062,7
+HELIUM AND RARE GASES,Krypton,"Rare gases production, (million liters)",2024,world total,United States,0.0134,,,,,0.0134,0.9866,0.0002,0.9736,1
+HELIUM AND RARE GASES,Krypton,"Rare gases production, (million liters)",2025,world total,United States,0.0136,,,,,0.0136,0.9864,0.0002,0.9731,1
+HELIUM AND RARE GASES,Neon,"Rare gases production, (million liters)",2024,world total,United States,0.14,,,,,0.14,0.86,0.0196,0.7592,1
+HELIUM AND RARE GASES,Neon,"Rare gases production, (million liters)",2025,world total,United States,0.1375,,,,,0.1375,0.8625,0.0189,0.7628,1
+HELIUM AND RARE GASES,Xenon,"Rare gases production, (million liters)",2024,world total,United States,0.0083,,,,,0.0083,0.9917,0.0001,0.9835,1
+HELIUM AND RARE GASES,Xenon,"Rare gases production, (million liters)",2025,world total,United States,0.0083,,,,,0.0083,0.9917,0.0001,0.9835,1
+INDIUM,Indium,Refinery production,2024,world total,China,0.6972,"Korea, Republic of",0.1651,Japan,0.0596,0.922,0.0,0.519,0.519,8
+INDIUM,Indium,Refinery production,2025,world total,China,0.6909,"Korea, Republic of",0.1636,Japan,0.0591,0.9136,0.0082,0.5096,0.5097,8
+IODINE,Iodine,Mine production,2024,world total,Chile,0.6707,Japan,0.2784,Turkmenistan,0.024,0.9731,0.0,0.5284,0.5284,7
+IODINE,Iodine,Mine production,2025,world total,Chile,0.6765,Japan,0.2647,Turkmenistan,0.0235,0.9647,0.0068,0.5287,0.5287,7
+IRON AND STEEL,Iron And Steel,Pig iron,2024,world total,China,0.6656,India,0.0703,Japan,0.0477,0.7836,0.0644,0.4543,0.4584,11
+IRON AND STEEL,Iron And Steel,Pig iron,2025,world total,China,0.6385,India,0.0754,Japan,0.0454,0.7592,0.0946,0.419,0.4279,11
+IRON AND STEEL,Iron And Steel,Raw steel,2024,world total,China,0.5372,India,0.0798,Japan,0.0447,0.6617,0.1386,0.3029,0.3221,11
+IRON AND STEEL,Iron And Steel,Raw steel,2025,world total,China,0.5158,India,0.0842,United States,0.0432,0.6432,0.1616,0.2805,0.3066,11
+IRON ORE,Iron Ore,Mine production: iron content,2024,world total,Australia,0.3794,Brazil,0.1675,China,0.1144,0.6613,0.0195,0.202,0.2024,17
+IRON ORE,Iron Ore,Mine production: iron content,2025,world total,Australia,0.375,Brazil,0.1625,India,0.1187,0.6562,0.0249,0.1986,0.1992,17
+IRON ORE,Iron Ore,Mine production: usable ore,2024,world total,Australia,0.3777,Brazil,0.1646,China,0.1127,0.655,0.0236,0.1992,0.1997,17
+IRON ORE,Iron Ore,Mine production: usable ore,2025,world total,Australia,0.3769,Brazil,0.1615,India,0.1192,0.6577,0.0209,0.1996,0.2001,17
+IRON OXIDE PIGMENTS,Iron Oxide Pigments,Mine production,2024,sum of listed rows,India,0.8831,Germany,0.0739,Pakistan,0.0211,0.9781,0.0,0.7858,0.7858,7
+IRON OXIDE PIGMENTS,Iron Oxide Pigments,Mine production,2025,sum of listed rows,India,0.884,Germany,0.0728,Pakistan,0.0208,0.9776,0.0,0.7874,0.7874,7
+KYANITE AND RELATED MINERALS,Kyanite And Related Minerals,Mine production,2024,sum of listed rows,South Africa,0.3598,United States,0.2175,France,0.1661,0.7434,0.0,0.2358,0.2358,6
+KYANITE AND RELATED MINERALS,Kyanite And Related Minerals,Mine production,2025,sum of listed rows,South Africa,0.3404,United States,0.227,France,0.1702,0.7376,0.0,0.2294,0.2294,6
+LEAD,Lead,Mine production,2024,world total,China,0.4217,Australia,0.1046,United States,0.0661,0.5924,0.1083,0.2068,0.2186,12
+LEAD,Lead,Mine production,2025,world total,China,0.4222,Australia,0.1067,Peru,0.0644,0.5933,0.1156,0.2067,0.22,12
+LIME,Lime,Production,2024,world total,China,0.7363,India,0.0404,United States,0.0356,0.8124,0.0373,0.5471,0.5485,22
+LIME,Lime,Production,2025,world total,China,0.7381,India,0.0405,United States,0.0357,0.8143,0.0343,0.5498,0.5509,22
+LITHIUM,Lithium,Mine production,2024,world total,Australia,0.3725,Chile,0.2203,China,0.1865,0.7793,0.0,0.2366,0.2366,9
+LITHIUM,Lithium,Mine production,2025,world total,Australia,0.3172,China,0.2138,Chile,0.1931,0.7241,0.0056,0.2024,0.2024,9
+MAGNESIUM COMPOUNDS,Magnesium Compounds,Mine production,2024,world total,China,0.6114,Brazil,0.0877,Russia,0.0801,0.7791,0.015,0.3965,0.3967,12
+MAGNESIUM COMPOUNDS,Magnesium Compounds,Mine production,2025,world total,China,0.6048,Brazil,0.0857,Russia,0.081,0.7714,0.0255,0.3882,0.3889,12
+MAGNESIUM METAL,Magnesium Metal,Smelter production,2024,world total,China,0.8824,Russia,0.0546,Brazil,0.0185,0.9556,0.0,0.7826,0.7826,7
+MAGNESIUM METAL,Magnesium Metal,Smelter production,2025,world total,China,0.8636,Russia,0.0545,Israel,0.0182,0.9364,0.0155,0.7499,0.7501,7
+MANGANESE,Manganese,Mine production,2024,world total,South Africa,0.4005,Gabon,0.2481,Australia,0.0856,0.7342,0.0655,0.2386,0.2429,8
+MANGANESE,Manganese,Mine production,2025,world total,South Africa,0.38,Gabon,0.25,Ghana,0.1,0.73,0.058,0.228,0.2314,8
+MERCURY,Mercury,Mine production,2024,world total,China,0.9434,Kyrgyzstan,0.0236,Tajikistan,0.0189,0.9858,0.0,0.891,0.891,5
+MERCURY,Mercury,Mine production,2025,world total,China,0.9524,Kyrgyzstan,0.0238,Tajikistan,0.019,0.9952,0.0,0.9081,0.9081,5
+MICA (NATURAL),Mica (Natural),Mica (Scrap and flake): production,2024,world total,Madagascar,0.2394,China,0.2261,Finland,0.1513,0.6168,0.1049,0.1438,0.1548,10
+MICA (NATURAL),Mica (Natural),Mica (Scrap and flake): production,2025,world total,China,0.2429,Madagascar,0.2,Finland,0.1629,0.6057,0.11,0.1387,0.1508,10
+MICA (NATURAL),Mica (Natural),Mica (Sheet): mine production,2024,sum of listed rows,India,0.8333,"Korea, Republic of",0.0,Madagascar,0.0,0.8333,0.1667,0.6944,0.7222,1
+MICA (NATURAL),Mica (Natural),Mica (Sheet): mine production,2025,sum of listed rows,India,0.8333,"Korea, Republic of",0.0,Madagascar,0.0,0.8333,0.1667,0.6944,0.7222,1
+MOLYBDENUM,Molybdenum,Mine production,2024,world total,China,0.3906,Peru,0.1637,Chile,0.1504,0.7047,0.0009,0.2253,0.2253,15
+MOLYBDENUM,Molybdenum,Mine production,2025,world total,China,0.3731,Chile,0.1615,United States,0.1538,0.6885,0.0004,0.217,0.217,15
+NICKEL,Nickel,Mine production,2024,world total,Indonesia,0.6226,Philippines,0.0954,Russia,0.0553,0.7733,0.0841,0.4039,0.411,9
+NICKEL,Nickel,Mine production,2025,world total,Indonesia,0.6667,Philippines,0.0692,Russia,0.0513,0.7872,0.0782,0.4559,0.462,9
+NIOBIUM (COLUMBIUM),Niobium (Columbium),Mine production,2024,world total,Brazil,0.9286,Canada,0.0616,Congo (Kinshasa),0.0083,0.9985,0.0,0.8661,0.8661,6
+NIOBIUM (COLUMBIUM),Niobium (Columbium),Mine production,2025,world total,Brazil,0.9286,Canada,0.0536,Congo (Kinshasa),0.0087,0.9908,0.0044,0.8652,0.8652,6
+NITROGEN (FIXED)—AMMONIA,Nitrogen (Fixed)—Ammonia,Plant production,2024,world total,China,0.3141,India,0.0962,Russia,0.0962,0.5064,0.0779,0.1321,0.1382,22
+NITROGEN (FIXED)—AMMONIA,Nitrogen (Fixed)—Ammonia,Plant production,2025,world total,China,0.3063,India,0.0938,Russia,0.0938,0.4938,0.0981,0.1261,0.1358,22
+PEAT,Peat,Mine production,2024,world total,Latvia,0.15,Finland,0.1439,Russia,0.1111,0.405,0.0437,0.0992,0.1011,12
+PEAT,Peat,Mine production,2025,world total,Finland,0.1471,Canada,0.1176,Latvia,0.1176,0.3824,0.0565,0.0943,0.0975,12
+PERLITE,Perlite,Production,2024,world total,China,0.3319,Turkey,0.3009,Greece,0.1858,0.8186,0.0013,0.2461,0.2461,14
+PERLITE,Perlite,Production,2025,world total,China,0.3261,Turkey,0.3043,Greece,0.1826,0.813,0.0065,0.2432,0.2432,14
+PHOSPHATE ROCK,Phosphate Rock,Mine production,2024,world total,China,0.4393,Morocco,0.1477,United States,0.0812,0.6682,0.0023,0.2316,0.2316,24
+PHOSPHATE ROCK,Phosphate Rock,Mine production,2025,world total,China,0.44,Morocco,0.144,United States,0.08,0.664,0.0205,0.23,0.2304,24
+PLATINUM-GROUP METALS,Palladium,Mine production: palladium,2024,world total,Russia,0.4101,South Africa,0.3806,Canada,0.0783,0.8691,0.0138,0.3264,0.3265,5
+PLATINUM-GROUP METALS,Palladium,Mine production: palladium,2025,world total,Russia,0.4421,South Africa,0.3684,Canada,0.0842,0.8947,0.0,0.3456,0.3456,5
+PLATINUM-GROUP METALS,Platinum,Mine production: platinum,2024,world total,South Africa,0.7039,Russia,0.1229,Zimbabwe,0.1028,0.9296,0.0217,0.5225,0.5229,5
+PLATINUM-GROUP METALS,Platinum,Mine production: platinum,2025,world total,South Africa,0.7059,Russia,0.1176,Zimbabwe,0.1059,0.9294,0.0306,0.5243,0.5252,5
+POTASH,Potash,Mine production,2024,world total,Canada,0.3084,Russia,0.2141,China,0.1349,0.6574,0.0068,0.1802,0.1802,12
+POTASH,Potash,Mine production,2025,world total,Canada,0.3061,Russia,0.2041,China,0.1286,0.6388,0.0133,0.1764,0.1766,12
+PUMICE AND PUMICITE,Pumice And Pumicite,Mine production,2024,world total,Turkey,0.4802,Jordan,0.0545,Greece,0.05,0.5847,0.0629,0.2474,0.2514,16
+PUMICE AND PUMICITE,Pumice And Pumicite,Mine production,2025,world total,Turkey,0.485,Jordan,0.055,Greece,0.05,0.59,0.053,0.2524,0.2552,16
+RARE EARTHS,Rare Earths,Mine production,2024,world total,China,0.7105,United States,0.1197,Australia,0.0763,0.9066,0.0,0.5302,0.5302,12
+RARE EARTHS,Rare Earths,Mine production,2025,world total,China,0.6923,United States,0.1308,Australia,0.0744,0.8974,0.0032,0.5054,0.5055,12
+RHENIUM,Rhenium,Mine production,2024,world total,Chile,0.3634,China,0.2506,Poland,0.1178,0.7318,0.0,0.2327,0.2327,8
+RHENIUM,Rhenium,Mine production,2025,world total,Chile,0.3704,China,0.2469,Poland,0.1235,0.7407,0.0,0.237,0.237,8
+SALT,Salt,Mine production,2024,world total,China,0.2036,United States,0.1469,India,0.1236,0.4742,0.1065,0.0905,0.1018,23
+SALT,Salt,Mine production,2025,world total,China,0.2074,United States,0.1481,India,0.1111,0.4667,0.0996,0.0906,0.1006,23
+SAND AND GRAVEL (CONSTRUCTION),Sand And Gravel (Construction),Mine production,2024,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+SAND AND GRAVEL (CONSTRUCTION),Sand And Gravel (Construction),Mine production,2025,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+SAND AND GRAVEL (INDUSTRIAL),Sand And Gravel (Industrial),Mine production,2024,world total,United States,0.3018,China,0.2097,Netherlands,0.1567,0.6682,0.0511,0.1655,0.1681,20
+SAND AND GRAVEL (INDUSTRIAL),Sand And Gravel (Industrial),Mine production,2025,world total,United States,0.2791,China,0.214,Netherlands,0.1581,0.6512,0.0642,0.1547,0.1588,20
+SELENIUM,Selenium,Refinery production,2024,world total,China,0.4905,Japan,0.1989,Russia,0.0845,0.7738,0.0,0.2938,0.2938,16
+SELENIUM,Selenium,Refinery production,2025,world total,China,0.5263,Japan,0.1684,Russia,0.0842,0.7789,0.0,0.3189,0.3189,16
+SILICON,Silicon,Ferrosilicon,2024,world total,China,0.6783,Russia,0.0919,Brazil,0.035,0.8053,0.0267,0.4736,0.4743,13
+SILICON,Silicon,Ferrosilicon,2025,world total,China,0.7,Russia,0.084,Brazil,0.034,0.818,0.0344,0.5011,0.5023,13
+SILICON,Silicon,Silicon metal,2024,world total,China,0.8727,Brazil,0.0345,Norway,0.0255,0.9327,0.01,0.7641,0.7642,12
+SILICON,Silicon,Silicon metal,2025,world total,China,0.8696,Brazil,0.0391,Norway,0.0283,0.937,0.0122,0.7589,0.7591,12
+SILVER,Silver,Mine production,2024,world total,Mexico,0.2285,Peru,0.1387,China,0.1356,0.5028,0.0817,0.1076,0.1143,14
+SILVER,Silver,Mine production,2025,world total,Mexico,0.2423,Peru,0.1385,China,0.1308,0.5115,0.0835,0.1121,0.119,14
+SODA ASH,Soda Ash,Mine production: natural,2024,world total,United States,0.6359,Turkey,0.3315,Botswana,0.0162,0.9836,0.001,0.5147,0.5147,5
+SODA ASH,Soda Ash,Mine production: natural,2025,world total,United States,0.6316,Turkey,0.3158,Botswana,0.0153,0.9626,0.0222,0.4991,0.4995,5
+STONE (CRUSHED),Stone (Crushed),Mine production,2024,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+STONE (CRUSHED),Stone (Crushed),Mine production,2025,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+STONE (DIMENSION),Stone (Dimension),Mine production,2024,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+STONE (DIMENSION),Stone (Dimension),Mine production,2025,sum of listed rows,United States,1.0,,,,,1.0,0.0,1.0,1.0,1
+STRONTIUM,Strontium,Mine production,2024,world total,Iran,0.5,Spain,0.25,China,0.2,0.95,0.0008,0.3548,0.3548,5
+STRONTIUM,Strontium,Mine production,2025,world total,Iran,0.5556,Spain,0.2222,China,0.1778,0.9556,0.0,0.3916,0.3916,5
+SULFUR,Sulfur,"Production, all forms",2024,world total,China,0.2265,United States,0.0992,Russia,0.0882,0.4138,0.0685,0.0959,0.1006,17
+SULFUR,Sulfur,"Production, all forms",2025,world total,China,0.2262,United States,0.0964,Russia,0.0893,0.4119,0.0694,0.0954,0.1003,17
+TALC AND PYROPHYLLITE,Talc And Pyrophyllite,Mine production,2024,world total,India,0.2139,China,0.1806,Brazil,0.0901,0.4846,0.1229,0.1026,0.1177,14
+TALC AND PYROPHYLLITE,Talc And Pyrophyllite,Mine production,2025,world total,India,0.2174,China,0.1884,Brazil,0.0826,0.4884,0.1145,0.1061,0.1192,14
+TANTALUM,Tantalum,Mine production,2024,world total,Congo (Kinshasa),0.508,Nigeria,0.156,Rwanda,0.1496,0.8136,0.0,0.3141,0.3141,11
+TANTALUM,Tantalum,Mine production,2025,world total,Congo (Kinshasa),0.52,Rwanda,0.16,Nigeria,0.156,0.836,0.006,0.3279,0.328,11
+TELLURIUM,Tellurium,Refinery production,2024,world total,China,0.7645,Japan,0.0714,Russia,0.0652,0.9011,0.0,0.5972,0.5972,8
+TELLURIUM,Tellurium,Refinery production,2025,world total,China,0.8,Russia,0.067,Japan,0.061,0.928,0.0,0.6516,0.6516,8
+TIN,Tin,Mine production,2024,world total,China,0.2415,Indonesia,0.1871,Peru,0.1099,0.5384,0.0028,0.1355,0.1355,14
+TIN,Tin,Mine production,2025,world total,China,0.2448,Indonesia,0.2103,Peru,0.1138,0.569,0.0021,0.1436,0.1436,14
+TITANIUM AND TITANIUM DIOXIDE,Titanium Sponge Metal,Titanium sponge metal production,2024,world total,China,0.6737,Japan,0.15,Russia,0.0868,0.9105,0.0018,0.4877,0.4878,6
+TITANIUM AND TITANIUM DIOXIDE,Titanium Sponge Metal,Titanium sponge metal production,2025,world total,China,0.7027,Japan,0.1432,Russia,0.0676,0.9135,0.01,0.5218,0.5219,6
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: ilmenite,2024,world total,China,0.3301,Mozambique,0.2096,South Africa,0.1368,0.6764,0.0355,0.1837,0.185,11
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: ilmenite,2025,world total,China,0.3404,Mozambique,0.2021,South Africa,0.1383,0.6809,0.0277,0.1897,0.1905,11
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: rutile,2024,world total,Australia,0.4348,South Africa,0.2217,Sierra Leone,0.1739,0.8304,0.0152,0.2778,0.2781,7
+TITANIUM MINERAL CONCENTRATES,Titanium Mineral Concentrates,Mine production: rutile,2025,world total,Australia,0.4444,Sierra Leone,0.2444,South Africa,0.2222,0.9111,0.0156,0.3085,0.3087,6
+TUNGSTEN,Tungsten,Mine production,2024,world total,China,0.8171,Vietnam,0.0415,"Korea, North",0.0232,0.8817,0.0255,0.6712,0.6719,10
+TUNGSTEN,Tungsten,Mine production,2025,world total,China,0.7882,Vietnam,0.0353,Kazakhstan,0.0282,0.8518,0.0266,0.6255,0.6262,11
+VANADIUM,Vanadium,Mine production,2024,world total,China,0.7119,Russia,0.178,South Africa,0.0682,0.9581,0.0,0.545,0.545,4
+VANADIUM,Vanadium,Mine production,2025,world total,China,0.7455,Russia,0.1909,Brazil,0.0482,0.9845,0.0,0.5965,0.5965,4
+VERMICULITE,Vermiculite,Mine production,2024,world total,South Africa,0.3468,United States,0.2128,Brazil,0.1128,0.6723,0.0,0.1987,0.1987,11
+VERMICULITE,Vermiculite,Mine production,2025,world total,South Africa,0.3478,United States,0.2174,Brazil,0.1087,0.6739,0.0,0.2023,0.2023,11
+WOLLASTONITE,Wollastonite,Mine production,2024,world total,China,0.6993,India,0.134,Mexico,0.1305,0.9639,0.0128,0.5246,0.5247,4
+WOLLASTONITE,Wollastonite,Mine production,2025,world total,China,0.6977,India,0.1395,Mexico,0.1163,0.9535,0.0116,0.521,0.5211,4
+ZEOLITES (NATURAL),Zeolites (Natural),Mine production,2024,world total,Slovakia,0.2202,Georgia,0.196,China,0.121,0.5371,0.0,0.1413,0.1413,13
+ZEOLITES (NATURAL),Zeolites (Natural),Mine production,2025,world total,Slovakia,0.2154,Georgia,0.1846,"Korea, Republic of",0.1231,0.5231,0.0219,0.134,0.1344,13
+ZINC,Zinc,Mine production,2024,world total,China,0.3361,Peru,0.1067,Australia,0.0924,0.5353,0.1425,0.1504,0.1707,10
+ZINC,Zinc,Mine production,2025,world total,China,0.3154,Peru,0.1154,Australia,0.0846,0.5154,0.1892,0.1343,0.1701,10
+ZIRCONIUM AND HAFNIUM,Zirconium,"Zirconium mineral concentrates, mine production (thousand metric tons, gross weight)",2024,world total,Australia,0.3077,South Africa,0.2231,Mozambique,0.0954,0.6262,0.0623,0.1729,0.1768,9
+ZIRCONIUM AND HAFNIUM,Zirconium,"Zirconium mineral concentrates, mine production (thousand metric tons, gross weight)",2025,world total,Australia,0.3333,South Africa,0.225,Mozambique,0.1333,0.6917,0.0,0.1996,0.1996,9
