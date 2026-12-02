@@ -5,7 +5,17 @@ question through data, which behaves differently: once open, it can't be sold ag
 from; and AI has created a market for licensing closed data. The six tests were committed before any data was
 fetched ([`PREREGISTRATION.md`](PREREGISTRATION.md), [`451c55e`](https://github.com/vertical-cloud-lab/byu-vcl/commit/451c55e)).
 
-<!-- RESULTS TABLE -->
+| # | Concern | Result | Verdict |
+| --- | --- | --- | --- |
+| H12 | Popular open data is released by organizations that don't sell data | **9.9% of the likes that companies hold** on the 1,000 most-liked Hugging Face datasets sit with companies that sell data (95% CI 5.1–17.3%; 4.2–21.1% across judgment calls). For software (H7) it was 59.5% | **Stands** (bar: under 50%) |
+| H13 | AI models for science are trained on open data, by industry, and kept closed | (a) 49 of 55 models with stated data used open data only (89%); (b) 31 of those 49 had an industry developer (63%); (c) 13 of those 31 released no weights (42%) | **On the line:** (c) falls between 33% and 50% |
+| H14 | The open commons is closing to AI crawlers | **21.3% of 61 open hosts** block at least one AI training crawler, up 16.1 points since mid-2023. Preprint servers: 0 of 11 in 2023, 6 of 11 now. Subscription publishers: 70% | **Stands, narrowly.** 19.4% if the six unreachable open hosts count as not blocking, which would be on the line |
+| H15 | Opening data forgoes material AI licensing income that closed owners earn | **Median 4.4% of revenue** across 9 licensors with a company-sourced figure. 1.9% if divisions are measured against their groups; 5.4% if lines that include more than AI licensing count | **On the line.** Several licensors' AI income fell in 2025–26 |
+| H16 | Private capital in AI for science goes to closed data | Closed-data companies hold **33% of $22.1B** raised by 86 companies. 55% sits with companies that say nothing public about their data (Isomorphic Labs alone 36%); leaving those out, 73%. **None of the 86 is open;** the 11 that released some data hold 12% | **Weakened as pre-registered;** on the line without the unclear class |
+| H17 | Open data infrastructure runs on thin, mostly public budgets | **Median budget $6.2M** (16 of 24 publish one); government is the largest funder of 9 of 21 (43%). Together $427M a year, 3.7% of seven closed scholarly-data businesses' revenue | **On the line:** the median clears its bar, the government share doesn't |
+
+Every number is in [`data/results_summary.json`](data/results_summary.json), written by
+[`scripts/part4_analysis.py`](scripts/part4_analysis.py) (H13 by [`scripts/h13_epoch.py`](scripts/h13_epoch.py)).
 
 ## H12: who releases popular open data, and do they sell it?
 
@@ -76,7 +86,143 @@ materials science; 55 name their training data. Each of the 39 datasets named wa
 
 ![Science models trained on open data, by who can use the weights](figures/science_models_open_data.png)
 
-<!-- H14-H16 -->
+## H14: are open science hosts closing to AI crawlers?
+
+The 107 hosts fixed in the pre-registration, each with its robots.txt read live on 2026-12-02 and from the Wayback
+Machine near 1 June 2023, 2024 and 2025 ([`e_robots.csv`](data/e_robots.csv); every file read is in
+[`e_robots_snapshots.jsonl.gz`](data/e_robots_snapshots.jsonl.gz)). A host blocks if its robots.txt closes the whole
+site to at least one of nine AI training crawlers (GPTBot, CCBot, ClaudeBot, Google-Extended and others), matched
+by RFC 9309.
+
+| Group | Mid-2023 | Mid-2024 | Mid-2025 | December 2026 |
+| --- | ---: | ---: | ---: | ---: |
+| Subscription publishers and paid databases | 4 of 31 (13%) | 18 of 32 (56%) | 23 of 33 (70%) | 23 of 33 (70%) |
+| **Open hosts, all** | 5 of 62 (8%) | 7 of 64 (11%) | 11 of 64 (17%) | **13 of 61 (21%)** |
+| Preprint servers | 0 of 11 | 1 of 11 | 5 of 11 | 6 of 11 |
+| Open-access publishers | 1 of 13 | 1 of 14 | 3 of 14 | 3 of 14 |
+| Open data repositories and databases | 3 of 29 | 5 of 30 | 3 of 30 | 4 of 28 |
+| Open knowledge commons | 1 of 9 | 0 of 9 | 0 of 9 | 0 of 8 |
+| Commercial hubs of open content | 1 of 6 | 1 of 6 | 0 of 6 | 1 of 5 |
+
+- **21.3% of the 61 reachable open hosts block now (bar: 20%), up 16.1 points since mid-2023** among the 56 read at
+  both dates (bar: 10 points). **Verdict: stands, narrowly.** Six open hosts couldn't be read by any route, the Pi
+  included: the Materials Project's two hosts, the Crystallography Open Database, Harvard Dataverse, GBIF and
+  Project Gutenberg. Counted as not blocking, the share is 19.4%, which would be on the line. Of the 56 read at both
+  dates, nine started blocking and none stopped.
+- **The closing is in preprint servers.** Six of 11 block now; none did in mid-2023: bioRxiv, ChemRxiv, SSRN
+  (Elsevier's), OSF Preprints, Research Square (Springer Nature's) and TechRxiv (IEEE's). arXiv, medRxiv,
+  Preprints.org, engrXiv and EarthArXiv don't. bioRxiv blocks and medRxiv, run by the same nonprofit, doesn't.
+  Among open data repositories, PubChem and the UCSC Genome Browser started blocking, and Europe PMC and OQMD
+  already did. Among open-access publishers, F1000Research (Taylor & Francis's), SciPost and SciELO block. None of
+  the eight reachable knowledge commons does: Wikipedia, Wikidata, Wikimedia Commons, the Internet Archive,
+  OpenStreetMap, Common Crawl, Open Library and Our World in Data.
+- **Subscription publishers moved first and further:** 70% now, against 21% of open hosts (odds ratio 8.5, Fisher
+  p < 0.001). All 23 name AI crawlers. So do 11 of the 13 open hosts that block; SciELO and OQMD instead shut
+  every crawler they don't name out of the whole site.
+- **Against the wider web.** GPTBot is blocked by 18% of open science hosts and 64% of subscription publishers. In
+  August–September 2025 it was blocked by 10.6% of the top million websites and 34% of news sites (Bouchaud and
+  Ramaciotti 2025, from Edison's literature answer). Open science hosts block more often than the average website
+  and less often than news; paid scholarly hosts block about twice as often as news.
+- **Secondary measures.** AI answer agents (ChatGPT-User, PerplexityBot and others, which fetch a page to answer one
+  user's question) are blocked by 11% of open hosts and 36% of subscription publishers. Search engines are blocked
+  almost nowhere (one subscription publisher). Research Square and Europe PMC also carry Cloudflare's
+  `Content-Signal: ai-train=no`. Of the commercial hubs, GitHub blocks one training crawler (Bytespider); Hugging
+  Face, GitLab, Kaggle and protocols.io block none.
+- **robots.txt is a stated preference, not access.** It governs crawling of web pages. Bulk downloads and APIs, such
+  as PubChem's and Europe PMC's full downloads, are outside it, and an openly licensed text stays reusable by
+  anyone who obtains it. What H14 measures is that hosts of open science are starting to say no to AI training,
+  led by preprint servers that publishers own.
+
+![Hosts whose robots.txt blocks AI training crawlers](figures/commons_closing.png)
+
+## H15: what does closed data earn from AI?
+
+The research agent found 44 disclosures by 20 organizations from January 2023 to November 2026
+([`f_licensing.csv`](data/f_licensing.csv)), each with the quoted sentence, its source and the licensor's revenue
+for the same period. Six news publishers' figures come only from unnamed sources (News Corp's reported $250M-plus
+over five years from OpenAI, the New York Times' reported $20–25M a year from Amazon, and others). Frame F requires the company as the
+source, so they are left out. Three disclosures give no amount (HarperCollins' $5,000 per title, Bloomsbury, and
+Taylor & Francis for 2025).
+
+The test takes one figure per licensor: recognized income before a contract value, a full year before part of
+one, then the latest. It leaves out the rows that the agent flagged as duplicating another row or as covering more
+than AI licensing ([shares and flags](data/h15_licensing_shares.csv)).
+
+| Licensor | Figure | Share of revenue |
+| --- | --- | ---: |
+| Shutterstock | $104M from AI licensing in 2023 (CEO) | 11.9% |
+| Taylor & Francis | "$75m+" of data access revenue, 2024 | 8.4% of the division; 1.7% of Informa |
+| Reuters News | About $19M of transactional AI licensing, Q3 2026 | 8.2% of the segment; 1.0% of Thomson Reuters |
+| Reddit | $203M of data contracts signed in January 2024, over 2–3 years | 6.2% of 2024 revenue |
+| Getty Images | 4.4% of 2025 revenue, stated in a lender presentation | 4.4% |
+| Wiley | $49.1M of AI licensing revenue, FY2026 | 2.9% |
+| GoPro | $2M from licensing users' opt-in video, Q2 2026 | 1.9% |
+| Tempus AI | Recursion deal as amended: $118M over six years | 1.5% |
+| Dotdash Meredith | At least $16M a year from OpenAI (Adweek, from IAC's filings) | 0.9% of the segment; 0.4% of IAC |
+
+- **The median share is 4.4% (bar: 5%; weakened below 2%). Verdict: on the line.**
+- **The verdict depends on the denominator.** Three of the nine figures are for a division. Against the group that
+  owns it (Informa, Thomson Reuters, IAC) the median is 1.9%, which would weaken the concern. Other single changes:
+  counting lines that include more than AI licensing (Reddit's "other revenue", Shutterstock's whole data line,
+  CuriosityStream's library sales, Similarweb, Wikimedia Enterprise) gives 5.4% across 12 licensors, or 6.6% with
+  Tempus's two deals added together. Taking the latest figure even where it overlaps another row gives 3.4%.
+  Adding the unnamed-source figures that have a revenue figure gives 2.4%, and taking every row instead of one per
+  licensor gives 2.9%. Every deal in the primary states a term, so the three-year rule for unstated terms changes
+  nothing.
+- **Exploratory, not pre-registered: much of it was one-off, and it is shrinking.** Shutterstock's data offering fell
+  60% in the first nine months of 2026, and 91% in the third quarter. Informa calls Taylor & Francis's AI income
+  "non-recurring data access" revenue, lower in 2025 than 2024's "exceptional" level, and rebased its 2026 guidance
+  to exclude it. Tempus and Recursion cut their deal by $42M in September 2026. Wiley's AI licensing revenue was
+  $14M in the quarter to July 2026, against $29M a year earlier. Getty's share fell from 4.4% in 2025 to 3.4% for the
+  year to June 2026. Bloomsbury's agreement continued "at a lesser quantum". Reuters reported $18M in the last
+  quarter of 2023 and about $19M in the third quarter of 2026. Against the trend, Reddit's other revenue, $15M in 2023
+  before its data deals, reached $140M in 2025.
+- **The disclosed sums are modest.** The nine figures add up to $409M a year, about what the 16 open infrastructures
+  in H17 spend ($427M). Edison's literature answer counts at least $677M across the 16 of 73 publicly reported AI data
+  deals that stated an amount (Jia et al. 2026). Only three of the nine licensors hold scientific data (Wiley, Taylor
+  & Francis, Tempus); Elsevier, Springer Nature and the American Chemical Society haven't disclosed an amount.
+
+## H16: does private capital in AI for science go to closed data?
+
+Frame G: 86 private companies founded in 2012 or later that use AI or automation to discover or design molecules,
+proteins, cells, materials or chemicals, or run autonomous labs, and that announced an equity round of $30M or more
+in 2023–26 ([biology](data/g_companies_bio.csv), [physical sciences](data/g_companies_physical.csv); 75 companies
+looked at and left out, each with a reason, are in the `g_exclusions_*` files). Two agents classed each company's
+data policy (one for biology, one for the physical sciences) from its own pages, papers, GitHub and Hugging Face
+before looking up any funding. Together the 86
+raised $22.1B.
+
+| Data policy | Companies | Capital | Share of capital |
+| --- | ---: | ---: | ---: |
+| Closed: core data proprietary, nothing substantial released | 47 | $7.3B | 33% |
+| Partly open: core proprietary, at least one substantial dataset released under an open licence | 11 | $2.7B | 12% |
+| Open | 0 | $0 | 0% |
+| Unclear: no public statement either way | 28 | $12.1B | 55% |
+
+- **Closed-data companies hold 33% of the capital (bar: 75%; weakened below 50%). Verdict: weakened, as
+  pre-registered.** By count they are 47 of 86 (55%).
+- **The result turns on the companies that say nothing.** Isomorphic Labs alone raised $7.9B, including a $5B
+  Series C reported in November 2026, and is 36% of the total; it states no data asset of its own and released none.
+  Leaving the unclear class out, closed holds 73%, which is on the line. Counting it as closed, 88%. Without the three
+  largest companies (Isomorphic, Xaira, Generate:Biomedicines), 52%. Without them and the unclear class, 80%. Moving
+  every closed call flagged as a judgment call to partly open gives 14%.
+- **What doesn't depend on the classes: almost none of the capital goes to opening data.** No company is open by the
+  pre-registered rule. The 11 that released at least one dataset hold 12% of the capital, and $1.6B of their $2.7B is
+  with three whose releases are licensed for non-commercial use only: Xaira's perturbation atlases, Insilico's
+  reaction data and Deep Principle's Hessian data. The others released benchmarks or single datasets under open
+  licences, such as Tahoe Therapeutics' 100-million-cell atlas (CC0) and CuspAI's ODAC25, made with Meta (CC BY).
+- **Weights are opened more often than data.** 17 of the 86 released model weights openly, 8 of them among the 11
+  partly open companies.
+- **The edge claimed is data the company makes, not data it holds.** The quoted basis for 33 of the 47 closed
+  companies mentions generating data or calls it proprietary, for example "we generate and optimize
+  miniprotein candidates at speed and scale, and harvest massive datasets" (AI Proteins). This fits H13 and Edison's
+  literature answer: what investors are told is the moat is the loop that makes data, not a stock of it.
+- Edison Scientific, which runs the Edison platform used for the independent checks here, is in the frame (partly
+  open, for its open benchmark datasets). It was not in the audit sample.
+
+<!-- H16 AUDIT -->
+
+![Capital by data policy, AI licensing income and open-data budgets](figures/money_in_data.png)
 
 ## H17: how large, and how public, are the budgets of open data infrastructure?
 
@@ -137,6 +283,69 @@ Edison reads its own sources; the claims below are its reading of them, not chec
   blocked GPTBot and 9.5% blocked CCBot; 34% of news sites blocked GPTBot (Bouchaud and Ramaciotti 2025). Among the
   largest domains behind the C4, RefinedWeb and Dolma training sets, the share of tokens blocked by robots.txt rose
   from under 3% in mid-2023 to 20–33% by April 2024 (Longpre et al. 2024). 60% of reputable news sites blocked at
-  least one AI agent, against 9% of misinformation sites (Steinacker-Olsztyn et al. 2026). H14 sets the science
-  hosts beside these figures.
+  least one AI agent, against 9% of misinformation sites (Steinacker-Olsztyn et al. 2026). Under H14, science
+  hosts sit between the two: GPTBot is blocked by 18% of open science hosts and 64% of subscription publishers.
 - **Specialist biodata resources are fragile** (Wood et al. 2026; Imker 2025), as described under H17.
+
+## What this means for an investor
+
+1. **Open data is mostly given away by companies that sell something else** (H12). A business that sells data
+   competes with free data paid for by chip, cloud and model makers, NVIDIA above all. The data sellers that publish
+   on the Hub are mostly new vendors of AI training data showing samples.
+2. **Open data is what science models are made from, and the value goes to whoever has the compute and the team**
+   (H13 and the literature). Opening data doesn't make the opener the one who captures the value, and industry
+   models trained on open data have mostly stopped releasing their weights since 2023.
+3. **Closed data earns real but modest, lumpy AI income** (H15). The median licensor disclosed 4.4% of revenue, and
+   several saw it fall within two years. On this evidence, keeping data closed in order to license it to AI
+   developers is not a large or durable revenue line, though a few sellers did well from it.
+4. **Capital goes to companies that make their own data and say little about it** (H16). How much goes to closed
+   data as such can't be told, because the largest raisers don't say. What can be told is that almost none goes to
+   companies that open their data.
+5. **The commons is still open, but fraying at the edges** (H14, H17). Preprint servers owned by publishers are
+   closing to AI crawlers; the budgets of the infrastructures are small, partly undisclosed and partly
+   government-funded, and specialist biological databases have had funding crises.
+
+**For DAL.** Its data would be the kind that the closed companies claim as their edge: made by its own
+autonomous lab. The results point to selective disclosure, as the memo already recommends. Publish what makes the
+results credible and draws users in: the data behind each paper, benchmarks and validation sets, with a DOI. Keep
+the bulk process data that trains the lab's own models in-house for a stated embargo period. Several of the partly
+open companies work this way: Radical AI, an alloy self-driving lab, released an open benchmark, and CuspAI an open
+dataset made with Meta, while keeping their core data.
+The first round found no DAL dataset with a DOI yet; one deposit under a written embargo rule would put DAL where
+those peers are. Licensing the data to AI developers shouldn't be counted on as revenue (H15). Anything DAL builds on
+open databases, such as the Materials Project or OQMD, is a supply risk (H17), best handled by keeping copies of
+the bulk downloads their licences allow rather than relying on live access.
+
+**For the SDL-demo kit,** nothing here changes the memo's view: it is a teaching product, and its data policy matters
+little to its economics.
+
+## Deviations from the pre-registration
+
+- **H12.** Some namespaces on the Hub hold legacy datasets on behalf of their creators (ILSVRC, BookCorpus and eight
+  others). The primary classes them by the data's creators; treating them as Hugging Face's gives 9.6%.
+- **H14.** The Wayback Machine refuses clients that ask too fast, so snapshots were fetched one at a time, five seconds
+  apart, in two lanes (the runner, and the lab Pi through the SSH tunnel). Both lanes hit the session's 30-minute
+  limit on background jobs and were restarted from their cache, so no host was asked twice. Some hosts had no snapshot
+  within 60 days of a date, so the counts differ slightly by year.
+- **H15.** The pre-registration didn't say how to treat several figures from one licensor, rows that overlap or
+  include more than AI licensing, or division against group revenue. The rule of one figure per licensor and the
+  exclusion of flagged rows were set after seeing the rows. Every alternative is reported above, and the group
+  denominator changes the verdict.
+- **H16.** The pre-registration didn't anticipate that the `unclear` class would hold most of the capital; the primary
+  keeps it in the denominator, as written. The six largest companies not in the random sample were added to Edison's
+  audit after the first result, because the result turns on them.
+- **Edison's literature tasks** also returned PaperQA indexes of the papers' full text (Python pickles of 93 MB and
+  81 MB). They are not committed: see the [README](README.md).
+
+## Weak points
+
+- **H12:** likes on one hub are a proxy for popularity, and the Hub's own staff own some namespaces.
+- **H13:** Epoch's list favours famous models, 11 of 66 state no training data, and its accessibility field, used
+  as downloaded, may lag a later release of weights.
+- **H14:** 107 hosts fixed in advance, not a census. robots.txt doesn't show access through APIs, bulk downloads or
+  firewalls, and an unreachable host may be one that refuses automated clients altogether.
+- **H15:** nine licensors, only three with scientific data, and disclosure is selective: companies tend to report a
+  figure when it is good. The division-or-group choice changes the verdict.
+- **H16:** a compiled frame, not a census. Capital totals are sums of announced rounds, including headline-only
+  figures such as Isomorphic's $5B Series C, and the classes rest on what companies say in public.
+- **H17:** a frame of large, well-known infrastructures that survived, with 8 of 24 budgets unpublished.
