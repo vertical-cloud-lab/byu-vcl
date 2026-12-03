@@ -334,9 +334,6 @@ would put DAL where those peers are. Licensing the data to AI developers shouldn
 open databases, such as the Materials Project or OQMD, is a supply risk (H17), best handled by keeping copies of
 the bulk downloads their licences allow rather than relying on live access.
 
-**For the SDL-demo kit,** nothing here changes the memo's view: it is a teaching product, and its data policy matters
-little to its economics.
-
 ## Deviations from the pre-registration
 
 - **H12.** Some namespaces on the Hub hold legacy datasets on behalf of their creators (ILSVRC, BookCorpus and eight

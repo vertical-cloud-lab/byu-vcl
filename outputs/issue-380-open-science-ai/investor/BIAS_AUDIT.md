@@ -81,8 +81,8 @@ which way did the framing lean? An independent check of the same files by Edison
 
 The audit is one-sided by design, so for balance:
 
-- It said plainly that value goes "to whoever runs the service, owns the data or sells the hardware", that
-  open hardware "pays in cost and longevity, not in valuation", and that the SDL-demo kit made $2.24 a kit.
+- It said plainly that value goes "to whoever runs the service, owns the data or sells the hardware", and that
+  open hardware "pays in cost and longevity, not in valuation".
 - It disclosed the venture report's conflict of interest and the 12% exit rate.
 - It corrected its own overstatements after review, in a public fourth video.
 

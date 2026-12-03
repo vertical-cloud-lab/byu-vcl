@@ -2,7 +2,8 @@
 
 The first round (branch `claude/issue-380-20261123-2145`) asked what open science and open source are worth. This
 round asks what someone paying for them gets back, as a less-biased counterweight, with Edison as an independent
-check. Read [`INVESTOR_MEMO.md`](INVESTOR_MEMO.md) first.
+check. Read [`INVESTOR_MEMO.md`](INVESTOR_MEMO.md) first: its opening sections give the main points in plain terms,
+and what they mean for a lab that shares its work, someone starting a company, an investor and a funder.
 
 ## Reproduce
 
@@ -32,7 +33,7 @@ python3.12 -m venv /tmp/venv && /tmp/venv/bin/pip install edison-client yfinance
 
 | Path | What it is |
 | --- | --- |
-| `INVESTOR_MEMO.md` | The memo: bottom line, pre-registered results, ten ranked concerns, the case for openness, an investability checklist, DAL and the SDL kit |
+| `INVESTOR_MEMO.md` | The memo: the main points in plain terms and what they mean for a lab, a founder, an investor and a funder; then the 17 tests in detail, parts 2–4, ten ranked concerns, the case for openness, what would make an open company investable, and what it means for DAL |
 | `PREREGISTRATION.md` | Hypotheses H1–H6 and their tests, committed before any new data |
 | `BIAS_AUDIT.md` | Where the first round's framing leaned toward openness |
 | `edison/` | Every Edison job (nine neutral questions in round 1, a red team of the first round, two reviews of this memo, and the jobs of parts 2 and 4): `queries.json`, `_task_ids.json`, `<key>_answer.md`, `<key>_references.md`, `<key>_task.json` (full trajectory), and `<key>_files/` for analysis jobs. `uploads/` holds the files the red team received, `uploads_part4/` those of part 4's audits |

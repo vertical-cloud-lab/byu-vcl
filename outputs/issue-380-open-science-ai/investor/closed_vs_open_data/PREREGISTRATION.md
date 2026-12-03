@@ -14,7 +14,7 @@ and three Wayback Machine index rows for `arxiv.org/robots.txt`. No hypothesis-r
 Parts 1 to 3 asked what open *software and hardware* earn the people who pay for them. Data is a different good. It
 can't be sold twice once it is open, it is what AI models are made from, and AI has created a market for licensing
 closed data. This part asks six questions an investor would ask before backing a venture that opens its data, such
-as one built on DAL or the SDL kit, whose autonomous runs produce data as their main output.
+as one built on DAL, whose autonomous runs produce data as their main output.\*
 
 ## I am not blind
 
@@ -157,3 +157,6 @@ Where I deviate from this plan, the deviation is listed with its reason.
 Some placements are judgment calls, fixed here so they can't move later: SSRN (owned by Elsevier, free to read) is a
 preprint server; Mendeley Data (Elsevier) is an open repository; ResearchGate and Academia.edu are commercial
 platforms and sit with `closed`; JSTOR is nonprofit but sells access.
+
+\* Edited on 2026-12-03 at Sterling's request: a second example was removed from this sentence. Nothing else changed.
+The version committed before any data is at [`451c55e`](https://github.com/vertical-cloud-lab/byu-vcl/blob/451c55e/outputs/issue-380-open-science-ai/investor/closed_vs_open_data/PREREGISTRATION.md).

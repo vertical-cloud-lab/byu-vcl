@@ -44,12 +44,12 @@ and the classes were frozen before any financial figure was looked up
   the capital raised. 24 of the 38 were announced in 2025–26, and several went to AI companies that bought the team
   and the tool: Bun to Anthropic, Astral and Promptfoo to OpenAI, and Continue to Cursor. That is a new and real exit
   route, but at undisclosed prices. Announced deals count as acquisitions even before they close.
-- **For open science specifically (persona A), the private capital is thin.** In the science topics, the companies
+- **For open science specifically, from a venture investor's chair, the private capital is thin.** In the science topics, the companies
   that sell a project are small: 55 of them, 8 with $10M or more raised. Hugging Face, the largest, is a general AI
   platform rather than a science company. Opentrons, the one lab-automation company with a reported $1.8B mark,
   shows that a lab-hardware company can get there. It also shows the frame's limits: its main repository carries none
   of the 22 topic tags, so only a 12-star side repository brought it in. Companies' share of stars is higher in the
-  topics closest to DAL and the SDL kit (chemistry, materials and lab automation: 41%, with universities and
+  topics closest to DAL (chemistry, materials and lab automation: 41%, with universities and
   governments at 23%), but I chose that subset after seeing the data, so it is not a pre-registered test.
 - **The commons is mostly run on small budgets, with one large exception.** The Linux Foundation's $221M (2024)
   comes from corporate members that use the software as a complement. Most other foundations that own popular

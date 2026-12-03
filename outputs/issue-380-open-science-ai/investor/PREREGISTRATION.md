@@ -33,7 +33,7 @@ These are the reasons to distrust it, written down before looking for new eviden
 ## Investor personas
 
 - **A.** A venture investor looking at an open-source or open-science spin-out in the physical sciences, for
-  example a company built on the lab's autonomous alloy lab (DAL, #318) or on an open SDL kit.
+  example a company built on the lab's autonomous alloy lab (DAL, #318).\*
 - **B.** A public-market investor in commercial open-source software companies.
 - **C.** An institutional "investor" in the lab itself: a federal programme (DOE Genesis Mission, ONR) or an
   industry sponsor deciding whether open-by-default terms are worth funding.
@@ -74,3 +74,6 @@ Edison is asked neutral questions, phrased as an investor would ask them, withou
 (`edison/queries.json`). One analysis job then receives the first round's brief, recommendations and dataset and
 is asked to red-team them. A second analysis job will red-team this round's own memo before it is final. Edison's
 answers are kept in full and reported separately from my own conclusions, including where they disagree.
+
+\* Edited on 2026-12-03 at Sterling's request: a second example was removed from persona A. Nothing else changed.
+The version committed before any data is at [`80a45f4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/80a45f4/outputs/issue-380-open-science-ai/investor/PREREGISTRATION.md).

@@ -383,7 +383,7 @@ first cheques.
 ## Open hardware, open science, lab and science-software ventures
 
 Group U2 plus the U1 companies that part 2 found through GitHub's 22 science topics. These are the comparables for
-DAL and the SDL kit. Every venture with its funders is in
+DAL. Every venture with its funders is in
 [`data/tables/science_hardware_ventures.md`](data/tables/science_hardware_ventures.md).
 
 | Funder | Type | Ventures backed | Led a round in | Ventures (led first) |
@@ -428,7 +428,7 @@ DAL and the SDL kit. Every venture with its funders is in
 
 The 98 U2 ventures, sorted by hand into nine kinds ([`data/u2_kinds.csv`](data/u2_kinds.csv)). Shares are
 of the funder–venture links within each kind. Even within a kind, few funders recur. Lab-automation, instrument and
-lab-software companies, the closest comparables for DAL and the SDL kit, are few here, with few named funders; Opentrons,
+lab-software companies, the closest comparables for DAL, are few here, with few named funders; Opentrons,
 the best known, is in U1 because it came in through GitHub's science topics.
 
 | Kind of U2 venture | Ventures | With named funders | Funder–venture links | Venture firms | Corporate | Grants, crowd or crypto | Angels | Funders in two or more of them (ventures) |
@@ -486,7 +486,7 @@ What stands out, reading the venture table rather than the counts:
 - **DeSci draws crypto funds and a few angels.** VitaDAO, Molecule and LabDAO raised from L1 Digital, Shine, 1kx,
   Seed Club and IDTheory, from Balaji Srinivasan, and from Pfizer Ventures (VitaDAO).
 
-### Using the list for DAL or the SDL kit
+### Using the list for DAL
 
 The funders closest to an open physical-science venture are in
 [`data/tables/science_hardware_ventures.md`](data/tables/science_hardware_ventures.md), venture by venture, and in
@@ -703,7 +703,7 @@ which arm ([`data/contextual_aliases.csv`](data/contextual_aliases.csv)).
    - **U1**: all 387 companies behind the most-starred open-source projects on GitHub, from part 2. Nobody picked
      them for their funding.
    - **U2**: 98 open hardware, open science, lab and science-software ventures, picked by hand for relevance to DAL
-     and the SDL kit. PeerJ, the 98th, was added after Edison's review
+     and to open lab hardware. PeerJ, the 98th, was added after Edison's review
      ([`scripts/late_additions.py`](scripts/late_additions.py)).
    - **U3**: 156 well-known commercial open-source and open-weight AI ventures since 1998. This group
      over-represents successes.

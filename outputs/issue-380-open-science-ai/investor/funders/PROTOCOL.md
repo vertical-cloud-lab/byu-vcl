@@ -29,8 +29,8 @@ funders are in the program list below.
   `efd5a76`, before this question was asked.
 - **U2, open hardware, open science and science software.** Hand-picked: the first round's open hardware, lab and
   science companies (`../edison/inv_redteam_round1_files/ic_review/companies_analysis.csv`), plus open robotics,
-  open instruments, lab automation, open-science publishing and tools, DeSci. Chosen for relevance to DAL and the
-  SDL kit, so it is not a random sample.
+  open instruments, lab automation, open-science publishing and tools, DeSci. Chosen for relevance to DAL and to
+  open lab hardware, so it is not a random sample.\*
 - **U3, notable COSS and open-weight AI ventures not in U1.** The open-source listings from the H1 cohort
   (`../data/cohort_listings_verified.csv`), the first round's for-profit open-source companies, and well-known COSS
   exits, failures and AI labs from 1998 on. Chosen because they are known, which over-represents successes.
@@ -65,3 +65,7 @@ funds companies), because much of that money goes to projects and nonprofits rat
 Disclosure is selective: big rounds and successful companies are reported more; small angels and failed companies
 are not. U2 and U3 are hand-picked. A count of open-source deals says what an investor has done, not whether it
 made money or will do it again, and nothing here is advice to approach anyone.
+
+\* Edited on 2026-12-03 at Sterling's request: one named example in U2's description was replaced by the category it
+belongs to. Nothing else changed. The version committed before any funding data is at
+[`448c8c2`](https://github.com/vertical-cloud-lab/byu-vcl/blob/448c8c2/outputs/issue-380-open-science-ai/investor/funders/PROTOCOL.md).
