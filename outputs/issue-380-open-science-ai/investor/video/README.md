@@ -62,16 +62,17 @@ The MP4 (21 MB) is not committed. `make_video.py video` rebuilds it.
   word is spoken, estimated from where the word sits in the line, so a bar or a point appears as the narrator names
   it.
 - **Sound:** every line is brought to the same level, then the whole mix to −16.1 LUFS integrated loudness, a usual
-  level for speech, with its highest peak at −1.5 dBFS. AAC at 192 kb/s, 48 kHz.
+  level for speech. A look-ahead limiter holds the highest peak at −1.5 dBFS; it acts on a few consonant transients,
+  0.04% of samples. AAC at 192 kb/s, 48 kHz.
 
 ## Checks
 
-1. **Every number on screen is recomputed from the data.** `make_video.py facts` loads the data files of parts 1–4,
-   recomputes 108 values (medians, shares, counts, correlations, totals) and compares each with the figure
-   the video shows or says. The build stops on any mismatch. The video uses only the computed values.
+1. **The numbers are recomputed from the data.** `make_video.py facts` loads the data files of parts 1–4,
+   recomputes 108 values (medians, shares, counts, correlations, totals) and compares each with the figure the
+   video shows or says. The build stops on any mismatch, and the charts are drawn from the recomputed values.
 2. **Every number in the narration is accounted for.** A scan of the script finds each number and requires it to be
-   one of those 108 checked values, or one of a short list of figures quoted from the memo's prose, each with
-   its source:
+   one of those 108 checked values, or one of these figures quoted from the memo and the parts' write-ups, each
+   listed with its source:
 
    - years (2021–2026) and the issue number, 380
    - 80: Tailwind revenue -80% (INVESTOR_MEMO.md H4 row; evidence/ai_and_funding_evidence.md)
