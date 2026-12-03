@@ -13,6 +13,7 @@ this pass. The counter at the top right keeps the tally.
 | --- | --- |
 | [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 4 fps) |
 | [`walk_compare.mp4`](walk_compare.mp4) ([`walk_compare.py`](walk_compare.py)) | Every walk frame that has a solved camera pose, beside the model rendered from that same pose, with the model's edges drawn over the frame and the camera on the plan |
+| [`moved.jpg`](moved.jpg) ([`moved.py`](moved.py)) | What moved on 3 December, beside the walk frames that moved it: the atomizer, and the entrance cartons with the door's sweep drawn in |
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Six of them as a still: the island, the sink counter, the strip door, the whiteboard from the island, the PiPER corner, and phone A at door 154-2 |
 | [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 320 frames, both phones |
 | [`register.py`](register.py), [`landmarks.json`](landmarks.json) → [`poses.json`](poses.json) | Single-frame poses from features of known position (door frames, jambs, counter edges); the same landmarks anchor `sfm_align.py` |
@@ -139,6 +140,8 @@ is now.*
   enclosure camera, which the walk doesn't show, and the island (see the caveat on t0488_B below).
 
 ### What the walk settled
+
+![The atomizer and the entrance cartons, before and after 3 December, with the frames that place them](moved.jpg)
 
 - **The powder doser is on the prep table inside the enclosure**, on its balance, with four powder vials and its
   control board (frames t0365, t0381). That was open question 1.
@@ -344,6 +347,8 @@ python populate/sfm_models.py OUT/images SFM/N joint A:1-32,470-544+B:1-32,470-5
 python populate/sfm_models.py OUT/images SFM/E joint A:276-405+B:276-405
 python populate/selfcal.py SFM/N/sparse/0 SFM/E/sparse/1 SFM/E/sparse/2 SFM/E/sparse/0
 python populate/compare.py OUT/images                                        # compare.jpg
+git show 7d22170:docs/lab-tour/populate/plan.png > before.png
+python populate/moved.py before.png populate/plan.png OUT/images             # moved.jpg
 BOXES=boxes.json node populate/still.mjs mode=plan plan.png                  # the plan's boxes, for the next line
 FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # walk_compare.mp4 (~15 min)
 ```
