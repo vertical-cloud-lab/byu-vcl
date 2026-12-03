@@ -127,7 +127,7 @@ fx('LED strip, enclosure ceiling (1)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.
 fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.04, m='ledLight'), x=7.0 * F, y=6.9 * F, elev=3.15)
 
 # ============================================================================ 1. the atomizer enclosure
-g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), 9 ft tall, two clear strip doors',
+g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), at least 3.2 m tall, two PVC strip doors',
           cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
 add(g, 'Atomizer enclosure, 17 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
 # the rePowder, the H2D and the OT-2's blackout are built to the walk frames rather than from lab-models' STEP
