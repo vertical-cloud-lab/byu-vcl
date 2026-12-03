@@ -38,8 +38,10 @@ vertical-lab design: nothing that isn't in the room today, and no people.
 - **Interior 25.78 × 31.38 ft**, from the Facilities Revit plan ([`cb154-annotated.pdf`](../../cb154-annotated.pdf)).
   Gage's tape-measured sketch on [#31](https://github.com/vertical-cloud-lab/byu-vcl/issues/31) agrees: 310 × 378 in,
   "almost exactly 700 square feet", "useable height ≈103″".
-- **Closet CB158**, which isn't the lab, fills the page-bottom-left corner. It is drawn as a grey slab with its walls
-  cut down to the curb, so that it doesn't hide the PiPER cell behind it.
+- **Closet CB158**, which isn't the lab, fills the page-bottom-left corner. The tour ([`scene/lab.js`](scene/lab.js))
+  draws it as a grey slab with its walls cut down to the curb, so that it doesn't hide the PiPER cell behind it. The
+  populate scene draws it as a solid block labelled as a closet, which fades to an outline once the camera sets off
+  ([`populate/`](populate/README.md#the-assets)).
 - **Doors.**
   - Main entrance: page-bottom wall, from corridor 101.
   - **154-1**: page-left wall. It is kept sealed, because the room beyond is a separate lab (sgbaird,

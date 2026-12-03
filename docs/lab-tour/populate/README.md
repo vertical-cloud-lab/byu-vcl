@@ -18,12 +18,13 @@ this pass. The counter at the top right keeps the tally.
 | [`register.py`](register.py), [`landmarks.json`](landmarks.json) → [`poses.json`](poses.json) | Single-frame poses from features of known position (door frames, jambs, counter edges); the same landmarks anchor `sfm_align.py` |
 | [`posecheck.mjs`](posecheck.mjs) | Renders the finished room from any solved pose, at that phone's focal length |
 | [`phototex.py`](phototex.py) → [`tex/whiteboard_right.jpg`](tex/whiteboard_right.jpg) | The whiteboard's photo texture, rectified from three walk frames |
-| [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view |
+| [`full.png`](full.png), [`empty.png`](empty.png) | The finished room and the empty room, three-quarter view. CB158, the closet in the corner, is a solid block in the empty room and an outline in the finished one |
 | [`plan.png`](plan.png) | The finished room from above, the bigger pieces labelled, 1 m grid |
 | [`assets.png`](assets.png) | One tile for each kind of asset behind the 310 objects, with its source |
 | [`inventory.py`](inventory.py) → [`inventory.json`](inventory.json), [`inventory.csv`](inventory.csv) | Every object: name, area, plan position (m), height, the asset and its source, and the frame(s) it was read from |
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
+| [`selfcal.py`](selfcal.py) | The lens check: frees each phone's focal length in a model built with it held, and re-solves from 10% low and high |
 | [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`tex.js`](../scene/tex.js) | The scene, and its procedural, seeded textures (painted block, sealed concrete, oak, epoxy, galvanized sheet); soft shadows and ambient occlusion (`?ao=0` turns it off) |
 | [`assets_room.js`](../scene/assets_room.js), [`assets_furniture.js`](../scene/assets_furniture.js), [`assets_equipment.js`](../scene/assets_equipment.js), [`assets_clutter.js`](../scene/assets_clutter.js), [`assets.js`](../scene/assets.js) | The parametric models: built-ins, furniture, instruments, clutter, and the first set. [`asset_preview.html`](../scene/asset_preview.html) shows one module's models side by side |
 | [`gallery.html`](gallery.html), [`shoot.mjs`](shoot.mjs), [`views.mjs`](views.mjs), [`preview.mjs`](preview.mjs) | Small tools: preview GLBs side by side, screenshot a page, stills from any camera, a contact sheet of the animation |
@@ -51,7 +52,7 @@ place on each surface rather than item for item.*
 | In front of the whiteboard | 38 | 1 | Two black-top benches on open wood shelves, the second A1 mini, cartons, printed parts and everything on their shelves, the big bin, the Class D extinguisher |
 | The island | 37 | 0 | The raised wood shelf and its bench, the separate bench with the vise, what's on them and under the shelf, the blue and black cabinets, a chair, stools, the cable ramp |
 | The sink counter | 20 | 0 | Tools, tape, wipes and a phone on the counter; the chair and two bins by door 154-2 |
-| **All** | **310** | **13** | plus 18 built-ins (counters, desks, shelves, whiteboards, the shutter, signs) |
+| **All** | **310** | **13** | plus 19 built-ins (counters, desks, shelves, whiteboards, the shutter, signs, a hook rail) |
 
 ![Every kind of asset](assets.png)
 
@@ -96,6 +97,13 @@ frame lands within 1 cm in t0219_B). The other face's strip door is a 4.3 × 7 f
 hung with 8 in PVC strips at 50% overlap from a bolted bar on the inside; scuffed, they read milky blue-grey in the
 walk, and two overlapping strips hide most of what is behind them. Seen from above, or looking in from
 outside, its two free faces are cut down to 1.1 m, like the room's walls, so that the inside shows.
+
+**CB158 is a closet, not part of the lab.** The 2.6 × 4.1 m corner by the entrance is walls to the ceiling, with the
+PiPER cell on the far side of them. The animation opens with it as a solid block labelled *CB158, a closet, not part
+of the lab*; from 3.6 s, as the camera sets off, it fades over 1.6 s to a faint outline, so the PiPER cell behind it
+stays in view for the rest of the run. [`plan.png`](plan.png) and [`empty.png`](empty.png) show it solid,
+[`full.png`](full.png) as the outline. Until 3 December it was drawn as a slightly raised floor, which read as part
+of the room.
 
 ![Walk frames, the old enclosure and the new one from about the same spots](enclosure_compare.jpg)
 
@@ -151,6 +159,20 @@ is now.*
   between, where a black mesh chair and the blue two-drawer cabinet with a bag of gloves on it stand. A drawer cabinet
   sits under the vise end, the SPARC regulator box on the shelf's north end. Until 2 December the model had the vise
   bench against the shelf.
+- **The atomizer stands beside the gas cylinders, not in front of the chilled-water drops.** Along the back wall
+  the walk shows, left to right: the consumables desk, the heat exchanger, the copper and white drops, the atomizer,
+  its vacuum pump on the floor, the three cylinders, then the sink-side face (t0297_B, t0309_B, t0310_B–t0313_B,
+  t0341_B–t0349_B). With the cylinders (0.235 m across) as the ruler, the last cylinder ends 0.19 m short of that
+  face (t0309_B), the blue cabinet's right side is 0.37 m left of the first cylinder (t0310_B) and its left side
+  0.78 m right of the copper drop, counting 8 in block courses (t0349_B). That puts the atomizer's centre at
+  x 3.33 m, 1.1 m further along than before 3 December, when it came from the 1 October frame and the 14 ft
+  enclosure. The pump box is between it and the cylinders, the floor mat in front of it.
+- **The entrance cartons are beside the door, not in its swing.** t0503_B and t0505_B look along CB158's wall: the
+  small "On Dasher" carton stands 0.2 m past the balance table's end, then the Bambu carton with the ladder leaning
+  on the wall behind it, then the pile, up to an empty coat-hook rail 0.6 m from the entrance wall (t0509_B,
+  t0517_B, t0519_B). In t0497_B–t0501_B the floor in front of the entrance door is bare. The pile now stands at
+  y 7.45–8.8 m, within 0.75 m of CB158's wall, where until 3 December it reached 1.2 m out and 0.3 m from the
+  entrance wall, inside the door's swing.
 - **Between the enclosure and door 154-2 there is 0.85 m of block wall** (open question 4): t0209_B, registered to
   door 154-2's frame and jambs (2.9 px), puts the enclosure's face at x 5.15–5.20 m, so the enclosure is 17 ft long,
   not 14. The three disconnect switches hang above two small bins there (t0217, t0229, t0233).
@@ -187,6 +209,22 @@ about the layout), two frames a second: the walk, the model from the same pose, 
 the camera on the plan. It was rendered just before the last two changes, the strip curtains' colour and the
 PiPER corner's blue cabinet; [`compare.jpg`](compare.jpg) shows both as they are now.
 
+**Why 320 frames, when the walk has far more.** Each phone filmed 3:01 at 30 fps, 1920 × 1080: 5,443 frames from
+phone A and 5,439 from phone B, **10,882 in all**. Take 2 keeps one frame in ten from each phone, three a second, at
+1280 × 720: **1,088 images**. At walking pace the camera moves about 0.15 m between kept frames, so the nine in between
+add almost no new viewpoint, while every extra image adds matching time on a four-core runner. Of the 1,088, the long
+model ([below](#the-phones-intrinsics-and-how-far-the-distances-can-be-trusted)) reconstructs 691, but as one bent
+piece whose scale drifts, so it isn't used for positions. **What limits the count is the plan, not the frames**: a
+frame gets a pose in the room only if its piece of the walk can be pinned to features whose plan position is known
+(door frames, jambs, counter edges, wall corners) or shares frames with a piece that already is. 320 frames are in
+pieces pinned that way and agreeing with each other. On 3 December the entrance (114 images from both phones, the
+first and last half-minute of the walk) and the enclosure's inside (three pieces of 29, 37 and 81 images, t0291–t0402)
+were reconstructed too, at 1.0–1.2 px. They hold together and were used to read what stands where along their walls
+(the atomizer and the cartons above), but they have no landmarks of known plan position yet, so they aren't in
+`sfm_poses.json`. Pinning them (the entrance door's frame, CB158's corner, the enclosure's door frame) would roughly
+double the posed frames; taking every third video frame instead of every tenth would mainly help through the fast
+turns, where neighbouring kept frames are blurred or too far apart to match.
+
 **What they don't cover:** the inside of the enclosure (its SfM pieces, t0294–t0352, did not join any posed frame
 through the strip door), phone A's other stretches, and the entrance and run B (the OT-2, the CubXL, the PCs), which
 have none. Those areas keep the placement from the frames described above.
@@ -206,6 +244,23 @@ These come from the 691-image model, where 29,000 points tie the lenses down. Th
 which is ordinary for two units of the same model. In the short pieces (the enclosure, the white benches) both
 focal lengths came out 3–4% longer, so [`remap_fixed.py`](remap_fixed.py) re-solved every piece with the lenses
 held at the long model's values.
+
+**Freed again on stretches the long model never used, the lenses come back to the same values.** The entrance and
+enclosure pieces of 3 December were reconstructed with the lenses held at the values above. Freeing each phone's
+focal length and k1 and re-running bundle adjustment ([`selfcal.py`](selfcal.py)) gives:
+
+| Piece | Images (A + B) | Phone A f (px) | Phone B f (px) | Reprojection |
+| --- | --- | --- | --- | --- |
+| Entrance, t0001–t0544 | 45 + 69 | 1042.2 (+0.4%) | 1060.4 (+0.4%) | 1.16 px |
+| Enclosure, t0312–t0402 | 37 + 44 | 1050.0 (+1.2%) | 1065.9 (+0.9%) | 1.03 px |
+| Enclosure, t0291–t0399 | 17 + 20 | 1043.6 (+0.5%) | 1064.3 (+0.8%) | 1.02 px |
+| Enclosure, t0362–t0387 | 12 + 17 | 1044.6 (+0.6%) | 1076.5 (+2.0%) | 0.98 px |
+
+Each piece lands on the same values whether the focal lengths start 10% low or 10% high, so these are minima of the
+data, not of the starting point. All are within 2% of the long model and the larger pieces within 1.2%; at the 2–3 m
+of most measurements that is 2–4 cm. The principal point is held at the image centre and the distortion has one
+radial term (k1 ≈ 0.01–0.02, a fraction of a pixel at the edge), the usual model for phone video with the lens's own
+correction already applied; these short stretches can't pin a principal point.
 
 **The room's right angles give the same answer independently.** In a frame that shows two perpendicular
 directions converging (block courses along one wall and the edges of the next, a door frame, a bench), the two
@@ -282,6 +337,10 @@ FLOOR=1 PLANES='[{"axis":0,"value":7.858,"box":[[6.9,0.5,5.0],[8.3,2.5,7.0]]}]' 
 ANCHOR=sfm_poses.json SFM_OUT=SFM/a3 python populate/sfm_align.py SFM/J/sparse/0   # add phone A's frames
 ANCHOR=sfm_poses.json PLANES='[{"axis":0,"value":0.06,"box":[[-0.6,1.0,4.0],[0.0,2.6,5.6]]}]' \
   SFM_OUT=SFM/a4 python populate/sfm_align.py SFM/PJ/sparse/0                   # add t0412-t0471
+# the entrance and the enclosure's inside (reconstructed, not yet on the plan), and the lens check on them
+python populate/sfm_models.py OUT/images SFM/N joint A:1-32,470-544+B:1-32,470-544
+python populate/sfm_models.py OUT/images SFM/E joint A:276-405+B:276-405
+python populate/selfcal.py SFM/N/sparse/0 SFM/E/sparse/1 SFM/E/sparse/2 SFM/E/sparse/0
 python populate/compare.py OUT/images                                        # compare.jpg
 BOXES=boxes.json node populate/still.mjs mode=plan plan.png                  # the plan's boxes, for the next line
 FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # walk_compare.mp4 (~15 min)
@@ -308,7 +367,9 @@ FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # w
 - **Small objects are representative, not exact.** A carton is a box of the right size and colour; a bag is a soft
   pillow; tools lie flat. What is inside closed cabinets, drawers and cartons isn't modelled.
 - **The first 20 s and the end of the walk** (the entrance, the desk corner) solve with the rest of the walk but
-  at a different scale; their contents come from the frames and lab.js, not from measurement.
+  at a different scale; their contents come from the frames and lab.js, not from measurement. Their own model (114
+  images) isn't pinned to the plan yet. The same goes for the inside of the enclosure: the atomizer and the cartons
+  were placed by counting known sizes along the wall in single frames, good to about ±0.15 m.
 - **Only what the walk filmed is there.** The tops of the tall cabinets, the inside of the PiPER cell's far side and
   the space behind the strip doors' frames are barely in view, so anything there is missing rather than invented.
 - **Fixtures** (counters, the wall desk and its shelves, whiteboards, the shutter, dispensers) belong to the room and
