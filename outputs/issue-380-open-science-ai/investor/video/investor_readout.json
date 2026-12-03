@@ -303,5 +303,12 @@
     }
    }
   }
- ]
+ ],
+ "encoded_file_heard_back": {
+  "model": "faster-whisper small.en (int8, beam 5)",
+  "word_differences": 27,
+  "words": 1490,
+  "word_error_rate": 0.0181,
+  "md5": "7b85b3c9d48586bdc5e0951fb8647216"
+ }
 }

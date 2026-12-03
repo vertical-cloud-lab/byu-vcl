@@ -8,213 +8,255 @@
  "lines": {
   "t1": {
    "scene": "title",
-   "text": "This is a readout of the lab's investor's-eye review of open science and open source, for issue 380. It asks what someone who pays for openness gets back, and what could go wrong.",
-   "say": "This is a readout of the lab's investor's-eye review of open science and open source, for issue three eighty. It asks what someone who pays for openness gets back, and what could go wrong.",
-   "phonemes": "ðɪs ɪz ɐ ɹˈiːdaʊt ʌvðə lˈæbz ɪnvˈɛstɚzˈaɪ ɹᵻvjˈuː ʌv ˈoʊpən sˈaɪəns ænd ˈoʊpən sˈɔːɹs, fɔːɹ ˈɪʃuː θɹˈiː ˈeɪɾi. ɪɾ ˈæsks wʌt sˈʌmwʌn hˌuː pˈeɪz fɔːɹ ˈoʊpənnəs ɡˈɛts bˈæk, ænd wʌt kʊd ɡˌoʊ ɹˈɔŋ.",
-   "seconds": 11.65
+   "text": "This video looks at open science and open source from the chair of someone who pays for them: an investor, a funder or a company. What do they get back, and what could go wrong?",
+   "say": "This video looks at open science and open source from the chair of someone who pays for them: an investor, a funder or a company. What do they get back, and what could go wrong?",
+   "phonemes": "ðɪs vˈɪdɪoʊ lˈʊks æɾ ˈoʊpən sˈaɪəns ænd ˈoʊpən sˈɔːɹs fɹʌmðə tʃˈɛɹ ʌv sˈʌmwʌn hˌuː pˈeɪz fɔːɹ ðˌɛm: ɐn ɪnvˈɛstɚ, ɐ fˈʌndɚ ɔːɹ ɐ kˈʌmpəni. wˌʌt dˈuː ðeɪ ɡɛt bˈæk, ænd wʌt kʊd ɡˌoʊ ɹˈɔŋ?",
+   "seconds": 10.67
   },
   "t2": {
    "scene": "title",
-   "text": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.",
-   "say": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.",
-   "phonemes": "sˈɛvəntˌiːn tˈɛsts wɜː ɹˈɪʔn dˌaʊn bᵻfˌɔːɹ ˌɛni dˈeɪɾə wʌz kəlˈɛktᵻd, ɪn fˈɔːɹ pˈɑːɹts. ˈɛdɪsən saɪəntˈɪfɪkz ˌeɪˈaɪ ˈeɪdʒənts ɹˌiːtʃˈɛkt sˈæmpəlz ʌvðə wˈɜːk blˈaɪnd ænd ɹᵻvjˈuːd ðə dɹˈæfts.",
-   "seconds": 11.22
+   "text": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents checked samples of the work independently and reviewed the drafts.",
+   "say": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents checked samples of the work independently and reviewed the drafts.",
+   "phonemes": "sˈɛvəntˌiːn tˈɛsts wɜː ɹˈɪʔn dˌaʊn bᵻfˌɔːɹ ˌɛni dˈeɪɾə wʌz kəlˈɛktᵻd, ɪn fˈɔːɹ pˈɑːɹts. ˈɛdɪsən saɪəntˈɪfɪkz ˌeɪˈaɪ ˈeɪdʒənts tʃˈɛkt sˈæmpəlz ʌvðə wˈɜːk ˌɪndᵻpˈɛndəntli ænd ɹᵻvjˈuːd ðə dɹˈæfts.",
+   "seconds": 11.26
   },
   "t3": {
    "scene": "title",
-   "text": "The bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.",
-   "say": "The bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.",
-   "phonemes": "ðə bˈɑːɾəm lˈaɪn: ˈoʊpənnəs kæn kɹiːˈeɪt bˈoʊθ pˈʌblɪk ænd pɹˈaɪvət vˈæljuː. wˈɛðɚɹ ɪɾ ɪz ɪnvˈɛstəbəl dᵻpˈɛndz ˌɔn wʌt ðə kˈʌmpəni sˈɛlz, hˌaʊ ɪt kˈiːps sˌʌm ʌvðə vˈæljuː, ðɪ ˈɛntɹi pɹˈaɪs, ænd hˌaʊ mˈʌtʃ kˈæpɪɾəl ɪt nˈiːdz.",
-   "seconds": 12.78
+   "text": "The short answer: being open is neither a reason to invest nor a reason to stay away. What matters is what the company sells, and whether it can keep some of the value it creates.",
+   "say": "The short answer: being open is neither a reason to invest nor a reason to stay away. What matters is what the company sells, and whether it can keep some of the value it creates.",
+   "phonemes": "ðə ʃˈɔːɹt ˈænsɚ: bˌiːɪŋ ˈoʊpən ɪz nˈiːðɚɹ ɐ ɹˈiːzən tʊ ɪnvˈɛst nˈɔːɹ ɐ ɹˈiːzən tə stˈeɪ ɐwˈeɪ. wˌʌt mˈæɾɚz ɪz wʌt ðə kˈʌmpəni sˈɛlz, ænd wˈɛðɚɹ ɪt kæn kˈiːp sˌʌm ʌvðə vˈæljuː ɪt kɹiːˈeɪts.",
+   "seconds": 11.37
   },
   "a1": {
    "scene": "listings",
-   "text": "Part one starts with public markets. Fourteen companies whose core product began as open source listed between 2014 and 2022. A dollar invested at their offer prices became a median of 0.52 of what the same dollar in QQQ became. For 25 closed software peers, it was 0.84.",
-   "say": "Part one starts with public markets. Fourteen companies whose core product began as open source listed between twenty fourteen and twenty twenty-two. A dollar invested at their offer prices became a median of zero point five two of what the same dollar in Q Q Q became. For twenty-five closed software peers, it was zero point eight four.",
-   "phonemes": "pˈɑːɹt wˈʌn stˈɑːɹts wɪð pˈʌblɪk mˈɑːɹkɪts. fˈɔːɹtiːn kˈʌmpəniz hˌuːz kˈɔːɹ pɹˈɑːdʌkt bɪɡˈæn æz ˈoʊpən sˈɔːɹs lˈɪstᵻd bᵻtwˌiːn twˈɛnti fˈɔːɹtiːn ænd twˈɛnti twˈɛntitˈuː. ɐ dˈɑːlɚɹ ɪnvˈɛstᵻd æt ðɛɹ ˈɔfɚ pɹˈaɪsᵻz bɪkˌeɪm ɐ mˈiːdiːən ʌv zˈiəɹoʊ pˈɔɪnt fˈaɪv tˈuː ʌv wʌt ðə sˈeɪm dˈɑːlɚɹ ɪn kjˈuː kjˈuː kjˈuː bɪkˈeɪm. fɔːɹ twˈɛntifˈaɪv klˈoʊzd sˈɔftwɛɹ pˈɪɹz, ɪt wʌz zˈiəɹoʊ pˈɔɪnt ˈeɪt fˈɔːɹ.",
-   "seconds": 22.23
+   "text": "Part one starts with the stock market. Fourteen software companies that began as open source listed between 2014 and 2022. A dollar invested when each one listed ended up, at the median, worth 0.52 of what the same dollar in a tech-stock index fund became. For 25 closed software companies, it was 0.84.",
+   "say": "Part one starts with the stock market. Fourteen software companies that began as open source listed between twenty fourteen and twenty twenty-two. A dollar invested when each one listed ended up, at the median, worth zero point five two of what the same dollar in a tech-stock index fund became. For twenty-five closed software companies, it was zero point eight four.",
+   "phonemes": "pˈɑːɹt wˈʌn stˈɑːɹts wɪððə stˈɑːk mˈɑːɹkɪt. fˈɔːɹtiːn sˈɔftwɛɹ kˈʌmpəniz ðæt bɪɡˈæn æz ˈoʊpən sˈɔːɹs lˈɪstᵻd bᵻtwˌiːn twˈɛnti fˈɔːɹtiːn ænd twˈɛnti twˈɛntitˈuː. ɐ dˈɑːlɚɹ ɪnvˈɛstᵻd wɛn ˈiːtʃ wˈʌn lˈɪstᵻd ˈɛndᵻd ˈʌp, æt ðə mˈiːdiːən, wˈɜːθ zˈiəɹoʊ pˈɔɪnt fˈaɪv tˈuː ʌv wʌt ðə sˈeɪm dˈɑːlɚɹ ɪn ɐ tˈɛkstˈɑːk ˈɪndɛks fˈʌnd bɪkˈeɪm. fɔːɹ twˈɛntifˈaɪv klˈoʊzd sˈɔftwɛɹ kˈʌmpəniz, ɪt wʌz zˈiəɹoʊ pˈɔɪnt ˈeɪt fˈɔːɹ.",
+   "seconds": 23.17
   },
   "a2": {
    "scene": "listings",
-   "text": "The gap points the same way on every measure, but the support is weak: p-values from 0.03 to 0.20. Half the open-source listings came in the 2021 to 2022 peak, and with listing-year controls the estimate is imprecise. No premium shows up, and no penalty is established.",
-   "say": "The gap points the same way on every measure, but the support is weak: p values from zero point zero three to zero point two. Half the open-source listings came in the twenty twenty-one to twenty twenty-two peak, and with listing-year controls the estimate is imprecise. No premium shows up, and no penalty is established.",
-   "phonemes": "ðə ɡˈæp pˈɔɪnts ðə sˈeɪm wˈeɪ ˌɔn ˈɛvɹi mˈɛʒɚ, bˌʌt ðə səpˈɔːɹt ɪz wˈiːk: pˈiː vˈæljuːz fɹʌm zˈiəɹoʊ pˈɔɪnt zˈiəɹoʊ θɹˈiː tə zˈiəɹoʊ pˈɔɪnt tˈuː. hˈæf ðɪ ˈoʊpənsˈɔːɹs lˈɪstɪŋz kˈeɪm ɪnðə twˈɛnti twˈɛntiwˈʌn tə twˈɛnti twˈɛntitˈuː pˈiːk, ænd wɪð lˈɪstɪŋjˈɪɹ kəntɹˈoʊlz ðɪ ˈɛstᵻmət ɪz ˌɪmpɹɪsˈaɪs. nˈoʊ pɹˈiːmiəm ʃˈoʊz ˈʌp, ænd nˈoʊ pˈɛnəlɾi ɪz ɪstˈæblɪʃt.",
-   "seconds": 20.67
+   "text": "So the open-source companies did worse on every measure. But half of them listed at the 2021 to 2022 market peak, and the gap could be chance. What it means: there is no sign of a reward for being open, and no proof of a penalty. Judge the company, not the label.",
+   "say": "So the open-source companies did worse on every measure. But half of them listed at the twenty twenty-one to twenty twenty-two market peak, and the gap could be chance. What it means: there is no sign of a reward for being open, and no proof of a penalty. Judge the company, not the label.",
+   "phonemes": "sˌoʊ ðɪ ˈoʊpənsˈɔːɹs kˈʌmpəniz dˈɪd wˈɜːs ˌɔn ˈɛvɹi mˈɛʒɚ. bˌʌt hˈæf ʌv ðˌɛm lˈɪstᵻd æt ðə twˈɛnti twˈɛntiwˈʌn tə twˈɛnti twˈɛntitˈuː mˈɑːɹkɪt pˈiːk, ænd ðə ɡˈæp kʊd biː tʃˈæns. wˌʌt ɪt mˈiːnz: ðɛɹ ɪz nˈoʊ sˈaɪn əvɚ ɹᵻwˈɔːɹd fɔːɹ bˌiːɪŋ ˈoʊpən, ænd nˈoʊ pɹˈuːf əvə pˈɛnəlɾi. dʒˈʌdʒ ðə kˈʌmpəni, nˌɑːt ðə lˈeɪbəl.",
+   "seconds": 17.24
   },
   "b1": {
    "scene": "shocks",
-   "text": "Two shocks have hit since 2022. AI now answers the questions that used to bring people to open projects: new questions on Stack Overflow fell 99 percent from November 2022 to October 2026. Tailwind's revenue fell 80 percent while its usage hit a record.",
-   "say": "Two shocks have hit since twenty twenty-two. AI now answers the questions that used to bring people to open projects: new questions on Stack Overflow fell ninety-nine percent from November twenty twenty-two to October twenty twenty-six. Tailwind's revenue fell eighty percent while its usage hit a record.",
-   "phonemes": "tˈuː ʃˈɑːks hæv hˈɪt sˈɪns twˈɛnti twˈɛntitˈuː. ˌeɪˈaɪ nˈaʊ ˈænsɚz ðə kwˈɛstʃənz ðæt jˈuːzd tə bɹˈɪŋ pˈiːpəl tʊ ˈoʊpən pɹˈɑːdʒɛkts: nˈuː kwˈɛstʃənz ˌɔn stˈæk ˌoʊvɚflˈoʊ fˈɛl nˈaɪntinˈaɪn pɚsˈɛnt fɹʌm noʊvˈɛmbɚ twˈɛnti twˈɛntitˈuː tʊ ɑːktˈoʊbɚ twˈɛnti twˈɛntisˈɪks. tˈeɪlwɪndz ɹˈɛvənˌuː fˈɛl ˈeɪɾi pɚsˈɛnt wˌaɪl ɪts jˈuːsɪdʒ hˈɪt ɐ ɹˈɛkɚd.",
-   "seconds": 19.33
+   "text": "Two things have changed since 2022. AI now answers the questions people used to ask in public, which is how many open projects found their users. New questions on Stack Overflow fell 99 percent from November 2022 to October 2026. Tailwind, a popular open-source toolkit, saw its revenue fall about 80 percent while its use hit a record.",
+   "say": "Two things have changed since twenty twenty-two. AI now answers the questions people used to ask in public, which is how many open projects found their users. New questions on Stack Overflow fell ninety-nine percent from November twenty twenty-two to October twenty twenty-six. Tailwind, a popular open-source toolkit, saw its revenue fall about eighty percent while its use hit a record.",
+   "phonemes": "tˈuː θˈɪŋz hæv tʃˈeɪndʒd sˈɪns twˈɛnti twˈɛntitˈuː. ˌeɪˈaɪ nˈaʊ ˈænsɚz ðə kwˈɛstʃənz pˈiːpəl jˈuːzd tʊ ˈæsk ɪn pˈʌblɪk, wˌɪtʃ ɪz hˌaʊ mˈɛni ˈoʊpən pɹˈɑːdʒɛkts fˈaʊnd ðɛɹ jˈuːzɚz. nˈuː kwˈɛstʃənz ˌɔn stˈæk ˌoʊvɚflˈoʊ fˈɛl nˈaɪntinˈaɪn pɚsˈɛnt fɹʌm noʊvˈɛmbɚ twˈɛnti twˈɛntitˈuː tʊ ɑːktˈoʊbɚ twˈɛnti twˈɛntisˈɪks. tˈeɪlwɪnd, ɐ pˈɑːpjʊlɚɹ ˈoʊpənsˈɔːɹs tˈuːlkɪt, sˈɔː ɪts ɹˈɛvənˌuː fˈɔːl ɐbˌaʊt ˈeɪɾi pɚsˈɛnt wˌaɪl ɪts jˈuːs hˈɪt ɐ ɹˈɛkɚd.",
+   "seconds": 23.85
   },
   "b2": {
    "scene": "shocks",
-   "text": "And US science money held roughly flat in dollars while awards fell: NSF made 10,937 awards in fiscal 2024, and 6,218 in 2026. Selling to academic labs has become more volatile.",
-   "say": "And US science money held roughly flat in dollars while awards fell: N S F made ten thousand nine hundred thirty-seven awards in fiscal twenty twenty-four, and six thousand two hundred eighteen in twenty twenty-six. Selling to academic labs has become more volatile.",
-   "phonemes": "ænd jˌuːˈɛs sˈaɪəns mˈʌni hˈɛld ɹˈʌfli flˈæt ɪn dˈɑːlɚz wˌaɪl ɐwˈɔːɹdz fˈɛl: ˈɛn ˈɛs ˈɛf mˌeɪd tˈɛn θˈaʊzənd nˈaɪn hˈʌndɹɪd θˈɜːɾisˈɛvən ɐwˈɔːɹdz ɪn fˈɪskəl twˈɛnti twˈɛntifˈɔːɹ, ænd sˈɪks θˈaʊzənd tˈuː hˈʌndɹɪd ˈeɪtiːn ɪn twˈɛnti twˈɛntisˈɪks. sˈɛlɪŋ tʊ ˌækədˈɛmɪk lˈæbz hɐz bɪkˌʌm mˈɔːɹ vˈɑːlɐɾəl.",
-   "seconds": 17.58
+   "text": "And US science money held roughly flat in dollars, while awards fell: NSF made 10,937 awards in fiscal 2024, and 6,218 in 2026. Selling to university labs has become less predictable.",
+   "say": "And U S science money held roughly flat in dollars, while awards fell: N S F made ten thousand nine hundred thirty-seven awards in fiscal twenty twenty-four, and six thousand two hundred eighteen in twenty twenty-six. Selling to university labs has become less predictable.",
+   "phonemes": "ænd jˈuː ˈɛs sˈaɪəns mˈʌni hˈɛld ɹˈʌfli flˈæt ɪn dˈɑːlɚz, wˌaɪl ɐwˈɔːɹdz fˈɛl: ˈɛn ˈɛs ˈɛf mˌeɪd tˈɛn θˈaʊzənd nˈaɪn hˈʌndɹɪd θˈɜːɾisˈɛvən ɐwˈɔːɹdz ɪn fˈɪskəl twˈɛnti twˈɛntifˈɔːɹ, ænd sˈɪks θˈaʊzənd tˈuː hˈʌndɹɪd ˈeɪtiːn ɪn twˈɛnti twˈɛntisˈɪks. sˈɛlɪŋ tə jˌuːnɪvˈɜːsᵻɾi lˈæbz hɐz bɪkˌʌm lˈɛs pɹɪdˈɪktəbəl.",
+   "seconds": 17.73
+  },
+  "b3": {
+   "scene": "shocks",
+   "text": "What it means: a business that earns money when people visit its website, or that sells mainly to university labs, is more exposed than it was. One that charges for running or supporting the work is less so.",
+   "say": "What it means: a business that earns money when people visit its website, or that sells mainly to university labs, is more exposed than it was. One that charges for running or supporting the work is less so.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: ɐ bˈɪznəs ðæt ˈɜːnz mˈʌni wɛn pˈiːpəl vˈɪzɪt ɪts wˈɛbsaɪt, ɔːɹ ðæt sˈɛlz mˈeɪnli tə jˌuːnɪvˈɜːsᵻɾi lˈæbz, ɪz mˈɔːɹ ɛkspˈoʊzd ðɐn ɪt wˈʌz. wˈʌn ðæt tʃˈɑːɹdʒᵻz fɔːɹ ɹˈʌnɪŋ ɔːɹ səpˈɔːɹɾɪŋ ðə wˈɜːk ɪz lˈɛs sˈoʊ.",
+   "seconds": 12.93
   },
   "c1": {
    "scene": "stars",
-   "text": "Part two followed the money back from GitHub: the 2,000 most-starred repositories, with every owner classified before any finances were looked up. Companies hold 40 percent of the stars, personal accounts 30, and community projects 21.",
-   "say": "Part two followed the money back from GitHub: the two thousand most-starred repositories, with every owner classified before any finances were looked up. Companies hold forty percent of the stars, personal accounts thirty, and community projects twenty-one.",
-   "phonemes": "pˈɑːɹt tˈuː fˈɑːloʊd ðə mˈʌni bˈæk fɹʌm ɡˈɪt hˈʌb: ðə tˈuː θˈaʊzənd mˈoʊststˈɑːɹd ɹᵻpˈɑːzɪtˌɔːɹiz, wɪð ˈɛvɹi ˈoʊnɚ klˈæsᵻfˌaɪd bᵻfˌɔːɹ ˌɛni faɪnˈænsᵻz wɜː lˈʊkt ˈʌp. kˈʌmpəniz hˈoʊld fˈɔːɹɾi pɚsˈɛnt ʌvðə stˈɑːɹz, pˈɜːsənəl ɐkˈaʊnts θˈɜːɾi, ænd kəmjˈuːnᵻɾi pɹˈɑːdʒɛkts twˈɛntiwˌʌn.",
-   "seconds": 16.23
+   "text": "Part two follows the money back from GitHub's 2,000 most-starred projects. A star is a bookmark, a rough measure of popularity. Companies own 40 percent of the stars, personal accounts 30, and community projects 21.",
+   "say": "Part two follows the money back from GitHub's two thousand most-starred projects. A star is a bookmark, a rough measure of popularity. Companies own forty percent of the stars, personal accounts thirty, and community projects twenty-one.",
+   "phonemes": "pˈɑːɹt tˈuː fˈɑːloʊz ðə mˈʌni bˈæk fɹʌm ɡˈɪt hˈʌbz tˈuː θˈaʊzənd mˈoʊststˈɑːɹd pɹˈɑːdʒɛkts. ɐ stˈɑːɹ ɪz ɐ bˈʊkmɑːɹk, ɐ ɹˈʌf mˈɛʒɚɹ ʌv pˌɑːpjʊlˈæɹᵻɾi. kˈʌmpəniz ˈoʊn fˈɔːɹɾi pɚsˈɛnt ʌvðə stˈɑːɹz, pˈɜːsənəl ɐkˈaʊnts θˈɜːɾi, ænd kəmjˈuːnᵻɾi pɹˈɑːdʒɛkts twˈɛntiwˌʌn.",
+   "seconds": 15.23
   },
   "c2": {
    "scene": "stars",
-   "text": "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, with about 2.2 million stars each.",
-   "say": "Of the stars that companies hold, fifty-nine point five percent sit with companies that sell the project in another form. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, with about two point two million stars each.",
-   "phonemes": "ʌvðə stˈɑːɹz ðæt kˈʌmpəniz hˈoʊld, fˈɪftinˈaɪn pˈɔɪnt fˈaɪv pɚsˈɛnt sˈɪt wɪð kˈʌmpəniz ðæt sˈɛl ðə pɹˈɑːdʒɛkt ɪn ɐnˈʌðɚ fˈɔːɹm. ðə ɹˈɛst sˈɪt wɪð kˈʌmpəniz ðæt ɡˈɪv ɪɾ ɐwˈeɪ tə sˈɛl sˈʌmθɪŋ ˈɛls: mˈaɪkɹəsˌɑːft ænd ˈælfəbˌɛt əbˌʌv ˈɔːl, wɪð ɐbˌaʊt tˈuː pˈɔɪnt tˈuː mˈɪliən stˈɑːɹz ˈiːtʃ.",
-   "seconds": 16.85
+   "text": "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form, such as a hosted version or support. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, which sell cloud services.",
+   "say": "Of the stars that companies hold, fifty-nine point five percent sit with companies that sell the project in another form, such as a hosted version or support. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, which sell cloud services.",
+   "phonemes": "ʌvðə stˈɑːɹz ðæt kˈʌmpəniz hˈoʊld, fˈɪftinˈaɪn pˈɔɪnt fˈaɪv pɚsˈɛnt sˈɪt wɪð kˈʌmpəniz ðæt sˈɛl ðə pɹˈɑːdʒɛkt ɪn ɐnˈʌðɚ fˈɔːɹm, sˈʌtʃ ɐz ɐ hˈoʊstᵻd vˈɜːʒən ɔːɹ səpˈɔːɹt. ðə ɹˈɛst sˈɪt wɪð kˈʌmpəniz ðæt ɡˈɪv ɪɾ ɐwˈeɪ tə sˈɛl sˈʌmθɪŋ ˈɛls: mˈaɪkɹəsˌɑːft ænd ˈælfəbˌɛt əbˌʌv ˈɔːl, wˌɪtʃ sˈɛl klˈaʊd sˈɜːvɪsᵻz.",
+   "seconds": 17.88
   },
   "c3": {
    "scene": "stars",
-   "text": "Judgment calls move that share anywhere from 38 to 68 percent. So the concern that popular open source is paid for by companies that don't sell it is weakened, but not robustly.",
-   "say": "Judgment calls move that share anywhere from thirty-eight to sixty-eight percent. So the concern that popular open source is paid for by companies that don't sell it is weakened, but not robustly.",
-   "phonemes": "dʒˈʌdʒmənt kˈɔːlz mˈuːv ðæt ʃˈɛɹ ˈɛnɪwˌɛɹ fɹʌm θˈɜːɾiˈeɪt tə sˈɪkstiˈeɪt pɚsˈɛnt. sˌoʊ ðə kənsˈɜːn ðæt pˈɑːpjʊlɚɹ ˈoʊpən sˈɔːɹs ɪz pˈeɪd fɔːɹ baɪ kˈʌmpəniz ðæt dˈoʊnt sˈɛl ɪɾ ɪz wˈiːkənd, bˌʌt nˌɑːt ɹoʊbˈʌstli.",
-   "seconds": 12.35
+   "text": "Judgment calls move that share anywhere from 38 to 68 percent, so the worry that popular open source is paid for by companies that don't sell it is weakened, but not firmly. What it means: a popular tool shows that it is useful, not that it can pay for itself.",
+   "say": "Judgment calls move that share anywhere from thirty-eight to sixty-eight percent, so the worry that popular open source is paid for by companies that don't sell it is weakened, but not firmly. What it means: a popular tool shows that it is useful, not that it can pay for itself.",
+   "phonemes": "dʒˈʌdʒmənt kˈɔːlz mˈuːv ðæt ʃˈɛɹ ˈɛnɪwˌɛɹ fɹʌm θˈɜːɾiˈeɪt tə sˈɪkstiˈeɪt pɚsˈɛnt, sˌoʊ ðə wˈʌɹi ðæt pˈɑːpjʊlɚɹ ˈoʊpən sˈɔːɹs ɪz pˈeɪd fɔːɹ baɪ kˈʌmpəniz ðæt dˈoʊnt sˈɛl ɪɾ ɪz wˈiːkənd, bˌʌt nˌɑːt fˈɜːmli. wˌʌt ɪt mˈiːnz: ɐ pˈɑːpjʊlɚ tˈuːl ʃˈoʊz ðˌɐɾɪt ɪz jˈuːsfəl, nˌɑːt ðˌɐɾɪt kæn pˈeɪ fɔːɹ ɪtsˈɛlf.",
+   "seconds": 17.34
   },
   "d1": {
    "scene": "value",
-   "text": "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and latest disclosed value is 0.18, and between stars and capital raised, 0.08.",
-   "say": "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and latest disclosed value is zero point one eight, and between stars and capital raised, zero point zero eight.",
-   "phonemes": "stˈɑːɹz dˈoʊnt pɹˈaɪs ɐ kˈʌmpəni. ɐmˌʌŋ kˈʌmpəniz ðæt sˈɛl ðə pɹˈɑːdʒɛkt, ðə ɹˈæŋk kˌɔɹɪlˈeɪʃən bᵻtwˌiːn stˈɑːɹz ænd lˈeɪɾɪst dɪsklˈoʊzd vˈæljuː ɪz zˈiəɹoʊ pˈɔɪnt wˈʌn ˈeɪt, ænd bᵻtwˌiːn stˈɑːɹz ænd kˈæpɪɾəl ɹˈeɪzd, zˈiəɹoʊ pˈɔɪnt zˈiəɹoʊ ˈeɪt.",
-   "seconds": 14.29
+   "text": "Does popularity turn into money? Barely. Among companies that sell the project, stars and company value line up only weakly: a rank correlation of 0.18, where one would be a perfect match. Against the money raised, it is 0.08, next to nothing.",
+   "say": "Does popularity turn into money? Barely. Among companies that sell the project, stars and company value line up only weakly: a rank correlation of zero point one eight, where one would be a perfect match. Against the money raised, it is zero point zero eight, next to nothing.",
+   "phonemes": "dˈʌz pˌɑːpjʊlˈæɹᵻɾi tˈɜːn ˌɪntʊ mˈʌni? bˈɛɹli. ɐmˌʌŋ kˈʌmpəniz ðæt sˈɛl ðə pɹˈɑːdʒɛkt, stˈɑːɹz ænd kˈʌmpəni vˈæljuː lˈaɪn ˌʌp ˈoʊnli wˈiːkli: ɐ ɹˈæŋk kˌɔɹɪlˈeɪʃən ʌv zˈiəɹoʊ pˈɔɪnt wˈʌn ˈeɪt, wˌɛɹ wˈʌn wʊd biː ɐ pˈɜːfɛkt mˈætʃ. ɐɡˈɛnst ðə mˈʌni ɹˈeɪzd, ɪɾ ɪz zˈiəɹoʊ pˈɔɪnt zˈiəɹoʊ ˈeɪt, nˈɛkst tə nˈʌθɪŋ.",
+   "seconds": 17.94
   },
   "d2": {
    "scene": "value",
-   "text": "Of the 339 companies selling a top-2,000 project, 37, about one in nine, ever had a disclosed value of a billion dollars or more. 38 were acquired, only 8 with a disclosed or reported price, the largest NVIDIA's 12.9 billion dollars for Hugging Face, which is under review. 9 shut down, and shutdowns are probably undercounted.",
-   "say": "Of the three hundred thirty-nine companies selling a top two thousand project, thirty-seven, about one in nine, ever had a disclosed value of a billion dollars or more. Thirty-eight were acquired, only eight with a disclosed or reported price, the largest Nvidia's twelve point nine billion dollars for Hugging Face, which is under review. Nine shut down, and shutdowns are probably undercounted.",
-   "phonemes": "ʌvðə θɹˈiː hˈʌndɹɪd θˈɜːtinˈaɪn kˈʌmpəniz sˈɛlɪŋ ɐ tˈɑːp tˈuː θˈaʊzənd pɹˈɑːdʒɛkt, θˈɜːɾisˈɛvən, ɐbˌaʊt wˈʌn ɪn nˈaɪn, ˈɛvɚ hæd ɐ dɪsklˈoʊzd vˈæljuː əvə bˈɪliən dˈɑːlɚz ɔːɹ mˈɔːɹ. θˈɜːɾiˈeɪt wɜːɹ ɐkwˈaɪɚd, ˈoʊnli ˈeɪt wɪð ɐ dɪsklˈoʊzd ɔːɹ ɹᵻpˈɔːɹɾᵻd pɹˈaɪs, ðə lˈɑːɹdʒɪst ˈɛnvˈɪdiəz twˈɛlv pˈɔɪnt nˈaɪn bˈɪliən dˈɑːlɚz fɔːɹ hˈʌɡɪŋ fˈeɪs, wˌɪtʃ ɪz ˌʌndɚ ɹᵻvjˈuː. nˈaɪn ʃˈʌt dˈaʊn, ænd ʃˈʌtdaʊnz ɑːɹ pɹˈɑːbəbli ˌʌndɚkˈaʊntᵻd.",
-   "seconds": 24.47
+   "text": "Of the 339 companies selling one of these projects, 37, about one in nine, were ever valued at a billion dollars or more. That is more often than for startups in general, and far less often than the famous examples suggest. 38 were bought, only 8 at a price made public, and 9 shut down, probably an undercount.",
+   "say": "Of the three hundred thirty-nine companies selling one of these projects, thirty-seven, about one in nine, were ever valued at a billion dollars or more. That is more often than for startups in general, and far less often than the famous examples suggest. Thirty-eight were bought, only eight at a price made public, and nine shut down, probably an undercount.",
+   "phonemes": "ʌvðə θɹˈiː hˈʌndɹɪd θˈɜːtinˈaɪn kˈʌmpəniz sˈɛlɪŋ wˈʌn ʌv ðiːz pɹˈɑːdʒɛkts, θˈɜːɾisˈɛvən, ɐbˌaʊt wˈʌn ɪn nˈaɪn, wɜːɹ ˈɛvɚ vˈæljuːd æɾə bˈɪliən dˈɑːlɚz ɔːɹ mˈɔːɹ. ðæt ɪz mˈɔːɹ ˈɔfən ðɐn fɔːɹ stˈɑːɹɾʌps ɪn dʒˈɛnɚɹəl, ænd fˈɑːɹ lˈɛs ˈɔfən ðɐn ðə fˈeɪməs ɛɡzˈæmpəlz sədʒˈɛst. θˈɜːɾiˈeɪt wɜː bˈɔːt, ˈoʊnli ˈeɪt æɾə pɹˈaɪs mˌeɪd pˈʌblɪk, ænd nˈaɪn ʃˈʌt dˈaʊn, pɹˈɑːbəbli ɐn ˌʌndɚkˈaʊnt.",
+   "seconds": 21.87
+  },
+  "d3": {
+   "scene": "value",
+   "text": "What it means: an investor can't judge an open-source company by its popularity. What counts is what it sells.",
+   "say": "What it means: an investor can't judge an open-source company by its popularity. What counts is what it sells.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: ɐn ɪnvˈɛstɚ kˈænt dʒˈʌdʒ ɐn ˈoʊpənsˈɔːɹs kˈʌmpəni baɪ ɪts pˌɑːpjʊlˈæɹᵻɾi. wˌʌt kˈaʊnts ɪz wʌt ɪt sˈɛlz.",
+   "seconds": 6.91
   },
   "e1": {
    "scene": "science",
-   "text": "In the 22 science topics, private capital is thin: only 8 of the 55 companies that sell a science project have raised 10 million dollars or more. Opentrons, with a reported 1.8 billion dollar mark, is the lab-automation one.",
-   "say": "In the twenty-two science topics, private capital is thin: only eight of the fifty-five companies that sell a science project have raised ten million dollars or more. Opentrons, with a reported one point eight billion dollar mark, is the lab-automation one.",
-   "phonemes": "ɪnðə twˈɛntitˈuː sˈaɪəns tˈɑːpɪks, pɹˈaɪvət kˈæpɪɾəl ɪz θˈɪn: ˈoʊnli ˈeɪt ʌvðə fˈɪftifˈaɪv kˈʌmpəniz ðæt sˈɛl ɐ sˈaɪəns pɹˈɑːdʒɛkt hæv ɹˈeɪzd tˈɛn mˈɪliən dˈɑːlɚz ɔːɹ mˈɔːɹ. oʊpəntɹˈɑːnz, wɪð ɐ ɹᵻpˈɔːɹɾᵻd wˈʌn pˈɔɪnt ˈeɪt bˈɪliən dˈɑːlɚ mˈɑːɹk, ɪz ðə lˈæbˌɔːɾəmˈeɪʃən wˌʌn.",
-   "seconds": 16.45
+   "text": "In the 22 science topics on GitHub, private money is thin: only 8 of the 55 companies that sell a science project have raised 10 million dollars or more. Opentrons, the lab-robot maker, is the lab-automation one.",
+   "say": "In the twenty-two science topics on GitHub, private money is thin: only eight of the fifty-five companies that sell a science project have raised ten million dollars or more. Opentrons, the lab-robot maker, is the lab-automation one.",
+   "phonemes": "ɪnðə twˈɛntitˈuː sˈaɪəns tˈɑːpɪks ˌɔn ɡˈɪt hˈʌb, pɹˈaɪvət mˈʌni ɪz θˈɪn: ˈoʊnli ˈeɪt ʌvðə fˈɪftifˈaɪv kˈʌmpəniz ðæt sˈɛl ɐ sˈaɪəns pɹˈɑːdʒɛkt hæv ɹˈeɪzd tˈɛn mˈɪliən dˈɑːlɚz ɔːɹ mˈɔːɹ. oʊpəntɹˈɑːnz, ðə lˈæbɹˈoʊbɑːt mˈeɪkɚ, ɪz ðə lˈæbˌɔːɾəmˈeɪʃən wˌʌn.",
+   "seconds": 15.47
   },
   "e2": {
    "scene": "science",
-   "text": "And the commons runs on small budgets. The median US nonprofit that owns a popular project took in 2.45 million dollars in its latest year. The Linux Foundation, at 221 million, has 59 percent of the group's money. Community projects on Open Collective have a median budget of 2,125 dollars a year.",
-   "say": "And the commons runs on small budgets. The median U S nonprofit that owns a popular project took in two point four five million dollars in its latest year. The Linux Foundation, at two hundred twenty-one million, has fifty-nine percent of the group's money. Community projects on Open Collective have a median budget of two thousand one hundred twenty-five dollars a year.",
-   "phonemes": "ænd ðə kˈɑːmənz ɹˈʌnz ˌɔn smˈɔːl bˈʌdʒɪts. ðə mˈiːdiːən jˈuː ˈɛs nˌɑːnpɹˈɑːfɪt ðæt ˈoʊnz ɐ pˈɑːpjʊlɚ pɹˈɑːdʒɛkt tˈʊk ɪn tˈuː pˈɔɪnt fˈɔːɹ fˈaɪv mˈɪliən dˈɑːlɚz ɪn ɪts lˈeɪɾɪst jˈɪɹ. ðə lˈɪnʌks faʊndˈeɪʃən, æt tˈuː hˈʌndɹɪd twˈɛntiwˈʌn mˈɪliən, hɐz fˈɪftinˈaɪn pɚsˈɛnt ʌvðə ɡɹˈuːps mˈʌni. kəmjˈuːnᵻɾi pɹˈɑːdʒɛkts ˌɔn ˈoʊpən kəlˈɛktɪv hæv ɐ mˈiːdiːən bˈʌdʒɪt ʌv tˈuː θˈaʊzənd wˈʌn hˈʌndɹɪd twˈɛntifˈaɪv dˈɑːlɚz ɐ jˈɪɹ.",
-   "seconds": 23.21
+   "text": "And the shared projects everyone relies on run on small budgets. The typical US nonprofit that owns a popular project took in 2.45 million dollars in its latest year. The Linux Foundation, at 221 million, has 59 percent of the group's money. Community projects on Open Collective, a donations site, have a median budget of 2,125 dollars a year.",
+   "say": "And the shared projects everyone relies on run on small budgets. The typical U S nonprofit that owns a popular project took in two point four five million dollars in its latest year. The Linux Foundation, at two hundred twenty-one million, has fifty-nine percent of the group's money. Community projects on Open Collective, a donations site, have a median budget of two thousand one hundred twenty-five dollars a year.",
+   "phonemes": "ænd ðə ʃˈɛɹd pɹˈɑːdʒɛkts ˈɛvɹɪwˌʌn ɹᵻlˈaɪz ˌɔn ɹˈʌn ˌɔn smˈɔːl bˈʌdʒɪts. ðə tˈɪpɪkəl jˈuː ˈɛs nˌɑːnpɹˈɑːfɪt ðæt ˈoʊnz ɐ pˈɑːpjʊlɚ pɹˈɑːdʒɛkt tˈʊk ɪn tˈuː pˈɔɪnt fˈɔːɹ fˈaɪv mˈɪliən dˈɑːlɚz ɪn ɪts lˈeɪɾɪst jˈɪɹ. ðə lˈɪnʌks faʊndˈeɪʃən, æt tˈuː hˈʌndɹɪd twˈɛntiwˈʌn mˈɪliən, hɐz fˈɪftinˈaɪn pɚsˈɛnt ʌvðə ɡɹˈuːps mˈʌni. kəmjˈuːnᵻɾi pɹˈɑːdʒɛkts ˌɔn ˈoʊpən kəlˈɛktɪv, ɐ doʊnˈeɪʃənz sˈaɪt, hæv ɐ mˈiːdiːən bˈʌdʒɪt ʌv tˈuː θˈaʊzənd wˈʌn hˈʌndɹɪd twˈɛntifˈaɪv dˈɑːlɚz ɐ jˈɪɹ.",
+   "seconds": 25.37
+  },
+  "e3": {
+   "scene": "science",
+   "text": "What it means: an open science project should plan on grants first, and the open tools a lab depends on can shrink or disappear.",
+   "say": "What it means: an open science project should plan on grants first, and the open tools a lab depends on can shrink or disappear.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: ɐn ˈoʊpən sˈaɪəns pɹˈɑːdʒɛkt ʃˌʊd plˈæn ˌɔn ɡɹˈænts fˈɜːst, ænd ðɪ ˈoʊpən tˈuːlz ɐ lˈæb dᵻpˈɛndz ˌɔn kæn ʃɹˈɪŋk ɔːɹ dˌɪsɐpˈɪɹ.",
+   "seconds": 8.23
   },
   "f1": {
    "scene": "funders",
-   "text": "Part three listed who funds open-source-minded ventures. Of 641 hand-researched ventures, 455 disclosed outside money, from 1,654 named funders. 1,241 of those funders backed just one.",
-   "say": "Part three listed who funds open-source-minded ventures. Of six hundred forty-one hand-researched ventures, four hundred fifty-five disclosed outside money, from one thousand six hundred fifty-four named funders. One thousand two hundred forty-one of those funders backed just one.",
-   "phonemes": "pˈɑːɹt θɹˈiː lˈɪstᵻd hˌuː fˈʌndz ˈoʊpənsˈɔːɹsmˈaɪndᵻd vˈɛntʃɚz. ʌv sˈɪks hˈʌndɹɪd fˈɔːɹɾiwˈʌn hˈændɹᵻsˈɜːtʃt vˈɛntʃɚz, fˈɔːɹ hˈʌndɹɪd fˈɪftifˈaɪv dɪsklˈoʊzd aʊtsˈaɪd mˈʌni, fɹʌm wˈʌn θˈaʊzənd sˈɪks hˈʌndɹɪd fˈɪftifˈɔːɹ nˈeɪmd fˈʌndɚz. wˈʌn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɔːɹɾiwˈʌn ʌv ðoʊz fˈʌndɚz bˈækt dʒˈʌst wˌʌn.",
-   "seconds": 17.86
+   "text": "Part three listed who funds open-source-minded ventures. Of 641 ventures researched by hand, 455 disclosed outside money, from 1,654 named funders. 1,241 of those funders backed just one.",
+   "say": "Part three listed who funds open-source-minded ventures. Of six hundred forty-one ventures researched by hand, four hundred fifty-five disclosed outside money, from one thousand six hundred fifty-four named funders. One thousand two hundred forty-one of those funders backed just one.",
+   "phonemes": "pˈɑːɹt θɹˈiː lˈɪstᵻd hˌuː fˈʌndz ˈoʊpənsˈɔːɹsmˈaɪndᵻd vˈɛntʃɚz. ʌv sˈɪks hˈʌndɹɪd fˈɔːɹɾiwˈʌn vˈɛntʃɚz ɹᵻsˈɜːtʃt baɪ hˈænd, fˈɔːɹ hˈʌndɹɪd fˈɪftifˈaɪv dɪsklˈoʊzd aʊtsˈaɪd mˈʌni, fɹʌm wˈʌn θˈaʊzənd sˈɪks hˈʌndɹɪd fˈɪftifˈɔːɹ nˈeɪmd fˈʌndɚz. wˈʌn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɔːɹɾiwˈʌn ʌv ðoʊz fˈʌndɚz bˈækt dʒˈʌst wˌʌn.",
+   "seconds": 18.13
   },
   "f2": {
    "scene": "funders",
-   "text": "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds dedicated to open source are rare and small: OSS Capital backed 15 of these ventures.",
-   "say": "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds dedicated to open source are rare and small: O S S Capital backed fifteen of these ventures.",
-   "phonemes": "ðə mˈoʊst fɹˈiːkwənt bˈækɚz ɑːɹ dʒˈɛnɚɹəlˌɪsts: wˈaɪ kˈɑːmbᵻnˌeɪɾɚ, ɐksˈɛl, ˈændɹiːsən hˈɔːɹoʊvˌɪts ænd sˈɛkwɔɪə, wɪð tʃˈɪp ænd klˈaʊd kˈʌmpəniz klˈoʊs bᵻhˈaɪnd. fˈʌndz dˈɛdᵻkˌeɪɾᵻd tʊ ˈoʊpən sˈɔːɹs ɑːɹ ɹˈɛɹ ænd smˈɔːl: ˈoʊ ˈɛs ˈɛs kˈæpɪɾəl bˈækt fˈɪftiːn ʌv ðiːz vˈɛntʃɚz.",
-   "seconds": 16.7
+   "text": "The most frequent backers are general venture firms: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds devoted to open source are rare and small: OSS Capital backed 15 of these ventures.",
+   "say": "The most frequent backers are general venture firms: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds devoted to open source are rare and small: O S S Capital backed fifteen of these ventures.",
+   "phonemes": "ðə mˈoʊst fɹˈiːkwənt bˈækɚz ɑːɹ dʒˈɛnɚɹəl vˈɛntʃɚ fˈɜːmz: wˈaɪ kˈɑːmbᵻnˌeɪɾɚ, ɐksˈɛl, ˈændɹiːsən hˈɔːɹoʊvˌɪts ænd sˈɛkwɔɪə, wɪð tʃˈɪp ænd klˈaʊd kˈʌmpəniz klˈoʊs bᵻhˈaɪnd. fˈʌndz dɪvˈoʊɾᵻd tʊ ˈoʊpən sˈɔːɹs ɑːɹ ɹˈɛɹ ænd smˈɔːl: ˈoʊ ˈɛs ˈɛs kˈæpɪɾəl bˈækt fˈɪftiːn ʌv ðiːz vˈɛntʃɚz.",
+   "seconds": 17.02
   },
   "f3": {
    "scene": "funders",
-   "text": "For DAL and the SDL kit, the nearest money is public and philanthropic: NSF's 380 million dollar Programmable Cloud Laboratories test bed, Sloan's 2026 grants for open lab tools, and Tool Foundry's 50,000 dollar awards.",
-   "say": "For DAL and the S D L kit, the nearest money is public and philanthropic: N S F's three hundred eighty million dollar Programmable Cloud Laboratories test bed, Sloan's twenty twenty-six grants for open lab tools, and Tool Foundry's fifty thousand dollar awards.",
-   "phonemes": "fɔːɹ dˌiːˌeɪˈɛl ænd ðɪ ˈɛs dˈiː ˈɛl kˈɪt, ðə nˌɪɹɪst mˈʌni ɪz pˈʌblɪk ænd fɪlɐnθɹˈɑːpɪk: ˈɛn ˈɛs ˈɛfs θɹˈiː hˈʌndɹɪd ˈeɪɾi mˈɪliən dˈɑːlɚ pɹoʊɡɹˈæməbəl klˈaʊd lˈæbɹətˌɔːɹiz tˈɛst bˈɛd, slˈoʊnz twˈɛnti twˈɛntisˈɪks ɡɹˈænts fɔːɹ ˈoʊpən lˈæb tˈuːlz, ænd tˈuːl fˈaʊndɹiz fˈɪfti θˈaʊzənd dˈɑːlɚɹ ɐwˈɔːɹdz.",
-   "seconds": 17.75
+   "text": "For an open, automated lab like DAL, the nearest money is public and philanthropic: NSF's 380 million dollar program for programmable cloud labs, Sloan's 2026 grants for open lab tools, and Tool Foundry's 50,000 dollar awards.",
+   "say": "For an open, automated lab like DAL, the nearest money is public and philanthropic: N S F's three hundred eighty million dollar program for programmable cloud labs, Sloan's twenty twenty-six grants for open lab tools, and Tool Foundry's fifty thousand dollar awards.",
+   "phonemes": "fɚɹən ˈoʊpən, ˈɔːɾəmˌeɪɾᵻd lˈæb lˈaɪk dˌiːˌeɪˈɛl, ðə nˌɪɹɪst mˈʌni ɪz pˈʌblɪk ænd fɪlɐnθɹˈɑːpɪk: ˈɛn ˈɛs ˈɛfs θɹˈiː hˈʌndɹɪd ˈeɪɾi mˈɪliən dˈɑːlɚ pɹˈoʊɡɹæm fɔːɹ pɹoʊɡɹˈæməbəl klˈaʊd lˈæbz, slˈoʊnz twˈɛnti twˈɛntisˈɪks ɡɹˈænts fɔːɹ ˈoʊpən lˈæb tˈuːlz, ænd tˈuːl fˈaʊndɹiz fˈɪfti θˈaʊzənd dˈɑːlɚɹ ɐwˈɔːɹdz.",
+   "seconds": 17.94
+  },
+  "f4": {
+   "scene": "funders",
+   "text": "What it means: an open venture should look first to grants, and to the general investors who already back open-source companies. Few private funders have backed more than two open hardware or science ventures.",
+   "say": "What it means: an open venture should look first to grants, and to the general investors who already back open-source companies. Few private funders have backed more than two open hardware or science ventures.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: ɐn ˈoʊpən vˈɛntʃɚ ʃˌʊd lˈʊk fˈɜːst tə ɡɹˈænts, ænd tə ðə dʒˈɛnɚɹəl ɪnvˈɛstɚz hˌuː ɔːlɹˌɛdi bˈæk ˈoʊpənsˈɔːɹs kˈʌmpəniz. fjˈuː pɹˈaɪvət fˈʌndɚz hæv bˈækt mˈɔːɹ ðɐn tˈuː ˈoʊpən hˈɑːɹdwɛɹ ɔːɹ sˈaɪəns vˈɛntʃɚz.",
+   "seconds": 12.69
   },
   "g1": {
    "scene": "opendata",
-   "text": "Part four looked through the lens of data. Data behaves differently from code: once released, it can't be sold again, and it is what AI models are made from.",
-   "say": "Part four looked through the lens of data. Data behaves differently from code: once released, it can't be sold again, and it is what AI models are made from.",
-   "phonemes": "pˈɑːɹt fˈɔːɹ lˈʊkt θɹuː ðə lˈɛnz ʌv dˈeɪɾə. dˈeɪɾə bᵻhˈeɪvz dˈɪfɹəntli fɹʌm kˈoʊd: wˈʌns ɹᵻlˈiːst, ɪt kˈænt biː sˈoʊld ɐɡˈɛn, ænd ɪɾ ɪz wʌt ˌeɪˈaɪ mˈɑːdəlz ɑːɹ mˈeɪd fɹʌm.",
-   "seconds": 10.01
+   "text": "Part four looks at data. Data is different from code: once it is released, it can't be sold again, and it is what AI models are made from.",
+   "say": "Part four looks at data. Data is different from code: once it is released, it can't be sold again, and it is what AI models are made from.",
+   "phonemes": "pˈɑːɹt fˈɔːɹ lˈʊks æt dˈeɪɾə. dˈeɪɾə ɪz dˈɪfɹənt fɹʌm kˈoʊd: wˈʌns ɪɾ ɪz ɹᵻlˈiːst, ɪt kˈænt biː sˈoʊld ɐɡˈɛn, ænd ɪɾ ɪz wʌt ˌeɪˈaɪ mˈɑːdəlz ɑːɹ mˈeɪd fɹʌm.",
+   "seconds": 8.66
   },
   "g2": {
    "scene": "opendata",
-   "text": "On the thousand most-liked Hugging Face datasets, companies that sell data hold just 9.9 percent of the likes that companies hold. For software, it was 59.5. NVIDIA alone holds more likes than all 27 data sellers together.",
-   "say": "On the thousand most-liked Hugging Face datasets, companies that sell data hold just nine point nine percent of the likes that companies hold. For software, it was fifty-nine point five. NVIDIA alone holds more likes than all twenty-seven data sellers together.",
-   "phonemes": "ɔnðə θˈaʊzənd mˈoʊstlˈaɪkt hˈʌɡɪŋ fˈeɪs dˈeɪɾəsˌɛts, kˈʌmpəniz ðæt sˈɛl dˈeɪɾə hˈoʊld dʒˈʌst nˈaɪn pˈɔɪnt nˈaɪn pɚsˈɛnt ʌvðə lˈaɪks ðæt kˈʌmpəniz hˈoʊld. fɔːɹ sˈɔftwɛɹ, ɪt wʌz fˈɪftinˈaɪn pˈɔɪnt fˈaɪv. ˈɛnvˈɪdiə ɐlˈoʊn hˈoʊldz mˈɔːɹ lˈaɪks ðɐn ˈɔːl twˈɛntisˈɛvən dˈeɪɾə sˈɛlɚz təɡˈɛðɚ.",
-   "seconds": 17.11
+   "text": "On Hugging Face, the main site for sharing AI datasets, companies that sell data hold just 9.9 percent of the likes that companies hold on the thousand most-liked datasets. For software, it was 59.5. NVIDIA alone holds more likes than all 27 data sellers together.",
+   "say": "On Hugging Face, the main site for sharing AI datasets, companies that sell data hold just nine point nine percent of the likes that companies hold on the thousand most-liked datasets. For software, it was fifty-nine point five. NVIDIA alone holds more likes than all twenty-seven data sellers together.",
+   "phonemes": "ˌɔn hˈʌɡɪŋ fˈeɪs, ðə mˈeɪn sˈaɪt fɔːɹ ʃˈɛɹɪŋ ˌeɪˈaɪ dˈeɪɾəsˌɛts, kˈʌmpəniz ðæt sˈɛl dˈeɪɾə hˈoʊld dʒˈʌst nˈaɪn pˈɔɪnt nˈaɪn pɚsˈɛnt ʌvðə lˈaɪks ðæt kˈʌmpəniz hˈoʊld ɔnðə θˈaʊzənd mˈoʊstlˈaɪkt dˈeɪɾəsˌɛts. fɔːɹ sˈɔftwɛɹ, ɪt wʌz fˈɪftinˈaɪn pˈɔɪnt fˈaɪv. ˈɛnvˈɪdiə ɐlˈoʊn hˈoʊldz mˈɔːɹ lˈaɪks ðɐn ˈɔːl twˈɛntisˈɛvən dˈeɪɾə sˈɛlɚz təɡˈɛðɚ.",
+   "seconds": 19.84
   },
   "g3": {
    "scene": "opendata",
-   "text": "Open data is a complement: it is given away by companies whose chips, clouds or models it helps sell.",
-   "say": "Open data is a complement: it is given away by companies whose chips, clouds or models it helps sell.",
-   "phonemes": "ˈoʊpən dˈeɪɾə ɪz ɐ kˈɑːmplɪmənt: ɪɾ ɪz ɡˈɪvən ɐwˈeɪ baɪ kˈʌmpəniz hˌuːz tʃˈɪps, klˈaʊdz ɔːɹ mˈɑːdəlz ɪt hˈɛlps sˈɛl.",
-   "seconds": 6.57
+   "text": "So open data is nearly always given away to sell something else: chips, cloud services or AI models. What it means: when you publish data, others with more computing power are likely to build the most valuable things from it.",
+   "say": "So open data is nearly always given away to sell something else: chips, cloud services or AI models. What it means: when you publish data, others with more computing power are likely to build the most valuable things from it.",
+   "phonemes": "sˌoʊ ˈoʊpən dˈeɪɾə ɪz nˌɪɹli ˈɔːlweɪz ɡˈɪvən ɐwˈeɪ tə sˈɛl sˈʌmθɪŋ ˈɛls: tʃˈɪps, klˈaʊd sˈɜːvɪsᵻz ɔːɹ ˌeɪˈaɪ mˈɑːdəlz. wˌʌt ɪt mˈiːnz: wˌɛn juː pˈʌblɪʃ dˈeɪɾə, ˈʌðɚz wɪð mˈɔːɹ kəmpjˈuːɾɪŋ pˈaʊɚɹ ɑːɹ lˈaɪkli tə bˈɪld ðə mˈoʊst vˈæljuːəbəl θˈɪŋz fɹʌm ɪt.",
+   "seconds": 14.68
   },
   "h1": {
    "scene": "models",
-   "text": "Open data trains the science models. 49 of 55 notable science models with stated training data used open data only, such as the Protein Data Bank, UniProt and ERA5. 31 of them came from industry, and industry's releases of weights for any use fell from 10 of 17 before 2023 to 1 of 14 since.",
-   "say": "Open data trains the science models. Forty-nine of fifty-five notable science models with stated training data used open data only, such as the Protein Data Bank, UniProt and E R A five. Thirty-one of them came from industry, and industry's releases of weights for any use fell from ten of seventeen before twenty twenty-three to one of fourteen since.",
-   "phonemes": "ˈoʊpən dˈeɪɾə tɹˈeɪnz ðə sˈaɪəns mˈɑːdəlz. fˈɔːɹtinˈaɪn ʌv fˈɪftifˈaɪv nˈoʊɾəbəl sˈaɪəns mˈɑːdəlz wɪð stˈeɪɾᵻd tɹˈeɪnɪŋ dˈeɪɾə jˈuːzd ˈoʊpən dˈeɪɾə ˈoʊnli, sˈʌtʃ ɐz ðə pɹˈoʊtiːn dˈeɪɾə bˈæŋk, jˈuːni pɹˈɑːt ænd ˈiː ˈɑːɹ ɐ fˈaɪv. θˈɜːɾiwˈʌn ʌv ðˌɛm kˈeɪm fɹʌm ˈɪndʌstɹi, ænd ˈɪndʌstɹiz ɹᵻlˈiːsᵻz ʌv wˈeɪts fɔːɹ ˌɛni jˈuːs fˈɛl fɹʌm tˈɛn ʌv sˈɛvəntˌiːn bᵻfˌɔːɹ twˈɛnti twˈɛntiθɹˈiː tə wˈʌn ʌv fˈɔːɹtiːn sˈɪns.",
-   "seconds": 22.87
+   "text": "Open data trains the science models. 49 of 55 notable AI models for science with stated training data used open data only, such as the Protein Data Bank. 31 of them came from companies, and the companies' releases of their models for anyone to use fell from 10 of 17 before 2023 to 1 of 14 since.",
+   "say": "Open data trains the science models. Forty-nine of fifty-five notable AI models for science with stated training data used open data only, such as the Protein Data Bank. Thirty-one of them came from companies, and the companies' releases of their models for anyone to use fell from ten of seventeen before twenty twenty-three to one of fourteen since.",
+   "phonemes": "ˈoʊpən dˈeɪɾə tɹˈeɪnz ðə sˈaɪəns mˈɑːdəlz. fˈɔːɹtinˈaɪn ʌv fˈɪftifˈaɪv nˈoʊɾəbəl ˌeɪˈaɪ mˈɑːdəlz fɔːɹ sˈaɪəns wɪð stˈeɪɾᵻd tɹˈeɪnɪŋ dˈeɪɾə jˈuːzd ˈoʊpən dˈeɪɾə ˈoʊnli, sˈʌtʃ ɐz ðə pɹˈoʊtiːn dˈeɪɾə bˈæŋk. θˈɜːɾiwˈʌn ʌv ðˌɛm kˈeɪm fɹʌm kˈʌmpəniz, ænd ðə kˈʌmpəniz ɹᵻlˈiːsᵻz ʌv ðɛɹ mˈɑːdəlz fɔːɹ ˈɛnɪwˌʌn tə jˈuːz fˈɛl fɹʌm tˈɛn ʌv sˈɛvəntˌiːn bᵻfˌɔːɹ twˈɛnti twˈɛntiθɹˈiː tə wˈʌn ʌv fˈɔːɹtiːn sˈɪns.",
+   "seconds": 22.85
   },
   "h2": {
    "scene": "models",
-   "text": "And the open commons is beginning to close to AI crawlers. 21 percent of open science hosts now block an AI training crawler, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. Among subscription publishers, it is 70 percent.",
-   "say": "And the open commons is beginning to close to AI crawlers. Twenty-one percent of open science hosts now block an AI training crawler, against eight percent in mid twenty twenty-three. Pre-print servers went from none of eleven to six of eleven. Among subscription publishers, it is seventy percent.",
-   "phonemes": "ænd ðɪ ˈoʊpən kˈɑːmənz ɪz bɪɡˈɪnɪŋ tə klˈoʊz tʊ ˌeɪˈaɪ kɹˈɔːlɚz. twˈɛntiwˈʌn pɚsˈɛnt ʌv ˈoʊpən sˈaɪəns hˈoʊsts nˈaʊ blˈɑːk ɐn ˌeɪˈaɪ tɹˈeɪnɪŋ kɹˈɔːlɚ, ɐɡˈɛnst ˈeɪt pɚsˈɛnt ɪn mˈɪd twˈɛnti twˈɛntiθɹˈiː. pɹˈiːpɹˈɪnt sˈɜːvɚz wɛnt fɹʌm nˈʌn ʌv ᵻlˈɛvən tə sˈɪks ʌv ᵻlˈɛvən. ɐmˌʌŋ sʌbskɹˈɪpʃən pˈʌblɪʃɚz, ɪɾ ɪz sˈɛvənti pɚsˈɛnt.",
-   "seconds": 18.73
+   "text": "And open science websites are starting to shut out the bots that collect data for AI. 21 percent of open science hosts now block one, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. Among subscription publishers, it is 70 percent.",
+   "say": "And open science websites are starting to shut out the bots that collect data for AI. Twenty-one percent of open science hosts now block one, against eight percent in mid twenty twenty-three. Pre-print servers went from none of eleven to six of eleven. Among subscription publishers, it is seventy percent.",
+   "phonemes": "ænd ˈoʊpən sˈaɪəns wˈɛbsaɪts ɑːɹ stˈɑːɹɾɪŋ tə ʃˈʌt ˈaʊt ðə bˈɑːts ðæt kəlˈɛkt dˈeɪɾə fɔːɹ ˌeɪˈaɪ. twˈɛntiwˈʌn pɚsˈɛnt ʌv ˈoʊpən sˈaɪəns hˈoʊsts nˈaʊ blˈɑːk wˌʌn, ɐɡˈɛnst ˈeɪt pɚsˈɛnt ɪn mˈɪd twˈɛnti twˈɛntiθɹˈiː. pɹˈiːpɹˈɪnt sˈɜːvɚz wɛnt fɹʌm nˈʌn ʌv ᵻlˈɛvən tə sˈɪks ʌv ᵻlˈɛvən. ɐmˌʌŋ sʌbskɹˈɪpʃən pˈʌblɪʃɚz, ɪɾ ɪz sˈɛvənti pɚsˈɛnt.",
+   "seconds": 18.84
+  },
+  "h3": {
+   "scene": "models",
+   "text": "What it means: releasing data mostly helps whoever has the computing power to use it, and the open sites a lab depends on may start to restrict access. Keep copies of the data you rely on.",
+   "say": "What it means: releasing data mostly helps whoever has the computing power to use it, and the open sites a lab depends on may start to restrict access. Keep copies of the data you rely on.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: ɹᵻlˈiːsɪŋ dˈeɪɾə mˈoʊstli hˈɛlps huːˈɛvɚ hɐz ðə kəmpjˈuːɾɪŋ pˈaʊɚ tə jˈuːz ɪt, ænd ðɪ ˈoʊpən sˈaɪts ɐ lˈæb dᵻpˈɛndz ˌɔn mˈeɪ stˈɑːɹt tə ɹᵻstɹˈɪkt ˈæksɛs. kˈiːp kˈɑːpɪz ʌvðə dˈeɪɾə juː ɹᵻlˈaɪ ˈɔn.",
+   "seconds": 12.44
   },
   "i1": {
    "scene": "money",
-   "text": "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is 4.4 percent of revenue, or 1.9 percent against group revenue, and it fell for several of them in 2025 and 2026.",
-   "say": "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is four point four percent of revenue, or one point nine percent against group revenue, and it fell for several of them in twenty twenty-five and twenty twenty-six.",
-   "phonemes": "wˌʌt dˈʌz klˈoʊzd dˈeɪɾə ˈɜːn fɹʌm ˌeɪˈaɪ? fɔːɹ nˈaɪn lˈaɪsənsɚz ðæt dɪsklˈoʊz ɪt, ðə mˈiːdiːən ˌeɪˈaɪ lˈaɪsənsɪŋ ˈɪŋkʌm ɪz fˈɔːɹ pˈɔɪnt fˈɔːɹ pɚsˈɛnt ʌv ɹˈɛvənˌuː, ɔːɹ wˈʌn pˈɔɪnt nˈaɪn pɚsˈɛnt ɐɡˈɛnst ɡɹˈuːp ɹˈɛvənˌuː, ænd ɪt fˈɛl fɔːɹ sˈɛvɹəl ʌv ðˌɛm ɪn twˈɛnti twˈɛntifˈaɪv ænd twˈɛnti twˈɛntisˈɪks.",
-   "seconds": 17.24
+   "text": "Does keeping data closed pay? For nine companies that disclose it, the median income from licensing data to AI developers is 4.4 percent of revenue, or 1.9 percent against the whole parent company, and it fell for several of them in 2025 and 2026.",
+   "say": "Does keeping data closed pay? For nine companies that disclose it, the median income from licensing data to AI developers is four point four percent of revenue, or one point nine percent against the whole parent company, and it fell for several of them in twenty twenty-five and twenty twenty-six.",
+   "phonemes": "dˈʌz kˈiːpɪŋ dˈeɪɾə klˈoʊzd pˈeɪ? fɔːɹ nˈaɪn kˈʌmpəniz ðæt dɪsklˈoʊz ɪt, ðə mˈiːdiːən ˈɪŋkʌm fɹʌm lˈaɪsənsɪŋ dˈeɪɾə tʊ ˌeɪˈaɪ dɪvˈɛləpɚz ɪz fˈɔːɹ pˈɔɪnt fˈɔːɹ pɚsˈɛnt ʌv ɹˈɛvənˌuː, ɔːɹ wˈʌn pˈɔɪnt nˈaɪn pɚsˈɛnt ɐɡˈɛnst ðə hˈoʊl pˈɛɹənt kˈʌmpəni, ænd ɪt fˈɛl fɔːɹ sˈɛvɹəl ʌv ðˌɛm ɪn twˈɛnti twˈɛntifˈaɪv ænd twˈɛnti twˈɛntisˈɪks.",
+   "seconds": 18.92
   },
   "i2": {
    "scene": "money",
-   "text": "Where does AI-for-science capital go? Of 22.1 billion dollars raised by 86 companies, closed-data companies hold a third, and companies that say nothing about their data 55 percent, Isomorphic Labs alone 36. None of them opens the data its business runs on.",
-   "say": "Where does AI for science capital go? Of twenty-two point one billion dollars raised by eighty-six companies, closed-data companies hold a third, and companies that say nothing about their data fifty-five percent, Isomorphic Labs alone thirty-six. None of them opens the data its business runs on.",
-   "phonemes": "wˌɛɹ dˈʌz ˌeɪˈaɪ fɔːɹ sˈaɪəns kˈæpɪɾəl ɡˈoʊ? ʌv twˈɛntitˈuː pˈɔɪnt wˈʌn bˈɪliən dˈɑːlɚz ɹˈeɪzd baɪ ˈeɪɾisˈɪks kˈʌmpəniz, klˈoʊzddˈeɪɾə kˈʌmpəniz hˈoʊld ɐ θˈɜːd, ænd kˈʌmpəniz ðæt sˈeɪ nˈʌθɪŋ ɐbˌaʊt ðɛɹ dˈeɪɾə fˈɪftifˈaɪv pɚsˈɛnt, ˌaɪsəmˈɔːɹfɪk lˈæbz ɐlˈoʊn θˈɜːɾisˈɪks. nˈʌn ʌv ðˌɛm ˈoʊpənz ðə dˈeɪɾə ɪts bˈɪznəs ɹˈʌnz ˈɔn.",
-   "seconds": 19.71
+   "text": "Where does investment in AI for science go? Of 22.1 billion dollars raised by 86 companies, closed-data companies hold a third, and companies that say nothing about their data 55 percent, Isomorphic Labs alone 36. None of them opens the data its business runs on.",
+   "say": "Where does investment in AI for science go? Of twenty-two point one billion dollars raised by eighty-six companies, closed-data companies hold a third, and companies that say nothing about their data fifty-five percent, Isomorphic Labs alone thirty-six. None of them opens the data its business runs on.",
+   "phonemes": "wˌɛɹ dˈʌz ɪnvˈɛstmənt ɪn ˌeɪˈaɪ fɔːɹ sˈaɪəns ɡˈoʊ? ʌv twˈɛntitˈuː pˈɔɪnt wˈʌn bˈɪliən dˈɑːlɚz ɹˈeɪzd baɪ ˈeɪɾisˈɪks kˈʌmpəniz, klˈoʊzddˈeɪɾə kˈʌmpəniz hˈoʊld ɐ θˈɜːd, ænd kˈʌmpəniz ðæt sˈeɪ nˈʌθɪŋ ɐbˌaʊt ðɛɹ dˈeɪɾə fˈɪftifˈaɪv pɚsˈɛnt, ˌaɪsəmˈɔːɹfɪk lˈæbz ɐlˈoʊn θˈɜːɾisˈɪks. nˈʌn ʌv ðˌɛm ˈoʊpənz ðə dˈeɪɾə ɪts bˈɪznəs ɹˈʌnz ˈɔn.",
+   "seconds": 20.1
   },
   "i3": {
    "scene": "money",
-   "text": "Open data infrastructure runs on a median budget of 6.2 million dollars a year. Together, the 16 that publish a budget spend 427 million, 3.7 percent of the revenue of seven closed scholarly-data businesses.",
-   "say": "Open data infrastructure runs on a median budget of six point two million dollars a year. Together, the sixteen that publish a budget spend four hundred twenty-seven million, three point seven percent of the revenue of seven closed scholarly-data businesses.",
-   "phonemes": "ˈoʊpən dˈeɪɾə ˈɪnfɹəstɹˌʌktʃɚ ɹˈʌnz ˌɔn ɐ mˈiːdiːən bˈʌdʒɪt ʌv sˈɪks pˈɔɪnt tˈuː mˈɪliən dˈɑːlɚz ɐ jˈɪɹ. təɡˈɛðɚ, ðə sˈɪkstiːn ðæt pˈʌblɪʃ ɐ bˈʌdʒɪt spˈɛnd fˈɔːɹ hˈʌndɹɪd twˈɛntisˈɛvən mˈɪliən, θɹˈiː pˈɔɪnt sˈɛvən pɚsˈɛnt ʌvðə ɹˈɛvənˌuː ʌv sˈɛvən klˈoʊzd skˈɑːlɚlidˈeɪɾə bˈɪznəsᵻz.",
-   "seconds": 16.98
+   "text": "And open data infrastructure runs on a median budget of 6.2 million dollars a year. Together, the 16 that publish a budget spend 427 million, 3.7 percent of the revenue of seven closed scholarly-data businesses.",
+   "say": "And open data infrastructure runs on a median budget of six point two million dollars a year. Together, the sixteen that publish a budget spend four hundred twenty-seven million, three point seven percent of the revenue of seven closed scholarly-data businesses.",
+   "phonemes": "ænd ˈoʊpən dˈeɪɾə ˈɪnfɹəstɹˌʌktʃɚ ɹˈʌnz ˌɔn ɐ mˈiːdiːən bˈʌdʒɪt ʌv sˈɪks pˈɔɪnt tˈuː mˈɪliən dˈɑːlɚz ɐ jˈɪɹ. təɡˈɛðɚ, ðə sˈɪkstiːn ðæt pˈʌblɪʃ ɐ bˈʌdʒɪt spˈɛnd fˈɔːɹ hˈʌndɹɪd twˈɛntisˈɛvən mˈɪliən, θɹˈiː pˈɔɪnt sˈɛvən pɚsˈɛnt ʌvðə ɹˈɛvənˌuː ʌv sˈɛvən klˈoʊzd skˈɑːlɚlidˈeɪɾə bˈɪznəsᵻz.",
+   "seconds": 17.22
+  },
+  "i4": {
+   "scene": "money",
+   "text": "What it means: keeping scientific data closed in the hope of selling it to AI companies is a weak plan. What investors pay for is a lab that keeps producing new, reliable data.",
+   "say": "What it means: keeping scientific data closed in the hope of selling it to AI companies is a weak plan. What investors pay for is a lab that keeps producing new, reliable data.",
+   "phonemes": "wˌʌt ɪt mˈiːnz: kˈiːpɪŋ saɪəntˈɪfɪk dˈeɪɾə klˈoʊzd ɪnðə hˈoʊp ʌv sˈɛlɪŋ ɪt tʊ ˌeɪˈaɪ kˈʌmpəniz ɪz ɐ wˈiːk plˈæn. wˌʌt ɪnvˈɛstɚz pˈeɪ fɔːɹ ɪz ɐ lˈæb ðæt kˈiːps pɹədˈuːsɪŋ nˈuː, ɹᵻlˈaɪəbəl dˈeɪɾə.",
+   "seconds": 11.9
   },
   "j1": {
    "scene": "dal",
-   "text": "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the business, not the openness label. Ask what customers keep paying for once the code, designs and data are public.",
-   "say": "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the business, not the openness label. Ask what customers keep paying for once the code, designs and data are public.",
-   "phonemes": "wˌʌt dˈʌz ðɪs mˈiːn fɔːɹ dˌiːˌeɪˈɛl, ðə dˈɪdʒɪɾəl ˈælɔɪ lˈæb? ˈɛdɪsənz wˈʌnlˈaɪn ɐdvˈaɪs fɚɹən ɪnvˈɛstɚ: ˌʌndɚɹˈaɪt ðə bˈɪznəs, nˌɑːt ðɪ ˈoʊpənnəs lˈeɪbəl. ˈæsk wʌt kˈʌstəmɚz kˈiːp pˈeɪɪŋ fɔːɹ wˈʌns ðə kˈoʊd, dɪzˈaɪnz ænd dˈeɪɾə ɑːɹ pˈʌblɪk.",
-   "seconds": 14.34
+   "text": "What does this mean for DAL, the Digital Alloy Lab? Edison's advice to an investor: judge the business, not the openness label. Ask what customers will keep paying for once the code, designs and data are public.",
+   "say": "What does this mean for DAL, the Digital Alloy Lab? Edison's advice to an investor: judge the business, not the openness label. Ask what customers will keep paying for once the code, designs and data are public.",
+   "phonemes": "wˌʌt dˈʌz ðɪs mˈiːn fɔːɹ dˌiːˌeɪˈɛl, ðə dˈɪdʒɪɾəl ˈælɔɪ lˈæb? ˈɛdɪsənz ɐdvˈaɪs tʊ ɐn ɪnvˈɛstɚ: dʒˈʌdʒ ðə bˈɪznəs, nˌɑːt ðɪ ˈoʊpənnəs lˈeɪbəl. ˈæsk wʌt kˈʌstəmɚz wɪl kˈiːp pˈeɪɪŋ fɔːɹ wˈʌns ðə kˈoʊd, dɪzˈaɪnz ænd dˈeɪɾə ɑːɹ pˈʌblɪk.",
+   "seconds": 13.85
   },
   "j2": {
    "scene": "dal",
-   "text": "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the data behind each paper with a DOI, and keep bulk process data under a written embargo. Enveda, for example, put 1.2 million mass spectra on Zenodo under CC BY while keeping its proprietary spectra.",
-   "say": "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the data behind each paper with a D O I, and keep bulk process data under a written embargo. Enveda, for example, put one point two million mass spectra on Zenodo under C C BY while keeping its proprietary spectra.",
-   "phonemes": "wˈʌn mˈɪdəl kˈɔːɹs: fˈaɪl bᵻfˌɔːɹ pˈʌblɪʃɪŋ. ˈoʊpən ðə dɹˈaɪvɚz, mˈɛθədz, ˈɪntɚfˌeɪsᵻz ænd bˈɛntʃmɑːɹks. pˈʌblɪʃ ðə dˈeɪɾə bᵻhˌaɪnd ˈiːtʃ pˈeɪpɚ wɪð ɐ dˈiː ˈoʊ ˈaɪ, ænd kˈiːp bˈʌlk pɹˈɑːsɛs dˈeɪɾə ˌʌndɚɹ ɐ ɹˈɪʔn ɛmbˈɑːɹɡoʊ. ɛnvˈɛdə, fɔːɹ ɛɡzˈæmpəl, pˌʊt wˈʌn pˈɔɪnt tˈuː mˈɪliən mˈæs spˈɛktɹə ˌɔn zɛnˈoʊdoʊ ˌʌndɚ sˈiː sˈiː baɪ wˌaɪl kˈiːpɪŋ ɪts pɹəpɹˈaɪətɛɹi spˈɛktɹə.",
-   "seconds": 22.29
+   "text": "One middle course. Open what brings users in and makes results credible: drivers, methods, benchmarks, and the data behind each paper, with a DOI, a permanent link for citing it. Then file before publishing anything worth patenting, and hold the bulk process data back for a stated period, with the rule written down. Enveda, for example, put 1.2 million mass spectra online for anyone to use, while keeping its own.",
+   "say": "One middle course. Open what brings users in and makes results credible: drivers, methods, benchmarks, and the data behind each paper, with a D O I, a permanent link for citing it. Then file before publishing anything worth patenting, and hold the bulk process data back for a stated period, with the rule written down. Enveda, for example, put one point two million mass spectra online for anyone to use, while keeping its own.",
+   "phonemes": "wˈʌn mˈɪdəl kˈɔːɹs. ˈoʊpən wʌt bɹˈɪŋz jˈuːzɚz ɪn ænd mˌeɪks ɹɪzˈʌlts kɹˈɛdɪbəl: dɹˈaɪvɚz, mˈɛθədz, bˈɛntʃmɑːɹks, ænd ðə dˈeɪɾə bᵻhˌaɪnd ˈiːtʃ pˈeɪpɚ, wɪð ɐ dˈiː ˈoʊ ˈaɪ, ɐ pˈɜːmənənt lˈɪŋk fɔːɹ sˈaɪɾɪŋ ɪt. ðˈɛn fˈaɪl bᵻfˌɔːɹ pˈʌblɪʃɪŋ ˈɛnɪθˌɪŋ wˈɜːθ pˈæʔnɾɪŋ, ænd hˈoʊld ðə bˈʌlk pɹˈɑːsɛs dˈeɪɾə bˈæk fɚɹə stˈeɪɾᵻd pˈiəɹɪəd, wɪððə ɹˈuːl ɹˈɪʔn dˈaʊn. ɛnvˈɛdə, fɔːɹ ɛɡzˈæmpəl, pˌʊt wˈʌn pˈɔɪnt tˈuː mˈɪliən mˈæs spˈɛktɹə ˈɑːnlaɪn fɔːɹ ˈɛnɪwˌʌn tə jˈuːz, wˌaɪl kˈiːpɪŋ ɪts ˈoʊn.",
+   "seconds": 25.64
   },
   "j3": {
    "scene": "dal",
-   "text": "The SDL demo kit is a teaching and outreach product, not a venture: its stated margin is 2.24 dollars a kit, with 39 kits sold.",
-   "say": "The S D L demo kit is a teaching and outreach product, not a venture: its stated margin is two dollars and twenty-four cents a kit, with thirty-nine kits sold.",
-   "phonemes": "ðɪ ˈɛs dˈiː ˈɛl dˈɛmoʊ kˈɪt ɪz ɐ tˈiːtʃɪŋ ænd aʊtɹˈiːtʃ pɹˈɑːdʌkt, nˌɑːɾə vˈɛntʃɚ: ɪts stˈeɪɾᵻd mˈɑːɹdʒɪn ɪz tˈuː dˈɑːlɚz ænd twˈɛntifˈɔːɹ sˈɛnts ɐ kˈɪt, wɪð θˈɜːtinˈaɪn kˈɪts sˈoʊld.",
-   "seconds": 10.65
+   "text": "And keep copies of the open databases the lab builds on, such as the Materials Project, whose budgets are small. For whether DAL could ever become a business, paying customers, results that others can reproduce, and patents filed on time matter more than openness.",
+   "say": "And keep copies of the open databases the lab builds on, such as the Materials Project, whose budgets are small. For whether DAL could ever become a business, paying customers, results that others can reproduce, and patents filed on time matter more than openness.",
+   "phonemes": "ænd kˈiːp kˈɑːpɪz ʌvðɪ ˈoʊpən dˈeɪɾəbˌeɪsᵻz ðə lˈæb bˈɪldz ˈɔn, sˈʌtʃ ɐz ðə mətˈɪɹiəlz pɹˈɑːdʒɛkt, hˌuːz bˈʌdʒɪts ɑːɹ smˈɔːl. fɔːɹ wˈɛðɚ dˌiːˌeɪˈɛl kʊd ˈɛvɚ bɪkˌʌm ɐ bˈɪznəs, pˈeɪɪŋ kˈʌstəmɚz, ɹɪzˈʌlts ðæt ˈʌðɚz kæn ɹᵻpɹədˈuːs, ænd pˈæʔnts fˈaɪld ˌɔn tˈaɪm mˈæɾɚ mˈɔːɹ ðɐn ˈoʊpənnəs.",
+   "seconds": 17.02
   },
   "k1": {
    "scene": "verdicts",
-   "text": "Across all seventeen tests, seven concerns stand, some only narrowly. Four sit on the line, two were weakened, and four are mixed or unresolved.",
-   "say": "Across all seventeen tests, seven concerns stand, some only narrowly. Four sit on the line, two were weakened, and four are mixed or unresolved.",
-   "phonemes": "əkɹˌɑːs ˈɔːl sˈɛvəntˌiːn tˈɛsts, sˈɛvən kənsˈɜːnz stˈænd, sˌʌm ˈoʊnli nˈæɹoʊli. fˈɔːɹ sˈɪt ɔnðə lˈaɪn, tˈuː wɜː wˈiːkənd, ænd fˈɔːɹ ɑːɹ mˈɪkst ɔːɹ ˌʌnɹᵻzˈɑːlvd.",
-   "seconds": 9.45
+   "text": "Across all seventeen tests, seven worries hold up, some only narrowly. Four sit on the line, too close to call. Two turned out less serious than feared, and for four the answer is unclear or depends on the business.",
+   "say": "Across all seventeen tests, seven worries hold up, some only narrowly. Four sit on the line, too close to call. Two turned out less serious than feared, and for four the answer is unclear or depends on the business.",
+   "phonemes": "əkɹˌɑːs ˈɔːl sˈɛvəntˌiːn tˈɛsts, sˈɛvən wˈʌɹiz hˈoʊld ˈʌp, sˌʌm ˈoʊnli nˈæɹoʊli. fˈɔːɹ sˈɪt ɔnðə lˈaɪn, tˈuː klˈoʊs tə kˈɔːl. tˈuː tˈɜːnd ˈaʊt lˈɛs sˈɪɹiəs ðɐn fˈɪɹd, ænd fɔːɹ fˈɔːɹ ðɪ ˈænsɚɹ ɪz ʌŋklˈɪɹ ɔːɹ dᵻpˈɛndz ɔnðə bˈɪznəs.",
+   "seconds": 13.55
   },
   "k2": {
    "scene": "verdicts",
-   "text": "The limits: the samples are small and selected, nothing here is causal, and some classes are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
-   "say": "The limits: the samples are small and selected, nothing here is causal, and some classes are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
-   "phonemes": "ðə lˈɪmɪts: ðə sˈæmpəlz ɑːɹ smˈɔːl ænd sᵻlˈɛktᵻd, nˈʌθɪŋ hˈɪɹ ɪz kˈɔːzəl, ænd sˌʌm klˈæsᵻz ɑːɹ dʒˈʌdʒmənt kˈɔːlz ðæt ˈɛdɪsən ɹˈiːd dˈɪfɹəntli. ˈɛvɹi fˈɪɡjɚɹ ɪn ðɪs vˈɪdɪoʊ kˈʌmz fɹʌmðə dˈeɪɾə ɪnðə pˈʊl ɹᵻkwˈɛst.",
-   "seconds": 12.84
+   "text": "The limits: the samples are small and some were chosen, nothing here shows cause and effect, and some classifications are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
+   "say": "The limits: the samples are small and some were chosen, nothing here shows cause and effect, and some classifications are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
+   "phonemes": "ðə lˈɪmɪts: ðə sˈæmpəlz ɑːɹ smˈɔːl ænd sˌʌm wɜː tʃˈoʊzən, nˈʌθɪŋ hˈɪɹ ʃˈoʊz kˈɔːz ænd ɪfˈɛkt, ænd sˌʌm klˌæsɪfɪkˈeɪʃənz ɑːɹ dʒˈʌdʒmənt kˈɔːlz ðæt ˈɛdɪsən ɹˈiːd dˈɪfɹəntli. ˈɛvɹi fˈɪɡjɚɹ ɪn ðɪs vˈɪdɪoʊ kˈʌmz fɹʌmðə dˈeɪɾə ɪnðə pˈʊl ɹᵻkwˈɛst.",
+   "seconds": 14.55
   }
  }
 }
