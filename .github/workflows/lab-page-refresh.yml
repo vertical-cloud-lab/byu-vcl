@@ -1,0 +1,331 @@
+name: Weekly lab page refresh
+
+# Once a week, a Claude session refreshes the lab page
+# (https://vertical-cloud-lab.github.io/byu-vcl/) from public sources, and a
+# second job opens a pull request for sgbaird to review. Nothing is pushed to
+# main; merging the pull request is what deploys (pages.yml). The session's
+# instructions are docs/lab-page/PROMPT.md, which @claude runs can edit (this
+# file they can't). How it fits together: docs/lab-page/README.md.
+#
+#   refresh  Claude edits the page's data files (docs/lab-page/*.yml, and a
+#            thumbnail if a new talk needs one), runs render.py, and writes
+#            the pull request description. It reads public pages and threads,
+#            so it gets nothing worth hijacking: this job's read-only
+#            GITHUB_TOKEN and one seat token from the same pool as claude.yml.
+#            No tailnet, Pis, MQTT or other secrets.
+#   propose  Fresh runner, no Claude. Takes the patch only if every path is
+#            one of the page's own files, re-checks it with main's render.py,
+#            and opens the pull request from a new lab-page/refresh-* branch.
+
+on:
+  schedule:
+    # Mondays 14:00 UTC: 07:00 MST / 08:00 MDT.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Open a pull request (off = patch and summary as an artifact only)
+        type: boolean
+        default: true
+
+concurrency:
+  group: lab-page-refresh
+  cancel-in-progress: false
+
+env:
+  # "opus" is the CLI alias for the latest Opus.
+  REFRESH_MODEL: opus
+  REFRESH_EFFORT: high
+  REFRESH_ASSIGNEE: sgbaird
+  # The seat pool, as in claude.yml. A new seat needs its name here AND a
+  # TOK_<NAME> line in the pick step below, as well as in claude.yml.
+  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_PREFERRED: ""
+  # The only paths a refresh may change. Both jobs enforce it.
+  ALLOWED_PATHS: '^(docs/index\.html|docs/lab-page/(members|projects|publications|talks|recent)\.yml|docs/static/(SOURCES\.md|make_media\.py)|docs/static/images/[A-Za-z0-9._-]+\.(jpg|png))$'
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASH_DEFAULT_TIMEOUT_MS: "900000"
+      BASH_MAX_TIMEOUT_MS: "3600000"
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Same seat pool and same probe as claude.yml (copied verbatim, with
+      # MODEL set from this workflow's env).
+      - name: Pick a seat from the token pool
+        id: pick
+        env:
+          # Only the pool's own tokens, named one by one (GitHub flags workflows
+          # that pass toJSON(secrets) to a step as possibly malicious).
+          TOK_STERLING: ${{ secrets.CLAUDE_TOKEN_STERLING }}
+          TOK_MONGOOSE: ${{ secrets.CLAUDE_TOKEN_MONGOOSE }}
+          TOK_ELEPHANT: ${{ secrets.CLAUDE_TOKEN_ELEPHANT }}
+          TOK_DOLPHIN: ${{ secrets.CLAUDE_TOKEN_DOLPHIN }}
+          TOK_GOSHAWK: ${{ secrets.CLAUDE_TOKEN_GOSHAWK }}
+          TOK_HEDGEHOG: ${{ secrets.CLAUDE_TOKEN_HEDGEHOG }}
+          TOK_MEERKAT: ${{ secrets.CLAUDE_TOKEN_MEERKAT }}
+          TOK_MOOSE: ${{ secrets.CLAUDE_TOKEN_MOOSE }}
+          TOK_NEWT: ${{ secrets.CLAUDE_TOKEN_NEWT }}
+          TOK_PANTHER: ${{ secrets.CLAUDE_TOKEN_PANTHER }}
+          TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
+          TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
+          TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          MODEL: ${{ env.REFRESH_MODEL }}
+          SKIP_SEATS: ""
+        run: |
+          cat > "$RUNNER_TEMP/pick_seat.py" <<'PY'
+          import json, os, re, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+
+          secrets = {"CLAUDE_TOKEN_" + k[4:]: v for k, v in os.environ.items()
+                     if k.startswith("TOK_") and v}
+          seats = sorted(k[len("CLAUDE_TOKEN_"):] for k in secrets)
+          allow = os.environ.get("CLAUDE_TOKEN_POOL", "").split()
+          if allow:
+              missing = [x for x in allow if x not in seats]
+              if missing:
+                  print(f"In CLAUDE_TOKEN_POOL but not a secret here: {' '.join(missing)}")
+              seats = [x for x in allow if x in seats]
+          preferred =[x for x in os.environ.get("CLAUDE_TOKEN_PREFERRED", "").split() if x in seats]
+          rest = [x for x in seats if x not in preferred]
+          if rest:
+              k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) % len(rest)
+              rest = rest[k:] + rest[:k]
+          skip = set(os.environ.get("SKIP_SEATS", "").split())
+          order = [x for x in preferred + rest if x not in skip]
+          model = os.environ.get("MODEL") or "opus"
+          base = {k: v for k, v in os.environ.items()
+                  if not k.startswith(("TOK_", "ANTHROPIC_", "CLAUDE_CODE_OAUTH"))}
+
+          print(f"{len(seats)} seats in the pool; probing on {model} in this order: {' '.join(order) or '(none)'}")
+
+          # Every seat is probed at once. The one-word probe's stream-json output carries Claude Code's
+          # rate_limit_event, with the seat's 5-hour and 7-day utilization, so the pick can prefer seats
+          # with headroom instead of taking the first that answers (a seat at 93 % of its 5-hour window
+          # once ran out partway through a long run).
+          def probe(name):
+              env = dict(base, CLAUDE_CODE_OAUTH_TOKEN=secrets["CLAUDE_TOKEN_" + name],
+                         CLAUDE_CONFIG_DIR=tempfile.mkdtemp())
+              try:
+                  p = subprocess.run(["claude", "-p", "Reply with the single word ok.", "--model", model,
+                                      "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
+                                     env=env, capture_output=True, text=True, timeout=120,
+                                     stdin=subprocess.DEVNULL)
+              except Exception as exc:
+                  return name, None, f"probe failed ({type(exc).__name__})"
+              res, use = None, {}
+              for line in p.stdout.splitlines():
+                  try:
+                      m = json.loads(line)
+                  except ValueError:
+                      continue
+                  if m.get("type") == "rate_limit_event":
+                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                  elif m.get("type") == "result":
+                      res = m
+              if res and not res.get("is_error"):
+                  return name, use, "ok"
+              res = res or {}
+              msg = re.sub(r"\s+", " ", str(res.get("result") or res.get("errors") or "no result"))[:160]
+              return name, None, f"skipped ({msg})"
+
+          # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
+          def tier(use):
+              f = float(use.get("five_hour") or 0.0)
+              s = float(use.get("seven_day") or 0.0)
+              return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = {n: (use, why) for n, use, why in ex.map(probe, order)}
+          for n in order:
+              use, why = results[n]
+              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              print(f"  {n}: {why}{shown}")
+
+          # The first seat in the rotation order within the best tier, so runs that start together
+          # still spread across seats.
+          ok = [n for n in order if results[n][1] == "ok"]
+          chosen = ""
+          if ok:
+              best = min(tier(results[n][0]) for n in ok)
+              chosen = next(n for n in ok if tier(results[n][0]) == best)
+          # The retry skips the chosen seat and the ones that failed, and re-probes the rest.
+          tried = ([chosen] if chosen else []) + [n for n in order if results[n][1] != "ok"]
+
+          print(f"Seat for this attempt: {chosen or '(none answered; using CLAUDE_CODE_OAUTH_TOKEN)'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"seat={chosen}\n")
+              fh.write(f"tried={' '.join(tried)}\n")
+          PY
+          command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          python3 "$RUNNER_TEMP/pick_seat.py"
+
+      - name: Refresh the page
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The job's own read-only token, not the Claude app's write token.
+          github_token: ${{ github.token }}
+          prompt: |
+            This is the scheduled weekly refresh of the Vertical Cloud Lab's page,
+            https://vertical-cloud-lab.github.io/byu-vcl/
+            (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+
+            Your instructions are in docs/lab-page/PROMPT.md in this checkout. Read that file first and
+            follow it. Edit only the files it names. Write the pull request description to
+            ${{ runner.temp }}/lab-page/summary.md. A later job, not you, opens the pull request; you
+            can't push, comment or open anything yourself.
+          claude_args: |
+            --model ${{ env.REFRESH_MODEL }}
+            --effort ${{ env.REFRESH_EFFORT }}
+            --permission-mode bypassPermissions
+
+      - name: Collect the changes
+        id: collect
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/lab-page"
+          mkdir -p "$out"
+          git add -A -- docs/
+          # Only the page's own files are proposed; anything else is reported and dropped.
+          git diff --cached --name-only --no-renames -z | while IFS= read -r -d '' f; do
+            if ! grep -qE "$ALLOWED_PATHS" <<<"$f"; then
+              git reset -q -- "$f"
+              echo "::warning::Not proposed, outside the page's files: $f"
+            fi
+          done
+          git diff --cached --binary --no-renames > "$out/changes.patch"
+          git diff --cached --stat --no-renames > "$out/stat.txt"
+          [[ -s "$out/summary.md" ]] || echo "(The session wrote no summary.)" > "$out/summary.md"
+          if [[ -s "$out/changes.patch" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          { echo "### Summary"; echo; cat "$out/summary.md"; echo; echo '```'; cat "$out/stat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the patch and summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-page-refresh
+          path: ${{ runner.temp }}/lab-page/
+          retention-days: 30
+
+  propose:
+    needs: refresh
+    if: ${{ needs.refresh.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.open_pr) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download the patch
+        uses: actions/download-artifact@v4
+        with:
+          name: lab-page-refresh
+          path: ${{ runner.temp }}/lab-page
+
+      - name: Apply the patch if it touches only the page's files
+        run: |
+          set -euo pipefail
+          patch="$RUNNER_TEMP/lab-page/changes.patch"
+          size=$(stat -c %s "$patch")
+          if (( size > 30000000 )); then echo "::error::The patch is $size bytes; refusing."; exit 1; fi
+          # Every path in the patch must be allowed (git quotes unusual names,
+          # and a quoted name never matches, so those are refused too).
+          bad=$(git apply --numstat "$patch" | cut -f3- | grep -vE "$ALLOWED_PATHS" || true)
+          if [[ -n "$bad" ]]; then echo "::error::The patch touches files outside the page:"; echo "$bad"; exit 1; fi
+          # No symlinks, submodules, executables or mode changes.
+          if git apply --summary "$patch" | grep -E 'mode change|create mode (120000|160000|100755)'; then
+            echo "::error::The patch changes file modes or adds a symlink, submodule or executable."; exit 1
+          fi
+          git apply --index "$patch"
+          git diff --cached --stat
+
+      # render.py is main's copy: the patch can't touch it (see ALLOWED_PATHS).
+      - name: Check the page with main's render.py and the local links
+        run: |
+          python3 docs/lab-page/render.py --check
+          mkdir -p _site/static
+          cp docs/index.html docs/.nojekyll _site/
+          cp -r docs/static/images docs/static/videos _site/static/
+          python3 - <<'PY'
+          import re, pathlib, sys
+          html = pathlib.Path("_site/index.html").read_text(encoding="utf-8")
+          refs = set()
+          for attr, val in re.findall(r'(src|href|poster|srcset)="([^"]+)"', html):
+              if attr == "srcset":
+                  refs.update(c.split()[0] for c in val.split(",") if c.strip())
+              else:
+                  refs.add(val)
+          local = sorted(r for r in refs if not re.match(r'(?:[a-z]+:|#|//)', r))
+          missing = [r for r in local if not (pathlib.Path("_site") / r.split("#")[0].split("?")[0]).exists()]
+          print(f"{len(local)} local references, {len(missing)} missing")
+          for r in missing:
+              print("  missing:", r)
+          sys.exit(1 if missing else 0)
+          PY
+          rm -rf _site
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          branch="lab-page/refresh-$day-r$GITHUB_RUN_NUMBER"
+          git switch -c "$branch"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Weekly lab page refresh, $day" \
+            -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # A new branch, never main.
+          git push origin "HEAD:refs/heads/$branch"
+          # The description is written from public text: defuse every @mention.
+          python3 - "$RUNNER_TEMP/lab-page/summary.md" > "$RUNNER_TEMP/body.md" <<'PY'
+          import re, sys
+          s = open(sys.argv[1], encoding="utf-8").read()
+          s = re.sub(r"(?<![\w`])@(?=[A-Za-z0-9])", "@​", s)
+          print(s[:60000])
+          print("\n---\nOpened by `lab-page-refresh.yml` from `docs/lab-page/PROMPT.md`. "
+                "Merging deploys the page. Reply here to steer next week's run.")
+          PY
+          url=$(gh pr create --base main --head "$branch" --title "Weekly lab page refresh, $day" \
+                --body-file "$RUNNER_TEMP/body.md" --assignee "$REFRESH_ASSIGNEE")
+          echo "Opened $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          new=${url##*/}
+          # Older refresh PRs nobody has touched are superseded; the rest stay open.
+          for n in $(gh pr list --state open --limit 50 --json number,headRefName \
+                       --jq '.[] | select(.headRefName | startswith("lab-page/refresh-")) | .number'); do
+            [[ "$n" == "$new" ]] && continue
+            people=$(gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --jq '[.[] | select(.user.type != "Bot")] | length')
+            reviews=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/reviews" --jq 'length')
+            commits=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --jq '[.[] | select(.author.login != "github-actions[bot]")] | length')
+            if (( people == 0 && reviews == 0 && commits == 0 )); then
+              gh pr close "$n" --delete-branch --comment "Superseded by #$new, which redoes these updates from the current main."
+            else
+              gh pr comment "$n" --body "A newer refresh is #$new. This one has comments, reviews or commits from people, so it stays open."
+            fi
+          done
