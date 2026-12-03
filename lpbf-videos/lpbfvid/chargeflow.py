@@ -265,7 +265,10 @@ class ChargeFlow:
         step(0.5 * f, rb.line_to(lvl(c_r, d1)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(OPEN_RACK), hold=H(0.05))
         rb.release("crack")
-        step(0.7 * f, rb.line_to(lvl(c_r - d1 * bk, d1)), hold=H(0.05))
+        # out the way it came in, 30 mm up (PR 318 backs out level at the grasp's height: from the far end of this rack
+        # that leaves the forearm in the rePowder's HMI)
+        step(0.3 * f, rb.line_to(lvl(c_r + (0, 0, 30), d1)), hold=H(0.05))
+        step(0.7 * f, rb.line_to(lvl(c_r - d1 * bk + (0, 0, 30), d1)), hold=H(0.05))
 
     # ------------------------------------------------------------------------------------------ the layers
     def layer1(self, i, fast):
@@ -422,24 +425,106 @@ class ChargeFlow:
         self.clean_die(f, H, detail)
         self.park(f, H)
 
+    def _track(self, q, T0, T1, n=16):
+        """The joint path along the straight tool line T0 -> T1 from q (at T0), or None where the arm would flip."""
+        import ur_arm
+        from scipy.spatial.transform import Rotation, Slerp
+        inv = np.linalg.inv(self.sc.world(self.rb.root))
+        sl = Slerp([0.0, 1.0], Rotation.from_matrix(np.stack([T0[:3, :3], T1[:3, :3]])))
+        path = []
+        for s_ in np.linspace(0.0, 1.0, n + 1)[1:]:
+            M = np.eye(4)
+            M[:3, :3] = sl([s_]).as_matrix()[0]
+            M[:3, 3] = T0[:3, 3] + (T1[:3, 3] - T0[:3, 3]) * s_
+            qn = ur_arm.ik(self.rb.model, inv @ M, q)
+            if np.abs(qn - q).max() > np.radians(25):
+                return None
+            path.append(qn)
+            q = qn
+        return path
+
+    def carrier_plans(self, i, k):
+        """Ways to set the held cup i in carrier pocket k, nearest PR 318's direction first: (d, bc, q0), a level
+        direction, how far back the line in starts, and the IK branch to start it in, such that in that one branch the
+        line in 40 mm up, the 40 mm down into the pocket, the fingers opening and the line back out at the grasp height
+        are all clear, the last two with the cup left in the pocket. PR 318's aim() checks the way out with the cup
+        still in the hand, dragged back through the carrier's wall, so beside the base cameras it found no clear
+        direction at all and its fallback put the fingers through the left one."""
+        import collide
+        rb, sc, cs, arm = self.rb, self.sc, self.cs, self.arm
+        c = cs.carrier_seat(arm, k) + (0, 0, CUP_GRASP)
+        cup, plug = f"cup{i}", f"plug{i}"
+        only = {cup, plug, arm.cab}
+        chk = rb.checker()
+        W = chk.snapshot()
+        inv = np.linalg.inv(sc.world(rb.root))
+        g_held, off = rb.held
+        gm0 = sc.gmat[g_held].copy()
+        pref = -(sc.world(arm.cab)[:2, 1])                    # toward the MiR's -y side, as PR 318's (0, -1)
+        a0 = math.atan2(pref[0], pref[1])
+        angs = sorted(range(-180, 180, 5), key=lambda g: abs((math.radians(g) - a0 + math.pi) % (2 * math.pi) - math.pi))
+
+        def clear(path, close, world, allow=frozenset()):
+            return not any(chk.collisions(q, close, world, set(allow), first=True) for q in path)
+        for bc in (170, 120, 90):
+            for g in angs:
+                a = math.radians(g)
+                d = np.array([math.sin(a), math.cos(a), 0.0])
+
+                def P(back, up):
+                    return lvl(np.asarray(c) - d * back + (0, 0, up), d)
+                for q0 in collide.ik_all(rb.model, inv @ P(bc, 40), rb.q):
+                    if chk.collisions(q0, GRIP_CUP, W, set(), first=True):
+                        continue
+                    p_in = self._track(q0, P(bc, 40), P(0, 40))
+                    if p_in is None or not clear(p_in, GRIP_CUP, W):
+                        continue
+                    p_dn = self._track(p_in[-1], P(0, 40), P(0, 0), n=6)
+                    if p_dn is None:
+                        continue
+                    if not clear(p_dn, GRIP_CUP, W, chk.touching(p_dn[-1], GRIP_CUP, W) & only):
+                        continue
+                    p_out = self._track(p_dn[-1], P(0, 0), P(bc, 0))
+                    if p_out is None:
+                        continue
+                    # the cup left in the pocket, the hand empty: the fingers open, then the line back out
+                    sc.gmat[g_held] = rb.tcp_world(p_dn[-1]) @ off
+                    rb.held = None
+                    try:
+                        W2 = chk.snapshot()
+                        allow = (chk.touching(p_dn[-1], OPEN_CUP, W2) & only) | {cup, plug}
+                        ok = clear([p_dn[-1]], OPEN_CUP, W2, allow) and clear(p_out, OPEN_CUP, W2, allow)
+                    finally:
+                        sc.gmat[g_held] = gm0
+                        rb.held = (g_held, off)
+                        chk.snapshot()
+                    if ok:
+                        yield d, bc, q0
+
     def to_carrier(self, i, k, f, H, detail):
         rb, step, ap, cs, arm = self.rb, self.step, self.ap, self.cs, self.arm
         c = cs.carrier_seat(arm, k) + (0, 0, CUP_GRASP)
-        only = {f"cup{i}", f"plug{i}", arm.cab}
-        prefer = tuple(-(self.sc.world(arm.cab)[:2, 1]))          # toward the MiR's -y side, as PR 318's (0, -1)
-        for bc in (170, 120, 90):
-            d = ap.aim(c, [(bc, 40, GRIP_CUP), (0, 40, GRIP_CUP), (0, 1, GRIP_CUP), (0, 1, OPEN_CUP), (bc, 0, OPEN_CUP)],
-                       prefer, step=15 if bc == 170 else 5, only=only, fallback=False,
-                       lines=[((bc, 40), (0, 40), GRIP_CUP, (f"cup{i}", f"plug{i}")),
-                              ((0, 0), (bc, 0), OPEN_CUP, (f"cup{i}", f"plug{i}"))])
-            if d is not None:
+        import collide
+        plan = None
+        for n_, (d, bc, q0) in enumerate(self.carrier_plans(i, k)):
+            # the first that the joint planner can reach from here (from the doser's fork, the nearest pre-pose for
+            # the last pocket has no path round the arm's own cabinet in 10000 tries)
+            got, _ = collide.plan_joint_move(rb.checker(), rb.q, q0, rb.close, iters=1500, retry=False)
+            if got is not None:
+                plan = (d, bc, q0)
                 break
+            if n_ >= 11:
+                break
+        if plan is not None:
+            d, bc, q0 = plan
+            go = rb.joint_to(q1=q0)
         else:
+            print(f"warning: no clear way to carrier pocket {k} for cup {i}", flush=True)
             bc = 170
-            d = ap.aim(c, [(bc, 40, GRIP_CUP), (0, 40, GRIP_CUP), (0, 1, GRIP_CUP), (0, 1, OPEN_CUP), (bc, 0, OPEN_CUP)],
-                       prefer, only=only)
-        step(1.6 * f, ap.pre(lvl(c - d * bc + (0, 0, 40), d), lvl(c + (0, 0, 40), d)), hold=H(0.05),
-             cam=self.cam_carrier() if detail else None, fov=40.0)
+            d = ap.aim(c, [(bc, 40, GRIP_CUP), (0, 40, GRIP_CUP), (0, 1, GRIP_CUP)], ap.radial(c),
+                       only={f"cup{i}", f"plug{i}", arm.cab})
+            go = ap.pre(lvl(c - d * bc + (0, 0, 40), d), lvl(c + (0, 0, 40), d))
+        step(1.6 * f, go, hold=H(0.05), cam=self.cam_carrier() if detail else None, fov=40.0)
         step(0.7 * f, rb.line_to(lvl(c + (0, 0, 40), d)), hold=H(0.05))
         step(0.6 * f, rb.line_to(lvl(c, d)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(OPEN_CUP), hold=H(0.05))

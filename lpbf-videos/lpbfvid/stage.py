@@ -24,7 +24,9 @@ reproduces the four videos uploaded first.
 In "enclosure" two more loose items move, so that a MiR250 (0.79 m across with its Class D unit) and the lift table
 can get through the page-bottom strip doorway and along the aisle: the chair just inside that doorway (PR 441's
 prop 5) and the tall bin beside it (prop 6) go to the aisle's far end, by the cabinet and the heat exchanger
-(AISLE_PROPS). And the two frame posts PR 441 draws inside the strip doorways are left out (lpbfvid.cb154).
+(AISLE_PROPS). And the two frame posts PR 441 draws inside the strip doorways are left out (lpbfvid.cb154). With
+the charge station inside (DOSER_INSIDE), the rubber floor mat in front of the rePowder (PR 441's prop 0) is taken up
+as well (TAKEN_UP): arm 1's MiR250 works the furnace and the container over that floor.
 
 Not documented anywhere and assumed here (each is listed in the PR description and the issue thread):
 
@@ -56,6 +58,10 @@ DOSER = os.environ.get("LPBF_DOSER", places.LAYOUT_DOSER)
 if DOSER not in ("inside", "outside"):
     raise SystemExit(f"LPBF_DOSER={DOSER!r}: inside or outside")
 DOSER_INSIDE = LAYOUT == "enclosure" and DOSER == "inside"
+# PR 441's rubber floor mat in front of the rePowder (0.9 x 1.2 m, 12 mm thick, x 1745..2645, y -2002..-802) is taken
+# up in that layout: arm 1's MiR250 works the furnace and the container over that floor, and its body (drawn down to
+# the floor) would cut 12 mm into the mat on every drive (video 4a's audit, 2026-12-03)
+TAKEN_UP = ("floorMat",) if DOSER_INSIDE else ()
 # PR 441 lab.js: { kind: 'labBench', opts: { w: 2.6, d: 1.3, h: 0.91 }, x: F(13.2), y: F(21.6) }
 ISLAND = dict(x=13.2 * FT, y=-21.6 * FT, w=2600.0, d=1300.0, h=910.0)
 ISLAND_EDGE_Y = ISLAND["y"] + ISLAND["d"] / 2            # the island's edge nearest the enclosure
@@ -154,7 +160,8 @@ class Set:
 
     def __init__(self, sc, with_printer=True, booth_opacity=None, skip_stations=(), skip_props=(), fasteners=False):
         self.sc = sc
-        self.room = cb154.Room(sc, booth_opacity=booth_opacity, skip_stations=skip_stations, skip_props=skip_props)
+        self.room = cb154.Room(sc, booth_opacity=booth_opacity, skip_stations=skip_stations,
+                               skip_props=tuple(skip_props) + TAKEN_UP)
         self.moved = []
         if LAYOUT == "enclosure":
             self._enclosure_layout()
