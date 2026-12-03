@@ -36,6 +36,8 @@ LAB_TOUR = ("byu-vcl", "97a1dc3ce1bfa7f1bb3ac356e6509b1b7c70c61b")  # PR 441, CB
 HIGHLIGHT = ("byu-vcl", "7c8ceb02d852550795f5eea7785088714b4e5fc4")  # PR 390, vertical-lab overview
 FLOORSPACE = ("byu-vcl", "1807420a4cffda06aa3c3f713cba78adb35c6afc")  # PR 406, three labs on floor space
 ROBOT_ARMS = ("robot-arms", "ad19ae354079609d0f2912de10cdff71c8151a64")  # robot-arms PR 97, talk frames
+TWIN5 = ("byu-vcl", "4bb91b168d0cdcd9e612bbe420d17e233fd2e28f")  # PR 405, twin round 5
+WORTH_IT = ("byu-vcl", "54f49f870175c53d86d61a846ca239bebac6e0c6")  # PR 410, is the vertical lab worth it?
 
 
 def fetch(src, path):
@@ -110,6 +112,16 @@ def floorspace():
     frame(v, 129.0, "floorspace_compare.jpg", 1600)  # the closing comparison of the plans
 
 
+def twin5():
+    """Round 5: days to each target, like with like (a simulation)."""
+    jpg(Image.open(fetch(TWIN5, "vertical-lab/out/twin5/fig/twin5_four_ways.png")), "twin5.jpg", 1600, quality=88)
+
+
+def worth_it():
+    """Outside users added to the twin's year, three layouts (a simulation)."""
+    jpg(Image.open(fetch(WORTH_IT, "vertical-lab/out/worth_it/worth_it.png")), "worth_it.jpg", 1600, quality=88)
+
+
 def cb154_model():
     """The walk-based model of CB154: the finished room, three-quarter view, cropped to the room."""
     im = Image.open(fetch(LAB_TOUR, "docs/lab-tour/populate/full.png"))
@@ -153,7 +165,7 @@ def talk():
         jpg(Image.open(fetch(ROBOT_ARMS, f"docs/static/images/{name}")), name, 1280)
 
 
-OUTPUTS = [teaser, vl_route, floorspace, cb154_model, cb154_plan, cb154_compare, cb154_populate, air_enclosure,
+OUTPUTS = [teaser, vl_route, floorspace, twin5, worth_it, cb154_model, cb154_plan, cb154_compare, cb154_populate, air_enclosure,
            talk]
 
 if __name__ == "__main__":
