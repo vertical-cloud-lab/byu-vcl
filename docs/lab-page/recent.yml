@@ -33,8 +33,8 @@ recent:
   - date: 2026-09-30
     text: "An AI agent doses 8 g of Al 4047 for an atomizer charge with the [powder doser](https://vertical-cloud-lab.github.io/powder-doser/)."
 
-  - date: 2026-09-22
-    text: "A [preprint on the custom induction furnace](https://arxiv.org/abs/2609.22118): a commercial RF induction generator retrofitted into a computer-controlled annealing system with vacuum and gas."
+  - date: 2026-09
+    text: "A [preprint on the custom induction furnace](https://arxiv.org/abs/2609.22118) is on arXiv: a commercial RF induction generator retrofitted into a computer-controlled annealing system with vacuum and gas."
 
   - date: 2026-06-03
     text: "*Honegumi*, an interface for adopting Bayesian optimization in experimental materials science, is out in [npj Computational Materials](https://doi.org/10.1038/s41524-026-02156-0)."

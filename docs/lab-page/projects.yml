@@ -28,7 +28,7 @@ featured:
     page: https://vertical-cloud-lab.github.io/tensegrity-optimization/
     page_live: true
     image: static/images/proj-tensegrity.jpg
-    blurb: "Experiment-driven Bayesian optimization of tensegrity-inspired structures, printed in one piece from rigid PLA and flexible TPU and drop-tested. 35 specimens in four batches; the best design lowered transmissibility to 0.803."
+    blurb: "Experiment-driven Bayesian optimization of tensegrity-inspired structures, printed in one piece from rigid PLA and flexible TPU and drop-tested. 35 specimens in four batches; the final batch's best-predicted design reached a transmissibility of 0.803, 10% below the best initial specimen."
 
 repos:
   - name: Robot arms
