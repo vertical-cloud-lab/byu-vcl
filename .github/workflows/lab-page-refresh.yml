@@ -2,7 +2,7 @@ name: Weekly lab page refresh
 
 # Once a week, a Claude session refreshes the lab page
 # (https://vertical-cloud-lab.github.io/byu-vcl/) from public sources, and a
-# second job opens a pull request for sgbaird to review. Nothing is pushed to
+# second job hands sgbaird a pull request to open and review. Nothing is pushed to
 # main; merging the pull request is what deploys (pages.yml). The session's
 # instructions are docs/lab-page/PROMPT.md, which @claude runs can edit (this
 # file they can't). How it fits together: docs/lab-page/README.md.
@@ -15,7 +15,10 @@ name: Weekly lab page refresh
 #            No tailnet, Pis, MQTT or other secrets.
 #   propose  Fresh runner, no Claude. Takes the patch only if every path is
 #            one of the page's own files, re-checks it with main's render.py,
-#            and opens the pull request from a new lab-page/refresh-* branch.
+#            pushes it to a new lab-page/refresh-* branch, and posts a one-click
+#            "open the pull request" link and the summary on the tracking issue
+#            (label lab-page-refresh). The vertical-cloud-lab org doesn't let
+#            Actions open pull requests, so sgbaird opens it from that link.
 
 on:
   schedule:
@@ -24,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       open_pr:
-        description: Open a pull request (off = patch and summary as an artifact only)
+        description: Push a branch and post it on the tracking issue (off = patch and summary as an artifact only)
         type: boolean
         default: true
 
@@ -233,9 +236,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write       # a new lab-page/refresh-* branch, never main
+      issues: write         # the tracking issue and its label
+      pull-requests: read   # to keep branches that already have a pull request
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -272,60 +275,107 @@ jobs:
           mkdir -p _site/static
           cp docs/index.html docs/.nojekyll _site/
           cp -r docs/static/images docs/static/videos _site/static/
+          # The vertical lab project page (PR 501) at /byu-vcl/vertical-lab/,
+          # once it is on main. Same rule: only its page and media.
+          if [[ -f docs/vertical-lab/index.html ]]; then
+            mkdir -p _site/vertical-lab/static
+            cp docs/vertical-lab/index.html _site/vertical-lab/
+            for d in images videos; do
+              if [[ -d "docs/vertical-lab/static/$d" ]]; then
+                cp -r "docs/vertical-lab/static/$d" _site/vertical-lab/static/
+              fi
+            done
+          fi
           python3 - <<'PY'
           import re, pathlib, sys
-          html = pathlib.Path("_site/index.html").read_text(encoding="utf-8")
-          refs = set()
-          for attr, val in re.findall(r'(src|href|poster|srcset)="([^"]+)"', html):
-              if attr == "srcset":
-                  refs.update(c.split()[0] for c in val.split(",") if c.strip())
-              else:
-                  refs.add(val)
-          local = sorted(r for r in refs if not re.match(r'(?:[a-z]+:|#|//)', r))
-          missing = [r for r in local if not (pathlib.Path("_site") / r.split("#")[0].split("?")[0]).exists()]
-          print(f"{len(local)} local references, {len(missing)} missing")
-          for r in missing:
-              print("  missing:", r)
-          sys.exit(1 if missing else 0)
+          site = pathlib.Path("_site")
+          bad = 0
+          for page in sorted(site.rglob("index.html")):
+              html = page.read_text(encoding="utf-8")
+              refs = set()
+              for attr, val in re.findall(r'(src|href|poster|srcset)="([^"]+)"', html):
+                  if attr == "srcset":
+                      refs.update(c.split()[0] for c in val.split(",") if c.strip())
+                  else:
+                      refs.add(val)
+              local = sorted(r for r in refs
+                             if not re.match(r'(?:[a-z]+:|#|//)', r))
+              missing = [r for r in local
+                         if not (page.parent / r.split("#")[0].split("?")[0]).exists()]
+              print(f"{page.relative_to(site)}: {len(local)} local references, {len(missing)} missing")
+              for r in missing:
+                  print("  missing:", r)
+              bad += len(missing)
+          sys.exit(1 if bad else 0)
           PY
           rm -rf _site
 
-      - name: Open the pull request
+      # The vertical-cloud-lab org doesn't allow GitHub Actions to create pull
+      # requests, so this pushes the branch and posts a one-click link (GitHub's
+      # quick_pull compare page) on a tracking issue assigned to sgbaird.
+      - name: Push the branch and post it on the tracking issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           day=$(date -u +%F)
           branch="lab-page/refresh-$day-r$GITHUB_RUN_NUMBER"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git switch -c "$branch"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Weekly lab page refresh, $day" \
-            -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            commit -q -m "Weekly lab page refresh, $day" -m "Run $run_url"
           # A new branch, never main.
           git push origin "HEAD:refs/heads/$branch"
-          # The description is written from public text: defuse every @mention.
-          python3 - "$RUNNER_TEMP/lab-page/summary.md" > "$RUNNER_TEMP/body.md" <<'PY'
-          import re, sys
-          s = open(sys.argv[1], encoding="utf-8").read()
+
+          # One open tracking issue, found by its label; created on the first run.
+          gh label create lab-page-refresh --color 0e8a16 \
+            --description "Weekly lab page refresh (lab-page-refresh.yml)" --force >/dev/null
+          issue=$(gh issue list --label lab-page-refresh --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [[ -z "$issue" ]]; then
+            printf '%s\n' \
+              "Each Monday, \`lab-page-refresh.yml\` refreshes the lab page (https://vertical-cloud-lab.github.io/byu-vcl/) from public sources, following \`docs/lab-page/PROMPT.md\`, and pushes the result to a new \`lab-page/refresh-*\` branch." \
+              "" \
+              "It posts each run here as a comment with a one-click link that opens the pull request; the org doesn't let Actions open pull requests themselves. Merging the pull request deploys the page." \
+              "" \
+              "Reply here, or on a refresh pull request, to steer the next run: the session reads both and treats Sterling's replies as decisions." \
+              > "$RUNNER_TEMP/issue.md"
+            url=$(gh issue create --title "Weekly lab page refresh" --label lab-page-refresh \
+                    --assignee "$REFRESH_ASSIGNEE" --body-file "$RUNNER_TEMP/issue.md")
+            issue=${url##*/}
+          fi
+
+          # The summary is written from public text: defuse every @mention.
+          python3 - "$RUNNER_TEMP/lab-page/summary.md" "$RUNNER_TEMP/lab-page/stat.txt" "$branch" "$day" "$issue" "$run_url" \
+            > "$RUNNER_TEMP/comment.md" <<'PY'
+          import os, re, sys, urllib.parse
+          summary, stat, branch, day, issue, run_url = sys.argv[1:7]
+          s = open(summary, encoding="utf-8").read()
           s = re.sub(r"(?<![\w`])@(?=[A-Za-z0-9])", "@​", s)
-          print(s[:60000])
-          print("\n---\nOpened by `lab-page-refresh.yml` from `docs/lab-page/PROMPT.md`. "
-                "Merging deploys the page. Reply here to steer next week's run.")
+          # Even inside code spans, so no trigger phrase survives.
+          s = re.sub(r"@(?=claude)", "@​", s, flags=re.I)
+          title = f"Weekly lab page refresh, {day}"
+          pr_body = (f"Weekly lab page refresh from {run_url}.\n\n"
+                     f"The summary, and where to steer the next run, are on #{issue}. Merging deploys the page.")
+          repo = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+          link = (f"{repo}/compare/main...{urllib.parse.quote(branch)}?quick_pull=1"
+                  f"&title={urllib.parse.quote(title)}&body={urllib.parse.quote(pr_body)}")
+          print(f"### {title}\n")
+          print(f"**[Open the pull request]({link})** for branch `{branch}` ([run]({run_url})).\n")
+          print(s[:55000])
+          print("\n```\n" + open(stat, encoding="utf-8").read().strip() + "\n```")
           PY
-          url=$(gh pr create --base main --head "$branch" --title "Weekly lab page refresh, $day" \
-                --body-file "$RUNNER_TEMP/body.md" --assignee "$REFRESH_ASSIGNEE")
-          echo "Opened $url" | tee -a "$GITHUB_STEP_SUMMARY"
-          new=${url##*/}
-          # Older refresh PRs nobody has touched are superseded; the rest stay open.
-          for n in $(gh pr list --state open --limit 50 --json number,headRefName \
-                       --jq '.[] | select(.headRefName | startswith("lab-page/refresh-")) | .number'); do
-            [[ "$n" == "$new" ]] && continue
-            people=$(gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --jq '[.[] | select(.user.type != "Bot")] | length')
-            reviews=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/reviews" --jq 'length')
-            commits=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --jq '[.[] | select(.author.login != "github-actions[bot]")] | length')
-            if (( people == 0 && reviews == 0 && commits == 0 )); then
-              gh pr close "$n" --delete-branch --comment "Superseded by #$new, which redoes these updates from the current main."
-            else
-              gh pr comment "$n" --body "A newer refresh is #$new. This one has comments, reviews or commits from people, so it stays open."
+          gh issue comment "$issue" --body-file "$RUNNER_TEMP/comment.md"
+          echo "Posted $branch on #$issue" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          # Older refresh branches that nobody opened a pull request from, and
+          # that only this workflow committed to, are superseded by this one.
+          for b in $(git ls-remote --heads origin 'lab-page/refresh-*' | awk '{print $2}' | sed 's#^refs/heads/##'); do
+            [[ "$b" == "$branch" ]] && continue
+            prs=$(gh pr list --state all --head "$b" --json number --jq 'length')
+            others=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$b" \
+                       --jq '[.commits[] | select(.author.login != "github-actions[bot]")] | length')
+            if [[ "$prs" == "0" && "$others" == "0" ]]; then
+              git push -q origin --delete "$b"
+              echo "Deleted superseded branch $b"
             fi
           done
