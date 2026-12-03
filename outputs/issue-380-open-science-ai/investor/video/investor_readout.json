@@ -1,0 +1,285 @@
+{
+ "file": "investor_readout.mp4",
+ "seconds": 526.68,
+ "fps": 25,
+ "size": "1920x1080",
+ "voice": "Kokoro v1.0 af_heart, speed 0.96",
+ "loudness_lufs_before_normalising": -18.9,
+ "loudness_lufs": -16.1,
+ "peak_dbfs": -1.5,
+ "chapters": [
+  {
+   "start": 0.0,
+   "ts": "0:00",
+   "title": "What was asked"
+  },
+  {
+   "start": 38.95,
+   "ts": "0:38",
+   "title": "Public listings (H1)"
+  },
+  {
+   "start": 84.6,
+   "ts": "1:24",
+   "title": "Two shocks (H4, H5)"
+  },
+  {
+   "start": 124.26,
+   "ts": "2:04",
+   "title": "Who owns the stars (H7)"
+  },
+  {
+   "start": 172.99,
+   "ts": "2:52",
+   "title": "What popularity is worth (H8, H9)"
+  },
+  {
+   "start": 214.5,
+   "ts": "3:34",
+   "title": "Science and the commons (H10, H11)"
+  },
+  {
+   "start": 256.91,
+   "ts": "4:16",
+   "title": "Who funds open-source ventures (part 3)"
+  },
+  {
+   "start": 312.52,
+   "ts": "5:12",
+   "title": "Closed vs. open data (H12)"
+  },
+  {
+   "start": 349.51,
+   "ts": "5:49",
+   "title": "Science models and AI crawlers (H13, H14)"
+  },
+  {
+   "start": 393.86,
+   "ts": "6:33",
+   "title": "Money in data (H15-H17)"
+  },
+  {
+   "start": 451.09,
+   "ts": "7:31",
+   "title": "What it means for DAL and the SDL kit"
+  },
+  {
+   "start": 501.67,
+   "ts": "8:21",
+   "title": "All 17 verdicts, and the limits"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": "title",
+   "start": 0.0,
+   "seconds": 38.95,
+   "lines": {
+    "t1": {
+     "start": 0.8,
+     "seconds": 11.65
+    },
+    "t2": {
+     "start": 13.0,
+     "seconds": 11.22
+    },
+    "t3": {
+     "start": 24.77,
+     "seconds": 12.78
+    }
+   }
+  },
+  {
+   "scene": "listings",
+   "start": 38.95,
+   "seconds": 45.65,
+   "lines": {
+    "a1": {
+     "start": 39.75,
+     "seconds": 22.23
+    },
+    "a2": {
+     "start": 62.53,
+     "seconds": 20.67
+    }
+   }
+  },
+  {
+   "scene": "shocks",
+   "start": 84.6,
+   "seconds": 39.66,
+   "lines": {
+    "b1": {
+     "start": 85.4,
+     "seconds": 19.33
+    },
+    "b2": {
+     "start": 105.28,
+     "seconds": 17.58
+    }
+   }
+  },
+  {
+   "scene": "stars",
+   "start": 124.26,
+   "seconds": 48.73,
+   "lines": {
+    "c1": {
+     "start": 125.06,
+     "seconds": 16.23
+    },
+    "c2": {
+     "start": 141.84,
+     "seconds": 16.85
+    },
+    "c3": {
+     "start": 159.24,
+     "seconds": 12.35
+    }
+   }
+  },
+  {
+   "scene": "value",
+   "start": 172.99,
+   "seconds": 41.51,
+   "lines": {
+    "d1": {
+     "start": 173.79,
+     "seconds": 14.29
+    },
+    "d2": {
+     "start": 188.63,
+     "seconds": 24.47
+    }
+   }
+  },
+  {
+   "scene": "science",
+   "start": 214.5,
+   "seconds": 42.41,
+   "lines": {
+    "e1": {
+     "start": 215.3,
+     "seconds": 16.45
+    },
+    "e2": {
+     "start": 232.3,
+     "seconds": 23.21
+    }
+   }
+  },
+  {
+   "scene": "funders",
+   "start": 256.91,
+   "seconds": 55.61,
+   "lines": {
+    "f1": {
+     "start": 257.71,
+     "seconds": 17.86
+    },
+    "f2": {
+     "start": 276.12,
+     "seconds": 16.7
+    },
+    "f3": {
+     "start": 293.37,
+     "seconds": 17.75
+    }
+   }
+  },
+  {
+   "scene": "opendata",
+   "start": 312.52,
+   "seconds": 36.99,
+   "lines": {
+    "g1": {
+     "start": 313.32,
+     "seconds": 10.01
+    },
+    "g2": {
+     "start": 323.88,
+     "seconds": 17.11
+    },
+    "g3": {
+     "start": 341.54,
+     "seconds": 6.57
+    }
+   }
+  },
+  {
+   "scene": "models",
+   "start": 349.51,
+   "seconds": 44.35,
+   "lines": {
+    "h1": {
+     "start": 350.31,
+     "seconds": 22.87
+    },
+    "h2": {
+     "start": 373.73,
+     "seconds": 18.73
+    }
+   }
+  },
+  {
+   "scene": "money",
+   "start": 393.86,
+   "seconds": 57.23,
+   "lines": {
+    "i1": {
+     "start": 394.66,
+     "seconds": 17.24
+    },
+    "i2": {
+     "start": 412.45,
+     "seconds": 19.71
+    },
+    "i3": {
+     "start": 432.71,
+     "seconds": 16.98
+    }
+   }
+  },
+  {
+   "scene": "dal",
+   "start": 451.09,
+   "seconds": 50.58,
+   "lines": {
+    "j1": {
+     "start": 451.89,
+     "seconds": 14.34
+    },
+    "j2": {
+     "start": 466.78,
+     "seconds": 22.29
+    },
+    "j3": {
+     "start": 489.62,
+     "seconds": 10.65
+    }
+   }
+  },
+  {
+   "scene": "verdicts",
+   "start": 501.67,
+   "seconds": 25.04,
+   "lines": {
+    "k1": {
+     "start": 502.47,
+     "seconds": 9.45
+    },
+    "k2": {
+     "start": 512.47,
+     "seconds": 12.84
+    }
+   }
+  }
+ ],
+ "encoded_file_heard_back": {
+  "model": "faster-whisper small.en (int8, beam 5)",
+  "word_differences": 42,
+  "words": 1140,
+  "word_error_rate": 0.0368,
+  "md5": "b3a88544355a0fe7891d77a53b515f3d"
+ }
+}

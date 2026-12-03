@@ -1,0 +1,31 @@
+A narrated readout of the BYU Vertical Cloud Lab's investor's-eye review of open science and open source (issue 380, round 2): what someone who pays for openness gets back, and what could go wrong. Seventeen tests were written down before any data was fetched, and Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.
+
+Bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.
+
+Chapters
+0:00 What was asked
+0:38 Public listings (H1)
+1:24 Two shocks (H4, H5)
+2:04 Who owns the stars (H7)
+2:52 What popularity is worth (H8, H9)
+3:34 Science and the commons (H10, H11)
+4:16 Who funds open-source ventures (part 3)
+5:12 Closed vs. open data (H12)
+5:49 Science models and AI crawlers (H13, H14)
+6:33 Money in data (H15-H17)
+7:31 What it means for DAL and the SDL kit
+8:21 All 17 verdicts, and the limits
+
+What it covers
+- Part 1: 39 software listings of 2014-22, US science funding, and AI's effect on the open-source funnel (H1-H6).
+- Part 2: who owns GitHub's 2,000 most-starred repositories, and what the companies that sell an open project raised, were worth and became (H7-H11).
+- Part 3: who funds open-source-minded ventures. The full list has 1,955 funders of 739 ventures, each linked to a page that names it.
+- Part 4: closed vs. open data: Hugging Face datasets, science models, AI crawlers, licensing income, capital and budgets (H12-H17).
+
+Before the video is built, every number on screen and in the narration is recomputed from the data files in the pull request, or else matched to a sentence of the memo that it quotes. The samples are small and selected, nothing here is causal, and some classes are judgment calls that the independent reviewer read differently. The memo lists every limit.
+
+Memo: https://github.com/vertical-cloud-lab/byu-vcl/blob/27d88ea/outputs/issue-380-open-science-ai/investor/INVESTOR_MEMO.md
+Pull request (data, code, Edison's reviews): https://github.com/vertical-cloud-lab/byu-vcl/pull/386
+How it was made and checked: outputs/issue-380-open-science-ai/investor/video/README.md in the pull request
+
+The voice is synthetic: Kokoro v1.0 (open weights), stock voice af_heart. Nobody's voice was cloned.

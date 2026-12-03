@@ -1,0 +1,249 @@
+{
+ "model": "faster-whisper small.en (int8, beam 5)",
+ "scoring": "words after lower-casing and dropping punctuation; each line against its written or its spoken form, whichever is closer, since the recogniser writes numbers either way",
+ "word_error_rate": 0.0333,
+ "word_errors": 38,
+ "words": 1140,
+ "lines": {
+  "t1": {
+   "script_written": "This is a readout of the lab's investor's-eye review of open science and open source, for issue 380. It asks what someone who pays for openness gets back, and what could go wrong.",
+   "script_spoken": "This is a readout of the lab's investor's-eye review of open science and open source, for issue three eighty. It asks what someone who pays for openness gets back, and what could go wrong.",
+   "heard": "This is a readout of the lab's investor's eye review of Open Science and Open Source for issue 380. It asks what someone who pays for openness gets back and what could go wrong.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 34
+  },
+  "t2": {
+   "script_written": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.",
+   "script_spoken": "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.",
+   "heard": "17 tests were written down before any data was collected, in four parts. Edison Scientific's AI agents rechecked samples of the work blind and reviewed the drafts.",
+   "compared_with": "written",
+   "word_errors": 3,
+   "words": 28
+  },
+  "t3": {
+   "script_written": "The bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.",
+   "script_spoken": "The bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.",
+   "heard": "The bottom line, openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 37
+  },
+  "a1": {
+   "script_written": "Part one starts with public markets. Fourteen companies whose core product began as open source listed between 2014 and 2022. A dollar invested at their offer prices became a median of 0.52 of what the same dollar in QQQ became. For 25 closed software peers, it was 0.84.",
+   "script_spoken": "Part one starts with public markets. Fourteen companies whose core product began as open source listed between twenty fourteen and twenty twenty-two. A dollar invested at their offer prices became a median of zero point five two of what the same dollar in Q Q Q became. For twenty-five closed software peers, it was zero point eight four.",
+   "heard": "Part one starts with public markets. Fourteen companies whose core product began as open source listed between 2014 and 2022. A dollar invested at their offer prices became a median of 0.52 of what the same dollar in QQQ became. For 25 closed software peers, it was 0.84.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 48
+  },
+  "a2": {
+   "script_written": "The gap points the same way on every measure, but the support is weak: p-values from 0.03 to 0.20. Half the open-source listings came in the 2021 to 2022 peak, and with listing-year controls the estimate is imprecise. No premium shows up, and no penalty is established.",
+   "script_spoken": "The gap points the same way on every measure, but the support is weak: p values from zero point zero three to zero point two. Half the open-source listings came in the twenty twenty-one to twenty twenty-two peak, and with listing-year controls the estimate is imprecise. No premium shows up, and no penalty is established.",
+   "heard": "The gap points the same way on every measure, but the support is weak. P values from 0.03 to 0.2. Half the open source listings came in the 2021 to 2022 peak and with listing year controls, the estimate is imprecise. No premium shows up and no penalty is established.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 50
+  },
+  "b1": {
+   "script_written": "Two shocks have hit since 2022. AI now answers the questions that used to bring people to open projects: new questions on Stack Overflow fell 99 percent from November 2022 to October 2026. Tailwind's revenue fell 80 percent while its usage hit a record.",
+   "script_spoken": "Two shocks have hit since twenty twenty-two. AI now answers the questions that used to bring people to open projects: new questions on Stack Overflow fell ninety-nine percent from November twenty twenty-two to October twenty twenty-six. Tailwind's revenue fell eighty percent while its usage hit a record.",
+   "heard": "Two shocks have hit since 2022. AI now answers the questions that used to bring people to open projects. New questions on Stack Overflow fell 99% from November 2022 to October 2026. Tailwind's revenue fell 80% while its usage hit a record.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 44
+  },
+  "b2": {
+   "script_written": "And US science money held roughly flat in dollars while awards fell: NSF made 10,937 awards in fiscal 2024, and 6,218 in 2026. Selling to academic labs has become more volatile.",
+   "script_spoken": "And US science money held roughly flat in dollars while awards fell: N S F made ten thousand nine hundred thirty-seven awards in fiscal twenty twenty-four, and six thousand two hundred eighteen in twenty twenty-six. Selling to academic labs has become more volatile.",
+   "heard": "and U.S. science money held roughly flat in dollars while awards fell. NSF made 10,937 awards in fiscal 2024 and 6,218 in 2026. Selling to academic labs has become more volatile.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 31
+  },
+  "c1": {
+   "script_written": "Part two followed the money back from GitHub: the 2,000 most-starred repositories, with every owner classified before any finances were looked up. Companies hold 40 percent of the stars, personal accounts 30, and community projects 21.",
+   "script_spoken": "Part two followed the money back from GitHub: the two thousand most-starred repositories, with every owner classified before any finances were looked up. Companies hold forty percent of the stars, personal accounts thirty, and community projects twenty-one.",
+   "heard": "Part 2 followed the money back from GitHub, the 2,000 most starred repositories, with every owner classified before any finances were looked up. Companies hold 40% of the stars, personal accounts 30, and community projects 21.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 37
+  },
+  "c2": {
+   "script_written": "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, with about 2.2 million stars each.",
+   "script_spoken": "Of the stars that companies hold, fifty-nine point five percent sit with companies that sell the project in another form. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, with about two point two million stars each.",
+   "heard": "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form. The rest sit with companies that give it away to sell something else—Microsoft and Alphabet, above all, with about 2.2 million stars each.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 42
+  },
+  "c3": {
+   "script_written": "Judgment calls move that share anywhere from 38 to 68 percent. So the concern that popular open source is paid for by companies that don't sell it is weakened, but not robustly.",
+   "script_spoken": "Judgment calls move that share anywhere from thirty-eight to sixty-eight percent. So the concern that popular open source is paid for by companies that don't sell it is weakened, but not robustly.",
+   "heard": "Judgment calls move that share anywhere from 38 to 68 percent. So the concern that popular open source is paid for by companies that don't sell it is weakened, but not robustly.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 32
+  },
+  "d1": {
+   "script_written": "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and latest disclosed value is 0.18, and between stars and capital raised, 0.08.",
+   "script_spoken": "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and latest disclosed value is zero point one eight, and between stars and capital raised, zero point zero eight.",
+   "heard": "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and latest disclosed value is 0.18, and between stars and capital raised, 0.08.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 29
+  },
+  "d2": {
+   "script_written": "Of the 339 companies selling a top-2,000 project, 37, about one in nine, ever had a disclosed value of a billion dollars or more. 38 were acquired, only 8 with a disclosed or reported price, the largest NVIDIA's 12.9 billion dollars for Hugging Face, which is under review. 9 shut down, and shutdowns are probably undercounted.",
+   "script_spoken": "Of the three hundred thirty-nine companies selling a top two thousand project, thirty-seven, about one in nine, ever had a disclosed value of a billion dollars or more. Thirty-eight were acquired, only eight with a disclosed or reported price, the largest Nvidia's twelve point nine billion dollars for Hugging Face, which is under review. Nine shut down, and shutdowns are probably undercounted.",
+   "heard": "Of the 339 companies selling a top 2,000 project, 37, about one in nine, ever had a disclosed value of a billion dollars or more. 38 were acquired, only eight with a disclosed or reported price, the largest Nvidia's $12.9 billion for hugging face, which is under review. Nine shut down, and shutdowns are probably under counted.",
+   "compared_with": "written",
+   "word_errors": 5,
+   "words": 57
+  },
+  "e1": {
+   "script_written": "In the 22 science topics, private capital is thin: only 8 of the 55 companies that sell a science project have raised 10 million dollars or more. Opentrons, with a reported 1.8 billion dollar mark, is the lab-automation one.",
+   "script_spoken": "In the twenty-two science topics, private capital is thin: only eight of the fifty-five companies that sell a science project have raised ten million dollars or more. Opentrons, with a reported one point eight billion dollar mark, is the lab-automation one.",
+   "heard": "In the 22 science topics, private capital is thin. Only eight of the 55 companies that sell a science project have raised $10 million or more. Open Trons, with a reported $1.8 billion mark, is the lab automation one.",
+   "compared_with": "written",
+   "word_errors": 5,
+   "words": 40
+  },
+  "e2": {
+   "script_written": "And the commons runs on small budgets. The median US nonprofit that owns a popular project took in 2.45 million dollars in its latest year. The Linux Foundation, at 221 million, has 59 percent of the group's money. Community projects on Open Collective have a median budget of 2,125 dollars a year.",
+   "script_spoken": "And the commons runs on small budgets. The median U S nonprofit that owns a popular project took in two point four five million dollars in its latest year. The Linux Foundation, at two hundred twenty-one million, has fifty-nine percent of the group's money. Community projects on Open Collective have a median budget of two thousand one hundred twenty-five dollars a year.",
+   "heard": "and the Commons runs on small budgets. The median U.S. nonprofit that owns a popular project took in $2.45 million in its latest year. The Linux Foundation, at $221 million, has 59% of the group's money. Community projects on Open Collective have a median budget of $2,125 a year.",
+   "compared_with": "written",
+   "word_errors": 2,
+   "words": 52
+  },
+  "f1": {
+   "script_written": "Part three listed who funds open-source-minded ventures. Of 641 hand-researched ventures, 455 disclosed outside money, from 1,654 named funders. 1,241 of those funders backed just one.",
+   "script_spoken": "Part three listed who funds open-source-minded ventures. Of six hundred forty-one hand-researched ventures, four hundred fifty-five disclosed outside money, from one thousand six hundred fifty-four named funders. One thousand two hundred forty-one of those funders backed just one.",
+   "heard": "Part 3 listed who funds open source-minded ventures. Of 641 hand-researched ventures, 455 disclosed outside money from 1,654 named funders. 1,241 of those funders backed just one.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 29
+  },
+  "f2": {
+   "script_written": "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds dedicated to open source are rare and small: OSS Capital backed 15 of these ventures.",
+   "script_spoken": "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and cloud companies close behind. Funds dedicated to open source are rare and small: O S S Capital backed fifteen of these ventures.",
+   "heard": "The most frequent backers are generalists. Y Combinator, Excel, Andreessen Horowitz, and Sequoia, with chip and cloud companies close behind. Funds dedicated to open source are rare and small. OSS Capital backed 15 of these ventures.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 36
+  },
+  "f3": {
+   "script_written": "For DAL and the SDL kit, the nearest money is public and philanthropic: NSF's 380 million dollar Programmable Cloud Laboratories test bed, Sloan's 2026 grants for open lab tools, and Tool Foundry's 50,000 dollar awards.",
+   "script_spoken": "For DAL and the S D L kit, the nearest money is public and philanthropic: N S F's three hundred eighty million dollar Programmable Cloud Laboratories test bed, Sloan's twenty twenty-six grants for open lab tools, and Tool Foundry's fifty thousand dollar awards.",
+   "heard": "For DAL and the SDL kit, the nearest money is public and philanthropic. NSF's $380 million Programmable Cloud Laboratories, Testbed, Sloan's 2026 grants for open lab tools, and Tool Foundry's $50,000 awards.",
+   "compared_with": "written",
+   "word_errors": 4,
+   "words": 35
+  },
+  "g1": {
+   "script_written": "Part four looked through the lens of data. Data behaves differently from code: once released, it can't be sold again, and it is what AI models are made from.",
+   "script_spoken": "Part four looked through the lens of data. Data behaves differently from code: once released, it can't be sold again, and it is what AI models are made from.",
+   "heard": "Part four looked through the lens of data. Data behaves differently from code. Once released, it can't be sold again, and it is what AI models are made from.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 29
+  },
+  "g2": {
+   "script_written": "On the thousand most-liked Hugging Face datasets, companies that sell data hold just 9.9 percent of the likes that companies hold. For software, it was 59.5. NVIDIA alone holds more likes than all 27 data sellers together.",
+   "script_spoken": "On the thousand most-liked Hugging Face datasets, companies that sell data hold just nine point nine percent of the likes that companies hold. For software, it was fifty-nine point five. NVIDIA alone holds more likes than all twenty-seven data sellers together.",
+   "heard": "On the 1,000 most-liked hugging face data sets, companies that sell data hold just 9.9% of the likes that companies hold. For software, it was 59.5. NVIDIA alone holds more likes than all 27 data sellers together.",
+   "compared_with": "written",
+   "word_errors": 3,
+   "words": 38
+  },
+  "g3": {
+   "script_written": "Open data is a complement: it is given away by companies whose chips, clouds or models it helps sell.",
+   "script_spoken": "Open data is a complement: it is given away by companies whose chips, clouds or models it helps sell.",
+   "heard": "Open data is a compliment. It is given away by companies whose chips, clouds, or models it helps sell.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 19
+  },
+  "h1": {
+   "script_written": "Open data trains the science models. 49 of 55 notable science models with stated training data used open data only, such as the Protein Data Bank, UniProt and ERA5. 31 of them came from industry, and industry's releases of weights for any use fell from 10 of 17 before 2023 to 1 of 14 since.",
+   "script_spoken": "Open data trains the science models. Forty-nine of fifty-five notable science models with stated training data used open data only, such as the Protein Data Bank, UniProt and E R A five. Thirty-one of them came from industry, and industry's releases of weights for any use fell from ten of seventeen before twenty twenty-three to one of fourteen since.",
+   "heard": "Open data trains the science models. 49 of 55 notable science models with stated training data used open data only, such as the Protein Data Bank, UniProt, and ER-A5. 31 of them came from industry, and industry's releases of weights for any use fell from 10 of 17 before 2023 to one of 14 since.",
+   "compared_with": "written",
+   "word_errors": 3,
+   "words": 55
+  },
+  "h2": {
+   "script_written": "And the open commons is beginning to close to AI crawlers. 21 percent of open science hosts now block an AI training crawler, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. Among subscription publishers, it is 70 percent.",
+   "script_spoken": "And the open commons is beginning to close to AI crawlers. Twenty-one percent of open science hosts now block an AI training crawler, against eight percent in mid twenty twenty-three. Pre-print servers went from none of eleven to six of eleven. Among subscription publishers, it is seventy percent.",
+   "heard": "and the Open Commons is beginning to close to AI crawlers. 21% of open science hosts now block an AI training crawler against 8% in mid-2023. Preprint servers went from none of 11 to six of 11. Among subscription publishers, it is 70%.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 47
+  },
+  "i1": {
+   "script_written": "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is 4.4 percent of revenue, or 1.9 percent against group revenue, and it fell for several of them in 2025 and 2026.",
+   "script_spoken": "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is four point four percent of revenue, or one point nine percent against group revenue, and it fell for several of them in twenty twenty-five and twenty twenty-six.",
+   "heard": "What does closed data earn from AI? For nine licensers that disclose it, the median AI licensing income is 4.4% of revenue or 1.9% against group revenue. And it fell for several of them in 2025 and 2026.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 40
+  },
+  "i2": {
+   "script_written": "Where does AI-for-science capital go? Of 22.1 billion dollars raised by 86 companies, closed-data companies hold a third, and companies that say nothing about their data 55 percent, Isomorphic Labs alone 36. None of them opens the data its business runs on.",
+   "script_spoken": "Where does AI for science capital go? Of twenty-two point one billion dollars raised by eighty-six companies, closed-data companies hold a third, and companies that say nothing about their data fifty-five percent, Isomorphic Labs alone thirty-six. None of them opens the data its business runs on.",
+   "heard": "Where does AI for science capital go? Of $22.1 billion raised by 86 companies, closed data companies hold a third, and companies that say nothing about their data 55%, isomorphic labs alone 36. None of them opens the data, its business runs on.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 45
+  },
+  "i3": {
+   "script_written": "Open data infrastructure runs on a median budget of 6.2 million dollars a year. Together, the 16 that publish a budget spend 427 million, 3.7 percent of the revenue of seven closed scholarly-data businesses.",
+   "script_spoken": "Open data infrastructure runs on a median budget of six point two million dollars a year. Together, the sixteen that publish a budget spend four hundred twenty-seven million, three point seven percent of the revenue of seven closed scholarly-data businesses.",
+   "heard": "Open Data Infrastructure runs on a median budget of $6.2 million a year. Together, the 16 that publish a budget spend $427 million, 3.7% of the revenue of seven closed scholarly data businesses.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 35
+  },
+  "j1": {
+   "script_written": "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the business, not the openness label. Ask what customers keep paying for once the code, designs and data are public.",
+   "script_spoken": "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the business, not the openness label. Ask what customers keep paying for once the code, designs and data are public.",
+   "heard": "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor, underwrite the business, not the openness label. Ask what customers keep paying for once the code, designs and data are public.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 38
+  },
+  "j2": {
+   "script_written": "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the data behind each paper with a DOI, and keep bulk process data under a written embargo. Enveda, for example, put 1.2 million mass spectra on Zenodo under CC BY while keeping its proprietary spectra.",
+   "script_spoken": "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the data behind each paper with a D O I, and keep bulk process data under a written embargo. Enveda, for example, put one point two million mass spectra on Zenodo under C C BY while keeping its proprietary spectra.",
+   "heard": "one middle course, file before publishing. Open the drivers, methods, interfaces, and benchmarks. Publish the data behind each paper with a DOI and keep bulk process data under a written embargo. In VEDA, for example, put 1.2 million mass spectra on Zenodo under CC by while keeping its proprietary spectra.",
+   "compared_with": "written",
+   "word_errors": 2,
+   "words": 49
+  },
+  "j3": {
+   "script_written": "The SDL demo kit is a teaching and outreach product, not a venture: its stated margin is 2.24 dollars a kit, with 39 kits sold.",
+   "script_spoken": "The S D L demo kit is a teaching and outreach product, not a venture: its stated margin is two dollars and twenty-four cents a kit, with thirty-nine kits sold.",
+   "heard": "The SDL Demo Kit is a teaching and outreach product, not a venture. Its stated margin is $2.24 a kit, with 39 kits sold.",
+   "compared_with": "written",
+   "word_errors": 1,
+   "words": 25
+  },
+  "k1": {
+   "script_written": "Across all seventeen tests, seven concerns stand, some only narrowly. Four sit on the line, two were weakened, and four are mixed or unresolved.",
+   "script_spoken": "Across all seventeen tests, seven concerns stand, some only narrowly. Four sit on the line, two were weakened, and four are mixed or unresolved.",
+   "heard": "Across all 17 tests, seven concerns stand, some only narrowly. Four sit on the line, two are weakened, and four are mixed or unresolved.",
+   "compared_with": "written",
+   "word_errors": 2,
+   "words": 24
+  },
+  "k2": {
+   "script_written": "The limits: the samples are small and selected, nothing here is causal, and some classes are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
+   "script_spoken": "The limits: the samples are small and selected, nothing here is causal, and some classes are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
+   "heard": "The limits, the samples are small and selected, nothing here is causal, and some classes are judgment calls that Edison read differently. Every figure in this video comes from the data in the pull request.",
+   "compared_with": "written",
+   "word_errors": 0,
+   "words": 35
+  }
+ }
+}

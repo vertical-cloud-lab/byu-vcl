@@ -17,6 +17,8 @@ repositories, and [part 4](#part-4-closed-data-vs-open-data), which asks the sam
 [bias audit of the first round](BIAS_AUDIT.md), the [Edison answers](edison/) and the
 [sourced 2025–26 evidence](evidence/ai_and_funding_evidence.md).
 
+**Watch:** a [8 min 47 s narrated video](https://www.youtube.com/watch?v=k0ORcxc9wG8) of parts 1–4 on the lab's YouTube channel, or the [silent GIF](video/investor_view.gif) of six of its charts. Both are drawn from this round's data files, with every number re-checked against them; [`video/README.md`](video/README.md) says how.
+
 ## Bottom line
 
 **Openness can create both public and private value. Whether it is investable depends on what the company sells,

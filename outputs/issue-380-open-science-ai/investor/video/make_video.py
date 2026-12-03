@@ -7,6 +7,7 @@ Run from this folder (investor/video/) with the Python 3.12 venv described in RE
     python make_video.py stills       # a few stills of every scene -> $INV_VIDEO_DIR/stills/ (layout check)
     python make_video.py tts          # speak the narration -> $INV_VIDEO_DIR/narration/
     python make_video.py video        # render 1080p, mix the narration, encode -> $INV_VIDEO_DIR/investor_readout.mp4
+                                      # (INV_ONLY=value,models re-renders just those scenes and reuses the rest)
     python make_video.py gif          # the silent highlights GIF -> investor_view.gif
     python make_video.py check-lines  # each narration line heard back on its own (faster-whisper small.en)
     python make_video.py check        # the encoded file's audio heard back whole (recorded in investor_readout.json)
@@ -23,7 +24,9 @@ text, listed with where each was read).
 
 The voice is Kokoro v1.0 (82M parameters, Apache-2.0 open weights), stock voice af_heart at 0.96 speed, as in the
 lab's other narrated videos: no reference audio, nobody's voice cloned. `text` is what the captions show; `say`
-is the same sentence written the way the voice should read it (numbers and years in words).
+is the same sentence written the way the voice should read it (numbers and years in words, and two respellings
+the phonemiser needs: "Nvidia's", because it drops the possessive of "NVIDIA's", and "Pre-print", because it stresses
+"Preprint" on the second syllable).
 """
 import json
 import math
@@ -141,7 +144,7 @@ NARRATION = [
      "undercounted.",
      "Of the three hundred thirty-nine companies selling a top two thousand project, thirty-seven, about one in "
      "nine, ever had a disclosed value of a billion dollars or more. Thirty-eight were acquired, only eight with a "
-     "disclosed or reported price, the largest NVIDIA's twelve point nine billion dollars for Hugging Face, which is "
+     "disclosed or reported price, the largest Nvidia's twelve point nine billion dollars for Hugging Face, which is "
      "under review. Nine shut down, and shutdowns are probably undercounted."),
 
     ("science", "e1",
@@ -206,7 +209,7 @@ NARRATION = [
      "training crawler, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. Among "
      "subscription publishers, it is 70 percent.",
      "And the open commons is beginning to close to AI crawlers. Twenty-one percent of open science hosts now block "
-     "an AI training crawler, against eight percent in mid twenty twenty-three. Preprint servers went from none of "
+     "an AI training crawler, against eight percent in mid twenty twenty-three. Pre-print servers went from none of "
      "eleven to six of eleven. Among subscription publishers, it is seventy percent."),
 
     ("money", "i1",
@@ -1582,14 +1585,17 @@ def mix_audio(tl, total):
     meter = pyln.Meter(OUT_SR)
     before = meter.integrated_loudness(mix)
     mix = pyln.normalize.loudness(mix, before, TARGET_LUFS)
-    peak = np.max(np.abs(mix))
-    lim = 10 ** (-1.5 / 20)
-    if peak > lim:
-        mix *= lim / peak
-    after = meter.integrated_loudness(mix)
+    # At -16 LUFS a few consonant transients (0.04% of samples) reach about +6 dBFS. Scaling the whole mix to keep
+    # them under -1.5 dBFS left it at -23.9 LUFS, so a look-ahead limiter takes just those peaks down instead.
+    raw = os.path.join(WORK, "narration_mix_float.wav")
+    sf.write(raw, mix.astype(np.float32), OUT_SR, subtype="FLOAT")
     path = os.path.join(WORK, "narration_mix.wav")
-    sf.write(path, mix, OUT_SR, subtype="PCM_16")
-    return path, before, after, 20 * np.log10(np.max(np.abs(mix)) + 1e-12)
+    lim = 10 ** (-1.5 / 20)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+                    f"alimiter=limit={lim:.4f}:attack=5:release=50:level=0", "-c:a", "pcm_s16le", path], check=True)
+    out, _ = sf.read(path, dtype="float32")
+    after = meter.integrated_loudness(out)
+    return path, before, after, 20 * np.log10(np.max(np.abs(out)) + 1e-12)
 
 
 def fmt_ts(t, srt=False):
@@ -1611,6 +1617,13 @@ def cmd_video():
     jobs = [(sc, start, dur, lines, os.path.join(segdir, f"{i:02d}_{sc}.mp4"), 100, FPS, 18)
             for i, (sc, start, dur, lines) in enumerate(tl)]
     jobs.sort(key=lambda j: -j[2])
+    only = [x for x in os.environ.get("INV_ONLY", "").split(",") if x]
+    if only:  # re-render only these scenes; every other segment is reused and must match the timeline's frame count
+        for sc, _s, dur, _l, path, *_r in jobs:
+            if sc not in only:
+                n = probe_frames(path)
+                assert n == int(round(dur * FPS)), f"{path}: {n} frames, the timeline wants {int(round(dur * FPS))}"
+        jobs = [j for j in jobs if j[0] in only]
     with multiprocessing.Pool(int(os.environ.get("INV_WORKERS", os.cpu_count() or 2))) as pool:
         for sc, n in pool.imap_unordered(_render_scene, jobs):
             print(f"rendered {sc}: {n} frames", flush=True)
@@ -1644,6 +1657,12 @@ def cmd_video():
                                  ln.items()}} for sc, st, d, ln in tl]}
     json.dump(rec, open(os.path.join(HERE, "investor_readout.json"), "w"), indent=1)
     print(f"{OUT_MP4}: {total:.1f} s, {os.path.getsize(OUT_MP4) / 1e6:.1f} MB, {after:.1f} LUFS, peak {peak:.1f} dBFS")
+
+
+def probe_frames(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                          "stream=nb_read_packets", "-of", "csv=p=0", path], capture_output=True, text=True, check=True)
+    return int(out.stdout.strip())
 
 
 def split_caption(text, d, maxc=90):
@@ -1850,11 +1869,11 @@ What it covers
 - Part 3: who funds open-source-minded ventures. The full list has 1,955 funders of 739 ventures, each linked to a page that names it.
 - Part 4: closed vs. open data: Hugging Face datasets, science models, AI crawlers, licensing income, capital and budgets (H12-H17).
 
-Every number on screen and in the narration is recomputed from the data files in the pull request before the video is built. The samples are small and selected, nothing here is causal, and some classes are judgment calls that the independent reviewer read differently. The memo lists every limit.
+Before the video is built, every number on screen and in the narration is recomputed from the data files in the pull request, or else matched to a sentence of the memo that it quotes. The samples are small and selected, nothing here is causal, and some classes are judgment calls that the independent reviewer read differently. The memo lists every limit.
 
 Memo: {base}/INVESTOR_MEMO.md
 Pull request (data, code, Edison's reviews): https://github.com/vertical-cloud-lab/byu-vcl/pull/386
-How this video was made: {base}/video/README.md
+How it was made and checked: outputs/issue-380-open-science-ai/investor/video/README.md in the pull request
 
 The voice is synthetic: Kokoro v1.0 (open weights), stock voice af_heart. Nobody's voice was cloned."""
     assert "<" not in desc and ">" not in desc, "YouTube rejects angle brackets in descriptions"

@@ -1,0 +1,433 @@
+1
+00:00:00,800 --> 00:00:07,373
+This is a readout of the lab's investor's-eye
+review of open science and open source, for
+issue 380.
+
+2
+00:00:07,373 --> 00:00:12,450
+It asks what someone who pays for openness gets
+back, and what could go wrong.
+
+3
+00:00:13,000 --> 00:00:18,249
+Seventeen tests were written down before any
+data was collected, in four parts.
+
+4
+00:00:18,249 --> 00:00:24,220
+Edison Scientific's AI agents re-checked samples
+of the work blind and reviewed the drafts.
+
+5
+00:00:24,770 --> 00:00:28,968
+The bottom line: openness can create both public
+and private value.
+
+6
+00:00:28,968 --> 00:00:37,550
+Whether it is investable depends on what the
+company sells, how it keeps some of the value,
+the entry price, and how much capital it needs.
+
+7
+00:00:39,750 --> 00:00:42,785
+Part one starts with public markets.
+
+8
+00:00:42,785 --> 00:00:50,086
+Fourteen companies whose core product began as
+open source listed between 2014 and 2022.
+
+9
+00:00:50,086 --> 00:00:58,535
+A dollar invested at their offer prices became a
+median of 0.52 of what the same dollar in QQQ
+became.
+
+10
+00:00:58,535 --> 00:01:01,980
+For 25 closed software peers, it was 0.84.
+
+11
+00:01:02,530 --> 00:01:07,986
+The gap points the same way on every measure,
+but the support is weak:
+
+12
+00:01:07,986 --> 00:01:10,137
+p-values from 0.03 to 0.20.
+
+13
+00:01:10,137 --> 00:01:19,281
+Half the open-source listings came in the 2021
+to 2022 peak, and with listing-year controls the
+estimate is imprecise.
+
+14
+00:01:19,281 --> 00:01:23,200
+No premium shows up, and no penalty is
+established.
+
+15
+00:01:25,400 --> 00:01:27,845
+Two shocks have hit since 2022.
+
+16
+00:01:27,845 --> 00:01:33,422
+AI now answers the questions that used to bring
+people to open projects:
+
+17
+00:01:33,422 --> 00:01:39,840
+new questions on Stack Overflow fell 99 percent
+from November 2022 to October 2026.
+
+18
+00:01:39,840 --> 00:01:44,730
+Tailwind's revenue fell 80 percent while its
+usage hit a record.
+
+19
+00:01:45,280 --> 00:01:52,133
+And US science money held roughly flat in
+dollars while awards fell:
+
+20
+00:01:52,133 --> 00:01:57,894
+NSF made 10,937 awards in fiscal 2024, and 6,218
+in 2026.
+
+21
+00:01:57,894 --> 00:02:02,860
+Selling to academic labs has become more
+volatile.
+
+22
+00:02:05,060 --> 00:02:08,237
+Part two followed the money back from GitHub:
+
+23
+00:02:08,237 --> 00:02:15,212
+the 2,000 most-starred repositories, with every
+owner classified before any finances were looked
+up.
+
+24
+00:02:15,212 --> 00:02:21,290
+Companies hold 40 percent of the stars, personal
+accounts 30, and community projects 21.
+
+25
+00:02:21,840 --> 00:02:29,121
+Of the stars that companies hold, 59.5 percent
+sit with companies that sell the project in
+another form.
+
+26
+00:02:29,121 --> 00:02:33,975
+The rest sit with companies that give it away to
+sell something else:
+
+27
+00:02:33,975 --> 00:02:38,690
+Microsoft and Alphabet above all, with about 2.2
+million stars each.
+
+28
+00:02:39,240 --> 00:02:43,636
+Judgment calls move that share anywhere from 38
+to 68 percent.
+
+29
+00:02:43,636 --> 00:02:51,590
+So the concern that popular open source is paid
+for by companies that don't sell it is weakened,
+but not robustly.
+
+30
+00:02:53,790 --> 00:02:56,067
+Stars don't price a company.
+
+31
+00:02:56,067 --> 00:03:08,080
+Among companies that sell the project, the rank
+correlation between stars and latest disclosed
+value is 0.18, and between stars and capital
+raised, 0.08.
+
+32
+00:03:08,630 --> 00:03:18,358
+Of the 339 companies selling a top-2,000
+project, 37, about one in nine, ever had a
+disclosed value of a billion dollars or more.
+
+33
+00:03:18,358 --> 00:03:29,134
+38 were acquired, only 8 with a disclosed or
+reported price, the largest NVIDIA's 12.9
+billion dollars for Hugging Face, which is under
+review.
+
+34
+00:03:29,134 --> 00:03:33,100
+9 shut down, and shutdowns are probably
+undercounted.
+
+35
+00:03:35,300 --> 00:03:39,045
+In the 22 science topics, private capital is
+thin:
+
+36
+00:03:39,045 --> 00:03:46,022
+only 8 of the 55 companies that sell a science
+project have raised 10 million dollars or more.
+
+37
+00:03:46,022 --> 00:03:51,750
+Opentrons, with a reported 1.8 billion dollar
+mark, is the lab-automation one.
+
+38
+00:03:52,300 --> 00:03:55,338
+And the commons runs on small budgets.
+
+39
+00:03:55,338 --> 00:04:03,204
+The median US nonprofit that owns a popular
+project took in 2.45 million dollars in its
+latest year.
+
+40
+00:04:03,204 --> 00:04:09,045
+The Linux Foundation, at 221 million, has 59
+percent of the group's money.
+
+41
+00:04:09,045 --> 00:04:15,510
+Community projects on Open Collective have a
+median budget of 2,125 dollars a year.
+
+42
+00:04:17,710 --> 00:04:23,243
+Part three listed who funds open-source-minded
+ventures.
+
+43
+00:04:23,243 --> 00:04:31,784
+Of 641 hand-researched ventures, 455 disclosed
+outside money, from 1,654 named funders.
+
+44
+00:04:31,784 --> 00:04:35,570
+1,241 of those funders backed just one.
+
+45
+00:04:36,120 --> 00:04:39,215
+The most frequent backers are generalists:
+
+46
+00:04:39,215 --> 00:04:46,270
+Y Combinator, Accel, Andreessen Horowitz and
+Sequoia, with chip and cloud companies close
+behind.
+
+47
+00:04:46,270 --> 00:04:49,941
+Funds dedicated to open source are rare and
+small:
+
+48
+00:04:49,941 --> 00:04:52,820
+OSS Capital backed 15 of these ventures.
+
+49
+00:04:53,370 --> 00:04:59,206
+For DAL and the SDL kit, the nearest money is
+public and philanthropic:
+
+50
+00:04:59,206 --> 00:05:11,120
+NSF's 380 million dollar Programmable Cloud
+Laboratories test bed, Sloan's 2026 grants for
+open lab tools, and Tool Foundry's 50,000 dollar
+awards.
+
+51
+00:05:13,320 --> 00:05:18,357
+Part four looked through the lens of data. Data
+behaves differently from code:
+
+52
+00:05:18,357 --> 00:05:23,330
+once released, it can't be sold again, and it is
+what AI models are made from.
+
+53
+00:05:23,880 --> 00:05:33,976
+On the thousand most-liked Hugging Face
+datasets, companies that sell data hold just 9.9
+percent of the likes that companies hold.
+
+54
+00:05:33,976 --> 00:05:36,057
+For software, it was 59.5.
+
+55
+00:05:36,057 --> 00:05:40,990
+NVIDIA alone holds more likes than all 27 data
+sellers together.
+
+56
+00:05:41,540 --> 00:05:43,296
+Open data is a complement:
+
+57
+00:05:43,296 --> 00:05:48,110
+it is given away by companies whose chips,
+clouds or models it helps sell.
+
+58
+00:05:50,310 --> 00:05:53,218
+Open data trains the science models.
+
+59
+00:05:53,218 --> 00:06:03,278
+49 of 55 notable science models with stated
+training data used open data only, such as the
+Protein Data Bank, UniProt and ERA5.
+
+60
+00:06:03,278 --> 00:06:13,180
+31 of them came from industry, and industry's
+releases of weights for any use fell from 10 of
+17 before 2023 to 1 of 14 since.
+
+61
+00:06:13,730 --> 00:06:18,064
+And the open commons is beginning to close to AI
+crawlers.
+
+62
+00:06:18,064 --> 00:06:25,262
+21 percent of open science hosts now block an AI
+training crawler, against 8 percent in mid-2023.
+
+63
+00:06:25,262 --> 00:06:28,934
+Preprint servers went from none of 11 to 6 of
+11.
+
+64
+00:06:28,934 --> 00:06:32,460
+Among subscription publishers, it is 70 percent.
+
+65
+00:06:34,660 --> 00:06:37,507
+What does closed data earn from AI?
+
+66
+00:06:37,507 --> 00:06:51,900
+For nine licensors that disclose it, the median
+AI licensing income is 4.4 percent of revenue,
+or 1.9 percent against group revenue, and it
+fell for several of them in 2025 and 2026.
+
+67
+00:06:52,450 --> 00:06:55,364
+Where does AI-for-science capital go?
+
+68
+00:06:55,364 --> 00:07:08,402
+Of 22.1 billion dollars raised by 86 companies,
+closed-data companies hold a third, and
+companies that say nothing about their data 55
+percent, Isomorphic Labs alone 36.
+
+69
+00:07:08,402 --> 00:07:12,160
+None of them opens the data its business runs
+on.
+
+70
+00:07:12,710 --> 00:07:19,272
+Open data infrastructure runs on a median budget
+of 6.2 million dollars a year.
+
+71
+00:07:19,272 --> 00:07:29,690
+Together, the 16 that publish a budget spend 427
+million, 3.7 percent of the revenue of seven
+closed scholarly-data businesses.
+
+72
+00:07:31,890 --> 00:07:35,264
+What does this mean for DAL, the Digital Alloy
+Lab?
+
+73
+00:07:35,264 --> 00:07:41,169
+Edison's one-line advice for an investor:
+underwrite the business, not the openness label.
+
+74
+00:07:41,169 --> 00:07:46,230
+Ask what customers keep paying for once the
+code, designs and data are public.
+
+75
+00:07:46,780 --> 00:07:49,912
+One middle course: file before publishing.
+
+76
+00:07:49,912 --> 00:07:53,846
+Open the drivers, methods, interfaces and
+benchmarks.
+
+77
+00:07:53,846 --> 00:08:01,057
+Publish the data behind each paper with a DOI,
+and keep bulk process data under a written
+embargo.
+
+78
+00:08:01,057 --> 00:08:09,070
+Enveda, for example, put 1.2 million mass
+spectra on Zenodo under CC BY while keeping its
+proprietary spectra.
+
+79
+00:08:09,620 --> 00:08:15,322
+The SDL demo kit is a teaching and outreach
+product, not a venture:
+
+80
+00:08:15,322 --> 00:08:20,270
+its stated margin is 2.24 dollars a kit, with 39
+kits sold.
+
+81
+00:08:22,470 --> 00:08:27,064
+Across all seventeen tests, seven concerns
+stand, some only narrowly.
+
+82
+00:08:27,064 --> 00:08:31,920
+Four sit on the line, two were weakened, and
+four are mixed or unresolved.
+
+83
+00:08:32,470 --> 00:08:33,222
+The limits:
+
+84
+00:08:33,222 --> 00:08:41,114
+the samples are small and selected, nothing here
+is causal, and some classes are judgment calls
+that Edison read differently.
+
+85
+00:08:41,114 --> 00:08:45,310
+Every figure in this video comes from the data
+in the pull request.
