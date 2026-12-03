@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild the project page's stills and clips (docs/static/images, docs/static/videos).
+"""Rebuild the vertical lab project page's stills and clips (docs/vertical-lab/static/images and videos).
 
 Every source is a file at a pinned commit of a public vertical-cloud-lab repo, fetched from
 raw.githubusercontent.com, so no token is needed. SOURCES.md says what each output shows.
 
     pip install pillow imageio-ffmpeg
-    python docs/static/make_media.py            # everything
-    python docs/static/make_media.py cb154      # only outputs whose name contains "cb154"
+    python docs/vertical-lab/static/make_media.py            # everything
+    python docs/vertical-lab/static/make_media.py cb154      # only outputs whose name contains "cb154"
 
 Downloads are cached in /tmp/vcl-page-src (override with VCL_PAGE_CACHE).
 """
@@ -26,7 +26,8 @@ try:
 except ImportError:  # fall back to whatever ffmpeg is on PATH
     FFMPEG = "ffmpeg"
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent  # docs/vertical-lab/static
+DOCS = HERE.parents[1]  # docs
 IMAGES = HERE / "images"
 VIDEOS = HERE / "videos"
 CACHE = Path(os.environ.get("VCL_PAGE_CACHE", "/tmp/vcl-page-src"))
@@ -156,7 +157,7 @@ def cb154_populate():
 
 def air_enclosure():
     """The AirGradient record inside the atomizer enclosure, from this repo's docs/airgradient (on main)."""
-    jpg(Image.open(HERE.parent / "airgradient" / "fig5_enclosure_runs.png"), "air_enclosure.jpg", 1600, quality=88)
+    jpg(Image.open(DOCS / "airgradient" / "fig5_enclosure_runs.png"), "air_enclosure.jpg", 1600, quality=88)
 
 
 def talk():
