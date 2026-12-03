@@ -200,16 +200,15 @@ database only, so it cannot read the alloy lab's data in the same cluster.
 clusters, and a paused cluster refuses every connection until someone with access to the Atlas
 project resumes it (Clusters → *Resume*). Even its `mongodb+srv` name stops resolving, so pymongo
 fails with `ConfigurationError: The DNS query name does not exist`. That looks like a DNS fault or
-a stale secret, but it is neither. It was paused when checked on 2026-12-03 (#502).
-[`supplies/mongodb-keepalive.yml`](supplies/mongodb-keepalive.yml), once a person copies it into
-`.github/workflows/`, connects weekly so it doesn't pause again.
+a stale secret, but it is neither. It was found paused on 2026-12-03 and resumed the same day
+(#502). [`supplies/mongodb-keepalive.yml`](supplies/mongodb-keepalive.yml), once a person copies
+it into `.github/workflows/`, connects weekly so it doesn't pause again.
 
-**The lab's tools and supplies list is moving from a file to MongoDB** (#502), because requests,
-orders and deliveries come in from many issues and PRs at once. The first lines of
-[`docs/lab-supplies.md`](docs/lab-supplies.md) say whether the move is done. Once it is, add or
-update items with [`supplies/supplies.py`](supplies/supplies.py) from whatever thread asks, and
-don't edit a file or open a PR for it. Pass `--by` (the GitHub login of the person who asked) and
-`--source` (the URL of their comment) on every write.
+**The lab's tools and supplies list is in MongoDB, not a file** (since 2026-12-03, #502), because
+requests, orders and deliveries come in from many issues and PRs at once. Add or update items with
+[`supplies/supplies.py`](supplies/supplies.py) from whatever thread asks, and don't edit a file or
+open a PR for it. Pass `--by` (the GitHub login of the person who asked) and `--source` (the URL
+of their comment) on every write. [`docs/lab-supplies.md`](docs/lab-supplies.md) has the commands.
 
 **HiveMQ Cloud** — free Serverless cluster, TLS on 8883 (WebSocket 8884). The free tier has
 no per-topic permissions: every credential is `PUBLISH_SUBSCRIBE` across all topics, so
