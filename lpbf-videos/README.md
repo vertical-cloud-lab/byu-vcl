@@ -106,6 +106,111 @@ written for the enclosure (video 2 refuses to run with it); the first versions a
 
 ![The enclosure layout as first drawn: across the enclosure, and from above the atomizer](previews/enclosure_layout.jpg)
 
+## Video 4, reworked after the review on PR 488 (2026-12-03)
+
+Sterling's review of the first Unreal pass of video 4, point by point, and what changed in video 4a. Video 4b has its
+own section below.
+
+- **Interferences between things.** Every arm move is now checked against every drawn mesh on every frame at 30
+  frames/s (`ARM_AUDIT=1`: PR 318's `collide.py`, FCL mesh against mesh), with the MiR250s' own motion checked too
+  (the "movers" pass), and every drive is checked against the room first (`v3_plan.audit`, the MiR250 with its Class
+  D unit). Where a move hit something, the move changed, not the check. The one exception is the doorway's vinyl
+  strips, which the audit leaves out in both halves: they bend round what passes, but they are drawn rigid and swung
+  about their tops. During the charge every planned joint move is checked again at 0.3° steps (0.1° with something
+  in the hand) and re-planned that finely where it grazes anything. PR 318's planner checks at 1.5°, which let a
+  fingertip go 6 mm into the rePowder's chamber between two samples. The audit can run in parts:
+  `ARM_AUDIT=1 V4A_FROM=4 V4A_STOP=6 V4A_NAME=v4a_from4 python video4a_powder.py` starts at beat 4 with the cups
+  charged, `V4A_FROM=7` with the powder made, and `TRACE=1` prints each move's first frame and source line.
+- **The cups.** They are 5N Al cups, dosed and then plugged, as PR 318's chapter 1 does it (`alloy_charge.movie`),
+  move for move, in `lpbfvid/chargeflow.py`. Each cup goes from the rack onto the doser's shuttle, into the draft
+  shield, is dosed with Si by weight and comes back. It is then topped up with AlSi10Mg, its plug is set in its mouth at
+  the rack, and the vacuum press drives the plug flush under vacuum. The cup is weighed again and stood in the carrier
+  on arm 1's cabinet. Three changes to PR 318's moves. The cup goes into the carrier from above, taken off the
+  doser's fork by its upper wall (`ChargeFlow.top_plans`). PR 318 sets it in level, but the carrier sits on the
+  cabinet top beside the arm's own base, between the left base camera and the tong's holder, and only one level
+  direction into one of its two middle pockets is clear. The furnace's tong already reaches all four pockets from
+  above. At the rack the arm's IK branch is chosen so that the way in, the grip and the way back out are all clear
+  in that one branch (`ChargeFlow.chain_pre`). PR 318 checks only the first line, and from the rack's far end some
+  branches put the forearm through the rePowder's HMI. The arm also backs out of the rack the way it came in, 30 mm
+  up.
+- **The multi-doser inside the enclosure** (`lpbfvid/places.py`, `lpbfvid/chargestation.py`). The doser stands on a
+  table against the page-right wall. The vacuum press and the cup and plug rack (#222) stand on a table between the
+  rePowder and the argon rack. The Nilfisk moves to the aisle's dead end, and the rubber floor mat in front of the
+  rePowder is taken up (`stage.TAKEN_UP`). Arm 1 makes up the whole charge from one stop (`places.CHARGE_STOP`) on the
+  line through the furnace's latch spot, so it drives between the two in a straight line.
+- **Things moving on their own** (`lpbfvid/furnace.py`, PR 318's chapter 2 with one arm). Arm 1 unlatches the
+  furnace (`atom_latch.Work`, as audited there) and lifts the lid by its knob. The lid is held in a rigid side grasp
+  that follows the lid's hinge, approached with the fingers open only to 31 mm. The arm then pulls the safety pin,
+  raises the sealing-rod lever, and loads the four cups round the rod with the tong. Then it puts all of it back and
+  latches the lid. Only the machines move themselves: the doser's shuttle, the press, and the lift below.
+- **The container.** A lift under it (ours; PR 318's own container step holds the weight with a second arm and was
+  never animated clear of collisions) takes its weight. Arm 1 pulls the clamp's front half open by the 16 mm lug on
+  its front, with the fingers closing across the lug; closing on its height hits the chamber and the valve lever. The
+  lift then lowers the container 20 mm, rolls it 235 mm out on floor rails, clear of the chamber, and raises it
+  700 mm. Any lower, and every IK branch at the container puts the arm's forearm in its own cabinet. No MiR250 stop
+  nearer the heat exchanger fits between it and the printer's bench. The arm takes the container by its valve lever,
+  PR 318's stand-in for a lifting point, and stands it on the cradle on its cabinet.
+- **The dose didn't render.** The falling powder was drawn as points, which the Unreal cook turns into 0.8 mm grains.
+  It is now a thin mesh column with a few grains (`chargestation.stream`).
+- **The atomizer model with cameras and screens.** DAL PR 189's camera units and displays (`atom_cams`) are on the
+  rePowder, the top one parked for loading, and the drives keep clear of them (`places.CAM_UNITS_BOX`).
+
+What the audit found in video 4a, by part (frames with any collision, at 30 frames/s):
+
+| Beats | Frames | With collisions |
+| --- | --- | --- |
+| 1–3: in, and the charge | 5990 | 1 |
+| 4–6: to the furnace, the furnace, the melt | 4370 | 0 |
+| 7: the container, out, onto the printer's bench | 1213 | 0 |
+
+The one frame left in beats 1–3 is the bore wand, held, touching the press's shuttle by 0.3 mm during a planned
+joint move (33 ms). The first video 4a had 211 of 1284 frames with collisions. The movers pass found nothing in any
+part.
+
+![Video 4a, a draft at 640x360 and 10 frames/s: twelve frames from 3 s to 432 s](previews/video4a_v2_contact.jpg)
+
+### Video 4b
+
+- **The leftover powder is swept, not vacuumed** (`lpbfvid/brush.py`). After the build, the loose powder is swept
+  into the overflow trough. The brush is a blank of DAL PR 266's Ø50.5 mm M50 build plate with a 12 mm pad of
+  conductive carbon-fibre bristles under it (ours). The plate fingers already on the arm take it by the plate's rim
+  groove and sweep the chamber floor lane by lane.
+- **A change to the printer.** The 114 mm overflow slot under the end of the recoater's stroke now runs the floor's
+  whole usable width (y −90..90 mm). The funnel block under it is widened to match and still drains into the same
+  KF-40 port and per-run jar.
+- **Why a brush.** A vacuum shared between runs carries one alloy's powder to the next in its hose and filter, where
+  it can't be seen or shown to be clean. With a jar changed every run and one unwashed pad per alloy, all of a run's
+  loose powder stays in that run's containers.
+- **Plate loading.** Arm 2 takes the build plate off its bayonet with PR 266's plate fingers: four 15° turns, the
+  fingers letting go and taking it again between turns. It carries the plate out through the door onto the rack on
+  its MiR, then puts a fresh plate in and locks it the same way.
+- **The arms' routes.** Both arms are re-routed round the charge station's tables, and the doorway strips swing with
+  the direction of travel.
+
+![Video 4b, a draft at 640x360 and 10 frames/s](previews/video4b_v2_contact.jpg)
+
+What the audit found in video 4b (arm contacts at 30 frames/s, no mover contacts in either pass):
+
+| Pass | Frames with contacts | Time |
+| --- | --- | --- |
+| The first video 4b | – | 32.2 s |
+| With the brush and the new routes (001d850) | 417 of 6399 | 13.9 s |
+| Now (3db99e5) | 213 of 6441 | 7.1 s |
+
+What is left, by beat:
+
+- **Beat 10, the jar swap at the rack (about 3.5 s).** No IK branch reaches the jars' fins from −x without the wrist
+  riding on the cabinet top and arm 2's storage block (MiR-local (−300, −150)). The fix needs a choice: leave the
+  storage block off arm 2 (unlike arm 1 in 4a), or redesign the jar seats so the fin is taken from above. The fin
+  approach also touches the laser's guard panels for 0.5 s.
+- **Beat 3.** The gripper's camera touches the laser rack's frame for 1.5 s.
+- **Beats 7 and 9.** The upper arm brushes the clean jar, and the arm touches its own gripper at plate seat 1.
+- **Two joint moves find no clear path:** the plate fingers out to the door in beat 7, and back to the stand in
+  beat 9.
+
+**Not shown: cleaning the atomizer's chamber.** In CB154 the atomizer's chamber door faces the heat exchanger, with
+about 144 mm between them. Neither arm can reach in, and no MiR250 stop there leaves room to open the door.
+
 ## Assumptions
 
 Sterling placed the printer (2026-11-30, above). Nothing documents how the arms get around or how powder reaches the printer.

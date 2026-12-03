@@ -37,7 +37,8 @@ import vacuum_press as VPm        # noqa: E402
 CUP_GRASP = 45.0                  # alloy_charge's
 TOP_G = C.SLUG_L - 11.0           # the TCP of a top-down grip of the cup's upper wall, above its base (the pads on its top
 TOP_UP = 100.0                    # 22 mm, the plug's end inside them); how far above that the grip's moves start
-FINE_DEG = 0.3                    # the joint moves' second check (_joint_fine)
+FINE_DEG = 0.3                    # the joint moves' second check (_joint_fine), and with something in the hand: the
+FINE_DEG_HELD = 0.1               # bore wand grazed the press's shuttle by 0.3 mm between two 0.3 deg samples
 PLUG_GRASP = 23.5
 GRIP_CUP, GRIP_PLUG = 0.80, 0.87
 OPEN_CUP, OPEN_RACK, OPEN_PLUG = 0.66, 0.75, 0.60
@@ -65,8 +66,8 @@ class ChargeFlow:
         self.rb.joint_to = self._joint0
 
     def _joint_fine(self, q1=None, Tw=None, check=True):
-        """rb.joint_to, its path checked again at FINE_DEG and, if it grazes anything there, planned again with the
-        planner's own steps that fine. PR 318's planner checks each segment at 1.5 deg of the joint that moves most,
+        """rb.joint_to, its path checked again at FINE_DEG (FINE_DEG_HELD with something in the hand) and, if it
+        grazes anything there, planned again with the planner's own steps that fine. PR 318's planner checks each segment at 1.5 deg of the joint that moves most,
         which near full reach is 30 mm or more at the fingertips: the audit (every frame) caught a fingertip 6 mm into
         the rePowder's chamber, and the bore wand 0.3 mm into the press's shuttle, between two of its samples."""
         import collide
@@ -78,22 +79,25 @@ class ChargeFlow:
         if path is None or self._path_clear(path):
             return go
         old = collide.STEP_RAD
-        collide.STEP_RAD = math.radians(FINE_DEG)
+        collide.STEP_RAD = math.radians(self._fine_deg())
         try:
             go = self._joint0(q1=path[-1], check=True)
         finally:
             collide.STEP_RAD = old
         path = next((c.cell_contents for c in (go.__closure__ or ()) if isinstance(c.cell_contents, list)), None)
         ok = path is not None and self._path_clear(path)
-        print(f"note: joint move at frame {self.sc.n} planned again at {FINE_DEG} deg: "
+        print(f"note: joint move at frame {self.sc.n} planned again at {self._fine_deg()} deg: "
               f"{'clear' if ok else 'still grazes something'}", flush=True)
         return go
+
+    def _fine_deg(self):
+        return FINE_DEG if self.rb.held is None else FINE_DEG_HELD
 
     def _path_clear(self, path):
         rb = self.rb
         chk = rb.checker()
         W = chk.snapshot()
-        step = math.radians(FINE_DEG)
+        step = math.radians(self._fine_deg())
         for a, b in zip(path[:-1], path[1:]):
             a, b = np.asarray(a, float), np.asarray(b, float)
             n = max(1, int(math.ceil(np.abs(b - a).max() / step)))
