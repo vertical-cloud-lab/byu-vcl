@@ -13,7 +13,7 @@ this pass. The counter at the top right keeps the tally.
 | --- | --- |
 | [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 8 fps) |
 | [`walk_compare.mp4`](walk_compare.mp4) ([`walk_compare.py`](walk_compare.py)) | Every walk frame that has a solved camera pose, beside the model rendered from that same pose, with the model's edges drawn over the frame and the camera on the plan |
-| [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Four of them as a still |
+| [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Six of them as a still: the island, the sink counter, the strip door, the whiteboard from the island, the PiPER corner, and phone A at door 154-2 |
 | [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 320 frames, both phones |
 | [`register.py`](register.py), [`landmarks.json`](landmarks.json) → [`poses.json`](poses.json) | Single-frame poses from features of known position (door frames, jambs, counter edges); the same landmarks anchor `sfm_align.py` |
 | [`posecheck.mjs`](posecheck.mjs) | Renders the finished room from any solved pose, at that phone's focal length |
@@ -36,7 +36,7 @@ this pass. The counter at the top right keeps the tally.
 
 *Left: the walk frame, undistorted. Right: the model rendered from that frame's solved camera pose, at the phone's
 focal length (see [Camera poses from the walk](#camera-poses-from-the-walk)), so this checks positions rather than an
-eye-matched view. [`walk_compare.mp4`](walk_compare.mp4) does the same for every posed frame. Differences that
+eye-matched view. [`walk_compare.mp4`](walk_compare.mp4) does the same for every posed frame (both phones). Differences that
 remain: the cartons and bags are boxes and pillows of the right size and colour, and the clutter is in the right
 place on each surface rather than item for item.*
 
@@ -93,7 +93,8 @@ work order is too low (the model also raises the unmeasured ceiling to 4.2 m, si
 3.3–4.1 m). **The strip door in the face toward the sink is at the wall end, not the corner:** 1.7 m wide, from
 0.55 to 2.25 m off the wall, with its head at 2.3 m (rays from the solved poses of t0217_B and t0219_B; door 154-2's
 frame lands within 1 cm in t0219_B). The other face's strip door is a 4.3 × 7 ft opening at the free corner. Both are
-hung with clear 8 in PVC strips at 50% overlap from a bolted bar on the inside. Seen from above, or looking in from
+hung with 8 in PVC strips at 50% overlap from a bolted bar on the inside; scuffed, they read milky blue-grey in the
+walk, and two overlapping strips hide most of what is behind them. Seen from above, or looking in from
 outside, its two free faces are cut down to 1.1 m, like the room's walls, so that the inside shows.
 
 ![Walk frames, the old enclosure and the new one from about the same spots](enclosure_compare.jpg)
@@ -116,8 +117,9 @@ is now.*
 - **The PiPER corner was measured** ([`corner_measure.py`](corner_measure.py), [`corner_measure.json`](corner_measure.json)).
   Four points of known plan position (the pillar's two front edges, the cell's E-stop leg and its front post) were
   clicked in the corner's frames and lifted through each frame's depth; the map that puts them on the plan (residuals
-  0.16–0.29 m) places the H2D bench, its left end just clear of the pillar, and the blue cabinet, the step stool and
-  the bin beside it.
+  0.16–0.29 m) places the H2D bench, its left end just clear of the pillar, and the step stool and the bin beside it.
+  The corner's own posed stretch (t0412–t0471) then moved the blue cabinet: its SfM points sit 0.55 m nearer the
+  north wall than that map had it, and it is 0.95 m tall, not 0.72, with the transformer's light grey top behind it.
 - **Mapping the depth-fused stretches onto the plan didn't work.** Fitting each stretch's wall-height points to
   the plan's walls, automatically or from clicked room corners, gave scales that disagreed with the known sizes below
   and walls that met at 76–87° instead of 90° ([`walls2d.py`](walls2d.py) finds them). Those stretches are bent by the
@@ -295,6 +297,11 @@ FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # w
   the whiteboard; from its pose that table would stand about 1.5 m east of where t0169_B and t0189_B (2:49–3:09) put
   the island's shelf. Either that pose is off or the shelf's things were on another table by then; the model follows
   the three frames that agree.
+- **At the whiteboard benches, piece 0 and phone A's close-ups disagree with piece 2.** Piece 2 is pinned there by
+  door 154A in t0068_B, whose landmark-only pose (1.0 px) puts the whiteboard's left edge at y 4.81 m, where piece 2
+  and the model have it. Piece 0 (t0084–t0149) and phone A's frames from the same minutes, whose nearest landmarks
+  are door 154-2 six metres away, see the bench tops about 0.5 m further toward that door and their fronts a little
+  farther off. The model follows piece 2 for where the benches are, and all three for how deep they are (0.61 m).
 - **The enclosure's height** (3.2 m) is a lower bound from frames that look up at its sink-side face without
   reaching the top edge, and the ceiling (4.2 m) is a guess above the highest pipe in view.
 - **Small objects are representative, not exact.** A carton is a box of the right size and colour; a bag is a soft

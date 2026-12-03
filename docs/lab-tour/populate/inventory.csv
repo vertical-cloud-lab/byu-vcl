@@ -114,7 +114,7 @@ bambu-accessory-box--flat,"Bambu accessory box, flat",piper,2.985,3.6,0.91,box,n
 white-box,White box,piper,3.115,3.45,0.91,box,new model,,t0417_A
 red-handled-cutters,Red-handled cutters,piper,2.785,3.87,0.91,tool,new model,,t0417_A
 tall-carton-beside-the-h2d-bench,Tall carton beside the H2D bench,piper,3.45,3.62,0.0,box,new model,,"t0417_A, t0419_B"
-blue-two-drawer-cabinet,Blue two-drawer cabinet,piper,1.45,3.95,0.0,fileCabinet,new model,,"t0415_B, t0419_B, t0427_B"
+blue-two-drawer-cabinet,Blue two-drawer cabinet,piper,0.9,4.0,0.0,fileCabinet,new model,,"t0415_B, t0419_B, t0427_B; where and how tall from the PiPER corner's SfM points (blue, x 0.7-1.1, y 3.9-4.1, up to 1.0 m) and the posed t0424_B, t0428_B, t0432_B"
 small-translucent-bin,Small translucent bin,piper,1.72,4.3,0.0,trashCan,new model,,"t0415_B, t0433_A"
 black-step-stool,Black step stool,piper,2.0,4.5,0.0,sideTable,new model,,"t0415_B, t0469_A"
 black-power-supply-on-the-conduit,Black power supply on the conduit,piper,3.05,3.219,1.35,caseBox,new model,,t0423_B
@@ -138,7 +138,7 @@ f-clamp--black,F-clamp (black),piper,1.801,5.216,0.45,clamp,new model,,"t0465_A,
 pvc-pipe-offcuts,PVC pipe offcuts,piper,1.651,5.166,0.1,pipeBundle,new model,,"t0465_A, t0469_A"
 carton--lower-shelf,Carton (lower shelf),piper,2.301,5.166,0.1,box,new model,,"t0465_A, t0469_A"
 carton--middle-shelf,Carton (middle shelf),piper,2.351,5.166,0.45,box,new model,,"t0465_A, t0469_A"
-atomizer-transformer,Atomizer transformer,piper,0.5,3.55,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet"
+atomizer-transformer,Atomizer transformer,piper,0.5,3.5,0.0,genericUnit,lab-tour model,yes,"robot-arms#2, 10-09 cell frames; t0424_B, t0427_B show a light grey top behind the blue cabinet"
 white-work-table-with-the-analytical-bal,White work table with the analytical balance,entrance,2.91,6.55,0.0,deskTable,new model,,"t0505_A, t0529_A"
 analytical-balance-with-draft-shield,Analytical balance with draft shield,entrance,2.91,6.2,0.74,analyticalBalance,new model,,t0529_A
 network-cable-and-small-parts,Network cable and small parts,entrance,3.01,6.65,0.74,cableCoil,new model,,t0173_B

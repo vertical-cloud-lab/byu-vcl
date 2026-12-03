@@ -3070,8 +3070,8 @@
    "id": "blue-two-drawer-cabinet",
    "name": "Blue two-drawer cabinet",
    "group": "piper",
-   "x": 1.45,
-   "y": 3.95,
+   "x": 0.9,
+   "y": 4.0,
    "elev": 0.0,
    "facing": "right",
    "rot": 0,
@@ -3080,15 +3080,15 @@
     "label": "new model",
     "url": "../scene/assets.js"
    },
-   "ev": "t0415_B, t0419_B, t0427_B",
+   "ev": "t0415_B, t0419_B, t0427_B; where and how tall from the PiPER corner's SfM points (blue, x 0.7-1.1, y 3.9-4.1, up to 1.0 m) and the posed t0424_B, t0428_B, t0432_B",
    "est": false,
    "label": false,
    "wall": false,
    "kind": "fileCabinet",
    "opts": {
-    "w": 0.38,
-    "d": 0.45,
-    "h": 0.72
+    "w": 0.42,
+    "d": 0.5,
+    "h": 0.95
    }
   },
   {
@@ -3683,7 +3683,7 @@
    "name": "Atomizer transformer",
    "group": "piper",
    "x": 0.5,
-   "y": 3.55,
+   "y": 3.5,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
@@ -3692,7 +3692,7 @@
     "label": "lab-tour model",
     "url": "../scene/models.js"
    },
-   "ev": "robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet",
+   "ev": "robot-arms#2, 10-09 cell frames; t0424_B, t0427_B show a light grey top behind the blue cabinet",
    "est": true,
    "label": false,
    "wall": false,
@@ -3701,7 +3701,7 @@
     "w": 0.85,
     "d": 0.55,
     "h": 0.8,
-    "m": "greyDark"
+    "m": "grey"
    }
   },
   {

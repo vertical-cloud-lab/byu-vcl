@@ -249,7 +249,8 @@ for u, v, nm, spec in [
 ]:
     on(g, h2b, u, v, nm, ev='t0417_A', **spec)
 add(g, 'Tall carton beside the H2D bench', **B(0.42, 0.42, 1.02), x=3.45, y=3.62, rot=5, ev='t0417_A, t0419_B')
-add(g, 'Blue two-drawer cabinet', kind='fileCabinet', opts=dict(w=0.38, d=0.45, h=0.72), x=1.45, y=3.95, facing='right', ev='t0415_B, t0419_B, t0427_B')
+add(g, 'Blue two-drawer cabinet', kind='fileCabinet', opts=dict(w=0.42, d=0.5, h=0.95), x=0.9, y=4.0, facing='right',
+    ev='t0415_B, t0419_B, t0427_B; where and how tall from the PiPER corner\'s SfM points (blue, x 0.7-1.1, y 3.9-4.1, up to 1.0 m) and the posed t0424_B, t0428_B, t0432_B')
 add(g, 'Small translucent bin', kind='trashCan', opts=dict(d=0.25, h=0.3, color='#dfe6ee', bag=None, square=True), x=1.72, y=4.3, ev='t0415_B, t0433_A')
 add(g, 'Black step stool', kind='sideTable', opts=dict(w=0.42, d=0.32, h=0.42, top='#1f2226'), x=2.0, y=4.5, rot=15, ev='t0415_B, t0469_A')
 add(g, 'Black power supply on the conduit', kind='caseBox', opts=dict(w=0.16, d=0.1, h=0.28, handle=False), x=3.05, y=BY + 0.08, elev=1.35, wall=True, ev='t0423_B')
@@ -280,7 +281,7 @@ for k, (u, v, e, nm, spec) in enumerate([
     (-0.4, 0.0, 0.45, 'Carton (middle shelf)', B(0.28, 0.25, 0.12, '#c9a678')),
 ]):
     on(g, atb, u, v, nm, elev=e, ev='t0465_A, t0469_A', **spec)
-add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0.8, m='greyDark'), x=0.5, y=3.55, src='tour', est=True, ev='robot-arms#2, 10-09 cell frames; t0427_B shows a grey top behind the blue cabinet')
+add(g, 'Atomizer transformer', kind='genericUnit', opts=dict(w=0.85, d=0.55, h=0.8, m='grey'), x=0.5, y=3.5, src='tour', est=True, ev='robot-arms#2, 10-09 cell frames; t0424_B, t0427_B show a light grey top behind the blue cabinet')
 
 # ============================================================================ 3. the closet wall and the entrance
 g = group('entrance', 'By the entrance', 'Balance table, ladder, cartons and coats along CB158', cam=[5.6, 3.0, 6.3], at=[2.9, 0.8, 8.5], fov=50, drift=-10)

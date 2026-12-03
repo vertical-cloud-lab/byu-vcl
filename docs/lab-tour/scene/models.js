@@ -19,8 +19,9 @@ const SPEC = {
   panelEdge: { color: 0x4b525a, roughness: 0.5, metalness: 0.4 },
   // clear PVC strip curtain: 8 in strips at 50% overlap, so the fill is two layers thick everywhere and the strip
   // edges read as faint vertical lines (the walk's frames 1:13 and 1:34, the Aug 19 build photo)
-  strip:     { color: 0xd3e3ea, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide },
-  stripEdge: { color: 0xa7bac4, roughness: 0.2, transparent: true, opacity: 0.28, depthWrite: false },
+  // scuffed clear PVC reads milky blue-grey in the walk (t0213_A, t0219_B): two overlapping strips hide most of what is behind
+  strip:     { color: 0xb3c2cc, roughness: 0.22, metalness: 0.0, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide },
+  stripEdge: { color: 0x8d9fa9, roughness: 0.25, transparent: true, opacity: 0.5, depthWrite: false },
   blue:      { color: 0x2338b5, roughness: 0.45, metalness: 0.15 },
   white:     { color: 0xf4f4f2, roughness: 0.6 },
   offwhite:  { color: 0xe6e2da, roughness: 0.7 },
