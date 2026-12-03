@@ -13,7 +13,10 @@ bench inside the atomizer enclosure, against the wall that faces the atomizer, a
 (the multi-doser on a table by the page-right wall, the vacuum press and the cup rack between the rePowder and the
 argon rack: lpbfvid.chargestation). It starts where video4a_powder.py ends: the rePowder's container stands on the
 printer's bench at its free right-hand end (lpbfvid.powdercan.HANDOFF_AT), arm 1 waits arm-folded on the open floor
-right of the bench (powdercan.A1_END) and arm 2 is on its charger outside (powdercan.A2_WAIT).
+right of the bench (powdercan.A1_END) and arm 2 is on its charger outside (powdercan.A2_WAIT); the furnace's lid
+is shut and latched and its top camera arm parked for loading (lpbfvid.furnace.Furnace dresses it, with the tong and
+the pin's rest on arm 1's cabinet), the flange clamp is open with no new container under it, and video 4a's lift
+(ours, drawn here from the same few lines) is home under the container's spot (dress_enclosure, dress_arm1).
 
    1  arm 1 drives out through the strip doorway in the enclosure's page-right face to its charger (stage.PARK[0],
       where video 4a starts it); arm 2 leaves its charger, comes in through the same doorway and drives into the
@@ -112,6 +115,12 @@ NOTES = [
     "The printed part is a stand-in (a hub with six fins, 28 mm tall). Layer steps are drawn 0.5 mm so they can be seen.",
     "Chamber, lid, door and guard are drawn see-through during the build; the real ones are opaque aluminium.",
     "Argon is drawn as a faint tint.",
+    "Seated parts the arms' collision audit leaves out (sc.soft, as PR 318 leaves out an O-ring drawn uncompressed): "
+    "the build plate's bayonet spigot, which DAL PR 266 draws overlapping the heater block's socket by 6 mm, and the "
+    "overflow jar's KF-40 flange, drawn overlapping its toggle clamp by 6 mm. The plates are drawn 0.4 mm under their "
+    "25.25 mm radius, so that, turned on the bayonet, the plate's polygon stays off the module's bore.",
+    "The chamber door's grasp turns with the door over its last 20 degrees (75 to 95): held square, the handle's bar "
+    "would turn in the closed fingers until the door's panel came down onto the upper finger.",
     "The page-right doorway's strips swing away from a unit going through, the way it travels, and no further than 40 "
     "degrees (drawn rigid, 2 m strips swung further would reach the bench). The strips, the loose powder, argon and "
     "the beam are left out of the arms' collision audit.",
@@ -265,9 +274,10 @@ def main():
         p = next(v for k, v in part_by.items() if sub in k)
         return base.poly(p["v"], p["f"]), base.rgb(p["color"])
 
+    dressing = None
     if dressed:
         try:
-            dress_enclosure(sc, room, atomizer)
+            dressing = dress_enclosure(sc, room, atomizer)
         except Exception as e:
             print(f"video4b: enclosure dressing failed ({e!r})", flush=True)
 
@@ -287,6 +297,8 @@ def main():
     # ------------------------------------------------------------------------------------------ the arms
     a1 = robots.MobileArm(sc, "arm1", A1_START)
     a2 = robots.MobileArm(sc, "arm2", DOCK2)             # at its work spot while the cabinet's rack is laid out
+    if dressing:
+        dress_arm1(sc, a1, *dressing)
     rb = a2.rb
     cab = a2.cab
 
@@ -343,9 +355,19 @@ def main():
     for n in pr.names("Build plate M50"):
         sc.alpha[n] = 0.0
     plate_mesh, plate_col = part_mesh("Build plate M50")
+    # the bayonet spigot under the plate (z -14..-10) as an actor of its own, soft for the audit (collide: sc.soft, as
+    # PR 318 leaves out an O-ring drawn uncompressed): DAL PR 266 draws it seated in the heater block's socket, the
+    # two overlapping there by collide.depth's 6 mm, so every frame the arm holds a seated plate read as a collision
+    plate_body = plate_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -10.25), invert=False).extract_surface().triangulate()
+    plate_body.points[:, :2] *= 0.984                   # 0.4 mm under its 25.25 radius: turned on the bayonet, the plate's
+                                                         # 48-gon grazed the module's bore by 0.3 mm
+    plate_spig = plate_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -10.25), invert=True).extract_surface().triangulate()
     for key in ("A", "B"):
-        sc.add(f"v4b/plate{key}", plate_mesh.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
-        hints[f"v4b/plate{key}"] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
+        sc.add(f"v4b/plate{key}", plate_body.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
+        sc.add(f"v4b/plate{key} spigot", plate_spig.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
+        for nm in (f"v4b/plate{key}", f"v4b/plate{key} spigot"):
+            hints[nm] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
+    sc.soft = set(getattr(sc, "soft", ())) | {"v4b/plateA spigot", "v4b/plateB spigot"}
     sc.parent["v4b:plateA"] = PISTON
     sc.gmat["v4b:plateA"] = np.eye(4)
     Mcab = lambda p: T((p[0], p[1], SEAT_Z + 10.0))     # a plate's frame (its top face) on a rack seat   # noqa: E731
@@ -513,9 +535,15 @@ def main():
     jar_mesh, jar_col = part_mesh("Overflow jar (KF-40")
     fin_mesh, fin_col = part_mesh("Overflow jar grip fin")
     JAR0 = np.array([94.0, -46.0, -129.0])              # the cup's base centre, printer frame
+    # the jar's KF-40 flange (its top 11 mm) as an actor of its own, soft for the audit like the plates' spigots: DAL PR
+    # 266 draws it seated in the toggle clamp, the two overlapping by collide.depth's 6 mm where it hangs
+    jar_body = jar_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -93.0), invert=True).extract_surface().triangulate()
+    jar_flange = jar_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -93.0), invert=False).extract_surface().triangulate()
     for key in ("A", "B"):
-        sc.add(f"v4b/jar{key}", jar_mesh.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
+        sc.add(f"v4b/jar{key}", jar_body.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
+        sc.add(f"v4b/jar{key} flange", jar_flange.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
         sc.add(f"v4b/jar{key} fin", fin_mesh.copy(), fin_col, f"v4b:jar{key}", specular=0.3)
+    sc.soft = set(getattr(sc, "soft", ())) | {"v4b/jarA flange", "v4b/jarB flange"}
     sc.parent["v4b:jarA"] = PROC
     sc.gmat["v4b:jarA"] = np.eye(4)
     # a jar on a rack seat: turned so its fin points to MiR-local -x (the arm comes in along +x)
@@ -652,6 +680,60 @@ def main():
     Q_RACK = np.radians([-298.0, -112.0, -153.0, -95.0, 62.0, 180.0])
     Q_BRUSH = np.radians([-162.0, -124.0, -117.0, -119.0, -252.0, 180.0])     # at the brush's well, from the cabinet's end
 
+    def branch_free(Tws):
+        """The IK branch (collide.ik_all at Tws[0]) whose solutions there and at Tws[1:] (each solved from the one
+        before, as L goes) leave the arm's links clear of everything and of each other, nearest the arm's joints now;
+        None if there is none. The gripper and what it holds are left out: where they are is the tool pose's, not the
+        branch's."""
+        import collide
+        chk = rb.checker()
+        world = chk.snapshot()
+        Tb0 = np.linalg.inv(sc.world(rb.root)) @ Tws[0]
+
+        def bad(q):
+            return [h for h in chk.collisions(q, rb.close, world) if h[0] in ("arm", "self")]
+        best = None
+        for q0 in collide.ik_all(rb.model, Tb0, rb.q):
+            q = np.array(q0, float)
+            for j in (0, 3, 4, 5):
+                q[j] += 2.0 * np.pi * round((rb.q[j] - q[j]) / (2.0 * np.pi))
+            if bad(q):
+                continue
+            n_bad, qs = 0, q
+            for Tw in Tws[1:]:
+                try:
+                    qs = rb.solve(Tw, qs)
+                except Exception:
+                    n_bad += 10
+                    break
+                n_bad += len(bad(qs))
+            key = (n_bad, float(np.abs(q - rb.q).sum()))
+            if best is None or key < best[0]:
+                best = (key, q)
+        if best is not None and best[0][0]:
+            print(f"  .. branch with {best[0][0]} contact(s) at the moves after, the fewest", flush=True)
+        return None if best is None else best[1]
+
+    def JA(Tws, secs, what="", also=None, cam=None, fov=None, hold=0.0):
+        """A joint move to Tws[0] in the branch branch_free picks (J's nearest branch if none is free), planned round
+        anything in the way."""
+        tr(f"JA {what}")
+        q = None
+        try:
+            q = branch_free(list(Tws))
+        except Exception as e:
+            print(f"  !! {what}: branch search failed ({str(e)[:90]})", flush=True)
+        if q is None:
+            print(f"  !! {what}: no branch free of contact; J's nearest", flush=True)
+            return J(Tws[0], secs, what, also=also, cam=cam, fov=fov, hold=hold)
+        try:
+            up = rb.joint_to(q1=q, check=PLAN)
+        except Exception as e:
+            print(f"  !! {what}: {str(e)[:110]}; skipped", flush=True)
+            up = None
+        step(secs, base.both(up, also), cam=cam, fov=fov, hold=hold)
+        check(Tws[0], what)
+
     def JS(Tw, seed, secs, what="", also=None, cam=None, fov=None, hold=0.0):
         """A joint move to the IK solution of Tw in seed's branch, planned round anything in the way; the base and
         wrist joints wound by whole turns toward where they are."""
@@ -781,7 +863,8 @@ def main():
     C_BAYO = cam_p((160, -380, 300), (0, -30, 8))
     C_BRUSH = cam_p((160, -380, 300), (10, 0, 5))                    # the brush's strokes, the whole floor in view
     C_RACK = cam_at((877, -1046, 1900), (1827, -2046, 1050))          # arm 2's cabinet rack, from the left
-    C_TOOLS = cam_at((3100, -1100, 1650), (2250, -1840, 880))          # the brush's well, at the cabinet's far end
+    C_TOOLS = cam_at((2850, -1450, 1100), (2260, -1850, 860))          # the brush's well, at the cabinet's far end
+    C_AISLE = cam_at((1250, -1100, 2250), (2600, -1850, 750))          # the aisle from over the heat exchanger
     C_JAR = cam_p((430, -620, 60), (80, -120, -50))
     C_END = cam_at((7900, -6300, 5600), (3200, -2200, 500))           # the room: the enclosure, both arms on their chargers
 
@@ -911,7 +994,7 @@ def main():
     off = np.linalg.inv(g0) @ Tcan0                                   # the can's frame in the tool's
     gi = g0 @ R((0, 0, 1), 180.0)
     face = (gi @ off @ np.array([0.0, 0.0, 228.0, 1.0]))[:3]
-    seat = np.array([port[0], port[1], zc1])
+    seat = np.array([port[0], port[1], zc1 + 2.5])     # the valve's face on the collar, not 3 mm into it
     g_dock = T(seat - face) @ gi
     lift0 = T((0, 0, 190)) @ g0
     # drawn back toward the aisle, upright, clear of the rack module's front (world y -2355 up to z 1437)
@@ -982,7 +1065,7 @@ def main():
     # ============================================================================================ 4
     if mark("guard door shut; argon purge"):
         return finish(sc, marks)
-    J(hg1 @ T((0, 0, -110)), 1.3, "at the guard door's handle")
+    JA([hg1 @ T((0, 0, -110)), hg1, hg0, hg0 @ T((0, 0, -HG0_BACK))], 1.3, "at the guard door's handle")
     L(hg1, 0.5, "onto the handle")
     G(GRIP_BAR)
     L(hg0, 1.6, "guard door shut", also=pr.to(gdoor=0.0))
@@ -1114,8 +1197,9 @@ def main():
         th = 95.0 * u
         c = (R((1, 0, 0), th, (0.0, hy, hz)) @ np.r_[bar0, 1.0])[:3]
         M4 = Mbar.copy()
-        M4[:3, 3] = c
-        return PF @ M4
+        M4[:3, :3] = R((1, 0, 0), max(th - 75.0, 0.0))[:3, :3] @ Mbar[:3, :3]   # past 75 deg the grasp turns with
+        M4[:3, 3] = c                                                            # the door: its panel comes over
+        return PF @ M4                                                           # the bar, onto the upper finger
     follow(door_pose, 2.2, also=lambda u: pr.set(door=95.0 * u))
     G(OPEN)
     L(T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ rb.tcp_world(), 0.5, "off the door's handle")
@@ -1146,7 +1230,9 @@ def main():
         return PF @ R((0, 0, 1), yaw, (p[0], p[1], 0.0)) @ P.tcp_frame(p, (0, 1, 0), 0.0) @ OFF
 
     GZ = 3.0                                             # the rim groove's height over the floor with the plate at +8
-    JS(lips((0, -210, GZ + 30)), Q_IN, 1.8, "plate fingers at the door", cam=C_SWAP, fov=30.0)
+    JS(lips((0, -420, GZ + 250)), Q_IN, 1.2, "plate fingers up, toward the door")   # by way of the open air: the
+    JS(lips((0, -210, GZ + 30)), Q_IN, 1.2, "plate fingers at the door", cam=C_SWAP, fov=30.0)   # planner finds no
+    # path straight from the stand (the clean jar stands in the way)
     L(lips((0, -150, GZ)), 0.5, "down to the floor's level")
 
     def unxray():
@@ -1273,7 +1359,8 @@ def main():
             rb.grasp("v4b:plateB")
     follow(lambda u: lips((0, -210 * u, GZ + 30 * u), -TURN * (1.0 - u)), 1.2, also=unxray(), cam=C_SWAP, fov=30.0)
     step(0.8, pr.to(piston=0.0))
-    J(T((0, 0, 160)) @ cp, 1.8, "back over the stand", cam=C_RACK, fov=38.0)
+    JS(lips((0, -420, GZ + 250)), Q_IN, 1.0, "plate fingers up, from the door")
+    J(T((0, 0, 160)) @ cp, 1.6, "back over the stand", cam=C_RACK, fov=38.0)
     L(cp, 0.6, "plate fingers into the stand")
     caps(False)
     L(T((0, 0, 110)) @ cp, 0.5, "plate fingers off")
@@ -1282,8 +1369,8 @@ def main():
     if mark("cover-slide drawer out and back; chamber door shut; overflow jar swapped"):
         return finish(sc, marks)
     # the cover-slide drawer: pulled out by its tab, pushed back
-    dt = tl((0, -127, 127), spin=90.0)
-    J(dt @ T((0, 0, -100)), 1.5, "at the drawer's tab", also=rb.grip_to(OPEN), cam=C_DOOR, fov=34.0)
+    dt = tl((0, -134, 127), spin=90.0)                  # 7 mm out from the tab's root: the fingertips off the chamber
+    J(dt @ T((0, 0, -100)), 1.5, "at the drawer's tab", also=rb.grip_to(ur_arm.close_for(34.0)), cam=C_DOOR, fov=34.0)
     L(dt, 0.5, "onto the drawer's tab")
     G(ur_arm.close_for(18.3))
     L(T(PF[:3, :3] @ np.array([0, -120.0, 0])) @ dt, 0.9, "drawer out", also=pr.to(drawer=-120.0), hold=0.7)
@@ -1293,14 +1380,15 @@ def main():
 
     # the chamber door, shut by its handle (beat 6 backwards) before the jar: open, it hangs over the jar's fin
     open_bar = door_pose(1.0)
-    J(T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ open_bar, 1.4, "at the open door's handle")
+    JA([T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ open_bar, open_bar], 1.4, "at the open door's handle")
     L(open_bar, 0.5, "onto the door's handle")
     G(GRIP_BAR)
     follow(lambda u: door_pose(1.0 - u), 2.0, also=lambda u: pr.set(door=95.0 * (1.0 - u)))
     G(OPEN)
     L(PF @ Mbar @ T((0, 0, -100)), 0.5, "off the door's handle")
     jf = tl((121, -148, -95))
-    J(jf @ T((0, 0, -110)), 1.8, "at the jar's fin", also=rb.grip_to(OPEN), cam=C_JAR, fov=34.0)
+    JA([jf @ T((0, 0, -110)), jf, T((0, 0, -8)) @ jf], 1.8, "at the jar's fin", also=rb.grip_to(ur_arm.close_for(22.0)),
+       cam=C_JAR, fov=34.0)
     L(jf, 0.5, "onto the fin")
     G(GRIP_FIN)
     rb.grasp("v4b:jarA")
@@ -1312,7 +1400,10 @@ def main():
         Wj = sc.world(cab) @ jar_seat(s)
         return T((0, 0, dz)) @ Wj @ np.linalg.inv(PF) @ jf
 
-    J(jar_pose(JAR_SEATS[1], 70.0), 2.0, "used jar over the rack", cam=C_RACK, fov=38.0)
+    back = T(cab_dir((-90, 0, 0)))
+    JA([jar_pose(JAR_SEATS[1], 70.0), jar_pose(JAR_SEATS[1]), back @ jar_pose(JAR_SEATS[1]),
+        back @ jar_pose(JAR_SEATS[0]), jar_pose(JAR_SEATS[0]), jar_pose(JAR_SEATS[0], 70.0)], 2.0,
+       "used jar over the rack", cam=C_RACK, fov=38.0)
     L(jar_pose(JAR_SEATS[1]), 0.5, "used jar down")
     rb.release(cab)
     G(OPEN)
@@ -1322,7 +1413,8 @@ def main():
     G(GRIP_FIN)
     rb.grasp("v4b:jarB")
     L(jar_pose(JAR_SEATS[0], 70.0), 0.5, "clean jar up")
-    J(T(PF[:3, :3] @ np.array([0, -170.0, 0]) + np.array([0, 0, -8.0])) @ jf, 2.0, "clean jar at the printer", cam=C_JAR, fov=34.0)
+    JA([T(PF[:3, :3] @ np.array([0, -170.0, 0]) + np.array([0, 0, -8.0])) @ jf, T((0, 0, -8)) @ jf, jf], 2.0,
+       "clean jar at the printer", cam=C_JAR, fov=34.0)
     L(T((0, 0, -8)) @ jf, 0.8, "clean jar in under the port")
     L(jf, 0.3, "clean jar up onto its flange")
     rb.release(PROC)
@@ -1347,8 +1439,11 @@ def main():
     sc.frame_hooks.append(strips)
     t_home = queue(tr_home, 0.2, sp)
     t_door2 = 0.2 + (tr_home[0][1] + tr_home[1][1] + 0.35 * tr_home[2][1]) / sp
+    t_bend2 = 0.2 + 0.8 * tr_home[0][1] / sp                 # backing out along the aisle, toward the bend
+    cut(C_AISLE, 44.0)
+    step(t_bend2, None)
     cut(C_IN2, 44.0)
-    step(t_door2, None)
+    step(max(t_door2 - t_bend2, 0.3), None)
     cut(C_WIDE, 40.0)
     step(max(t_home - t_door2, 0.6), None, hold=0.3)
     sc.frame_hooks.remove(strips)
@@ -1373,19 +1468,71 @@ def dress_enclosure(sc, room, atomizer):
         if sc.group_of.get(n) == atom.container_group:
             sc.alpha[n] = 0.0
     try:
-        import atom_base as AB
-        import atom_cams as CAMS
-        import atom_latch as AL
-        AL.swap_latch(sc)
-        AB.set_joints(sc, lid=0.0, latch=0.0, loop=0.0, bolt=1.0, door=0.0, clamp0=0.0, clamp1=0.0)
-        CAMS.add_units(sc)
-        CAMS.set_top_arm(sc, 0.0)
+        atom.flange_clamp(0.0)            # video4a pulls it open by its lug to free the container; no new one goes on
     except Exception as e:
-        print(f"video4b: the rePowder's latch and camera units did not load ({e!r})", flush=True)
+        print(f"video4b: the flange clamp did not open ({e!r})", flush=True)
+    # video4a's lift under the container's spot (ours; copied from video4a_powder.py, not imported): back home, its
+    # platform's top 1 mm under where the container's base hung
+    cb = atom.container_base()
+    plate = pv.Box(bounds=(-95, 95, -95, 95, 3.0, 13.0)).triangulate()
+    rails = pv.Box(bounds=(-68, -52, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate().merge(
+        pv.Box(bounds=(52, 68, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate())
+    column = pv.Cylinder(center=(0, 0, 0.5), direction=(0, 0, 1), radius=16.0, height=1.0, resolution=24).triangulate()
+    platform = pv.Cylinder(center=(0, 0, -6.0), direction=(0, 0, 1), radius=V4A_LIFT_R, height=12.0,
+                           resolution=48).triangulate()
+    sc.add("v4a/lift rails", rails, (0.55, 0.57, 0.60), "v4a:rails", specular=0.4)
+    sc.add("v4a/lift plate", plate, (0.30, 0.32, 0.36), "v4a:lift", specular=0.3)
+    sc.add("v4a/lift column", column, (0.62, 0.64, 0.68), "v4a:lift col", specular=0.5)
+    sc.add("v4a/lift platform", platform, (0.30, 0.32, 0.36), "v4a:lift top", specular=0.3)
+    sc.parent["v4a:lift"] = sc.parent["v4a:rails"] = room.group
+    sc.gmat["v4a:lift"] = sc.gmat["v4a:rails"] = T((float(cb[0]), float(cb[1]), 0.0))
+    sc.parent["v4a:lift col"] = sc.parent["v4a:lift top"] = "v4a:lift"
+    z_top = float(cb[2]) - 1.0
+    sc.gmat["v4a:lift top"] = T((0, 0, z_top))
+    sc.gmat["v4a:lift col"] = T((0, 0, 13.0)) @ S((1.0, 1.0, max(z_top - 25.0, 1.0)))
+    cs = None
     try:
-        chargestation.Station(sc, room.group, cups=False)
+        cs = chargestation.Station(sc, room.group, cups=False)
     except Exception as e:
         print(f"video4b: the charge station did not load ({e!r}); its tables stand empty", flush=True)
+    return atom, cs
+
+
+V4A_LIFT_R, V4A_LIFT_OUT = 70.0, 235.0          # video4a_powder.LIFT_R and LIFT_OUT
+
+
+def dress_arm1(sc, a1, atom, cs):
+    """The rePowder's furnace and arm 1 as video4a leaves them: lpbfvid.furnace.Furnace's own dressing (the lever's
+    safety pin, atom_latch's redrawn latch, the lid shut and latched, DAL PR 189's camera units with the top one parked
+    for loading, the tong in its sleeve and the pin's rest on arm 1's cabinet), arm 1's cup carrier, empty, and
+    video4a's cradle on its cabinet."""
+    try:
+        from lpbfvid import furnace
+        furnace.Furnace(sc, atom, a1, lambda *a, **k: None)
+    except Exception as e:
+        print(f"video4b: lpbfvid.furnace did not load ({e!r}); the furnace dressed by hand", flush=True)
+        try:
+            import atom_base as AB
+            import atom_cams as CAMS
+            import atom_latch as AL
+            AL.swap_latch(sc)
+            AB.set_joints(sc, lid=0.0, latch=0.0, loop=0.0, bolt=1.0, door=0.0, clamp0=0.0, clamp1=0.0)
+            CAMS.add_units(sc)
+            CAMS.set_top_arm(sc, 1.0)
+        except Exception as e2:
+            print(f"video4b: the rePowder's latch and camera units did not load ({e2!r})", flush=True)
+    try:
+        if cs is not None:
+            cs.carrier(a1)
+        import alloy_atomize as AA
+        cradle_local = np.array([AA.CRADLE_AT[0], AA.CRADLE_AT[1], P.AMR_TOP - 20.0])
+        ring = pv.Disc(center=(0, 0, 0), inner=powdercan.RADIUS + 3.0, outer=powdercan.RADIUS + 12.0,
+                       normal=(0, 0, 1), c_res=48).extrude((0, 0, AA.CRADLE_H), capping=True).triangulate()
+        sc.add("v4a/cradle", ring, (0.30, 0.32, 0.35), "v4a:cradle", specular=0.3)
+        sc.gmat["v4a:cradle"] = T(cradle_local)
+        sc.parent["v4a:cradle"] = a1.cab
+    except Exception as e:
+        print(f"video4b: arm 1's carrier and cradle did not load ({e!r})", flush=True)
 
 
 def _diag(sc, rb, a2, pr, PF, OFF, caps, PLATE_OPEN, PLATE_GRIP):
