@@ -536,7 +536,7 @@ if (MODE === 'lineup') {
   MD.enclosureCutaway(ENC, cam.position);
   renderer.render(scene, cam);
   const st = document.createElement('style');
-  st.textContent = '.pl{position:absolute;font-size:17px;font-weight:700;color:#111827;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(-50%,-50%)}.pl.cad{border:2px solid #2563eb}.pl.est{border:2px dashed #b45309}.ptl{position:absolute;left:40px;top:30px;font-size:40px;font-weight:900;color:#0f172a}.pst{position:absolute;left:40px;top:84px;font-size:24px;color:#334155;width:470px;line-height:32px}';
+  st.textContent = '.pl{position:absolute;font-size:17px;font-weight:700;color:#111827;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(-50%,-50%)}.pl.cad{border:2px solid #2563eb}.pl.est{border:2px dashed #b45309}.ptl{position:absolute;left:40px;top:30px;font-size:34px;font-weight:900;color:#0f172a}.pst{position:absolute;left:40px;top:80px;font-size:24px;color:#334155;width:470px;line-height:32px}';
   document.head.appendChild(st);
   div('ptl', 'CB154, every object placed');
   div('pst', `${ITEMS.length} freestanding objects, from above. Labels: the biggest piece in each spot; <b style="color:#2563eb">blue</b> outline = the lab's own or vendor CAD; dashed = position estimated. Grid: 1 m. The atomizer enclosure is the frame at the top left.`);

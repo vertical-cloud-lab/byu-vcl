@@ -27,7 +27,7 @@ await p.evaluate(() => { const o = document.getElementById('overlay'); if (o) o.
 for (const [k, v] of Object.entries(poses)) {
   if (only.length && !only.includes(k)) continue;
   await p.evaluate((v) => window.LAB.pose(v), v);
-  await p.screenshot({ path: path.join(outDir, `${k}.png`) });
+  await p.screenshot({ path: path.join(outDir, `${k}.png`), timeout: 0 });   // no limit: on a busy machine a shot can take minutes
   console.log(k);
 }
 await browser.close(); server.close();

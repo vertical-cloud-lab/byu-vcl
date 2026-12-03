@@ -7,6 +7,7 @@
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
 //      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 8 fps).
+//      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1.
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -164,7 +165,7 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/bui
   // GIF: the same run from one fixed view of the whole room, so that each GIF frame only stores what changed
   // (POP_SKIP_GIF=1 leaves populate.gif as it is)
   if (!process.env.POP_SKIP_GIF) {
-  const GFPS = 8;
+  const GFPS = Number(process.env.POP_GIF_FPS || 8);
   const gdir = path.join(ROOT, 'frames', 'populate_wide');
   const t1 = await frames('populate&cam=wide', undefined, GFPS, gdir, POP, 'jpg');
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(GFPS), '-i', path.join(gdir, 'f%05d.jpg'),
