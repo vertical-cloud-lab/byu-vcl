@@ -1,0 +1,648 @@
+{
+ "about": "The lab supplies list as it stood in docs/lab-supplies.md at b155cae (PR #502), plus jss265's 2026-12-01 delivery count, for `supplies.py seed`. Once seeded, the database is the list and this file is only a record of where it started: don't edit it to change the list. received_on for the arrived items is the date of the count, so they may have come earlier.",
+ "items": [
+  {
+   "_id": "soldering-station",
+   "item": "Soldering station",
+   "description": "Hakko FX-888DX digital soldering station (FX888DX-010), T18 tips",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0D4DJW54S",
+   "unit_cost": 123.68,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "Soldering, and heat-set inserts for 3D-printed parts",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "Placeholder pick: the request was for the same iron the PCS uses, thought to be from Amazon, and its model isn't recorded anywhere. If the iron that arrived isn't a Hakko, check that it takes T18 or 900M tips before the first insert job, or the ruthex insert tips won't fit, and record its model here."
+   ]
+  },
+  {
+   "_id": "solder",
+   "item": "Solder",
+   "description": "MAIYUM solder, 63/37 Sn/Pb rosin core, 0.8 mm (0.031 in), 50 g spool",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B075WB98FJ",
+   "unit_cost": 8.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 3,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "Soldering",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "3",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "Leaded 63/37, which is the easiest to work with. Wash hands after use. If the lab wants lead-free, swap it for SAC305.",
+    "It was a 1 lb Kester 44 spool ($53.50) until jss265 asked for three small spools under $12 each instead (https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6645601341). No Kester spool that small and that cheap turned up on Amazon, so it's MAIYUM, the same alloy and diameter (22,712 ratings, 4.6★). Three 50 g spools are 150 g, about a third of a pound. The listing also comes in 0.6 mm and 1.0 mm, and in 100 g."
+   ]
+  },
+  {
+   "_id": "heat-set-inserts",
+   "item": "Heat-set inserts and insert tips",
+   "description": "ruthex heat-set insert bundle: M2 ×70, M3 ×100, M4 ×50, M5 ×50 brass inserts + 7 insert tips (fit T18/900M irons)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0FCXXW62N",
+   "unit_cost": 42.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "Fastening 3D-printed parts",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1 set of M2–M5 inserts and 1 insert tip kit (counted separately)",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "screw-kit",
+   "item": "M2–M4 screw kit",
+   "description": "K Kwokker 1080-pc M2/M3/M4 304 stainless socket-head cap screw kit: 6 lengths per size (4–30 mm), 120 nuts and 120 washers per size",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B07K141VFD",
+   "unit_cost": 23.97,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "Fastening 3D-printed parts",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "wrench-set",
+   "item": "Metric combination wrench set",
+   "description": "EFFICERE 19-pc metric combination wrench set, 6–24 mm with no skipped sizes (includes 17 and 18 mm)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0BK4NVBTD",
+   "unit_cost": 29.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "rePowder atomizer upkeep",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "wire-brushes",
+   "item": "Wire brushes",
+   "description": "Warner 572 3-pc wire brush set (stainless, brass, nylon) for the atomizer interior",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B017Z70E9W",
+   "unit_cost": 5.59,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "Cleaning the inside of the rePowder atomizer",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Around aluminum powder, brass is the non-sparking one of the three. Use it, or the nylon, inside the atomizer."
+   ]
+  },
+  {
+   "_id": "sharpies",
+   "item": "Sharpies",
+   "description": "Sharpie permanent markers, fine point, black, 12-pack (30001)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B00006IFHD",
+   "unit_cost": 7.0,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "12",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "scraper",
+   "item": "Stainless scraper",
+   "description": "IVY Classic 23058 3 in flexible scraper, stainless blade, for the chamber and sealing pin",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0052IMTT0",
+   "unit_cost": 8.02,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "Cleaning the rePowder atomizer chamber and sealing pin",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "A stand-in for the stainless scraper card that was asked for, since none turned up. Card scrapers are spring steel, which is harder than a stainless chamber and can scratch it."
+   ]
+  },
+  {
+   "_id": "diamond-files",
+   "item": "Diamond needle files",
+   "description": "SE 744DF-R 10-pc diamond needle file set, 150 grit (cuts tungsten as well as aluminum)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0011565LG",
+   "unit_cost": 10.95,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "Shaving aluminum off the rePowder atomizer's tungsten rod",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Diamond, because the file also touches the tungsten, which dulls ordinary steel files. Aluminum clogs the grit, so brush it out with the brass brush as you go."
+   ]
+  },
+  {
+   "_id": "tape-measures",
+   "item": "Tape measures",
+   "description": "Amazon Basics 25 ft / 8 m tape measure, inch + metric, 2-pack",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B07TGX8PHP",
+   "unit_cost": 19.9,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "2",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "y-connectors",
+   "item": "6 mm push-to-connect Y unions",
+   "description": "TAILONZ PY-6 push-to-connect Y union for 6 mm OD tube, 10-pack, rated 145 psi (10 bar). Sold by TAILONZ, shipped by Amazon",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B086MS2Y12",
+   "unit_cost": 9.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "rePowder atomizer air and argon lines",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Asked for as a \"T joint as imaged\"; the photo shows a Y (PY6-style) union for 6 mm OD tube, the same 6×4 mm PE tube the rePowder air and argon lines use. Those lines run at up to 8 bar, so pick a fitting rated 10 bar or more. If a true T was meant, ask for a 6 mm union tee (often sold as PE-6)."
+   ]
+  },
+  {
+   "_id": "glue-gun",
+   "item": "Hot glue gun and sticks",
+   "description": "Gorilla full-size dual-temp hot glue gun kit, includes 45 full-size 4 in sticks",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B088HF5ZQ1",
+   "unit_cost": 31.49,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643440089",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1 gun and a full bag of sticks",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": []
+  },
+  {
+   "_id": "long-nose-pliers",
+   "item": "Long-nose pliers",
+   "description": "IRWIN VISE-GRIP 6 in long-nose (needle-nose) pliers with wire cutter (2078216)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B000A0OW2M",
+   "unit_cost": 10.85,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6644361415",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "Asked for only if no kit on the order had pliers. None did."
+   ]
+  },
+  {
+   "_id": "multimeter",
+   "item": "Multimeter",
+   "description": "Klein Tools MM420 auto-ranging TRMS digital multimeter: 600 V AC/DC, 10 A, resistance, continuity, capacitance, frequency, temperature, diode",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0B57PFFYX",
+   "unit_cost": 64.98,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6644361415",
+   "purpose": "Electrical testing",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "The Klein MM400 was the first pick, but on 2026-11-04 Amazon had no buy-box offer for it, only third-party sellers. The MM420 is the next Klein auto-ranging meter up and adds true RMS. For continuity and DC volts only, the AstroAI DM130B (https://www.amazon.com/dp/B0842HTN8C, $20.99) costs a third as much."
+   ]
+  },
+  {
+   "_id": "masking-tape",
+   "item": "Masking tape",
+   "description": "Scotch Contractor Grade masking tape, 0.94 in × 60.1 yd, 9 rolls (2020-24AP9)",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B00125V10U",
+   "unit_cost": 21.94,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6644361415",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "9 rolls",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "$2.44 a roll; no smaller Scotch pack turned up on Amazon."
+   ]
+  },
+  {
+   "_id": "duct-tape",
+   "item": "Duct tape",
+   "description": "Duck Max Strength duct tape, black, 1.88 in × 35 yd, 1 roll",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B00LT1NAHY",
+   "unit_cost": 8.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6644361415",
+   "purpose": "General lab use",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1 roll",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "For two rolls, the silver Duck Max 2-pack (https://www.amazon.com/dp/B09WJWTW6J, $13.58 for 2 × 45 yd) is better value. Gorilla's 35 yd roll was $20.07 on 2026-11-04, over twice its usual price, so it was skipped."
+   ]
+  },
+  {
+   "_id": "extension-cord",
+   "item": "Extension cord, 20 ft",
+   "description": "Amazon Basics 20 ft indoor extension cord, 3-prong, 16 AWG, 13 A / 125 V, black",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B076KFTT5B",
+   "unit_cost": 8.99,
+   "price_note": null,
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6645380699",
+   "purpose": "Bench power",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "\"20ft extension cable\" was read as a mains extension cord. If a USB, Ethernet or HDMI cable was meant, say which. Single outlet, 13 A: plenty for the soldering station, glue gun and chargers."
+   ]
+  },
+  {
+   "_id": "hobby-knives",
+   "item": "Hobby knives (razor blades)",
+   "description": "X-ACTO Compression Basic Knife Set (X5285): #1, #2 and #5 knives, 13 assorted blades, soft carry case",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B00JWFIKOC",
+   "unit_cost": null,
+   "price_note": "~$20–27 (shown only in cart)",
+   "price_checked": "2026-11-04",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6645630843",
+   "purpose": "Trimming 3D-printed parts and general cutting",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "4 box cutters, no X-ACTO set",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "Asked for as \"razor blade (for all and 3D printer tools specifically, just cheapish all purpose use)\". The #1 knife is the one for 3D prints; the set has one #11 blade, which dulls first on them.",
+    "The 2026-12-01 count has 4 box cutters and no X-ACTO set, so the request seems to have been ordered as box cutters."
+   ]
+  },
+  {
+   "_id": "drill",
+   "item": "Cordless drill",
+   "description": "DeWalt DCD793D1 20V MAX brushless 1/2 in drill/driver kit: 2.0 Ah battery, charger, bag (Lowe's item 5014148635)",
+   "vendor": "Lowe's",
+   "link": "https://www.lowes.com/pd/DEWALT-20-Volt-Max-1-2-in-Brushless-Cordless-Drill/5014148635",
+   "unit_cost": 99.0,
+   "price_note": "~$99 (sale; $179 list)",
+   "price_checked": null,
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "General lab fabrication and assembling 3D-printed parts",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Picked in [#309](https://github.com/vertical-cloud-lab/byu-vcl/issues/309); the reasoning is in [lab-drill-and-bits.md](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/docs/lab-drill-and-bits.md)."
+   ]
+  },
+  {
+   "_id": "drill-bits",
+   "item": "Drill bit set",
+   "description": "DeWalt DW1361 21-pc titanium pilot-point drill bit set, 1/16–1/2 in",
+   "vendor": "Lowe's",
+   "link": "https://www.lowes.com/pd/DEWALT-21-Piece-Titanium-Twist-Drill-Bit-Set/1000502951",
+   "unit_cost": null,
+   "price_note": "~$27–38",
+   "price_checked": null,
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "General lab fabrication and assembling 3D-printed parts",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Picked in [#309](https://github.com/vertical-cloud-lab/byu-vcl/issues/309); the reasoning is in [lab-drill-and-bits.md](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/docs/lab-drill-and-bits.md)."
+   ]
+  },
+  {
+   "_id": "driver-bits",
+   "item": "Driver bit set",
+   "description": "Milwaukee SHOCKWAVE 48-32-5155 120-pc impact-duty drill & drive set (metric hex, Torx, SAE hex, Phillips, square)",
+   "vendor": "Home Depot",
+   "link": "https://www.homedepot.com/p/Milwaukee-SHOCKWAVE-Impact-Duty-Alloy-Steel-Screw-Driver-Bit-Set-120-Piece-48-32-5155/325632525",
+   "unit_cost": null,
+   "price_note": "~$30–60",
+   "price_checked": null,
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6642962561",
+   "purpose": "Driving the lab's M3–M6 socket-head screws (2.5/3/4/5 mm metric hex bits)",
+   "status": "ordered",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Picked in [#309](https://github.com/vertical-cloud-lab/byu-vcl/issues/309); the reasoning is in [lab-drill-and-bits.md](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/docs/lab-drill-and-bits.md).",
+    "Don't buy this set on Amazon: listings there titled \"48-32-5155\" come from third-party sellers (\"for Milwaukee\", \"compatible with\", \"replacement\"), not Milwaukee.",
+    "jss265's 2026-12-01 count calls this \"Drill bit set (tools)\"."
+   ]
+  },
+  {
+   "_id": "groove-joint-pliers",
+   "item": "Tongue-and-groove pliers",
+   "description": "ICON 9 in tongue-and-groove pliers, 1-1/2 in jaw opening, red dipped grips (SKU 58882)",
+   "vendor": "Harbor Freight",
+   "link": "https://www.harborfreight.com/9-in-adjustable-tongue-and-groove-channel-pliers-1-12-in-jaw-opening-machined-teeth-and-nonslip-cushion-grip-58882.html",
+   "unit_cost": 21.99,
+   "price_note": null,
+   "price_checked": null,
+   "qty": 1,
+   "asked_by": [
+    "gage-erickson"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6643109036",
+   "purpose": "Fittings on the rePowder atomizer",
+   "status": "arrived",
+   "me_order": "one of 13641–13643",
+   "ordered_on": "2026-11-04",
+   "received": "1",
+   "received_on": "2026-12-01",
+   "location": null,
+   "notes": [
+    "Asked for as a \"big wrench like the one pictured\"; these are the pliers in the photo. If 9 in is too small, Harbor Freight's largest groove-joint pliers are the DOYLE 12 in, SKU 64466."
+   ]
+  },
+  {
+   "_id": "zip-ties",
+   "item": "Zip ties",
+   "description": "ANOSON zip ties, 400-pack: 100 each of 4 in (18 lb), 6 in (25 lb), 8 in (40 lb) and 12 in (45 lb), black UV-resistant nylon. Sold by ANOSON-US, shipped by Amazon",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B0C2Z4L3S6",
+   "unit_cost": 6.69,
+   "price_note": null,
+   "price_checked": "2026-11-05",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6665811085",
+   "purpose": "General lab wiring",
+   "status": "requested",
+   "me_order": null,
+   "ordered_on": null,
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "19,568 ratings (4.6★). For 10 in ties or a bigger pack, the ALBO 800-pack (4, 6, 8, 10 and 12 in, https://www.amazon.com/dp/B096MZWR8N) is $15.99, but has only 620 ratings."
+   ]
+  },
+  {
+   "_id": "heat-shrink",
+   "item": "Heat-shrink tubing",
+   "description": "Eventronic heat-shrink tubing kit, 600 pcs: 2:1 polyolefin, 12 sizes from 1/24 to 1/2 in, 5 colors, in a storage box. Sold by Ayhh-official, shipped by Amazon",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B072PCQ2LW",
+   "unit_cost": 6.99,
+   "price_note": null,
+   "price_checked": "2026-11-05",
+   "qty": 1,
+   "asked_by": [
+    "jss265"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6665811085",
+   "purpose": "General lab wiring",
+   "status": "requested",
+   "me_order": null,
+   "ordered_on": null,
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "2:1 means each tube shrinks to half its diameter, so pick a size just bigger than the splice. 23,098 ratings (4.6★). Not adhesive-lined: for a joint that must be sealed against water, buy 3:1 adhesive-lined tubing instead.",
+    "Needs a heat gun, and nothing ordered so far is one (the Hakko is an iron only, and the glue gun only melts glue sticks). A lighter or the side of the iron will shrink tubing, but unevenly, and a flame scorches it. See `heat-gun`.",
+    "Shipping: the zip ties and heat shrink ship from Amazon and come to $13.68. Amazon's free shipping without Prime starts at $35, which they only reach with the heat gun. The flush cutters ship free from their own seller and don't count toward the $35."
+   ]
+  },
+  {
+   "_id": "flush-cutters",
+   "item": "Flush cutters",
+   "description": "Hakko CHP-170 micro cutter, flush cut, copper wire up to 1.3 mm (16 AWG). Sold and shipped by Concorde Electronics, free delivery",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B00FZPDG1K",
+   "unit_cost": 14.99,
+   "price_note": null,
+   "price_checked": "2026-12-03",
+   "qty": 1,
+   "asked_by": [
+    "brandonmunk"
+   ],
+   "asked_in": "https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6752531500",
+   "purpose": "Trimming supports off 3D-printed parts",
+   "status": "requested",
+   "me_order": null,
+   "ordered_on": null,
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "The cutter in the request's photo is the pink-handled CHP-170-PINK; this listing is the same cutter in red. The flat back of the jaw cuts flush with the part. Cut plastic and copper wire only, up to the 1.3 mm marked on the handle: steel wire nicks the blades.",
+    "On 2026-12-03 Amazon had no offer of its own, only other sellers: Concorde Electronics at $14.99 or TEquipment at $14.98, both with free delivery, or Radwell at $6.41 plus $9.90 delivery. Amazon puts its typical price at $12.12 (the 90-day median), so check at checkout whether Amazon sells it again."
+   ]
+  },
+  {
+   "_id": "heat-gun",
+   "item": "Heat gun",
+   "description": "Wagner HT400 dual-temperature heat gun kit: 450 °F and 680 °F, built-in stand, curved and flare nozzles for wiring. Sold and shipped by Amazon",
+   "vendor": "Amazon",
+   "link": "https://www.amazon.com/dp/B096HYFWKS",
+   "unit_cost": 34.99,
+   "price_note": null,
+   "price_checked": "2026-11-05",
+   "qty": 1,
+   "asked_by": [],
+   "asked_in": null,
+   "purpose": "Shrinking heat-shrink tubing",
+   "status": "suggested",
+   "me_order": null,
+   "ordered_on": null,
+   "received": null,
+   "received_on": null,
+   "location": null,
+   "notes": [
+    "Only if the lab has no heat gun. ETL-listed, and its stand holds it for hands-free shrinking."
+   ]
+  }
+ ]
+}

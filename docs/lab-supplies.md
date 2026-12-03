@@ -1,5 +1,13 @@
 # Lab supplies: wishlist, orders and receipts
 
+> **Moving to MongoDB ([#502](https://github.com/vertical-cloud-lab/byu-vcl/pull/502)). Until the
+> move is done, this file is still the list.** Requests, orders and deliveries come in from many
+> issues and PRs, and a file that each of them edits on its own branch keeps colliding: #323
+> merged while requests were still being posted, and #502 had to pick them up. In the database,
+> each item is one document that any thread can add or change without a branch or a merge. See
+> [Where the list lives](#where-the-list-lives). The move is waiting on the `alloy` cluster, which
+> was paused on 2026-12-03 and has to be resumed in Atlas first.
+
 A running list of tools and supplies for the lab, started in
 [PR #323](https://github.com/vertical-cloud-lab/byu-vcl/pull/323). Each item is for general
 lab projects, fastening 3D-printed parts, or rePowder atomizer upkeep. Items are grouped into
@@ -14,8 +22,54 @@ and Sterling approved them (gage-erickson on
 [#309](https://github.com/vertical-cloud-lab/byu-vcl/issues/309#issuecomment-7050332591)). By
 2026-12-01, 15 of the 24 items on jss265's count had arrived. The drill, both bit sets, the
 multimeter and five smaller items are still on their way (see [Delivery status](#delivery-status)).
-Order 5 hasn't been ordered yet, and now also has flush cutters for 3D-print supports. When an
-order is placed, add it to [Receipts](#receipts). When something arrives, update Delivery status.
+Order 5 hasn't been ordered yet, and now also has flush cutters for 3D-print supports. Until the
+list moves to MongoDB, add an order to [Receipts](#receipts) when it's placed, and update Delivery
+status when something arrives. Change [the seed file](../supplies/seed-2026-12-03.json) to match.
+
+## Where the list lives
+
+| | |
+| --- | --- |
+| Items | `digital-wetlab.lab-supplies` on the `alloy` cluster: one document per item, keyed by a short id such as `flush-cutters` |
+| History | `digital-wetlab.lab-supplies-log`: one document per change, with the fields before and after, the time, the GitHub login of whoever asked for it and a link to where they asked |
+| Tool | [`supplies/supplies.py`](../supplies/supplies.py). Needs `pip install pymongo` and `MONGODB_URI`, which `@claude` runs already have |
+| First items | [`supplies/seed-2026-12-03.json`](../supplies/seed-2026-12-03.json): the tables below plus jss265's 2026-12-01 count, as 26 items. Once seeded, it only records where the list started |
+
+To see or change the list, ask `@claude` in any issue or PR: "the multimeter came in, it's in the
+top drawer", "add a second heat-shrink kit", or "what's still on its way?" Claude runs:
+
+```bash
+python supplies/supplies.py show                        # everything, as markdown tables
+python supplies/supplies.py show --status requested     # the next ME order: one table per vendor, with totals
+python supplies/supplies.py show multimeter             # every field and note of one item
+python supplies/supplies.py set multimeter status=arrived received=1 received_on=2026-12-04 \
+    "location=top drawer" --by jss265 --source <URL of the comment>
+python supplies/supplies.py add heat-shrink-2 --item "Heat-shrink tubing" --vendor Amazon ... \
+    --by jss265 --source <URL of the comment>
+python supplies/supplies.py log multimeter              # who changed what, and where they asked
+python supplies/supplies.py show --format csv > lab-supplies.csv   # for a spreadsheet
+```
+
+An item's status is `requested` (asked for, not ordered yet), `suggested` (nobody asked), `ordered`,
+`arrived` or `cancelled`. Each change touches only the fields it names, so two threads updating
+the same item at once both land. Every write needs `--by`, the login of the person who asked (not
+the bot's), and `--source`, the URL of their comment, so the log always points back to the request.
+Anyone whose Atlas login is invited to the `byu-vcl` project can also browse the collections in
+Atlas, but changes made there skip the log.
+
+**To finish the move** (once):
+
+1. **Resume the `alloy` cluster:** Atlas, project `byu-vcl`, Clusters, then *Resume*. On
+   2026-12-03 its `mongodb+srv` name didn't resolve from GitHub's runner, Google's resolver or
+   Cloudflare's, which is what a paused free cluster looks like. Atlas pauses a free cluster after
+   30 days with no connections, and the last use this repo records is from September. Only someone
+   with access to the Atlas project can resume it.
+2. **Turn on the keep-alive:** copy [`supplies/mongodb-keepalive.yml`](../supplies/mongodb-keepalive.yml)
+   to `.github/workflows/`. It connects once a week, so the cluster doesn't pause again during a
+   quiet month. The Claude app can't write workflow files, so a person has to commit it.
+3. **Seed it:** comment `@claude seed the supplies list` on #502. That runs `supplies.py seed`,
+   checks the result against this file, and replaces the tables below with a pointer to the
+   database. If this file changes before then, the seed file has to be updated to match first.
 
 ## Fields shared by every order
 
