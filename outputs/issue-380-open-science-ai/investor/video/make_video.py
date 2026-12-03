@@ -5,11 +5,15 @@ Run from this folder (investor/video/) with the Python 3.12 venv described in RE
 
     python make_video.py facts        # every number the video shows or says, recomputed from the data files
     python make_video.py stills       # a few stills of every scene -> $INV_VIDEO_DIR/stills/ (layout check)
-    python make_video.py tts          # speak the narration -> $INV_VIDEO_DIR/narration/, narration_lines.json
+    python make_video.py tts          # speak the narration -> $INV_VIDEO_DIR/narration/
     python make_video.py video        # render 1080p, mix the narration, encode -> $INV_VIDEO_DIR/investor_readout.mp4
     python make_video.py gif          # the silent highlights GIF -> investor_view.gif
     python make_video.py check-lines  # each narration line heard back on its own (faster-whisper small.en)
-    python make_video.py check        # the encoded file's audio heard back whole
+    python make_video.py check        # the encoded file's audio heard back whole (recorded in investor_readout.json)
+    python make_video.py sheet        # poster.png and contact_sheet.png, from the encoded file
+    python make_video.py lines-record # narration_lines.json, the committed copy of the narration record
+    python make_video.py meta         # youtube_description.txt, with chapters from the rendered timeline
+    python make_video.py upload       # upload to the lab's channel (YOUTUBE_UPLOAD_TOKEN_PICKLE_B64) -> youtube.json
 
 Each scene is drawn with matplotlib from the committed data files of parts 1-4. A scene lasts as long as its
 narration lines, and what moves on screen is timed to the line that mentions it. `facts` recomputes every number
@@ -1521,6 +1525,14 @@ def phonemes(text):
     return Tokenizer().phonemize(text, lang="en-us")
 
 
+def check_model():
+    """Refuse to speak with model files other than the ones whose checksums are recorded above."""
+    import hashlib
+    for p in KOKORO:
+        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        assert h == MODEL_SHA256[os.path.basename(p)], f"{p}: sha256 {h} is not the recorded Kokoro v1.0 file"
+
+
 def cmd_tts(force=False):
     import soundfile as sf
     from kokoro_onnx import Kokoro
@@ -1537,6 +1549,7 @@ def cmd_tts(force=False):
             continue
         ph = phonemes(say)
         if k is None:
+            check_model()
             k = Kokoro(*KOKORO)
         y, sr = k.create(ph, voice=VOICE, speed=SPEED, lang="en-us", is_phonemes=True)
         assert sr == SR, sr
@@ -1694,8 +1707,17 @@ def cmd_gif():
 
 def words(s):
     s = s.lower().replace("%", " percent").replace("&", " and ")
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)                 # 10,937 -> 10937
+    s = re.sub(r"\b([a-z])\.([a-z])\.", r"\1\2", s)          # u.s. -> us
     s = re.sub(r"[^a-z0-9.' ]+", " ", s)
-    return [w.strip(".'") for w in s.split() if w.strip(".'")]
+    out = []
+    for w in s.split():
+        w = w.strip(".'")
+        if re.fullmatch(r"\d+\.\d+", w):
+            w = w.rstrip("0").rstrip(".")                     # 0.20 -> 0.2
+        if w:
+            out.append(w)
+    return out
 
 
 def wer(ref, hyp):
@@ -1709,31 +1731,65 @@ def wer(ref, hyp):
     return d[-1, -1], len(r)
 
 
+def audio16k(path):
+    """Mono float32 samples at 16 kHz, decoded by ffmpeg. faster-whisper's own decoder needs a newer PyAV than the
+    venv has (TypeError on metadata_errors), and it accepts samples directly."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def score(text, say, heard):
+    """Word errors of what was heard against a line's written form and its spoken form; the closer one counts,
+    because the recogniser writes some numbers as digits ("0.52") and others as words ("Fourteen")."""
+    (ew, nw), (es, ns) = wer(text, heard), wer(say, heard)
+    return (ew, nw, "written") if ew / nw <= es / ns else (es, ns, "spoken")
+
+
 def cmd_check_lines():
-    from faster_whisper import WhisperModel
-    m = WhisperModel("small.en", device="cpu", compute_type="int8")
-    rec = json.load(open(os.path.join(NDIR, "lines.json")))
-    out, E, N = {}, 0, 0
+    """Each spoken line heard back on its own. `check-lines rescore` re-scores the saved transcripts."""
+    p = os.path.join(HERE, "narration_check.json")
+    old = json.load(open(p))["lines"] if len(sys.argv) > 2 and sys.argv[2] == "rescore" else {}
+    m, out, E, N = None, {}, 0, 0
     for scene, lid, text, say in NARRATION:
-        segs, _ = m.transcribe(os.path.join(NDIR, lid + ".flac"), beam_size=5, language="en")
-        heard = " ".join(s.text.strip() for s in segs)
-        e, n = wer(say or text, heard)
+        say = say or text
+        prev = old.get(lid, {})
+        if prev.get("script_spoken", prev.get("script")) == say:
+            heard = prev["heard"]
+        else:
+            if m is None:
+                from faster_whisper import WhisperModel
+                m = WhisperModel("small.en", device="cpu", compute_type="int8")
+            segs, _ = m.transcribe(audio16k(os.path.join(NDIR, lid + ".flac")), beam_size=5, language="en")
+            heard = " ".join(s.text.strip() for s in segs)
+        e, n, form = score(text, say, heard)
         E, N = E + e, N + n
-        out[lid] = {"script": say or text, "heard": heard, "word_errors": int(e), "words": n}
-        print(f"{lid}: {e}/{n}  {heard[:100]}", flush=True)
-    res = {"model": "faster-whisper small.en (int8, beam 5)", "word_error_rate": round(E / N, 4), "lines": out}
-    json.dump(res, open(os.path.join(HERE, "narration_check.json"), "w"), indent=1, ensure_ascii=False)
+        out[lid] = {"script_written": text, "script_spoken": say, "heard": heard, "compared_with": form,
+                    "word_errors": int(e), "words": n}
+        print(f"{lid}: {e}/{n} ({form})  {heard[:100]}", flush=True)
+    res = {"model": "faster-whisper small.en (int8, beam 5)",
+           "scoring": "words after lower-casing and dropping punctuation; each line against its written or its "
+                      "spoken form, whichever is closer, since the recogniser writes numbers either way",
+           "word_error_rate": round(E / N, 4), "word_errors": int(E), "words": N, "lines": out}
+    json.dump(res, open(p, "w"), indent=1, ensure_ascii=False)
     print(f"word error rate {E / N:.2%} over {N} words")
 
 
 def cmd_check():
+    """The encoded file heard back whole, against each line in the form check-lines found closer."""
     from faster_whisper import WhisperModel
     m = WhisperModel("small.en", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(OUT_MP4, beam_size=5, language="en")
+    segs, _ = m.transcribe(audio16k(OUT_MP4), beam_size=5, language="en")
     heard = " ".join(s.text.strip() for s in segs)
-    ref = " ".join((say or text) for _, _, text, say in NARRATION)
+    form = {k: v["compared_with"] for k, v in json.load(open(os.path.join(HERE, "narration_check.json")))["lines"].items()}
+    ref = " ".join(text if form.get(lid) == "written" else (say or text) for _, lid, text, say in NARRATION)
     e, n = wer(ref, heard)
     print(f"encoded file heard back: {e} word differences over {n} words ({e / n:.2%})")
+    p = os.path.join(HERE, "investor_readout.json")
+    rec = json.load(open(p))
+    rec["encoded_file_heard_back"] = {"model": "faster-whisper small.en (int8, beam 5)", "word_differences": int(e),
+                                      "words": n, "word_error_rate": round(e / n, 4), "md5": md5(OUT_MP4)}
+    json.dump(rec, open(p, "w"), indent=1)
     return e, n, heard
 
 
@@ -1769,8 +1825,69 @@ def cmd_sheet():
     print("poster.png, contact_sheet.png")
 
 
+YT_TITLE = "Open science from an investor's chair: what 17 pre-registered tests found"
+YT_TAGS = ["open science", "open source", "open data", "venture capital", "investing", "AI for science",
+           "self-driving labs", "BYU Vertical Cloud Lab"]
+
+
+def cmd_meta():
+    """youtube_description.txt from the rendered timeline (chapters) and the memo link at a given commit."""
+    sha = (sys.argv[2] if len(sys.argv) > 2 else
+           subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True).stdout.strip())
+    rec = json.load(open(os.path.join(HERE, "investor_readout.json")))
+    chap = "\n".join(f"{c['ts']} {c['title']}" for c in rec["chapters"])
+    base = f"https://github.com/vertical-cloud-lab/byu-vcl/blob/{sha}/outputs/issue-380-open-science-ai/investor"
+    desc = f"""A narrated readout of the BYU Vertical Cloud Lab's investor's-eye review of open science and open source (issue 380, round 2): what someone who pays for openness gets back, and what could go wrong. Seventeen tests were written down before any data was fetched, and Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.
+
+Bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.
+
+Chapters
+{chap}
+
+What it covers
+- Part 1: 39 software listings of 2014-22, US science funding, and AI's effect on the open-source funnel (H1-H6).
+- Part 2: who owns GitHub's 2,000 most-starred repositories, and what the companies that sell an open project raised, were worth and became (H7-H11).
+- Part 3: who funds open-source-minded ventures. The full list has 1,955 funders of 739 ventures, each linked to a page that names it.
+- Part 4: closed vs. open data: Hugging Face datasets, science models, AI crawlers, licensing income, capital and budgets (H12-H17).
+
+Every number on screen and in the narration is recomputed from the data files in the pull request before the video is built. The samples are small and selected, nothing here is causal, and some classes are judgment calls that the independent reviewer read differently. The memo lists every limit.
+
+Memo: {base}/INVESTOR_MEMO.md
+Pull request (data, code, Edison's reviews): https://github.com/vertical-cloud-lab/byu-vcl/pull/386
+How this video was made: {base}/video/README.md
+
+The voice is synthetic: Kokoro v1.0 (open weights), stock voice af_heart. Nobody's voice was cloned."""
+    assert "<" not in desc and ">" not in desc, "YouTube rejects angle brackets in descriptions"
+    assert len(desc.encode()) < 4600, len(desc.encode())   # room for the "Requested in" link
+    open(os.path.join(HERE, "youtube_description.txt"), "w").write(desc + "\n")
+    print(f"{len(desc.encode())} bytes; {len(rec['chapters'])} chapters")
+
+
+def cmd_upload():
+    """Upload with the lab's upload-only token, public (the lab's default, youtube/README.md); record the result."""
+    sys.path.insert(0, os.path.join(INV, "..", "..", "..", "youtube"))
+    from yt_service import upload_video, with_triggering_link
+    desc = open(os.path.join(HERE, "youtube_description.txt")).read().strip()
+    vid = upload_video(OUT_MP4, YT_TITLE, desc, privacy="public", tags=YT_TAGS)
+    rec = {"video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "channel": "BYU Vertical Cloud Lab "
+           "(UCKC7WzMu6QEh7O55zZlT2lw)", "privacy": "public", "title": YT_TITLE, "tags": YT_TAGS,
+           "description": with_triggering_link(desc), "file_md5": md5(OUT_MP4),
+           "seconds": json.load(open(os.path.join(HERE, "investor_readout.json")))["seconds"]}
+    json.dump(rec, open(os.path.join(HERE, "youtube.json"), "w"), indent=1, ensure_ascii=False)
+    print(rec["url"])
+
+
+def md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "facts"
     {"facts": lambda: facts(), "stills": cmd_stills, "tts": cmd_tts, "video": cmd_video, "gif": cmd_gif,
      "check-lines": cmd_check_lines, "check": cmd_check, "lines-record": cmd_lines_record,
-     "sheet": cmd_sheet}[cmd]()
+     "sheet": cmd_sheet, "meta": cmd_meta, "upload": cmd_upload}[cmd]()
