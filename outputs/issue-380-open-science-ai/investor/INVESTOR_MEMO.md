@@ -6,7 +6,7 @@ investor, a funder or a company. All 17 tests were written down before any data 
 AI agents re-checked samples of the work independently and reviewed the drafts. The first review found the draft
 too negative, and it was revised.
 
-**Watch:** a [9-minute narrated video](https://www.youtube.com/watch?v=k0ORcxc9wG8) of parts 1–4 on the lab's YouTube channel, or the [silent GIF](video/investor_view.gif) of six of its charts. Both are drawn from this round's data files, and every number in them was checked against those files or the memo. [`video/README.md`](video/README.md) explains how.
+**Watch:** a [10-minute narrated video](https://www.youtube.com/watch?v=w4BNGMO1uYg) that walks through parts 1–4 in plain terms, on the lab's YouTube channel, or the [silent GIF](video/investor_view.gif) of six of its charts. Both are drawn from this round's data files, and every number in them was checked against those files or the memo. [`video/README.md`](video/README.md) explains how.
 
 ## In one paragraph
 

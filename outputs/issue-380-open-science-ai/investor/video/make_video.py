@@ -330,7 +330,6 @@ PROSE = {
     "2026": "year", "2025": "year", "2024": "year", "2023": "year", "2022": "year", "2021": "year",
     "50,000": "Tool Foundry awards of $50,000 per team (funders/FUNDERS.md programs table)",
     "1.2": "Enveda, 1.2 million mass spectra on Zenodo under CC BY (INVESTOR_MEMO.md, 'What it means for DAL')",
-    "2.2": "Microsoft 2.25M and Alphabet 2.20M stars in Frame A: 'about 2.2M stars each', as in INVESTOR_MEMO.md's H7 row",
     "36": "Isomorphic Labs 36% of H16 capital (closed_vs_open_data/FINDINGS.md; also checked as h16_iso_pct)",
 }
 VERDICTS = [  # (test, worry, verdict class, short answer) — as in INVESTOR_MEMO.md's results table ("The 17 tests")

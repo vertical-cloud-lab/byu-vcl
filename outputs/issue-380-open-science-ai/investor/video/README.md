@@ -1,12 +1,17 @@
 # The investor's view, narrated (issue #380, round 2)
 
-Sterling asked for *"animated visualization (GIF) and a narrated YouTube video upload"* of this round. This folder
-holds both and the code that builds them.
+Sterling asked for *"animated visualization (GIF) and a narrated YouTube video upload"* of this round, and then for a
+plainer version: the main points in plain terms, with what each means for someone rather than only the data. This
+folder holds the video, the GIF and the code that builds them.
 
-- **Video:** [Open science from an investor's chair: what 17 pre-registered tests found](https://www.youtube.com/watch?v=k0ORcxc9wG8), 8 min 47 s, 1080p, on the lab's YouTube channel. It's public, which is the
-  lab's default for uploads ([`youtube/README.md`](../../../../youtube/README.md)).
-- **GIF:** [`investor_view.gif`](investor_view.gif), 163 s, silent, 960×540, 1.4 MB. It shows the
-  six charts with the most to say, sped up, without narration.
+- **Video:** [Open science from an investor's chair, in plain terms: what 17 tests found](https://www.youtube.com/watch?v=w4BNGMO1uYg), 10 min 30 s, 1080p, on the lab's YouTube channel. It's public, which is the lab's
+  default for uploads ([`youtube/README.md`](../../../../youtube/README.md)).
+- **GIF:** [`investor_view.gif`](investor_view.gif), 194 s, silent, 960×540, 1.5 MB. It shows the six
+  charts with the most to say, sped up, without narration.
+- **The first version is still up.** An earlier, more technical cut (8 min 47 s, [k0ORcxc9wG8](https://www.youtube.com/watch?v=k0ORcxc9wG8))
+  reads out more numbers and includes material since removed from the memo. The lab's upload token can't delete or hide a video, so it stays
+  public until someone removes it in YouTube Studio or asks `@claude-youtube`, which holds the full token. Its
+  upload record is [`youtube_v1.json`](youtube_v1.json).
 
 ![Silent highlights of the investor's view](investor_view.gif)
 
@@ -15,23 +20,24 @@ in the part's findings before you quote it.
 
 ## What it says
 
-Twelve scenes, read by a synthetic voice over charts drawn from the same data files as the memo. The chapter marks
-below are also in the YouTube description, so the video has chapters there.
+Twelve scenes, read by a synthetic voice over charts drawn from the same data files as the memo. Each finding is
+followed by what it means for someone: a lab that shares its work, a would-be founder, an investor or a funder. The
+chapter marks below are also in the YouTube description, so the video has chapters there.
 
 | Time | Chapter | What it shows |
 | --- | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=0s) | What was asked | What the review asked, how it was checked, and the bottom line |
-| [0:38](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=38s) | Public listings (H1) | 14 open-source listings against 25 closed software peers, each against QQQ |
-| [1:24](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=84s) | Two shocks (H4, H5) | New Stack Overflow questions since 2022, and NSF's awards |
-| [2:04](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=124s) | Who owns the stars (H7) | Who owns the stars on GitHub's 2,000 most-starred repositories |
-| [2:52](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=172s) | What popularity is worth (H8, H9) | Stars against disclosed value, and what became of 339 companies |
-| [3:34](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=214s) | Science and the commons (H10, H11) | Capital in 22 science topics, and the budgets of the nonprofits behind popular projects |
-| [4:16](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=256s) | Who funds open-source ventures (part 3) | 641 ventures, their 1,654 named funders, and the money nearest to DAL |
-| [5:12](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=312s) | Closed vs. open data (H12) | Who holds the likes on Hugging Face's 1,000 most-liked datasets |
-| [5:49](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=349s) | Science models and AI crawlers (H13, H14) | What notable science models were trained on, and science hosts blocking AI crawlers |
-| [6:33](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=393s) | Money in data (H15-H17) | AI licensing income, AI-for-science capital by data policy, and open data budgets |
-| [7:31](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=451s) | What it means for DAL and the SDL kit | Edison's advice, a middle course for DAL, and the SDL kit |
-| [8:21](https://www.youtube.com/watch?v=k0ORcxc9wG8&t=501s) | All 17 verdicts, and the limits | All 17 verdicts, and the limits |
+| [0:00](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=0s) | What was asked, and the short answer | What the review asked, how it was checked, and the short answer |
+| [0:36](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=36s) | Do open-source companies pay off? | How 14 open-source and 25 closed software companies did on the stock market, each against a tech-stock index fund |
+| [1:19](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=79s) | What AI and science budgets changed | New questions on Stack Overflow since ChatGPT, and NSF's budget and awards |
+| [2:17](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=137s) | Who owns popular open source | Who holds the stars on GitHub's 2,000 most-starred projects |
+| [3:11](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=191s) | Does popularity turn into money? | Stars against what companies are worth, and what became of 339 companies |
+| [4:01](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=241s) | Science, and the shared projects | Private money in 22 science topics, and the budgets of the nonprofits and community projects behind popular tools |
+| [4:53](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=293s) | Who funds open-source ventures | 641 ventures, their 1,654 named funders, and the money nearest to an open, automated lab |
+| [6:03](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=363s) | Closed vs. open data | Who holds the likes on Hugging Face's 1,000 most-liked datasets |
+| [6:49](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=409s) | Science models and AI bots | What notable AI models for science were trained on and whether they were released, and science websites turning AI bots away |
+| [7:47](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=467s) | Does closed data pay? | Income from licensing data to AI, investment in AI-for-science companies by what they do with their data, and open data budgets |
+| [8:59](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=539s) | What it means for DAL | Edison's advice, and what to open, what to file first and what to hold back |
+| [9:59](https://www.youtube.com/watch?v=w4BNGMO1uYg&t=599s) | All 17 answers, and the limits | All 17 short answers, and the limits |
 
 ## Files
 
@@ -41,13 +47,14 @@ below are also in the YouTube description, so the video has chapters there.
 | [`investor_view.gif`](investor_view.gif) | The silent highlights |
 | [`poster.png`](poster.png) | The title card, taken from the encoded video |
 | [`contact_sheet.png`](contact_sheet.png) | One frame from the end of each scene, taken from the encoded video |
-| [`investor_readout.json`](investor_readout.json) | Length, loudness, chapters, the start and length of every scene and line, and the hear-back check of the encoded file |
+| [`investor_readout.json`](investor_readout.json) | Length, loudness, the limiter's work, chapters, the start and length of every scene and line, and the hear-back check of the encoded file |
 | [`investor_readout.srt`](investor_readout.srt) | Captions, timed to the narration |
 | [`narration_lines.json`](narration_lines.json) | Every line as written, as spoken (numbers spelled out), its phonemes and its length |
 | [`narration_check.json`](narration_check.json) | What a speech recogniser heard in each spoken line, against the script |
 | [`youtube_description.txt`](youtube_description.txt), [`youtube.json`](youtube.json) | The upload's description and its result |
+| [`youtube_v1.json`](youtube_v1.json) | The first version's upload record |
 
-The MP4 (21 MB) is not committed. `make_video.py video` rebuilds it.
+The MP4 (25.1 MB) is not committed. `make_video.py video` rebuilds it.
 
 ## How it was made
 
@@ -62,8 +69,8 @@ The MP4 (21 MB) is not committed. `make_video.py video` rebuilds it.
   word is spoken, estimated from where the word sits in the line, so a bar or a point appears as the narrator names
   it.
 - **Sound:** every line is brought to the same level, then the whole mix to −16.1 LUFS integrated loudness, a usual
-  level for speech. A look-ahead limiter holds the highest peak at −1.5 dBFS; it acts on a few consonant transients,
-  0.04% of samples. AAC at 192 kb/s, 48 kHz.
+  level for speech. A look-ahead limiter holds the highest peak at −1.5 dBFS. It acts on a few consonant
+  transients, 0.04% of samples, the highest of which was at +5.8 dBFS before limiting. AAC at 192 kb/s, 48 kHz.
 
 ## Checks
 
@@ -78,17 +85,11 @@ The MP4 (21 MB) is not committed. `make_video.py video` rebuilds it.
    - 80: Tailwind revenue -80% (INVESTOR_MEMO.md H4 row; evidence/ai_and_funding_evidence.md)
    - 380 million: NSF Programmable Cloud Laboratories test bed, $380M across 20 awardees (funders/FUNDERS.md)
    - 50,000: Tool Foundry awards of $50,000 per team (funders/FUNDERS.md programs table)
-   - 1.2: Enveda, 1.2 million mass spectra on Zenodo under CC BY (INVESTOR_MEMO.md, DAL section)
-   - 2.24: SDL-demo kit stated profit $2.24 a kit (INVESTOR_MEMO.md concern 2)
-   - 39: SDL-demo kit, 39 kits sold (INVESTOR_MEMO.md concern 2)
-   - 2.2: Microsoft 2.25M and Alphabet 2.20M stars in Frame A: 'about 2.2M stars each', as in INVESTOR_MEMO.md's H7 row
+   - 1.2: Enveda, 1.2 million mass spectra on Zenodo under CC BY (INVESTOR_MEMO.md, 'What it means for DAL')
    - 36: Isomorphic Labs 36% of H16 capital (closed_vs_open_data/FINDINGS.md; also checked as h16_iso_pct)
 3. **The voice says what the script says.** A speech recogniser (faster-whisper `small.en`) transcribed each spoken
-   line; its word error rate against the script is 3.3% over 1,140 words
-   ([`narration_check.json`](narration_check.json)). On the encoded video as a whole it is 3.7%. What remains is spelling, not speech: numbers written the other way ("17" for "seventeen"), "$" for "dollars", words
-   split or joined ("testbed", "data sets", "open trons") and sound-alikes ("compliment" for "complement", "Excel" for
-   "Accel", "are" for "were"). The first hear-back caught two real slips, both fixed by respelling the spoken form: the
-   phonemiser dropped the possessive of "NVIDIA's" and stressed "Preprint" on its second syllable.
+   line; its word error rate against the script is 1.5% over 1,490 words
+   ([`narration_check.json`](narration_check.json)). On the encoded video as a whole it is 1.8%. Every remaining difference is spelling or a sound-alike, not a misspoken word: numbers written the other way ("17" for "seventeen", "$2.45" for "2.45 dollars"), hyphens dropped ("tech stock"), one dropped plural ("donation site"), and sound-alikes ("weekly" for "weakly", "Excel" for "Accel", "company's" for "companies'", "in Veda" for "Enveda"). Unlike the first version, no line needed respelling after the hear-back.
 4. **The frames were looked at.** Every scene was rendered as a still and at several points mid-animation, and checked
    for overlaps, clipped labels and text running off the frame before the video was encoded. The contact sheet is
    taken from the encoded file.
