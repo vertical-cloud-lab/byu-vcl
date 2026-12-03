@@ -47,8 +47,11 @@ VACUUM_C0 = (3931.92, -762.0)
 VACUUM_C1 = (845.0, -1785.0)      # x 562..1128 (cabinet ends at 534, heat exchanger starts at 1133), y -1405..-2165
 CHAIR_TO = (1150.0, -3450.0)      # PR 441 prop 5, outside the page-bottom wall between the transformer and the prep table
 
-# where a MiR250 stands to work each, (x, y, heading): the doser's from the room side, its arm side (+y) toward the
-# wall (heading -90), its outline 45 mm off the doser's table and 80 mm off the press's; the press's in front, heading
-# 0, 246 mm off its table
-DOSER_STOP = (3180.0, -1100.0, -90.0)
-PRESS_STOP = (3100.0, -1156.0, 0.0)
+# where arm 1 stands to make up the charge: one stop for the doser's hand-over, the rack, the press and its rests, and
+# the carrier on its own cabinet (all within 0.71 m of the arm's base), its arm side (+y) toward the press table. It
+# stands on the line through atom_latch.A_AT (world (2652.3, -1288.4), heading 0), so it goes from here to the furnace
+# and back by driving straight along x: nothing near the tables leaves room to turn on the spot (a MiR250 sweeps 526 mm)
+CHARGE_STOP = (3060.0, -1288.42, 0.0)
+# the camera units and displays DAL PR 189 adds to the rePowder (atom_cams), world bounds in plan: the front unit
+# stands 236 mm proud of the chamber, so a MiR250 on the line above must keep its centre at x >= 2511
+CAM_UNITS_BOX = (1782.0, 2079.0, -1084.0, -496.0)

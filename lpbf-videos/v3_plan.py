@@ -76,6 +76,9 @@ def _layout(out):
         res = out2
         for key, tb in (("doser table", PL.DOSER_TABLE), ("press table", PL.PRESS_TABLE)):
             res.append((key, "box", (tb["x0"], tb["x1"], tb["y0"], tb["y1"])))
+        # DAL PR 189's camera units and displays on the rePowder (video 4 draws them: atom_cams), the front one 236 mm
+        # proud of the chamber
+        res.append(("rePowder camera units", "box", PL.CAM_UNITS_BOX))
     return res
 
 
