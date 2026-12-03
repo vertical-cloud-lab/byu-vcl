@@ -62,6 +62,11 @@ code; the support rooms are one illustrative way to use the rest of the floor.
   - **Hangars are out** (FAA policy), but Provo's Airport Industrial zone allows 55 ft buildings off the airfield.
   - **The U** already runs metal powder, laser powder-bed printing and an H-occupancy gas room: a precedent and a
     possible partner. Research Park has no high bay and caps height at 45 ft (snippet).
+  - **To co-locate with a metal-powder operation** (2026-12-03): the closest is BYU's own engineering buildings,
+    where the lab's atomizer room (CB 154) is 535 ft from a Concept Laser M2 metal laser powder-bed printer. The best
+    fit is the U's Merrill Engineering Building, whose core runs an Aconity MIDI, the printer #318 models. Neither is
+    space to lease or a high bay
+    ([`small-high-bay.md` §6](small-high-bay.md#6-co-locating-with-a-metal-powder-operation-closest-and-best)).
 - **Height also decides whether the trays could go into the tall array.**
   - **The 50 ft array** needs about **51-53 ft clear** (depending on the sprinklers), but nothing available near BYU
     is over **36 ft**, except two large buildings listing 36-40 ft found on 2026-11-28 (Payson Central Tech, and
@@ -362,9 +367,14 @@ legal as well as practical.
 | Flowserve (NAF) | Springville | valve manufacturing with EPA toxics-inventory reporting and a state wastewater permit | operating | [permit notice](https://www.utah.gov/pmn/files/651983.pdf) |
 | Gas suppliers | Utah County | Humphries (bulk argon, CO₂, N₂, O₂; Spanish Fork and American Fork), Rocky Mountain Air (Orem), DJB Gas Services (bulk systems, Pleasant Grove), Linde (Provo), Air Liquide (Lindon) | operating | [Humphries](https://hostedresources.districtpublishing.com/Humphries/), [Rocky Mountain Air](https://rockymountainair.com/company/team/) |
 
-**No metal-powder or metal additive-manufacturing operation turned up in the area.** The nearest is IperionX's
-titanium-powder pilot in Salt Lake City ([Metal AM](https://www.metal-am.com/iperionx-to-scale-sustainable-titanium-in-response-to-demand/)).
-So a building here would set its own NFPA 484 precedent.
+**Metal powder is handled nearby, but only on the two campuses** (corrected 2026-12-03). BYU has a Concept Laser M2
+metal laser powder-bed printer in the Crabtree Building, 535 ft from the lab's atomizer room in CB 154. The U runs an
+Aconity MIDI, the printer #318 models, and titanium powder-bed printing with IperionX
+([`small-high-bay.md` §6](small-high-bay.md#6-co-locating-with-a-metal-powder-operation-closest-and-best)).
+No commercial operation turned up. The nearest is still IperionX's titanium-powder pilot in Salt Lake City
+([Metal AM](https://www.metal-am.com/iperionx-to-scale-sustainable-titanium-in-response-to-demand/)), and the U wrote in
+2023 that Utah's only commercial metal-printing vendor closed in 2021. So a leased building here would still set its
+city's own NFPA 484 precedent.
 
 ### Zoning: what Lehi allows
 

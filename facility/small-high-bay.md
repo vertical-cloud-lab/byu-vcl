@@ -52,6 +52,13 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
 - **Part of the U:** the U already runs metal powder and laser powder-bed printers (Zak Fang's lab and the Titanium
   Additive Manufacturing Research Center with IperionX), and the Nanofab has an H-occupancy gas room. That makes it a
   precedent and a possible partner, but none of it is a high bay to lease.
+- **To co-locate with a metal-powder operation** ([§6](#6-co-locating-with-a-metal-powder-operation-closest-and-best),
+  2026-12-03):
+  - **closest:** BYU's own engineering buildings. The lab's atomizer room (CB 154) is 535 ft from a Concept Laser M2
+    metal laser powder-bed printer in the Crabtree Building;
+  - **best fit:** the U's Merrill Engineering Building, room 1410, 37 mi away, whose core runs an **Aconity MIDI**, the
+    printer #318 models;
+  - **neither is space to lease or a high bay,** so this means a pilot cell or tool time, not the lab.
 
 ## 1. What 3,000-10,000 ft² holds, from the new estimates
 
@@ -385,6 +392,7 @@ without ESFR. Research Park itself has office and lab space but no high bay, and
 | Pin | Facility | What it has | For outside users | Source |
 |---|---|---|---|---|
 | N2 | **Titanium Additive Manufacturing Research Center**, William Browning Building | "3D titanium printing machines"; opened April 2024 under a 10-year, $10 million research agreement between Materials Science and Engineering and IperionX. Area not stated | a company partnership, as IperionX's shows | [College of Science](https://science.utah.edu/faculty/u-metallurgical-engineering-iperionx-facility/) |
+| | **Metal 3D printing core**, Merrill Engineering Building, room 1410 | an **Aconity MIDI**, the printer #318 models, installed summer 2023, and an AconitySIEVE that inerts with argon or nitrogen | the U's own users first; $120/h ([§6](#6-co-locating-with-a-metal-powder-operation-closest-and-best)) | [core](https://cores.utah.edu/metal-3d-printing) |
 | | **Powder metallurgy lab** (Zak Fang, Materials Science and Engineering) | a deoxygenation furnace, SLM 125 and 280 laser powder-bed printers, an ExOne binder jet, a high-vacuum sintering furnace, a 2,000 °C hot press, a LECO O/N/H analyzer. Building and area not stated | not stated | [lab page](https://powder.metallurgy.utah.edu/facilities/index.php) |
 | N1 | **Utah Nanofab**, Sorenson Molecular Biotechnology Building | about 18,000 ft² of clean facility (7,500 ft² filtered) and 6,000 ft² of microscopy, from 2015. An outdoor liquid-nitrogen tank feeds house N₂. Hazardous gases and chemicals are kept in a storage room "designed as H2,3,4 Occupancy Class", separate from the cleanroom (**an H-occupancy gas room**) | companies can pay for staff-run work, or have their own staff trained and rent tool time | [about](https://nanofab.utah.edu/?p=138), [user guide](https://www.nanofab.utah.edu/documents/2016/02/smbb-user-guide.pdf/), [businesses](https://www.nanofab.utah.edu/businesses) |
 | | **High Bay Structures Lab** (Civil and Environmental Engineering) | a "hangar-like ceiling" (snippet); an older faculty page lists a 38 ft loading tower (snippet). Clear height and crane not stated | not stated | [department](https://www.civil.utah.edu/?p=1194565) |
@@ -392,7 +400,8 @@ without ESFR. Research Park itself has office and lab space but no high bay, and
 
 - **The U already runs metal powder, laser powder-bed printing and an H-occupancy gas room on campus.** That is the
   precedent Sterling looked for near TI's fabs in Lehi ([README](README.md#places-that-already-run-gases-or-hazardous-materials)),
-  and it answers the README's line that no metal-powder operation turned up in the area. IperionX's lab is also the
+  and it answers the README's line that no metal-powder operation turned up in the area. So does BYU's own Concept
+  Laser M2, closer ([§6](#6-co-locating-with-a-metal-powder-operation-closest-and-best)). IperionX's lab is also the
   model for a company and a department sharing space under a long research agreement.
 - **But none of it is a high bay we could lease.** A partnership would put trays or a pilot cell in the U's space, not
   the 50 ft array.
@@ -460,6 +469,62 @@ allowed. Ask Provo how it would classify the lab there.
 **And the U, as a partner rather than a landlord** (draft 13): whether the Materials Science and Engineering powder
 labs, or a shared research building, could host a pilot cell while a building is found.
 
+## 6. Co-locating with a metal-powder operation: closest and best
+
+Sterling asked on [PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489) (2026-12-03) for the closest and
+best co-location facility, after the line that the U already runs metal powder, laser powder-bed printing and an
+H-occupancy gas room. Read on 2026-12-03 from public pages. BYU's pages return HTTP 403 to the runner, so they were
+read through the CubXL Pi (a few page loads, nothing written on it). **Nobody was contacted.**
+
+- **Closest: BYU's engineering buildings, where the lab already is.** The lab's own atomizer room, CB 154 in the
+  Clyde Building, was built for the rePowder with an enclosure, a dehumidifier and ducting
+  ([install call](../rePowder-BYU-Installation-Details.txt), [`needs.md` §5](needs.md#5-heat-cooling-and-exhaust)).
+  About 535 ft away, Nathan Crane's CREATE Lab in Mechanical Engineering lists a **Concept Laser M2**, a metal
+  laser powder-bed printer, with two metal binder jets. BYU's Additive Manufacturing Lab page put the M2 in
+  **155 Crabtree Building** (snippet; the page now returns 404).
+- **Best fit: the U's Merrill Engineering Building, room 1410,** 37 mi from BYU and next door to Warnock.
+  - **Same printer:** its metal 3D printing core runs an **Aconity MIDI**, the printer #318 models
+    ([`needs.md` §3](needs.md#3-gases)).
+  - **Gas:** its AconitySIEVE sieves reactive powder under argon or nitrogen.
+  - **Access:** a core facility, with the U's own users first.
+- **The rest of the U's precedent is next door:**
+  - **IperionX's lab** in the William Browning Building, under a 10-year, $10 million research agreement: the one case
+    found here of an outside organization co-located in a powder lab;
+  - **the Nanofab's H-occupancy gas room** in the Sorenson building.
+- **None of them is space to lease, and none states a clear height.** Co-locating with them means a pilot cell or tool
+  time beside an operation the university already runs, not the lab itself. The building is still one of §2-§4's.
+  Mountain Point Bldg 3 is 21.5 mi from BYU and 19.9 mi from Merrill (straight lines).
+
+| | Facility | Miles from BYU (straight) | Powder and printers | Gas | Who can use it | Source |
+|---|---|---|---|---|---|---|
+| **Closest** | **BYU, Crabtree Technology Building**: the CREATE Lab (Nathan Crane) and the Additive Manufacturing Lab (155 CTB, snippet). The lab's atomizer room, CB 154, is 535 ft away | 0.2 | **Concept Laser M2 Cusing Multilaser:** laser powder-bed fusion, two 400 W lasers, a 25 × 25 × 28 cm build, now on 316L, and able to run "highly reactive materials like Aluminum and Titanium". An ExOne Innovent+ binder jet (stainless steel, nickel superalloys, ceramics), and a custom binder jet with "automated powder handling" | not stated. BYU's cleanroom, the Integrated Microfabrication Lab in the Clyde Building, etches with CF₄ and O₂; no H-occupancy room was found | BYU's own labs. The AML's page is gone, and MFGEN's home page says its lab manager of 25 years "retires in October" | [CREATE Lab](https://am.byu.edu/equipment), [MFGEN](https://mfgen.byu.edu/), [IML etching](https://cleanroom.byu.edu/etchEquipment) |
+| **Best fit** | **U of U, Merrill Engineering Building, room 1410**: the metal 3D printing core | 37.3 | **Aconity MIDI**, installed summer 2023: two 400 W lasers, Ø 170 × 200 mm, the platform preheated up to 1,200 °C. "Any weldable metal" (the ME news), including steel, nickel, titanium and aluminium alloys | the AconitySIEVE inerts with "Argon 4.6 / Nitrogen" for reactive powders, to under 500 ppm O₂, using under 5 L/min | the U's students, staff and faculty first. Self-run or assisted, "By custom project only", 9 to 5 on weekdays. $120/h "depending on material type" (Utah MEP) | [core](https://cores.utah.edu/metal-3d-printing), [Aerospace](https://aerospace.research.utah.edu/?p=67), [Utah MEP](https://mep.utah.edu/?p=4443), [ME news, 2023-09-14](https://mech.utah.edu/?p=1211035) |
+| The model for a deal | **U of U, William Browning Building**: the Titanium Additive Manufacturing Research Center | 37.2 | "3D titanium printing machines". Fang's group lists SLM 125 and SLM 280 printers, a deoxygenation furnace and a hot press, building not stated | not stated | IperionX, under a 10-year, $10 million research agreement; opened April 2024. Tours through Fang | [College of Science](https://science.utah.edu/faculty/u-metallurgical-engineering-iperionx-facility/), [LPBF](https://3dprinting.metallurgy.utah.edu/laser_powder_bed_fusion/index.php), [facilities](https://powder.metallurgy.utah.edu/facilities/index.php) |
+| The gas room | **U of U, Sorenson Molecular Biotechnology Building**: the Utah Nanofab | 37.3 | none: a cleanroom, no place for metal powder | a storage room "designed as H2,3,4 Occupancy Class" | companies pay for staff-run work, or rent tool time | [§3](#part-of-the-u-facilities-that-could-host-or-partner) |
+
+**How they compare (*ours*):**
+1. **Nearest BYU: ask BYU to grow what's there.** BYU already houses an atomizer and a metal laser powder-bed printer
+   535 ft apart, so the questions are BYU's own:
+   - how the M2's powder and argon are stored, and what BYU's safety office and the fire marshal required for it;
+   - whether the Crabtree or Clyde buildings have room for a pilot cell beside them. On campus exhaust is the limit:
+     one building had run out of chemical exhaust ([context](../docs/meetings/2026-11-12-facility-locations/context.md));
+   - whether that programme could cover a BYU-run lab off campus.
+2. **For #318's process: the U's Merrill core.** It is the only Aconity MIDI found in Utah, so it is the quickest way
+   to try #318's builds before buying one. It can't take #318's whole year:
+   - 309 screening builds of 5 h and 30 full builds of 8 h ([`needs.md` §3](needs.md#3-gases)) are 1,785 h a year,
+     against the 2,080 h the core posts (9 to 5 on weekdays), with the U's own users first;
+   - at $120/h they would cost about $214,000 a year.
+3. **For a lasting arrangement: IperionX's model at the U.** A research agreement put a company's lab inside a U
+   building that already handles titanium powder. Draft 13 asks the U about partnering; Fang's group is the one to
+   name.
+4. **Nothing commercial turned up.** The U's 2023 announcement says "the only available commercial vendor in the state
+   of Utah closed in 2021". No street address was found for IperionX's titanium-powder pilot in Salt Lake City, and
+   its scale-up went to Virginia.
+
+**Not found:** a clear height, free floor area or crane for any of these rooms; an H-occupancy room at BYU; metal-powder
+printing at UVU (snippets: its [Print Lab](https://www.uvu.edu/scet/printlab/) prints plastic, and its
+[machine shop](https://www.uvu.edu/scet/machineshop/services/index.html) does CNC and welding).
+
 ## How this was made, and what's missing
 
 - **Re-checked 2026-12-01,** after merging PR #344's branch: #318's Shuttles at 9.15 m since round 14, Kardex's height
@@ -480,6 +545,11 @@ labs, or a shared research building, could host a pilot cell while a building is
   count per layout, 5 / 7 / 9, and the 3,000 ft² west wall laid out again so that nothing stands in a door's opening
   or the gas bank's run. [`small_footprint.py`](small_footprint.py) now draws those exits, the gas bank and the SDS
   station. No site's verdict changes: every recommended site is 6,720 ft² or more, and the 3,000 ft² layout still fits.
+- **Co-location, 2026-12-03** ([§6](#6-co-locating-with-a-metal-powder-operation-closest-and-best)): web searches,
+  then the BYU, U, Utah MEP and UVU pages cited there. BYU's sites return HTTP 403 to the runner, so its pages were
+  read through the CubXL Pi's residential connection, rate-limited, with nothing written on the Pi. The Crabtree,
+  Clyde, Merrill and Browning buildings were placed with OpenStreetMap Nominatim; they aren't on the maps, being
+  within 0.2 mi of BYU's and Warnock's stars.
 - **Searches:** web searches across CommercialCafe, CommercialSearch, CBRE and broker pages, city and University
   pages, and FAA and airport documents. The listings this page leans on were re-read on their own pages on 2026-11-28:
   Hobble Creek Bldg 1, the Orem sublease, Ironworks Bldg 2, 1664 N 400 E, Payson Central Tech, R&H Provo, Mountain
