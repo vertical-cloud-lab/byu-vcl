@@ -117,7 +117,8 @@ fx('Paper-towel dispenser by the 154A door', kind='towelDispenser', x=W - 0.33 -
 # (a second towel dispenser, at the counter's far end, is not there: t0209_B looks straight at that wall)
 fx('Fire alarm by the entrance', kind='fireAlarm', x=4.58, y=L - 0.03, elev=2.15, facing='up')
 fx('Green sign holder by the entrance', kind='wallSign', opts=dict(w=0.14, h=0.2, color='#1f2226', accent='#5cc93f'), x=4.78, y=L - 0.01, elev=1.32, facing='up')
-fx('NOTICE sign (no food or drink), CB158 wall', kind='wallSign', opts=dict(w=0.25, h=0.18, color='#f4f4f2', accent='#1f4fa8'), x=X158 + 0.01, y=9.1, elev=1.45, facing='right')
+fx('NOTICE sign (no food or drink), CB158 wall', kind='wallSign', opts=dict(w=0.25, h=0.18, color='#f4f4f2', accent='#1f4fa8'), x=X158 + 0.01, y=7.2, elev=2.08, facing='right')   # above the whiteboard's end (t0509_B)
+fx('Empty coat-hook rail, CB158 wall', kind='hook', opts=dict(n=5, w=0.4), x=X158 + 0.012, y=8.95, elev=1.6, facing='right')   # left of the ladder (t0509_B, t0517_B, t0519_B)
 fx('BYU plaque above the OT-2', kind='wallSign', opts=dict(w=0.26, h=0.32, color='#1f2226'), x=4.98, y=L - 0.012, elev=1.85, facing='up')
 fx('Light switch by the entrance', kind='wallSign', opts=dict(w=0.08, h=0.12, color='#f4f4f2'), x=4.45, y=L - 0.01, elev=1.2, facing='up')
 fx('Disconnect switch 1 (atomizer supply)', kind='disconnect', x=5.33, y=0.08, elev=1.33, facing='down')   # t0209_B: x 5.19-5.57, h 1.33-1.90
@@ -129,15 +130,23 @@ fx('LED strip, enclosure ceiling (2)', kind='bin', opts=dict(w=1.2, d=0.08, h=0.
 # ============================================================================ 1. the atomizer enclosure
 g = group('enclosure', 'The atomizer enclosure', '5.2 × 3.1 m galvanized booth (about 17 × 10 ft), at least 3.2 m tall, two PVC strip doors',
           cam=[5.3, 3.4, 4.7], at=[2.0, 0.8, 1.35], fov=52, drift=8)
-add(g, 'Atomizer enclosure, 17 × 10.3 × 9 ft', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
+add(g, 'Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall', kind='enclosure', x=BX / 2, y=BY / 2, src='tour', label=True, seq=-10, wall=True, ev='t0281_A, t0321_A')
 # the rePowder, the H2D and the OT-2's blackout are built to the walk frames rather than from lab-models' STEP
 # approximations (byu-vcl PR #240), which had the wrong colours and proportions; the OT-2 box keeps the CAD's envelope
-add(g, 'AMAZEMET rePowder ultrasonic atomizer', kind='repowder', opts=dict(w=1.058, h=1.59, d=0.835), x=7.15 * F, y=1.65 * F, src='new', label=True, seq=-9,
-    ev='t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step')
-add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a', shoulder='#8a4b2c'), x=11.55 * F + DX, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A')
-add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e', shoulder='#7a3f2c'), x=12.4 * F + DX, y=0.2, seq=-8, ev='t0309_A')
-add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#22306a', cap='#2a8a8a', shoulder='#5a2a2a'), x=13.25 * F + DX, y=0.2, seq=-8, ev='t0293_A, t0309_A')
-add(g, 'Three-place cylinder wall rack and chains', kind='bin', opts=dict(w=0.85, d=0.06, h=0.05, m='steelDark'), x=12.4 * F + DX, y=0.04, elev=1.05, src='tour', ev='t0309_A')
+# Along the back wall the walk shows, left to right: the desk, the heat exchanger, the chilled-water drops, the
+# atomizer, its vacuum pump on the floor, the three cylinders, then the sink-side face (t0310_B-t0313_B, t0341_B-t0349_B,
+# t0297_B, t0309_B). Measured against the cylinders (0.235 m across, so ~2.2 m away in t0309_B): the right cylinder ends
+# 0.19 m short of the corner with the sink-side face, the blue cabinet's right side is 0.37 m left of the first cylinder
+# (t0310_B), and its left side is 0.78 m right of the copper drop (t0349_B, block courses of 8 in as the ruler). Until
+# 3 December the atomizer stood 1.1 m further left, in front of the drops, from the 10/01 frame and the 14 ft enclosure.
+ATOM_X = 3.33
+add(g, 'AMAZEMET rePowder ultrasonic atomizer', kind='repowder', opts=dict(w=1.058, h=1.59, d=0.835), x=ATOM_X, y=1.65 * F, src='new', label=True, seq=-9,
+    ev='t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step; '
+       'where: t0309_B, t0310_B (cylinders, pump) and t0349_B (drops)')
+add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a', shoulder='#8a4b2c'), x=4.36, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A, t0309_B')
+add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e', shoulder='#7a3f2c'), x=4.63, y=0.2, seq=-8, ev='t0309_A, t0309_B')
+add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#22306a', cap='#2a8a8a', shoulder='#5a2a2a'), x=4.90, y=0.2, seq=-8, ev='t0293_A, t0309_A, t0309_B')
+add(g, 'Three-place cylinder wall rack and chains', kind='bin', opts=dict(w=0.85, d=0.06, h=0.05, m='steelDark'), x=4.63, y=0.04, elev=1.05, src='tour', ev='t0309_A, t0309_B')
 add(g, 'Nilfisk CFM 118EXP ATEX vacuum', kind='vacuum', x=12.9 * F + DX, y=2.5 * F, src='tour', label=True, ev='t0309_A')
 # the black AMAZEMET heat-exchanger cabinet stands against the back wall between the desk and the atomizer, with the
 # chilled-water drops behind it and the AirGradient on top (t0313_B, t0317_B, t0339_B)
@@ -173,8 +182,8 @@ add(g, 'Hoses and cables from the heat exchanger to the drops', kind='cableCoil'
 add(g, 'Open carton beside the heat exchanger', **B(0.45, 0.35, 0.3, open=True), x=1.0, y=1.25, rot=-20, ev='t0313_B, t0317_B')
 add(g, 'Red office chair', kind='officeChair', opts=dict(seat='#a61e24', back='#1f2226'), x=3.2 * F, y=4.0 * F, rot=160, ev='t0313_A, t0317_A')
 add(g, 'Powder storage cabinet (steel)', kind='cabinet', opts=dict(w=0.91, d=0.51, h=1.9), x=0.85 * F, y=4.2 * F, facing='right', src='tour', label=True, ev='t0353_A, t0357_A')
-add(g, 'Rubber floor mat', kind='floorMatTile', opts=dict(w=0.9, d=1.2, color='#3f444b'), x=7.2 * F, y=4.6 * F, ev='10/01 frame')
-add(g, 'Vacuum pump box', kind='crate', opts=dict(w=0.3, d=0.22, h=0.2, m='grey'), x=9.05 * F, y=0.5 * F, src='tour', ev='10/01 frame')
+add(g, 'Rubber floor mat', kind='floorMatTile', opts=dict(w=0.9, d=1.2, color='#3f444b'), x=ATOM_X, y=4.6 * F, ev='10/01 frame; in front of the atomizer (t0313_B)')
+add(g, 'Vacuum pump box', kind='crate', opts=dict(w=0.3, d=0.22, h=0.2, m='grey'), x=4.03, y=0.3, src='tour', ev='t0297_B, t0309_B: on the floor between the atomizer and the cylinders')
 add(g, 'Big grey trash can with liner', kind='trashCan', opts=dict(d=0.56, h=0.69, color='#6b7076'), x=12.0 * F + DX, y=4.4 * F, ev='t0301_A, t0309_A')
 add(g, 'Black backpack', kind='backpack', x=11.0 * F + DX, y=3.2 * F, rot=20, ev='t0297_A, t0309_A')
 prep = S(7.25 * F, 8.85 * F, 1.52, 0.76, 0.76, 'up')
@@ -294,13 +303,17 @@ on(g, bt, -0.4, -0.1, 'Clear bag of parts', kind='bag', opts=dict(w=0.2, d=0.15,
 on(g, bt, 0.1, 0.2, 'Black remote / meter', kind='printedPart', opts=dict(w=0.05, d=0.12, h=0.02, color='#1f2226'), ev='t0529_A')
 on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12, look='lanyard'), ev='t0529_A')
 add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=6.65, rot=-100, ev='t0505_A, t0529_A')
-add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=8.85, facing='right', ev='t0509_A, t0517_A')
-for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 9.25, 0, 0.5, 0.4, 0.4, True), (0.3, 9.25, 0.4, 0.45, 0.35, 0.3, True), (0.85, 9.2, 0, 0.45, 0.4, 0.45, True), (0.55, 8.6, 0, 0.6, 0.4, 0.35, False), (0.55, 8.6, 0.35, 0.4, 0.3, 0.25, True)]):
+# t0503_B-t0505_B look at CB158's wall: the small "On Dasher" carton stands 0.2 m from the balance table's end, the
+# ladder leans on the wall behind the Bambu carton, and the pile runs on toward the entrance to the empty hook rail. In
+# t0497_B-t0501_B the floor in front of the entrance door is clear: the pile is beside the door's swing, not in it.
+# Until 3 December the pile stood 0.9 m nearer the entrance wall and up to 1.2 m out from CB158, inside the door's swing.
+add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=7.93, facing='right', ev='t0505_B, t0509_A, t0517_A')
+for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 8.6, 0, 0.5, 0.4, 0.4, True), (0.3, 8.6, 0.4, 0.45, 0.35, 0.3, True), (0.26, 8.18, 0, 0.45, 0.4, 0.45, True), (0.62, 8.2, 0, 0.6, 0.4, 0.35, False), (0.62, 8.2, 0.35, 0.4, 0.3, 0.25, True)]):
     add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=8 * k - 10, ev='t0497_A, t0501_A, t0505_A')
 fx('Whiteboard "Robot Arm Workflow" on CB158, above the balance table', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=6.52, elev=1.05, facing='right')
-add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.75, y=9.15, rot=12, ev='t0503_B')
-add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 1.1, y=9.3, ev='t0503_B')
-add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 1.2, y=8.85, rot=-8, ev='t0503_B')
+add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.5, y=7.8, rot=12, ev='t0503_B, t0505_B')
+add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 0.42, y=7.5, ev='t0503_B, t0505_B')
+add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 0.14, y=7.5, rot=-8, ev='t0503_B, t0505_B')
 add(g, 'White 5-gallon jug, red label', kind='jug', opts=dict(w=0.26, d=0.26, h=0.48, body='#f4f4f2', cap='#1f2226', label='#c0262d'), x=4.55, y=L - 0.3, ev='t0497_A, t0501_A, t0525_A')
 add(g, 'Cardboard tube leaning in the corner', kind='tube', opts=dict(l=1.6, d=0.08, lean=0.15), x=2.72, y=L - 0.2, facing='up', ev='t0049_B, t0521_B')
 add(g, 'Cardboard tube leaning in the corner (second)', kind='tube', opts=dict(l=1.45, d=0.07, color='#a87d4e', lean=0.13), x=2.8, y=L - 0.16, facing='up', ev='t0521_B')
@@ -569,7 +582,7 @@ SHORT = {
     'CubXL liquid handler (PROVerXL 4030 frame)': 'CubXL', 'EZstat Pro potentiostat': 'EZstat Pro',
     'Black-top bench on wood open shelves (1)': 'Whiteboard benches', 'Bambu Lab A1 mini (on the whiteboard bench)': 'A1 mini (2nd)',
     'Yellow Class D extinguisher': 'Class D extinguisher', 'Island: a raised wood shelf and a black-top bench': 'Island',
-    'Atomizer enclosure, 14 × 10.3 × 9 ft': 'Atomizer enclosure',
+    'Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall': 'Atomizer enclosure',
 }
 
 

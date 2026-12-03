@@ -8,7 +8,8 @@ chilled-water-and-power-drops,Chilled-water and power drops,fixtures,1.92,0.0,0.
 paper-towel-dispenser-by-the-154a-door,Paper-towel dispenser by the 154A door,fixtures,7.418,3.353,1.25,towelDispenser,lab-tour model,,
 fire-alarm-by-the-entrance,Fire alarm by the entrance,fixtures,4.58,9.535,2.15,fireAlarm,lab-tour model,,
 green-sign-holder-by-the-entrance,Green sign holder by the entrance,fixtures,4.78,9.555,1.32,wallSign,lab-tour model,,
-notice-sign--no-food-or-drink---cb158-wa,"NOTICE sign (no food or drink), CB158 wall",fixtures,2.61,9.1,1.45,wallSign,lab-tour model,,
+notice-sign--no-food-or-drink---cb158-wa,"NOTICE sign (no food or drink), CB158 wall",fixtures,2.61,7.2,2.08,wallSign,lab-tour model,,
+empty-coat-hook-rail--cb158-wall,"Empty coat-hook rail, CB158 wall",fixtures,2.612,8.95,1.6,hook,lab-tour model,,
 byu-plaque-above-the-ot-2,BYU plaque above the OT-2,fixtures,4.98,9.553,1.85,wallSign,lab-tour model,,
 light-switch-by-the-entrance,Light switch by the entrance,fixtures,4.45,9.555,1.2,wallSign,lab-tour model,,
 disconnect-switch-1--atomizer-supply,Disconnect switch 1 (atomizer supply),fixtures,5.33,0.08,1.33,disconnect,lab-tour model,,
@@ -17,12 +18,12 @@ coat-hook-rail-by-the-entrance,Coat-hook rail by the entrance,fixtures,2.88,9.55
 led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.134,1.036,3.15,bin,lab-tour model,,
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,3.15,bin,lab-tour model,,
 whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,6.52,1.05,wallBoard,lab-tour model,,
-atomizer-enclosure--17---10-3---9-ft,"Atomizer enclosure, 17 × 10.3 × 9 ft",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
-amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,2.179,0.503,0.0,repowder,new model,,"t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step"
-argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.453,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
-argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,4.712,0.2,0.0,cylinder,new model,,t0309_A
-gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.971,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A"
-three-place-cylinder-wall-rack-and-chain,Three-place cylinder wall rack and chains,enclosure,4.712,0.04,1.05,bin,lab-tour model,,t0309_A
+atomizer-enclosure--17---10-3-ft--at-lea,"Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
+amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,3.33,0.503,0.0,repowder,new model,,"t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step; where: t0309_B, t0310_B (cylinders, pump) and t0349_B (drops)"
+argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.36,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A, t0309_B"
+argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,4.63,0.2,0.0,cylinder,new model,,"t0309_A, t0309_B"
+gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.9,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A, t0309_B"
+three-place-cylinder-wall-rack-and-chain,Three-place cylinder wall rack and chains,enclosure,4.63,0.04,1.05,bin,lab-tour model,,"t0309_A, t0309_B"
 nilfisk-cfm-118exp-atex-vacuum,Nilfisk CFM 118EXP ATEX vacuum,enclosure,4.865,0.762,0.0,vacuum,lab-tour model,,t0309_A
 heat-exchanger--black-amazemet-cabinet,Heat exchanger (black AMAZEMET cabinet),enclosure,1.45,0.62,0.0,heatSink,new model,,"t0317_B, t0339_B"
 airgradient-one-air-monitor--on-the-heat,AirGradient ONE air monitor (on the heat exchanger),enclosure,1.5,0.66,0.74,airgradient,lab-tour model,,t0339_B: the white monitor on the heat exchanger
@@ -52,8 +53,8 @@ hoses-and-cables-from-the-heat-exchanger,Hoses and cables from the heat exchange
 open-carton-beside-the-heat-exchanger,Open carton beside the heat exchanger,enclosure,1.0,1.25,0.0,box,new model,,"t0313_B, t0317_B"
 red-office-chair,Red office chair,enclosure,0.975,1.219,0.0,officeChair,new model,,"t0313_A, t0317_A"
 powder-storage-cabinet--steel,Powder storage cabinet (steel),enclosure,0.259,1.28,0.0,cabinet,lab-tour model,,"t0353_A, t0357_A"
-rubber-floor-mat,Rubber floor mat,enclosure,2.195,1.402,0.0,floorMatTile,new model,,10/01 frame
-vacuum-pump-box,Vacuum pump box,enclosure,2.758,0.152,0.0,crate,lab-tour model,,10/01 frame
+rubber-floor-mat,Rubber floor mat,enclosure,3.33,1.402,0.0,floorMatTile,new model,,10/01 frame; in front of the atomizer (t0313_B)
+vacuum-pump-box,Vacuum pump box,enclosure,4.03,0.3,0.0,crate,lab-tour model,,"t0297_B, t0309_B: on the floor between the atomizer and the cylinders"
 big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,4.59,1.341,0.0,trashCan,new model,,"t0301_A, t0309_A"
 black-backpack,Black backpack,enclosure,4.286,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"
 prep-table--white-top,Prep table (white top),enclosure,2.21,2.697,0.0,deskTable,new model,,"t0365_A, t0381_B"
@@ -146,15 +147,15 @@ clear-bag-of-parts,Clear bag of parts,entrance,2.81,6.95,0.74,bag,new model,,t05
 black-remote---meter,Black remote / meter,entrance,3.11,6.45,0.74,printedPart,new model,,t0529_A
 orange-lanyard,Orange lanyard,entrance,2.71,6.3,0.74,tool,new model,,t0529_A
 maroon-office-chair,Maroon office chair,entrance,3.55,6.65,0.0,officeChair,new model,,"t0505_A, t0529_A"
-aluminium-step-ladder,Aluminium step ladder,entrance,2.72,8.85,0.0,ladder,new model,,"t0509_A, t0517_A"
-shipping-carton-1,Shipping carton 1,entrance,2.9,9.25,0,box,new model,,"t0497_A, t0501_A, t0505_A"
-shipping-carton-2,Shipping carton 2,entrance,2.9,9.25,0.4,box,new model,,"t0497_A, t0501_A, t0505_A"
-shipping-carton-3,Shipping carton 3,entrance,3.45,9.2,0,box,new model,,"t0497_A, t0501_A, t0505_A"
-shipping-carton-4,Shipping carton 4,entrance,3.15,8.6,0,box,new model,,"t0497_A, t0501_A, t0505_A"
-shipping-carton-5,Shipping carton 5,entrance,3.15,8.6,0.35,box,new model,,"t0497_A, t0501_A, t0505_A"
-bambu-lab-printer-carton---make-anything,"Bambu Lab printer carton (""Make anything at home"")",entrance,3.35,9.15,0.0,box,new model,,t0503_B
-brown-packing-paper,Brown packing paper,entrance,3.7,9.3,0.0,bag,new model,,t0503_B
-small-carton---on-dasher,"Small carton (""On Dasher!"")",entrance,3.8,8.85,0.0,box,new model,,t0503_B
+aluminium-step-ladder,Aluminium step ladder,entrance,2.72,7.93,0.0,ladder,new model,,"t0505_B, t0509_A, t0517_A"
+shipping-carton-1,Shipping carton 1,entrance,2.9,8.6,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-2,Shipping carton 2,entrance,2.9,8.6,0.4,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-3,Shipping carton 3,entrance,2.86,8.18,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-4,Shipping carton 4,entrance,3.22,8.2,0,box,new model,,"t0497_A, t0501_A, t0505_A"
+shipping-carton-5,Shipping carton 5,entrance,3.22,8.2,0.35,box,new model,,"t0497_A, t0501_A, t0505_A"
+bambu-lab-printer-carton---make-anything,"Bambu Lab printer carton (""Make anything at home"")",entrance,3.1,7.8,0.0,box,new model,,"t0503_B, t0505_B"
+brown-packing-paper,Brown packing paper,entrance,3.02,7.5,0.0,bag,new model,,"t0503_B, t0505_B"
+small-carton---on-dasher,"Small carton (""On Dasher!"")",entrance,2.74,7.5,0.0,box,new model,,"t0503_B, t0505_B"
 white-5-gallon-jug--red-label,"White 5-gallon jug, red label",entrance,4.55,9.265,0.0,jug,new model,,"t0497_A, t0501_A, t0525_A"
 cardboard-tube-leaning-in-the-corner,Cardboard tube leaning in the corner,entrance,2.72,9.365,0.0,tube,new model,,"t0049_B, t0521_B"
 cardboard-tube-leaning-in-the-corner--se,Cardboard tube leaning in the corner (second),entrance,2.8,9.405,0.0,tube,new model,,t0521_B

@@ -137,15 +137,53 @@ function buildRoom() {
     const m = new THREE.Mesh(new THREE.BoxGeometry(r.x1 - r.x0, 0.02, r.y1 - r.y0), MD.mat('wallTop'));
     m.position.set((r.x0 + r.x1) / 2, ROOM.curb + 0.01, (r.y0 + r.y1) / 2);
     scene.add(m);
+    buildCloset(r);
   }
+}
+// Closet CB158 is not part of the lab: from the lab's side it is just wall. Seen from above it is drawn as what it is,
+// a solid block of wall, for the empty room at the start; then it turns see-through (faint faces and its edges), so
+// that the PiPER corner behind it stays in view. It only shows when the closet's walls are cut away (views from
+// above); from inside the room the walls themselves are the closet.
+const CLOSET = { solid: null, ghost: null, edges: null, mats: [], u: 0, shown: false, top: null };
+function buildCloset(r) {
+  const w = r.x1 - r.x0, d = r.y1 - r.y0, h = ROOM.h;
+  const geo = new THREE.BoxGeometry(w, h, d);
+  CLOSET.mats = [MD.mat('wall'), MD.mat('wall'), MD.mat('wallTop'), MD.mat('wall'), MD.mat('wall'), MD.mat('wall')].map((m) => { const c = m.clone(); c.transparent = true; return c; });
+  CLOSET.solid = new THREE.Mesh(geo, CLOSET.mats);
+  CLOSET.solid.castShadow = true; CLOSET.solid.receiveShadow = true;
+  CLOSET.ghost = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8, transparent: true, opacity: 0, depthWrite: false }));
+  CLOSET.edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0, depthWrite: false }));
+  CLOSET.ghost.renderOrder = 4; CLOSET.edges.renderOrder = 5;
+  for (const m of [CLOSET.solid, CLOSET.ghost, CLOSET.edges]) { m.position.set((r.x0 + r.x1) / 2, h / 2, (r.y0 + r.y1) / 2); scene.add(m); }
+  CLOSET.top = new THREE.Vector3((r.x0 + r.x1) / 2, h, (r.y0 + r.y1) / 2);
+  setCloset(0);
+}
+// u = 0: a solid block of wall; u = 1: see-through (faces at 12 %, edges at 55 %)
+function setCloset(u) {
+  if (!CLOSET.solid) return;
+  CLOSET.u = u;
+  const a = 1 - u;
+  for (const m of CLOSET.mats) { m.opacity = a; m.depthWrite = a > 0.98; }
+  CLOSET.solid.castShadow = a > 0.5;
+  CLOSET.ghost.material.opacity = 0.12 * u;
+  CLOSET.edges.material.opacity = 0.55 * u;
+  showCloset(CLOSET.shown);
+}
+function showCloset(on) {
+  if (!CLOSET.solid) return;
+  CLOSET.shown = on;
+  CLOSET.solid.visible = on && CLOSET.u < 0.99;
+  CLOSET.ghost.visible = CLOSET.edges.visible = on && CLOSET.u > 0.01;
 }
 const WALL_FIX = [];   // wall-mounted fixtures: hidden with the wall they hang on when it is cut down
 function updateCutaway(camPos) {
   const c = v2(camPos.x, camPos.z);
   for (const f of WALL_FIX) f.g.visible = true;
+  let closetCut = false;
   for (const w of WALLS) {
     const cut = c.clone().sub(w.a).dot(w.n) > 0.01 || (w.closet && camPos.y > 5);   // closet walls only for the high views
     w.full.visible = !cut; w.curb.visible = cut;
+    if (w.closet && cut) { closetCut = true; w.curb.visible = CLOSET.u > 0.5; }   // inside the solid block: hidden
     if (cut && w.b) {
       const dir = w.b.clone().sub(w.a), len = dir.length();
       dir.normalize();
@@ -155,6 +193,7 @@ function updateCutaway(camPos) {
       }
     }
   }
+  showCloset(closetCut);
 }
 
 // ------------------------------------------------------------------ the enclosure (an asset: it rises in the animation)
@@ -391,6 +430,8 @@ style.textContent = `
  .big{position:absolute;left:50%;transform:translateX(-50%);top:118px;text-align:center;background:rgba(255,255,255,.9);border-radius:18px;padding:14px 40px 18px;box-shadow:0 4px 18px rgba(0,0,0,.12);white-space:nowrap}
  .big .a{font-size:64px;font-weight:900;color:#0f172a}
  .big .b{font-size:34px;font-weight:700;color:#1e293b}
+ .clo{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:30px;font-weight:800;color:#fff;background:rgba(30,41,59,.84);border-radius:10px;padding:6px 16px 8px;white-space:nowrap;line-height:36px}
+ .clo small{display:block;font-size:22px;font-weight:500;color:#e2e8f0;line-height:28px}
 `;
 document.head.appendChild(style);
 const UI = {};
@@ -400,6 +441,7 @@ async function setupOverlay() {
   UI.cnt = div('cnt', '');
   UI.cap = div('cap', '');
   UI.big = div('big', '');
+  UI.clo = div('clo', 'CB158<small>a closet, not part of the lab</small>');
   // the walk's own photo of each area, preloaded so that every frame shows it from the first
   UI.pip = {};
   for (const gr of GROUPS.filter((g) => g.photo)) {
@@ -431,6 +473,7 @@ function overlayAt(time) {
     const t0 = g.tMove + TL.move * 0.6, t1 = next ? next.tMove : DURATION - TL.outro;
     box.style.opacity = Math.max(0, Math.min(1, (time - t0) / 0.4, (t1 - time) / 0.4));
   }
+  placeClosetLabel(Math.min(1, time / 0.5) * Math.min(1, (CLOSET_FADE + 1.0 - time) / 0.6));
   if (time < TL.intro) {
     const o = Math.min(1, time / 0.6) * Math.min(1, (TL.intro - time) / 0.6);
     UI.big.innerHTML = `<div class="a">${INV.meta.introA}</div><div class="b">${INV.meta.introB}</div>`;
@@ -443,8 +486,23 @@ function overlayAt(time) {
   } else UI.big.style.display = 'none';
 }
 
+// the closet label sits over the block's top, as long as the block is drawn
+function placeClosetLabel(o) {
+  if (!UI.clo) return;
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+  const v = CLOSET.top.clone().project(camera);
+  const on = o > 0.01 && CLOSET.shown && v.z < 1;
+  UI.clo.style.display = on ? 'block' : 'none';
+  if (!on) return;
+  UI.clo.style.opacity = Math.max(0, Math.min(1, o));
+  UI.clo.style.left = `${(v.x + 1) / 2 * W}px`; UI.clo.style.top = `${(1 - v.y) / 2 * H}px`;
+}
+
 // ------------------------------------------------------------------ one frame
+// the closet is a solid block for the empty room, then turns see-through as the camera leaves the overview
+const CLOSET_FADE = TL.intro - 0.4;
 function frame(time) {
+  setCloset(ease((time - CLOSET_FADE) / 1.6));
   for (const x of ITEMS) {
     const u = (time - x.tIn) / 0.45;
     if (u < 0) { x.g.visible = false; continue; }
@@ -467,6 +525,7 @@ function frame(time) {
 
 function still(view) {
   for (const x of ITEMS) { x.g.visible = MODE !== 'empty'; x.g.position.copy(x.g.userData.base); x.g.scale.setScalar(1); }
+  setCloset(MODE === 'empty' ? 0 : 1);
   camera.position.copy(view.pos); camera.fov = view.fov; camera.updateProjectionMatrix(); camera.lookAt(view.at);
   updateCutaway(view.pos);
   MD.enclosureCutaway(ENC, view.pos);   // stills stand at full height unless seen from above, as in the room
@@ -533,6 +592,7 @@ if (MODE === 'lineup') {
   Object.assign(cam, { left: -span * asp / 2, right: span * asp / 2, top: span / 2, bottom: -span / 2 });
   cam.position.set(ROOM.w / 2, 20, ROOM.l / 2); cam.up.set(0, 0, -1); cam.lookAt(ROOM.w / 2, 0, ROOM.l / 2); cam.updateProjectionMatrix();
   for (const w of WALLS) { w.full.visible = false; w.curb.visible = true; }
+  setCloset(0); showCloset(true);   // the closet, solid: not part of the lab
   MD.enclosureCutaway(ENC, cam.position);
   renderer.render(scene, cam);
   const st = document.createElement('style');
@@ -556,6 +616,7 @@ if (MODE === 'lineup') {
     const d = div(`pl${x.it.source.cad ? ' cad' : ''}${x.it.est ? ' est' : ''}`, x.it.short || shortName(x.it.name));
     d.style.left = `${(v.x + 1) / 2 * W}px`; d.style.top = `${(1 - v.y) / 2 * H}px`;
   }
+  { const v = CLOSET.top.clone().project(cam); const d = div('pl', 'CB158<br><span style="font-weight:400">a closet, not part of the lab</span>'); Object.assign(d.style, { left: `${(v.x + 1) / 2 * W}px`, top: `${(1 - v.y) / 2 * H}px`, textAlign: 'center', background: 'rgba(30,41,59,.84)', color: '#fff' }); }
   window.LAB = { ready: true };
 } else {
   const view = MODE === 'view'

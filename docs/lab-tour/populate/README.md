@@ -175,12 +175,12 @@ their centres. [`sfm_poses.json`](sfm_poses.json) holds 320 posed frames, 231 fr
 
 | Model | Frames | Walk time | What they see |
 | --- | --- | --- | --- |
-| `phone B`, piece 2 | t0060–t0082 (23) | 1:00–1:22 | Run A's shelves and the whiteboard; landmarks in t0068_B (1.2 px) plus the whiteboard plane. Its earlier frames, t0024–t0059, came out about 0.7 m off and are left out |
-| `phone B`, piece 0 | t0084–t0149 (66) | 1:24–2:29 | The two whiteboard benches, close up |
-| `joint` | t0150–t0230 and t0488–t0489 (76) | 2:30–3:50, 8:08 | The island, the bench with the vise, the sink counter, door 154-2 and the enclosure's sink-side face |
-| `phone B`, piece 10 | t0484–t0493 (8) | 8:04–8:13 | The whiteboard and run A from the island |
-| `joint`, both phones | phone A t0125–t0226 (89) | 2:05–3:46 | Phone A beside phone B: the whiteboard benches, the island from the east, door 154-2 past the strip door. Fitted through its 66 phone-B frames already posed: 1.7 cm and 0.2° median |
-| `joint`, the PiPER corner | t0412–t0471 (56) | 6:52–7:51 | The H2D and its bench, the arm cell, the AprilTag bench. Phone B's own model of this stretch touches nothing already posed, so it was matched again with 18 island frames that see the corner from 4–6 m (2:45–3:10). Those frames are bunched within 0.25 m, which fixes the model's rotation (0.1°) but not its scale: the frames alone put the arm cell's curtain 0.28 m beyond the north wall. With the wall as a plane the scale drops 4.8 %, the curtain sits at the wall and the cameras come down to the walk's usual 1.43 m |
+| `phone B`, piece 2 | t0060–t0082 (23) | 0:20–0:27 | Run A's shelves and the whiteboard; landmarks in t0068_B (1.2 px) plus the whiteboard plane. Its earlier frames, t0024–t0059, came out about 0.7 m off and are left out |
+| `phone B`, piece 0 | t0084–t0149 (66) | 0:28–0:50 | The two whiteboard benches, close up |
+| `joint` | t0150–t0230 and t0488–t0489 (76) | 0:50–1:16, 2:43 | The island, the bench with the vise, the sink counter, door 154-2 and the enclosure's sink-side face |
+| `phone B`, piece 10 | t0484–t0493 (8) | 2:41–2:44 | The whiteboard and run A from the island |
+| `joint`, both phones | phone A t0125–t0226 (89) | 0:42–1:15 | Phone A beside phone B: the whiteboard benches, the island from the east, door 154-2 past the strip door. Fitted through its 66 phone-B frames already posed: 1.7 cm and 0.2° median |
+| `joint`, the PiPER corner | t0412–t0471 (56) | 2:17–2:37 | The H2D and its bench, the arm cell, the AprilTag bench. Phone B's own model of this stretch touches nothing already posed, so it was matched again with 18 island frames that see the corner from 4–6 m (0:55–1:04). Those frames are bunched within 0.25 m, which fixes the model's rotation (0.1°) but not its scale: the frames alone put the arm cell's curtain 0.28 m beyond the north wall. With the wall as a plane the scale drops 4.8 %, the curtain sits at the wall and the cameras come down to the walk's usual 1.43 m |
 
 [`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
 about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
@@ -294,8 +294,8 @@ FRAMES=OUT/images BOXES=boxes.json python populate/walk_compare.py           # w
   about ±0.1 m near the camera.
 - **The posed models don't always agree with each other.** Piece 10's poses (t0484–t0493) fit the far wall but put
   the island about 0.6–0.9 m too close to the camera, so they are used for the whiteboard and run A only. In the joint
-  model, t0488_B (8:08) sees a wood-topped table with an orange box, a blue cable coil and the SPARC box in front of
-  the whiteboard; from its pose that table would stand about 1.5 m east of where t0169_B and t0189_B (2:49–3:09) put
+  model, t0488_B (2:43) sees a wood-topped table with an orange box, a blue cable coil and the SPARC box in front of
+  the whiteboard; from its pose that table would stand about 1.5 m east of where t0169_B and t0189_B (0:56–1:03) put
   the island's shelf. Either that pose is off or the shelf's things were on another table by then; the model follows
   the three frames that agree.
 - **At the whiteboard benches, piece 0 and phone A's close-ups disagree with piece 2.** Piece 2 is pinned there by
