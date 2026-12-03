@@ -71,202 +71,224 @@ CARD = "#f3f2ef"
 # ----------------------------------------------------------------------------------------------------------------
 NARRATION = [
     ("title", "t1",
-     "This is a readout of the lab's investor's-eye review of open science and open source, for issue 380. It asks "
-     "what someone who pays for openness gets back, and what could go wrong.",
-     "This is a readout of the lab's investor's-eye review of open science and open source, for issue three eighty. "
-     "It asks what someone who pays for openness gets back, and what could go wrong."),
+     "This video looks at open science and open source from the chair of someone who pays for them: an investor, a "
+     "funder or a company. What do they get back, and what could go wrong?", None),
     ("title", "t2",
      "Seventeen tests were written down before any data was collected, in four parts. Edison Scientific's AI agents "
-     "re-checked samples of the work blind and reviewed the drafts.", None),
+     "checked samples of the work independently and reviewed the drafts.", None),
     ("title", "t3",
-     "The bottom line: openness can create both public and private value. Whether it is investable depends on what "
-     "the company sells, how it keeps some of the value, the entry price, and how much capital it needs.", None),
+     "The short answer: being open is neither a reason to invest nor a reason to stay away. What matters is what the "
+     "company sells, and whether it can keep some of the value it creates.", None),
 
     ("listings", "a1",
-     "Part one starts with public markets. Fourteen companies whose core product began as open source listed between "
-     "2014 and 2022. A dollar invested at their offer prices became a median of 0.52 of what the same dollar in QQQ "
-     "became. For 25 closed software peers, it was 0.84.",
-     "Part one starts with public markets. Fourteen companies whose core product began as open source listed between "
-     "twenty fourteen and twenty twenty-two. A dollar invested at their offer prices became a median of zero point "
-     "five two of what the same dollar in Q Q Q became. For twenty-five closed software peers, it was zero point "
-     "eight four."),
+     "Part one starts with the stock market. Fourteen software companies that began as open source listed between "
+     "2014 and 2022. A dollar invested when each one listed ended up, at the median, worth 0.52 of what the same "
+     "dollar in a tech-stock index fund became. For 25 closed software companies, it was 0.84.",
+     "Part one starts with the stock market. Fourteen software companies that began as open source listed between "
+     "twenty fourteen and twenty twenty-two. A dollar invested when each one listed ended up, at the median, worth "
+     "zero point five two of what the same dollar in a tech-stock index fund became. For twenty-five closed software "
+     "companies, it was zero point eight four."),
     ("listings", "a2",
-     "The gap points the same way on every measure, but the support is weak: p-values from 0.03 to 0.20. Half the "
-     "open-source listings came in the 2021 to 2022 peak, and with listing-year controls the estimate is imprecise. "
-     "No premium shows up, and no penalty is established.",
-     "The gap points the same way on every measure, but the support is weak: p values from zero point zero three to "
-     "zero point two. Half the open-source listings came in the twenty twenty-one to twenty twenty-two peak, and with "
-     "listing-year controls the estimate is imprecise. No premium shows up, and no penalty is established."),
+     "So the open-source companies did worse on every measure. But half of them listed at the 2021 to 2022 market "
+     "peak, and the gap could be chance. What it means: there is no sign of a reward for being open, and no proof of "
+     "a penalty. Judge the company, not the label.",
+     "So the open-source companies did worse on every measure. But half of them listed at the twenty twenty-one to "
+     "twenty twenty-two market peak, and the gap could be chance. What it means: there is no sign of a reward for "
+     "being open, and no proof of a penalty. Judge the company, not the label."),
 
     ("shocks", "b1",
-     "Two shocks have hit since 2022. AI now answers the questions that used to bring people to open projects: new "
-     "questions on Stack Overflow fell 99 percent from November 2022 to October 2026. Tailwind's revenue fell 80 "
-     "percent while its usage hit a record.",
-     "Two shocks have hit since twenty twenty-two. AI now answers the questions that used to bring people to open "
-     "projects: new questions on Stack Overflow fell ninety-nine percent from November twenty twenty-two to October "
-     "twenty twenty-six. Tailwind's revenue fell eighty percent while its usage hit a record."),
+     "Two things have changed since 2022. AI now answers the questions people used to ask in public, which is how "
+     "many open projects found their users. New questions on Stack Overflow fell 99 percent from November 2022 to "
+     "October 2026. Tailwind, a popular open-source toolkit, saw its revenue fall about 80 percent while its use hit "
+     "a record.",
+     "Two things have changed since twenty twenty-two. AI now answers the questions people used to ask in public, "
+     "which is how many open projects found their users. New questions on Stack Overflow fell ninety-nine percent "
+     "from November twenty twenty-two to October twenty twenty-six. Tailwind, a popular open-source toolkit, saw its "
+     "revenue fall about eighty percent while its use hit a record."),
     ("shocks", "b2",
-     "And US science money held roughly flat in dollars while awards fell: NSF made 10,937 awards in fiscal 2024, "
-     "and 6,218 in 2026. Selling to academic labs has become more volatile.",
-     "And US science money held roughly flat in dollars while awards fell: N S F made ten thousand nine hundred "
+     "And US science money held roughly flat in dollars, while awards fell: NSF made 10,937 awards in fiscal 2024, "
+     "and 6,218 in 2026. Selling to university labs has become less predictable.",
+     "And U S science money held roughly flat in dollars, while awards fell: N S F made ten thousand nine hundred "
      "thirty-seven awards in fiscal twenty twenty-four, and six thousand two hundred eighteen in twenty twenty-six. "
-     "Selling to academic labs has become more volatile."),
+     "Selling to university labs has become less predictable."),
+    ("shocks", "b3",
+     "What it means: a business that earns money when people visit its website, or that sells mainly to university "
+     "labs, is more exposed than it was. One that charges for running or supporting the work is less so.", None),
 
     ("stars", "c1",
-     "Part two followed the money back from GitHub: the 2,000 most-starred repositories, with every owner classified "
-     "before any finances were looked up. Companies hold 40 percent of the stars, personal accounts 30, and "
-     "community projects 21.",
-     "Part two followed the money back from GitHub: the two thousand most-starred repositories, with every owner "
-     "classified before any finances were looked up. Companies hold forty percent of the stars, personal accounts "
-     "thirty, and community projects twenty-one."),
+     "Part two follows the money back from GitHub's 2,000 most-starred projects. A star is a bookmark, a rough "
+     "measure of popularity. Companies own 40 percent of the stars, personal accounts 30, and community projects 21.",
+     "Part two follows the money back from GitHub's two thousand most-starred projects. A star is a bookmark, a "
+     "rough measure of popularity. Companies own forty percent of the stars, personal accounts thirty, and community "
+     "projects twenty-one."),
     ("stars", "c2",
-     "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form. The "
-     "rest sit with companies that give it away to sell something else: Microsoft and Alphabet above all, with about "
-     "2.2 million stars each.",
+     "Of the stars that companies hold, 59.5 percent sit with companies that sell the project in another form, such "
+     "as a hosted version or support. The rest sit with companies that give it away to sell something else: "
+     "Microsoft and Alphabet above all, which sell cloud services.",
      "Of the stars that companies hold, fifty-nine point five percent sit with companies that sell the project in "
-     "another form. The rest sit with companies that give it away to sell something else: Microsoft and Alphabet "
-     "above all, with about two point two million stars each."),
+     "another form, such as a hosted version or support. The rest sit with companies that give it away to sell "
+     "something else: Microsoft and Alphabet above all, which sell cloud services."),
     ("stars", "c3",
-     "Judgment calls move that share anywhere from 38 to 68 percent. So the concern that popular open source is paid "
-     "for by companies that don't sell it is weakened, but not robustly.",
-     "Judgment calls move that share anywhere from thirty-eight to sixty-eight percent. So the concern that popular "
-     "open source is paid for by companies that don't sell it is weakened, but not robustly."),
+     "Judgment calls move that share anywhere from 38 to 68 percent, so the worry that popular open source is paid "
+     "for by companies that don't sell it is weakened, but not firmly. What it means: a popular tool shows that it is "
+     "useful, not that it can pay for itself.",
+     "Judgment calls move that share anywhere from thirty-eight to sixty-eight percent, so the worry that popular open "
+     "source is paid for by companies that don't sell it is weakened, but not firmly. What it means: a popular tool "
+     "shows that it is useful, not that it can pay for itself."),
 
     ("value", "d1",
-     "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and "
-     "latest disclosed value is 0.18, and between stars and capital raised, 0.08.",
-     "Stars don't price a company. Among companies that sell the project, the rank correlation between stars and "
-     "latest disclosed value is zero point one eight, and between stars and capital raised, zero point zero eight."),
+     "Does popularity turn into money? Barely. Among companies that sell the project, stars and company value line "
+     "up only weakly: a rank correlation of 0.18, where one would be a perfect match. Against the money raised, it "
+     "is 0.08, next to nothing.",
+     "Does popularity turn into money? Barely. Among companies that sell the project, stars and company value line "
+     "up only weakly: a rank correlation of zero point one eight, where one would be a perfect match. Against the "
+     "money raised, it is zero point zero eight, next to nothing."),
     ("value", "d2",
-     "Of the 339 companies selling a top-2,000 project, 37, about one in nine, ever had a disclosed value of a "
-     "billion dollars or more. 38 were acquired, only 8 with a disclosed or reported price, the largest NVIDIA's "
-     "12.9 billion dollars for Hugging Face, which is under review. 9 shut down, and shutdowns are probably "
-     "undercounted.",
-     "Of the three hundred thirty-nine companies selling a top two thousand project, thirty-seven, about one in "
-     "nine, ever had a disclosed value of a billion dollars or more. Thirty-eight were acquired, only eight with a "
-     "disclosed or reported price, the largest Nvidia's twelve point nine billion dollars for Hugging Face, which is "
-     "under review. Nine shut down, and shutdowns are probably undercounted."),
+     "Of the 339 companies selling one of these projects, 37, about one in nine, were ever valued at a billion "
+     "dollars or more. That is more often than for startups in general, and far less often than the famous examples "
+     "suggest. 38 were bought, only 8 at a price made public, and 9 shut down, probably an undercount.",
+     "Of the three hundred thirty-nine companies selling one of these projects, thirty-seven, about one in nine, were "
+     "ever valued at a billion dollars or more. That is more often than for startups in general, and far less often "
+     "than the famous examples suggest. Thirty-eight were bought, only eight at a price made public, and nine shut "
+     "down, probably an undercount."),
+    ("value", "d3",
+     "What it means: an investor can't judge an open-source company by its popularity. What counts is what it "
+     "sells.", None),
 
     ("science", "e1",
-     "In the 22 science topics, private capital is thin: only 8 of the 55 companies that sell a science project have "
-     "raised 10 million dollars or more. Opentrons, with a reported 1.8 billion dollar mark, is the lab-automation "
-     "one.",
-     "In the twenty-two science topics, private capital is thin: only eight of the fifty-five companies that sell a "
-     "science project have raised ten million dollars or more. Opentrons, with a reported one point eight billion "
-     "dollar mark, is the lab-automation one."),
+     "In the 22 science topics on GitHub, private money is thin: only 8 of the 55 companies that sell a science "
+     "project have raised 10 million dollars or more. Opentrons, the lab-robot maker, is the lab-automation one.",
+     "In the twenty-two science topics on GitHub, private money is thin: only eight of the fifty-five companies that "
+     "sell a science project have raised ten million dollars or more. Opentrons, the lab-robot maker, is the "
+     "lab-automation one."),
     ("science", "e2",
-     "And the commons runs on small budgets. The median US nonprofit that owns a popular project took in 2.45 "
-     "million dollars in its latest year. The Linux Foundation, at 221 million, has 59 percent of the group's money. "
-     "Community projects on Open Collective have a median budget of 2,125 dollars a year.",
-     "And the commons runs on small budgets. The median U S nonprofit that owns a popular project took in two point "
-     "four five million dollars in its latest year. The Linux Foundation, at two hundred twenty-one million, has "
-     "fifty-nine percent of the group's money. Community projects on Open Collective have a median budget of two "
-     "thousand one hundred twenty-five dollars a year."),
+     "And the shared projects everyone relies on run on small budgets. The typical US nonprofit that owns a popular "
+     "project took in 2.45 million dollars in its latest year. The Linux Foundation, at 221 million, has 59 percent "
+     "of the group's money. Community projects on Open Collective, a donations site, have a median budget of 2,125 "
+     "dollars a year.",
+     "And the shared projects everyone relies on run on small budgets. The typical U S nonprofit that owns a popular "
+     "project took in two point four five million dollars in its latest year. The Linux Foundation, at two hundred "
+     "twenty-one million, has fifty-nine percent of the group's money. Community projects on Open Collective, a "
+     "donations site, have a median budget of two thousand one hundred twenty-five dollars a year."),
+    ("science", "e3",
+     "What it means: an open science project should plan on grants first, and the open tools a lab depends on can "
+     "shrink or disappear.", None),
 
     ("funders", "f1",
-     "Part three listed who funds open-source-minded ventures. Of 641 hand-researched ventures, 455 disclosed outside "
-     "money, from 1,654 named funders. 1,241 of those funders backed just one.",
-     "Part three listed who funds open-source-minded ventures. Of six hundred forty-one hand-researched ventures, "
+     "Part three listed who funds open-source-minded ventures. Of 641 ventures researched by hand, 455 disclosed "
+     "outside money, from 1,654 named funders. 1,241 of those funders backed just one.",
+     "Part three listed who funds open-source-minded ventures. Of six hundred forty-one ventures researched by hand, "
      "four hundred fifty-five disclosed outside money, from one thousand six hundred fifty-four named funders. One "
      "thousand two hundred forty-one of those funders backed just one."),
     ("funders", "f2",
-     "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and "
-     "cloud companies close behind. Funds dedicated to open source are rare and small: OSS Capital backed 15 of these "
-     "ventures.",
-     "The most frequent backers are generalists: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with chip and "
-     "cloud companies close behind. Funds dedicated to open source are rare and small: O S S Capital backed fifteen "
-     "of these ventures."),
+     "The most frequent backers are general venture firms: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with "
+     "chip and cloud companies close behind. Funds devoted to open source are rare and small: OSS Capital backed 15 "
+     "of these ventures.",
+     "The most frequent backers are general venture firms: Y Combinator, Accel, Andreessen Horowitz and Sequoia, with "
+     "chip and cloud companies close behind. Funds devoted to open source are rare and small: O S S Capital backed "
+     "fifteen of these ventures."),
     ("funders", "f3",
-     "For DAL and the SDL kit, the nearest money is public and philanthropic: NSF's 380 million dollar Programmable "
-     "Cloud Laboratories test bed, Sloan's 2026 grants for open lab tools, and Tool Foundry's 50,000 dollar awards.",
-     "For DAL and the S D L kit, the nearest money is public and philanthropic: N S F's three hundred eighty million "
-     "dollar Programmable Cloud Laboratories test bed, Sloan's twenty twenty-six grants for open lab tools, and Tool "
-     "Foundry's fifty thousand dollar awards."),
+     "For an open, automated lab like DAL, the nearest money is public and philanthropic: NSF's 380 million dollar "
+     "program for programmable cloud labs, Sloan's 2026 grants for open lab tools, and Tool Foundry's 50,000 dollar "
+     "awards.",
+     "For an open, automated lab like DAL, the nearest money is public and philanthropic: N S F's three hundred "
+     "eighty million dollar program for programmable cloud labs, Sloan's twenty twenty-six grants for open lab tools, "
+     "and Tool Foundry's fifty thousand dollar awards."),
+    ("funders", "f4",
+     "What it means: an open venture should look first to grants, and to the general investors who already back "
+     "open-source companies. Few private funders have backed more than two open hardware or science ventures.", None),
 
     ("opendata", "g1",
-     "Part four looked through the lens of data. Data behaves differently from code: once released, it can't be sold "
-     "again, and it is what AI models are made from.", None),
+     "Part four looks at data. Data is different from code: once it is released, it can't be sold again, and it is "
+     "what AI models are made from.", None),
     ("opendata", "g2",
-     "On the thousand most-liked Hugging Face datasets, companies that sell data hold just 9.9 percent of the likes "
-     "that companies hold. For software, it was 59.5. NVIDIA alone holds more likes than all 27 data sellers "
-     "together.",
-     "On the thousand most-liked Hugging Face datasets, companies that sell data hold just nine point nine percent of "
-     "the likes that companies hold. For software, it was fifty-nine point five. NVIDIA alone holds more likes than "
-     "all twenty-seven data sellers together."),
+     "On Hugging Face, the main site for sharing AI datasets, companies that sell data hold just 9.9 percent of the "
+     "likes that companies hold on the thousand most-liked datasets. For software, it was 59.5. NVIDIA alone holds "
+     "more likes than all 27 data sellers together.",
+     "On Hugging Face, the main site for sharing AI datasets, companies that sell data hold just nine point nine "
+     "percent of the likes that companies hold on the thousand most-liked datasets. For software, it was fifty-nine "
+     "point five. NVIDIA alone holds more likes than all twenty-seven data sellers together."),
     ("opendata", "g3",
-     "Open data is a complement: it is given away by companies whose chips, clouds or models it helps sell.", None),
+     "So open data is nearly always given away to sell something else: chips, cloud services or AI models. What it "
+     "means: when you publish data, others with more computing power are likely to build the most valuable things "
+     "from it.", None),
 
     ("models", "h1",
-     "Open data trains the science models. 49 of 55 notable science models with stated training data used open data "
-     "only, such as the Protein Data Bank, UniProt and ERA5. 31 of them came from industry, and industry's releases "
-     "of weights for any use fell from 10 of 17 before 2023 to 1 of 14 since.",
-     "Open data trains the science models. Forty-nine of fifty-five notable science models with stated training data "
-     "used open data only, such as the Protein Data Bank, UniProt and E R A five. Thirty-one of them came from "
-     "industry, and industry's releases of weights for any use fell from ten of seventeen before twenty twenty-three "
+     "Open data trains the science models. 49 of 55 notable AI models for science with stated training data used "
+     "open data only, such as the Protein Data Bank. 31 of them came from companies, and the companies' releases of "
+     "their models for anyone to use fell from 10 of 17 before 2023 to 1 of 14 since.",
+     "Open data trains the science models. Forty-nine of fifty-five notable AI models for science with stated "
+     "training data used open data only, such as the Protein Data Bank. Thirty-one of them came from companies, and "
+     "the companies' releases of their models for anyone to use fell from ten of seventeen before twenty twenty-three "
      "to one of fourteen since."),
     ("models", "h2",
-     "And the open commons is beginning to close to AI crawlers. 21 percent of open science hosts now block an AI "
-     "training crawler, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. Among "
-     "subscription publishers, it is 70 percent.",
-     "And the open commons is beginning to close to AI crawlers. Twenty-one percent of open science hosts now block "
-     "an AI training crawler, against eight percent in mid twenty twenty-three. Pre-print servers went from none of "
-     "eleven to six of eleven. Among subscription publishers, it is seventy percent."),
+     "And open science websites are starting to shut out the bots that collect data for AI. 21 percent of open "
+     "science hosts now block one, against 8 percent in mid-2023. Preprint servers went from none of 11 to 6 of 11. "
+     "Among subscription publishers, it is 70 percent.",
+     "And open science websites are starting to shut out the bots that collect data for AI. Twenty-one percent of "
+     "open science hosts now block one, against eight percent in mid twenty twenty-three. Pre-print servers went "
+     "from none of eleven to six of eleven. Among subscription publishers, it is seventy percent."),
+    ("models", "h3",
+     "What it means: releasing data mostly helps whoever has the computing power to use it, and the open sites a lab "
+     "depends on may start to restrict access. Keep copies of the data you rely on.", None),
 
     ("money", "i1",
-     "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is 4.4 "
-     "percent of revenue, or 1.9 percent against group revenue, and it fell for several of them in 2025 and 2026.",
-     "What does closed data earn from AI? For nine licensors that disclose it, the median AI licensing income is four "
-     "point four percent of revenue, or one point nine percent against group revenue, and it fell for several of "
-     "them in twenty twenty-five and twenty twenty-six."),
+     "Does keeping data closed pay? For nine companies that disclose it, the median income from licensing data to AI "
+     "developers is 4.4 percent of revenue, or 1.9 percent against the whole parent company, and it fell for several "
+     "of them in 2025 and 2026.",
+     "Does keeping data closed pay? For nine companies that disclose it, the median income from licensing data to AI "
+     "developers is four point four percent of revenue, or one point nine percent against the whole parent company, "
+     "and it fell for several of them in twenty twenty-five and twenty twenty-six."),
     ("money", "i2",
-     "Where does AI-for-science capital go? Of 22.1 billion dollars raised by 86 companies, closed-data companies hold "
-     "a third, and companies that say nothing about their data 55 percent, Isomorphic Labs alone 36. None of them "
-     "opens the data its business runs on.",
-     "Where does AI for science capital go? Of twenty-two point one billion dollars raised by eighty-six companies, "
-     "closed-data companies hold a third, and companies that say nothing about their data fifty-five percent, "
-     "Isomorphic Labs alone thirty-six. None of them opens the data its business runs on."),
+     "Where does investment in AI for science go? Of 22.1 billion dollars raised by 86 companies, closed-data "
+     "companies hold a third, and companies that say nothing about their data 55 percent, Isomorphic Labs alone 36. "
+     "None of them opens the data its business runs on.",
+     "Where does investment in AI for science go? Of twenty-two point one billion dollars raised by eighty-six "
+     "companies, closed-data companies hold a third, and companies that say nothing about their data fifty-five "
+     "percent, Isomorphic Labs alone thirty-six. None of them opens the data its business runs on."),
     ("money", "i3",
-     "Open data infrastructure runs on a median budget of 6.2 million dollars a year. Together, the 16 that publish a "
-     "budget spend 427 million, 3.7 percent of the revenue of seven closed scholarly-data businesses.",
-     "Open data infrastructure runs on a median budget of six point two million dollars a year. Together, the sixteen "
-     "that publish a budget spend four hundred twenty-seven million, three point seven percent of the revenue of "
-     "seven closed scholarly-data businesses."),
+     "And open data infrastructure runs on a median budget of 6.2 million dollars a year. Together, the 16 that "
+     "publish a budget spend 427 million, 3.7 percent of the revenue of seven closed scholarly-data businesses.",
+     "And open data infrastructure runs on a median budget of six point two million dollars a year. Together, the "
+     "sixteen that publish a budget spend four hundred twenty-seven million, three point seven percent of the revenue "
+     "of seven closed scholarly-data businesses."),
+    ("money", "i4",
+     "What it means: keeping scientific data closed in the hope of selling it to AI companies is a weak plan. What "
+     "investors pay for is a lab that keeps producing new, reliable data.", None),
 
     ("dal", "j1",
-     "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the "
-     "business, not the openness label. Ask what customers keep paying for once the code, designs and data are "
-     "public.",
-     "What does this mean for DAL, the Digital Alloy Lab? Edison's one-line advice for an investor: underwrite the "
-     "business, not the openness label. Ask what customers keep paying for once the code, designs and data are "
-     "public."),
+     "What does this mean for DAL, the Digital Alloy Lab? Edison's advice to an investor: judge the business, not the "
+     "openness label. Ask what customers will keep paying for once the code, designs and data are public.", None),
     ("dal", "j2",
-     "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the "
-     "data behind each paper with a DOI, and keep bulk process data under a written embargo. Enveda, for example, "
-     "put 1.2 million mass spectra on Zenodo under CC BY while keeping its proprietary spectra.",
-     "One middle course: file before publishing. Open the drivers, methods, interfaces and benchmarks. Publish the "
-     "data behind each paper with a D O I, and keep bulk process data under a written embargo. Enveda, for example, "
-     "put one point two million mass spectra on Zenodo under C C BY while keeping its proprietary spectra."),
+     "One middle course. Open what brings users in and makes results credible: drivers, methods, benchmarks, and the "
+     "data behind each paper, with a DOI, a permanent link for citing it. Then file before publishing anything worth "
+     "patenting, and hold the bulk process data back for a stated period, with the rule written down. Enveda, for "
+     "example, put 1.2 million mass spectra online for anyone to use, while keeping its own.",
+     "One middle course. Open what brings users in and makes results credible: drivers, methods, benchmarks, and the "
+     "data behind each paper, with a D O I, a permanent link for citing it. Then file before publishing anything "
+     "worth patenting, and hold the bulk process data back for a stated period, with the rule written down. Enveda, "
+     "for example, put one point two million mass spectra online for anyone to use, while keeping its own."),
     ("dal", "j3",
-     "The SDL demo kit is a teaching and outreach product, not a venture: its stated margin is 2.24 dollars a kit, "
-     "with 39 kits sold.",
-     "The S D L demo kit is a teaching and outreach product, not a venture: its stated margin is two dollars and "
-     "twenty-four cents a kit, with thirty-nine kits sold."),
+     "And keep copies of the open databases the lab builds on, such as the Materials Project, whose budgets are "
+     "small. For whether DAL could ever become a business, paying customers, results that others can reproduce, and "
+     "patents filed on time matter more than openness.", None),
 
     ("verdicts", "k1",
-     "Across all seventeen tests, seven concerns stand, some only narrowly. Four sit on the line, two were weakened, "
-     "and four are mixed or unresolved.", None),
+     "Across all seventeen tests, seven worries hold up, some only narrowly. Four sit on the line, too close to call. "
+     "Two turned out less serious than feared, and for four the answer is unclear or depends on the business.", None),
     ("verdicts", "k2",
-     "The limits: the samples are small and selected, nothing here is causal, and some classes are judgment calls "
-     "that Edison read differently. Every figure in this video comes from the data in the pull request.", None),
+     "The limits: the samples are small and some were chosen, nothing here shows cause and effect, and some "
+     "classifications are judgment calls that Edison read differently. Every figure in this video comes from the "
+     "data in the pull request.", None),
 ]
 SCENES = ["title", "listings", "shocks", "stars", "value", "science", "funders", "opendata", "models", "money",
           "dal", "verdicts"]
-CHAPTERS = {"title": "What was asked", "listings": "Public listings (H1)", "shocks": "Two shocks (H4, H5)",
-            "stars": "Who owns the stars (H7)", "value": "What popularity is worth (H8, H9)",
-            "science": "Science and the commons (H10, H11)", "funders": "Who funds open-source ventures (part 3)",
-            "opendata": "Closed vs. open data (H12)", "models": "Science models and AI crawlers (H13, H14)",
-            "money": "Money in data (H15-H17)", "dal": "What it means for DAL and the SDL kit",
-            "verdicts": "All 17 verdicts, and the limits"}
+CHAPTERS = {"title": "What was asked, and the short answer", "listings": "Do open-source companies pay off?",
+            "shocks": "What AI and science budgets changed", "stars": "Who owns popular open source",
+            "value": "Does popularity turn into money?", "science": "Science, and the shared projects",
+            "funders": "Who funds open-source ventures", "opendata": "Closed vs. open data",
+            "models": "Science models and AI bots", "money": "Does closed data pay?", "dal": "What it means for DAL",
+            "verdicts": "All 17 answers, and the limits"}
 GIF_SCENES = ["listings", "stars", "opendata", "value", "money", "verdicts"]
 
 # Numbers the narration and charts quote, as they are written there. `facts` recomputes each one.
@@ -307,33 +329,31 @@ PROSE = {
     "380 million": "NSF Programmable Cloud Laboratories test bed, $380M across 20 awardees (funders/FUNDERS.md)",
     "2026": "year", "2025": "year", "2024": "year", "2023": "year", "2022": "year", "2021": "year",
     "50,000": "Tool Foundry awards of $50,000 per team (funders/FUNDERS.md programs table)",
-    "1.2": "Enveda, 1.2 million mass spectra on Zenodo under CC BY (INVESTOR_MEMO.md, DAL section)",
-    "2.24": "SDL-demo kit stated profit $2.24 a kit (INVESTOR_MEMO.md concern 2)",
-    "39": "SDL-demo kit, 39 kits sold (INVESTOR_MEMO.md concern 2)",
+    "1.2": "Enveda, 1.2 million mass spectra on Zenodo under CC BY (INVESTOR_MEMO.md, 'What it means for DAL')",
     "2.2": "Microsoft 2.25M and Alphabet 2.20M stars in Frame A: 'about 2.2M stars each', as in INVESTOR_MEMO.md's H7 row",
     "36": "Isomorphic Labs 36% of H16 capital (closed_vs_open_data/FINDINGS.md; also checked as h16_iso_pct)",
 }
-VERDICTS = [  # (id, concern, verdict class, note) — verdicts as worded in INVESTOR_MEMO.md's results table
-    ("H1", "Open-source origin doesn't earn public investors a premium", "mixed", "Gap, weak support"),
-    ("H2", "Openness doesn't raise value captured per dollar raised", "mixed", "Inconclusive"),
-    ("H3", "Open hardware doesn't reach venture scale", "mixed", "Unresolved"),
-    ("H4", "AI weakens the open-source funnel", "mixed", "Mixed"),
-    ("H5", "Selling to US academic labs is now riskier", "stands", "Stands: volatility"),
-    ("H6", "Disclosure before filing makes a spin-out harder to finance", "stands", "Stands: patents"),
-    ("H7", "Popular open source is paid for by companies that don't sell it", "weakened", "Weakened, not robustly"),
-    ("H8", "Popularity converts poorly into money", "stands", "Stands: ρ = 0.18"),
-    ("H9", "Outcomes are worse than the famous examples", "stands", "Stands by its bar"),
-    ("H10", "Open science attracts little private capital", "line", "On the line"),
-    ("H11", "The commons runs on thin, flat budgets", "stands", "Stands: $2.45M"),
-    ("H12", "Popular open data comes from companies that don't sell data", "stands", "Stands: 9.9%"),
-    ("H13", "Science models: open data, industry, kept closed", "line", "On the line"),
-    ("H14", "The open commons is closing to AI crawlers", "stands", "Stands, narrowly"),
-    ("H15", "Opening data gives up material AI licensing income", "line", "On the line"),
-    ("H16", "AI-for-science capital goes to closed data", "weakened", "Weakened"),
-    ("H17", "Open data infrastructure runs on thin, public budgets", "line", "On the line"),
+VERDICTS = [  # (test, worry, verdict class, short answer) — as in INVESTOR_MEMO.md's results table ("The 17 tests")
+    ("1", "Open-source companies don't pay stock investors more", "mixed", "No reward found"),
+    ("2", "Being open doesn't turn money raised into value", "mixed", "Can't tell"),
+    ("3", "Open-hardware companies never get very big", "mixed", "Can't tell"),
+    ("4", "AI cuts the link between being used and being paid", "mixed", "Depends on business"),
+    ("5", "Selling to US university labs is riskier", "stands", "Yes: less predictable"),
+    ("6", "Publishing first makes a spin-out harder to fund", "stands", "Yes: file first"),
+    ("7", "Popular open source is paid for by companies that don't sell it", "weakened", "Less than feared"),
+    ("8", "Popularity turns into little money", "stands", "Yes: weak link"),
+    ("9", "Outcomes are worse than the famous examples", "stands", "Yes: 1 in 9 hit $1B"),
+    ("10", "Open science attracts little private money", "line", "Too close to call"),
+    ("11", "Shared projects run on small, flat budgets", "stands", "Yes: median $2.45M"),
+    ("12", "Popular open data comes from companies that don't sell data", "stands", "Yes: 9.9%"),
+    ("13", "Science models: open data, made by companies, kept closed", "line", "Too close to call"),
+    ("14", "Open science sites are shutting out AI bots", "stands", "Yes, narrowly"),
+    ("15", "Opening data gives up real AI licensing income", "line", "Too close to call"),
+    ("16", "Investment in AI for science goes to closed data", "weakened", "Less than feared"),
+    ("17", "Open data infrastructure runs on small, public budgets", "line", "Too close to call"),
 ]
-VCLASS = {"stands": ("Concern stands", ORANGE), "line": ("On the line", AQUA), "weakened": ("Weakened", BLUE),
-          "mixed": ("Mixed or unresolved", GRAYFILL)}
+VCLASS = {"stands": ("Yes, it holds up", ORANGE), "line": ("Too close to call", AQUA),
+          "weakened": ("Less than feared", BLUE), "mixed": ("Unclear, or it depends", GRAYFILL)}
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -687,10 +707,10 @@ def s_title(fig, D, C):
     fig_text(fig, 0.07, 0.715, "Open science, from an investor's chair", 54, INK, "bold", a)
     fig_text(fig, 0.07, 0.655, "What someone who pays for open science and open source gets back, and what could "
              "go wrong", 22, INK2, alpha=a)
-    parts = [("Part 1", "Public markets and policy", "H1–H6", "39 listings, US science money,\nAI and the open-source funnel"),
-             ("Part 2", "Who owns popular open source", "H7–H11", "2,930 owners of GitHub's top\nrepositories, and their money"),
-             ("Part 3", "Who funds open-source ventures", "Funders", "1,955 funders, each linked\nto a page that names it"),
-             ("Part 4", "Closed data vs. open data", "H12–H17", "Datasets, science models, crawlers,\nlicensing, capital, budgets")]
+    parts = [("Part 1", "Stock market, AI, budgets", "6 tests", "39 stock-market listings, US science\nmoney, and what AI changed"),
+             ("Part 2", "Who owns popular open source", "5 tests", "2,930 owners of GitHub's most popular\nprojects, and their money"),
+             ("Part 3", "Who funds open-source ventures", "A list", "1,955 funders, each linked\nto a page that names it"),
+             ("Part 4", "Closed data vs. open data", "6 tests", "Datasets, science models, AI bots,\nlicensing, investment, budgets")]
     t2 = C.start("t2")
     cols = [BLUE, ORANGE, AQUA, GREEN]
     for i, (k, name, tests, desc) in enumerate(parts):
@@ -704,19 +724,19 @@ def s_title(fig, D, C):
         fig_text(fig, x + 0.014, 0.455, name, 17, INK, "bold", b)
         fig_text(fig, x + 0.014, 0.395, desc, 15, INK2, alpha=b, va="center", linespacing=1.35)
     b = C.pw("t2", "Edison", 0.6)
-    fig_text(fig, 0.07, 0.275, "17 tests committed before any data was fetched · Edison Scientific's agents re-checked "
-             "samples blind and reviewed the drafts", 16, INK2, alpha=b)
+    fig_text(fig, 0.07, 0.275, "17 tests written down before any data was collected · Edison Scientific's AI agents "
+             "re-checked samples independently and reviewed the drafts", 16, INK2, alpha=b)
     c = C.pl("t3", 0.7)
     if c > 0.001:
         rbox(fig, 0.07, 0.075, 0.866, 0.155, fc="#eaf2fc", alpha=c)
-        fig_text(fig, 0.088, 0.198, "BOTTOM LINE", 14, INK2, "semibold", c)
-        fig_text(fig, 0.088, 0.176, "Openness can create both public and private value. Whether it is investable "
-                 "depends on what the company sells,\nhow it keeps some of the value, the entry price and how much "
-                 "capital it needs.", 18.5, INK, alpha=c, va="top", linespacing=1.45)
+        fig_text(fig, 0.088, 0.198, "THE SHORT ANSWER", 14, INK2, "semibold", c)
+        fig_text(fig, 0.088, 0.176, "Being open is neither a reason to invest nor a reason to stay away. What matters is "
+                 "what the company sells,\nwhether it can keep some of the value it creates, the price paid to get in, "
+                 "and how much money it needs.", 18.5, INK, alpha=c, va="top", linespacing=1.45)
 
 
 def s_listings(fig, D, C):
-    chrome(fig, "Part 1 · Public markets (H1)", "Open-source listings trailed closed peers, but the evidence is weak",
+    chrome(fig, "Part 1 · The stock market", "Open-source companies did worse after listing, but the evidence is weak",
            "Offer prices checked against filings and press releases; Yahoo prices to 2026-11-24. "
            "data/h1_pme_by_company.csv, h1_pme.csv, h1_permutation.csv, h1_vintage.csv", C)
     pme = D["pme"].copy()
@@ -730,10 +750,10 @@ def s_listings(fig, D, C):
     ax.spines["left"].set_visible(False)
     ticks = [0.03, 0.1, 0.3, 1, 3, 10]
     ax.set_xticks(ticks, ["0.03", "0.1", "0.3", "1", "3", "10"])
-    ax.set_xlabel("Value of $1 at the offer price, relative to $1 in QQQ held over the same years (log scale)",
+    ax.set_xlabel("What $1 invested at listing became, relative to $1 in a Nasdaq-100 index fund (log scale)",
                   fontsize=15, labelpad=10)
     ax.axvline(1, color=MUTED, lw=1.2, zorder=1)
-    ax.text(1.05, 1.68, "same as QQQ", fontsize=13.5, color=INK2, va="top")
+    ax.text(1.05, 1.68, "same as the index fund", fontsize=13.5, color=INK2, va="top")
     lx = np.log10(pme.pme_qqq.values)
     rows = np.where(pme.cohort == "open_source", 1.0, 0.0)
     offs = np.zeros(len(pme))
@@ -744,7 +764,7 @@ def s_listings(fig, D, C):
     order = np.argsort(pme.year.values + 0.001 * np.arange(len(pme)), kind="stable")
     s1, e1 = C.start("a1") + 0.3, C.word("a1", "A dollar")
     n = len(pme)
-    peak = C.pw("a2", "Half", 0.5)
+    peak = C.pw("a2", "half of them", 0.5)
     for j, i in enumerate(order):
         tj = s1 + (e1 - s1) * j / n
         pop = C.p(tj, 0.35)
@@ -770,12 +790,11 @@ def s_listings(fig, D, C):
                         ha="center", fontsize=13, color=INK2, alpha=lab,
                         arrowprops=dict(arrowstyle="-", color=MUTED, lw=1, alpha=lab))
     # right column: what the tests say
-    items = [("a2", "every measure", f"Gap in yearly return vs. QQQ: {mn(D['h1_gap_pts'])} points"),
-             ("a2", "p-values", f"Permutation p = {D['h1_p_lo']:.2f} to {D['h1_p_hi']:.2f}, by measure"),
-             ("a2", "Half", f"{D['h1_peak_open']} of {D['h1_n_open']} open-source listings came in 2021–22"),
-             ("a2", "listing-year", f"With listing-year controls: ratio {D['h1_ratio']:.2f}\n(95% CI {D['h1_ratio_lo']:.2f} to "
-                                    f"{D['h1_ratio_hi']:.1f}), so imprecise"),
-             ("a2", "No premium", "No premium shows up;\nno penalty is established")]
+    items = [("a2", "every measure", f"Yearly return, open minus closed:\n{mn(D['h1_gap_pts'])} points (median)"),
+             ("a2", "half of them", f"{D['h1_peak_open']} of {D['h1_n_open']} open-source listings came\nat the 2021–22 "
+                                    "market peak"),
+             ("a2", "could be chance", "The gap could be chance, and it\ndoesn't show that openness caused it"),
+             ("a2", "no sign", "No sign of a reward for being open;\nno proof of a penalty")]
     y = 0.70
     for k, (lid, needle, s) in enumerate(items):
         pr = C.pw(lid, needle, 0.5)
@@ -794,7 +813,7 @@ def s_listings(fig, D, C):
 
 def s_shocks(fig, D, C):
     import pandas as pd
-    chrome(fig, "Part 1 · Two shocks (H4, H5)", "AI drained the attention funnel; science awards fell as budgets held",
+    chrome(fig, "Part 1 · Two changes since 2022", "AI answers the questions; science money held, but awards fell",
            "Stack Exchange API, new questions per month; NSF budget documents, Grant Witness award counts; "
            "data/stackoverflow_monthly_questions.csv, us_science_funding.csv", C)
     so = D["so"]
@@ -832,9 +851,9 @@ def s_shocks(fig, D, C):
     awards = [D["nsf"][y][1] / D["nsf"][2024][1] * 100 for y in yrs]
     bx.set_xlim(2023.8, 2026.25)
     bx.set_ylim(40, 110)
-    bx.set_xticks(yrs, ["FY2024", "FY2025", "FY2026"])
+    bx.set_xticks(yrs, ["2024", "2025", "2026"])
     bx.grid(axis="x", visible=False)
-    bx.set_title("NSF, indexed to FY2024 = 100", loc="left", fontsize=18, weight="semibold", pad=14)
+    bx.set_title("NSF by fiscal year, 2024 = 100", loc="left", fontsize=18, weight="semibold", pad=14)
     s1 = C.start("b2") + 0.3
     for vals, col, lab, needle in ((money, BLUE, f"Budget ${D['nsf_money_26']:.2f}B ({mn(D['nsf_money_chg'])}%)", "flat"),
                                    (awards, ORANGE, f"Awards {int(D['nsf_awards_26']):,} (−{D['nsf_awards_drop']:.0f}%)",
@@ -854,13 +873,13 @@ def s_shocks(fig, D, C):
             bx.text(2026.0, vals[-1] + (5 if col == BLUE else -8), lab, ha="right", fontsize=15, weight="semibold",
                     va="bottom" if col == BLUE else "top")
     nih = C.pw("b2", "Selling", 0.5)
-    fig_text(fig, 0.59, 0.115, f"NIH: budget {mn(D['nih_money_chg'], sign=True)}% in FY2026; competing research "
-             f"grants {mn(D['nih_grants_chg'])}% in FY2025", 15, INK2, alpha=nih)
+    fig_text(fig, 0.59, 0.115, f"NIH: budget {mn(D['nih_money_chg'], sign=True)}% in fiscal 2026; new and renewed "
+             f"research grants {mn(D['nih_grants_chg'])}% in 2025", 15, INK2, alpha=nih)
 
 
 def s_stars(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "Part 2 · Who owns popular open source (H7)",
+    chrome(fig, "Part 2 · Who owns popular open source",
            "Most company-held stars sit with companies that sell the project",
            "GitHub search 2026-11-25, the 2,000 most-starred repositories (software only, by the pre-registered rule); "
            "owners/data/results_summary.json, h7_sensitivity.csv, complement_parents.csv", C)
@@ -923,14 +942,15 @@ def s_stars(fig, D, C):
             fig.add_artist(L([xx, xx], [yy - 0.012, yy + 0.012], transform=fig.transFigure, color=INK, lw=2, alpha=jc))
         fig.add_artist(L([ca, cb], [yy, yy], transform=fig.transFigure, color=INK, lw=6, alpha=jc,
                          solid_capstyle="butt"))
-        fig_text(fig, xb + 0.008, yy, f"judgment calls: {D['h7_jc_lo']:.0f}–{D['h7_jc_hi']:.0f}%   ·   95% CI "
+        fig_text(fig, xb + 0.008, yy, f"judgment calls: {D['h7_jc_lo']:.0f}–{D['h7_jc_hi']:.0f}%   ·   likely range "
                  f"{D['h7_ci_lo']:.0f}–{D['h7_ci_hi']:.0f}% (thick)", 14.5, INK2, alpha=jc, va="center")
     v = C.pw("c3", "weakened", 0.6)
-    fig_text(fig, X0, 0.15, "Verdict: weakened, but not robustly (pre-registered bar: 50%)", 19, INK, "bold", v)
+    fig_text(fig, X0, 0.15, "Short answer: less than feared, but not firmly (the bar, set in advance, was 50%)", 19,
+             INK, "bold", v)
 
 
 def s_value(fig, D, C):
-    chrome(fig, "Part 2 · What popularity is worth (H8, H9)", "Stars don't price a company",
+    chrome(fig, "Part 2 · What popularity is worth", "Stars don't price a company",
            "Companies that sell a top-2,000 project, every figure with a source URL; Edison re-researched 40 blind; "
            "owners/data/results_summary.json, core_financials.csv", C)
     P = D["h8_points"]
@@ -954,9 +974,9 @@ def s_value(fig, D, C):
                        alpha=0.95)
     rq = C.pw("d1", "0.18", 0.6)
     if rq > 0:
-        ax.text(0.03, 0.97, f"Spearman ρ = {D['h8_rho']:.2f}  (n = {D['h8_n']})\nStars vs. capital raised: "
-                f"ρ = {D['h8_rho_raised']:.2f}  (n = {D['h8_n_raised']})", transform=ax.transAxes, va="top",
-                fontsize=16, weight="semibold", alpha=rq, linespacing=1.4)
+        ax.text(0.03, 0.97, f"Rank correlation {D['h8_rho']:.2f}  (1 would be a perfect match)\nStars vs. money "
+                f"raised: {D['h8_rho_raised']:.2f}", transform=ax.transAxes, va="top", fontsize=16, weight="semibold",
+                alpha=rq, linespacing=1.4)
         top = P.sort_values("latest_value_usd").tail(3)
         for _, r in top.iterrows():
             ax.annotate(str(r.entity).replace(" Inc.", ""), (r.org_stars, r.latest_value_usd), xytext=(9, 7),
@@ -982,11 +1002,11 @@ def s_value(fig, D, C):
             if q > 0.95:
                 bx.text(v + 4, k, f"{v}", va="center", fontsize=15.5, weight="semibold")
     b1 = C.pw("d2", "37", 0.6)
-    fig_text(fig, 0.62, 0.715, f"{D['h9_1b']} of {D['h9_n']} ({D['h9_1b_pct']:.0f}%) ever had a disclosed value of "
+    fig_text(fig, 0.62, 0.715, f"{D['h9_1b']} of {D['h9_n']} ({D['h9_1b_pct']:.0f}%) were ever valued at "
              f"$1B or more", 17, INK, "bold", b1)
     b2 = C.pw("d2", "only 8", 0.6)
     fig_text(fig, 0.62, 0.685, f"{D['h9_priced']} of {D['h9_acq']} acquisitions had a disclosed or reported price;\n"
-             f"largest: NVIDIA–Hugging Face, ${D['hf_exit']:.1f}B (under DOJ review)", 15, INK2, alpha=b2, va="top",
+             f"largest: NVIDIA–Hugging Face, ${D['hf_exit']:.1f}B (under antitrust review)", 15, INK2, alpha=b2, va="top",
              linespacing=1.35)
     b3 = C.pw("d2", "probably", 0.6)
     fig_text(fig, 0.62, 0.085, "Shutdowns are probably undercounted; the $1B count is a floor", 15, INK2, alpha=b3)
@@ -994,8 +1014,8 @@ def s_value(fig, D, C):
 
 def s_science(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "Part 2 · Science and the commons (H10, H11)",
-           "Science is thinly capitalized; the commons runs on small budgets",
+    chrome(fig, "Part 2 · Science, and the shared projects",
+           "Little private money for science; small budgets for shared projects",
            "Top 100 repos in each of 22 science topics; Form 990s via ProPublica; Open Collective. "
            "owners/data/results_summary.json, h11_nonprofits.csv", C)
     fig_text(fig, 0.07, 0.725, f"Companies selling a science-topic project: {D['h10_10m']} of {D['h10_n']} raised "
@@ -1019,7 +1039,7 @@ def s_science(fig, D, C):
     fig_text(fig, 0.07, 0.315, "Raised $10M or more: " + ", ".join(nm[:4]) + ",\n" + ", ".join(nm[4:]), 15, INK2,
              alpha=nq, va="top", linespacing=1.35)
     oq = C.pw("e1", "Opentrons", 0.6)
-    fig_text(fig, 0.07, 0.205, f"Opentrons: reported ${D['opentrons_mark']:.1f}B mark, the lab-automation precedent",
+    fig_text(fig, 0.07, 0.205, f"Opentrons: valued at a reported ${D['opentrons_mark']:.1f}B, before a lower round",
              16, INK, "semibold", oq)
     # nonprofits
     npf = D["h11_nonprofits"]
@@ -1071,7 +1091,7 @@ def s_science(fig, D, C):
 def s_funders(fig, D, C):
     import matplotlib.patches as mp
     chrome(fig, "Part 3 · Who funds open-source-minded ventures", "A long, flat list, led by generalists",
-           "Funders named in announcements, filings and company pages, one count per venture (groups U1–U3); "
+           "Funders named in announcements, filings and company pages, one count per venture (641 ventures); "
            "funders/data/investor_links.csv, investors.csv, FUNDERS.md", C)
     TYPES = {"venture_firm": ("Venture firm", BLUE), "corporate_venture": ("Corporate", ORANGE),
              "company": ("Corporate", ORANGE), "accelerator": ("Accelerator", AQUA),
@@ -1115,7 +1135,7 @@ def s_funders(fig, D, C):
             fig.patches.append(mp.Rectangle((0.20 + i * 0.085, 0.775), 0.01, 0.018, transform=fig.transFigure, fc=col,
                                             ec="none", alpha=lq))
             fig_text(fig, 0.214 + i * 0.085, 0.784, lab, 13.5, INK2, alpha=lq, va="center")
-    fig_text(fig, 0.20, 0.083, "Ventures backed, U1–U3", 14, INK2, alpha=C.p(t0, 0.5))
+    fig_text(fig, 0.20, 0.083, "Ventures backed, of the 641", 14, INK2, alpha=C.p(t0, 0.5))
     # tiles
     tiles = [("f1", "641", f"{D['fund_ventures']:,}", "ventures researched by hand"),
              ("f1", "455", f"{D['fund_with']:,}", "disclosed outside funding"),
@@ -1131,7 +1151,7 @@ def s_funders(fig, D, C):
     dq = C.pl("f3", 0.6)
     if dq > 0:
         rbox(fig, 0.585, 0.085, 0.355, 0.27, fc="#eaf2fc", alpha=dq)
-        fig_text(fig, 0.6, 0.322, "NEAREST MONEY FOR DAL AND THE SDL KIT", 13.5, INK2, "semibold", dq)
+        fig_text(fig, 0.6, 0.322, "NEAREST MONEY FOR AN OPEN, AUTOMATED LAB", 13.5, INK2, "semibold", dq)
         items = [("NSF", "NSF Programmable Cloud Laboratories test bed:\n$380M across 20 awardees (+ up to $20M, Astera)"),
                  ("Sloan", "Sloan 2026 grants: an open liquid handler (Duke),\nopen-source autonomous chemistry"),
                  ("Tool Foundry", "Tool Foundry: $50,000 awards for low-cost science tools")]
@@ -1144,7 +1164,7 @@ def s_funders(fig, D, C):
 
 def s_opendata(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "Part 4 · Closed data vs. open data (H12)", "Open data is a complement, not a product",
+    chrome(fig, "Part 4 · Closed data vs. open data", "Open data is given away to sell something else",
            "Hugging Face Hub, the 1,000 most-liked datasets on 2026-12-02; GitHub, the 2,000 most-starred repositories; "
            "closed_vs_open_data/data/h12_likes_by_class.csv, results_summary.json", C)
     g1 = C.pl("g1", 0.6)
@@ -1190,8 +1210,8 @@ def s_opendata(fig, D, C):
 def s_models(fig, D, C):
     import pandas as pd
     import matplotlib.patches as mp
-    chrome(fig, "Part 4 · Science models and AI crawlers (H13, H14)",
-           "Open data trains science models, and the commons is fraying",
+    chrome(fig, "Part 4 · Science models and AI bots",
+           "Open data trains science models; some open sites now turn AI bots away",
            "Epoch AI's notable models (science domains); robots.txt of 107 science hosts, live and archived; "
            "closed_vs_open_data/data/d_epoch/h13_summary.json, h14_*.csv", C)
     q0 = C.pl("h1", 0.6)
@@ -1199,8 +1219,8 @@ def s_models(fig, D, C):
              "training data\nused open data only", 18, INK, "semibold", q0, linespacing=1.3)
     fig_text(fig, 0.07, 0.672, "e.g. the Protein Data Bank, UniProt, ERA5", 15.5, INK2, alpha=q0)
     q1 = C.pw("h1", "31 of them", 0.6)
-    fig_text(fig, 0.07, 0.605, f"{D['h13_industry']} of those came from industry. Did they release the weights "
-             "for any use?", 16.5, INK, alpha=q1)
+    fig_text(fig, 0.07, 0.605, f"{D['h13_industry']} of those came from companies. Did they release the model "
+             "for anyone to use?", 16.5, INK, alpha=q1)
     rows = [("2016–22", D["h13_pre_n"], D["h13_pre_unres"], "10 of 17"), ("2023–26", D["h13_post_n"],
                                                                           D["h13_post_unres"], "1 of 14")]
     for k, (lab, n, u, needle) in enumerate(rows):
@@ -1218,9 +1238,9 @@ def s_models(fig, D, C):
     lq = C.pw("h1", "10 of 17", 0.5)
     if lq > 0:
         fig.add_artist(mp.Circle((0.077, 0.255), 0.0075, transform=fig.transFigure, fc=BLUE, ec="none", alpha=lq))
-        fig_text(fig, 0.088, 0.255, "weights released for any use", 14.5, INK2, alpha=lq, va="center")
+        fig_text(fig, 0.088, 0.255, "released for anyone to use", 14.5, INK2, alpha=lq, va="center")
         fig.add_artist(mp.Circle((0.077, 0.22), 0.0075, transform=fig.transFigure, fc="#dcdbd7", ec="none", alpha=lq))
-        fig_text(fig, 0.088, 0.22, "restricted, hosted only, or none", 14.5, INK2, alpha=lq, va="center")
+        fig_text(fig, 0.088, 0.22, "restricted, online only, or not released", 14.5, INK2, alpha=lq, va="center")
     # crawler blocking lines
     gp, sg = D["h14_groups"], D["h14_sub"]
     per = ["2023-06", "2024-06", "2025-06", "live"]
@@ -1231,7 +1251,7 @@ def s_models(fig, D, C):
     ax.set_xticks(xs, ["mid-2023", "mid-2024", "mid-2025", "Dec 2026"])
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
     ax.grid(axis="x", visible=False)
-    ax.set_title("Hosts whose robots.txt blocks an AI training crawler", loc="left", fontsize=17.5,
+    ax.set_title("Sites that tell an AI training bot to stay out", loc="left", fontsize=17.5,
                  weight="semibold", pad=14)
     series = [("Subscription publishers", gp[gp.group == "closed"].set_index("period").share, ORANGE, "70 percent"),
               ("Open science hosts", gp[gp.group == "open"].set_index("period").share, BLUE, "21 percent"),
@@ -1255,14 +1275,14 @@ def s_models(fig, D, C):
             dy = {"Subscription publishers": 0.06, "Open science hosts": -0.075, "Preprint servers": 0.02}[lab]
             ax.text(3.08, vals[-1] + dy, end, fontsize=13.5, va="center", ha="left", linespacing=1.25)
     nq = C.pw("h2", "Among", 0.5)
-    fig_text(fig, 0.56, 0.115, f"Same 56 open hosts in both years: +{D['h14_paired_chg']:.1f} points", 14.5, INK2,
+    fig_text(fig, 0.56, 0.115, f"The same 56 open sites, mid-2023 to now: +{D['h14_paired_chg']:.1f} points", 14.5, INK2,
              alpha=nq)
 
 
 def s_money(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "Part 4 · Money in data (H15–H17)",
-           "Closed data earns little from AI; capital goes to companies that make their own",
+    chrome(fig, "Part 4 · Does closed data pay?",
+           "Closed data earns little from AI; investors back companies that make their own",
            "Company filings and reports; 86 AI-for-science companies; budgets of 24 open infrastructures; "
            "closed_vs_open_data/data/results_summary.json, h_budgets.csv", C)
     # H15 dots
@@ -1276,7 +1296,7 @@ def s_money(fig, D, C):
     ax.set_yticks(range(len(picked)), [short.get(n, n) for n, _ in picked], fontsize=14, color=INK)
     ax.grid(axis="y", visible=False)
     ax.spines["left"].set_visible(False)
-    ax.set_title("AI licensing income,\nshare of the licensor's revenue", loc="left", fontsize=16.5,
+    ax.set_title("Income from licensing data to AI,\nshare of each company's revenue", loc="left", fontsize=16.5,
                  weight="semibold", pad=12)
     s0 = C.start("i1") + 0.4
     for k, (n, v) in enumerate(picked):
@@ -1289,11 +1309,11 @@ def s_money(fig, D, C):
         ax.text(D["h15_median"] / 100 + 0.003, -0.55, f"median {D['h15_median']:.1f}%", fontsize=14.5,
                 weight="semibold", alpha=mq)
     gq = C.pw("i1", "1.9", 0.5)
-    fig_text(fig, 0.135, 0.13, f"{D['h15_group']:.1f}% against group revenue;\nfell for several in 2025–26", 14.5, INK2,
+    fig_text(fig, 0.135, 0.13, f"{D['h15_group']:.1f}% against the parent's revenue;\nfell for several in 2025–26", 14.5, INK2,
              alpha=gq, linespacing=1.3)
     # H16 segmented bar
     x0, wid = 0.40, 0.25
-    fig_text(fig, x0, 0.655, f"Capital raised by {D['h16_n']} AI-for-science\ncompanies, by data policy "
+    fig_text(fig, x0, 0.655, f"Money raised by {D['h16_n']} AI-for-science\ncompanies, by what they do with data "
              f"(${D['h16_total']:.1f}B)", 16.5, INK, "semibold", C.pl("i2", 0.5), va="bottom", linespacing=1.25)
     segs = [("Closed data", D["h16_closed_b"], D["h16_closed_pct"], ORANGE),
             ("Partly open", D["h16_partial_b"], 100 - D["h16_closed_pct"] - D["h16_unclear_pct"], AQUA),
@@ -1345,23 +1365,23 @@ def s_money(fig, D, C):
 
 def s_dal(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "What it means for DAL and the SDL kit", "Underwrite the business, not the openness label",
-           "INVESTOR_MEMO.md: what would make an open physical-science company investable; DAL and the SDL kit through "
-           "each investor's eyes", C, sub="Edison's one-line takeaway for an investor, after reviewing the memo")
+    chrome(fig, "What it means for DAL", "Judge the business, not the openness label",
+           "INVESTOR_MEMO.md: what would make an open physical-science company investable; what it means for DAL", C,
+           sub="Edison's advice to an investor, in plain words")
     q = C.pw("j1", "Ask what", 0.6)
-    fig_text(fig, 0.045, 0.745, "The diligence question: what do customers keep paying for once the code, designs "
+    fig_text(fig, 0.045, 0.745, "The question to ask: what will customers keep paying for once the code, designs "
              "and data are public?", 19, INK, "semibold", q)
     cols = [("Open", "to bring users in and make results credible", BLUE,
-             [("drivers", "Drivers and interfaces"), ("methods", "Methods and provenance, failed runs included"),
+             [("drivers", "Instrument drivers and interfaces"), ("methods", "Methods and records, failed runs included"),
               ("benchmarks", "Benchmarks and validation sets"), ("DOI", "The data behind each paper, with a DOI")]),
-            ("File first", "provisional patents before any enabling disclosure", AQUA,
-             [("file before", "Compositions with a plausible licensee"), ("file before", "Process windows")]),
-            ("Keep, or embargo in writing", "for a stated period", ORANGE,
-             [("embargo", "Bulk process data"), ("embargo", "Operating know-how")])]
+            ("File first", "patent applications before publishing details", AQUA,
+             [("file before", "Alloys someone might license"), ("file before", "Process settings")]),
+            ("Hold back, in writing", "for a stated period", ORANGE,
+             [("hold", "Bulk process data"), ("hold", "Operating know-how")])]
     for i, (head, sub, col, items) in enumerate(cols):
         x = 0.045 + i * 0.31
         first = items[0][0]
-        hq = C.pw("j2", "file before" if head == "File first" else ("embargo" if head.startswith("Keep") else "Open"),
+        hq = C.pw("j2", "file before" if head == "File first" else ("hold" if head.startswith("Hold") else "Open"),
                   0.5, off=-0.2)
         rbox(fig, x, 0.30, 0.29, 0.39, alpha=hq)
         if hq > 0:
@@ -1377,22 +1397,22 @@ def s_dal(fig, D, C):
     eq = C.pw("j2", "Enveda", 0.6)
     if eq > 0:
         rbox(fig, 0.045, 0.165, 0.585, 0.1, fc="#eaf2fc", alpha=eq)
-        fig_text(fig, 0.06, 0.225, "Example: Enveda put 1.2 million curated mass spectra on Zenodo under CC BY and",
+        fig_text(fig, 0.06, 0.225, "Example: Enveda put 1.2 million curated mass spectra on Zenodo under an open",
                  15.5, INK, alpha=eq)
-        fig_text(fig, 0.06, 0.19, "kept its proprietary spectra. Radical AI released an open benchmark, kept its core "
+        fig_text(fig, 0.06, 0.19, "licence and kept its own. Radical AI released an open benchmark and kept its core "
                  "data.", 15.5, INK, alpha=eq)
     kq = C.pl("j3", 0.6)
     if kq > 0:
         rbox(fig, 0.65, 0.165, 0.305, 0.1, fc=CARD, alpha=kq)
-        fig_text(fig, 0.664, 0.225, "SDL demo kit: outreach, not a venture", 15.5, INK, "semibold", kq)
-        fig_text(fig, 0.664, 0.19, "$2.24 stated margin a kit; 39 kits sold", 15.5, INK2, alpha=kq)
+        fig_text(fig, 0.664, 0.225, "Keep copies of open databases", 15.5, INK, "semibold", kq)
+        fig_text(fig, 0.664, 0.19, "such as the Materials Project and OQMD", 15.5, INK2, alpha=kq)
 
 
 def s_verdicts(fig, D, C):
     import matplotlib.patches as mp
-    chrome(fig, "All 17 pre-registered tests", "Seven concerns stand, four on the line, two weakened, four mixed",
-           "Verdicts as worded in INVESTOR_MEMO.md's results table; tests committed in 80a45f4 (H1–H6), 608d7c2 "
-           "(H7–H11) and 451c55e (H12–H17)", C)
+    chrome(fig, "All 17 tests, in plain words", "Seven worries hold up, four are too close to call, two less than "
+           "feared, four unclear", "Short answers as in INVESTOR_MEMO.md's results table; tests written down before the "
+           "data in 80a45f4 (1–6), 608d7c2 (7–11) and 451c55e (12–17)", C)
     rows = [VERDICTS[0:6], VERDICTS[6:11], VERDICTS[11:17]]
     rowlab = ["Part 1", "Part 2", "Part 4"]
     s0 = C.start("k1") - 0.2
@@ -1422,8 +1442,8 @@ def s_verdicts(fig, D, C):
     swatch_row(fig, [(f"{VCLASS[c][0]}: {counts[c]}", VCLASS[c][1]) for c in ("stands", "line", "weakened", "mixed")],
                0.105, 0.168, 16.5, tq, kind="dot", gap=0.04, weight="semibold", color=INK)
     lq = C.pl("k2", 0.6)
-    fig_text(fig, 0.105, 0.105, "Limits: small, selected samples · nothing causal · some classes are judgment calls "
-             "Edison read differently · shutdowns undercounted", 15, INK2, alpha=lq)
+    fig_text(fig, 0.105, 0.105, "Limits: small samples, some of them chosen · what happened, not why · some judgment "
+             "calls that Edison read differently · shutdowns undercounted", 15, INK2, alpha=lq)
 
 
 SCENE_FN = {"title": s_title, "listings": s_listings, "shocks": s_shocks, "stars": s_stars, "value": s_value,
@@ -1844,7 +1864,7 @@ def cmd_sheet():
     print("poster.png, contact_sheet.png")
 
 
-YT_TITLE = "Open science from an investor's chair: what 17 pre-registered tests found"
+YT_TITLE = "Open science from an investor's chair, in plain terms: what 17 tests found"
 YT_TAGS = ["open science", "open source", "open data", "venture capital", "investing", "AI for science",
            "self-driving labs", "BYU Vertical Cloud Lab"]
 
@@ -1856,20 +1876,22 @@ def cmd_meta():
     rec = json.load(open(os.path.join(HERE, "investor_readout.json")))
     chap = "\n".join(f"{c['ts']} {c['title']}" for c in rec["chapters"])
     base = f"https://github.com/vertical-cloud-lab/byu-vcl/blob/{sha}/outputs/issue-380-open-science-ai/investor"
-    desc = f"""A narrated readout of the BYU Vertical Cloud Lab's investor's-eye review of open science and open source (issue 380, round 2): what someone who pays for openness gets back, and what could go wrong. Seventeen tests were written down before any data was fetched, and Edison Scientific's AI agents re-checked samples of the work blind and reviewed the drafts.
+    desc = f"""A plain-language readout of the BYU Vertical Cloud Lab's review of open science and open source from the chair of someone who pays for them: an investor, a funder or a company (issue 380, round 2). What do they get back, and what could go wrong? Seventeen tests were written down before any data was collected, and Edison Scientific's AI agents re-checked samples of the work independently and reviewed the drafts.
 
-Bottom line: openness can create both public and private value. Whether it is investable depends on what the company sells, how it keeps some of the value, the entry price, and how much capital it needs.
+The short answer: being open is neither a reason to invest nor a reason to stay away. What matters is what the company sells, whether it can keep some of the value it creates, the price paid to get in, and how much money it needs.
 
 Chapters
 {chap}
 
 What it covers
-- Part 1: 39 software listings of 2014-22, US science funding, and AI's effect on the open-source funnel (H1-H6).
-- Part 2: who owns GitHub's 2,000 most-starred repositories, and what the companies that sell an open project raised, were worth and became (H7-H11).
+- Part 1: how 39 software companies that listed on the stock market in 2014-22 did, US science funding, and what AI changed.
+- Part 2: who owns GitHub's 2,000 most-starred projects, and what the companies that sell an open project raised, were worth and became.
 - Part 3: who funds open-source-minded ventures. The full list has 1,955 funders of 739 ventures, each linked to a page that names it.
-- Part 4: closed vs. open data: Hugging Face datasets, science models, AI crawlers, licensing income, capital and budgets (H12-H17).
+- Part 4: closed vs. open data: datasets, AI models for science, AI bots, income from licensing data, investment and budgets.
 
-Before the video is built, every number on screen and in the narration is recomputed from the data files in the pull request, or else matched to a sentence of the memo that it quotes. The samples are small and selected, nothing here is causal, and some classes are judgment calls that the independent reviewer read differently. The memo lists every limit.
+Before the video is built, every number on screen and in the narration is recomputed from the data files in the pull request, or else matched to a sentence of the memo that it quotes. The samples are small and some were chosen, nothing here shows cause and effect, and some classifications are judgment calls that the independent reviewer read differently. The memo lists every limit.
+
+This is a plainer version of an earlier, more technical readout of the same review.
 
 Memo: {base}/INVESTOR_MEMO.md
 Pull request (data, code, Edison's reviews): https://github.com/vertical-cloud-lab/byu-vcl/pull/386
@@ -1883,7 +1905,8 @@ The voice is synthetic: Kokoro v1.0 (open weights), stock voice af_heart. Nobody
 
 
 def cmd_upload():
-    """Upload with the lab's upload-only token, public (the lab's default, youtube/README.md); record the result."""
+    """Upload with the lab's upload-only token, public (the lab's default, youtube/README.md); record the result.
+    The first version's record is kept in youtube_v1.json."""
     sys.path.insert(0, os.path.join(INV, "..", "..", "..", "youtube"))
     from yt_service import upload_video, with_triggering_link
     desc = open(os.path.join(HERE, "youtube_description.txt")).read().strip()
