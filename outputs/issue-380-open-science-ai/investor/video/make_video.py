@@ -873,8 +873,8 @@ def s_shocks(fig, D, C):
             bx.text(2026.0, vals[-1] + (5 if col == BLUE else -8), lab, ha="right", fontsize=15, weight="semibold",
                     va="bottom" if col == BLUE else "top")
     nih = C.pw("b2", "Selling", 0.5)
-    fig_text(fig, 0.59, 0.115, f"NIH: budget {mn(D['nih_money_chg'], sign=True)}% in fiscal 2026; new and renewed "
-             f"research grants {mn(D['nih_grants_chg'])}% in 2025", 15, INK2, alpha=nih)
+    fig_text(fig, 0.59, 0.115, f"NIH: budget {mn(D['nih_money_chg'], sign=True)}% in 2026; new and renewed grants "
+             f"{mn(D['nih_grants_chg'])}% in 2025", 15, INK2, alpha=nih)
 
 
 def s_stars(fig, D, C):
@@ -1432,7 +1432,7 @@ def s_verdicts(fig, D, C):
                 continue
             fig.patches.append(mp.Rectangle((x, y), 0.005, ch, transform=fig.transFigure, fc=col, ec="none", alpha=q))
             fig_text(fig, x + 0.013, y + ch - 0.032, hid, 16, INK, "bold", q)
-            fig_text(fig, x + 0.013, y + ch - 0.045, wrap(concern, 27), 12.5, INK2, alpha=q, va="top",
+            fig_text(fig, x + 0.013, y + ch - 0.045, wrap(concern, 24), 12.5, INK2, alpha=q, va="top",
                      linespacing=1.2)
             fig.add_artist(mp.Circle((x + 0.018, y + 0.026), 0.0055, transform=fig.transFigure, fc=col, ec="none",
                                      alpha=q))
@@ -1605,17 +1605,20 @@ def mix_audio(tl, total):
     meter = pyln.Meter(OUT_SR)
     before = meter.integrated_loudness(mix)
     mix = pyln.normalize.loudness(mix, before, TARGET_LUFS)
-    # At -16 LUFS a few consonant transients (0.04% of samples) reach about +6 dBFS. Scaling the whole mix to keep
-    # them under -1.5 dBFS left it at -23.9 LUFS, so a look-ahead limiter takes just those peaks down instead.
+    # At -16 LUFS a few consonant transients reach above 0 dBFS (in the first version, 0.04% of samples, up to about
+    # +6 dBFS). Scaling the whole mix to keep them under -1.5 dBFS left it at -23.9 LUFS, so a look-ahead limiter
+    # takes just those peaks down instead. How many samples it acts on is measured and recorded below.
     raw = os.path.join(WORK, "narration_mix_float.wav")
     sf.write(raw, mix.astype(np.float32), OUT_SR, subtype="FLOAT")
     path = os.path.join(WORK, "narration_mix.wav")
     lim = 10 ** (-1.5 / 20)
+    over = float(np.mean(np.abs(mix) > lim)) * 100
+    peak_in = 20 * np.log10(np.max(np.abs(mix)) + 1e-12)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
                     f"alimiter=limit={lim:.4f}:attack=5:release=50:level=0", "-c:a", "pcm_s16le", path], check=True)
     out, _ = sf.read(path, dtype="float32")
     after = meter.integrated_loudness(out)
-    return path, before, after, 20 * np.log10(np.max(np.abs(out)) + 1e-12)
+    return path, before, after, 20 * np.log10(np.max(np.abs(out)) + 1e-12), over, peak_in
 
 
 def fmt_ts(t, srt=False):
@@ -1654,7 +1657,7 @@ def cmd_video():
     silent = os.path.join(WORK, "silent.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                     silent], check=True)
-    wav, before, after, peak = mix_audio(tl, total)
+    wav, before, after, peak, over, peak_in = mix_audio(tl, total)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(OUT_SR), "-movflags", "+faststart",
                     "-shortest", OUT_MP4], check=True)
@@ -1671,7 +1674,9 @@ def cmd_video():
     open(os.path.join(HERE, "investor_readout.srt"), "w").write("\n".join(srt))
     rec = {"file": os.path.basename(OUT_MP4), "seconds": round(total, 2), "fps": FPS, "size": "1920x1080",
            "voice": f"Kokoro v1.0 {VOICE}, speed {SPEED}", "loudness_lufs_before_normalising": round(before, 1),
-           "loudness_lufs": round(after, 1), "peak_dbfs": round(float(peak), 1), "chapters": chapters,
+           "loudness_lufs": round(after, 1), "peak_dbfs": round(float(peak), 1),
+           "limiter": {"limit_dbfs": -1.5, "peak_dbfs_before": round(float(peak_in), 1),
+                       "samples_over_limit_pct": round(over, 3)}, "chapters": chapters,
            "scenes": [{"scene": sc, "start": round(st, 2), "seconds": round(d, 2),
                        "lines": {lid: {"start": round(st + s, 2), "seconds": round(dd, 2)} for lid, (s, dd, _) in
                                  ln.items()}} for sc, st, d, ln in tl]}

@@ -677,14 +677,14 @@ both the funder and a future investor: what is filed before it is published, how
 layers are open.
 
 **What part 4 adds for DAL's data.** DAL's data is the kind that closed AI-for-science companies claim as their
-edge: made by its own automated lab. Licensing it to AI developers is unlikely to bring in much (H15), and opening
-all of it would mostly benefit whoever has the computing power to build models from it (H13). The partly open
+edge: made by its own automated lab. Licensing it to AI developers is unlikely to bring in much (test H15 above), and opening
+all of it would mostly benefit whoever has the computing power to build models from it (test H13). The partly open
 companies show a middle course: publish the data behind each paper, plus benchmarks and validation sets, with a DOI,
 and hold the bulk of the raw process data back for a stated period. Radical AI, the closest comparable, released
 an open benchmark while keeping its core data. Enveda, a closed drug-discovery company, put 1.2 million curated
 mass spectra on Zenodo under an open licence that only asks for credit (CC BY), while keeping its proprietary
 spectra. DAL also builds on open databases, such as the Materials Project and OQMD, whose budgets are small or
-unpublished (H17). Keeping copies of the bulk downloads their licences allow is cheap insurance.
+unpublished (test H17). Keeping copies of the bulk downloads their licences allow is cheap insurance.
 
 ## Edison's review of this memo
 
