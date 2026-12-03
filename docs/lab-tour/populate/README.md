@@ -167,12 +167,14 @@ is now.*
   0.78 m right of the copper drop, counting 8 in block courses (t0349_B). That puts the atomizer's centre at
   x 3.33 m, 1.1 m further along than before 3 December, when it came from the 1 October frame and the 14 ft
   enclosure. The pump box is between it and the cylinders, the floor mat in front of it.
-- **The entrance cartons are beside the door, not in its swing.** t0503_B and t0505_B look along CB158's wall: the
-  small "On Dasher" carton stands 0.2 m past the balance table's end, then the Bambu carton with the ladder leaning
-  on the wall behind it, then the pile, up to an empty coat-hook rail 0.6 m from the entrance wall (t0509_B,
-  t0517_B, t0519_B). In t0497_B–t0501_B the floor in front of the entrance door is bare. The pile now stands at
-  y 7.45–8.8 m, within 0.75 m of CB158's wall, where until 3 December it reached 1.2 m out and 0.3 m from the
-  entrance wall, inside the door's swing.
+- **The entrance cartons are beside the door, not in its swing.** t0503_B and t0505_B look along CB158's wall. From
+  the balance table's end toward the entrance: the small "On Dasher" carton with the brown paper in front of it, the
+  Bambu carton with the ladder leaning on the wall behind it, then open cartons (one with a closed carton tipped
+  into it), up to the black foam boards and an empty coat-hook rail 0.6 m from the entrance wall (t0509_B, t0517_B,
+  t0519_B). In t0497_B–t0501_B the floor in front of the entrance door is bare. The door hinges on CB158's side, so
+  its leaf (1.16 m) sweeps x 3.11–4.27 m, y 8.41–9.57 m. The pile now runs along CB158's wall from y 7.2 to 9.2 m and
+  stays out of that sweep: within 0.5 m of the wall where it passes the door, and out to 0.95 m before it. Until
+  3 December it reached 1.35 m out from the wall and almost to the entrance wall, inside the sweep.
 - **Between the enclosure and door 154-2 there is 0.85 m of block wall** (open question 4): t0209_B, registered to
   door 154-2's frame and jambs (2.9 px), puts the enclosure's face at x 5.15–5.20 m, so the enclosure is 17 ft long,
   not 14. The three disconnect switches hang above two small bins there (t0217, t0229, t0233).

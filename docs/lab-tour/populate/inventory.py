@@ -303,17 +303,23 @@ on(g, bt, -0.4, -0.1, 'Clear bag of parts', kind='bag', opts=dict(w=0.2, d=0.15,
 on(g, bt, 0.1, 0.2, 'Black remote / meter', kind='printedPart', opts=dict(w=0.05, d=0.12, h=0.02, color='#1f2226'), ev='t0529_A')
 on(g, bt, 0.25, -0.2, 'Orange lanyard', kind='tool', opts=dict(kind='marker', color='#e8772e', l=0.12, look='lanyard'), ev='t0529_A')
 add(g, 'Maroon office chair', kind='officeChair', opts=dict(seat='#6e1f2c', back='#6e1f2c'), x=X158 + 0.95, y=6.65, rot=-100, ev='t0505_A, t0529_A')
-# t0503_B-t0505_B look at CB158's wall: the small "On Dasher" carton stands 0.2 m from the balance table's end, the
-# ladder leans on the wall behind the Bambu carton, and the pile runs on toward the entrance to the empty hook rail. In
-# t0497_B-t0501_B the floor in front of the entrance door is clear: the pile is beside the door's swing, not in it.
-# Until 3 December the pile stood 0.9 m nearer the entrance wall and up to 1.2 m out from CB158, inside the door's swing.
+# t0503_B-t0505_B look at CB158's wall: from the balance table's end toward the entrance, the small "On Dasher" carton
+# with the brown paper in front of it, the Bambu carton with the ladder leaning on the wall behind it, then open cartons
+# (one with a closed carton tipped into it) up to the foam boards and the empty hook rail (t0509_B-t0519_B). In
+# t0497_B-t0501_B the floor in front of the entrance door is clear. The door hinges on this side, at x 3.11 m, and its
+# 1.16 m leaf sweeps x 3.11-4.27 m, y 8.41-9.57 m: nothing below stands there. Until 3 December the pile reached 1.35 m
+# out from CB158's wall and almost to the entrance wall, inside that sweep.
 add(g, 'Aluminium step ladder', kind='ladder', opts=dict(h=1.8, w=0.48), x=X158 + 0.12, y=7.93, facing='right', ev='t0505_B, t0509_A, t0517_A')
-for k, (dx, dy, e, w, d, h, op) in enumerate([(0.3, 8.6, 0, 0.5, 0.4, 0.4, True), (0.3, 8.6, 0.4, 0.45, 0.35, 0.3, True), (0.26, 8.18, 0, 0.45, 0.4, 0.45, True), (0.62, 8.2, 0, 0.6, 0.4, 0.35, False), (0.62, 8.2, 0.35, 0.4, 0.3, 0.25, True)]):
-    add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=8 * k - 10, ev='t0497_A, t0501_A, t0505_A')
+for k, (dx, dy, e, w, d, h, op, rot) in enumerate([(0.25, 8.45, 0, 0.5, 0.4, 0.4, True, 86),   # against the wall, the closed one on it
+                                                   (0.74, 8.19, 0.45, 0.45, 0.35, 0.3, True, 0),   # on carton 3
+                                                   (0.74, 8.19, 0, 0.45, 0.4, 0.45, True, 0),      # its far side ends 1.2 m short of the door's hinge line
+                                                   (0.25, 8.44, 0.4, 0.6, 0.4, 0.35, False, 90),
+                                                   (0.34, 8.98, 0, 0.4, 0.3, 0.25, True, 90)]):    # in front of the foam boards
+    add(g, f'Shipping carton {k + 1}', **B(w, d, h, open=op), x=X158 + dx, y=dy, elev=e, rot=rot, ev='t0497_A, t0501_A, t0503_B, t0505_A')
 fx('Whiteboard "Robot Arm Workflow" on CB158, above the balance table', kind='wallBoard', opts=dict(w=1.6, h=1.0), x=X158 + 0.012, y=6.52, elev=1.05, facing='right')
-add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.5, y=7.8, rot=12, ev='t0503_B, t0505_B')
-add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 0.42, y=7.5, ev='t0503_B, t0505_B')
-add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 0.14, y=7.5, rot=-8, ev='t0503_B, t0505_B')
+add(g, 'Bambu Lab printer carton ("Make anything at home")', **B(0.48, 0.45, 0.5, open=True, print='#2a2d31'), x=X158 + 0.6, y=7.73, rot=8, ev='t0503_B, t0505_B')
+add(g, 'Brown packing paper', kind='bag', opts=dict(w=0.35, d=0.3, h=0.25, color='#8a6a48', opacity=1), x=X158 + 0.54, y=7.32, ev='t0503_B, t0505_B')
+add(g, 'Small carton ("On Dasher!")', **B(0.3, 0.22, 0.2), x=X158 + 0.17, y=7.42, rot=-8, ev='t0503_B, t0505_B')
 add(g, 'White 5-gallon jug, red label', kind='jug', opts=dict(w=0.26, d=0.26, h=0.48, body='#f4f4f2', cap='#1f2226', label='#c0262d'), x=4.55, y=L - 0.3, ev='t0497_A, t0501_A, t0525_A')
 add(g, 'Cardboard tube leaning in the corner', kind='tube', opts=dict(l=1.6, d=0.08, lean=0.15), x=2.72, y=L - 0.2, facing='up', ev='t0049_B, t0521_B')
 add(g, 'Cardboard tube leaning in the corner (second)', kind='tube', opts=dict(l=1.45, d=0.07, color='#a87d4e', lean=0.13), x=2.8, y=L - 0.16, facing='up', ev='t0521_B')
