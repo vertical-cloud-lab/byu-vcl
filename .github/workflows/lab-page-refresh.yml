@@ -9,7 +9,7 @@ name: Weekly lab page refresh
 #
 #   refresh  Claude edits the page's data files (docs/lab-page/*.yml, and a
 #            thumbnail if a new talk needs one), runs render.py, and writes
-#            the pull request description. It reads public pages and threads,
+#            the summary. It reads public pages and threads,
 #            so it gets nothing worth hijacking: this job's read-only
 #            GITHUB_TOKEN and one seat token from the same pool as claude.yml.
 #            No tailnet, Pis, MQTT or other secrets.
@@ -191,9 +191,10 @@ jobs:
             (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
             Your instructions are in docs/lab-page/PROMPT.md in this checkout. Read that file first and
-            follow it. Edit only the files it names. Write the pull request description to
-            ${{ runner.temp }}/lab-page/summary.md. A later job, not you, opens the pull request; you
-            can't push, comment or open anything yourself.
+            follow it. Edit only the files it names. Write your summary to
+            ${{ runner.temp }}/lab-page/summary.md. A later job, not you, pushes your changes to a
+            branch and posts the summary on the tracking issue, with a link that opens the pull
+            request; you can't push, comment or open anything yourself.
           claude_args: |
             --model ${{ env.REFRESH_MODEL }}
             --effort ${{ env.REFRESH_EFFORT }}
