@@ -19,8 +19,8 @@ collision-checked (ARM_AUDIT=1; v3_plan for the drives).
      through the furnace's latch spot, to the charge station (places.CHARGE_STOP)
   3  the charge (PR 318's chapter 1, lpbfvid.chargeflow): each of four 5N Al cups goes from the rack onto the
      doser's shuttle, into the draft shield, is dosed with Si by weight and comes back; then each is topped up with
-     AlSi10Mg the same way, plugged at the rack, pressed under vacuum, weighed again and stood in the carrier on arm 1's
-     cabinet, and the die's bore is brushed and vacuumed; the first cup in full, the other three faster
+     AlSi10Mg the same way, plugged at the rack, pressed under vacuum, weighed again and set into the carrier on arm
+     1's cabinet from above, and the die's bore is brushed and vacuumed; the first cup in full, the other three faster
   4  arm 1 backs straight along to the furnace (atom_latch.A_AT)
   5  the furnace (PR 318's chapter 2, lpbfvid.furnace): the draw latch off, the lid up and over by its ball knob, the
      sealing-rod lever's pin out, the lever up, the tong carries the four cups down round the rod into the crucible,
@@ -65,7 +65,12 @@ NOTES = [
     "rack of cups and plugs on a table against the page-top wall between the rePowder and the argon rack.",
     "The charge is PR 318's Al-10Si run, unchanged: four 5N Al cups, each dosed with Si by weight on the doser's pan, "
     "topped up with AlSi10Mg to the plug's line, plugged at the rack and pressed under vacuum to flush, weighed again, "
-    "and stood in the carrier on arm 1's cabinet. The first cup is shown in full, the other three faster.",
+    "and set into the carrier on arm 1's cabinet. The first cup is shown in full, the other three faster.",
+    "The cups go into the carrier from above, gripped by the upper wall off the doser's fork, where PR 318 sets them in "
+    "level: the carrier is beside the arm's base between the left base camera and the tong's holder, and no level way "
+    "into its middle pockets is clear.",
+    "The doorway's strip curtains are left out of the arms' collision audit, as in video 4b: they are vinyl and bend "
+    "round the arm on its MiR250, where they are drawn rigid and swung about their tops.",
     "The falling dose is a thin mesh column with a few grains (chargestation.stream), not points, so it survives the "
     "Unreal cook; the air leaving the die under vacuum is still points.",
     "Arm 1 works the whole charge from one stop (places.CHARGE_STOP), and the furnace from PR 318's latch spot "
@@ -128,6 +133,9 @@ def main():
     st = stage.build(sc, skip_stations=("atomizer", "doser"))
     room = st.room
     sc.frame_hooks.append(room.hook())
+    # for the audit (collide): the doorway's strip curtains are vinyl and bend round what passes (drawn rigid, swung
+    # about their tops), as video4b_print.py has them
+    sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n}
     atom = atomizer.Atomizer(sc, room)
     W = atom.W
     A_AT = furnace.a_at_world()
@@ -276,6 +284,7 @@ def main():
             if i == 0:
                 step(0.6, None, cam=C_STATION, fov=44.0, hold=0.2)
         step(1.0, rb.joint_to(q1=robots.PARK), cam=C_STATION, fov=44.0, hold=0.4)
+        cf.finish()
     else:
         _, c_base, seats = cs.carriers[a1.name]
         for k in range(chargestation.N_CUPS):

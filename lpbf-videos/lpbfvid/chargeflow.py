@@ -30,10 +30,14 @@ import alloy_press as AP          # noqa: E402  (PR 318)
 import animate as A               # noqa: E402
 import carousel as CA             # noqa: E402
 import charge as C                # noqa: E402
+import props as P                 # noqa: E402
 import robot as RB                # noqa: E402
 import vacuum_press as VPm        # noqa: E402
 
 CUP_GRASP = 45.0                  # alloy_charge's
+TOP_G = C.SLUG_L - 11.0           # the TCP of a top-down grip of the cup's upper wall, above its base (the pads on its top
+TOP_UP = 100.0                    # 22 mm, the plug's end inside them); how far above that the grip's moves start
+FINE_DEG = 0.3                    # the joint moves' second check (_joint_fine)
 PLUG_GRASP = 23.5
 GRIP_CUP, GRIP_PLUG = 0.80, 0.87
 OPEN_CUP, OPEN_RACK, OPEN_PLUG = 0.66, 0.75, 0.60
@@ -53,6 +57,50 @@ class ChargeFlow:
         self.ap = approach.Approach(sc, arm.rb)
         self.rack_dir, self.rack_bk = {}, {}
         self.made = 0
+        self._joint0 = self.rb.joint_to
+        self.rb.joint_to = self._joint_fine
+
+    def finish(self):
+        """The arm's own joint_to back (the furnace and the container were audited with it)."""
+        self.rb.joint_to = self._joint0
+
+    def _joint_fine(self, q1=None, Tw=None, check=True):
+        """rb.joint_to, its path checked again at FINE_DEG and, if it grazes anything there, planned again with the
+        planner's own steps that fine. PR 318's planner checks each segment at 1.5 deg of the joint that moves most,
+        which near full reach is 30 mm or more at the fingertips: the audit (every frame) caught a fingertip 6 mm into
+        the rePowder's chamber, and the bore wand 0.3 mm into the press's shuttle, between two of its samples."""
+        import collide
+        rb = self.rb
+        go = self._joint0(q1=q1, Tw=Tw, check=check)
+        if not check:
+            return go
+        path = next((c.cell_contents for c in (go.__closure__ or ()) if isinstance(c.cell_contents, list)), None)
+        if path is None or self._path_clear(path):
+            return go
+        old = collide.STEP_RAD
+        collide.STEP_RAD = math.radians(FINE_DEG)
+        try:
+            go = self._joint0(q1=path[-1], check=True)
+        finally:
+            collide.STEP_RAD = old
+        path = next((c.cell_contents for c in (go.__closure__ or ()) if isinstance(c.cell_contents, list)), None)
+        ok = path is not None and self._path_clear(path)
+        print(f"note: joint move at frame {self.sc.n} planned again at {FINE_DEG} deg: "
+              f"{'clear' if ok else 'still grazes something'}", flush=True)
+        return go
+
+    def _path_clear(self, path):
+        rb = self.rb
+        chk = rb.checker()
+        W = chk.snapshot()
+        step = math.radians(FINE_DEG)
+        for a, b in zip(path[:-1], path[1:]):
+            a, b = np.asarray(a, float), np.asarray(b, float)
+            n = max(1, int(math.ceil(np.abs(b - a).max() / step)))
+            for j in range(1, n + 1):
+                if chk.collisions(a + (b - a) * (j / n), rb.close, W, set(), first=True):
+                    return False
+        return True
 
     # ------------------------------------------------------------------------------------------ cameras (world)
     def rig_w(self, p):
@@ -221,8 +269,15 @@ class ChargeFlow:
         p0 = cs.rack_cup(i) + (0, 0, CUP_GRASP)
         d0 = self.rack_aim(i)
         bk = self.rack_bk[i]
-        step(1.6 * f, both(ap.pre(lvl(p0 - d0 * bk + (0, 0, 30), d0), lvl(p0, d0), OPEN_RACK), rb.grip_to(OPEN_RACK)),
-             hold=H(0.05), cam=self.cam_rack() if detail else None, fov=40.0)
+        cup, plug = f"cup{i}", f"plug{i}"
+        go = self.chain_pre(lvl(p0 - d0 * bk + (0, 0, 30), d0), [
+            (lvl(p0, d0), OPEN_RACK, {cup, plug, "crack"}, None),
+            (lvl(p0 + (0, 0, 30), d0), GRIP_CUP, {cup, plug, "crack"}, ("grasp", cup)),
+            (lvl(p0 - d0 * bk + (0, 0, 30), d0), GRIP_CUP, set(), None)], OPEN_RACK)
+        if go is None:
+            print(f"note: rack cup {i}: no branch with the way in and out clear", flush=True)
+            go = ap.pre(lvl(p0 - d0 * bk + (0, 0, 30), d0), lvl(p0, d0), OPEN_RACK)
+        step(1.6 * f, both(go, rb.grip_to(OPEN_RACK)), hold=H(0.05), cam=self.cam_rack() if detail else None, fov=40.0)
         step(0.8 * f, rb.line_to(lvl(p0, d0)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(GRIP_CUP), hold=H(0.05))
         rb.grasp(f"cup{i}")
@@ -259,8 +314,16 @@ class ChargeFlow:
         bk = self.rack_bk[i]
         c_r = cs.rack_cup(i) + (0, 0, CUP_GRASP)
         self.from_fork(i, f, H, detail)
-        step(1.3 * f, ap.pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), lvl(c_r + (0, 0, 30), d1)), hold=H(0.05),
-             cam=self.cam_rack() if detail else None, fov=40.0)
+        cup, plug = f"cup{i}", f"plug{i}"
+        go = self.chain_pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), [
+            (lvl(c_r + (0, 0, 30), d1), GRIP_CUP, set(), None),
+            (lvl(c_r, d1), GRIP_CUP, {"crack"}, None),
+            (lvl(c_r + (0, 0, 30), d1), OPEN_RACK, {cup, plug, "crack"}, ("release", None)),
+            (lvl(c_r - d1 * bk + (0, 0, 30), d1), OPEN_RACK, set(), None)], GRIP_CUP)
+        if go is None:
+            print(f"note: rack cup {i}: no branch with the way in and out clear", flush=True)
+            go = ap.pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), lvl(c_r + (0, 0, 30), d1))
+        step(1.3 * f, go, hold=H(0.05), cam=self.cam_rack() if detail else None, fov=40.0)
         step(0.7 * f, rb.line_to(lvl(c_r + (0, 0, 30), d1)), hold=H(0.05))
         step(0.5 * f, rb.line_to(lvl(c_r, d1)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(OPEN_RACK), hold=H(0.05))
@@ -311,8 +374,14 @@ class ChargeFlow:
         step(0.6 * f, rb.line_to(dwn(g1 + (0, 0, 105))), hold=H(0.05))
         # ---- the cup onto the press's raised ejector pin; the pin lowers it into F1
         bk = self.rack_bk[i]
-        step(1.2 * f, both(ap.pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), lvl(c_r, d1), OPEN_RACK), rb.grip_to(OPEN_RACK)),
-             hold=H(0.05))
+        go = self.chain_pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), [
+            (lvl(c_r, d1), OPEN_RACK, {f"cup{i}", f"plug{i}", "crack"}, None),
+            (lvl(c_r + (0, 0, 30), d1), GRIP_CUP, {f"cup{i}", f"plug{i}", "crack"}, ("grasp", f"cup{i}")),
+            (lvl(c_r - d1 * bk + (0, 0, 30), d1), GRIP_CUP, set(), None)], OPEN_RACK)
+        if go is None:
+            print(f"note: rack cup {i}: no branch with the way in and out clear", flush=True)
+            go = ap.pre(lvl(c_r - d1 * bk + (0, 0, 30), d1), lvl(c_r, d1), OPEN_RACK)
+        step(1.2 * f, both(go, rb.grip_to(OPEN_RACK)), hold=H(0.05))
         step(0.7 * f, rb.line_to(lvl(c_r, d1)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(GRIP_CUP), hold=H(0.05))
         rb.grasp(f"cup{i}")
@@ -419,8 +488,8 @@ class ChargeFlow:
         self.park(f, H)
         self.reweigh(i, f, H, detail)
         # ---- onto the carrier on arm 1's cabinet
-        self.from_fork(i, f, H, detail)
-        self.to_carrier(i, i, f, H, detail)
+        self.from_fork_top(i, f, H, detail)
+        self.to_carrier_top(i, i, f, H, detail)
         # ---- the die's bore, brushed and vacuumed
         self.clean_die(f, H, detail)
         self.park(f, H)
@@ -443,93 +512,183 @@ class ChargeFlow:
             q = qn
         return path
 
-    def carrier_plans(self, i, k):
-        """Ways to set the held cup i in carrier pocket k, nearest PR 318's direction first: (d, bc, q0), a level
-        direction, how far back the line in starts, and the IK branch to start it in, such that in that one branch the
-        line in 40 mm up, the 40 mm down into the pocket, the fingers opening and the line back out at the grasp height
-        are all clear, the last two with the cup left in the pocket. PR 318's aim() checks the way out with the cup
-        still in the hand, dragged back through the carrier's wall, so beside the base cameras it found no clear
-        direction at all and its fallback put the fingers through the left one."""
+    def chain_pre(self, T_pre, legs, close0):
+        """A joint move to T_pre in an IK branch from which every leg after it is clear in that same branch, or None.
+        ap.pre() checks only the first line on; the line_to()s after it follow whatever branch that leaves the arm in,
+        and from the rack's far end some branches put the forearm or upper arm in the rePowder's HMI on the way down
+        or back. legs: (T_end, close, allow, event): a straight tool line to T_end with the fingers at `close`; the
+        gripper or held part may touch the groups in `allow` (where it does at the leg's ends) at the leg's first two
+        and last two samples; event None, ("grasp", group) or ("release", None) takes effect (as a what-if) before
+        the leg starts. Nearest branch to the arm's present pose first."""
         import collide
-        rb, sc, cs, arm = self.rb, self.sc, self.cs, self.arm
-        c = cs.carrier_seat(arm, k) + (0, 0, CUP_GRASP)
-        cup, plug = f"cup{i}", f"plug{i}"
-        only = {cup, plug, arm.cab}
+        rb, sc = self.rb, self.sc
         chk = rb.checker()
-        W = chk.snapshot()
         inv = np.linalg.inv(sc.world(rb.root))
-        g_held, off = rb.held
-        gm0 = sc.gmat[g_held].copy()
-        pref = -(sc.world(arm.cab)[:2, 1])                    # toward the MiR's -y side, as PR 318's (0, -1)
-        a0 = math.atan2(pref[0], pref[1])
-        angs = sorted(range(-180, 180, 5), key=lambda g: abs((math.radians(g) - a0 + math.pi) % (2 * math.pi) - math.pi))
+        cands = collide.ik_all(rb.model, inv @ T_pre, rb.q)
+        cands.sort(key=lambda q: float(np.abs((np.asarray(q) - rb.q + np.pi) % (2 * np.pi) - np.pi).sum()))
+        for q0 in cands:
+            if chk.collisions(q0, close0, chk.snapshot(), set(), first=True):
+                continue
+            held0 = rb.held
+            saved = {}
+            q, T_prev, ok = q0, T_pre, True
+            try:
+                for T_end, close, allow, event in legs:
+                    if event is not None and event[0] == "grasp":
+                        g = event[1]
+                        saved.setdefault(g, (sc.parent.get(g), sc.gmat[g].copy()))
+                        Wg = sc.world(g)
+                        sc.parent.pop(g, None)
+                        sc.gmat[g] = Wg
+                        rb.held = (g, np.linalg.inv(rb.tcp_world(q)) @ Wg)
+                    elif event is not None and event[0] == "release":
+                        g, off = rb.held
+                        saved.setdefault(g, (sc.parent.get(g), sc.gmat[g].copy()))
+                        sc.gmat[g] = rb.tcp_world(q) @ off
+                        rb.held = None
+                    path = self._track(q, T_prev, T_end, n=12)
+                    if path is None:
+                        ok = False
+                        break
+                    W = chk.snapshot()
+                    pts = [q] + path
+                    for j, x in enumerate(pts):
+                        end = j < 2 or j >= len(pts) - 2
+                        al = (chk.touching(x, close, W) & set(allow)) if end else set()
+                        if chk.collisions(x, close, W, al, first=True):
+                            ok = False
+                            break
+                    if not ok:
+                        break
+                    q, T_prev = path[-1], T_end
+            finally:
+                rb.held = held0
+                for g, (par, gm) in saved.items():
+                    if par is None:
+                        sc.parent.pop(g, None)
+                    else:
+                        sc.parent[g] = par
+                    sc.gmat[g] = gm
+                chk.snapshot()
+            if ok:
+                return rb.joint_to(q1=q0)
+        return None
 
-        def clear(path, close, world, allow=frozenset()):
-            return not any(chk.collisions(q, close, world, set(allow), first=True) for q in path)
-        for bc in (170, 120, 90):
-            for g in angs:
-                a = math.radians(g)
-                d = np.array([math.sin(a), math.cos(a), 0.0])
+    def _tdown(self, p, s):
+        """The tool pointing straight down at p, turned s degrees about the vertical (props.tcp_frame)."""
+        return P.tcp_frame(tuple(float(v) for v in p), (0.0, 0.0, -1.0), float(s))
 
-                def P(back, up):
-                    return lvl(np.asarray(c) - d * back + (0, 0, up), d)
-                for q0 in collide.ik_all(rb.model, inv @ P(bc, 40), rb.q):
-                    if chk.collisions(q0, GRIP_CUP, W, set(), first=True):
+    def top_plans(self, g, cup, plug, fixture, place, n_max=6):
+        """Top-down grips of a cup's upper wall, the TCP at g (TOP_G above the cup's base): [(spin, q0)], q0 the IK
+        branch TOP_UP above g from which the whole sequence is clear in that one branch: the line down, the fingers
+        closing on the cup (place=False, the cup standing in `fixture`) or opening off it (place=True, the cup in the
+        hand going into `fixture`), and the line back up, the cup in the hand where it is held. Nearest the arm's
+        present pose first. The level grip PR 318 set the cups into the carrier with can't do it here: the carrier is
+        on the cabinet top beside the arm's own base, between camera L and the tong's holder, and only one direction
+        into one of its middle two pockets was clear (the furnace's tong reaches all four from above)."""
+        import collide
+        rb, sc = self.rb, self.sc
+        chk = rb.checker()
+        inv = np.linalg.inv(sc.world(rb.root))
+        out = []
+
+        def hit(path, close, W, allow=()):
+            return any(chk.collisions(q, close, W, set(allow), first=True) for q in path)
+        for s in range(0, 360, 15):
+            T_up, T_at = self._tdown(g + (0, 0, TOP_UP), s), self._tdown(g, s)
+            for q0 in collide.ik_all(rb.model, inv @ T_up, rb.q):
+                p_dn = self._track(q0, T_up, T_at, n=10)
+                if p_dn is None:
+                    continue
+                p_up = self._track(p_dn[-1], T_at, T_up, n=10)
+                if p_up is None:
+                    continue
+                W = chk.snapshot()
+                if not place:
+                    if hit([q0], OPEN_CUP, W):
                         continue
-                    p_in = self._track(q0, P(bc, 40), P(0, 40))
-                    if p_in is None or not clear(p_in, GRIP_CUP, W):
+                    al = chk.touching(p_dn[-1], OPEN_CUP, W) & {cup, plug}
+                    if hit(p_dn, OPEN_CUP, W, al) or hit([p_dn[-1]], GRIP_CUP, W, {cup, plug}):
                         continue
-                    p_dn = self._track(p_in[-1], P(0, 40), P(0, 0), n=6)
-                    if p_dn is None:
+                    par0, gm0 = sc.parent.get(cup), sc.gmat[cup].copy()      # what if it were taken: up with it
+                    Wc = sc.world(cup)
+                    sc.parent.pop(cup, None)
+                    sc.gmat[cup] = Wc
+                    rb.held = (cup, np.linalg.inv(rb.tcp_world(p_dn[-1])) @ Wc)
+                    try:
+                        W2 = chk.snapshot()
+                        al2 = chk.touching(p_dn[-1], GRIP_CUP, W2) & {fixture}
+                        bad = hit(p_up[:2], GRIP_CUP, W2, al2) or hit(p_up[2:], GRIP_CUP, W2)
+                    finally:
+                        rb.held = None
+                        if par0 is not None:
+                            sc.parent[cup] = par0
+                        sc.gmat[cup] = gm0
+                        chk.snapshot()
+                else:
+                    if hit([q0], GRIP_CUP, W):
                         continue
-                    if not clear(p_dn, GRIP_CUP, W, chk.touching(p_dn[-1], GRIP_CUP, W) & only):
+                    al = chk.touching(p_dn[-1], GRIP_CUP, W) & {fixture}
+                    if hit(p_dn[:-2], GRIP_CUP, W) or hit(p_dn[-2:], GRIP_CUP, W, al):
                         continue
-                    p_out = self._track(p_dn[-1], P(0, 0), P(bc, 0))
-                    if p_out is None:
-                        continue
-                    # the cup left in the pocket, the hand empty: the fingers open, then the line back out
+                    g_held, off = rb.held                                  # what if it were let go: up without it
+                    gm0 = sc.gmat[g_held].copy()
                     sc.gmat[g_held] = rb.tcp_world(p_dn[-1]) @ off
                     rb.held = None
                     try:
                         W2 = chk.snapshot()
-                        allow = (chk.touching(p_dn[-1], OPEN_CUP, W2) & only) | {cup, plug}
-                        ok = clear([p_dn[-1]], OPEN_CUP, W2, allow) and clear(p_out, OPEN_CUP, W2, allow)
+                        al2 = (chk.touching(p_dn[-1], OPEN_CUP, W2) & {cup, plug, fixture}) | {cup, plug}
+                        bad = hit([p_dn[-1]] + p_up, OPEN_CUP, W2, al2)
                     finally:
                         sc.gmat[g_held] = gm0
                         rb.held = (g_held, off)
                         chk.snapshot()
-                    if ok:
-                        yield d, bc, q0
+                if not bad:
+                    out.append((s, q0))
+                    break
+            if len(out) >= n_max:
+                break
+        out.sort(key=lambda x: float(np.abs((np.asarray(x[1]) - rb.q + np.pi) % (2 * np.pi) - np.pi).sum()))
+        return out
 
-    def to_carrier(self, i, k, f, H, detail):
-        rb, step, ap, cs, arm = self.rb, self.step, self.ap, self.cs, self.arm
-        c = cs.carrier_seat(arm, k) + (0, 0, CUP_GRASP)
+    def top_move(self, g, cup, plug, fixture, place, what):
+        """A planned joint move to TOP_UP above g in the first of top_plans() the planner reaches from here; the spin."""
         import collide
-        plan = None
-        for n_, (d, bc, q0) in enumerate(self.carrier_plans(i, k)):
-            # the first that the joint planner can reach from here (from the doser's fork, the nearest pre-pose for
-            # the last pocket has no path round the arm's own cabinet in 10000 tries)
-            got, _ = collide.plan_joint_move(rb.checker(), rb.q, q0, rb.close, iters=1500, retry=False)
+        rb = self.rb
+        plans = self.top_plans(g, cup, plug, fixture, place)
+        close = GRIP_CUP if place else OPEN_CUP
+        for s, q0 in plans:
+            got, info = collide.plan_joint_move(rb.checker(), rb.q, q0, close, iters=1500, retry=False)
             if got is not None:
-                plan = (d, bc, q0)
-                break
-            if n_ >= 11:
-                break
-        if plan is not None:
-            d, bc, q0 = plan
-            go = rb.joint_to(q1=q0)
-        else:
-            print(f"warning: no clear way to carrier pocket {k} for cup {i}", flush=True)
-            bc = 170
-            d = ap.aim(c, [(bc, 40, GRIP_CUP), (0, 40, GRIP_CUP), (0, 1, GRIP_CUP)], ap.radial(c),
-                       only={f"cup{i}", f"plug{i}", arm.cab})
-            go = ap.pre(lvl(c - d * bc + (0, 0, 40), d), lvl(c + (0, 0, 40), d))
+                return s, rb.joint_to(q1=q0)
+        print(f"warning: no clear top-down way to {what} ({len(plans)} candidate(s), none reached)", flush=True)
+        if plans:
+            return plans[0][0], rb.joint_to(q1=plans[0][1])
+        return 0.0, rb.joint_to(Tw=self._tdown(g + (0, 0, TOP_UP), 0.0))
+
+    def from_fork_top(self, i, f, H, detail):
+        """The cup off the doser's fork at the hand-over, gripped from above by its upper wall, for the carrier."""
+        rb, step, cs = self.rb, self.step, self.cs
+        cup, plug = f"cup{i}", f"plug{i}"
+        g = cs.hand_cup() + (0, 0, TOP_G)
+        s, go = self.top_move(g, cup, plug, self.car.fork_group, False, f"the fork for cup {i}")
+        step(1.3 * f, both(go, rb.grip_to(OPEN_CUP)), hold=H(0.05))
+        step(0.8 * f, rb.line_to(self._tdown(g, s)), hold=H(0.05))
+        step(0.4 * f, rb.grip_to(GRIP_CUP), hold=H(0.05))
+        rb.grasp(cup)
+        step(0.8 * f, rb.line_to(self._tdown(g + (0, 0, TOP_UP), s)), hold=H(0.05))
+
+    def to_carrier_top(self, i, k, f, H, detail):
+        """Cup i into carrier pocket k from above, as the furnace's tong will take it out."""
+        rb, step, cs, arm = self.rb, self.step, self.cs, self.arm
+        cup, plug = f"cup{i}", f"plug{i}"
+        g = cs.carrier_seat(arm, k) + (0, 0, TOP_G)
+        s, go = self.top_move(g, cup, plug, arm.cab, True, f"carrier pocket {k} for cup {i}")
         step(1.6 * f, go, hold=H(0.05), cam=self.cam_carrier() if detail else None, fov=40.0)
-        step(0.7 * f, rb.line_to(lvl(c + (0, 0, 40), d)), hold=H(0.05))
-        step(0.6 * f, rb.line_to(lvl(c, d)), hold=H(0.05))
+        step(0.9 * f, rb.line_to(self._tdown(g, s)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(OPEN_CUP), hold=H(0.05))
         rb.release(arm.cab)
-        step(0.7 * f, rb.line_to(lvl(c - d * bc, d)), hold=H(0.05))
+        step(0.7 * f, rb.line_to(self._tdown(g + (0, 0, TOP_UP), s)), hold=H(0.05))
 
     def clean_die(self, f, H, detail):
         """Round 14: the bore wand from its rest, down the die's bore (shuttle out, pin down), two strokes, back."""
