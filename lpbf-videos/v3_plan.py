@@ -61,6 +61,21 @@ def _layout(out):
         res.append((name, kind, data))
     wall_y = -10.3 * 304.8                             # lpbfvid.stage.BENCH: 2.7 x 0.94 m, 30 mm off that wall
     res.append(("bench (the printer's)", "box", (250.0, 2950.0, wall_y + 30.0, wall_y + 30.0 + 940.0)))
+    if os.environ.get("LPBF_DOSER", "inside") == "inside":     # lpbfvid.places: the charge station inside the enclosure
+        from lpbfvid import places as PL
+        dx, dy = PL.VACUUM_C1[0] - PL.VACUUM_C0[0], PL.VACUUM_C1[1] - PL.VACUUM_C0[1]
+        out2 = []
+        for name, kind, data in res:
+            if name.startswith("station:vacuum"):
+                data = (data[0] + dx, data[1] + dx, data[2] + dy, data[3] + dy)
+            elif name.startswith("station:doser"):          # on the doser's table now: the table's box covers it
+                continue
+            elif name == "prop:5:chair":
+                data = (PL.CHAIR_TO[0], PL.CHAIR_TO[1], data[2])
+            out2.append((name, kind, data))
+        res = out2
+        for key, tb in (("doser table", PL.DOSER_TABLE), ("press table", PL.PRESS_TABLE)):
+            res.append((key, "box", (tb["x0"], tb["x1"], tb["y0"], tb["y1"])))
     return res
 
 

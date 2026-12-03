@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import base, cb154, printer
+from . import base, cb154, places, printer
 from .base import R, T
 
 import os
@@ -49,6 +49,13 @@ FT = cb154.FT
 LAYOUT = os.environ.get("LPBF_LAYOUT", "enclosure")
 if LAYOUT not in ("island", "enclosure"):
     raise SystemExit(f"LPBF_LAYOUT={LAYOUT!r}: island or enclosure")
+# the multi-doser: "inside" the enclosure, on its own table right of the atomizer, with the plug press beside it
+# (Sterling, PR 488, 2026-12-03; lpbfvid/places.py), or "outside" on the prep table, as videos 2 to 4 were first
+# reworked for the enclosure (2026-11-30). Only the "enclosure" layout has it inside.
+DOSER = os.environ.get("LPBF_DOSER", places.LAYOUT_DOSER)
+if DOSER not in ("inside", "outside"):
+    raise SystemExit(f"LPBF_DOSER={DOSER!r}: inside or outside")
+DOSER_INSIDE = LAYOUT == "enclosure" and DOSER == "inside"
 # PR 441 lab.js: { kind: 'labBench', opts: { w: 2.6, d: 1.3, h: 0.91 }, x: F(13.2), y: F(21.6) }
 ISLAND = dict(x=13.2 * FT, y=-21.6 * FT, w=2600.0, d=1300.0, h=910.0)
 ISLAND_EDGE_Y = ISLAND["y"] + ISLAND["d"] / 2            # the island's edge nearest the enclosure
@@ -82,6 +89,14 @@ AISLE_PROPS = {
     # the stool in the corner between the two doorways (it takes 0.22 m of each) goes outside, by the transformer
     "prop:7:stool": ((13.3 * FT, -9.6 * FT), (900.0, -3800.0), 0.0),
 }
+if DOSER_INSIDE:      # the Nilfisk takes the chair's place in the aisle's dead end, and the chair goes outside
+    AISLE_PROPS["prop:5:chair"] = ((12.0 * FT, -8.0 * FT), places.CHAIR_TO, -20.0)
+# PR 441's simple powder doser (station "doser", on the prep table, facing the aisle, +y): with DOSER_INSIDE it stands
+# where the multi-doser does, on the doser's table by the page-right wall, turned to face the room (-x). Videos 4a and
+# 4b leave it out and draw PR 318's multi-doser there instead (lpbfvid.places).
+DOSER_C0 = (2316.48, -2910.84)
+DOSER_AT = T((places.DOSER_XY[0], places.DOSER_XY[1], 0.0)) @ R((0, 0, 1), 90.0) @ T((-DOSER_C0[0], -DOSER_C0[1], 0.0))
+VACUUM_AT = T((places.VACUUM_C1[0] - places.VACUUM_C0[0], places.VACUUM_C1[1] - places.VACUUM_C0[1], 0.0))
 
 if LAYOUT == "enclosure":
     # the printer: turned 180 deg so its front (-Y in its own frame) faces +y, the atomizer; its back (y +300 in
@@ -99,6 +114,20 @@ else:
     PRINTER_AT = T((PRINTER_XY[0], PRINTER_XY[1], ISLAND["h"] + printer.FOOT)) @ R((0, 0, 1), 180.0)
     # where a mobile arm stands to work on the printer's front: its arm side (+y of the MiR) toward the printer
     PRINTER_DOCK = (PRINTER_XY[0], ISLAND_EDGE_Y + 520.0, 180.0)
+
+
+def table_meshes(tb, top_col=(0.95, 0.95, 0.94), leg_col=(0.62, 0.64, 0.67)):
+    """[(mesh, colour)] of a plain table (lpbfvid.places: x0, x1, y0, y1, h, t, leg), world mm: a top, four legs and
+    a low shelf rail."""
+    x0, x1, y0, y1, z1 = tb["x0"], tb["x1"], tb["y0"], tb["y1"], tb["h"]
+    z0, s = z1 - tb["t"], tb["leg"]
+    top = pv.Box((x0, x1, y0, y1, z0, z1)).triangulate()
+    legs = [pv.Box((cx - s / 2, cx + s / 2, cy - s / 2, cy + s / 2, 0.0, z0))
+            for cx in (x0 + 40.0, x1 - 40.0) for cy in (y0 + 40.0, y1 - 40.0)]
+    legs.append(pv.Box((x0 + 40.0, x1 - 40.0, y0 + 25.0, y0 + 55.0, 150.0, 180.0)))
+    legs.append(pv.Box((x0 + 40.0, x1 - 40.0, y1 - 55.0, y1 - 25.0, 150.0, 180.0)))
+    frame = legs[0].merge(legs[1:]).extract_surface(algorithm=None).triangulate()
+    return [(top, top_col), (frame, leg_col)]
 
 
 def bench_meshes():
@@ -132,10 +161,18 @@ class Set:
         self.printer = printer.Printer(sc, "lpbf", at=PRINTER_AT, fasteners=fasteners) if with_printer else None
 
     def station_xy(self, sid):
-        """World (x, y) of one of PR 441's stations in this layout (the prep table's group is moved in "enclosure")."""
+        """World (x, y) of one of PR 441's stations in this layout (the prep table's group is moved in "enclosure", and
+        with DOSER_INSIDE the doser and the Nilfisk vacuum too)."""
         x, y = self.room.station(sid)["xy"]
-        if LAYOUT == "enclosure" and sid in PREP_STATIONS:
-            p = PREP_AT @ np.array([x, y, 0.0, 1.0])
+        M = None
+        if DOSER_INSIDE and sid == "doser":
+            M = DOSER_AT
+        elif DOSER_INSIDE and sid == "vacuum":
+            M = VACUUM_AT
+        elif LAYOUT == "enclosure" and sid in PREP_STATIONS:
+            M = PREP_AT
+        if M is not None:
+            p = M @ np.array([x, y, 0.0, 1.0])
             return (float(p[0]), float(p[1]))
         return (x, y)
 
@@ -151,8 +188,25 @@ class Set:
         for sid in PREP_STATIONS:
             g = f"{room.group}:{sid}"
             if g in sc.gmat:
+                if DOSER_INSIDE and sid == "doser":
+                    sc.gmat[g] = DOSER_AT
+                    self.moved.append((room.stations[sid]["name"], "onto the doser's table, inside the enclosure"))
+                    continue
                 sc.gmat[g] = PREP_AT
                 self.moved.append((room.stations[sid]["name"], "turned round, out of the enclosure"))
+        if DOSER_INSIDE:
+            # the doser's and the press's tables (lpbfvid.places), and the Nilfisk out of the press table's way
+            for key, tb in (("doser table", places.DOSER_TABLE), ("press table", places.PRESS_TABLE)):
+                for k, (mesh, col) in enumerate(table_meshes(tb)):
+                    name = f"{key}/{('top', 'frame')[k]}"
+                    sc.add(name, mesh, col, "charge tables", specular=0.2)
+                    hints[name] = dict(metal=0.0 if k == 0 else 0.6, rough=0.6 if k == 0 else 0.4, emit=0.0,
+                                       mat="table top" if k == 0 else "table frame")
+            sc.parent["charge tables"] = room.group
+            g = f"{room.group}:vacuum"
+            if g in sc.gmat:
+                sc.gmat[g] = VACUUM_AT
+                self.moved.append((room.stations["vacuum"]["name"], "to the aisle's dead end, by the powder cabinet"))
         # the bin beside it is a prop in the room's own group: give it a group that moves
         g = f"{room.group}:moved"
         sc.parent[g] = room.group

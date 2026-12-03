@@ -20,18 +20,21 @@ BYU=https://github.com/vertical-cloud-lab/byu-vcl.git
 DAL=https://github.com/vertical-cloud-lab/digital-alloy-lab.git
 
 # sparse(url, sha, dir-in-repo, clone-dir): a blob-less, sparse clone of one directory at one commit
+# Any further arguments are extra sparse patterns, e.g. one file under out/ that a module loads.
 sparse() {
   local url=$1 sha=$2 sub=$3 dst=$4
   if [[ ! -d "$dst/.git" ]]; then
     git clone --quiet --filter=blob:none --no-checkout "$url" "$dst"
   fi
-  git -C "$dst" sparse-checkout set --no-cone "/$sub/" '!'"/$sub/out/"
+  git -C "$dst" sparse-checkout set --no-cone "/$sub/" '!'"/$sub/out/" "${@:5}"
   git -C "$dst" fetch --quiet --depth=1 origin "$sha"
   git -C "$dst" checkout --quiet "$sha"
 }
 
 mkdir -p .sources/.clones
-sparse "$BYU" "$VLAB_SHA" vertical-lab .sources/.clones/pr318
+# atom_cams.add_units (video 4: the rePowder with DAL PR 189's three camera units and their screens) loads its
+# tessellation from out/, which is otherwise left out
+sparse "$BYU" "$VLAB_SHA" vertical-lab .sources/.clones/pr318 /vertical-lab/out/atom/cams_dal189_parts.npz
 sparse "$BYU" "$TOUR_SHA" docs/lab-tour .sources/.clones/pr441
 sparse "$DAL" "$DAL_SHA" desktop-lpbf .sources/.clones/dal266
 ln -sfn .clones/pr318/vertical-lab .sources/vertical-lab
