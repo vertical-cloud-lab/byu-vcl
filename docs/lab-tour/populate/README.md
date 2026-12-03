@@ -2,7 +2,7 @@
 
 ![The empty lab filling up, area by area](populate.gif)
 
-[`populate.mp4`](populate.mp4) (89 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
+[`populate.mp4`](populate.mp4) (87 s, 1920 × 1080, 24 fps) starts from the empty room (walls, doors and the
 built-in counters, desks, shelves and whiteboards) and puts back every freestanding object that the two-phone walk
 of 30 November shows: **310 objects, each its own 3-D asset**, area by area. While an area fills, the walk's own
 photo of it sits in the corner. A caption names each larger object as it lands, with a tag for where its model came
@@ -11,7 +11,7 @@ this pass. The counter at the top right keeps the tally.
 
 | File | What |
 | --- | --- |
-| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 8 fps) |
+| [`populate.mp4`](populate.mp4), [`populate.gif`](populate.gif) | The animation. The GIF is the same timeline seen from one fixed view of the whole room (800 px, 4 fps) |
 | [`walk_compare.mp4`](walk_compare.mp4) ([`walk_compare.py`](walk_compare.py)) | Every walk frame that has a solved camera pose, beside the model rendered from that same pose, with the model's edges drawn over the frame and the camera on the plan |
 | [`compare.jpg`](compare.jpg) ([`compare.py`](compare.py)) | Six of them as a still: the island, the sink counter, the strip door, the whiteboard from the island, the PiPER corner, and phone A at door 154-2 |
 | [`sfm_models.py`](sfm_models.py), [`sfm_align.py`](sfm_align.py) → [`sfm_poses.json`](sfm_poses.json) | Structure from motion of the walk, and the fit that puts it on the plan: a camera pose in the room for 320 frames, both phones |
@@ -184,7 +184,8 @@ their centres. [`sfm_poses.json`](sfm_poses.json) holds 320 posed frames, 231 fr
 
 [`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
 about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
-the camera on the plan.
+the camera on the plan. It was rendered just before the last two changes, the strip curtains' colour and the
+PiPER corner's blue cabinet; [`compare.jpg`](compare.jpg) shows both as they are now.
 
 **What they don't cover:** the inside of the enclosure (its SfM pieces, t0294–t0352, did not join any posed frame
 through the strip door), phone A's other stretches, and the entrance and run B (the OT-2, the CubXL, the PCs), which
@@ -250,7 +251,7 @@ cd docs/lab-tour
 npm ci
 pip install cascadio trimesh pyyaml numpy && python populate/build_assets.py   # populate/assets/*.glb
 python populate/inventory.py                                                    # inventory.json, inventory.csv
-POP_FPS=24 node render.mjs populate     # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png (~50 min on 4 CPU cores)
+POP_FPS=24 POP_GIF_FPS=4 node render.mjs populate   # populate.mp4, populate.gif, full.png, empty.png, plan.png, assets.png (about 2 h on 4 CPU cores)
 ```
 
 `scene/populate.html?mode=full` (or `empty`, `plan`, `lineup`) opens the scene in a browser.

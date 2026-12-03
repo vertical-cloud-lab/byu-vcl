@@ -7,7 +7,8 @@
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
 //      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 8 fps).
-//      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1.
+//      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1,
+//      POP_SKIP_STILLS=1. RESUME=1 keeps frames already rendered into frames/ by a run that was cut short.
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -88,8 +89,10 @@ if (doit('tour')) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
   console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
+// RESUME=1 keeps the frames already in dir (a run that was cut short) and renders only the missing ones
 async function frames(mode, viewport, fps, dir, base = BASE, ext = 'png') {
-  fs.rmSync(dir, { recursive: true, force: true });
+  const RESUME = !!process.env.RESUME;
+  if (!RESUME) fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const probe = await open(mode, viewport, base);
   const duration = await probe.evaluate(() => window.LAB.duration);
@@ -98,12 +101,18 @@ async function frames(mode, viewport, fps, dir, base = BASE, ext = 'png') {
   const n = Math.round(duration * fps) + 1;
   console.log(`${mode}: ${duration.toFixed(2)} s, ${n} frames at ${fps} fps, ${WORKERS} workers`);
   const t0 = Date.now();
-  const chunk = Math.ceil(n / WORKERS);
+  const file = (i) => path.join(dir, `f${String(i).padStart(5, '0')}.${ext}`);
+  const todo = [...Array(n).keys()].filter((i) => !(RESUME && fs.existsSync(file(i))));
+  if (RESUME) console.log(`  resuming: ${n - todo.length} frames kept, ${todo.length} to render`);
+  // without RESUME each worker takes one contiguous run of frames; resuming, every WORKERS-th missing frame
+  const chunk = Math.ceil(todo.length / WORKERS);
   await Promise.all([...Array(WORKERS).keys()].map(async (w) => {
+    const mine = RESUME ? todo.filter((_, k) => k % WORKERS === w) : todo.slice(w * chunk, (w + 1) * chunk);
+    if (!mine.length) return;
     const page = await open(mode, viewport, base);
-    for (let i = w * chunk; i < Math.min(n, (w + 1) * chunk); i++) {
+    for (const i of mine) {
       await page.evaluate((t) => window.LAB.frame(t), Math.min(i / fps, duration));
-      await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.${ext}`), ...(ext === 'jpg' ? { type: 'jpeg', quality: 95 } : {}) });
+      await page.screenshot({ path: file(i), timeout: 0, ...(ext === 'jpg' ? { type: 'jpeg', quality: 95 } : {}) });
       if (i % 100 === 0) console.log(`  frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
     await page.close();
@@ -145,7 +154,8 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/bui
   const POP = BASE.replace('index.html', 'populate.html');
   const PD = path.join(ROOT, 'populate');
   const GIF_ONLY = !!process.env.POP_GIF_ONLY;   // POP_GIF_ONLY=1: only the wide-view GIF
-  for (const [mode, file] of GIF_ONLY ? [] : [['full', 'full.png'], ['empty', 'empty.png'], ['plan', 'plan.png'], ['lineup', 'assets.png']]) {
+  const STILLS = GIF_ONLY || process.env.POP_SKIP_STILLS ? [] : [['full', 'full.png'], ['empty', 'empty.png'], ['plan', 'plan.png'], ['lineup', 'assets.png']];
+  for (const [mode, file] of STILLS) {
     const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
     p.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
     await p.goto(`${POP}?mode=${mode}${mode === 'lineup' ? '&cols=12' : ''}`);
