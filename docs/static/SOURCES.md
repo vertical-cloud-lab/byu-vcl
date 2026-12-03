@@ -8,10 +8,10 @@ then `python docs/static/make_media.py`). Tags match the page: **Real** (footage
 
 | Output | Tag | What it shows | Source |
 | --- | --- | --- | --- |
-| `videos/teaser.mp4`, `images/teaser.jpg` | Render | The vertical-lab design study: set-up, safety, the alloy route station by station, the lab at speed. 2× speed, 1280 px; poster at 3 s | [`vertical_lab_overview_2026-12-02.mp4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7c8ceb0/vertical-lab/out/highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4), [#390](https://github.com/vertical-cloud-lab/byu-vcl/pull/390) at `7c8ceb0` |
+| `videos/teaser.mp4`, `images/teaser.jpg` | Render | The vertical-lab design study: set-up, safety, the alloy route station by station, the lab at speed. 2× speed, 1280 px; poster at 9 s | [`vertical_lab_overview_2026-12-02.mp4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/7c8ceb0/vertical-lab/out/highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4), [#390](https://github.com/vertical-cloud-lab/byu-vcl/pull/390) at `7c8ceb0` |
 | `images/vl_route.jpg` | Render | Four stills of the route: charge, atomize, print, characterize, in a 2 × 2 grid | [`stills/03_charge.png`, `04_atomize.png`, `06_print.png`, `10_characterize.png`](https://github.com/vertical-cloud-lab/byu-vcl/tree/7c8ceb0/vertical-lab/out/highlight/2026-12-02-overview/stills), #390 at `7c8ceb0` |
 | `videos/floorspace.mp4`, `images/floorspace.jpg` | Render | Three labs on floor space, text-free silent cut, 2.5× speed, 960 px; poster at 53 s (the vertical lab) | [`floorspace_textfree_silent.mp4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/out/floorspace/floorspace_textfree_silent.mp4), [#406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406) at `1807420` |
-| `images/floorspace_sheet.jpg` | Render | Sixteen frames of the same video, 0:02 to 2:09 | [`sheet_textfree.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/out/floorspace/sheet_textfree.png), #406 at `1807420` |
+| `images/floorspace_compare.jpg` | Render | The same video's closing frame (2:09): the plans compared, same equipment and same capacity, with a floor-area bar under each | [`floorspace_textfree_silent.mp4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/out/floorspace/floorspace_textfree_silent.mp4) at 129 s, #406 at `1807420` |
 | `images/cb154_model.jpg` | Render | CB 154 on 30 Nov 2026, all 310 objects placed, three-quarter view, cropped to the room | [`populate/full.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/full.png), [#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441) at `97a1dc3` |
 | `videos/cb154_populate.mp4`, `images/cb154_populate.jpg` | Render | The empty room filled again area by area, with the walk's photos inset. 2× speed, 960 px; poster is the last frame | [`populate/populate.mp4`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/populate.mp4), #441 at `97a1dc3` |
 | `images/cb154_plan.jpg` | Render | The same room from above, labelled, 1 m grid; cropped to the drawing | [`populate/plan.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/plan.png), #441 at `97a1dc3` |
@@ -29,9 +29,13 @@ does not publish them.
   in #441 cites them.
 - **The model** (310 objects, 13 from existing CAD, 320 posed frames, about ±0.1 m within 2 m of a posed camera):
   [`docs/lab-tour/populate/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/README.md) at `97a1dc3`.
-- **Floor space** (45 trays: 6,192 ft² laid out flat, 3,029 ft² stacked): the two-year replay,
-  [#428](https://github.com/vertical-cloud-lab/byu-vcl/pull/428), as digital-alloy-lab
-  [PR 316](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/316)'s page reports it.
+- **Floor space** (today's 43 instruments: 4,280 ft² conventional, 4,290 laid out for robots, 3,145 vertical, 27 % less;
+  the 45 trays: 6,368 ft² flat against 3,145 stacked, 51 % less; the floor machines' block 2,600 ft²): the tables in
+  [`vertical-lab/notes/twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/notes/twin_floorspace.md)
+  at `1807420` ([#406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406)), which include the safety batch's floor rules.
+  The two-year replay ([#428](https://github.com/vertical-cloud-lab/byu-vcl/pull/428)) and digital-alloy-lab
+  [PR 316](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/316)'s page quote the figures from before those
+  rules, 3,029 against 6,192 ft².
 - **Twin round 5** (the aluminum and copper factors, the stock effect):
   [#405](https://github.com/vertical-cloud-lab/byu-vcl/pull/405), as digital-alloy-lab PR 316's page reports it.
 - **The clocked benchmark** (2.5 to 2.9× sooner, 2.2 to 2.5× the money):

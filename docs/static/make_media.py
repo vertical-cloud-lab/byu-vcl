@@ -86,7 +86,7 @@ def teaser():
     """The vertical-lab design study, every station of the alloy route, at twice speed (a render)."""
     v = fetch(HIGHLIGHT, "vertical-lab/out/highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4")
     clip(v, "teaser.mp4", "setpts=PTS/2,scale=1280:-2", crf=33)
-    frame(v, 3.0, "teaser.jpg")
+    frame(v, 9.0, "teaser.jpg")
 
 
 def vl_route():
@@ -107,7 +107,7 @@ def floorspace():
     v = fetch(FLOORSPACE, "vertical-lab/out/floorspace/floorspace_textfree_silent.mp4")
     clip(v, "floorspace.mp4", "setpts=PTS/2.5,scale=960:-2", crf=30)
     frame(v, 53.0, "floorspace.jpg", 960)
-    jpg(Image.open(fetch(FLOORSPACE, "vertical-lab/out/floorspace/sheet_textfree.png")), "floorspace_sheet.jpg", 1600)
+    frame(v, 129.0, "floorspace_compare.jpg", 1600)  # the closing comparison of the plans
 
 
 def cb154_model():
