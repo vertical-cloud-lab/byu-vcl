@@ -34,7 +34,7 @@ POWDER_DOSER = f"{RAW}/powder-doser/8fc099fbc022d20e6287d086accbc2bfd41757ea"
 TENSEGRITY = f"{RAW}/tensegrity-optimization/ece1bd89db40a254153af4af9cf7b4029bce57f8"
 DAL = f"{RAW}/digital-alloy-lab/32d39ed0e0b2ef3ac2d0daba801babd60303c008"
 # The vertical lab and CB 154 page: the branch of byu-vcl PR 501.
-VERTICAL_LAB = f"{RAW}/byu-vcl/9a17ae1bb14314a310e13346987d1964440b8faa"
+VERTICAL_LAB = f"{RAW}/byu-vcl/9dfe373f786c780e27e9c6b5e12e561da7e40727"
 
 # Org-profile GIFs -> short H.264 loops plus a poster frame.
 # name: (source URL, fps, poster time in s, ffmpeg crop or None)
@@ -54,7 +54,7 @@ STILLS = {
     "proj-powder-doser": (f"{POWDER_DOSER}/docs/static/images/teaser_al4047_dose.jpg", 640),
     "proj-tensegrity": (f"{TENSEGRITY}/docs/static/images/teaser.jpg", 640),
     "proj-dal": (f"{DAL}/docs/static/images/teaser.jpg", 640),
-    "proj-vertical-lab": (f"{VERTICAL_LAB}/docs/static/images/teaser.jpg", 640),
+    "proj-vertical-lab": (f"{VERTICAL_LAB}/docs/vertical-lab/static/images/teaser.jpg", 640),
 }
 # Crops applied to a still before resizing: name -> (left, top, right, bottom)
 # in source pixels. The vertical lab teaser's poster loses its captions: the
