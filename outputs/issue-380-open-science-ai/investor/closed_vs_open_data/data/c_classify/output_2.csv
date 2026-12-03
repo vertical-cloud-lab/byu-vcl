@@ -1,0 +1,86 @@
+owner,cls,entity,parent,country,basis,judgment,status_hint,source_url
+HuggingFaceFW,complement,Hugging Face,,US,Hugging Face science team; revenue from Hub hosting and enterprise services,0,,
+bigcode,community,BigCode,,,open collaboration co-led by Hugging Face and ServiceNow; rules' example,0,,
+facebook,complement,Meta Platforms,,US,Meta AI research releases; revenue from advertising,0,,
+Salesforce,complement,Salesforce,,US,Salesforce AI Research; revenue from CRM software,0,,
+OpenAssistant,community,OpenAssistant,,,LAION-coordinated volunteer project; rules' example,0,project concluded 2023,
+BAAI,academic,Beijing Academy of Artificial Intelligence,,CN,state-backed AI research institute; named academic in the rules,0,,
+microsoft,complement,Microsoft,,US,research releases; revenue from software and cloud,0,,
+stanfordnlp,academic,Stanford University,,US,Stanford NLP Group,0,,
+glaiveai,core,Glaive AI,,,synthetic-data generation platform for custom models; data vs model product blurred,1,glaive.ai now shows an unrelated software consultancy (2026-12-02),https://huggingface.co/glaiveai
+databricks,complement,Databricks,,US,data and AI platform software; rules' example,0,,
+EleutherAI,nonprofit,EleutherAI,,US,nonprofit research institute; rules' example,0,,
+tiiuae,academic,Technology Innovation Institute,Advanced Technology Research Council (Abu Dhabi),AE,"Abu Dhabi state-funded research institute; academic per rules, arguably government",1,,
+google-research-datasets,complement,Google,Alphabet,US,Google Research datasets; revenue from advertising and cloud,0,,
+lambda,complement,Lambda,,US,sells GPU cloud compute,0,,
+Amphion,academic,"The Chinese University of Hong Kong, Shenzhen",,CN,"Amphion toolkit team at CUHK-Shenzhen, with Shanghai AI Lab",0,,
+TeichAI,community,TeichAI,,US,"small distillation group; HF type non-profit, donations, no sales found",1,teichai.com does not resolve (2026-12-02),https://huggingface.co/TeichAI
+OpenDataArena,academic,Shanghai AI Laboratory,,CN,OpenDataLab initiative; site on opendatalab.org.cn,0,,https://huggingface.co/OpenDataArena
+opendatalab,academic,Shanghai AI Laboratory,,CN,Shanghai AI Lab's open data platform,0,,
+osunlp,academic,The Ohio State University,,US,OSU NLP Group,0,,
+ServiceNow-AI,complement,ServiceNow,,US,research releases; revenue from enterprise workflow software,0,,
+McAuley-Lab,academic,"University of California, San Diego",,US,Julian McAuley's lab at UC San Diego,0,,
+O1-OPEN,community,OpenO1,,,volunteer non-profit project reproducing o1; no owning entity named,0,,https://opensource-o1.github.io/
+open-web-math,academic,"OpenWebMath authors (University of Toronto, Cambridge, Princeton)",,CA,academic author group led from University of Toronto and Vector Institute,0,,
+bespokelabs,core,Bespoke Labs,,US,"sells RL environments, evals and data curation to AI labs",1,,https://www.bespokelabs.ai/
+tencent,complement,Tencent,,CN,"research releases; revenue from games, social media and cloud",0,,
+hotpotqa,academic,"HotpotQA authors (CMU, Stanford, Mila)",,US,"academic benchmark from CMU, Stanford and Mila; namespace run by Hugging Face staff",1,namespace created by Hugging Face staff for the canonical dataset,https://huggingface.co/hotpotqa
+agentica-org,academic,"University of California, Berkeley",,US,Agentica project of Berkeley AI Research and Sky Computing Lab,0,,https://github.com/agentica-project
+PKU-Alignment,academic,Peking University,,CN,PKU alignment research group,0,,
+institutional,academic,Harvard University,,US,Institutional Data Initiative at Harvard Law School Library,0,,
+truthfulqa,academic,University of Oxford,,GB,TruthfulQA by Oxford authors with one OpenAI co-author; HF-staff namespace,1,namespace created by Hugging Face staff for the canonical dataset,https://huggingface.co/truthfulqa
+Alibaba-Apsara,complement,Alibaba Cloud,Alibaba Group,CN,Alibaba Cloud lab; revenue from cloud and e-commerce,0,,
+ShapeNet,academic,"ShapeNet consortium (Stanford, Princeton, TTIC)",,US,academic consortium dataset,0,,
+llm-jp,academic,National Institute of Informatics,Research Organization of Information and Systems,JP,"LLM-jp, led by NII's Research and Development Center for LLMs",0,,
+dell-research-harvard,academic,Harvard University,,US,Melissa Dell's economics research group,0,,
+yandex,complement,Yandex,,RU,"search, advertising and consumer services company",0,"Russian Yandex, separated from Yandex N.V. (now Nebius Group) in 2024",
+PolyAI,complement,PolyAI,,GB,sells voice AI agents for customer service,0,,
+nebius,complement,Nebius Group,,NL,sells AI cloud compute,0,,
+Agent-Ark,community,Agent-Ark (Toucan team),,US,University of Washington and MIT-IBM Watson AI Lab collaboration; no clear lead,1,,https://huggingface.co/Agent-Ark
+camel-ai,community,CAMEL-AI.org,,,self-described community research collective; affiliated company Eigent sells agent software,1,Eigent UK Ltd calls CAMEL-AI the research community behind it,https://www.camel-ai.org/
+mercor,core,Mercor,,US,supplies expert contractors for AI labs' training data and evaluations,0,,
+common-pile,community,Common Pile,,,"researcher collective (EleutherAI, Toronto/Vector and others); no lead organization named",1,,https://huggingface.co/common-pile
+Team-ACE,complement,Huawei Noah's Ark Lab,Huawei,CN,ToolACE led by Huawei Noah's Ark Lab with USTC co-authors,1,,https://huggingface.co/Team-ACE
+ARTPARK-IISc,academic,ARTPARK (AI & Robotics Technology Park),Indian Institute of Science,IN,"IISc-promoted, state-funded not-for-profit research park; arguably nonprofit",1,,https://huggingface.co/ARTPARK-IISc
+ikala,complement,iKala,,TW,sells influencer-marketing SaaS and cloud services,0,,
+Spawning,core,Spawning,,US,builds consented and public-domain training datasets (Source.Plus) and opt-out tools,1,spawning.ai under maintenance (2026-12-02),https://huggingface.co/Spawning
+SALT-NLP,academic,Stanford University,,US,Diyi Yang's SALT lab in the Stanford NLP Group,0,,
+huggingface,complement,Hugging Face,,US,hosting and developer platform; rules' example,0,,
+neural-bridge,complement,Neural Bridge,,US,builds custom AI systems and research for enterprises; no data sales,0,,https://neuralbridge.ai/
+kakaobrain,complement,Kakao Brain,Kakao,KR,Kakao's AI R&D arm; Kakao earns from platform services,0,merged into Kakao 2024,
+llamaindex,complement,LlamaIndex,,US,sells LlamaCloud document-parsing and agent software,0,,
+kaist-ai,academic,KAIST,,KR,KAIST Graduate School of AI,0,,
+stanford-vision-lab,academic,Stanford University,,US,Stanford Vision Lab,0,,
+tau,academic,Tel Aviv University,,IL,university namespace,0,,
+ethz,academic,ETH Zurich,,CH,university namespace,0,,
+Trendyol,complement,Trendyol,Alibaba Group,TR,e-commerce marketplace,0,,
+defeatbeta,community,Defeat Beta,,,individual's org; free Yahoo Finance data for an open-source API,0,,https://huggingface.co/defeatbeta
+JailbreakBench,academic,"JailbreakBench authors (UPenn, ETH Zurich, EPFL)",,US,academic benchmark consortium,0,,
+MegaScience,academic,Shanghai Jiao Tong University,,CN,GAIR-NLP lab project,0,,
+OpenResearcher,academic,University of Waterloo,,CA,TIGER-AI-Lab project; HF org typed university,0,,https://huggingface.co/OpenResearcher
+abacusai,complement,Abacus.AI,,US,sells AI platform and ChatLLM subscriptions,0,,
+walledai,complement,Walled AI,,SG,sells enterprise AI guardrail and governance platform,0,,https://www.walled.ai/
+Laxhar,community,Laxhar Dream Lab,,,volunteer anime-model team; states no fundraising or startup plans,0,,https://huggingface.co/Laxhar
+uoft-cs,academic,University of Toronto,,CA,Department of Computer Science,0,,
+FOMO-MRI,academic,University of Copenhagen,,DK,DIKU brain-MRI foundation-model group,0,,
+Modotte,complement,Modotte,,,self-described frontier-AI research startup building models; no product or data sales found,1,,https://modotte.com/
+allganize,complement,Allganize,,,sells enterprise LLM app and agent platform (Alli),0,,https://www.allganize.ai/
+PentesterFlow,community,PentesterFlow,,,"one-member org; typed company, but website down and no product found",1,pentesterflow.com returned HTTP 530 on every route (2026-12-02),https://huggingface.co/PentesterFlow
+arcee-ai,complement,Arcee AI,,US,sells small language models and model-training services,0,,
+KodCode,community,KodCode,,US,"UW, UT Austin and Microsoft GenAI authors (internship work); no owning entity",1,,https://arxiv.org/html/2503.02951
+statmt,academic,statmt.org,,,academic MT data site maintained by Philipp Koehn; HF-staff namespace,1,namespace created by Hugging Face staff for the canonical dataset,https://data.statmt.org/
+OpenFace-CQUPT,academic,Chongqing University of Posts and Telecommunications,,CN,CQUPT multimodal learning group,0,,
+disco-eth,academic,ETH Zurich,,CH,Distributed Computing (DISCO) group,0,,
+MathArena,academic,ETH Zurich,,CH,SRI Lab project (eth-sri/matharena),0,,
+VNPT-AI,complement,VNPT AI,VNPT (Vietnam Posts and Telecommunications Group),VN,AI unit of a state-owned telecom group; arguably government-owned body,1,,
+klue,complement,Upstage,,KR,"KLUE hosted by Upstage, co-organized with NAVER AI Lab, NYU, KAIST",1,,https://github.com/KLUE-benchmark/KLUE
+unicamp-dl,academic,University of Campinas,,BR,Unicamp deep learning group,0,,
+lmms-eval,community,LMMs-Lab,,SG,research collective's eval toolkit; no owning institution stated,1,,https://github.com/EvolvingLMMs-Lab
+RUC-NLPIR,academic,Renmin University of China,,CN,NLPIR Lab at RUC,0,,
+DatologyAI,core,DatologyAI,,US,sells automated training-data curation as a service,1,,
+Metacreation,academic,Simon Fraser University,,CA,Metacreation Lab,0,,
+sujet-ai,complement,Sujet AI,,FR,"Paris AI-for-investment startup releasing models; product unclear, no data sales found",1,sujet.ai domain listed for sale (2026-12-02),https://huggingface.co/sujet-ai
+paperswithbacktest,complement,Papers With Backtest,,,"sells backtested trading-strategy archive; data bundled, not sold separately",1,,https://paperswithbacktest.com/
+X2FD,academic,Fudan University,,CN,LVIS-Instruct4V authors at Fudan; HF org typed university,0,,https://huggingface.co/X2FD
+Hcompany,complement,H Company,,FR,sells agentic AI models and products,0,,
+ResplendentAI,community,Resplendent AI,,,individual's org; volunteer fine-tunes with no commercial use,0,,https://huggingface.co/ResplendentAI

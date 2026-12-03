@@ -1,0 +1,3 @@
+owner,cls,judgment,reason
+bookcorpus,academic,1,"Placeholder namespace kept by Hugging Face staff for BookCorpus; classed by the data's creators (University of Toronto and MIT), as the other chunks did for ILSVRC, hotpotqa and arxiv-community"
+openslr,academic,1,"Placeholder namespace kept by Hugging Face staff for OpenSLR's corpora (LibriSpeech, from Johns Hopkins); classed by the data's creators, as above"

@@ -1,0 +1,404 @@
+[
+  {
+    "key": "VNPT-AI",
+    "url": "https://huggingface.co/VNPT-AI",
+    "success": true,
+    "characters": 2884
+  },
+  {
+    "key": "huggan",
+    "url": "https://huggingface.co/huggan",
+    "success": true,
+    "characters": 22949
+  },
+  {
+    "key": "pixparse",
+    "url": "https://huggingface.co/pixparse",
+    "success": true,
+    "characters": 6641
+  },
+  {
+    "key": "hal-utokyo",
+    "url": "https://huggingface.co/hal-utokyo",
+    "success": true,
+    "characters": 8612
+  },
+  {
+    "key": "HumanLLMs",
+    "url": "https://huggingface.co/HumanLLMs",
+    "success": true,
+    "characters": 7005
+  },
+  {
+    "key": "IFM",
+    "url": "https://huggingface.co/IFM",
+    "success": true,
+    "characters": 29467
+  },
+  {
+    "key": "LEMAS-Project",
+    "url": "https://huggingface.co/LEMAS-Project",
+    "success": true,
+    "characters": 5130
+  },
+  {
+    "key": "TheAgenticDataCompany",
+    "url": "https://huggingface.co/TheAgenticDataCompany",
+    "success": true,
+    "characters": 4968
+  },
+  {
+    "key": "openchat",
+    "url": "https://huggingface.co/openchat",
+    "success": true,
+    "characters": 11787
+  },
+  {
+    "key": "O1-OPEN",
+    "url": "https://huggingface.co/O1-OPEN",
+    "success": true,
+    "characters": 6815
+  },
+  {
+    "key": "paperswithbacktest",
+    "url": "https://huggingface.co/paperswithbacktest",
+    "success": true,
+    "characters": 5667
+  },
+  {
+    "key": "Agent-Ark",
+    "url": "https://huggingface.co/Agent-Ark",
+    "success": true,
+    "characters": 4993
+  },
+  {
+    "key": "legacy-datasets",
+    "url": "https://huggingface.co/legacy-datasets",
+    "success": true,
+    "characters": 3839
+  },
+  {
+    "key": "spatialverse",
+    "url": "https://huggingface.co/spatialverse",
+    "success": true,
+    "characters": 5821
+  },
+  {
+    "key": "vidore",
+    "url": "https://huggingface.co/vidore",
+    "success": true,
+    "characters": 19280
+  },
+  {
+    "key": "KodCode",
+    "url": "https://huggingface.co/KodCode",
+    "success": true,
+    "characters": 6855
+  },
+  {
+    "key": "LocalLaws",
+    "url": "https://huggingface.co/LocalLaws",
+    "success": true,
+    "characters": 9121
+  },
+  {
+    "key": "jupyter-agent",
+    "url": "https://huggingface.co/jupyter-agent",
+    "success": true,
+    "characters": 8323
+  },
+  {
+    "key": "SynthLabsAI",
+    "url": "https://huggingface.co/SynthLabsAI",
+    "success": true,
+    "characters": 11621
+  },
+  {
+    "key": "code-search-net",
+    "url": "https://huggingface.co/code-search-net",
+    "success": true,
+    "characters": 2701
+  },
+  {
+    "key": "m-a-p",
+    "url": "https://huggingface.co/m-a-p",
+    "success": true,
+    "characters": 28985
+  },
+  {
+    "key": "uonlp",
+    "url": "https://huggingface.co/uonlp",
+    "success": true,
+    "characters": 5634
+  },
+  {
+    "key": "ARTPARK-IISc",
+    "url": "https://huggingface.co/ARTPARK-IISc",
+    "success": true,
+    "characters": 12982
+  },
+  {
+    "key": "MarkrAI",
+    "url": "https://huggingface.co/MarkrAI",
+    "success": true,
+    "characters": 12601
+  },
+  {
+    "key": "docling-project",
+    "url": "https://huggingface.co/docling-project",
+    "success": true,
+    "characters": 15390
+  },
+  {
+    "key": "TigerResearch",
+    "url": "https://huggingface.co/TigerResearch",
+    "success": true,
+    "characters": 15104
+  },
+  {
+    "key": "ropedia-ai",
+    "url": "https://huggingface.co/ropedia-ai",
+    "success": true,
+    "characters": 8698
+  },
+  {
+    "key": "argilla",
+    "url": "https://huggingface.co/argilla",
+    "success": true,
+    "characters": 12104
+  },
+  {
+    "key": "HAERAE-HUB",
+    "url": "https://huggingface.co/HAERAE-HUB",
+    "success": true,
+    "characters": 11626
+  },
+  {
+    "key": "klue",
+    "url": "https://huggingface.co/klue",
+    "success": true,
+    "characters": 4423
+  },
+  {
+    "key": "opendatalab",
+    "url": "https://huggingface.co/opendatalab",
+    "success": true,
+    "characters": 18414
+  },
+  {
+    "key": "lmarena-ai",
+    "url": "https://huggingface.co/lmarena-ai",
+    "success": true,
+    "characters": 15008
+  },
+  {
+    "key": "MMMU",
+    "url": "https://huggingface.co/MMMU",
+    "success": true,
+    "characters": 6452
+  },
+  {
+    "key": "GD-ML",
+    "url": "https://huggingface.co/GD-ML",
+    "success": true,
+    "characters": 14310
+  },
+  {
+    "key": "codepawl",
+    "url": "https://huggingface.co/codepawl",
+    "success": true,
+    "characters": 9095
+  },
+  {
+    "key": "mercor",
+    "url": "https://huggingface.co/mercor",
+    "success": true,
+    "characters": 15228
+  },
+  {
+    "key": "SciPhi",
+    "url": "https://huggingface.co/SciPhi",
+    "success": true,
+    "characters": 3976
+  },
+  {
+    "key": "mlfoundations",
+    "url": "https://huggingface.co/mlfoundations",
+    "success": true,
+    "characters": 18679
+  },
+  {
+    "key": "GAIR",
+    "url": "https://huggingface.co/GAIR",
+    "success": true,
+    "characters": 18162
+  },
+  {
+    "key": "Agent-Ark_site",
+    "url": "https://github.com/TheAgentArk",
+    "success": true,
+    "characters": 6921
+  },
+  {
+    "key": "LEMAS-Project_site",
+    "url": "https://lemas-project.github.io/LEMAS-Project/",
+    "success": true,
+    "characters": 10781
+  },
+  {
+    "key": "legacy-datasets_site",
+    "url": "https://huggingface.co/datasets/legacy-datasets/wikipedia",
+    "success": true,
+    "characters": 13900
+  },
+  {
+    "key": "spatialverse_site",
+    "url": "https://www.spatial-verse.com/",
+    "success": true,
+    "characters": 8011
+  },
+  {
+    "key": "LocalLaws_site",
+    "url": "https://huggingface.co/datasets/LocalLaws/LOCUS-v1",
+    "success": true,
+    "characters": 20602
+  },
+  {
+    "key": "jupyter-agent_site",
+    "url": "https://github.com/jupyter-agent",
+    "success": false,
+    "error": "Failed to scrape https://github.com/jupyter-agent (HTTP 404). The website you target respond with an unexpected status code (>400) - The scrapped url: https://github.com/jupyter-agent respond with 404 - Not Found: . Hint: The page may not be accessible."
+  },
+  {
+    "key": "paperswithbacktest_site",
+    "url": "https://paperswithbacktest.com/",
+    "success": true,
+    "characters": 4502
+  },
+  {
+    "key": "KodCode_site",
+    "url": "https://kodcode-ai.github.io/",
+    "success": true,
+    "characters": 4433
+  },
+  {
+    "key": "SynthLabsAI_site",
+    "url": "https://www.synthlabs.ai",
+    "success": true,
+    "characters": 6968
+  },
+  {
+    "key": "code-search-net_site",
+    "url": "https://huggingface.co/datasets/code-search-net/code_search_net",
+    "success": true,
+    "characters": 76167
+  },
+  {
+    "key": "ARTPARK-IISc_site",
+    "url": "https://artpark.in/",
+    "success": true,
+    "characters": 16568
+  },
+  {
+    "key": "MarkrAI_site",
+    "url": "https://markr.co.kr/",
+    "success": false,
+    "error": "Failed to scrape https://markr.co.kr/ (HTTP 422). The DNS of the targeted website is not resolving or not responding - Domain www.markr.co.kr does not exist. Hint: Check that the URL is correct."
+  },
+  {
+    "key": "docling-project_site",
+    "url": "https://docling.ai",
+    "success": true,
+    "characters": 21759
+  },
+  {
+    "key": "argilla_site",
+    "url": "https://www.argilla.io/",
+    "success": true,
+    "characters": 4320
+  },
+  {
+    "key": "ropedia-ai_site",
+    "url": "https://ropedia.com",
+    "success": true,
+    "characters": 10175
+  },
+  {
+    "key": "VNPT-AI_site",
+    "url": "https://vnptai.io/vi",
+    "success": true,
+    "characters": 24384
+  },
+  {
+    "key": "mercor_site",
+    "url": "https://mercor.com",
+    "success": true,
+    "characters": 14065
+  },
+  {
+    "key": "klue_site",
+    "url": "https://github.com/KLUE-benchmark/KLUE",
+    "success": true,
+    "characters": 21442
+  },
+  {
+    "key": "lmarena-ai_site",
+    "url": "https://arena.ai",
+    "success": true,
+    "characters": 1032
+  },
+  {
+    "key": "MMMU_site",
+    "url": "https://mmmu-benchmark.github.io/",
+    "success": true,
+    "characters": 102170
+  },
+  {
+    "key": "GAIR_site",
+    "url": "https://plms.ai/",
+    "success": true,
+    "characters": 955
+  },
+  {
+    "key": "mlfoundations_site",
+    "url": "https://github.com/mlfoundations",
+    "success": true,
+    "characters": 13074
+  },
+  {
+    "key": "opendatalab_site",
+    "url": "https://opendatalab.com/",
+    "success": true,
+    "characters": 31
+  },
+  {
+    "key": "SciPhi_site",
+    "url": "https://sciphi.ai",
+    "success": false,
+    "error": "Failed to scrape https://sciphi.ai (HTTP 422). Upstream website have SSL error - SSL error. Hint: Try calling e14c.web.scrape() with a higher cost_budget, up to 0.5."
+  },
+  {
+    "key": "jupyter-agent_card",
+    "url": "https://huggingface.co/datasets/jupyter-agent/jupyter-agent-dataset",
+    "success": true,
+    "characters": 18689
+  },
+  {
+    "key": "MarkrAI_card",
+    "url": "https://huggingface.co/datasets/MarkrAI/KoCommercial-Dataset",
+    "success": true,
+    "characters": 54081
+  },
+  {
+    "key": "opendatalab_site_retry",
+    "url": "https://opendatalab.org.cn/",
+    "success": true,
+    "characters": 31
+  },
+  {
+    "key": "SciPhi_site_retry",
+    "url": "https://www.sciphi.ai/",
+    "success": false,
+    "error": "Failed to scrape https://www.sciphi.ai/ (HTTP 422). Upstream website have SSL error - SSL error. Hint: Try calling e14c.web.scrape() with a higher cost_budget, up to 0.5."
+  }
+]

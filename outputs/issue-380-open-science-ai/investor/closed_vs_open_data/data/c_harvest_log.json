@@ -1,0 +1,22 @@
+{
+ "started_utc": "2026-12-02T18:39:01.060663+00:00",
+ "finished_utc": "2026-12-02T18:42:10.024609+00:00",
+ "endpoint": "https://huggingface.co/api/datasets?sort=likes&direction=-1",
+ "n_datasets": 1000,
+ "n_owners": 587,
+ "expand": [
+  "author",
+  "likes",
+  "downloads",
+  "downloadsAllTime",
+  "gated",
+  "tags",
+  "createdAt",
+  "lastModified",
+  "private",
+  "disabled",
+  "cardData",
+  "description"
+ ],
+ "authenticated": true
+}
