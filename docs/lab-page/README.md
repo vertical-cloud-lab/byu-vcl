@@ -14,13 +14,18 @@ the page are generated from the YAML files in this folder:
 
 The rest of `index.html` (what the lab does, the research thrusts, the footer) is edited by hand.
 
+The same site also serves the vertical lab and CB 154 project page (PR 501) from `docs/vertical-lab/`,
+at <https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/>. It's a separate page: nothing in this
+folder generates it, and the weekly refresh can't edit it. `pages.yml` publishes only the two pages and
+their `static/images` and `static/videos`; the rest of `docs/` stays in the repo.
+
 ## Changing something
 
 1. Edit the YAML. Each file's header says what its fields mean.
 2. Run `python3 docs/lab-page/render.py`. It rewrites the blocks between `<!-- BEGIN name -->` and
    `<!-- END name -->` in `index.html`. Don't edit those blocks by hand: the next run overwrites them.
 3. Commit both. On a pull request, `pages.yml` checks that `index.html` matches the YAML
-   (`render.py --check`) and that every local file the page uses exists. Merging to `main` deploys.
+   (`render.py --check`) and that every local file each page uses exists. Merging to `main` deploys.
 
 If you edit `members.yml` in the GitHub web editor, the page won't change until `render.py` runs:
 the next weekly refresh does that, or ask `@claude` to.
@@ -52,22 +57,35 @@ the same pool as `claude.yml`, follows [`PROMPT.md`](PROMPT.md): it checks ORCID
 arXiv for new papers, the org's repos and project pages, the lab's and Sterling's YouTube channels,
 and members' public activity, then edits the YAML and runs `render.py`. A second job, on a fresh
 runner without Claude, accepts the patch only if it touches the page's own files, re-checks it with
-`main`'s `render.py`, and opens a pull request from a new `lab-page/refresh-*` branch, assigned to
-Sterling. It never pushes to `main`.
+`main`'s `render.py`, and pushes it to a new `lab-page/refresh-<date>-r<run>` branch. It never pushes
+to `main`.
 
-- **Steering it:** reply on a refresh pull request ("don't list X", "that paper isn't mine"). The
-  next run reads earlier refresh pull requests and their comments, and treats Sterling's replies as
-  decisions. For lasting changes, edit `PROMPT.md` (an `@claude` run can do this in a PR).
-- **Superseded runs:** a new refresh closes older refresh pull requests that nobody has commented
-  on, reviewed or pushed to. Ones a person has touched stay open.
+The vertical-cloud-lab org doesn't let GitHub Actions open pull requests, so the second job hands the
+branch over on a tracking issue instead: one open issue labelled `lab-page-refresh` and assigned to
+Sterling, which a run creates when none is open. Each run adds a comment with its summary and a
+one-click **Open the pull request** link (GitHub's `quick_pull` compare page, with the title and
+description filled in). Sterling opens the pull request from that link, and merging it deploys the
+page.
+
+- **Steering it:** reply on the tracking issue or on a refresh pull request ("don't list X", "that
+  paper isn't mine"). The next run reads the tracking issue's comments and the earlier refresh pull
+  requests, and treats Sterling's replies in either place as decisions. For lasting changes, edit
+  `PROMPT.md` (an `@claude` run can do this in a PR).
+- **Superseded runs:** each run deletes older `lab-page/refresh-*` branches that have no pull request
+  and only `github-actions[bot]` commits. The newer run starts again from the current `main`, so it
+  proposes those changes again if they still hold. A branch with a pull request (open, closed or
+  merged), or with a commit from a person, stays.
 - **What it can't do:** the session gets the job's read-only `GITHUB_TOKEN` and one Claude seat
   token, nothing else: no tailnet, devices, MQTT or other secrets. It can't push, comment or open
-  anything; only the second job writes, and only a new branch and a pull request.
-- **One known gap:** GitHub doesn't start workflows from events made with `GITHUB_TOKEN`, so
-  `pages.yml` doesn't run on refresh pull requests. The second job runs the same checks before
-  opening one, and the deploy runs as usual when Sterling merges.
-- **On demand:** Actions, then *Weekly lab page refresh*, then *Run workflow*. Untick *Open a pull
-  request* for a dry run; the patch and summary are then only in the run's artifact and summary.
+  anything. Only the second job writes: a new branch, the `lab-page-refresh` label and tracking
+  issue, and one comment per run.
+- **Checks:** because Sterling opens each refresh pull request himself, `pages.yml` runs on it like
+  on any other (`render.py --check` and the local link check). Pushes made with `GITHUB_TOKEN` start
+  no workflows, so the branch alone triggers nothing; the second job runs the same checks before it
+  pushes.
+- **On demand:** Actions, then *Weekly lab page refresh*, then *Run workflow*. Untick *Push a branch
+  and post it on the tracking issue* for a dry run; the patch and summary are then only in the run's
+  artifact and summary.
 
 ## Files
 

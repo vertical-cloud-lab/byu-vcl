@@ -33,6 +33,8 @@ ORG_PROFILE = f"{RAW}/.github/1826b95415d8db04891df899a9292ba22bf456da"
 POWDER_DOSER = f"{RAW}/powder-doser/8fc099fbc022d20e6287d086accbc2bfd41757ea"
 TENSEGRITY = f"{RAW}/tensegrity-optimization/ece1bd89db40a254153af4af9cf7b4029bce57f8"
 DAL = f"{RAW}/digital-alloy-lab/32d39ed0e0b2ef3ac2d0daba801babd60303c008"
+# The vertical lab and CB 154 page: the branch of byu-vcl PR 501.
+VERTICAL_LAB = f"{RAW}/byu-vcl/9a17ae1bb14314a310e13346987d1964440b8faa"
 
 # Org-profile GIFs -> short H.264 loops plus a poster frame.
 # name: (source URL, fps, poster time in s, ffmpeg crop or None)
@@ -52,6 +54,13 @@ STILLS = {
     "proj-powder-doser": (f"{POWDER_DOSER}/docs/static/images/teaser_al4047_dose.jpg", 640),
     "proj-tensegrity": (f"{TENSEGRITY}/docs/static/images/teaser.jpg", 640),
     "proj-dal": (f"{DAL}/docs/static/images/teaser.jpg", 640),
+    "proj-vertical-lab": (f"{VERTICAL_LAB}/docs/static/images/teaser.jpg", 640),
+}
+# Crops applied to a still before resizing: name -> (left, top, right, bottom)
+# in source pixels. The vertical lab teaser's poster loses its captions: the
+# clip title and slide counter along the top and the title bar along the bottom.
+CROPS = {
+    "proj-vertical-lab": (106, 40, 1174, 640),
 }
 
 # YouTube thumbnails: id -> list of boxes (fractions of width/height) to
@@ -106,6 +115,8 @@ def clip(name, src, fps, poster_t, crop, tmp):
 def still(name, src, width, tmp):
     p = fetch(src, tmp / pathlib.Path(src).name)
     im = Image.open(p)
+    if name in CROPS:
+        im = im.crop(CROPS[name])
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
         bg = Image.new("RGB", im.size, "white")

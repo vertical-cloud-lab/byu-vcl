@@ -30,6 +30,16 @@ featured:
     image: static/images/proj-tensegrity.jpg
     blurb: "Experiment-driven Bayesian optimization of tensegrity-inspired structures, printed in one piece from rigid PLA and flexible TPU and drop-tested. 35 specimens in four batches; the final batch's best-predicted design reached a transmissibility of 0.803, 10% below the best initial specimen."
 
+  # PR 501's page, served from this repo's Pages site at /byu-vcl/vertical-lab/
+  # (pages.yml publishes docs/vertical-lab/ there once it is on main).
+  - name: Vertical lab and CB 154
+    repo: vertical-cloud-lab/byu-vcl
+    page: https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/
+    page_live: false
+    page_note: Page coming soon
+    image: static/images/proj-vertical-lab.jpg
+    blurb: "A vertical lab, where instruments ride the trays of vertical lift modules and arms on mobile bases do the carrying, designed and simulated before anything is built, with a plain answer to whether it is worth it. And CB 154, the room the lab works in today, rebuilt as a true-scale model of 310 objects."
+
 repos:
   - name: Robot arms
     repo: vertical-cloud-lab/robot-arms

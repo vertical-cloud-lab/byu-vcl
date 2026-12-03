@@ -91,6 +91,8 @@
 
     /* Projects */
     .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    /* Four project cards sit two by two rather than three and one. */
+    @media (min-width: 901px) { .pgrid:has(> .pcard:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .pcard { background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
     .pcard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .pbody { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; flex: 1; }
@@ -324,6 +326,14 @@
         <h3><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Tensegrity optimization</a></h3>
         <p>Experiment-driven Bayesian optimization of tensegrity-inspired structures, printed in one piece from rigid PLA and flexible TPU and drop-tested. 35 specimens in four batches; the final batch's best-predicted design reached a transmissibility of 0.803, 10% below the best initial specimen.</p>
         <p class="plinks"><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Project page</a> &middot; <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization">Code and threads</a></p>
+      </div>
+    </article>
+    <article class="pcard">
+      <a href="https://github.com/vertical-cloud-lab/byu-vcl" tabindex="-1" aria-hidden="true"><img src="static/images/proj-vertical-lab.jpg" alt="" width="640" height="360" loading="lazy"></a>
+      <div class="pbody">
+        <h3><a href="https://github.com/vertical-cloud-lab/byu-vcl">Vertical lab and CB 154</a></h3>
+        <p>A vertical lab, where instruments ride the trays of vertical lift modules and arms on mobile bases do the carrying, designed and simulated before anything is built, with a plain answer to whether it is worth it. And CB 154, the room the lab works in today, rebuilt as a true-scale model of 310 objects.</p>
+        <p class="plinks"><span>Page coming soon</span> &middot; <a href="https://github.com/vertical-cloud-lab/byu-vcl">Code and threads</a></p>
       </div>
     </article>
   </div>
