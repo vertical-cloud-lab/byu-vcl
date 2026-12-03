@@ -211,8 +211,9 @@ their centres. [`sfm_poses.json`](sfm_poses.json) holds 320 posed frames, 231 fr
 
 [`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
 about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
-the camera on the plan. It was rendered just before the last two changes, the strip curtains' colour and the
-PiPER corner's blue cabinet; [`compare.jpg`](compare.jpg) shows both as they are now.
+the camera on the plan. It was rendered before the strip curtains' colour, the PiPER corner's blue cabinet and the
+moves of 3 December changed; [`compare.jpg`](compare.jpg) shows the scene as it is now. No posed frame sees the
+entrance, and the atomizer shows only through the strip door.
 
 **Why 320 frames, when the walk has far more.** Each phone filmed 3:01 at 30 fps, 1920 × 1080: 5,443 frames from
 phone A and 5,439 from phone B, **10,882 in all**. Take 2 keeps one frame in ten from each phone, three a second, at
