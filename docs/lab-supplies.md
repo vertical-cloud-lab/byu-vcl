@@ -5,13 +5,17 @@ A running list of tools and supplies for the lab, started in
 lab projects, fastening 3D-printed parts, or rePowder atomizer upkeep. Items are grouped into
 one ME purchase request per online vendor, with the same fields as the form. Every Amazon price
 was read off its product page, on 2026-11-04 for Order 1 and 2026-11-05 for Order 5 (Utah
-time), sold or shipped by Amazon unless noted. "~" prices are from earlier listings or deal
-posts. All of them drift, so check at checkout. The reasoning behind the drill and bits is in
-[lab-drill-and-bits.md](lab-drill-and-bits.md).
+time; the cutters on 2026-12-03), sold or shipped by Amazon unless noted. "~" prices are from
+earlier listings or deal posts. All of them drift, so check at checkout. The reasoning behind
+the drill and bits is in [lab-drill-and-bits.md](lab-drill-and-bits.md).
 
-**Status:** Orders 1–4 were ordered on 2026-11-04 as ME orders 13641, 13642 and 13643 (see
-[Receipts](#receipts)). Order 5 hasn't been ordered yet. When an order is placed, add it to
-Receipts.
+**Status (2026-12-03):** Orders 1–4 went in on 2026-11-04 as ME orders 13641, 13642 and 13643,
+and Sterling approved them (gage-erickson on
+[#309](https://github.com/vertical-cloud-lab/byu-vcl/issues/309#issuecomment-7050332591)). By
+2026-12-01, 15 of the 24 items on jss265's count had arrived. The drill, both bit sets, the
+multimeter and five smaller items are still on their way (see [Delivery status](#delivery-status)).
+Order 5 hasn't been ordered yet, and now also has flush cutters for 3D-print supports. When an
+order is placed, add it to [Receipts](#receipts). When something arrives, update Delivery status.
 
 ## Fields shared by every order
 
@@ -80,14 +84,15 @@ Purpose: large tongue-and-groove pliers for fittings on the rePowder atomizer.
 
 ## Order 5: Amazon (not ordered yet)
 
-Purpose: zip ties and heat-shrink tubing for general lab wiring. Both were asked for after ME
-orders 13641–13643 went in.
+Purpose: zip ties and heat-shrink tubing for general lab wiring, and flush cutters for trimming
+supports off 3D-printed parts. All three were asked for after ME orders 13641–13643 went in.
 
 | Merchant Name | Item Description | Website link | Unit Cost | Qty | Asked for by |
 | --- | --- | --- | ---: | ---: | --- |
 | Amazon | ANOSON zip ties, 400-pack: 100 each of 4 in (18 lb), 6 in (25 lb), 8 in (40 lb) and 12 in (45 lb), black UV-resistant nylon. Sold by ANOSON-US, shipped by Amazon | [B0C2Z4L3S6](https://www.amazon.com/dp/B0C2Z4L3S6) | $6.69 | 1 | jss265 |
 | Amazon | Eventronic heat-shrink tubing kit, 600 pcs: 2:1 polyolefin, 12 sizes from 1/24 to 1/2 in, 5 colors, in a storage box. Sold by Ayhh-official, shipped by Amazon | [B072PCQ2LW](https://www.amazon.com/dp/B072PCQ2LW) | $6.99 | 1 | jss265 |
-| | | | **$13.68** | | |
+| Amazon | Hakko CHP-170 micro cutter, flush cut, copper wire up to 1.3 mm (16 AWG). The cutter in the [request's photo](https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-6752531500) is the pink-handled CHP-170-PINK; this listing is the same cutter in red. Sold and shipped by Concorde Electronics, free delivery | [B00FZPDG1K](https://www.amazon.com/dp/B00FZPDG1K) | $14.99 | 1 | brandonmunk |
+| | | | **$28.67** | | |
 
 Optional, only if the lab has no heat gun (see the notes):
 
@@ -146,15 +151,64 @@ Optional, only if the lab has no heat gun (see the notes):
   the glue gun only melts glue sticks. A lighter or the side of the iron will shrink tubing, but
   unevenly, and a flame scorches it. If the lab has no heat gun, add the Wagner HT400. It is
   ETL-listed, and its stand holds it for hands-free shrinking.
-- **Shipping on Order 5.** It is $13.68 without the heat gun. Amazon's free shipping for accounts
-  without Prime starts at $35, which the order only reaches with the heat gun.
+- **Shipping on Order 5.** The zip ties and heat shrink ship from Amazon and come to $13.68.
+  Amazon's free shipping for accounts without Prime starts at $35, which they only reach with the
+  heat gun. The cutters ship free from their own seller and don't count toward the $35.
+- **Flush cutters.** The Hakko CHP-170 is the cutter in brandonmunk's photo and a common pick for
+  3D-print supports, since the flat back of the jaw cuts flush with the part. On 2026-12-03
+  Amazon had no offer of its own, only other sellers: Concorde Electronics at $14.99 or
+  TEquipment at $14.98, both with free delivery, or Radwell at $6.41 plus $9.90 delivery. Amazon
+  puts its typical price at $12.12 (the median over 90 days), so check at checkout whether Amazon
+  sells it again. Cut plastic and copper wire only, up to the 1.3 mm marked on the handle. Steel
+  wire nicks the blades.
+
+## Delivery status
+
+From jss265's count on 2026-12-01
+([comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/323#issuecomment-7329020969)): an
+item with a number next to it had arrived, and one without was still on its way. Ask jss265
+where something was put. Items are matched to the orders above by name, and what was actually
+ordered may differ.
+
+| Item, as on the count | Received | Order above | Status |
+| --- | ---: | :---: | --- |
+| Soldering iron | 1 | 1 | Arrived |
+| Solder | 3 | 1 | Arrived |
+| Insert tips (kit) | 1 | 1 | Arrived |
+| Threaded inserts M2–M5 | 1 | 1 | Arrived |
+| Metric bolts M2–M4 | | 1 | On its way |
+| Combination wrench set | 1 | 1 | Arrived |
+| 3 brushes | | 1 | On its way |
+| Sharpies | 12 | 1 | Arrived |
+| Scraper | 1 | 1 | Arrived |
+| Diamond needle file set | | 1 | On its way |
+| Tape measures | 2 | 1 | Arrived |
+| Pneumatic Y connectors | | 1 | On its way |
+| Glue gun | 1 | 1 | Arrived |
+| Glue gun sticks | full bag | 1 | Arrived |
+| Long-nose pliers | 1 | 1 | Arrived |
+| Multimeter | | 1 | On its way |
+| Masking tape | 9 | 1 | Arrived |
+| Duct tape | 1 | 1 | Arrived |
+| Extension cord | | 1 | On its way |
+| Box cutters | 4 | 1 | Arrived |
+| Groove-joint pliers | 1 | 4 | Arrived |
+| Drill | | 2 | On its way |
+| Drill bit set (tools) | | 3 (driver bits) | On its way |
+| Drill bit set (drill bits) | | 2 | On its way |
+
+- **Box cutters.** The count has 4 box cutters and no X-ACTO set, so the razor-blade request
+  seems to have been ordered as box cutters.
+- **Insert tips.** The Hakko on Order 1 was a placeholder, and the ruthex insert tips fit T18 and
+  900M irons. If the iron that arrived isn't one of those, check that the tips fit it before the
+  first insert job, and record the iron's model here.
 
 ## Receipts
 
-Orders 1–4 went in as these three ME orders on 2026-11-04. jss265 confirmed that between them
-they cover every item asked for up to then. The ME order pages need a BYU login, so which
-vendor and product is on which order isn't recorded here yet, and they may differ from the
-picks above.
+Orders 1–4 went in as these three ME orders on 2026-11-04, and Sterling approved them. jss265
+confirmed that between them they cover every item asked for up to then. The ME order pages need
+a BYU login, so which vendor and product is on which order isn't recorded here yet, and they may
+differ from the picks above. For what has arrived, see [Delivery status](#delivery-status).
 
 | Date ordered | Vendor | Order # | Items | Total | Receipt | Received |
 | --- | --- | --- | --- | ---: | --- | --- |
