@@ -227,8 +227,8 @@ pieces pinned that way and agreeing with each other. On 3 December the entrance 
 first and last half-minute of the walk) and the enclosure's inside (three pieces of 29, 37 and 81 images, t0291–t0402)
 were reconstructed too, at 1.0–1.2 px. They hold together and were used to read what stands where along their walls
 (the atomizer and the cartons above), but they have no landmarks of known plan position yet, so they aren't in
-`sfm_poses.json`. Pinning them (the entrance door's frame, CB158's corner, the enclosure's door frame) would roughly
-double the posed frames; taking every third video frame instead of every tenth would mainly help through the fast
+`sfm_poses.json`. Pinning them (the entrance door's frame, CB158's corner, the enclosure's walls and strip door) would add
+about 260 posed frames; taking every third video frame instead of every tenth would mainly help through the fast
 turns, where neighbouring kept frames are blurred or too far apart to match.
 
 **What they don't cover:** the inside of the enclosure (its SfM pieces, t0294–t0352, did not join any posed frame
@@ -265,8 +265,8 @@ focal length and k1 and re-running bundle adjustment ([`selfcal.py`](selfcal.py)
 Each piece lands on the same values whether the focal lengths start 10% low or 10% high, so these are minima of the
 data, not of the starting point. All are within 2% of the long model and the larger pieces within 1.2%; at the 2–3 m
 of most measurements that is 2–4 cm. The principal point is held at the image centre and the distortion has one
-radial term (k1 ≈ 0.01–0.02, a fraction of a pixel at the edge), the usual model for phone video with the lens's own
-correction already applied; these short stretches can't pin a principal point.
+radial term (k1 0.006–0.04, which moves the frame's side edges by 1.5–10 px), the usual model for phone video with the
+lens's own correction already applied; these short stretches can't pin a principal point.
 
 **The room's right angles give the same answer independently.** In a frame that shows two perpendicular
 directions converging (block courses along one wall and the edges of the next, a door frame, a bench), the two
