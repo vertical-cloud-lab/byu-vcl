@@ -74,7 +74,8 @@ page.
 - **Superseded runs:** each run deletes older `lab-page/refresh-*` branches that have no pull request
   and only `github-actions[bot]` commits. The newer run starts again from the current `main`, so it
   proposes those changes again if they still hold. A branch with a pull request (open, closed or
-  merged), or with a commit from a person, stays.
+  merged), or with a commit from a person, stays. The links in older comments on the tracking issue
+  stop working once their branch is gone; use the newest one.
 - **What it can't do:** the session gets the job's read-only `GITHUB_TOKEN` and one Claude seat
   token, nothing else: no tailnet, devices, MQTT or other secrets. It can't push, comment or open
   anything. Only the second job writes: a new branch, the `lab-page-refresh` label and tracking
