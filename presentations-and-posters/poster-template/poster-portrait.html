@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#betterposter: portrait layout (36 x 48 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<!-- Keep @page equal to the size-* class on <body>. For A0 use size-a0-portrait and 33.1in 46.8in. -->
+<style>@page { size: 36in 48in; margin: 0; }</style>
+</head>
+<!--
+  Portrait #betterposter: the takeaway goes in the top band, where the eye lands first; the formal
+  title sits under it, small. Build with:  python build.py poster-portrait.html
+-->
+<body class="layout-portrait size-36x48 theme-charcoal">
+<main class="poster-page">
+
+  <header class="band takeaway region">
+    <h2 class="main-finding">Teach people what you learned <strong>in 5 seconds</strong>
+      (a <strong>takeaway</strong>, not a title).</h2>
+  </header>
+
+  <div class="body region">
+    <p class="title"><i>Title goes here: investigating the dynamics of X on Y.</i></p>
+
+    <p class="callout"><b>Background:</b> one or two sentences. Who cares, and why now?</p>
+
+    <section class="cards">
+      <article class="card">
+        <h3><b>Result 1:</b> quickly explain what the graph shows. Help people think.</h3>
+        <figure><img src="assets/example-figure.svg" alt="Placeholder graph"></figure>
+      </article>
+      <article class="card">
+        <h3><b>Result 2:</b> big figures are easier to skim at a distance, and more accessible.</h3>
+        <figure><img src="assets/example-figure.svg" alt="Placeholder graph"></figure>
+      </article>
+    </section>
+
+    <section>
+      <div class="section-head">Methods <span class="tag">Survey</span><span class="tag">Longitudinal</span></div>
+      <ol class="steps">
+        <li>Step one, as a short sentence a passer-by can follow.</li>
+        <li>Step two. Show it with a picture where you can.</li>
+      </ol>
+    </section>
+
+    <p class="callout"><b>Limitation:</b> the one caveat a careful reader would ask about first.</p>
+  </div>
+
+  <footer class="band footer">
+    <div class="qr" data-qr="https://doi.org/10.0000/replace-with-your-paper"></div>
+    <p class="authors"><span class="nowrap"><b>Leeroy</b> Jenkins</span>, <span class="nowrap">Author Two</span>,
+      <span class="nowrap">Author Three</span>
+      <span class="affil">Dept. of Mechanical Engineering, Brigham Young University</span></p>
+    <img class="logo" src="assets/logo-placeholder.svg" alt="Logo">
+  </footer>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>

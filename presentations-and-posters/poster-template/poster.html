@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#betterposter: Original layout (54 x 36 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<!-- Keep @page equal to the size-* class on <body>. -->
+<style>@page { size: 54in 36in; margin: 0; }</style>
+</head>
+<!--
+  Edit the text in place. Build with:  python build.py poster.html   (QR codes, checks, PDF + PNG)
+  Read ../principles.md first; the comments below are the short version.
+-->
+<body class="layout-original size-54x36 theme-charcoal">
+<main class="poster-page">
+
+  <!-- LEFT: the silent presenter. What you would say if you were standing there.
+       Black and grey text only: colour belongs to the centre and to figures. -->
+  <aside class="sidebar silent-presenter region">
+    <header>
+      <h1 class="title">Title of the study:<span class="subtitle">the formal title lives here, small</span></h1>
+      <div class="presenter">
+        <img class="photo" src="assets/example-photo.svg" alt="">
+        <p><span class="label">Presenter</span><span class="name"><span class="first">Leeroy</span> Jenkins</span></p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Background</h2>
+      <p><b>Who cares?</b> Explain why your study matters in the fastest, most brutal way possible
+        (feel free to add a graphic).</p>
+    </section>
+
+    <section>
+      <h2>Methods</h2>
+      <ol>
+        <li>Collected [what] from [population].</li>
+        <li>Tested it with [process].</li>
+        <li>Illustrate your methods if you can.</li>
+        <li><b>Try a flowchart!</b></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <ul>
+        <li>Graph or table with <b>essential results only</b>.</li>
+        <li>Everything else goes in the ammo bar.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- CENTRE: the billboard. One finding, as a sentence, in plain English, with the key words in
+       Black weight. Someone walking past should get it in about five seconds. -->
+  <section class="main region">
+    <h2 class="main-finding"><strong>Main finding</strong> goes here, translated into
+      <strong>plain English</strong>. <strong>Emphasize</strong> the important words.</h2>
+
+    <figure class="key-figure">
+      <img src="assets/example-figure.svg" alt="Placeholder: the new method rises faster than the baseline">
+      <figcaption>Visualize your finding with an image, a graph or a key figure.</figcaption>
+    </figure>
+
+    <footer class="qr-row">
+      <div class="qr" data-qr="https://doi.org/10.0000/replace-with-your-paper"></div>
+      <span class="arrow">&larr;</span>
+      <p class="qr-label"><b>Take a picture</b> to<br><b>download</b> the <b>full paper</b></p>
+    </footer>
+  </section>
+
+  <!-- RIGHT: the ammo bar. For the people who stop and ask: extra graphs, tables, caveats.
+       Keep it messy. It is for you. -->
+  <aside class="sidebar ammo-bar region">
+    <section>
+      <h2>Ammo bar</h2>
+      <p>Replace this with your&hellip;</p>
+      <ul>
+        <li>Extra graphs</li>
+        <li>Extra tables</li>
+        <li>Extra figures</li>
+        <li>The nuance you are worried about leaving out</li>
+        <li><b>Keep it messy!</b> This section is just for you.</li>
+      </ul>
+    </section>
+
+    <footer class="authors">
+      <span class="nowrap"><b>Leeroy</b> Jenkins</span>, <span class="nowrap">Author Two</span>,
+      <span class="nowrap">Author Three</span>
+      <span class="affil">Dept. of Mechanical Engineering, Brigham Young University</span>
+    </footer>
+    <img class="logo" src="assets/logo-placeholder.svg" alt="Logo">
+  </aside>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>
