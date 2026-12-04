@@ -56,5 +56,26 @@
    }
   ],
   "script": "src/robo_3.py"
+ },
+ {
+  "id": "robo-4",
+  "discipline": "Robotics and operations",
+  "title": "Stocking metal up front gets there 2.9× sooner",
+  "clip": "clips/robo-4-twin-stock-up-front.mp4",
+  "course_idea": "boundary-condition assumptions",
+  "notes": "Course idea: boundary-condition assumptions: in the digital twin, what you assume at the edge of the model (here, when metal arrives) moved the answer more than the algorithm inside it, just as a clamp-versus-pin choice can outweigh mesh refinement in FEA. Medians of 12 simulated years from the twin's round 2: with a metallurgist's heuristic choosing experiments, stocking all feedstock except scandium and erbium at the start reached the state of the art in 37 days, against 107 when ordering metal as it goes (the lab's practice today); with BOFN (Bayesian optimization of function networks) 123 against 189 days. Caveats: these are simulated campaigns from the twin, not measurements; the year's best aluminium alloy changed little either way (−0.03 ± 0.01 and −0.03 ± 0.05); the spread across seeds is wide (see twin_round2.md for ranges).",
+  "sources": [
+   {
+    "file": "vertical-lab/notes/twin_round2.md",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "357d149"
+   },
+   {
+    "file": "docs/digital-twin-findings.md",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "357d149"
+   }
+  ],
+  "script": "src/robo_4.py"
  }
 ]
