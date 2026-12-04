@@ -1,0 +1,111 @@
+name: Deploy lab page
+
+# Publishes the lab page (docs/index.html + docs/static/) to
+# https://vertical-cloud-lab.github.io/byu-vcl/, and the vertical lab project
+# page (docs/vertical-lab/) to https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/.
+# Nothing else in docs/ is published.
+#
+# Pull requests that touch the page run the build and link check only;
+# deploying happens on pushes to main and on manual runs from main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/static/**'
+      - 'docs/lab-page/**'
+      - 'docs/vertical-lab/**'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'docs/index.html'
+      - 'docs/static/**'
+      - 'docs/lab-page/**'
+      - 'docs/vertical-lab/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The People, Projects, Publications, Talks and Recent sections are
+      # rendered from docs/lab-page/*.yml; this fails if index.html is stale
+      # or a data file breaks the page's public-only rules.
+      - name: Check the page matches docs/lab-page
+        run: python3 docs/lab-page/render.py --check
+
+      - name: Stage the pages
+        run: |
+          mkdir -p _site/static
+          cp docs/index.html docs/.nojekyll _site/
+          # Only what the page serves; SOURCES.md, make_media.py and the rest
+          # of docs/ stay in the repo.
+          cp -r docs/static/images docs/static/videos _site/static/
+          # The vertical lab project page (PR 501) at /byu-vcl/vertical-lab/,
+          # once it is on main. Same rule: only its page and media.
+          if [[ -f docs/vertical-lab/index.html ]]; then
+            mkdir -p _site/vertical-lab/static
+            cp docs/vertical-lab/index.html _site/vertical-lab/
+            for d in images videos; do
+              if [[ -d "docs/vertical-lab/static/$d" ]]; then
+                cp -r "docs/vertical-lab/static/$d" _site/vertical-lab/static/
+              fi
+            done
+          fi
+
+      - name: Check local links on every page
+        run: |
+          python3 - <<'EOF'
+          import re, pathlib, sys
+          site = pathlib.Path("_site")
+          bad = 0
+          for page in sorted(site.rglob("index.html")):
+              html = page.read_text(encoding="utf-8")
+              refs = set()
+              for attr, val in re.findall(r'(src|href|poster|srcset)="([^"]+)"', html):
+                  if attr == "srcset":  # "a.png 2x, b.png 3x": check each file
+                      refs.update(c.split()[0] for c in val.split(",") if c.strip())
+                  else:
+                      refs.add(val)
+              local = sorted(r for r in refs
+                             if not re.match(r'(?:[a-z]+:|#|//)', r))
+              missing = [r for r in local
+                         if not (page.parent / r.split("#")[0].split("?")[0]).exists()]
+              print(f"{page.relative_to(site)}: {len(local)} local references, {len(missing)} missing")
+              for r in missing:
+                  print("  missing:", r)
+              bad += len(missing)
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - name: Site size
+        run: du -sh _site _site/* | sort -h
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

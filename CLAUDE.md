@@ -53,6 +53,20 @@ finished work stops landing.
   needed. Never echo, log, or commit a token value; the script prints only
   statuses and lengths.
 
+## The lab page (`docs/index.html`, GitHub Pages)
+
+`pages.yml` publishes two pages from `docs/`: the lab page, `docs/index.html` plus `docs/static/`, at
+<https://vertical-cloud-lab.github.io/byu-vcl/>, and the vertical lab and CB 154 project page,
+`docs/vertical-lab/`, at `/byu-vcl/vertical-lab/`. Nothing else in `docs/` is served. On the lab page,
+People, Projects, Publications, Talks and Recent are generated from `docs/lab-page/*.yml` by
+`python3 docs/lab-page/render.py`: edit the YAML, run it, and commit both. The page is public, so only
+published papers and public preprints, public videos, and students who have agreed to be listed
+(`listed: true` plus `agreed:` in `members.yml`, which only Sterling sets). No contact details and no
+photos of students. The weekly refresh (`lab-page-refresh.yml`, instructions in
+`docs/lab-page/PROMPT.md`) can't open pull requests, because the org doesn't let Actions do that: it
+pushes a `lab-page/refresh-*` branch and posts its summary and an *Open the pull request* link on the
+tracking issue labelled `lab-page-refresh`. `docs/lab-page/README.md` has the rest.
+
 ## Edison Scientific
 
 When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &, or the Monitor tool) — the runner is destroyed the moment you post your final comment, killing background processes; Monitor counts as background and dies the same way. Also be aware that the agent harness BLOCKS the shell `sleep` builtin in foreground Bash calls (the error message suggests Monitor — do NOT follow that suggestion, it recreates the background-death failure; this killed several past sessions). The pattern that works: put the wait INSIDE a single blocking Python call — Python-side `time.sleep` is not blocked — and run it as ONE foreground Bash call with an explicit long timeout (max 3600000 ms). Run exactly this (adjust only the task-id path):
