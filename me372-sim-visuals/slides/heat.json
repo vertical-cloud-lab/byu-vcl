@@ -1,0 +1,44 @@
+[
+  {
+    "id": "heat-1",
+    "discipline": "Heat transfer",
+    "title": "Drain the bores: the part's own heat dries a film",
+    "clip": "clips/heat-1-vacuum-drying.mp4",
+    "course_idea": "boundary-condition assumptions",
+    "notes": "Course idea: boundary-condition assumptions: once the part's own 1.6 kJ is spent, a full bore dries only as fast as heat crosses the basket contacts, and the assumed contact conductance (0.01 vs 0.05 W/K) alone moves the answer from 16 to 55 min. This is the lumped energy budget in machining_sim.py drying() (PR 373) for an Al cup + plug (35.3 g x 0.90 J/g K) cooling from the dryer's 45 C wall to IPA's boiling point at the condenser's 7 mbar (-4.9 C, Antoine), against IPA at 0.786 g/mL and 756 J/g: a 0.2 mL film needs 0.1 kJ, a 6.2 mL bore 3.7 kJ. After the part's heat, the only supply is radiation (emissivity 0.10, 0.18 W) plus contact conduction. The curves are a piecewise-linear replay of that budget (part heat spread over the 3 min pump-down, then constant heat flow), not a transient simulation; the contact conductance range is assumed, not measured. Cu parts (116.8 g x 0.385) give 9-36 min for a full bore.",
+    "sources": [
+      {
+        "file": "vertical-lab/machining_sim.py",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "cb509fb"
+      },
+      {
+        "file": "vertical-lab/notes/machining.md",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "6382b92"
+      }
+    ],
+    "script": "src/heat_1.py"
+  },
+  {
+    "id": "heat-2",
+    "discipline": "Heat transfer",
+    "title": "Halve the droplet and it sheds its heat 4× faster",
+    "clip": "clips/heat-2-droplet-cooling.mp4",
+    "course_idea": "hand calc vs. FEA",
+    "notes": "Course idea: hand calc vs. FEA: the Biot number of an atomized droplet is about 2x10^-4 (h d/6 over liquid Al's ~90 W/m K), far below 0.1, so the one-line lumped hand calc is the whole model and a meshed FEA would give the same curve. The twin's droplet_cooling() (twin/instruments/micro.py) uses Newtonian cooling in argon, dT/dt = 6 h (T - 25) / (rho c d) with h = Nu k_Ar / d, Nu = 4 and k_Ar = 0.03 W/m K (both assumed there), rho c = 2.4 MJ/m3 K for Al and 150 K of superheat over the 660 C liquidus. Since h scales as 1/d, the rate scales as 1/d^2: 3.8x10^5, 9.4x10^4 and 2.4x10^4 K/s at 25, 50 and 100 um. The animation stops at the liquidus because the latent heat of freezing is left out of the model; with Nu from Ranz-Marshall (it grows with d) the real exponent sits between -1.5 and -2. Not the atomizer collection cup, which digital-alloy-lab covers.",
+    "sources": [
+      {
+        "file": "vertical-lab/twin/instruments/micro.py",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "357d149"
+      },
+      {
+        "file": "vertical-lab/notes/twin_instruments_micro.md",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "357d149"
+      }
+    ],
+    "script": "src/heat_2.py"
+  }
+]

@@ -1,0 +1,60 @@
+[
+ {
+  "id": "robo-1",
+  "discipline": "Robotics and operations",
+  "title": "A 131 kg steel plate moves the tipping point from 466 N to 829 N",
+  "clip": "clips/robo-1-mir-tipping.mp4",
+  "course_idea": "boundary-condition assumptions",
+  "notes": "Course idea: boundary-condition assumptions: the answer depends on where you put the supports (casters at ±325 × ±225 mm, an estimate because MiR doesn't publish them), half the weight on the drive wheels, and μ = 0.6 at the floor. Hand calc to check live: sliding starts at μ·(W/2) = 0.6 × 0.5 × 171.5 kg × 9.81 = 505 N without the plate and 891 N with it (302.8 kg), matching stability() exactly. Tipping balances W·a against F·h with h = 1,331 mm to the latch tab; back-solving gives a ≈ 0.37 m in both cases. The latch needs 100 N (expected) to 200 N (stiff), so even without the plate the margin is 2.3× at worst; the plate takes it to 4.1× to 8.3×. The plate adds 131 kg about 320 mm off the floor and drops the centre of gravity from 442 to 389 mm. Caveats: the masses of the cabinet, gripper and carrier, and the caster positions, are estimates; the tilt on screen is exaggerated to make the moment visible, and the sketch is schematic, not the model's geometry.",
+  "sources": [
+   {
+    "file": "vertical-lab/notes/alloy_atomize.md",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "2fb8f8b"
+   },
+   {
+    "file": "vertical-lab/out/alloy_atomize_stability.json",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "1601a81"
+   }
+  ],
+  "script": "src/robo_1.py"
+ },
+ {
+  "id": "robo-2",
+  "discipline": "Robotics and operations",
+  "title": "32 teeth hold the chain's chordal bob to 0.23 mm",
+  "clip": "clips/robo-2-chordal-action.mp4",
+  "course_idea": "hand calc vs. FEA",
+  "notes": "Course idea: hand calc vs. FEA: the one-line hand calc R(1 − cos(π/N)) with R = P / (2 sin(π/N)) gives 0.23 mm for #35 chain (P = 9.525 mm) on 32 teeth, and the multi-doser's exact pin-by-pin kinematics model (kinematics.py) states the same 0.23 mm. The rise roughly halves each time the tooth count doubles (0.84 mm at 9T, 0.47 at 16T), and the speed ripple scales the same way (1 − cos(π/N) = 0.48 % at 32T). That is why the carousel uses 32T sprockets even though they cost space: the chain carries the dosing modules, so every bump is a bump at the balance. Shigley's chain chapter recommends at least 17 teeth for smooth running; this is the reason. The 9T and 16T sprockets are comparisons, not designs in the repo.",
+  "sources": [
+   {
+    "file": "vertical-lab/multidoser/chain-carousel-v5/params.py",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "c6bd8b9"
+   },
+   {
+    "file": "vertical-lab/multidoser/chain-carousel-v5/kinematics.py",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "c6bd8b9"
+   }
+  ],
+  "script": "src/robo_2.py"
+ },
+ {
+  "id": "robo-3",
+  "discipline": "Robotics and operations",
+  "title": "Planning in joint space took arm collisions to zero",
+  "clip": "clips/robo-3-collision-audit.mp4",
+  "course_idea": "boundary-condition assumptions",
+  "notes": "Course idea: boundary-condition assumptions: a collision check is only as good as its rules for what may touch. Here the gripper may touch the part it handles and that part's fixtures, within 4 s of a grasp and only up to 1.5 mm deep, and every mesh counts as drawn, not as its convex hull. Before: straight lines in joint space, with the IK branch nearest the current pose (often elbow-down through the robot's own cabinet). After: try every IK branch, take the straight joint line if it's clear, otherwise RRT-Connect checked every 1.5°. Numbers are frames with at least one collision, from FCL mesh-mesh checks on every frame (python-fcl). Caveat: the round-4 chapters were later rewritten in round 5; their residual collisions were fixed by moving fixtures, not by the planner alone.",
+  "sources": [
+   {
+    "file": "vertical-lab/notes/arm_collisions.md",
+    "branch": "claude/twin-round5-20261127",
+    "commit": "fbcea00"
+   }
+  ],
+  "script": "src/robo_3.py"
+ }
+]
