@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Vertical Cloud Lab: a vertical lab for materials discovery, and the room it starts from</title>
+  <meta name="description" content="BYU's Vertical Cloud Lab builds self-driving labs for new structural, aerospace and energy materials. Its design study for a vertical lab puts instruments on the trays of vertical lift modules, worked by robot arms on mobile bases, and simulates it first as a digital twin. Today the lab is one room, CB 154, shown here as a true-scale model rebuilt from a two-phone walk.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Vertical Cloud Lab">
+  <meta property="og:description" content="A vertical lab, where the instruments come to the robot, designed and simulated first; and CB 154, the room the lab works in today. Vertical Cloud Lab, BYU.">
+  <meta property="og:image" content="https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --text: #363636;
+      --muted: #4a4a4a;
+      --soft: #6b6b6b;
+      --link: #2160c4;
+      --button: #363636;
+      --light: #f5f5f5;
+      --rule: #e8e8e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #fff;
+      font-family: "Noto Sans", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .prose a, figcaption a, .note a, td a { text-decoration: underline; text-decoration-color: rgba(33, 96, 196, .3); text-underline-offset: .15em; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    .narrow { max-width: 820px; }
+
+    /* Title block */
+    .hero { padding: 3.5rem 0 1rem; text-align: center; }
+    .home { text-align: left; font-size: .95rem; margin: -2.25rem 0 1.6rem; }
+    .home a { color: var(--muted); }
+    .title {
+      font-family: "Google Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 2.4rem; font-weight: 600; line-height: 1.2; margin: 0 auto 1.25rem; max-width: 900px;
+    }
+    .tagline { font-size: 1.3rem; margin: -.4rem auto 1.1rem; max-width: 820px; color: var(--muted); }
+    .authors { font-size: 1.2rem; margin: 0 0 .35rem; }
+    .authors span { display: inline-block; margin: 0 .4rem; white-space: nowrap; }
+    .affiliations { font-size: 1.05rem; color: var(--muted); margin: 0; }
+    .venue { font-size: 1.05rem; margin: .9rem 0 0; }
+    .venue span { display: inline-block; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.4rem 0 0; }
+    .button {
+      display: inline-flex; align-items: center; gap: .45em;
+      background: var(--button); color: #fff; border-radius: 9999px;
+      padding: .5em 1.1em; font-size: 1rem; line-height: 1.2;
+    }
+    .button:hover { background: #222; text-decoration: none; }
+    .button svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Teaser */
+    .teaser { padding: 1.5rem 0 0; }
+    .teaser video { width: 100%; height: auto; display: block; border-radius: 6px; background: #000; }
+    .teaser .subtitle { text-align: center; font-size: 1.25rem; margin: 1rem auto .25rem; max-width: 820px; }
+    .teaser .credit { text-align: center; font-size: .9rem; color: var(--soft); margin: 0 auto; max-width: 820px; }
+
+    /* Sections */
+    section { padding: 2.5rem 0; }
+    section.light { background: var(--light); }
+    h2 {
+      font-family: "Google Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 2rem; font-weight: 600; text-align: center; margin: 0 0 1.1rem; line-height: 1.25;
+    }
+    h3 { font-size: 1.3rem; font-weight: 600; margin: 2.2rem 0 .6rem; }
+    .prose p { text-align: justify; hyphens: auto; margin: 0 0 1rem; }
+    .prose ul { padding-left: 1.3rem; } .prose li { margin: .3rem 0; }
+    .lead { max-width: 820px; margin: 0 auto; }
+
+    /* Figures and clips */
+    figure { margin: 1.75rem 0; }
+    figure img, figure video { width: 100%; height: auto; display: block; }
+    figure img { border-radius: 4px; }
+    figure video { border-radius: 6px; background: #000; }
+    figure.mid, figure.clip { max-width: 820px; margin-left: auto; margin-right: auto; }
+    .clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1.5rem; margin: 1.75rem 0; align-items: start; }
+    .clips figure { margin: 0; }
+    figcaption { font-size: .92rem; color: var(--muted); margin-top: .7rem; line-height: 1.5; }
+    figcaption b { color: var(--text); }
+    details { margin-top: .45rem; }
+    details > summary { cursor: pointer; color: var(--link); font-size: .9rem; }
+    details > summary:hover { text-decoration: underline; }
+    details p { margin: .4rem 0; }
+
+    /* What a figure shows */
+    .tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; border-radius: 4px; padding: .05rem .4rem; margin-right: .08rem; vertical-align: .08rem; }
+    .tag.real { background: #e3f1e6; color: #1f6b33; }
+    .tag.sim { background: #fdf0d9; color: #8a5300; }
+    .tag.render { background: #ece6f6; color: #5a3a8c; }
+    .tag.plan { background: #e6eef8; color: #2b5a8c; }
+    .tagkey { font-size: .9rem; color: var(--muted); margin: 1rem 0 0; }
+
+    /* Video embed: click-to-play, so YouTube's player loads only when someone presses play. */
+    .embed { position: relative; width: 100%; padding-top: 56.25%; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
+    .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .yt { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #000; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; background: rgba(33, 33, 33, .85); border-radius: 12px; }
+    .yt .play::after { content: ""; position: absolute; left: 26px; top: 14px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+    .yt:hover .play, .yt:focus-visible .play { background: #f00; }
+
+    /* Chapters */
+    .chapters { columns: 2; column-gap: 2rem; padding: 0; margin: 1rem 0 0; list-style: none; font-size: .95rem; }
+    .chapters li { break-inside: avoid; margin: 0 0 .3rem; }
+    .chapters a.t { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
+
+    /* Numbers */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin: 1.5rem 0 .5rem; }
+    .stat { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: .8rem .9rem; text-align: center; }
+    .stat b { display: block; font-size: 1.6rem; line-height: 1.2; color: var(--text); font-weight: 600; }
+    .stat span { font-size: .85rem; color: var(--muted); }
+
+    /* Three ideas */
+    .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin: 1.4rem 0 .4rem; }
+    .idea { background: var(--light); border-radius: 8px; padding: .85rem 1rem; }
+    .idea h4 { margin: 0 0 .3rem; font-size: 1.02rem; font-weight: 600; }
+    .idea p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+    /* Cards and tables */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .9rem; margin-top: 1rem; }
+    .card { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: .85rem 1rem; }
+    .card h4 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
+    .card p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .tablewrap { overflow-x: auto; margin: .8rem 0 .4rem; }
+    table.status { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .93rem; line-height: 1.45; }
+    table.status th, table.status td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); }
+    table.status th { font-size: .82rem; color: var(--soft); font-weight: 600; }
+    table.status td:first-child { width: 30%; }
+    table.status td:first-child b { display: block; }
+    table.status .thr { font-size: .82rem; color: var(--soft); }
+    @media (max-width: 640px) {
+      table.status { min-width: 0; }
+      table.status thead { display: none; }
+      table.status tr { display: block; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+      table.status td, table.status td:first-child { display: block; width: auto; border: 0; padding: .12rem 0; }
+      table.status td[data-label]::before { content: attr(data-label) ": "; color: var(--soft); font-size: .82rem; }
+    }
+    .muted { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
+    .note { font-size: .85rem; color: var(--soft); margin: .2rem 0 0; }
+    .note + .prose { margin-top: 1.4rem; }
+
+    /* References: author-year, hanging indent */
+    ul.refs { list-style: none; padding: 0; margin: .3rem 0 1.1rem; font-size: .9rem; color: var(--muted); }
+    ul.refs li { margin: 0 0 .5rem; padding-left: 1.2rem; text-indent: -1.2rem; }
+    ul.refs .why { color: var(--soft); }
+
+    pre {
+      background: var(--light); padding: 1.1rem 1.4rem; border-radius: 6px; overflow-x: auto;
+      font-size: .85rem; line-height: 1.45; margin: 0;
+    }
+    section.light pre { background: #fff; }
+    footer { padding: 2rem 0 3rem; text-align: center; font-size: .9rem; color: var(--muted); background: var(--light); }
+    footer p { margin: .3rem 0; }
+
+    @media (max-width: 720px) {
+      .hero { padding-top: 2.25rem; }
+      .home { margin: -1.5rem 0 1rem; }
+      .title { font-size: 1.6rem; }
+      .tagline { font-size: 1.1rem; }
+      .affiliations { font-size: .95rem; }
+      h2 { font-size: 1.6rem; }
+      .teaser .subtitle { font-size: 1.1rem; }
+      .prose p { text-align: left; }
+      .clips { grid-template-columns: 1fr; }
+      .chapters { columns: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .ideas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <p class="home"><a href="../">&larr; Vertical Cloud Lab home</a></p>
+    <h1 class="title">The Vertical Cloud Lab</h1>
+    <p class="tagline">Self-driving labs for structural, aerospace and energy materials: a vertical lab where the instruments come to the robot, designed and simulated first, and CB&nbsp;154, the room the lab works in today</p>
+    <p class="authors"><span>Sterling G. Baird</span> <span>and the Vertical Cloud Lab</span></p>
+    <p class="affiliations">Department of Mechanical Engineering, Brigham Young University, Provo, Utah</p>
+    <p class="venue"><span>The vertical lab was part of an <a href="#talk">invited talk at the 2026 MRS Fall Meeting</a></span></p>
+
+    <nav class="buttons" aria-label="Links">
+      <a class="button" href="https://github.com/vertical-cloud-lab/byu-vcl">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+        <span>Code and threads</span>
+      </a>
+      <a class="button" href="#talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
+        <span>Talk</span>
+      </a>
+      <a class="button" href="#vertical">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1.5"/><path d="M6 7h12M6 12h12M6 17h12"/></svg>
+        <span>The vertical lab</span>
+      </a>
+      <a class="button" href="#worth">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+        <span>Is it worth it?</span>
+      </a>
+      <a class="button" href="#cb154">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V5l9-3 9 3v16"/><path d="M3 21h18M9 21v-6h6v6"/></svg>
+        <span>CB 154</span>
+      </a>
+      <a class="button" href="#cloud">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-9.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>
+        <span>Run from a comment</span>
+      </a>
+      <a class="button" href="#future">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        <span>Future work</span>
+      </a>
+      <a class="button" href="#related">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Related projects</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="teaser">
+  <div class="container">
+    <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Render: a lab model with two tall vertical lift modules and racks of shelving; grey robot arms on mobile bases work at instruments along the alloy route: a powder doser and balance, an atomizer, a sieve shaker, a powder-bed printer, an X-ray diffractometer, a tensile tester, a grinder-polisher and an electron microscope; then the whole lab at speed">
+      <source src="static/videos/teaser.mp4" type="video/mp4">
+    </video>
+    <p class="subtitle">In a vertical lab, instruments ride the powered trays of vertical lift modules, and arms on mobile bases do the carrying, so the lab grows upward instead of across the floor.</p>
+    <p class="credit"><span class="tag render">Render</span> The design study's 3-D model, at twice speed: the lab set up, its safety equipment, then each station of the alloy route in turn, from charging a cup of metal to the electron microscope, and the whole lab at work. None of it has been built or bought. The overview cut of 2 Dec 2026 from <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">#390</a>.</p>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="container narrow">
+    <h2>Overview</h2>
+    <div class="prose">
+      <p>A self-driving lab is one where robots run the experiments that algorithms choose, and the results choose the next experiments. The Vertical Cloud Lab at Brigham Young University builds them to discover new structural, aerospace and energy materials, starting with aluminum and copper alloys for metal 3-D printing. Making and testing one alloy takes a chain of instruments: a powder doser and balance to weigh out the metals, an atomizer to turn the melt into powder, a sieve, a laser powder-bed printer, a tensile tester, a grinder-polisher and an electron microscope. The lab's question is how to arrange such a chain so that robots can run it day and night, and so that people elsewhere can use it.</p>
+      <p>The lab's name gives its three answers, and each has a thread of work behind it:</p>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Vertical automation</h4><p>Instruments sit on the trays of vertical lift modules, which bring each one to the robot or person who needs it, instead of the robot travelling between benches. <a href="#vertical">The design study</a> is the focus of this page.</p></div>
+      <div class="idea"><h4>Cloud experimentation</h4><p>Instruments are reachable remotely. Here, someone comments in a GitHub thread and an agent runs the instrument from the computer beside it, under rules that keep people in charge. <a href="#cloud">How that works</a>.</p></div>
+      <div class="idea"><h4>Frugal twins</h4><p>Low-cost, modular physical twins of expensive systems, for low-risk prototyping and cheaper experiments (<a href="https://doi.org/10.1039/D3DD00223C">Lo et al. 2024</a>), such as <a href="https://doi.org/10.1039/D5DD00180C">AMPERE-2</a> for electrocatalyst discovery.</p></div>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Today the lab is one room, <a href="#cb154">CB 154</a> in BYU's Clyde Building, about 700 square feet. It holds an ultrasonic atomizer in a steel enclosure, a powder doser, a CubXL pipetting gantry with a potentiostat, an Opentrons OT-2 and a robot arm that tends a 3-D printer. On 30 Nov 2026 a lab member filmed the room with two phones, and from that walk an agent rebuilt it as a true-scale model of 310 objects, shown below beside the frames it was built from.</p>
+      <p>The vertical lab is what comes next, and none of it exists yet, so it is being built first in software: a 3-D model of every station, and a digital twin that runs a simulated vertical lab and a simulated conventional lab on the same random seeds, so that the two can be compared like with like. The verdict so far, given plainly: the vertical lab needs about a quarter less floor and, with an optimizer, reaches some targets sooner, but it costs far more, its arms would sit idle most of the day, and outside users would make it worse rather than better (<a href="#worth">is it worth it?</a>).</p>
+      <p>Most of the work on this page was done by AI agents (Claude Code) called from GitHub issues and pull requests in this repository, each session's prompt and reply public in its thread. Numbers like <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/303">#303</a> link to those threads. Sibling pages cover the <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a>, the <a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">tensegrity robots</a>, the <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/97">robot arm</a> and the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/316">alloy work</a>.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>700&nbsp;ft&sup2;</b><span>CB 154, the lab today: 25.78 &times; 31.38&nbsp;ft inside</span></div>
+      <div class="stat"><b>310</b><span>objects in the true-scale model of CB 154, each its own 3-D asset</span></div>
+      <div class="stat"><b>51&nbsp;%</b><span>less floor for the vertical lab's 45 trays stacked than laid out flat: 3,145 against 6,368&nbsp;ft&sup2; (a design layout)</span></div>
+      <div class="stat"><b>1 to 2&nbsp;%</b><span>of the time the twin's mobile arms would be busy: moving samples is not the bottleneck</span></div>
+    </div>
+    <p class="note">Sources: the room's size from Facilities' plan and a tape measure (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/31">#31</a>); the model in <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a>; floor space, with the safety equipment's floor rules, in <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>; the arms' use in <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a>.</p>
+    <p class="tagkey">Figures are tagged by what they show: <span class="tag real">Real</span> for footage, photos and measurements; <span class="tag render">Render</span> for 3-D models and animations; <span class="tag sim">Simulation</span> for the digital twin; and <span class="tag plan">Plan</span> for work proposed but not done.</p>
+  </div>
+</section>
+
+<section id="talk" class="light">
+  <div class="container">
+    <h2>Talk</h2>
+    <div class="lead">
+      <div class="embed">
+        <a class="yt" href="https://www.youtube.com/watch?v=eUNQRj4TdqA&amp;t=1607s" data-id="eUNQRj4TdqA" data-start="1607" aria-label="Play the talk from 26:47: the vertical lab">
+          <img src="static/images/talk_title.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
+        </a>
+      </div>
+      <p style="margin:.9rem 0 0"><b>Agentic Lifestyles for Materials Research in the Era of AI.</b> Sterling Baird's invited talk at the 2026 MRS Fall Meeting in Boston (MT03.02.02, 30 Nov 2026), recorded afterwards, 44&nbsp;min. The player starts at 26:47, where the vertical lab comes in. Everything from the talk is on <a href="https://sgbaird.github.io/mrs-2026/">its own page</a>.</p>
+      <ul class="chapters" aria-label="The video's chapters">
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=0">0:00</a> Introduction</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=78">1:18</a> 6,000 agent sessions, and four principles</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=193">3:13</a> From line completions to cloud agents</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=278">4:38</a> Why metal 3D printing, and the alloy search space</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=523">8:43</a> Making powder: ultrasonic atomization</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=733">12:13</a> Charge cups and a generatively prototyped powder doser</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1046">17:26</a> Camera mounts and a robot arm</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1176">19:36</a> An agent-designed desktop LPBF machine</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1607">26:47</a> <b>The vertical lab</b></li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1959">32:39</a> How a lab agent session works</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2057">34:17</a> Literature searches and an HPC campaign</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2137">35:37</a> Students working with agents</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2450">40:50</a> Prompting matters</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2519">41:59</a> A tutorial, and a closing question</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vertical">
+  <div class="container">
+    <h2>The vertical lab, designed and simulated first</h2>
+    <div class="prose lead">
+      <p>A conventional lab spreads its instruments over benches and rooms, and people or robots walk between them. A vertical lab turns that around: "equipment comes to the operator." Benchtop instruments sit on powered trays in vertical lift modules, the tall automated shelving that warehouses use; the current design has two 30&nbsp;ft Kardex Shuttles. A lift module brings a tray to its opening when it is needed and stores it overhead the rest of the time, with power in its slot so that the instrument keeps running. Robot arms on mobile bases, UR12e arms on MiR250s in the design study, work at the openings and at the twelve machines too big for a tray, which stay on the floor, and carry samples between them (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/303">#303</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>).</p>
+      <p>The design study follows the whole alloy route in a 3-D model, station by station. Its follow-up threads work through what a real building would need: the cameras on the mobile arms (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/364">#364</a>), floor cleaning with an explosion-proof vacuum (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/366">#366</a>), automated machining of the charge cups (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">#367</a>), waste streams (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/368">#368</a>), the CubXL's pipettes (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/365">#365</a>), security cameras (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/363">#363</a>), respirators, exposure monitoring and food rules (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/453">#453</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/469">#469</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/459">#459</a>), and quote requests for every part (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/331">#331</a>). The safety equipment alone, a design rather than an installation, is priced at about $615,000 up front (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>).</p>
+    </div>
+    <figure>
+      <a href="static/images/vl_route.jpg"><img src="static/images/vl_route.jpg" alt="Render: four stills from the vertical-lab model. Top left, an arm on a mobile base at a tray holding a powder doser, a balance and a vacuum press, making up charge cups. Top right, the atomizer's melt falling as droplets that freeze into powder, with a camera inset. Bottom left, inside a laser powder-bed printer, the recoater over the build plate. Bottom right, an arm loading a sample into a tabletop electron microscope on a tray" loading="lazy" width="1600" height="903"></a>
+      <figcaption><span class="tag render">Render</span> <b>Four stations of the alloy route.</b> Charge cups made up at the powder doser, balance and vacuum press; the melt atomized into powder; the powder printed in a laser powder-bed printer; and a printed sample loaded into a tabletop electron microscope. The other steps are sieving, checking the powder by X-ray diffraction, cutting, heat-treating and tensile-testing the bars, and sample prep. Each still's box lists what is on the tray and what the arms are doing. From the overview cut in <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">#390</a>; the station models are in <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>.</figcaption>
+    </figure>
+
+    <h3 id="floor">How much floor it saves</h3>
+    <div class="prose lead">
+      <p>The plainest gain is space. For today's 43 instruments, a conventional lab of rooms and benches needs 4,280 square feet. Automating it on the same floor plan saves nothing, and leaves no room for robots to pass; laid out for robots instead, with lanes and docks, it needs 4,290. The vertical lab needs 3,145, 27&nbsp;% less, because its benchtop instruments ride the lift modules' trays. The lift modules also add capacity, 45 trays, and laid out flat as benches a mobile arm can serve, those 45 positions would need 6,368 square feet: the vertical lab needs 51&nbsp;% less, half the floor. The twelve machines that stay on the floor, with their service space and the robots' chargers, take the same 2,600 square feet in the vertical lab and in both layouts for robots. All of these are design layouts, with the safety equipment's floor rules included (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>).</p>
+    </div>
+    <div class="clips">
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/floorspace.jpg" width="960" height="540" aria-label="Render: a conventional lab of many rooms; the same lab automated; then the walls fall away and the instruments gather around two vertical lift modules on a much smaller floor, outlined in green; then plan views of four layouts side by side with bars comparing their floor area">
+          <source src="static/videos/floorspace.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag render">Render</span> <b>Three labs on floor space.</b> The conventional lab, the same lab automated on its own floor plan, then the vertical lab, which ends up inside the conventional lab's outline; then the four layouts as plans, the same equipment and then the same capacity. Text-free cut, at 2.5&times; (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>).</figcaption>
+      </figure>
+      <figure>
+        <a href="static/images/floorspace_compare.jpg"><img src="static/images/floorspace_compare.jpg" alt="Render: plan views compared. Top row, same equipment: conventional lab, automated on the same floor plan, automated and laid out for robots, and the vertical lab, each over a bar for its floor area; the vertical lab's bar is the shortest. Bottom row, same capacity: shuttle trays laid out flat, against the vertical lab, whose bar is about half as long" loading="lazy" width="1600" height="900"></a>
+        <figcaption><span class="tag render">Render</span> <b>The closing comparison.</b> Top: the same equipment in four layouts. Bottom: the same tray capacity, laid out flat or stacked in the lift modules. Each bar is proportional to floor area (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>).</figcaption>
+      </figure>
+    </div>
+
+    <h3 id="twin">Two simulated years, against a conventional lab</h3>
+    <div class="prose lead">
+      <p>None of the vertical lab has been bought, so the lab built a digital twin of it: a simulation of every station, queue, breakdown and purchase, starting on the day the money arrives, with the lab's own optimizers (BOFN and pKGFN, Bayesian optimization over a network of the route's steps) or simpler rules choosing the alloys. The same twin runs a conventional lab on the same random seeds, with the same policy and the same rule for buying stock, so that each comparison is like with like. Round 5 ran both for two simulated years, 16 seeds each (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">#405</a>):</p>
+      <ul>
+        <li><b>Aluminum's first target, the best existing alloy, is a tie,</b> 1.0 to 1.2&times; with any policy, and every interval includes 1: both labs print their first alloys at partners before the automated lab's own printer and cell are up.</li>
+        <li><b>Aluminum's halfway target comes 1.3 to 1.4&times; sooner with an optimizer,</b> and not at all sooner with the simple heuristic. With both labs stocked, the intervals still include 1.</li>
+        <li><b>Copper comes sooner,</b> 1.5 to 2.1&times; with a screening funnel and at least 2.0 to 2.5&times; with an optimizer, because the automated lab prints copper in house.</li>
+      </ul>
+      <p>And where the automated lab doesn't win: it spends 90&nbsp;% of two years' money by day 312 to 434 and then idles, while the conventional lab spreads its money out; with its equipment counted, each target costs it $1.8 to 3.5 million, against $49,000 to $180,000; a stocked conventional lab reaches aluminum's first target as soon as a lean automated lab or sooner; and for aluminum's halfway target the choice of policy does more than the choice of lab.</p>
+    </div>
+    <figure>
+      <a href="static/images/twin5.jpg"><img src="static/images/twin5.jpg" alt="Simulation: four panels, aluminum's and copper's first and halfway targets. For each policy (heuristic or funnel, BOFN, pKGFN), dots mark the median day the automated lab and the conventional lab reached the target, stocked or ordering as they go. On aluminum the dots overlap or sit close; on copper the automated lab's dots sit near day 300 while the conventional lab's are near day 450 to 700 or never reached in two years" loading="lazy" width="1600" height="918"></a>
+      <figcaption><span class="tag sim">Simulation</span> <b>Days to each target, like with like.</b> Blue is the automated lab, orange the conventional one; filled dots are stocked labs, open dots labs that order as they go; the labels count the seeds of 16 that got there, and a triangle means fewer than half did within two years. From round 5 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">#405</a> at <a href="https://github.com/vertical-cloud-lab/byu-vcl/blob/4bb91b1/vertical-lab/out/twin5/fig/twin5_four_ways.png">4bb91b1</a>).</figcaption>
+    </figure>
+    <div class="prose lead">
+      <p>All of it is simulated. The twin's automated atomizer runs around the clock at a design rate; the real one logged 10 runs between 2 Oct and 13 Nov 2026 (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286">DAL #286</a>). On a stricter synthetic benchmark, where every station has a queue and a claimed alloy needs tensile bars and a 30-day corrosion test, the automated lab got there 2.5 to 2.9&times; sooner than a conventional lab and spent 2.2 to 2.5&times; as much (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">DAL #297</a>): not the &ldquo;10x faster with AI at a tenth of the cost&rdquo; of an earlier talk's title (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">DAL #283</a>). Round 6 adds used equipment at market prices and tracks money rather than capping it (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/427">#427</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/429">#429</a>).</p>
+    </div>
+
+    <h3 id="worth">Is it worth it?</h3>
+    <div class="prose lead">
+      <p>Asked for an honest answer rather than a defence of the design, the analysis said: &ldquo;For the lab the twin simulates, no. The VLM is worth it only under conditions we don't have now&rdquo; (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/407#issuecomment-7212034341">#407</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a>). In the twin:</p>
+      <ul>
+        <li><b>Moving samples is not the bottleneck.</b> The arms on mobile bases are busy 1 to 2&nbsp;% of the time and the lift modules' openings about 1&nbsp;%. What binds is money, the atomizer, the DED printer's capacity, the 30-day corrosion test and people: about 250 results a run wait a median 77 hours for someone to decide what comes next.</li>
+        <li><b>Floor is the one real gain,</b> the 27&nbsp;% above, worth about $46,000 a year, and only if the lab pays for its space. The lift modules also need a 30&nbsp;ft (9.15&nbsp;m) bay.</li>
+        <li><b>Outside users make it worse, not better.</b> At 60&nbsp;% outside load, two mobile arms at benches turn every outside request around in 2.1 hours; the lift modules with two arms turn 6&nbsp;% away and take 7.6 hours, because instruments that share a tray can't be loaded while one of them is running.</li>
+        <li><b>It costs more than the alternative.</b> Two lift modules with their couplings and backup power cost about $0.5 million, the price of about three and a half more arms on mobile bases.</li>
+      </ul>
+      <p>The analysis does find a place for lift modules: storing passive things such as powder jars and samples. Its caveats are its own: the handling times are stand-ins, since no MiR250 with a UR12e and no lift module has been timed, and the twin replays its schedule rather than re-planning it. The real arm is no busier yet: a count of its days puts it at one day of science in 63 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/493">#493</a>). So the near-term work is in the room the lab already has: jobs an arm can do reliably, which the lab's <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/97">PiPER arm cell</a> rehearses, and a twin measured well enough to trust.</p>
+    </div>
+    <figure>
+      <a href="static/images/worth_it.jpg"><img src="static/images/worth_it.jpg" alt="Simulation: two dot plots for three layouts, VLM with one arm, flat benches with two arms, and VLM with two arms, at 30 and 60 percent outside load under the twin's timing and under attended hours. Left, hours from an outside request to its sample coming back, on a log scale: the flat layout with two arms is fastest, about 2 hours at 60 percent under the twin's timing, against about 8 hours for the VLM with two arms and about 15 for the VLM with one. Right, the share of outside requests served: the flat layout serves all of them under the twin's timing, the VLM with two arms about 94 percent and the VLM with one about 80" loading="lazy" width="1600" height="687"></a>
+      <figcaption><span class="tag sim">Simulation</span> <b>Outside users added to the twin's year.</b> Left: hours from an outside request to its sample coming back (median of 24 logs; bars span the 10th to 90th percentiles). Right: the share of outside requests served; the rest were turned away when 20 were already waiting at a station. A "unit" is one MiR250 with a UR12e arm. &ldquo;Attended time&rdquo; rows limit the work to staffed hours. From <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a> at <a href="https://github.com/vertical-cloud-lab/byu-vcl/blob/54f49f8/vertical-lab/out/worth_it/worth_it.png">54f49f8</a>.</figcaption>
+    </figure>
+    <figure class="clip">
+      <div class="embed">
+        <a class="yt" href="https://www.youtube.com/watch?v=eUNQRj4TdqA&amp;t=1753s" data-id="eUNQRj4TdqA" data-start="1753" aria-label="Play the talk from 29:13: in a vertical lab, equipment is brought to the operator">
+          <img src="static/images/talk_vertical_lab.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
+        </a>
+      </div>
+      <figcaption><span class="tag render">Render</span> <b>"In a vertical lab, equipment is brought to the operator,"</b> here a UR10e arm (renamed UR12e in 2025) on a MiR250 base, which opens the atomizer and sets a charged cup on the crucible floor. From the MRS talk, starting at 29:13.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cb154" class="light">
+  <div class="container">
+    <h2>CB 154, the lab as it is today</h2>
+    <div class="prose lead">
+      <p>The lab works in one room, CB 154 in BYU's Clyde Building: 25.78 by 31.38&nbsp;ft inside, by Facilities' plan, and "almost exactly 700 square feet" by tape measure (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/31">#31</a>). On 30 Nov 2026 a lab member walked it filming with two phones at once, for three minutes. From those videos the agent solved camera positions for 320 frames, then rebuilt the room as a true-scale model: 310 freestanding objects, each its own 3-D asset, 13 of them from the lab's own CAD or the vendors' files and the rest modelled from the walk (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/434">#434</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a>). Where the posed frames see an object, it is placed to about &plusmn;0.1&nbsp;m within 2&nbsp;m of the camera; a few spots the walk didn't see are estimated and marked as such.</p>
+    </div>
+    <figure>
+      <a href="static/images/cb154_model.jpg"><img src="static/images/cb154_model.jpg" alt="Render: a three-quarter view from above of CB 154 with its near walls cut away. At the back, inside a frame of galvanized walls, the blue rePowder atomizer stands beside three gas cylinders, with a consumables desk, a powder cabinet and a prep table. At left, a canvas-walled arm cell with a small printer, and a 3-D printer on a bench. In the middle, a long island of black-topped benches. Along the right wall a sink counter; at the front, an L-shaped wooden desk with the CubXL, the OT-2 and the lab PCs" loading="lazy" width="1420" height="1060"></a>
+      <figcaption><span class="tag render">Render</span> <b>CB 154 on 30 November 2026, every freestanding object placed.</b> The atomizer enclosure is the galvanized frame at the back, with the rePowder beside the gas cylinders; the PiPER arm cell and the H2D printer are at left, the island in the middle, the sink counter along the right wall, and the CubXL, the OT-2 and the lab PCs on the L-shaped desk at the front. The closet in the left corner (CB 158) isn't part of the lab and is drawn as an outline. From <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a> at <a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/97a1dc3/docs/lab-tour/populate">97a1dc3</a>.</figcaption>
+    </figure>
+    <figure class="clip">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/cb154_populate.jpg" width="960" height="540" aria-label="Render: the empty room, walls, doors and built-in counters only; then area by area, the atomizer enclosure, the PiPER corner, the entrance, the L-desk corner, the whiteboard benches, the island and the sink counter fill with objects, a counter at the top right climbing to 310, and a small photo from the walk in the corner of each view">
+        <source src="static/videos/cb154_populate.mp4" type="video/mp4">
+      </video>
+      <figcaption><span class="tag render">Render</span> <b>The empty room, filled again one object at a time.</b> While each area fills, the walk's own photo of it sits in the corner, and a caption names each larger object as it lands, tagged blue for CAD that already existed and green for a model made for this pass. At twice speed (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a>).</figcaption>
+    </figure>
+    <div class="clips">
+      <figure>
+        <a href="static/images/cb154_plan.jpg"><img src="static/images/cb154_plan.jpg" alt="Render: CB 154 from above on a 1 m grid, with labels: consumables desk, heat exchanger, rePowder atomizer, gas cylinders, ATEX vacuum, powder cabinet, prep table and doser, H2D, PiPER cell, AprilTag bench, island, balance table, Class D extinguisher, whiteboard benches, A1 mini, CubXL, lab PCs, OT-2, and the closet CB158" loading="lazy" width="945" height="1064"></a>
+        <figcaption><span class="tag render">Render</span> <b>The same room from above,</b> on a 1&nbsp;m grid, with the biggest piece in each spot labelled. The atomizer enclosure is the frame at the top left; the entrance is at the bottom. A blue outline marks the lab's own or a vendor's CAD; dashed means the position is estimated.</figcaption>
+      </figure>
+      <figure>
+        <a href="static/images/cb154_compare.jpg"><img src="static/images/cb154_compare.jpg" alt="Four pairs of images: on the left, frames from the phone walk of the island, the sink counter and door, the whiteboard and desk, and the arm cell with the H2D printer; on the right, the model rendered from the same camera positions, matching closely" loading="lazy" width="1280" height="1440"></a>
+        <figcaption><span class="tag real">Real</span> beside <span class="tag render">Render</span> <b>Walk frames against the model.</b> Each pair is a frame from the walk (left) and the model rendered from that frame's solved camera pose (right): the island, the sink counter, the whiteboard and desk, and the arm cell with the H2D printer.</figcaption>
+      </figure>
+    </div>
+
+    <h3 id="stations">What is in the room, and what runs it</h3>
+    <div class="tablewrap">
+      <table class="status">
+        <thead><tr><th>Station</th><th>What it does</th><th>How it is run</th></tr></thead>
+        <tbody>
+        <tr><td><b>Ultrasonic atomizer</b><span class="thr">AMAZEMET rePowder, in a 17 &times; 10.3&nbsp;ft steel enclosure</span></td><td data-label="What it does">Melts an alloy and atomizes the melt into powder on an ultrasonic plate, with argon, a chiller loop and an explosion-proof vacuum beside it</td><td data-label="How it is run">By hand, by the atomizer team, to a daily SOP; alloys chosen in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab">digital-alloy-lab</a></td></tr>
+        <tr><td><b>Powder doser</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/powder-doser">powder-doser</a></span></td><td data-label="What it does">Doses powder with a printed auger onto a 0.1&nbsp;mg balance, in closed loop</td><td data-label="How it is run">From comments, over the tailnet to its Pi (<a href="https://vertical-cloud-lab.github.io/powder-doser/">its page</a>)</td></tr>
+        <tr><td><b>CubXL and EZstat Pro</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/133">#133</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/231">#231</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/348">#348</a></span></td><td data-label="What it does">An open-hardware pipetting gantry with a capper and stirrer, and a potentiostat for electrochemistry</td><td data-label="How it is run"><a href="https://cubos.readthedocs.io/en/latest/">CubOS</a> on the CubXL's Pi, from comments in this repo; the potentiostat's PC by remote desktop from that Pi</td></tr>
+        <tr><td><b>Opentrons OT-2</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/349">#349</a></span></td><td data-label="What it does">A pipetting robot for colour-mixing and precipitation plates</td><td data-label="How it is run"><a href="https://github.com/vertical-cloud-lab/digital-wetlab">digital-wetlab</a> protocols, driven through the CubXL's Pi since 17 Nov</td></tr>
+        <tr><td><b>PiPER arm cell</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a></span></td><td data-label="What it does">A six-axis arm in a PVC-and-canvas cell that tends an A1 mini printer and rehearses jobs for the instruments</td><td data-label="How it is run">From comments in robot-arms, over the tailnet (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/97">its page</a>)</td></tr>
+        <tr><td><b>3-D printers</b><span class="thr">Bambu Lab H2D and A1 minis</span></td><td data-label="What it does">Parts for the lab: mounts, fixtures, augers, cells</td><td data-label="How it is run"><code>@claude-print</code>, only after a person approves the run, with a camera check of the plate first</td></tr>
+        <tr><td><b>AirGradient monitor</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/main/docs/airgradient">docs/airgradient</a></span></td><td data-label="What it does">PM2.5, CO&#8322;, temperature and humidity inside the atomizer enclosure</td><td data-label="How it is run">Archived by a scheduled workflow; read in the weekly safety review</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The station list and positions follow the lab-tour README in <a href="https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/README.md">#441</a>. CB 154 has no fume hood (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/29">#29</a>); fume work goes to a hood in another lab (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/195">#195</a>).</p>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="container">
+    <h2>Run from a comment</h2>
+    <div class="prose lead">
+      <p>The "cloud" in the lab's name means that its instruments can be used from anywhere. The lab's own pages point to a colour-matching demo on Hugging Face from the Acceleration Consortium, where users spend credits to queue an experiment on an OT-2 and watch it run on a livestream; by August 2025 it had run more than a thousand experiments for dozens of users. In this repository the way in is a GitHub thread. Someone comments <code>@claude</code> in an issue; the agent's runner joins the lab's private network (a Tailscale tailnet), connects to the small computer beside an instrument, does the work, and reports back in the thread with its logs, photos and plots. The same path reaches the CubXL and, through its Pi, the OT-2; the powder doser and the arm are reached the same way from their own repos.</p>
+      <p>Rules keep people in charge. Pis that carry live work are treated as production machines and inspected read-only before anything changes. Printing goes through a separate workflow that runs only after a person on an approvers list signs off, and the agent first posts a fresh camera frame of the build plate and waits for objections. Secrets never appear in a thread. Cameras stream to the lab's YouTube channels, and the air monitor in the enclosure is archived on a schedule, so much of what happens in the room can be checked afterwards.</p>
+    </div>
+    <figure class="mid">
+      <a href="static/images/air_enclosure.jpg"><img src="static/images/air_enclosure.jpg" alt="A line chart of 5-minute PM2.5 in CB 154 from 11 September to 29 November 2026, mostly below 2 micrograms per cubic metre, with a gap for a network outage, a marker for the move into the enclosure on 29 September, and spikes of 15.0 and 17.7 on the 10 and 13 November bronze runs" loading="lazy" width="1600" height="900"></a>
+      <figcaption><span class="tag real">Real</span> <b>The air inside the atomizer enclosure, fall 2026.</b> Five-minute PM2.5 from the lab's AirGradient ONE. The bronze runs made the spikes: 15.0&nbsp;&micro;g/m&sup3; on 10 Nov, and 17.7 on 13 Nov, when the collection cup's seal smoked; the aluminum runs barely registered. From <a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/main/docs/airgradient">docs/airgradient</a> (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/305">#305</a>).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="future" class="light">
+  <div class="container">
+    <h2>Status and future work</h2>
+    <h3 id="status">What exists, and what is still a design</h3>
+    <div class="tablewrap">
+      <table class="status">
+        <thead><tr><th>Piece</th><th>Real today</th><th>Designed or simulated</th></tr></thead>
+        <tbody>
+        <tr><td><b>The room</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a></span></td><td data-label="Real today">CB 154 with the atomizer, doser, CubXL, OT-2, arm cell and printers</td><td data-label="Designed or simulated">A true-scale model from a two-phone walk; a 3-D scanner is due in January</td></tr>
+        <tr><td><b>Vertical lift modules</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/303">#303</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/331">#331</a></span></td><td data-label="Real today">None bought</td><td data-label="Designed or simulated">Modelled with powered trays; specifications and quote-request drafts for every part</td></tr>
+        <tr><td><b>Arms on mobile bases</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a></span></td><td data-label="Real today">One low-cost PiPER arm, on a table, rehearsing printer and instrument jobs</td><td data-label="Designed or simulated">Two UR12e arms on MiR250 bases tending every station, and a third MiR250 that cleans the floor, in the model</td></tr>
+        <tr><td><b>Digital twin</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">#405</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/427">#427</a></span></td><td data-label="Real today">The real atomizer to compare against: 10 runs in six weeks (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286">DAL #286</a>)</td><td data-label="Designed or simulated">Round 5 done, two years on 16 seeds; round 6's first runs are in but not yet written up</td></tr>
+        <tr><td><b>A building</b><span class="thr"><a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/343">#343</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/489">#489</a></span></td><td data-label="Real today">CB 154 only</td><td data-label="Designed or simulated">Candidate sites; height rules most out, since the lift modules need about 31.5&nbsp;ft clear and small spaces near Provo top out at 28&nbsp;ft. Nobody has been contacted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Next steps, each with a thread</h3>
+    <div class="prose lead">
+      <ul>
+        <li><b>Round 6 of the twin,</b> with used equipment at real market prices and lead times, and money tracked rather than capped (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/424">#424</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/427">#427</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/429">#429</a>), and the two-year replay re-rendered from it (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/425">#425</a>).</li>
+        <li><b>Timing the real hardware.</b> The twin's handling times are stand-ins until a MiR250 with a UR12e and a lift module have been timed (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a>).</li>
+        <li><b>A recharge model</b> for charging outside users (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/106">#106</a>).</li>
+        <li><b>CB 154 in more detail,</b> rescanned with the 3-D scanner and kept up to date as the room changes (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/434">#434</a>).</li>
+        <li><b>Text-free animations</b> of the desktop printer's build, the CB 154 install and a doser-to-atomizer-to-printer cycle (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/444">#444</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/448">#448</a>).</li>
+        <li><b>Lab safety,</b> with a weekly review (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/378">#378</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/375">#375</a>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="related">
+  <div class="container">
+    <h2>Related projects, code and files</h2>
+    <h3>Project pages</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://vertical-cloud-lab.github.io/powder-doser/">Powder doser</a></h4><p>An open-source, 3-D-printed powder doser for autonomous alloy discovery: 1&nbsp;g doses within &plusmn;5&nbsp;% on seven of 13 powders.</p></div>
+      <div class="card"><h4><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Tensegrity optimization</a></h4><p>Experiment-driven Bayesian optimization of tensegrity-inspired structures printed in one piece from PLA and TPU, scored by drop tests.</p></div>
+      <div class="card"><h4><a href="https://github.com/vertical-cloud-lab/robot-arms/pull/97">Robot arms</a></h4><p>The PiPER arm cell, its digital twin and its first jobs. Page in review.</p></div>
+      <div class="card"><h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/316">Digital Alloy Lab</a></h4><p>AI-guided alloys, atomizer runs, BOFN, the desktop printer and the twin's figures. Page in review.</p></div>
+      <div class="card"><h4><a href="https://cubos.readthedocs.io/en/latest/">CubOS</a></h4><p>One software interface for G-code-based self-driving lab systems, such as the CubXL.</p></div>
+      <div class="card"><h4><a href="https://sgbaird.github.io/mrs-2026/">MRS 2026 talk</a></h4><p>The talk's slides, video and resources.</p></div>
+    </div>
+    <h3 id="code">Code and files</h3>
+    <p class="muted">Most of the vertical-lab work is in open pull requests; each card links to the thread that holds the files.</p>
+    <div class="grid">
+      <div class="card"><h4>Vertical-lab model</h4><p>Every station's model, the animations and the audits behind them. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a></p></div>
+      <div class="card"><h4>Overview and highlight cuts</h4><p>The overview used in the teaser, a 3:46 highlight and their stills. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">#390</a></p></div>
+      <div class="card"><h4>Floor space</h4><p>Three labs on floor space, with the layouts and their tests. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a></p></div>
+      <div class="card"><h4>Digital twin</h4><p>Round 5's two-year runs and the replay video; round 6. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">#405</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/428">#428</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/427">#427</a></p></div>
+      <div class="card"><h4>Is it worth it?</h4><p>The analysis, with the literature searches behind it. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a></p></div>
+      <div class="card"><h4>CB 154 model</h4><p>The three.js scene, the walk's camera poses, the 310-object inventory and the renders. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/441">#441</a></p></div>
+      <div class="card"><h4>This page</h4><p>The page, its stills and clips, <code>SOURCES.md</code>, and the script that rebuilds the media. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/499">#499</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="refs" class="light">
+  <div class="container narrow">
+    <h2>References</h2>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1039/D3DD00223C">Lo et al. 2024</a>. Review of low-cost self-driving laboratories in chemistry and materials science: the &ldquo;frugal twin&rdquo; concept. <i>Digital Discovery</i> 3, 842-868. <span class="why">Frugal twins, the third idea in the lab's name.</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>. A mobile robotic chemist. <i>Nature</i> 583, 237-241. <span class="why">A mobile arm working a lab's existing instruments.</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-023-06734-w">Szymanski et al. 2023</a>. An autonomous laboratory for the accelerated synthesis of inorganic materials. <i>Nature</i> 624, 86-91. <span class="why">The A-Lab: robots making inorganic powders around the clock.</span></li>
+      <li><a href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>. Self-driving laboratories for chemistry and materials science. <i>Chemical Reviews</i> 124, 9633-9732. <span class="why">The long review of the field.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="container narrow">
+    <h2>BibTeX</h2>
+<pre><code>@misc{baird2026verticalcloudlab,
+  title        = {The Vertical Cloud Lab: a vertical lab for materials discovery,
+                  designed and simulated first, and the room it starts from},
+  author       = {Baird, Sterling G.},
+  year         = {2026},
+  howpublished = {\url{https://github.com/vertical-cloud-lab/byu-vcl}},
+  note         = {Brigham Young University}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><a href="../">Vertical Cloud Lab</a> &middot; Brigham Young University</p>
+    <p>Page layout after the <a href="https://nerfies.github.io/">Nerfies</a> project page. Like most of the work on it, this page was put together by an agent working in the open (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/499">#499</a>). Sources for every image and clip are in <a href="https://github.com/vertical-cloud-lab/byu-vcl/blob/main/docs/vertical-lab/static/SOURCES.md">SOURCES.md</a>, and <a href="https://github.com/vertical-cloud-lab/byu-vcl/blob/main/docs/vertical-lab/static/make_media.py">make_media.py</a> rebuilds them. Dates are in UTC, as in the threads.</p>
+  </div>
+</footer>
+
+<script>
+  // Swap a talk's thumbnail for YouTube's player on click. Each thumbnail is also a plain link to the video,
+  // so it still works without JavaScript.
+  document.querySelectorAll('.yt').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // let a new tab or window open YouTube itself
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&start=' + b.dataset.start;
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+  // Respect "reduce motion": stop the looping clips and give them controls instead.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) {
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    });
+  }
+  // Clips below the teaser load only when scrolled to, and play only while on screen.
+  var lazy = document.querySelectorAll('video.lazy');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var p = e.target.play();
+          if (p && p.catch) p.catch(function () { e.target.controls = true; });
+        } else {
+          e.target.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    lazy.forEach(function (v) { io.observe(v); });
+  } else {
+    lazy.forEach(function (v) { v.controls = true; });
+  }
+</script>
+</body>
+</html>
