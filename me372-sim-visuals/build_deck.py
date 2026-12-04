@@ -33,9 +33,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Deja
 section{position:absolute;inset:0;background:#fff;display:none;color:#222}
 section.on{display:block}
 section video{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain}
-section h1{position:absolute;left:80px;right:80px;top:34px;margin:0;font-size:64px;line-height:1.15;font-weight:700;z-index:2}
-section.divider h1{top:380px;font-size:96px}
-section.divider p{position:absolute;left:80px;right:80px;top:560px;font-size:48px;color:#6b6b6b;margin:0}
+section h1{position:absolute;left:60px;right:60px;top:34px;margin:0;font-size:64px;line-height:1.15;font-weight:700;z-index:2;white-space:nowrap}
+section.divider h1{top:300px;font-size:96px;white-space:normal}
+section.divider p{position:absolute;left:80px;right:80px;top:640px;font-size:48px;color:#6b6b6b;margin:0}
 section .num{position:absolute;right:40px;bottom:24px;font-size:28px;color:#999;z-index:2}
 aside.notes{display:none}
 body.shownotes aside.notes{display:block;position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:rgba(20,20,20,.92);color:#eee;font-size:20px;line-height:1.45;padding:16px 24px;z-index:10}
@@ -56,7 +56,9 @@ addEventListener('keydown',e=>{
  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
  else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
  else if(e.key==='r'||e.key==='R'){const v=S[i].querySelector('video');if(v){v.currentTime=0;v.play();}}});
-addEventListener('click',e=>{if(e.target.tagName!=='VIDEO'||true)show(i+(e.clientX<innerWidth/4?-1:1));});
+addEventListener('click',e=>show(i+(e.clientX<innerWidth/4?-1:1)));
+S.forEach(s=>{const h=s.querySelector('h1');if(h&&!s.classList.contains('divider')){s.style.display='block';
+ let f=64;while(h.scrollWidth>h.clientWidth+1&&f>52){f-=2;h.style.fontSize=f+'px';}s.style.display='';}});
 addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
 """
 

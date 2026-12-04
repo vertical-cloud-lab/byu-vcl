@@ -1,44 +1,65 @@
 [
-  {
-    "id": "struct-1",
-    "discipline": "Structures and vibration",
-    "title": "Spring-finger FEA peaks at 3.5× the beam hand calc",
-    "clip": "clips/struct-1-spring-finger.mp4",
-    "course_idea": "hand calc vs. FEA",
-    "notes": "Course idea: hand calc vs. FEA, and the boundary-condition assumptions behind the gap: a cantilever hand calc for the PETG press-fit finger (sigma = 3 E d t / 2L^2, E = 2100 MPa, L = 6 mm, t = 3.0 mm - bore/2) runs 3.2-3.9x below CalculiX's peak von Mises at every one of the ten bores swept in PR 60 (mean 3.5x). The FEA clamps the whole base face and drives the tip band in both x and y, which acts like a guided tip (that alone doubles the beam stress), and the peak sits at the clamped corner, where a fully fixed face is singular and the value climbs with mesh refinement. The finger is short (L/t about 4.6) and its section is a 60 degree annular sector, not a rectangle, so plain beam theory is a floor, not an estimate. Deflection in the animation is exaggerated 6x; the colour is the hand-calc bending stress (red tension, blue compression, +/-31 MPa at the root at full deflection). Yield 50 MPa and endurance 25 MPa are the datasheet-style values in fea_spring_finger.py, not measured. PR 60 picked the 3.4 mm bore: 4.3 MPa FEA peak, 2.3 N axial hold against 2.22 N required.",
-    "sources": [
-      {
-        "file": "wireless-color-sensor/cad/fea/fit_study_results.json",
-        "branch": "copilot/recreate-wireless-color-sensor-tool",
-        "commit": "44f31dd"
-      },
-      {
-        "file": "wireless-color-sensor/cad/fea_spring_finger.py",
-        "branch": "copilot/recreate-wireless-color-sensor-tool",
-        "commit": "ade8bdb"
-      }
-    ],
-    "script": "src/struct_1.py"
-  },
-  {
-    "id": "struct-2",
-    "discipline": "Structures and vibration",
-    "title": "Camera posts ring at 291 Hz, as beam theory predicts",
-    "clip": "clips/struct-2-post-modes.mp4",
-    "course_idea": "modes or buckling",
-    "notes": "Course idea: modes or buckling: the first bending mode of each 96 mm PLA post on the OT-2 lid-camera base. A clamped-free Euler-Bernoulli beam, f1 = (1.8751^2 / 2 pi) sqrt(EI / m' L^4), gives 293 Hz for solid PLA and the CalculiX modal run on the full base (209k nodes, bottom face fixed) gives 291 Hz; for the as-printed model (1.32 mm walls plus 25% infill homogenised as 0.25 E and 0.25 rho, solid above z = 86 mm) the piecewise beam gives 216 Hz and FEA 220 Hz. The FEA's first eight modes are the four posts swaying in x and y, all within 0.06 Hz of each other; the next is at 1719 Hz, about 7% below the beam's second mode (6.27 x 293 = 1835 Hz), because shear and rotary inertia matter more at higher modes. Euler buckling of one post is 180x (solid) or 79x (printed) the 3g design load, so buckling is a non-issue here. The motion in the animation is slowed and exaggerated; E values are the inputs listed in results.json (3600 MPa bulk, 2060/515 MPa printed), not measured on this print.",
-    "sources": [
-      {
-        "file": "ot2-overhead-camera/lid-mount/fea/results.json",
-        "branch": "claude/ot2-lid-camera-mount-20260925",
-        "commit": "7617b90"
-      },
-      {
-        "file": "ot2-overhead-camera/lid-mount/fea/fea_base.py",
-        "branch": "claude/ot2-lid-camera-mount-20260925",
-        "commit": "7617b90"
-      }
-    ],
-    "script": "src/struct_2.py"
-  }
+ {
+  "id": "struct-1",
+  "discipline": "Structures and vibration",
+  "title": "The finger's FEA peak is 3.5× the hand calc",
+  "clip": "clips/struct-1-spring-finger.mp4",
+  "course_idea": "hand calc vs. FEA",
+  "notes": "Course idea: hand calc vs. FEA, and the boundary-condition assumptions behind the gap: a cantilever hand calc for the PETG press-fit finger (sigma = 3 E d t / 2L^2, E = 2100 MPa, L = 6 mm, t = 3.0 mm - bore/2) runs 3.2-3.9x below CalculiX's peak von Mises at every one of the ten bores swept in PR 60 (mean 3.5x). The FEA clamps the whole base face and drives the tip band in both x and y, which acts like a guided tip (that alone doubles the beam stress), and the peak sits at the clamped corner, where a fully fixed face is singular and the value climbs with mesh refinement. The finger is short (L/t about 4.6) and its section is a 60 degree annular sector, not a rectangle, so plain beam theory is a floor, not an estimate. Deflection in the animation is exaggerated 6x; the colour is the hand-calc bending stress (red tension, blue compression, +/-31 MPa at the root at full deflection). Yield 50 MPa and endurance 25 MPa are the datasheet-style values in fea_spring_finger.py, not measured. PR 60 picked the 3.4 mm bore: 4.3 MPa FEA peak, 2.3 N axial hold against 2.22 N required.",
+  "sources": [
+   {
+    "file": "wireless-color-sensor/cad/fea/fit_study_results.json",
+    "branch": "copilot/recreate-wireless-color-sensor-tool",
+    "commit": "44f31dd"
+   },
+   {
+    "file": "wireless-color-sensor/cad/fea_spring_finger.py",
+    "branch": "copilot/recreate-wireless-color-sensor-tool",
+    "commit": "ade8bdb"
+   }
+  ],
+  "script": "src/struct_1.py"
+ },
+ {
+  "id": "struct-2",
+  "discipline": "Structures and vibration",
+  "title": "Beam theory predicts the post's 291 Hz mode",
+  "clip": "clips/struct-2-post-modes.mp4",
+  "course_idea": "modes or buckling",
+  "notes": "Course idea: modes or buckling: the first bending mode of each 96 mm PLA post on the OT-2 lid-camera base. A clamped-free Euler-Bernoulli beam, f1 = (1.8751^2 / 2 pi) sqrt(EI / m' L^4), gives 293 Hz for solid PLA and the CalculiX modal run on the full base (209k nodes, bottom face fixed) gives 291 Hz; for the as-printed model (1.32 mm walls plus 25% infill homogenised as 0.25 E and 0.25 rho, solid above z = 86 mm) the piecewise beam gives 216 Hz and FEA 220 Hz. The FEA's first eight modes are the four posts swaying in x and y, all within 0.06 Hz of each other; the next is at 1719 Hz, about 7% below the beam's second mode (6.27 x 293 = 1835 Hz), because shear and rotary inertia matter more at higher modes. Euler buckling of one post is 180x (solid) or 79x (printed) the 3g design load, so buckling is a non-issue here. The motion in the animation is slowed and exaggerated; E values are the inputs listed in results.json (3600 MPa bulk, 2060/515 MPa printed), not measured on this print.",
+  "sources": [
+   {
+    "file": "ot2-overhead-camera/lid-mount/fea/results.json",
+    "branch": "claude/ot2-lid-camera-mount-20260925",
+    "commit": "7617b90"
+   },
+   {
+    "file": "ot2-overhead-camera/lid-mount/fea/fea_base.py",
+    "branch": "claude/ot2-lid-camera-mount-20260925",
+    "commit": "7617b90"
+   }
+  ],
+  "script": "src/struct_2.py"
+ },
+ {
+  "id": "struct-3",
+  "discipline": "Structures and vibration",
+  "title": "The root corner doubles the post's stress",
+  "clip": "clips/struct-3-post-root-kt.mp4",
+  "course_idea": "Kt",
+  "notes": "Course idea: Kt: with 2.5 N sideways on each post top (10 N total on the lid-camera base), the beam hand calc sigma = F (z_top - z) c / I (c = 5 mm, I = 791 mm^4) matches CalculiX's tension-face stress to 0.1% at 50 mm above the root, 0.2% at 10 mm and 3% at 2 mm, then the FEA jumps to 3.24 MPa right at the root corner (z = 6.22 mm) against 1.52 MPa nominal: an effective Kt of 2.1. Whether that is a true Kt or partly a sharp-corner singularity depends on the root radius the mesh resolves (0.6 mm elements at the roots); fea_base.py has --root 0.35 --tag fine to refine it, and a peak that keeps climbing with refinement is a singularity, not a Kt. Boundary conditions matter too: the FEA top deflection is 0.280 mm against the hand calc's 0.260 mm, because the base plate is not the rigid wall the cantilever assumes. All of these stresses are tiny next to PLA's 35 MPa (XY) and 15 MPa interlayer design strength: the posts are stiffness-driven, not strength-driven. Bulk-PLA material model (E = 3600 MPa); deflection in the animation exaggerated 50x.",
+  "sources": [
+   {
+    "file": "ot2-overhead-camera/lid-mount/fea/results.json",
+    "branch": "claude/ot2-lid-camera-mount-20260925",
+    "commit": "7617b90"
+   },
+   {
+    "file": "ot2-overhead-camera/lid-mount/fea/fea_base.py",
+    "branch": "claude/ot2-lid-camera-mount-20260925",
+    "commit": "7617b90"
+   }
+  ],
+  "script": "src/struct_3.py"
+ }
 ]

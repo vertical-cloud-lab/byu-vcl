@@ -67,7 +67,8 @@ with Clip("clips/heat-3-evaporative-stirring.mp4") as clip:
             if key == "clearance cap":
                 ax.add_patch(Rectangle((cx - R - WALL - 0.4, TOPY + 0.55), 2 * (R + WALL + 0.4), 0.8, color="#555555"))
                 for sx in (-1, 1):
-                    ax.add_patch(Rectangle((cx + sx * (R + WALL + 0.4) - (0.5 if sx > 0 else 0.0) * 0 - (0 if sx > 0 else 0.5) + (0 if sx < 0 else 0), TOPY - 1.6), 0.5, 2.15, color="#555555"))
+                    ax.add_patch(Rectangle((cx + sx * (R + WALL + 0.4) - (0.5 if sx < 0 else 0.0), TOPY - 1.6), 0.5, 2.15,
+                                           color="#555555"))                                # the cap's skirt
             elif key == "O-ring cap":
                 ax.add_patch(Rectangle((cx - R - WALL - 0.4, TOPY), 2 * (R + WALL + 0.4), 0.8, color="#555555"))
                 for sx in (-1, 1):
@@ -100,9 +101,6 @@ with Clip("clips/heat-3-evaporative-stirring.mp4") as clip:
                     under = (v[:, 1] > TOPY - 0.2) & (np.abs(v[:, 0] - cx) < R + WALL + 0.9)
                     v[under, 1] = np.minimum(v[under, 1], TOPY + 0.35)
                     v[under, 0] += np.sign(v[under, 0] - cx + 1e-6) * 0.22
-                    v[:, 0] = np.where(np.abs(v[:, 0] - cx) < R, v[:, 0], v[:, 0])
-                    out = np.abs(v[:, 0] - cx) >= R + WALL + 0.9
-                    v[out, 1] -= 0.0
                 v[:, 0] = np.where((np.abs(v[:, 0] - cx) < R + 0.0) | (v[:, 1] > TOPY), v[:, 0],
                                    np.clip(v[:, 0], cx - R + 0.05, cx + R - 0.05))
                 v = v[v[:, 1] < 13.3]

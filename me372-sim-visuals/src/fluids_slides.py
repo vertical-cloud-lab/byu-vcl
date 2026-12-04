@@ -19,7 +19,7 @@ S = [
      "sources": [{"file": "vertical-lab/notes/vacuum_press.md", "branch": BR, "commit": "a159e58"}],
      "script": "src/fluids_1.py"},
     {"id": "fluids-2", "discipline": "Fluids",
-     "title": "Argon, not gravity, pushes the melt through the nozzle",
+     "title": "Argon pressure, not gravity, drives the pour",
      "clip": "clips/fluids-2-argon-pour.mp4",
      "course_idea": "hand calc vs. FEA",
      "notes": ("Course idea: hand calc vs. FEA: two textbook relations, Laplace (2γ/r) and Bernoulli, give the "
@@ -33,7 +33,7 @@ S = [
      "sources": [{"file": "vertical-lab/notes/alloy_atomize.md", "branch": BR, "commit": "2fb8f8b"}],
      "script": "src/fluids_2.py"},
     {"id": "fluids-3", "discipline": "Fluids",
-     "title": "Two gas washes reach 50 ppm O₂; the third is margin",
+     "title": "Two washes reach 50 ppm O₂; a third is margin",
      "clip": "clips/fluids-3-gas-wash.mp4",
      "course_idea": "boundary-condition assumptions",
      "notes": ("Course idea: boundary-condition assumptions: the hand calc assumes perfect mixing, no leaks and no "

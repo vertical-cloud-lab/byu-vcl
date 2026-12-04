@@ -40,5 +40,26 @@
       }
     ],
     "script": "src/heat_2.py"
+  },
+  {
+    "id": "heat-3",
+    "discipline": "Heat transfer",
+    "title": "Seal the well and evaporation stops stirring it",
+    "clip": "clips/heat-3-evaporative-stirring.mp4",
+    "course_idea": "boundary-condition assumptions",
+    "notes": "Course idea: boundary-condition assumptions: the same 150 uL of seawater on the same copper floor stirs itself or stays still depending only on the top boundary condition (open, a clearance cap, or an O-ring cap). From cubxl_evap.py's evaporative_cooling block (out/cubxl_evap.json): evaporation of 5.8, 1.6 and 0.012 uL/h at 22 C and 40 % RH carries 79, 21 and 0.16 W/m2 of latent heat off the surface, a surface cooler by 0.39, 0.10 and 0.0008 K (1-D conduction through the liquid, k = 0.60 W/m K), so Marangoni numbers of 1285, 342 and 2.6 against Pearson's onset of about 80 (conducting floor, free top). The Rayleigh numbers (165, 44, 0.3) are all below the 1101 onset, so buoyancy alone would never stir it. The roll speeds (scaled by log Ma/80) and the vapour dot counts (proportional to the committed evaporation rate) are illustrative, not a CFD result; the script's own header calls every number a first-order estimate.",
+    "sources": [
+      {
+        "file": "vertical-lab/out/cubxl_evap.json",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "400fda4"
+      },
+      {
+        "file": "vertical-lab/cubxl_evap.py",
+        "branch": "claude/twin-round5-20261127",
+        "commit": "400fda4"
+      }
+    ],
+    "script": "src/heat_3.py"
   }
 ]

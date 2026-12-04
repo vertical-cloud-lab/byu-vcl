@@ -75,13 +75,10 @@ def draw_post(g):
     mesh[0] = axL.pcolormesh(Sg + w, Zg, sig, cmap=cmap, vmin=-SMAX, vmax=SMAX, shading="gouraud")
     if arrow[0] is not None:
         arrow[0].remove()
-    tipx = c + g * 0.28 * VIS
-    arrow[0] = axL.annotate("", xy=(tipx + 1, ZT - 3), xytext=(tipx + 22, ZT - 3),
-                            arrowprops=dict(arrowstyle="<|-", lw=5, color=INK, mutation_scale=40)) if g > 0.05 else None
-    if arrow[0] is not None:
-        arrow[0].arrow_patch.set_arrowstyle("-|>", head_length=1.2, head_width=0.8)
-        arrow[0].remove()
-        arrow[0] = axL.annotate("", xy=(tipx + 22, ZT - 3), xytext=(tipx + 1, ZT - 3),
+        arrow[0] = None
+    if g > 0.05:
+        tipl = -c + g * 0.28 * VIS
+        arrow[0] = axL.annotate("", xy=(tipl - 0.5, ZT - 4), xytext=(tipl - 24, ZT - 4),
                                 arrowprops=dict(arrowstyle="-|>", lw=5, color=INK, mutation_scale=40))
 
 

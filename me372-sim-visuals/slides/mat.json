@@ -2,7 +2,7 @@
  {
   "id": "mat-1",
   "discipline": "Materials",
-  "title": "Weighted by volume, the same powder is 1.5× coarser",
+  "title": "By volume, the same powder is 1.5× coarser",
   "clip": "clips/mat-1-psd-number-vs-volume.mp4",
   "course_idea": "hand calc vs. FEA",
   "notes": "Course idea: hand calc vs. FEA, where each input came from: the same 972 particles give Dn50 67 µm by number and Dv50 101 µm by volume, so a size you copy into a calculation must say which weighting the instrument reported (the SEM count is by number, laser diffraction by volume). The particles were measured on two SEM images of powder c3k0n5 (Al 4047) at 1.97 µm/px, with nothing under 12 µm counted; the grey band is the 20-63 µm sieve cut, which holds 26 % of the particles but only 6 % of the volume. Volume weighting goes as d³, so the single 271 µm particle alone carries about 4 % of the volume: the coarse tail rests on a handful of particles from two images.",
@@ -23,7 +23,7 @@
  {
   "id": "mat-2",
   "discipline": "Materials",
-  "title": "The plug's stop, not the 3.2 t setting, sets green density",
+  "title": "The plug's stop, not the load, sets density",
   "clip": "clips/mat-2-press-to-flush.mp4",
   "course_idea": "boundary-condition assumptions",
   "notes": "Course idea: boundary-condition assumptions: the press program is a 3.2 t (31.4 kN) load limit, but the plug's shoulder bottoms out on the cup at flush, so the stroke is displacement-controlled; 9.61 g of AlSi10Mg in a cavity that shrinks from 6.005 to 4.987 cm³ ends at ρ/ρs = 0.72 whatever the setting, as long as the force needed (26 kN with breakaway friction) stays under it. The curves are vacuum_press.compaction(): powder pressure from a Heckel line through the tapped density (1.60 g/cm³) and #222's E4 point, which is an estimate rather than a measurement, plus plug friction in proportion to the land engaged, scaled to #222's 1.3-1.6 t breakaway; the orange curve uses the high breakaway friction. The cup section is schematic; the 8.0 mm travel and 46.1 mm to 38.1 mm column are from the model.",
@@ -44,7 +44,7 @@
  {
   "id": "mat-3",
   "discipline": "Materials",
-  "title": "The cup grade decides if the alloy meets its iron limit",
+  "title": "Cup purity decides the alloy's iron budget",
   "clip": "clips/mat-3-iron-budget.mp4",
   "course_idea": "hand calc vs. FEA",
   "notes": "Course idea: hand calc vs. FEA: a worst-case mass balance with every input sourced, the same standard as defending where each FEA input came from. A 43 g Al-10Si charge is 75 % cup, 8.3 % silicon (grade 553, Fe ≤ 0.50 %) and 16.7 % AlSi10Mg powder (EN AC-43000, Fe ≤ 0.55 %); 1050A cups (Fe ≤ 0.40 %) give 0.43 %, over the 0.40 % C360.2 ingot limit, 99.7 % (P1020A-type, Fe ≤ 0.20 %) cups give 0.28 %, and 4N cups (a typical 18 ppm Fe) leave the Si and powder to dominate at 0.13 %. These are spec maxima, so real charges sit lower; the 4N value is a typical analysis rather than a maximum. Limits are from the Aluminum Association Pink Sheets (C360.2 ingot 0.40, C360.0 casting 0.55) as summarised in the notes.",
