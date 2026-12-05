@@ -29,17 +29,23 @@ this as a planning inquiry, not a request for a tour or a proposal.
 [Address] looks like it could fit, and I have a few questions the listing doesn't answer:
 
 1. Clear height at the first column line and at the eaves, column spacing, and the sprinkler system (ESFR or not).
+   Our two storage units are 30 ft (9.15 m) tall, so they need about 32 ft clear, or 33 ft under ESFR.
 2. Electrical service: amps, voltage and phases, how many of those amps our space would get (we would need about
-   800 A at 480 V), and whether there is room on the site for a 480-400 V transformer.
-3. Slab thickness and design load, and whether the landlord would allow a pit (about 3.5 m deep over a
-   12 x 7.5 m area) or a raised roof over part of the building.
-4. Zoning, and whether the owner would accept a research lab that handles metal powders, argon and nitrogen. That
-   could mean a hazardous-occupancy room and a pad for bulk gas tanks outside.
-5. Dock-high and drive-in doors, and their sizes.
-6. Availability, asking rate, term, and the tenant-improvement allowance.
+   [800 A at 480 V for 20,000 ft², or 400 A for a 6,000-10,000 ft² suite]), and whether there is room on the site
+   for a 480-400 V transformer.
+3. Slab thickness and design load, and whether the landlord would let us cut it for one machine footing and for floor
+   drains under three emergency showers, trenched to the sanitary line. [For a large building: and whether it would
+   allow a pit (about 3.5 m deep over a 12 x 7.5 m area) or a raised roof over part of the building.]
+4. The water service, and its size into our space: the showers are plumbed, each 20 gallons a minute for 15 minutes.
+5. Zoning, and whether the owner would accept a research lab that handles metal powders, argon and nitrogen. That
+   could mean a hazardous-occupancy room on an exterior wall and a pad for a bulk gas tank outside.
+6. Dock-high and drive-in doors and their sizes (we need one drive-in door at least 12 ft tall), and whether there is
+   a personnel door at each end of the space, or walls one could be cut into, since roll-up doors don't count as
+   exits.
+7. Availability, asking rate, term, and the tenant-improvement allowance.
 
-We need roughly 20,000-40,000 ft². The tall items are vertical lift modules: 13 ft units now, and possibly 50 ft
-units later.
+We need roughly [20,000-40,000 ft², or 6,000-10,000 ft² for a first step]. The tall items are vertical lift modules:
+two 30 ft units now, and possibly 50 ft units later.
 
 Thank you,
 [signature]
@@ -81,25 +87,39 @@ Thank you,
 
 ## 3. To Lehi City (planning, building and the fire marshal), before choosing a site
 
+*The same questions work for the smaller sites' cities: Bluffdale for Mountain Point Bldg 3, Springville for Hobble
+Creek, and Salt Lake City for Skyline Commerce Center Bldg 1, whose MU-11 zone permits R&D but not manufacturing, so
+there question 1 is the one that decides
+([`small-high-bay.md` §5](small-high-bay.md#5-if-we-were-to-ask-about-three-and-one-more)).*
+
 **Subject:** Pre-application question: a research lab with metal powders in an industrial zone
 
 Hello,
 
-We're at an early stage of looking for a site for a research and light-manufacturing lab and would like to
-understand Lehi's requirements before narrowing down buildings. The lab would:
+We're at an early stage of looking for a site for a research lab and would like to understand Lehi's requirements
+before narrowing down buildings. The lab makes samples and data in small batches, nothing for sale. It would:
 
-- use small amounts of aluminium alloy powder (atomized and 3D printed), which falls under NFPA 484;
-- store argon and nitrogen, probably in bulk tanks outside;
+- use aluminium alloy powder (atomized and 3D printed), which falls under NFPA 484: up to about 360 lb (163 kg) on
+  hand when its store is full, in sealed 500 mL jars inside one closed automated storage unit;
+- store argon and nitrogen, probably in a bulk tank outside;
 - run laser powder-bed printers, a wire EDM, furnaces and gloveboxes;
-- house automated storage units up to about 50 ft tall.
+- house two automated storage units 30 ft tall, and possibly units up to about 50 ft tall later;
+- take [about 20,000 ft², or 3,000-10,000 ft² for a first step].
 
 Could you tell us:
 
-1. which zones allow this use, and whether it would need a conditional use permit;
+1. which zones allow this use, whether you would class it as research and development or as manufacturing, and
+   whether it would need a conditional use permit;
 2. which IBC and IFC editions and local amendments apply, and how you usually handle a hazardous-materials room
    (control areas, or an H occupancy) in an existing warehouse;
-3. whether Lehi offers a pre-submittal or development review meeting, and how to request one;
-4. height limits in those zones, for a high-bay section of about 55-60 ft.
+3. whether powder in sealed jars, in the closed steel trays of an automated storage unit, could count as stored in
+   approved cabinets for the quantity limits, or whether you would expect an H-2 or H-3 room;
+4. how you would treat a closed 30 ft storage unit under ESFR sprinklers: as storage, needing 36 in below the
+   deflectors, or as equipment;
+5. for a unit of 3,000-10,000 ft²: whether the lab would need sprinklers in a building that has none, and whether one
+   personnel exit could serve about 3,000 ft²;
+6. whether Lehi offers a pre-submittal or development review meeting, and how to request one;
+7. height limits in those zones, for a high-bay section of about 55-60 ft.
 
 [signature]
 
@@ -335,35 +355,49 @@ I'm [name, role] with the Vertical Cloud Lab at BYU. We're at an early, explorat
 materials lab like the one in these animations could go: [warehouse video link]. Nothing is funded or committed, so
 please treat this as a planning question, not a request for a proposal.
 
-We'd need about 3,000-10,000 ft², with as much clear height as possible (our instruments live in automated vertical
-lift modules, 4-10 m tall), three-phase power, a grade-level door and an exterior wall for a small powder room. It
-would hold aluminium alloy powders and use argon.
+We'd need about 3,000-10,000 ft², with as much clear height as possible: our instruments live in two automated
+vertical lift modules 30 ft (9.15 m) tall, which need about 32 ft clear (33 ft under ESFR sprinklers), and shorter
+units would fit 24-28 ft. We'd also need about 400 A of three-phase power at 480 V, a grade-level door about 12 ft
+tall, water and floor drains for three emergency showers, and an exterior wall for a small powder room. It would hold
+aluminium alloy powders, up to about 163 kg (360 lb) when its store is full, and use argon.
 
 1. Does Research Park, or other University property, have space like this now or planned, and how is it held (a
    sublease from a ground-lease holder, or space the University leases directly)?
 2. Can a non-University organisation lease it, or would it need a University partner or sponsor?
 3. Are there University facilities (a high bay, a crane lab, a shared research building) where a lab like this could
-   be hosted as a collaboration?
+   be hosted as a collaboration? Somewhere near the University's own work with metal powder would suit us best: the
+   metal 3D printing core in the Merrill Engineering Building runs an Aconity MIDI, the printer our lab is modelled
+   on, and Zak Fang's group works with titanium powder.
+4. Would an arrangement like the research agreement that put IperionX's lab in the William Browning Building be a
+   model for one with BYU, and who should we talk to about it?
 
 [signature]
+
+*Before any space, the core's Aconity MIDI can be rented by the hour: $120/h, self-run or assisted, the U's own users
+first. Ask the core itself, not Real Estate ([`small-high-bay.md` §6](small-high-bay.md#6-co-locating-with-a-metal-powder-operation-closest-and-best)).*
 
 ---
 
 ## 14. To an airport manager (Provo or Spanish Fork-Springville): a hangar for a non-aviation lab
 
-**Subject:** Planning question: would a hangar be available for a research lab?
+**Subject:** Planning question: airport land, or a hangar, for a research lab?
 
 Hello [name],
 
 I'm [name, role] with the Vertical Cloud Lab at BYU. We're at an early, exploratory stage of asking where an automated
 materials lab could go, and a hangar's clear height and door suit it unusually well: [warehouse video link]. This is a
-planning question, not an application.
+planning question, not an application. We understand that hangars here are for aeronautical use, so land off the
+airfield may suit better.
 
-1. Does the airport have, or expect, hangars of about 3,000-10,000 ft² available to lease, and with what door and
+The lab needs about 32 ft clear (33 ft under ESFR sprinklers) for two 30 ft automated storage units, and possibly
+51-53 ft for taller units later; a door at least 12 ft tall; about 400 A of three-phase power at 480 V; and water and
+floor drains for three emergency showers. It would handle aluminium alloy powders and argon.
+
+1. Is there land on the airport's commercial frontage, outside the airfield fence, where a building like this would
+   be allowed, and on what terms? [For Provo: the Airport Industrial zone, which allows buildings up to 55 ft.]
+2. Does the airport have, or expect, hangars of about 3,000-10,000 ft² available to lease, and with what door and
    clear heights?
-2. Would the airport consider a non-aeronautical use of a hangar, or of land off the airfield, given the FAA's policy
-   on non-aeronautical use of hangars? If so, what would that take (FAA approval, fair-market rent, a term limit)?
-3. Is there land on the airport's commercial frontage, outside the airfield fence, where a building like this would
-   be allowed?
+3. Would the airport consider a non-aeronautical use of a hangar, given the FAA's policy on non-aeronautical use of
+   hangars? If so, what would that take (FAA approval, fair-market rent, a term limit, fire suppression)?
 
 [signature]

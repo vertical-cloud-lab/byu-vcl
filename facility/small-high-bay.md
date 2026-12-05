@@ -12,7 +12,8 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
   is the only way to add instrument trays without adding floor. Since round 14 (2026-11-20) it is also what #318's own
   two 9.15 m Shuttles need: about 31.5 ft clear, or 33 ft under ESFR.
 - **Read on 2026-11-28** from public pages. Listings change weekly. **Nobody was contacted.** Draft emails for
-  Sterling and Gage are in [`drafts.md`](drafts.md) (drafts 12-14).
+  Sterling and Gage are in [`drafts.md`](drafts.md) (drafts 12-14, and drafts 1 and 3, which cover a small unit too
+  since 2026-12-05).
 - Labels as elsewhere in this folder: *published* (read on the page), *snippet* (seen only in a search result),
   *ours* (our estimate).
 
@@ -577,6 +578,10 @@ printing at UVU (snippets: its [Print Lab](https://www.uvu.edu/scet/printlab/) p
   - **The hydrogen heads:** 5 / 7 / 9 stand, with `hydrogen-detection.md` §4's caveat (4 / 6 / 8 if Inert confirms
     both points), as `needs.md` has it.
   - **Costs:** the array's unpriced boards, inputs and labels, and the $60,200 electrical fit-out, from `utilities.md`.
+  - **Drafts 1, 3, 13 and 14** ([`drafts.md`](drafts.md)) now give the 30 ft units and the clear height they need,
+    the power, water, drains and exits, and the powder. Drafts 1 and 3 offer a 3,000-10,000 ft² choice in brackets;
+    draft 3 asks whether Shuttle 2's trays count as cabinets; draft 13 names the Merrill core and IperionX's
+    agreement; draft 14 asks about land off the airfield first.
   - **No site's verdict changes.** The store is in Shuttle 2 wherever the lab goes, so the powder question is the
     same at every site: it is one for the fire marshal (draft 3), not a reason to prefer a building. An end bay, for
     an H room on an outside wall, was already asked of Mountain Point and Hobble Creek.
