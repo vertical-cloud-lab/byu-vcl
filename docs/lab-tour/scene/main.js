@@ -1,23 +1,33 @@
-// CB154 lab tour: builds the room from lab.js and renders one of three views.
+// CB154 lab tour: the walk-based model of the room (world.js, from ../populate/inventory.json) with the stations of
+// lab.js labelled, in one of these views:
 //   index.html?mode=overview   three-quarter still with every station labelled
 //   index.html?mode=plan       top-down floor plan
 //   index.html?mode=tour       fly-through; render.mjs calls LAB.frame(t) for each frame
 //   index.html?mode=capture    two-phone capture walkthrough (capture.js), same LAB.frame(t)
+//   index.html?mode=match      the room from a real camera's pose, with floor lines to check it against the photo
+// Extra query flags: ao=0 (no ambient occlusion), tex=0 (flat colours instead of the textures).
 // Plan coordinates (lab.js) are metres: x to the right of the Facilities plan's page, y down the
 // page, origin at the inside corner of the page-top and page-left walls. World: X = x, Z = y, Y up.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as MD from './models.js';
-import { META, ROOM, ENCLOSURE, STATIONS, PROPS, TOUR, AREAS } from './lab.js';
+import { MATERIALS } from './tex.js';
+import { createWorld, FACING } from './world.js';
+import { META, ROOM, ENCLOSURE, STATIONS, TOUR, AREAS } from './lab.js';
 
 const W = 1920, H = 1080, DEG = Math.PI / 180;
-const MODE = new URLSearchParams(location.search).get('mode') || 'overview';
-const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get('mode') || 'overview';
+if (Q.get('tex') !== '0') MD.useMaterials(MATERIALS);   // the same textured materials as the populate renders
 const svg = document.getElementById('svg');
 const overlay = document.getElementById('overlay');
 const NS = 'http://www.w3.org/2000/svg';
 
-// ------------------------------------------------------------------ renderer + scene
+// ------------------------------------------------------------------ renderer + scene (lit as populate.js)
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
@@ -33,27 +43,42 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(MODE === 'plan' ? 0xffffff : 0xeef1f4);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
-scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b2a6, 1.1));
-const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+scene.environmentIntensity = 0.4;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b2a6, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
 const RC = new THREE.Vector3(ROOM.w / 2, 0, ROOM.l / 2);
 sun.position.set(RC.x - 4, 12, RC.z - 6);
 sun.target.position.copy(RC);
 sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.mapSize.set(2048, 2048);
 const sc = sun.shadow.camera;
 sc.left = -8; sc.right = 8; sc.top = 8; sc.bottom = -8; sc.near = 1; sc.far = 30;
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target);
+const persp = new THREE.PerspectiveCamera(30, W / H, 0.05, 200);
+// ambient occlusion for the perspective views (as populate.js; ?ao=0 to skip). The plan and the capture views render
+// straight, without it.
+let composer = null;
+if (Q.get('ao') !== '0' && (MODE === 'overview' || MODE === 'tour')) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, persp));
+  const ao = new GTAOPass(scene, persp, W, H);
+  ao.output = GTAOPass.OUTPUT.Default;
+  ao.blendIntensity = 0.85;
+  ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 12, distanceFallOff: 1.0 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
+  composer.addPass(ao);
+  composer.addPass(new OutputPass());
+}
+const draw = () => (composer ? composer.render() : renderer.render(scene, persp));
 
 // ------------------------------------------------------------------ helpers
-const v2 = (x, y) => new THREE.Vector2(x, y);
 function bounds(obj) {
   const b = new THREE.Box3();
   obj.updateMatrixWorld(true);
   obj.traverse((o) => {
-    if (o.isMesh && !o.userData.noBounds && o.material !== MD.mat('cone')) {
+    if (o.isMesh && o.visible && !o.userData.noBounds && o.material !== MD.mat('cone')) {
       o.geometry.computeBoundingBox();
       b.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
     }
@@ -77,129 +102,42 @@ function div(cls, html, parent = overlay) {
 }
 const areaColor = (a) => (AREAS[a] || AREAS.infra).color;
 
-// ------------------------------------------------------------------ room shell
-const WALLS = [];  // {group, curb, a, n}
-function wallMats() {
-  return [MD.mat('wall'), MD.mat('wall'), MD.mat('wallTop'), MD.mat('wall'), MD.mat('wall'), MD.mat('wall')];
-}
-function slab(group, a, dir, n, s0, s1, t, y0, y1, mats) {
-  const len = s1 - s0;
-  if (len <= 0.001 || y1 - y0 <= 0.001) return;
-  const m = new THREE.Mesh(new THREE.BoxGeometry(len, y1 - y0, t), mats);
-  const cx = a.x + dir.x * (s0 + len / 2) + n.x * t / 2;
-  const cz = a.y + dir.y * (s0 + len / 2) + n.y * t / 2;
-  m.position.set(cx, (y0 + y1) / 2, cz);
-  m.rotation.y = Math.atan2(-dir.y, dir.x);
-  m.castShadow = true; m.receiveShadow = true;
-  group.add(m);
-}
-function buildWall(w) {
-  const a = v2(...w.a), b = v2(...w.b), n = v2(...w.n);
-  const len = a.distanceTo(b), dir = b.clone().sub(a).normalize();
-  const t = w.t ?? ROOM.wallT, h = w.h ?? ROOM.h;
-  const full = new THREE.Group(), curb = new THREE.Group();
-  const ops = (w.openings || []).slice().sort((p, q) => p.from - q.from);
-  let s = 0;
-  for (const o of ops) {
-    slab(full, a, dir, n, s, o.from, t, 0, h, wallMats());
-    slab(curb, a, dir, n, s, o.from, t, 0, ROOM.curb, wallMats());
-    if (o.kind !== 'gap') {
-      const dh = o.h ?? 2.13;
-      slab(full, a, dir, n, o.from, o.to, t, dh, h, wallMats());            // lintel
-      slab(full, a, dir, n, o.from + 0.03, o.to - 0.03, 0.045, 0, dh - 0.02, [MD.mat('door'), MD.mat('door'), MD.mat('door'), MD.mat('door'), MD.mat('door'), MD.mat('door')]);
-    }
-    s = o.to;
-  }
-  slab(full, a, dir, n, s, len, t, 0, h, wallMats());
-  slab(curb, a, dir, n, s, len, t, 0, ROOM.curb, wallMats());
-  scene.add(full, curb);
-  curb.visible = false;
-  WALLS.push({ full, curb, a, n, cut: w.cut !== false, closet: !!w.closet });
-}
+// ------------------------------------------------------------------ the room and every object (world.js)
+// capture.js hides the strip curtain's strips one by one as the walker passes, so it needs them unmerged
+const world = await createWorld(scene, { merge: MODE !== 'capture' });
+const { ITEMS, FIXTURES, ENC, CLOSET, setCloset, showCloset } = world;
 
-function buildRoom() {
-  // floor (slightly larger than the room so the walls stand on it)
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2 * ROOM.wallT, ROOM.l + 2 * ROOM.wallT), MD.mat('floor'));
-  fl.rotation.x = -Math.PI / 2;
-  fl.position.set(ROOM.w / 2, 0, ROOM.l / 2);
-  fl.receiveShadow = true;
-  scene.add(fl);
-  // a faint 1 ft grid on the floor, for scale
-  if (MODE !== 'tour' && MODE !== 'capture') {
-    const pts = [], ft = 0.3048;
-    for (let x = 0; x <= ROOM.w + 1e-6; x += ft) pts.push(x, 0.002, 0, x, 0.002, ROOM.l);
-    for (let z = 0; z <= ROOM.l + 1e-6; z += ft) pts.push(0, 0.002, z, ROOM.w, 0.002, z);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc4bfb5, transparent: true, opacity: 0.55 })));
-  }
-  for (const w of ROOM.walls) buildWall(w);
-  for (const p of ROOM.pilasters || []) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(p.x1 - p.x0, ROOM.h, p.y1 - p.y0), wallMats());
-    m.position.set((p.x0 + p.x1) / 2, ROOM.h / 2, (p.y0 + p.y1) / 2); m.castShadow = true; m.receiveShadow = true;
-    scene.add(m); WALLS.push({ full: m, curb: new THREE.Group(), a: v2(p.x0, p.y0), n: v2(0, 0), cut: false });
-  }
-  for (const c of ROOM.columns || []) {
-    const g = MD.column({ s: c.s, h: ROOM.h });
-    g.position.set(c.x, 0, c.y); scene.add(g);
-  }
-  // spaces that are not part of the lab (the closet) get a flat grey roof so they read as "not ours"
-  for (const r of ROOM.blocked || []) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(r.x1 - r.x0, 0.02, r.y1 - r.y0), MD.mat('wallTop'));
-    m.position.set((r.x0 + r.x1) / 2, ROOM.curb + 0.01, (r.y0 + r.y1) / 2);   // capped at curb height, with its walls cut down, so it hides nothing
-    m.userData.blocked = true;
-    scene.add(m);
-    r.mesh = m;
-  }
-}
-
-// ------------------------------------------------------------------ atomizer enclosure
-// galvanized panels and strip doors (models.js); enclosureCutaway() cuts the faces down for views from above or
-// looking in, the same way the room's walls are cut
-const ENC = ENCLOSURE ? MD.enclosure(ENCLOSURE) : null;
-function buildEnclosure() { if (ENC) scene.add(ENC); }
-
-// ------------------------------------------------------------------ stations and props
-function place(item, parent = scene) {
-  const g = new THREE.Group();
-  const parts = item.parts || [{ kind: item.kind, opts: item.opts }];
-  for (const p of parts) {
-    const m = MD.BUILDERS[p.kind](p.opts || {});
-    m.position.set(p.dx || 0, p.elev || 0, p.dz || 0);
-    m.rotation.y = (p.rot || 0) * DEG;
-    if (p.noBounds) m.traverse((o) => { o.userData.noBounds = true; });
-    g.add(m);
-  }
-  g.position.set(item.x, item.elev || 0, item.y);
-  g.rotation.y = FACING[item.facing || 'down'] + (item.rot || 0) * DEG;
-  parent.add(g);
-  item.obj = g;
-  return g;
-}
-
-buildRoom();
-buildEnclosure();
-for (const p of PROPS) { const g = place(p); if (ENC && p.opts && p.opts.m === 'ledLight') (ENC.userData.withRoof ||= []).push(g); }
+// each station: its objects, their box (cones of view left out), the label's anchor and the direction it faces
+const OBJ = new Map([...ITEMS, ...FIXTURES].map((x) => [x.it.id, x]));
 STATIONS.forEach((s, i) => {
-  place(s);
   s.num = i + 1;
-  const b = s.boxOverride ? new THREE.Box3(new THREE.Vector3(s.boxOverride[0], 0, s.boxOverride[1]), new THREE.Vector3(s.boxOverride[2], ENCLOSURE ? ENCLOSURE.h : 2.4, s.boxOverride[3])) : bounds(s.obj);
+  s.parts = s.items.map((id) => { const x = OBJ.get(id); if (!x) throw new Error(`station ${s.id}: no object ${id} in inventory.json`); return x; });
+  s.objs = s.parts.map((x) => x.g);
+  const b = new THREE.Box3();
+  for (const g of s.objs) b.union(bounds(g));
   s.box = b;
-  const c = b.getCenter(new THREE.Vector3());
-  s.center = c;
-  s.anchor = s.anchorAt ? new THREE.Vector3(...s.anchorAt) : new THREE.Vector3(c.x, b.max.y + 0.04, c.z);
+  s.center = b.getCenter(new THREE.Vector3());
+  s.anchor = s.anchorAt ? new THREE.Vector3(...s.anchorAt) : new THREE.Vector3(s.center.x, b.max.y + 0.04, s.center.z);
+  const first = s.parts[0].it;
+  s.yaw = FACING[first.facing || 'down'] + (first.rot || 0) * DEG;
 });
 
 // ------------------------------------------------------------------ cutaway walls
-function updateCutaway(camPos, forceAll = false, target = null) {
-  const c = v2(camPos.x, camPos.z);
+// walls between the camera and the room come down to a curb, the enclosure's faces likewise for views from above or
+// looking in; closet CB158 shows as a block of wall (solid, or a see-through ghost: setCloset) when its walls are down
+function updateCutaway(camPos, target = null) {
+  world.updateCutaway(camPos);
   MD.enclosureCutaway(ENC, camPos, target);
-  for (const w of WALLS) {
-    const outside = c.clone().sub(w.a).dot(w.n) > 0.01;
-    const cut = w.cut && (forceAll || outside || w.closet);
-    w.full.visible = !cut; w.curb.visible = cut;
-  }
-  for (const r of ROOM.blocked || []) r.mesh.visible = !forceAll;
+}
+// the closet's name, over its block (or at height y), in the views from above; minX keeps it clear of the callouts
+function closetLabel(cam, opacity = 1, { y = null, minX = 0 } = {}) {
+  if (!CLOSET.shown || opacity <= 0.01) return;
+  const at = CLOSET.top.clone();
+  if (y !== null) at.y = y;
+  const p = project(at, cam);
+  if (p.z >= 1) return;
+  const d = div('closet', `${META.closet.text}<small>${META.closet.sub}</small>`);
+  d.style.left = Math.max(p.x, minX + d.offsetWidth / 2) + 'px'; d.style.top = p.y + 'px'; d.style.opacity = opacity;
 }
 
 // ------------------------------------------------------------------ callout labels
@@ -249,7 +187,6 @@ function stationItems(cam, xMid) {
 }
 
 // ------------------------------------------------------------------ views
-const persp = new THREE.PerspectiveCamera(30, W / H, 0.05, 200);
 function overviewCamera(cam = persp) {
   const o = META.overview;
   const t = new THREE.Vector3(...o.target);
@@ -267,7 +204,9 @@ function legendHTML() {
 function renderOverview() {
   overviewCamera();
   updateCutaway(persp.position);
-  renderer.render(scene, persp);
+  setCloset(1);   // CB158 as an outline, so the arm cell behind it stays in view
+  draw();
+  closetLabel(persp, 1, { y: 0.15, minX: META.overview.xL + 16 });
   div('title', META.title);
   div('subtitle', META.subtitle);
   const xs = STATIONS.map((s) => project(s.anchor, persp).x);
@@ -284,8 +223,8 @@ function renderPlan() {
   ortho.up.set(0, 0, -1);
   ortho.lookAt(P.cx, 0, P.cz);
   ortho.updateProjectionMatrix();
-  updateCutaway(ortho.position, false);
-  for (const r of ROOM.blocked || []) r.mesh.visible = true;
+  updateCutaway(ortho.position);
+  setCloset(0); showCloset(true);   // CB158 solid: it is not part of the lab
   sun.position.set(RC.x - 0.6, 16, RC.z - 1.0);
   sun.intensity = 1.2;
   renderer.render(scene, ortho);
@@ -329,6 +268,7 @@ function renderPlan() {
   });
   const roomL = px(0, 0).x, roomR = px(ROOM.w, 0).x;
   callouts(items, { xL: roomL - 60, xR: roomR + 60, top: 120, bottom: H - 70, gap: 10, balance: false });
+  closetLabel(ortho);
   // room-name text in the free floor area
   for (const t of P.texts || []) {
     const p = px(t.x, t.y);
@@ -357,7 +297,7 @@ function renderPlan() {
 const STOPS = TOUR.stops.map((st) => {
   const s = STATIONS.find((q) => q.id === st.id);
   if (!s) throw new Error('tour stop without station: ' + st.id);
-  const front = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), s.obj.rotation.y);
+  const front = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), s.yaw);
   const dirH = front.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), (st.az || 0) * DEG);
   const size = s.box.getSize(new THREE.Vector3());
   const target = st.target ? new THREE.Vector3(...st.target) : new THREE.Vector3(s.center.x, Math.max(0.45, s.box.min.y + size.y * 0.55), s.center.z);
@@ -452,7 +392,10 @@ function frame(t) {
   }
   persp.fov = fov; persp.updateProjectionMatrix();
   persp.position.copy(pos); persp.lookAt(target);
-  updateCutaway(pos, false, target);
+  updateCutaway(pos, target);
+  // CB158: a solid block of wall through the intro, then a see-through outline from the first move on
+  const closetU = Math.min(1, Math.max(0, (t - T.intro) / T.closetFade));
+  setCloset(closetU * closetU * (3 - 2 * closetU));
   // which stop is "current", and how visible its caption is
   let cur = null, alpha = 0;
   if (seg.stop !== undefined) {
@@ -464,7 +407,8 @@ function frame(t) {
   if (seg.hold && seg.stop !== undefined && nextSeg && nextSeg.move) alpha = Math.min(1, (1 - u) / 0.12 + 0.0) > 1 ? 1 : Math.min(1, (1 - u) / 0.12);
   if (seg.hold && seg.stop !== undefined) alpha = Math.min(1, u / 0.06, (1 - u) / 0.08);
   highlight(cur, alpha);
-  renderer.render(scene, persp);
+  draw();
+  closetLabel(persp, 1 - closetU);
   miniMap(pos, target, cur);
   if (cur && alpha > 0) {
     const k = STOPS[seg.stop];
@@ -511,8 +455,9 @@ function renderMatch() {
   persp.fov = num('vfov', 40.5); persp.updateProjectionMatrix();
   persp.position.copy(pos); persp.up.set(0, 1, 0); persp.lookAt(pos.clone().add(dir));
   persp.rotateZ(num('roll', 0) * DEG);
-  for (const w of WALLS) { w.full.visible = true; w.curb.visible = false; }
-  for (const s of STATIONS) if (q.get('hide') && q.get('hide').split(',').includes(s.id)) s.obj.visible = false;
+  for (const w of world.WALLS) { w.full.visible = true; w.curb.visible = false; }   // inside the room: every wall stands
+  showCloset(false);
+  for (const s of STATIONS) if (q.get('hide') && q.get('hide').split(',').includes(s.id)) for (const o of s.objs) o.visible = false;
   renderer.render(scene, persp);
   if (q.get('lines') !== '0') {
     // floor/wall junctions, room corners and a 2 ft floor grid, drawn over the photo so the two can be lined up
@@ -539,9 +484,8 @@ function renderMatch() {
       for (let i = 0; i < e.length; i++) { const a = e[i], b = e[(i + 1) % e.length]; line([a[0], 0, a[1]], [b[0], 0, b[1]], '#facc15', 4); line([a[0], ENCLOSURE.h, a[1]], [b[0], ENCLOSURE.h, b[1]], '#facc15', 3); }
       for (const [x, z] of e) line([x, 0, z], [x, ENCLOSURE.h, z], '#facc15', 3);
     }
-    for (const p of PROPS) { p.box = bounds(p.obj); p.center = p.box.getCenter(new THREE.Vector3()); p.id = p.kind; p.area = 'infra'; }
-    for (const s of [...STATIONS, ...PROPS]) {
-      if (!s.obj.visible || s.boxOverride) continue;
+    for (const s of STATIONS) {
+      if (!s.objs[0].visible || s.parts[0].it.kind === 'enclosure') continue;
       const b = s.box, y = 0.012;
       const c = [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]];
       for (let i = 0; i < 4; i++) line([c[i][0], y, c[i][1]], [c[(i + 1) % 4][0], y, c[(i + 1) % 4][1]], areaColor(s.area), 3);

@@ -26,7 +26,7 @@ this pass. The counter at the top right keeps the tally.
 | [`knownsize.py`](knownsize.py) → [`knownsize.json`](knownsize.json) | Range to objects of known size, against the depth the walk's model gives |
 | [`vp_focal.py`](vp_focal.py) → [`vp_focal.json`](vp_focal.json) | Each phone's focal length from vanishing points (the room's right angles) |
 | [`selfcal.py`](selfcal.py) | The lens check: frees each phone's focal length in a model built with it held, and re-solves from 10% low and high |
-| [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`tex.js`](../scene/tex.js) | The scene, and its procedural, seeded textures (painted block, sealed concrete, oak, epoxy, galvanized sheet); soft shadows and ambient occlusion (`?ao=0` turns it off) |
+| [`../scene/populate.html`](../scene/populate.html), [`populate.js`](../scene/populate.js), [`world.js`](../scene/world.js), [`tex.js`](../scene/tex.js) | The scene (`world.js` builds the room and every object from `inventory.json`, for this scene and for the lab tour's labelled overview, plan and fly-through), and its procedural, seeded textures (painted block, sealed concrete, oak, epoxy, galvanized sheet); soft shadows and ambient occlusion (`?ao=0` turns it off) |
 | [`assets_room.js`](../scene/assets_room.js), [`assets_furniture.js`](../scene/assets_furniture.js), [`assets_equipment.js`](../scene/assets_equipment.js), [`assets_clutter.js`](../scene/assets_clutter.js), [`assets.js`](../scene/assets.js) | The parametric models: built-ins, furniture, instruments, clutter, and the first set. [`asset_preview.html`](../scene/asset_preview.html) shows one module's models side by side |
 | [`gallery.html`](gallery.html), [`shoot.mjs`](shoot.mjs), [`views.mjs`](views.mjs), [`preview.mjs`](preview.mjs) | Small tools: preview GLBs side by side, screenshot a page, stills from any camera, a contact sheet of the animation |
 
@@ -211,8 +211,9 @@ their centres. [`sfm_poses.json`](sfm_poses.json) holds 320 posed frames, 231 fr
 
 [`walk_compare.mp4`](walk_compare.mp4) shows all of them that look less than 28° down (shelf close-ups say little
 about the layout), two frames a second: the walk, the model from the same pose, the model's edges over the walk, and
-the camera on the plan. It was rendered before the strip curtains' colour, the PiPER corner's blue cabinet and the
-moves of 3 December changed; [`compare.jpg`](compare.jpg) shows the scene as it is now. No posed frame sees the
+the camera on the plan. It was re-rendered on 5 December from the current scene (the strip curtains' colour, the
+PiPER corner's blue cabinet and the moves of 3 December), with the walk's frames fetched again: the same video frames
+that [`../take2/frames.csv`](../take2/frames.csv) records, from YouTube's 720p copies. No posed frame sees the
 entrance, and the atomizer shows only through the strip door.
 
 **Why 320 frames, when the walk has far more.** Each phone filmed 3:01 at 30 fps, 1920 × 1080: 5,443 frames from

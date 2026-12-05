@@ -1,5 +1,6 @@
 // Renders docs/lab-tour/{overview.png, floorplan.png, tour.mp4, capture.mp4, capture.gif} from scene/
-// with headless Chrome.
+// with headless Chrome. Every view draws the walk-based room (scene/world.js), so build populate/assets/ first
+// (python3 populate/build_assets.py).
 //   npm ci && node render.mjs [overview] [plan] [tour] [capture]     (no argument: all four)
 //   node render.mjs populate  the empty room filled object by object from populate/inventory.json: populate/populate.mp4,
 //                             populate/populate.gif and the stills populate/{full,empty,plan,assets}.png (populate/README.md)
@@ -48,46 +49,22 @@ async function open(mode, viewport = { width: 1920, height: 1080 }, base = BASE)
   page.on('pageerror', (e) => console.error(`[${mode}] pageerror:`, e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error(`[${mode}] ${m.type()}:`, m.text()); });
   await page.goto(`${base}?mode=${mode}`);
-  await page.waitForFunction(() => window.LAB && window.LAB.ready === true, null, { timeout: 120000 });
+  await page.waitForFunction(() => window.LAB && window.LAB.ready === true, null, { timeout: 300000 });
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
 
 if (doit('overview')) {
   const p = await open('overview');
-  await p.screenshot({ path: path.join(ROOT, 'overview.png') });
+  await p.screenshot({ path: path.join(ROOT, 'overview.png'), timeout: 0 });
   await p.close();
   console.log('overview.png');
 }
 if (doit('plan')) {
   const p = await open('plan');
-  await p.screenshot({ path: path.join(ROOT, 'floorplan.png') });
+  await p.screenshot({ path: path.join(ROOT, 'floorplan.png'), timeout: 0 });
   await p.close();
   console.log('floorplan.png');
-}
-if (doit('tour')) {
-  const dir = path.join(ROOT, 'frames');
-  fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(dir, { recursive: true });
-  const probe = await open('tour');
-  const duration = await probe.evaluate(() => window.LAB.duration);
-  await probe.close();
-  const n = Math.round(duration * FPS);
-  console.log(`tour: ${duration.toFixed(2)} s, ${n} frames at ${FPS} fps, ${WORKERS} workers`);
-  const t0 = Date.now();
-  const chunk = Math.ceil(n / WORKERS);
-  await Promise.all([...Array(WORKERS).keys()].map(async (w) => {
-    const page = await open('tour');
-    for (let i = w * chunk; i < Math.min(n, (w + 1) * chunk); i++) {
-      await page.evaluate((t) => window.LAB.frame(t), i / FPS);
-      await page.screenshot({ path: path.join(dir, `f${String(i).padStart(5, '0')}.png`) });
-      if (i % 100 === 0) console.log(`  frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-    }
-    await page.close();
-  }));
-  execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%05d.png'),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
-  console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 // RESUME=1 keeps the frames already in dir (a run that was cut short) and renders only the missing ones
 async function frames(mode, viewport, fps, dir, base = BASE, ext = 'png') {
@@ -118,6 +95,13 @@ async function frames(mode, viewport, fps, dir, base = BASE, ext = 'png') {
     await page.close();
   }));
   return t0;
+}
+if (doit('tour')) {   // JPEG frames, as for populate.mp4: much quicker to grab than PNG, and lost in the H.264 anyway
+  const dir = path.join(ROOT, 'frames', 'tour');
+  const t0 = await frames('tour', undefined, FPS, dir, BASE, 'jpg');
+  execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%05d.jpg'),
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ROOT, 'tour.mp4')]);
+  console.log(`tour.mp4 (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 if (doit('capture')) {
   const dir = path.join(ROOT, 'frames', 'capture');
