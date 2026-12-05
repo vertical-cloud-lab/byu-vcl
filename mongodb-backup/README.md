@@ -11,7 +11,7 @@ has its own DOI. Sterling decided (2026-12-05) that the data is fine to make pub
 | Source | Atlas org / project / cluster | Databases (2026-12-05) |
 |---|---|---|
 | `alloy` | Vertical Cloud Lab @ BYU / `byu-vcl` / `alloy` | `digital-wetlab` (sensor data, lab supplies), `digital-alloy-lab` (atomizer inventory), `samples` |
-| `powder-doser` | BYU Vertical Cloud Lab's Org - 2026-07-21 / `Project 0` / `Cluster0` | `powder_doser` (dose and battery runs, optimization, parts inventory) |
+| `powder-doser` | Vertical Cloud Lab @ BYU / `Project 0` / `Cluster0` | `powder_doser` (dose and battery runs, optimization, parts inventory) |
 
 Every database on each cluster is included, so new databases and collections are picked up
 without changes here. A new **cluster** needs a read-only user, a secret in the
