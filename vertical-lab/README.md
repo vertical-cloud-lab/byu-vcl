@@ -9,6 +9,445 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## The org page's GIF, remade in this lab
+
+![The org page's GIF](out/org_vertical_lab.gif)
+
+[`out/org_vertical_lab.gif`](out/org_vertical_lab.gif) is made to replace that GIF on the org README, under the same
+title. It follows one charge cup from tray B to the atomizer. To put it on the org page, copy it over
+`profile/vertical-lab.gif` in [`vertical-cloud-lab/.github`](https://github.com/vertical-cloud-lab/.github).
+
+### Round 10: #318's rePowder, with its working latch (2026-12-05)
+
+On #329, Sterling asked for this branch to be brought up to PR #318's, taking its `repowder/model.py` (the left
+hinge and the working latch), for the moves at the rePowder to be re-planned and for the GIF to be rendered again.
+
+![Round 9 at the latch and the lid, and round 10](out/org_vertical_lab_r10.jpg)
+
+- **#318's branch is merged** at `b9d49e4` (its round 21, part 1), and its `repowder/model.py` taken whole. Its latch
+  works: a lever pivoting at its top hangs over a base, a wire loop on the lever hooks on a keeper on the lid, and the
+  machine's pneumatic bolt runs through the base.
+- **The arm works the latch with #318's own moves.** `atom_latch.Work`, which chapter 2 also uses, plans and audits
+  them from the stop of chapter 2's first MiR250, right of the furnace, so the GIF's MiR now stops there first
+  (`LATCH_STOP` in [`org_gif.py`](org_gif.py)). To unclamp, the arm pulls the lever out over centre and lets it back
+  onto the slack loop, then lifts the loop off the keeper and lets it fall. Clamping is the reverse, and then the
+  bolt goes in. The GIF plays Work's steps at 0.6 of their times (`LATCH_F`).
+- **The lid and the tong are worked from the front, as before** (`RP_STOP`), so the MiR drives round to the front
+  between the latch's two halves, and back. In chapter 2 a second MiR250 swings the lid; here one arm does both.
+- **The lid is swung with Work's grasp too,** down the knob's stalk, to the full 105° and back. Round 9's grasp,
+  level from the front, ran the fingers 25 mm into #318's lid, whose knob is 49.6 mm further back. Rounds 4–9 let
+  the lid go past its balance point and fall onto a stop at 90°.
+- **The latch has a view of its own, from high at the front right** (`CAMS["latch"]`). Five were tried. From
+  straight in front, the arm's upper arm hides the latch while it works.
+- **Two things #318 changes are kept as round 9 had them, in the GIF only.** #318's `carousel.py` draws its round-14
+  dose station by default; the GIF keeps round 9's pedestal and cup fork (`CR.STATION = "r9"`). And #318's model has
+  four crucible cups in it, since chapter 2 loads four. The GIF loads one, so the four are hidden.
+- **#318's stricter audit found two old faults in the first half,** which round 9's audit let through. It allows
+  contact only up to 1.5 mm deep, and only with what is being picked up or set down; contact with anything else
+  counts at any depth, and every moving part is checked, not only the arm. The cup came out of the rack with the
+  fingers closing along the row, and their open tips stood 3–6 mm into the cups either side. They now close across
+  it, which leaves 8.7 mm to the plugs behind, measured on the gripper's mesh. And the trays were loaded left to
+  right with the UPS last, so tray A's UPS slid through the OT-2 in front of it and the doser through the charge
+  rack. Each tray is now loaded from the back (`Load._back`).
+- **The audit, in one pass over every frame:** 0 of 2,093 checked frames with the arm in collision, and no moving part
+  in contact with anything it shouldn't touch
+  ([`out/collisions/org_vertical_lab.json`](out/collisions/org_vertical_lab.json)). (`ORG_STILL_EVERY=1`; the other
+  69 frames are holds, copies of the frame before, which `Scene.step` writes without an update.) The rendering passes
+  audited their own frames too (`ARM_AUDIT_RENDER`), but #318's auditor also checks every other moving part and
+  times itself, which `audit_join` didn't carry from part to part; it and the part dump now do. Of the moving parts,
+  only the vibrating plate under the melt stream touched anything, which is how the atomizer works, so the stream
+  now counts as a liquid (`sc.fluids`), as the chapters count theirs.
+- **The loop is longer:** 2,162 frames at 12 fps against round 9's 1,815, 120.2 s in the GIF at 1.5×. The latch
+  adds a stop and two short drives. The two rendering passes, side by side, took 16 and 10 minutes, each simulating
+  the whole loop and drawing and auditing its half: 0.4–0.7 s a frame, where round 6's notes had 1.9 s to draw one.
+- **The GIF: 840 × 528, 1,442 frames at 12 fps (120.2 s), 48.8 MB in 112 colours** (round 9's: 880 px, 18 fps,
+  48.6 MB). At round 9's settings round 10's loop came to 73.3 MB: it is 19% longer, and #318's lab has more in every
+  frame (signs, extinguishers, hoses, floor markings). Most of the bytes are in the camera moves and the drives, where
+  every pixel changes: 90–100 KB a frame, against 20–30 KB with the camera still. Tried on frames 1100–1699 (18.9 MB
+  at round 9's settings): gifsicle's `--lossy` saved only 3–5% at 20–80; 12 fps (`ORG_GIF_KEEP=2/3`: the first 2 of
+  every 3 frames, at the same 1.5×) saved 29%, and 12 fps at 840 px 34%, which the whole loop matched (48.8 MB
+  against 48.0 predicted). The org page shows the GIF about 830 px wide, so 840 px costs nothing there; 12 fps
+  costs some smoothness. The labels now read "UR12e": #318's `scene.py` draws every "UR10e" as "UR12e", Universal
+  Robots' 2025 name for the same arm.
+
+### The path-traced version, dropped (2026-12-05)
+
+On #329 (2026-11-18), Sterling asked for a more photorealistic version, with #351 in mind (#351 tried Argon Robotics'
+Alloy engine). Round 9's loop was path-traced by Blender's Cycles in place of VTK: 506 of its 1,707 distinct frames,
+with the rest made in between by optical flow. Its GIF came to 71.7 MB, over the 50 MB the org page allows. Round 10
+drops it rather than finishing it:
+
+- **It would have to start over.** Round 10 changes the moves at the rePowder, the order the trays are loaded in and
+  the cup's pick from the rack, so few of round 9's frames carry over, and the loop now has 2,162 frames. At round
+  9's pace on this runner (4 CPU cores and no GPU: 6–13 s a frame in the wide views, up to 50 s in the doser's close
+  views), path-tracing them all would take about 7 hours, more than this run had beside the VTK render.
+- **It would not fit.** At round 9's settings it would come to about 85 MB. Its in-betweens shift nearly every pixel
+  a little, so it can't keep still parts the same from frame to frame as the VTK GIF does. Getting it under 50 MB
+  would take fewer colours, a narrower frame or fewer frames, which costs the look it was made for.
+- **So the VTK GIF is the one for the org page.** The path-traced look would need a GPU, or a page that can play an
+  MP4: round 9's path-traced frames as an MP4 were 12.3 MB.
+- **What stays:** the code ([`org_photo.py`](org_photo.py) records each frame's scene, and
+  [`photo_render.py`](photo_render.py) path-traces it in Blender), its commands beside the org GIF's under "Running
+  it" near the end of this README, and the comparison of round 9 beside its path-traced frames, below. Round 9's
+  path-traced GIF, its two MP4s, its first frame and its record are removed from the branch; they are at
+  [`10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/tree/10a24cc/vertical-lab/out).
+
+![Round 9 beside the path-traced frames](out/org_vertical_lab_photo_vs_r9.jpg)
+
+How round 9's path-traced version was made (2026-11-18):
+
+- **How:** [`org_photo.py`](org_photo.py) `record` runs `org_gif.movie()`, but each frame's draw is replaced by a
+  record of the scene: every actor's mesh (once per version), its world matrix, visibility, opacity, colour and glow,
+  the camera and the leader labels. Nothing is drawn, so the moves are exactly round 9's.
+  [`photo_render.py`](photo_render.py) rebuilds that scene in Blender (`bpy` 5.3) and path-traces it.
+  `org_photo.py compose` puts the labels back on, and `org_gif.py gif` adds the header band as for the VTK clip.
+- **Materials** come from the scene's own colours and its 0–1 shininess. A part with shininess of 0.65 or more is
+  metal, and roughness falls from 0.75 to 0.15 as shininess rises. The floor is concrete, a little darker than VTK's
+  floor colour so the tape on it reads. Parts that VTK draws with a raised ambient glow (the melt, the MiR's light
+  strip).
+- **Light:** a large soft panel over the lab, a sun from the south-west 50° up, and a pale grey sky for the bounce.
+  The tone mapping is AgX. The backdrop is plain white, as the org page is.
+- **See-through parts are glass.** They cast no shadow and are drawn at 0.6 of VTK's opacity. Drawn as VTK draws
+  them, every layer of the VLM's cladding cast a shadow and caught light, and the trays behind read through a grey
+  haze. The white backdrop is drawn, not left transparent: Cycles denoises colour but not alpha, so a transparent
+  backdrop came out speckled behind the cladding.
+- **What it costs:** 8 samples a pixel, denoised by OpenImageDenoise, at 880 × 496, the GIF's own width. This runner
+  has 4 CPU cores and no GPU. One worker took 6–13 s a frame in the wide views and up to 50 s in the doser's close
+  views, with two sharing the cores. At this run's pace the loop's 1,707 distinct frames would take about
+  6 hours.
+- **So this run path-traced 506 of them,** coarse to fine: every 4th frame across the loop first, then every
+  2nd where there was time. The rest (1188) are in-betweens made by optical flow (OpenCV's DIS) from the rendered
+  frames on either side, never across one of the loop's 4 camera cuts. The check was made on frames 40–152: from every 4th frame,
+  the in-between against the frame rendered there came out at 24–37 dB PSNR. Holding the frame before gave 15–36
+  (23.9 against 14.7 in a camera move). In-betweens can smear thin parts that move fast, such as the arm's wrist.
+  `photo_render.py` skips frames already rendered, so a longer run fills them in. Its PNGs are in `/tmp`, though,
+  so a new runner starts over.
+- **The file** ([`org_vertical_lab_photo.gif` at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/org_vertical_lab_photo.gif)):
+  880 × 556, 1815 frames at 18 fps (13 of its frames hold the nearest rendered one, where none was rendered within
+  1 s on one side), 71.7 MB with 256 colours: over the 50 MB the org page's GIF was held to. The in-betweens shift
+  nearly every pixel a little, so fewer pixels stay the same from frame to frame than in VTK's clip (48.6 MB in 112
+  colours). Fewer colours or a narrower GIF would bring it down. The same frames as an MP4
+  ([`org_vertical_lab_photo_readme.mp4` at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/mp4/org_vertical_lab_photo_readme.mp4))
+  are 12.3 MB.
+- **A flaw to fix next: white windows in the doser's close views.** Where the camera looks out through the doser's
+  acrylic panels at nothing, it sees the white backdrop, so the panels read as bright windows. VTK showed a grey-blue
+  haze there (frame 553 above). In the next run the backdrop should be white only for rays that haven't
+  passed through glass (the Light Path node's transparent depth); those frames are the slowest to render, so this run
+  left them.
+- **Not attempted:** textures (the models carry colours only), motion blur and depth of field.
+
+**PR #327's third pass, merged here (2026-11-14).** On #327, Sterling asked for the latch and the lid to be read from
+a succession of frames. That run's notes ("Third pass" in [`notes/repowder_refine.md`](notes/repowder_refine.md)) and
+its four evidence sheets ([`out/repowder_refine/`](out/repowder_refine/), e.g.
+[`latch_sequence_t4.jpg`](out/repowder_refine/latch_sequence_t4.jpg)) are now on this branch. It changed no code:
+like the run that merged it, it couldn't execute Python. So the GIF is unchanged, but what the pass found applies to
+it:
+
+- **The GIF's latch is upside down, as the model's is.** On the machine the lever pivots at its top, on a base just
+  under the lid's seam, and hangs down from it when shut (T4 5:35.5). The GIF grasps the lever near its top
+  (`LATCH_AT`) and swings it out 47.5° about a foot at its bottom (`LATCH_U` of the model's 95°), with the loop
+  fixed to the lever.
+- **Opening takes four moves, not two.** Pull the lever's lower end out and up about its top pivot until the loop
+  goes slack (about 150°, not measured), lift the loop off the keeper, fold the lever back down, then lift the lid.
+  Closing is the reverse, with the lid's top pressed down before the lever goes over centre (T4 5:29.5–5:41). The
+  GIF pulls the lever once and lifts the lid, and closes the same way.
+- **The bolt runs through the latch's base,** not through a lug on the lever. Its height in the model was right.
+
+Redrawing the latch (a `latch_base`, the lever's pivot at its top, its own `loop` joint, the bolt through the base)
+and re-planning the arm's moves at the rePowder needs Python: the IK, the collision audit, and a re-render from about
+frame 1230 on. claude-code-action now runs sessions on PRs the bot opened without Python (`restrict_untrusted_prs`),
+so it is left for a run started from an issue, or for after that setting is changed in `claude.yml`.
+
+**The hinge: the third pass and round 7 agree on how the lid moves, not on which side the hinge is.** The third
+pass finds one plain turn about a hinge on the side opposite the latch, with no lift or slide (T4 5:14.5–5:16.5).
+The GIF's lid already moves like that. The pass calls that side the back, in #327's frame. Round 7 (below) turned
+the lid's whole assembly 90°, which puts the hinge on the furnace's left. Close-ups alone can't settle which side it
+is, since that depends on where the camera stood. #327's own model can't have it both ways, though. It puts the lid's
+square part over a flat on the furnace's right (`cabinet_x`), which #327 calls the housing's cabinet side, and runs
+the bolt along x to a housing there. Yet its cabinet stands behind the furnace. With the hinge turned to the left,
+the square part and the bolt both face the cabinet.
+
+**PR #327's fourth pass, merged here (2026-11-14).** On #327, Sterling asked for the camera intrinsics to be taken
+into account. That run checked each of #327's fitted cameras against straight vertical edges in its own frame, and
+every one draws them 1.4–12.6° off ("Fourth pass" in [`notes/repowder_refine.md`](notes/repowder_refine.md),
+[`intrinsics_verticals.jpg`](out/repowder_refine/intrinsics_verticals.jpg)). Fitted from picks on the machine
+alone, a lens floats: its focal length trades against the camera's distance and tilt, and it soaks up the model's
+own errors. [`register.py`](register.py) now takes `"lines"`, straight edges along a model axis (any vertical in the
+room will do), in every camera fit, and a held-out view fits only its pose, to its video's lens. That run couldn't
+execute Python either, so none of this has been run. `model.py` is unchanged, and so is the GIF.
+
+It bears on the hinge. Round 7's check, [`repowder/overlay.py`](repowder/overlay.py), fitted each frame's camera in
+the same loose way: a focal length of its own, anywhere from 400 to 2200 px, from 8 or 10 picks on the machine, with
+no lines. So round 7's overlays show that some camera puts its model on the footage, not that it's the right camera,
+and the same goes for #327's fits of its own model. What's left on round 7's side was read by eye: the hinge's
+leaves in T4 6:05, seen with the cabinet at the frame's left ([`repowder_hinge_r7.jpg`](out/repowder_hinge_r7.jpg)),
+and the open lid standing at the furnace's left in the wide shots. A run with Python could settle the side with the
+new `register.py`. It would fit each wide shot's camera from picks on parts neither model moves (the cabinet, its
+panel, the chamber), from `"z"` lines for the tilt, the roll and the focal length, and from an `"x"` line, such as
+the cabinet's top front edge, for the turn about the vertical. Then it would check which lid lands on the footage.
+
+**Round 9** ([PR #329](https://github.com/vertical-cloud-lab/byu-vcl/pull/329), Sterling: "looks like that charge cup
+would fall straight off when being dosed into") gives the cup a holder that goes onto the pedestal with it:
+
+![Round 8's cup on the pedestal, and round 9's](out/org_vertical_lab_r9.jpg)
+
+- **Round 8's cup stood loose on the pedestal while it was dosed.** Its 19.05 mm foot stood on top of an 11 mm neck,
+  which had to be that thin to pass through the fork's 13 mm slot. Nothing held its sides: with its centre of mass
+  28 mm up, a sideways jolt of under 0.2 g would have tipped it off.
+- **The sleeve comes off the fork and goes onto the pedestal with the cup.** It is a holder now (`HOLDER_*` in
+  [`org_gif.py`](org_gif.py)): the cup stands in it 16 mm deep, as it did in round 8's sleeve, and a collar runs round
+  its top (`COLLAR`). The holder is aluminium, about 23 g, and is weighed with the cup (tared before the first dose).
+  Its walls end just above the cup's solid bottom (15.9 mm), so the bore and the powder in it still show above the
+  rim.
+- **The fork's tip is a horseshoe that lifts the holder by its collar** (`SHOE_*`). Its 29 mm slot passes the
+  holder's 27 mm body but not its 36 mm collar, and the collar sits in a 1.5 mm counterbore in the horseshoe's top,
+  so the holder can't slide out of it while it's carried.
+- **The pedestal ends in a seat with a pocket** (`seat_mesh_r9`, `SEAT_R`, `NECK_R`): 36 mm across, on a 22 mm neck
+  where round 8's was 11 mm. The holder's foot sits 3 mm deep in the pocket, with 0.5 mm of play. To tip, the holder
+  would first have to lift out of the pocket, and the cup out of the holder. Even on a flat seat, tipping the holder
+  with the cup in it would take a sideways jolt of about half a g.
+- **At the pedestal the fork lets the holder down into the pocket,** then drops 4.5 mm (`FORK_UNDER`; 20 mm in round
+  8), so the horseshoe is 3 mm under the collar and 3.5 mm over the seat, and backs out 40 mm (`FORK_BACK`), the
+  holder's body running out along the slot. Taking it back is the same in reverse: the horseshoe slides in under the
+  collar and lifts the holder out of the pocket. The blade now clears the balance's top by 24.5 mm (9 mm in round 8).
+- **The fork rests 13.5 mm lower** (`REST_Z`). With the fork in at the pedestal, its handle end stands right over
+  the rest's saddle: the fork, seat to back end, is about as long as the way from the hand-over to the pedestal. In
+  round 8, as the dropped fork backed out, its handle post passed right through the saddle. The audit didn't flag it,
+  because the fork touches the rest when it's taken off it, and the auditor then allows what a held part touched at
+  its first frame for as long as it's held. Now the saddle's top is 3.2 mm under the post's foot at the pedestal, and
+  the rest holds the fork 0.2 mm clear (`FORK_GAP`), so the fork touches nothing when it's taken or put back and the
+  audit checks it against the rest the whole time. Along the fork's whole path at the doser, distances computed with
+  FCL put the fork at least 3.2 mm from the rest and 3.5 mm from the seat, and 1 mm from the holder's body as it
+  backs out round it.
+- **Nothing else changes.** The arm stands the cup in the holder on the rest (13.5 mm lower than before) and takes it
+  out there, every move takes the time it did, and the cup goes to the rePowder without the holder.
+
+**Round 8** ([PR #329](https://github.com/vertical-cloud-lab/byu-vcl/pull/329), Sterling: "The fork stand looks
+unstable, just free hanging. Also, is the charge cup stable when on the fork? Seems like you could have a more clever
+design for this, not necessarily more complex, but more robust for sure") redraws the cup fork's seat and its rest:
+
+![Round 7's cup fork and rest, and round 8's](out/org_vertical_lab_r8.jpg)
+
+- **The cup stands in a slotted sleeve, not inside a lip.** Round 6's fork kept the cup's foot inside a 2.5 mm lip,
+  with 0.5 mm of play, so a sideways jolt of well under 1 g would tip it over the lip. The fork now holds the cup in
+  a sleeve 16 mm tall round its foot, a quarter of its height, with a lead-in chamfer at the mouth. The 13 mm slot
+  through the sleeve's floor and front, which lets the pedestal's neck through, is narrower than the 19.05 mm cup, so
+  the sleeve holds the cup on every side. The cup can lean only about 4° in it, and to tip it would first have to
+  lift out of the sleeve (`SLEEVE_*` in [`org_gif.py`](org_gif.py)).
+- **At the pedestal the fork drops past the cup's foot.** The fork lets the cup down onto the pedestal as before,
+  then drops until the sleeve is 4 mm under the cup's foot (`FORK_UNDER`) and backs out, the neck running out along
+  the slot. For this the neck is 34 mm tall (`PED_H_HIGH`; it was 20 mm), and the blade joins the sleeve partway up
+  (`BLADE_Z`), so with the sleeve dropped the blade still clears the balance's top by 9 mm. Taking the cup back is the
+  same in reverse: the sleeve comes up round the cup's foot.
+- **The rest stands on the tray at two points.** Round 6's rest was one 20 mm post, 334 mm tall, under the fork's
+  middle, with the heavy handle end hanging off one side. Now a saddle takes the sleeve and a channel takes the blade
+  by the handle. Both are open toward the doser, so the fork slides straight out of them, and both stand on 40 × 40
+  uprights, joined by a beam and braced at their feet, on a plate bolted to the tray (`fork_meshes`).
+- **The doser stands 85 mm further back on tray B,** for this shot only (`DOSER_BACK`, `doser_back()`). The fork and
+  its rest are then inside the tray's front lip, with 13 mm to spare; round 6's fork overhung the lip by 72 mm, so it
+  would have stuck out of the tray in storage. The doser's back stays 28 mm in front of the tray's power strip. The
+  fork's seat on the rest is still the hand-over, 71 mm outside the −y panel, so the arm's place and pick of the cup
+  there are round 5's.
+- **Why not a grabber stick like the loading tong** (asked on the PR). The tong is a compliant mechanism as modelled:
+  spring-steel jaws, and handle halves joined by a flexure block. A tong can't reach the cup from above here, since
+  its rim is 34 mm under the auger's exit. A sideways one, compliant tweezers squeezed at the handle 270 mm from the
+  jaws, would work, but the sleeve holds the cup with no moving parts.
+
+**Round 7** ([PR #329](https://github.com/vertical-cloud-lab/byu-vcl/pull/329), Sterling: "the repowder is getting
+even more ridiculous. You need to do a thorough look back at the training videos, specs, etc.") redraws the rePowder
+from the footage. Round 6's own question, "maybe just rotated 90 degrees?", was the answer:
+
+![The footage, with round 6's and round 7's rePowder drawn over it](out/org_vertical_lab_r7.jpg)
+
+- **The lid is hinged on its left side, not at the back.** In T4 6:05 the hinge, two leaves of three screws on a
+  barrel, is on the furnace's left ([`out/repowder_hinge_r7.jpg`](out/repowder_hinge_r7.jpg), beside both models
+  from about there). In every wide shot the open lid stands up at the furnace's left, outside the
+  cabinet (T1 0:03 and 44:00, 2wMgeI-E7zw 10:00). DAL #189's measuring guide had it there too (DWH1CEygsTI 25:40, "the
+  hinge on the lid's left"). PR #327 had turned the lid's whole assembly 90°, so that it opened backwards into the
+  cabinet, and its camera fits turned the cameras by the same 90°, which is why they fitted. Round 6 then cut a bay
+  into the cabinet to make room for it.
+- **Turned back, the rest of PR #327's lid lands where the footage has it.** [`repowder/model.py`](repowder/model.py)
+  builds the assembly in PR #327's frame, where its fitted dimensions belong, and turns it into place (`LID_AZ`). The
+  draw latch is then on the furnace's right side, and its pneumatic bolt runs back into the cabinet's front face (T4
+  5:16-5:31). The lid's square part is at the back, against the cabinet, and the knob is at the front right.
+- **The cabinet is one plain box behind the chamber and the furnace.** The GU 500 AMA panel, the red lamp and the main
+  switch are all on its flat front face (T1 0:03 and 18:06, 2wMgeI-E7zw 10:00), as in Blue Power's brochure photo of
+  the AUS 500 (the rePowder is Blue Power's AUS 500, "powered by Amazemet"). Its front face is now just behind the
+  lid's square back, at y = 198 mm (it was 165). Round 6's block beside the furnace and its bay are gone.
+- **Details the frames show:** the window is a square plate with eight screws and a 66 × 56 mm glass on the facet
+  facing the front left (T1 44:00, 2wMgeI-E7zw 3:30), not a narrow slot. The red lamp is drawn, left of the panel; the
+  main switch sits a little lower; the knob's stalk leans forward; the coil leads come out behind the hinge; and the
+  chamber's top plate reaches back under the furnace's square back.
+- **Checked against the footage** (above): a camera fitted to each frame from points on the panel, the cabinet, the
+  switch, the lamp, the furnace and the viewport puts the new model's outline on the machine in T1 44:00 and 2wMgeI-E7zw 10:00,
+  the open lid and its window plate included. Round 6's model, drawn with the same cameras, has its lid inside the
+  cabinet and its panel and switch well off the real ones.
+- **The arm's moves at the rePowder follow** ([`org_gif.py`](org_gif.py)): the arm reaches over the furnace to the
+  latch on its right and pulls the lever out, then lifts the lid by its knob up and over to the left and lets it
+  settle open at 90°. The lid now turns about the hand's own axis (the hinge runs front to back), so to shut it the
+  hand comes to the open lid's knob along that axis, from the front.
+
+![The GIF at the rePowder, round 6 against round 7](out/org_vertical_lab_r7_gif.jpg)
+
+**Round 6** ([PR #329](https://github.com/vertical-cloud-lab/byu-vcl/pull/329), Sterling: "the atomizer melting
+furnace area seems to be misproportioned (maybe just rotated 90 degrees?). The opening lid ends up intersecting with
+the furnace behind it ... Instead of having a separate motion thing going on for getting the crucibles to the right
+spot, instead the arm should use some kind of gripper attachment to get it in then, unless the gripper could actually
+reach in with enough clearance, which would be ideal") changed two things:
+
+- **(Replaced in round 7.)** The rePowder's cabinet was cut down behind the furnace into a bay, with a block beside
+  the furnace for the panel, to make room for PR #327's lid hinged at the back. Round 7 turns the lid back to its left
+  hinge and makes the cabinet one box again. Round 6 also brought in PR #327's second pass (the door hinged at the
+  back, the front clamps, the viewport, the panel's keys), which stays.
+- **The arm puts the cup on the pedestal itself, with a cup fork.** The 2F-85 can't reach in on its own: its knuckles
+  span 127-138 mm, and the way in passes between the doser's frame post and its station post, 117 mm apart
+  ([`carousel.py`](carousel.py)). So the vessel shuttle is gone, and the arm uses an attachment: the shuttle's fork
+  made into a hand tool, a 285 mm blade with the 13 mm slot that passes round the pedestal's neck and a low lip round
+  the cup's foot, on a handle post that the pads clamp (19 mm across, like the loading tong's). It waits on a rest
+  outside the −y panel, its seat where the shuttle used to take the cup. The arm stands the cup on it and parks while
+  the chain indexes. Then it takes the fork, carries the cup in over the balance, lets it down onto the pedestal and
+  brings the fork back out while the doser doses. After the dose it takes the cup off the same way, and puts the fork
+  back on its rest while the next module comes round (`FORK_L` ..., `fork_meshes`, `add_fork` in
+  [`org_gif.py`](org_gif.py)). The close-ups of the cup are cuts, not camera moves, since the way in would pass
+  through the arm. Round 8 replaces the lip with a slotted sleeve and the rest with one that stands at two points.
+
+Round 5's changes stand:
+
+1. **The trays are loaded first.** The loop opens wide on the north row, with trays A and B empty and the MiR250 + UR10e
+   waiting beside the opening, in front of the sieving cell. The camera closes in on the opening, and the two trays
+   are loaded there as the set-up movie loads them ([`setup_lab.py`](setup_lab.py)): each comes down, and its
+   instruments, its UPS and its camera posts come in through the opening onto it (since round 10 from the back of the
+   tray forward, so that none passes through another). Tray A gets the CubXL with its
+   EZstat Pro and the OT-2; tray B the multi-doser v5 on its HR-202i, the rack of charge cups and the vacuum press.
+   This part is a time-lapse: the tray moves take 0.4× their modelled times. Tray A goes back up, tray B stays, and
+   only then does the MiR dock at the opening.
+2. **The doser, zoomed out.** For the dosing, the camera stands back far enough to take in the chain's front run and
+   the station under it. The four modules that hold a powder in chapter 1 ([`alloy_charge.py`](alloy_charge.py): Si,
+   Ni, AlSi10Mg, Cu) have their augers drawn in their powders' colours. Two labels, "the Si module" and "the AlSi10Mg
+   module", ride round the chain with their modules. For each powder, the chain brings its module to the station,
+   the electronics carriage docks and tilts it, and the camera goes in to the cup while it fills, then back out for
+   the next index.
+3. **The cup on a tall pedestal, 34 mm under the auger** (153 mm in round 4, as in v5). See below.
+
+The rest is round 4's: the cup goes into the carrier on the MiR, tray B goes back up, and the MiR drives to the
+rePowder (since round 10 #318's model: the lid on its left hinge, and the draw latch, its loop and the locking bolt as
+joints). The MiR stops right of the furnace, and the arm unhooks the latch; it drives round to the front, where the
+arm swings the lid open, sets the cup on the crucible's floor with chapter 2's loading tong and swings the lid shut;
+and back at the latch the arm hooks it on and shuts it, and the bolt goes in. Then the rePowder, cut open, melts the
+cup and atomizes it (a time-lapse), while the MiR drives back to where it waited.
+
+**Why the cup can't simply stand higher in v5, and what this shot draws instead.** The pedestal, the vessel
+shuttle and now the cup fork are ours, not powder-doser's ([`carousel.py`](carousel.py)). In v5 the cup comes in through the balance's
+−y side door, whose opening ends 291 mm over the bench, so its rim stands at 282.5 mm, 153 mm under the auger's exit
+at 435.9 mm. It can't stand any higher there, because the electronics carriage parks over the pan and comes down to
+344.8 mm within 25 mm of its axis. Once the carriage has docked and tilted the module, though, it has swung clear:
+a cup standing on the pan's axis touches nothing with its rim anywhere up to 410 mm. A sweep of the fork's path over
+the balance at that height, with the cup on it, meets only the −y acrylic panel. So for this shot (`HIGH_SEAT`,
+`HIGH_PORT` and `high_pedestal()` in [`org_gif.py`](org_gif.py)):
+
+- the pedestal stands up through the balance's top door, which stays open, and the cup's foot is at 338 mm. Its rim
+  is 34 mm under the exit. Since round 9 the pedestal ends in a seat with a pocket that the cup's holder stands in
+  (above), on a 22 mm neck; the seat's top, at 337 mm, clears the parked carriage by 7.8 mm (round 8's 11 mm neck,
+  34 mm tall so that the fork's sleeve could drop clear under the cup's foot, had its top at 338 mm);
+- the port in the −y panel goes up to 420 mm, for the fork and the cup on it;
+- the cup goes in over the balance, not through its side door, and only once the module is docked and tilted. It
+  comes back out between the two powders, so the carriage can park for the chain to index. In round 5 the shuttle
+  carried it; in round 6 the arm does, on its cup fork, along the same path, 2 mm higher.
+
+The fork's path with the cup on it, the cup at the hand-over and the tall pedestal were each checked against the rig's
+parts and its door pushers, with the module docked and tilted and with it parked (round 5), and the arm's moves with
+the fork are in the collision audit below. It is a proposal for the doser, drawn only here. Chapter 1 and the doser's
+own files are unchanged.
+
+- **It still loops.** The camera pulls back out to the wide view, with the MiR back where it waited. In the last
+  1.2 s, trays A and B's equipment fades out of their slots, so the last frame shows the lab as the first one does.
+- **The file (round 10):** 840 × 528, 1,442 frames at 12 fps: 120.2 s at 1.5× the modelled speed, 48.8 MB, 112
+  colours (`ORG_GIF_KEEP=2/3 python3 org_gif.py gif 840`). The same frames as an MP4,
+  [`out/mp4/org_vertical_lab_readme.mp4`](out/mp4/org_vertical_lab_readme.mp4), are 13.3 MB. Round 9's was 880 × 556,
+  1815 frames at 18 fps, 100.8 s, 48.6 MB (round 8's 48.4 MB, round 7's 48.3 MB, round 6's 49.1 MB); rounds 8 and 9
+  kept every move's time. Round 10's loop is 2,162 frames: why it is drawn at 12 fps and 840 px is under round 10,
+  above.
+  - **As a video:** [`out/mp4/org_vertical_lab_readme_1280.mp4`](out/mp4/org_vertical_lab_readme_1280.mp4) has
+    every frame of the loop, at 18 fps (the GIF's 1.5×) and 1280 × 806, the render's own width, in 9.7 MB
+    (`python3 org_gif.py video 1280`, crf 29; round 10's frames came to 15.3 MB at round 9's crf 25, and look the same
+    at 29 at the README's size). That is under the 10 MB GitHub allows for a video dragged into a README or a comment
+    when the repository's owner is on a free plan. The render itself is
+    [`out/mp4/org_vertical_lab.mp4`](out/mp4/org_vertical_lab.mp4): 12 fps at the modelled speed, with no header
+    band.
+  - **Round 8's commit left that render empty** (262 bytes). The stills for round 8's before-and-after image were
+    drawn after the render with `org_gif.py views`, which built its scene under the clip's own name. The scene's
+    encoder then started `out/mp4/org_vertical_lab.mp4` afresh, and nothing was written into it. `views` and stride
+    previews now open no encoder (`build(mp4=False)`). The file was re-rendered from round 8's code and checked
+    frame by frame against round 8's 880 px MP4: the same poses, moves and labels.
+  - **The cut faces are drawn with smooth shading** (`CUT_SMOOTH` in [`alloy_atomize.py`](alloy_atomize.py)). On the
+    runner of 2026-11-09 (Mesa 26.0.8 llvmpipe, VTK 9.6.2), VTK's flat shading drew a face toward the camera with its
+    ambient light only. The furnace's cut faces then came out grey in the melt's cutaway, where round 8's render had
+    them cream. The cut faces are planar, so smooth shading draws them as flat shading should, on any driver.
+  - **840 px wide since round 10** (880 px in rounds 6–9, 960 in round 5, 1024 in round 4). The org page shows it
+    about 830 px wide. Round 6's loop is 252 frames longer than round 5's, nearly all of them the arm working the fork:
+    at 960 px it came to 55.8 MB, at 900 px 51.0 MB.
+  - No lossy compression, so the loop doesn't flicker at the seam; still parts are held still (`ORG_STICKY`, 8 levels
+    of 255).
+- **The audit (round 10): 0 of 2,093 checked frames in collision, and no moving part in contact,** under #318's
+  stricter rules, checked in one pass over every frame (see round 10, above). Round 9's, under round 10's older rules
+  (no depth limit, no moving parts besides the arm), follows.
+- **Round 9's arm audit: 0 of 1206 checked frames in collision**
+  ([its report, at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/collisions/org_vertical_lab.json)). It checked every frame where the
+  arm had moved (its joints, its MiR's pose or what it holds, the cup fork and the cup in it included), and every 12th
+  while it stood still (`still_skip`, `ORG_STILL_EVERY`). It stands still only parked: beside the opening while the
+  trays are loaded and the cup melts, at the opening while the chain indexes, and holding the fork outside the −y
+  panel while the doser doses. In round 7 it ran inside the render's own three passes over frame ranges side by side
+  (`ARM_AUDIT_RENDER`, `ORG_PART`; round 6 ran it as three passes of its own, `ORG_AUDIT_PART`), joined by the
+  auditor's own rules (`python3 org_gif.py audit_join`). Round 7's re-planned moves at the rePowder are in it, and
+  round 8's rest, and round 9's holder, horseshoe, seat and lower rest (rounds 8 and 9 ran it the same way). Round 9
+  rendered twice: the second pass, with the fork resting lower, audited frames 0–1229, and frames 1230 on (the
+  rePowder) are the first pass's audit; the two passes' frames there match pixel for pixel, so the arm made the same
+  moves (the planner seeds each plan by its number). Since round 9 the rest holds the fork 0.2 mm clear, so the held
+  fork is checked against the rest too (see above: round 8's fork passed through its rest). The holder is let
+  into the seat's pocket and taken back 0.2 mm over it (`FORK_GAP`), so that while it rides the held fork it touches
+  nothing but the fork; its bore has 0.475 mm of play round the cup, and its body 1 mm round it in the horseshoe's
+  slot.
+- **Choices worth checking** (round 4's still stand: one cup, no plug, one arm on the latch and the lid. Since round
+  10 the lid opens to the full 105° and the latch is #318's, worked through its whole travel):
+  - **The rePowder's sizes are still the earlier fits.** The lid's are PR #327's, fitted in a turned frame; the
+    cabinet's depth and width, the panel's place and the lamp's are from the old model and these frames. A tape measure
+    on the machine would settle them. PR #327 should take the same turn. Chapter 2
+    ([`alloy_atomize.py`](alloy_atomize.py)) swings the lid about `M.HINGE` on a y axis, which is the left hinge again,
+    but it keeps its own copy of the latch on the hood's front right.
+  - **Left as they were in round 7:** the lid's shell keeps PR #327's shape, its sides sloping all round (on the
+    machine its square back looks closer to upright, T4 6:05), so that the knob and the latch the arm works stay where
+    the previews checked them. The utilities stand where DAL's model put them: the argon cylinder at the back left
+    (the footage also shows a cylinder chained to the wall at the cabinet's right) and the heat exchanger at the
+    right.
+  - **The cup fork, the cup's holder and the fork's rest are ours,** an assumed design, not built: a hand tool for
+    the 2F-85 in place of the doser's vessel shuttle. The cup stands 16 mm deep in the holder, which goes onto the
+    pedestal with it (round 9), held on every side but not clamped: its weight keeps it down. The holder is weighed
+    with the cup.
+  - **The tall pedestal and the cup's path over the balance,** above: a change to the doser, drawn for this shot.
+  - **The doser's top door stays open** throughout, since the pedestal stands up through it. In v5 it opens only
+    for each dose.
+  - **Only trays A and B are loaded on camera.** Trays C–F and J start loaded.
+  - **The robot waits beside the opening** at the loop's start and end, clear of the trays' load. It leaves the
+    rePowder as the cup melts: when it stayed there, its parked arm filled the foreground of the cutaway view.
+  - **The loading is a time-lapse:** the tray moves take 0.4× their modelled times, and no people are drawn, as in
+    the set-up movie.
+  - **The doser runs at 0.6× chapter 1's times** (its first cup is shown at 0.55×), and the auger's dose at 0.8×.
+- **Left out of this shot:** Shuttle 2 with its trays G–M, the pallet racking, the second MiR unit, and the south row
+  with its overhead utilities (rounds 2–4). So are the camera targets that the MiR's drive to the rePowder would run
+  over (the sieving cell's and the rePowder's), and the south row's.
+- **Changed for this shot only:** the VLM's camera target stands at the opening's right instead of its left, since the
+  MiR comes in from the left. The doser stands 85 mm further back on tray B than the tray plan has it
+  ([`animate.py`](animate.py)'s `LOADS`), so that the cup fork's rest fits on the tray in front of it (round 8).
+
+Rounds 2–5, on the same PR: round 2 made it one Shuttle, two trays and a module outside the VLM (the sieving cell).
+Round 3 brought the camera in to 3–4 m and slowed it to 1.5×, with the CubXL's test running behind the arm. Round 4
+opened wide, then zoomed in, and followed a charge cup from tray B into the atomizer
+([`d2470ee`](https://github.com/vertical-cloud-lab/byu-vcl/blob/d2470ee/vertical-lab/out/org_vertical_lab.gif)).
+Round 5 loaded the trays first, zoomed out on the doser and put the cup on the tall pedestal
+([`ca13767`](https://github.com/vertical-cloud-lab/byu-vcl/blob/ca13767/vertical-lab/out/org_vertical_lab.gif)).
+Round 6 replaces it; round 3's GIF is at
+[`6cdf210`](https://github.com/vertical-cloud-lab/byu-vcl/blob/6cdf210/vertical-lab/out/org_vertical_lab.gif).
+
 ## What the side studies found
 
 Six pieces of work sit beside this pull request: on their own pull requests, or on branches that have none. None of
@@ -4199,6 +4638,47 @@ ARM_NO_PLAN=1 VIZ3D_FPS=6 xvfb-run -a python3 setup_lab.py   # the set-up, every
 VLAB_ONLY_TRAYS=DEKL ARM_AUDIT=1 xvfb-run -a python3 alloy_characterize.py   # an audit with only the trays the arm works at
 xvfb-run -a python3 tour.py mount_press cnc polisher sem vhx nanoindenter pip hardness furnace xrd xrf
 python3 longform.py warm; python3 longform.py; python3 longform.py upload
+```
+
+The org page's GIF (round 10: 2,162 frames at 12 fps). Each scene job takes about 4.3 GB, so at most three run at
+once on the 16 GB runner. Every pass simulates the whole loop and draws or checks only its own frames, so a render is
+split into frame ranges run side by side. In round 10 two passes of about 1,080 frames, each drawing and auditing its
+own (`ARM_AUDIT_RENDER`), took 16 and 10 minutes; round 6's notes had 1.9 s to draw a frame and 5 s to audit one. The
+audit checks every frame where an arm has moved, and every 12th while none has (`ORG_STILL_EVERY`; round 10's ran
+with 1, every frame). If the runner has no `ffmpeg` (2026-12-05's had none), link the one `imageio-ffmpeg` ships:
+`ln -s $(python3 -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())") ~/.local/bin/ffmpeg`; `gif` also needs
+`gifsicle` (`sudo apt-get install gifsicle`).
+On a fresh runner, let one pass build the mesh caches (`.cache/`) before starting the others. The caches are written
+without a lock, and on 2026-11-09 a pass died on another's half-written gripper mesh. A pass that logs `bad X server
+connection` has no display. Start one yourself (`Xvfb :130 -screen 0 1920x1080x24 -nolisten tcp &`) and run the pass
+with `DISPLAY=:130` in place of `xvfb-run`.
+
+```bash
+ORG_AT_OPEN=1 ORG_VIEWS=dose VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py views   # the doser's view as a still (1 min)
+ORG_STRIDE=24 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py         # every 24th frame only -> /tmp/org_stride/ (6 min)
+# round 10: two passes side by side, each drawing and auditing its own frames
+ARM_AUDIT_RENDER=1 ORG_STILL_EVERY=1 ORG_NAME=org_vertical_lab_p0 ORG_PART=0:1081 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py
+ARM_AUDIT_RENDER=1 ORG_STILL_EVERY=1 ORG_NAME=org_vertical_lab_p1 ORG_PART=1081:100000 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py
+python3 org_gif.py join org_vertical_lab_p0 org_vertical_lab_p1   # -> out/mp4/org_vertical_lab.mp4, out/org_vertical_lab.json
+python3 org_gif.py audit_join                                     # every part's audit -> out/collisions/org_vertical_lab.json
+ARM_AUDIT=1 ORG_STILL_EVERY=1 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # or the audit alone, one pass, every frame (8 min)
+ORG_GIF_KEEP=2/3 python3 org_gif.py gif 840                       # 1.5x at 12 fps, 840 px, under its header band -> out/org_vertical_lab.gif
+ORG_GIF_RANGE=1100:1700 ORG_NAME=org_exp python3 org_gif.py gif   # a trial on 600 frames (link out/mp4/org_exp.mp4 and copy out/org_exp.json first)
+python3 org_gif.py video 1280                                     # every frame at 1280 px, 18 fps, crf 29, MP4 only -> out/mp4/org_vertical_lab_readme_1280.mp4
+# rounds 6-9 rendered in three passes and audited apart:
+ORG_NAME=org_vertical_lab_p0 ORG_PART=0:620 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py      # render frames 0-619
+ORG_AUDIT_PART=0:620 ARM_AUDIT=1 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # audit frames 0-619 -> /tmp/org_audit/
+# the rePowder over the lab's footage, a camera fitted to each frame (round 7; repowder/overlay.py's docstring)
+xvfb-run -a python3 repowder/overlay.py fit refs/repowder_r7/t1_2640_lid_open.json /tmp/t1.jpg repowder 1 0 0
+# the path-traced version (round 9; dropped in round 10, see "The path-traced version, dropped" at the top; to take it
+# up again, record round 10's loop first). bpy 5.3 wants Python 3.13, in a venv of its own:
+#   python3.13 -m venv /tmp/venv_bpy && /tmp/venv_bpy/bin/pip install bpy==5.3.0; and pip install opencv-python-headless
+ORG_NAME=org_vertical_lab_photo VIZ3D_FPS=12 xvfb-run -a python3 org_photo.py record   # each frame's scene -> /tmp/org_photo/
+/tmp/venv_bpy/bin/python photo_render.py /tmp/org_photo         # Cycles on the CPU -> /tmp/org_photo/png/ (9-20 s a frame)
+PHOTO_RANGE=1160:100000 /tmp/venv_bpy/bin/python photo_render.py /tmp/org_photo   # a second worker, beside the first
+ORG_NAME=org_vertical_lab_photo python3 org_photo.py compose   # labels, in-betweens -> out/mp4/org_vertical_lab_photo.mp4
+ORG_NAME=org_vertical_lab_photo python3 org_gif.py gif 880 0 256   # 256 colours -> out/org_vertical_lab_photo.gif
+python3 org_photo.py sheet 0 160 ...                            # round 9 beside the path-traced frames
 ```
 
 Putting them on YouTube (needs `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64`; see [`youtube/README.md`](../youtube/README.md)):

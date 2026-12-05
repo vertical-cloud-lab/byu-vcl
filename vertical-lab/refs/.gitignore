@@ -2,3 +2,4 @@
 */*.jpg
 !polisher/*.jpg
 !repowder/*.jpg
+!repowder_r7/*.jpg
