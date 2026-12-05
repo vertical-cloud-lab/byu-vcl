@@ -1,0 +1,168 @@
+{
+ "clip": "v1_parts",
+ "frames": 202,
+ "fps": 30.0,
+ "every": 1,
+ "frames_checked": 202,
+ "frames_moving": 137,
+ "frames_with_collisions": 1,
+ "runs": [
+  {
+   "label": "",
+   "first_frame": 179,
+   "last_frame": 179,
+   "frames": 1,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0431",
+     "other_group": "a0431",
+     "depth_mm": 25.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:hone",
+     "kind": null
+    },
+    {
+     "mover": "a0051",
+     "body": "a0051",
+     "other": "a0549",
+     "other_group": "a0549",
+     "depth_mm": 25.0,
+     "body_label": "Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
+     "other_label": "extra:b36",
+     "kind": null
+    },
+    {
+     "mover": "a0053",
+     "body": "a0053",
+     "other": "a0542",
+     "other_group": "a0542",
+     "depth_mm": 25.0,
+     "body_label": "Rod end M50 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, \u00d86.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, \u00d812.62 x 24 sleeve)",
+     "other_label": "extra:b37",
+     "kind": null
+    },
+    {
+     "mover": "a0187",
+     "body": "a0187",
+     "other": "a0552",
+     "other_group": "a0552",
+     "depth_mm": 25.0,
+     "body_label": "Door handle",
+     "other_label": "extra:b143",
+     "kind": null
+    },
+    {
+     "mover": "a0288",
+     "body": "a0288",
+     "other": "a0539",
+     "other_group": "a0539",
+     "depth_mm": 25.0,
+     "body_label": "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)",
+     "other_label": "extra:b238",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0448",
+     "other_group": "a0448",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h1-rest",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0434",
+     "other_group": "a0434",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h0",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0493",
+     "other_group": "a0493",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h2-rest",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0437",
+     "other_group": "a0437",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h0-rest",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0500",
+     "other_group": "a0500",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h2",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0458",
+     "other_group": "a0458",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h2-rest",
+     "kind": null
+    },
+    {
+     "mover": "a0000",
+     "body": "a0000",
+     "other": "a0488",
+     "other_group": "a0488",
+     "depth_mm": 12.0,
+     "body_label": "Base plate, process module (MIC-6, 15 mm)",
+     "other_label": "extra:h1",
+     "kind": null
+    }
+   ]
+  }
+ ],
+ "expected_frames": 36,
+ "expected_kinds": {
+  "overcut": {
+   "frames": 15,
+   "deepest_mm": 25.0
+  },
+  "cut": {
+   "frames": 128,
+   "deepest_mm": 25.0
+  },
+  "stock": {
+   "frames": 17,
+   "deepest_mm": 12.0
+  },
+  "weld": {
+   "frames": 51,
+   "deepest_mm": 6.0
+  },
+  "tool": {
+   "frames": 2,
+   "deepest_mm": 6.0
+  }
+ },
+ "fcl_pairs_checked": 1661,
+ "seconds": 1.8,
+ "rules": "A group \"moves\" in a frame when its world matrix changed since the last audited frame (by more than 1e-6). Groups that moved by the same rigid motion (a MiR with its cabinet, its holders and the parts on them) form one cluster and are not checked against each other: their relative poses didn't change, so no new contact can appear between them. Every visible body of a moving group is checked against every other visible body except its own group's subtree and ancestors, the arms and what they hold (the arm checks do those), liquids, and the floor with its markings (anything whose top is within FLOOR_MM, 6 mm, of z = 0: tape is paint, and a MiR's skirt is drawn down to the floor): world boxes first, all at once, then FCL on the meshes of the pairs whose boxes overlap (BVHs built only for those). The contacts a group had at its last pose before it started moving are its baseline and are left out while it keeps moving, until that pair comes apart; a new contact counts if depth() puts it deeper than DEPTH_MM (1.5 mm), so a tray set down on a table or a MiR rolling onto a floor plate isn't reported.",
+ "method": "lpbfvid.audit_record: the stage-2 record replayed into PR 318's collide.Movers, every frame",
+ "note": "the machining's own contacts are counted by kind in expected_kinds; the full list is in lpbfvid.audit_record's own output"
+}

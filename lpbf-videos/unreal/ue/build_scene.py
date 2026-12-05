@@ -16,6 +16,11 @@ Environment
   LPBF_RELIGHT  1: keep the level, its actors and the Level Sequence as they are; redo only the light, the
                 materials' look values (specular, glow) and the render job. For trying a look without importing
                 every mesh again.
+  LPBF_MATERIAL_KEYS  1: add the record's opacity and colour keys (fades, colour changes) as material parameter
+                tracks. Off by default: on 5.8.4 the editor died with a memory fault in its Python layer a moment
+                after the first such keys went in (2026-12-01). With it off, a part that fades in is shown
+                half see-through (look.json's keyed_opacity) for the frames of its fade and solid after, and a
+                surface that changes colour keeps its first colour.
 
 What it makes, under /Game/Lpbf/<name>/:
   Meshes/       one StaticMesh per distinct mesh in the bundle
@@ -27,7 +32,8 @@ and <bundle>/build_result.json: what was built, the importer's calibration, and 
 
 Nothing here decides where a machine is or how it moves: every key is the bundle's. Every key is constant
 (stepped), so frame f of the render shows exactly the record's frame f. The only things added are the light
-(a pale backdrop that also lights the scene, one soft sun), a ground plane if the look asks for one, and the lens.
+(a pale backdrop that also lights the scene, one soft sun, and for the scenes the look names a fill light that
+travels with the camera), a ground plane if the look asks for one, and the lens.
 No text of any kind is created: no burn-in setting, no on-screen messages, actor labels are editor-only names.
 """
 import array
@@ -115,6 +121,7 @@ if os.environ.get("LPBF_LOOK"):
     with open(os.environ["LPBF_LOOK"]) as fh:
         LOOK = json.load(fh)
 RELIGHT = bool(os.environ.get("LPBF_RELIGHT"))
+MAT_KEYS = os.environ.get("LPBF_MATERIAL_KEYS", "") == "1"
 XS, CS = int(SC["xf_stride"]), int(SC["cam_stride"])
 ROOT = "/Game/Lpbf/%s" % NAME
 SHARED = "/Game/Lpbf/Shared"
@@ -317,7 +324,10 @@ def stage_materials():
         if e > 0:
             MEL.set_material_instance_vector_parameter_value(mic, "Emissive", unreal.LinearColor(r * e, g * e, b * e, 1.0))
         if tr:
-            MEL.set_material_instance_scalar_parameter_value(mic, "Opacity", float(m["opacity"] if m["opacity"] is not None else 1.0))
+            # opacity None: the record changes it over time (a fade). With the keys it starts from 1; without them
+            # it stands at one in-between value for the frames the fade lasts.
+            op = m["opacity"] if m["opacity"] is not None else (1.0 if MAT_KEYS else float(LOOK.get("keyed_opacity", 0.6)))
+            MEL.set_material_instance_scalar_parameter_value(mic, "Opacity", float(op))
         MEL.update_material_instance(mic)
         out[m["id"]] = mic
     RESULT["materials"] = len(out)
@@ -376,6 +386,36 @@ def add_visibility_keys(binding, vis):
     return len(vis)
 
 
+PARAM_KEY_FORM = None
+
+
+def param_info(name):
+    """A material parameter's name as the struct Unreal 5.8's sections ask for (a global parameter, no layer)."""
+    info = unreal.MaterialParameterInfo()
+    info.set_editor_property("name", name)
+    info.set_editor_property("association", enum("MaterialParameterAssociation", "GLOBAL_PARAMETER"))
+    info.set_editor_property("index", -1)
+    return info
+
+
+def param_key(sec, kind, name, t, value):
+    """One scalar or colour parameter key on a component-material section. The call changed between engine
+    versions: (name, time, value) up to 5.6; (parameter info, time, value, layer name, asset name) in 5.8.4, where
+    the old form fails with 'required argument layer_name (pos 4)'. The form is chosen from the engine's version
+    and never by trying: a call with a name where 5.8.4 wants the struct fails with 'failed to convert parameter
+    parameter_info', and failed conversions are a suspect for the memory fault noted under LPBF_MATERIAL_KEYS."""
+    global PARAM_KEY_FORM
+    if PARAM_KEY_FORM is None:
+        m = re.match(r"(\d+)\.(\d+)", str(unreal.SystemLibrary.get_engine_version()))
+        PARAM_KEY_FORM = 2 if m and (int(m.group(1)), int(m.group(2))) >= (5, 8) else 0
+        note("parameter keys: call form %d for this engine" % PARAM_KEY_FORM)
+    fn = getattr(sec, "add_%s_parameter_key" % kind)
+    if PARAM_KEY_FORM == 2:
+        fn(param_info(name), t, value, "", "")
+    else:
+        fn(name, t, value)
+
+
 def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
     """Opacity and colour keys on the component's material (slot 0). -> number of keys.
     glow: the material's emissive strength; a surface that glows keeps glowing in its new colour."""
@@ -389,13 +429,13 @@ def add_material_keys(seq, component, opacity, color, ticks, glow=0.0):
     sec = whole(track.add_section())
     n = 0
     for f, v in opacity or []:
-        sec.add_scalar_parameter_key("Opacity", unreal.FrameNumber(int(f) * ticks), float(v))
+        param_key(sec, "scalar", "Opacity", unreal.FrameNumber(int(f) * ticks), float(v))
         n += 1
     for f, r, g, b_ in color or []:
         t = unreal.FrameNumber(int(f) * ticks)
-        sec.add_color_parameter_key("BaseColor", t, unreal.LinearColor(r, g, b_, 1.0))
+        param_key(sec, "color", "BaseColor", t, unreal.LinearColor(r, g, b_, 1.0))
         if glow > 0:
-            sec.add_color_parameter_key("Emissive", t, unreal.LinearColor(r * glow, g * glow, b_ * glow, 1.0))
+            param_key(sec, "color", "Emissive", t, unreal.LinearColor(r * glow, g * glow, b_ * glow, 1.0))
         n += 1
     return n
 
@@ -452,7 +492,9 @@ def stage_actors(seq, ticks, found, mats, calib):
                 counts["transform_keys"] += add_transform_keys(b, keys)
             if o["vis"] is not None:
                 counts["visibility_keys"] += add_visibility_keys(b, o["vis"])
-            if o.get("opacity") or o.get("color"):
+            if (o.get("opacity") or o.get("color")) and not MAT_KEYS:
+                counts["material_keys_skipped"] = counts.get("material_keys_skipped", 0) + 1
+            elif o.get("opacity") or o.get("color"):
                 try:
                     glow = float(SC["materials"][o["mat"]]["emissive"]) * float(LOOK.get("emissive_strength", 6.0))
                     counts["material_keys"] += add_material_keys(seq, comp, o.get("opacity"), o.get("color"), ticks, glow)
@@ -634,6 +676,60 @@ def stage_light():
     log("light: backdrop, sky light, sun, lens")
 
 
+def stage_fill():
+    """The camera's fill light (look.json, "fill"): a soft, shadowless directional light fixed to the camera, with its
+    strength keyed over time in the Level Sequence. Only for the scenes the look names; it is at zero everywhere
+    else in time, so the frames outside its keys render as they did without it."""
+    fl = LOOK.get("fill") or {}
+    keys = (fl.get("keys") or {}).get(NAME) or []
+    seq = unreal.load_asset(SEQ)
+    # a binding left by an earlier relight points at a light that no longer exists
+    try:
+        for b in list(seq.get_bindings()):
+            if str(b.get_display_name()) in ("Fill", "FillLight"):
+                for c in list(b.get_child_possessables()):
+                    c.remove()
+                b.remove()
+    except Exception as e:
+        note("old fill-light bindings: %s" % str(e).splitlines()[0][:120], True)
+    if not keys:
+        RESULT["fill"] = None
+        return
+    eas = subsystem("EditorActorSubsystem")
+    cams = [a for a in eas.get_all_level_actors() if a.get_actor_label() == "ShotCamera"]
+    if not cams:
+        note("no ShotCamera in the level: no fill light", True)
+        return
+    fill = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 0), unreal.Rotator())
+    fill.set_actor_label("Fill")
+    fc = fill.light_component
+    fc.set_mobility(enum("ComponentMobility", "MOVABLE"))
+    setp(fc, intensity=0.0, cast_shadows=False, light_source_angle=20.0)
+    rule = unreal.AttachmentRule
+    fill.attach_to_actor(cams[0], "", rule.SNAP_TO_TARGET, rule.SNAP_TO_TARGET, rule.KEEP_WORLD, False)
+    tilt = fl.get("tilt") or [0.0, 0.0]
+    fill.set_actor_relative_rotation(unreal.Rotator(roll=0.0, pitch=float(tilt[0]), yaw=float(tilt[1])), False, False)
+    lux = float(fl.get("lux", 2.0))
+    b = seq.add_possessable(fc)
+    track = b.add_track(unreal.MovieSceneFloatTrack)
+    track.set_property_name_and_path("Intensity", "Intensity")
+    sec = whole(track.add_section())
+    ch = sec.get_all_channels()[0]
+    lin = enum("MovieSceneKeyInterpolation", "LINEAR")
+    const = enum("MovieSceneKeyInterpolation", "CONSTANT")
+    for i, (f, w) in enumerate(keys):
+        # A hard edge (two keys one frame apart, at a camera cut) is held, not ramped: the renderer draws frame N
+        # from a moment just before N (see the README: every picture shows the record's frame before), so a ramp
+        # between N-1 and N would light the last picture of the old shot and leave the first of the new one dim.
+        nxt = keys[i + 1] if i + 1 < len(keys) else None
+        hard = nxt is not None and int(nxt[0]) - int(f) == 1 and abs(float(nxt[1]) - float(w)) > 0.2
+        ch.add_key(unreal.FrameNumber(int(f)), lux * float(w), interpolation=const if hard else lin)
+    on = [f for f, w in keys if w > 0]
+    RESULT["fill"] = dict(keys=len(keys), lux=lux, first=min(on) if on else None, last=max(on) if on else None)
+    log("fill light: %d keys, up to %.2f lux, frames %s..%s" % (len(keys), lux, RESULT["fill"]["first"], RESULT["fill"]["last"]))
+    EAL.save_loaded_asset(seq)
+
+
 # --------------------------------------------------------------------------------------------- 6. render job
 def job_ranges():
     stills = os.environ.get("LPBF_STILLS", "").strip()
@@ -737,7 +833,7 @@ def stage_relight():
     eas = subsystem("EditorActorSubsystem")
     gone = 0
     for a in list(eas.get_all_level_actors()):
-        if a.get_actor_label() in ("Backdrop", "Ground", "Sky", "Sun", "Lens"):
+        if a.get_actor_label() in ("Backdrop", "Ground", "Sky", "Sun", "Lens", "Fill"):
             eas.destroy_actor(a)
             gone += 1
     log("relight: %s opened, %d light actors removed" % (LEVEL, gone))
@@ -749,6 +845,7 @@ def main():
     RESULT["engine"] = str(unreal.SystemLibrary.get_engine_version())
     RESULT["name"] = NAME
     RESULT["relight"] = RELIGHT
+    RESULT["material_keys"] = MAT_KEYS
     st = {}
 
     def meshes():
@@ -771,12 +868,12 @@ def main():
         stage_camera(st["seq"])
 
     if RELIGHT:
-        stages = [("relight", stage_relight), ("materials", materials), ("light", stage_light), ("save", stage_save),
-                  ("queue", stage_queue), ("save", stage_save)]
+        stages = [("relight", stage_relight), ("materials", materials), ("light", stage_light), ("fill", stage_fill),
+                  ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
     else:
         stages = [("level", stage_level), ("meshes", meshes), ("calibrate", calibrate), ("materials", materials),
                   ("sequence", sequence), ("actors", actors), ("camera", camera), ("light", stage_light),
-                  ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
+                  ("fill", stage_fill), ("save", stage_save), ("queue", stage_queue), ("save", stage_save)]
     try:
         for name, fn in stages:
             RESULT["stage"] = name

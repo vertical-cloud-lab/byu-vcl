@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np                                    # noqa: E402
 import pyvista as pv                                  # noqa: E402
 
-from lpbfvid import base, printer, stage              # noqa: E402
+from lpbfvid import base, machines, printer, stage    # noqa: E402
 from lpbfvid.base import R, S, T                      # noqa: E402
 import props as P                                     # noqa: E402  (PR 318: unease, for drives that span a cut)
 
@@ -170,21 +170,26 @@ class Path2:
 
 
 TURN_X = 5850.0                       # the lane past the island's east end
+# Since the charge station came inside (PR 488, 2026-12-03; lpbfvid.places), the multi-doser's table stands 469 mm
+# north of the old turn on the spot at (DOOR_X, DOCK_Y), and a table 0.94 m long turning there sweeps into it (V2_CHECK:
+# 0 mm). So the table now turns the corner on the move, a smooth left turn just inside the doorway that ends square to
+# the bench at TURN_END_X, before the bench's end (x 2950), and runs on along the aisle from there.
+TURN_END_X = DOOR_X - 600.0
 TRUNK = [(ENT_X, -10750.0), (ENT_X, -8750.0), (4050.0, -8250.0), (5150.0, -8250.0), (TURN_X, -7700.0), (TURN_X, -5700.0),
-         (5450.0, -4650.0), (DOOR_X + 350.0, -4050.0), (DOOR_X, -3650.0), (DOOR_X, -3000.0), (DOOR_X, DOCK_Y)]
-PIVOT_MM = 1500.0                     # a quarter turn on the spot counts as this much travel, for timing
+         (5450.0, -4650.0), (DOOR_X + 350.0, -4050.0), (DOOR_X, -3650.0), (DOOR_X, -3000.0), (DOOR_X, -2450.0),
+         (DOOR_X - 110.0, -2060.0), (DOOR_X - 400.0, DOCK_Y), (TURN_END_X, DOCK_Y)]
+PIVOT_MM = 0.0                        # no turn on the spot any more (it was a quarter turn, counted as 1500 mm)
 
 
 class Route:
-    """In by the entrance, round the island's east end and in through the enclosure's page-bottom doorway (a smooth
-    curve), a quarter turn on the spot on the open floor inside, then straight along the aisle to the module's place
-    at the bench. The table stands 58 mm off the bench, so it has to be square to it before it runs alongside: hence
-    the turn on the spot."""
+    """In by the entrance, round the island's east end and in through the enclosure's page-bottom doorway, turning
+    the corner just inside it (one smooth curve), then straight along the aisle to the module's place at the bench.
+    The table stands 58 mm off the bench, so it is square to it before it runs alongside, by the bench's end."""
 
     def __init__(self, mod):
         self.curve = Path2(TRUNK)
         self.xd = MODS[mod]["table_x"]
-        self.line = DOOR_X - self.xd
+        self.line = TURN_END_X - self.xd
         self.length = self.curve.length + PIVOT_MM + self.line
 
     def pose(self, f):
@@ -192,10 +197,7 @@ class Route:
         if s <= self.curve.length:
             return self.curve.pose(s / self.curve.length)
         s -= self.curve.length
-        if s <= PIVOT_MM:
-            u = s / PIVOT_MM
-            return (DOOR_X, DOCK_Y, 90.0 + 90.0 * (u * u * (3 - 2 * u)))
-        return (DOOR_X - (s - PIVOT_MM), DOCK_Y, 180.0)
+        return (TURN_END_X - (s - PIVOT_MM), DOCK_Y, 180.0)
 
     def frac_at_y(self, y):
         return self.curve.frac_at_y(y) * self.curve.length / self.length
@@ -259,8 +261,10 @@ if CHECK:
 
 # ------------------------------------------------------------------------------------------------- the set
 sc = base.new_scene(NAME)
-SET = stage.build(sc)
+# PR 318's rePowder and the charge station inside the enclosure, as videos 4a and 4b draw them (lpbfvid.machines)
+SET = stage.build(sc, skip_stations=("atomizer", "doser"))
 room, pr = SET.room, SET.printer
+ATOM, CS = machines.add(sc, room)
 # the cutaway follows the camera on every frame, not only at the cuts: a long move (beat 3's, high in the north-east)
 # otherwise ends up behind a wall that was whole when the shot began
 sc.frame_hooks.append(room.hook())
@@ -370,7 +374,9 @@ class LiftTable:
                self.DARK, g, specular=0.3)
         top = f"{g}:top"
         sc.parent[top] = g
-        plat = pv.merge([box(-L / 2, L / 2, -W / 2, W / 2, -45, 0), box(-L / 2 + 30, L / 2 - 30, -W / 2 + 30, W / 2 - 30, -70, -45)])
+        # the top plate, and under it a stiffening frame inboard of the scissor arms (y +-183..211), as on a real table,
+        # so that the arms' upper ends run under the plate beside it rather than up into it
+        plat = pv.merge([box(-L / 2, L / 2, -W / 2, W / 2, -45, 0), box(-L / 2 + 30, L / 2 - 30, -178, 178, -70, -45)])
         sc.add(f"{g}/platform", plat, self.STEEL, top, specular=0.45)
         self.arms = []
         for k, sgn in enumerate((1, -1)):
@@ -521,6 +527,11 @@ sc.add("v2/beam glow", cyl((0, 0, 0), (0, 0, 1), 3.6, 12), (1.0, 0.55, 0.20), be
        shown=False)
 sc.add("v2/spot", pv.Sphere(radius=3.4, theta_resolution=14, phi_resolution=10).triangulate(), (1.0, 0.86, 0.45), spot_g, ambient=1.0,
        diffuse=0.0, specular=0.0, shown=False)
+# for the audit (collide): the air and argon in the chamber and the laser's light are not bodies; the doorway's strip
+# curtains are vinyl and bend round what passes (drawn rigid, swung about their tops), as in videos 4a and 4b
+sc.fluids = set(getattr(sc, "fluids", ())) | {"v2/air in the chamber", "v2/argon in the chamber", "v2/beam", "v2/beam glow",
+                                              "v2/spot"}
+sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n}
 PIVOT = np.array([0.0, 0.0, 233.0])                       # the scan pivot above the powder plane (optics.md)
 Z_LENS = CH["z_lens0"]                                    # the f-theta lens's lower face
 
@@ -605,6 +616,9 @@ def t_at(path, y_or_s, total, by="s"):
     return lo * total
 
 
+STRIP_CAP = 40.0      # deg: swung further, the rigid 2 m strips reach the multi-doser's table (cb154.Room.push_strips)
+
+
 def trip(mod, path, back=False, strips=True):
     def at(f):
         cart.set(path.pose(1.0 - f if back else f))
@@ -612,7 +626,8 @@ def trip(mod, path, back=False, strips=True):
             ride(mod)
         if strips:
             x, y, _ = cart.pose
-            room.push_strips(0, (x, y), half_width=480.0, reach=1100.0, height=1700.0)
+            room.push_strips(0, (x, y), half_width=480.0, reach=1100.0, height=1700.0, going=-1.0 if back else 1.0,
+                             cap=STRIP_CAP)
     return at
 
 
@@ -636,7 +651,7 @@ hold(0.5)
 step(1.6, room.door_to("entrance", 1.0), hold=0.15)
 T1 = 15.0                                                  # s, the whole of the first trip
 f_in = 3.3                                                 # s of it seen from the door shot
-t_cut = t_at(path, path.curve.length - 2600.0, T1)         # into the enclosure's view 2.6 m before the turn on the spot
+t_cut = t_at(path, path.curve.length - 2600.0, T1)         # into the enclosure's view 2.6 m before the turn's end
 step(f_in, span(trip(first, path), 0.0, f_in, T1))
 
 # ---- 3. across the room, round the island, in through the strip curtain, along the aisle to the bench
@@ -666,7 +681,9 @@ def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None, t_along=0.0):
 
     def settle(u):                                         # the levelling mounts take up: a small rock, then level
         w = math.sin(u * math.pi * 2.0) * (1.0 - u) * 0.55
-        M = T((0.0, 0.0, 0.0)) @ R((1, 0, 0), w, (0.0, MODS[mod]["cy"], -printer.FOOT))
+        # about the edge of the feet that stays down, so that the other side lifts and nothing sinks into the bench
+        e = printer.EXTENT[mod]
+        M = R((1, 0, 0), w, (0.0, e[2] if w >= 0.0 else e[3], -printer.FOOT))
         pr.place_module(mod, M)
     step(t_settle, settle)
     pr.place_module(mod, np.eye(4))
@@ -713,13 +730,57 @@ step(1.1, room.door_to("entrance", 0.0, 1.0), hold=0.3)
 beat(6)
 
 
-def drop_in(key, dz=55.0):
+def drop_in(key, dz=55.0, world_dir=(0.0, 0.0, 1.0)):
+    """A late part comes in from dz mm away along world_dir (straight down, from above, by default) as it fades in."""
     names, g = LATE[key], GRP[key]
+    Rp = sc.world(sc.parent[g])[:3, :3]                    # the printer's frame is turned 180 deg in the room
+    d = Rp.T @ (np.asarray(world_dir, float) / np.linalg.norm(world_dir))
 
     def up(u):
-        sc.gmat[g] = T((0, 0, dz * (1.0 - u)))
+        sc.gmat[g] = T(tuple(dz * (1.0 - u) * d))
         for n in names:
             sc.alpha[n] = min(1.0, u * 1.6)
+    return up
+
+
+def feed_in(key, source):
+    """A cable fed out along its own length from its end at `source` (an actor), rather than moved into place. The
+    process fibre runs from the laser source in the rack through a port in the guard to the head: every straight move
+    that would bring it in passes it through the rack's side panel or the guard, so it is drawn growing from the
+    source (cut back by its distance from that end along its own surface, scipy's Dijkstra on the mesh's edges)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    from scipy.spatial import cKDTree
+    names, g = LATE[key], GRP[key]
+    Wg = sc.world(g)
+    src = pv.wrap(sc.actors[source].GetMapper().GetInput())
+    Ws = sc.world(sc.group_of[source])
+    c_src = np.linalg.inv(Wg) @ np.append(Ws[:3, :3] @ np.asarray(src.center) + Ws[:3, 3], 1.0)
+    full, dist = {}, {}
+    for n in names:
+        m = pv.wrap(sc.actors[n].GetMapper().GetInput()).copy()
+        cm = m.clean(tolerance=1e-3, absolute=True)        # welded, so the edges join the tube's pieces
+        f = np.asarray(cm.faces).reshape(-1, 4)[:, 1:]
+        e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        w = np.linalg.norm(cm.points[e[:, 0]] - cm.points[e[:, 1]], axis=1)
+        G = coo_matrix((w, (e[:, 0], e[:, 1])), shape=(cm.n_points, cm.n_points)).tocsr()
+        start = int(np.argmin(np.linalg.norm(cm.points - c_src[:3], axis=1)))
+        dd = dijkstra(G, directed=False, indices=start)
+        dd[~np.isfinite(dd)] = dd[np.isfinite(dd)].max()
+        dist[n] = dd[cKDTree(cm.points).query(m.points)[1]]
+        full[n] = m
+    top = max(float(d.max()) for d in dist.values())
+
+    def up(u):
+        for n in names:
+            if u >= 1.0:
+                sc.set_mesh(n, full[n])
+            else:
+                m = full[n].copy()
+                m["feed"] = dist[n]
+                sc.set_mesh(n, m.clip_scalar(scalars="feed", value=max(u, 1e-3) * top, invert=True)
+                            .triangulate())
+            sc.alpha[n] = 1.0 if u > 0.0 else 0.0
     return up
 
 
@@ -727,12 +788,13 @@ cut(CAM_DOCK, 40.0)                                        # back inside the enc
 step(1.8, None, cam=CAM_CONN, fov=36.0)
 step(1.5, drop_in("hoses"), hold=0.25)
 step(1.0, drop_in("argon"), hold=0.2)
-step(1.0, drop_in("o2"), hold=0.35)
+step(1.0, drop_in("o2", 70.0, (-1.0, 1.0, 0.0)), hold=0.35)     # from the back left: straight down passes it
+                                                            # through the hoses
 cut(CAM_FIBRE, 38.0)
 hold(0.3)
 GUARD_SEE = GHOST["panels"] + GHOST["lid"]                 # the laser guard turns see-through while the fibre goes in
 step(0.5, fade(GUARD_SEE, 1.0, 0.3))
-step(1.5, drop_in("fibre", 70.0), hold=0.6)
+step(1.5, feed_in("fibre", pr.names("Fiber laser source")[0]), hold=0.6)
 step(0.5, fade(GUARD_SEE, 0.3, 1.0))
 
 # ---- 7. the guard door and its rail
