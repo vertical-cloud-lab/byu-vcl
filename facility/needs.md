@@ -210,7 +210,7 @@ a layout, *ours* there):
   it has its own battery (PR #318's [`lockout-tagout.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/lockout-tagout.md), P1 and P8).
 - **A building generator of about 30-60 kW** would cover:
   - the exhaust of a hazardous-materials room, which code requires on standby;
-  - the high exhaust once a hydrogen alarm trips ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md));
+  - the high exhaust once a hydrogen alarm trips ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md));
   - the oxygen, hydrogen and gas alarms;
   - the network and the stream cameras, so someone remote can see the room;
   - parking the robots safely.
@@ -391,7 +391,7 @@ and bulk.** The argon below is *ours*, from per-run figures:
     spark-resistant blower. *Fume*
     trays go to their own fan above the roof, 640 m³/h at about 0.9 kPa;
   - **a hydrogen pick-up at the roof's high point,** on spark-resistant fans proven by airflow switches, which run at
-    full speed on a hydrogen warning ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md)).
+    full speed on a hydrogen warning ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md)).
   - **#318 gives a flow only for the hood.** About 2,000-4,000 CFM in all for round 11, and 4,000-8,000 for ten a day
     (*ours*), each with matching make-up air, heated by gas in winter. The docks' 750 CFM is inside that.
 - **Humidity and cleanliness:**
@@ -461,7 +461,7 @@ So:
   deflectors** under NFPA 13's 18 in, or **33.0 ft** under ESFR's 36 in.
 - **Under 36 ft** that leaves about 1.8 m (6 ft) between a unit's top and the roof steel. #318 hangs its high-bay
   lights there at 10.2 m, and PR #318's safety docs put hydrogen heads within about 12 in of the deck, in the joist bay
-  over each cluster of sources ([`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md)).
+  over each cluster of sources ([`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md)).
 - **Under 32 ft** a 9.15 m unit fits only without ESFR: under ESFR the tallest is 8.75 m.
 - **The cable tray and the argon line** no longer pass over the Shuttles. They jog round the units' backs at 4.15-4.3 m,
   with a flexible hose loop where a line meets a unit ([`gas-cylinders.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/gas-cylinders.md)).
