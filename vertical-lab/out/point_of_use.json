@@ -13,6 +13,7 @@
    "walks_m": {
     "fume hood": 1.22,
     "east end": 9.79,
+    "ICP-MS hood": 13.38,
     "west end": 14.3
    },
    "nearest": "fume hood",
@@ -33,33 +34,34 @@
   },
   "ICP-MS hood": {
    "at": [
-    10665.0,
-    -6000.0
+    11741.0,
+    683.0
    ],
    "cls": "strong",
-   "what": "concentrated HNO3 and HCl, aqua regia, a 450 C hot block (if the station is built)",
-   "source": "notes/icpms.md",
+   "what": "concentrated HNO3 and HCl, aqua regia, a 450 C hot block (round 21 V2: the station on the floor, against the east wall north of exit E)",
+   "source": "notes/icpms.md; icpms.FLOOR",
    "rule": "a combination unit (shower and eyewash) immediately adjacent (3 m here), no door (ANSI Z358.1 B5; OSHA 1910.151(c))",
-   "conditional": "the ICP-MS station (notes/icpms.md's suggestion; facility/needs.md sends ICP-MS to campus instead)",
+   "conditional": "the ICP-MS station (round 21 V2: on the floor at icpms.FLOOR; facility/needs.md sends ICP-MS to campus instead)",
    "walks_m": {
-    "fume hood": 10.89,
-    "east end": 0.95,
-    "west end": 23.5
+    "fume hood": 15.06,
+    "east end": 6.01,
+    "ICP-MS hood": 1.23,
+    "west end": 24.71
    },
-   "nearest": "east end",
-   "nearest_m": 0.95,
+   "nearest": "ICP-MS hood",
+   "nearest_m": 1.23,
    "crosses_aisle": false,
-   "nearest_no_crossing": "east end",
-   "nearest_no_crossing_m": 0.95,
+   "nearest_no_crossing": "ICP-MS hood",
+   "nearest_no_crossing_m": 1.23,
    "need_m": 3.0,
    "ok": true,
-   "pr318_m": 0.95,
+   "pr318_m": 1.23,
    "pr318_crosses_aisle": false,
    "pr318_ok": true,
    "supplemental_m": {
-    "sink, west": 23.0,
-    "sink, door": 12.0,
-    "bottles": 10.9
+    "sink, west": 24.8,
+    "sink, door": 16.7,
+    "bottles": 11.8
    }
   },
   "Shuttle 1's opening": {
@@ -75,6 +77,7 @@
    "walks_m": {
     "fume hood": 5.03,
     "east end": 12.29,
+    "ICP-MS hood": 13.27,
     "west end": 11.56
    },
    "nearest": "fume hood",
@@ -106,6 +109,7 @@
    "walks_m": {
     "fume hood": 6.1,
     "east end": 8.69,
+    "ICP-MS hood": 9.67,
     "west end": 15.16
    },
    "nearest": "fume hood",
@@ -137,6 +141,7 @@
    "walks_m": {
     "fume hood": 9.91,
     "east end": 19.75,
+    "ICP-MS hood": 20.62,
     "west end": 3.85
    },
    "nearest": "west end",
@@ -168,6 +173,7 @@
    "walks_m": {
     "fume hood": 12.44,
     "east end": 21.22,
+    "ICP-MS hood": 17.1,
     "west end": 7.23
    },
    "nearest": "west end",
@@ -199,6 +205,7 @@
    "walks_m": {
     "fume hood": 5.37,
     "east end": 15.2,
+    "ICP-MS hood": 17.38,
     "west end": 8.3
    },
    "nearest": "fume hood",
@@ -230,6 +237,7 @@
    "walks_m": {
     "fume hood": 5.85,
     "east end": 14.29,
+    "ICP-MS hood": 15.27,
     "west end": 9.57
    },
    "nearest": "fume hood",
@@ -261,6 +269,7 @@
    "walks_m": {
     "fume hood": 8.7,
     "east end": 5.39,
+    "ICP-MS hood": 6.37,
     "west end": 18.46
    },
    "nearest": "east end",
@@ -292,6 +301,7 @@
    "walks_m": {
     "fume hood": 11.9,
     "east end": 3.59,
+    "ICP-MS hood": 5.03,
     "west end": 21.66
    },
    "nearest": "east end",
@@ -323,6 +333,7 @@
    "walks_m": {
     "fume hood": 4.09,
     "east end": 7.39,
+    "ICP-MS hood": 10.98,
     "west end": 16.7
    },
    "nearest": "fume hood",
@@ -354,6 +365,7 @@
    "walks_m": {
     "fume hood": 11.12,
     "east end": 22.28,
+    "ICP-MS hood": 25.87,
     "west end": 8.48
    },
    "nearest": "west end",
@@ -385,6 +397,7 @@
    "walks_m": {
     "fume hood": 3.98,
     "east end": 15.14,
+    "ICP-MS hood": 18.73,
     "west end": 11.2
    },
    "nearest": "fume hood",
@@ -416,6 +429,7 @@
    "walks_m": {
     "fume hood": 6.79,
     "east end": 4.69,
+    "ICP-MS hood": 9.62,
     "west end": 19.4
    },
    "nearest": "east end",
@@ -443,7 +457,7 @@
     -13000.0
    ],
    "within_10s_pct": 100.0,
-   "within_5s_pct": 46.6
+   "within_5s_pct": 45.1
   },
   "this": {
    "worst_m": 13.39,
@@ -452,10 +466,22 @@
     -13000.0
    ],
    "within_10s_pct": 100.0,
-   "within_5s_pct": 83.2
+   "within_5s_pct": 86.4
   }
  },
  "places": [
+  {
+   "key": "east end",
+   "kind": "g1902",
+   "solid": [
+    10726,
+    11139,
+    -5874,
+    -5013
+   ],
+   "hits": [],
+   "ok": true
+  },
   {
    "key": "west end",
    "kind": "g1902",
@@ -697,18 +723,6 @@
    "ok": true
   },
   {
-   "key": "e-stop, east",
-   "kind": "estop",
-   "solid": [
-    11540,
-    11760,
-    -3110,
-    -2890
-   ],
-   "hits": [],
-   "ok": true
-  },
-  {
    "key": "e-stop, north",
    "kind": "estop",
    "solid": [
@@ -741,7 +755,7 @@
    "Shuttle 2's opening": 7.38
   },
   "class_b_ok": true,
-  "class_a_worst_m": 18.99,
+  "class_a_worst_m": 15.85,
   "class_a_ok": true,
   "counts": {
    "class_d_fixed": 7,
@@ -813,7 +827,7 @@
    "group": "emergency water",
    "item": "Guardian G1902 combination drench shower and eyewash, stainless bowl, its sign",
    "need": "required at the fume hood: OSHA 1910.151(c), ANSI/ISEA Z358.1-2014 (R2020) B5 (Weck's: NaOH, strong caustic, immediately adjacent). Recommended (ours) at the west and east ends: the north row without crossing the robot aisle, a second and third unit; the east one becomes required if the ICP-MS station is built (HNO3, HCl)",
-   "count": 3,
+   "count": 4,
    "where": "fume hood (in PR #318); east end, at the ICP-MS station's spot (PR #318 drew it only with the station); west end against rack W (new)",
    "services": "1-1/4 in tempered water at 30 psi, 20 gpm shower + 0.4 gpm eyewash at once; a floor drain (ours)",
    "unit_usd": 967.75,
@@ -828,7 +842,7 @@
    "group": "emergency water",
    "item": "Thermostatic mixing valve for a shower + eyewash, Guardian G6040, in a cabinet",
    "need": "required: ANSI/ISEA Z358.1-2014 (R2020) 'tepid flushing fluid' (60-100 F)",
-   "count": 3,
+   "count": 4,
    "where": "on each G1902's supply",
    "services": "hot water at 140 F and cold",
    "unit_usd": 1073.04,
@@ -843,7 +857,7 @@
    "group": "emergency water",
    "item": "Floor drain under each shower, a 36 in green square kept clear",
    "need": "recommended (ours): ANSI doesn't require one (Minnesota DLI: 'not required unless special hazards are noted'); here the special hazard is metal powder that makes hydrogen with water (H261), so 1,100 L in 15 min needs somewhere to go",
-   "count": 3,
+   "count": 4,
    "where": "under each G1902",
    "services": "a trench in the slab to the sanitary line, a trap primer",
    "unit_usd": 3000.0,
@@ -858,7 +872,7 @@
    "group": "emergency water",
    "item": "Shower flow alarm: 1-1/4 in flow switch, strobe, 100 dB horn, contacts for remote monitoring, Guardian AP275-705",
    "need": "recommended (ours): the lab runs lights-out with one person, so a person under a shower may have nobody near; the switch's contacts go to the on-call alarms (facility/zoning-and-safety.md, 'alarms go to people on call')",
-   "count": 3,
+   "count": 4,
    "where": "on each G1902",
    "services": "120 VAC, a signal pair to the alarm panel",
    "unit_usd": 1940.82,
@@ -978,7 +992,7 @@
    "group": "building work",
    "item": "Plumbing runs: hot and cold (or tempered) water to each fixture, drains for the sinks",
    "need": "required for the fixtures above",
-   "count": 5,
+   "count": 6,
    "where": "three G1902s, two sinks (the hood's G1902 is already in PR #318's plan, unpriced there)",
    "services": "from the mechanical room, down from the roof steel as safety_other draws it; never over powder",
    "unit_usd": 2500.0,
@@ -1786,14 +1800,14 @@
   }
  ],
  "totals": {
-  "total_usd": 125180.0,
+  "total_usd": 134662.0,
   "carried_from_pr318_usd": 56704.0,
-  "new_usd": 68476.0,
-  "rows_marked_required_usd": 67937.0,
-  "ten_a_day_total_usd": 131080.0,
+  "new_usd": 77958.0,
+  "rows_marked_required_usd": 72478.0,
+  "ten_a_day_total_usd": 140562.0,
   "by_group": {
-   "emergency water": 24002.0,
-   "building work": 24250.0,
+   "emergency water": 30983.0,
+   "building work": 26750.0,
    "fire": 58184.0,
    "spills and first aid": 6387.0,
    "robots and signs": 2655.0,

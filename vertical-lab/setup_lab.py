@@ -721,6 +721,27 @@ class Floor(W.Floor):
             b, w = W.tag(ident=ident)
             blacks.append(b.translate((tx, ty, W.TARGET_Z), inplace=False))
             whites.append(w.translate((tx, ty, W.TARGET_Z), inplace=False))
+        # round 21 V2 (#516): the ICP-MS station's two stops (heading south, on x 11631) and its one post with its own
+        # tag (icpms.FLOOR["tag"], past every dock's), and MiR 1's two spots at the BN coating station (no post: the
+        # atomizer cell's MiR works it as it does beside the rePowder)
+        stops = []
+        if "icpms" in self.groups:
+            import icpms as IC
+            stops += list(IC.FLOOR["docks"].values())
+            tx, ty = IC.FLOOR["post"]
+            posts.append(pv.Cylinder(center=(tx, ty, W.TARGET_Z / 2), direction=(0, 0, 1), radius=25,
+                                     height=W.TARGET_Z, resolution=20).triangulate())
+            posts.append(W._box(tx - 150, ty - 150, 0, tx + 150, ty + 150, 12))
+            b, w = W.tag(ident=IC.FLOOR["tag"])
+            blacks.append(b.translate((tx, ty, W.TARGET_Z), inplace=False))
+            whites.append(w.translate((tx, ty, W.TARGET_Z), inplace=False))
+        if "bn_station" in self.groups:
+            import atom_bn_station as BN
+            stops += list(BN.floor_spots().values())
+        if stops:
+            sc.add("stop tape", W._merge([W.tape_rect(x, y, P.MIR["L"] + 140, P.MIR["W"] + 140, t=50.0, ang=hd)
+                                          for x, y, hd in stops]), W.TAPE_W, "docks", specular=0.0, ambient=0.5)
+            self.groups["docks"] = self.groups["docks"] + ["stop tape"]
         sc.set_mesh("target posts", W._merge(posts).compute_normals(split_vertices=True, feature_angle=30.0))
         sc.set_mesh("target black", W._merge(blacks))
         sc.set_mesh("target white", W._merge(whites))
@@ -803,6 +824,36 @@ class Floor(W.Floor):
             self.groups["machining"] = sc.members(g)
             self.where["machining"] = np.array([MA.FLOOR["x"], MA.FLOOR["y"] + MC.FRONT_Y - 300.0, 1842.0])
             W.NAMES.setdefault("machining", "cup-and-plug machining cell")
+        # round 21 V2 (#516): the ICP-MS station against the east wall in rack E's bays 2 and 3 (icpms.FLOOR; the bays
+        # are opened by point_of_use_batch.RACK_OPEN), as its clip draws it at rest, sashes shut, in group
+        # wh_icpms:body; _tape gives it its two stops and its post. VLAB_ICPMS=0 leaves it out, with them.
+        if _on("VLAB_ICPMS"):
+            import icpms as IC
+            tour.MATS.update(IC.MATERIALS_ALL)
+            inst = IC.station()
+            rig = tour.Rig(sc, inst, tour.piece_entries(inst), "wh_icpms:", at=IC.floor_matrix())
+            for piece in [pc for pc in rig.names if pc in inst.props]:
+                for nm in rig.names.pop(piece):
+                    sc.alpha[nm] = 0.0
+            self.rigs["icpms"] = rig
+            self.groups["icpms"] = rig.all_names()
+            self.where["icpms"] = np.array([*IC.to_world(IC.HX0 + IC.HOOD["W"] / 2, IC.HYF - 300.0), IC.HTOP])
+            W.NAMES.setdefault("icpms", "ICP-MS station")
+        # round 21 V2 (#516): the BN coating station (atom_bn_station.FLOOR) against the wire EDM's east side, fronts to
+        # the east: its bench, positioner, light, holsters, spray box, rack and Nilfisk merged (lab_parts), and its hood
+        # (instruments_r7's XStream, a rig of its own), in group wh_bn_station:body. VLAB_BN_FLOOR=0 leaves it out.
+        if _on("VLAB_BN_FLOOR"):
+            import atom_bn_station as BN
+            g = "wh_bn_station:body"
+            for nm, (mesh, col, op) in BN.lab_parts().items():
+                sc.add(f"bnst/{nm}", mesh, col, g, opacity=op, specular=0.3)
+            sc.gmat[g] = BN.floor_matrix()
+            hood = BN.add_hood(sc, parent=g, prefix="wh_bnhood:")
+            self.rigs["bn_station"] = hood
+            self.groups["bn_station"] = sc.members(g) + hood.all_names()
+            hx, hy = BN.HOOD_AT
+            self.where["bn_station"] = (BN.floor_matrix() @ np.array([hx, hy - 479.0, 2300.0, 1.0]))[:3]
+            W.NAMES.setdefault("bn_station", "BN coating station")
 
 
 def _on(flag: str) -> bool:
@@ -1467,11 +1518,11 @@ def movie(data, idata):
     L.apply_state()
     # ------------------------------------------------------------------ 5. the floor machines
     order = [k for k in ("glovebox", "repowder", "sieve_cell", "aconity", "packaging", "instron_floor", "instron_small",
-                         "fumehood", "ded", "wire_edm", "machining", *R8_MERGED["floor"]) if k in F.groups and F.groups[k]]
+                         "fumehood", "ded", "wire_edm", "bn_station", "icpms", "machining", *R8_MERGED["floor"])
+             if k in F.groups and F.groups[k]]
     fs = []
     for k in order:
         root = {"repowder": "repowder", "aconity": "aconity", "sieve_cell": "sieve_cell"}.get(k, f"wh_{k}:body")
-        row = FLOOR_PLAN[k][1]
         names = F.groups[k]
         roots = [root] + (["wh_sieve:body"] if k == "sieve_cell" and "sieve_cell" in F.rigs else []) + \
             ([f"bench_{k}"] if k in W.BENCH else [])
@@ -1488,6 +1539,8 @@ def movie(data, idata):
             ", the sieving cell, the Aconity MIDI, the packaging station; across the aisle the two "
             "Instrons, the ducted fume hood" + (" (its base the chemical waste's solvent and acid cabinets)"
                                                 if sc.members("waste") else "") + ", the DED and the wire EDM" +
+            (" with the crucibles' BN coating station beside it" if "bn_station" in order else "") +
+            (", against the east wall the ICP-MS station" if "icpms" in order else "") +
             (", and behind the south row the cups' machining cell" if "machining" in order else "") + ".", 6.4,
             stagger(fs_main, overlap=0.36), hold=1.2, cam_to=CAM_FLOOR,
             labels=W.auto(sc, CAM_FLOOR, W.floor_labels(F, main, have)))
@@ -1985,10 +2038,73 @@ def check_floor(sc: Scene, F: Floor) -> dict:
                           target_post=[round(v) for v in posts[key]], hits=sorted(set(hits)), ok=not hits)
     aisle = (W.X_END[0], W.X_END[1], W.AISLE[1], W.AISLE[0])
     in_aisle = [k for k, rr in rects.items() if _rects_hit(aisle, rr, 0.0)]
+    stops = check_stops(rects, feet, m, F)
     return dict(docks=docks, machines={k: [round(v) for v in r] for k, r in rects.items()},
-                aisle_mm=[round(v) for v in aisle], machines_in_aisle=in_aisle,
+                aisle_mm=[round(v) for v in aisle], machines_in_aisle=in_aisle, stops=stops,
                 ok=bool(all(d["ok"] for d in docks.values()) and not in_aisle),
+                stops_ok=bool(all(d["ok"] for d in stops.values())),
                 method=" ".join(check_floor.__doc__.split()))
+
+
+def _stop_rect(x, y, hd, L, Wd):
+    """A MiR250's outline at (x, y) heading hd (a multiple of 90)."""
+    if int(round(hd)) % 180 == 0:
+        return (x - L / 2, x + L / 2, y - Wd / 2, y + Wd / 2)
+    return (x - Wd / 2, x + Wd / 2, y - L / 2, y + L / 2)
+
+
+def check_stops(rects: dict, feet: dict, m: float, F) -> dict:
+    """Round 21 V2 (#516): the stops that aren't on a row's dock line, as check_floor checks the docks: the ICP-MS
+    station's two (heading south, backed in from its pivot spot, icpms.FLOOR) and MiR 1's two at the BN coating
+    station (heading north, backed in from the north: the nearest clear pivot spot found as check_floor finds it).
+    Against every machine's plan rectangle (the station itself included: its MiR stops 60 mm off the hood), every
+    target post's foot (the ICP-MS station's own too) and rack E's bays that stand (point_of_use_batch.racking_rects)."""
+    import point_of_use_batch as PB
+    Lm, Wm = P.MIR["L"], P.MIR["W"]
+    r_piv = math.hypot(Lm / 2, Wm / 2)
+    rr_all = dict(rects)
+    rr_all.update({k: v for k, v in PB.racking_rects().items() if k.startswith("rack E")})
+    ff_all = dict(feet)
+    todo = []
+    if "icpms" in F.groups:
+        import icpms as IC
+        tx, ty = IC.FLOOR["post"]
+        ff_all["icpms"] = (tx - 150, tx + 150, ty - 150, ty + 150)
+        todo += [(k, x, y, hd, True, IC.FLOOR["pivot"]) for k, (x, y, hd) in IC.FLOOR["docks"].items()]
+    if "bn_station" in F.groups:
+        import atom_bn_station as BN
+        todo += [(k, x, y, hd, True, None) for k, (x, y, hd) in BN.floor_spots().items()]
+    out = {}
+    for key, x, y, hd, back, piv in todo:
+        a = math.radians(hd)
+        fwd = np.array([round(math.cos(a)), round(math.sin(a))], float)
+        open_dir = fwd if back else -fwd
+        docked = _stop_rect(x, y, hd, Lm, Wm)
+        hits = [f"docked: {kk}" for kk, rr in rr_all.items() if _rects_hit(docked, rr, m)]
+        hits += [f"docked: post {kk}" for kk, ff in ff_all.items() if _rects_hit(docked, ff, 0.0)]
+        if piv is None:
+            for d in np.arange(Lm / 2 + 50.0, 4000.0, 25.0):
+                c = (x + open_dir[0] * d, y + open_dir[1] * d)
+                if not any(_rect_circle(rr, c, r_piv + m) for rr in rr_all.values()) and \
+                        not any(_rect_circle(ff, c, r_piv + m) for ff in ff_all.values()):
+                    piv = c
+                    break
+        elif any(_rect_circle(rr, piv, r_piv + m) for rr in rr_all.values()) or \
+                any(_rect_circle(ff, piv, r_piv + m) for ff in ff_all.values()):
+            hits.append("pivot spot: " + ", ".join(kk for kk, rr in {**rr_all, **ff_all}.items()
+                                                  if _rect_circle(rr, piv, r_piv + m)))
+        if piv is None:
+            hits.append("no pivot spot within 4 m")
+        else:
+            b = _stop_rect(piv[0], piv[1], hd, Lm, Wm)
+            lane = (min(docked[0], b[0]), max(docked[1], b[1]), min(docked[2], b[2]), max(docked[3], b[3]))
+            hits += [f"lane: {kk}" for kk, rr in rr_all.items() if _rects_hit(lane, rr, m)]
+            hits += [f"lane: post {kk}" for kk, ff in ff_all.items() if _rects_hit(lane, ff, 0.0)]
+        out[key] = dict(dock=[round(x, 1), round(y, 1), round(hd)], backs_in=back,
+                        pivot=None if piv is None else [round(piv[0]), round(piv[1])],
+                        approach_mm=None if piv is None else round(math.hypot(piv[0] - x, piv[1] - y)),
+                        docked=[round(v) for v in docked], hits=sorted(set(hits)), ok=not hits)
+    return out
 
 
 def draw_plan(rep: dict, path):
@@ -2138,14 +2254,30 @@ def draw_floor(frep: dict, path):
             ax.annotate("", xy=(x, y), xytext=(px, py), arrowprops=dict(arrowstyle="->", color=c, lw=0.8))
         tx, ty = d["target_post"]
         ax.add_patch(Rectangle((tx - 150, ty - 150), 300, 300, fc="#222", ec="none"))
+    for k, d in frep.get("stops", {}).items():               # round 21 V2: the ICP-MS station's and the BN station's
+        x0, x1, y0, y1 = d["docked"]
+        c = "#2e9c6a" if d["ok"] else "#d03030"
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=c, alpha=0.35, ec=c, lw=0.8))
+        if d["pivot"]:
+            px, py = d["pivot"]
+            ax.add_patch(Circle((px, py), math.hypot(Lm / 2, Wm / 2), fc="none", ec=c, lw=0.7, ls="--"))
+            ax.annotate("", xy=((x0 + x1) / 2, (y0 + y1) / 2), xytext=(px, py),
+                        arrowprops=dict(arrowstyle="->", color=c, lw=0.8))
+    if "icpms_hood" in frep.get("stops", {}):
+        import icpms as IC
+        tx, ty = IC.FLOOR["post"]
+        ax.add_patch(Rectangle((tx - 150, ty - 150), 300, 300, fc="#222", ec="none"))
     ax.set_aspect("equal")
     ys = [v for r in frep["machines"].values() for v in r[2:]]
-    ax.set_xlim(-12200, 12400)
-    ax.set_ylim(min(-9300, min(ys) - 300), 1900)
+    ax.set_xlim(-12200, 12950)
+    ax.set_ylim(min(-9300, min(ys) - 300), max(1900, max(ys) + 300))
     ax.set_xlabel("x, mm", fontsize=7)
     ax.set_ylabel("y, mm", fontsize=7)
     ax.tick_params(labelsize=6.5)
     ok = "every dock clear" if frep["ok"] else "CHECK: " + ", ".join(k for k, d in frep["docks"].items() if not d["ok"])
+    if frep.get("stops"):
+        ok += "; the ICP-MS and BN stations' stops " + ("clear" if frep.get("stops_ok") else "CHECK: " + ", ".join(
+            k for k, d in frep["stops"].items() if not d["ok"]))
     ax.set_title("The floor plan for MiR250 docking: docked MiR (green), the pivot spot it turns on (dashed) and its "
                  f"way in, target posts (black). {ok}", fontsize=9, loc="left")
     fig.savefig(path, bbox_inches="tight")
@@ -2225,6 +2357,8 @@ if __name__ == "__main__":
                           [(n["other"][:24], n["gap_mm"]) for n in it["nearest"][:3]])
         for k, d in out["floor"]["docks"].items():
             print(f"dock {k}: {'ok' if d['ok'] else 'CHECK'} pivot {d['pivot']} {d['hits']}")
+        for k, d in out["floor"].get("stops", {}).items():
+            print(f"stop {k}: {'ok' if d['ok'] else 'CHECK'} pivot {d['pivot']} {d['hits']}")
         print("machines in the aisle:", out["floor"]["machines_in_aisle"])
     else:
         print(movie(data, idata), flush=True)

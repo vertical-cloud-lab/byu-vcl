@@ -29,8 +29,9 @@ The assets, each built part by part from the maker's figures:
     VLAB_ONLY_TRAYS= xvfb-run -a python3 safety_other.py lab   # in the lab -> out/safety_other_lab.png
 
 The placed units (PLACES) go into ``setup_lab.build`` after the Class D units; ``VLAB_SAFETY_OTHER=0`` leaves them out.
-The ICP-MS station isn't on setup_lab's floor yet (notes/icpms.md suggests the south row's east end); its shower and O2
-monitor are placed at that suggestion and go into the lab with the station (``ICPMS_ON_FLOOR``).
+Round 21 V2 (#516): the ICP-MS station is on setup_lab's floor (icpms.FLOOR: against the east wall in rack E's bays 2
+and 3, facing west), so its shower and O2 monitor are placed by it and go in (``ICPMS_ON_FLOOR``); until then they stood
+at notes/icpms.md's suggestion, the south row's east end, which is the Meltio cell's forklift strip.
 """
 from __future__ import annotations
 
@@ -571,13 +572,18 @@ def o2_post_parts(gas: str = "argon", post: bool = True) -> dict:
 
 
 # ================================================================================================ where they go
-# The ICP-MS station at notes/icpms.md's suggestion (the south row's east end, facing north; not on setup_lab's floor
-# yet): the bench with the ICP-MS at the west end, the hood at the east end, the dewar behind the bench; its two MiR250
-# docks, in front of the SPS 4 and in front of the hood's open half, on the south row's dock line.
-ICPMS = dict(bench=(7850.0, 9650.0, -6238.0 - 760.0, -6238.0), hood=(9750.0, 11580.0, -6238.0 - 813.0, -6238.0),
-             dewar=(8750.0, -7500.0, 254.0), docks={"icpms_sps": 9340.0, "icpms_hood": 10260.0})
+# The ICP-MS station on setup_lab's floor (round 21 V2, #516; icpms.FLOOR and icpms.floor_rects, copied here so this
+# file needn't build the station): against the east wall in rack E's bays 2 and 3, facing west, the hood at the north
+# end and the dewar at the south end; its two MiR250 stops on x 11631 heading south (backed in from its pivot spot at
+# the aisle's east end), in front of the hood's open half and the SPS 4; one target post beyond the docked unit's back
+# end at the hood. setup_lab.fit checks these numbers against icpms.py's. Round 15's were notes/icpms.md's suggestion,
+# the south row's east end (bench x 7850-9650, hood x 9750-11580, both fronts on y -6238; docks on y -5868).
+ICPMS = dict(bench=(12034.0, 12794.0, -2132.0, -332.0), hood=(11981.0, 12794.0, -232.0, 1597.0),
+             dewar=(12510.0, -2446.0, 508.0),                   # its diameter (round 15's 254 drew it half size)
+             docks={"icpms_sps": (11631.0, -641.5, -90.0), "icpms_hood": (11631.0, 278.5, -90.0)},
+             pivot=(11631.0, -3150.0), post=(11800.0, 1000.0))
 ROOF_Z = 10970.0                                     # setup_lab.Z_CEIL: the roof steel, where the water comes from
-ICPMS_ON_FLOOR = False                               # set True (or put "icpms" in setup_lab.FLOOR_PLAN) when it's placed
+ICPMS_ON_FLOOR = True                                # round 21 V2: the station is on setup_lab's floor
 
 # station, kind, x, y, face (the way its front looks, deg: 0 is -y, 90 is +x, 180 is +y, -90 is -x), what, extra. Each
 # spot is the nearest to its hazard that clears everything (place_search below), then rounded.
@@ -585,12 +591,12 @@ PLACES = [
     # the building's ordinary units, on the racking's uprights where the aisle meets it, facing the aisle: 3 m or more
     # from every Class D unit, and never the nearest extinguisher to a powder station (abc_check)
     ("building", "abc", -11833.0, -3714.0, 90.0, "the aisle's west end (rack W's upright)", {}),
-    ("building", "abc", 11833.0, -6457.0, -90.0, "the south-east (rack E's upright), by the ICP-MS station", {}),
+    ("building", "abc", 11833.0, -6457.0, -90.0, "the south-east (rack E's upright, south of exit E)", {}),
     ("building", "abc", -28.0, 2800.0, 0.0, "behind the Shuttles (rack N's upright)", {}),
     # an eyewash and drench shower beside each hood with acids or caustics, the side away from any powder
     ("fumehood", "shower", 450.0, -7300.0, 180.0, "the ducted fume hood (Weck's reagent: KMnO4 and NaOH)", {}),
-    ("icpms", "shower", 11015.0, -5750.0, 180.0, "the ICP-MS station's hood (HNO3, HCl), at its suggested spot",
-     {"icpms": True}),
+    ("icpms", "shower", 11200.0, 1200.0, 180.0, "the ICP-MS station's hood (HNO3, HCl): north-west of it, across its "
+     "MiR250's lane, its front to the north (round 21 V2: 300 mm or more off the lane and the post)", {"icpms": True}),
     # O2 monitors: one where each gas is stored or used; argon's sensor low, nitrogen's in the breathing zone
     ("argon cylinders", "o2", -9500.0, -700.0, 0.0, "the argon cylinder manifold", {"gas": "argon"}),
     ("glovebox", "o2", -7950.0, -500.0, 0.0, "the glovebox's argon", {"gas": "argon"}),
@@ -600,18 +606,19 @@ PLACES = [
      {"gas": "argon"}),
     ("ded", "o2", 4100.0, -7350.0, 180.0, "the DED's argon (behind it, where the line comes down)", {"gas": "argon"}),
     ("eos_m400", "o2", -7000.0, -9300.0, 180.0, "the EOS M 400-4's argon", {"gas": "argon"}),
-    ("icpms", "o2", 9300.0, -7500.0, 0.0, "the ICP-MS station's 180 L liquid argon dewar", {"gas": "argon",
-                                                                                           "icpms": True}),
+    ("icpms", "o2", 12100.0, -2450.0, 0.0, "the ICP-MS station's 180 L liquid argon dewar: beside it, between the "
+     "bench's end and the MiR250's lane, its display to the aisle (round 21 V2; the dewar's south side kept free to roll "
+     "it out)", {"gas": "argon", "icpms": True}),
     # nitrogen's on Shuttle 1's side in front of the generator: beside it, its display would face the generator 92 mm off
     ("n2 generator", "o2wall", 1415.0, -300.0, 90.0, "the N2 generator between the Shuttles (on Shuttle 1's side, "
                                                      "in front of it)", {"gas": "nitrogen"}),
 ]
 # where each hazard is: the point a person would be at (the hoods' fronts), or where the gas comes in
 HAZARDS = {
-    "fumehood": (1500.0, -6000.0), "icpms": (10665.0, -6000.0),
+    "fumehood": (1500.0, -6000.0), "icpms": (11741.0, 683.0),
     "argon cylinders": (-9510.0, -162.0), "glovebox": (-7100.0, -632.0), "repowder": (-3440.0, -632.0),
     "aconity": (7500.0, -632.0), "ded": (4100.0, -7038.0), "eos_m400": (-9450.0, -9763.0),
-    "icpms dewar": (8750.0, -7500.0), "n2 generator": (1815.0, 400.0),
+    "icpms dewar": (12510.0, -2446.0), "n2 generator": (1815.0, 400.0),
 }
 POWDER = ("glovebox", "repowder", "sieve_cell", "vlm", "vlm2", "aconity", "packaging", "ded", "eos_m400")
 
@@ -654,24 +661,54 @@ def place_rects(kind, x, y, face) -> dict:
 
 
 def _icpms_rects():
-    r = {"ICP-MS bench (suggested)": ICPMS["bench"], "ICP-MS hood (suggested)": ICPMS["hood"]}
+    r = {"ICP-MS bench": ICPMS["bench"], "ICP-MS hood": ICPMS["hood"]}
     dx, dy, dd = ICPMS["dewar"]
-    r["ICP-MS dewar (suggested)"] = (dx - dd / 2, dx + dd / 2, dy - dd / 2, dy + dd / 2)
+    r["ICP-MS dewar"] = (dx - dd / 2, dx + dd / 2, dy - dd / 2, dy + dd / 2)
     return r
+
+
+def icpms_docks(fp) -> dict:
+    """The ICP-MS station's two stops as safety_render.obstacles has the rows' docks: {key: (docked outlines, lane
+    outlines, pivot circle)}, world. The lane runs from each stop back along x 11631 to the pivot spot."""
+    import safety_render as SR
+    out = {}
+    px, py = ICPMS["pivot"]
+    for k, (xd, yd, hd) in ICPMS["docks"].items():
+        docked, lanes = [], []
+        for r in SR.mir_rects(fp):
+            a, b = SR._to_world(r, xd, yd, hd), SR._to_world(r, px, py, hd)
+            docked.append(a)
+            lanes.append((min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])))
+        out[k] = (docked, lanes, ((px, py), fp["r_turn"]))
+    return out
 
 
 def obstacles() -> dict:
     """safety_render.obstacles (machines, racking, ch. 5's fixtures, docked MiR250s with their units, lanes, pivot
-    circles, target posts' feet, the aisle, the Shuttles' fronts, the rePowder's plates), with the ICP-MS station at its
-    suggested spot and its two docked MiR250s, and every Class D unit (solid and keep-clear area) as placed."""
+    circles, target posts' feet, the aisle, the Shuttles' fronts, the rePowder's plates), with the ICP-MS station on the
+    floor (ICPMS_ON_FLOOR: its rectangles, its two stops, their lanes and pivot spot, its post) and every Class D unit
+    (solid and keep-clear area) as placed."""
     import safety_render as SR
     fl = SR.floor()
     fp = S.mir_footprint()
     ob = SR.obstacles(fl, fp)
-    ob["rects"].update(_icpms_rects())
-    for k, xd in ICPMS["docks"].items():
-        for i, r in enumerate(SR.mir_rects(fp)):
-            ob["mirs"][f"{k}{'+unit' if i else ''}"] = SR._to_world(r, xd, -5868.0, 180.0)
+    if ICPMS_ON_FLOOR:
+        # rack E with its opened bays cut out (exit E's, and the station's two), so a unit may stand on the open floor
+        # in bay 2 by the dewar; the station's own rectangles and its MiR250's stops, lanes and pivot spot
+        import point_of_use_batch as PB
+        ob["rects"].pop("rack E", None)
+        # setup_lab fit's one box round the whole station (tray_plan.json "icpms") also covers the open floor between
+        # the bench's south end and the dewar, where the O2 monitor stands; the station's own three outlines replace it
+        ob["rects"].pop("icpms", None)
+        ob["rects"].update({k: v for k, v in PB.racking_rects().items() if k.startswith("rack E")})
+        ob["rects"].update(_icpms_rects())
+        for k, (docked, lanes, circle) in icpms_docks(fp).items():
+            for i in range(len(docked)):
+                ob["mirs"][f"{k}{'+unit' if i else ''}"] = docked[i]
+                ob["lanes"][f"{k}{'+unit' if i else ''}"] = lanes[i]
+            ob["circles"][k] = circle
+        tx, ty = ICPMS["post"]
+        ob["feet"]["icpms"] = (tx - 150.0, tx + 150.0, ty - 150.0, ty + 150.0)
     ob["classd"] = []
     for st, kind, x, y, face, _ in S.PLACES:
         pr = SR.place_rects(kind, x, y, face)

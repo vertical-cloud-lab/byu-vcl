@@ -35,6 +35,21 @@
    ]
   },
   {
+   "key": "wall, ICP-MS station",
+   "kind": "wall",
+   "at": [
+    12900.0,
+    -971.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "new: the wall that rack E's bays 2 and 3 stood against, behind the ICP-MS station",
+   "topics": [
+    "egress-and-emergency-info"
+   ]
+  },
+  {
    "key": "exit sign, north-west",
    "kind": "exitsign",
    "at": [
@@ -290,13 +305,13 @@
    "key": "EPO, east",
    "kind": "epo",
    "at": [
-    11700.0,
-    -3000.0
+    12900.0,
+    -3400.0
    ],
    "solid": null,
    "hits": [],
    "ok": true,
-   "settled": "merged: on rack E beside #483's east e-stop, not #481's post at (11350, -2200)",
+   "settled": "merged: beside #483's east e-stop, not #481's post at (11350, -2200). Round 21 V2: both moved from (11700, -3000), where the ICP-MS station's MiR250 turns, to the east wall beside exit E",
    "topics": [
     "electrical-safety"
    ]
@@ -1293,6 +1308,21 @@
    "ok": true
   },
   {
+   "key": "wall, ICP-MS station",
+   "footprint": [
+    12900,
+    12960,
+    -3714,
+    1772
+   ],
+   "z": [
+    0,
+    3600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
    "key": "exit sign, north-west",
    "footprint": [
     -5664,
@@ -1475,10 +1505,10 @@
   {
    "key": "EPO, east",
    "footprint": [
-    11550,
-    11679,
-    -3215,
-    -3021
+    12750,
+    12879,
+    -3615,
+    -3421
    ],
    "z": [
     1125,
@@ -1838,6 +1868,8 @@
   "W0": "the visitors' gallery glazing (#475). Moved here from rack W's bays 1-2 (y -5400 to -2400), where #477 puts the west exit: an exit can't lead out through the gallery room",
   "W1": "exit door W, the main entrance (#477): a 36 in door at y -4300",
   "E1": "exit door E (#477): a 36 in door at y -4300",
+  "E2": "the ICP-MS station (round 21 V2, #516: icpms.FLOOR): its dewar end, by the aisle's east end",
+  "E3": "the ICP-MS station (round 21 V2, #516: icpms.FLOOR): its hood end",
   "N4": "the electrical bay (#481): T1, LP-N, LP-S",
   "N5": "the electrical bay (#481): T2, PP-4"
  },
@@ -1880,6 +1912,19 @@
     "electrical-safety"
    ],
    "what": "3 ft round each MiR charger (IFC 309.3): no combustible storage; the union of #481's three areas"
+  },
+  "MiR route, ICP-MS station": {
+   "rect": [
+    11341.0,
+    11921.0,
+    -3150.0,
+    678.5
+   ],
+   "style": "check",
+   "topics": [
+    "egress-and-emergency-info"
+   ],
+   "what": "round 21 V2 (#516): its MiR250 turns at the aisle's east end and backs in along the station's front to the hood; nothing stands in it"
   },
   "MiR route, machining cell": {
    "rect": [
@@ -2100,8 +2145,8 @@
   },
   {
    "topic": "gas-cylinders",
-   "item": "ICP-MS dewar, dolly and helium; tray M's helium and its O2 sensor; pipe labels",
-   "why": "the ICP-MS station isn't on the floor; on tray M; labels"
+   "item": "ICP-MS dewar's dolly and helium; tray M's helium and its O2 sensor; pipe labels",
+   "why": "with the ICP-MS station (round 21 V2: on the floor, its dewar drawn with it; the dolly and helium not modelled); on tray M; labels"
   },
   {
    "topic": "chemical-hygiene-plan",
@@ -2141,13 +2186,14 @@
   {
    "topic": "flammable-corrosive-storage",
    "item": "ICP-MS hood's trays and spill kit; tray A's spill cups and leak sensor; the Form Wash solution",
-   "why": "the ICP-MS station isn't on the floor; on trays A and G"
+   "why": "inside the ICP-MS station's hood and acid cabinet (round 21 V2: the station is on the floor; these not modelled); on trays A and G"
   }
  ],
  "counts": {
   "egress-and-emergency-info": [
    "exit door W",
    "exit door E",
+   "wall, ICP-MS station",
    "exit sign, north-west",
    "exit sign, north-east",
    "exit sign, south-west",

@@ -71,6 +71,8 @@ RACK_OPEN = {
               "#477 puts the west exit: an exit can't lead out through the gallery room",
     ("W", 1): "exit door W, the main entrance (#477): a 36 in door at y -4300",
     ("E", 1): "exit door E (#477): a 36 in door at y -4300",
+    ("E", 2): "the ICP-MS station (round 21 V2, #516: icpms.FLOOR): its dewar end, by the aisle's east end",
+    ("E", 3): "the ICP-MS station (round 21 V2, #516: icpms.FLOOR): its hood end",
     ("N", 4): "the electrical bay (#481): T1, LP-N, LP-S",
     ("N", 5): "the electrical bay (#481): T2, PP-4",
 }
@@ -130,6 +132,9 @@ ZONES = {
     "chargers, no storage": (-4325.0, 925.0, -7639.0, -6238.0, "line_r", ("electrical-safety",),
                              "3 ft round each MiR charger (IFC 309.3): no combustible storage; the union of #481's "
                              "three areas"),
+    "MiR route, ICP-MS station": (11341.0, 11921.0, -3150.0, 678.5, "check", ("egress-and-emergency-info",),
+                                  "round 21 V2 (#516): its MiR250 turns at the aisle's east end and backs in along the "
+                                  "station's front to the hood; nothing stands in it"),
     "MiR route, machining cell": (-8267.0, -7687.0, -8371.0, -5400.0, "check", ("egress-and-emergency-info",),
                                   "the machining cell's MiR250 comes down from the aisle's west end (notes/lab_r16.md; "
                                   "#477's MiR Fleet zones) and along to its dock (the dock check's lane)"),
@@ -188,6 +193,11 @@ ENTRIES = {
                              "share its wall panel"),
     "exit door E": E("door", WALL_E, -4300.0, -90.0, ("egress-and-emergency-info", "cold-storage-and-food",
                                                       "hydrogen-detection"), side=-1, phone=False),
+    # round 21 V2 (#516): the wall behind the ICP-MS station, in rack E's bays 2 and 3 (y -3714 to 1772; the upright
+    # between bays 1 and 2 goes with them, so the panel meets exit E's at y -3714)
+    "wall, ICP-MS station": E("wall", WALL_E, -971.0, -90.0, ("egress-and-emergency-info",), y0=-3714.0, y1=1772.0,
+                              settled="new: the wall that rack E's bays 2 and 3 stood against, behind the ICP-MS "
+                                      "station"),
     "exit sign, north-west": E("exitsign", -5514.0, 2650.0, 90.0, ("egress-and-emergency-info",), z=2400.0,
                                settled="as proposed: on rack N's upright at x -5514"),
     "exit sign, north-east": E("exitsign", 5458.0, 2650.0, 90.0, ("egress-and-emergency-info",), z=2400.0,
@@ -227,8 +237,10 @@ ENTRIES = {
     "EPO, west": E("epo", -11733.0, -2300.0, 90.0, ("electrical-safety",),
                    settled="merged: on rack W beside #483's west e-stop (one emergency point), not #481's own post at "
                            "(-11300, -2200)"),
-    "EPO, east": E("epo", 11700.0, -3000.0, -90.0, ("electrical-safety",),
-                   settled="merged: on rack E beside #483's east e-stop, not #481's post at (11350, -2200)"),
+    "EPO, east": E("epo", 12900.0, -3400.0, -90.0, ("electrical-safety",),
+                   settled="merged: beside #483's east e-stop, not #481's post at (11350, -2200). Round 21 V2: both "
+                           "moved from (11700, -3000), where the ICP-MS station's MiR250 turns, to the east wall "
+                           "beside exit E"),
     "GFCI box, plant": E("wallcase", 1300.0, 1562.0, 180.0, ("electrical-safety",), z=1100.0, w=240.0, d=120.0,
                          h=180.0, mat="pou_board",
                          settled="moved: #481's post at (1815, 1900) stands in the north corridor and lengthens walks "
@@ -395,8 +407,9 @@ ROWS_OFF_FLOOR = [
      "fixtures, in the controls, in map data"),
     ("hydrogen-detection", "ppm heads inside the Shuttles' tops, leak cables and spot sensors, solenoid valves",
      "inside the units and their side cavities"),
-    ("gas-cylinders", "ICP-MS dewar, dolly and helium; tray M's helium and its O2 sensor; pipe labels", "the ICP-MS "
-     "station isn't on the floor; on tray M; labels"),
+    ("gas-cylinders", "ICP-MS dewar's dolly and helium; tray M's helium and its O2 sensor; pipe labels", "with the "
+     "ICP-MS station (round 21 V2: on the floor, its dewar drawn with it; the dolly and helium not modelled); on tray "
+     "M; labels"),
     ("chemical-hygiene-plan", "SDS tablet stations", "one on the people's door's board (#483's entrance board); the "
      "rest at PR #344's building doors"),
     ("lockout-tagout", "P1 cut-offs, P3 valves, P4 receptacles, P6 covers, labels, placards", "on the trays, inline "
@@ -412,7 +425,8 @@ ROWS_OFF_FLOOR = [
     ("visitors", "gallery room and screen, PPE station, bins, beacon, sign-in, briefing cards", "on the corridor "
      "side of the wall, outside this floor"),
     ("flammable-corrosive-storage", "ICP-MS hood's trays and spill kit; tray A's spill cups and leak sensor; the "
-     "Form Wash solution", "the ICP-MS station isn't on the floor; on trays A and G"),
+     "Form Wash solution", "inside the ICP-MS station's hood and acid cabinet (round 21 V2: the station is on the "
+     "floor; these not modelled); on trays A and G"),
 ]
 
 
@@ -912,6 +926,15 @@ def door_parts(e) -> dict:
     return p
 
 
+def wall_parts(e) -> dict:
+    """A plain wall panel filling an opened run of rack bays (round 21 V2: behind the ICP-MS station), from world y0 to
+    y1 on the east wall (local x is world -y, as door_parts' side -1)."""
+    p: dict = {}
+    x0, x1 = sorted((e["y"] - e["y0"], e["y"] - e["y1"]))
+    _a(p, "wall panel", _b(x0, x1, 0, 60, 0, 3600.0), "sb_wall")
+    return p
+
+
 def glazing_parts(e) -> dict:
     """The visitors' gallery window in rack W's bay 0 (#475): framed glass 2,740 mm tall, a mullion, a sill."""
     p: dict = {}
@@ -1214,7 +1237,7 @@ def headers_parts(e) -> dict:
 
 
 BUILDERS = {"cab": cab_parts, "can": can_parts, "fbox": fbox_parts, "wallcase": wallcase_parts,
-            "abcwall": abcwall_parts, "door": door_parts, "glazing": glazing_parts, "stanchions": stanchion_parts,
+            "abcwall": abcwall_parts, "door": door_parts, "wall": wall_parts, "glazing": glazing_parts, "stanchions": stanchion_parts,
             "floorsign": floorsign_parts, "exitsign": exitsign_parts, "hornstrobe": hornstrobe_parts,
             "dome": dome_parts, "isoboard": isoboard_parts, "epo": epo_parts, "gasbank": gasbank_parts,
             "handtruck": handtruck_parts, "gaspanel": gaspanel_parts, "h2": h2_parts, "roofbox": roofbox_parts,

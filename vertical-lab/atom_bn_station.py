@@ -512,7 +512,7 @@ def hose_mesh(p0, p1, sag=180.0) -> pv.PolyData:
 
 
 # ------------------------------------------------------------------------------------------------ the hood itself
-def add_hood(sc, parent="rp"):
+def add_hood(sc, parent="rp", prefix="hood:"):
     """instruments_r7's Labconco XStream 4 ft in the scene, its sash raised to the 18 in stop. The etch beakers, the
     reagent bottle, the coupon and the air puffs of its own tour are left out. Returns the tour.Rig."""
     import instruments_r7 as R7
@@ -528,7 +528,7 @@ def add_hood(sc, parent="rp"):
         if k != "sash":
             del inst.joints[k]
     ents = tour.piece_entries(inst)
-    rig = tour.Rig(sc, inst, ents, "hood:", at=T((HOOD_AT[0], HOOD_AT[1], 0.0)), parent=parent)
+    rig = tour.Rig(sc, inst, ents, prefix, at=T((HOOD_AT[0], HOOD_AT[1], 0.0)), parent=parent)
     rig.v["sash"] = 1.0
     rig.apply()
     return rig
@@ -536,3 +536,73 @@ def add_hood(sc, parent="rp"):
 
 # the plug's frame in its holster: its spigot's tip on the cup's floor (0.3 mm over it)
 PLUG_HOME_Z = HOOD_Z0 + PLUG_STAND + 3.0 - (Z_FLOOR + M.floor_z(HOLE_R) - 9.0) + 0.3
+
+
+# ================================================================================================ on the lab's floor
+# Round 21, render run V2 (#516; the 2026-12-05 integration plan, section 4.4): the BN coating station's place on
+# setup_lab's floor. This file draws it beside the rePowder (the atomizer's own floor, atom_base.py); on the lab's floor
+# that spot is Shuttle 1's and the sieving cell's. On the floor it stands against the wire EDM's east side in the south
+# row, the bench and the hood fronts facing east, the Nilfisk behind the bench's south end: the rePowder frame turned
+# +90 deg (its x runs north, its y west) and moved to FLOOR's (x, y). Hood x 7760-8718, y -7840 to -6620 (100 mm off the
+# wire EDM, 752 mm south of its pivot spot), the Nilfisk (atom_nilfisk's model) 46 mm off the wire EDM and 40 mm off
+# the Meltio cell. MiR 1 works it from atom_bn's two spots (BENCH_SPOT, HOOD_SPOT: x 9339 and 9619, facing north),
+# backed in from the north. East of it the Meltio cell's
+# forklift strip stays 3.1 m wide (to rack E's front); round 14's ICP-MS spot was this stretch of floor, and the ICP-MS
+# station now stands against the east wall north of exit E (icpms.FLOOR).
+FLOOR = dict(x=8489.0, y=-10230.0, turn=90.0)
+SPOTS = {"bn_bench": (2150.0, -850.0, 0.0), "bn_hood": (2850.0, -1130.0, 0.0)}   # atom_bn.BENCH_SPOT, HOOD_SPOT
+
+
+def floor_matrix() -> np.ndarray:
+    """The rePowder frame this file draws in -> the lab's world, for the station on the lab's floor."""
+    return T((FLOOR["x"], FLOOR["y"], 0.0)) @ R((0, 0, 1), FLOOR["turn"])
+
+
+def floor_spots() -> dict:
+    """MiR 1's two spots on the lab's floor: {key: (x, y, heading)}."""
+    M = floor_matrix()
+    out = {}
+    for k, (x, y, yaw) in SPOTS.items():
+        p = M @ np.array([x, y, 0.0, 1.0])
+        out[k] = (float(p[0]), float(p[1]), float((yaw + FLOOR["turn"] + 180.0) % 360.0 - 180.0))
+    return out
+
+
+def lab_parts() -> dict:
+    """The station at rest in the rePowder frame, for setup_lab.Floor: {name: (mesh, rgb, opacity)}, merged by colour.
+    The bench, the positioner with its chuck upright, the tray, the side light, the holsters, the spray box and the
+    drying rack in the hood, and the Nilfisk (atom_nilfisk's model, else the stand-in). Not the hood (add_hood draws it,
+    a rig of its own), the tools, the plug, the spray tool and the hose, or the crucible: they ride with MiR 1 or move in
+    the clip."""
+    by: dict = {}
+
+    def put(mesh, col, op=1.0, M=None):
+        if mesh is None or not mesh.n_points:
+            return
+        m = mesh if M is None else mesh.transform(np.asarray(M, float), inplace=False)
+        m = m.copy()
+        m.clear_data()
+        by.setdefault((tuple(round(float(v), 4) for v in col[:3]), op), []).append(m.triangulate())
+    for d in (bench_meshes(), positioner_static(), tray_meshes(), light_meshes(), holster_meshes(), rack_meshes()):
+        for nm, (mesh, col) in d.items():
+            put(mesh, col)
+    for nm, (mesh, col) in box_meshes().items():
+        put(mesh, col, 0.28 if nm == "spray box" else 1.0)
+    Mt = T((POS["x"], POS["y"], POS["axis"]))
+    for nm, (mesh, col) in trunnion_meshes().items():
+        put(mesh, col, M=Mt)
+    for k in range(3):
+        put(jaw_mesh(k), (0.95, 0.95, 0.92), M=Mt)
+    try:
+        import atom_nilfisk as NF
+        nx, ny = NILFISK_AT
+        for nm, (mesh, col) in NF.vacuum_meshes().items():
+            put(mesh, col, M=T((nx, ny, 0.0)))
+    except Exception:                                     # noqa: BLE001
+        for nm, (mesh, col) in nilfisk_standin().items():
+            put(mesh, col)
+    out = {}
+    for i, ((col, op), ms) in enumerate(by.items()):
+        m = ms[0] if len(ms) == 1 else ms[0].merge(ms[1:])
+        out[f"part {i:02d}"] = (m, col, op)
+    return out

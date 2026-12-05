@@ -85,9 +85,9 @@ HAZARDS = {
                   "Weck's reagent (4 g KMnO4 and 1 g NaOH in 100 mL; UN3266, class 8, OX) mixed and used; the waste "
                   "station's acid and solvent cabinets under it (#368): spent etchant, acid aqueous, IPA",
                   "notes/waste.md; notes/lab_r8.md"),
-    "ICP-MS hood": (10665.0, -6000.0, "strong",
-                    "concentrated HNO3 and HCl, aqua regia, a 450 C hot block (if the station is built)",
-                    "notes/icpms.md"),
+    "ICP-MS hood": (11741.0, 683.0, "strong",
+                    "concentrated HNO3 and HCl, aqua regia, a 450 C hot block (round 21 V2: the station on the floor, "
+                    "against the east wall north of exit E)", "notes/icpms.md; icpms.FLOOR"),
     "Shuttle 1's opening": (0.0, -1750.0, "capped",
                             "tray A: a capped 20 mL vial of 1 M HNO3 (about 6 %, skin corrosion 1B) and a 12 mL trough "
                             "of 2 % HNO3, swapped by hand; tray F: polishing slurry, the furnace and quench; trays B, "
@@ -118,8 +118,8 @@ HAZARDS = {
     "wire EDM": (6600.0, -6050.0, "irritant", "deionised water, its resin cartridges, brass wire",
                  "notes/instruments_r7.md"),
 }
-CONDITIONAL = {"ICP-MS hood": "the ICP-MS station (notes/icpms.md's suggestion; facility/needs.md sends ICP-MS to "
-                              "campus instead)"}
+CONDITIONAL = {"ICP-MS hood": "the ICP-MS station (round 21 V2: on the floor at icpms.FLOOR; facility/needs.md "
+                              "sends ICP-MS to campus instead)"}
 CLASS_RULE = {
     "strong": "a combination unit (shower and eyewash) immediately adjacent (3 m here), no door (ANSI Z358.1 B5; "
               "OSHA 1910.151(c))",
@@ -142,8 +142,11 @@ WATER = {
     "fume hood": ("g1902", 450.0, -7300.0, 180.0,
                   "west of the fume hood, in the gap by the chargers: Weck's, the waste station", "PR #318 (kept)"),
     "east end": ("g1902", 11015.0, -5750.0, 180.0,
-                 "the floor's south-east, at the ICP-MS station's suggested spot: the east half, the ICP-MS hood if it "
-                 "is built", "PR #318 at this spot if the ICP-MS station is built; here built in any case"),
+                 "the floor's south-east: the east half (round 21 V2: the ICP-MS station's own G1902 went with it, to "
+                 "its hood)", "PR #318's spot for the ICP-MS station's; here built in any case"),
+    "ICP-MS hood": ("g1902", 11200.0, 1200.0, 180.0,
+                    "the ICP-MS station's hood, across its MiR250's lane (round 21 V2: safety_other.PLACES' unit, "
+                    "which draws it)", "PR #318's, moved with the station"),
     "west end": ("g1902", -11683.0, -1700.0, 90.0,
                  "the floor's west end against rack W, north of the aisle, out of every robot lane: the north row "
                  "and the EOS without crossing the aisle", "new"),
@@ -197,7 +200,10 @@ ITEMS = {
     "oil spill kit, machining": ("spill", -5450.0, -10900.0, -90.0, "west of the machining cell", "spill_oil"),
     "sand bin, machining": ("sand", -6150.0, -11300.0, -90.0, "west of the machining cell: its chip bins", "sand"),
     # the rest of the e-stop network
-    "e-stop, east": ("estop", 11700.0, -3000.0, -90.0, "on rack E at the aisle's east end", "estop"),
+    "e-stop, east": ("wallestop", 12900.0, -3400.0, -90.0, "on the east wall beside exit E, south of the ICP-MS "
+                     "station (round 21 V2: it stood on a post at x 11700, y -3000, where the station's MiR250 now "
+                     "turns; a post anywhere nearer the aisle's end stands in that MiR250's way in, the Meltio cell's "
+                     "forklift strip or the packaging station's B570 clear area)", "estop"),
     "e-stop, north": ("estop", 1800.0, 2700.0, 0.0, "on rack N behind the gap between the Shuttles", "estop"),
     "e-stop, hood": ("wallestop", 2110.0, -6350.0, 90.0, "on the fume hood's east side, by the south row's walkway",
                      "estop"),
@@ -252,7 +258,7 @@ def place_check() -> list:
     mine = []
     for key, kind, x, y, f in placed_all():
         sol, cl = rects(kind, x, y, f)
-        if sol is not None and key not in ("fume hood", "east end"):
+        if sol is not None and key not in ("fume hood", "ICP-MS hood"):
             mine.append((key, kind, sol, cl))
     out = []
     for key, kind, sol, cl in mine:
@@ -368,7 +374,7 @@ def water_check() -> dict:
         need = WALK_ADJ if cls == "strong" else WALK_10S
         ok = d <= need
         # PR #318: the hood's G1902, and the ICP-MS station's only for the ICP-MS hood (it comes with the station)
-        k318 = "east end" if hk in CONDITIONAL else "fume hood"
+        k318 = "ICP-MS hood" if hk in CONDITIONAL else "fume hood"
         d318 = walks[k318]
         ok318 = d318 <= need
         p318 = trace(fields[k318], x, y)
@@ -711,15 +717,15 @@ def props(kind, role=None) -> dict:
 
 def floor_parts() -> dict:
     """{name: (PolyData, material)}, world: every unit of WATER and item of ITEMS where it stands, turned to its face.
-    The hood's G1902 is safety_other's and isn't drawn again; the east end's is drawn here unless safety_other already
-    draws it (ICPMS_ON_FLOOR)."""
+    The hoods' G1902s are safety_other's and aren't drawn again (the ICP-MS hood's only goes in with the station:
+    ICPMS_ON_FLOOR); the east end's is drawn here."""
     from scene import T
     out: dict = {}
     cache: dict = {}
     entries = [(k, v[0], v[1], v[2], v[3], None) for k, v in WATER.items()]
     entries += [(k, v[0], v[1], v[2], v[3], v[5]) for k, v in ITEMS.items()]
     for key, kind, x, y, face, role in entries:
-        if key == "fume hood" or (key == "east end" and SO.ICPMS_ON_FLOOR):
+        if key in ("fume hood", "ICP-MS hood"):
             continue
         ck = (kind, role)
         if ck not in cache:
