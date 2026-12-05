@@ -234,7 +234,7 @@ def filler(kind, rng):
         a.extend(G.a1mini("spool_b"), T(0.66, 0.06, 0))
     elif kind == "cubxl":
         a.extend(G.cubxl(slot_rack=rng.random() < 0.5), T(0.03, 0.08, 0))
-        a.extend(so101_static((0.30, 0.85, 0), (0.18, 0.62, 0.15)))
+        a.extend(so101_static((0.90, 0.62, 0), (0.70, 0.58, 0.14)))
     elif kind == "chem":
         a.extend(G.balance(), T(0.06, 0.05, 0))
         a.extend(G.hotplate(), T(0.36, 0.06, 0))

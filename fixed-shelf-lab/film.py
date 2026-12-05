@@ -22,6 +22,10 @@ import overlay as O
 import world as W
 from geom import T, Rz, Asm
 
+if os.environ.get("FSL_REAL", "1") == "1":       # PR #318's real models in place of the boxes (real_assets.py)
+    import real_assets
+    real_assets.install()
+
 FPS = int(os.environ.get("FSL_FPS", "30"))
 SIZE = tuple(int(v) for v in os.environ.get("FSL_SIZE", "1920x1080").split("x"))
 
@@ -101,7 +105,8 @@ H_PICK = STAND_DECK - (G.TRUCK["fork0"] + 0.035)          # platform raise at wh
 HERO_LOCAL = dict(ot2=(0.04, 0.05, 0.0), a1=(0.80, 0.06, 0.0), bal=(0.82, 0.44, 0.0), so=(0.74, 0.40, 0.0),
                   bin=(0.68, 0.03, 0.0))
 RACK_IN_OT2 = (0.04 + 0.30, 0.05 + 0.14, 0.10)            # the vial rack's corner, hero-pallet coordinates
-RACK_IN_CUBXL = (0.03 + 0.091, 0.08 + 0.042, 0.058)       # where it goes on P2
+RACK_IN_CUBXL = ((0.03 + 0.075, 0.08 + 0.425, 0.08) if os.environ.get("FSL_REAL", "1") == "1"
+                 else (0.03 + 0.091, 0.08 + 0.042, 0.058))  # where it goes on P2 (the real CubXL's deck)
 PRINT_LOCAL = (0.96, 0.21, 0.087)                         # centre of the A1 mini's bed, hero coordinates
 SPOOL_LOCAL = (0.80 + 0.31, 0.06 + 0.12, 0.18)            # side spool origin, hero coordinates
 BIN_DROP = (0.73, 0.09, 0.03)
