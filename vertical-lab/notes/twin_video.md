@@ -1045,3 +1045,58 @@ On the runner (4 cores, 16 GB), 2026-11-27, with the first attempt's work alread
 - **The replay's 3-D track**: 20 jobs (16 at 1920 x 1080, 4 insets at 960 x 540), 4,068 frames from 3,384 renders (a render is reused while nothing in the lab changes), 54 min wall on three to four processes. Slower than it needs to be: it shared the cores with the other segments' encode, and one batch was restarted after the camera fix (`lab3d5.Lab3D5.view`).
 - **The encode**: the 31 pieces of the other ten segments on two workers alongside the 3-D renders, 28 min; then the replay's 11 pieces and the notes card on four workers, the join, the mix and the record, 6.6 min. 1194 s of video, 208 MB, x264 `medium` CRF 20, AAC 160 kb/s, -16.1 LUFS integrated.
 - **The upload**: 10 s.
+
+## Round 6's two-year cut (PR 512)
+
+Sterling, on [PR 512](https://github.com/vertical-cloud-lab/byu-vcl/pull/512) (2026-12-05): bring the cut's code to
+round 6 on this branch, with no upload and no number from tier 1's baseline rows on screen as a result, and build a
+test cut from those rows to prove the pipeline, every frame marked "baseline, not results". Run
+[47569742045](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47569742045).
+
+`claude/twin-round6` was merged in at `e0d2106` (`ad96ee9`). This branch is never merged back into it: tier 1b's plan
+runs only on twin tree `4dcbd5c`, and the video code lives under `twin/`.
+
+### Baseline rows, and what they allow
+
+While `out/twin6/like6.json`'s `basis.tier` is `"1"` (tier 1, folded as the baseline), round 6's rows are a baseline
+that tier 1b's replace. Everything keys on that one field:
+
+- `meta5.BASELINE`: the metadata is a preview (unlisted, `notifySubscribers=False`) and carries `baseline`. `meta5.write`
+  refuses a final cut, and `upload.py` refuses to publish metadata that has `baseline` set.
+- `cut5.BASELINE`: every encoded frame and every still carries a "BASELINE, NOT RESULTS · tier 1" pill (`cut5.mark`).
+  The contact sheet has a banner row, and `twoyears_script.md` a note at the top.
+- `exp_data` facts `routines.baseline`: the experiment chapter's line "these baseline runs leave it out" requires it,
+  so it can't be spoken over tier 1b's rows.
+- The labs chapter and the takeaway (`figs6_labs`) say "from tier 1's baseline, which tier 1b replaces" in the voice
+  and tag every card "tier 1 baseline, not results".
+
+When tier 1b's fold rewrites `like6.json` (its `basis` no longer tier 1), the same commands make the final cut. It is
+public and notifies subscribers (`meta5.notify()`); a preview stays unlisted and silent.
+
+### What changed for round 6
+
+| Request on PR 512 | What the cut does | Code |
+|---|---|---|
+| 1. Build with `TWIN_VIDEO_ROUND=6` | `data5` reads `used.items` and has no budget; `figs5_intro` reads `ATOM_MANUAL` from `twin.round6`; the replay's medians are lab-keyed; the HPC stream's capacity is round 6's | `1ee781b`, `8a55e69` |
+| 2. "What changed" | Round 6's card and chg1/chg2: money tracked, not limited; used equipment from real listings; crucible pools; the HPC stream at 64x; the Dec 4 changes, tagged "not in these baseline runs" while the rows are tier 1's | `figs5_intro.CHANGES`, `narration5_intro.json` |
+| 3. No money limit | `cut5 limits` (run by `cut5 check` from round 6) reads every string drawn and every line spoken for round 5's limit phrases: none in round 6 (311 frames, 2,389 strings, 72 lines). Under each campaign's plot the replay has one reason row per lab, the conventional lab included, from round 6's idle causes (notes 13.7) | `55e0d3a` |
+| 4. The prepared fixes on round 6's rows | EBSD at 70°, the why panel ("keeps spending ... Nothing tells it to stop") and the opening without a budget, seen on round 6: `out/twin6/video/checks/` | `09eb8d9` |
+| 5. Failures and the literature search | Two parts of the experiment chapter: the search before a new alloy family (about 4 weeks, 2 to 8, half a graduate student's time, the optimizer idle until it ends), and the atomizer's redo-or-stop routine (diagnosis right 80 % of the time; redo once with a new charge cup, or stop the lot; every other station redoes at once) | `exp_routines.Seeding`, `Failures`; `cdedcc0` |
+| 6. More shared than the atomizer | 26 station roles, and which bind (busiest quarter over 70 %); the decision-window sensitivity and the purchasing look-back as placeholders read from `like6.json` | `figs6_labs`, `99d81ac` |
+| 7. Floor space | PR 406 at `6246a38`: four labs, the vertical lab at 292 m² (3,145 sq ft) with the lockout board on the disconnect's panel (PR 410); 17 spoken figures checked against `layouts.json` | `a85b365` |
+| 8. PIP and DED | Two parts: copper's blown-powder deposit (the followed alloy at the gallery's example settings, 95.2 % dense, under the 98 % gate; four settings per new alloy) and PIP (the dent's profile, measured and fitted, then the curve; 494 MPa against the bars' 454; no elongation at break) | `exp_routines.DED`, `PIP`; `cdedcc0` |
+| 9. The replay seed | `like6.json`'s `replay.pick` (seed 6 on tier 1), checked against `like6.median_seed`; nothing typed | `data5.info` (the badge: `replay5.seed_badge`) |
+| 10. The uploader | A preview is unlisted and silent; the final cut public with `notifySubscribers=True`; privacy and notify come from the metadata | `853cb58` |
+
+Two fixes the test cut turned up (`16cfac7`):
+
+- With no money limit, tier 1's seed 6 says why each lab keeps spending on day 700, 16 s before the replay's end, and
+  its two closing lines ran 24 s into the labs chapter, pushing every line after them. Round 6 slows the days after
+  the why day so they have 52 s of video (`replay5.WHY_TAIL_S`). The clock still never jumps.
+- The docked network (`dag_anim.overlay`) was built in 1920 x 1080 pixels at every frame size: at 960 x 540 it was
+  twice its size and covered the seed badge, and the chapter's outro put it below the frame. Both now scale with the
+  frame; nothing changes at 1920 x 1080.
+
+The experiment chapter's four new parts carry `min_round: 6` in `narration_exp5.json`, so round 5's chapter is
+unchanged. Round 6's voice files are not committed while the rows are a baseline (`.gitignore`): tier 1b changes the
+numbers, and `experiments tts`, `figs5_intro tts`, `figs6_labs tts` and `cut5 tts` record them again in about 2 min.
