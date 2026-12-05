@@ -7,7 +7,7 @@
 //   node render.mjs recon     the reconstruction from the two-phone walk: recon_overview.png, recon_plan.png,
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
-//      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 8 fps).
+//      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 6 fps).
 //      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1,
 //      POP_SKIP_STILLS=1. RESUME=1 keeps frames already rendered into frames/ by a run that was cut short.
 import { chromium } from 'playwright-core';
@@ -109,8 +109,9 @@ if (doit('capture')) {
   const input = ['-y', '-loglevel', 'error', '-framerate', String(CAPTURE_FPS), '-i', path.join(dir, 'f%05d.png')];
   execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(ROOT, 'capture.mp4')]);
-  // GIF: 8 fps, 800 px wide, 96 colours, no dither keeps it near 8 MB (10 fps, 960 px, dithered was 18 MB)
-  execFileSync(FFMPEG, [...input, '-vf', 'fps=8,scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
+  // GIF: 6 fps, 720 px wide, 80 colours, no dither keeps it near 9 MB. Both phone views change all over in every frame, and
+  // since the room became textured (5 December) 8 fps at 800 px came to 15 MB (before that, 7 MB; 10 fps, 960 px, dithered, 18 MB)
+  execFileSync(FFMPEG, [...input, '-vf', 'fps=6,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=80:stats_mode=diff[p];'
     + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ROOT, 'capture.gif')]);
   console.log(`capture.mp4, capture.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
