@@ -884,6 +884,10 @@ def still_lab(sc, path):
     print("wrote", path)
 
 
+LAB_CASSETTE = True      # round 21 (V4, #518): lab_parts() draws the cassette (rack and lid) on its riser; mcell_route.py
+#                          turns it off and draws a cassette of its own, which its MiR250's arm takes through the window
+
+
 def lab_parts() -> dict:
     """The cell as it stands in the lab (setup_lab.build, VLAB_MCELL; notes/lab_r16.md), in the cell's frame:
     {name: (mesh, rgb, opacity)}, every part at rest and merged by colour and opacity to keep the lab's triangle count
@@ -915,11 +919,12 @@ def lab_parts() -> dict:
         put(m, (0.66, 0.67, 0.70), 1.0, T(hinge))
     m, dhinge = dryer_lid()
     put(m, SS, 1.0, T(dhinge))
-    rk_body, rk_rims, _ = C.rack()
-    put(rk_body, PRINTED, 1.0, T(RACK_AT))
-    put(rk_rims, PRINTED, 1.0, T(RACK_AT))
-    lid_m, _ = rack_lid_mesh()
-    put(lid_m, (0.93, 0.93, 0.95), 1.0, T(LID_REST + (0, 0, 8.0 - C.RACK_H + 12.0)) @ R((0, 0, 1), 90.0))
+    if LAB_CASSETTE:
+        rk_body, rk_rims, _ = C.rack()
+        put(rk_body, PRINTED, 1.0, T(RACK_AT))
+        put(rk_rims, PRINTED, 1.0, T(RACK_AT))
+        lid_m, _ = rack_lid_mesh()
+        put(lid_m, (0.93, 0.93, 0.95), 1.0, T(LID_REST + (0, 0, 8.0 - C.RACK_H + 12.0)) @ R((0, 0, 1), 90.0))
     base = T((0, 0, Z_ARM))                        # the arm parked, as the clip's robot.Robot draws it (q0=PARK)
     fk = ur_arm.fk("ur10e", np.radians(PARK))
     for link, lst in ur_arm.arm_meshes("ur10e").items():
