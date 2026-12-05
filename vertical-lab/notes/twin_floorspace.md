@@ -26,20 +26,54 @@ Sterling, on PR 406 (2026-12-01, a follow-up): the narrated text-free cut never 
 safety rules, so add a short clause to f7, check the timing, speak it again, mux the narrated cut again and upload it
 unlisted, with `_3i0YrG4JXQ` marked superseded ([the narration](#the-segment), [the cuts](#the-text-free-cuts)).
 
+Sterling, on PR 406 (2026-12-05): three leftovers from the 12-01 comments. Build the preview again with the current f7
+and upload it unlisted (or say it is retired), fix the PR's title (it said three labs), and list which uploads are
+current and which are superseded, with links ([below](#which-uploads-are-current)).
+
 **Everything here is a design layout, not a built lab.** The equipment is the 3-D lab's (PR 318's scene). The floor
 plans, their rules and their areas are ours.
 
-**Preview:** [XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8), **unlisted** (2:18, uploaded 2026-12-01
-from commit ac9aee6, with the safety rules' figures; `out/youtube.json`, key `floorspace/floorspace_preview.mp4`). The
-record is [`out/floorspace/floorspace_preview.json`](../out/floorspace/floorspace_preview.json) and the contact sheet
-[`out/floorspace/sheet.png`](../out/floorspace/sheet.png).
-- **The previews before it** had the figures without the safety rules (the vertical lab 29 % smaller):
-  [RCcNL1mthBE](https://www.youtube.com/watch?v=RCcNL1mthBE) (2:18, uploaded 2026-11-27 from f18dd48), and the first,
+**Preview:** [4eB_JigNl6Y](https://www.youtube.com/watch?v=4eB_JigNl6Y), **unlisted** (2:18, uploaded 2026-12-05 from commit 1188880, with the safety
+rules' figures, and f7 saying the areas include the rules; `out/youtube.json`, key `floorspace/floorspace_preview.mp4`).
+The record is [`out/floorspace/floorspace_preview.json`](../out/floorspace/floorspace_preview.json) and the contact
+sheet [`out/floorspace/sheet.png`](../out/floorspace/sheet.png). Its description links the current text-free cuts.
+- **The previews before it:** [XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8) (uploaded 2026-12-01 from ac9aee6) has the same picture
+  and figures, but the earlier f7. The two before that had the figures without the safety rules (the vertical lab 29 %
+  smaller): [RCcNL1mthBE](https://www.youtube.com/watch?v=RCcNL1mthBE) (2:18, uploaded 2026-11-27 from f18dd48), and the first,
   [RUXoZQPodyU](https://www.youtube.com/watch?v=RUXoZQPodyU) (1:58, from 0902898), which had the three layouts only.
 - **RUXoZQPodyU went up private,** and YouTube reads it as unlisted now. The upload token can't change or remove any
-  of them, and the new preview went up under RCcNL1mthBE's title; its description says it has the safety rules.
+  of them. The last three previews share one title; the commit in each description tells them apart.
 
 ![Contact sheet of the floor-space preview](../out/floorspace/sheet.png)
+
+## Which uploads are current
+
+As of 2026-12-05. All nine are unlisted and still up: the upload token can't edit or delete a video, so the superseded
+ones stay up until someone with the channel's full access removes them. `out/youtube.json` records each one, with its
+sha256 and commit; a superseded one has `superseded_by` and why, and a current one with a stale link in its
+description has `description_stale`.
+
+| Video | Cut | Uploaded, from | Status |
+|---|---|---|---|
+| [4eB_JigNl6Y](https://www.youtube.com/watch?v=4eB_JigNl6Y) | Preview, with the numbers on screen (2:18) | 2026-12-05, 1188880 | **Current** |
+| [XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8) | Preview | 2026-12-01, ac9aee6 | Superseded by 4eB_JigNl6Y: the earlier f7, with the same picture and figures |
+| [RCcNL1mthBE](https://www.youtube.com/watch?v=RCcNL1mthBE) | Preview | 2026-11-27, f18dd48 | Superseded: before the safety rules (29 %) |
+| [RUXoZQPodyU](https://www.youtube.com/watch?v=RUXoZQPodyU) | Preview (1:58) | 2026-11-27, 0902898 | Superseded: the three layouts only, with no capacity comparison |
+| [s4WpdMcxdis](https://www.youtube.com/watch?v=s4WpdMcxdis) | Text-free, narrated (2:09.6) | 2026-12-01, 5ec7f10 | **Current** |
+| [_3i0YrG4JXQ](https://www.youtube.com/watch?v=_3i0YrG4JXQ) | Text-free, narrated | 2026-12-01, ac9aee6 | Superseded by s4WpdMcxdis: the earlier f7, with the same picture |
+| [48jN5vFpz6w](https://www.youtube.com/watch?v=48jN5vFpz6w) | Text-free, narrated | 2026-11-30, f0d7171 | Superseded: before the safety rules |
+| [q-FbOyCOH5g](https://www.youtube.com/watch?v=q-FbOyCOH5g) | Text-free, silent (2:09.6) | 2026-12-01, ac9aee6 | **Current**: the same picture as s4WpdMcxdis |
+| [GzBlGIG0HOI](https://www.youtube.com/watch?v=GzBlGIG0HOI) | Text-free, silent | 2026-11-30, f0d7171 | Superseded: before the safety rules |
+
+**Stale links in the current videos' descriptions.** The upload token can't edit them:
+- **q-FbOyCOH5g** calls `_3i0YrG4JXQ` its narrated cut (now s4WpdMcxdis), and `XFzvSJ7Flh8` the version with the
+  numbers on screen (now 4eB_JigNl6Y).
+- **s4WpdMcxdis** also calls `XFzvSJ7Flh8` the version with the numbers on screen.
+- **4eB_JigNl6Y** links both current text-free cuts, so it is the one to share.
+
+Each stale link leads to a video with the same picture as the current one; only f7 differs. Fixing them, or hiding or
+removing the superseded uploads, needs the channel's full-control token: an `@claude-youtube` run (sgbaird only, each
+run approved) or YouTube Studio.
 
 ## The result
 
@@ -390,10 +424,12 @@ checks, and that every decimal and thousands number has its respelling).
     onnxruntime 1.32). Spoken with them, the old f7's text gets the committed recording's phonemes exactly, but its
     audio comes out 0.03 s longer, so a recording is reproducible only on the packages that made it. Only f7 was spoken
     again; the other ten recordings are the committed ones.
-  - **The preview** ([XFzvSJ7Flh8](https://www.youtube.com/watch?v=XFzvSJ7Flh8)) was built with the earlier f7 and
-    isn't uploaded again. Its captions name both rules, and `floorspace_preview.json` and `.srt` record that build.
-    Building it again now would speak the new f7 while the vertical lab's rules box, which lists the working space
-    behind each Shuttle and the 3.0 m aisle, is on screen (from f7's start to the cross-fade).
+  - **The preview** was built again with it on 2026-12-05 and uploaded as [4eB_JigNl6Y](https://www.youtube.com/watch?v=4eB_JigNl6Y), from 1188880
+    ([which uploads are current](#which-uploads-are-current)). f7 is spoken while the vertical lab's rules box, which
+    lists the working space behind each Shuttle and the 3.0 m aisle, is on screen (from f7's start to the cross-fade),
+    so the clause and the box agree. Nothing else changed: the code that draws the preview is ac9aee6's, and its 3-D
+    part was rendered again only because renders aren't kept between runs ([the cost](#the-text-free-cuts)). The
+    preview's subtitles and record (`floorspace_preview.srt`, `.json`) have the new f7 and its end, 1:21.18.
 
 **Heard back:** every line by faster-whisper small.en, 0.94 % word error over the script
 (`out/floorspace/narration/check.json`, 2026-12-01, with f7's clause; 1.02 % before it). f7, with the clause, and f11
@@ -401,9 +437,11 @@ are word-perfect, and f8's only miss is "27%" for "27 percent". This run's faste
 hears the other ten lines exactly as the run before did. The rest is as before: "Kardex" written "cardiac" (a word
 small.en doesn't know), "South, San Francisco", "100" for "a hundred". When the first preview was made, two lines were reworded after the first pass: "Now automate it
 on the same floor plan" came back as "now automated on the same floor plan", and "Emerald Cloud Lab's lab" read
-awkwardly. The encoded file's own audio, transcribed whole (the preview of 2026-12-01): 1.7 % word error
-(`out/floorspace/narration/encoded_check.json`), all of it spelling ("27%", "1,000" for "thousand", "100" for "a
-hundred", "cardex"). In the new line "And by capacity" starts 6.7 s in, so the second row is in by 7.6 s.
+awkwardly. The encoded file's own audio, transcribed whole (the preview of 2026-12-05, `4eB_JigNl6Y`, with f7's
+clause): 0.31 % word error (`out/floorspace/narration/encoded_check.json`). The only miss is "27%" for "27 percent",
+and f7 comes back word for word. The preview of 2026-12-01 came back at 1.7 %, all of it spelling ("27%", "1,000" for
+"thousand", "100" for "a hundred", "cardex"); this run's faster-whisper (1.2.1, ctranslate2 4.9.2) writes those three
+the way the script does. In the new line "And by capacity" starts 6.7 s in, so the second row is in by 7.6 s.
 
 **The track:** each line levelled to -19 dBFS RMS at its time, 48 kHz, then ffmpeg's `loudnorm` in two passes to -16
 LUFS and -1.5 dBTP. A single linear gain would have put the peaks over -1.5 dBTP, so `loudnorm` used its dynamic mode.
@@ -428,8 +466,9 @@ existing narration and one silent (he may narrate it himself), both uploaded unl
   `floorspace/floorspace_textfree.mp4`).
 - **Silent:** [q-FbOyCOH5g](https://www.youtube.com/watch?v=q-FbOyCOH5g), **unlisted** (the same picture and a silent
   track, from ac9aee6; key `floorspace/floorspace_textfree_silent.mp4`). Not uploaded again: its picture is the new
-  narrated cut's, stream for stream. Its description links the narrated cut it went up with, `_3i0YrG4JXQ`, which the
-  upload token can't change.
+  narrated cut's, stream for stream. Its description links the narrated cut it went up with, `_3i0YrG4JXQ`, and the
+  preview `XFzvSJ7Flh8`, both superseded now; the upload token can't change it
+  ([which uploads are current](#which-uploads-are-current)).
 - **The narrated cut before it,** [_3i0YrG4JXQ](https://www.youtube.com/watch?v=_3i0YrG4JXQ) (from ac9aee6), has the
   same picture and the safety rules' figures, but its f7 doesn't say the areas include the rules. It is marked
   superseded in `out/youtube.json` and is still up.
@@ -510,7 +549,11 @@ the bars.
 Again on 2026-12-01 for the safety rules: the same 6.4 min from nothing, then 3.1-3.2 min a worker from the cache and
 9.4-10.5 min for the renders. The frames before the vertical phase match the earlier cut's to the encoder's noise (at
 0:20 and 0:40, a mean difference of 1.4 levels and 0.04 % of pixels over 20, outside the label); at 1:15, where the
-vertical lab's floor moved, 2.3 % of pixels differ.
+vertical lab's floor moved, 2.3 % of pixels differ. Again on 2026-12-05, for the preview with f7's clause (Python
+3.12.16, VTK 9.6.2, cadquery 2.8.0): 6.4 min from nothing, 3.4-3.5 min a worker from the cache, 9.5-10.7 min for the
+renders, and 2.4 min for the cut. Test renders at 0:05 and 1:15, put through the same 4:2:0 encode, match the
+committed silent cut's 3-D to the encoder's noise (0.28 % and 0.10 % of pixels over 20, outside the labels), and the
+new contact sheet matches the 2026-12-01 one to a mean difference of 0.26 levels, with no pixel over 20.
 
 ## Rebuilding it
 

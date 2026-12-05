@@ -379,6 +379,18 @@
     "uploaded": "2026-12-01T12:50:16Z",
     "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
     "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "4eB_JigNl6Y",
+    "superseded_why": "built again with the current f7 (Sterling, PR 406, 2026-12-05), which says the areas have room for the safety rules, as the text-free cut s4WpdMcxdis does; the same picture"
+   },
+   {
+    "id": "4eB_JigNl6Y",
+    "sha256": "33102def67215f10618288f5c4980be516998eabc886a72bd83e8ca7dfedbd4b",
+    "bytes": 35264681,
+    "commit": "1188880",
+    "uploaded": "2026-12-05T18:07:29Z",
+    "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
+    "privacy": "unlisted",
     "notified_subscribers": false
    }
   ],
@@ -415,7 +427,8 @@
     "uploaded": "2026-12-01T13:24:08Z",
     "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "description_stale": "links XFzvSJ7Flh8 as the version with the numbers on screen; the current one is 4eB_JigNl6Y. The upload token can't edit descriptions"
    }
   ],
   "floorspace/floorspace_textfree_silent.mp4": [
@@ -439,7 +452,8 @@
     "uploaded": "2026-12-01T12:50:39Z",
     "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "description_stale": "links _3i0YrG4JXQ as its narrated cut and XFzvSJ7Flh8 as the version with the numbers on screen; the current ones are s4WpdMcxdis and 4eB_JigNl6Y. The upload token can't edit descriptions"
    }
   ],
   "instruments/cubxl_corrosion.mp4": [
