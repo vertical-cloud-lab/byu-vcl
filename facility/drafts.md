@@ -30,7 +30,8 @@ this as a planning inquiry, not a request for a tour or a proposal.
 
 1. Clear height at the first column line and at the eaves, column spacing, and the sprinkler system (ESFR or not).
 2. Electrical service: amps, voltage and phases, how many of those amps our space would get (we would need about
-   800 A at 480 V), and whether there is room on the site for a 480-400 V transformer.
+   800 A at 480 V, or 1,000-1,200 A if we add two larger atomizers), and whether there is room on the site for a
+   480-400 V transformer.
 3. Slab thickness and design load, and whether the landlord would allow a pit (about 3.5 m deep over a
    12 x 7.5 m area) or a raised roof over part of the building.
 4. Zoning, and whether the owner would accept a research lab that handles metal powders, argon and nitrogen. That
@@ -117,7 +118,8 @@ the following?
 
 - 20,000-40,000 ft², industrial or R&D zoning that allows hazardous materials;
 - 32-40 ft clear, or room to add a high bay of about 55 ft;
-- a heavy slab, three-phase power with room to grow (we expect about 600-800 A at 480 V), dock doors;
+- a heavy slab, three-phase power with room to grow (we expect about 600-800 A at 480 V, or 1,000-1,200 A with two
+  larger atomizers), dock doors;
 - outdoor space for bulk argon and nitrogen tanks;
 - ideally, an existing building that already ran process gases or hazardous materials.
 
@@ -218,7 +220,7 @@ south Salt Lake valley where an earlier tenant left process utilities in place. 
 - compressed-air lines, process chilled water or a cooling tower;
 - lab exhaust fans and make-up air units, or a roof rated to carry them;
 - a standby generator;
-- at least 800 A of 480 V service for our space.
+- at least 800 A of 480 V service for our space, and 1,000-1,200 A if we add two larger atomizers.
 
 Likely earlier tenants would be metal fabrication or laser-cutting shops, food or beverage plants, medical-device
 makers, electronics plants and labs. This is a planning inquiry for a lab like the one in [warehouse video link], not a
