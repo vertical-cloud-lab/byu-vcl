@@ -781,10 +781,9 @@ def spend_panel(t_h: float) -> Image.Image:
 
 
 # ============================================================================================ why each lab spends
-# Sterling's YouTube comments on round 5's cut (Ty6njW-GF74, 11:32 and 11:54, and the Dec 4 meeting): watching the
-# long flat, nobody could tell whether the automated lab stopped because its money ran out or because it had met its
-# aims, nor why the conventional lab kept spending. From the "why" mark a panel says it for each lab, from the run's
-# own records (data5.Replay5.money_status), and the narration's line there says the same (cut5.facts: why_*).
+# Sterling's YouTube comments on round 5's cut (Ty6njW-GF74, 11:32 and 11:54; issue 425): say why each lab stops or
+# keeps spending, and total cost shouldn't have been limited. From the "why" mark a panel says it for each lab, from
+# the run's own records (data5.Replay5.money_status), and the narration's line there says the same (cut5.why_facts).
 WHY_S = 32.0                    # seconds the panel stays up
 WHY_BOX = (452, 664, 900, 186)  # x, y, w, h: the bottom of the lab's picture, clear of the panels
 WAIT_WORDS = {"queue": "busy stations", "stock": "stock", "immersion": "immersions", "decision": "people's decisions",
