@@ -32,6 +32,11 @@ cut) and keeps its points. Its parts, each a module of its own that another cut 
     corrosion     copper: the one-hour screen and the 30-day immersion with its interim readings   exp_corrosion.py
     outro         both networks at once, then collapsed to the icons the replay lights             dag_anim (its tail)
 
+From round 6 four more parts come from exp_routines.py: ``seeding`` (the literature search before a new alloy
+family) before composition, ``failures`` (the atomizer's redo-or-stop routine) after atomize, ``ded`` (copper's
+deposit) after print, and ``pip`` (PIP's stress-strain curve from an indent) after sem. Their lines in
+narration_exp5.json carry ``min_round: 6``, so round 5's chapter is unchanged.
+
 ``Chapter()`` is the whole thing behind the interface the cut uses for the old one (``intro_frame(t)``, ``DURATION``,
 ``captions``), plus ``marks`` for the narration. To drop it into a cut: give compose.segments() ``Chapter().frame`` and
 its duration in place of the Dag's, add its marks to narration.marks(), and move the lines of narration_exp.json into
@@ -72,9 +77,16 @@ PARTS = [("intro", "experiments", "Intro"), ("composition", "exp_composition", "
          ("scheil", "exp_scheil", "Scheil"), ("am", "exp_am", "AMModule"), ("atomize", "exp_atomize", "Atomize"),
          ("print", "exp_print", "Print"), ("sem", "exp_sem", "SEM"), ("mech", "exp_mech", "Mech"),
          ("corrosion", "exp_corrosion", "Corrosion"), ("outro", "experiments", "Outro")]
+if D.ROUND >= 6:     # round 6: round 6b's two routines, and the two steps PR 403's chapter had no part for (exp_routines)
+    PARTS = [("intro", "experiments", "Intro"), ("seeding", "exp_routines", "Seeding"),
+             ("composition", "exp_composition", "Composition"), ("scheil", "exp_scheil", "Scheil"),
+             ("am", "exp_am", "AMModule"), ("atomize", "exp_atomize", "Atomize"),
+             ("failures", "exp_routines", "Failures"), ("print", "exp_print", "Print"), ("ded", "exp_routines", "DED"),
+             ("sem", "exp_sem", "SEM"), ("pip", "exp_routines", "PIP"), ("mech", "exp_mech", "Mech"),
+             ("corrosion", "exp_corrosion", "Corrosion"), ("outro", "experiments", "Outro")]
 ONLY = [k for k in os.environ.get("TWIN_EXP_PARTS", "").split(",") if k]     # a subset, while segments are being written
 # how the voice says what the lines of this chapter add (narration.SAY / IPA are the cut's and stay as they are)
-SAY_MORE = {"EBSD": "E B S D", "UTS": "U T S", "micrometres": "micrometers"}
+SAY_MORE = {"EBSD": "E B S D", "UTS": "U T S", "micrometres": "micrometers", "PIP": "P I P", "millimetre": "millimeter"}
 # "a Scheil": a lone article before a respelled word is read as the letter ("ay Scheil"); "AM" as letters came
 # out "uh em" after "the" (both found by reading the phonemes back)
 IPA_MORE = {"a Scheil": "ɐ ʃˈaɪl", "Scheil": "ʃˈaɪl", "AM": "ˌeɪ ˈɛm"}
@@ -387,6 +399,11 @@ CONDITIONS = {
     "profile_illustrative": lambda F: F["heat"]["kind"] == "direct age" and not F["heat"]["modelled"],
     "footage": lambda F: F["footage"]["kind"] == "footage",                   # an aluminium clip, not only the photo
     "ebsd_setup": lambda F: F["al"]["ebsd"].get("setup") is not None,         # the run booked EBSD as its own setup
+    # round 6 (narration lines with min_round 6): round 6b's routines in the replayed run, and whether its rows are
+    # tier 1's baseline (like6.json's basis), the only case in which "these baseline runs leave it out" is true
+    "seeding_on": lambda F: bool(F["routines"]["seeding_on"]),
+    "failures_on": lambda F: bool(F["routines"]["failures_on"]),
+    "baseline": lambda F: bool(F["routines"].get("baseline")),
 }
 
 
@@ -411,8 +428,9 @@ def script(write: bool = True) -> list:
     F = dict(X.load_facts())
     F["footage"] = EA.al_words()
     src = json.loads(TEMPLATE5.read_text())
+    lines = [ln for ln in src["lines"] if D.ROUND >= int(ln.get("min_round", 5))]    # a line for later rounds only
     out, seen = [], set()
-    for ln in src["lines"]:
+    for ln in lines:
         if "if" in ln and not CONDITIONS[ln["if"]](F):
             continue
         if "unless" in ln and CONDITIONS[ln["unless"]](F):
@@ -438,12 +456,12 @@ def script(write: bool = True) -> list:
         text = pat.sub(fill, ln["text"])
         for tok, path, f_ in ln.get("nums", []):               # counts said as words: [the word, its fact, format]
             nums.append([pat.sub(lambda m: str(_lookup(m.group(1), F)), tok), path, f_])
-        row = {k: v for k, v in ln.items() if k not in ("if", "unless", "require", "text", "nums")}
+        row = {k: v for k, v in ln.items() if k not in ("if", "unless", "require", "text", "nums", "min_round")}
         row["text"] = text
         if nums:
             row["nums"] = nums
         out.append(row)
-    want = {ln["id"] for ln in src["lines"]}
+    want = {ln["id"] for ln in lines}
     if want - seen:
         raise SystemExit(f"narration_exp5.json: no wording of {sorted(want - seen)} is on for round {D.ROUND}")
     if write:

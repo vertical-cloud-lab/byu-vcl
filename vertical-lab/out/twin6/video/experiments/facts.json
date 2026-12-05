@@ -382,7 +382,8 @@
    "cooling_K_s": 10800.0,
    "gate_pct": 98.0,
    "crack_gate": 0.1,
-   "beta_gate_pct": 25.0
+   "beta_gate_pct": 25.0,
+   "small_settings": 4
   }
  },
  "sim_kinds": {
@@ -582,6 +583,7 @@
     "seed_until_d": null
    }
   },
+  "baseline": true,
   "source": "twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 switches are on"
  }
 }

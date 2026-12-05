@@ -29,6 +29,27 @@
    "text": "Here is each step itself, for one alloy from each campaign: the experiment, and the data it makes. Everything is simulated by the twin, unless a label says otherwise."
   },
   {
+   "id": "see1",
+   "mark": "seeding.search",
+   "offset": 0.2,
+   "src": "exp_routines.Seeding: the search's bar and spread (twin/round6b.py SEED: a stand-in, median 4 weeks, half a graduate student's time, booked as labour; the Dec 4 notes)",
+   "text": "A campaign on a new alloy family now starts by reading: a literature search, about 4 weeks of half a graduate student's time, before its first experiment.",
+   "nums": [
+    [
+     "4",
+     "routines.seed_weeks",
+     ".0f"
+    ]
+   ]
+  },
+  {
+   "id": "see2",
+   "mark": "seeding.wait",
+   "offset": 0.3,
+   "src": "exp_routines.Seeding: 'While it runs' (round6b.SeedGate) and the panel 'Not in these baseline runs' (the replayed row's Dec 4 switches are off: tier 1)",
+   "text": "Until it ends, the optimizer proposes nothing, while the rest of the lab carries on. These baseline runs leave the search out."
+  },
+  {
    "id": "comp1",
    "mark": "composition.al",
    "offset": 0.3,
@@ -161,6 +182,34 @@
    ]
   },
   {
+   "id": "fai1",
+   "mark": "failures.fail",
+   "offset": 0.2,
+   "src": "exp_routines.Failures: the flowchart's first two boxes (twin/round6b.py FAIL: diag_acc, digital-alloy-lab issue 274's assumption)",
+   "text": "When an atomizer run fails, its camera and the weighed collection cup show it, and the lab reads the cause: right 80 percent of the time, by assumption.",
+   "nums": [
+    [
+     "80",
+     "routines.diag_pct",
+     "d"
+    ]
+   ]
+  },
+  {
+   "id": "fai2",
+   "mark": "failures.redo",
+   "offset": 0.3,
+   "src": "exp_routines.Failures: redo once (FAIL['redo'], a new charge cup) or stop the lot (its other cups not poured; Campaign6b._do_powder)",
+   "text": "Read as chance, the run is redone once, with a new charge cup. Read as its inputs, or failed twice, the lot stops, and the optimizer starts another experiment."
+  },
+  {
+   "id": "fai3",
+   "mark": "failures.run",
+   "offset": 0.4,
+   "src": "exp_routines.Failures: the panel 'Not in these baseline runs' (the replayed row's Dec 4 switches are off: tier 1)",
+   "text": "These baseline runs leave this routine out."
+  },
+  {
    "id": "prt1",
    "mark": "print.build",
    "offset": 0.5,
@@ -192,6 +241,46 @@
      "nine",
      "al.n_cubes",
      "d"
+    ]
+   ]
+  },
+  {
+   "id": "ded1",
+   "mark": "ded.build",
+   "offset": 0.2,
+   "src": "exp_routines.DED: the schematic (illustrative), PR 403's missing DED node",
+   "text": "Copper is deposited, not printed: a laser melts metal powder blown into its focus, track on track."
+  },
+  {
+   "id": "ded2",
+   "mark": "ded.checks",
+   "offset": 0.2,
+   "src": "exp_routines.DED: the checks (policies.Base.ded_params: four settings; the large-deposit gate in policies: relative density at least 0.98, cracks under 0.3, and for the cost-aware policies under 0.1 with beta-prime under 0.25)",
+   "text": "Each new alloy gets small deposits at four settings. A larger block waits for one at least 98 percent dense and nearly crack-free.",
+   "nums": [
+    [
+     "98",
+     "cu.ded.gate_pct",
+     ".0f"
+    ],
+    [
+     "four",
+     "cu.ded.small_settings",
+     "d"
+    ]
+   ]
+  },
+  {
+   "id": "ded3",
+   "mark": "ded.read",
+   "offset": 0.2,
+   "src": "exp_routines.DED: the reading at micro.CU_PROC (the instrument gallery's example settings; truth_cu.CuTruth.deposit, measured as Campaign._psample does)",
+   "text": "These are example settings, not the campaign's: at them, this deposit is 95.2 percent dense.",
+   "nums": [
+    [
+     "95.2",
+     "cu.ded.density_pct",
+     ".1f"
     ]
    ]
   },
@@ -236,6 +325,46 @@
    "offset": 0.6,
    "src": "exp_sem: the four badges (policies2.powder_feat, campaign._soundness, policies2.section_out; EDS: measured, not an input)",
    "text": "The network uses three of them: satellites on the powder, the section's pores and cracks, and the grain size. EDS only checks the composition."
+  },
+  {
+   "id": "pip1",
+   "mark": "pip.press",
+   "offset": 0.2,
+   "src": "exp_routines.PIP: the schematic (illustrative; twin/instruments/pip.py: a 1 mm WC-Co ball), PR 403's missing PIP node",
+   "text": "PIP presses a 1 millimetre ball into the polished part, then profiles the dent it leaves.",
+   "nums": [
+    [
+     "1",
+     "al.pip.ball_mm",
+     ".0f"
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "mark": "pip.fit",
+   "offset": 0.2,
+   "src": "exp_routines.PIP: the dent's profile, measured and fitted, then the curve (pip.invert, pip.outputs_of; full fidelity, three indents)",
+   "text": "A model of the test is fitted to that profile. The law it finds is a stress-strain curve, with no bars machined."
+  },
+  {
+   "id": "pip3",
+   "mark": "pip.read",
+   "offset": 0.2,
+   "src": "exp_routines.PIP: the read-outs (the mean of three indents) beside the bars' yield (exp_mech's tensile test, mean of three bars)",
+   "text": "Here it reads a yield of 494 megapascals, against 454 from the bars. It can't see fracture, so it gives no elongation at break.",
+   "nums": [
+    [
+     "494",
+     "al.pip.ys_MPa",
+     ".0f"
+    ],
+    [
+     "454",
+     "al.tensile.ys_MPa",
+     ".0f"
+    ]
+   ]
   },
   {
    "id": "mec1",

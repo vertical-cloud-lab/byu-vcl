@@ -733,6 +733,15 @@ def facts() -> dict:
     return out
 
 
+def _baseline6() -> bool:
+    """like<R>.json's basis is tier 1's: the rows are a baseline that tier 1b's replace."""
+    try:
+        b = json.loads((D.RES / f"like{D.ROUND}.json").read_text()).get("basis") or {}
+    except (OSError, ValueError):
+        return False
+    return str(b.get("tier")) == "1"
+
+
 def _facts6(al: "Alloy", cu: "Alloy", out: dict) -> None:
     """Round 6: what the chapter's added parts show (twin/video/exp_routines.py). PIP on both alloys' parts (the
     same part the bars come from), copper's deposit at the example settings, and the robots' routines of round 6b
@@ -752,7 +761,8 @@ def _facts6(al: "Alloy", cu: "Alloy", out: dict) -> None:
                             beta_prime_pct=_r(100 * pc["beta_prime"], 0), dilution_pct=_r(100 * pc["dilution"], 0),
                             catchment_pct=_r(100 * pc["catchment"], 0), grain_um=_r(pc["grain_um"], 0),
                             cooling_K_s=_r(pc["cooling_K_s"], -2),
-                            gate_pct=98.0, crack_gate=0.1, beta_gate_pct=25.0)   # policies.go_large
+                            gate_pct=98.0, crack_gate=0.1, beta_gate_pct=25.0,   # policies.go_large
+                            small_settings=4)            # policies.Base.ded_params: the base and three perturbations
     sd = R6B.SEED
     lo, hi = (sd["weeks"] * math.exp(z * sd["sigma"]) for z in (-2.0, 2.0))
     fl = (rep.get("failures") or {}).get("atomizer") or {}
@@ -770,7 +780,7 @@ def _facts6(al: "Alloy", cu: "Alloy", out: dict) -> None:
         chance_pct=round(100 * R6B.P_CHANCE), floor_process_pct=round(100 * R6B.FLOOR["process"]),
         floor_instrument_pct=round(100 * R6B.FLOOR["instrument"]),
         seed_weeks=float(sd["weeks"]), seed_lo_weeks=round(lo), seed_hi_weeks=round(hi),
-        seed_hours_week=float(sd["hours_per_week"]), run=run,
+        seed_hours_week=float(sd["hours_per_week"]), run=run, baseline=_baseline6(),
         source="twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 "
                "switches are on")
 
@@ -922,7 +932,8 @@ def stale(d: dict) -> bool:
     """A facts.json written before facts() gained a number the chapter needs (the EBSD tilt, Dec 4 2026): computed
     again rather than read, so an older round's file can't crash a segment or leave a line unfilled."""
     return (d.get("al", {}).get("ebsd", {}).get("tilt_deg") is None
-            or (D.ROUND >= 6 and "routines" not in d))          # round 6's added parts (Dec 5 2026)
+            or (D.ROUND >= 6 and "baseline" not in d.get("routines", {}))     # round 6's added parts (Dec 5 2026)
+            or (D.ROUND >= 6 and "small_settings" not in d.get("cu", {}).get("ded", {})))
 
 
 def load_facts() -> dict:

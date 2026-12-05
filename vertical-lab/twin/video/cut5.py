@@ -769,9 +769,26 @@ def sheet_moments(rec: dict) -> list:
     at("title", 0.5, "title")
     at("simulated", 0.75, "the search spaces")
     at("changes", 0.8, "what changed")
-    for fr_, lab in ((0.12, "composition"), (0.25, "Scheil"), (0.36, "AM module"), (0.46, "atomizing"),
-                     (0.66, "SEM"), (0.78, "heat treatment, tensile"), (0.9, "corrosion")):
-        at("experiments", fr_, f"experiments: {lab}")
+    parts = None
+    if D.ROUND >= 6 and "experiments" in seg0:            # the chapter's own parts (round 6 added four: exp_routines)
+        try:
+            from . import experiments as EXP
+            parts = {p["name"]: p for p in EXP.plan()}
+        except Exception:                                   # noqa: BLE001
+            parts = None
+    if parts:
+        for k, fr_, lab in (("seeding", 0.85, "the literature search"), ("composition", 0.5, "composition"),
+                            ("scheil", 0.6, "Scheil"), ("atomize", 0.6, "atomizing"),
+                            ("failures", 0.85, "a failed run: redo or stop"), ("ded", 0.8, "copper's deposit (DED)"),
+                            ("sem", 0.7, "SEM, EBSD at 70 degrees"), ("pip", 0.75, "PIP"),
+                            ("mech", 0.8, "heat treatment, tensile"), ("corrosion", 0.9, "corrosion")):
+            if k in parts:
+                out.append((seg0["experiments"][0] + parts[k]["start_s"] + fr_ * parts[k]["seconds"],
+                            f"experiments: {lab}"))
+    else:
+        for fr_, lab in ((0.12, "composition"), (0.25, "Scheil"), (0.36, "AM module"), (0.46, "atomizing"),
+                         (0.66, "SEM"), (0.78, "heat treatment, tensile"), (0.9, "corrosion")):
+            at("experiments", fr_, f"experiments: {lab}")
     at("counters", 0.6, "counters")
     at("atomizer", 0.8, "atomizer: design targets")
     r0 = seg0["replay"][0]
