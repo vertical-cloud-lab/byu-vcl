@@ -1,0 +1,50 @@
+{
+ "repo": "byu-vcl/vertical-lab-renders",
+ "repo_type": "dataset",
+ "private": true,
+ "note": "Round 21's renders by run v4 (byu-vcl #518 for v4): each file kept in the Hugging Face dataset at path, with its sha256. Fetch with HF_TOKEN: python3 keep_r21.py get v4 NAME",
+ "files": {
+  "alloy_prep.mp4": {
+   "path": "r21/v4/alloy_prep.mp4",
+   "sha256": "a3fbb5f576eb26434c563a2d26078a204044890bd84d156a99e746ddde50f5bf",
+   "bytes": 3076693,
+   "frames": 198,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 13.2,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:01Z"
+  },
+  "waste_clip.mp4": {
+   "path": "r21/v4/waste_clip.mp4",
+   "sha256": "c9b5419487446b5fa82e5002cdf46bd42d4ea46e82c5a60d3a7f7a9480c0dce6",
+   "bytes": 2251355,
+   "frames": 165,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 11.0,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:03Z"
+  },
+  "alloy_atomize.mp4": {
+   "path": "r21/v4/alloy_atomize.mp4",
+   "sha256": "e07d1f90e3a82a588a91079f40c3f8e0bc219e4a4064065313da3c12cbdbac2f",
+   "bytes": 1406829,
+   "frames": 135,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 9.0,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:05Z"
+  }
+ }
+}
