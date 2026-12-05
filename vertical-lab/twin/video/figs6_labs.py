@@ -638,7 +638,7 @@ def _p_money(d, t):
     M = n["money"]
     _title(d, "Money, tracked and not limited",
            "Each lab's cumulative spending by category, BOFN, both stocked (the medians over seeds, each quarter). "
-           "There is no budget line: nothing tells a lab to stop.")
+           "Nothing caps the spending, and nothing tells a lab to stop.")
     keys = [k for k, _ in CAT]
     for j, lab in enumerate(("auto", "conv")):
         kk = K(t, "mon1") if lab == "auto" else K(t, "mon1", "The conventional lab")

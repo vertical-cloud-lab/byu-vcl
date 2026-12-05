@@ -1100,7 +1100,7 @@ Two fixes the test cut turned up (`16cfac7`):
   twice its size and covered the seed badge, and the chapter's outro put it below the frame. Both now scale with the
   frame; nothing changes at 1920 x 1080.
 
-Five more from building it at 960 x 540 (`fca918c` and after):
+Six more from building it at 960 x 540 (`fca918c` and after):
 
 - Floor space draws its frames at 1920 x 1080 at any cut size, and the encoder read each one as four 960 x 540
   frames: 3,600 frames per 30 s piece instead of 900, and the segment ran fast. The cut now fits every segment's
@@ -1116,6 +1116,9 @@ Five more from building it at 960 x 540 (`fca918c` and after):
 - The counters card's money plot kept round 5's tick step, chosen for its $360k limit. With round 6's spending
   running to $3M it labelled every $100k: thirty labels in a solid column. The step now grows with the axis ($500k
   here), and round 5's is unchanged.
+- `cut5 limits` reads each drawn string on its own. At 960 x 540 the money card's "There is no budget line" wrapped
+  after "no", and the check flagged "budget line" as a limit; at 1920 x 1080 it had passed. The card now says
+  "Nothing caps the spending", and the check counts a "no" at the end of the line drawn just before.
 
 The experiment chapter's four new parts carry `min_round: 6` in `narration_exp5.json`, so round 5's chapter is
 unchanged. Round 6's voice files are not committed while the rows are a baseline (`.gitignore`): tier 1b changes the

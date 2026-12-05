@@ -742,11 +742,16 @@ LIMIT_WORDS = [re.compile(p_, re.I) for p_ in (
     r"held for the partners", r"stops? (starting )?[\w ]*(for|because of) (its )?money")]
 
 
-def limit_hits(text: str) -> list:
-    """The limit phrases in a text. 'budget' passes only as 'no budget' or 'not a budget'."""
+def limit_hits(text: str, before: str = "") -> list:
+    """The limit phrases in a text. 'budget' passes only as 'no budget' or 'not a budget'. `before` is the string drawn
+    just ahead of it, so that a 'no' wrapped onto the line above still counts: at 960 x 540 'There is no' and 'budget
+    line' fell on two lines, and the check read the second alone."""
     hits = [p_.pattern for p_ in LIMIT_WORDS if p_.search(text)]
     for m in re.finditer(r"budget", text, re.I):
-        if not re.search(r"\b(no|not an?|not as an?)\s*$", text[max(0, m.start() - 10):m.start()], re.I):
+        head = text[max(0, m.start() - 10):m.start()]
+        if not head.strip():
+            head = before[-12:] + " "
+        if not re.search(r"\b(no|not an?|not as an?)\s*$", head, re.I):
             hits.append("budget")
     return hits
 
@@ -762,9 +767,10 @@ def check_limits(step: float = 3.0) -> dict:
 
     def spy(self, xy, text, *a, **k):
         if isinstance(text, str) and text.strip():
-            seen.setdefault(text, where[0])
+            seen.setdefault(text, (where[0], last[0]))
+            last[0] = text
         return orig(self, xy, text, *a, **k)
-    where = ["?"]
+    where, last = ["?"], [""]
     env = os.environ.get("TWIN_VIDEO_NO3D")
     os.environ["TWIN_VIDEO_NO3D"] = "1"
     ImageDraw.ImageDraw.text = spy
@@ -775,9 +781,10 @@ def check_limits(step: float = 3.0) -> dict:
             for cp in sg["caps"]() or []:
                 for x in (cp.values() if isinstance(cp, dict) else cp if isinstance(cp, (list, tuple)) else [cp]):
                     if isinstance(x, str) and x.strip():
-                        seen.setdefault(x, sg["name"] + " (caption)")
+                        seen.setdefault(x, (sg["name"] + " (caption)", ""))
             t = 0.05
             while t < sg["dur"]:
+                last[0] = ""
                 try:
                     sg["fn"](t)
                     n += 1
@@ -791,7 +798,7 @@ def check_limits(step: float = 3.0) -> dict:
         else:
             os.environ["TWIN_VIDEO_NO3D"] = env
     spoken = meta5._lines()
-    bad = [(w, txt, limit_hits(txt)) for txt, w in seen.items() if limit_hits(txt)]
+    bad = [(w, txt, limit_hits(txt, prev)) for txt, (w, prev) in seen.items() if limit_hits(txt, prev)]
     bad += [("spoken " + i, txt, limit_hits(txt)) for i, txt in spoken.items() if limit_hits(txt)]
     if bad:
         raise SystemExit("round 6 has no money limit, but the cut still says one:\n" +
