@@ -187,11 +187,18 @@ def test_grid():
     for name, cfgs in B6.EXPERIMENTS.items():
         for c in cfgs:
             groups.setdefault((name, B6.group_key(c)), []).append(c["seed"])
-    assert all(sorted(s) == list(range(16)) for s in groups.values())         # 16 seeds for every arm
+    # 16 seeds for every arm; the decade run's 12 (round 6c, 2026-12-05: Sterling's "at least 12")
+    assert all(sorted(s) == list(range(B6.FLOOR if name.startswith("decade") else 16))
+               for (name, _), s in groups.items())
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three
+        if name.startswith("decade"):
+            continue
         pols = {c["policy"] for c in B6.EXPERIMENTS[name]}
         assert pols == {"fast", "bofn3", "pkgfn3"}, name
-    assert len(B6.EXPERIMENTS["arms"]) == 4 * 3 * 16
+    assert {c["policy"] for n in B6.EXPERIMENTS if n.startswith("decade") for c in B6.EXPERIMENTS[n]} == \
+        {"fast", "bofn3", "pkgfn3"}                                          # the decade run, split three ways
+    assert len(B6.EXPERIMENTS["arms_pre"]) == 4 * 3 * 16                     # tier 1: both stock rules
+    assert len(B6.EXPERIMENTS["arms"]) == 2 * 3 * 16                         # round 6c: generous stock only
     assert set(B6.TIERS) == set(B6.EXPERIMENTS)
     other = next(sc for sc in B6.HPC_SCALES if sc != B6.HPC_SCALE)
     c = _cfg6("vertical", "parallel", "fast", "reorder", 3, decisions="slow", late=240, hpc=other)
@@ -353,8 +360,8 @@ def test_timings_use_measured_variant_ratios():
     lean, wait = (9000 - s) / (7000 - s), (4000 - s) / (7000 - s)
     assert tm["r6_vertical_parallel_bofn3_lean"]["how"].startswith("measured")
     assert math.isclose(tm["r6_vertical_parallel_pkgfn3_lean"]["seconds_2y"], (8000 - s) * lean + s, abs_tol=0.1)
-    assert math.isclose(tm["r6_vertical_parallel_pkgfn3_lean_dec-slow"]["seconds_2y"], (8000 - s) * lean + s,
-                        abs_tol=0.1)
+    # (a lean-stock sensitivity, such as slow decisions with lean stock, left the grid with round 6c's generous
+    # stock; tier 1's lean arms above are still priced this way)
     assert math.isclose(tm["r6_vertical_wait_pkgfn3_reorder"]["seconds_2y"], (8000 - s) * wait + s, abs_tol=0.1)
     assert "round 5's" in tm["r6_vertical_external_pkgfn3_reorder"]["how"]          # not measured: round 5's ratio
     assert math.isclose(tm["r6_vertical_parallel_pkgfn3_reorder_hpc16"]["seconds_2y"], 8000 - 0.05 * 48 * B6.DAYS,

@@ -63,18 +63,22 @@ def test_arms_pre_is_tier1():
 
 
 def test_timings_cover_dec4_groups():
-    tm = B6.timings(groups={"r6_vertical_parallel_fast_reorder": dict(full=dict(seconds=100.0, scale=64))},
+    """A group with the Dec 4 notes is priced as the same group without them, times the notes' measured factor, on
+    the work and not the HPC stream. Since round 6c (2026-12-05) every such group is round 6c's (``r6c_``, generous
+    stock), priced from its tier 1 group (``r6_``, reorder)."""
+    g, g0 = "r6c_vertical_parallel_fast_generous", "r6_vertical_parallel_fast_reorder"
+    tm = B6.timings(groups={g0: dict(full=dict(seconds=100.0, scale=64))},
                     k={"fast": {"vertical": 0.0}}, dec4f={"fast": {"vertical": 1.5}})
-    assert tm["r6_vertical_parallel_fast_reorder"]["seconds_2y"] == 100.0
-    assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == 150.0
+    assert tm[g0]["seconds_2y"] == 100.0
+    assert tm[g]["seconds_2y"] == 150.0
     # the factor applies to the work, not to the HPC stream (here 64 x 730 x 0.001 = 46.72 s of the 100)
-    tm = B6.timings(groups={"r6_vertical_parallel_fast_reorder": dict(full=dict(seconds=100.0, scale=64))},
+    tm = B6.timings(groups={g0: dict(full=dict(seconds=100.0, scale=64))},
                     k={"fast": {"vertical": 0.001}}, dec4f={"fast": {"vertical": 1.5}})
-    assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == pytest.approx((100.0 - 46.72) * 1.5 + 46.72,
-                                                                                   abs=0.06)
-    tm = B6.timings(groups={"r6_vertical_parallel_fast_reorder": dict(full=dict(seconds=100.0, scale=64))},
+    assert tm[g]["seconds_2y"] == pytest.approx((100.0 - 46.72) * 1.5 + 46.72, abs=0.06)
+    tm = B6.timings(groups={g0: dict(full=dict(seconds=100.0, scale=64))},
                     k={"fast": {"vertical": 0.0}}, dec4f={})
-    assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == 100.0
+    assert tm[g]["seconds_2y"] == 100.0
+    assert tm[g]["seconds"] == pytest.approx(100.0 * B6.DAYS6C / B6.DAYS, abs=0.1)     # five years: by days
 
 
 # ------------------------------------------------------------------------------------------------- the pieces
