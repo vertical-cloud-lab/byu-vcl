@@ -603,10 +603,11 @@ and round 20's ([the same file](https://github.com/vertical-cloud-lab/byu-vcl/bl
 The totals are from its bill once round 18 had priced every line
 ([`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/README.md#for-handoffsmd),
 [`out/pricing_r18.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/out/pricing_r18.json)), in cash, with staff time
-priced beside them. Round 20 priced the gallery glazing for the one rack bay of glass it fills and its staff door,
-$5,125 ($3,690-6,560) rather than $11,000 for 175 ft², so the whole batch is $5,875 lower than round 18's $620,919; the
-items only the VLM needs and the yearly figures don't change. They are its docs' own estimates, not quotes. Round 18's prices for Kardex's two integration lines,
-the lockable main switch and the fire alarm's input, are estimates from comparable work until Kardex quotes them.
+priced beside them. They are its docs' own estimates, not quotes. Round 20 priced the gallery glazing for the one rack
+bay of glass it fills and its staff door, $5,125 ($3,690-6,560) rather than $11,000 for 175 ft², so the whole batch is
+$5,875 lower than round 18's $620,919; the items only the VLM needs and the yearly figures don't change. Round 18's
+prices for Kardex's two integration lines, the lockable main switch and the fire alarm's input, are estimates from
+comparable work until Kardex quotes them.
 The 292 m² began as the hand-off's arithmetic from PR 406's own rules (PR 406's 600 mm behind the Shuttles becomes
 1,054 mm). PR 406 took that hand-off on 2026-12-01: its `layouts.json` now gives 292.23 m² for the vertical lab, 397.61
 m² for the conventional lab and 398.55 m² for the layout for robots
