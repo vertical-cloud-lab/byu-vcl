@@ -1,0 +1,162 @@
+{
+ "buildings": {
+  "3k": {
+   "building_ft": [
+    74.0,
+    41.0
+   ],
+   "building_ft2": 3034,
+   "lab_bbox_m": [
+    21.4,
+    10.3
+   ],
+   "rooms_ft2": {
+    "gas and powder cabinets, eyewash, panels, chiller": 414
+   },
+   "walls_round19": {
+    "source": "PR #318's round 19 (vertical-lab/safety/small_layout_check.py, placements/ at 0b3a493)",
+    "exit_w_leaf_y_ft": [
+     12.0,
+     15.0
+    ],
+    "exit_e_leaf_y_ft": [
+     14.19,
+     17.19
+    ],
+    "grade_level_door_y_ft": [
+     16.0,
+     30.0
+    ],
+    "gas_bank_positions_y_ft": [
+     30.88,
+     37.31
+    ],
+    "gas_bank_cylinders_y_ft": [
+     30.51,
+     37.69
+    ],
+    "gas_bank_clear_of_door_mm": 154,
+    "exit_w_clear_of_door_mm": 305,
+    "sds_station_ft": [
+     1.0,
+     6.6
+    ]
+   }
+  },
+  "6k": {
+   "building_ft": [
+    100.0,
+    60.0
+   ],
+   "building_ft2": 6000,
+   "lab_bbox_m": [
+    23.3,
+    14.0
+   ],
+   "rooms_ft2": {
+    "powder room (outside wall; H room if over the limits)": 440,
+    "plant: chiller, air, N$_2$, transformers, gas bank, water heater": 360,
+    "receiving": 400,
+    "control room, lockers": 388,
+    "workshop": 274,
+    "staging": 251
+   }
+  },
+  "10k": {
+   "building_ft": [
+    125.0,
+    80.0
+   ],
+   "building_ft2": 10000,
+   "lab_bbox_m": [
+    23.3,
+    14.0
+   ],
+   "rooms_ft2": {
+    "powder room (outside wall)": 1008,
+    "plant and electrical: transformers, gas bank, water heater": 1050,
+    "control room, offices": 840,
+    "workshop": 720,
+    "receiving and staging": 840
+   }
+  }
+ },
+ "trays": [
+  {
+   "case": "#318 to round 13",
+   "clear_ft": null,
+   "unit_mm": 3950.0,
+   "trays_per_unit": 7,
+   "trays_two_units": 14,
+   "clear_needed_ft": 14.5,
+   "clear_needed_esfr_ft": 16.0
+  },
+  {
+   "case": "#318 since round 14",
+   "clear_ft": null,
+   "unit_mm": 9150.0,
+   "trays_per_unit": 24,
+   "trays_two_units": 48,
+   "clear_needed_ft": 31.5,
+   "clear_needed_esfr_ft": 33.0
+  },
+  {
+   "case": "18 ft",
+   "clear_ft": 18,
+   "unit_mm": 4950.0,
+   "trays_per_unit": 11,
+   "trays_two_units": 22,
+   "esfr_unit_mm": 4550.0,
+   "esfr_trays_two_units": 20
+  },
+  {
+   "case": "24 ft",
+   "clear_ft": 24,
+   "unit_mm": 6850.0,
+   "trays_per_unit": 17,
+   "trays_two_units": 34,
+   "esfr_unit_mm": 6350.0,
+   "esfr_trays_two_units": 32
+  },
+  {
+   "case": "28 ft",
+   "clear_ft": 28,
+   "unit_mm": 8050.0,
+   "trays_per_unit": 20,
+   "trays_two_units": 40,
+   "esfr_unit_mm": 7550.0,
+   "esfr_trays_two_units": 40
+  },
+  {
+   "case": "32 ft",
+   "clear_ft": 32,
+   "unit_mm": 9250.0,
+   "trays_per_unit": 24,
+   "trays_two_units": 48,
+   "esfr_unit_mm": 8750.0,
+   "esfr_trays_two_units": 46
+  },
+  {
+   "case": "36 ft",
+   "clear_ft": 36,
+   "unit_mm": 10450.0,
+   "trays_per_unit": 28,
+   "trays_two_units": 56,
+   "esfr_unit_mm": 10050.0,
+   "esfr_trays_two_units": 54
+  },
+  {
+   "case": "51 ft",
+   "clear_ft": 51.2,
+   "unit_mm": 15150.0,
+   "trays_per_unit": 44,
+   "trays_two_units": 88
+  }
+ ],
+ "array_ft2": 956,
+ "array_m": [
+  11.9,
+  7.4
+ ],
+ "clear_for_array_ft": 51.2
+}
