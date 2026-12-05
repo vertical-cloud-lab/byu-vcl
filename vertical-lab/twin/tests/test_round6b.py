@@ -31,7 +31,8 @@ def test_switches_and_ids():
     assert B6.D4 == R6B.D4
     assert R6B.d4_of(None) == {} and R6B.d4_of({"dec4": False}) == {}
     assert R6B.d4_of({"dec4": True}) == {k: True for k in R6B.D4}
-    assert R6B.d4_of({"dec4": {"ebsd": False}}) == dict(failures=True, seeding=True, ebsd=False, noise=True)
+    assert R6B.d4_of({"dec4": {"ebsd": False}}) == dict(failures=True, seeding=True, ebsd=False, noise=True,
+                                                        queue=True)
     assert B6._dec4("no-ebsd,no-noise") == {"ebsd": False, "noise": False}
     assert B6._dec4(dict(ebsd=True)) is True and B6._dec4({k: False for k in B6.D4}) is None
     assert B6._dec4("off") is None and B6._dec4("1") is True
@@ -66,6 +67,11 @@ def test_timings_cover_dec4_groups():
                     k={"fast": {"vertical": 0.0}}, dec4f={"fast": {"vertical": 1.5}})
     assert tm["r6_vertical_parallel_fast_reorder"]["seconds_2y"] == 100.0
     assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == 150.0
+    # the factor applies to the work, not to the HPC stream (here 64 x 730 x 0.001 = 46.72 s of the 100)
+    tm = B6.timings(groups={"r6_vertical_parallel_fast_reorder": dict(full=dict(seconds=100.0, scale=64))},
+                    k={"fast": {"vertical": 0.001}}, dec4f={"fast": {"vertical": 1.5}})
+    assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == pytest.approx((100.0 - 46.72) * 1.5 + 46.72,
+                                                                                   abs=0.06)
     tm = B6.timings(groups={"r6_vertical_parallel_fast_reorder": dict(full=dict(seconds=100.0, scale=64))},
                     k={"fast": {"vertical": 0.0}}, dec4f={})
     assert tm["r6b_vertical_parallel_fast_reorder"]["seconds_2y"] == 100.0
@@ -185,3 +191,50 @@ def test_atomize_node_skips_transient(run_on):
             if m["abandoned"]:
                 assert led[-1]["then"] == "stop"
     assert seen > 0                                      # the run had transient failures to leave out
+
+
+def test_noise_parts_and_drift(run_on):
+    """Two parts get their own scatter, drawn once (repeat readings of one part see the same part); an instrument's
+    weekly offset is one draw per instrument and week."""
+    out, tw = run_on
+    c = tw.campaigns["flaime_al"]
+    parts = [(bid, pt["parts"][0]) for bid, pt in c._part_truth.items() if pt.get("parts")]
+    assert len(parts) >= 2
+    (b1, p1), (b2, p2) = parts[:2]
+    did = c.builds[b1]["design"]
+    s1, s1b = c._psample(p1, did), c._psample(p1, did)
+    assert s1["strength"] == s1b["strength"] and "_n6b" in p1
+    assert p1["_n6b"] != c._psample(p2, c.builds[b2]["design"]) and p1["_n6b"] != p2["_n6b"]
+    assert out["r6"]["dec4"]["noise"]["counts"]["flaime_al"]["parts"] > 0
+    assert out["r6"]["dec4"]["noise"]["counts"]["flaime_al"]["runs"] > 0
+    keys = list(c._drift)
+    assert keys and all(isinstance(v, float) for v in c._drift.values())
+    name, wk = keys[0]
+    import numpy as np
+    names = sorted(set(R6B.NOISE["drift"]["rel"]) | set(R6B.NOISE["drift"]["add"]))
+    want = float(np.random.default_rng([int(c.spec.seed), 277, 1, names.index(name), wk]).normal())
+    assert c._drift[(name, wk)] == want                  # stateless: the same offset whatever ran before
+
+
+def test_noise_alone_runs():
+    days = 40
+    cfg = B6._cfg("conventional", "external", "fast", "reorder", 1, days=days, hpc=dict(scale=1),
+                  dec4="no-failures,no-seeding,no-ebsd,no-queue")
+    assert B6.run_id(cfg).endswith("_no-failures-seeding-ebsd-queue_hpc1_d40")
+    out, tw = _short(cfg, days)
+    d = out["r6"]["dec4"]
+    assert d["switches"] == dict(failures=False, seeding=False, ebsd=False, noise=True, queue=False)
+    assert "failures" not in d and "seeding" not in d and "noise" in d
+
+
+def test_queue_rule(run_on):
+    """The queue rule turns actions away while a role's stations are all booked weeks ahead, so the latest booking
+    stays within months of the run's end (a partner's own lead time can still push one out), not decades."""
+    out, tw = run_on
+    q = out["r6"]["dec4"]["queue"]
+    assert q["on"] and q["max_d"] == R6B.QUEUE["max_d"]
+    assert sum(sum(v.values()) for v in q["refused"].values()) > 0
+    days = tw.h / H
+    assert all(v <= days + 200 for v in q["latest_start_d"].values()), q["latest_start_d"]
+    c = tw.campaigns["onr_cu"]
+    assert all(isinstance(sts, set) for d in c._kind_st.values() for sts in d.values())

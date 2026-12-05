@@ -35,7 +35,8 @@ This check is how a machine shows that it computes what the reference machine co
   of the row and log alone would pass on a machine whose two-year rows then differ.
 
 * **Round 6b's short runs** (Sterling's Dec 4 notes, PR 427; twin/round6b.py): the same three runs with every Dec 4
-  switch on, against their own reference (``REF_DEC4``), since the notes change what the runs do. The runs above are
+  switch on and 70 days longer (``DEC4_DAYS``: the literature searches come first), against their own reference
+  (``REF_DEC4``), since the notes change what the runs do. The runs above are
   made with the switches off, which is round 6 as tier 1 ran it, so tier 1's reference stands unchanged; the late
   runs carry on tier 1's checkpoints, whose network and GP code round 6b shares.
 
@@ -57,6 +58,9 @@ HERE = Path(__file__).resolve().parent
 REF = HERE.parent / "out" / "twin6" / "checks" / "gpcheck.json"
 REF_DEC4 = HERE.parent / "out" / "twin6" / "checks" / "gpcheck_dec4.json"
 DEC4 = "_dec4"                          # a run's name with this suffix: the same run with the Dec 4 notes on
+# ... and 70 days longer: seed 0's literature searches end on days 45 (aluminium) and 62 (copper), and at 220 days the
+# conventional lab's copper had not yet fitted a GP node (``write-dec4`` refuses a run where a campaign fitted none)
+DEC4_DAYS = 70
 PIN = "portable"
 # (name, lab, plan, policy, stock, seed, simulated days). Both campaigns fit GPs in each (the reference records how
 # many nodes; ``write`` refuses a run where a campaign fitted none). The conventional lab's runs are the cheapest that
@@ -273,6 +277,7 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
     alone, a run saved there is carried on to its end and hashed."""
     dec4 = name.endswith(DEC4)
     _, lab, plan, policy, stock, seed, days = next(r for r in RUNS if r[0] == (name[:-len(DEC4)] if dec4 else name))
+    days += DEC4_DAYS if dec4 else 0
     os.environ["TWIN6_DAYS"] = os.environ["TWIN5_DAYS"] = str(days)
     B, engine = _bench()
     from twin import bench2 as B2
@@ -529,7 +534,7 @@ def resume(stop_day=None, out_file=None) -> int:
     res = {}
     with tempfile.TemporaryDirectory(prefix="gpcheck6-") as tmp:
         def short(r, dec4=False):
-            name, days = r[0] + (DEC4 if dec4 else ""), r[-1]
+            name, days = r[0] + (DEC4 if dec4 else ""), r[-1] + (DEC4_DAYS if dec4 else 0)
             d = stop_day if stop_day is not None else float(days // 2)
             ck = str(Path(tmp) / f"{name}.ckpt.xz")
             first = _child_args(["split", name, ck, str(d)])

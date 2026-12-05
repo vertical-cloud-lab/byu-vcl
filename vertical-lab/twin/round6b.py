@@ -2,9 +2,10 @@
 
 Sterling and a student watched round 5's video (PR 428) on 2026-12-04; the redacted transcript was staged at
 ``sgbaird/agent-staging@0f131df`` (``for/vertical-cloud-lab/byu-vcl/2026-12-05-dec4-meeting-twin-video/``). His ping
-on PR 427 asked for five things. Four change the model, each behind a switch of ``opts['dec4']`` (``D4``): ``True``
-turns all four on, a dict turns single ones off (``dict(ebsd=False)``), and a missing or false ``dec4`` is round 6 as
-tier 1 ran it (``Twin6``, tree ``e3d828c``), byte for byte. New random draws come from their own streams, so turning
+on PR 427 asked for five things. Four change the model, and answering the fifth found a fifth change (``queue``, below);
+each is a switch of ``opts['dec4']`` (``D4``): ``True`` turns all five on, a dict turns single ones off
+(``dict(ebsd=False)``), and a missing or false ``dec4`` is round 6 as tier 1 ran it (``Twin6``, tree ``e3d828c``), byte
+for byte. New random draws come from their own streams, so turning
 one switch off leaves the others' draws where they were.
 
 1. **Failures and the robots' routine** (``failures``; digital-alloy-lab issue 274's failed vs. abandoned work):
@@ -36,9 +37,10 @@ one switch off leaves the others' draws where they were.
 2. **Seeding** (``seeding``): a campaign starting on a new alloy family first needs a literature search to choose
    its seed set (issue 275's three-way mix: baselines, literature picks, space-filling picks). Each campaign's first
    experiment waits for it: ``SEED['weeks']`` (a 4-week median, lognormal spread 0.35, drawn per seed and campaign,
-   the same in both labs), half a graduate student's time, booked as labour (``SEED``). Simulations and the HPC
-   stream run meanwhile, and stock is ordered. The initial experiments themselves are the policies' first designs as
-   before (the reference alloys, then space-filling picks: ``policies2.BOFN.N_INIT``), paid like any experiment.
+   the same in both labs), half a graduate student's time, booked as labour (``SEED``). Until it ends the policy
+   proposes nothing, not even a simulation; the HPC stream, the build-out and the stock rules carry on as before. The
+   initial experiments themselves are the policies' first designs as before (the reference alloys, then
+   space-filling picks: ``policies2.BOFN.N_INIT``), paid like any experiment.
 
 3. **EBSD at a 70 deg tilt** (``ebsd``): a polished section is imaged flat first (secondary and backscattered
    electrons, EDS: the pores and cracks), then tilted to 70 deg for EBSD (the grain size and equiaxed share the
@@ -47,10 +49,18 @@ one switch off leaves the others' draws where they were.
    the lab's own EBSD detector is online, which arrives about six weeks after its SEM (``round4.BUILD``); round 6
    booked both in one hour on the in-house SEM from the day the SEM was on.
 
-4. **Measurement noise where it was missing** (``noise``): see ``NOISE``.
+4. **Noise where it was missing** (``noise``; the audit: ``out/twin6/checks/noise6.md``): the same powder made the same
+   part every time, the in-house instruments never drifted, a poured run's usable powder was fixed by its superheat,
+   and a purchased gas-atomized lot was read exactly. Round 6b adds build-to-build and deposit-to-deposit scatter
+   (drawn once per part, so repeat readings of one part agree but two builds of one design don't), a weekly offset
+   per instrument shared by everything it reads that week, a beta scatter on a run's usable fraction, and a gas lot's
+   reading errors and lot-to-lot scatter (``NOISE``, sizes and sources). The simulators' errors are still redrawn at
+   every call (``NOISE['not_done']``).
 
-The fifth request (say plainly why each lab stops, waits or keeps spending) is answered from the rows
-(``out/twin6/checks/why6.md``) and ``why6b`` in each row.
+5. **The fifth request** (say plainly why each lab stops, waits or keeps spending) is answered from tier 1's rows
+   (``out/twin6/checks/why6.md``, made by ``why6.py`` beside it) and, for round 6b's runs, ``r6['dec4']`` in each row.
+   It found that tier 1's labs never stop, and that their queues ran on without limit (``queue``): an action is no
+   longer admitted while a station its kind uses is booked more than four weeks ahead (``QUEUE``).
 
 Everything is simulated.
 """
@@ -67,7 +77,7 @@ from twin import spaces, supply
 
 H, WEEK = 24.0, 168.0
 
-NOTES6B = dict(t="2026-12-05", pr=427, by="sgbaird",
+NOTES6B = dict(t="2026-12-05", pr=427, by="sgbaird", comment=7441825191,
                text="Notes from my Dec 4 meeting (round 5's video): 1. failures: when a run fails or exceeds a "
                     "threshold the robots need a different routine (redo it, or start another experiment), using "
                     "digital-alloy-lab issue 274's failed vs. abandoned work; 2. seeding: a campaign starting on a new "
@@ -78,7 +88,7 @@ NOTES6B = dict(t="2026-12-05", pr=427, by="sgbaird",
                transcript="sgbaird/agent-staging@0f131df:for/vertical-cloud-lab/byu-vcl/"
                           "2026-12-05-dec4-meeting-twin-video/transcript.md (sha256 b3f056d3...)")
 
-D4 = ("failures", "seeding", "ebsd", "noise")
+D4 = ("failures", "seeding", "ebsd", "noise", "queue")
 
 
 def d4_of(opts) -> dict:
@@ -132,7 +142,62 @@ EBSD = dict(flat_h=0.5, setup_h=0.5, map_h=0.75,
                    "twin/instruments/ebsd.py SPEC)")
 
 # ------------------------------------------------------------------------------------------------- 4: noise
-NOISE: dict = {}
+# What round 6 left without scatter (the audit: out/twin6/checks/noise6.md). The same powder always made the same part
+# (``AlTruth.build`` and ``CuTruth.deposit`` take ``rng`` and never draw from it), the in-house instruments never
+# drifted, a run's usable powder was fixed by its superheat, and a purchased gas-atomized lot was read exactly. Each
+# addition draws from its own stream (``Campaign6b._nrng``, or a stateless one per instrument and week), so the other
+# switches' draws stay where they were. The sizes are assumptions unless a source is given; none has been fitted to
+# the lab's own parts or instruments.
+NOISE = {
+    "part": dict(porosity=0.25, crack=0.20, grain=0.10, strength=0.025, elongation=0.12, corrosion_rate=0.15,
+                 attack=0.25, eb_mV=20.0,
+                 what="build-to-build and deposit-to-deposit scatter, drawn once per part (lognormal factors on its "
+                      "porosity, crack density and grain size, which strength and corrosion then follow; residual "
+                      "factors on yield and tensile strength, elongation, corrosion rate and attack; Eb in mV)",
+                 source="assumed; the size of LPBF build-to-build scatter is backed qualitatively by the AlSi10Mg "
+                        "round robin (Schneider et al. 2022) and Sandia's multi-plate study (OSTI 1477942)"),
+    "drift": dict(per="instrument and calendar week",
+                  rel={"tensile": ("ys_MPa", "uts_MPa", 0.015), "tensile_hot": ("ys_MPa", "uts_MPa", 0.015),
+                       "pip": ("ys_MPa", "uts_MPa", 0.015), "vickers": ("hv", None, 0.02),
+                       "nanoindent": ("H_GPa", "E_GPa", 0.02), "psd": ("d50_um", "d10_um", 0.015),
+                       "immersion": ("rate30_um_yr", None, 0.07)},
+                  add={"density": ("rel_density", 0.0003), "corrosion_screen": ("ocp_mV", 7.0)},
+                  what="a session offset shared by every reading an instrument makes in a calendar week (relative "
+                       "SD on the named outputs, d90 with d50 and Eb, Erp with OCP; absolute for density and "
+                       "potentials)",
+                  source="assumed, of the order of the reproducibility in ASTM E8 (tensile, unconfirmed), ASTM E384 "
+                         "(Vickers) and ISO 13320 (laser diffraction: CV under 3 % at x50); density and potentials "
+                         "assumed"),
+    "usable": dict(sd=0.10, what="a poured atomizer run's usable fraction scatters about the superheat's value "
+                                 "(beta distribution, SD 0.10 absolute)",
+                   source="the lab's own runs (DAL PR 286 runs.csv): 91 %, 75 % and about half among runs that "
+                          "poured; SD assumed"),
+    "gas_lot": dict(d50=0.03, cut=0.02, recovery=0.05, oxygen=0.20, satellites=0.20,
+                    what="a purchased gas-atomized lot: its d50 and in-cut fraction read with error (CV 3 %, "
+                         "SD 0.02), its recovery (0.95) and its oxygen and satellites scatter lot to lot, and its "
+                         "d50 is kept as the lot's truth (round 6 dropped it, so its parts used 35 or 60 um)",
+                    source="ISO 13320 (d50 repeatability); the rest assumed"),
+    "not_done": "the simulators' errors (TC-Python, AM Module, heat flow) are still drawn afresh at every call, so "
+                "averaging repeated calls on one composition recovers the truth; a fixed error field over "
+                "composition is left for later (noise6.md)",
+}
+
+
+# ------------------------------------------------------------------------------------------------- 5: the queue
+# Item 5's answer found this (out/twin6/checks/why6.md, section 8): in tier 1, 380 of 384 campaign runs booked steps
+# that start after day 730, 1.17 million bookings in all, the latest on day 77,218, nearly all copper's blend screens
+# in the automated lab. Round 5's admission rule (``Campaign5.gate_ok``) checks only the gating station (the MX-Lab's
+# slot); the steps after it (the in-house SEM, prep, hardness, the robot and the operator) queue without limit, and
+# with money no longer limiting them (round 6) nothing stopped the queue. Each step is paid when it is booked, at the
+# partner's price for its date, so one run spent $60.6M on copper. A lab doesn't book years of work ahead: it starts
+# something else. So an action is not admitted while a role its kind's routes have used (the atomizer, a printer, the SEM ...) has
+# no station booked less than ``QUEUE['max_d']`` days ahead by other work (the policy is told "capacity" and proposes
+# again later; a partner's own lead time doesn't count). Sterling's note 1 asks for this
+# routine too: "if it exceeds these thresholds, then the robot would have to have a different routine ... start
+# another experiment".
+QUEUE = dict(max_d=28.0,
+             source="assumed: about a month of booked work ahead of any station, a lab's planning horizon; tier 1 "
+                    "booked up to 211 years ahead")
 
 
 # ------------------------------------------------------------------------------------------------- facility
@@ -170,10 +235,185 @@ class Campaign6b(R6.Campaign6):
         self.atom_ledger = []                      # every atomizer run: lot, slot, attempt, ok, cause, diagnosis, then
         self.lots_stopped = []                     # (t_h, lot, why, cups not poured)
         self.ebsd_log = []                         # (t_h, station of the EBSD booking)
+        self._nrng = np.random.default_rng([int(spec.seed), 276, 64, 1 if spec.key == "flaime_al" else 2])
+        self._drift = {}                           # (instrument, week) -> offsets
+        self._t_route = 0.0                        # when the latest route ended: a measurement's session
+        self.noise_n = dict(parts=0, sessions=0, runs=0, gas_lots=0)
+        self._gate_kind = None                     # the action the admission rule was last asked about
+        self._kind_st = {}                         # action kind -> {role: the stations its routes used for it}
+        self._qcache = (None, None, None)          # (now_h, kind, admitted)
+        self.queue_refused = {}                    # action kind -> times not admitted for a long queue
+
+    # ---------------------------------------------------------------------------------------- noise (switch 4)
+    def _route(self, steps, ready_h, what, changeover=False, tag=None, handles=None):
+        t, usd = super()._route(steps, ready_h, what, changeover=changeover, tag=tag, handles=handles)
+        self._t_route = t
+        if self._gate_kind is not None and self._last_route:
+            d = self._kind_st.setdefault(self._gate_kind, {})
+            for role, st in self._last_route:
+                d.setdefault(role, set()).add(st)
+        return t, usd
+
+    # ---------------------------------------------------------------------------------------- the queue (switch 5)
+    def gate_ok(self, a, now_h) -> bool:
+        """Round 5's admission rule, and (``queue``) no action while a role its kind's routes used has no station
+        booked less than ``QUEUE['max_d']`` days ahead (other bookings only: a partner's own lead time doesn't count)."""
+        kind = a.get("kind")
+        self._gate_kind = kind
+        ok = super().gate_ok(a, now_h)
+        if not ok or not self.d4.get("queue"):
+            return ok
+        if self._qcache[0] == now_h and self._qcache[1] == kind:
+            ok = self._qcache[2]
+        else:
+            lim, F = QUEUE["max_d"] * H, self.fac
+            ok = all(any(F.queue_wait(st, now_h, 0.25, self.key) <= lim for st in sorted(sts) if st in F.res)
+                     for _, sts in sorted(self._kind_st.get(kind, {}).items())
+                     if any(st in F.res for st in sts))
+            self._qcache = (now_h, kind, ok)
+        if not ok:
+            self.queue_refused[kind] = self.queue_refused.get(kind, 0) + 1
+        return ok
+
+    def _m(self, name, sample, **kw):
+        out = super()._m(name, sample, **kw)
+        if not self.d4.get("noise") or not isinstance(out, dict):
+            return out
+        D = NOISE["drift"]
+        if name not in D["rel"] and name not in D["add"]:
+            return out
+        wk = int(max(self._t_route, 0.0) // WEEK)
+        off = self._drift.get((name, wk))
+        if off is None:
+            names = sorted(set(D["rel"]) | set(D["add"]))
+            rs = np.random.default_rng([int(self.spec.seed), 277, 1 if self.key == "flaime_al" else 2,
+                                        names.index(name), wk])
+            off = float(rs.normal())
+            self._drift[(name, wk)] = off
+            self.noise_n["sessions"] += 1
+        out = dict(out)
+        if name in D["rel"]:
+            a, b, sd = D["rel"][name]
+            f = math.exp(sd * off)
+            keys = [a] + ([b] if b else []) + (["d90_um"] if name == "psd" else [])
+            for k in keys:
+                if isinstance(out.get(k), (int, float)):
+                    out[k] = float(out[k]) * f
+        else:
+            k, sd = D["add"][name]
+            keys = [k] + (["Eb_mV", "Erp_mV"] if name == "corrosion_screen" else [])
+            for kk in keys:
+                if isinstance(out.get(kk), (int, float)):
+                    out[kk] = float(out[kk]) + sd * off
+            if name == "density" and isinstance(out.get(k), float):
+                out[k] = min(out[k], 1.0)
+        return out
+
+    def _part_noise(self, part) -> dict:
+        """The part's own scatter, drawn once (stored with the part, so every reading of it sees the same part)."""
+        nz = part.get("_n6b")
+        if nz is None:
+            P, R = NOISE["part"], self._nrng
+            nz = dict(por=math.exp(R.normal(0.0, P["porosity"])), crack=math.exp(R.normal(0.0, P["crack"])),
+                      grain=math.exp(R.normal(0.0, P["grain"])), ys=math.exp(R.normal(0.0, P["strength"])),
+                      el=math.exp(R.normal(0.0, P["elongation"])), rate=math.exp(R.normal(0.0, P["corrosion_rate"])),
+                      attack=math.exp(R.normal(0.0, P["attack"])), eb=float(R.normal(0.0, P["eb_mV"])))
+            part["_n6b"] = nz
+            self.noise_n["parts"] += 1
+        return nz
+
+    def _psample(self, part, did, hot=False):
+        if not self.d4.get("noise"):
+            return super()._psample(part, did, hot=hot)
+        nz = self._part_noise(part)
+        p2 = dict(part)
+        if isinstance(p2.get("porosity"), (int, float)):
+            cap = 0.5 if self.key == "flaime_al" else 0.4
+            p2["porosity"] = min(float(p2["porosity"]) * nz["por"], cap)
+            p2["rel_density"] = 1.0 - p2["porosity"]
+        if isinstance(p2.get("pores"), dict):
+            p2["pores"] = {k: (v * nz["por"] if isinstance(v, (int, float)) else v) for k, v in p2["pores"].items()}
+        if isinstance(p2.get("crack_density"), (int, float)):
+            p2["crack_density"] = float(p2["crack_density"]) * nz["crack"]
+        if isinstance(p2.get("grain_um"), (int, float)):
+            p2["grain_um"] = float(p2["grain_um"]) * nz["grain"]
+        smp = dict(p2, campaign=self.key, design=self.designs[did]["composition"])
+
+        def _str(d):
+            d = dict(d)
+            for k in ("ys_MPa", "uts_MPa"):
+                if isinstance(d.get(k), (int, float)):
+                    d[k] = float(d[k]) * nz["ys"]
+            if isinstance(d.get("el_pct"), (int, float)):
+                d["el_pct"] = float(d["el_pct"]) * nz["el"]
+            return d
+        smp["strength"] = _str(self.truth.strength(p2))
+        if self.key == "flaime_al":
+            if hot:
+                smp["strength_hot"] = _str(self.truth.strength(p2, 250.0))
+        else:
+            c = dict(self.truth.corrosion(p2))
+            for k in ("rate_um_yr", "early_rate_um_yr"):
+                if isinstance(c.get(k), (int, float)):
+                    c[k] = float(c[k]) * nz["rate"]
+            if isinstance(c.get("attack_um"), (int, float)):
+                c["attack_um"] = float(c["attack_um"]) * nz["attack"]
+            if isinstance(c.get("Eb_mV"), (int, float)):
+                c["Eb_mV"] = float(c["Eb_mV"]) + nz["eb"]
+            smp["corrosion"] = c
+        return smp
+
+    def _usable(self, r):
+        """A poured run's usable fraction, scattered about the superheat's value (``NOISE['usable']``)."""
+        m = float(r.get("usable_frac", 0.0))
+        sd = NOISE["usable"]["sd"]
+        if r.get("failed") or not (0.0 < m < 1.0) or m * (1.0 - m) <= sd * sd * 1.05:
+            return r
+        k = m * (1.0 - m) / (sd * sd) - 1.0
+        self.noise_n["runs"] += 1
+        return dict(r, usable_frac=float(self._nrng.beta(m * k, (1.0 - m) * k)), usable_frac_mean=m)
+
+    def _do_gas_atomize(self, a, now_h):
+        """Round 6's purchased gas-atomized lot (``campaign._do_gas_atomize``), read with error (``NOISE``)."""
+        if not self.d4.get("noise"):
+            return super()._do_gas_atomize(a, now_h)
+        did = self.design_id(a["design"])
+        comp = self.designs[did]["composition"]
+        al = self.key == "flaime_al"
+        st = "valimet" if al else "ames"
+        t_r, usd = self._route([(st, 8.0)], now_h, "gas_atomize")
+        self.charge(now_h, usd + self._gas_feed(a), "gas_atomize (fee and melting stock)")
+        true = dict(comp)
+        for el, f in (("Mg", 0.03), ("Zn", 0.05), ("Li", 0.08), ("Mn", 0.02)):
+            if true.get(el, 0) > 0:
+                true[el] *= 1 - f
+        bal = self.space.balance
+        true[bal] = 100.0 - sum(v for k, v in true.items() if k != bal)
+        from twin.physics import lognorm_frac
+        G, R = NOISE["gas_lot"], self._nrng
+        d50 = (35.0 if al else 60.0) * math.exp(self.rng.normal(0, 0.05))
+        cut = lognorm_frac(d50, 1.8, *((20.0, 63.0) if al else (45.0, 150.0)))
+        kg = self.GAS_KG[self.key]
+        lot_id = next(self.ids)
+        ox_t = (900.0 if al else 300.0) * math.exp(R.normal(0.0, G["oxygen"]))
+        sat_t = 0.03 * math.exp(R.normal(0.0, G["satellites"]))
+        rec = min(0.95 * math.exp(R.normal(0.0, G["recovery"])), 0.99)
+        self._lot_truth[lot_id] = dict(composition=true, oxygen_ppm=ox_t, satellite_frac=sat_t, carbon_ppm=20.0,
+                                       runs=[], d50_um=d50, cut_frac=cut)
+        d50_m = d50 * math.exp(R.normal(0.0, G["d50"]))
+        cut_m = min(max(cut + R.normal(0.0, G["cut"]), 0.0), 1.0)
+        meas = dict(runs=1, failed_runs=0, cut_g=kg * 1000 * rec * cut, d50_um=d50_m, cut_frac=cut_m,
+                    oxygen_ppm=ox_t * math.exp(self.rng.normal(0, 0.1)),
+                    eds={e: v * math.exp(self.rng.normal(0, 0.03)) for e, v in true.items() if e != bal})
+        proc = {v.name: a["design"].get(v.name) for v in spaces.ATOMIZER}
+        self.noise_n["gas_lots"] += 1
+        self._emit(t_r, dict(type="lot", id=lot_id, design=did, measured=meas, proc=proc, gas=True))
+        return True
 
     # ---------------------------------------------------------------------------------------- the atomizer's routine
     def _do_powder(self, a, now_h):
-        if not self.d4.get("failures"):
+        fon, non = bool(self.d4.get("failures")), bool(self.d4.get("noise"))
+        if not (fon or non):
             return super()._do_powder(a, now_h)
         did = self.design_id(a["design"])
         comp = self.designs[did]["composition"]
@@ -211,7 +451,7 @@ class Campaign6b(R6.Campaign6):
         FR = self._frng
         stopped, scrap = None, 0
         for i in range(n):
-            for att in range(1 + FAIL["redo"]):
+            for att in range(1 + (FAIL["redo"] if fon else 0)):
                 t_r, u = self._route([("atomizer", run_h)], t, "atomize", changeover=True,
                                      tag=dict(tag, run=len(runs)))
                 usd += u
@@ -221,10 +461,14 @@ class Campaign6b(R6.Campaign6):
                 if p_add > 0 and not r["failed"] and self.rng.random() < p_add:
                     r = dict(r, failed=True, usable_frac=0.0)
                     by_add = True
+                if non:
+                    r = self._usable(r)
                 r["charge_g"] = kg * 1000.0
                 r["crucible_cm3"] = cm3
                 rec = dict(t=round(t, 2), lot=lot_id, design=did, slot=i, attempt=att, ok=not r["failed"])
                 runs.append(r)
+                if not fon:                        # round 6's routine: a failed run is simply lost
+                    break
                 if not r["failed"]:
                     self.atom_ledger.append(rec)
                     break
@@ -284,16 +528,18 @@ class Campaign6b(R6.Campaign6):
         smp = self._lsample(lot_id, did)
         y = self._m("yield", smp)
         meas["yield"] = y
-        # the atomize node's data: runs read as transient are FAILED (no data); the rest, failed or not, count
-        ch_all = sum(r["charge_g"] for r in runs)
-        ch_node = sum(r["charge_g"] for r in runs if not (r["failed"] and r.get("diag") == "transient"))
-        cy = (y or {}).get("cut_yield_frac")
-        meas["yield_node"] = (dict(y, cut_yield_frac=float(cy) * ch_all / ch_node, runs_counted=ch_node / (kg * 1000))
-                              if (ch_node > 0 and cy is not None) else None)
-        meas["ledger"] = [dict(slot=x["slot"], attempt=x["attempt"], ok=x["ok"], diag=x.get("diag"),
-                               then=x.get("then")) for x in self.atom_ledger if x["lot"] == lot_id]
-        meas["redos"] = sum(1 for x in meas["ledger"] if x["then"] == "redo")
-        meas["abandoned"] = dict(node="atomize", why=stopped, cups_not_poured=scrap) if stopped else None
+        if fon:
+            # the atomize node's data: runs read as transient are FAILED (no data); the rest, failed or not, count
+            ch_all = sum(r["charge_g"] for r in runs)
+            ch_node = sum(r["charge_g"] for r in runs if not (r["failed"] and r.get("diag") == "transient"))
+            cy = (y or {}).get("cut_yield_frac")
+            meas["yield_node"] = (dict(y, cut_yield_frac=float(cy) * ch_all / ch_node,
+                                       runs_counted=ch_node / (kg * 1000))
+                                  if (ch_node > 0 and cy is not None) else None)
+            meas["ledger"] = [dict(slot=x["slot"], attempt=x["attempt"], ok=x["ok"], diag=x.get("diag"),
+                                   then=x.get("then")) for x in self.atom_ledger if x["lot"] == lot_id]
+            meas["redos"] = sum(1 for x in meas["ledger"] if x["then"] == "redo")
+            meas["abandoned"] = dict(node="atomize", why=stopped, cups_not_poured=scrap) if stopped else None
         if good:
             meas["cut_g"] = float(max(y.get("cut_g", cut_g), 0.0))
             psd = self._m("psd", smp)
@@ -489,5 +735,17 @@ def report6b(tw) -> dict:
                                          in_house=sum(1 for t, s in c.ebsd_log if t < tw.h and s.endswith("@vcl")))
                                  for k, c in tw.campaigns.items()}, hours=EBSD)
     if tw.d4.get("noise"):
-        out["noise"] = sorted(NOISE)
+        out["noise"] = dict(added=sorted(k for k in NOISE if k != "not_done"),
+                            counts={k: dict(c.noise_n) for k, c in tw.campaigns.items()})
+    last, past = {}, {}
+    for f in {id(F): F, **{id(c.fac): c.fac for c in tw.campaigns.values()}}.values():
+        for r in f.res.values():
+            for j in r.jobs:
+                last[j[2]] = max(last.get(j[2], 0.0), j[0])
+                if j[0] >= tw.h:
+                    past[j[2]] = past.get(j[2], 0) + 1
+    out["queue"] = dict(on=bool(tw.d4.get("queue")), max_d=QUEUE["max_d"],
+                        refused={k: dict(sorted(c.queue_refused.items())) for k, c in tw.campaigns.items()},
+                        latest_start_d={k: round(v / H, 1) for k, v in sorted(last.items())},
+                        bookings_past_horizon=dict(sorted(past.items())))
     return out

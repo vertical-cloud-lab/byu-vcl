@@ -65,11 +65,12 @@ HPC_SCALES = (1, 4, 16, 64, 256)
 LATE_D = 240.0                         # "late crucibles": the pool arrives 240 days later than its lead time
 
 
-# Sterling's Dec 4 notes (PR 427, 2026-12-05; twin/round6b.py): failures, seeding, EBSD at 70 degrees and noise, each a
-# switch. The grid runs with all four on (``opts['dec4'] = True``, run ids ``r6b_...``); ``dec4=False`` leaves the key
-# out, which is round 6 exactly as tier 1 ran it (ids ``r6_...``, the same config and so the same row); a dict turns
-# single switches off (``dec4=dict(ebsd=False)``, ids ``..._no-ebsd``; on the command line ``dec4=no-ebsd,no-noise``).
-D4 = ("failures", "seeding", "ebsd", "noise")      # twin.round6b.D4 (a test holds them equal)
+# Sterling's Dec 4 notes (PR 427, 2026-12-05; twin/round6b.py): failures, seeding, EBSD at 70 degrees, noise and the
+# queue rule (found while answering note 5), each a switch. The grid runs with all five on (``opts['dec4'] = True``,
+# run ids ``r6b_...``); ``dec4=False`` leaves the key out, which is round 6 exactly as tier 1 ran it (ids ``r6_...``,
+# the same config and so the same row); a dict turns single switches off (``dec4=dict(ebsd=False)``, ids
+# ``..._no-ebsd``; on the command line ``dec4=no-ebsd,no-noise``).
+D4 = ("failures", "seeding", "ebsd", "noise", "queue")   # twin.round6b.D4 (a test holds them equal)
 
 
 def _dec4(v):
@@ -630,9 +631,16 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
             out[g] = dict(seconds_2y=_secs(f), how=f.get("how") or "measured (two years, seed 0)")
             continue
         r = (fac.get(_pclass(c["policy"])) or {}).get(c["lab"])
-        how = out[g0]["how"] + (f"; x {r:.2f} for the Dec 4 notes (measured)" if r is not None
-                                else "; the Dec 4 notes' factor not measured (taken as 1)")
-        out[g] = dict(seconds_2y=round(out[g0]["seconds_2y"] * (1.0 if r is None else r), 1), how=how)
+        if r is None:
+            out[g] = dict(seconds_2y=out[g0]["seconds_2y"],
+                          how=out[g0]["how"] + "; the Dec 4 notes' factor not measured (taken as 1)")
+            continue
+        # the notes change the lab's work, not the HPC stream's: the factor applies to the run's time less the stream
+        kk = (k.get(_pclass(c["policy"])) or {}).get(c["lab"]) or 0.0
+        stream = kk * ((c["opts"].get("hpc") or {}).get("scale", HPC_SCALE)) * DAYS
+        work = max(out[g0]["seconds_2y"] - stream, 0.0)
+        out[g] = dict(seconds_2y=round(work * r + stream, 1),
+                      how=out[g0]["how"] + f"; its work (less the stream) x {r:.2f} for the Dec 4 notes (measured)")
     return out
 
 
