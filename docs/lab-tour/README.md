@@ -165,7 +165,11 @@ For a 3-D reconstruction of CB154 before the 3-D scanner arrives (Slack, 2026-11
 identical phones, both aimed at the same spot, along a loop through the room and the enclosure. Top: what each phone
 records. Middle: both audio tracks, with the tongue clicks that line them up. Bottom: the steps, and the room from above
 with the walker, both view cones and the path. The real walk takes about 15 minutes. The path is `KEYS` in
-[`scene/capture.js`](scene/capture.js).
+[`scene/capture.js`](scene/capture.js). It was re-routed on 5 December through the room as the 30 November walk
+placed it, because the old path ran through about 40 of the objects the walk added. It now keeps clear of every
+object's footprint, with chairs and stools taken as round. The tightest spot is between the tall carton beside the
+H2D bench and the grey office chair at the island, where the walker brushes the carton. In the room from above,
+CB158 is drawn as an outline so that the PiPER corner behind it stays in view.
 
 **The phones: the lab's three Samsung Galaxy A12s**, each with 32 GB of storage
 ([#40](https://github.com/vertical-cloud-lab/byu-vcl/issues/40#issuecomment-3969413708)). Since February one has

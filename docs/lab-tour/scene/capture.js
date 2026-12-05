@@ -43,40 +43,41 @@ const STEPS = [
 const CLICKS = [[0.6, 1.0, 1.4], [30.5, 30.9, 31.3]];
 const CLICK_T = CLICKS.flat();
 
-// [t s, walker x ft, y ft, aim x ft, y ft, aim height m, phone height m, phone spacing m]
+// [t s, walker x ft, y ft, aim x ft, y ft, aim height m, phone height m, phone spacing m]. Routed on 5 December round the
+// room as the 30 November walk placed it (scene/world.js), clear of every object's footprint (chairs and stools as circles).
 const KEYS = [
-  [0.0, 12.1, 27.6, 11.4, 14.0, 1.25, 1.45, 0.6],
-  [2.4, 12.1, 27.6, 11.4, 14.0, 1.25, 1.45, 0.6],
-  [3.6, 14.2, 26.4, 17.6, 30.2, 1.05, 1.45, 0.6],     // turn to the OT-2 bench
-  [5.0, 17.0, 26.2, 19.4, 30.2, 1.1, 1.45, 0.6],      // sidestep along it
-  [6.4, 19.8, 26.0, 22.0, 30.2, 1.1, 1.45, 0.6],
-  [7.6, 21.0, 25.0, 24.2, 27.4, 1.1, 1.85, 0.6],      // arc round the CubXL, high
-  [8.7, 21.4, 23.3, 24.3, 26.6, 1.05, 1.95, 0.6],
-  [9.8, 22.3, 21.6, 24.4, 25.0, 1.0, 1.95, 0.6],
-  [11.0, 20.6, 19.4, 25.4, 18.6, 1.05, 0.85, 0.6],    // low past the whiteboard bench
-  [12.6, 20.4, 15.8, 25.4, 16.4, 1.05, 0.85, 0.6],
-  [13.7, 20.6, 11.6, 24.4, 7.6, 1.15, 1.45, 0.6],     // the sink, then the strip door
-  [14.8, 17.0, 9.0, 13.0, 8.0, 1.2, 1.45, 0.55],
-  [16.0, 14.0, 8.9, 10.5, 6.5, 1.2, 1.45, 0.5],
-  [16.9, 12.4, 9.4, 9.0, 4.5, 1.15, 1.45, 0.55],
-  [17.7, 10.6, 7.6, 7.2, 2.0, 1.1, 1.5, 0.55],
-  [18.6, 9.6, 5.8, 7.15, 1.8, 1.05, 1.5, 0.55],       // circle the atomizer
-  [19.5, 7.15, 6.9, 7.15, 1.8, 1.05, 1.5, 0.55],
-  [20.4, 4.9, 6.0, 7.15, 1.8, 1.05, 1.5, 0.55],
-  [21.2, 8.6, 6.6, 10.8, 9.8, 1.1, 1.45, 0.55],       // out by the other strip door
-  [21.9, 10.6, 9.2, 12.2, 12.5, 1.0, 1.45, 0.5],
-  [22.6, 12.0, 10.6, 9.0, 14.5, 1.1, 1.45, 0.5],
-  [23.4, 9.8, 11.9, 3.0, 15.4, 1.1, 1.5, 0.6],        // arc round the PiPER cell
-  [24.2, 9.2, 13.4, 2.1, 15.95, 1.1, 1.55, 0.6],     // (kept outside the benches either side of the cell)
-  [25.0, 8.9, 15.1, 2.1, 15.95, 1.1, 1.55, 0.6],
-  [25.6, 9.3, 17.0, 2.1, 15.95, 1.1, 1.55, 0.6],
-  [26.6, 9.8, 17.2, 11.6, 23.4, 0.95, 1.85, 0.6],     // high over the island, back to the start
-  [27.5, 15.0, 17.2, 15.2, 23.4, 0.95, 1.85, 0.6],
-  [28.2, 19.4, 21.2, 15.4, 22.0, 0.95, 1.6, 0.6],
-  [28.9, 18.8, 25.0, 14.6, 22.6, 0.95, 1.5, 0.6],
-  [29.6, 14.6, 26.6, 12.6, 18.0, 1.15, 1.45, 0.6],
-  [30.2, 12.1, 27.6, 11.4, 14.0, 1.25, 1.45, 0.6],
-  [31.6, 12.1, 27.6, 11.4, 14.0, 1.25, 1.45, 0.6],
+  [0.0, 14.9, 27.3, 11.4, 15.0, 1.25, 1.45, 0.6],
+  [2.4, 14.9, 27.3, 11.4, 15.0, 1.25, 1.45, 0.6],
+  [3.6, 15.2, 25.0, 16.0, 30.2, 1.05, 1.45, 0.6],       // turn to the OT-2 bench (run B), a metre back from it
+  [5.0, 16.4, 24.9, 17.4, 30.2, 1.1, 1.45, 0.6],        // sidestep along it
+  [6.4, 17.5, 24.8, 19.4, 30.2, 1.1, 1.45, 0.6],
+  [7.6, 18.6, 24.2, 24.0, 28.0, 1.1, 1.85, 0.6],        // arc round the CubXL, high (behind the chairs)
+  [8.7, 20.6, 23.4, 24.2, 27.6, 1.05, 1.95, 0.6],
+  [9.8, 22.3, 22.6, 24.4, 27.4, 1.0, 1.95, 0.6],
+  [11.0, 22.6, 20.2, 22.6, 13.0, 0.9, 0.85, 0.6],       // low up the aisle between the vise bench and the whiteboard benches
+  [12.6, 22.6, 15.6, 22.6, 9.0, 1.0, 0.85, 0.6],
+  [13.7, 21.4, 10.4, 24.4, 6.6, 1.15, 1.45, 0.6],       // the sink, then the strip door at the wall end of that face
+  [14.8, 19.2, 6.6, 14.0, 6.0, 1.2, 1.45, 0.55],        // (its lower half: the vacuum and a trash can stand inside the upper half)
+  [16.0, 16.0, 6.4, 11.5, 5.5, 1.2, 1.45, 0.5],
+  [16.9, 13.4, 6.0, 11.0, 1.7, 1.1, 1.5, 0.55],         // circle the atomizer: an arc in front, since it stands against the wall
+  [17.7, 11.8, 6.2, 11.0, 1.6, 1.1, 1.5, 0.55],
+  [18.6, 9.6, 6.0, 10.9, 1.6, 1.05, 1.5, 0.55],
+  [19.5, 7.6, 5.0, 10.6, 1.8, 1.05, 1.5, 0.55],
+  [20.4, 7.2, 4.1, 10.2, 1.8, 1.05, 1.5, 0.55],
+  [21.2, 9.6, 6.6, 12.6, 9.6, 1.1, 1.45, 0.55],         // out by the other strip door
+  [21.9, 12.6, 8.4, 13.8, 12.5, 1.0, 1.45, 0.5],
+  [22.6, 13.4, 11.5, 9.0, 14.5, 1.1, 1.45, 0.5],        // between the tall carton and the grey chair, the way the 30 November walk went
+  [23.4, 11.6, 13.5, 3.0, 15.4, 1.1, 1.5, 0.6],         // arc round the PiPER cell
+  [24.2, 9.4, 14.0, 2.1, 15.95, 1.1, 1.55, 0.6],        // (kept outside the AprilTag bench and the step stool)
+  [25.0, 9.1, 15.0, 2.1, 15.95, 1.1, 1.55, 0.6],
+  [25.6, 9.4, 17.0, 2.1, 15.95, 1.1, 1.55, 0.6],
+  [26.6, 10.6, 18.8, 15.8, 15.5, 0.95, 1.85, 0.6],      // high over the island, round its south end, back to the start
+  [27.5, 13.6, 19.0, 16.2, 15.0, 0.95, 1.85, 0.6],
+  [28.2, 14.0, 21.8, 16.0, 17.0, 0.95, 1.6, 0.6],
+  [28.9, 15.6, 24.4, 17.0, 19.0, 0.95, 1.5, 0.6],
+  [29.6, 15.2, 26.4, 13.0, 18.0, 1.15, 1.45, 0.6],
+  [30.2, 14.9, 27.3, 11.4, 15.0, 1.25, 1.45, 0.6],
+  [31.6, 14.9, 27.3, 11.4, 15.0, 1.25, 1.45, 0.6],
 ];
 const DURATION = KEYS[KEYS.length - 1][0];
 
@@ -167,16 +168,20 @@ const CSS = `
 .cap-caption { box-sizing: border-box; background: ${C.ink}; color: #fff; font-size: 25px; line-height: 48px; padding: 0 16px; }
 .cap-caption .n { display: inline-block; box-sizing: border-box; width: 32px; height: 32px; border-radius: 16px; background: #fff; color: ${C.ink};
   text-align: center; line-height: 32px; font-size: 20px; font-weight: 900; margin-right: 14px; vertical-align: 2px; }
+.cap-closet { transform: translate(-50%, -50%); text-align: center; font-size: 18px; font-weight: 800; color: #fff; background: rgba(30,41,59,0.84);
+  border-radius: 7px; padding: 2px 10px 4px; line-height: 22px; }
+.cap-closet small { display: block; font-size: 13px; font-weight: 500; color: #e2e8f0; line-height: 16px; }
 .cap-title { font-size: 22px; font-weight: 700; background: rgba(255,255,255,0.9); padding: 2px 10px; border-radius: 8px; line-height: 30px; }
 `;
 
 // ------------------------------------------------------------------ setup
-export function setup({ renderer, scene, updateCutaway }) {
+export function setup({ renderer, scene, updateCutaway, setCloset = null, closet = null }) {
   svg = document.getElementById('svg');
   overlay = document.getElementById('overlay');
   renderer.setSize(SIZE.w, SIZE.h);
   renderer.shadowMap.autoUpdate = false;
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  if (setCloset) setCloset(1);   // the room view's CB158: an outline (world.js shows it only when its walls are cut)
 
   // the walker, two arms and two phones: drawn in the room view only (layer 1), never in a phone's view
   const AIDS = 1;
@@ -339,6 +344,7 @@ export function setup({ renderer, scene, updateCutaway }) {
     el('rect', { x: rb.x - 1, y: rb.y - 1, width: rb.w + 2, height: rb.h + 2, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2 });
     const g = el('g', { 'clip-path': 'url(#clip-room)' });
     el('polyline', { points: pts(PATH.map((q) => q.p)), fill: 'none', stroke: C.soft, 'stroke-width': 3, 'stroke-dasharray': '7 7', 'stroke-linejoin': 'round' }, g);
+    if (closet) { const q = proj(closet.at, roomCam, rb); div('cap-closet', `${closet.text}<small>${closet.sub}</small>`, q.x, q.y); }
     const walked = PATH.filter((q) => q.t <= t).map((q) => q.p);
     walked.push(proj(st.P.clone().setY(0.01), roomCam, rb));
     el('polyline', { points: pts(walked), fill: 'none', stroke: '#fff', 'stroke-width': 8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.8 }, g);

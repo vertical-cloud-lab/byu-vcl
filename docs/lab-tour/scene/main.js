@@ -502,7 +502,10 @@ if (MODE === 'overview') renderOverview();
 else if (MODE === 'plan') renderPlan();
 else if (MODE === 'match') renderMatch();
 else if (MODE === 'capture') {
-  const cap = (await import('./capture.js')).setup({ renderer, scene, updateCutaway });
+  // CB158 as the overview draws it, an outline, so the PiPER corner behind it stays in the room view (the phones,
+  // low down, see the closet's real walls either way)
+  const cap = (await import('./capture.js')).setup({ renderer, scene, updateCutaway, setCloset,
+    closet: { at: CLOSET.top.clone().setY(0.15), text: META.closet.text, sub: 'a closet, not the lab' } });
   Object.assign(window.LAB, cap);
   cap.frame(Number(new URLSearchParams(location.search).get('t') || 0));
 } else frame(Number(new URLSearchParams(location.search).get('t') || 0));
