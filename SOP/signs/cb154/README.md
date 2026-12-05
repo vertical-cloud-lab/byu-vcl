@@ -58,43 +58,84 @@ R3 is on painted block, so it needs removable mounting tape.
 
 ## What else is needed
 
-What the 30 November walk shows, from PR #441's [`inventory.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/inventory.csv),
-and what the signs need in place before they make sense:
+What the 30 November walk shows (PR #441's [`inventory.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/inventory.csv)),
+what the threads say, and what the signs need in place before they can be followed. Ronnie's list in
+[DAL#267](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/267), where the three rules come
+from, already asks for the first of these: "Have gloves and other PPE on the outside of the box so you have to
+suit up before you go in." Its "Figure out where to print/put signs" box is still unticked; this page is the
+answer.
 
-1. **Move the gloves out of containment.** The box of nitrile gloves the walk found is on the
-   consumables desk *inside*, in the far corner (frame `t0329_B`): about 3.7 m in a straight line from the
-   island door and 4.4 m from the sink door, past the prep table or the atomizer. As things stand, the gloves sign
-   can't be followed. Mount a glove dispenser (S, M, L, XL) under G1 and under G2.
-2. **Move the respirators out too, and store them sealed.** A respirator lies on the same desk, beside a
-   bag of powder (`t0329_B`). OSHA wants respirators "stored to protect them from damage, contamination,
-   dust" ([1910.134(h)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)),
-   and a mask kept in the dustiest room in the lab is contaminated on the inside before it is ever put on.
-   Keep them in a closed box or labelled bags outside the island door, beside G1, and put them on there.
-   This is also where the sign's own conditions get checked: fit test, medical evaluation, filters.
-   The [signs README](../README.md#before-the-respirator-sign-goes-up) covers what has to happen before
-   the respirator sign goes up.
-3. **An IPA station inside each door, under I1 and I2.** A non-sparking brush, IPA in a wash bottle or a
-   tub of IPA wipes, lint-free wipes, and a small **self-closing metal can for used wipes** on the floor
-   below. That last item answers the signs README's open question of where used wipes go: a wipe with IPA
-   and aluminium fines in it is flammable waste, and AMAZEMET's own equipment list asks for a "Container
-   for flammable waste". Empty the can into the lab's hazardous-waste stream, not the general bin. The walk
-   found the lab's Kimtech wipes on the sink counter, outside, and a blue wash bottle on the second work table
-   inside. It also shows a coiled blue air hose on the consumables desk. If that is ever used as a blow gun,
-   it is what the IPA sign's "Never blow powder off" rules out.
-4. **Take gloves off at the exit, then wash.** The gloves sign's note says to take them off inside before
-   leaving and wash your hands. The sink door opens onto the sink counter (with the eye-rinse hose), so the
-   natural route out is through that door. Gloves go in the used-wipe can or a lidded bin by the door, then
-   hands get washed at the sink. One-way traffic (in by the island door, out by the sink door) is the green
-   route on the plan. It is optional, but it keeps clean hands and fresh gloves away from the way out.
-5. **Wall-mount the Class D extinguisher.** It stands on the floor by the 154A door, about 3 m from the
-   sink door, which is close enough: NFPA 10 and OSHA
-   ([1910.157(d)(6)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157)) ask for a Class D
-   unit within 75 ft of a combustible metal powder hazard. Its wall
-   mount is still open on the punch list ([#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288)),
-   and a location sign above it would make it findable from the enclosure.
-6. **Check the sign spots in the room before mounting.** The model is from one walk. G1 has the tall
-   carton and the H2D bench in front of it, and R2's spot behind the doser has not been photographed
-   square-on. If something blocks a spot, move the sign along the same panel rather than to another wall.
+1. **Move the gloves out of containment.** The walk's box of nitrile gloves is on the consumables desk
+   *inside*, in the far corner (frame `t0329_B`), about 3.7 m from the island door and 4.4 m from the sink
+   door. As things stand, the gloves sign can't be followed. Put a glove dispenser (S to XL) under G1 and
+   under G2. Brackets for glove boxes, a coat hook and an IPA-bottle holder were designed to print in
+   [DAL#231](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/231#issuecomment-6531430553), but
+   "Nothing has been printed". Ronnie also asked for longer gloves, since wrists were exposed (DAL#267).
+2. **Move the respirators out too, one sealed and labelled per person.** A respirator lies on the same desk,
+   beside a bag of powder (`t0329_B`). OSHA wants respirators "stored to protect them from damage,
+   contamination, dust" ([1910.134(h)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)),
+   and a mask kept in the enclosure is dusty inside before anyone puts it on. Keep them in a closed box
+   outside the island door, beside G1, each in its own labelled bag ("Designated masks for everybody",
+   DAL#267). The lab has two full-face P3 masks from AMAZEMET
+   ([DAL#309](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/309#issuecomment-7327205786))
+   and 3M half masks with 2291 P100 filters, the first kept in its resealable bag
+   ([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3930191927)). Nothing on
+   record shows a fit test or medical clearance for anyone. That has to come first: see the signs README's
+   [Before the respirator sign goes up](../README.md#before-the-respirator-sign-goes-up).
+3. **Coat hooks and a lidded bin inside each door, under I1 and I2, with the IPA station.** Hooks and a
+   glove bin inside the strips are on the punch list, and #32 proposed the way out: "Close containers → coat
+   off → gloves off → tacky mat → wash hands"
+   ([#32](https://github.com/vertical-cloud-lab/byu-vcl/issues/32#issuecomment-5719890109)). So under each I
+   sign put:
+   - the ESD coat hooks (AMAZEMET sent two ESD coats; the only hooks now are on the room door,
+     [#22](https://github.com/vertical-cloud-lab/byu-vcl/issues/22#issuecomment-4049016760));
+   - a non-sparking brush, IPA in a labelled squeeze bottle, and Kimwipes;
+   - a small **self-closing metal can** for used wipes and gloves.
+
+   The order follows [PR #80's advice](https://github.com/vertical-cloud-lab/byu-vcl/pull/80#issuecomment-5531494754),
+   since the SDS lists alcohols as incompatible with the powder: dry-wipe the visible powder off first, then
+   use a damp wipe, never a wet one or a spray. Let tools and wipes dry for at least 5 minutes before anything
+   is bagged.
+
+   The can answers the signs README's open question of where used wipes go. A wipe holding IPA and aluminium
+   fines is flammable waste, and AMAZEMET's equipment list asks for a "Container for flammable waste". The
+   punch list still has the waste stream for metal-powder wipes open. Until it's settled, empty the can into
+   hazardous waste, not the general bin.
+
+   Ronnie's other idea cuts the wiping down: tools that always stay inside (DAL#267). The walk also shows a
+   coiled blue air hose on the consumables desk. If that is ever used as a blow gun, that is what the IPA
+   sign's "Never blow powder off" rules out.
+4. **Wash hands at the sink on the way out.** The gloves sign says to take them off inside and wash. The sink
+   door opens onto the sink counter with its eye-rinse hose, so leaving that way puts the hand wash two steps
+   from the strips. #32 puts it plainly: "The hand-wash is the control, not a second pair of gloves." One-way
+   traffic, in by the island door and out by the sink door, is the green route on the plan. It is optional.
+   The eye rinse has no test or flush log on record ([#18](https://github.com/vertical-cloud-lab/byu-vcl/issues/18)
+   is open), and tacky mats are unconfirmed.
+5. **Check the strips hold the air in.** Negative pressure has never been tested, and on one run "the smell
+   made it out of the enclosure, too" ([#305](https://github.com/vertical-cloud-lab/byu-vcl/issues/305)). A
+   tissue held at each strip door should be drawn inward. The punch list has this test. The only AirGradient
+   is inside the enclosure (alert above 5 µg/m³ PM2.5 for 15 min; peaks of 15.0 on 10 Nov and 17.7 on 13 Nov),
+   so nothing measures the room the doors open onto.
+6. **Wall-mount the Class D extinguisher.** It stands on the floor by the 154A door, about 3 m from the sink
+   door, which is close enough: NFPA 10 and OSHA
+   ([1910.157(d)(6)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157)) want a Class D
+   unit within 75 ft of a combustible metal powder hazard. A mount about 4 ft west of the strip curtain was
+   proposed in [DAL#126](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/126#issuecomment-7022893851).
+   The mount is still open on the punch list ([#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288)).
+7. **Store the IPA and the powder the way the college's plan says.** Page 9 of the
+   [chemical hygiene plan](../../../byu-engineering-lab-safety-plan-chemical-hygiene-plan-2024.pdf) says:
+   - "Flammable chemicals are to be stored in Flammable Storage Cabinets unless permission by the College is
+     otherwise granted". The lab bought 4 L of IPA
+     ([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353377493)),
+     and no flammables cabinet is on record. Only the day's squeeze bottle belongs at the IPA station.
+   - "Do not store chemicals above shoulder level". Yet powder bags and dosed cups have gone on the "top shelf
+     of metal cabinet within the enclosure"
+     ([PR #232](https://github.com/vertical-cloud-lab/byu-vcl/pull/232#issuecomment-6326950156)). If that shelf
+     is above shoulder height, keep the jars on the shelves below it, and secure the cabinet to the wall, which
+     the same page asks of shelving.
+8. **Check the sign spots in the room before mounting.** The model is from one walk. G1 has the tall carton
+   and the H2D bench in front of it, and R2's spot behind the doser has not been photographed square-on. If
+   something blocks a spot, move the sign along the same panel rather than to another wall.
 
 ## Regenerating `plan.png`
 

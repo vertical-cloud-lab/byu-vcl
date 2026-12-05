@@ -156,7 +156,7 @@ def main():
            font=font(21, "Regular"), fill=GREY, spacing=6)
     y += 74
     thumbs = [("gloves", ["G1, G2", "Outside each strip door, at eye", "level (centre 60 in), with a glove", "dispenser right under it"]),
-              ("ipa-wipe", ["I1, I2", "Inside each door, back to back with", "the gloves sign. Under it: a brush,", "IPA wipes, a self-closing metal can"]),
+              ("ipa-wipe", ["I1, I2", "Inside each door, back to back with", "the gloves sign. Under it: coat hooks,", "brush, IPA, wipes, a self-closing can"]),
               ("respirator", ["R1, R2, R3", "Powder cabinet doors; the steel behind", "the prep table (doser, balance); the", "wall beside the atomizer"])]
     for kind, lines in thumbs:
         t = Image.open(PREVIEWS / f"{kind}.png").convert("RGB")
