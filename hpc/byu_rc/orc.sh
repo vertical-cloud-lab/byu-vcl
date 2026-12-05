@@ -100,7 +100,7 @@ setup_smoke() {
     fi
     # Blender's own Linux build, checked against the sha256 list Blender publishes beside it
     if [ -x "$BLENDER" ]; then
-        echo "Blender $BLENDER_VERSION is already in ${WORK/#$HOME/~}/apps"
+        echo "Blender $BLENDER_VERSION is already in ${WORK/#"$HOME"/\~}/apps"
     else
         local series="${BLENDER_VERSION%.*}" tarball="blender-$BLENDER_VERSION-linux-x64.tar.xz" tmp
         local url="https://download.blender.org/release/Blender$series"
@@ -172,6 +172,7 @@ smoke() {
     gpu="$(sbatch --parsable --job-name=vcl-smoke-gpu ${q:+--qos=$q} --gpus="$GPUS" ${EXCLUDE:+--exclude="$EXCLUDE"} \
         --export="ALL,SMOKE_DIR=$dir,GPU_ENV=$GPU_ENV,BLENDER=$BLENDER,ORC_HERE=$HERE" "$HERE/smoke_gpu.sbatch")"
     echo "$cpu $gpu" > "$dir/jobs.txt"
+    echo "$stamp" > "$dir/stamp.txt"
     echo "smoke $stamp: CPU array job $cpu (4 tasks), GPU job $gpu ($GPUS, QOS ${q:-default})"
     echo "next: bash orc.sh status smoke; when both are done, fetch smoke from the runner"
 }
@@ -196,7 +197,7 @@ submit_twin() {  # PLAN [BRANCH]
         want="$(python3 "$HERE/twin_orc.py" tree "$tmp/$file")"
         [ "$tree" = "$want" ] || die "$branch's vertical-lab/twin is $tree, and $file was made for $want: re-cut the plan on this engine first"
         d="$WORK/twin6/$name"
-        [ ! -e "$d" ] || die "${d/#$HOME/~} exists for another plan file; move it first"
+        [ ! -e "$d" ] || die "${d/#"$HOME"/\~} exists for another plan file; move it first"
         mkdir -p "$d/jobs" "$d/stage" "$WORK/twin6/.plans"
         mv "$tmp/$file" "$d/$file"
         rmdir "$tmp"
@@ -309,6 +310,8 @@ fetch() {  # on the runner
     stamp="${stamp#*-}"
     case "$WHAT" in
     smoke)
+        local own; own="$(cat "$tmp/x/smoke/stamp.txt" 2>/dev/null || true)"   # the smoke test's own time
+        [[ $own =~ ^[0-9]{8}T[0-9]{6}Z$ ]] && stamp="$own"
         mkdir -p "$top/hpc/byu_rc/results/smoke/$stamp"
         cp -r "$tmp/x/smoke/." "$top/hpc/byu_rc/results/smoke/$stamp/"
         python3 "$HERE/twin_orc.py" smoke-summary "$top/hpc/byu_rc/results/smoke/$stamp" \
