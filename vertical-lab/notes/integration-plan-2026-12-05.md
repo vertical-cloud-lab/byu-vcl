@@ -64,8 +64,8 @@ Each lane is one branch, so the items in a lane run one after another. Lanes run
 | A | **T3** final fold: all tiers, sensitivities, replay seed | PR 427 | Opus | 6 | the last wave | none |
 | **B** the twin video's branch | (in flight) re-cut, told to wait | issue 425, run [47545630996](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545630996) | Opus | | | none expected |
 | B | **T4** the cut's code brought to round 6 (no upload) | issue 425 | Opus | 6 | T1 (side by side with T2 and the waves) | none |
-| B | **T5** the round-6 preview | issue 425 | Opus | 6 | T3 and T4 | unlisted |
-| B | **T6** the final video | issue 425 | Opus | 2-3 | your OK on T5 | **public, subscribers notified** |
+| B | **T5** the round-6 preview | the PR T4 opens | Opus | 6 | T3 and T4 | unlisted |
+| B | **T6** the final video | the PR T4 opens | Opus | 2-3 | your OK on T5 | **public, subscribers notified** |
 | **C** `claude/issue-303-20261103-1736` | **V1** fold the clean children, port the leftovers, docs to today | PR 318 | Fable | 5-6 | now | none |
 | C children (own branches) | **V2, V3, V4** renders still on old frames; new animation | three new issues, or PR 318 one after another | Opus | 6 each | V1 | unlisted clips |
 | C | **V5** round 21's long-form | PR 318 | Opus | 6 | V2-V4 merged | public, not notified |
@@ -155,18 +155,19 @@ Both pings were bare, so both runs are on Opus.
 |---|---|---|---|---|---|
 | conventional | BOFN | lean | $78k ($91k) | $92k | 21 / 4 |
 | conventional | BOFN | reorder | $133k ($162k) | $117k | 21 / 4.5 |
-| conventional | heuristic | lean | $217k ($232k) | $125k | 35 / 6 |
-| conventional | heuristic | reorder | $316k ($352k) | $150k | 37 / 7 |
+| conventional | heuristic (Al), funnel (Cu) | lean | $217k ($232k) | $125k | 35 / 6 |
+| conventional | heuristic (Al), funnel (Cu) | reorder | $316k ($352k) | $150k | 37 / 7 |
 | conventional | pKGFN | lean | $84k ($110k) | $88k | 21 / 4 |
 | conventional | pKGFN | reorder | $132k ($169k) | $118k | 21 / 5 |
 | automated | BOFN | lean | $341k ($475k) | $2.45M ($2.9M) | 2,181 / 98 |
 | automated | BOFN | reorder | $477k ($717k) | $4.49M ($5.7M) | 2,742 / 43 |
-| automated | heuristic | lean | $799k ($971k) | $1.10M ($1.3M) | 355 / 216 |
-| automated | heuristic | reorder | $945k ($1.06M) | $1.69M ($2.0M) | 495 / 313 |
+| automated | heuristic (Al), funnel (Cu) | lean | $799k ($971k) | $1.10M ($1.3M) | 355 / 216 |
+| automated | heuristic (Al), funnel (Cu) | reorder | $945k ($1.06M) | $1.69M ($2.0M) | 495 / 313 |
 | automated | pKGFN | lean | $369k ($501k) | $2.29M ($3.3M) | 2,308 / 49.5 |
 | automated | pKGFN | reorder | $507k ($683k) | $4.37M (**$60.6M**, seed 5) | 2,508 / 46.5 |
 
-The reference figures are $240k (aluminium) and $120k (copper) for the two years. The rows' own list of gates kept is
+The third policy is the rows' `fast`: the heuristic on aluminium and the funnel on copper. The reference figures are
+$240k (aluminium) and $120k (copper) for the two years. The rows' own list of gates kept is
 "WIP limit, capacity, decision windows, stock"; "optimizers: blend-screen cap" is among the gates removed. This is my
 tabulation of raw fields (`campaigns.<k>.spent`, `n_alloys_made`, `n_new_demonstrated`), not a reviewed analysis.
 
@@ -265,7 +266,7 @@ student is "Student" there and here).
 Start by reading the final comment of the run that added the Dec 4 changes as switches (run 47545621248) and build on what it left. If that run is still going, or a twin-slices wave is running on this branch, stop and say so.
 
 1. Fold tier 1's 192 rows (they are still 16 slice files; `out/twin6/left.md` says 1,392 left). Label them as the baseline: engine tree e3d828c, every Dec 4 switch off.
-2. Before any spend figure goes in a table, explain the copper spend. From the rows, campaign money over two years, medians of 16 seeds: the automated lab's copper is $2.3M-4.5M with BOFN and pKGFN (2,200-2,700 alloys made, 43-98 new ones demonstrated), $1.1M-1.7M with the heuristic, and one run (vertical, parallel, pkgfn3, reorder, seed 5) is $60.6M. The conventional lab's is $88k-150k. Say what bounds spending now that the money gates are gone (the rows list WIP limit, capacity, decision windows and stock as kept, and the blend-screen cap as removed), whether the DED blend screen has a physical capacity in the model, and whether seed 5 is a bug. If something needs fixing, add the fix as a switch that defaults to today's behaviour so tier 1 stays the baseline, and say so; don't change a default.
+2. Before any spend figure goes in a table, explain the copper spend. From the rows, campaign money over two years, medians of 16 seeds: the automated lab's copper is $2.3M-4.5M with BOFN and pKGFN (2,200-2,700 alloys made, 43-98 new ones demonstrated), $1.1M-1.7M with the funnel, and one run (vertical, parallel, pkgfn3, reorder, seed 5) is $60.6M. The conventional lab's is $88k-150k. Say what bounds spending now that the money gates are gone (the rows list WIP limit, capacity, decision windows and stock as kept, and the blend-screen cap as removed), whether the DED blend screen has a physical capacity in the model, and whether seed 5 is a bug. If something needs fixing, add the fix as a switch that defaults to today's behaviour so tier 1 stays the baseline, and say so; don't change a default.
 3. Write `twin/like6.py` for round 6's rows (`r6`, money by category instead of a budget) with the names the video's round switch imports (`load_all`, `gk`, `median_seed`, `arm_stats`, `to_target`, `counters`, `HORIZON`), and `out/twin6/like6.json` with `targets`, `four_way`, `arms`, `policy_effect`, `economics`, `used`. Round 6 has no targets of its own yet: define them and say why.
 4. Report, for both labs: spend by category and over time; spend to each target; cost per alloy with fixed costs booked from the day each item is online (round 5 charged them from day 0); the 26 shared station roles and which ones bind; idle time by cause; decisions; crucible dates; HPC use; the conventional atomizer's busiest week against the limit of 8.
 5. For each lab, in plain words: why it stops, waits or keeps spending, and when.
@@ -361,7 +362,8 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
 
 #### T5. The round-6 preview
 
-- **Thread and branch:** the video's PR from T4 (or issue 425). **Model:** Opus. **Hours:** 6.
+- **Thread and branch:** the PR that T4 opens, not issue 425: a run started on the issue gets a new branch and can't
+  push to that PR's. **Model:** Opus. **Hours:** 6.
 - **Post only after** T3 and T4. **Uploads:** one, **unlisted**. **Supersedes:** Ty6njW-GF74 (round 5's preview).
 
 ```text
@@ -829,8 +831,8 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
      needs a physical bound (DED hours, people, stock), not a money one.
 3. **How much of the grid.** On the final engine it is all 1,392 runs again: at tier 1's measured cost, one to two
    weeks of waves. T2 will say which arms it would run on 12 seeds first.
-4. **eBay.** Issue 424's eBay listings (active and sold) were refused from the runner. A lab Pi's home connection is
-   the documented route for sites that block datacenters; whether to use it for this is yours to say.
+4. **eBay.** Issue 424's eBay listings (active and sold) were refused from the runner. A lab Pi's connection is the
+   documented route for sites that refuse datacenter addresses; whether to use it for this is yours to say.
 5. **"Two versions"** from the meeting (the lab as you would build it, and the one buildable with what is at hand):
    the transcript doesn't say enough to plan from. Tell T2 if it should be an arm.
 6. **T6's go.** Watch T5's preview; T6 is the upload that notifies subscribers.
@@ -891,8 +893,8 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
    its runs waits for your approval. No run of it has succeeded since 2026-10-15.
 2. **Round 15's long-form** (79FL6mTFSsI) is the newest public one and went out with a notification. I'd leave it up
    until round 21's is public.
-3. **The public highlight** is still the 11-28 edition (b3kamYpyCpo); its two successors are unlisted. V8 replaces
-   it; if you'd rather not wait, Y1 can make q08kX-WFmWQ public and b3kamYpyCpo private today.
+3. **The public highlight** is still the 11-28 edition (b3kamYpyCpo); its successor (q08kX-WFmWQ) is unlisted. V8
+   replaces both; if you'd rather not wait, Y1 can make q08kX-WFmWQ public and b3kamYpyCpo private today.
 4. **`youtube/yt_service.py` has no way to say "don't notify"**, and YouTube's default is to notify. Every ping above
    therefore spells out the API call. A two-line PR to main adding a `notify` argument would make that the default
    path; say if you want it and which thread to put it on.
@@ -900,9 +902,11 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
 ### 7.6 Merging the chains, at the end
 
 - **The twin** is one line of stacked PRs: 393 (base: PR 318's branch) ← 394 ← 400 ← 405 ← 427, with 397, 426 and 429
-  already inside a later branch, and 403, 406, 410 and 428 hanging off 3b and round 5. Once T3 is in, re-pointing PR
-  427's base at PR 318's branch and merging it marks 393, 394, 397, 400, 405 and 429 merged in one step. The video's
-  PR (T4) then merges into the same branch, which takes 426 and 428 with it; 403, 406 and 410 merge after V0c-d.
+  already inside a later branch, and 403, 406, 410 and 428 hanging off 3b and round 5. Once T3 is in, re-point PR 427's
+  base at PR 318's branch and merge it: that brings rounds 2 to 6 into the parent in one step. GitHub will mark 393
+  merged, since its base is the parent. 394, 397, 400, 405 and 429 are based on each other's branches, so they need
+  closing by hand, or their bases re-pointed at the parent first (not tested). The video's PR (T4) then merges into
+  the same branch, with 426 and 428 inside it; 403, 406 and 410 merge after V0c-d.
 - **PR 318 into main** is the last step, after V5, and it carries all of the above.
 - **The LPBF stack** merges into main on its own (7.3.7); **DAL 266** on its own after D3.
 
