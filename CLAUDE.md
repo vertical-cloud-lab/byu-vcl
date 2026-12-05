@@ -210,10 +210,17 @@ database only, so it cannot read the alloy lab's data in the same cluster.
 | `MONGODB_PASSWORD` | Substituted into `MONGODB_BLINDED_URI`. |
 | `MONGODB_DATABASE` | `digital-wetlab`. Collections: `sensor-data`, `ot2-runs`. |
 
-**Backups.** Both clusters (this one and the powder doser's `Cluster0`, in the second Atlas
-org) are backed up weekly to Zenodo by `mongodb-backup.yml`, with read-only users whose URIs
+**Backups.** Both clusters (this one and the powder doser's `Cluster0`, in project
+`Project 0` of the same org) are backed up weekly to Zenodo by `mongodb-backup.yml`, with read-only users whose URIs
 are secrets of the `mongodb-backup` environment, not of `@claude` runs. See
 [`mongodb-backup/README.md`](mongodb-backup/README.md), including how to restore.
+
+**Atlas access.** Sterling is the org's only Org Owner. The lab Gmail (byu.vcl@gmail.com)
+and Brandon Munk are Org Members with Project Data Access Read/Write + Project Read Only, so
+they can read and edit data but not manage users, network access or clusters. Many people
+can sign in to the lab Gmail, so never give it an owner or admin role. `Project 0` was moved
+here on 2026-12-05 from a second org that Atlas created when the lab Gmail signed up (now
+empty); its connection string and database users did not change.
 
 **HiveMQ Cloud** — free Serverless cluster, TLS on 8883 (WebSocket 8884). The free tier has
 no per-topic permissions: every credential is `PUBLISH_SUBSCRIBE` across all topics, so
