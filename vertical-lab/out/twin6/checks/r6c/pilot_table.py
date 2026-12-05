@@ -31,22 +31,27 @@ def main():
          "its two-year readout. Everything is simulated.", ""]
     # 1. metal waits
     L += ["## 1. Metal waited for", "",
-          "Days a charge or a screen waited for a metal item, and for anything else, to each readout (`main`), and "
-          "in round 6b's two-year run (`r6b`, the reorder rule, its own draws).", "",
-          "| Lab | Seed | Campaign | Metal-wait days at 2 / 3 / 5 y | Other waits at 5 y (items) | r6b: days waited (items short) |",
-          "|---|---|---|---|---|---|"]
+          "Charge-days waited (each charge or screen's wait, summed: several can wait at once) for a metal item, to "
+          "each readout (`main`); for anything else, to two years (`on2y`, the same run's first two years) and to "
+          "five (`main`); and for anything at all in round 6b's two-year run (`r6b`, the reorder rule, its own "
+          "draws).", "",
+          "| Lab | Seed | Campaign | Metal: charge-days at 2 / 3 / 5 y | Other: charge-days at 2 / 5 y (stockouts at 5 y) | "
+          "Items short | r6b: charge-days (stockouts) |",
+          "|---|---|---|---|---|---|---|"]
     for lab in labs:
         for s in seeds:
-            m, b = by.get((lab, s, "main")), by.get((lab, s, "r6b"))
+            m, b, o2 = by.get((lab, s, "main")), by.get((lab, s, "r6b")), by.get((lab, s, "on2y"))
             for k in CAMPS:
                 at = (m or {}).get("readouts", {}).get("at", {})
                 mw = " / ".join(_f((at.get(d, {}).get("campaigns", {}).get(k) or {}).get("metal_wait_days"), 1)
                                 for d in ("730", "1096", "1826"))
                 st5 = ((m or {}).get("stock") or {}).get(k) or {}
+                st2 = ((o2 or {}).get("stock") or {}).get(k) or {}
                 bs = ((b or {}).get("stock") or {}).get(k) or {}
-                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {mw} | {_f(st5.get('other_wait_days'), 1)} "
-                         f"({', '.join(st5.get('other_items_short') or []) or '-'}) | {_f(bs.get('days_waited'), 1)} "
-                         f"({bs.get('n_stockouts', '-')} stockouts) |")
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {mw} | {_f(st2.get('other_wait_days'), 0)} / "
+                         f"{_f(st5.get('other_wait_days'), 0)} ({st5.get('n_stockouts', '-')}) | "
+                         f"{', '.join(st5.get('other_items_short') or []) or '-'} | {_f(bs.get('days_waited'), 0)} "
+                         f"({bs.get('n_stockouts', '-')}) |")
     # 2. stock money
     L += ["", "## 2. What the metal stock costs", "",
           "Stock bought to two and five years and left on the shelf at the end, generous (`main`; `on2y` at two "
