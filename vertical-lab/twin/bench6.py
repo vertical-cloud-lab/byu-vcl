@@ -453,13 +453,19 @@ def read_events(path) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- rows on disk
+def _slice_files(name):
+    """An experiment's slice files of rows. A slice's errors (``<name>.slice-<K>.errors.jsonl``, which the same
+    pattern matches) are not rows: a failed run must stay to do, and must not count as a seed."""
+    return sorted(p for p in RUNS.glob(f"{name}.slice-*.jsonl") if not p.name.endswith(".errors.jsonl"))
+
+
 def _lines(name):
     """An experiment's rows: the packed file, rows appended since, and any slice's rows not yet folded in."""
     out = []
     px = RUNS / f"{name}.jsonl.xz"
     if px.exists():
         out += lzma.decompress(px.read_bytes()).decode().splitlines()
-    for p in [RUNS / f"{name}.jsonl"] + sorted(RUNS.glob(f"{name}.slice-*.jsonl")):
+    for p in [RUNS / f"{name}.jsonl"] + _slice_files(name):
         if p.exists():
             out += p.read_text().splitlines()
     return [l for l in out if l.strip()]
@@ -505,7 +511,7 @@ def fold():
     slice files, and pack. Prints what each slice brought and anything that came twice."""
     for name in EXPERIMENTS:
         have = _done_no_slices(name)
-        for p in sorted(RUNS.glob(f"{name}.slice-*.jsonl")):
+        for p in _slice_files(name):                                   # a slice's errors stay where they are
             new, twice = [], []
             for line in p.read_text().splitlines():
                 if not line.strip():

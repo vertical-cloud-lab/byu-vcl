@@ -82,10 +82,12 @@ def tables(S) -> str:
          "`python -m twin.like6`, which reads tier 1b's rows instead, unchanged, once all twelve arms have them.", "",
          "Money is tracked, not limited. **A campaign's own money** is its stock, consumables, partners and services "
          "and scale-up stages; **the lab's money** is its capital (new and used), facility and labour, shared between "
-         "the campaigns 2 : 1 (aluminium : copper) where a campaign's share is needed. Tier 1's queues had no end and "
-         "a step is paid when it is booked, so money **to day 730** here is the money booked less the fees of "
-         "bookings that start after day 730 (`out/twin6/checks/late6.md`); the stock those bookings draw is still "
-         "in, since it was bought before day 730.", "",
+         "the campaigns 2 : 1 (aluminium : copper) where a campaign's share is needed. "
+         + ("Tier 1's queues had no end and " if tier == "1" else "")
+         + "a step is paid when it is booked, so money **to day 730** here is the money booked less the fees of "
+         "bookings that start after day 730 (`out/twin6/checks/late6.md`); the stock those bookings draw, and the "
+         "supplies each action is charged when admitted ($25-$120), are still in, since they were paid before day "
+         "730.", "",
          "## Targets", "",
          "| Target | Aluminium | Copper |", "|---|---|---|"]
     names = {"T1": "T1: the best existing alloy on this synthetic benchmark",
@@ -147,7 +149,8 @@ def tables(S) -> str:
             cells.append(f"{x['best_mean']:.3f} ± {x['best_se']:.3f}")
         L.append(f"| {_arm_name(a)} | " + " | ".join(cells) + " |")
     L += ["", "Counters, mean over seeds (round 5's definitions: designed = candidates the HPC stream computed; "
-              "lots made = powder lots; alloys tested = new alloys through the full chain):", "",
+              "lots made = powder lots; tested = designs through the full chain, re-made references included, so a "
+              "little above the new alloys section 5 divides by):", "",
           "| Arm | Al designed | Al lots | Al alloys made | Al printed | Al tested | Cu designed | Cu lots | "
           "Cu alloys made | Cu printed | Cu tested |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, a in _arms(S):
@@ -164,7 +167,8 @@ def tables(S) -> str:
     # ------------------------------------------------------------------ 3. policy and stock effects
     L += ["## 3. Within one lab: the policy and the stock rule", "",
           "Policy: the cheap policy's median day over BOFN's or pKGFN's, same lab, stock rule and seeds (above 1: the "
-          "optimizer is faster). Stock: lean over stocked, same lab and policy.", "",
+          "optimizer is faster); the seeds that got there are the optimizer's vs the cheap policy's. Stock: lean over "
+          "stocked, same lab and policy; the seeds are stocked vs lean.", "",
           "| Lab | Stock | Optimizer | Campaign | T1 | T2 | T3 |", "|---|---|---|---|---|---|---|"]
     pe = {}
     for r in S["policy_effect"]:
@@ -199,11 +203,14 @@ def tables(S) -> str:
     for k, a in _arms(S):
         lab = a["spend"]["lab"]
         v = [lab[x][-1] for x in LAB_CATS]
-        L.append(f"| {_arm_name(a)} | " + " | ".join(_usd(x) for x in v) + f" | {_usd(sum(v))} |")
+        tot = lab["total"][-1] if "total" in lab else sum(v)          # the median of each seed's total
+        L.append(f"| {_arm_name(a)} | " + " | ".join(_usd(x) for x in v) + f" | {_usd(tot)} |")
     L += ["", "### Over time", "",
           "Cumulative own money at each quarter's end and at the end of the run (median over seeds of each seed's "
-          "total, as booked: a quarter's figure includes bookings made by then for later work, so tier 1's figures "
-          "run ahead of the work, most in the automated lab's copper with BOFN and pKGFN).", ""]
+          "total, as booked: a quarter's figure includes bookings made by then for later work"
+          + (", so tier 1's figures run ahead of the work, most in the automated lab's copper with BOFN and pKGFN"
+             if tier == "1" else "")
+          + "; the end column is as booked too, so it is above section 4's money to day 730 by the late fees).", ""]
     days = None
     for k, a in _arms(S):
         days = a["spend"]["days"]
@@ -227,7 +234,10 @@ def tables(S) -> str:
     L += ["## 5. Money to each target, and per alloy", "",
           "Own money on the day the campaign first got there (median over the seeds that did): its stock, "
           "consumables, partners and services, as the row's `spend_to_target` counts it (the scale-up stages left "
-          "out); and with its share of the lab's money paid by then (2 : 1, capital at purchase).", "",
+          "out); and with its share of the lab's money paid by then (2 : 1, capital at purchase). T1 and T2 are the "
+          "engine's own figures on the day; T3, which the engine doesn't price, is read off the weekly spend curve "
+          "(within about 2 % of the daily cash log). A seed that never got there is counted at its money as booked "
+          "by the end of the run.", "",
           "| Arm | Campaign | T1 own | T1 with the lab's | T2 own | T2 with the lab's | T3 own | T3 with the lab's |",
           "|---|---|---|---|---|---|---|---|"]
     for k, a in _arms(S):
@@ -267,8 +277,10 @@ def tables(S) -> str:
           "Each role's busiest quarter: its unit-hours used by both campaigns over the hours it offered (the lab's own "
           "stations and the outside routes of a role together), mean over seeds; in brackets, its busiest station "
           "where that differs and is over 70 % (pooling an in-house station with an idle outside route can hide a "
-          "full one). **Bold** binds: the role or one of its stations over 70 % in some quarter. The conventional lab "
-          "has 26 roles; the automated lab has the same 26 and its robot cell.", ""]
+          "full one). **Bold** binds: the role or one of its stations over 70 % in some quarter. A partner capped at "
+          "so many sessions in so many days (Utah's MIDI and MX-Lab, Mines, Valimet, Ames, 3D Powder Tech) offers "
+          "those sessions at its hours a session, not its calendar; Ames, one session in 300 days, is taken over the "
+          "whole run. The conventional lab has 26 roles; the automated lab has the same 26 and its robot cell.", ""]
     for lab in ("vertical", "conventional"):
         arms = _arms(S, lab)
         if not arms:
@@ -288,7 +300,8 @@ def tables(S) -> str:
                 v = f"{100 * x['peak']:.0f} %"
                 bs, bp = x.get("busiest_station"), x.get("busiest_station_peak")
                 if bp is not None and bp > 0.7 and abs(bp - x["peak"]) > 0.005:
-                    v += f" ({'in house' if bs.endswith('@vcl') else bs} {100 * bp:.0f} %)"
+                    nm = "in house" if bs.endswith("@vcl") else ("the partner's sessions" if bs == role else bs)
+                    v += f" ({nm} {100 * bp:.0f} %)"
                 cells.append(f"**{v}**" if x["binds"] else v)
             shd = (ref["shared"].get(role) or {}).get("share") or {}
             sh = shd.get("flaime_al", 0.0) if shd else None
@@ -373,7 +386,8 @@ def tables(S) -> str:
     L += ["## 12. Stock and the purchasing look-back", "",
           "As run (medians over seeds): charges, the share that waited for stock, the days they waited in all, and "
           "the money on stock. The look-back (twin/like6.py ``lookback``) is what should have been bought, from what "
-          "the seeds actually used: an order every 8 weeks, placed a 90 % lead time ahead (never before day 0), for "
+          "the seeds actually used: an order every 8 weeks, placed a 90 % lead time ahead (never before day 0; the "
+          "engine's own lead, with the ordering office's delay and a failed channel, though not a commodity shock), for "
           "the use until the next order arrives, net of what is on hand. **For every seed** covers the heaviest "
           "seed's use, so it avoids every stockout that can be avoided; **90 %** covers nine seeds in ten. "
           "Item-weeks short add up, over the items that ran short in any seed, the weeks a seed was short (mean over "

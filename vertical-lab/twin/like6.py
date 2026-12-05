@@ -36,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
+from twin import accel as AC
 from twin import bench2 as B2
 from twin import bench6 as B6
 from twin import like3b as L3
@@ -135,7 +136,7 @@ TARGETS_WHY = (
     "there, and its cost is reported beside it (the campaign's own money on that day, and with the lab's money). T3, "
     "three quarters of the way, is new: in tier 1 the automated lab's BOFN and pKGFN reach T2 at most 24 days after "
     "T1 (Kaplan-Meier medians), because their first good alloy clears both, and they end at 0.81-0.82 (aluminium) and "
-    "0.72-0.75 (copper) against the oracle's 0.855 and 0.757. T1 and T2 can't say how far past that first good alloy a "
+    "0.73-0.74 (copper) against the oracle's 0.855 and 0.757. T1 and T2 can't say how far past that first good alloy a "
     "lab gets; T3 can. It was chosen after seeing tier 1, so it is for Sterling to confirm or replace before tier 1b "
     "is read.")
 
@@ -154,7 +155,8 @@ def _station_tables() -> dict:
         tw = R6.Twin6(specs, B6.make_policies("fast", 0), plan=plan, seed=0, horizon_days=int(HORIZON),
                       opts=cfg["opts"], pol_names=B6.pol_names("fast"))
         out[lab] = dict(st={k: (float(r.st.fee_usd), float(r.st.rate_usd_h)) for k, r in tw.fac4.res.items()},
-                        drift=float(tw.campaigns["flaime_al"].market.sc.service_drift))
+                        drift=float(tw.campaigns["flaime_al"].market.sc.service_drift),
+                        per_period={k: tuple(r.st.per_period) for k, r in tw.fac4.res.items() if r.st.per_period})
     _C["tabs"] = out
     return out
 
@@ -175,7 +177,11 @@ def late_fees(row) -> dict | None:
     tab = _station_tables()[row["cfg"]["lab"]]
     st, g = tab["st"], 1.0 + tab["drift"]
     out = {k: dict(partners_services=0.0, consumables=0.0, n=0, latest_d=None) for k in CAMPS}
-    for e in json.loads(lzma.decompress(p.read_bytes()))["events"]:
+    ev = json.loads(lzma.decompress(p.read_bytes()))
+    stk = (ev.get("round6") or {}).get("stock") or {}
+    _C[("stockmax", rid)] = {k: (None if (stk.get(k) or {}).get("stockouts") is None else
+                                 max((w for _, _, w in stk[k]["stockouts"]), default=0.0)) for k in CAMPS}
+    for e in ev["events"]:
         if e["t0_h"] <= HORIZON * H or e["station"] in ("hpc", "robot", "operator") or \
                 str(e.get("what") or "").startswith("stage"):
             continue
@@ -210,8 +216,11 @@ def to_target(row, camp, tv):
 
 
 def usd_to_target(row, camp, tv):
-    """(the campaign's own money on the day it first reached the target, reached?), censored at its own money to day
-    730. Own money as the row's ``spend_to_target`` counts it: stock, consumables, partners and services."""
+    """(the campaign's own money on the day it first reached the target, reached?), censored at its own money as booked
+    by the end of the run: the basis of a seed that got there, whose figure is as booked by that day (fees prepaid for
+    later bookings in), so a censored seed is never below what it would have shown on any day it could have got
+    there. Own money as the row's ``spend_to_target`` counts it: stock, consumables, partners and services. A target
+    the engine didn't price (T3) is read off the weekly spend curve, linear between weeks."""
     c = row["campaigns"][camp]
     h = B2.hit(c["curve_new"], tv, 2)
     if h:
@@ -220,7 +229,7 @@ def usd_to_target(row, camp, tv):
                 return float(s["direct_usd"]), True
         # a target the row didn't price (T3): the weekly spend curve at that day
         return float(_own_at(row, camp, h[0])), True
-    o = own(row, camp)
+    o = own(row, camp, to730=False)
     return float(sum(o[k] for k in DIRECT)), False
 
 
@@ -281,7 +290,7 @@ def factor(conv, vert, camp, tv, x="days", n_boot=2000, seed=0):
         i = rng.integers(n, size=n)
         boots.append(L3._ratio(L3.km(xc[i], ec[i]), L3.km(xv[i], ev[i])))
     b = np.array([v for v in boots if not math.isnan(v)])
-    lo, hi = (float(np.quantile(b, 0.025)), float(np.quantile(b, 0.975))) if len(b) else (float("nan"),) * 2
+    lo, hi = AC._q(b, [0.025, 0.975]) if len(b) else (float("nan"),) * 2      # nearest rank: an infinite draw stays one
     both = ec & ev
     d = (xc - xv)[both]
     inf_c, inf_v = np.where(ec, xc, np.inf), np.where(ev, xv, np.inf)
@@ -448,19 +457,36 @@ def _online_d(row) -> dict:
     return {k: float(v["online_h"]) / H for k, v in b.items() if v.get("online_h") is not None}
 
 
-def fixed_costs(row, upto_d=HORIZON, from_online=True) -> float:
+def _people_share(row) -> dict:
+    """Each campaign's share of the hours booked on people (the operator role), the hands-on labour's split."""
+    b = {k: 0.0 for k in CAMPS}
+    for d in rx(row)["shared"].values():
+        if d["role"] == "operator":
+            for k, v in d["busy"].items():
+                if k in b:
+                    b[k] += float(sum(v))
+    t = sum(b.values())
+    return {k: b[k] / t for k in CAMPS} if t > 0 else dict(SHARE)
+
+
+def fixed_costs(row, upto_d=HORIZON, from_online=True, camp=None) -> float:
     """The lab's fixed costs to day ``upto_d``, round 3's basis (twin/econ.py: each item's depreciation, service,
     electricity and floor space, the building's share for its floor, the open floor, the fixed staff), each item's
     from the day it is online (``from_online``; round 5 charged every item from day 0), plus the hands-on hours booked
-    on people (the row's labour less the fixed staff)."""
+    on people (the row's labour less the fixed staff). An item bought used is depreciated at what was paid for it
+    (its service contract, utilities and floor are a new one's). With ``camp``, that campaign's part: its share of
+    the fixed costs (2 : 1) and of the hands-on hours by the people's hours it booked."""
     from twin import econ as E
     built = row["cfg"]["lab"] == "vertical"
     fkey = "vertical_lab" if built else "proposed"
     on = _online_d(row) if (built and from_online) else {}
+    used = ((rx(row).get("used") or {}).get("items") or {}) if built else {}
     tot = 0.0
     for it in E.items(fkey):
         a = E.item_annual(it)
-        yr = a["capex"] + a["service"] + a["utilities"] + a["space"] + a["space_capex"]
+        u = used.get(it.key)
+        dep = a["capex"] * (float(u["usd_paid"]) / float(u["capex_new"]) if u and u.get("capex_new") else 1.0)
+        yr = dep + a["service"] + a["utilities"] + a["space"] + a["space_capex"]
         t0 = on.get(it.key, 0.0) if from_online else 0.0
         tot += yr * max(0.0, upto_d - t0) / 365.0
     f = E.facility_key(fkey)
@@ -472,7 +498,10 @@ def fixed_costs(row, upto_d=HORIZON, from_online=True) -> float:
     lab = np.interp(upto_d, np.array(sp["days"], float), np.array(sp["lab"]["labour"], float)) \
         if upto_d < HORIZON else float(sp["totals"]["lab"]["labour"])
     hands_on = max(0.0, lab - staff * upto_d / 365.0)
-    return tot + staff * upto_d / 365.0 + hands_on
+    fixed = tot + staff * upto_d / 365.0
+    if camp is None:
+        return fixed + hands_on
+    return SHARE[camp] * fixed + _people_share(row)[camp] * hands_on
 
 
 def economics(A, T) -> dict:
@@ -484,8 +513,9 @@ def economics(A, T) -> dict:
                                for lab, f in (("vertical", "vertical_lab"), ("conventional", "proposed"))}, arms={},
                basis="fixed costs: twin/econ.py's items (depreciation straight line over each item's life, service, "
                      "electricity, floor space and the building's share), the open floor and the fixed staff, from "
-                     "the day each item is online (the space's open floor from the day the space is ready); plus "
-                     "the hands-on hours booked on people. Shared between the campaigns 2 : 1.")
+                     "the day each item is online (the space's open floor from the day the space is ready), an item "
+                     "bought used depreciated at what was paid for it; shared between the campaigns 2 : 1. Plus the "
+                     "hands-on hours booked on people, each campaign's own (by the operators' hours it booked).")
     for key, lab, pol, st in main_keys(A):
         arm = A.get(key, {})
         if len(arm) < MIN_SEEDS:
@@ -503,8 +533,8 @@ def economics(A, T) -> dict:
                 o730.append(o)
                 n_al.append(n)
                 if n:
-                    per_on.append((o + SHARE[camp] * fx_on[s]) / n)
-                    per_0.append((o + SHARE[camp] * fx_0[s]) / n)
+                    per_on.append((o + fixed_costs(r, camp=camp)) / n)
+                    per_0.append((o + fixed_costs(r, from_online=False, camp=camp)) / n)
                     per_c.append(o / n)
             c = dict(own_730_median=float(np.median(o730)), new_alloys_mean=float(np.mean(n_al)),
                      per_alloy_median=float(np.median(per_on)) if per_on else None,
@@ -517,24 +547,45 @@ def economics(A, T) -> dict:
                     if not ok:
                         continue
                     day = to_target(r, camp, T[tn][camp])[0]
-                    vals.append(u + SHARE[camp] * fixed_costs(r, upto_d=day))
+                    vals.append(u + fixed_costs(r, upto_d=day, camp=camp))
                 c[tn] = dict(n=len(vals), of=len(arm), median=float(np.median(vals)) if vals else None)
             d[camp] = c
         out["arms"][key] = d
     return out
 
 
+QUARTER_D = HORIZON / 8.0                 # the row's ``shared`` quarters
+
+
+def _session_hours(row, st, d, cap) -> list:
+    """What a partner capped at ``n`` sessions in every ``days`` (its ``per_period``) offered each quarter, in
+    hours: the sessions its cap allows while it is online (n x days online / days) at its hours a session in this run
+    (the row's monthly busy hours over its jobs). The row's own ``avail`` is calendar hours, as if the partner were
+    the lab's around the clock, which makes a partner whose every session is taken look idle."""
+    n, days = cap
+    m = ((row.get("r4") or {}).get("monthly") or {}).get(st) or {}
+    jobs, busy = float(sum(m.get("jobs") or [])), float(sum(m.get("busy") or []))
+    per_job = busy / jobs if jobs > 0 else 1.0
+    on = float(d.get("online_h") or 0.0) / H
+    return [n * max(0.0, min((q + 1) * QUARTER_D, HORIZON) - max(q * QUARTER_D, on)) / days * per_job
+            for q in range(len(d["avail"]))]
+
+
 def shared(A, key) -> dict:
     """Each station role's use by campaign (unit-hours) against what it offered, by quarter, mean over seeds: the role
     as a whole (the lab's own stations and the outside routes of a role together) and each of its stations. A role
     binds when the role, or any one of its stations, is over 70 % used in some quarter: pooling an in-house station
-    with an idle outside route can hide a station that is full. The robot cell (the automated lab's only role the
-    conventional lab hasn't) is reported with the rest."""
+    with an idle outside route can hide a station that is full. A partner capped at so many sessions in so many days
+    offers those sessions, not its calendar (``_session_hours``); one whose cap spans more than a quarter (Ames: one
+    in 300 days) is taken over the whole run, since a single session in a quarter is over that quarter's share. The
+    robot cell (the automated lab's only role the conventional lab hasn't) is reported with the rest."""
     arm = A.get(key, {})
     if not arm:
         return {}
+    tabs = _station_tables()
     agg, per = {}, {}
     for r in arm.values():
+        caps = tabs[r["cfg"]["lab"]].get("per_period", {})
         for st, d in rx(r)["shared"].items():
             g = agg.setdefault(d["role"], dict(busy={}, avail=None, stations=set()))
             g["stations"].add(st)
@@ -543,20 +594,29 @@ def shared(A, key) -> dict:
                 b = g["busy"].setdefault(camp, np.zeros(len(arr)))
                 b[:len(arr)] += np.array(arr) / len(arm)
                 tot = np.array(arr, float) if tot is None else tot + np.array(arr, float)
-            av = np.array(d["avail"]) / len(arm)
+            cap = caps.get(st)
+            av = np.array(_session_hours(r, st, d, cap) if cap else d["avail"], float) / len(arm)
             g["avail"] = av if g["avail"] is None else g["avail"] + av
-            q = per.setdefault(st, dict(busy=np.zeros(len(av)), avail=np.zeros(len(av)), external=d.get("external")))
+            q = per.setdefault(st, dict(busy=np.zeros(len(av)), avail=np.zeros(len(av)), external=d.get("external"),
+                                        whole_run=bool(cap and cap[1] > QUARTER_D), cap=list(cap) if cap else None))
             if tot is not None:
                 q["busy"][:len(tot)] += tot / len(arm)
             q["avail"] += av
     out = {}
     for role, g in sorted(agg.items()):
         tot = sum(g["busy"].values()) if g["busy"] else np.zeros_like(g["avail"])
-        util = [float(b / a) if a > 0 else None for b, a in zip(tot, g["avail"])]
+        if all(per[st]["whole_run"] for st in g["stations"]):
+            a_all = float(np.sum(g["avail"]))
+            util = [float(np.sum(tot)) / a_all if a_all > 0 else None] * len(g["avail"])
+        else:
+            util = [float(b / a) if a > 0 else None for b, a in zip(tot, g["avail"])]
         sp = {}
         for st in sorted(g["stations"]):
             q = per[st]
-            u = [float(b / a) for b, a in zip(q["busy"], q["avail"]) if a > 0]
+            if q["whole_run"]:
+                u = [float(np.sum(q["busy"]) / np.sum(q["avail"]))] if np.sum(q["avail"]) > 0 else []
+            else:
+                u = [float(b / a) for b, a in zip(q["busy"], q["avail"]) if a > 0]
             sp[st] = round(max(u), 3) if u else None
         top = max(((st, v) for st, v in sp.items() if v is not None), key=lambda kv: kv[1], default=(None, None))
         peak = max((u for u in util if u is not None), default=None)
@@ -565,6 +625,7 @@ def shared(A, key) -> dict:
                          avail=[round(float(x), 1) for x in g["avail"]],
                          share={c: round(float(np.sum(v) / max(np.sum(tot), 1e-9)), 3) for c, v in g["busy"].items()},
                          peak=peak, station_peaks=sp, busiest_station=top[0], busiest_station_peak=top[1],
+                         session_caps={st: per[st]["cap"] for st in sorted(g["stations"]) if per[st]["cap"]},
                          binds=bool((peak is not None and peak > 0.7) or (top[1] is not None and top[1] > 0.7)))
     return out
 
@@ -686,6 +747,16 @@ def atom_weeks(A, key) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- stock, look-back
+def stock_wait_max(row, camp) -> float:
+    """The longest a charge waited for stock in this run: from the event log's full list where it is kept (a row
+    keeps its first 400 stockouts only), else from the row's."""
+    late_fees(row)
+    v = (_C.get(("stockmax", B6.run_id(row["cfg"]))) or {}).get(camp)
+    if v is None:
+        v = max((w for _, _, w in rx(row)["stock"][camp].get("stockouts", [])), default=0.0)
+    return float(v)
+
+
 def stock_summary(A, key) -> dict:
     arm = A.get(key, {})
     out = {}
@@ -697,7 +768,7 @@ def stock_summary(A, key) -> dict:
                          short_frac=float(np.mean([s.get("charges_short_frac", 0) for s in S])),
                          wait_mean_d=float(np.mean([s.get("wait_mean_d", 0) for s in S])),
                          wait_p90_d=float(np.mean([s.get("wait_p90_d", 0) for s in S])),
-                         wait_max_d=float(max((w for s in S for _, _, w in s.get("stockouts", [])), default=0.0)),
+                         wait_max_d=float(max((stock_wait_max(r, camp) for r in arm.values()), default=0.0)),
                          bought_usd=float(np.mean([s["bought_usd"] for s in S])),
                          left_usd=float(np.mean([s["left_usd"] for s in S])),
                          items_short={k: sum(1 for s in S if k in s["items_short"]) for k in
@@ -710,7 +781,8 @@ def lookback(A, key, qs=(1.0, 0.9), period_w=8) -> dict:
 
     From what the campaigns actually used (every seed's weekly use of each item, ``r6.stock.<k>.use_weekly``), a
     schedule for each item that ran short: an order every ``period_w`` weeks, each placed one 90 % lead time (the
-    catalogue's median lead x its spread ** 1.28, twin/supply.py) before the week it should arrive, never before day 0,
+    engine's own lead, the ordering office's delay and a failed channel included: ``lead90``) before the week it
+    should arrive, never before day 0,
     for the use until the next order arrives, net of what is on hand (the day-0 prestock and earlier orders) and at
     least the minimum order. The use is taken at the ``q`` quantile over seeds: 1.0 is the schedule that avoids every
     stockout that can be avoided in every seed (the heaviest seed's use, so the most left over); 0.9 leaves about one
@@ -737,7 +809,10 @@ def lookback(A, key, qs=(1.0, 0.9), period_w=8) -> dict:
         for i, s in enumerate(seeds):
             for it, w in S[i]["use_weekly"].items():
                 U.setdefault(it, np.zeros((len(seeds), nw)))[i, :] = (list(w[:nw]) + [0.0] * max(0, nw - len(w)))
-        pre = C.PRESTOCK[camp]
+        pre = dict(C.PRESTOCK[camp])
+        if "graphite_crucible" in pre:              # round 6: the day-0 crucibles are coated-crucible stock
+            from twin import round6 as R6
+            pre[R6.ITEM.key] = pre.get(R6.ITEM.key, 0.0) + pre.pop("graphite_crucible")
         scheds = {}
         for q in qs:
             items, tot_usd, tot_left, tot_short, tot_unav = {}, 0.0, 0.0, 0.0, 0.0
@@ -767,11 +842,30 @@ def lookback(A, key, qs=(1.0, 0.9), period_w=8) -> dict:
     return out
 
 
+def lead90(I, n=40000) -> float:
+    """The 90th percentile of an order's days to arrive as the engine draws them (``supply.Market.lead_time``, round
+    5's ``_place``): the item's lognormal lead, ground shipping for hazmat, the ordering office's delay (its median
+    and spread, and the chance of a lapsed order) and a failed first channel (``p_fail``, ``fail_days``). A commodity
+    shock's longer leads and backorders depend on the run, and are left out: this is a floor."""
+    key = ("lead90", I.key)
+    if key not in _C:
+        from twin import supply
+        M = supply.Market
+        rng = np.random.default_rng(20261205)
+        lt = I.lead_days * np.exp(rng.normal(0.0, math.log(I.lead_gsd), n))
+        if I.hazmat:
+            lt = lt + rng.uniform(2.0, 5.0, n)
+        lt = lt + M.OFFICE_MEDIAN_DAYS * np.exp(rng.normal(0.0, math.log(M.OFFICE_GSD), n))
+        lt = lt + M.OFFICE_LAPSE_DAYS * (rng.random(n) < M.OFFICE_LAPSE_P)
+        lt = lt + I.fail_days * (rng.random(n) < I.p_fail)
+        _C[key] = float(np.quantile(lt, 0.9))
+    return _C[key]
+
+
 def _schedule(I, cum, p0, q, period_w, nw) -> dict:
     """One item's buying schedule against every seed's cumulative weekly use ``cum`` (seeds x weeks)."""
-    z = 1.2816
-    lead90 = I.lead_days * I.lead_gsd ** z + (4.0 if I.hazmat else 0.0)
-    lead_w = int(math.ceil(lead90 / 7.0))
+    l90 = lead90(I)
+    lead_w = int(math.ceil(l90 / 7.0))
     arr = np.zeros(nw + lead_w + period_w + 2)
     arr[0] = p0
     orders, have, k = [], p0, 0
@@ -798,7 +892,7 @@ def _schedule(I, cum, p0, q, period_w, nw) -> dict:
     merged = {}
     for d_, qq in orders:
         merged[d_] = merged.get(d_, 0.0) + qq
-    return dict(name=I.name, unit=I.unit, lead_median_d=I.lead_days, lead90_d=round(lead90, 1), prestock=p0,
+    return dict(name=I.name, unit=I.unit, lead_median_d=I.lead_days, lead90_d=round(l90, 1), prestock=p0,
                 first_use_after_prestock_d=float(np.median(fu)) if fu else None,
                 orders=[(int(d_), round(qq, 4)) for d_, qq in sorted(merged.items())], total_qty=round(have - p0, 4),
                 usd_day0=round(usd, 2), weeks_short_mean=round(float(np.mean(n_short)), 2),

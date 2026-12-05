@@ -2,7 +2,7 @@
 
 Every number on this page is **tier 1's (the baseline: twin tree e3d828c, every Dec 4 switch off, the queue without an end), to be replaced by tier 1b's**. Rows: the experiment `arms_pre` (twin tree e3d828c), 12+ seeds an arm, two years each. Written by `python -m twin.like6`, which reads tier 1b's rows instead, unchanged, once all twelve arms have them.
 
-Money is tracked, not limited. **A campaign's own money** is its stock, consumables, partners and services and scale-up stages; **the lab's money** is its capital (new and used), facility and labour, shared between the campaigns 2 : 1 (aluminium : copper) where a campaign's share is needed. Tier 1's queues had no end and a step is paid when it is booked, so money **to day 730** here is the money booked less the fees of bookings that start after day 730 (`out/twin6/checks/late6.md`); the stock those bookings draw is still in, since it was bought before day 730.
+Money is tracked, not limited. **A campaign's own money** is its stock, consumables, partners and services and scale-up stages; **the lab's money** is its capital (new and used), facility and labour, shared between the campaigns 2 : 1 (aluminium : copper) where a campaign's share is needed. Tier 1's queues had no end and a step is paid when it is booked, so money **to day 730** here is the money booked less the fees of bookings that start after day 730 (`out/twin6/checks/late6.md`); the stock those bookings draw, and the supplies each action is charged when admitted ($25-$120), are still in, since they were paid before day 730.
 
 ## Targets
 
@@ -12,7 +12,7 @@ Money is tracked, not limited. **A campaign's own money** is its stock, consumab
 | T2: halfway from it to the best alloy | 0.6393 | 0.6565 |
 | T3: three quarters of the way (new; to confirm) | 0.7474 | 0.7069 |
 
-Round 6 changed what limits the labs (money is tracked, not limited) but not the synthetic truths, the search spaces or round 2's oracle, so round 5's two targets keep their meaning and keep round 6 comparable with rounds 3-5: T1, a new alloy that matches the best existing one (the best reference alloy's true utility), and T2, one halfway from there to the best alloy the oracle found. With no budget, a target is reached when the work gets there, and its cost is reported beside it (the campaign's own money on that day, and with the lab's money). T3, three quarters of the way, is new: in tier 1 the automated lab's BOFN and pKGFN reach T2 at most 24 days after T1 (Kaplan-Meier medians), because their first good alloy clears both, and they end at 0.81-0.82 (aluminium) and 0.72-0.75 (copper) against the oracle's 0.855 and 0.757. T1 and T2 can't say how far past that first good alloy a lab gets; T3 can. It was chosen after seeing tier 1, so it is for Sterling to confirm or replace before tier 1b is read.
+Round 6 changed what limits the labs (money is tracked, not limited) but not the synthetic truths, the search spaces or round 2's oracle, so round 5's two targets keep their meaning and keep round 6 comparable with rounds 3-5: T1, a new alloy that matches the best existing one (the best reference alloy's true utility), and T2, one halfway from there to the best alloy the oracle found. With no budget, a target is reached when the work gets there, and its cost is reported beside it (the campaign's own money on that day, and with the lab's money). T3, three quarters of the way, is new: in tier 1 the automated lab's BOFN and pKGFN reach T2 at most 24 days after T1 (Kaplan-Meier medians), because their first good alloy clears both, and they end at 0.81-0.82 (aluminium) and 0.73-0.74 (copper) against the oracle's 0.855 and 0.757. T1 and T2 can't say how far past that first good alloy a lab gets; T3 can. It was chosen after seeing tier 1, so it is for Sterling to confirm or replace before tier 1b is read.
 
 ## 1. Like with like, four ways (days to the target)
 
@@ -80,7 +80,7 @@ The conventional lab's median own money (stock, consumables, partners and servic
 | Aluminium | T1 | heuristic | 0.9x (0.7-1.5); 16/16 vs 16/16 | 0.9x (0.7-1.1); 16/16 vs 16/16 |
 | Aluminium | T1 | BOFN | 0.6x (0.4-0.7); 16/16 vs 14/16 | 0.8x (0.6-1.3); 16/16 vs 16/16 |
 | Aluminium | T1 | pKGFN | 0.6x (0.4-0.8); 16/16 vs 15/16 | 0.9x (0.6-1.3); 16/16 vs 16/16 |
-| Aluminium | T2 | heuristic | 0.7x (0.4-∞); 16/16 vs 8/16 | 0.6x (0.3-0.8); 15/16 vs 12/16 |
+| Aluminium | T2 | heuristic | 0.7x (0.5-∞); 16/16 vs 8/16 | 0.6x (0.3-0.8); 15/16 vs 12/16 |
 | Aluminium | T2 | BOFN | 0.7x (0.4-0.9); 16/16 vs 12/16 | 0.9x (0.4-1.3); 16/16 vs 16/16 |
 | Aluminium | T2 | pKGFN | 0.5x (0.5-∞); 16/16 vs 10/16 | 0.4x (0.3-1.1); 16/16 vs 15/16 |
 | Aluminium | T3 | heuristic | neither; 0/16 vs 1/16 | neither; 2/16 vs 1/16 |
@@ -94,7 +94,7 @@ The conventional lab's median own money (stock, consumables, partners and servic
 | Copper | T2 | pKGFN | 0.1x (0.1-0.2); 16/16 vs 12/16 | 0.1x (0.1-∞); 16/16 vs 10/16 |
 | Copper | T3 | funnel | >= 0.4x; 16/16 vs 1/16 | >= 0.3x; 16/16 vs 3/16 |
 | Copper | T3 | BOFN | >= 0.1x; 16/16 vs 2/16 | >= 0.1x; 11/16 vs 2/16 |
-| Copper | T3 | pKGFN | 0.1x (0.1-∞); 13/16 vs 3/16 | >= 0.0x; 11/16 vs 3/16 |
+| Copper | T3 | pKGFN | >= 0.1x; 13/16 vs 3/16 | >= 0.0x; 11/16 vs 3/16 |
 
 ## 2. The arms: days to each target, best new alloy, counters
 
@@ -115,7 +115,7 @@ Kaplan-Meier median day (seeds that got there of all), and the mean best new all
 | conventional, pKGFN, stocked | 218 (16/16) | 262 (15/16) | 532 (10/16) | 0.759 ± 0.014 | 313 (13/16) | 426 (10/16) | never (3/16) | 0.613 ± 0.045 |
 | conventional, pKGFN, lean | 422 (15/16) | 487 (10/16) | never (4/16) | 0.661 ± 0.032 | 442 (13/16) | 546 (12/16) | never (3/16) | 0.652 ± 0.024 |
 
-Counters, mean over seeds (round 5's definitions: designed = candidates the HPC stream computed; lots made = powder lots; alloys tested = new alloys through the full chain):
+Counters, mean over seeds (round 5's definitions: designed = candidates the HPC stream computed; lots made = powder lots; tested = designs through the full chain, re-made references included, so a little above the new alloys section 5 divides by):
 
 | Arm | Al designed | Al lots | Al alloys made | Al printed | Al tested | Cu designed | Cu lots | Cu alloys made | Cu printed | Cu tested |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -134,7 +134,7 @@ Counters, mean over seeds (round 5's definitions: designed = candidates the HPC 
 
 ## 3. Within one lab: the policy and the stock rule
 
-Policy: the cheap policy's median day over BOFN's or pKGFN's, same lab, stock rule and seeds (above 1: the optimizer is faster). Stock: lean over stocked, same lab and policy.
+Policy: the cheap policy's median day over BOFN's or pKGFN's, same lab, stock rule and seeds (above 1: the optimizer is faster); the seeds that got there are the optimizer's vs the cheap policy's. Stock: lean over stocked, same lab and policy; the seeds are stocked vs lean.
 
 | Lab | Stock | Optimizer | Campaign | T1 | T2 | T3 |
 |---|---|---|---|---|---|---|
@@ -205,12 +205,12 @@ The lab's money by day 730 (median over seeds):
 
 | Arm | capital, new | capital, used | facility | labour | total |
 |---|---|---|---|---|---|
-| automated, heuristic / funnel, stocked | $4.16M | $68k | $1.15M | $456k | $5.83M |
-| automated, heuristic / funnel, lean | $4.16M | $68k | $1.15M | $408k | $5.78M |
+| automated, heuristic / funnel, stocked | $4.16M | $68k | $1.15M | $456k | $5.84M |
+| automated, heuristic / funnel, lean | $4.16M | $68k | $1.15M | $408k | $5.79M |
 | automated, BOFN, stocked | $4.16M | $68k | $1.15M | $516k | $5.89M |
-| automated, BOFN, lean | $4.16M | $68k | $1.15M | $440k | $5.81M |
-| automated, pKGFN, stocked | $4.16M | $68k | $1.15M | $511k | $5.88M |
-| automated, pKGFN, lean | $4.16M | $68k | $1.15M | $450k | $5.82M |
+| automated, BOFN, lean | $4.16M | $68k | $1.15M | $440k | $5.83M |
+| automated, pKGFN, stocked | $4.16M | $68k | $1.15M | $511k | $5.89M |
+| automated, pKGFN, lean | $4.16M | $68k | $1.15M | $450k | $5.84M |
 | conventional, heuristic / funnel, stocked | $0 | $0 | $98k | $138k | $236k |
 | conventional, heuristic / funnel, lean | $0 | $0 | $98k | $110k | $208k |
 | conventional, BOFN, stocked | $0 | $0 | $98k | $104k | $202k |
@@ -220,7 +220,7 @@ The lab's money by day 730 (median over seeds):
 
 ### Over time
 
-Cumulative own money at each quarter's end and at the end of the run (median over seeds of each seed's total, as booked: a quarter's figure includes bookings made by then for later work, so tier 1's figures run ahead of the work, most in the automated lab's copper with BOFN and pKGFN).
+Cumulative own money at each quarter's end and at the end of the run (median over seeds of each seed's total, as booked: a quarter's figure includes bookings made by then for later work, so tier 1's figures run ahead of the work, most in the automated lab's copper with BOFN and pKGFN; the end column is as booked too, so it is above section 4's money to day 730 by the late fees).
 
 | Arm | Campaign | day 91 | day 182 | day 273 | day 364 | day 455 | day 546 | day 637 | day 728 | end |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -268,7 +268,7 @@ The lab's money (capital, facility, labour) at each quarter's end:
 
 ## 5. Money to each target, and per alloy
 
-Own money on the day the campaign first got there (median over the seeds that did): its stock, consumables, partners and services, as the row's `spend_to_target` counts it (the scale-up stages left out); and with its share of the lab's money paid by then (2 : 1, capital at purchase).
+Own money on the day the campaign first got there (median over the seeds that did): its stock, consumables, partners and services, as the row's `spend_to_target` counts it (the scale-up stages left out); and with its share of the lab's money paid by then (2 : 1, capital at purchase). T1 and T2 are the engine's own figures on the day; T3, which the engine doesn't price, is read off the weekly spend curve (within about 2 % of the daily cash log). A seed that never got there is counted at its money as booked by the end of the run.
 
 | Arm | Campaign | T1 own | T1 with the lab's | T2 own | T2 with the lab's | T3 own | T3 with the lab's |
 |---|---|---|---|---|---|---|---|
@@ -299,46 +299,46 @@ Own money on the day the campaign first got there (median over the seeds that di
 
 ### Per new alloy tested, with fixed costs from the day each item is online
 
-fixed costs: twin/econ.py's items (depreciation straight line over each item's life, service, electricity, floor space and the building's share), the open floor and the fixed staff, from the day each item is online (the space's open floor from the day the space is ready); plus the hands-on hours booked on people. Shared between the campaigns 2 : 1.
+fixed costs: twin/econ.py's items (depreciation straight line over each item's life, service, electricity, floor space and the building's share), the open floor and the fixed staff, from the day each item is online (the space's open floor from the day the space is ready), an item bought used depreciated at what was paid for it; shared between the campaigns 2 : 1. Plus the hands-on hours booked on people, each campaign's own (by the operators' hours it booked).
 
 Fixed costs a year if everything ran all year: automated $1.18M, conventional $121k. The conventional lab's equipment is all there on day 0, so its two bases agree.
 
 | Arm | Lab's fixed, 2 y (online / day 0) | Campaign | new alloys tested | own per alloy | with fixed, from online | with fixed, from day 0 (round 5) | to T1 with fixed | to T2 with fixed | to T3 with fixed |
 |---|---|---|---|---|---|---|---|---|---|
-| automated, heuristic / funnel, stocked | $2.22M / $2.58M | Aluminium | 584 | $1.7k | $4.2k | $4.6k | $89k | $838k (15/16) | $1.10M (2/16) |
-| automated, heuristic / funnel, stocked | $2.22M / $2.58M | Copper | 301 | $5.6k | $8.0k | $8.3k | $575k | $685k | $807k |
-| automated, heuristic / funnel, lean | $2.17M / $2.53M | Aluminium | 583 | $1.5k | $3.9k | $4.3k | $108k | $903k | - (0/16) |
-| automated, heuristic / funnel, lean | $2.17M / $2.53M | Copper | 210 | $5.3k | $8.7k | $9.2k | $424k | $464k | $615k |
-| automated, BOFN, stocked | $2.27M / $2.64M | Aluminium | 109 | $5.1k | $20k | $22k | $303k | $303k | $491k |
-| automated, BOFN, stocked | $2.27M / $2.64M | Copper | 48 | $85k | $103k | $105k | $1.19M | $1.46M | $2.62M (11/16) |
-| automated, BOFN, lean | $2.20M / $2.56M | Aluminium | 106 | $4.4k | $19k | $21k | $488k | $488k | $599k |
-| automated, BOFN, lean | $2.20M / $2.56M | Copper | 94 | $25k | $32k | $33k | $989k | $1.15M | $1.27M |
-| automated, pKGFN, stocked | $2.26M / $2.63M | Aluminium | 111 | $5.5k | $21k | $23k | $292k | $416k | $533k |
-| automated, pKGFN, stocked | $2.26M / $2.63M | Copper | 52 | $85k | $104k | $107k | $1.04M | $1.15M | $2.30M (11/16) |
-| automated, pKGFN, lean | $2.21M / $2.57M | Aluminium | 120 | $4.1k | $18k | $20k | $507k | $522k | $664k |
-| automated, pKGFN, lean | $2.21M / $2.57M | Copper | 61 | $49k | $65k | $68k | $840k | $1.08M | $1.79M (13/16) |
-| conventional, heuristic / funnel, stocked | $364k / $364k | Aluminium | 103 | $3.2k | $5.7k | $5.7k | $67k | $280k (12/16) | $374k (1/16) |
-| conventional, heuristic / funnel, stocked | $364k / $364k | Copper | 7 | $24k | $41k | $41k | $149k (13/16) | $149k (9/16) | $204k (3/16) |
-| conventional, heuristic / funnel, lean | $336k / $336k | Aluminium | 65 | $3.1k | $6.1k | $6.1k | $56k | $337k (8/16) | $164k (1/16) |
-| conventional, heuristic / funnel, lean | $336k / $336k | Copper | 6 | $22k | $40k | $40k | $141k (13/16) | $128k (7/16) | $201k (1/16) |
-| conventional, BOFN, stocked | $330k / $330k | Aluminium | 17 | $12k | $27k | $27k | $132k | $145k | $215k (11/16) |
-| conventional, BOFN, stocked | $330k / $330k | Copper | 5 | $30k | $54k | $54k | $120k (14/16) | $119k (10/16) | $118k (2/16) |
-| conventional, BOFN, lean | $305k / $305k | Aluminium | 7 | $17k | $50k | $50k | $192k (14/16) | $192k (12/16) | $192k (9/16) |
-| conventional, BOFN, lean | $305k / $305k | Copper | 4 | $27k | $55k | $55k | $124k (15/16) | $120k (10/16) | $106k (2/16) |
-| conventional, pKGFN, stocked | $331k / $331k | Aluminium | 21 | $11k | $23k | $23k | $120k | $140k (15/16) | $205k (10/16) |
-| conventional, pKGFN, stocked | $331k / $331k | Copper | 4 | $28k | $49k | $49k | $117k (13/16) | $116k (10/16) | $131k (3/16) |
-| conventional, pKGFN, lean | $307k / $307k | Aluminium | 11 | $10k | $29k | $29k | $174k (15/16) | $180k (10/16) | $217k (4/16) |
-| conventional, pKGFN, lean | $307k / $307k | Copper | 4 | $24k | $49k | $49k | $107k (13/16) | $129k (12/16) | $107k (3/16) |
+| automated, heuristic / funnel, stocked | $2.17M / $2.52M | Aluminium | 584 | $1.7k | $4.1k | $4.5k | $88k | $828k (15/16) | $1.08M (2/16) |
+| automated, heuristic / funnel, stocked | $2.17M / $2.52M | Copper | 301 | $5.6k | $7.9k | $8.3k | $573k | $683k | $802k |
+| automated, heuristic / funnel, lean | $2.11M / $2.47M | Aluminium | 583 | $1.5k | $3.9k | $4.2k | $108k | $886k | - (0/16) |
+| automated, heuristic / funnel, lean | $2.11M / $2.47M | Copper | 210 | $5.3k | $8.6k | $9.1k | $421k | $461k | $611k |
+| automated, BOFN, stocked | $2.22M / $2.58M | Aluminium | 109 | $5.1k | $19k | $21k | $291k | $291k | $472k |
+| automated, BOFN, stocked | $2.22M / $2.58M | Copper | 48 | $85k | $104k | $107k | $1.21M | $1.48M | $2.65M (11/16) |
+| automated, BOFN, lean | $2.15M / $2.50M | Aluminium | 106 | $4.4k | $18k | $20k | $471k | $471k | $570k |
+| automated, BOFN, lean | $2.15M / $2.50M | Copper | 94 | $25k | $33k | $34k | $1.00M | $1.17M | $1.30M |
+| automated, pKGFN, stocked | $2.21M / $2.57M | Aluminium | 111 | $5.5k | $20k | $22k | $281k | $402k | $516k |
+| automated, pKGFN, stocked | $2.21M / $2.57M | Copper | 52 | $85k | $105k | $108k | $1.05M | $1.17M | $2.34M (11/16) |
+| automated, pKGFN, lean | $2.16M / $2.51M | Aluminium | 120 | $4.1k | $17k | $19k | $481k | $500k | $637k |
+| automated, pKGFN, lean | $2.16M / $2.51M | Copper | 61 | $49k | $66k | $69k | $854k | $1.10M | $1.82M (13/16) |
+| conventional, heuristic / funnel, stocked | $364k / $364k | Aluminium | 103 | $3.2k | $5.8k | $5.8k | $69k | $288k (12/16) | $384k (1/16) |
+| conventional, heuristic / funnel, stocked | $364k / $364k | Copper | 7 | $24k | $39k | $39k | $143k (13/16) | $143k (9/16) | $194k (3/16) |
+| conventional, heuristic / funnel, lean | $336k / $336k | Aluminium | 65 | $3.1k | $6.3k | $6.3k | $57k | $342k (8/16) | $166k (1/16) |
+| conventional, heuristic / funnel, lean | $336k / $336k | Copper | 6 | $22k | $39k | $39k | $138k (13/16) | $124k (7/16) | $194k (1/16) |
+| conventional, BOFN, stocked | $330k / $330k | Aluminium | 17 | $12k | $27k | $27k | $136k | $149k | $222k (11/16) |
+| conventional, BOFN, stocked | $330k / $330k | Copper | 5 | $30k | $51k | $51k | $117k (14/16) | $115k (10/16) | $114k (2/16) |
+| conventional, BOFN, lean | $305k / $305k | Aluminium | 7 | $17k | $51k | $51k | $194k (14/16) | $196k (12/16) | $195k (9/16) |
+| conventional, BOFN, lean | $305k / $305k | Copper | 4 | $27k | $54k | $54k | $122k (15/16) | $118k (10/16) | $102k (2/16) |
+| conventional, pKGFN, stocked | $331k / $331k | Aluminium | 21 | $11k | $24k | $24k | $123k | $143k (15/16) | $210k (10/16) |
+| conventional, pKGFN, stocked | $331k / $331k | Copper | 4 | $28k | $47k | $47k | $114k (13/16) | $111k (10/16) | $126k (3/16) |
+| conventional, pKGFN, lean | $307k / $307k | Aluminium | 11 | $10k | $30k | $30k | $177k (15/16) | $183k (10/16) | $221k (4/16) |
+| conventional, pKGFN, lean | $307k / $307k | Copper | 4 | $24k | $48k | $48k | $104k (13/16) | $126k (12/16) | $103k (3/16) |
 
 ## 6. The shared station roles
 
-Each role's busiest quarter: its unit-hours used by both campaigns over the hours it offered (the lab's own stations and the outside routes of a role together), mean over seeds; in brackets, its busiest station where that differs and is over 70 % (pooling an in-house station with an idle outside route can hide a full one). **Bold** binds: the role or one of its stations over 70 % in some quarter. The conventional lab has 26 roles; the automated lab has the same 26 and its robot cell.
+Each role's busiest quarter: its unit-hours used by both campaigns over the hours it offered (the lab's own stations and the outside routes of a role together), mean over seeds; in brackets, its busiest station where that differs and is over 70 % (pooling an in-house station with an idle outside route can hide a full one). **Bold** binds: the role or one of its stations over 70 % in some quarter. A partner capped at so many sessions in so many days (Utah's MIDI and MX-Lab, Mines, Valimet, Ames, 3D Powder Tech) offers those sessions at its hours a session, not its calendar; Ames, one session in 300 days, is taken over the whole run. The conventional lab has 26 roles; the automated lab has the same 26 and its robot cell.
 
 ### The automated lab
 
 | Role | heuristic / funnel, stocked | heuristic / funnel, lean | BOFN, stocked | BOFN, lean | pKGFN, stocked | pKGFN, lean | Al share (BOFN, stocked) |
 |---|---|---|---|---|---|---|---|
-| ames | 1 % | 1 % | 1 % | 1 % | 1 % | 1 % | 0 % |
+| ames | **80 %** | **74 %** | 59 % | 49 % | 59 % | 51 % | 0 % |
 | atomizer | **90 %** | **79 %** | **87 %** | **85 %** | **85 %** | **86 %** | 39 % |
 | byu_icpms | 1 % | 1 % | 1 % | 2 % | 1 % | 2 % | 0 % |
 | byu_sem | 20 % | 18 % | 22 % | 22 % | 23 % | 22 % | 19 % |
@@ -349,8 +349,8 @@ Each role's busiest quarter: its unit-hours used by both campaigns over the hour
 | furnace | 4 % | 3 % | 2 % | 2 % | 2 % | 2 % | 49 % |
 | hardness | 3 % | 3 % | 6 % | 6 % | 6 % | 6 % | 4 % |
 | immersion | **94 %** | **73 %** | 27 % | 56 % | 29 % | 32 % | 0 % |
-| lpbf_3dpt | 1 % | 0 % | 0 % | 0 % | 0 % | 0 % | 100 % |
-| mines_x2 | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| lpbf_3dpt | 29 % | 10 % | 7 % | 9 % | 7 % | 6 % | 100 % |
+| mines_x2 | 57 % | 32 % | 53 % | 43 % | 57 % | 46 % | 0 % |
 | nsl | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
 | operator | 58 % | 49 % | **80 %** | 64 % | **79 %** | 68 % | 31 % |
 | pip | 2 % | 1 % | 9 % | 9 % | 9 % | 10 % | 5 % |
@@ -361,16 +361,16 @@ Each role's busiest quarter: its unit-hours used by both campaigns over the hour
 | sieve | 8 % | 9 % | 8 % | 7 % | 8 % | 8 % | 59 % |
 | tensile | 3 % | 3 % | 1 % | 2 % | 1 % | 1 % | 34 % |
 | tensile_hot | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | - |
-| utah_midi | 25 % | 27 % | 8 % | 8 % | 8 % | 8 % | 100 % |
-| utah_mxlab | 25 % | 20 % | **47 % (in house 93 %)** | **45 % (in house 91 %)** | **46 % (in house 93 %)** | **46 % (in house 91 %)** | 0 % |
-| valimet | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 100 % |
+| utah_midi | 48 % | 50 % | 16 % | 15 % | 16 % | 15 % | 100 % |
+| utah_mxlab | **76 %** | 70 % | **93 % (the partner's sessions 95 %)** | **91 %** | **93 %** | **91 %** | 0 % |
+| valimet | 38 % | 38 % | 27 % | 35 % | 27 % | 27 % | 100 % |
 | xrd | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | - |
 
 ### The conventional lab
 
 | Role | heuristic / funnel, stocked | heuristic / funnel, lean | BOFN, stocked | BOFN, lean | pKGFN, stocked | pKGFN, lean | Al share (BOFN, stocked) |
 |---|---|---|---|---|---|---|---|
-| ames | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| ames | 46 % | 32 % | 50 % | 41 % | 49 % | 46 % | 0 % |
 | atomizer | **90 %** | **74 %** | **86 %** | 62 % | **85 %** | 62 % | 75 % |
 | byu_icpms | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
 | byu_sem | 4 % | 3 % | 3 % | 2 % | 3 % | 2 % | 77 % |
@@ -381,8 +381,8 @@ Each role's busiest quarter: its unit-hours used by both campaigns over the hour
 | furnace | 2 % | 1 % | 1 % | 0 % | 1 % | 0 % | 84 % |
 | hardness | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 35 % |
 | immersion | 2 % | 2 % | 2 % | 1 % | 2 % | 1 % | 0 % |
-| lpbf_3dpt | 2 % | 1 % | 0 % | 0 % | 0 % | 0 % | 100 % |
-| mines_x2 | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| lpbf_3dpt | 60 % | 35 % | 10 % | 6 % | 8 % | 8 % | 100 % |
+| mines_x2 | **100 %** | **82 %** | **93 %** | **82 %** | **93 %** | **82 %** | 0 % |
 | nsl | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
 | operator | 29 % | 23 % | 21 % | 16 % | 22 % | 16 % | 79 % |
 | pip | 0 % | 0 % | 1 % | 0 % | 1 % | 0 % | 44 % |
@@ -392,9 +392,9 @@ Each role's busiest quarter: its unit-hours used by both campaigns over the hour
 | sieve | 5 % | 4 % | 5 % | 4 % | 5 % | 4 % | 93 % |
 | tensile | 3 % | 2 % | 1 % | 0 % | 1 % | 0 % | 72 % |
 | tensile_hot | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | - |
-| utah_midi | 4 % | 3 % | 2 % | 1 % | 1 % | 1 % | 100 % |
-| utah_mxlab | 1 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
-| valimet | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 100 % |
+| utah_midi | **72 %** | 50 % | 26 % | 11 % | 23 % | 17 % | 100 % |
+| utah_mxlab | **93 %** | **85 %** | **88 %** | **86 %** | **95 %** | **84 %** | 0 % |
+| valimet | 34 % | 22 % | 25 % | 14 % | 27 % | 18 % | 100 % |
 | xrd | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | - |
 
 ## 7. Idle time by cause
@@ -554,34 +554,34 @@ Atomizer runs started each week (the event logs). People run the conventional la
 
 ## 12. Stock and the purchasing look-back
 
-As run (medians over seeds): charges, the share that waited for stock, the days they waited in all, and the money on stock. The look-back (twin/like6.py ``lookback``) is what should have been bought, from what the seeds actually used: an order every 8 weeks, placed a 90 % lead time ahead (never before day 0), for the use until the next order arrives, net of what is on hand. **For every seed** covers the heaviest seed's use, so it avoids every stockout that can be avoided; **90 %** covers nine seeds in ten. Item-weeks short add up, over the items that ran short in any seed, the weeks a seed was short (mean over seeds); the **unavoidable** ones fall before an order placed on day 0 can arrive, and only stock bought before the money arrives, or a faster channel, avoids them.
+As run (medians over seeds): charges, the share that waited for stock, the days they waited in all, and the money on stock. The look-back (twin/like6.py ``lookback``) is what should have been bought, from what the seeds actually used: an order every 8 weeks, placed a 90 % lead time ahead (never before day 0; the engine's own lead, with the ordering office's delay and a failed channel, though not a commodity shock), for the use until the next order arrives, net of what is on hand. **For every seed** covers the heaviest seed's use, so it avoids every stockout that can be avoided; **90 %** covers nine seeds in ten. Item-weeks short add up, over the items that ran short in any seed, the weeks a seed was short (mean over seeds); the **unavoidable** ones fall before an order placed on day 0 can arrive, and only stock bought before the money arrives, or a faster channel, avoids them.
 
 | Arm | Campaign | charges | waited | days waited | stock bought | for every seed: stock (day-0 prices), left over, item-weeks short (all unavoidable) | 90 %: stock, item-weeks short |
 |---|---|---|---|---|---|---|---|
-| automated, heuristic / funnel, stocked | Aluminium | 2316 | 39 % | 10969 | $578k | $542k, $102k, 43 (43) | $506k, 111 |
-| automated, heuristic / funnel, stocked | Copper | 1446 | 20 % | 3772 | $1.45M | $1.27M, $194k, 63 (63) | $1.15M, 124 |
-| automated, heuristic / funnel, lean | Aluminium | 2399 | 100 % | 95109 | $471k | $576k, $111k, 45 (45) | $540k, 134 |
-| automated, heuristic / funnel, lean | Copper | 1104 | 68 % | 46487 | $942k | $1.04M, $137k, 63 (63) | $1.00M, 128 |
-| automated, BOFN, stocked | Aluminium | 1217 | 46 % | 6448 | $409k | $489k, $209k, 68 (68) | $380k, 153 |
-| automated, BOFN, stocked | Copper | 4671 | 67 % | 32028 | $3.46M | $3.24M, $1.18M, 70 (70) | $2.94M, 159 |
-| automated, BOFN, lean | Aluminium | 1178 | 100 % | 58219 | $272k | $398k, $124k, 68 (68) | $356k, 153 |
-| automated, BOFN, lean | Copper | 3784 | 100 % | 136274 | $1.72M | $2.21M, $489k, 70 (70) | $2.12M, 165 |
-| automated, pKGFN, stocked | Aluminium | 1324 | 45 % | 7860 | $432k | $419k, $127k, 68 (68) | $367k, 147 |
-| automated, pKGFN, stocked | Copper | 4784 | 67 % | 34990 | $3.54M | $3.28M, $1.12M, 70 (70) | $2.83M, 156 |
-| automated, pKGFN, lean | Aluminium | 1254 | 100 % | 60654 | $298k | $442k, $148k, 68 (68) | $397k, 149 |
-| automated, pKGFN, lean | Copper | 3702 | 100 % | 128707 | $1.64M | $2.17M, $527k, 70 (70) | $2.04M, 159 |
-| conventional, heuristic / funnel, stocked | Aluminium | 396 | 22 % | 1707 | $74k | $68k, $12k, 44 (44) | $62k, 73 |
-| conventional, heuristic / funnel, stocked | Copper | 74 | 32 % | 537 | $120k | $100k, $7.3k, 62 (62) | $98k, 101 |
-| conventional, heuristic / funnel, lean | Aluminium | 310 | 99 % | 11558 | $46k | $54k, $10k, 44 (44) | $50k, 95 |
-| conventional, heuristic / funnel, lean | Copper | 73 | 77 % | 4561 | $99k | $113k, $17k, 63 (63) | $106k, 117 |
-| conventional, BOFN, stocked | Aluminium | 260 | 29 % | 2009 | $84k | $82k, $23k, 68 (68) | $67k, 123 |
-| conventional, BOFN, stocked | Copper | 44 | 54 % | 700 | $83k | $85k, $25k, 71 (71) | $76k, 140 |
-| conventional, BOFN, lean | Aluminium | 196 | 99 % | 10689 | $52k | $69k, $18k, 68 (68) | $65k, 116 |
-| conventional, BOFN, lean | Copper | 49 | 97 % | 2430 | $58k | $81k, $24k, 70 (70) | $70k, 161 |
-| conventional, pKGFN, stocked | Aluminium | 266 | 24 % | 1748 | $86k | $81k, $20k, 68 (68) | $71k, 116 |
-| conventional, pKGFN, stocked | Copper | 46 | 61 % | 787 | $82k | $80k, $21k, 71 (71) | $74k, 147 |
-| conventional, pKGFN, lean | Aluminium | 198 | 99 % | 10638 | $51k | $75k, $23k, 68 (68) | $68k, 121 |
-| conventional, pKGFN, lean | Copper | 47 | 98 % | 2376 | $59k | $72k, $16k, 70 (70) | $66k, 157 |
+| automated, heuristic / funnel, stocked | Aluminium | 2316 | 39 % | 10969 | $578k | $541k, $102k, 56 (56) | $505k, 124 |
+| automated, heuristic / funnel, stocked | Copper | 1446 | 20 % | 3772 | $1.45M | $1.27M, $194k, 86 (86) | $1.15M, 147 |
+| automated, heuristic / funnel, lean | Aluminium | 2399 | 100 % | 95109 | $471k | $576k, $111k, 60 (60) | $540k, 148 |
+| automated, heuristic / funnel, lean | Copper | 1104 | 68 % | 46487 | $942k | $1.04M, $137k, 86 (86) | $1.00M, 152 |
+| automated, BOFN, stocked | Aluminium | 1217 | 46 % | 6448 | $409k | $489k, $209k, 93 (93) | $379k, 178 |
+| automated, BOFN, stocked | Copper | 4671 | 67 % | 32028 | $3.46M | $3.23M, $1.18M, 100 (100) | $2.94M, 187 |
+| automated, BOFN, lean | Aluminium | 1178 | 100 % | 58219 | $272k | $397k, $124k, 94 (94) | $356k, 178 |
+| automated, BOFN, lean | Copper | 3784 | 100 % | 136274 | $1.72M | $2.21M, $489k, 101 (101) | $2.12M, 196 |
+| automated, pKGFN, stocked | Aluminium | 1324 | 45 % | 7860 | $432k | $419k, $127k, 93 (93) | $366k, 172 |
+| automated, pKGFN, stocked | Copper | 4784 | 67 % | 34990 | $3.54M | $3.28M, $1.12M, 100 (100) | $2.83M, 184 |
+| automated, pKGFN, lean | Aluminium | 1254 | 100 % | 60654 | $298k | $442k, $148k, 94 (94) | $397k, 175 |
+| automated, pKGFN, lean | Copper | 3702 | 100 % | 128707 | $1.64M | $2.17M, $527k, 101 (101) | $2.04M, 189 |
+| conventional, heuristic / funnel, stocked | Aluminium | 396 | 22 % | 1707 | $74k | $68k, $12k, 58 (58) | $62k, 87 |
+| conventional, heuristic / funnel, stocked | Copper | 74 | 32 % | 537 | $120k | $100k, $7.3k, 86 (86) | $98k, 123 |
+| conventional, heuristic / funnel, lean | Aluminium | 310 | 99 % | 11558 | $46k | $53k, $10k, 59 (59) | $50k, 110 |
+| conventional, heuristic / funnel, lean | Copper | 73 | 77 % | 4561 | $99k | $113k, $17k, 86 (86) | $105k, 139 |
+| conventional, BOFN, stocked | Aluminium | 260 | 29 % | 2009 | $84k | $82k, $23k, 93 (93) | $67k, 146 |
+| conventional, BOFN, stocked | Copper | 44 | 54 % | 700 | $83k | $85k, $25k, 101 (101) | $76k, 170 |
+| conventional, BOFN, lean | Aluminium | 196 | 99 % | 10689 | $52k | $68k, $18k, 93 (93) | $64k, 140 |
+| conventional, BOFN, lean | Copper | 49 | 97 % | 2430 | $58k | $81k, $24k, 100 (100) | $70k, 190 |
+| conventional, pKGFN, stocked | Aluminium | 266 | 24 % | 1748 | $86k | $81k, $20k, 93 (93) | $71k, 140 |
+| conventional, pKGFN, stocked | Copper | 46 | 61 % | 787 | $82k | $80k, $21k, 101 (101) | $74k, 177 |
+| conventional, pKGFN, lean | Aluminium | 198 | 99 % | 10638 | $51k | $74k, $23k, 93 (93) | $67k, 144 |
+| conventional, pKGFN, lean | Copper | 47 | 98 % | 2376 | $59k | $72k, $16k, 100 (100) | $65k, 186 |
 
 ### What should have been bought, and when (the stocked arms, BOFN; the schedule for every seed)
 
@@ -589,76 +589,76 @@ As run (medians over seeds): charges, the share that waited for stock, the days 
 
 | Item | seeds short | 90 % lead (d) | on hand day 0 | first use beyond it (day, median) | first orders (day: qty) | total | at day-0 prices | weeks short, all unavoidable |
 |---|---|---|---|---|---|---|---|---|
-| Al rod for machined charge cups and plugs (kg) | 16 | 5 | 10 | 133 | 49: 3.51, 105: 4.8, 161: 49, 217: 60.8 ... | 526 | $21k | 0.0 (0.0) |
-| Er metal (lab lots) (kg) | 16 | 47 | 0.025 | 231 | 119: 0.0671, 175: 0.0453, 231: 0.076, 287: 0.0615 ... | 0.5499 | $18k | 0.0 (0.0) |
-| Mn powder (kg) | 16 | 64 | 0.1 | 24 | 0: 0.399, 42: 0.117, 98: 0.912, 154: 1.64 ... | 11.64 | $4.1k | 6.5 (6.5) |
-| Sc metal (lab lots) (kg) | 16 | 47 | 0.005 | 0 | 0: 0.0279, 7: 0.03, 63: 0.0096, 119: 0.0447 ... | 0.1222 | $29k | 6.4 (6.4) |
-| Zr powder (water-wet) or Al-10Zr master alloy (kg) | 16 | 78 | 0 | 0 | 0: 0.2, 84: 0.136, 140: 0.422, 196: 0.349 ... | 3.361 | $3.0k | 12.0 (12.0) |
-| Argon cylinder (UHP) (cylinder) | 16 | 4 | 3 | 49 | 0: 1, 49: 2.06, 105: 2.23, 161: 50.3 ... | 549 | $49k | 0.0 (0.0) |
-| LPBF build plate (55 mm kit) (each) | 16 | 24 | 0 | 52 | 0: 1, 28: 5, 84: 8, 140: 18 ... | 332 | $27k | 1.3 (1.3) |
-| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 119 | 4 | 14 | 0: 22.8, 49: 65.6, 105: 94.8, 161: 44.8 ... | 730 | $256k | 14.4 (14.4) |
-| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 45 | 0 | 0 | 0: 4.17, 7: 4, 63: 3, 119: 27.3 ... | 305.8 | $61k | 7.0 (7.0) |
-| Al-5Li master alloy (kg) | 16 | 49 | 0 | 0 | 0: 1, 63: 1, 119: 1, 175: 11.4 ... | 61.08 | $12k | 6.4 (6.4) |
-| Ce metal (ingot pieces) (kg) | 15 | 45 | 0 | 0 | 0: 0.0969, 7: 0.0713, 63: 0.05, 119: 0.241 ... | 5.324 | $8.0k | 6.2 (6.2) |
-| Fe powder (kg) | 15 | 21 | 0 | 0 | 0: 0.25, 308: 0.25, 532: 0.25 | 0.75 | $225 | 3.6 (3.6) |
-| Ni powder (kg) | 12 | 21 | 0 | 0 | 0: 0.1, 196: 0.1, 252: 0.1, 588: 0.1 | 0.4 | $220 | 3.2 (3.2) |
-| Cu powder (kg) | 12 | 5 | 0 | 0 | 0: 0.45, 329: 0.45, 553: 0.45, 609: 0.45 ... | 2.25 | $450 | 0.7 (0.7) |
+| Al rod for machined charge cups and plugs (kg) | 16 | 23 | 10 | 133 | 28: 3.51, 84: 4.8, 140: 49, 196: 60.8 ... | 526 | $21k | 0.0 (0.0) |
+| Er metal (lab lots) (kg) | 16 | 74 | 0.025 | 231 | 91: 0.0671, 147: 0.0453, 203: 0.076, 259: 0.0615 ... | 0.5499 | $18k | 0.0 (0.0) |
+| Mn powder (kg) | 16 | 83 | 0.1 | 24 | 0: 0.399, 28: 0.117, 84: 0.912, 140: 1.64 ... | 11.64 | $4.1k | 8.5 (8.5) |
+| Sc metal (lab lots) (kg) | 16 | 74 | 0.005 | 0 | 0: 0.0579, 35: 0.0096, 91: 0.0447, 147: 0.005 ... | 0.1222 | $29k | 10.4 (10.4) |
+| Zr powder (water-wet) or Al-10Zr master alloy (kg) | 16 | 101 | 0 | 0 | 0: 0.211, 63: 0.125, 119: 0.422, 175: 0.349 ... | 3.361 | $3.0k | 15.0 (15.0) |
+| Argon cylinder (UHP) (cylinder) | 16 | 23 | 3 | 49 | 0: 1, 28: 2.06, 84: 2.23, 140: 50.3 ... | 549 | $49k | 0.0 (0.0) |
+| LPBF build plate (55 mm kit) (each) | 16 | 40 | 0 | 52 | 0: 1, 14: 5, 70: 8, 126: 18 ... | 332 | $27k | 2.1 (2.1) |
+| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 129 | 4 | 14 | 0: 22.8, 35: 65.6, 91: 94.8, 147: 44.8 ... | 730 | $256k | 16.4 (16.4) |
+| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 57 | 2 | 14 | 0: 6.17, 49: 3, 105: 27.3, 161: 39.5 ... | 303.8 | $61k | 6.1 (6.1) |
+| Al-5Li master alloy (kg) | 16 | 75 | 0 | 0 | 0: 1, 35: 1, 91: 1, 147: 11.4 ... | 61.08 | $12k | 10.4 (10.4) |
+| Ce metal (ingot pieces) (kg) | 15 | 62 | 0 | 0 | 0: 0.168, 49: 0.05, 105: 0.241, 161: 1.22 ... | 5.324 | $8.0k | 8.2 (8.2) |
+| Fe powder (kg) | 15 | 47 | 0 | 0 | 0: 0.25, 287: 0.25, 511: 0.25 | 0.75 | $225 | 6.5 (6.5) |
+| Ni powder (kg) | 12 | 47 | 0 | 0 | 0: 0.1, 175: 0.1, 231: 0.1, 567: 0.1 | 0.4 | $220 | 6.2 (6.2) |
+| Cu powder (kg) | 12 | 27 | 0 | 0 | 0: 0.45, 308: 0.45, 532: 0.45, 588: 0.45 ... | 2.25 | $450 | 3.1 (3.1) |
 
 **automated, BOFN, stocked, Copper.**
 
 | Item | seeds short | 90 % lead (d) | on hand day 0 | first use beyond it (day, median) | first orders (day: qty) | total | at day-0 prices | weeks short, all unavoidable |
 |---|---|---|---|---|---|---|---|---|
-| Ni powder (kg) | 16 | 21 | 0 | 0 | 0: 0.51, 140: 6.7, 196: 8.04, 308: 10 ... | 77.94 | $43k | 2.8 (2.8) |
-| Al granules 99.7 % (Cu charges) (kg) | 16 | 7 | 0 | 0 | 0: 1.37, 42: 0.45, 98: 0.504, 154: 23.4 ... | 399.7 | $17k | 2.0 (2.0) |
-| Argon cylinder (UHP) (cylinder) | 16 | 4 | 2 | 74 | 0: 1, 49: 1, 105: 1, 161: 1.98 ... | 705.8 | $64k | 0.0 (0.0) |
-| hBN nozzle and sealing rod (each) | 16 | 104 | 2 | 0 | 0: 19, 7: 6, 63: 12, 119: 633 ... | 3952 | $474k | 15.0 (15.0) |
-| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 119 | 2 | 0 | 0: 25, 49: 12, 105: 633, 161: 259 ... | 3952 | $1.38M | 17.0 (17.0) |
-| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 45 | 0 | 0 | 0: 2.5, 7: 1, 63: 1, 119: 2 ... | 659 | $132k | 7.0 (7.0) |
-| OFE copper bar C10100 for charge cups (kg) | 16 | 5 | 2 | 0 | 0: 13.7, 49: 6.86, 105: 6.83, 161: 12.6 ... | 4297 | $387k | 1.0 (1.0) |
-| Cu powder (kg) | 16 | 5 | 0 | 0 | 0: 11.4, 161: 397, 217: 217, 329: 1.39 ... | 1523 | $305k | 1.0 (1.0) |
-| Cast NAB / wrought C71500 plate (repair substrates) (each) | 16 | 5 | 0 | 0 | 0: 11, 161: 365, 217: 206, 329: 113 ... | 1868 | $280k | 1.0 (1.0) |
-| Fe powder (kg) | 16 | 21 | 0 | 0 | 0: 0.456, 28: 0.25, 84: 0.25, 140: 2.64 ... | 100.6 | $30k | 4.0 (4.0) |
-| Mn powder (kg) | 16 | 64 | 0 | 0 | 0: 0.134, 42: 0.201, 98: 4.74, 154: 3.82 ... | 71.16 | $25k | 10.0 (10.0) |
-| Ni rod or pellets (kg) | 16 | 11 | 0 | 0 | 0: 1.66, 42: 0.27, 98: 0.251, 154: 0.981 ... | 202.9 | $89k | 2.0 (2.0) |
-| Ti powder (Cu charges) (kg) | 16 | 68 | 0 | 0 | 0: 0.1, 98: 0.525, 154: 0.63, 210: 0.802 ... | 8.877 | $5.8k | 7.1 (7.1) |
-| Boron nitride spray (13 oz) (can) | 13 | 9 | 1 | 301 | 210: 1.24, 266: 1, 322: 1.72, 378: 1.06 ... | 12.18 | $646 | 0.0 (0.0) |
+| Ni powder (kg) | 16 | 47 | 0 | 0 | 0: 0.51, 119: 6.7, 175: 8.04, 287: 10 ... | 77.94 | $43k | 4.9 (4.9) |
+| Al granules 99.7 % (Cu charges) (kg) | 16 | 24 | 0 | 0 | 0: 1.37, 28: 0.45, 84: 0.504, 140: 23.4 ... | 399.7 | $17k | 4.0 (4.0) |
+| Argon cylinder (UHP) (cylinder) | 16 | 23 | 2 | 74 | 0: 1, 28: 1, 84: 1, 140: 1.98 ... | 705.8 | $64k | 0.0 (0.0) |
+| hBN nozzle and sealing rod (each) | 16 | 114 | 2 | 0 | 0: 25, 49: 12, 105: 633, 161: 259 ... | 3952 | $474k | 17.0 (17.0) |
+| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 129 | 2 | 0 | 0: 25, 35: 12, 91: 633, 147: 259 ... | 3952 | $1.38M | 19.0 (19.0) |
+| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 57 | 1 | 0 | 0: 2.5, 49: 1, 105: 2, 161: 106 ... | 658 | $132k | 9.0 (9.0) |
+| OFE copper bar C10100 for charge cups (kg) | 16 | 23 | 2 | 0 | 0: 13.7, 28: 6.86, 84: 6.83, 140: 12.6 ... | 4297 | $387k | 4.0 (4.0) |
+| Cu powder (kg) | 16 | 27 | 0 | 0 | 0: 11.4, 140: 397, 196: 217, 308: 1.39 ... | 1523 | $305k | 4.0 (4.0) |
+| Cast NAB / wrought C71500 plate (repair substrates) (each) | 16 | 23 | 0 | 0 | 0: 11, 140: 365, 196: 206, 308: 113 ... | 1868 | $280k | 4.0 (4.0) |
+| Fe powder (kg) | 16 | 47 | 0 | 0 | 0: 0.456, 7: 0.25, 63: 0.25, 119: 2.64 ... | 100.6 | $30k | 7.0 (7.0) |
+| Mn powder (kg) | 16 | 83 | 0 | 0 | 0: 0.134, 28: 0.201, 84: 4.74, 140: 3.82 ... | 71.16 | $25k | 12.0 (12.0) |
+| Ni rod or pellets (kg) | 16 | 32 | 0 | 0 | 0: 1.66, 21: 0.27, 77: 0.251, 133: 0.981 ... | 202.9 | $89k | 5.0 (5.0) |
+| Ti powder (Cu charges) (kg) | 16 | 90 | 0 | 0 | 0: 0.1, 77: 0.525, 133: 0.63, 189: 0.802 ... | 8.877 | $5.8k | 9.8 (9.8) |
+| Boron nitride spray (13 oz) (can) | 13 | 25 | 1 | 301 | 196: 1.24, 252: 1, 308: 1.72, 364: 1.06 ... | 12.18 | $646 | 0.0 (0.0) |
 
 **conventional, BOFN, stocked, Aluminium.**
 
 | Item | seeds short | 90 % lead (d) | on hand day 0 | first use beyond it (day, median) | first orders (day: qty) | total | at day-0 prices | weeks short, all unavoidable |
 |---|---|---|---|---|---|---|---|---|
-| Sc metal (lab lots) (kg) | 16 | 47 | 0.005 | 7 | 0: 0.0254, 7: 0.0148, 63: 0.0055, 119: 0.0228 ... | 0.1056 | $25k | 5.9 (5.9) |
-| Zr powder (water-wet) or Al-10Zr master alloy (kg) | 16 | 78 | 0 | 0 | 0: 0.1, 28: 0.1, 140: 0.1, 252: 0.1 ... | 0.6 | $540 | 12.0 (12.0) |
-| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 119 | 4 | 14 | 0: 15.2, 49: 8.8, 105: 10.4, 161: 6.4 ... | 96 | $34k | 14.7 (14.7) |
-| Al rod for machined charge cups and plugs (kg) | 15 | 5 | 10 | 147 | 49: 2, 105: 2, 161: 5.26, 217: 6.76 ... | 61.57 | $2.5k | 0.0 (0.0) |
-| Ce metal (ingot pieces) (kg) | 15 | 45 | 0 | 0 | 0: 0.111, 7: 0.0738, 63: 0.05, 175: 0.0616 ... | 0.9032 | $1.4k | 6.4 (6.4) |
-| Fe powder (kg) | 15 | 21 | 0 | 0 | 0: 0.25 | 0.25 | $75 | 3.6 (3.6) |
-| Argon cylinder (UHP) (cylinder) | 15 | 4 | 3 | 49 | 0: 1, 49: 1.07, 105: 1, 161: 2.59 ... | 27.93 | $2.5k | 0.0 (0.0) |
-| Al-5Li master alloy (kg) | 15 | 49 | 0 | 0 | 0: 1, 63: 1, 175: 1, 287: 1 ... | 9.522 | $1.9k | 5.9 (5.9) |
-| Mn powder (kg) | 14 | 64 | 0.1 | 18 | 0: 0.32, 42: 0.1, 98: 0.1, 154: 0.254 ... | 2.175 | $761 | 6.9 (6.9) |
-| Graphite crucible for the rePOWDER, BN-coated before use (each) | 14 | 45 | 0 | 0 | 0: 4.33, 7: 2.5, 63: 1.17, 119: 3.67 ... | 41.67 | $8.3k | 7.0 (7.0) |
-| Ni powder (kg) | 13 | 21 | 0 | 0 | 0: 0.1 | 0.1 | $55 | 3.6 (3.6) |
-| Cu powder (kg) | 10 | 5 | 0 | 0 | 0: 0.45 | 0.45 | $90 | 0.6 (0.6) |
-| LPBF build plate (55 mm kit) (each) | 9 | 24 | 0 | 66 | 0: 1, 28: 3, 84: 5, 140: 7 ... | 49 | $3.9k | 1.1 (1.1) |
-| Er metal (lab lots) (kg) | 2 | 47 | 0.025 | 556 | 231: 0.025, 623: 0.025 | 0.05 | $1.6k | 0.0 (0.0) |
+| Sc metal (lab lots) (kg) | 16 | 74 | 0.005 | 7 | 0: 0.0416, 35: 0.005, 91: 0.0219, 147: 0.0186 ... | 0.1056 | $25k | 9.9 (9.9) |
+| Zr powder (water-wet) or Al-10Zr master alloy (kg) | 16 | 101 | 0 | 0 | 0: 0.1, 7: 0.1, 119: 0.1, 231: 0.1 ... | 0.6 | $540 | 15.0 (15.0) |
+| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 129 | 4 | 14 | 0: 15.2, 35: 8.8, 91: 10.4, 147: 6.4 ... | 96 | $34k | 16.7 (16.7) |
+| Al rod for machined charge cups and plugs (kg) | 15 | 23 | 10 | 147 | 28: 2, 84: 2, 140: 5.26, 196: 6.76 ... | 61.57 | $2.5k | 0.0 (0.0) |
+| Ce metal (ingot pieces) (kg) | 15 | 62 | 0 | 0 | 0: 0.185, 49: 0.05, 161: 0.0616, 273: 0.125 ... | 0.9032 | $1.4k | 8.4 (8.4) |
+| Fe powder (kg) | 15 | 47 | 0 | 0 | 0: 0.25 | 0.25 | $75 | 6.6 (6.6) |
+| Argon cylinder (UHP) (cylinder) | 15 | 23 | 3 | 49 | 0: 1, 28: 1.07, 84: 1, 140: 2.59 ... | 27.93 | $2.5k | 0.0 (0.0) |
+| Al-5Li master alloy (kg) | 15 | 75 | 0 | 0 | 0: 1, 35: 1, 147: 1, 259: 1 ... | 9.522 | $1.9k | 9.9 (9.9) |
+| Mn powder (kg) | 14 | 83 | 0.1 | 18 | 0: 0.373, 28: 0.1, 84: 0.1, 140: 0.201 ... | 2.175 | $761 | 8.9 (8.9) |
+| Graphite crucible for the rePOWDER, BN-coated before use (each) | 14 | 57 | 2 | 21 | 0: 4.83, 49: 1.17, 105: 3.67, 161: 4.33 ... | 39.67 | $7.9k | 5.8 (5.8) |
+| Ni powder (kg) | 13 | 47 | 0 | 0 | 0: 0.1 | 0.1 | $55 | 6.6 (6.6) |
+| Cu powder (kg) | 10 | 27 | 0 | 0 | 0: 0.45 | 0.45 | $90 | 3.4 (3.4) |
+| LPBF build plate (55 mm kit) (each) | 9 | 40 | 0 | 66 | 0: 1, 14: 3, 70: 5, 126: 7 ... | 49 | $3.9k | 1.9 (1.9) |
+| Er metal (lab lots) (kg) | 2 | 74 | 0.025 | 556 | 203: 0.025, 595: 0.025 | 0.05 | $1.6k | 0.0 (0.0) |
 
 **conventional, BOFN, stocked, Copper.**
 
 | Item | seeds short | 90 % lead (d) | on hand day 0 | first use beyond it (day, median) | first orders (day: qty) | total | at day-0 prices | weeks short, all unavoidable |
 |---|---|---|---|---|---|---|---|---|
-| Ni powder (kg) | 16 | 21 | 0 | 0 | 0: 0.186, 364: 0.1, 588: 0.1 | 0.3862 | $212 | 3.0 (3.0) |
-| Al granules 99.7 % (Cu charges) (kg) | 16 | 7 | 0 | 0 | 0: 1.13, 42: 0.571, 98: 1.13, 154: 0.886 ... | 11.08 | $477 | 2.0 (2.0) |
-| Argon cylinder (UHP) (cylinder) | 16 | 4 | 2 | 80 | 0: 1, 49: 1, 105: 1.91, 161: 1.07 ... | 18.95 | $1.7k | 0.0 (0.0) |
-| hBN nozzle and sealing rod (each) | 16 | 104 | 2 | 0 | 0: 19, 7: 12, 63: 6, 119: 12 ... | 115 | $14k | 15.0 (15.0) |
-| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 119 | 2 | 0 | 0: 31, 49: 6, 105: 12, 161: 6 ... | 115 | $40k | 17.0 (17.0) |
-| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 45 | 0 | 0 | 0: 2.5, 7: 1, 63: 2, 119: 1 ... | 19.5 | $3.9k | 7.0 (7.0) |
-| OFE copper bar C10100 for charge cups (kg) | 16 | 5 | 2 | 0 | 0: 13.7, 49: 6.84, 105: 13.6, 161: 5.36 ... | 127.7 | $11k | 1.0 (1.0) |
-| Cu powder (kg) | 16 | 5 | 0 | 0 | 0: 4.12, 497: 3.68, 553: 13.9 | 21.68 | $4.3k | 1.0 (1.0) |
-| Cast NAB / wrought C71500 plate (repair substrates) (each) | 16 | 5 | 0 | 0 | 0: 4, 105: 1, 161: 1, 217: 1 ... | 27.5 | $4.1k | 1.0 (1.0) |
-| Fe powder (kg) | 16 | 21 | 0 | 0 | 0: 0.355, 28: 0.25, 84: 0.25, 140: 0.25 ... | 3.909 | $1.2k | 4.0 (4.0) |
-| Mn powder (kg) | 16 | 64 | 0 | 0 | 0: 0.209, 42: 0.125, 154: 0.1, 210: 0.1 ... | 1.023 | $358 | 10.0 (10.0) |
-| Ni rod or pellets (kg) | 16 | 11 | 0 | 0 | 0: 1.7, 42: 0.25, 98: 0.375, 154: 0.592 ... | 7.393 | $3.3k | 2.0 (2.0) |
-| Ti powder (Cu charges) (kg) | 15 | 68 | 0 | 0 | 0: 0.1, 154: 0.1, 322: 0.1, 546: 0.1 | 0.4 | $260 | 7.8 (7.8) |
+| Ni powder (kg) | 16 | 47 | 0 | 0 | 0: 0.186, 343: 0.1, 567: 0.1 | 0.3862 | $212 | 5.4 (5.4) |
+| Al granules 99.7 % (Cu charges) (kg) | 16 | 24 | 0 | 0 | 0: 1.13, 28: 0.571, 84: 1.13, 140: 0.886 ... | 11.08 | $477 | 4.0 (4.0) |
+| Argon cylinder (UHP) (cylinder) | 16 | 23 | 2 | 80 | 0: 1, 28: 1, 84: 1.91, 140: 1.07 ... | 18.95 | $1.7k | 0.0 (0.0) |
+| hBN nozzle and sealing rod (each) | 16 | 114 | 2 | 0 | 0: 31, 49: 6, 105: 12, 161: 6 ... | 115 | $14k | 17.0 (17.0) |
+| Atomizer plate (Mo for Al, W-coated C/C for Cu) (each) | 16 | 129 | 2 | 0 | 0: 31, 35: 6, 91: 12, 147: 6 ... | 115 | $40k | 19.0 (19.0) |
+| Graphite crucible for the rePOWDER, BN-coated before use (each) | 16 | 57 | 1 | 0 | 0: 2.5, 49: 2, 105: 1, 161: 2 ... | 18.5 | $3.7k | 9.0 (9.0) |
+| OFE copper bar C10100 for charge cups (kg) | 16 | 23 | 2 | 0 | 0: 13.7, 28: 6.84, 84: 13.6, 140: 5.36 ... | 127.7 | $11k | 4.0 (4.0) |
+| Cu powder (kg) | 16 | 27 | 0 | 0 | 0: 4.12, 476: 3.68, 532: 13.9 | 21.68 | $4.3k | 4.0 (4.0) |
+| Cast NAB / wrought C71500 plate (repair substrates) (each) | 16 | 23 | 0 | 0 | 0: 4, 84: 1, 140: 1, 196: 1 ... | 27.5 | $4.1k | 4.0 (4.0) |
+| Fe powder (kg) | 16 | 47 | 0 | 0 | 0: 0.355, 7: 0.25, 63: 0.25, 119: 0.25 ... | 3.909 | $1.2k | 7.0 (7.0) |
+| Mn powder (kg) | 16 | 83 | 0 | 0 | 0: 0.152, 28: 0.183, 140: 0.1, 196: 0.1 ... | 1.023 | $358 | 12.0 (12.0) |
+| Ni rod or pellets (kg) | 16 | 32 | 0 | 0 | 0: 1.7, 21: 0.25, 77: 0.375, 133: 0.592 ... | 7.393 | $3.3k | 5.0 (5.0) |
+| Ti powder (Cu charges) (kg) | 15 | 90 | 0 | 0 | 0: 0.1, 133: 0.1, 301: 0.1, 525: 0.1 | 0.4 | $260 | 10.6 (10.6) |
 
 ## 13. Used equipment
 
