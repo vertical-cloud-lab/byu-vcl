@@ -176,8 +176,11 @@ def draw_plan(d, plan, box, s, alpha=1.0):
         if abs(b[1] - a[1]) < 4 * s:
             a = (a[0], a[1] - 3 * s)
             b = (b[0], b[1] + 3 * s)
+        # ImageDraw replaces pixels instead of blending them, so a translucent fill would punch a hole in the
+        # panel and let the scene show through: use an opaque tint instead.
+        tint = tuple(int(0.35 * c + 0.65 * 255) for c in ORANGE)
         d.rectangle((a[0], a[1], b[0], b[1]), outline=_rgba(ORANGE, alpha), width=max(2, int(4 * s)),
-                    fill=_rgba(ORANGE, alpha * 0.35))
+                    fill=_rgba(tint, alpha))
 
 
 def plan_from_layout(L):

@@ -492,19 +492,20 @@ class Load(Shot):
             if np.linalg.norm(d[:2]) > 0.75:
                 hands = None
         self.person.place(T(*pp) @ Rz(face), hands)
-        pos, foc, ang = cam_spline([(0, (-7.6, 0.4, 2.7), (-3.4, -3.7, 0.95), 42),
-                                    (self.dur, (-6.4, 0.9, 2.4), (-3.3, -3.7, 1.0), 38)], t)
+        pos, foc, ang = cam_spline([(0, (-6.3, -6.2, 3.0), (-3.75, -3.55, 0.9), 44),
+                                    (9.0, (-6.0, -6.0, 3.0), (-3.85, -3.6, 0.95), 40),
+                                    (self.dur, (-5.0, -5.05, 3.45), (-4.05, -3.45, 1.0), 32)], t)
         st.camera(pos, foc, ang)
         Mp = self.Mp
         out = [title_item(self, t),
-               self.lab(st, (Mp @ np.array([0.0, 0.0, -0.07, 1]))[:3], "48 × 48 in pallet", t, 0.6, 4.4,
-                        dx=-90, dy=80, sub="the widest standard pallet"),
-               self.lab(st, (Mp @ np.array([0.35, 0.05, 0.62, 1]))[:3], "OT-2 liquid handler", t, 3.4, 15.6,
-                        dx=120, dy=-150),
-               self.lab(st, (Mp @ np.array([0.95, 0.12, 0.34, 1]))[:3], "Bambu A1 mini printer", t, 5.6, 15.6,
-                        dx=-120, dy=-130),
-               self.lab(st, (Mp @ np.array([0.92, 0.60, 0.33, 1]))[:3], "Balance", t, 7.6, 15.6, dx=-150, dy=-40),
-               self.lab(st, (Mp @ np.array([0.74, 0.40, 0.25, 1]))[:3], "SO-101 arm", t, 10.4, 15.6, dx=-190, dy=60,
+               self.lab(st, (Mp @ np.array([G.PALLET, G.PALLET, -0.07, 1]))[:3], "48 × 48 in pallet", t, 0.6, 4.4,
+                        dx=-110, dy=70, sub="the widest standard pallet"),
+               self.lab(st, (Mp @ np.array([0.35, 0.30, 0.62, 1]))[:3], "OT-2 liquid handler", t, 3.4, 15.6,
+                        dx=170, dy=-150),
+               self.lab(st, (Mp @ np.array([0.98, 0.18, 0.36, 1]))[:3], "Bambu A1 mini printer", t, 5.6, 15.6,
+                        dx=-150, dy=-170),
+               self.lab(st, (Mp @ np.array([0.92, 0.58, 0.14, 1]))[:3], "Balance", t, 7.6, 15.6, dx=-200, dy=30),
+               self.lab(st, (Mp @ np.array([0.74, 0.40, 0.22, 1]))[:3], "SO-101 arm", t, 10.4, 15.6, dx=210, dy=150,
                         sub="tends the instruments on this pallet")]
         return out
 
