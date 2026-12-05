@@ -43,5 +43,18 @@
    "start_frame": 498,
    "end_frame": 580
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/safety_batch_r21_props.mp4",
+  "sha256": "34e182c811f9b273b7e83b43a6a5f8b3d91929d2438ee9c8ccac96add990dba0",
+  "bytes": 2844358,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/safety_batch_r21_props.mp4",
+   "revision": "5e9095e"
+  },
+  "youtube": "R89AvyzpXHw",
+  "round": 21,
+  "run": "V3"
+ }
 }

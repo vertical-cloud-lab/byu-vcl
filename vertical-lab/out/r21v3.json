@@ -820,6 +820,35 @@
    },
    "youtube": "TOi_Ggtxcrg"
   },
+  "safety_batch_r21_props.mp4": {
+   "job": "safety_props",
+   "file": "vertical-lab/out/r21/safety_batch_r21_props.mp4",
+   "sha256": "34e182c811f9b273b7e83b43a6a5f8b3d91929d2438ee9c8ccac96add990dba0",
+   "bytes": 2844358,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 581,
+   "seconds": 38.73,
+   "rendered": "2026-12-05T22:49:38Z",
+   "audit": {
+    "file": "out/collisions/safety_batch_r21_props.json",
+    "fps": 15,
+    "frames_checked": 228,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/safety_batch_r21_props.mp4",
+    "revision": "5e9095e"
+   },
+   "youtube": "R89AvyzpXHw"
+  },
   "vlm_coupling.mp4": {
    "job": "coupling",
    "file": "vertical-lab/out/r21/vlm_coupling.mp4",

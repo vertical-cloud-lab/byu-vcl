@@ -72,6 +72,128 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, group B: four safety topics on the floor, the studio clips drawn again (2026-12-05)
+
+Sterling on #517 (the integration plan's V3, [`notes/integration-plan-2026-12-05.md`](notes/integration-plan-2026-12-05.md)
+section 4.4): "Draw what four safety topics lack on the floor: working at height (the lift bay, gear cabinet and drop
+zone; it has no prop today), respiratory protection, the chemical hygiene plan's SDS station, and exposure monitoring.
+Add them to the safety walk, with captions that name each topic, and check them with the audits and a short render of
+each new prop. Then render the 23 studio and 2-D jobs no run's changes touch". The whole-lab jobs, the walk among
+them, are not drawn here: they are drawn once on the merged scene, after the three runs' PRs are in.
+
+### The four topics' props (round 21)
+
+Each is an entry in `point_of_use_batch.py`'s `ENTRIES`, so `setup_lab.build` draws it in every whole-lab scene and the
+batch's checks see it. Places are lab millimetres.
+
+| Topic | Drawn | Where |
+| --- | --- | --- |
+| Working at height (#484) | **The lift bay**: a 32 ft electric slab scissor (Genie GS-3246 class, 1,170 x 2,440 mm chassis) in a 2.4 x 3.6 m bay taped yellow and black, a forbidden zone in the MiR fleet's map, its charger lead to a GFCI receptacle; the drop-zone kit's eight stanchions chained round it, with two OVERHEAD WORK - KEEP OUT signs. **The gear cabinet**: harnesses, restraint lanyards, hard hats, tool tethers, the bay's 120 V, 20 A GFCI on its front | the aisle's west end by exit W (x -11,900 to -8,300, y -7,900 to -5,500), the cabinet behind the bay's east end. #484 puts the bay in receiving (6,000 ft² and up); this strip is the one spot that passes the checks and opens onto the aisle. It stands in front of the north half of the visitors' gallery glazing (rack W's bay 0) |
+| Respiratory protection (#472) | **The PAPR charging shelf** on the respirator cabinet (a TR-642-class charger, four batteries, a blower, a hood) and RESPIRATORS on the cabinet's door; **the respirator wash station** (tempered water, a gooseneck, a drying rack), apart from the hand-wash sink; **RESPIRATOR REQUIRED FOR THE LISTED TASKS** on a post at the powder area's boundary | the cabinet on rack W at y 1,950, out of every classified area; the wash station against the north wall in the corner past it (x -11,800 to -11,200); the post at (-8,300, 2,620), facing people going in |
+| Chemical hygiene plan (#486) | **The SDS station**: a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up; **the metal powders' printed SDS binder** in a pocket under the boundary sign; **the designated-area sign** for particularly hazardous substances | the south wall 1.2 m east of the people's door, between its e-stop and its sink; the boundary post; the glovebox's west face |
+| Exposure monitoring (#487) | **A DustTrak** photometer on its tripod with its charging cabinet, carried to a station's AirGradient to set the lab's own correction factors and to chase an alarm; **HEARING PROTECTION** over the rePowder's earplug dispenser, at eye level | rack E beside the packaging bench (x 11,073 to 11,833, y 270 to 930); the rePowder's back corner |
+
+`ROWS_OFF_FLOOR`'s rows for the four topics now list only what stays off the floor: the fit-test kit; the roof hatch,
+skylights, ladder system and calibration ports; the other SDS points, the label printer, the thermoanemometer and the
+QR codes; the AirGradients' other places, Open Air and the NOISE sign.
+
+**The checks** (`python3 point_of_use_batch.py`, [`out/safety_batch.json`](out/safety_batch.json)): all 82 places clear
+the machines, the racking, the MiR docks, lanes and turning circles and each other; the hung props clear the machines
+and the Shuttle openings; no new prop is within an arm's reach of a dock. No floor cell is cut off from a door, and the
+farthest walk to one is still 16.5 m (with the tour's belts up too). The new props lengthen some walks: cells with
+more than 1 m added went from 1,059 to 1,613 (2,363 to 3,232 with the belts up); the worst added walk is unchanged,
+5.04 m (6.62 m). The wash station's first place, on rack W north of the cabinet, shut the corner off from every door
+(21 cells), so it went to the north wall. The plan, [`out/safety_layout.png`](out/safety_layout.png), numbers the new
+props 64 to 71.
+
+**A colour bug, fixed in the same file.** `safety._add` merges parts of one name and keeps the last material, so a
+builder that drew stripes or a mixed row under one name drew them in one colour: the gas bank's argon and nitrogen
+cylinders, the bond lamps' green and amber lenses, the isolation boards' red and yellow valves, the viewing bay's
+yellow and black belts, and every hatched zone (NEC working space, red and white; an exit's keep-clear floor, yellow
+and black), each solid in its last stripe's colour. This round's RESPIRATOR REQUIRED plate came out red, the binder's
+colour, which is how it was found. The batch's `_a` now keeps a part of the same name in another material apart (0
+clashes left in the batch's builders). Every whole-lab scene shows the difference.
+
+**The safety walk** (`safety_batch`, drawn after the merge): five new stops, with captions that name each topic.
+"Working at height (#484): the lift's bay", "Respiratory protection (#472): the clean side", "Into the powder area:
+respiratory protection (#472), chemical hygiene (#486)", "Exposure monitoring (#487): the DustTrak" and "The chemical
+hygiene plan's SDS station (#486)". It is now 13 stops and 111.8 s (8 and 67.6 s before). The overhead stop's caption
+names the hatching's colours and the lift bay's edge. Each camera was chosen from stills of the whole-lab scene, and
+every move into and out of a new stop was checked with nine frames along it. None enters a machine or the racking. The
+move from the powder area's boundary to the station's post passes about 0.5 m over the glovebox's corner, and the one
+from the DustTrak to the fume hood passes over the packaging bench.
+
+**The check render** (`python3 render_r21.py queue safety_props`, `point_of_use_batch.py props`): the five new stops
+and a close-up of the HEARING PROTECTION sign, in the walk's own scene, cutting from stop to stop (flown, the camera
+would pass through the Shuttles and machines between them): 38.7 s at 15 fps, 228 frames checked, 0 arm frames, 0
+moving-part frames ([R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw), `r21/v3/safety_batch_r21_props.mp4`).
+
+### Renders (round 21, group B)
+
+All 23 studio and 2-D jobs that no run's changes touch, drawn 22:04 to 22:33 UTC, two at a time and stalest first
+(round 15's frames, then round 16's): the nine station tours, the coupling, the DED, HIP and stream-camera tours, the
+route diagrams and the fabrication tour's nine, then `python3 render_r21.py fabjoin`. The Class D clip (`safety`, a
+studio scene, 1.2 min to draw) was drawn too: it is group B's and this run's changes don't reach it. Every audit count is the
+one committed before. Each file is kept in the Hugging Face dataset `byu-vcl/vertical-lab-renders` (private) under
+`r21/v3/`, so the long-form build can fetch it without YouTube (`python3 r21_keep.py fetch`, each file checked against
+its sha256). Each file's path and sha256 are in its clip's JSON (`out/clean/<clip>.json`'s `kept`; the route diagrams'
+in [`out/dag/route_dag.json`](out/dag/route_dag.json), a chapter each) and in the run's manifest,
+[`out/r21v3.json`](out/r21v3.json), which alone holds the fabrication tour's join. Each is on YouTube unlisted,
+subscribers not notified ([`out/youtube.json`](out/youtube.json), under `../r21/<clip>`, with `superseded_by` on the
+upload it replaces). The table is `python3 r21_keep.py table`.
+
+| Job | Clip | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | In the dataset (`r21/v3/`) | Video |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `t_packaging` | `instruments/packaging` | 29.1 s | 30 fps | 705 | 0 | 3 | `instruments/packaging.mp4` | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) |
+| `t_powder_store_feed` | `instruments/powder_store_feed` | 21.9 s | 30 fps | 534 | 0 | 0 | `instruments/powder_store_feed.mp4` | [zH-lJ6co4hY](https://www.youtube.com/watch?v=zH-lJ6co4hY) |
+| `coupling` | `vlm_coupling` | 76.5 s | 30 fps | 1455 | 0 | 0 | `vlm_coupling.mp4` | [wu6JNEw7YWo](https://www.youtube.com/watch?v=wu6JNEw7YWo) |
+| `t_powder_store_lots` | `instruments/powder_store_lots` | 21.7 s | 30 fps | 528 | 0 | 0 | `instruments/powder_store_lots.mp4` | [n40uxQRM8ug](https://www.youtube.com/watch?v=n40uxQRM8ug) |
+| `t_glovebox_tray` | `instruments/glovebox_tray` | 31.1 s | 30 fps | 780 | 0 | 80 | `instruments/glovebox_tray.mp4` | [ff7-2FWJKPg](https://www.youtube.com/watch?v=ff7-2FWJKPg) |
+| `t_storage` | `instruments/storage` | 30.8 s | 30 fps | 756 | 0 | 0 | `instruments/storage.mp4` | [7r4au7dfxzM](https://www.youtube.com/watch?v=7r4au7dfxzM) |
+| `t_fumehood` | `instruments/fumehood` | 17.1 s | 30 fps | 420 | 0 | 47 | `instruments/fumehood.mp4` | [WLfUaB4aTIw](https://www.youtube.com/watch?v=WLfUaB4aTIw) |
+| `t_ded` | `instruments/ded` | 24.4 s | 30 fps | 609 | 0 | 108 | `instruments/ded.mp4` | [4tIAfPqzqpo](https://www.youtube.com/watch?v=4tIAfPqzqpo) |
+| `t_fumehood_tray` | `instruments/fumehood_tray` | 14.0 s | 30 fps | 342 | 0 | 14 | `instruments/fumehood_tray.mp4` | [_KOJ-tOk5Pg](https://www.youtube.com/watch?v=_KOJ-tOk5Pg) |
+| `t_hip` | `instruments/hip` | 17.7 s | 30 fps | 438 | 0 | 42 | `instruments/hip.mp4` | [B6kebX7Tqco](https://www.youtube.com/watch?v=B6kebX7Tqco) |
+| `dag` | `dag/route_dag_ch1` | 13.5 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch1.mp4` | [7OnsMz56Aks](https://www.youtube.com/watch?v=7OnsMz56Aks) |
+| `dag` | `dag/route_dag_ch2` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch2.mp4` | [ZHc9z9qSHNA](https://www.youtube.com/watch?v=ZHc9z9qSHNA) |
+| `dag` | `dag/route_dag_ch3` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch3.mp4` | [C51cM7YlIKk](https://www.youtube.com/watch?v=C51cM7YlIKk) |
+| `dag` | `dag/route_dag_ch4` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch4.mp4` | [ycckbU619ao](https://www.youtube.com/watch?v=ycckbU619ao) |
+| `dag` | `dag/route_dag_ch5` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch5.mp4` | [-0L2Y6fngso](https://www.youtube.com/watch?v=-0L2Y6fngso) |
+| `dag` | `dag/route_dag_ch6` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch6.mp4` | [vgfS3ISE7m8](https://www.youtube.com/watch?v=vgfS3ISE7m8) |
+| `dag` | `dag/route_dag_ch7` | 6.9 s | 30 fps | 2-D, none | - | - | `dag/route_dag_ch7.mp4` | [Ez2N03Dodio](https://www.youtube.com/watch?v=Ez2N03Dodio) |
+| `t_tensile_h` | `instruments/tensile_h` | 17.4 s | 30 fps | 414 | 0 | 0 | `instruments/tensile_h.mp4` | [cwucTL63a9w](https://www.youtube.com/watch?v=cwucTL63a9w) |
+| `t_glovebox` | `instruments/glovebox` | 9.8 s | 30 fps | 216 | 0 | 0 | `instruments/glovebox.mp4` | [PuKmThS93PA](https://www.youtube.com/watch?v=PuKmThS93PA) |
+| `t_stream_cam` | `instruments/stream_cam` | 19.8 s | 30 fps | 486 | 0 | 0 | `instruments/stream_cam.mp4` | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |
+| `f_mprint` | `fabrication/mprint` | 31.1 s | 30 fps | 705 | 0 | 6 | `fabrication/mprint.mp4` | [TAwueO3Ax_g](https://www.youtube.com/watch?v=TAwueO3Ax_g) |
+| `f_lumenpnp` | `fabrication/lumenpnp` | 41.1 s | 30 fps | 735 | 0 | 0 | `fabrication/lumenpnp.mp4` | [A-N5RR04kdc](https://www.youtube.com/watch?v=A-N5RR04kdc) |
+| `f_metalone` | `fabrication/metalone` | 21.9 s | 30 fps | 489 | 0 | 0 | `fabrication/metalone.mp4` | [QMJ6oSsDEvw](https://www.youtube.com/watch?v=QMJ6oSsDEvw) |
+| `f_snowpod` | `fabrication/snowpod` | 21.7 s | 30 fps | 483 | 0 | 0 | `fabrication/snowpod.mp4` | [R_86jsbzF6c](https://www.youtube.com/watch?v=R_86jsbzF6c) |
+| `f_meltio_m450` | `fabrication/meltio_m450` | 19.0 s | 30 fps | 432 | 0 | 53 | `fabrication/meltio_m450.mp4` | [ZWShBacdtPE](https://www.youtube.com/watch?v=ZWShBacdtPE) |
+| `f_form4` | `fabrication/form4` | 12.5 s | 30 fps | 282 | 0 | 0 | `fabrication/form4.mp4` | [4Nu3FFJAnVo](https://www.youtube.com/watch?v=4Nu3FFJAnVo) |
+| `f_form_cure` | `fabrication/form_cure` | 9.8 s | 30 fps | 216 | 0 | 84 | `fabrication/form_cure.mp4` | [v8owLhi6-Rc](https://www.youtube.com/watch?v=v8owLhi6-Rc) |
+| `f_form_wash` | `fabrication/form_wash` | 12.0 s | 30 fps | 267 | 0 | 115 | `fabrication/form_wash.mp4` | [we3e6bkm1aA](https://www.youtube.com/watch?v=we3e6bkm1aA) |
+| `f_stencil` | `fabrication/stencil` | 11.9 s | 30 fps | 264 | 0 | 0 | `fabrication/stencil.mp4` | [fyQ8RiVdx-0](https://www.youtube.com/watch?v=fyQ8RiVdx-0) |
+| `safety` | `safety` | 55.3 s | 15 fps | 592 | 0 | 21 | `safety.mp4` | [TOi_Ggtxcrg](https://www.youtube.com/watch?v=TOi_Ggtxcrg) |
+| `fabjoin` | `fabrication_tour` | 181.0 s | 30 fps | its nine clips' | - | - | `fabrication_tour.mp4` | [QKVGWFc8L3o](https://www.youtube.com/watch?v=QKVGWFc8L3o) |
+| `safety_props` | `safety_batch_r21_props` | 38.7 s | 15 fps | 228 | 0 | 0 | `safety_batch_r21_props.mp4` | [R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw) |
+
+The moving-part frames are the contacts the committed audits already list, none new: a laser, melt or UV glow on the
+part it works (the DED, the MPRINT, the Meltio, the Form Cure), a part in its solvent (the Form Wash), airflow streaks
+crossing (both fume hoods), the powder stream through the glovebox tray's tipper and capper, the bag at the packaging
+sealer's neck, the HIP against the glass of its surroundings, and the Class D unit in its bracket (`safety`).
+
+**Not drawn here: what this run changes in the whole-lab jobs.** Every `setup_lab.build` scene draws the batch's
+props, so each of these needs the merged render to show this run's work: `setup`, `safety_batch` (the walk, with its
+five new stops), `ch1`, `ch4`, `ch5`, `ch6`, `ch7`, `workflow`, `svc_cabling`, `upkeep`, `waste`, and round 19's
+`finale` (`timelapse.py`). In each, the new props where they are in frame, and the zones' hatching, the gas bank's
+cylinders, the bond lamps, the isolation valves and the viewing bay's belts in their own colours. Of round 19's own
+floors, the turnaround's eight and the base cameras' atomizer half (`atom_base`, `lab_props.box`) draw the earplug case,
+now under its HEARING PROTECTION sign, and floor cleaning draws it and Shuttle 1's bond lamp. The machining cell draws
+only the AirGradient, which this run didn't change. The stills from `setup_lab.build` need drawing again as well
+(`out/safety_top.png`: `VLAB_ONLY_TRAYS= xvfb-run -a python3 point_of_use.py top && python3 point_of_use_batch.py top`).
+Chapter 5's GIF is made from `ch5`'s render, so it waits for the merged render too:
+`GIFS_DIR=r21 python3 r16_gifs.py alloy_workflow`.
+
 ## Round 21, part 1: documents and merges (2026-12-05)
 
 Sterling on #318 (2026-12-05): "Round 21, part 1: documents and merges only. No clip is re-rendered and no video is

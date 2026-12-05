@@ -661,6 +661,23 @@
     "replaces": []
    }
   ],
+  "../r21/safety_batch_r21_props.mp4": [
+   {
+    "id": "R89AvyzpXHw",
+    "sha256": "34e182c811f9b273b7e83b43a6a5f8b3d91929d2438ee9c8ccac96add990dba0",
+    "bytes": 2844358,
+    "commit": "d75d8ef",
+    "uploaded": "2026-12-05T22:50:47Z",
+    "title": "Vertical cloud lab: four safety topics' new props, working at height to exposure monitoring (check r",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 39,
+    "file": "out/r21/safety_batch_r21_props.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/safety_batch_r21_props.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/vlm_coupling.mp4": [
    {
     "id": "wu6JNEw7YWo",

@@ -38,6 +38,45 @@ Cut from the long-forms by `highlight.py` and `highlight_overview.py` (PR #390).
 | highlight | [`vertical_lab_highlight_r15.mp4`](highlight/vertical_lab_highlight_r15.mp4) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) | unlisted | 2:42 | 2026-11-25 23:35 | round 15's long-form (79FL6mTFSsI) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) |
 | highlight | an earlier cut of `vertical_lab_highlight_r15.mp4`, not in the repo | [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY) | unlisted | 2:49 | 2026-11-25 22:22 | round 15's long-form (79FL6mTFSsI) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) |
 
+## Round 21's renders
+
+Drawn into `out/r21/` (git-ignored) and kept in the Hugging Face dataset `byu-vcl/vertical-lab-renders` by `r21_keep.py`, which fetches them back; each run's manifest (`out/r21v3.json` for V3) has every file's sha256 and its audit's counts. "Replaces" is the upload of the same clip it supersedes.
+
+| File | Run | Video | Length | Uploaded (UTC) | Replaces |
+|---|---|---|---|---|---|
+| `instruments/packaging.mp4` | V3 | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) | 0:29 | 2026-12-05 22:25 | [mgmnR3Lg8Ss](https://www.youtube.com/watch?v=mgmnR3Lg8Ss) |
+| `vlm_coupling.mp4` | V3 | [wu6JNEw7YWo](https://www.youtube.com/watch?v=wu6JNEw7YWo) | 1:16 | 2026-12-05 22:27 |  |
+| `instruments/powder_store_feed.mp4` | V3 | [zH-lJ6co4hY](https://www.youtube.com/watch?v=zH-lJ6co4hY) | 0:22 | 2026-12-05 22:27 |  |
+| `instruments/powder_store_lots.mp4` | V3 | [n40uxQRM8ug](https://www.youtube.com/watch?v=n40uxQRM8ug) | 0:22 | 2026-12-05 22:27 |  |
+| `instruments/storage.mp4` | V3 | [7r4au7dfxzM](https://www.youtube.com/watch?v=7r4au7dfxzM) | 0:31 | 2026-12-05 22:27 |  |
+| `instruments/glovebox_tray.mp4` | V3 | [ff7-2FWJKPg](https://www.youtube.com/watch?v=ff7-2FWJKPg) | 0:31 | 2026-12-05 22:27 |  |
+| `instruments/ded.mp4` | V3 | [4tIAfPqzqpo](https://www.youtube.com/watch?v=4tIAfPqzqpo) | 0:24 | 2026-12-05 22:27 | [QUKYkG9aHN4](https://www.youtube.com/watch?v=QUKYkG9aHN4) |
+| `instruments/fumehood.mp4` | V3 | [WLfUaB4aTIw](https://www.youtube.com/watch?v=WLfUaB4aTIw) | 0:17 | 2026-12-05 22:27 |  |
+| `instruments/fumehood_tray.mp4` | V3 | [_KOJ-tOk5Pg](https://www.youtube.com/watch?v=_KOJ-tOk5Pg) | 0:14 | 2026-12-05 22:27 |  |
+| `instruments/hip.mp4` | V3 | [B6kebX7Tqco](https://www.youtube.com/watch?v=B6kebX7Tqco) | 0:18 | 2026-12-05 22:28 | [KAL58L6OMJU](https://www.youtube.com/watch?v=KAL58L6OMJU) |
+| `instruments/tensile_h.mp4` | V3 | [cwucTL63a9w](https://www.youtube.com/watch?v=cwucTL63a9w) | 0:17 | 2026-12-05 22:28 |  |
+| `instruments/glovebox.mp4` | V3 | [PuKmThS93PA](https://www.youtube.com/watch?v=PuKmThS93PA) | 0:10 | 2026-12-05 22:28 | [zAk4NXNJ45U](https://www.youtube.com/watch?v=zAk4NXNJ45U) |
+| `instruments/stream_cam.mp4` | V3 | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) | 0:20 | 2026-12-05 22:35 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) |
+| `fabrication/metalone.mp4` | V3 | [QMJ6oSsDEvw](https://www.youtube.com/watch?v=QMJ6oSsDEvw) | 0:22 | 2026-12-05 22:35 | [Axw_rl1BmaM](https://www.youtube.com/watch?v=Axw_rl1BmaM) |
+| `fabrication/snowpod.mp4` | V3 | [R_86jsbzF6c](https://www.youtube.com/watch?v=R_86jsbzF6c) | 0:22 | 2026-12-05 22:35 | [aj-lJrPx8AU](https://www.youtube.com/watch?v=aj-lJrPx8AU) |
+| `fabrication/mprint.mp4` | V3 | [TAwueO3Ax_g](https://www.youtube.com/watch?v=TAwueO3Ax_g) | 0:31 | 2026-12-05 22:35 | [A8v0xCkkITQ](https://www.youtube.com/watch?v=A8v0xCkkITQ) |
+| `fabrication/meltio_m450.mp4` | V3 | [ZWShBacdtPE](https://www.youtube.com/watch?v=ZWShBacdtPE) | 0:19 | 2026-12-05 22:35 | [0Vyq16t4N4I](https://www.youtube.com/watch?v=0Vyq16t4N4I) |
+| `fabrication/form4.mp4` | V3 | [4Nu3FFJAnVo](https://www.youtube.com/watch?v=4Nu3FFJAnVo) | 0:12 | 2026-12-05 22:35 | [CUbPUI80hUw](https://www.youtube.com/watch?v=CUbPUI80hUw) |
+| `fabrication/form_wash.mp4` | V3 | [we3e6bkm1aA](https://www.youtube.com/watch?v=we3e6bkm1aA) | 0:12 | 2026-12-05 22:35 | [YxCa5PSPo70](https://www.youtube.com/watch?v=YxCa5PSPo70) |
+| `fabrication/form_cure.mp4` | V3 | [v8owLhi6-Rc](https://www.youtube.com/watch?v=v8owLhi6-Rc) | 0:10 | 2026-12-05 22:35 | [2onKGbvpitg](https://www.youtube.com/watch?v=2onKGbvpitg) |
+| `fabrication/stencil.mp4` | V3 | [fyQ8RiVdx-0](https://www.youtube.com/watch?v=fyQ8RiVdx-0) | 0:12 | 2026-12-05 22:35 | [f3IpbzgKxV8](https://www.youtube.com/watch?v=f3IpbzgKxV8) |
+| `fabrication/lumenpnp.mp4` | V3 | [A-N5RR04kdc](https://www.youtube.com/watch?v=A-N5RR04kdc) | 0:41 | 2026-12-05 22:35 | [C18_6trh74o](https://www.youtube.com/watch?v=C18_6trh74o) |
+| `fabrication_tour.mp4` | V3 | [QKVGWFc8L3o](https://www.youtube.com/watch?v=QKVGWFc8L3o) | 3:01 | 2026-12-05 22:35 | [8ecMvddUhmw](https://www.youtube.com/watch?v=8ecMvddUhmw) |
+| `safety.mp4` | V3 | [TOi_Ggtxcrg](https://www.youtube.com/watch?v=TOi_Ggtxcrg) | 0:55 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch1.mp4` | V3 | [7OnsMz56Aks](https://www.youtube.com/watch?v=7OnsMz56Aks) | 0:14 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch2.mp4` | V3 | [ZHc9z9qSHNA](https://www.youtube.com/watch?v=ZHc9z9qSHNA) | 0:07 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch3.mp4` | V3 | [C51cM7YlIKk](https://www.youtube.com/watch?v=C51cM7YlIKk) | 0:07 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch4.mp4` | V3 | [ycckbU619ao](https://www.youtube.com/watch?v=ycckbU619ao) | 0:07 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch5.mp4` | V3 | [-0L2Y6fngso](https://www.youtube.com/watch?v=-0L2Y6fngso) | 0:07 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch6.mp4` | V3 | [vgfS3ISE7m8](https://www.youtube.com/watch?v=vgfS3ISE7m8) | 0:07 | 2026-12-05 22:35 |  |
+| `dag/route_dag_ch7.mp4` | V3 | [Ez2N03Dodio](https://www.youtube.com/watch?v=Ez2N03Dodio) | 0:07 | 2026-12-05 22:35 |  |
+| `safety_batch_r21_props.mp4` | V3 | [R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw) | 0:39 | 2026-12-05 22:50 |  |
+
 ## Vertical-lab videos that no file on this branch stands behind
 
 | Video | Status | Length | Uploaded (UTC) | Where it was made |

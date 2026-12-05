@@ -339,8 +339,9 @@ def table() -> str:
     for rel, e in sorted(m["files"].items(), key=lambda t: (t[1].get("rendered", ""), t[0])):
         a = e.get("audit") or {}
         yt = e.get("youtube")
+        none = "its nine clips'" if e.get("job") == "fabjoin" else "2-D, none"
         rows.append(f"| `{e.get('job', '')}` | `{rel[:-4]}` | {e.get('seconds', 0):.1f} s | {e.get('fps', 0):.0f} fps | "
-                    f"{a.get('frames_checked', '2-D, none')} | {a.get('arm_frames', '-')} | "
+                    f"{a.get('frames_checked', none)} | {a.get('arm_frames', '-')} | "
                     f"{a.get('moving_part_frames', '-')} | `{rel}` | "
                     + (f"[{yt}](https://www.youtube.com/watch?v={yt})" if yt else "not uploaded") + " |")
     return "\n".join(rows)
