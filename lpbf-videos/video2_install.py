@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np                                    # noqa: E402
 import pyvista as pv                                  # noqa: E402
 
-from lpbfvid import base, printer, stage              # noqa: E402
+from lpbfvid import base, machines, printer, stage    # noqa: E402
 from lpbfvid.base import R, S, T                      # noqa: E402
 import props as P                                     # noqa: E402  (PR 318: unease, for drives that span a cut)
 
@@ -170,21 +170,26 @@ class Path2:
 
 
 TURN_X = 5850.0                       # the lane past the island's east end
+# Since the charge station came inside (PR 488, 2026-12-03; lpbfvid.places), the multi-doser's table stands 469 mm
+# north of the old turn on the spot at (DOOR_X, DOCK_Y), and a table 0.94 m long turning there sweeps into it (V2_CHECK:
+# 0 mm). So the table now turns the corner on the move, a smooth left turn just inside the doorway that ends square to
+# the bench at TURN_END_X, before the bench's end (x 2950), and runs on along the aisle from there.
+TURN_END_X = DOOR_X - 600.0
 TRUNK = [(ENT_X, -10750.0), (ENT_X, -8750.0), (4050.0, -8250.0), (5150.0, -8250.0), (TURN_X, -7700.0), (TURN_X, -5700.0),
-         (5450.0, -4650.0), (DOOR_X + 350.0, -4050.0), (DOOR_X, -3650.0), (DOOR_X, -3000.0), (DOOR_X, DOCK_Y)]
-PIVOT_MM = 1500.0                     # a quarter turn on the spot counts as this much travel, for timing
+         (5450.0, -4650.0), (DOOR_X + 350.0, -4050.0), (DOOR_X, -3650.0), (DOOR_X, -3000.0), (DOOR_X, -2450.0),
+         (DOOR_X - 110.0, -2060.0), (DOOR_X - 400.0, DOCK_Y), (TURN_END_X, DOCK_Y)]
+PIVOT_MM = 0.0                        # no turn on the spot any more (it was a quarter turn, counted as 1500 mm)
 
 
 class Route:
-    """In by the entrance, round the island's east end and in through the enclosure's page-bottom doorway (a smooth
-    curve), a quarter turn on the spot on the open floor inside, then straight along the aisle to the module's place
-    at the bench. The table stands 58 mm off the bench, so it has to be square to it before it runs alongside: hence
-    the turn on the spot."""
+    """In by the entrance, round the island's east end and in through the enclosure's page-bottom doorway, turning
+    the corner just inside it (one smooth curve), then straight along the aisle to the module's place at the bench.
+    The table stands 58 mm off the bench, so it is square to it before it runs alongside, by the bench's end."""
 
     def __init__(self, mod):
         self.curve = Path2(TRUNK)
         self.xd = MODS[mod]["table_x"]
-        self.line = DOOR_X - self.xd
+        self.line = TURN_END_X - self.xd
         self.length = self.curve.length + PIVOT_MM + self.line
 
     def pose(self, f):
@@ -192,10 +197,7 @@ class Route:
         if s <= self.curve.length:
             return self.curve.pose(s / self.curve.length)
         s -= self.curve.length
-        if s <= PIVOT_MM:
-            u = s / PIVOT_MM
-            return (DOOR_X, DOCK_Y, 90.0 + 90.0 * (u * u * (3 - 2 * u)))
-        return (DOOR_X - (s - PIVOT_MM), DOCK_Y, 180.0)
+        return (TURN_END_X - (s - PIVOT_MM), DOCK_Y, 180.0)
 
     def frac_at_y(self, y):
         return self.curve.frac_at_y(y) * self.curve.length / self.length
@@ -259,8 +261,10 @@ if CHECK:
 
 # ------------------------------------------------------------------------------------------------- the set
 sc = base.new_scene(NAME)
-SET = stage.build(sc)
+# PR 318's rePowder and the charge station inside the enclosure, as videos 4a and 4b draw them (lpbfvid.machines)
+SET = stage.build(sc, skip_stations=("atomizer", "doser"))
 room, pr = SET.room, SET.printer
+ATOM, CS = machines.add(sc, room)
 # the cutaway follows the camera on every frame, not only at the cuts: a long move (beat 3's, high in the north-east)
 # otherwise ends up behind a wall that was whole when the shot began
 sc.frame_hooks.append(room.hook())
@@ -636,7 +640,7 @@ hold(0.5)
 step(1.6, room.door_to("entrance", 1.0), hold=0.15)
 T1 = 15.0                                                  # s, the whole of the first trip
 f_in = 3.3                                                 # s of it seen from the door shot
-t_cut = t_at(path, path.curve.length - 2600.0, T1)         # into the enclosure's view 2.6 m before the turn on the spot
+t_cut = t_at(path, path.curve.length - 2600.0, T1)         # into the enclosure's view 2.6 m before the turn's end
 step(f_in, span(trip(first, path), 0.0, f_in, T1))
 
 # ---- 3. across the room, round the island, in through the strip curtain, along the aisle to the bench

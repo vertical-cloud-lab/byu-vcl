@@ -51,7 +51,7 @@ sys.path.insert(0, str(HERE))
 
 import numpy as np                     # noqa: E402
 
-from lpbfvid import base, stage, robots   # noqa: E402
+from lpbfvid import base, machines, stage, robots   # noqa: E402
 from lpbfvid.base import R, T          # noqa: E402
 
 import props as P                      # noqa: E402  (PR 318)
@@ -83,7 +83,13 @@ DOOR_E_MID = -(6.2 + 9.4) / 2 * stage.FT     # the opening's centre line
 YD = DOOR_E_MID - 103.25                     # heading 180: the Class D unit to the north
 YE = DOOR_E_MID + 103.25                     # heading 0: the Class D unit to the south
 OUT_X = 4900.0                               # just outside that doorway
-X_LO, X_HI = 3660.0, 3360.0                  # the turns inside: past the bench's end, then up to the dock's line
+# inside, as video 4b's arm 2 goes (video4b_print.a2_legs): west through the doorway to IN_X, then diagonally up
+# between the bench's end (x 2950, y -2169) and the multi-doser's table (x 3515, y -1380; lpbfvid.places, inside the
+# enclosure since PR 488's review) to BEND, then west along the aisle to the dock. Out the same way backwards, down to
+# the line through the doorway that leaves the Class D unit room on the -y side (heading 0), then forward out
+IN_X = 3750.0
+BEND = (3050.0, -1750.0)
+BACK = (3600.0, YE)
 
 # every drive: unit, start pose, [(points, end heading, reverse the first leg), ...]
 DRIVES = {
@@ -95,10 +101,11 @@ DRIVES = {
     # north past the island's end and the enclosure, west to the page-right doorway; then in through its curtain,
     # past the bench's end and along the printer's front to the dock
     "a2_dock": ("arm2", (*P2, 90.0), [([(P2[0], YD), (OUT_X, YD)], None, False),
-                                      ([(X_LO, YD), (X_HI, DOCK[1]), DOCK[:2]], 180.0, False)]),
-    # back out of the dock, past the bench's end and out through the curtain; then to the charger
-    "a2_park": ("arm2", DOCK, [([(X_HI, DOCK[1])], None, True),
-                               ([(X_LO, YE), (OUT_X, YE)], None, False),
+                                      ([(IN_X, YD)], None, False), ([BEND], None, False),
+                                      ([DOCK[:2]], 180.0, False)]),
+    # back out of the dock the way it came, past the bench's end, and out through the curtain; then to the charger
+    "a2_park": ("arm2", DOCK, [([BEND], None, True), ([BACK], None, True),
+                               ([(OUT_X, YE)], None, False),
                                ([(PARK2[0], YE), PARK2[:2]], 90.0, False)]),
 }
 STRIPS = {"a2_dock": 1, "a2_park": 1}        # drives that pass a strip curtain: which one (cb154.Room.push_strips)
@@ -385,8 +392,10 @@ def movie():
     if os.environ.get("V3_STILLS"):
         name = NAME + "_stills"
     sc = base.new_scene(name)
-    S = stage.build(sc)
+    # PR 318's rePowder and the charge station inside the enclosure, as videos 4a and 4b draw them (lpbfvid.machines)
+    S = stage.build(sc, skip_stations=("atomizer", "doser"))
     room = S.room
+    machines.add(sc, room)
     v3_chargers.add(sc)
     corridor = v3_chargers.corridor(sc, room)
     a1 = robots.MobileArm(sc, "arm1", C1)

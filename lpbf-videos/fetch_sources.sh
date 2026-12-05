@@ -13,9 +13,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VLAB_SHA=0425020724ad68c56e3183696ddc0c91ef696c6d       # byu-vcl, PR 318, 2026-11-26
-TOUR_SHA=afa65c637ef463d3975547659907600ffe7953c9       # byu-vcl, PR 441, 2026-11-30
-DAL_SHA=7a922200248bf3738292032c9b099b9b22bee821        # digital-alloy-lab, PR 266, 2026-11-30 (build video renderer v4)
+VLAB_SHA=3b1c730ef7836106547a4c3010ee4d7e6790d778       # byu-vcl, PR 318, 2026-12-05
+TOUR_SHA=afa65c637ef463d3975547659907600ffe7953c9       # byu-vcl, PR 441, 2026-11-30: kept. At 7088cce (2026-12-05) CB154 is
+                                                        # rebuilt from the 30 November walk (README: "PR 441's new room")
+DAL_SHA=61c286c5f133170b100a91d36a87404ca5798e33        # digital-alloy-lab, PR 266, 2026-12-05
 BYU=https://github.com/vertical-cloud-lab/byu-vcl.git
 DAL=https://github.com/vertical-cloud-lab/digital-alloy-lab.git
 
