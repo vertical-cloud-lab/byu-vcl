@@ -1,5 +1,26 @@
+diff --git a/packages/core/src/cubos/instruments/stirrer/__init__.py b/packages/core/src/cubos/instruments/stirrer/__init__.py
+index 83b3d41..a0f5171 100644
+--- a/packages/core/src/cubos/instruments/stirrer/__init__.py
++++ b/packages/core/src/cubos/instruments/stirrer/__init__.py
+@@ -8,7 +8,7 @@ from cubos.instruments.stirrer.exceptions import (
+     StirrerTimeoutError,
+ )
+ from cubos.instruments.stirrer.interface import StirrerInstrument
+-from cubos.instruments.stirrer.models import StirrerStatus
++from cubos.instruments.stirrer.models import StirrerParams
+ 
+ __all__ = [
+     "StirrerCommandError",
+@@ -16,6 +16,6 @@ __all__ = [
+     "StirrerConnectionError",
+     "StirrerError",
+     "StirrerInstrument",
+-    "StirrerStatus",
++    "StirrerParams",
+     "StirrerTimeoutError",
+ ]
 diff --git a/packages/core/src/cubos/instruments/stirrer/interface.py b/packages/core/src/cubos/instruments/stirrer/interface.py
-index 88fb612..4e87f8c 100644
+index 88fb612..6ae098d 100644
 --- a/packages/core/src/cubos/instruments/stirrer/interface.py
 +++ b/packages/core/src/cubos/instruments/stirrer/interface.py
 @@ -3,9 +3,21 @@
@@ -27,7 +48,16 @@ index 88fb612..4e87f8c 100644
  
  Sequencing belongs to the ``stir`` protocol command. As a fail-safe,
  ``InstrumentedGantry.disconnect_instruments`` stops every stirrer at the end
-@@ -48,19 +60,16 @@ class StirrerInstrument(BaseInstrument):
+@@ -19,7 +31,7 @@ from typing import Optional
+ 
+ from cubos.instruments.base_instrument import BaseInstrument
+ from cubos.instruments.stirrer.exceptions import StirrerConfigError
+-from cubos.instruments.stirrer.models import StirrerStatus
++from cubos.instruments.stirrer.models import StirrerParams
+ 
+ 
+ class StirrerInstrument(BaseInstrument):
+@@ -48,28 +60,29 @@ class StirrerInstrument(BaseInstrument):
          )
  
      @abstractmethod
@@ -47,12 +77,14 @@ index 88fb612..4e87f8c 100644
 -    @abstractmethod
 -    def status(self) -> StirrerStatus:
 -        """Return the current speed reading."""
-+    def get_stirrer_params(self) -> StirrerStatus:
++    def get_stirrer_params(self) -> StirrerParams:
 +        """Read the target, setpoint, measured speed, duty, stall flag and time left."""
  
      @abstractmethod
-     def wait_until_stopped(self, timeout: float) -> StirrerStatus:
-@@ -69,7 +78,11 @@ class StirrerInstrument(BaseInstrument):
+-    def wait_until_stopped(self, timeout: float) -> StirrerStatus:
++    def wait_until_stopped(self, timeout: float) -> StirrerParams:
+         """Block until a timed stir has ended (or *timeout* s pass).
+ 
          Raises :class:`StirrerTimeoutError` if it is still running then.
          """
  
@@ -65,11 +97,67 @@ index 88fb612..4e87f8c 100644
          """Shared range checks, so a bad step fails in ``--mock`` too."""
          try:
              rpm = float(rpm)
+diff --git a/packages/core/src/cubos/instruments/stirrer/models.py b/packages/core/src/cubos/instruments/stirrer/models.py
+index 0ca8fca..18d1621 100644
+--- a/packages/core/src/cubos/instruments/stirrer/models.py
++++ b/packages/core/src/cubos/instruments/stirrer/models.py
+@@ -7,8 +7,8 @@ from typing import Optional
+ from pydantic import BaseModel, ConfigDict, Field
+ 
+ 
+-class StirrerStatus(BaseModel):
+-    """One status reading from a stirrer.
++class StirrerParams(BaseModel):
++    """A stirrer's parameters as read back by ``get_stirrer_params()``.
+ 
+     ``target_rpm`` is what was asked for (after the vendor's clamp; 0 when
+     stopped), ``setpoint_rpm`` the ramped value the speed loop is chasing,
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/_sim.py b/packages/core/src/cubos/instruments/stirrer/vendors/_sim.py
+index 925f348..16506d6 100644
+--- a/packages/core/src/cubos/instruments/stirrer/vendors/_sim.py
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/_sim.py
+@@ -11,7 +11,7 @@ from __future__ import annotations
+ import time
+ from typing import Callable, Optional
+ 
+-from cubos.instruments.stirrer.models import StirrerStatus
++from cubos.instruments.stirrer.models import StirrerParams
+ 
+ RAMP_RPM_PER_S = 100.0
+ START_RPM = 100.0
+@@ -43,15 +43,15 @@ class SimulatedStirrer:
+         if self._stop_at is not None:
+             self.stop()
+ 
+-    def status(self) -> StirrerStatus:
++    def status(self) -> StirrerParams:
+         now = self._clock()
+         if self._stop_at is not None and now >= self._stop_at:
+             self.stop()
+         if self.target <= 0:
+-            return StirrerStatus()
++            return StirrerParams()
+         setpoint = min(self.target, START_RPM + RAMP_RPM_PER_S * (now - self._t_start))
+         left = None if self._stop_at is None else max(0.0, self._stop_at - now)
+-        return StirrerStatus(
++        return StirrerParams(
+             target_rpm=self.target, setpoint_rpm=setpoint, rpm=setpoint,
+             duty=round(0.3 + 0.3 * setpoint / max(self.target, 1.0), 3),
+             stalled=False, seconds_left=left,
 diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/mock.py b/packages/core/src/cubos/instruments/stirrer/vendors/mock.py
-index 0995d06..90de8fc 100644
+index 0995d06..3342ec0 100644
 --- a/packages/core/src/cubos/instruments/stirrer/vendors/mock.py
 +++ b/packages/core/src/cubos/instruments/stirrer/vendors/mock.py
-@@ -43,18 +43,15 @@ class MockStirrer(StirrerInstrument):
+@@ -5,7 +5,7 @@ from __future__ import annotations
+ from typing import List, Optional
+ 
+ from cubos.instruments.stirrer.interface import StirrerInstrument
+-from cubos.instruments.stirrer.models import StirrerStatus
++from cubos.instruments.stirrer.models import StirrerParams
+ from cubos.instruments.stirrer.vendors._sim import SimulatedStirrer
+ 
+ 
+@@ -43,21 +43,18 @@ class MockStirrer(StirrerInstrument):
      def health_check(self) -> bool:
          return True
  
@@ -83,8 +171,6 @@ index 0995d06..90de8fc 100644
 -    def stop(self) -> None:
 -        self.actuation_log.append("stop")
 -        self._sim.stop()
--
--    def status(self) -> StirrerStatus:
 +    def set_stirrer_params(self, rpm: float, seconds: Optional[float] = None) -> float:
 +        self.validate_stirrer_params(rpm, seconds)
 +        entry = f"set_stirrer_params {float(rpm):g}"
@@ -92,13 +178,18 @@ index 0995d06..90de8fc 100644
 +            entry += f" {float(seconds):g}s"
 +        self.actuation_log.append(entry)
 +        return self._sim.set(float(rpm), float(seconds) if seconds is not None else None)
-+
-+    def get_stirrer_params(self) -> StirrerStatus:
+ 
+-    def status(self) -> StirrerStatus:
++    def get_stirrer_params(self) -> StirrerParams:
          return self._sim.status()
  
-     def wait_until_stopped(self, timeout: float) -> StirrerStatus:
+-    def wait_until_stopped(self, timeout: float) -> StirrerStatus:
++    def wait_until_stopped(self, timeout: float) -> StirrerParams:
+         self.actuation_log.append("wait_until_stopped")
+         self._sim.finish_timed_run()
+         return self._sim.status()
 diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
-index a8317eb..b0fa716 100644
+index a8317eb..0c9f619 100644
 --- a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
 +++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
 @@ -1,13 +1,16 @@
@@ -124,6 +215,41 @@ index a8317eb..b0fa716 100644
  
  Speed control is closed-loop in the firmware (Hall sensor, setpoint ramp,
  start kick, stall recovery), so the host only sets targets and reads status.
+@@ -39,21 +42,21 @@ from cubos.instruments.stirrer.exceptions import (
+     StirrerTimeoutError,
+ )
+ from cubos.instruments.stirrer.interface import StirrerInstrument
+-from cubos.instruments.stirrer.models import StirrerStatus
++from cubos.instruments.stirrer.models import StirrerParams
+ from cubos.instruments.stirrer.vendors._sim import SimulatedStirrer
+ 
+ _CMD_STIR = 30
+ _CMD_STIR_STATUS = 31
+ 
+ 
+-def parse_status(reply: str) -> StirrerStatus:
+-    """Parse a ``31`` reply into a :class:`StirrerStatus`."""
++def parse_status(reply: str) -> StirrerParams:
++    """Parse a ``31`` reply into a :class:`StirrerParams`."""
+     try:
+         body = json.loads(reply.split(":", 1)[1])
+     except (IndexError, ValueError) as exc:
+         raise StirrerCommandError(f"Unparseable stirrer status {reply!r}") from exc
+     left = float(body.get("left_s", -1))
+-    return StirrerStatus(
++    return StirrerParams(
+         target_rpm=float(body.get("target", 0)),
+         setpoint_rpm=float(body.get("setpoint", 0)),
+         rpm=float(body.get("rpm", 0)),
+@@ -99,7 +102,7 @@ class PawduinoStirrer(StirrerInstrument):
+         self._poller: Optional[threading.Thread] = None
+         self._poll_stop = threading.Event()
+         #: (monotonic time, status) for every reading taken, in order.
+-        self.readings: List[Tuple[float, StirrerStatus]] = []
++        self.readings: List[Tuple[float, StirrerParams]] = []
+ 
+     # -- BaseInstrument interface -------------------------------------------
+ 
 @@ -117,7 +120,7 @@ class PawduinoStirrer(StirrerInstrument):
          # A known state, and proof that this firmware has the stir commands.
          try:
@@ -172,13 +298,17 @@ index a8317eb..b0fa716 100644
 -            self._log_status(self.status())
 -
 -    def status(self) -> StirrerStatus:
-+    def get_stirrer_params(self) -> StirrerStatus:
++    def get_stirrer_params(self) -> StirrerParams:
 +        """Firmware command ``31``: the stirrer's current status."""
          if self._offline:
              status = self._sim.status()
          else:
-@@ -195,13 +197,13 @@ class PawduinoStirrer(StirrerInstrument):
-     def wait_until_stopped(self, timeout: float) -> StirrerStatus:
+@@ -192,16 +194,16 @@ class PawduinoStirrer(StirrerInstrument):
+         self.readings.append((time.monotonic(), status))
+         return status
+ 
+-    def wait_until_stopped(self, timeout: float) -> StirrerStatus:
++    def wait_until_stopped(self, timeout: float) -> StirrerParams:
          if self._offline:
              self._sim.finish_timed_run()
 -            return self.status()
@@ -193,6 +323,15 @@ index a8317eb..b0fa716 100644
              self._log_status(status)
              if not status.running:
                  return status
+@@ -214,7 +216,7 @@ class PawduinoStirrer(StirrerInstrument):
+ 
+     # -- Status polling -------------------------------------------------------
+ 
+-    def _log_status(self, s: StirrerStatus) -> None:
++    def _log_status(self, s: StirrerParams) -> None:
+         self.logger.info(
+             "Stirrer status: rpm %.0f, setpoint %.0f, target %.0f, duty %.3f%s%s",
+             s.rpm, s.setpoint_rpm, s.target_rpm, s.duty,
 @@ -245,7 +247,7 @@ class PawduinoStirrer(StirrerInstrument):
      def _poll(self) -> None:
          while not self._poll_stop.wait(self._status_poll_s):
@@ -203,7 +342,7 @@ index a8317eb..b0fa716 100644
                  self.logger.warning("Stirrer status poll failed: %s", exc)
                  continue
 diff --git a/packages/core/src/cubos/protocol_engine/commands/stir.py b/packages/core/src/cubos/protocol_engine/commands/stir.py
-index d16ab20..3746aae 100644
+index d16ab20..168bf10 100644
 --- a/packages/core/src/cubos/protocol_engine/commands/stir.py
 +++ b/packages/core/src/cubos/protocol_engine/commands/stir.py
 @@ -1,9 +1,10 @@
@@ -221,7 +360,7 @@ index d16ab20..3746aae 100644
  (``InstrumentedGantry.disconnect_instruments``).
  
      - stir:
-@@ -83,9 +84,9 @@ def stir(
+@@ -83,12 +84,12 @@ def stir(
          if float(rpm) == 0:
              if seconds is not None:
                  raise ProtocolExecutionError("stir: `seconds` needs a non-zero rpm.")
@@ -231,13 +370,26 @@ index d16ab20..3746aae 100644
 -        stirrer.set_speed(rpm, seconds)
 +        stirrer.set_stirrer_params(rpm, seconds)
          if blocking:
-             status = stirrer.wait_until_stopped(float(seconds) + _WAIT_MARGIN_S)
-             if status.stalled:
+-            status = stirrer.wait_until_stopped(float(seconds) + _WAIT_MARGIN_S)
+-            if status.stalled:
++            params = stirrer.wait_until_stopped(float(seconds) + _WAIT_MARGIN_S)
++            if params.stalled:
+                 context.logger.warning(
+                     "stir: %s stalled during the stir and stopped itself.", instrument,
+                 )
 diff --git a/packages/core/tests/instruments/stirrer/test_stirrer.py b/packages/core/tests/instruments/stirrer/test_stirrer.py
-index 69246b0..9a124f5 100644
+index 69246b0..4f7b59a 100644
 --- a/packages/core/tests/instruments/stirrer/test_stirrer.py
 +++ b/packages/core/tests/instruments/stirrer/test_stirrer.py
-@@ -125,11 +125,11 @@ class TestGantryHandling:
+@@ -17,6 +17,7 @@ from cubos.instruments.registry import (
+     get_mount,
+     is_deck_mounted,
+ )
++from cubos.instruments.stirrer import StirrerParams
+ from cubos.instruments.stirrer.exceptions import (
+     StirrerConfigError,
+     StirrerConnectionError,
+@@ -125,11 +126,11 @@ class TestGantryHandling:
  
      def test_disconnect_stops_stirrers(self):
          stirrer = MockStirrer()
@@ -252,7 +404,7 @@ index 69246b0..9a124f5 100644
  
      def test_disconnect_proceeds_when_stop_fails(self):
          stirrer = MockStirrer()
-@@ -147,14 +147,14 @@ class TestGantryHandling:
+@@ -147,14 +148,14 @@ class TestGantryHandling:
  
  
  class TestPawduinoStirrer:
@@ -271,7 +423,7 @@ index 69246b0..9a124f5 100644
          assert _sent(ser) == ["30,400.0"]
  
      def test_stop_sends_30_0_then_reads_status(self):
-@@ -162,14 +162,25 @@ class TestPawduinoStirrer:
+@@ -162,13 +163,25 @@ class TestPawduinoStirrer:
          stirrer.stop()
          assert _sent(ser) == ["30,0", "31"]
  
@@ -279,12 +431,17 @@ index 69246b0..9a124f5 100644
 +    def test_get_stirrer_params_sends_31_and_parses(self):
          stirrer, _ = _linked_stirrer([STATUS_RUNNING])
 -        status = stirrer.status()
-+        status = stirrer.get_stirrer_params()
-         assert status.target_rpm == 600 and status.rpm == 290.0
-         assert status.duty == pytest.approx(0.412)
-         assert status.seconds_left is None and not status.stalled
-         assert status.running
- 
+-        assert status.target_rpm == 600 and status.rpm == 290.0
+-        assert status.duty == pytest.approx(0.412)
+-        assert status.seconds_left is None and not status.stalled
+-        assert status.running
++        params = stirrer.get_stirrer_params()
++        assert isinstance(params, StirrerParams)
++        assert params.target_rpm == 600 and params.rpm == 290.0
++        assert params.duty == pytest.approx(0.412)
++        assert params.seconds_left is None and not params.stalled
++        assert params.running
++
 +    def test_set_stirrer_params_zero_sends_30_0_then_31(self):
 +        stirrer, ser = _linked_stirrer(['OK:{"msg":"Stirrer off"}', STATUS_STOPPED])
 +        assert stirrer.set_stirrer_params(0) == 0.0
@@ -295,11 +452,10 @@ index 69246b0..9a124f5 100644
 +        with pytest.raises(StirrerConfigError, match="non-zero rpm"):
 +            stirrer.set_stirrer_params(0, 30)
 +        assert _sent(ser) == []
-+
+ 
      def test_timed_status_has_seconds_left(self):
          s = parse_status('OK:{"target":600,"setpoint":600,"rpm":612.0,'
-                          '"duty":0.5,"stalled":0,"left_s":42}')
-@@ -179,13 +190,13 @@ class TestPawduinoStirrer:
+@@ -179,13 +192,13 @@ class TestPawduinoStirrer:
      def test_out_of_range_rpm_rejected_before_sending(self, rpm):
          stirrer, ser = _linked_stirrer([])
          with pytest.raises(StirrerConfigError):
@@ -315,7 +471,7 @@ index 69246b0..9a124f5 100644
  
      def test_connect_refuses_firmware_without_stir_commands(self, monkeypatch):
          stirrer = PawduinoStirrer(port="/dev/ttyACM0")
-@@ -205,37 +216,52 @@ class TestPawduinoStirrer:
+@@ -205,37 +218,55 @@ class TestPawduinoStirrer:
      def test_offline_simulates(self):
          stirrer = PawduinoStirrer(offline=True)
          stirrer.connect()
@@ -333,6 +489,9 @@ index 69246b0..9a124f5 100644
 +    def test_interface_declares_both(self):
 +        abstract = StirrerInstrument.__abstractmethods__
 +        assert {"set_stirrer_params", "get_stirrer_params"} <= abstract
++
++    def test_get_stirrer_params_returns_stirrer_params(self):
++        assert isinstance(MockStirrer().get_stirrer_params(), StirrerParams)
 +
 +    def test_stop_is_set_stirrer_params_zero(self):
 +        stirrer = MockStirrer()

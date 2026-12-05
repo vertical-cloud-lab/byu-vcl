@@ -105,7 +105,7 @@ Running protocol in explicit offline mock mode...
 Protocol complete — 45 steps executed.
 Measurement data store: /home/runner/.cubos/panda_data.db
 Result CSV files:
-  /tmp/cubos-pi/packages/core/src/cubos/data/results/campaign_2_20261126_061259/campaign.csv
-  /tmp/cubos-pi/packages/core/src/cubos/data/results/campaign_2_20261126_061259/experiments.csv
-  /tmp/cubos-pi/packages/core/src/cubos/data/results/campaign_2_20261126_061259/manifest.csv
+  /tmp/pi/CubOS/packages/core/src/cubos/data/results/campaign_3_20261205_063647/campaign.csv
+  /tmp/pi/CubOS/packages/core/src/cubos/data/results/campaign_3_20261205_063647/experiments.csv
+  /tmp/pi/CubOS/packages/core/src/cubos/data/results/campaign_3_20261205_063647/manifest.csv
 ------------------------------------------------------------

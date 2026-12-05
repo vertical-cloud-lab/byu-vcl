@@ -1,4 +1,38 @@
-# CubOS test suites, run on a GitHub runner on 2026-11-26 with Python 3.13.18, pydantic 2.14.4
+# CubOS checks, run on a GitHub runner on 2026-12-05 with Python 3.12.16 and Node 24
+
+## fork series (6e5cffe + 6 commits, HEAD 1588db4, tree dd6279f): packages/core
+3873 passed, 34 skipped, 14 subtests passed in 45.89s
+the stirrer tests alone (packages/core/tests/instruments/stirrer), 3 runs: 94 passed each
+
+## diff coverage of the series' changed core Python lines (CI's gate: 90%)
+python -m pytest packages/core/tests --cov=packages/core/src/cubos --cov-report=xml -q
+diff-cover coverage.xml --compare-branch=6e5cffe --fail-under=90
+- the PR as opened (12ece77, patches 0001-0002; 3818 passed): 82% (74 of 420 lines missing), diff-cover exits 1: FAILS the gate
+- the series (1588db4): 100% (0 of 420 lines missing), diff-cover exits 0
+
+## fork series: services/api
+371 passed, 1 warning in 35.32s
+
+## fork series: services/sila
+84 passed, 1 warning in 15.14s
+
+## fork series: apps/operator-web (npm ci; Node 24, CI uses 22)
+npm run lint: 0 problems
+npm run test -- --run: 48 files, 575 tests passed (44 files, 567 tests before commit 5)
+npm run build: OK (tsc -b and vite)
+
+## fork series: docs
+mkdocs build --strict: OK
+
+## firmware (commit 4): PlatformIO 6, env uno, fresh clone of BU-KABlab/PANDA_Arduino 228615b
+228615b as it is: FAILS (src/Pipette.cpp:355: default argument given for parameter 4 of mixInPlace)
+228615b + the one-line build fix:            RAM 1415 / 2048 bytes, flash 16308 / 32256 bytes
++ include/ and src/ copied, the patch applied: RAM 1496 / 2048 bytes, flash 19210 / 32256 bytes
+
+## the Pi's CubOS (496819c + 4 patches) + the 11-17 stirrer patch + the rename patch (now with StirrerParams; tree 651016d): packages/core
+2586 passed, 17 skipped, 21 subtests passed in 28.01s
+
+# Earlier: 2026-11-26, Python 3.13.18, pydantic 2.14.4
 
 ## upstream main 6e5cffe, no stirrer (baseline)
 3779 passed, 34 skipped, 14 subtests passed in 24.12s
@@ -6,14 +40,8 @@
 ## fork series (6e5cffe + 2 commits, HEAD 12ece77): packages/core
 3818 passed, 34 skipped, 14 subtests passed in 24.52s
 
-## fork series: services/api
-371 passed in 19.37s
+## fork series: services/api / services/sila
+371 passed / 84 passed
 
-## fork series: services/sila
-84 passed in 11.09s
-
-## fork series: the stirrer tests alone (packages/core/tests/instruments/stirrer)
-39 passed in 0.06s
-
-## the Pi's CubOS (496819c + 4 patches) + the 11-17 stirrer patch + the rename: packages/core
+## the Pi's CubOS (496819c + 4 patches) + the 11-17 stirrer patch + the rename (tree a966957): packages/core
 2585 passed, 17 skipped, 21 subtests passed in 21.06s

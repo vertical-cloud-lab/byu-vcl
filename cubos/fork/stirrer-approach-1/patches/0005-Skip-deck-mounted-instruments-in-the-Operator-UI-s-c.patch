@@ -1,0 +1,581 @@
+From 26d5cf1925b938262e650dac74bc4494edcd7e22 Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 06:50:00 +0000
+Subject: [PATCH 5/6] Skip deck-mounted instruments in the Operator UI's
+ calibration
+
+@alexc2684 (vertical-cloud-lab/byu-vcl#133, 2026-12-01): "You can skip
+instrument calibration for this module." The core and the calibration CLIs
+already left deck-mounted instruments out; the UI still listed them.
+
+- gantry/instrumentMount.ts: DECK_MOUNTED_TYPES ("stirrer"), mirroring
+  `mount: deck` in registry.yaml, with isDeckMountedType() and
+  headInstrumentNames(). A unit test reads registry.yaml so the two can't
+  drift apart.
+- CalibrationWizard: the instrument list is head instruments only, so a
+  stirrer is never offered as leftmost or lowest, never recorded, and not
+  counted when choosing the single- or multi-instrument flow (one pipette
+  plus a stirrer takes the single-instrument path).
+- calibrationMath: buildCalibratedConfig never writes offsets or depth onto a
+  deck-mounted entry.
+- InstrumentOffsetCalibrationModal: doesn't list, require a capture of, or
+  preview a stirrer. Before, it asked for a capture of the stirrer, and the
+  API refused that capture with 422.
+- LabwareCalibrationModal: a stirrer is no longer a reference-instrument
+  choice; as the default it would have calibrated labware with zero offsets.
+- docs/calibration.md and docs/operator-ui/calibrate-gantry.md say so.
+
+Lighting is unchanged.
+
+Refs vertical-cloud-lab/byu-vcl#133
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../deck/LabwareCalibrationModal.tsx          |   3 +-
+ .../components/gantry/CalibrationWizard.tsx   |   3 +-
+ .../InstrumentOffsetCalibrationModal.tsx      |   5 +-
+ .../src/components/gantry/calibrationMath.ts  |   9 +-
+ .../src/components/gantry/instrumentMount.ts  |  14 ++
+ .../deck/LabwareCalibrationModal.test.tsx     |  22 +++-
+ .../CalibrationWizardDeckMounted.test.tsx     | 122 ++++++++++++++++++
+ .../InstrumentOffsetCalibrationModal.test.tsx |  58 +++++++++
+ .../components/gantry/calibrationMath.test.ts |  81 ++++++++++++
+ .../components/gantry/instrumentMount.test.ts |  35 +++++
+ docs/calibration.md                           |   7 +-
+ docs/operator-ui/calibrate-gantry.md          |   2 +
+ 12 files changed, 352 insertions(+), 9 deletions(-)
+ create mode 100644 apps/operator-web/src/components/gantry/instrumentMount.ts
+ create mode 100644 apps/operator-web/tests/unit/components/gantry/CalibrationWizardDeckMounted.test.tsx
+ create mode 100644 apps/operator-web/tests/unit/components/gantry/InstrumentOffsetCalibrationModal.test.tsx
+ create mode 100644 apps/operator-web/tests/unit/components/gantry/calibrationMath.test.ts
+ create mode 100644 apps/operator-web/tests/unit/components/gantry/instrumentMount.test.ts
+
+diff --git a/apps/operator-web/src/components/deck/LabwareCalibrationModal.tsx b/apps/operator-web/src/components/deck/LabwareCalibrationModal.tsx
+index cd9d77f..f55d9cb 100644
+--- a/apps/operator-web/src/components/deck/LabwareCalibrationModal.tsx
++++ b/apps/operator-web/src/components/deck/LabwareCalibrationModal.tsx
+@@ -17,6 +17,7 @@ import CameraPreview from "../gantry/CameraPreview";
+ import LimitRecoveryControls from "../gantry/LimitRecoveryControls";
+ import { createJogPacer, jogPaceMs } from "../gantry/jogPacing";
+ import { hasGantryAlarm, isGantryHoming, isVerifiedIdle } from "../gantry/gantryAlarm";
++import { isDeckMountedType } from "../gantry/instrumentMount";
+ import { useCalibrationAutoRecovery } from "../../hooks/useCalibrationAutoRecovery";
+ 
+ interface Props {
+@@ -272,7 +273,7 @@ export default function LabwareCalibrationModal({
+   const selectedLabel = selectedItem?.key ?? (selectedTemplate ? `new ${selectedTemplate.label}` : null);
+ 
+   const instruments = useMemo(
+-    () => Object.entries(gantry?.config.instruments ?? {}),
++    () => Object.entries(gantry?.config.instruments ?? {}).filter(([, entry]) => !isDeckMountedType(entry.type)),
+     [gantry],
+   );
+   const isMulti = instruments.length > 1;
+diff --git a/apps/operator-web/src/components/gantry/CalibrationWizard.tsx b/apps/operator-web/src/components/gantry/CalibrationWizard.tsx
+index 8b0219e..0cb8c7c 100644
+--- a/apps/operator-web/src/components/gantry/CalibrationWizard.tsx
++++ b/apps/operator-web/src/components/gantry/CalibrationWizard.tsx
+@@ -17,6 +17,7 @@ import {
+   type ZCalibrationResult,
+ } from "./calibrationMath";
+ import { createJogPacer, jogPaceMs } from "./jogPacing";
++import { headInstrumentNames } from "./instrumentMount";
+ import { hasGantryAlarm, isGantryHoming, isVerifiedIdle } from "./gantryAlarm";
+ import { useCalibrationAutoRecovery } from "../../hooks/useCalibrationAutoRecovery";
+ import { useLimitRecoveryContext } from "../../hooks/useLimitRecoveryContext";
+@@ -112,7 +113,7 @@ export default function CalibrationWizard({
+ 
+   const filename = gantry?.filename ?? "";
+   const config = gantry?.config ?? null;
+-  const instruments = useMemo(() => Object.keys(config?.instruments ?? {}), [config]);
++  const instruments = useMemo(() => headInstrumentNames(config?.instruments), [config]);
+   const followCameraInstruments = useMemo(
+     () => instruments.filter((name) => isFollowCameraInstrument(config?.instruments[name]?.type)),
+     [config, instruments],
+diff --git a/apps/operator-web/src/components/gantry/InstrumentOffsetCalibrationModal.tsx b/apps/operator-web/src/components/gantry/InstrumentOffsetCalibrationModal.tsx
+index 8b7f10a..f11ff28 100644
+--- a/apps/operator-web/src/components/gantry/InstrumentOffsetCalibrationModal.tsx
++++ b/apps/operator-web/src/components/gantry/InstrumentOffsetCalibrationModal.tsx
+@@ -5,6 +5,7 @@ import type { GantryConfig, GantryPosition, GantryResponse } from "../../types";
+ import * as theme from "../../theme";
+ import JogPanel from "./JogPanel";
+ import CameraPreview from "./CameraPreview";
++import { headInstrumentNames, isDeckMountedType } from "./instrumentMount";
+ 
+ type Capture = { x: number; y: number; z: number; tip_length_mm: number; stand_off_mm?: number };
+ interface Props {
+@@ -23,7 +24,7 @@ export default function InstrumentOffsetCalibrationModal(props: Props) {
+ function OffsetCalibration({ gantry, position, isRunning = false, onClose, onSaveCalibrated }: Props & { gantry: GantryResponse }) {
+   const [snapshot] = useState(() => structuredClone(gantry));
+   const config = snapshot.config;
+-  const names = Object.keys(config.instruments).filter(name => config.instruments[name].type !== "lighting");
++  const names = headInstrumentNames(config.instruments).filter(name => config.instruments[name].type !== "lighting");
+   const contacts = names.filter(name => config.instruments[name].type !== "camera");
+   const [reference, setReference] = useState(contacts[0] ?? "");
+   const [confirmed, setConfirmed] = useState(false);
+@@ -150,7 +151,7 @@ function OffsetCalibration({ gantry, position, isRunning = false, onClose, onSav
+         setPreview(await gantryApi.previewInstrumentOffsets({ config, reference_instrument: reference, captures }));
+       })}>Review offsets</button>
+       {preview && <><p style={instructions}>Saving creates a copy and keeps the current connection unchanged. Select the saved configuration and reconnect explicitly before using the new offsets.</p><table style={{ width: "100%", margin: "12px 0", fontSize: 12 }}><thead><tr><th>Instrument</th><th>X offset</th><th>Y offset</th><th>Depth (mm)</th></tr></thead><tbody>
+-        {Object.entries(preview.instruments).map(([name, entry]) => <tr key={name}><td>{name}{name === reference ? " (preserved)" : ""}</td><td>{entry.offset_x}</td><td>{entry.offset_y}</td><td>{entry.depth ?? 0}</td></tr>)}
++        {Object.entries(preview.instruments).filter(([, entry]) => !isDeckMountedType(entry.type)).map(([name, entry]) => <tr key={name}><td>{name}{name === reference ? " (preserved)" : ""}</td><td>{entry.offset_x}</td><td>{entry.offset_y}</td><td>{entry.depth ?? 0}</td></tr>)}
+       </tbody></table><label style={field}>Save configuration as<input style={theme.input} value={output} disabled={busy} onChange={event => setOutput(event.target.value)} /></label>
+         {output.trim() === snapshot.filename && <p role="alert" style={theme.notice.warning}>Choose a new filename to preserve the connected configuration.</p>}
+         <button style={theme.btn.primary} disabled={locked || !confirmed || !output.trim() || output.trim() === snapshot.filename} onClick={() => run(async () => {
+diff --git a/apps/operator-web/src/components/gantry/calibrationMath.ts b/apps/operator-web/src/components/gantry/calibrationMath.ts
+index fd60545..49fc0e3 100644
+--- a/apps/operator-web/src/components/gantry/calibrationMath.ts
++++ b/apps/operator-web/src/components/gantry/calibrationMath.ts
+@@ -1,4 +1,5 @@
+ import type { FinalizeOriginResponse, GantryConfig, WorkingVolume } from "../../types";
++import { isDeckMountedType } from "./instrumentMount";
+ 
+ type CapturedPosition = {
+   x: number;
+@@ -205,8 +206,10 @@ export function buildCalibratedConfig({
+     max_travel_z: maxTravel.z,
+   };
+ 
+-  if (!isMulti && instruments.length === 1) {
+-    const name = instruments[0];
++  const headInstruments = instruments.filter((name) => !isDeckMountedType(next.instruments[name]?.type));
++
++  if (!isMulti && headInstruments.length === 1) {
++    const name = headInstruments[0];
+     if (next.instruments[name]?.type === "pipette") {
+       next.instruments[name].depth = -requireFinite(tipLengths?.[name] ?? 0, `${name} tip length`);
+     }
+@@ -218,7 +221,7 @@ export function buildCalibratedConfig({
+     if (!reference || !lowest) {
+       throw new Error("Reference and lowest instrument positions are required.");
+     }
+-    for (const name of instruments) {
++    for (const name of headInstruments) {
+       const coords = instrumentPositions[name];
+       if (!coords || !next.instruments[name]) continue;
+       if (next.instruments[name].type === "lighting") continue;
+diff --git a/apps/operator-web/src/components/gantry/instrumentMount.ts b/apps/operator-web/src/components/gantry/instrumentMount.ts
+new file mode 100644
+index 0000000..8e3e5ce
+--- /dev/null
++++ b/apps/operator-web/src/components/gantry/instrumentMount.ts
+@@ -0,0 +1,14 @@
++import type { InstrumentConfig } from "../../types";
++
++// Mirrors `mount: deck` in packages/core/src/cubos/instruments/registry.yaml.
++export const DECK_MOUNTED_TYPES: ReadonlySet<string> = new Set(["stirrer"]);
++
++export function isDeckMountedType(type: string | undefined): boolean {
++  return type != null && DECK_MOUNTED_TYPES.has(type);
++}
++
++export function headInstrumentNames(instruments: Record<string, InstrumentConfig> | null | undefined): string[] {
++  return Object.entries(instruments ?? {})
++    .filter(([, entry]) => !isDeckMountedType(entry?.type))
++    .map(([name]) => name);
++}
+diff --git a/apps/operator-web/tests/unit/components/deck/LabwareCalibrationModal.test.tsx b/apps/operator-web/tests/unit/components/deck/LabwareCalibrationModal.test.tsx
+index 82946d0..cdb7e2c 100644
+--- a/apps/operator-web/tests/unit/components/deck/LabwareCalibrationModal.test.tsx
++++ b/apps/operator-web/tests/unit/components/deck/LabwareCalibrationModal.test.tsx
+@@ -1,4 +1,4 @@
+-import { render, screen, waitFor } from "@testing-library/react";
++import { render, screen, waitFor, within } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import LabwareCalibrationModal from "../../../../src/components/deck/LabwareCalibrationModal";
+@@ -7,6 +7,7 @@ import type {
+   DeckResponse,
+   GantryPosition,
+   GantryResponse,
++  InstrumentConfig,
+   LabwareConfig,
+   TipRackConfig,
+   VialConfig,
+@@ -329,6 +330,25 @@ describe("LabwareCalibrationModal", () => {
+     expect(screen.queryByLabelText("Reference instrument")).not.toBeInTheDocument();
+   });
+ 
++  it("never counts or offers a deck-mounted stirrer as the reference instrument", async () => {
++    const user = userEvent.setup();
++    const withStirrer = (gantry: GantryResponse): GantryResponse => ({ ...gantry, config: { ...gantry.config, instruments: {
++      stirrer_1: { type: "stirrer", vendor: "pawduino", port: "/dev/ttyACM0" } as unknown as InstrumentConfig,
++      ...gantry.config.instruments,
++    } } });
++    const modal = (gantry: GantryResponse) => <LabwareCalibrationModal open onClose={() => undefined}
++      deck={deckResponse()} gantry={gantry} position={position()} onSaveDeck={async () => undefined} />;
++    const { rerender } = render(modal(withStirrer(gantryResponse(false))));
++
++    expect(screen.queryByLabelText("Reference instrument")).not.toBeInTheDocument();
++    await user.selectOptions(screen.getByLabelText("Labware type"), "well_plate");
++    expect(screen.getByText("camera (camera)")).toBeInTheDocument();
++
++    rerender(modal(withStirrer(gantryResponse(true))));
++    expect(within(screen.getByLabelText("Reference instrument")).getAllByRole("option").map((option) => option.textContent))
++      .toEqual(["camera (camera)", "pipette (pipette)"]);
++  });
++
+   it("offers tip options for pipettes and defaults the tip length from the deck's tip rack", async () => {
+     const user = userEvent.setup();
+     render(
+diff --git a/apps/operator-web/tests/unit/components/gantry/CalibrationWizardDeckMounted.test.tsx b/apps/operator-web/tests/unit/components/gantry/CalibrationWizardDeckMounted.test.tsx
+new file mode 100644
+index 0000000..b4e54e3
+--- /dev/null
++++ b/apps/operator-web/tests/unit/components/gantry/CalibrationWizardDeckMounted.test.tsx
+@@ -0,0 +1,122 @@
++import { render, screen, waitFor, within } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import CalibrationWizard from "../../../../src/components/gantry/CalibrationWizard";
++import type { GantryConfig, GantryPosition, InstrumentConfig } from "../../../../src/types";
++
++function jsonResponse(body: unknown): Response {
++  return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
++}
++
++function stirrer(): InstrumentConfig {
++  return { type: "stirrer", vendor: "pawduino", port: "/dev/ttyACM0" } as unknown as InstrumentConfig;
++}
++
++function gantryConfig(instruments: Record<string, InstrumentConfig>): GantryConfig {
++  return {
++    serial_port: "/dev/ttyUSB0",
++    gantry_type: "cub_xl",
++    cnc: { factory_z_travel_mm: 110, calibration_block_height_mm: 35, y_axis_motion: "head", safe_z: 110 },
++    working_volume: { x_min: 0, x_max: 400, y_min: 0, y_max: 300, z_min: 0, z_max: 110 },
++    grbl_settings: {},
++    instruments,
++  };
++}
++
++function position(): GantryPosition {
++  return { x: 0, y: 0, z: 20, work_x: 0, work_y: 0, work_z: 20, status: "Idle", connected: true, calibration_active: false };
++}
++
++function installFetch(touchZ: number[]) {
++  let positionReads = 0;
++  vi.stubGlobal("fetch", vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
++    const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url, "http://localhost");
++    if (url.pathname === "/api/v1/gantry/calibration/prepare-origin") {
++      return jsonResponse({ ...position(), z: 110, work_z: 110 });
++    }
++    if (url.pathname === "/api/v1/gantry/calibration/home-and-center" && init?.method === "POST") {
++      return jsonResponse({ xy_bounds: { x: 400, y: 300, z: 110 }, position: { x: 200, y: 150, z: 110 } });
++    }
++    if (url.pathname === "/api/v1/gantry/position") {
++      const z = touchZ[Math.min(positionReads++, touchZ.length - 1)];
++      return jsonResponse({ ...position(), z, work_z: z });
++    }
++    if (url.pathname === "/api/v1/gantry/work-coordinates" && init?.method === "POST") {
++      return jsonResponse({ ...position(), x: 199, y: 149.5, z: 35, work_x: 199, work_y: 149.5, work_z: 35 });
++    }
++    if (url.pathname === "/api/v1/gantry/calibration/finalize-origin" && init?.method === "POST") {
++      return jsonResponse({
++        origin_policy: "deck_origin", safe_z: 76,
++        working_volume: { x_min: 0, x_max: 400, y_min: 0, y_max: 300, z_min: 0, z_max: 88 },
++        position: { x: 400, y: 300, z: 88 }, measured_volume: { x: 400, y: 300, z: 88 },
++        z_calibration: { block_height: 35, z_min: 0, z_max: 88 }, max_travel: { x: 401, y: 301, z: 89 },
++      });
++    }
++    return jsonResponse(position());
++  }));
++}
++
++function renderWizard(config: GantryConfig) {
++  const onSaveCalibrated = vi.fn<(filename: string, config: GantryConfig) => Promise<void>>(async () => undefined);
++  render(<CalibrationWizard open onClose={() => undefined} gantry={{ filename: "stir.yaml", config }}
++    position={position()} onSaveCalibrated={onSaveCalibrated} />);
++  return onSaveCalibrated;
++}
++
++describe("CalibrationWizard with a deck-mounted stirrer", () => {
++  afterEach(() => vi.unstubAllGlobals());
++
++  it("takes the single-instrument path for one pipette plus a stirrer and saves the pipette's tip as depth", async () => {
++    const user = userEvent.setup();
++    installFetch([62]);
++    const onSaveCalibrated = renderWizard(gantryConfig({
++      stirrer_1: stirrer(),
++      pipette: { type: "pipette", vendor: "opentrons", offset_x: 0, offset_y: 0, depth: 0 },
++    }));
++
++    expect(screen.queryByLabelText("Leftmost instrument")).not.toBeInTheDocument();
++    await user.click(screen.getByRole("button", { name: "Continue" }));
++    await user.click(await screen.findByRole("button", { name: "Home gantry" }));
++    await user.click(await screen.findByRole("button", { name: "Continue" }));
++    expect(await screen.findByText("Set Origin")).toBeInTheDocument();
++    expect(screen.getByLabelText("Tip attached")).toBeChecked();
++    await user.type(screen.getByLabelText("Measured length (mm)"), "70");
++    await user.click(screen.getByRole("button", { name: "Set origin" }));
++    await user.click(await screen.findByRole("button", { name: "Save" }));
++
++    await waitFor(() => expect(onSaveCalibrated).toHaveBeenCalled());
++    const saved = onSaveCalibrated.mock.calls[0][1];
++    expect(saved.instruments.pipette.depth).toBe(-70);
++    expect(saved.instruments.stirrer_1).toStrictEqual(stirrer());
++  });
++
++  it("never offers the stirrer as leftmost or lowest instrument and never asks to record it", async () => {
++    const user = userEvent.setup();
++    installFetch([75, 52.5]);
++    const onSaveCalibrated = renderWizard(gantryConfig({
++      stirrer_1: stirrer(),
++      asmi: { type: "asmi", vendor: "vernier", offset_x: 0, offset_y: 0, depth: 0 },
++      pipette: { type: "pipette", vendor: "opentrons", offset_x: 0, offset_y: 0, depth: 0 },
++    }));
++    const options = (label: string) => within(screen.getByLabelText(label)).getAllByRole("option").map((option) => option.textContent);
++
++    expect(options("Leftmost instrument")).toEqual(["asmi", "pipette"]);
++    expect(options("Lowest instrument")).toEqual(["asmi", "pipette"]);
++    await user.click(screen.getByRole("button", { name: "Continue" }));
++    await user.click(await screen.findByRole("button", { name: "Home gantry" }));
++    await user.click(await screen.findByRole("button", { name: "Set XY origin and continue" }));
++    await user.click(await screen.findByRole("button", { name: "Continue" }));
++    await user.click(await screen.findByRole("button", { name: "Set Z reference with asmi and continue" }));
++
++    expect(await screen.findByText("Record Instruments")).toBeInTheDocument();
++    expect(screen.queryAllByText(/stirrer_1/)).toHaveLength(0);
++    await user.click(screen.getByLabelText("Tip attached"));
++    await user.click(screen.getByRole("button", { name: "Record pipette" }));
++    await user.click(await screen.findByRole("button", { name: "Save" }));
++
++    await waitFor(() => expect(onSaveCalibrated).toHaveBeenCalled());
++    const saved = onSaveCalibrated.mock.calls[0][1];
++    expect(saved.instruments.stirrer_1).toStrictEqual(stirrer());
++    expect(saved.instruments.pipette).toMatchObject({ offset_x: 199, offset_y: 149.5, depth: 17.5 });
++  });
++});
+diff --git a/apps/operator-web/tests/unit/components/gantry/InstrumentOffsetCalibrationModal.test.tsx b/apps/operator-web/tests/unit/components/gantry/InstrumentOffsetCalibrationModal.test.tsx
+new file mode 100644
+index 0000000..5922e16
+--- /dev/null
++++ b/apps/operator-web/tests/unit/components/gantry/InstrumentOffsetCalibrationModal.test.tsx
+@@ -0,0 +1,58 @@
++import { render, screen, within } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import InstrumentOffsetCalibrationModal from "../../../../src/components/gantry/InstrumentOffsetCalibrationModal";
++import { gantryApi } from "../../../../src/api/client";
++import type { GantryConfig, GantryPosition, InstrumentConfig } from "../../../../src/types";
++
++vi.mock("../../../../src/components/gantry/CameraPreview", () => ({ default: () => <div>Camera preview</div> }));
++
++const config: GantryConfig = {
++  serial_port: "/dev/offline", gantry_type: "cub_xl", origin_policy: "home_origin",
++  cnc: { factory_z_travel_mm: 110 },
++  working_volume: { x_min: -300, x_max: 0, y_min: -200, y_max: 0, z_min: -110, z_max: 0 },
++  instruments: {
++    stirrer_1: { type: "stirrer", vendor: "pawduino", port: "/dev/ttyACM0" } as unknown as InstrumentConfig,
++    pipette: { type: "pipette", vendor: "sartorius", offset_x: 12, offset_y: -3, depth: -8 },
++    camera: { type: "camera", vendor: "usb", offset_x: 0, offset_y: 0 },
++    lights: { type: "lighting", vendor: "pawduino", offset_x: 0, offset_y: 0 },
++  },
++};
++const position: GantryPosition = { x: -100, y: -50, z: -20, work_x: -100, work_y: -50, work_z: -20, connected: true, status: "Idle", calibration_active: false };
++afterEach(() => vi.restoreAllMocks());
++
++describe("offset-only calibration with a deck-mounted stirrer", () => {
++  it("never lists, captures or previews the stirrer, and saves its entry as the API returned it", async () => {
++    const user = userEvent.setup();
++    const save = vi.fn<(filename: string, config: GantryConfig) => Promise<void>>(async () => undefined);
++    const live = vi.spyOn(gantryApi, "getPosition").mockResolvedValue(position);
++    const reviewed = structuredClone(config);
++    reviewed.instruments.camera = { ...reviewed.instruments.camera, offset_x: 2, offset_y: -8, depth: 12 };
++    const review = vi.spyOn(gantryApi, "previewInstrumentOffsets").mockResolvedValue(reviewed);
++    render(<InstrumentOffsetCalibrationModal open gantry={{ filename: "hein.yaml", config }} position={position} onClose={() => undefined} onSaveCalibrated={save} />);
++    const options = (label: string) => within(screen.getByLabelText(label)).getAllByRole("option").map(option => option.textContent);
++
++    expect(options("Calibrated reference instrument")).toEqual(["pipette"]);
++    expect(options("Instrument to record")).toEqual(["pipette", "camera"]);
++    expect(screen.queryAllByText(/stirrer_1/)).toHaveLength(0);
++
++    await user.click(screen.getByRole("checkbox", { name: /existing offsets and depth are calibrated/ }));
++    await user.click(screen.getByRole("button", { name: "Record pipette at fixed mark" }));
++    await screen.findByText(/pipette: recorded/);
++    await user.selectOptions(screen.getByLabelText("Instrument to record"), "camera");
++    await user.type(screen.getByLabelText("Camera stand-off from fixed mark (mm)"), "30");
++    live.mockResolvedValue({ ...position, work_x: -90, work_y: -55, work_z: -10 });
++    await user.click(screen.getByRole("button", { name: "Record camera at fixed mark" }));
++    await screen.findByText(/camera: recorded/);
++    await user.click(screen.getByRole("button", { name: "Review offsets" }));
++
++    expect(review).toHaveBeenCalledWith({ config, reference_instrument: "pipette", captures: {
++      pipette: { x: -100, y: -50, z: -20, tip_length_mm: 0 },
++      camera: { x: -90, y: -55, z: -10, tip_length_mm: 0, stand_off_mm: 30 },
++    } });
++    const rows = (await screen.findAllByRole("row")).slice(1).map(row => within(row).getAllByRole("cell")[0].textContent);
++    expect(rows).toEqual(["pipette (preserved)", "camera", "lights"]);
++    await user.click(screen.getByRole("button", { name: "Save instrument offsets" }));
++    expect(save).toHaveBeenCalledWith("hein_offsets.yaml", reviewed);
++  });
++});
+diff --git a/apps/operator-web/tests/unit/components/gantry/calibrationMath.test.ts b/apps/operator-web/tests/unit/components/gantry/calibrationMath.test.ts
+new file mode 100644
+index 0000000..47a7502
+--- /dev/null
++++ b/apps/operator-web/tests/unit/components/gantry/calibrationMath.test.ts
+@@ -0,0 +1,81 @@
++import { describe, expect, it } from "vitest";
++import { buildCalibratedConfig } from "../../../../src/components/gantry/calibrationMath";
++import type { GantryConfig, InstrumentConfig } from "../../../../src/types";
++
++function stirrer(): InstrumentConfig {
++  return { type: "stirrer", vendor: "pawduino", port: "/dev/ttyACM0" } as unknown as InstrumentConfig;
++}
++
++function gantryConfig(instruments: Record<string, InstrumentConfig>): GantryConfig {
++  return {
++    serial_port: "/dev/ttyUSB0",
++    gantry_type: "cub_xl",
++    cnc: { factory_z_travel_mm: 110, calibration_block_height_mm: 35, y_axis_motion: "head", safe_z: 110 },
++    working_volume: { x_min: 0, x_max: 300, y_min: 0, y_max: 200, z_min: 0, z_max: 110 },
++    grbl_settings: { max_travel_z: 110 },
++    instruments,
++  };
++}
++
++const measured = {
++  measuredVolume: { x: 398.5, y: 299.25, z: 96.75 },
++  zMin: 0,
++  zMax: 110,
++  maxTravel: { x: 398.5, y: 299.25, z: 110 },
++};
++
++describe("buildCalibratedConfig with a deck-mounted stirrer", () => {
++  it("leaves the stirrer entry untouched in multi-instrument mode, even if handed a position for it", () => {
++    const config = gantryConfig({
++      stirrer_1: stirrer(),
++      asmi: { type: "asmi", vendor: "vernier", offset_x: 0, offset_y: 0, depth: 0 },
++      pipette: { type: "pipette", vendor: "opentrons", offset_x: 0, offset_y: 0, depth: 0 },
++    });
++
++    const calibrated = buildCalibratedConfig({
++      config,
++      ...measured,
++      isMulti: true,
++      instruments: ["stirrer_1", "asmi", "pipette"],
++      instrumentPositions: {
++        stirrer_1: { x: 150, y: 80, z: 40 },
++        asmi: { x: 199, y: 149.5, z: 12.5 },
++        pipette: { x: 205, y: 151, z: 30.5 },
++      },
++      referenceInstrument: "asmi",
++      lowestInstrument: "asmi",
++    });
++
++    expect(calibrated.instruments.stirrer_1).toStrictEqual(stirrer());
++    expect(calibrated.instruments.pipette).toMatchObject({ offset_x: -6, offset_y: -1.5, depth: 18 });
++  });
++
++  it("takes the single-instrument path for one pipette plus a stirrer, as for the pipette alone", () => {
++    const pipette = (): InstrumentConfig => ({ type: "pipette", vendor: "opentrons", offset_x: 0, offset_y: 0, depth: 0 });
++    const single = {
++      ...measured,
++      isMulti: false,
++      instrumentPositions: {},
++      referenceInstrument: "pipette",
++      lowestInstrument: "pipette",
++      tipLengths: { pipette: 70 },
++    };
++
++    const withStirrer = buildCalibratedConfig({
++      ...single,
++      config: gantryConfig({ stirrer_1: stirrer(), pipette: pipette() }),
++      instruments: ["stirrer_1", "pipette"],
++    });
++    const pipetteOnly = buildCalibratedConfig({
++      ...single,
++      config: gantryConfig({ pipette: pipette() }),
++      instruments: ["pipette"],
++    });
++
++    expect(withStirrer.instruments.pipette.depth).toBe(-70);
++    expect(withStirrer.instruments.stirrer_1).toStrictEqual(stirrer());
++    const headOnly = structuredClone(withStirrer);
++    delete headOnly.instruments.stirrer_1;
++    expect(headOnly).toStrictEqual(pipetteOnly);
++  });
++});
+diff --git a/apps/operator-web/tests/unit/components/gantry/instrumentMount.test.ts b/apps/operator-web/tests/unit/components/gantry/instrumentMount.test.ts
+new file mode 100644
+index 0000000..a067d22
+--- /dev/null
++++ b/apps/operator-web/tests/unit/components/gantry/instrumentMount.test.ts
+@@ -0,0 +1,35 @@
++// @vitest-environment node
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++import { parse } from "yaml";
++import {
++  DECK_MOUNTED_TYPES,
++  headInstrumentNames,
++  isDeckMountedType,
++} from "../../../../src/components/gantry/instrumentMount";
++import type { InstrumentConfig } from "../../../../src/types";
++
++const REGISTRY = new URL("../../../../../../packages/core/src/cubos/instruments/registry.yaml", import.meta.url);
++
++describe("instrumentMount", () => {
++  it("matches every `mount: deck` type in the core instrument registry", () => {
++    const registry = parse(readFileSync(REGISTRY, "utf8")) as { instruments: Record<string, { mount?: string }> };
++    const deckTypes = Object.entries(registry.instruments)
++      .filter(([, entry]) => entry.mount === "deck")
++      .map(([type]) => type);
++    expect([...DECK_MOUNTED_TYPES].sort()).toEqual(deckTypes.sort());
++  });
++
++  it("keeps head instruments, including lighting, in config order", () => {
++    const instruments = {
++      stirrer_1: { type: "stirrer", vendor: "pawduino", port: "/dev/ttyACM0" },
++      pipette: { type: "pipette", vendor: "opentrons", offset_x: 0, offset_y: 0 },
++      lights: { type: "lighting", vendor: "pawduino", offset_x: 0, offset_y: 0 },
++    } as unknown as Record<string, InstrumentConfig>;
++    expect(headInstrumentNames(instruments)).toEqual(["pipette", "lights"]);
++    expect(headInstrumentNames(null)).toEqual([]);
++    expect(isDeckMountedType("stirrer")).toBe(true);
++    expect(isDeckMountedType("lighting")).toBe(false);
++    expect(isDeckMountedType(undefined)).toBe(false);
++  });
++});
+diff --git a/docs/calibration.md b/docs/calibration.md
+index fde6fc9..3b50818 100644
+--- a/docs/calibration.md
++++ b/docs/calibration.md
+@@ -126,6 +126,8 @@ calibration, so that reference must already be calibrated.
+    each other contact tool to that same mark and record it.
+ 5. For a camera, center its view on the mark and enter its reference-point
+    distance above the mark. Co-mounted lighting follows the camera.
++   Deck-mounted instruments, such as a stirrer, aren't listed: they don't ride
++   on the head, so they have no offsets.
+ 6. Review the calculated offsets and save a new gantry config. Saving does not
+    reconnect or initialize hardware. Finish positioning the tools, then explicitly
+    select and reconnect with the saved config before using its offsets. Tool type,
+@@ -378,7 +380,10 @@ connection and has no `--port` flag.
+ 11. For an RPi camera, center the camera over the same block mark, press Enter,
+    then measure and enter the height from the calibration block top to the
+    camera reference point. Lighting instruments have no step of their own —
+-   they are co-mounted with the camera and reuse its calibration.
++   they are co-mounted with the camera and reuse its calibration. Nor do
++   deck-mounted instruments (`mount: deck` in the registry, such as a stirrer):
++   they don't ride on the head, so the script leaves them out and doesn't count
++   them when choosing the single- or multi-instrument flow.
+ 12. For pipette setups, jog the pipette to the center reference point on the
+    block when prompted.
+ 13. Let the script compute each instrument's offsets.
+diff --git a/docs/operator-ui/calibrate-gantry.md b/docs/operator-ui/calibrate-gantry.md
+index cd835c9..c6614c8 100644
+--- a/docs/operator-ui/calibrate-gantry.md
++++ b/docs/operator-ui/calibrate-gantry.md
+@@ -18,6 +18,8 @@ height ready. The wizard connects and homes the gantry in its **Home** step.
+ ![Current calibration wizard: step list, output file, leftmost and lowest instruments, and Continue](../images/operator-ui/wizard-prepare-current.png)
+ 
+ 1. **Step list.** Seven steps for multiple instruments; five for one.
++   Deck-mounted instruments, such as a stirrer, don't count: they don't ride
++   on the head, so the wizard leaves them out.
+ 2. **Output YAML.** The settings file to save. Use a new filename to keep
+    your original file.
+ 3. **Leftmost instrument.** On a multi-instrument machine, choose the
+-- 
+2.56.1
+

@@ -1,18 +1,25 @@
 #!/usr/bin/env bash
 # Rebuild vcl/stirrer-approach-1 from the patch series next to this script,
-# check it against the tested tree, push it to vertical-cloud-lab/CubOS and
-# open a draft PR into that fork's main. See README.md in this directory.
+# check it against the tested tree, and push it to vertical-cloud-lab/CubOS:
+# open a draft PR into that fork's main or, once the PR exists, fast-forward
+# its branch and refresh its description. See README.md in this directory.
 #
 #   bash cubos/fork/stirrer-approach-1/open_pr.sh --dry-run   # build and verify only
-#   bash cubos/fork/stirrer-approach-1/open_pr.sh             # build, verify, push, open the PR
+#   bash cubos/fork/stirrer-approach-1/open_pr.sh             # build, verify, push, open or update the PR
 #
-# The series is built on upstream main 6e5cffe (2026-11-22). The fork's main
-# was upstream b4f18ec (2026-11-08), 28 commits behind, when this was staged.
-# If the fork's main doesn't contain the base yet, the script fast-forwards it
-# to upstream main first (`gh repo sync`, which is what GitHub's "Sync fork"
-# button does and which refuses anything but a fast-forward), so the PR shows
-# only the stirrer commits. It stops instead if the fork's main has commits of
-# its own. Pass --no-sync to stop rather than sync.
+# vertical-cloud-lab/CubOS#1 was opened from patches 0001-0002 (head 12ece77)
+# on 2026-12-05. The later patches follow Alex's answers of 2026-12-01. The
+# push is a fast-forward only: if the PR branch has commits this series
+# doesn't, the script stops. Once the PR exists, its description is replaced
+# with PR_BODY.md, keeping anything added below PR_BODY.md's last line (the
+# "Generated with Claude Code" line). If that line is missing, the
+# description is left alone.
+#
+# The series is built on upstream main 6e5cffe (2026-11-22). If the fork's
+# main doesn't contain the base, the script fast-forwards it to upstream main
+# first (`gh repo sync`, which is what GitHub's "Sync fork" button does and
+# which refuses anything but a fast-forward). It stops instead if the fork's
+# main has commits of its own. Pass --no-sync to stop rather than sync.
 #
 # Credentials: if CUBOS_FORK_PAT is set it is used for the push, the sync and
 # gh, through a one-shot credential helper, so it never appears in argv, a
@@ -24,8 +31,9 @@ UPSTREAM=Ursa-Laboratories/CubOS
 FORK=vertical-cloud-lab/CubOS
 BRANCH=vcl/stirrer-approach-1
 BASE_COMMIT=6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6   # upstream main, 2026-11-22
-EXPECTED_TREE=7409d6d4fdee282da3b2acff45a030ee2a37d285 # the tree the tests ran on (2026-11-26)
+EXPECTED_TREE=dd6279fa8ea50dfa93983fa8deb1c574d5dcd66e # the tree the tests ran on (2026-12-05)
 TITLE="Deck-mounted stirrer instrument and stir command (approach 1, byu-vcl#133)"
+BODY_MARKER='🤖 Generated with [Claude Code](https://claude.com/claude-code)'
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dry_run=0
@@ -89,13 +97,41 @@ if ! git merge-base --is-ancestor "$BASE_COMMIT" fork/main; then
   gh repo sync "$FORK" --source "$UPSTREAM" --branch main
 fi
 
-# No force: if the branch already exists with different commits, stop and look.
-git "${push_args[@]}" push "https://github.com/$FORK.git" "HEAD:refs/heads/$BRANCH"
+# The PR branch only ever moves forward: no force, and stop if it has commits
+# of its own (someone pushed to it, or a review fixup), so a person can look.
+remote_head="$(git ls-remote "https://github.com/$FORK.git" "refs/heads/$BRANCH" | cut -f1)"
+if [[ "$remote_head" == "$head" ]]; then
+  echo "$FORK $BRANCH is already at ${head:0:7}."
+else
+  if [[ -n "$remote_head" ]]; then
+    git fetch -q "https://github.com/$FORK.git" "refs/heads/$BRANCH:refs/remotes/fork/$BRANCH"
+    if ! git merge-base --is-ancestor "$remote_head" HEAD; then
+      echo "$FORK $BRANCH (${remote_head:0:7}) has commits this series doesn't. Not pushing; look at it first." >&2
+      exit 1
+    fi
+    echo "Fast-forwarding $FORK $BRANCH ${remote_head:0:7} -> ${head:0:7}."
+  fi
+  git "${push_args[@]}" push "https://github.com/$FORK.git" "HEAD:refs/heads/$BRANCH"
+fi
 
-existing="$(gh pr list --repo "$FORK" --head "$BRANCH" --state all --json url --jq '.[0].url // empty')"
-if [[ -n "$existing" ]]; then
-  echo "PR already exists: $existing"
+existing="$(gh pr list --repo "$FORK" --head "$BRANCH" --state all --json url,state --jq '.[0] // empty | "\(.url) \(.state)"')"
+if [[ -z "$existing" ]]; then
+  gh pr create --repo "$FORK" --base main --head "$BRANCH" --draft \
+    --title "$TITLE" --body-file "$here/PR_BODY.md"
   exit 0
 fi
-gh pr create --repo "$FORK" --base main --head "$BRANCH" --draft \
-  --title "$TITLE" --body-file "$here/PR_BODY.md"
+
+url="${existing% *}"
+state="${existing##* }"
+if [[ "$state" != "OPEN" ]]; then
+  echo "$url is $state. Not editing its description."
+  exit 0
+fi
+current="$(gh pr view "$url" --json body --jq .body)"
+if [[ "$current" != *"$BODY_MARKER"* ]]; then
+  echo "$url: its description has no \"$BODY_MARKER\" line, so it was left alone. Update it from PR_BODY.md by hand." >&2
+  exit 0
+fi
+{ cat "$here/PR_BODY.md"; printf '%s\n' "${current#*"$BODY_MARKER"}"; } > "$work/body.md"
+gh pr edit "$url" --body-file "$work/body.md"
+echo "Updated the description of $url (anything below its last line kept)."

@@ -18,6 +18,27 @@ first.
 
 This directory holds the example configs, a script that checks them offline, and its logs.
 
+### Update, 2026-12-05: the fork PR is open, and Alex's second answers
+
+Sterling opened the fork PR on 2026-12-05 from the two staged commits:
+[vertical-cloud-lab/CubOS#1](https://github.com/vertical-cloud-lab/CubOS/pull/1) (draft).
+Alex [answered the four open points](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7297530211)
+on 2026-12-01. [§5](#5-questions-for-alex) records them:
+
+1. A timed `stir` **blocks by default**, "unless you guys do asynchronous workflows?" We do: the
+   5× protocol stirs vial 1 while it works on vial 2, with `wait: false`. So both forms stay as
+   they are.
+2. The firmware lives in **CubOS's driver layer**, and points to how to set up and build the module.
+3. **Rename** `StirrerStatus` to `StirrerParams`.
+4. **Skip instrument calibration** for this module.
+
+[`../fork/stirrer-approach-1/`](../fork/stirrer-approach-1/) now stages the follow-up commits on
+the PR's head (`12ece77`), and its `open_pr.sh` fast-forwards the PR branch and refreshes the
+description. Its README has the details. This run still can't push to the fork.
+
+[`../patches/stirrer-approach-1-rename.patch`](../patches/stirrer-approach-1-rename.patch), the
+Pi's version of the rename, now renames `StirrerStatus` too. It still isn't applied on the Pi.
+
 ### Update, 2026-11-26: Alex's answers, and the fork PR staged
 
 Alex answered §5 on [2026-11-23](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7108487964).
@@ -313,15 +334,26 @@ each answer follows its question.
    `calibration_mode` value, but that only covers calibration, not planning or validation.
    **Yes.**
 2. Should the command be `stir` or `set_stirrer` (like `set_lights`)? Should it block by default when
-   `seconds` is given? **`stir`.** The blocking question wasn't answered. The staged PR
-   blocks when `seconds` is given unless `wait: false`, and its description asks again.
+   `seconds` is given? **`stir`.** On 2026-12-01: **block by default**, "unless you guys do
+   asynchronous workflows?" We do (the 5× protocol uses `wait: false`), so a timed `stir` blocks
+   unless `wait: false` is given, as before.
 3. Should the first PR already refuse a tip descent into a vial on a running stirrer? With
    approach 1, CubOS can only do that if the step also names the vial, which is half of
    full support. Or should that wait for your deck-instrument design? **No.**
 4. Where should firmware commands `30`/`31` live upstream? **As high-level
    `set_stirrer_params` and `get_stirrer_params`, which call 30 and 31 on the Arduino.** We
    read this as the CubOS side: the interface's two methods, with the numeric codes only
-   inside the `pawduino` vendor. The firmware code itself is still only in
-   [`../firmware/panda-arduino-stirrer.patch`](../firmware/panda-arduino-stirrer.patch).
+   inside the `pawduino` vendor. On 2026-12-01, for the firmware code itself: **in CubOS's driver
+   layer, pointing to how to set up and build the module.** It is staged in
+   `stirrer/vendors/pawduino_firmware/`, next to the `pawduino` driver, ported to upstream
+   PANDA_Arduino. [`../firmware/panda-arduino-stirrer.patch`](../firmware/panda-arduino-stirrer.patch)
+   stays as the CubXL's own version.
 5. Should the PR go straight to `Ursa-Laboratories/CubOS` (Sterling has write access) or
-   through our fork? **Through the fork.** It's staged, as above.
+   through our fork? **Through the fork.** Opened on 2026-12-05 as
+   [vertical-cloud-lab/CubOS#1](https://github.com/vertical-cloud-lab/CubOS/pull/1).
+
+Two more, answered on 2026-12-01:
+
+6. `get_stirrer_params()` returns a `StirrerStatus`. Rename it to `StirrerParams`? **Rename.**
+7. The Operator UI's calibration screens skip only `lighting`. **Skip instrument calibration for
+   this module.**

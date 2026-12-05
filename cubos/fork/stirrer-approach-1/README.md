@@ -1,77 +1,103 @@
-# The stirrer PR for the lab's CubOS fork (staged)
+# The stirrer PR for the lab's CubOS fork
 
-This is the stir module's first CubOS PR, ready to open against
-[`vertical-cloud-lab/CubOS`](https://github.com/vertical-cloud-lab/CubOS) as
-@alexc2684 asked on 2026-11-23 ([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7108487964):
-"Go through the fork"). It is not open yet, for the same reason as the 11-10 fork PR: no token
-that can write to the fork reaches `@claude` runs. See [To open it](#to-open-it).
+The stir module's first CubOS PR, [vertical-cloud-lab/CubOS#1](https://github.com/vertical-cloud-lab/CubOS/pull/1),
+opened (draft) by @sgbaird on 2026-12-05 from patches 0001–0002 here, head `12ece77`. Patches
+0003–0005 follow @alexc2684's answers of 2026-12-01
+([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7297530211)), and
+0006 adds the tests that CubOS's diff-coverage gate needs. They aren't on the PR yet, because no
+token that can write to the fork reaches `@claude` runs. See [To update the PR](#to-update-the-pr).
 
 | file | what it is |
 |---|---|
-| [`patches/`](patches/) | `git format-patch` series: two commits on upstream `main` `6e5cffe` (2026-11-22) |
-| [`PR_BODY.md`](PR_BODY.md) | the PR description, including how each of Alex's five answers is reflected |
-| [`open_pr.sh`](open_pr.sh) | rebuilds the branch, checks its tree, syncs the fork's `main` if it is behind, pushes, opens a draft PR |
+| [`patches/`](patches/) | `git format-patch` series on upstream `main` `6e5cffe` (2026-11-22) |
+| [`PR_BODY.md`](PR_BODY.md) | the PR description, including how each of Alex's answers is reflected |
+| [`open_pr.sh`](open_pr.sh) | rebuilds the series, checks its tree, then opens the PR or, now that it exists, fast-forwards its branch and refreshes its description |
 | [`checks/`](checks/) | test summaries and `validate_setup` / `run_protocol --mock` logs |
 
-## What changed since the 11-17 patch
+## The series
 
-[`../../patches/stirrer-approach-1.patch`](../../patches/stirrer-approach-1.patch) is what the
-CubXL Pi runs (on `496819c` + 4 local patches). The fork series is that change with Alex's
-answers applied, ported to current upstream `main`:
+| patch | commit | what |
+|---|---|---|
+| 0001 | `2324d08` | the `stirrer` type (`mount: deck`), the `pawduino` and `mock` vendors, the `stir` command, and the head-geometry skips that exist on the Pi's `496819c` |
+| 0002 | `12ece77` | the same skips for three paths newer than `496819c`: the motion planner's tool envelopes, offset calibration, and `motion_envelope` in the gantry YAML |
+| 0003 | `02138a8` | `StirrerStatus` → `StirrerParams` (Alex, 12-01: "Rename") |
+| 0004 | `0ead207` | the firmware in `stirrer/vendors/pawduino_firmware/`, next to the `pawduino` driver, with a README that points to [`hardware/vial-stirrer-cubxl/BUILD.md`](../../../hardware/vial-stirrer-cubxl/BUILD.md) (Alex: "Firmware can live at ... the driver layer ... points to documentation on how to setup and build the stirrer module"). Also the stirrer and `stir` in CubOS's docs, which didn't have them |
+| 0005 | `26d5cf1` | the Operator UI's calibration skips deck-mounted instruments (Alex: "You can skip instrument calibration for this module") |
+| 0006 | `1588db4` | 54 tests for CubOS's diff-coverage gate. The PR as opened covered 82% of its changed core lines, and CI needs 90%. Now 100% |
 
-- **Answer 4: the high-level calls.** `StirrerInstrument.set_speed(rpm, seconds)` is now
-  `set_stirrer_params(rpm, seconds)`, which sends firmware command `30`. `status()` is now
-  `get_stirrer_params()`, which sends `31`. `stop()` stays, as `set_stirrer_params(0)`, and the
-  vendors no longer implement it themselves. `validate_speed` is now `validate_stirrer_params`.
-- **Answers 1–3** needed no code change. `mount: deck` stays on the registry type, the command
-  stays `stir`, and there is no tip interlock.
-- **The upstream port.** Upstream `main` is 241 commits past `496819c`. It has three
-  head-geometry paths that `496819c` didn't: the motion planner's tool envelopes
-  (`routing._build_scene_from_context`), offset calibration
-  (`gantry/offset_calibration.py`), and `motion_envelope` in the gantry YAML. Commit 2 makes
-  all three skip or refuse deck-mounted instruments. One import in `validation/bounds.py`
-  needed a hand merge. Nothing else conflicted.
+### Alex's 2026-12-01 answers
 
-The protocol YAML is unchanged (`stir` with `rpm`, `seconds`, `wait`). So every config in
-[`../../configs/`](../../configs/) that uses the stirrer works on either form.
+1. **Should a timed `stir` block by default?** "I'd say yes, unless you guys do asynchronous
+   workflows?" It already does. We do run asynchronously: the 5× protocol starts the stirrer
+   with `wait: false` and works on vial 2 while it stirs. So both forms stay, and nothing
+   changed.
+2. **Where should the firmware live?** In patch 0004, next to the driver that talks to it. It is
+   [`../../firmware/panda-arduino-stirrer.patch`](../../firmware/panda-arduino-stirrer.patch)
+   moved onto upstream [BU-KABlab/PANDA_Arduino](https://github.com/BU-KABlab/PANDA_Arduino)
+   `228615b` instead of the CubXL's patched tree. `Stirrer.h`, `Stirrer.cpp` and the changes to
+   `Interface.cpp` and the sketch are byte-for-byte the same. Only `Interface.h` differs:
+   upstream has no command 29 (the CubXL's pipette-driver status), so 30 and 31 follow 28.
+   Upstream `228615b` doesn't compile as it is (`mixInPlace()` has its default argument twice),
+   so the patch also carries the CubXL's one-line fix for that.
+3. **Return type:** renamed, in patch 0003.
+4. **Calibration:** "You can skip instrument calibration for this module." The core and the
+   calibration CLIs already did. Patch 0005 makes the Operator UI do the same: the calibration
+   wizard, the instrument-offset modal and labware calibration leave deck-mounted instruments
+   out. Before, the offset modal asked for a capture of the stirrer, which the API then refused
+   (422), and labware calibration could pick the stirrer as its reference instrument.
 
-For the Pi, [`../../patches/stirrer-approach-1-rename.patch`](../../patches/stirrer-approach-1-rename.patch)
-applies the rename on top of the 11-17 patch. Commit 2 has no counterpart there, because its
-code doesn't exist on `496819c`. With both patches applied, the tree is `a966957`, and that is
-the tree tested below. **It is not applied on the Pi.** The Pi's behaviour would be identical,
-since only method names change.
+### The firmware build
 
-## How it was checked (2026-11-26, GitHub runner, Python 3.13)
+On a GitHub runner with PlatformIO 6 (`atmelavr`, `uno`), from a fresh clone of upstream
+`228615b`, the README's own steps (copy `include/` and `src/`, `git apply` the patch):
+
+| tree | flash (of 32,256) | RAM (of 2,048) |
+|---|---:|---:|
+| upstream `228615b` + the build fix | 16,308 | 1,415 |
+| + the stirrer | **19,210** | **1,496** |
+
+The stirrer adds 2,902 bytes of flash and 81 of RAM, about what it added to the CubXL's image
+on 2026-10-19 (+2,872 and +81). Not flashed: nothing in this run touched the CubXL.
+
+## How it was checked (2026-12-05, GitHub runner, Python 3.12)
 
 [`checks/tests.txt`](checks/tests.txt):
 
 | tree | suite | result |
 |---|---|---|
-| upstream `main` `6e5cffe` | `packages/core` | 3779 passed, 34 skipped |
-| fork series, commit 1 only | `packages/core` | 3814 passed |
-| fork series (`12ece77`, tree `7409d6d`) | `packages/core` | **3818 passed**, 34 skipped (39 new) |
-| fork series | `services/api` / `services/sila` | 371 / 84 passed |
-| Pi base + 11-17 patch + rename (tree `a966957`) | `packages/core` | 2585 passed, 17 skipped (the 11-17 Pi run had 2581) |
+| the PR as opened (`12ece77`) | `packages/core` | 3818 passed, 34 skipped. **Diff coverage 82%** (74 of 420 changed lines missed): fails CI's 90% gate |
+| the series (`1588db4`, tree `dd6279f`) | `packages/core` | **3873 passed**, 34 skipped (54 new). **Diff coverage 100%** |
+| the series | `services/api` / `services/sila` | 371 / 84 passed |
+| the series | `apps/operator-web` | lint clean; **575 unit tests** pass (567 before patch 0005); `npm run build` OK. Node 24, CI uses 22 |
+| the series | docs | `mkdocs build --strict` OK |
+| Pi base + 11-17 patch + rename (tree `651016d`) | `packages/core` | 2586 passed, 17 skipped (2585 on 11-26, plus one new test) |
 
 The machine's own stirrer configs, run offline with
 [`cub_xl_ben_3_instrument_stirrer.yaml`](../../configs/gantry/cub_xl_ben_3_instrument_stirrer.yaml)
-and [`stir_module_trial_stirrer.yaml`](../../configs/deck/stir_module_trial_stirrer.yaml):
+and [`stir_module_trial_stirrer.yaml`](../../configs/deck/stir_module_trial_stirrer.yaml),
+give the same results as on 11-26:
 
 | protocol | fork series (upstream base) | Pi base + rename |
 |---|---|---|
 | [`stir_only_check.yaml`](../../configs/protocol/vcl/stir_only_check.yaml) | validate PASS, mock 5 steps | validate PASS, mock 5 steps |
 | [`stir_transfer_5x.yaml`](../../configs/protocol/vcl/stir_transfer_5x.yaml) | 22 violations, all the tipped-pipette hover at gantry Z 150 > `z_max` 122. Upstream still lacks the clamp in the first fork PR, and none of the violations involves the stirrer. | validate PASS, mock **45 steps** |
 
-Two CubOS CI jobs weren't run here: the docs build and the web app's lint, test and build. No
-docs or web files change.
+**CubOS's CI hasn't run on the fork PR.** The fork has never run a workflow, although `Tests`
+triggers on pull requests into `main`. That usually means Actions are still disabled on the
+fork: its Actions tab has a button to enable them.
 
-`open_pr.sh --dry-run` rebuilds the series from these patch files to the same commit, `12ece77`,
-with tree `7409d6d`. It refuses to push any other tree.
+## The Pi
 
-## To open it
+[`../../patches/stirrer-approach-1-rename.patch`](../../patches/stirrer-approach-1-rename.patch)
+applies the renames (`set_stirrer_params`, `get_stirrer_params`, and now `StirrerParams`) on top
+of the 11-17 patch. Commit 2 has no counterpart there, because its code doesn't exist on
+`496819c`. With both patches applied, the tree is `651016d`. **It isn't applied on the Pi.** The
+Pi's behaviour would be the same, since only names change, and the Pi keeps byu-vcl's own
+firmware.
 
-Exactly as for the [11-10 fork PR](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-133-20261110-0309/cubos/fork):
-someone has to give the session a way to write to the fork. Either:
+## To update the PR
+
+Someone has to give the session a way to write to the fork, as before. Either:
 
 1. **Pass a fork token to Claude.** Add one line to the `env:` block of
    `.github/workflows/claude.yml` (the Claude App can't edit workflows):
@@ -81,17 +107,16 @@ someone has to give the session a way to write to the fork. Either:
    Make it a fine-grained PAT with access to `vertical-cloud-lab/CubOS` only: Contents
    read/write and Pull requests read/write. Then comment
    `@claude run cubos/fork/stirrer-approach-1/open_pr.sh`.
-2. **Or run it yourself**, with your own `git` and `gh` logins, which can push to the fork:
+2. **Or run it yourself**, with your own `git` and `gh` logins, as you did to open the PR:
    ```bash
    git clone -q --depth 1 --filter=blob:none --sparse -b claude/issue-133-20261116-2143 https://github.com/vertical-cloud-lab/byu-vcl.git vcl-stirrer-pr
    cd vcl-stirrer-pr && git sparse-checkout set cubos/fork/stirrer-approach-1 && bash cubos/fork/stirrer-approach-1/open_pr.sh
    ```
 
-The fork's `main` was upstream `b4f18ec` (2026-11-08), 28 commits behind the series' base.
-So the script first fast-forwards it to upstream `main` with `gh repo sync`, which is what
-GitHub's *Sync fork* button does, and then the PR shows only the two stirrer commits. That
-sync refuses anything but a fast-forward. The script stops instead if the fork's `main` has
-commits of its own. `--no-sync` makes it stop rather than sync.
+The script rebuilds all the patches on `6e5cffe`, refuses any tree but the tested one, and then
+pushes to `vcl/stirrer-approach-1` **only as a fast-forward** from `12ece77`. If the branch has
+commits the series doesn't (a fixup pushed during review, say), it stops without pushing. It
+then replaces the PR description with `PR_BODY.md`, keeping the footer added below its last line
+when the PR was opened. Nothing is force-pushed. `--dry-run` stops after the build check.
 
-Once the PR exists, the fork branch `vcl/stirrer-approach-1` is the source of truth, and this
-directory can go.
+Once the PR has these commits, the fork branch is the source of truth, and this directory can go.
