@@ -48,24 +48,29 @@ Thank you,
 
 ## 2. To Kardex (or Hoj Engineering, the Kardex dealer from #53), about a tall Shuttle installation
 
-**Subject:** Building requirements for a 15 m Shuttle XP 500 array (planning question)
+**Subject:** Building requirements for 9.15 m Shuttle XP 500s and a 15 m array (planning question)
 
 Hello [name],
 
 Thank you again for the Shuttle XP 500 quote [reference/date from #53]. We're now asking what *building* a larger
-version would need. The plan is eight Shuttle XP 500 units (2450 x 864 mm trays) at 15.15 m, in two rows of four
-across an 1100 mm aisle, served by a robot on a floor rail: [array video link].
+version would need. The nearer plan is two units at 9.15 m (30 ft), on your 100 mm grid. The larger one is eight
+Shuttle XP 500 units (2450 x 864 mm trays) at 15.15 m, in two rows of four across an 1100 mm aisle, served by a robot
+on a floor rail: [array video link].
 
 Could you tell us, or point us to the installation guide for:
 
 1. the clearance Kardex needs above a unit (for installation, the drive bay and sprinklers), so we know the clear
    height to ask a landlord for;
-2. the weight and floor load of a loaded 15 m unit, and the slab it needs (thickness, concrete strength, flatness);
-3. seismic options and anchoring for the Wasatch Front (we expect Seismic Design Category D);
-4. whether a unit can stand in a pit or go through the roof, and any installations you know of that do;
-5. fire protection inside a tall unit (in-unit sprinklers?), and anything that changes when trays carry powered
+2. sprinklers over a 9.15 m unit. Most buildings near us are 32-36 ft clear with ESFR sprinklers at the roof. If a
+   closed Shuttle counts as storage under ESFR, it needs 36 in below the deflectors, about 33 ft clear in all, and a
+   32 ft ESFR building takes units of about 8.75 m at most. How fire marshals have treated it, any units this tall
+   you have installed under ESFR, and whether in-unit fire protection changes it;
+3. the weight and floor load of a loaded 15 m unit, and the slab it needs (thickness, concrete strength, flatness);
+4. seismic options and anchoring for the Wasatch Front (we expect Seismic Design Category D);
+5. whether a unit can stand in a pit or go through the roof, and any installations you know of that do;
+6. fire protection inside a tall unit (in-unit sprinklers?), and anything that changes when trays carry powered
    instruments;
-6. lead time and a budgetary price for one 15 m unit, and whether used tall units come up.
+7. lead time and a budgetary price for one 9.15 m and one 15 m unit, and whether used tall units come up.
 
 We aren't ready to order. This is to screen buildings.
 
@@ -267,13 +272,19 @@ units. For about 20,000 ft², these are the things that matter most to us, rough
 2. **An end unit or a freestanding building,** with a long exterior wall for a powder room and room outside for a gas
    tank, a dust collector and a generator.
 3. **Power:** about 800 A at 480 V for our space, already in the building, or the utility able to supply it soon. In a big multi-tenant building, a 20,000 ft² share of the service can be less than that.
-4. **A conventionally reinforced slab,** at least 6-7 in and not post-tensioned, that the landlord will let us cut for
+4. **Clear height and sprinklers:** our two storage units are 30 ft (9.15 m) tall. Under ESFR sprinklers they need
+   about 33 ft to the deflectors, so a 36 ft building takes them as they are. A 32 ft building takes them only with
+   ordinary sprinklers over our space, or with shorter units. Which buildings have ESFR, and would the landlord let us
+   change the heads over our space?
+5. **A conventionally reinforced slab,** at least 6-7 in and not post-tensioned, that the landlord will let us cut for
    trenches and footings.
-5. **A steel roof deck,** not a wood panelized roof, strong enough for exhaust fans (or ground space for them).
-6. **Landlord terms:** hazardous-materials use under a plan, rooftop and outdoor equipment, round-the-clock operation,
+6. **A steel roof deck,** not a wood panelized roof, strong enough for exhaust fans (or ground space for them).
+7. **Landlord terms:** hazardous-materials use under a plan, rooftop and outdoor equipment, round-the-clock operation,
    a 7-10 year term with renewal options, and a right of first offer on the next 20,000 ft².
-7. **Docks:** two dock-high doors and one grade-level door of at least 14 × 16 ft.
-8. **Location:** within about 30 minutes of BYU, outside mapped liquefaction and fault zones.
+8. **Doors:** two dock-high doors and one grade-level door of at least 14 × 16 ft, and a side-hinged personnel door
+   at each end of the floor, or walls the landlord will let us cut them into, since roll-up doors don't count as
+   exits.
+9. **Location:** within about 30 minutes of BYU, outside mapped liquefaction and fault zones.
 
 Is there anything in Utah County or the south valley that fits most of this, on or off market?
 
