@@ -118,6 +118,9 @@ section 4. The long-form stays round 19's.
   without the bond plates' material, so the `sb_steel` run left a cache that every later run on the same runner read
   as today's floor (a 1 fps trial of chapter 1 showed the MiR250 on a bond plate in all 804 frames). The name now
   carries the material. Only a runner that had run with `POU_PLATE_MAT` set was affected, and no committed result is.
+- **The render list for part 2** is [`render_r21.py`](render_r21.py), with a time for every job from sampled timing
+  runs: 45 jobs on frames older than round 19's, in three groups of 183 to 190 minutes each
+  ([below](#the-render-list-for-part-2-round-21)).
 
 ### The two audits (round 21)
 
@@ -162,6 +165,130 @@ ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py a
 - **Chapters 2 and 3 have no bay camera in their own scenes** (they build a floor of their own), so the audit added
   the lab's four units at both bays for the check. Their videos don't show them.
 - Each run took 4 to 20 minutes: chapters 2 and 3 about 5, the chapters on `setup_lab.build` and the 9:22 clip 8 to 20.
+
+### The render list for part 2 (round 21)
+
+No clip was drawn in part 1. [`render_r21.py`](render_r21.py) is the list part 2 renders from: round 19's job table
+with the folder `out/r21/`, and for each of the 57 jobs that feed the long-form the round its frames are from, what
+today's code would draw differently, and an estimated render time. The 45 jobs whose frames are older than round 19's
+are in three groups of about equal time.
+
+```bash
+python3 render_r21.py list            # every group; `list A` for one, `table A` as Markdown, `cmd ch1` as a shell line
+echo 2 > /tmp/vlab_slots/nslots       # two heavy renders at once
+python3 render_r21.py queue A         # a group, stalest first, each clip auditing itself, into out/r21/
+```
+
+| Group | Jobs | One slot | At two at a time | What is in it |
+| --- | --- | --- | --- | --- |
+| A | 11 | 186 min | 1.6 h | ICP-MS, the scale-up and the two corrosion clips (the plan's V2), with the set-up movie, chapters 3 and 4, maintenance, the bay camera and both halves of the base cameras |
+| B | 30 | 190 min | 1.6 h | the nine station tours and the two safety clips (V3), with chapters 6 and 7, cabling, hookups, services, the coupling, the fabrication tour's nine, the DED, HIP and stream-camera tours and the route diagrams |
+| C | 5 | 183 min | 1.5 h | the clips V4's new animation touches: chapters 5, 1 and 2, the 9:22 clip, the waste clip |
+| R19 | 11 | 127 min | 1.1 h | round 19's own: the turnaround's eight, the machining cell, floor cleaning, the finale. On today's scene; listed because their files went with round 19's runner |
+
+- **Where today's frames are from.** Of the long-form's 55 clips, 13 are round 19's renders and 42 were cut out of
+  round 18's YouTube copy. Behind the 42 are 45 jobs: 17 drawn in round 15 (cut from a YouTube copy three times
+  since), 11 in round 16 and 4 in round 17 (twice), and 13 in round 18 (once). The ICP-MS clip's frames are round
+  15's (round 16's summary has `this_pass: false` for it), not round 16's as `notes/round19.md` has it; the scale-up's
+  are round 16's.
+- **What today's code would draw differently is little:** the packaging label's QR code (round 21); the Aconity's
+  gas panel in the set-up movie and the batch's walk, drawn before round 17 moved it 145 mm (the set-up movie's own
+  audit has the Aconity set down 12 mm into the old post); and the machining cell's AirGradient, 300 mm lower since
+  round 19, in the eleven whole-lab clips of rounds 17 and 18. Every other job would draw the same picture into a
+  fresh file.
+- **The minutes** are from sampled timing runs on this runner, two jobs at a time: each ran the whole render but drew
+  and audited every tenth frame, and kept nothing. Six clips were also drawn whole, and the estimates came out
+  between 15 % under and 20 % over. A + B + C is 559 min of one slot, about 4.7 h at two at a
+  time. Chapter 1 is the longest (55 min), then chapter 5 (49), the finale (about 45), the 9:22 clip (41) and
+  the cabling clip (36 min for 35 s of video: the whole lab drawn faint behind its services).
+- **Part 2's own changes touch the whole-lab clips, whichever run draws them.** A floor place for the ICP-MS station
+  and the BN hood (V2) and props for four more safety topics (V3) go into `setup_lab.build`'s floor. #377's neutral
+  (V4) recolours `atom_nilfisk.py`'s fittings, which the powder point in every whole-lab scene draws, and
+  `carousel.py`'s teal (chapter 1, the 9:22 clip, `services.py`'s clips, maintenance). The eleven whole-lab jobs are
+  353 of the 559 minutes. Drawn in three runs on three branches, each would lack the other two runs' changes.
+  The 25 studio jobs (96 min: the tours, the fabrication clips, the coupling, the two corrosion clips, the route
+  diagrams) are touched by none of them.
+
+<details><summary>Every job: where its frames are from, its scene, frames, minutes and command</summary>
+
+**Group A**: 11 jobs, 186 min of one slot, about 1.6 h at two at a time. `python3 render_r21.py queue A`, then `python3 render_r21.py basecams`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `t_cubxl_corrosion` | cubxl_corrosion | round 15 | studio | 3,072 | 27.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py cubxl_corrosion` |
+| `ot2` | ot2_corrosion_prep | round 15 | studio | 795 | 14.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 ot2_corrosion.py` |
+| `icpms` | icpms | round 15 | studio | 1,490 | 12.6 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 icpms.py` |
+| `scaleup` | scaleup | round 16 | studio | 1,724 | 7.3 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 scaleup.py` |
+| `setup` | setup_lab | round 17 | lab | 2,066 | 31.4 | the Aconity's gas panel 145 mm further back (round 17 moved it after these frames): the frames have the Aconity set down 12 mm into its old post; the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 setup_lab.py` |
+| `ch4` | alloy_powder | round 18 | lab | 3,210 | 28.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=DEM VIZ3D_FPS=15 xvfb-run -a python3 alloy_powder.py` |
+| `upkeep` | upkeep_clip | round 18 | lab | 1,893 | 20.1 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 upkeep_clip.py` |
+| `ch3` | alloy_print | round 18 | own floor | 4,018 | 31.1 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 alloy_print.py` |
+| `basecams_vlm` | base_cameras (the VLM half) | round 18 | vlm | 372 | 7.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 base_cameras.py vlm` |
+| `svc_baycam` | bay_camera | round 18 | vlm | 499 | 5.7 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py baycam` |
+| `basecams_atom` | base_cameras (the atomizer half) | round 19 | own floor | 318 | 1.4 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 base_cameras.py atomizer` |
+
+**Group B**: 30 jobs, 190 min of one slot, about 1.6 h at two at a time. `python3 render_r21.py queue B`, then `python3 render_r21.py fabjoin`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `t_packaging` | packaging | round 15 | studio | 873 | 2.6 | the label's QR code scans (round 21) | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py packaging` |
+| `coupling` | vlm_coupling | round 15 | studio | 2,295 | 10.7 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 coupling.py movie` |
+| `t_powder_store_feed` | powder_store_feed | round 15 | studio | 657 | 5.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py powder_store_feed` |
+| `t_powder_store_lots` | powder_store_lots | round 15 | studio | 651 | 5.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py powder_store_lots` |
+| `t_storage` | storage | round 15 | studio | 924 | 5.3 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py storage` |
+| `t_glovebox_tray` | glovebox_tray | round 15 | studio | 933 | 3.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py glovebox_tray` |
+| `t_ded` | ded | round 15 | studio | 732 | 2.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py ded` |
+| `t_fumehood` | fumehood | round 15 | studio | 513 | 1.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py fumehood` |
+| `t_fumehood_tray` | fumehood_tray | round 15 | studio | 420 | 1.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py fumehood_tray` |
+| `t_hip` | hip | round 15 | studio | 531 | 1.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py hip` |
+| `dag` | dag/route_dag_ch1 to ch7 | round 15 | 2-D | 1,646 | 1.1 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 route_dag.py` |
+| `t_tensile_h` | tensile_h | round 15 | studio | 522 | 1.0 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py tensile_h` |
+| `t_glovebox` | glovebox | round 15 | studio | 294 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py glovebox` |
+| `t_stream_cam` | stream_cam | round 15 | studio | 594 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py stream_cam` |
+| `f_lumenpnp` | fabrication_tour 9/9 | round 16 | studio | 1,233 | 2.0 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py lumenpnp` |
+| `safety` | safety | round 16 | studio | 829 | 1.9 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 safety.py clip` |
+| `f_mprint` | fabrication_tour 3/9 | round 16 | studio | 933 | 1.9 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py mprint` |
+| `f_metalone` | fabrication_tour 1/9 | round 16 | studio | 657 | 1.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py metalone` |
+| `f_snowpod` | fabrication_tour 2/9 | round 16 | studio | 651 | 1.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py snowpod` |
+| `f_meltio_m450` | fabrication_tour 4/9 | round 16 | studio | 570 | 1.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py meltio_m450` |
+| `f_form4` | fabrication_tour 5/9 | round 16 | studio | 375 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form4` |
+| `f_form_cure` | fabrication_tour 7/9 | round 16 | studio | 294 | 0.7 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form_cure` |
+| `f_form_wash` | fabrication_tour 6/9 | round 16 | studio | 360 | 0.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form_wash` |
+| `f_stencil` | fabrication_tour 8/9 | round 16 | studio | 357 | 0.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py stencil` |
+| `safety_batch` | safety_batch | round 17 | lab | 1,014 | 5.4 | the Aconity's gas panel 145 mm further back (round 17 moved it after these frames); the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS= VIZ3D_FPS=15 xvfb-run -a python3 point_of_use_batch.py clip` |
+| `svc_hookups` | vlm_hookups | round 17 | vlm | 595 | 9.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py hookups` |
+| `svc_services` | vlm_services | round 17 | vlm | 567 | 7.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py services` |
+| `ch6` | alloy_prep | round 18 | lab | 4,224 | 38.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=FM VIZ3D_FPS=15 xvfb-run -a python3 alloy_prep.py` |
+| `ch7` | alloy_characterize | round 18 | lab | 3,700 | 38.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=DEKL VIZ3D_FPS=15 xvfb-run -a python3 alloy_characterize.py` |
+| `svc_cabling` | vlm_cabling | round 18 | lab | 531 | 35.9 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 services.py cabling` |
+
+**Group C**: 5 jobs, 183 min of one slot, about 1.5 h at two at a time. `python3 render_r21.py queue C`, then `python3 render_r21.py collect`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ch1` | alloy_charge | round 18 | lab | 4,616 | 55.1 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=B VIZ3D_FPS=15 xvfb-run -a python3 alloy_charge.py` |
+| `ch5` | alloy_workflow | round 18 | lab | 5,785 | 49.4 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=F VIZ3D_FPS=15 xvfb-run -a python3 alloy_workflow.py` |
+| `workflow` | vlm_workflow | round 18 | lab | 1,628 | 40.9 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 animate.py workflow` |
+| `waste` | waste_clip | round 18 | lab | 1,759 | 10.3 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 waste_clip.py` |
+| `ch2` | alloy_atomize | round 18 | own floor | 4,184 | 27.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 alloy_atomize.py` |
+
+**Group R19**: 11 jobs, 127 min of one slot, about 1.1 h at two at a time. `python3 render_r21.py queue R19`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `finale` | timelapse | round 19 | lab | 1,313 | 45.0 | the same picture | `VIZ3D_HD_CLEAN=1 VIZ3D_FPS=15 xvfb-run -a python3 timelapse.py` |
+| `atom_cameras` | atom_cameras | round 19 | own floor | 1,581 | 15.3 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_cameras.py` |
+| `atom_vacuum` | atom_vacuum | round 19 | own floor | 2,240 | 11.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_vacuum.py` |
+| `atom_plate` | atom_plate | round 19 | own floor | 2,278 | 10.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_plate.py` |
+| `atom_crucible_out` | atom_crucible_out | round 19 | own floor | 1,696 | 7.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_crucible.py out` |
+| `atom_crucible_in` | atom_crucible_in | round 19 | own floor | 2,214 | 7.6 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_crucible.py in` |
+| `atom_bn` | atom_bn | round 19 | own floor | 2,324 | 7.5 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_bn.py` |
+| `machining` | machining_cell | round 19 | own floor | 2,334 | 6.9 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 machining_cell.py` |
+| `floorclean` | floor_clean_people | round 19 | own floor | 500 | 6.4 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 floor_clean_people.py` |
+| `atom_latch` | atom_latch | round 19 | own floor | 1,400 | 4.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_latch.py` |
+| `atom_container` | atom_container | round 19 | own floor | 935 | 3.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_container.py` |
+
+</details>
 
 ## Round 20: tidy-ups after round 19 (2026-12-02)
 

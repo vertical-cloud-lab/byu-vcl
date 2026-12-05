@@ -19,3 +19,5 @@ out/r17/
 out/r18/
 # round 19: the clips that build their own floor, redrawn with the lab's floor props (render_r19.py)
 out/r19/
+# round 21: render_r21.py's folder, for the three render runs of part 2 (part 1 drew no clip)
+out/r21/
