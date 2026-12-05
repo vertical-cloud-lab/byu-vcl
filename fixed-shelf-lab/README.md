@@ -15,7 +15,8 @@ Sterling asked on the issue for a safety review (a person up high, explosion ris
 benchmark of total price, installation complexity and the multi-year simulated campaigns, and a narrated video that
 reuses PR #318's real models.
 
-**Video:** VIDEO2_LINK. Frames from it are in [`stills2/`](stills2).
+**Video:** [Fixed Shelves, Moving Robots: Safety, Cost and Two Simulated Years](https://www.youtube.com/watch?v=ttlOherVDmo)
+(4:23, 1920 × 1080, on the BYU Vertical Cloud Lab channel). Frames from it are in [`stills2/`](stills2).
 
 | Part | Where | What it found |
 | --- | --- | --- |
