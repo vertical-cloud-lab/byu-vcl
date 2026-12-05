@@ -409,7 +409,18 @@ this chapter it reports **833 of 3,565 frames**, all of them the one stop at the
 so at x -1180) lies exactly on the edge of the foot plate under the Shuttle 1 dock's camera target (the post at
 (-1330, -1742), its 300 x 300 x 12 mm foot from x -1480 to -1180). The two faces share a plane: a touch at zero depth,
 with the body's shell 20 mm over the plate. The chapter's own moving-part check asks for a contact deeper than 1.5 mm,
-so it stays at 2 frames (the holder into the alumina). Nothing was changed, since moving the stop changes the clip;
-20 mm further east, or the target 20 mm further west, clears it
+so it stays at 2 frames (the holder into the alumina)
 ([`alloy_prep_mir.json`](../out/collisions/alloy_prep_mir.json)). The bay cameras: no frame in collision, the wrist
 camera 102 mm from the front unit at its nearest ([`alloy_prep_baycam.json`](../out/collisions/alloy_prep_baycam.json)).
+
+Nothing was changed, since moving the stop changes the clip. **The fix, tested without rendering:** with
+`X_PRESS = -780` (the stop 20 mm further east, on a copy of the script) the same run gives **0 of 3,564** MiR250
+frames ([`alloy_prep_r21_x780_mir.json`](../out/collisions/alloy_prep_r21_x780_mir.json)). The arm still has 0
+frames, the moving parts the same 2 (the holder into the alumina, now frames 3712-3713: the drive is one frame
+shorter; [`alloy_prep_r21_x780.json`](../out/collisions/alloy_prep_r21_x780.json)) and the wrist camera is still
+102.0 mm from the front unit
+([`alloy_prep_r21_x780_baycam.json`](../out/collisions/alloy_prep_r21_x780_baycam.json)). The planner prints the
+same 26 messages; one of the six moves at the press takes 3 via poses where it took 2. Moving the target 20 mm
+west instead is not tested. To apply it: set `X_PRESS = -780.0` in `alloy_prep.py`, run
+`ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_prep.py`, and render
+chapter 6 (`python3 render_r21.py queue ch6`).

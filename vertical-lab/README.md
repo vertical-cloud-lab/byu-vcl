@@ -120,7 +120,9 @@ section 4. The long-form stays round 19's.
   carries the material. Only a runner that had run with `POU_PLATE_MAT` set was affected, and no committed result is.
 - **The render list for part 2** is [`render_r21.py`](render_r21.py), with a time for every job from sampled timing
   runs: 45 jobs on frames older than round 19's, in three groups of 183 to 190 minutes each
-  ([below](#the-render-list-for-part-2-round-21)).
+  ([below](#the-render-list-for-part-2-round-21)). The plan's part 2
+  ([`notes/integration-plan-2026-12-05.md`](notes/integration-plan-2026-12-05.md), section 4.4) has the groups
+  against its three render runs, and the one thing to settle before they go out.
 
 ### The two audits (round 21)
 
@@ -156,8 +158,13 @@ ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py a
   two faces share the plane x = -1180, and the body's shell hangs 20 mm over the 12 mm plate. FCL counts coincident
   faces as a hit; the clip's own moving-part check asks for a contact deeper than 1.5 mm and passes it. A second run
   named the bodies and the contacts ([`alloy_prep_mir.json`](out/collisions/alloy_prep_mir.json), `round21`).
-  Stopping 20 mm further east, or the target 20 mm further west, clears it; nothing was changed, since that changes
-  the clip.
+  Nothing was changed, since moving the stop changes the clip. Tested without rendering: with the stop 20 mm further
+  east (`X_PRESS = -780`) the same run gives 0 of 3,564 MiR250 frames, and the arm (0), the moving parts (the same
+  2 frames) and the bay cameras (102.0 mm) come out as before
+  ([`alloy_prep_r21_x780_mir.json`](out/collisions/alloy_prep_r21_x780_mir.json),
+  [`alloy_prep_r21_x780.json`](out/collisions/alloy_prep_r21_x780.json),
+  [`alloy_prep_r21_x780_baycam.json`](out/collisions/alloy_prep_r21_x780_baycam.json)). Moving the target 20 mm
+  west instead is not tested.
 - **Nothing touches a bay camera,** in any clip, by the arm or by a moving part. But the arm's own paths come much
   closer than [`services.py`](services.py)'s check at `reach.py`'s poses had said (180 mm for the front unit): 22.9 mm
   in chapter 4, 40.2 mm in chapter 1 and 52.5 mm in chapter 7. That is little margin for a real arm, so the front

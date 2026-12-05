@@ -522,6 +522,40 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
   lists below to it.
 - **Uploads:** each clip unlisted. **Supersedes:** the matching clips of rounds 15-16.
 
+**Added by V1 (round 21, part 1, 2026-12-05): the lists, sized.** [`render_r21.py`](../render_r21.py) has every job
+that feeds the long-form, with the round its frames are from, its command and a time from a sampled timing run
+(`python3 render_r21.py list`; the README's "The render list for part 2"). Its groups follow the three prompts:
+
+| Group | For | Jobs | One slot | Two at a time | Queue it | Then |
+|---|---|---|---|---|---|---|
+| A | V2: ICP-MS, the scale-up, the two corrosion clips, and 7 more | 11 | 186 min | 1.6 h | `python3 render_r21.py queue A` | `python3 render_r21.py basecams` |
+| B | V3: the station tours, the two safety clips, and 19 more | 30 | 190 min | 1.6 h | `python3 render_r21.py queue B` | `python3 render_r21.py fabjoin` |
+| C | V4: chapters 5, 1 and 2, the 9:22 clip, the waste clip | 5 | 183 min | 1.5 h | `python3 render_r21.py queue C` | `python3 render_r21.py collect` |
+| R19 | round 19's own eleven, already on today's scene | 11 | 127 min | 1.1 h | `python3 render_r21.py queue R19` | |
+
+So in each prompt, item 1's clips can be named as "group A (B, C) of `render_r21.py`", and "a time for each clip from
+the last round's measured times" as "the times in `render_r21.py`". The ICP-MS clip's frames are round 15's, not
+round 16's as V2's prompt has it; the scale-up's are round 16's. The minutes are one slot's time with another job
+beside it, give or take a fifth.
+
+**To settle before the three go out.** Each of them changes what a whole-lab clip draws: V2 puts two stations on the
+floor, V3 adds the props of four topics, and V4's neutral recolours the fittings at the powder point, which every
+whole-lab scene draws. Run at once on three branches, each run's whole-lab clips lack the other two's changes. Eleven
+of the 46 jobs are whole-lab clips (`setup`, `ch4`, `upkeep`, `safety_batch`, `ch6`, `ch7`, `svc_cabling`, `ch5`,
+`ch1`, `workflow`, `waste`): 353 of the 559 minutes. Two ways:
+
+1. **Changes first, the lab's clips once (V1's suggestion).** V2 to V4 make their changes, check them with the audits
+   and a render of the clips they add or re-stage, and render only the 25 studio and 2-D jobs that none of the changes
+   touches (96 min): V2 the two corrosion clips (`python3 render_r21.py queue ot2 t_cubxl_corrosion`, 42 min), V3 the
+   other 23 (54 min: the nine station tours, the coupling, the fabrication tour's nine, `t_ded`, `t_hip`,
+   `t_stream_cam` and `dag`). Once the three are merged, the other 21 jobs of A, B and C (463 min) and round 19's
+   eleven (127 min: the finale is a whole-lab clip, and V4's neutral and route work change most of the others) are
+   rendered on the merged scene: 590 min, 4.9 h at two at a time, which is two runs side by side before V5.
+2. **As written, and a second pass.** Each run renders its whole group. After the merge the eleven whole-lab jobs are
+   rendered again, in V5 or in a run before it (353 min, about 3 h at two at a time), with any own-floor clip whose
+   frame shows what another run changed:
+   `python3 render_r21.py queue setup ch4 upkeep safety_batch ch6 ch7 svc_cabling ch5 ch1 workflow waste`.
+
 **V2.** Issue title: `Vertical lab round 21: ICP-MS on the floor, the scale-up, corrosion`
 
 ```text
