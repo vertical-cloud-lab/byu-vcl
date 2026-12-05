@@ -77,7 +77,8 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
   draws it, until Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent
   ([`safety/hydrogen-detection.md`](safety/hydrogen-detection.md) §4). [`safety/handoffs.md`](safety/handoffs.md) opens
   with a round-19 block for #344, #489 and #331, each Replace checked against its branch.
-- **PR #331's per-tray points:** the GXT5s are the N bundles (GXT5LI-1500LVRT2UXLN, -3000LVRT2UXLN) with the network
+- **PR #331's per-tray points** ([`procurement/infrastructure.md`](procurement/infrastructure.md), sections 7, 8 and
+  15, merged here in round 21): the GXT5s are the N bundles (GXT5LI-1500LVRT2UXLN, -3000LVRT2UXLN) with the network
   card built in; Eaton's 9PX3000RTN-L is 2,400 W by CDW, 106 % of tray D's 2,541 W, so not a swap until Eaton confirms
   ([`notes/ups.md`](notes/ups.md)); 28 stream cameras, two in each bay since round 14 (the year's video 102 → 110 TB);
   the Kardex dock-window question worded as #331's question 7 in `safety/README.md`, `notes/coupling.md` and the
@@ -722,7 +723,8 @@ charge chapter, the atomizer and the narration). Each point below links its note
   - two HiScroll 12 pumps, USD 8.3-9k each;
   - 20 high-bay lights.
 
-  The priced part comes to about USD 22,600. The rest is for #331's quote list.
+  The priced part comes to about USD 22,600. The rest is for #331's quote list
+  ([`procurement/infrastructure.md`](procurement/infrastructure.md)).
 
 **Rendered at 1080p this run,** each checking its own frames:
 
@@ -1678,18 +1680,26 @@ point, and Sterling's block comment is its last. Measured on v5's own geometry
 
 ### Vendor contacts and quotes: #331
 
+**PR #331 was merged into this branch in round 21 (2026-12-05), so its files are here now:**
+[`procurement/`](procurement/), with [`infrastructure.md`](procurement/infrastructure.md),
+[`characterization.md`](procurement/characterization.md), [`production.md`](procurement/production.md) (each with a
+`.csv` of its rows), [`lab_answers.md`](procurement/lab_answers.md) and
+[`build_our_own_vlm.md`](procurement/build_our_own_vlm.md). What follows is round 10's summary of its second pass;
+the pack has grown since (the safety batch's makers, sections 22 to 41 of `infrastructure.md`).
+
 #331's second pass checked every contact on the vendor's own page, fetching through the Pi where the runner was
 blocked:
 - **The contacts:** of 88, 45 are verified, 27 partly verified and 16 unverified, each tagged with its URL and date or
   the reason.
 - **Added:** 11 contacts, among them Utah partners for Solukon, Formlabs, Kardex and MiR.
 - **Corrected:** five entries.
-- **Purchasing:** `lab_answers.md` now answers the purchasing questions too: tax-exempt status, PO and W-9, shipping
-  terms, the loading dock and hazmat.
+- **Purchasing:** [`lab_answers.md`](procurement/lab_answers.md) now answers the purchasing questions too: tax-exempt
+  status, PO and W-9, shipping terms, the loading dock and hazmat.
 - **No email was sent.**
 - **Still blocked even from the Pi:** Hitachi's, KLA's and Instron's pages; they need a person with a normal browser.
   Modula sits behind Cloudflare.
-- **The first pass** answers whether to build our own VLM: buy the lift; build what sits on and around the trays.
+- **The first pass** answers whether to build our own VLM
+  ([`build_our_own_vlm.md`](procurement/build_our_own_vlm.md)): buy the lift; build what sits on and around the trays.
 
 ### Collisions: chapters 4, 3, 7 and 6
 
@@ -1818,7 +1828,8 @@ LONGFORM_SRC=alloy_prep.mp4=/tmp/old.mp4 python3 longform.py   # build from anot
   Kardex's extraction table isn't published.
 - **Three each and the 50 ft array:** three each is a plan for Sterling to decide; the array isn't started.
 - **#331:** Hitachi's, KLA's and Instron's contacts need a person with a normal browser. The lab's own facts in
-  `lab_answers.md` (the contact person, the room, the budget, the dates) need filling in before anything is sent.
+  [`lab_answers.md`](procurement/lab_answers.md) (the contact person, the room, the budget, the dates) need filling in
+  before anything is sent.
 - **Still not merged:** #327's lid isn't in chapter 2, and #328's 45° bars aren't animated.
 - **No measured data from a build is on screen.** Every panel is badged real, computed or illustrative.
 - **YouTube:** rounds 7-9's long-forms are superseded and still up; a `@claude-youtube` run can remove them.

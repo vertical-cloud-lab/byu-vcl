@@ -296,7 +296,7 @@ plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,80
 | PR #344 | the same | `facility/zoning-and-safety.md` | 10 | the safety systems; 36 ft with 9.15 m units; which parts of 1910 matter; the powder room's doors; the collector; ignition control; hydrogen; the gas bank; the alarm and exits; chemicals and food; electrical; remote operators; roof access, doors, a wet wall, a view for visitors |
 | PR #344 | the same | `facility/sites.md` | 2 | the height table's 36 ft row; the lab's 9.15 m Shuttles: clearance to the roof and the sprinklers |
 | PR #344 | the same | `facility/README.md` | 1 (4 blocks) | the height table those rows come from |
-| PR #344, stacked branch (no PR) | `claude/issue-343-20261128-0837`, `a8c4d41` | `facility/small-high-bay.md` | 2 | its height rows; what the safety docs add in each of the 3,000, 6,000 and 10,000 ft² layouts |
+| [PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489), stacked on PR #344 (opened 2026-12-01; this table called it a "stacked branch (no PR)" until round 21) | `claude/issue-343-20261128-0837`, `a8c4d41` | `facility/small-high-bay.md` | 2 | its height rows; what the safety docs add in each of the 3,000, 6,000 and 10,000 ft² layouts |
 | PR #406 | `claude/twin-floorspace-20261127b`, `b31ecfb` | `vertical-lab/notes/twin_floorspace.md` | 3 | working space behind the Shuttles and 2 m shared aisles: 292, 399 and 592 m², the vertical lab 27 % smaller; the high bay's own floor. No change to its code, README or narration |
 | PR #410 | `claude/retry-issue-407-20261127-0659`, `cec1d39` | `vertical-lab/notes/vertical_lab_worth_it.md` | 12 | the floor saved is 105 m² ($46k a year); the safety items only the VLM needs; the ten-year net becomes about $0.26-1.06M. No change to its code, tables or ledgers |
 | PR #331 | `claude/issue-303-vendors-rfq`, `685216e` | `vertical-lab/procurement/infrastructure.md` | 40 | new sections 22-41 for the safety batch's makers: Guardian, Amerex, PureAire, the hydrogen and leak detector makers, Justrite, Master Lock and Brady, the electrical gear and the arc-flash study, 3M, AirGradient and a rented DustTrak, dust collection, static control, the scissor-lift rental and fall-protection training, gas-cylinder hardware, sinks and tempered water, fridges, egress and fire-alarm devices, first aid and burn care, PPE and signs, chemical inventory, services; safety questions in 10 existing sections; Contents, Superseded and Gaps entries |
@@ -309,7 +309,8 @@ plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,80
 
 [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344), head `13e3002` (2026-11-17). Its latest comment
 added `needs.md`, the building's totals for #318 at round 11. Since then:
-- **The branch stacked on it,** `claude/issue-343-20261128-0837` at `a8c4d41` (2026-11-28, no PR yet), adds
+- **The branch stacked on it,** `claude/issue-343-20261128-0837`, read at `a8c4d41` (2026-11-28), is [PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489),
+  opened on 2026-12-01 with PR #344's branch as its base. It adds
   `small-high-bay.md` and `small_footprint.py`, the 3,000, 6,000 and 10,000 ft² layouts the safety placements use. It
   leaves `needs.md`, `utilities.md` and `zoning-and-safety.md` byte-identical and only adds a bullet to `sites.md`, so
   every block below applies to either branch.
@@ -1355,7 +1356,7 @@ This is the height table `sites.md` takes its rows from.
 
 ### PR #344 · `facility/small-high-bay.md`
 
-Only on the branch stacked on #344, `claude/issue-343-20261128-0837`, read at `a8c4d41` (no PR open yet). The safety
+Only on the branch stacked on #344, `claude/issue-343-20261128-0837`, read at `a8c4d41`: [PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489) since 2026-12-01. The safety
 docs place their items in this page's three layouts, through `small_footprint.py`.
 
 #### 344-H1. What height buys: the lab as drawn now
@@ -1888,7 +1889,9 @@ $76,000 once and $93,000 a year).
 ## PR #331: vendor contacts, specs and quote requests
 
 [PR #331](https://github.com/vertical-cloud-lab/byu-vcl/pull/331), branch `claude/issue-303-vendors-rfq`, head
-`685216e`, based on PR #318's branch. Its pack is `infrastructure.md` / `.csv`, `production.md` / `.csv`,
+`685216e`, based on PR #318's branch. **Round 21 (2026-12-05): PR #331 was merged into PR #318's branch at `1be1fdd`,
+with the blocks below already applied on it, so the files are now
+[`vertical-lab/procurement/`](../procurement/) on this branch, and any later change goes there.** Its pack is `infrastructure.md` / `.csv`, `production.md` / `.csv`,
 `characterization.md` / `.csv`, `lab_answers.md` and `build_our_own_vlm.md`. The blocks below are written in its own
 formats: the 19-column CSV, the seven-part vendor sections (What we'd buy, Specs, Contact, Open questions, Intake,
 Draft email, Sources), its Contents, Superseded and Gaps tables, and the `lab_answers.md` site table.
@@ -4170,9 +4173,9 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 
 ## Notes for Sterling (seen while writing these; not hand-offs)
 
-- **`small-high-bay.md` is on a branch with no PR.** `claude/issue-343-20261128-0837` (`a8c4d41`) is stacked on #344
-  and the safety docs cite it throughout, but nobody has opened its PR. Its blocks above apply once it is merged into
-  #344 or opened.
+- **`small-high-bay.md` is on [PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489).** Its branch, `claude/issue-343-20261128-0837` (read here at `a8c4d41`), is
+  stacked on #344 and the safety docs cite it throughout. The PR was opened on 2026-12-01; until round 21 this line
+  said nobody had opened it. Its blocks above apply on that PR.
 - **The jar store doubled in round 14** (753 to 1,506 jars, `vertical-lab/vlm.py`'s round 14 comment). `needs.md`'s
   "Powder on site" row still says "up to about 80 kg in the 753 jars". This comes from the model, not the safety docs,
   so no block proposes it; it only strengthens §9's case for a powder room.

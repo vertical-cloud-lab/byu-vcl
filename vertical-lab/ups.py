@@ -781,13 +781,22 @@ def summary() -> dict:
         used={key: dict(trays=[k for k, v in assignment().items() if v == key], **{
             f: CATALOGUE[key].get(f) for f in ("maker", "model", "topology", "chemistry", "va", "w", "tower_mm", "kg",
                                                "eff", "runtime", "transfer_ms", "battery_life_y", "outlets_text",
-                                               "plug", "price_usd", "sources")}) for key in used},
+                                               "plug", "price_usd", "price_usd_range", "price_estimated",
+                                               "price_basis", "sources")}) for key in used},
         trays=trays,
         catalogue={key: {f: v for f, v in m.items() if f not in ("face", "rear")} for key, m in CATALOGUE.items()},
         totals=dict(ups_mass_kg=round(sum(t["mass_kg"] for t in trays.values()), 1),
                     ups_loss_w=round(sum(t["ups_loss_w"] for t in trays.values())),
                     backed_typical_w=sum(t["backed_typical_w"] for t in trays.values()),
-                    unbacked_rated_w=sum(t["unbacked_rated_w"] for t in trays.values())))
+                    unbacked_rated_w=sum(t["unbacked_rated_w"] for t in trays.values()),
+                    # round 21: the twelve at PR #331's prices (each unit's price_usd_range and price_basis)
+                    price_usd_range=[sum(CATALOGUE[t["ups"]]["price_usd_range"][i] for t in trays.values())
+                                     for i in (0, 1)],
+                    price_usd_estimated_part=sum(CATALOGUE[t["ups"]]["price_usd"] for t in trays.values()
+                                                 if CATALOGUE[t["ups"]].get("price_estimated")),
+                    price_note="2026-12-01 (PR #331, procurement/infrastructure.md section 8). The PSI5-800's are "
+                               "resellers' search snippets, the GXT5LI-3000's is CDW's page, and the five "
+                               "GXT5LI-1500s' is still an estimate (price_usd_estimated_part of the total)"))
 
 
 def write_json() -> dict:
@@ -1029,7 +1038,11 @@ CATALOGUE = {
         runtime=[(360, 16.0), (720, 8.0)], eff=[(0.25, 0.973), (0.50, 0.986), (0.75, 0.989), (1.0, 0.989)],
         idle_w=4.0, battery_life_y="up to 10 (Vertiv); 5-year warranty on UPS and battery",
         plug="NEMA 5-15P", outlets_text="NEMA 5-15R, some programmable (load shedding)", card="IntelliSlot RDU120",
-        price_usd=None,
+        # round 21: PR #331's prices (procurement/infrastructure.md section 8, 2026-12-01), None until then
+        price_usd=1465, price_usd_range=(1465, 1708),
+        price_basis="resellers' prices in search snippets, 2026-12-01 (PR #331): Newegg Business $1,465.00, Avendor "
+                    "$1,621.99, Connection $1,708.05 (out of stock); SHI's list price $2,265.00. No page was read. "
+                    "price_usd is the lowest",
         notes=["Runtime: ENERGY STAR's 16 min at 50 % and 8 min at 100 % load.",
                "No-load input not published: 4 W assumed, as APC's line-interactive units of this size (3.6-5.3 W, "
                "ENERGY STAR)."],
@@ -1043,10 +1056,15 @@ CATALOGUE = {
         eff=[(0.25, 0.888), (0.50, 0.916), (0.75, 0.921), (1.0, 0.917)], idle_w=29.1,
         battery_life_y="5-year warranty including the battery (Vertiv product page)",
         plug="NEMA 5-15P", outlets_text="6 x NEMA 5-15R, 4 programmable (load shedding on battery)",
-        card="IntelliSlot RDU120", price_usd=2707,
+        card="IntelliSlot RDU120", price_usd=3000, price_usd_range=(3000, 3000), price_estimated=True,
+        price_basis="an estimate (PR #331, 2026-12-01): no US price was found for the N bundle (Graybar lists it "
+                    "without a price and takes no online orders). The GXT5LI-1500LVRT2UXL without the card is "
+                    "$2,706.99 at CDW (page read; list $3,851.00, in stock), and at the 3000 VA size the card adds "
+                    "$302, so about $3,000",
         notes=["Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load. Vertiv's guide gives "
                "14 min at full load and a retailer 28 min at half; the lower is used.",
-               "Price: CDW, $2,706.99 (search snippet, undated), for the GXT5LI-1500LVRT2UXL without the card.",
+               "Price: still an estimate, about $3,000 for the N bundle (price_basis). Until round 21 this field held "
+               "$2,707, CDW's price for the GXT5LI-1500LVRT2UXL without the card.",
                "Ordered as the N bundle (round 19, PR #331's per-tray pass, read on Vertiv's pages): the "
                "GXT5LI-1500LVRT2UXLN includes the RDU120 card, which the UXL takes only as an option."],
         sources=[SRC["gxt5li_gs"], SRC["gxt5li_pp"], SRC["es"], SRC["photos"]]),
@@ -1059,7 +1077,10 @@ CATALOGUE = {
         eff=[(0.25, 0.913), (0.50, 0.927), (0.75, 0.924), (1.0, 0.916)], idle_w=39.7,
         battery_life_y="5-year warranty including the battery (Vertiv)",
         plug="NEMA L5-30P", outlets_text="6 x NEMA 5-15/20R and 1 x L5-30R, 4 programmable", card="IntelliSlot RDU120",
-        price_usd=None,
+        price_usd=5674, price_usd_range=(5674, 5674),
+        price_basis="CDW, $5,673.99 for the GXT5LI-3000LVRT2UXLN (page read 2026-12-01, PR #331; list $7,599.00, in "
+                    "stock); $5,371.99 without the card. CDW names the card RDU101 where Vertiv's page says RDU120: "
+                    "to ask",
         notes=["Runtime for the sizing: ENERGY STAR's 9 min at 50 % and 3 min at 100 % load (Vertiv's guide: 6 min "
                "at full load).", "Its L5-30P takes up to 22.5 A at 120 V: tray D's backed branch is all it feeds, "
                "inside the dock's 30 A.",

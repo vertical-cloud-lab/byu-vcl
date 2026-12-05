@@ -235,10 +235,20 @@ F` one tray with each unit at Shuttle 1's opening, and `xvfb-run -a python3 ups.
   - 23 of the 77 power figures: the EZstat Pro, the CubXL, the PLX-Benchtop, the iMicro, the PX500, the SnowPod and
     NitroPod, the glovebox controller and the instruments' idle draws;
   - the PSI5-800's no-load draw: 4 W assumed, as APC's line-interactive units of this size.
-- **Prices:**
-  - the GXT5LI-1500 is $2,707 at CDW (a snippet);
-  - the GXT5LI-3000's and the PSI5-800's weren't found;
-  - #331's quote list should add all three.
+- **Prices (2026-12-01, from PR #331's
+  [`procurement/infrastructure.md`](../procurement/infrastructure.md), section 8; carried into `ups.py` and
+  `out/ups.json` in round 21):**
+  - **PSI5-800SRT2ULIN: $1,465-1,708.** Newegg Business $1,465.00, Avendor $1,621.99, Connection $1,708.05 (out of
+    stock); SHI's list price is $2,265.00. All four are search snippets: no page was read.
+  - **GXT5LI-3000LVRT2UXLN: $5,673.99** at CDW (page read; list $7,599.00, in stock). Without the card it is
+    $5,371.99. CDW names the card RDU101 where Vertiv's page says RDU120, which is a question for the quote.
+  - **GXT5LI-1500LVRT2UXLN: still an estimate, about $3,000.** No US price was found for the N bundle: Graybar lists
+    it without one and takes no online orders. Without the card, the GXT5LI-1500LVRT2UXL is $2,706.99 at CDW (page
+    read; list $3,851.00, in stock), and at the 3000 VA size the card adds $302. `ups.py` had the $2,707 as this
+    unit's price until round 21.
+  - **The twelve: about $29,500-31,000** (6 × $1,465-1,708, 5 × $3,000 and $5,674; `out/ups.json`'s
+    `totals.price_usd_range` is 29,464 to 30,922). $15,000 of that is the five estimated units.
+  - All three are in #331's quote list and its draft e-mail to Vertiv's resellers.
 
 ## Sources
 
