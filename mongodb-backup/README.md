@@ -1,7 +1,7 @@
 # Weekly MongoDB backup to Zenodo
 
 The lab's MongoDB databases are on free Atlas clusters (M0), which Atlas doesn't back up.
-[`mongodb-backup.yml`](../.github/workflows/mongodb-backup.yml) runs every Sunday at 09:00 UTC
+[`mongodb-backup.yml`](../.github/workflows/mongodb-backup.yml) runs every Saturday at 09:00 UTC
 and publishes a **full snapshot** as a new version of one Zenodo record, *Vertical Cloud Lab
 MongoDB backups*. The record's concept DOI always points to the newest version; each version
 has its own DOI. Sterling decided (2026-12-05) that the data is fine to make public.

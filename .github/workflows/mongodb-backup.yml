@@ -28,8 +28,8 @@ name: Weekly MongoDB backup to Zenodo
 
 on:
   schedule:
-    # Sundays 09:00 UTC: 02:00 MST / 03:00 MDT.
-    - cron: "0 9 * * 0"
+    # Saturdays 09:00 UTC: 02:00 MST / 03:00 MDT, so each version holds a full work week.
+    - cron: "0 9 * * 6"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -426,7 +426,7 @@ jobs:
           issue=$(gh issue list --label mongodb-backup --state open --limit 1 --json number --jq '.[0].number // empty')
           if [[ -z "$issue" ]]; then
             {
-              echo "Each Sunday, \`mongodb-backup.yml\` publishes a full snapshot of the lab's MongoDB databases as a new version of one Zenodo record (see \`mongodb-backup/README.md\`)."
+              echo "Each Saturday, \`mongodb-backup.yml\` publishes a full snapshot of the lab's MongoDB databases as a new version of one Zenodo record (see \`mongodb-backup/README.md\`)."
               echo
               echo "When the scan or the review flags something in the new or modified documents, the version is left as an **unpublished draft** and posted here. To publish it anyway, open the draft and press Publish. To drop it, fix the data in MongoDB; the next run reuses the same draft."
             } > "$RUNNER_TEMP/issue.md"
