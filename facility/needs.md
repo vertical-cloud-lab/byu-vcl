@@ -13,8 +13,9 @@ the sites in this folder.
 - **Two later changes are folded in (2026-12-01),** from PR #318's safety hand-off: the clear height follows round 14,
   which draws the Shuttles 9.15 m tall (§7, §9), and the safety equipment comes from PR #318's safety docs (round 17,
   [`vertical-lab/safety/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/66ca58e/vertical-lab/safety)). The
-  rest is still round 11. Round 14 also doubled the jar store, from 753 jars to 1,506
-  ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/vlm.py)), which the powder figures here don't count yet.
+  rest is still round 11, apart from the powder: round 14 also doubled the jar store, from 753 jars to 1,506
+  ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)), and the powder figures
+  here count that since 2026-12-05 (§9).
 - **Nobody was contacted.**
 
 ## Short answer
@@ -55,7 +56,7 @@ second, not the third.
 | **Clear height** | **about 31.5 ft, or 33 ft under ESFR**: since round 14 (2026-11-20) #318 draws 9.15 m (30 ft) Shuttles, with 18 in under the sprinkler deflectors (36 in for ESFR) and the cable tray and gas line round the units' backs at 4.15-4.3 m. #318 draws a 36 ft building. Round 11's 3.95 m Shuttles needed about 16-18 ft | the same; the EOS needs 3.3 m to install, and the Meltio cell is 3.0-3.16 m | the same | the same, unless the trays go into the 50 ft array (51-53 ft) |
 | **Heaviest items** | wire EDM about 2.2-2.4 t, wanting at least 400 mm of concrete; a Shuttle with 15 loaded trays (its own mass not published) | EOS about 4.8-4.9 t; Meltio cell about 4 t | a third Shuttle | the same, more of them |
 | **Doors** | a 9 × 10 ft dock door takes the biggest one-piece item (the EDM, 2.12 × 1.97 m); **two 36 in side-hinged personnel exits, one at each end of the main aisle**, since roll-up doors don't count as exits | **a grade-level door about 12 ft tall** for the Meltio cell (3.0 m) and the EOS (up to 2.49 × 2.63 m) | the same | the same |
-| **Powder on site** | up to about 80 kg in the 753 jars when full, plus about 164 kg made a year | plus EOS powder "by the 100 kg" | the same | about 8 times the jar traffic |
+| **Powder on site** | up to about 163 kg in the 1,506 jars when full, since round 14 doubled the store (81 kg in round 11's 753), plus about 164 kg made a year | plus EOS powder "by the 100 kg" | the same | about 8 times the jar traffic |
 | **People** | one person on the weekday day shift (31 h a week) | the same | the same | 5-6 FTE, or 2.5-3 with crucible robots |
 | **Network** | 26 Raspberry Pi 5 camera units on PoE, 10 Gbit to every dock, about 6 GB of data a day; about 50-100 Mbit/s up for the streams (ours) | the same | more cameras | about 67 GB a day |
 
@@ -601,11 +602,20 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
    - **New tilt-ups list 6-7 in:** 310 N Geneva Rd, Axia, Center Street.
    - **Ownership (1657 N State St) settles it.**
 3. **An outside wall for a powder room.**
-   - **The quantity:** when full, the 753 jars hold about 80 kg (#318 allows up to 500 g in a 500 mL jar). The lab
-     makes about 164 kg a year, and the EOS buys powder "by the 100 kg".
-   - **The limit:** that is past the code's 125 lb (57 kg) per control area for flammable solids, or 50 lb if the powder
-     tests as water-reactive Class 2 ([README](README.md#codes-that-decide-the-building)).
-   - **So:** sprinklers and approved cabinets, which double the limit twice, or an H-2/H-3 room on an outside wall.
+   - **The quantity:** when full, the 1,506 jars hold about 163 kg (359 lb), twice round 11's 81 kg in 753 jars.
+     That is *ours*: 163 L of jars, at the 1 g/mL #318 allows (up to 500 g in a 500 mL jar). Each of the two
+     feedstock racks holds 55 L and each of the two lot racks 26 L
+     ([`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/r8_store.py),
+     [`setup_lab.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/setup_lab.py)'s
+     `TALL_TRAYS`). The lab makes about 164 kg a year, and the EOS buys powder "by the 100 kg".
+   - **The limit:** the code's 125 lb (57 kg) per control area for flammable solids, or 50 lb (23 kg) if the powder
+     tests as water-reactive Class 2 ([README](README.md#codes-that-decide-the-building)). Each doubles in a
+     sprinklered building and again in approved cabinets: 500 lb (227 kg), or 200 lb (91 kg).
+   - **What the doubling changes** (*ours*): round 11's 81 kg fit a sprinklered control area as a flammable solid
+     (250 lb, 113 kg). The 163 kg doesn't, so it needs the cabinets' doubling too, and #318 asks the fire marshal
+     whether a Shuttle's tray counts toward a cabinet's allowance. As water-reactive Class 2 it is past even 200 lb.
+   - **So:** cabinets, if the trays count and the powder is a flammable solid; otherwise an H-2/H-3 room on an outside
+     wall, which is now the likelier answer.
    - **Best placed for that:** an end unit or a whole building. That means 1657 N State St, AF Industrial 1, the
      Thanksgiving Way sublease, or an end bay at Holbrook, Mountain Point or Axia.
 4. **A pad for argon.**
@@ -680,6 +690,11 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
   ([`handoffs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/handoffs.md), blocks 344-N1 to N17), adapted where this page
   had moved on. [`footprint.py`](footprint.py) was re-run (Kardex's 100 mm grid, the 9.15 m Shuttles, the gallery
   beside the lab floor), and so was the power chart, whose dashed lines now include the safety equipment's 25 kVA.
+- **2026-12-05:** the powder figures count round 14's doubled jar store. The jar volumes were summed from
+  [`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/r8_store.py)'s rack layout
+  (each band's jars a row, from the rack's width and the jar's diameter, times its rows): 264 feedstock jars, 55.2 L,
+  and 489 lot jars, 26.2 L, a rack, twice over with `setup_lab.py`'s racks P and Q, at 1 g/mL (*ours*). Round 11's
+  two racks come to 81.4 L, the 80 kg this page had.
 - **Read, not re-run.** Python was blocked in this session, so nothing in #318 was re-run. The figures come from:
   - #318's committed JSON (`out/services.json`, `out/cabling.json`, `out/tray_plan.json`);
   - its notes and code, read with `jq`, `grep` and `awk`.

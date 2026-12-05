@@ -220,7 +220,7 @@ fire marshal would class each powder from its SDS and any test data. The Aluminu
 | **A pre-plan with the fire department.** AA F-1 warns that outside firefighters "cannot be expected to be trained" for metal-dust fires, and a hose stream on powder raises a dust cloud and makes hydrogen | AA F-1 p. 7 |
 | **Explosion control** (deflagration venting or prevention) for an H room, and **standby power** for its exhaust, alarms and detection | [README](README.md#codes-that-decide-the-building); IFC §5004.7, which points to §1203 |
 | **A dust hazard analysis** before start-up | IFC chapter 22 requires one for a new facility ([README](README.md#codes-that-decide-the-building)); see [§2](#2-safety-regulations-who-regulates-what) |
-| **A live inventory against the quantity limits.** The lab already tracks every jar ([`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cc31ddc/vertical-lab/r8_store.py): 204 feedstock jars and 377 atomized lots). Summing pounds by hazard class and control area gives the fire code's inventory statement, and can refuse a run that would push a room over its limit | IFC §5001.5.2 (HMIS); an idea, not a requirement |
+| **A live inventory against the quantity limits.** The lab already tracks every jar ([`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/r8_store.py): 1,506 jars since round 14, 528 of feedstock and 978 of atomized lots, about 163 kg of powder when full, [`needs.md` §9](needs.md#what-decides-between-them)). Summing pounds by hazard class and control area gives the fire code's inventory statement, and can refuse a run that would push a room over its limit | IFC §5001.5.2 (HMIS); an idea, not a requirement |
 
 ### Water and aluminium make hydrogen
 
