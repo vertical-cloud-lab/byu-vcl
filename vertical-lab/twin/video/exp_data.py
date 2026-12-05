@@ -872,6 +872,12 @@ def sim_kinds() -> dict:
 _FACTS: dict = {}
 
 
+def stale(d: dict) -> bool:
+    """A facts.json written before facts() gained a number the chapter needs (the EBSD tilt, Dec 4 2026): computed
+    again rather than read, so an older round's file can't crash a segment or leave a line unfilled."""
+    return d.get("al", {}).get("ebsd", {}).get("tilt_deg") is None
+
+
 def load_facts() -> dict:
     """facts(), from the committed facts.json when it is for the alloys followed (a segment needs a few numbers, not
     every instrument run); computed and written otherwise."""
@@ -880,7 +886,7 @@ def load_facts() -> dict:
             d = json.loads(FACTS_JSON.read_text())
             f = follow()
             if all(d.get("follow", {}).get(c, {}).get("design") == f[c]["design"]
-                   and d["follow"][c].get("run") == f[c]["run"] for c in f):
+                   and d["follow"][c].get("run") == f[c]["run"] for c in f) and not stale(d):
                 _FACTS.update(d)
         if not _FACTS:
             _FACTS.update(json.loads(json.dumps(write_facts(), default=str)))
