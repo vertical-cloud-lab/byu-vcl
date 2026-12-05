@@ -617,7 +617,7 @@ def lab_patch(sc, box=(8000.0, 12900.0, -4600.0, 3867.0)) -> list:
     def put(name, mesh, col, group="lab", **kw):
         sc.add(f"lab/{name}", mesh.transform(Mi, inplace=False), col, group, **kw)
     x0, x1, y0, y1 = box
-    sc.add("floor", W._box(x0 - 2000, x1 + 2000, y0 - 2000, y1 + 2000, -25, -1).transform(Mi, inplace=False),
+    sc.add("floor", W._box(x0 - 2000, y0 - 2000, -25, x1, y1, -1).transform(Mi, inplace=False),     # to the walls
            W.FLOOR_C, "floor", ambient=0.9, diffuse=0.15, specular=0.0, smooth_shading=False)
     for nm, (mesh, col) in W.racking().items():
         put(nm, mesh, col, specular=0.1)
@@ -645,7 +645,7 @@ def lab_patch(sc, box=(8000.0, 12900.0, -4600.0, 3867.0)) -> list:
                 put(f"e-stop east {mat}", W._merge(ms), S.colour(mat), specular=S.MATS[mat][4])
     tape =[W.tape_rect(x, y, P.MIR["L"] + 140, P.MIR["W"] + 140, t=50.0, ang=hd) for x, y, hd in FLOOR["docks"].values()]
     put("dock tape", W._merge(tape), W.TAPE_W, specular=0.0, ambient=0.5)
-    put("aisle tape", W._merge([W._box(x0 - 2000, W.X_END[1], y - 37.5, y + 37.5, 0, 1.5) for y in W.AISLE]),
+    put("aisle tape", W._merge([W._box(x0 - 2000, y - 37.5, 0, W.X_END[1], y + 37.5, 1.5) for y in W.AISLE]),
         W.TAPE_Y, specular=0.0, ambient=0.5)
     tx, ty = FLOOR["post"]
     post = W._merge([pv_cyl((tx, ty, W.TARGET_Z / 2), W.TARGET_Z), W._box(tx - 150, ty - 150, 0, tx + 150, ty + 150, 12)])
