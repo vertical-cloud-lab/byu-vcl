@@ -121,6 +121,114 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/instruments/ded.mp4": [
+   {
+    "id": "4tIAfPqzqpo",
+    "sha256": "f33c4ec2ad1093598365e1ab9f19b37b7dffec8b653c81b5cb59493ba9bf1b3d",
+    "bytes": 1967739,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:55Z",
+    "title": "Vertical cloud lab: InssTek MX-Lab, directed energy deposition, powder-fed laser (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 24,
+    "file": "out/r21/instruments/ded.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/ded.mp4)",
+    "replaces": [
+     "QUKYkG9aHN4"
+    ]
+   }
+  ],
+  "../r21/instruments/fumehood.mp4": [
+   {
+    "id": "WLfUaB4aTIw",
+    "sha256": "8c6beaa3e535a6c758f028c9dab0e38160164e02792b814c0485cc1af0cfefff",
+    "bytes": 1081520,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:57Z",
+    "title": "Vertical cloud lab: a ducted fume hood, Labconco Protector XStream 4 ft (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 17,
+    "file": "out/r21/instruments/fumehood.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/fumehood.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/fumehood_tray.mp4": [
+   {
+    "id": "_KOJ-tOk5Pg",
+    "sha256": "175a9717636c7cae1546c05013df6a397823bc124dda7e274e6dfbc0f6c41c22",
+    "bytes": 215158,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:59Z",
+    "title": "Vertical cloud lab: a ductless fume hood on a VLM tray, Sentry Air 24 in (3-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 14,
+    "file": "out/r21/instruments/fumehood_tray.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/fumehood_tray.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/glovebox.mp4": [
+   {
+    "id": "PuKmThS93PA",
+    "sha256": "65e7cbe7be45f2417e79cff4f8548e4fdb9c0a74ca938e2b7c3887072195b876",
+    "bytes": 442082,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:28:03Z",
+    "title": "Vertical cloud lab: Inert PureLab HE 2GB, inert glovebox with automatic antechamber (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 10,
+    "file": "out/r21/instruments/glovebox.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/glovebox.mp4)",
+    "replaces": [
+     "zAk4NXNJ45U"
+    ]
+   }
+  ],
+  "../r21/instruments/glovebox_tray.mp4": [
+   {
+    "id": "ff7-2FWJKPg",
+    "sha256": "52a6bf2d875182c635c53183adcc19c2b26ede9e5b7286ba7ace63e29a1ddfc4",
+    "bytes": 2051709,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:53Z",
+    "title": "Vertical cloud lab: a purge-only N2 glovebox on a VLM tray (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 31,
+    "file": "out/r21/instruments/glovebox_tray.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/glovebox_tray.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/hip.mp4": [
+   {
+    "id": "B6kebX7Tqco",
+    "sha256": "bd3c62b7d15a05d17f174a859eae262a8e81d4f8b70431773be3e56196dfa60d",
+    "bytes": 958727,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:28:00Z",
+    "title": "Vertical cloud lab: Kobelco O2-Dr.HIP, hot isostatic press against a VLM tray (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 18,
+    "file": "out/r21/instruments/hip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/hip.mp4)",
+    "replaces": [
+     "KAL58L6OMJU"
+    ]
+   }
+  ],
   "../r21/instruments/packaging.mp4": [
    {
     "id": "ztBlju2mJpU",
@@ -138,6 +246,91 @@
     "replaces": [
      "mgmnR3Lg8Ss"
     ]
+   }
+  ],
+  "../r21/instruments/powder_store_feed.mp4": [
+   {
+    "id": "zH-lJ6co4hY",
+    "sha256": "20b4b2432611adcda562426a294501617c21d3f0f13b6952a4412434fa0ea320",
+    "bytes": 7914811,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:47Z",
+    "title": "Vertical cloud lab: Jar racks on a tray (our design), powder-jar store: feedstock (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 22,
+    "file": "out/r21/instruments/powder_store_feed.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/powder_store_feed.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/powder_store_lots.mp4": [
+   {
+    "id": "n40uxQRM8ug",
+    "sha256": "dd426bd94d49c649543c27ae80db41d571065a08c676863a5fc9df52a036ec64",
+    "bytes": 8903007,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:49Z",
+    "title": "Vertical cloud lab: Jar racks on a tray (our design), powder-jar store: atomized lots (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 22,
+    "file": "out/r21/instruments/powder_store_lots.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/powder_store_lots.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/storage.mp4": [
+   {
+    "id": "7r4au7dfxzM",
+    "sha256": "9041602c064dd006ce57c498a2db5487b4a53557fb7def4e7d369447de31e21f",
+    "bytes": 11254257,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:51Z",
+    "title": "Vertical cloud lab: the sample store tray, Al and Cu cups and plugs, vials, tubes (3-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 31,
+    "file": "out/r21/instruments/storage.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/storage.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/instruments/tensile_h.mp4": [
+   {
+    "id": "cwucTL63a9w",
+    "sha256": "cf82f56918bed5cc914d791603ff2625ffe4ce3d17a7c12b57d5b075e7c3c22f",
+    "bytes": 1246802,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:28:02Z",
+    "title": "Vertical cloud lab: a tensile tester on its side on a tray, zwickiLine Z5.0 TN (3-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 17,
+    "file": "out/r21/instruments/tensile_h.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/tensile_h.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/vlm_coupling.mp4": [
+   {
+    "id": "wu6JNEw7YWo",
+    "sha256": "92f296d4da4873e0decea6eb6caffb226a2583b4a991e5bc00c700d104b8da2c",
+    "bytes": 15797892,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:27:45Z",
+    "title": "Vertical cloud lab: vlm coupling (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 76,
+    "file": "out/r21/vlm_coupling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/vlm_coupling.mp4)",
+    "replaces": []
    }
   ],
   "alloy_atomize.mp4": [
@@ -510,7 +703,8 @@
     "commit": "4ca0312",
     "uploaded": "2026-11-04T07:02:16Z",
     "title": "Vertical cloud lab: InssTek MX-Lab, directed energy deposition, powder-fed laser (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "4tIAfPqzqpo"
    }
   ],
   "instruments/furnace.mp4": [
@@ -532,7 +726,8 @@
     "commit": "adc16c1",
     "uploaded": "2026-11-04T07:02:22Z",
     "title": "Vertical cloud lab: Inert PureLab HE 2GB, inert glovebox with automatic antechamber (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "PuKmThS93PA"
    }
   ],
   "instruments/hip.mp4": [
@@ -543,7 +738,8 @@
     "commit": "4ca0312",
     "uploaded": "2026-11-04T07:02:23Z",
     "title": "Vertical cloud lab: Kobelco O2-Dr.HIP, hot isostatic press against a VLM tray (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "B6kebX7Tqco"
    }
   ],
   "instruments/instron_floor.mp4": [
