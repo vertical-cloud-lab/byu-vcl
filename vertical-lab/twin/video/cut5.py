@@ -662,8 +662,79 @@ def check() -> dict:
             continue
         r = m.check_numbers()
         out[mod] = dict(checked=len(r) if hasattr(r, "__len__") else True)
+    if ROUND >= 6:
+        out["no_limit"] = check_limits(float(os.environ.get("TWIN_VIDEO_LIMIT_STEP", "3")))
     (VID / f"{NAME}_check.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+# Round 6 tracks money and never limits it (twin/round6.py GATES_REMOVED): nothing on screen or in the voice may say
+# that money runs out, sits in a budget, or makes a lab stop or idle. The phrases round 5's cut used ($360k, "90 %
+# spent by day 337", "Then it idles", "spent in about 12 to 13 months") and their kind.
+LIMIT_WORDS = [re.compile(p_, re.I) for p_ in (
+    r"\$\s?360\s?k", r"two[- ]years?'? money", r"\b\d+ ?% spent", r"% of (its|the|each) [\w' -]*money",
+    r"\bidles\b", r"money (runs|ran) out", r"runs? out of money", r"out of money", r"money is spent",
+    r"too little money", r"of \$[\d.,]+ ?[kM]? left", r"months'? money", r"spent in about", r"spending plan",
+    r"held for the partners", r"stops? (starting )?[\w ]*(for|because of) (its )?money")]
+
+
+def limit_hits(text: str) -> list:
+    """The limit phrases in a text. 'budget' passes only as 'no budget' or 'not a budget'."""
+    hits = [p_.pattern for p_ in LIMIT_WORDS if p_.search(text)]
+    for m in re.finditer(r"budget", text, re.I):
+        if not re.search(r"\b(no|not an?|not as an?)\s*$", text[max(0, m.start() - 10):m.start()], re.I):
+            hits.append("budget")
+    return hits
+
+
+def check_limits(step: float = 3.0) -> dict:
+    """Every string the cut draws (each segment's frames every `step` seconds, without the 3-D track; ImageDraw.text
+    recorded), its captions, and every line it speaks (meta5._lines): none may carry a money limit. SystemExit on a
+    hit, naming it."""
+    from PIL import ImageDraw
+    from . import meta5
+    seen: dict = {}
+    orig = ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *a, **k):
+        if isinstance(text, str) and text.strip():
+            seen.setdefault(text, where[0])
+        return orig(self, xy, text, *a, **k)
+    where = ["?"]
+    env = os.environ.get("TWIN_VIDEO_NO3D")
+    os.environ["TWIN_VIDEO_NO3D"] = "1"
+    ImageDraw.ImageDraw.text = spy
+    errors, n = [], 0
+    try:
+        for sg in segments():
+            where[0] = sg["name"]
+            for cp in sg["caps"]() or []:
+                for x in (cp.values() if isinstance(cp, dict) else cp if isinstance(cp, (list, tuple)) else [cp]):
+                    if isinstance(x, str) and x.strip():
+                        seen.setdefault(x, sg["name"] + " (caption)")
+            t = 0.05
+            while t < sg["dur"]:
+                try:
+                    sg["fn"](t)
+                    n += 1
+                except Exception as e:                      # noqa: BLE001
+                    errors.append(f"{sg['name']} {t:.1f} s: {type(e).__name__}: {e}"[:200])
+                t += step
+    finally:
+        ImageDraw.ImageDraw.text = orig
+        if env is None:
+            os.environ.pop("TWIN_VIDEO_NO3D", None)
+        else:
+            os.environ["TWIN_VIDEO_NO3D"] = env
+    spoken = meta5._lines()
+    bad = [(w, txt, limit_hits(txt)) for txt, w in seen.items() if limit_hits(txt)]
+    bad += [("spoken " + i, txt, limit_hits(txt)) for i, txt in spoken.items() if limit_hits(txt)]
+    if bad:
+        raise SystemExit("round 6 has no money limit, but the cut still says one:\n" +
+                         "\n".join(f"  {w}: {h} in {t[:140]!r}" for w, t, h in bad[:20]))
+    if errors:
+        raise SystemExit("frames that would not draw while checking for money limits:\n  " + "\n  ".join(errors[:10]))
+    return dict(frames=n, step_s=step, strings_on_screen=len(seen), lines_spoken=len(spoken), limit_phrases=0)
 
 
 # ================================================================================================== stills, sheet
@@ -813,6 +884,8 @@ if __name__ == "__main__":
                       f"{r['seg']:11s} {r['id']:8s} {r['text'][:80]}" + (f"   !! {'; '.join(r['warn'])}" if r["warn"] else ""))
     elif cmd == "check":
         print(json.dumps(check(), indent=1))
+    elif cmd == "limits":                  # round 6: no money limit on screen or in the voice
+        print(json.dumps(check_limits(float(a[1]) if len(a) > 1 else 3.0), indent=1))
     elif cmd == "facts":
         print(json.dumps(facts(), indent=1))
     elif cmd == "tts":

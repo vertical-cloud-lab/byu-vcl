@@ -643,7 +643,9 @@ def best_panel(c: str, t_h: float) -> Image.Image:
     q = round(d_now * 2) / 2
     fl = ra.flat(c, t_h)
     fkey = None if fl is None else (round(fl["since"]), tuple(w for _, w in fl["reasons"][:2]))
-    key = ("best", c, q, fkey)
+    fc = rc.flat(c, t_h) if TWO_STRIPS else None
+    ckey = None if fc is None else (round(fc["since"]), tuple(w for _, w in fc["reasons"][:2]))
+    key = ("best", c, q, fkey, ckey)
     def make():
         x_, y_, w, h = BOX[c]
         im, d = _panel(w, h, 0.93)
@@ -677,7 +679,10 @@ def best_panel(c: str, t_h: float) -> Image.Image:
         # the strip under the plot: why the curve is flat, or that it is moving
         ys = px(h - 44)
         d.line([(px(12), ys), (px(w - 12), ys)], fill=St.GRID + (255,), width=1)
-        if fl is None:
+        if TWO_STRIPS:                 # round 6: a row for each lab, its own reason (both labs wait; neither stops)
+            for k_, (r_, f_) in enumerate(((ra, fl), (rc, fc))):
+                _reason_row(d, c, r_, f_, d_now, ys + px(4 + 19 * k_), w, conv=k_ == 1)
+        elif fl is None:
             d.text((px(16), ys + px(8)), "automated lab, this seed (solid); conventional, same seed (dashed)",
                    font=St.font(13), fill=St.INK2)
         else:
@@ -956,13 +961,15 @@ def seed_badge() -> Image.Image:
             return f"{x['day']:.0f}" if x["hit"] else f">{I['horizon_days']:.0f}"
 
         def md(k):
-            v = ms["medians"][k]
+            v = ms["medians"][k] if k in ms["medians"] else ms["medians"]["auto|" + k]     # round 6 keys by lab
             return f"{v:.0f}" if v < I["horizon_days"] else f">{I['horizon_days']:.0f}"
+        both = any(str(k).startswith("conv|") for k in ms["medians"])        # round 6: one seed for both labs
         d.text((px(16), px(10)), f"Seed {I['seed']} of {I['n_seeds']}, for the whole replay", font=St.font(22, bold=True),
                fill=St.INK)
         lines = [
             f"The automated lab, {I['stock_words']}, {I['policy_words']} on both campaigns.",
-            (f"The arm's median seed for both campaigns (round {I['round']}'s notes)."
+            ((f"Nearest the medians of both labs and campaigns (like{I['round']}.json)." if both
+              else f"The arm's median seed for both campaigns (round {I['round']}'s notes).")
              if I["is_median_seed"] else "Not the arm's median seed: chosen by hand for a look."),
             f"Days to the targets, this seed: Al {dd(a['flaime_al']['days']['T1'])}, "
             f"{dd(a['flaime_al']['days']['T2'])}; Cu {dd(a['onr_cu']['days']['T1'])}, {dd(a['onr_cu']['days']['T2'])}.",
@@ -1110,6 +1117,40 @@ def ghost_legend(t_h: float) -> Image.Image | None:
         d.text((px(14), px(15)), txt, font=f, fill=St.INK, anchor="lm")
         return im
     return _cached(("ghost", txt), make)
+
+
+TWO_STRIPS = D.ROUND >= 6           # round 6: the strip under each campaign's plot has a row for each lab
+SAY6 = {"the queue for a printer": "a busy printer or person", "the queue for a DED slot": "a busy DED slot or person",
+        "the queue for the atomizer": "a busy atomizer, person or crucible"}     # round 6's "capacity" (twin/like6.py)
+
+
+def _reason_row(d, c: str, r_: D5.Replay5, f_: dict | None, d_now: float, y: int, w: int, conv: bool):
+    """One lab's row of the strip: a key in the lab's line style, then whether its curve moves, and if it is flat,
+    since when and why, from that lab's own idle-cause report (data5.Replay5.reasons)."""
+    x0 = px(16)
+    col = St.BASE if conv else St.CAMP[c]
+    yy = y + px(9)
+    if conv:
+        St.dashed_line(d, [(x0, yy), (x0 + px(22), yy)], fill=col + (255,), width=px(3), dash=px(6), gap=px(4))
+    else:
+        d.line([(x0, yy), (x0 + px(22), yy)], fill=col + (255,), width=px(4))
+    f1, f2 = St.font(13, bold=True), St.font(13)
+    lab = "conventional" if conv else "automated"
+    xx = x0 + px(30)
+    n_new = int((r_.curves[c][:, 0] <= d_now).sum())
+    if f_ is None:
+        d.text((xx, y), f"{lab}: " + ("improving" if n_new else "no new alloy tested yet"), font=f1, fill=St.INK2)
+        return
+    head = (f"{lab}: flat since day {f_['since']:.0f}" if not f_["first"] else f"{lab}: no new alloy tested yet"
+            if n_new == 0 else f"{lab}: {n_new} tested, none past its gates")
+    d.text((xx, y), head + ".", font=f1, fill=St.WARN)
+    xx += St.text_w(f1, head + ". ")
+    rs = [SAY6.get(wds, wds) for _, wds in f_["reasons"][:2]] or ["results still in flight"]
+    right = px(w - 14)
+    line = "Why: " + "; ".join(rs)
+    if St.text_w(f2, line) > right - xx:
+        line = "Why: " + rs[0]
+    d.text((xx, y), _fit(line, f2, right - xx), font=f2, fill=St.INK)
 
 
 def replay_frame(t: float) -> np.ndarray:

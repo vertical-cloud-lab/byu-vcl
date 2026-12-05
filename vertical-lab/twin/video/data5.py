@@ -434,6 +434,8 @@ class Replay5(D.Replay):
                 out.append(("money", "the last money, held for the partners' slots"))
             elif c.startswith("policy waiting"):
                 out.append(("results", "results still in flight"))
+            elif c.startswith("seeding"):                           # round 6b: the literature search comes first
+                out.append(("seeding", "a literature search before a new alloy family"))
         if campaign == "onr_cu":
             run = [(a, b) for a, b in self.imm[campaign] if a <= d * HPD < b]
             if run:
@@ -464,6 +466,8 @@ def _what(w):
 
 
 def _usd(v: float) -> str:
+    if abs(v) >= 1e6:                                          # round 6: no limit, so spending reaches millions
+        return f"${v / 1e6:.2f}M"
     return f"${v / 1e3:.0f}k" if abs(v) >= 1e3 else f"${v:.0f}"
 
 

@@ -27,3 +27,17 @@ out/twin3b/video/*.mp4
 out/twin3b/video/experiments/parts/
 out/twin3b/video/experiments/*.mp4
 out/twin3b/video/experiments/*.wav
+# the two-year cut (twin/video/cut5.py), rounds 5 and 6: encoder pieces, caches and the cuts themselves (a cut that
+# goes up has its sha256 in out/youtube.json); the records, scripts and contact sheets are committed
+out/twin5/video/parts/
+out/twin5/video/cache/
+out/twin5/video/*.mp4
+out/twin5/video/*.wav
+out/twin5/video/experiments/parts/
+out/twin5/video/experiments/*.mp4
+out/twin6/video/parts/
+out/twin6/video/cache/
+out/twin6/video/*.mp4
+out/twin6/video/*.wav
+out/twin6/video/experiments/parts/
+out/twin6/video/experiments/*.mp4

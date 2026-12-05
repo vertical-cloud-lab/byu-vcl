@@ -622,7 +622,7 @@ class Track:
         self.proc, self.i, self.img, self.eof = None, -1, None, False
 
     def close(self):
-        if self.proc is not None:
+        if getattr(self, "proc", None) is not None:
             try:
                 self.proc.stdout.close()
                 self.proc.kill()
