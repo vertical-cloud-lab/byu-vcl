@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ import numpy as np
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-TMP = Path("/tmp/fsl")
+TMP = Path(os.environ.get("FSL_TMP", "/tmp/fsl"))     # make2.py uses its own work folder
 TTS = TMP / "tts"
 SR = 48000
 KOKORO_SR = 24000
@@ -25,7 +26,7 @@ MODEL = ("/tmp/kokoro/kokoro-v1.0.onnx", "/tmp/kokoro/voices-v1.0.bin")
 
 
 def load_lines():
-    return json.loads((HERE / "narration.json").read_text())
+    return json.loads(Path(os.environ.get("FSL_NARRATION", HERE / "narration.json")).read_text())
 
 
 def resample(y, sr_in, sr_out):

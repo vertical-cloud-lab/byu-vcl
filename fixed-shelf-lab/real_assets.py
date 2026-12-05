@@ -351,7 +351,7 @@ class RealPerson:
         self.M = np.eye(4)
         self.visible = True
 
-    def place(self, M, hands=None, look=None):
+    def place(self, M, hands=None, look=None, phase=0.0, amp=0.0):
         self.M = np.asarray(M, float)
         o = self.M[:3, 3]
         hd = math.degrees(math.atan2(self.M[1, 0], self.M[0, 0])) - 90.0
@@ -359,7 +359,7 @@ class RealPerson:
         hs = {"l": None, "r": None}
         if hands is not None:
             hs = {"r": (np.asarray(hands[0], float) - o) * 1000.0, "l": (np.asarray(hands[1], float) - o) * 1000.0}
-        kw = dict(x=0.0, y=0.0, hd=hd, hands=hs)
+        kw = dict(x=0.0, y=0.0, hd=hd, hands=hs, phase=phase, amp=amp)
         if look is not None:
             kw["look"] = (np.asarray(look, float) - o) * 1000.0
         elif hands is not None:
