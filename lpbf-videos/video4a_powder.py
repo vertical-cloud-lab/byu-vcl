@@ -281,7 +281,9 @@ def main():
     C_AISLE = cam_at((3900, -2900, 2300), (2600, -1350, 850))         # inside, from the doorways' corner
     C_STATION = cam_at((2350, -2550, 2050), (3300, -800, 850))        # the charge station from the aisle
     C_FURN = cam_at((3050, -1650, 2150), (2040, -760, 1300))
-    C_LOAD = cam_at(W((330, -620, 1950)), W((0, 0, M.Z_CR + 40.0)))   # over the furnace's front right, into the crucible
+    # over the furnace's front, a little left, into the crucible: arm 1 comes in from the right (atom_latch.A_AT), so
+    # it stays on the right of the frame (from the front right, 330 mm out, its upper arm crossed the crucible, 2026-12-05)
+    C_LOAD = cam_at(W((-150, -820, 2000)), W((0, 0, M.Z_CR + 40.0)))
     C_LOAD_CUT = cam_at(W((60, -720, 1500)), W((0, 0, M.Z_CR + 30.0)))
     C_CUT = cam_at((2140, -2260, 1180), (2140, -728, 880))
     C_CUT_HI = cam_at((2060, -1750, 1330), (2010, -728, 1180))

@@ -121,7 +121,10 @@ NOTES = [
     "overflow jar's KF-40 flange, drawn overlapping its toggle clamp by 6 mm. The plates are drawn 0.4 mm under their "
     "25.25 mm radius, so that, turned on the bayonet, the plate's polygon stays off the module's bore.",
     "The chamber door's grasp turns with the door over its last 20 degrees (75 to 95): held square, the handle's bar "
-    "would turn in the closed fingers until the door's panel came down onto the upper finger.",
+    "would turn in the closed fingers until the door's panel came down onto the upper finger. At the open door the "
+    "fingers open only to 19 mm on the bar: opened fully, the upper fingertip swings into the door's panel.",
+    "The build plate's rim wiper (a split PTFE ring in the piston, DAL PR 266's part 028) is also left out of the "
+    "audit, as it wipes the plate's rim by design.",
     "The page-right doorway's strips swing away from a unit going through, the way it travels, and no further than 40 "
     "degrees (drawn rigid, 2 m strips swung further would reach the bench). The strips, the loose powder, argon and "
     "the beam are left out of the arms' collision audit.",
@@ -369,6 +372,9 @@ def main():
         for nm in (f"v4b/plate{key}", f"v4b/plate{key} spigot"):
             hints[nm] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
     sc.soft = set(getattr(sc, "soft", ())) | {"v4b/plateA spigot", "v4b/plateB spigot"}
+    # the plate's rim wiper (DAL PR 266's 028, a split PTFE ring in the piston that wipes the plate's rim) touches the
+    # plate by design: as the plate is lifted off it or set into it, the held plate read 3 mm into it (2026-12-05 audit)
+    sc.soft |= {n for n in sc.actors if "Plate rim wiper" in n}
     sc.parent["v4b:plateA"] = PISTON
     sc.gmat["v4b:plateA"] = np.eye(4)
     Mcab = lambda p: T((p[0], p[1], SEAT_Z + 10.0))     # a plate's frame (its top face) on a rack seat   # noqa: E731
@@ -971,6 +977,7 @@ def main():
     L(T(PF[:3, :3] @ np.array([0, -125.0, 0])) @ rt0, 0.9, "reservoir out on its dovetail", also=pr.to(cartridge=-125.0))
     rb.grasp(CART)
     L(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, 0.9, "reservoir clear of the guard")
+    q_clear = rb.q.copy()                               # the arm's joints here, to bring the reservoir back by (beat 3)
 
     # ============================================================================================ 3
     if mark("reservoir into the fill dock; container valve-down onto the funnel; powder across"):
@@ -983,6 +990,7 @@ def main():
     rb.release(None)
     G(OPEN)
     L(T((0, 120, 0)) @ rdock, 0.5, "off the tab")
+    q_tab = rb.q.copy()                                 # the arm's joints here, to come back to (see below)
     # the container, by its valve lever
     Tcan0 = sc.world("can")
     g0 = powdercan.grasp(Tcan0, shut=True)
@@ -1048,14 +1056,21 @@ def main():
     rb.release(None)
     G(can["open"])
     L(g0 @ T((0, 0, -110)), 0.5, "off the lever")
-    # the reservoir back into the printer
-    J(T((0, 120, 0)) @ rdock, 2.0, "back at the reservoir", also=rb.grip_to(OPEN), cam=C_FILL, fov=38.0)
+    # the reservoir back into the printer, by the joints the arm had at the same pose before the container: the shut
+    # lever is taken with the fingers closing level, a quarter turn of the wrist from the open one's, and J's nearest
+    # branch from there put the forearm into the bench's top on the way back in (2026-12-05 audit, 56-59 s)
+    Jq(q_tab, 2.0, also=rb.grip_to(OPEN), cam=C_FILL, fov=38.0)
+    check(T((0, 120, 0)) @ rdock, "back at the reservoir")
     L(rdock, 0.5, "onto the tab")
     G(GRIP_FIN)
     rb.grasp(CART)
     L(T((0, 150, 0)) @ rdock, 0.7, "reservoir out of the dock")
     rin = T(PF[:3, :3] @ np.array([0, -125.0, 0])) @ rt0
-    J(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, 2.0, "reservoir to the printer", cam=C_GUARD, fov=36.0)
+    # by the joints it took the reservoir out with (beat 2): J's nearest branch here put the forearm and upper arm
+    # into the bench's top for the way in (2026-12-05 audit, 56-59 s)
+    tr("Jq reservoir to the printer")
+    Jq(q_clear, 2.0, cam=C_GUARD, fov=36.0)
+    check(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, "reservoir to the printer")
     L(rin, 0.8, "onto the dovetail")
     rb.release(PROC)
     pr.set(cartridge=-125.0)
@@ -1194,15 +1209,20 @@ def main():
     L(PF @ Mbar, 0.5, "onto the door's handle")
     G(GRIP_BAR)
 
+    DOOR_HOLD = 75.0     # deg (55 put the wrist into the bench's top, 2026-12-05 audit)
+    # the fingers open on the bar only this far: opened fully (OPEN), the 2F-85's fingertips swing out on their
+    # linkage, and at 95 deg the upper one went 12 to 25 mm into the door's panel (2026-12-05 audit)
+    BAR_FREE = ur_arm.close_for(19.0)
+
     def door_pose(u):
         th = 95.0 * u
         c = (R((1, 0, 0), th, (0.0, hy, hz)) @ np.r_[bar0, 1.0])[:3]
         M4 = Mbar.copy()
-        M4[:3, :3] = R((1, 0, 0), max(th - 75.0, 0.0))[:3, :3] @ Mbar[:3, :3]   # past 75 deg the grasp turns with
-        M4[:3, 3] = c                                                            # the door: its panel comes over
-        return PF @ M4                                                           # the bar, onto the upper finger
+        M4[:3, :3] = R((1, 0, 0), max(th - DOOR_HOLD, 0.0))[:3, :3] @ Mbar[:3, :3]   # past DOOR_HOLD the grasp turns
+        M4[:3, 3] = c                                                                # with the door: its panel comes
+        return PF @ M4                                                               # over the bar, onto the finger
     follow(door_pose, 2.2, also=lambda u: pr.set(door=95.0 * u))
-    G(OPEN)
+    G(BAR_FREE)
     L(T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ rb.tcp_world(), 0.5, "off the door's handle")
 
     # ============================================================================================ 7
@@ -1381,7 +1401,8 @@ def main():
 
     # the chamber door, shut by its handle (beat 6 backwards) before the jar: open, it hangs over the jar's fin
     open_bar = door_pose(1.0)
-    JA([T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ open_bar, open_bar], 1.4, "at the open door's handle")
+    JA([T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ open_bar, open_bar], 1.4, "at the open door's handle",
+       also=rb.grip_to(BAR_FREE))
     L(open_bar, 0.5, "onto the door's handle")
     G(GRIP_BAR)
     follow(lambda u: door_pose(1.0 - u), 2.0, also=lambda u: pr.set(door=95.0 * (1.0 - u)))

@@ -177,14 +177,19 @@ class Furnace:
         step(0.4, rb.grip_to(self.knob_open))
         rb.events.append((sc.n, "release", g("knob"), g("hood")))
         step(0.7, rb.line_to(poses[-1] @ T((0, 0, -60))))
+        self.q_lid_back = rb.q.copy()        # close_lid comes back to the knob by these joints
         step(1.4, rb.joint_to(q1=PARK_Q))
 
     def close_lid(self, cam=None, fov=None):
         sc, rb, step = self.sc, self.rb, self.step
         poses = self._knob_poses(1.0, 0.0)
         c_knob = self.work.c_knob
-        step(1.8, RB.both(rb.joint_to(q1=rb.solve(poses[0] @ T((0, 0, -60)), self.q_top)), rb.grip_to(self.knob_open)),
-             hold=0.05, cam=cam, fov=fov)
+        # back to the knob by the joints open_lid left it with: solved afresh from q_top, the same pose came out in a
+        # branch whose forearm stood in the top camera unit's arm (2026-12-05 audit, frames 2957-2983 of beats 4-6)
+        q_back = getattr(self, "q_lid_back", None)
+        if q_back is None:
+            q_back = rb.solve(poses[0] @ T((0, 0, -60)), self.q_top)
+        step(1.8, RB.both(rb.joint_to(q1=q_back), rb.grip_to(self.knob_open)), hold=0.05, cam=cam, fov=fov)
         step(0.7, rb.line_to(poses[0]))
         step(0.4, rb.grip_to(c_knob))
         rb.events.append((sc.n, "grasp", g("knob"), g("hood")))
@@ -213,6 +218,7 @@ class Furnace:
         Gp, grip_pin, pin_rest = self._pin()
         step(1.4, RB.both(rb.joint_to(Tw=Gp @ T((0, 0, -110))), rb.grip_to(0.0)), hold=0.05, cam=cam, fov=fov)
         step(0.6, rb.line_to(Gp))
+        self.q_pin = rb.q.copy()             # pin_in puts the pin back in by this branch
         step(0.3, rb.grip_to(grip_pin))
         rb.grasp("safety_pin")
         step(0.8, rb.line_to(T((0.0, -48.0, 0.0)) @ Gp))
@@ -234,7 +240,13 @@ class Furnace:
         step(0.3, rb.grip_to(grip_pin))
         rb.grasp("safety_pin")
         step(0.5, rb.line_to(T((0, 0, 90)) @ Gp_src))
-        step(2.0, rb.joint_to(Tw=T((0.0, -48.0, 80.0)) @ Gp))
+        # in the branch pin_out took the pin out by: J's nearest branch from the rest backed off the pin with the
+        # forearm in the top camera unit's arm (2026-12-05 audit, frames 2947-2954 of beats 4-6)
+        q_pin = getattr(self, "q_pin", None)
+        if q_pin is not None:
+            step(2.0, rb.joint_to(q1=rb.solve(T((0.0, -48.0, 80.0)) @ Gp, q_pin)))
+        else:
+            step(2.0, rb.joint_to(Tw=T((0.0, -48.0, 80.0)) @ Gp))
         step(0.5, rb.line_to(T((0.0, -48.0, 0.0)) @ Gp))
         step(0.8, rb.line_to(Gp))
         rb.release(g("arm"))

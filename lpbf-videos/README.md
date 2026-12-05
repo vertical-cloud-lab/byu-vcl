@@ -177,6 +177,11 @@ own section below.
   It is now a thin mesh column with a few grains (`chargestation.stream`).
 - **The atomizer model with cameras and screens.** DAL PR 189's camera units and displays (`atom_cams`) are on the
   rePowder, the top one parked for loading, and the drives keep clear of them (`places.CAM_UNITS_BOX`).
+- **The loading shot (from about 250 s; reworked 2026-12-05).** The camera over the furnace's front right looked
+  across arm 1's own path, since the arm comes in from that side (`atom_latch.A_AT`). From the tong's take to the
+  fourth cup, its upper arm crossed the crucible. The camera (`C_LOAD`) now looks in from the front, a little left
+  (model frame (−150, −820, 2000) mm), so the crucible and the four cups stay in view and the arm stays on the right
+  of the frame.
 
 What the audit found in video 4a, by part (frames with any collision, at 30 frames/s):
 
@@ -250,16 +255,44 @@ What is left, by beat:
 - **The heat exchanger is off the rePowder's door side** (see [Where the printer stands](#where-the-printer-stands-corrected-2026-11-30)),
   so a MiR250 can now stand at the chamber door, where PR 318's turnaround works.
 
-PR 318's turnaround (`atom_reel.ORDER`, `atom_timeline`) runs: the cameras parked, the latch, the container (brush
-the powder down into it, shut its valve, take it off, a clean one on), the chamber vacuumed (`atom_vacuum`), the
-atomizing plate swapped (`atom_plate`: the door, the upper sonotrode off, the plate to its slot, a new plate at
-50 N·m, a wet test), the crucible out, recoated with boron nitride at a hood (`atom_bn`, which dries overnight, so a
-spare crucible keeps it off the critical path), and the crucible back in. Of those, video 4a now shows the latch, the
-valve, the container off and the clean one on. Three of the five steps in the review are not chamber cleaning in PR
-318: the BN coat is the crucible's, done at a hood with the crucible out; `atom_sleeve` is a study of how far up the
-arm the powder reaches (a sleeve for the arm); `atom_reel` joins PR 318's clips with title cards. Not shown yet, with
-what resumes each, in the PR's summary: the brushing (`atom_container` steps 2–5, `atom_brush`), the vacuuming
-(`atom_vacuum`) and the atomizing plate's swap (`atom_plate`).
+PR 318's turnaround (`atom_reel.ORDER`, `atom_timeline`) runs:
+
+1. the cameras parked;
+2. the latch;
+3. the container: brush the powder down into it, shut its valve, take it off, put a clean one on;
+4. the chamber vacuumed (`atom_vacuum`);
+5. the atomizing plate swapped (`atom_plate`: the door, the upper sonotrode off, the plate to its slot, a new plate at
+   50 N·m, a wet test);
+6. the crucible out;
+7. the crucible recoated with boron nitride at a hood (`atom_bn`, which dries overnight, so a spare crucible keeps it
+   off the critical path);
+8. the crucible back in.
+
+Of those, video 4a now shows the latch, the valve, the container off and the clean one on. Three of the five steps in
+the review are not chamber cleaning in PR 318:
+
+- the BN coat is the crucible's, done at a hood with the crucible out;
+- `atom_sleeve` is a study of how far up the arm the powder reaches (a sleeve for the arm);
+- `atom_reel` joins PR 318's clips with title cards.
+
+**Not shown yet (2026-12-05), and how to resume each.** PR 318 does all three from the chamber door, with MiR250 2's
+arm (`atom_plate`: "MiR 2's UR10e + 2F-85 does every step at the door; MiR 1 waits at the right"). Since the heat
+exchanger moved, a MiR250 fits there: world (1680, −1520), heading 0, clear of the room by `v3_plan`. In video 4a, arm
+2 waits on its charger outside, so the natural port brings it in through the page-right doorway, as video 4b does, to
+that stop while arm 1 works the container at the front.
+
+1. **The brushing** (`atom_container` steps 2–5, with `atom_brush`'s tool, its rest and its head magazine). This goes
+   between beat 6 (the melt) and the valve being shut in beat 7: the door is opened, the cone, the view port and the
+   catch bowl are brushed down into the container, and the head is stripped into the waste can. The rest goes on arm
+   2's cabinet.
+2. **The vacuuming** (`atom_vacuum`, with the Nilfisk that `places.VACUUM_C1` already moved to the aisle's dead end).
+   This goes after the clean container is on.
+3. **The atomizing plate's swap** (`atom_plate` with `atom_plate_tools`): the plate's slot, the new plate and the
+   torque tool go on arm 2's cabinet, as PR 318 has them.
+
+Each is a new beat in `video4a_powder.py`, after beat 7's clean container. Audit it on its own with
+`ARM_AUDIT=1 V4A_FROM=7 V4A_NAME=v4a_from7 xvfb-run -a python video4a_powder.py`, then render 4a again. With arm 2 back on
+its charger at the end (`powdercan.A2_WAIT`), video 4b doesn't change.
 
 ## Collision audits of all four videos (2026-12-05)
 
