@@ -1063,8 +1063,11 @@ that tier 1b's replace. Everything keys on that one field:
 
 - `meta5.BASELINE`: the metadata is a preview (unlisted, `notifySubscribers=False`) and carries `baseline`. `meta5.write`
   refuses a final cut, and `upload.py` refuses to publish metadata that has `baseline` set.
-- `cut5.BASELINE`: every encoded frame and every still carries a "BASELINE, NOT RESULTS · tier 1" pill (`cut5.mark`).
-  The contact sheet has a banner row, and `twoyears_script.md` a note at the top.
+- `cut5.BASELINE`: every encoded frame and every still is drawn about 6 % smaller, inside a red border whose top band
+  reads "BASELINE, NOT RESULTS: tier 1's rows (like6.json); tier 1b's replace them" (`cut5.mark`, `cut5._inner`). The
+  band covers none of the picture. A pill drawn on top of it, the first try, hid the replay's "0 of 19 stations" and
+  floor space's step chips. The contact sheet has a banner row, and `twoyears_script.md` a note at the top. A cut on
+  results is drawn full size, with no border.
 - `exp_data` facts `routines.baseline`: the experiment chapter's line "these baseline runs leave it out" requires it,
   so it can't be spoken over tier 1b's rows.
 - The labs chapter and the takeaway (`figs6_labs`) say "from tier 1's baseline, which tier 1b replaces" in the voice
@@ -1096,6 +1099,23 @@ Two fixes the test cut turned up (`16cfac7`):
 - The docked network (`dag_anim.overlay`) was built in 1920 x 1080 pixels at every frame size: at 960 x 540 it was
   twice its size and covered the seed badge, and the chapter's outro put it below the frame. Both now scale with the
   frame; nothing changes at 1920 x 1080.
+
+Five more from building it at 960 x 540 (`fca918c` and after):
+
+- Floor space draws its frames at 1920 x 1080 at any cut size, and the encoder read each one as four 960 x 540
+  frames: 3,600 frames per 30 s piece instead of 900, and the segment ran fast. The cut now fits every segment's
+  frame to its size (`cut5.fit`).
+- Floor space's heading and its first line said "three ways", but it lays out four, as its title and PR 406's own
+  description say. Both say "four ways" now; f1 is recorded again, and its 17 figures still check. PR 406's own
+  branch still says "three ways" and should take the same change.
+- `St.font` already scales by the frame size, so the mark and the contact sheet's words were scaled twice: 6 px at
+  960 x 540. The band now asks for 30 px at 1920 x 1080. The sheet is always 1920 wide, so it divides by `St.S`.
+- The sheet labelled round 6's lab chapter with round 5's cards ("where it doesn't win", "spending"). It now has
+  one frame per part of `figs6_labs`: like for like, the shared stations, money, why each lab idles, and the
+  placeholders.
+- The counters card's money plot kept round 5's tick step, chosen for its $360k limit. With round 6's spending
+  running to $3M it labelled every $100k: thirty labels in a solid column. The step now grows with the axis ($500k
+  here), and round 5's is unchanged.
 
 The experiment chapter's four new parts carry `min_round: 6` in `narration_exp5.json`, so round 5's chapter is
 unchanged. Round 6's voice files are not committed while the rows are a baseline (`.gitignore`): tier 1b changes the

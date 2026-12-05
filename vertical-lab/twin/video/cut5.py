@@ -78,45 +78,53 @@ def _baseline() -> dict | None:
 
 BASELINE = _baseline()
 MARK_TEXT = "BASELINE, NOT RESULTS: tier 1's rows (like6.json); tier 1b's replace them"
-MARK_SHORT = "BASELINE, NOT RESULTS · tier 1"
 
 
-def _mark_layer():
-    """The mark as (rgb, alpha) arrays the size of its box, and the box's top left: a pill at the top centre."""
+def _inner() -> tuple:
+    """(x, y, w, h) of the picture inside a baseline cut's frame: the whole frame otherwise. A baseline cut draws every
+    segment a little smaller, inside a red border whose top band carries the mark, so the mark covers nothing (a pill
+    on top hid the replay's '0 of 19 stations' and floor space's step chips)."""
+    if BASELINE is None:
+        return 0, 0, W, H
+    top, rim = max(18, px(48)), max(4, px(12))
+    h = H - top - rim
+    w = int(round(W * h / H))
+    return (W - w) // 2, top, w, h
+
+
+def _mark_canvas():
+    """The baseline frame with no picture in it, and the picture's box: built once."""
     if "mark" not in _S:
         from PIL import ImageDraw
-        size = max(12, px(26))
-        f = St.font(size, bold=True)
-        tw = int(ImageDraw.Draw(Image.new("RGB", (4, 4))).textlength(MARK_SHORT, font=f))
-        w, h = tw + px(30), int(size * 1.7)
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        x, y, w, h = _inner()
+        im = Image.new("RGB", (W, H), (118, 20, 20))
         d = ImageDraw.Draw(im)
-        d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(150, 24, 24, 235), outline=(251, 179, 21, 255),
-                            width=max(1, px(2)))
-        d.text((w / 2, h / 2), MARK_SHORT, font=f, fill=(255, 255, 255, 255), anchor="mm")
-        a = np.asarray(im, np.float32)
-        _S["mark"] = (a[..., :3], a[..., 3:] / 255.0, ((W - w) // 2, px(3)))
+        lw = max(1, px(2))
+        d.rectangle((x - lw, y - lw, x + w + lw - 1, y + h + lw - 1), outline=(251, 179, 21), width=lw)
+        d.text((W / 2, y / 2), MARK_TEXT, font=St.font(30, bold=True), fill=(255, 255, 255), anchor="mm")
+        _S["mark"] = (np.asarray(im, np.uint8), (x, y, w, h))
     return _S["mark"]
 
 
 def fit(fr: np.ndarray) -> np.ndarray:
-    """A segment's frame at the cut's size: floorspace_cut draws at 1920 x 1080 whatever TWIN_VIDEO_SIZE says, and a
-    frame of the wrong size would be read by the encoder as several frames."""
+    """A segment's frame at the size the cut draws it (the frame, or the picture box of a baseline cut): floorspace_cut
+    draws at 1920 x 1080 whatever TWIN_VIDEO_SIZE says, and a frame of the wrong size would be read by the encoder as
+    several frames."""
     fr = np.asarray(fr)
-    if fr.shape[0] == H and fr.shape[1] == W:
+    _, _, w, h = _inner()
+    if fr.shape[0] == h and fr.shape[1] == w:
         return fr
-    return np.asarray(Image.fromarray(np.ascontiguousarray(fr[..., :3], np.uint8)).resize((W, H), Image.LANCZOS))
+    return np.asarray(Image.fromarray(np.ascontiguousarray(fr[..., :3], np.uint8)).resize((w, h), Image.LANCZOS))
 
 
 def mark(fr: np.ndarray) -> np.ndarray:
-    """Every frame of a cut built on baseline rows says so (the request on PR 512: "baseline, not results")."""
+    """Every frame of a cut built on baseline rows says so (the request on PR 512: "baseline, not results"): the
+    picture, whole, inside the baseline frame. Frames of a cut on results pass through as they are."""
     if BASELINE is None:
         return fr
-    rgb, al, (x, y) = _mark_layer()
-    h, w = al.shape[:2]
-    out = np.array(fr, copy=True)
-    reg = out[y:y + h, x:x + w].astype(np.float32)
-    out[y:y + h, x:x + w] = (reg * (1 - al) + rgb * al).astype(np.uint8)
+    canvas, (x, y, w, h) = _mark_canvas()
+    out = canvas.copy()
+    out[y:y + h, x:x + w] = fit(fr)[..., :3]
     return out
 
 
@@ -854,8 +862,23 @@ def sheet_moments(rec: dict) -> list:
                      ("day.600", "replay: day 600")):
         if key in mk:
             out.append((r0 + mk[key] + 3.0, lab))
-    for fr_, lab in ((0.2, "labs: like for like"), (0.5, "labs: where it doesn't win"), (0.9, "labs: spending")):
-        at("labs", fr_, lab)
+    lab_parts = None
+    if D.ROUND >= 6 and "labs" in seg0:                    # round 6's lab chapter has five parts (figs6_labs)
+        try:
+            from . import figs6_labs as L6
+            lab_parts = L6.timing()["parts"].get("labs") or None
+        except Exception:                                   # noqa: BLE001
+            lab_parts = None
+    if lab_parts:
+        words = {"like": "like for like", "shared": "the shared stations", "money": "money, tracked, not limited",
+                 "idle": "why each lab idles", "later": "placeholders (like6.json)"}
+        ends = [a for _, a in lab_parts[1:]] + [seg0["labs"][1]]
+        for i, ((k, a), b) in enumerate(zip(lab_parts, ends)):
+            a = a if i else 0.0
+            out.append((seg0["labs"][0] + a + 0.7 * (b - a), f"labs: {words.get(k, k)}"))
+    else:
+        for fr_, lab in ((0.2, "labs: like for like"), (0.5, "labs: where it doesn't win"), (0.9, "labs: spending")):
+            at("labs", fr_, lab)
     for fr_, lab in ((0.15, "floor space: conventional"), (0.5, "floor space: vertical"),
                      (0.82, "floor space: four labs side by side")):
         at("floorspace", fr_, lab)
@@ -875,7 +898,7 @@ def sheet(video: Path, dst: Path, rec: dict, cols: int = 5):
     if top:
         d.rectangle((0, 0, cols * tw, top - 4), fill=(150, 24, 24))
         d.text((cols * tw / 2, top / 2 - 2), f"TEST CUT ON {MARK_TEXT}. Not for upload as results.",
-               font=St.font(18, bold=True), fill=(255, 255, 255), anchor="mm")
+               font=St.font(18 / St.S, bold=True), fill=(255, 255, 255), anchor="mm")    # the sheet is 1920 wide
     for i, (t, lab) in enumerate(ms):
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf",
                             f"scale={tw}:{th}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
@@ -883,7 +906,7 @@ def sheet(video: Path, dst: Path, rec: dict, cols: int = 5):
             fr = Image.frombytes("RGB", (tw, th), r.stdout)
             x, y = (i % cols) * tw, top + (i // cols) * (th + 26)
             im.paste(fr, (x, y))
-            d.text((x + 6, y + th + 5), f"{int(t // 60)}:{int(t % 60):02d}  {lab}", font=St.font(14), fill=St.INK)
+            d.text((x + 6, y + th + 5), f"{int(t // 60)}:{int(t % 60):02d}  {lab}", font=St.font(14 / St.S), fill=St.INK)
     im.save(dst)
     return dst
 

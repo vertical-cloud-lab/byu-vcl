@@ -994,9 +994,13 @@ def _plots_card(t: float) -> np.ndarray:
     total = float(n["money"]["total"]) if n["money"].get("total") else float("nan")     # round 6: no limit
     ymax = max(max(p[1] for p in sp_a + sp_c), total if math.isfinite(total) else 0.0)
     step = 100e3 if ymax > 250e3 else 50e3
+    for wider in (250e3, 500e3, 1e6, 2.5e6, 5e6, 1e7):     # round 6 has no limit: spending runs to millions
+        if ymax / step <= 8:
+            break
+        step = wider
     ytop = math.ceil(ymax / step + 0.25) * step
     fx2, fy2 = _plot(d, area2, (0.0, X), (0.0, ytop), xt, [v * step for v in range(0, int(ytop / step) + 1)],
-                     lambda v: "$0" if v == 0 else f"${v / 1e3:.0f}k", c5)
+                     lambda v: "$0" if v == 0 else (f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:.0f}k"), c5)
     if n["money"]["same_in_both_labs"] and math.isfinite(total):
         d.line([(area2[0], fy2(total)), (area2[2], fy2(total))], fill=c5(St.RULE), width=px(1))
         d.text((area2[2] - px(6), fy2(total) - px(8)), f"all the money a lab has for both campaigns: {St.money(total)}",

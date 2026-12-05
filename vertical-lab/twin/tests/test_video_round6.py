@@ -67,14 +67,23 @@ def test_the_baseline_line_needs_the_baseline():
     assert E.CONDITIONS["baseline"](dict(X.load_facts())) == (tier == "1")
 
 
-def test_a_baseline_cut_marks_every_frame():
+def test_a_baseline_cut_marks_every_frame_and_hides_nothing():
+    """Every frame of a cut on tier 1's rows carries the same band, and the picture inside it is whole."""
     import numpy as np
     from twin.video import cut5 as C5
     if C5.BASELINE is None:
         pytest.skip("round 6's rows are not tier 1's baseline")
-    fr = np.zeros((C5.H, C5.W, 3), np.uint8)
-    assert (C5.mark(fr) != 0).any()
-    assert (C5.frame_at(1.0) != C5.mark(np.zeros_like(fr))).any()
+    x, y, w, h = C5._inner()
+    assert y > 0 and 0 < w < C5.W and 0 < h < C5.H
+    band = C5.mark(np.zeros((h, w, 3), np.uint8))
+    assert band[:y].std() > 0                                   # the band has its words on it
+    for t in (1.0, 100.0):
+        fr = C5.frame_at(t)
+        assert fr.shape == (C5.H, C5.W, 3)
+        assert (fr[:y] == band[:y]).all()                       # nothing is drawn over the band
+        assert (fr[y:y + h, x:x + w] != 0).any()                # and the picture is inside it
+    pic = C5.fit(C5.segment("title")["fn"](1.0))
+    assert (C5.mark(pic)[y:y + h, x:x + w] == pic).all()        # the band covers none of the picture
 
 
 def test_the_replay_has_room_after_its_why_day():
