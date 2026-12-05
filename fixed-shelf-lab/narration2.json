@@ -1,86 +1,197 @@
 {
-  "voice": "af_heart",
-  "speed": 1.0,
-  "note": "Second film (make2.py). 'shot' is the segment id in make2.EDIT, 'at' the seconds into that segment; 'say' is what the voice is given where the written form would be misread. Numbers come from safety/numbers.json, bench/price/results.json and bench/campaign/results.json.",
-  "lines": [
-    {"shot": "title2", "at": 0.5,
-     "text": "Fixed shelves for a robot lab: are they safe, and are they worth it?"},
-    {"shot": "r_system", "at": 1.2,
-     "text": "A quick recap. Each system is pallet racking, eight levels tall, with a gantry arm that serves every shelf."},
-    {"shot": "r_load", "at": 0.4,
-     "text": "Instruments ride on pallets: an OT-2, a 3D printer, a balance, and a small arm to tend them.",
-     "say": "Instruments ride on pallets: an O T two, a three D printer, a balance, and a small arm to tend them."},
-    {"shot": "r_deliver", "at": 0.5,
-     "text": "A man-up order picker with clip-on forks lifts each pallet to its level."},
-    {"shot": "r_deliver", "at": 6.4,
-     "text": "That truck is how anything gets on or off the shelves."},
-    {"shot": "r_tech", "at": 0.5,
-     "text": "For maintenance, a person rides the platform up, harnessed, to work on a pallet in place."},
-    {"shot": "r_tech", "at": 7.2,
-     "text": "That's the step to look at closely."},
-    {"shot": "r_amm", "at": 0.5,
-     "text": "When the truck clears the face, the arm drops back down to work."},
-    {"shot": "r_transfer", "at": 0.5,
-     "text": "Between pallets, the gantry carries samples, here a rack of vials from the OT-2 to an electrochemistry station.",
-     "say": "Between pallets, the gantry carries samples, here a rack of vials from the O T two to an electrochemistry station."},
-
-    {"shot": "s_height", "at": 0.8,
-     "text": "First, height. To work on a top-level pallet in place, a person rides the platform nine meters up, about thirty feet."},
-    {"shot": "s_height", "at": 9.0,
-     "text": "Up there the instruments stay plugged in. Mains power is at arm's length, and the place to lock it out is on the pallet itself."},
-    {"shot": "s_height", "at": 15.0,
-     "text": "It's the lineman's problem, without the lineman's gear: no insulated bucket, no approach distance, and the rescue needs the truck itself."},
-    {"shot": "s_height", "at": 22.6,
-     "text": "In a fire or a fall, the way out is the platform's own lowering speed."},
-
-    {"shot": "s_powder", "at": 0.8,
-     "text": "Second, explosions. This pallet handles aluminum alloy powder, a combustible dust."},
-    {"shot": "s_powder", "at": 5.6,
-     "text": "Because the pallet never moves, its exhaust duct can be fixed to the rack."},
-    {"shot": "s_powder", "at": 11.6,
-     "text": "But wet aluminum powder gives off hydrogen. It rises, and the gantry parks right where it collects."},
-    {"shot": "s_powder", "at": 19.4,
-     "text": "A standard truck isn't rated for a classified area, and the printers have hot beds and nozzles."},
-
-    {"shot": "s_robots", "at": 1.0,
-     "text": "Third, the arm works overhead. Anything it drops falls to the floor, so its keep-out zone moves with it."},
-    {"shot": "s_robots", "at": 9.0,
-     "text": "A floor scanner stops people at its edge. And with the truck in the aisle, a safety controller locks the gantry out."},
-
-    {"shot": "s_retrieve", "at": 0.8,
-     "text": "The fix for most of this: don't send people up. Bring the pallet down instead."},
-    {"shot": "s_retrieve", "at": 7.0,
-     "text": "The truck lowers it to a bench on the floor, the way a VLM delivers a tray.",
-     "say": "The truck lowers it to a bench on the floor, the way a V L M delivers a tray."},
-    {"shot": "s_floor", "at": 0.6,
-     "text": "At the bench, nobody needs a harness, nothing live is overhead, and the gantry keeps working above."},
-    {"shot": "s_floor", "at": 7.3,
-     "text": "In transit, the pallet is unplugged, just like a VLM tray.",
-     "say": "In transit, the pallet is unplugged, just like a V L M tray."},
-
-    {"shot": "c_price", "at": 0.6,
-     "text": "Now the benchmarks. Over ten years, with capital, upkeep and floor space, one lab of fixed shelves costs more than the VLM lab.",
-     "say": "Now the benchmarks. Over ten years, with capital, upkeep and floor space, one lab of fixed shelves costs more than the V L M lab."},
-    {"shot": "c_price", "at": 10.6,
-     "text": "At four labs' scale, B3 roughly ties eight Shuttles, but only before the safety staff time, over a hundred thousand dollars a year.",
-     "say": "At four labs' scale, B three roughly ties eight Shuttles, but only before the safety staff time, over a hundred thousand dollars a year."},
-    {"shot": "c_install", "at": 0.6,
-     "text": "Installation is harder still. Every fixed layout needs about forty-five feet to the roof, sealed seismic calculations, a high-piled storage permit, and a floor ground flat for the narrow aisle."},
-
-    {"shot": "c_campaign", "at": 0.6,
-     "text": "CAMPAIGN_1"},
-    {"shot": "c_campaign", "at": 14.0,
-     "text": "CAMPAIGN_2"},
-
-    {"shot": "versus", "at": 0.8,
-     "text": "Side by side, the difference is plain. A VLM brings every tray down to a person at a waist-high opening.",
-     "say": "Side by side, the difference is plain. A V L M brings every tray down to a person at a waist-high opening."},
-    {"shot": "versus", "at": 8.8,
-     "text": "Fixed shelves either send a person up, or need the truck to bring the pallet down."},
-
-    {"shot": "c_verdict", "at": 0.6,
-     "text": "VERDICT_1"},
-    {"shot": "outro2", "at": 0.5,
-     "text": "OUTRO_1"}
-  ]
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "Second film (make2.py). 'shot' is the segment id in make2.EDIT, 'at' the seconds into that segment; 'say' is what the voice is given where the written form would be misread. Numbers come from safety/numbers.json, bench/price/results.json and bench/campaign/results.json.",
+ "lines": [
+  {
+   "shot": "title2",
+   "at": 0.5,
+   "text": "Fixed shelves for a robot lab: are they safe, and are they worth it?"
+  },
+  {
+   "shot": "r_system",
+   "at": 1.2,
+   "text": "A quick recap. Each system is pallet racking, eight levels tall, with a gantry arm that serves every shelf."
+  },
+  {
+   "shot": "r_load",
+   "at": 0.4,
+   "text": "Instruments ride on pallets: an OT-2, a 3D printer, a balance, and a small arm to tend them.",
+   "say": "Instruments ride on pallets: an O T two, a three D printer, a balance, and a small arm to tend them."
+  },
+  {
+   "shot": "r_deliver",
+   "at": 0.5,
+   "text": "A man-up order picker with clip-on forks lifts each pallet to its level."
+  },
+  {
+   "shot": "r_deliver",
+   "at": 6.4,
+   "text": "That truck is how anything gets on or off the shelves."
+  },
+  {
+   "shot": "r_tech",
+   "at": 0.5,
+   "text": "For maintenance, the forks come off, and a harnessed person rides up to work on a pallet in place."
+  },
+  {
+   "shot": "r_tech",
+   "at": 6.9,
+   "text": "Crown says its forks aren't designed to come off."
+  },
+  {
+   "shot": "r_amm",
+   "at": 0.5,
+   "text": "When the truck clears the face, the arm drops back down to work."
+  },
+  {
+   "shot": "r_transfer",
+   "at": 0.5,
+   "text": "Between pallets, the gantry carries samples, here a rack of vials from the OT-2 to an electrochemistry station.",
+   "say": "Between pallets, the gantry carries samples, here a rack of vials from the O T two to an electrochemistry station."
+  },
+  {
+   "shot": "s_height",
+   "at": 0.8,
+   "text": "First, height. To work on a top-level pallet in place, a person rides the platform nine meters up, about thirty feet."
+  },
+  {
+   "shot": "s_height",
+   "at": 8.9,
+   "text": "Up there, the instruments stay plugged in, and the box that switches them off is out of reach."
+  },
+  {
+   "shot": "s_height",
+   "at": 15.0,
+   "text": "Line crews know this problem. Their rules bring a second trained person, a drilled rescue, and first aid within four minutes."
+  },
+  {
+   "shot": "s_height",
+   "at": 23.0,
+   "text": "Getting down takes about twenty seconds, if the truck still works."
+  },
+  {
+   "shot": "s_height",
+   "at": 27.0,
+   "text": "If not, someone below opens a hand valve."
+  },
+  {
+   "shot": "s_powder",
+   "at": 0.8,
+   "text": "Second, explosions. This pallet handles aluminum alloy powder, a combustible dust."
+  },
+  {
+   "shot": "s_powder",
+   "at": 6.6,
+   "text": "Because the pallet never moves, its exhaust duct can be fixed to the rack."
+  },
+  {
+   "shot": "s_powder",
+   "at": 11.6,
+   "text": "But wet aluminum powder gives off hydrogen. It rises, and the gantry parks right where it collects."
+  },
+  {
+   "shot": "s_powder",
+   "at": 19.4,
+   "text": "The standard truck may not enter a classified area, so powder work belongs on the floor."
+  },
+  {
+   "shot": "s_robots",
+   "at": 1.0,
+   "text": "Third, the arm works overhead. Anything it drops falls to the floor, so its keep-out zone moves with it."
+  },
+  {
+   "shot": "s_robots",
+   "at": 9.0,
+   "text": "A floor scanner stops people at its edge. And with the truck in the aisle, a safety controller locks the gantry out."
+  },
+  {
+   "shot": "s_retrieve",
+   "at": 0.8,
+   "text": "The fix for most of this: don't send people up. Bring the pallet down instead."
+  },
+  {
+   "shot": "s_retrieve",
+   "at": 7.0,
+   "text": "The truck lowers it to a bench on the floor, the way a VLM delivers a tray.",
+   "say": "The truck lowers it to a bench on the floor, the way a V L M delivers a tray."
+  },
+  {
+   "shot": "s_floor",
+   "at": 0.6,
+   "text": "At the bench, nobody needs a harness, nothing live is overhead, and the gantry keeps working above."
+  },
+  {
+   "shot": "s_floor",
+   "at": 7.3,
+   "text": "In transit, the pallet is unplugged, just like a VLM tray.",
+   "say": "In transit, the pallet is unplugged, just like a V L M tray."
+  },
+  {
+   "shot": "c_price",
+   "at": 0.6,
+   "text": "Now the benchmarks. Over ten years, with capital, upkeep and floor space, one lab of fixed shelves costs more than the VLM lab.",
+   "say": "Now the benchmarks. Over ten years, with capital, upkeep and floor space, one lab of fixed shelves costs more than the V L M lab."
+  },
+  {
+   "shot": "c_price",
+   "at": 10.6,
+   "text": "At four labs' scale, B3 roughly ties eight Shuttles, but only before the safety staff time, over a hundred thousand dollars a year.",
+   "say": "At four labs' scale, B three roughly ties eight Shuttles, but only before the safety staff time, over a hundred thousand dollars a year."
+  },
+  {
+   "shot": "c_install",
+   "at": 0.6,
+   "text": "Installation is harder still. Every fixed layout needs about forty-five feet to the roof, sealed seismic calculations, a high-piled storage permit, and a floor ground flat for the narrow aisle."
+  },
+  {
+   "shot": "c_campaign",
+   "at": 0.6,
+   "text": "Then two simulated years. Replayed through every layout, with outside users, the twin's campaigns keep their pace."
+  },
+  {
+   "shot": "c_campaign",
+   "at": 8.2,
+   "text": "Pallets never move, so instruments stop waiting on each other: fixed shelves serve outside jobs like flat benches, and faster than the VLM.",
+   "say": "Pallets never move, so instruments stop waiting on each other: fixed shelves serve outside jobs like flat benches, and faster than the V L M."
+  },
+  {
+   "shot": "c_campaign",
+   "at": 17.5,
+   "text": "But B3's one portal for two labs is busy four-fifths of the time, and when the arm must stay for each step, it falls behind.",
+   "say": "But B three's one portal for two labs is busy four-fifths of the time, and when the arm must stay for each step, it falls behind."
+  },
+  {
+   "shot": "c_campaign",
+   "at": 25.6,
+   "text": "And with today's instruments on low shelves, a technician works above four feet about twenty-five hours a year."
+  },
+  {
+   "shot": "versus",
+   "at": 1.1,
+   "text": "Side by side, the difference is plain. A VLM brings every tray down to a person at a waist-high opening.",
+   "say": "Side by side, the difference is plain. A V L M brings every tray down to a person at a waist-high opening."
+  },
+  {
+   "shot": "versus",
+   "at": 8.8,
+   "text": "Fixed shelves either send a person up, or need the truck to bring the pallet down."
+  },
+  {
+   "shot": "c_verdict",
+   "at": 0.6,
+   "text": "So, for one lab, fixed shelves cost more and are much harder to install. They remove some of the VLM's hazards, but trade them for work at height.",
+   "say": "So, for one lab, fixed shelves cost more and are much harder to install. They remove some of the V L M's hazards, but trade them for work at height."
+  },
+  {
+   "shot": "c_verdict",
+   "at": 10.8,
+   "text": "If they're pursued, bring the pallets down to a floor bay."
+  },
+  {
+   "shot": "outro2",
+   "at": 0.5,
+   "text": "Everything here is a design study, with its sources in the repository."
+  }
+ ]
 }

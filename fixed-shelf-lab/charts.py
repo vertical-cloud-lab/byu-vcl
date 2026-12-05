@@ -265,16 +265,13 @@ class Install(Chart):
 
 # ---------------------------------------------------------------- 3 the two-year campaigns
 class Campaign(Chart):
-    dur = 28.0
+    dur = 32.0
 
     def __init__(self):
         self.d = load("bench/campaign/results.json", {})
 
     def draw(self, fig, t):
-        header(fig, "Benchmark · 3 of 3", "Two simulated years, replayed through each layout",
-               "The digital twin's round-5 campaigns (PR #405) through PR #410's queue model, with outside users",
-               fade(t, 0.0, 99, 0.5))
-        from charts_campaign import draw_campaign  # written once the replay's results are in
+        from charts_campaign import draw_campaign  # the header, three small multiples and the takeaway
         draw_campaign(fig, t, self.d)
 
 
