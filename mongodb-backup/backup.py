@@ -10,11 +10,14 @@ Subcommands (all print statuses and counts only, never a URI or token):
   fetch       Download the newest published version of the Zenodo record to --out.
   diff        Compare --cur with --prev: write the new/changed documents and a summary
               to --review, and say whether anything changed.
+  profile     Describe every collection in --snapshot (field names, counts, date range)
+              for the review session, which writes the record's description from it.
   scan        Deterministic check of the new/changed documents for things that should
               never be public (credentials, tokens, IP addresses, non-noreply e-mails).
   verify      Load the snapshot into a MongoDB (a throwaway one in CI) and compare counts.
-  publish     Upload the snapshot as a new version. Publishes only with --publish;
-              otherwise leaves an unpublished draft and prints its link.
+  publish     Upload the snapshot as a new version, with a description of what the
+              record holds now and a changelog carried forward from earlier versions.
+              Publishes only with --publish; otherwise leaves an unpublished draft.
   restore     Load a published version (newest, or --version-doi) into --uri.
 
 Environment:
@@ -26,9 +29,12 @@ Environment:
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
 import gzip
 import hashlib
+import html
+import html.parser
 import json
 import os
 import pathlib
@@ -229,9 +235,72 @@ def cmd_diff(a) -> None:
         lines.append("| (no changes) | | | | |")
     (review / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+    # What publish needs from the previous version to carry its changelog forward.
+    (review / "previous").mkdir(exist_ok=True)
+    for name in ("CHANGELOG.json", "manifest.json", "zenodo.json"):
+        if (prev / name).exists():
+            (review / "previous" / name).write_bytes((prev / name).read_bytes())
+    if a.force and not changed_any:
+        print("nothing changed, but --force: making a new version anyway")
+        changed_any = True
     if a.github_output:
         with open(a.github_output, "a") as fh:
             fh.write(f"changed={'true' if changed_any else 'false'}\n")
+
+
+# --------------------------------------------------------------------------- profile
+
+def _ms(v) -> int | None:
+    """Milliseconds since the epoch from a canonical-JSON date, else None."""
+    if isinstance(v, dict) and "$date" in v:
+        d = v["$date"]
+        try:
+            if isinstance(d, dict):
+                return int(d["$numberLong"])
+            if isinstance(d, str):
+                return int(dt.datetime.fromisoformat(d.replace("Z", "+00:00")).timestamp() * 1000)
+        except (KeyError, ValueError):
+            return None
+    return None
+
+
+def _iso(ms: int | None) -> str | None:
+    return None if ms is None else dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).date().isoformat()
+
+
+def cmd_profile(a) -> None:
+    """Field names, counts and date ranges per collection: what the description is written from.
+
+    Only structure goes in, never field values, so the session can describe the record
+    without reading tens of MB of documents.
+    """
+    snap, review = pathlib.Path(a.snapshot), pathlib.Path(a.review)
+    review.mkdir(parents=True, exist_ok=True)
+    m = load_manifest(snap)
+    out = {"taken_at": m.get("taken_at"), "collections": []}
+    for fname, info in sorted(m["files"].items()):
+        fields = collections.Counter()
+        lo = hi = None
+        for line in read_jsonl(snap / fname):
+            doc = json.loads(line)
+            stamps = [_ms(v) for v in doc.values()]
+            oid = doc.get("_id")
+            if isinstance(oid, dict) and isinstance(oid.get("$oid"), str) and len(oid["$oid"]) == 24:
+                stamps.append(int(oid["$oid"][:8], 16) * 1000)  # ObjectIds carry their creation time
+            for s in stamps:
+                if s is not None and s > 0:
+                    lo = s if lo is None else min(lo, s)
+                    hi = s if hi is None else max(hi, s)
+            fields.update(doc.keys())
+        out["collections"].append({
+            "file": fname, "source": info["source"], "database": info["database"],
+            "collection": info["collection"], "documents": info["documents"],
+            "compressed_bytes": info["bytes"],
+            "top_level_fields": dict(fields.most_common(40)),
+            "dates": {"earliest": _iso(lo), "latest": _iso(hi)} if lo else None,
+        })
+    (review / "profile.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(f"profiled {len(out['collections'])} collections")
 
 
 # --------------------------------------------------------------------------- scan
@@ -362,34 +431,204 @@ def cmd_restore(a) -> None:
 
 # --------------------------------------------------------------------------- publish
 
+GITHUB = "https://github.com/vertical-cloud-lab/byu-vcl"
+DEFAULT_OVERVIEW = (
+    "<p>Weekly full snapshots of the MongoDB databases of the Vertical Cloud Lab at Brigham Young "
+    "University: lab supplies, the atomizer inventory, sensor readings, and the powder doser's runs "
+    "and parts inventory. The list below gives every collection in this version.</p>")
+ALLOWED_TAGS = {"p", "br", "strong", "em", "code", "ul", "ol", "li", "a", "h3", "h4"}
+ALLOWED_LINKS = re.compile(r"^https://(github\.com/vertical-cloud-lab/|(sandbox\.)?zenodo\.org/|doi\.org/)")
+CHANGELOG_SHOWN = 26
+
+
+class _Sanitizer(html.parser.HTMLParser):
+    """Keeps a small set of tags, and links only to the lab's GitHub, Zenodo and doi.org."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.text, self.skip, self.open_a = [], [], 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        elif tag == "a":
+            href = dict(attrs).get("href") or ""
+            self.text.append(href)
+            ok = bool(ALLOWED_LINKS.match(href)) and '"' not in href
+            self.open_a.append(ok)
+            if ok:
+                self.out.append(f'<a href="{html.escape(href)}">')
+        elif tag in ALLOWED_TAGS:
+            self.out.append(f"<{tag}>")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+        elif tag == "a":
+            if self.open_a and self.open_a.pop():
+                self.out.append("</a>")
+        elif tag in ALLOWED_TAGS and tag != "br":
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(html.escape(data, quote=False))
+            self.text.append(data)
+
+
+def _flags(text: str) -> list[str]:
+    """What the scan patterns find in text the session wrote (kinds only, never values)."""
+    kinds = []
+    for kind, rx in SCAN.items():
+        for m in rx.finditer(text):
+            s = m.group(0)
+            if (kind == "e-mail address" and NOREPLY.search(s)) or (kind == "IPv4 address" and IP_ALLOW.match(s)):
+                continue
+            kinds.append(kind)
+    return kinds
+
+
+def clean_overview(raw) -> str | None:
+    if not isinstance(raw, str) or not raw.strip() or len(raw) > 20000:
+        return None
+    s = _Sanitizer()
+    s.feed(raw)
+    s.close()
+    flagged = _flags(" ".join(s.text))
+    if flagged:
+        print(f"the session's overview tripped the scan ({', '.join(sorted(set(flagged)))}); using the default")
+        return None
+    return "".join(s.out).strip() or None
+
+
+def clean_entry(raw) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    s = " ".join(raw.split())
+    if s and _flags(s):
+        print("the session's changelog entry tripped the scan; using the counts instead")
+        return None
+    return s if s and len(s) <= 600 else None
+
+
+def _counts_entry(summary_md: str) -> str:
+    new = mod = rem = 0
+    for row in summary_md.splitlines():
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) >= 4 and cells[0].startswith("`"):
+            try:
+                new, mod, rem = new + int(cells[1]), mod + int(cells[2]), rem + int(cells[3])
+            except ValueError:
+                pass
+    if not (new or mod or rem):
+        return "No documents changed since the previous version."
+    return f"{new:,} documents added, {mod:,} modified and {rem:,} removed since the previous version."
+
+
+def build_changelog(prev: pathlib.Path | None, version: str, entry: str) -> list[dict]:
+    log = []
+    if prev and (prev / "CHANGELOG.json").exists():
+        try:
+            log = [e for e in json.loads((prev / "CHANGELOG.json").read_text(encoding="utf-8"))
+                   if isinstance(e, dict) and isinstance(e.get("version"), str) and isinstance(e.get("text"), str)]
+        except ValueError:
+            log = []
+    elif prev and (prev / "zenodo.json").exists():
+        # The previous version predates the changelog: start the changelog with it.
+        info = json.loads((prev / "zenodo.json").read_text(encoding="utf-8"))
+        pm = load_manifest(prev)
+        n = sum(f["documents"] for f in pm["files"].values())
+        if info.get("version"):
+            log = [{"version": info["version"],
+                    "text": f"First version: {len(pm['files'])} collections, {n:,} documents."}]
+    return [{"version": version, "text": entry}] + log
+
+
+def build_description(m: dict, overview: str, log: list[dict], run_url: str) -> str:
+    total = sum(f["documents"] for f in m["files"].values())
+    rows = "".join(
+        f"<li><code>{html.escape(f['source'])}</code> / <code>{html.escape(f['database'])}</code> / "
+        f"<code>{html.escape(f['collection'])}</code>: {f['documents']:,} documents</li>"
+        for _, f in sorted(m["files"].items()))
+    parts = [
+        overview,
+        f"<h3>In this version</h3><p>{len(m['files'])} collections, {total:,} documents, taken "
+        f"{html.escape(str(m.get('taken_at')))}, each listed as source cluster / database / collection:</p>"
+        f"<ul>{rows}</ul>",
+        "<h3>Files and restoring</h3><p>Each collection is one gzipped JSON-lines file named "
+        "<code>source__database__collection.jsonl.gz</code>, in MongoDB canonical Extended JSON sorted by "
+        "<code>_id</code>. <code>manifest.json</code> gives every file's document count and the sha256 of its "
+        "uncompressed content. <code>CHANGES.md</code> counts the documents added, modified and removed since "
+        "the previous version, and <code>CHANGELOG.json</code> holds the full changelog. Every version is a "
+        "complete snapshot, so the newest one alone restores everything. To load one into MongoDB, use "
+        f"<code>mongodb-backup/backup.py restore</code> in <a href=\"{GITHUB}\">vertical-cloud-lab/byu-vcl</a>.</p>",
+        "<h3>Changelog</h3><ul>" + "".join(
+            f"<li><strong>{html.escape(e['version'])}</strong>: {html.escape(e['text'])}</li>"
+            for e in log[:CHANGELOG_SHOWN]) + "</ul>"
+        + ("<p>Older entries are in <code>CHANGELOG.json</code>.</p>" if len(log) > CHANGELOG_SHOWN else ""),
+    ]
+    if run_url:
+        parts.append(f"<p>Made by <a href=\"{html.escape(run_url)}\">this workflow run</a>.</p>")
+    return "".join(parts)
+
+
+def next_version(prev: pathlib.Path | None, today: str) -> str:
+    """Today's date, or today.N when a version was already published today."""
+    if not (prev and (prev / "zenodo.json").exists()):
+        return today
+    pv = str(json.loads((prev / "zenodo.json").read_text(encoding="utf-8")).get("version") or "")
+    if pv == today:
+        return f"{today}.2"
+    if pv.startswith(today + ".") and pv[len(today) + 1:].isdigit():
+        return f"{today}.{int(pv[len(today) + 1:]) + 1}"
+    return today
+
+
 def cmd_publish(a) -> None:
     snap = pathlib.Path(a.snapshot)
     m = load_manifest(snap)
     names = ["manifest.json"] + sorted(m["files"])
     extra = [pathlib.Path(p) for p in a.attach or []]
-    _, call = zenodo()
+    call = None if a.no_upload else zenodo()[1]
     today = dt.date.today().isoformat()
-    total = sum(f["documents"] for f in m["files"].values())
-    run_url = a.run_url or ""
-    description = (
-        "<p>Weekly full snapshot of the Vertical Cloud Lab's MongoDB databases (BYU): lab supplies, "
-        "the atomizer inventory, color-sensor readings, and the powder doser's runs and parts inventory.</p>"
-        "<p>Each collection is one gzipped JSON-lines file in MongoDB canonical Extended JSON, sorted by "
-        "<code>_id</code>. <code>manifest.json</code> lists every file with its document count and the "
-        "sha256 of its uncompressed content. <code>CHANGES.md</code> lists what changed since the previous "
-        "version. Restore with <code>mongodb-backup/backup.py restore</code> in "
-        "<a href=\"https://github.com/vertical-cloud-lab/byu-vcl\">vertical-cloud-lab/byu-vcl</a>.</p>"
-        f"<p>This version: {len(m['files'])} collections, {total} documents, taken {m.get('taken_at')}."
-        + (f" Made by <a href=\"{run_url}\">this workflow run</a>." if run_url else "") + "</p>")
+    prev = pathlib.Path(a.previous) if a.previous else None
+    version = next_version(prev, today)
+
+    # The review session writes the overview and this version's changelog entry; everything
+    # factual (collection list, counts, format) is generated here, and the session's text is
+    # filtered and scanned before it goes anywhere.
+    written = {}
+    if a.description_json and pathlib.Path(a.description_json).exists():
+        try:
+            written = json.loads(pathlib.Path(a.description_json).read_text(encoding="utf-8"))
+        except ValueError:
+            print("the session's description.json is not valid JSON; using the defaults")
+        if not isinstance(written, dict):
+            written = {}
+    else:
+        print("no description.json from the session; using the defaults")
+    overview = clean_overview(written.get("overview_html")) or DEFAULT_OVERVIEW
+    summary_md = pathlib.Path(a.summary).read_text(encoding="utf-8") if a.summary else ""
+    entry = clean_entry(written.get("changelog_entry")) or _counts_entry(summary_md)
+    log = build_changelog(prev, version, entry)
+    changelog_path = snap.parent / "CHANGELOG.json"
+    changelog_path.write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
+    extra.append(changelog_path)
+    description = build_description(m, overview, log, a.run_url or "")
+    if a.description_out:
+        pathlib.Path(a.description_out).write_text(description, encoding="utf-8")
     metadata = {"metadata": {
         "title": TITLE, "upload_type": "dataset", "description": description,
         "creators": [{"name": "Vertical Cloud Lab, Brigham Young University"}],
         "access_right": "open", "license": "cc-by-4.0",
-        "version": today, "publication_date": today,
+        "version": version, "publication_date": today,
         "keywords": ["MongoDB", "backup", "laboratory automation", "self-driving laboratory"],
-        "related_identifiers": [{"identifier": "https://github.com/vertical-cloud-lab/byu-vcl",
+        "related_identifiers": [{"identifier": GITHUB,
                                  "relation": "isSupplementTo", "resource_type": "software"}],
     }}
+    if a.no_upload:
+        print(f"--no-upload: version {version}, description {len(description)} characters")
+        return
 
     dep = latest_deposition(call)
     # A draft left unpublished by an earlier flagged run is reused, not stacked.
@@ -420,7 +659,7 @@ def cmd_publish(a) -> None:
         pub = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish").json()
         result.update(published=True, doi=pub.get("doi"), conceptdoi=pub.get("conceptdoi"),
                       record_url=pub.get("links", {}).get("record_html") or pub.get("links", {}).get("html"))
-        print(f"published version {today}: DOI {pub.get('doi')} (concept DOI {pub.get('conceptdoi')})")
+        print(f"published version {version}: DOI {pub.get('doi')} (concept DOI {pub.get('conceptdoi')})")
     else:
         print(f"left an UNPUBLISHED draft: {html}")
     if a.result:
@@ -437,7 +676,10 @@ def main() -> None:
     s = sub.add_parser("diff")
     s.add_argument("--cur", required=True); s.add_argument("--prev", required=True)
     s.add_argument("--review", required=True); s.add_argument("--github-output")
+    s.add_argument("--force", action="store_true", help="report a change even if there is none")
     s.set_defaults(f=cmd_diff)
+    s = sub.add_parser("profile"); s.add_argument("--snapshot", required=True)
+    s.add_argument("--review", required=True); s.set_defaults(f=cmd_profile)
     s = sub.add_parser("scan"); s.add_argument("--review", required=True); s.add_argument("--github-output")
     s.set_defaults(f=cmd_scan)
     s = sub.add_parser("verify"); s.add_argument("--snapshot", required=True)
@@ -445,6 +687,11 @@ def main() -> None:
     s = sub.add_parser("publish"); s.add_argument("--snapshot", required=True)
     s.add_argument("--attach", nargs="*", help="extra files for the version, e.g. CHANGES.md")
     s.add_argument("--publish", action="store_true", help="publish; without it, leave a draft")
+    s.add_argument("--previous", help="previous/ from diff: the last version's CHANGELOG.json, manifest, info")
+    s.add_argument("--description-json", help="the review session's description.json")
+    s.add_argument("--summary", help="summary.md from diff, for the fallback changelog entry")
+    s.add_argument("--description-out", help="also write the description HTML here")
+    s.add_argument("--no-upload", action="store_true", help="build the description only (for testing)")
     s.add_argument("--run-url"); s.add_argument("--result"); s.set_defaults(f=cmd_publish)
     s = sub.add_parser("restore", help="download a published version, optionally load it into --uri")
     s.add_argument("--concept", help="concept record id (newest version)")
