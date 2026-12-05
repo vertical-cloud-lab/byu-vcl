@@ -514,12 +514,31 @@ class Load:
         kids = [g for g, p in sc.parent.items() if p == tg]
         self.names = {g: self._names(g) for g in kids}
         self.kids = [g for g in kids if self.names[g]]
-        self.kids.sort(key=lambda g: (g.startswith(("ups", "plate", "cam")) or "ups" in g or "cam" in g,
-                                      float(sc.gmat[g][0, 3])))
+        # Round 10: loaded from the back, each piece then in front of every one already on, so that none slides
+        # through another. Until round 9 they came on from the left, the UPS and the camera posts last: tray A's UPS
+        # then slid through the OT-2 in front of it, and the doser through the charge rack (#318's movers check,
+        # collide.Movers, which round 9's audit didn't have).
+        back = {g: self._back(g, tg) for g in self.kids}
+        self.kids.sort(key=lambda g: -back[g])
         self.base = {g: sc.gmat[g].copy() for g in self.kids}
         self.a0 = {n: sc.alpha[n] for g in self.kids for n in self.names[g]}
         for n in self.a0:
             sc.alpha[n] = 0.0
+
+    def _back(self, g, tg):
+        """Group g's back edge on its tray, where it rests: the largest y of its meshes in the tray's frame (each piece
+        comes on along the tray's +y)."""
+        sc = self.sc
+        Ti = np.linalg.inv(sc.world(tg))
+        y = -np.inf
+        for n in self.names[g]:
+            pd = sc.actors[n].GetMapper().GetInput()
+            if pd is None or pd.GetPoints() is None or not pd.GetNumberOfPoints():
+                continue
+            p = np.asarray(pd.GetPoints().GetData())
+            M = Ti @ sc.world(sc.group_of[n])
+            y = max(y, float((p @ M[1, :3] + M[1, 3]).max()))
+        return y
 
     def _names(self, g):
         sc = self.sc
@@ -1578,7 +1597,11 @@ def movie():
     def at_B():
         yield from call(lambda: (phase("The arm stands an empty charge cup in a holder on its cup fork: its gripper "
                                        "can't reach into the doser."), labels(lbl_arm, lbl_B, lbl_rack, lbl_fork)))
-        yield from pick(rb, A.down(p_rack, spin=0.0), A.down(p_rack + (0, 0, 110), spin=0.0), cg, GRIP_CUP, OPEN_CUP)
+        # round 10: the fingers close across the rack's row (animate.down's default), clear of the plugs behind it;
+        # along the row (round 9's spin 0), the open fingertips stood 3-6 mm into the cups either side, 40 mm apart
+        # (#318's audit, contact with what isn't being picked up, at any depth)
+        yield from pick(rb, A.down(p_rack, spin=90.0), A.down(p_rack + (0, 0, 110), spin=90.0), cg, GRIP_CUP,
+                        OPEN_CUP)
         yield from place(rb, A.down(p_hand, spin=180.0), A.down(p_hand + (0, 0, 120), spin=180.0), HG,
                          OPEN_CUP)
         sc.gmat[cg] = np.eye(4)        # the cup square on the holder's floor (it is whole: its turn doesn't show)
