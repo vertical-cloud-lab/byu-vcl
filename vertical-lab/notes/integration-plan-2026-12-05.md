@@ -124,7 +124,7 @@ Both pings were bare, so both runs are on Opus.
 | [405](https://github.com/vertical-cloud-lab/byu-vcl/pull/405) | `claude/twin-round5-20261127` @ `4bb91b1`, base: 3b | Round 5: 488 rows, six slices folded | open; done |
 | [426](https://github.com/vertical-cloud-lab/byu-vcl/pull/426) | `claude/twin-video4` @ `ad7de98` (draft), base: round 5 | First attempt at issue 425; the round switch | open; already inside PR 428's branch |
 | [427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427) | `claude/twin-round6` @ `2f9ba85`, base: round 5 | Round 6: the engine (money tracked, used market, crucible pools, HPC at 64x, checkpoints), the 1,392-run grid, **tier 1's 192 rows** | open; **rows on the branch, in nothing else**; PR body stale ("no grid row has been made") |
-| [428](https://github.com/vertical-cloud-lab/byu-vcl/pull/428) | `claude/retry-issue-425-20261127-1833` @ `9d0e75e`, base: round 5 | The two-year cut. Video Ty6njW-GF74 (unlisted, 19:54): **the newest twin video** | open; not on round 6 |
+| [428](https://github.com/vertical-cloud-lab/byu-vcl/pull/428) | `claude/retry-issue-425-20261127-1833` @ `9d0e75e`, base: round 5 | The two-year cut. Video Ty6njW-GF74 (unlisted, 19:55): **the newest twin video** | open; not on round 6 |
 | [429](https://github.com/vertical-cloud-lab/byu-vcl/pull/429) | `claude/twin-used-market` @ `38daa3b`, base: round 5 | Used-market survey (issue 424): 1,072 fitting listings from 14 sites | open; already inside round 6's branch |
 | [424](https://github.com/vertical-cloud-lab/byu-vcl/issues/424) | issue | Used listings | partly: eBay refused the runner (HTTP 403), three more sites challenged it, no sold prices |
 | [425](https://github.com/vertical-cloud-lab/byu-vcl/issues/425) | issue | The video | preview done; round-6 re-cut in flight |
@@ -1037,5 +1037,537 @@ the four DAL videos in the list are public today, so hiding them will break any 
   of the transcript and out of this plan.
 - **Not read in full:** PR 318's thread before 11-26, the ledger row by row, DAL 133's 52 comments, DAL 319, PR
   441's and issue 505's comments, and the 115 private uploads (not listed here on purpose).
-- **The six audit passes' working notes** stay on this runner and vanish with it: the only push allowed was this
-  file. What they found is condensed into the tables above.
+- **The six audit passes' working notes** would vanish with this runner, since the only push allowed was this file.
+  Their tables are in the appendix, condensed; they were spot-checked, not re-derived.
+
+---
+
+## Appendix. The audit passes' notes, condensed
+
+Kept here because nothing else from this run could be pushed and the runner's files vanish with it. Each part is one
+read-only pass over the threads and branch heads it names, made 2026-12-05 between 17:00 and 17:15 UTC. `#N` is a PR
+or issue of the repository the part is about. Statuses of YouTube videos in these notes are what the threads record;
+section 8 has what the API reports. Where a figure here differs from the main text, the main text has the later
+check. Student names and seat names are left out.
+
+### A. The vertical lab
+
+Parent read at `cf85d25`. "Behind" counts commits on the parent that the head lacks.
+
+
+#### The stacked PRs
+
+| PR | State | Head @ sha (last commit) | Behind / merge test | Produced | In round 19's long-form? | In the parent's docs? | Sterling comments left unanswered; errored runs | To finish |
+|---|---|---|---|---|---|---|---|---|
+| **#320** | open, draft | `claude/issue-303-r5-cutaways` @ `23e6c90` (2026-11-04) | 1121 behind, 38 ahead. Conflicts in 14 files (README, `line.py`, `setup_lab.py`, `tour.py`, `out/youtube.json`/`.md`, the line and set-up renders) | Cutaway clips of round 2's equipment (OT-2, H2D, A1 mini, CubXL liquid handling, multi-doser; `instruments_round2.py`), tray D's OpenFlexure array in the line scene, trays G-I in a one-Shuttle set-up, 8 unlisted uploads | No. `R2 = "5a39245"` is still defined (`longform.py:106`) but no part uses it; `out/longform.json` has no clip from a pinned commit | README:2372-2373 (nothing newer than the pin; its G-I set-up replaced by round 7's two Shuttles) and README:2701 (its cutaways replaced by tray A's corrosion station). Tray D's array is on the parent (`line.py:45`). `instruments_round2.py` and its five clips are absent. PR body lists it as open | None. Its one comment (https://github.com/vertical-cloud-lab/byu-vcl/pull/320#issuecomment-6624739003, 2026-11-04) was answered by https://github.com/vertical-cloud-lab/byu-vcl/pull/320#issuecomment-6624745856. That reply's own leftovers: `services.TRAY_ITEMS["D"]`, no cameras on G-I, 4 superseded uploads still up | Close as superseded: the parent replaced its scenes and the shared files diverged by 1,100 commits. The H2D, A1 mini and multi-doser cutaways would have to be redone on today's `tour.py` if still wanted |
+| **#321** | open, draft | `claude/issue-303-r5-fixes` @ `a34367a` (2026-11-04) | 1110 behind, 12 ahead. Conflicts in 35 files | Round 4's review fixes: MiR250 ramps at 0.3 m/s², `audit_mir.py`, `audit_baycam.py`, the 68SC-2 bar at 3 x 1 mm, tour hooks, a scannable QR on the packaging label, three published figures | Not as clips (`FIXES = "a34367a"` unused, `longform.py:107`). Its ramps drive the MiRs in chapters 2-7 through `props.py` | Ramps brought over (`props.py:48-79`; README:2089, 2370). Not brought over: `audit_mir.py` and `audit_baycam.py` (README:2010, 2097, 2405 say so) and the scannable QR (the parent's is "Not a real, scannable code", `instruments_lab.py:1105`). Tour overlay hooks: not found on the parent (inferred from grep) | None (https://github.com/vertical-cloud-lab/byu-vcl/pull/321#issuecomment-6624711029 answered by https://github.com/vertical-cloud-lab/byu-vcl/pull/321#issuecomment-6624719055). Reply's leftovers: S2 PUMA lid height and MX-Lab base cabinet still to ask the makers | Close as superseded. Port `audit_mir.py` (the MiR-body audit the README still lists as a gap) and the QR to the parent as new commits |
+| **#328** | open, draft | `claude/issue-303-edm-orientations` @ `193778b` (2026-11-06) | 836 behind, 1 ahead. Merges cleanly (8 new files) | `edm_orientations.py`, `notes/edm_orientations.md`, 6 figures: flat, vertical and 45° bars through the wire EDM, five set-ups | A 14 s figure at pinned `193778b` in chapter 5 (part 60, at 1:03:23; `longform.py:288-290`). The 45° bars are not animated: no 45° code in `alloy_workflow.py` or `alloy_print.py` | README:1113, 2022; ledger rows 33 and 228 (both 🟡); PR body's Open list. Code and notes not merged | No comments on the PR at all | Merge as is (clean, additive). Animating the 45° bars in chapter 5 is new work on the parent |
+| **#329** | open | `claude/org-readme-gif-20261106` @ `d47ba3d` (2026-11-18) | 784 behind, 42 ahead (it merged the parent on 11-14). Conflicts in README and `repowder/model.py` | `org_gif.py` and `out/org_vertical_lab.gif` (round 9 of the GIF), an MP4, and a partly path-traced Blender version (`org_photo.py`) | No | One README mention; ledger row 236 (✅). The PR body's stacked list omits it. `org_gif.py` and `org_photo.py` are absent from the parent | (1) https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6867737999 (2026-11-13): "Once the following finishes, then pull in the latest changes [#327's comment]". Replies https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6867744901 and https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6868448966 merged notes only; "Redraw the latch and re-render: needs a run with Python" was never done. (2) https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6987879226 (2026-11-18): "attempt making a more photorealistic version of this". Reply https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6987888202: 506 of 1,707 frames path-traced, GIF 71.7 MB against the 50 MB allowed, white windows at the doser. (3) The org page's `profile/vertical-lab.gif` was last changed 2025-08-27 (`97a7611` in `vertical-cloud-lab/.github`), so the GIF never replaced it. One run stopped mid-way (https://github.com/vertical-cloud-lab/byu-vcl/pull/329#issuecomment-6692339903, 2026-11-06); its retry finished | Rebase and re-render: take the parent's `repowder/model.py` (left hinge, working latch), re-plan the moves at the rePowder, render again; then a person copies the GIF into `.github` |
+| **#331** | open | `claude/issue-303-vendors-rfq` @ `1be1fdd` (2026-12-02) | 776 behind, 42 ahead. Merges cleanly (adds only `vertical-lab/procurement/`, 9 files) | The procurement pack: contacts, specs, open questions and draft quote e-mails per vendor; the safety hand-offs of rounds 17 and 19 applied; one Shuttle height (9.15 m); 12 powered trays. Nothing sent to vendors | No (documents) | Cited often (README 11 times, PR body 9, ledger rows 25, 29, 36, 330, `safety/handoffs.md`), but the files are not on the parent and the ledger links point at #331's branch. #331 in turn cites `vertical-lab/safety/` docs that exist only on the parent | None: all five answered (last https://github.com/vertical-cloud-lab/byu-vcl/pull/331#issuecomment-7361399753 → https://github.com/vertical-cloud-lab/byu-vcl/pull/331#issuecomment-7361425627). Bot-listed leftovers: contacts behind 403s unverified, 25 models unconfirmed, no CombiTac price, no GXT5LI-1500 N price, no Haas section | Merge as is (clean; fixes the cross-links both ways), then bring the parent's `notes/ups.md` and `ups.py` prices up to it (the Open list below) |
+| **#332** | open | `claude/bottlenecks-10-a-day-20261108` @ `cc31ddc` (2026-11-08) | 724 behind, 3 ahead. One conflict (README) | `bottleneck.py`, `notes/bottleneck.md`, `out/bottleneck.json`, 3 figures: the ladder from 0.9 to 10.3 alloys a day (R0-R11) and a DED route | A 16 s figure at pinned `cc31ddc`, its own chapter before the finale (part 103, at 1:30:58; `longform.py:391-398`) | README:1113; ledger row 251 (✅); cited by `waste.py`, `timelapse.py`, `machining.py` and notes. Code and notes not merged | None (https://github.com/vertical-cloud-lab/byu-vcl/pull/332#issuecomment-6751688849 → https://github.com/vertical-cloud-lab/byu-vcl/pull/332#issuecomment-6751696986). That reply found a counting bug and left it unfixed: the sieve-wash module is counted twice from R7 (R11 is 40 pieces of equipment and 207.7 h a week, not 41 and 208.2). Branch untouched since 11-08 | Rebase (README only), apply the counting fix, merge |
+| **#385** | open; base is `main`, not #318 | `claude/vertical-lab-prompt-log` @ `cf90013` (2026-11-25) | 1 ahead of `main`, 50 behind it; merges cleanly into `main` (68 new files in `docs/vertical-lab-prompts/`). 1157 behind #318's branch, which is not its base | A 44-page PDF of Sterling's 83 comments and prompts, 27 Oct to 24 Nov, each with its reply, run, videos and PRs; `fetch.py`, `build.py` | No | Not mentioned in the README, notes, ledger or PR body (0 hits). Only https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7149175324 links it | No comments. It stops at 24 Nov, so rounds 16-20, the safety batch, #390 and #393 are missing, and its cover names round 15 as the latest long-form | Re-run `fetch.py` and `build.py` to bring it up to date, merge to `main`, link it from the parent's README |
+| **#390** | open | `claude/vertical-lab-highlight-r15` @ `7c8ceb0` (2026-12-02) | 142 behind, 22 ahead. Merges cleanly | `highlight.py`, `highlight_overview.py`, `overview_speed.py`, `notes/highlight.md`, `out/highlight/`: the highlight q08kX-WFmWQ (3:46, 19 shots, cut from round 18, unlisted) and the overview RR4JHfYZnk0 (1:21, cut from round 19, unlisted) | Derived from it, not part of it. The highlight's shots are round 18's; only `plate`, `floor` and `lab` have newer frames in round 19 | The parent holds only the shot recipe (`safety/handoffs.md` § PR #390, `r18_highlight_map.py`, `r19_highlight_map.py`, README:16-20, 85). No highlight or overview video ID appears in the README, ledger or PR body | https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7281981767 (2026-11-30): "set `-TYKu-9WcVo` to private (don't delete it)". Not done: the upload token can't, and reply https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7282000744 leaves the box unchecked. YouTube's oEmbed still answers 200 for it today, so it is not private (inferred). Also left: the public highlight is still the 11-28 edition b3kamYpyCpo; both successors are unlisted | Merge as is (clean, additive). The privacy changes need the YouTube-admin workflow or YouTube Studio. Recut after the next long-form |
+
+#### PR #318's thread since 2026-11-26
+
+| Comment | Date (UTC) | Gist | Answered? |
+|---|---|---|---|
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7184823286 | 11-26 06:49 | Address #371's check in full, re-render, put it on YouTube; take the full six hours | Partly, by https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7184832794 (round 16, YWbplBXPC84 unlisted). Left: clips still on round 15's frames, #377's neutral, the cell's route not animated, no floor spot for ICP-MS |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7304662075 | 12-01 07:55 | Fold the 18-PR safety batch into the renders and top-level docs (7 items) | Partly, by https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7304682809 (round 17). Its leftovers became rounds 18 and 19 |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7310817575 | 12-01 12:13 | Round 18: re-render the clips without safety props, price 102 bill lines, the Shuttle service panels, leave #390 alone | Partly, by https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7310836139. The turnaround, floor cleaning, ICP-MS, machining cell and scale-up kept round 16's frames; chapter 5's GIF stale |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7319480667 | 12-01 17:33 | Round 19: own-floor clips with props, #489's clashes, one hydrogen-head count, #331's four points, rebuild the long-form | Fully, by https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7319503607, except ICP-MS and the scale-up, which were not redrawn (studio floors; reason given). Three tidy-ups passed to round 20 |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7361400215 | 12-02 22:58 | Round 20: the prep shot's time, chapters 3 and 5's audits, the glazing's price, `PARK['left']` | Fully, by https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7361419827. Two questions it put to Sterling have no reply: the staff door priced at the glass rate, and the $45-80/ft² rate looking high. Not run: chapter 5's `sb_steel` check. Not committed: the re-run `alloy_workflow_mir.json` |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7441693261 | 12-05 16:54 | A planning ping, struck through by Sterling as cancelled and superseded | Run 47544713051 cancelled after 69 s; only the stub https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7441703786 exists |
+| https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7441712880 | 12-05 16:55 | Plan only: audit four areas and write an integration plan; no code, renders or videos | In progress (https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7441721625, this run) |
+
+The only errored run in the window is the cancelled one above. Just before it, on 11-25, two runs stopped on a usage limit (https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7175726936, https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7175739437); both retries finished (#393 and #390). Five older Sterling comments (2026-11-04 to 11-25) show an edit on 11-28 and were not re-read.
+
+#### The PR body's "Open" list, checked against the branch
+
+- **#327's rePowder lid in chapter 2: stale (inferred from code; no frame viewed).** #327 was merged on 2026-11-19. `alloy_atomize.py:89-91` loads `repowder/model.py` and turns the lid about `M.HINGE` (line 586); the model has hinged on the left since `e3b1428`, with the working latch from `f56dae4`. README:1138 says chapter 2 already opens about that hinge. Two more stale lines in the body: it lists #327 as open, and it says the long-form takes a figure from #327 at a pinned commit. `REPOWDER = "f9db700"` (`longform.py:110`) is unused, and README:1114 says the sheet was taken out.
+- **#328's 45° bars animated: still open** (row #328).
+- **The doser on v5, not v10: still open.** `carousel.py:46-50` loads `multidoser/chain-carousel-v5/` at `353dae7`; `multidoser/` holds no other version. v10 appears only as powder-doser's own 8.5 s render (`out/mp4/ext/doser_drop_v10.mp4`, part 37, at 26:15).
+- **The cups' funnel: still open.** `alloy_charge.py:23` says "there is no funnel"; `charge.funnel()` (`charge.py:243`) is used only by round 10's figure.
+- **#377's neutral for "ours": still open.** `OURS = (0.20, 0.42, 0.75)` in `atom_brush.py:53`, `atom_ground.py:44` and `atom_nilfisk.py:36`; teal in `carousel.py:69`. #377 itself merged on 11-23.
+- **#376's names: still open, waiting for a decision.** The names are only in `naming.py` and one still's caption (`longform.py:317`; part 69). #376 merged on 11-23.
+- **A floor place for the ICP-MS station: still open.** `safety_other.py:580` has `ICPMS_ON_FLOOR = False`; `notes/lab_r15.md:11, 32`.
+- **The machining cell's route: half stale.** Round 19 swept it in plan against the props (`mcell_route_check.py`, nearest prop 590 mm; README:67-68), and `setup_lab.py fit` passes its dock (`notes/lab_r16.md:73`). It is still not animated.
+- **Three each and a third Shuttle: still open.** `notes/three_each.md:3-7` is arithmetic only, "nothing here has been placed in a scene". The lab has two Shuttles.
+- **The 50 ft array: not started here.** It exists only on the side branch `claude/issue-303-20261103-1726` (`notes/kardex_height.md:85`; ledger row 24).
+- **Clips on studio floors: still open.** ICP-MS (part 27) and the scale-up (part 84) keep round 16's frames (README:65; `notes/round19.md:30`).
+- **Recovered frames: still open, and wider than the body says.** Round 19's long-form is 13 fresh parts (23.2 min) and 42 parts (61.3 min) cut from round 18's YouTube copy (`notes/round19.md:198-203`). Round 18's was 13 fresh, 5 from round 17's video and 37 from round 16's (`notes/round18.md:166-168`). Not redrawn since round 15 (inferred from README:398-404 less the render tables of rounds 18 and 19): the two corrosion clips and the station tours (tensile tester, gloveboxes, fume hoods, stores, packaging), now three YouTube generations old. `out/r15/` to `out/r19/` hold no tracked files (`vertical-lab/.gitignore:21` ignores `out/r19/`), so no render survives its runner.
+- **Which long-form is public: stale wording.** The newest is round 19's IGm5YZ55c0I, unlisted. The newest public one is still round 15's 79FL6mTFSsI (2026-11-24). Rounds 16 to 19 are all recorded unlisted.
+- **Prices for the GXT5LI-3000 and PSI5-800: found on #331, not carried to the parent.** #331's `procurement/infrastructure.md:735-737` (`17816af`, 2026-12-01): PSI5-800SRT2ULIN $1,465-1,708 (search snippets), GXT5LI-3000LVRT2UXLN $5,673.99 (CDW, page read), GXT5LI-1500LVRT2UXLN no US price (about $3,000, an estimate). Its quote draft names all three (lines 779, 793). The parent still says "weren't found" (`notes/ups.md:238-241`) and has `price_usd=None` at `ups.py:1032` and `1062`.
+
+#### The sibling PRs: offers left open, and the hand-off blocks by target
+
+- **Unanswered sgbaird comments: none.** #344 6 of 6 requests answered, #489 3 of 3, #406 4 of 4 (plus "Nice video!", no request), #410 2 of 2. Every bot reply reads "finished".
+- **One errored run:** #407's first run, "Claude encountered an error after 46m 24s" ([issues/407#issuecomment-7211317295](https://github.com/vertical-cloud-lab/byu-vcl/issues/407#issuecomment-7211317295)). #410's body says it ran out of credits. The retry produced #410. Its branch `claude/issue-407-20261127-0612` (`f575fcd`) is left with no PR.
+- **Offers and loose ends the bot recorded, with no later reply:**
+
+| Where | Date | What is still open |
+|---|---|---|
+| [pull/344#issuecomment-7361420209](https://github.com/vertical-cloud-lab/byu-vcl/pull/344#issuecomment-7361420209) | 12-02 | "The Inert caveat isn't in the files" (one head fewer if Inert confirms): offered a clause in `needs.md`. Six `hydrogen-detection.md` links still pinned at `66ca58e` |
+| [pull/344#issuecomment-7319500486](https://github.com/vertical-cloud-lab/byu-vcl/pull/344#issuecomment-7319500486) | 12-01 | "Round 18 figures with no hand-off block (not applied; say if you want them)": the electrical fit-out, $60,244, as a `utilities.md` §4 row; the array's 13 fire-alarm inputs unpriced. `zoning-and-safety.md` still says #318 has no on-call rota |
+| [pull/344#issuecomment-7310834868](https://github.com/vertical-cloud-lab/byu-vcl/pull/344#issuecomment-7310834868) | 12-01 | `drafts.md` unchanged (drafts 2 and 11 could ask about ESFR over 9.15 m units and doors at both ends). Jar store doubled (753 to 1,506), powder totals not recomputed |
+| [pull/489#issuecomment-7361420087](https://github.com/vertical-cloud-lab/byu-vcl/pull/489#issuecomment-7361420087) | 12-02 | Asks #318 to fix `handoffs.md`'s "no PR" line (still unfixed). Drafts 1, 3, 13, 14 unchanged |
+| [pull/406#issuecomment-7312322737](https://github.com/vertical-cloud-lab/byu-vcl/pull/406#issuecomment-7312322737) | 12-01 | Preview `XFzvSJ7Flh8` not rebuilt with the new f7. Silent cut's description still links superseded `_3i0YrG4JXQ`. Duplicate titles (upload token can't edit) |
+| [pull/410#issuecomment-7319498893](https://github.com/vertical-cloud-lab/byu-vcl/pull/410#issuecomment-7319498893) | 12-01 | P2 lockout board's place unsettled (292 or 297 m²). Side-panel floor not in the note. PR body's "Not done" list: Reddit, round 5 rerun, Kardex questions, two measurements. Its line "PR 406 hasn't applied its own hand-off yet" is stale |
+
+**Hand-off blocks, by target**
+
+Method: each round block's Replace and With strings grepped on the target branch; body blocks rebuilt by script from the base SHA `handoffs.md` names and word-diffed against the branch. "−a/+b" is words of the hand-off's text not on the branch / words the branch has beyond it, link pins ignored. The "+" side includes everything the thread added later, and the "−" side includes round 20's unapplied figures.
+
+| Block | Target file | Status | Evidence |
+|---|---|---|---|
+| r17 344-N1 to N17 | `facility/needs.md` (#344) | applied, with the thread's corrections | all anchors consumed; −111/+558. Links re-pinned `7887575` → `66ca58e`; nine O₂ monitors, not eight |
+| r17 344-U1 to U7 | `facility/utilities.md` | applied, with corrections | −24/+203 |
+| r17 344-Z1 to Z10 | `facility/zoning-and-safety.md` | applied, with corrections | −24/+72 |
+| r17 344-S1, S2 | `facility/sites.md` | applied (S2 reworded to the 9.25 / 6.85 m grid) | −9/+85 |
+| r17 344-R1 | `facility/README.md` | applied, reworded | −51/+198 |
+| r17 344-H1, H2 | `facility/small-high-bay.md` (#489) | applied, then heavily rewritten there | −82/+2,796 |
+| r18 344-U6 | `utilities.md` | applied (`d17b687`) | "$621,000 ($450,000-795,000) one-time and $35,000" ×1 |
+| r19, 3 blocks | `needs.md`, `utilities.md`, `zoning-and-safety.md` | applied verbatim (`d782b57`) | "5, 7 or 9 by building size" ×3; "4-9 by building size" ×0 |
+| **r20 344-U6** | `utilities.md` | **not applied** (#344 and #489's copy) | "$615,000 ($446,000-788,000)" ×0; old "$621,000 ($450,000-795,000)" ×1 |
+| **r20 344-Z10** | `zoning-and-safety.md` | **not applied** (both) | "$3,700-6,600" ×0; old "$8,000-14,000, or $26,000-53,000 rated" ×1 |
+| r19, 3 blocks for #489 | `small-high-bay.md` | applied | heads row "5 \| 7 \| 9", "30.9 to 37.3 ft", "leaf from 12.0 to 15.0 ft": ×1 each |
+| r17 406-1 to 406-3 | `notes/twin_floorspace.md` (#406) | applied in substance, rewritten (the rules went into the layout code) | 292, 399, 592 and "27 %" present; −168/+1,580 |
+| r17 410-1 to 410-12 | `notes/vertical_lab_worth_it.md` (#410) | applied (`f3f27fd`, `3679e51`), 3 verbatim, the rest reworded | −56/+409 |
+| r18, 5 blocks for #410 | same | applied (`54f49f8`), two reworded | "$106,000 ($72,000-140,000)" at lines 67, 288, 292; "about $0.26M to $1.06M" |
+| **r20 410-10** | same | **not applied** | line 305 still "$621,000 ($450,000-795,000) once". The thread's own "the rest, about $515,000" will need recomputing: about $509,000 (inferred, 615,044 − 106,092) |
+
+Rounds 18 and 20 have no block for #406, #489, #331 or #390, as `handoffs.md` says. Because #489's branch carries #344's files, round 20 needs applying on #344 and then merging into #489, as round 19 was.
+
+**What has not reached #318**
+
+| From | On #318's branch | Not on #318 |
+|---|---|---|
+| #344 / #489 | The safety docs use the 3,000 / 6,000 / 10,000 ft² layouts (22 files cite `small-high-bay`; `safety/small_layout_check.py`; the bill's "Needs PR #344's building" row; README rounds 17 and 19) | The long-form (`longform.py`: no "#344", "ft²" or "3,000"). #489's §6 (BYU's CREATE Lab Concept Laser M2; the U's Merrill 1410 Aconity MIDI at $120/h): 0 files. Sites and travel times |
+| #410 | README line 284 and PR body line 86, both as hand-off context ("#410's ten-year net becomes $0.26–1.06M") | The verdict (transport doesn't bind; worse with outside users): not in README, notes or long-form. `worth_it`: 0 files |
+| #406 | "292 m" in 3 safety files (the hand-off's basis) | No floor-space segment in the long-form; `twin_floorspace`: 0 files; none of its video IDs on the branch or in the PR body |
+
+#### PRs 331 and 390 (hand-off application only)
+
+| Target | Block | Status | Evidence |
+|---|---|---|---|
+| #331 `procurement/infrastructure.md` | r17 331-md-1 to 40 | applied 12-01 (its reply: "all 83 blocks"), later revised by its own runs | sections 22 to 41 present; 8 of 40 texts still verbatim; −1,325/+14,587 |
+| #331 `infrastructure.csv` | r17 331-csv-1 to 30 | applied, later revised | 7 of 30 verbatim; −3,038/+41,024 (CSV word-diff is coarse) |
+| #331 `lab_answers.md`, `production.md`, `production.csv` | r17 331-lab, -prod, -pcsv | applied | 4/5, 5/5, 3/3 verbatim |
+| #331 `.md` ×2, `.csv` ×2 | r19, 4 blocks | applied (`cc7efcc`), carried further (`fd75b96`, `1be1fdd`) | four "5 / 7 / 9" strings ×1 each; "4-5 / 6-7 / 8-9" ×0 |
+| #331, UPS and cameras against #318 round 19 | (cross-check, no block) | consistent | `GXT5LI-1500LVRT2UXLN` ×8, `9PX3000RTN` ×9, "28 stream cameras" ×1, "12 powered trays" ×11. "15 trays" ×3 and "3,950 mm" ×7 remain (context not read) |
+| #390 | no text block | **highlight not recut from round 19** | Head `7c8ceb0` (12-02 23:33), 142 commits behind #318. The 3:46 highlight (`q08kX-WFmWQ`) is cut from round 18's `ivSOQAFFWHM`, with `prep` at 4001.4. The 1:21 overview (`RR4JHfYZnk0`) is cut from round 19's `IGm5YZ55c0I`. `highlight.py` defines an `r19` source, unused for a highlight edition |
+
+#### The safety batch
+
+**Merged:** all 18. Merge commits on #318's branch, 2026-12-01 07:17 to 07:55 UTC: #470 `986b331`, #471 `9109172`, #472 `223ab55`, #473 `bee7c8b`, #474 `95ec728`, #475 `ca4b13b`, #476 `4603fdb`, #477 `3156ce5`, #478 `af36f8a`, #479 `0cbfe5d`, #480 `839d99c`, #481 `daff0fc`, #482 `ef63740`, #483 `7887575`, #484 `fffa04c`, #485 `a205047`, #486 `3a3b404`, #487 `fafd288`. The API shows each merged into `claude/issue-303-20261103-1736`.
+
+**Where the batch is on screen in round 19's long-form** (`longform.py` lines 180-196, README rounds 17 to 19): the walk `safety_batch.mp4` (67.6 s, 9:43-10:50: exit W, the gas bank, the kits on a Class D post, the electrical bay, the chemical corner, the people's door and viewing bay, the floor from above); stills `safety_layout.png` (16 s), `safety_top.png` (12 s), `service_panels.png` (11 s). Props are also drawn in chapters 1 to 7, the 9:22 clip, cabling, maintenance, waste, the set-up movie, the finale, the turnaround's eight clips, floor cleaning and the machining cell. Not in the ICP-MS or scale-up clips.
+
+Props are from `out/safety_batch.json` `counts` (shared items such as exit doors and kit boards count under several topics). "On screen" means drawn in a rendered scene; I did not view frames.
+
+| Topic (PR) | Props drawn | Documents only, or off the floor |
+|---|---|---|
+| point-of-use (#483) | base layer (`point_of_use.py`): showers, sinks, kit boards, PPE | |
+| gas-cylinders (#470) | 7: gas bank, hand truck, shut-off, gas panels | ICP-MS dewar, tray M's helium |
+| hydrogen-detection (#471) | 12: six roof heads, vent fans, amber horn/strobes | heads inside the Shuttles, leak cables, valves |
+| **respiratory-protection (#472)** | **2: respirator cabinet, used-filter can** | the program itself (evaluations, fit tests), wash station, fit-test kit |
+| hand-wash-sinks (#473) | 0 of its own: #483's two sinks fitted out | S2, S3 (rooms in #344's buildings) |
+| lockout-tagout (#474) | 3: two isolation boards, station B | procedures; P1, P3, P4, P6 devices |
+| visitors (#475) | 4: gallery glazing, viewing bay, two floor signs | gallery room, PPE station, sign-in |
+| sharps-broken-glass (#476) | 10 | items inside the glovebox and machining cell |
+| egress (#477) | 10: exits, signs, horn/strobes, cameras | door cards, placards, key box, emergency drivers |
+| fire-blanket-burn-kit (#478) | 11 | |
+| cold-storage-and-food (#479) | 1 of its own: lab fridge | break room |
+| exhausted-enclosures (#480) | 1: exhaust headers | wet collector, fan, stack; duct docks (`services.py`) |
+| electrical-safety (#481) | 9: electrical bay, EPOs, GFCI box | arc-flash labels and study |
+| flammable-corrosive (#482) | 3: two cabinets, IPA waste can | ICP-MS hood's trays |
+| **working-at-height (#484)** | **0**; only the `service_panels.png` still | lift bay, gear cabinet, drop zone, roof hatch |
+| powder-grounding-bonding (#485) | 14: bond plates and more | ESD floor, tray bars, lift shoes, testers |
+| **chemical-hygiene-plan (#486)** | **1: the hood's airflow monitor** | the plan, SOPs, inventory, training; SDS stations at building doors |
+| **exposure-monitoring (#487)** | 3 registry lines name it (an AirGradient, an earplug case, one not read), 8 with shared kit boards | CIH baseline, sampling, medical surveillance, DustTrak |
+
+`longform.py`'s captions never use "respirator", "hygiene", "exposure", "lockout" or "hydrogen" (0 hits each). The walk's own burnt-in captions were not read.
+
+**What `safety/README.md` itself calls open:**
+- 75 questions, merged from 198: EHS 34, fire marshal and city 19, fire-protection engineer 6, Kardex 6, vendors 4, Stäubli 3, BYU Facilities and landlord 3. Two more were settled.
+- "No line is left unpriced" in the totals. Outside them: 8 of 28 conditional lines unpriced (room cameras, the ICP-MS acid cabinet, dewar and helium, an operational permit, visitors' hearing protection, Cr(VI) surveillance); conditional $21,596 and options $15,050; the electrical fit-out, $60,244; the door sink's tempered feed, unpriced.
+- The two floor-area placeholders are "not settled here".
+- 18 `ROWS_OFF_FLOOR` rows are not drawn. The ICP-MS station and BN coating hood are "not on the floor plan yet".
+- `handoffs.md`'s notes for Sterling: the P2 lockout board stands in DS-1's working space; the sink count is "reconciled, not settled"; `coupling.py` still defaults to a 10 m riser.
+
+#### Loose ends
+
+| Item | What it is | PR / branch | On #318's branch or PR body? |
+|---|---|---|---|
+| #363 to #368 | Six vcl-bot dispatch issues (11-20), all open | Answered by #370, #374, #372, #369, #373, #371 in that order (#363 and #368 matched by title, inferred). All six merged 11-23 into #318's branch, so nothing auto-closed them | Yes: README cites #369 ×9, #371 ×6, #372 ×4, #374 ×4, #370 ×1, #373 ×1. The issue numbers appear nowhere in #318's body. Safe to close (inferred) |
+| #407 | "Is the vertical lab worth it?", open | #410 (open); leftover `claude/issue-407-20261127-0612` | Only through #410's hand-off |
+| #493 | Equipment utilization of today's lab: science used 1.7 % of business hours, 0.8 % of all hours | No PR. `claude/issue-493-20261202-1444` (`6fd28a2`) and `-1543` (`f199f8d`), `docs/equipment-utilization/` | No |
+| #504 | ME 372 deck: 16 animated slides | No PR (a Create PR link was offered). `claude/issue-504-20261204-1832` (`97bdaf4`) | No |
+| #505 | A student's brainstorm: Crown SP picker; fixed shelves, moving robots. 16 comments, 7 bot runs, all finished | No PR. `claude/issue-505-20261205-0205` (`3224e7c`), `fixed-shelf-lab/` | No |
+| #441 / #434 | True-scale render of CB154 for MRS | #441 open, base `main`, `7088cce` (12-05 07:52), 26 comments; last request (12-05 05:12, "render latest") answered | No. The project page links it ×6 |
+| #501 / #499 | Project page, merged 12-04 (`9dfe373`), `docs/vertical-lab/` on `main` | merged | #318's branch has no `docs/vertical-lab/`. The page links only the public MRS talk `eUNQRj4TdqA`. #501's body: "Unlisted videos: none are linked"; it shows local clips cut from `RR4JHfYZnk0` and `s4WpdMcxdis`. It links neither `IGm5YZ55c0I`, `q08kX-WFmWQ`, nor the public `-dwLhk5w7_0` and `d2KUxwjWkuE` |
+| #490 / #491 | Skills from the MRS talk (`cad-renders`, `visual-requests`, `vertical-lab-design`) | #491 open, base `main`, `f0f6ca2`, 0 comments | No |
+
+| YouTube ID | Thread that made it | Status as the thread records it |
+|---|---|---|
+| `-dwLhk5w7_0` | [issues/505#issuecomment-7429898513](https://github.com/vertical-cloud-lab/byu-vcl/issues/505#issuecomment-7429898513) | public, 3:23, 1080p |
+| `d2KUxwjWkuE` | Not byu-vcl: `vertical-cloud-lab/digital-alloy-lab` PR #321 (open). In byu-vcl only in [pull/318#issuecomment-7441712880](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7441712880) | public, 8:32, 12 chapters; "still processing" when checked |
+| `RR4JHfYZnk0` | [pull/390#issuecomment-7361420288](https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7361420288) | unlisted; from round 19; supersedes `Wv_pjhXhscs` |
+| `q08kX-WFmWQ` | [pull/390#issuecomment-7319502565](https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7319502565) | unlisted; from round 18; supersedes `b3kamYpyCpo` |
+| `s4WpdMcxdis` | [pull/406#issuecomment-7312322737](https://github.com/vertical-cloud-lab/byu-vcl/pull/406#issuecomment-7312322737) | unlisted, processed, HD; the current narrated cut |
+| `_3i0YrG4JXQ` | [pull/406#issuecomment-7310834642](https://github.com/vertical-cloud-lab/byu-vcl/pull/406#issuecomment-7310834642) | unlisted; superseded, still up |
+| `q-FbOyCOH5g` | same comment | unlisted; the current silent cut |
+| `b3kamYpyCpo` | [pull/390#issuecomment-7236457215](https://github.com/vertical-cloud-lab/byu-vcl/pull/390#issuecomment-7236457215) | public, subscribers notified; superseded in `highlight.json` but still the public highlight |
+
+None of these IDs is on #318's branch or in its PR body; only `IGm5YZ55c0I` is.
+
+### B. The digital twin
+
+
+#### Every sgbaird comment, and whether it was answered
+
+**#393**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-26 02:22 | https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7180747777 | Animate the 3-D lab from the event log in the timelapse; state the render budget; 60 s unlisted preview, full unlisted re-cut, notes | Fully (`ad24508`). Stated compromise: 1,049 of 2,625 tray requests are drawn as 119 presentations |
+| 11-26 02:29 | https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7180846741 | Narrate eight named places with an open local TTS; follow the DAL audit's rewording and list what was used; preview and full cut unlisted | Fully (`581821c`; nine suggestions listed). Subtitles committed only. The audit's §5 experiments not taken |
+| 11-26 02:48 | https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7181130853 | Round 3 as a stacked PR: physical capacity, asynchronous acquisition, interim readings, pKGFN, time-aware acquisition, fairness; 12 seeds (24 Cu) | Partly then: #394 left BOFN's 12 extra seeds and BOFN/pKGFN in the conventional lab unrun (4 seeds in #400, 16 in #405) |
+| 11-26 02:49 | https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7181151870 | Reword copper's result in the narrated cut as a finding under current scheduling assumptions, say a rerun is under way, re-voice, upload a new unlisted video, list changes | **Not at all.** Run 45744969773 failed at 04:14 UTC; its comment stops at "waiting". The narration at `581821c` has no "slow/scarce" wording (grep), and round 3's video replaced the cut (inferred) |
+
+**#394**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-26 04:50 | https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7182955123 | Round 4, first version | Not by its run (45757780655 failed after 12 s); replaced by the next ping |
+| 11-26 08:14 | https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7186348062 | Round 4: build-out and ramp-up, experiments from day 0, routes, wait / parallel / external-only; then provenance visits and route shares | Fully (#397, `fdcaaa4`). Every lead time a stand-in; BOFN plans on 6 seeds (12 in #405) |
+| 11-26 08:14, 12:04 | https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7186348459, https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7191524501 (re-post) | Round 3 video, public, subscribers not notified, with the audit's corrections: like-for-like takeaway, lower bounds with counts, one cost basis, halfway target, median replay seed | First: not at all (run 45781437965 failed; the Opus retry was refused, https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7186416556). Re-post: partly. 7DjfEBGe4Jw has no both-labs-lean comparison (not in round 3's rows) and replays seed 0. Both closed by #400 |
+| 11-26 18:18 | https://github.com/vertical-cloud-lab/byu-vcl/pull/394#issuecomment-7200301076 | Round 3b: pin the non-reproducibility, add a rerun check; lean/stocked arms four ways; event logs for every seed; fix #394's +0.17 | Fully (#400). Left: 16 copper-test rows not rerun; conventional BOFN/pKGFN on 4 seeds (16 in #405); rows reproduce only on AVX-512 CPUs |
+
+**#400**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-27 03:16 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7208857759 | Re-cut with 3b: like-for-like first, stocking separate, where it doesn't win, replay on median seeds 0 (Al) and 5 (Cu); public, not notified | Fully as asked (97BZNOI5V1w). The seed change at day 119 was flagged; #425 later says the video "shouldn't be used" |
+| 11-27 05:10, 05:32, 05:33 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210408982, https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210714633, https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210741212 | Round 5, three successive versions | Not by their runs: 45944189321, 45946370760, 45946540338 cancelled by Sterling; carried into the 05:37 ping |
+| 11-27 05:13 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210453299 | Rebuild the function-network chapter to show experiments beside their data; honesty labels; private preview; reusable modules | Fully (#403). Left: PIP and DED blocks have no part; decisions on length, EDS maps and example settings unanswered (direct age was chosen in #425) |
+| 11-27 05:25 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210618191 | Floor-space segment (conventional, flat automated, vertical), computed areas, Emerald Cloud Lab, private preview | Fully (PR #406). Two commits landed on #400's branch by mistake, reverted in `a2dec04` |
+| 11-27 05:37 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210790439 | Round 5: ≥12 seeds (16 where possible); all money at t = 0; two years; facility day 60-100; used by rule; reorder-point stock and look-back; copper's missing shared steps; decision windows with a sensitivity; four-way table, three plans, economics; median seed for both campaigns | Partly in its run (69 runs left, https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210831346); fully after #405's fold. Still open: sensitivities with cheap policies only; fixed costs charged from day 0; the thread doesn't say DAL 283 was searched |
+| 11-27 05:37 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210796066 | Note: conventional lab at most 8 atomizations a week | Fully |
+| 11-27 05:41 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210847455 | Note: automated atomizer 24/7; derive the cycle from the lab's record; sensitivity derived / 3 h / slower | Fully: 2.2 h Al, 3.4 h Cu, a design target. "Current hardware" (about 1 run a day) not run in round 5 |
+| 11-27 05:51 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210999554 | Note: find and fix every idle cause; idle time by station and campaign with causes; unambiguous counters | Fully for the heuristic and funnel. Copper's stretches under BOFN/pKGFN were explained only in round 6's check (20 runs at 16×), not yet from grid rows |
+| 11-27 06:11 | https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7211302355 | Note: "designed" at full HPC capacity, outside pKGFN's cost; say whether more compute changes anything | Partly: round 5 tried 4× with cheap policies only. Round 6: main arms at 64×; `hpc` and `hpc256` not run; full capacity (1,920× round 5's stream) "can't be simulated" |
+
+**#405**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-27 13:26 | https://github.com/vertical-cloud-lab/byu-vcl/pull/405#issuecomment-7219480588 | Merge and fold the six slices; BOFN/pKGFN like for like; plans with BOFN; recheck claims; only arms with ≥12 seeds | Fully (`4bb91b1`) |
+| 11-27 17:46 | https://github.com/vertical-cloud-lab/byu-vcl/pull/405#issuecomment-7224770252 | Round 6, engine and grid only: money tracked; used market; crucibles; HPC beyond 4×; rows reproducible on any CPU; copper without the cap; every sensitivity with all three policies | Its run failed with items 1, 3, 4, 5, 6 done; finished on #427 (`faff23c`). Item 4 partly: "where outcomes stop changing" is left to runs not made. Reporting spend needs the analysis |
+
+**#427**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-27 20:40 | https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7227730070 | Merge and wire #429; list stations with no used market; two-year timing runs, scale pilot, code-path check, three-day run of 87 groups; status, seconds, runner-hours, pinned command | Fully, with gaps stated: no automated GP run reached day 730; lean and wait/external priced by assumption |
+| 11-27 22:46 | https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7229605203 | Note: cut GP cost without changing a result (copper's network, atomize search); checkpoint and resume; report the numbers | Partly: checkpoints done; byte-identical saving 8-13 %; copper's network not sped up; options handed back, as the note allowed |
+| 11-28 01:55 | https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7232006872 | 64-point GP predictions as default; redo checks; `tier1.json`; a slices workflow to install; test its steps | Fully (`938115f`). Deviations: pin `portable` not `avx2`; all committed GP runs rechecked, not one |
+| 11-28 19:12 | https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7244371613 | Answer only: why only the EDM and Instron are bought used; a proposal for after tier 1 | Fully (https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7244380497). The proposal has no recorded decision and isn't implemented |
+| 12-05 17:03 | https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441825191 | Five Dec 4 items (the plan's section 2) | Not yet: run in progress |
+
+**Issues**
+
+| UTC | URL | Requests | Answered |
+|---|---|---|---|
+| 11-27 17:45 | https://github.com/vertical-cloud-lab/byu-vcl/issues/424 (body) | Real used listings (eBay active and sold, LabX, Machinio, EquipNet, BidSpotter, dealers) for every station; new price and vendor lead; CSVs, README, screenshots | Partly (#429): 1,072 fitting listings, 14 sites. eBay blocked (HTTP 403); BidSpotter, EquipNet and Surplus Record challenged; no sold prices; most vendor leads unpublished |
+| 11-27 17:46 | https://github.com/vertical-cloud-lab/byu-vcl/issues/425 (body) | One continuous two-year replay on one near-median seed; experiment chapter with direct age; capacity-matched floor space; aluminium footage; counters; cumulative spend; round switch; unlisted preview | Fully for the preview (https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7225620833). The round-6 re-render not done |
+| 12-05 17:03 | https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7441826821 | Re-cut from round 6 (the plan's section 2) | Not yet: run in progress |
+
+#### Runs that errored, and "not done" lists
+
+| Thread | Run | What happened |
+|---|---|---|
+| #393 | 45744969773 | Failure; copper wording fix never delivered (https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7181158404) |
+| #394 | 45757780655; 45781437965 | Failure after 12 s; failure after 2 m 6 s (Fable safeguard flag, retry refused) |
+| #394, #400 | 45781434089, 45874854449, 45945688950, 45946885818 | Fable attempt flagged in the first 12 s to 1.5 min; Opus retry in the same job succeeded |
+| #400 | 45944189321, 45946370760, 45946540338 | Cancelled by Sterling |
+| #405 | 46044437319 | Failure: Fable flagged at 48 m 59 s; Opus retry ran out of its allowance window at 20:38 UTC, checkpoint `0ee4a2e` (https://github.com/vertical-cloud-lab/byu-vcl/pull/405#issuecomment-7225679421) |
+| #425 | 46044439291 | First attempt out of usage credits at 44 m 43 s (https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7224780856); Opus retry succeeded |
+
+Not-done lists still relevant:
+- https://github.com/vertical-cloud-lab/byu-vcl/pull/405#issuecomment-7219492153: "BOFN's and pKGFN's rows on one CPU model"; "Copper's optimizers without their cap"; "Decision windows, the atomizer's cycle, used equipment and the bigger HPC pool with BOFN or pKGFN".
+- https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7227739937: "No grid rows"; "No automated GP run reached day 730"; "Lean stock and the wait and external plans are priced by assumption"; "The first attempt's pilot data was never committed"; "The checkpoint's identity on a full two-year grid run was not run".
+- https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7232015269: "No batched run reached day 730"; "The conventional lab's GP runs keep their pre-batching seconds"; "The workflow hasn't run on Actions yet".
+- https://github.com/vertical-cloud-lab/byu-vcl/pull/400#issuecomment-7210831346 (round 5): "a bigger HPC pool for BOFN and pKGFN; the current-hardware atomizer case (about 1 run a day); fixed costs that start as each station arrives".
+- https://github.com/vertical-cloud-lab/byu-vcl/issues/424#issuecomment-7224771593: asking prices only; fault rates, freight and refurbishment tables assumed; import costs not priced.
+
+#### The round-5 preview: where it was built, its chapters, the three timestamps
+
+**Branch: `claude/retry-issue-425-20261127-1833`.** `out/twin5/video/twoyears_record.json@9d0e75e` records `"commit": "4bbe0d9"`, `"built_utc": "2026-11-27 19:48 UTC"`, `"seconds": 1194.0` (19:54); head commit `9d0e75e`: "built from 4bbe0d9 and up as an unlisted preview, Ty6njW-GF74 (19:54)". `4bbe0d9` is an ancestor of that branch only. `twin-video4@ad7de98` is its ancestor (it added the round switch); `twin-round5` is the base of all; `twin-round6` contains round 5 and the used-market branch but **not** the video branches.
+
+| Item | Path (retry@9d0e75e) |
+|---|---|
+| Assembler | `twin/video/cut5.py` (segments `ORDER`, lines 147-148); replay `replay5.py`; inputs `data5.py`, `data.py:35-43` |
+| Chapters, description | `out/twin5/video/youtube_meta_twoyears.json` (written by `meta5.py`); committed title: "Two simulated years of alloy discovery, from the day the money arrives: round 5 (preview)"; `privacy: unlisted`, `notifySubscribers: false` |
+| Narration as spoken, captions | `out/twin5/video/twoyears_script.md` (77 lines), `twoyears.srt`; templates `twin/video/narration5.json`, `narration5_intro.json`, `narration5_labs.json`, `narration_exp5.json`, `narration_floorspace.json` |
+| Replay seed | `out/twin5/video/replay.json`: seed **1 of 16** in both labs, both campaigns, whole replay. Automated: `r5_vertical_parallel_bofn3_reorder_s1`; conventional: `r5_conventional_external_bofn3_reorder_s1` (`out/twin5/events/<id>.json.xz`). Picked as the *automated arm's* median seed (`data5.py:110`) |
+| JSON read | `out/twin5/like5.json`, `out/twin5/runs/*.jsonl.xz`, the two event logs, `video/numbers.json`, `numbers_intro.json`, `experiments/facts.json`, `footage_used.json` |
+| Figures | drawn frame by frame (`figs5_intro.py`, `figs5_labs.py`, `exp_*.py`, `floorspace_cut.py`); contact sheet `out/twin5/video/twoyears_sheet.png`; `out/twin5/fig/twin5_{decisions,four_ways,idle,money}.png` are the round's, not shown |
+
+#### Chapters
+
+| Start | Title | Shown / said | Source |
+|---|---|---|---|
+| 0:00 | Two simulated years of alloy discovery: round 5 | Title; "one seed, both campaigns, both labs"; "seed 1 of 16, for its whole length" | `cut5.title_frame`; replay.json |
+| 0:13 | What is simulated: the lab and two search spaces | 3-D lab, FLAIME and ONR element boxes; "Both campaigns share the lab, the atomizer and the calendar." | `compose.py:196` |
+| 0:59 | Round 5: what changed in the twin | Card: all money day 0 (Al $240k, Cu $120k), facility day 60-100, used by a rule, decisions, atomizer 8/week or 24/7, HPC | `figs5_intro.py:81-101`; numbers_intro.json |
+| 1:43 | The function networks: each experiment beside its data | Al design 11042, Cu design 91: composition, Scheil, AM module, atomizing (real footage), print, SEM, tensile, corrosion | `experiments.py`, `exp_*.py`; instrument simulators at full fidelity |
+| 6:35 | The counters, and how to read the replay's plots | Designed/made/tested; HPC 122,880 a day, policy sees 64; 104 Al and 6 Cu tested; "not as a budget bar" | numbers_intro.json |
+| 7:36 | The atomizer: a design target, next to the lab's record | 2.2 h, 76 a week "design target"; needs 6-8 crucibles, has one; record 10 runs in 43 days; 8 a week assumed | numbers_intro.json; DAL runs.csv |
+| 8:11 | Day 0: the money arrives (seed 1) | Ghost lab, all ordered; spend plot with "$360k" line; seed badge | replay.json + two event logs |
+| 8:36 | Day 67: the space is ready, equipment comes in | Stations appear, run by people; partner panel; "why" strips | same |
+| 9:14 | Day 161: the cell is integrated | Trays and mobile units move by the run's bookings | same; lab3d5 tracks |
+| 9:28 | Day 176: aluminium passes its first target | Al day 176, halfway 182; conventional 196 and 378 | same |
+| 10:56 | Day 291: copper passes its first target | Cu both targets day 291, conventional neither; 11:33 "90 percent ... by day 337 ... mostly waits"; ends 0.79/0.70 vs 0.77/0.53 | same |
+| 13:41 | The lab comparison, like for like | 16 seeds: Al first target a tie; halfway 1.3-1.4x; Cu 1.5-2.1x, at least 2.0-2.5x; spending; $25k vs $10k per alloy | numbers.json from like5.json, runs/ |
+| 16:17 | Floor space: three labs, capacity matched | 43 instruments: 4,280 / 4,128 / 3,029 ft²; 45 trays 6,192 vs 3,029 | `floorspace_cut.py` |
+| 18:44 | The takeaway | Cu sooner; Al tie; "Its two-year money is spent in about 12 to 13 months" | numbers.json |
+| 19:25 | Notes: real, assumed, simulated | Three columns; "modelled noise not yet calibrated on the lab's instruments" | `figs5_intro.py:956-975` |
+
+#### The three timestamps
+
+Replay times were computed by re-implementing `replay5.Timeline5` and `data5.Replay5.flat/reasons` over the committed replay.json and event logs (`/tmp/audit/scripts/timeline_pure.py`). It reproduces the four committed replay chapter times to 0.1 s and the contact sheet's "Day 408" frame at 11:58.
+
+**5:11**: end frame of the SEM part (4:34.8-5:12.8, `exp_sem.py`, title "SEM: one beam, four signals"). No voice (sem4 ends 5:09.9, mec1 starts 5:13.9). Four panels: "Secondary electrons" (the powder lot), "Backscattered electrons" (the polished section), "X-rays (EDS)", "Diffraction (EBSD)" (`SAMPLE`: "the same section"), with badges of which node takes each. Narration over this part: "In the SEM, one electron beam scans the sample line by line, and four detectors each catch a different signal." (4:35) and "The network uses three of them: satellites on the powder, the section's pores and cracks, and the grain size. EDS only checks the composition." (5:00). The tilt is on screen only as small print: "Drawn as one scan. In the lab these are separate scans: the powder lot, then the polished section, tilted 70° for EBSD." (`exp_sem.py:277-278`) and the label "sample tilted 70°" (`:409`). In the engine one booking covers both: `steps = [("prep", 1.5), ("byu_sem", 1.0), ("hardness", 0.25)]` (`twin/campaign.py:825`), charged as "section (mount, polish, SEM, EBSD, HV)".
+
+**11:32**: lab day about 343. Line rep7 starts 11:32.7: "Now both curves are flat. With all of its money there from the start, this lab has spent 90 percent of its two years of money by day 337, and from here it mostly waits: the line under each plot says why. The conventional lab is still spending." On screen: spend plot with the dashed line "two years' money, all at day 0: $360k" (`replay5.py:747`), marker "90 % spent by day 337" (`:763`, `PCT_SPENT = 0.9`, `:707`), legend about "automated $326k", "conventional $174k". Strips (automated lab only, `replay5.py:644`): Al "flat since day 264. Why: too little money left to start new alloys ($15k of $240k)"; Cu "flat since day 291. Why: too little money left to start new alloys ($19k of $120k)" (`data5.py:351-360`).
+
+**11:54**: lab day about 397 ("Day 396 of 730 (year 2)"), no voice (next line 13:17.7). Same limit line and marker; legend about "automated $339k", "conventional $190k". Al strip: "flat since day 264. Why: stock: [aluminium rod, a Ce item] and more (due day 559)" (item wording inferred; keys `al_bar_hp`, `al_ce20`). Cu strip: "... too little money left to start new alloys ($13k of $120k)" then "and a 30-day immersion (day 10)". From day about 515 the strips read "the money is spent ($237k of $240k)". The video dates the same event three ways: day 337 (this seed, both campaigns pooled, 11:33), days 402 and 371 (arm medians per campaign, 15:37), and "about 12 to 13 months" (19:12).
+
+What produces it: `BUDGET = {"flaime_al": 120_000.0, "onr_cu": 60_000.0}` a year (`twin/bench.py:27`) times two years (`twin/bench5.py:137`); refusals in `Campaign.submit3` (`campaign.py:466`), `Campaign5.wip_reserve` (`round5.py:699`), the reorder rule's three money rules (`round5.py:389`, `_reorder` `:612`); the idle cause "money" (`round5.py:1383-1391`). The run ends at $238,899 of $240,000 and $119,916 of $120,000; the conventional lab's at $188,237 and $93,818.
+
+#### Points (a)-(f) in round 6, and the "one switch"
+
+| Point | In `claude/twin-round6`? | Where |
+|---|---|---|
+| (a) failed vs abandoned, redo routine | Not at all (inherited behaviour only) | `round4.py:524-536` automatic redo; `campaign.py:652-667`; no failed/abandoned count per trial, no threshold routine |
+| (b) seeding, literature search | Not at all | Policies start from reference alloys plus Sobol designs (`opt/policies2.py:381-398`, `N_INIT = 8`); `seeding.py` unused |
+| (c) EBSD at 70° as its own setup | Not at all | `campaign.py:825`; `instruments/ebsd.py:57` "on the SEM station; one map per part (assumed)" |
+| (d) money not limited | Yes | `round6.py:59-104`; spend by category `r6.spend`, `campaigns.<k>.spend_to_target`, `per_alloy` |
+| (e) noise, validation | Not at all | All 18 instrument measurements carry modelled error (`instruments/__init__.py`). No random draw in: LPBF build truth (`truth_al.py:169`, `rng` unused), DED deposit (`truth_cu.py:147`), heat treatment and strength (`truth_al.py:193`), corrosion truth (`truth_cu.py:241`), open-CALPHAD node ("deterministic, biased", `truth_al.py:90`). No furnace simulator. No validation section in the notes |
+| (f) why each lab stops, waits, spends | Partly | `idle_report6` with `could_start` and a flag, both labs; daily log `round6.daily` (`asked, held, pending, proposed, spent, st`). Nothing turns it into words for both labs |
+
+**The switch** is the environment variable `TWIN_VIDEO_ROUND` (`twin/video/data.py:35-43`; `cut5.py:3`: "6 re-renders the same cut from round 6's results"): it sets `out/twin<R>`, `twin.like<R>`, `twin.bench<R>`.
+
+| Input the cut reads | On `twin-round6`? |
+|---|---|
+| `twin/video/cut5.py` and 29 other modules and narration files | No. Only on the retry branch; PR 428 is based on round 5, not round 6 |
+| `twin/like6.py` (`load_all`, `gk`, `median_seed`, `arm_stats`, `to_target`, `counters`, `HORIZON`) | No: "The analysis module for round 6's rows ... belongs with the grid's results" (`notes/twin_round6.md:542`) |
+| `out/twin6/like6.json` (`targets`, `four_way`, `arms`, `policy_effect`, `economics`, `used`), tables.md | No |
+| `twin/bench6.py` `run_id` | Yes (`:112`) |
+| Rows `out/twin6/runs/` | Yes: 192, in 16 unfolded slice files; block `r6`, no `budget` |
+| Event logs for the replayed seed | Yes (192 logs). Key `round6`; its daily entries have no `budget_left`, so `data5.py:351` (`dl["budget_left"]`) would raise (inferred, not run) |
+| Round constants for the cards | `figs5_intro.py:162` reads `ATOM_MANUAL` from `twin.round6`, which does not define it (inferred, not run) |
+| "What changed" card and line chg1 | `CHANGES` has round 5 only (`figs5_intro.py:81`, fallback `:536`): round 6 would show round 5's card |
+| No-limit wording | Present as `alt` lines for mon1, mon2, take3 (`narration5_labs.json`); rep7 drops out (`when: money_story`); spend panel hides the limit line when a row has no budget |
+| Worded claims | `numbers5.claims` fails on purpose where an outcome changed (copper lead, row 16) |
+
+So a re-cut needs: the fold; `like6.py` and `like6.json`; the video branch merged onto round 6; the two code fixes above; a round-6 card and lines; a new replay seed chosen for both labs; the 3-D track and speech rebuilt; and new wording for (a)-(c), (e), (f), which no round has data for.
+
+### C. The LPBF videos
+
+
+#### Videos 4a and 4b, Blender, and what Unreal needs
+
+**Where the drafts live**
+
+- `lpbf-videos/previews/video4a_v2_contact.jpg` (`2b75357`) and `video4b_v2_contact.jpg` (`3db99e5`, unchanged since), twelve frames each. I viewed both: flat-shaded stage-1 frames, no text.
+- 4a's draft is 640×360, 10 frames/s, 437 s (reply). 4b's audit covers 6,441 frames, about 215 s.
+
+**What they change from the Unreal cut of video 4** (`1sH-XdKgwCQ`, 5:11, 9,327 frames)
+
+- The charge station is inside the enclosure; the old cut dosed outside and carried a crucible in through the curtain.
+- Four Al cups are dosed, plugged and pressed; the old cut dosed one crucible from three hoppers.
+- The arm works the furnace and the container, which closed on their own before.
+- Camera units on the rePowder; a brush and a widened trough in place of the vacuum; arms re-routed and audited.
+- New video 4 runs 10 to 11 minutes, about twice the old one (inferred from the frame counts).
+
+**What remains before a final render**
+
+1. Sterling's answers: beat 10's jar swap (leave arm 2's storage block off, or redesign the jar seats), the listed assumptions, and the go-ahead to rent a GPU.
+2. 4b's 213 colliding frames (beats 3, 6, 7, 9, 10; two joint moves with no clear path), 4a's one frame, and 4a's weak shot at about 250 s.
+3. Points 9 to 11, if wanted.
+4. A 1080p30 stage-1 render with `check_text.py`; none exists for the reworked cut.
+5. Videos 2 and 3: the shared set now defaults to the doser inside (`LPBF_DOSER=inside`), but their scripts were not touched or re-run.
+6. The Unreal route below.
+
+**Is there a Blender route?** In code only.
+
+- `lpbf-videos/blender/render_record.py` (Cycles, 48 samples with denoising, GPU or CPU, resumable) reads the same scene records, so it needs no cook, bundle or Epic account.
+- It was tested on the runner's CPU ("a recorded scene path-traces correctly") and never run at scale. The one paid Blender start shut itself down at 0 credits.
+- Time: only an unmeasured estimate, "roughly two to three GPU hours (140 to 215 credits)" on an L40S for the original four videos.
+- Quality: only Sterling's brief, that without an Epic account Blender would be "higher quality, path-traced, with real materials", and "Ask here if Unreal would make a big difference." No comparison was made.
+- It is unchanged since 2026-11-30, so it has none of the Unreal-side fixes such as the chamber fill light (inferred).
+
+**What the Unreal pass needs to re-run** (`lpbf-videos/unreal/README.md` at `2b75357`)
+
+- **Export, with no Blender step:** record each stage-1 script (`LPBF_RECORD=rec LPBF_RECORD_ONLY=1`); `cook.py` makes a bundle (`meshes.glb`, `scene.json`, `anim.bin`); `check.py` must print `all checks passed`; `pack_bundle.py --upload` puts it under `unreal/` in the public dataset `byu-vcl/lpbf-videos-stage2`. `blender/export_record.py` (USD, FBX) was the earlier hand-off.
+- **On the GPU box:** `box/setup.sh` (needs a full commit hash), `engine.sh`, `fetch.sh`, then `chain.sh --matkeys --look look.json`: `ue/build_scene.py` builds each scene, Movie Render Queue renders it, ffmpeg encodes. `ue/project/` holds only `Lpbf.uproject` and two config files.
+- **Stale for 4a and 4b:** the bundles, and `look.json`'s fill-light keys for `video4b_print`, made from the old cut's brightness; `fill_keys.py` remakes them from a first render.
+- **Tied to Higgsfield:** `unreal/runner/` and `box/AGENT.md` (its chat agent, driven through the CubXL Pi's browser). `box/*.sh` is plain bash for a Linux box with an NVIDIA card and Vulkan.
+- **The engine:** Unreal 5.8.4, a 37 GiB zip, 72 GB unpacked in 16 minutes, then 6 minutes of shader compiling. Epic's sign-in fails from a datacenter address even with a person solving the puzzle; what worked was a person signing in on their own computer and passing on the pre-signed download link, good for under an hour. The unpacked engine sat on the Higgsfield machine's disk, so a new service starts from the download (inferred).
+- **GPU time:** an RTX PRO 6000 (16 vCPU, 64 GiB) at 112.32 credits an hour; no L40S would start. 2 h 43 min (305.08 credits: engine, fixes, all eleven scenes; the renders took 75 minutes) plus 45 min (83.57: fill-light re-renders, 5,748 frames), after 44 minutes on 2026-11-30 with no render. About 4.2 GPU-hours.
+- **Rate:** 0.13 to 0.2 s a frame for one scene, 0.2 to 0.33 s each for two side by side (1080p, 8 samples).
+- **Cost:** 457.11 of the 500 credits approved (471.79 with the first attempt); balance 738 on 2026-12-01; no dollar figure in the thread. Its figure for a full re-render: "about 85 minutes of machine time, roughly 160 credits". New 4a plus 4b is about as many frames as that whole render (inferred).
+- **Known, not fixed:** every picture is one frame late (video 1's labels lead by a frame); the shader cache is not kept; a 30 s wait at each editor start.
+
+#### Unanswered and unfinished
+
+**sgbaird comments not acted on**
+
+| Comment | Quote | What is missing |
+| --- | --- | --- |
+| 2026-11-30 12:34, <https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7278630864> | "Video models. Use them as a polishing pass, conditioned on your renders" | Never done; both later reports list it as not done. |
+| 2026-12-03 09:34, the review | points 9 to 11 and 14 | See the plan's section 5.2, plus the Unreal re-render. |
+| 2026-12-01 05:38, <https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7301986728> | "suggest a one-line fix for PR 441 (skip posts inside openings)" | Suggested, never applied. PR 441 has since redrawn the enclosure (`63b5398`, 2026-12-01), so the fix is moot there, but the videos pin PR 441 at `afa65c6`, now 64 commits behind. |
+
+**Asked of Sterling, no reply**
+
+- Delete `us9LYOtRNdk` and `tdc-mV19k20` (<https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7301999492>); both are still up.
+- Delete the dataset's `unreal/island-layout/` folder (<https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7279625191>); still there.
+- Everything the 2026-12-03 reply asks: beat 10, the assumptions, the go-ahead.
+
+**Runs**
+
+- No run ended in an error with work left behind. Of seven runs, six ended `success` and one (46419247379) was cancelled by Sterling after four minutes.
+- Three "error" or warning comments are first attempts that the same job retried on another model, and each retry finished: <https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7278646600>, <https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7283299809>, <https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7287469362>.
+- The open work is the 2026-12-03 run's own list:
+  - "Unreal re-render of 4a and 4b: it rents GPU time, so it waits for your approval."
+  - "Videos 2 and 3 predate the doser moving into the enclosure and would need re-rendering to match."
+  - "One weak shot in 4a".
+  - Unchecked boxes: "Video 4b collisions: 7.1 s left" and "Cleaning the atomizer's chamber isn't shown."
+
+#### Which DAL version the videos import
+
+- **Pin:** `lpbf-videos/fetch_sources.sh` has `DAL_SHA=7a922200248bf3738292032c9b099b9b22bee821`: digital-alloy-lab PR 266's branch at `7a92220`, 2026-11-30 13:41, "build video version 4 renderer". The first commit pinned `f301ef1`; `cbd7830` moved it. Every branch of the stack has this pin, and #449's label names come from it.
+- **What is imported:** `desktop-lpbf/cad/lpbf_low.py`, tessellated by `lpbfvid/build_printer.py` with the logo debosses off (video 1 also leaves out the Kardex tray), and the plate fingers from `analysis/robot/eoat.py`.
+- **DAL PR 266 today:** open, unmerged, head `61c286c` (2026-11-30 14:49), with no commit or comment since.
+- **The pin is three commits behind:** `70f8a62`, `4faec7b`, `61c286c`. They add documentation, the rendered version-4 files, and +8/−5 lines in `render_build.py` that move the person and camera in the closing turn. `lpbf_low.py` is unchanged, so **no CAD change is missing from the videos.**
+- **DAL's `X_4BOucR8GU`** was rendered at `70f8a62`, one commit after the pin, so video 1's closing turn has the earlier person and camera placement (inferred).
+- **Before bumping the pin:** `video1_build.py` keys its pacing to `(function, line)` in `7a92220`'s `render_build.py`, for example `("chapter_tray", 1550)`. The later edit shifts those lines (inferred).
+- **Not in the pin, and never merged into PR 266's branch:** DAL PRs 281 (in-situ monitoring), 294 (fast track) and 270, and the `claude/issue-260-r10-*` and `r11-*` branches. All were last committed between 2026-11-19 and 2026-11-28, before the pin.
+- **The other two pins are staler:** PR 318 at `0425020` (2026-11-26; 142 commits behind this checkout) and PR 441 at `afa65c6` (64 behind).
+
+### D. The desktop LPBF system (DAL)
+
+Numbers in this part are DAL's.
+
+
+#### Other threads that bear on the printer
+
+**Stacked on #266's head:** #270, #281, #294 only. All open, none merged into #266. Eight loose branches `claude/issue-260-r10-{ae,bwlight,cooling,fab,plume}` and `-r11-{bulkhead,cfd,fab}` are #281's worker backups: each is 0 commits ahead of #281's head; no PRs.
+
+| # | Type, state (updated) | Title | Relevance |
+|---|---|---|---|
+| 269 | issue, open (12-05) | Atomizer Collection Cup Failure And Prevention | Parent of #302/#331. Atomizer side only. |
+| 133 | issue, open (11-28) | Potential acquisition of a laser powder bed fusion printer | Buy-instead-of-build thread (52 comments, 1 since 11-15). Feeds #245, #166, #193. |
+| 245 | PR, open (11-09) | Add desktop LPBF (Al) and DED (Cu) printer surveys | 14 commercial desktop systems; background to #260. |
+| 243 | PR, open (11-28) | Add M2 single-track pilot and schedule (stainless steel, BYU Concept Laser M2) | The existing-machine route (49 comments). Only DAL thread matching "depowder". |
+| 175 | PR, open (11-28) | Sieve order for atomized powder: No. 60 scalp + 20–63 µm LPBF cut (#152) | Defines the cut that feeds the printer; #266's DEM assumes "sieved 15–63 µm" (`powder-spreading.md`:76). |
+| 305 | issue, open (11-30) | ITAR | Reply says #266 "already has a co-axial photodiode. Adding closed-loop control would make it 2B910 hardware": https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/305#issuecomment-7286374112 |
+| 310 / 312 | issue / PR, open (12-02, 12-03) | Skills from the MRS talk… | `machine-design-visuals` skill "covers the desktop LPBF work in #260, #266, #281 and #294". |
+| 313 / 316 / 322 | issue open / PR **merged 12-03** / PR open (12-05) | Project page for this repository | Public page has a desktop-LPBF section; needs updating if the design changes. |
+| 324 | issue, open (12-04) | ME 372 today: animated simulation visuals… | Slides on "our custom desktop LPBF machine only", sources pinned to #294's 555a01d; branch `claude/issue-324-20261204-1832`, no PR. |
+| 319 | issue, open (12-02) | Magnesium LPBF printing | Would add Mg powder safety and handling requirements (not read). |
+| 277 | issue, open (11-28) | New Alloy Discovery Campaign | Kickoff transcript: a small plate rules out "tensile tests in an accepted form": https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277#issuecomment-7123432962 |
+| 120 | issue, open (11-28) | Advanced Materials collection article | Figure plan counts on the printer; "The desktop LPBF hasn't been ordered.": https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350 |
+
+Context only: #320 / #321 (advanced-manufacturing survey), #284 / #285 (Al LPBF workflow figure, benchmark alloys), #234 (cleaning sieves, 11-04). Searches for "powder recovery" return nothing. "brush" matches only atomizer and sieve threads (#309, #234, #231, #175; judged by title, not opened).
+
+#### #266 in detail
+
+- **PR body** is still the 2026-11-13 first-pass text ("First pass at a lab-built desktop LPBF machine…", "39-line BOM", "Not yet quoted or reviewed by BYU's Laser Safety Officer or EHS"). It names no version. On the head, README's status block stops at "Round 6 (2026-11-25)", `followup-checks.md` §0 runs to "Round 10 (2026-11-27)", and `build-sequence.md` has "Version 4, 2026-11-30".
+- **Where things live** (under `desktop-lpbf/` on the head):
+  - **Design:** `README.md` (index, concept), `low-profile.md`, `modules.md`, `hot-swap.md`, `operations.md`, `robot-ops.md`, `followup-checks.md` (round log). Model: `cad/lpbf_low.py` with `modules_low.py`, `automation.py`, `module_params.py` (276 parts at round 6; last changed 93adcd2, 11-27). STEP: `cad/out/desktop-lpbf-low.step`.
+  - **BOM:** `bom.csv`, 64 lines, $76,339–161,155 (`completeness-audit.md`; README §6 still prints $70,478–154,119). Last changed ccb2d9d, 11-25. Side lists: `electrical-bom.csv`, `optics-bom.csv`, `fasteners.csv`, `tooling-bom.csv`, `robot-tooling.csv`.
+  - **Drawings: no shop drawings exist on the head** (no PDF or DXF in the tree). There are two STEP exports, 21 tooling STEPs (`analysis/out/assembly/tooling/`), electrical diagrams (`analysis/out/electrical/single_line.png`, `interlock.png`, `panels.png`) and CAM output (`analysis/out/machining/`).
+  - **Animation:** `build-sequence.md`; renderers `cad/render_build.py`, `render_machining.py`, `render_scale.py`, `render_low.py`; outputs in `cad/img/sequence/` (`build-v4-1080p.mp4`, `build-v4-sheet.jpg`). The committed `build.mp4` and GIFs are still v3.1 (880 × 540); the 4K file is only on YouTube. Robot build: `robot-build/video.md`, `cad/robotbuild/`, `cad/img/robotbuild/robot-build.mp4`.
+
+| Date | Step |
+|---|---|
+| 11-13 | First pass from #260 (README, 39-line BOM) |
+| 11-17 | PR opened; CadQuery model (120 parts); low-profile layout on a VLM tray (564 mm tall); heated plate, Ø25/50/75 modules, S/M/L reservoirs |
+| 11-19 | Real fasteners, hot-swap study; build animation v1 (ZGwjNoBWEmw) |
+| 11-20 | Follow-up checks; round 3: chamber becomes a through-frame plus bolted floor plate, nothing needs 5-axis |
+| 11-22 | Round 4: electrical, optics, outsourcing quotes, BOM audit; animation v2 (13vLrdFv0to) |
+| 11-23 | Round 5: overflow jar comes out by hand, six liners, logos, OEM parts |
+| 11-25 | Round 6: zero-point clamps, jar moved with a robot grip fin; animation v3 (54KqThbeVOg, 3:24); round 7 robot-build video (23:12, not uploaded) |
+| 11-26 | Round 8 robot-build (33:17, not uploaded) |
+| 11-27 | Round 9 (B9k2RO6CxCM, 40:57); v3.1 (lZLwp2oRw0w, unlisted); round 10 (s2SrsYvCxkE, 40:09) |
+| 11-30 | Animation v4 (X_4BOucR8GU, 4K, 2:54, nine chapters) |
+
+- **Its own open items:**
+  - **Round 6 "Decisions for Sterling"** (`followup-checks.md`; no later comment answers them): LED bar outside the chamber; the upper inlet slot's feed and a larger blower; "how the funnel drains the slot's back end"; the jar's toggle clamp for robot tending; door hinge or latches; gland plate; S25's handle. 23 hand operations still fail on M50.
+  - **README §7:** is a PRC laser acceptable; which plate size the coupons need; LSO and EHS contacts; the go/no-go week.
+  - **Every round:** nothing built, quoted by a shop, or reviewed by the LSO or EHS.
+- **Last three claude comments:**
+  1. v4, 11-30: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493. Done: all five asks (4K, MakeHuman person, fixed cameras, machining 46 s instead of 82 s, story kept). No not-done list.
+  2. Round 10 result, 11-27: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7228246235. Done: 27,256 frames audited, 0 real clipping; F15, F26, F27, F57 by robots; F18 3 of 4 screws. Not done: F35, F39 and F18's first screw by the robots; one 1.8 m MiR reverse; the screw presenter's nest not in the frames; the YouTube description miscounts frames.
+  3. Round 10 first attempt, 11-27: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7224780334. Progress checklist only; ended out of usage credits; the same job's retry produced item 2.
+
+#### Sterling's requests since 2026-11-20
+
+All 73 comments on #266 are sgbaird (37) or claude[bot] (36). No student commented on #260 or #266; machinist feedback is quoted by Sterling.
+
+| Thread, date | Request (URL), gist | Answer |
+|---|---|---|
+| #260, 11-19 | https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260#issuecomment-7025709787 Add narration, re-time, upload unlisted. | **Not at all.** Run 44642216392 cancelled 11-20 00:39; checklist stuck at step 1 (https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260#issuecomment-7025716780); no narration files on the branch. |
+| #260, 11-20 | https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260#issuecomment-7050711391 "Reaffirming the move to #266". | Note, no request. |
+| #266, 11-20 04:15 (retry 13:45) | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7030220919 Follow-up simulations, machining-aware CAM, tooling BOM, DEM, Edison, seals, used and cheaper-part costs. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7041099336 (first run's runner died at 86 min). Rest closed in rounds 3–6. |
+| #266, 11-20 21:25 (retry 21:59) | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7050992244 UR12e/MiR250 as in byu-vcl PR 318; machinist's worries (big first part, 5-axis, gasket collisions); robots assemble and machine; safety; re-run all. | **First run errored at 29 min, out of `opus` credits** (https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7050999496). Retry partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7051629464 |
+| #266, 11-20 21:34 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7051167176 Refine OEM part models from photos and video; deboss VCL logo and Y. | **Errored at 19 min, out of credits, pushed nothing** (https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7051174281). Done late, partly, in round 5; video reconstruction "out of proportion by 26 %". |
+| #266, 11-22 05:13 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7074629386 Fix the install error; finish what was left; outsourcing quotes; electrical (PCBs?); optics. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7074633142 |
+| #266, 11-22 05:15 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7074645507 Upload public, no notification. | Fully (v2): https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7074649695 |
+| #266, 11-23 22:11 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7115442509 Human looks weird; vacuum tightness without the solid block; pump type; effect on prints. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7115451996 (dry scroll roughing pump, no turbo). |
+| #266, 11-23 22:13 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7115494383 Do round 4's not-done list. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7115502251 |
+| #266, 11-25 00:31 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7148602067 Do all of round 5's not-done; re-upload; his views on LED bar, zero-point clamps, collimator, Y. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7148609990 (v3). Its "Decisions for Sterling" are unanswered. |
+| #266, 11-25 05:10 (retries 20:55, 21:11) | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153522857 Video of two mobile manipulators doing all machining and assembly; running cost new vs used; lead times; labour for the 287 h. | **First run out of credits at 09:14** (https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153529041); a retry **errored after 2 s** (https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7174385953). Round 7 partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7174733745 |
+| #266, 11-25 05:12 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153551935 Human still weird. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153557882 |
+| #266, 11-25 05:15 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153592862 Is a chamber camera built in; high-speed video, pyrometer, metadata. | Fully as an answer: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7153599208 ("none of this is in the CAD model or the BOM"). |
+| #266, 11-25 06:20 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7154686793 New PR fleshing out monitoring. | Fully, in #281 (unmerged draft). |
+| #266, 11-26 03:42, a Fable run (retry 06:47) | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7181947370 Moonwalk, motion sickness, collisions, dummy tool paths; two-person lift; arms in tandem. | **Errored at 33 min (`fable` credits)**: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7181955464. Round 8 partly; fixed by round 10. |
+| #266, 11-26 03:43 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7181972236 New PR on designs reaching a working machine in 3–6 weeks. | Fully, in #294 (unmerged). |
+| #266, 11-27 07:36, 07:42 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7212737569 Deal with the above; use the full 6 h. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7212744409 (234 real-clipping pairs, five failing steps left). |
+| #266, 11-27 07:39 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7212680342 Standing rule: YouTube public without notifying for major changes, unlisted for small ones. | Fully; recorded in `robot-build/video.md`. |
+| #266, 11-27 17:46 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7224771273 Round 10: no real clipping; robots do the five failing steps; new upload. | Partly (the last three comments above, items 2-3). |
+| #266, 11-30 13:17 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279628182 v4 for the MRS talk. | Fully. |
+| #249, 11-23, 11-26, 11-27 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249#issuecomment-7116525858, https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249#issuecomment-7184315334, https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249#issuecomment-7212583321 Run the CFD and combine; write our own model; do its not-done items. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249#issuecomment-7212591506 (one run out of credits at 07:04 on 11-27). |
+| #281, 11-25 (three pings) | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281#issuecomment-7174723320 Continue the monitoring run. | Two starts errored at 0–2 s (out of credits); then fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281#issuecomment-7174732859 |
+| #281, 11-26, 11-27 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281#issuecomment-7184966968 Do all "Not done". | Fully against that list, after two runs ran out of credits: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281#issuecomment-7215165024. The PR body keeps a new not-done list (guard floor cover, AE spring and quote, BW light rating). |
+| #294, 11-26 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7183343482 Model FT-0, FT-1, FT-1V and the progression. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7183349181 |
+| #294, 11-27 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7213184941 "quite lazy"; use 6 h and the parent PR's latest results. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7215694931 |
+| #294, 11-28 | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7237099555 Do "What wasn't done" where possible. | Partly: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7237788042. Video still on the round-1 model; foot plates, FT-1V brace, door clamps and vent not drawn; nothing timed. |
+| #269, 12-04 (a student) | https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269#issuecomment-7422436070 a student: flange OD 75.89 mm, mouth ID 48.88 mm, height written "24mm". | Fully: B′ redesign reads 240 mm off his tape photo: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269#issuecomment-7432378942 |
+| #269, 12-05 06:05 | https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269#issuecomment-7433094743 Animate making the cup and repairing the stock one; exact links and prices. | Fully: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269#issuecomment-7433101602 → #331. |
+| #331, 12-05 15:52, medium effort | https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331#issuecomment-7440819709 Embed the GIF and steps; why so expensive. | Fully in 1 min: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331#issuecomment-7440827900 ($507 had counted only priced lines; cup parts $392; about $530 is tooling). |
+
+PRs #270 and #302 have no comments.
+
+#### Brush-based powder recovery
+
+Sterling's remark: https://github.com/vertical-cloud-lab/byu-vcl/pull/488#issuecomment-7373873181 ("a better way to collect the leftover powder that reduces cross-contamination… using a brush of some kind. That might warrant a modification of the LPBF system itself").
+
+**No DAL thread covers it.** #266's docs describe the current powder path as follows:
+- README §3.3: "**Small overflow.** It is sealed and recoverable, because every gram of a new alloy matters."
+- `modules.md` §4: "At the end of a build, the recoater sweeps loose powder into the overflow." And: "the overflow jar is weighed after each build to close the mass balance."
+- Operation U4.8: "Sieve (63 um) and return powder in the glovebox; log mass". `powder-spreading.md`: "**Sieve the overflow** before reuse, since it is coarse-enriched."
+- `requirements-later.md` §4, plate removal route 1: "**Through the door, after vacuum depowdering.** This is the simplest." Cleaning: "a floor sloped to the overflow… a KF-25 port for a HEPA vacuum wand, and argon sweep jets".
+- `hot-swap.md`: "**Not solved: the funnel can't drain the slot's back end by gravity.**" Options, "none drawn": a pneumatic vibrator, an argon pulse, or "A slot-length overflow bin instead of a round jar". "Decide before the funnel block is machined."
+
+What a brush would touch in the current design:
+- **Recoater:** BOM M5 already lists a "carbon-fiber brush" blade cartridge (for spreading; the model's default is the HSS blade). Cartridges sit on 2 × Ø3 dowels and 2 ball plungers, robot-swappable.
+- **Overflow:** a 104 mm slot at x 90–110, a 316L funnel block whose pocket slopes 13°, and a KF-40 2.5 in 316L cup of about 104 cm³ on a toggle clamp with a grip fin (BOM M4). An L75 build fills it after about 22 mm, and removing it vents the chamber. The robot can't open the toggle clamp yet.
+- **Chamber floor and walls:** flat blade path (|y| ≤ 52 mm), 5 mm coves, six 0.5 mm 316L lift-out liners kept per alloy family.
+- **Vacuum cleaning it would replace or precede:** robot job "Chamber vacuum, 3 lanes (wand from the MiR cradle)" passes, but "**The vacuum misses one strip**… under the dose chute (x < −60 mm, |y| ≤ 50 mm)". BOM A2 carries the vacuum (McMaster 5572N116, $3,189.78; alternative "Ruwac MX200 wet immersion separator (quote; recommended for Al)").
+- **Build module:** the plate's carbon-filled PTFE rim wiper and the plate rising 8 mm above the floor at unload.
+- **Collection cup:** no interface with the printer.
