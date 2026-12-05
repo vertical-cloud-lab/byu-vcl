@@ -1007,6 +1007,36 @@ Also new, as the issue asked: the counters say what they count (designed, made, 
 only promising alloys finish every step; a line under each plot says why a flat curve is flat; money is cumulative
 spending per lab over time, not a budget bar.
 
+### Sterling's YouTube comments on Ty6njW-GF74, for round 6's re-cut (2026-12-05)
+
+From the Dec 4 meeting ([issue 425](https://github.com/vertical-cloud-lab/byu-vcl/issues/425)). The code is ready; the
+re-cut waits on round 6 (below). The previews use round 5's data and show only the code working:
+[`twin_video_r6prep_ebsd_tilt.jpg`](../out/twin_video_r6prep_ebsd_tilt.jpg),
+[`twin_video_r6prep_why_panel.jpg`](../out/twin_video_r6prep_why_panel.jpg).
+
+| At | Comment | What the cut does now | Code |
+|---|---|---|---|
+| 5:11 | "EBSD would need to be collected at the 70 deg angle" | The SEM part is two setups: the beam scans the flat sample for SE, BSE and EDS; the section then tilts on its holder to 70° (read from `twin/instruments/ebsd.py`'s note), with the angle drawn between the beam and the face normal, and a second scan gives EBSD. When the replayed run has round 6b's `ebsd` switch on, the line adds the setup time the twin books (`round6b.EBSD`) | `exp_sem`, `exp_data.ebsd_tilt_deg`, `ebsd_setup`, `narration_exp5.json` sem1-sem2b |
+| 11:32 | why each lab stops or keeps spending | A panel over the replay from the day the automated lab stops improving (`replay5.why_day`), one row a lab, from the run's own records (`data5.Run.money_status`): out of money (when 90 % was spent, what the rest pays for), still spending (pace, new designs a week, what it waits on over the last 28 days, the targets it hasn't reached), or stalled. The line at that mark says the same | `replay5.why_lab`, `why_panel`, `cut5.why_facts`, `narration5.json` rep7-rep7c |
+| 11:54 | "total cost shouldn't have been limited" | Round 6 has no limit. Then the replay opens without a budget (rep1b), the panel's automated row says money is tracked, not limited, and nothing tells it to stop (round 6b's `why6.md`), and "never on money" is said only when no wait that day was for money | `narration5.json` rep1b, rep7b; `replay5.why_lab` |
+
+`exp_data.load_facts` now computes a committed `facts.json` again when it predates the tilt (`stale`); for round 5
+that takes 5 s and adds only `al.ebsd.tilt_deg` and `al.ebsd.setup`.
+
+**Left before round 6's re-cut** (as of PR 427's run [47545621248](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545621248), head `2c0ba72`):
+
+1. Tier 1b: dispatch *twin round 6 slices* with branch `claude/twin-round6` and plan `out/twin6/slices/tier1b.json`
+   (192 runs, 484 CPU-hours, 16 jobs; about 9.3 h on 9V45 runners or 19.6 h on 7763s), then each next wave with
+   `resume_run_id` (`notes/twin_round6.md` 12.8). The jobs refuse any `twin/` tree but `560e1ff`, and `twin/video/`
+   is inside `twin/`: don't merge this cut's branch into `claude/twin-round6` before tier 1b's rows are in.
+2. The fold, then `twin/like6.py` and `out/twin6/like6.json` with `like5.json`'s keys (One switch for the round).
+3. On the cut's side, once those exist: merge round 6b into this branch (it has round 6 at `2f9ba85`); write
+   round 6's entry in `figs5_intro.CHANGES` and its two lines (chg1, chg2) for round 6's rules (no money limit, the
+   market, pre-coated crucibles, the HPC stream at scale, the Dec 4 notes): until then the card shows round 5's and
+   `claims()` fails, by design; then `TWIN_VIDEO_ROUND=6 python -m twin.video.cut5 all`, the audit and the upload
+   (public, subscribers not notified). The lab comparison's money lines already have no-limit wordings
+   (`narration5_labs.json` mon1, mon2 and take3 `alt`), which read `like6.json`'s `money.end` medians.
+
 ### What it cost on the runner
 
 On the runner (4 cores, 16 GB), 2026-11-27, with the first attempt's work already done (its narration, numbers and figures, and 894 of the floor-space track's 1,284 frames):
