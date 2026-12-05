@@ -280,6 +280,7 @@ same `allowed_bots: vcl-bot` and sender-filter lines in its `claude.yml`.
 | --- | --- |
 | `HF_TOKEN` | Hugging Face `byu-vcl` account, fine-grained: read + write contents/settings of own repos. Enough to duplicate Spaces (`duplicate_space`), upload files, and set Space-side secrets (`add_space_secret`). |
 | `GH_READ_PAT_STAGING` | Fine-grained GitHub PAT, Contents: read on the private `sgbaird/agent-staging` drop box only. See "Receiving files from other repos" above. |
+| `CUBOS_FORK_DEPLOY_KEY` | SSH deploy key, write access to the lab's CubOS fork (`vertical-cloud-lab/CubOS`) only: git over SSH, no API. Same key as digital-alloy-lab's. See [Contributing to CubOS](#contributing-to-cubos-vertical-cloud-labcubos--ursa-laboratoriescubos). |
 | `ZENODO_API_TOKEN` | Zenodo personal access token, scopes `deposit:write` + `deposit:actions`. |
 | `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` | Base64 `token.pickle` for the **BYU Vertical Cloud Lab** channel (`UCKC7WzMu6QEh7O55zZlT2lw`), scopes `youtube.upload` + `youtube.readonly` only — can upload, cannot delete or edit. Use via `youtube/yt_service.py`. |
 | `YOUTUBE_TOKEN_PICKLE_B64` | Full-control token for the same channel. **Not** in `claude.yml`: an environment secret of `youtube-admin`, used only by `claude-youtube.yml` (`@claude-youtube`, sgbaird only, each run approved by sgbaird). See `youtube/README.md`. |
@@ -490,6 +491,55 @@ it behaves normally. Verify the MQTT path with the board on its own power, not o
 
 Board backups (including the pre-existing `my_secrets.py`) are on the Pi under
 `~/pico-backups/<timestamp>/`, and the board keeps its own `my_secrets.py.bak`.
+
+## Contributing to CubOS (`vertical-cloud-lab/CubOS` → `Ursa-Laboratories/CubOS`)
+
+[`vertical-cloud-lab/CubOS`](https://github.com/vertical-cloud-lab/CubOS) is the lab's public
+fork of [`Ursa-Laboratories/CubOS`](https://github.com/Ursa-Laboratories/CubOS), the software
+the CubXL runs. Ursa invited a PR for the stir module
+([byu-vcl issue 133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-6695975301)).
+`CUBOS_FORK_DEPLOY_KEY` (job env in `.github/workflows/claude.yml`) is an SSH deploy key with
+write access to the fork and nothing else, shared with digital-alloy-lab.
+
+**The key can push to the fork but can't open a PR anywhere.** A deploy key only speaks git over
+SSH: no API, so no PRs, comments or reviews. Every PR, into the fork's own `main` or onto Ursa,
+ends as a link that a person clicks, and the PR opens under their name.
+
+1. **Load the key and sync the fork.** Work in `/tmp`, never in this checkout:
+   ```
+   (umask 077 && printf '%s\n' "$CUBOS_FORK_DEPLOY_KEY" > /tmp/cubos_fork_key)
+   export GIT_SSH_COMMAND="ssh -i /tmp/cubos_fork_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+   git clone https://github.com/Ursa-Laboratories/CubOS.git /tmp/CubOS && cd /tmp/CubOS
+   git push git@github.com:vertical-cloud-lab/CubOS.git refs/remotes/origin/main:refs/heads/main
+   git checkout -b claude/vcl-<issue>-<slug>
+   ```
+   The sync push is a fast-forward of the fork's `main` to upstream's. A ruleset on the fork's
+   `main` refuses anything else (and deletion), so if it's refused, the fork's `main` has commits
+   of its own: say so and stop.
+2. **Follow CubOS's own rules.** Read its `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`, and
+   run its tests before pushing. The CubXL runs CubOS `496819c` plus the patches in byu-vcl's
+   [`cubos/patches/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/main/cubos/patches).
+   Port a change onto current upstream `main`; don't send a patch against `496819c`.
+3. **Push the branch to the fork:**
+   `git push git@github.com:vertical-cloud-lab/CubOS.git claude/vcl-<issue>-<slug>`.
+   Never push to the fork's `main` except the sync above, and never force-push a branch someone
+   has opened a PR from. Leave CubOS's `.github/workflows/` alone unless the change needs it.
+4. **Hand over the PR link** in your comment, with the title and body ready to paste:
+   - onto Ursa: `https://github.com/Ursa-Laboratories/CubOS/compare/main...vertical-cloud-lab:CubOS:<branch>?expand=1`
+   - inside the fork: `https://github.com/vertical-cloud-lab/CubOS/compare/main...<branch>?expand=1`
+
+   Say who should click it: by default the person who pinged you. A series with its own script
+   (byu-vcl's `cubos/fork/*/open_pr.sh`) does steps 1, 3 and 4 itself.
+
+- **Only push to the fork when the person pinging you asks for a CubOS change or PR**, never as
+  a side effect of other work.
+- **Ursa is outside the lab, and its repo is public.** Treat the code, commit messages and PR
+  text like anything else posted publicly from this repo. Also leave out links that won't resolve for
+  Ursa (ME orders, private repos), and keep lab-specific configs (deck files, the CubXL's
+  gantry YAML) out unless the change needs them.
+- Never echo the key, and never write it anywhere but a `0600` file under `/tmp` (no repo, no
+  commit, no artifact). If it's unset or the push is denied, say so and stop. It doesn't expire;
+  it's revoked by deleting it under the fork's Settings → Deploy keys.
 
 ## Printing on the lab's Bambu Lab printers (`@claude-print`)
 
