@@ -1098,7 +1098,8 @@ is the same as tier 1, since the notes barely change the measured run times. To 
 (`.github/workflows/twin-slices.yml` on `main`) with branch `claude/twin-round6` and plan
 `out/twin6/slices/tier1b.json`, then each next wave with `resume_run_id`, as for tier 1
 ([`slices/README.md`](../out/twin6/slices/README.md)). Its rows go to `runs/arms.slice-tier1b-<k>.jsonl`. Any change
-to `twin/` before then needs a new plan, because the jobs refuse any other tree. [`left.md`](../out/twin6/left.md):
+to `twin/` before then needs a new plan, because the jobs refuse any other tree. (Re-cut on twin tree `eff7533`, commit
+`b3dabbc`, with the same jobs: 13.14.) [`left.md`](../out/twin6/left.md):
 484 core-hours left in tier 1b, about 3,570 in tiers 2-5.
 
 ### 12.9 Left for later
@@ -1460,6 +1461,10 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 
 * `python -m twin.like6` runs in about 45 s and gives the same `like6.json` twice (its bootstrap draws are seeded).
 * The late fees are priced as the engine priced them (13.2).
+* `twin/tests/test_like6.py` (2 tests): the video's names on tier 1's rows, and tier 1's rows relabelled as tier 1b's
+  (`dec4` on, ids `r6b_`) in a scratch `TWIN6_OUT`, where `like6` switches its basis to tier 1b and gives the same
+  medians and replay seed.
+* The GP check passes on the engine with the supply option (13.14), and `bench6.by_id()` gives the same 1,584 ids.
 * **The video's names work on round 6's rows.** `load_all`, `gk`, `median_seed`, `arm_stats`, `to_target`,
   `counters` and `HORIZON` were called on tier 1's rows the way `twin/video/data5.py` (PR 512's branch) calls them,
   and give the replayed arm, its seed and both labs' medians. One thing in `data5.py` itself will fail on a round 6
@@ -1475,7 +1480,28 @@ are now the baseline (13.1). The three places now say so.
 
 ### 13.14 Tier 1b, re-cut
 
-<!-- TIER1B -->
+**Re-cut on the final tree; not dispatched.** [`slices/tier1b.json`](../out/twin6/slices/tier1b.json) was made on
+twin tree `560e1ff`. This job's `like6.py`, `tables6.py`, the supply option and a test changed `twin/`, so the workflow
+would have refused that plan (`ci/twin_slices.py check-tree` on it: exit 1). It is re-cut with the same command and
+inputs (`python -m twin.bench6 plan arms --name tier1b --jobs 16 --speed 9V45=1 --speed 7763=2.1`, with the plan's
+note) on twin tree **`eff7533`** (`eff7533575655808539eb5c6afb6e5d81cc578a9`, commit `b3dabbc`, clean): the same 16
+jobs with the same run ids and estimates as before, 192 runs and 484 CPU-hours, 2 waves on EPYC 9V45 runners (about
+9.3 h of wall-clock) or 4 on EPYC 7763 (19.6 h). Every run has all five Dec 4 switches on (ids `r6b_...`); the supply
+option is off.
+
+**The checks the workflow runs on a plan, run here:** `check-tree` (exit 0: `twin/` at the head is the plan's engine),
+`jobs` (16 jobs) and `python -m twin.gpcheck6` (exit 0 in 199.5 s on this job's AMD EPYC 9V74: tier 1's reference,
+round 6b's and the two late runs all match; [`checks/gpcheck_check_b3dabbc.json`](../out/twin6/checks/gpcheck_check_b3dabbc.json)).
+
+**To run it** (Actions → *twin round 6 slices*, the workflow installed on `main`):
+1. Wave 1: branch `claude/twin-round6`, plan `out/twin6/slices/tier1b.json`, `resume_run_id` empty (`max_parallel`
+   and `jobs` empty too). Its rows go to `runs/arms.slice-tier1b-<k>.jsonl`.
+2. Each next wave: the same branch and plan, with `resume_run_id` set to the previous wave's run id (the number in its
+   URL). Repeat until `out/twin6/slices/tier1b/status.md` lists nothing.
+3. Then `python -m twin.bench6 fold` and `python -m twin.like6`, which reads tier 1b's rows instead of tier 1's once
+   all twelve arms have 12 seeds.
+
+Nothing under `vertical-lab/twin/` may change before the last wave, or the plan has to be re-cut again.
 
 ### 13.15 Left for later
 

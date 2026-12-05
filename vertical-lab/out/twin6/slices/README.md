@@ -8,7 +8,7 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
-| `tier1b.json` | tier 1b's plan: the same 192 runs with Sterling's Dec 4 notes (round 6b, all five switches, ids `r6b_...`; tier 1's own rows are now the experiment `arms_pre`), made on twin tree `560e1ff` (commit `6ca6923`; notes, section 12) |
+| `tier1b.json` | tier 1b's plan: the same 192 runs with Sterling's Dec 4 notes (round 6b, all five switches, ids `r6b_...`; tier 1's own rows are now the experiment `arms_pre`), re-cut on twin tree `eff7533` (commit `b3dabbc`; notes 13.14) with the same jobs and estimates as when it was first made on `560e1ff` (commit `6ca6923`; notes, section 12) |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |
