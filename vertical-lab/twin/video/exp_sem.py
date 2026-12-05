@@ -121,6 +121,7 @@ class SEM(Segment):
         self._prep_ebsd()
         f = self.f
         self.tilt = float(f["ebsd"]["tilt_deg"])                     # the twin's EBSD model's tilt (exp_data)
+        self.setup = f["ebsd"].get("setup")                          # its own times, when the run booked them
         tilt = f"{fmt(self.tilt)}°"
         self.captions = [
             (1.0, 6.4, "One electron beam scans the sample line by line. Each detector catches a different signal "
@@ -293,9 +294,14 @@ class SEM(Segment):
             cv.text(cx + CELL_W - 14, cy + 15, SAMPLE[key], 17, cond=True, fill=INK2, anchor="ra")
         # the note under the schematic
         cv.tag(322, 730, "illus", "schematic, not to scale", size=16)
-        cv.para(324, 774, f"Setup 1, flat: SE, BSE and EDS (the powder lot and the section are separate scans). "
-                          f"Setup 2: the section tilted {fmt(self.tilt)}° for EBSD.", 17, 304, fill=INK2, cond=True,
-                lh=1.32)
+        words = (f"Setup 1, flat: SE, BSE and EDS (the powder lot and the section are separate scans). "
+                 f"Setup 2: the section tilted {fmt(self.tilt)}° for EBSD")
+        if self.setup:
+            words += (f": the twin books {fmt(self.setup['setup_min'])} min to set it up and "
+                      f"{fmt(self.setup['map_min'])} min to map.")
+        else:
+            words += "."
+        cv.para(324, 774, words, 17, 304, fill=INK2, cond=True, lh=1.32)
 
     # ------------------------------------------------------------------------------------------ timing helpers
     def _focus(self, key: str, t: float) -> float:

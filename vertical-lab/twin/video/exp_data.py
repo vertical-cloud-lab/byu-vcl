@@ -610,6 +610,22 @@ def ebsd_tilt_deg() -> float:
     return float(m.group(1))
 
 
+def ebsd_setup() -> dict | None:
+    """The second setup's own times, when the replayed run booked EBSD as one (round 6b's Dec 4 switch ``ebsd``,
+    twin/round6b.py ``EBSD``: the flat imaging, the tilt set-up and the map), in minutes; None when the round's
+    engine booked EBSD with the other SEM signals (rounds 5 and 6 before the switch), so the chapter names no time."""
+    if not R5:
+        return None
+    try:
+        from twin import round6b as R6B
+    except ImportError:
+        return None
+    if not R6B.d4_of(replay5()["row"]["cfg"].get("opts")).get("ebsd"):
+        return None
+    E = R6B.EBSD
+    return dict(flat_min=round(60 * E["flat_h"]), setup_min=round(60 * E["setup_h"]), map_min=round(60 * E["map_h"]))
+
+
 def facts() -> dict:
     """Every number the chapter shows or speaks, by path (written to facts.json; the narration's ``nums`` point
     here, and the test compares them)."""
@@ -685,6 +701,7 @@ def facts() -> dict:
         tensile=dict(ys_MPa=_r(ten["ys_MPa"], 0), uts_MPa=_r(ten["uts_MPa"], 0), el_pct=_r(ten["el_pct"], 1),
                      E_GPa=_r(ten["E_GPa"], 0), bars=int(ten["n_bars"]),
                      truth_ys=_r(al.part["strength"]["ys_MPa"], 0), truth_el=_r(al.part["strength"]["el_pct"], 1)))
+    out["al"]["ebsd"]["setup"] = ebsd_setup()
     # copper
     scr, imm = cu.measure("corrosion_screen"), cu.immersion()
     cs = cu.sims()

@@ -386,6 +386,7 @@ CONDITIONS = {
     "no_tc": lambda F: F["sim_kinds"]["calls"].get("sim_tc", 0) == 0,
     "profile_illustrative": lambda F: F["heat"]["kind"] == "direct age" and not F["heat"]["modelled"],
     "footage": lambda F: F["footage"]["kind"] == "footage",                   # an aluminium clip, not only the photo
+    "ebsd_setup": lambda F: F["al"]["ebsd"].get("setup") is not None,         # the run booked EBSD as its own setup
 }
 
 
