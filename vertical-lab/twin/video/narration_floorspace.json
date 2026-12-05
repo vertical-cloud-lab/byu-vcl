@@ -6,7 +6,7 @@
          "7.1": "seven point one"},
  "lines": [
   {"id": "f1", "phase": "conv", "at": 0.8,
-   "text": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
+   "text": "Forty-three instruments, laid out four ways. These are design layouts, not built labs.",
    "shows": "title: 43 instruments, three layouts; 'design layouts, not built labs'"},
   {"id": "f2", "phase": "conv", "at": 7.0,
    "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",

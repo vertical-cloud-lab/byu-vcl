@@ -9,11 +9,11 @@
  },
  "lines": {
   "f1": {
-   "text": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
-   "spoken": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
-   "phonemes": "fˈɔːɹɾiθɹˈiː ˈɪnstɹəmənts, lˈeɪd ˈaʊt θɹˈiː wˈeɪz. ðiːz ɑːɹ dɪzˈaɪn lˈeɪaʊts, nˌɑːt bˈɪlt lˈæbz.",
-   "seconds": 5.18,
-   "sha256": "4d996b28706b5090bb19cb7bdea782c61a07df380b51826ff70ccd2fde546720"
+   "text": "Forty-three instruments, laid out four ways. These are design layouts, not built labs.",
+   "spoken": "Forty-three instruments, laid out four ways. These are design layouts, not built labs.",
+   "phonemes": "fˈɔːɹɾiθɹˈiː ˈɪnstɹəmənts, lˈeɪd ˈaʊt fˈɔːɹ wˈeɪz. ðiːz ɑːɹ dɪzˈaɪn lˈeɪaʊts, nˌɑːt bˈɪlt lˈæbz.",
+   "seconds": 5.1,
+   "sha256": "b576d9bf0c8a9eb0b418761ab13125511c337a987c1c501a05fe840658181f48"
   },
   "f2": {
    "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",

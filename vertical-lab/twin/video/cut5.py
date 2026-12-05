@@ -99,6 +99,15 @@ def _mark_layer():
     return _S["mark"]
 
 
+def fit(fr: np.ndarray) -> np.ndarray:
+    """A segment's frame at the cut's size: floorspace_cut draws at 1920 x 1080 whatever TWIN_VIDEO_SIZE says, and a
+    frame of the wrong size would be read by the encoder as several frames."""
+    fr = np.asarray(fr)
+    if fr.shape[0] == H and fr.shape[1] == W:
+        return fr
+    return np.asarray(Image.fromarray(np.ascontiguousarray(fr[..., :3], np.uint8)).resize((W, H), Image.LANCZOS))
+
+
 def mark(fr: np.ndarray) -> np.ndarray:
     """Every frame of a cut built on baseline rows says so (the request on PR 512: "baseline, not results")."""
     if BASELINE is None:
@@ -567,7 +576,7 @@ def render_piece(name: str, a: float, b: float, out: Path, preset: str) -> dict:
     t0, c0 = time.time(), time.process_time()
     for k in range(n):
         tt = a + k / FPS
-        fr = fn(tt)
+        fr = fit(fn(tt))
         kf = min(1.0, tt / FADE, (dur - tt) / FADE)
         if kf < 1.0:
             fr = St.dim(np.array(fr, copy=True), max(0.0, kf))
@@ -789,10 +798,10 @@ def frame_at(t: float) -> np.ndarray:
     acc = 0.0
     for s in segments():
         if t < acc + s["dur"]:
-            return mark(s["fn"](t - acc))
+            return mark(fit(s["fn"](t - acc)))
         acc += s["dur"]
     s = segments()[-1]
-    return mark(s["fn"](s["dur"] - 0.05))
+    return mark(fit(s["fn"](s["dur"] - 0.05)))
 
 
 def stills(times: list):

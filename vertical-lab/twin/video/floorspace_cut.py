@@ -127,7 +127,7 @@ class Cut:
         S = self.S
         # the title
         ft, fs = ST.font(31, bold=True), ST.font(19)
-        title = "Floor space: the same 43 instruments, three ways"
+        title = "Floor space: the same 43 instruments, four ways"
         tw = max(d.textlength(title, font=ft), d.textlength("Design layouts, not built labs  ·  equipment from PR "
                                                               "318's 3-D lab", font=fs))
         self.panel(d, (ST.px(24), ST.px(20), ST.px(24) + tw + ST.px(38), ST.px(20 + 86)))
