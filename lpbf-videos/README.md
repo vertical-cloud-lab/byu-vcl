@@ -394,9 +394,22 @@ that stop while arm 1 works the container at the front.
 3. **The atomizing plate's swap** (`atom_plate` with `atom_plate_tools`): the plate's slot, the new plate and the
    torque tool go on arm 2's cabinet, as PR 318 has them.
 
-Each is a new beat in `video4a_powder.py`, after beat 7's clean container. Audit it on its own with
-`ARM_AUDIT=1 V4A_FROM=7 V4A_NAME=v4a_from7 xvfb-run -a python video4a_powder.py`, then render 4a again. With arm 2 back on
-its charger at the end (`powdercan.A2_WAIT`), video 4b doesn't change.
+The brushing goes into beat 7, before the valve is shut; the vacuuming and the plate's swap are new beats after
+beat 7's clean container, in that order. To resume, from `lpbf-videos/`:
+
+```bash
+# audit beat 7 and what follows on its own, without drawing (a few minutes): aim for 0 frames, arms and movers
+ARM_AUDIT=1 V4A_FROM=7 V4A_NAME=v4a_from7 xvfb-run -a python video4a_powder.py
+# then 4a again at 1080p30, with its audit and its stage-2 record alongside (about 90 minutes on 4 cores)
+VIZ3D_SIZE=1920x1080 VIZ3D_FPS=30 VIZ3D_AUDIT=1 LPBF_RECORD=out/record xvfb-run -a -s "-screen 0 1920x1080x24" python video4a_powder.py
+python check_text.py out/clean/video4a_powder.mp4 --every 2.0
+# and its bundle again, replacing the dataset's copy
+python unreal/cook.py out/record/video4a_powder bundles/video4a_powder
+python unreal/check.py out/record/video4a_powder bundles/video4a_powder     # must end "all checks passed"
+python unreal/pack_bundle.py bundles packed video4a_powder --upload
+```
+
+With arm 2 back on its charger at the end (`powdercan.A2_WAIT`), video 4b doesn't change.
 
 ## Collision audits of all four videos (2026-12-05)
 
