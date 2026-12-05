@@ -100,16 +100,10 @@ def font(size, bold=False):
     return ImageFont.load_default()
 
 
-# Clips taken from the two PRs stacked on this one, at the commit named, without merging them (they are still under
-# review): PR #320 (claude/issue-303-r5-cutaways), round 2's equipment in cutaway; PR #321 (claude/issue-303-r5-fixes),
-# round 4's review fixes, among them every MiR250 drive at its published 0.3 m/s^2 and the 68SC-2's bar at 3 x 1 mm.
-R2 = "5a39245"
-FIXES = "a34367a"
-# Round 9's two stacked PRs, figures only: #328 (claude/issue-303-edm-orientations), #327 (claude/issue-303-repowder-model)
-EDM = "193778b"
-REPOWDER = "f9db700"          # #327's second pass (round 10): door, clamps, viewport, a second held-out frame
-# Round 12: #332 (claude/bottlenecks-10-a-day-20261108), the bottleneck ladder from one fully tested alloy a day to ten
-BOTTLENECK = "cc31ddc"
+# Round 21: the stacked PRs' pins are gone. PRs #327, #328 and #332 are merged into this branch, so their figures are
+# plain stills from out/ (edm_orientations.png and bottleneck_ladder.png, byte for byte what the long-form took at
+# 193778b and cc31ddc); nothing was ever taken from PR #320 or PR #321 (R2 and FIXES named their commits, unused).
+# from_git and the "gitmp4" / "gitstill" kinds stay for the next stacked PR.
 
 # ===================================================================================================== the chapters
 # Each chapter: a key, its title (also the YouTube chapter line), the card's lines, and its parts in order. A part is
@@ -285,7 +279,7 @@ CHAPTERS = [
                "wire EDM and caught, rinsed in IPA, heat treated as "
                "tensile specimens, then pulled with automatic loading, at room temperature and in a hot chamber, seen in cutaway."],
          parts=[("mp4", "dag/route_dag_ch5.mp4", None), ("mp4", "alloy_workflow.mp4", None),
-                ("gitstill", EDM, "vertical-lab/out/edm_orientations.png", 14.0, "Bars printed flat, vertical and at "
+                ("still", "edm_orientations.png", 14.0, "Bars printed flat, vertical and at "
                  "45 deg, each cut off with the plate on edge from one fixture, each with its own catch (PR #328)",
                  "Three build orientations through the wire EDM (PR #328)")]),
     dict(key="alloy6", title="Alloy route 6/7: sample prep: section, mount, grind and polish",
@@ -394,7 +388,7 @@ CHAPTERS = [
                "staffing, not a machine, sets the rate. Ten a day takes the crucible changed round the clock (by people, "
                "or by robots as in the atomizer chapter), three rePowders and four MIDIs; or a DED front end that "
                "screens compositions as blocks. PR #332: a model, not a measurement."],
-         parts=[("gitstill", BOTTLENECK, "vertical-lab/out/bottleneck_ladder.png", 16.0, "The ladder from about one "
+         parts=[("still", "bottleneck_ladder.png", 16.0, "The ladder from about one "
                  "fully tested alloy a day to ten: what each step adds (PR #332, notes/bottleneck.md)", None)]),
     dict(key="finale", title="The whole lab at speed: an hour, a day, a week, a month",
          card=["Everything at once, sped up: the trays cycling, the arm and the atomizer working, the printer "
