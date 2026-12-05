@@ -165,8 +165,8 @@ The short version, which the two signs carry:
 | --- | --- | --- |
 | Venting and opening the atomizer's chamber or collection chamber; collecting, pouring and bagging its powder; brushing, vacuuming and wiping it down; its filters | **Full face**, P3 or P100 filters | the mask covers them |
 | Any open copper or NAB powder, even a few grams | **Full face** | the mask covers them |
-| Sieving; a spill or visible powder outside the atomizer | **Full face** | the mask covers them |
-| Opening a jar of Al or Si powder, weighing or dosing it, loading the doser, SEM stubs | **Half mask**, P100 filters | **close-fitting goggles**, not safety glasses |
+| Pouring or scooping more than a few grams; sieving; a spill or visible powder outside the atomizer | **Full face** | the mask covers them |
+| Weighing or dosing a few grams of Al or Si powder, and opening its jar to do it; SEM stubs | **Half mask**, P100 filters | **close-fitting goggles**, not safety glasses |
 | Carrying closed jars | none | |
 
 The lab has both kinds: AMAZEMET's two full-face masks with P3 filters and integrated goggles
@@ -192,6 +192,31 @@ concentrations to be produced, use dust goggles"
 aluminium bronze SDS: "Unvented, tight fitting goggles should be worn in dusty areas"
 ([SDS](https://www.concast.com/files/SDS-1%20Aluminum%20Bronze%20Alloys%20US%20English.pdf)). No public SDS
 for NAB powder turned up.
+
+**What machine makers and other labs do.** The closest match to AMAZEMET's two levels is the operating
+manual of Concept Laser's M2 (now Colibrium), whose wording AMAZEMET's follows almost line for line
+([v1.0.15, 2015, pp. 20–25](https://cdn.ymaws.com/members.cshema.org/resource/collection/203727EE-B6C5-49ED-80AE-9C0487082308/1_Operating_Manual_M2_Gen3_.pdf)).
+- Its standard PPE is a P3 "particle-filtering half-mask" and "Protective goggles (tight-fitting)", which
+  "protect the eyes from any powder dust".
+- Its extended PPE adds a "Full breathing mask with particle filter P3", or a "breathing half-mask and
+  protective shield", and heat-protective clothing. The full mask's "integrated face protector protects the
+  entire facial area from a sudden flash fire with a jet of flame".
+- "When working with reactive materials (reactive metal powders and soot residues), the extended PPE must
+  always be worn." Reactive means "the light-metal powders aluminium and titanium and all alloys of these
+  metals", and "All soot residues are among the reactive materials", being so fine that "they are capable of
+  spontaneous ignition".
+
+Other labs spread from strict to lenient *(read once each, by a research pass for this page)*: NIST asks for a
+full-face P100 "during any operation where the metal powder is being manipulated"
+([TN 1801](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf)), Oregon State for a PAPR
+for "loading or transferring powder"
+([SOP](https://atami.oregonstate.edu/sites/atami.oregonstate.edu/files/2023-12/mam_lab_sop_rev8_2023_11_30.pdf)),
+and Michigan State for a "Half-face or full-face respirator with P100 filters"
+([guide](https://ehs.msu.edu/_assets/docs/chem/3d-printing-safety.pdf)). NIOSH's 2025 evaluation recommends
+"manual powder scooping in a ventilated hood or cabinet", and PAPRs for powder vacuuming and opening the
+build chamber ([HHE 2023-0034-3409](https://www.cdc.gov/niosh/hhe/reports/pdfs/2023-0034-3409.pdf)). In a
+measured sieving station, respirable dust peaked above 3 mg/m³ when sieve containers were fastened or
+removed and when powder "was poured openly" ([Karlsson et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10682021/)).
 
 **The atomizer: full face.**
 - AMAZEMET trained the lab that way. In the training videos the trainer says "if you have powder inside, then
@@ -219,8 +244,10 @@ for NAB powder turned up.
   ([DAL#269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269)).
 - The manual would accept a half mask with a visor here. The full face is the better of the two: OSHA trusts
   a half mask to cut the concentration tenfold and a full facepiece fiftyfold (assigned protection factors
-  10 and 50, [1910.134 Table 1](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)),
-  and it is what the lab was trained on and owns.
+  10 and 50, [1910.134 Table 1](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134);
+  the UK's HSE gives 20 and 40, [HSG53](https://www.hse.gov.uk/pubns/priced/hsg53.pdf)), its face piece
+  covers the face against a flash fire, which the fines and soot in the chamber make likeliest, and it is
+  what the lab was trained on and owns.
 - The draft atomizer SOP already says "Wear the full-face P3 respirator to open the chamber or handle
   powder" ([DAL PR #326, line 30](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4d3088c/SOP/atomizer-sop.md?plain=1#L30)).
   For the atomizer that stands. Its "or handle powder" is wider than these signs, which let a half mask do
@@ -240,10 +267,12 @@ for NAB powder turned up.
   ([`respiratory-protection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/respiratory-protection.md),
   #453).
 
-**Sieving and spills: full face.** They are among the tasks with the highest airborne metal in the studies
-above, and the vertical-lab plan puts spills in a full face.
+**Pouring, sieving and spills: full face.** They are the tasks with the highest airborne metal in the
+studies above, with Karlsson's peaks during open pouring and sieving. Concept Laser puts "Brushing,
+scooping, wiping metal powders" of any aluminium alloy in its extended PPE, and the vertical-lab plan puts
+spills in a full face.
 
-**Small amounts of Al or Si powder: a half mask with P100 filters, and goggles.**
+**Weighing a few grams of Al or Si: a half mask with P100 filters, and goggles.**
 - This is AMAZEMET's standard level: a P3 mask and close-fitting goggles. It also covers the AlSi10Mg SDS,
   which asks for at least an FFP1 mask and "safety glasses or chemical goggles", and the silicon SDS's
   "appropriate filtering respirator" and "appropriate eye protection". The vertical-lab plan gives the
@@ -263,7 +292,10 @@ above, and the vertical-lab plan puts spills in a full face.
   "tight-fitting eye protection" that "completely covers the eyes, eye sockets, and the facial area
   immediately surrounding the eyes and provide protection from impact, dust and splashes", where safety
   spectacles are "impact-resistant lenses" with side shields "available on some models"
-  ([OSHA 3151, p. 13](https://www.osha.gov/sites/default/files/publications/osha3151.pdf)). Glasses leave
+  ([OSHA 3151, p. 13](https://www.osha.gov/sites/default/files/publications/osha3151.pdf)). OSHA's own
+  selection chart gives, for dust, "Goggles, eyecup and cover types", and warns that they fog
+  ([1910 Subpart I, Appendix B](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910SubpartIAppB)).
+  The HSE adds that spectacles "may also interfere with the fit of half masks" (HSG53). Glasses leave
   gaps round the lenses that goggles close, and the SDS lists eye contact as "Mechanical irritation".
   AMAZEMET's lists never mention safety glasses: both levels ask for goggles or a full face.
 - Most SDSs would accept safety glasses for weighing a few grams. Goggles are asked for here because much
@@ -273,6 +305,16 @@ above, and the vertical-lab plan puts spills in a full face.
 - Wear the goggles for the half-mask fit test. OSHA requires goggles or glasses to be "worn in a manner that
   does not interfere with the seal of the facepiece"
   ([1910.134(g)(1)(ii)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)).
+- This is below the makers' letter for aluminium, and the step most open to argument. Concept Laser counts
+  every aluminium alloy as reactive, and AMAZEMET asks for its advanced level with reactive powder: a full
+  face, or a half mask with a visor. The full mask is there for a flash fire, which needs a cloud of powder
+  and a spark. Weighing a few grams slowly makes little of either, and the lab's other rules (no compressed
+  air, grounded tools, the ESD coat) aim at both. To follow the makers exactly, add a face shield over the
+  half mask for aluminium, or move aluminium to the full face as well; NIST would.
+- A ventilated balance enclosure round the doser and balance would make the half mask a back-up rather than
+  the main control. NIOSH recommends scooping "in a ventilated hood or cabinet", and Kennesaw State's SOP
+  puts weighing in "a fume hood, glovebox, or enclosed HEPA-filtered containment"
+  ([SOP](https://campus.kennesaw.edu/offices-services/planning-construction/environmental-health-safety/docs/eosms-217-sop-metal-powders.pdf)).
 - This step down from the full face is a judgement, not a measurement. Nobody has sampled the air at the
   doser. OSHA asks for "a reasonable estimate of employee exposures", and where none can be made, the
   atmosphere is to be treated as IDLH, immediately dangerous to life or health ((d)(1)(iii)). Air sampling during dosing and during an
@@ -287,8 +329,13 @@ fit test or first use, a fit test before first use and at least yearly, and trai
 (f)(2), (k)). A tight-fitting mask also needs a clean-shaven seal ((g)(1)(i)(A)). With two kinds of mask,
 each wearer is fit-tested on both: the half mask with the goggles on, and the full face quantitatively,
 since a full facepiece has to reach a fit factor of 500 and a qualitative test only shows 100 ((f)(6),
-(f)(7)). Glasses can't be worn under a full face, so anyone who needs them needs the mask's spectacle kit.
-Neither repo records a fit test or medical evaluation. BYU Risk Management runs the university's program;
+(f)(7)). Spectacles "with side arms are incompatible with full face masks as they break the face seal"
+(HSG53), so anyone who needs glasses needs the mask's spectacle kit.
+OSHA also wants "a NIOSH-certified respirator" ((d)(1)(ii)). AMAZEMET's full-face masks came from Europe
+with EN-class P3 filters (Oxyline X793), so check them for a NIOSH approval (a TC-84A number). Without one,
+required use needs NIOSH-approved full faces, such as 3M's 6000 or FF-400 series with 2091, 2291 or 7093
+P100 filters, which the vertical-lab plan prices. The 3M 6500QL half masks and 2291 filters are
+NIOSH-approved. Neither repo records a fit test or medical evaluation. BYU Risk Management runs the university's program;
 [`respiratory-protection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/respiratory-protection.md)
 on the vertical-lab branch (#453) covers what the program takes and what it costs.
 

@@ -53,12 +53,12 @@ SIGNS = [
          text="Wipe down tools with IPA / before you take them out",
          note="Brush or vacuum off loose powder first. / "
               "Never blow it off. IPA is isopropyl alcohol."),
-    # Two respirator signs: the half mask is enough for small amounts of Al or Si powder, and the full
+    # Two respirator signs: a half mask is enough to weigh a few grams of Al or Si powder, and the full
     # face is for the atomizer and everything else (README.md, "Full face or half mask").
     dict(name="respirator-powder", header="CAUTION", icons=["M017", "M004"],
          text="Wear a respirator and goggles / to open jars or handle powder",
-         note="Al or Si powder: a half mask with P100 filters will do. / "
-              "Copper, NAB, sieving or spills: the full-face respirator."),
+         note="Weighing a few grams of Al or Si: a half mask with P100s. / "
+              "Pouring, sieving, spills, copper or NAB: the full-face."),
     dict(name="respirator-atomizer", header="CAUTION", icons=["M017"],
          text="Put on a full-face respirator / before opening the atomizer",
          note="Keep it on to collect powder and clean the chamber. / "
