@@ -13,8 +13,9 @@ the sites in this folder.
 - **Two later changes are folded in (2026-12-01),** from PR #318's safety hand-off: the clear height follows round 14,
   which draws the Shuttles 9.15 m tall (§7, §9), and the safety equipment comes from PR #318's safety docs (round 17,
   [`vertical-lab/safety/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/66ca58e/vertical-lab/safety)). The
-  rest is still round 11. Round 14 also doubled the jar store, from 753 jars to 1,506
-  ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/vlm.py)), which the powder figures here don't count yet.
+  rest is still round 11, apart from the powder: round 14 also doubled the jar store, from 753 jars to 1,506
+  ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)), and the powder figures
+  here count that since 2026-12-05 (§9).
 - **Nobody was contacted.**
 
 ## Short answer
@@ -49,13 +50,13 @@ second, not the third.
 | **Water and drains** | **tempered water for three plumbed shower and eyewash units** (Guardian G1902) and for the drench hoses on **two hand-wash sinks**, from a dedicated heater of about 120 gal at 140 °F (18 kW at 480 V); a 4 gal point-of-use heater at each sink's own tap, kept apart from the emergency water; **a floor drain under each shower and a drain at each sink**, trenched to the sanitary line; under 100 L a week of process water (polisher, quench, EDM top-up); no process drain | the same | the same | the same, more |
 | **Solvents and liquids on site** | **about 15-20 gal of Class IB flammable liquid**, nearly all IPA, counting stock, what is in the machines (the Form Wash's 14.4 L bucket is most of that) and waste awaiting pickup; mL-scale electrolytes and HNO₃, pump and hydraulic oils, the EDM's deionised water. One control area holds it: 120 gal, 240 in cabinets | the same | the same | about 30-35 gal of flammable liquid (two sieve-wash modules, the machining cell's IPA) |
 | **Exhaust** (ours, beyond the hood's 440 CFM) | about 2,000-4,000 CFM, with matching heated make-up air. Inside it: the tray docks' two systems, 377 CFM each, *powder* to a wet collector outside the powder room's wall (indoors only if listed for this dust) and *fume* to a roof fan; and a hydrogen pick-up at the roof's high point on spark-resistant fans | the same | the same | about 4,000-8,000 CFM |
-| **Detection, alarms and exits** (PR #318's safety docs) | nine O₂ monitors (#318's eight, and one inside Shuttle 2 for tray M's helium), one of them moving with the gas bank into the plant room; hydrogen heads within 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²), and a ppm sensor in each Shuttle's top; two personnel exits, each with a pull station, an EPO station and an exit sign; horns and strobes in every room; battery drivers in about a third of the high-bay lights; a key box | the same (the 7 and 9 roof heads include one over the EOS) | the same | the same |
+| **Detection, alarms and exits** (PR #318's safety docs) | nine O₂ monitors (#318's eight, and one inside Shuttle 2 for tray M's helium), one of them moving with the gas bank into the plant room; hydrogen heads within 12 in of the roof deck, 5, 7 or 9 by building size (3,000, 6,000 or 10,000 ft²), or one fewer each (4, 6 or 8) if Inert, the glovebox's maker, confirms that its purifier takes a nitrogen-balance forming gas and that the regeneration vent can be ducted to the exhaust, and a ppm sensor in each Shuttle's top; two personnel exits, each with a pull station, an EPO station and an exit sign; horns and strobes in every room; battery drivers in about a third of the high-bay lights; a key box | the same (the 7 and 9 roof heads include one over the EOS) | the same | the same |
 | **Lab floor** (machines and aisle, #318's own plan) | 2,371 ft² (18.8 × 10.3 m to the aisle's end) | 3,508 ft² (23.3 × 14.0 m) | about 3,900 ft² | about 7,500-9,500 ft² (ours; #332 says the plan has no room yet) |
 | **Building, with support rooms** (ours) | **about 13,000 ft²** | **about 14,000-15,000 ft²** | about 15,000 ft² | **about 20,000-25,000 ft²** |
 | **Clear height** | **about 31.5 ft, or 33 ft under ESFR**: since round 14 (2026-11-20) #318 draws 9.15 m (30 ft) Shuttles, with 18 in under the sprinkler deflectors (36 in for ESFR) and the cable tray and gas line round the units' backs at 4.15-4.3 m. #318 draws a 36 ft building. Round 11's 3.95 m Shuttles needed about 16-18 ft | the same; the EOS needs 3.3 m to install, and the Meltio cell is 3.0-3.16 m | the same | the same, unless the trays go into the 50 ft array (51-53 ft) |
 | **Heaviest items** | wire EDM about 2.2-2.4 t, wanting at least 400 mm of concrete; a Shuttle with 15 loaded trays (its own mass not published) | EOS about 4.8-4.9 t; Meltio cell about 4 t | a third Shuttle | the same, more of them |
 | **Doors** | a 9 × 10 ft dock door takes the biggest one-piece item (the EDM, 2.12 × 1.97 m); **two 36 in side-hinged personnel exits, one at each end of the main aisle**, since roll-up doors don't count as exits | **a grade-level door about 12 ft tall** for the Meltio cell (3.0 m) and the EOS (up to 2.49 × 2.63 m) | the same | the same |
-| **Powder on site** | up to about 80 kg in the 753 jars when full, plus about 164 kg made a year | plus EOS powder "by the 100 kg" | the same | about 8 times the jar traffic |
+| **Powder on site** | up to about 163 kg in the 1,506 jars when full, since round 14 doubled the store (81 kg in round 11's 753), plus about 164 kg made a year | plus EOS powder "by the 100 kg" | the same | about 8 times the jar traffic |
 | **People** | one person on the weekday day shift (31 h a week) | the same | the same | 5-6 FTE, or 2.5-3 with crucible robots |
 | **Network** | 26 Raspberry Pi 5 camera units on PoE, 10 Gbit to every dock, about 6 GB of data a day; about 50-100 Mbit/s up for the streams (ours) | the same | more cameras | about 67 GB a day |
 
@@ -187,7 +188,9 @@ day would stay under 1,000 A.
 **Where the transformers and panels go** (PR #318's
 [`electrical-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/electrical-safety.md),
 a layout, *ours* there):
-- **An electrical bay behind the Shuttles,** in place of rack N's bays 5 and 6, facing south:
+- **An electrical bay behind the Shuttles,** in place of rack N's bays 5 and 6, facing south. PR #318's round 18 prices
+  it at about $60,200 ($46,800-73,700) installed, as fit-out outside its safety totals
+  ([`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)):
   - T1, a 480-208Y/120 V dry-type transformer, 112.5 kVA;
   - LP-N and LP-S, 208Y/120 V panelboards: the 14 docks' 30 A breakers, both Shuttles, the plant and the floor machines;
   - T2, a 480-400Y/230 V transformer, 112.5 kVA: about 30 kVA for the rePowder now, about 110 kVA with the EOS and the
@@ -210,7 +213,7 @@ a layout, *ours* there):
   it has its own battery (PR #318's [`lockout-tagout.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/lockout-tagout.md), P1 and P8).
 - **A building generator of about 30-60 kW** would cover:
   - the exhaust of a hazardous-materials room, which code requires on standby;
-  - the high exhaust once a hydrogen alarm trips ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md));
+  - the high exhaust once a hydrogen alarm trips ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md));
   - the oxygen, hydrogen and gas alarms;
   - the network and the stream cameras, so someone remote can see the room;
   - parking the robots safely.
@@ -391,7 +394,7 @@ and bulk.** The argon below is *ours*, from per-run figures:
     spark-resistant blower. *Fume*
     trays go to their own fan above the roof, 640 m³/h at about 0.9 kPa;
   - **a hydrogen pick-up at the roof's high point,** on spark-resistant fans proven by airflow switches, which run at
-    full speed on a hydrogen warning ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md)).
+    full speed on a hydrogen warning ([`hydrogen-detection.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md)).
   - **#318 gives a flow only for the hood.** About 2,000-4,000 CFM in all for round 11, and 4,000-8,000 for ten a day
     (*ours*), each with matching make-up air, heated by gas in winter. The docks' 750 CFM is inside that.
 - **Humidity and cleanliness:**
@@ -461,7 +464,7 @@ So:
   deflectors** under NFPA 13's 18 in, or **33.0 ft** under ESFR's 36 in.
 - **Under 36 ft** that leaves about 1.8 m (6 ft) between a unit's top and the roof steel. #318 hangs its high-bay
   lights there at 10.2 m, and PR #318's safety docs put hydrogen heads within about 12 in of the deck, in the joist bay
-  over each cluster of sources ([`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/hydrogen-detection.md)).
+  over each cluster of sources ([`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md)).
 - **Under 32 ft** a 9.15 m unit fits only without ESFR: under ESFR the tallest is 8.75 m.
 - **The cable tray and the argon line** no longer pass over the Shuttles. They jog round the units' backs at 4.15-4.3 m,
   with a flexible hose loop where a line meets a unit ([`gas-cylinders.md` §6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/gas-cylinders.md)).
@@ -599,11 +602,23 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
    - **New tilt-ups list 6-7 in:** 310 N Geneva Rd, Axia, Center Street.
    - **Ownership (1657 N State St) settles it.**
 3. **An outside wall for a powder room.**
-   - **The quantity:** when full, the 753 jars hold about 80 kg (#318 allows up to 500 g in a 500 mL jar). The lab
-     makes about 164 kg a year, and the EOS buys powder "by the 100 kg".
-   - **The limit:** that is past the code's 125 lb (57 kg) per control area for flammable solids, or 50 lb if the powder
-     tests as water-reactive Class 2 ([README](README.md#codes-that-decide-the-building)).
-   - **So:** sprinklers and approved cabinets, which double the limit twice, or an H-2/H-3 room on an outside wall.
+   - **The quantity:** when full, the 1,506 jars hold about 163 kg (359 lb), twice round 11's 81 kg in 753 jars.
+     That is *ours*: 163 L of jars, at the 1 g/mL #318 allows (up to 500 g in a 500 mL jar). Each of the two
+     feedstock racks holds 55 L and each of the two lot racks 26 L
+     ([`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/r8_store.py),
+     [`setup_lab.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/setup_lab.py)'s
+     `TALL_TRAYS`). The lab makes about 164 kg a year, and the EOS buys powder "by the 100 kg".
+   - **The limit:** the code's 125 lb (57 kg) per control area for flammable solids, or 50 lb (23 kg) if the powder
+     tests as water-reactive Class 2 ([README](README.md#codes-that-decide-the-building)). Each doubles in a
+     sprinklered building and again in approved cabinets: 500 lb (227 kg), or 200 lb (91 kg).
+   - **What the doubling changes** (*ours*): round 11's 81 kg fit a sprinklered control area as a flammable solid
+     (250 lb, 113 kg). The 163 kg doesn't, so it needs the cabinets' doubling too, and #318 asks the fire marshal
+     whether a Shuttle's tray counts toward a cabinet's allowance. As water-reactive Class 2 it is past even 200 lb.
+   - **So:** cabinets, if the trays count and the powder is a flammable solid. Otherwise a store kept below the limit,
+     or an H-2/H-3 room on an outside wall, which is now the likelier answer. All four jar racks are in Shuttle 2
+     ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)'s `COLUMNS`: N and O
+     under its access table, P and Q in its rear column), so the store can't be split between control areas without
+     moving racks.
    - **Best placed for that:** an end unit or a whole building. That means 1657 N State St, AF Industrial 1, the
      Thanksgiving Way sublease, or an end bay at Holbrook, Mountain Point or Axia.
 4. **A pad for argon.**
@@ -678,6 +693,11 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
   ([`handoffs.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/handoffs.md), blocks 344-N1 to N17), adapted where this page
   had moved on. [`footprint.py`](footprint.py) was re-run (Kardex's 100 mm grid, the 9.15 m Shuttles, the gallery
   beside the lab floor), and so was the power chart, whose dashed lines now include the safety equipment's 25 kVA.
+- **2026-12-05:** the powder figures count round 14's doubled jar store. The jar volumes were summed from
+  [`r8_store.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/r8_store.py)'s rack layout
+  (each band's jars a row, from the rack's width and the jar's diameter, times its rows): 264 feedstock jars, 55.2 L,
+  and 489 lot jars, 26.2 L, a rack, twice over with `setup_lab.py`'s racks P and Q, at 1 g/mL (*ours*). Round 11's
+  two racks come to 81.4 L, the 80 kg this page had.
 - **Read, not re-run.** Python was blocked in this session, so nothing in #318 was re-run. The figures come from:
   - #318's committed JSON (`out/services.json`, `out/cabling.json`, `out/tray_plan.json`);
   - its notes and code, read with `jq`, `grep` and `awk`.
