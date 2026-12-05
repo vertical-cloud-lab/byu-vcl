@@ -1419,6 +1419,17 @@
     "uploaded": "2026-12-05T23:24:12Z",
     "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
     "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "superseded_by": "Es23IkHoa7Q"
+   },
+   {
+    "id": "Es23IkHoa7Q",
+    "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
+    "bytes": 10134783,
+    "commit": "a979e66",
+    "uploaded": "2026-12-05T23:39:42Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
     "hf": "r21/v2/icpms.mp4"
    }
   ]
