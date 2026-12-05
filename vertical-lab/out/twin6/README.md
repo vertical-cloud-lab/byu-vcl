@@ -7,14 +7,14 @@ is simulated. The write-up is [`../../notes/twin_round6.md`](../../notes/twin_ro
 redo-or-stop routine, a literature search before each campaign's first experiment, EBSD as its own 70° set-up, noise
 where it was missing, and a limit on how far ahead a lab books (tier 1's queues ran decades past the two years: notes,
 section 12.5), each a switch of `opts['dec4']`. The grid now runs with all five on (run ids `r6b_...`).
-Tier 1's 192 rows, made before the notes, are the experiment `arms_pre` (ids `r6_...`, files
-`runs/arms_pre.slice-tier1-*.jsonl`, renamed from `arms.slice-tier1-*`; same rows, same configs); `arms` is now
-tier 1b, the same runs with the notes.
+Tier 1's 192 rows, made before the notes, are the experiment `arms_pre` (ids `r6_...`; renamed from
+`arms.slice-tier1-*`, same rows, same configs, folded into `runs/arms_pre.jsonl.xz` on 2026-12-05 as the baseline);
+`arms` is now tier 1b, the same runs with the notes.
 
 | Path | What |
 |---|---|
 | `market/` | the used-equipment market survey (issue 424, PR 429, merged): `listings.csv`, the per-station `summary.csv` the engine reads (every row records its sha256, `r6.used.file_sha256`), its README. What it changes in the build-out: `checks/used_market.md` |
-| `runs/` | one JSON line per run, per experiment (`<experiment>.jsonl.xz`; a slice's own `<experiment>.slice-<k>.jsonl` until it is folded in). Tier 1's rows are `arms_pre.slice-tier1-*.jsonl` |
+| `runs/` | one JSON line per run, per experiment (`<experiment>.jsonl.xz`; a slice's own `<experiment>.slice-<k>.jsonl` until it is folded in). **Tier 1's 192 rows are folded into `arms_pre.jsonl.xz`, the baseline** (twin tree `e3d828c`, every Dec 4 switch off, the queue without an end): [`runs/README.md`](runs/README.md) |
 | `events/` | each run's event log (`<run id>.json.xz`) |
 | `checks/` | the GP determinism check's reference (`gpcheck.json`) and its late runs' checkpoints (`late/`), what was measured to find the pin (`pin_search/`), the timing runs and BOFN's scale pilot (`timing6.*`), the batched engine's re-timing and A/B (`timing6b*`, `batch.md`), the three-day run of every group and the timings the grid plans with (`smoke.json`), each sensitivity's code path (`paths.*`), the used market in the build-out (`used_market.*`), copper's idle check (`copper_idle.*`). Round 6b: the GP check's reference for runs with the Dec 4 notes (`gpcheck_dec4.json`) and both checks on round 6b's tree (`gpcheck_check_6ca6923.json`, `gpcheck_resume_6ca6923.json`), the noise audit (`noise6.*`), why each lab stops, waits or keeps spending (`why6.*`, from tier 1's rows), and the Dec 4 pilot (`dec4_pilot/`; the time factor the plan uses, `dec4_pilot.json`) |
 | `slices/` | the workflow's plans (`tier1.json`), what each wave's jobs left (`<plan>/`), the workflow test (`workflow_test/`): [`slices/README.md`](slices/README.md); and a hand-run slice's run list (`slice-<k>.txt`) and GP check (`gpcheck-slice-<k>.json`) |
