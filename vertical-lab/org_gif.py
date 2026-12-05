@@ -167,6 +167,10 @@ CAMS = {
     "load": _cam((150.0, -2050.0, 950.0), 24.0, 20.0, 5600.0, 34.0),       # the opening and the floor in front of it
     "dose": None,                     # the doser's pan from the front right, set once tray B is at the opening
     "rp": _cam((RP_AT[0] - 40.0, RP_AT[1] - 420.0, 1200.0), 38.0, 18.0, 3100.0, 27.0),   # the arm at the rePowder
+    # round 10: the latch on the housing's right face, from high at the front right, 1.6 m off: the lid, its knob, the
+    # lever swinging out and the arm working it (of five views tried; from straight in front, the arm's upper arm
+    # stands in front of the latch, and atom_latch's own views are close-ups where the wrist fills the frame)
+    "latch": _cam((RP_AT[0] + 180.0, RP_AT[1] + 50.0, 1330.0), 37.2, 41.9, 1602.0, 30.0),
     "bore": _cam((RP_AT[0] + 0.0, RP_AT[1] - 20.0, 1300.0), 35.0, 55.0, 950.0, 27.0),    # down into the crucible
     "cut": _cam((RP_AT[0] + 60.0, RP_AT[1] + 0.0, 980.0), 18.0, 8.0, 2000.0, 27.0),      # the rePowder cut open
 }
@@ -186,8 +190,13 @@ CARRIER_K = 0                    # the carrier pocket it rides in
 GRASP_DOWN = 48.0                # a cup taken from above, the pads' centre 48 mm up it (its top 63.5 mm up)
 OPEN_CUP = 0.66                  # alloy_charge.OPEN_CUP: 31.6 mm between the pads, clear of the next cup in the rack
 GRIP_CUP = 0.80                  # on the 19.05 mm cup (ur_arm.gripper_fk: gap = 28 - 90 (c - 0.70))
-RP_STOP = (RP_AT[0] - 120.0, -2380.0)   # the MiR at the rePowder, heading 0: from here the arm follows the latch's
-                                 # lever and the lid's knob (an IK sweep of MiR stops, 2026-11-06)
+RP_STOP = (RP_AT[0] - 120.0, -2380.0)   # the MiR at the rePowder, heading 0: from here the arm follows the lid's
+                                 # knob and loads the cup (an IK sweep of MiR stops, 2026-11-06)
+LATCH_AT_MODEL = (650.0, -560.0)   # round 10 (#318's model and its working latch): atom_latch.A_AT, MiR250 1's stop in
+#                                    the rePowder's frame, right of the furnace facing the latch on the housing's right
+#                                    face. atom_latch.Work's moves (chapter 2's too) were planned and audited from it
+LATCH_STOP = (RP_AT[0] + LATCH_AT_MODEL[0], RP_AT[1] + LATCH_AT_MODEL[1])   # the same in the world, heading 0
+LATCH_F = 0.6                    # atom_latch.Work's sub-steps at this share of their times (as the doser's, DOSE_F)
 WAIT_AT = (-1700.0, -2380.0)     # where the MiR waits at the loop's start and end, heading 0: in front of the sieving
                                  # cell, left of the trays' load coming in through the opening (x > -700), on the line
                                  # it leaves the rePowder by, and out of the cutaway's view of the melt
@@ -195,11 +204,7 @@ RP_LID_U = 0.86                  # the lid rests open at this share of the model
                                  # leaves the arm's reach from RP_STOP, and the arm couldn't take it to shut the lid
 LID_LET = 0.70                   # the arm lifts the lid this far (73.5 deg) and lets go: past its balance point (its
                                  # centre of mass passes over the hinge at about 67 deg), it settles onto its stop
-LATCH_U = 0.5                    # the latch's lever swings out this share of its 95 deg: the loop is well off the keeper
-LATCH_AT = (24.0, 0.85, 45.0)    # its grasp: the pads' centre 24 mm out from the furnace's face, 0.85 of the lever up
-                                 # from its pivot, the tool tipped 45 deg down from level (fingers on the two flanges)
-GRIP_LATCH, OPEN_LATCH = 0.59, 0.45   # the lever's 38 mm channel; 50 mm open
-GRIP_KNOB = 0.70                 # the lid's 28 mm ball knob
+GRIP_KNOB = 0.70                # the lid's 28 mm ball knob
 KNOB_OUT = 4.0                   # the knob taken level from the front, the pads' centre 4 mm in front of the ball's
 MOD_LBL = (("Si", (0.02, 0.18)), ("AlSi10Mg", (0.985, 0.18)))   # the two modules labelled, and their boxes
 DOSE_OFF = (150.0, -1100.0, 320.0)   # the doser's view: the camera this far from the cup's foot on the pedestal
@@ -332,15 +337,19 @@ def high_pedestal():
     if getattr(CR, "_org_high", False):
         return
     CR._org_high = True
+    # round 10: #318's carousel.py draws round 14's station by default (STATION "r14": a dose post through a roof
+    # plate in the top door's place, a nest, a draft shield, a narrower shuttle). This shot keeps its own design
+    # (rounds 5-9: the tall pedestal, the cup fork, the holder), which is built on the "r9" station
+    CR.STATION = "r9"
     CR.SEAT_Z = HIGH_SEAT
     CR.PORT = HIGH_PORT
     CR.PED_H = PED_H_HIGH                                  # round 8: for the cup fork's sleeve to drop clear round it
     CR.seat_mesh = seat_mesh_r9                            # round 9: a seat with a pocket for the cup's holder
     meshes = CR.part_meshes
 
-    def part_meshes():
-        out = dict(meshes())
-        out["panel_side"] = CR._cut_port(out["panel_side"])
+    def part_meshes(port=None):
+        out = dict(meshes(port))
+        out["panel_side"] = CR._cut_port(out["panel_side"], HIGH_PORT if port is None else port)
         return out
     CR.part_meshes = part_meshes
 
@@ -445,10 +454,11 @@ def fork_meshes() -> dict:
             "cupfork/rest_bolts": (mesh(bolts), dark, None)}
 
 
-def seat_mesh_r9(kind: str = "vial") -> "pv.PolyData":
+def seat_mesh_r9(kind: str = "vial", seat_z: float | None = None) -> "pv.PolyData":
     """Round 9: the pedestal on the pan (carousel.seat_mesh's riser: v5's 80 mm foot and 44 mm tube), its top now a
     neck NECK_R thick and a seat SEAT_R across with a pocket round the holder's foot (SEAT_POCKET deep), in place of
-    round 8's 11 mm neck that the cup stood on. Rig frame."""
+    round 8's 11 mm neck that the cup stood on. Rig frame. `seat_z` (#318's carousel passes its station's seat) is
+    HIGH_SEAT here: CR.SEAT_Z, set by high_pedestal()."""
     import carousel as CR
     import pyvista as pv
     zf = CR.SEAT_Z - HOLDER_FLOOR                          # the pocket's floor: the holder's foot
@@ -698,6 +708,39 @@ class Melt:
             self.n1 = sc.n
 
 
+def latch_modules():
+    """atom_base and atom_latch (#318: the rePowder's working latch, and the moves chapter 2 and atom_latch.py share).
+    atom_base sets ATOMIZE_LITE for its own clips as it is imported; it is put back, as chapter 2 does."""
+    lite = os.environ.get("ATOMIZE_LITE")
+    import atom_base as AB
+    import atom_latch as AL
+    if lite is None:
+        os.environ.pop("ATOMIZE_LITE", None)
+    return AB, AL
+
+
+class LatchSteps:
+    """atom_latch.Work's sub-steps, in this clip: LATCH_F x their times and holds, and none of their own captions,
+    labels or gauge rows (the header band has the phase, the sticky labels stay); their cameras are kept, the latch
+    close up and the loop from the front right, as chapter 2 has them."""
+
+    def __init__(self, sc, cams=True):
+        self.sc, self.cams = sc, cams
+
+    def __enter__(self):
+        sc, step, cams = self.sc, self.sc.step, self.cams
+        self.step = step
+
+        def f(label, caption, seconds, update=None, hold=1.2, cam_to=None, labels=(), still=False, **kw):
+            return step(sc.label, "", seconds * LATCH_F, update, hold=hold * LATCH_F, cam_to=cam_to if cams else None)
+        sc.step = f
+        return self
+
+    def __exit__(self, *exc):
+        self.sc.step = self.step
+        return False
+
+
 def build(data, mp4=True):
     """Shuttle 1 in the lab (animate.lab_scene), stripped (strip, floor_edits, clear_view), with chapter 1's charge on
     tray B (alloy_charge.Charge: the rack of cups and plugs, the vacuum press, the MiR's cup carrier), the rePowder by
@@ -753,6 +796,15 @@ def build(data, mp4=True):
             sc.alpha[nm] = 0.0
             sc.base_alpha[nm] = 0.0
     AT.load_rp(sc, ghost={"stack_cover": 0.35})
+    # round 10: #318's latch (atom_latch.swap_latch: the lever, the loop, the keeper and the pin redrawn on the model's
+    # joints; the base, the foot and the bolt from the model), shut, hooked on, the bolt in, as chapter 2 loads it
+    AB, AL = latch_modules()
+    AL.swap_latch(sc)
+    AB.set_joints(sc, lid=0.0, latch=0.0, loop=0.0, bolt=0.0, door=0.0, clamp0=0.0, clamp1=0.0)
+    for k in range(4):              # the model's four cups in the crucible (chapter 2 loads them): this clip has its own
+        for nm in sc.members(AT.g(f"slug{k}")):
+            sc.alpha[nm] = 0.0
+            sc.base_alpha[nm] = 0.0
     L.tong_home = AT.add_tong(sc, None)
     fx = Melt(sc, f"cup{CUP}")
     # trays A and B in their slots, the extractor at B's (where the cycle leaves it), the shutter shut
@@ -1295,9 +1347,13 @@ def movie():
                (0.985, 0.08))
     lbl_rp = ("AMAZEMET rePowder atomizer", (RP[0] + 120.0, RP[1] + 250.0, 1750.0), (0.02, 0.08))
     lbl_cell = ("sieving cell", (-1982.5, -1250.0, 1650.0), (0.30, 0.18))
-    _gl = M.latch_geom()
-    lbl_latch = ("draw latch", tuple(RP + M.lid_to_model((_gl["x"], _gl["yface"] - 16.0, _gl["zf"] + 0.6 * _gl["length"]))),
-                 (0.985, 0.62))
+    # round 10: #318's latch and its moves (atom_latch.Work, as chapter 2 uses them), for this clip's one arm; its
+    # gauge inset is left out (sc.overlay put back): the header band says what happens
+    AB, AL = latch_modules()
+    overlay0 = sc.overlay
+    work = AL.Work(sc, rb, rb, lambda **kw: None, label=lambda k: sc.label)
+    sc.overlay = overlay0
+    lbl_latch = ("draw latch", tuple(work.lab_pts["lever"]), (0.985, 0.62))
     lbl_lid = ("the lid, hinged on its left", tuple(RP + (-60.0, 0.0, 1560.0)), (0.02, 0.10))
     lbl_tong = ("loading tong", None, (0.985, 0.30))
     lbl_melt = ("the melt (time-lapse)", tuple(RP + (-10.0, 5.0, M.Z_CR + 10.0)), (0.02, 0.22))
@@ -1577,32 +1633,26 @@ def movie():
     run(sc, at_B())
 
     # ------------------------------------------------------------------ 4. tray B back up; the MiR to the rePowder
+    # (round 10: to the latch's stop first, right of the furnace; RP_STOP, in front of it, for the lid and the tong)
     def go():
         yield from call(lambda: (phase("Tray B goes back into storage, and the robot takes the cup to the atomizer."),
                                  labels(lbl_arm)))
-        yield from drive(L, RP_STOP, arm_at, ("trayB", "rp"))
+        yield from drive(L, LATCH_STOP, arm_at, ("trayB", "rp"))
     run(sc, go(), store(L, "B"))
 
     # ------------------------------------------------------------------ 5. at the rePowder: latch, lid, tong, cup in
-    gl = M.latch_geom()
-
+    # Round 10: #318's latch. The lever pivots at its top and hangs over its base; a wire loop on the lever hooks
+    # on a keeper on the lid; the machine's pneumatic bolt runs through the base. Opening is atom_latch.Work's
+    # unclamp(): the lever out over centre to 60 deg and back onto the slack loop, then the loop lifted off the
+    # keeper's hook, tipped out, the lever let down on it and the loop let fall over it. Shutting is its clamp().
+    # The joints go through atom_base.set_joints, which keeps every joint's value (the lid's too).
     def lid(s):
-        sc.gmat[AT.g("hood")] = M.joint_matrix("lid", s * RP_LID_U)
-
-    def latch(s):
-        sc.gmat[AT.g("latch_lever")] = M.joint_matrix("latch", s * LATCH_U)
+        AB.set_joints(sc, lid=s * RP_LID_U)
 
     def bolt(s0, s1):
         def up(e):
-            sc.gmat[AT.g("latch_bolt")] = M.joint_matrix("bolt", s0 + (s1 - s0) * e)
+            AB.set_joints(sc, bolt=s0 + (s1 - s0) * e)
         return up
-
-    def latch_grasp(s):
-        out, up_, tilt = LATCH_AT
-        a = math.radians(tilt)
-        Mx = P.tcp_frame(np.array([gl["x"], gl["yface"] - out, gl["zf"] + up_ * gl["length"]]),
-                         (0.0, math.cos(a), -math.sin(a)), 0.0)
-        return T(RP) @ M.joint_matrix("latch", s * LATCH_U) @ M.LID_FRAME @ Mx     # latch_geom: the lid's frame
 
     kc = M.knob_centre()
 
@@ -1734,40 +1784,19 @@ def movie():
         print(f"warning: frame {sc.n}: no clear line among {len(cands)} back-offs", file=sys.stderr, flush=True)
         return cands[-1]
 
-    def at_rp():
-        yield from call(lambda: (phase("At the atomizer, the arm pulls the lid's draw latch open and lifts the lid by "
-                                       "its knob."), labels(lbl_arm, lbl_latch, lbl_lid)))
+    def bolt_back():
+        yield from call(lambda: (phase("At the atomizer, the arm unhooks the lid's draw latch: the lever out over "
+                                       "centre, then the loop lifted off the keeper."), labels(lbl_latch, lbl_lid)))
+        yield 1.4, lambda: cam_up(sc, "latch")
         yield 0.8, lambda: bolt(0.0, 1.0)                       # the pneumatic locking bolt goes back
-        yield ARM_S[0], to_arc("latch", latch_grasp(0.0), latch_grasp, latch, GRIP_LATCH, ("latch",),
-                               [latch_grasp(0.0) @ T((0, 0, -100))], OPEN_LATCH)
         yield HOLD, None
-        yield ARM_S[1], lambda: rb.line_to(latch_grasp(0.0))
-        yield ARM_S[2], lambda: rb.grip_to(GRIP_LATCH)
-        rb.events.append((sc.n, "grasp", AT.g("latch_lever"), None))
-        yield 1.4, lambda: both(arc(latch_grasp, 0.0, 1.0, 9), latch)
-        yield ARM_S[2], lambda: rb.grip_to(OPEN_LATCH)
-        rb.events.append((sc.n, "release", AT.g("latch_lever"), None))
-        # off the lever: straight back along the tool, as far as is clear (100 mm back, the upper arm met the furnace)
-        yield ARM_S[3], lambda: rb.line_to(clear_line([latch_grasp(1.0) @ T((0, 0, -d)) for d in (60.0, 45.0, 30.0)] +
-                                                      [T((0, 0, -d)) @ latch_grasp(1.0) for d in (40.0, 25.0)],
-                                                      OPEN_LATCH))
-        # the knob from above: backed off level, the flange would come within the UR10e's reach of its own base axis.
-        # Lifted past its balance point and let go, the lid settles onto its stop; the hand is left in the clear
-        yield ARM_S[0], to_arc("knob", knob_grasp(0.0), lambda s: knob_grasp(LID_LET * s),
-                               lambda s: lid(LID_LET * s), GRIP_KNOB, ("knob",), [T((0, 0, 100)) @ knob_grasp(0.0)],
-                               0.45)
-        yield HOLD, None
-        yield ARM_S[1], lambda: rb.line_to(knob_grasp(0.0))
-        yield ARM_S[2], lambda: rb.grip_to(GRIP_KNOB)
-        rb.events.append((sc.n, "grasp", AT.g("knob"), None))
-        yield 1.9, lambda: both(arc(knob_grasp, 0.0, LID_LET, 10), lambda e: lid(LID_LET * e))
-        yield 0.3, lambda: rb.grip_to(0.2)
-        rb.events.append((sc.n, "release", AT.g("knob"), None))
-        # it falls back onto its stop as the hand backs off (left where it let go, the fingertips met the shell)
-        yield 0.5, lambda: both(lambda e: lid(LID_LET + (1.0 - LID_LET) * e * e),
-                                rb.line_to(clear_line([knob_grasp(LID_LET) @ T((0, 0, -d)) for d in (50.0, 35.0, 20.0)] +
-                                                      [T((0.0, -d, dz)) @ knob_grasp(LID_LET)
-                                                       for d, dz in ((60.0, 40.0), (40.0, 60.0), (0.0, 60.0))], 0.2)))
+
+    def to_front():
+        yield from call(lambda: (phase("The robot moves round to the front, and the arm swings the lid up and over "
+                                       "to the left by its knob."), labels(lbl_arm, lbl_lid)))
+        yield from drive(L, RP_STOP, arm_at, ("latch", "rp"))
+
+    def tong():
         # the loading tong out of its holder on the MiR's cabinet (alloy_atomize: chapter 2's moves)
         yield from call(lambda: (phase("With a loading tong, the arm takes the cup and sets it on the crucible's "
                                        "floor, past the sealing rod."), labels(lbl_arm, lbl_tong_at())))
@@ -1811,42 +1840,34 @@ def movie():
         yield 0.4, lambda: rb.grip_to(0.0)
         rb.release("amr")
         yield 0.6, lambda: rb.line_to(T((0, 0, 120)) @ rb.tcp_world())
-        # the lid down and the latch shut, the bolt in
-        yield from call(lambda: (phase("The arm shuts the lid and the latch, and the locking bolt goes in."),
-                                 labels(lbl_arm, lbl_latch, lbl_lid)))
-        # the knob where the lid rests: a planned joint move straight to it, the hand wide open (backed off from it
-        # either way, the arm runs out of reach), then the lid pulled back over its balance point and lowered
-        # (round 7: the lid turns about the hand's own axis now, so the hand comes in along it, from the front)
-        yield 1.6, to_arc("knob_open", knob_grasp(1.0), lambda s: knob_grasp(1.0 - s), lambda s: lid(1.0 - s),
-                          GRIP_KNOB, ("knob",), [knob_grasp(1.0) @ T((0, 0, -d)) for d in (60.0, 40.0, 25.0)] +
-                          [T((0, 0, z)) @ knob_grasp(1.0) for z in (40.0, 25.0)], 0.45)
-        yield 0.5, lambda: rb.line_to(knob_grasp(1.0))
-        yield 0.4, lambda: rb.grip_to(GRIP_KNOB)
-        rb.events.append((sc.n, "grasp", AT.g("knob"), None))
-        yield 2.0, lambda: both(arc(knob_grasp, 1.0, 0.0, 12), lambda e: lid(1.0 - e))
-        yield 0.4, lambda: rb.grip_to(0.45)
-        rb.events.append((sc.n, "release", AT.g("knob"), None))
-        yield 0.7, lambda: rb.line_to(clear_line([T((0, 0, d)) @ knob_grasp(0.0) for d in (100.0, 60.0, 40.0)], 0.45))
-        # (round 7: the lever is on the furnace's right now, its open grasp out towards the panel and the HMI, so the
-        # hand may come to it from above or from the front as well as back along the tool)
-        yield 1.4, to_arc("latch_open", latch_grasp(1.0), lambda s: latch_grasp(1.0 - s), lambda s: latch(1.0 - s),
-                          GRIP_LATCH, ("latch",), [latch_grasp(1.0) @ T((0, 0, -d)) for d in (100.0, 70.0, 50.0)] +
-                          [T((0, 0, d)) @ latch_grasp(1.0) for d in (80.0, 50.0)] +
-                          [T((0, -d, 0)) @ latch_grasp(1.0) for d in (80.0, 50.0)], OPEN_LATCH)
-        yield 0.7, lambda: rb.line_to(latch_grasp(1.0))
-        yield 0.4, lambda: rb.grip_to(GRIP_LATCH)
-        rb.events.append((sc.n, "grasp", AT.g("latch_lever"), None))
-        yield 1.4, lambda: both(arc(latch_grasp, 1.0, 0.0, 9), lambda e: latch(1.0 - e))
-        yield 0.4, lambda: rb.grip_to(OPEN_LATCH)
-        rb.events.append((sc.n, "release", AT.g("latch_lever"), None))
-        yield 0.7, lambda: rb.line_to(clear_line([latch_grasp(0.0) @ T((0, 0, -d)) for d in (100.0, 60.0, 40.0)],
-                                                 OPEN_LATCH))
-        yield 0.6, lambda: both(bolt(1.0, 0.0), rb.joint_to(A.PARK_RAD))
-        yield from park(rb, 0.8)
+
+    def back_to_latch():
+        yield from call(lambda: (phase("Back at the latch, the arm hooks the loop on and shuts the lever over centre, "
+                                       "and the locking bolt goes in."), labels(lbl_arm, lbl_latch, lbl_lid)))
+        yield from drive(L, LATCH_STOP, arm_at, ("rp", "latch"))
+        yield from call(lambda: labels(lbl_latch, lbl_lid))
+
+    def bolt_in():
+        yield 1.2, lambda: both(bolt(1.0, 0.0), cam_up(sc, "rp"))
+        yield HOLD, None
 
     def lbl_tong_at():
         return ("loading tong", tuple(sc.world("tong")[:3, 3] + (0.0, 0.0, 200.0)), (0.985, 0.30))
-    run(sc, at_rp())
+    run(sc, bolt_back())
+    with LatchSteps(sc, cams=False):    # the "latch" view throughout
+        work.unclamp()                  # ends with the arm parked
+    run(sc, to_front())
+    with LatchSteps(sc):                # round 10: #318's knob grasp, down its stalk (the knob is 49.6 mm further back
+        work.open_lid()                 # than round 9's, and round 9's grasp from the front met the lid); 105 deg
+    run(sc, tong())
+    phase("The arm swings the lid back down onto its seal.")
+    labels(lbl_arm, lbl_lid)
+    with LatchSteps(sc, cams=False):    # (its last step's camera, the latch close up, would come before the drive)
+        work.close_lid()
+    run(sc, back_to_latch())
+    with LatchSteps(sc, cams=False):
+        work.clamp()                    # ends with the arm parked
+    run(sc, bolt_in())
 
     # ------------------------------------------------------------------ 6. melted and atomized; out to the wide view,
     # and trays A and B emptied again: the last frame is the first
