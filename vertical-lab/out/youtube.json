@@ -1409,6 +1409,18 @@
     "privacy": "unlisted",
     "hf": "r21/v2/instruments/cubxl_corrosion.mp4"
    }
+  ],
+  "../r21/icpms.mp4": [
+   {
+    "id": "plQ4Otim7XE",
+    "sha256": "e4bd25551a0909f38cf79dc8a81b23ea3cc8d706cfff71bb6f1cc49234c6bbef",
+    "bytes": 10193086,
+    "commit": "729663e",
+    "uploaded": "2026-12-05T23:24:12Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4"
+   }
   ]
  },
  "status_read_at": "2026-12-05T18:06:53Z",
