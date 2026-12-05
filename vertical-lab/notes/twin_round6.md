@@ -7,13 +7,52 @@ than 4×; BOFN and pKGFN rows that reproduce on any CPU; copper's optimizers wit
 sensitivity is run with BOFN and pKGFN as well as the cheap policies. Everything else is round 5's
 ([`twin_round5.md`](twin_round5.md)).
 
-This round's job built the engine and the grid and checked them. **It made no row of the grid.** The grid runs in
-compute slices afterwards (section 8). Everything here is simulated: synthetic truths, simulated instruments,
-assumed prices, capacities, lead times and schedules.
+This round's first job built the engine and the grid and checked them; it made no row itself. The grid runs in
+compute slices afterwards (section 8): tier 1's 192 rows were made on Actions on 2026-11-28 and 29, and are now the
+baseline, `arms_pre` (section 13). Everything here is simulated: synthetic truths, simulated instruments, assumed
+prices, capacities, lead times and schedules.
+
+**Round 6b (section 12).** Sterling's Dec 4 notes (PR 427, 2026-12-05) changed the engine after tier 1: failures
+with a redo-or-stop routine, a literature search before each campaign's first experiment, EBSD as its own 70°
+set-up, noise where it was missing, and a limit on how far ahead a lab books. The grid now runs with all five;
+tier 1's rows are kept as the experiment `arms_pre`, and tier 1b (the same runs with the notes) is planned.
+**Section 13** folds tier 1 as the baseline and writes round 6 up so far, from tier 1's rows.
 
 **In short.**
 
-<!-- SUMMARY -->
+Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
+switch off, the queue without an end), to be replaced by tier 1b's.
+
+* **The round.** Money is tracked, not limited, for both labs; used equipment comes from a survey of real listings;
+  pre-coated crucibles are modelled; the HPC stream runs at 64x; BOFN and pKGFN rows reproduce on any CPU; copper's
+  optimizers screen blends without a cap (sections 1-7). Sterling's Dec 4 notes are five switches, on for the rest of
+  the grid (section 12).
+* **Tier 1** (192 runs: both labs, three policies, two stock rules, 16 seeds, two years) ran on Actions and is now the
+  baseline, `arms_pre` (13.1).
+* **What tier 1 got wrong: its queues had no end.** 380 of 384 campaign runs booked work after day 730, the latest on
+  day 77,219, and each booking was paid when made, at its future price: one copper run came to $60.6M ($60.7M with
+  its scale-up stages). Late fees are 0-5 % of a campaign's money, but the automated lab's copper spending with BOFN
+  and pKGFN shouldn't be read (12.5, 13.2). Tier 1b's queue rule bounds it when the stock is on hand (bookings ended
+  2-44 days after the year in the Dec 4 pilot); lean runs still booked 139-300 days past it, waiting for metal (12.6,
+  13.4). Nothing else bounds spending except capacity, the gate, the limit on new lots, people's decisions and stock
+  (13.3).
+* **Like with like.** With the same policy in both labs, the conventional lab took 1.0-1.7x as long to the first two
+  targets when both were stocked, and 1.1-1.9x when both ordered as they went (at least 2.4x for copper's halfway
+  target with the funnel). Both stocked, the automated lab isn't clearly faster to either campaign's first two targets
+  with any policy (every interval starts below 1); it is clearly faster only to the third: aluminium's with BOFN and
+  pKGFN (1.9-2.1x) and copper's, which the conventional lab reaches in at most 3 of 16 seeds (13.6).
+* **Money, to day 730.** The automated lab spent $5.8-5.9M of the lab's own money (mostly $4.2M of equipment) and
+  $2.0-4.7M on its campaigns; the conventional lab $0.18-0.24M and $0.20-0.50M. Per new alloy tested, with fixed costs
+  from the day each item is online: automated $3.9-20k (aluminium) and $7.9-105k (copper), conventional $5.8-51k and
+  $39-54k (13.6).
+* **What binds.** The atomizer in both labs (all but the conventional lab's lean BOFN and pKGFN arms), and the
+  partners' sessions for copper's deposits: Utah's MX-Lab and Mines' X2 in every conventional arm, and Utah's MX-Lab
+  in the automated lab until its own is online. In the automated lab also its own MX-Lab (BOFN and pKGFN), its
+  operators (BOFN and pKGFN, stocked) and, with the funnel, copper's immersion tanks and Ames's atomization sessions.
+  Neither lab ever waits for money, and neither ever stops, because nothing tells it to (13.6, 13.7).
+* **New in this write-up:** round 6's targets, with a third (T3) to confirm (13.5); a supply limit as a switch, off
+  (13.4); a purchasing look-back (13.8); one replay seed for both labs and both campaigns (13.9); copper's result as a
+  finding about the model (13.10); and Sterling's standards, with where round 6 shows each (13.11).
 
 ## 1. Money tracked, not limited
 
@@ -618,7 +657,8 @@ network arms (a quarter of their cost).
 Sterling, on PR 427 (2026-11-28 01:55 UTC): "Round 6, next step: run the main arms (tier 1) on a plain Actions
 workflow, with batched GP predictions. … Predict in 64-point calls, as your note proposed (15-20 % faster). It changes
 last digits, and I accept that. Make it round 6's default." This job made the change, remade the checks, re-timed
-the runs that cost the most, planned tier 1 and wrote the workflow. **It made no row of the grid.**
+the runs that cost the most, planned tier 1 and wrote the workflow. The job itself made no row; the workflow made
+tier 1's 192 rows afterwards, finishing on 2026-11-29 (section 13.1).
 
 **The change** (`twin/opt/gp.py` `Node.predict`, `twin/opt/net6.py` `PREDICT_CHUNK`). Every GP node of round 6's BOFN
 and pKGFN predicts at most 64 points per posterior call, along the points axis of its input (the atomize search's
@@ -768,3 +808,790 @@ touched (the unbroken runs, made afterwards on the final tree, give the same row
 tests, two of them new: the batched predictions, and a plan's wave arithmetic; and `test_market6`), and actionlint
 passes the workflow. Not tested here: the Actions-specific parts (artifact upload and download across runs, the
 matrix, the push), which only a run of the workflow can show.
+
+## 12. Sterling's Dec 4 notes: round 6b (PR 427, 2026-12-05)
+
+Sterling, on PR 427 (2026-12-05 17:03 UTC, [comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441825191)),
+after watching round 5's video (PR 428) with a student on Dec 4: "1. Failures: when a run fails or exceeds a
+threshold, the robots need a different routine (redo it, or start another experiment). Model that, using
+digital-alloy-lab issue 274's failed vs. abandoned work. 2. Seeding: a campaign starting on a new alloy family needs
+initial experiments or a literature search first. Add that time and cost. 3. EBSD is collected at a 70° tilt, a
+separate setup from the other SEM signals. 4. Noise: add measurement noise where it is missing, and say where the
+synthetic function hasn't been validated. 5. Say plainly, for each lab, why it stops, waits or keeps spending. We
+couldn't tell from the round-5 video." The meeting's redacted transcript was staged privately; nothing from it is
+copied here beyond what the five notes say.
+
+Tier 1 had finished (192 rows, Nov 29, twin tree `e3d828c`) and no slice workflow was running, so this job changed
+`twin/`. It made no new row (tier 1's 192 were in already; section 13.1). Everything here is simulated.
+
+**How it's wired.** The five model changes (one for each of notes 1-4, and a limit on how far ahead a lab books, which
+note 5's question turned up: section 12.5) are one switch each in [`twin/round6b.py`](../twin/round6b.py)
+(`opts['dec4']`: `failures`, `seeding`, `ebsd`, `noise`, `queue`): `True` turns all five on, a dict turns single ones
+off (`dict(ebsd=False)`; on the command line `dec4=no-ebsd,no-noise`), and a missing or false `dec4` is round 6
+exactly as tier 1 ran it. Round 6b's classes (`Twin6b`, `Facility6b`, `Campaign6b`) subclass round 6's, and every new
+random draw comes from its own stream, so turning one switch off leaves the other switches' draws where they were.
+**The grid now runs with all five on** (`bench6._cfg`, run ids `r6b_...`). Tier 1's rows are kept as the experiment
+`arms_pre` (ids `r6_...`): the files were renamed from `runs/arms.slice-tier1-*.jsonl` to
+`runs/arms_pre.slice-tier1-*.jsonl`, and their configs are exactly `arms_pre`'s (`dec4=False` leaves the key out).
+`arms` now means the same 192 runs with the notes, which is tier 1b (below). The other experiments (tiers 2-5) haven't
+run yet and will run with the notes.
+
+### 12.1 Failures: redo it, or start another experiment
+
+Two gaps, both found in the code:
+
+* **Nothing failed once it had learned.** Round 4 fitted its learning curve to the lab's ten atomizer runs as
+  `p = 0.10 + 0.90 P0 exp(-n/N_L)` (`round4.fit_learning`; a mature run fails 10 % of the time), but its engine draws
+  `P0 exp(-n/N_L)`, which falls to zero, and the partners and BYU's core facilities never failed at all. Round 6b
+  adds the fit's floor back (`FLOOR`): 10 % for process and fabrication steps and a third of that, 3 %, for
+  instruments (round 4's own ratio), at every station, in house or not. Under the curve this is exactly the fitted
+  form. A failed step is redone at once by round 4's existing routine (rebooked from the end of the failed job, its
+  fee charged again), so a failed partner build waits for that partner's next slot. The atomizer, the 30-day
+  immersion test, vendors' lots, the HPC queue and the validation network's stages are left out
+  (`NO_FLOOR`, `floor_p`).
+* **A failed atomizer run was simply lost**, and the optimizers trained on it as a measured zero yield, whatever the
+  cause. Round 6b follows digital-alloy-lab issue 274 (failed vs. abandoned) and the twin-failures benchmark on its
+  branch (`claude/issue-274-20261126-0642` at `c368698`), which built the same thing on round 3 of this twin
+  (`Campaign6b._do_powder`):
+  * a failed run is **transient** (Ax's `FAILED`: the physics' 6 % chance part, and round 4's learning-curve
+    failures) or **intrinsic** (Ax's `ABANDONED`: its inputs, a cold melt from a liquidus error, flooding, copper
+    above 1300 °C, the 400 cm³ crucible's longer pour);
+  * the lab reads the cause from the run's camera and the weighed cup, and gets it right 80 % of the time (#274's
+    assumption, `FAIL['diag_acc']`);
+  * read as transient, the run is **redone** once at the same settings with a new charge cup (shop time, doser time,
+    metal and consumables, all paid);
+  * read as intrinsic, or failing again after the redo, the lot is **stopped**: its other cups aren't poured, and
+    the lot comes back to the policy with a per-run ledger (`measured['ledger']`, `measured['abandoned']`), so the
+    policy starts another experiment;
+  * the optimizers' atomize node no longer trains on runs read as transient (`measured['yield_node']`, used by
+    `opt/policies2.py`); runs read as intrinsic stay in as measured zeros, which is the viability data its
+    P(in-cut yield > 3 %) already uses.
+
+  #274's damage rule (one transient failure in six takes the atomizer down for a median 14 days) is left out: at
+  the automated lab's 24/7 cycle it would keep the atomizer down most of the two years, which that cycle's own
+  assumptions rule out. Round 4's breakdowns stay.
+
+**What it does, in one run** (the pilot's: one year, the automated lab, heuristic and funnel, stocked, seed 0, HPC
+scale 1, all five switches on): of aluminium's 927 atomizer runs 104 failed (64 transient, 40 intrinsic), the cause
+was read right for 86, 54 were redone (41 of the redos poured) and 50 lots were stopped; copper had 127 runs, 12
+failures, 7 redos and 5 lots stopped. The floor redid 406 jobs across all stations, 237 of them shop, doser and sieve
+jobs (charge cups, charges and sieving), then the printers (38) and EDM (36).
+
+### 12.2 Seeding: the literature search before the first experiment
+
+Round 6 started proposing on day 0. Its initial experiments were already there: the policies' first designs are the
+reference alloys and then space-filling picks (`policies2.BOFN.N_INIT` = 8). What was missing is the search that
+chooses them for a new alloy family. Round 6b gives each campaign one first (`SEED`, `SeedGate`): a lognormal
+duration with a 4-week median (spread 0.35, so about 2-8 weeks), drawn per seed and campaign and the same in both
+labs, with half a graduate student's time booked as labour ($27/h, `econ.hourly`). Until it ends the policy proposes
+nothing, not even a simulation. The HPC stream, the build-out and the stock rules carry on as before. Idle days
+inside the search are reported as `seeding (literature search)`, not as the policy waiting. **The duration and
+effort are stand-ins**, not measured. DAL #275's three-way seed set (baselines, literature picks, space-filling picks)
+is the plan they stand for, and agent runs (Edison) aren't priced.
+
+### 12.3 EBSD at a 70° tilt
+
+Round 6 booked a section's SEM work as one hour on the SEM, EBSD included, and in house from the day the SEM was
+online. Round 6b books it as two set-ups (`EBSD`, `Campaign6b._do_section`):
+
+1. flat imaging (secondary and backscattered electrons, EDS: the pores and cracks), 0.5 h;
+2. then the section tilted to 70° for EBSD (grain size and equiaxed share, which the aluminium network's section node
+   uses): a pre-tilted holder, working distance, detector in and pattern-centre calibration (0.5 h, assumed), then the
+   map (0.75 h, `instruments/ebsd.py`).
+
+The EBSD booking goes to BYU's Microscopy Center until the lab's own EBSD detector is online, which arrives about six
+weeks after its SEM (`round4.BUILD`; day 116 in seed 0's automated lab). The conventional lab always uses the core.
+Only BOFN and pKGFN section parts, so the heuristic and funnel don't see this change.
+
+### 12.4 Noise, and where the synthetic function hasn't been validated
+
+The audit ([`out/twin6/checks/noise6.md`](../out/twin6/checks/noise6.md)) read every measurement a policy or decision
+reads. Its main finding: **the same powder always made the same part.** `AlTruth.build` and `CuTruth.deposit` take
+`rng` and never draw from it, so a design printed twice from one lot gave the same porosity, cracks, grain and strength,
+and the only scatter between two builds was the instruments'. That contradicts round 2's claim of run-to-run process
+scatter. In-house instruments had no session-to-session drift (round 4's offsets are for partner sites only), a
+poured run's usable powder was fixed by its superheat, and a purchased gas-atomized lot was read exactly (its d50 was
+also dropped from the lot's truth, so its parts used 35 or 60 µm).
+
+Round 6b adds, from the audit's proposals (`NOISE`; sizes are assumptions unless a source is named):
+
+| Added | Size | Source |
+|---|---|---|
+| Build-to-build and deposit-to-deposit scatter, drawn once per part: porosity, crack density and grain size (which strength and corrosion then follow), plus residual factors on strength, elongation, corrosion rate, attack and breakdown potential | porosity CV 25 %, cracks 20 %, grain 10 %; strength 2.5 %, elongation 12 %; corrosion rate 15 %, attack 25 %, Eb 20 mV | assumed; LPBF build-to-build scatter of this order: AlSi10Mg round robin (Schneider et al. 2022), Sandia's multi-plate study (OSTI 1477942) |
+| A weekly offset per instrument, shared by every reading it makes that week | tensile and PIP strength 1.5 %, Vickers and nanoindentation 2 %, particle size 1.5 %, immersion rate 7 %; density 0.03 percentage points, potentials 7 mV | of the order of ASTM E8 (unconfirmed), ASTM E384 and ISO 13320 reproducibility; density and potentials assumed |
+| A poured atomizer run's usable fraction scatters about the superheat's value | beta, SD 0.10 absolute | the lab's own runs (DAL PR 286: 91 %, 75 %, about half among runs that poured); SD assumed |
+| A purchased gas-atomized lot: d50 and in-cut fraction read with error, recovery, oxygen and satellites scatter lot to lot, d50 kept as truth | d50 CV 3 %, cut SD 0.02, recovery CV 5 %, oxygen and satellites CV 20 % | ISO 13320 (d50); the rest assumed |
+
+Not done: the simulators' errors (TC-Python, the AM Module, heat flow) are still redrawn at every call, so averaging
+repeated calls on one composition recovers the truth. Real TC-Python is deterministic. A fixed error field over
+composition is the fix, left for later.
+
+**Where the synthetic function has been checked against real data, and where it hasn't** (from the audit, which
+cites each check):
+
+* *Checked:* the search spaces (verbatim from the proposals) and USGS prices; the open CALPHAD node (real pycalphad on
+  mc_al, COST 507, mc_ni); aluminium's partition coefficients and slopes (Easton and StJohn 1999); the fast Scheil
+  model against pycalphad on six alloys (it ranks crack susceptibility the same way, but its freezing ranges are off,
+  e.g. 7075 at 269 K against 158 K); copper's thermodynamic emulator (483 pycalphad points; 31 °C liquidus, 22 °C
+  solidus held-out error); strength against handbook ranges (70-30 and 90-10 inside; AlSi10Mg, Scalmalloy,
+  Al-Mn-Cr-Zr and NAB outside); Cu-Ni long-term corrosion rates (2-25 µm/yr, 70-30 below 90-10); the atomizer's d50
+  (Lang 1962 and two published powders), one run's 91 % usable powder (DAL #219), and round 4's learning curve
+  (the lab's ten runs, DAL PR 286); PIP against tensile within the published 5 %/10 %; particle-size repeatability
+  against ISO 13320.
+* *Never checked:* the atomizer's dependence on pour pressure and amplitude, its size spread and run-to-run scatter,
+  its failure law (the "1 in 10" comes from an animation parameter), satellites, oxygen pickup, and any aluminium
+  powder at all; powder handling (mass balance, sieving, crucibles); LPBF melt-pool constants and pore probabilities
+  (only that standard AlSi10Mg settings fall inside the window), crack density, grain and cell size, strength at
+  250 °C, the porosity and crack knock-downs on strength, the random fields; **all of copper DED** (catchment,
+  porosity, dilution, beta' retention, tempering; 70-30 comes out 5.6 % porous at its own reference setting);
+  corrosion's early rate, selective attack, breakdown potential and film time constant (the early-versus-long-term
+  link is the proposal's H5 question); the simulators' error sizes; every instrument's fast mode (fitted to the
+  simulator's own detailed chain, not to the lab's instruments); gas-atomized lots and the partner-site offsets; and
+  now round 6b's own additions above.
+
+The audit also found two code issues it didn't exercise, left as they are and noted here: a tensile test whose three
+bars all break before 0.2 % offset would raise a KeyError (`campaign.py` near line 901), and the crack-density
+fallback in `_soundness` never runs at fast fidelity.
+
+### 12.5 Why each lab stops, waits or keeps spending
+
+Answered from tier 1's rows and event logs by [`out/twin6/checks/why6.py`](../out/twin6/checks/why6.py)
+([`why6.md`](../out/twin6/checks/why6.md), [`why6.json.xz`](../out/twin6/checks/why6.json.xz)), with round 5 for
+contrast. It runs no simulation, reads only committed files (all 192 event logs match their rows' hashes) and gives the
+same output twice. Medians over 16 seeds; a range runs over a lab's six arms (three policies, two stock rules). "Idle"
+means stretches of a week or more with nothing started at the stations that set the pace (the atomizer, and the first
+fabrication step: printing for aluminium, small deposits for copper). Round 5's video asked these questions of money
+that ran out; in round 6 money is tracked, not limited, so the answers change.
+
+**The automated lab.**
+* *Why it waits.* Days 0-196 it is building: $105-107k a week of capital, the in-house printer on day 180, the last
+  capital payment on day 188, and the robot cell running around the clock from day 201. Its campaigns spend only
+  $0.9-4k a week of their own money meanwhile, waiting on busy stations, people or crucibles (23-60 % of idle days) and
+  the limit on work in progress (37-71 %). In year 2 it waits on busy stations (36-71 %), people's sign-offs (8-39 %)
+  and the work-in-progress limit (11-25 %), never on money.
+* *Why it keeps spending.* Once the cell runs it has the capacity and always has more to try: $6.1-14k a week on
+  aluminium and $11-66k on copper in days 196-364 (fixed costs $12-13k a week), and $3.3-9.5k and $16-59k a week in
+  year 2. It reaches the higher target by day 200-362 (aluminium) and 301-399 (copper).
+* *Why it never stops.* Nothing tells it to. Its best-alloy curves stop improving around day 384-494 (aluminium) and
+  439-583 (copper), but it keeps starting new designs (9.2-10.6 a week in aluminium, 5.6-49.1 in copper), and is
+  still starting them in the last eight weeks in 191 of 192 campaign runs. No idle day in 192 runs was for money, and
+  the policy proposed nothing on only 1 of 280,704 campaign-days.
+
+**The conventional lab.**
+* *Why it waits.* People and partners set its pace: busy stations or people cause 69-95 % of its idle days in days
+  98-196 and 70-92 % in year 2, the work-in-progress limit the rest. Copper's first fabrication step, the partners'
+  deposition sessions, goes without a start on 692-702 of the 730 days.
+* *Why it keeps spending.* Slowly, because it isn't finished: it reaches the higher target in only 8-16 (aluminium)
+  and 7-12 (copper) of 16 seeds, and spends $0.5-3.2k a week on aluminium and $0.7-1.1k on copper in year 2, against
+  fixed costs of $1.4-1.8k a week.
+* *Why it never stops.* The same as the automated lab: no stopping rule, and money doesn't stop it. It is still starting
+  new designs in the last eight weeks in 160 of 192 campaign runs.
+
+**Round 5, settled.** The automated lab ran out of money; it did not meet its aims under budget. It had spent 90 % of
+its two campaigns' money by day 310-416, and after that 94-100 % of its idle days at the pacing stations were waits for
+money; with the heuristic it reached the higher aluminium target in only 7-9 of 16 seeds. The conventional lab was
+still spending because it spends slowly: with the heuristic and funnel it reached 90 % by day 584 stocked (14 of 16
+seeds) and 722 lean (9 of 16); with BOFN and pKGFN it never did (0 of 64 runs) and ended with $90-126k left. The
+video's "90 % spent" mark is the replayed seed's day, not an arm's median (the medians run from day 310 to 416).
+
+**What it found that isn't right: the queue had no end** (`why6.md`, section 8). In tier 1, 380 of 384 campaign runs
+book steps that start after day 730, 1,169,714 bookings in all, the latest on day 77,218 (the automated lab, pKGFN,
+stocked, seed 5, copper). Nearly all are copper's blend screens in the automated lab: round 5's admission rule
+(`Campaign5.gate_ok`) checks only the gating station, the MX-Lab's slot, and the steps after it (the in-house SEM,
+prep, hardness, the robot and the operator) queue without limit. Round 5's money limit hid this; round 6 lifted it.
+Each step is paid when it is booked, at the partner's price for its date, so that one run spent $60.6M on copper
+($55.0M on partners and services) and another $11.2M. The heuristic's queues stay short (latest start day 814 in seed
+0 of its automated arm); BOFN's reach day 17,397. So tier 1's copper spending in the automated lab's BOFN and pKGFN
+arms is mostly work that could never have been done in the two years, and **tier 1's spending comparison should not be
+read for those arms**.
+
+**The queue rule** (`queue`, the fifth switch; `QUEUE`, `Campaign6b.gate_ok`). A lab doesn't book years of work
+ahead: it starts something else. Round 6b admits an action only if, for every role its kind's routes have used (the
+atomizer, a printer, the SEM, a partner's deposition slot ...), some station that could take that step now could
+start it within 28 days of other bookings, together with the station's helpers (the robot cell's transfer in the
+automated lab, an operator's hands-on time), which must be free at the same start. The probe is the step's own length
+(a shorter one slips into the gaps between booked jobs), at most a working day's 8 h on a day calendar, as the route
+books it. A partner's own lead time doesn't count, and a station that came online since counts (the lab's own MX-Lab
+after the partner's). Otherwise the policy is told "capacity" and proposes again later. This is also Sterling's
+note 1 ("when a run fails or exceeds a threshold, the robots need a different routine"), read as a time threshold.
+Four weeks is an assumption. It bounds what is booked ahead to weeks, not exactly to 28 days: a route's later steps,
+a lot's runs and a redo book on top. In the pilot's one-year run of the automated lab (heuristic and funnel, stocked,
+seed 0), the latest booking started 44 days after the run's end for aluminium (a print's chain: the partner's print,
+then the lab's density, prep and SEM) and 29 days after for copper (a lot's atomizer runs and powder QC). A first
+version probed the stations without their helpers and missed the robot cell's queue: aluminium's latest booking was
+then 163 days after the end, with 666 robot transfers booked past it (192 with the helpers). The queue rule should
+matter most for BOFN and pKGFN, whose tier-1 queues ran longest; the cheap pilot below doesn't show that.
+
+**Other things it found:** the rows' `spent` field leaves out most scale-up-stage money (up to $141,654; `why6.py` uses
+the spending categories instead); lean stock makes 97-100 % of stock draws wait, 33-82 days on average; and the
+automated lab's copper optimizers propose about 19,000 actions a day in year 2, of which about 0.1 % start (most are
+turned away because a station is busy).
+
+### 12.6 What the notes change: a pilot
+
+A preview, not the grid ([`out/twin6/checks/dec4_pilot/dec4_pilot.md`](../out/twin6/checks/dec4_pilot/dec4_pilot.md);
+its rows are `pilot.jsonl`, made by `run_batch.py` and summarized by `summarize.py`): the heuristic (aluminium) and
+funnel (copper), both labs and both stock rules, one year at HPC scale 1 (round 5's candidate stream, not the grid's
+64x), seeds 0 and 1, with the notes off (round 6 as tier 1 ran it) and on (all five switches); and seed 0 of the
+automated lab, stocked, with one switch on at a time (EBSD left out: these policies never section a part). Two seeds
+of the cheap policies can't separate an effect from seed-to-seed scatter, and the queue rule should matter most for
+BOFN and pKGFN, which the pilot doesn't run.
+
+| Lab, stock | Aluminium's first target, day, off → on (seed 0; seed 1) | Copper's first target | Latest booking with the notes, days after the year (aluminium / copper; seed 0; seed 1) |
+|---|---|---|---|
+| automated, stocked | 57 → 159; 141 → 158 | 359 → not in the year; 321 → 328 | 44 / 29; 3 / 13 |
+| automated, lean | 113 → 183; 212 → 151 | not in the year either way; 354 → 342 | 300 / 298; 257 / 271 |
+| conventional, stocked | 82 → 85; 240 → 234 | not in the year either way | 2 / 4; 24 / 9 |
+| conventional, lean | 109 → 176; 186 → 250 | not in the year either way | 175 / 139; 268 / 139 |
+
+* **The literature search is the biggest single change.** In seed 0 of the automated lab, stocked, the search alone
+  moved aluminium's first target from day 57 to day 136 (its search ends on day 45) and copper's out of the year (it
+  was day 359; its search ends on day 62). Failures alone moved aluminium's to day 84 and copper's to 361; noise alone
+  changed neither much (57 and 358); the queue rule alone left aluminium's at 57 and pushed copper's out of the year.
+  All five together: day 159, and copper not in the year. Seed 1's searches are shorter (31 and 20 days) and its
+  targets moved less.
+* **The queue rule keeps a stocked lab's bookings within weeks of the end:** 2-44 days after the year in the stocked
+  runs with it on. In seed 0's single-switch runs without it (failures, seeding or noise alone), copper's latest
+  booking was 645, 582 and 50 days after the year.
+* **The lean runs still book far past the end, and that isn't the queue: it's metal.** In the automated lab's lean run
+  (seed 0) a charge admitted on day 351 got its metal on day 664; the median wait for metal was 27 days for aluminium
+  and 67 for copper, the longest 313 and 346. The queue rule counts other bookings, not supply, so it doesn't bound
+  these. The tail is round 5's lean stock rule, unchanged here; a lab would hardly start a lot whose metal is ten
+  months away, and a limit on supply waits like the queue's is the obvious next switch.
+* **Spending moved both ways:** aluminium's campaign spending by -27 % to +7 % between paired runs, copper's by -12 % to
+  +47 %. The automated lab's copper spending rose in all four pairs (10-47 %); why wasn't looked into.
+* **Run time:** CPU seconds per run with all five on over off, paired by seed: automated lab 1.02, conventional 0.92
+  (four pairs each; `checks/dec4_pilot.json`). The plan uses these for the heuristic and funnel. BOFN and pKGFN weren't
+  measured and are taken as 1.
+
+### 12.7 Checks
+
+The engine these are for is twin tree `560e1ff` (commit `6ca6923`).
+
+* **Tier 1's engine is unchanged.** With the switches off, `python -m twin.gpcheck6` matches tier 1's reference
+  exactly: every probe group, the three short runs' rows, event logs and GP states, and the two late runs from the
+  day-300 checkpoints. Tier 1's 192 rows' configs are `arms_pre`'s exactly (`test_arms_pre_is_tier1`).
+* **Round 6b's own reference** (`checks/gpcheck_dec4.json`, `python -m twin.gpcheck6 write-dec4`): the same three
+  short runs with all five switches on, 70 days longer (290 and 270 days; at 220 days the conventional lab's copper
+  had fitted no GP node yet, because of its literature search). `check` compares both references, and the slices'
+  workflow runs `check`, so tier 1b's jobs check round 6b's engine before they make a row. On the engine above,
+  `check` gives exit 0 on both (`checks/gpcheck_check_6ca6923.json`, 305 s with four workers on this job's EPYC 7763).
+  It found one fault first: on `4b502cb` the two late runs looked tier 1's checkpoints up in `arms`, which is now tier
+  1b, and failed; they now look in `arms_pre` (`gpcheck6.late_cfg`, tested). Writing the reference found another: the
+  queue rule's probe asked a day-calendar station for a whole step, which a lot's charge cups (about 40 min a cup)
+  can't fit into one working day ("could not book shop"). The checkpoint-resume check (`python -m twin.gpcheck6
+  resume`: each run stopped half way in one fresh interpreter, carried on in another and compared with its reference
+  in row, event log and GP state) gives exit 0 for all eight runs, tier 1's five and round 6b's three
+  (`checks/gpcheck_resume_6ca6923.json`).
+* **Tests** (`twin/tests/test_round6b.py`, 14 tests): the switches and run ids; `arms_pre` against tier 1's committed
+  rows; the timings of `r6b_` groups; the failure floor; the seeding gate (and that it survives a checkpoint's
+  pickle); a run with every switch off in round 6b's classes giving round 6's run; a 330-day run with all on (no
+  proposal before a search ends, the search's cost booked as labour, every failed atomizer run redone or its lot
+  stopped, EBSD in house only once the detector is online); the atomize node's data leaving out the runs read as
+  transient; parts' scatter drawn once and the instruments' weekly offsets; noise alone; the queue rule; and its probe
+  (a working day's 8 h at most, the robot cell and operators searched too, nothing booked and no random number drawn);
+  and the late runs' lookup. Round 6's tests now pin round 6 (`dec4=False`), and its checkpoint test runs both
+  engines. On the final engine all 14 pass, and so do the checkpoint test's four cases; round 6's other 19 tests and
+  the market's 3 passed on the engine before the queue probe's two fixes and the late runs' lookup, none of which they
+  reach.
+
+### 12.8 Tier 1b
+
+**Planned, not run.** [`out/twin6/slices/tier1b.json`](../out/twin6/slices/tier1b.json) (`python -m twin.bench6 plan
+arms --name tier1b --jobs 16`, on twin tree `560e1ff`): tier 1's 192 runs with all five switches (ids `r6b_...`),
+484 CPU-hours in 16 jobs, 2 waves on EPYC 9V45 runners (about 9.3 h of wall-clock) or 4 on EPYC 7763 (19.6 h). That
+is the same as tier 1, since the notes barely change the measured run times. To run it, dispatch *twin round 6 slices*
+(`.github/workflows/twin-slices.yml` on `main`) with branch `claude/twin-round6` and plan
+`out/twin6/slices/tier1b.json`, then each next wave with `resume_run_id`, as for tier 1
+([`slices/README.md`](../out/twin6/slices/README.md)). Its rows go to `runs/arms.slice-tier1b-<k>.jsonl`. Any change
+to `twin/` before then needs a new plan, because the jobs refuse any other tree. (Re-cut on twin tree `4dcbd5c`, commit
+`a652280`, with the same jobs: 13.14.) [`left.md`](../out/twin6/left.md):
+484 core-hours left in tier 1b, about 3,570 in tiers 2-5.
+
+### 12.9 Left for later
+
+* The simulators' errors are still redrawn at every call (12.4). A fixed error field over composition is the fix.
+* A measured result past a threshold has no routine of its own. An aluminium build that comes out unsound (density
+  under 98 % or crack density 0.3 or more) was already dropped from the chain by BOFN and pKGFN
+  (`opt/policies2.py`, `advance2`), and round 6b didn't change that. The thresholds round 6b adds are a failed run
+  (12.1) and four weeks of booked work (12.5).
+* Issue 274's damage rule (a transient failure taking the atomizer down for weeks) is left out (12.1).
+* A limit on supply waits for the lean stock rule, like the queue's on bookings (12.6): added as a switch, off
+  (13.4).
+* A pilot of BOFN and pKGFN with the notes: their run times with the notes are taken as tier 1's.
+* Tier 1's copper spending in the automated lab's BOFN and pKGFN arms should not be read (12.5). Tier 1b replaces it.
+
+## 13. Round 6 so far: tier 1 as the baseline (PR 427, 2026-12-05, second job)
+
+Sterling, on PR 427 (2026-12-05 18:51 UTC, [comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7443502913)):
+"Round 6: fold tier 1 as the baseline, write the analysis module, and write round 6 up so far. No new grid rows, no
+waves dispatched and no video in this run." This job folded tier 1's rows, counted what tier 1 booked after day 730,
+added a supply limit as a switch (off), wrote [`twin/like6.py`](../twin/like6.py) and its tables, and wrote this
+section. It made no new row and dispatched nothing.
+
+> **Every number in this section is tier 1's**: twin tree `e3d828c`, every Dec 4 switch off, and the queue without an
+> end. Tier 1b (the same 192 runs with the five switches on) replaces every one of them. `twin/like6.py` reads tier
+> 1b's rows instead, unchanged, once all twelve of its arms have 12 seeds.
+
+### 13.1 Tier 1, folded as the baseline
+
+Tier 1's 192 rows (2 labs × 3 policies × 2 stock rules × 16 seeds, two years each) are now one file,
+[`runs/arms_pre.jsonl.xz`](../out/twin6/runs/arms_pre.jsonl.xz), folded from the 16 slice files with `python -m
+twin.bench6 fold`. Its label is in [`runs/README.md`](../out/twin6/runs/README.md): engine tree `e3d828c` in every row
+(none dirty), the pin `portable`, every Dec 4 switch off (no `dec4` key, run ids `r6_...`), the queue without an end,
+money tracked, the CPUs each job ran on, and the file's sha256. All 192 event logs are kept in `out/twin6/events/`.
+Checked before folding, as asked on PR 405: each of the plan's 192 runs appears exactly once (192 run ids, the same set
+as [`slices/tier1.json`](../out/twin6/slices/tier1.json)); every row is clean (`twin_dirty` false) on tree `e3d828c`
+under the pin `portable`; and every job's GP check passed before it made a row. On four jobs whose last wave ran on an
+Intel Xeon (`slices/tier1/job-{2,7,13,16}/gpcheck.json`), torch's BLAS and vector-math probe groups differ from the AMD
+reference in the last bits while every run's row, event log, GP state and network output match: the one case the
+workflow accepts, with a warning (Sterling allowed Intel runners on 2026-11-28).
+
+### 13.2 What tier 1 booked after day 730
+
+[`out/twin6/checks/late6.py`](../out/twin6/checks/late6.py) ([`late6.md`](../out/twin6/checks/late6.md)) reads every
+event log and prices each booking as the engine charged it: the station's fee and hourly rate, drifted 3 % a year to
+the day the step starts. Priced that way, the partners' and core facilities' fees match each row's own
+`partners_services` to the dollar in 360 of 384 campaign runs, and within 2.4 % in all.
+
+* **Why one copper run spent $60.6M.** Seed 5 of the automated lab with pKGFN, stocked: $55.8M of its $60.7M on copper
+  paid for 41,799 bookings that start after day 730, the latest on day 77,219. At day-0 prices those bookings would
+  cost $1.41M; the drift to their start dates (about 520 times by the last of them) made up the rest. 5,931 of its 10,779
+  blend screens start after day 730. To day 730 it spent $4.85M with those fees out, about $2.75M with their stock out
+  too.
+* **Per arm** (shares pooled over each arm's 16 seeds; the latest start a median over seeds). Bookings that start after day 730 are under 2 % of all bookings in the
+  stocked heuristic and funnel arms of both labs, 1-7 % in the conventional lab's stocked BOFN and pKGFN arms, 5-17 %
+  in the lean arms, and 16-31 % in the automated lab's stocked BOFN and pKGFN arms. The latest start is day 736-1,134
+  in most arms (median over seeds), but day 4,982-8,405 in the automated lab's copper with BOFN stocked and pKGFN
+  stocked and lean. Their fees are 0-5 % of a campaign's booked money: the most is $187k of $4.51M (automated, BOFN,
+  stocked, copper). The robot cell's transfers and the operators' time are
+  booked beside almost every station job, so the count of helpers' jobs after day 730 repeats the bookings'.
+* **Spending to day 730** (fees out; [`late6.md`](../out/twin6/checks/late6.md), section 4, and `tables6.md`,
+  section 4): the automated lab's own money (both campaigns) $2.0-4.7M, the conventional lab's $0.20-0.50M. What stays
+  high to day 730 is stock, not fees: the automated lab's copper stock with BOFN and pKGFN is $3.5M stocked and
+  $1.6-1.7M lean. Stocked, two thirds of it is atomizer plates and hBN nozzles (one of each a run), then copper powder,
+  copper bar and DED substrates. **Superseded by tier 1b**, whose queue rule stops the late bookings at the
+  source.
+
+### 13.3 What else bounds spending in tier 1b, and the DED blend screen's capacity
+
+Round 6 removed every money gate (the budget, the spending plan, the stock caps tied to money, the optimizers' cap on
+blend screens). What is left, in tier 1b:
+
+* **The queue rule** (on): an action is admitted only if every role and helper its route needs could start it within
+  28 days of what is already booked (12.5).
+* **Capacity**: every station is physical (its units, its calendar, breakdowns and repairs, an operator or the robot
+  cell beside it). In tier 1 capacity only delayed work, because admission didn't look past the gating station; with
+  the queue rule it limits what is admitted.
+* **The gate** (round 5, `gate_ok`): an action is admitted only if its gating station (for a blend screen, the MX-Lab
+  after the doser) could start it with at most 2 h of other work ahead (`GATE_W`; plus shipping, for a partner). It
+  looks at that one station and nothing after it.
+* **The work-in-progress limit** (round 4, `KANBAN_WEEKS`): a new powder lot starts only while fewer lots are waiting
+  for their first build (aluminium) or deposit (copper) than two weeks of that step's capacity, and at least 3. On
+  partner slots alone that is 6 for aluminium (two MIDI builds and one 3D Powder Tech build a week) and 3 for copper
+  (one MX-Lab session in 30 days), which holds for the conventional lab throughout; once the automated lab's own
+  printer and MX-Lab are online it is several times that. A blend screen, or any step on a lot that exists, isn't
+  counted.
+* **Decision windows and sign-offs** delay a decision (a review: 0.5-2 days, a meeting: 2-4 days, medians, in the
+  conventional lab), and a person signs off a costly action in the automated lab. They delay; they don't cap how much
+  is started once decided.
+* **Stock**: stocked arms buy ahead by a reorder point; a lean charge waits for its metal for as long as it takes.
+  Nothing bounds that wait (the supply switch below is the proposal).
+
+**The DED blend screen has a physical capacity.** Each one books the powder doser (0.5 h), the MX-Lab (3 h), prep
+(1 h) and the SEM (1 h), then hardness (0.25 h), with the robot cell's transfer and an operator's time beside them
+(`round5.CU_STEPS["blend_ded"]`). Until the lab's own MX-Lab is online
+(day 186-414 in the automated lab's BOFN stocked arm, median about 228) there are only the partner's half-day sessions
+at Utah (tier 1 used 6-10 hours of them a quarter in seed 5). After that there is one in-house MX-Lab, 24/7, with a
+breakdown every 500 h on average and 48 h to repair: at most 8 blend screens a day, about 7 after breakdowns. Tier 1
+kept it 91-93 % busy in its busiest quarter (BOFN and pKGFN). What tier 1 lacked was a limit on admission: the gate
+checked the MX-Lab's slot and nothing downstream, so admitted screens queued for years at the SEM, the robot cell and
+the operators (`late6.md`, section 3). In tier 1b the queue rule covers those steps too.
+
+### 13.4 A supply limit, as a switch (off), and its pilot
+
+**The switch** (`supply`; [`twin/round6b.py`](../twin/round6b.py) `SUPPLY`). It isn't one of the Dec 4 switches
+and is off unless given: `opts['supply'] = dict(max_d=28.0)`, from `bench6._cfg(..., supply=28)` or `supply=28` on the
+command line, and run ids end `_supply28` (the pilot's, one year long, `_supply28_d365`). With it on, a lot (a new one or a top-up) or a copper blend screen is not
+admitted while an item its bill needs is short on hand and is to come from an order already open that arrives more
+than 28 days out, or more than the item's quoted lead if that is longer; the policy is told "capacity" and proposes
+again later. Two choices the code forced: a fresh order is never refused (lean stock orders only for a charge, so a
+refused lot would never trigger its order), and the limit is the longer of 28 days and the item's quoted lead (the
+atomizer plates are quoted at 56 days). The probe reads the stores only: no order, no consumption, no random number.
+No experiment uses it, so every grid id and every row without it is as before: `bench6.by_id()` gives the same 1,584
+ids, and five new tests in `twin/tests/test_round6b.py` cover it (42 of round 6's and 6b's tests pass with it).
+
+**The pilot** ([`checks/supply_pilot/supply_pilot.md`](../out/twin6/checks/supply_pilot/supply_pilot.md); rows
+`pilot.jsonl`, made by `run_pilot.py`; every wait labelled by `why_waits.py`). The heuristic and funnel, **lean**
+stock, seed 0, one year at HPC scale 1, all five Dec 4 switches on, without → with the limit. One seed of the cheap
+policies: a preview, not a result.
+
+| Lab | Campaign | Charges waiting over 90 days | Longest wait (days) | Latest booking, days after the year | First target (day) | Lots | New alloys tested | Own money | Refused by the limit |
+|---|---|---|---|---|---|---|---|---|---|
+| automated | aluminium | 123 → 29 | 313 → 221 | 300 → 206 | 183 → 287 | 419 → 81 | 147 → 29 | $321k → $77k | 3,697 |
+| automated | copper | 50 → 21 | 346 → 277 | 298 → 236 | not in the year → 364 | 23 → 16 | 2 → 4 | $237k → $94k | 1,874 |
+| conventional | aluminium | 16 → 12 | 179 → 249 | 175 → 114 | 176 → 185 | 65 → 70 | 24 → 26 | $78k → $98k | 216 |
+| conventional | copper | 15 → 7 | 277 → 197 | 139 → 76 | not in the year either way | 14 → 15 | 1 → 1 | $64k → $46k | 441 |
+
+* **What it fixes.** No lot waits more than 56 days behind an order already open (without the limit, up to 143 days
+  in the automated lab and 168 in the conventional one). Charges waiting over 90 days fall by half or more in three
+  of the four campaigns, and the last bookings come 61-94 days earlier.
+* **What it doesn't.** Every wait over 90 days that is left is a fresh order at a random lead, which the limit never
+  refuses (mostly the atomizer plates, quoted at 56 days but spread widely, and copper's hBN nozzles), or a redo's new
+  cup after a failed run, which it doesn't probe. The year still books work 76-236 days past its end.
+* **What it costs.** The automated lab's aluminium loses most of its year: 81 lots instead of 419, and its first
+  target on day 287 instead of 183. Part of that is round 5's lean rule, which readies a charge when the earliest
+  open order arrives even if earlier charges have spoken for it, and so flatters the run without the limit. The
+  conventional lab barely moves.
+
+**Off in tier 1b's plan.** Whether it is on for the rest of the grid is Sterling's call (13.15). It would apply to
+any arm with the option on: the probe doesn't look at the stock rule, and stocked arms' charges wait for stock too
+(13.8). The pilot ran lean stock only. As built it bounds waits behind open orders but not fresh ones, so turning it on would be a half-measure
+unless fresh orders whose lead runs past the limit are held too.
+
+### 13.5 Round 6's targets
+
+Round 6 had no targets of its own. They are now:
+
+| Target | Aluminium | Copper |
+|---|---|---|
+| T1: the best existing alloy on this synthetic benchmark | 0.4232 | 0.5559 |
+| T2: halfway from it to the best alloy | 0.6393 | 0.6565 |
+| T3: three quarters of the way (new; to confirm) | 0.7474 | 0.7069 |
+
+**Why.** Round 6 changed what limits the labs (money is tracked, not limited), not the synthetic truths, the search
+spaces or round 2's oracle, so round 5's two targets keep their meaning and keep round 6 comparable with rounds 3-5.
+With no budget, a target is reached when the work gets there, and its cost is reported beside it. T3 is new: the
+automated lab's BOFN and pKGFN reach T2 at most 24 days after T1 (Kaplan-Meier medians), because their first good
+alloy clears both, and they end at 0.81-0.82 (aluminium) and 0.73-0.74 (copper) against the oracle's 0.855 and
+0.757.
+T1 and T2 can't say how far past that first good alloy a lab gets; T3 can. It was chosen after seeing tier 1, so it's
+Sterling's to confirm or replace before tier 1b is read. Its definition is in `twin/like6.py` (`targets`).
+
+### 13.6 What tier 1 shows, both labs
+
+From [`out/twin6/tables6.md`](../out/twin6/tables6.md) (section numbers below are its own) and
+[`like6.json`](../out/twin6/like6.json). Medians over 16 seeds. Tier 1's numbers, to be replaced by tier 1b's.
+
+* **Like with like (section 1).** The conventional lab's median day over the automated lab's, the same policy in both.
+  Both stocked: aluminium 1.1-1.2x to T1, 1.2-1.6x to T2; copper 1.0-1.4x to T1, 1.3-1.7x to T2. Both lean: aluminium
+  1.1-1.9x to T1, 1.7-1.9x to T2; copper 1.2-1.5x to T1, 1.4x to at least 2.4x to T2. To T3 the conventional lab often
+  doesn't get there: aluminium 1.8-2.3x or more with BOFN and pKGFN, copper at least 1.3-2.2x.
+* **Where it doesn't win.** Both stocked, the automated lab is not clearly faster to T1 or T2 in either campaign with
+  any policy: every interval starts below 1 (aluminium 1.1-1.2x to T1, intervals from 0.70-0.99, and 1.2-1.6x to T2,
+  from 0.85-0.99; copper 1.0-1.4x to T1, from 0.79-0.87, and 1.3-1.7x to T2, from 0.85-0.97). It is clearly faster
+  only to T3: aluminium's with BOFN and pKGFN (1.9-2.1x, from 1.4-1.5), and copper's, which the conventional lab
+  reaches in at most 3 of 16 seeds. Both lean, it is clearly faster except to aluminium's T1 with the heuristic (1.1x,
+  0.85-1.52) and copper's T1 with pKGFN (1.2x, 0.96-1.72), with BOFN's on the line (1.2x, from 1.005). With the
+  automated lab lean and the conventional lab stocked, the conventional lab gets to aluminium's T1 first (0.8-0.9x)
+  and to copper's T1 with BOFN and pKGFN (0.9x), and the two are even to aluminium's T2 with BOFN and pKGFN
+  (0.9-1.0x); every one of those intervals reaches 1: stocking matters as much as the lab there. Paired by seed, both stocked, the automated lab got to copper's T1 first in only 9-10
+  of 16 seeds (`tables6.md`, section 1's paired differences).
+* **Money by category, to day 730 (section 4).** The automated lab: its campaigns' own money $2.0-4.7M (stock is
+  71-84 % of it), and the lab's own $5.8-5.9M (new capital $4.16M, used $68k, the facility $1.15M, labour
+  $0.41-0.52M). The conventional lab: own money $0.20-0.50M (partners and services are two thirds of the heuristic's
+  aluminium money), and the lab's $0.18-0.24M (no capital: its equipment is there on day 0). Over time, the automated
+  lab's own money comes to $2.89-2.90M by day 91 and $4.65-4.67M by day 182, most of it capital ($2.46M and $4.02M).
+* **Money to each target (sections 1 and 5).** The conventional lab spends less of its own money to get there:
+  0.4-0.9x the automated lab's for aluminium and 0.1-0.5x for copper (the automated lab's copper blend-screen stock;
+  at least 0.6x for the funnel's T2, both lean, where the conventional lab got there in 7 of 16 seeds). With each
+  lab's own money paid by then added, the automated lab's T1 costs $1.9-3.4M and the conventional lab's $41-133k.
+* **Per new alloy tested, with fixed costs from the day each item is online (section 5).** Automated: aluminium $3.9k
+  (heuristic, lean) to $20k (BOFN $18-19k, pKGFN $17-20k), copper $7.9k (funnel, stocked) to $105k (BOFN and pKGFN,
+  stocked). Conventional: aluminium $5.8k to $51k, copper $39-54k. Booking each item's fixed costs from its online
+  day, not day 0 as round 5 did, takes the automated lab's two-year fixed costs from $2.47-2.58M to $2.11-2.22M (about
+  14 % less), and its cost per alloy down 9-11 % for aluminium and 2.5-6 % for copper. The conventional lab's
+  equipment is all there on day 0, so nothing changes for it. An item bought used is depreciated at what was paid for
+  it. The fixed costs are shared 2 : 1, except the hands-on hours, which each campaign carries by the operators' hours
+  it booked (aluminium's share: 56-69 % in the automated lab with the heuristic, 25-44 % with BOFN, 76-82 % in the
+  conventional lab).
+* **The shared stations (section 6).** The conventional lab has 26 station roles, the automated lab the same 26 and
+  its robot cell. A partner that offers so many sessions in so many days (Utah's MIDI and MX-Lab, Mines' X2, Valimet,
+  Ames, 3D Powder Tech) is measured against those sessions, not its calendar. In the automated lab the atomizer binds
+  in every arm (79-90 % in its busiest quarter); copper's MX-Lab, its own with BOFN and pKGFN (91-93 %) and Utah's
+  sessions before that is online (83-95 % with BOFN and pKGFN, 76 % with the funnel stocked); the operators with BOFN
+  and pKGFN stocked (79-80 %); and, with the funnel, copper's immersion tanks (73-94 %) and Ames's atomization
+  sessions (74-80 %; one session in 300 days, so taken over the whole run). Besides these, the operators run 49-68 %
+  in the other arms, Ames 49-59 %, Mines' X2 32-57 %, the immersion tanks up to 56 % and Utah's MIDI up to 50 %; every
+  other role stays under 40 %. In the conventional lab the atomizer binds (85-90 % stocked, 74 % lean with the
+  heuristic, but 62 % lean with BOFN and pKGFN), and so do the partners' sessions for copper's deposits in every arm,
+  Utah's MX-Lab (84-95 %) and Mines' X2 (82-100 %), and Utah's MIDI with the heuristic stocked (72 %). Its other roles
+  stay at or under 60 % (3D Powder Tech's sessions, heuristic, stocked), most under 30 %.
+* **Idle time (section 7).** At the pacing stations, idle stretches of a week or more are a busy station, person or
+  crucible (46-71 % of idle days in the automated lab, 67-86 % in the conventional), the limit on work in progress
+  (23-42 % and 13-32 %), a person's sign-off on a costly action (automated lab, 5-13 %) and the policy waiting for
+  results (0-3 %). Never money.
+* **Decisions (section 8).** People decide everything in the conventional lab: per campaign, 88-392 decisions held for
+  a review (medians 0.5-2.0 days) and 7-168 for a meeting (2.1-3.9 days). The automated lab decides by itself, except
+  aluminium's heuristic, which is a person's rule: 940-954 decisions held for a meeting (3.2-3.4 days).
+* **Crucibles (section 9).** The automated lab's pre-coated pools (8 for aluminium, 6 for copper) arrive on days 43 and
+  35; the derived atomizer cycle starts on day 201, when the cell is integrated (median; days 161-248 over seeds). The
+  conventional lab's pools of 3 arrive on the same days. Runs that waited for a crucible: 0-6 a run (median).
+* **HPC (section 10).** At 64x, 256 cores run at 100 % for both years in every arm: 89.7M candidates evaluated a
+  campaign, 2.8-3.0M seen by the policies.
+* **The atomizer's busiest week (section 11).** The conventional lab's atomizer never exceeds the people's limit of 8 a
+  week: its busiest week is 8 in every arm, and it runs at 8 in 16 weeks of 104 (median a seed), 8 in the lean BOFN
+  and pKGFN arms. The
+  automated lab is at 8 for 1-4 weeks before its cell is integrated, and runs up to 76 a week after.
+
+### 13.7 Why each lab stops, waits or keeps spending
+
+From [`why6.md`](../out/twin6/checks/why6.md) (12.5), in plain words, with what the Dec 4 notes changed in the pilot
+(12.6: the cheap policies, one year, seeds 0 and 1).
+
+**The automated lab.** For its first 200 days it is being built: it spends about $106k a week on equipment, and its
+campaigns wait for the space, the stations and the robot cell (busy stations or people, and the limit on work in
+progress). From day 201 the cell runs around the clock. Then it waits only for busy stations (the atomizer, its
+MX-Lab), for people (operators, sign-offs) and for the limit on work in progress; never for money. It keeps spending
+because it has the capacity and always has another alloy to try: $6-14k a week on aluminium and $11-66k on copper in
+the rest of year 1. It never stops, because nothing tells it to: its best alloys stop improving around day 384-494
+(aluminium) and 439-583 (copper), but it is still starting new designs in the last eight weeks in 191 of 192 campaign
+runs. *What the notes change:* the literature search comes first, so its first experiments start later (aluminium's
+first target moved from day 57 to 159 in seed 0, stocked, and copper's out of the year); and the queue rule keeps its
+bookings within 3-44 days of the end when stocked. Lean, its charges still wait months for metal.
+
+**The conventional lab.** People and partners set its pace: a busy station or a person causes most of its idle time,
+and copper's first fabrication step, the partner's deposition sessions, spends 692-702 of the 730 days in stretches
+of a week or more without a start, almost all of it waiting for a free session. It keeps spending, slowly, because it isn't
+finished: it reaches the halfway target in only 8-16 (aluminium) and 7-12 (copper) of 16 seeds. It never stops either:
+it is still starting new designs in the last eight weeks in 160 of 192 campaign runs. *What the notes change:* stocked,
+its first targets barely moved (aluminium day 82 → 85 and 240 → 234) and its bookings ended 2-24 days after the year;
+lean, its first aluminium target came later (109 → 176, 186 → 250) and its bookings ran 139-268 days past the year,
+again from metal.
+
+**Neither lab ever stops.** A stopping rule would be one of three, and none is added:
+1. *A target met*: stop a campaign when its best new alloy reaches T2 (or T3). Its cost to that target is then its
+   whole cost.
+2. *A plateau*: stop when the best new alloy hasn't improved by more than a set amount (say 0.005 of utility) in a set
+   time (say 12 weeks). Tier 1's automated curves flatten around day 384-583.
+3. *The horizon*: admit nothing whose results can't come back by day 730. The queue rule's 28 days is a soft version.
+
+### 13.8 The purchasing look-back
+
+What should have been bought, and when, to avoid the stockouts (`twin/like6.py` `lookback`; `tables6.md`, section
+12). From what every seed actually used each week, a schedule for each item that ran short: an order every 8 weeks,
+placed one 90 % lead time ahead (never before day 0), for the use until the next order arrives, net of what is on
+hand. Bought for the heaviest seed's use, it avoids every stockout that can be avoided in every seed.
+
+* **Some stockouts can't be avoided from day 0.** The long-lead items are needed in the first weeks: atomizer plates
+  (129 days at the 90th percentile, the ordering office's delay and a failed channel included, though not a commodity
+  shock), hBN nozzles (114), Zr (101), Ti powder (90), Mn (83), Al-5Li (75), Sc (74), Ce (62) and the graphite
+  crucibles (57; two for aluminium and one for copper are on hand on day 0). In every arm, 56-101 item-weeks of
+  shortage fall before an order placed on day 0 can arrive. That is the price of "t = 0 is when the money arrives": only buying before it, or a faster channel,
+  avoids them.
+* **The rest can be.** The schedule avoids them all at about what the stocked arms actually spent on stock
+  (automated, BOFN, stocked: $3.23M at day-0 prices against $3.46M bought for copper, $489k against $409k for
+  aluminium), and leaves $0.1-1.2M of stock at the end in the automated lab, $7-25k in the conventional.
+* **Where the stocked arms' stockouts come from.** 20-67 % of their charges waited for stock. In the conventional
+  lab a quarter to a half of its stockouts come in the first 90 days, from the long leads. In the automated lab nearly
+  all come later, after the cell comes online around day 200 and weekly use jumps many times over (with BOFN,
+  stocked, the aluminium charge-cup rod goes from about 0.4 kg a week in weeks 4-21 to about 3.8 kg in weeks 30-99,
+  medians over seeds; 2.7-7.2 kg by seed). The schedule's first orders for the automated lab's BOFN stocked
+  arm are in `tables6.md`, section 12.
+
+### 13.9 The replay seed
+
+**The rule** (`twin/like6.py` `median_seed`): for the replayed arm and the conventional arm with the same policy and
+stock rule, take each lab's days to T1 and T2 on both campaigns (eight numbers a seed; 730 if never). A seed's distance
+on each is how far it is from that arm's median, in interquartile ranges over seeds (at least 7 days). Pick the seed
+whose largest distance of the eight is smallest; ties go to the lower seed. Round 5 picked the automated arm's median
+alone. A replay never changes seed: both labs, both campaigns, one seed.
+
+**The pick** for the video's arm (automated, BOFN, stocked, beside the conventional lab's BOFN, stocked): **seed 6**,
+no further than 0.27 interquartile ranges from any of the eight medians. Every seed's eight distances are in
+`tables6.md`, section 14; each automated arm's own pick by the same rule too (seeds 2-13, largest distances
+0.27-0.86).
+
+### 13.10 Copper's result, as a finding under the model's scheduling assumptions
+
+Sterling asked on PR 393 (2026-11-26 02:49 UTC, [comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/393#issuecomment-7181151870))
+to word copper's result "as what this simulation found under its current scheduling assumptions". That was never
+answered: the run that was to do it failed while still waiting for two other runs to finish, and nothing was posted
+after it. In tier 1's terms:
+
+> Under tier 1's scheduling assumptions, tiered screening did as well as BOFN and pKGFN on copper in the automated
+> lab, or better: stocked, the funnel's median day over the optimizers' was 0.9-1.0x to T1 and T2 and 0.6x to T3 (16
+> of 16 seeds by day 328, against 11 of 16 by day 541-554); lean, 0.7-0.9x to all three. In the conventional lab they
+> were about even to T1 (1.0-1.2x, intervals 0.6-1.6); to T2 the optimizers' medians were ahead (the funnel 1.2x as
+> long stocked, at least 1.3x lean), though no interval closes; and neither reached T3 in more than 3 of 16 seeds.
+> This is a finding about the model, not about copper.
+
+The assumptions it rests on: each policy proposes one action at a time and a step takes the first free station; round
+5's gate looks only at an action's gating station (for a blend screen, the MX-Lab); a 30-day immersion holds a tank for its whole month; and tier 1's
+queues had no end, so the optimizers' blend screens queued for years and their copper stock was bought for work that
+couldn't happen in two years. Tier 1b's queue rule changes the last of these, and may change the result.
+
+### 13.11 Sterling's standards, and where round 6 shows them
+
+From his pings on PRs 394, 400 and 405 (2026-11-26 to 11-27), his notes and comments on PR 427, and the three he
+added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) and the checks.
+
+| # | Standard | Asked | Where round 6 shows it | Still missing |
+|---|---|---|---|---|
+| 1 | Like with like, four ways: both lean, both stocked, the two mixed pairs | PR 394, 11-26 | T1; 13.6 | Tier 1b's numbers |
+| 2 | The same policy in both labs, beside the rule-of-thumb conventional lab | PR 394; PR 405, 11-27 | T1 (every row is one policy in both labs; its heuristic and funnel rows are the conventional lab's rule of thumb); T2 (every arm) | - |
+| 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table | - |
+| 4 | Two targets: the best existing alloy on this synthetic benchmark, and halfway | PR 394 | 13.5; T | T3 (new) needs his yes or no |
+| 5 | Paired intervals, counts, lower bounds where an arm misses in some seeds | PR 394 | T1-T3 (bootstrap intervals, `>=`, hits; T1's paired differences and who got there first) | - |
+| 6 | Cost on one stated basis per table, saying what's left out | PR 394; PR 400 | T4-T5 (each table states its basis) | - |
+| 7 | Round 3's economics: fixed costs, cost per alloy, cost to each target with equipment | PR 400, 11-27 | T5; 13.6 | - |
+| 8 | Round 4's three plans under the facility window | PR 400; PR 405 | Experiment `plans` (tier 2) | Not run |
+| 9 | Say plainly where the automated lab doesn't win | PR 400 | 13.6 | - |
+| 10 | One set-up per table; rows record which notes they include | PR 400 | Every row's `opts` and run id; `like6` reads one tier at a time; 13.1 | - |
+| 11 | Every sensitivity with BOFN and pKGFN too | PR 405, 11-27 | `bench6.EXPERIMENTS` (tiers 2-5) | Not run |
+| 12 | At least 12 seeds an arm, 16 where possible | PR 400; PR 405 | 16 seeds in tier 1; `like6` reports only arms with 12+ | - |
+| 13 | Recheck claims made on few seeds | PR 405 | Tier 1 is 16 seeds throughout | - |
+| 14 | An event log for every row, compressed | PR 394; PR 400 | `out/twin6/events/` (all 192) | - |
+| 15 | Replay a typical seed, and say which | PR 394; PR 400 | 13.9 | - |
+| 16 | One seed for both campaigns, no switching | PR 400 | 13.9 (both labs too) | - |
+| 17 | Reruns reproduce committed rows exactly | PR 394; PR 405 | `twin.gpcheck6` (12.7) | - |
+| 18 | Rows record pin, CPU, commit and a clean `twin/` | PR 400; PR 405 | 13.1; `runs/README.md` | - |
+| 19 | Slice rows checked before folding | PR 405 | 13.1 (each planned run once, clean, one pin, every job's GP check passed) | - |
+| 20 | GP rows that reproduce on any CPU; a hashed GP check in every slice | PR 405 | Section 5; 12.7 | - |
+| 21 | Two years from the day the money arrives | PR 400; PR 405 | Every row, `days=730` | Tier 1's bookings ran past it (13.2) |
+| 22 | All money at t = 0, no tranches | PR 400 | Section 1 | - |
+| 23 | Money not limited for either lab, only tracked | PR 405; PR 427, 12-05 | Section 1; `r6.money.gates_removed` | - |
+| 24 | Spending over time by lab, campaign and category; to each target; per alloy, with and without fixed costs | PR 405 | T4-T5; 13.6 | Over time by category is in `like6.json` (`arms.*.spend`) only; T4 shows totals |
+| 25 | The conventional lab: the same money and time, its existing facility, both stock rules | PR 400 | Every arm | - |
+| 26 | Facility ready day 60-100; equipment installed once space is ready | PR 400 | Round 5's facility window, kept | - |
+| 27 | Real experiments from day 0, moving in house | PR 400 | Round 4's parallel plan, kept | - |
+| 28 | Used equipment where realistic, chosen by a rule; report what it bought | PR 400 | T13; section 2 | Widening the rule (Sterling's 11-28 question) |
+| 29 | Used prices, leads and risks from the market survey (issue 424) | PR 405 | Section 2; T13 | - |
+| 30 | Every assumed number labelled a stand-in, with reasons | PR 400 | `twin/` sources; sections 2-4 | The queue's 28 days and the supply switch's limit are assumptions |
+| 31 | Every Al and Cu step checked against the real process; copper's missing steps added | PR 400 | Round 5's steps, kept | - |
+| 32 | Each shared station's use by campaign, and which bind | PR 400 | T6; 13.6 | - |
+| 33 | The conventional atomizer at most 8 a week | PR 400 | T11; 13.6 | - |
+| 34 | The automated atomizer 24/7, shared as needed | PR 400 | Round 5's cell, kept; T11 | - |
+| 35 | The automated cycle derived step by step, labelled a design target | PR 400 | Round 5's derivation | - |
+| 36 | Atomizer cycle sensitivity (derived, 3 h, slow) | PR 400; PR 405 | Experiment `atom` | Not run |
+| 37 | Pre-coated crucibles explicit; the day the derived cycle starts | PR 405 | Section 3; T9 | Late-crucible sensitivity not run |
+| 38 | A window for every human decision | PR 400 | Round 5's windows; T8 | - |
+| 39 | The automated lab's own decisions hourly; sign-offs get a window | PR 400 | T7-T8 | - |
+| 40 | Decision-time sensitivity (none, nominal, slow) | PR 400; PR 405 | Experiments `dec_none`, `dec_slow` | Not run |
+| 41 | Stock by a reorder point with safety stock; report stockouts and cost | PR 400 | T12 | - |
+| 42 | A purchasing look-back | PR 400; PR 427, 12-05 | 13.8; T12 | - |
+| 43 | Idle time by station and campaign, with causes; flag stalls with free capacity | PR 400; PR 405 | T7 (the pacing stations: every cause but a busy station is a stall with that station free); `why6.md` | An explicit flag; stations other than the two pacing ones |
+| 44 | Unambiguous counters | PR 400 | T2 | - |
+| 45 | "Designed" at full HPC capacity, outside the cost-aware choice and the acquisition's cost | PR 400 | Section 4; T10 | - |
+| 46 | HPC use, candidates evaluated, and whether more compute would matter | PR 400; PR 405 | Section 4; T10 | Experiments `hpc`, `hpc256` not run |
+| 47 | Say "simulated", narrate only what's on screen, label illustrations | PR 400 | Every file here | No video in this round yet |
+| 48 | Correct earlier write-ups when numbers change | PR 394 | 13.13 (this file's corrections) | - |
+| 49 | Don't change the model to save compute | PR 427, 11-27 | Sections 10-11 | - |
+| 50 | Failures with a redo-or-stop routine | PR 427, 12-05 | 12.1 (switch `failures`) | In tier 1b only |
+| 51 | Seeding: a literature search first, with its time and cost | PR 427, 12-05 | 12.2 (`seeding`) | In tier 1b only |
+| 52 | EBSD as its own 70° set-up | PR 427, 12-05 | 12.3 (`ebsd`) | In tier 1b only |
+| 53 | Noise where it was missing; where the synthetic function isn't validated | PR 427, 12-05 | 12.4 (`noise`) | A fixed error field over composition (12.9) |
+| 54 | Why each lab stops, waits or keeps spending; a stopping rule described, not added | PR 427, 12-05 | 12.5; 13.7 | - |
+| 55 | Tier 1 labelled as the baseline; every number marked as tier 1's | PR 427, 12-05 | 13.1; `tables6.md`'s header | - |
+| 56 | Spending only to day 730 | PR 427, 12-05 | 13.2; T4 | Tier 1b |
+| 57 | Every bound on spending named; the DED blend screen's capacity | PR 427, 12-05 | 13.3 | - |
+| 58 | New limits as switches, off by default, piloted | PR 427, 12-05 | 13.4 (`supply`: off unless given, piloted); 12 (`dec4`: switches, piloted, but on by default for the grid) | Which are on is his call |
+| 59 | Round 6's own targets, with reasons | PR 427, 12-05 | 13.5 | His yes or no on T3 |
+| 60 | Fixed costs from the day each item is online | PR 427, 12-05 | T5; 13.6 | - |
+| 61 | Money unlimited and only tracked, for both labs | PR 427, 12-05 | Section 1; T4 | - |
+| 62 | Used equipment from real listings | PR 427, 12-05 | Section 2 (`out/twin6/market/`) | His rule for widening it (11-28) |
+| 63 | Shared equipment broader than the atomizer and the SEM | PR 427, 12-05 | T6 (26 roles) | - |
+| 64 | Copper's result as a finding under the model's assumptions | PR 393, 11-26; PR 427, 12-05 | 13.10 | - |
+
+### 13.12 Checks
+
+* `python -m twin.like6` runs in about 45 s and gives the same `like6.json` twice (its bootstrap draws are seeded).
+* The late fees are priced as the engine priced them (13.2).
+* `twin/tests/test_like6.py` (3 tests): the video's names on tier 1's rows; tier 1's rows relabelled as tier 1b's
+  (`dec4` on, ids `r6b_`) in a scratch `TWIN6_OUT`, where `like6` switches its basis to tier 1b and gives the same
+  replay seed and median; and a slice's errors file, which must not count as a row (fix 12 below). Each runs in a
+  fresh interpreter with `TWIN6_OUT` set. As first committed, the first test failed whenever it ran after
+  `test_round6b.py` (so under a plain `pytest twin/tests` too): that file points `TWIN6_OUT` at a scratch directory as
+  it is collected, and `bench6` fixes its output directory on first import, so `like6` found no rows.
+* All 48 tests in `test_round6.py`, `test_market6.py`, `test_round6b.py` and `test_like6.py` pass in one session
+  (581 s), and the last two pass together in either order.
+* **Two reviews, before the last commit:** a fact-check of the summary and this section against `tables6.md` and
+  `like6.json`, and a review of the code. Every finding was checked by hand before it was acted on. The fact-check's
+  corrections are listed in 13.13. The code fixes, all in `twin/like6.py` and `twin/tables6.py` but the last:
+  1. A partner that offers so many sessions in so many days is measured against those sessions, not its calendar
+     (`tables6.md`, section 6). Before, the conventional lab's fully booked MX-Lab and Mines' X2 sessions read as
+     nearly idle, and the automated lab's MX-Lab role read 45-47 %, pooled with a partner calendar it could never
+     use; now those sessions bind, and the role reads 91-93 %.
+  2. The look-back's 90 % lead is the engine's whole lead, drawn from its own distributions: the ordering office's
+     delay and a failed channel are now in. The plates' went from 119 to 129 days, and the unavoidable item-weeks
+     from 43-71 to 56-101.
+  3. A seed that never reaches a target is counted at its money as booked by the end, the basis of the engine's own
+     figures for the seeds that do (two cells of `tables6.md` section 1's money table changed).
+  4. The look-back counts the crucibles on hand on day 0.
+  5. The longest stock wait is read from the event logs, since a row keeps only its first 400 stockouts.
+  6. Section 2's "tested" counter says that it includes re-made references.
+  7. Each campaign carries the hands-on hours its own operators booked, not a fixed two thirds and one third.
+  8. An item bought used is depreciated at what was paid for it, not at the new price.
+  9. T3's money, which the engine doesn't price, is read off the weekly spend curve. Labelled, not changed: it is
+     within about 2 % of the daily cash log.
+  10. Section 4's lab total is the median of each seed's total, not the sum of the categories' medians.
+  11. The intervals' quantiles are nearest-rank (`accel._q`), as round 3b's `like3b` takes them.
+  12. `twin/bench6.py`: a slice's errors file (`<name>.slice-<K>.errors.jsonl`) matched the pattern for its rows, so
+      a failed run would have counted as done, been skipped by the next wave, and been folded in as a row.
+      `ci/twin_slices.py` already left those files out. Now `bench6` does too, and a new test covers it. This
+      changed the tree the workflow checks, so tier 1b's plan was re-cut again (13.14).
+* The GP check and its checkpoint-resume check pass on the engine with the supply option (13.14), and
+  `bench6.by_id()` gives the same 1,584 ids.
+* **The video's names work on round 6's rows.** `load_all`, `gk`, `median_seed`, `arm_stats`, `to_target`,
+  `counters` and `HORIZON` were called on tier 1's rows the way `twin/video/data5.py` (PR 512's branch) calls them,
+  and give the replayed arm, its seed and both labs' medians. One thing in `data5.py` itself will fail on a round 6
+  row: `_lab_part` reads `r6.used` as round 5's flat `{item: ...}`, and round 6 nests the items under `used.items`.
+  The fix is one line on that branch (read `(rx.get("used") or {}).get("items", rx.get("used") or {})`); it isn't made
+  here, since this run makes no video.
+
+### 13.13 Corrections to this file
+
+"It made no row of the grid", in the opening and in sections 11 and 12, was true of each of those jobs but read as
+true of the round. Tier 1's 192 rows were made on Actions by the workflow section 11 wrote (finished 2026-11-29), and
+are now the baseline (13.1). The three places now say so.
+
+The fact-check (13.12) corrected the draft of this section committed earlier in this job: the copper run's $60.6M (its
+experiments; $60.7M with its scale-up stages); what the queue rule bounds (stocked runs; lean ones still book months
+past the year); where the automated lab doesn't win (both stocked, it is clearly faster to no T1 or T2); the
+conventional atomizer, which doesn't bind in the lean BOFN and pKGFN arms; the money by days 91 and 182; the
+conventional lab's own money to copper's targets; the counts of decisions; the leads in the look-back (Er isn't
+needed early; Ce is); the gating station and the work-in-progress limit in 13.3; the supply switch's tests and scope
+in 13.4; and the conventional lab's copper T2 in 13.10. The code fixes then changed section 6, the cost per alloy and
+the look-back, and the numbers here are the new ones.
+
+### 13.14 Tier 1b, re-cut
+
+**Re-cut on the final tree; not dispatched.** [`slices/tier1b.json`](../out/twin6/slices/tier1b.json) was made on
+twin tree `560e1ff`. This job changed `twin/` (the supply option, `like6.py`, `tables6.py`, their tests, and how
+`bench6` reads slice files), so the workflow would have refused that plan (`ci/twin_slices.py check-tree` on it:
+exit 1). It was re-cut twice with the same command and inputs (`python -m twin.bench6 plan arms --name tier1b --jobs
+16 --speed 9V45=1 --speed 7763=2.1`, with the plan's note): first on twin tree `eff7533` (commit `b3dabbc`), then,
+after the two reviews' fixes (13.12) changed `twin/` again, on twin tree **`4dcbd5c`**
+(`4dcbd5c831f01469069e22838d009cad5e4cc9c4`, commit `a652280`, clean). Each time only the tree and the commit changed:
+the same 16 jobs with the same run ids and estimates as on `560e1ff`, 192 runs and 484 CPU-hours, 2 waves on EPYC
+9V45 runners (about 9.3 h of wall-clock) or 4 on EPYC 7763 (19.6 h). Every run has all five Dec 4 switches on (ids
+`r6b_...`); the supply option is off.
+
+**The checks the workflow runs on a plan, run here on `4dcbd5c`:** `check-tree` (exit 0: `twin/` at the head is the
+plan's engine); `jobs` (16 jobs); `done-ids` (192 ids, all tier 1's `r6_...`, none of the plan's) and `ids` for every
+job (192 run ids between them, each once: the plan's set); and `python -m twin.gpcheck6` (exit 0 in 194.1 s on this
+job's AMD EPYC 9V74: tier 1's reference, round 6b's and the two late runs all match;
+[`checks/gpcheck_check_a652280.json`](../out/twin6/checks/gpcheck_check_a652280.json)). The waves carry runs over on
+checkpoints, so the checkpoint-resume check was run too, `python -m twin.gpcheck6 resume` (exit 0 in 199.0 s: each
+run stopped half way, saved and carried on in a fresh interpreter matches the reference, round 6b's runs and the late
+runs included; [`checks/gpcheck_resume_a652280.json`](../out/twin6/checks/gpcheck_resume_a652280.json)). Both had
+passed on `eff7533` too ([`gpcheck_check_b3dabbc.json`](../out/twin6/checks/gpcheck_check_b3dabbc.json), 199.5 s;
+[`gpcheck_resume_b3dabbc.json`](../out/twin6/checks/gpcheck_resume_b3dabbc.json), 193.7 s).
+
+**To run it** (Actions → *twin round 6 slices*, the workflow installed on `main`):
+1. Wave 1: branch `claude/twin-round6`, plan `out/twin6/slices/tier1b.json`, `resume_run_id` empty (`max_parallel`
+   and `jobs` empty too). Its rows go to `runs/arms.slice-tier1b-<k>.jsonl`.
+2. Each next wave: the same branch and plan, with `resume_run_id` set to the previous wave's run id (the number in its
+   URL). Repeat until `out/twin6/slices/tier1b/status.md` lists nothing.
+3. Then `python -m twin.bench6 fold` and `python -m twin.like6`, which reads tier 1b's rows instead of tier 1's once
+   all twelve arms have 12 seeds.
+
+Nothing under `vertical-lab/twin/` may change before the last wave, or the plan has to be re-cut again.
+
+### 13.15 Left for later
+
+* Tier 1b itself, and tiers 2-5. `like6` reads tier 1b's rows as they land.
+* The supply switch is off in tier 1b's plan unless Sterling turns it on (13.4); as built it doesn't hold fresh
+  orders, whose leads cause the longest waits that are left.
+* T3 needs Sterling's yes or no (13.5).
+* The video's `_lab_part` fix (13.12).

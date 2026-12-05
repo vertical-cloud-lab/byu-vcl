@@ -19,6 +19,13 @@ from twin.opt import net6  # noqa: E402
 H = 24.0
 
 
+def _cfg6(*a, **kw):
+    """Round 6's config as tier 1 ran it: the grid's default now has the Dec 4 notes on (twin/round6b.py, tested in
+    test_round6b.py); these tests are round 6's. (The checkpoint test below keeps the default, so it carries on round
+    6b's runs.)"""
+    return B6._cfg(*a, **dict(kw, dec4=kw.get("dec4", False)))
+
+
 def _short(cfg, days):
     os.environ["TWIN6_DAYS"] = str(days)
     try:
@@ -104,7 +111,7 @@ def test_crucibles_in_a_facility():
 
 # ------------------------------------------------------------------------------------------------- money
 def test_money_is_tracked_not_limited():
-    out, tw = _short(B6._cfg("conventional", "external", "fast", "reorder", 1), 100)
+    out, tw = _short(_cfg6("conventional", "external", "fast", "reorder", 1), 100)
     for k, c in tw.campaigns.items():
         assert c.budget_left == math.inf and c.plan(0.0) == math.inf and c.wip_reserve(0.0) == 0.0
         assert not {"money", "plan", "money_wip", "plan_reserve", "plan_wait"} & set(c.status_log), c.status_log
@@ -123,7 +130,7 @@ def test_money_is_tracked_not_limited():
 
 
 def test_spend_exceeds_round5s_budget_when_the_lab_can_use_it():
-    out, tw = _short(B6._cfg("vertical", "parallel", "fast", "reorder", 0), 300)
+    out, tw = _short(_cfg6("vertical", "parallel", "fast", "reorder", 0), 300)
     al = out["campaigns"]["flaime_al"]
     assert al["spent"] > R6.REFERENCE_USD["flaime_al"]            # round 5 stopped at $240k
     lab = out["r6"]["spend"]["totals"]["lab"]
@@ -136,7 +143,7 @@ def test_spend_exceeds_round5s_budget_when_the_lab_can_use_it():
 
 # ------------------------------------------------------------------------------------------------- the stream
 def test_stream_at_scale_keeps_memory_small_and_designs_recoverable():
-    out, tw = _short(B6._cfg("conventional", "external", "fast", "lean", 2, hpc=dict(scale=16)), 20)
+    out, tw = _short(_cfg6("conventional", "external", "fast", "lean", 2, hpc=dict(scale=16)), 20)
     for k, c in tw.campaigns.items():
         S = tw.stream[k]
         hp = out["r6"]["hpc"]
@@ -157,7 +164,7 @@ def test_stream_at_scale_keeps_memory_small_and_designs_recoverable():
 
 
 def test_a_repeated_composition_is_never_dropped():
-    out, tw = _short(B6._cfg("vertical", "parallel", "fast", "reorder", 0), 12)
+    out, tw = _short(_cfg6("vertical", "parallel", "fast", "reorder", 0), 12)
     c = tw.campaigns["onr_cu"]
     for x in c.sims:                                              # every result's design is still there
         assert x["design"] in c.designs or c._restore(x["design"]) is not None
@@ -187,12 +194,12 @@ def test_grid():
     assert len(B6.EXPERIMENTS["arms"]) == 4 * 3 * 16
     assert set(B6.TIERS) == set(B6.EXPERIMENTS)
     other = next(sc for sc in B6.HPC_SCALES if sc != B6.HPC_SCALE)
-    c = B6._cfg("vertical", "parallel", "fast", "reorder", 3, decisions="slow", late=240, hpc=other)
+    c = _cfg6("vertical", "parallel", "fast", "reorder", 3, decisions="slow", late=240, hpc=other)
     assert B6.run_id(c) == f"r6_vertical_parallel_fast_reorder_s3_dec-slow_hpc{other}_late240"
     scales = sorted({c["opts"]["hpc"]["scale"] for n in B6.EXPERIMENTS for c in B6.EXPERIMENTS[n]})
     assert scales == sorted(B6.HPC_SCALES)                                   # every scale is in the grid once
-    assert B6.run_id(B6._cfg("vertical", "parallel", "fast", "reorder", 3)) == "r6_vertical_parallel_fast_reorder_s3"
-    assert B6._cfg("vertical", "parallel", "fast", "reorder", 3)["opts"]["hpc"]["scale"] == B6.HPC_SCALE
+    assert B6.run_id(_cfg6("vertical", "parallel", "fast", "reorder", 3)) == "r6_vertical_parallel_fast_reorder_s3"
+    assert _cfg6("vertical", "parallel", "fast", "reorder", 3)["opts"]["hpc"]["scale"] == B6.HPC_SCALE
     order = [B6.run_id(c) for _, c in B6.order([(n, c) for n, cs in B6.EXPERIMENTS.items() for c in cs])]
     assert order[0].startswith("r6_") and "_s0" in order[0] and len(set(order)) == len(order)
 
@@ -261,7 +268,7 @@ def test_faster_atomizer_search_is_the_same_search():
     import copy
 
     from twin.opt import policies2 as P2
-    out, tw = _short(B6._cfg("conventional", "external", "bofn3", "lean", 0), 4)
+    out, tw = _short(_cfg6("conventional", "external", "bofn3", "lean", 0), 4)
     for k, c in tw.campaigns.items():
         pol = c.policy
         v = c.view(tw.h)
@@ -354,16 +361,18 @@ def test_timings_use_measured_variant_ratios():
                         abs_tol=0.1)
 
 
+@pytest.mark.parametrize("dec4", [False, "no-seeding"])
 @pytest.mark.parametrize("lab,plan,policy,stock", [("conventional", "external", "bofn3", "lean"),
                                                    ("vertical", "parallel", "fast", "reorder")])
-def test_a_run_stopped_saved_and_carried_on_is_the_same_run(tmp_path, monkeypatch, lab, plan, policy, stock):
+def test_a_run_stopped_saved_and_carried_on_is_the_same_run(tmp_path, monkeypatch, lab, plan, policy, stock, dec4):
     """bench6.simulate with a checkpoint: stopped at a day, saved (twin/ckpt6.py), loaded and carried on, the row
     and the event log are an unbroken run's. ``python -m twin.gpcheck6 resume`` does the same across two fresh
-    interpreters for the GP check's three runs."""
+    interpreters for the GP check's three runs (and round 6b's). Round 6, and round 6b without its literature search
+    (which would fill these 40 days)."""
     import hashlib
     from twin import bench2 as B2
     monkeypatch.setenv("TWIN6_DAYS", "40")
-    cfg = B6._cfg(lab, plan, policy, stock, 0, hpc=dict(scale=2))
+    cfg = B6._cfg(lab, plan, policy, stock, 0, hpc=dict(scale=2), dec4=dec4)
 
     def h(out, tw):
         row = {k: v for k, v in json.loads(json.dumps(B2._jsonable(out))).items()
