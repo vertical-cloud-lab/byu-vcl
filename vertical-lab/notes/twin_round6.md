@@ -1109,7 +1109,8 @@ to `twin/` before then needs a new plan, because the jobs refuse any other tree.
   (`opt/policies2.py`, `advance2`), and round 6b didn't change that. The thresholds round 6b adds are a failed run
   (12.1) and four weeks of booked work (12.5).
 * Issue 274's damage rule (a transient failure taking the atomizer down for weeks) is left out (12.1).
-* A limit on supply waits for the lean stock rule, like the queue's on bookings (12.6).
+* A limit on supply waits for the lean stock rule, like the queue's on bookings (12.6): added as a switch, off
+  (13.4).
 * A pilot of BOFN and pKGFN with the notes: their run times with the notes are taken as tier 1's.
 * Tier 1's copper spending in the automated lab's BOFN and pKGFN arms should not be read (12.5). Tier 1b replaces it.
 
@@ -1191,7 +1192,43 @@ the operators (`late6.md`, section 3). In tier 1b the queue rule covers those st
 
 ### 13.4 A supply limit, as a switch (off), and its pilot
 
-<!-- SUPPLY -->
+**The switch** (`supply`; [`twin/round6b.py`](../twin/round6b.py) `SUPPLY`). It isn't one of the Dec 4 switches
+and is off unless given: `opts['supply'] = dict(max_d=28.0)`, from `bench6._cfg(..., supply=28)` or `supply=28` on the
+command line, and run ids end `_supply28`. With it on, a lot (a new one or a top-up) or a copper blend screen is not
+admitted while an item its bill needs is short on hand and is to come from an order already open that arrives more
+than 28 days out, or more than the item's quoted lead if that is longer; the policy is told "capacity" and proposes
+again later. Two choices the code forced: a fresh order is never refused (lean stock orders only for a charge, so a
+refused lot would never trigger its order), and the limit is the longer of 28 days and the item's quoted lead (the
+atomizer plates are quoted at 56 days). The probe reads the stores only: no order, no consumption, no random number.
+No experiment uses it, so every grid id and every row without it is as before: `bench6.by_id()` gives the same 1,584
+ids, and four new tests in `twin/tests/test_round6b.py` cover it (42 of round 6's and 6b's tests pass with it).
+
+**The pilot** ([`checks/supply_pilot/supply_pilot.md`](../out/twin6/checks/supply_pilot/supply_pilot.md); rows
+`pilot.jsonl`, made by `run_pilot.py`; every wait labelled by `why_waits.py`). The heuristic and funnel, **lean**
+stock, seed 0, one year at HPC scale 1, all five Dec 4 switches on, without → with the limit. One seed of the cheap
+policies: a preview, not a result.
+
+| Lab | Campaign | Charges waiting over 90 days | Longest wait (days) | Latest booking, days after the year | First target (day) | Lots | New alloys tested | Own money | Refused by the limit |
+|---|---|---|---|---|---|---|---|---|---|
+| automated | aluminium | 123 → 29 | 313 → 221 | 300 → 206 | 183 → 287 | 419 → 81 | 147 → 29 | $321k → $77k | 3,697 |
+| automated | copper | 50 → 21 | 346 → 277 | 298 → 236 | not in the year → 364 | 23 → 16 | 2 → 4 | $237k → $94k | 1,874 |
+| conventional | aluminium | 16 → 12 | 179 → 249 | 175 → 114 | 176 → 185 | 65 → 70 | 24 → 26 | $78k → $98k | 216 |
+| conventional | copper | 15 → 7 | 277 → 197 | 139 → 76 | not in the year either way | 14 → 15 | 1 → 1 | $64k → $46k | 441 |
+
+* **What it fixes.** No lot waits more than 56 days behind an order already open (without the limit, up to 143 days
+  in the automated lab and 168 in the conventional one). Charges waiting over 90 days fall by half or more in three
+  of the four campaigns, and the last bookings come 61-94 days earlier.
+* **What it doesn't.** Every wait over 90 days that is left is a fresh order at a random lead, which the limit never
+  refuses (mostly the atomizer plates, quoted at 56 days but spread widely, and copper's hBN nozzles), or a redo's new
+  cup after a failed run, which it doesn't probe. The year still books work 76-236 days past its end.
+* **What it costs.** The automated lab's aluminium loses most of its year: 81 lots instead of 419, and its first
+  target on day 287 instead of 183. Part of that is round 5's lean rule, which readies a charge when the earliest
+  open order arrives even if earlier charges have spoken for it, and so flatters the run without the limit. The
+  conventional lab barely moves.
+
+**Off in tier 1b's plan.** Whether it is on for the rest of the grid is Sterling's call (13.15). It only touches the
+lean arms. As built it bounds waits behind open orders but not fresh ones, so turning it on would be a half-measure
+unless fresh orders whose lead runs past the limit are held too.
 
 ### 13.5 Round 6's targets
 
@@ -1442,7 +1479,8 @@ are now the baseline (13.1). The three places now say so.
 ### 13.15 Left for later
 
 * Tier 1b itself, and tiers 2-5. `like6` reads tier 1b's rows as they land.
-* The supply switch is off in tier 1b's plan unless Sterling turns it on (13.4).
+* The supply switch is off in tier 1b's plan unless Sterling turns it on (13.4); as built it doesn't hold fresh
+  orders, whose leads cause the longest waits that are left.
 * T3 needs Sterling's yes or no (13.5).
 * Paired mean differences in the like-with-like tables, as round 3b gave them.
 * The video's `_lab_part` fix (13.12).
