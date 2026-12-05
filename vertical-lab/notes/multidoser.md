@@ -1,4 +1,81 @@
-# The multi-doser in the lab: chain carousel v5 on an A&D HR-202i (round 9)
+# The multi-doser in the lab: chain carousel v12 (round 21; v5 on an A&D HR-202i in rounds 9-20)
+
+## Round 21 (V4, #518): powder-doser's v12
+
+Sterling, [#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518) (V4 of the 2026-12-05 integration plan on
+PR #318): "the multi-doser on powder-doser's current version instead of v5 ... say which commit you took".
+
+**Taken: v12 at powder-doser `831f0cb`**
+([`cad/chain-carousel-v12/`](https://github.com/vertical-cloud-lab/powder-doser/tree/831f0cbd99d515db3270a8ee52a465a89bf4f51d/cad/chain-carousel-v12)),
+the head of [PR #185](https://github.com/vertical-cloud-lab/powder-doser/pull/185) on 2026-12-05 (its last commit,
+2026-11-27, is v12's README and walkthrough). v12 is the newest version on the PR. Its README calls
+[v7](https://github.com/vertical-cloud-lab/powder-doser/tree/831f0cbd99d515db3270a8ee52a465a89bf4f51d/cad/chain-carousel-v7)
+"the main version", but v12 is v7 carried on: v9-v11 put a tall-cage balance under the station with a dosing lid in its
+top frame, and v12 adds the spring-loaded pinion that v11's gear study proposed, its hall switch and seek, and a second
+seat for the electronics carriage (EC). So v12 is the current geometry. It imported cleanly with our vendor helpers
+(byte-identical at `831f0cb`), so the fallbacks the plan allowed (v10, then v7) weren't needed. The 13 files its
+`layout.py` imports are copied byte for byte into [`../multidoser/chain-carousel-v12/`](../multidoser/chain-carousel-v12/)
+(SHA-256s in [`../multidoser/README.md`](../multidoser/README.md)). [`../carousel.py`](../carousel.py) runs them.
+[`../carousel_v5.py`](../carousel_v5.py) keeps rounds 9-20's v5 carousel, with our r9 and r14 parts, for
+`doser_shield.py` and `r10_doser_raise.py`, which measure v5.
+
+**What v12 changes in the picture, against v5:**
+- **the balance**: v12's own, a base and a 315 mm draft cage (the HR-202i's chamber and pan, 220 g × 0.1 mg, at the
+  height of the lab's HR-100A) with v12's dosing lid in its top frame, a 24 mm hole under the exit, in place of v5's
+  HR-202i with its tower and top door. v12 doses into a 25 mL beaker on a pillar, its rim 3 mm under the lid: a 33 mm
+  fall. v12 itself names no make (its README's open items: "the lab's balance: its cage");
+- **the carousel is 98.5 mm lower** (the bottom run's pitch line at 366.5 mm): the rig is 762 mm tall (v5: 860, which
+  had to be lowered to 854 to pass the Shuttle's opening), so on tray B its top panel stays on its standoffs;
+- **the station**: v12's EC rides two P16s that lean back over the cage, sits on two seats, and turns the auger through
+  a NEMA 11 on a sprung cradle; it parks 361 mm up, clear of anything on the pan (v5's parked right over it, which is
+  why round 14's cup could only be on the post while a module was docked and tilted: not needed now);
+- **the frame**: rungs on its -y side (lower z 76-96, upper 204-224 mm, at y -190..-170) and a front panel with a
+  doorway.
+
+**Ours round v12 (`carousel.STATION = "r21"`)**, all in PR #377's neutral for our parts (`carousel.OURS`, 0.13 0.13
+0.14, near-black; `OURS_DARK` 0.20 0.20 0.22 for rails and slides; was the PETG teal), measured on v12's own meshes.
+v12 leaves the beaker to a hand; a robot needs more:
+- **v12's beaker and pillar come out.** On the pan stands round 14's **dose post** (a printed foot, a 16 mm carbon-fibre
+  tube, a nest with a 4 mm ring round the vessel's foot and two grooves for the tines), its seat at 195 mm for a cup
+  (rim 258.5) and 237 for the vial (rim 298).
+- **The shuttle** stays outside the -y panel: a rail on the bench (y -478 to -203, 4 mm inside tray B's edge), a
+  carriage with a 12 mm column, a Z stage on the column and a cantilever arm (16 × 6 mm) with two tines. With the vessel
+  in the nest, the column is 216 mm behind it, 6 mm outside the panel. Its path (`carousel._path_pts`), each segment
+  checked against every v12 instance (pyvista's collision filter, 49 positions along it plus the drops and the way back
+  to the weighing point, tilt 0 parked and 30° docked: **0 contacts**):
+  - the cup: handed over 41 mm outside the panel (y -240) with the tines at 105.25 mm; in, low, between the rungs (the
+    arm's underside 3.25 mm over the lower rung, the funnel's rim 3.25 under the upper one); lifted 96 mm at y -140,
+    between the rungs' plane and the balance's door; in level at 201 mm through a notch in the balance's -y door; the
+    Z stage lowers it 6 mm into the nest and 4 mm on;
+  - the vial: straight in at 243 mm, its arm over the upper rung (4 mm with the tines dropped), its top 4 mm under the
+    cage's top ring;
+  - the **weighing point** (`carousel.weigh_at`): the shuttle backed out to y -140 with its tines dropped, the funnel's
+    edge 23 mm from the shutter, the tine's bracket 7 mm inside the rungs' plane.
+- **A port in the -y acrylic panel** (x 50-106, z 95-310 mm) and **a notch in the balance's -y door** (x 50-108, from
+  180 mm up to its top: the dropped arm passes at 185 mm), with **our shutter** over the notch (4 mm acrylic, x 46-112,
+  z 176-304), on a slide on the bench beside the balance (y -110..-102), shut while the balance reads. It slides 68 mm
+  +x. (Rounds 9-13 slid the HR-202i's own door; v12's runs in the plane of the cage's posts and can't slide clear of
+  the shuttle's path, so ours is a notch and a small shutter.)
+- **For the charge cups, the funnel**: round 10's option re-fitted to v12, one per powder, on an upper tine of the
+  shuttle (a bracket round the cup's +x side to a 6 mm post 24 mm +x and +y of the cup's axis, a bar and a 20 mm ring
+  the funnel's flange rests on), so its tip rides 8 mm over the cup's rim and 4 mm with the cup in the nest. The funnel
+  (`carousel.FUNNEL`) is 24 mm from stem tip to rim with a 32 mm cone and a 34 mm band; round 8's (36 mm, 40 mm cone)
+  would not pass between the rungs over a 63.5 mm cup. **The fall: 55.9 mm from the exit (342.4 mm at 30°) to the
+  funnel's rim (286.5)**, then down its stem into the cup's 12.7 mm bore; the vial's rim is 44.4 mm under the exit.
+  Rounds 9-13: 153 (cup), 156 (vial); round 14: 45 and 50. The post the gripper must clear stands in front of a gripper
+  coming from -x -y, between its fingers' tips.
+
+**Why still a shuttle:** the gap between v12's -y rungs is 108 mm, under the 2F-85's 127-138 mm knuckles, and the
+front panel's doorway faces away from the arm.
+
+**Assumed, not measured:** the notch and the shutter (a real door would be cut, or replaced with ours); the shuttle's
+arm (a 230 mm cantilever, 16 × 6 mm: 6 mm is what the stack between the rungs allows; carbon fibre or a deeper section
+outside the rungs would be stiffer); the Z stage's lead screw; the balance reading 0.1 mg through a notch with the
+shutter shut.
+
+Rounds 9-20 (v5) follow.
+
+# Rounds 9-20: chain carousel v5 on an A&D HR-202i (round 9)
 
 [`carousel.py`](../carousel.py) runs powder-doser's own CAD for the multi-doser: byte-for-byte copies of
 [`cad/chain-carousel-v5/`](https://github.com/vertical-cloud-lab/powder-doser/tree/353dae78829ef8fffaa1bd584876a157145a0b76/cad/chain-carousel-v5)

@@ -41,16 +41,16 @@ REPOWDER_LBL = ("AMAZEMET rePowder atomizer", (REPOWDER_AT[0] + 250, REPOWDER_AT
 # with are at the front edge, and the vial seats are within the arm's reach from its parking spot (reach.py)
 LOADS = {
     "A": [("cubxl", -112.0, -114.5), ("ot2", 760.0, -50.0)],       # OT-2 10 mm forward of the tray's lines (round 7)
-    "B": [("rack", -250.0, -372.0), ("carousel", 150.0, 50.0)],      # round 9: v5, unturned, its -y side to the arm
+    "B": [("rack", -250.0, -372.0), ("carousel", 150.0, 50.0)],      # v12 (round 21; v5 9-20), its -y side to the arm
     "C": [("h2d", -560.0, 0.0), ("a1mini", 360.0, 0.0)],
 }
 ROLE = {"A": "liquid handling", "B": "powder dosing", "C": "3D printing"}
 NAMES = {"ot2": "Opentrons OT-2", "cubxl": "CubXL liquid-handling gantry", "rack": "vial rack",
-         "carousel": "multi-doser: chain carousel v5 on an HR-202i, 13 powders", "h2d": "Bambu Lab H2D",
+         "carousel": "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders", "h2d": "Bambu Lab H2D",
          "a1mini": "Bambu Lab A1 mini"}
 SOURCE = {"ot2": "Opentrons' own reference STEP", "cubxl": "the lab's model from #199",
           "rack": "a printed rack for the doser's 20 mL vials",
-          "carousel": "powder-doser PR #185's v5 CAD at 353dae7, driven by its own kinematics",
+          "carousel": "powder-doser PR #185's v12 CAD at 831f0cb, driven by its own kinematics",
           "h2d": "the lab's model from Bambu's spec", "a1mini": "the lab's model from Bambu's outline drawing"}
 HOME = {"A": "R2", "B": "R3", "C": "F1"}       # storage slot of each tray
 
@@ -124,7 +124,7 @@ class Lab:
                 if key == "carousel":
                     import carousel
                     self.carousel = carousel.Carousel(sc, g, prefix=g, highlight=self.highlight)
-                    sc.gmat[g] = T((x, y, V.T_FLOOR))         # v5 unturned: the balance's -y side door to the arm
+                    sc.gmat[g] = T((x, y, V.T_FLOOR))         # unturned: the balance's -y side door to the arm
                 elif key == "rack":
                     self._rack(g)
                     sc.gmat[g] = T((x, y, V.T_FLOOR))
@@ -574,7 +574,7 @@ def loading(data):
 
 def stream_points(L: Lab, t: float, on: float) -> np.ndarray:
     """The dose stream from the auger's exit straight down to the vial on the pan, in the rig's frame: grains falling
-    under gravity (v5: the exit is on the hinge axis, over the pan's centre, at every tilt)."""
+    under gravity (the exit is on the hinge axis, over the pan's centre, at every tilt)."""
     import carousel as C
     top = L.carousel.exit_point()
     bottom_z = C.seat_base_z("vial") + P.VIAL_FLOOR + L.powder_h + 2.0
@@ -739,7 +739,8 @@ def workflow(data, lab=True):
     # round 9 (PR #318, 2026-11-05: "the vial ... is still oriented 90 degrees the wrong way"): round 8 took the vial
     # from the rack from above and set it in the doser's cup with the gripper level, so it went in on its side. Now the
     # gripper takes it from above and sets it down from above, upright, on the fork of our vessel shuttle outside the
-    # doser, and the shuttle carries it in to the HR-202i's pan (carousel.py: no gripper reaches that pan in v5).
+    # doser, and the shuttle carries it in to the balance's pan (carousel.py: no gripper reaches that pan, in v5 or
+    # v12).
     rack_xy = LOADS["B"][0][1:]
     seat = np.array(L.rack_seats[RACK_SEAT]) + (*rack_xy, V.T_FLOOR)
     grasp_z = 50.0                                           # grip 50 mm up the vial: above the rack's 40 mm block
@@ -756,54 +757,55 @@ def workflow(data, lab=True):
     cam_dose = [tuple(rig_w(pan + (-760.0, -980.0, 520.0))), tuple(rig_w(pan + (10.0, -40.0, 120.0))), (0, 0, 1)]
     cam_close = [tuple(rig_w(pan + (-430.0, -520.0, 190.0))), tuple(rig_w(pan + (0.0, 0.0, 60.0))), (0, 0, 1)]
     cap = f"The {ROBOT_NAME} takes an empty 20 mL vial from the rack at the front of the tray and stands it upright " \
-          "on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the " \
-          "balance's pan to a hand through its front hatch, and no gripper fits past its frame posts."
+          "on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its " \
+          "beaker on the pan to a hand, and no gripper fits between its frame's rungs."
     L.note(0, "Arm", "vial: rack to the shuttle")
     pick(L, rb, f"2/{n}", cap, down(p_rack), down(p_rack + (0, 0, 110)), "vial", cam=CAM_WORK,
          labels=[("vial rack", p_rack + (-120, 0, 60), (0.20, 0.30)),
-                 ("multi-doser v5 (powder-doser #185)", rig_w((150, 0, 900)), (0.70, 0.16))])
+                 ("multi-doser v12 (powder-doser #185 at 831f0cb)", rig_w((150, 0, 800)), (0.70, 0.16))])
     place(L, rb, f"2/{n}", cap, down(p_hand, spin=180.0), down(p_hand + (0, 0, 120), spin=180.0), fork,
           labels=[("our vessel shuttle", p_hand + (0, 0, 60), (0.60, 0.30))])
-    # round 14 (PR #318, 2026-11-20: "The dose is still going from way too high up ... a custom breeze break that
-    # extends higher up"; 9:54: "when it's actually on the pedestal, it still looks relatively unsecure"): the vial
-    # stands on our dose post's nest, inside our draft shield, its rim 50 mm under the exit (156 before), and only
-    # while the module is docked and tilted (carousel.py, doser_shield.py): v5's electronics carriage parks over the post
+    # round 14 (PR #318, 2026-11-20: "The dose is still going from way too high up"; 9:54: "when it's actually on the
+    # pedestal, it still looks relatively unsecure"): the vial stands in our dose post's nest. Round 21 (#518): on v12
+    # its rim is 44 mm under the exit (v5's pedestal 156, round 14's post 50), under v12's dosing lid; the shuttle
+    # carries it in over the frame's upper -y rung and through a notch in the balance's -y door, under our shutter
     sc.step(f"2/{n}", cap, 1.2, rb.joint_to(PARK_RAD), hold=0.1, cam_to=cam_dose)
     L.note(0, "Arm", "parked, clear of the doser")
     L.note(2, "HR-202i", "0.0000 g  tared (the post)")
     # ------------------------------------------------------------------ 3. dose the atomized powder by weight
     cap = f"Module {MODULE + 1} (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose " \
           "post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the " \
-          "electronics carriage on its bar to dock it; it tilts 30°, cap end up, which takes the carriage clear of " \
-          "the post (it parks right over it)."
+          "electronics carriage to dock it under the module; it tilts 30°, cap end up, and turns the auger through " \
+          "its spring-loaded pinion (v12)."
     L.note(1, "Doser", f"indexing to module {MODULE + 1}")
     sc.step(f"3/{n}", cap, 2.6, car.to(shift=car.index_to(MODULE)), hold=0.2,
             labels=[(f"module {MODULE + 1}: atomized AlSi10Mg", rig_w(pan + (0, 60, 230)), (0.74, 0.20)),
-                    ("our draft shield, over the balance", rig_w(pan + (-70, -40, 60)), (0.24, 0.30))])
+                    ("v12's dosing lid over the balance: a 24 mm hole under the exit", rig_w(pan + (-60, 0, 117)),
+                     (0.24, 0.30))])
     L.note(1, "Doser", f"module {MODULE + 1} docking")
     cap = cap + " The other modules are drawn see-through: the docked one rides inside the loop."
     sc.step(f"3/{n}", cap, 1.4, both(car.to(ext=C.DOCK_EXT, magnet_on=True), car.ghost(0.18)), hold=0.2,
-            labels=[("lift bar on two P16s", rig_w((90, -150, 360)), (0.22, 0.40))])
+            labels=[("electronics carriage, on two P16s", rig_w((110, 0, 400)), (0.22, 0.40))])
     sc.step(f"3/{n}", cap, 1.6, car.to(tilt=C.TILT), hold=0.1)
     L.note(1, "Doser", f"module {MODULE + 1} docked, tilted 30°")
-    cap = "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the " \
-          "nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. " \
-          "The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm " \
-          "before)."
+    cap = "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over " \
+          "the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds " \
+          "it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing " \
+          "else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5)."
     L.note(1, "Doser", "shuttle in")
-    sc.step(f"3/{n}", cap, 0.6, car.to(shield_door=1.0), hold=0.05, cam_to=cam_close,
-            labels=[("our draft shield: its door open", rig_w(pan + (-30, -60, 40)), (0.24, 0.24)),
+    sc.step(f"3/{n}", cap, 0.6, car.to(door=1.0), hold=0.05, cam_to=cam_close,
+            labels=[("our shutter, open", rig_w(pan + (40, -100, 110)), (0.24, 0.24)),
                     ("our dose post and its nest, on the pan", rig_w(pan + (0, 0, -80)), (0.70, 0.66))])
     sc.step(f"3/{n}", cap, 1.8, car.to(shuttle=0.0), hold=0.1)
     sc.step(f"3/{n}", cap, 0.5, car.to(fork=SET_U), hold=0.0)
     car.reparent("vial", rig)
     sc.step(f"3/{n}", cap, 0.3, car.to(fork=1.0), hold=0.1, still=True)
-    sc.step(f"3/{n}", cap, 1.5, car.to(shuttle=1.0), hold=0.05)
-    sc.step(f"3/{n}", cap, 0.7, car.to(shield_door=0.0, fork=0.0), hold=0.4)
+    sc.step(f"3/{n}", cap, 1.0, car.to(shuttle=C.weigh_at("vial")), hold=0.05)
+    sc.step(f"3/{n}", cap, 0.7, car.to(door=0.0), hold=0.4)
     L.note(2, "HR-202i", "0.0000 g  tared (post and vial)")
-    cap = f"v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads " \
-          f"{q['mg']:.0f} mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the " \
-          "shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut."
+    cap = f"The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance " \
+          f"reads {q['mg']:.0f} mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall " \
+          "through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles."
     L.note(1, "Doser", f"module {MODULE + 1} tilted, dosing")
     spin0 = car.state["spin"]
     reads = [0.0, 8.7, 16.9, 22.6, 25.3]                     # mg after each quarter turn (illustrative)
@@ -827,17 +829,17 @@ def workflow(data, lab=True):
     L.note(1, "Doser", f"module {MODULE + 1}: one turn back at the tilt")
     sc.step(f"3/{n}", cap, 0.8, car.to(spin=car.state["spin"] - 2 * math.pi), hold=0.6)
     # ------------------------------------------------------------------ 4. vial out, to the arm's base, tray B up
-    cap = f"The shuttle brings the vial out ({reads[-1]:.1f} mg in it) and the door shuts; the module tilts back and " \
-          "parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap " \
-          "trays. Tray B goes back to its slot and power."
+    cap = f"The shuttle brings the vial out ({reads[-1]:.1f} mg in it) and the shutter shuts; the module tilts back " \
+          "and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes " \
+          "back to its slot and power."
     L.note(1, "Doser", "shuttle: the vial out")
-    sc.step(f"4/{n}", cap, 0.7, car.to(shield_door=1.0, fork=1.0), hold=0.05, cam_to=cam_close)
+    sc.step(f"4/{n}", cap, 0.7, car.to(door=1.0, fork=1.0), hold=0.05, cam_to=cam_close)
     sc.step(f"4/{n}", cap, 1.5, car.to(shuttle=0.0), hold=0.05)
     sc.step(f"4/{n}", cap, 0.3, car.to(fork=SET_U), hold=0.0)
     car.reparent("vial", fork)
     sc.step(f"4/{n}", cap, 0.5, car.to(fork=0.0), hold=0.05)
     sc.step(f"4/{n}", cap, 1.8, car.to(shuttle=1.0), hold=0.05)
-    sc.step(f"4/{n}", cap, 0.6, car.to(shield_door=0.0), hold=0.05)
+    sc.step(f"4/{n}", cap, 0.6, car.to(door=0.0), hold=0.05)
     L.note(2, "HR-202i", "0.0000 g")
     L.note(1, "Doser", f"module {MODULE + 1} back, parking")
     sc.step(f"4/{n}", cap, 1.2, car.to(tilt=0.0), hold=0.1, cam_to=cam_dose)
