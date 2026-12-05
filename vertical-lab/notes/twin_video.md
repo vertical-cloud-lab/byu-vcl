@@ -1123,3 +1123,43 @@ Six more from building it at 960 x 540 (`fca918c` and after):
 The experiment chapter's four new parts carry `min_round: 6` in `narration_exp5.json`, so round 5's chapter is
 unchanged. Round 6's voice files are not committed while the rows are a baseline (`.gitignore`): tier 1b changes the
 numbers, and `experiments tts`, `figs5_intro tts`, `figs6_labs tts` and `cut5 tts` record them again in about 2 min.
+
+### The test cut on tier 1's rows
+
+Built on 2026-12-05 to prove the pipeline (request 11), not to show results. It was not uploaded.
+
+- `out/twin6/video/twoyears.mp4` (not committed): 960 x 540 at 30 fps, 22:11 (1,331.1 s), 48 pieces at preset
+  `veryfast`, 83 lines and 15.3 min of voice. The replay is seed 6 of 16, `like6.json`'s pick and the arm's median
+  seed.
+- Committed beside it:
+  - the contact sheet `twoyears_sheet.png`, 31 frames under a banner;
+  - the script `twoyears_script.md`;
+  - the record `twoyears_record.json`, with the commit, every segment's start and every line's time;
+  - `twoyears.srt`, `footage_used.json` and the check `twoyears_check.json`;
+  - the preview metadata `youtube_meta_twoyears.json`. It is unlisted with no notification and has `baseline` set,
+    so `upload.py` would refuse to publish it.
+- The check on it passes: the cut's own 9 lines (19 figures), the intro's 21, the labs' 37, the experiments' 27 and
+  floor space's 17. The limit check found no limit phrase in 448 frames, 2,615 strings on screen and 83 spoken
+  lines.
+- What it cost on the runner (4 cores):
+  - the 3-D scene, 120 s to build;
+  - the replay's 3-D track, 22 jobs, about 50 min on two workers after one restart;
+  - floor space's 3-D track, 1,284 frames;
+  - every piece, 9.5 min on two workers;
+  - the join and the voice, under a minute.
+
+To build it again (cadquery is needed for both 3-D tracks):
+
+    cd vertical-lab
+    export TWIN_VIDEO_ROUND=6 TWIN_VIDEO_SIZE=960x540 TWIN_VIDEO_WORKERS=2 TWIN_VIDEO_PRESET=veryfast
+    python -m twin.video.lab3d5 run           # the replay's 3-D track
+    python -m twin.video.floorspace3d all     # floor space's: always 1920 x 1080, into FS3D_DIR (/tmp/fs3d)
+    python -m twin.video.cut5 finish          # every piece, the join, the voice, the record, the script, the sheet
+    python -m twin.video.cut5 check
+    python -m pytest -q twin/tests/test_video_round6.py
+
+The final cut runs the same commands at 1920 x 1080 (no `TWIN_VIDEO_SIZE`), after tier 1b's fold has rewritten
+`like6.json`. First record the modules' voice again (`experiments tts`, `figs5_intro tts`, `figs6_labs tts`) and
+render floor space's track. Then `python -m twin.video.cut5 all` checks every number, records the cut's own lines,
+renders the replay's track and builds the cut. With `basis.tier` no longer `"1"`, the frame and the baseline lines
+drop out on their own. A later run uploads it, public and notifying subscribers.

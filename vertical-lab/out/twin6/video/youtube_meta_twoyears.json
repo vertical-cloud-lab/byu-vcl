@@ -1,0 +1,114 @@
+{
+ "title": "Two simulated years of alloy discovery, from the day the money arrives: round 6 (preview)",
+ "description": "A simulated benchmark, not lab results: two alloy-discovery campaigns replayed for two years in a digital twin of BYU's Vertical Cloud Lab design, from the day the money arrives. FLAIME searches aluminium alloys for laser powder bed fusion, ONR copper alloys for blown-powder DED; they share one lab. Narrated by a synthetic voice: Kokoro v1.0 (open weights), its stock voice af_heart. This is a preview made from round 6's baseline runs (tier 1), not its results; the same cut will be re-rendered from the runs that replace them.\n\nThe replay, one seed for its whole length: This is seed 6 of 16, with time-aware BOFN in the stocked automated lab: the median seed for both campaigns together. It stays the same seed to the end.\n\nThe two labs, like for like: With both labs stocked, the automated lab is clearly sooner in zero of the twelve cells for the first two targets, and in five of six for the third. With both ordering metal as they go: ten of twelve, and five of six. Where it isn't clearly sooner, the interval includes one; in the grey cells neither lab got there in half its seeds.\n\nThe two labs share more than the atomizer: twenty-six station roles, from the partners' sessions to the SEM, the immersion tanks and the people, and the automated lab's robot cell besides. A role binds when its busiest quarter is over 70 percent busy. With BOFN and both stocked, the automated lab is bound by the MX-Lab DED, the atomizer and the operators. The conventional lab is bound by Mines' X2 sessions, the MX-Lab DED and the atomizer.\n\nMoney is tracked, not limited, in both labs, and nothing tells a lab to stop. By day 730, with BOFN and both stocked, the automated lab's campaigns have spent 4.7 million dollars, and the lab itself 5.9 million dollars, most of it equipment. The conventional lab's campaigns spent 348 thousand dollars. With fixed costs from the day each item is online, a new aluminium alloy costs about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab. A copper alloy, 104 thousand dollars and 51 thousand dollars. Why each lab waits. At its pacing stations, the automated lab's idle days are mostly a busy station, person or crucible, the limit on work in progress and a person's sign-off; the conventional lab's, a busy station, person or crucible and the limit on work in progress. Neither ever waits for money.\n\nFloor space (design layouts, not built labs): Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0. Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.\n\nReal: the lab design and its 3-D model; the lab's own atomizer footage and powder photo, from its aluminium runs 4yghtr (Al 6063, 6 October 2026) and c3k0n5 (Al 4047, 22 October 2026), DAL #159; the search spaces in the two proposals; published prices. Simulated: every alloy, every measurement and every result. The atomizer's cycle and its crucibles are design targets, shown next to the lab's record. The heat-treatment profile drawn is illustrative.\n\nWhat changed from round 5's preview (https://www.youtube.com/watch?v=Ty6njW-GF74): money is tracked, not limited; used equipment from real listings; crucibles in pre-coated pools; the HPC stream at 64x. And the Dec 4 changes: a routine for failed runs; a literature search before a new alloy family; EBSD has its own set-up, at 70°; noise where it was missing, and a queue rule. The baseline runs replayed in this test cut have none of them; tier 1b's runs have all of them.\n\nCode: https://github.com/vertical-cloud-lab/byu-vcl/tree/2ed0dae/vertical-lab/twin (the cut: twin/video/cut5.py; notes: notes/twin_video.md)\nPR: https://github.com/vertical-cloud-lab/byu-vcl/pull/512\n\nChapters\n0:00 Two simulated years of alloy discovery: round 6\n0:13 What is simulated: the lab and two search spaces\n0:59 Round 6: what changed in the twin\n1:58 The function networks: each experiment beside its data\n8:40 The counters, and how to read the replay's plots\n9:41 The atomizer: a design target, next to the lab's record\n10:19 Day 0: the money arrives (seed 6)\n10:37 Day 65: the space is ready, equipment comes in\n11:07 Day 194: the cell is integrated\n11:56 Day 310: copper passes its first target\n15:49 The lab comparison, like for like\n18:35 Floor space: four labs, the same equipment and the same capacity\n21:02 The takeaway\n21:41 Notes: real, assumed, simulated\n",
+ "tags": [
+  "vertical cloud lab",
+  "BYU",
+  "self-driving lab",
+  "laboratory automation",
+  "digital twin",
+  "alloy development",
+  "aluminium alloys",
+  "copper alloys",
+  "laser powder bed fusion",
+  "directed energy deposition",
+  "Bayesian optimization",
+  "function networks",
+  "materials acceleration platform",
+  "simulated benchmark",
+  "Kardex Shuttle",
+  "MiR250",
+  "UR12e",
+  "narrated",
+  "BOFN",
+  "pKGFN",
+  "CALPHAD",
+  "Scheil",
+  "SEM",
+  "floor space",
+  "like for like"
+ ],
+ "categoryId": "28",
+ "privacy": "unlisted",
+ "notifySubscribers": false,
+ "file": "out/twin6/video/twoyears.mp4",
+ "seconds": 1331.1,
+ "chapters": [
+  {
+   "stamp": "0:00",
+   "title": "Two simulated years of alloy discovery: round 6"
+  },
+  {
+   "stamp": "0:13",
+   "title": "What is simulated: the lab and two search spaces"
+  },
+  {
+   "stamp": "0:59",
+   "title": "Round 6: what changed in the twin"
+  },
+  {
+   "stamp": "1:58",
+   "title": "The function networks: each experiment beside its data"
+  },
+  {
+   "stamp": "8:40",
+   "title": "The counters, and how to read the replay's plots"
+  },
+  {
+   "stamp": "9:41",
+   "title": "The atomizer: a design target, next to the lab's record"
+  },
+  {
+   "stamp": "10:19",
+   "title": "Day 0: the money arrives (seed 6)"
+  },
+  {
+   "stamp": "10:37",
+   "title": "Day 65: the space is ready, equipment comes in"
+  },
+  {
+   "stamp": "11:07",
+   "title": "Day 194: the cell is integrated"
+  },
+  {
+   "stamp": "11:56",
+   "title": "Day 310: copper passes its first target"
+  },
+  {
+   "stamp": "15:49",
+   "title": "The lab comparison, like for like"
+  },
+  {
+   "stamp": "18:35",
+   "title": "Floor space: four labs, the same equipment and the same capacity"
+  },
+  {
+   "stamp": "21:02",
+   "title": "The takeaway"
+  },
+  {
+   "stamp": "21:41",
+   "title": "Notes: real, assumed, simulated"
+  }
+ ],
+ "commit": "2ed0dae",
+ "round": "6",
+ "preview": true,
+ "baseline": {
+  "tier": "1",
+  "words": "tier 1's (the baseline: twin tree e3d828c, every Dec 4 switch off, the queue without an end), to be replaced by tier 1b's",
+  "experiment": "arms_pre",
+  "twin_trees": [
+   "e3d828c"
+  ]
+ },
+ "replay": {
+  "run": "r6_vertical_parallel_bofn3_reorder_s6",
+  "conventional": "r6_conventional_external_bofn3_reorder_s6",
+  "seed": 6,
+  "n_seeds": 16,
+  "is_median_seed": true
+ },
+ "issue": 425,
+ "pr": 512
+}

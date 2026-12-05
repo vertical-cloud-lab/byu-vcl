@@ -1,0 +1,332 @@
+1
+00:00:00,600 --> 00:00:12,030
+This is a simulated benchmark, in round 6: two alloy discovery campaigns, replayed for two years in a digital twin of our planned automated lab, from the day the money arrives.
+
+2
+00:00:13,800 --> 00:00:29,800
+Some of it comes from real sources: the lab's design and its 3-D model, footage from our own atomizer, the search spaces in the two proposals, and published prices. Everything else is simulated: every alloy, every measurement, and every result.
+
+3
+00:00:59,900 --> 00:01:22,300
+Round six starts the clock on the day the money arrives, and runs for two years. Money is tracked, not limited: in both labs, every rule that stopped spending is gone. Used equipment is priced from real listings, the atomizer's crucibles come in pre-coated pools, and the HPC stream gives the policies 64 times as many candidates a day.
+
+4
+00:01:23,000 --> 00:01:56,220
+Then the changes from watching the last cut. A failed atomizer run is redone once with a new cup, or the lot is stopped and another experiment started. A campaign on a new alloy family begins with a literature search. EBSD gets its own set-up, at 70 degrees. Noise is added where it was missing, and nothing is admitted while a station it needs is booked more than 28 days ahead. The baseline runs replayed in this test cut have none of them; tier 1b's runs have all of them. Every lead time, price and decision window here is a stand-in.
+
+5
+00:01:58,700 --> 00:02:12,030
+Each campaign is a function network: a chain of steps, where each step's results feed the next. BOFN, Bayesian optimization over function networks, models every step, not just the final score.
+
+6
+00:02:13,500 --> 00:02:24,020
+Here is each step itself, for one alloy from each campaign: the experiment, and the data it makes. Everything is simulated by the twin, unless a label says otherwise.
+
+7
+00:02:25,900 --> 00:02:35,710
+A campaign on a new alloy family now starts by reading: a literature search, about 4 weeks of half a graduate student's time, before its first experiment.
+
+8
+00:02:36,400 --> 00:02:44,340
+Until it ends, the optimizer proposes nothing, while the rest of the lab carries on. These baseline runs leave the search out.
+
+9
+00:02:47,900 --> 00:02:57,350
+The aluminium alloy is design number 745553: aluminium with five additions, cerium the largest.
+
+10
+00:02:57,850 --> 00:03:08,940
+On this map, it is one of 1307 designs in this run's log. The HPC stream's 89.7 million candidates are counted, not drawn.
+
+11
+00:03:09,440 --> 00:03:19,660
+The copper alloy is design number 823567: a nickel aluminium bronze, with manganese and a little titanium.
+
+12
+00:03:20,900 --> 00:03:29,730
+CALPHAD comes first. As the melt cools, a Scheil model follows how much of it has frozen. This curve is the one the optimizer sees.
+
+13
+00:03:31,100 --> 00:03:35,520
+The twin's hidden truth differs from the node's curve, as a real alloy would.
+
+14
+00:03:40,800 --> 00:03:45,560
+From its curve, the network takes two numbers: the liquidus, and a hot-cracking index.
+
+15
+00:03:46,900 --> 00:03:52,210
+Every run in round six used this open node. The Thermo-Calc stand-in was never bought.
+
+16
+00:03:54,800 --> 00:04:03,780
+The twin stands in for the AM module with a moving point source of heat. It gives the melt pool's width and depth, and how fast the metal cools.
+
+17
+00:04:11,200 --> 00:04:19,330
+This is not Thermo-Calc output, and no run bought this node. But the same model decides the porosity of every simulated build.
+
+18
+00:04:21,700 --> 00:04:28,550
+For aluminium, the lab makes each alloy's powder itself. Then each alloy is printed, and every build is checked.
+
+19
+00:04:29,100 --> 00:04:37,160
+This footage is real: our own atomizer, running aluminium. The size distribution beside it is the twin's, for this alloy.
+
+20
+00:04:38,100 --> 00:04:43,920
+Here, one of three runs failed, and 13 percent of the charge ended up in the printer's size range.
+
+21
+00:04:45,900 --> 00:04:55,240
+When an atomizer run fails, its camera and the weighed collection cup show it, and the lab reads the cause: right 80 percent of the time, by assumption.
+
+22
+00:04:56,800 --> 00:05:07,570
+Read as chance, the run is redone once, with a new charge cup. Read as its inputs, or failed twice, the lot stops, and the optimizer starts another experiment.
+
+23
+00:05:08,300 --> 00:05:10,880
+These baseline runs leave this routine out.
+
+24
+00:05:14,100 --> 00:05:18,170
+One build is nine cubes, each at its own laser power and speed.
+
+25
+00:05:24,400 --> 00:05:31,760
+Each cube's density and crack reading goes on the map. Too little energy leaves lack of fusion. Too much makes keyhole pores.
+
+26
+00:05:34,500 --> 00:05:37,960
+One build gives the network's print node nine data points.
+
+27
+00:05:40,400 --> 00:05:47,180
+Copper is deposited, not printed: a laser melts metal powder blown into its focus, track on track.
+
+28
+00:05:47,680 --> 00:05:56,130
+Each new alloy gets small deposits at four settings. A larger block waits for one at least 98 percent dense and nearly crack-free.
+
+29
+00:05:56,630 --> 00:06:03,480
+These are example settings, not the campaign's: at them, this deposit is 95.2 percent dense.
+
+30
+00:06:04,600 --> 00:06:13,450
+In the SEM, one electron beam scans the sample line by line. With the sample flat, three detectors each catch a different signal.
+
+31
+00:06:13,950 --> 00:06:22,270
+Secondary electrons show the powder's surface. Backscattered electrons show the section's pores and cracks. X-rays give the elements.
+
+32
+00:06:22,770 --> 00:06:33,560
+Diffraction needs a second setup: the section is tilted to 70 degrees, toward the EBSD camera, and scanned again. That gives each grain's orientation.
+
+33
+00:06:34,070 --> 00:06:37,500
+Every image here is simulated by the twin, for this alloy.
+
+34
+00:06:38,000 --> 00:06:47,320
+The network uses three of them: satellites on the powder, the section's pores and cracks, and the grain size. EDS only checks the composition.
+
+35
+00:06:50,400 --> 00:06:56,200
+PIP presses a 1 millimetre ball into the polished part, then profiles the dent it leaves.
+
+36
+00:06:57,800 --> 00:07:05,010
+A model of the test is fitted to that profile. The law it finds is a stress-strain curve, with no bars machined.
+
+37
+00:07:05,600 --> 00:07:16,140
+Here it reads a yield of 494 megapascals, against 454 from the bars. It can't see fracture, so it gives no elongation at break.
+
+38
+00:07:18,200 --> 00:07:27,270
+Bars are aged straight from the as-built state, then pulled. The furnace profile here is only illustrative: the twin models the strength it leaves.
+
+39
+00:07:27,770 --> 00:07:32,020
+The curve is the twin's simulated record of the test, up to fracture.
+
+40
+00:07:39,400 --> 00:07:47,740
+Yield strength, 454 megapascals, and elongation, 6.3 percent, are the two numbers the network keeps.
+
+41
+00:07:48,700 --> 00:07:56,660
+For copper, a one-hour corrosion screen ranks the DED deposits, and thirty days in seawater come before a utility is known.
+
+42
+00:07:57,200 --> 00:08:02,900
+After an hour at rest, two quick scans give an early corrosion rate and a breakdown potential.
+
+43
+00:08:05,100 --> 00:08:12,400
+In immersion, the coupon is weighed on days 1, 3, 7 and 14. After any reading, the policy may stop it.
+
+44
+00:08:15,600 --> 00:08:20,400
+On day 30 it is cleaned and weighed: 15.8 micrometres a year.
+
+45
+00:08:30,500 --> 00:08:36,410
+Both campaigns share one lab. From here on, each step is an icon that lights up while it runs.
+
+46
+00:08:40,500 --> 00:08:58,630
+Three counters run through the replay. Designed means computed candidates: a stream on the HPC evaluates 122,880 a day, at full capacity and outside the experiments' cost. The policy sees 4096 new ones a day.
+
+47
+00:08:59,330 --> 00:09:10,080
+Made means powder lots, or alloys made. Tested means alloys through the full chain: in the replayed run, 41 aluminium alloys and 64 copper alloys.
+
+48
+00:09:10,780 --> 00:09:14,580
+Early stopping means only promising alloys finish every step.
+
+49
+00:09:16,580 --> 00:09:30,130
+In the replay's plots, the solid curve is the best new alloy tested so far in the automated lab, and the dashed curve is the conventional lab, on the same seed and policy. The dotted lines are the two targets.
+
+50
+00:09:30,830 --> 00:09:38,850
+Money is shown as cumulative spend in each lab, not as a budget bar. And when best so far goes flat, the replay says why.
+
+51
+00:09:41,600 --> 00:09:56,380
+Once its cell is integrated, the automated lab's atomizer runs around the clock at a derived cycle: about 2.2 hours per aluminium composition, or 76 a week. That is a design target, not a demonstrated rate.
+
+52
+00:09:57,080 --> 00:10:17,470
+It needs 6 to 8 pre-coated crucibles per alloy family in rotation. The lab has one today, and the twin buys pools of 8 and 6 on day zero. The lab's record so far is 10 runs in 43 days, about 1.6 a week. Before the cell, and in the conventional lab, the twin assumes 8 a week.
+
+53
+00:10:20,100 --> 00:10:30,130
+The replay starts on the day the money arrives, and every station is ordered. Money is tracked, not limited: no budget stops either lab. There is no lab yet.
+
+54
+00:10:30,580 --> 00:10:41,630
+This is seed 6 of 16, with time-aware BOFN in the stocked automated lab: the median seed for both campaigns together. It stays the same seed to the end.
+
+55
+00:10:42,080 --> 00:10:52,530
+Day 65. The space is ready, and equipment comes in. A station is see-through until it is online, and until the cell is integrated, people run each of them.
+
+56
+00:10:52,980 --> 00:11:06,400
+Meanwhile the first alloys are made on the existing atomizer and printed at the partners: the panel on the left lists what runs outside the new lab. Under each plot, a line says why its curve is not moving yet.
+
+57
+00:11:07,460 --> 00:11:19,620
+Day 194. The Shuttles and the mobile units are integrated. From here, the run's own bookings move the 3-D model: trays to the openings and units to the docks, round the clock.
+
+58
+00:14:58,100 --> 00:15:24,510
+Now both curves are flat, but neither lab stops. Nothing tells the automated lab to stop, and money is tracked, not limited: it keeps spending, about 4 thousand dollars a week, and still starts about 47 new designs a week. It waits on busy stations and immersions, never on money. The conventional lab keeps spending too: by day 700 it has spent 268 thousand dollars. Both of its campaigns have passed both targets.
+
+59
+00:15:26,300 --> 00:15:46,270
+In this seed, the automated lab's best new alloys end at 0.80 for aluminium and 0.75 for copper, and the conventional lab's at 0.78 and 0.68. One seed is an example, not a result. The comparison over all 16 seeds comes next.
+
+60
+00:15:50,800 --> 00:16:06,390
+Now the lab comparison, like for like: the same policy in both labs, on the same 16 seeds. Each cell is the conventional lab's median day over the automated lab's, with its interval. Above one, the automated lab got there sooner.
+
+61
+00:16:06,990 --> 00:16:16,040
+With both labs stocked, the automated lab is clearly sooner in zero of the twelve cells for the first two targets, and in five of six for the third.
+
+62
+00:16:16,640 --> 00:16:27,880
+With both ordering metal as they go: ten of twelve, and five of six. Where it isn't clearly sooner, the interval includes one; in the grey cells neither lab got there in half its seeds.
+
+63
+00:16:29,280 --> 00:16:46,130
+The two labs share more than the atomizer: twenty-six station roles, from the partners' sessions to the SEM, the immersion tanks and the people, and the automated lab's robot cell besides. A role binds when its busiest quarter is over 70 percent busy.
+
+64
+00:16:46,730 --> 00:17:02,670
+With BOFN and both stocked, the automated lab is bound by the MX-Lab DED, the atomizer and the operators. The conventional lab is bound by Mines' X2 sessions, the MX-Lab DED and the atomizer.
+
+65
+00:17:04,070 --> 00:17:26,960
+Money is tracked, not limited, in both labs, and nothing tells a lab to stop. By day 730, with BOFN and both stocked, the automated lab's campaigns have spent 4.7 million dollars, and the lab itself 5.9 million dollars, most of it equipment. The conventional lab's campaigns spent 348 thousand dollars.
+
+66
+00:17:27,560 --> 00:17:44,750
+With fixed costs from the day each item is online, a new aluminium alloy costs about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab. A copper alloy, 104 thousand dollars and 51 thousand dollars.
+
+67
+00:17:46,150 --> 00:18:06,480
+Why each lab waits. At its pacing stations, the automated lab's idle days are mostly a busy station, person or crucible, the limit on work in progress and a person's sign-off; the conventional lab's, a busy station, person or crucible and the limit on work in progress. Neither ever waits for money.
+
+68
+00:18:07,880 --> 00:18:32,690
+Two parts are placeholders until later tiers. How much the people's decision windows matter: not run yet; it needs a later tier's arms with longer and shorter windows. And the purchasing look-back: with BOFN and both stocked, about 193 item-weeks of shortage in the automated lab could not be avoided by any order placed on day zero, and 194 in the conventional lab.
+
+69
+00:18:35,900 --> 00:18:41,000
+Forty-three instruments, laid out four ways. These are design layouts, not built labs.
+
+70
+00:18:42,100 --> 00:18:53,110
+First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.
+
+71
+00:18:53,700 --> 00:19:05,030
+Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.
+
+72
+00:19:06,900 --> 00:19:16,950
+Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations.
+
+73
+00:19:18,600 --> 00:19:25,380
+The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.
+
+74
+00:19:26,700 --> 00:19:32,520
+The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray.
+
+75
+00:19:40,600 --> 00:19:56,280
+The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle.
+
+76
+00:20:01,100 --> 00:20:10,530
+Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.
+
+77
+00:20:11,100 --> 00:20:27,590
+Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.
+
+78
+00:20:28,200 --> 00:20:42,150
+In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.
+
+79
+00:20:42,800 --> 00:20:51,270
+For scale, Emerald Cloud Lab in South San Francisco held more than a hundred items of equipment in about 15,000 square feet.
+
+80
+00:21:03,100 --> 00:21:16,240
+So, from tier 1's baseline, which tier 1b replaces. Like for like and both stocked, the automated lab was clearly sooner in zero of twelve cells to the first two targets, and five of six to the third.
+
+81
+00:21:16,840 --> 00:21:26,530
+What binds is stations and people: in the automated lab, the MX-Lab DED, the atomizer and the operators. Neither ever waits for money.
+
+82
+00:21:27,130 --> 00:21:38,950
+Money is tracked, not limited. Per new aluminium alloy, with fixed costs, about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab.
+
+83
+00:21:42,400 --> 00:22:09,280
+Everything here is simulated: the alloys, the results, and every measurement, with modelled noise not yet calibrated on the lab's instruments. The facility window, every lead time, the decision windows, the HPC allocation, and the atomizer's design cycle are assumptions and stand-ins; used-equipment prices come from listings, not quotes. It shows how two lab designs and their policies interact in a model, not what the real lab will find.
+
