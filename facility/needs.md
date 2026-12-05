@@ -187,7 +187,9 @@ day would stay under 1,000 A.
 **Where the transformers and panels go** (PR #318's
 [`electrical-safety.md` §3](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/electrical-safety.md),
 a layout, *ours* there):
-- **An electrical bay behind the Shuttles,** in place of rack N's bays 5 and 6, facing south:
+- **An electrical bay behind the Shuttles,** in place of rack N's bays 5 and 6, facing south. PR #318's round 18 prices
+  it at about $60,200 ($46,800-73,700) installed, as fit-out outside its safety totals
+  ([`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)):
   - T1, a 480-208Y/120 V dry-type transformer, 112.5 kVA;
   - LP-N and LP-S, 208Y/120 V panelboards: the 14 docks' 30 A breakers, both Shuttles, the plant and the floor machines;
   - T2, a 480-400Y/230 V transformer, 112.5 kVA: about 30 kVA for the rePowder now, about 110 kVA with the EOS and the
