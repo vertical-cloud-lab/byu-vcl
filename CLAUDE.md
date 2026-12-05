@@ -210,6 +210,11 @@ database only, so it cannot read the alloy lab's data in the same cluster.
 | `MONGODB_PASSWORD` | Substituted into `MONGODB_BLINDED_URI`. |
 | `MONGODB_DATABASE` | `digital-wetlab`. Collections: `sensor-data`, `ot2-runs`. |
 
+**Backups.** Both clusters (this one and the powder doser's `Cluster0`, in the second Atlas
+org) are backed up weekly to Zenodo by `mongodb-backup.yml`, with read-only users whose URIs
+are secrets of the `mongodb-backup` environment, not of `@claude` runs. See
+[`mongodb-backup/README.md`](mongodb-backup/README.md), including how to restore.
+
 **HiveMQ Cloud** — free Serverless cluster, TLS on 8883 (WebSocket 8884). The free tier has
 no per-topic permissions: every credential is `PUBLISH_SUBSCRIBE` across all topics, so
 topic isolation is a convention, not an enforced boundary. Credentials are split per client
