@@ -1,0 +1,35 @@
+# open_pr.sh, no flags, from the @claude run https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47539986646
+# (byu-vcl PR 348, asked for by @sgbaird), with CUBOS_FORK_DEPLOY_KEY. 2026-12-05 16:08:15 -> 16:08:20 UTC.
+#
+# Before: fork main 6e5cffe (= upstream main = the series' base, so no sync push),
+#         vcl/stirrer-approach-1 12ece77 (CubOS#1 as opened, 2 commits).
+# After:  vcl/stirrer-approach-1 1588db4 (6 commits, tree dd6279f); CubOS#1 head 1588db4,
+#         48 files changed, +2889 -31. The PR description was not changed (a deploy key can't).
+#
+# The whitespace warnings are git am's. All ten lines are in patch 0004, inside the
+# panda_arduino_228615b.patch it adds: a diff's context line for a blank (or all-space)
+# source line ends in a space. They are meant to be there, and the tree is the tested one.
+
+.git/rebase-apply/patch:330: trailing whitespace.
+ 
+.git/rebase-apply/patch:341: trailing whitespace.
+ 
+.git/rebase-apply/patch:346: trailing whitespace.
+ 
+.git/rebase-apply/patch:347: trailing whitespace.
+             
+.git/rebase-apply/patch:374: trailing whitespace.
+ 
+warning: squelched 5 whitespace errors
+warning: 10 lines add whitespace errors.
+Built vcl/stirrer-approach-1 at 1588db4 (tree dd6279f, the tested tree).
+1588db4 Test the stirrer paths the diff-coverage gate found uncovered
+26d5cf1 Skip deck-mounted instruments in the Operator UI's calibration
+0ead207 Add the stirrer's PANDA Arduino firmware beside its driver, and document it
+02138a8 Rename StirrerStatus to StirrerParams
+12ece77 Skip deck-mounted instruments in motion planning and offset calibration
+2324d08 Add a deck-mounted stirrer instrument type and a `stir` protocol command
+Fast-forwarding vertical-cloud-lab/CubOS vcl/stirrer-approach-1 12ece77 -> 1588db4.
+To github.com:vertical-cloud-lab/CubOS.git
+   12ece77..1588db4  HEAD -> vcl/stirrer-approach-1
+PR: https://github.com/vertical-cloud-lab/CubOS/pull/1 (OPEN). The branch is pushed; a deploy key can't edit the description, so paste PR_BODY.md by hand if it changed.

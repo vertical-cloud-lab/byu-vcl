@@ -33,8 +33,9 @@ on 2026-12-01. [§5](#5-questions-for-alex) records them:
 4. **Skip instrument calibration** for this module.
 
 [`../fork/stirrer-approach-1/`](../fork/stirrer-approach-1/) now stages the follow-up commits on
-the PR's head (`12ece77`), and its `open_pr.sh` fast-forwards the PR branch and refreshes the
-description. Its README has the details. This run still can't push to the fork.
+the PR's head (`12ece77`), and its `open_pr.sh` fast-forwards the PR branch (and, with a person's
+own `gh` login, refreshes the description). Its README has the details. They went onto the PR
+the same day, at 16:08 UTC (head `1588db4`), from an `@claude` run with the fork's deploy key.
 
 [`../patches/stirrer-approach-1-rename.patch`](../patches/stirrer-approach-1-rename.patch), the
 Pi's version of the rename, now renames `StirrerStatus` too. It still isn't applied on the Pi.

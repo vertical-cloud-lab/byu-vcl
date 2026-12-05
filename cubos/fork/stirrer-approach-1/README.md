@@ -4,8 +4,10 @@ The stir module's first CubOS PR, [vertical-cloud-lab/CubOS#1](https://github.co
 opened (draft) by @sgbaird on 2026-12-05 from patches 0001–0002 here, head `12ece77`. Patches
 0003–0005 follow @alexc2684's answers of 2026-12-01
 ([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7297530211)), and
-0006 adds the tests that CubOS's diff-coverage gate needs. They aren't on the PR yet. See
-[To update the PR](#to-update-the-pr).
+0006 adds the tests that CubOS's diff-coverage gate needs. **All six have been on the PR since
+2026-12-05 16:08 UTC** (head `1588db4`): `open_pr.sh` fast-forwarded the branch from `12ece77`
+in an `@claude` run with the fork's deploy key ([log](checks/push_2026-12-05.txt)). A deploy key
+can't edit the PR, so the new `PR_BODY.md` was handed over to paste by hand.
 
 | file | what it is |
 |---|---|
@@ -82,9 +84,14 @@ give the same results as on 11-26:
 | [`stir_only_check.yaml`](../../configs/protocol/vcl/stir_only_check.yaml) | validate PASS, mock 5 steps | validate PASS, mock 5 steps |
 | [`stir_transfer_5x.yaml`](../../configs/protocol/vcl/stir_transfer_5x.yaml) | 22 violations, all the tipped-pipette hover at gantry Z 150 > `z_max` 122. Upstream still lacks the clamp in the first fork PR, and none of the violations involves the stirrer. | validate PASS, mock **45 steps** |
 
-**CubOS's CI hasn't run on the fork PR.** The fork has never run a workflow, although `Tests`
-triggers on pull requests into `main`. That usually means Actions are still disabled on the
-fork: its Actions tab has a button to enable them.
+**CubOS's CI hasn't run on the fork PR.** The fork has never run a workflow. The 12-05 push of
+`1588db4` started none either, and GitHub Actions didn't even create a check suite for it,
+although `Tests`, `Application image` and `Windows Installer` all trigger on this PR. So Actions
+are off on the fork, as GitHub sets them for a new fork. An admin can turn them on in the fork's
+Actions tab. Then reopen the PR or push to it, because turning Actions on doesn't replay past
+events. Turning Actions on also lets two workflows make releases on the fork: `Windows Installer`
+on every push to the fork's `main`, a sync included, and `Weekly Release` on a weekly schedule.
+Disable those two if the fork shouldn't make releases.
 
 ## The Pi
 
