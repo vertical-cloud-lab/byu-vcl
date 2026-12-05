@@ -91,7 +91,9 @@ PREP_PROPS = (4,)                                         # PROPS[4]: the small 
 # loose items in the enclosure's aisle, moved aside (enclosure layout only): tag -> (PR 441's centre, new centre, turn)
 AISLE_PROPS = {
     "prop:5:chair": ((12.0 * FT, -8.0 * FT), (850.0, -1820.0), -20.0),     # just inside the page-bottom doorway
-    "prop:6:trash": ((13.0 * FT, -6.9 * FT), (830.0, -1100.0), 0.0),       # beside it, by the page-right doorway
+    # beside it, by the page-right doorway. It went to the aisle's dead end by the heat exchanger, which now takes its
+    # place (HX_AT), so it goes outside too, by the transformer
+    "prop:6:trash": ((13.0 * FT, -6.9 * FT), (350.0, -4200.0), 0.0),
     # the stool in the corner between the two doorways (it takes 0.22 m of each) goes outside, by the transformer
     "prop:7:stool": ((13.3 * FT, -9.6 * FT), (900.0, -3800.0), 0.0),
 }
@@ -103,6 +105,16 @@ if DOSER_INSIDE:      # the Nilfisk takes the chair's place in the aisle's dead 
 DOSER_C0 = (2316.48, -2910.84)
 DOSER_AT = T((places.DOSER_XY[0], places.DOSER_XY[1], 0.0)) @ R((0, 0, 1), 90.0) @ T((-DOSER_C0[0], -DOSER_C0[1], 0.0))
 VACUUM_AT = T((places.VACUUM_C1[0] - places.VACUUM_C0[0], places.VACUUM_C1[1] - places.VACUUM_C0[1], 0.0))
+# PR 441's heat exchanger (station "hx", 600 x 605 mm, x 1133..1733, y -1402..-797) stood on the floor beside the
+# rePowder's chamber door, 144 mm from the chamber's left wall, so no arm could reach the door (Sterling on PR 488,
+# 2026-12-05: "move what has to move in the enclosure so it does, following PR 318's turnaround layout"). PR 318's
+# plate swap, brushing and vacuuming all work from that side (atom_plate: MiR 2 at model (-600, -720); atom_vacuum,
+# atom_container's brush at A_LEFT). It moves 594 mm along the desk's front into the tall bin's place, against the
+# powder cabinet (x 539..1139, y -1430..-825: 5 mm from the cabinet, 3 mm from the desk, 5 mm above the Nilfisk); its
+# chilled-water lines to the rePowder get about 0.6 m longer. PR 318's own model puts its heat exchanger behind the
+# machine's right side, where our press table stands; PR 441's 30 November walk puts it at the back wall.
+HX_MOVE = places.HX_MOVE if DOSER_INSIDE else (0.0, 0.0)
+HX_AT = T((HX_MOVE[0], HX_MOVE[1], 0.0))
 
 if LAYOUT == "enclosure":
     # the printer: turned 180 deg so its front (-Y in its own frame) faces +y, the atomizer; its back (y +300 in
@@ -111,7 +123,7 @@ if LAYOUT == "enclosure":
     PRINTER_AT = T((PRINTER_XY[0], PRINTER_XY[1], BENCH["h"] + printer.FOOT)) @ R((0, 0, 1), 180.0)
     # where a mobile arm stands to work on the printer's front: in the aisle between the bench and the atomizer,
     # its arm side (+y of the MiR) toward the printer. v3_plan.clearance puts the unit 178 mm from the bench here,
-    # its nearest neighbour; 200 mm further left it is 66 mm from the heat exchanger.
+    # its nearest neighbour (200 mm further left it was 66 mm from the heat exchanger before HX_AT moved it).
     PRINTER_DOCK = (2400.0, BENCH_FRONT_Y + 470.0, 180.0)
 else:
     # the printer: turned 180 deg so its front (-Y in its own frame) faces +y, the enclosure; its guard's front
@@ -214,6 +226,11 @@ class Set:
             if g in sc.gmat:
                 sc.gmat[g] = VACUUM_AT
                 self.moved.append((room.stations["vacuum"]["name"], "to the aisle's dead end, by the powder cabinet"))
+            g = f"{room.group}:hx"
+            if g in sc.gmat:
+                sc.gmat[g] = HX_AT
+                self.moved.append((room.stations["hx"]["name"], "594 mm along the desk's front, into the tall bin's "
+                                   "place by the powder cabinet: off the rePowder's door side"))
         # the bin beside it is a prop in the room's own group: give it a group that moves
         g = f"{room.group}:moved"
         sc.parent[g] = room.group

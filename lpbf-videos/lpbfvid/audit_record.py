@@ -26,7 +26,9 @@ The labels come from video1_build.py (DAL's part names and stage keys). Kinds:
               from the removed volume's smallest extent (3-16 mm) and its zigzag keeps only min(6 mm, a quarter of the
               extent) from the edges, so its side reaches into the part it is cutting. A drawing approximation (a real
               tool path stays in the removed volume), and DAL PR 266's to change, not ours
-    stock     the finished part against the stock still on it (they share the cut plane by construction)
+    stock     the finished part against the stock still on it (they share the cut plane by construction), or two
+              operations' extras on one workpiece against each other
+    weld      the welding torch at the joint it welds
     tool      the cutter's own pieces (holder, flutes) against each other
     fixture   a fixture against the part it holds, or the stock on it
 
@@ -56,6 +58,8 @@ def _role(label):
     k = label[len("extra:"):]
     if k.startswith("fx-"):
         return ("fx", "fixture")
+    if k == "torch":
+        return ("torch", "torch")
     for suf in ("tool", "rest"):
         if k.endswith("-" + suf):
             return (k[: -len(suf) - 1], suf)
@@ -70,15 +74,18 @@ def kind(a, b):
     if ra is None or rb is None:
         return None
     roles = {ra[1], rb[1]}
-    same = ra[0] == rb[0]
-    if roles == {"tool"} and same:
+    # one workpiece can carry several operations' extras at once (a flange and its spigot, cut from one blank), so a
+    # cutter in another operation's stock is still that workpiece being cut
+    if roles == {"tool"}:
         return "tool"
-    if roles == {"tool", "rest"} and same:
+    if roles == {"tool", "rest"}:
         return "cut"
-    if roles == {"tool", "part"} and same:
+    if roles == {"tool", "part"}:
         return "overcut"
-    if roles == {"part", "rest"} and same:
+    if roles == {"part", "rest"} or roles == {"part"} or roles == {"rest"}:
         return "stock"
+    if "torch" in roles and roles & {"part", "rest"}:
+        return "weld"
     if "fixture" in roles and roles & {"part", "rest", "tool", "fixture"}:
         return "fixture"
     return None

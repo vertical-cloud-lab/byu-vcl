@@ -46,7 +46,7 @@ def _layout(out):
         return out
     c0, c1 = (2209.8, -2697.48), (2209.8, -3617.0 - 30.0 - 380.0)       # stage.PREP_C0, PREP_C1 (a 180 deg turn)
     moved = ("station:prep", "station:doser", "station:airgradient", "prop:4:")
-    aisle = {"prop:5:chair": (850.0, -1820.0), "prop:6:trash": (830.0, -1100.0), "prop:7:stool": (900.0, -3800.0)}
+    aisle = {"prop:5:chair": (850.0, -1820.0), "prop:6:trash": (350.0, -4200.0), "prop:7:stool": (900.0, -3800.0)}
     res = []
     for name, kind, data in out:
         if any(name.startswith(t) for t in moved):
@@ -68,6 +68,9 @@ def _layout(out):
         for name, kind, data in res:
             if name.startswith("station:vacuum"):
                 data = (data[0] + dx, data[1] + dx, data[2] + dy, data[3] + dy)
+            elif name.startswith("station:hx"):              # lpbfvid.stage.HX_AT: off the rePowder's door side
+                hx, hy = PL.HX_MOVE
+                data = (data[0] + hx, data[1] + hx, data[2] + hy, data[3] + hy)
             elif name.startswith("station:doser"):          # on the doser's table now: the table's box covers it
                 continue
             elif name == "prop:5:chair":

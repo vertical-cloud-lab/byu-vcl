@@ -44,7 +44,11 @@ PRESS_XY = (3245.0, -264.0)
 PLUG_XY = (2765.0, -530.0)        # the block of plugs, on the table's front left, in front of the pump
 # the Nilfisk ATEX vacuum (PR 441 station "vacuum", 566 x 760 mm): its centre, and where it goes
 VACUUM_C0 = (3931.92, -762.0)
-VACUUM_C1 = (845.0, -1785.0)      # x 562..1128 (cabinet ends at 534, heat exchanger starts at 1133), y -1405..-2165
+VACUUM_C1 = (845.0, -1785.0)      # x 562..1128 (the cabinet ends at 534), y -1405..-2165; the heat exchanger stands
+                                  # just above it since stage.HX_AT moved it off the rePowder's door side
+# PR 441's heat exchanger moved off the rePowder's door side, into the tall bin's place by the powder cabinet
+# (lpbfvid.stage.HX_AT says why): world x 539..1139, y -1430..-825
+HX_MOVE = (-594.0, -28.0)
 CHAIR_TO = (1150.0, -3450.0)      # PR 441 prop 5, outside the page-bottom wall between the transformer and the prep table
 
 # where arm 1 stands to make up the charge: one stop for the doser's hand-over, the rack, the press and its rests, and
