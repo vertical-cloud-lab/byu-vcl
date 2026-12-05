@@ -70,6 +70,14 @@ def _rx(r: dict) -> dict:
     return r.get(f"r{ROUND}") or r.get("r5") or {}
 
 
+def _used_items(rx: dict) -> dict:
+    """The items a row bought used: round 5 keeps them flat ({item: ...}); round 6 nests them under ``used.items``
+    beside the market's provenance (notes/twin_round6.md 13.12)."""
+    u = rx.get("used") or {}
+    items = u.get("items", u) if isinstance(u, dict) else {}
+    return {k: v for k, v in items.items() if isinstance(v, dict)}
+
+
 def _lab_part(r: dict, T: dict) -> dict:
     L, B = like_mod(), bench_mod()
     rid = B.run_id(r["cfg"])
@@ -94,8 +102,11 @@ def _lab_part(r: dict, T: dict) -> dict:
                 build=r4.get("build") or {}, station_online=r4.get("station_online") or {}, cell_h=r4.get("cell_h"),
                 full_h=r4.get("full_h"), room_h=rx.get("room_h"), atom=rx.get("atom") or {},
                 used={k: dict(name=v.get("name"), fault=v.get("fault"), usd_saved=v.get("usd_saved"))
-                      for k, v in (rx.get("used") or {}).items()},
-                hpc=dict(cores=hpc.get("cores"), per_day=hpc.get("per_day"), add_per_day=hpc.get("add_per_day"),
+                      for k, v in _used_items(rx).items()},
+                money=dict(limited=bool((rx.get("money") or {}).get("limited", any(
+                    0 < float(r["campaigns"][c].get("budget") or 0.0) < 1e12 for c in CAMPS)))),
+                hpc=dict(cores=hpc.get("cores"), per_day=hpc.get("per_day", hpc.get("capacity_per_day")),
+                         add_per_day=hpc.get("add_per_day"), scale=hpc.get("scale"),
                          keep=hpc.get("keep")),
                 cpu=(r.get("env") or {}).get("cpu"), commit=(r.get("code") or {}).get("commit"))
 
@@ -108,6 +119,14 @@ def prepare() -> dict:
     kv = L.gk(REPLAY["lab"], REPLAY["plan"], REPLAY["policy"], REPLAY["stock"])
     kc = L.gk(CONV["lab"], CONV["plan"], REPLAY["policy"], REPLAY["stock"])
     ms = L.median_seed(A[kv], T)
+    rep = like().get("replay") or {}                    # round 6 on: the round's own pick, with its rule written out
+    pick = rep.get("pick") or {}
+    if pick:
+        if rep.get("arm") != kv:
+            raise SystemExit(f"like{ROUND}.json replays {rep.get('arm')}, not {kv}: run python -m twin.like{ROUND}")
+        if int(pick["seed"]) != int(ms["seed"]):
+            raise SystemExit(f"like{ROUND}.json's replay seed ({pick['seed']}) is not what twin.like{ROUND}.median_seed "
+                             f"gives on the rows now ({ms['seed']}): run python -m twin.like{ROUND}")
     seed = int(os.environ.get("TWIN_VIDEO_SEED", ms["seed"]))
     stats = {}
     for name, key in (("auto", kv), ("conv", kc)):
@@ -117,6 +136,10 @@ def prepare() -> dict:
                 stats[f"{name}|{c}|{tn}"] = dict(n=st["n"], hit=st["hit"], median=st["median"])
     out = dict(round=ROUND, arm=kv, conv_arm=kc, seed=seed, n_seeds=len(A[kv]), n_seeds_conv=len(A[kc]),
                median_seed=ms, is_median_seed=bool(seed == ms["seed"]), targets=T, policy=REPLAY["policy"],
+               seed_rule=rep.get("rule") or " ".join((L.median_seed.__doc__ or "").split("\n\n")[0].split()),
+               seed_source=(f"out/twin{ROUND}/like{ROUND}.json replay.pick, checked against twin.like{ROUND}.median_seed"
+                            if pick else f"twin.like{ROUND}.median_seed"),
+               basis=like().get("basis"),
                stock=REPLAY["stock"], policy_words=POLICY_WORDS.get(REPLAY["policy"], REPLAY["policy"]),
                stock_words=STOCK_WORDS.get(REPLAY["stock"], REPLAY["stock"]),
                auto=_lab_part(A[kv][seed], T), conv=_lab_part(A[kc][seed], T), arm_stats=stats,
@@ -462,7 +485,7 @@ if __name__ == "__main__":
         for c in CAMPS:
             cc = out[nm]["campaigns"][c]
             print(f"  {nm:5s} {c:10s} T1 {cc['days']['T1']}  T2 {cc['days']['T2']}  best {cc['best_new']:.3f}  "
-                  f"spent {cc['spent']:.0f} of {cc['budget']:.0f}")
+                  f"spent {cc['spent']:.0f}" + (f" of {cc['budget']:.0f}" if cc.get("budget") else " (no limit)"))
     for nm in ("auto", "conv"):
         bad = Replay5(nm).check_counters()
         print(f"  {nm}: counters from the event log {'match the row' if not bad else 'DIFFER: ' + str(bad)}")
