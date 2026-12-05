@@ -20,8 +20,9 @@ check are ``out/twin6/checks/late6.py``). Money to a target is the campaign's ow
 
 **Targets** (``targets()``): round 6 keeps round 5's two, from round 2's oracle on the same synthetic truths (T1, the
 best existing alloy's true utility; T2, halfway from it to the best alloy the oracle found), and adds T3, three
-quarters of the way, because the automated lab's optimizers clear T1 and T2 with their first good alloy and those two
-no longer separate them. T3 was chosen after seeing tier 1 and is for Sterling to confirm before tier 1b is read.
+quarters of the way, because the automated lab's optimizers clear T1 and T2 with their first good alloy, so those two
+can't say how far past it a lab gets. T3 was chosen after seeing tier 1 and is for Sterling to confirm before tier 1b
+is read.
 
 Everything is simulated.
 """
@@ -128,14 +129,14 @@ def targets() -> dict:
 
 TARGETS_WHY = (
     "Round 6 changed what limits the labs (money is tracked, not limited) but not the synthetic truths, the search "
-    "spaces or the oracle, so round 5's two targets keep their meaning: T1, a new alloy that matches the best existing "
-    "one (the best reference alloy's true utility), and T2, one halfway from there to the best alloy round 2's oracle "
-    "found. Keeping them makes round 6 comparable with rounds 3-5. With no budget, a target is reached when the "
-    "work gets there, and its cost is reported beside it (the campaign's own money on that day, and with the lab's "
-    "fixed costs). T3, three quarters of the way, is new: in tier 1 the automated lab's BOFN and pKGFN reached T1 and "
-    "T2 within days of each other in every seed (their first good alloy clears both) and ended at 0.81-0.82 "
-    "(aluminium) and 0.73-0.74 (copper) against the oracle's 0.855 and 0.757, so neither T1 nor T2 separates them "
-    "or the stock rules. T3 was chosen after seeing tier 1: it is for Sterling to confirm (or replace) before tier 1b "
+    "spaces or round 2's oracle, so round 5's two targets keep their meaning and keep round 6 comparable with rounds "
+    "3-5: T1, a new alloy that matches the best existing one (the best reference alloy's true utility), and T2, one "
+    "halfway from there to the best alloy the oracle found. With no budget, a target is reached when the work gets "
+    "there, and its cost is reported beside it (the campaign's own money on that day, and with the lab's money). T3, "
+    "three quarters of the way, is new: in tier 1 the automated lab's BOFN and pKGFN reach T2 at most 24 days after "
+    "T1 (Kaplan-Meier medians), because their first good alloy clears both, and they end at 0.81-0.82 (aluminium) and "
+    "0.72-0.75 (copper) against the oracle's 0.855 and 0.757. T1 and T2 can't say how far past that first good alloy a "
+    "lab gets; T3 can. It was chosen after seeing tier 1, so it is for Sterling to confirm or replace before tier 1b "
     "is read.")
 
 
