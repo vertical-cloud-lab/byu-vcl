@@ -27,9 +27,12 @@ collision-checked (ARM_AUDIT=1; v3_plan for the drives).
      then the tong back, the lever down, the pin in, the lid down and the latch on
   6  cut open: argon, the coil heats, the cups slump into a pool, the rod lifts, the melt pours onto the vibrating
      plate, the powder collects in the container
-  7  the container: arm 1 backs down to the aisle; the lift under the container (ours) takes its weight, the arm
-     pulls the flange clamp open by its lug, the lift lowers the container off the outlet, rolls it out to the front
-     and raises it, and the arm stands it on the cradle on its cabinet; then out
+  7  the container: arm 1 backs down to the aisle and shuts the container's valve (its lever pulled down a quarter
+     turn, PR 318's atom_container); the lift under the container (ours, invented) takes its weight, the arm pulls the
+     flange clamp open by its lug, the lift lowers the container off the outlet, rolls it out to the front and raises
+     it, and the arm stands it on the cradle on its cabinet; the arm sets the clean container it brought (valve shut,
+     in a second cradle) on the lift, the lift takes it back up into the clamp, the arm pushes the clamp shut and
+     opens the new container's valve (the lever back up); then out
      through the channel past the bench's end and round to the bench's free end (powdercan.A1_END), where it sets the
      container on the bench (powdercan.HANDOFF_AT) for video 4b
 
@@ -79,19 +82,32 @@ NOTES = [
     "units' bounding box at the tightest, v3_plan).",
     "The furnace is PR 318's chapter 2, with one arm: the latch's moves (atom_latch.Work) as audited there, the safety "
     "pin, the sealing-rod lever and the loading tong as alloy_atomize does them. PR 318 swings the lid with a second "
-    "unit in front of the furnace's left side; in CB154 that spot is inside the heat exchanger and DAL's front camera "
-    "unit stands 236 mm proud of the chamber, so arm 1 swings it from the right, holding the 28 mm ball knob from the "
-    "front and above, at right angles to its stalk (lpbfvid.furnace.knob_grasp).",
+    "unit in front of the furnace's left side; in CB154 DAL's front camera unit stands 236 mm proud of the chamber "
+    "there (and the heat exchanger stood there until it moved for the door side, lpbfvid.stage.HX_AT), so arm 1 swings "
+    "it from the right, holding the 28 mm ball knob from the front and above, at right angles to its stalk "
+    "(lpbfvid.furnace.knob_grasp).",
     "DAL PR 189's camera units and displays are on the rePowder (atom_cams), the top one parked for loading.",
     "The cups melt in the furnace's own crucible: they slump into a pool as PR 318 draws it. Melting, pouring and "
     "atomizing are drawn cut open; the spray is a particle effect, not a simulation.",
-    "The container: a lift under it (ours, assumed: a platform on a screw column, on a pair of floor rails) takes its "
-    "weight before arm 1 pulls the flange clamp's front half off by the lug on its front (the two halves drawn "
-    "linked), then lowers it 20 mm off the outlet, rolls it 235 mm out to the front, clear of the chamber, and raises "
-    "it 700 mm, so one arm can take it off. PR 318 holds the weight with a second arm and a fork, which it never "
-    "animated clear of collisions. Any lower, and every IK branch at the container puts arm 1's forearm in its own "
-    "cabinet; the arm takes it by its valve's lever (PR 318's stand-in for a lifting point), 20 deg off square. The "
-    "valve is not shown being shut, and no clean container goes back on.",
+    "The container's valve is shut before anything else (PR 318's atom_container, from DAL's SOP: \"close the "
+    "container's valve ('pull down and move')\", T2 53:39): its red lever pulled down a quarter turn about the stem. "
+    "Which way is shut is PR 318's assumption, not documented; video 4b follows the same one.",
+    "The lift under the container is invented: nothing in the repos, AMAZEMET's documents or DAL's SOPs has one (a "
+    "platform on a screw column, on a pair of floor rails). It takes the container's weight before arm 1 pulls the "
+    "flange clamp's front half off by the lug on its front (the two halves drawn linked), then lowers it 20 mm off the "
+    "outlet, rolls it 235 mm out to the front, clear of the chamber, and raises it 768 mm, so one arm can take it off. "
+    "PR 318 holds the weight with a second arm and a fork instead, which it never animated clear of collisions, and "
+    "DAL's SOP has a person hold it (\"heavier than it looks\"). Any lower, and every IK branch at the container puts "
+    "arm 1's forearm in its own cabinet; the arm takes it by its valve's lever (PR 318's stand-in for a lifting "
+    "point), the lever hanging down now that it is shut.",
+    "A clean container goes back on, as PR 318 has it: the model's own container, empty, its valve shut while it "
+    "travels, in a second cradle on arm 1's cabinet (PR 318 brings it on MiR250 2's). The arm sets it on the lift where "
+    "the full one stood, the lift takes it up into the open clamp, the arm pushes the clamp shut by its lug and opens "
+    "the valve, the lever back up (DAL's SOP, Powder Collection 10: \"reattach the cup with its valve open\"). PR 318's "
+    "fresh splash disc in its top flange is not drawn.",
+    "digital-alloy-lab PR 331's collection cup is not drawn: its recommended cup (B') has no valve by design and sits "
+    "on a 3 in tri-clamp, so it can't stand in for a container that is shut by its valve, clamped by this flange and "
+    "carried by its lever. Its model of the stock AMAZEMET cup is the one these videos draw, from PR 318.",
     "Arm 1 carries the container on a cradle on its cabinet (PR 318's CRADLE_AT) out through the channel between the "
     "printer's bench and the doser's table (the way video 4b's arm 2 comes in) to the bench's free end, and sets it "
     "on the bench (powdercan.HANDOFF_AT) for video 4b. Arm 2 stays on its charger outside.",
@@ -122,10 +138,16 @@ A1_END = powdercan.A1_END                    # video 4b starts arm 1 here
 LIFT_R = 70.0                                # the lift's platform under the container (ours)
 LIFT_DROP = 20.0                             # how far it lowers the container off the outlet
 LIFT_OUT = 235.0                             # then rolls it out to the front on its rails, clear of the chamber
-LIFT_UP = 700.0                              # and raises it, for the arm: lower, every IK branch at the lever puts
-                                             # the forearm in the arm's own cabinet
+LIFT_UP = 768.0                              # and raises it, for the arm: lower, every IK branch at the lever puts
+                                             # the forearm in the arm's own cabinet (700 with the lever open; shut,
+                                             # it hangs 68 mm lower)
 TAKE_YAW = 20.0                              # the lever taken 20 deg off square (from the front right) for the same reason
 CLAMP_PULL = 40.0                            # alloy_atomize.flange_clamp: each half moves 40 mm
+LEVER_END = (M.CHUTE_X + 70.0, -94.0, 275.0)  # where the arm takes the valve's lever (PR 318's atom_container.LEVER_END)
+CRADLE2 = powdercan.CRADLE2                  # a second cradle on arm 1's cabinet (MiR-local), for the clean container
+CLEAN_YAW = 40.0                             # turned in it so the arm takes its lever from the cabinet's +x, -y corner
+                                             # (not over the Class D unit, nor past the full one's lever), with the
+                                             # grasp it puts it on the lift with: the full one's take, mirrored
 
 
 def main():
@@ -153,6 +175,18 @@ def main():
     sc.add("v4a/cradle", ring, (0.30, 0.32, 0.35), "v4a:cradle", specular=0.3)
     sc.gmat["v4a:cradle"] = T(cradle_local)
     sc.parent["v4a:cradle"] = a1.cab
+    # a clean container (PR 318's "atc c2": the model's own container, empty, its valve shut while it travels) in a second
+    # cradle beside it; PR 318 brings it on MiR250 2's cabinet, here the one arm brings it
+    cradle2_local = np.array([CRADLE2[0], CRADLE2[1], powdercan.CRADLE2_Z])
+    sc.add("v4a/cradle 2", ring, (0.30, 0.32, 0.35), "v4a:cradle2", specular=0.3)
+    sc.gmat["v4a:cradle2"] = T(cradle2_local)
+    sc.parent["v4a:cradle2"] = a1.cab
+    CLEAN, CLEAN_LEV = "v4a:clean", "v4a:clean lever"
+    powdercan.add_can(sc, CLEAN, powder=0.0, parent=a1.cab)
+    sc.gmat[CLEAN] = T(cradle2_local + (0, 0, 3.0)) @ R((0, 0, 1), CLEAN_YAW)
+    sc.group_of[f"{CLEAN}/handle"] = CLEAN_LEV
+    sc.parent[CLEAN_LEV] = CLEAN
+    sc.gmat[CLEAN_LEV] = powdercan.lever(1.0)
 
     # ---- the furnace as the last cycle left it: lid shut and latched, vented (the bolt back), the crucible empty
     beat = {"n": 0}
@@ -169,6 +203,19 @@ def main():
     atom.pool.set(-40.0, C.AL_5N)
     CAN = atom.container_group
     can0 = sc.gmat[CAN].copy()
+    # its valve's lever as a group of its own riding on it, so it can turn (PR 318's "atc lever"); the container's frame
+    # is the model's, so the lever turns about the stem at model (CHUTE_X, -94, 275)
+    LEV = "v4a:lever"
+    for n in [n for n in sc.actors if n in ("container_handle", "container_handle#cut", "w:container_handle")]:
+        sc.group_of[n] = LEV
+    sc.parent[LEV] = CAN
+    sc.gmat[LEV] = np.eye(4)
+    # the cutaway is per group (scene.cut_f): the lever's whole and halved meshes follow the container's
+    sc.cut_f[LEV] = sc.cut_f.get(CAN, sc.cut_f.get("*", 0.0))
+
+    def lever_m(c):
+        """The lever's turn in the container's (the model's) frame: 0 open, 1 shut (powdercan.lever)."""
+        return T(powdercan.BASE_AT) @ powdercan.lever(c) @ T(-powdercan.BASE_AT)
 
     # ---- the lift under the container (ours): a base plate, a screw column and a platform just under its bottom
     cb = atom.container_base()
@@ -423,12 +470,37 @@ def main():
         atom.powder.set(AA.POWDER_END)
 
     # ======================================================================================== 7. the container
-    if mark("the container off by one arm and a lift, out past the bench's end, onto the printer's bench"):
+    if mark("the valve shut, the container off by one arm and a lift, a clean one on; out to the printer's bench"):
         return finish()
     drive([PIVOT], end_heading=0.0, reverse_first=True, speedup=1.8, cam=C_CONT, fov=42.0, hold=0.2)
+    # the valve shut first, while the container still hangs on the outlet (PR 318's atom_container step 6, from DAL's
+    # SOP: "close the container's valve ('pull down and move')", T2 53:39; shut, it keeps the argon in the container):
+    # the lever taken at its end from the front, the fingers across the bar, and pulled down a quarter turn about the
+    # valve's stem. The fingers open only 12 mm over the 12 mm bar: wider, the upper one meets the outlet (PR 318)
+    Wk = sc.world(CAN)
+    lev_g0 = P.tcp_frame(tuple((Wk @ np.r_[LEVER_END, 1.0])[:3]), (0.0, 1.0, 0.0), 90.0)
+
+    def lever_pose(c):
+        return Wk @ lever_m(c) @ np.linalg.inv(Wk) @ lev_g0
+    lev_open, lev_shut = AL.LT.close_for_gap(24.8), AL.LT.close_for_gap(12.8)
+    step(1.6, RB.both(rb.joint_to(Tw=lever_pose(0.0) @ T((0, 0, -90))), rb.grip_to(lev_open)), cam=C_CONT_LO,
+         fov=40.0, hold=0.05)
+    step(0.7, rb.line_to(lever_pose(0.0)))
+    G(lev_shut, 0.3)
+    rb.events.append((sc.n, "grasp", LEV, CAN))
+    f_lev = AA.follow(rb, [lever_pose(c) for c in np.linspace(0.0, 1.0, 10)])
+
+    def shut(u):
+        f_lev(u)
+        sc.gmat[LEV] = lever_m(u)
+    step(1.4, shut, hold=0.2)
+    rb.events.append((sc.n, "grasp", LEV, CAN))
+    G(lev_open, 0.3)
+    rb.events.append((sc.n, "release", LEV, CAN))
+    step(0.6, rb.line_to(lever_pose(1.0) @ T((0, 0, -90))))
     # the lift takes the container's weight
     z0 = lift_top0 + 1.0
-    step(0.8, lambda u: lift(lift_top0 + 1.0 * u), cam=C_CONT_LO, fov=40.0, hold=0.2)
+    step(0.8, lambda u: lift(lift_top0 + 1.0 * u), hold=0.2)
     # the clamp's front half, by the lug on its front (16 mm square, 41 mm proud of the band): taken level from the
     # front, the fingers closing across it, and pulled 40 mm forward (the halves open together). Closing on its height
     # instead puts the fingertips into the chamber's outlet and the container's valve lever
@@ -468,10 +540,9 @@ def main():
         lift(z0 - LIFT_DROP + z, y)
         sc.gmat[CAN] = T((0, -y, -LIFT_DROP + z)) @ can0
     step(3.4, out, hold=0.2, cam=C_CONT, fov=42.0)
-    # the arm takes it by its valve's lever (PR 318's stand-in for a lifting point) and stands it on its cradle
-    grasp_h = T((0, -LIFT_OUT, -LIFT_DROP + LIFT_UP)) @ atom.handle_grasp()
-    p_h = grasp_h[:3, 3].copy()
-    grasp_h = T(tuple(p_h)) @ R((0, 0, 1), TAKE_YAW) @ T(tuple(-p_h)) @ grasp_h
+    # the arm takes it by its valve's lever (PR 318's stand-in for a lifting point), shut now, so hanging down the
+    # container's front and taken at its lower end, and stands it on its cradle
+    grasp_h = powdercan.grasp(sc.world(CAN) @ T(powdercan.BASE_AT), shut=True, yaw=-15.0 - TAKE_YAW)
     step(1.4, RB.both(rb.joint_to(Tw=grasp_h @ T((0, 0, -120))), rb.grip_to(powdercan.OPEN)), hold=0.05)
     step(0.7, rb.line_to(grasp_h))
     G(powdercan.GRIP, 0.3)
@@ -486,13 +557,58 @@ def main():
     G(powdercan.OPEN, 0.3)
     rb.release(a1.cab)
     step(0.6, rb.line_to(t_place @ T((0, 0, -110))))
+    # the clean container from the second cradle onto the lift, where the full one stood (its base centre on the
+    # platform's, square to the machine), by its shut lever
+    gc = powdercan.grasp(sc.world(CLEAN), shut=True, yaw=-15.0 - TAKE_YAW)
+    step(1.6, RB.both(rb.joint_to(Tw=gc @ T((0, 0, -110))), rb.grip_to(powdercan.OPEN)), hold=0.05)
+    step(0.6, rb.line_to(gc))
+    G(powdercan.GRIP, 0.3)
+    rb.grasp(CLEAN)
+    step(0.7, rb.line_to(T((0, 0, 120)) @ gc), hold=0.05)
+    _, off_c = rb.held
+    t_put = sc.world("v4a:lift top") @ np.linalg.inv(off_c)
+    step(1.8, rb.joint_to(Tw=T((0, 0, 120)) @ t_put), cam=C_CONT, fov=42.0)
+    step(0.7, rb.line_to(t_put))
+    G(powdercan.OPEN, 0.3)
+    rb.release("v4a:lift top")
+    step(0.6, rb.line_to(t_put @ T((0, 0, -110))))
     step(1.2, rb.joint_to(q1=robots.PARK))
 
-    def home(u):                                    # the lift down and back in, empty
-        y = LIFT_OUT * (1.0 - window(u, 0.5, 1.0))
-        lift(z0 - LIFT_DROP + LIFT_UP * (1.0 - window(u, 0.0, 0.5)), y)
-    step(1.6, home)
-    step(0.4, lambda u: lift(z0 - LIFT_DROP + (LIFT_DROP - 1.0) * u))
+    # the lift lowers it, rolls it in under the outlet and raises it into the open clamp
+    def back_in(u):
+        z = LIFT_UP * (1.0 - window(u, 0.0, 0.6))
+        y = LIFT_OUT * (1.0 - window(u, 0.6, 1.0))
+        lift(z0 - LIFT_DROP + z, y)
+    step(3.0, back_in, hold=0.1, cam=C_CONT_LO, fov=40.0)
+    step(0.9, lambda u: lift(z0 - LIFT_DROP * (1.0 - u)), hold=0.1)
+    # the clamp's front half pushed back by its lug, the halves closing together round the joint
+    G_open = T((0, -CLAMP_PULL, 0)) @ G_lug
+    step(1.6, RB.both(rb.joint_to(Tw=T((0, -60.0, 0)) @ G_open), rb.grip_to(o_lug)), hold=0.05)
+    step(0.6, rb.line_to(G_open))
+    G(c_lug, 0.35)
+    rb.events.append((sc.n, "grasp", g("flange_clamp"), "rp"))
+    push = rb.line_to(G_lug)
+    step(1.2, lambda u: (push(u), atom.flange_clamp(u)), hold=0.1)
+    G(o_lug, 0.3)
+    rb.events.append((sc.n, "release", g("flange_clamp"), "rp"))
+    rb.reparent(CLEAN, "rp")                          # the clamp holds it now
+    step(0.5, rb.line_to(T((0, -60.0, 0)) @ G_lug))
+    # then its valve open, the lever back up (DAL's SOP, Powder Collection 10: "reattach the cup with its valve open")
+    step(1.4, rb.joint_to(Tw=lever_pose(1.0) @ T((0, 0, -90))), hold=0.05)
+    step(0.7, rb.line_to(lever_pose(1.0)))
+    G(lev_shut, 0.3)
+    rb.events.append((sc.n, "grasp", CLEAN_LEV, CLEAN))
+    f_op = AA.follow(rb, [lever_pose(c) for c in np.linspace(1.0, 0.0, 10)])
+
+    def open_(u):
+        f_op(u)
+        sc.gmat[CLEAN_LEV] = powdercan.lever(1.0 - u)
+    step(1.3, open_, hold=0.2)
+    rb.events.append((sc.n, "grasp", CLEAN_LEV, CLEAN))
+    G(lev_open, 0.3)
+    rb.events.append((sc.n, "release", CLEAN_LEV, CLEAN))
+    step(0.6, rb.line_to(lever_pose(0.0) @ T((0, 0, -90))))
+    step(1.2, RB.both(rb.joint_to(q1=robots.PARK), lambda u: lift(z0 - 1.0 * u)))   # and the lift lets go of it
     # out through the channel past the bench's end, round to the bench's free end
     drive([TURN_OUT], speedup=2.2, cam=C_OUT, fov=46.0)
     drive([A2_BEND], reverse_first=True, speedup=2.0)
@@ -500,7 +616,7 @@ def main():
     drive([A1_END[:2]], end_heading=A1_END[2], speedup=2.0, cam=C_HAND, fov=40.0)
     # the container from the cradle onto the bench (powdercan.HANDOFF_AT), where video 4b's arm 2 takes it
     Tcan = sc.world(CAN) @ T(powdercan.BASE_AT)
-    g0 = powdercan.grasp(Tcan)
+    g0 = powdercan.grasp(Tcan, shut=True)
     step(1.5, RB.both(rb.joint_to(Tw=g0 @ T((0, 0, -110))), rb.grip_to(powdercan.OPEN)), hold=0.05)
     step(0.6, rb.line_to(g0))
     G(powdercan.GRIP, 0.3)
@@ -512,9 +628,8 @@ def main():
     step(0.9, rb.line_to(t_set))
     G(powdercan.OPEN, 0.3)
     rb.release(room.group)
-    # back off the lever toward the bench's free end: along the tool's own axis, the wrist camera meets the side of
-    # the printer's rack within 20 mm
-    step(0.6, rb.line_to(T((25.0, 120.0, 0.0)) @ t_set))
+    # back off the lever along the tool's own axis (the fingers round the hanging bar leave no room to go sideways)
+    step(0.6, rb.line_to(t_set @ T((0.0, 0.0, -120.0))))
     step(1.2, rb.joint_to(q1=robots.PARK), cam=C_END, fov=44.0, hold=1.2)
     mark("end")
     finish()

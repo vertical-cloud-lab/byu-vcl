@@ -61,6 +61,12 @@ else:
     A1_END = (float(HANDOFF[0]), stage.ISLAND_EDGE_Y + 634.0 + 900.0, 270.0)
     A2_WAIT = tuple(stage.PRINTER_DOCK)
 HANDOFF_YAW = 180.0
+# video4a's second cradle on arm 1's cabinet (MiR-local x, y; the first is PR 318's CRADLE_AT): a clean container rides
+# in it, valve shut, until the full one is off the rePowder (PR 318 brings the clean one on MiR250 2's cabinet). It
+# stands on the arm's mounting plate (x -170..170, 20 mm proud of the cabinet top, props.AMR_TOP), behind the arm's
+# base on the side away from the first cradle's lever
+CRADLE2 = (90.0, -170.0)
+CRADLE2_Z = P.AMR_TOP
 HANDOFF_AT = T(HANDOFF) @ R((0, 0, 1), HANDOFF_YAW)       # 4x4 world: the can's frame at the hand-off
 
 
@@ -100,10 +106,26 @@ def add_can(sc, group: str, powder: float = 1.0, parent: str | None = None) -> d
                 grip=GRIP, open=OPEN, names=names, group=group)
 
 
-def grasp(Tcan: np.ndarray, back: float = 0.0) -> np.ndarray:
-    """4x4 world tool pose on the lever of a can whose frame is `Tcan` (sc.world(group)); `back` mm drawn back along
-    the approach (for the pre-grasp pose). The can must stand upright."""
+# the valve's stem, can frame: the lever turns about the can's y axis through it (model.py's boss, PR 318's
+# atom_container.LEVER_PIVOT (CHUTE_X, -94, 275) less BASE_AT)
+STEM = np.array([0.0, -94.0, 215.0])
+
+
+def lever(shut: float) -> np.ndarray:
+    """4x4, can frame: the valve lever's turn. 0 open, as the model draws it during a run (along +x); 1 shut, pulled
+    down a quarter turn about the stem (PR 318's atom_container.lever_rot, from DAL's "pull down and move", T2 53:39).
+    The lever is a separate actor riding on the can, so it turns on its own: sc.gmat[lever group] = lever(shut)."""
+    return R((0, 1, 0), 90.0 * float(shut), tuple(STEM))
+
+
+def grasp(Tcan: np.ndarray, back: float = 0.0, shut: bool = False, yaw: float = -15.0) -> np.ndarray:
+    """4x4 world tool pose on the lever of a can whose frame is `Tcan` (sc.world(group)), level, from the can's -y
+    side and `yaw` degrees round from square (negative: from the right; APPROACH's -15 by default); `back` mm drawn
+    back along the approach (for the pre-grasp pose). Open (the lever along +x, lever(0)): taken at its outer end,
+    fingers closing vertically. Shut (lever(1), pulled down): the bar hangs down the can's front from the stem, so it is
+    taken at its lower end, 68 mm under the stem, fingers closing across it level. The can must stand upright."""
     Tcan = np.asarray(Tcan, float)
-    p = (Tcan @ np.r_[HANDLE, 1.0])[:3]
-    a = Tcan[:3, :3] @ APPROACH
-    return P.tcp_frame(p, a, 90.0) @ T((0.0, 0.0, -float(back)))
+    h = (lever(1.0) @ np.r_[HANDLE, 1.0])[:3] if shut else HANDLE
+    a = np.array([math.sin(math.radians(yaw)), math.cos(math.radians(yaw)), 0.0])
+    p = (Tcan @ np.r_[h, 1.0])[:3]
+    return P.tcp_frame(p, Tcan[:3, :3] @ a, 0.0 if shut else 90.0) @ T((0.0, 0.0, -float(back)))

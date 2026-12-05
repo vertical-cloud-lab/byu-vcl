@@ -15,8 +15,9 @@ argon rack: lpbfvid.chargestation). It starts where video4a_powder.py ends: the 
 printer's bench at its free right-hand end (lpbfvid.powdercan.HANDOFF_AT), arm 1 waits arm-folded on the open floor
 right of the bench (powdercan.A1_END) and arm 2 is on its charger outside (powdercan.A2_WAIT); the furnace's lid
 is shut and latched and its top camera arm parked for loading (lpbfvid.furnace.Furnace dresses it, with the tong and
-the pin's rest on arm 1's cabinet), the flange clamp is open with no new container under it, and video 4a's lift
-(ours, drawn here from the same few lines) is home under the container's spot (dress_enclosure, dress_arm1).
+the pin's rest on arm 1's cabinet), a clean container is on the outlet, clamped and its valve open, and video 4a's
+lift (ours, invented: drawn here from the same few lines) is home under it (dress_enclosure, dress_arm1). The full
+container's valve is shut (its lever pulled down, PR 318's atom_container), as video 4a left it.
 
    1  arm 1 drives out through the strip doorway in the enclosure's page-right face to its charger (stage.PARK[0],
       where video 4a starts it); arm 2 leaves its charger, comes in through the same doorway and drives into the
@@ -308,7 +309,7 @@ def main():
     sc.alpha["can/powder"] = 0.0                       # PR 318's heap lies at the base; the pour is drawn below
     sc.group_of["can/handle"] = "can:lever"            # the valve lever turns on its stem
     sc.parent["can:lever"] = "can"
-    sc.gmat["can:lever"] = np.eye(4)
+    sc.gmat["can:lever"] = powdercan.lever(1.0)        # shut (pulled down), as video4a leaves it
     sc.add("can/pour", cyl(57.0, 0.0, 1.0), (0.62, 0.63, 0.66), "can:pour", specular=0.05, ambient=0.3, shown=False)
     sc.parent["can:pour"] = "can"
 
@@ -984,7 +985,7 @@ def main():
     L(T((0, 120, 0)) @ rdock, 0.5, "off the tab")
     # the container, by its valve lever
     Tcan0 = sc.world("can")
-    g0 = powdercan.grasp(Tcan0)
+    g0 = powdercan.grasp(Tcan0, shut=True)
     J(g0 @ T((0, 0, -110)), 2.2, "at the container's lever", also=rb.grip_to(can["open"]), cam=C_CAN, fov=40.0)
     L(g0, 0.6, "onto the lever")
     G(can["grip"])
@@ -1004,25 +1005,25 @@ def main():
     J(via2, 1.5, "container across, turning", cam=C_FILL, fov=38.0, plan=False)
     J(T((0, 0, 70)) @ g_dock, 1.5, "container over the funnel, valve down", plan=False)
     L(g_dock, 0.8, "valve onto the collar", cam=C_FILL2, fov=34.0)
-    # open the valve: the lever turns a quarter on its stem (the can's -y axis through the lever's root)
+    # open the valve: the lever turns a quarter back up on its stem (the can's y axis through the lever's root;
+    # powdercan.lever: 90 deg is shut, pulled down, as PR 318's atom_container has it, 0 open)
     Wcan = sc.world("can")
-    stem = (0.0, -94.0, 215.0)
     rb.release(None)
     sc.gmat["can"] = Wcan
 
     def lever(th):
-        return R((0, 1, 0), th, stem)
+        return powdercan.lever(th / 90.0)
 
-    g_lev = rb.tcp_world()
+    g_lev = rb.tcp_world()                              # on the lever, shut
 
     def turn(th0, th1):
         def pose(u):
-            return Wcan @ lever(th0 + (th1 - th0) * u) @ np.linalg.inv(Wcan) @ g_lev
+            return Wcan @ lever(th0 + (th1 - th0) * u - 90.0) @ np.linalg.inv(Wcan) @ g_lev
         def also(u):
             sc.gmat["can:lever"] = lever(th0 + (th1 - th0) * u)
         return pose, also
 
-    pose, also = turn(0.0, 90.0)
+    pose, also = turn(90.0, 0.0)
     follow(pose, 0.9, also=also)
     sc.alpha["v4b/stream"] = 1.0
     sc.alpha["can/pour"] = 1.0
@@ -1036,7 +1037,7 @@ def main():
     sc.alpha["v4b/stream"] = 0.0
     sc.alpha["can/pour"] = 0.0
     step(0.4, fade(see, 1.0))
-    pose, also = turn(90.0, 0.0)
+    pose, also = turn(0.0, 90.0)
     follow(pose, 0.8, also=also)
     rb.grasp("can")
     L(T((0, 0, 80)) @ g_dock, 0.6, "container off the funnel")
@@ -1459,18 +1460,12 @@ def main():
 def dress_enclosure(sc, room, atomizer):
     """The enclosure as video4a leaves it: PR 318's rePowder at the atomizer's spot, dressed as video4a's furnace
     work dresses it (atom_latch's redrawn latch, the joints at atmosphere, DAL PR 189's three camera units and their
-    displays), its container gone (it stands on the printer's bench in this half); and the charge station
+    displays), a clean container on its outlet, clamped, its valve open (video4a puts it on: it is the model's own
+    container, as drawn; the full one stands on the printer's bench in this half); and the charge station
     (lpbfvid.chargestation: the multi-doser on its table by the page-right wall, the vacuum press and #222's rack on
     theirs), its cups gone (they went into the furnace in video4a). The loose items that stood in the MiRs' way are
     moved by the shared set (stage.AISLE_PROPS)."""
-    atom = atomizer.Atomizer(sc, room, effects=False)
-    for n in list(sc.actors):
-        if sc.group_of.get(n) == atom.container_group:
-            sc.alpha[n] = 0.0
-    try:
-        atom.flange_clamp(0.0)            # video4a pulls it open by its lug to free the container; no new one goes on
-    except Exception as e:
-        print(f"video4b: the flange clamp did not open ({e!r})", flush=True)
+    atom = atomizer.Atomizer(sc, room, effects=False)     # the container on and clamped, its lever up: valve open
     # video4a's lift under the container's spot (ours; copied from video4a_powder.py, not imported): back home, its
     # platform's top 1 mm under where the container's base hung
     cb = atom.container_base()
@@ -1505,7 +1500,8 @@ def dress_arm1(sc, a1, atom, cs):
     """The rePowder's furnace and arm 1 as video4a leaves them: lpbfvid.furnace.Furnace's own dressing (the lever's
     safety pin, atom_latch's redrawn latch, the lid shut and latched, DAL PR 189's camera units with the top one parked
     for loading, the tong in its sleeve and the pin's rest on arm 1's cabinet), arm 1's cup carrier, empty, and
-    video4a's cradle on its cabinet."""
+    video4a's two cradles on its cabinet, both empty now (the full container on the bench, the clean one on the
+    rePowder)."""
     try:
         from lpbfvid import furnace
         furnace.Furnace(sc, atom, a1, lambda *a, **k: None)
@@ -1531,6 +1527,9 @@ def dress_arm1(sc, a1, atom, cs):
         sc.add("v4a/cradle", ring, (0.30, 0.32, 0.35), "v4a:cradle", specular=0.3)
         sc.gmat["v4a:cradle"] = T(cradle_local)
         sc.parent["v4a:cradle"] = a1.cab
+        sc.add("v4a/cradle 2", ring, (0.30, 0.32, 0.35), "v4a:cradle2", specular=0.3)   # the clean container's
+        sc.gmat["v4a:cradle2"] = T((powdercan.CRADLE2[0], powdercan.CRADLE2[1], powdercan.CRADLE2_Z))
+        sc.parent["v4a:cradle2"] = a1.cab
     except Exception as e:
         print(f"video4b: arm 1's carrier and cradle did not load ({e!r})", flush=True)
 

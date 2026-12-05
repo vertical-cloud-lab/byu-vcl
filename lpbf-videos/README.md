@@ -14,9 +14,9 @@ Nothing is modelled twice. Everything on screen comes from three other branches,
 
 | Source | What it gives | Pin |
 | --- | --- | --- |
-| byu-vcl PR 318, `vertical-lab/` | the PyVista scene framework, the UR12e on its MiR250 with its cameras and Class D extinguisher, the rePowder atomizer, the multi-doser | `0425020` |
-| byu-vcl PR 441, `docs/lab-tour/` | the true-scale CB154 room, its stations and props | `afa65c6` |
-| digital-alloy-lab PR 266, `desktop-lpbf/` | the printer's CadQuery model (`cad/lpbf_low.py`) and its own build animation (`cad/render_build.py`, version 4) | `7a92220` |
+| byu-vcl PR 318, `vertical-lab/` | the PyVista scene framework, the UR12e on its MiR250 with its cameras and Class D extinguisher, the rePowder atomizer, the multi-doser | `3b1c730` |
+| byu-vcl PR 441, `docs/lab-tour/` | the true-scale CB154 room, its stations and props | `afa65c6` (kept: see [PR 441's new room](#pr-441s-new-room-not-taken-yet)) |
+| digital-alloy-lab PR 266, `desktop-lpbf/` | the printer's CadQuery model (`cad/lpbf_low.py`) and its own build animation (`cad/render_build.py`, version 4) | `61c286c` |
 
 ## Running
 
@@ -96,15 +96,37 @@ default, and videos 2, 3 and 4 were reworked and rendered again for it (video 1 
   at 3.200 m in the page-bottom side's opening (3.018 to 3.993 m) and one at 2.093 m in the page-right side's
   (1.890 to 2.865 m). One line in its `buildEnclosure` post loop would stop that:
   `if (ops.some((o) => (i * len) / nPost > o.from + 0.02 && (i * len) / nPost < o.to - 0.02)) continue;`
-- **Three loose items move aside** (`stage.AISLE_PROPS`): the chair just inside the page-bottom doorway and the tall
-  bin beside it go to the far end of the aisle, by the cabinet and the heat exchanger; the stool in the corner
-  between the two doorways goes outside, by the transformer.
+- **Three loose items move aside** (`stage.AISLE_PROPS`): the chair just inside the page-bottom doorway goes to the
+  far end of the aisle, by the cabinet; the tall bin beside it and the stool in the corner between the two doorways
+  go outside, by the transformer.
+- **The heat exchanger moves off the rePowder's door side** (2026-12-05, `stage.HX_AT`; Sterling on PR 488: "move
+  what has to move in the enclosure so it does, following PR 318's turnaround layout"). PR 441 draws it on the floor
+  144 mm from the chamber's left wall, where the chamber door opens, so no arm could reach the door. PR 318's
+  turnaround works from that side (the plate swap with MiR250 2 at model (-600, -720), the vacuuming, the brushing
+  from `atom_container.A_LEFT`). It moves 594 mm along the desk's front into the tall bin's place against the powder
+  cabinet (world x 539..1139, y -1430..-825: 5 mm from the cabinet, 3 mm from the desk, 5 mm from the Nilfisk), and
+  its chilled-water lines to the rePowder get about 0.6 m longer. PR 318's own model puts its heat exchanger behind
+  the machine's right side, where our press table stands; PR 441's walk of 30 November puts it at the back wall
+  (next section). Videos 2 to 4 all draw it in its new place.
 - `v3_plan.obstacles()` applies the same layout, so every route check sees the room as it is drawn.
 
 The island layout (`LPBF_LAYOUT=island`) still builds the shared set as first uploaded, but the reworked scripts are
 written for the enclosure (video 2 refuses to run with it); the first versions are in git history.
 
 ![The enclosure layout as first drawn: across the enclosure, and from above the atomizer](previews/enclosure_layout.jpg)
+
+## PR 441's new room (not taken yet)
+
+PR 441 at `7088cce` (2026-12-05) is not a redrawn enclosure but a different room: CB154 rebuilt from the walk of
+30 November, 310 objects, with the enclosure 5.2 m long instead of 4.27 m. What matters here: the rePowder stands
+1.15 m further right, the heat exchanger is against the back wall, both doorways have moved, and the doser's prep
+table and a second table stand where the printer's bench goes in the layout above. `export_cb154.mjs` breaks against
+it, and about 170 positions in videos 2 to 4 (`lpbfvid/places.py`, `stage.py`, `v3_plan.py`, the routes and stops in
+each script) are measured in the old room. So these videos stay at `afa65c6` until Sterling decides where the
+printer's bench goes in the new room. To move: set `TOUR_SHA` in `fetch_sources.sh`, mend `export_cb154.mjs` against
+the new scene, re-place the bench, the charge station's two tables and the stops in `places.py`, then run each
+script's route check (`V2_CHECK=1 python video2_install.py`, `python video3_robots.py audit`,
+`python video4b_print.py audit`) and arm audit (`ARM_AUDIT=1`).
 
 ## Video 4, reworked after the review on PR 488 (2026-12-03)
 
@@ -143,12 +165,13 @@ own section below.
   that follows the lid's hinge, approached with the fingers open only to 31 mm. The arm then pulls the safety pin,
   raises the sealing-rod lever, and loads the four cups round the rod with the tong. Then it puts all of it back and
   latches the lid. Only the machines move themselves: the doser's shuttle, the press, and the lift below.
-- **The container.** A lift under it (ours; PR 318's own container step holds the weight with a second arm and was
-  never animated clear of collisions) takes its weight. Arm 1 pulls the clamp's front half open by the 16 mm lug on
+- **The container** (reworked 2026-12-05, below). A lift under it (invented: nothing in the repos, AMAZEMET's
+  documents or DAL's SOPs has one; PR 318's own container step holds the weight with a second arm and was never
+  animated clear of collisions, and DAL's SOP has a person hold it) takes its weight. Arm 1 pulls the clamp's front half open by the 16 mm lug on
   its front, with the fingers closing across the lug; closing on its height hits the chamber and the valve lever. The
   lift then lowers the container 20 mm, rolls it 235 mm out on floor rails, clear of the chamber, and raises it
-  700 mm. Any lower, and every IK branch at the container puts the arm's forearm in its own cabinet. No MiR250 stop
-  nearer the heat exchanger fits between it and the printer's bench. The arm takes the container by its valve lever,
+  768 mm. Any lower, and every IK branch at the container puts the arm's forearm in its own cabinet. No MiR250 stop
+  nearer the container fits between the rePowder and the printer's bench. The arm takes the container by its valve lever,
   PR 318's stand-in for a lifting point, and stands it on the cradle on its cabinet.
 - **The dose didn't render.** The falling powder was drawn as points, which the Unreal cook turns into 0.8 mm grains.
   It is now a thin mesh column with a few grains (`chargestation.stream`).
@@ -208,8 +231,77 @@ What is left, by beat:
 - **Two joint moves find no clear path:** the plate fingers out to the door in beat 7, and back to the stand in
   beat 9.
 
-**Not shown: cleaning the atomizer's chamber.** In CB154 the atomizer's chamber door faces the heat exchanger, with
-about 144 mm between them. Neither arm can reach in, and no MiR250 stop there leaves room to open the door.
+### The container and the turnaround (2026-12-05)
+
+- **The valve is shut before the container comes off.** Arm 1 takes the red lever at its end from the front, the
+  fingers across the bar, and pulls it down a quarter turn about the valve's stem, before the lift takes the weight
+  and before the clamp opens (PR 318's `atom_container` step 6, from DAL's SOP: "close the container's valve ('pull
+  down and move')", T2 53:39). Which way is shut is PR 318's assumption; video 4b now follows it too (it had the
+  lever the other way round), so the full container reaches the printer with its lever down and arm 2 opens it by
+  turning the lever back up.
+- **A clean container goes back on.** It rides in a second cradle on arm 1's cabinet (`powdercan.CRADLE2`), empty,
+  its valve shut, as PR 318's MiR250 2 brings one in its cradle B. Once the full container is in the first cradle,
+  the arm sets the clean one on the lift where the full one stood, the lift takes it back in and up into the open
+  clamp, the arm pushes the clamp's front half shut by its lug and opens the new container's valve, lever back up
+  (DAL's SOP, Powder Collection 10: "reattach the cup with its valve open"). Video 4b starts with it on, clamped.
+- **digital-alloy-lab PR 331's cup is not drawn.** Its recommended cup (B') has no valve by design and sits on a 3 in
+  tri-clamp, so it can't stand in for a container that is shut by its valve, clamped by this flange and carried by
+  its lever. Its model of the stock AMAZEMET cup is the one drawn here, from PR 318.
+- **The heat exchanger is off the rePowder's door side** (see [Where the printer stands](#where-the-printer-stands-corrected-2026-11-30)),
+  so a MiR250 can now stand at the chamber door, where PR 318's turnaround works.
+
+PR 318's turnaround (`atom_reel.ORDER`, `atom_timeline`) runs: the cameras parked, the latch, the container (brush
+the powder down into it, shut its valve, take it off, a clean one on), the chamber vacuumed (`atom_vacuum`), the
+atomizing plate swapped (`atom_plate`: the door, the upper sonotrode off, the plate to its slot, a new plate at
+50 N·m, a wet test), the crucible out, recoated with boron nitride at a hood (`atom_bn`, which dries overnight, so a
+spare crucible keeps it off the critical path), and the crucible back in. Of those, video 4a now shows the latch, the
+valve, the container off and the clean one on. Three of the five steps in the review are not chamber cleaning in PR
+318: the BN coat is the crucible's, done at a hood with the crucible out; `atom_sleeve` is a study of how far up the
+arm the powder reaches (a sleeve for the arm); `atom_reel` joins PR 318's clips with title cards. Not shown yet, with
+what resumes each, in the PR's summary: the brushing (`atom_container` steps 2–5, `atom_brush`), the vacuuming
+(`atom_vacuum`) and the atomizing plate's swap (`atom_plate`).
+
+## Collision audits of all four videos (2026-12-05)
+
+Every frame of every video at 30 frames/s, with PR 318's `collide.py` (FCL mesh against mesh, round 11's rules: a
+contact counts once it is deeper than 1.5 mm). Two passes: the arms and what they hold (`collide.Auditor`), and
+everything else that moves (`collide.Movers`). `VIZ3D_AUDIT=1` runs both alongside a render; `ARM_AUDIT=1` runs them
+without drawing. The reports are in [`audits/`](audits/).
+
+| Video | Frames | Arms | Movers | What changed to get there |
+| --- | --- | --- | --- | --- |
+| 1 | 3712 | no arms | 153, all in DAL PR 266's own build animation (below) | the new check itself, `lpbfvid/audit_record.py` |
+| 2 | 3099 | 0 | 0 | below |
+| 3 | 2941 | 0 | 0 | below |
+| 4a | see [Video 4](#video-4-reworked-after-the-review-on-pr-488-2026-12-03) | | | |
+| 4b | see [Video 4b](#video-4b) | | | |
+
+**Video 1** draws on DAL PR 266's own stage, which PR 318's audit can't see, so its stage-2 record is replayed frame by
+frame into `collide.Movers` (`python -m lpbfvid.audit_record out/record/v1_<chapter>`). The machining's own contacts
+are sorted out first, by the labels the record now carries: the cutter in the stock it removes, the cutter's side past
+the removed volume into the finished part (DAL sizes the cutter from the removed volume's smallest extent, so its
+zigzag reaches the walls), the finished part against the stock still on it, the torch at the joint it welds, and the
+fixtures against what they hold. What is left is DAL's assembly animation moving a part along a straight path into
+its place through parts already there, or two parts drawn overlapping where they seat. None of it is ours to change:
+video 1 drives DAL's `render_build.py` unchanged apart from the pace, the text and the tray.
+
+| Chapter | Frames | Contacts |
+| --- | --- | --- |
+| intro, kit, chamber | 0 of 1089 | none (the chamber's 402 frames of machining contacts are cuts) |
+| parts | 1 of 202 | frame 179: the process module's base plate appears through the honing and boring extras still on the stage, for one frame between two operations |
+| module | 26 of 611 | 178–181: the bore seal 12 mm into the piston head as it goes on; 260–281: the build plate's bayonet spigot 6 mm into the heater block's socket (drawn overlapping when seated, the same 6 mm video 4b leaves out as a seated part) |
+| process | 68 of 1165 | 285–291: the wall liners through the chamber body as they drop in; 347–377: the recoater's ball screw 50 mm through the chamber body and the liners as it slides in, and its carriage and blade holder through the guide rail; 767–784: the reservoirs' dovetail rails 3 mm into the load cell; 1050–1071: the f-theta lens 50 mm through the window flange, retaining ring and lid as it comes down |
+| tray | 58 of 645 | 40: the rack frame through the process fibre; 168–242: the gas module's parts arriving, the hoses through the scroll pump, blower and filter (the hoses are drawn whole, from their ends' final places, as they move in), and the isolation valve, the Pirani tee, the argon and O2 lines through the laser guard panels and the optics bridge posts |
+
+**Video 2: 0 frames.** The doorway's strips are soft (left out of both passes, as in 4b) and swing at most 40° the way
+the lift table goes; at 64° they reached the multi-doser's table, now inside. The chamber's gas and the laser's light
+are fluids. The lift table's stiffening frame is inboard of its scissor arms. The set-down rocks on the feet's edge
+instead of sinking 3 mm into the bench. The O2 line comes in from the back left (straight down went through the gas
+hoses), and the process fibre is fed out from the laser source along its length: no straight move brings it in clear
+of the guard and the rack's side panel.
+
+**Video 3: 0 frames.** The strips as in video 2; the chargers' floor plate and sprung contacts are soft (they sit under
+the MiR250's skirt, which PR 318 draws down to the floor); three joint moves are planned round the MiR250's camera mast.
 
 ## Assumptions
 
