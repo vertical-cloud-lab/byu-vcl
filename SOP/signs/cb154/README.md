@@ -10,6 +10,14 @@ have changed since.
 *[`plan.png`](plan.png): PR #441's [`populate/plan.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97a1dc3/docs/lab-tour/populate/plan.png)
 at `97a1dc3`, marked up by [`annotate_plan.py`](annotate_plan.py). Grid 1 m.*
 
+![The signs and supplies in PR #441's 3-D model](views.jpg)
+
+*[`views.jpg`](views.jpg), and each view on its own in [`views/`](views): the seven signs at true size (8.5 × 5.5 in)
+on the walls of PR #441's three.js model, rendered by [`render.mjs`](render.mjs) and labelled by
+[`compose_views.py`](compose_views.py). The boxes are placeholders for supplies, not products: blue for a glove
+dispenser, purple for sealed respirator storage, orange for the brush, IPA and wipes, and red for the self-closing
+can.*
+
 "Containment" is the atomizer enclosure in the top left of the plan: galvanized steel, 17 × 10.3 ft, with
 clear PVC strip curtains in two doorways. The **island door** is the 4.3 × 7 ft opening at the free corner,
 facing the island and the H2D bench. The **sink door** is in the other face, at the wall end, facing the sink
@@ -27,7 +35,7 @@ doser. The strips move, so the door signs go on the steel beside each doorway, n
 | G2 | Gloves | Outside the sink door, on the steel panel between the doorway and the free corner | x 5.25, y 2.69 | the room |
 | I1 | IPA | Inside the island door, back to back with G1 | x 3.31, y 3.14 | into the enclosure |
 | I2 | IPA | Inside the sink door, back to back with G2 | x 5.20, y 2.69 | into the enclosure |
-| R1 | Respirator | On the powder cabinet's doors, where the jars are kept | x 0.49, y 1.28 | into the enclosure |
+| R1 | Respirator | On the powder cabinet's doors, where the jars are kept | x 0.54, y 1.28 | into the enclosure |
 | R2 | Respirator | On the steel behind the prep table, above the doser and balance, centred 64 in | x 2.71, y 3.14 | into the enclosure |
 | R3 | Respirator | On the block wall just left of the rePowder, where the chamber is opened and powder collected | x 2.60, y 0.00 | into the enclosure |
 
@@ -137,13 +145,24 @@ answer.
    and the H2D bench in front of it, and R2's spot behind the doser has not been photographed square-on. If
    something blocks a spot, move the sign along the same panel rather than to another wall.
 
-## Regenerating `plan.png`
+## Regenerating the pictures
 
 ```bash
 pip install pillow
-python3 SOP/signs/cb154/annotate_plan.py            # fetches #441's plan.png at 97a1dc3
-python3 SOP/signs/cb154/annotate_plan.py plan.png   # or marks up a local copy
+python3 SOP/signs/cb154/annotate_plan.py            # plan.png; fetches #441's plan.png at 97a1dc3
+
+# views: PR #441's lab-tour folder, set up once
+mkdir -p /tmp/labtour && git fetch origin claude/issue-434-20261129-0336
+git archive 97a1dc3 docs/lab-tour | tar -x -C /tmp/labtour
+(cd /tmp/labtour/docs/lab-tour && npm ci && pip install cascadio trimesh pyyaml numpy scipy && python3 populate/build_assets.py)
+LABTOUR=/tmp/labtour/docs/lab-tour node SOP/signs/cb154/render.mjs /tmp/cb154   # four PNGs, about 10 s in headless Chrome
+python3 SOP/signs/cb154/compose_views.py /tmp/cb154                              # views/ and views.jpg
 ```
 
-The positions are in `SIGNS` at the top of the script, in the plan's metres. The thumbnails come from
-[`../previews/`](../previews), so rerun it after changing a sign.
+`render.mjs` changes nothing in the lab-tour folder: as it serves `scene/populate.js` it adds one line that hands
+the scene to the script, then puts the signs (from [`../previews/`](../previews)) and the supply boxes in it.
+`build_assets.py` needs `scipy` for the PiPER. Without it the script stops before writing the doser's GLB, and the
+scene then never finishes loading, so `render.mjs` stops at the first page error instead of waiting.
+
+The positions are in `PLACED` in `render.mjs`, and repeated in `SIGNS` in the two Python scripts, all in the
+plan's metres. Rerun all three after changing a sign or moving one.
