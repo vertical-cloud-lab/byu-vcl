@@ -1,0 +1,59 @@
+{
+ "name": "instruments/tensile_h",
+ "fps": 30,
+ "n_frames": 522,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/6",
+   "caption": "A zwickiLine Z5.0 lying on its side: ZwickRoell says it can run horizontal. 1289 mm long, 408 mm tall this way, 78 kg.",
+   "start_frame": 0,
+   "end_frame": 98
+  },
+  {
+   "label": "2/6",
+   "caption": "The arm lowers the bar between the open jaws from above (it holds the bar by its middle; not drawn).",
+   "start_frame": 99,
+   "end_frame": 185
+  },
+  {
+   "label": "3/6",
+   "caption": "The pneumatic jaws close on both ends.",
+   "start_frame": 186,
+   "end_frame": 236
+  },
+  {
+   "label": "4/6",
+   "caption": "The crosshead pulls at constant speed. An E8 sub-size bar faced to 6 x 1.5 mm: 3.7 kN at 412 MPa, within the 5 kN.",
+   "start_frame": 237,
+   "end_frame": 359
+  },
+  {
+   "label": "5/6",
+   "caption": "Fracture. The crosshead moves on 20 mm to show the break.",
+   "start_frame": 360,
+   "end_frame": 428
+  },
+  {
+   "label": "6/6",
+   "caption": "The jaws open for the arm. The alloy route's 6 x 6 mm bar needs 14.8 kN: no motorized horizontal machine with a published size pulls that.",
+   "start_frame": 429,
+   "end_frame": 521
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/tensile_h.mp4",
+  "sha256": "cf82f56918bed5cc914d791603ff2625ffe4ce3d17a7c12b57d5b075e7c3c22f",
+  "bytes": 1246802,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/tensile_h.mp4",
+   "revision": "1ba1a1d"
+  },
+  "round": 21,
+  "run": "V3"
+ }
+}

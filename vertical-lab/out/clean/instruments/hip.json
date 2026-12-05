@@ -1,0 +1,53 @@
+{
+ "name": "instruments/hip",
+ "fps": 30,
+ "n_frames": 531,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/5",
+   "caption": "A Kardex tray, 2450 x 864 mm, and the room above it: Kardex's published 727.5 mm of product height (our 996 mm opening, about 856.5).",
+   "start_frame": 0,
+   "end_frame": 110
+  },
+  {
+   "label": "2/5",
+   "caption": "The smallest 200 MPa lab HIP with a published size: Kobelco's O2-Dr.HIP, 1315 x 1100 x 1300 mm, 1100 kg.",
+   "start_frame": 111,
+   "end_frame": 209
+  },
+  {
+   "label": "3/5",
+   "caption": "572 mm too tall and 236 mm deeper than the tray; 2.2 times what a strong tray carries.",
+   "start_frame": 210,
+   "end_frame": 314
+  },
+  {
+   "label": "4/5",
+   "caption": "Inside, a vessel in a frame (drawn schematically): argon at 200 MPa, up to 2000 C. A HIP needs argon, cooling water and air, and its cooling must not stop. A tray's dock has no argon, and in transit only its UPS runs.",
+   "start_frame": 315,
+   "end_frame": 443
+  },
+  {
+   "label": "5/5",
+   "caption": "So no. A HIP would stand on the floor with its gas and water, like the wire EDM, and the arm would bring it work (the lab has none yet).",
+   "start_frame": 444,
+   "end_frame": 530
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/hip.mp4",
+  "sha256": "bd3c62b7d15a05d17f174a859eae262a8e81d4f8b70431773be3e56196dfa60d",
+  "bytes": 958727,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/hip.mp4",
+   "revision": "1ba1a1d"
+  },
+  "round": 21,
+  "run": "V3"
+ }
+}
