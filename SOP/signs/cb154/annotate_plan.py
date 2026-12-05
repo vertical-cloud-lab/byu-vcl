@@ -158,7 +158,7 @@ def main():
     y += 74
     thumbs = [("gloves", ["G1, G2", "Outside each strip door, at eye", "level (centre 60 in), with a glove", "dispenser right under it"]),
               ("ipa-wipe", ["I1, I2", "Inside each door, back to back with", "the gloves sign. Under it: coat hooks,", "brush, IPA, wipes, a self-closing can"]),
-              ("respirator-powder", ["R1, R2", "Powder cabinet doors; the steel behind", "the prep table (doser, balance). Half", "mask for Al or Si, full face otherwise"]),
+              ("respirator-powder", ["R1, R2", "Powder cabinet doors; the steel behind", "the prep table (doser, balance). Half mask", "to weigh a few grams of Al or Si only"]),
               ("respirator-atomizer", ["R3", "The wall beside the atomizer. Full face", "from venting the chamber to the end", "of the cleaning"])]
     for kind, lines in thumbs:
         t = Image.open(PREVIEWS / f"{kind}.png").convert("RGB")
