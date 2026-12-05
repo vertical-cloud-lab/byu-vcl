@@ -878,6 +878,11 @@ def _c(x, y, z0, r, h, d=(0, 0, 1), res=24):
 
 
 def _a(p, name, mesh, mat):
+    # round 21: a part of the same name in another material is kept apart. safety._add merges by name and keeps the
+    # last material, so until round 21 the gas bank's cylinders were all one colour, the RESPIRATOR REQUIRED plate
+    # took the SDS binder's red, and each striped tape or chain (the lift bay's, the viewing bay's belts) one colour
+    if name in p and p[name][1] != mat:
+        name = f"{name} {mat}"
     _pu()._add(p, name, mesh, mat)
 
 
@@ -1786,12 +1791,12 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "On rack W, the respirator cabinet (a bag per wearer, spare P100s, N95s) with the PAPR charging shelf on top, out "
      "of every classified area; past it, the respirator wash station, tempered water and a drying rack, apart from the "
      "hand-wash sink. Fit tests stay in the office.",
-     [(-8800.0, 0.0, 3500.0), (-11300.0, 2500.0, 1200.0), (0, 0, 1)], 4.5, 4.0),
+     [(-10600.0, 300.0, 3000.0), (-11650.0, 2700.0, 1200.0), (0, 0, 1)], 4.5, 4.0),
     ("Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
      "At the mat where people go in: RESPIRATOR REQUIRED FOR THE LISTED TASKS, and below it the chemical hygiene "
      "plan's printed SDS binder for the metal powders. The glovebox's west face carries the designated-area sign for "
      "particularly hazardous substances.",
-     [(-11300.0, 1300.0, 3000.0), (-7900.0, 1300.0, 1400.0), (0, 0, 1)], 4.5, 4.0),
+     [(-10900.0, 1500.0, 2900.0), (-8100.0, 1850.0, 1350.0), (0, 0, 1)], 4.5, 4.0),
     ("Kits on the station's post (#478, #476, #485)",
      "On each hot or powder station's Class D post, above the B570: a fire blanket and a hydrogel burn kit, a "
      "dropped-vial kit, a copper ground bar. One point for all of it.",
@@ -1804,7 +1809,7 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "A DustTrak photometer on its tripod, charged in its cabinet beside the packaging bench, is carried to any "
      "station's AirGradient to set the lab's own correction factors and to chase an alarm. At the rePowder, the "
      "earplugs now hang under a HEARING PROTECTION sign.",
-     [(8200.0, -2000.0, 2700.0), (11200.0, 500.0, 900.0), (0, 0, 1)], 5.5, 4.0),
+     [(9200.0, 2600.0, 2500.0), (11400.0, 500.0, 900.0), (0, 0, 1)], 5.5, 4.0),
     ("Behind the fume hood (#482, #486, #479, #476)",
      "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
      "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "
@@ -1819,9 +1824,9 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "every chemical on the floor (1910.1200(g)(8)). The QR codes on the trays, hoods and cabinets open the same "
      "pages.", [(4700.0, -10200.0, 1900.0), (3700.0, -12850.0, 1250.0), (0, 0, 1)], 4.5, 4.0),
     ("From above",
-     "Hatched red: NEC working space. Hatched yellow: an exit's keep-clear floor. Red outline: the chargers' 3 ft and "
-     "the gas bank's keep-out. Yellow: the visitor bay; yellow and black, the lift's bay. Nobody is cut off from a "
-     "door; the farthest walk to one is 16.5 m.", [(0.0, -4500.0, 34000.0), (0.0, -4499.0, 0.0), (0, 1, 0)], 5.0, 4.0),
+     "Hatched red and white: NEC working space. Hatched yellow and black: an exit's keep-clear floor. Red outline: "
+     "the chargers' 3 ft and the gas bank's keep-out. Yellow: the visitor bay; a yellow and black edge, the lift's "
+     "bay. Nobody is cut off from a door; the farthest walk to one is 16.5 m.", [(0.0, -4500.0, 34000.0), (0.0, -4499.0, 0.0), (0, 1, 0)], 5.0, 4.0),
 ]
 # round 21: the walk's new stops (the four topics), and a close-up only the check render draws
 NEW_STOPS = ("Working at height (#484): the lift's bay", "Respiratory protection (#472): the clean side",
@@ -1829,7 +1834,7 @@ NEW_STOPS = ("Working at height (#484): the lift's bay", "Respiratory protection
              "Exposure monitoring (#487): the DustTrak", "The chemical hygiene plan's SDS station (#486)")
 CHECK_EXTRA = [("Exposure monitoring (#487): HEARING PROTECTION",
                 "The rePowder's earplug dispenser, now under its HEARING PROTECTION sign at eye level.",
-                [(-2350.0, -880.0, 1750.0), (-2525.0, -240.0, 1650.0), (0, 0, 1)], 3.0, 2.5)]
+                [(-3300.0, -1500.0, 2300.0), (-2525.0, -200.0, 1500.0), (0, 0, 1)], 3.0, 3.0)]
 
 
 # ================================================================================================ #484's side panels
@@ -1922,10 +1927,14 @@ def props_clip() -> str:
     sc.apply()
     stops = [st for st in STOPS if st[0] in NEW_STOPS] + CHECK_EXTRA
     assert len(stops) == len(NEW_STOPS) + len(CHECK_EXTRA)
-    sc.cam = stops[0][2]
+    # a cut to each stop, 12 % nearer along its line of sight, then back out to the walk's own view: flown from stop
+    # to stop as the walk is not, the camera would pass through the Shuttles and the machines between them
+    near = [[tuple(np.add(c[1], np.subtract(c[0], c[1]) * 0.88)), tuple(c[1]), tuple(c[2])] for _, _, c, _, _ in stops]
+    sc.cam = near[0]
     sc.intro = 0.5
-    for label, caption, cam, sec, hold in stops:
-        sc.step(label, caption, sec, None, hold=hold, cam_to=cam)
+    for (label, caption, cam, sec, hold), start in zip(stops, near):
+        sc.cam = start
+        sc.step(label, caption, 2.5, None, hold=hold, cam_to=cam)
     sc.save()
     return "safety_batch_r21_props"
 

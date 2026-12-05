@@ -11,6 +11,7 @@ use). Record each file's path and sha256 in the clip's JSON."
     python3 r21_keep.py youtube JOB|REL ...      # an unlisted upload of each, subscribers not notified
     python3 r21_keep.py fetch [REL ...]          # the other way, for the long-form: r21/v3/<rel> -> out/r21/<rel>,
                                                  #   each checked against the sha256 recorded here
+    python3 r21_keep.py table                    # the README's table of this run's renders, from the manifest
 
 The dataset is private (V4 made it, issue 518, with one folder per render run: r21/v2/, r21/v3/, r21/v4/); fetching
 needs HF_TOKEN. The upload token is YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload and read only).
@@ -329,8 +330,27 @@ def status() -> None:
               f"audit {a.get('frames_checked', '-')}/{a.get('arm_frames', '-')}/{a.get('moving_part_frames', '-')}")
 
 
+def table() -> str:
+    """The README's table: every file of this run in the order it was rendered, with its length, rate, its own audit's
+    counts, its path in the dataset and its video."""
+    m = manifest()
+    rows = ["| Job | Clip | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | "
+            "In the dataset (`r21/v3/`) | Video |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for rel, e in sorted(m["files"].items(), key=lambda t: (t[1].get("rendered", ""), t[0])):
+        a = e.get("audit") or {}
+        yt = e.get("youtube")
+        rows.append(f"| `{e.get('job', '')}` | `{rel[:-4]}` | {e.get('seconds', 0):.1f} s | {e.get('fps', 0):.0f} fps | "
+                    f"{a.get('frames_checked', '2-D, none')} | {a.get('arm_frames', '-')} | "
+                    f"{a.get('moving_part_frames', '-')} | `{rel}` | "
+                    + (f"[{yt}](https://www.youtube.com/watch?v={yt})" if yt else "not uploaded") + " |")
+    return "\n".join(rows)
+
+
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("status", [])
+    if cmd == "table":
+        print(table())
+        sys.exit(0)
     if cmd == "hf":
         hf(rels_of(args))
     elif cmd == "youtube":
