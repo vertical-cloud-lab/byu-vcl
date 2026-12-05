@@ -1,14 +1,17 @@
 # Lab safety signs
 
-Three caution signs for the atomizer containment in 154 CB, to print, laminate and put up
+Four caution signs for the atomizer containment in 154 CB, to print, laminate and put up
 ([issue #506](https://github.com/vertical-cloud-lab/byu-vcl/issues/506)). Each is 8.5 × 5.5 in, so two
-fit on one sheet of Letter paper.
+fit on one sheet of Letter paper. #506 asked for one respirator sign; it is now two, because the atomizer
+needs a full-face respirator and small amounts of aluminium or silicon powder can be handled in a half mask
+with goggles ([Full face or half mask](#full-face-or-half-mask)).
 
 | Sign | On its own |
 | --- | --- |
 | PUT ON NITRILE GLOVES BEFORE TOUCHING ANYTHING IN CONTAINMENT | [`gloves.pdf`](gloves.pdf) |
 | WIPE DOWN TOOLS WITH IPA BEFORE REMOVING THEM FROM CONTAINMENT | [`ipa-wipe.pdf`](ipa-wipe.pdf) |
-| WEAR A RESPIRATOR TO OPEN JARS OR HANDLE POWDER | [`respirator.pdf`](respirator.pdf) |
+| WEAR A RESPIRATOR AND GOGGLES TO OPEN JARS OR HANDLE POWDER | [`respirator-powder.pdf`](respirator-powder.pdf) |
+| PUT ON A FULL-FACE RESPIRATOR BEFORE OPENING THE ATOMIZER | [`respirator-atomizer.pdf`](respirator-atomizer.pdf) |
 
 Each sign is laid out as an OSHA caution sign: a black panel with CAUTION in yellow, then the
 instruction in black on yellow, as large as it fits. Under it, one or two lines in smaller type give the
@@ -17,11 +20,13 @@ for in #506.
 
 ![The printed page with the gloves and IPA signs](previews/safety-signs-letter-page1.png)
 
+![The printed page with the two respirator signs](previews/safety-signs-letter-page2.png)
+
 ## Printing
 
 1. Print [`safety-signs-letter.pdf`](safety-signs-letter.pdf) in colour at **Actual size** (100 %), not
-   *Fit to page*, which shrinks the signs. Page 1 has the gloves and IPA signs; page 2 has the respirator
-   sign, with the bottom half left blank. In greyscale the yellow prints light grey, which still reads.
+   *Fit to page*, which shrinks the signs. Page 1 has the gloves and IPA signs; page 2 has the two
+   respirator signs. In greyscale the yellow prints light grey, which still reads.
 2. Cut each sheet in half on the dashed grey line.
 3. Laminate. Half-letter pouches (about 5¾ × 8¾ in) take one sign each. Then round the corners with
    scissors: OSHA asks for signs with "rounded or blunt corners"
@@ -40,12 +45,14 @@ asks for:
 - **Gloves**: at the strip-curtain entrance, with the gloves kept outside it, so you put them on before
   you go in ([DAL#267](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/267)).
 - **IPA**: where tools leave containment, beside the IPA, the Kimwipes and the brush.
-- **Respirator**: on the closet or cabinet that holds the powder jars, with the respirators beside it.
+- **Respirator and goggles**: on the closet or cabinet that holds the powder jars, and over the balance and
+  doser, with the respirators and goggles kept outside the strip curtains.
+- **Full-face respirator**: beside the atomizer, where its chamber is vented and opened.
 
 In CB154, [`cb154/`](cb154/README.md) marks each sign's spot on the room model from
 [PR #441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441), seven signs in all, and lists what has to go
-beside each one: glove dispensers and sealed respirator storage outside the strip doors, and an IPA station
-with a can for used wipes inside them.
+beside each one: glove dispensers and sealed respirator and goggle storage outside the strip doors, and an IPA
+station with a can for used wipes inside them.
 
 ## Why the signs say what they say
 
@@ -87,7 +94,7 @@ Four changes to #506's wording come from those sources:
     ([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376633)),
     and the SDS says not to use it either.
   - The note spells out IPA once, for anyone who doesn't know the abbreviation.
-- **Respirator: positive wording, and powder handling as well as jars.**
+- **Respirators: positive wording, powder handling as well as jars, and goggles.**
   - OSHA: "The wording should make a positive, rather than negative suggestion"
     ([1910.145(e)(2)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.145)). #506
     had "DO NOT OPEN ANY JARS WITHOUT WEARING A RESPIRATOR".
@@ -96,16 +103,10 @@ Four changes to #506's wording come from those sources:
     removing containers, plus cleaning (HSE
     [RR1195](https://www.hse.gov.uk/Research/assets/docs/rr1195.pdf);
     [Karlsson et al. 2023](https://doi.org/10.1038/s41598-023-47884-1);
-    [Assenhöj et al. 2023](https://doi.org/10.3389/fpubh.2023.1292420)). The draft atomizer SOP already
-    says "Wear the full-face P3 respirator to open the chamber or handle powder"
-    ([line 30](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4d3088c/SOP/atomizer-sop.md?plain=1#L30)).
-  - The note's hazard is the AlSi10Mg SDS's H334: "May cause asthma symptoms or breathing difficulties if
-    inhaled".
-  - "P3 or P100" covers the respirators the lab has: AMAZEMET's two full-face masks with P3 filters
-    ([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376541))
-    and 3M 6500QL half masks with 2291 P100 filters
-    ([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3923351840)). A surgical
-    mask isn't a respirator.
+    [Assenhöj et al. 2023](https://doi.org/10.3389/fpubh.2023.1292420)).
+  - The atomizer sign's hazard line is the AlSi10Mg SDS's H334: "May cause asthma symptoms or breathing
+    difficulties if inhaled".
+  - Which respirator, and why goggles rather than safety glasses, is the next section.
 - **The CAUTION panel and the notes.**
   - OSHA classes a sign that cautions "against unsafe practices" as a caution sign. It gives caution
     signs a yellow background and "the panel, black with yellow letters"
@@ -117,14 +118,106 @@ Four changes to #506's wording come from those sources:
   - The instructions' capitals are about 0.48 in tall. By the legibility table in ANSI Z535.2-2011
     (Annex B), that reads from about 12 ft in good light and about 6 ft in poor light.
 
-## Before the respirator sign goes up
+## Full face or half mask
+
+The short version, which the two signs carry:
+
+| Task | Respirator | Eyes |
+| --- | --- | --- |
+| Venting and opening the atomizer's chamber or collection chamber; collecting, pouring and bagging its powder; brushing, vacuuming and wiping it down; its filters | **Full face**, P3 or P100 filters | the mask covers them |
+| Any open copper or NAB powder, even a few grams | **Full face** | the mask covers them |
+| Sieving; a spill or visible powder outside the atomizer | **Full face** | the mask covers them |
+| Opening a jar of Al or Si powder, weighing or dosing it, loading the doser, SEM stubs | **Half mask**, P100 filters | **close-fitting goggles**, not safety glasses |
+| Carrying closed jars | none | |
+
+The lab has both kinds: AMAZEMET's two full-face masks with P3 filters and integrated goggles
+([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376541),
+[DAL#309](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/309#issuecomment-7327205786)), and 3M
+6500QL half masks with 2291 P100 filters
+([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3923351840)). P3 (EN 143) and
+P100 (NIOSH) are both the top particle-filter class.
+
+**The atomizer: full face.**
+- AMAZEMET trained the lab that way. In the training videos the trainer says "if you have powder inside, then
+  you should wear a mask" as the chamber is vented
+  ([T2 38:52](https://www.youtube.com/watch?v=naePD8o9_Gk&t=2332s)), and the full-face respirators go on for
+  the cleaning after a run ([T4 07:27](https://www.youtube.com/watch?v=1F9_4ccwhss&t=447s)). Asked whether
+  people can go without the full-face mask once no powder is around, the answer is to wear it for the
+  cleaning after the trials, "and then it's fine"
+  ([15:01](https://www.youtube.com/watch?v=f8KL31PN8bA&t=901s); the transcripts and their index are on
+  [DAL PR #173](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab/atomizer-training/sop.md?plain=1#L64)).
+  In the clean-up video the trainer works at the bench in a full-face respirator
+  ([notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab/atomizer-training/notes/groupE.md?plain=1#L7)).
+  The masks AMAZEMET shipped are the full-face ones.
+- AMAZEMET's manual has two levels of PPE
+  ([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376176)).
+  The standard level ("Close-fitting protective goggles", nitrile gloves, work clothing, antistatic shoes and
+  a "Dust mask (P3 respirator)") "is sufficient for most types of work" with non-reactive, non-harmful
+  powder. The advanced level, which includes a "Full respirator mask with a particle filter P3 or respirator
+  half-mask and protective visor", is "required for certain cleaning or maintenance work in which the
+  possibility exists of coming into contact with condensate deposits", and for "reactive/harmful metal
+  powder and welding fume deposits". AlSi10Mg is a flammable solid that reacts with water (its SDS's H228 and
+  H261), and NAB is about 5 % nickel. And the chamber holds more than the powder: on 13 November the
+  collection cup's seals melted and smoked, leaving a white residue in the powder that is to be handled
+  "with gloves and a P3 respirator"
+  ([DAL#269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269)).
+- The manual would accept a half mask with a visor here. The full face is the better of the two: OSHA trusts
+  a half mask to cut the concentration tenfold and a full facepiece fiftyfold (assigned protection factors
+  10 and 50, [1910.134 Table 1](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)),
+  and it is what the lab was trained on and owns.
+- The draft atomizer SOP already says "Wear the full-face P3 respirator to open the chamber or handle
+  powder" ([DAL PR #326, line 30](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4d3088c/SOP/atomizer-sop.md?plain=1#L30)).
+  For the atomizer that stands. Its "or handle powder" is wider than these signs, which let a half mask do
+  for small amounts of Al or Si away from the atomizer.
+
+**Copper and NAB: full face, even for weighing.** The limits are far tighter than aluminium's:
+- Copper dust: 1 mg/m³ (OSHA PEL and NIOSH REL), against OSHA's 15 mg/m³ total and 5 respirable for
+  aluminium (NIOSH Pocket Guide: [copper](https://www.cdc.gov/niosh/npg/npgd0150.html),
+  [aluminium](https://www.cdc.gov/niosh/npg/npgd0022.html)). NAB is about 80 % copper.
+- Nickel: OSHA 1 mg/m³; NIOSH 0.015 mg/m³, as a potential carcinogen
+  ([Pocket Guide, nickel](https://www.cdc.gov/niosh/npg/npgd0445.html)). At 5 % nickel, NAB dust reaches
+  NIOSH's limit at about 0.3 mg/m³. Above it NIOSH recommends supplied air, and lists a full-face P100 only
+  for escape. Nickel is also a skin sensitizer (the draft SOP, line 307, and
+  [DAL#175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175)).
+- The vertical-lab plan reached the same split: a full face for "any open copper or 316L powder", a half
+  mask for "short, contained jobs" such as the doser's funnels
+  ([`respiratory-protection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/respiratory-protection.md),
+  #453).
+
+**Sieving and spills: full face.** They are among the tasks with the highest airborne metal in the studies
+above, and the vertical-lab plan puts spills in a full face.
+
+**Small amounts of Al or Si powder: a half mask with P100 filters, and goggles.**
+- This is AMAZEMET's standard level: a P3 mask and close-fitting goggles. It also covers the AlSi10Mg SDS,
+  which asks for at least an FFP1 mask and "safety glasses or chemical goggles", and the silicon SDS's
+  "appropriate filtering respirator" and "appropriate eye protection". The vertical-lab plan gives the
+  doser's funnels a half mask with P100s.
+- A half mask leaves the eyes open, so the goggles do the eye protection. OSHA describes goggles as
+  "tight-fitting eye protection" that "completely covers the eyes, eye sockets, and the facial area
+  immediately surrounding the eyes and provide protection from impact, dust and splashes", where safety
+  spectacles are "impact-resistant lenses" with side shields "available on some models"
+  ([OSHA 3151, p. 13](https://www.osha.gov/sites/default/files/publications/osha3151.pdf)). Glasses leave
+  gaps round the lenses that goggles close, and the SDS lists eye contact as "Mechanical irritation".
+  AMAZEMET's lists never mention safety glasses: both levels ask for goggles or a full face.
+- Wear the goggles for the half-mask fit test. OSHA requires goggles or glasses to be "worn in a manner that
+  does not interfere with the seal of the facepiece"
+  ([1910.134(g)(1)(ii)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)).
+- This step down from the full face is a judgement, not a measurement. Nobody has sampled the air at the
+  doser. OSHA asks for "a reasonable estimate of employee exposures", and where none can be made, the
+  atmosphere is to be treated as IDLH, immediately dangerous to life or health ((d)(1)(iii)). Air sampling during dosing and during an
+  atomizer clean would settle both choices.
+
+## Before the respirator signs go up
 
 A posted rule makes respirators required, not voluntary. For anyone the university employs, required use
 under OSHA's respiratory protection standard brings a written program, a medical evaluation before the
 fit test or first use, a fit test before first use and at least yearly, and training
 ([1910.134](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134) (c)(1), (e)(1),
-(f)(2), (k)). A tight-fitting mask also needs a clean-shaven seal ((g)(1)(i)(A)). Neither repo records a
-fit test or medical evaluation. BYU Risk Management runs the university's program;
+(f)(2), (k)). A tight-fitting mask also needs a clean-shaven seal ((g)(1)(i)(A)). With two kinds of mask,
+each wearer is fit-tested on both: the half mask with the goggles on, and the full face quantitatively,
+since a full facepiece has to reach a fit factor of 500 and a qualitative test only shows 100 ((f)(6),
+(f)(7)). Glasses can't be worn under a full face, so anyone who needs them needs the mask's spectacle kit.
+Neither repo records a fit test or medical evaluation. BYU Risk Management runs the university's program;
 [`respiratory-protection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/respiratory-protection.md)
 on the vertical-lab branch (#453) covers what the program takes and what it costs.
 
@@ -137,7 +230,7 @@ Once that's settled, it can go in the IPA sign's note.
 ## Changing a sign or adding one
 
 Edit `SIGNS` in [`make_signs.py`](make_signs.py), then run it and commit what it rewrites (the PDFs and
-`previews/`):
+`previews/`). If you move or rename a sign, rerun the CB154 scripts too ([`cb154/`](cb154/README.md)):
 
 ```bash
 pip install reportlab pymupdf
@@ -149,5 +242,4 @@ sign), the instruction `text` and a `note`. The script sets the instruction in b
 fits between the header and the note, and centres it. ` / ` marks a line break, in the text and in the
 note. Leave the text's breaks out and the script picks the ones that allow the biggest type; check that
 it hasn't ended a line on a word like *IN* or *OR*. `--plain` leaves out the header and the note and
-prints black on white. `--no-border` drops the border. Any sign added after the third fills the blank
-half of page 2.
+prints black on white. `--no-border` drops the border. A fifth sign starts page 3.

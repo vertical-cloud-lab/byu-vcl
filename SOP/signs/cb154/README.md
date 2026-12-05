@@ -1,6 +1,6 @@
 # Where the signs go in CB154
 
-The three caution signs in [`SOP/signs/`](..), placed in CB154 on the room model from
+The four caution signs in [`SOP/signs/`](..), placed in CB154 on the room model from
 [PR #441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441) (issue #434), and the supplies each one
 needs beside it. The model's positions come from the two-phone walk of 30 November 2026, so the room may
 have changed since.
@@ -15,7 +15,7 @@ at `97a1dc3`, marked up by [`annotate_plan.py`](annotate_plan.py). Grid 1 m.*
 *[`views.jpg`](views.jpg), and each view on its own in [`views/`](views): the seven signs at true size (8.5 × 5.5 in)
 on the walls of PR #441's three.js model, rendered by [`render.mjs`](render.mjs) and labelled by
 [`compose_views.py`](compose_views.py). The boxes are placeholders for supplies, not products: blue for a glove
-dispenser, purple for sealed respirator storage, orange for the brush, IPA and wipes, and red for the self-closing
+dispenser, purple for sealed respirator and goggle storage, orange for the brush, IPA and wipes, and red for the self-closing
 can.*
 
 "Containment" is the atomizer enclosure in the top left of the plan: galvanized steel, 17 × 10.3 ft, with
@@ -35,14 +35,14 @@ doser. The strips move, so the door signs go on the steel beside each doorway, n
 | G2 | Gloves | Outside the sink door, on the steel panel between the doorway and the free corner | x 5.25, y 2.69 | the room |
 | I1 | IPA | Inside the island door, back to back with G1 | x 3.31, y 3.14 | into the enclosure |
 | I2 | IPA | Inside the sink door, back to back with G2 | x 5.20, y 2.69 | into the enclosure |
-| R1 | Respirator | On the powder cabinet's doors, where the jars are kept | x 0.54, y 1.28 | into the enclosure |
-| R2 | Respirator | On the steel behind the prep table, above the doser and balance, centred 64 in | x 2.71, y 3.14 | into the enclosure |
-| R3 | Respirator | On the block wall just left of the rePowder, where the chamber is opened and powder collected | x 2.60, y 0.00 | into the enclosure |
+| R1 | Respirator and goggles | On the powder cabinet's doors, where the jars are kept | x 0.54, y 1.28 | into the enclosure |
+| R2 | Respirator and goggles | On the steel behind the prep table, above the doser and balance, centred 64 in | x 2.71, y 3.14 | into the enclosure |
+| R3 | Full-face respirator | On the block wall just left of the rePowder, where the chamber is opened and powder collected | x 2.60, y 0.00 | into the enclosure |
 
 Plan positions are PR #441's: x from the page-left wall, y down from the page-top wall.
 
-**Printing seven.** [`safety-signs-letter.pdf`](../safety-signs-letter.pdf) printed twice gives two of each
-sign. Print its page 2 once more for the third respirator sign.
+**Printing seven.** Print [`safety-signs-letter.pdf`](../safety-signs-letter.pdf) twice. That gives two of
+each sign, and one full-face sign is spare.
 
 **Mounting.** The doors' signs and R2 go on galvanized steel, so magnetic sign pockets or magnet strips on
 the back of the laminate hold them and let them move. R1 goes on the cabinet's steel doors the same way.
@@ -57,8 +57,9 @@ R3 is on painted block, so it needs removable mounting tape.
   - So the gloves sign is on the outside of each doorway, where you decide to go in, with gloves under it.
   - The IPA sign is on the inside, where a tool is about to leave, with the brush, the IPA and the wipes
     under it.
-  - The respirator signs are where powder is opened and moved: the jars' cabinet, the doser and balance,
-    and the atomizer's chamber.
+  - The respirator signs are where powder is opened and moved. The respirator-and-goggles sign is on the
+    jars' cabinet and over the doser and balance. The full-face sign is beside the atomizer's chamber.
+    [Full face or half mask](../README.md#full-face-or-half-mask) has the reasons for the split.
 - **Both doors get the pair.** People use both, so a sign at only one of them is skipped half the time.
   Putting G and I back to back on the same panel keeps them to one spot per door.
 - **Not more than seven.** Every extra sign makes the rest easier to ignore (Wogalter et al. 2002), so
@@ -79,7 +80,7 @@ answer.
    under G2. Brackets for glove boxes, a coat hook and an IPA-bottle holder were designed to print in
    [DAL#231](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/231#issuecomment-6531430553), but
    "Nothing has been printed". Ronnie also asked for longer gloves, since wrists were exposed (DAL#267).
-2. **Move the respirators out too, one sealed and labelled per person.** A respirator lies on the same desk,
+2. **Move the respirators out too, one sealed and labelled per person, with goggles.** A respirator lies on the same desk,
    beside a bag of powder (`t0329_B`). OSHA wants respirators "stored to protect them from damage,
    contamination, dust" ([1910.134(h)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)),
    and a mask kept in the enclosure is dusty inside before anyone puts it on. Keep them in a closed box
@@ -87,9 +88,11 @@ answer.
    DAL#267). The lab has two full-face P3 masks from AMAZEMET
    ([DAL#309](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/309#issuecomment-7327205786))
    and 3M half masks with 2291 P100 filters, the first kept in its resealable bag
-   ([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3930191927)). Nothing on
-   record shows a fit test or medical clearance for anyone. That has to come first: see the signs README's
-   [Before the respirator sign goes up](../README.md#before-the-respirator-sign-goes-up).
+   ([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3930191927)). The half masks
+   need close-fitting goggles beside them, since the respirator-and-goggles sign allows a half mask only
+   with goggles. Two full-face masks cover two people at the atomizer; anyone else who opens it or cleans it
+   needs their own. Nothing on record shows a fit test or medical clearance for anyone. That has to come first: see the signs README's
+   [Before the respirator signs go up](../README.md#before-the-respirator-signs-go-up).
 3. **Coat hooks and a lidded bin inside each door, under I1 and I2, with the IPA station.** Hooks and a
    glove bin inside the strips are on the punch list, and #32 proposed the way out: "Close containers → coat
    off → gloves off → tacky mat → wash hands"
