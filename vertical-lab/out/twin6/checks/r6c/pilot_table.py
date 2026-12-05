@@ -109,7 +109,7 @@ def main():
             ok = []
             for k in CAMPS:
                 c = at.get("campaigns", {}).get(k) or {}
-                ok.append(abs(c.get("best_new", -1) - o2["campaigns"][k]["best_new"]) < 1e-9)
+                ok.append(abs(c.get("best_new", -1) - o2["campaigns"][k]["best_new"]) < 6e-5)
                 ok.append(c.get("n_new_alloys") == o2["campaigns"][k]["n_new_alloys"])
                 sp = o2["spend"]["campaigns"][k]
                 ok.append(all(abs((c.get("spend") or {}).get(cat, 0.0) - v) < 0.02 for cat, v in sp.items()))

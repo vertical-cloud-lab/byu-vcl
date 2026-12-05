@@ -1,0 +1,239 @@
+{
+ "what": "Round 6c's compute budget: what each piece of the grid costs, and what each cut saves.",
+ "made_by": "python out/twin6/checks/r6c/budget.py",
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "plan_hours": 5.2,
+ "options": {
+  "arms (5 years)": {
+   "groups": [
+    "arms"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 1463.3,
+   "cpu_hours_high": 1662.0,
+   "longest_run_h": 46.1,
+   "jobs": 8,
+   "expected": {
+    "9V45": {
+     "waves": 9,
+     "wall_h": 48.3,
+     "runner_h": 386.4
+    },
+    "7763": {
+     "waves": 19,
+     "wall_h": 101.46,
+     "runner_h": 811.7
+    }
+   }
+  },
+  "decade: the cheap arms": {
+   "groups": [
+    "decade"
+   ],
+   "n_runs": 48,
+   "cpu_hours": 102.1,
+   "cpu_hours_high": 102.1,
+   "longest_run_h": 2.6,
+   "jobs": 12,
+   "expected": {
+    "9V45": {
+     "waves": 1,
+     "wall_h": 2.86,
+     "runner_h": 34.4
+    },
+    "7763": {
+     "waves": 2,
+     "wall_h": 5.99,
+     "runner_h": 71.9
+    }
+   }
+  },
+  "decade: automated pKGFN": {
+   "groups": [
+    "decade_pkgfn3"
+   ],
+   "n_runs": 12,
+   "cpu_hours": 1296.4,
+   "cpu_hours_high": 1543.8,
+   "longest_run_h": 108.0,
+   "jobs": 3,
+   "expected": {
+    "9V45": {
+     "waves": 21,
+     "wall_h": 113.29,
+     "runner_h": 340.9
+    },
+    "7763": {
+     "waves": 44,
+     "wall_h": 237.88,
+     "runner_h": 715.8
+    }
+   }
+  },
+  "decade: automated BOFN": {
+   "groups": [
+    "decade_bofn3"
+   ],
+   "n_runs": 12,
+   "cpu_hours": 1224.8,
+   "cpu_hours_high": 1374.8,
+   "longest_run_h": 102.1,
+   "jobs": 3,
+   "expected": {
+    "9V45": {
+     "waves": 20,
+     "wall_h": 107.06,
+     "runner_h": 322.1
+    },
+    "7763": {
+     "waves": 42,
+     "wall_h": 224.83,
+     "runner_h": 676.5
+    }
+   }
+  },
+  "tiers 2-5 (two years)": {
+   "groups": [
+    "plans",
+    "hpc",
+    "pre60",
+    "noused",
+    "crucibles_late",
+    "atom",
+    "dec_none",
+    "dec_slow",
+    "hpc256"
+   ],
+   "n_runs": 960,
+   "cpu_hours": 2662.7,
+   "cpu_hours_high": 2662.7,
+   "longest_run_h": 9.9,
+   "jobs": 33,
+   "expected": {
+    "9V45": {
+     "waves": 4,
+     "wall_h": 42.38,
+     "runner_h": 699.3
+    },
+    "7763": {
+     "waves": 9,
+     "wall_h": 89.31,
+     "runner_h": 1473.5
+    }
+   }
+  },
+  "tier 2 (two years)": {
+   "groups": [
+    "plans",
+    "hpc",
+    "pre60"
+   ],
+   "n_runs": 480,
+   "cpu_hours": 955.2,
+   "cpu_hours_high": 955.2,
+   "longest_run_h": 8.9,
+   "jobs": 20,
+   "expected": {
+    "9V45": {
+     "waves": 3,
+     "wall_h": 13.4,
+     "runner_h": 266.6
+    },
+    "7763": {
+     "waves": 6,
+     "wall_h": 28.07,
+     "runner_h": 557.4
+    }
+   }
+  },
+  "tier 3 (two years)": {
+   "groups": [
+    "noused",
+    "crucibles_late"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 441.4,
+   "cpu_hours_high": 441.4,
+   "longest_run_h": 8.9,
+   "jobs": 16,
+   "expected": {
+    "9V45": {
+     "waves": 2,
+     "wall_h": 9.35,
+     "runner_h": 149.6
+    },
+    "7763": {
+     "waves": 4,
+     "wall_h": 19.59,
+     "runner_h": 313.4
+    }
+   }
+  },
+  "tier 4 (two years)": {
+   "groups": [
+    "atom",
+    "dec_none",
+    "dec_slow"
+   ],
+   "n_runs": 288,
+   "cpu_hours": 925.7,
+   "cpu_hours_high": 925.7,
+   "longest_run_h": 8.9,
+   "jobs": 18,
+   "expected": {
+    "9V45": {
+     "waves": 3,
+     "wall_h": 14.18,
+     "runner_h": 255.3
+    },
+    "7763": {
+     "waves": 6,
+     "wall_h": 29.71,
+     "runner_h": 534.8
+    }
+   }
+  },
+  "tier 5 (two years)": {
+   "groups": [
+    "hpc256"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 340.3,
+   "cpu_hours_high": 340.3,
+   "longest_run_h": 9.9,
+   "jobs": 9,
+   "expected": {
+    "9V45": {
+     "waves": 2,
+     "wall_h": 10.36,
+     "runner_h": 93.3
+    },
+    "7763": {
+     "waves": 4,
+     "wall_h": 21.71,
+     "runner_h": 195.6
+    }
+   }
+  },
+  "tiers 2-5 at five years (not in the grid)": {
+   "groups": [
+    "plans",
+    "hpc",
+    "pre60",
+    "noused",
+    "crucibles_late",
+    "atom",
+    "dec_none",
+    "dec_slow",
+    "hpc256"
+   ],
+   "n_runs": 960,
+   "cpu_hours": 18355.2,
+   "cpu_hours_high": 20938.8,
+   "longest_run_h": 47.1
+  }
+ }
+}

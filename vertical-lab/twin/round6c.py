@@ -861,10 +861,30 @@ def spend_as_of(tw, day: float) -> dict:
         tw.h, tw._spend_ev = h0, ev0
 
 
+def known_h(x: dict) -> float:
+    """When the lab knew a result: its release from a person's review or meeting window (``t_seen_h``, round 5's
+    decision windows), else its own time. A demonstration keeps its measurement time (``t_h``) when it was held, so
+    a run that ends while a result is held never counts it, and a readout of a longer run mustn't either."""
+    return float(x.get("t_seen_h", x["t_h"]))
+
+
+def at_day(out: dict, day: float) -> dict:
+    """Each campaign's best new alloy and new alloys tested as a run that ended on ``day`` reports them (what was
+    known by then: ``known_h``)."""
+    res = {}
+    for k, cr in out["campaigns"].items():
+        new = [x for x in cr.get("demonstrated", []) if not x.get("ref") and known_h(x) <= day * H + 1e-6]
+        res[k] = dict(best_new=round(max([x["u"] for x in new] or [0.0]), 4), n_new_alloys=len({x["design"]
+                                                                                                for x in new}))
+    return res
+
+
 def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
-    """The run read at two, three, five and ten years (those within its horizon): each campaign's best new alloy,
-    new alloys tested, its money and the lab's by category, metal waits and stock; and, for the decade question, the
-    first day its best new alloy was within 5, 2 and 1 % of the oracle's best."""
+    """The run read at two, three, five and ten years (those within its horizon), each exactly as a run that ended
+    that day reports it: each campaign's best new alloy and new alloys tested (what was known by then, ``at_day``),
+    its money and the lab's by category (``spend_as_of``) and its metal waits; and, for the decade question, the first
+    day its best new alloy was within 5, 2 and 1 % of the oracle's best (on the curve's days, the measurement times,
+    as round 6's targets are)."""
     if oracle is None:
         import json
         from twin import bench2 as B2
@@ -880,13 +900,11 @@ def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
     for D in res["days"]:
         at = spend_as_of(tw, D)
         row = dict(lab={kk: round(v, 2) for kk, v in at["lab"].items()}, campaigns={})
+        known = at_day(out, D)
         for k, cr in out["campaigns"].items():
-            curve = cr.get("curve_new") or []
-            best = max([b for d, _, b in curve if d <= D] or [0.0])
-            new = {x["design"] for x in cr.get("demonstrated", []) if not x.get("ref") and x["t_h"] <= D * H}
             c = c_by[k]
             w = c.metal_waits(D * H) if hasattr(c, "metal_waits") else {}
-            row["campaigns"][k] = dict(best_new=round(best, 4), n_new_alloys=len(new),
+            row["campaigns"][k] = dict(best_new=known[k]["best_new"], n_new_alloys=known[k]["n_new_alloys"],
                                        spend={kk: round(v, 2) for kk, v in at["campaigns"][k].items()},
                                        metal_wait_days=w.get("metal_wait_days"), other_wait_days=w.get("other_wait_days"))
         res["at"][str(D)] = row

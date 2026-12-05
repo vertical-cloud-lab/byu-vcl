@@ -191,10 +191,10 @@ def test_prefix_identity(prefix_runs):
     r1 = [r for r in l1["results"] if r["t_h"] <= D * H]
     r2 = [r for r in l2["results"] if r["t_h"] <= D * H]
     assert r1 == r2
-    for k in o1["campaigns"]:
-        c1 = o1["campaigns"][k]["curve_new"]
-        c2 = [x for x in o2["campaigns"][k]["curve_new"] if x[0] <= D]
-        assert c1 == c2
+    for k in o1["campaigns"]:                           # what a run that ended on day D knew
+        assert R6C.at_day(o2, D)[k] == dict(best_new=round(o1["campaigns"][k]["best_new"], 4),
+                                            n_new_alloys=o1["campaigns"][k]["n_new_alloys"])
+        assert R6C.at_day(o1, D)[k]["n_new_alloys"] == o1["campaigns"][k]["n_new_alloys"]
     assert t1.spend_at(D * H) == R6C.spend_as_of(t2, D)       # the longer run's money as of the shorter's end
     assert R6C.spend_as_of(t1, D) == t1.spend_at(D * H)
     s1, s2 = t1.fac4.sched, t2.fac4.sched
