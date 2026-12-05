@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Rebuild vcl/stirrer-approach-1 from the patch series next to this script,
-# check it against the tested tree, and push it to vertical-cloud-lab/CubOS:
-# open a draft PR into that fork's main or, once the PR exists, fast-forward
-# its branch and refresh its description. See README.md in this directory.
+# check it against the tested tree, and push it to vertical-cloud-lab/CubOS.
+# Then either print a link that opens the draft PR into the fork's main (deploy
+# key runs) or open it / refresh its description with gh (your own login).
+# See README.md in this directory.
 #
 #   bash cubos/fork/stirrer-approach-1/open_pr.sh --dry-run   # build and verify only
-#   bash cubos/fork/stirrer-approach-1/open_pr.sh             # build, verify, push, open or update the PR
+#   bash cubos/fork/stirrer-approach-1/open_pr.sh             # build, verify, push, then PR link or gh
 #
 # vertical-cloud-lab/CubOS#1 was opened from patches 0001-0002 (head 12ece77)
 # on 2026-12-05. The later patches follow Alex's answers of 2026-12-01. The
@@ -17,14 +18,19 @@
 #
 # The series is built on upstream main 6e5cffe (2026-11-22). If the fork's
 # main doesn't contain the base, the script fast-forwards it to upstream main
-# first (`gh repo sync`, which is what GitHub's "Sync fork" button does and
-# which refuses anything but a fast-forward). It stops instead if the fork's
-# main has commits of its own. Pass --no-sync to stop rather than sync.
+# first, with a plain push of upstream main (what GitHub's "Sync fork" button
+# does; the fork's main also has a ruleset that refuses anything but a
+# fast-forward). It stops instead if the fork's main has commits of its own.
+# Pass --no-sync to stop rather than sync.
 #
-# Credentials: if CUBOS_FORK_PAT is set it is used for the push, the sync and
-# gh, through a one-shot credential helper, so it never appears in argv, a
-# remote URL or .git/config. Otherwise your own git credentials and gh login
-# are used. Never echo the token.
+# Credentials:
+# - In @claude runs, CUBOS_FORK_DEPLOY_KEY (an SSH deploy key with write access
+#   to vertical-cloud-lab/CubOS only) is written to a 0600 file in the temp dir
+#   and used for the pushes. It can't call the API, so the script doesn't open
+#   or edit the PR: it prints a compare link a person clicks, and the PR opens
+#   under their name. Never echo the key.
+# - Without it, your own git credentials and gh login are used, and the script
+#   opens the PR or refreshes its description itself.
 set -euo pipefail
 
 UPSTREAM=Ursa-Laboratories/CubOS
@@ -72,12 +78,13 @@ if (( dry_run )); then
   exit 0
 fi
 
-push_args=()
-if [[ -n "${CUBOS_FORK_PAT:-}" ]]; then
-  # The helper string is single-quoted, so the token is expanded only inside
-  # git's helper subprocess, from the environment.
-  push_args=(-c credential.helper= -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$CUBOS_FORK_PAT"; }; f')
-  export GH_TOKEN="$CUBOS_FORK_PAT"
+fork_push="https://github.com/$FORK.git"
+use_gh=1
+if [[ -n "${CUBOS_FORK_DEPLOY_KEY:-}" ]]; then
+  (umask 077 && printf '%s\n' "$CUBOS_FORK_DEPLOY_KEY" > "$work/deploy_key")
+  export GIT_SSH_COMMAND="ssh -i $work/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$work/known_hosts"
+  fork_push="git@github.com:$FORK.git"
+  use_gh=0
 fi
 
 # Does the fork's main already contain the base? If it is merely behind
@@ -94,7 +101,7 @@ if ! git merge-base --is-ancestor "$BASE_COMMIT" fork/main; then
     exit 1
   fi
   echo "Fast-forwarding $FORK main $(git rev-parse --short fork/main) -> upstream main $(git rev-parse --short upstream/main)."
-  gh repo sync "$FORK" --source "$UPSTREAM" --branch main
+  git push "$fork_push" "refs/remotes/upstream/main:refs/heads/main"
 fi
 
 # The PR branch only ever moves forward: no force, and stop if it has commits
@@ -111,10 +118,34 @@ else
     fi
     echo "Fast-forwarding $FORK $BRANCH ${remote_head:0:7} -> ${head:0:7}."
   fi
-  git "${push_args[@]}" push "https://github.com/$FORK.git" "HEAD:refs/heads/$BRANCH"
+  git push "$fork_push" "HEAD:refs/heads/$BRANCH"
 fi
 
-existing="$(gh pr list --repo "$FORK" --head "$BRANCH" --state all --json url,state --jq '.[0] // empty | "\(.url) \(.state)"')"
+# The fork is public, so finding the PR needs no credentials.
+existing="$(curl -fsS -H 'Accept: application/vnd.github+json' \
+  "https://api.github.com/repos/$FORK/pulls?head=${FORK%%/*}:$BRANCH&state=all" |
+  python3 -c 'import json,sys; p=json.load(sys.stdin); print(p[0]["html_url"] + " " + p[0]["state"].upper() if p else "")')"
+
+if (( ! use_gh )); then
+  if [[ -n "$existing" ]]; then
+    echo "PR: ${existing% *} (${existing##* }). The branch is pushed; a deploy key can't edit the description, so paste PR_BODY.md by hand if it changed."
+  else
+    link="$(python3 - "$FORK" "$BRANCH" "$TITLE" "$here/PR_BODY.md" <<'PY'
+import sys
+from urllib.parse import quote
+fork, branch, title, body_path = sys.argv[1:]
+base = f"https://github.com/{fork}/compare/main...{quote(branch, safe='/')}?expand=1&title={quote(title)}"
+body = open(body_path, encoding="utf-8").read()
+with_body = f"{base}&body={quote(body)}"
+print(with_body if len(with_body) <= 7000 else base)
+PY
+)"
+    echo "Open the draft PR (title prefilled; if the body is empty, paste PR_BODY.md and choose \"Create draft pull request\"):"
+    echo "$link"
+  fi
+  exit 0
+fi
+
 if [[ -z "$existing" ]]; then
   gh pr create --repo "$FORK" --base main --head "$BRANCH" --draft \
     --title "$TITLE" --body-file "$here/PR_BODY.md"

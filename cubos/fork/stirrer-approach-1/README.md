@@ -4,8 +4,8 @@ The stir module's first CubOS PR, [vertical-cloud-lab/CubOS#1](https://github.co
 opened (draft) by @sgbaird on 2026-12-05 from patches 0001–0002 here, head `12ece77`. Patches
 0003–0005 follow @alexc2684's answers of 2026-12-01
 ([#133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-7297530211)), and
-0006 adds the tests that CubOS's diff-coverage gate needs. They aren't on the PR yet, because no
-token that can write to the fork reaches `@claude` runs. See [To update the PR](#to-update-the-pr).
+0006 adds the tests that CubOS's diff-coverage gate needs. They aren't on the PR yet. See
+[To update the PR](#to-update-the-pr).
 
 | file | what it is |
 |---|---|
@@ -97,17 +97,16 @@ firmware.
 
 ## To update the PR
 
-Someone has to give the session a way to write to the fork, as before. Either:
+Either:
 
-1. **Pass a fork token to Claude.** Add one line to the `env:` block of
-   `.github/workflows/claude.yml` (the Claude App can't edit workflows):
-   ```yaml
-         CUBOS_FORK_PAT: ${{ secrets.CUBOS_FORK_PAT }}
-   ```
-   Make it a fine-grained PAT with access to `vertical-cloud-lab/CubOS` only: Contents
-   read/write and Pull requests read/write. Then comment
-   `@claude run cubos/fork/stirrer-approach-1/open_pr.sh`.
-2. **Or run it yourself**, with your own `git` and `gh` logins, as you did to open the PR:
+1. **From an `@claude` run** in byu-vcl or digital-alloy-lab, once that repo's `claude.yml` passes
+   `CUBOS_FORK_DEPLOY_KEY` (byu-vcl [PR 508](https://github.com/vertical-cloud-lab/byu-vcl/pull/508)):
+   comment `@claude run cubos/fork/stirrer-approach-1/open_pr.sh`. The key is an SSH deploy key
+   with write access to `vertical-cloud-lab/CubOS` and nothing else, so the run can push the
+   branch but can't touch the PR itself. It doesn't refresh the description, and if no PR
+   exists it prints a compare link that opens one under the name of whoever clicks it.
+2. **Or run it yourself**, with your own `git` and `gh` logins, which also refreshes the
+   description (on Windows, add `-c core.autocrlf=false` to the clone, or `git am` fails):
    ```bash
    git clone -q --depth 1 --filter=blob:none --sparse -b claude/issue-133-20261116-2143 https://github.com/vertical-cloud-lab/byu-vcl.git vcl-stirrer-pr
    cd vcl-stirrer-pr && git sparse-checkout set cubos/fork/stirrer-approach-1 && bash cubos/fork/stirrer-approach-1/open_pr.sh
@@ -115,8 +114,8 @@ Someone has to give the session a way to write to the fork, as before. Either:
 
 The script rebuilds all the patches on `6e5cffe`, refuses any tree but the tested one, and then
 pushes to `vcl/stirrer-approach-1` **only as a fast-forward** from `12ece77`. If the branch has
-commits the series doesn't (a fixup pushed during review, say), it stops without pushing. It
-then replaces the PR description with `PR_BODY.md`, keeping the footer added below its last line
-when the PR was opened. Nothing is force-pushed. `--dry-run` stops after the build check.
+commits the series doesn't (a fixup pushed during review, say), it stops without pushing. With
+your `gh` login it then replaces the PR description with `PR_BODY.md`, keeping the footer added
+below its last line when the PR was opened. Nothing is force-pushed. `--dry-run` stops after the build check.
 
 Once the PR has these commits, the fork branch is the source of truth, and this directory can go.
