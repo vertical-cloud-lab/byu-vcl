@@ -346,8 +346,9 @@ from a run's link, and Claude wrote its text. Comments that Sterling's own Claud
 under his name (they end "Written by Claude Code from Sterling's prompt") are his and are kept.
 <code>fetch.py</code> warns about any newer thread that names #303 or #318 in its title.</li>
 <li><b>Which reply.</b> A run posts its tracking comment within seconds of the prompt, so the reply is the next
-comment by <code>claude[bot]</code> in the same thread, within five minutes. Two prompts written one second apart on 20 Nov
-(entries for the retried safety and naming runs) got their replies in the other order; those two are paired by hand.
+comment by <code>claude[bot]</code> in the same thread, within five minutes. Five are paired by hand: two pairs of retries
+written a second or two apart, on 20 and 25 November, got their replies in the other order, and the first planning ping of
+5 December was cancelled after a minute and then edited into a note.
 For the <code>@claude-super</code> prompt, the hand-offs are the pings <code>vcl-bot</code> posted, each paired with its own reply.</li>
 <li><b>What it produced.</b> Taken from each reply: its first heading, how it ended (with the job run's own
 start and end), the videos it links that are on the lab's channel (checked with YouTube's oEmbed), the PRs and
