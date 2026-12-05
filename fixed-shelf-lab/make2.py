@@ -47,11 +47,11 @@ EDIT = [
     ("c_campaign", "chart", "campaign", 0.0, 0.0),
     ("versus", "3d", "versus", 0.0, 16.0),
     ("c_verdict", "chart", "verdict", 0.0, 0.0),
-    ("outro", "3d", "outro", 0.0, 7.0),
+    ("outro2", "3d", "outro2", 0.0, 7.0),
 ]
 INTO = {"s_height": "fadeblack", "c_price": "fadeblack", "versus": "fadeblack"}
 MUSIC_CUES = [("title2", "intro"), ("r_system", "build"), ("s_height", "break"), ("s_retrieve", "main2"),
-              ("c_price", "main"), ("versus", "lift"), ("outro", "outro")]
+              ("c_price", "main"), ("versus", "lift"), ("outro2", "outro")]
 
 
 def env():
@@ -177,6 +177,37 @@ def join():
     print(f"video {dur:.2f} s; segment starts: {starts}")
 
 
+def seg_starts():
+    starts, t, ends = {}, 0.0, {}
+    for sid, kind, shot, a, n in segments():
+        starts[sid] = round(t, 4)
+        ends[sid] = round(t + n / FPS - XF, 4)
+        t += n / FPS - XF
+    return starts, ends
+
+
+def check():
+    """Speak the narration (cached) and list every line's place: overlaps and lines that run past their segment."""
+    e = env()
+    e["FSL_NARRATION"] = os.path.join(HERE, "narration2.json")
+    subprocess.run([sys.executable, os.path.join(HERE, "audio.py"), "tts"], check=True, env=e)
+    starts, ends = seg_starts()
+    lines = json.load(open(f"{WORK}/durations.json"))
+    placed = sorted((starts[ln["shot"]] + ln["at"], starts[ln["shot"]] + ln["at"] + ln["dur"], ln) for ln in lines)
+    bad = 0
+    for i, (a, b, ln) in enumerate(placed):
+        nxt = placed[i + 1][0] if i + 1 < len(placed) else 1e9
+        flags = []
+        if b + 0.15 > nxt:
+            flags.append(f"OVERLAPS next by {b + 0.15 - nxt:.2f}s")
+        if b > ends[ln["shot"]] + 0.6:
+            flags.append(f"runs {b - ends[ln['shot']]:.2f}s past {ln['shot']}")
+        bad += bool(flags)
+        print(f"{a:7.2f}-{b:7.2f} {ln['shot']:11s} {ln['dur']:5.2f}s {' '.join(flags):28s} {ln['text'][:60]}")
+    print(f"{bad} problem lines")
+    return bad
+
+
 def audio():
     e = env()
     e["FSL_NARRATION"] = os.path.join(HERE, "narration2.json")
@@ -217,6 +248,8 @@ if __name__ == "__main__":
         join()
         audio()
         mux()
+    elif cmd == "check":
+        check()
     elif cmd == "list":
         tot = 0.0
         for sid, kind, shot, a, n in segments():

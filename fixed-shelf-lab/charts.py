@@ -21,6 +21,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["text.parse_math"] = False                # dollar amounts are text, not maths
 import matplotlib.pyplot as plt                        # noqa: E402
 from matplotlib import font_manager                     # noqa: E402
 from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
@@ -108,7 +109,7 @@ def legend_row(fig, items, x, y, a=1.0):
         fig.patches.append(FancyBboxPatch((x, y), 0.014, 0.022, boxstyle="round,pad=0,rounding_size=0.003",
                                           transform=fig.transFigure, facecolor=col, edgecolor="none", alpha=a))
         txt = fig.text(x + 0.019, y + 0.011, lab, fontsize=16, color=INK, va="center", alpha=a)
-        x += 0.03 + 0.0074 * len(lab)
+        x += 0.03 + 0.0064 * len(lab)
 
 
 # ---------------------------------------------------------------- 1 price
@@ -141,7 +142,7 @@ class Price(Chart):
             keys = [k for k in keys if k in self.d["layouts"]]
             if not keys:
                 continue
-            ax = fig.add_axes([0.13 + gi * 0.465, 0.12, 0.33, 0.58])
+            ax = fig.add_axes([0.13 + gi * 0.465, 0.255, 0.33, 0.45])
             vals = [self.parts(k) for k in keys]
             xmax = max(v[4] for v in vals) * 1.08
             t0 = 1.2 + gi * 5.6
@@ -185,17 +186,20 @@ class Price(Chart):
                 return L[k]["ten_year"]["mid"]
             lines = []
             if "A" in L and "VLM" in L:
-                lines.append(f"One lab: A costs {money(mid('A') - mid('VLM'))} more than the VLM over ten years, "
+                lines.append(f"One lab: A costs {money(mid('A') - mid('VLM'))} more than the VLM lab over ten years, "
                              f"B {money(mid('B') - mid('VLM'))} more (mid).")
             if "B3" in L and "VLMx4" in L:
                 dlt = mid("B3") - mid("VLMx4")
                 word = "less" if dlt < 0 else "more"
                 lines.append(f"Four labs: B3 is {money(abs(dlt))} {word} than eight Shuttles, inside a spread of "
                              f"{money(L['B3']['ten_year']['low'])}-{money(L['B3']['ten_year']['high'])}.")
-            for i, ln in enumerate(lines):
-                fig.text(0.045, 0.07 - 0.0 * i + (len(lines) - 1 - i) * 0.0, "", alpha=a)
-            box = fig.text(0.5, 0.045, "   ".join(lines), ha="center", fontsize=17, color="#ffffff", alpha=a,
-                           bbox=dict(boxstyle="round,pad=0.6", facecolor="#1e2530", edgecolor="none", alpha=0.88 * a))
+            st = L.get("A", {}).get("yearly_staff_not_in_totals")
+            if st:
+                lines.append(f"Not counted: the safety staff time, {money(st['low'])}-{money(st['high'])} a year "
+                             f"for A, mostly a second person on the floor whenever someone is raised.")
+            fig.text(0.5, 0.035, "\n".join(lines), ha="center", va="bottom", fontsize=16, color="#ffffff",
+                     alpha=a, linespacing=1.5, parse_math=False,
+                     bbox=dict(boxstyle="round,pad=0.6", facecolor="#1e2530", edgecolor="none", alpha=0.9 * a))
 
 
 # ---------------------------------------------------------------- 2 installation complexity

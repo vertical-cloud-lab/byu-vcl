@@ -25,7 +25,7 @@ import geom as G
 import layouts as LY
 import overlay as O
 import world as W
-from film import fade, seg, track, cam_spline, title_item, draw_overlays, Shot, Gantry, build_A
+from film import fade, seg, track, clamp, cam_spline, title_item, draw_overlays, Shot, Gantry, build_A
 from geom import T, Rz, Asm
 
 HERE = Path(__file__).resolve().parent
@@ -44,11 +44,11 @@ NUM = _json("safety/numbers.json", {})
 
 
 def num(key, default):
-    """A headline number from the safety review (safety/numbers.json): {key: {"value": v, ...}} or {key: v}."""
-    v = NUM.get(key, default)
-    if isinstance(v, dict):
-        v = v.get("value", default)
-    return v
+    """A headline number from the safety review (safety/numbers.json: {"numbers": [{"key", "value", ...}]})."""
+    for row in NUM.get("numbers", []):
+        if row.get("key") == key and row.get("value") is not None:
+            return row["value"]
+    return default
 
 
 # ---------------------------------------------------------------- scene helpers
@@ -199,6 +199,8 @@ def lineman_card(P, a, items_left, items_right):
         P.d.ellipse((x0 + w / 2 + 20 * s, ty + i * 34 * s + 7 * s, x0 + w / 2 + 34 * s, ty + i * 34 * s + 21 * s),
                     fill=O._rgba(O.RED, a))
         P.text((x0 + w / 2 + 44 * s, ty + i * 34 * s), txt, 21, "Regular", O.INK, a)
+    P.text((x0 + 36 * s, y0 + h - 44 * s), "Line-work rules (OSHA 1910.269) don't cover lab gear; what carries over is the "
+           "height and the rescue.", 17, "Regular", O.SUB, a)
 
 
 def timer_badge(P, txt, a, color=(30, 36, 46)):
@@ -255,7 +257,7 @@ class Height(Shot):
         self.zone = F.zone_box(st)
         Mp = pallet_M(LIVE)
         # the limited approach boundary round the pallet's exposed parts (its instruments and its power box)
-        lab = float(num("nfpa70e_limited_approach_m", 1.07))
+        lab = float(num("nfpa70e_limited_approach_fixed_parts_m", 1.0))
         p0 = (Mp @ np.array([0.0, 0.0, 0.0, 1]))[:3]
         p1 = (Mp @ np.array([G.PALLET, G.PALLET, 0.70, 1]))[:3]
         lo, hi = np.minimum(p0, p1), np.maximum(p0, p1)
@@ -263,8 +265,9 @@ class Height(Shot):
         self.zone_live = W.Dyn(st, shell_asm("zone_orange", "edge_orange", lo[0] - 0.05, hi[0] + 0.05,
                                              lo[1] - lab, hi[1] - 0.2, lo[2] + 0.02, hi[2] + 0.35), visible=False)
         self.live_pt = (Mp @ np.array([0.30, 0.10, 0.45, 1]))[:3]
-        self.v_low = float(num("sp1500_lowering_speed_m_s", 0.0) or 0.0)
-        self.t_down = float(num("descent_time_top_s", 0.0) or 0.0)
+        # Crown's standard lowering: the mast's full 10.36 m in about 25 s (safety/numbers.json); here from H_TOP
+        self.v_low = float(num("platform_top_m", 10.363)) / float(num("descent_time_top_standard_s", 24.8))
+        self.t_down = H_TOP / self.v_low
 
     def frame(self, st, t):
         th_n = math.pi / 2
@@ -301,17 +304,17 @@ class Height(Shot):
                  self.lab(st, self.live_pt, "Mains power at arm's length", t, 9.5, 14.0, dx=160, dy=-90,
                           color=O.RED, sub="120/208 V instruments, live while you work"),
                  self.lab(st, (self.zone_live.M @ np.array([0, 0, 0, 1]))[:3] * 0 + top + np.array([1.2, -1.0, 0.6]),
-                          f"NFPA 70E limited approach: {self.lab_m:.2f} m", t, 10.0, 14.0, dx=150, dy=60,
-                          color=O.ORANGE, sub="unqualified people stay outside it"),
-                 ("fn", lambda P: lineman_card(P, fade(t, 13.8, 21.0, 0.5),
-                                               ["Insulated, tested boom and bucket",
-                                                "Minimum approach distances",
-                                                "Lines de-energized or covered",
-                                                "A second trained person for rescue"],
-                                               ["Steel platform, not insulated",
-                                                "Live equipment inside reach",
-                                                "Lockout point up on the pallet",
-                                                "Rescue needs the truck itself"]))]
+                          f"NFPA 70E limited approach: {self.lab_m:.1f} m", t, 10.0, 14.0, dx=150, dy=60,
+                          color=O.ORANGE, sub="once a cover is off: unqualified people stay outside"),
+                 ("fn", lambda P: lineman_card(P, fade(t, 14.0, 22.4, 0.5),
+                                               ["Insulated, tested bucket truck",
+                                                "A second trained person below",
+                                                "Rescue drilled, first aid in 4 min",
+                                                "Lines de-energized or covered"],
+                                               ["A picking truck, not a work platform",
+                                                "Live 120/208 V gear within reach",
+                                                "Its power box out of reach (1.2 m)",
+                                                "Truck fails: a hand valve below"]))]
         if t >= 21.5:
             left = max(0.0, t_down * (1 - u))
             items.append(("fn", lambda P: timer_badge(P, f"Down to the floor: {t_down - left:4.1f} / {t_down:.0f} s",
@@ -319,7 +322,9 @@ class Height(Shot):
             if k > 1.01:
                 items.append(("badge", f"{k:.1f}× speed", fade(t, 21.6, self.dur + 1, 0.3), 0))
             items.append(("caption", "In a fire or a fall, the way out is the platform's own lowering speed",
-                          fade(t, 22.0, self.dur + 1, 0.4)))
+                          fade(t, 22.0, 25.9, 0.4)))
+            items.append(("caption", "If the truck fails, someone below opens a manual valve: Crown doesn't publish its speed",
+                          fade(t, 26.1, self.dur + 1, 0.4)))
         return items
 
 
@@ -548,7 +553,36 @@ class Versus(Shot):
                          dx=-160, dy=-90, color=O.ORANGE)]
 
 
-SHOTS2 = [Title2(), Height(), Powder(), Robots(), Retrieve(), FloorFix(), Versus()]
+class Outro2(F.Outro):
+    name, dur = "outro2", 7.0
+
+    def frame(self, st, t):
+        self.g[0].set(F.zb_for(4), 4.0)
+        self.g[1].set(G.PARK_Z, 2.0)
+        pos, foc, ang = cam_spline([(0, (-6.0, -21.0, 4.0), (9.0, 0.0, 6.0), 44),
+                                    (self.dur, (-8.0, -25.0, 5.0), (9.5, 0.0, 6.2), 44)], t)
+        st.camera(pos, foc, ang)
+
+        def card(P):
+            s = P.s
+            a = fade(t, 0.3, self.dur + 2, 0.6)
+            P.d.rectangle((0, 0, P.W, P.H), fill=(14, 20, 30, int(195 * a)))
+            P.text((110 * s, 250 * s), "Fixed shelves: a second look", 64, "Bold", (255, 255, 255), a)
+            lines = ["Concept animation for vertical-cloud-lab/byu-vcl issue 505. Nothing shown is built.",
+                     "Models from PR #318: Opentrons OT-2, Bambu Lab A1 mini and H2D, the CubXL, A&D HR-202i,",
+                     "UR12e with a Robotiq 2F-85, Kardex Shuttle XP 500, MakeHuman people.",
+                     "Safety: a desk review against OSHA, NFPA and ANSI texts, not an engineering sign-off.",
+                     "Costs: USD 2026, undiscounted, sources and stand-ins listed in bench/price.",
+                     "Campaigns: the digital twin's two-year logs, replayed through PR #410's queue model.",
+                     "Narration: Kokoro, a synthetic voice. Music: synthesized for this video."]
+            for i, ln in enumerate(lines):
+                P.text((112 * s, (350 + 50 * i) * s), ln, 30, "Regular", (225, 230, 238), a)
+            P.text((112 * s, 740 * s), "BYU Vertical Cloud Lab", 34, "Bold", (130, 180, 255), a)
+            P.fade((0, 0, 0), clamp((t - (self.dur - 1.2)) / 1.2))
+        return [("fn", card)]
+
+
+SHOTS2 = [Title2(), Height(), Powder(), Robots(), Retrieve(), FloorFix(), Versus(), Outro2()]
 BY_NAME = {s.name: s for s in F.SHOTS}
 BY_NAME.update({s.name: s for s in SHOTS2})
 
