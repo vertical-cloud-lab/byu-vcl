@@ -77,7 +77,8 @@ class Pace:
     screws = 0.62                    # every drive(): the repetitive part
     hold = 1.0                       # shot(n > 1): frames held on a still
     site = {
-        # (function, line) in digital-alloy-lab 7a92220, the build video's version 4 renderer
+        # (function, line) in digital-alloy-lab 61c286c, the build video's version 4 renderer (from 7a92220 only the
+        # tray chapter's turn moved, 1550 -> 1553: three lines more for its person's new spot)
         # kit: the pull-back over everything that arrives, a little longer
         ("chapter_kit", 912): 1.25,
         # the chamber: the stock and the finished part each get a calm look
@@ -94,7 +95,7 @@ class Pace:
         ("chapter_process", 1348): 1.2, ("chapter_process", 1390): 1.9, ("chapter_process", 1405): 1.3,
         ("chapter_process", 1451): 1.2,
         # the finished machine: one slow turn round it (version 4: 72 frames, twice version 3's)
-        ("chapter_tray", 1550): 1.8,
+        ("chapter_tray", 1553): 1.8,
     }
     # fly(): a factor by the name of the first part flying in (first match wins)
     fly = [("Process chamber body", 1.5), ("Chamber lid (", 1.4), ("Optics bridge (", 1.4), ("2-axis galvo", 1.4),
@@ -350,9 +351,11 @@ def bench_pieces(floor=True):
 
 def bystander():
     """The original's person for scale in the closing turn (render_scale.person, 1.75 m), standing where it puts
-    him, at the bench's right end. Here he is there from the start of the chapter, so he does not pop in."""
+    him, at the bench's right end (DAL 61c286c: 520 mm out from the tray's right end and 320 mm toward the front;
+    7a92220 had him at 640 and 150). Here he is there from the start of the chapter, so he does not pop in, and
+    the original's own call puts him on the same spot."""
     ox = M.TRAY["outer"][0] / 2
-    return RS.person((ox + 640.0, -150.0, M.Z_TRAY - BENCH["h"]), facing=(-1.0, -0.15, 0.0), pose="relaxed",
+    return RS.person((ox + 520.0, -320.0, M.Z_TRAY - BENCH["h"]), facing=(-1.0, -0.15, 0.0), pose="relaxed",
                      colours=RS.SOFT_FACE)
 
 
@@ -417,6 +420,21 @@ def run(name):
     if ARGS.record:
         from lpbfvid.vtkrecord import VtkRecorder
         REC[0] = VtkRecorder(st.pl, ARGS.record, f"v1_{name}", FPS, SIZE)
+
+        def label_of(actor, st=st):
+            """The part's name in DAL's model, or the key of the extra it belongs to (a tool, the stock, a person):
+            DAL's actors carry no names of their own, and the collision audit's report is read by them."""
+            for a, e, sec, prt in st.sc.actors.values():
+                if actor is a or actor is sec:
+                    return getattr(prt, "name", "")
+            for key, acts in st.extra.items():
+                if any(actor is x for x in acts):
+                    return f"extra:{key}"
+            for key, a in getattr(st.sc, "dyn", {}).items():
+                if actor is a:
+                    return f"dyn:{key}"
+            return ""
+        REC[0].label_of = label_of
     Pace.k = Pace.chapter[name]
     ZOOM_NOW[0] = ZOOM[name]
     t0 = time.time()

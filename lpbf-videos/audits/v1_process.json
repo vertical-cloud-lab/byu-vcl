@@ -1,0 +1,1024 @@
+{
+ "clip": "v1_process",
+ "frames": 1165,
+ "fps": 30.0,
+ "every": 1,
+ "frames_checked": 1165,
+ "frames_moving": 971,
+ "frames_with_collisions": 68,
+ "runs": [
+  {
+   "label": "",
+   "first_frame": 285,
+   "last_frame": 285,
+   "frames": 1,
+   "depth_mm": 3.0,
+   "pairs": [
+    {
+     "mover": "a0092",
+     "body": "a0092",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 3.0,
+     "body_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0094",
+     "body": "a0094",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 3.0,
+     "body_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 286,
+   "last_frame": 286,
+   "frames": 1,
+   "depth_mm": 6.0,
+   "pairs": [
+    {
+     "mover": "a0092",
+     "body": "a0092",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 6.0,
+     "body_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0094",
+     "body": "a0094",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 6.0,
+     "body_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0092",
+     "body": "a0092",
+     "other": "a0237",
+     "other_group": "a0237",
+     "depth_mm": 3.0,
+     "body_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+     "kind": null
+    },
+    {
+     "mover": "a0094",
+     "body": "a0094",
+     "other": "a0237",
+     "other_group": "a0237",
+     "depth_mm": 3.0,
+     "body_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 287,
+   "last_frame": 291,
+   "frames": 5,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0092",
+     "body": "a0092",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0094",
+     "body": "a0094",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 347,
+   "last_frame": 348,
+   "frames": 2,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 25.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 349,
+   "last_frame": 353,
+   "frames": 5,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 50.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0094",
+     "other_group": "a0094",
+     "depth_mm": 25.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0109",
+     "body": "a0109",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater carriage block (6061)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0092",
+     "other_group": "a0092",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0111",
+     "body": "a0111",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball nut (flange on the +x face)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 354,
+   "last_frame": 354,
+   "frames": 1,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0094",
+     "other_group": "a0094",
+     "depth_mm": 25.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 25.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0109",
+     "body": "a0109",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater carriage block (6061)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0092",
+     "other_group": "a0092",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0108",
+     "body": "a0108",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 6.0,
+     "body_label": "Recoater carriage (15 mm rail)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0111",
+     "body": "a0111",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 6.0,
+     "body_label": "Recoater ball nut (flange on the +x face)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 355,
+   "last_frame": 355,
+   "frames": 1,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0108",
+     "body": "a0108",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater carriage (15 mm rail)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0092",
+     "other_group": "a0092",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0094",
+     "other_group": "a0094",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0109",
+     "body": "a0109",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 6.0,
+     "body_label": "Recoater carriage block (6061)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 356,
+   "last_frame": 356,
+   "frames": 1,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0108",
+     "body": "a0108",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater carriage (15 mm rail)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0094",
+     "other_group": "a0094",
+     "depth_mm": 6.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0092",
+     "other_group": "a0092",
+     "depth_mm": 3.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 357,
+   "last_frame": 357,
+   "frames": 1,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0108",
+     "body": "a0108",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 12.0,
+     "body_label": "Recoater carriage (15 mm rail)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    },
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 3.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 358,
+   "last_frame": 358,
+   "frames": 1,
+   "depth_mm": 6.0,
+   "pairs": [
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0119",
+     "other_group": "a0119",
+     "depth_mm": 6.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Recoater floating bearing housing (blind cap, FKM face O-ring)",
+     "kind": null
+    },
+    {
+     "mover": "a0108",
+     "body": "a0108",
+     "other": "a0107",
+     "other_group": "a0107",
+     "depth_mm": 3.0,
+     "body_label": "Recoater carriage (15 mm rail)",
+     "other_label": "Recoater guide rail (15 mm, 260 mm)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 359,
+   "last_frame": 359,
+   "frames": 1,
+   "depth_mm": 6.0,
+   "pairs": [
+    {
+     "mover": "a0110",
+     "body": "a0110",
+     "other": "a0119",
+     "other_group": "a0119",
+     "depth_mm": 6.0,
+     "body_label": "Recoater ball screw (M12, 10 mm lead)",
+     "other_label": "Recoater floating bearing housing (blind cap, FKM face O-ring)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 370,
+   "last_frame": 377,
+   "frames": 8,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0113",
+     "body": "a0113",
+     "other": "a0109",
+     "other_group": "a0109",
+     "depth_mm": 12.0,
+     "body_label": "Blade holder (6061, 18 x 31, quick-swap)",
+     "other_label": "Recoater carriage block (6061)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 767,
+   "last_frame": 784,
+   "frames": 18,
+   "depth_mm": 3.0,
+   "pairs": [
+    {
+     "mover": "a0156",
+     "body": "a0156",
+     "other": "a0169",
+     "other_group": "a0169",
+     "depth_mm": 3.0,
+     "body_label": "Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)",
+     "other_label": "Load cell (single-point, 2 kg, carries the dock rails: reservoir inventory)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1050,
+   "last_frame": 1054,
+   "frames": 5,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0124",
+     "other_group": "a0124",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0333",
+     "other_group": "a0333",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window_ring-92290A115",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0140",
+     "other_group": "a0140",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1055,
+   "last_frame": 1055,
+   "frames": 1,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0124",
+     "other_group": "a0124",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0333",
+     "other_group": "a0333",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window_ring-92290A115",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1056,
+   "last_frame": 1056,
+   "frames": 1,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0124",
+     "other_group": "a0124",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0138",
+     "other_group": "a0138",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1057,
+   "last_frame": 1057,
+   "frames": 1,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0124",
+     "other_group": "a0124",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0261",
+     "other_group": "a0261",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window-flange helical inserts, M4 x 4 18-8, in the lid (6 x McMaster 91732A649)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0138",
+     "other_group": "a0138",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1058,
+   "last_frame": 1058,
+   "frames": 1,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0124",
+     "other_group": "a0124",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0261",
+     "other_group": "a0261",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window-flange helical inserts, M4 x 4 18-8, in the lid (6 x McMaster 91732A649)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1059,
+   "last_frame": 1064,
+   "frames": 6,
+   "depth_mm": 50.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 50.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1065,
+   "last_frame": 1065,
+   "frames": 1,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0128",
+     "other_group": "a0128",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "\u00d82 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0332",
+     "other_group": "a0332",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window-92290A154",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1066,
+   "last_frame": 1067,
+   "frames": 2,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 25.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0128",
+     "other_group": "a0128",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "\u00d82 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1068,
+   "last_frame": 1068,
+   "frames": 1,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 12.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0333",
+     "other_group": "a0333",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window_ring-92290A115",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0126",
+     "other_group": "a0126",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window flange (6061, two FKM O-ring grooves)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1069,
+   "last_frame": 1070,
+   "frames": 2,
+   "depth_mm": 6.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0333",
+     "other_group": "a0333",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window_ring-92290A115",
+     "kind": null
+    },
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0136",
+     "other_group": "a0136",
+     "depth_mm": 6.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 1071,
+   "last_frame": 1071,
+   "frames": 1,
+   "depth_mm": 3.0,
+   "pairs": [
+    {
+     "mover": "a0190",
+     "body": "a0190",
+     "other": "a0333",
+     "other_group": "a0333",
+     "depth_mm": 3.0,
+     "body_label": "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
+     "other_label": "extra:s-window_ring-92290A115",
+     "kind": null
+    }
+   ]
+  }
+ ],
+ "expected_frames": 0,
+ "expected_kinds": {},
+ "fcl_pairs_checked": 2743,
+ "seconds": 3.1,
+ "rules": "A group \"moves\" in a frame when its world matrix changed since the last audited frame (by more than 1e-6). Groups that moved by the same rigid motion (a MiR with its cabinet, its holders and the parts on them) form one cluster and are not checked against each other: their relative poses didn't change, so no new contact can appear between them. Every visible body of a moving group is checked against every other visible body except its own group's subtree and ancestors, the arms and what they hold (the arm checks do those), liquids, and the floor with its markings (anything whose top is within FLOOR_MM, 6 mm, of z = 0: tape is paint, and a MiR's skirt is drawn down to the floor): world boxes first, all at once, then FCL on the meshes of the pairs whose boxes overlap (BVHs built only for those). The contacts a group had at its last pose before it started moving are its baseline and are left out while it keeps moving, until that pair comes apart; a new contact counts if depth() puts it deeper than DEPTH_MM (1.5 mm), so a tray set down on a table or a MiR rolling onto a floor plate isn't reported.",
+ "method": "lpbfvid.audit_record: the stage-2 record replayed into PR 318's collide.Movers, every frame",
+ "note": "the machining's own contacts are counted by kind in expected_kinds; the full list is in lpbfvid.audit_record's own output"
+}

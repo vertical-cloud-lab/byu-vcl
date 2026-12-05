@@ -46,7 +46,7 @@ def _layout(out):
         return out
     c0, c1 = (2209.8, -2697.48), (2209.8, -3617.0 - 30.0 - 380.0)       # stage.PREP_C0, PREP_C1 (a 180 deg turn)
     moved = ("station:prep", "station:doser", "station:airgradient", "prop:4:")
-    aisle = {"prop:5:chair": (850.0, -1820.0), "prop:6:trash": (830.0, -1100.0), "prop:7:stool": (900.0, -3800.0)}
+    aisle = {"prop:5:chair": (850.0, -1820.0), "prop:6:trash": (350.0, -4200.0), "prop:7:stool": (900.0, -3800.0)}
     res = []
     for name, kind, data in out:
         if any(name.startswith(t) for t in moved):
@@ -61,6 +61,27 @@ def _layout(out):
         res.append((name, kind, data))
     wall_y = -10.3 * 304.8                             # lpbfvid.stage.BENCH: 2.7 x 0.94 m, 30 mm off that wall
     res.append(("bench (the printer's)", "box", (250.0, 2950.0, wall_y + 30.0, wall_y + 30.0 + 940.0)))
+    if os.environ.get("LPBF_DOSER", "inside") == "inside":     # lpbfvid.places: the charge station inside the enclosure
+        from lpbfvid import places as PL
+        dx, dy = PL.VACUUM_C1[0] - PL.VACUUM_C0[0], PL.VACUUM_C1[1] - PL.VACUUM_C0[1]
+        out2 = []
+        for name, kind, data in res:
+            if name.startswith("station:vacuum"):
+                data = (data[0] + dx, data[1] + dx, data[2] + dy, data[3] + dy)
+            elif name.startswith("station:hx"):              # lpbfvid.stage.HX_AT: off the rePowder's door side
+                hx, hy = PL.HX_MOVE
+                data = (data[0] + hx, data[1] + hx, data[2] + hy, data[3] + hy)
+            elif name.startswith("station:doser"):          # on the doser's table now: the table's box covers it
+                continue
+            elif name == "prop:5:chair":
+                data = (PL.CHAIR_TO[0], PL.CHAIR_TO[1], data[2])
+            out2.append((name, kind, data))
+        res = out2
+        for key, tb in (("doser table", PL.DOSER_TABLE), ("press table", PL.PRESS_TABLE)):
+            res.append((key, "box", (tb["x0"], tb["x1"], tb["y0"], tb["y1"])))
+        # DAL PR 189's camera units and displays on the rePowder (video 4 draws them: atom_cams), the front one 236 mm
+        # proud of the chamber
+        res.append(("rePowder camera units", "box", PL.CAM_UNITS_BOX))
     return res
 
 
