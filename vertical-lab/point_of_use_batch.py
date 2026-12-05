@@ -373,8 +373,12 @@ ENTRIES = {
                             search=(3300.0, 4100.0, -7900.0, -7150.0),
                             settled="moved: east of the DED (#478) it closes the 0.98 m passage between the DED and "
                                     "the wire EDM; behind the DED, on its dirty side"),
-    "landing plate, EOS": E("table", -8825.0, -9200.0, 0.0, ("fire-blanket-burn-kit",),
-                            search=(-11000.0, -7600.0, -9700.0, -9000.0)),
+    "landing plate, EOS": E("table", -7800.0, -9350.0, 90.0, ("fire-blanket-burn-kit",),
+                            search=(-11000.0, -7600.0, -9700.0, -9000.0),
+                            settled="moved (round 21 V2, #516): at (-8825, -9200) it stood in front of the chamber "
+                                    "door, where the scale-up clip's lift cart takes the build plate out and rolls it "
+                                    "to the saw (scaleup.py, now drawn on this floor); turned and 1 m east, beside the "
+                                    "door, 120 mm clear of the cart's way out and clear of the touchscreen"),
     # ---- #480 exhaust: the two floor headers, up each Shuttle's back to the north wall over the corridor
     "exhaust headers": E("headers", 0.0, 0.0, 0.0, ("exhausted-enclosures-combitac-exhaust",),
                          settled="moved: #480 runs the DN100 powder header and the 5 in fume header at floor level "

@@ -1135,18 +1135,18 @@
    "key": "landing plate, EOS",
    "kind": "table",
    "at": [
-    -8825.0,
-    -9200.0
+    -7800.0,
+    -9350.0
    ],
    "solid": [
-    -9125,
-    -8525,
-    -9400,
-    -9000
+    -8000,
+    -7600,
+    -9650,
+    -9050
    ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed",
+   "settled": "moved (round 21 V2, #516): at (-8825, -9200) it stood in front of the chamber door, where the scale-up clip's lift cart takes the build plate out and rolls it to the saw (scaleup.py, now drawn on this floor); turned and 1 m east, beside the door, 120 mm clear of the cart's way out and clear of the touchscreen",
    "topics": [
     "fire-blanket-burn-kit"
    ]
@@ -1860,7 +1860,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 6.62,
-   "cells_over_1m_added": 2363,
+   "cells_over_1m_added": 2419,
    "ok": true
   }
  },

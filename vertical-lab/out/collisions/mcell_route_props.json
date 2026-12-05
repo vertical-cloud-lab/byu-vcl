@@ -26,6 +26,16 @@
    ]
   },
   {
+   "what": "prop: landing plate, EOS",
+   "gap_mm": 485,
+   "rect": [
+    -7990,
+    -7610,
+    -9640,
+    -9060
+   ]
+  },
+  {
    "what": "machine: instron_floor",
    "gap_mm": 500,
    "rect": [
@@ -33,16 +43,6 @@
     -5613,
     -7291,
     -6238
-   ]
-  },
-  {
-   "what": "prop: landing plate, EOS",
-   "gap_mm": 590,
-   "rect": [
-    -9115,
-    -8535,
-    -9390,
-    -9010
    ]
   },
   {
