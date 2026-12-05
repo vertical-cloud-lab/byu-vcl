@@ -112,7 +112,9 @@ cylinders, the bond lamps' green and amber lenses, the isolation boards' red and
 yellow and black belts, and every hatched zone (NEC working space, red and white; an exit's keep-clear floor, yellow
 and black), each solid in its last stripe's colour. This round's RESPIRATOR REQUIRED plate came out red, the binder's
 colour, which is how it was found. The batch's `_a` now keeps a part of the same name in another material apart (0
-clashes left in the batch's builders). Every whole-lab scene shows the difference.
+clashes left in the batch's builders). Every whole-lab scene shows the difference. The same check finds none in
+`point_of_use.py` or `safety_other.py`, and one in `safety.py`, left as it is: the 680R unit's label and its print share
+a name, so the label is drawn in one colour. Fixing it there would change the Class D clip this run drew.
 
 **The safety walk** (`safety_batch`, drawn after the merge): five new stops, with captions that name each topic.
 "Working at height (#484): the lift's bay", "Respiratory protection (#472): the clean side", "Into the powder area:
@@ -126,7 +128,8 @@ from the DustTrak to the fume hood passes over the packaging bench.
 **The check render** (`python3 render_r21.py queue safety_props`, `point_of_use_batch.py props`): the five new stops
 and a close-up of the HEARING PROTECTION sign, in the walk's own scene, cutting from stop to stop (flown, the camera
 would pass through the Shuttles and machines between them): 38.7 s at 15 fps, 228 frames checked, 0 arm frames, 0
-moving-part frames ([R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw), `r21/v3/safety_batch_r21_props.mp4`).
+moving-part frames ([R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw), `r21/v3/safety_batch_r21_props.mp4`;
+its six stops on one sheet: [`out/safety_batch_r21_props.png`](out/safety_batch_r21_props.png)).
 
 ### Renders (round 21, group B)
 
