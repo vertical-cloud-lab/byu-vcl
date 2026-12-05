@@ -424,3 +424,12 @@ same 26 messages; one of the six moves at the press takes 3 via poses where it t
 west instead is not tested. To apply it: set `X_PRESS = -780.0` in `alloy_prep.py`, run
 `ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_prep.py`, and render
 chapter 6 (`python3 render_r21.py queue ch6`).
+
+**Applied in round 21, V4 ([#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518)).** `X_PRESS = -780.0`.
+The audit on today's code (`ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 audit_baycam.py audit_mir.py
+alloy_prep.py`, 15.2 min) gives what the test above gave: the MiR250 bodies **0 of 3,564 frames** (was 833 of 3,565),
+the arm 0, the moving parts the same 2 frames (3712-3713, the holder into the alumina, 25 mm, as before), and the bay
+cameras 0 frames, the wrist camera 102.0 mm from the front unit at its nearest
+([`alloy_prep_mir.json`](../out/collisions/alloy_prep_mir.json), [`alloy_prep.json`](../out/collisions/alloy_prep.json),
+[`alloy_prep_baycam.json`](../out/collisions/alloy_prep_baycam.json)). The chapter itself is drawn again in the merged
+render (`python3 render_r21.py queue ch6`); this run drew only the stop (`out/r21v4_stills/ch6_stop*.jpg`).
