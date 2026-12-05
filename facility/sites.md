@@ -167,7 +167,7 @@ order.
   - 1,600 A for the building (a 2025 LoopNet listing).
 
   2,400 A is three times the 800 A this folder asks for, and twice the 1,000-1,200 A the analysis calls realistic
-  with two more atomizers ([`needs.md` §2](needs.md#2-electricity)). Get the suite's figure in writing, with a
+  with two more atomizers ([`needs.md` §2](needs.md#beyond-318-two-more-atomizers)). Get the suite's figure in writing, with a
   single-line diagram and who owns the transformer (draft 11).
 - **What it has that the others don't:**
   - **36 ft clear,** which takes #318's 9.15 m Shuttles under ESFR with about 0.9 m to spare;
@@ -308,8 +308,8 @@ Gage knows B&T USA, a suppressor maker in the same building. What's public, and 
     electrical work.
 - **Rent is the smaller cost:**
   - #318's safety equipment is about $615,000 one-time ([`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)).
-  - Newmark put the electrical work at $450,000-700,000 ([`needs.md` §2](needs.md#2-electricity) compares it with
-    this folder's rows).
+  - Newmark put the electrical work at $450,000-700,000 ([`needs.md` §2](needs.md#beyond-318-two-more-atomizers)
+    compares it with this folder's rows).
   - Utilities are budgeted separately: a lab on 1,000 A draws far more than a warehouse.
 
 ## The decision: 9.15 m or 8.75 m Shuttles

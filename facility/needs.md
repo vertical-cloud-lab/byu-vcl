@@ -16,6 +16,9 @@ the sites in this folder.
   rest is still round 11, apart from the powder: round 14 also doubled the jar store, from 753 jars to 1,506
   ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)), and the powder figures
   here count that since 2026-12-05 (§9).
+- **Gage's analysis of Newmark's shortlist (2026-12-04) is checked against this page** in
+  [§9](#newmarks-shortlist-checked-against-this-page). Its two extra atomizers, which #318 doesn't have, are added in
+  [§2](#beyond-318-two-more-atomizers).
 - **Nobody was contacted.**
 
 ## Short answer
@@ -38,7 +41,7 @@ second, not the third.
 | **Electrical, connected** (sum of ratings) | **about 117 kVA** | **about 186 kVA** | about 201 kVA | **about 318 kVA** |
 | **Electrical, running** (typical draws, all at once) | about 45 kW | about 76 kW | about 80 kW | about 134 kW |
 | **Building total, with cooling, fans, lights, offices** (ours) | about 150 kVA | about 235 kVA | about 250 kVA | about 400 kVA |
-| **Service to ask for**, with 25 % margin (ours) | **about 230 A at 480 V** (520 A at 208 V) | **about 350 A at 480 V** | about 380 A at 480 V | **about 600 A at 480 V**; ask for 800 A |
+| **Service to ask for**, with 25 % margin (ours) | **about 230 A at 480 V** (520 A at 208 V) | **about 350 A at 480 V** | about 380 A at 480 V | **about 600 A at 480 V**; ask for 800 A. With a plasma atomizer and a lab-size induction atomizer, which #318 doesn't have, about 1,080 A (Gage's analysis), or 1,160 A with their cooling (ours, [§2](#beyond-318-two-more-atomizers)) |
 | **Safety equipment** (PR #318's safety docs, 2026-12-01; the sum is ours) | about 25 kVA connected, 3 kW running: the emergency showers' 18 kW water heater, two sink heaters, the dock exhaust's fans, the lift's charger, detectors and alarms. About 40 A more at 480 V: **about 270 A** | about 390 A | about 420 A | about 640 A: **an 800 A allocation still covers it** |
 | **400 V for the European machines** | a transformer of about 30 kVA (the rePowder); PR #318's electrical bay draws a 480-400Y/230 V unit of 112.5 kVA, beside a 480-208Y/120 V unit of 112.5 kVA for the Shuttles, the docks and the 208 V machines | about 110 kVA (rePowder, EOS, Meltio): the same 112.5 kVA unit | the same | about 150 kVA: a bigger 400 V transformer (ours) |
 | **Heat to remove** (ours: the running load) | about 45 kW, 13 tons of cooling | about 76 kW, 22 tons | about 80 kW, 23 tons | about 134 kW, 38 tons |
@@ -64,7 +67,10 @@ second, not the third.
 - **Power was the wrong filter.** Ten a day needs about 600 A at 480 V, or about 640 A with PR #318's safety
   equipment, so every building in the list with a stated service has more than that, most of them two to six times.
   What matters is **how much of it the landlord gives our suite**: by floor area, a 20,000 ft² suite in Holbrook
-  Bldg 5 would get about 320 A. Ask for an allocation of 800 A, plus room for a 400 V transformer.
+  Bldg 5 would get about 320 A. Ask for an allocation of 800 A, plus room for a 400 V transformer. **800 A covers
+  #318's lab, not the full plan:** a plasma atomizer and a lab-size induction atomizer, as Gage's analysis adds them,
+  bring it to about 830-910 A, or 1,080-1,160 A at ten a day ([§2](#beyond-318-two-more-atomizers)). So ask for
+  1,000-1,200 A where the building has it; Axia lists 2,400 A for its suite.
 - **Height is a filter again for the lab as #318 now draws it.** Since round 14 (2026-11-20) its two Shuttles are
   9.15 m (30 ft) tall, which needs about 31.5 ft clear under ordinary sprinklers and 33 ft under ESFR. The 36 ft
   buildings take it, a 32 ft building only without ESFR, and anything lower only with shorter units and fewer trays.
@@ -223,6 +229,48 @@ a layout, *ours* there):
   ([`egress-and-emergency-info.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/egress-and-emergency-info.md)).
 - **Lockout goes downstream of the transfer switch,** or on both sources, and every panel is labelled with each source
   that feeds it ([`lockout-tagout.md` §2.6](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/lockout-tagout.md)).
+
+### Beyond #318: two more atomizers
+
+Gage's analysis of Newmark's shortlist (2026-12-04, on
+[PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344#issuecomment-7444132027)) points out that **this page's
+800 A is for #318's lab only.** #318 has no plasma atomizer, and its only induction atomizer is the rePowder. The
+analysis adds two:
+- **The machines:** a plasma atomizer of about 140 kVA and a lab-size induction atomizer of about 150 kVA, "from the
+  earlier power estimate".
+- **The arithmetic:** 290 kVA with 25 % margin is 362 kVA, about 440 A at 480 V.
+- **The totals:** about 830 A for #318's lab with the EOS and the Meltio cell, and about 1,080 A at ten a day.
+
+**Checked against this page:**
+- **The arithmetic holds.** 362 kVA at 480 V three-phase is 436 A. Added to this page's 390 A and 640 A, which already
+  count the safety equipment, it gives 826 A and 1,076 A.
+- **One label is off.** The analysis's table gives "270 A (318 lab) to 640 A (ten a day), plus safety gear", but
+  those figures already include the safety equipment's 40 A.
+- **The two machines are placeholders.** Neither the models nor the 140 and 150 kVA are in #318, #332 or this folder;
+  they come from an estimate outside the repo. So they stand like this page's *ours* figures until the machines are
+  chosen.
+- **Their cooling isn't in the 440 A** (*ours*). This page adds the chillers for the running load at about 1.3 kW a
+  ton (above), and both machines put most of their power into cooling water. At half their rating on average, that is
+  about 145 kW, 41 tons and 54 kW of chillers, about 80 A more with the margin: **about 910 A and 1,160 A.** At 30-70
+  % of their rating the extra is 50-110 A.
+- **Diversity could cut it back.** A torch and a melter seldom both run flat out, and an engineer's demand factors
+  would show it. The 25 % margin is the continuous-load rule, kept here as elsewhere on this page.
+
+**So the analysis is right,** and its "1,000-1,200 A realistic" brackets the totals with cooling:
+- **800 A** covers #318's lab, ten a day included, and nothing more;
+- **about 1,000-1,200 A** covers the two atomizers too;
+- **2,000 A is comfortable.** Axia's 2,400 A, if it is really the suite's, clears all of it.
+- **Still open:** which atomizers, and whether HIP comes in house. The analysis puts the range at about 830-1,500 A
+  with those choices.
+
+**The electrical work's cost.** Newmark put it at $450,000-700,000 (via the analysis); what that covers isn't stated.
+This folder prices only part of it:
+- **#318's electrical bay:** about $60,200 installed (T1, T2 and the three panelboards);
+- **a 2,500 kVA pad-mount transformer:** from about $80,000, and often the utility's;
+- **the 480 V switchboard, the distribution and the feeders:** not priced.
+
+All three are in [`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build). Newmark's figure is
+the first for the whole job.
 
 ## 3. Gases
 
@@ -541,7 +589,7 @@ question, not how landlords allocate, but a multi-tenant building's 4,000 A is f
 | | Vista Heights, Provo | 30 ft | 3,000 A | 2,490 kVA at 480 V | 230 kVA (270 A) | 43,974 ft²: 500 kVA (600 A) |
 | 12 | Center Street Industrial, Springville | 36 ft | 2,000 A, 480 V | 1,660 kVA | 100 kVA (120 A) | 81,796 ft²: 420 kVA (500 A); build-to-suit, so it can be specified |
 | 14 | Mountain Point Bldg 3, Bluffdale | 36 ft | 2,400 A, 480 V | 2,000 kVA | 400 kVA (480 A) | 27,081 ft²: 540 kVA (650 A) |
-| 15 | Axia, Herriman | 36 ft | 4,000 A, 480 V | 3,330 kVA | 290 kVA (350 A) | 49,942 ft²: 720 kVA (860 A) |
+| 15 | Axia, Herriman | 36 ft | 4,000 A, 480 V; 1,600 A in a 2025 listing | 3,330 kVA | 290 kVA (350 A) | 28,177 ft² since the end bay was leased (Newmark, 2026-12-04): 2,400 A (2,000 kVA) listed for the suite, against a 400 kVA (480 A) share of 4,000 A by area |
 | | Lone Peak "Fuji", Draper | 28 ft | 1,200 A, 480 V | 1,000 kVA | 380 kVA (460 A) | |
 
 ![The power a site could give the lab, against what the lab needs](out/needs_power.png)
@@ -598,7 +646,8 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
      - Thanksgiving Way, AF Industrial 1, 310 N Geneva Rd, Provo Manufacturing and Center Street (sizes not given);
      - Axia's drive-ins.
    - **1657 N State St lists dock-high doors only.** As the owner we could cut one.
-2. **A slab we may cut,** for the EDM's 400 mm footing and the trenches.
+2. **A slab we may cut,** conventionally reinforced and not post-tensioned, for the EDM's 400 mm footing and the
+   trenches.
    - **New tilt-ups list 6-7 in:** 310 N Geneva Rd, Axia, Center Street.
    - **Ownership (1657 N State St) settles it.**
 3. **An outside wall for a powder room.**
@@ -620,7 +669,9 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
      under its access table, P and Q in its rear column), so the store can't be split between control areas without
      moving racks.
    - **Best placed for that:** an end unit or a whole building. That means 1657 N State St, AF Industrial 1, the
-     Thanksgiving Way sublease, or an end bay at Holbrook, Mountain Point or Axia.
+     Thanksgiving Way sublease, or an end bay at Holbrook or Mountain Point. **Axia's end bay is now leased** (Newmark,
+     2026-12-04), so an H-2 room there goes on the rear wall of an interior unit
+     ([`sites.md`](sites.md#15-axia-business-park-15897-s-axia-dr-herriman)).
 4. **A pad for argon.**
    - **Round 11:** microbulk, a 7 × 7 ft pad for 1,500 L.
    - **Ten a day:** the same tank refilled every 3-4 weeks, or bulk.
@@ -663,6 +714,24 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
   - **To ask:** its power.
 - **Thanksgiving Way** has power to spare (2,400 A) but is a sublease of a whole 75,000-80,000 ft² building, far more
   than the lab needs.
+- **Outside Lehi, Newmark's first choice is Axia,** in Herriman (below).
+
+### Newmark's shortlist, checked against this page
+
+Gage's analysis of the ten properties Newmark recommended on 2026-12-04 filters them on this page's totals. Its
+buildings are in [`sites.md`](sites.md#newmarks-shortlist-axia-first). Where it agrees with this page, and where it
+doesn't:
+
+| Need | The analysis's filter | This page | Verdict |
+|---|---|---|---|
+| **Power** | at least 800 A dedicated, about 1,000-1,200 A realistic, with a plasma atomizer (about 140 kVA) and a lab-size induction atomizer (about 150 kVA): about 830 A without ten a day and 1,080 A with it | 800 A for #318's lab, ten a day included | **Right,** and this page now says so ([§2](#beyond-318-two-more-atomizers)). The atomizers' cooling adds about 80 A more (910 and 1,160 A), and its "270 to 640 A, plus safety gear" already includes the safety gear |
+| **Floor area** | an 18,000-30,000 ft² suite | about 13,000 ft² for #318's lab, 14,000-15,000 with the EOS and the Meltio cell, 20,000-25,000 for ten a day ([§6](#6-floor-area)) | **Agrees.** The 18,000 ft² floor is room to grow, not a need: MOCA's 17,360-18,480 ft² bays take #318's lab with the EOS and the Meltio cell, though not ten a day. Its "the 318 lab uses about half" of Axia's 28,177 ft² checks. Neither figure counts the two extra atomizers' floor or a bigger powder room for them |
+| **Clear height** | 36 ft ideal; 32 ft works with 8.75 m Shuttles (46 trays against 48) | 31.5 ft for the 9.15 m Shuttles, or 33 ft under ESFR; 8.75 m at most under a 32 ft ESFR roof ([§7](#7-ceiling-height)) | **Agrees,** with #318's [`kardex_height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/aff6d8f/vertical-lab/notes/kardex_height.md) too. 33 ft is the need; "36 ft" is because no listing falls between 32 and 36. And 46 against 48 is this folder's slot rule: #318's own 18 trays all sit under 3.75 m, so 8.75 m units keep every one ([`sites.md`](sites.md#the-decision-915-m-or-875-m-shuttles)) |
+| **Powder room** | on an outside wall, with landlord consent for H-2, because a full jar store passes the 125 lb control-area limit | the same; at 163 kg (359 lb) it also passes the sprinklered 250 lb, and fits only with the cabinets' doubling, if the trays count ([§9](#what-decides-between-them)) | **Agrees** |
+| **Doors** | a 9 × 10 ft dock door for the EDM; a drive-in door at least 12 ft tall for the EOS and the Meltio cell | the same ([§8](#8-floor-weight-doors-and-logistics)) | **Agrees.** Both also want a side-hinged personnel door at each end of the floor (draft 11) |
+| **Slab** | conventionally reinforced, not post-tensioned | "a slab we may cut" | **Agrees;** "not post-tensioned" is now in item 2 above, as in [`zoning-and-safety.md`](zoning-and-safety.md) |
+| **Yard** | a 7 × 7 ft pad for 1,500 L of microbulk argon; the wet dust collector on the outside wall | the same | **Agrees** |
+| **Zoning** | industrial or manufacturing | R&D permitted outright, light manufacturing at least conditional ([`zoning-and-safety.md`](zoning-and-safety.md#city-by-city)) | **Agrees.** Hightech Park's Regional Commercial zone is the one that fails |
 
 ## 10. Gaps worth filling, and who to ask
 
@@ -674,6 +743,7 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
 | The EOS's argon per build, and whether its 20 m³/h at 7 bar is inert gas or compressed air | EOS | |
 | The glovebox's, the ThermoFlex's, the N₂ generator's and the 3119-608 chamber's electrical input | the makers | |
 | The amps allocated to a suite, the transformer's size, room for a 400 V transformer | the landlord or broker | drafts 1, 11 |
+| Which plasma and induction atomizers, and whether HIP comes in house: together they move the service from about 830 to 1,500 A (Gage's analysis) | the lab | |
 | Argon at about 5, then 50 m³ a day: cylinders, microbulk or bulk | a gas supplier | draft 6 |
 | The safety questions: a hand sink on the emergency tempered water; floor drains near powder; the H powder room's doors; hydrogen heads at 36 ft; an EPO; anything over the Shuttles' roofs | BYU EHS, the fire marshal, a fire-protection engineer | [the merged question list](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md#questions) in PR #318's safety README, by who answers |
 
@@ -698,6 +768,10 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
   (each band's jars a row, from the rack's width and the jar's diameter, times its rows): 264 feedstock jars, 55.2 L,
   and 489 lot jars, 26.2 L, a rack, twice over with `setup_lab.py`'s racks P and Q, at 1 g/mL (*ours*). Round 11's
   two racks come to 81.4 L, the 80 kg this page had.
+- **2026-12-05, later:** Gage's analysis of Newmark's shortlist was checked against this page
+  ([§9](#newmarks-shortlist-checked-against-this-page)). Its two atomizers went into [§2](#beyond-318-two-more-atomizers)
+  as the analysis gives them; their cooling, at half their rating, is *ours*. Axia's row in §9's power table now has
+  the 28,177 ft² suite left after its end bay was leased.
 - **Read, not re-run.** Python was blocked in this session, so nothing in #318 was re-run. The figures come from:
   - #318's committed JSON (`out/services.json`, `out/cabling.json`, `out/tray_plan.json`);
   - its notes and code, read with `jq`, `grep` and `awk`.
