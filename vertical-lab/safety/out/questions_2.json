@@ -1,0 +1,887 @@
+[
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Every everyday exit, or the powder boundary only? Does EHS want a hand-wash sink at each everyday lab exit as well as the restroom lavatories, and is it right to leave emergency-only exits without one?",
+  "subject_key": "sink-count-at-exits",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "How close to an H room? If the powder room becomes an H room for water-reactive powder, how close to its door may a sink and its splash be? May the sink's pipes run in the room's own wall, on its outer face, or must they stay off that wall?",
+  "subject_key": "sink-near-h-room",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "other"
+  ],
+  "question": "Is the lab an employee work area? Is the lab floor an \"employee work area\" under ADA §203.9, given that students work there? If not, one sink per room must meet §606, which is why S1 has a sensor faucet.",
+  "subject_key": "ada-employee-work-area",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Can a hand sink share the emergency tempered water? May a hand sink tee off the emergency fixtures' tempered water, or must that supply serve emergency fixtures alone? Would a deck-mounted eyewash on S2 count as the eyewash #452 needs at that door?",
+  "subject_key": "tempered-water-sharing-hand-sink",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "other",
+   "landlord"
+  ],
+  "question": "What if the slab can't be cut? Where the landlord won't allow trenching, will the plumbing official accept a gray-water pump discharging to an overhead line, and an air admittance valve instead of a vent?",
+  "subject_key": "gray-water-pump-aav",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Paper towels only, and where do they go? Paper towels only at the powder boundary, no air dryer: agreed? Do towels go in ordinary trash, or in the family's waste pail (notes/waste.md) if they show powder?",
+  "subject_key": "towel-disposal-powder",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Is hydrogen detection required here, or voluntary? Would the fire marshal require it through the dust hazard analysis, or for the Shuttles, or for an H-2/H-3 powder room? If it is voluntary, may it send a supervisory signal through the fire alarm (§916.10)?",
+  "subject_key": "h2-detection-required",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal",
+   "fire-protection engineer"
+  ],
+  "question": "Are 10 % and 25 % of the LEL the right setpoints? And are these the right actions: full exhaust and the Shuttle's water off at 10 %, power cut from outside the unit and evacuation at 25 %?",
+  "subject_key": "h2-setpoint",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Which sensors and listings will they accept at the roof and inside the Shuttles: catalytic bead, MPS or electrochemical, to UL 2075 or FM 6320? Does any area here need Class I, Division 2, Group B equipment?",
+  "subject_key": "h2-sensor-listing",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal",
+   "vendor"
+  ],
+  "question": "At 36 ft, is remote calibration through a tube acceptable, or must the gas be applied at the head? And what bump-test and calibration intervals do they expect?",
+  "subject_key": "h2-remote-calibration",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal",
+   "Kardex"
+  ],
+  "question": "Should a Shuttle that holds powder trays and carries chilled water be treated as an enclosure that needs its own vent and detection? Is cutting its power at 25 % of the LEL the right call, given that the trays' UPSs keep them powered?",
+  "subject_key": "shuttle-enclosure-h2",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Wet or dry dust collection: if any wet collector or immersion vacuum is indoors, what venting and detection will the dust hazard analysis ask for?",
+  "subject_key": "wet-collector-h2",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Forming gas: is a nitrogen-balance 5 % mix treated as a non-flammable gas here, and would a single argon-balance cylinder need a gas cabinet or exhausted enclosure?",
+  "subject_key": "forming-gas-classification",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Fire response: what do they want at the entrance (an annunciator, readouts) and in the pre-plan? And, given sprinklers over the Shuttles, how should responders check for hydrogen before re-entry after a fire?",
+  "subject_key": "h2-fire-response-reentry",
+  "src": "vertical-lab/safety/hydrogen-detection.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Is every dropped jar or vial of Al-family powder a call to RMS? The vacuum SOP says so for \"any visible layer\". Or may trained staff clean up below an agreed amount and report afterwards? And what does \"ventilate\" mean for a powder spill, when a fan would raise dust?",
+  "subject_key": "powder-spill-call-threshold",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Is the powder-glass can acceptable? That is, glass with powder in a conductive bag inside a 1 gal steel can, its lid set on but not crimped. May it wait beside the family's pail until the pickup, or must it go into RMS's *Solid Material* bucket?",
+  "subject_key": "powder-glass-can",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Clean blades. BYU says sharps are always biohazardous. Do blade banks of clean utility and razor blades go through the biohazard stream, the chemical pickup, or the trash?",
+  "subject_key": "clean-blade-disposal",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS",
+   "fire marshal"
+  ],
+  "question": "The method with glass in it. Is scoop and natural-bristle brush (NFPA 484 11.5.1) acceptable alongside the SOP's \"NEVER sweep\"? May a Group E vacuum take residue with glass slivers in it, and does that liner need handling of its own?",
+  "subject_key": "glass-powder-cleanup-method",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Static. Should the cut-resistant gloves be static-dissipative? Do plastisol-coated jars charge differently from bare glass, for the dust hazard analysis?",
+  "subject_key": "static-cut-gloves-coated-jars",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS",
+   "Kardex",
+   "vendor"
+  ],
+  "question": "A jar broken inside a 9.15 m Shuttle. Is going into the column a permit-required confined space (1910.146), with the gas suppression locked out? Does a powder cloud trip the aspirating detection? Does Kardex allow anyone but its own service inside?",
+  "subject_key": "jar-broken-inside-vlm",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Chips. Must alcohol-damp Al and Cu chips stand in covered steel bins, and for how long before recycling? Which NFPA 484 machining and storage requirements apply to this cell?",
+  "subject_key": "chip-storage-nfpa484",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Who is trained enough to clean up glass with powder in it, and does a student need more than this procedure, the vacuum SOP and PPE training?",
+  "subject_key": "cleanup-training",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal",
+   "other"
+  ],
+  "question": "Occupancy. Is the lab floor F-1, B or S-1? Which occupant load factor applies? Does a 3,000 ft² version need a second exit?",
+  "subject_key": "exit-count",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "The powder room. - If it's H-2 or H-3, does a 1,008 ft² room need two exit access doors? - Does IFC §5004.9's emergency alarm apply to its storage, and does a pull station meet it? - The MiRs carry IPA (NFPA 704 flammability 3) to the hood. Does the alarm rule for moving materials rated 3 or 4 through corridors (IBC §414.7.2) apply to an open-floor aisle?",
+  "subject_key": "powder-room-exits-alarm",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Shared aisles. Is a 3.0 m aisle shared by mobile robots acceptable as an exit route if robots never stop in it and leave it on alarm? Does the fire marshal want the robots in the fire-alarm sequence at all, or simply stopped?",
+  "subject_key": "robot-shared-exit-aisle",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal",
+   "Kardex"
+  ],
+  "question": "The Shuttles. - Should an alarm return a presented tray and close the shutter, or freeze everything? - Does the answer change when the alarm comes from the column's own detection or gas suppression? - What should the shutter do when power fails?",
+  "subject_key": "vlm-fire-alarm-response",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal",
+   "electrical engineer"
+  ],
+  "question": "Lighting. - Battery units, or generator-fed lighting under NEC 700? - Do Utah's amendments require the alarm to switch lighting on where occupancy sensors control it?",
+  "subject_key": "emergency-lighting-source",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Pull stations. Not required here, as far as read: will the fire marshal accept, or want, pull stations that also trigger the robots' and Shuttles' safe states?",
+  "subject_key": "pull-stations",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Evacuation plans. Does IFC §403-405 require a written fire safety and evacuation plan, or drills, for this occupancy, or for an H room?",
+  "subject_key": "evacuation-plan-drills",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "The key box, the pre-plan and the assembly point. What should go in the key box and the pre-plan? Where does the department want the assembly point, the key box and the 704 placards? Will it pre-plan for a metal-powder fire with no water?",
+  "subject_key": "key-box-preplan-assembly",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "fire marshal",
+   "other"
+  ],
+  "question": "Remote callers. Which dispatch centre serves the address, and what 10-digit number should someone calling from another city use?",
+  "subject_key": "dispatch-centre-number",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "EHS",
+   "other"
+  ],
+  "question": "Campus policy. Can cameras that see people at the exits be used, privately, for emergencies? Who may view them?",
+  "subject_key": "exit-camera-privacy",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §11. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "fire marshal",
+   "other"
+  ],
+  "question": "The gallery wall: is the lab's west wall a fire barrier (bounding a control area or an H room), so that the glazing must be fire-rated? If so, how large may the glazing be?",
+  "subject_key": "gallery-fire-rated-glazing",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "fire marshal",
+   "other"
+  ],
+  "question": "The gallery's occupancy: is its occupant load counted as standing space or as part of the offices? How many exits does it need, and does it stay Group B under IBC §303.1.2?",
+  "subject_key": "gallery-occupancy",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "EHS"
+  ],
+  "question": "The bay: may visitors stand inside the lab while the mobile robots run, given that the bay is in no lane, is a forbidden zone in the fleet's map and is railed? Or must the robots stop whenever a visitor is on the floor (the R15.08-3 risk assessment)?",
+  "subject_key": "visitors-in-robot-area",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "An H room: if the lab is classed H-2 or H-3, may visitors enter it at all? Does the bay count toward its occupant load and exit distances?",
+  "subject_key": "visitors-in-h-room",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Shoe covers: are conductive disposable covers right on a static-dissipative floor, or should visitors wear heel grounders, or nothing over their own shoes?",
+  "subject_key": "visitor-shoe-covers",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Minors: what age limit and ratio, if any, for the gallery and the bay under the operator's policy?",
+  "subject_key": "minors-policy",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "visitors",
+  "pr": "#475",
+  "audience": [
+   "EHS",
+   "fire marshal"
+  ],
+  "question": "Accounting: is a paper log carried by the escort enough to account for visitors at the assembly point (#467)?",
+  "subject_key": "visitor-accounting",
+  "src": "vertical-lab/safety/visitors.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Which limits does the university hold a lab to: OSHA's PELs, or the lower of the PEL and the ACGIH TLV? For aluminium that is 5 against 1 mg/m³ respirable, and it decides whether routine sampling is needed at all.",
+  "subject_key": "exposure-limits-pel-vs-tlv",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Lab standard or general industry for the powder floor? Does 1910.1450's exposure determination and medical consultation apply to the atomizing and printing, or only to the etching bench and the ICP-MS hood, with 1910.1000 and hazard communication for the rest?",
+  "subject_key": "lab-standard-scope",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Will the university's industrial hygienist do the baseline and the follow-ups, at what charge, and with which accredited lab? Or does the lab hire a consultant?",
+  "subject_key": "university-cih-baseline",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Is the full-face P3 required use or voluntary, now that DAL's SOP asks for it before opening the chamber or handling powder, and once the arms open the chamber and people stay out through the settle? That decides who needs a 1910.134 medical evaluation (#453 asks the same).",
+  "subject_key": "respirator-required-or-voluntary",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Can a dust alarm stay a process alarm on the dashboard, as §6 proposes, or does the fire marshal want any dust signal tied to the fire alarm panel? May an unlisted monitor stand beside a classified area?",
+  "subject_key": "dust-alarm-process-vs-fire-panel",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Would objective data from the SDSs settle the substance-specific standards (hexavalent chromium, beryllium, lead) for the alloys in §2.1, or does the CIH want air samples for them during the first runs? And is chromium in an oxidized metal fine judged against the chromium-metal TLV (0.5 mg/m³) or the chromium(III) one (0.003)? For a 2 % Cr alloy that is the difference between 25 and 0.15 mg/m³…",
+  "subject_key": "objective-data-cr6-be-pb",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "EHS",
+   "fire marshal"
+  ],
+  "question": "If a listed wet collector returns air to the room, what monitoring of that air would they want?",
+  "subject_key": "wet-collector-return-air",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "other"
+  ],
+  "question": "For the city: would a conditional use need a noise study for roof fans, the dust collector and chillers at night?",
+  "subject_key": "city-noise-study",
+  "src": "vertical-lab/safety/exposure-monitoring.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Does a MiR250 count as a powered industrial truck under IFC §309, so that its charging area needs §309's ventilation, clearance and extinguisher?",
+  "subject_key": "mir-powered-industrial-truck",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "other",
+   "EHS"
+  ],
+  "question": "Is the floor round an emergency shower an indoor wet location under NEC 210.8(B), and is an eyewash bowl a sink? That decides whether its 6 ft is GFCI territory. Which do you prefer: a splash shield between the hood's shower and charger 1, or moving one of them?",
+  "subject_key": "shower-wet-location-gfci",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "A lithium-ion fire next to aluminium powder. What should the pre-plan say about water: for the MiR chargers, for a MiR carrying jars, and for the UPSs inside the Shuttles?",
+  "subject_key": "li-ion-fire-water-preplan",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "EHS",
+   "electrical engineer",
+   "fire marshal"
+  ],
+  "question": "Which loads should the EPO cut? The rePowder mid-melt, a build in the MIDI, a Shuttle mid-move and the glovebox's purge each react differently to losing power. Should the EPO also close the argon supply?",
+  "subject_key": "epo-scope",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "fire marshal",
+   "electrical engineer"
+  ],
+  "question": "Is the electrical bay acceptable where it is, in the same room as the powder stations, if the dust hazard analysis confirms it is unclassified? Or must the transformers and panels be in a separate room?",
+  "subject_key": "electrical-bay-location",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "landlord",
+   "electrical engineer"
+  ],
+  "question": "Who does the arc-flash study and owns its labels, us or the landlord, and does our feeder change the landlord's 110.16(B) and 110.24 labels?",
+  "subject_key": "arc-flash-study",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "vendor"
+  ],
+  "question": "For Vertiv: do the GXT5LI and PSI5 lithium units accept a hard-wired remote emergency power-off, and does a GFCI downstream of a GXT5's output still trip while it runs on battery?",
+  "subject_key": "ups-remote-epo-gfci",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "electrical-safety",
+  "pr": "#481",
+  "audience": [
+   "Kardex"
+  ],
+  "question": "For Kardex: where are the drive cabinet and main switch on a 9.15 m Shuttle, and can the drive be serviced from inside the unit, or only from a lift?",
+  "subject_key": "vlm-drive-cabinet-location",
+  "src": "vertical-lab/safety/electrical-safety.md §10. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "The permit. Will the city issue the site a hot work program permit (IFC §105.5.25 item 6), so the lab signs its own, or want an operational permit per job? Who in a lab this size may authorize permits?",
+  "subject_key": "hot-work-permit-type",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Hot work in a powder building. Is in-place hot work allowed at all while combustible metal powder is in the building, and on what terms: how clean, how far the powder goes, whether the dust collector and the Shuttles' gas suppression and aspirating detection may be impaired for the work, and under what procedure?",
+  "subject_key": "hot-work-in-powder-building",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "At height. For work on or above the 30 ft Shuttles, how far beyond 35 ft should the cleared area reach, and must powder trays leave a unit before anyone works on it?",
+  "subject_key": "hot-work-at-height",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Process heat. NFPA 51B-2019's scope names heat treating. Are the induction melt, the 650 °C furnace and its water quench, and the laser printers process equipment under their own rules (NFPA 86 for the furnace? not checked here), each enclosure a designated area, or part of the hot-work program?",
+  "subject_key": "process-heat-hot-work-scope",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Fire blankets. Wanted at the melt and the printers at all, or is stop, drop and roll with the right clothing (#452) preferred? Wool or fibreglass, and to which standard?",
+  "subject_key": "fire-blankets-wanted",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "EHS"
+  ],
+  "question": "Water. Is a cold, untempered hand spray acceptable on an ANSI Z358.1 shower's supply? Is 2.3-2.8 m from the DED far enough for the one water outlet near hot work, or should it move? Any concern with gel dressings (mostly water) kept at the powder stations?",
+  "subject_key": "burn-cooling-water-location",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "EHS"
+  ],
+  "question": "First aid with one person per shift. How many people need first-aid training, which kit class (ANSI Z308.1 A or B) per station, and does a fire watch mean hot work always needs two people?",
+  "subject_key": "first-aid-one-person-shift",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "fire-blanket-burn-kit",
+  "pr": "#478",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "A melt that gets out. For a breach of the rePowder's chamber or a dropped crucible, is a dry-sand tray under the chamber door wanted, and are the rePowder's bonded floor plates an acceptable surface for molten metal?",
+  "subject_key": "melt-breach-sand-tray",
+  "src": "vertical-lab/safety/fire-blanket-burn-kit.md §8. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Are the tray enclosures and their 2 in branches part of a \"dust collection system\" under IFC 2203 and NFPA 484, with the conveying-velocity and cleanout rules reaching into the downcomers inside the VLM?",
+  "subject_key": "tray-exhaust-dust-collection-system",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "Indoors or outside: will you accept a wet-type collector listed for aluminium indoors (the IFC 2203.3.1.1 exception), and which listing do you want to see?",
+  "subject_key": "wet-collector-indoors",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal",
+   "fire-protection engineer"
+  ],
+  "question": "Isolation: does a wet collector still need the DN100 passive flap valve on its inlet, or a chemical barrier? Is one valve on the header enough for all the powder branches (six downcomers, the hand-weighing enclosure and the sieving cell)?",
+  "subject_key": "explosion-isolation-valve",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "The dock's face seal (conductive silicone, under 10⁶ Ω) and its bonded sliding joint: do they count as \"connections\" within the 18 in flexible-hose rule (IFC 2203.3.2)?",
+  "subject_key": "dock-seal-flexible-hose",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal",
+   "electrical engineer"
+  ],
+  "question": "With exhaust drawn from trays inside a Shuttle, is the Shuttle's interior a classified location? Does that change the dock's electrics (the CombiTac, the cylinders' sensors, the flow switch)?",
+  "subject_key": "shuttle-interior-classification",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Do a recirculating HEPA balance enclosure, or the Sentry Air ductless hood on tray M, count as indoor dry collectors for aluminium?",
+  "subject_key": "recirculating-hepa-indoor-collector",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal",
+   "EHS"
+  ],
+  "question": "Should the dust hazard analysis treat each exhausted tray as its own process? Who sets the powder each tray may hold, against the 25 lb open-use limit per control area?",
+  "subject_key": "dha-per-tray-powder-limit",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal"
+  ],
+  "question": "May the fume system carry the furnace's vent, resin, IPA and flux together, and how high must its stack be?",
+  "subject_key": "fume-system-stack",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "fire marshal",
+   "electrical engineer"
+  ],
+  "question": "Does the powder system's fan need standby power if the lab is F-1 with control areas rather than an H room?",
+  "subject_key": "powder-fan-standby-power",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §9. Questions for a safety professional or the fire marshal"
+ },
+ {
+  "topic": "hand-wash-sinks",
+  "pr": "#473",
+  "audience": [
+   "landlord"
+  ],
+  "question": "Drain, cheaper: Back S1 onto the restroom core's wet wall if the lab's exit is near it: little or no trench. Depends on the building's plan. Worth asking for at the tour",
+  "subject_key": "restroom-wet-wall",
+  "src": "vertical-lab/safety/hand-wash-sinks.md §5 Plumbing in a typical high-bay building"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "vendor"
+  ],
+  "question": "So, if the glovebox can use it (ask Inert), choose the nitrogen mix, duct the purifier's regeneration vent to the exhaust, and close the cylinder whenever no regeneration is running.",
+  "subject_key": "forming-gas-balance-glovebox",
+  "src": "vertical-lab/safety/hydrogen-detection.md §2 Where wet powder can occur"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "Kardex"
+  ],
+  "question": "Kardex has to agree to the penetration. It is the same question as the aspirating smoke detection the facility doc puts inside the units, and one sample pipe could serve both.",
+  "subject_key": "shuttle-roof-penetration",
+  "src": "vertical-lab/safety/hydrogen-detection.md §4 Sensors: what kind, and where (Where)"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "Kardex"
+  ],
+  "question": "A vent at each Shuttle's top (ask Kardex). Holding the trays' idle heat to a 5 K rise already takes about 460-790 m³/h of air per unit (notes/ups.md). If that air leaves from the top, it also clears any hydrogen.",
+  "subject_key": "shuttle-top-vent",
+  "src": "vertical-lab/safety/hydrogen-detection.md §6 Interlocks"
+ },
+ {
+  "topic": "hydrogen-detection",
+  "pr": "#471",
+  "audience": [
+   "vendor"
+  ],
+  "question": "The forming gas and that zone's argon close where the machine allows (a question for the makers).",
+  "subject_key": "argon-shutoff-on-alarm",
+  "src": "vertical-lab/safety/hydrogen-detection.md §6 Interlocks (Alarm row)"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "Kardex"
+  ],
+  "question": "Racks with a pocket for each jar and Kardex's height check at the opening make it rare. Nobody has asked Kardex how rare.",
+  "subject_key": "vlm-jar-drop-rate",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §4 When it happens inside a VLM"
+ },
+ {
+  "topic": "sharps-broken-glass",
+  "pr": "#476",
+  "audience": [
+   "Kardex",
+   "vendor"
+  ],
+  "question": "A powder cloud inside a unit may also trip its aspirating smoke detection, which would start that suppression: ask Kardex and Fike.",
+  "subject_key": "powder-cloud-trips-suppression",
+  "src": "vertical-lab/safety/sharps-broken-glass.md §4 When it happens inside a VLM"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "vendor"
+  ],
+  "question": "Ask MiR or the integrator whether today's Fleet still has evacuation zones and a fire-alarm input.",
+  "subject_key": "mir-fleet-evacuation-input",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §3 On a fire alarm: the robots"
+ },
+ {
+  "topic": "egress-and-emergency-info",
+  "pr": "#477",
+  "audience": [
+   "Kardex",
+   "vendor"
+  ],
+  "question": "If the alarm comes from the column's own aspirating detector, whether to move a tray at all is Kardex's and Fike's call. Ask them both, along with what the shutter and the extractor do when power fails.",
+  "subject_key": "vlm-shutter-alarm-power-fail",
+  "src": "vertical-lab/safety/egress-and-emergency-info.md §3 On a fire alarm: the VLM openings"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "vendor",
+   "Kardex"
+  ],
+  "question": "Ask every vendor for a sound level at 1 m in the quote: Kardex, Haas, AMAZEMET, the compressor and the collector. #331's quote list is where it goes.",
+  "subject_key": "vendor-sound-levels",
+  "src": "vertical-lab/safety/exposure-monitoring.md §4 Noise (What to do in the design)"
+ },
+ {
+  "topic": "exposure-monitoring",
+  "pr": "#487",
+  "audience": [
+   "vendor"
+  ],
+  "question": "Metals: by ICP (NIOSH 7300, 7302 or 7303, or OSHA ID-125G) from the same filters. Name every element in §2.1 when ordering, and ask which of them the lab's digestion recovers.",
+  "subject_key": "lab-digestion-recovery",
+  "src": "vertical-lab/safety/exposure-monitoring.md §2.4 How to sample"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "Kardex"
+  ],
+  "question": "Kardex hasn't been asked about a second window in each slot's side wall (Ø64 mm, and two rod holes).",
+  "subject_key": "duct-dock-in-side-wall",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §What is ours, what is sourced, what is not done"
+ },
+ {
+  "topic": "exhausted-enclosures-combitac-exhaust",
+  "pr": "#480",
+  "audience": [
+   "vendor"
+  ],
+  "question": "Malvern's Aero S extraction flow, and the SnowPods' own exhaust, weren't checked.",
+  "subject_key": "aero-s-snowpod-exhaust-flow",
+  "src": "vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md §What is ours, what is sourced, what is not done"
+ }
+]
