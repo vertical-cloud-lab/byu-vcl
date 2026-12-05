@@ -513,10 +513,13 @@ the rail's end. The MiR's charger is in the gap left of the VLM; it matters only
 | Vention MachineMotion 2 | 85-264 V | 1200 W typical |
 | UR10e control box | 100-240 V | 350 W typical, 615 W maximum |
 | MiR Charge 48V | 100-240 V, a 15 A outlet | 48 V, 40 A out |
-| Aconity MIDI, Inert glovebox | not found | not found |
+| Aconity MIDI | 400 V 3-phase + N + PE, 50 Hz (3Dnatives' listing, not Aconity's own figure; [voltage.md](voltage.md)) | 32 A, up to about 22 kVA at that breaker |
+| Inert PureLab HE glovebox | 110-120 or 200-240 V 1-phase, 50/60 Hz, two outlets (Inert's manual, NIST's copy; [voltage.md](voltage.md)) | main breaker 15 A at 110 V |
 
-The wire EDM is the biggest single load. With the VLM, the rePowder and the trays, the line needs a three-phase panel
-of its own. Its size waits on the two figures not found.
+The wire EDM's 13 kVA is the biggest published load. The MIDI's 32 A at 400 V is a breaker rating from a third party
+at 50 Hz, so confirm it with Aconity before sizing anything on it. With the VLM, the rePowder and the trays, the line
+needs a three-phase panel of its own. (These two rows read "not found" until round 21: PR #321 found both on
+2026-11-04, and [voltage.md](voltage.md) has had them since round 13.)
 
 ### Caveats
 

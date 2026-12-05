@@ -296,6 +296,38 @@ Round 10's outcome for each open point is in the last column.
 | ICP-MS as a module; the OT-2 and acids; a standalone fume hood with a harsh-chemicals liquid handler (Hamilton?); a sleeve for the arms | ✅ `icpms.py`, [`icpms.md`](icpms.md): a polypropylene trace-metals hood with an acid-rated dilutor (Hamilton's own table rates its STAR head unsuitable for nitric acid) and a hot block; an Agilent 7850 + SPS 4 beside it; the arm in a PTFE-laminate cover; a clip; where it goes on the floor, for run A |
 | UR10e replaced by the UR12e? Rename everywhere? | ✅ a pure rename (June 2025), mechanically unchanged ([`ur12e.md`](ur12e.md)): every frame drawn from now on says UR12e (`scene.ON_SCREEN`), the cards and description too; code, notes and old records keep UR10e |
 
+### Nov 25 01:03: every prompt behind the visualizations, as a PDF (PR #385)
+
+The request: [PR #318, 2026-11-25](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7149166326):
+"open a new PR that makes a PDF with every single comment and prompt I've written in relation to the building up of
+this visualization with links to the outputs, the original comments ... and links to related prompts and comments
+from DAL".
+
+| Point | Status |
+|---|---|
+| The PDF, each comment with its reply, run, videos and PRs | ✅ [PR #385](https://github.com/vertical-cloud-lab/byu-vcl/pull/385): [`vertical-lab-prompts.pdf`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e45e7e6/docs/vertical-lab-prompts/vertical-lab-prompts.pdf), 130 pages, 12.6 MB. It is based on `main`, not on this branch, and is not merged |
+| Links to DAL's related prompts and comments, with 5-7 word labels | ✅ 56 links in seven groups, at the end of the PDF |
+| Kept current | 🟡 the first build stopped at 24 November (44 pages, 83 comments). PR #385's own run of 2026-12-05 brought it to 5 December: 206 comments and prompts in 55 threads. Each later round needs its `fetch.py` and `build.py` run again |
+
+### Nov 25 – Dec 2: the highlights and the overviews (PR #390)
+
+The first request: [PR #318, 2026-11-25](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7175729752):
+"Cut a 2 to 3 minute highlight of round 15's long-form: one shot from each chapter of the alloy route ..., then the
+whole lab at speed, with short captions naming each instrument." The later editions were asked for on
+[PR #390](https://github.com/vertical-cloud-lab/byu-vcl/pull/390), which was merged here in round 21. Details:
+[`highlight.md`](highlight.md); every upload is in [`out/youtube.md`](../out/youtube.md).
+
+| Point | Status |
+|---|---|
+| Nov 25: a 2 to 3 minute highlight of round 15's long-form, unlisted | ✅ [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) (2:42, eight shots, the last the whole lab at speed), after a first upload, [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY); both unlisted |
+| Nov 28: the alloy route, what's new and the digital twin | ✅ [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) (3:38), cut from round 16's long-form. It is **public**, and still the newest public highlight |
+| Nov 30: an overview only, 60 to 90 seconds, no numbers | ✅ [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) (1:14, ten shots), with the closing shot rendered again after a first upload, [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo); both unlisted |
+| Dec 1: the highlight recut from round 18's long-form, with the safety batch | ✅ [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) (3:46, 19 shots), unlisted. It is the current highlight; every shot was checked frame against frame |
+| Dec 2: the overview recut from round 19's long-form, with a safety shot | ✅ [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) (1:21, eleven shots), unlisted. It is the current overview |
+| A highlight cut from round 19 | ❌ not asked for: "don't make a new highlight edition. Its round-18 cut stays unless a shot in it is wrong" |
+| The superseded cuts taken down | ❌ November's highlight is still public and the earlier uploads are still unlisted. The upload token can't change a video's privacy: that takes `@claude-youtube` or YouTube Studio |
+| The overview's closing shot with the safety batch's props | ❌ it is still the 30 November render, on round 16's scene ([`highlight.md`](highlight.md), "Not done") |
+
 ### Nov 26: "address [PR #371's check] in full and rerender and get on YouTube" (round 16)
 
 The check: [#371, 2026-11-26](https://github.com/vertical-cloud-lab/byu-vcl/pull/371#issuecomment-7184403979). The video:
@@ -329,3 +361,15 @@ The request: [PR #318, 2026-12-01](https://github.com/vertical-cloud-lab/byu-vcl
 | Hydrogen heads: one count per layout | ✅ 5 / 7 / 9, the glovebox's head firm; `safety/handoffs.md`'s round-19 block for #344, #489 and #331 |
 | PR #331: the GXT5s' N bundles; Eaton's 9PX3000RTN-L against tray D; 28 cameras; Kardex question 7 and the 75 mm stroke | ✅ all four ([`procurement/infrastructure.md`](../procurement/infrastructure.md), sections 1, 7, 8 and 15, merged here in round 21) |
 | The long-form rebuilt, unlisted, what it supersedes; #390's table | ✅ [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) (1:32:55, 73 chapters), superseding round 18's ivSOQAFFWHM; `safety/handoffs.md`'s #390 section has every shot's time in it |
+
+### Dec 2: "round 20: tidy-ups after round 19" (round 20)
+
+The request: [PR #318, 2026-12-02](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7361400215),
+four short fixes. Nothing was rendered. Details: the README's "Round 20" section.
+
+| Point | Status |
+|---|---|
+| The prep shot's time in PR #390's recut | ✅ 4001.4-4013.6 s in round 18's video, 2.4 s later than the recipe had it; round 19's follows, 4002.04-4014.24 s ([`out/r18_highlight_map.json`](../out/r18_highlight_map.json), [`out/r19_highlight_map.json`](../out/r19_highlight_map.json)) |
+| Chapters 3 and 5's audits, re-run with the bond plates read as floor | ✅ chapter 3: 0 of 3,410 frames (192 as rendered); chapter 5: 3 (35 as rendered). With the plates back on `sb_steel`, chapter 3 gave its 192 again frame for frame. 🟡 chapter 5's `sb_steel` check and its re-run MiR250 report were left for round 21 (below) |
+| The gallery glazing's price | ✅ $5,125 ($3,690-6,560) for 61 ft² of glass and the 21 ft² staff door ([`safety/price_r20.py`](../safety/price_r20.py)). 💬 two questions are still unanswered: whether the staff door is priced at the glass rate, and whether $45-80/ft² is too high |
+| The turnaround's `PARK['left']` | ✅ deleted from `atom_base.py` and `atom_ground.ATOMIZER_SPOTS`; [`atom_parks_check.py`](../atom_parks_check.py) re-run: 18 parks, the nearest 110 mm from a prop |
