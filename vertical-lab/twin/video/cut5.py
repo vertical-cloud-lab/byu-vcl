@@ -283,11 +283,46 @@ def facts() -> dict:
     # which of the replay's lines hold for this seed (a line is spoken only when its `when` does)
     f["money_story"] = bool(f["money_spent"] and f["long_flat"] and d90 is not None and d90 >= last - 1.0
                             and not f["conv_money_spent"])
+    f.update(why_facts())
     f["al_story"] = bool(f["auto_al_both"] and not f["auto_al_same_day"] and f["conv_al_both"])
     f["cu_story"] = bool(f["auto_cu_same_day"] and not f["conv_cu_T1_hit"] and not f["conv_cu_T2_hit"])
     f["has_room"] = bool("room_day" in f)
     f["has_cell"] = bool("cell_day" in f)
     _S["facts"] = f
+    return f
+
+
+def _usd_say(v: float) -> str:
+    """Dollars as the narration says them: '34 thousand dollars', '1.2 million dollars'."""
+    v = float(v)
+    if abs(v) >= 1e6:
+        return f"{v / 1e6:.1f} million dollars"
+    if abs(v) >= 1e3:
+        return f"{v / 1e3:.0f} thousand dollars"
+    return f"{v:.0f} dollars"
+
+
+def why_facts() -> dict:
+    """What the line at the "why" mark says: why each lab stops or keeps spending (Sterling's YouTube comments at
+    11:32 and 11:54 of Ty6njW-GF74), from the panel's own cases (replay5.why_lab, on the run's records). One of
+    why_money (a limited round: the automated lab stops for money, the conventional lab spends on), why_free (no
+    limit: both labs keep spending), why_auto_stalls (no limit: the automated lab stops starting designs anyway)
+    holds, or none, and the line is left out."""
+    wa, wc = R5.why_lab("auto"), R5.why_lab("conv")
+    f = dict(why_day=f"{wa['day']:.0f}", auto_spent_say=_usd_say(wa["spent"]), conv_spent_say=_usd_say(wc["spent"]),
+             auto_pace_say=_usd_say(wa["pace_week"]), auto_new_week=f"{wa['new_week']:.0f}",
+             conv_new_week=f"{wc['new_week']:.0f}", auto_waits=R5._and(wa["waits"]) or "nothing",
+             conv_waits=R5._and(wc["waits"]) or "nothing",
+             conv_unfinished=wc["unfinished"] or "both of its campaigns have passed both targets",
+             conv_finish=(f"It isn't finished either: {wc['unfinished_say']}." if wc["unfinished"] else
+                          "Both of its campaigns have passed both targets."))
+    f["conv_slower"] = bool(wc["slower"])
+    f["why_money"] = bool(wa["limited"] and wa["state"] == "stopped" and wa["money_stop"] and wa["d90"] is not None
+                          and wc["state"] == "spending" and f["conv_slower"])
+    f["why_free"] = bool(not wa["limited"] and wa["state"] == "spending" and wc["state"] == "spending"
+                         and round(wa["new_week"]) >= 1)
+    f["why_auto_stalls"] = bool(not wa["limited"] and wa["state"] != "spending" and bool(wa["waits"]))
+    f["conv_unfinished_on"] = bool(wc["unfinished"])
     return f
 
 
