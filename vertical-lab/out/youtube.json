@@ -121,6 +121,315 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/dag/route_dag_ch1.mp4": [
+   {
+    "id": "7OnsMz56Aks",
+    "sha256": "62c989551af29f1cbd0d00ea418d1dd304fe7bb143154c48e1cc43b6f7aabb0b",
+    "bytes": 288056,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:41Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 1 (the charge), as a route diagram (2-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 14,
+    "file": "out/r21/dag/route_dag_ch1.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch1.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch2.mp4": [
+   {
+    "id": "ZHc9z9qSHNA",
+    "sha256": "40e05c4c592ed072289b11ae3e747a10e0266b1f64f84dfc4faee5e5707d47cc",
+    "bytes": 113088,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:42Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 2 (atomizing), as a route diagram (2-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch2.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch2.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch3.mp4": [
+   {
+    "id": "C51cM7YlIKk",
+    "sha256": "18fe1c33d3c0aa6a5d86bb1ab3cb090029a3d640961224e1dceec25551bf65e6",
+    "bytes": 178577,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:44Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 3 (sieving and printing), as a route diagram (2-D)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch3.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch3.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch4.mp4": [
+   {
+    "id": "ycckbU619ao",
+    "sha256": "6378ae05dded8d079628203b68a7ccce52efe8df0eab6222d477f79c45c56ce6",
+    "bytes": 184871,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:45Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 4 (the powder checked), as a route diagram (2-D)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch4.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch4.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch5.mp4": [
+   {
+    "id": "-0L2Y6fngso",
+    "sha256": "426324861a1358d53e19ce7e45c59cbf48033f75b58437fa34d4512586e7f09d",
+    "bytes": 217122,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:47Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 5 (cut and tested), as a route diagram (2-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch5.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch5.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch6.mp4": [
+   {
+    "id": "vgfS3ISE7m8",
+    "sha256": "c7b55ee9d1e4237ad35f634a71b2d87f5c5fdeb1f5575e47dad0d769dfe71388",
+    "bytes": 197045,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:49Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 6 (sample prep), as a route diagram (2-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch6.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch6.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/dag/route_dag_ch7.mp4": [
+   {
+    "id": "Ez2N03Dodio",
+    "sha256": "c2ff1b01a386398a370c9b0d046e2fa08559c9d6a5e37f0ed7e6e5c3c265220c",
+    "bytes": 197244,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:51Z",
+    "title": "Vertical cloud lab: the alloy route, chapter 7 (characterized), as a route diagram (2-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 7,
+    "file": "out/r21/dag/route_dag_ch7.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch7.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/fabrication/form4.mp4": [
+   {
+    "id": "4Nu3FFJAnVo",
+    "sha256": "d9798e3c589e164a60f781fa218b9e72418435db3c34997a534ef015a615cae7",
+    "bytes": 567025,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:29Z",
+    "title": "Vertical cloud lab: Formlabs Form 4, resin 3D printer (MSLA) (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 12,
+    "file": "out/r21/fabrication/form4.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form4.mp4)",
+    "replaces": [
+     "CUbPUI80hUw"
+    ]
+   }
+  ],
+  "../r21/fabrication/form_cure.mp4": [
+   {
+    "id": "v8owLhi6-Rc",
+    "sha256": "0ebc57636782cf8fbde7c09530f376cac9bb9beed554881e170a6fd11f72a852",
+    "bytes": 807083,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:32Z",
+    "title": "Vertical cloud lab: Formlabs Form Cure (2nd Gen), post-cure chamber, 405 nm and heat (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 10,
+    "file": "out/r21/fabrication/form_cure.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form_cure.mp4)",
+    "replaces": [
+     "2onKGbvpitg"
+    ]
+   }
+  ],
+  "../r21/fabrication/form_wash.mp4": [
+   {
+    "id": "we3e6bkm1aA",
+    "sha256": "0fd47272742662df73e026aeaf003be7975645c4109f43890ef54c283cef2fa8",
+    "bytes": 558090,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:30Z",
+    "title": "Vertical cloud lab: Formlabs Form Wash (2nd Gen), wash station for resin parts (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 12,
+    "file": "out/r21/fabrication/form_wash.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form_wash.mp4)",
+    "replaces": [
+     "YxCa5PSPo70"
+    ]
+   }
+  ],
+  "../r21/fabrication/lumenpnp.mp4": [
+   {
+    "id": "A-N5RR04kdc",
+    "sha256": "78cb7550272758fe511dc3349f41b0d64d7b54b8b17fd4e3d30a660b9863a2b7",
+    "bytes": 2594986,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:35Z",
+    "title": "Vertical cloud lab: Opulo LumenPnP v4, open-source pick-and-place (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 41,
+    "file": "out/r21/fabrication/lumenpnp.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/lumenpnp.mp4)",
+    "replaces": [
+     "C18_6trh74o"
+    ]
+   }
+  ],
+  "../r21/fabrication/meltio_m450.mp4": [
+   {
+    "id": "ZWShBacdtPE",
+    "sha256": "e777cc80785254f0883918aa26cb0791edbce706b6689c15474fcf2a36a75095",
+    "bytes": 609610,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:27Z",
+    "title": "Vertical cloud lab: Meltio M450, compact wire-laser DED (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 19,
+    "file": "out/r21/fabrication/meltio_m450.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/meltio_m450.mp4)",
+    "replaces": [
+     "0Vyq16t4N4I"
+    ]
+   }
+  ],
+  "../r21/fabrication/metalone.mp4": [
+   {
+    "id": "QMJ6oSsDEvw",
+    "sha256": "87d0145b56420a19a0f075e43ae16c4b420c2be9bdef297c4d6ae4ceb81daa1f",
+    "bytes": 700461,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:23Z",
+    "title": "Vertical cloud lab: Sharebot MetalONE, desktop metal printer (LPBF) (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 22,
+    "file": "out/r21/fabrication/metalone.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/metalone.mp4)",
+    "replaces": [
+     "Axw_rl1BmaM"
+    ]
+   }
+  ],
+  "../r21/fabrication/mprint.mp4": [
+   {
+    "id": "TAwueO3Ax_g",
+    "sha256": "f92bd314b383fba0cea96f497d669e4518aa7aca047d4be854c53275244153c3",
+    "bytes": 812576,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:26Z",
+    "title": "Vertical cloud lab: One Click Metal MPRINT, compact metal printer (LPBF) (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 31,
+    "file": "out/r21/fabrication/mprint.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/mprint.mp4)",
+    "replaces": [
+     "A8v0xCkkITQ"
+    ]
+   }
+  ],
+  "../r21/fabrication/snowpod.mp4": [
+   {
+    "id": "R_86jsbzF6c",
+    "sha256": "664e4de0f9bab62065ef17289cf2f47ea44f803103347327819b3f6f453c5002",
+    "bytes": 681640,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:24Z",
+    "title": "Vertical cloud lab: SnowX SnowPod, desktop metal printer (LPBF), pre-release (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 22,
+    "file": "out/r21/fabrication/snowpod.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/snowpod.mp4)",
+    "replaces": [
+     "aj-lJrPx8AU"
+    ]
+   }
+  ],
+  "../r21/fabrication/stencil.mp4": [
+   {
+    "id": "fyQ8RiVdx-0",
+    "sha256": "c26cbcffc7dda67fa91e06548cc5adf942c8d9f8f0efdc27e68df9aa4eb81939",
+    "bytes": 509522,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:33Z",
+    "title": "Vertical cloud lab: DDM Novastar SPR-45VA, solder paste stencil printer, semi-automatic (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 12,
+    "file": "out/r21/fabrication/stencil.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/stencil.mp4)",
+    "replaces": [
+     "f3IpbzgKxV8"
+    ]
+   }
+  ],
+  "../r21/fabrication_tour.mp4": [
+   {
+    "id": "QKVGWFc8L3o",
+    "sha256": "f8c26bb25d8ef77325e2c973bf51e8c7ee4c1fbc566f1127129f1b850072cc8f",
+    "bytes": 7681893,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:38Z",
+    "title": "Vertical cloud lab: compact metal printers, resin printing and PCB assembly (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 181,
+    "file": "out/r21/fabrication_tour.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication_tour.mp4)",
+    "replaces": [
+     "8ecMvddUhmw"
+    ]
+   }
+  ],
   "../r21/instruments/ded.mp4": [
    {
     "id": "4tIAfPqzqpo",
@@ -299,6 +608,25 @@
     "replaces": []
    }
   ],
+  "../r21/instruments/stream_cam.mp4": [
+   {
+    "id": "EDnve1xio7k",
+    "sha256": "25fbc8c236aa6eae335f9a956b4d983b4f1a02dc1fb19c72126e10daa6ea5de8",
+    "bytes": 977824,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:21Z",
+    "title": "Vertical cloud lab: Pi 5 stream camera for a tray, HQ Camera + Camera Module 3 Wide (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 20,
+    "file": "out/r21/instruments/stream_cam.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/stream_cam.mp4)",
+    "replaces": [
+     "Kt4l8KxMPhI"
+    ]
+   }
+  ],
   "../r21/instruments/tensile_h.mp4": [
    {
     "id": "cwucTL63a9w",
@@ -313,6 +641,23 @@
     "run": "V3",
     "seconds": 17,
     "file": "out/r21/instruments/tensile_h.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/tensile_h.mp4)",
+    "replaces": []
+   }
+  ],
+  "../r21/safety.mp4": [
+   {
+    "id": "TOi_Ggtxcrg",
+    "sha256": "4556d9e6bda9851e1d97435f00621e46f8686ed65cc0b7c38d41469f19b55228",
+    "bytes": 5001914,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:35:40Z",
+    "title": "Vertical cloud lab: safety (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 55,
+    "file": "out/r21/safety.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/safety.mp4)",
     "replaces": []
    }
   ],
@@ -532,7 +877,8 @@
     "commit": "29175d4",
     "uploaded": "2026-11-04T09:18:24Z",
     "title": "Vertical cloud lab: Formlabs Form 4, resin 3D printer (MSLA) (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "4Nu3FFJAnVo"
    }
   ],
   "fabrication/form_cure.mp4": [
@@ -543,7 +889,8 @@
     "commit": "5c5053d",
     "uploaded": "2026-11-04T07:02:58Z",
     "title": "Vertical cloud lab: Formlabs Form Cure (2nd Gen), post-cure chamber, 405 nm and heat (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "v8owLhi6-Rc"
    }
   ],
   "fabrication/form_wash.mp4": [
@@ -554,7 +901,8 @@
     "commit": "5c5053d",
     "uploaded": "2026-11-04T07:03:00Z",
     "title": "Vertical cloud lab: Formlabs Form Wash (2nd Gen), wash station for resin parts (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "we3e6bkm1aA"
    }
   ],
   "fabrication/lumenpnp.mp4": [
@@ -575,7 +923,8 @@
     "commit": "83c9a92",
     "uploaded": "2026-11-04T09:18:26Z",
     "title": "Vertical cloud lab: Opulo LumenPnP v4, open-source pick-and-place (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "A-N5RR04kdc"
    }
   ],
   "fabrication/meltio_m450.mp4": [
@@ -596,7 +945,8 @@
     "commit": "52a137a",
     "uploaded": "2026-11-04T09:18:27Z",
     "title": "Vertical cloud lab: Meltio M450, compact wire-laser DED (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "ZWShBacdtPE"
    }
   ],
   "fabrication/metalone.mp4": [
@@ -607,7 +957,8 @@
     "commit": "ccf8f5e",
     "uploaded": "2026-11-04T07:03:05Z",
     "title": "Vertical cloud lab: Sharebot MetalONE, desktop metal printer (LPBF) (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "QMJ6oSsDEvw"
    }
   ],
   "fabrication/mprint.mp4": [
@@ -618,7 +969,8 @@
     "commit": "ccf8f5e",
     "uploaded": "2026-11-04T07:03:07Z",
     "title": "Vertical cloud lab: One Click Metal MPRINT, compact metal printer (LPBF) (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "TAwueO3Ax_g"
    }
   ],
   "fabrication/snowpod.mp4": [
@@ -629,7 +981,8 @@
     "commit": "ccf8f5e",
     "uploaded": "2026-11-04T07:03:09Z",
     "title": "Vertical cloud lab: SnowX SnowPod, desktop metal printer (LPBF), pre-release (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "R_86jsbzF6c"
    }
   ],
   "fabrication/stencil.mp4": [
@@ -640,7 +993,8 @@
     "commit": "e264bae",
     "uploaded": "2026-11-04T07:03:10Z",
     "title": "Vertical cloud lab: DDM Novastar SPR-45VA, solder paste stencil printer, semi-automatic",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "fyQ8RiVdx-0"
    }
   ],
   "fabrication_tour.mp4": [
@@ -671,7 +1025,8 @@
     "commit": "1a65b8b",
     "uploaded": "2026-11-04T09:17:57Z",
     "title": "Vertical cloud lab: compact metal printers, resin printing and PCB assembly (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "QKVGWFc8L3o"
    }
   ],
   "instruments/cubxl_corrosion.mp4": [
@@ -934,7 +1289,8 @@
     "commit": "038debc",
     "uploaded": "2026-11-04T07:02:47Z",
     "title": "Vertical cloud lab: Pi 5 stream camera for a tray, HQ Camera + Camera Module 3 Wide (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "EDnve1xio7k"
    }
   ],
   "instruments/tray_dock.mp4": [

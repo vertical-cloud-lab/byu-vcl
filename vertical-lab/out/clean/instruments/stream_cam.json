@@ -43,5 +43,18 @@
    "start_frame": 489,
    "end_frame": 593
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/stream_cam.mp4",
+  "sha256": "25fbc8c236aa6eae335f9a956b4d983b4f1a02dc1fb19c72126e10daa6ea5de8",
+  "bytes": 977824,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/stream_cam.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "EDnve1xio7k",
+  "round": 21,
+  "run": "V3"
+ }
 }
