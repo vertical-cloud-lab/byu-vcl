@@ -48,12 +48,12 @@ def test_switches_and_ids():
 
 
 def test_arms_pre_is_tier1():
-    """Tier 1's rows (made before the notes) are ``arms_pre``: the same ids and the same configs, switches off."""
+    """Tier 1's rows (made before the notes) are ``arms_pre``: the same ids and the same configs, switches off. Since
+    round 6c (2026-12-05) ``arms`` is its five-year grid (twin/tests/test_round6c.py), with the notes on."""
     pre, arms = B6.EXPERIMENTS["arms_pre"], B6.EXPERIMENTS["arms"]
-    assert len(pre) == len(arms) == 4 * 3 * B6.N_SEEDS
-    assert all("dec4" not in c["opts"] and B6.run_id(c).startswith("r6_") for c in pre)
-    assert all(c["opts"]["dec4"] is True and B6.run_id(c).startswith("r6b_") for c in arms)
-    assert {B6.run_id(c).split("_", 1)[1] for c in pre} == {B6.run_id(c).split("_", 1)[1] for c in arms}
+    assert len(pre) == 4 * 3 * B6.N_SEEDS
+    assert all("dec4" not in c["opts"] and "r6c" not in c["opts"] and B6.run_id(c).startswith("r6_") for c in pre)
+    assert all(c["opts"]["dec4"] is True and B6.run_id(c).startswith("r6c_") for c in arms)
     assert all(c["opts"].get("dec4") is True for n, cs in B6.EXPERIMENTS.items() if n != "arms_pre" for c in cs)
     rows = B6.load("arms_pre")
     if rows:                                             # the committed rows: every config is arms_pre's own

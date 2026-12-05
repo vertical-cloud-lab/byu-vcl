@@ -123,13 +123,72 @@ def _supply(v):
     return dict(max_d=d) if d > 0 else None
 
 
-def _cfg(lab, plan, policy, stock, seed, days=DAYS, **opts):
+# Sterling's answers to round 6's six decisions (PR 427, 2026-12-05; twin/round6c.py): the used-equipment trade-off,
+# heteroscedastic noise and metal never waited for, each a switch of ``opts['r6c']`` (True: all on; a dict naming the
+# ones off, ``r6c=no-used`` on the command line), with the Dec 4 notes on. Run ids ``r6c_...``. The grid's stock rule is
+# ``generous`` (the lean rule leaves the grid), its horizon five years (``DAYS6C``: no stopping rule, read at two, three
+# and five), and the decade run ten (``DECADE``). Round 6c draws every run's market and breakdowns over ten years, so
+# that a seed's 2-, 3-, 5- and 10-year runs are one run stopped at different days. ``pre0=60`` (decision 6, a
+# sensitivity) orders the plates and hBN nozzles 60 days before t = 0; run ids end ``_pre60``.
+R6C_KEYS = ("used", "hetero", "stock")  # twin.round6c.R6C (a test holds them equal)
+DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
+DECADE = 3652                          # the decade run's
+ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))
+
+
+def _r6c(v):
+    """``opts['r6c']`` as the grid writes it: True (all on), a dict naming only the switches that are off, or None
+    (round 6b: the key is left out)."""
+    if isinstance(v, str):
+        t = v.strip().lower()
+        if t in ("1", "true", "yes", "on", "all"):
+            v = True
+        elif t in ("0", "false", "no", "off", "none", ""):
+            v = False
+        else:
+            off = [w.strip()[3:] if w.strip().startswith("no-") else None for w in t.split(",")]
+            bad = [w for w, o in zip(t.split(","), off) if o not in R6C_KEYS]
+            if bad:
+                raise ValueError(f"r6c: {bad} (give no-{'|no-'.join(R6C_KEYS)}, comma-separated, or true/false)")
+            v = {k: False for k in off}
+    if isinstance(v, dict):
+        bad = sorted(set(v) - set(R6C_KEYS))
+        if bad:
+            raise ValueError(f"r6c: unknown switches {bad}")
+        off = {k: False for k in R6C_KEYS if not v.get(k, True)}
+        return off or True
+    return True if v else None
+
+
+def _pre0(v):
+    """``opts['pre0']``: ``dict(days=d)`` (the plates and nozzles ordered ``d`` days before t = 0), or None."""
+    if v is None or v is False:
+        return None
+    if isinstance(v, dict):
+        v = v.get("days")
+    if isinstance(v, str) and v.strip().lower() in ("", "0", "false", "no", "off", "none"):
+        return None
+    d = float(v)
+    return dict(days=d) if d > 0 else None
+
+
+def _cfg(lab, plan, policy, stock, seed, days=None, **opts):
     o = dict(lab=lab, decisions="nominal", atom="derived", used=True, hpc=dict(scale=HPC_SCALE), dec4=True)
     for k, v in opts.items():
         if k == "dec4":
             v = _dec4(v)
             if v is None:
                 o.pop("dec4", None)
+                continue
+        if k == "r6c":                     # round 6c's switches (twin/round6c.py): off unless given
+            v = _r6c(v)
+            if v is None:
+                o.pop("r6c", None)
+                continue
+        if k == "pre0":                    # decision 6's sensitivity: off unless given
+            v = _pre0(v)
+            if v is None:
+                o.pop("pre0", None)
                 continue
         if k == "supply":                  # the lean-stock supply limit (round 6b ``SUPPLY``): off unless given
             v = _supply(v)
@@ -143,49 +202,77 @@ def _cfg(lab, plan, policy, stock, seed, days=DAYS, **opts):
         if k == "used" and isinstance(v, str):
             v = v.lower() in ("1", "true", "yes")
         o[k] = v
-    return dict(lab=lab, plan=plan, policy=policy, stock=stock, seed=int(seed), days=days, opts=o)
+    if days is None:                       # round 6c's grid runs five years; earlier rounds' two
+        days = DAYS6C if o.get("r6c") else DAYS
+    return dict(lab=lab, plan=plan, policy=policy, stock=stock, seed=int(seed), days=int(days), opts=o)
 
 
 def _arms(seeds, arms=ARMS, **opts):
     return [_cfg(lab, plan, p, stock, s, **opts) for s in seeds for p in POLICIES for lab, plan, stock in arms]
 
 
+def _arms6c(seeds, arms=ARMS6C, policies=POLICIES, days=DAYS6C, **opts):
+    """Round 6c's arms: Sterling's answers on (``r6c``), generous stock, five years unless ``days`` says."""
+    return [_cfg(lab, plan, p, stock, s, days=days, **dict(dict(r6c=True), **opts))
+            for s in seeds for p in policies for lab, plan, stock in arms]
+
+
 _S = range(N_SEEDS)
 _V = ARMS[:2]
+_V6 = ARMS6C[:1]
+_DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Sterling: at least 12)
+SENS_DAYS = 730                        # round 6c's sensitivities: two years, paired with the grid's two-year readout
 EXPERIMENTS = {
-    # comparison 1, like with like four ways: the same policy and the same stock rule in both labs (with the Dec 4 notes)
-    "arms": _arms(_S),
-    # tier 1 as it ran (finished 2026-11-29): the same arms before the Dec 4 notes (round 6, ids r6_...), kept as the
-    # "before" of what the notes change
+    # tier 1 as it ran (finished 2026-11-29): round 6 before the Dec 4 notes (ids r6_...), two years, both stock rules
     "arms_pre": _arms(_S, dec4=False),
-    # comparison 2: round 4's three plans (parallel is "arms"), stocked
-    "plans": [_cfg("vertical", pl, p, "reorder", s) for s in _S for p in POLICIES for pl in ("wait", "external")],
-    # decision time: no delay and slow windows (nominal is "arms"), the four arms
-    "dec_none": _arms(_S, decisions="none"),
-    "dec_slow": _arms(_S, decisions="slow"),
-    # the automated atomizer's cycle: 3 h and slow (derived is "arms"), the automated lab both ways
-    "atom": [c for a in ("3h", "slow") for c in _arms(_S, _V, atom=a)],
-    # late crucibles: the pool arrives after the cell is integrated; the automated lab both ways
-    "crucibles_late": _arms(_S, _V, crucibles=dict(late_d=LATE_D)),
-    # what used equipment buys: the automated lab with every station bought new, stocked
-    "noused": _arms(_S, _V[:1], used=False),
-    # the HPC stream's scale (the main arms run at HPC_SCALE), both labs stocked; the largest scale on its own, last,
-    # since a run there costs hours of stream alone (notes/twin_round6.md, section 4)
+    # comparison 1 from round 6c (Sterling's answers, 2026-12-05): the same policy in both labs, metal never waited
+    # for, five years with no stopping rule (read at two, three and five years); ids r6c_...
+    "arms": _arms6c(_S),
+    # the decade run: ten years, 12 seeds an arm, read at 2, 3, 5 and 10 years and for the first day within 5, 2 and
+    # 1 % of the oracle's best; the cheap arms (both labs' heuristics and funnels, the conventional lab's networks)
+    # and each network in the automated lab on its own, so that a plan can take what it can afford
+    "decade": [c for c in _arms6c(_DS, days=DECADE) if not (c["lab"] == "vertical" and c["policy"] != "fast")],
+    "decade_pkgfn3": _arms6c(_DS, _V6, ("pkgfn3",), days=DECADE),
+    "decade_bofn3": _arms6c(_DS, _V6, ("bofn3",), days=DECADE),
+    # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
+    # same draws: round 6c's runs are prefix-identical)
+    # decision 6: the plates and hBN nozzles ordered 60 days before t = 0
+    "pre60": _arms6c(_S, days=SENS_DAYS, pre0=60),
+    # comparison 2: round 4's three plans (parallel is "arms")
+    "plans": [_cfg("vertical", pl, p, "generous", s, days=SENS_DAYS, r6c=True)
+              for s in _S for p in POLICIES for pl in ("wait", "external")],
+    # decision time: no delay and slow windows (nominal is "arms"), both labs
+    "dec_none": _arms6c(_S, days=SENS_DAYS, decisions="none"),
+    "dec_slow": _arms6c(_S, days=SENS_DAYS, decisions="slow"),
+    # the automated atomizer's cycle: 3 h and slow (derived is "arms")
+    "atom": [c for a in ("3h", "slow") for c in _arms6c(_S, _V6, days=SENS_DAYS, atom=a)],
+    # late crucibles: the pool arrives after the cell is integrated
+    "crucibles_late": _arms6c(_S, _V6, days=SENS_DAYS, crucibles=dict(late_d=LATE_D)),
+    # what used equipment buys: the automated lab with every station bought new
+    "noused": _arms6c(_S, _V6, days=SENS_DAYS, used=False),
+    # the HPC stream's scale (the main arms run at HPC_SCALE), both labs; the largest scale on its own, last
     "hpc": [c for sc in HPC_SCALES if sc not in (HPC_SCALE, HPC_SCALES[-1])
-            for c in _arms(_S, ARMS[::2], hpc=dict(scale=sc))],
-    f"hpc{HPC_SCALES[-1]}": _arms(_S, ARMS[::2], hpc=dict(scale=HPC_SCALES[-1])),
+            for c in _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=sc))],
+    f"hpc{HPC_SCALES[-1]}": _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=HPC_SCALES[-1])),
 }
-# the order of work: the comparison first, then what it rests on, then the sensitivities
-TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "noused": 3, "crucibles_late": 3, "atom": 4, "dec_none": 4, "dec_slow": 4,
-         f"hpc{HPC_SCALES[-1]}": 5}
+# the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
+TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "pre60": 2, "noused": 3, "crucibles_late": 3, "atom": 4,
+         "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7, "decade_bofn3": 7}
 
 
 def run_id(cfg):
     o = cfg.get("opts") or {}
     d4 = o.get("dec4")
-    parts = ["r6b" if d4 else "r6", cfg["lab"], cfg["plan"], cfg["policy"], cfg["stock"], f"s{cfg['seed']}"]
+    r6c = o.get("r6c")
+    parts = ["r6c" if r6c else ("r6b" if d4 else "r6"), cfg["lab"], cfg["plan"], cfg["policy"], cfg["stock"],
+             f"s{cfg['seed']}"]
     if isinstance(d4, dict) and any(not d4.get(k, True) for k in D4):
         parts.append("no-" + "-".join(k for k in D4 if not d4.get(k, True)))
+    if isinstance(r6c, dict) and any(not r6c.get(k, True) for k in R6C_KEYS):
+        parts.append("no6c-" + "-".join(k for k in R6C_KEYS if not r6c.get(k, True)))
+    pre = (o.get("pre0") or {}).get("days")
+    if pre:
+        parts.append(f"pre{pre:g}")
     if o.get("decisions", "nominal") != "nominal":
         parts.append(f"dec-{o['decisions']}")
     if o.get("atom", "derived") != "derived":
@@ -202,10 +289,11 @@ def run_id(cfg):
     if sup:
         parts.append(f"supply{sup:g}")
     for k in sorted(o):
-        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply"):
+        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply", "r6c", "pre0"):
             continue
         parts.append(f"{k}-{o[k]}")
-    if cfg.get("days", DAYS) != DAYS:
+    base = DAYS6C if r6c else DAYS         # the days are named when they differ from the round's horizon
+    if cfg.get("days", base) != base:
         parts.append(f"d{cfg['days']}")
     return "_".join(str(p) for p in parts)
 
@@ -268,9 +356,13 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
                  for k in ("flaime_al", "onr_cu")}
         pols = make_policies(cfg["policy"], cfg["seed"])
         from twin import round6b as R6B
-        # the Dec 4 notes or the supply limit (round 6b's classes; with every Dec 4 switch off they are round 6), or
-        # tier 1's engine
-        cls = R6B.Twin6b if (R6B.d4_of(cfg.get("opts")) or (cfg.get("opts") or {}).get("supply")) else R6.Twin6
+        from twin import round6c as R6C
+        # Sterling's answers (round 6c's classes), the Dec 4 notes or the supply limit (round 6b's; with every Dec 4
+        # switch off they are round 6), or tier 1's engine
+        if R6C.r6c_of(cfg.get("opts")):
+            cls = R6C.Twin6c
+        else:
+            cls = R6B.Twin6b if (R6B.d4_of(cfg.get("opts")) or (cfg.get("opts") or {}).get("supply")) else R6.Twin6
         tw = cls(specs, pols, plan=cfg["plan"], seed=cfg["seed"], horizon_days=days, opts=cfg.get("opts"),
                  pol_names=pol_names(cfg["policy"]))
     t0, c0, load0 = time.time(), time.process_time(), os.getloadavg()
@@ -356,6 +448,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
                           for d in sorted(c["demonstrated"], key=lambda d: d["t_h"])])
     out["r4"] = tw.report()
     out["r6"] = r6
+    if getattr(tw, "r6c", None) is not None:       # round 6c: the run read at two, three, five and ten years
+        from twin import round6c as R6C
+        out["readouts"] = R6C.readouts(tw, out)
     out["torch_rng_used"] = R.torch_rng_used(rng0)
     out["env"] = R.fingerprint()
     code1 = _code()
@@ -553,10 +648,16 @@ def base_cfg(cfg):
 
 
 def _off(cfg):
-    """The same run without the Dec 4 notes: the run ``checks/smoke.json`` timed (tier 1's engine)."""
+    """The same run without the Dec 4 notes or round 6c, over two years and stocked (a ``generous`` arm as its
+    ``reorder`` one): the run ``checks/smoke.json`` timed (tier 1's engine)."""
     o = dict(cfg.get("opts") or {})
     o.pop("dec4", None)
-    return dict(cfg, opts=o)
+    r6c = o.pop("r6c", None)
+    o.pop("pre0", None)
+    out = dict(cfg, opts=o)
+    if r6c:
+        out.update(days=DAYS, stock="reorder" if cfg["stock"] == "generous" else cfg["stock"])
+    return out
 
 
 def dec4_factor(rec=None) -> dict:
@@ -683,6 +784,36 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
         work = max(out[g0]["seconds_2y"] - stream, 0.0)
         out[g] = dict(seconds_2y=round(work * r + stream, 1),
                       how=out[g0]["how"] + f"; its work (less the stream) x {r:.2f} for the Dec 4 notes (measured)")
+    # round 6c's runs past two years: the automated lab's networks at their arm's late rate (``late_rates``: tier 1's
+    # segments from day 560 on, where their cost a day stops growing), anything else by days
+    lr = late_rates()
+    for g, (g0, c) in real.items():
+        D = int(c.get("days", DAYS))
+        if g not in out or D == DAYS:
+            continue
+        s2 = out[g]["seconds_2y"]
+        r = lr.get((c["policy"], c["lab"]))
+        if r is not None and D > DAYS:
+            out[g]["seconds"] = round(s2 + r[0] * (D - DAYS), 1)
+            out[g]["seconds_high"] = round(s2 + r[1] * (D - DAYS), 1)
+            out[g]["how"] += (f"; then {D - DAYS} days at {r[0]:g} CPU-s a day (tier 1's median late rate for the "
+                              f"arm; its 75th percentile, {r[1]:g}, gives seconds_high)")
+        else:
+            out[g]["seconds"] = round(s2 * D / DAYS, 1)
+            out[g]["how"] += f"; times {D}/{DAYS} days"
+    return out
+
+
+def late_rates() -> dict:
+    """CPU seconds a simulated day past day 560 in the automated lab's network arms, by (policy, lab): (median, 75th
+    percentile) of tier 1's stocked arm (``checks/r6c/cost.json``, made by ``checks/r6c/cost.py``)."""
+    p = CHECKS / "r6c" / "cost.json"
+    rec = json.loads(p.read_text()) if p.exists() else {}
+    out = {}
+    for key, v in (rec.get("arms") or {}).items():
+        pol, lab, stock = key.split("/")
+        if stock == "reorder" and v.get("late_rate_median"):
+            out[(pol, lab)] = (float(v["late_rate_median"]), float(v["late_rate_p75"]))
     return out
 
 
@@ -738,7 +869,7 @@ def _ratio(ratios, c, var):
 def est_seconds(cfg, tm=None) -> float | None:
     tm = timings() if tm is None else tm
     t = tm.get(group_key(cfg))
-    return None if t is None else float(t["seconds_2y"])
+    return None if t is None else float(t.get("seconds", t["seconds_2y"]))
 
 
 def _left():
@@ -1067,7 +1198,7 @@ def status(write=True):
             tot_left += len(l)
             tot_runs += len(d) + len(l)
             t = tm.get(g)
-            sec = None if t is None else t["seconds_2y"]
+            sec = None if t is None else t.get("seconds", t["seconds_2y"])
             h = None if sec is None else sec * len(l) / 3600.0
             if h is None:
                 unknown += len(l)
