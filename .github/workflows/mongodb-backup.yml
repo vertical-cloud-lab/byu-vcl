@@ -9,8 +9,11 @@ name: Weekly MongoDB backup to Zenodo
 #             or modified, scans that for credentials and personal data, and checks the
 #             snapshot restores into a throwaway MongoDB. No Claude here.
 #   review    A Claude session reads only the new and modified documents, following
-#             mongodb-backup/REVIEW.md, and writes a verdict. It gets no database or
-#             Zenodo credentials: just this job's read-only GITHUB_TOKEN and one seat token.
+#             mongodb-backup/REVIEW.md, and writes a verdict. It also writes the record's
+#             overview (what the record holds now, for a first-time reader) and this
+#             version's changelog entry, from a field-name profile of the whole snapshot.
+#             It gets no database or Zenodo credentials: just this job's read-only
+#             GITHUB_TOKEN and one seat token.
 #   publish   No Claude. Uploads the snapshot as a new version and publishes it only if
 #             the scan found nothing AND the verdict says publish. Otherwise it leaves an
 #             unpublished draft and posts what was flagged on a tracking issue
@@ -31,6 +34,10 @@ on:
     inputs:
       dry_run:
         description: Snapshot and review only; don't touch Zenodo
+        type: boolean
+        default: false
+      force:
+        description: Make a new version even if nothing changed (e.g. to refresh the description)
         type: boolean
         default: false
 
@@ -89,10 +96,16 @@ jobs:
 
       - name: Work out what changed
         id: diff
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
           python mongodb-backup/backup.py diff --cur "$RUNNER_TEMP/cur" --prev "$RUNNER_TEMP/prev" \
-            --review "$RUNNER_TEMP/review" --github-output "$GITHUB_OUTPUT"
+            --review "$RUNNER_TEMP/review" --github-output "$GITHUB_OUTPUT" $FORCE
           cat "$RUNNER_TEMP/review/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Profile the snapshot for the description
+        if: steps.diff.outputs.changed == 'true'
+        run: python mongodb-backup/backup.py profile --snapshot "$RUNNER_TEMP/cur" --review "$RUNNER_TEMP/review"
 
       - name: Scan the new and modified documents
         id: scan
@@ -271,8 +284,9 @@ jobs:
             Zenodo (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
             Your instructions are in mongodb-backup/REVIEW.md in this checkout. Read that file
-            first and follow it. The material is in _review/. Write only _review/verdict.json.
-            A later job, not you, publishes or holds the snapshot based on your verdict.
+            first and follow it. The material is in _review/. Write only _review/verdict.json
+            and _review/description.json. A later job, not you, publishes or holds the
+            snapshot based on your verdict.
           claude_args: |
             --model ${{ env.REVIEW_MODEL }}
             --effort ${{ env.REVIEW_EFFORT }}
@@ -284,7 +298,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: verdict
-          path: _review/verdict.json
+          path: |
+            _review/verdict.json
+            _review/description.json
           if-no-files-found: warn
           retention-days: 14
 
@@ -366,6 +382,9 @@ jobs:
           if [ "$PUBLISH" = "true" ]; then flag="--publish"; fi
           python mongodb-backup/backup.py publish --snapshot "$RUNNER_TEMP/cur" \
             --attach "$RUNNER_TEMP/CHANGES.md" $flag \
+            --previous "$RUNNER_TEMP/review/previous" --summary "$RUNNER_TEMP/review/summary.md" \
+            --description-json "$RUNNER_TEMP/verdict/description.json" \
+            --description-out "$RUNNER_TEMP/description.html" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --result "$RUNNER_TEMP/result.json"
           { echo '```json'; cat "$RUNNER_TEMP/result.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
