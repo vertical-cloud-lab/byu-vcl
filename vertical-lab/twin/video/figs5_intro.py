@@ -499,8 +499,10 @@ def lines() -> list:
 
 def say_more(texts) -> dict:
     """Respellings for the voice that the cut's own (narration.SAY) lack: a number with a thousands separator is said
-    in words, because the phonemizer reads its comma as a pause ('122, 880')."""
+    in words, because the phonemizer reads its comma as a pause ('122, 880'); from round 6, EBSD letter by letter."""
     out = {}
+    if D.ROUND >= 6 and any("EBSD" in t for t in texts):  # chg2: said as a word ("ebbst") until spelled out, as the
+        out["EBSD"] = "E B S D"                             # experiment chapter does (experiments.SAY_MORE)
     for t in texts:
         for tok in _BIG.findall(t):
             w = _word(int(tok.replace(",", "")))
