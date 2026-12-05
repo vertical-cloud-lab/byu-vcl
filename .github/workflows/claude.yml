@@ -145,12 +145,8 @@ jobs:
       # account is reachable only through @claude-onshape-admin. See CLAUDE.md.
       ONSHAPE_USERNAME: ${{ secrets.ONSHAPE_USERNAME }}
       ONSHAPE_PASSWORD: ${{ secrets.ONSHAPE_PASSWORD }}
-      # The lab's Higgsfield (higgsfield.ai) subscription, e-mail + password sign-in. Every
-      # generation spends paid credits. See .claude/skills/higgsfield/SKILL.md.
-      HIGGSFIELD_EMAIL: ${{ secrets.HIGGSFIELD_EMAIL }}
-      HIGGSFIELD_PASSWORD: ${{ secrets.HIGGSFIELD_PASSWORD }}
-      # Dedicated Epic Games account, for Unreal Engine on Higgsfield's GPU Harness.
-      # TOTP seed = its authenticator-app 2FA key. See the higgsfield skill.
+      # Dedicated Epic Games account, for Unreal Engine only.
+      # TOTP seed = its authenticator-app 2FA key. See the EPIC_* row in CLAUDE.md.
       EPIC_EMAIL: ${{ secrets.EPIC_EMAIL }}
       EPIC_PASSWORD: ${{ secrets.EPIC_PASSWORD }}
       EPIC_TOTP_SEED: ${{ secrets.EPIC_TOTP_SEED }}
