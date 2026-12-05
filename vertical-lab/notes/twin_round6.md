@@ -1262,7 +1262,8 @@ From [`out/twin6/tables6.md`](../out/twin6/tables6.md) (section numbers below ar
   (1.1-1.2x, intervals from 0.7-1.0) or to copper's T1 (1.0-1.4x, intervals from 0.8-0.9), nor to copper's T2 with BOFN
   or pKGFN (1.3-1.4x, from 0.9). With the automated lab lean and the conventional lab stocked, the conventional lab
   gets to aluminium's T1 first (0.8-0.9x) and to copper's T1 with BOFN and pKGFN (0.9x), though the intervals reach 1:
-  stocking matters as much as the lab there.
+  stocking matters as much as the lab there. Paired by seed, both stocked, the automated lab got to copper's T1 first in only 9-10
+  of 16 seeds (`tables6.md`, section 1's paired differences).
 * **Money by category, to day 730 (section 4).** The automated lab: its campaigns' own money $2.0-4.7M (stock is
   71-84 % of it), and the lab's own $5.8-5.9M (new capital $4.16M, used $68k, the facility $1.15M, labour
   $0.41-0.52M). The conventional lab: own money $0.20-0.50M (partners and services are two thirds of the heuristic's
@@ -1394,7 +1395,7 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 | 2 | The same policy in both labs, beside the rule-of-thumb conventional lab | PR 394; PR 405, 11-27 | T1 (every row is one policy in both labs) | - |
 | 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table | - |
 | 4 | Two targets: the best existing alloy on this synthetic benchmark, and halfway | PR 394 | 13.5; T | T3 (new) needs his yes or no |
-| 5 | Paired intervals, counts, lower bounds where an arm misses in some seeds | PR 394 | T1-T3 (bootstrap intervals, `>=`, hits) | Paired mean differences, as round 3b gave, are not in like6 |
+| 5 | Paired intervals, counts, lower bounds where an arm misses in some seeds | PR 394 | T1-T3 (bootstrap intervals, `>=`, hits; T1's paired differences and who got there first) | - |
 | 6 | Cost on one stated basis per table, saying what's left out | PR 394; PR 400 | T4-T5 (each table states its basis) | - |
 | 7 | Round 3's economics: fixed costs, cost per alloy, cost to each target with equipment | PR 400, 11-27 | T5; 13.6 | - |
 | 8 | Round 4's three plans under the facility window | PR 400; PR 405 | Experiment `plans` (tier 2) | Not run |
@@ -1482,5 +1483,4 @@ are now the baseline (13.1). The three places now say so.
 * The supply switch is off in tier 1b's plan unless Sterling turns it on (13.4); as built it doesn't hold fresh
   orders, whose leads cause the longest waits that are left.
 * T3 needs Sterling's yes or no (13.5).
-* Paired mean differences in the like-with-like tables, as round 3b gave them.
 * The video's `_lab_part` fix (13.12).

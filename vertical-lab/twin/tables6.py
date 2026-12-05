@@ -53,6 +53,16 @@ def _fac(r, money=False):
     return s + f"; {r['hit_vert']}/{r['n']} vs {r['hit_conv']}/{r['n']}"
 
 
+def _pd(r):
+    if r is None or r.get("n_both") is None:
+        return "-"
+    first = f"first {r['v_first']}-{r['c_first']}"
+    if not r["n_both"]:
+        return f"none both; {first}"
+    se = f" ± {r['diff_se']:.0f}" if r.get("diff_se") is not None else ""
+    return f"{r['diff_mean']:+.0f}{se} d (n={r['n_both']}); {first}"
+
+
 def _arm_name(a):
     return f"{LNAME[a['lab']]}, {PNAME[a['policy']]}, {SNAME[a['stock']]}"
 
@@ -101,6 +111,16 @@ def tables(S) -> str:
                      f"{_fac(c.get('reorder|reorder'))} | {_fac(c.get('reorder|lean'))} | "
                      f"{_fac(c.get('lean|reorder'))} |")
         L.append("")
+    L += ["### Paired differences", "",
+          "Conventional minus automated, in days, over the seeds where both got there (mean ± standard error, and how "
+          "many seeds), and in how many seeds each lab got there first (automated-conventional; a seed where only one "
+          "got there counts for it).", "",
+          "| Campaign | Target | Policy | both lean | both stocked |", "|---|---|---|---|---|"]
+    for r in S["four_way"]:
+        c = r["cells"]
+        L.append(f"| {CAMPS[r['camp']]} | {r['target']} | {r['vert_name']} | {_pd(c.get('lean|lean'))} | "
+                 f"{_pd(c.get('reorder|reorder'))} |")
+    L.append("")
     L += ["### Own money to the target, like with like", "",
           "The conventional lab's median own money (stock, consumables, partners and services) on the day it first "
           "got there, over the automated lab's; the lab's money left out on this basis (section 5 adds it).", "",
@@ -205,8 +225,9 @@ def tables(S) -> str:
 
     # ------------------------------------------------------------------ 5. money to each target, per alloy
     L += ["## 5. Money to each target, and per alloy", "",
-          "Own money on the day the campaign first got there (median over the seeds that did), and with its share "
-          "of the lab's money paid by then (capital at purchase).", "",
+          "Own money on the day the campaign first got there (median over the seeds that did): its stock, "
+          "consumables, partners and services, as the row's `spend_to_target` counts it (the scale-up stages left "
+          "out); and with its share of the lab's money paid by then (2 : 1, capital at purchase).", "",
           "| Arm | Campaign | T1 own | T1 with the lab's | T2 own | T2 with the lab's | T3 own | T3 with the lab's |",
           "|---|---|---|---|---|---|---|---|"]
     for k, a in _arms(S):
@@ -396,15 +417,19 @@ def tables(S) -> str:
     U = S["used"]
     L += ["## 13. Used equipment", "",
           f"From the market survey (`{U.get('source')}`, issue 424): what the automated lab bought used, over its arms' "
-          "seeds (the purchase is the same rule in every arm).", "",
-          "| Arm | Item | seeds | faulty | paid | saved | days saved, median (min) | later than new | expected days "
+          "seeds. The rule decides before the campaigns start, so arms with the same seeds buy the same.", "",
+          "| Arms | Item | seeds | faulty | paid | saved | days saved, median (min) | later than new | expected days "
           "saved |", "|---|---|---|---|---|---|---|---|---|"]
+    rows = {}
     for k, items in U["arms"].items():
         a = S["arms"].get(k)
         for it, v in items.items():
-            L.append(f"| {_arm_name(a) if a else k} | {v['name']} | {v['n']} | {v['faulty']} | {_usd(v['usd_paid'])} | "
-                     f"{_usd(v['usd_saved'])} | {v['days_bought_median']:.0f} ({v['days_bought_min']:.0f}) | "
-                     f"{v['later_than_new']} | {v['expected_days_saved']:.1f} |")
+            cells = (f"{v['name']} | {v['n']} | {v['faulty']} | {_usd(v['usd_paid'])} | {_usd(v['usd_saved'])} | "
+                     f"{v['days_bought_median']:.0f} ({v['days_bought_min']:.0f}) | {v['later_than_new']} | "
+                     f"{v['expected_days_saved']:.1f}")
+            rows.setdefault(cells, []).append(f"{PNAME[a['policy']]}, {SNAME[a['stock']]}" if a else k)
+    for cells, names in rows.items():
+        L.append(f"| {'all six' if len(names) == 6 else '; '.join(names)} | {cells} |")
     L += ["", "The survey's verdict on every station the automated lab buys:", "",
           "| Station | used market | used allowed | lead (weeks) | expected days saved | bought used |",
           "|---|---|---|---|---|---|"]

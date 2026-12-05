@@ -46,6 +46,31 @@ The conventional lab's Kaplan-Meier median day over the automated lab's, the sam
 | T3 | BOFN | >= 1.7x; 16/16 vs 2/16 | >= 1.3x; 11/16 vs 2/16 | >= 1.3x; 11/16 vs 2/16 | >= 1.7x; 16/16 vs 2/16 |
 | T3 | pKGFN | >= 1.5x; 13/16 vs 3/16 | >= 1.4x; 11/16 vs 3/16 | >= 1.4x; 11/16 vs 3/16 | >= 1.5x; 13/16 vs 3/16 |
 
+### Paired differences
+
+Conventional minus automated, in days, over the seeds where both got there (mean ± standard error, and how many seeds), and in how many seeds each lab got there first (automated-conventional; a seed where only one got there counts for it).
+
+| Campaign | Target | Policy | both lean | both stocked |
+|---|---|---|---|---|
+| Aluminium | T1 | heuristic | +19 ± 21 d (n=16); first 10-6 | +35 ± 31 d (n=16); first 10-6 |
+| Aluminium | T1 | BOFN | +172 ± 38 d (n=14); first 13-3 | +68 ± 21 d (n=16); first 12-4 |
+| Aluminium | T1 | pKGFN | +165 ± 45 d (n=15); first 13-3 | +63 ± 28 d (n=16); first 10-6 |
+| Aluminium | T2 | heuristic | +203 ± 65 d (n=8); first 14-2 | +113 ± 43 d (n=11); first 13-3 |
+| Aluminium | T2 | BOFN | +168 ± 46 d (n=12); first 13-3 | +99 ± 29 d (n=16); first 13-3 |
+| Aluminium | T2 | pKGFN | +135 ± 51 d (n=10); first 14-2 | +88 ± 38 d (n=15); first 11-5 |
+| Aluminium | T3 | heuristic | none both; first 0-1 | +181 d (n=1); first 2-0 |
+| Aluminium | T3 | BOFN | +160 ± 41 d (n=9); first 15-1 | +155 ± 40 d (n=11); first 15-1 |
+| Aluminium | T3 | pKGFN | +244 ± 73 d (n=4); first 16-0 | +180 ± 56 d (n=10); first 15-1 |
+| Copper | T1 | funnel | +148 ± 38 d (n=13); first 14-2 | +35 ± 48 d (n=13); first 9-7 |
+| Copper | T1 | BOFN | +98 ± 41 d (n=15); first 12-4 | +43 ± 51 d (n=14); first 10-6 |
+| Copper | T1 | pKGFN | +90 ± 39 d (n=13); first 12-4 | +7 ± 31 d (n=13); first 9-7 |
+| Copper | T2 | funnel | +144 ± 54 d (n=7); first 15-1 | +42 ± 50 d (n=9); first 12-4 |
+| Copper | T2 | BOFN | +88 ± 44 d (n=10); first 15-1 | +16 ± 62 d (n=10); first 12-4 |
+| Copper | T2 | pKGFN | +101 ± 38 d (n=12); first 13-3 | -9 ± 69 d (n=10); first 11-5 |
+| Copper | T3 | funnel | +344 d (n=1); first 16-0 | +185 ± 56 d (n=3); first 16-0 |
+| Copper | T3 | BOFN | -73 ± 139 d (n=2); first 15-1 | -83 d (n=1); first 10-2 |
+| Copper | T3 | pKGFN | -59 ± 104 d (n=2); first 12-2 | -76 ± 37 d (n=2); first 9-3 |
+
 ### Own money to the target, like with like
 
 The conventional lab's median own money (stock, consumables, partners and services) on the day it first got there, over the automated lab's; the lab's money left out on this basis (section 5 adds it).
@@ -243,7 +268,7 @@ The lab's money (capital, facility, labour) at each quarter's end:
 
 ## 5. Money to each target, and per alloy
 
-Own money on the day the campaign first got there (median over the seeds that did), and with its share of the lab's money paid by then (capital at purchase).
+Own money on the day the campaign first got there (median over the seeds that did): its stock, consumables, partners and services, as the row's `spend_to_target` counts it (the scale-up stages left out); and with its share of the lab's money paid by then (2 : 1, capital at purchase).
 
 | Arm | Campaign | T1 own | T1 with the lab's | T2 own | T2 with the lab's | T3 own | T3 with the lab's |
 |---|---|---|---|---|---|---|---|
@@ -637,22 +662,12 @@ As run (medians over seeds): charges, the share that waited for stock, the days 
 
 ## 13. Used equipment
 
-From the market survey (`out/twin6/market/summary.csv`, issue 424): what the automated lab bought used, over its arms' seeds (the purchase is the same rule in every arm).
+From the market survey (`out/twin6/market/summary.csv`, issue 424): what the automated lab bought used, over its arms' seeds. The rule decides before the campaigns start, so arms with the same seeds buy the same.
 
-| Arm | Item | seeds | faulty | paid | saved | days saved, median (min) | later than new | expected days saved |
+| Arms | Item | seeds | faulty | paid | saved | days saved, median (min) | later than new | expected days saved |
 |---|---|---|---|---|---|---|---|---|
-| automated, heuristic / funnel, stocked | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, heuristic / funnel, stocked | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
-| automated, heuristic / funnel, lean | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, heuristic / funnel, lean | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
-| automated, BOFN, stocked | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, BOFN, stocked | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
-| automated, BOFN, lean | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, BOFN, lean | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
-| automated, pKGFN, stocked | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, pKGFN, stocked | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
-| automated, pKGFN, lean | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
-| automated, pKGFN, lean | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
+| all six | FANUC ROBOCUT wire EDM | 16 | 5 | $47k | $183k | 41 (-14) | 2 | 32.0 |
+| all six | Instron 68FM-100 floor frame with grips and extensometer | 16 | 2 | $21k | $154k | 21 (-10) | 3 | 21.5 |
 
 The survey's verdict on every station the automated lab buys:
 
@@ -692,12 +707,7 @@ The survey's verdict on every station the automated lab buys:
 
 ## 14. The replay seed
 
-The replay seed: the one seed near the median for both labs and both campaigns together. For each lab
-(``arm`` and the conventional lab's arm with the same policy and stock rule, found from the loaded rows unless
-given), each campaign and target T1 and T2, a seed's distance is how far its day to the target (730 if never) is
-from the arm's median, in units of that quantity's interquartile range over seeds (at least 7 days); the seed whose
-largest distance of the eight is smallest is picked (ties: the lowest seed). Round 5 used the automated arm alone.
-A replay never changes seed: both labs are replayed on this one.
+The replay seed: the one seed near the median for both labs and both campaigns together. For each lab (the replayed arm, and the conventional lab's arm with the same policy and stock rule), each campaign and targets T1 and T2, a seed's distance is how far its day to the target (730 if never) is from that arm's median, in interquartile ranges over seeds (at least 7 days). The seed whose largest distance of the eight is smallest is picked; ties go to the lower seed. Round 5 used the automated arm alone. A replay never changes seed: both labs and both campaigns are replayed on this one.
 
 For the replayed arm (`r6_vertical_parallel_bofn3_reorder` beside `r6_conventional_external_bofn3_reorder`), the pick is **seed 6** (largest distance 0.27 interquartile ranges). Every seed's eight distances (automated / conventional, aluminium / copper, T1 / T2), smallest largest-distance first:
 

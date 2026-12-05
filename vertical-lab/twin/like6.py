@@ -256,7 +256,9 @@ def arm_stats(arm, camp, tv, seeds=None) -> dict:
 
 def factor(conv, vert, camp, tv, x="days", n_boot=2000, seed=0):
     """The conventional arm's Kaplan-Meier median (days, or own dollars to the target) over the automated arm's, on
-    the seeds both have: like3b.factor with round 6's money."""
+    the seeds both have, with a paired bootstrap interval: like3b.factor with round 6's money. Also the paired
+    difference (conventional minus automated) over the seeds where both got there, and in how many seeds each got
+    there first (a seed where only one did counts for that one)."""
     seeds = sorted(set(conv) & set(vert))
     if len(seeds) < MIN_SEEDS:
         return None
@@ -280,8 +282,13 @@ def factor(conv, vert, camp, tv, x="days", n_boot=2000, seed=0):
         boots.append(L3._ratio(L3.km(xc[i], ec[i]), L3.km(xv[i], ev[i])))
     b = np.array([v for v in boots if not math.isnan(v)])
     lo, hi = (float(np.quantile(b, 0.025)), float(np.quantile(b, 0.975))) if len(b) else (float("nan"),) * 2
+    both = ec & ev
+    d = (xc - xv)[both]
+    inf_c, inf_v = np.where(ec, xc, np.inf), np.where(ev, xv, np.inf)
     return dict(n=n, median_conv=mc, median_vert=mv, factor=f, bound=bound, lo=lo, hi=hi, hit_conv=int(ec.sum()),
-                hit_vert=int(ev.sum()))
+                hit_vert=int(ev.sum()), n_both=int(both.sum()), diff_mean=float(d.mean()) if len(d) else None,
+                diff_se=float(d.std(ddof=1) / math.sqrt(len(d))) if len(d) > 1 else None,
+                v_first=int(np.sum(inf_v < inf_c)), c_first=int(np.sum(inf_c < inf_v)))
 
 
 def _f(r, money=False):
@@ -840,12 +847,14 @@ def _pair_of(arm) -> dict | None:
 
 
 def median_seed(arm, T, conv=None) -> dict | None:
-    """The replay seed: the one seed near the median for both labs and both campaigns together. For each lab
-    (``arm`` and the conventional lab's arm with the same policy and stock rule, found from the loaded rows unless
-    given), each campaign and target T1 and T2, a seed's distance is how far its day to the target (730 if never) is
-    from the arm's median, in units of that quantity's interquartile range over seeds (at least 7 days); the seed whose
-    largest distance of the eight is smallest is picked (ties: the lowest seed). Round 5 used the automated arm alone.
-    A replay never changes seed: both labs are replayed on this one."""
+    """The replay seed: the one seed near the median for both labs and both campaigns together. For each lab (the
+    replayed arm, and the conventional lab's arm with the same policy and stock rule), each campaign and targets T1
+    and T2, a seed's distance is how far its day to the target (730 if never) is from that arm's median, in
+    interquartile ranges over seeds (at least 7 days). The seed whose largest distance of the eight is smallest is
+    picked; ties go to the lower seed. Round 5 used the automated arm alone. A replay never changes seed: both labs
+    and both campaigns are replayed on this one.
+
+    ``arm`` is {seed: row}; ``conv`` is found from the loaded rows (``load_all``) unless given."""
     if conv is None:
         conv = _pair_of(arm)
     arms = {"auto": arm} if not conv else {"auto": arm, "conv": conv}
@@ -906,7 +915,7 @@ def run(n_boot=2000) -> dict:
     S["lookback"] = {key: lookback(A, key) for key, lab, pol, st in main_keys(A)}
     rep = gk("vertical", "parallel", "bofn3", "reorder")
     S["replay"] = dict(arm=rep, conv_arm=gk("conventional", "external", "bofn3", "reorder"),
-                       rule=median_seed.__doc__.split("\n\n")[0] if median_seed.__doc__ else "",
+                       rule=" ".join(median_seed.__doc__.split("\n\n")[0].split()),
                        pick=(S["arms"].get(rep) or {}).get("median_seed"))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "like6.json").write_text(json.dumps(B2._jsonable(S), default=lambda o: sorted(o) if isinstance(o, set)
