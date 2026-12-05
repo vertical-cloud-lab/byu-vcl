@@ -3278,7 +3278,11 @@ Round 5 rebuilt the unit from the real parts, with height, pan and tilt joints:
     sealer, the foam shipper and the Zebra, the station is about 1990 × 650 × 229 mm.
   - Whether a powder is dangerous goods depends on a test (UN N.1 / N.5), not the alloy's name. Coated aluminium
     powder is UN 1309 (Class 4.1) and uncoated UN 1396 (4.3), and USPS takes no flammable solid abroad.
-  - The QR code in the clip is a placeholder pattern.
+  - The jar label's QR code is a real one since round 21 (PR #321's scannable code, brought over): it holds the
+    label's five lines, 37 x 37 modules at 3 px each at 720p, and reads back with OpenCV both as drawn and after a
+    JPEG at quality 40 ([`out/packaging_qr.png`](out/packaging_qr.png), `python3 instruments_lab.py qr`). The clip
+    in the long-form is still round 15's render, with the placeholder pattern, until the packaging tour is drawn
+    again.
 
 ### Could a hot isostatic press fit on the VLM? No.
 
@@ -3870,6 +3874,7 @@ electric one, open to the air.
 
 ```bash
 pip install cadquery pyvista trimesh pycollada pillow numpy scipy python-fcl mujoco coacd psutil   # plus ffmpeg, gifsicle, xvfb
+pip install qrcode opencv-python-headless   # the packaging label's QR code (tour.py packaging), and reading it back (instruments_lab.py qr)
 pip install google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2   # for youtube_upload.py, longform.py upload
 # round 16: the long-form from this round's renders, then round 15's clips recovered from its YouTube copy
 python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080   # through `ssh -D 127.0.0.1:1080 -N -f <user>@<pi>`

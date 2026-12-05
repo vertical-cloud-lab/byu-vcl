@@ -1081,10 +1081,15 @@ def roofbox_parts(e) -> dict:
     return p
 
 
+# round 21: POU_PLATE_MAT=sb_steel puts the plates back on the batch's steel, as round 18's first renders had them,
+# so that an audit can show their frames come back (out/collisions/<clip>_r20_oldplates.json); never set for a render
+PLATE_MAT = os.environ.get("POU_PLATE_MAT", "sb_plate")
+
+
 def plate_parts(e) -> dict:
     """A flush 304 stainless bonding plate under a dock (#485, atom_ground.py's design)."""
     p: dict = {}
-    _a(p, "bond plate", _b(-300, 300, -200, 200, 0, 3), "sb_plate")
+    _a(p, "bond plate", _b(-300, 300, -200, 200, 0, 3), PLATE_MAT)
     return p
 
 

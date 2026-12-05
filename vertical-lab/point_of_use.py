@@ -753,8 +753,12 @@ def floor_meshes() -> dict:
     h = hashlib.sha256(b"".join((HERE / f).read_bytes() for f in ("point_of_use.py", "safety_other.py", "safety.py",
                                                                    "point_of_use_batch.py",
                                                                    "safety/electrical_plan.py"))).hexdigest()[:16]
+    # round 21: the bond plates' material is in the name too. point_of_use_batch.PLATE_MAT comes from POU_PLATE_MAT, so
+    # without it an audit run with the old plates left a cache that every later run on the same runner read as today's
+    import point_of_use_batch as PB
+    plates = "" if PB.PLATE_MAT == "sb_plate" else f"_{PB.PLATE_MAT}"
     path = cache / (f"point_of_use_floor_{h}_{int(SO.ICPMS_ON_FLOOR)}"
-                    f"_{os.environ.get('VLAB_SAFETY_BATCH', '1')}.pkl")
+                    f"_{os.environ.get('VLAB_SAFETY_BATCH', '1')}{plates}.pkl")
     if path.exists():
         return pickle.loads(path.read_bytes())
     by: dict = {}

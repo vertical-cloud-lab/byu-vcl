@@ -17,6 +17,7 @@ Two things here go beyond what ``instruments.Joint`` does, so they live in this 
 """
 from __future__ import annotations
 
+import functools
 import math
 import sys
 from dataclasses import dataclass
@@ -1101,21 +1102,29 @@ PACK = dict(front=-254.0,
             nest_x=-900.0, label=(102.0, 152.0))
 
 
-def _qr(rng_seed=3, n=21):
-    """A QR-like module grid for the drawing: three finder squares and seeded noise. Not a real, scannable code."""
-    rng = np.random.default_rng(rng_seed)
-    g = rng.random((n, n)) < 0.45
-    for (r, c) in ((0, 0), (0, n - 7), (n - 7, 0)):
-        g[r:r + 7, c:c + 7] = False
-        g[r:r + 7, c] = True
-        g[r:r + 7, c + 6] = True
-        g[r, c:c + 7] = True
-        g[r + 6, c:c + 7] = True
-        g[r + 2:r + 5, c + 2:c + 5] = True
-    return g
+# the jar label's lines, as printed beside its QR code; the code holds the same text, a line each (example values).
+# Round 15: the lab's own LPBF cut, and a sample a run can fill (one four-cup run gives about 26-29 g of it)
+JAR_LABEL = ("SAMPLE ID  <run ID>-P01", "AlSi10Mg, 20-63 um", "net 25.0 g", "2026-11-03", "BYU Vertical Cloud Lab")
 
 
-_QR = _qr()
+@functools.lru_cache(maxsize=None)
+def _qr(text: str) -> np.ndarray:
+    """A real QR code of `text` (the qrcode package), as a boolean module grid without its quiet zone. Error correction
+    L: the label's 86 bytes make a version 5 code, 37 x 37 modules. Round 21: PR #321's scannable code, brought over (a
+    seeded placeholder pattern before)."""
+    try:
+        import qrcode
+    except ImportError as e:               # fail rather than draw a pattern that doesn't scan under a caption that says it does
+        raise RuntimeError("the jar label's QR code needs the qrcode package: pip install qrcode") from e
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_L, border=0)
+    q.add_data(text)
+    q.make(fit=True)
+    return np.array(q.get_matrix(), bool)
+
+
+def jar_qr_text() -> str:
+    """What the jar label's QR code holds: its printed lines, one per line, single-spaced."""
+    return "\n".join(" ".join(line.split()) for line in JAR_LABEL)
 
 
 def _draw_packaging_insets(sc, img, s):
@@ -1128,24 +1137,27 @@ def _draw_packaging_insets(sc, img, s):
     fb, fs, fm = font(13 * s, bold=True), font(11.5 * s), font(12 * s, mono=True)
     if aj > 0.02:
         al = int(255 * aj)
+        qr = _qr(jar_qr_text())
+        q = max(2, int(round(3.0 * s)))             # whole px a module, so every module is the same size: 37 modules,
+        #                                             111 px at 720p (PR #321 had 3.0 * s, uneven at 1080p)
         x0, y0 = W * 0.60, 46 * s
-        x1, y1 = W - 10 * s, y0 + 150 * s
+        x1, y1 = W - 10 * s, y0 + 64 * s + qr.shape[0] * q
         d.rounded_rectangle((x0, y0, x1, y1), 6 * s, fill=(255, 255, 255, int(240 * aj)), outline=(120, 124, 130, al))
         d.text((x0 + 10 * s, y0 + 6 * s), "The jar label, from the LX500c (an example layout)", font=fb,
                fill=(20, 20, 24, al))
-        q = 4.2 * s
-        qx, qy = x0 + 12 * s, y0 + 30 * s
-        for r in range(_QR.shape[0]):
-            for c in range(_QR.shape[1]):
-                if _QR[r, c]:
+        qx, qy = int(round(x0 + 14 * s)), int(round(y0 + 34 * s))
+        n = qr.shape[0]
+        # a white quiet zone, a little under the standard's 4 modules where the panel's title is above it
+        d.rectangle((qx - 4 * q, qy - 4 * q, qx + (n + 4) * q, qy + (n + 4) * q), fill=(255, 255, 255, al))
+        for r in range(n):
+            for c in range(n):
+                if qr[r, c]:
                     d.rectangle((qx + c * q, qy + r * q, qx + (c + 1) * q - 1, qy + (r + 1) * q - 1),
                                 fill=(10, 10, 12, al))
-        tx = qx + _QR.shape[1] * q + 14 * s
-        # round 15: the lab's own LPBF cut, and a sample a run can fill (one four-cup run gives about 26-29 g of it)
-        for i, line in enumerate(["SAMPLE ID  <run ID>-P01", "AlSi10Mg, 20-63 um", "net 25.0 g", "2026-11-03",
-                                  "BYU Vertical Cloud Lab"]):
-            d.text((tx, qy + i * 17 * s), line, font=fm, fill=(20, 20, 24, al))
-        d.text((x0 + 10 * s, y1 - 18 * s), "QR: a placeholder pattern, not a real code. Values are examples.",
+        tx = qx + (n + 5) * q
+        for i, line in enumerate(JAR_LABEL):
+            d.text((tx, qy + 4 * s + i * 17 * s), line, font=fm, fill=(20, 20, 24, al))
+        d.text((x0 + 10 * s, y1 - 18 * s), "The QR code holds the label's text and scans. Values are examples.",
                font=fs, fill=(150, 40, 30, al))
     if asl > 0.02:
         al = int(255 * asl)
@@ -1857,3 +1869,47 @@ PLOTS["instruments/hip"] = _draw_hip_overlay
 
 # ===================================================================================================== registry
 REGISTRY = {"cubxl_corrosion": cubxl_corrosion, "ded": ded, "packaging": packaging, "hip": hip}
+
+
+def packaging_qr_figure(path: Path | None = None, size=(1280, 720)) -> dict:
+    """out/packaging_qr.png: the jar-label panel exactly as the packaging clip draws it over a 1280 x 720 frame
+    (_draw_packaging_insets, the inset fully faded in), on a blank frame, cut to the panel. Nothing is rendered in 3-D.
+    The whole frame is then read back with OpenCV's QR detector, as drawn and after a JPEG at quality 40 (a stand-in for
+    video compression), and the text compared with jar_qr_text(). -> what was read."""
+    import types
+    from PIL import Image
+    path = path or HERE / "out" / "packaging_qr.png"
+    s = size[1] / 720
+    m = np.eye(4)
+    m[0, 3] = 1.0
+    img = Image.new("RGBA", size, (236, 238, 240, 255))
+    _draw_packaging_insets(types.SimpleNamespace(gmat={"packaging:inset_jar": m}), img, s)
+    x0, y0, x1 = size[0] * 0.60, 46 * s, size[0] - 10 * s
+    y1 = y0 + 64 * s + _qr(jar_qr_text()).shape[0] * max(2, int(round(3.0 * s)))
+    img.convert("RGB").crop((int(x0 - 8 * s), int(y0 - 8 * s), int(x1 + 8 * s), int(y1 + 8 * s))).save(path, optimize=True)
+    out = dict(path=str(path.relative_to(HERE)), text=jar_qr_text(), modules=int(_qr(jar_qr_text()).shape[0]),
+               px_per_module=max(2, int(round(3.0 * s))), frame=list(size))
+    try:
+        import cv2
+    except ImportError:
+        out["read_back"] = "not checked: pip install opencv-python-headless"
+        return out
+    import io
+    frame = np.array(img.convert("RGB"))[:, :, ::-1].copy()
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, "JPEG", quality=40)
+    jpg = np.array(Image.open(io.BytesIO(buf.getvalue())).convert("RGB"))[:, :, ::-1].copy()
+    det = cv2.QRCodeDetector()
+    for k, im in (("as_drawn", frame), ("jpeg_q40", jpg)):
+        got = det.detectAndDecode(im)[0]
+        out[f"read_{k}"] = "the label's text, exactly" if got == jar_qr_text() else f"MISMATCH: {got!r}"
+    return out
+
+
+if __name__ == "__main__":
+    # python3 instruments_lab.py qr     -> out/packaging_qr.png, and whether the code reads back
+    if sys.argv[1:2] == ["qr"]:
+        import json
+        print(json.dumps(packaging_qr_figure(), indent=1))
+    else:
+        sys.exit("python3 instruments_lab.py qr   (the instruments themselves are played by tour.py)")

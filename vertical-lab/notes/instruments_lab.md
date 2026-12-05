@@ -121,7 +121,13 @@ MX-Lab from its six hoppers; that is to be confirmed with Prof. Fang.
 - **The label insets are examples.**
   - The jar label's fields (sample ID, alloy, mass, date, lab) follow DAL's powder SOP (PR #187): "Label container
     with mixture composition and date".
-  - The QR code is a placeholder pattern, not a real code; no QR library was installed.
+  - The QR code is a real code since round 21 (PR #321's, brought over; a seeded placeholder pattern before). It
+    holds the label's five lines, one per line (`jar_qr_text()`, 86 bytes: version 5 at error correction L, 37 x 37
+    modules), drawn with whole-pixel modules (3 px at 720p) on a white quiet zone. `python3 instruments_lab.py qr`
+    draws the panel as the clip does ([`../out/packaging_qr.png`](../out/packaging_qr.png)) and reads it back with
+    OpenCV's detector, as drawn and after a JPEG at quality 40: the label's text, exactly, both times. It needs the
+    `qrcode` package and fails without it, rather than drawing a pattern that doesn't scan. The packaging tour in
+    the long-form is round 15's render and shows the placeholder until it is drawn again.
   - The shipping label's addresses are placeholders.
 - **Dangerous goods: a test decides, not the alloy's name** (49 CFR 172.101; 173.124-125).
 

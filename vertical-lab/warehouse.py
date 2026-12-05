@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -376,14 +377,16 @@ class MirCheck:
     """ARM_AUDIT=1: the MiR250s themselves against everything visible, every frame, with FCL on the drawn meshes as
     collide.py checks the arms (which it does without the bases they ride on). That means the body, the cabinet, the
     holder and whatever stands in it, against the posts, the machines, the VLM and the other unit. Writes
-    out/collisions/warehouse_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates
+    out/collisions/<clip>_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates
     and contacts, whose tops are under 35 mm. The posts' 12 mm feet are part of the posts' mesh, so they are
     checked."""
 
     DECAL_Z = 35.0
 
-    def __init__(self, sc: Scene, names):
-        self.sc, self.names, self.frames = sc, names, []
+    def __init__(self, sc: Scene, names, arms: dict | None = None):
+        # arms (round 21, as PR #321's audit_mir.py had it): {a unit's group: its arm's prefix} where the prefix isn't
+        # "<group>ur" (alloy_atomize.Mir's "amr" carries the arm "ur"); audit_mir.py fills it from the scene
+        self.sc, self.names, self.frames, self.arms = sc, names, [], dict(arms or {})
 
     def __call__(self, sc):
         import collide
@@ -394,7 +397,7 @@ class MirCheck:
         robots = {rb.prefix: rb for rb in getattr(sc, "robots", [])}
         hits = []
         for name in self.names:
-            rb = robots.get(f"{name}ur")
+            rb = robots.get(self.arms.get(name, f"{name}ur"))
             held = collide._subtree(sc, rb.held[0]) if rb is not None and rb.held is not None else set()
             sub = collide._subtree(sc, name)
             mine = (sub - set(rb.groups() if rb is not None else ())) - held      # the arm is collide.py's
@@ -425,7 +428,8 @@ class MirCheck:
         rep = dict(clip=self.sc.name, frames_checked=len(self.frames),
                    frames_with_collisions=sum(r["frames"] for r in runs), runs=runs,
                    method=" ".join(self.__doc__.split()))
-        path = OUT / "collisions" / f"{self.sc.name}_mir.json"
+        tag = os.environ.get("ARM_AUDIT_TAG", "")           # round 21: a tagged audit keeps its own MiR report
+        path = OUT / "collisions" / f"{self.sc.name}{'_' + tag if tag else ''}_mir.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(rep, indent=1) + "\n")
         print(f"{self.sc.name}: MiR250 bodies, {rep['frames_with_collisions']} of {rep['frames_checked']} frames with "
