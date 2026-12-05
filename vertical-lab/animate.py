@@ -74,7 +74,8 @@ CAM_DOSE = [(1000, -1600, 1330), (245, -1320, 1170), (0, 0, 1)]     # along the 
 CAM_CUB = [(1500, -3300, 2000), (60, -1420, 1010), (0, 0, 1)]
 # round 8, the workflow in the whole lab (PR #318: "In 9:09, suddenly the VLM only has a few things on board"): the wide
 # shots take in both Shuttles, every tray loaded, and the floor; the close-ups at Shuttle 1's opening are round 2's
-CAM_LAB = [(11500, -18500, 12500), (700, -2600, 300), (0, 0, 1)]        # the whole lab: setup_lab.ORBIT's last view
+CAM_LAB = [(13500, -21500, 15500), (700, -2300, 2200), (0, 0, 1)]      # the whole lab: setup_lab.ORBIT's last view
+#                                                                       (round 14: run A's, for the 9150 mm Shuttles)
 CAM_LAB_VLM = [(7600, -9000, 5200), (1600, -900, 1700), (0, 0, 1)]      # both Shuttles, see-through, and the dock
 CAM_LAB_OPEN = [(3500, -5900, 2700), (0, -1000, 1300), (0, 0, 1)]       # setup_lab.CAM_OPEN: clear of the south row
 LAB_TITLE = "Vertical cloud lab: atomized powder dosed for the CubXL"
@@ -136,6 +137,14 @@ class Lab:
                     for name, e in entries.items():
                         sc.add(f"{g}/{name}", e["mesh"].transform(T((-cx, -cy, -bb[4])), inplace=False), e["color"], g,
                                opacity=e["opacity"])
+                    if key == "ot2":                    # round 14 (PR #318: "The OT-2 is empty"): its deck
+                        try:
+                            import ot2_deck
+                            for name, e in ot2_deck.entries().items():
+                                sc.add(f"{g}/{name}", e["mesh"].transform(T((-cx, -cy, -bb[4])), inplace=False),
+                                       e["color"], g, opacity=e["opacity"])
+                        except Exception as ex:          # noqa: BLE001  (a nicety: the lab still builds without it)
+                            print("animate: no OT-2 deck:", ex, flush=True)
                     sc.gmat[g] = T((x, y, V.T_FLOOR))
                 sc.parent[g] = f"tray_{k}"
                 self.eq_groups[k].append(g)
@@ -640,12 +649,48 @@ def workflow(data, lab=True):
                 for nm in names:
                     sc.alpha[nm] = 0.0
                     sc.base_alpha[nm] = 0.0
-    test = IL.powder_test()
+    # Round 11 (the stricter collision audit, notes/arm_collisions.md): props.vial_rack is a solid block with its vials
+    # drawn 32 mm inside it, so in this clip the rack on tray B gets its bores (props.pocket_block: 1 mm round a vial,
+    # a lead-in at the mouth). The CubXL's tips are soft (a PP tip is pressed onto the P20's cone, an interference by
+    # design) and what is in its tip, wells and tubes is liquid
+    rack_g = L.eq_groups["B"][0] if L.eq_groups.get("B") else None
+    if rack_g is not None and f"{rack_g}/rack" in sc.actors:
+        _, rack_seats = P.vial_rack()
+        w_rack = 6 * 34.0 + 16
+        sc.set_mesh(f"{rack_g}/rack", P.pocket_block(-w_rack / 2, w_rack / 2, -26.0, 26.0,
+                                                     [(x, y, P.VIAL_R + P.POCKET_CLEAR) for x, y, _ in rack_seats],
+                                                     h=40.0, floor=rack_seats[0][2]))
+    sc.fluids = set(getattr(sc, "fluids", ())) | {nm for nm in sc.actors
+                                                   if nm.startswith(("cub:tipliq/", "cub:wellliq/", "cub:tubeliq/",
+                                                                     "cub:p3liq/"))}
+    sc.soft = set(getattr(sc, "soft", ())) | {nm for nm in sc.actors if nm.startswith(("cub:tip/", "cub:tip2/",
+                                                                                         "cub:tip3/", "cub:ptip/"))}
+    # round 16 (PR #371's check: this clip "still has the P20 making ten 20 µL transfers"): the 200 µL in one transfer
+    # of round 14's P300 (PR #372, r9_cubxl.powder_test_p300), which the CubXL's own clip already uses
+    import r9_cubxl
+    test = r9_cubxl.powder_test_p300()
     cub.pose(cubxl_rig.state_at(test, 0.0))
     q = IL.POWDER_TEST
+    # Round 14: the seat in Ben's tight-fit 9-vial holder that the dosed vial goes into, drawn with its lips flexed open.
+    # The STEP's PETG lips are 25.92 mm across, and a 20 mL vial pushes them apart, which a rigid mesh can't show: the
+    # strict audit read the vial as 50 mm into the holder (round 11 left it, "a grip by design"). The holder is clipped
+    # to the vial's own cylinder (1 mm round it, 0.4 mm round its neck band) at that seat only; its other seats are 33 mm away
+    sx, sy = IL._cx(q["seat"][0]), IL._cy(q["seat"][1])
+    for nm in cub.rig.names.get("body", []):
+        if "petg_dark" not in nm:
+            continue
+        m = pv.wrap(sc.actors[nm].GetMapper().GetInput()).copy()
+        pts = np.asarray(m.points)
+        if np.hypot(pts[:, 0] - sx, pts[:, 1] - sy).min() > P.VIAL_R + 3.0:
+            continue
+        m.point_data["r_seat"] = np.hypot(pts[:, 0] - sx, pts[:, 1] - sy)
+        m2 = m.clip_scalar(scalars="r_seat", value=P.VIAL_R + 1.0, invert=False).extract_surface(
+            algorithm="dataset_surface").triangulate()
+        m2.clear_data()
+        sc.set_mesh(nm, m2)
     sc.cam = list(CAM_LAB if lab else CAM_WIDE)
     L.extra_gauges = [("Arm", f"{ROBOT_NAME}, parked"), ("Doser", "module 1 at the station"),
-                      ("HR-202i", "0.0000 g  (220 g x 0.1 mg)"), ("CubXL P20", "parked, no tip")]
+                      ("HR-202i", "0.0000 g  (220 g x 0.1 mg)"), ("CubXL", "P300 parked, no tip")]
     L.apply_state()
     n = 6
     # the powder: a heap on the vial's floor at its angle of repose, to scale (25 mg at a poured 1.4 g/cm3 is 18 mm3:
@@ -672,7 +717,9 @@ def workflow(data, lab=True):
         import warehouse as W
         u0, u1 = L.units[0], L.units[1]
         cap0 = f"An example run in the lab as set up: two Kardex Shuttles with every tray loaded (A-{max(L.tray)}), " \
-               "the floor machines, one MiR250 + UR10e docked at Shuttle 1's opening and the other on its charger. " \
+               "the floor machines, one MiR250 + UR10e docked at Shuttle 1's opening and the other on its charger" + \
+               (" (unit 3, the floor-cleaning option, parked by its own)" if os.environ.get("VLAB_UNIT3", "1") != "0"
+                else "") + ". " \
                f"The multi-doser doses {q['mg']:.0f} mg of an atomized powder and the CubXL adds electrolyte to it, " \
                "DAL's powder reactivity test (PR #180, cubxl-setup.md §8: 10-50 mg of each atomizer run's powder; " \
                "the metal it gives up tracks its oxide)."
@@ -717,42 +764,47 @@ def workflow(data, lab=True):
                  ("multi-doser v5 (powder-doser #185)", rig_w((150, 0, 900)), (0.70, 0.16))])
     place(L, rb, f"2/{n}", cap, down(p_hand, spin=180.0), down(p_hand + (0, 0, 120), spin=180.0), fork,
           labels=[("our vessel shuttle", p_hand + (0, 0, 60), (0.60, 0.30))])
-    cap = "The arm parks. Our pusher slides the HR-202i's -y side door back, the shuttle carries the vial in, 6 mm " \
-          "over our pedestal on the pan, and drops: the vial stands on the pedestal, its rim 156 mm under the " \
-          "auger's exit, and the fork backs out round it. Nothing else touches the balance."
-    sc.step(f"2/{n}", cap, 1.2, both(rb.joint_to(PARK_RAD), car.to(side_door=C.SIDE_OPEN)), hold=0.1,
-            cam_to=cam_dose)
+    # round 14 (PR #318, 2026-11-20: "The dose is still going from way too high up ... a custom breeze break that
+    # extends higher up"; 9:54: "when it's actually on the pedestal, it still looks relatively unsecure"): the vial
+    # stands on our dose post's nest, inside our draft shield, its rim 50 mm under the exit (156 before), and only
+    # while the module is docked and tilted (carousel.py, doser_shield.py): v5's electronics carriage parks over the post
+    sc.step(f"2/{n}", cap, 1.2, rb.joint_to(PARK_RAD), hold=0.1, cam_to=cam_dose)
     L.note(0, "Arm", "parked, clear of the doser")
-    L.note(1, "Doser", "shuttle in")
-    sc.step(f"2/{n}", cap, 1.8, car.to(shuttle=0.0), hold=0.1, cam_to=cam_close,
-            labels=[("A&D HR-202i, -y side door open", rig_w(pan + (-80, -120, 120)), (0.24, 0.24)),
-                    ("our pedestal on the pan", rig_w(pan + (0, 0, -60)), (0.70, 0.66))])
-    sc.step(f"2/{n}", cap, 0.5, car.to(fork=SET_U), hold=0.0)
-    car.reparent("vial", rig)
-    sc.step(f"2/{n}", cap, 0.3, car.to(fork=1.0), hold=0.1)
-    sc.step(f"2/{n}", cap, 1.5, car.to(shuttle=1.0), hold=0.05)
-    sc.step(f"2/{n}", cap, 0.7, car.to(side_door=0.0, fork=0.0), hold=0.1)
+    L.note(2, "HR-202i", "0.0000 g  tared (the post)")
     # ------------------------------------------------------------------ 3. dose the atomized powder by weight
-    L.note(2, "HR-202i", "0.0000 g  tared")
-    cap = f"Module {MODULE + 1} (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. The side door " \
-          "shut, the balance tares; our second pusher slides the top door back, the carousel indexes the module to " \
-          "the station (8 chain links a module) and two P16s lift the electronics carriage on its bar to dock it."
-    L.note(1, "Doser", "top door open")
-    sc.step(f"3/{n}", cap, 1.0, car.to(top_door=C.TOP_OPEN), hold=0.1, cam_to=cam_dose,
-            labels=[("top door: our pusher", rig_w(pan + (-60, 120, 300)), (0.78, 0.30))])
+    cap = f"Module {MODULE + 1} (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose " \
+          "post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the " \
+          "electronics carriage on its bar to dock it; it tilts 30°, cap end up, which takes the carriage clear of " \
+          "the post (it parks right over it)."
     L.note(1, "Doser", f"indexing to module {MODULE + 1}")
     sc.step(f"3/{n}", cap, 2.6, car.to(shift=car.index_to(MODULE)), hold=0.2,
-            labels=[(f"module {MODULE + 1}: atomized AlSi10Mg", rig_w(pan + (0, 60, 330)), (0.74, 0.20))])
+            labels=[(f"module {MODULE + 1}: atomized AlSi10Mg", rig_w(pan + (0, 60, 230)), (0.74, 0.20)),
+                    ("our draft shield, over the balance", rig_w(pan + (-70, -40, 60)), (0.24, 0.30))])
     L.note(1, "Doser", f"module {MODULE + 1} docking")
     cap = cap + " The other modules are drawn see-through: the docked one rides inside the loop."
     sc.step(f"3/{n}", cap, 1.4, both(car.to(ext=C.DOCK_EXT, magnet_on=True), car.ghost(0.18)), hold=0.2,
             labels=[("lift bar on two P16s", rig_w((90, -150, 360)), (0.22, 0.40))])
-    cap = f"Module {MODULE + 1} tilts {C.CP.TILT_DOSE_WORLD:.0f}°, cap end up; the dose falls 156 mm through the " \
-          "open top door into the vial on the pan. v5's dose-to doses by weight: a quarter auger turn, then a " \
-          f"reading over RS-232, until the HR-202i reads {q['mg']:.0f} mg (readings illustrative): a heap 6 mm across, " \
-          "drawn to scale. Then tilt back, reverse one turn at rest, park."
+    sc.step(f"3/{n}", cap, 1.6, car.to(tilt=C.TILT), hold=0.1)
+    L.note(1, "Doser", f"module {MODULE + 1} docked, tilted 30°")
+    cap = "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the " \
+          "nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. " \
+          "The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm " \
+          "before)."
+    L.note(1, "Doser", "shuttle in")
+    sc.step(f"3/{n}", cap, 0.6, car.to(shield_door=1.0), hold=0.05, cam_to=cam_close,
+            labels=[("our draft shield: its door open", rig_w(pan + (-30, -60, 40)), (0.24, 0.24)),
+                    ("our dose post and its nest, on the pan", rig_w(pan + (0, 0, -80)), (0.70, 0.66))])
+    sc.step(f"3/{n}", cap, 1.8, car.to(shuttle=0.0), hold=0.1)
+    sc.step(f"3/{n}", cap, 0.5, car.to(fork=SET_U), hold=0.0)
+    car.reparent("vial", rig)
+    sc.step(f"3/{n}", cap, 0.3, car.to(fork=1.0), hold=0.1, still=True)
+    sc.step(f"3/{n}", cap, 1.5, car.to(shuttle=1.0), hold=0.05)
+    sc.step(f"3/{n}", cap, 0.7, car.to(shield_door=0.0, fork=0.0), hold=0.4)
+    L.note(2, "HR-202i", "0.0000 g  tared (post and vial)")
+    cap = f"v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads " \
+          f"{q['mg']:.0f} mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the " \
+          "shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut."
     L.note(1, "Doser", f"module {MODULE + 1} tilted, dosing")
-    sc.step(f"3/{n}", cap, 1.6, car.to(tilt=C.TILT), hold=0.1, cam_to=cam_close)
     spin0 = car.state["spin"]
     reads = [0.0, 8.7, 16.9, 22.6, 25.3]                     # mg after each quarter turn (illustrative)
     sc.parent["stream"] = rig
@@ -772,23 +824,25 @@ def workflow(data, lab=True):
         sc.alpha["stream"] = 0.0
         L.note(2, "HR-202i", f"{m1 / 1000:.4f} g" + ("  stable: done" if j == len(reads) - 1 else "  (quarter turn)"))
         sc.step(f"3/{n}", cap, 0.45, None, hold=0.0)
-    L.note(1, "Doser", f"module {MODULE + 1} back, parking")
-    sc.step(f"3/{n}", cap, 1.2, car.to(tilt=0.0), hold=0.1)
-    sc.step(f"3/{n}", cap, 0.8, car.to(spin=car.state["spin"] - 2 * math.pi), hold=0.1)
-    sc.step(f"3/{n}", cap, 1.2, both(car.to(ext=0.0, magnet_on=False, top_door=0.0), car.ghost(1.0)), hold=0.2,
-            cam_to=cam_dose)
-    L.note(1, "Doser", f"module {MODULE + 1} parked, top door shut")
+    L.note(1, "Doser", f"module {MODULE + 1}: one turn back at the tilt")
+    sc.step(f"3/{n}", cap, 0.8, car.to(spin=car.state["spin"] - 2 * math.pi), hold=0.6)
     # ------------------------------------------------------------------ 4. vial out, to the arm's base, tray B up
-    cap = f"The side door opens and the shuttle brings the vial out ({reads[-1]:.1f} mg in it) to the arm, which " \
-          "stands it in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power."
+    cap = f"The shuttle brings the vial out ({reads[-1]:.1f} mg in it) and the door shuts; the module tilts back and " \
+          "parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap " \
+          "trays. Tray B goes back to its slot and power."
     L.note(1, "Doser", "shuttle: the vial out")
-    sc.step(f"4/{n}", cap, 0.7, car.to(side_door=C.SIDE_OPEN, fork=1.0), hold=0.05, cam_to=cam_close)
+    sc.step(f"4/{n}", cap, 0.7, car.to(shield_door=1.0, fork=1.0), hold=0.05, cam_to=cam_close)
     sc.step(f"4/{n}", cap, 1.5, car.to(shuttle=0.0), hold=0.05)
     sc.step(f"4/{n}", cap, 0.3, car.to(fork=SET_U), hold=0.0)
     car.reparent("vial", fork)
     sc.step(f"4/{n}", cap, 0.5, car.to(fork=0.0), hold=0.05)
     sc.step(f"4/{n}", cap, 1.8, car.to(shuttle=1.0), hold=0.05)
-    sc.step(f"4/{n}", cap, 0.6, car.to(side_door=0.0), hold=0.05)
+    sc.step(f"4/{n}", cap, 0.6, car.to(shield_door=0.0), hold=0.05)
+    L.note(2, "HR-202i", "0.0000 g")
+    L.note(1, "Doser", f"module {MODULE + 1} back, parking")
+    sc.step(f"4/{n}", cap, 1.2, car.to(tilt=0.0), hold=0.1, cam_to=cam_dose)
+    sc.step(f"4/{n}", cap, 1.2, both(car.to(ext=0.0, magnet_on=False), car.ghost(1.0)), hold=0.2)
+    L.note(1, "Doser", f"module {MODULE + 1} parked")
     buf = np.array(L.buffer_seat)
     p_buf = (sc.world(amr) @ np.r_[buf + (0, 0, grasp_z), 1.0])[:3]
     L.note(0, "Arm", "vial: shuttle to its base")
@@ -810,26 +864,26 @@ def workflow(data, lab=True):
           labels=[("CubXL: the holder's free seat", p_slot + (0, 0, 40), (0.74, 0.24))])
     sc.step(f"5/{n}", cap, 1.4, rb.joint_to(PARK_RAD), hold=0.1)
     L.note(0, "Arm", "parked")
-    # ------------------------------------------------------------------ 6. the P20 adds 200 uL of ASW; tray A up
-    each = q["ul"] / q["n"]
-    cap = f"The CubXL's own P20 (1-20 µL) takes a 20 µL tip, the capper lifts the seawater cap, and {q['n']} " \
-          f"transfers of {each:.0f} µL put {q['ul']:.0f} µL on the powder, {q['ul'] / area:.1f} mm deep (to scale). " \
-          "The copper deck's chloride stock is seawater; DAL's §8 names 0.6 M NaCl."
+    # ------------------------------------------------------------------ 6. the P300 adds 200 uL of ASW; tray A up
+    cap = f"The CubXL's P300 (20-300 µL, on its own 40 mm lift; PR #372) takes a 300 µL tip, the capper lifts the " \
+          f"seawater cap, and one transfer puts {q['ul']:.0f} µL on the powder, {q['ul'] / area:.1f} mm deep (to " \
+          "scale): the P20 alone took ten. The copper deck's chloride stock is seawater; DAL's §8 names 0.6 M NaCl."
     cam6 = [tuple(cub.deck_world(560.0, -420.0, 420.0)), tuple(cub.deck_world(250.0, 80.0, 30.0)), (0, 0, 1)]
 
     def on_state(s):
         L.liquid_h = s["vial"] / area
         L.set_fill()
-        if s["tip"] == "head":
-            L.note(3, "CubXL P20", f"{s['tip_ul']:.1f} µL in the tip; vial {s['vial']:.0f} µL"
-                   + (f" ({s['xfer']})" if s["xfer"] else ""))
-        elif s["tip"] == "waste":
-            L.note(3, "CubXL P20", f"tip off; vial {s['vial']:.0f} µL")
-    sc.step(f"6/{n}", cap, 2.4, cub.play(test, "start", "open", on_state), hold=0.1, cam_to=cam6,
-            labels=[("CubXL P20 and capper", cub.deck_world(250.0, 120.0, 140.0), (0.70, 0.18)),
+        if s.get("ptip") == "head":
+            # round 16: the label stays "CubXL": "CubXL P300" ran into the value ("P3000 µL in the tip")
+            L.note(3, "CubXL", f"P300: {s['p3_ul']:.0f} µL in the tip; vial {s['vial']:.0f} µL"
+                   + (f" ({s['xfer'].replace(' (P300)', '')})" if s["xfer"] else ""))
+        elif s.get("ptip") == "rack" and s["vial"] > 0:
+            L.note(3, "CubXL", f"P300 tip back in its rack; vial {s['vial']:.0f} µL")
+    sc.step(f"6/{n}", cap, 2.6, cub.play(test, "start", "open", on_state), hold=0.1, cam_to=cam6,
+            labels=[("CubXL P300 (on its lift), P20 and capper", cub.deck_world(250.0, 120.0, 140.0), (0.66, 0.18)),
                     ("seawater (ASW) stock", cub.deck_world(318.0, 101.0, 75.0), (0.84, 0.46))])
-    sc.step(f"6/{n}", cap, 3.2, cub.play(test, "open", "first", on_state), hold=0.1)
-    sc.step(f"6/{n}", cap, 5.0, cub.play(test, "first", "end", on_state), hold=0.4)
+    sc.step(f"6/{n}", cap, 3.4, cub.play(test, "open", "first", on_state), hold=0.3)
+    sc.step(f"6/{n}", cap, 3.6, cub.play(test, "first", "end", on_state), hold=0.4)
     cap = "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion " \
           "tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power."
     L.store("A", f"6/{n}", cap, cam=cam_wide)

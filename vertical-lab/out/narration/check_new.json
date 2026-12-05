@@ -1,0 +1,120 @@
+{
+ "voice": "Kokoro v1.0 af_heart, speed 0.96",
+ "recognizers": [
+  "faster-whisper base.en",
+  "faster-whisper small.en"
+ ],
+ "say": {
+  "MiR250": "MiR two-fifty",
+  "OT-2": "O T two",
+  "UPS": "U P S",
+  "SEM": "S E M",
+  "BYU": "B Y U",
+  "EDM": "E D M",
+  "VLM": "V L M",
+  "ICP-MS": "I C P M S",
+  "ICP-OES": "I C P O E S",
+  "ICP": "I C P",
+  "CubXL": "Cub X L",
+  "MX-Lab": "M X Lab",
+  "UR12e": "U R twelve E",
+  "UR10e": "U R ten E",
+  "HNO3": "nitric acid",
+  "HCl": "hydrochloric acid",
+  "PTFE": "P T F E",
+  "AirGradient": "Air Gradient",
+  "aluminium": "aluminum",
+  "PTZ": "P T Z"
+ },
+ "ipa": {
+  "MiR": "mˈiːɹ",
+  "MiRs": "mˈiːɹz",
+  "potentiostat": "pətˌɛnʃiəstˈæt",
+  "doser": "dˈoʊsɚ",
+  "doser's": "dˈoʊsɚz",
+  "dosers": "dˈoʊsɚz",
+  "Vertiv": "vˈɜːtɪv",
+  "depowdered": "dˌiːpˈaʊdɚd",
+  "Instron": "ˈɪnstɹɑːn",
+  "Stäubli": "ʃtˈɔɪbli",
+  "CombiTac": "kˈɑːmbitˌæk",
+  "Haas": "hˈɑːs",
+  "IPA": "ˌaɪpˌiːˈeɪ"
+ },
+ "lines": [
+  {
+   "i": 0,
+   "chapter": "floor",
+   "part": "floor_pass",
+   "text": "The whole night's pass, seen from above: fifty-one work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty minutes to nearly an hour and a half.",
+   "spoken": "The whole night's pass, seen from above: fifty-one work spots and forty ground studs. Bonding and checking at every spot doubles the model's forty minutes to nearly an hour and a half.",
+   "phonemes": "ðə hˈoʊl nˈaɪts pˈæs, sˈiːn fɹʌm əbˈʌv: fˈɪftiwˈʌn wˈɜːk spˈɑːts ænd fˈɔːɹɾi ɡɹˈaʊnd stˈʌdz. bˈɑːndɪŋ ænd tʃˈɛkɪŋ æɾ ˈɛvɹi spˈɑːt dˈʌbəlz ðə mˈɑːdəlz fˈɔːɹɾi mˈɪnɪts tə nˌɪɹli ɐn ˈaʊɚ ænd ɐ hˈæf.",
+   "seconds": 10.97,
+   "base.en": {
+    "heard": "The whole night's pass, seen from above, 51 work spots and 40 ground studs. Bonding and checking at every spot doubles the model's 40 minutes to nearly an hour and a half.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "the whole night's pass, seen from above, 51 work spots and 40 ground studs. Bonding and checking at every spot doubles the model's 40 minutes to nearly an hour and a half.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "the",
+      0.2
+     ]
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "chapter": "finale",
+   "part": "timelapse",
+   "text": "By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred and ten terabytes of video if every stream is kept.",
+   "spoken": "By the end of the first year: about three hundred alloys fully tested, a hundred and sixty kilograms of powder, and a hundred and ten terabytes of video if every stream is kept.",
+   "phonemes": "baɪ ðɪ ˈɛnd ʌvðə fˈɜːst jˈɪɹ: ɐbˌaʊt θɹˈiː hˈʌndɹɪd ˈælɔɪz fˈʊli tˈɛstᵻd, ɐ hˈʌndɹɪd ænd sˈɪksti kˈɪləɡɹˌæmz ʌv pˈaʊdɚ, ænd ɐ hˈʌndɹɪd ænd tˈɛn tˈɛɹəbˌaɪts ʌv vˈɪdɪoʊ ɪf ˈɛvɹi stɹˈiːm ɪz kˈɛpt.",
+   "seconds": 10.24,
+   "base.en": {
+    "heard": "By the end of the first year, about 300 alloys fully tested, 160 kilograms of powder, and 110 terabytes of video if every stream is kept.",
+    "wer": 0.061,
+    "diffs": [
+     [
+      "substitute",
+      "a",
+      "one"
+     ],
+     [
+      "substitute",
+      "a",
+      "one"
+     ]
+    ],
+    "unsure": [
+     [
+      "By",
+      0.28
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "by the end of the first year. About 300 alloys fully tested, 160 kilograms of powder, and 110 terabytes of video if every stream is kept.",
+    "wer": 0.061,
+    "diffs": [
+     [
+      "substitute",
+      "a",
+      "one"
+     ],
+     [
+      "substitute",
+      "a",
+      "one"
+     ]
+    ],
+    "unsure": []
+   }
+  }
+ ]
+}

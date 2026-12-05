@@ -24,7 +24,23 @@
      "height_mm": 547.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_D0 head",
+       "gap_mm": 215.9,
+       "need_mm": 10.0,
+       "a": [
+        -346.4,
+        -213.6
+       ],
+       "b": [
+        -249.0,
+        -286.8
+       ]
+      }
+     ]
     },
     {
      "item": "Rigaku MiniFlex (6th generation)",
@@ -40,7 +56,36 @@
      "height_mm": 722.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_D1 head",
+       "gap_mm": 52.8,
+       "need_mm": 10.0,
+       "a": [
+        227.6,
+        -201.0
+       ],
+       "b": [
+        227.6,
+        -253.8
+       ]
+      },
+      {
+       "other": "cam_D0 head",
+       "gap_mm": 66.2,
+       "need_mm": 10.0,
+       "a": [
+        -215.8,
+        -195.2
+       ],
+       "b": [
+        -258.0,
+        -246.2
+       ]
+      }
+     ]
     },
     {
      "item": "Powder prep station: XRD holder, SEM stub, XRF cup (our design)",
@@ -56,23 +101,73 @@
      "height_mm": 144.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      507,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_D2 post",
+       "gap_mm": 21.0,
+       "need_mm": 10.0,
+       "a": [
+        860.0,
+        251.0
+       ],
+       "b": [
+        860.0,
+        230.0
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      721,
+      853,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_D2 head",
+       "gap_mm": 98.0,
+       "need_mm": 10.0,
+       "a": [
+        850.0,
+        300.9
+       ],
+       "b": [
+        870.0,
+        205.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_D0 post",
@@ -88,7 +183,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_D0 head",
@@ -104,7 +201,36 @@
      "height_mm": 679.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Rigaku MiniFlex (6th generation)",
+       "gap_mm": 66.2,
+       "need_mm": 10.0,
+       "a": [
+        -258.0,
+        -246.2
+       ],
+       "b": [
+        -215.8,
+        -195.2
+       ]
+      },
+      {
+       "other": "Hitachi TM4000PlusII",
+       "gap_mm": 215.9,
+       "need_mm": 10.0,
+       "a": [
+        -249.0,
+        -286.8
+       ],
+       "b": [
+        -346.4,
+        -213.6
+       ]
+      }
+     ]
     },
     {
      "item": "cam_D1 post",
@@ -120,7 +246,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_D1 head",
@@ -136,7 +264,23 @@
      "height_mm": 673.4,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Rigaku MiniFlex (6th generation)",
+       "gap_mm": 52.8,
+       "need_mm": 10.0,
+       "a": [
+        227.6,
+        -253.8
+       ],
+       "b": [
+        227.6,
+        -201.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_D2 post",
@@ -152,7 +296,36 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "UPS",
+       "gap_mm": 21.0,
+       "need_mm": 10.0,
+       "a": [
+        860.0,
+        230.0
+       ],
+       "b": [
+        860.0,
+        251.0
+       ]
+      },
+      {
+       "other": "tray lines",
+       "gap_mm": 181.9,
+       "need_mm": 5.0,
+       "a": [
+        899.0,
+        230.0
+       ],
+       "b": [
+        899.0,
+        385.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_D2 head",
@@ -168,26 +341,87 @@
      "height_mm": 703.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "AirGradient ONE",
+       "gap_mm": 98.0,
+       "need_mm": 10.0,
+       "a": [
+        870.0,
+        205.0
+       ],
+       "b": [
+        850.0,
+        300.9
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_D2 post",
+       "gap_mm": 181.9,
+       "need_mm": 5.0,
+       "a": [
+        899.0,
+        385.0
+       ],
+       "b": [
+        899.0,
+        230.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 155.5,
+    "not_found": [
+     "Powder prep station: XRD holder, SEM stub, XRF cup (our design)"
+    ],
+    "over_one_person": [
+     "Hitachi TM4000PlusII (54 kg)",
+     "Rigaku MiniFlex (6th generation) (80 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "A": {
    "role": "liquid handling, corrosion",
@@ -213,7 +447,36 @@
      "height_mm": 662.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "tray lines",
+       "gap_mm": 31.4,
+       "need_mm": 5.0,
+       "a": [
+        1072.2,
+        233.7
+       ],
+       "b": [
+        1100.8,
+        246.7
+       ]
+      },
+      {
+       "other": "UPS",
+       "gap_mm": 35.2,
+       "need_mm": 10.0,
+       "a": [
+        1045.0,
+        225.2
+       ],
+       "b": [
+        1045.0,
+        251.0
+       ]
+      }
+     ]
     },
     {
      "item": "CubXL + NuVant EZstat Pro",
@@ -229,23 +492,86 @@
      "height_mm": 538.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_A0 head",
+       "gap_mm": 340.3,
+       "need_mm": 10.0,
+       "a": [
+        -633.7,
+        -132.0
+       ],
+       "b": [
+        -928.6,
+        -2.9
+       ]
+      },
+      {
+       "other": "cam_A1 head",
+       "gap_mm": 419.8,
+       "need_mm": 10.0,
+       "a": [
+        51.3,
+        188.0
+       ],
+       "b": [
+        220.0,
+        257.6
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      577,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opentrons OT-2",
+       "gap_mm": 35.2,
+       "need_mm": 10.0,
+       "a": [
+        1045.0,
+        251.0
+       ],
+       "b": [
+        1045.0,
+        225.2
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      756,
+      888,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_A0 post",
@@ -261,7 +587,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_A0 head",
@@ -277,7 +605,23 @@
      "height_mm": 702.2,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "CubXL + NuVant EZstat Pro",
+       "gap_mm": 340.3,
+       "need_mm": 10.0,
+       "a": [
+        -928.6,
+        -2.9
+       ],
+       "b": [
+        -633.7,
+        -132.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_A1 post",
@@ -293,7 +637,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_A1 head",
@@ -309,35 +655,94 @@
      "height_mm": 671.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "CubXL + NuVant EZstat Pro",
+       "gap_mm": 419.8,
+       "need_mm": 10.0,
+       "a": [
+        220.0,
+        257.6
+       ],
+       "b": [
+        51.3,
+        188.0
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opentrons OT-2",
+       "gap_mm": 31.4,
+       "need_mm": 5.0,
+       "a": [
+        1100.8,
+        246.7
+       ],
+       "b": [
+        1072.2,
+        233.7
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 18.0,
+    "not_found": [
+     "Opentrons OT-2",
+     "CubXL + NuVant EZstat Pro"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "B": {
    "role": "powder dosing, vacuum press",
    "slot": "R3",
    "shuttle": 1,
    "slot_z_mm": 1800.0,
-   "span_mm": 775.0,
-   "tallest_mm": 731.0,
-   "span_needed_mm": 775.0,
+   "span_mm": 900.0,
+   "tallest_mm": 854.0,
+   "span_needed_mm": 900.0,
    "span_ok": true,
    "items": [
     {
@@ -354,23 +759,81 @@
      "height_mm": 69.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
+       "gap_mm": 36.0,
+       "need_mm": 10.0,
+       "a": [
+        -140.0,
+        -346.0
+       ],
+       "b": [
+        -140.0,
+        -310.0
+       ]
+      }
+     ]
     },
     {
-     "item": "multi-doser: chain carousel v2, 13 powders",
+     "item": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
      "kind": "item",
      "box_mm": [
-      123,
-      807,
-      -372,
-      62,
+      -380,
+      540,
+      -420,
+      270,
       3,
-      734
+      857
      ],
-     "height_mm": 731.0,
+     "height_mm": 854.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Specac Atlas Autotouch 15T, vacuum press",
+       "gap_mm": 27.5,
+       "need_mm": 10.0,
+       "a": [
+        -380.0,
+        106.0
+       ],
+       "b": [
+        -407.5,
+        106.0
+       ]
+      },
+      {
+       "other": "vial rack",
+       "gap_mm": 36.0,
+       "need_mm": 10.0,
+       "a": [
+        -140.0,
+        -310.0
+       ],
+       "b": [
+        -140.0,
+        -346.0
+       ]
+      },
+      {
+       "other": "tray lines",
+       "gap_mm": 126.9,
+       "need_mm": 5.0,
+       "a": [
+        540.0,
+        249.0
+       ],
+       "b": [
+        550.0,
+        375.5
+       ]
+      }
+     ]
     },
     {
      "item": "Specac Atlas Autotouch 15T, vacuum press",
@@ -386,23 +849,59 @@
      "height_mm": 640.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
+       "gap_mm": 27.5,
+       "need_mm": 10.0,
+       "a": [
+        -407.5,
+        106.0
+       ],
+       "b": [
+        -380.0,
+        106.0
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_B0 post",
@@ -418,50 +917,99 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_B0 head",
      "kind": "cam",
      "box_mm": [
-      824,
-      991,
-      -213,
-      -60,
+      756,
+      927,
+      -282,
+      -126,
       511,
-      681
+      688
      ],
-     "height_mm": 677.6,
+     "height_mm": 685.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      190
+     ],
+     "height_mm": 186.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
+       "gap_mm": 126.9,
+       "need_mm": 5.0,
+       "a": [
+        550.0,
+        375.5
+       ],
+       "b": [
+        540.0,
+        249.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 103.4,
+    "not_found": [
+     "vial rack",
+     "multi-doser: chain carousel v5 on an HR-202i, 13 powders"
+    ],
+    "over_one_person": [
+     "Specac Atlas Autotouch 15T, vacuum press (95 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "E": {
    "role": "mechanical testing, particle size",
    "slot": "R4",
    "shuttle": 1,
-   "slot_z_mm": 2575.0,
+   "slot_z_mm": 2700.0,
    "span_mm": 725.0,
-   "tallest_mm": 689.0,
+   "tallest_mm": 700.1,
    "span_needed_mm": 725.0,
    "span_ok": true,
    "items": [
@@ -479,7 +1027,23 @@
      "height_mm": 689.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_E0 head",
+       "gap_mm": 77.6,
+       "need_mm": 10.0,
+       "a": [
+        -642.0,
+        -220.2
+       ],
+       "b": [
+        -585.2,
+        -273.1
+       ]
+      }
+     ]
     },
     {
      "item": "KLA iMicro",
@@ -495,7 +1059,36 @@
      "height_mm": 521.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 28.5,
+       "need_mm": 10.0,
+       "a": [
+        21.5,
+        -118.4
+       ],
+       "b": [
+        50.0,
+        -118.4
+       ]
+      },
+      {
+       "other": "cam_E0 head",
+       "gap_mm": 61.0,
+       "need_mm": 10.0,
+       "a": [
+        -494.0,
+        -259.0
+       ],
+       "b": [
+        -494.0,
+        -320.0
+       ]
+      }
+     ]
     },
     {
      "item": "Malvern Mastersizer 3000 + Aero S",
@@ -511,23 +1104,112 @@
      "height_mm": 505.9,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "UPS",
+       "gap_mm": 25.2,
+       "need_mm": 10.0,
+       "a": [
+        875.0,
+        231.6
+       ],
+       "b": [
+        875.0,
+        251.0
+       ]
+      },
+      {
+       "other": "KLA iMicro",
+       "gap_mm": 28.5,
+       "need_mm": 10.0,
+       "a": [
+        50.0,
+        -118.4
+       ],
+       "b": [
+        21.5,
+        -118.4
+       ]
+      },
+      {
+       "other": "dock plate",
+       "gap_mm": 55.6,
+       "need_mm": 5.0,
+       "a": [
+        1100.0,
+        143.6
+       ],
+       "b": [
+        1130.5,
+        190.0
+       ]
+      },
+      {
+       "other": "tray lines",
+       "gap_mm": 60.7,
+       "need_mm": 5.0,
+       "a": [
+        1087.2,
+        186.0
+       ],
+       "b": [
+        1103.0,
+        244.7
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      577,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 25.2,
+       "need_mm": 10.0,
+       "a": [
+        875.0,
+        251.0
+       ],
+       "b": [
+        875.0,
+        231.6
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      756,
+      888,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_E0 post",
@@ -543,7 +1225,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_E0 head",
@@ -559,39 +1243,86 @@
      "height_mm": 688.8,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "KLA iMicro",
+       "gap_mm": 61.0,
+       "need_mm": 10.0,
+       "a": [
+        -494.0,
+        -320.0
+       ],
+       "b": [
+        -494.0,
+        -259.0
+       ]
+      },
+      {
+       "other": "Plastometrex PLX-Benchtop",
+       "gap_mm": 77.6,
+       "need_mm": 10.0,
+       "a": [
+        -585.2,
+        -273.1
+       ],
+       "b": [
+        -642.0,
+        -220.2
+       ]
+      }
+     ]
     },
     {
      "item": "cam_E1 post",
      "kind": "cam",
      "box_mm": [
-      -95,
-      -5,
-      -385,
-      -295,
+      125,
+      215,
+      315,
+      405,
       3,
       593
      ],
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_E1 head",
      "kind": "cam",
      "box_mm": [
-      -141,
-      22,
-      -338,
-      -175,
+      78,
+      234,
+      220,
+      358,
       511,
-      688
+      703
      ],
-     "height_mm": 684.9,
+     "height_mm": 700.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 203.8,
+       "need_mm": 10.0,
+       "a": [
+        160.0,
+        278.0
+       ],
+       "b": [
+        160.0,
+        173.6
+       ]
+      }
+     ]
     },
     {
      "item": "cam_E2 post",
@@ -607,7 +1338,23 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 196.1,
+       "need_mm": 10.0,
+       "a": [
+        926.0,
+        -330.0
+       ],
+       "b": [
+        926.0,
+        -141.4
+       ]
+      }
+     ]
     },
     {
      "item": "cam_E2 head",
@@ -623,151 +1370,140 @@
      "height_mm": 687.3,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 158.0,
+       "need_mm": 10.0,
+       "a": [
+        966.7,
+        -236.2
+       ],
+       "b": [
+        966.7,
+        -131.4
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 55.6,
+       "need_mm": 5.0,
+       "a": [
+        1130.5,
+        190.0
+       ],
+       "b": [
+        1100.0,
+        143.6
+       ]
+      }
+     ]
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Malvern Mastersizer 3000 + Aero S",
+       "gap_mm": 60.7,
+       "need_mm": 5.0,
+       "a": [
+        1103.0,
+        244.7
+       ],
+       "b": [
+        1087.2,
+        186.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 58.5,
+    "not_found": [
+     "Plastometrex PLX-Benchtop",
+     "KLA iMicro"
+    ],
+    "over_one_person": [
+     "Malvern Mastersizer 3000 + Aero S (40 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "J": {
    "role": "sample storage",
    "slot": "F0",
    "shuttle": 1,
    "slot_z_mm": 300.0,
-   "span_mm": 475.0,
-   "tallest_mm": 437.0,
-   "span_needed_mm": 475.0,
+   "span_mm": 325.0,
+   "tallest_mm": 300.5,
+   "span_needed_mm": 325.0,
    "span_ok": true,
    "items": [
     {
      "item": "Storage load (our design)",
      "kind": "item",
      "box_mm": [
-      -1200,
-      560,
+      -880,
+      880,
       -380,
       380,
-      3,
-      303
+      4,
+      304
      ],
-     "height_mm": 300.0,
+     "height_mm": 300.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "UPS",
-     "kind": "ups",
-     "box_mm": [
-      609,
-      1060,
-      276,
-      362,
-      3,
-      440
-     ],
-     "height_mm": 437.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_J0 post",
-     "kind": "cam",
-     "box_mm": [
-      635,
-      725,
-      -405,
-      -315,
-      3,
-      323
-     ],
-     "height_mm": 320.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_J0 head",
-     "kind": "cam",
-     "box_mm": [
-      519,
-      676,
-      -423,
-      -289,
-      238,
-      409
-     ],
-     "height_mm": 406.1,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_J1 post",
-     "kind": "cam",
-     "box_mm": [
-      1115,
-      1205,
-      55,
-      145,
-      3,
-      323
-     ],
-     "height_mm": 320.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_J1 head",
-     "kind": "cam",
-     "box_mm": [
-      1006,
-      1152,
-      34,
-      164,
-      238,
-      404
-     ],
-     "height_mm": 400.7,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "dock plate and tray lines",
-     "kind": "plate",
-     "box_mm": [
-      550,
-      1220,
-      180,
-      420,
-      3,
-      166
-     ],
-     "height_mm": 163.5,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "Storage load (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "C": {
    "role": "3D printing",
@@ -793,7 +1529,23 @@
      "height_mm": 626.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_C0 head",
+       "gap_mm": 49.9,
+       "need_mm": 10.0,
+       "a": [
+        -799.9,
+        -252.1
+       ],
+       "b": [
+        -835.1,
+        -287.3
+       ]
+      }
+     ]
     },
     {
      "item": "Bambu Lab A1 mini",
@@ -809,23 +1561,59 @@
      "height_mm": 482.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_C1 head",
+       "gap_mm": 238.7,
+       "need_mm": 10.0,
+       "a": [
+        362.8,
+        -29.4
+       ],
+       "b": [
+        242.8,
+        -196.0
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_C0 post",
@@ -841,7 +1629,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_C0 head",
@@ -857,7 +1647,23 @@
      "height_mm": 672.2,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Bambu Lab H2D",
+       "gap_mm": 49.9,
+       "need_mm": 10.0,
+       "a": [
+        -835.1,
+        -287.3
+       ],
+       "b": [
+        -799.9,
+        -252.1
+       ]
+      }
+     ]
     },
     {
      "item": "cam_C1 post",
@@ -873,7 +1679,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_C1 head",
@@ -889,35 +1697,80 @@
      "height_mm": 691.7,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Bambu Lab A1 mini",
+       "gap_mm": 238.7,
+       "need_mm": 10.0,
+       "a": [
+        242.8,
+        -196.0
+       ],
+       "b": [
+        362.8,
+        -29.4
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 8.4,
+    "not_found": [
+     "Bambu Lab H2D",
+     "Bambu Lab A1 mini"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "F": {
    "role": "polishing and heat treatment",
    "slot": "F2",
    "shuttle": 1,
    "slot_z_mm": 2675.0,
-   "span_mm": 725.0,
-   "tallest_mm": 687.3,
-   "span_needed_mm": 725.0,
+   "span_mm": 750.0,
+   "tallest_mm": 703.1,
+   "span_needed_mm": 750.0,
    "span_ok": true,
    "items": [
     {
@@ -934,7 +1787,9 @@
      "height_mm": 677.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "Nabertherm NAT 15/65",
@@ -950,7 +1805,36 @@
      "height_mm": 510.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "tray lines",
+       "gap_mm": 25.0,
+       "need_mm": 5.0,
+       "a": [
+        525.0,
+        412.0
+       ],
+       "b": [
+        550.0,
+        412.0
+       ]
+      },
+      {
+       "other": "Water tank with a lift basket (our design)",
+       "gap_mm": 35.0,
+       "need_mm": 10.0,
+       "a": [
+        525.0,
+        -169.0
+       ],
+       "b": [
+        560.0,
+        -169.0
+       ]
+      }
+     ]
     },
     {
      "item": "LECO MX400",
@@ -961,12 +1845,14 @@
       -107,
       357,
       3,
-      669
+      675
      ],
-     "height_mm": 666.0,
+     "height_mm": 672.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "six-shelf disc magazine (ours)",
@@ -982,10 +1868,12 @@
      "height_mm": 638.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "water tank with a lift basket, our design",
+     "item": "Water tank with a lift basket (our design)",
      "kind": "item",
      "box_mm": [
       560,
@@ -998,23 +1886,72 @@
      "height_mm": 326.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_F1 post",
+       "gap_mm": 16.0,
+       "need_mm": 10.0,
+       "a": [
+        680.2,
+        69.0
+       ],
+       "b": [
+        680.2,
+        85.0
+       ]
+      },
+      {
+       "other": "Nabertherm NAT 15/65",
+       "gap_mm": 35.0,
+       "need_mm": 10.0,
+       "a": [
+        560.0,
+        -169.0
+       ],
+       "b": [
+        525.0,
+        -169.0
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_F0 post",
@@ -1030,7 +1967,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_F0 head",
@@ -1046,58 +1985,164 @@
      "height_mm": 672.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_F1 post",
      "kind": "cam",
      "box_mm": [
-      640,
-      730,
-      -280,
-      -190,
+      635,
+      725,
+      85,
+      175,
       3,
       593
      ],
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Water tank with a lift basket (our design)",
+       "gap_mm": 16.0,
+       "need_mm": 10.0,
+       "a": [
+        680.2,
+        85.0
+       ],
+       "b": [
+        680.2,
+        69.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_F1 head",
      "kind": "cam",
      "box_mm": [
-      524,
-      692,
-      -300,
-      -138,
+      616,
+      744,
+      -5,
+      122,
       511,
-      690
+      706
      ],
-     "height_mm": 687.3,
+     "height_mm": 703.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Nabertherm NAT 15/65",
+       "gap_mm": 25.0,
+       "need_mm": 5.0,
+       "a": [
+        550.0,
+        412.0
+       ],
+       "b": [
+        525.0,
+        412.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 68.4,
+    "not_found": [
+     "LECO PX500 + disc magazine",
+     "LECO MX400",
+     "six-shelf disc magazine (ours)",
+     "Water tank with a lift basket (our design)"
+    ],
+    "over_one_person": [
+     "Nabertherm NAT 15/65 (60 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
+  },
+  "S": {
+   "role": "sample storage, second store",
+   "slot": "R5",
+   "shuttle": 1,
+   "slot_z_mm": 3425.0,
+   "span_mm": 325.0,
+   "tallest_mm": 300.5,
+   "span_needed_mm": 325.0,
+   "span_ok": true,
+   "items": [
+    {
+     "item": "Storage load (our design)",
+     "kind": "item",
+     "box_mm": [
+      -880,
+      880,
+      -380,
+      380,
+      4,
+      304
+     ],
+     "height_mm": 300.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    }
+   ],
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "Storage load (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "K": {
    "role": "inert glovebox, digital microscope",
@@ -1123,7 +2168,23 @@
      "height_mm": 810.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+       "gap_mm": 20.0,
+       "need_mm": 10.0,
+       "a": [
+        235.0,
+        75.0
+       ],
+       "b": [
+        255.0,
+        75.0
+       ]
+      }
+     ]
     },
     {
      "item": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
@@ -1131,31 +2192,134 @@
      "box_mm": [
       255,
       885,
-      -362,
-      262,
+      -368,
+      258,
       3,
       719
      ],
      "height_mm": 716.2,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "UPS",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        709.0,
+        257.5
+       ],
+       "b": [
+        709.0,
+        269.5
+       ]
+      },
+      {
+       "other": "AirGradient ONE",
+       "gap_mm": 15.5,
+       "need_mm": 10.0,
+       "a": [
+        802.0,
+        257.5
+       ],
+       "b": [
+        802.0,
+        273.0
+       ]
+      },
+      {
+       "other": "Custom N2 glovebox (purge-only)",
+       "gap_mm": 20.0,
+       "need_mm": 10.0,
+       "a": [
+        255.0,
+        75.0
+       ],
+       "b": [
+        235.0,
+        75.0
+       ]
+      },
+      {
+       "other": "cam_K0 head",
+       "gap_mm": 89.9,
+       "need_mm": 10.0,
+       "a": [
+        524.3,
+        186.4
+       ],
+       "b": [
+        524.3,
+        275.8
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      577,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        709.0,
+        269.5
+       ],
+       "b": [
+        709.0,
+        257.5
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      756,
+      888,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+       "gap_mm": 15.5,
+       "need_mm": 10.0,
+       "a": [
+        802.0,
+        273.0
+       ],
+       "b": [
+        802.0,
+        257.5
+       ]
+      }
+     ]
     },
     {
      "item": "cam_K0 post",
@@ -1171,7 +2335,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_K0 head",
@@ -1187,26 +2353,84 @@
      "height_mm": 675.8,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+       "gap_mm": 89.9,
+       "need_mm": 10.0,
+       "a": [
+        524.3,
+        275.8
+       ],
+       "b": [
+        524.3,
+        186.4
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      190
+     ],
+     "height_mm": 186.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+       "gap_mm": 118.5,
+       "need_mm": 5.0,
+       "a": [
+        865.0,
+        376.0
+       ],
+       "b": [
+        865.0,
+        257.5
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 25.2,
+    "not_found": [
+     "Custom N2 glovebox (purge-only)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "L": {
    "role": "tensile and hardness",
@@ -1222,17 +2446,59 @@
      "item": "ZwickRoell zwickiLine Z5.0 TN",
      "kind": "item",
      "box_mm": [
-      -668,
-      621,
-      -390,
-      248,
+      -663,
+      626,
+      -400,
+      238,
       3,
       451
      ],
      "height_mm": 448.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "UPS",
+       "gap_mm": 13.0,
+       "need_mm": 10.0,
+       "a": [
+        599.0,
+        238.0
+       ],
+       "b": [
+        599.0,
+        251.0
+       ]
+      },
+      {
+       "other": "Mitutoyo HM-220 Type D (AVPAK)",
+       "gap_mm": 14.7,
+       "need_mm": 10.0,
+       "a": [
+        -663.0,
+        23.2
+       ],
+       "b": [
+        -677.7,
+        23.2
+       ]
+      },
+      {
+       "other": "tray lines",
+       "gap_mm": 144.0,
+       "need_mm": 5.0,
+       "a": [
+        617.7,
+        238.0
+       ],
+       "b": [
+        617.7,
+        382.0
+       ]
+      }
+     ]
     },
     {
      "item": "Mitutoyo HM-220 Type D (AVPAK)",
@@ -1248,23 +2514,86 @@
      "height_mm": 595.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_L0 post",
+       "gap_mm": 12.7,
+       "need_mm": 10.0,
+       "a": [
+        -677.7,
+        322.0
+       ],
+       "b": [
+        -665.0,
+        322.0
+       ]
+      },
+      {
+       "other": "ZwickRoell zwickiLine Z5.0 TN",
+       "gap_mm": 14.7,
+       "need_mm": 10.0,
+       "a": [
+        -677.7,
+        23.2
+       ],
+       "b": [
+        -663.0,
+        23.2
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      577,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "ZwickRoell zwickiLine Z5.0 TN",
+       "gap_mm": 13.0,
+       "need_mm": 10.0,
+       "a": [
+        599.0,
+        251.0
+       ],
+       "b": [
+        599.0,
+        238.0
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      756,
+      888,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_L0 post",
@@ -1280,7 +2609,23 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Mitutoyo HM-220 Type D (AVPAK)",
+       "gap_mm": 12.7,
+       "need_mm": 10.0,
+       "a": [
+        -665.0,
+        322.0
+       ],
+       "b": [
+        -677.7,
+        322.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_L0 head",
@@ -1296,7 +2641,9 @@
      "height_mm": 685.7,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_L1 post",
@@ -1312,7 +2659,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_L1 head",
@@ -1328,26 +2677,71 @@
      "height_mm": 692.7,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "ZwickRoell zwickiLine Z5.0 TN",
+       "gap_mm": 144.0,
+       "need_mm": 5.0,
+       "a": [
+        617.7,
+        382.0
+       ],
+       "b": [
+        617.7,
+        238.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 139.0,
+    "not_found": [],
+    "over_one_person": [
+     "ZwickRoell zwickiLine Z5.0 TN (78 kg)",
+     "Mitutoyo HM-220 Type D (AVPAK) (43 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "M": {
    "role": "machining and XRF, under a hood",
@@ -1373,7 +2767,36 @@
      "height_mm": 620.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Sentry Air Systems ductless hood, 24 in",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        -540.0,
+        -379.8
+       ],
+       "b": [
+        -528.0,
+        -379.8
+       ]
+      },
+      {
+       "other": "cam_M0 post",
+       "gap_mm": 20.6,
+       "need_mm": 10.0,
+       "a": [
+        -541.6,
+        322.0
+       ],
+       "b": [
+        -525.0,
+        322.0
+       ]
+      }
+     ]
     },
     {
      "item": "Sentry Air Systems ductless hood, 24 in",
@@ -1389,7 +2812,36 @@
      "height_mm": 714.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Bruker S2 PUMA Series 2, XY Autochanger",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        -528.0,
+        -379.8
+       ],
+       "b": [
+        -540.0,
+        -379.8
+       ]
+      },
+      {
+       "other": "Makera Carvera",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        502.0,
+        30.9
+       ],
+       "b": [
+        514.0,
+        30.9
+       ]
+      }
+     ]
     },
     {
      "item": "Makera Carvera",
@@ -1405,23 +2857,59 @@
      "height_mm": 540.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Sentry Air Systems ductless hood, 24 in",
+       "gap_mm": 12.0,
+       "need_mm": 10.0,
+       "a": [
+        514.0,
+        30.9
+       ],
+       "b": [
+        502.0,
+        30.9
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      577,
+      1090,
+      251,
+      387,
       3,
-      440
+      435
      ],
-     "height_mm": 437.0,
+     "height_mm": 431.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      756,
+      888,
+      273,
+      365,
+      425,
+      574
+     ],
+     "height_mm": 570.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_M0 post",
@@ -1437,7 +2925,23 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Bruker S2 PUMA Series 2, XY Autochanger",
+       "gap_mm": 20.6,
+       "need_mm": 10.0,
+       "a": [
+        -525.0,
+        322.0
+       ],
+       "b": [
+        -541.6,
+        322.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_M0 head",
@@ -1453,7 +2957,9 @@
      "height_mm": 684.7,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_M1 post",
@@ -1469,7 +2975,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_M1 head",
@@ -1485,35 +2993,68 @@
      "height_mm": 688.3,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      190
+     ],
+     "height_mm": 186.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 176.0,
+    "not_found": [
+     "Sentry Air Systems ductless hood, 24 in"
+    ],
+    "over_one_person": [
+     "Bruker S2 PUMA Series 2, XY Autochanger (108 kg)",
+     "Makera Carvera (50 kg)"
+    ],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "H": {
    "role": "PCB assembly",
    "slot": "2R4",
    "shuttle": 2,
    "slot_z_mm": 2625.0,
-   "span_mm": 550.0,
-   "tallest_mm": 516.0,
-   "span_needed_mm": 550.0,
+   "span_mm": 625.0,
+   "tallest_mm": 579.8,
+   "span_needed_mm": 625.0,
    "span_ok": true,
    "items": [
     {
@@ -1530,7 +3071,49 @@
      "height_mm": 516.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "cam_H0 post",
+       "gap_mm": 13.5,
+       "need_mm": 10.0,
+       "a": [
+        -1091.5,
+        322.0
+       ],
+       "b": [
+        -1105.0,
+        322.0
+       ]
+      },
+      {
+       "other": "cam_H1 post",
+       "gap_mm": 27.5,
+       "need_mm": 10.0,
+       "a": [
+        -202.5,
+        322.0
+       ],
+       "b": [
+        -175.0,
+        322.0
+       ]
+      },
+      {
+       "other": "cam_H0 head",
+       "gap_mm": 33.0,
+       "need_mm": 10.0,
+       "a": [
+        -1091.5,
+        360.6
+       ],
+       "b": [
+        -1123.2,
+        360.6
+       ]
+      }
+     ]
     },
     {
      "item": "Opulo LumenPnP v4.2",
@@ -1546,23 +3129,144 @@
      "height_mm": 364.2,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Puhui T-962A",
+       "gap_mm": 15.6,
+       "need_mm": 10.0,
+       "a": [
+        753.4,
+        -120.2
+       ],
+       "b": [
+        769.0,
+        -120.2
+       ]
+      },
+      {
+       "other": "UPS",
+       "gap_mm": 38.4,
+       "need_mm": 10.0,
+       "a": [
+        723.7,
+        266.4
+       ],
+       "b": [
+        760.2,
+        278.2
+       ]
+      },
+      {
+       "other": "tray lines",
+       "gap_mm": 121.7,
+       "need_mm": 5.0,
+       "a": [
+        679.7,
+        266.0
+       ],
+       "b": [
+        679.7,
+        384.6
+       ]
+      },
+      {
+       "other": "cam_H1 head",
+       "gap_mm": 158.1,
+       "need_mm": 10.0,
+       "a": [
+        99.6,
+        264.9
+       ],
+       "b": [
+        17.8,
+        339.8
+       ]
+      }
+     ]
+    },
+    {
+     "item": "Puhui T-962A",
+     "kind": "item",
+     "box_mm": [
+      769,
+      1199,
+      -390,
+      2,
+      3,
+      265
+     ],
+     "height_mm": 261.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opulo LumenPnP v4.2",
+       "gap_mm": 15.6,
+       "need_mm": 10.0,
+       "a": [
+        769.0,
+        -120.2
+       ],
+       "b": [
+        753.4,
+        -120.2
+       ]
+      }
+     ]
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opulo LumenPnP v4.2",
+       "gap_mm": 38.4,
+       "need_mm": 10.0,
+       "a": [
+        760.2,
+        278.2
+       ],
+       "b": [
+        723.7,
+        266.4
+       ]
+      }
+     ]
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_H0 post",
@@ -1578,7 +3282,23 @@
      "height_mm": 320.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "DDM Novastar SPR-45VA",
+       "gap_mm": 13.5,
+       "need_mm": 10.0,
+       "a": [
+        -1105.0,
+        322.0
+       ],
+       "b": [
+        -1091.5,
+        322.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_H0 head",
@@ -1594,7 +3314,23 @@
      "height_mm": 404.2,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "DDM Novastar SPR-45VA",
+       "gap_mm": 33.0,
+       "need_mm": 10.0,
+       "a": [
+        -1123.2,
+        360.6
+       ],
+       "b": [
+        -1091.5,
+        360.6
+       ]
+      }
+     ]
     },
     {
      "item": "cam_H1 post",
@@ -1610,7 +3346,23 @@
      "height_mm": 320.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "DDM Novastar SPR-45VA",
+       "gap_mm": 27.5,
+       "need_mm": 10.0,
+       "a": [
+        -175.0,
+        322.0
+       ],
+       "b": [
+        -202.5,
+        322.0
+       ]
+      }
+     ]
     },
     {
      "item": "cam_H1 head",
@@ -1626,26 +3378,85 @@
      "height_mm": 407.7,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opulo LumenPnP v4.2",
+       "gap_mm": 158.1,
+       "need_mm": 10.0,
+       "a": [
+        17.8,
+        339.8
+       ],
+       "b": [
+        99.6,
+        264.9
+       ]
+      }
+     ]
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": [
+      {
+       "other": "Opulo LumenPnP v4.2",
+       "gap_mm": 121.7,
+       "need_mm": 5.0,
+       "a": [
+        679.7,
+        384.6
+       ],
+       "b": [
+        679.7,
+        266.0
+       ]
+      }
+     ]
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 23.4,
+    "not_found": [
+     "DDM Novastar SPR-45VA",
+     "Opulo LumenPnP v4.2"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "G": {
    "role": "resin printing",
@@ -1671,7 +3482,9 @@
      "height_mm": 554.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "Formlabs Form 4",
@@ -1687,7 +3500,9 @@
      "height_mm": 554.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "Formlabs Form Wash (2nd Gen)",
@@ -1703,7 +3518,9 @@
      "height_mm": 405.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "Formlabs Form Cure (2nd Gen)",
@@ -1719,23 +3536,45 @@
      "height_mm": 404.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_G0 post",
@@ -1751,7 +3590,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_G0 head",
@@ -1767,7 +3608,9 @@
      "height_mm": 693.8,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_G1 post",
@@ -1783,7 +3626,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_G1 head",
@@ -1799,26 +3644,59 @@
      "height_mm": 696.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 8.4,
+    "not_found": [
+     "Formlabs Form 4",
+     "Formlabs Form 4",
+     "Formlabs Form Wash (2nd Gen)",
+     "Formlabs Form Cure (2nd Gen)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "I": {
    "role": "desktop LPBF",
@@ -1844,7 +3722,9 @@
      "height_mm": 660.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "SnowX SnowPod",
@@ -1860,23 +3740,45 @@
      "height_mm": 660.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "UPS",
      "kind": "ups",
      "box_mm": [
-      609,
-      1060,
-      276,
-      362,
+      754,
+      1090,
+      250,
+      388,
       3,
-      440
+      444
      ],
-     "height_mm": 437.0,
+     "height_mm": 440.6,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "AirGradient ONE",
+     "kind": "monitor",
+     "box_mm": [
+      890,
+      930,
+      253,
+      385,
+      434,
+      583
+     ],
+     "height_mm": 579.8,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_I0 post",
@@ -1892,7 +3794,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_I0 head",
@@ -1908,7 +3812,9 @@
      "height_mm": 683.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_I1 post",
@@ -1924,7 +3830,9 @@
      "height_mm": 590.0,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
      "item": "cam_I1 head",
@@ -1940,276 +3848,213 @@
      "height_mm": 686.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     },
     {
-     "item": "dock plate and tray lines",
+     "item": "dock plate",
      "kind": "plate",
      "box_mm": [
-      550,
-      1220,
-      180,
-      420,
+      1104,
+      1219,
+      190,
+      370,
       3,
-      166
+      141
      ],
-     "height_mm": 163.5,
+     "height_mm": 138.1,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    },
+    {
+     "item": "tray lines",
+     "kind": "lines",
+     "box_mm": [
+      550,
+      1160,
+      244,
+      420,
+      28,
+      182
+     ],
+     "height_mm": 178.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 8.4,
+    "not_found": [
+     "SnowX SnowPod",
+     "SnowX SnowPod"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "N": {
    "role": "powder store: feedstock",
    "slot": "2F0",
    "shuttle": 2,
    "slot_z_mm": 300.0,
-   "span_mm": 475.0,
-   "tallest_mm": 437.0,
-   "span_needed_mm": 475.0,
+   "span_mm": 225.0,
+   "tallest_mm": 182.5,
+   "span_needed_mm": 225.0,
    "span_ok": true,
    "items": [
     {
-     "item": "Jar racks on a tray (our design)",
+     "item": "264 powder jars in racks (our design)",
      "kind": "item",
      "box_mm": [
-      -1200,
-      560,
-      -330,
-      330,
-      3,
-      185
-     ],
-     "height_mm": 182.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "UPS",
-     "kind": "ups",
-     "box_mm": [
-      609,
-      1060,
-      276,
-      362,
-      3,
-      440
-     ],
-     "height_mm": 437.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_N0 post",
-     "kind": "cam",
-     "box_mm": [
-      635,
-      725,
-      -405,
-      -315,
-      3,
-      323
-     ],
-     "height_mm": 320.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_N0 head",
-     "kind": "cam",
-     "box_mm": [
-      519,
-      676,
-      -423,
-      -289,
-      238,
-      409
-     ],
-     "height_mm": 406.1,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_N1 post",
-     "kind": "cam",
-     "box_mm": [
-      1115,
+      -1205,
       1205,
-      55,
-      145,
-      3,
-      323
+      -379,
+      379,
+      4,
+      186
      ],
-     "height_mm": 320.0,
+     "height_mm": 182.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_N1 head",
-     "kind": "cam",
-     "box_mm": [
-      1006,
-      1152,
-      34,
-      164,
-      238,
-      404
-     ],
-     "height_mm": 400.7,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "dock plate and tray lines",
-     "kind": "plate",
-     "box_mm": [
-      550,
-      1220,
-      180,
-      420,
-      3,
-      166
-     ],
-     "height_mm": 163.5,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "264 powder jars in racks (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   },
   "O": {
    "role": "powder store: atomized lots",
-   "slot": "2R5",
+   "slot": "2F0b",
    "shuttle": 2,
-   "slot_z_mm": 3175.0,
-   "span_mm": 500.0,
-   "tallest_mm": 437.0,
-   "span_needed_mm": 475.0,
+   "slot_z_mm": 525.0,
+   "span_mm": 150.0,
+   "tallest_mm": 104.5,
+   "span_needed_mm": 150.0,
    "span_ok": true,
    "items": [
     {
-     "item": "Jar racks on a tray (our design)",
+     "item": "489 powder jars in racks (our design)",
      "kind": "item",
      "box_mm": [
-      -1200,
-      560,
-      -357,
-      357,
-      3,
-      107
-     ],
-     "height_mm": 104.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "UPS",
-     "kind": "ups",
-     "box_mm": [
-      609,
-      1060,
-      276,
-      362,
-      3,
-      440
-     ],
-     "height_mm": 437.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_O0 post",
-     "kind": "cam",
-     "box_mm": [
-      635,
-      725,
-      -405,
-      -315,
-      3,
-      323
-     ],
-     "height_mm": 320.0,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_O0 head",
-     "kind": "cam",
-     "box_mm": [
-      519,
-      676,
-      -423,
-      -289,
-      238,
-      409
-     ],
-     "height_mm": 406.1,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_O1 post",
-     "kind": "cam",
-     "box_mm": [
-      1115,
+      -1205,
       1205,
-      55,
-      145,
-      3,
-      323
+      -393,
+      393,
+      4,
+      108
      ],
-     "height_mm": 320.0,
+     "height_mm": 104.5,
      "under_goods_height": true,
      "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "cam_O1 head",
-     "kind": "cam",
-     "box_mm": [
-      1006,
-      1152,
-      34,
-      164,
-      238,
-      404
-     ],
-     "height_mm": 400.7,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
-    },
-    {
-     "item": "dock plate and tray lines",
-     "kind": "plate",
-     "box_mm": [
-      550,
-      1220,
-      180,
-      420,
-      3,
-      166
-     ],
-     "height_mm": 163.5,
-     "under_goods_height": true,
-     "inside_rim": true,
-     "overlaps": []
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
     }
    ],
-   "ok": true
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "489 powder jars in racks (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
+  },
+  "P": {
+   "role": "powder store: atomized lots, second rack",
+   "slot": "2R5",
+   "shuttle": 2,
+   "slot_z_mm": 3250.0,
+   "span_mm": 150.0,
+   "tallest_mm": 104.5,
+   "span_needed_mm": 150.0,
+   "span_ok": true,
+   "items": [
+    {
+     "item": "489 powder jars in racks (our design)",
+     "kind": "item",
+     "box_mm": [
+      -1205,
+      1205,
+      -393,
+      393,
+      4,
+      108
+     ],
+     "height_mm": 104.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    }
+   ],
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "489 powder jars in racks (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
+  },
+  "Q": {
+   "role": "powder store: feedstock, second rack",
+   "slot": "2R6",
+   "shuttle": 2,
+   "slot_z_mm": 3400.0,
+   "span_mm": 225.0,
+   "tallest_mm": 182.5,
+   "span_needed_mm": 225.0,
+   "span_ok": true,
+   "items": [
+    {
+     "item": "264 powder jars in racks (our design)",
+     "kind": "item",
+     "box_mm": [
+      -1205,
+      1205,
+      -379,
+      379,
+      4,
+      186
+     ],
+     "height_mm": 182.5,
+     "under_goods_height": true,
+     "inside_rim": true,
+     "overlaps": [],
+     "too_close": [],
+     "nearest": []
+    }
+   ],
+   "ok": true,
+   "load": {
+    "known_kg": 0.0,
+    "not_found": [
+     "264 powder jars in racks (our design)"
+    ],
+    "over_one_person": [],
+    "lightest_tray_for_the_known_part": "light"
+   }
   }
  },
  "floor": {
@@ -2241,16 +4086,18 @@
     ],
     "backs_in": false,
     "pivot": [
-     -5062,
+     -5487,
      -2230
     ],
-    "approach_mm": 1575,
+    "approach_mm": 2000,
     "target_post": [
-     -2837,
-     -2079
+     -2350,
+     -2012
     ],
-    "hits": [],
-    "ok": true
+    "hits": [
+     "repowder"
+    ],
+    "ok": false
    },
    "sieve_cell": {
     "dock": [
@@ -2268,8 +4115,10 @@
      -2350,
      -2012
     ],
-    "hits": [],
-    "ok": true
+    "hits": [
+     "repowder"
+    ],
+    "ok": false
    },
    "vlm": {
     "dock": [
@@ -2311,19 +4160,19 @@
    },
    "aconity": {
     "dock": [
-     6650,
-     -1932,
+     6520,
+     -2082,
      0
     ],
     "backs_in": true,
     "pivot": [
-     8575,
-     -1932
+     8270,
+     -2082
     ],
-    "approach_mm": 1925,
+    "approach_mm": 1750,
     "target_post": [
-     6000,
-     -1712
+     5870,
+     -1862
     ],
     "hits": [],
     "ok": true
@@ -2349,18 +4198,18 @@
    },
    "instron_floor": {
     "dock": [
-     -6600,
-     -5868,
+     -6188,
+     -5448,
      180
     ],
     "backs_in": false,
     "pivot": [
-     -5225,
-     -5868
+     -5738,
+     -5448
     ],
-    "approach_mm": 1375,
+    "approach_mm": 450,
     "target_post": [
-     -7250,
+     -6838,
      -6088
     ],
     "hits": [],
@@ -2441,6 +4290,25 @@
     ],
     "hits": [],
     "ok": true
+   },
+   "machining": {
+    "dock": [
+     -2935,
+     -8081,
+     180
+    ],
+    "backs_in": true,
+    "pivot": [
+     -5460,
+     -8081
+    ],
+    "approach_mm": 2525,
+    "target_post": [
+     -2285,
+     -8276
+    ],
+    "hits": [],
+    "ok": true
    }
   },
   "machines": {
@@ -2451,9 +4319,9 @@
     1143
    ],
    "repowder": [
-    -4655,
-    -2615,
-    -1899,
+    -4945,
+    -2045,
+    -3160,
     -700
    ],
    "aconity": [
@@ -2516,6 +4384,18 @@
     -1577,
     -947
    ],
+   "machining": [
+    -5055,
+    357,
+    -11492,
+    -8426
+   ],
+   "powder_point": [
+    -6215,
+    -4510,
+    -1220,
+    483
+   ],
    "vlm": [
     -1415,
     1415,
@@ -2539,6 +4419,12 @@
     11,
     -6725,
     -6238
+   ],
+   "charger2": [
+    -3411,
+    -2789,
+    -6725,
+    -6238
    ]
   },
   "aisle_mm": [
@@ -2547,8 +4433,10 @@
    -5400,
    -2400
   ],
-  "machines_in_aisle": [],
-  "ok": true,
+  "machines_in_aisle": [
+   "repowder"
+  ],
+  "ok": false,
   "method": "Every dock: the docked MiR250, its approach along the dock line from the pivot spot at its open end, and the pivot itself (a circle of the MiR's half-diagonal), against every machine's plan rectangle and every target post's foot; and the aisle against the machines. Margin 30 mm."
  },
  "slots": {
@@ -2573,19 +4461,25 @@
   "R3": {
    "y": 1030.0,
    "z": 1800.0,
-   "span": 775.0,
+   "span": 900.0,
    "shuttle": 1
   },
   "R4": {
    "y": 1030.0,
-   "z": 2575.0,
+   "z": 2700.0,
    "span": 725.0,
+   "shuttle": 1
+  },
+  "R5": {
+   "y": 1030.0,
+   "z": 3425.0,
+   "span": 325.0,
    "shuttle": 1
   },
   "F0": {
    "y": -1030.0,
    "z": 300.0,
-   "span": 475.0,
+   "span": 325.0,
    "shuttle": 1
   },
   "F1": {
@@ -2597,7 +4491,7 @@
   "F2": {
    "y": -1030.0,
    "z": 2675.0,
-   "span": 725.0,
+   "span": 750.0,
    "shuttle": 1
   },
   "2R1": {
@@ -2621,7 +4515,31 @@
   "2R4": {
    "y": 1030.0,
    "z": 2625.0,
-   "span": 550.0,
+   "span": 625.0,
+   "shuttle": 2
+  },
+  "2R5": {
+   "y": 1030.0,
+   "z": 3250.0,
+   "span": 150.0,
+   "shuttle": 2
+  },
+  "2R6": {
+   "y": 1030.0,
+   "z": 3400.0,
+   "span": 225.0,
+   "shuttle": 2
+  },
+  "2F0": {
+   "y": -1030.0,
+   "z": 300.0,
+   "span": 225.0,
+   "shuttle": 2
+  },
+  "2F0b": {
+   "y": -1030.0,
+   "z": 525.0,
+   "span": 150.0,
    "shuttle": 2
   },
   "2F1": {
@@ -2634,18 +4552,6 @@
    "y": -1030.0,
    "z": 2675.0,
    "span": 725.0,
-   "shuttle": 2
-  },
-  "2F0": {
-   "y": -1030.0,
-   "z": 300.0,
-   "span": 475.0,
-   "shuttle": 2
-  },
-  "2R5": {
-   "y": 1030.0,
-   "z": 3175.0,
-   "span": 500.0,
    "shuttle": 2
   }
  },
@@ -2687,14 +4593,14 @@
    },
    "powder_store_feed": {
     "tray": "N",
-    "x": -320.0,
+    "x": 0.0,
     "y": 0.0,
     "turn": 0.0,
     "module": "r8_store"
    },
    "powder_store_lots": {
     "tray": "O",
-    "x": -320.0,
+    "x": 0.0,
     "y": 0.0,
     "turn": 0.0,
     "module": "r8_store"
@@ -2722,12 +4628,32 @@
    "N": {
     "slot": "2F0",
     "role": "powder store: feedstock",
-    "module": "r8_store"
+    "module": "r8_store",
+    "passive": true
    },
    "O": {
-    "slot": "2R5",
+    "slot": "2F0b",
     "role": "powder store: atomized lots",
-    "module": "r8_store"
+    "module": "r8_store",
+    "passive": true
+   },
+   "S": {
+    "slot": "R5",
+    "role": "sample storage, second store",
+    "module": "setup_lab.TALL_TRAYS",
+    "passive": true
+   },
+   "P": {
+    "slot": "2R5",
+    "role": "powder store: atomized lots, second rack",
+    "module": "setup_lab.TALL_TRAYS",
+    "passive": true
+   },
+   "Q": {
+    "slot": "2R6",
+    "role": "powder store: feedstock, second rack",
+    "module": "setup_lab.TALL_TRAYS",
+    "passive": true
    }
   },
   "skipped": [],
@@ -2749,7 +4675,17 @@
   "no_dock": [
    "eos_m400",
    "meltio_cell"
+  ],
+  "passive_trays": [
+   "J",
+   "N",
+   "O",
+   "P",
+   "Q",
+   "S"
   ]
  },
- "method": "setup_lab.py fit: each item, UPS, dock plate (with its tray lines) and camera rig measured from its meshes as drawn, an axis-aligned box in the tray's frame; overlaps are 3-D box overlaps of more than 1 mm; a slot needs the tallest top + 20 mm, on the 25 mm pitch"
+ "clearance_mm": 10.0,
+ "clearance_to_lines_mm": 5.0,
+ "method": "setup_lab.py fit (round 14): each item, UPS, the dock plate, the tray's lines and each camera rig's post and head, as drawn, in the tray's frame. Pairs whose boxes come within 30 mm are measured solid to solid with FCL (python-fcl, on the meshes): a touch ('overlaps') or a gap under 10 mm (5 mm to the lines and the plate; 'too_close') fails; the UPS against the plate and lines is by design. Until round 13 a pair failed only if its boxes overlapped and the solids touched. A slot needs the tallest top + 20 mm, on the 25 mm pitch"
 }

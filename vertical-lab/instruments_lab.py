@@ -17,6 +17,7 @@ Two things here go beyond what ``instruments.Joint`` does, so they live in this 
 """
 from __future__ import annotations
 
+import functools
 import math
 import sys
 from dataclasses import dataclass
@@ -1101,21 +1102,29 @@ PACK = dict(front=-254.0,
             nest_x=-900.0, label=(102.0, 152.0))
 
 
-def _qr(rng_seed=3, n=21):
-    """A QR-like module grid for the drawing: three finder squares and seeded noise. Not a real, scannable code."""
-    rng = np.random.default_rng(rng_seed)
-    g = rng.random((n, n)) < 0.45
-    for (r, c) in ((0, 0), (0, n - 7), (n - 7, 0)):
-        g[r:r + 7, c:c + 7] = False
-        g[r:r + 7, c] = True
-        g[r:r + 7, c + 6] = True
-        g[r, c:c + 7] = True
-        g[r + 6, c:c + 7] = True
-        g[r + 2:r + 5, c + 2:c + 5] = True
-    return g
+# the jar label's lines, as printed beside its QR code; the code holds the same text, a line each (example values).
+# Round 15: the lab's own LPBF cut, and a sample a run can fill (one four-cup run gives about 26-29 g of it)
+JAR_LABEL = ("SAMPLE ID  <run ID>-P01", "AlSi10Mg, 20-63 um", "net 25.0 g", "2026-11-03", "BYU Vertical Cloud Lab")
 
 
-_QR = _qr()
+@functools.lru_cache(maxsize=None)
+def _qr(text: str) -> np.ndarray:
+    """A real QR code of `text` (the qrcode package), as a boolean module grid without its quiet zone. Error correction
+    L: the label's 86 bytes make a version 5 code, 37 x 37 modules. Round 21: PR #321's scannable code, brought over (a
+    seeded placeholder pattern before)."""
+    try:
+        import qrcode
+    except ImportError as e:               # fail rather than draw a pattern that doesn't scan under a caption that says it does
+        raise RuntimeError("the jar label's QR code needs the qrcode package: pip install qrcode") from e
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_L, border=0)
+    q.add_data(text)
+    q.make(fit=True)
+    return np.array(q.get_matrix(), bool)
+
+
+def jar_qr_text() -> str:
+    """What the jar label's QR code holds: its printed lines, one per line, single-spaced."""
+    return "\n".join(" ".join(line.split()) for line in JAR_LABEL)
 
 
 def _draw_packaging_insets(sc, img, s):
@@ -1128,23 +1137,27 @@ def _draw_packaging_insets(sc, img, s):
     fb, fs, fm = font(13 * s, bold=True), font(11.5 * s), font(12 * s, mono=True)
     if aj > 0.02:
         al = int(255 * aj)
+        qr = _qr(jar_qr_text())
+        q = max(2, int(round(3.0 * s)))             # whole px a module, so every module is the same size: 37 modules,
+        #                                             111 px at 720p (PR #321 had 3.0 * s, uneven at 1080p)
         x0, y0 = W * 0.60, 46 * s
-        x1, y1 = W - 10 * s, y0 + 150 * s
+        x1, y1 = W - 10 * s, y0 + 64 * s + qr.shape[0] * q
         d.rounded_rectangle((x0, y0, x1, y1), 6 * s, fill=(255, 255, 255, int(240 * aj)), outline=(120, 124, 130, al))
         d.text((x0 + 10 * s, y0 + 6 * s), "The jar label, from the LX500c (an example layout)", font=fb,
                fill=(20, 20, 24, al))
-        q = 4.2 * s
-        qx, qy = x0 + 12 * s, y0 + 30 * s
-        for r in range(_QR.shape[0]):
-            for c in range(_QR.shape[1]):
-                if _QR[r, c]:
+        qx, qy = int(round(x0 + 14 * s)), int(round(y0 + 34 * s))
+        n = qr.shape[0]
+        # a white quiet zone, a little under the standard's 4 modules where the panel's title is above it
+        d.rectangle((qx - 4 * q, qy - 4 * q, qx + (n + 4) * q, qy + (n + 4) * q), fill=(255, 255, 255, al))
+        for r in range(n):
+            for c in range(n):
+                if qr[r, c]:
                     d.rectangle((qx + c * q, qy + r * q, qx + (c + 1) * q - 1, qy + (r + 1) * q - 1),
                                 fill=(10, 10, 12, al))
-        tx = qx + _QR.shape[1] * q + 14 * s
-        for i, line in enumerate(["SAMPLE ID  <run ID>-P01", "AlSi10Mg, 15-45 um", "net 212.4 g", "2026-11-03",
-                                  "BYU Vertical Cloud Lab"]):
-            d.text((tx, qy + i * 17 * s), line, font=fm, fill=(20, 20, 24, al))
-        d.text((x0 + 10 * s, y1 - 18 * s), "QR: a placeholder pattern, not a real code. Values are examples.",
+        tx = qx + (n + 5) * q
+        for i, line in enumerate(JAR_LABEL):
+            d.text((tx, qy + 4 * s + i * 17 * s), line, font=fm, fill=(20, 20, 24, al))
+        d.text((x0 + 10 * s, y1 - 18 * s), "The QR code holds the label's text and scans. Values are examples.",
                font=fs, fill=(150, 40, 30, al))
     if asl > 0.02:
         al = int(255 * asl)
@@ -1658,9 +1671,11 @@ def ded() -> Instrument:
     inst.joints = joints
     beads = [k for k in joints if k.startswith("bead")]
     build = {k: (0.0, 1.0) for k in ["head", "glow"] + beads}
+    # round 15: under the 996 mm opening's 856.5 mm it fits by height; its load per area is what keeps it off a tray
+    # (notes/kardex_opening.md: 537 kg/m2, 2.3 x the strong tray's rating)
     inst.actions = [
-        ("The MX-Lab stands on the floor beside the VLM: 680 x 684 x 835 mm and 250 kg without its base, taller "
-         "than the 727.5 mm a tray takes. Up to six powder hoppers feed one nozzle.", 2.6, {"load": (0.0, 0.0)}),
+        ("The MX-Lab stands on the floor beside the VLM: 680 x 684 x 835 mm and 250 kg without its base, 2.3 times "
+         "a strong tray's rating per area. Up to six powder hoppers feed one nozzle.", 2.6, {"load": (0.0, 0.0)}),
         ("The door swings open on its left hinge.", 1.6, {"door": (0.0, 1.0)}),
         ("A steel substrate goes from the shelf onto the 175 x 175 mm worktable.", 2.6, {"load": (0.0, 1.0)}),
         ("Door shut. Argon purges the chamber: InssTek's inert option holds O2 at or below 50 ppm.", 2.8,
@@ -1735,8 +1750,8 @@ def _draw_hip_overlay(sc, img, s):
             ("height", f"{h['H']:.0f} mm", f"{h['h_max']} mm"),
             ("depth", f"{h['D']:.0f} mm", f"{h['tray'][1]:.0f} mm tray"),
             ("mass", f"{h['mass']:.0f} kg", "228 / 360 / 490 kg"),
-            ("services", "Ar, water, air", "power, not in transit"),
-            ("gas", f"{h['p_mpa']:.0f} MPa argon", "none")]
+            ("services", "Ar, water, air", "docked only; UPS in transit"),
+            ("gas", f"{h['p_mpa']:.0f} MPa argon", "no argon")]
     y1 = y0 + (len(rows) * 20 + 66) * s
     d.rounded_rectangle((x0, y0, x1, y1), 6 * s, fill=(255, 255, 255, int(238 * a)), outline=(150, 156, 164, al))
     d.text((x0 + 10 * s, y0 + 6 * s), "On a tray? No.", font=font(15 * s, bold=True), fill=(170, 30, 30, al))
@@ -1821,8 +1836,11 @@ def hip() -> Instrument:
         "table": Joint("slide", vec=(1, 0, 0)),
     }
     n = hip_numbers()
+    # round 15: the envelope drawn is Kardex's published 727.5 mm (HIP["h_max"]); the lab's 996 mm opening is said too,
+    # and a tray's dock gives water and air but no argon, and only in its slot or at the opening (the UPS in transit)
     inst.actions = [
-        ("A Kardex tray, 2450 x 864 mm, and the room above it: 727.5 mm of product height through the opening.", 2.6,
+        ("A Kardex tray, 2450 x 864 mm, and the room above it: Kardex's published 727.5 mm of product height (our "
+         "996 mm opening, about 856.5).", 2.6,
          {"env": (0.0, 1.0), "hip": (0.0, 0.0), "vessel": (0.0, 0.0), "over": (0.0, 0.0), "hipdrop": (0.0, 0.0)}),
         ("The smallest 200 MPa lab HIP with a published size: Kobelco's O2-Dr.HIP, 1315 x 1100 x 1300 mm, 1100 kg.",
          2.8, {"hip": (1.0, 1.0), "hipdrop": (0.0, 1.0)}),
@@ -1830,9 +1848,11 @@ def hip() -> Instrument:
          f"{n['mass_ratio']['strong']} times what a strong tray carries.", 3.0,
          {"over": (0.0, 1.0), "table": (0.0, 1.0)}),
         ("Inside, a vessel in a frame (drawn schematically): argon at 200 MPa, up to 2000 C. A HIP needs argon, "
-         "cooling water and air, and its cooling must not stop. A tray has power only, and not in transit.", 3.8,
+         "cooling water and air, and its cooling must not stop. A tray's dock has no argon, and in transit only its "
+         "UPS runs.", 3.8,
          {"over": (1.0, 0.0), "~hip": (0.0, 1.0), "vessel": (0.0, 1.0)}),
-        ("So no. A HIP stands on the floor with its gas and water, like the wire EDM, and the arm brings it work.", 2.4,
+        ("So no. A HIP would stand on the floor with its gas and water, like the wire EDM, and the arm would bring it "
+         "work (the lab has none yet).", 2.4,
          {"~hip": (1.0, 0.0), "vessel": (1.0, 0.0)}),
     ]
     inst.labels = [("727.5 mm product height", (-iw / 2 + 200, -idp / 2, h["h_max"]), (0.10, 0.22)),
@@ -1849,3 +1869,47 @@ PLOTS["instruments/hip"] = _draw_hip_overlay
 
 # ===================================================================================================== registry
 REGISTRY = {"cubxl_corrosion": cubxl_corrosion, "ded": ded, "packaging": packaging, "hip": hip}
+
+
+def packaging_qr_figure(path: Path | None = None, size=(1280, 720)) -> dict:
+    """out/packaging_qr.png: the jar-label panel exactly as the packaging clip draws it over a 1280 x 720 frame
+    (_draw_packaging_insets, the inset fully faded in), on a blank frame, cut to the panel. Nothing is rendered in 3-D.
+    The whole frame is then read back with OpenCV's QR detector, as drawn and after a JPEG at quality 40 (a stand-in for
+    video compression), and the text compared with jar_qr_text(). -> what was read."""
+    import types
+    from PIL import Image
+    path = path or HERE / "out" / "packaging_qr.png"
+    s = size[1] / 720
+    m = np.eye(4)
+    m[0, 3] = 1.0
+    img = Image.new("RGBA", size, (236, 238, 240, 255))
+    _draw_packaging_insets(types.SimpleNamespace(gmat={"packaging:inset_jar": m}), img, s)
+    x0, y0, x1 = size[0] * 0.60, 46 * s, size[0] - 10 * s
+    y1 = y0 + 64 * s + _qr(jar_qr_text()).shape[0] * max(2, int(round(3.0 * s)))
+    img.convert("RGB").crop((int(x0 - 8 * s), int(y0 - 8 * s), int(x1 + 8 * s), int(y1 + 8 * s))).save(path, optimize=True)
+    out = dict(path=str(path.relative_to(HERE)), text=jar_qr_text(), modules=int(_qr(jar_qr_text()).shape[0]),
+               px_per_module=max(2, int(round(3.0 * s))), frame=list(size))
+    try:
+        import cv2
+    except ImportError:
+        out["read_back"] = "not checked: pip install opencv-python-headless"
+        return out
+    import io
+    frame = np.array(img.convert("RGB"))[:, :, ::-1].copy()
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, "JPEG", quality=40)
+    jpg = np.array(Image.open(io.BytesIO(buf.getvalue())).convert("RGB"))[:, :, ::-1].copy()
+    det = cv2.QRCodeDetector()
+    for k, im in (("as_drawn", frame), ("jpeg_q40", jpg)):
+        got = det.detectAndDecode(im)[0]
+        out[f"read_{k}"] = "the label's text, exactly" if got == jar_qr_text() else f"MISMATCH: {got!r}"
+    return out
+
+
+if __name__ == "__main__":
+    # python3 instruments_lab.py qr     -> out/packaging_qr.png, and whether the code reads back
+    if sys.argv[1:2] == ["qr"]:
+        import json
+        print(json.dumps(packaging_qr_figure(), indent=1))
+    else:
+        sys.exit("python3 instruments_lab.py qr   (the instruments themselves are played by tour.py)")

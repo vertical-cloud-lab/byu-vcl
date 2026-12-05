@@ -327,12 +327,13 @@ def main():
                     ("InssTek MX-Lab (in the lab)", (XD, -380, 1835), (0.10, 0.30))])
 
     # 2. the powder
-    rows = [("one rePowder run, < 63 um", f"{RUN_FINES_G:.0f} g", "DAL #219"),
+    # round 15: one charge, melted over two runs (97 % in the first), as chapter 3's photo of it says
+    rows = [("one charge, < 63 um", f"{RUN_FINES_G:.0f} g", "DAL #219"),
             ("one Aconity MIDI build", f"{MIDI_BUILD_G:.0f} g", "the lab's figure"),
             (f"EOS bed, 400 x 400 x {S8.EOS['Hb']:.0f} mm", f"{EOS_BED_G / 1000:.1f} kg", "estimate")]
     sc.panel = ["Powder, AlSi10Mg"] + [f"{a:<29}{b:>9}   ({c})" for a, b, c in rows] + \
                [f"*= {EOS_BED_G / RUN_FINES_G:.0f} rePowder runs (bulk density {BULK} g/cm3 assumed)"]
-    sc.step(f"2/{n}", "Powder first. The rePowder made 188 g under 63 um in one run; the Aconity MIDI builds on "
+    sc.step(f"2/{n}", "Powder first. The rePowder made 188 g under 63 um from one charge; the Aconity MIDI builds on "
             "about 440 g. A 100 mm build in the EOS's 400 x 400 mm bed takes about 22 kg. So at this scale the "
             "recipe is what the route hands on, and the powder is bought by the 100 kg: EOS sells AlSi10Mg.", 5.5,
             None, hold=2.4, cam_to=CAM_EOS)
@@ -342,13 +343,15 @@ def main():
     state.update(plate=1.0, cart=1.0, carry=True, arrive=1.0)
     sc.step(f"3/{n}", "The chamber door opens. A 400 mm build plate comes up on a lift table cart and is slid "
             "across onto the platform, the table lowering with it.", 4.5,
-            lambda u: (E.v.update(door=window(u, 0, 0.35), load=window(u, 0.45, 1.0)),
-                       state.update(arrive=1.0 - window(u, 0.0, 0.4)), eos_apply()), hold=0.4,
+            # round 13: the door swings out first and the cart rolls up after it (its swing went through the cart)
+            lambda u: (E.v.update(door=window(u, 0, 0.3), load=window(u, 0.6, 1.0)),
+                       state.update(arrive=1.0 - window(u, 0.3, 0.58)), eos_apply()), hold=0.4,
             cam_to=CAM_CH)
     state.update(carry=False, away=0.0, arrive=0.0)
     sc.step(f"3/{n}", "Door shut; argon in. Drawn see-through from here. The cart rolls aside.", 2.0,
-            lambda u: (E.v.update({"door": 1 - u, "~body": 0.85 * u, "~door": 0.85 * u}),
-                       state.update(away=u), eos_apply()), hold=0.3)
+            lambda u: (E.v.update({"door": 1 - window(u, 0.45, 1.0), "~body": 0.85 * window(u, 0.45, 1.0),
+                                   "~door": 0.85 * window(u, 0.45, 1.0)}),
+                       state.update(away=window(u, 0.0, 0.42)), eos_apply()), hold=0.3)   # the cart clear, then the door
 
     # 4. the build
     nsweep = 9
@@ -380,8 +383,8 @@ def main():
         E.v["platform"] = 1.0 - window(u, 0.0, 0.45)
         state["cake"] = 1.0 - window(u, 0.25, 0.55)
         E.v.update({"~body": 0.85 * (1 - window(u, 0.45, 0.65)), "~door": 0.85 * (1 - window(u, 0.45, 0.65)),
-                    "door": window(u, 0.55, 0.8)})
-        state["away"] = 1.0 - window(u, 0.55, 1.0)            # the cart back to the door
+                    "door": window(u, 0.5, 0.72)})
+        state["away"] = 1.0 - window(u, 0.75, 1.0)            # the cart back to the door, once it is open
         eos_apply()
     sc.step(f"5/{n}", "Done. The platform lifts the plate out of the powder, which is unpacked and sieved for reuse "
             "under argon in the setup station; the door opens.", 5.0, unpack, hold=0.3, cam_to=CAM_CH)

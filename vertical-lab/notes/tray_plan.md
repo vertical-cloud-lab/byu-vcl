@@ -1,9 +1,69 @@
-# The tray plan: which tray goes in which slot, and why (#303, PR #318 rounds 7 and 8)
+# The tray plan: which tray goes in which slot, and why (#303, PR #318 rounds 7, 8, 11 and 14)
 
 `vlm.COLUMNS` holds the plan, `setup_lab.TRAYS`/`ITEMS`/`CAMS` what is on each tray, and
 `xvfb-run --server-num=60 python3 setup_lab.py fit` checks it. The check writes `out/tray_plan.json`, draws
 `out/tray_plan.png` (every tray from above, and both Shuttles' columns) and `out/tray_plan_floor.png` (the floor
 plan for MiR250 docking).
+
+## Round 14: 30 ft Shuttles, a stricter check and a plan drawn as it is
+
+Sterling, PR #318, 2026-11-20, on round 12's video: at 2:50 "the overhead planning layouts (2D) ... show overlap
+between certain modules and the UPS", and "The VLMs here seem.. short ... maybe something closer to 30'".
+
+**Why `fit` passed while the drawing showed overlaps.** Two reasons, both in `setup_lab.py`:
+
+- **The drawing.** `draw_plan` drew every part as its bounding box. The dock plate and the tray's lines were one part,
+  whose box ran from x 550 to 1219 and y 190 to 420 on every powered tray, and it was drawn last, over the UPS (amber).
+  So every tray showed a red-orange block lapping over whatever stood at its back right: the OT-2 (A), the Mastersizer
+  (E), the VHX (K), the zwickiLine (L), the LumenPnP (H). The lines are hoses on the back rim and the plate is at the
+  side, so the solids weren't touching.
+- **The check.** `check_trays` failed a pair only if their boxes overlapped *and* FCL found the meshes touching. A pair
+  1 mm apart passed as "fits".
+
+**What changed:**
+
+- **The plan draws each part's own footprint,** its triangles projected onto the tray, rasterized at 4 mm. The UPS is
+  drawn over the plate and lines and labelled with its model. The plate and the lines are two parts.
+- **`fit` measures every close pair solid to solid** (FCL's distance on the meshes): two things on a tray must stand
+  at least 10 mm apart (`CLEAR_MM`), or 5 mm from the lines and the plate (`CLEAR_LINES_MM`). A pair under that is
+  outlined red on the plan, with a red tick between the nearest points and the gap. Each item's four nearest
+  neighbours and their gaps are in `out/tray_plan.json`.
+- **Two real tight spots, both fixed:**
+  - the Keyence VHX was 7 mm from tray K's UPS: it moves 5 mm forward, now 12 mm;
+  - the zwickiLine was 3 mm from tray L's UPS and 9.7 mm from the HM-220: it moves 10 mm forward (its front 20 mm
+    behind the lip, not 30) and 5 mm right, now 13 and 14.7 mm.
+- **Everything else was already at least 12 mm apart.**
+
+**30 ft Shuttles** (`vlm.UNIT_H` 3950 -> 9150 mm; notes/kardex_height.md). 9150 mm is 30 ft 0.2 in, on Kardex's
+100 mm grid from 2550, inside the Shuttle 250/500's published 2550-30050 mm. Kardex's 2014 brochure says the height
+"can be modified quickly and easily", pre and post construction. The drive bay stays 260 mm, so the columns run to
+8890 mm.
+
+- **Every tray keeps its slot,** so nothing the arm does at the opening changes.
+- **Three more stores go in,** all passive (no UPS, plate or cameras):
+  - over tray E: S, a second sample store (R5, 325 mm);
+  - over tray H: P, a second rack of atomized lots (2R5, 150 mm, 489 jars of 125 mL), and Q, a second rack of
+    feedstock (2R6, 225 mm, 264 jars of 500 mL).
+
+  The powder store goes from 753 jars to 1506.
+- **Tray H's slot grows from 550 to 625 mm** for the AirGradient on its UPS (below).
+- **Left free:** 5140 mm in Shuttle 1's rear column, 5465 in its front column, 5265 and 5490 in Shuttle 2's: 21.4 m of
+  slots in all, against 9.4 m used. That is enough for:
+  - round 10's three-each plan (`notes/three_each.md`, option 1: five trays, 3500 mm of column) without the third
+    Shuttle it needed at 3950 mm;
+  - more stores: at 150 mm a slot, a metre of column holds six racks of 489 jars.
+- **The real limits are elsewhere now:**
+  - the opening's time: every tray goes through the same opening (#332);
+  - Kardex's 70 t unit capacity: a tray at 490 kg strong is 7 t per 14 trays;
+  - the floor: about 85 kN/m² at 70 t on the footprint, our estimate.
+
+**AirGradient ONE on every powered tray** (`airgradient.py`, notes/airgradient.md). It stands on the tray's UPS on a
+printed riser (ours), so it goes on with the UPS. On the GXT5 units it stands along the UPS, between the cradle's
+straps, its front to the opening; on the 300 mm PSI5-800 the straps are 130 mm apart, so it stands across.
+
+- Its top is 574-583 mm over the tray's underside.
+- `fit` checks it as a part of its own (purple on the plan), against everything but the UPS it sits on.
+- The nearest is the VHX, at 15.5 mm.
 
 ## How tall each slot is
 
@@ -12,7 +72,8 @@ estimate (`vlm.MAX_GOODS_H`, notes/kardex_opening.md). But a slot only needs to 
 
 - the tray floor (3 mm, `vlm.T_FLOOR`);
 - the tallest thing on the tray, measured from the meshes as drawn. That may be an instrument, the UPS (437 mm,
-  so no tray is shorter than 475 mm) or a camera head (up to about 706 mm on a standard post);
+  so no tray that has one is shorter than 475 mm) or a camera head (up to about 706 mm on a standard post). Since
+  round 11 the three storage trays (J, N, O) have no UPS and no cameras, so their own load sets their height;
 - Kardex's 20 mm of clearance above it (POF order sheet);
 - rounded up to the 25 mm pitch.
 
@@ -23,10 +84,18 @@ Where the slots can be:
 - **Rear column:** from 300 mm, the lowest position the extractor reaches (its carriages hang 160 mm under a tray,
   over a 140 mm base frame), up to the drive bay at 3690 mm.
 - **Front column, upper part:** from 1950 mm, 120 mm over the header (1829 mm) rounded up to the pitch, to 3690 mm.
-- **Front column, lower part:** from 300 mm to 793 mm, under the access table. It takes one short tray. vlm.py drew
-  column walls there all along, but nothing was stored there before.
+- **Front column, lower part:** from 300 mm to 793 mm, under the access table. It takes short trays: tray J in
+  Shuttle 1, trays N and O in Shuttle 2 (round 11). vlm.py drew column walls there all along, but nothing was stored
+  there before round 7.
 
 The whole unit stays at 3950 mm, under #53's 13 ft (3962 mm).
+
+**The supports between slots: a question for Kardex.** Kardex's columns carry tray-support profiles every 25 mm, so any
+slot height can be set. Our slots are fixed, and a tray's rim, its dock plate and its tray lines stand over the 20 mm
+the profiles reach in, so on a real Shuttle the profiles above a tray's own rest profile would be in its way. Since
+round 11 (063b014, `vlm.support_parts`) the model draws a support only where a tray rests, per Shuttle, and leaves the
+others out. Whether Kardex can supply columns with the profiles fitted only at our slot heights, or profiles that clear
+a plate and lines on the tray's right, is to be asked.
 
 ## The plan
 
@@ -37,30 +106,29 @@ two units (see the floor plan below).
 | Shuttle | Slot | Tray bottom (mm) | Span (mm) | Tray | What is on it | Tallest (mm) |
 |---|---|---|---|---|---|---|
 | 1 | R1 | 300 | 750 | D | Hitachi TM4000PlusII SEM, Rigaku MiniFlex XRD, powder prep station (round 8; the OpenFlexure array is gone) | 722 (XRD) |
-| 1 | R2 | 1050 | 750 | A | CubXL corrosion set-up, Opentrons OT-2 | 703 (camera head) |
-| 1 | R3 | 1800 | 775 | B | vial rack, multi-doser (chain carousel v2), Specac Autotouch vacuum press | 731 (multi-doser) |
-| 1 | R4 | 2575 | 725 | E | Plastometrex PIP, KLA iMicro, Malvern Mastersizer 3000 + Aero S | 689 |
-| 1 | F0 | 300 | 475 | J | sample storage: cups and plugs (Al, Cu), vials, tubes, stubs, coupons, bars, jars | 437 (UPS) |
-| 1 | F1 | 1950 | 725 | C | Bambu Lab H2D, Bambu Lab A1 mini | 692 |
-| 1 | F2 | 2675 | 725 | F | LECO PX500 polisher, Nabertherm NAT 15/65 furnace, LECO MX400 mounting press, disc magazine, quench tank (round 8) | 687 |
+| 1 | R2 | 1050 | 750 | A | CubXL corrosion set-up, Opentrons OT-2 | 702 (camera head) |
+| 1 | R3 | 1800 | 900 | B | vial rack, multi-doser v5 (chain carousel on an HR-202i, 13 powders), Specac Autotouch vacuum press | 854 (multi-doser) |
+| 1 | R4 | 2700 | 725 | E | Plastometrex PLX-Benchtop, KLA iMicro, Malvern Mastersizer 3000 + Aero S | 700 (camera E1's head, behind the Mastersizer since round 11) |
+| 1 | F0 | 300 | 325 | J | sample storage, passive: cups and plugs (Al, Cu), vials, tubes, stubs, coupons, bars, jars | 300 (drawer cabinet) |
+| 1 | F1 | 1950 | 725 | C | Bambu Lab H2D, Bambu Lab A1 mini | 692 (camera head) |
+| 1 | F2 | 2675 | 750 | F | LECO PX500 polisher, Nabertherm NAT 15/65 furnace, LECO MX400 mounting press, disc magazine, quench tank | 703 (camera F1's head) |
 | 2 | 2R1 | 300 | 850 | K | tray glovebox (N2, purge-only), Keyence VHX-7000 | 810 (glovebox) |
-| 2 | 2R2 | 1150 | 725 | L | ZwickRoell zwickiLine Z5.0 lying on its side, Mitutoyo HM-220 micro-Vickers | 693 |
+| 2 | 2R2 | 1150 | 725 | L | ZwickRoell zwickiLine Z5.0 lying on its side, Mitutoyo HM-220 micro-Vickers | 693 (camera head) |
 | 2 | 2R3 | 1875 | 750 | M | Bruker S2 PUMA XRF, Sentry Air ductless hood, Makera Carvera CNC | 714 (hood) |
-| 2 | 2R4 | 2625 | 550 | H | DDM Novastar stencil printer, Opulo LumenPnP | 516 (stencil printer) |
-| 2 | 2F1 | 1950 | 725 | G | two Formlabs Form 4s, Form Wash, Form Cure | 696 |
-| 2 | 2F2 | 2675 | 725 | I | two SnowX SnowPods | 686 |
-| 2 | 2F0 | 300 | 475 | N | powder-jar store, feedstock: 204 jars (round 8) | 437 (UPS) |
-| 2 | 2R5 | 3175 | 500 | O | powder-jar store, atomized lots: 377 jars (round 8) | 437 (UPS) |
+| 2 | 2R4 | 2625 | 550 | H | DDM Novastar stencil printer, Opulo LumenPnP, Puhui T-962A reflow oven | 516 (stencil printer) |
+| 2 | 2F0 | 300 | 225 | N | powder-jar store, feedstock, passive: 264 jars (round 11) | 182 (500 mL jars) |
+| 2 | 2F0b | 525 | 150 | O | powder-jar store, atomized lots, passive: 489 jars (round 11) | 104 (125 mL jars) |
+| 2 | 2F1 | 1950 | 725 | G | two Formlabs Form 4s, Form Wash, Form Cure | 696 (camera head) |
+| 2 | 2F2 | 2675 | 725 | I | two SnowX SnowPods | 686 (camera head) |
 
-The table is from one run of `setup_lab.py fit`; `out/tray_plan.json` has the run that matches the code. Every
-camera-carrying tray needs 725-750 mm, because a camera head on a standard post reaches 690-706 mm. Trays H and J
-have short posts (block at 270 mm) so their slots stay low.
+The table is from round 11's runs of `setup_lab.py fit` (00:20 and 01:48 UTC, 2026-11-14); `out/tray_plan.json` has the run
+that matches the code. Every camera-carrying tray needs 725-750 mm, because a camera head on a standard post reaches
+690-706 mm. Tray H has short posts (block at 270 mm) so its slot stays low.
 
-What is left: Shuttle 1 has 390 mm free at the top of its rear column (3300-3690), too little for a tray with a UPS.
-Its front column has 290 mm free. Shuttle 2 had 515 mm free in the rear column (one more short tray, up to a 500 mm
-span), 290 mm at the top of the front and its low front slot under the access table. Round 8's two jar trays took the
-rear 500 mm (2R5) and the low front slot (2F0), so Shuttle 2 now has 15 mm left in its rear column and 290 mm at the
-top of its front.
+What is left (round 11; `out/tray_plan.png` draws it dashed): Shuttle 1 has 265 mm at the top of its rear column, 265
+at the top of its front and 168 under the access table. Shuttle 2 has 515 mm at the top of its rear column (one more
+tray of up to 500 mm, with a UPS if it needs one), 290 at the top of its front and 118 under the access table. In all,
+1621 mm of column is free, against 896 mm before round 11.
 
 ## Round 8
 
@@ -80,6 +148,50 @@ the details.
 - **On the floor:** the EOS M 400-4 and the Meltio robot cell (`r8_scale`) stand south of the south row's ends, set
   back 3525 and 2747 mm (their `setback`, which the merge now applies), with no MiR dock or target (`NO_DOCK`).
 - **Round 6's camera clashes** (D0, E0 and F1 touching their instruments' boxes) are gone: every camera rig is clear.
+
+## Round 11: the storage trays are passive
+
+Sterling (PR #318, 2026-11-13, on the round-10 long-form at 2:14): "you show cameras by the jars and possibly a UPS at
+the back. That is very inefficient from a vertical space usage, since the jars are so short. Do we actual need cameras
+on the jars at all times? In terms of inventory, we're going to get that with the overhead camera in the bay anyway."
+
+**Do we need cameras on the jars? No.** Nothing on a storage tray moves, heats, runs or draws power. In its slot the
+tray sits in the dark inside the Shuttle and nothing on it can change; it changes only at the opening, where the arm
+takes or puts back a jar or a sample. There the bay's overhead unit looks down on it (its Wide sees 94% of a presented
+tray's floor, `services.json` `cameras.bay_view`; what it misses is at the back corners, nearest the unit) and the D405
+on the arm's wrist looks at every seat the arm picks from. A stream camera on the tray would film a closed slot. So
+the seat map (`out/powder_store.json`, `instruments_r7.storage_seats()`) plus a picture from the bay unit at every
+presentation is the inventory, and the UPS that kept the cameras alive in transit goes with them. This holds for J too.
+
+**What changed** (`setup_lab.PASSIVE`, `r8_store.PASSIVE_TRAYS`):
+
+- J, N and O carry no UPS, no dock plate or tray lines, no socket, power strip or power lamp, and no stream cameras.
+  Their slots mate with nothing, so they get no dock either: a real build leaves out three CombiTac docks. Nothing had
+  to be removed from the scenes for that: services.py's clips draw docks only at trays A-F's slots and the bay, and the
+  set-up movie never drew slot docks. The service risers stay. Each runs its column's whole height and feeds the
+  powered trays' docks in it: C's and F's over J in Shuttle 1's front column, G's and I's over N and O in Shuttle 2's.
+- `setup_lab.CAMS` loses tray J's two short posts; a new tray from a module gets them (`SHORT_CAMS`) only if it isn't
+  passive.
+- N's and O's racks run the tray's full width, 2410 mm of the 2426 inside the rim (they were 1760, left of the UPS),
+  and 800 mm deep (was 760: a passive tray has no power strip along its back). Their rows are spaced for the gripper:
+  see notes/lab_r8.md. Tray J's storage load stays 1760 mm wide, centred: its racks are laid out by hand around its
+  drawer cabinet, and the 333 mm left at each end is room for more.
+- Each slot is its own load's height: the tray floor, the tallest thing on the tray, Kardex's 20 mm, up to the 25 mm
+  pitch.
+
+| Tray | Before: slot, span, tallest | After: slot, span, tallest | Jars |
+|---|---|---|---|
+| J, sample storage | F0, 475 mm, 437 (the UPS) | F0, 325 mm, 300 (drawer cabinet) | 8 (and its cups, vials, tubes) |
+| N, feedstock | 2F0, 475 mm, 437 (the UPS) | 2F0, 225 mm, 182 (500 mL jars on their rack) | 204 -> 264 |
+| O, atomized lots | 2R5 (top of Shuttle 2's rear column), 500 mm, 437 (the UPS) | 2F0b (under Shuttle 2's access table, over N), 150 mm, 104 (125 mL jars) | 377 -> 489 |
+
+The three slots took 1450 mm of column; they take 700 now, and 750 mm is free. Both jar trays now sit under Shuttle 2's
+access table (300-675 mm), so 2R5 is gone and Shuttle 2's rear column has 515 mm free at its top. 753 jars, against
+581, in 375 mm of column against 975.
+
+**Tray F's slot grows 725 -> 750 mm.** The ch5 stream moved camera F1 behind the quench tank, looking down into it
+(commit 6c690a0, Sterling's point 4 of 2026-11-13); its head now stands 703 mm over the tray floor, and 703 + 3 + 20
+rounds up to 750. F2 is the top slot of Shuttle 1's front column, so nothing else moves.
 
 ## What moved in round 7, and why
 
@@ -108,7 +220,10 @@ the details.
   - A Form 4 with its cover open (844 mm) now fits under the opening. It opens only there, so tray G's slot is set by
     the closed printer.
 
-## Every tray carries its UPS, dock plate and cameras
+## Every tray with instruments carries its UPS, dock plate and cameras
+
+The storage trays J, N and O don't (round 11, above).
+
 
 `fit` measures each of these from its meshes, as an axis-aligned box in the tray's frame:
 
@@ -161,6 +276,19 @@ As placed, every dock is clear and no machine stands in the aisle.
   chapters already park there (`alloy_atomize.END_POSE`). Its target post stands 180 mm in front of it. It is entered
   from the west, along y = -2230, which clears the rePowder's front by 41 mm. A MiR docked there reaches 120 mm into
   the aisle's 3.0 m.
+- **The 100 kN Instron's dock moved out (round 11).** Chapter 5's MiR stops 500 mm off the row at the 68FM-100, on
+  its load axis (x -6187.5), 68 mm clear of the 3119-608 chamber's 550 mm door, which swings 432 mm out in front of
+  the frame. The tape was 80 mm off the row and 412 mm west, so `DOCK_Y` and the station's dock x now match the stop
+  (y -5448). Its target post stays 150 mm off the face, 650 mm beyond the MiR's front end (`TARGET_AT`). A MiR docked
+  there reaches 242 mm into the aisle's 3.0 m. The junction box on the south row's drop there hung at 1720-1900 mm,
+  inside the frame's crosshead (1610-1810 at rest), so it now hangs over the frame's top, at 2350-2530 mm. The set-up movie's
+  round-11 render (d919092) predates both and still shows the old tape and box.
+- **The Aconity MIDI's dock moved out too (round 11, chapter 5's request).** Chapter 5's MiR stops 230 mm off the
+  row at (6520, -2082), so the tray on its deck clears the chamber's front. At the old tape (80 mm off, x 6650) its skirt
+  stood 10 x 50 mm on the target post's 12 mm foot plate, where a real MiR's corner caster would roll onto it. The dock
+  is now at the stop (`DOCK_Y`, the station's dock x). Its target post follows to (5870, -1862), 120 mm clear of the
+  skirt. The MiR backs in from a pivot spot at x 8270, a 1.75 m way in (checked with `check_floor`'s logic on the fit's
+  machine rectangles; the set-up movie d919092 still shows the old tape).
 - **The VLMs' targets stand outside the opening's width** (x = -1330, and 3630 + 1330), so a tray pulled out to the
   front passes them. The first unit backs into its dock from the gap between the Shuttles; the second drives forwards
   into its dock from the same gap.

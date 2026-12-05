@@ -88,8 +88,10 @@ MX = dict(W=203.0, D=460.0, H=480.0, slope_z0=300.0, slope_d=110.0, mold=(-25.0,
           charge=55.0, press=35.0)
 RAM_PRESSED = MX["press"] / MX["depth"]          # the ram's joint value once the compound is pressed (rises 35 mm)
 # the compound doser (ours): its hopper's post on the deck behind and left of the mold, 74 mm off the closure's line;
-# the chute 60 mm over the deck; parked, it points to the back of the deck, out of the closure's swing and the arm's way
-DOSER = dict(at=(-60.0, 70.0), z=MX["H"] + 60.0, park_deg=162.0)
+# the chute 66 mm over the deck; parked, it points to the back of the deck, out of the closure's swing and the arm's way.
+# Round 15: at 60, with a 22 mm spout, the spout swept through the closure's pivot knob (20 mm tall on the 36 mm bar,
+# 62 mm over the deck) on its way to the mold; now the spout is a 12 mm stub under the chute's end, 2 mm over the knob
+DOSER = dict(at=(-60.0, 70.0), z=MX["H"] + 66.0, park_deg=162.0)
 
 
 def mx_geometry() -> dict:
@@ -188,9 +190,9 @@ def mount_press() -> Instrument:
     a_ = math.degrees(math.atan2(my - dy_, mx - dx_))
     chute = box(0, -9, -6, L_ + 8, 9, 6).translate((0, 0, DOSER["z"] + 6))
     dos.add("doser chute", chute.rotate((0, 0, 0), (0, 0, 1), a_).translate((dx_, dy_, 0)), "stainless")
-    dos.add("chute spout", cyl(16, 22, x=mx, y=my, z=DOSER["z"] - 12), "stainless")
+    dos.add("chute spout", cyl(16, 12, x=mx, y=my, z=DOSER["z"] - 2), "stainless")
     pour = _piece(inst, "pour")
-    pour.add("compound falling", cyl(7, DOSER["z"] - 12 - (H - p["depth"] + p["charge"]), x=mx, y=my,
+    pour.add("compound falling", cyl(7, DOSER["z"] - 2 - (H - p["depth"] + p["charge"]), x=mx, y=my,
                                      z=H - p["depth"] + p["charge"]), "r8p_granules")
     inst.joints = {
         "closure": Joint("hinge", axis=(0, 0, 1), pivot=(px_, py_, 0), deg=95.0),
@@ -246,7 +248,9 @@ DISC = dict(d=300.0, t=2.0, paper=0.6, cloth=1.4, ring_od=312.0, ring_id=294.0, 
 GRITS = ("320", "400", "600", "800", "1200", "cloth")
 MAG = dict(dx=-235.0, w=340.0, d=340.0, z0=22.0, pitch=100.0, rail=14.0, back=12.0)
 LIFT = 120.0                     # the head's extra lift for a disc change (ours)
-PIST_D, PIST_GAP, PIST_PRESS = 26.0, 5.0, 0.0   # the PX500 individual-force pistons (ours, sized): rod, gap over a mount's back (up), extra push
+# the PX500 individual-force pistons (ours, sized): rod, gap (up), extra push. Up, the feet clear the holder's back by
+# 3 mm, so the holder slides on and off the coupling under them (round 10: at 5 they hung 4 mm into its apertures)
+PIST_D, PIST_GAP, PIST_PRESS = 26.0, 12.0, 0.0
 GRIP_HANDLE = 0.70 + (28.0 - DISC["grip_w"]) / 90.0     # 2F-85 closure on a handle's 20 mm grip bar
 
 
@@ -370,8 +374,13 @@ def polisher() -> Instrument:
     body.add("e-stop", _ycyl(38, 14, x=ex, y=yf - 18, z=ez).union(_ycyl(26, 8, x=ex, y=yf - 6, z=ez)), "inst_red")
     body.add("deck mat", box(-W / 2 + 15, by + p["drum_r"] * 0.55, dk, W / 2 - 15, D / 2 - 15, dk + 3)
              .cut(cyl(2 * rim_r + 4, 10, x=bx, y=by, z=dk - 1)), "inst_dark")
-    cy = hy + p["head_back"] - 40
-    body.add("column", rbox(110, 80, p["head_up"] + 55, 12, x=hx, y=cy, z=dk + 5), "inst_grey")
+    # the head's column stands behind the bowl's lip (round 10). It stood 95 mm behind the bowl's centre, inside the
+    # bowl, where a 300 mm disc lifted off the platen ran into it: no disc could come or go under the head. A real
+    # grinder-polisher's power head reaches over the wheel from a column at the back. The head slides on it (a slide
+    # in the column, drawn with the head, carries the head's arm), so the column stays below the head when it lifts.
+    cy = by + g["rim_r"] + 50.0
+    col_top = dk + p["head_up"] - 20.0
+    body.add("column", rbox(110, 80, col_top - dk, 12, x=hx, y=cy, z=dk), "inst_grey")
     rx = -W / 2 - 38
     body.add("bottle rack", box(rx - 34, by - 150, 12, rx + 34, by + 150, 18).union(
         box(-W / 2 - 2, by - 150, 12, -W / 2, by + 150, 90)), "steel")
@@ -388,6 +397,10 @@ def polisher() -> Instrument:
     head.add("housing", housing.edges("<Z").fillet(8), "px_grey")
     head.add("housing skirt", rbox(p["head_w"] - 70, p["head_d"] - 70, 18, 0.35 * p["head_w"], x=hx, y=hcy, z=hz - 18),
              "inst_dark")
+    hh_ = p["head_h"]
+    y_back = hy + p["head_back"] - 30.0                 # inside the housing's rounded back
+    head.add("arm", box(hx - 50, y_back, hz + 0.40 * hh_, hx + 50, cy, hz + 0.85 * hh_), "px_grey")
+    head.add("column slide", rbox(84, 56, 300.0, 10, x=hx, y=cy, z=hz + 0.40 * hh_ - 300.0 + 1.0), "inst_grey")
     head.add("lit ring", cyl(118, 34, x=hx, y=hy, z=hz - 52), "led_blue")
     head.add("hub", cyl(70, 26, x=hx, y=hy, z=hz - 78), "inst_dark")
     head.add("spindle", cyl(34, 30, x=hx, y=hy, z=hz - 108), "chrome")
@@ -461,7 +474,9 @@ def polisher() -> Instrument:
     inst.joints = {
         "head": Joint("slide", vec=(0, 0, -drop)),
         "holder": Joint("spin", parent="head", axis=(0, 0, 1), pivot=(hx, hy, 0), deg=-150.0),
-        "pistons": Joint("slide", parent="holder", vec=(0, 0, -(PIST_GAP + PIST_PRESS))),
+        # round 15: the stroke less the feet's 4 mm (they hang under the rods' ends), so the feet stop on the mounts'
+        # backs; it took them 4 mm into the mounts (the audits' "pistons on the holder")
+        "pistons": Joint("slide", parent="holder", vec=(0, 0, -(PIST_GAP - 4.0 + PIST_PRESS))),
         "platen": Joint("spin", axis=(0, 0, 1), pivot=(bx, by, 0), deg=-720.0),
         "disc_320": Joint("path", path=disc_path(GRITS.index("320"))),
         "disc_400": Joint("path", path=disc_path(GRITS.index("400"))),
@@ -647,7 +662,9 @@ def cnc() -> Instrument:
     tl = Timeline(dict(gy=120.0, cx=150.0, sz=20.0, a="rack", b="rack"))
     ga = tools["tool_a"][1] - sy
     grab = p["tool_top"] - p["nose"]
-    cut_z = G["top"] - p["nose"] + 1.0 + 12.0          # the end mill's tip at the puck's top (tool stick-out ~12 mm)
+    # the end mill's tip at the puck's top: it is 50 mm under its collar's top (R7._tool), which rides at the nose. Round
+    # 15: "+ 13" (a 12 mm stick-out) put the tip 37 mm down, through the puck into the vise (round 11's audit, 25 mm)
+    cut_z = G["top"] - p["nose"] + 50.0
     tl.go(1.4, cx=tools["tool_a"][0], gy=ga).go(0.8, sz=grab).go(0.3, a="sp").go(0.8, sz=20.0).mark("tool_a")
     tl.go(1.0, cx=sx_ - 12.0, gy=sy_ - 4.0 - sy).go(0.5, sz=cut_z)
     for k, yy in enumerate((-4.0, 0.0, 4.0)):
@@ -681,7 +698,7 @@ def cnc() -> Instrument:
     V = tl.v
     tv = lambda a, b: {k: (a, b) for k in ("gantry", "carriage", "spindle", "tool_a", "tool_b")}  # noqa: E731
     inst.actions = [
-        ("Chapter 6's job for the Carvera: the steel mount, the wire-EDM slice of the printed AlSi10Mg build seated "
+        ("Chapter 6's job for the Carvera: the steel mount, the wire-EDM slice of the printed Al-10Si build seated "
          "in its pocket, 0.4 mm proud. The lid opens.", 2.2, {"lid": (0.0, 1.0)}),
         ("The arm sets the mount on the parallels in a small vise (ours).", 2.2, {"carrier": (0.0, 1.0)}),
         ("The vise clamps it; the lid closes. A 6 mm end mill from the tool changer.", 3.0,
@@ -704,8 +721,9 @@ def cnc() -> Instrument:
 REGISTRY = {"mount_press": mount_press, "polisher": polisher, "cnc": cnc, "disc_magazine": disc_magazine}
 
 # tray F (polishing and heat treatment), set by its camera posts (services.TRAY_CAMS["F"]): the press at the back
-# left, behind camera F0's post; the disc magazine at the front right, right of camera F1's post, in front of the UPS
-# and the dock plate; the PX500 and the furnace where they were (line.TRAY_LOADS)
+# left, behind camera F0's post; the disc magazine at the front right, right of the quench tank (camera F1 stood in
+# front of the tank until round 11, commit 6c690a0; it now stands behind it), in front of the UPS and the dock plate;
+# the PX500 and the furnace where they were (line.TRAY_LOADS)
 TRAY_PLACEMENT = {
     "mount_press": dict(tray="F", x=-1095.0, y=125.0, turn=0.0),
     "disc_magazine": dict(tray="F", x=1022.0, y=-190.0, turn=0.0),

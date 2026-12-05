@@ -1,16 +1,19 @@
 ## The alloy route, chapter 2: atomize (`alloy_atomize.py`)
 
 MiR250 1 brings the four charged 5N Al cups from the VLM to the rePowder, and MiR250 2 comes from the aisle for the
-lid (round 9). Arm 2 holds the lid down while arm 1 undoes the latch; arm 1 opens the lid, swings the sealing rod's lever
-up, loads the cups round the rod, lowers the lever and shuts the lid; arm 2 holds it down again while arm 1 closes the
-latch. The machine, cut open at the furnace axis, washes, melts and atomizes the
-charge. Arm 1 then takes the powder container off onto its MiR. Clips and photos of the lab's own runs are cut in
-where the animation reaches the same moment: the charge, the melt, the pour onto the plate and the powder as it comes out,
-not yet sieved (the sieved jars are chapter 3's since round 8).
+lid (round 9). Round 14: arm 1, from the furnace's right, undoes the model's latch the way the latch clip does
+(`atom_latch.Work`): the lever out over centre, then the unlatching proper, the loop lifted off the keeper's hook and
+let fall over the folded lever. Arm 2 swings the lid up and over to the left by its knob. Arm 1 swings the sealing rod's
+lever up, loads the cups round the rod with the loading tong, lowers the lever. Arm 2 shuts the lid, and arm 1 hooks the
+loop on and closes the lever over centre; nobody presses on the lid. The machine, cut open at the furnace axis, washes,
+melts and atomizes the charge, and during the pour the two arms steer the plate through a landing stage on the door
+(ours). Arm 1 then takes the powder container off onto its MiR. Clips and photos of the lab's own runs are cut in where
+the animation reaches the same moment: the charge, the melt, the pour onto the plate and the powder as it comes out, not
+yet sieved (the sieved jars are chapter 3's since round 8).
 
 | | |
 |---|---|
-| Clip | 223.5 s at 6 fps (round 9: 1,341 frames, 0 in collision), 32.0 s of it the lab's own footage, the melt at 2×; [GIF](../out/alloy_atomize.gif) (512 × 288, 3 fps, 4.7 MB), [MP4](../out/mp4/alloy_atomize.mp4), [still](../out/alloy_atomize_still.png), sub-steps in [`alloy_atomize.json`](../out/alloy_atomize.json), powder sums in [`alloy_atomize_powder.json`](../out/alloy_atomize_powder.json) |
+| Clip | Round 14: 288.3 s at 12 fps, 1920 x 1080 (3,460 frames), 25.2 s of it the lab's own footage (7 pieces); its own strict audit on the whole lab 0 of 2,527 frames, movers 0. [MP4, 720p](../out/mp4/alloy_atomize.mp4), the 1080p one in `out/hd/` for the long-form; [GIF](../out/alloy_atomize.gif) (384 x 216, 2 fps, 4.6 MB), [still](../out/alloy_atomize_still.png), [the tong taken apart](../out/alloy_atomize_tong.png), sub-steps in [`alloy_atomize.json`](../out/alloy_atomize.json), powder sums in [`alloy_atomize_powder.json`](../out/alloy_atomize_powder.json) |
 | Starts | MiR250 1 at the VLM's opening (`animate.AMR_XY`), the four Al cups in `charge.carrier()`'s four pockets at `animate.BUFFER_LOCAL` on the cabinet: where chapter 1 ends. MiR250 2 waits in the aisle at (−5275, −2450) (round 9) |
 | Ends | MiR250 at world (−3487, −2230), yaw 0: square to the container's axis, 41 mm off the view port's flange, the hand-off chapter 3 (sieve, print) starts from. The container stands in a cradle at MiR-local (280, 10), a low ring on the cabinet top, seat z = 783 mm (round 6; it was 933 on a post); the loading tong hangs in its sleeve on the cabinet's −x end; the arm is parked. While the arm works the MiR stands further out: 220 mm (y = −2450) for the lid and the cups, because at y = −2230 the lid knob falls inside the UR10e's unreachable cylinder over its base; 420 mm (y = −2650) for the container, because closer the forearm comes down through the MiR's own cabinet to the handle, 275 mm off the floor. It drives onto the hand-off spot at the end. MiR250 2 is back in the aisle at (−5275, −2450), its arm parked (round 9) |
 | Scene | `setup_lab.py`'s two-Shuttle floor (round 8, `alloy_atomize_floor.py`), the rePowder loaded part by part from `repowder/model.py` (the merged copy `animate.Lab` adds is hidden) |
@@ -24,6 +27,145 @@ python3 alloy_atomize.py splice             # only cut the footage into the last
 python3 alloy_atomize.py keep               # copy the excerpts PLAN uses from /tmp/footage (FOOTAGE=...) to out/footage/
 python3 alloy_atomize.py powder             # print the powder sums
 ```
+
+### Round 15 (PR #318, 2026-11-23): the base cameras and the Class D unit on both MiR250s, the lever's pin
+
+Sterling (2026-11-23 20:28 UTC): "re-render everything in a self-consistent and cohesive way. Fix collisions, nonsensical
+parts, etc." Every MiR250 now carries #364's three base cameras (`props.BASE_CAMS`: the 2040 mast at the base's
+back-left corner, up to 1.80 m, and the two 2020 posts with cameras at 0.88 m at the cabinet's ends) and the safety
+PR's Class D unit (an Amerex B570 in an 811 bracket, `safety.mir_meshes`, on the cabinet's −y side). Until round 15
+this chapter left the cameras out (`props.BASE_CAMS_OPT_OUT`); that list is now empty.
+
+Strict audit (`ARM_AUDIT=1`, the whole lab, round 11's rules), as round 14 left the chapter, with the cameras and the
+unit in: **19 of 1,249 frames at 6 fps**, all arm 1's, movers 0 (the Class D unit hit nothing):
+
+| Found | Why | Fixed |
+| --- | --- | --- |
+| The open fingers in the left camera's case and lens, taking the loading tong out of its sleeve and putting it back (frames 432-435, 695-698: 6-25 mm) | The sleeve hung at y = 0 on the cabinet's left end; the open 2F-85 reached to y = −70, the camera's lens is at y = −52 (`notes/base_cameras.md`) | The sleeve 30 mm forward (`TONG_AT` y = 30), as #364 proposed: the fingers reach y = −40 |
+| A finger in the mast taking cup 1 from the carrier, and the cup and the tong in it on the swing to the crucible (frames 457-482: 6-25 mm) | The carrier's first pocket (MiR-local (−330, −238)) is 60 mm in front of the mast, on the same line from the arm's base; the tong's jaws, and so the fingers, closed along the carrier's row (MiR x), so the outer finger reached the mast's face (x = −376). Starting from that contact, the joint move's planner took the mast as already touched | The tong's jaws close across the row (along the MiR's −y) for every cup, the wrist camera to the MiR's +x: both fingers stay over the row, about 35 mm from the mast; from a clear start the planner goes round it |
+
+After: **0 of 1,249** at 6 fps, movers 0.
+
+**The lever's safety pin** (round 14 (C)'s report: the turnaround's crucible clips pull the pin before they lift the
+lever, this chapter didn't). The pin is now drawn in the lever's eye (`atom_crucible_tools.pin_meshes`, soft for the
+audit as in the crucible clips: drawn without the eye's cross hole), with its rest on MiR250 1 where the crucible clips
+have it (`atom_crucible_tools.LAY1["pin"]`, MiR-local (345, 191), a thin fin the shaft lies on, the T-handle out over
+the end, the pin's axis 110 mm over the cabinet top). Arm 1 takes the T-handle from above, pulls the pin 48 mm out, lifts
+it and lays it on the rest before it lifts the lever, and puts it back after it lays the lever down, as
+`atom_crucible.py` steps 2 and 9 do (the arm 80-90 mm clear above both ends before each swing). `CAM_PIN` shows both
+the pin and the rest for the swings. Strict audit with it: **0 of 1,329** at 6 fps, movers 0. With every round-15
+change in (the pin, the floor plates and the pressed cups below): **0 of 2,728 frames at 12 fps, movers 0**
+(`ARM_AUDIT=1 VIZ3D_FPS=12 ARM_AUDIT_TAG=r15fix_ch2_12fps`, the whole lab:
+[`alloy_atomize_r15fix_ch2_12fps.json`](../out/collisions/alloy_atomize_r15fix_ch2_12fps.json)).
+
+**The bonded floor plates** (`atom_ground.py`). The set-up movie's audit with round 15's floor found the plates of
+the "right" and "cams" spots, and the "wait" plate's floor channel, 63-89 mm under the foot of the sieving cell's target
+post, which the rePowder's dock now reads too (`setup_lab.SHARED_POST`, the post at world (-2350, -2012)). The plates
+and channels now keep 10 mm clear of it (`atom_ground.KEEP_OUT`: the grid the plates are laid on leaves it empty, and a
+channel's terminal goes to the nearest corner whose run to the ground bar misses it). Every shoe of every spot is still
+on a plate, this chapter's included (latch, lid, pour_u, pour_v, container, dock). The spots that the clips keep as
+literal tuples (`atom_latch.A_AT`/`B_AT`, `atom_vacuum.MIR_PARK`, `atom_container.A_LEFT`/`B_FRONT`,
+`atom_crucible.MIR2_AT`) are read from those files' text (`SPOT_SOURCE`, nothing imported), and a spot whose MiR250
+stands in the vacuum pump's footprint is left out of the lab's plates by test (`in_pump`), not by a list: today "left",
+"crucible_left" and atom_container's "brush" (whose MiR250 is 18 mm into the pump); a spot moved off the pump gets its
+plate back. "fork" stays out by name (chapter 3's sieve wash stand).
+
+**On screen** (round 15's QA): the run is chapter 1's as it now presses it, 172.3 g (four cups, Si under a top-up of
+AlSi10Mg: `out/alloy_recipe_pressed.json`; it was the unpressed recipe's 156.7 g), and so are the sums from it (about
+157 g of powder, 29 g under 63 µm; 16 runs for a 440 g build). The cups are drawn with both layers. The first label is
+"Shuttle 1", not "Kardex VLM"; the container caption's "(next chapter)" is "(next)", the turnaround now between; the
+pour's caption and the corner schematic say the front wide camera measures the landing.
+
+**The container is still taken off by its valve's lever** (step 5, a stand-in, and the caption says so). The turnaround's
+container clip (`atom_container.py`) has arm 2 hold the weight from below on a fork while arm 1 opens the clamp, but that
+needs its own clamp (a T-bolt and a hinged front half in place of the model's flange clamp), a fork on MiR250 2 and a
+slotted cradle on MiR250 1, MiR250 2 at the container's right turned 90 deg, and some 20 more moves; it was not ported
+in round 15's time.
+
+### Round 14 (PR #318, 2026-11-20): the model's latch, the tong explained, the plate steered
+
+Sterling's notes on round 12's public video (PR #318, 2026-11-20 ~18:00 UTC), and what changed:
+
+| Time | Note | Now |
+| --- | --- | --- |
+| 17:28 | "holding the lid down while working the latch seems unnecessary? It's also still missing the typical 'unlatching' step" | The chapter's own round-6 latch (front right, `LATCH_AZ` -30 deg, one lever pulled out and down by a tab, the loop never unhooked) is gone. The chapter now works the model's latch on the housing's right face, where #353's turned lid assembly put it, with the latch clip's moves (`atom_latch.Work`). Opening: the bolt is back (at atmosphere); the lever goes out over centre and back onto the slack loop; then the unlatching, the loop taken by its legs, lifted off the keeper's hook and let fall over the folded lever; then the lid. Closing is the reverse: lid down, loop hooked on, lever down over centre, the bolt in at the first pump-down. No arm presses on the lid: opened at atmosphere nothing pushes it up, a ~10 kg lid on its O-ring doesn't jump, and closing, the latch's over-centre draw (0.6 mm at dead centre) squeezes the seal; the leak check at -850 mbar is what says it seals. The operator's palm in T4 5:17-5:24 is a person steadying the lid with a free hand. |
+| 17:28 | round 13: the cup loading went through the turned lid (143 frames) | MiR250 1 now stands right of the furnace (`atom_latch.A_AT`, model (650, -560)) for the latch and the cups; the lid opens to the left, away from it. MiR250 2 stands at the front left (`atom_latch.B_AT`) for the knob |
+| 18:06 | "I'm confused how the loading tong is designed and how it works" | Redesigned and shown: two flat spring-steel bars (6 x 3.4 mm) slide past each other; each carries a jaw at the bottom and a handle half at the top, and each handle half is pinned to one of the 2F-85's fingertips, so each jaw moves with its finger. A spring-steel flexure joins the halves at the top (the jaws stand open when the tong is left alone), and two collars keep the bars together. A picture of it taken apart, and magnified on the cup, is on screen while the arm picks it up and while cup 1 is gripped and let go; cup 1 goes down a cut-open bore, the jaws opening on the floor cone. Ours, not built |
+| 19:21 | "we're working on automating the other aspects of the atomizer. This should be replaced with the latest we have there" | The "Still by hand: building this stack" aside, and its nut turning by itself, are gone: the caption says the two arms build the stack in the turnaround (#353's rebuild: the crucible held from above, the graphite nut threaded on from below with a socket key), with the rebuild clip's picture beside the cut-open stack |
+| 21:12 | the new atomizer renders are missing elsewhere | Chapter 2 now draws DAL PR 189's three viewport camera units and their displays (`atom_cams.add_units`, as the turnaround's camera clip has them), the top one's arm parked for loading. It stays parked through this chapter: the camera clip shows it swung back over the lid's window |
+| (new) | "both arms adjust the plate's position in real time during the pour" | Designed and shown: a landing stage, below |
+| 25:53 (the vacuum clip) | ground within reach wherever the arm works | Both MiR250s carry the vacuum clip's ground shoes and bond lamp (`atom_ground`): each lowers its two sprung copper-graphite shoes onto the floor's bonded plate when it parks and lifts them before it drives (`bonded()`), and its lamp turns green once the two readings pass. The plates are the lab's (`atom_ground.fixture_meshes`, as `lab._repowder()` draws them for the other scenes), with this chapter's two pour spots added (`pour_u`, `pour_v`) |
+
+#### Steering the plate in the pour (ours)
+
+The lab sets where the stream lands once, before the run: the stack is slid in its housing until the stream lands 75 mm
+from the plate's hole, 7 mm clear of the upper sonotrode (`repowder/model.py` `SETUPS["measured"]`, #261; the stream
+can land 68-108 mm from the hole), and the plate is only 20.8 mm wide. In a pour the landing drifts: the nozzle wears,
+its bore can part-block (a generator trip froze it on Nov 5) and bend the stream, and the plate erodes where the stream
+lands.
+
+- **The stage** (`stage_meshes`): two axes between the chamber's door and the stack's housing, its base on the end of
+  the door's port boss (76 mm out along the stack's axis), its carriage short of the stack's cover (147 mm out); an
+  edge-welded bellows (9 convolutions, 84-110 mm across) seals it, so the stack moves under argon without opening
+  anything.
+  - **u, along the stack's axis, about ±10 mm:** slides the stack in or out. The plate's face is square to the axis and
+    the stream vertical, so sliding it in by u brings the landing u mm nearer the hole (`landing_of`, after
+    `model.py landing()`).
+  - **v, across (along y), about ±6 mm:** moves the plate sideways under the stream, which stays where it is.
+  - Each axis is a lead screw, 8 mm a turn, ending in a hex knob, 32 mm across the flats, that the 2F-85 holds on two
+    flats and turns with its wrist; a wrap-spring brake holds the screw when the knob is let go. The coarse lead keeps
+    every correction under half a turn of the wrist (a 2 mm lead needed 1.5 turns, past what the arm can follow without
+    letting go and regrasping). Each screw ends in a right-angle gearbox with its knob on top, on a 20 mm neck, facing
+    up and leaning 30 deg towards its arm, clear of DAL's left camera unit on the door and the door's lower clamp.
+- **The arms:** MiR250 2 stands at the front left of the door (model (-900, -470)), its arm on the u knob; MiR250 1
+  in front of the chamber (model (-50, -950)), its arm on the v knob: both clear of the rePowder's vacuum pump, left
+  of the door, and 50 mm apart. Both hold on through the pour; arm 1's hand also rides the carriage when u changes.
+  Each arm is on the IK branch that turns its knob through every correction clear (`path_branch`).
+- **The sensing:** DAL PR 189's front view-port wide camera (round 15: the camera clip, `atom_cameras.py`, finds it the
+  only one that sees the landing; the door's sight-glass camera sees the nozzle and the stream's top only). The stream
+  is the brightest thing in its picture; the plate's edges and hole are found in the first frames of the pour, and the
+  plate's own 119.6 x 20.8 mm gives the scale. It gives the landing along and across the plate in mm. The cell acts when it is more than 1 mm off target, so the arms turn a knob an eighth or a quarter of a turn
+  now and then.
+- **On screen:** the landing drifts 1.4 mm along and 1.2 mm across, then 3 and 2.4 mm. Arm 2 turns the u knob an eighth
+  of a turn, then a quarter; arm 1 the v knob an eighth, then three sixteenths. The corner shows a schematic of what the
+  cameras measure (`steer_picture`: the plate face on, the target, the landing and its trail, each arm's turns). The
+  drift is illustrative; the stage's movements are a millimetre or two, too small to see in the 3-D view.
+- **To check with AMAZEMET:** whether the stack's seal at the door, the transducer's cable and its cooling air allow a
+  moving housing; whether the plate may move while it vibrates; the bellows' spring force and the argon's push on it
+  (at +150 mbar on a ~70 cm2 bellows, about 100 N, which the screws take, not the arms). A motorised stage would do the
+  same without the arms; the arms keep motors and their feedthroughs off AMAZEMET's door.
+
+#### Checked
+
+Strict audit (`ARM_AUDIT=1`, the whole lab, 12 fps): **0 of 2451 frames** with an arm in collision, **0** mover frames
+(`out/collisions/alloy_atomize.json`). On the way there (the lite scene, the rePowder and the units only):
+
+| Found | Why | Fixed |
+| --- | --- | --- |
+| A cup 6 mm into the rod's adapter, cups 1 and 2 (one frame each) | The straight move from round 6's waiting pose in front of the furnace to over the crucible passed 14 mm from the rod's axis; at 6 fps the frame it was deepest had been stepped over | The cup goes 45 mm straight over its first descent pose, then straight down (higher is out of reach from the furnace's right) |
+| Arm 1's forearm and upper arm in the furnace's body and the chamber (20 frames, cup 1 at the floor) | From the furnace's right, the nearest IK branch over the crucible came down the bore elbow-low | `path_branch`: of the IK branches over the cup's place, the one that follows the whole descent with no hits |
+| Arm 2's upper arm in its own cabinet at the u knob; arm 1's wrist in its own cabinet at the v knob | The knobs at the stage's height, level: the arms reached them low, folded into their own cabinets | Both knobs on top of gearboxes, on a 20 mm neck, facing up and leaning 30 deg towards their arms |
+| Arm 2's wrist in DAL's left camera unit on the door; arm 1's fingers on the door's lower clamp | Knobs straight up, under the unit; the v knob 16 mm from the clamp's knob | The lean; the v screw's gearbox 58 mm further out |
+| A wrist flip turning a knob (171-180 deg in a step) | 1.5 turns of a 2 mm lead took wrist 3 past its stop, and the IK took the other wrist branch | An 8 mm lead (no correction turns the wrist more than 90 deg); the v knob turns the other way; each arm on the branch that turns clear through every correction (`path_branch`): the nearest put arm 1's forearm into DAL's front camera unit, or the gripper into its own forearm |
+| MiR250 2 through the rePowder's vacuum pump, and the two MiR250s into each other (16-70 frames) | The first pour spots: MiR250 2 left of the door, facing it, where the pump stands (x -880..-420, y 120..340) | MiR250 2 at the front left (-900, -470), MiR250 1 in front (-50, -950), 50 mm apart; MiR250 2 leaves before arm 1 parks |
+| The plate and its melt film 3 mm into the stream (two frames) | Slid in, the plate meets the stream higher, and the stream was still drawn to the old landing | The stream ends where the moved plate is (`stage_move`), 2 mm short as its flat end meets the 45 deg plate |
+
+### Round 11 (PR #318, 2026-11-14): the stricter collision audit
+
+Under round 11's audit ([`arm_collisions.md`](arm_collisions.md#round-11-the-stricter-audit-the-default-for-arm_audit1):
+what an arm handles may touch its source and destination only up to 1.5 mm deep, and everything that moves is checked)
+this chapter had **11 of 920 frames** in collision (5 the arm's, 6 movers'), where round 10's rules found 0; after the fixes, **0 of 920**. Re-rendered 2026-11-14 03:00-03:32 UTC (`VIZ3D_FPS=6 ARM_AUDIT_RENDER=1`, the render checking itself: 0 of 920): 223.5 s, 1341 frames, 32.0 s of it the lab's footage; the GIF from the MP4 at 2 fps and 480 px (4.5 MB)
+([before](../out/collisions/alloy_atomize_r11.json), [after](../out/collisions/alloy_atomize_r11fix.json)):
+
+| What the audit found | Why | Fixed |
+| --- | --- | --- |
+| The loading tong 25 mm into its holder, taken out and put back (frames 253, 485-489) | The tab that hangs the sleeve on the cabinet's end ran from the sleeve's axis, filling half the bore where the tong's stem stands (6 mm at rest). Round 10's rules let a held part touch where it came from "however deep" | The tab runs from the sleeve's outside wall to the cabinet: 4 mm of it, 44 x 16 mm |
+| The latch's loop 6 mm into its keeper, the latch shut (frame 632) | The loop's two rods ran straight from the lever's pin to its bar, up through the keeper's 5.9 mm lip | The lip stands 1.8 mm proud; the bar still sits over its front edge, and the rods clear it over the whole swing (checked every 2.5 deg) |
+| The locking bolt 12-25 mm into the lock cylinder, retracting (frames 954-958) | The cylinder was drawn solid, so the bolt slid back into solid metal | The cylinder is bored for the bolt, 0.3 mm round it and 51 mm deep (3 mm longer than it was drawn, so the bolt stops 1 mm short of its end) |
+
+Assumed: the tab's size; a 1.8 mm lip on the keeper (the real latch's keeper isn't measured: the photos show a
+plate with a lip); the bolt's bore. The cups' designed 0.3 mm squeeze past the rod's adapter (#222's -0.09 mm) is
+under the 1.5 mm limit, so it isn't reported.
 
 ### Round 9 (PR #318, 2026-11-06): two units for the lid, ballasted bases
 
@@ -350,9 +492,10 @@ Sterling (PR #318): *"We load multiple charges into the crucible (4), and potent
   section 10 and 16 mm behind the cut plane, so their powder, plug and vent show. The two front cups go with the half
   that is cut away.
 
-**The melt:** 156.7 g at 2.37 g/cm³ (liquid Al, assumed for Al-10Si) is 66.1 cm³. In the model's crucible round the
-rod that stands 21.6 mm above the floor cone's rim (it was 7.6 mm for round 4's 78 g). **The powder:** 143 g at
-1.40 g/cm³ loose (assumed) is a heap 15 mm deep at the container's wall.
+**The melt:** 172.3 g (round 15: chapter 1's pressed run; 156.7 g before) at 2.37 g/cm³ (liquid Al, assumed for
+Al-10Si) is 72.7 cm³. In the model's crucible round the rod that stands 24.4 mm above the floor cone's rim (it was
+7.6 mm for round 4's 78 g). **The powder:** 157 g at 1.40 g/cm³ loose (assumed) is a heap 16 mm deep at the
+container's wall.
 
 ### How much powder a run makes
 
@@ -368,7 +511,7 @@ He put 97 % of the usable powder down to the first run. For that run, that is **
 
 | Charge | Al in | Usable, < 250 µm | 20–63 µm | Runs for a 440 g build | Runs for a 30 mm build (1.0 kg) |
 |---|---|---|---|---|---|
-| 4 cups, this chapter (`out/alloy_recipe.json`) | 157 g | 143 g | 26 g | 17 | 39 |
+| 4 cups, this chapter (`out/alloy_recipe_pressed.json`, round 15) | 172 g | 157 g | 29 g | 16 | 36 |
 | 225 cm³ crucible filled as on Oct 27 (142.5 cm³ of metal, 63 %) | 385 g | 351 g | 65 g | 7 | 16 |
 | 400 cm³ crucible, the same fill (assumed) | 684 g | 624 g | 116 g | 4 | 9 |
 
@@ -417,7 +560,7 @@ above, and the reason a cup charge is so much smaller than a rod charge.
 
 | On screen | Value | Source |
 |---|---|---|
-| Charge | 4 cups, 156.7 g, Al-10Si (3.92 g of Si powder 27.7 mm up each bore) | `out/alloy_recipe.json` (charge.py: #222's cup and plug, tapped Si 1.10 g/cm³) |
+| Charge | 4 cups, 172.3 g, Al-10Si (round 15: 3.92 g of Si powder, then 3.91 g of AlSi10Mg to the plug, pressed, in each cup) | `out/alloy_recipe_pressed.json` (alloy_press.py; charge.py: #222's cup and plug) |
 | Four cups a run | how the lab loads the crucible; the lab's own Al runs were 169–180 g | PR #318; DAL #159 (Oct 6: 180 g of 6063; Oct 21 and 22: 169 g of 4047) |
 | Loading order | rod fitted and seated first, then the metal round it | GU500 manual pp. 15, 47–51, via #222 |
 | Getting past the rod's adapter | straight down misses by 1.35 mm; tipped in, −0.09 mm (−2.1 to +0.5) | #222 README, `loading_margin()` |

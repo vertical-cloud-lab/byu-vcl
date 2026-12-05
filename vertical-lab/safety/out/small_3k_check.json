@@ -1,0 +1,206 @@
+{
+ "what": "the 3,000 ft\u00b2 layout (facility/small_footprint.py, 74 x 41 ft): its west wall and the walks to its two exits, before and after round 19's fix; scene mm and building ft",
+ "building_mm": {
+  "x": [
+   -10668,
+   11887
+  ],
+  "y": [
+   -9083,
+   3414
+  ]
+ },
+ "grade_level_door": {
+  "y_mm": [
+   -4206,
+   61
+  ],
+  "y_ft": [
+   16.0,
+   30.0
+  ]
+ },
+ "exit_w": {
+  "before_y_mm": -4300.0,
+  "after_y_mm": -4968,
+  "after_y_ft": 13.5,
+  "leaf_after_ft": [
+   12.0,
+   15.0
+  ],
+  "gap_to_grade_door_mm": 305,
+  "devices_moved_mm": -668
+ },
+ "sds": {
+  "before_ft": [
+   1.0,
+   33.0
+  ],
+  "after_ft": [
+   1.0,
+   6.6
+  ],
+  "after_y_mm": -7071
+ },
+ "gas_bank": {
+  "before_centres_y_mm": [
+   -160.0,
+   1800.0
+  ],
+  "after_centres_y_mm": [
+   330.0,
+   2290.0
+  ],
+  "after_ft": [
+   30.51,
+   37.69
+  ],
+  "gap_to_grade_door_mm": 154
+ },
+ "wall_before": [
+  {
+   "a": "grade-level door, 14 ft",
+   "b": "exit W's leaf, 36 in, outswing",
+   "overlap_mm": 363.4
+  },
+  {
+   "a": "grade-level door, 14 ft",
+   "b": "gas bank (8 cylinders, manifold)",
+   "overlap_mm": 336.0
+  },
+  {
+   "a": "gas bank (8 cylinders, manifold)",
+   "b": "SDS station (tablet enclosure)",
+   "overlap_mm": 310.0
+  }
+ ],
+ "wall_after": [],
+ "wall_items_after": [
+  {
+   "item": "grade-level door, 14 ft",
+   "y_ft": [
+    16.0,
+    30.0
+   ],
+   "z_mm": [
+    0,
+    4877
+   ]
+  },
+  {
+   "item": "exit W's leaf, 36 in, outswing",
+   "y_ft": [
+    12.0,
+    15.0
+   ],
+   "z_mm": [
+    0,
+    2134
+   ]
+  },
+  {
+   "item": "gas bank (8 cylinders, manifold)",
+   "y_ft": [
+    30.51,
+    37.69
+   ],
+   "z_mm": [
+    0,
+    1800
+   ]
+  },
+  {
+   "item": "fire-alarm pull station",
+   "y_ft": [
+    10.84,
+    11.24
+   ],
+   "z_mm": [
+    1090,
+    1250
+   ]
+  },
+  {
+   "item": "emergency phone",
+   "y_ft": [
+    9.2,
+    9.92
+   ],
+   "z_mm": [
+    1050,
+    1350
+   ]
+  },
+  {
+   "item": "horn/strobe",
+   "y_ft": [
+    8.35,
+    8.81
+   ],
+   "z_mm": [
+    2200,
+    2400
+   ]
+  },
+  {
+   "item": "evacuation map, 11 x 17 in",
+   "y_ft": [
+    7.43,
+    8.41
+   ],
+   "z_mm": [
+    1300,
+    1740
+   ]
+  },
+  {
+   "item": "SDS station (tablet enclosure)",
+   "y_ft": [
+    6.09,
+    7.11
+   ],
+   "z_mm": [
+    1015,
+    1425
+   ]
+  }
+ ],
+ "walk_before": {
+  "doors_mm": [
+   [
+    -10668,
+    -4300
+   ],
+   [
+    11887,
+    -4300
+   ]
+  ],
+  "farthest_m": 15.4,
+  "farthest_ft": 51.0,
+  "free_cells": 20787,
+  "reachable": 20787,
+  "aisle_cells_cut_off": 0,
+  "ok": true
+ },
+ "walk_after": {
+  "doors_mm": [
+   [
+    -10668,
+    -4968
+   ],
+   [
+    11887,
+    -4300
+   ]
+  ],
+  "farthest_m": 15.5,
+  "farthest_ft": 51.0,
+  "free_cells": 20778,
+  "reachable": 20778,
+  "aisle_cells_cut_off": 0,
+  "ok": true
+ },
+ "rule": "no wall item in a door's opening or the gas bank's run, or overlapping another at its height; every aisle cell reaches an exit; the farthest walk within 75 ft (22.9 m), where one exit would do (egress-and-emergency-info.md \u00a73)",
+ "ok": true
+}

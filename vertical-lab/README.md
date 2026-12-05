@@ -367,6 +367,2359 @@ Round 5 loaded the trays first, zoomed out on the doser and put the cup on the t
 Round 6 replaces it; round 3's GIF is at
 [`6cdf210`](https://github.com/vertical-cloud-lab/byu-vcl/blob/6cdf210/vertical-lab/out/org_vertical_lab.gif).
 
+## What the side studies found
+
+Six pieces of work sit beside this pull request: on their own pull requests, or on branches that have none. None of
+them is merged here. Each paragraph below was read from its branch on 2026-12-05 at the commit linked. Four of the
+six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they may have moved since.
+
+- **Is the vertical lab worth it? ([PR #410](https://github.com/vertical-cloud-lab/byu-vcl/pull/410)): for the lab the twin simulates, no.** Its note,
+  [`notes/vertical_lab_worth_it.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/d3b352c/vertical-lab/notes/vertical_lab_worth_it.md), says the VLM is
+  worth it only under conditions the lab doesn't have now, and names them in a decision table. Transport isn't what
+  limits the lab: in the twin's year the mobile manipulators are 1-2 % busy and the Shuttles' openings about 1 %. The
+  one real gain is floor, 27 % less, worth about $46,000 a year only if space is paid for by the square metre. With
+  outside users the VLM does worse than benches: at 60 % outside load, two mobile manipulators on benches serve every
+  request in 2.1 h on average, while the VLM with two units turns away 6 % and takes 7.6 h, because instruments that
+  share a tray can't be loaded while any of them is running. Two 9.15 m Shuttles with their couplings and UPSs are
+  about $0.5M, and the safety batch adds about $106,000 once and $3,300 a year for items only the VLM needs. Over ten
+  years the Shuttles come to about $0.26-1.06M, against about $0.2-0.3M for another mobile unit. Everything in it is
+  sourced, simulated or a marked stand-in; nothing is measured on a built lab.
+- **Floor space ([PR #406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406)): the vertical lab needs 27 % less floor for today's equipment, and 51 % less
+  for the Shuttles' full capacity.** [`notes/twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1188880/vertical-lab/notes/twin_floorspace.md)
+  lays out the same 43 instruments four ways: a conventional lab (398 m²), an automated lab on the same plan (398 m²,
+  where robots can't pass), an automated lab laid out for robots (399 m²) and the vertical lab (292 m²). With the
+  Shuttles' 45 trays counted as bench positions, the flat lab needs 592 m² against the same 292 m². The areas include
+  the safety batch's rules: working space behind each Shuttle and 2 m shared aisles. They are design layouts, not a
+  built lab. Its video segment is unlisted: [narrated](https://www.youtube.com/watch?v=s4WpdMcxdis),
+  [silent](https://www.youtube.com/watch?v=q-FbOyCOH5g), and a [preview](https://www.youtube.com/watch?v=XFzvSJ7Flh8)
+  with its text on.
+- **Co-locating with a metal-powder operation ([PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489)): the closest is BYU itself, and the best fit is
+  a core at the University of Utah; neither is space to lease.**
+  [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4eb69d6/facility/small-high-bay.md#6-co-locating-with-a-metal-powder-operation-closest-and-best),
+  section 6, found that the lab's atomizer room (CB 154) is 535 ft from a Concept Laser M2 metal laser powder-bed
+  printer in the Crabtree Building. The U's Merrill Engineering Building, room 1410, 37 miles away, runs an Aconity
+  MIDI, the printer this lab models, at $120 an hour. This design's year of builds is 1,785 h against the 2,080 h that
+  core posts, about $214,000, so it suits a trial of the builds and not the whole year. Neither place is a high bay,
+  so co-locating means a pilot cell or tool time. IperionX's ten-year, $10 million research agreement with the U is
+  the model for a lasting arrangement. It was read from public pages, and nobody was contacted.
+- **Equipment utilization ([issue #493](https://github.com/vertical-cloud-lab/byu-vcl/issues/493)): science used 1.7 % of the lab's equipment's business hours,
+  and 0.8 % of all its hours.** This is the lab's existing equipment, not the vertical lab's. The study has no pull
+  request: it is on the branch `claude/issue-493-20261202-1543`, in
+  [`docs/equipment-utilization/`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f199f8d/docs/equipment-utilization/README.md), with records to 2 December
+  2026. Across 18 pieces of equipment, 4.8 % of owned days had a documented science use (157 of 3,292), and 14.6 % had
+  any documented use. In hours that is 639 science hours against 18,848 business hours owned. Weighted by cost it is
+  1.3 % of business hours, mostly the atomizer's: $250,000 of the $279,000, with 21 science hours in 10 runs. The H2D
+  is 1 % of the cost and 74 % of the science hours. Eight items have no science day yet.
+- **A fixed-shelf alternative ([issue #505](https://github.com/vertical-cloud-lab/byu-vcl/issues/505)): the shelves stay still and the robots ride rails.** A
+  student proposed it, because an arm on a tall mobile lift sways more the higher it reaches. The concept is on the
+  branch `claude/issue-505-20261205-0205`, in
+  [`fixed-shelf-lab/`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3224e7c/fixed-shelf-lab/README.md), with no pull request, and as a
+  [public video](https://www.youtube.com/watch?v=-dwLhk5w7_0) (3:23). Pallet racking tied to the ceiling holds
+  48 × 48 in pallets of instruments. A man-up order picker sized from Crown's SP 1510 places the pallets, and an arm
+  on a gantry moves samples between them, locked out while the truck is in its zone. Six layouts of the same racks
+  hold 96 to 384 pallets with 1 to 8 gantries. It is a concept animation: the truck's removable forks are the branch's
+  own proposal (no maker lists them), the aisle widths are estimates, and nothing is costed or compared with the VLM.
+- **The digital twin ([PR #427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427)): round 6 is not finished.**
+  [`notes/twin_round6.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e25fdb7/vertical-lab/notes/twin_round6.md) says its job "built the engine and the
+  grid and checked them. It made no row of the grid." The grid's first tier has since run: 192 runs have their rows
+  on the branch (`2f9ba85`, 2026-11-29). But those rows aren't folded in, no analysis has been written for them, and
+  the note's summary is still a placeholder. A run on 2026-12-05 was adding Sterling's 4 December notes as round 6b
+  (`b2e5d5c` to `e25fdb7`). The last finished round is round 5
+  ([`notes/twin_round5.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e25fdb7/vertical-lab/notes/twin_round5.md)), all simulated: like with like, the
+  automated lab's lead is copper's more than aluminium's (a tie on aluminium's first target with the heuristic,
+  1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
+  90 % of two years' money in about a year and then idles.
+
+## Round 21, part 1: documents and merges (2026-12-05)
+
+Sterling on #318 (2026-12-05): "Round 21, part 1: documents and merges only. No clip is re-rendered and no video is
+uploaded in this run." The audit behind it is [`notes/integration-plan-2026-12-05.md`](notes/integration-plan-2026-12-05.md),
+section 4. The long-form stays round 19's.
+
+- **Four stacked PRs are merged here:** #328 ([`edm_orientations.py`](edm_orientations.py),
+  [`notes/edm_orientations.md`](notes/edm_orientations.md)), #331 ([`procurement/`](procurement/)), #390
+  ([`highlight.py`](highlight.py), [`highlight_overview.py`](highlight_overview.py),
+  [`notes/highlight.md`](notes/highlight.md), [`out/highlight/`](out/highlight/)) and #332
+  ([`bottleneck.py`](bottleneck.py), [`notes/bottleneck.md`](notes/bottleneck.md)). #332's counting bug is fixed (the
+  second sieve-wash module counted twice from R7): R11 is **40** pieces of equipment. Its figures were re-made on this
+  branch's upkeep model, so R11's people's time reads **220.6 h a week (5.5 FTE)**, where #332's own inputs gave
+  207.7 h (5.2 FTE); the ladder is unchanged. The long-form's two figures from #328 and #332 are now plain stills from
+  `out/` (byte for byte what it took at their pinned commits), and `longform.py`'s unused pins are gone.
+- **From PR #321, on today's code:** [`audit_mir.py`](audit_mir.py), [`audit_baycam.py`](audit_baycam.py) and a QR
+  code on the packaging label that scans ([`out/packaging_qr.png`](out/packaging_qr.png); `python3 instruments_lab.py
+  qr` draws it and reads it back with OpenCV, as drawn and after JPEG compression). The audits' results are
+  [below](#the-two-audits-round-21). PR #321's published figures went into the notes: Keyence's outline of the
+  VHX-S750E ([`notes/instruments_char.md`](notes/instruments_char.md); the model is not refitted, its stage top is
+  33.5 mm low), and the glovebox's and the MIDI's supply in [`notes/services.md`](notes/services.md).
+- **What PR #320 and PR #321 leave behind** is in a comment on each
+  ([#320](https://github.com/vertical-cloud-lab/byu-vcl/pull/320#issuecomment-7443321514),
+  [#321](https://github.com/vertical-cloud-lab/byu-vcl/pull/321#issuecomment-7443686229)). Not brought over: #320's H2D and A1 mini cutaways, which exist nowhere else; #321's
+  3 × 1 mm bar for the 68SC-2 ([`instruments.instron_small()`](instruments.py) still draws 4 × 1.5 mm, which needs
+  2.5-2.8 kN on a 2 kN frame); its two rows of the cabling clip's table (`services.py` still says "not found" for the
+  glovebox's and the MIDI's supply); and its `tour.py` hooks, which draw the same pixels as today's wrappers.
+- **PR #331's UPS prices** are in [`notes/ups.md`](notes/ups.md) and [`ups.py`](ups.py): the GXT5LI-3000 at
+  $5,673.99 and the PSI5-800 at $1,465-1,708. The GXT5LI-1500 is still an estimate (about $3,000), so the twelve
+  come to about $29,500-31,000.
+- **[What the side studies found](#what-the-side-studies-found)** is new, above.
+- **[`out/youtube.md`](out/youtube.md)** now says what replaced each long-form, and lists the highlights, the
+  overviews and 13 videos that no file on this branch stands behind, ten of them PR #320's uploads of 4 November.
+  **The newest public long-form is round 15's** ([79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI));
+  rounds 16 to 19 are unlisted.
+- **[The ledger](notes/feedback_ledger.md)** has rows for PR #385's prompt log, the highlights and overviews, round 20
+  and this round.
+- **Round 20's two leftovers.** With the bond plates put back on `sb_steel` (`POU_PLATE_MAT=sb_steel`), chapter 5's
+  audit gives **35** frames: 2 arm frames and 33 moving-part frames, run for run and frame for frame what round 18's
+  audit recorded as rendered ([`alloy_workflow_r20_oldplates.json`](out/collisions/alloy_workflow_r20_oldplates.json)).
+  And [`alloy_workflow_mir.json`](out/collisions/alloy_workflow_mir.json) is the re-run on today's code: **0 of
+  5,249** frames. Until now it held round 11's 210 of 2,089.
+- **A cache bug that check found.** `point_of_use.floor_meshes` cached the floor props' merged meshes under a name
+  without the bond plates' material, so the `sb_steel` run left a cache that every later run on the same runner read
+  as today's floor (a 1 fps trial of chapter 1 showed the MiR250 on a bond plate in all 804 frames). The name now
+  carries the material. Only a runner that had run with `POU_PLATE_MAT` set was affected, and no committed result is.
+- **The render list for part 2** is [`render_r21.py`](render_r21.py), with a time for every job from sampled timing
+  runs: 45 jobs on frames older than round 19's, in three groups of 183 to 190 minutes each
+  ([below](#the-render-list-for-part-2-round-21)). The plan's part 2
+  ([`notes/integration-plan-2026-12-05.md`](notes/integration-plan-2026-12-05.md), section 4.4) has the groups
+  against its three render runs, and the one thing to settle before they go out.
+
+### The two audits (round 21)
+
+Each clip checked once on today's code at its own 15 fps, without rendering, two at a time through `runner_guard.py`:
+
+```bash
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_charge.py
+# -> out/collisions/<clip>.json (the clip's own audit), <clip>_mir.json (the MiR250 bodies) and
+#    <clip>_baycam.json (the same audit with a "bay_camera" section); chapter 5 has its own MiR250 check
+```
+
+| Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 bodies, frames in collision | Bay cameras, frames in collision | The arm's nearest approach to a bay camera |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ch. 1, charge (`alloy_charge`) | 3,435 | 4 | 0 | 0 (3 units) | 0 | 40.2 mm: a wrist, the front unit at Shuttle 1 (step 4/6) |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 | 0 (76 as rendered) | 0 | 0 (2 units) | 0, cameras added for the check | 387.7 mm |
+| Ch. 3, sieve and print (`alloy_print`) | 3,410 | 0 | 0 | 0 (1 unit) | 0, cameras added for the check | 496.4 mm |
+| Ch. 4, powder checks (`alloy_powder`) | 2,625 | 0 | 0 | 0 (3 units) | 0 | **22.9 mm**: the forearm, the front unit's pan bracket at Shuttle 2 (step 6/7) |
+| Ch. 5, cut and test (`alloy_workflow`) | 5,249 | 2 | 1 | 0 (its own check) | 0 | 429.7 mm |
+| Ch. 6, sample prep (`alloy_prep`) | 3,565 | 0 | 2 | **833** (3 units): a touch at zero depth | 0 | 102.0 mm: the wrist camera (Polish) |
+| Ch. 7, characterize (`alloy_characterize`) | 3,198 | 0 | 0 | 0 (3 units) | 0 | 52.5 mm: a wrist (iMicro) |
+| The 9:22 clip (`vlm_workflow`) | 1,425 | 0 | 0 | 0 (3 units) | 0 | 90.7 mm: a wrist (step 2/6) |
+
+- **The arm and moving-part columns are each clip's own audit, and they match the committed files,** so those were
+  left as they were. The exception is chapter 2. Its 76 frames as rendered are the held cup against its own halved
+  copy, which only the render draws for the cutaway; checked without rendering, on the whole furnace, it has none
+  ([`alloy_atomize_baycam.json`](out/collisions/alloy_atomize_baycam.json)). `alloy_atomize.json` stays the audit of
+  the frames as rendered.
+- **No MiR250 body goes into anything.** Chapters 1, 4 and 7 park two units with their arms, which the clips' own
+  audits leave out (the clip keeps only the working arm in `sc.robots`); here each is checked whole.
+- **Chapter 6's 833 frames are one stop, at zero depth.** While unit 0 stands at the mounting press
+  (`alloy_prep.X_PRESS`, the unit at x -800), the west face of its skirt lies exactly on the edge of the foot plate
+  under the Shuttle 1 dock's camera target (the post at (-1330, -1742), its 300 mm foot from x -1480 to -1180): the
+  two faces share the plane x = -1180, and the body's shell hangs 20 mm over the 12 mm plate. FCL counts coincident
+  faces as a hit; the clip's own moving-part check asks for a contact deeper than 1.5 mm and passes it. A second run
+  named the bodies and the contacts ([`alloy_prep_mir.json`](out/collisions/alloy_prep_mir.json), `round21`).
+  Nothing was changed, since moving the stop changes the clip. Tested without rendering: with the stop 20 mm further
+  east (`X_PRESS = -780`) the same run gives 0 of 3,564 MiR250 frames, and the arm (0), the moving parts (the same
+  2 frames) and the bay cameras (102.0 mm) come out as before
+  ([`alloy_prep_r21_x780_mir.json`](out/collisions/alloy_prep_r21_x780_mir.json),
+  [`alloy_prep_r21_x780.json`](out/collisions/alloy_prep_r21_x780.json),
+  [`alloy_prep_r21_x780_baycam.json`](out/collisions/alloy_prep_r21_x780_baycam.json)). Moving the target 20 mm
+  west instead is not tested.
+- **Nothing touches a bay camera,** in any clip, by the arm or by a moving part. But the arm's own paths come much
+  closer than [`services.py`](services.py)'s check at `reach.py`'s poses had said (180 mm for the front unit): 22.9 mm
+  in chapter 4, 40.2 mm in chapter 1 and 52.5 mm in chapter 7. That is little margin for a real arm, so the front
+  units' place, or those three moves, is worth another look before anything is built.
+- **Chapters 2 and 3 have no bay camera in their own scenes** (they build a floor of their own), so the audit added
+  the lab's four units at both bays for the check. Their videos don't show them.
+- Each run took 4 to 20 minutes: chapters 2 and 3 about 5, the chapters on `setup_lab.build` and the 9:22 clip 8 to 20.
+
+### The render list for part 2 (round 21)
+
+No clip was drawn in part 1. [`render_r21.py`](render_r21.py) is the list part 2 renders from: round 19's job table
+with the folder `out/r21/`, and for each of the 57 jobs that feed the long-form the round its frames are from, what
+today's code would draw differently, and an estimated render time. The 45 jobs whose frames are older than round 19's
+are in three groups of about equal time.
+
+```bash
+python3 render_r21.py list            # every group; `list A` for one, `table A` as Markdown, `cmd ch1` as a shell line
+echo 2 > /tmp/vlab_slots/nslots       # two heavy renders at once
+python3 render_r21.py queue A         # a group, stalest first, each clip auditing itself, into out/r21/
+```
+
+| Group | Jobs | One slot | At two at a time | What is in it |
+| --- | --- | --- | --- | --- |
+| A | 11 | 186 min | 1.6 h | ICP-MS, the scale-up and the two corrosion clips (the plan's V2), with the set-up movie, chapters 3 and 4, maintenance, the bay camera and both halves of the base cameras |
+| B | 30 | 190 min | 1.6 h | the nine station tours and the two safety clips (V3), with chapters 6 and 7, cabling, hookups, services, the coupling, the fabrication tour's nine, the DED, HIP and stream-camera tours and the route diagrams |
+| C | 5 | 183 min | 1.5 h | the clips V4's new animation touches: chapters 5, 1 and 2, the 9:22 clip, the waste clip |
+| R19 | 11 | 127 min | 1.1 h | round 19's own: the turnaround's eight, the machining cell, floor cleaning, the finale. On today's scene; listed because their files went with round 19's runner |
+
+- **Where today's frames are from.** Of the long-form's 55 clips, 13 are round 19's renders and 42 were cut out of
+  round 18's YouTube copy. Behind the 42 are 45 jobs: 17 drawn in round 15 (cut from a YouTube copy three times
+  since), 11 in round 16 and 4 in round 17 (twice), and 13 in round 18 (once). The ICP-MS clip's frames are round
+  15's (round 16's summary has `this_pass: false` for it), not round 16's as `notes/round19.md` has it; the scale-up's
+  are round 16's.
+- **What today's code would draw differently is little:** the packaging label's QR code (round 21); the Aconity's
+  gas panel in the set-up movie and the batch's walk, drawn before round 17 moved it 145 mm (the set-up movie's own
+  audit has the Aconity set down 12 mm into the old post); and the machining cell's AirGradient, 300 mm lower since
+  round 19, in the eleven whole-lab clips of rounds 17 and 18. Every other job would draw the same picture into a
+  fresh file.
+- **The minutes** are from sampled timing runs on this runner, two jobs at a time: each ran the whole render but drew
+  and audited every tenth frame, and kept nothing. Six clips were also drawn whole, and the estimates came out
+  between 15 % under and 20 % over. A + B + C is 559 min of one slot, about 4.7 h at two at a
+  time. Chapter 1 is the longest (55 min), then chapter 5 (49), the finale (about 45), the 9:22 clip (41) and
+  the cabling clip (36 min for 35 s of video: the whole lab drawn faint behind its services).
+- **Part 2's own changes touch the whole-lab clips, whichever run draws them.** A floor place for the ICP-MS station
+  and the BN hood (V2) and props for four more safety topics (V3) go into `setup_lab.build`'s floor. #377's neutral
+  (V4) recolours `atom_nilfisk.py`'s fittings, which the powder point in every whole-lab scene draws, and
+  `carousel.py`'s teal (chapter 1, the 9:22 clip, `services.py`'s clips, maintenance). The eleven whole-lab jobs are
+  353 of the 559 minutes. Drawn in three runs on three branches, each would lack the other two runs' changes.
+  The 25 studio jobs (96 min: the tours, the fabrication clips, the coupling, the two corrosion clips, the route
+  diagrams) are touched by none of them.
+
+<details><summary>Every job: where its frames are from, its scene, frames, minutes and command</summary>
+
+**Group A**: 11 jobs, 186 min of one slot, about 1.6 h at two at a time. `python3 render_r21.py queue A`, then `python3 render_r21.py basecams`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `t_cubxl_corrosion` | cubxl_corrosion | round 15 | studio | 3,072 | 27.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py cubxl_corrosion` |
+| `ot2` | ot2_corrosion_prep | round 15 | studio | 795 | 14.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 ot2_corrosion.py` |
+| `icpms` | icpms | round 15 | studio | 1,490 | 12.6 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 icpms.py` |
+| `scaleup` | scaleup | round 16 | studio | 1,724 | 7.3 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 scaleup.py` |
+| `setup` | setup_lab | round 17 | lab | 2,066 | 31.4 | the Aconity's gas panel 145 mm further back (round 17 moved it after these frames): the frames have the Aconity set down 12 mm into its old post; the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 setup_lab.py` |
+| `ch4` | alloy_powder | round 18 | lab | 3,210 | 28.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=DEM VIZ3D_FPS=15 xvfb-run -a python3 alloy_powder.py` |
+| `upkeep` | upkeep_clip | round 18 | lab | 1,893 | 20.1 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 upkeep_clip.py` |
+| `ch3` | alloy_print | round 18 | own floor | 4,018 | 31.1 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 alloy_print.py` |
+| `basecams_vlm` | base_cameras (the VLM half) | round 18 | vlm | 372 | 7.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 base_cameras.py vlm` |
+| `svc_baycam` | bay_camera | round 18 | vlm | 499 | 5.7 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py baycam` |
+| `basecams_atom` | base_cameras (the atomizer half) | round 19 | own floor | 318 | 1.4 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 base_cameras.py atomizer` |
+
+**Group B**: 30 jobs, 190 min of one slot, about 1.6 h at two at a time. `python3 render_r21.py queue B`, then `python3 render_r21.py fabjoin`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `t_packaging` | packaging | round 15 | studio | 873 | 2.6 | the label's QR code scans (round 21) | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py packaging` |
+| `coupling` | vlm_coupling | round 15 | studio | 2,295 | 10.7 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 coupling.py movie` |
+| `t_powder_store_feed` | powder_store_feed | round 15 | studio | 657 | 5.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py powder_store_feed` |
+| `t_powder_store_lots` | powder_store_lots | round 15 | studio | 651 | 5.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py powder_store_lots` |
+| `t_storage` | storage | round 15 | studio | 924 | 5.3 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py storage` |
+| `t_glovebox_tray` | glovebox_tray | round 15 | studio | 933 | 3.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py glovebox_tray` |
+| `t_ded` | ded | round 15 | studio | 732 | 2.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py ded` |
+| `t_fumehood` | fumehood | round 15 | studio | 513 | 1.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py fumehood` |
+| `t_fumehood_tray` | fumehood_tray | round 15 | studio | 420 | 1.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py fumehood_tray` |
+| `t_hip` | hip | round 15 | studio | 531 | 1.5 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py hip` |
+| `dag` | dag/route_dag_ch1 to ch7 | round 15 | 2-D | 1,646 | 1.1 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 route_dag.py` |
+| `t_tensile_h` | tensile_h | round 15 | studio | 522 | 1.0 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py tensile_h` |
+| `t_glovebox` | glovebox | round 15 | studio | 294 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py glovebox` |
+| `t_stream_cam` | stream_cam | round 15 | studio | 594 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 tour.py stream_cam` |
+| `f_lumenpnp` | fabrication_tour 9/9 | round 16 | studio | 1,233 | 2.0 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py lumenpnp` |
+| `safety` | safety | round 16 | studio | 829 | 1.9 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 safety.py clip` |
+| `f_mprint` | fabrication_tour 3/9 | round 16 | studio | 933 | 1.9 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py mprint` |
+| `f_metalone` | fabrication_tour 1/9 | round 16 | studio | 657 | 1.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py metalone` |
+| `f_snowpod` | fabrication_tour 2/9 | round 16 | studio | 651 | 1.4 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py snowpod` |
+| `f_meltio_m450` | fabrication_tour 4/9 | round 16 | studio | 570 | 1.2 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py meltio_m450` |
+| `f_form4` | fabrication_tour 5/9 | round 16 | studio | 375 | 0.8 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form4` |
+| `f_form_cure` | fabrication_tour 7/9 | round 16 | studio | 294 | 0.7 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form_cure` |
+| `f_form_wash` | fabrication_tour 6/9 | round 16 | studio | 360 | 0.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py form_wash` |
+| `f_stencil` | fabrication_tour 8/9 | round 16 | studio | 357 | 0.6 | the same picture | `VIZ3D_FPS=30 xvfb-run -a python3 fab_tour.py stencil` |
+| `safety_batch` | safety_batch | round 17 | lab | 1,014 | 5.4 | the Aconity's gas panel 145 mm further back (round 17 moved it after these frames); the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS= VIZ3D_FPS=15 xvfb-run -a python3 point_of_use_batch.py clip` |
+| `svc_hookups` | vlm_hookups | round 17 | vlm | 595 | 9.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py hookups` |
+| `svc_services` | vlm_services | round 17 | vlm | 567 | 7.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 services.py services` |
+| `ch6` | alloy_prep | round 18 | lab | 4,224 | 38.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=FM VIZ3D_FPS=15 xvfb-run -a python3 alloy_prep.py` |
+| `ch7` | alloy_characterize | round 18 | lab | 3,700 | 38.2 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=DEKL VIZ3D_FPS=15 xvfb-run -a python3 alloy_characterize.py` |
+| `svc_cabling` | vlm_cabling | round 18 | lab | 531 | 35.9 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 services.py cabling` |
+
+**Group C**: 5 jobs, 183 min of one slot, about 1.5 h at two at a time. `python3 render_r21.py queue C`, then `python3 render_r21.py collect`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ch1` | alloy_charge | round 18 | lab | 4,616 | 55.1 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=B VIZ3D_FPS=15 xvfb-run -a python3 alloy_charge.py` |
+| `ch5` | alloy_workflow | round 18 | lab | 5,785 | 49.4 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VLAB_ONLY_TRAYS=F VIZ3D_FPS=15 xvfb-run -a python3 alloy_workflow.py` |
+| `workflow` | vlm_workflow | round 18 | lab | 1,628 | 40.9 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 animate.py workflow` |
+| `waste` | waste_clip | round 18 | lab | 1,759 | 10.3 | the machining cell's AirGradient 300 mm lower on its fence (round 19) | `VIZ3D_FPS=15 xvfb-run -a python3 waste_clip.py` |
+| `ch2` | alloy_atomize | round 18 | own floor | 4,184 | 27.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 alloy_atomize.py` |
+
+**Group R19**: 11 jobs, 127 min of one slot, about 1.1 h at two at a time. `python3 render_r21.py queue R19`
+
+| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_PROGRESS=1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `finale` | timelapse | round 19 | lab | 1,313 | 45.0 | the same picture | `VIZ3D_HD_CLEAN=1 VIZ3D_FPS=15 xvfb-run -a python3 timelapse.py` |
+| `atom_cameras` | atom_cameras | round 19 | own floor | 1,581 | 15.3 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_cameras.py` |
+| `atom_vacuum` | atom_vacuum | round 19 | own floor | 2,240 | 11.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_vacuum.py` |
+| `atom_plate` | atom_plate | round 19 | own floor | 2,278 | 10.0 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_plate.py` |
+| `atom_crucible_out` | atom_crucible_out | round 19 | own floor | 1,696 | 7.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_crucible.py out` |
+| `atom_crucible_in` | atom_crucible_in | round 19 | own floor | 2,214 | 7.6 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_crucible.py in` |
+| `atom_bn` | atom_bn | round 19 | own floor | 2,324 | 7.5 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_bn.py` |
+| `machining` | machining_cell | round 19 | own floor | 2,334 | 6.9 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 machining_cell.py` |
+| `floorclean` | floor_clean_people | round 19 | own floor | 500 | 6.4 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 floor_clean_people.py` |
+| `atom_latch` | atom_latch | round 19 | own floor | 1,400 | 4.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_latch.py` |
+| `atom_container` | atom_container | round 19 | own floor | 935 | 3.8 | the same picture | `VIZ3D_FPS=15 xvfb-run -a python3 atom_container.py` |
+
+</details>
+
+## Round 20: tidy-ups after round 19 (2026-12-02)
+
+Sterling on #318 (2026-12-02): four short fixes. Nothing was rendered, and the long-form stays round 19's.
+
+- **The prep shot's time** (PR #390's recut): round 18's prep render keeps round 16's timeline, 107.4 s later, like the
+  other alloy shots. Its time in round 18's video is therefore **4001.4-4013.6 (still 4003.26)**, not
+  3999.0-4011.2 (4000.86): matching by caption had landed 2.4 s early. Round 19's time follows, **4002.04-4014.24
+  (4003.9)**, and no other shot moves ([`out/r18_highlight_map.json`](out/r18_highlight_map.json),
+  [`out/r19_highlight_map.json`](out/r19_highlight_map.json), [`safety/handoffs.md`](safety/handoffs.md) § PR #390,
+  which now says eight shots are round 18's renders, as its table lists).
+- **Chapters 3 and 5's audits**, re-run on round 18's frames with the bond plates read as floor: chapter 3 has
+  **0** of 3,410 frames (192 as rendered) and chapter 5 has **3** (35), round 16's plate in the rotor and bar in its
+  trough. With the plates put back on `sb_steel`, the same audit gives the 192 frame for frame. `sb_plate` has the
+  same colour and finish, so the frames themselves are unchanged and the long-form was not rebuilt
+  ([table](#renders-round-18)).
+- **The gallery glazing** is priced for the glass as settled, one rack bay (61 ft²), and its staff door (21 ft²), at
+  the first proposal's $45-80/ft²: **$5,125 ($3,690-6,560)**, not $11,000 for 175 ft², or $12,300-24,600 if fire-rated
+  ([`safety/price_r20.py`](safety/price_r20.py)). #318's floor comes to **$615,044 ($445,864-787,957)** one-time in cash
+  ($5,875 less), with the yearly figure unchanged. [`safety/handoffs.md`](safety/handoffs.md) opens with a round-20
+  block for 344-U6, 344-Z10 and 410-10.
+- **The turnaround's `PARK['left']`** (-760, -40, 90) is deleted from [`atom_base.py`](atom_base.py), along with its copy in
+  `atom_ground.ATOMIZER_SPOTS`. No clip parked there, and it stood on the model's vacuum pump, 10 mm from the
+  rePowder's B570 sign. The drawn plates are byte-identical. [`atom_parks_check.py`](atom_parks_check.py) re-run: 18
+  parks, the nearest 110 mm from a prop.
+
+## Round 19: the safety batch's last pieces: the own-floor clips with the lab's props, PR #489's clashes, one hydrogen count, PR #331's points (2026-12-01)
+
+Sterling on #318 (2026-12-01): "round 19: finish the safety batch's last pieces": the clips that build their own floor
+drawn again with the lab's props, each passing its own audits, and chapter 5's GIF; PR #489's placement clashes;
+one hydrogen-head count per layout; PR #331's per-tray points; the long-form rebuilt and uploaded unlisted, and the
+highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
+
+- **The video:** [round 19's long-form](https://www.youtube.com/watch?v=IGm5YZ55c0I), **unlisted** (as rounds 16-18),
+  subscribers not notified: 1:32:55, 73 chapters, 1280 x 720 at 30 fps, narrated (83 lines; the two changed lines
+  heard back by faster-whisper base.en and small.en, which hear "a hundred" as "one hundred" and nothing else
+  wrong). It supersedes round 18's [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM). **The newest public
+  long-form is still round 15's, [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI)** (1:28:55; round 12's is
+  public too): rounds 16 to 19 were each uploaded unlisted, and the upload token can't change a video's privacy
+  ([`out/youtube.md`](out/youtube.md) lists every upload and what replaced it). 13 of its clips are
+  this round's renders (23 min); the other 42 are cut from round 18's video through the CubXL Pi (`r15_recover.py`,
+  every frame count matched), since round 18's renders went with its runner.
+- **The clips that build their own floor** now draw the lab's props where the lab's floor is in frame
+  ([`lab_props.py`](lab_props.py)):
+  - **the turnaround's eight clips** (`atom_base.build`): the props round the rePowder, `atom_base.LAB_PROPS_BOX`
+    (#379's fire point, the batch's kit board, the gas panel, the O2 post, lockout station B, the earplug case, #369's
+    powder point), the vacuum clip less the powder point, which its own station stands in for. All eight, and the base
+    cameras' atomizer half, audit at **0 arm and 0 moving-part frames**.
+  - **The MiR parks against the props** ([`atom_parks_check.py`](atom_parks_check.py), in plan): the crucible clips'
+    MiR250 2 stood 10 mm from the rePowder's B570, so it parks 100 mm further forward (110 mm now) and both clips were
+    drawn again, still at 0. Every other park clears the props at the unit's body height by 118 mm or more.
+  - **Floor cleaning:** the person's spill clip, and #369's night pass, whose floor model (`floor_cleaning.Floor`) now
+    has the props as obstacles: 14 m² of the floor model and 2.9 m² of the powder zones. The pass is 51 spots, 40 studs
+    and 85.3 min (was 52, 40, 86.0) with 182 m of driving (155); robots without an arm reach 3-12 points less of the
+    zones by the MIDI, glovebox, DED and EOS, unit 3's arm all of them.
+  - **The machining cell:** the batch's AirGradient on its fence, now at 1.2 m (it hung 100 mm over the fence's top
+    rail with nothing under it).
+  - **Not ICP-MS or the scale-up:** both stand on studio floors of their own (the ICP-MS station has no place on the
+    floor yet; the scale-up stands the EOS, the Meltio cell and the DED in a row), so no lab prop is in their frame.
+  - **The machining cell's MiR250 route,** never animated, swept in plan against the props
+    ([`mcell_route_check.py`](mcell_route_check.py)): clear of every prop, the nearest 590 mm.
+  - **Chapter 5's GIF** is round 18's render, cut from its video (it was round 15's).
+- **PR #489's clashes on the 3,000 ft² west wall, fixed** ([`safety/small_layout_check.py`](safety/small_layout_check.py)):
+  exit W moves south (its leaf 12.0-15.0 ft, 1 ft of wall from the 14 ft grade-level door, its pull station, phone,
+  horn/strobe and map with it), the SDS station goes past them (6.6 ft), and the gas bank 490 mm north: the check found
+  its first cylinder standing in the grade-level door's opening. 3 clashes before, 0 after; the farthest walk to an
+  exit 15.4 → 15.5 m. The gallery's glass is in rack W's bay 0, beside the west exit, in `visitors.tsv` and
+  `visitors.md` as the settled README has it. #318's own checks re-run unchanged (16.5 m, nothing cut off).
+- **Hydrogen heads: 5 / 7 / 9** at 3,000 / 6,000 / 10,000 ft², the glovebox's head counted firm as #318's registry
+  draws it, until Inert confirms a nitrogen-balance forming gas and a ducted regeneration vent
+  ([`safety/hydrogen-detection.md`](safety/hydrogen-detection.md) §4). [`safety/handoffs.md`](safety/handoffs.md) opens
+  with a round-19 block for #344, #489 and #331, each Replace checked against its branch.
+- **PR #331's per-tray points** ([`procurement/infrastructure.md`](procurement/infrastructure.md), sections 7, 8 and
+  15, merged here in round 21): the GXT5s are the N bundles (GXT5LI-1500LVRT2UXLN, -3000LVRT2UXLN) with the network
+  card built in; Eaton's 9PX3000RTN-L is 2,400 W by CDW, 106 % of tray D's 2,541 W, so not a swap until Eaton confirms
+  ([`notes/ups.md`](notes/ups.md)); 28 stream cameras, two in each bay since round 14 (the year's video 102 → 110 TB);
+  the Kardex dock-window question worded as #331's question 7 in `safety/README.md`, `notes/coupling.md` and the
+  exhaust doc, with the CombiTac's 75 mm stroke.
+- **The highlight (#390):** its branch is untouched; [`safety/handoffs.md`](safety/handoffs.md#pr-390-the-highlight)
+  gives each shot's time in this long-form ([`r19_highlight_map.py`](r19_highlight_map.py)).
+
+Round 18's video against this round's render, the same moment ([`r19_compare.py`](r19_compare.py)):
+[the latch clip](out/r19_compare_atom_latch.png), [floor cleaning](out/r19_compare_floor_clean_people.png),
+[the night pass](out/r19_compare_floor_pass.png). [Audit table](out/collisions/round19_table.png).
+
+![The latch clip: round 16's frames in round 18's video, and round 19's with the lab's floor props](out/r19_compare_atom_latch.png)
+
+### Renders (round 19)
+
+| Clip | What | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames |
+| --- | --- | --- | --- | --- | --- | --- |
+| `atom_bn` | cleaning the crucible, recoating it with BN | 154.9 s | 15 fps | 2250 | 0 | 0 |
+| `atom_plate` | swapping the atomizing plate | 151.9 s | 15 fps | 2146 | 0 | 0 |
+| `atom_vacuum` | vacuuming the chamber | 149.3 s | 15 fps | 1836 | 0 | 0 |
+| `atom_crucible_in` | the rebuild | 147.6 s | 15 fps | 2004 | 0 | 0 |
+| `atom_crucible_out` | the crucible out | 113.1 s | 15 fps | 1520 | 0 | 0 |
+| `atom_cameras` | the melt-chamber and melt-stream cameras | 105.4 s | 15 fps | 1181 | 0 | 0 |
+| `atom_latch` | the furnace latch | 93.3 s | 15 fps | 1123 | 0 | 0 |
+| `atom_container` | the powder container off, a clean one on | 62.3 s | 15 fps | 722 | 0 | 0 |
+| `floor_clean_people` | floor cleaning: a visible spill, the person's part | 33.3 s | 15 fps | 390 | 0 | 0 |
+| `base_cameras_atomizer` | base cameras, the atomizer half | 21.2 s | 15 fps | 240 | 0 | 0 |
+| `machining_cell` | the charge-cup cell | 155.6 s | 15 fps | 2169 | 0 | 0 |
+| `timelapse` | the whole lab at speed: its video counter for 28 stream cameras (round 17's counted 26) | 87.5 s | 15 fps | - | - | - |
+
+The finale is drawn without the audit, as rounds 16 and 17 drew it. The night pass (`floor_pass.py`) is a 2-D plan, redrawn on the new floor model.
+
+```bash
+# round 19: the own-floor clips with the lab's props, then round 18's long-form back as clips, then the rebuild
+python3 render_r19.py queue                                    # -> out/r19/ (runner_guard slots), each auditing itself
+python3 atom_parks_check.py; python3 safety/small_layout_check.py; python3 point_of_use_batch.py
+python3 floor_cleaning.py; python3 floor_pass.py; cp out/mp4/floor_pass.mp4 out/r19/
+R15_URL=https://www.youtube.com/watch?v=ivSOQAFFWHM R15_COMMIT=f6153c0b R15_YT=/tmp/r18yt R15_OUT=r18 \
+  python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080        # through `ssh -D 127.0.0.1:1080 -N -f <user>@<pi>`
+R15_URL=... R15_COMMIT=f6153c0b R15_YT=/tmp/r18yt R15_OUT=r18 python3 r15_recover.py cut   # -> out/r18/
+python3 render_r19.py basecams                                 # round 18's VLM half + this round's atomizer half
+GIFS_DIR=r19 python3 r16_gifs.py atom_bn ...; GIFS_DIR=r18 python3 r16_gifs.py alloy_workflow
+export LONGFORM_HD_DIR=r19,r18 LONGFORM_RECOVERED_LIST=r18:f6153c0b LONGFORM_AUDIT_TAG=round19
+python3 longform.py audit && python3 longform.py && python3 longform.py upload
+python3 r19_highlight_map.py                                   # #390's shots in this long-form
+```
+
+## Round 18: the safety batch finished: the clips on the current floor, every bill line priced, the side panels measured (2026-12-01)
+
+Sterling on #318 (2026-12-01): "round 18: finish what round 17 left open on the safety batch": the clips still on round
+16's floor drawn again, each passing its own audit, and the long-form rebuilt and uploaded unlisted; the 102 bill lines
+with no price priced; #484's clear floor at each Shuttle's swinging service panel; and, for the highlight (#390), which
+of this round's clips and timestamps to use. [`notes/round18.md`](notes/round18.md) has the detail.
+
+- **The video:** [round 18's long-form](https://www.youtube.com/watch?v=ivSOQAFFWHM), **unlisted** (as rounds 16 and 17),
+  subscribers not notified: 1:32:52, 73 chapters, 1280 x 720 at 30 fps, narrated (83 lines; the one changed line
+  heard back by faster-whisper base.en and small.en with no word wrong). It supersedes round 17's
+  [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA), and this round's first upload,
+  [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU), made before chapter 2 was drawn again. 13 of its clips
+  are this round's renders; round 17's 5 (the set-up movie, the docking clips, the finale, the batch's walk) and round
+  16's other 37 are cut from those rounds' YouTube copies through the CubXL Pi (`r15_recover.py`, every frame count
+  matched).
+- **Which clips can show the batch at all.** `setup_lab.build` draws its props, so only the clips built on it can show
+  them: chapters 1 and 4-7, the 9:22 clip, cabling, maintenance and waste, all drawn again this round (with round 17's
+  set-up movie, finale and walk). Chapters 2 and 3 and the turnaround build floors of their own that never drew the
+  lab's stations; round 16 found chapter 2 byte-identical when it drew it again. So [`lab_props.py`](lab_props.py)
+  now draws the lab's own floor props into chapters 2 and 3, prop by prop and only on the floor those scenes have
+  (nothing hung on racking or a roof they don't draw), and both are drawn again. In chapter 3 the gap between the
+  Shuttles and the floor by the Aconity, where the lab has B570 posts with the batch's kit boards, had been empty since
+  round 15; chapter 2 gains the rePowder's own B570 post with its kit board, its 680R and pail, and the powder point.
+  The turnaround's eight clips are mostly inside the machine and keep round 16's frames.
+- **The bill, every line priced** ([`safety/README.md`](safety/README.md#priced-in-round-18)). Three helper agents
+  priced the 102 lines round 17 left without a price, with the page each figure is on
+  ([`safety/out/pricing_r18.json`](safety/out/pricing_r18.json)); [`safety/price_r18.py`](safety/price_r18.py) merges
+  them and rewrites the bill's figures. #318's floor is now **$620,919 ($450,174-795,397) one-time and $34,773 a year in
+  cash** (round 17: $484,740 and $26,057, with the 102 lines unpriced). Staff time is priced beside it, not in it:
+  $76,236 once and $92,932 a year, more than half of the yearly part someone on call round the clock while the lab runs
+  lights-out. The electrical fit-out the batch places (the bay, T1 and T2, three panelboards, $60,244) is priced too, but
+  stays out of the safety totals, as round 17 ruled. `handoffs.md` carries the new figures, with a round-18 block for
+  the threads that already applied round 17's text.
+- **#484's side panels: measured, nothing moved** ([`out/service_panels.png`](out/service_panels.png)). Kardex publishes
+  no clearance; its order sheets make the swinging side a choice ("One side Swing / one side Fixed") and have a box for
+  "Customer has no lateral access to the unit". The sieving cell and the Aconity take only the front of the Shuttles'
+  outer sides: the back 2.50 m of Shuttle 1's west side (of 3.12 m) is clear 1 m deep, the back 1.87 m of Shuttle 2's
+  east side 800 mm deep, and the 800 mm gap between the units is clear for 2.35 m. Where the panel sits along the side,
+  its leaf and the floor it needs are Kardex question 2 in [`safety/README.md`](safety/README.md#for-kardex). Only a
+  panel at the front of an outer side would move a machine.
+
+- **The highlight (#390):** its branch is untouched. [`safety/handoffs.md`](safety/handoffs.md#pr-390-the-highlight)
+  gives each of its shots' times in this long-form, carried from round 16's by sub-step
+  ([`r18_highlight_map.py`](r18_highlight_map.py)), and the batch's new shots.
+
+![#484: the floor at the Shuttles' sides](out/service_panels.png)
+
+### Renders (round 18)
+
+At 1280 x 720 into `out/r18/` (git-ignored; [`render_r18.py`](render_r18.py)), drawn at 15 fps, each checking its own
+frames as it rendered (collide.py's strict rules), three or four at once through `runner_guard.py`:
+
+| Clip | Length | Frames checked | Arm frames in collision | Moving-part frames | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `waste_clip` | 117.3 s | 1,399 | 0 | 0 | the third pass: the first two caught round 17's kit board on the glovebox's B570 post (3 frames of the person's coat) and then the argon cylinders at the west end (5 frames) in the person's walk to the powder point; the walk now goes north at x -8,900 past the board and over to x -8,600 before the cylinders, 155-160 mm clear of each |
+| `alloy_charge` (ch. 1) | 307.7 s | 3,435 | 4 | 4 | as in rounds 15 and 16: a fingertip 12 mm into the base camera's case, setting a cup in the carrier |
+| `alloy_print` (ch. 3) | 267.9 s | 3,410 | 0 (round 16: 1) | 0 (as rendered: 192) | now with the lab's own floor props (`lab_props.py`). As rendered, every moving-part frame was the MiR250's skirt over #485's 3 mm bond plates at its docks, a checker artifact (below); round 20's re-run has none |
+| `alloy_powder` (ch. 4) | 214.0 s | 2,625 | 0 | 0 | |
+| `alloy_workflow` (ch. 5) | 385.7 s | 5,249 | 2 | 3 (as rendered: 35) | round 16's 2 and 3 (the plate 3 mm into the depowdering rotor, a bar 6 mm into its trough). As rendered, also 32 frames of the bond-plate artifact at Shuttle 1; round 20's re-run has none |
+| `alloy_prep` (ch. 6) | 281.6 s | 3,565 | 0 | 2 | the work itself: the holder lowered into the alumina on the cloth |
+| `alloy_characterize` (ch. 7) | 246.7 s | 3,198 | 0 | 0 | |
+| `vlm_cabling` | 35.4 s | 327 | 0 | 0 | |
+| `bay_camera` | 33.3 s | 358 | 0 | 0 | #480's exhaust dock in the bay (round 16's frames lacked it) |
+| `base_cameras` (VLM half) | 24.8 s of 46.0 s | 289 | 0 | 0 | the same; joined to round 16's atomizer half (an `atom_base` scene, no docks) |
+| `upkeep_clip` | 126.2 s | 1,513 | 0 | 0 | the person included |
+| `vlm_workflow` (9:22) | 108.5 s | 1,425 | 0 | 0 | |
+| `alloy_atomize` (ch. 2) | 304.5 s | 3,391 | 76 | 76 | now with the lab's own floor props; the 76 are the checker artifact of rounds 15-17 (the held cup against its own cutaway copy); the lab's footage spliced in as before |
+
+- **The bond-plate artifact.** The movers check takes anything whose top is within 6 mm of the floor as floor (tape is
+  paint; a MiR250's skirt is drawn down to the floor). #485's bond plates are 3 mm, but they were merged by material
+  into one mesh with the batch's tall steel parts (panic bars, gas-bank chains, table legs), so the check saw one tall
+  body. Chapters 3 and 5 rendered before the fix; the plates have their own material since
+  (`point_of_use_batch.py`, `sb_plate`), and no later clip reports them. The only floor-level steel on chapter 3's route
+  is the five plates at its docks, and each contact is 3 mm, the plate's thickness. **Round 20** audited both chapters'
+  frames again with the fix (`ARM_AUDIT=1`, no render): chapter 3 has 0 of 3,410 frames and chapter 5 has round 16's 2
+  and 3. The 32 at Shuttle 1 are gone, and nothing else moved. With the plates put back on `sb_steel`, the same audit
+  gives chapter 3's 192 frame for frame ([`out/collisions/alloy_print_r20_oldplates.json`](out/collisions/alloy_print_r20_oldplates.json)).
+  `sb_plate` has `sb_steel`'s colour and finish, so the rendered frames are unchanged and the long-form is not rebuilt.
+  The two clips' reports (`out/collisions/alloy_print.json`, `alloy_workflow.json`) now hold the re-run, round 18's
+  numbers in their `round20` note.
+- **Not drawn again:** the turnaround's eight clips, the floor cleaning, ICP-MS, the machining cell and the scale-up
+  build floors of their own and keep round 16's frames. The set-up movie, the docking clips, the finale and the batch's
+  walk are round 17's renders, cut from its video.
+- **Round 16 against round 18, the same moment** (`r18_compare.py`, from round 16's YouTube copy on the stream's own
+  timestamps):
+
+![Chapter 3](out/r18_compare_alloy_print.png)
+![Chapter 5](out/r18_compare_alloy_workflow.png)
+![The waste clip](out/r18_compare_waste_clip.png)
+
+### Running it (round 18)
+
+```
+python3 point_of_use_batch.py panels && python3 service_panels_plan.py   # #484: out/service_panels.json, .png
+python3 safety/price_r18.py                # the priced lines into safety/out/bill.json and safety/README.md
+python3 render_r18.py queue                # 720p into out/r18/, each clip auditing itself; `table` lists the audits
+python3 render_r18.py basecams             # the base cameras' new VLM half + round 16's atomizer half
+# rounds 16's and 17's long-forms back as clips (through a lab Pi's SOCKS tunnel), then the rebuild
+R15_URL=https://www.youtube.com/watch?v=9H5qam-p6tA R15_COMMIT=66ca58ee R15_YT=/tmp/r17yt R15_OUT=r17 \
+    python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080     # then `cut setup_lab vlm_hookups ...`
+LONGFORM_HD_DIR=r18,r17,r16 LONGFORM_RECOVERED_LIST=r17:66ca58ee,r16:c59d73ad LONGFORM_AUDIT_TAG=round18 \
+    ROUND_BASE=66ca58ee python3 longform.py audit && python3 longform.py && python3 longform.py upload
+python3 r18_compare.py alloy_print 262 "..."   # round 16 against round 18 at one moment
+python3 r18_highlight_map.py highlight.py      # #390's shots carried into this long-form (safety/handoffs.md)
+```
+
+
+## Round 17: the safety batch folded into the lab, the renders and these docs (2026-12-01)
+
+Sterling on #318 (2026-12-01): "fold the vertical lab's safety batch into the main renders and the top-level docs.
+Eighteen child PRs are now merged into this branch, one per safety topic". The batch is #483 (eyewash, showers,
+extinguishers, PPE and gowning, #452) and PRs #470-#487: gas cylinders, hydrogen detection, respirators, hand-wash
+sinks, lockout/tagout, visitors, sharps, egress and emergency information, fire blankets and burn kits, cold storage
+and food, exhausted enclosures and an exhaust dock, electrical safety, flammable and corrosive storage, working at
+height, grounding and bonding, the chemical hygiene plan and exposure monitoring.
+
+- **The video:** [round 17's long-form](https://www.youtube.com/watch?v=9H5qam-p6tA), **unlisted** (as round 16's; no
+  visibility was named), subscribers not notified: 1:32:41, 72 chapters, 1280 x 720 at 30 fps, narrated (83 lines, two
+  of them new). The safety chapter now ends with the batch: the walk round it (9:43), the layout from above and the
+  same floor in 3-D. The set-up movie, the docking clips, chapter 2 and the finale are this round's renders. The other
+  49 clips are round 16's, cut back out of its YouTube copy (`r15_recover.py` with round 16's video and commit,
+  through the CubXL Pi; all 54 frame counts matched). An earlier upload of this round,
+  [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE), is superseded: its set-up movie still had the Aconity's
+  gas panel 12 mm in its way, and its finale was round 16's.
+- **The index:** [`safety/README.md`](safety/README.md) links every topic. It has the de-duplication table, one combined
+  bill (one-time and yearly; what PR #318 already had, what is new) and one merged list of questions for EHS, a
+  fire-protection engineer and the fire marshal.
+- **One unit height.** 17 docs had copied PR #344's 10.5 m row, which is its 13-unit array's. They now use the model's
+  9.15 m Shuttles under 36 ft clear ([`safety/out/heights_recheck.md`](safety/out/heights_recheck.md)):
+  - the scissor lift class is unchanged;
+  - a unit's roof is 1.82 m under the roof steel;
+  - the exhaust's longest riser is 9 m (the powder fan 5.8 kPa, 1.7 kW).
+- **One registry, in the scene.** [`point_of_use_batch.py`](point_of_use_batch.py) extends `point_of_use.py`'s pattern:
+  - 74 props and 16 floor zones (15 taped, the machining cell's MiR route checked only), drawn in every whole-lab
+    scene;
+  - the racking bays opened for the two exits, the gallery's glazing and the electrical bay;
+  - the Shuttles' disconnects lowered to 1.3-1.76 m.
+  
+  Every row of the 17 placements files is a prop or is listed with why it isn't one (a room in PR #344's building, a
+  tray, inside a machine, a label, a programme). [`notes/safety.md`](notes/safety.md#the-safety-batch-on-the-floor-round-17-2026-12-01)
+  has the conflicts and what was settled.
+- **The checks** ([`out/safety_batch.json`](out/safety_batch.json)):
+  - every prop clears the machines, the MiR250s' docks, lanes, turning circles and target posts, the Class D units,
+    #452's units and the zones;
+  - no floor cell is cut off from the three doors, and the farthest walk to one is 16.5 m;
+  - each prop hung on a wall, a post or a machine is checked by its drawn footprint against the machines and the
+    openings' span (`hanging_check`);
+  - the six props within an arm's reach of a docked base are low or wall-mounted;
+  - the renders' own audits caught three faults of the first pass, all fixed: gas panels inside two machines, the
+    ground bars across the openings, no window in the bay's wall for the exhaust nose.
+- **#480's exhaust dock:** in `services.py`'s scenes (the fixed part at every exhausted slot and both bays, the nose
+  pulled back first, a port on every powered tray), and in the `tray_dock` model MuJoCo checks.
+  - MuJoCo found the nose running through its wall flange and the bonding strap through the side wall. Both are fixed.
+  - The dock now shows only the CombiTac's three earlier contacts.
+- **The figures:** [`out/safety_layout.png`](out/safety_layout.png), every safety item on one plan with each G1902's
+  10 s radius, and [`out/safety_top.png`](out/safety_top.png), the same floor in 3-D from above.
+- **Other PRs:** [`safety/handoffs.md`](safety/handoffs.md) has the exact text PR #344, #406, #410 and #331 need.
+
+![Every safety item on one plan](out/safety_layout.png)
+
+### Renders (round 17)
+
+At 1280 x 720 into `out/r17/` (git-ignored; `render_r17.py`), drawn at 15 fps, each checking its own frames as it
+rendered (collide.py's strict rules):
+
+| Clip | Length | Arm frames in collision | Moving-part frames | What |
+| --- | --- | --- | --- | --- |
+| `safety_batch` (new) | 67.6 s | 0 | 0 | a walk round the batch: exit W, the gas bank, the kits on a Class D post, the electrical bay, the chemical corner behind the hood, the people's door and the viewing bay, then the floor from above |
+| `setup_lab` | 137.7 s | 0 | 39 | round 16's 39, its own rigging: the batch adds none. (The render before had 45: 6 frames of the Aconity set down 12 mm into its new gas panel's post, moved 145 mm and rendered again) |
+| `vlm_hookups` | 39.7 s | 0 | 2 | the bay's exhaust nose: its lip seal squeezed 6 mm on the tray's port, by design |
+| `vlm_services` | 37.8 s | 0 | 2 | the same |
+| `alloy_atomize` (chapter 2) | 304.5 s | 76 | 0 | the held cup against its own cutaway copy (the same cup drawn twice), as in rounds 15 and 16; the lab's footage spliced in |
+| `timelapse` (the finale) | 87.5 s | not audited (as in round 16) | | the whole lab at speed, now with the batch on its floor |
+
+The renders' own audits caught four faults of this round's first passes, all fixed before the renders above:
+- #470's gas panels stood inside the glovebox and the Aconity.
+- The ground bars hung across the openings' span.
+- The bay's wall had no window for the exhaust nose.
+- The Aconity's gas panel post, once moved, stood 12 mm in the Aconity's way.
+
+![The walk](out/safety_batch.gif)
+
+### Running it (round 17)
+
+```
+python3 point_of_use_batch.py              # the checks -> out/safety_batch.json; `solve` finds a clear spot
+python3 point_of_use_batch.py plan         # out/safety_layout.png
+VLAB_ONLY_TRAYS= xvfb-run -a python3 point_of_use.py top && python3 point_of_use_batch.py top   # out/safety_top.png
+python3 interference.py tray_dock          # the coupling with #480's exhaust dock, in MuJoCo
+python3 render_r17.py queue safety_batch setup svc_hookups svc_services ch2 waste   # 720p into out/r17/, audited
+# round 16's long-form back as clips (YouTube refuses runners: through a lab Pi's SOCKS tunnel), then the rebuild
+R15_URL=https://www.youtube.com/watch?v=YWbplBXPC84 R15_COMMIT=c59d73ad R15_YT=/tmp/r16yt R15_OUT=r16 \
+    python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080    # then the same with `cut`
+LONGFORM_HD_DIR=r17,r16 LONGFORM_RECOVERED=r16 LONGFORM_R15_COMMIT=c59d73ad LONGFORM_AUDIT_TAG=round17 \
+    python3 longform.py                    # then `upload`
+```
+
+## Round 16: #371's check addressed: the waste on screen, the machining cell on the floor, the kept clips redrawn (2026-11-26)
+
+Sterling on #318 (2026-11-26): "address https://github.com/vertical-cloud-lab/byu-vcl/pull/371#issuecomment-7184403979
+in full and rerender and get on YouTube. Can be longer if needed. Careful with memory. Plan ahead so you'll take the
+full six hours." The check had found what round 15 really rendered: #371's waste station was in the 3-D lab but never
+on screen, about 10½ minutes of the long-form were clips kept from before the merges, the set-up GIF in the repo was
+round 14's, the machining cell had no place on the floor, and this README's table overstated where the merged PRs
+appear.
+
+**The video:** [The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 16)](https://www.youtube.com/watch?v=YWbplBXPC84), **unlisted** (no visibility was named, so as this PR's uploads are unless asked; round 15's stays public), 1:31:05, 69 chapters, 1280 x 720 at 30 fps, narrated (81 lines, 14.7 min, Kokoro; 7 of them new and heard back by faster-whisper). `out/longform.json` lists every part and its source.
+
+### Round 15's clips, recovered from its YouTube copy
+
+Round 15's renders were git-ignored (`out/r15/`) and went with its runner, and drawing all 89 minutes again would take
+this 4-core runner more than a day. So the long-form takes round 15's own frames back out of the video it uploaded:
+
+- **The source:** round 15's 720p stream as YouTube serves it (itag 232, H.264 at 30 fps, 438 MB), fetched through the
+  CubXL Pi's network over an SSH SOCKS tunnel (YouTube refuses runners), each segment capped at 750 kB/s.
+- **The cut:** each clip by frame, from round 15's own `out/longform.json`: frame *n* of the stream is at its start
+  time plus *n*/30 s, checked at the set-up clip's first frame (the card's last frame is *n* = 893, the clip's first
+  894). 53 clips, each its exact frame count, into `out/r15/` (`out/r15/recovered.json` lists them).
+- **The join:** `longform.py` takes a clip from `out/r16/` (this round's renders) first, then `out/r15/`, then
+  `out/mp4/`. A line of narration over a recovered clip is spoken where round 15 spoke it (`r15_offsets`, from round
+  15's `out/longform_narration.srt`), since the frames are the same.
+- **The cost:** one more generation of YouTube's compression on the recovered clips.
+
+### The check, item by item
+
+| The check found | Round 16 |
+| --- | --- |
+| #371's waste station is in the lab model but never on screen: every view of the hood was from behind | A new clip, [`waste_clip.py`](waste_clip.py): a MiR250 + UR12e brings a capped 1 L bottle of sieve-wash IPA in its spill tray to the fume hood, sets it in the intake tray under the raised sash and takes an empty back; the hood's solvent and acid cabinets drawn see-through with their contents; the powder point; where waste waits ([`notes/waste_clip.md`](notes/waste_clip.md)), and a person changing the Al-family vacuum's liner: sealed where it is, lifted out, set in its family's pail, lid set on, not crimped (117 s in all). Consolidating the bottles at the hood is still a caption. The set-up movie also turns to the hood from the aisle after the floor machines come in |
+| Nothing about waste handling is animated: the bottle trip, the powder waste at the atomizer cell (pails, *Solid Material* bucket, sand cans), the vacuum liners | The bottle trip, the powder point and a person changing a liner are in the waste clip. The powder point is on the lab floor ([`powder_point.py`](powder_point.py), `VLAB_POWDER_POINT`): #369's two 118EXPs on wall power at their station post, a grounded pail per alloy family for sealed liners (lids set on, not crimped), Risk Management's *Solid Material* bucket, a grounded can of dry sand for filters, the area sign, behind the safety PR's fire point (its front half took the old `VAC_STATION`) |
+| Waste person-time isn't booked in `upkeep.TASKS` | `waste`: weekly, a person, 1 h (notes/waste.md's estimate). People go from 31 to 32 h a week on average; the year's 309 fully tested alloys don't change |
+| The services, base-camera, safety, floor-cleaning and scale-up clips and seven fabrication clips are renders from before the merges | All re-rendered on the current lab (table below), the fabrication tour from all nine clips at 30 fps. The floor-clean scene now draws the powder point and the rePowder's fire point where the lab has them (its own station was #369's pre-#379 layout), and #369's night pass (`floor_pass.py`) is re-run on the round-16 floor: 52 spots, 40 studs, 86 min (was 53, 45, 88.7) |
+| `out/setup_lab.gif` is round 14's render | Remade from this round's set-up render (`r16_gifs.py`, which now makes the GIF and still of any clip rendered for the long-form) |
+| The machining cell has no place on the floor: its spot is unit 3's charger bay and its dock's post is on the 68SC-2's | South of the south row, front to the north, its MiR250 in down the row's west end and along a corridor behind the row; nothing that was on the floor moved; `setup_lab.py fit` clean ([`notes/lab_r16.md`](notes/lab_r16.md)) |
+| #369's 118EXP vacuums are not on the floor | At the powder point (above) |
+| #372: the *Atomized powder dosed for the CubXL* clip has the P20 making ten 20 µL transfers | The P300 puts the 200 µL in with one transfer, from its own rack, on its 40 mm lift (`r9_cubxl.powder_test_p300`) |
+| #374, #379: their own clips are renders from before the merge; the UR control box slides through a MiR's Class D unit in the set-up movie | Both clips re-rendered. The box now settles onto the MiR's top and the cabinet goes on round it; the first round-16 render's audit caught my first fix (the box lowered 600 mm, through where the arm will stand), so it settles only the last 40 mm |
+| #376, #377: names and colours need a decision | #377: you okayed blue for Al and orange for Cu on 2026-11-22, so the powder point's pails and vacuums carry them, always with words, and `charge.FUNNEL_LABEL` follows the code. Recolouring our blue "ours" fixtures to a neutral, which the scheme asks for, would mean re-rendering chapters 1-2, the turnaround and the floor cleaning, so it is left (below). #376: no decision since the names' second round, so they stay a proposal and no clip uses them |
+| The README's table says #369 and #379 are in "every lab scene" and #374 in "every clip" | Corrected in round 15's section |
+
+### Renders
+
+Each clip rendered this round at 1280 x 720 into `out/r16/` (`render_r16.py`, one or two whole-lab scenes at a time through `runner_guard.py`), each checking its own frames as it rendered (collide.py, round 11's strict rules):
+
+| Clip | Length | Drawn at | Frames checked | Arm in collision | Anything moving |
+| --- | --- | --- | --- | --- | --- |
+| set-up movie | 138 s | 15 fps | 1565 | 0 | 39 |
+| waste clip (new) | 117 s | 15 fps | 1399 | 0 | 0 |
+| 9:22, powder dosed for the CubXL | 109 s | 15 fps | 1425 | 0 | 0 |
+| storage to the bay: hookups, UPS | 40 s | 15 fps | 537 | 0 | 0 |
+| docks in every slot | 37 s | 15 fps | 369 | 0 | 0 |
+| cabling | 35 s | 15 fps | 327 | 0 | 0 |
+| the bay's cameras | 33 s | 15 fps | 358 | 0 | 0 |
+| three cameras on each MiR250 | 46 s | 15 fps | 529 | 0 | 0 |
+| safety | 55 s | 15 fps | 592 | 0 | 21 |
+| floor cleaning: unit 3 and a person | 33 s | 15 fps | 390 | 0 | 0 |
+| scaling up | 115 s | 15 fps | 1508 | 0 | 153 |
+| the finale | 88 s | 15 fps | - | - | - |
+| fabrication tour (nine clips) | 181 s | 30 fps | 3873 | 0 | 258 |
+| chapter 1, the charge (fresh frames) | 308 s | 15 fps | 3435 | 4 | 4 |
+| chapter 2, atomize (fresh frames, byte-identical) | 305 s | 15 fps | 3391 | 76 | 76 |
+| chapter 4, the powder checked (fresh frames) | 214 s | 15 fps | 2625 | 0 | 0 |
+| chapter 5, cut, heat treat, test (the cell now in view) | 386 s | 15 fps | 5249 | 2 | 3 |
+| chapter 7, characterize (fresh frames) | 247 s | 15 fps | 3198 | 0 | 0 |
+
+- **Arm frames left:** chapter 1's 4 (a fingertip on the left base camera's case) and chapter 5's 2 (the plate 3 mm into the depowdering box's rotor) are round 15's, unchanged; chapter 2's 76 are the checker artifact of the held cup against its own cutaway copy.
+- **Moving parts:** the set-up movie's 39 are rigging (machines set down over their drops, the MiR250 onto its charger, tray B's racks sliding in), down from round 15's 60 now that the control box no longer goes through the Class D unit; safety's 21 are each B570 sliding into its 811 bracket; the scale-up's 153 and the fabrication tour's 258 are the work itself (the saw, the deposition's glow, parts in the IPA and the UV, the laser in the bed).
+- **The first set-up render caught my first fix:** the control box lowered from 600 mm passed where the arm will stand (19 arm frames), so it settles the last 40 mm and the cabinet fades in round it; and the 9:22 clip was rendered twice, for a status label that read "P3000 µL".
+- **Chapters 1, 2, 4 and 7 were re-rendered with the time left,** so the long-form takes them fresh instead of from YouTube. Chapter 2 came out byte-identical to round 15's committed render (its floor, `alloy_atomize_floor`, never draws `setup_lab.Floor`'s stations); chapters 1, 4 and 7 stand on the full floor, so they differ from round 15's only where the powder point or the cell is in view. Chapter 5 is the one whose shots visibly changed (the cell behind the Instron). In all, 43 of the video's 91 minutes are this round's renders, 40 round 15's recovered frames, and the rest cards and stills.
+- `out/collisions/round16_table.png` is this video's table, clip by clip, and the checks chapter's last still.
+
+### Not done, or still open
+
+- **Clips round 16 didn't redraw are round 15's frames,** recovered from its video, so they don't show this round's
+  floor changes where their cameras would see them. Chapters 2 and 3 and the turnaround build their own floor
+  (`alloy_atomize_floor`, `atom_base`), which never drew the stations `setup_lab.Floor` adds (the waste station, unit
+  3, and now the powder point and the cell): chapter 2, re-rendered this round, came out byte-identical to round 15's.
+  Chapters 1, 4, 6 and 7 and the maintenance clip build on the full floor; their aisle cameras mostly look north
+  (notes/lab_r16.md). Chapter 5, which looks south past the Instrons towards the cell, is redrawn.
+- **#377's neutral for "ours":** the scheme also asks that our own printed and machined parts stop being drawn blue
+  (blue now means the Al family): `atom_brush`, `atom_ground`, `atom_nilfisk` (`OURS`) and `carousel` (teal). That is a
+  constant per file, but every clip with those parts would need re-rendering for the change to read consistently:
+  chapters 1 and 2, the turnaround, the floor cleaning and the 9:22 clip, about 40 minutes of video.
+- **#376's names** wait for your decision; no clip uses them.
+- **The machining cell's route isn't animated:** no clip drives a MiR250 down the row's west end to its dock, so the
+  docking there has no arm audit, and the cell has no utility drop drawn (notes/lab_r16.md).
+- **The day-shift beat at the hood** (a person moving the delivered bottles into the cabinets) is a caption; the liner change is animated. The pails moved to the corridor side for it (notes/waste_clip.md).
+- **The ICP-MS station** still has no spot on the floor (notes/lab_r15.md).
+- **On YouTube:** the round-16 video is unlisted (no visibility was named). Round 15's public video stays up; the
+  upload token can't change either, so making round 16 public and round 15 unlisted is a click each in YouTube Studio,
+  or a `@claude-youtube` run.
+
+## Round 15: everything brought together, one lab in every clip, re-rendered at 720p (2026-11-23)
+
+Sterling on #318 (2026-11-23): "pull in the latest results from all the other relevant PRs (use gh api to retrieve
+latest comments as well) and re-render everything in a self-consistent and cohesive way. Fix collisions, nonsensical
+parts, etc. You might have to render multiple times because of that. In a final pass, render at a higher res (max fps
+for 720p) and upload to YouTube (notify subscribers this time)."
+
+**The video:** [The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 15)](https://www.youtube.com/watch?v=79FL6mTFSsI), **public, subscribers notified**, 1:28:55, 67 chapters, 1280 x 720 at 30 fps, narrated (75 lines, 13.6 min, Kokoro). `out/longform.json` lists every part and its source; round 13's unlisted video ([ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190)) and round 12's public one ([G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI)) are superseded.
+
+### What was pulled in
+
+Merged into this branch, with each PR's latest comments read first (`gh api`). Corrected in round 16 after
+[#371's check](https://github.com/vertical-cloud-lab/byu-vcl/pull/371#issuecomment-7184403979): this table first said
+"every lab scene" and "every clip", which held only for the clips drawn in round 15, not for the ten and a half
+minutes it kept from earlier renders (the four services clips, base cameras, safety, floor cleaning, scale-up and
+seven of the nine fabrication clips). Round 16 re-renders those (below).
+
+| PR | What it adds | In the video |
+| --- | --- | --- |
+| #379 | Class D extinguishers (Amerex B570, 811 bracket, 680R, Super D pails) at every powder station and on every MiR250; the building's ABC units, eyewash/showers, O2 monitors | every lab scene **drawn in round 15** (not the clips it kept, below); a *Safety* chapter, whose clip was #379's own render from before the merge |
+| #377 | colour coding: blue for Al, orange for Cu, everything else by standard; a priced BoM | a still in the stations chapter; no clip uses the code |
+| #376 | equipment names: stones for stations, mountains for the Shuttles (`timp`, `nebo`) | a still in the stations chapter; no clip uses the names |
+| #374 | three cameras on each MiR250: a 1.8 m mast and two end posts | on every MiR250 in every clip **drawn in round 15**; its own clip in services, #374's render from before the merge |
+| #373 | machining the cups and plugs: a Haas ST-10 cell, IPA wash, vacuum dryer, a SimPy model | its clip and the simulation in chapter 1; not on the lab floor |
+| #372 | the CubXL's pipettes: a P300 on its own lift beside the P20; evaporation and sulfide loss | the CubXL clip, a still; the 9:22 clip still filled with ten P20 transfers |
+| #371 | waste streams, BYU's pickups, a waste station | the station under the fume hood in the lab model, but no camera shows the hood's front (every view of it is from behind); two stills |
+| #370 | security cameras instead of the Pi units (research) | a still in services |
+| #369 | floor cleaning: a third MiR250 with an explosion-proof vacuum | unit 3 on its own charger in every lab scene **drawn in round 15**; its two clips, #369's renders from before the merge; the 118EXP vacuums not on the floor |
+
+Not merged: #320, #321, #328 and #332 are 400-800 commits behind this branch, and the long-form already shows their
+figures at pinned commits; #331 is vendor documents; #329 the org GIF. **powder-doser #185** has moved from the v5
+carousel these clips use (353dae7) to v10 (c72c5bc, 2026-11-19: the station inside the loop, the beaker's rim 18 mm
+under the exit; powder-doser keeps v7 as its main version). Its own CAD render of v10's drop is in chapter 1
+(`out/mp4/ext/`, credited); re-modelling chapter 1's station on v10 is open.
+
+### One lab in every clip
+
+- **Every whole-lab clip builds on `setup_lab.build`.** Chapter 1 did not: it was still staged in round 2's
+  one-Shuttle lab with trays A-C (`animate.Lab`). It now stands in the shared lab like chapters 2-7, with unit 0
+  docked where round 2's was, so its poses at tray B hold ([`notes/alloy_charge.md`](notes/alloy_charge.md)).
+- **On the floor:** the waste station on the ducted fume hood's base (#371) and floor-cleaning unit 3 parked on a
+  third charger (#369), each behind a flag (`VLAB_WASTE`, `VLAB_UNIT3`); the safety PR's Class D units, ordinary
+  extinguishers, eyewash/showers and O2 monitors (#379). The rePowder's dock now reads the sieving cell's target post:
+  its own stood where MiR250 1 parks for the latch since round 14 ([`notes/lab_r15.md`](notes/lab_r15.md)).
+- **Not on the floor plan yet:** the ICP-MS station (round 14's spot at the south row's east end is the Meltio cell's
+  clear strip and the wire EDM's only pivot spot) and the cups' machining cell (its spot is unit 3's charger bay).
+  Their clips show them on their own, and the cards say so; `notes/lab_r15.md` has a proposal for each.
+- **On every MiR250:** its Class D unit and #364's three cameras. Chapters 2 and 6 had opted out of the cameras; both
+  are re-planned with them aboard ([`notes/alloy_atomize.md`](notes/alloy_atomize.md),
+  [`notes/alloy_prep.md`](notes/alloy_prep.md)), and so are the moves in chapter 1, the turnaround clips and the
+  ICP-MS clip that touched them.
+- **Tray A without concentrated acid** (Sterling, 2026-11-20: "it would be very risky to try to put high-hazard
+  chemicals on a tray"): the OT-2 makes only the CubXL's sulfide stock; the CubXL's 20 µL of 1 M HNO3 per tube, from
+  a capped vial, is the only acid on the tray; the ICP-MS station takes the CubXL's own rack of 0.5 mL tubes and
+  dilutes them in its hood ([`notes/cubxl_corrosion.md`](notes/cubxl_corrosion.md), [`notes/icpms.md`](notes/icpms.md)).
+- **The turnaround's MiR250s off the rePowder's vacuum pump:** MiR250 2 stood on 215 x 215 mm of the pump for both
+  crucible clips, and the container clip parked one unit's corner in it and the other's end over the base rail
+  ([`notes/atom_crucible.md`](notes/atom_crucible.md)). The floor's ground plates follow the clips' parking spots.
+- **What the clips say:** a sweep of every caption, label, title and card against the lab as it is now. Stale text
+  was fixed in 19 files: the room above a tray (856.5 mm, not 727.5), the bay's two ceiling cameras, the stream
+  camera's real pan and tilt limits, chapter 1's 172.3 g run carried into chapters 2 and 3 and the scale-up, six
+  bars in chapter 5, Al-10Si in chapter 4's XRD and XRF, the 1,506-jar store, powered trays in the services clips,
+  the fume hood no longer sending ICP-MS out, UR12e and the in-house ICP-MS in the upkeep, security-camera and waste
+  figures. The turnaround clips no longer show module names, and their step counters run in order. The coupling's
+  and the services clips' letting-go order now agree (contactor, then valves).
+- **Dropped:** the vacuum press's separate close-up (it set the plug at the press, drew one powder layer and no
+  cleaning; chapter 1 shows the press's whole cycle).
+
+### The final pass: 1280 x 720, drawn at up to 30 fps
+
+- **1280 x 720, encoded at 30 fps.** Each clip is drawn at:
+  - **30 fps:** the 13 instrument clips, the OT-2 and CubXL clips, the coupling close-up, the route diagrams, and
+    the two fabrication clips whose captions changed (the SnowPod, the Meltio M450);
+  - **20 fps:** the BN clip; **15 fps:** the other seven turnaround clips, all seven chapters, the set-up movie, the
+    9:22 clip, the ICP-MS station, the machining cell, the maintenance clip and the finale.
+- **Why not 30 for the chapters:** a whole-lab frame at 720p costs about 0.5-0.7 CPU-s with its inline audit, and
+  only two whole-lab scenes fit in the runner's 16 GB at once (the set-up movie peaked at 6.7 GB, the 9:22 clip at
+  7.7 GB; the watchdog stopped one render that pushed memory to 547 MB). At 30 fps the 3-D chapters alone would have
+  needed about seven hours of the 4-core runner. `render_r15.py` queued everything longest-first at `runner_guard`'s
+  new `--low` priority, so the helpers' fix audits always went first.
+- **Kept from earlier renders** (no CPU left for them beside the whole-lab renders), scaled to 720p:
+  - the four services clips (round 14 A's 1080p at 12 fps);
+  - the safety clip (#379's 1080p at 15 fps), the base-camera clip (#374's 1080p at 10 fps), and the floor-cleaning
+    clip (#369's 720p at 10 fps);
+  - the scale-up (round 12's 720p at 6 fps);
+  - seven of the nine fabrication clips (round 13's 720p at 15 fps).
+
+  These predate this round's floor (unit 3, the waste station, the MiR250s' cameras and extinguishers) and the
+  caption fixes in them.
+
+### Collisions, each clip's own audit
+
+Every clip drawn this round checked its own frames as it rendered (round 11's strict rules: an arm, its gripper or
+what it holds may touch where it takes or sets a part only up to 1.5 mm deep; everything else that moves is checked
+too), at the rate it is drawn. Four clips were audited by their helpers on the final code instead (chapter 6 at 10 fps,
+the crucible and container clips at 10, the ICP-MS at 15), then drawn without a second audit. Frames with something
+in collision, of the frames checked:
+
+| Clip | fps | Checked | Arm | Anything moving | What is left |
+| --- | --- | --- | --- | --- | --- |
+| Ch. 1, the charge (restaged) | 15 | 3,435 | 4 | 4 | a fingertip 12 mm into the left base camera's case, setting a cup in the carrier |
+| Ch. 2, atomize | 15 | 3,391 | 76 | 76 | the held cup against its own cutaway copy (the same cup drawn whole and halved), not a contact |
+| Ch. 3, sieve and print | 15 | 3,410 | 0 | 0 | rendered twice: the first pass had 27 frames of the forearm in its own MiR250's Class D hose while taking the container; the moves were re-picked with `alloy_atomize.path_branch` |
+| Ch. 4, the powder checked | 15 | 2,625 | 0 | 0 | |
+| Ch. 5, depowder, cut, test | 15 | 5,249 | 2 | 3 | the plate 3 mm into the depowdering rotor; a bar 6 mm into its trough |
+| Ch. 6, sample prep | 15 | 3,565 | 0 | 2 | the work itself (the holder into the alumina) |
+| Ch. 7, characterize | 15 | 3,198 | 0 | 0 | |
+| The set-up movie | 15 | 1,418 | 0 | 60 | rigging: floor machines set down over their drops, the MiR onto its charger, and the UR control box going into its cabinet through the Class D unit now hung on that side (new) |
+| The 9:22 clip | 15 | 1,440 | 0 | 0 | |
+| ICP-MS station | 15 | 1,332 | 0 | 0 | |
+| Machining cell | 15 | 2,169 | 0 | 0 | |
+| Maintenance | 15 | 1,513 | 0 | 0 | |
+| The eight turnaround clips | 15-20 | 10-15 fps each | 0 | 0 | |
+| CubXL / OT-2 | 30 | 2,874 / 702 | 0 | 28 / 3 | a nozzle seated in a tip at pick-up (tips drawn solid) |
+| Coupling close-up | 30 | 1,455 | 0 | 0 | |
+| Instrument clips | 30 | | 0 | 0-108 | their own effects and work: airflow arrows, the powder stream, the DED's melt pool, the HIP drawn through a tray |
+
+`out/collisions/round15_table.png` (the checks chapter's last still) and `out/collisions/round15_summary.json` have
+every clip.
+
+### Still open after round 15
+
+- **Re-render on this round's lab** the clips kept from earlier renders: the four services clips, the safety,
+  base-camera, floor-cleaning and scale-up clips, and seven of the nine fabrication clips:
+  `python3 render_r15.py queue svc_services svc_hookups svc_baycam svc_cabling safety basecams_vlm basecams_atom
+  floorclean scaleup f_metalone f_mprint f_form4 f_form_wash f_form_cure f_stencil f_lumenpnp`, then
+  `VIZ3D_HD=1 VIZ3D_HD_DIR=r15 python3 base_cameras.py join` and `python3 render_r15.py fabjoin`. Whole-lab scenes
+  need 6-7.7 GB each, so run at most two at once.
+- **The floor plan:** a place for the ICP-MS station and one for the machining cell (`notes/lab_r15.md` proposes the
+  north row's west end with a 200 mm setback, or a room of its own, for the ICP-MS).
+- **The doser:** chapter 1's station is still powder-doser's v5 with our dose post and draft shield; v10 (#185) puts
+  the beaker 18 mm under the exit with no post.
+- **Chapter 2's container** still comes off by its valve's lever, a stand-in for the turnaround's fork and clamp.
+- **The set-up movie:** the UR control box slides into its cabinet through the Class D unit; #379 moved the cabinet's
+  door to the front end, but the movie still slides the box in from the side.
+- **The 9:22 clip** still has the CubXL's P20 make ten 20 µL transfers where #372's P300 would make one.
+- **Drawing faults found and not fixed:** the 0.5 mL tubes are drawn almost closed at the rim (`r9_cubxl.py`,
+  `instruments_lab.py`); `maintenance_access.png` still says UR10e (`maintenance.py` no longer runs against
+  `services.py`'s constants).
+- **YouTube:** rounds 7-13's long-forms are superseded; round 12's is public. A `@claude-youtube` run can remove or
+  unlist them.
+
+### Running it (round 15)
+
+```bash
+python3 runner_guard.py watch &                          # memory log and watchdog
+python3 render_r15.py list                               # every 3-D clip of the long-form: script, fps, memory
+python3 render_r15.py queue ch1 ch2 ...                  # each through runner_guard --low (helpers' audits go first)
+python3 render_r15.py check                              # out/r15/: frames, fps, each clip's audit
+python3 render_r15.py collect; python3 render_r15.py fabjoin
+VIZ3D_HD=1 VIZ3D_HD_DIR=r15 python3 base_cameras.py join
+python3 longform.py audit; python3 longform.py           # 1280 x 720 at 30 fps from out/r15/ (the defaults)
+python3 longform.py upload                               # public, subscribers notified (LONGFORM_NOTIFY)
+```
+
+## Safety assets: Class D extinguishers at the powder stations and on every MiR250 (2026-11-20)
+
+Sterling, PR #318: "create a new PR focused on assets for safety. Class D fire extinguishers at each station, etc.
+Focused primarily on faithful reconstruction / asset creation. Noting that we might even want to have a class D fire
+extinguisher mounted at all times to the MiR250 and available for use". The code is [`safety.py`](safety.py) and
+[`safety_render.py`](safety_render.py); the write-up, with every source, is [`notes/safety.md`](notes/safety.md).
+
+![The assets](out/safety_assets.png)
+
+- **Amerex B570** (the lab's own unit, DAL #126): 30 lb Super D, built part by part from Amerex's datasheet and its
+  render, and checked against that render: **89 %** front-silhouette overlap
+  ([`out/safety_b570_vs_amerex.png`](out/safety_b570_vs_amerex.png)). The datasheet's 35 in includes the hose's coil;
+  the squeeze lever is at 27 in.
+- **Amerex 811** heavy-duty vehicle bracket (Buckeye 700229: 30 lb Class D, 7.5-8.5 in cylinders), the B570's own
+  wall hook, an **Amerex 680R** (150 lb wheeled, argon-regulated), **Super D** 50 lb pails with a scoop, CLASS D signs
+  at 60 and 80 in on a floor post, a 20 x 36 in keep-clear area taped in front.
+- **Where:** a B570 at the glovebox, the rePowder (with a 680R and a pail: its fire point), between the two Shuttles,
+  between Shuttle 2 and the Aconity MIDI (with a pail), packaging, the DED and the EOS (with a 680R), each placed by a
+  search clear of machines, docks, lanes, turning circles, target posts, the aisle, the Shuttles' fronts and chapter
+  5's depowdering box. Every
+  powder station is within **4.0 m** walk of one (NFPA 10: 75 ft, 22.9 m; the lab's vacuum SOP: ideally 25 ft).
+  On the posts the units meet NFPA 10's heights (lever 826 mm, hose 1044 mm, bottom 140 mm).
+  The sieving cell has no room for one of its own: its docked MiR's unit and two others 4.0 m away cover it.
+- **On every MiR250:** a B570 in an 811 on the cabinet's **aisle side**, its hose stowed low. On the cabinet's back
+  end it grew the MiR's turning circle from 494 to 619 mm and six docks lost their pivot spot; on the side the circle
+  grows 5 mm, to 499, and every dock is as before. With its hose in the coil Amerex draws, the arm's wrists went
+  through the coil in chapter 5 and the plate swap. Payload 234.5 of 250 kg (247 holding a full 12.5 kg). The UR
+  control box's door moves to the cabinet's front end, and chapter 5's plate pocket on the cabinet moves 60 mm towards
+  the arm, the arm lifting straight off it.
+- **In every lab scene from now on:** the fixed units go into `setup_lab.build` (with the utilities) and the MiR's
+  into `props.mir250`, so the chapters pick them up when next rendered (`VLAB_CLASS_D=0`, `VLAB_MIR_CLASS_D=0` leave
+  them out).
+
+| The floor | A MiR250 with its unit |
+| --- | --- |
+| ![](out/safety_plan.png) | ![](out/safety_mir.png) |
+
+![In the lab](out/safety_lab.png)
+
+The arms against the MiR's unit (`ARM_AUDIT=1`, strict rules, 4 fps; the same clip without the unit for comparison):
+
+| Clip | With the unit on both MiR250s | Without it |
+| --- | --- | --- |
+| Chapter 1, the charge | **0** of 1,129 frames | 0 (round 14) |
+| Chapter 2, atomize (two arms) | **0** of 846 | 0 (round 14) |
+| The plate swap (`atom_plate`) | **0** of 569 (3 with the hose in its coil) | 0 of 569 |
+| BN coating (`atom_bn`) | **0** of 582 | 0 (round 14) |
+| Chapter 5, cut, heat-treat, test | **0** of 1,411 (14 with the hose in its coil and the plate's pocket where it was) | 0 of 1,411 |
+
+Clip: `out/hd/safety.mp4` (1080p, 15 fps), `out/mp4/safety.mp4`, `out/safety.gif`. BoM: about $34,500
+(`out/safety.json`), two thirds of it the two 680Rs.
+
+### The other safety assets: ordinary extinguishers, showers, O2 monitors (2026-11-22)
+
+Sterling, PR #379, of what the PR hadn't modelled (the building's ordinary extinguishers, kept apart and signed
+differently; an eyewash and shower at the ICP-MS hood and the fume hood; O2 monitors where argon and nitrogen are used):
+"Do these." The code is [`safety_other.py`](safety_other.py) and [`safety_other_render.py`](safety_other_render.py);
+the write-up is in [`notes/safety.md`](notes/safety.md#the-other-safety-assets-ordinary-extinguishers-showers-o2-monitors).
+
+![The other safety assets](out/safety_other_assets.png)
+
+- **The building's ordinary extinguishers:** three Amerex **B456** (10 lb ABC, 4-A:80-B:C; Amerex's catalogue) on the
+  racking's uprights, where a warehouse keeps them, under a red FIRE EXTINGUISHER sign and an ABC / NOT FOR METAL FIRES
+  placard. **Kept apart:** 4.3 m or more from every Class D unit, and at every powder station a Class D unit is nearer
+  by 3 m or more. **Signed differently:** red, an arrow and A B C in their own shapes, on the blue racking; the Class D
+  units are white and yellow-starred on red posts at the stations. NFPA 10: the farthest walk 19.0 m of 75 ft (22.9 m);
+  the hoods 9.8 m and 0.9 m of 50 ft.
+- **A Guardian G1902 shower and eyewash** (its spec sheet: head 84 in up and 24 in out, eyewash 37.5 in, triangle
+  handle 65.5 in) at the fume hood (1.2 m, on the side away from the DED's powder) and at the ICP-MS hood (0.95 m, at
+  notes/icpms.md's suggested spot; it goes in with the station). ANSI Z358.1: within 10 s and immediately adjacent,
+  the heights, the spray's 16 in clear. Tempered water from a thermostatic mixing valve, and (ours) a floor drain.
+- **PureAire 99028 O2 monitors** (alarms at 19.5 and 18.0 %, a horn and strobe, a CAUTION sign) at every argon user
+  and store (the cylinder manifold, the glovebox, the rePowder, the Aconity, the DED, the EOS, the ICP-MS's dewar), the
+  sensor 12 in up because argon sinks; and one at 5 ft for the N2 generator, on Shuttle 1's side.
+- Every spot is checked like the Class D units' (every dock, lane, turning circle, target post, the aisle, each
+  other): all thirteen clear. They go into `setup_lab.build` (`VLAB_SAFETY_OTHER=0` leaves them out). About $26,100
+  before the plumbing; the arm audits weren't re-run.
+
+| The floor | In the lab |
+| --- | --- |
+| ![](out/safety_other_plan.png) | ![](out/safety_other_lab.png) |
+
+### Point-of-use safety and PPE: how many, where, what they cost (#452)
+
+Sterling (#452, 2026-12-01): "I don't think the design has eyewash stations, safety showers, etc. in the right places,
+and I'm not sure how many we'd need." [`notes/point_of_use.md`](notes/point_of_use.md) re-checks the emergency water on
+the round-16 floor ([`point_of_use.py`](point_of_use.py)).
+- **What was wrong:** the hood's G1902 already reached every work point within ANSI's 10 s (12.4 m at most). But it was
+  the only unit on the floor, and seven of the fourteen work points reached it only by crossing the MiR250s' aisle.
+- **What's added:**
+  - a third G1902 at the west end, and the east one built in any case;
+  - two hand-wash sinks with Guardian drench hoses (No. 18);
+  - an eyewash-bottle station between the Shuttles;
+  - the PPE boards, and ESD coat stands with tacky mats at four powder boundaries (No. 32);
+  - spill kits, dry-sand bins, first aid, an AED, five e-stops on one network, a crossing.
+- **The bill and the note for #344:** about $68,000 new, with a vendor link for each row, and a note for PR #344's
+  `needs.md` (tempered water, three floor drains). `VLAB_POINT_OF_USE=0` leaves the props out.
+
+![The lab from above with ANSI's radii](out/point_of_use_top.png)
+
+## Round 14 (A): the lab, the VLM and its services (2026-11-20)
+
+Sterling's notes on round 12's video, handed to run A of four (the lab, the VLM and its services; B, C and D took the
+charge chapter, the atomizer and the narration). Each point below links its notes.
+
+- **The tray plan (2:50) showed modules overlapping the UPSs; `fit` passed.**
+  - **The drawing:** every part was drawn as its bounding box, the dock plate and the tray's lines as one box over the
+    UPS.
+  - **The check:** a pair failed only if its boxes overlapped *and* its solids touched.
+  - **Now:** the plan draws each part's own footprint, and `fit` fails two things closer than 10 mm, solid to solid
+    (5 mm to the lines).
+  - **Two real tight spots, fixed:** tray K's VHX (7 mm from its UPS) and tray L's zwickiLine (3 mm).
+  - [notes/tray_plan.md](notes/tray_plan.md).
+- **The OT-2 has its deck** in every lab scene (`ot2_deck.py`): tips, the tube block, the deep-well plate and the
+  reservoir, as its own clip sets them out.
+- **Voltages per machine,** with sources ([notes/voltage.md](notes/voltage.md), `out/voltage.json`).
+  - Not all 120 V. On the trays, the furnace needs 208 V (across L1-L2) and the PX500 is sold only as 230 V, both on
+    tray F. Nothing on a tray is three-phase.
+  - Tray D's GXT5LI-3000 takes 24 A on one leg, the 30 A breaker's continuous limit. Two smaller units on opposite
+    legs, or one 3 kVA unit fed at 208 V, would split it.
+  - Five machines draw 12-15 A at 120 V and want their own branch.
+- **The rail at 5:56** was the cabling clip, still on round 3's one-Shuttle line. It is rebuilt on the two-Shuttle
+  floor, mobile manipulators only.
+- **The bay has a roof,** with two cameras hung from it (middle back and middle front) in place of round 13's 2020
+  bar. The bay-camera clip shows each one's Wide, not a Wide and an HQ.
+  - The front camera sees none of the room; the back one's picture wants a privacy mask.
+  - [notes/services.md](notes/services.md).
+- **An AirGradient ONE on every powered tray** (on its UPS) **and at every floor station** (on its junction box):
+  `airgradient.py`, [notes/airgradient.md](notes/airgradient.md).
+- **The Shuttles are 9150 mm, 30 ft** ([notes/kardex_height.md](notes/kardex_height.md)): on Kardex's grid; its
+  published range is 2550-30050 mm.
+  - Every tray keeps its slot, and three more stores go in, which takes the powder store to 1506 jars.
+  - 21.4 m of slots is left free: enough for the three-each plan without a third Shuttle.
+  - The cable trays and argon run round the Shuttles' backs, under a 36 ft roof with high-bay lights.
+- **A vacuum line through the CombiTac coupling** (`coupling.py`, [notes/coupling.md](notes/coupling.md), "Vacuum").
+  - **The module:** Stäubli's open-flow UCT08/10 pair, 8 mm, the largest bore it makes, in the fluid frame.
+  - **The rating:** Stäubli rates its couplings to only 14 mbar absolute. That is enough for tray K's antechamber, but
+    not for tray B's die (under 1 mbar) without a leak test.
+  - **Where:** the socket on trays B, K and M, a blind carrier on the others, the plug on the bay's dock and theirs.
+  - **The pump:** a Pfeiffer HiScroll 12 per Shuttle, kept at base pressure behind the docks' isolation valves; a
+    turbo, where one is needed, goes at the tray.
+  - The close-up is re-rendered.
+- **The tray's lines, its mains and the UPS's cord, re-routed.** They ran through the tray's distribution box and
+  across each other, a round-12 fault (notes/services.md).
+- **What this adds, counted from the model** (`out/round14_a_bom.json`):
+  - 23 AirGradient ONEs (12 trays, 11 stations), USD 230 each;
+  - four bay camera units, two per bay;
+  - the vacuum modules: sockets on 3 trays, plugs on 5 docks, blind carriers on 9 trays;
+  - two HiScroll 12 pumps, USD 8.3-9k each;
+  - 20 high-bay lights.
+
+  The priced part comes to about USD 22,600. The rest is for #331's quote list
+  ([`procurement/infrastructure.md`](procurement/infrastructure.md)).
+
+**Rendered at 1080p this run,** each checking its own frames:
+
+| Clip | Length, fps | Arm frames in collision | Moving parts | Round 13 |
+|---|---|---|---|---|
+| `setup_lab` | 122 s, 10 | 0 of 948 | 45 | 0 / 35 |
+| `vlm_services` | 37 s, 12 | 0 of 295 | 0 | 0 / 10 |
+| `vlm_hookups` | 39 s, 12 | 0 of 428 | 0 | not kept |
+| `bay_camera` | 33 s, 12 | 0 of 285 | 0 | 2 / 0 |
+| `vlm_cabling` | 35 s, 12 | 0 of 262 | 0 | (the old line) |
+| `vlm_coupling` | 77 s, 15 | 0 of 728 | 0 | 0 |
+
+- **The set-up movie's 45 frames** are rigging moves: machines set down past their own drops, junction boxes and
+  target posts, the MiR onto its charger plate, the UR control box into its cabinet. They are round 13's 35 plus the
+  rePowder past a target post.
+- **The 1080p files** are in `out/hd/`.
+- **Figures:**
+  - [`out/bay_camera_views.png`](out/bay_camera_views.png): what each bay camera sees;
+  - [`out/airgradient_mounts.png`](out/airgradient_mounts.png): the AirGradient on a tray's UPS and on a station's
+    junction box.
+
+Running it (round 14, A; renders at 1080p with their own audits, two heavy jobs at a time through `runner_guard.py`):
+
+```bash
+python3 setup_lab.py fit                   # every tray solid to solid (10 mm), the 30 ft columns -> out/tray_plan.{png,json}
+python3 ot2_deck.py; python3 airgradient.py   # the OT-2's deck; the AirGradient on each tray's UPS
+python3 services.py json                   # both bay cameras' views and arm clearances, the heat, out/cabling.json
+H="VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=12"
+python3 runner_guard.py slot --mem 5000 --label baycam -- env $H xvfb-run -a python3 services.py baycam
+python3 runner_guard.py slot --mem 6500 --label cabling -- env $H xvfb-run -a python3 services.py cabling
+python3 runner_guard.py slot --mem 5000 --label services -- env $H xvfb-run -a python3 services.py services hookups
+python3 runner_guard.py slot --mem 7000 --label setup -- env VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 \
+    VIZ3D_AUDIT=1 VIZ3D_FPS=10 xvfb-run -a python3 setup_lab.py
+```
+
+Each 1080p render is in `out/hd/` and `out/clean/` (committed, as run C does, so the next long-form needn't render
+it again); `out/mp4/` keeps a 720p copy, with the GIF and the still made from it.
+
+## Round 14 (B): the doser's fall cut to 45 mm, a nest that holds the vessel, the die cleaned, every cup weighed again (2026-11-20)
+
+Sterling's notes on round 12's public video (PR #318, 2026-11-20 ~18:00 UTC), the charge chapter and the doser:
+
+- **"The dose is still going from way too high up ... a custom breeze break that extends higher up."** What limits it is
+  v5's electronics carriage, which parks right over the stream's axis, not the balance. Turning the balance round
+  would put its rear housing through v5's front hatch and free nothing over the pan. Measured on v5's meshes in every
+  state of the carriage ([`doser_shield.py`](doser_shield.py), [`out/doser_shield.json`](out/doser_shield.json)):
+  - **The station (ours, v5 unchanged).** A carbon-fibre dose post on the pan rises through a roof plate in the
+    HR-202i's top-door rails. A vessel stands on it only while a module is docked and tilted. Round it is a clear draft
+    shield, up to 405 mm, notched for the carriage, with a sliding door for the shuttle.
+  - **The fall: 153.4 → 45.4 mm into a charge cup, 155.9 → 49.9 mm into the vial.** None of it is now in the open; in
+    rounds 9-13, 124 mm of it was. A Stokes estimate of drift in a 0.1 m/s draft gives about 8× less.
+  - **Clearances:** every part of ours is at least 8.2 mm from every v5 part in every state.
+  - Details: [`notes/multidoser.md`](notes/multidoser.md#round-14-a-dose-post-a-nest-that-holds-the-vessel-our-draft-shield-pr-318-2026-11-20).
+
+  ![](out/doser_shield_section.png)
+- **"On the pedestal, it still looks relatively unsecure" (9:54).** The post's nest has a 4 mm ring round the vessel's
+  foot, 0.25 mm a side with a lead-in, and grooves the fork's narrower tines drop into. There is one nest for the cup
+  and one for the vial.
+- **The die and punch cleaned between presses.**
+  - After every press, the punch goes back through a brush-and-vacuum cup in its rest, and a bore wand brushes and
+    vacuums the die's bore (`alloy_press.Cleaner`).
+  - At a change of run, an IPA swab as well (not animated).
+  - The target: carry-over of at most 10 ppm of the next charge, 0.43 mg in an Al cup and 1.46 mg in a Cu cup, shown by
+    validation swabs and ICP-MS
+    ([`notes/vacuum_press.md`](notes/vacuum_press.md#round-14-cleaning-the-die-and-the-punch-between-presses-pr-318-2026-11-20)).
+- **Each cup weighed again after the press fit.** It goes back to the HR-202i and is read against its weight before
+  pressing plus its plug's (±1.0 mg), recorded in the clip's JSON.
+- **Re-rendered at 1080p, each checking its own frames** (`VIZ3D_AUDIT=1`, round 11's strict rules):
+
+  | Clip | Length | Frames in collision (arm; movers; all) | Round 13 | Files |
+  |---|---|---|---|---|
+  | Chapter 1, `alloy_charge.py` | 5:10 (3,723 frames) | **0 of 2,732**; 0; 0 | 0 of 2,147 | [1080p](out/hd/alloy_charge.mp4), [720p](out/mp4/alloy_charge.mp4), [GIF](out/alloy_charge.gif), [audit](out/collisions/alloy_charge.json) |
+  | 9:22, `animate.py workflow` | 1:48 (1,300 frames) | **0 of 1,144**; 0; 0 | 5 (the vial in Ben's holder) | [1080p](out/hd/vlm_workflow.mp4), [720p](out/mp4/vlm_workflow.mp4), [GIF](out/vlm_workflow.gif), [audit](out/collisions/vlm_workflow.json) |
+  | Maintenance, `upkeep_clip.py` (10 fps; its balance check moved to the new station) | 2:07 (1,271 frames) | **0 of 1,016**; 1 (part 3: the person's glove 3 mm into the iMicro's panel); 1 | 0 | [1080p](out/hd/upkeep_clip.mp4), [720p](out/mp4/upkeep_clip.mp4), [GIF](out/upkeep_clip.gif), [audit](out/collisions/upkeep_clip.json) |
+
+  The 9:22 clip is drawn in the whole lab as run A left it at `51a72c1` (the 9150 mm Shuttles, trays A-S, the bay's
+  roof, the coupling's vacuum line), its opening and closing views `setup_lab.ORBIT`'s last as A moved it.
+  The 9:22 clip's last frames in collision were the vial going into Ben's tight-fit 9-vial holder on the CubXL (round
+  11: "a grip by design"). That seat is now drawn with its PETG lips flexed open: the holder is clipped to the vial's
+  own cylinder, 1 mm round it, at that seat only.
+
+  ![](out/round14_doser_sheet.png)
+
+### Running it (round 14, B)
+
+```bash
+python3 doser_shield.py; python3 doser_shield.py figure        # the room over the pan, the checks, the section
+ARM_AUDIT=1 VIZ3D_FPS=4 xvfb-run -a python3 alloy_charge.py    # a quick audit (about 6 min); then the render:
+FFMPEG_THREADS=2 VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=12 xvfb-run -a python3 alloy_charge.py
+FFMPEG_THREADS=2 VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=12 xvfb-run -a python3 animate.py workflow
+```
+
+### Still open (B)
+
+- **Nothing here is measured.** The post, nest, roof plate, shield, fork, brush cup and wand are our designs, not built.
+  Whether the HR-202i's glass top door lifts out of its rails for a plate of ours is to check on the balance (or the
+  GH-202 that replaces it). The stream's own spread over 45 mm of still air is still powder-doser's T8b.
+- **The die's cleaning is a plan to validate**, with swabs and ICP-MS at the run changes. The IPA swab at a change of
+  run is not animated.
+- **The maintenance clip's balance check is on the new station too** (`upkeep_clip.py`): the 100 g check weight goes
+  onto the vial's nest with the carriage docked and no module tilted, at 0 arm and 0 mover frames in collision (4 fps
+  audit of the whole clip). The people check there still finds the person's glove 3 mm into the extraction table's
+  frame for one frame in part 3, which this run didn't touch.
+- **For the next long-form** (run D's narration, `longform.py`): chapter 1's still "Can the cup come closer to the
+  exit?" (`doser_raise_section.png`, round 10) and its narration line ("The cup can't come closer to the outlet ...")
+  are out of date. Suggested: `doser_shield_section.png`, captioned "The doser's carriage parks right over the cup,
+  so a cup stands on our dose post only while a module is docked and tilted: 45 mm under the exit (153 before),
+  inside our draft shield", and the line "The doser's carriage parks right over the cup, so the cup goes onto its post
+  only while a module is docked and tilted. It now stands forty-five millimetres under the outlet, inside a draft
+  shield of its own."
+
+## Round 14 (D): the narration said right, the footage credited, the 17-step card, an ICP-MS station, the UR12e (2026-11-20)
+
+Sterling's notes on round 12's public video, handed to run D of four (the narration, the footage, the chapter cards,
+ICP-MS and the arm's name; A, B and C took the lab and its services, the charge chapter and the atomizer). Each point
+links its notes.
+
+- **The narration's pronunciation** ([notes/narration.md](notes/narration.md)).
+  - **Fixed:** "potentiostat" (espeak said "puh-TEN-tee-AH-stat") and "MiR", now "meer". The same check found more:
+    "doser" was heard back as "dozer", "Vertiv" as "verdive", "depowdered" as "de-powered" and "recoating" as
+    "recoding".
+  - **How:** each line in `narration.json` is now written as it reads in the subtitles (OT-2, SEM, MiR250). The voice
+    speaks it from phonemes: `longform.SAY` respells a written form, and `longform.IPA` gives Kokoro the phonemes of
+    the words a respelling can't fix.
+  - **Checked by machine:** `python3 longform.py narration-check` speaks every line and hears it back with
+    faster-whisper base.en and small.en. It writes [`out/narration/check.json`](out/narration/check.json) and every
+    line in one file to listen to, [`out/narration/lines.ogg`](out/narration/lines.ogg).
+    - Result: 56 lines, 9.7 min of speech, mean word error 1.4 % (small.en) and 2.8 % (base.en).
+    - Every remaining difference is a number written another way or a homophone.
+  - **Checked by eye:** espeak's phonemes for all 690 distinct words.
+  - **Kept in step with runs B and C:**
+    - Chapter 1's figure is now run B's dose post and draft shield (a 45 mm fall, from 153), and its line says so.
+    - The atomizer lines follow run C's chapter 2 and latch clip. A line can now anchor on a phrase of its sub-step's
+      caption.
+- **11:43, "most by hand"** ([notes/dal_workflow.md](notes/dal_workflow.md)).
+  - DAL's 17-step card now says, per step, what this design does: 15 steps automated and shown in the video (the
+    chapter given), 2 with no station yet (density, long-term imaging). Its last column tags what inside each step is
+    still by hand (4), in progress (3) or open (4).
+  - Its line is rewritten. The BN line no longer quotes the old card.
+
+  ![The 17-step card](out/dal_workflow_table.png)
+- **11:46, a simplified tray setup? Yes.**
+  - Chapter 1 is still staged in round 2's one-Shuttle lab with trays A-C: `alloy_charge.py` builds `animate.Lab`.
+    Chapters 2-7 use `setup_lab.build`'s two Shuttles and every tray.
+  - Its title bar still says "the alloy route 1/4".
+  - `alloy_charge.py` is run B's file, so this run left it. The fix is to stage it on `setup_lab.build`, as
+    `alloy_powder.py` does (with `VLAB_ONLY_TRAYS` to keep it light).
+- **20:05, AMAZEMET's footage** ([notes/footage.md](notes/footage.md)).
+  - The melt stream cut from Sterling's MS&T 2026 talk is AMAZEMET's, so it is out of chapter 2.
+  - The pour beat is the lab's own Oct 27 bronze jet on the plate, which already followed it.
+- **20:26, the slag photo** ([notes/footage.md](notes/footage.md)).
+  - c3k0n5's "bag and jar" was a phone photo of a screen showing a lump of splats.
+  - Chapter 2 now shows a jar of the lab's own atomized aluminium, lot 4yghtr, cropped from Ronnie Guymon's photo in
+    DAL #159. Every Al photo in DAL #157 and #159 was looked at.
+  - Chapter 2 picks up both changes when run C re-renders it: `splice()` skips a file that isn't in `out/footage/`.
+- **ICP-MS: there was none; now a station on the floor** ([`icpms.py`](icpms.py), [notes/icpms.md](notes/icpms.md),
+  [`out/icpms_bom.json`](out/icpms_bom.json)).
+  - **The hood:** a metal-free polypropylene trace-metals hood (HEMCO UniFlow, 6 ft) on an acid cabinet. The
+    concentrated HNO3 and HCl live only there. No HF.
+  - **Inside the hood:** an acid-rated dilutor with an all-fluoropolymer path (QPrep class) and a graphite hot block.
+  - **Not a Hamilton:** Hamilton's own resistance table rates the STAR's CO-RE head "not recommended" for nitric acid
+    at 5-10 % and 70 %, and a STARlet is 1.1 m wide. Opentrons' manuals say to keep corrosives away from the OT-2.
+  - **Beside the hood:** an Agilent 7850 (its aerosol dilution takes samples up to 25 % dissolved solids, so seawater
+    needs no big liquid dilution) with its SPS 4. The chiller and forepump sit under the bench, the 180 L argon dewar
+    beside it. About $160-220k for the ICP-MS.
+  - **The arm:** works it in a PTFE-laminate cover. It carries capped tubes in and the autosampler rack out, never an
+    open concentrated acid.
+  - **Which instrument:** ICP-OES suits percent-level alloy composition, ICP-MS the trace metals in the corrosion
+    electrolyte. Si above about 1 % needs HF, so silicon comes from the XRF.
+  - **The clip,** 99.8 s at 1080p ([MP4, 720p](out/mp4/icpms.mp4), [GIF](out/icpms.gif)): **0 of 1,070 frames in collision**
+    under the strict audit, arm and everything that moves. The audit's first pass found 597; the notes say what
+    fixed them. It is in the long-form's corrosion chapter, with a narration line.
+
+    ![The ICP-MS station, six frames](out/icpms_sheet.png)
+  - **Where it goes (for run A):** the south row's east end, past the wire EDM, or a room of its own. The notes give
+    the numbers.
+- **UR10e or UR12e: the same arm, renamed** (June 2025, for its 12.5 kg payload; mechanically unchanged;
+  [notes/ur12e.md](notes/ur12e.md)).
+  - Every frame drawn from now on says UR12e (`scene.ON_SCREEN`); so do the cards and the YouTube description.
+  - Code identifiers, notes and old records keep UR10e.
+
+**Still open (D):**
+- The long-form isn't rebuilt or uploaded. The next build takes the new narration, the card, the ICP-MS clip and the
+  footage changes.
+- Clips rendered before this round still say UR10e until they are re-rendered.
+- Chapter 1's one-Shuttle staging (above) is open.
+- The OT-2's clip still shows it diluting the ICP-MS samples on tray A. The card and narration say that step moved.
+- Run A places the ICP-MS station on the set-up floor.
+
+## Round 14 (C): the atomizer chapters (2026-11-20)
+
+Sterling's notes on round 12's public video, for the atomizer (PR #318, 2026-11-20 ~18:00 UTC; run (C) of a
+claude-super hand-off). Timestamps are in round 12's long-form ([G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI)).
+
+| Time | Note | Now |
+| --- | --- | --- |
+| 17:28 | holding the lid down while working the latch seems unnecessary; the unlatching step is missing | No arm presses on the lid, in chapter 2 and in `atom_latch`: opened only at atmosphere, nothing pushes the lid up; closing, the latch's own over-centre draw squeezes the seal. Chapter 2 drops its round-6 latch (front right, one lever pulled out and down, the loop never unhooked) for the model's latch on the housing's right face and the latch clip's moves (`atom_latch.Work`): the lever over centre, then the unlatching proper (the loop lifted off the keeper's hook and let fall over the folded lever), then the lid; closing is the reverse. MiR250 1 works from the furnace's right, so the cups no longer go in past the turned lid ([notes](notes/alloy_atomize.md#round-14-pr-318-2026-11-20-the-models-latch-the-tong-explained-the-plate-steered), [latch notes](notes/atom_latch_container.md#round-14-2026-11-20-no-arm-on-the-lid-chapter-2-uses-the-same-moves)) |
+| 18:06 | how does the loading tong work? | Redesigned as two flat bars that slide past each other, each pinned to one of the 2F-85's fingertips, so each jaw moves with its finger; a flexure keeps the jaws open when the tong is left alone. On screen: a taken-apart figure while the arm picks it up, and cup 1 followed down a cut-open bore, the jaws opening on the floor cone |
+| 19:21 | the stack "still by hand" | The aside now says the two arms build it in the turnaround (#353's rebuild), with that clip's picture |
+| 21:12 | the new atomizer renders are missing elsewhere | Chapter 2 draws DAL PR 189's camera units. Every other lab scene takes the rePowder from `lab._repowder()`, which now adds the units and the ground plates (below): chapter 3 is re-rendered with them; the set-up movie, the finale and the wide shots of chapters 1 and 4-7 take them when next rendered |
+| (new) | the two arms adjust the plate in real time during the pour | A landing stage between the door and the stack's housing, sealed by a bellows (ours): one knob slides the stack along its axis, the other moves it across; arm 2 and arm 1 each hold one through the pour and turn it when the melt-stream cameras put the landing more than 1 mm off target (a schematic of their measurement is in the corner) |
+| 23:59 | the latch clip's collision | 0 frames since round 13; re-audited at 0 of 1,123 without the press, re-rendered at 1080p |
+| 24:58 | a collision, and a grip that would slip | At 24:58 the arm is putting the anti-static brush back: the brush now has a square grip between two collars and a V-rest with a fin slot ([`atom_brush.py`](atom_brush.py)); the clip is at 0 of 723 frames |
+| (24:58) | the brush carrying powder from one alloy to the next | One disposable head per run: a spring magazine on the brush's rest, a stripper bar over a grounded can. Ultrasonic cleaning in IPA rejected: reactive fines in a solvent bath, a new waste stream, drying, and no check that the bristles' roots are clean |
+| 25:53 | the sign's text bleeds off its edges | Fitted: every line measured and scaled together inside a margin (`atom_nilfisk.fit_text`); the widest line 368 mm on the 460 mm board. It was the only text board in the atom_* clips |
+| 25:53 | ground within reach, near every machine and wherever the arm works | A stainless plate set flush in the floor at every spot a MiR250 parks to work at the atomizer, its leads in a floor channel to the area's ground bar; two sprung copper-graphite shoes on each MiR250, lowered once it is parked; the arm waits until shoe to shoe and plate to bar both read 1 ohm or less, then the MiR's bond lamp turns green ([`atom_ground.py`](atom_ground.py), [notes](notes/atom_vacuum.md)). Compared and rejected: an overhead trolley with a lead, a reel on each MiR, studs a person clips. Shown in the vacuum clip (a new 3/10, "Bond") and on both MiRs in chapter 2. Ours, for EHS to check |
+
+**Rendered at 1080p** (each with its own strict audit; the 1080p MP4 and its sub-steps committed under `out/hd/` and
+`out/clean/` for the long-form, a 720p copy in `out/mp4/`):
+
+| Clip | Length | Drawn at | Audit (strict) |
+| --- | --- | --- | --- |
+| `alloy_atomize` (chapter 2) | 288 s, 25 s of it the lab's footage | 12 fps | 0 of 2,527 frames on the whole lab, movers 0 |
+| `atom_latch` | 93 s | 15 fps | 0 of 1,123 frames, movers 0 |
+| `atom_container` | 62 s | 15 fps | 0 of 723 frames, movers 0 |
+| `atom_vacuum` | 149 s | 15 fps | 0 of 1,836 frames, movers 0 |
+| `atom_plate` | 152 s | 15 fps | 0 of 2,146 frames, movers 0 |
+| `atom_crucible_in` | 148 s | 15 fps | 0 of 2,004 frames, movers 0 |
+| `atom_crucible_out` | 113 s | 15 fps | 0 of 1,520 frames, movers 0 |
+| `atom_bn` | 155 s | 15 fps | 0 of 2,250 frames, movers 0 |
+| `atom_cameras` | 105 s | 15 fps | 0 of 1,181 frames, movers 0 |
+| `alloy_print` (chapter 3) | 272 s | 12 fps | 1 of 2,709 frames (round 13's 0.3 mm fingertip graze), movers 0 |
+
+The last five were re-rendered without changes of their own: their committed MP4s were #353's 720p renders of
+2026-11-19, from before round 13 put the rePowder's latch back in these clips and took the rebuild's 16 frames and
+the plate's last ones out of collision; round 13's 1080p renders of them stayed on its runner (`out/hd/` is
+git-ignored). So all eight turnaround clips and chapter 2 are now at 1080p in git.
+
+**For the long-form** (not rebuilt here): the clips above changed, and with them their sub-steps' numbering, so
+`narration.json`'s lines anchored on `alloy_atomize`, `atom_latch` and `atom_container` sub-steps need re-anchoring
+(chapter 2: the stack line now at sub-step 120, the powder line at 162; `atom_latch`'s and `atom_container`'s are already on the new clips' 9 and 28). Chapter 3 is re-rendered with the camera units and the plates from `lab._repowder()` (its sieving cell stands
+beside the rePowder; the plates are kept as floor markings, since merged by colour with the machine's steel they
+read as an obstacle under a MiR's skirt); the set-up movie (run A renders it last), the finale and the other wide
+shots pick them up when next rendered.
+
+**Open:**
+- **Chapter 2 still takes the container off by its valve's lever** (a stand-in, said so on screen). The turnaround's
+  design, a fork under its flat bottom while the other arm opens the clamp, is still not animated without collisions
+  (`atom_container.py`, `ATOM_CONTAINER_FULL=1`).
+- **The sealing rod's safety pin:** the turnaround's crucible clips pull it before lifting the rod's lever; chapter 2
+  lifts the lever without it.
+- **The top camera stays parked in chapter 2**; the camera clip shows it swung back over the lid's window.
+- **The landing stage is ours, to check with AMAZEMET** (the stack's seal at the door, the transducer's cable and cooling
+  air, whether the plate may move while it vibrates). The drift on screen is illustrative.
+- **Layout:** setup_lab's AprilTag post for the rePowder (`TARGET_AT`, model (938, -379)) stands inside MiR250 1's
+  footprint at the latch spot (650, -560), which chapter 2 now uses (chapter 2's floor doesn't draw the post).
+  `atom_crucible`'s MiR250 2 (-960, -40, 90 deg) and `atom_base.PARK["left"]` stand over the model's vacuum pump, and
+  `atom_container`'s second MiR250 stands where chapter 3 puts the wash module.
+
+## Round 13: collisions, artifacts, everything at 1080p, drawn at 10-15 fps (2026-11-20)
+
+Sterling on #318 (2026-11-20): "continue fixing collisions or weird artifacts and rendering at higher resolution and
+fps ... Upload to YouTube as unlisted".
+
+**The video:** [The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 13)](https://www.youtube.com/watch?v=ySiuvP9C190), unlisted, 1:17:17, 55 chapters, 1920 x 1080 at 30 fps, narrated (55 lines, 9.3 min, Kokoro). 36 of its 41 3-D clips (3,618 of 4,223 s) were rendered this round, at 1080p and drawn at 10-15 fps; `out/longform.json` lists every part and its source. Round 12's public video ([G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI)) is superseded.
+
+### A frame two to three times cheaper
+
+Round 12's 1080p renders were kept in `out/hd/`, which is git-ignored, so they went with that runner: every clip had to
+be rendered again to be at 1080p. On the 4-core runner that meant making a frame cheaper first. Measured with a
+profiling hook on chapters 1 and 4 at 1920 x 1080 (CPU per frame, `scene.py`):
+
+| Change | Before | After |
+| --- | --- | --- |
+| FXAA in place of SSAA (`VIZ3D_AA`; SSAA was the default and renders oversampled) | 1.82 s | 0.91 s |
+| Depth peeling only on frames with something see-through (`VIZ3D_PEEL=auto`) | 0.91 s | 0.70 s |
+| Depth peeling at 3 passes, not 6 (`VIZ3D_PEELS`): VTK's cost is per pass, however little is see-through | 1.38-1.57 s | 1.11-1.18 s |
+| The clipping range from the visible bounds every 8 frames, padded by a metre (`VIZ3D_CLIP_EVERY`) | a tenth of the main thread | |
+| Fonts loaded once, each caption wrapped once | | |
+
+- Merging all 1,266 actors of a frame into one changed nothing, so the cost is in triangles and pixels, not draw
+  calls. Resolution costs CPU (0.30 s at 960 x 540, 0.61 s at 1080p, 1.48 s at 2160p, no anti-aliasing), even though
+  a single render's wall time barely shows it: round 12's "resolution is nearly free" was wall time on an idle machine.
+- 3 peel passes change 600-1,000 of 2 million pixels, all where see-through parts overlap. FXAA against SSAA softens
+  edges a little; at 1080p it reads the same.
+- Chapter 6 now loads only the trays it presents (F and M) with the cladding opaque, as chapters 4, 5 and 7 do.
+- **A startup fault.** With three renders and the audits running (load 7-12), a new process's first X connection
+  failed about half the time; VTK then fell back to OSMesa, which isn't installed, and the render died at its first
+  frame, after the scene build. `scene.py` makes the window again until it is an X one.
+
+### Collisions fixed
+
+Three helper agents worked on the clips with frames left in round 12's table, each on its own files, auditing through
+`runner_guard.py` (strict rules, at 6 fps while fixing, then at 15 fps on the final code). Frames in collision, round
+12's render against round 13's 1080p render, each audited at the rate it is drawn (10-15 fps; round 12's at 6-10):
+
+| Clip | Round 12 | Round 13 | What changed |
+| --- | --- | --- | --- |
+| `atom_latch` | 123 | 0 | Unclamping, the loop is lifted off the hook's lip, the lever let down, the loop let fall over it (the training video's way); hooking on, the hanging loop is carried round its pin between lightly closed pads. The gripper turns about 36 deg, not 170, and the forearm stays out of the machine. The lid's knob grasp tilted 20 deg. A camera at the latch's height. |
+| `alloy_powder` (ch. 4) | 30 | 0 | The MiniFlex door opens 40 deg, clear of camera D1; the holder set 4 mm forward and not spun (its fin hit the 2-theta arm); the SEM stub carrier into the cup's real position; the Mastersizer cover swung away from the iMicro; the XRF through the park pose. |
+| `atom_container` | 18 | 0 | A smaller brush circle in the bowl, a steeper cone stroke, the fingers 12 mm over the valve's bar. |
+| `atom_crucible_in` | 16 | 0 | The wrist turns back before lifting off the sealing rod's lever. |
+| `atom_vacuum` | 11 | 2 | The holster approached from 200 mm up and backed off upwards. Left: the crevice tool 3 mm into its station and the brush 0.3 mm, a frame each. |
+| `atom_plate` | 2 | 1 | The fingers closed to 38 mm on the way to the top bolt's knob. Left: a fingertip 1.5 mm into the furnace for a frame, with the latch back. |
+| `alloy_print` (ch. 3) | 2 | 1 | The gripper opens wider on the No. 325's tab; one fingertip touch left on the sieving cell's frame. |
+| `setup_lab` | 2 arm / 88 all | 0 arm / 35 all | Each tray loaded back to front (machines had slid through UPSs and camera posts already down); the VLMs' posts, columns, lift, trays and cladding put in place on the base instead of slid through each other and the cable trays; the floor machines set down on their footprints, not rolled 2.6 m through their drops and dock posts; the first arm stretches straight up. |
+| `scaleup` | 73 (movers) | 0 arm / 107 all | The EOS door opens before the cart rolls up and shuts after it rolls away; what is left is the work itself (the saw through the brackets, the deposition's glow on the beads). |
+
+**An artifact found on the way.** Round 12 made `alloy_atomize.load_rp` leave out the rePowder model's own latch,
+meant for chapter 2 (which draws its own). It did so for every caller, so every atomizer clip lost the latch's base,
+hold-down foot and bolt, and drew its lever and loop attached to nothing. `load_rp(own_latch=True)` is now chapter 2's
+alone. With the latch back, the rebuild clip's first render stopped in the collision checker (a held part's group no
+longer under the group it was held by: `collide._rel` now goes through the world matrices), and was rendered again.
+
+**Other fixes:** the chapters' burned-in titles are numbered of 7 (chapter 1 said "1/4"); the finale writes its 1080p
+frames to `out/hd/` (round 12's wrote none); chapter 6 draws its cladding opaque with only trays F and M loaded, as
+chapters 4, 5 and 7 do.
+
+**Chapter 2, held back.** Chapter 2 was rendered at 1080p this round too, and its own audit found **143 of 1,539
+frames** with arm 1's forearm and wrist camera in the rePowder's lid while it loads the cups (step 2/5; round 11's
+audit, on round 11's model, had 0). Round 12 never rendered or audited chapter 2 again after #353 turned the lid
+assembly 90 deg, so chapter 2's planned moves no longer match the model's open lid. The long-form keeps round 11's
+render (720p, 6 fps, scaled up), as round 12 did; the 1080p audit is `out/collisions/alloy_atomize_r13_1080p.json`.
+The fix is to re-plan chapter 2's cup loading against the turned lid (or open it to where the moves were planned).
+
+### Rendering at 1080p, at 10-15 fps
+
+Everything that renders this round was drawn at 1920 x 1080: chapters 1 (12 fps), 3 (10), 4 (12), 5 (12), 6 (10) and 7
+(15); the set-up movie (10); the services, hookups, cabling and bay-camera clips (10); the coupling (15); all eight
+atomizer clips (10-12); the scale-up (10); maintenance (10); the 8:00 clip (10); 13 instrument clips (15); the route
+diagrams (30). Round 12 drew the chapters at 6 fps and the clips at 10. The long-form encodes everything at 30 fps.
+Each fresh clip checked its own frames as it rendered (`VIZ3D_AUDIT=1` or the clip's own auditor, round 11's strict
+rules), at the rate it is drawn. The checks chapter ends on
+`out/collisions/round13_table.png`, and `out/collisions/round13_summary.json` has the numbers.
+
+How the work was spread: a priority list fed to `runner_guard.py` one job at a time (what was 1080p in round 12
+first, so nothing got worse; then the collision-fixed clips; then the clips round 12 had at 720p), three or four
+renders at once, and a fourth slot shared by the three fix agents' audits. Chapters 1 and 5 were restarted on the
+faster `scene.py` after their first starts, at 0.4-0.5 frames a second, would have run past the upload.
+
+**Not rendered this round, kept at their earlier 720p renders and scaled up:** chapter 2 (above), the finale, the OT-2
+clip, the vacuum press and the fabrication tour. The last four were 720p in round 12 too; there was no CPU left for
+them before the upload.
+
+### Still open after round 13
+
+- **Chapter 2** needs its cup loading re-planned against #353's turned lid (143 frames at 1080p); until then the video
+  shows round 11's render.
+- **Not at 1080p:** chapter 2, the finale, the OT-2 clip, the vacuum press, the fabrication tour. Each renders with
+  `VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=10` (chapter 2 without `VIZ3D_HD`, then
+  its 1080p splice moved to `out/hd/`; the fabrication tour's nine clips then joined into `out/hd/fabrication_tour.mp4`).
+- **Collision frames left in the video** (the table at the end of the checks chapter):
+  - chapter 6: 3 arm frames (a hot mount set 12 mm into its holder) and the CNC's lid opening into the bay above it
+    (6 frames); the rest is the work itself (end mill, pistons, the press's charge);
+  - chapter 5: the plate 6 mm into the depowdering box's rotor for one frame;
+  - the vacuum clip: the crevice tool 3 mm into its station; chapter 3, the plate clip and the bay-camera clip: a
+    fingertip or a vial 1.5-3 mm into a fixture for a frame or two;
+  - the hookups clip: the bay's dock head comes out through the bay's side wall, drawn without an opening;
+  - the set-up movie: floor machines set down over their utility drops, the control box into its cabinet as built.
+- **Chapter 5's last shots** have a target post's tag cube in the foreground of the Instron.
+- **The XRD door** opens 40 deg in chapter 4, to clear camera D1; moving D1 would let it open fully.
+- **The Mastersizer's tour clip** still swings its cover over the iMicro (chapter 4 swings it the other way).
+
+### Running it (round 13)
+
+```bash
+python3 runner_guard.py watch &                       # memory log and watchdog, as before
+VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=12 \
+  python3 runner_guard.py slot --mem 3500 --label ch4 -- env VLAB_ONLY_TRAYS=DEM xvfb-run -a python3 alloy_powder.py
+VLAB_ONLY_TRAYS=FM ... alloy_prep.py; VLAB_ONLY_TRAYS=F ... alloy_workflow.py; VLAB_ONLY_TRAYS=DEKL ... alloy_characterize.py
+python3 longform.py audit                              # -> out/collisions/round13_table.png, round13_summary.json
+python3 longform.py; LONGFORM_PRIVACY=unlisted python3 longform.py upload
+```
+
+`VIZ3D_AA` (fxaa), `VIZ3D_PEEL` (auto), `VIZ3D_PEELS` (3), `VIZ3D_CLIP_EVERY` (8) and `VIZ3D_PRESET` (faster) are
+`scene.py`'s new switches; the old behaviour is `VIZ3D_AA=ssaa VIZ3D_PEEL=on VIZ3D_PEELS=6 VIZ3D_CLIP_EVERY=1
+VIZ3D_PRESET=slow`.
+
+## Round 12: everything in one long-form, at 1080p, narrated, public (2026-11-20)
+
+Sterling on #318 (2026-11-20): "pull in the latest from everywhere and above and bring it altogether and create a fresh
+render of the entire full video, add a mild amount of non-cringe-AI narration, and upload that to YouTube as public
+... Probably 1080p at 30 fps, unless you need to drop to 720p".
+
+**The video:** [The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)](https://www.youtube.com/watch?v=G6_1FtXHmKI), public, 1:19:15, 55 chapters,
+1920 × 1080 at 30 fps, with a narration. [`longform.py`](longform.py) builds it; `out/longform.json` lists every part
+with its start, its source and whether it was scaled up from 720p; `out/longform_narration.srt` has the narration with
+its times.
+
+### What came in
+
+- **#353, the atomizer's turnaround, merged** (a fast-forward: it was stacked on this branch with nothing behind). Its
+  eight clips are a chapter of their own after chapter 2, in turnaround order, with its turnaround timeline.
+- **`main`, merged**: among the rest, the YouTube service's public default (#355) and the triggering comment's link in
+  every upload's description (#356).
+- **The coupling close-up and the UPS line-up** (2026-11-18) are in the services chapter, and every tray rendered this
+  round carries its own Vertiv unit and the CombiTac dock.
+- **#332's bottleneck ladder** is a chapter before the finale, and **#328's three build orientations** stay in chapter
+  5, both as figures at their pinned commits. #327's back-hinge sheet is out of the checks chapter: #353 turned the lid
+  to hinge on the left.
+
+### Rendering at 1080p: a 3× faster frame, and what still didn't fit
+
+- **The speed-up** (`scene.py`, frames bit-identical to before, checked on a clip's 268 frame hashes):
+  - A whole-lab frame at 1920 × 1080 took 2.2 s, and 1.4 s of that was `Scene.apply()`. pyvista's wrappers are
+    Python subclasses of the VTK classes, so every `actor.GetProperty()` made a new wrapper, and dropping it made VTK's
+    Python wrapping walk its whole map of about 2,600 "ghosts" (0.5 ms a call; py-spy put 96 % of `apply()` in
+    `vtkPythonUtil::RemoveObjectFromMap`).
+  - Each actor's property, mapper and mesh wrappers are now kept for the scene's life, and `apply()` sends VTK only
+    what changed. A frame now takes 0.79 s, of which `apply()` is 0.01 s. The collision checker's per-frame scan of
+    `GetMapper().GetInput()` gets the same saving.
+  - Resolution is nearly free on the software renderer: 0.74 s at 1920 × 1080 against 0.61 s at 640 × 360. The cost
+    is the 5.1 M triangles, half of them in about 50 over-tessellated parts.
+  - Two ideas that didn't pay: drawing the heaviest meshes decimated, by swapping mappers for the draw (5 % faster
+    once the wrappers were fixed, not worth the risk to the picture), and anti-aliasing (SSAA and FXAA cost the same).
+- **The frame rate.** Even so, a 1080p whole-lab frame costs about 2.5 CPU-seconds, and the 4-core runner draws about
+  1.4 frames a second. At a native 30 fps, the video's ~72 min of 3-D would have taken about a day. So the 3-D is
+  drawn at 10 fps (cubxl_corrosion, ded, fumehood, fumehood_tray, glovebox, glovebox_tray, hip, packaging, powder_store_feed, powder_store_lots, storage, stream_cam, tensile_h, vlm_coupling, vlm_services); 6 fps (alloy_characterize, alloy_charge, alloy_powder, alloy_prep, alloy_workflow, setup_lab), and encoded at 30 fps by repeating frames. The chapters move as they did in round 11 (6 fps); the short clips at 10 fps, against 15 before; everything rendered this round is sharper.
+- **Fresh at 1080p (21 clips):** `alloy_characterize`, `alloy_charge`, `alloy_powder`, `alloy_prep`, `alloy_workflow`, `cubxl_corrosion`, `ded`, `fumehood`, `fumehood_tray`, `glovebox`, `glovebox_tray`, `hip`, `packaging`, `powder_store_feed`, `powder_store_lots`, `setup_lab`, `storage`, `stream_cam`, `tensile_h`, `vlm_coupling`, `vlm_services`.
+- **Earlier renders from the same code, scaled up from 720p (20 clips):** `alloy_atomize`, `alloy_print`, `atom_bn`, `atom_cameras`, `atom_container`, `atom_crucible_in`, `atom_crucible_out`, `atom_latch`, `atom_plate`, `atom_vacuum`, `bay_camera`, `fabrication_tour`, `ot2_corrosion_prep`, `scaleup`, `timelapse`, `upkeep_clip`, `vacuum_press`, `vlm_cabling`, `vlm_hookups`, `vlm_workflow`.
+  - **The eight atomizer clips** were rendered the day before (#353) at 10 fps, from the code merged here, with no
+    trays in view. Re-rendering them at 6 fps would have cost an hour and made them choppier.
+  - **Chapter 2's** round-11 render already opens the lid about the left hinge that #353 settled on. The current code
+    would also draw the model's own latch, which #327 added and whose groups share chapter 2's latch's names, so that
+    latch is now left out of chapter 2's scene (`load_rp`). Chapter 2 keeps its own, the one its arm poses were
+    planned and audited against.
+  - **Chapter 3's** 1080p render was corrupted by a test of mine that wrote the same file while it rendered, so it is
+    round 11's. **The finale's** 1080p render wrote no frames: `timelapse.py` writes to the scene's own encoder, which
+    `VIZ3D_HD_CLEAN=0` turned off. **The OT-2 clip** stopped on a singular matrix at 10 fps. All three are their
+    earlier renders.
+  - **Out of render time:** the hookups, cabling, bay-camera, vacuum-press, 8:00, scale-up and maintenance clips and
+    the fabrication tour.
+- **Each fresh clip checked its own frames** while it rendered (`VIZ3D_AUDIT=1` for clips without an auditor of their
+  own, the strict round-11 rules), at the rate it is shown. The checks chapter ends on the table, and
+  `out/collisions/round12_summary.json` has the numbers: 22 clips audited as they rendered; 10 at 0 frames in collision (vlm_coupling, stream_cam, alloy_charge, alloy_workflow, alloy_characterize, tensile_h, glovebox, storage, powder_store_feed, powder_store_lots); with frames left: setup_lab 2 arm / 88 in all, vlm_services 0 arm / 10 in all, cubxl_corrosion 0 arm / 30 in all, alloy_print 2 arm / 2 in all, alloy_powder 14 arm / 30 in all, alloy_prep 1 arm / 56 in all, glovebox_tray 0 arm / 28 in all, fumehood 0 arm / 15 in all, fumehood_tray 0 arm / 4 in all, packaging 0 arm / 2 in all, ded 0 arm / 36 in all, hip 0 arm / 14 in all.
+
+### The narration
+
+- **54 lines, about 1,500 words**, roughly 9.3 min of speech in 1:19:15 (12 %), in
+  [`narration.json`](narration.json).
+  - Each line is anchored to a chapter's card, a still, or a clip's sub-step (by index, checked against the label),
+    and gives the file its facts come from.
+  - The tone is plain: what the picture doesn't say, what is real and what is assumed, a number where it matters.
+- **The voice** is Kokoro v1.0 (open weights, Apache 2.0), `af_heart` at speed 0.96, run on the runner with
+  `kokoro-onnx`. No cloud voice was used. Each line is levelled to −20 dBFS RMS with peaks under −1 dBFS, and placed so
+  no two overlap.
+- **Checked by ear, by machine:** faster-whisper (`base.en`) transcribed every line back, and the word error rate per
+  line is low. Most differences were numbers written as digits. Five lines were reworded where the voice misread an
+  abbreviation, then checked again: "Tray A" came out as "tray uh", "MiR" as "my R", "a UR10e" as "of you are",
+  "Stäubli" as "stably", and the rePowder maker's name was garbled.
+
+### Still open after round 12
+
+- **Not at 1080p (20 clips, 720p scaled up):** listed above. A follow-up run can render them with
+  `VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1` and rebuild with `python3 longform.py`. Each clip
+  falls back to out/mp4/ until its 1080p file and JSON are in out/hd/ and out/clean/. The finale needs
+  `VIZ3D_HD_CLEAN=1`.
+- **Collisions left in the video**, from the table:
+  - chapter 4: 30 frames, unchanged from round 11 (the XRD's door through camera D1's head at 25-50 mm, the zero-background
+    holder and the puck set down 3 and 12 mm deep, the forearm folding on the gripper);
+  - the atomizer clips from #353: the latch 123 frames, the container 18, the rebuild 16, the vacuum 11, the plate 2;
+  - chapter 3: 2 frames; chapter 6: 56, mostly its own work;
+  - the set-up movie: the two arms touch for 2 frames as they stretch, and the Mastersizer slides across tray E's new UPS
+    for 3;
+  - the scale-up's cart through the EOS's shut door;
+  - the instrument clips' own mechanisms, as "anything moving": the CubXL 30, the DED 36, the tray glovebox 28, the
+    fume hood 15.
+- **Burned-in titles:** some chapter clips still carry their old numbering in the title bar (chapter 1 says "the alloy
+  route 1/4"). The cards between them have the current numbering.
+- **Chapter 2's latch** sits where chapter 2 has always drawn it (the front-right face), 30° round from #353's model,
+  whose latch is on the right face. Chapter 2 still opens the lid about the left hinge, as #353 has it.
+- **The GIFs and stills in out/** are round 11's. This round wrote only 1080p video and audits.
+- **YouTube:** the new video is public and was uploaded without notifying subscribers. Rounds 7-11's long-forms
+  (unlisted) are superseded; a `@claude-youtube` run can remove them.
+
+## Cameras on the mobile manipulators: two on the ends, one on a mast (#364, 2026-11-20)
+
+Sterling, PR #318: "add two or three cameras to the mobile manipulator (one on either side, one that's situated higher
+up, maybe on some kind of rod or extrusion, mimicking the three cameras described in" robot-arms PR 40. The full
+write-up is [`notes/base_cameras.md`](notes/base_cameras.md).
+
+![What each base camera sees, at the VLM and at the rePowder](out/base_cams/views.png)
+
+- **What:** each MiR250 + UR10e carries three Raspberry Pi Camera Module 3 Wides, each with its own Pi 5:
+  - **a mast:** a 2040 extrusion at the base's back-left corner, lens at 1.75 m, top at 1.80 m (the height the
+    MiR250's own 3D cameras see obstacles up to);
+  - **two side cameras:** robot-arms PR 40's case on a wedge, on short 2020 posts at the cabinet's ends, lenses at
+    0.88 m. Their Pis sit on the cabinet's ends, under the top.
+
+  They take their power from the MiR250's isolated 24 V, which stays on through a protective stop, and everything is
+  inside the base's footprint. `props.mir250()` draws them, so every clip has them; `VLAB_BASE_CAMS=0` leaves them out.
+- **Where from:** [`base_cams_sweep.py`](base_cams_sweep.py) recorded every arm's frames in its own MiR's frame in 17
+  clips (59,660 arm-frames), on the code before the cameras. The arms pass over every part of the cabinet's rim between
+  about 1.0 and 2.0 m, so the cameras went where they pass least. The clips' own audits with the cameras in place
+  ([`base_cams_audit.py`](base_cams_audit.py), `out/collisions/*_basecams.json`) are the check. 15 of the 17 clips have no camera contact in any frame. In chapters 2 and 4 the arms still go
+  where the mast stands, so those two leave the cameras out (`props.BASE_CAMS_OPT_OUT`) until they are re-planned.
+- **The clip:** [`base_cameras.py`](base_cameras.py) makes `out/mp4/base_cameras.mp4`, 46 s at 1920 × 1080. It shows
+  the base parked at the VLM and at the rePowder, and looks through each camera while the arm works. Its audit found 0
+  frames in collision.
+
+## Waste: where each stream goes, how it is picked up, and how to make less of it (`waste.py`)
+
+Sterling, PR #318, 2026-11-20: "consider waste and disposal procedures. Where does each waste go, how do we get
+pickups, and what can we do to minimize the hazard and risk, and thereby the cost of disposal?" The full write-up is
+[`notes/waste.md`](notes/waste.md): every workflow's waste streams, an amount per unit of work times the finale's year
+(one fully tested alloy a day) and PR #332's R11 (ten a day), each stream's classification, how it is kept, where it
+goes, and how to cut it.
+
+![Every waste stream, a year, at one a day and at ten](out/waste_streams.png)
+
+- **Pickups are BYU Risk Management's** (Environmental Management): BYU works under EPA's academic-lab rule (Subpart
+  K); a pickup is requested in the [Pickup Request app](https://riskapps.byu.edu/apps/pickuprequest/) at 80 % full; at
+  most 55 gal of unwanted material in a lab and nothing older than 12 months. The atomizer already uses this route.
+- **The biggest hazardous stream is undecided: the surplus powder.** 74 % of every charge comes out at 63-250 µm,
+  which the route never uses: 135 kg a year at one a day, 1.6 t at ten. Use it (DED, the next run of a promoted alloy),
+  melt it into scrap (powder isn't scrap metal; a slug is), or it becomes most of the lab's hazardous waste.
+- **The other big levers:** a drain ruling for the polishing water (770 L a year, 9.4 m³ at ten), vacuum liners changed
+  by fill (their plastic outweighs the fines three to one), brass and aluminium scrap recycled, and the alloy families
+  and waste classes kept apart.
+- **A waste station** under and in the ducted fume hood: its base as vented solvent and acid cabinets, an intake tray
+  where a unit sets capped bottles (`waste_station.py`, [still](out/waste_station_still.png)); powder waste stays at
+  the atomizer cell and never rides a MiR.
+
+## The trays' UPSs: real units, sized tray by tray (`ups.py`)
+
+Sterling, PR #318, 2026-11-18: "identify real UPS's rather than what looks like a placeholder there, and we might
+need multiple types of UPS units (i.e., multiple capacities depending on the tray requirements)". The full write-up is
+[`notes/ups.md`](notes/ups.md).
+
+![The three units, to scale](out/ups_lineup.png)
+
+**Every powered tray now has two branches.** The dock's mains go to the tray's distribution box at its back right:
+- the **backed** branch runs through the UPS: PCs, controllers, the SEM's pumps, the 0.1 mg balance (an hour's
+  warm-up), the Mastersizer's laser (30 min), the nanoindenter, the potentiostat, the cameras and the switch;
+- the **unbacked** branch comes straight from the dock: heaters, presses, vacuum pumps, the printers. They pause for
+  the 6–8 s of a transit.
+
+Before this, everything on a tray drew through one 1440 W box: 3.7 kW of it on tray F.
+
+**The rule** (`ups.choose`) is the smallest unit that carries the backed branch at its machines' rated draw and runs
+at least 10 minutes at its typical draw. Ten minutes covers a tray stranded off its dock: the network card tells the
+PCs to shut down cleanly. The six trays with a PC, a vacuum or a measurement in progress get an online unit, so their
+load never sees a transfer.
+
+| Unit (all Vertiv Liebert, LiFePO4, RDU120 card) | Rating | Kind | Standing, H x thickness x depth | kg | Trays |
+|---|---|---|---|---|---|
+| PSI5-800SRT2ULIN | 800 VA / 720 W | line-interactive | 439 x 86 x 300 mm | 8.4 | B, C, F, G, H, I |
+| GXT5LI-1500LVRT2UXLN | 1500 VA / 1350 W | online | 430 x 85 x 476 mm | 18.0 | A, E, K, L, M |
+| GXT5LI-3000LVRT2UXLN | 3000 VA / 2700 W | online | 430 x 85 x 546 mm | 21.5 | D |
+
+![Each tray's backed branch against its unit](out/ups_sizing.png)
+
+![One tray with each unit at the opening, its instruments faint](out/ups_on_trays.png)
+
+- **Runtime at the typical draw:**
+  - 19 min (tray E) to 36 min on the online trays;
+  - 1.7–6 h on the light ones (scaled conservatively as 1/W).
+- **Why lithium:**
+  - it tolerates the warm inside of a Shuttle;
+  - it weighs about half as much;
+  - Vertiv gives up to 10 years for the battery. A lead-acid battery would need changing every 3–5 years, and each
+    unit's front faces into its crowded tray.
+- **Why Vertiv:** one card and one spares kit, short enough to fit, and the only short lithium unit small enough for
+  the light trays. Eaton's 9PX Li-ion is the close alternative for the online trays.
+- **Each unit is drawn from the maker's photos and published size:**
+  - grille, stripe, badge and display;
+  - receptacles, card slot and the cord to the tray's distribution box;
+  - status LEDs the clips light green on mains and amber on battery;
+  - standing on its side in our bolted cradle.
+
+**Found on the way:**
+- **Tray D needs the 3 kVA unit.** Rigaku rates the MiniFlex at 1.0–1.1 kVA, not the 600 W of its tube.
+- **Tray F's unbacked branch is 5.0 kW,** at the dock's 5 kVA continuous rating, so the furnace and the MX400 must
+  take turns.
+- **The heat budget** (`services.py`) now covers all twelve powered trays and both Shuttles: about 1.3 kW and 0.8 kW
+  idle, 274 W of it the UPSs' own loss.
+- **Every tray still fits** (`setup_lab.py fit`, which now also checks each UPS against the camera posts).
+- **On screen:** the hookups clip ([`out/vlm_hookups.gif`](out/vlm_hookups.gif)) is re-rendered with tray A's
+  GXT5LI-1500 and the new CombiTac dock. The set-up movie, the chapters, the finale and the long-form are not, and
+  still show round 11's box.
+
+## The tray coupling, part by part: Stäubli CombiTac frames on a floating dock (2026-11-18)
+
+PR #318, 2026-11-18: "I think we need something more real and high-fidelity for the liquid, gas, and power transfer
+modules (quick disconnect, etc.) for the VLM". Round 4's coupling was a block with six discs and bars for its inserts.
+[`coupling.py`](coupling.py) now draws the parts from Stäubli's CombiTac uniq catalogue (CT-Main-11014009-en) and its
+align flyer. `services.py` takes every tray plate and dock in the VLM scenes from it. The full write-up is
+[`notes/coupling.md`](notes/coupling.md).
+
+- **Two frames, electrical above fluid**, as Stäubli's safety notes require (p. 137):
+  - **electrical:** an LMFB monitoring pair; PE on the long Ø3 mm pin, so it mates first; L1, L2 and N on Ø3 mm
+    contacts (39 A); a 10 Gbit module for Cat 6A Ethernet;
+  - **fluid:** SCT03 couplings for air and N₂ (G1/8), LCT06 for chilled water in and out (G1/4). All four shut off on
+    both sides behind flat faces.
+- **CombiTac align 4 end pieces.** A Ø9.8 mm pin with an insulated tip goes into a cone with a bronze bushing, taking
+  up 4 mm and ±2°.
+- **Which half goes where.** The touch-safe sockets and the cones are on the tray, 6 mm inside its side. The pins and
+  the plugs are on the dock.
+- **The order things connect:** PE first, then Ethernet and power, then the couplings open, and the LMFB pair last.
+  - The contactor closes only once the LMFB loop is closed, so no contact makes or breaks under load.
+  - The valves open only after mating, and must vent to 0 bar (pressure sensors) before the head lets go.
+- **The dock (ours):**
+  - a floating plate on four springs, on a carriage on two MGN12 guides;
+  - driven 75 mm by a slider-crank on a self-locking worm gearmotor. Both ends are dead centres, so the couplings'
+    175 N of springs can't push it back;
+  - an energy chain down to a valve bank with the contactor and the LMFB relay.
+
+  The plugging force is 286 N. It fits the 108 mm cavity behind the column's side wall.
+- **Checked in MuJoCo** (`interference.py tray_dock`): its first run found four faults in our dock (the rod into the
+  back plate, the crank's hub in the rod's path, the chain's hanger in the tubes' drop, a cable at a slot's edge),
+  all fixed. What is left is listed as intended (the chain's links pivoting, the lines entering the chain, the two
+  halves mating) or only touches.
+- **Against the lift** (re-run):
+  - the extractor stays at least 96 mm from every dock (was 158);
+  - a tray passes its own pulled-back dock at 18.6 mm;
+  - the bay's dock is 20.6 mm from the shutter.
+
+| The close-up: docking and letting go, in the order things connect | The tray's face |
+|---|---|
+| [`out/mp4/vlm_coupling.mp4`](out/mp4/vlm_coupling.mp4), [`out/vlm_coupling.gif`](out/vlm_coupling.gif) | ![](out/vlm_coupling_still.png) |
+
+```bash
+xvfb-run -a python3 coupling.py movie json      # the close-up; out/coupling.json (parts, forces, stroke, clearances)
+python3 services.py clearance                    # the docks against the lift, re-run
+python3 interference.py tray_dock                # the dock's own motion in MuJoCo
+xvfb-run -a python3 tour.py tray_dock            # the coupling on its own, as an instrument (crank, rod, chain jointed)
+```
+
+**Open:**
+- **Pin lengths, carrier heights and the couplings' insides are drawn.** Stäubli publishes the order things mate, not
+  the lengths. Questions for Stäubli and Kardex are in the notes.
+- **The set-up movie and the long-form still show the old plate.**
+
+## Round 11: passive storage trays, the bay camera in view, specimen fingers, a real person, a stricter audit
+
+Sterling's comment of 2026-11-13 23:35 UTC on PR #318, on round 10's long-form. Five streams did the work; the split is
+in [`notes/round11_plan.md`](notes/round11_plan.md).
+
+![Round 11's stricter audit, clip by clip](out/collisions/round11_sheet.png)
+
+| Sterling | Where, in round 10's long-form | Round 11 |
+|---|---|---|
+| "At 2:14, you show cameras by the jars and possibly a UPS at the back ... very inefficient from a vertical space usage ... Do we actual need cameras on the jars at all times?" | the set-up movie, 105 s: tray N loaded with a UPS and two camera posts | no: the storage trays are passive, below |
+| "Can't see the overhead camera from the angle. Should change the view angle and temporarily make things opaque again" | the set-up, 106-112 s, and the services clip's last step (3:57) | both from an operator's eyes, the cladding solid while the unit is shown |
+| "Why isn't it the CubXL showing the corrosion workflow? ... fine for now" | 5:33 | answered below; unchanged |
+| "at 32:57 the arm passing through the camera / collision" | chapter 5, 242 s: the quench's tongs and rack through camera F1's post | F1 moved; chapter 5 re-audited and re-rendered |
+| "Insertion / removal of the tensile bars (and the halves) have another collision ... needs it's own tool/end effector" | chapter 5, the Instron | specimen fingers for the 2F-85, from a stand on the MiR |
+| "That's kind of a cringy looking human" | the maintenance clip | [`people.py`](people.py): MakeHuman's CC0 body, skinned |
+| "maintenance step shows a collision. There are probably other collisions and interferences that I didn't catch" | every clip | a stricter audit, every arm clip re-audited, six re-rendered |
+
+**Why round 10 missed them.** Chapter 5's final render was never audited frame by frame (round 9 stopped that audit to
+free a slot, and round 10 didn't rerun it). The arm audit checked only the arms: not the person, a tray on a table, the
+MiRs or anything else that moves. And it let the gripper and a held part touch where the part came from and where it
+went, for 4 s around each grasp and release, however deep, so fingers sunk into a grip's jaws passed.
+
+### The storage trays are passive
+
+A storage tray changes only at the opening, where the bay camera sees 94 % of its floor and the wrist D405 sees each
+seat the arm picks. So trays J (samples), N and O (jars) now carry no stream cameras, and since nothing on them draws
+power or gas, no UPS, dock plate or tray lines either (`setup_lab.PASSIVE`, `r8_store.PASSIVE_TRAYS`). Their own loads
+set their slots ([`notes/tray_plan.md`](notes/tray_plan.md)):
+
+| Tray | Before | Now |
+|---|---|---|
+| J, sample store | F0, 475 mm | F0, 325 mm |
+| N, feedstock jars | 2F0, 475 mm | 2F0, 225 mm |
+| O, atomized-lot jars | 2R5, 500 mm | 2F0b, 150 mm, under Shuttle 2's access table beside N |
+| Jars | 581 (N 204, O 377) | **753** (N 264, O 489): the racks run the full tray, 2410 × 800 mm |
+
+- The three passive slots went from 1450 to 700 mm, and the free column in the two Shuttles from 896 to 1621 mm.
+  Shuttle 2's rear column has 515 mm free at the top. None of the gaps takes a 725 mm instrument tray, so the three-each
+  plan still needs a third Shuttle.
+- **A real fault the wider racks turned up:** with round 8's 20 mm between rows, the open 2F-85 hit the next row for
+  every jar size but 30 mL. The rows are now spaced from the gripper's real shape; the closest seat clears by 1.4 mm.
+- A full rack of 500 mL jars is about 45 kg: two people or the lift table.
+- The service risers in the columns stay, since they also feed the powered trays in the same columns.
+
+### The overhead camera, in view
+
+The set-up movie's step 8 and the services clip's last step now show each bay's unit (a Pi 5 with the HQ Camera and the
+Camera Module 3 Wide on a pan-tilt head, on a 2020 bar under the header) from where an operator stands, eyes at 1.6 m,
+with the cladding drawn solid, then go see-through again.
+
+### Why the OT-2 and the CubXL share the corrosion work
+
+digital-wetlab PR #83 (direction 5) gives the OT-2 the corrosion screen's liquids. With its P300 and P20 it makes the
+CubXL's sulfide stock (1980 µL of seawater as 300 µL transfers, then 20 µL of the 10 mg/L stock) and dilutes the
+night's tubes for ICP-MS. The CubXL's own pipette never moves more than 20 µL: it fills the wells, runs the
+electrochemistry and collects. One machine could do both only with a larger pipette on the CubXL
+([`notes/ot2_corrosion.md`](notes/ot2_corrosion.md)). Left as it is ("fine for now").
+
+### Chapter 5: the camera post, specimen fingers, the Instron
+
+- **Camera F1 stands behind the quench tank,** its head over the tank's back edge looking down into it. In front of the
+  tank it stood in the 150 mm the rack sweeps from the furnace to the lift basket. Nothing fits beside that path.
+  Behind the tank it is clear of every path in chapters 5 and 6. With the tray presented, 22 % of its Wide picture is
+  now the room through the opening, as for A1 (26 %) and E1 (20 %).
+- **Specimen fingers for the 2F-85** (`ur_arm.SPEC_FINGER`, `robot.FingerSet`, `alloy_models.FINGER_STAND`). After the
+  break each half of the E8 subsize bar has 20 mm between its broken end and its grip, and the stock fingertips are
+  27 mm tall, so no grasp, level or tilted, clears both. Automated cells fit fingers to the specimen (ZwickRoell's
+  roboTest C: the "gripper finger (depending on specimen thickness) must be offered for the gripper"). Ours: two
+  aluminium caps that slip over the 2F-85's own fingertips, each ending in a blade 4 mm thick and 8 mm tall reaching
+  73.6 mm past the pad. The arm fits them from a two-slot stand on the MiR's cabinet and takes them off before the tongs
+  and the jar's lid. The audit checks them as real geometry.
+- **The Instron loaded and unloaded with real clearances.** The grips have jaws that open and close; each bar goes
+  straight down between the open jaws, and after the break the crosshead backs off 60 mm, so each half comes out of its
+  own jaws without meeting the other, and the blades take it 10 mm from its broken end.
+- The MiR parks 500 mm off the Instron, clear of the 3119-608 chamber's door, and the test camera looks over the
+  target post's tag cube that hid both pulls in the first render (section 7 re-rendered and spliced).
+- Rendered: 412.3 s, 2474 frames at 6 fps. Its audit under round 11's rules: **1 of 2089 frames** (the tongs 3 mm into
+  a bar for one frame), against 275 before the fixes and 60 under round 10's rules. Details in
+  [`notes/alloy_workflow.md`](notes/alloy_workflow.md).
+
+### A person (`people.py`)
+
+Round 10's figure was capsules on a box with an egg for a head. It is replaced by **MakeHuman's base mesh** (13,380
+vertices, with a face, ears and five fingers a hand) on **MakeHuman's default skeleton and skin weights**, posed every
+frame by linear-blend skinning in numpy: a walk cycle with the shoes grounded, a lean, two-arm IK to the hands' targets,
+the head turned to the work, the fingers curled. It is dressed by region: a lab coat that hangs (smoothed and bridged
+over the hollows, so it doesn't follow the waist), a collar and lapels, a scrub top, trousers, shoes, nitrile gloves,
+hair and wrap-around safety glasses; 1.75 m in shoes. The three files are CC0 (MakeHuman's assets), fetched at run time
+into `.cache/makehuman/`, pinned to `makehumancommunity/makehuman@a8bc2d5` and checked by sha256; nothing is committed.
+The maintenance clip and the finale use it ([`notes/upkeep_clip.md`](notes/upkeep_clip.md)).
+
+**The maintenance clip's collisions.** A check of the person as posed, the extraction table and the pulled-out tray
+(`PeopleCheck`) found the person walking into the second MiR on its charger, the shoes 25 mm into the floor, the gloves
+and coat in the table's push bar, the table in the LED-Navigator strip and its hooks in the cover's lip, and the
+iMicro's hood swinging through tray E's cameras. All fixed. The iMicro's front panel is now the cabinet's, only its lid
+lifts, and camera E1 stands behind the Mastersizer. A person couldn't then reach the tip over the fixed panel (it sits
+235 mm under the panel's top edge and 260 mm behind it), so the panel is a **removable service panel** that lifts
+straight off (our design: KLA publishes no service drawing), and the hand works in the 120 mm under the head.
+
+### A stricter audit (`collide.py`, the default for `ARM_AUDIT=1`)
+
+1. **What may touch, only up to 1.5 mm deep.** The gripper and a held part may still touch where a part is taken from
+   and set down, but `collide.depth` (the shortest of 26 moves that frees the pair) must put it under 1.5 mm.
+2. **The movers check.** Every group that moves in a frame and isn't an arm (MiR bodies, trays, doors, tables, carried
+   parts) is checked against everything else visible, except its own subtree, the floor and its markings, and the
+   contacts it had when it started moving.
+
+Validated on round 10's chapter 5: it catches the tongs through F1's post, 25 mm deep, 28 frames.
+[`notes/arm_collisions.md`](notes/arm_collisions.md) has the rules and what the check still can't see;
+[`out/collisions/round11_summary.json`](out/collisions/round11_summary.json) has every clip's numbers.
+
+| Clip | Round 10's rules | Round 11's, before the fixes | Now | Re-rendered |
+|---|---|---|---|---|
+| Chapter 1, the charge | 0 of 1145 | 40 | **0** of 1145 | yes, 254.3 s |
+| Chapter 2, melt and atomize | 0 of 920 | 11 | **0** of 920 | yes, 223.5 s |
+| Chapter 3, sieve and print | 7 of 3402 | 138 of 1371 | **2** of 1374: the pan's tab touches a fingertip, up to 3 mm, one frame each way | yes, 303.5 s |
+| Chapter 4, the powder checked | 0 of 1028 | 92 (64 of them light drawn as meshes) | 30, in code: the MiniFlex's door swings through camera D1, the Mastersizer's cover into the iMicro beside it, and the forearm meets the gripper and Shuttle 2's bay at the S2 PUMA | no: round 10's render stands |
+| Chapter 5, depowder, cut, heat treat, test | 60 of 2101 | 275 of 1965 | **1** of 2089: the tongs 3 mm into a bar, one frame | yes, 412.3 s |
+| Chapter 6, sample prep | 0 of 1423 | 56 | 56, audited, not fixed: mostly the work itself (the end mill in the puck it faces, the pistons on the holder, the compound round the coupon); one real, the Carvera's lid at 65 deg into the tray stored over Shuttle 2's opening | no: round 10's render stands |
+| Chapter 7, characterization | 13 of 1269 | 113 | **0** of 1279 | yes, 256.7 s |
+| The 8:00 clip, a vial dosed for the CubXL | 0 of 574 | 11 | 5: the vial in the CubXL's 9-vial holder, whose lips grip it by design (0.6-1.0 mm a side) | no: the fixes don't show |
+| The maintenance clip (arm, movers, person) | 0 of 534 | 120 of 1460 | **0** of 1491 | yes, 128.7 s |
+| The bay camera | not audited | 21 of 134, 20 of them the arm in the cameras' see-through view cones | fixed in code, not re-audited | no |
+| Scaling up (the EOS and the Meltio cell) | not audited | 73 of 603 | not fixed: a cart drives through the EOS's door while it is shut (frame 110) | no |
+
+
+**What it found that round 10's rules let through,** besides chapter 5's and the maintenance clip's:
+- the cup rack, the punch's rest and tray B's vial rack were solid blocks with their pockets only drawn as rims, so cups
+  and vials stood 22-32 mm inside them (chapter 1, the 8:00 clip);
+- trays going back into their slots ran 12-25 mm into the column supports, since a tray's rim, plate and lines stand
+  over the 20 mm the supports reach in. Only the support a tray rests on is drawn now (`vlm.support_parts`). A real
+  Shuttle has a profile every 25 mm, so whether ours can have them only at our slot heights is a question for Kardex;
+- the bay's side walls stood 6 mm into the shutter's path;
+- chapter 2's latch loop through the rePowder's keeper, and the tong holder's tab across the sleeve's bore;
+- chapter 3's tipper shaft through every sieve in its cradle, and the sieve wash module inside the rePowder's utility
+  cabinet (it now has its own stand in front of the cabinet);
+- chapter 7's caddy 12 mm into the arm's mounting plate, the mount plungers, the PIP's stylus in its head;
+- the MiR's skirt on the Aconity target post's foot plate (its dock moved to chapter 5's stop), the Instron's junction
+  box inside its crosshead, and its dock tape 270 mm short of where the MiR stops.
+
+**Every model's own motion** (`interference.py`, MuJoCo) now covers 49 models, the round-8 and round-9 modules included. Its first results add the round-8 polisher's pre-loaded discs, whose handles pass 12-13 mm through each other and through the head ([`notes/interference.md`](notes/interference.md)); the full run was still going when this was written.
+
+### The long-form, round 11
+
+**[The vertical cloud lab, round 11](https://www.youtube.com/watch?v=Dvtc3h4ZSkw)** is on YouTube: unlisted, 1:01:00,
+43 YouTube chapters, built from what is committed here (`c371877`). New since round 10's
+[aW5YoxPi0pM](https://www.youtube.com/watch?v=aW5YoxPi0pM):
+- the set-up with the passive storage trays and the bay cameras in view;
+- the services clip's camera shot;
+- the jar-store and sample-store clips;
+- chapters 1, 2, 3, 5 and 7 re-rendered under the stricter audit;
+- the maintenance clip and the finale with the new person;
+- the audit's sheet in "How the models were checked".
+
+| # | Starts | Chapter | Parts |
+|---|---|---|---|
+| 1 | 0:00 | A real VLM, then the plan | [`vlm_real_ck8QJhVqPiY.mp4`](out/footage/vlm_real_ck8QJhVqPiY.mp4) |
+| 2 | 0:23 | The lab set up from scratch | [`setup_lab.mp4`](out/mp4/setup_lab.mp4), [`tray_plan.png`](out/tray_plan.png) |
+| 3 | 2:40 | Services: UPS, automatic hookups, cabling and cameras | [`vlm_hookups.mp4`](out/mp4/vlm_hookups.mp4), [`vlm_services.mp4`](out/mp4/vlm_services.mp4), [`dock_lift_clearance.png`](out/dock_lift_clearance.png), [`vlm_cabling.mp4`](out/mp4/vlm_cabling.mp4), [`stream_cam.mp4`](out/mp4/instruments/stream_cam.mp4), [`bay_camera.mp4`](out/mp4/bay_camera.mp4) |
+| 4 | 5:36 | Tray A: the corrosion station, OT-2 and CubXL | [`ot2_corrosion_prep.mp4`](out/mp4/instruments/ot2_corrosion_prep.mp4), [`cubxl_corrosion.mp4`](out/mp4/instruments/cubxl_corrosion.mp4), [`vlm_workflow.mp4`](out/mp4/vlm_workflow.mp4) |
+| 5 | 9:54 | Alloy route 1/7: the charge cups, dosed, weighed and pressed under vacuum | [`route_dag_ch1.mp4`](out/mp4/dag/route_dag_ch1.mp4), [`dal_workflow_table.png`](out/dal_workflow_table.png), [`alloy_charge.mp4`](out/mp4/alloy_charge.mp4), [`doser_raise_section.png`](out/doser_raise_section.png), [`vacuum_press.mp4`](out/mp4/vacuum_press.mp4) |
+| 6 | 15:44 | Alloy route 2/7: melt and atomize in the rePowder | [`route_dag_ch2.mp4`](out/mp4/dag/route_dag_ch2.mp4), [`alloy_atomize.mp4`](out/mp4/alloy_atomize.mp4) |
+| 7 | 19:40 | Alloy route 3/7: sieve and print | [`route_dag_ch3.mp4`](out/mp4/dag/route_dag_ch3.mp4), [`alloy_print.mp4`](out/mp4/alloy_print.mp4) |
+| 8 | 24:56 | Alloy route 4/7: the powder, checked | [`route_dag_ch4.mp4`](out/mp4/dag/route_dag_ch4.mp4), [`alloy_powder.mp4`](out/mp4/alloy_powder.mp4) |
+| 9 | 28:46 | Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature | [`route_dag_ch5.mp4`](out/mp4/dag/route_dag_ch5.mp4), [`alloy_workflow.mp4`](out/mp4/alloy_workflow.mp4), [`edm_orientations.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/193778b/vertical-lab/out/edm_orientations.png) (193778b) |
+| 10 | 36:05 | Alloy route 6/7: sample prep: section, mount, grind and polish | [`route_dag_ch6.mp4`](out/mp4/dag/route_dag_ch6.mp4), [`alloy_prep.mp4`](out/mp4/alloy_prep.mp4) |
+| 11 | 41:20 | Alloy route 7/7: characterizing the build | [`route_dag_ch7.mp4`](out/mp4/dag/route_dag_ch7.mp4), [`alloy_characterize.mp4`](out/mp4/alloy_characterize.mp4) |
+| 12 | 45:49 | The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping | [`instruments_gallery.png`](out/instruments_gallery.png), [`tensile_h.mp4`](out/mp4/instruments/tensile_h.mp4), [`glovebox_tray.mp4`](out/mp4/instruments/glovebox_tray.mp4), [`glovebox.mp4`](out/mp4/instruments/glovebox.mp4), [`fumehood.mp4`](out/mp4/instruments/fumehood.mp4), [`fumehood_tray.mp4`](out/mp4/instruments/fumehood_tray.mp4), [`storage.mp4`](out/mp4/instruments/storage.mp4), [`powder_store_feed.mp4`](out/mp4/instruments/powder_store_feed.mp4), [`powder_store_lots.mp4`](out/mp4/instruments/powder_store_lots.mp4), [`packaging.mp4`](out/mp4/instruments/packaging.mp4) |
+| 13 | 49:17 | Fabrication: metal printers, DED, resin and PCB assembly | [`fabrication_tour.mp4`](out/mp4/fabrication_tour.mp4), [`ded.mp4`](out/mp4/instruments/ded.mp4) |
+| 14 | 52:52 | Scaling up: large-format printing and ship-part repair | [`scaleup.mp4`](out/mp4/scaleup.mp4) |
+| 15 | 54:52 | What doesn't fit, and getting a tray out | [`hip.mp4`](out/mp4/instruments/hip.mp4), [`tall_opening_bays.png`](out/tall_opening_bays.png), [`maintenance_access.png`](out/maintenance_access.png) |
+| 16 | 55:40 | How the models were checked | [`before_after.jpg`](out/register/before_after.jpg), [`before_after.jpg`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f9db700/vertical-lab/out/repowder_refine/before_after.jpg) (f9db700), [`interference_sheet.png`](out/interference_sheet.png), [`vlm_workflow_before_after.png`](out/collisions/vlm_workflow_before_after.png), [`round11_sheet.png`](out/collisions/round11_sheet.png) |
+| 17 | 56:51 | Maintenance over the long term, inside the workflow | [`upkeep_clip.mp4`](out/mp4/upkeep_clip.mp4), [`upkeep_year.png`](out/upkeep_year.png) |
+| 18 | 59:19 | The whole lab at speed: an hour, a day, a week, a month | [`timelapse.mp4`](out/mp4/timelapse.mp4) |
+
+```bash
+python3 audit_all.py selftest            # the stricter audit against cases with known answers
+ARM_AUDIT=1 xvfb-run -a python3 <clip>.py   # every frame: arm, movers (and the person in upkeep_clip.py) -> out/collisions/
+python3 audit_all.py summary; python3 audit_all.py sheet   # out/collisions/round11_summary.json, round11_sheet.png
+python3 people.py                        # the person's sheet (MakeHuman's CC0 assets fetched into .cache/makehuman/)
+python3 longform.py warm alloy_print     # pre-encode every finished clip while one still renders
+python3 longform.py; python3 longform.py upload
+```
+
+### Still open after round 11
+
+- **Not re-rendered.** These clips keep round 10's renders, with the collisions the table lists:
+  - chapters 4 and 6;
+  - the 8:00 clip (5 frames, by design);
+  - the bay-camera clip: 20 of its 21 frames are the arm in the cameras' see-through view cones, and it is fixed in code;
+  - the scale-up: a cart drives through the EOS's shut door at frame 110, not fixed.
+- **The set-up movie** (its second render, from 01:17 UTC) doesn't show the last fixes:
+  - camera E1 behind the Mastersizer;
+  - the Instron's junction box over its frame;
+  - the Instron's dock tape on its load axis.
+- **Cameras that see the room.** With their trays presented, A1 (26 %), F1 (22 %) and E1 (20 %) take in part of the room
+  through the opening, so those streams want a privacy crop. The arm misses posts D0, D1 and F0 by 11-12 mm in chapters
+  4, 6 and 7, tighter than a real cell would want.
+- **For Kardex:** support profiles only at our fixed slot heights, since a tray's rim, coupling plate and lines stand
+  over the 20 mm the profiles reach in.
+- **Assumed in the maintenance clip:**
+  - The iMicro's service panel is ours (KLA publishes no service drawing). It lifts 650 mm here, past its 420 mm guides.
+  - The tip turns in place, because a fist fills the 120 mm under the head; a real change would raise the head or lower
+    the stage.
+  - The extraction table's push bar is under the hips, so the person stoops 24°; a handle near 1 m would be better. The
+    table's size is still assumed.
+  - The person's hair reads as a cap, and the coat shows a seam at the waist.
+- **Chapter 5:**
+  - The break is always mid-bar here; a real one can leave a half only 4 mm to grip.
+  - The MiR's skirt stood over the Aconity target post's foot plate in sections 1-2. The dock has moved in code
+    (`1c36cef`), not in the render.
+  - The tongs graze a bar for one frame; fixed in code.
+- **Jar sizes** are estimates, and a full rack of 500 mL jars is about 45 kg.
+- **YouTube:** rounds 7-10's long-forms are superseded and still up; a `@claude-youtube` run can remove them.
+- **From before:**
+  - three each, and the 50 ft array, are Sterling's call;
+  - #327's lid isn't in chapter 2, and #328's 45° bars aren't animated;
+  - no measured data from a build is on screen.
+
+## Bottlenecks: from about one fully tested alloy a day to ten
+
+Sterling, on PR #318 (2026-11-08): "Approx. one full alloy tested per day was the estimation. How can we get that up
+to 10/day? What would be required?" [`bottleneck.py`](bottleneck.py) answers on the finale's own schedule
+(`timelapse.py`), generalised. With the finale's settings it reproduces that schedule exactly: 378 alloys atomized and
+324 fully tested in a year. The answer is in [`notes/bottleneck.md`](notes/bottleneck.md). It was PR #332, merged into
+this branch in round 21 (2026-12-05) with its counting bug fixed and its figures re-made on this branch's upkeep model
+(the notes' "Round 21" section has both sets of numbers).
+
+![The ladder](out/bottleneck_ladder.png)
+
+- **"One a day" is set by the crucible's staffing, not by a machine.** Three run slots a weekday give 0.91 a day,
+  with the rePowder busy 21 % of the time.
+- **Each fully tested alloy costs 2.2 runs.** Runs drip, builds fail, and the promoted alloys' 440 g takes 8 more runs
+  each: 40 % of all runs.
+- **Ten a day by the powder route (R11, 10.3 a day)** needs:
+  - the crucible round the clock: a person on every shift, or a crucible robot;
+  - 3 rePowders and 4 MIDIs;
+  - promoted alloys from the 400 cm³ crucible;
+  - five floor cells with fixed arms, the VLM keeping only the measuring instruments;
+  - 3 MiR250 + UR10e units;
+  - 2 furnaces, 2 CubXLs, 2 sieve-wash modules and 2 hot frames: 40 pieces of equipment in all, against 22 now;
+  - about 221 h of people's time a week (5.5 FTE), or about 103 h (2.6 FTE) with crucible robots. On PR #332's own
+    inputs of 8 November it was 207.7 h (5.2 FTE); the upkeep model has gained hours since.
+- **A DED front end reaches 11.9 a day (D3)** with one MX-Lab and the current rePowder and MIDI on a day shift for the
+  best 1 in 10. But DED's blocks solidify at about 10²-10⁴ K/s against LPBF's ~10⁶ K/s, so they can rank Al alloys
+  designed for LPBF wrongly.
+- **Per machine:** one rePowder at Sterling's 2-4 h makes 4.9-9.8 runs a day (85 % booked, 96 % up), or 2.25-7.6 fully
+  tested alloys depending on the promotion policy. One MIDI at 5 h a screening build carries 2.7 a day. One MX-Lab
+  carries about 18 a day.
+
+## Round 10: long-term maintenance, the doser's fall, vendor contacts, collisions to zero, the lab on round 9's models
+
+Sterling's comment of 2026-11-07 03:36 UTC on PR #318. The first run (03:37-04:23 UTC) stopped when the account ran out
+of model credits. The rest was done in the run of 22:07 UTC (`notes/round10_plan.md`, "Continuation").
+
+![Six frames of round 10](out/round10_sheet.png)
+
+### Every point checked: the ledger
+
+[`notes/feedback_ledger.md`](notes/feedback_ledger.md) goes through every comment Sterling wrote on #303 and on this
+PR. It checks each point against the branch and marks its status. Three early asks had never reached this branch:
+- three each of the OT-2, CubXL, H2D, A2L and A1 mini;
+- the 50 ft array;
+- whether to build our own VLM.
+
+### Long-term maintenance, inside the workflow
+
+[`upkeep.py`](upkeep.py) holds 121 maintenance tasks and 28 failure modes as data. Each has its interval, who does
+it, the downtime and the spares, with a source or "assumed". The same schedule that runs the alloys
+(`timelapse.simulate`) books all of them.
+
+It comes in four kinds:
+- calendar maintenance;
+- consumables changed by use;
+- reference checks the arm runs between jobs, onto control charts;
+- random failures, repaired by a person on the next shift, or by a vendor after a wait for parts.
+
+A person's task holds a Shuttle's opening, so the MiR drives off and works at the other Shuttle.
+[`notes/upkeep.md`](notes/upkeep.md) is the written answer. Over the model's year:
+- **The one person:** 31 h of their 40-hour week on average, at most 36. 13 h are at the atomizer's crucible and 18
+  on upkeep.
+- **Availability:** the route's stations average 99.0 %. The lowest are the atomizer (95.2 %), the two MiR250 + UR10e
+  units (95.3-95.4 %) and Shuttle 1's opening (95.6 %).
+- **Alloys:** 304 fully tested a year, against 324 with no upkeep and no failures. The failures cost the 20; planned
+  upkeep fits round the crucible's staffed hours, which set the pace. Someone on call at night would win back 7.
+- **Assumed:** 72 of the 121 intervals and all 28 failure rates. The other 49 cite a maker or a standard.
+
+[`upkeep_clip.py`](upkeep_clip.py) shows three of the tasks happening (116.8 s, 0 of 534 checked frames in collision;
+[notes](notes/upkeep_clip.md)):
+1. the week's schedule;
+2. the arm's daily check of the HR-202i with a 100 g E2 weight, onto a control chart;
+3. a person changing the iMicro's tip with tray E pulled out onto Kardex's extraction table. The arm then runs the
+   fused-silica check on the new tip as its next job.
+
+**The finale now shows the maintenance** ([notes](notes/timelapse.md)):
+- the person and visiting vendors are drawn where their task is;
+- an opening a person holds shows its tray there, and the arm keeps off that Shuttle;
+- each machine has a beacon: amber while it's out for upkeep, red while a fault waits;
+- a card of upkeep counters sits beside the throughput ones.
+
+The finale is 87.5 s (525 frames). The failure seed it shows, 303, is the unluckiest of eight tried: seeds 1-7 give
+312-321 alloys fully tested, and in one of them the busiest week reaches 41 h, over the 40-hour shift. The finale
+shows no tray pulled out, since that happens once in the year, as a repair, at the month scale.
+
+### The multi-doser: why a block can't shorten the fall, and the funnel
+
+**Yes, it's the latest:** powder-doser #185's head is still `353dae7`, chain carousel v5 with the HR-202i under the dose
+point, and Sterling's block comment is its last. Measured on v5's own geometry
+([`r10_doser_raise.py`](r10_doser_raise.py), [`out/doser_raise.json`](out/doser_raise.json)):
+
+![](out/doser_raise_section.png)
+
+- **The fall:** the auger exit is at 435.9 mm above the bench, and the balance's top at 312 mm.
+- **The carriage:** when parked, v5's electronics carriage sits 12.6 mm above the balance, and v5 keeps 10 mm clear
+  there. So a block under the balance can be at most 2.6 mm.
+- **The block needed:** bringing a cup's rim within 5 mm of the exit would take 148 mm, through the carriage and the
+  frame.
+- **Tray B has no room either:** the rig is 854 mm tall against the Shuttle's 856.5 mm.
+- **The vessel is already as high as it can go:** on the fork, the cup's rim passes 2.5 mm under the balance's side
+  door.
+- **The vial needs no funnel.** The 8 mm stream has 8.8 mm each side in its 25.6 mm mouth.
+- **The cups should have one, one per powder.** In the 12.7 mm bore the stream has only 2.35 mm each side, and a miss
+  lands on the rim or the pedestal: it is on the pan, so it is weighed as dosed without being in the cup. The funnel
+  rides on the shuttle's upper tine, off the pan, with its stem 4 mm above the bore.
+  - It's collision-checked along the shuttle's travel.
+  - The pan carries about 156 g of its 220 g.
+  - It isn't in chapter 1 yet.
+- **A shorter fall needs a change in powder-doser:** a spout per module, or parking the carriage away from the
+  balance's top.
+
+### Vendor contacts and quotes: #331
+
+**PR #331 was merged into this branch in round 21 (2026-12-05), so its files are here now:**
+[`procurement/`](procurement/), with [`infrastructure.md`](procurement/infrastructure.md),
+[`characterization.md`](procurement/characterization.md), [`production.md`](procurement/production.md) (each with a
+`.csv` of its rows), [`lab_answers.md`](procurement/lab_answers.md) and
+[`build_our_own_vlm.md`](procurement/build_our_own_vlm.md). What follows is round 10's summary of its second pass;
+the pack has grown since (the safety batch's makers, sections 22 to 41 of `infrastructure.md`).
+
+#331's second pass checked every contact on the vendor's own page, fetching through the Pi where the runner was
+blocked:
+- **The contacts:** of 88, 45 are verified, 27 partly verified and 16 unverified, each tagged with its URL and date or
+  the reason.
+- **Added:** 11 contacts, among them Utah partners for Solukon, Formlabs, Kardex and MiR.
+- **Corrected:** five entries.
+- **Purchasing:** [`lab_answers.md`](procurement/lab_answers.md) now answers the purchasing questions too: tax-exempt
+  status, PO and W-9, shipping terms, the loading dock and hazmat.
+- **No email was sent.**
+- **Still blocked even from the Pi:** Hitachi's, KLA's and Instron's pages; they need a person with a normal browser.
+  Modula sits behind Cloudflare.
+- **The first pass** answers whether to build our own VLM
+  ([`build_our_own_vlm.md`](procurement/build_our_own_vlm.md)): buy the lift; build what sits on and around the trays.
+
+### Collisions: chapters 4, 3, 7 and 6
+
+Sterling's question from round 8, "are there other things like that, that you didn't address yet?", applied to the
+arm. Round 9 had left collisions in four chapters.
+
+- **Chapter 4: 19 → 0 of 1,028 frames, and re-rendered** (1,309 frames, 218 s; [notes](notes/alloy_powder.md)).
+  - **The 16-frame sweep was on the way in to the MiniFlex, not on the way out.** The arm waited for the door in a
+    different IK branch from the one that is clear at the stage. Its straight line in then swung the upper arm
+    through the SEM, the MiniFlex's housing and a camera post. It now waits in the branch that is clear on the stage.
+  - **The opening door brushed the holder,** because the arm waited inside the door's swing. It now waits 480 mm back
+    (was 380).
+  - **A finger swept the holder as the vial turned over to sift.** The vial now sifts from 60 mm above the holder
+    (was 48). That this doesn't change the powder layer is assumed, not measured.
+- **Chapter 3: 7 → 0 in the changed sub-step, fixed in code** ([notes](notes/alloy_print.md)).
+  - **The forearm met the Aconity's lifted door,** going in and out with the jar. No other arm configuration cleared
+    it, and with the MiR parked further off the pour is out of reach. So the jar is carried 15 mm lower, its foot
+    17 mm above the chamber floor.
+  - **The seventh frame,** a fingertip on the sieving enclosure, showed up only in a 15 fps audit, not at the render's
+    6 fps.
+- **Chapter 7: 1 → 0 in the changed sub-step, fixed in code** ([notes](notes/alloy_characterize.md)). The wrist grazed
+  the VHX's stand while setting the bar down. Our loading slide now runs its carrier 140 mm out of the stage, not 110.
+  A real slide's travel would be set the same way, by what the wrist has to clear.
+- **Chapters 3 and 7's committed renders predate their fixes;** there wasn't render time for them this round.
+- **Chapter 6:** **456 of 3,539 → 0, and re-rendered** (1,816 frames, 302.7 s; [notes](notes/alloy_prep.md)). The render
+  audits its own 1,423 moving frames. Every hit in round 9's audit was traced:
+  - **In our model, the PX500's head column stood inside the bowl,** 95 mm behind its centre. So a 300 mm disc lifted
+    off the platen ran into it, and as modelled no disc could pass under the head at any height. The column now
+    stands behind the bowl's lip, still inside the machine's footprint. That is assumed: the column is hidden behind
+    the head in the SOP frames the model was fitted to.
+  - **Over the MX400's mold, the wrist camera hit the press** in all four IK branches. The gripper now turns 180°
+    there.
+  - **The pistons hung 4 mm into the holder's apertures when up,** so the holder couldn't slide on under them. Their
+    up gap is now 12 mm instead of 5.
+  - **The disc changes** were most of the frames: the forearm into the gripper, the upper arm through the bay's frame
+    and into the MiR's cabinet. Each move had simply kept the IK branch the last one left. Each approach is now a
+    joint move into a branch from which every straight line that follows is clear. The transfer between the
+    magazine and the platen is a planned move, not one 2 m straight line through the furnace's corner.
+  - **A disc lifted 8 mm in the magazine met the disc above.** It now lifts 4 mm.
+
+
+### The lab brought up to round 9
+
+- **The set-up movie** loads each tray from a scissor lift table at the opening; most items weigh 20-110 kg, more than
+  the arm's 12.5 kg or one person should lift.
+- **Added:** the dock utilities, and a reflow oven (Puhui T-962A) on tray H for the PCB line.
+- **The services, hookups and bay-camera clips** carry the vial to the v5 doser's shuttle, with the access table
+  under the bay.
+- **`setup_lab.py fit`:** all 15 trays (tray B's slot is 900 mm) and all 13 MiR docks check clear.
+- **One fix:** the first set-up render showed trays N and O's jars tinted teal and amber with no legend. A fade
+  piece that starts hidden now stays out of what the loading fades in (`54c3bdb`).
+- **Re-rendered on round 9's lab:** the set-up movie (118 s), and the hookups (40 s), services (34 s) and
+  bay-camera (32 s) clips.
+
+### Three each of the OT-2, CubXL, H2D, A2L and A1 mini
+
+Sterling asked for these on #303 (Nov 3). [`notes/three_each.md`](notes/three_each.md) is a plan to decide on, not a
+render:
+- **What's added:** 2 OT-2s, 2 CubXLs, 2 H2Ds, 2 A1 minis and 3 A2Ls.
+- **The safe layout** takes five new trays and 3,500 mm of column.
+- **A denser layout** takes four, but each printer tray then draws about 1,650 W against the UPS's 1,350 W.
+- **A third Shuttle is needed either way.** The free gaps in the two Shuttles are 390, 290, 15 and 290 mm, and the
+  shortest new tray needs 475 mm.
+- **It would stand where the Aconity MIDI is,** so the Aconity and the packaging station would have to move.
+- **For Sterling to decide:** whether the Aconity moves, and whether stored trays stay powered (a question for
+  Kardex).
+
+### The rePowder model: #327's second pass
+
+From the first run of round 10:
+- the chamber door hinges at the back;
+- two front swing-bolt clamps and the viewport are placed from DAL #189;
+- the control panel's keys are added;
+- a second held-out frame (T2 51:00) fits to 11.4 px RMS.
+
+The long-form shows the new before/after sheet. Chapter 2 still opens the lid about the old hinge until #327 is merged.
+
+### The long-form, round 10
+
+**[The vertical cloud lab, round 10](https://www.youtube.com/watch?v=aW5YoxPi0pM)** is on YouTube: unlisted, 1:00:03,
+42 YouTube chapters, built from what is committed here. New since round 9's
+[Y1cB7xoOZ_4](https://www.youtube.com/watch?v=Y1cB7xoOZ_4):
+- the maintenance chapter, before the finale, and the finale with upkeep on screen;
+- the doser figure in chapter 1;
+- chapters 4 and 6 re-rendered at 0 frames in collision;
+- the set-up, services and bay-camera clips on round 9's lab;
+- #327's second-pass sheet.
+
+| # | Starts | Chapter | Parts |
+|---|---|---|---|
+| 1 | 0:00 | A real VLM, then the plan | [`vlm_real_ck8QJhVqPiY.mp4`](out/footage/vlm_real_ck8QJhVqPiY.mp4) |
+| 2 | 0:23 | The lab set up from scratch | [`setup_lab.mp4`](out/mp4/setup_lab.mp4), [`tray_plan.png`](out/tray_plan.png) |
+| 3 | 2:40 | Services: UPS, automatic hookups, cabling and cameras | [`vlm_hookups.mp4`](out/mp4/vlm_hookups.mp4), [`vlm_services.mp4`](out/mp4/vlm_services.mp4), [`dock_lift_clearance.png`](out/dock_lift_clearance.png), [`vlm_cabling.mp4`](out/mp4/vlm_cabling.mp4), [`stream_cam.mp4`](out/mp4/instruments/stream_cam.mp4), [`bay_camera.mp4`](out/mp4/bay_camera.mp4) |
+| 4 | 5:33 | Tray A: the corrosion station, OT-2 and CubXL | [`ot2_corrosion_prep.mp4`](out/mp4/instruments/ot2_corrosion_prep.mp4), [`cubxl_corrosion.mp4`](out/mp4/instruments/cubxl_corrosion.mp4), [`vlm_workflow.mp4`](out/mp4/vlm_workflow.mp4) |
+| 5 | 9:52 | Alloy route 1/7: the charge cups, dosed, weighed and pressed under vacuum | [`route_dag_ch1.mp4`](out/mp4/dag/route_dag_ch1.mp4), [`dal_workflow_table.png`](out/dal_workflow_table.png), [`alloy_charge.mp4`](out/mp4/alloy_charge.mp4), [`doser_raise_section.png`](out/doser_raise_section.png), [`vacuum_press.mp4`](out/mp4/vacuum_press.mp4) |
+| 6 | 15:41 | Alloy route 2/7: melt and atomize in the rePowder | [`route_dag_ch2.mp4`](out/mp4/dag/route_dag_ch2.mp4), [`alloy_atomize.mp4`](out/mp4/alloy_atomize.mp4) |
+| 7 | 19:37 | Alloy route 3/7: sieve and print | [`route_dag_ch3.mp4`](out/mp4/dag/route_dag_ch3.mp4), [`alloy_print.mp4`](out/mp4/alloy_print.mp4) |
+| 8 | 24:52 | Alloy route 4/7: the powder, checked | [`route_dag_ch4.mp4`](out/mp4/dag/route_dag_ch4.mp4), [`alloy_powder.mp4`](out/mp4/alloy_powder.mp4) |
+| 9 | 28:43 | Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature | [`route_dag_ch5.mp4`](out/mp4/dag/route_dag_ch5.mp4), [`alloy_workflow.mp4`](out/mp4/alloy_workflow.mp4), [`edm_orientations.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/193778b/vertical-lab/out/edm_orientations.png) (193778b) |
+| 10 | 35:34 | Alloy route 6/7: sample prep: section, mount, grind and polish | [`route_dag_ch6.mp4`](out/mp4/dag/route_dag_ch6.mp4), [`alloy_prep.mp4`](out/mp4/alloy_prep.mp4) |
+| 11 | 40:49 | Alloy route 7/7: characterizing the build | [`route_dag_ch7.mp4`](out/mp4/dag/route_dag_ch7.mp4), [`alloy_characterize.mp4`](out/mp4/alloy_characterize.mp4) |
+| 12 | 45:15 | The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping | [`instruments_gallery.png`](out/instruments_gallery.png), [`tensile_h.mp4`](out/mp4/instruments/tensile_h.mp4), [`glovebox_tray.mp4`](out/mp4/instruments/glovebox_tray.mp4), [`glovebox.mp4`](out/mp4/instruments/glovebox.mp4), [`fumehood.mp4`](out/mp4/instruments/fumehood.mp4), [`fumehood_tray.mp4`](out/mp4/instruments/fumehood_tray.mp4), [`storage.mp4`](out/mp4/instruments/storage.mp4), [`powder_store_feed.mp4`](out/mp4/instruments/powder_store_feed.mp4), [`powder_store_lots.mp4`](out/mp4/instruments/powder_store_lots.mp4), [`packaging.mp4`](out/mp4/instruments/packaging.mp4) |
+| 13 | 48:43 | Fabrication: metal printers, DED, resin and PCB assembly | [`fabrication_tour.mp4`](out/mp4/fabrication_tour.mp4), [`ded.mp4`](out/mp4/instruments/ded.mp4) |
+| 14 | 52:18 | Scaling up: large-format printing and ship-part repair | [`scaleup.mp4`](out/mp4/scaleup.mp4) |
+| 15 | 54:19 | What doesn't fit, and getting a tray out | [`hip.mp4`](out/mp4/instruments/hip.mp4), [`tall_opening_bays.png`](out/tall_opening_bays.png), [`maintenance_access.png`](out/maintenance_access.png) |
+| 16 | 55:06 | How the models were checked | [`before_after.jpg`](out/register/before_after.jpg), [`before_after.jpg`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f9db700/vertical-lab/out/repowder_refine/before_after.jpg) (f9db700), [`interference_sheet.png`](out/interference_sheet.png), [`vlm_workflow_before_after.png`](out/collisions/vlm_workflow_before_after.png) |
+| 17 | 56:06 | Maintenance over the long term, inside the workflow | [`upkeep_clip.mp4`](out/mp4/upkeep_clip.mp4), [`upkeep_year.png`](out/upkeep_year.png) |
+| 18 | 58:22 | The whole lab at speed: an hour, a day, a week, a month | [`timelapse.mp4`](out/mp4/timelapse.mp4) |
+
+```bash
+python3 longform.py warm alloy_prep    # pre-encode every finished clip (here, all but alloy_prep) while a render runs
+python3 longform.py; python3 longform.py upload
+LONGFORM_SRC=alloy_prep.mp4=/tmp/old.mp4 python3 longform.py   # build from another copy of a clip
+```
+
+### Still open after round 10
+
+- **The doser's funnel isn't in chapter 1.** It is designed and collision-checked on our shuttle, but the arm's
+  funnel swaps aren't animated. Whether it's needed at all rests on powder-doser's test of how far the stream strays
+  over a 150 mm fall.
+- **Chapters 3 and 7 are fixed in code, not re-rendered.** Their audits covered only the changed sub-steps, and the
+  MiR bodies still aren't in any audit.
+- **The PX500's column and the polisher's tour clip:** the column's position behind the bowl is assumed and needs
+  checking on the lab's machine, and the polisher's tour clip still shows the old column.
+- **The maintenance model is mostly assumed:** all 28 failure rates and 72 of the 121 task intervals. The size of
+  Kardex's extraction table isn't published.
+- **Three each and the 50 ft array:** three each is a plan for Sterling to decide; the array isn't started.
+- **#331:** Hitachi's, KLA's and Instron's contacts need a person with a normal browser. The lab's own facts in
+  [`lab_answers.md`](procurement/lab_answers.md) (the contact person, the room, the budget, the dates) need filling in
+  before anything is sent.
+- **Still not merged:** #327's lid isn't in chapter 2, and #328's 45° bars aren't animated.
+- **No measured data from a build is on screen.** Every panel is badged real, computed or illustrative.
+- **YouTube:** rounds 7-9's long-forms are superseded and still up; a `@claude-youtube` run can remove them.
+
+## Round 9: the new multi-doser, a parked cap, plain jars, the bay floor, two arms on the atomizer, bars at three orientations
+
+Asked for on [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318) (2026-11-05 22:56 UTC, after watching
+round 8's long-form). Two sessions: the first, from 22:58, ran out of model credits at 23:31 with only the bay floor,
+the brief and the lab-wide jar committed; the second, from 03:14 on 2026-11-06, restarted nine streams from
+[`notes/round9_plan.md`](notes/round9_plan.md), which has the split, the rules and what happened to the render queue.
+Two pieces of the work have their own stacked PRs:
+[#327](https://github.com/vertical-cloud-lab/byu-vcl/pull/327) (the rePowder model against the lab's training video) and
+[#328](https://github.com/vertical-cloud-lab/byu-vcl/pull/328) (tensile bars at three build orientations through the
+wire EDM).
+
+![Round 9's changes, six frames from the final renders](out/round9_sheet.png)
+
+### The multi-doser is chain carousel v5, on an HR-202i under the dose point
+
+- **powder-doser's own CAD, verbatim:** `cad/chain-carousel-v5/` at `353dae7` and the helpers it imports, copied into
+  [`multidoser/`](multidoser/) with their SHA-256s, and run by [`carousel.py`](carousel.py) with the rig's own
+  kinematics (the chain, the electronics carriage's lift bar and tilt, the auger, the doors). Round 8's v2 copies are gone.
+- **The balance stands under the dose point,** inside the U-shaped base and touching nothing of the doser; no funnel and
+  no load cell. The dose falls 154 mm into the vessel, by weight.
+- **A UR10e can't reach v5's pan:** the 2F-85's knuckles span 127-138 mm and the frame posts leave 117. So a fork shuttle
+  of ours carries the vessel through a port in the side panel and the balance's side door onto a pedestal riser on the
+  pan, and pushers of ours open the balance's doors (v5 opens them by hand and says a robot-served station needs an
+  actuator).
+- **The 8:37 vial stands upright** (it lay on its side in round 8): 111.8 s, 671 frames, on the whole floor with the
+  Shuttles drawn open; 0 of 574 checked frames in collision.
+- **Chapter 1's charge cups** ride the shuttle onto the pedestal on the HR-202i's pan and are dosed in place by weight,
+  with no funnels and nothing shared between powders: 254 s, 1,526 frames, 0 of 1,145 checked frames in collision.
+- **Tray B's slot is 900 mm** (`vlm.COLUMNS`, was 775), which moves tray E up 125 mm. v5 stands 860 mm, 3.5 mm over
+  the 856.5 mm product height, so its top panel is laid on the rails (854 mm), and the rig is no longer turned on the
+  tray, so the balance's side door faces the arm.
+- Details, sources and what is ours: [`notes/multidoser.md`](notes/multidoser.md), [`notes/alloy_charge.md`](notes/alloy_charge.md).
+
+### The CubXL's second cap
+
+The magnet holds one cap at a time, so the clip now keeps a second cap on an **empty parking vial** in holder seat 6.
+DAL's own convention already parks the electrode's cap in a vial ([DAL PR #180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180),
+`cubxl-setup.md` §3). DAL's 13 steps, run strictly one stock at a time, never have two caps off; the clip now keeps the
+artificial seawater open through the sulfide addition, the case that needs the parking spot. Checked for interference
+in MuJoCo; [`r9_cubxl.py`](r9_cubxl.py), [`notes/cubxl_corrosion.md`](notes/cubxl_corrosion.md).
+
+### Jars: clear glass, a black cap, and a legend when something is pointed out
+
+Every jar in the 581-jar store (trays N and O), the sample store (tray J) and the packaging station is the lab-wide jar
+in [`props.py`](props.py) (`jar_parts`): clear glass, a matte black cap, a white label, the powder showing. Where a clip
+points something out (the master alloys, a size cut, one run's lots), those jars are tinted for a few seconds while a
+legend says what the tint means, then fade back. The chapters' own jars follow the same rule.
+
+**Which containers for powder?** Glass is fine for what the lab holds now: small sealed lots of coarse powder in a
+dehumidified room, handled by a force-limited gripper. It isn't what the standards prefer for aluminium: NFPA 484 and
+the Aluminum Association's TR-2 ask for conductive, grounded containers, and glass can't be grounded; HDPE is worse
+for static and a poor long-term moisture barrier; powder makers ship large lots in metal. So: clear glass with a
+PTFE-lined black cap for the 30-500 mL working jars, grounded racks and dosing path, and fines under about 63 µm, Mg and
+Al-Li master alloy in gasketed metal cans or the glovebox. Sources in [`notes/lab_r8.md`](notes/lab_r8.md#which-containers-for-powder-is-glass-ok).
+
+### The bay has a floor
+
+Kardex's order sheet puts the access table (TH1) at 833 mm, 21 mm under the presented tray. Only the cover's 80 mm lip
+was drawn, so an empty bay showed air. The table is now a closed floor from the cover back to the shutter, with a sill
+under the shutter ([`vlm.py`](vlm.py)). Every clip re-rendered this round shows it.
+
+### Chapter 2: two mobile manipulators open the furnace, on ballasted bases
+
+- **The second MiR250 + UR10e parks beside the first.** Arm 2 holds the lid down while arm 1 opens the latch, and again
+  while arm 1 closes it, as two hands do in training video T4 (5:23). Arm 1 swings the lid alone: from 95° up, the lid
+  would hit arm 2's forearm, which the first audit found.
+- **Arm 2 presses about 100 N (an estimate) with its tool leaning 25°**; straight down was out of its reach from there.
+- **Each base carries a 131 kg steel plate** (760 × 550 × 40 mm, ours) under its cabinet, labelled as the units arrive.
+  The payload is about 206 kg against the MiR250's 250 kg; the centre of gravity drops from 442 to 389 mm.
+
+  | Load | Tips at, with / without the plate | Slides at, with / without |
+  |---|---|---|
+  | Arm 1 pulls the latch (100 N expected, 200 N stiff) | 829 / 466 N | 891 / 505 N |
+  | Arm 1 pushes the latch shut | 846 / 483 N | 891 / 505 N |
+  | Arm 2's 100 N press (the weakest case) | 648 / 377 N | 2,087 / 1,173 N |
+
+  Even without the plates, every load is held at least 2.3 times over. The press force, the lid's mass, the caster
+  positions and the cabinet's mass are estimates; [`out/alloy_atomize_stability.json`](out/alloy_atomize_stability.json).
+- **Rendered:** 223.5 s at 6 fps, 32 s of it the lab's footage in 8 pieces; **0 of 920 frames in collision, both arms.**
+  The lid still opens about the old model's hinge: [#327](https://github.com/vertical-cloud-lab/byu-vcl/pull/327) puts
+  it at the back, from T4, and lists the edits this chapter needs when it merges.
+  [`notes/alloy_atomize.md`](notes/alloy_atomize.md).
+
+### Chapter 3: the sieves cleaned without a person, and the MIDI's door
+
+- **A wash module beside the tipper** (`sieve_station.wash_parts`, on a 450 mm extension of the bench, with its own
+  hood and duct, our design). The chapter takes the No. 325 through it: turned over the funnel and vibrated to get the
+  trapped powder out dry, set on a basket ring and lowered into an ultrasonic IPA tank, raised through a warm-air knife,
+  back to the tipper and the stand. The other five sieves would take the same cycle; they aren't drawn through it.
+- **Is that a sound way to clean test sieves? Mostly, with three cautions.**
+  - Retsch cleans meshes finer than 500 µm in an ultrasonic bath for 2-3 min, the sieve held off the tank floor;
+    nothing was found for sonicating meshes under about 20 µm.
+  - Dry below 80 °C with the sieve upright (Retsch), and with a low-pressure slot, not a compressed-air jet, which
+    distorts the openings (DAL #234).
+  - IPA rather than water because fine Al in water makes hydrogen. But DAL #234 says not to put IPA in an ordinary
+    ultrasonic cleaner, so the module sonicates indirectly: IPA in a closed vessel inside a water jacket, a few hundred
+    mL, under extraction and grounded, or an explosion-proof unit for a direct bath.
+- **About 12-15 min a sieve, 75-90 min for the stack** with one module (an estimate). The cheaper answer may be DAL
+  #234's own: a dedicated sieve set per alloy family, which makes washing a between-campaign job.
+- **The MIDI's door** lifts about its top edge (chapter 5's fix), and the jars are the lab-wide jar, tinted with a legend
+  for the size cuts for 6 s, then plain again.
+- **Rendered:** 1,816 frames, 302.7 s at 6 fps, with only tray F populated (the chapter fetches no tray). The last audit,
+  on the code just before the render, found 7 of 3,402 frames in collision: the forearm against the MIDI's new lift-up
+  door going into and out of the chamber (6), and a fingertip against the enclosure (1). The wash module's own moves are
+  clear. [`notes/alloy_print.md`](notes/alloy_print.md).
+
+### Chapter 4: the Mastersizer's laser in one cutaway, the S2 PUMA's transfer seen
+
+- **The Mastersizer in one cutaway:** the ghosted body is gone. Its outer covers are one piece that fades fully out for
+  the measurement, the optics sit bare on their base plate, the cell cassette is sectioned along the beam, and the
+  camera looks from the laser's end, high and in front, so the laser, the beam, the cell and the detector are in one
+  frame.
+- **27:13, the S2 PUMA:** its hood and body go see-through in the first step, before the cup moves, and stay so, so the
+  cup's whole path through the hatch and down the lift ring is seen.
+- **Round 8's 23 collision frames:** a via pose over the MiR after the holder is set in the MiniFlex, and 48 mm (was 26)
+  between the vial and the holder while it sifts. **The final render audits at 19 of 1,028 frames,** in the same three places as before the last two fixes: the right
+  finger brushing the holder while the vial sifts (2), the held holder touching the MiniFlex's door (1), and the arm
+  sweeping the SEM's and MiniFlex's housings and tray D's camera post on its way back from the MiniFlex (16). The fix is
+  still a waypoint straight out of the doorway before the arm turns.
+- **Rendered:** 1,309 frames, 218 s, 6 fps, with the trays that can show built (D, E, M and those behind the openings).
+  [`notes/alloy_powder.md`](notes/alloy_powder.md).
+
+### Chapter 5: the lance, the clamp, bars at two orientations, the test in the hot chamber
+
+- **The MIDI's door lifts about its top edge, out and up to 165°.** Rounds 4-8 hinged it on the left, swinging into
+  the chamber. From AMAZEMET's photo of its MIDI (the handle centred on the door's lower edge) and Aconity's photo of the
+  MIDI+ with its flap raised; no photo of an open MIDI itself was found ([`alloy_models.py`](alloy_models.py)).
+- **28:08, the lance:** now 400 mm long, so the gripper stays outside the chamber and the nozzle inside the 170 mm bore;
+  36 sweep poses checked with FCL, the hose included, with no contact.
+- **How the depowdering box holds the plate:** its stud locks in a zero-point chuck and three swing clamps close over the
+  rim before it turns, and open after (ours; Solukon's SFM-AT200 page doesn't say).
+- **Two build orientations on the plate:** two vertical bars beside the four flat ones, cut in the same EDM pass, caught
+  in troughs, rinsed and racked. The 45° bars and the options are in
+  [#328](https://github.com/vertical-cloud-lab/byu-vcl/pull/328).
+- **32:20, the test in the hot chamber:** the 3119-608's front wall was solid behind its door and its controller stood
+  24 mm into the column; both fixed. The test is now a cutaway from the right, past the right column, with nothing
+  see-through.
+- **Round 8's six colliding poses:** the park, jar, rack and cradle moves now take the first clear approach. The planner
+  reports no move that starts or ends in collision. The frame-by-frame audit was stopped at 05:45 to free its slot, so
+  the moves in between are not checked.
+- **Rendered:** 385 s at 6 fps, 2,309 frames, with only tray F populated (the Shuttles stay clad).
+  [`notes/alloy_workflow.md`](notes/alloy_workflow.md).
+
+### Chapter 6, whole: the PX500's mounts stand free and its pistons press them
+
+- **The holder holds nothing.** Each 38.1 mm mount sits free in a stepped bore with a 5 mm back ledge (ours): no set
+  screw, no clip. The PX500's six individual-force pistons (`r8_prep.py`'s `pistons`) come down onto the mounts' backs
+  for each grind and lift off after, so with the pistons up the mounts just stand in their holes. A close-up shows each
+  one.
+- **How a mount stays in when the holder is lifted isn't published.** The chapter loads it face up against the ledge, and
+  a light O-ring grip in the bore holds it while the holder is turned over: an assumption. The other way is to leave
+  the holder on the head and load mounts one at a time. LECO's PX series page says only that the holder indexes "to
+  make loading easier".
+- **The whole chapter is rendered this time:** 1,816 frames, 302.7 s, to the cloth and alumina and the hand-over to
+  chapter 7 (round 8 stopped at the first grind).
+- **Its arm audit is not clean: 456 of 3,539 checked frames are in collision,** in 90 runs. 51 are the wrist camera
+  against the mounting press; 405 are in the polishing, mostly the forearm folding into the gripper and the upper arm
+  into the bay and the MiR's cabinet while it carries a disc to and from the magazine. Fixing them is new poses for the
+  disc changes and an hour's re-render, which didn't fit this round.
+  [`notes/alloy_prep.md`](notes/alloy_prep.md), [`out/collisions/alloy_prep.json`](out/collisions/alloy_prep.json).
+
+### Chapter 7, re-rendered with round 8's last fixes
+
+Round 8's committed render had 13 frames in collision at the iMicro's unload and an HM-220 close-up that looked into
+Shuttle 2's frame; both fixes were in the code but not rendered. Re-rendered on them and on the bay floor: 1526 frames,
+254 s. One frame is left, the wrist grazing the VHX's stand (frame 1246). [`notes/alloy_characterize.md`](notes/alloy_characterize.md).
+
+### The long-form, round 9
+
+**[The vertical cloud lab, round 9](https://www.youtube.com/watch?v=Y1cB7xoOZ_4)** (unlisted, 57 min 25 s, 39 YouTube
+chapters), built at 07:53 UTC on 2026-11-06 from the clips committed by then. The MP4 isn't committed (174 MB); its
+sha256 is in `out/youtube.json`.
+
+![The long-form, one frame per part](out/longform_sheet.png)
+
+| # | Starts | Chapter | Parts |
+|---|---|---|---|
+| 1 | 0:00 | A real VLM, then the plan | [`vlm_real_ck8QJhVqPiY.mp4`](out/footage/vlm_real_ck8QJhVqPiY.mp4) |
+| 2 | 0:23 | The lab set up from scratch | [`setup_lab.mp4`](out/mp4/setup_lab.mp4), [`tray_plan.png`](out/tray_plan.png) |
+| 3 | 2:38 | Services: UPS, automatic hookups, cabling and cameras | [`vlm_hookups.mp4`](out/mp4/vlm_hookups.mp4), [`vlm_services.mp4`](out/mp4/vlm_services.mp4), [`dock_lift_clearance.png`](out/dock_lift_clearance.png), [`vlm_cabling.mp4`](out/mp4/vlm_cabling.mp4), [`stream_cam.mp4`](out/mp4/instruments/stream_cam.mp4), [`bay_camera.mp4`](out/mp4/bay_camera.mp4) |
+| 4 | 5:32 | Tray A: the corrosion station, OT-2 and CubXL | [`ot2_corrosion_prep.mp4`](out/mp4/instruments/ot2_corrosion_prep.mp4), [`cubxl_corrosion.mp4`](out/mp4/instruments/cubxl_corrosion.mp4), [`vlm_workflow.mp4`](out/mp4/vlm_workflow.mp4) |
+| 5 | 9:50 | Alloy route 1/7: the charge cups, dosed, weighed and pressed under vacuum | [`route_dag_ch1.mp4`](out/mp4/dag/route_dag_ch1.mp4), [`dal_workflow_table.png`](out/dal_workflow_table.png), [`alloy_charge.mp4`](out/mp4/alloy_charge.mp4), [`vacuum_press.mp4`](out/mp4/vacuum_press.mp4) |
+| 6 | 15:26 | Alloy route 2/7: melt and atomize in the rePowder | [`route_dag_ch2.mp4`](out/mp4/dag/route_dag_ch2.mp4), [`alloy_atomize.mp4`](out/mp4/alloy_atomize.mp4) |
+| 7 | 19:22 | Alloy route 3/7: sieve and print | [`route_dag_ch3.mp4`](out/mp4/dag/route_dag_ch3.mp4), [`alloy_print.mp4`](out/mp4/alloy_print.mp4) |
+| 8 | 24:37 | Alloy route 4/7: the powder, checked | [`route_dag_ch4.mp4`](out/mp4/dag/route_dag_ch4.mp4), [`alloy_powder.mp4`](out/mp4/alloy_powder.mp4) |
+| 9 | 28:27 | Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature | [`route_dag_ch5.mp4`](out/mp4/dag/route_dag_ch5.mp4), [`alloy_workflow.mp4`](out/mp4/alloy_workflow.mp4), [`edm_orientations.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/193778b/vertical-lab/out/edm_orientations.png) (193778b) |
+| 10 | 35:18 | Alloy route 6/7: sample prep: section, mount, grind and polish | [`route_dag_ch6.mp4`](out/mp4/dag/route_dag_ch6.mp4), [`alloy_prep.mp4`](out/mp4/alloy_prep.mp4) |
+| 11 | 40:33 | Alloy route 7/7: characterizing the build | [`route_dag_ch7.mp4`](out/mp4/dag/route_dag_ch7.mp4), [`alloy_characterize.mp4`](out/mp4/alloy_characterize.mp4) |
+| 12 | 45:00 | The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping | [`instruments_gallery.png`](out/instruments_gallery.png), [`tensile_h.mp4`](out/mp4/instruments/tensile_h.mp4), [`glovebox_tray.mp4`](out/mp4/instruments/glovebox_tray.mp4), [`glovebox.mp4`](out/mp4/instruments/glovebox.mp4), [`fumehood.mp4`](out/mp4/instruments/fumehood.mp4), [`fumehood_tray.mp4`](out/mp4/instruments/fumehood_tray.mp4), [`storage.mp4`](out/mp4/instruments/storage.mp4), [`powder_store_feed.mp4`](out/mp4/instruments/powder_store_feed.mp4), [`powder_store_lots.mp4`](out/mp4/instruments/powder_store_lots.mp4), [`packaging.mp4`](out/mp4/instruments/packaging.mp4) |
+| 13 | 48:28 | Fabrication: metal printers, DED, resin and PCB assembly | [`fabrication_tour.mp4`](out/mp4/fabrication_tour.mp4), [`ded.mp4`](out/mp4/instruments/ded.mp4) |
+| 14 | 52:03 | Scaling up: large-format printing and ship-part repair | [`scaleup.mp4`](out/mp4/scaleup.mp4) |
+| 15 | 54:03 | What doesn't fit, and getting a tray out | [`hip.mp4`](out/mp4/instruments/hip.mp4), [`tall_opening_bays.png`](out/tall_opening_bays.png), [`maintenance_access.png`](out/maintenance_access.png) |
+| 16 | 54:51 | How the models were checked | [`before_after.jpg`](out/register/before_after.jpg), [`before_after.jpg`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4885eb7/vertical-lab/out/repowder_refine/before_after.jpg) (4885eb7), [`interference_sheet.png`](out/interference_sheet.png), [`vlm_workflow_before_after.png`](out/collisions/vlm_workflow_before_after.png) |
+| 17 | 55:44 | The whole lab at speed: an hour, a day, a week, a month | [`timelapse.mp4`](out/mp4/timelapse.mp4) |
+
+- **Re-rendered this round:** chapters 1-7, the 8:37 clip, the CubXL clip, and the sample-store, jar-store and
+  packaging clips. Each changed chapter's card says what changed; chapter 6's says its disc changes still collide.
+- **From the two new PRs,** taken from their branches at pinned commits without merging (`longform.py`'s `gitstill`):
+  the three build orientations after chapter 5 (#328) and the rePowder refit among the checks (#327).
+- **Not re-rendered, so still round 8's:** the set-up movie, the services, hookups and bay-camera clips, and the
+  finale. They still show the coloured jar lids, the v2 doser on tray B, tray B's old 775 mm slot and the bay without
+  its floor.
+
+### Still open after round 9
+
+- **Collisions left in the renders:**
+  - chapter 6: 456 of 3,539 checked frames, 405 of them in the disc changes (the forearm folding into the gripper, the
+    upper arm into the bay and the MiR's cabinet) and 51 of the wrist camera against the mounting press;
+  - chapter 4: 19 of 1,028, above;
+  - chapter 3: 7 of 3,402, audited on the code just before the render: the forearm against the MIDI's new lift-up door
+    going into and out of the chamber (6), a fingertip against the enclosure (1);
+  - chapter 5: not audited frame by frame (the audit was stopped at 05:45 to free its slot); the planner reports no move
+    starting or ending in collision;
+  - chapter 7: 1 frame, the wrist grazing the VHX's stand;
+  - chapters 1 and 2 and the 8:37 clip: 0;
+  - the MiR250 bodies aren't checked in chapters 2-7 (#321's `audit_mir.py` wasn't brought over). *Round 21 brought it
+    over and ran it: [the two audits](#the-two-audits-round-21).*
+- **The rePowder:** #327's lid (hinged at the back) isn't in chapter 2 yet; its notes list the edits. Its clamps,
+  fittings, chamber door and viewport aren't refitted. Arm 2 opening the container's flange clamp isn't animated, and in
+  the side view of the latch arm 1's gripper hides the lever.
+- **The doser station's robot parts are ours,** not powder-doser's: the fork shuttle, the pedestal and the door pushers
+  should go to powder-doser as an issue if the station is to be robot-served. The lab's documented 0.1 mg balance is an
+  HR-100A (102 g), and a Cu charge cup weighs 135.7 g: the HR-202i (220 g) is a candidate, and A&D has discontinued it
+  for the GH-202. Chapter 1's dose close-up is crowded by the balance's frame. `reach.py` and the doser's box in
+  `services.py` still use round 8's positions, and the tray plan figure predates tray B's 900 mm slot.
+- **The CubXL's close-up of the parked cap** is too tight to see the cap well; a pulled-back camera is in the notes,
+  not rendered. Whether the magnet seats and lifts a cap 33 mm from the stocks is untested.
+- **Chapter 3's plate prints flat bars only;** chapter 5's has the vertical ones too (`Aconity(zbars=True)` would match).
+  The 45° bars are in #328's figures, not animated.
+- **How a mount stays in the PX500's holder when it is lifted** is assumed (a light O-ring grip in the bore); LECO
+  publishes nothing. Ask LECO, or look on the lab's machine.
+- **Tour clips not re-rendered:** the XRD, Mastersizer, XRF, polisher, furnace and floor Instron (not in the long-form).
+- **`runner_guard.py` serves strictly in order,** so a job that needs more memory than is free holds up every job
+  behind it; it cost about 25 slot-minutes this round. Worth letting a job that fits go past, for a while.
+- **On YouTube,** round 7's and round 8's long-forms and clips are superseded and still up; the upload token can't
+  delete. A `@claude-youtube` run can remove them or leave them out of a playlist.
+
 ## Round 8: the route in seven chapters, sample prep, the powder checked, scaling up, the lab at speed
 
 Asked for on [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318) (2026-11-05 00:37 UTC, after watching
@@ -433,7 +2786,8 @@ with eight agents rendering, auditing and encoding on the runner's 4 cores and 1
   - **Chapter 3:** 4 min 14 s. 0 of 1112 in collision, where round 7 had 97.
 - **Still open:**
   - Chapter 3 was rendered against round 7's EDM and Instron models in the background.
-  - The MiR bodies aren't collision-checked here: #321's `audit_mir.py` wasn't brought over.
+  - The MiR bodies aren't collision-checked here: #321's `audit_mir.py` wasn't brought over. *(It was in round 21:
+    [the two audits](#the-two-audits-round-21).)*
 
 ### Scaling up: an EOS M 400-4 and a Meltio robot cell
 
@@ -707,7 +3061,7 @@ unique alloys fully tested and printed."
 ### Other PRs
 
 - **#321's MiR250 ramps** are brought over into `props.py` (`ramp_secs`, `ramp_peak`, `ramp_frac`, `s_curve`, and
-  `unease`, there rather than in `scene.py`). Chapters 2–7 drive with them. Its `audit_mir.py` wasn't brought over.
+  `unease`, there rather than in `scene.py`). Chapters 2–7 drive with them. Its `audit_mir.py` wasn't brought over (it was in round 21).
 - **#320 and #321 had nothing newer** than the commits `longform.py` pins (`5a39245`, `a34367a`). The exception is
   #320's set-up with trays G–I in one Shuttle, which round 7's two-Shuttle set-up replaced.
 - **#258, the lab's SEM/EDS polishing SOP,** sets chapter 6's grits, settings and rinses. Its step 7, now 0.1 µm diamond
@@ -741,7 +3095,8 @@ unique alloys fully tested and printed."
     those stretches for splicing.
 - **Chapter 3 was rendered against round 7's EDM and Instron models in the background,** before chapter 5's catch
   comb.
-- **The MiR250 bodies aren't collision-checked** in chapters 2–7: #321's `audit_mir.py` wasn't brought over.
+- **The MiR250 bodies aren't collision-checked** in chapters 2–7: #321's `audit_mir.py` wasn't brought over. *Round 21
+  brought it over and ran it on chapters 1 to 7: [the two audits](#the-two-audits-round-21).*
 - **Not modelled, captions only:**
   - the SOP's 0.1 µm diamond step on the VibroMet 2, and its ultrasonic cleans (chapter 6);
   - the tongs' linkage (chapter 5).
@@ -859,7 +3214,7 @@ Code: [`instruments_r7.py`](instruments_r7.py). Sources: [`notes/instruments_r7.
   - The nearest dock is 158 mm from the extractor at any height, empty or carrying any tray, docked or pulled back.
   - A tray passes its own pulled-back dock 22 mm clear.
   - The one tight spot was the plate's inserts against the extractor's carriages, 3.5 mm. The plate face is now sunk
-    6 mm and the stroke is 60 mm.
+    6 mm and the stroke is 60 mm (75 mm since round 12's CombiTac dock, `notes/coupling.md`).
 
   ![The docks against the lift](out/dock_lift_clearance.png)
 - **The retractable line is dropped.** While its tray was out, the line spanned the shaft.
@@ -1509,7 +3864,11 @@ Round 5 rebuilt the unit from the real parts, with height, pan and tilt joints:
     sealer, the foam shipper and the Zebra, the station is about 1990 × 650 × 229 mm.
   - Whether a powder is dangerous goods depends on a test (UN N.1 / N.5), not the alloy's name. Coated aluminium
     powder is UN 1309 (Class 4.1) and uncoated UN 1396 (4.3), and USPS takes no flammable solid abroad.
-  - The QR code in the clip is a placeholder pattern.
+  - The jar label's QR code is a real one since round 21 (PR #321's scannable code, brought over): it holds the
+    label's five lines, 37 x 37 modules at 3 px each at 720p, and reads back with OpenCV both as drawn and after a
+    JPEG at quality 40 ([`out/packaging_qr.png`](out/packaging_qr.png), `python3 instruments_lab.py qr`). The clip
+    in the long-form is still round 15's render, with the placeholder pattern, until the packaging tour is drawn
+    again.
 
 ### Could a hot isostatic press fit on the VLM? No.
 
@@ -2100,12 +4459,24 @@ electric one, open to the air.
 ## Running it
 
 ```bash
-pip install cadquery pyvista trimesh pycollada pillow numpy scipy python-fcl   # plus ffmpeg and gifsicle
+pip install cadquery pyvista trimesh pycollada pillow numpy scipy python-fcl mujoco coacd psutil   # plus ffmpeg, gifsicle, xvfb
+pip install qrcode opencv-python-headless   # the packaging label's QR code (tour.py packaging), and reading it back (instruments_lab.py qr)
+pip install google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2   # for youtube_upload.py, longform.py upload
+# round 16: the long-form from this round's renders, then round 15's clips recovered from its YouTube copy
+python3 r15_recover.py fetch --proxy socks5h://127.0.0.1:1080   # through `ssh -D 127.0.0.1:1080 -N -f <user>@<pi>`
+python3 r15_recover.py cut                                # -> out/r15/ (53 clips), out/r15_recovered.json
+python3 render_r16.py queue setup workflow waste ...      # this round's renders -> out/r16/ (runner_guard slots)
+python3 r16_gifs.py setup_lab waste_clip ...              # a clip rendered for the long-form -> its GIF and still
+python3 longform.py audit && python3 longform.py && python3 longform.py upload   # LONGFORM_HD_DIR=r16,r15 by default
 xvfb-run -a python3 animate.py assembly loading workflow disassembly full   # full joins the first three MP4s
 PREVIEW=1 xvfb-run -a python3 animate.py workflow        # the last frame of each sub-step, to /tmp
 python3 reach.py                                          # the arm study -> out/reach.json
 xvfb-run -a python3 tour.py                               # round 3: every instrument -> out/instruments/, out/mp4/instruments/
 python3 tour.py gallery join table                        # the gallery, the joined tour MP4, out/instruments.json
+python3 ups.py                                            # each tray's UPS, sized -> out/ups.json (notes/ups.md)
+python3 ups.py figure; xvfb-run -a python3 ups.py lineup  # out/ups_sizing.png, out/ups_lineup.png
+python3 waste.py                                          # the waste streams -> out/waste_model.json, out/waste_streams.png
+xvfb-run -a python3 waste_station.py                      # the waste station's still -> out/waste_station_still.png
 xvfb-run -a python3 line.py                               # the trays D-F, the line and the rail -> out/vlm_line.gif
 python3 charge.py                                         # the alloy route's charge recipe -> out/alloy_recipe.json
 xvfb-run -a python3 alloy_charge.py                       # chapter 1 with the vacuum press -> out/alloy_charge_vacuum.*
@@ -2180,6 +4551,7 @@ VIZ3D_FPS=6 xvfb-run -a python3 alloy_prep.py          # chapter 6, sample prep
 VIZ3D_FPS=6 xvfb-run -a python3 alloy_characterize.py  # chapter 7
 VIZ3D_FPS=6 xvfb-run -a python3 scaleup.py             # the EOS M 400-4 and the Meltio cell
 python3 timelapse.py model; VIZ3D_FPS=6 xvfb-run -a python3 timelapse.py   # the finale and its throughput model
+python3 bottleneck.py                                  # from one alloy a day to ten: the ladder, capacity per machine
 VIZ3D_FPS=6 xvfb-run -a python3 animate.py workflow    # the 9:09 clip, in the whole lab
 ARM_NO_PLAN=1 VIZ3D_FPS=6 xvfb-run -a python3 setup_lab.py   # the set-up, every round-8 model (3.5 GB without the planner)
 VLAB_ONLY_TRAYS=DEKL ARM_AUDIT=1 xvfb-run -a python3 alloy_characterize.py   # an audit with only the trays the arm works at

@@ -56,7 +56,7 @@ import vlm as V                       # noqa: E402
 import warehouse as W                 # noqa: E402
 
 NAME = "alloy_powder"
-TITLE = "Vertical cloud lab: the alloy route 4/7, the powder checked"
+TITLE = "Vertical cloud lab, the alloy route 4/7: the powder checked"
 HERE = Path(__file__).resolve().parent
 X2 = SL.X2
 DOCK1 = W.dock_pose("vlm")                       # (0, -1932, 0): Shuttle 1's dock
@@ -243,7 +243,9 @@ def build():
     blk = P.pocket_block(-34.0, 34.0, -34.0, 34.0, [(0.0, 0.0, pp["cup_d"] / 2 + 2.0)], floor=18.0)
     sc.add("p_caddy/block", blk, P.RACK_C, "p_caddy", specular=0.25)
     sc.parent["p_caddy"] = cab
-    sc.gmat["p_caddy"] = T((CADDY_AT[0], CADDY_AT[1], P.AMR_TOP - 20.0))
+    # round 11: on the arm's 20 mm mounting plate (props.mir250: |x| < 170, its top at P.AMR_TOP), not 20 mm down in it
+    # at the cabinet's top: the pocket's floor was 2 mm under the plate's top, so the cup was set down into the plate
+    sc.gmat["p_caddy"] = T((CADDY_AT[0], CADDY_AT[1], P.AMR_TOP))
     # the falling powder (points)
     sc.add("p_stream", pv.PolyData(np.zeros((1, 3))), P.POWDER, "p_stream", style="points", point_size=3.0,
            render_points_as_spheres=True)
@@ -252,7 +254,76 @@ def build():
     return sc, L, u, R_, ov, ms_grains
 
 
+MS_LID = 1.0                          # how far the Aero S cover opens, along MS_LID_PATH
+# Round 13: the cover lifts 130 mm and is set aside to the right, in front of the bench's right half, instead of the
+# model's way (instruments.mastersizer: to the left, over the iMicro beside it, 50 mm into its cabinet, panel and lid,
+# 6 frames). Opened only part of the way left (55 %, round 11) it hung over the hopper, in the arm's way (25 frames).
+# This chapter's own path (the instrument's joint is replaced in movie(), only here); checked against the Mastersizer's
+# own pieces, the iMicro and tray E's three cameras: nothing closer than 0.9 mm (the venturi's outlet, on the lift)
+MS_LID_PATH = ((0.0, 0.0, 0.0), (0.0, 0.0, 130.0), (280.0, -60.0, 170.0))
+XRD_DOOR = 0.4                        # the MiniFlex's door, 40 deg. Round 13: past about 42 deg it meets camera D1's head
+#                                       (services.TRAY_CAMS["D"][1], 140 mm in front of the hinge, its head panned back
+#                                       towards the door): 4 mm clear at 40 deg, 6-50 mm into its head, pan and block
+#                                       from 44 to 80 deg (7 frames in round 11's audit and round 13's baseline)
+ZBH_DY = 4.0                          # the holder set on the stage 4 mm in front of the goniometer's axis (round 13):
+#                                       turned 25 deg, centred on the axis, its back left corner stood 3 mm into the
+#                                       stage's theta shaft (gy + 30); the 20 mm well still takes the beam (7 mm radius)
 CADDY_AT = (60.0, -185.0)             # the XRF cup's block on the cabinet top (MiR frame), behind the arm
+
+
+def fast_collisions(sc, L, u, trays=("D", "E", "M"), reach=2800.0):
+    """As alloy_characterize.fast_collisions (round 10): the arm's collision world (collide.World) is what it can
+    reach, the trays this chapter presents and whatever stands within `reach` of the arm's base anywhere on its way
+    (from START_X to both docks), our parts included. The trays left in their slots inside the Shuttles are left out.
+    The planner and the audit see the same world, so the paths are the same; World.refresh otherwise asks VTK about
+    every actor in the lab every frame (round 9's audit of this chapter took 30 min). Only this chapter's arm is
+    audited: the second unit stays on its charger."""
+    import collide as CL
+    keep, drop = set(), set()
+    for k in L.tray:
+        (keep if k in trays else drop).update(CL._subtree(sc, f"tray_{k}"))
+    x0, x1 = min(DOCK1[0], DOCK2[0], START_X), max(DOCK1[0], DOCK2[0], START_X)
+    xs = np.linspace(x0, x1, 1 + int(math.ceil((x1 - x0) / 250.0))) + A.ARM_LOCAL[0]
+    bases = np.c_[xs, np.full_like(xs, DOCK1[1] + A.ARM_LOCAL[1])]
+    only, known = {}, set(sc.actors)
+
+    def near(name, actor):
+        g = sc.group_of.get(name)
+        if g in drop:
+            return False
+        if g in keep:
+            return True
+        inp = actor.GetMapper().GetInput()
+        if inp is None or inp.GetNumberOfPoints() == 0:
+            return False
+        b = np.array(inp.GetBounds()).reshape(3, 2)
+        c = np.array([[b[0, i], b[1, j], b[2, k]] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+        w = (sc.world(g) @ np.c_[c, np.ones(8)].T).T[:, :3]
+        lo, hi = w.min(axis=0), w.max(axis=0)
+        d = np.linalg.norm(np.maximum(np.maximum(lo[:2] - bases, bases - hi[:2]), 0.0), axis=1).min()
+        return d < reach and lo[2] < reach + P.AMR_TOP
+
+    for name, actor in sc.actors.items():
+        if near(name, actor):
+            only[name] = actor
+
+    class FastWorld(CL.World):
+        def refresh(self):
+            full = self.sc.actors
+            if len(full) != len(known):                     # actors added since: keep those near too
+                for name in set(full) - known:
+                    known.add(name)
+                    if near(name, full[name]):
+                        only[name] = full[name]
+            self.sc.actors = only
+            try:
+                CL.World.refresh(self)
+            finally:
+                self.sc.actors = full
+
+    sc._collide_world = FastWorld(sc)
+    sc.robots = [r for r in getattr(sc, "robots", []) if r is u.robot]
+    print(f"collision world: {len(only)} of {len(sc.actors)} actors", flush=True)
 
 
 def set_heap(sc, k: float):
@@ -278,20 +349,24 @@ def vial_level(sc, mm: float, inverted=False):
     sc.gmat["p_vial_powder"] = T((0, 0, z0)) @ S((1, 1, max(0.1, mm)))
 
 
-def branch_q(rb, Tw, Tw_ref):
+def branch_q(rb, Tw, Tw_ref, allow=None):
     """The IK solution for Tw in the branch of a clear solution for Tw_ref (alloy_workflow's way), so the straight line
-    that follows stays in a branch that is clear where it ends; of those, the first whose Tw solution is clear too."""
+    that follows stays in a branch that is clear where it ends; of those, the first whose Tw solution is clear too.
+    allow: the world groups the gripper and the held part may touch (default: whatever they touch at that pose)."""
     import collide
     chk = rb.checker()
     Wd = chk.snapshot()
     Tb = np.linalg.inv(rb.sc.world(rb.root)) @ Tw_ref
+
+    def ok(q):
+        return not chk.collisions(q, rb.close, Wd, allow if allow is not None else chk.touching(q, rb.close, Wd))
     first = None
     for q in collide.ik_all(rb.model, Tb, rb.q):
-        if not chk.collisions(q, rb.close, Wd, chk.touching(q, rb.close, Wd)):
+        if ok(q):
             qq = rb.solve(Tw, seed=q)
             if first is None:
                 first = qq
-            if not chk.collisions(qq, rb.close, Wd, chk.touching(qq, rb.close, Wd)):
+            if ok(qq):
                 return qq
     return first if first is not None else rb.solve(Tw)
 
@@ -300,7 +375,16 @@ def branch_q(rb, Tw, Tw_ref):
 def movie():
     sc, L, u, RG, ov, ms_grains = build()
     rb = u.robot
+    fast_collisions(sc, L, u)
     xrd, sem, ms, xrf, prep = RG["xrd"], RG["sem"], RG["ms"], RG["xrf"], RG["prep"]
+    # round 13: the Aero S's cover is set aside to the right in this chapter, not over the iMicro (MS_LID_PATH)
+    ms.inst.joints["lid"] = I.Joint("path", path=MS_LID_PATH)
+    ms.apply()
+    # round 11: what isn't solid, for the stricter audit's movers check (collide.py skips sc.fluids): the MiniFlex's and
+    # the S2 PUMA's X-ray beams, the Mastersizer's laser, its scattered light and the grains it scatters off, the glow
+    light = {f"{xrd.prefix}{k}" for k in ("ibeam", "dbeam", "glow")} | {f"{xrf.prefix}beam"} | {
+        f"{ms.prefix}{k}" for k in ("beam", "arcs_lit", "scat_large", "scat_small", "grains", "powder")}
+    sc.fluids = set(getattr(sc, "fluids", set())) | {n for n, g in sc.group_of.items() if g in light}
     PARK = np.radians(A.PARK_DEG)
     n = 7
     st = {"lbl": f"1/{n}", "cap": ""}
@@ -334,12 +418,14 @@ def movie():
     def along(Tw, dist):
         return sh(Tw, Tw[:3, 2] * dist)
 
-    def go_to(Tw, ref, secs=1.6, cam=None, labels=(), grip=None, extra=None, hold=0.05):
-        go(q=branch_q(rb, Tw, ref), secs=secs, cam=cam, labels=labels, grip=grip, extra=extra, hold=hold)
+    def go_to(Tw, ref, secs=1.6, cam=None, labels=(), grip=None, extra=None, hold=0.05, allow=None):
+        go(q=branch_q(rb, Tw, ref, allow), secs=secs, cam=cam, labels=labels, grip=grip, extra=extra, hold=hold)
 
-    def clear_of(cands):
+    def clear_of(cands, allow=None):
         """The first candidate [pose, ...] (each a list of tool poses the move needs) whose every pose has an IK
-        solution clear of everything, the checker run on the scene as it is now; the first one if none is."""
+        solution clear of everything, the checker run on the scene as it is now; the first one if none is. allow:
+        the world groups the gripper and the held part may touch (default: whatever they touch at that pose, which
+        lets the gripper's wrist camera rest against a housing)."""
         import collide
         chk = rb.checker()
         Wd = chk.snapshot()
@@ -348,7 +434,8 @@ def movie():
             ok = True
             for Tw in poses:
                 qs = collide.ik_all(rb.model, Bi @ Tw, rb.q)
-                if not any(not chk.collisions(q, rb.close, Wd, chk.touching(q, rb.close, Wd)) for q in qs):
+                if not any(not chk.collisions(q, rb.close, Wd, allow if allow is not None else
+                                              chk.touching(q, rb.close, Wd)) for q in qs):
                     ok = False
                     break
             if ok:
@@ -456,8 +543,9 @@ def movie():
     lin(sh(T_v, (0, 0, 70)), 0.6)
 
     # sift: over the target, upright and high; then turned over, the mesh 14 mm over it; shaken; turned back
-    def sift(target_top, spread, secs_pour, f_more=None, gap=14.0, rate=6.0, roll=-165.0, toward=(0.0, 1.0, 0.0)):
-        T_up = A.level(target_top + (0, 0, 95.0), toward=toward, spin=0.0)
+    def sift(target_top, spread, secs_pour, f_more=None, gap=14.0, rate=6.0, roll=-165.0, toward=(0.0, 1.0, 0.0),
+             up=95.0):
+        T_up = A.level(target_top + (0, 0, up), toward=toward, spin=0.0)
         T_dn = A.level(target_top + (0, 0, gap + (P.VIAL_H + CAP_OUT - VIAL_TCP)), toward=toward, spin=0.0) \
             @ R((0, 0, 1), roll)
         go(T_up, secs=1.8, cam=CAM_SIFT)
@@ -491,7 +579,9 @@ def movie():
     st["cap"] = ("Onto the holder first. Turned over and shaken, the vial sifts the powder through its mesh cap, an even "
                  "layer with no pressing (as A-Lab's UR5e does it), a little more than the 0.5 mm well holds.")
     status(Arm="sifting onto the XRD holder")
-    sift(zt, 6.0, 3.0, RB.both(drain(LEVEL0, LEVEL0 - 1.5), lambda uu: set_heap(sc, uu)), gap=48.0)
+    # round 13: turned over from 125 mm up (was 95): at 15 fps the right finger, pointing down at the half-turn, still
+    # touched the holder going down and coming back up (0.3-1.5 mm, 1 frame each; the 6 fps audit's frames missed it)
+    sift(zt, 6.0, 3.0, RB.both(drain(LEVEL0, LEVEL0 - 1.5), lambda uu: set_heap(sc, uu)), gap=60.0, up=125.0)
     st["cap"] = "A dusting on the SEM stub's carbon tab, from the same vial."
     status(Arm="dusting the SEM stub")
     sift(wpt("p_puck", (0, 0, RP.PREP["puck_h"] + 2.8)), 3.0, 1.2, RB.both(
@@ -544,14 +634,14 @@ def movie():
     status(XRD="door shut", Prep="", Arm="taking the holder")
     fin = (0.0, RP.ZBH["fin_y"], RP.ZBH["fin_h"] - 4.0)
     stage_g = f"{xrd.prefix}stage"
-    H_on = sc.world(stage_g) @ T((0.0, g["gy"], g["gz"] - 3.0)) @ R((0, 0, 1), -25.0)
+    H_on = sc.world(stage_g) @ T((0.0, g["gy"] - ZBH_DY, g["gz"] - 3.0)) @ R((0, 0, 1), -25.0)
     rolls = (0.0, 180.0)
     cands = []
     for rl in rolls:
         Tf = sc.world("p_zbh") @ T(fin) @ _level_y() @ R((0, 0, 1), rl)
         To = H_on @ T(fin) @ _level_y() @ R((0, 0, 1), rl)
         cands.append([sh(along(Tf, -110), (0, 0, 30)), Tf, sh(along(To, -230), (0, 0, 30)), sh(To, (0, 0, 30)), To])
-    xrd.v["door"] = 0.8                      # judge the placing poses with the door open, as they will be
+    xrd.v["door"] = XRD_DOOR                 # judge the placing poses with the door open, as they will be
     xrd.apply()
     roll = rolls[clear_of(cands)]
     xrd.v["door"] = 0.0
@@ -566,16 +656,28 @@ def movie():
     rb.grasp("p_zbh")
     lin(sh(T_fin, (0, 0, 30)), 0.6)
     lin(sh(along(T_fin, -90), (0, 0, 30)), 0.6)
-    # it waits left of the MiniFlex, outside the door's swing (398 mm round the hinge), while the door opens
-    T_wait = sh(along(T_on, -380), (0, 0, 60))
-    go(T_wait, secs=2.2, cam=CAM_XRDL)
+    # it waits left of the MiniFlex, outside the door's swing, while the door opens. Round 10: 480 mm back along the
+    # way in (was 380, where the holder's far edge was 372 mm from the hinge, inside the door's 398 mm swing, and the
+    # opening door met it), and in the IK branch that is clear with the holder on the stage (branch_q, judged with the
+    # door open, as it will be). The nearest branch had the shoulder turned 100 deg further round, and the straight
+    # line in from there swept the upper arm and forearm through the SEM, the MiniFlex's housing and tray D's camera
+    # post (16 frames in round 9's audit, which the notes had put on the way back out)
+    T_wait = sh(along(T_on, -480), (0, 0, 60))
+    xrd.v["door"] = XRD_DOOR
+    xrd.apply()
+    q_wait = branch_q(rb, T_wait, T_on)
+    xrd.v["door"] = 0.0
+    xrd.apply()
+    go(q=q_wait, secs=2.2, cam=CAM_XRDL)
     st["cap"] = ("An actuator on the hinge opens the door (our addition; Yotsumoto et al. 2024 drove theirs the same "
-                 "way), to 80 deg, which clears the tray's camera post; the arm waits outside its swing.")
+                 "way), 40 deg: room for the arm, short of the tray's camera beside the hinge. The arm waits outside "
+                 "its swing.")
     status(XRD="door opening", Arm="holding the holder")
-    step(1.6, xrd.move({"door": (0.0, 0.8)}), hold=0.2,
+    step(1.6, xrd.move({"door": (0.0, XRD_DOOR)}), hold=0.2,
          labels=[("goniometer, at rest", tuple(axis + (0, 0, 60)), (0.62, 0.20))])
-    st["cap"] = ("In through the door and onto the stage, turned a little (the spinner takes it any way round). Nothing "
-                 "has touched the powder's face since it was struck off.")
+    st["cap"] = ("In past the door and onto the stage, turned a little so the arm comes in from the left (the well is "
+                 "round: it reads the same any way round). Nothing has touched the powder's face since it was struck "
+                 "off.")
     status(Arm="loading the XRD")
     lin(sh(along(T_on, -230), (0, 0, 30)), 1.0)
     lin(sh(T_on, (0, 0, 30)), 1.2)
@@ -590,22 +692,21 @@ def movie():
     st["cap"] = ("Door shut and locked; only then does the interlock let the tube switch on, and the X-ray lamp on top "
                  "lights. The goniometer drives to its start, theta 5 deg and 2theta 10 deg.")
     status(XRD="door locked, X-rays on")
-    step(1.4, xrd.move({"door": (0.8, 0.0)}), hold=0.1)
+    step(1.4, xrd.move({"door": (XRD_DOOR, 0.0)}), hold=0.1)
     step(1.0, xrd.move({"glow": (0.0, 1.0)}), hold=0.1)
     step(1.4, xrd.move({"stage": (0.0, RP.V_START), "ibeam": (0.0, 1.0), "~hood": (0.0, 1.0), "~door": (0.0, 0.6)}),
          hold=0.1, labels=[("X-ray tube (fixed)", tuple(xw((-I.XRD["gonio_r"] - 50, g["gy"], g["gz"] + 50))),
                             (0.12, 0.26)),
                            ("detector, 2theta", tuple(xw((150, g["gy"], g["gz"] + 40))), (0.86, 0.26))])
-    # the scan, with the holder spinning (a spinner: our assumption), which samples more crystallites
-    H0 = sc.gmat["p_zbh"].copy()
-
+    # the scan. Round 13: the holder no longer spins. Turning about its own axis, the fin it is carried by (40.6 mm out
+    # from its centre) swept through the 2theta arm behind the beam's plane (12 mm, 3 frames of the movers check) and
+    # through the stage's theta shaft (10 mm; the audit doesn't flag it, the stage being the holder's parent): a
+    # spinner would need a holder without the fin
     def scan(uu):
         xrd.move({"stage": (RP.V_START, 1.0), "detector": (0.0, 1.0), "dbeam": (0.0, 1.0)})(uu)
-        sc.gmat["p_zbh"] = H0 @ R((0, 0, 1), 360.0 * 6 * uu)
         clock("MiniFlex, 2theta 10-90 deg", 0.0, 14.0)(uu)
     st["cap"] = ("The scan, the housing drawn see-through: the tube stays put, the sample tilts by theta and the detector "
-                 "sweeps 2theta from 10 to 90 deg. The holder spins as it goes (a spinner is assumed), so more "
-                 "crystallites diffract: the literature's fix for coarse grains, not grinding.")
+                 "sweeps 2theta from 10 to 90 deg, counting the diffracted beam.")
     status(XRD="scanning, 10-90 deg 2theta")
     step(5.0, scan, hold=0.1)
     st["cap"] = ("The pattern: aluminium's fcc peaks and silicon's diamond-cubic ones, as Al-10Si should show. COMPUTED, "
@@ -626,7 +727,10 @@ def movie():
     gs = I._tm4000(I.SEM)
     sw = lambda q: at(sem, q)                                 # noqa: E731
     import r8_char as RC
-    cup_floor = I.SEM["front_z0"] + 62.0 + RC.SEM_CUP["floor"]
+    # the mount cup (r8_char.sem): on its adapter bar, 30 mm ahead of the stage's socket and 6 mm up on it. Round 13:
+    # the carrier was set at the socket and 6 mm low, 12 mm into the cup's wall and floor (4 frames)
+    cup_floor = I.SEM["front_z0"] + 62.0 + RC.SEM_CUP["lift"] + RC.SEM_CUP["floor"]
+    cup_y = gs["ys"] + RC.SEM_CUP["dy"]
     CAM_SEM = [tuple(sw((0, -300, 200)) + (-850, -1650, 760)), tuple(sw((0, -330, 170))), (0, 0, 1)]
     st["cap"] = ("The SEM next to it, a Hitachi TM4000PlusII: it vents and its door comes out with the stage. The stub "
                  "rides on a 1.5 in aluminium carrier (our design), so the same holder cup that takes the mounts "
@@ -643,22 +747,28 @@ def movie():
     rb.grasp("p_puck")
     lin(sh(T_pk, (0, 0, 90)), 0.7)
     drawer_g = f"{sem.prefix}drawer"
-    P_in = (sc.world(drawer_g) @ np.r_[0.0, gs["ys"], cup_floor, 1.0])[:3]
+    P_in = (sc.world(drawer_g) @ np.r_[0.0, cup_y, cup_floor, 1.0])[:3]
     in_at = P_in + (0, 0, RP.PREP["puck_h"] + 8.0)
-    k = clear_of([[A.down(in_at + (0, 0, 90), spin=sp), A.down(in_at, spin=sp)] for sp in spins] +
+    # round 13: spin 180 first, as chapter 7 sets its hot mount in this cup: the fingers close along the SEM's front and
+    # the wrist camera is on the side away from it. With the cup where it really is, spin 0 rested the camera on the
+    # SEM's front (12 frames) and spin 90 put the far finger's outer links into the drawer behind the cup (6 mm, 5
+    # frames). Only the cup (the drawer) may be touched, by the carrier: the default allowance let the camera through
+    sem_ok = {drawer_g}
+    spins_in = (180.0, 135.0, 225.0, 0.0, 90.0, 270.0, 45.0, 315.0)
+    k = clear_of([[A.down(in_at + (0, 0, 90), spin=sp), A.down(in_at, spin=sp)] for sp in spins_in] +
                  [[P.tcp_frame(in_at + (0, -25, 90), (0, 0.26, -0.966), sp), P.tcp_frame(in_at, (0, 0.26, -0.966), sp)]
-                  for sp in spins])
-    T_in = (A.down(in_at, spin=spins[k]) if k < len(spins) else
-            P.tcp_frame(in_at, (0, 0.26, -0.966), spins[k - len(spins)]))
-    go_to(sh(T_in, (0, 0, 90)), T_in, secs=2.0, cam=CAM_SEM,
+                  for sp in spins_in], allow=sem_ok)
+    T_in = (A.down(in_at, spin=spins_in[k]) if k < len(spins_in) else
+            P.tcp_frame(in_at, (0, 0.26, -0.966), spins_in[k - len(spins_in)]))
+    go_to(sh(T_in, (0, 0, 90)), T_in, secs=2.0, cam=CAM_SEM, allow=sem_ok,
           labels=[("Hitachi TM4000PlusII", tuple(sw((0, 0, 600))), (0.22, 0.22)),
                   (RC.AZTEC.split(",")[0], tuple(sw((gs["W"] / 2 + 190, -90, 330))), (0.80, 0.16))])
     lin(T_in, 0.8)
     grip(0.5)
     rb.release(drawer_g)
     lin(sh(T_in, (0, 0, 90)), 0.7)
-    if k >= len(spins):                       # set in tilted: square it up in the cup (it drops the last mm)
-        sc.gmat["p_puck"] = T((0.0, gs["ys"], cup_floor))
+    if k >= len(spins_in):                    # set in tilted: square it up in the cup (it drops the last mm)
+        sc.gmat["p_puck"] = T((0.0, cup_y, cup_floor))
     park(1.4)
     status(Arm="parked", SEM="pumping down")
     st["cap"] = "Door in, EVAC: about three minutes to vacuum. Then the powder, imaged."
@@ -713,7 +823,7 @@ def movie():
     status(Arm="taking the vial", Malvern="cover off")
     v_base = wpt("p_vial")
     T_v = A.level(v_base + (0, 0, VIAL_TCP), toward=(1.0, 0.0, 0.0), spin=0.0)
-    go_to(along(T_v, -110), T_v, secs=1.8, grip=0.55, extra=ms.move({"lid": (0.0, 1.0)}))
+    go_to(along(T_v, -110), T_v, secs=1.8, grip=0.55, extra=ms.move({"lid": (0.0, MS_LID)}))
     lin(T_v, 0.7)
     grip(GRIP_VIAL)
     rb.grasp("p_vial")
@@ -740,7 +850,7 @@ def movie():
     grip(0.55)
     rb.release(L.amr_group)
     lin(along(T_v, -110), 0.6)
-    park(1.4, extra=ms.move({"lid": (1.0, 0.0), "powder": (0.0, 1.0)}), cam=CAM_MS)
+    park(1.4, extra=ms.move({"lid": (MS_LID, 0.0), "powder": (0.0, 1.0)}), cam=CAM_MS)
     status(Arm="parked", Malvern="measuring")
     # the optical bench, in cutaway
     m = RP.ms_geometry()
@@ -839,6 +949,10 @@ def movie():
     grip(GRIP_CUP)
     rb.grasp("p_cup")
     lin(sh(T_c, (0, 0, 90)), 0.7)
+    # round 13: by the park pose, folded over the base and facing the opening. Straight from the block behind the arm
+    # to over the hatch, the planner found no path (2500 iterations) and the unplanned joint line folded the forearm
+    # into the gripper and the cup and took the wrist through Shuttle 2's bay (6 frames)
+    park(1.6)
     ring_g = f"{xrf.prefix}ring"
     on_ring = (sc.world(ring_g) @ np.r_[mx, my, dk + 2.0, 1.0])[:3]        # the ring up: 60 mm over the deck
     hsp = (0.0, 90.0, 180.0, 270.0)
@@ -868,8 +982,9 @@ def movie():
                  "which the silicon drift detector counts.")
     status(XRF="measuring, He")
     step(2.4, RB.both(xrf.move({"beam": (0.0, 1.0)}), clock("S2 PUMA", 0.0, 4.0)), hold=0.2)
-    st["cap"] = ("The spectrum and a composition against Al 4047's limits. ILLUSTRATIVE: the line energies are real, the "
-                 "heights and the numbers are made up for the picture; no XRF of this powder exists yet.")
+    # round 15: the panel (r8_powder_data) is against the run's own Al-10Si now, not Al 4047's limits
+    st["cap"] = ("The spectrum and a composition against the run's Al-10Si target. ILLUSTRATIVE: the line energies are "
+                 "real, the heights and the numbers are made up for the picture; no XRF of this powder exists yet.")
     step(1.2, RB.both(panel("xrf", 0.0, 1.0), clock("S2 PUMA", 4.0, 8.0)), hold=4.0)
     step(1.2, RB.both(panel("xrf", 1.0, 0.0), xrf.move({"beam": (1.0, 0.0), "~lid": (1.0, 0.0), "~body": (1.0, 0.0)}),
                       clock("S2 PUMA", 8.0, 10.0)), hold=0.2)

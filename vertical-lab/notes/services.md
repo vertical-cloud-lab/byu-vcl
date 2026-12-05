@@ -32,23 +32,23 @@ the git history.
 
 ### The coupling
 
-**One plate per tray, on the back right corner, facing out through the tray's right-hand side.** Each slot a tray uses,
-and the bay, has a matching dock in its right-hand side wall. The dock pushes in 60 mm, across the tray's travel. The
-plate's face is 6 mm inside the tray's side, so nothing on a tray stands proud of it.
+**Since 2026-11-18 the coupling is drawn part by part: see [`coupling.md`](coupling.md).** PR #318 asked for
+"something more real and high-fidelity for the liquid, gas, and power transfer modules". [`coupling.py`](../coupling.py)
+draws Stäubli's CombiTac parts from the catalogue: two frames, electrical above fluid (Stäubli's rule), with align 4
+guide pins and cones, SCT03 and LCT06 couplings that shut off on both sides, PE on the long pin, an LMFB monitoring pair
+and a 10 Gbit module. The dock is ours: a floating plate on a carriage on two MGN12 guides, a self-locking slider-crank,
+an energy chain and a valve bank. `services.py` takes every plate and dock from it.
 
-Why not on the back edge itself:
-- A tray keeps its orientation. In a rear-column slot it is pushed home towards the rear wall, back edge first, so a
-  dock on the rear wall would meet it head on.
-- In a front-column slot and at the opening it is pushed home the other way, back edge last. The back edge then faces
-  the shaft.
-- A dock there would sit in the 106-146 mm between the tray and the extractor's platform. That is in the path of every
-  tray the extractor pulls out of that column. At the opening the shutter is only 35 mm behind the tray.
-- So a back-edge plate needs a different dock in each column, and the one at the opening has nowhere to go.
-
-A side plate meets the same dock everywhere: rear slots, front slots and the bay. The dock's housing sits in the
-cavity between the column's side wall and the cladding, about 108 mm in the model. It is clear of the extractor's
-guide rails and of the shutter, and pulled back its pins' tips are 22 mm clear of the tray. One plate serves both
-places.
+What stays from round 4:
+- **One coupling per tray, at its back right corner, facing out through the tray's right-hand side.** Each slot a tray
+  uses, and the bay, has a matching dock in its right-hand side wall. The faces are 6 mm inside the tray's side, so
+  nothing on a tray stands proud of it.
+- **Why not on the back edge itself.** A tray keeps its orientation. In a rear-column slot its back edge faces the
+  rear wall; in a front-column slot and at the opening it faces the shaft, where a dock would sit in the 106-146 mm
+  between the tray and the extractor's platform, in the path of every tray the extractor pulls. At the opening the
+  shutter is only 35 mm behind the tray. A side coupling meets the same dock everywhere.
+- **The stroke is across the tray's travel**, now 75 mm (it was 60): pulled back, the align pins' insulating caps are
+  18.6 mm clear of the tray's side.
 
 ### Do the docks get in the lift's way? No
 
@@ -56,112 +56,97 @@ PR #318 asked: "Are any of the docks going to interfere with the lift itself?" `
 part as its bounding box, so each gap is a lower bound:
 - the extractor (platform, carriages, tray-pull unit) runs the whole shaft, from 300 mm under the lowest slot to
   300 mm over the highest, in 10 mm steps;
-- it runs empty, and carrying each of trays A-F with its instruments, UPS, plate and cameras;
-- it passes every dock (the six slots in use and the bay's), both engaged and pulled back;
+- it runs empty, and carrying each of trays A-F with its instruments, UPS, coupling and cameras;
+- it passes every dock (the six slots in use and the bay's), both engaged and pulled back, with the crank, rod and
+  chain where they are at each end;
 - each tray slides out of its slot onto the extractor, and from the extractor into the bay, past that place's dock.
+
+Re-run on 2026-11-18 with the new dock (the numbers before are round 7's):
 
 ![The docks against the lift](../out/dock_lift_clearance.png)
 
-| Case | Smallest gap |
-|---|---|
-| The extractor past the front-column docks and the bay's, at any height, empty or loaded, docked or pulled back | 158 mm |
-| The extractor past the rear-column docks | 643 mm |
-| A tray past its own dock, pulled back (out of its slot, or into the bay) | 22 mm |
-| The bay's dock to the shutter | 81 mm |
-| The plate's inserts to the extractor's carriages, with the tray on the extractor | 9.5 mm |
+| Case | Smallest gap | Before |
+|---|---|---|
+| The extractor past the front-column docks and the bay's, at any height, empty or loaded, docked or pulled back | 96 mm | 158 mm |
+| The extractor past the rear-column docks | 683 mm | 643 mm |
+| A tray past its own dock, pulled back (out of its slot, or into the bay) | 18.6 mm | 22 mm |
+| The bay's dock to the shutter | 20.6 mm | 81 mm |
+| The tray's coupling to the extractor's carriages, with the tray on the extractor | 11.0 mm | 9.5 mm |
 
-- **The docks are in the columns and the lift is in the shaft.** The dock's stroke is along x, across the tray, so
-  whether it is engaged or pulled back makes no difference to the lift. The nearest dock is 158 mm from the
-  extractor's carriages, in y.
-- **The one tight place was the plate, not a dock.** The extractor guides a tray 5 mm from its carriages. With the
-  plate's face flush with the tray's side, its inserts stood 1.5 mm proud and passed the carriages at 3.5 mm. The face
-  is now 6 mm inside the tray's side, which gives 9.5 mm.
-- **The stroke went from 45 to 60 mm.** The guide pins are 32 mm long with their conical tips. At 45 mm, pulled back,
-  their tips were 13 mm from a passing tray; at 60 mm they are 22 mm. The housing moved out to start behind the
-  pulled-back head (1298 mm from the centre).
-- **Each dock needs a window in its side wall:** a column's perforated wall, or the bay's slatted one. The window takes
-  out the tray supports 25-100 mm over the slot on that side. Only a tray stored in that slot would use them.
+- **The docks are in the columns and the lift is in the shaft.** The nearest is the drive end of a front-column dock,
+  96 mm from the extractor's carriages, in y.
+- **The bay's dock is the tight one:** its drive end is 20.6 mm in front of the shutter's plane.
+- **Each dock needs a window in its side wall**, about 290 x 165 mm: a column's perforated wall, or the bay's slatted
+  one. Only the tray stored in that slot uses the supports there; the one it rests on stays.
 
 ### The dock's valves, and what happens at each hand-over
 
-Behind each dock, on each hose from the riser, is what switches it:
-- a solenoid valve with a vent on air, N2, chilled water in and chilled water out;
-- a contactor on the mains;
-- a link light on the Ethernet.
+Under each dock is its valve bank (coupling.py, ours):
+- a solenoid valve on air, N2, chilled water in and out (3/2 venting the coupling's side for the gases, 2/2 for
+  water), each with a pressure sensor on the coupling's side;
+- the mains contactor, and the relay on the LMFB loop that allows it to close;
+- an RJ45 coupler with a link light.
 
-In the model each has an indicator, green when open and red when shut. The tray's own lines run from the plate over
-its bracket. The mains goes into the back of the UPS, which feeds the tray's power strip. The rest run along the back
-rim, over the power strip, to a manifold left of the UPS.
+In the model each has an indicator, green when open and red when shut. The tray's own lines run from the coupling over
+its bracket: mains into the back of the UPS, which feeds the tray's power strip; the rest along the back rim, over the
+power strip, to a manifold left of the UPS.
 
 `services.py hookups` ([`out/vlm_hookups.gif`](../out/vlm_hookups.gif)) follows tray A from R2 to the bay:
 1. **Stored, docked.** All six media are live (dots running from the riser to the tray's end of each line). The UPS
-   charges; its status strip is green.
-2. **Letting go.** The four valves shut one by one and their lines vent. Then the contactor opens and the UPS takes the
-   load: its strip and the tray's lamp go amber. Then the dock pulls back 60 mm.
+   charges.
+2. **Letting go.** The four valves shut one by one and their lines vent; the pressure sensors must read 0 bar. Then
+   the contactor opens and the UPS takes the load: its LED and the tray's lamp go amber. Then the crank turns and the
+   dock pulls back 75 mm, the LMFB pair breaking first. (The close-up opens the contactor first; either order works,
+   as long as both are done before the head moves.)
 3. **In transit.** About 6 s on the UPS, with a label riding along.
-4. **At the bay.** The bay's dock pushes in, pins first. The contactor closes (the UPS recharges), then the valves open
-   and the lines fill again.
+4. **At the bay.** The bay's dock pushes in, align pins first; PE makes first and the LMFB pair last. Only then does
+   the contactor close (the UPS recharges) and the valves open.
 
 The close-ups draw tray A's instruments faint, as its OT-2 stands in front of the UPS.
 
-**The parts are Stäubli CombiTac's, from its catalogue:**
+**Stäubli's rules the dock follows** (catalogue page numbers):
+- electrical contacts above liquid couplings (p. 137);
+- no mating or parting under load (p. 137, p. 139): the LMFB loop and the contactor;
+- no coupling mated or parted under pressure (p. 73, p. 75);
+- the plugging force is 1.5 x the sliding force (p. 135): 286 N with the couplings' springs;
+- a stable guide system besides the align 4 pins (p. 81): the carriage's MGN12 guides;
+- a hard stop so the end force doesn't go through the contacts (p. 82): CT-SHR-HS screws.
 
-| Medium | Insert | Rating |
-|---|---|---|
-| Mains (L1, L2, N, PE) | 4 x Ø3 mm power units | 39 A, 600 V each |
-| Ethernet | 10 Gbit module, RJ45 | Cat 6A, 10 Gbit/s, 14 N sliding force |
-| Compressed air | RCT06 | 6 mm, shut-off on one side, 15 bar |
-| Nitrogen | SCT03 | G1/8, shut-off on both sides, 15 bar |
-| Chilled water in and out | 2 x LCT06 | G1/4, shut-off on both sides, 15 bar, 8.48 L/min at 5 m/s |
-| Docking | CombiTac align 4 | pins on one side, conical sockets on the other; 4 mm radial and ±2° misalignment; 100,000 cycles |
+Alternatives with similar figures, if Stäubli can't supply: ODU-MAC's P4+ docking frame (±4 mm radial, 1 mm axial,
+100,000 cycles) and Harting's Han docking frame (±2 mm float, ±4 mm lock-in, at least 10,000 cycles).
 
-- **The couplings must not part under pressure.** Stäubli prohibits connecting or disconnecting the pneumatic inserts
-  under pressure. So the dock shuts and vents air, N2 and water before it pulls back, and opens them only after the
-  plate is home.
-- **The dock has to press the plate home.** The largest gap Stäubli allows between mated carriers is 1-2 mm. The
-  standard frames don't float ("the customer must provide a stable guide system"); the align 4 parts add the pins and
-  the conical sockets that take up the misalignment.
-- Alternatives with similar figures:
-  - ODU-MAC's P4+ docking frame: ±4 mm radial, 1 mm axial, 100,000 cycles.
-  - Harting's Han docking frame: ±2 mm float, ±4 mm lock-in, at least 10,000 cycles.
-  - CPC's Everis BLQ6, a blind-mate water coupling that disconnects under pressure without drips (search snippet).
-- **The sequence**:
-  1. The air, N2 and water supplies shut and vent.
-  2. The UPS takes the load.
-  3. The dock pulls back.
-  4. The extractor moves the tray.
-  5. The bay dock pushes in, pins first.
-  6. The contacts mate, the supplies open, and the tray is back on mains.
 - **The transit is short.** From R2 to the opening the tray moves 2 x 1030 mm in and out at Kardex's 0.7 m/s, about
   3 s, and 246 mm down at 2 m/s, 0.1 s. With the shutter and the accelerations, which Kardex doesn't publish, that is
-  about 6 s. R4, the farthest slot, adds about 0.8 s of vertical travel.
+  about 6 s. R4, the farthest slot, adds about 0.8 s of vertical travel. Each dock's own cycle adds about 3 s at each
+  end (the crank's half turn, and the venting).
 
 ### The UPS on each tray
 
-Eaton's 5PX1500RTNG2 (120 V, 1500 VA), a 2U rack/tower unit 86 x 437 x 447 mm, stands on its side at the back right
-of every tray, in front of the power strip. A 230 V 5PX 1500 runs 44 min at 300 W (a retailer's figure), against a
-transit of seconds.
+**Round 12 (PR #318, 2026-11-18): each powered tray now has a real UPS of its own size; [`ups.md`](ups.md) has the
+whole of it.** In short:
+- **Two branches per tray.** Each tray's machines are split, plug by plug, between a backed branch (through the UPS)
+  and an unbacked one (straight from the dock: heaters, presses, vacuum pumps, printers).
+- **The rule.** Each tray gets the smallest real unit that carries its backed branch at rating and runs 10 min at its
+  typical draw.
+- **Three Vertiv Liebert lithium units:**
 
-PR #318: "I'm seeing it now shows electrical hookups, but I didn't see anywhere that showed UPS-s." It was there, but
-on tray A the OT-2 stands right in front of it. Now every UPS has "UPS" in white on its top and on the side facing the
-front of the tray, and a status strip: green while it charges from the dock's mains, amber on battery. The tray's
-mains line goes into its back. The hookups clip labels every tray's UPS, then draws tray A's instruments faint in
-its close-ups. Its size and place (`UPS`, `UPS_AT` in `services.py`) are unchanged.
+| Unit | Trays | Backed branch, rated / typical |
+|---|---|---|
+| PSI5-800SRT2ULIN, 800 VA, line-interactive | B, C, F, G, H, I | 114-514 W / 16-56 W |
+| GXT5LI-1500LVRT2UXLN, 1500 VA, online | A, E, K, L, M | 641-1004 W / 171-325 W |
+| GXT5LI-3000LVRT2UXLN, 3000 VA, online | D | 2541 W / 540 W |
 
-**It carries five of the six trays.** Each tray's load, from the makers' ratings where they publish them:
+Each stands on its side at the tray's back right, its back where round 4's box had its back (x = 1060 mm, so the
+tray's mains line still ends there), in a bolted cradle. Its front's two status LEDs go green on mains and amber on
+battery (`set_ups`), and its side carries an asset label.
 
-| Tray | Slot | Load, W | What dominates | Share that is our estimate |
-|---|---|---|---|---|
-| A | R2 | 297 | OT-2, 100-180 W active (Opentrons) | 37 % (the CubXL's 100 W) |
-| B | R3 | 45 | the doser, 40 W (ours) | 91 % |
-| C | F1 | 1244 | H2D, 1050 W average, 1320 W max at 110 V (Bambu, snippet) | 3 % |
-| D | R1 | 1207 | SEM 500 VA (TM4000PlusIII; the II's figure wasn't found), XRD's 600 W tube | 8 % (the OpenFlexure array's 60 W) |
-| E | R4 | 630 | three instruments with no published rating, 200 W each (ours) | 66 % |
-| F | F2 | 3654 | Nabertherm NAT 15/65, 2.8 kW (Nabertherm) | 23 % (the polisher's 740 W) |
+Until round 11 every tray carried the same box: Eaton's 5PX1500RTNG2 (1500 VA, 86 x 437 x 447 mm) as a grey slab with
+"UPS" in white, and everything on the tray drew through it. Its load table counted trays A-F only and put tray F at
+3654 W through a 1440 W unit.
 
-Tray F is over the UPS. Its furnace's heaters have to pause in transit, and its thermal mass carries the few seconds.
 At 120 V the furnace alone would draw 23 A, so each dock carries L1, L2, N and PE on a 30 A breaker. That gives 208 V
-and 120 V, 5 kVA continuous at 80 %, inside the contacts' 39 A.
+and 120 V, 5 kVA continuous at 80 %, inside the contacts' 39 A. Tray F's unbacked branch comes to 5.0 kW at its
+nameplates, so its furnace and MX400 take turns.
 
 ### Utilities, and the heat
 
@@ -174,16 +159,26 @@ and 120 V, 5 kVA continuous at 80 %, inside the contacts' 39 A.
 - **Heat into the VLM.** Every watt a stored, powered tray uses ends up inside the cladding. The enclosure is
   2.83 x 3.12 x 3.95 m, with 56 m² of walls and roof.
 
+  Round 12 (the real UPSs, [`ups.md`](ups.md)): every powered tray's loads from `ups.TRAY_LOADS`, each UPS's own loss
+  from ENERGY STAR's efficiency at its tray's typical draw, and Shuttle 2 against its own enclosure.
+
   | Case | Heat, W | Rise with no ventilation (estimate) | Air for a 5 K rise | Air for a 10 K rise |
   |---|---|---|---|---|
-  | Everything on at its rating | 7077 | 23 K | 4225 m³/h | 2113 m³/h |
-  | Tray C printing in storage, the furnace holding at a third of 2.8 kW | 2277 | 7 K | 1360 m³/h | 680 m³/h |
-  | Idle: controllers, cameras and UPSs, about 60 W a tray (ours) | 360 | 1 K | 215 m³/h | 107 m³/h |
+  | Shuttle 1 (A-F), everything on at its nameplate | 13665 | 44 K | 8158 m³/h | 4079 m³/h |
+  | Shuttle 1, tray C printing in storage, the furnace holding at a third of 2.8 kW | 3720 | 12 K | 2221 m³/h | 1110 m³/h |
+  | Shuttle 1, idle: every backed branch at its typical draw, heaters off, plus the UPSs | 1317 | 4.3 K | 786 m³/h | 393 m³/h |
+  | Shuttle 2 (K, L, M, H, G, I), everything on at its nameplate | 11767 | 38 K | 7025 m³/h | 3513 m³/h |
+  | Shuttle 2, two Form 4s and the Carvera working in storage | 2161 | 7.0 K | 1290 m³/h | 645 m³/h |
+  | Shuttle 2, idle, as above | 771 | 2.5 K | 460 m³/h | 230 m³/h |
+
+  "Everything on" sums the nameplates (the MiniFlex's 1.1 kVA, every supply's rating), so it is an upper bound no
+  schedule reaches. Round 4's table had 7077, 2277 and 360 W (60 W a tray, ours) for Shuttle 1's six trays.
 
   The rise uses 5.5 W/m²K for painted sheet steel in still air, the usual figure for sizing electrical enclosures.
   It is an estimate for a machine this size. The airflow is W / (ρ c_p ΔT) for air.
-- **So a VLM holding a printer at work and a furnace needs forced ventilation,** about 700-1400 m³/h. A furnace at
-  650 °C inside a sheet-metal store also needs Kardex's say-so.
+- **So a VLM holding a printer at work and a furnace needs forced ventilation,** about 1100-2200 m³/h. Even idle, the
+  backed branches and the UPSs put about 1.3 kW into Shuttle 1. A furnace at 650 °C inside a sheet-metal store also
+  needs Kardex's say-so.
 - **What to ask Kardex:**
   - the heat a tray may give off in a slot, and in total;
   - the interior temperature the drives and controls are rated for;
@@ -299,6 +294,12 @@ rendered view of what the camera would see"):
 4. The HQ's, 22.2 × 16.8°, pillarboxed to its 4:3 sensor, with the head turned on its joints onto the doser's cup
    (pan 20°, tilt 44° down): a close-up of the gripper.
 
+**Round 11's strict audit of this clip** (audit-a, `out/collisions/bay_camera_r11.json`): 21 of 134 frames, none
+of them real. 20 were the arm passing through the two picture pyramids, which are overlays, not solids; the checks now
+skip them (`sc.fluids`). One was the vial lifted out of tray B's rack, a solid block with the vials drawn inside it;
+`build_vlm` now cuts its bores, as the 8:00 clip does. Both are in the code (2dc8ced); the clip wasn't re-rendered for
+them, as neither changes what it shows but the rack's bores.
+
 **The fields of view, with sources:**
 
 | Camera | Across | Up and down | Diagonal | From |
@@ -315,6 +316,174 @@ the 27 W USB-C supply from the tray's power strip. A Pi 5 takes about 4 W typica
 
 The docking and cabling chapters were re-rendered with the new placements and the bay unit's new mount; `setup_lab`
 picks them up the next time it is rendered, through `add_cameras`.
+
+**Round 11: no cameras on the storage trays.** Sterling (PR #318, 2026-11-13, at 2:14 of the round-10 long-form): "Do
+we actual need cameras on the jars at all times? In terms of inventory, we're going to get that with the overhead
+camera in the bay anyway." No. A storage tray (J's samples, N's feedstock jars, O's atomized lots) changes only at the
+opening, and there this overhead unit sees about 94 % of its floor, missing only the two back corners nearest it,
+while the arm's D405 sees each seat it picks from. In its slot the tray is in the dark and nothing on it can change.
+Each of the three trays had two short camera posts (`setup_lab.CAMS`), a UPS to keep them alive in transit and a dock
+plate to charge it: six units, three UPSs and three plates for nothing that moves. All of it is gone
+(`setup_lab.PASSIVE`), which made the three slots 750 mm shorter (notes/tray_plan.md). The lab now has 24 tray units
+and two bay units, 26 in all, against 32 (`timelapse.cameras()` counts them from the same tables).
+
+**Round 11: camera E1 moves behind the Mastersizer.** With r8_char's iMicro now lifting only its top lid (75° about
+its back edge, 180c0f4), audit-b's chapter-7 audit had the lid going 25-50 mm through E1's pan and head at every open
+and close: E1 stood in front of the iMicro at (-50, -340) and its head reached over the iMicro's front top edge. Where
+it can go instead, checked with the rig's own meshes against every box on tray E (out/tray_plan.json):
+
+- **Beside the iMicro:** no room. 29 mm to the Mastersizer on its right, 95 mm to the PIP on its left, and a post's
+  foot is 90 mm.
+- **In front:** a head clear of the lid's reach (in front of the iMicro's front face, y < -262, which is where the
+  lid's 522 mm stops) either needs more than the head's 75° of pan, or stands where the person bends in to the
+  indenter in the maintenance clip (upkeep: masts in front between x -380 and -120), or meets E0's head.
+- **Behind** the Mastersizer's back left corner, right of the lid: post at (170, 360), head at x 95-209, y 225-358,
+  75 mm outside the lid's region (tray x -520..20, within 522 mm of the hinge line, above it), 65 mm off the
+  Mastersizer, 470 mm behind the Aero S's hopper where chapter 4 pours from the front. It looks left and down at the
+  iMicro's back right quarter (pan -71°, tilt 47°). The Wide takes in the whole iMicro and its lid, and into the cabinet
+  over its right wall when the lid is up.
+
+The price is the room: from behind, 20 % of the Wide's picture looks out through the opening (`unit_view`; the HQ's
+0 %), where the old place saw none. That is round 5's problem back for one unit, though less than round 5's 34 % for
+E1, and A1 (26 %) and F1 (22 %, chapter 5's move this round) already live with it. Aiming at the indenter itself
+from there would make it 35 %. The set-up movie's render of round 11 (d919092) was made before the move and still shows E1 in front of the iMicro; the vlm_cameras still and every chapter rendered after 01:49 show it behind.
+
+**Round 11: the overhead unit, seen.** Sterling, on the set-up movie's bay-camera step (`setup_lab.mp4` 106-112 s):
+"Can't see the overhead camera from the angle. Should change the view angle and temporarily make things opaque again".
+Round 10 showed both units from far off (`CAM_VLM`) through the see-through cladding, where the unit is a few pixels.
+The step now flies to an operator's eyes at each opening in turn (1.6 m up, 0.9 m in front of the face, 420 mm right
+of the middle: this clip's first view, `setup_lab.BAY_EYE`), narrows the view to 40°, turns the cladding and the other
+ghosted parts (bay walls, shutter, seams) solid while the unit fades in, and labels it: Shuttle 2's first, where the
+loading ends, then Shuttle 1's. Then it pulls back to the wide view with the cladding see-through again, about 5.4 s
+against 3.2 s before. `vlm_services` (`services.py services`) had the same problem in its last step: it labelled the
+unit at the top edge of a see-through view of tray A's cameras. It now shows tray A's two units first, then cuts to
+the same operator's view, cladding solid, with the unit labelled, then back to see-through (re-rendered 01:00 UTC on
+2026-11-14: 223 frames, 37.2 s at 6 fps, against 206 frames, 34.3 s; the shot of the unit runs 32.5-35.8 s, and the still is that
+shot). `vlm_hookups` never labels the bay unit, so it is unchanged.
+
+### Round 14: a roof on the bay, and two cameras hung from it
+
+![The bay's two cameras](../out/bay_camera_still.png)
+
+Sterling, PR #318, 2026-11-20, on round 12's video:
+
+- "It's still showing the picking bay as being 'open top'. In real kardex systems, I'm pretty sure there's a 'roof' to
+  the bay. For this reason, I don't think that 2020 bar is needed (6:27) and the camera could be mounted";
+- "We can also have multiple overhead cameras in the bay to get different angles (e.g., ceiling middle back, ceiling
+  middle front)";
+- of 6:42: "it's not worth showing both the wide and the HQ."
+
+**The roof** (`vlm.opening()`, `vlm.BAY_ROOF_Z`):
+
+- a 3 mm sheet with two folded ribs, between the bay's side walls (which now run up to it), from the front panel to
+  1 mm short of the shutter;
+- its underside at 1910 mm, 14 mm under the header's top, its ribs 9 mm under the supports of the slot over the bay;
+- drawn in the bay walls' material, so it ghosts with them when the cladding is see-through;
+- **its height is ours:** Kardex's renders show a closed bay, but give no figure.
+
+**The cameras** (`services.BAY_UNITS`, `bay_parts()`, `add_bay_camera()`). Each is the same Pi 5 unit as before: an
+HQ Camera with the 16 mm lens and a Camera Module 3 Wide, on the pan-tilt yoke. Each hangs from the roof on a 137.5 mm
+2020 drop with a printed foot on the roof and a printed shelf at its lower end; the yoke is bolted to the shelf, the
+drop behind it. The shelf tops are at 1772.5 mm, where round 13's clamp was, so a unit's lowest point is 33 mm over the
+product envelope (1733.5 mm) and its highest is the roof. Pan stays at 0: each mount is turned to face its subject and
+the tilt does the rest (`bay_mount_check()`).
+
+| Unit | Where | Aim | Wide sees of the tray | Of the room | Arm, least gap |
+|---|---|---|---|---|---|
+| back | middle back, pan axis at y -645, 10 mm off the shutter | forward, 64 deg down | 94 % | 28 % | 315 mm |
+| front | middle front, y -1350, just behind the header's LED light | back, 61 deg down | 82 % | 0 % | 180 mm |
+
+- **"Of the room"** is the share of the Wide's picture whose rays leave through the opening before they meet the
+  tray's floor (`out_of_bay`).
+  - The back unit's top 28 % looks out into the room, so its stream wants a privacy mask there.
+  - The front unit sees none.
+- **"Arm, least gap"** is against every `reach.py` pose, with the arm as capsules of 75 mm round its links
+  (`bay_arm_clearance()`).
+  - Along the clips' own arm paths the gap is much smaller (round 21, `audit_baycam.py`, PR #321's check on today's
+    code): the forearm passes **22.9 mm** from the front unit's pan bracket at Shuttle 2 in chapter 4, a wrist 40.2 mm
+    from the front unit at Shuttle 1 in chapter 1 and 52.5 mm in chapter 7. Nothing touches in chapters 1 to 7 or the
+    9:22 clip, but the poses' 180 mm overstates the room there is (the README's "The two audits (round 21)").
+- **The front unit's place.** A unit in a front corner looking across kept 313 mm from the arm. But it saw 11-32 % of
+  the room through the opening, so the middle won.
+
+**The clip** (`movie_bay_camera`, out/bay_camera.*). One picture per camera, each one's Wide, not the Wide and then the
+HQ:
+
+1. both units from an operator's eyes (1.6 m up, 0.9 m out), the cladding solid;
+2. both Wides' pyramids;
+3. the back unit's view while the arm takes a vial from the rack;
+4. the front unit's view while it stands the vial on the doser's shuttle fork.
+
+The services clip's own bay shot and the set-up movie's (step 8) show both units hung from the roof too. The
+security-camera study (a separate PR) may replace the Pi units; these stay until it does.
+
+### Round 14: the tray's lines, its mains and the UPS's cord, re-routed
+
+The vacuum helper's checks found the UPS's input cord crossing the tray's rim lines. Measured with FCL on every
+powered tray (this run), three faults went back to rounds 4-12:
+
+- **The data, air and N2 lines ran through the tray's distribution box,** 58-66 mm deep. That is `vlm.tray`'s socket,
+  x 975-1075, y 382-420, top at 73 mm.
+- **The air, N2 and chilled-water lines crossed the UPS's input cord,** 3-34 mm deep. The cord ran 40 mm over the box
+  and came down onto its top.
+- **The mains line still ended in the UPS's back,** as in round 4. Since round 12 the dock's mains go to the
+  distribution box, which feeds the UPS and the unbacked strip (notes/ups.md).
+
+The fixes:
+
+- **The rim lines** run 22 mm higher, from 80 mm (`services.line_paths`), so they pass over the box. The manifold
+  they end at goes up to 122 mm.
+- **The cord** drops straight behind the UPS, 25 mm off its back, runs forward at 45 mm over the floor and plugs into
+  the box's front face (`ups.cord_parts`).
+- **The mains line** comes down 30 mm behind the UPS's back and into the box's right-hand end.
+
+Now nothing on any of the twelve trays touches. The nearest pairs are the data line 3.5 mm over the box, and the
+cord, the UPS and the dock plate more than 10 mm from the lines. The lines lie side by side in a loom, so they touch
+each other, as tubes in a bundle do.
+
+**Two cut-outs the dock always needed** (vlm.py), both found by the services and hookups clips' audits of moving
+parts:
+
+| Where | Cut | The audit before |
+|---|---|---|
+| Each tray's right-hand rim, where the coupling's plate sits | a notch, y 180-380 mm on the tray | a dock's guide pins and noses 25 mm "into tray A" |
+| The bay's right-hand wall | a window for the bay's dock | its head 50 mm "into bay side walls" as it pulled back and came in |
+
+Round 13's services audit had the first, 10 frames. With both cut, the services, hookups and bay-camera clips are at
+0 frames, arm and moving parts alike. The column walls' windows at the slots aren't drawn; the clips that show a slot
+dock fade those walls out.
+
+### Round 14: cabling on the two-Shuttle floor, without the rail
+
+Sterling, PR #318, 2026-11-20, at 5:56: "shows a rail still. We moved fully over to the mobile manipulator setup,
+no?". That was this clip: rounds 4-13 drew it on round 3's one-Shuttle line, with the arm's floor rail, its cable
+chain in a trough and its MachineMotion controls.
+
+`movie_cabling` is now built on the set-up movie's lab (`setup_lab.build`): two 9150 mm Shuttles with every tray
+loaded, both rows, and the two MiR250 + UR10e units on their chargers. It shows `setup_lab.utilities()`'s services,
+everything else faint, in six steps:
+
+1. the whole;
+2. the north row;
+3. the Shuttles' feeds and the docks' supply;
+4. the south row;
+5. the arms, which ride their MiR250's 48 V battery and charge at a MiR Charge 48V, so nothing crosses the floor;
+6. the whole again.
+
+For the taller Shuttles, `utilities()` changes:
+
+- the north cable tray and the argon line jog round the backs of both Shuttles, not over them;
+- each VLM's 208 V feed drops to a disconnect on its back;
+- the docks' supply (N2, air, chilled water from the units between the Shuttles) goes into each Shuttle's right-hand
+  side cavity at 2.6 m, where the risers are;
+- the hangers and the fume hood's duct go up to a 36 ft roof (PR #344's buildings), with LED high-bay lights at 10.2 m
+  (`setup_lab.Z_CEIL`, `LIGHT`).
+
+**Each floor station's junction box carries an AirGradient ONE** (notes/airgradient.md).
+
+The voltages quoted are notes/voltage.md's, per machine with sources.
+
+The section below is round 4's, kept for the record. Its ladder, panel and rail are gone from the model.
 
 ### Cabling
 
@@ -348,10 +517,13 @@ the rail's end. The MiR's charger is in the gap left of the VLM; it matters only
 | Vention MachineMotion 2 | 85-264 V | 1200 W typical |
 | UR10e control box | 100-240 V | 350 W typical, 615 W maximum |
 | MiR Charge 48V | 100-240 V, a 15 A outlet | 48 V, 40 A out |
-| Aconity MIDI, Inert glovebox | not found | not found |
+| Aconity MIDI | 400 V 3-phase + N + PE, 50 Hz (3Dnatives' listing, not Aconity's own figure; [voltage.md](voltage.md)) | 32 A, up to about 22 kVA at that breaker |
+| Inert PureLab HE glovebox | 110-120 or 200-240 V 1-phase, 50/60 Hz, two outlets (Inert's manual, NIST's copy; [voltage.md](voltage.md)) | main breaker 15 A at 110 V |
 
-The wire EDM is the biggest single load. With the VLM, the rePowder and the trays, the line needs a three-phase panel
-of its own. Its size waits on the two figures not found.
+The wire EDM's 13 kVA is the biggest published load. The MIDI's 32 A at 400 V is a breaker rating from a third party
+at 50 Hz, so confirm it with Aconity before sizing anything on it. With the VLM, the rePowder and the trays, the line
+needs a three-phase panel of its own. (These two rows read "not found" until round 21: PR #321 found both on
+2026-11-04, and [voltage.md](voltage.md) has had them since round 13.)
 
 ### Caveats
 
@@ -379,7 +551,7 @@ S.add_bay_camera(sc)                         # the overhead unit at the bay; ret
 S.rig_pose(x, y, (ax, ay, az))               # a unit at (x, y) aimed at a point: (post yaw, pan, tilt), degrees
 S.head_point(x, y, ax, ay, az)               # where that unit's head is, tray frame; S.bay_cam_point() for the bay's
 S.add_docks(sc, ["R2", "open"])              # docks (and the two risers) at slots / the bay; returns {pos: head group}
-S.set_dock(sc, "open", u)                    # 0 engaged, 1 pulled back 60 mm
+S.set_dock(sc, "open", u)                    # 0 engaged, 1 pulled back 75 mm (60 mm until round 12's CombiTac dock)
 S.set_switches(sc, "open", on)               # the dock's valves, contactor and link light: True / False or {medium: bool}
 names = S.add_tray_services(sc, "A")         # plate, lines, UPS with its label and strip on tray A; the line actors
 S.set_live(sc, names, f)                     # lines grey (0, shut) to coloured (1, live)

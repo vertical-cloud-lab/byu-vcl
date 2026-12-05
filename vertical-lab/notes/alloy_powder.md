@@ -151,3 +151,127 @@ VIZ3D_FPS=6 python3 runner_guard.py bg --mem 6500 --log /tmp/r.log -- xvfb-run -
   post); the vial held 48 mm over the holder (was 26) while sifting, for the finger brushing the holder. First audit
   after the first pair of fixes: 19 of 1025 frames; the result of the second is in
   `out/collisions/alloy_powder.json` once the audit has run.
+
+### Round 9 outcome (2026-11-06)
+
+- Rendered: `out/mp4/alloy_powder.mp4`, 1309 frames, 218.2 s at 6 fps, 1280x720 (commit `50a8e08`); GIF shrunk with
+  `gifsicle --lossy=150 --colors 80 --scale 0.75` to 4.7 MB (the native-size GIF was 7.9 MB).
+- **The final render's audit** (run by the orchestrator at 07:20-07:50 in a free slot, `VLAB_ONLY_TRAYS=DEM
+  ARM_AUDIT=1`): **19 of 1028 frames in collision, 14 runs**, the same places as the audit before the last two fixes,
+  so the via pose over the MiR and the 48 mm sift gap did not clear them:
+  - the right finger brushing the zero-background holder while the vial sifts (2 frames);
+  - the held holder touching the MiniFlex's door going in (1 frame);
+  - the upper arm and forearm sweeping the SEM's and the MiniFlex's housings and tray D's camera post on the move
+    away from the MiniFlex after the XRD load (16 frames, in 11 runs).
+
+  `out/collisions/alloy_powder.json` is this audit. The fix is still a waypoint straight out of the MiniFlex's doorway
+  before the arm turns for the MiR.
+- Not done: re-rendering the `xrd`, `mastersizer` and `xrf` tour clips (their instrument models changed: the
+  Mastersizer's `shell` piece), no slot was free. The tour cache is keyed on the sources, so they rebuild on next run.
+
+## Round 10 (2026-11-07): the arm's collisions to 0
+
+- **Audit: 0 of 1028 frames in collision** (`VLAB_ONLY_TRAYS=DEM ARM_AUDIT=1 VIZ3D_FPS=6`, 13 min;
+  [`../out/collisions/alloy_powder.json`](../out/collisions/alloy_powder.json), code `b0ec92c`). Round 9 left 19 of
+  1028 in 14 runs.
+- **The 16-frame sweep was on the way in, not on the way back out.** Round 9's notes put it on the move to park after
+  the holder was set on the stage, and added a via pose over the MiR there; that move was clear all along. Built once
+  and stopped at each move (a scratch workbench: the scene under `ARM_AUDIT=1`, the movie run to a chosen move, then
+  candidate moves tried and checked frame by frame), the hits came on the three straight lines from the wait pose
+  into the MiniFlex. The wait pose was a joint move to the IK solution nearest the prep station, with the shoulder pan
+  at -169 deg where the branch that is clear on the stage has -71 deg, and the straight line in from that branch swung
+  the upper arm and forearm through the SEM, the MiniFlex's housing, tray D's camera post and its slide, and the tray.
+  **Fix:** the
+  wait pose is taken in the branch that is clear with the holder on the stage (`branch_q`, judged with the door open,
+  as it will be), so the line in stays in one branch.
+- **The opening door met the holder (1 frame).** The arm waits for the door with the holder 380 mm back along the way
+  in, which put the holder's far edge about 372 mm from the door's right-hand hinge, inside its 398 mm swing; the door
+  brushed it as it opened. It now waits 480 mm back (about 430 mm from the hinge).
+- **The finger at the holder (2 frames).** The vial turns over on its way down to the holder and back upright on its
+  way up; at the half-turn the right finger, pointing down, swept the holder's carrier. The mesh now stops 60 mm over
+  the holder (it was 48 mm). Tried in the workbench: 60 mm, 0 frames; 30 deg to the left of square at 48 mm, also 0;
+  a 150 deg turn instead of 165, 3 frames; 30 deg to the right, 3 frames. *Assumed:* sifting from 12 mm higher doesn't
+  change the layer the holder gets (not measured).
+- **The collision world** is now kept to what the arm can reach (`fast_collisions`, as chapter 7's): the trays the
+  chapter presents (D, E, M) and whatever stands within 2.8 m of the arm's base anywhere on its way, 667 of the 1420
+  actors with `VLAB_ONLY_TRAYS=DEM`. The planner and the audit see the same world, and the audit took 13 min (30 in
+  round 9).
+- **Re-rendered with the fixes** (2026-11-07 23:24-23:59 UTC, `409e723`): `out/mp4/alloy_powder.mp4`, 1309 frames,
+  218.2 s at 6 fps, 1280 x 720, `VLAB_ONLY_TRAYS=DEMKLH` (Shuttles clad, as round 9), MP4 11.1 MB;
+  `out/alloy_powder.gif` remade with `gifsicle -O3 --lossy=150 --colors 80 --scale 0.75` to 4.7 MB (the script's was
+  7.9 MB). `out/alloy_powder.json` (the sub-steps) and `out/alloy_powder_still.png` came out identical to round 9's.
+  [`../out/alloy_powder_r10_xrd_load.png`](../out/alloy_powder_r10_xrd_load.png): frames 352 and 370, the arm waiting
+  outside the door's swing as it opens, then in through the doorway in the new branch.
+- **The render is the audited version.** The audit ran with `VLAB_ONLY_TRAYS=DEM`, the render with `DEMKLH`; both
+  collision worlds held the same 667 actors (trays K, L and H stay in their slots and are left out), and the planner
+  reported the same twelve joint moves, via poses and IK branches in both, so the render's moves are the audit's.
+
+## Round 11 (2026-11-14): the stricter audit
+
+Sterling, on the round-10 long-form: "There are probably other collisions and interferences that I didn't catch from
+this." Round 11's `collide.py` (audit-a) lets the gripper and a held part touch what they handle only up to 1.5 mm deep
+and checks everything else that moves (trays, doors, the MiR, the instruments' own parts) against everything else.
+
+| Audit (`VLAB_ONLY_TRAYS=DEM`, 6 fps) | Code | Arm | Movers | All |
+|---|---|---|---|---|
+| [`alloy_powder_r11a.json`](../out/collisions/alloy_powder_r11a.json), round 10's rules | round 10's | 0 of 1028 | | **0** |
+| [`alloy_powder_r11s0.json`](../out/collisions/alloy_powder_r11s0.json), stricter rules | round 10's, the XRF block on the plate | 14 of 1028 | 78 | **92** |
+| [`alloy_powder_r11s1.json`](../out/collisions/alloy_powder_r11s1.json), light as non-solid, the cover 55 % open, the door to 70 deg | | 39 of 1028 | 12 | **51** |
+| [`alloy_powder.json`](../out/collisions/alloy_powder.json): the committed code, light as non-solid, the cover and the door as in round 10 | `e54631f` | 14 of 1028 | 16 | **30** |
+
+Changed this round, from what the stricter audit found in the other chapters (not re-rendered: the committed MP4 is
+round 10's, rendered before these):
+- **The XRF cup's block stands on the arm's mounting plate.** `props.mir250` draws the arm's 20 mm plate (|x| < 170 mm,
+  top at 800 mm) as part of the cabinet, and the block at MiR (60, -185) was placed at the cabinet's 780 mm, 20 mm down
+  in the plate: its pocket's floor was 2 mm under the plate's top, so the cup was set down into the plate. It now
+  stands on the plate.
+- **The SEM's cup** (`r8_char.sem`, shared with chapter 7): its spring plunger's ball stood 1.6 mm into a seated 1.5 in
+  mount or stub carrier; set back to 0.45 mm (chapter 7's notes).
+- **Tray E's camera E1** moved behind the Mastersizer (lab, `47219fc`); **the iMicro's lid** lifts without its front
+  panel (chapter 7's notes). This chapter only passes them.
+
+What the stricter audit found in this chapter (`alloy_powder_r11s0.json`), and what was done (in code only: the
+coordinator kept chapter 4 to an audit this round, so the committed MP4 is round 10's):
+- **Light counted as solid (64 frames of the movers check).** The MiniFlex's incident and diffracted beams, the
+  Mastersizer's laser, its scattered light and the grains crossing it are drawn as meshes; they are now registered as
+  non-solids (`sc.fluids`), as the IPA and the laser are in chapter 3.
+- **The Mastersizer's cover swings into the iMicro beside it** (6 frames, 50 mm): `instruments.mastersizer`'s full swing
+  reaches past tray E's iMicro. Opened only 55 %, the cover was in the arm's way (25 frames, `r11s1`), so it opens fully
+  again (`MS_LID`). **Open:** the cover's hinge or the two instruments' places on tray E (`line.TRAY_LOADS`, not mine).
+- **The MiniFlex's door meets camera D1** (7 frames; its head and pan at 80 deg). At 70 deg it still did (`r11s1`), so the
+  door opens to 80 deg as before (`XRD_DOOR`). **Open:** camera D1 (lab's `services.TRAY_CAMS["D"]`) needs to stand out
+  of the door's swing; requested in `/tmp/r11_post_requests.txt`.
+- **Still open, not traced in time:** the zero-background holder set on the MiniFlex's stage 3 mm deep (4 frames); the
+  stub carrier reading 12 mm into the SEM's drawer as it is set in the cup (4 frames: the cup's depth, so the carrier is
+  touching the cup or its plunger all round; chapter 7's hot mount, the same 38.1 mm, now seats clean in the same cup);
+  the forearm against the gripper and the wrist against Shuttle 2's bay at the S2 PUMA (6 frames, new since round 10's
+  audit: the bay's model changed this round, `063b014`, and the XRF cup's block is 20 mm higher); the goniometer's
+  detector against the holder (1 frame).
+- **The camera posts against the arm's paths** (FCL distance): closest to D1 11.3 mm (wrist 2, going into the
+  MiniFlex), D0 35.5 mm, E0 41.7 mm, M0 506 mm; E1's new place is out of reach.
+
+
+
+## Round 13 (2026-11-20): 30 frames to 0
+
+Round 12's 1080p render had 30 frames in collision under the strict rules (14 arm, 16 movers;
+`out/collisions/alloy_powder_r13base.json` is the same code audited at 6 fps). The fixes are in `alloy_powder.py` only,
+since chapter 7 shows the same trays and was being rendered with the current layout. The final audit is at 15 fps
+(`out/collisions/alloy_powder_r13fix15.json`): **0 of 2,625 frames**, arm and movers.
+
+- **The MiniFlex door opens 40 deg, not 80.** Checked on the models alone, the door touches camera D1's head from about
+  42 deg and is 4 mm clear at 40. The poses planned with the door open use 40 too, and the caption says so. To open it
+  wider, D1 (`services.TRAY_CAMS["D"][1]`) would have to move out of the door's swing.
+- **The holder sits 4 mm forward of the goniometer axis.** Centred, its back corner was 3 mm into the stage's theta
+  shaft. The 20 mm well still covers the beam.
+- **The holder doesn't spin during the scan.** The spinning fin went 12 mm into the 2theta arm, and 10 mm through the
+  theta shaft (which the audit can't flag, the stage being the holder's parent), at every theta. The captions say a
+  spinner is not used here. A spinning holder would need `r8_powder.ZBH` without its 30 mm fin, or with one that folds.
+- **The SEM stub carrier goes into the cup's real position,** 30 mm further in and 6 mm higher than before, where it
+  had sat 6 mm low; the move may touch only the cup, so the wrist camera no longer rests on the SEM's front.
+- **The Mastersizer's cover swings up and to the right,** away from the iMicro on the same tray (it went 50 mm into the
+  iMicro's panel). This chapter swaps the lid's path at run time; the instrument tour clip still has it the old way
+  (`instruments.mastersizer`, end point `(-280, -60, 170)` would become `(280, -60, 170)`).
+- **The XRF cup** goes through the arm's park pose between being taken and going over the hatch; the direct move
+  couldn't be planned.
+- **The vial is turned over from 125 mm up, not 95,** clearing two fingertip touches that only showed at 15 fps.

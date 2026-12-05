@@ -85,46 +85,53 @@ Z_CR = 1219.2                        # crucible datum: where the straight bore m
 RIM = Z_CR + BORE_STRAIGHT
 CRUCIBLE_BASE = Z_CR - FLOOR_CONE_H - CRUCIBLE_BOTTOM
 HOOD_Z0, HOOD_H1, HOOD_H2 = BODY_TOP, 55.0, 126.0
-# the lid: a cast shell, round at the front, square over the housing's flat at the back (against the cabinet), hinged on
-# its LEFT side. Its dimensions were fitted with register.py (PR #327) in the lid's own frame, where the hinge is at the
-# back; LID_AZ below turns that frame into place.
-LID = dict(r=140.0, r1=45.0, ext=190.0, h1=55.0, h2=126.0, wall=5.0, hinge_off=14.0, latch_x=72.0, latch_len=156.0, cabinet_x=192.0)
+# the lid: a cast shell, round at the front left, square over the housing's flat on the right, hinged at the BACK
+# (T4 1:53, 2:28, 5:08: open, it stands up behind the furnace). Fitted with register.py.
+LID = dict(r=140.0, r1=45.0, ext=160.0, h1=55.0, h2=126.0, wall=5.0, hinge_off=14.0, latch_x=72.0, latch_len=156.0, cabinet_x=192.0)
+# ext 160 (was 190, #327's fit): turned onto the machine (LID_TURN_DEG), the lid's square side faces the blue cabinet,
+# whose face is at y = 165; 190 put the lid and the housing 25 mm into it
 HOOD_R0, HOOD_R1 = LID["r"], LID["r1"]
-LID_OPEN_DEG, LATCH_OPEN_DEG, BOLT_TRAVEL = 105.0, 95.0, 70.0
-LID_PARTS = ("hood", "hood_window", "hood_hot_label", "hood_knob", "hood_hinge_leaf", "latch_keeper")
-# The lid's assembly (the lid with its knob, window slot, hot label and hinge leaf; the hinge; the housing's square back;
-# the draw latch, its keeper, the locking bolt and its housing) is built in its own frame, the one PR #327 fitted it in:
-# hinge at the back (+y), latch on the front, window slot on the left facet, the square flat on the right. PR #327 had
-# placed it in that frame unturned, which put the hinge at the back and the lid opening into the cabinet. On the machine
-# the whole assembly stands 90 deg round from that (round 7 of PR #329): the hinge, two leaves of three screws on a
-# barrel, is on the furnace's LEFT side (T4 6:05; DWH1CEygsTI 25:40 in DAL #189's guide), and the lid swings up to the
-# left, standing outside the cabinet's left edge when open (T1 0:03, 44:00; 2wMgeI-E7zw 10:00). Turned by LID_AZ the
-# rest lands where the footage has it too: the latch on the right side with its bolt running back into the cabinet's
-# front face (T4 5:16-5:31), the lid's square part at the back against the cabinet (T4 6:05), the window slot at the
-# front (T4 6:05, 2wMgeI-E7zw 3:30), the knob at the front right (T4 5:41). facet_plane() and latch_geom() give the
-# lid's frame; hinge_point(), knob_centre(), joints() and joint_matrix() give the model's.
-LID_AZ = 90.0
-WIN_AZ = 135.0                       # the window plate's facet, in the lid's frame: the model's front left
-KNOB_DIR = (-0.62, -0.15, 0.77)      # the knob's stalk, in the lid's frame: up and forward in the model's (T4 5:41, DAL #189
-#                                      DWH1CEygsTI 25:40: the ball stands forward of its foot); PR #327 had it leaning back
+LID_OPEN_DEG, LATCH_OPEN_DEG, BOLT_TRAVEL = 105.0, 150.0, 60.0
+# the latch, third pass (notes/repowder_refine.md, T4 5:29.5-5:41): the lever pivots at its TOP, on a base plate
+# just under the seam, and hangs down flat over the base; the wire loop has its own pivot on the lever's flanges and
+# its own joint ('loop', a child of 'latch'). Over-centre geometry (ours, assumed): the loop's pivot sits 4 mm
+# inboard of and 16 mm under the lever's pivot, so the loop's pull holds the lever shut against the base, and the
+# lever passes dead centre about 19 deg out (latch_toggle()). LATCH_OPEN_DEG: the lever stood up and out, ~150 deg
+# (T4 5:32-5:34, not measured). LOOP_OPEN_DEG: the loop lifted off the keeper's lip and let fall, dangling.
+LOOP_OPEN_DEG = 180.0
+LATCH_PIVOT_DROP = 14.0      # the lever's pivot under its top end
+LOOP_DROP, LOOP_INBOARD = 16.0, 4.0   # the loop's pivot under, and inboard of, the lever's pivot
+KEEPER_LIP_OUT = 7.0         # the keeper's bent lip, out from the lid's face, where the loop's cross bar hooks
+LID_PARTS = ("hood", "hood_window", "hood_window_plate", "hood_hot_label", "hood_knob", "hood_hinge_leaf",
+             "latch_keeper")
+# The lid assembly (lid, hinge, the housing's square flat, the latch, the keeper, the bolt) is built in its own frame,
+# where the hinge is at the back (+y), the knob and latch at the front (-y) and the window on the left facet, as #327
+# read the training video, and then turned LID_TURN_DEG about the furnace axis. #353 (2026-11-19) turned it 90 deg:
+# opened about a back hinge the lid runs into the blue cabinet (its face 11 mm behind the hinge: the hinge leaf at
+# ~5 deg, the shell at ~30 deg), and DAL PR 189's measurements put the hinge on the LEFT ("the lid's swing, up and
+# over to the left, ~105 deg"), the window (60 x 64 mm glass-ceramic in a plate with 8 screws) on the FRONT facet and
+# the knob to its right (frames DWH1CEygsTI 25:40, 2wMgeI-E7zw 10:00; notes/atom_cameras.md). Turned, the housing's
+# square flat faces the cabinet and the pneumatic bolt runs back into the cabinet, as it must. The functions below
+# (facet_plane, knob_centre, hinge_point, latch_geom, joints) answer in the turned frame; turned=False gives the
+# lid's own frame.
+LID_TURN_DEG = 90.0
+LID_WINDOW = dict(w=60.0, h=64.0, s=0.47, plate_w=112.0, plate_h=105.0, plate_t=4.0)   # DAL PR 189 (+-12 mm)
+_TC, _TS = math.cos(math.radians(LID_TURN_DEG)), math.sin(math.radians(LID_TURN_DEG))
+LID_TURN_T = np.array([[_TC, -_TS, 0, 0], [_TS, _TC, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], float)
 
 
-def _rz(deg: float) -> np.ndarray:
-    a = math.radians(deg)
-    m = np.eye(4)
-    m[:2, :2] = [[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]
-    return m
+def lid_turn(pt) -> np.ndarray:
+    """A point in the lid assembly's own frame -> the model frame."""
+    v = np.asarray(pt, float)
+    return np.array([_TC * v[0] - _TS * v[1], _TS * v[0] + _TC * v[1], v[2]])
 
 
-LID_FRAME = _rz(LID_AZ)               # the lid's frame -> the model's (a turn about the furnace's axis, x = y = 0)
+def lid_turn_vec(v) -> np.ndarray:
+    """A direction in the lid assembly's own frame -> the model frame."""
+    return lid_turn(v)
 
 
-def lid_to_model(v) -> np.ndarray:
-    """A point (or a direction) in the lid's frame, in the model's."""
-    return LID_FRAME[:3, :3] @ np.asarray(v, float)
-
-
-HINGE = lid_to_model((0.0, HOOD_R0 + 14.0, BODY_TOP + 6.0))   # a point on the lid's hinge axis (along y), left of the lid
+HINGE = lid_turn([0.0, HOOD_R0 + 14.0, BODY_TOP + 6.0])   # a point on the lid's hinge axis (along y), left of the lid
 ARM_ANGLE = 0.0                      # sealing-rod lever post: on the right of the deck (T4 1:50, 4:28)
 ARM_DIR = np.array([math.cos(math.radians(ARM_ANGLE)), math.sin(math.radians(ARM_ANGLE)), 0.0])
 POST_R = 112.0                       # the lever pivots on top of the post, about a horizontal axis, and swings up
@@ -312,13 +319,8 @@ CLAMP_PTS = [np.array([DCLAMP_X, CH_Y[0] - 8.0, z]) for z in DCLAMP_Z]
 CLAMP_AXES = [np.array([0.0, 1.0, 0.0])] * 2
 KF_S = 36.0                                     # the door housing's KF clamp: this far back from the tube's outer end
 
-# blue frame: the machine's own cabinet, one tall box behind the chamber and the furnace, with the induction generator,
-# PLC and pneumatics inside. Round 7 of PR #329: in every wide shot (T1 0:03, 18:06, 44:00; 2wMgeI-E7zw 10:00) its front
-# face is one flat plane carrying the GU 500 AMA panel, the red lamp and the main switch, as in Blue Power's AUS 500
-# brochure; the furnace's square back stands just in front of it and the locking bolt runs back into it (T4 5:16). Round
-# 6's block beside the furnace and its bay for the lid were built round a lid opening the wrong way (see LID_AZ). Its
-# front face: the bolt housing's back face (the lid's square back is 8 mm in front of it).
-FR_X, FR_Y, FR_Z = (CH_X[0], CH_X[0] + 745.0), (LID["cabinet_x"] + 6.0, LID["cabinet_x"] + 506.0), (175.0, 1600.0)
+# blue frame: the machine's own cabinet, behind the chamber, with the induction generator, PLC and pneumatics inside
+FR_X, FR_Y, FR_Z = (CH_X[0], CH_X[0] + 745.0), (CH_Y[1] + 45.0, CH_Y[1] + 545.0), (175.0, 1600.0)
 FEET_X, FEET_Y = (CH_X[0] + 15.0, CH_X[0] + 15.0 + 714.0), (-90.0, 530.0)
 
 
@@ -528,7 +530,7 @@ def furnace_parts() -> list[Part]:
     plugs = [along(cyl(8, 16), cp + np.array([0, 0, dz]) + 4 * np.array([math.cos(b), math.sin(b), 0]),
                    (math.cos(b), math.sin(b), 0)) for dz in (-14, 0, 14)]
     P.append(Part("connector_plate", fuse(plate, *plugs), STEEL_DK, "furnace", tol=0.2, cut=False))
-    for k, dy in enumerate((75.0, 105.0)):          # behind the lid's hinge on the left side (T4 6:05)
+    for k, dy in enumerate((-35.0, -5.0)):
         a0 = np.array([-BODY_R - 2, dy, 1195.0 + 12 * k])
         P.append(Part(f"coil_lead{k}", fuse(along(cyl(9, 60), a0, (-1, 0, 0)),
                                             along(cyl(9, 300), a0 + np.array([-60, 0, 0]), (0, 1, -0.15))),
@@ -559,59 +561,131 @@ def lid_params() -> dict:
     return dict(LID)
 
 
-def facet_plane(p: dict, face: str, s: float) -> tuple:
-    """(origin, normal) of the lid's sloping facet at fraction s (0 = its foot, 1 = the flat top), in the lid's frame:
-    face is 'front' (-y there, the model's +x: the knob's side) or 'left' (-x there, the model's -y: the window's)."""
+def facet_plane(p: dict, face: str, s: float, turned: bool = True) -> tuple:
+    """(origin, normal) of the lid's sloping facet at fraction s (0 = its foot, 1 = the flat top). face 'front' is the
+    knob's side and 'left' the window's, named in the lid's own frame; in the model frame (turned) the knob's facet faces
+    +x (right) and the window's -y (front)."""
     r, r1, h1, h2 = p["r"], p["r1"], p["h1"], p["h2"]
     t = math.atan2(r - r1, h2)
     rr = r - (r - r1) * s
     z = BODY_TOP + h1 + h2 * s
     if face == "front":
-        return np.array([0.0, -rr, z]), np.array([0, -math.cos(t), math.sin(t)])
-    return np.array([-rr, 0.0, z]), np.array([-math.cos(t), 0, math.sin(t)])
+        o, n = np.array([0.0, -rr, z]), np.array([0, -math.cos(t), math.sin(t)])
+    else:
+        o, n = np.array([-rr, 0.0, z]), np.array([-math.cos(t), 0, math.sin(t)])
+    return (lid_turn(o), lid_turn_vec(n)) if turned else (o, n)
 
 
-def knob_centre(p: dict | None = None) -> np.ndarray:
-    """Centre of the lid's black ball knob (shut), in the model's frame: a stalk off the foot of the lid's right facet,
-    a little in front of its middle (T4 5:41)."""
+def knob_centre(p: dict | None = None, turned: bool = True) -> np.ndarray:
+    """Centre of the lid's black ball knob (shut): a stalk off the knob facet's foot (T4 5:41); in the model frame, on
+    the right, a little in front of the axis, to the right of the window (DAL PR 189)."""
     p = p or LID
-    kb, _ = facet_plane(p, "front", 0.12)
-    kd = np.array(KNOB_DIR)
-    return lid_to_model(kb + np.array([-35.0, 0, 0]) + kd / np.linalg.norm(kd) * 40.0)
+    kb, _ = facet_plane(p, "front", 0.12, turned=False)
+    kd = np.array([0.62, -0.15, 0.77])
+    c = kb + np.array([-35.0, 0, 0]) + kd / np.linalg.norm(kd) * 40.0
+    return lid_turn(c) if turned else c
 
 
-def _hinge_local(p: dict) -> np.ndarray:
-    return np.array([0.0, p["r"] + p["hinge_off"], BODY_TOP + 6.0])
+def knob_stalk_dir(turned: bool = True) -> np.ndarray:
+    kd = np.array([0.62, -0.15, 0.77])
+    kd = kd / np.linalg.norm(kd)
+    return lid_turn_vec(kd) if turned else kd
 
 
-def hinge_point(p: dict | None = None) -> np.ndarray:
-    """A point on the lid's hinge axis, in the model's frame (the axis runs along y, on the furnace's left)."""
-    return lid_to_model(_hinge_local(p or LID))
+def hinge_point(p: dict | None = None, turned: bool = True) -> np.ndarray:
+    p = p or LID
+    h = np.array([0.0, p["r"] + p["hinge_off"], BODY_TOP + 6.0])
+    return lid_turn(h) if turned else h
 
 
-def latch_geom(p: dict | None = None) -> dict:
-    """The draw latch, in the lid's frame (LID_FRAME maps it to the model's): its lever stands on the face y = yface
-    there, which is the furnace's right side, and the bolt runs along +x there, back into the cabinet."""
+def latch_geom(p: dict | None = None, turned: bool = True) -> dict:
+    """The draw latch on the housing's flat (y = -BODY_R), third pass. zf..zf+L is the lever's length (the fitted
+    ``latch_len``), from its free lower end up to its top; ``pivot`` is the lever's hinge near its top, ``loop_pivot`` the
+    loop's hinge on the lever (lever shut), ``hook`` where the loop's cross bar sits on the keeper's lip, ``bolt_z`` the
+    height of the pneumatic bolt's rod through the base's flanges. 'foot' is the cast hold-down foot under the lever
+    (not part of the latch: T4 5:41). 'out' is the face's outward normal and 'along' the pins' axis. In the model frame
+    (turned) the latch is on the housing's right face, the bolt running back into the blue cabinet."""
     p = p or LID
     yface = -BODY_R
     zf = Z_PLATFORM[1] + 38.0
-    return dict(pivot=np.array([p["latch_x"], yface - 9.0, zf]), x=p["latch_x"], yface=yface, zf=zf,
-                length=p["latch_len"], keeper=np.array([p["latch_x"], -p["r"], BODY_TOP + 26.0]),
-                bolt_z=zf + 0.55 * p["latch_len"], cabinet_x=p["cabinet_x"])
+    L = p["latch_len"]
+    lx = p["latch_x"]
+    zp = zf + L - LATCH_PIVOT_DROP
+    pivot = np.array([lx, yface - 15.0, zp])
+    loop_pivot = pivot + np.array([0.0, LOOP_INBOARD, -LOOP_DROP])
+    keeper = np.array([lx, -p["r"], BODY_TOP + 26.0])
+    hook = np.array([lx, -p["r"] - KEEPER_LIP_OUT, keeper[2] - 2.0])
+    g = dict(pivot=pivot, loop_pivot=loop_pivot, x=lx, yface=yface, zf=zf, length=L, keeper=keeper, hook=hook,
+             loop_len=float(np.linalg.norm(hook - loop_pivot)), bolt_z=zf + 0.55 * L, cabinet_x=p["cabinet_x"],
+             foot=np.array([lx, yface - 14.0, zf - 36.0]), out=np.array([0.0, -1.0, 0.0]), along=np.array([1.0, 0.0, 0.0]))
+    if turned:          # x, yface, cabinet_x stay the lid-frame numbers; points and directions are turned
+        for k in ("pivot", "loop_pivot", "keeper", "hook", "foot"):
+            g[k] = lid_turn(g[k])
+        g["out"], g["along"] = lid_turn_vec(g["out"]), lid_turn_vec(g["along"])
+    return g
+
+
+def _hinge_m(point, axis, deg) -> np.ndarray:
+    a = np.asarray(axis, float)
+    a = a / np.linalg.norm(a)
+    t = math.radians(deg)
+    K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+    R = np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * K @ K
+    m = np.eye(4)
+    m[:3, :3] = R
+    m[:3, 3] = np.asarray(point, float) - R @ np.asarray(point, float)
+    return m
+
+
+def latch_toggle(p: dict | None = None, n: int = 151) -> dict:
+    """The over-centre sums: the loop's pivot-to-hook distance as the lever opens (deg, 0 = shut), its peak (dead
+    centre) and the draw: how much further the loop would have to stretch to pass dead centre, which is what clamps
+    the lid onto its O-ring. Positive torque at 0 deg = the loop's pull holds the lever shut."""
+    g = latch_geom(p, turned=False)
+    P, Q0, K = g["pivot"], g["loop_pivot"], g["hook"]
+    out = []
+    for d in np.linspace(0.0, LATCH_OPEN_DEG, n):
+        Q = (_hinge_m(P, (-1.0, 0.0, 0.0), d) @ np.r_[Q0, 1.0])[:3]
+        out.append((float(d), float(np.linalg.norm(K - Q))))
+    ds, ls = np.array(out).T
+    k = int(np.argmax(ls))
+    r, F = Q0 - P, K - Q0
+    torque = float(r[1] * F[2] - r[2] * F[1])            # about +x; + turns the lower end inward, onto the base
+    return dict(rest_mm=float(ls[0]), dead_centre_deg=float(ds[k]), peak_mm=float(ls[k]), draw_mm=float(ls[k] - ls[0]),
+                holding_torque_sign=int(np.sign(torque)), curve=[(round(a, 1), round(b, 3)) for a, b in out[::10]])
+
+
+def loop_aim_deg(latch_value: float, p: dict | None = None) -> float:
+    """The loop's angle (deg, about its pivot, relative to the lever) that keeps its cross bar on the keeper's hook
+    while the lever is at ``latch_value``: the loop is still hooked on, so it points from its pivot at the hook."""
+    g = latch_geom(p, turned=False)
+    Ml = _hinge_m(g["pivot"], (-1.0, 0.0, 0.0), LATCH_OPEN_DEG * latch_value)
+    Q = (Ml @ np.r_[g["loop_pivot"], 1.0])[:3]
+    d_rest = g["hook"] - g["loop_pivot"]
+    d_now = np.linalg.inv(Ml[:3, :3]) @ (g["hook"] - Q)          # in the lever's own (shut) frame
+    a0 = math.atan2(d_rest[2], d_rest[1])
+    a1 = math.atan2(d_now[2], d_now[1])
+    return math.degrees(a0 - a1)          # the 'loop' joint turns about -x
 
 
 def joints() -> dict:
-    """Every joint chapter 2 can drive. value 0 = as built (lid shut, lever hooked, bolt in), 1 = `deg` or `vec` on.
-    'point' is on the axis; all in the model's frame. Lid: swing about the hinge on the furnace's left, on the -y axis
-    so that positive lifts the lid's right side up and over to the left. Latch: the lever, with its loop, swings out
-    to the right about a horizontal axis at its foot. Bolt: slides back (+y) into the blue cabinet."""
+    """Every joint chapter 2 can drive. value 0 = as built (lid shut, lever shut with its loop hooked on the keeper,
+    bolt in), 1 = `deg` or `vec` on. 'point' is on the axis. Lid: swing about the back hinge, on the -x axis so that
+    positive opens (T4 1:53, 2:28: it stands up behind the furnace). Latch (third pass): the lever swings about its top
+    pivot, so that positive takes its free lower end out (away from the face) and up, ~150 deg. Loop: a child of the
+    latch (``parent``), about its own pivot on the lever; positive lifts its cross bar out off the keeper and lets it
+    fall to dangle (180 deg). Bolt: slides back towards the blue cabinet. Use ``joint_world`` to compose a child with
+    its parent. The lid, latch, loop and bolt axes are the lid frame's, turned LID_TURN_DEG: the lid hinges on the left
+    and opens up and over to the left."""
     g = latch_geom()
     return {
-        "lid": dict(kind="hinge", point=hinge_point(), axis=tuple(lid_to_model((-1.0, 0.0, 0.0))), deg=LID_OPEN_DEG,
+        "lid": dict(kind="hinge", point=hinge_point(), axis=tuple(lid_turn_vec((-1.0, 0.0, 0.0))), deg=LID_OPEN_DEG,
                     parts=LID_PARTS),
-        "latch": dict(kind="hinge", point=lid_to_model(g["pivot"]), axis=tuple(lid_to_model((1.0, 0.0, 0.0))),
-                      deg=LATCH_OPEN_DEG, parts=("latch_lever", "latch_loop")),
-        "bolt": dict(kind="slide", vec=tuple(lid_to_model((BOLT_TRAVEL, 0.0, 0.0))), parts=("latch_bolt",)),
+        "latch": dict(kind="hinge", point=g["pivot"], axis=tuple(lid_turn_vec((-1.0, 0.0, 0.0))), deg=LATCH_OPEN_DEG,
+                      parts=("latch_lever",)),
+        "loop": dict(kind="hinge", point=g["loop_pivot"], axis=tuple(lid_turn_vec((-1.0, 0.0, 0.0))),
+                     deg=LOOP_OPEN_DEG, parts=("latch_loop",), parent="latch"),
+        "bolt": dict(kind="slide", vec=tuple(lid_turn_vec((BOLT_TRAVEL, 0.0, 0.0))), parts=("latch_bolt",)),
         # chamber door: vertical hinge at the back edge; the free (front) edge swings out to -x, hence the -z axis
         "door": dict(kind="hinge", point=(DOOR_HINGE[0], DOOR_HINGE[1], 0.0), axis=(0.0, 0.0, -1.0), deg=DOOR_OPEN_DEG,
                      parts=DOOR_PARTS),
@@ -622,7 +696,8 @@ def joints() -> dict:
 
 
 def joint_matrix(name: str, value: float) -> np.ndarray:
-    """4x4 world transform of a joint's parts at value (0..1) of its travel."""
+    """4x4 transform of a joint's parts at value (0..1) of its travel, about its axis as built (for a child joint,
+    in its parent's frame: compose with the parent's, or use joint_world)."""
     j = joints()[name]
     m = np.eye(4)
     if j["kind"] == "slide":
@@ -638,15 +713,18 @@ def joint_matrix(name: str, value: float) -> np.ndarray:
     return m
 
 
+def joint_world(name: str, values: dict) -> np.ndarray:
+    """The world (model-frame) transform of a joint's parts, its parents' joints composed in: values {joint: 0..1}."""
+    j = joints()[name]
+    m = joint_matrix(name, float(values.get(name, 0.0)))
+    if j.get("parent"):
+        m = joint_world(j["parent"], values) @ m
+    return m
+
+
 def hood_parts(p: dict | None = None) -> list[Part]:
-    """The lid (a cast, faceted shell hinged on its left), its knob, window slot, hinge, the housing's square back, and
-    the draw latch with its pneumatic bolt, built in the lid's frame and turned into place (LID_AZ). From T4
-    (1F9_4ccwhss) 1:53, 3:08, 5:08, 5:16-5:41, 6:05: notes/repowder_refine.md; the turn from round 7 of PR #329."""
-    from dataclasses import replace
-    return [replace(q, shape=q.shape.rotate(V(0, 0, 0), V(0, 0, 1), LID_AZ)) for q in _hood_parts_local(p)]
-
-
-def _hood_parts_local(p: dict | None = None) -> list[Part]:
+    """The lid (a cast, faceted shell hinged at the back), its knob, window slot, hinge, the housing's flat, and the
+    draw latch with its pneumatic bolt. From T4 (1F9_4ccwhss) 1:53, 3:08, 5:08, 5:41, 6:05: notes/repowder_refine.md."""
     p = p or LID
     P = []
     r, r1, h1, h2, ext, w = p["r"], p["r1"], p["h1"], p["h2"], p["ext"], p["wall"]
@@ -654,69 +732,97 @@ def _hood_parts_local(p: dict | None = None) -> list[Part]:
     eb = ext - 6.0
     shell = box(0, eb, -BODY_R, BODY_R, Z_PLATFORM[1], BODY_TOP).cut(
         box(-1, eb - 3, -BODY_R + 3, BODY_R - 3, Z_PLATFORM[1] + 5, BODY_TOP - 5)).cut(
-        cyl(100, 40, (0, 0, BODY_TOP - 8)))
+        cyl(100, 40, (0, 0, BODY_TOP - 8))).cut(
+        cyl(BODY_R - 3, 12, (0, 0, Z_PLATFORM[1] - 1)))      # no floor plate inside the round body: the crucible's
+    #                                                          shank and the bottom insulation pass there (#353's crucible clip)
     P.append(Part("furnace_ext", shell, STEEL, "furnace", tol=0.4))
     outer = _prism(r, ext, BODY_TOP, h1).fuse(_prism(r, ext, BODY_TOP + h1, h2, taper=taper))
     inner = _prism(r - w, ext - w, BODY_TOP - 1, h1 + 1).fuse(_prism(r - w, ext - w, BODY_TOP + h1, h2 - w, taper=taper))
     hood = outer.cut(inner).clean()
-    # the viewing window: a square plate held by eight screws, its glass in a rectangular opening, on the facet that
-    # faces the front left (T1 44:00 and 2wMgeI-E7zw 3:30 see it face on; DAL #189's guide, DWH1CEygsTI 25:40: "window
-    # plate, 8 screws"). Its size is read off those frames against the lid (about 105 x 100 mm, the glass 66 x 56)
-    a = math.radians(WIN_AZ)
-    t = math.atan2(p["r"] - p["r1"], p["h2"])
-    rr = p["r"] - (p["r"] - p["r1"]) * 0.52
-    o_w = np.array([rr * math.cos(a), rr * math.sin(a), BODY_TOP + p["h1"] + p["h2"] * 0.52])
-    n_w = np.array([math.cos(t) * math.cos(a), math.cos(t) * math.sin(a), math.sin(t)])
-    win_plane = cq.Plane(origin=V(*o_w), xDir=V(-math.sin(a), math.cos(a), 0.0), normal=V(*n_w))
-    opening = cq.Workplane(win_plane).workplane(offset=-25).rect(66, 56).extrude(40).val()
-    plate = cq.Workplane(win_plane).workplane(offset=-16).rect(106, 100).extrude(19).val().cut(opening)
-    screws = [cq.Workplane(win_plane).workplane(offset=3).center(sx, sy).circle(4.0).extrude(2).val()
-              for sx in (-43, 0, 43) for sy in (-40, 40)] + \
-             [cq.Workplane(win_plane).workplane(offset=3).center(sx, 0).circle(4.0).extrude(2).val() for sx in (-43, 43)]
-    hood = hood.cut(opening).fuse(plate, *screws).clean()
-    o_f, n_f = facet_plane(p, "front", 0.5)
+    # the window: DAL PR 189's 60 x 64 mm glass-ceramic pane in a polished plate (~112 x 105, 4 mm proud, 8 screws),
+    # on the window facet where the top camera's line to the melt crosses it (#327 had a 26 x 84 slot from T4 5:16)
+    W_ = LID_WINDOW
+    o_w, n_w = facet_plane(p, "left", W_["s"], turned=False)
+    win_plane = cq.Plane(origin=V(*(o_w - n_w * 2.0)), xDir=V(0, 1, 0), normal=V(*n_w))
+    hood = hood.cut(cq.Workplane(win_plane).rect(W_["w"], W_["h"]).extrude(6).val())
+    o_f, n_f = facet_plane(p, "front", 0.5, turned=False)
     P.append(Part("hood", hood, STEEL, "hood", tol=0.4))
-    P.append(Part("hood_window", cq.Workplane(win_plane).workplane(offset=-8).rect(66, 56).extrude(3).val(),
-                  (0.12, 0.13, 0.15), "hood", tol=0.2))
+    P.append(Part("hood_window", cq.Workplane(win_plane).rect(W_["w"], W_["h"]).extrude(2.5).val(), (0.12, 0.13, 0.15),
+                  "hood", tol=0.2))
+    pl_plane = cq.Plane(origin=V(*(o_w + n_w * 0.0)), xDir=V(0, 1, 0), normal=V(*n_w))
+    plate = cq.Workplane(pl_plane).rect(W_["plate_w"], W_["plate_h"]).extrude(W_["plate_t"]).val().cut(
+        cq.Workplane(pl_plane).rect(W_["w"] - 6, W_["h"] - 6).extrude(10).val())
+    for i in range(8):
+        a_ = 2 * math.pi * (i + 0.5) / 8
+        sx, sy = 0.5 * (W_["plate_w"] - 14) * math.cos(a_) / max(abs(math.cos(a_)), abs(math.sin(a_))), \
+            0.5 * (W_["plate_h"] - 14) * math.sin(a_) / max(abs(math.cos(a_)), abs(math.sin(a_)))
+        sp = cq.Plane(origin=V(*(o_w + n_w * W_["plate_t"])), xDir=V(0, 1, 0), normal=V(*n_w))
+        plate = plate.fuse(cq.Workplane(sp).center(sx, sy).circle(3.5).extrude(2.0).val())
+    P.append(Part("hood_window_plate", plate, (0.86, 0.87, 0.89), "hood", tol=0.2))
     lab = cq.Plane(origin=V(*(o_f + np.array([30.0, 0, 0]) - n_f * 0.5)), xDir=V(1, 0, 0), normal=V(*n_f))
     P.append(Part("hood_hot_label", cq.Workplane(lab).polygon(3, 22).extrude(2).val(), YELLOW, "hood", tol=0.1))
-    kb, _ = facet_plane(p, "front", 0.12)
+    kb, _ = facet_plane(p, "front", 0.12, turned=False)
     kb = kb + np.array([-35.0, 0, 0])
-    kd = np.array(KNOB_DIR)
+    kd = np.array([0.62, -0.15, 0.77])
     kd /= np.linalg.norm(kd)
     P.append(Part("hood_knob", fuse(along(cyl(5, 30), kb, kd), sphere(14, kb + kd * 40)), BLACK, "hood", tol=0.2))
-    hp = _hinge_local(p)
+    hp = hinge_point(p, turned=False)
     barrel = cyl(8, 150, (-75, hp[1], hp[2]), (1, 0, 0))
     bracket = box(-75, 75, BODY_R - 8, hp[1] + 8, BODY_TOP - 55, BODY_TOP - 8)
     P.append(Part("hood_hinge", fuse(barrel, bracket), STEEL_DK, "furnace", tol=0.2))
     leaf = box(-75, 75, r - 3, hp[1] + 6, BODY_TOP + 2, BODY_TOP + 62)
     scr = [along(cyl(4, 3), (sx, hp[1] + 6, BODY_TOP + 40), (0, 1, 0)) for sx in (-55, 0, 55)]
     P.append(Part("hood_hinge_leaf", fuse(leaf, *scr), STEEL_DK, "hood", tol=0.2))
-    g = latch_geom(p)
+    g = latch_geom(p, turned=False)
     lx, yf, zf, L = g["x"], g["yface"], g["zf"], g["length"]
-    foot = fuse(box(lx - 28, lx + 28, yf - 12, yf, zf - 22, zf + 14), box(lx - 22, lx + 22, yf - 12, yf - 2, zf - 40, zf - 22),
+    pv, qv, hk = g["pivot"], g["loop_pivot"], g["hook"]
+    # the hold-down foot (cast, with its hex bolt): fixed, under the lever's free end; not part of the latch (T4 5:41).
+    # Its old name, latch_foot, is kept for register.py's picks.
+    foot = fuse(box(lx - 28, lx + 28, yf - 12, yf, zf - 22, zf + 4), box(lx - 22, lx + 22, yf - 12, yf - 2, zf - 40, zf - 22),
                 along(cyl(8, 10), (lx, yf - 14, zf - 36), (0, 1, 0)))
     P.append(Part("latch_foot", foot, STEEL, "furnace", tol=0.2))
-    lever = fuse(box(lx - 19, lx + 19, yf - 11, yf - 9, zf - 6, zf + L),
-                 box(lx - 19, lx - 17, yf - 14, yf - 9, zf - 6, zf + L), box(lx + 17, lx + 19, yf - 14, yf - 9, zf - 6, zf + L),
-                 along(cyl(5, 38), (lx - 19, yf - 9, zf), (1, 0, 0)))
-    lug = box(lx + 19, lx + 36, yf - 13, yf - 9, g["bolt_z"] - 9, g["bolt_z"] + 9).cut(
-        along(cyl(4.2, 20), (lx + 18, yf - 11, g["bolt_z"]), (1, 0, 0)))
-    P.append(Part("latch_lever", fuse(lever, lug), STEEL, "latch_lever", tol=0.2))
-    zp = zf + L * 0.80
+    # the base: a stainless plate on the housing's flat from just under the seam down about half the lever, three
+    # screws on its centre line, two side flanges bent out 12 mm with the pivot pin at their tops and holes for the
+    # bolt's rod near their lower ends (T4 5:35.5)
+    zb0, zb1 = BODY_TOP - 0.5 * L - 8.0, BODY_TOP - 6.0
+    base = fuse(box(lx - 22, lx + 22, yf - 4, yf, zb0, zb1),
+                box(lx - 22, lx - 19.5, yf - 16, yf - 4, zb0 + 10, zb1), box(lx + 19.5, lx + 22, yf - 16, yf - 4, zb0 + 10, zb1),
+                *[along(cyl(3.2, 1.5), (lx, yf - 4, z), (0, -1, 0)) for z in np.linspace(zb0 + 14, zb1 - 14, 3)])
+    base = base.cut(along(cyl(3.4, 60), (lx - 30, yf - 11, g["bolt_z"]), (1, 0, 0)))
+    P.append(Part("latch_base", base, (0.70, 0.71, 0.73), "furnace", tol=0.15))
+    P.append(Part("latch_pin", along(cyl(3.0, 58), (lx - 29, pv[1], pv[2]), (1, 0, 0)), STEEL_DK, "furnace", tol=0.1))
+    # the lever: a channel hanging down from the pin, its web outside the base's flanges, its flanges wrapping them
+    zl0, zl1 = zf, zf + L
+    web = box(lx - 26, lx + 26, yf - 22, yf - 19.5, zl0, zl1)
+    flanges = [box(sx0, sx1, yf - 22, yf - 6, zl0 + 4, zl1) for sx0, sx1 in ((lx - 26, lx - 23.5), (lx + 23.5, lx + 26))]
+    toe = box(lx - 26, lx + 26, yf - 30, yf - 19.5, zl0, zl0 + 6)          # the free end, turned out: where it is pulled
+    lever = fuse(web, *flanges, toe).cut(along(cyl(3.4, 70), (lx - 35, pv[1], pv[2]), (1, 0, 0)))
+    P.append(Part("latch_lever", lever, STEEL, "latch_lever", tol=0.2))
+    # the loop: a wire bail, two legs from its pivot on the lever's flanges up to a cross bar that hooks over the
+    # keeper's lip; its pivot 4 mm inboard of and 16 mm under the lever's (the over-centre offset, ours)
+    up = hk - qv
+    ln = float(np.linalg.norm(up))
+    u = up / ln
+    legs = [along(cyl(2.2, ln + 2.0), (lx + sx, qv[1], qv[2]), tuple(u)) for sx in (-21.5, 21.5)]
+    bar = along(cyl(2.4, 47.0), (lx - 23.5, hk[1], hk[2]), (1, 0, 0))
+    eyes = [along(cyl(3.6, 3.0), (lx + sx, qv[1], qv[2]), (1, 0, 0)) for sx in (-23.0, 20.0)]
+    P.append(Part("latch_loop", fuse(*legs, bar, *eyes), STEEL_DK, "latch_loop", tol=0.12))
+    # the keeper, on the lid: a plate with two screws and a bent lip the cross bar hooks under
     k = g["keeper"]
-    zk = k[2] - 4.0
-    loop = fuse(box(lx - 15, lx + 15, yf - 15, yf - 11, zp - 3, zp + 3),
-                box(lx - 15, lx - 12, yf - 15, yf - 11, zp - 3, zk), box(lx + 12, lx + 15, yf - 15, yf - 11, zp - 3, zk),
-                box(lx - 15, lx + 15, yf - 15, k[1] - 3, zk - 4, zk))
-    P.append(Part("latch_loop", loop, STEEL_DK, "latch_lever", tol=0.15))
-    kp = fuse(box(lx - 26, lx + 26, k[1] - 3, k[1], k[2] - 8, k[2] + 38), box(lx - 18, lx + 18, k[1] - 9, k[1] - 3, k[2] - 10, k[2] - 6),
-              *[along(cyl(3.5, 2), (lx + sx, k[1] - 3, k[2] + 32), (0, -1, 0)) for sx in (-19, 19)])
+    kp = fuse(box(lx - 26, lx + 26, k[1] - 3, k[1], k[2] - 8, k[2] + 38),
+              box(lx - 24, lx + 24, hk[1] - 2.5, k[1] - 3, hk[2] + 2.0, hk[2] + 6.0),
+              box(lx - 24, lx + 24, hk[1] - 2.5, hk[1], hk[2] + 2.0, hk[2] + 12.0),
+              *[along(cyl(3.5, 2), (lx + sx, k[1] - 3, k[2] + 30), (0, -1, 0)) for sx in (-19, 19)])
     P.append(Part("latch_keeper", kp, STEEL, "hood", tol=0.2))
-    bolt = cyl(3.0, g["cabinet_x"] + 30 - (lx + 24), (lx + 24, yf - 11, g["bolt_z"]), (1, 0, 0))
+    # the pneumatic bolt: a rod from the blue cabinet through the base's flanges near their lower ends; in (0), its tip
+    # passes the lever's left flange so the lever can't swing; back (1), it clears the lever's right flange
+    bx0 = lx - 30.0
+    bolt = cyl(3.0, g["cabinet_x"] + 30 - bx0, (bx0, yf - 11, g["bolt_z"]), (1, 0, 0))
     P.append(Part("latch_bolt", bolt, STEEL_DK, "latch_bolt", tol=0.1))
     P.append(Part("bolt_housing", box(g["cabinet_x"] - 6, g["cabinet_x"] + 6, yf - 20, yf - 3, g["bolt_z"] - 14, g["bolt_z"] + 14),
                   BLACK, "furnace", tol=0.2))
+    for part in P:                       # the whole assembly turned onto the machine (LID_TURN_DEG; see the constant)
+        part.shape = part.shape.rotate(V(0, 0, 0), V(0, 0, 1), LID_TURN_DEG)
     return P
 
 
@@ -904,8 +1010,7 @@ def stack_parts(setup: StackSetup = SETUP) -> list[Part]:
 
 # label anchors on the frame (used by the animations and the hero stills)
 PANEL_C = np.array([FR_X[1] - 145.0, FR_Y[0] + 20.0, 1350.0])
-SWITCH_C = np.array([FR_X[1] - 110.0, FR_Y[0] - 14.0, 1065.0])   # by the chamber's top, right of it
-LAMP_C = np.array([FR_X[1] - 300.0, FR_Y[0], 1210.0])   # the red lamp, left of and below the panel (T1 18:06, 2wMgeI-E7zw 10:00)
+SWITCH_C = np.array([FR_X[1] - 110.0, FR_Y[0] - 14.0, 1100.0])
 HMI_C = np.array([FR_X[1] + 170.0, 40.0, 1450.0])
 
 
@@ -922,21 +1027,19 @@ def frame_parts() -> list[Part]:
     feet = [fuse(cyl(10, 112, (x, y, 0)), cyl(25, 12, (x, y, 0))) for x in FEET_X for y in FEET_Y]
     P.append(Part("feet", compound(*feet), FRAME, "static", tol=0.5, cut=False))
     body = rbox(fx0, fx1, fy0, fy1, FR_Z[0], FR_Z[1], 12)
-    fyp = fy0                                                                        # the panel's face
     nx0, nx1, nz0, nz1 = fx1 - 250, fx1 - 40, FR_Z[1] - 130 - 355, FR_Z[1] - 130     # recess for the GU 500 panel
-    body = body.cut(box(nx0, nx1, fyp - 5, fyp + 40, nz0, nz1))
+    body = body.cut(box(nx0, nx1, fy0 - 5, fy0 + 40, nz0, nz1))
     P.append(Part("cabinet", body, BLUE, "static", tol=0.8, cut=False))
     # side doors (left: air, argon, pneumatics; right: PLC, relays, generator control), shown by a seam and a handle
     for side, x in (("l", fx0 - 1.5), ("r", fx1 + 1.5)):
-        ztop = FR_Z[1]
         seam = box(min(x, x + (1 if side == "r" else -1)) - 0.5, max(x, x + (1 if side == "r" else -1)) + 0.5,
-                   fy0 + 40, fy1 - 40, FR_Z[0] + 60, ztop - 60).cut(
-            box(x - 3, x + 3, fy0 + 46, fy1 - 46, FR_Z[0] + 66, ztop - 66))
+                   fy0 + 40, fy1 - 40, FR_Z[0] + 60, FR_Z[1] - 60).cut(
+            box(x - 3, x + 3, fy0 + 46, fy1 - 46, FR_Z[0] + 66, FR_Z[1] - 66))
         handle = box(x - 6 if side == "l" else x, x if side == "l" else x + 6, fy0 + 70, fy0 + 90, 1020, 1120)
         P.append(Part(f"side_door_{side}", fuse(seam, handle), (0.05, 0.14, 0.40), "static", tol=0.3, cut=False))
     # melting control panel ("GU 500 AMA") in its recess: white housing, blue LCD, keypad
     px0, px1, pz0, pz1 = nx0 + 35, nx1 - 35, nz1 - 25 - 195, nz1 - 25
-    py = fyp + 40
+    py = fy0 + 40
     P.append(Part("control_panel", rbox(px0, px1, py - 12, py, pz0, pz1, 6), PANEL, "static", tol=0.3, cut=False))
     P.append(Part("panel_lcd", box(px0 + 14, px1 - 14, py - 15, py - 12, pz1 - 80, pz1 - 22), LCD, "static", tol=0.2,
                   cut=False))
@@ -946,14 +1049,12 @@ def frame_parts() -> list[Part]:
     keys += [fuse(cyl(7, 4, (px0 + 22 + 23 * i, py - 12, pz0 + 22 + 26 * j), (0, -1, 0))) for i in range(5)
              for j in range(2)]
     P.append(Part("panel_keys", compound(*keys), (0.35, 0.36, 0.40), "static", tol=0.2, cut=False))
-    P.append(Part("lamp", fuse(cyl(16, 4, (LAMP_C[0], fyp - 4, LAMP_C[2]), (0, 1, 0)),
-                               sphere(10, (LAMP_C[0], fyp - 5, LAMP_C[2]))), RED, "static", tol=0.2, cut=False))
     # main switch under the panel, right of the chamber: yellow plate, red rotary handle
     sx, sz = SWITCH_C[0], SWITCH_C[2]
-    P.append(Part("main_switch", box(sx - 40, sx + 40, fyp - 10, fyp, sz - 45, sz + 45), YELLOW, "static", tol=0.2,
+    P.append(Part("main_switch", box(sx - 40, sx + 40, fy0 - 10, fy0, sz - 45, sz + 45), YELLOW, "static", tol=0.2,
                   cut=False))
-    P.append(Part("main_switch_handle", fuse(cyl(22, 14, (sx, fyp - 10, sz), (0, -1, 0)),
-                                            box(sx - 10, sx + 10, fyp - 40, fyp - 20, sz - 35, sz + 37)), RED,
+    P.append(Part("main_switch_handle", fuse(cyl(22, 14, (sx, fy0 - 10, sz), (0, -1, 0)),
+                                            box(sx - 10, sx + 10, fy0 - 40, fy0 - 20, sz - 35, sz + 37)), RED,
                   "switch", tol=0.2, cut=False))
     # 15.6 in HMI (Weintek cMT2166X, 400 x 263) on an arm from the frame's right front edge
     arm = fuse(box(fx1, fx1 + 30, fy0 + 10, fy0 + 50, 1380, 1440), along(cyl(14, 170), (fx1 + 20, fy0 + 30, 1410),
@@ -977,9 +1078,7 @@ def frame_parts() -> list[Part]:
     top = (cq.Workplane("XY").workplane(offset=Z_PLATFORM[0]).moveTo(xl, CH_Y[0]).lineTo(CH_X[1], CH_Y[0])
            .threePointArc((CH_RIGHT, 0.0), (CH_X[1], CH_Y[1])).lineTo(xl, CH_Y[1]).close()
            .extrude(Z_PLATFORM[1] - Z_PLATFORM[0])).val().cut(cyl(20, 40, (0, 0, Z_PLATFORM[0] - 10)))
-    # and back under the furnace housing's square back, which stands 70 mm past the chamber's back wall (LID_AZ)
-    top = top.fuse(box(-BODY_R, BODY_R, CH_Y[1] - 20.0, LID["ext"] - 4.0, Z_PLATFORM[0], Z_PLATFORM[1]))
-    P.append(Part("platform", top.clean(), STEEL, "furnace", tol=0.5))
+    P.append(Part("platform", top, STEEL, "furnace", tol=0.5))
     return P
 
 

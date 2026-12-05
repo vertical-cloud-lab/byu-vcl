@@ -50,23 +50,36 @@ import tour                           # noqa: E402
 from alloy_workflow import held_point, status  # noqa: E402
 
 NAME = "alloy_print"
-TITLE = "Vertical cloud lab: from the atomizer's powder to the printed plate"
+TITLE = "Vertical cloud lab, the alloy route 3/7: sieve and print"
 
 # ------------------------------------------------------------------------------------------------- layout
 BENCH = dict(x=-1982.5, w=1065.0, d=600.0, h=700.0)     # a lab bench between the rePowder and the VLM (assumed)
 SIEVE_DX = 11.5                                         # the shaker's centre, from the bench's
 TIPPER_DX = -367.5                                      # the tipper's, left of the shaker (sieve_station.py)
-WASH_DX = -790.0                                        # round 9: the wash module's sieve axis, left of the tipper, on a
-                                                        # 450 mm extension of the bench (sieve_station.wash_parts)
-BENCH_EXT = 450.0
+WASH_DX = -790.0                                        # round 9: the wash module's sieve axis, left of the tipper
+# Round 11: round 9 put it on a 450 mm extension of the bench, inside the rePowder's utility cabinet (repowder:c34,
+# x -3095..-2615, y -1560..-1000, 900 mm tall). It now stands on its own stand in front of that cabinet: its back panel
+# 4 mm in front of the cabinet's face (the VLM's face line), its front 46 mm clear of the MiR's corners on the drive in
+# from the rePowder (y -1950 at most there), its top at the bench's height. The bench has no extension
+WASH_Y = line.Y_FACE - (SS.WASH["mast_y"] + SS.WASH_BACK + 4.0) - 4.0
+WASH_STAND = 28.0                                       # the stand's margin round the module's hood (x), mm
+BENCH_EXT = 0.0
 STAND_DX = 359.5                                        # the Al set's stand, right of the shaker
 GRIP_TAB = 0.88                                         # a sieve's 12 mm handling tab, as the plate's 12 mm lug
 GRIP_PAN = 0.69                                         # the pan's tab, held by its sides, 28 mm across (see GR)
 OPEN_TAB = 0.5                                          # open only so far for a tab: wide open, the lower finger and
                                                         # its knuckle reach down into the bench or the shaker
+OPEN_ON_PAN = 0.60                                      # round 13: the No. 325 nests on the pan, whose tab is only 46
+# mm under its own (51 mm, DEPTH, between two sieves' tabs): opened to OPEN_TAB on its tab there, the lower fingertip
+# went 3 mm into the pan's tab as the No. 325 was let go on the stack and as the arm came to take it off (1 frame each;
+# the same 3 mm with the gripper and sieve meshes alone). At 0.60 the pads stand 37 mm apart, 12 mm clear of the tab
+# either side, and the lower fingertip is 2.2 mm clear of the pan (0.55: 0.2 mm; 0.65: 1.7 mm)
 CELL_DY = -300.0                                        # the MiR parks 300 mm further off the bench than off the line:
                                                         # nearer, the arm folds into itself to reach the tabs level
-HOLDER2_LOCAL = (-190.0, -160.0)                        # the jar's pocket on the MiR's cabinet (MiR frame)
+HOLDER2_LOCAL = (-225.0, -160.0)                        # the jar's pocket on the MiR's cabinet (MiR frame). Round
+# 11: it was at x = -190, which put the pocket block's right 25 mm, and 15 mm of the seated jar's foot, over the arm's
+# 20 mm mounting plate (props.mir250: |x| < 170, z 780-800, part of the cabinet's mesh): a jar set down 16 mm into
+# it. At -225 the block (x -270 to -180) is 10 mm clear of the plate and 40 mm clear of the cup carrier
 ACO_DY = -250.0                                         # and 250 mm further off the Aconity: from its usual spot the
                                                         # arm reaching into the chamber folded its forearm into the
                                                         # base cabinet; from here it reaches in nearly straight
@@ -88,8 +101,11 @@ CRADLE_SEAT = np.array([CRADLE_AT[0], CRADLE_AT[1], CAB_TOP + 3.0])
 HOLDER_LOCAL = CRADLE_AT[:2]                            # the container's seat on the MiR (MiR frame)
 POCKET_SEAT = np.array([HOLDER2_LOCAL[0], HOLDER2_LOCAL[1], CAB_TOP + P.DECK_FLOOR])   # the jar's base in its pocket
 GRIP_HANDLE = 0.876                                     # 12 mm handle bar (alloy_workflow: 0.88 for the 12 mm lug)
+LID_GRASP_Z = 28.0                                      # the lid's grasp point over its datum zl (see lid_grasp)
 GRIP_BAR36 = 0.59                                       # the lid's 36 mm crossbar
-GRIP_KNOB = 0.36                                        # the 54 mm knob
+GRIP_KNOB = 0.25                                        # the knob's five lobes reach r 33 mm (instruments_char.sieve:
+#                                                         a 54 mm core and 12 mm lobes at r 27): the pads at r 33.2 close
+#                                                         on their tips. Round 11: 0.36 put the pads 4 mm into the lobes
 GRIP_BOTTLE = 0.18                                      # the 70 mm bottle
 LAYER_UM = 50.0                                         # assumed: AddUp's AlSi10Mg sheet (chapter 4) prints 50 um
 
@@ -154,7 +170,10 @@ def cradle_mesh():
 def jar_pocket_mesh():
     """A pocket block for the 250 mL LPBF jar, as the cup carrier's (props.pocket_block: 26 mm deep, a lead-in)."""
     hx, hy = HOLDER2_LOCAL
-    r = SS.TIP["jar_r"] + P.POCKET_CLEAR
+    # round 11: 2 mm radial clearance (was 1): the jar's legend sleeve (props.tint_sleeve, r 36.2, see-through and only
+    # drawn for the legend, but part of the jar) stood 0.2 mm into a 36 mm bore all round, so the audit read the jar as
+    # pushed 25 mm into the block
+    r = SS.TIP["jar_r"] + P.POCKET_CLEAR + 1.0
     blk = P.pocket_block(hx - r - 9.0, hx + r + 9.0, hy - r - 9.0, hy + r + 9.0, [(hx, hy, r)])
     return blk.translate((0, 0, CAB_TOP), inplace=False)
 
@@ -215,9 +234,16 @@ def build_cell(sc, sv):
         sc.parent[g] = "tip_table"
         x, y = SS.jar_xy(j)
         sc.gmat[g] = T((x, y, 22.0))
-    # the wash module on the bench extension, left of the tipper: the tank and its hood, the basket (a lift along the
-    # mast), the knife, the IPA
-    sc.gmat["wash"] = T((b["x"] + WASH_DX, y_c, zb))
+    # the wash module on its own stand in front of the rePowder's utility cabinet: the tank and its hood, the basket (a
+    # lift along the mast), the knife, the IPA
+    sc.gmat["wash"] = T((b["x"] + WASH_DX, WASH_Y, zb))
+    W9 = SS.WASH
+    sx0, sx1 = -W9["hw"] - WASH_STAND, W9["hw"] + WASH_STAND
+    sy0, sy1 = W9["y0"], W9["mast_y"] + SS.WASH_BACK + 4.0
+    stand = pv.Box(bounds=(sx0, sx1, sy0, sy1, -30.0, 0.0)).triangulate()
+    for (x_, y_) in ((sx0 + 25, sy0 + 25), (sx1 - 25, sy0 + 25), (sx0 + 25, sy1 - 25), (sx1 - 25, sy1 - 25)):
+        stand = stand.merge(pv.Box(bounds=(x_ - 18, x_ + 18, y_ - 18, y_ + 18, -zb, -30.0)).triangulate())
+    sc.add("wash/stand", stand, (0.66, 0.67, 0.70), "wash", specular=0.4)
     wn = {}
     for piece, parts in SS.wash_parts().items():
         g = "wash" if piece == "body" else f"wash_{piece}"
@@ -227,7 +253,8 @@ def build_cell(sc, sv):
     for g in ("wash_basket", "wash_knife", "wash_air", "wash_liquid"):
         sc.parent[g] = "wash"
     sc.gmat["wash_basket"] = T((0, 0, SS.WASH["z_top"]))
-    sc.gmat["wash_knife"] = T((0, SS.WASH["y1"] - 12.0, SS.WASH["z_top"]))
+    sc.gmat["wash_knife"] = T((0, SS.WASH["y1"] - 12.0, SS.WASH["knife_low"]))   # round 11: parked low at the back
+    # (sieve_station.WASH): at z_top the basket's arm to the mast passed through its upper nozzle
     sc.parent["wash_air"] = "wash_knife"
     sc.alpha["wash/air/jets"] = 0.0
     sc.alpha["wash/liquid/ipa"] = 0.32
@@ -384,6 +411,9 @@ class Mir2:
         return max(1.4, P.ramp_secs(s[-1], AW.MIR_SPEED))
 
 
+LAB_PROPS_BOX = (-8000.0, 8300.0, -2400.0, 2700.0)   # round 18: the north row, glovebox to Aconity, aisle edge to rack N
+
+
 def build():
     AW.NAME, AW.TITLE, AW.AlloyScene = NAME, TITLE, PrintScene      # chapter 4's build(), our name and scene class
     with FL.two_shuttle():                  # round 8: setup_lab's floor, two Shuttles, the Aconity at x = 6950
@@ -399,6 +429,12 @@ def build():
         if nm.startswith(gone) or nm in fixtures:
             sc.set_mesh(nm, pv.PolyData())
             sc.alpha[nm] = 0.0
+    # round 18 (#303, PR #318): the lab's own floor props on the north row this scene stands on (lab_props.py), which
+    # it never drew: #379's Class D posts (the one between the Shuttles, the Aconity's), #452's units, the safety
+    # batch's kit boards, gas panels, bond plates, ground bars and ESD stands, and the powder point by the rePowder.
+    # Only what stands on the floor from the glovebox to the Aconity; nothing hung on the racking or the roof
+    import lab_props
+    lab_props.add(sc, lab_props.box(*LAB_PROPS_BOX), powder_point=True)
     # the bench and the AS 200 on it
     top, legs = bench_mesh()
     sc.add("bench top", top, (0.28, 0.29, 0.31), "bench", specular=0.2)
@@ -446,6 +482,53 @@ def build():
     sc.alpha["lug grow"] = 0.0
     mo.place(*START)
     return sc, L, rigs, W, E, amr, sv, mo
+
+
+def fast_collisions(sc, rb, xs, ys, reach=2800.0):
+    """As alloy_characterize.fast_collisions (round 10): the arm's collision world (collide.World) is what it can
+    reach, everything within `reach` of the MiR's path (the x span of `xs` along each of the lines `ys`), our parts
+    included. The planner and the audit see the same world, so the paths are the same; World.refresh otherwise asks VTK
+    about every actor of the two-Shuttle floor every frame, about 2 s a frame in the audit. Only this chapter's arm is
+    audited."""
+    import collide as CL
+    x0, x1 = min(xs), max(xs)
+    px = np.linspace(x0, x1, 1 + int(math.ceil((x1 - x0) / 250.0)))
+    bases = np.array([(x, y) for y in ys for x in px])
+    only, known = {}, set(sc.actors)
+
+    def near(name, actor):
+        g = sc.group_of.get(name)
+        inp = actor.GetMapper().GetInput()
+        if inp is None or inp.GetNumberOfPoints() == 0:
+            return False
+        b = np.array(inp.GetBounds()).reshape(3, 2)
+        c = np.array([[b[0, i], b[1, j], b[2, k]] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+        w = (sc.world(g) @ np.c_[c, np.ones(8)].T).T[:, :3]
+        lo, hi = w.min(axis=0), w.max(axis=0)
+        d = np.linalg.norm(np.maximum(np.maximum(lo[:2] - bases, bases - hi[:2]), 0.0), axis=1).min()
+        return d < reach and lo[2] < reach + 1000.0
+
+    for name, actor in sc.actors.items():
+        if near(name, actor):
+            only[name] = actor
+
+    class FastWorld(CL.World):
+        def refresh(self):
+            full = self.sc.actors
+            if len(full) != len(known):                     # actors added since: keep those near too
+                for name in set(full) - known:
+                    known.add(name)
+                    if near(name, full[name]):
+                        only[name] = full[name]
+            self.sc.actors = only
+            try:
+                CL.World.refresh(self)
+            finally:
+                self.sc.actors = full
+
+    sc._collide_world = FastWorld(sc)
+    sc.robots = [r for r in getattr(sc, "robots", []) if r is rb]
+    print(f"collision world: {len(only)} of {len(sc.actors)} actors", flush=True)
 
 
 # ------------------------------------------------------------------------------------------------- moves
@@ -506,6 +589,15 @@ def movie():
     x_sv = sv_c[0] + 60.0                                                     # MiR at the bench
     y_sv = AW.MIR_Y + CELL_DY
     y_aco = AW.MIR_Y + ACO_DY
+    fast_collisions(sc, rb, (START[0], x_sv, x_sv + 900.0, aco_x, MIR_END), (START[1], AW.MIR_Y, y_sv, y_aco))
+    aud = None
+    import scene as _scene
+    if not (_scene.AUDIT or PREVIEW) and os.environ.get("CH3_AUDIT_RENDER", "1") != "0":
+        # round 11: the render checks its own frames too (collide.Auditor with the stricter rules, as ARM_AUDIT=1 and
+        # chapter 6's render do), so out/collisions/alloy_print.json is the audit of the frames in the MP4
+        import collide
+        aud = collide.Auditor(sc)
+        sc.frame_hooks.append(aud)
 
     CAM_RP = [(START[0] + 2300, -6400, 2600), (START[0] + 900, -1500, 900), (0, 0, 1)]
     CAM_SV = [tuple(sv_c + (-1250, -1650, 1250)), tuple(sv_c + (0, -120, 420)), (0, 0, 1)]
@@ -518,6 +610,11 @@ def movie():
     CAM_LINE = [(MIR_END + 1700, -10400, 4400), (MIR_END + 1700, -1300, 900), (0, 0, 1)]    # the MiR between the
                                                                                             # two Shuttles
 
+    # round 11: what isn't a solid, for the movers check (collide.py skips sc.fluids): the IPA, the warm-air jets, the
+    # laser's beam, spot and tracks, the powder cake, and the shaker's loose powder (its falling and settled clusters)
+    sc.fluids = set(getattr(sc, "fluids", set())) | {"wash/liquid/ipa", "wash/air/jets", "laser beam", "melt spot",
+                                                     "scan tracks", "aco powder cake"} | {
+        n for n, g in sc.group_of.items() if g.startswith(("sieve:frac_", "sieve:fall_"))}
     sc.lid_park = sc.gmat["sieve:lid"].copy()
     sc.lid_parked = True
     frac_col = dict(sc.frac_col)                         # the jars' and the sieves' discs (build_cell)
@@ -552,8 +649,9 @@ def movie():
            ("sieving cell", tuple(sv_c + (0, 250, 1000)), (0.50, 0.20)),
            ("the rePowder's powder container", tuple(mo.amr.world(CRADLE_SEAT + (0, 0, 260))),
             (0.30, 0.62))]
+    # round 15: chapter 1's run as pressed now (out/alloy_recipe_pressed.json: Si and an AlSi10Mg top-up, 172.3 g)
     cap = "From the atomizer to the printer. The run's powder is in the rePowder's container, on the MiR250: four 5N Al " \
-          "cups with Si, Al-10Si, 157 g charged. Next, the sieving cell beside the rePowder, then the Aconity MIDI."
+          "cups with Si, Al-10Si, 172 g charged. Next, the sieving cell beside the rePowder, then the Aconity MIDI."
     sc.step(f"1/{n}", cap, 2.4, None, hold=1.4, labels=lbl)
 
     # ------------------------------------------------------------------ 1. the cell
@@ -584,7 +682,8 @@ def movie():
         tipper's cradle, under its roof); 0: lifted up and over (the stand; the shaker, between its rods)."""
         g0 = tab_now(key)
         g1 = tab_at(parent, M_, key)
-        sc.step(lab_, cap, 1.0 * k, RB.both(rb.joint_to(Tw=GR(g0 - (0, 90, 0), key)), rb.grip_to(OPEN_TAB)),
+        opened = OPEN_ON_PAN if key == "s325" else OPEN_TAB
+        sc.step(lab_, cap, 1.0 * k, RB.both(rb.joint_to(Tw=GR(g0 - (0, 90, 0), key)), rb.grip_to(opened)),
                 hold=0.02, cam_to=cam, labels=labels)
         sc.step(lab_, cap, 0.5 * k, rb.line_to(GR(g0, key)), hold=0.02)
         sc.step(lab_, cap, 0.3 * k, rb.grip_to(GRIP_PAN if key == "pan" else GRIP_TAB), hold=0.02)
@@ -601,7 +700,7 @@ def movie():
         sc.step(lab_, cap, 1.0 * k, rb.joint_to(Tw=GR(b, key)), hold=0.02)
         sc.step(lab_, cap, 0.6 * k, rb.line_to(GR(g1 + (0, 0, lift1), key)), hold=0.02)
         sc.step(lab_, cap, 0.4 * k, rb.line_to(GR(g1, key)), hold=0.02)
-        sc.step(lab_, cap, 0.3 * k, rb.grip_to(OPEN_TAB), hold=0.02)
+        sc.step(lab_, cap, 0.3 * k, rb.grip_to(opened), hold=0.02)
         rb.release(parent)
         sc.gmat[f"sv_{key}"] = M_
         sc.step(lab_, cap, 0.4 * k, rb.line_to(GR(g1 - (0, 90, 0), key)), hold=0.02)
@@ -631,8 +730,14 @@ def movie():
     cap = "The arm takes the rePowder's container by its handle and tips it into the No. 60. DIN 66165 allows about " \
           "26 cm³ on a 200 mm, 63 um sieve, some 35-40 g of Al powder (DAL PR #175), so a four-cup run goes " \
           "through in about four passes; one is shown."
-    sc.step(f"2/{n}", cap, 1.6, RB.both(rb.joint_to(Tw=level_y(g_hold - (0, 140, -40), 90.0)), rb.grip_to(0.0)),
-            hold=0.05, cam_to=CAM_SV)
+    # round 15: the MiR250 now carries the safety PR's Class D unit on its -y side (props.mir250), its stowed hose 340 mm
+    # over the cabinet top, under the handle's side: in the IK branch nearest the stack the forearm went through it as
+    # the gripper went in to the handle and down to the cup again (27 frames of the final render, 15 fps). The arm now
+    # takes the branch that follows each sequence clear (alloy_atomize.path_branch, as the turnaround's)
+    from alloy_atomize import path_branch
+    q_take = path_branch(rb, sc, [level_y(g_hold - (0, 140, -40), 90.0), level_y(g_hold, 90.0),
+                                  level_y(g_hold + (0, 0, 120), 90.0)], 0.0)
+    sc.step(f"2/{n}", cap, 1.6, RB.both(rb.joint_to(q1=q_take), rb.grip_to(0.0)), hold=0.05, cam_to=CAM_SV)
     sc.step(f"2/{n}", cap, 0.9, rb.line_to(level_y(g_hold, 90.0)), hold=0.05)
     sc.step(f"2/{n}", cap, 0.4, rb.grip_to(GRIP_HANDLE), hold=0.05)
     rb.grasp("pcont")
@@ -675,7 +780,9 @@ def movie():
     status(sc, Arm="the container back on the MiR", Powder="on the No. 60")
     sc.step(f"2/{n}", cap, 0.8, rb.line_to(level_y(p_up, 90.0 + th1)), hold=0.02)
     sc.step(f"2/{n}", cap, 0.6, rb.line_to(level_y(p_up, 90.0)), hold=0.05)
-    sc.step(f"2/{n}", cap, 1.6, rb.joint_to(Tw=level_y(g_back + (0, 0, 120), 90.0)), hold=0.05)
+    q_back = path_branch(rb, sc, [level_y(g_back + (0, 0, 120), 90.0), level_y(g_back, 90.0),
+                                  level_y(g_back - (0, 130, -30), 90.0)], GRIP_HANDLE)
+    sc.step(f"2/{n}", cap, 1.6, rb.joint_to(q1=q_back), hold=0.05)
     sc.step(f"2/{n}", cap, 0.8, rb.line_to(level_y(g_back, 90.0)), hold=0.05)
     sc.step(f"2/{n}", cap, 0.4, rb.grip_to(0.0), hold=0.05)
     rb.release("amr")
@@ -685,11 +792,14 @@ def movie():
     jl = inst.joints["lid"]
 
     def lid_grasp(v):
-        return (sc.world("sieve:stack") @ jl.matrix(v) @ np.r_[0.0, 0.0, zl + 17.0, 1.0])[:3]
+        # round 11: 11 mm higher (zl + 28, was 17): the fingertips reach 17.7 mm past the grasp point, and from the
+        # crossbar's mid-height they went 10 mm into the lid's plate under it; now they end 1.3 mm over it and the
+        # pads still hold the bar's top 15 mm
+        return (sc.world("sieve:stack") @ jl.matrix(v) @ np.r_[0.0, 0.0, zl + LID_GRASP_Z, 1.0])[:3]
     # the lid straight over its seat, its holes over the rods' tops: the corner of the rig's own path, which runs by arc
     # length (lid_grasp(2/3) is still on the way across, so a line from there cut the corner through a rod)
     lid_over = lid_grasp(1.0) + (0.0, 0.0, 212.0 + 6 * IC.DEPTH + 50.0 - zl + 25.0)
-    p_lpark = (sc.world("tipper") @ np.r_[0.0, 0.0, SS.TIP["top"] + 29.0, 1.0])[:3]
+    p_lpark = (sc.world("tipper") @ np.r_[0.0, 0.0, SS.TIP["top"] + 12.0 + LID_GRASP_Z, 1.0])[:3]
     cap = "The lid comes off the tipper's roof, over the two rods and down onto the stack, and the arm turns its two " \
           "knobs to clamp it. No shaker found is sold for robot loading, so it does what a person does; Fritsch's " \
           "motor-tensioned ANALYSETTE 3 PRO would take this step out."
@@ -930,13 +1040,19 @@ def movie():
         sc.step(f"3/{n}", cap, 1.6, lambda u: sc.gmat.__setitem__(
             "wash_basket", basket_at(W_["z_bot"] + (W_["z_top"] - W_["z_bot"]) * u * u * (3 - 2 * u))), hold=0.05)
 
+        def knife_z(z0, z1):
+            def up(u):
+                sc.gmat["wash_knife"] = T((0, W_["y1"] - 12.0, z0 + (z1 - z0) * u))
+            return up
+
         def knife(u):
             y = W_["y1"] - 12.0 - (W_["y1"] - W_["y0"] - 40.0) * (0.5 - 0.5 * math.cos(2 * math.pi * 2 * u))
             sc.gmat["wash_knife"] = T((0, y, W_["z_top"]))
             sc.alpha["wash/air/jets"] = 1.0
-        sc.step(f"3/{n}", cap, 4.0, knife, hold=0.05)
+        sc.step(f"3/{n}", cap, 0.5, knife_z(W_["knife_low"], W_["z_top"]), hold=0.02)
+        sc.step(f"3/{n}", cap, 3.5, knife, hold=0.05)
         sc.alpha["wash/air/jets"] = 0.0
-        sc.gmat["wash_knife"] = T((0, W_["y1"] - 12.0, W_["z_top"]))
+        sc.step(f"3/{n}", cap, 0.5, knife_z(W_["z_top"], W_["knife_low"]), hold=0.02)
         cap = "The arm lifts the dry sieve off the basket and puts it back in the tipper's cradle."
         status(sc, Arm="the sieve back to the tipper", Sieve=f"{LABEL[key]}: dry")
         transfer(f"3/{n}", cap, key, "tip_cradle", in_cradle, k=k, lift0=58.0, out0=200.0, lift1=58.0, in1=200.0)
@@ -1020,7 +1136,9 @@ def movie():
     cap = "The arm draws the LPBF jar out from under the funnel and stands it in a cup on the MiR. The lab weighs " \
           "and labels each jar now; here the label is printed before the run."
     status(sc, Arm="taking the LPBF jar")
-    sc.step(f"3/{n}", cap, 1.6, RB.both(rb.joint_to(Tw=level_y(b_grasp - (0, 160, 0), 0.0)), rb.grip_to(0.0)),
+    # round 13: opened to 0.08 (78 mm, 4 mm clear of the 70 mm jar either side), not wide open (85 mm): wide open, the
+    # right fingertip brushed the enclosure's frame by the funnel (1.5 mm, 1 frame at 15 fps; ARM_AUDIT_SNAP=3073)
+    sc.step(f"3/{n}", cap, 1.6, RB.both(rb.joint_to(Tw=level_y(b_grasp - (0, 160, 0), 0.0)), rb.grip_to(0.08)),
             hold=0.05, cam_to=CAM_TIP, labels=jar_lbl)
     sc.step(f"3/{n}", cap, 0.9, rb.line_to(level_y(b_grasp, 0.0)), hold=0.05)
     sc.step(f"3/{n}", cap, 0.4, rb.grip_to(GRIP_BOTTLE), hold=0.05)
@@ -1042,6 +1160,8 @@ def movie():
           "the 170 mm powder supply cylinder is behind it (DAL PR #169). Its piston drops to take the powder."
     status(sc, Aconity="door open, supply down")
     sup_drop = 70.0
+    SUP_SHORT = 14.0                    # round 11: the piston stops 14 mm short of its top as it fills: at the top the
+    #                                     supply's powder, as the model draws it, stood 12 mm into the deck round it
 
     def supply_down(u):
         sc.gmat["aco_supply"] = T((0, 0, -sup_drop * u))
@@ -1053,7 +1173,7 @@ def movie():
     seat_now = held_point(sc, "bottle", (0, 0, 58.0))
     cap = "The arm carries the jar in, level, over the supply cylinder, and turns its wrist to pour. A full MIDI " \
           "build cylinder takes about 440 g of powder, and its 55 mm reduction kit about 30 g (DAL #138). Four cups " \
-          "make 157 g of charge; the 225 cm³ crucible has taken 1,080 g of 630 bronze in one run (DAL #219)."
+          "make 172 g of charge; the 225 cm³ crucible has taken 1,080 g of 630 bronze in one run (DAL #219)."
     status(sc, Arm="filling the supply")
     sc.step(f"4/{n}", cap, 1.4, RB.both(rb.joint_to(Tw=level_y(seat_now - (0, 150, 0), 0.0)), rb.grip_to(0.0)),
             hold=0.05, cam_to=CAM_FILL)
@@ -1062,10 +1182,12 @@ def movie():
     rb.grasp("bottle")
     sc.step(f"4/{n}", cap, 0.8, rb.line_to(level_y(seat_now + (0, 0, 150), 0.0)), hold=0.05)
     door_front = W.world(np.array(M.door_pivot()))[1]
-    # the jar's foot 32 mm over the chamber floor (the grasp is 58 mm up the jar), 60 mm short of the supply's axis:
-    # tipped, the mouth is over the cylinder
-    p_in0 = np.array([sup[0] - 60.0, door_front - 150.0, sup[2] + 90.0])
-    p_pour = np.array([sup[0] - 60.0, sup[1] - 60.0, sup[2] + 90.0])
+    # the jar's foot 17 mm over the chamber floor (the grasp is 58 mm up the jar), 60 mm short of the supply's axis:
+    # tipped, the mouth is over the cylinder. Round 10: 15 mm lower than round 8's 32 mm. With the door lifted to 165
+    # deg over the opening (round 9), the forearm's top met its lower edge going in and coming out (6 frames); a probe
+    # of every IK branch found the line in clear 10 and 20 mm lower, and no branch clear at the old height
+    p_in0 = np.array([sup[0] - 60.0, door_front - 150.0, sup[2] + 75.0])
+    p_pour = np.array([sup[0] - 60.0, sup[1] - 60.0, sup[2] + 75.0])
     # round 8: to the door in the IK branch that is clear at the cylinder (alloy_workflow.branch_q), then straight in.
     # Round 7 went in by a planned joint move from the branch it had at the door, which the planner couldn't route
     # through the 280 mm opening, so its fallback put the forearm in the base cabinet (97 frames)
@@ -1077,9 +1199,9 @@ def movie():
     def fill(u):
         sc.gmat["bottle_pow"] = T((0, 0, 3.5)) @ S((1, 1, max(0.01, 58.0 * (1 - u))))
         sc.alpha["bottle/powder"] = 1.0 if u < 0.97 else 0.0
-        sc.gmat["aco_supply"] = T((0, 0, -sup_drop * (1 - u)))
+        sc.gmat["aco_supply"] = T((0, 0, -sup_drop * (1 - u) - SUP_SHORT * u))
         mouth = held_point(sc, "bottle", (0, 0, BOT_H + NECK_H))
-        pts = stream_pts(mouth, (mouth[0] + 8, mouth[1], sup[2] - sup_drop * (1 - u) - 1), u * 5.0,
+        pts = stream_pts(mouth, (mouth[0] + 8, mouth[1], sup[2] - sup_drop * (1 - u) - SUP_SHORT * u - 1), u * 5.0,
                          on=1.0 if 0.03 < u < 0.93 else 0.0)
         sc.alpha["pstream"] = 1.0 if len(pts) else 0.0
         if len(pts):
@@ -1179,7 +1301,7 @@ def movie():
     status(sc, Aconity="print done, under powder")
 
     cap = "Printed: four ASTM E8 subsize bars and a handling lug on the 170 mm plate, buried in powder. The MiR " \
-          "comes back along the line. Chapter 4 checks the sieved powder; chapter 5 takes the plate from here."
+          "comes back along the aisle. Chapter 4 checks the sieved powder; chapter 5 takes the plate from here."
 
     sc.step(f"5/{n}", cap, 1.2, W.ghost(0.0), hold=0.1, cam_to=CAM_ACO)
     status(sc, Arm="UR10e on MiR250, parked", Powder="", Sieve="", Aconity="", Plate="in the Aconity MIDI")
@@ -1188,6 +1310,8 @@ def movie():
             labels=[("Aconity MIDI metal printer", (line.LINE["aconity"], line.Y_FACE + 300, 2400), (0.22, 0.20)),
                      ("UR10e on a MiR250", tuple(amr.world((0, 0, 1300))), (0.10, 0.45))])
     print(f"highest forearm/wrist point {rb.max_z_world:.0f} mm", flush=True)
+    if aud is not None:
+        aud.save()
     info = sc.save()
     return info
 

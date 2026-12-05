@@ -28,6 +28,7 @@ Every figure with a source is in ``SOURCES``. Estimates say so.
 from __future__ import annotations
 
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -35,6 +36,7 @@ from pathlib import Path
 import cadquery as cq
 import numpy as np
 
+import coupling as CP
 import instruments as I
 import vlm as V
 from instruments import Instrument, Joint, _piece
@@ -53,6 +55,7 @@ SOURCES = {
                          "option (kardex.com/products/vertical-lift/kardex-shuttle).",
     "kardex_supply": "#53: 208 V three-phase. A used XP 500 2450x864 listed '3/N/PE 400V, 17A' (machineseeker, page now "
                      "404); used XP listings show 17 A, 8.6 kVA.",
+    **{f"combitac_{k}": v for k, v in CP.SOURCES.items()},
     "combitac_align4": "Staubli CombiTac uniq catalogue (CT-Main-11014009-en) p.80-81: CombiTac align 4, misalignment "
                        "compensation radial 4 mm, angular +-2 deg; 100,000 mating cycles; the plug side's pins guide, "
                        "the socket side is conical. p.82: 'the customer must provide a stable guide system, e.g. with "
@@ -100,7 +103,8 @@ SOURCES = {
                            "2020 posts in printed 90 x 90 mm feet with 50 mm sockets, wedges and Pi 5 plates on M5 "
                            "drop-in T-nuts in the slot, a Camera Module 3 case on M2 standoffs, ribbon clips; one "
                            "Pi per camera post, so a 200-300 mm ribbon is enough.",
-    "ups": "Eaton 5PX1500RTNG2 (120 V, 1500 VA, rack/tower 2U): 3.4 x 17.2 x 17.6 in (86 x 437 x 447 mm), weight "
+    "ups": "Round 4 to 11's single box, replaced in round 12 by each tray's own unit (ups.CATALOGUE): "
+           "Eaton 5PX1500RTNG2 (120 V, 1500 VA, rack/tower 2U): 3.4 x 17.2 x 17.6 in (86 x 437 x 447 mm), weight "
            "'50.7' (lb, about 23 kg), farnell.com data sheet (search snippet); 44 min at 300 W (230 V model, retailer "
            "listing). Heat dissipation not published. APC SMT1500RM2UC for comparison: 432 x 477 x 86 mm, 26.5 kg, "
            "1440 VA / 1000 W, 98.9 % efficient at 50 % load (ENERGY STAR).",
@@ -145,9 +149,10 @@ POWER = {
                                         "efficient at 50 % load (ENERGY STAR), so 3 % covers charging as well"),
 }
 
-TRAY_ITEMS = {      # what's on each tray (animate.LOADS, line.TRAY_LOADS)
+TRAY_ITEMS = {      # what's on each tray (animate.LOADS, line.TRAY_LOADS) that draws power; round 10: tray D's
+                    # OpenFlexure array left in round 8, and the powder-prep station that replaced it draws none
     "A": ["cubxl", "ot2"], "B": ["carousel"], "C": ["h2d", "a1mini"],
-    "D": ["sem", "xrd", "openflexure_array"], "E": ["pip", "nanoindenter", "mastersizer"],
+    "D": ["sem", "xrd"], "E": ["pip", "nanoindenter", "mastersizer"],
     "F": ["polisher", "furnace"],
 }
 HOME = {"A": "R2", "B": "R3", "C": "F1", "D": "R1", "E": "R4", "F": "F2"}
@@ -155,7 +160,8 @@ HOME = {"A": "R2", "B": "R3", "C": "F1", "D": "R1", "E": "R4", "F": "F2"}
 # ===================================================================================================== materials
 # the six media's colours. Round 8 (PR #318: "The rapid flowing of vibrant colors showing the connections/piping (e.g.,
 # liquid, gas) is a bit over the top."): each is mixed 45 % towards a mid grey, so the lines read as a quiet tint that
-# still tells the media apart; MEDIA_VIVID keeps round 4's colours
+# still tells the media apart; MEDIA_VIVID keeps round 4's colours. The seventh, the vacuum line (2026-11-20), is a
+# plain dark grey
 MEDIA_VIVID = {"svc_power": (0.96, 0.55, 0.10), "svc_data": (0.18, 0.68, 0.32), "svc_air": (0.55, 0.80, 0.95),
                "svc_n2": (0.55, 0.38, 0.78), "svc_cws": (0.12, 0.36, 0.85), "svc_cwr": (0.86, 0.18, 0.18)}
 MUTE = 0.45
@@ -172,6 +178,7 @@ MATERIALS = {
     "svc_n2": (*muted(MEDIA_VIVID["svc_n2"]), 1.0, 0.3),           # purple: nitrogen
     "svc_cws": (*muted(MEDIA_VIVID["svc_cws"]), 1.0, 0.3),         # blue: chilled water supply
     "svc_cwr": (*muted(MEDIA_VIVID["svc_cwr"]), 1.0, 0.3),         # red: chilled water return
+    "svc_vac": (0.24, 0.24, 0.26, 1.0, 0.4),       # dark grey: the vacuum line, thick-walled (2026-11-20, not muted)
     "svc_plate": (0.30, 0.31, 0.33, 1.0, 0.5),      # anodised carrier plates
     "svc_housing": (0.20, 0.21, 0.23, 0.55, 0.3),   # the dock's actuator housing, drawn see-through
     "svc_alu": (0.78, 0.79, 0.81, 1.0, 0.6),        # 2020 extrusion
@@ -195,36 +202,50 @@ MATERIALS = {
     "svc_chain": (0.15, 0.15, 0.16, 1.0, 0.3),      # an energy chain
     "svc_cabinet": (0.86, 0.87, 0.86, 1.0, 0.3),
 }
+MATERIALS.update(CP.MATERIALS)      # the coupling's parts (coupling.py, 2026-11-18)
 MEDIA = [   # (key, label for the leader lines, material, coupling)
-    ("power", "mains: L1, L2, N, PE", "svc_power", "4 x O3 mm power units, 39 A each"),
-    ("data", "Ethernet, Cat 6A", "svc_data", "10 Gbit module, RJ45"),
-    ("air", "compressed air", "svc_air", "RCT06, 6 mm, shut-off"),
-    ("n2", "nitrogen", "svc_n2", "SCT03, shut-off both sides"),
-    ("cws", "chilled water in", "svc_cws", "LCT06, shut-off both sides"),
-    ("cwr", "chilled water out", "svc_cwr", "LCT06, shut-off both sides"),
+    ("power", "mains: L1, L2, N, PE", "svc_power", "CT-E3-3 and CT-E3-2+PE, Ø3 mm, 39 A; PE mates first"),
+    ("data", "Ethernet, Cat 6A", "svc_data", "CT-10GBIT-RJ45, 10 Gbit/s"),
+    ("air", "compressed air", "svc_air", "SCT03, G1/8, shut-off both sides"),
+    ("n2", "nitrogen", "svc_n2", "SCT03, G1/8, shut-off both sides"),
+    ("cws", "chilled water in", "svc_cws", "LCT06, G1/4, shut-off both sides"),
+    ("cwr", "chilled water out", "svc_cwr", "LCT06, G1/4, shut-off both sides"),
+    # 2026-11-20 (PR #318: "the CombiTac should probably have a port for vacuum"): only on the trays in CP.VAC_TRAYS
+    # and at the bay; the functions below take tray= (None: with vacuum, as the bay's dock and those trays have it)
+    ("vac", "vacuum, roughing", "svc_vac", "UCT08/10, 8 mm, open flow; trays B, K, M and the bay; 14 mbar rated"),
 ]
 
 # ===================================================================================================== the coupling
 # One plate per tray, at its back right corner, facing out through the tray's right-hand side (+x). A plate on the
 # back edge itself would face the rear wall in a rear-column slot but the shaft in a front-column slot and at the
 # opening, where the dock would sit in the extractor's path and the shutter's (see notes/services.md). Trays are
-# never turned, so a side plate meets an identical dock in every slot and in the bay, and the dock's 60 mm stroke is
+# never turned, so a side plate meets an identical dock in every slot and in the bay, and the dock's 75 mm stroke is
 # across the tray's travel, out of the way of the extractor and the shutter.
 # The plate's face is sunk 6 mm inside the tray's side (PR #318 review, "are any of the docks going to interfere with
 # the lift itself?", dock_clearance()): the tray rides the extractor 5 mm from its carriages, and with the face flush
 # the inserts, 1.5 mm proud, passed them at 3.5 mm. Now nothing on a tray stands proud of its side.
-PLATE_Y = V.TRAY_D / 2 - 12 - 140      # centre of the plate along the tray's depth (tray frame): 280
-PLATE_L = 200.0                        # along y
-PLATE_Z0 = V.T_FLOOR + 10.0            # bottom of the plate, over the support it slides on
-PLATE_H = 90.0
-PLATE_T = 16.0
+# 2026-11-18 (PR #318: "something more real and high-fidelity for the liquid, gas, and power transfer modules"):
+# the plate and the dock are now coupling.py's, part by part: two Staubli CombiTac frames (electrical above fluid),
+# align 4 end pieces, SCT03 and LCT06 couplings, on a plate on the tray, and a floating dock on two MGN12 guides,
+# driven 75 mm by a self-locking slider-crank. These names keep their meaning for the scenes below.
+PLATE_Y = CP.YC                        # centre of the coupling along the tray's depth (tray frame): 280
+PLATE_L = CP.PANEL["y1"] - CP.PANEL["y0"]       # the tray's plate along y: 180
+PLATE_Z0 = CP.PANEL["z0"]              # its bottom, over the support the tray slides on: 12
+PLATE_H = CP.PANEL["z1"] - CP.PANEL["z0"]       # 106
+PLATE_T = CP.PANEL["t"]                # 6 mm aluminium
 SIDE = V.TRAY_W / 2                    # the tray's outer side face: 1225
-X_FACE = SIDE - 6.0                    # the mated faces meet here, 6 mm inside it: 1219
-STROKE = 60.0                          # the dock pulls back this far: its pins' tips (32 mm) 22 mm clear of the tray
-DOCK_HX0 = X_FACE + STROKE + PLATE_T + 3.0     # the dock housing's inner face, behind the head pulled back: 1298
-PIN_DY = 86.0                          # guide pins either side of the plate's centre
-INSERT_DY = (-60.0, -36.0, -12.0, 12.0, 36.0, 60.0)
-ZC = PLATE_Z0 + PLATE_H / 2
+X_FACE = CP.X_M                        # the mated faces meet here, 6 mm inside it: 1219
+STROKE = CP.STROKE                     # the dock pulls back 75 mm: the align pins' tips 18.8 mm clear of the tray
+DOCK_HX0 = CP.DOCK["x0"]               # the dock's frame starts here (it reaches into the side wall's window)
+PIN_DY = CP.end_axes("E")[1][0] - CP.YC        # the electrical frame's align pins either side of the centre: 39.5
+FACE = {}                              # {medium: (y, z)} on the face, tray frame: where each medium crosses
+for _y, _z, _what, _med, _key in CP.pole_points("E") + CP.pole_points("F"):
+    if _med and _med not in FACE and _what != "lmfb":
+        FACE[_med] = (_y, _z)
+FACE["power"] = next((y, z) for y, z, w, m, k in CP.pole_points("E") if w == "ct3" and abs(z - CP.Z_E) < 1)
+FACE["data"] = (next((a + b) / 2 for k, a, b, _ in CP.frame_span(CP.E_MODS)[1] if k.startswith("CT-10GBIT")), CP.Z_E)
+INSERT_DY = tuple(FACE[k][0] - PLATE_Y for k, *_ in MEDIA)
+ZC = CP.Z_E                            # the electrical frame's centre height (labels)
 RISER = {"x": 1335.0, "dy": -175.0}    # a service riser per column in the right-hand side cavity, ahead of the docks
 
 
@@ -241,147 +262,194 @@ def _xc(d, x0, x1, y, z):
     return cq.Workplane("YZ").circle(d / 2).extrude(hi - lo).translate((lo, y, z))
 
 
-def plate_parts() -> dict:
-    """The tray's half, in the tray's frame: {name: (shape, material)}."""
-    p = {}
-    x0 = X_FACE - PLATE_T
-    y0, y1 = PLATE_Y - PLATE_L / 2, PLATE_Y + PLATE_L / 2
-    plate = box(x0, y0, PLATE_Z0, X_FACE, y1, PLATE_Z0 + PLATE_H)
-    for s in (-1, 1):                                      # the guide pins' conical bushings
-        plate = plate.cut(_xc(14, X_FACE - 30, X_FACE + 1, PLATE_Y + s * PIN_DY, ZC))
-    p["service plate"] = (plate, "svc_plate")
-    # the bracket behind it, bolted to the tray floor, and the box where the tray's own lines start
-    p["plate bracket"] = (box(x0 - 60, y0 + 10, V.T_FLOOR, x0, y1 - 10, PLATE_Z0 + PLATE_H + 15), "svc_housing")
-    for (key, _, mat, _), dy in zip(MEDIA, INSERT_DY):
-        y = PLATE_Y + dy
-        if key in ("power", "data"):
-            ins = box(X_FACE - 1, y - 9, ZC - 24, X_FACE + 1.5, y + 9, ZC + 24)
-        else:
-            ins = _xc(17, X_FACE - 1, X_FACE + 1.5, y, ZC)
-        p[f"plate {key}"] = (ins, mat)
-    return p
+def plate_parts(tray: str | None = None) -> dict:
+    """The tray's half, in the tray's frame: {name: (shape, material)}: coupling.tray_half, without the couplings'
+    valve parts (they are inside the bodies; coupling.py's close-up shows them). tray: its vacuum socket only if it is
+    in CP.VAC_TRAYS; None: with it (the general case)."""
+    return CP.tray_half(internals=False, vacuum=CP.has_vacuum(tray))
 
 
 MANIFOLD_X = 580.0          # tray frame: the end of the tray's lines, a manifold block left of the UPS on the back rim
 
 
-def line_paths() -> dict:
-    """{medium: [(x, y, z)]} of the tray's lines, tray frame: up out of the plate's top edge, over its bracket, then
-    mains into the UPS's back (the UPS feeds the tray's power strip) and the rest back to the rim and along it, over
-    the power strip, to a manifold block left of the UPS."""
+def _tray_starts(tray: str | None = None) -> dict:
+    """{medium: [(x, y, z)]}: where each line leaves the tray's half of the coupling (tray frame), as coupling.py draws
+    the stubs: the mains cable out of its gland, the Cat 6A cable out of the RJ45 plug, each tube out of its fitting's
+    collet; the vacuum line (only with vacuum) up out of the tee behind the tray's vacuum valve."""
+    gx = CP.X_M - CP.CARRIER["depth"] - 30.0
+    gy = FACE["data"][0]
+    out = {"power": [(gx - 60.0, CP.YC - 8.0, CP.Z_E + 48.0)],
+           "data": [(CP.X_M - 34.9 - 60.0, gy, CP.Z_E + 34.0)]}
+    for y, z, what, med, key in CP.pole_points("F"):
+        if what == "vac":
+            if CP.has_vacuum(tray):
+                out[med] = [(CP.VAC_TRAY["riser_x"], y, z + 9.0)]
+            continue
+        fx = CP.fitting_end(what, "socket")
+        out[med] = [(fx, y, z), (fx - 10.0, y, z)]
+    return out
+
+
+def line_paths(tray: str | None = None) -> dict:
+    """{medium: [(x, y, z)]} of the tray's lines, tray frame: from the coupling's stubs up over the bracket, then mains
+    into the tray's distribution box (which feeds the UPS and the unbacked strip) and the rest back to the rim and along it, over the
+    power strip, to a manifold block left of the UPS. tray: no vacuum line unless it is in CP.VAC_TRAYS (None: with)."""
     out = {}
     ux = UPS_AT[0] + UPS["d"] / 2                       # the UPS's back, facing the plate: x = 1060
-    xs = X_FACE - 8.0                                   # inside the plate, at its top edge
+    st = _tray_starts(tray)
     j = 0
-    for i, ((key, _, _, _), dy) in enumerate(zip(MEDIA, INSERT_DY)):
-        y = PLATE_Y + dy
-        zt = PLATE_Z0 + PLATE_H + 30.0 + 6.0 * i        # over the bracket, one layer each
-        if key == "power":
-            out[key] = [(xs, y, PLATE_Z0 + PLATE_H - 4), (xs, y, zt), (ux + 40, y, zt), (ux + 40, UPS_AT[1], zt),
-                        (ux + 1, UPS_AT[1], zt)]
+    for i, (key, *_) in enumerate(MEDIA):
+        if key not in st:
             continue
-        yr = V.TRAY_D / 2 - 18.0 - 6.5 * j              # along the back rim, over the power strip
-        zr = 58.0 + 6.5 * j
-        out[key] = [(xs, y, PLATE_Z0 + PLATE_H - 4), (xs, y, zt), (ux + 60 - 8 * j, y, zt), (ux + 60 - 8 * j, yr, zt),
-                    (ux + 60 - 8 * j, yr, zr), (MANIFOLD_X + 40, yr, zr)]
+        pts = list(st[key])
+        x0, y0, z0 = pts[-1]
+        wide = 1.0 if key == "vac" else 0.0             # the vacuum line is 2 mm thicker: 1 mm more room on each run
+        zt = PLATE_Z0 + PLATE_H + 30.0 + 6.0 * i + wide  # over the bracket, one layer each
+        if key == "power":
+            # round 14: into the tray's distribution box (vlm.tray's socket: x 975-1075, y 382-420, z 3-73) through its
+            # right end, as round 12's two branches have it (ups.py: the box feeds the UPS and the unbacked strip);
+            # rounds 4-13 ran the mains into the UPS's back
+            sx = 1090.0
+            out[key] = pts + [(x0, y0, zt), (sx, y0, zt), (sx, 401.0, zt), (sx, 401.0, 40.0), (1076.0, 401.0, 40.0)]
+            continue
+        yr = V.TRAY_D / 2 - 18.0 - 6.5 * j - wide       # along the back rim, over the power strip
+        # round 14: 22 mm higher than round 7-13's 58 mm, so every rim line passes over the tray's distribution box
+        # (vlm.tray's socket, its top at 73 mm), which the data, air and N2 lines ran through, 58-66 mm deep (FCL)
+        zr = 80.0 + 6.5 * j + wide
+        out[key] = pts + [(x0, y0, zt), (ux + 60 - 8 * j, y0, zt), (ux + 60 - 8 * j, yr, zt), (ux + 60 - 8 * j, yr, zr),
+                          (MANIFOLD_X + 40, yr, zr)]
         j += 1
     return out
 
 
-def tray_lines(live_mat=True) -> dict:
-    """The tray's lines (line_paths) and the manifold they end at (tray frame); coloured when live."""
+def tray_lines(live_mat=True, tray: str | None = None) -> dict:
+    """The tray's lines (line_paths) and the manifold they end at (tray frame); coloured when live. tray: as line_paths;
+    the vacuum line is a thicker tube."""
     p = {}
+    lp = line_paths(tray)
     for (key, _, mat, _) in MEDIA:
-        p[f"line {key}"] = (hose(line_paths()[key], 7.0), mat if live_mat else "svc_plate")
-    yr0 = V.TRAY_D / 2 - 18.0 - 6.5 * 4 - 6
-    p["manifold"] = (box(MANIFOLD_X - 30, yr0, 40.0, MANIFOLD_X + 40, V.TRAY_D / 2 - 12, 100.0), "svc_alu")
+        if key in lp:
+            p[f"line {key}"] = (hose(lp[key], 9.0 if key == "vac" else 7.0), mat if live_mat else "svc_plate")
+    yr0 = V.TRAY_D / 2 - 18.0 - 6.5 * (len(lp) - 2) - 6       # the rim's lines: all but mains
+    p["manifold"] = (box(MANIFOLD_X - 30, yr0, 40.0, MANIFOLD_X + 40, V.TRAY_D / 2 - 12, 122.0), "svc_alu")   # r14: to 122
     return p
 
 
 def dock_paths() -> dict:
-    """{medium: [(x, y, z)]} of the dock's side, slot frame: from the service riser along the hose, through its valve
-    (or the mains contactor, or the Ethernet link), down into the housing and across to its insert in the head."""
+    """{medium: [(x, y, z)]} of the dock's side, slot frame, with the dock engaged: from the service riser to its
+    switching element on the valve bank, up through the energy chain, into the head and through the coupling to the
+    face."""
     out = {}
-    y0 = PLATE_Y - PLATE_L / 2
-    ry = PLATE_Y + RISER["dy"]
-    zr = PLATE_Z0 + PLATE_H + 25 + 30
-    for i, ((key, _, _, _), dy) in enumerate(zip(MEDIA, INSERT_DY)):
-        x = DOCK_HX0 + 14 + i * 13
-        out[key] = [(x, ry, zr), (x, y0 + 30, zr), (x, y0 + 30, PLATE_Z0 + PLATE_H + 25),
-                    (X_FACE + PLATE_T + 6, PLATE_Y + dy, ZC), (X_FACE + 2, PLATE_Y + dy, ZC)]
+    vp = CP.valve_points()
+    ry = PLATE_Y + RISER["dy"] + 40.0                   # the riser's face towards the dock
+    zc = CP.CHAIN["z_up"]
+    zl = zc - 2 * CP.CHAIN["r"]
+    for key, *_ in MEDIA:
+        xv, yv, zv = vp[key]
+        y, z = FACE[key]
+        head = [(1286.0, y, -2.0), (1286.0, y, z - 8.0), (CP.X_M + 40.0, y, z)] if key not in ("power", "data") else \
+            [(CP.X_M + CP.CARRIER["depth"] + 46.0, CP.YC - 96.0, -4.0),
+             (CP.X_M + CP.CARRIER["depth"] + 46.0, CP.YC - 96.0, CP.Z_E + 20.0), (CP.X_M + 40.0, y, z)]
+        if key == "vac":                                # under the valve bank, then up through the isolation valve
+            zu = CP.VALVES_Z[0] - 14.0
+            out[key] = [(RISER["x"], ry, zu), (xv, ry + 14.0, zu), (xv, yv, zu), (xv, yv, zv - 4.0),
+                        (CP.CHAIN["x_fixed"] + 10.0, CP.CHAIN["y"], zl), (CP.CHAIN["x_fixed"] + 30.0, CP.CHAIN["y"],
+                                                                         zc - 6.0),
+                        (CP.CHAIN["x_end0"] + 6.0, CP.CHAIN["y"], zc + 6.0)] + head + [(X_FACE + 2.0, y, z)]
+            continue
+        out[key] = [(RISER["x"], ry, zv - 30.0), (xv, yv - 14.0, zv - 30.0), (xv, yv, zv - 4.0),
+                    (CP.CHAIN["x_fixed"] + 10.0, CP.CHAIN["y"], zl), (CP.CHAIN["x_fixed"] + 30.0, CP.CHAIN["y"], zc - 6.0),
+                    (CP.CHAIN["x_end0"] + 6.0, CP.CHAIN["y"], zc + 6.0)] + head + [(X_FACE + 2.0, y, z)]
     return out
 
 
-VALVE_Y = PLATE_Y - PLATE_L / 2 - 20.0      # slot frame: where each hose's valve sits on its run to the riser
+VALVE_Y = CP.valve_points()["air"][1]       # slot frame: the valve bank's row of indicators
 SWITCH_C = {True: (0.15, 0.78, 0.30), False: (0.88, 0.16, 0.12)}      # open / closed
 
 
 def switch_parts() -> dict:
-    """The dock's switching, slot frame: a solenoid valve with a vent on each of the air, N2 and two water hoses, a
-    contactor on the mains and a link light on the Ethernet. {name: (shape, material)}; the indicator on each is
-    switch_lights()."""
-    p = {}
-    zr = PLATE_Z0 + PLATE_H + 25 + 30
-    for i, (key, _, mat, _) in enumerate(MEDIA):
-        x = DOCK_HX0 + 14 + i * 13
-        if key in ("air", "n2", "cws", "cwr"):
-            body = box(x - 5.5, VALVE_Y - 12, zr - 8, x + 5.5, VALVE_Y + 12, zr + 8)
-            sol = cyl(9.0, 14.0, x=x, y=VALVE_Y, z=zr + 8)
-            vent = cq.Workplane("XZ").circle(2.5).extrude(-8).translate((x, VALVE_Y + 12, zr - 3))
-            p[f"valve {key}"] = (body.union(vent), "svc_steel")
-            p[f"solenoid {key}"] = (sol, "svc_print")
-        else:
-            p[f"{'contactor' if key == 'power' else 'link'} {key}"] = (
-                box(x - 5.5, VALVE_Y - 14, zr - 9, x + 5.5, VALVE_Y + 14, zr + 20), "svc_print")
-    return p
+    """The dock's switching is coupling.valve_bank(), part of dock_parts(head=False); nothing more to add."""
+    return {}
 
 
 def switch_light_mesh(key: str):
-    """The indicator disc on top of a medium's valve, contactor or link (slot frame), a PolyData."""
+    """The indicator on top of a medium's valve, the contactor or the RJ45 coupler (slot frame), a PolyData."""
     import pyvista as pv
-    i = [m[0] for m in MEDIA].index(key)
-    zr = PLATE_Z0 + PLATE_H + 25 + 30
-    return pv.Cylinder(center=(DOCK_HX0 + 14 + i * 13, VALVE_Y, zr + 23.5), direction=(0, 0, 1), radius=4.6,
-                       height=3.0).triangulate()
+    x, y, z = CP.valve_points()[key]
+    return pv.Sphere(radius=3.2, center=(x, y, z + 1.5), theta_resolution=12, phi_resolution=10)
 
 
-def dock_parts(head=True) -> dict:
+def dock_parts(head=True, tray: str | None = None) -> dict:
     """The slot's half, in the slot's frame (the frame of a tray standing in the slot): {name: (shape, material)}.
-    head=True gives the moving head (it slides +x by STROKE to let go), False the fixed housing and its hoses."""
-    p = {}
-    y0, y1 = PLATE_Y - PLATE_L / 2, PLATE_Y + PLATE_L / 2
+    head=True gives the moving head at s = 0 (it slides +x by STROKE to let go), False the fixed frame, guides, drive,
+    valve bank and the supply lines from the riser. The crank and its rod are dock_crank_parts(). tray: the slot's
+    tray; its dock has the vacuum line only if the tray is in CP.VAC_TRAYS. None: with it, as the bay's dock always has."""
+    vac = CP.has_vacuum(tray)
     if head:
-        hp = box(X_FACE, y0, PLATE_Z0, X_FACE + PLATE_T, y1, PLATE_Z0 + PLATE_H)
-        p["dock head"] = (hp, "svc_plate")
-        pins = None
-        for s in (-1, 1):
-            pin = _xc(12, X_FACE - 24, X_FACE, PLATE_Y + s * PIN_DY, ZC)
-            tip = cq.Workplane("YZ").circle(6).workplane(offset=-8).circle(2.5).loft().translate(
-                (X_FACE - 24, PLATE_Y + s * PIN_DY, ZC))
-            pin = pin.union(tip)
-            pins = pin if pins is None else pins.union(pin)
-        p["guide pins"] = (pins, "svc_steel")
-        for (key, _, mat, _), dy in zip(MEDIA, INSERT_DY):
-            y = PLATE_Y + dy
-            if key in ("power", "data"):
-                ins = box(X_FACE + 0.5, y - 9, ZC - 24, X_FACE + 3, y + 9, ZC + 24)
-            else:
-                ins = _xc(17, X_FACE + 0.5, X_FACE + 3, y, ZC)
-            p[f"dock {key}"] = (ins, mat)
-        # the rod of the actuator, through the side wall's window
-        p["dock rod"] = (box(X_FACE + PLATE_T, PLATE_Y - 14, ZC - 14, 1300, PLATE_Y + 14, ZC + 14), "svc_steel")
-        return p
-    hx0, hx1 = DOCK_HX0, 1372.0
-    p["dock housing"] = (box(hx0, y0 + 20, PLATE_Z0 - 15, hx1, y1 - 20, PLATE_Z0 + PLATE_H + 25), "svc_housing")
-    # its hoses: six lines from the housing's front into the column's riser
-    ry = PLATE_Y + RISER["dy"]
-    for i, (key, _, mat, _) in enumerate(MEDIA):
-        x = hx0 + 14 + i * 13
-        z = PLATE_Z0 + PLATE_H + 25 + 30
-        vert = cq.Workplane("XY").circle(4).extrude(30).translate((x, y0 + 30, PLATE_Z0 + PLATE_H + 25))
-        run = cq.Workplane("XZ").circle(4).extrude(y0 + 30 - ry).translate((x, y0 + 30, z))
-        p[f"hose {key}"] = (vert.union(run), mat)
+        return CP.head_parts(internals=False, vacuum=vac)
+    p = CP.dock_fixed(vacuum=vac)
+    vp = CP.valve_points()
+    ry = PLATE_Y + RISER["dy"] + 40.0
+    for (key, _, mat, _) in MEDIA:
+        x, y, z = vp[key]
+        if key == "vac":            # DN16, under the valve bank from the riser, up into the isolation valve
+            if vac:
+                zu, z0 = CP.VALVES_Z[0] - 14.0, CP.VALVES_Z[0] + 6.0
+                p["supply vac"] = (hose([(x, y, z0), (x, y, zu), (x, ry + 8.0, zu), (x, ry, zu)], 16.0), mat)
+            continue
+        p[f"supply {key}"] = (hose([(x, CP.YC - 60.0, z - 30.0), (x, ry + 6.0, z - 30.0), (x, ry, z - 30.0)], 6.0), mat)
     return p
+
+
+# ===================================================================================================== exhaust (#461)
+# The safety batch (PR #318, 2026-12-01; PR #480): #461's duct dock (coupling.exhaust_parts) in the scenes. Its fixed
+# part (tube, elbow, damper, flow switch, the cylinders) stands beside the CombiTac dock in every exhausted tray's slot
+# (coupling.EXH_TRAYS) and in both bays; its nose rides on two small cylinders, its own 30 mm stroke, and lets go first
+# (the CombiTac head after it, coupling.EXH_SEQUENCE). Every powered tray carries the port; on the trays that have no
+# exhaust (A, D, K, L: coupling.EXH_TRAYS) it is blanked. VLAB_SAFETY_BATCH=0 leaves all of it out.
+EXH_ON = os.environ.get("VLAB_SAFETY_BATCH", "1") != "0"
+
+
+def exh_dock(pos: str) -> bool:
+    """Whether the dock at `pos` has the exhaust: the bays always, a slot if its tray is exhausted."""
+    if not EXH_ON:
+        return False
+    if pos == "open":
+        return True
+    return tray_in(pos) in CP.EXH_TRAYS
+
+
+def exh_fixed_parts() -> dict:
+    return CP.exhaust_parts(0.0)["fixed"]
+
+
+def exh_nose_parts() -> dict:
+    return CP.exhaust_parts(0.0)["nose"]
+
+
+def exh_port_parts(tray: str | None) -> dict:
+    """The tray's half: the port, its flange and bracket, the duct into the tray and the flap (drawn shut); on a tray
+    with no exhaust the port is blanked with a flat plate. The enclosure #461 draws as a hint is left out."""
+    ex = CP.exhaust_parts(0.0)
+    keep = {k: v for k, v in ex["tray"].items() if "enclosure" not in k}
+    if tray is not None and tray not in CP.EXH_TRAYS:
+        e = CP.EXH
+        keep = {k: v for k, v in keep.items() if k in ("exh port", "exh port bracket")}
+        keep["exh blank"] = (CP.box(e["block_x0"] - 8.0, e["y"] - 30.0, e["z"] - 30.0, e["block_x0"] - 6.0,
+                                    e["y"] + 30.0, e["z"] + 30.0), "cpl_alu_dark")
+        return keep
+    keep.update(ex["flap"])
+    return keep
+
+
+def dock_crank_parts() -> dict:
+    """{'crank': parts, 'rod': parts} at s = 0, slot frame; their poses at s are crank_pose(s)."""
+    return {"crank": CP.crank_parts(), "rod": CP.rod_parts()}
+
+
+def crank_pose(s: float) -> dict:
+    phi = CP.drive_phi(s)
+    return {"crank": CP.crank_matrix(phi), "rod": CP.rod_matrix(phi)}
 
 
 def riser_parts(z0=180.0, z1=3800.0) -> dict:
@@ -766,12 +834,13 @@ def stream_cam(post_h: float = 600.0, h0: float = 360.0) -> Instrument:
          "front, so the 39 mm lens stays out of its 102-degree picture.", 3.4, {"slider": (0.0, 0.0)}, intro),
         ("Height: the block slides up the post's T-slot and locks on two M5 drop-in T-nuts, as robot-arms' camera "
          "fixtures do.", 2.6, {"slider": (0.0, 1.0)}, slide),
-        ("Pan: the yoke turns on an M6 bolt through the block's arm, 40 degrees each way.", 2.6,
+        # round 15: the range rig_pose allows (+-75, -15..65; units in the lab pan up to 71), not the swing drawn
+        ("Pan: the yoke turns on an M6 bolt through the block's arm, up to 75 degrees each way.", 2.6,
          {"pan": (0.0, -1.0)}, pan),
         ("", 1.8, {"pan": (-1.0, 1.0)}, pan),
-        (f"Tilt: the head turns between the yoke's arms on two thumb knobs, from level to {TILT_MAX:.0f} degrees down, "
-         f"where the lens's front reaches the yoke. Tilted down, the head stands {r['up']:.0f} mm at most over its "
-         "axis.", 2.8, {"pan": (1.0, 0.0), "head": (0.0, 2.0)}, tilt),
+        (f"Tilt: the head turns between the yoke's arms on two thumb knobs, from 15 degrees up to {TILT_MAX:.0f} "
+         f"down, where the lens's front reaches the yoke. Tilted down, the head stands {r['up']:.0f} mm at most "
+         "over its axis.", 2.8, {"pan": (1.0, 0.0), "head": (0.0, 2.0)}, tilt),
         ("Aimed: down and to one side at an instrument's working face. The Wide sees 102 x 67 degrees, the HQ with the "
          "16 mm lens 22 x 17: the detail. One PoE lead carries power and the stream.", 3.0,
          {"slider": (1.0, 0.4), "pan": (0.0, 0.5), "head": (2.0, 1.2)}, intro[4:]),
@@ -790,87 +859,140 @@ def stream_cam(post_h: float = 600.0, h0: float = 360.0) -> Instrument:
 
 # ===================================================================================================== dock model
 def tray_dock() -> Instrument:
-    """The coupling on its own, round the plate: the corner of a tray, the slot's side wall and the dock."""
-    off = cq.Location(cq.Vector(-X_FACE, -PLATE_Y, 0))
-    inst = Instrument("tray_dock", "Tray service dock", "Staubli CombiTac-style docking plate, actuated",
-                      (STROKE + 180.0, PLATE_L + 40, PLATE_H + 60),
-                      "CombiTac uniq catalogue (inserts, align 4 docking), Kardex #53 (power in a slot and at the "
-                      "opening); the layout, plate and stroke are ours")
+    """The coupling on its own: the corner of a tray with its half, the slot's side wall and the dock (coupling.py)."""
+    o = (-X_FACE, -PLATE_Y, 0.0)
+    off = cq.Location(cq.Vector(*o))
+    inst = Instrument("tray_dock", "Tray service dock", "Staubli CombiTac frames (align 4), on a floating dock",
+                      (CP.DOCK["x1"] - (X_FACE - 150.0), CP.DOCK["y1"] - CP.DOCK["y0"] + 40.0,
+                       CP.DOCK["z1"] - CP.VALVES_Z[0]),
+                      "Staubli CombiTac uniq catalogue (CT-Main-11014009-en: carriers, contacts, SCT03, LCT06, LMFB, "
+                      "10 Gbit, align 4 end pieces, cut-outs, mating rules); Kardex #53 (power in a slot and at the "
+                      "opening); the plates, dock, drive, chain and valve bank are ours (coupling.py)")
     body = _piece(inst, "body")
-    # the side wall of the slot with a window for the dock, the support the tray rides on, the housing and hoses
-    wx = V.TRAY_W / 2 + 45
-    y0, y1 = -190.0, 150.0
-    wall = box(wx - X_FACE, y0, -30, wx + 12 - X_FACE, y1, 200)
-    wall = wall.cut(box(wx - X_FACE - 1, -PLATE_L / 2 - 12, PLATE_Z0 - 12, wx + 13 - X_FACE, PLATE_L / 2 + 12,
-                        PLATE_Z0 + PLATE_H + 12))
-    body.add("slot side wall", wall, "svc_wall")
-    body.add("tray support", box(-20, y0, -6, wx - X_FACE, y1, 0), "svc_rib")
+    ctx = CP.context_parts(exhaust=EXH_ON)                 # the safety batch: the rim cut and the wall's window
+    for n, (s, m) in ctx.items():
+        if n in ("tray pan", "service riser"):
+            continue
+        body.add(n, _shape(s).moved(off), m)
+    if EXH_ON:                                             # #461's duct dock (the safety batch, PR #480)
+        for n, (s, m) in exh_fixed_parts().items():
+            body.add(n, _shape(s).moved(off), m)
     for n, (s, m) in dock_parts(head=False).items():
+        if n.startswith("supply "):
+            continue
         body.add(n, _shape(s).moved(off), m)
     tray = _piece(inst, "tray")
-    sx = SIDE - X_FACE                                    # the tray's side, 6 mm outside the mated faces
-    pan = box(-300, -330, 0, sx, 142, V.T_FLOOR + V.T_RIM)
-    pan = pan.cut(box(-301, -331, V.T_FLOOR, sx - 12, 130, V.T_FLOOR + V.T_RIM + 1))
-    pan = pan.cut(box(-PLATE_T - 1, -PLATE_L / 2 - 2, PLATE_Z0 - 2, sx + 1, PLATE_L / 2 + 2, V.T_FLOOR + V.T_RIM + 1))
-    tray.add("tray corner", pan, "svc_tray")
+    tray.add("tray corner", _shape(ctx["tray pan"][0]).moved(off), "cpl_tray")
     for n, (s, m) in plate_parts().items():
         tray.add(n, _shape(s).moved(off), m)
+    if EXH_ON:
+        for n, (s, m) in exh_port_parts(None).items():
+            tray.add(n, _shape(s).moved(off), m)
+        nose = _piece(inst, "exh_nose")
+        for n, (s, m) in exh_nose_parts().items():
+            nose.add(n, _shape(s).moved(off), m)
     live = _piece(inst, "live")
     for n, (s, m) in tray_lines().items():
         live.add(n, _shape(s).moved(off), m)
     head = _piece(inst, "head")
     for n, (s, m) in dock_parts(head=True).items():
         head.add(n, _shape(s).moved(off), m)
-    inst.joints = {
-        "head": Joint("slide", vec=(STROKE, 0, 0)),
-        "tray": Joint("slide", vec=(0, -700, 0)),
-        "live": Joint("fade", parent="tray", v0=1.0),
-    }
+    joints = {"head": Joint("slide", vec=(STROKE, 0, 0)), "tray": Joint("slide", vec=(0, -700, 0)),
+              "live": Joint("fade", parent="tray", v0=1.0)}
+    if EXH_ON:
+        joints["exh_nose"] = Joint("slide", vec=(CP.EXH["stroke"], 0, 0))
+    drive = []
+    for k, parts in dock_crank_parts().items():
+        pc = _piece(inst, k)
+        for n, (s, m) in parts.items():
+            pc.add(n, _shape(s).moved(off), m)
+        joints[k] = CP.DriveJoint("drive", part=k, off=o)
+        drive.append(k)
+    for i, sh in enumerate(CP.chain_link_shapes(0.0)):
+        k = f"chain{i}"
+        _piece(inst, k).add(f"chain link {i}", _shape(sh).moved(off), "cpl_chain")
+        joints[k] = CP.DriveJoint("drive", part=k, off=o)
+        drive.append(k)
+    inst.joints = joints
+
+    def with_drive(d, a, b):
+        d.update({k: (a, b) for k in ["head"] + drive + (["exh_nose"] if EXH_ON else [])})
+        return d
     inst.actions = [
-        ("In its slot the tray's plate is held against the dock: mains, Ethernet, compressed air, N2 and chilled water "
-         "are all live through one coupling.", 2.4, {"live": (1.0, 1.0)}),
-        ("Before the tray moves: air, N2 and water are shut and vented (CombiTac's couplings must not part under "
-         f"pressure), the tray's UPS takes the load, and the dock pulls back {STROKE:.0f} mm.", 2.6,
-         {"live": (1.0, 0.0), "head": (0.0, 1.0)}),
-        (f"The extractor pulls the tray out of the slot, across the dock, whose pins are now "
-         f"{X_FACE - 24 + STROKE - SIDE:.0f} mm clear of the tray's side.", 2.0,
+        ("In its slot the tray's half is held against the dock's: mains, Ethernet, compressed air, N2 and chilled "
+         "water are live through two CombiTac frames, the electrical one above the fluid one.", 2.6,
+         {"live": (1.0, 1.0)}),
+        ("Before the tray moves: the contactor opens (the tray's UPS takes the load), air, N2 and water shut and "
+         f"vent, then the crank turns 180 deg and the dock pulls back {STROKE:.0f} mm. The LMFB pair breaks first.",
+         3.2, with_drive({"live": (1.0, 0.0)}, 0.0, 1.0)),
+        (f"The extractor pulls the tray out, past the dock, whose align pins are now "
+         f"{CP.clear_mm()['gap_to_tray_side_pulled_back_mm']:.0f} mm clear of the tray's side.", 2.0,
          {"tray": (0.0, 1.0)}),
-        ("At the opening an identical dock waits in the bay's side wall. The tray stops against it ...", 2.0,
+        ("At the opening an identical dock waits in the bay's side wall. The tray stops in front of it ...", 2.0,
          {"tray": (1.0, 0.0)}),
-        ("... the guide pins find the plate's bushings (4 mm of misalignment, CombiTac align), the plate is pressed "
-         "home, the supplies open: back on mains.", 2.4, {"head": (1.0, 0.0), "live": (0.0, 1.0)}),
+        ("... the align 4 pins find their cones and the floating plate follows; PE makes first and the LMFB pair "
+         "last, and only then does the contactor close and the valves open.", 3.2,
+         with_drive({"live": (0.0, 1.0)}, 1.0, 0.0)),
     ]
-    z = ZC
-    inst.labels = [("guide pin", (-24, PIN_DY, z), (0.84, 0.20)),          # on the dock's head, which stays
-                   ("mains", (8, INSERT_DY[0], z + 20), (0.16, 0.18)),
-                   ("Ethernet", (8, INSERT_DY[1], z + 20), (0.16, 0.28)),
-                   ("air", (8, INSERT_DY[2], z), (0.16, 0.38)),
-                   ("N2", (8, INSERT_DY[3], z), (0.16, 0.48)),
-                   ("water in / out", (8, INSERT_DY[4], z), (0.16, 0.58)),
-                   ("dock: actuator in the side wall", (110, -60, PLATE_Z0 + PLATE_H + 25), (0.84, 0.40)),
-                   ("service plate on the tray", (-PLATE_T, -PLATE_L / 2, PLATE_Z0 + 5), (0.84, 0.66))]
-    inst.cam = (1.0, -1.5, 1.0)
-    inst.framing = (0.48, 0.45)
+    _, spanE = CP.frame_span(CP.E_MODS)
+    _, spanF = CP.frame_span(CP.F_MODS)
+
+    def mid(span, key):
+        return [(a + b) / 2 for k, a, b, _ in span if k.startswith(key)][0] - PLATE_Y
+    zE, zF = CP.Z_E, CP.Z_F
+    inst.labels = [("align 4 guide pin", (-40.0, CP.end_axes("E")[0][0] - PLATE_Y, zE), (0.84, 0.16)),
+                   ("mains L1, L2, N, PE", (1.0, mid(spanE, "CT-E3-3"), zE + 18.0), (0.16, 0.16)),
+                   ("Ethernet, 10 Gbit", (1.0, mid(spanE, "CT-10GBIT"), zE + 18.0), (0.16, 0.26)),
+                   ("air, N2: SCT03", (1.0, mid(spanF, "CT-E8"), zF + 18.0), (0.16, 0.38)),
+                   ("water in / out: LCT06", (1.0, mid(spanF, "CT-E-UCT08"), zF + 18.0), (0.16, 0.50)),
+                   ("dock: floating plate, MGN12 guides,\nslider-crank drive", (80.0, 0.0, CP.DOCK["z1"]), (0.84, 0.36)),
+                   ("valve bank", (100.0, -40.0, CP.VALVES_Z[1]), (0.84, 0.62)),
+                   ("the tray's plate", (-PANEL_BACK, PLATE_L / 2 - 20.0, PLATE_Z0 + 5.0), (0.16, 0.66))]
+    inst.cam = (1.0, -1.5, 0.8)
+    inst.framing = (0.40, 0.45)
     inst.props = ("live",)
     return inst
 
 
+PANEL_BACK = CP.PANEL["half_gap"] + CP.PANEL["t"]        # the tray's plate's back face, behind the mating plane
+
+
 # ===================================================================================================== utilities
-UPS = dict(w=86.0, d=447.0, h=437.0)        # Eaton 5PX1500RTNG2 standing as a tower: 86 thick (y), 447 deep (x)
+# Round 12 (PR #318, 2026-11-18: "identify real UPS's rather than what looks like a placeholder there, and we might
+# need multiple types of UPS units"): each powered tray's unit is now a real one, sized for that tray, in ups.py
+# (ups.CATALOGUE, ups.TRAY_LOADS, ups.choose). Every unit stands with its back at the old one's back, x = 1060, on
+# the old centre line, y = 319, so the tray's mains line (line_paths) still ends at its back. UPS and UPS_AT keep
+# the round-4 box only for that: its back face (UPS_AT[0] + UPS["d"] / 2) and its centre line (UPS_AT[1]).
+UPS = dict(w=86.0, d=447.0, h=437.0)        # round 4's Eaton 5PX1500RTNG2 box: 86 thick (y), 447 deep (x)
 UPS_AT = (SIDE - 165 - UPS["d"] / 2, 276.0 + UPS["w"] / 2)      # tray frame: just ahead of the power strip
 N2GEN = dict(w=305.0, d=406.0, h=889.0)     # Parker Balston UHPN2-1100
 CHILLER = dict(w=0.0, d=0.0, h=0.0)         # ThermoFlex 900: size not found; not drawn to a size
 
 
-def ups_parts() -> dict:
-    """The tray's UPS, a 2U rack/tower unit standing on its side at the back right (tray frame)."""
-    x, y = UPS_AT
-    u = UPS
-    body = box(x - u["d"] / 2, y - u["w"] / 2, V.T_FLOOR, x + u["d"] / 2, y + u["w"] / 2, V.T_FLOOR + u["h"])
-    face = box(x - u["d"] / 2 - 3, y - u["w"] / 2 + 6, V.T_FLOOR + 10, x - u["d"] / 2, y + u["w"] / 2 - 6,
-               V.T_FLOOR + u["h"] - 10)
-    scr = box(x - u["d"] / 2 - 4, y - 18, V.T_FLOOR + u["h"] - 110, x - u["d"] / 2 - 3, y + 18, V.T_FLOOR + u["h"] - 60)
-    return {"UPS": (body, "svc_ups"), "UPS face": (face, "svc_ups_face"), "UPS screen": (scr, "svc_screen")}
+def ups_parts(k: str = "A") -> dict:
+    """Tray k's UPS (ups.py: its own model, standing on its side at the back right in a bolted cradle), tray frame."""
+    import ups
+    return ups.parts_on_tray(k)
+
+
+def ups_model(k: str) -> str:
+    """The catalogue key of tray k's UPS (ups.assignment)."""
+    import ups
+    return ups.assignment()[k]
+
+
+def ups_top(k: str) -> tuple:
+    """(x, y, z) at the middle of the top of tray k's UPS, tray frame: where a label points."""
+    import ups
+    x0, x1, y0, y1, z0, z1 = ups.box_on_tray(k)
+    return ((x0 + x1) / 2 - 15.0, (y0 + y1) / 2, z1)
+
+
+def ups_name(k: str, short=False) -> str:
+    """'APC SRT1500RMXLA' (or, short, the maker and the family's name) of tray k's UPS."""
+    import ups
+    m = ups.unit_of(k)
+    return f"{m['maker']} {m['short'] if short else m['model']}"
 
 
 # ===================================================================================================== registry
@@ -891,13 +1013,39 @@ TRAY_CAMS = {   # per tray: (mast x, mast y, aim x, aim y, aim z, post yaw) in t
     # is at the front edge and the OT-2 has no room in front, so B0, A1 and D2 still see some of the
     # room (cameras.views in services.json).
     "A": [(-1060.0, -10.0, -850.0, 100.0, 400.0, 90.0), (210.0, 275.0, 916.0, 102.0, 600.0, 90.0)],
-    "B": [(920.0, -220.0, 750.0, 0.0, 600.0, 180.0)],     # one: a unit over the rack stood in the middle of the tray
+    # one: a unit over the rack stood in the middle of the tray. Round 10: same post, turned to -x and re-aimed at the
+    # multi-doser v5 (carousel.py, round 9: x 64-540 on the tray, 854 mm tall); round 8's aim, (750, 0, 600), was the
+    # middle of the v2 doser and is empty air now. The Wide keeps the station and the balance in its picture and 2 % of
+    # it is the room (unit_view); aimed at the station itself it would be 24 %. The post is where it was, so the arm's
+    # paths in the chapters that present tray B are unchanged
+    "B": [(920.0, -220.0, 350.0, 220.0, 400.0, -90.0)],
     "C": [(-960.0, -340.0, -560.0, 0.0, 600.0, 90.0), (125.0, -235.0, 360.0, 0.0, 486.0, 90.0)],
     "D": [(-225.0, -305.0, -552.0, 0.0, 550.0, 270.0), (300.0, -340.0, 60.0, 0.0, 600.0, 270.0),
           (860.0, 185.0, 1066.0, -43.0, 109.0, 90.0)],
-    "E": [(-470.0, -340.0, -880.0, 0.0, 420.0, 270.0), (-50.0, -340.0, -250.0, 0.0, 524.0, 180.0),
+    # Round 11: E1 moves from in front of the iMicro (-50, -340), where its head stood over the iMicro's front top edge
+    # and the lid, lifting 75 deg about its back edge (r8_char, 180c0f4), went 25-50 mm through its pan and head at
+    # every open and close (audit-b's chapter-7 audit). Nothing fits beside the iMicro (29 mm to the Mastersizer, 95 mm
+    # to the PIP), and in front a head clear of the lid's reach either needs more pan than the head's 75 deg or stands
+    # where the person bends in to the indenter (upkeep). So it stands behind the Mastersizer's back left corner, right
+    # of the lid: post at x 125-215, y 315-405, its head 75 mm clear of the lid's region (tray x -520..20, within 522 mm
+    # of the hinge line y 260, z 480), 65 mm off the Mastersizer, 470 mm behind the Aero S's hopper where chapter 4
+    # pours. It looks left and down at the iMicro's back right quarter (pan -71, tilt 47 deg): the Wide takes in the
+    # whole iMicro and its lid, and into the cabinet over its right wall when the lid is up. 20 % of the Wide's picture
+    # is the room through the opening (0 % for the HQ), as A1 (26 %) and F1 (22 %) accept; at the old place 0 %.
+    "E": [(-470.0, -340.0, -880.0, 0.0, 420.0, 270.0), (170.0, 360.0, -100.0, 200.0, 350.0, 0.0),
           (965.0, -375.0, 860.0, 0.0, 509.0, 180.0)],
-    "F": [(-960.0, -305.0, -578.0, 0.0, 600.0, 90.0), (685.0, -235.0, 408.0, 0.0, 513.0, 270.0)],
+    # Round 11 (Sterling, PR #318: "at 32:57 the arm passing through the camera / collision"): F1 stood at (685, -235),
+    # in front of the quench tank (setup_lab.R8_MOVES put the tank behind it), right where chapter 5's tongs carry the
+    # rack from the furnace's front onto the tank's lift basket: the rack's 150 mm sweeps x 605-755 from the tray's
+    # front edge to y -35, the tongs' shaft and the 2F-85 follow it. Nothing fits in front of the tank beside that
+    # path (the furnace ends at x 535, the disc magazine starts at 844), so F1 now stands behind the tank, in the floor
+    # left free between the tank (back at y 69) and the UPS (front at y 276; the tray's lines run on the back rim, at y
+    # 388 and over): post at y 85-175, 16 mm behind the tank, its head over the tank's back edge, looking straight down
+    # into the tank at the 65 deg tilt limit. The HQ's axis meets the rim at y -95 (the basket and the rack going in and
+    # out); the Wide also takes in the furnace's right side and top and the front of the tray where the rack crosses.
+    # With the tray presented, 22 % of the Wide's picture is the room through the opening's lower part (0 % for the
+    # HQ; the old place saw none, but stood in the arm's path): see notes/alloy_workflow.md
+    "F": [(-960.0, -305.0, -578.0, 0.0, 600.0, 90.0), (680.0, 130.0, 680.0, -60.0, 230.0, 0.0)],
 }
 TRAY_CAMS_ROUND5 = {   # where they stood before: at the back, looking forward over their instruments and out of the bay
     "A": [(-760.0, 320.0, -150.0, -150.0, 150.0), (380.0, 350.0, 760.0, -60.0, 330.0, 90.0)],
@@ -912,22 +1060,56 @@ TRAY_CAMS_ROUND5 = {   # where they stood before: at the back, looking forward o
 CAM_PIVOT = 640.0                       # the tilt axis over the tray floor; the head's top stays under 727.5 mm
 POST_H = 590.0                          # the tray posts: 22 mm over the sliding block at its CAM_PIVOT height
 CAM_H = CAM_PIVOT - TILT_AXIS[2]        # the block's height on a tray post: 543 mm
-# The bay unit sits on a 2020 bar across the back of the bay, 72 mm in front of the shutter's plane, over the top of
-# Kardex's product envelope at the opening and under tray F1, which is stored over the opening. With the 996 mm
-# opening (vlm.py) that envelope tops out at 1733.5 mm, only 166.5 mm under F1 at 1900, so the bay unit has no post or
-# sliding block: its yoke is bolted straight onto a saddle clamp on the bar (bay_at). y and bar_z are the bar's centre;
-# the head looks forward (-y), tilted down.
-BAY_CAM = dict(y=-635.0, bar_z=V.Z_OPEN + V.T_FLOOR + V.MAX_GOODS_H + V.GOODS_CLEAR + 25.0, tilt=64.0)
-BAY_CAM["pivot_z"] = BAY_CAM["bar_z"] + 14.0 + TILT_AXIS[2] - PAN_AXIS[2]     # the tilt axis, 68 mm over the clamp
-BAY_CAM["pivot_y"] = BAY_CAM["y"] + TILT_AXIS[1] - PAN_AXIS[1]               # 13 mm in front of the bar
+# The bay units. Rounds 7-13 stood one on a 2020 bar across the back of the bay, its yoke on a saddle clamp, over the
+# top of Kardex's product envelope at the opening (1733.5 mm with the 996 mm opening) and under the tray stored over
+# the bay. Round 14 (Sterling, PR #318, 2026-11-20: the bay has a roof, "I don't think that 2020 bar is needed ... the
+# camera could be mounted" to it; "We can also have multiple overhead cameras in the bay to get different angles (e.g.,
+# ceiling middle back, ceiling middle front)"): two units hang from the bay's roof (vlm.BAY_ROOF_Z), each on a short
+# 2020 drop with a printed shelf at its foot, the yoke bolted onto the shelf (no sliding block), the drop behind the
+# yoke. Both shelves are where round 13's clamp top was, 33 mm over the envelope, so a head clears the goods and the
+# roof (bay_mount_check()). Pan stays at 0: each mount is turned (yaw) to face its subject and the tilt does the rest.
+# * back: the middle of the back, 10 mm in front of where round 13's unit stood (its roof foot keeps 10 mm off the
+#   shutter): it looks forward and down over the whole tray (94 % of its floor) and the arm coming in. The top of its
+#   picture looks out through the opening into the room (28 %), so its stream wants a privacy mask there.
+# * front: the middle of the front, just behind the header and its LED light, looking back and down: the instruments'
+#   fronts, where the arm works, 83 % of the floor and none of the room. Checked against the arm on every reach.py pose
+#   (bay_arm_clearance(): 180 mm at the least, capsules of 75 mm round the links); a unit in a front corner, looking
+#   across, kept 313 mm but saw 11-32 % of the room (round 14's comparison, notes/services.md).
+BAY_SHELF = dict(w=60.0, d=72.0, t=6.0, y0=-26.0)      # the shelf under the yoke, pan-axis frame (y from -26 to +46)
+BAY_DROP = dict(y=36.0, foot=60.0, foot_t=6.0)         # the drop's centre behind the pan axis; the foot on the roof
+BAY_SHELF_Z = V.Z_OPEN + V.T_FLOOR + V.MAX_GOODS_H + V.GOODS_CLEAR + 39.0     # 1772.5: the shelf's top, the yoke's foot
+BAY_UNITS = {   # name: x, y of the pan axis (world, Shuttle 1), the mount's yaw (0 looks forward, -y), the tilt down
+    "back": dict(x=0.0, y=-645.0, yaw=0.0, tilt=64.0, where="ceiling, middle back"),
+    "front": dict(x=0.0, y=-1350.0, aim=(0.0, -800.0, V.Z_OPEN + V.T_FLOOR), where="ceiling, middle front"),
+}
+
+
+def _aim_bay_unit(u: dict) -> dict:
+    """Fill in a front-style unit's yaw and tilt from its aim point: the Wide's axis through it."""
+    if "aim" not in u:
+        return u
+    ax, ay, az = u["aim"]
+    dx, dy = ax - u["x"], ay - u["y"]
+    yaw = math.degrees(math.atan2(dx, -dy))              # the head's forward, (sin yaw, -cos yaw), along (dx, dy)
+    tz = BAY_SHELF_Z + TILT_AXIS[2] - PAN_AXIS[2]
+    tilt = math.degrees(math.atan2(tz - az, math.hypot(dx, dy)))
+    return {**u, "yaw": round(yaw, 1), "tilt": round(min(tilt, TILT_MAX), 1)}
+
+
+BAY_UNITS = {k: _aim_bay_unit(u) for k, u in BAY_UNITS.items()}
+BAY_CAM = dict(y=BAY_UNITS["back"]["y"], tilt=BAY_UNITS["back"]["tilt"], shelf_z=BAY_SHELF_Z)   # the back unit
+BAY_CAM["pivot_z"] = BAY_SHELF_Z + TILT_AXIS[2] - PAN_AXIS[2]     # the tilt axis, 68 mm over the shelf
+BAY_CAM["pivot_y"] = BAY_CAM["y"] + TILT_AXIS[1] - PAN_AXIS[1]    # 13 mm in front of the pan axis
 LAMP_UPS = (1.0, 0.62, 0.10)
 
 
 def mats() -> dict:
     import lab
+    import ups
     m = dict(lab.MATS)
     m.update(I.MATERIALS)
     m.update(MATERIALS)
+    m.update(ups.MATERIALS)            # round 12: the trays' real UPSs (ups.py)
     return m
 
 
@@ -1023,9 +1205,10 @@ def add_tray_cameras(sc, tray: str, layout=None, h=CAM_H) -> list:
     return groups
 
 
-def bay_cam_point() -> tuple:
-    """The bay unit's tilt axis, world: where its labels point."""
-    return (0.0, BAY_CAM["pivot_y"], BAY_CAM["pivot_z"])
+def bay_cam_point(unit: str = "back", x: float = 0.0) -> tuple:
+    """A bay unit's tilt axis, world: where its labels point."""
+    m = bay_at(x, unit) @ I._R((0, 0, 1), 0.0, PAN_AXIS)
+    return tuple(float(c) for c in (m @ np.array([*TILT_AXIS, 1.0]))[:3])
 
 
 def head_point(x, y, ax, ay, az, post=None, h=CAM_H, dz=0.0) -> tuple:
@@ -1049,46 +1232,101 @@ def add_cameras(sc, L=None, trays="ABCDEF") -> list:
 
 
 def bay_parts() -> dict:
-    """The bar across the bay and the printed saddle clamp the bay unit's yoke is bolted to, world frame."""
-    b = BAY_CAM
-    x0, x1 = -V.OPEN_W / 2, V.OPEN_W / 2
-    bar = box(x0, b["y"] - 10, b["bar_z"] - 10, x1, b["y"] + 10, b["bar_z"] + 10)
-    clamp = box(-24, b["y"] - 14, b["bar_z"] - 14, 24, b["y"] + 14, b["bar_z"] + 14).edges("|X").fillet(3.0)
-    clamp = clamp.cut(box(-25, b["y"] - 10.2, b["bar_z"] - 10.2, 25, b["y"] + 10.2, b["bar_z"] + 10.2))
-    return {"bay bar": (bar, "svc_alu"), "saddle clamp": (clamp, "svc_petg")}
+    """A bay unit's mount, in its pan-axis frame (the yoke's foot at the origin, the head looking along -y): the shelf
+    the yoke is bolted to, the 2020 drop behind it up to the bay's roof, a gusset, and the printed foot screwed to the
+    roof's underside."""
+    sh, dr = BAY_SHELF, BAY_DROP
+    drop = V.BAY_ROOF_Z - BAY_SHELF_Z                       # 137.5 mm, shelf top to the roof
+    shelf = box(-sh["w"] / 2, sh["y0"], -sh["t"], sh["w"] / 2, sh["y0"] + sh["d"], 0.0).edges("|Z").fillet(4.0)
+    e = RIG["post"] / 2
+    post = box(-e, dr["y"] - e, 0.0, e, dr["y"] + e, drop - dr["foot_t"])
+    for ang in (0, 90, 180, 270):                           # its four T-slots
+        slot = box(-3.0, e - 1.8, -1, 3.0, e + 1, drop + 1).rotate((0, 0, 0), (0, 0, 1), ang).translate((0, dr["y"], 0))
+        post = post.cut(slot)
+    f = dr["foot"] / 2
+    foot = box(-f, dr["y"] - f, drop - dr["foot_t"], f, dr["y"] + f, drop).edges("|Z").fillet(5.0)
+    foot = foot.union(box(-e - 4.5, dr["y"] - e - 4.5, drop - dr["foot_t"] - 30.0, e + 4.5, dr["y"] + e + 4.5,
+                          drop - dr["foot_t"]).cut(box(-e - 0.25, dr["y"] - e - 0.25, drop - 60.0, e + 0.25,
+                                                       dr["y"] + e + 0.25, drop)))
+    gusset = cq.Workplane("YZ").polyline([(dr["y"] - e, 0.0), (dr["y"] - e - 24.0, 0.0), (dr["y"] - e, 34.0)]).close() \
+        .extrude(2.5, both=True)
+    return {"2020 drop": (post, "svc_alu"), "shelf": (shelf.union(gusset), "svc_petg"), "roof foot": (foot, "svc_petg")}
 
 
-def bay_at(x: float = 0.0) -> np.ndarray:
-    """The bay unit's rig frame, world: placed so that its pan axis stands on the saddle clamp's top (no post, no
-    block); use with h = 0."""
-    return I._T((x, BAY_CAM["y"] - PAN_AXIS[1], BAY_CAM["bar_z"] + 14.0 - PAN_AXIS[2]))
+def bay_mount(x: float = 0.0, unit: str = "back") -> np.ndarray:
+    """A bay unit's mount frame, world: its pan axis on the shelf's top, turned by its yaw (x shifts it to a Shuttle)."""
+    u = BAY_UNITS[unit]
+    return I._T((x + u["x"], u["y"], BAY_SHELF_Z)) @ I._R((0, 0, 1), u["yaw"])
 
 
-def add_bay_camera(sc, x=0.0) -> str:
-    """The overhead unit at the bay: its yoke on a saddle clamp on a 2020 bar across the back of the bay, over Kardex's
-    product envelope and under the tray stored over the opening; the head looks down and forward over the presented
-    tray. Returns the head's group."""
-    b = BAY_CAM
-    add_meshes(sc, "baycam", meshes_of("baybar", bay_parts, 0.5), "baycam")
-    sc.gmat["baycam"] = np.eye(4)
-    sc.gmat["baycamrig"] = bay_at(x)
-    for k in ("pan", "head"):
-        add_meshes(sc, f"baycamrig{k}", meshes_of(f"rig_{k}", lambda k=k: rig_pieces()[k], 0.3), f"baycamrig{k}")
-    sc.gmat["baycamrigpan"] = I._R((0, 0, 1), 0.0, PAN_AXIS)
-    sc.parent["baycamrigpan"] = "baycamrig"
-    sc.gmat["baycamrighead"] = I._R((1, 0, 0), b["tilt"], TILT_AXIS)
-    sc.parent["baycamrighead"] = "baycamrigpan"
-    return "baycamrighead"
+def bay_at(x: float = 0.0, unit: str = "back") -> np.ndarray:
+    """A bay unit's rig frame, world: placed so that its pan axis stands on the shelf's top (no post, no block); use
+    with h = 0."""
+    return bay_mount(x, unit) @ I._T((-PAN_AXIS[0], -PAN_AXIS[1], -PAN_AXIS[2]))
+
+
+def bay_groups(unit: str = "back", tag: str = "") -> dict:
+    """The scene groups of a bay unit: mount, rig, pan and head (round 12's names for the back unit of Shuttle 1)."""
+    p = "baycam" if unit == "back" else "baycamf"
+    return dict(mount=f"{p}{tag}", rig=f"{p}rig{tag}", pan=f"{p}rig{tag}pan", head=f"{p}rig{tag}head")
+
+
+def add_bay_camera(sc, x=0.0, tag: str = "") -> str:
+    """The bay's two overhead units (BAY_UNITS), each hung from the bay's roof on its drop and shelf, the head looking
+    down over the presented tray. x moves them to another Shuttle's bay, tag names their groups ('2' for Shuttle 2).
+    Returns the back unit's head group."""
+    for unit, u in BAY_UNITS.items():
+        g = bay_groups(unit, tag)
+        add_meshes(sc, g["mount"], meshes_of("baymount", bay_parts, 0.5), g["mount"])
+        sc.gmat[g["mount"]] = bay_mount(x, unit)
+        sc.gmat[g["rig"]] = bay_at(x, unit)
+        for k in ("pan", "head"):
+            add_meshes(sc, g[k], meshes_of(f"rig_{k}", lambda k=k: rig_pieces()[k], 0.3), g[k])
+        sc.gmat[g["pan"]] = I._R((0, 0, 1), 0.0, PAN_AXIS)
+        sc.parent[g["pan"]] = g["rig"]
+        sc.gmat[g["head"]] = I._R((1, 0, 0), u["tilt"], TILT_AXIS)
+        sc.parent[g["head"]] = g["pan"]
+    return bay_groups("back", tag)["head"]
+
+
+DOCK_VAC: dict = {}           # pos -> whether add_docks gave its dock the vacuum plug
+
+
+def tray_in(pos: str):
+    """The tray stored in slot `pos` (setup_lab.TRAYS, else HOME), None at the bay ('open': any tray, so its dock always
+    has the vacuum plug), '' for a slot no tray uses."""
+    if pos == "open":
+        return None
+    for k, slot in HOME.items():
+        if slot == pos:
+            return k
+    try:
+        import setup_lab
+        for k, (slot, _) in setup_lab.TRAYS.items():
+            if slot == pos:
+                return k
+    except Exception:                                 # noqa: BLE001  (a dock still gets drawn)
+        pass
+    return ""
 
 
 def add_docks(sc, positions) -> dict:
     """A dock at each storage slot or bay position: {pos: head group}. The head slides +x by STROKE (set_dock)."""
     from scene import T
-    fixed = meshes_of("dock_fixed", lambda: dock_parts(head=False), 0.5)
-    head = meshes_of("dock_head", lambda: dock_parts(head=True), 0.3)
+    # round 14 (the vacuum line, coupling.VAC_TRAYS): the bay's dock always carries the vacuum plug, a slot's dock only
+    # if its tray uses vacuum (dock_parts(tray=None) is the bay's, with it)
+    variants = {}
+    for vac in (True, False):
+        tr = None if vac else ""
+        variants[vac] = (meshes_of(f"dock_fixed_{int(vac)}", lambda tr=tr: dock_parts(head=False, tray=tr), 0.5),
+                         meshes_of(f"dock_head_{int(vac)}", lambda tr=tr: dock_parts(head=True, tray=tr), 0.3))
+    drive = {k: meshes_of(f"dock_{k}", lambda k=k: dock_crank_parts()[k], 0.3) for k in ("crank", "rod")}
     out = {}
     for pos in positions:
         yc, zs = V.SLOTS[pos]
+        vac = CP.has_vacuum(tray_in(pos))
+        fixed, head = variants[vac]
+        DOCK_VAC[pos] = vac
         g, gh = f"dock_{pos}", f"dockhead_{pos}"
         add_meshes(sc, g, fixed, g)
         add_meshes(sc, gh, head, gh)
@@ -1096,8 +1334,22 @@ def add_docks(sc, positions) -> dict:
         sc.parent[gh] = g
         sc.gmat[gh] = np.eye(4)
         out[pos] = gh
-        add_meshes(sc, f"sw_{pos}", meshes_of("switches", switch_parts, 0.3), g)
+        for k, by in drive.items():               # the slider-crank: its crank and rod move with the head (set_dock)
+            gk = f"dock{k}_{pos}"
+            add_meshes(sc, gk, by, gk)
+            sc.parent[gk] = g
+            sc.gmat[gk] = np.eye(4)
+        r, gg, b, _, _ = MATERIALS["cpl_chain"]
+        sc.add(f"dockchain_{pos}", CP.chain_mesh(0.0), (r, gg, b), g, specular=0.2)
+        if exh_dock(pos):                           # the safety batch: #461's duct dock beside the CombiTac's
+            add_meshes(sc, f"dockexhf_{pos}", meshes_of("exh_fixed", exh_fixed_parts, 0.4), g)
+            gx = f"dockexh_{pos}"
+            add_meshes(sc, gx, meshes_of("exh_nose", exh_nose_parts, 0.3), gx)
+            sc.parent[gx] = g
+            sc.gmat[gx] = np.eye(4)
         for key, *_ in MEDIA:
+            if key == "vac" and not vac:
+                continue
             sc.add(f"swlight_{pos}_{key}", switch_light_mesh(key), SWITCH_C[True], g, ambient=0.7, specular=0.2)
     riser = meshes_of("riser", riser_parts, 2.0)
     for yc, name in ((V.Y_FRONT, "front"), (V.Y_REAR, "rear")):
@@ -1106,70 +1358,100 @@ def add_docks(sc, positions) -> dict:
     return out
 
 
+_CHAIN_MESH: dict = {}
+
+
 def set_dock(sc, pos, u):
-    """u = 0 engaged, 1 pulled back."""
+    """u = 0 engaged, 1 pulled back: the head, the crank and its rod, and the energy chain's links."""
     from scene import T
-    sc.gmat[f"dockhead_{pos}"] = T((STROKE * u, 0, 0))
+    s = STROKE * min(max(u, 0.0), 1.0)
+    sc.gmat[f"dockhead_{pos}"] = T((s, 0, 0))
+    if f"dockexh_{pos}" in sc.gmat:                 # the exhaust nose: its 30 mm in the first half of the head's move
+        sc.gmat[f"dockexh_{pos}"] = T((CP.EXH["stroke"] * min(max(2.0 * u, 0.0), 1.0), 0, 0))
+    for k, m in crank_pose(s).items():
+        if f"dock{k}_{pos}" in sc.gmat:
+            sc.gmat[f"dock{k}_{pos}"] = m
+    if f"dockchain_{pos}" in sc.actors:
+        key = round(s, 1)
+        if key not in _CHAIN_MESH:
+            _CHAIN_MESH[key] = CP.chain_mesh(s)
+        sc.set_mesh(f"dockchain_{pos}", _CHAIN_MESH[key])
+
+
+BAY_TRAY_VAC = False          # round 14: whether the tray at the bay uses vacuum; the clips here present A or B (no: A)
 
 
 def set_switches(sc, pos, on):
-    """The dock's valves, contactor and link light at `pos`: on = True / False for all, or {medium: bool}."""
+    """The dock's valves, contactor and link light at `pos`: on = True / False for all, or {medium: bool}. The vacuum
+    line's isolation valve opens only where the docked tray uses vacuum (coupling.VAC_TRAYS; at the bay, BAY_TRAY_VAC)."""
     for key, *_ in MEDIA:
+        n = f"swlight_{pos}_{key}"
+        if n not in sc.actors:
+            continue
         v = on.get(key, False) if isinstance(on, dict) else bool(on)
-        sc.color[f"swlight_{pos}_{key}"] = SWITCH_C[v]
+        if key == "vac":
+            v = v and (BAY_TRAY_VAC if pos == "open" else CP.has_vacuum(tray_in(pos)))
+        sc.color[n] = SWITCH_C[v]
 
 
 UPS_LED = {"mains": (0.15, 0.80, 0.30), "battery": (1.0, 0.62, 0.10)}     # charging on mains / carrying the tray
+UPS_LED_OFF = (0.06, 0.06, 0.07)
 
 
-def ups_label_mesh():
-    """'UPS' in white on the tray UPS's top and on its side facing the front of the tray, tray frame (PR #318: "I
-    didn't see anywhere that showed UPS-s")."""
-    import pyvista as pv
-    x, y = UPS_AT
-    u = UPS
-    t = pv.Text3D("UPS", depth=0.1)
-    k = 1.0 / (t.bounds[3] - t.bounds[2])
-
-    def place(h, turn, at):
-        m = t.scale(h * k, inplace=False)
-        if turn:
-            m = m.rotate_x(90, inplace=False)
-        return m.translate(at, inplace=False)
-    top = place(56.0, False, (x - 60, y, V.T_FLOOR + u["h"] + 1.5))
-    side = place(120.0, True, (x, y - u["w"] / 2 - 1.5, V.T_FLOOR + u["h"] * 0.62))
-    return top.merge(side).triangulate()
+def ups_label_mesh(k: str):
+    """Tray k's UPS's own markings, tray frame (ups.marking_meshes): the maker's name on its front and an asset label
+    on its side facing the front of the tray. Round 7 to 11 put a big white 'UPS' on a grey box (PR #318: "I didn't
+    see anywhere that showed UPS-s"); the clips now point at each unit with a leader label instead."""
+    import ups
+    return ups.marking_mesh(k)
 
 
-def ups_led_mesh():
-    """The UPS's status strip, on its top and on its front-facing side (tray frame): green on mains, amber on battery."""
-    x, y = UPS_AT
-    u = UPS
-    a = box(x - 170, y - u["w"] / 2 - 2.5, V.T_FLOOR + u["h"] * 0.32, x + 170, y - u["w"] / 2, V.T_FLOOR + u["h"] * 0.32
-            + 26)
-    b = box(x + 60, y - 26, V.T_FLOOR + u["h"], x + 200, y + 26, V.T_FLOOR + u["h"] + 2.5)
-    return a.union(b)
+def add_ups_meshes(sc, tray: str, group: str, prefix: str | None = None) -> list:
+    """Tray k's UPS, its markings and its two status LEDs into group `group` (actors '<prefix>/<material>'; the LEDs
+    'ups led <tray> mains' and '... battery', lit by set_ups). Returns the actor names."""
+    prefix = prefix or f"ups_{tray}"
+    key = f"ups_{ups_model(tray)}_{tray}"
+    by_mat = meshes_of(key, lambda: ups_parts(tray), 0.6)
+    names = add_meshes(sc, prefix, {m: v for m, v in by_mat.items() if m not in ("ups_green", "ups_amber")}, group)
+    for state, mat in (("mains", "ups_green"), ("battery", "ups_amber")):
+        if mat in by_mat:
+            n = f"ups led {tray} {state}"
+            sc.add(n, by_mat[mat], UPS_LED[state] if state == "mains" else UPS_LED_OFF, group, ambient=0.75,
+                   specular=0.1)
+            names.append(n)
+    lk = f"upsmark_{tray}"
+    if lk not in _MESH_CACHE:
+        _MESH_CACHE[lk] = ups_label_mesh(tray)
+    for i, (mesh, rgb) in enumerate(_MESH_CACHE[lk]):
+        if mesh.n_points:
+            sc.add(f"ups label {tray} {i}", mesh, rgb, group, ambient=0.55, specular=0.1)
+            names.append(f"ups label {tray} {i}")
+    return names
 
 
 def add_tray_services(sc, tray: str, ups=True) -> list:
-    """The tray's plate, its lines (coloured when live) and its UPS with its label and status strip, riding with group
-    tray_<k>."""
-    add_meshes(sc, f"plate_{tray}", meshes_of("plate", plate_parts, 0.4), f"tray_{tray}")
-    names = add_meshes(sc, f"lines_{tray}", meshes_of("lines", tray_lines, 0.5), f"tray_{tray}")
+    """The tray's plate, its lines (coloured when live) and its UPS with its markings and status LEDs, riding with
+    group tray_<k>."""
+    vac = int(CP.has_vacuum(tray))                     # round 14: the vacuum socket and line only on VAC_TRAYS
+    add_meshes(sc, f"plate_{tray}", meshes_of(f"plate_{vac}", lambda: plate_parts(tray), 0.4), f"tray_{tray}")
+    if EXH_ON:                                         # the safety batch: #461's exhaust port (blanked off EXH_TRAYS)
+        ex = int(tray in CP.EXH_TRAYS)
+        add_meshes(sc, f"exhport_{tray}", meshes_of(f"exh_port_{ex}", lambda: exh_port_parts(tray), 0.4),
+                   f"tray_{tray}")
+    names = add_meshes(sc, f"lines_{tray}", meshes_of(f"lines_{vac}", lambda: tray_lines(True, tray), 0.5),
+                       f"tray_{tray}")
     if ups:
-        add_meshes(sc, f"ups_{tray}", meshes_of("ups", ups_parts, 1.0), f"tray_{tray}")
-        if "upslabel" not in _MESH_CACHE:
-            import lab
-            _MESH_CACHE["upslabel"] = ups_label_mesh()
-            _MESH_CACHE["upsled"] = lab.to_mesh(_shape(ups_led_mesh()), 0.5)
-        sc.add(f"ups label {tray}", _MESH_CACHE["upslabel"], (0.97, 0.97, 0.95), f"tray_{tray}", ambient=0.6,
-               specular=0.1)
-        sc.add(f"ups led {tray}", _MESH_CACHE["upsled"], UPS_LED["mains"], f"tray_{tray}", ambient=0.75, specular=0.1)
+        add_ups_meshes(sc, tray, f"tray_{tray}")
+        import airgradient                               # round 14: the tray's AirGradient ONE, on its UPS
+        airgradient.add_to_tray(sc, tray)
     return names
 
 
 def set_ups(sc, tray: str, battery: bool):
-    sc.color[f"ups led {tray}"] = UPS_LED["battery" if battery else "mains"]
+    """Tray k's UPS's LEDs: green on mains (charging), amber on battery (carrying the tray)."""
+    if f"ups led {tray} mains" in sc.actors:
+        sc.color[f"ups led {tray} mains"] = UPS_LED_OFF if battery else UPS_LED["mains"]
+        sc.color[f"ups led {tray} battery"] = UPS_LED["battery"] if battery else UPS_LED_OFF
 
 
 class Flow:
@@ -1194,7 +1476,9 @@ class Flow:
         for pos in places:
             yc, zs = V.SLOTS[pos]
             for (key, _, mat, _), dy in zip(MEDIA, INSERT_DY):
-                pts = np.array(dp[key] + [(X_FACE - 8.0, PLATE_Y + dy, ZC)] + lp[key], float) + (0.0, yc, zs)
+                if key == "vac":                      # round 14: no beads on the vacuum line, which draws gas away
+                    continue
+                pts = np.array(dp[key] + lp[key], float) + (0.0, yc, zs)
                 cum = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
                 self.paths[(pos, key)] = (pts, cum)
                 name = f"flow_{pos}_{key}"
@@ -1206,7 +1490,7 @@ class Flow:
 
     def set(self, pos, f, keys=None):
         for key, *_ in MEDIA:
-            if keys is None or key in keys:
+            if (keys is None or key in keys) and (pos, key) in self.on:
                 self.on[(pos, key)] = float(f)
 
     def __call__(self, sc):
@@ -1254,6 +1538,27 @@ def make_lab(sc, data, robot=False):
     return SLab(sc, data, robot=robot)
 
 
+def tray_loads(lab7=True) -> dict:
+    """{tray: [(key, x, y, turn)]} for trays D-F. lab7 (round 10): what the set-up movie puts on them
+    (setup_lab.ITEMS after merge_r8: tray D without the OpenFlexure array and with the powder-prep station, tray F with
+    the MX400, the disc magazine and the quench tank); else line.TRAY_LOADS, round 7's. A key appears once per tray
+    (each makes the Rig prefix '<tray>_<key>:')."""
+    import line
+    if not lab7:
+        return {k: [(key, x, y, 0.0) for key, x, y in v] for k, v in line.TRAY_LOADS.items()}
+    import setup_lab
+    setup_lab.merge_r8()
+    out = {}
+    for k in line.TRAY_LOADS:
+        seen, lst = set(), []
+        for key, x, y, turn in setup_lab.ITEMS.get(k, []):
+            if key not in seen:
+                seen.add(key)
+                lst.append((key, x, y, turn))
+        out[k] = lst
+    return out
+
+
 def build_vlm(name, data, idata, title, docks=True, cams=True, mp4=True, robot=False, scene_cls=None, lab7=True):
     """The VLM with trays A-F and their equipment (as line.py has them, without the floor line), the docks, plates,
     UPSs and cameras; robot=True adds the MiR250 and UR10e at the opening. Returns (scene, lab, {tray: [line actor
@@ -1275,15 +1580,23 @@ def build_vlm(name, data, idata, title, docks=True, cams=True, mp4=True, robot=F
         vp = AP.VacPress(sc, "tray_B", AP.PRESS_AT, V.T_FLOOR)
         vp.st["guard"] = 0.0
         vp.apply()
-    for k, loads in line.TRAY_LOADS.items():
+    for k, loads in tray_loads(lab7).items():
         line.add_tray(sc, L, k)
-        for key, x, y in loads:
+        for key, x, y, turn in loads:
             if key not in idata:
                 continue
             inst, ents = idata[key]
-            x0, x1, y0, y1, z0, _ = inst.bbox()
-            at = T((x - (x0 + x1) / 2, y - (y0 + y1) / 2, V.T_FLOOR - z0))
-            tour.Rig(sc, inst, ents, f"{k}_{key}:", at=at, parent=f"tray_{k}")
+            if lab7:                                 # setup_lab's placement, its props hidden, as in the set-up movie
+                import setup_lab
+                rig = tour.Rig(sc, inst, ents, f"{k}_{key}:", at=setup_lab.placed(inst, x, y, turn),
+                               parent=f"tray_{k}")
+                for piece in [pc for pc in rig.names if pc in inst.props]:
+                    for nm in rig.names.pop(piece):
+                        sc.alpha[nm] = 0.0
+            else:
+                x0, x1, y0, y1, z0, _ = inst.bbox()
+                at = T((x - (x0 + x1) / 2, y - (y0 + y1) / 2, V.T_FLOOR - z0))
+                tour.Rig(sc, inst, ents, f"{k}_{key}:", at=at, parent=f"tray_{k}")
             L.eq_groups[k].append(f"{k}_{key}:body")
     live = {}
     if docks:
@@ -1295,6 +1608,17 @@ def build_vlm(name, data, idata, title, docks=True, cams=True, mp4=True, robot=F
         for k in HOME:
             add_tray_cameras(sc, k)
         add_bay_camera(sc)
+    # round 11 (audit-a's strict audit of the bay-camera clip): props.vial_rack is a solid block with its vials drawn 32
+    # mm inside it, so a vial lifted out of tray B's rack read as going through the rack; it gets its bores here, as
+    # the 8:00 clip does (animate.py, e0ce3a8: props.pocket_block, 1 mm round a vial, a lead-in at the mouth)
+    import props as PR
+    rack_g = L.eq_groups["B"][0] if L.eq_groups.get("B") else None
+    if rack_g is not None and f"{rack_g}/rack" in sc.actors:
+        _, rack_seats = PR.vial_rack()
+        w_rack = 6 * 34.0 + 16
+        sc.set_mesh(f"{rack_g}/rack", PR.pocket_block(-w_rack / 2, w_rack / 2, -26.0, 26.0,
+                                                      [(x, y, PR.VIAL_R + PR.POCKET_CLEAR) for x, y, _ in rack_seats],
+                                                      h=40.0, floor=rack_seats[0][2]))
     L.apply_state()
     return sc, L, live
 
@@ -1311,6 +1635,10 @@ CAM_S_R2 = [(1930, 930, 1480), (1240, 1320, 1150), (0, 0, 1)]
 CAM_S_MID = [(5200, -2900, 2500), (700, -200, 1100), (0, 0, 1)]
 CAM_S_BAY = [(1930, -1130, 1240), (1240, -740, 910), (0, 0, 1)]
 CAM_S_CAMS = [(1500, -3900, 1560), (-150, -1000, 1180), (0, 0, 1)]     # under the header, as the camera still
+# round 14: an operator's eyes at the opening, 0.26 m in front of its face, 1.5 m up, looking up under the header into
+# the bay (round 11-13's 0.9 m out and 1.6 m up looked at the header, which hides the bay's roof and the cameras' drops)
+CAM_S_EYE = (420.0, -1820.0, 1500.0)
+CAM_S_EYE_ANGLE = 62.0
 
 
 def movie_services(data, idata):
@@ -1322,7 +1650,7 @@ def movie_services(data, idata):
     L.skin(1.0)(1.0)
     L.on_ups = {}
     hide(sc, ("skin_R",))
-    load_w = sum(POWER[i][0] for i in TRAY_ITEMS[k]) + len(TRAY_CAMS[k]) * POWER["pi_unit"][0]
+    load_w = __import__("ups").tray_load(k)["backed_typical_w"]     # round 12: the backed branch (ups.py)
     for pos in HOME.values():
         set_dock(sc, pos, 0.0)
     set_dock(sc, "open", 1.0)
@@ -1336,21 +1664,22 @@ def movie_services(data, idata):
     dock_lbl = [(f"dock, slot {HOME[t]} (tray {t})", (1330, V.SLOTS[HOME[t]][0] + PLATE_Y, V.SLOTS[HOME[t]][1] + 160),
                  (0.86, 0.14 + 0.07 * i)) for i, t in enumerate(("E", "C", "B", "A", "D", "F"))]
     sc.step(f"1/{n}", "Every service a tray needs goes through one automatic coupling. The plate is on the tray's back "
-            "right corner; each slot a tray uses, and the bay, has a matching dock in its right-hand side wall, fed by "
-            "a riser in the side of the machine.", 3.6, None, hold=1.6, cam_to=CAM_S_WIDE,
+            "right corner; each slot a powered tray uses, and the bay, has a matching dock in its right-hand side "
+            "wall, fed by a riser in the side of the machine. Where a tray weighs powder or heats things, and in the "
+            "bay, a 2 in exhaust dock stands beside it (#480).", 4.2, None, hold=1.8, cam_to=CAM_S_WIDE,
             labels=dock_lbl + [("dock in the bay", (1330, V.Y_OPEN + PLATE_Y, V.Z_OPEN + 160), (0.86, 0.60)),
                                ("service risers", (RISER["x"], V.Y_REAR + PLATE_Y + RISER["dy"], 3200), (0.30, 0.16))])
     yc, zs = V.SLOTS[slot]
     wy, wz = yc + PLATE_Y, zs + ZC
-    media_lbl = [(f"{lab_}: {cpl}", (X_FACE + 2, wy + dy, wz + (14 if key in ("power", "data") else 0)),
-                  (0.03, 0.25 + 0.07 * i))
-                 for i, ((key, lab_, _, cpl), dy) in enumerate(zip(MEDIA, INSERT_DY))]
+    media_lbl = [(f"{lab_}: {cpl}", (X_FACE + 2, yc + FACE[key][0], zs + FACE[key][1]), (0.03, 0.25 + 0.07 * i))
+                 for i, (key, lab_, _, cpl) in enumerate(MEDIA)]
     cut = ("col_rear", "posts", "lift_rails", "lift")
-    sc.step(f"2/{n}", f"Tray {k} in its slot ({slot}). The dock holds the plate home: mains, Ethernet, compressed air, "
-            "nitrogen and chilled water are live. CombiTac's docking frame lets the pins take up 4 mm of misalignment.",
+    sc.step(f"2/{n}", f"Tray {k} in its slot ({slot}). The dock holds the coupling home: mains, Ethernet, compressed "
+            "air, nitrogen and chilled water are live through two Staubli CombiTac frames, whose align 4 pins take up "
+            "4 mm of misalignment.",
             3.4, lambda u: hide(sc, cut, 1.0 - u), hold=2.4, cam_to=CAM_S_R2,
             labels=media_lbl + [("guide pins", (X_FACE - 20, wy + PIN_DY, wz), (0.84, 0.30)),
-                                ("tray's UPS (Eaton 5PX 1500)", (UPS_AT[0], yc + UPS_AT[1], zs + UPS["h"]),
+                                (f"tray's UPS ({ups_name(k)})", (UPS_AT[0], yc + UPS_AT[1], zs + UPS["h"]),
                                  (0.84, 0.55))])
 
     def release(u):
@@ -1360,8 +1689,10 @@ def movie_services(data, idata):
         set_dock(sc, slot, max(0.0, (u - 0.35) / 0.65))
         L.apply_state()
     lines_(f"in {slot}, releasing", f"carrying the tray, about {load_w:.0f} W", "pulling back", "pulled back, waiting")
-    sc.step(f"3/{n}", "To let it go: the air, N2 and water supplies close and vent (the couplings must not part under "
-            f"pressure), the tray's UPS takes the load, and the dock pulls back {STROKE:.0f} mm, clear of the tray.", 2.8,
+    # round 15: the same order as the coupling's close-up (coupling.py, notes/coupling.md): contactor, then valves
+    sc.step(f"3/{n}", "To let it go: the contactor opens and the tray's UPS takes the load, the air, N2 and water "
+            "supplies close and vent (the couplings must not part under pressure), and the dock pulls back "
+            f"{STROKE:.0f} mm, clear of the tray.", 2.8,
             release, hold=1.2, labels=[("UPS takes over", (UPS_AT[0], yc + UPS_AT[1], zs + UPS["h"]), (0.84, 0.55)),
                                        (f"dock pulled back {STROKE:.0f} mm", (1290, wy, wz), (0.84, 0.30))])
     hide(sc, cut, 1.0)
@@ -1401,9 +1732,26 @@ def movie_services(data, idata):
     cam_lbl = [(f"stream camera on tray {k}", A.tray_world(k, head_point(*c, dz=40.0)),
                 (0.14 if c[0] < 0 else 0.86, 0.30)) for c in TRAY_CAMS[k]]
     sc.step(f"6/{n}", "The cameras: two Pi 5 units on tray A, standing in front of or beside their instruments and "
-            "looking back, so they keep the room out of the picture, and an overhead one at the back of the bay, above "
-            "Kardex's product envelope, looking down on the presented tray.", 3.2, None, hold=2.6, cam_to=CAM_S_CAMS,
-            still=True, labels=cam_lbl + [("overhead camera at the bay", bay_cam_point(), (0.60, 0.13))])
+            "looking back, so they keep most of the room out of the picture.", 2.6, None, hold=1.4, cam_to=CAM_S_CAMS,
+            labels=cam_lbl)
+    # round 11 (Sterling, PR #318, 2026-11-13: "Can't see the overhead camera from the angle. Should change the view
+    # angle and temporarily make things opaque again"): round 10 labelled the bay unit at the top edge of this view,
+    # through the see-through cladding, where it was all but invisible. Now it gets its own shot from an operator's eyes
+    # (movie_bay_camera's opening view), the cladding solid while it is shown, then see-through again.
+    va0 = sc.view_angle
+    # round 14 (PR #318, 2026-11-20): the bay has a roof, and two units hang from it, not one on a bar
+    tb, tf = np.array(bay_cam_point("back")), np.array(bay_cam_point("front"))
+    cam_op = [tuple(CAM_S_EYE), tuple((tb + tf) / 2 + (0, 0, 10)), (0, 0, 1)]
+    lbl_op = [("back unit: a Pi 5, HQ Camera (16 mm lens) and\nCamera Module 3 Wide on a pan-tilt head",
+               tuple(tb), (0.96, 0.15)),
+              ("front unit, behind the header, looking back", tuple(tf), (0.40, 0.08)),
+              ("both hung from the bay's roof", (-700.0, (tb[1] + tf[1]) / 2, V.BAY_ROOF_Z), (0.03, 0.50))]
+    cap_op = ("And two overhead ones, seen by an operator at the opening looking up (the cladding drawn solid): hung "
+              "from the bay's roof over Kardex's product envelope, one at the back looking forward and down, one "
+              "behind the header looking back at the instruments' fronts.")
+    sc.step(f"6/{n}", cap_op, 1.6, L.skin(0.0), hold=2.0, cam_to=cam_op, view_angle_to=CAM_S_EYE_ANGLE, labels=lbl_op,
+            still=True)
+    sc.step(f"6/{n}", cap_op, 0.8, L.skin(1.0), hold=0.4, view_angle_to=va0)
     return sc.save()
 
 
@@ -1431,7 +1779,8 @@ def still_cameras(data, idata, k="E"):
     top = max(v["top_over_floor_mm"] for kk, v in cl["tray_units"].items() if kk.startswith(k))
     sc.step("", f"Tray {k} at the opening: {len(TRAY_CAMS[k])} Pi 5 units, each on a 2020 post with a sliding block and "
             f"a pan-tilt head, aimed at an instrument's working face; the highest stands {top:.0f} mm over the tray "
-            f"floor. They stand in front of or beside their instruments and look back, away from the opening. The overhead "
+            f"floor. Most stand in front of or beside their instruments and look back, away from the opening; E1 stands "
+            f"behind the Mastersizer, out of the iMicro lid's swing (round 11). The overhead "
             f"unit sits on a bar at the back of the bay, {cl['bay_margin_mm']:.0f} mm over Kardex's product envelope and "
             f"{cl['bay_margin_to_F1_mm']:.0f} mm under the tray stored above the opening.", 0.1, None, hold=0.0, labels=lbl,
             still=True)
@@ -1460,7 +1809,8 @@ def ups_points() -> dict:
     out = {}
     for k, pos in HOME.items():
         yc, zs = V.SLOTS[pos]
-        out[k] = (UPS_AT[0], yc + UPS_AT[1], zs + V.T_FLOOR + UPS["h"])
+        x, y, z = ups_top(k)
+        out[k] = (x, yc + y, zs + z)
     return out
 
 
@@ -1480,8 +1830,9 @@ def movie_hookups(data, idata):
     set_dock(sc, "open", 1.0)
     set_switches(sc, "open", False)
     flow.set(slot, 1.0)
-    load_w = sum(POWER[i][0] for i in TRAY_ITEMS[k]) + len(TRAY_CAMS[k]) * POWER["pi_unit"][0]
-    ups_min = 44 * 300 / load_w                        # the retailer's 44 min at 300 W, scaled: a rough figure
+    import ups as U
+    load_w = U.tray_load(k)["backed_typical_w"]        # round 12: the backed branch only (ups.TRAY_LOADS)
+    ups_min = U.runtime_min(U.unit_of(k), load_w)      # from the maker's runtime table (ups.CATALOGUE)
     yc, zs = V.SLOTS[slot]
     by, bz = V.SLOTS["open"]
     fluids = ("air", "n2", "cws", "cwr")
@@ -1495,16 +1846,16 @@ def movie_hookups(data, idata):
         y0, z0 = V.SLOTS[pos]
         return (x, y0 + y, z0 + z)
 
-    zr = PLATE_Z0 + PLATE_H + 25 + 30
-    xv = DOCK_HX0 + 14
+    vp = CP.valve_points()
     gauges(f"in {slot}, docked: on mains", "charging from the dock's mains", "engaged, all six live", "pulled back")
     L.apply_state()
     n = 6
     ups_lbl = [(f"UPS, tray {t} ({HOME[t]})", p, (0.08 if i < 3 else 0.92, 0.30 + 0.08 * (i % 3)))
                for i, (t, p) in enumerate(sorted(ups_points().items(), key=lambda kv: -kv[1][2]))]
-    sc.step(f"1/{n}", "Every tray carries its own UPS, an Eaton 5PX 1500 standing at its back right (white 'UPS' on "
-            "top, a status strip: green on mains, amber on battery). In its slot, a tray is plugged into the machine "
-            "through one automatic coupling in the slot's right-hand side wall.", 3.6, None, hold=2.2,
+    sc.step(f"1/{n}", f"Every powered tray carries its own UPS, sized for what it must keep alive (tray {k}: "
+            f"{ups_name(k)}), standing at its back right; its front lights green on mains, amber on battery. In its "
+            "slot, a tray is plugged into the machine through one automatic coupling in the slot's right-hand side "
+            "wall.", 3.6, None, hold=2.2,
             cam_to=CAM_H_WIDE, labels=ups_lbl)
     # ---- 2: docked in storage
     cut = ("col_rear", "posts", "lift_rails", "lift", "riser_rear")
@@ -1514,11 +1865,12 @@ def movie_hookups(data, idata):
         hide(sc, cut, 1.0 - u)
         ghost_prefix(sc, eq, 1.0 - 0.75 * u)
     lbl2 = [("UPS: charging from the mains", (UPS_AT[0] - 80, yc + UPS_AT[1], zs + V.T_FLOOR + UPS["h"]), (0.10, 0.20)),
-            ("valves on air, N2, water in and out: open", at_slot(xv + 13 * 3, VALVE_Y, zr + 25), (0.88, 0.16)),
-            ("mains contactor: closed", at_slot(xv, VALVE_Y, zr + 25), (0.88, 0.26)),
-            ("Ethernet: linked", at_slot(xv + 13, VALVE_Y, zr + 25), (0.88, 0.34)),
+            ("valves on air, N2, water in and out: open", at_slot(*vp["n2"]), (0.88, 0.16)),
+            ("mains contactor: closed", at_slot(*vp["power"]), (0.88, 0.26)),
+            ("Ethernet: linked", at_slot(*vp["data"]), (0.88, 0.34)),
             ("dock head pressed on the plate", at_slot(X_FACE + 10, PLATE_Y + 70, PLATE_Z0 + PLATE_H), (0.88, 0.52)),
-            ("lines on the tray: mains into the UPS,\nthe rest along the back rim", at_slot(1100, 400, 70), (0.10, 0.62))]
+            ("lines on the tray: mains into its distribution box,\nwhich feeds the UPS; the rest along the back rim",
+             at_slot(1100, 400, 70), (0.10, 0.62))]
     sc.step(f"2/{n}", f"Stored in {slot}, docked: the dock in the side wall holds the plate home. Mains, Ethernet, "
             "compressed air, nitrogen and chilled water in and out are all live (the slow markers show which way each goes), "
             "from the service riser through the coupling to the tray; the UPS charges. Tray A's instruments are drawn faint.",
@@ -1543,14 +1895,15 @@ def movie_hookups(data, idata):
         L.apply_state()
     gauges(f"in {slot}, letting go", f"takes the load: about {load_w:.0f} W", "shutting, venting, pulling back",
            "pulled back")
-    lbl3 = [("valves shut, lines vented", at_slot(xv + 13 * 3, VALVE_Y, zr + 25), (0.88, 0.16)),
-            ("contactor open: mains off", at_slot(xv, VALVE_Y, zr + 25), (0.88, 0.26)),
+    lbl3 = [("valves shut, lines vented", at_slot(*vp["n2"]), (0.88, 0.16)),
+            ("contactor open: mains off", at_slot(*vp["power"]), (0.88, 0.26)),
             ("UPS: on battery", (UPS_AT[0] - 80, yc + UPS_AT[1], zs + V.T_FLOOR + UPS["h"]), (0.10, 0.20)),
             (f"dock pulls back {STROKE:.0f} mm", at_slot(X_FACE + 40, PLATE_Y + 70, PLATE_Z0 + PLATE_H),
              (0.88, 0.52))]
-    sc.step(f"3/{n}", "Before the tray may move: the air, N2 and water valves shut and their lines vent (Staubli: the "
-            "couplings must not part under pressure); the contactor opens, so the UPS takes the load; then the dock "
-            f"pulls back {STROKE:.0f} mm, its pins 22 mm clear of the tray.", 4.6, release, hold=1.6, labels=lbl3,
+    sc.step(f"3/{n}", "Before the tray may move: the contactor opens, so the UPS takes the load; the air, N2 and water "
+            "valves shut and their lines vent (Staubli: the couplings must not part under pressure); then the dock "
+            f"pulls back {STROKE:.0f} mm, its pins {CP.clear_mm()['gap_to_tray_side_pulled_back_mm']:.0f} mm clear of "
+            "the tray.", 4.6, release, hold=1.6, labels=lbl3,
             live=True)
 
     # ---- 4: in transit on the UPS
@@ -1573,7 +1926,7 @@ def movie_hookups(data, idata):
     gauges("in transit, unplugged", f"on battery, about {load_w:.0f} W (roughly {ups_min:.0f} min of it)",
            "pulled back", "pulled back, waiting")
     cap = (f"In transit, about 6 s from {slot} to the opening: no coupling, the UPS carries the instruments, the "
-           "cameras and the tray's switch. The tray's lamp and the UPS's strip are amber.")
+           "cameras and the tray's switch. The tray's lamp and the UPS's battery light are amber.")
     lbl4 = [(f"tray {k}: on its UPS", tag, (0.16, 0.22))]
     sc.step(f"4/{n}", cap, max(0.6, abs(L.lift_z - zs) / 1333), moving(first), hold=0.1, cam_to=CAM_H_MID,
             labels=lbl4)
@@ -1606,10 +1959,10 @@ def movie_hookups(data, idata):
         L.apply_state()
     gauges("at the opening, docking", f"on battery, about {load_w:.0f} W", "pulled back, empty slot", "pushing in")
     lbl5 = [("bay dock: pins first", at_slot(X_FACE + 10, PLATE_Y + PIN_DY, ZC, "open"), (0.88, 0.50)),
-            ("contactor closes: back on mains", at_slot(xv, VALVE_Y, zr + 25, "open"), (0.88, 0.22)),
-            ("valves open: air, N2, water", at_slot(xv + 13 * 3, VALVE_Y, zr + 25, "open"), (0.88, 0.32)),
+            ("contactor closes: back on mains", at_slot(*vp["power"], "open"), (0.88, 0.22)),
+            ("valves open: air, N2, water", at_slot(*vp["n2"], "open"), (0.88, 0.32)),
             ("UPS: recharging", (UPS_AT[0] - 80, by + UPS_AT[1], bz + V.T_FLOOR + UPS["h"]), (0.10, 0.24))]
-    sc.step(f"5/{n}", "At the opening the bay's identical dock pushes in: the guide pins find the plate's bushings, "
+    sc.step(f"5/{n}", "At the opening the bay's matching dock pushes in: the guide pins find the plate's bushings, "
             "the contacts and couplings mate, the contactor closes (the UPS recharges) and only then the valves open: "
             "the supplies fill the tray's lines again.", 5.0, engage, hold=2.4, cam_to=CAM_H_BAY, labels=lbl5,
             live=True)
@@ -1619,7 +1972,9 @@ def movie_hookups(data, idata):
     lbl6 = [("tray A's UPS", A.tray_world(k, (UPS_AT[0] - 80, UPS_AT[1], V.T_FLOOR + UPS["h"])), (0.86, 0.20)),
             ("bay dock", A.tray_world(k, (X_FACE + 40, PLATE_Y, PLATE_Z0 + PLATE_H)), (0.86, 0.36))]
     sc.step(f"6/{n}", "Docked at the opening, as in its slot: on mains, with air, N2 and water. Where the tray is "
-            "stored and where it is worked on, the same coupling; only the seconds between run on the tray's UPS.",
+            "stored and where it is worked on, the same coupling; only the seconds between run on the tray's UPS. "
+            "Beside it the bay's 2 in exhaust nose (#480) docks too; tray A's port is blanked, so its dampers stay "
+            "shut.",
             3.0, lambda u: None, hold=2.6, cam_to=CAM_H_END, labels=lbl6, still=True, live=True)
     return sc.save()
 
@@ -1690,12 +2045,15 @@ def _cam_scene_cls():
 
 
 def movie_bay_camera(data, idata):
+    """The bay's two overhead units, hung from its roof (round 14; rounds 7-13: one unit on a 2020 bar), seen from
+    where an operator stands, then what each one's Wide sees while the arm works on the presented tray. Round 12
+    showed one unit's Wide and then its HQ (Sterling, PR #318, 2026-11-20, at 6:42: "it's not worth showing both the
+    wide and the HQ"): now one picture per unit, the Wide's."""
     import animate as A
     import reach
     from scene import SIZE, T
-    sc, L, live = build_vlm("bay_camera", data, idata, "Vertical cloud lab: the overhead camera at the bay",
+    sc, L, live = build_vlm("bay_camera", data, idata, "Vertical cloud lab: the cameras over the bay",
                             robot=True, scene_cls=_cam_scene_cls())
-    L.skin(1.0)(1.0)
     k = "B"                                           # the doser's tray: the arm's busiest
     L.tray[k] = [V.Y_OPEN, V.Z_OPEN]
     L.where[k] = "open"
@@ -1703,113 +2061,140 @@ def movie_bay_camera(data, idata):
     set_dock(sc, "open", 0.0)
     set_dock(sc, HOME[k], 1.0)
     L.svc_lines = [(f"Tray {k}", "at the opening, docked"), ("Arm", "UR10e on a MiR250")]
+    L.skin(0.0)(1.0)                                  # the cladding solid while the operator looks up (round 11)
     L.apply_state()
     sc.cam = [(2500, -6600, 2500), (0, -900, 1350), (0, 0, 1)]
     rb = L.robot
-    b = BAY_CAM
-    opt = camera_optics(bay_at(), 0.0, 0.0, 0.0, b["tilt"])
     fov = camera_fov()
     zf = V.Z_OPEN + V.T_FLOOR
-    M = mats()
+    opt = {u: camera_optics(bay_at(0.0, u), 0.0, 0.0, 0.0, BAY_UNITS[u]["tilt"]) for u in BAY_UNITS}
+    view = {u: bay_view(unit=u)["wide"] for u in BAY_UNITS}
     fr = {}
-    for key, col in (("wide", (0.20, 0.45, 0.85)), ("hq", (0.95, 0.55, 0.10))):
-        c, f, r, u = opt[key]
-        half = (51.0, 33.5) if key == "wide" else (fov["hq_16mm"]["across"] / 2, fov["hq_16mm"]["up_down"] / 2)
-        sides, edges, P = frustum_meshes(c, f, r, u, half, zf)
-        sc.add(f"frustum {key}", sides, col, "frusta", opacity=0.16 if key == "wide" else 0.30, specular=0.0,
-               ambient=0.6)
-        sc.add(f"frustum {key} edges", edges, col, "frusta", ambient=0.6, specular=0.0)
-        fr[key] = P
+    for u, col in (("back", (0.20, 0.45, 0.85)), ("front", (0.95, 0.55, 0.10))):
+        c, f, r, uu = opt[u]["wide"]
+        sides, edges, P = frustum_meshes(c, f, r, uu, FOV_HALF["wide"], zf)
+        sc.add(f"frustum {u}", sides, col, "frusta", opacity=0.16, specular=0.0, ambient=0.6)
+        sc.add(f"frustum {u} edges", edges, col, "frusta", ambient=0.6, specular=0.0)
+        fr[u] = P
     hide(sc, ("frusta",), 0.0)
-    rig = ("baycamrig", "baycamrigsl", "baycamrigpan", "baycamrighead")
-    # the arm's work: from parked, over the vial rack, down to the vial, up, over to the doser's cup and in
+    # round 11 (audit-a): the pictures' pyramids are overlays, not solids; the collision checks skip them, as liquids
+    sc.fluids = set(getattr(sc, "fluids", ())) | {nm for nm in sc.actors if sc.group_of[nm] == "frusta"}
+    rigs = {u: tuple(bay_groups(u).values()) for u in BAY_UNITS}
+    # the arm's work (round 10, the multi-doser v5): from parked, over the vial rack, down to the vial, take it, up,
+    # over the vessel shuttle's fork outside the doser's -y panel, down, set the vial on it upright, up and away (as
+    # animate.workflow's step 2)
     seeds = [np.radians(q) for q in ((-90, -100, 120, -110, -90, 0), (-90, -60, 90, -120, -90, 0),
                                      (-60, -80, 100, -110, -90, 0), (-120, -80, 100, -110, -90, 0))]
     seats = reach.seats()
-    rack, cup = seats["vial rack (tray B)"], seats["multi-doser cup (tray B)"]
-    poses = [T((0, 0, 140)) @ rack, rack, T((0, 0, 140)) @ rack, T((0, -140, 60)) @ cup, cup, T((0, -140, 60)) @ cup,
-             T((0, 0, 140)) @ rack]
+    rack, cup = seats["vial rack (tray B)"], seats["multi-doser shuttle fork (tray B)"]
+    # round 14: the vial comes 30 mm straight up out of its seat first (round 13's audit: the joint move from the
+    # seat to 140 mm over it took the vial 3 mm into the rack for two frames)
+    poses = [T((0, 0, 140)) @ rack, rack, T((0, 0, 30)) @ rack, T((0, 0, 140)) @ rack, T((0, 0, 130)) @ cup, cup,
+             T((0, 0, 130)) @ cup, T((0, 0, 140)) @ rack]
     qs = [rb.q.copy()]
     for Tw in poses:
         sol = reach.solve("ur10e", Tw, [qs[-1]] + seeds)
-        if sol is not None:
-            qs.append(np.asarray(sol[0], float))
+        if sol is None:
+            raise RuntimeError(f"baycam: no IK for a pose at {np.round(Tw[:3, 3])}")
+        qs.append(np.asarray(sol[0], float))
 
     def arm(i0, i1):
         """The arm along the joint waypoints qs[i0..i1], over the step."""
         path = qs[i0:i1 + 1]
 
         def up(u):
-            s = u * (len(path) - 1)
-            j = min(int(s), len(path) - 2)
-            rb.set(path[j] + (path[j + 1] - path[j]) * (s - j))
+            s_ = u * (len(path) - 1)
+            j = min(int(s_), len(path) - 2)
+            rb.set(path[j] + (path[j + 1] - path[j]) * (s_ - j))
         return up if len(path) > 1 else (lambda u: None)
     n = 4
-    eye = np.array([420.0, -2450.0, 1600.0])           # an operator's eyes, 1.6 m up, 0.9 m in front of the VLM's face
-    target = np.array(bay_cam_point())
-    cam_op = [tuple(eye), tuple(target + (0, 0, -60)), (0, 0, 1)]
-    lbl1 = [("overhead camera: Pi 5, HQ Camera with a 16 mm lens,\nCamera Module 3 Wide, on a pan-tilt head",
-             target, (0.62, 0.12)),
-            ("on a 2020 bar across the back of the bay", (-700.0, b["y"], b["bar_z"]), (0.20, 0.26))]
-    sc.step(f"1/{n}", "From where an operator stands, 0.9 m in front of the opening, eyes at 1.6 m: the bay's overhead "
-            "camera, up under the header at the back of the bay, looking down over the presented tray (here tray B, "
-            "the doser's).", 4.0, None, hold=2.6, cam_to=cam_op, view_angle_to=50.0, labels=lbl1)
+    eye = np.array(CAM_S_EYE)                         # an operator's eyes at the opening (CAM_S_EYE)
+    back, front = np.array(bay_cam_point("back")), np.array(bay_cam_point("front"))
+    cam_op = [tuple(eye), tuple((back + front) / 2 + (0, 0, 10)), (0, 0, 1)]
+    roof_pt = (-700.0, (BAY_UNITS["back"]["y"] + BAY_UNITS["front"]["y"]) / 2, V.BAY_ROOF_Z)
+    lbl1 = [("back unit: ceiling, middle back,\nlooking forward over the tray", tuple(back), (0.66, 0.16)),
+            ("front unit: ceiling, middle front,\nlooking back at the instruments' fronts", tuple(front), (0.34, 0.10)),
+            ("the bay's roof", roof_pt, (0.14, 0.30))]
+    sc.step(f"1/{n}", "From an operator's eyes at the opening, looking up under the header: the bay has a roof, "
+            "and two stream cameras hang from it on short drops, one at the back looking forward, one behind the "
+            "header looking back. Each is a Pi 5 with an HQ Camera and a Camera Module 3 Wide on a pan-tilt head.",
+            4.2, None, hold=2.8, cam_to=cam_op, view_angle_to=CAM_S_EYE_ANGLE, labels=lbl1)
 
     def show_fr(u):
+        L.skin(1.0)(u)
         hide(sc, ("frusta",), u)
         arm(0, 1)(u)
-    lbl2 = [(f"Wide: {fov['wide']['across']:.0f} x {fov['wide']['up_down']:.0f} deg", tuple(fr["wide"][2]),
-             (0.10, 0.60)),
-            (f"HQ, 16 mm lens: {fov['hq_16mm']['across']:.1f} x {fov['hq_16mm']['up_down']:.1f} deg",
-             tuple((fr["hq"][1] + fr["hq"][2]) / 2), (0.86, 0.66))]
-    sc.step(f"2/{n}", f"What it covers: the Camera Module 3 Wide (blue) sees {fov['wide']['across']:.0f} x "
-            f"{fov['wide']['up_down']:.0f} degrees, the whole tray; the HQ Camera with the 16 mm lens (orange) "
-            f"{fov['hq_16mm']['across']:.1f} x {fov['hq_16mm']['up_down']:.1f} degrees, a patch about a tenth of it, "
-            "for detail.", 3.0, show_fr, hold=2.6, labels=lbl2)
-    # ---- through its own lenses
-    c, f, r, u = opt["wide"]
+    lbl2 = [(f"back unit's Wide: {view['back']['share_of_tray'] * 100:.0f} % of the tray", tuple(fr["back"][3]),
+             (0.12, 0.62)),
+            (f"front unit's Wide: {view['front']['share_of_tray'] * 100:.0f} % of the tray", tuple(fr["front"][1]),
+             (0.84, 0.30))]
+    sc.step(f"2/{n}", f"What each Wide covers, {fov['wide']['across']:.0f} x {fov['wide']['up_down']:.0f} degrees: the "
+            f"back one (blue) {view['back']['share_of_tray'] * 100:.0f} % of the tray's floor and the arm coming in, "
+            f"the front one (orange) {view['front']['share_of_tray'] * 100:.0f} %, the instruments' fronts where the "
+            "arm works. The top of the back one's picture looks out into the room, so its stream gets a privacy mask "
+            "there; the front one sees none of it.", 3.4, show_fr, hold=2.8,
+            cam_to=[(3300, -4300, 3200), (0, -1000, 1150), (0, 0, 1)], view_angle_to=34.0, labels=lbl2)
     va_wide = 2 * math.degrees(math.atan(math.tan(math.radians(51.0)) * SIZE[1] / SIZE[0]))
-    cam_wide = [tuple(c), tuple(c + f * 1000.0), tuple(u)]
+    mask = (1.0 - math.tan(math.radians(33.5)) / math.tan(math.radians(va_wide / 2))) / 2
 
-    def into_wide(s):
-        hide(sc, ("frusta",), 1.0 - min(1.0, 2 * s))
-        hide(sc, rig, 1.0 - min(1.0, max(0.0, (s - 0.6) / 0.3)))
-        sc.mask_y = (1.0 - math.tan(math.radians(33.5)) / math.tan(math.radians(va_wide / 2))) / 2 * \
-            max(0.0, (s - 0.85) / 0.15)
-    sc.step(f"3/{n}", "Into the camera.", 2.2, into_wide, hold=0.0, cam_to=cam_wide, view_angle_to=va_wide)
-    L.svc_lines = [("Camera", "Camera Module 3 Wide"), ("Picture", "102 x 67 deg, 16:9"), ("Arm", "to the vial rack")]
-    L.gauges()
-    capw = ("What the Wide sees: the whole presented tray and the arm working on it. Rendered from the camera's own "
-            "position and aim, 102 degrees across (Raspberry Pi's figures: 102 x 67, 120 diagonal).")
-    sc.step(f"3/{n}", capw, 3.4, arm(1, 3), hold=0.2)
-    L.svc_lines[2] = ("Arm", "to the doser's cup")
-    L.gauges()
-    sc.step(f"3/{n}", capw, 3.4, arm(3, 5), hold=0.6, still=True)
-    # the head turns on its pan and tilt joints to put the HQ on the doser's cup, where the gripper is
-    at = bay_at()
-    _, pan_c, tilt_c = rig_pose(float(at[0, 3]), float(at[1, 3]), tuple(cup[:3, 3]), h=0.0, z0=float(at[2, 3]), post=0.0)
-    c, f, r, u = camera_optics(at, 0.0, 0.0, pan_c, tilt_c)["hq"]
-    hq = fov["hq_16mm"]
-    cam_hq = [tuple(c), tuple(c + f * 1000.0), tuple(u)]
-    va_hq = hq["up_down"]
-    mx = (1.0 - math.tan(math.radians(hq["across"] / 2)) /
-          (math.tan(math.radians(va_hq / 2)) * SIZE[0] / SIZE[1])) / 2
+    def into(u_name, frusta=True):
+        c, f, r, uu = opt[u_name]["wide"]
+        up_img = np.array((0.0, 0.0, 1.0)) - f * f[2]   # the picture's up: the world's up, as the Pi would turn it
+        up_img = up_img / np.linalg.norm(up_img)
+        cam = [tuple(c), tuple(c + f * 1000.0), tuple(up_img)]
 
-    def to_hq(s):
-        sc.mask_y = 0.0
-        sc.mask_x = mx * s
-        sc.gmat["baycamrigpan"] = I._R((0, 0, 1), pan_c * s, PAN_AXIS)
-        sc.gmat["baycamrighead"] = I._R((1, 0, 0), b["tilt"] + (tilt_c - b["tilt"]) * s, TILT_AXIS)
-    L.svc_lines = [("Camera", "HQ Camera, 16 mm lens"), ("Picture", f"{hq['across']:.1f} x {hq['up_down']:.1f} deg, "
-                                                                     "4:3"), ("Arm", "at the doser's cup")]
+        def go(s_):
+            if frusta:
+                hide(sc, ("frusta",), 1.0 - min(1.0, 2 * s_))
+            for nm in rigs[u_name]:
+                hide(sc, (nm,), 1.0 - min(1.0, max(0.0, (s_ - 0.6) / 0.3)))
+            sc.mask_y = mask * max(0.0, (s_ - 0.85) / 0.15)
+        return cam, go
+
+    def leave(u_name):
+        def go(s_):
+            sc.mask_y = mask * (1.0 - s_)
+            for nm in rigs[u_name]:
+                hide(sc, (nm,), s_)
+        return go
+    # ---- the back unit's Wide
+    cam_b, into_b = into("back")
+    sc.step(f"3/{n}", "Into the back unit's Wide.", 2.2, into_b, hold=0.0, cam_to=cam_b, view_angle_to=va_wide)
+    L.svc_lines = [("Camera", "back unit, Camera Module 3 Wide"), ("Picture", "102 x 67 deg, 16:9"),
+                   ("Arm", "to the vial rack")]
     L.gauges()
-    caph = (f"What the HQ Camera sees through the 16 mm lens, {hq['across']:.1f} x {hq['up_down']:.1f} degrees (its "
-            f"sensor is {hq['sensor_mm'][0]} x {hq['sensor_mm'][1]} mm: 2 atan(6.29 / 32) across), with the head "
-            f"turned {abs(pan_c):.0f} degrees and tilted {tilt_c:.0f} down onto the doser's cup: a 4:3 close-up of "
-            "the gripper at work.")
-    sc.step(f"4/{n}", caph, 1.4, to_hq, hold=0.2, cam_to=cam_hq, view_angle_to=va_hq)
-    sc.step(f"4/{n}", caph, 3.2, arm(5, 6), hold=0.4)
-    sc.step(f"4/{n}", caph, 3.0, arm(6, 7), hold=1.6)
+    capb = (f"What the back unit's Wide sees: nearly the whole presented tray from behind, "
+            f"{view['back']['share_of_tray'] * 100:.0f} % of its floor, and the arm reaching in. Rendered from the "
+            "camera's own position and aim, 102 degrees across (Raspberry Pi's figures: 102 x 67, 120 diagonal).")
+    sc.step(f"3/{n}", capb, 1.8, arm(1, 2), hold=0.1)
+    sc.step(f"3/{n}", capb, 0.5, rb.grip_to(A.GRIP_VIAL), hold=0.1)
+    rb.grasp("vial")
+    L.svc_lines[2] = ("Arm", "vial: rack to the doser's shuttle")
+    L.gauges()
+    sc.step(f"3/{n}", capb, 1.2, arm(2, 4), hold=0.0)
+    sc.step(f"3/{n}", capb, 2.0, arm(4, 5), hold=0.4, still=True)
+    # ---- the front unit's Wide
+    cam_f, into_f = into("front", frusta=False)
+
+    def swap(s_):
+        leave("back")(min(1.0, 2 * s_))
+        into_f(max(0.0, 2 * s_ - 1.0))
+    sc.step(f"4/{n}", "Now the front unit's Wide, from behind the header.", 2.4, swap, hold=0.0, cam_to=cam_f,
+            view_angle_to=va_wide)
+    L.svc_lines = [("Camera", "front unit, Camera Module 3 Wide"), ("Picture", "102 x 67 deg, 16:9"),
+                   ("Arm", "at the doser's shuttle")]
+    L.gauges()
+    capf = (f"What the front unit's Wide sees, looking back: the instruments' fronts and the gripper standing the vial "
+            f"on the doser's shuttle fork, outside the port in its panel; {view['front']['share_of_tray'] * 100:.0f} % of "
+            "the tray's floor and none of the room. The wrist's own camera (a RealSense D405) sees the last few "
+            "centimetres.")
+    sc.step(f"4/{n}", capf, 1.8, arm(5, 6), hold=0.1)
+    sc.step(f"4/{n}", capf, 0.5, rb.grip_to(0.0), hold=0.1)
+    rb.release(L.carousel.fork_group)
+    L.svc_lines[2] = ("Arm", "vial on the shuttle's fork")
+    L.gauges()
+    sc.step(f"4/{n}", capf, 1.2, arm(6, 7), hold=0.3)
+    sc.step(f"4/{n}", capf, 2.6, arm(7, 8), hold=1.6, still=True)
     return sc.save()
 
 
@@ -1824,15 +2209,16 @@ PANEL = (-500.0, 2300.0, 900.0, 500.0, 2450.0, 2100.0)        # a 208Y/120 V pan
 SWITCH_AT = (1430.0, 200.0, 2600.0)                            # PoE+ switch on the VLM's right-hand side
 UTIL = {"n2": (1700.0, 700.0), "chiller": (1700.0, 1250.0)}    # beside the VLM, right-hand side, behind the line
 CHARGER_AT = (-2000.0, -1500.0)                                # MiR Charge 48V, in the gap left of the VLM
-RAIL_CTRL_AT = (10150.0, -2250.0)                              # MachineMotion 2 and the UR control box, rail's end
 
 CIRCUITS = [   # (key, what, supply, load, source, kind)
     ("vlm", "Kardex Shuttle XP 500 (drives, controls)", "208 V 3-phase (#53)",
      "not published by Kardex; a used XP 500 2450x864 lists 400 V 17 A, used XP listings 8.6 kVA (24 A per phase at "
      "208 V)", "#53; machineseeker and exapro listings (search snippets)", "snippet"),
     ("docks", "tray docks: six slots and the bay, at most six live", "208Y/120 V: L1, L2, N, PE per dock, 30 A "
-     "breaker (CombiTac O3 mm contacts: 39 A)", "tray F 3.5 kW, tray C 1.2 kW, tray D 1.1 kW, the rest under 0.7 kW "
-     "(services.json)", "the instruments' ratings in POWER; CombiTac catalogue p.26", "derived"),
+     "breaker (CombiTac O3 mm contacts: 39 A)", "round 12, at the machines' ratings: tray F 5.1 kW (5.0 of it on the "
+     "unbacked branch: the furnace and the MX400 take turns), tray G 2.9 kW, tray D 2.5 kVA (all of it through its "
+     "GXT5LI-3000), tray I 2.6 kW, trays E and H 2.2 kW, the rest 0.6-1.6 kW (ups.json, services.json)",
+     "the instruments' ratings in ups.TRAY_LOADS; CombiTac catalogue p.26", "derived"),
     ("repowder", "AMAZEMET rePowder atomizer and its chiller", "400 V 3-phase and 230 V, 32 A plugs; the optimizer "
      "draws up to about 60 A", "as left", "rePowder-BYU-Installation-Details.txt (the install call)", "published"),
     ("glovebox", "Inert PureLab HE 2GB glovebox", "not found", "not found", "Inert's manual (NIST copy) has a "
@@ -1845,8 +2231,6 @@ CIRCUITS = [   # (key, what, supply, load, source, kind)
      "Instron 6800 table-model brochure (snippet)", "snippet"),
     ("wire_edm", "FANUC ROBOCUT alpha-C400iC", "200 V +-10 % 3-phase (or 220 V)", "13 kVA (36 A per phase at 208 V)",
      "FANUC Europe data sheet (snippet)", "snippet"),
-    ("rail", "Vention MachineMotion 2 (four-drive) for the rail", "85-264 V 1-phase", "1200 W typical, 9 A rated at "
-     "120 V", "Vention MachineMotion 2 user manual (snippet)", "snippet"),
     ("ur", "UR10e control box", "100-240 V 1-phase, 47-440 Hz", "350 W typical, 615 W maximum average",
      "UR's specifications via a cobot guide (snippet)", "snippet"),
     ("mir", "MiR Charge 48V (MiR250 layout only)", "100-240 V 1-phase, a standard 15 A outlet",
@@ -1896,191 +2280,144 @@ def ladder_mesh(path=LADDER_PATH, z=LADDER_Z, w=LADDER_W, h=90.0, pitch=300.0):
 
 
 def movie_cabling(data, idata):
-    import line
-    import pyvista as pv
-    M = mats()
-    loads = line.TRAY_LOADS        # the OpenFlexure meshes may not be built yet: leave out what isn't loaded
-    line.TRAY_LOADS = {k: [x for x in v if x[0] in idata] for k, v in loads.items()}
-    try:
-        sc, L, rigs = line.build("vlm_cabling", data, idata)
-    finally:
-        line.TRAY_LOADS = loads
-    sc.title = "Vertical cloud lab: power and network cabling"
-    add_docks(sc, [HOME[k] for k in HOME] + ["open"])
-    for k in HOME:
-        add_tray_services(sc, k)
-        add_tray_cameras(sc, k)
-    add_bay_camera(sc)
+    """Power, network, gases and the docks' supply for the whole lab. Round 14 (Sterling, PR #318, 2026-11-20, at 5:56
+    of round 12's video: "shows a rail still. We moved fully over to the mobile manipulator setup, no?"): rounds 4-13
+    drew this clip on round 3's one-Shuttle line, with the arm's floor rail, its cable chain and its MachineMotion
+    controls. Now it is setup_lab's lab as the set-up movie builds it (two 9150 mm Shuttles, every tray loaded, both
+    rows, two MiR250 + UR10e units on their chargers) and setup_lab.utilities()'s services, the rest drawn faint. The
+    supplies quoted are notes/voltage.md's and CIRCUITS'."""
+    import setup_lab as SL
+    import warehouse as W
+    idata = SL.load_all()                     # the set-up movie's models (fab_tour's, round 7's, the reflow oven)
+    sc, L, F, items, rigs, units, util, ulabel, vp = SL.build(data, idata, name="vlm_cabling",
+                                                               title="Vertical cloud lab: power, network and gases")
+    SL.add_bay_cams(sc)
     L.skin(1.0)(1.0)
-    L.apply_state()
     L.show_gauges = False
-    keep = {n for n, g in sc.group_of.items() if g.startswith(("dock", "riser", "cam", "baycam", "floor"))}
-    for n in sc.actors:
-        if n in keep or n in ("floor", "line floor", "floor shadow"):
-            continue
-        sc.base_alpha[n] = min(sc.base_alpha[n], 0.16)
-    POW, NET = M["svc_power"][:3], M["svc_data"][:3]
-    # the machines' extents in the line (from the models; see notes/services.md)
-    mach = {"glovebox": (-6350.0, -758.0, 1795.0), "repowder": (-3600.0, -700.0, 1600.0),
-            "aconity": (3250.0, -328.0, 2324.0), "instron_floor": (5600.0, -766.0, 2287.0),
-            "instron_small": (7000.0, -927.0, 1410.0), "wire_edm": (8700.0, 982.0, 1970.0)}
-    sc.add("cab/ladder", ladder_mesh(), M["svc_ladder"][:3], "cabling", specular=0.5)
-    sc.add("cab/panel", _box(*PANEL), M["svc_cabinet"][:3], "cabling")
-    feed = _tube([((PANEL[0] + PANEL[3]) / 2, (PANEL[1] + PANEL[4]) / 2, PANEL[5]),
-                  ((PANEL[0] + PANEL[3]) / 2, (PANEL[1] + PANEL[4]) / 2, LADDER_Z + 30),
-                  ((PANEL[0] + PANEL[3]) / 2, 2000.0, LADDER_Z + 30)], 30)
-    sc.add("cab/feed", feed, POW, "cabling")
-    drops = {}
-    for key, (x, back, top) in mach.items():
-        if back > LADDER_Y:                  # the ladder passes over it: straight down into its top
-            pts = [(x, LADDER_Y, LADDER_Z), (x, LADDER_Y, top + 30)]
-        else:
-            pts = [(x, LADDER_Y, LADDER_Z), (x, LADDER_Y, 1150.0), (x, back + 5, 1150.0)]
-        drops[key] = pts[-1]
-        sc.add(f"cab/drop {key}", _tube(pts, 16), POW, "cabling")
-    # the VLM: its supply into the back panel, and the riser feeds over the top from the utilities and the switch
-    sc.add("cab/drop vlm", _tube([(1200, 2000, LADDER_Z), (1200, 1600, LADDER_Z)], 22), POW, "cabling")
-    drops["vlm"] = (1200, 1600, LADDER_Z)
-    sc.add("cab/drop docks", _tube([(1450, 2000, LADDER_Z), (1450, 1700, LADDER_Z), (1450, 1700, 3880),
-                                    (RISER["x"], 1700, 3880), (RISER["x"], V.Y_REAR + PLATE_Y + RISER["dy"], 3880),
-                                    (RISER["x"], V.Y_REAR + PLATE_Y + RISER["dy"], 3800)], 18), POW, "cabling")
-    sc.add("cab/drop docks front", _tube([(RISER["x"], 1700, 3880), (RISER["x"], V.Y_FRONT + PLATE_Y + RISER["dy"],
-                                                                       3880),
-                                          (RISER["x"], V.Y_FRONT + PLATE_Y + RISER["dy"], 3800)], 18), POW, "cabling")
-    # the switch and its links
-    sx, sy, sz = SWITCH_AT
-    sc.add("cab/switch", _box(sx, sy - 220, sz - 22, sx + 60, sy + 220, sz + 22), M["svc_ups"][:3], "cabling")
-    net = [_tube([(1750, sy, LADDER_Z), (sx + 30, sy, LADDER_Z), (sx + 30, sy, sz + 22)], 8),
-           _tube([(sx + 30, sy - 200, sz), (sx + 30, sy - 200, 3860), (RISER["x"] + 20, sy - 200, 3860),
-                  (RISER["x"] + 20, V.Y_FRONT + PLATE_Y + RISER["dy"], 3860),
-                  (RISER["x"] + 20, V.Y_FRONT + PLATE_Y + RISER["dy"], 3800)], 8),
-           _tube([(sx + 30, sy + 200, sz), (sx + 30, sy + 200, 3860), (RISER["x"] + 20, sy + 200, 3860),
-                  (RISER["x"] + 20, V.Y_REAR + PLATE_Y + RISER["dy"], 3860),
-                  (RISER["x"] + 20, V.Y_REAR + PLATE_Y + RISER["dy"], 3800)], 8),
-           _tube([(sx + 30, sy - 100, sz - 22), (sx + 30, sy - 100, 1900), (1380, sy - 100, 1900),
-                  (1380, BAY_CAM["y"], 1900), (1380, BAY_CAM["y"], BAY_CAM["bar_z"]),
-                  (V.OPEN_W / 2, BAY_CAM["y"], BAY_CAM["bar_z"])], 8)]
-    sc.add("cab/network", pv.merge(net), NET, "cabling")
-    # the N2 generator and the chiller beside the VLM, and their hoses to the risers' tops
-    nx, ny = UTIL["n2"]
-    sc.add("cab/n2 generator", _box(nx, ny, 0, nx + N2GEN["w"], ny + N2GEN["d"], N2GEN["h"]), M["svc_cabinet"][:3],
-           "cabling")
-    cx, cy = UTIL["chiller"]
-    sc.add("cab/chiller", _box(cx, cy, 0, cx + 500, cy + 600, 700), (0.55, 0.62, 0.70), "cabling")
-    hoses = {"svc_n2": [(nx + 150, ny + 200, N2GEN["h"]), (nx + 150, ny + 200, 3900), (RISER["x"] - 20, ny + 200, 3900)],
-             "svc_cws": [(cx + 150, cy + 300, 700), (cx + 150, cy + 300, 3920), (RISER["x"] - 10, cy + 300, 3920)],
-             "svc_cwr": [(cx + 300, cy + 300, 700), (cx + 300, cy + 300, 3940), (RISER["x"], cy + 300, 3940)],
-             "svc_air": [(1750, 900, LADDER_Z), (1600, 900, LADDER_Z), (1600, 900, 3960), (RISER["x"] + 10, 900, 3960)]}
-    for mat, pts in hoses.items():
-        sc.add(f"cab/{mat}", _tube(pts, 10), M[mat][:3], "cabling")
-    sc.add("cab/drop utilities", _tube([(1750, 1000, LADDER_Z), (nx + 250, 1000, LADDER_Z), (nx + 250, 1000, 1200),
-                                        (nx + 250, ny + 300, 1200), (nx + 250, ny + 300, N2GEN["h"])], 12), POW,
-           "cabling")
-    # the rail: its cable chain in a trough in front of the beam, and the controls at its right-hand end
-    ry = line.RAIL_Y - 124.0 - 70.0
-    sc.add("cab/rail trough", _box(line.RAIL_X[0], ry - 45, 0, line.RAIL_X[1], ry + 45, 70), M["svc_ladder"][:3],
-           "cabling")
-    fx = (line.RAIL_X[0] + line.RAIL_X[1]) / 2
-    chain = pv.merge([_box(line.PARK_X, ry - 35, 8, fx, ry + 35, 36), _box(line.PARK_X - 60, ry - 35, 8,
-                                                                            line.PARK_X, ry + 35, 360)])
-    sc.add("cab/rail chain", chain, M["svc_chain"][:3], "cabling")
-    rx, ry2 = RAIL_CTRL_AT
-    sc.add("cab/rail controls", _box(rx - 250, ry2 - 200, 0, rx + 250, ry2 + 200, 900), M["svc_cabinet"][:3], "cabling")
-    sc.add("cab/rail feed", _tube([(10200, LADDER_Y, LADDER_Z), (10200, LADDER_Y, 2400), (10200, ry2, 2400),
-                                   (10200, ry2, 900)], 14), POW, "cabling")
-    sc.add("cab/rail run", _tube([(rx - 250, ry, 40), (fx, ry, 40)], 12), (0.2, 0.2, 0.22), "cabling")
-    # the MiR's charger (marker, not to size) and its feed from the ladder
-    mx, my = CHARGER_AT
-    sc.add("cab/mir charger", _box(mx - 150, my - 60, 0, mx + 150, my + 60, 450), (0.25, 0.25, 0.27), "cabling")
-    sc.add("cab/mir feed", _tube([(-1750, -900, LADDER_Z), (mx, -900, LADDER_Z), (mx, -900, 30), (mx, my + 60, 30)],
-                                 12), POW, "cabling")
     L.apply_state()
+    keep = set(util.values())
+    floor = {n for n, g in sc.group_of.items() if g in ("floor", "tape")} | {"footprints"}
+    for n in sc.actors:
+        if n in keep or n in floor:
+            continue
+        sc.base_alpha[n] = min(sc.base_alpha.get(n, 1.0), 0.16)
+    X2 = V.SHUTTLE_X[2]
+    yv = V.UNIT_D / 2 + V.SKIN
+    yn, ys = W.Y_FACE_N + 700.0, W.Y_FACE_S - 600.0
     n = 6
-    def lbl(t, p, at):
-        return (t, tuple(p), at)
-    sc.step(f"1/{n}", "Power and network for the line, everything else drawn faint: one ladder tray overhead at 2.8 m, "
-            "behind the machines and round the back of the VLM, with a drop to each machine.", 3.4, None, hold=1.6,
-            cam_to=[(4600, -16800, 11500), (1200, -300, 1200), (0, 0, 1)],
-            labels=[lbl("ladder tray, 2.8 m up", (-4500, LADDER_Y, LADDER_Z + 90), (0.30, 0.12)),
-                    lbl("208Y/120 V panel (placement ours)", (0, 2375, 2100), (0.66, 0.22))])
-    sc.step(f"2/{n}", "Left: the glovebox (rating not found) and the rePowder atomizer, which needs 400 V three-phase "
-            "and 230 V on 32 A plugs, its optimizer drawing up to about 60 A (the install call).", 3.0, None, hold=1.6,
-            cam_to=[(-7400, -8200, 4600), (-4600, -900, 1300), (0, 0, 1)],
-            labels=[lbl("rePowder: 400 V 3-ph + 230 V, 32 A plugs", drops["repowder"], (0.70, 0.18)),
-                    lbl("glovebox: rating not found", drops["glovebox"], (0.20, 0.18)),
-                    lbl("MiR Charge 48V: 100-240 V in, 48 V 40 A out", (mx, my, 450), (0.80, 0.42))])
-    sc.step(f"3/{n}", "The VLM: its 208 V three-phase supply (#53) into the back, and the dock circuits up and over the "
-            "top into the two risers. A PoE+ switch on its side feeds the risers and the bay camera; N2 and chilled "
-            "water come from units standing beside it.", 3.4, None, hold=2.0,
-            cam_to=[(6200, -5200, 5600), (900, 300, 2600), (0, 0, 1)],
-            labels=[lbl("VLM: 208 V 3-phase", drops["vlm"], (0.20, 0.14)),
-                    lbl("dock circuits, 208Y/120 V", (RISER["x"], 1700, 3880), (0.20, 0.24)),
-                    lbl("PoE+ switch", (sx + 60, sy, sz), (0.84, 0.30)),
-                    lbl("N2 generator (Parker UHPN2-1100)", (nx + 150, ny, N2GEN["h"]), (0.84, 0.46)),
-                    lbl("chiller (ThermoFlex 900; box not to size)", (cx + 250, cy, 700), (0.84, 0.58)),
-                    lbl("service risers", (RISER["x"], V.Y_FRONT + PLATE_Y + RISER["dy"], 2600), (0.20, 0.40))])
-    sc.step(f"4/{n}", "Right: the Aconity MIDI (supply not found), the two Instrons and the wire EDM, the biggest load "
-            "here at 13 kVA, three-phase 200 V.", 3.0, None, hold=1.8,
-            cam_to=[(9400, -9800, 5200), (6000, -800, 1300), (0, 0, 1)],
-            labels=[lbl("Aconity MIDI: not found", drops["aconity"], (0.16, 0.16)),
-                    lbl("68FM-100: 208-240 V 1-ph or 3-ph", drops["instron_floor"], (0.36, 0.10)),
-                    lbl("68SC-2: 1-ph, 1400 VA", drops["instron_small"], (0.62, 0.10)),
-                    lbl("ROBOCUT: 200 V 3-ph, 13 kVA", drops["wire_edm"], (0.84, 0.16))])
-    sc.step(f"5/{n}", "The rail: its cable chain lies in a trough in front of the beam and follows the carriage; "
-            "MachineMotion 2 (1200 W typical) and the UR10e's control box (350 W typical) stand at its end.", 3.0,
-            None, hold=1.8, cam_to=[(3600, -6400, 2600), (2200, -1900, 300), (0, 0, 1)],
-            labels=[lbl("cable chain to the carriage", (line.PARK_X + 300, ry, 36), (0.20, 0.30)),
-                    lbl("chain trough, full length", (2600, ry, 70), (0.70, 0.30))])
-    sc.step(f"6/{n}", "All of it: one overhead route, drops at the machines' backs, nothing on the floor of the cell "
-            "but the rail's own chain.", 2.6, None, hold=2.4,
-            cam_to=[(4600, -16800, 11500), (1200, -300, 1200), (0, 0, 1)], still=True)
+    wide = [(16000, -32000, 20000), (700, -2200, 3300), (0, 0, 1)]
+
+    def lb(cam, items_):
+        return W.auto(sc, cam, items_)
+    # round 15: the Class D posts, showers and O2 monitors come in with setup_lab.utilities() and stay solid here
+    sc.step(f"1/{n}", "Power, network and gases for the whole lab, and its safety kit; everything else drawn faint: "
+            "two cable trays, one over each row, the north one round the backs of the two 30 ft Shuttles, with a "
+            "drop to every station ending in a junction box, its sockets, a network port and an AirGradient air "
+            "monitor. Nothing runs on the floor: the arms ride MiR250s and charge at their chargers.", 4.0, None,
+            hold=2.0, cam_to=wide,
+            labels=lb(wide, [("north cable tray, 4.3 m", (-5000.0, yn, 4400.0)),
+                             ("south cable tray, 3.2 m", (-2000.0, ys, 3300.0)),
+                             ("round the Shuttles' backs", (X2 / 2, yv + 250.0, 4400.0))]))
+    cam_n = [(-6200, -9800, 6200), (-4200, -900, 2000), (0, 0, 1)]
+    sc.step(f"2/{n}", "The north row: the glovebox, the rePowder (400 V three-phase and 230 V on 32 A plugs, from its "
+            "install call), the sieving cell, and past the Shuttles the Aconity MIDI (400 V three-phase, 32 A, from a "
+            "dealer's listing) and the packaging station. The argon line runs beside the tray to each gas user.", 3.4,
+            None, hold=2.0, cam_to=cam_n,
+            labels=lb(cam_n, [("rePowder: 400 V 3-ph + 230 V, 32 A", (-3640.0, yn - 60, 2500.0)),
+                              ("glovebox", (-7300.0, yn - 60, 2500.0)),
+                              ("AirGradient ONE on each junction box", (-1700.0 - 160.0, yn - 60, 2410.0)),
+                              ("argon line", (-6000.0, yn + 230, 4150.0))]))
+    cam_s = [(5200, -15500, 6200), (2600, -6500, 1600), (0, 0, 1)]
+    sc.step(f"3/{n}", "The south row: the 68FM-100 (208-240 V, three-phase preferred), the MiR chargers (100-240 V), "
+            "the fume hood with its duct up through the 36 ft roof, the MX-Lab DED (220 V single-phase, 20 A) and the "
+            "wire EDM, the biggest load here at 13 kVA, 200 V three-phase.", 3.4, None, hold=2.0, cam_to=cam_s,
+            labels=lb(cam_s, [("68FM-100", (-6400.0, ys + 60, 2530.0)),
+                              ("MiR chargers", (-900.0, ys + 60, 1900.0)),
+                              ("fume hood duct to the roof", (900.0, ys - 300, 6000.0)),
+                              ("wire EDM: 200 V 3-ph, 13 kVA", (6600.0, ys + 60, 1900.0))]))
+    cam_u = [(1900, -2900, 2300), (-1300, -5600, 800), (0, 0, 1)]        # setup_lab.CAM_UNIT
+    sc.step(f"4/{n}", "The arms: each UR10e and its control box ride a MiR250 on its 48 V battery, so no cable or rail "
+            "crosses the floor. Each charges on a MiR Charge 48V (100-240 V in, 48 V at up to 40 A out) in its bay on "
+            "the south side of the aisle.", 3.0, None, hold=2.0, cam_to=cam_u,
+            labels=lb(cam_u, [("MiR Charge 48V", (W.CHARGERS[0], W.Y_FACE_S + 200.0, 300.0))]))
+    over = [(1815, -6000, 17000), (1815, 0, 3500), (0, 0, 1)]           # over the 9.15 m roofs, so no move flies through
+    sc.step(f"5/{n}", "Round the back of the Shuttles.", 1.8, None, hold=0.0, cam_to=over)
+    cam_v = [(3900, 7400, 5400), (1815, 1000, 1700), (0, 0, 1)]          # from behind, down into the gap
+    sc.step(f"5/{n}", "The Shuttles: each takes 208 V three-phase (#53; a used unit's plate: 8.6 kVA) to a disconnect on "
+            "its back. Between them an N2 generator, a compressor and a chiller feed the trays' couplings through each "
+            "Shuttle's right-hand side, where the risers run up to each powered tray's dock: 208Y/120 V on a 30 A "
+            "breaker, Ethernet, air, N2 and chilled water.", 3.6, None, hold=2.2, cam_to=cam_v,
+            labels=lb(cam_v, [("208 V 3-phase to Shuttle 1", (900.0, yv + 70.0, 2650.0)),
+                              ("to Shuttle 2", (X2 + 900.0, yv + 70.0, 2650.0)),
+                              ("docks' supply into each side cavity", (X2 / 2, 900.0, 2600.0)),
+                              ("N2, air, chilled water", (X2 / 2, 900.0, 900.0))]))
+    sc.step(f"6/{n}", "All of it: one overhead route per row, drops at the stations, an air monitor at each, nothing on "
+            "the floor.", 2.6, None, hold=2.4, cam_to=wide, still=True)
     return sc.save()
 
 
 # ----------------------------------------------------------------------------------------------- the numbers
 def heat_budget() -> dict:
-    """Per tray: the load from the instruments' ratings, the cameras and the UPS's loss; for the VLM: what that puts
-    into the enclosure, the airflow to carry it away, and the rise with no ventilation."""
+    """Per tray: each machine's rated draw, the cameras and the UPS's own loss; for each Shuttle: what its trays put
+    into its enclosure, the airflow to carry it away, and the rise with no ventilation.
+
+    Round 12 (PR #318, the real UPSs): the trays and their loads are ups.TRAY_LOADS's, all twelve powered trays (round
+    4's table had A-F only), each UPS's loss is its maker's efficiency at its tray's typical backed draw (ups.loss_w),
+    and Shuttle 2's trays (K, L, M, H, G, I) are budgeted against their own enclosure."""
+    import ups as U
     trays = {}
-    for k, items in TRAY_ITEMS.items():
-        rows = {i: dict(w=POWER[i][0], kind=POWER[i][1], source=POWER[i][2]) for i in items}
-        ncam = len(TRAY_CAMS.get(k, []))
-        rows["cameras"] = dict(w=ncam * POWER["pi_unit"][0], kind="published", source=POWER["pi_unit"][2] +
-                               f"; {ncam} units")
-        load = sum(r["w"] for r in rows.values())
-        rows["ups loss"] = dict(w=round(load * POWER["ups_loss_frac"][0], 1), kind="estimate",
-                                source=POWER["ups_loss_frac"][2])
-        total = sum(r["w"] for r in rows.values())
-        trays[k] = dict(slot=HOME[k], items=rows, total_w=round(total), ups_ok=load <= 1500.0,
+    for k in U.TRAY_LOADS:
+        ld, m = U.tray_load(k), U.unit_of(k)
+        rows = {r["key"]: dict(w=r["rated_w"], typical_w=r["typical_w"], backed=r["backed"], kind=r["kind"],
+                               source="; ".join(r["sources"])) for r in U.TRAY_LOADS[k]}
+        loss = U.loss_w(m, ld["backed_typical_w"])
+        rows["ups loss"] = dict(w=round(loss, 1), typical_w=round(loss, 1), backed=False, kind="derived",
+                                source=f"{m['maker']} {m['model']}: efficiency {U.eff_at(m, ld['backed_typical_w']):.0%} "
+                                       f"at {ld['backed_typical_w']} W (ups.CATALOGUE)")
+        total = ld["connected_w"] + loss
+        trays[k] = dict(slot=U.SLOT[k], shuttle=U.SHUTTLE[k], items=rows, total_w=round(total),
+                        idle_w=round(ld["backed_typical_w"] + loss), ups=f"{m['maker']} {m['model']}",
+                        ups_ok=m["w"] >= ld["backed_rated_w"], backed_rated_w=ld["backed_rated_w"],
+                        backed_typical_w=ld["backed_typical_w"], unbacked_rated_w=ld["unbacked_rated_w"],
                         estimated_share=round(sum(r["w"] for r in rows.values() if r["kind"] == "estimate") /
                                               max(total, 1), 2))
-    all_w = sum(t["total_w"] for t in trays.values())
     rho_cp = 1.2 * 1005.0                  # air, J/(m3 K)
     W, D, H = (V.UNIT_W + 2 * V.SKIN) / 1000, (V.UNIT_D + 2 * V.SKIN) / 1000, V.UNIT_H / 1000
     area = 2 * (W * H + D * H) + W * D     # walls and roof, m2
     k_encl = 5.5                           # W/(m2 K), painted sheet steel, still air: the usual enclosure-sizing figure
-    scen = {"everything on at its rating": all_w,
-            "printing in storage (tray C) and the furnace holding (tray F at a third of 2.8 kW)":
-                trays["C"]["total_w"] + round(2800 / 3) + 100,
-            "idle: controllers, cameras and UPSs only (about 60 W a tray, an estimate)": 6 * 60}
-    out = {}
-    for name, w in scen.items():
-        out[name] = dict(w=round(w), rise_k_unventilated=round(w / (k_encl * area), 1),
-                         airflow_m3h_for_5k=round(w / (rho_cp * 5) * 3600),
-                         airflow_m3h_for_10k=round(w / (rho_cp * 10) * 3600))
+
+    def scenarios(ks, extra):
+        sc_ = {"everything on at its rating": sum(trays[k]["total_w"] for k in ks), **extra,
+               "idle: every backed branch at its typical draw, heaters off, plus the UPSs' own losses":
+                   sum(trays[k]["idle_w"] for k in ks)}
+        return {name: dict(w=round(w), rise_k_unventilated=round(w / (k_encl * area), 1),
+                           airflow_m3h_for_5k=round(w / (rho_cp * 5) * 3600),
+                           airflow_m3h_for_10k=round(w / (rho_cp * 10) * 3600)) for name, w in sc_.items()}
+    s1 = [k for k in trays if trays[k]["shuttle"] == 1]
+    s2 = [k for k in trays if trays[k]["shuttle"] == 2]
+    idle1 = sum(trays[k]["idle_w"] for k in s1)
+    out = scenarios(s1, {"printing in storage (tray C) and the furnace holding (tray F at a third of 2.8 kW)":
+                         idle1 + trays["C"]["unbacked_rated_w"] + round(2800 / 3)})
+    out2 = scenarios(s2, {"two Form 4s and the Carvera working in storage, the rest idle":
+                          sum(trays[k]["idle_w"] for k in s2) + sum(
+                              r["rated_w"] for k in ("G", "M") for r in U.TRAY_LOADS[k]
+                              if r["key"] in ("form4", "cnc") and not r["backed"])})
+    method = ("rise with no ventilation = W / (5.5 W/m2K x surface): the usual figure for painted sheet steel in "
+              "still air, an estimate for a machine this size; airflow = W / (rho cp dT), air at 1.2 kg/m3 and "
+              "1005 J/kg K")
     return dict(
         trays=trays,
-        vlm=dict(enclosure_m=[round(W, 2), round(D, 2), round(H, 2)], surface_m2=round(area, 1),
-                 scenarios=out,
-                 method="rise with no ventilation = W / (5.5 W/m2K x surface): the usual figure for painted sheet "
-                        "steel in still air, an estimate for a machine this size; airflow = W / (rho cp dT), air at "
-                        "1.2 kg/m3 and 1005 J/kg K"),
+        vlm=dict(trays=s1, enclosure_m=[round(W, 2), round(D, 2), round(H, 2)], surface_m2=round(area, 1),
+                 scenarios=out, method=method),
+        vlm2=dict(trays=s2, enclosure_m=[round(W, 2), round(D, 2), round(H, 2)], surface_m2=round(area, 1),
+                  scenarios=out2, method=method),
         utilities=dict(
-            ups=dict(model="Eaton 5PX1500RTNG2", size_mm=[UPS["w"], UPS["d"], UPS["h"]], rating="1500 VA, 120 V",
-                     runtime="44 min at 300 W (230 V model, retailer)", where="on every tray, back right",
+            ups=dict(per_tray={k: dict(model=t["ups"], backed_rated_w=t["backed_rated_w"],
+                                       backed_typical_w=t["backed_typical_w"]) for k, t in trays.items()},
+                     where="on every powered tray, back right, standing on its side in a bolted cradle (ups.py)",
                      transit_s="about 6 s from R2 to the opening: 2 x 1030 mm at 0.7 m/s (3 s), 246 mm at 2 m/s "
                                "(0.1 s), plus the shutter and accelerations (not published); R4 adds about 0.8 s",
-                     source=SOURCES["ups"]),
+                     sizing=U.RULE, source="ups.CATALOGUE (makers' datasheets), out/ups.json"),
             n2=dict(model="Parker Balston UHPN2-1100", size_mm=[N2GEN["w"], N2GEN["d"], N2GEN["h"]],
                     fits_tray=N2GEN["h"] <= V.MAX_GOODS_H, where="beside the VLM; N2 through the docks",
                     source=SOURCES["n2"]),
@@ -2120,13 +2457,32 @@ def _world_points(at, post, h, pan, tilt, post_h=POST_H, foot=True) -> dict:
     return {k: (p @ ms[k].T)[:, :3] for k, p in _rig_points(post_h, foot).items()}
 
 
-def bay_points() -> np.ndarray:
-    """Every point of the bay unit, its clamp and bar, world."""
-    from scene import T
-    b = BAY_CAM
-    pts = {k: v for k, v in _world_points(bay_at(), 0.0, 0.0, 0.0, b["tilt"]).items() if k in ("pan", "head")}
-    bar = np.vstack([m.points for m in meshes_of("baybar", bay_parts, 0.5).values() if m.n_points])
-    return np.vstack([*pts.values(), bar])
+def bay_points(unit: str = "back") -> np.ndarray:
+    """Every point of a bay unit (its yoke, head and mount: shelf, drop and roof foot), world, Shuttle 1."""
+    u = BAY_UNITS[unit]
+    pts = {k: v for k, v in _world_points(bay_at(0.0, unit), 0.0, 0.0, 0.0, u["tilt"]).items() if k in ("pan", "head")}
+    M = bay_mount(0.0, unit)
+    mnt = np.vstack([m.points for m in meshes_of("baymount", bay_parts, 0.5).values() if m.n_points])
+    mnt = (np.c_[mnt, np.ones(len(mnt))] @ M.T)[:, :3]
+    return np.vstack([*pts.values(), mnt])
+
+
+def bay_mount_check() -> dict:
+    """Each bay unit against the bay: its lowest point over the product envelope's top (the tray presented: tray floor
+    + MAX_GOODS_H + GOODS_CLEAR), its highest under the roof, and its x and y inside the bay's walls, the header's inner
+    face and the shutter."""
+    top_env = V.Z_OPEN + V.T_FLOOR + V.MAX_GOODS_H + V.GOODS_CLEAR
+    out = {}
+    for unit in BAY_UNITS:
+        P = bay_points(unit)
+        lo, hi = P.min(0), P.max(0)
+        out[unit] = dict(lowest_mm=round(float(lo[2]), 1), over_envelope_mm=round(float(lo[2] - top_env), 1),
+                         highest_mm=round(float(hi[2]), 1), roof_mm=V.BAY_ROOF_Z,
+                         x_mm=[round(float(lo[0])), round(float(hi[0]))], y_mm=[round(float(lo[1])), round(float(hi[1]))],
+                         to_shutter_mm=round(float(V.Y_SHUTTER - 6.0 - hi[1]), 1),
+                         to_side_walls_mm=round(float(V.OPEN_W / 2 - max(abs(lo[0]), abs(hi[0]))), 1),
+                         **{k: BAY_UNITS[unit][k] for k in ("x", "y", "yaw", "tilt", "where")})
+    return out
 
 
 def camera_optics(at, post, h, pan, tilt) -> dict:
@@ -2143,33 +2499,34 @@ def camera_optics(at, post, h, pan, tilt) -> dict:
     return out
 
 
-def bay_view(step=25.0) -> dict:
-    """What the bay unit sees of the presented tray's floor: the share of a 25 mm grid inside each camera's picture
+def bay_view(step=25.0, unit: str = "back") -> dict:
+    """What a bay unit sees of the presented tray's floor: the share of a 25 mm grid inside each camera's picture
     (rectilinear, the published angles: Wide 102 x 67, HQ with the 16 mm lens 22.2 x 16.7 degrees), where the Wide's
-    axis meets the floor, and what it misses."""
-    from scene import T
-    b = BAY_CAM
-    opt = camera_optics(bay_at(), 0.0, 0.0, 0.0, b["tilt"])
+    axis meets the floor, what it misses, and the share of its picture that looks out into the room (out_of_bay)."""
+    u = BAY_UNITS[unit]
+    opt = camera_optics(bay_at(0.0, unit), 0.0, 0.0, 0.0, u["tilt"])
     z = V.Z_OPEN + V.T_FLOOR
     xs = np.arange(-V.TRAY_W / 2, V.TRAY_W / 2 + 1, step)
     ys = np.arange(V.Y_OPEN - V.TRAY_D / 2, V.Y_OPEN + V.TRAY_D / 2 + 1, step)
     P = np.array([(x, y, z) for x in xs for y in ys])
     out = {}
     for k, (hw, hv) in (("wide", (51.0, 33.5)), ("hq", (11.1, 8.35))):
-        c, f, r, u = opt[k]
+        c, f, r, uu = opt[k]
         d = P - c
         fw = d @ f
         ok = (fw > 0) & (np.abs(d @ r) <= fw * math.tan(math.radians(hw))) & \
-             (np.abs(d @ u) <= fw * math.tan(math.radians(hv)))
+             (np.abs(d @ uu) <= fw * math.tan(math.radians(hv)))
         t = (z - c[2]) / f[2]
         hit = c + f * t
         miss = P[~ok]
-        out[k] = dict(share_of_tray=round(float(ok.mean()), 3), axis_hits_y=round(float(hit[1])),
-                      axis_hits_from_tray_centre_mm=round(float(hit[1] - V.Y_OPEN)),
+        out[k] = dict(share_of_tray=round(float(ok.mean()), 3), axis_hits=[round(float(hit[0])), round(float(hit[1]))],
+                      axis_hits_from_tray_centre_mm=[round(float(hit[0])), round(float(hit[1] - V.Y_OPEN))],
                       distance_mm=round(float(t)), lens_at=[round(float(v)) for v in c],
+                      sees_room=round(float(out_of_bay(c, frustum_rays(f, r, uu, (hw, hv))).mean()), 3),
                       missed_y_range=None if not len(miss) else [round(float(miss[:, 1].min())),
                                                                  round(float(miss[:, 1].max()))])
     out["tray_y_range"] = [V.Y_OPEN - V.TRAY_D / 2, V.Y_OPEN + V.TRAY_D / 2]
+    out.update({k: u[k] for k in ("where", "yaw", "tilt")})
     return out
 
 
@@ -2245,15 +2602,15 @@ def _seg_dist(P, a, b):
     return np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
 
 
-def bay_arm_clearance(radius=75.0) -> dict:
+def bay_arm_clearance(radius=75.0, unit: str = "back") -> dict:
     """The UR10e on its MiR250 at the opening (reach.py's poses: the workflow's seats, and every reachable point of
-    the presented tray on a 50 mm grid, gripper down, 100 and 250 mm over its floor) against the bay unit, its post
-    and its bar: the arm as capsules of `radius` round its links from the shoulder to the TCP (the UR10e's tubes are
+    the presented tray on a 100 mm grid, gripper down, 100 and 250 mm over its floor) against a bay unit and its
+    mount: the arm as capsules of `radius` round its links from the shoulder to the TCP (the UR10e's tubes are
     about 90 mm across, its joints about 150, the 2F-85 about 150 wide), so this is conservative."""
     import animate as A
     import reach
     import ur_arm
-    P = bay_points()
+    P = bay_points(unit)
     seeds = [np.radians(q) for q in ((-90, -100, 120, -110, -90, 0), (-90, -60, 90, -120, -90, 0),
                                      (-60, -80, 100, -110, -90, 0), (-120, -80, 100, -110, -90, 0),
                                      (-90, -120, 60, -30, 90, 0), (-90, -45, 45, -90, -90, 0))]
@@ -2282,10 +2639,60 @@ def bay_arm_clearance(radius=75.0) -> dict:
                 note="reach.py's poses; the arm as capsules round its joint origins, the 2F-85 to the TCP")
 
 
+DOSER_BOXES_R9 = {   # tray B, tray frame: the multi-doser v5 as round 10 measured it from carousel.py's meshes
+    "carousel": (64.0, 540.0, -420.0, 270.0, 3.0, 857.0),          # frame, HR-202i, shuttle and its rail to the front
+    "carousel board": (-380.0, 44.0, -310.0, 154.0, 3.0, 81.0),     # the electronics board lying left of the frame
+}
+_DOSER_BOXES: dict = {}
+VACUUM_PRESS_BOX = (-1180.0, -408.0, -400.0, 173.0, 3.0, 643.0)    # tray B frame, setup_lab.py fit (out/tray_plan.json)
+
+
+def doser_boxes() -> dict:
+    """{name: (x0, x1, y0, y1, z0, z1)} of the multi-doser on tray B, tray frame: carousel.Carousel built on a stand-in
+    scene that only keeps its meshes, at animate.LOADS's place, as it stands between doses (shuttle out, doors shut).
+    Split at the frame's left side into the rig and its electronics board, which lies flat on the tray. Falls back to
+    DOSER_BOXES_R9 (round 10's measurement) if the rig won't build. Round 8's box was the v2 doser's, 560 mm tall."""
+    if _DOSER_BOXES:
+        return dict(_DOSER_BOXES)
+    try:
+        import animate as A
+        import carousel as C
+
+        class _Stub:                           # what Carousel needs of a Scene
+            def __init__(self):
+                self.meshes, self.group_of, self.parent, self.gmat, self.base_alpha = {}, {}, {}, {}, {}
+
+            def add(self, name, mesh, col, group, **kw):
+                self.meshes[name], self.group_of[name] = mesh, group
+
+            def set_mesh(self, name, mesh):
+                self.meshes[name] = mesh
+        sc = _Stub()
+        car = C.Carousel(sc, "doser", prefix="doser")
+        pts = []
+        for n, m in sc.meshes.items():
+            if m.n_points:
+                p = np.array(m.points, float)
+                if sc.group_of[n] == car.fork_group:
+                    p[:, 1] -= C.TRAVEL * car.state["shuttle"]
+                pts.append(p)
+        P = np.vstack(pts)
+        x, y = next((xx, yy) for kk, xx, yy in A.LOADS["B"] if kk == "carousel")
+        split = -100.0                         # rig frame: the frame's left posts stand at x > -86
+        for name, Q in (("carousel", P[P[:, 0] >= split]), ("carousel board", P[P[:, 0] < split])):
+            if len(Q):
+                _DOSER_BOXES[name] = (x + Q[:, 0].min(), x + Q[:, 0].max(), y + Q[:, 1].min(), y + Q[:, 1].max(),
+                                      V.T_FLOOR + Q[:, 2].min(), V.T_FLOOR + Q[:, 2].max())
+    except Exception as e:                     # noqa: BLE001  (another stream mid-edit in carousel.py)
+        print(f"services: the doser's boxes from round 10's measurement ({type(e).__name__}: {e})", flush=True)
+        _DOSER_BOXES.update(DOSER_BOXES_R9)
+    return dict(_DOSER_BOXES)
+
+
 def tray_instrument_boxes() -> dict:
     """{tray: [(name, (x0, x1, y0, y1, z0, z1))]}: each instrument's box as modelled, tray frame, where line.py
     (trays D-F, sizes from out/instruments.json) and animate.py (trays A-C, lab.meshes()) put it. The multi-doser on
-    tray B is a 600 x 470 x 560 mm box round its model."""
+    tray B is two boxes round the v5 rig as drawn (doser_boxes)."""
     import animate as A
     import lab
     import line
@@ -2304,18 +2711,21 @@ def tray_instrument_boxes() -> dict:
                 w, d, h = b[1] - b[0], b[3] - b[2], b[5] - b[4]
                 out.setdefault(k, []).append((key, (x - w / 2, x + w / 2, y - d / 2, y + d / 2, V.T_FLOOR,
                                                     V.T_FLOOR + h)))
-    out.setdefault("B", []).append(("carousel", (-50.0, 550.0, -551.0, -81.0, V.T_FLOOR, V.T_FLOOR + 560.0)))
+    for name, bb in doser_boxes().items():
+        out.setdefault("B", []).append((name, bb))
+    # round 7's vacuum press on tray B (alloy_press.PRESS_AT), stored with its guard down: its box as setup_lab.py fit
+    # measures it from the meshes (pump at the left, the press, its control tower)
+    out["B"].append(("vacuum_press", VACUUM_PRESS_BOX))
     if "rack" in dict((key, 0) for key, *_ in A.LOADS.get("B", [])) and not any(n == "rack" for n, _ in out["B"]):
         import props
         _, rx, ry = next(item for item in A.LOADS["B"] if item[0] == "rack")
         b = props.vial_rack()[0].bounds                     # the printed vial rack the arm takes the vial from
         out["B"].append(("rack", (rx + b[0], rx + b[1], ry + b[2], ry + b[3], V.T_FLOOR, V.T_FLOOR + b[5])))
+    import ups as U
     for k in HOME:                       # every tray's UPS, and its service plate with the bracket and the lines
-        x, y = UPS_AT
-        out.setdefault(k, []).append(("UPS", (x - UPS["d"] / 2, x + UPS["d"] / 2, y - UPS["w"] / 2, y + UPS["w"] / 2,
-                                              V.T_FLOOR, V.T_FLOOR + UPS["h"])))
-        out[k].append(("service plate", (X_FACE - PLATE_T - 60 - 120 - 18 * 5 - 4, SIDE, PLATE_Y - PLATE_L / 2,
-                                         PLATE_Y + PLATE_L / 2, V.T_FLOOR, PLATE_Z0 + PLATE_H + 30)))
+        out.setdefault(k, []).append(("UPS", U.box_on_tray(k)))      # round 12: its own unit and cradle (ups.py)
+        out[k].append(("service plate", (929.0, SIDE, PLATE_Y - PLATE_L / 2 - 2.0, PLATE_Y + PLATE_L / 2 + 2.0,
+                                         V.T_FLOOR, PLATE_Z0 + PLATE_H + 30)))
     return out
 
 
@@ -2354,15 +2764,9 @@ def camera_clearances() -> dict:
             top = max(float(p[:, 2].max()) for p in pts.values()) - V.T_FLOOR
             tops[f"{k}{i}"] = dict(top_over_floor_mm=round(top, 1), post_yaw_deg=round(post), pan_deg=round(pan, 1),
                                    tilt_down_deg=round(tilt, 1))
-    P = bay_points()
     env = V.Z_OPEN + V.T_FLOOR + V.MAX_GOODS_H + V.GOODS_CLEAR
-    f1 = V.SLOTS["F1"][1]
     r = head_reach()
-    return dict(tray_units=tops, limit_mm=V.MAX_GOODS_H, bay_lowest_mm=round(float(P[:, 2].min()), 1),
-                envelope_top_mm=env, bay_margin_mm=round(float(P[:, 2].min()) - env, 1),
-                bay_highest_mm=round(float(P[:, 2].max()), 1), tray_F1_underside_mm=f1,
-                bay_margin_to_F1_mm=round(f1 - float(P[:, 2].max()), 1),
-                bay_to_shutter_mm=round(V.Y_SHUTTER - float(P[:, 1].max()), 1),
+    return dict(tray_units=tops, limit_mm=V.MAX_GOODS_H, envelope_top_mm=env, bay_units=bay_mount_check(),
                 tray_units_to_instruments=tray_unit_gaps(),
                 head=dict(rises_over_tilt_axis_mm=r["up"], reaches_below_mm=-r["down"],
                           gap_to_yoke_base_at_max_tilt_mm=r["gap_to_base"], tilt_max_deg=TILT_MAX))
@@ -2402,7 +2806,7 @@ def tray_boxes(k: str) -> dict:
     each instrument's box and each camera unit's pieces."""
     from scene import T
     out = {"tray pan": np.array([-V.TRAY_W / 2, V.TRAY_W / 2, -V.TRAY_D / 2, V.TRAY_D / 2, 0.0, V.T_FLOOR + V.T_RIM])}
-    for parts in (plate_parts(), tray_lines(), ups_parts()):
+    for parts in (plate_parts(k), tray_lines(True, k), ups_parts(k)):
         for n, (s, _) in parts.items():
             out.update(_bboxes(n, s))
     for key, bb in tray_instrument_boxes().get(k, []):
@@ -2416,14 +2820,36 @@ def tray_boxes(k: str) -> dict:
     return out
 
 
+_DOCK_BOXES: dict = {}
+
+
 def dock_boxes(pos: str, u: float) -> dict:
-    """{part: box} of the dock at a slot or the bay, world; u = 0 engaged, 1 pulled back."""
+    """{part: box} of the dock at a slot or the bay, world; u = 0 engaged, 1 pulled back: the fixed frame, guides,
+    drive and valve bank, the head, the crank and rod at their pose, and the energy chain at its shape."""
     yc, zs = V.SLOTS[pos]
-    out = {}
-    for head in (False, True):
-        for n, (s, _) in dock_parts(head=head).items():
-            out.update({m: _shift(b, (STROKE * u if head else 0.0, yc, zs)) for m, b in _bboxes(n, s).items()})
-    return out
+    s = STROKE * u
+    if s not in _DOCK_BOXES:                    # slot frame, built once per travel
+        out = {}
+        for head in (False, True):
+            for n, (sh, _) in dock_parts(head=head).items():
+                out.update({m: _shift(b, (s if head else 0.0, 0.0, 0.0)) for m, b in _bboxes(n, sh).items()})
+        for k, parts in dock_crank_parts().items():
+            M = crank_pose(s)[k]
+            for n, (sh, _) in parts.items():
+                for m, b in _bboxes(n, sh).items():
+                    c = np.array([[x, y, z, 1.0] for x in b[0:2] for y in b[2:4] for z in b[4:6]]) @ M.T
+                    out[m] = np.array([c[:, 0].min(), c[:, 0].max(), c[:, 1].min(), c[:, 1].max(), c[:, 2].min(),
+                                       c[:, 2].max()])
+        out["energy chain"] = np.array(CP.chain_mesh(s).bounds, float)
+        _DOCK_BOXES[s] = out
+    return {m: _shift(b, (0.0, yc, zs)) for m, b in _DOCK_BOXES[s].items()}
+
+
+def _gaps(A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Box-to-box distances, every box in A (..., 6) against every box in B (n, 6): (..., n)."""
+    A = A[..., None, :]
+    d = np.maximum(0.0, np.maximum(A[..., 0::2] - B[:, 1::2], B[:, 0::2] - A[..., 1::2]))
+    return np.linalg.norm(d, axis=-1)
 
 
 def dock_clearance(dz: float = 10.0) -> dict:
@@ -2446,31 +2872,35 @@ def dock_clearance(dz: float = 10.0) -> dict:
     lift = {}
     for load in ["empty"] + list(HOME):
         rows = {}
+        mv = {f"extractor: {n}": b for n, b in ext.items()}
+        if load != "empty":
+            mv.update({f"tray {load}: {n}": b for n, b in trays[load].items()})
+        mnames, marr = list(mv), np.array(list(mv.values()), float)
         for (p, u), D in docks.items():
-            best = (1e9, None, None, None)
-            for z in zz:
-                moving = {f"extractor: {n}": _shift(b, (0, 0, z)) for n, b in ext.items()}
-                if load != "empty":
-                    moving.update({f"tray {load}: {n}": _shift(b, (0, 0, z)) for n, b in trays[load].items()})
-                g, a, b = _nearest(moving, D)
-                if g < best[0]:
-                    best = (g, a, b, z)
-            rows[f"{p} {'engaged' if u == 0 else 'pulled back'}"] = dict(gap_mm=round(best[0], 1), moving=best[1],
-                                                                         dock=best[2], lift_z=float(best[3]))
+            dnames, darr = list(D), np.array(list(D.values()), float)
+            Z = marr[None, :, :] + np.array([0, 0, 0, 0, 1, 1], float)[None, None, :] * zz[:, None, None]
+            G = _gaps(Z, darr)                                   # (heights, moving, dock)
+            iz, ia, ib = np.unravel_index(int(np.argmin(G)), G.shape)
+            rows[f"{p} {'engaged' if u == 0 else 'pulled back'}"] = dict(gap_mm=round(float(G[iz, ia, ib]), 1),
+                                                                         moving=mnames[ia], dock=dnames[ib],
+                                                                         lift_z=float(zz[iz]))
         lift[load] = rows
     slide = {}
     moves = [(k, HOME[k], V.SLOTS[HOME[k]][0], 0.0, V.SLOTS[HOME[k]][1]) for k in HOME] + \
             [(k, "open", 0.0, V.Y_OPEN, V.Z_OPEN) for k in HOME]
     for k, p, y0, y1, z in moves:
-        best = (1e9, None, None)
-        for y in np.linspace(y0, y1, 121):
-            moving = {n: _shift(b, (0, y, z)) for n, b in trays[k].items()}
-            g, a, b = _nearest(moving, docks[(p, 1.0)])
-            if g < best[0]:
-                best = (g, a, b)
+        tn, ta = list(trays[k]), np.array(list(trays[k].values()), float)
+        D = docks[(p, 1.0)]
+        dn, da = list(D), np.array(list(D.values()), float)
+        ys = np.linspace(y0, y1, 121)
+        Y = ta[None, :, :] + np.array([0, 0, 1, 1, 0, 0], float)[None, None, :] * ys[:, None, None] + \
+            np.array([0, 0, 0, 0, z, z], float)
+        G = _gaps(Y, da)
+        iy, ia, ib = np.unravel_index(int(np.argmin(G)), G.shape)
         slide[f"tray {k} {'out of ' + p if p != 'open' else 'into the bay'}"] = dict(
-            gap_mm=round(best[0], 1), tray_part=best[1], dock_part=best[2])
-    plate = {n: b for n, b in trays["A"].items() if n.startswith("plate ")}
+            gap_mm=round(float(G[iy, ia, ib]), 1), tray_part=tn[ia], dock_part=dn[ib])
+    face = {n for n, (s, _) in plate_parts().items() if _bbox(s)[1] >= X_FACE - 2.0}
+    plate = {n: b for n, b in trays["A"].items() if n.split(" #")[0] in face}
     car = {n: b for n, b in ext.items() if n.startswith("extractor carriages")}
     now = _nearest(plate, car)
     flush = _nearest({n: _shift(b, (SIDE - X_FACE, 0, 0)) for n, b in plate.items()}, car)
@@ -2532,7 +2962,7 @@ def draw_clearance(res: dict | None = None, path=None):
         rect([-V.TRAY_W / 2, V.TRAY_W / 2, yc - V.TRAY_D / 2, yc + V.TRAY_D / 2], c_tray, 1.0, lw=1.2, fill=False,
              z=2, ls=ls)
         for n, b in plate.items():
-            rect(_shift(b, (0, yc, 0)), c_plate if n in ("service plate", "plate bracket") else "#e36209", 1.0, z=5)
+            rect(_shift(b, (0, yc, 0)), c_plate if n in ("tray panel", "tray bracket") else "#e36209", 1.0, z=5)
     for p, u in (("F1", 1.0), ("R2", 0.0)):
         for n, b in dock_boxes(p, u).items():
             if n.startswith("hose"):
@@ -2570,7 +3000,7 @@ def draw_clearance(res: dict | None = None, path=None):
                      f"(it was {pc['with_the_face_flush']:.1f} mm with the face flush)", color=ink, fontsize=8.5)
     ax.text(840, yr - 380, "tray in R2, docked", color=ink, fontsize=8.5)
     ax.set_title("Plan of the right-hand side at a slot's height (x stretched): the extractor (red) rides the shaft,\n"
-                 "the docks (grey) sit in the columns' side walls; plates dark, their inserts orange",
+                 "the docks (grey) sit in the columns' side walls; the tray's plate dark, its CombiTac frames orange",
                  fontsize=9.5, color=ink, loc="left")
     # each case's smallest gap
     bx = fig.add_axes([0.70, 0.16, 0.27, 0.70])
@@ -2629,13 +3059,18 @@ def write_json():
                                            tilt=f"head between the yoke's arms, two thumb knobs, 15 deg up to "
                                                 f"{TILT_MAX:.0f} down")),
                      clearances=camera_clearances(),
-                     bay_camera=dict(bar_y=BAY_CAM["y"], bar_z=BAY_CAM["bar_z"], tilt_axis_y=BAY_CAM["pivot_y"],
-                                     tilt_axis_z=BAY_CAM["pivot_z"], tilt_deg=BAY_CAM["tilt"],
-                                     arm=bay_arm_clearance()),
+                     bay_cameras={u: dict(where=BAY_UNITS[u]["where"], pan_axis_xy=[BAY_UNITS[u]["x"],
+                                                                                      BAY_UNITS[u]["y"]],
+                                          shelf_top_z=BAY_SHELF_Z, roof_z=V.BAY_ROOF_Z, yaw_deg=BAY_UNITS[u]["yaw"],
+                                          tilt_deg=BAY_UNITS[u]["tilt"], tilt_axis=[round(v) for v in bay_cam_point(u)],
+                                          mount="hung from the bay's roof: a 2020 drop with a printed shelf at its "
+                                                "foot, the yoke on the shelf (round 14; rounds 7-13: a 2020 bar across "
+                                                "the back of the bay)", arm=bay_arm_clearance(unit=u))
+                                  for u in BAY_UNITS},
                      fov=dict(wide="102 x 67 deg (Camera Module 3 Wide)",
                               hq_16mm="22.2 x 16.7 deg: Raspberry Pi's figure for its 16 mm C-mount lens on the HQ "
                                       "Camera (robot-arms lenses.py)"),
-                     bay_view=bay_view(),
+                     bay_view={u: bay_view(unit=u) for u in BAY_UNITS},
                      views=dict(method="the tray presented, the share of each camera's rectilinear picture (Wide 102 x "
                                        "67 deg, HQ with the 16 mm lens 22.2 x 16.7 deg) whose rays leave through the "
                                        "opening into the room before they meet the tray's floor; nothing else counts "
@@ -2644,8 +3079,13 @@ def write_json():
         docks_and_lift=dock_clearance(),
         heat=heat_budget())
     (OUT / "services.json").write_text(json.dumps(services, indent=1) + "\n")
-    cab = dict(route=dict(ladder_z_mm=LADDER_Z, ladder_y_mm=LADDER_Y, width_mm=LADDER_W, path_xy_mm=LADDER_PATH,
-                          note="placements of the ladder, panel, switch and controls are ours"),
+    import setup_lab as SL
+    cab = dict(route=dict(north_tray_z_mm=4300.0, south_tray_z_mm=3200.0, roof_steel_z_mm=SL.Z_CEIL,
+                          lights=SL.LIGHT, building="PR #344's 36 ft high bay",
+                          note="round 14: setup_lab.utilities(), the cabling clip on the two-Shuttle floor with no rail "
+                               "(rounds 4-13: round 3's one-Shuttle line, a ladder tray at 2.8 m and the rail's chain); "
+                               "the north tray jogs round the backs of the 9150 mm Shuttles; the routes are ours",
+                          voltages="notes/voltage.md, out/voltage.json"),
                circuits=[dict(key=k, what=w, supply=s, load=l, source=src, kind=kind)
                          for k, w, s, l, src, kind in CIRCUITS])
     (OUT / "cabling.json").write_text(json.dumps(cab, indent=1) + "\n")

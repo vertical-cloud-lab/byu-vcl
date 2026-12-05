@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -178,13 +179,27 @@ def tag(size=TAG_CUBE, ident=0):
     return black, _merge(whites)
 
 
+def _rack_open() -> set:
+    """{(index in RACKS, bay)} the safety batch takes out: the two exits and the gallery's glazing in racks W and E, the
+    electrical bay in rack N (point_of_use_batch.RACK_OPEN; VLAB_SAFETY_BATCH=0 keeps every bay)."""
+    try:
+        import point_of_use_batch as PB
+        return PB.rack_open_set()
+    except Exception:                                   # noqa: BLE001  (the racking still gets drawn)
+        return set()
+
+
 def racking():
-    """The pallet racking round the edge: uprights, beams, pallets and boxes, one mesh each."""
+    """The pallet racking round the edge: uprights, beams, pallets and boxes, one mesh each. The bays in _rack_open()
+    have no beams or pallets, and an upright between two opened bays goes too."""
     up, beams, pal, boxes, boxes2 = [], [], [], [], []
     rng = np.random.default_rng(303)
     b, d, h, u = RACK["bay"], RACK["depth"], RACK["height"], RACK["upright"]
-    for x0, y0, n, along in RACKS:
+    opened = _rack_open()
+    for ri, (x0, y0, n, along) in enumerate(RACKS):
         for i in range(n + 1):
+            if (ri, i - 1) in opened and (ri, i) in opened:
+                continue
             for j in (0, 1):
                 if along == "x":
                     px, py = x0 + i * b, y0 + j * (d - u)
@@ -192,6 +207,9 @@ def racking():
                     px, py = x0 + j * (d - u), y0 + i * b
                 up.append(_box(px, py, 0, px + u, py + u, h))
         for i in range(n):
+            if (ri, i) in opened:
+                rng.random(12)                           # keep the other bays' pallets where they were
+                continue
             for lv in RACK["levels"]:
                 z = lv + (RACK["beam_h"] if lv == 0 else 0.0)
                 for j in (0, 1):
@@ -359,14 +377,16 @@ class MirCheck:
     """ARM_AUDIT=1: the MiR250s themselves against everything visible, every frame, with FCL on the drawn meshes as
     collide.py checks the arms (which it does without the bases they ride on). That means the body, the cabinet, the
     holder and whatever stands in it, against the posts, the machines, the VLM and the other unit. Writes
-    out/collisions/warehouse_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates
+    out/collisions/<clip>_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates
     and contacts, whose tops are under 35 mm. The posts' 12 mm feet are part of the posts' mesh, so they are
     checked."""
 
     DECAL_Z = 35.0
 
-    def __init__(self, sc: Scene, names):
-        self.sc, self.names, self.frames = sc, names, []
+    def __init__(self, sc: Scene, names, arms: dict | None = None):
+        # arms (round 21, as PR #321's audit_mir.py had it): {a unit's group: its arm's prefix} where the prefix isn't
+        # "<group>ur" (alloy_atomize.Mir's "amr" carries the arm "ur"); audit_mir.py fills it from the scene
+        self.sc, self.names, self.frames, self.arms = sc, names, [], dict(arms or {})
 
     def __call__(self, sc):
         import collide
@@ -377,7 +397,7 @@ class MirCheck:
         robots = {rb.prefix: rb for rb in getattr(sc, "robots", [])}
         hits = []
         for name in self.names:
-            rb = robots.get(f"{name}ur")
+            rb = robots.get(self.arms.get(name, f"{name}ur"))
             held = collide._subtree(sc, rb.held[0]) if rb is not None and rb.held is not None else set()
             sub = collide._subtree(sc, name)
             mine = (sub - set(rb.groups() if rb is not None else ())) - held      # the arm is collide.py's
@@ -408,7 +428,8 @@ class MirCheck:
         rep = dict(clip=self.sc.name, frames_checked=len(self.frames),
                    frames_with_collisions=sum(r["frames"] for r in runs), runs=runs,
                    method=" ".join(self.__doc__.split()))
-        path = OUT / "collisions" / f"{self.sc.name}_mir.json"
+        tag = os.environ.get("ARM_AUDIT_TAG", "")           # round 21: a tagged audit keeps its own MiR report
+        path = OUT / "collisions" / f"{self.sc.name}{'_' + tag if tag else ''}_mir.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(rep, indent=1) + "\n")
         print(f"{self.sc.name}: MiR250 bodies, {rep['frames_with_collisions']} of {rep['frames_checked']} frames with "

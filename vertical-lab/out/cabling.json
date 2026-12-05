@@ -1,35 +1,22 @@
 {
  "route": {
-  "ladder_z_mm": 2800.0,
-  "ladder_y_mm": -560.0,
-  "width_mm": 300.0,
-  "path_xy_mm": [
-   [
-    -8200.0,
-    -560.0
+  "north_tray_z_mm": 4300.0,
+  "south_tray_z_mm": 3200.0,
+  "roof_steel_z_mm": 10970.0,
+  "lights": {
+   "z": 10200.0,
+   "d": 330.0,
+   "h": 150.0,
+   "pitch": [
+    4000.0,
+    3600.0
    ],
-   [
-    -1750.0,
-    -560.0
-   ],
-   [
-    -1750.0,
-    2000.0
-   ],
-   [
-    1750.0,
-    2000.0
-   ],
-   [
-    1750.0,
-    -560.0
-   ],
-   [
-    10200.0,
-    -560.0
-   ]
-  ],
-  "note": "placements of the ladder, panel, switch and controls are ours"
+   "lm": 24000.0,
+   "w": 150.0
+  },
+  "building": "PR #344's 36 ft high bay",
+  "note": "round 14: setup_lab.utilities(), the cabling clip on the two-Shuttle floor with no rail (rounds 4-13: round 3's one-Shuttle line, a ladder tray at 2.8 m and the rail's chain); the north tray jogs round the backs of the 9150 mm Shuttles; the routes are ours",
+  "voltages": "notes/voltage.md, out/voltage.json"
  },
  "circuits": [
   {
@@ -44,8 +31,8 @@
    "key": "docks",
    "what": "tray docks: six slots and the bay, at most six live",
    "supply": "208Y/120 V: L1, L2, N, PE per dock, 30 A breaker (CombiTac O3 mm contacts: 39 A)",
-   "load": "tray F 3.5 kW, tray C 1.2 kW, tray D 1.1 kW, the rest under 0.7 kW (services.json)",
-   "source": "the instruments' ratings in POWER; CombiTac catalogue p.26",
+   "load": "round 12, at the machines' ratings: tray F 5.1 kW (5.0 of it on the unbacked branch: the furnace and the MX400 take turns), tray G 2.9 kW, tray D 2.5 kVA (all of it through its GXT5LI-3000), tray I 2.6 kW, trays E and H 2.2 kW, the rest 0.6-1.6 kW (ups.json, services.json)",
+   "source": "the instruments' ratings in ups.TRAY_LOADS; CombiTac catalogue p.26",
    "kind": "derived"
   },
   {
@@ -94,14 +81,6 @@
    "supply": "200 V +-10 % 3-phase (or 220 V)",
    "load": "13 kVA (36 A per phase at 208 V)",
    "source": "FANUC Europe data sheet (snippet)",
-   "kind": "snippet"
-  },
-  {
-   "key": "rail",
-   "what": "Vention MachineMotion 2 (four-drive) for the rail",
-   "supply": "85-264 V 1-phase",
-   "load": "1200 W typical, 9 A rated at 120 V",
-   "source": "Vention MachineMotion 2 user manual (snippet)",
    "kind": "snippet"
   },
   {

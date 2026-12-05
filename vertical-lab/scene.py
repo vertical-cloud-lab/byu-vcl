@@ -38,6 +38,8 @@ GIF_FPS = 10
 SIZE = tuple(int(v) for v in os.environ.get("VIZ3D_SIZE", "1280x720").split("x"))
 CLEAN = bool(os.environ.get("VIZ3D_CLEAN"))     # no text at all; writes out/clean/ only (see the docstring)
 HD = bool(os.environ.get("VIZ3D_HD"))           # out/hd/ with the text and out/clean/ without (see the docstring)
+HD_CLEAN = os.environ.get("VIZ3D_HD_CLEAN", "1") != "0"   # VIZ3D_HD_CLEAN=0: out/hd/ only, no out/clean/ copy
+INLINE_AUDIT = bool(os.environ.get("VIZ3D_AUDIT"))   # a render that also checks its own frames (collide.Auditor)
 GIF_SIZE = (800, 450)
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 PREVIEW = bool(os.environ.get("PREVIEW"))   # render only the last frame of each sub-step, to /tmp
@@ -99,9 +101,92 @@ def _wait_for_x(timeout=60.0):
 _wait_for_x()
 
 
+def _quick_exit():
+    """At interpreter exit, after every other atexit handler (registered first, so it runs last): flush and leave
+    with os._exit. A whole-lab scene's teardown frees thousands of VTK wrappers, each a walk of VTK's ghost map, and a
+    finished render sat there for minutes holding its render slot. Files are closed by then (encoders in save())."""
+    import sys
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    finally:
+        os._exit(1 if _FAILED else 0)
+
+
+_FAILED: list = []
+if os.environ.get("VIZ3D_QUICK_EXIT", "1") != "0":
+    import atexit
+    import sys as _sys
+    _hook0 = _sys.excepthook
+
+    def _hook(t, v, tb):                     # an uncaught error still exits 1
+        _FAILED.append(t)
+        _hook0(t, v, tb)
+    _sys.excepthook = _hook
+    atexit.register(_quick_exit)
+
+
+_FONTS: dict = {}
+_WRAP: dict = {}
+
+# What a frame says, where it differs from what the code says (round 14, run D). Universal Robots renamed the UR10e the
+# UR12e in June 2025, for the 12.5 kg it already carried; the arm is mechanically unchanged (notes/ur12e.md). The code,
+# its identifiers, the notes and the old clips keep "UR10e"; every title, status, label and caption drawn from here on
+# says "UR12e". Same length and digit widths, so no layout moves.
+ON_SCREEN = {"UR10e": "UR12e"}
+
+
+def shown(text: str) -> str:
+    """`text` with ON_SCREEN's names, as a frame shows it (anything that isn't a string, as it is)."""
+    if not isinstance(text, str):
+        return text
+    for a, b in ON_SCREEN.items():
+        text = text.replace(a, b)
+    return text
+
+
+class _Shown:
+    """An ImageDraw that draws and measures text through shown()."""
+
+    def __init__(self, d):
+        self._d = d
+
+    def __getattr__(self, name):
+        return getattr(self._d, name)
+
+    def text(self, xy, text, *a, **k):
+        return self._d.text(xy, shown(text), *a, **k)
+
+    def textlength(self, text, *a, **k):
+        return self._d.textlength(shown(text), *a, **k)
+
+
+def _plotter(size) -> pv.Plotter:
+    """pv.Plotter(off_screen=True). Round 13: on a loaded runner (three renders and the audits, load 7-12), VTK's first
+    X connection in a new process failed about half the time ("bad X server connection"), and VTK fell back to OSMesa,
+    which isn't installed: the render then died at its first frame, after the scene build. A second try connects, so a
+    window that came up as OSMesa while DISPLAY is set is closed and made again."""
+    import time
+    pl = None
+    for attempt in range(40):
+        pl = pv.Plotter(off_screen=True, window_size=size, lighting="none")
+        if not os.environ.get("DISPLAY") or pl.render_window.GetClassName() != "vtkOSOpenGLRenderWindow":
+            if attempt:
+                print(f"scene.py: an X window on try {attempt + 1}", flush=True)
+            return pl
+        pl.close()
+        time.sleep(0.5 + 0.25 * min(attempt, 8))
+    return pl
+
+
 def font(size, bold=False, mono=False):
-    name = "DejaVuSansMono.ttf" if mono else ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
-    return ImageFont.truetype(str(FONT_DIR / name), int(round(size)))
+    """A DejaVu face, loaded once per (size, style): the overlay asks for its fonts on every frame."""
+    key = (int(round(size)), bool(bold), bool(mono))
+    f = _FONTS.get(key)
+    if f is None:
+        name = "DejaVuSansMono.ttf" if mono else ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
+        f = _FONTS[key] = ImageFont.truetype(str(FONT_DIR / name), key[0])
+    return f
 
 
 def size_scale(size) -> float:
@@ -164,11 +249,21 @@ def _vtk_matrix(m: np.ndarray) -> vtk.vtkMatrix4x4:
 class Scene:
     def __init__(self, name: str, title: str, size=SIZE, gif=True, mp4=True):
         self.name, self.title, self.size = name, title, size
-        self.pl = pv.Plotter(off_screen=True, window_size=size, lighting="none")
+        self.pl = _plotter(size)
         light_kit(self.pl.renderer)
         self.pl.set_background("white")
-        self.pl.enable_anti_aliasing("ssaa")
-        self.pl.enable_depth_peeling(number_of_peels=6, occlusion_ratio=0.0)
+        # VIZ3D_AA: "fxaa" (default since round 13: a screen-space filter, enough at 1920 x 1080), "ssaa" (renders
+        # oversampled: round 12's default, measured in round 13 at twice fxaa's CPU per 1080p frame, 1.82 s against
+        # 0.91 s on a chapter-4 frame), "msaa" or "none"
+        aa = os.environ.get("VIZ3D_AA", "fxaa")
+        if aa != "none":
+            self.pl.enable_anti_aliasing(aa)
+        # VIZ3D_PEELS (round 13: 3, was 6): VTK's dual depth peeling costs about the same per pass whatever is
+        # see-through, and peels two layers a pass. On a chapter-1 frame with 20 small translucent parts, 6 passes took
+        # 1.38-1.57 s of CPU and 3 took 1.11-1.18 s (no peeling: 0.68), with 600-1000 of 2 million pixels changed by
+        # more than 8 levels, all where see-through parts overlap. An occlusion ratio didn't stop the passes early.
+        self.pl.enable_depth_peeling(number_of_peels=int(os.environ.get("VIZ3D_PEELS", "3")), occlusion_ratio=0.0)
+        self._peel_on = True      # depth peeling is switched off for a frame with nothing see-through (render_base)
         self.actors: dict[str, vtk.vtkActor] = {}
         self.group_of: dict[str, str] = {}
         self.parent: dict[str, str] = {}
@@ -204,9 +299,14 @@ class Scene:
         if mp4:
             self.mp4_path = self.mp4_dir / f"{name}.mp4"
             if HD:      # the clean one is also the input of ../ppt/'s captioned clips; both are kept as delivered
-                self.mp4 = encoder(self.mp4_path, size, crf=18, preset="slow")
-                self.mp4_text_path = OUT / "hd" / f"{name}.mp4"
-                self.mp4_text = encoder(self.mp4_text_path, size, crf=18, preset="slow")
+                # round 13: crf 16 at x264's "faster" (VIZ3D_PRESET) in place of crf 18 "slow": these are intermediates
+                # that longform.py encodes again, and "slow" cost the runner CPU the renders needed
+                pre = os.environ.get("VIZ3D_PRESET", "faster")
+                self.mp4 = encoder(self.mp4_path, size, crf=16, preset=pre) if HD_CLEAN else None
+                # round 15: VIZ3D_HD_DIR (default "hd") puts a pass of renders in a folder of its own, so a render
+                # that dies half-written can't replace a good one that the long-form would otherwise take
+                self.mp4_text_path = OUT / os.environ.get("VIZ3D_HD_DIR", "hd") / f"{name}.mp4"
+                self.mp4_text = encoder(self.mp4_text_path, size, crf=16, preset=pre)
             else:
                 self.mp4 = encoder(self.mp4_path, size, crf=16 if CLEAN else 21)
         self.gif = gif
@@ -236,6 +336,7 @@ class Scene:
         style.update(kw)
         actor = self.pl.add_mesh(poly, color=color, opacity=opacity, **style)
         self.actors[name] = actor
+        self._hold(name, actor)
         self.group_of[name] = group
         self.base_alpha[name] = opacity
         self.alpha[name] = 1.0 if shown else 0.0
@@ -244,6 +345,18 @@ class Scene:
 
     def set_mesh(self, name, poly):
         self.actors[name].GetMapper().SetInputData(poly)
+        self._hold(name, self.actors[name])
+
+    def _hold(self, name, actor):
+        """Keep the Python wrappers of an actor's property, mapper and mesh alive for the scene's life. pyvista's are
+        Python subclasses of the VTK classes, so whenever a temporary one (actor.GetProperty(), GetMapper(), GetInput())
+        is dropped, VTK's wrapping keeps a "ghost" of it and walks every ghost it holds to purge dead ones: 0.5 ms a
+        call with 2,600 actors, 1.4 s a frame in apply() alone and as much again in the collision checker's
+        per-frame scan. A wrapper still referenced is found and returned as it is, and nothing is ghosted."""
+        keep = self.__dict__.setdefault("_keep", {})
+        m = actor.GetMapper()
+        keep[name] = (actor.GetProperty(), m, m.GetInput() if m is not None else None)
+        return keep[name]
 
     def world(self, group: str) -> np.ndarray:
         m = self.gmat.get(group, np.eye(4))
@@ -254,12 +367,28 @@ class Scene:
         return m
 
     def apply(self):
+        """Each group's world matrix and each part's visibility, opacity, colour and ambient onto its actor. Only what
+        changed since the last call goes to VTK: a whole-lab scene (2,600 actors) spent 1.4 s a frame here re-sending
+        all of it, twice its render time. A group's matrix is one vtkMatrix4x4 shared by its actors, new whenever the
+        matrix changes; an actor touched from outside since (its or its property's MTime moved) is re-sent in full."""
         cache = {}
+        mats = self.__dict__.setdefault("_gmats", {})
+        sent = self.__dict__.setdefault("_sent", {})
+        keep = self.__dict__.setdefault("_keep", {})
         for name, actor in self.actors.items():
             g = self.group_of[name]
-            if g not in cache:
-                cache[g] = self.world(g)
-            actor.SetUserMatrix(_vtk_matrix(cache[g]))
+            vm = cache.get(g)
+            if vm is None:
+                w = self.world(g)
+                key = w.tobytes()
+                prev = mats.get(g)
+                if prev is None or prev[0] != key:
+                    vm = vtk.vtkMatrix4x4()
+                    vm.DeepCopy(np.asarray(w, float).ravel().tolist())
+                    mats[g] = (key, vm)
+                else:
+                    vm = prev[1]
+                cache[g] = vm
             a = self.alpha[name]
             op = self.base_alpha[name]
             role, gh = self.cutrole.get(name), self.ghost_of.get(name)
@@ -269,12 +398,38 @@ class Scene:
                     a *= f if role == "half" else 1.0 - f
                 if gh is not None:
                     op = 1.0 + (gh - 1.0) * f
-            actor.SetVisibility(a > 0.02)
-            actor.GetProperty().SetOpacity(min(1.0, op * a))
-            if name in self.color:
-                actor.GetProperty().SetColor(*self.color[name])
-            if name in self.ambient:
-                actor.GetProperty().SetAmbient(self.ambient[name])
+            vis = a > 0.02
+            opac = min(1.0, op * a)
+            col = self.color.get(name)
+            col = tuple(float(c) for c in col) if col is not None else None
+            amb = self.ambient.get(name)
+            held = keep.get(name)
+            if held is None:
+                held = self._hold(name, actor)
+            prop = held[0]
+            rec = sent.get(name)
+            if rec is not None and rec[0] == actor.GetMTime() and rec[1] == prop.GetMTime():
+                if rec[2] is vm and rec[3] == vis and rec[4] == opac and rec[5] == col and rec[6] == amb:
+                    continue
+                if rec[2] is not vm:
+                    actor.SetUserMatrix(vm)
+                if rec[3] != vis:
+                    actor.SetVisibility(vis)
+                if rec[4] != opac:
+                    prop.SetOpacity(opac)
+                if col is not None and rec[5] != col:
+                    prop.SetColor(*col)
+                if amb is not None and rec[6] != amb:
+                    prop.SetAmbient(amb)
+            else:
+                actor.SetUserMatrix(vm)
+                actor.SetVisibility(vis)
+                prop.SetOpacity(opac)
+                if col is not None:
+                    prop.SetColor(*col)
+                if amb is not None:
+                    prop.SetAmbient(amb)
+            sent[name] = (actor.GetMTime(), prop.GetMTime(), vm, vis, opac, col, amb)
 
     def show(self, names, a=1.0):
         for n in names:
@@ -295,7 +450,7 @@ class Scene:
         if CLEAN:
             return img
         W, H = img.size
-        d = ImageDraw.Draw(img, "RGBA")
+        d = _Shown(ImageDraw.Draw(img, "RGBA"))   # "UR10e" in the code is drawn "UR12e" (ON_SCREEN)
         s = max(scale, 0.80)                      # GIF text is kept larger than a straight downscale
         pad = 10 * s
         # title, top left; smaller (down to 70 %) or cut short if it would run under the step label
@@ -358,18 +513,22 @@ class Scene:
         if self.caption:
             fc = font(18 * s)
             maxw = W - 60 * s
-            paras = [p.strip() for p in self.caption.split("|")]
-            lines = []
-            for p in paras:
-                words, cur = p.split(), ""
-                for w_ in words:
-                    t = (cur + " " + w_).strip()
-                    if d.textlength(t, font=fc) > maxw and cur:
-                        lines.append(cur)
-                        cur = w_
-                    else:
-                        cur = t
-                lines.append(cur)
+            memo = _WRAP.get((self.caption, W, s))       # round 13: wrapped once per caption, not on every frame
+            if memo is None:
+                paras = [p.strip() for p in self.caption.split("|")]
+                lines = []
+                for p in paras:
+                    words, cur = p.split(), ""
+                    for w_ in words:
+                        t = (cur + " " + w_).strip()
+                        if d.textlength(t, font=fc) > maxw and cur:
+                            lines.append(cur)
+                            cur = w_
+                        else:
+                            cur = t
+                    lines.append(cur)
+                memo = _WRAP[(self.caption, W, s)] = lines
+            lines = memo
             lh = 24 * s
             h = len(lines) * lh + 2 * pad
             d.rectangle((0, H - h - 8 * s, W, H), fill=(255, 255, 255, 232))
@@ -379,14 +538,69 @@ class Scene:
         return img
 
     # ------------------------------------------------------------------------------- frames
+    def _needs_peeling(self) -> bool:
+        """Whether this frame has anything see-through to peel. Depth peeling costs a quarter of a 1080p frame's CPU
+        even when nothing is translucent (round 13: 0.91 s against 0.70 s on a chapter-4 frame), and with nothing
+        translucent the picture is the same without it. Anything added to the renderer outside Scene.add keeps it on."""
+        ren = self.pl.renderer
+        if ren.GetActors().GetNumberOfItems() != len(self.actors) or ren.GetVolumes().GetNumberOfItems():
+            return True
+        for a in self.actors.values():
+            if a.GetVisibility() and a.HasTranslucentPolygonalGeometry():
+                return True
+        return False
+
+    def _set_camera(self):
+        """The camera onto VTK. pyvista's camera_position setter resets the clipping range from every visible actor's
+        bounds, a tenth of a whole-lab frame's main-thread time (round 13, py-spy on chapters 5 and 7). Here the visible
+        bounds are taken every VIZ3D_CLIP_EVERY frames (8), padded by a metre for whatever moves in between, and the
+        clipping range is set from those. The first frame goes through pyvista, so its camera counts as set."""
+        every = int(os.environ.get("VIZ3D_CLIP_EVERY", "8"))
+        n = self.__dict__.get("_clip_n", 0)
+        self._clip_n = n + 1
+        if every <= 1 or n == 0:
+            self.pl.camera_position = self.cam
+            self.pl.camera.view_angle = self.view_angle
+            return
+        ren = self.pl.renderer
+        cam = ren.GetActiveCamera()
+        cam.SetPosition(*(float(v) for v in self.cam[0]))
+        cam.SetFocalPoint(*(float(v) for v in self.cam[1]))
+        cam.SetViewUp(*(float(v) for v in self.cam[2]))
+        cam.SetViewAngle(float(self.view_angle))
+        b = self.__dict__.get("_clip_b")
+        if b is None or n % every == 0:
+            vb = ren.ComputeVisiblePropBounds()
+            if vb[0] > vb[1]:                         # nothing visible
+                b = None
+            else:
+                pad = 1000.0
+                b = self._clip_b = (vb[0] - pad, vb[1] + pad, vb[2] - pad, vb[3] + pad, vb[4] - pad, vb[5] + pad)
+        if b is not None:
+            ren.ResetCameraClippingRange(*b)
+        else:
+            ren.ResetCameraClippingRange()
+
     def render_base(self) -> np.ndarray:
         self.apply()
-        self.pl.camera_position = self.cam
-        self.pl.camera.view_angle = self.view_angle
+        self._set_camera()
+        if os.environ.get("VIZ3D_PEEL", "auto") == "auto":
+            need = self._needs_peeling()
+            if need != self.__dict__.get("_peel_on", True):
+                self.pl.renderer.SetUseDepthPeeling(need)
+                self._peel_on = need
         self.pl.render()
         return self.pl.screenshot(return_img=True)
 
     def snap(self, n=1):
+        if INLINE_AUDIT and not (AUDIT or PREVIEW) and not self.__dict__.get("_inline_checked"):
+            # VIZ3D_AUDIT=1: check this render's own frames, as ARM_AUDIT=1 would without rendering, unless the clip
+            # attaches an auditor of its own (most chapters do); its report is written at save()
+            self._inline_checked = True
+            import collide
+            if not any(isinstance(h, collide.Auditor) for h in self.frame_hooks):
+                self.inline_auditor = collide.Auditor(self)
+                self.frame_hooks.append(self.inline_auditor)
         if AUDIT:
             if self.auditor is not None and any(k in self.auditor.snap_frames for k in range(self.n, self.n + n)):
                 self.auditor.picture(self)
@@ -399,7 +613,9 @@ class Scene:
         if self.want_still:
             self.still = (self.n, np.asarray(hi).copy())
             self.want_still = False
-        for proc, frame in ((self.mp4, base if HD else hi), (self.mp4_text, hi)):
+        # HD: self.mp4 is the text-free copy, unless VIZ3D_HD_CLEAN=0 (then it is only ever a clip's own encoder, which
+        # wants the frame as shown, text and all)
+        for proc, frame in ((self.mp4, base if HD and HD_CLEAN else hi), (self.mp4_text, hi)):
             if proc is not None:
                 buf = np.asarray(frame.convert("RGB") if isinstance(frame, Image.Image) else frame).tobytes()
                 for _ in range(n):
@@ -413,6 +629,9 @@ class Scene:
                     small = Image.fromarray(base).resize(GIF_SIZE, Image.LANCZOS)
                     lo = self.overlay(small, GIF_SIZE[0] / self.size[0] * self.text_scale, anchors).convert("RGB")
                 self.gif_frames.append(lo)
+        if os.environ.get("VIZ3D_PROGRESS") and (self.n + n) // 300 > self.n // 300:   # round 15: a line per 300 frames
+            import time as _t
+            print(f"{self.name}: frame {self.n + n} at {_t.strftime('%H:%M:%S', _t.gmtime())}", flush=True)
         self.n += n
         return hi
 
@@ -492,12 +711,18 @@ class Scene:
                 proc.stdin.close()
                 proc.wait()
         meta = dict(name=self.name, fps=FPS, n_frames=self.n, size=list(self.size), substeps=self.substeps)
-        (self.mp4_dir if CLEAN or HD else OUT).joinpath(f"{self.name}.json").write_text(
-            json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+        jpath = (self.mp4_dir if CLEAN or HD else OUT).joinpath(f"{self.name}.json")
+        jpath.parent.mkdir(parents=True, exist_ok=True)          # out/clean/instruments/ when no clean MP4 made it
+        jpath.write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+        if self.__dict__.get("inline_auditor") is not None:      # after the video and its JSON are safe on disk
+            try:
+                self.inline_auditor.save()
+            except Exception as e:
+                print(f"{self.name}: the inline audit's report failed to save: {e!r}", flush=True)
         if self.still is not None and not (CLEAN or HD):
             Image.fromarray(self.still[1]).convert("RGB").save(OUT / f"{self.name}_still.png", optimize=True)
         info = f"{self.name}: {self.n} frames, {self.n / FPS:.1f} s"
-        if self.mp4 is not None:
+        if self.mp4 is not None and self.mp4_path.exists():
             info += f", mp4 {self.mp4_path.stat().st_size / 1e6:.1f} MB"
         if self.mp4_text is not None:
             info += f", with text {self.mp4_text_path.stat().st_size / 1e6:.1f} MB"
@@ -516,6 +741,7 @@ def encoder(path: Path, size, crf, preset="medium") -> subprocess.Popen:
     return subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}",
          "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p",
+         *(["-threads", os.environ["FFMPEG_THREADS"]] if os.environ.get("FFMPEG_THREADS") else []),   # runner_guard: 2
          "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
 
 

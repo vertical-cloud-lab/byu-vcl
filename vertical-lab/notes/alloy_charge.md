@@ -12,6 +12,48 @@ time, and this chapter is the two merged:
   `out/alloy_charge_vacuum.*`, [on YouTube](https://www.youtube.com/watch?v=UjGb47I3fy0)): the bore filled to where
   the plug is set, then the plug driven to flush on a set load in a Specac Atlas Autotouch 15T, under vacuum.
 
+## Round 11: the stricter collision audit (0 of 1145 frames, from 40)
+
+Sterling, after the round-10 long-form: "There are probably other collisions and interferences that I didn't catch".
+Under round 11's audit ([`arm_collisions.md`](arm_collisions.md#round-11-the-stricter-audit-the-default-for-arm_audit1):
+what the gripper or a held part may touch only up to 1.5 mm deep, and everything that moves checked) this chapter
+had **40 of 1145 frames** in collision, where round 10's rules found 0
+([before](../out/collisions/alloy_charge_r11.json), [after](../out/collisions/alloy_charge_r11fix.json)):
+
+| What the audit found | Why | Fixed |
+| --- | --- | --- |
+| Each cup 12-25 mm into the charge rack, picked or put back (8 runs) | `charge.rack()` was a solid block with the pockets drawn only as rims on top: a cup in the rack stood 22 mm inside plastic. Round 10's rules let a held part touch its fixtures "however deep" | The pockets are cut (`charge._pocketed`, manifold3d), 0.6 mm round a cup and 0.5 mm round a plug, as printed holders are made |
+| The fingertips 3 mm into the rack, taking a plug from above (2 runs) | The pads reach to 2 mm over a plug's base, and the plug stood 5 mm deep in its pocket | The plug pocket is a 3 mm counterbore and the plug is taken 2 mm higher (`PLUG_GRASP` 23.5): the pads stop 1 mm over the rack and hold 5.5 mm of the plug |
+| The punch 25 mm into its rest (2 runs) | The rest's post was solid too, the punch's nose drawn 22 mm inside it | The post is bored for the nose, 0.5 mm round it (this chapter only: `alloy_press.py`, which other scenes draw, is unchanged) |
+| Each cup 3 mm into the press's punch at the end of the press (8 single frames) | The arm let each cup go 1 mm over its seat, in the rack and on the pin; a cup let go 1 mm high in the rack was then gripped 1 mm low, so it went into the die 2 mm high and the punch's face, at flush, ended 2 mm in its rim. The same offset set the plug 1 mm deeper than intended | Every cup is set on its seat (as it would settle when let go) |
+| The punch 3 mm into the die, set into the catch ring (2 runs) | Its O-ring: a 2.4 mm section reaching 20.4 mm across, in the ring's 19.30 mm bore, squeezed 0.55 mm a side (23 %), which is how a seal is meant to sit, drawn uncompressed | The O-ring is marked soft (`sc.soft`), which the checks leave out as they do liquids |
+| A plug in its cup's mouth, the punch's nose in the ring (several) | Zero-clearance fits, drawn line to line | Not changed: `collide.depth` now reads such fits as touching |
+
+Assumed: a printed rack's pocket clearances (0.6 and 0.5 mm) and a 3 mm counterbore for the plugs; that a cup let go
+over its seat settles onto it. Re-rendered 2026-11-14 02:03-02:36 UTC at `VIZ3D_FPS=6`, the render checking itself (`ARM_AUDIT_RENDER=1`: 0 of 1145): 254.3 s, 1526 frames, 13.1 MB; the GIF from the MP4 at 2 fps and 480 px (4.6 MB).
+
+## Round 10: the cup can't go closer to the outlet; a funnel per powder is designed, not yet in this chapter
+
+Sterling (PR #318, 2026-11-07): "Note the comment about raising the cup on a platform of sorts so that the nozzle is
+closer, but we might end up needing to use a funnel anyway". The details and the measurements are in
+[`multidoser.md`](multidoser.md#round-10-raising-the-vessel-toward-the-outlet-measured-the-funnel-pr-318-2026-11-07).
+For this chapter:
+
+- **The cup's rim stays 153.4 mm under the auger's exit.** It already rides as high as the balance's side door lets it
+  pass (2.5 mm under the opening's top, carried on the fork). A granite block under the HR-202i would lift its top into
+  v5's parked electronics carriage, which is 12.6 mm above it.
+- **A 12.7 mm bore under an 8 mm stream leaves 2.35 mm a side.** Grains that miss land on the rim or our pedestal, which
+  are on the pan, so they are weighed as dose without being in the bore. So the cups should be dosed through **a funnel
+  per powder** (Sterling's earlier "funnels allowed, but one per material").
+- `carousel.Carousel(funnel=...)` draws one: the powder's own funnel on an upper tine of our shuttle, its stem 4 mm over
+  the bore, the cup on a shorter pedestal (top 174.5 mm). The stream falls 157.9 mm onto a 40 mm cone, and FCL finds no
+  contact along the travel or at the dose.
+- **Not in the chapter yet.** That needs:
+  - the arm swapping funnels at the hand-over when the powder changes (Si, AlSi10Mg, Ni, Cu: three swaps);
+  - the shuttle staying in while the cup doses;
+  - the level hand-over under the funnel.
+  This round didn't write them, so the chapter was not re-rendered. The clip in `out/` is round 9's (no funnel).
+
 ## Round 9: the multi-doser is v5, with the balance underneath (PR #318, 2026-11-05 22:56)
 
 Sterling: "we have an updated version of the multi-doser ... (both vial dosing and charge cup dosing) ... you'll be
@@ -42,6 +84,15 @@ So this chapter changed:
 | 4 | The first OFE Cu cup in full, briefer: 14.62 g of Ni, weighed on the pan. Then the other three | |
 | 5 | The first Cu cup topped up with Cu, worked out from its weighed Ni so it stays 10 wt % Ni, weighed, plugged, pressed, back on the rack. Then the other three | |
 | 6 | Tray B goes back into storage. Four Al-10Si cups are on the MiR for the rePowder, where chapter 2 picks them up | the carrier |
+
+**Rendered** 2026-11-06 07:07 UTC (`VIZ3D_FPS=6 ARM_AUDIT_RENDER=1`, SSAA, 1280 × 720): 254.3 s, 1526 frames,
+[MP4](../out/mp4/alloy_charge.mp4) (13.3 MB), [GIF](../out/alloy_charge.gif) (4.59 MB, 1018 frames), stills
+`out/alloy_charge_{dose,weigh,press,still}.png`. **Arm audit in the same pass: 0 of 1145 checked frames in
+collision** ([`out/collisions/alloy_charge.json`](../out/collisions/alloy_charge.json)). The round-8 funnel still
+(`alloy_charge_funnels.png`) is gone with the funnels. The dose close-up (`_dose.png`) is cluttered by the balance's
+frame and the doser's posts: a camera through the front hatch would show the bore filling better (not re-rendered).
+
+![Weighed where it was dosed: the cup on our pedestal on the HR-202i's pan, the EC parked over it](../out/alloy_charge_weigh.png)
 
 The sections below on the round-8 station ("Weighing: an A&D HR-202i, not a load cell" from "The balance can't go
 under the doser's outlet" on, and "One funnel per powder") describe what round 9 replaced; they stay as the record of
@@ -321,3 +372,72 @@ D405 wrist camera on the gripper, checked as part of it (`ur_arm.camera_meshes`)
 - **The vacuum-press rewrite** (rendered as `out/alloy_charge_vacuum.*`, 219 s, two Al and two Cu cups) brought the
   two-layer fill, the Autotouch and its die, and the collision-checked moves (0 of 2752 frames). It still dosed onto
   the load cell, through the shared funnel.
+
+## Round 14: a 45 mm fall, a nest, a cleaned die, and every cup weighed again after pressing (PR #318, 2026-11-20)
+
+Sterling's notes on round 12's chapter 1 (11:45-17:04 in the public long-form), all answered in `alloy_charge.py`:
+
+1. **"The dose is still going from way too high up ... a custom breeze break."** The cup now stands on our dose post's
+   nest inside our draft shield, its rim **45.4 mm** under the auger's exit (153.4 mm before). Why it can't be closer
+   with v5 as it is (the electronics carriage parks over the post), the station and its checks:
+   [`multidoser.md`](multidoser.md#round-14-a-dose-post-a-nest-that-holds-the-vessel-our-draft-shield-pr-318-2026-11-20).
+2. **"On the pedestal, it still looks relatively unsecure."** The nest's 4 mm ring holds the cup's foot all round,
+   0.25 mm a side; the fork's tines drop into grooves under it.
+3. **"The die punch and that whole setup probably needs a way for it to be cleaned in-between presses."** After every
+   press the punch goes back through a brush cup and the die's bore gets the bore wand; at a run change, an IPA swab
+   too. The residue limit and how it is shown: [`vacuum_press.md`](vacuum_press.md#round-14-cleaning-the-die-and-the-punch-between-presses-pr-318-2026-11-20).
+4. **"We should probably be weighing the cups again after doing the press fit."** Every cup goes back to the HR-202i
+   once it is pressed and is weighed on the same nest, against its weight before pressing plus its plug's (each plug
+   weighed once when it is turned, as the cups are). The check is ±1.0 mg: ten times the balance's 0.1 mg, so it
+   catches a few milligrams of powder lost at the press. The readings go into the clip's JSON
+   (`reweighed_after_press`); in the clip they are made up, inside the check.
+
+### Each cup's cycle now
+
+| | Arm | Doser | Press |
+|---|---|---|---|
+| Alloying powder | rack → the shuttle's fork, park | index, dock, tilt; door, shuttle in; dose by weight; one turn back; reading; shuttle out; tilt back, park | |
+| | fork → rack | | |
+| Top-up | rack → fork, park | the same, with the top-up's module | |
+| | fork → rack; plug into the mouth; cup → the die's pin; punch → the die | | pump down, press to flush, vent with Ar |
+| | punch → its brush cup (in and out twice) → let go | | pin up: the cup in the catch ring |
+| Weighed again | cup → fork, park | the module at the station docks and tilts with no turn; shuttle in; reading; out; tilt back, park | |
+| | fork → the MiR's carrier (Al) or the rack (Cu) | | |
+| The die | the bore wand: its rest → down the bore, two strokes → its rest | | pin down, then up again |
+
+The doser docks and tilts a module whenever a cup is to be on the post, even to weigh it again, because the carriage
+parks right over the post: that costs about 4 s a cup.
+
+## Round 15: in the same lab as the other chapters (PR #318, 2026-11-23)
+
+Round 14's review (D) found this chapter still staged in round 2's one-Shuttle lab (`animate.Lab`: one Shuttle, trays
+A-C, no floor), while chapters 2-7 use `setup_lab.build`'s. It now builds that lab too, as chapter 4 does
+(`alloy_charge.build`): both 9150 mm Kardex Shuttles, the bay's roof and its two ceiling cameras, the floor with its
+stations and safety assets, and MiR250 + UR10e unit 0 (`setup_lab.Unit`, with the Class D unit and #364's three base
+cameras) docked at Shuttle 1's opening. `warehouse.dock_pose("vlm")` is round 2's `AMR_XY` to the millimetre, so every
+pose at tray B is round 14's. Only tray B is loaded (`VLAB_ONLY_TRAYS` defaults to `B` here; `=all` loads every tray
+and draws the cladding see-through), so it comes with its UPS, AirGradient, camera and dock plate, and the cladding is
+opaque, as in chapters 4-7. The arm's collision world is tray B and whatever stands within 2.8 m of the arm's base
+(`fast_collisions`, as chapter 4's); the planner and the audit see the same world.
+
+Unchanged: the sub-steps, their captions and their timing (the narration's anchors), round 14 (B)'s dose post, nest,
+draft shield, die cleaning and re-weigh. setup_lab stores the press with its guard down; `build()` puts it up, as round
+14's chapter began.
+
+What the new lab changed:
+
+| | Why | Done |
+| --- | --- | --- |
+| The third Al cup onto the MiR's carrier: the wrist in the Kardex's bay (1 frame at 6 fps, 3/6) | #364's left base camera stands on the cabinet's -x end at the third pocket's y, its case (y -74 to -46, z 845-894) level with the cups' rims and 6.5 mm off that cup. Every level grasp had a fingertip or the gripper under the case on the way down into the pocket, so no approach was clear, and the fallback (from the front, 170 mm back) put the wrist in the bay. Round 15's audit of the old staging with the cameras had the same frame: there the cameras were in the MiR's own group, which the gripper may touch when it sets a cup down on the MiR, so the case never counted | The carrier's row re-laid to straddle the case (`charge.CARRIER_Y0` -88 -> -45, `CARRIER_PITCH` 85 -> 90; MiR frame y -195, -105, -15, 75 for -238, -153, -68, 17): the second and third pockets 45 mm either side of it, the open fingertips 7 mm clear of it from the arm's side, the first pocket 43 mm further from the mast. Moving the row 25 mm inboard instead (tried first) put the gripper into the arm's mounting plate from the arm's side, so the first cup came round the case from outside the cabinet's end and clipped it (6 mm). Chapters 2 and 3 draw the same carrier (`charge.carrier()`), so their cups and carrier move with it. The carrier approaches also try 120 and 90 mm back, at 5° steps, before any contact is allowed |
+| The opening view | From round 2's `CAM_WIDE` the second Shuttle filled half the frame | `animate.CAM_LAB_OPEN`, the 9:22 clip's opening view |
+| The last still (the cups on the carrier) | From the back left the left base camera's post and case stood in front of the cups | From the arm's side, over the Class D unit |
+
+Audits (`VLAB_ONLY_TRAYS=B ARM_AUDIT=1 xvfb-run -a python3 alloy_charge.py`, round 11's strict rules, arm and movers):
+
+- 6 fps, the new lab before any fix: **1 of 1,466** frames (arm), movers 0: the third Al cup's fallback approach, the
+  wrist in the bay (`out/collisions/alloy_charge_r15fix_ch1.json`).
+- 12 fps, the carrier re-laid: **2 of 2,732** frames (arm), movers **0 of 2,732**; 3,723 frames, 310.2 s, round 14's
+  length to the frame (`out/collisions/alloy_charge_r15fix_ch1_12fps.json`). Both frames are the first Al cup's line in
+  to the carrier from beyond the cabinet's end, a fingertip through the left camera (12 and 25 mm): the carrier's
+  approaches now also need clear straight lines in and out (as the rack's), audited in
+  `out/collisions/alloy_charge_r15fix_ch1_final12.json`.

@@ -270,3 +270,157 @@ MiR's cabinet (57), plus a held 320/400 disc against the polisher body (25). The
 onto the head (the planner logs "line move would flip the arm... end pose in collision") and in the disc changes. Not fixed:
 the queue left no time to re-plan and re-render. The close-up camera on the pistons (`cam_pist`) was added after the
 only preview and was not previewed; the render is its first sight. The polisher tour clip was not re-rendered.
+
+## Round 10 (#303, 2026-11-07): the arm's moves made physically possible
+
+Round 9's audit (`ARM_AUDIT=1`) had **456 of 3,539 frames in collision**. Every one was traced, with a pose
+server (`PREP_SERVE=mount,polish`, below) that holds the built scene and tests IK branches and straight tool lines
+against it in seconds instead of a rebuild:
+
+| Where | What hit what (round 9) | Why | Fix |
+|---|---|---|---|
+| MX400, the coupon onto the ram, the stopper in and out, the mount off the ram (51 frames) | the wrist camera against the press's body | the D405 rides on one side of the coupling; with the gripper at spin 0 over the mold it ran into the press in **all 4** IK branches | the gripper turned 180 deg over the mold (`SPIN_MOLD`): 4 of 4 branches clear (45-270 deg all are) |
+| PX500, every disc lifted off or onto the platen (the held disc against the body) | the held disc against `F0_polisher:body` | **the head's column stood inside the bowl**, 95 mm behind its centre (the model's `cy = hy + head_back - 40`), from the deck up to the head. A 300 mm disc lifted above the deck ran into it; below the deck the bowl's lip stops a level slide. As modelled, no disc could come or go under the head at any height. | the column moved behind the bowl's lip (268 mm behind the bowl's centre, still inside the PX500's footprint); the head reaches it by an arm and slides on it (a slide drawn with the head, so the column stays below the head when it lifts). **Assumed**: a grinder-polisher's power head is carried from behind the wheel; the column is hidden behind the head in the SOP frames the model was fitted to. |
+| PX500, the holder onto and off the head | the held holder against the pistons | the pistons, "up", hung 4 mm into the holder's apertures, so the holder could not slide onto the coupling under them | the pistons' up gap 5 -> 12 mm (`r8_prep.PIST_GAP`): their feet clear the holder's back by 3 mm; pressed is where it was |
+| PX500, the disc changes (most of Polish's 405 frames) | the forearm into the gripper (270), the upper arm through the bay's frame (114) and into the MiR's cabinet (57), wrist 3 | each move followed the IK branch the last one left the arm in, and the transfer was one 2-metre straight line of the gripper from the magazine (tray F's right end) to the platen (its left), through the furnace's corner and the bay's frame | every approach is now a joint move into an IK branch from which the straight lines that follow are all clear and don't flip: in, the lift, out with the disc held, and the retreat after letting go (`clear_branch`, after `alloy_charge.py`'s `pre()`). The transfer between magazine and platen is a planned joint move with the disc held, not a straight line. The holder's moves onto and off the head use the same. |
+| the magazine (1+2 frames) | a held disc against the disc above or below | lifted 8 mm off its rails, a disc's handle (92 mm tall) met the ring of the disc 100 mm above | lifted 4 mm (`LIFT_MAG`); off the platen 70 mm (`LIFT_POL`, was 62): over the bowl's lip (51 mm) and under the lifted holder's mounts (128 mm) |
+
+What the probe found at the MiR's stop for the PX500 (Shuttle 1's dock, x = 0), the arm's base 1.09 m from the
+magazine's handles and 0.63 m from the platen's handle (horizontally): the magazine's shelves have 2 to 5 clear IK
+branches of 8 for the whole in-lift-out sequence (the bottom shelf 2); the platen's level approach from the front (470
+mm out, 70 mm up) had **none** while the column stood in the bowl and has 2 without it. The preview (`PREVIEW=1`) then
+ran with no "no IK branch" note and no joint move left unplanned. The magazine, the MiR's stops and the chapter's
+content and captions are as in round 9.
+
+**The audit is now part of the render.** A full render of the chapter also runs `collide.Auditor` on its own frames
+(`PREP_AUDIT_RENDER=0` to skip) and writes `out/collisions/alloy_prep.json`, so the numbers are for the very frames of
+the MP4 and need no second pass through the chapter (round 10 had three render slots for six streams).
+
+**The pose server, for the next session.** `PREP_SERVE=mount,polish ARM_AUDIT=1 VIZ3D_FPS=1 VLAB_ONLY_TRAYS=FM
+xvfb-run -a python3 alloy_prep.py` runs the movie quickly to the start of the MX400 or the PX500 and then executes each
+new `/tmp/prep_srv/*.py` in the movie's namespace (output to `*.out`) until `/tmp/prep_srv/next` exists. It is how the
+column was found: the held disc hit `F0_polisher:body/inst_grey1` (the bowl and the column, one mesh) at every lift.
+
+**Round 10 outputs.** Whole chapter re-rendered on the code above (commit `32d05e4`; `VLAB_ONLY_TRAYS=FM VIZ3D_FPS=6`,
+1280 x 720), 23:09-00:18 UTC: 1816 frames, 302.7 s (5:03), mp4 14.0 MB, GIF 4.62 MB (606 frames), still
+`out/alloy_prep_still.png`, preview still of the changed steps `out/alloy_prep_preview.png`. **Its audit, of its own
+frames: 0 of 1,423 checked frames in collision, 0 runs** (`out/collisions/alloy_prep.json`; the auditor runs on every
+frame that moves, and the 393 others are holds, copies of the frame before). Round 9's 456 of 3,539 were counted on a
+separate `ARM_AUDIT=1` pass at a higher frame rate, so the frame totals differ; the rules for what may touch are the
+same. The chapter's length, steps and captions are as in round 9.
+
+Still assumed or simplified: the column behind the bowl and the head's arm to it (above); the pre-loaded discs, the
+magazine and the magnetic platen (round 8); pressing the slice and the stopper home as the closed fingers moving at a
+steady speed, which a real cell would do under force control. A clear audit means the drawn meshes never interpenetrate;
+it doesn't check clearances a real cell would want (a few mm here and there, such as the pistons' 3 mm over the holder).
+
+Not re-rendered: the polisher's tour clip (`out/instruments/polisher.*`) still shows the column in the bowl and the
+pistons' old gap.
+
+## Round 11 (2026-11-14): the stricter audit
+
+Sterling, on the round-10 long-form: "There are probably other collisions and interferences that I didn't catch from
+this." Round 11's `collide.py` (audit-a) lets the gripper and a held part touch what they handle only up to 1.5 mm deep
+and checks everything else that moves (trays, doors, the MiR, the press, the PX500's head and platen, the Carvera's lid
+and vise) against everything else. Camera F1 on tray F moved behind the quench tank (chapter 5's stream, `6c690a0`),
+away from the front of the tray where the arm works; the comment in `r8_prep.TRAY_PLACEMENT` now says so.
+
+| Audit (`VLAB_ONLY_TRAYS=FM`, 6 fps) | Code | Arm | Movers | All |
+|---|---|---|---|---|
+| [`alloy_prep_r11a.json`](../out/collisions/alloy_prep_r11a.json), round 10's rules, F1 at its old place | round 10's | 0 of 1423 | | **0** |
+| [`alloy_prep.json`](../out/collisions/alloy_prep.json), stricter rules, F1 at its new place | round 10's | 1 of 1423 | 55 | **56** |
+
+Not re-rendered this round (the coordinator: chapters 4 and 6 audit only, all four render slots taken); the committed
+MP4 is round 10's.
+
+Seen in the other chapters and true here too, but not changed: the MiR's caddy (`CADDY`, x -130 to 95) stands on the
+cabinet's 780 mm inside the arm's 20 mm mounting plate (`props.mir250` draws the plate, |x| < 170 mm, as part of the
+cabinet), so only its top 10 mm shows; its seats are at 810 mm, over the plate's top, so the parts on it don't touch
+the plate. The holder's rest reaches 20 mm over the plate's edge in the same way.
+
+What the stricter audit found (none of it fixed this round; the arm itself is clear but for one frame):
+- **Camera F1's new place is clear of the arm**: 213 mm at the closest (a held disc, in the disc changes). F0, 12.2 mm
+  (the wrist camera at the press), and the bay unit, 247 mm. Nothing touches.
+- **The arm: 1 frame**, the hot mount set into the holder's pocket deeper than 1.5 mm (`Mount`).
+- **The movers check, 55 frames, mostly the machines' own processes drawn as solids:**
+  - the Carvera's end mill passes 25 mm into the steel puck while it faces the slice (15 frames). The cut should
+    take 0.4 mm off the slice's face only, so the tool's path in `r8_prep.cnc` needs to stop at the puck's face;
+  - the PX500's pistons press 14 frames into the holder (they press the mounts, by design; the holder's apertures or
+    the pistons' stroke need the 1.5 mm to be met, or the pistons drawn as pressing the mounts, not the holder);
+  - the MX400's compound (granules), the finished mount and the doser against the coupon, the stopper and the closure
+    (22 frames): the compound fills round the coupon by design, so it is a non-solid until it cures; not registered in
+    time;
+  - **the Carvera's lid, at our actuator's 65 deg, rises 999 mm "into" tray H (the tray stored over Shuttle 2's
+    opening) and 50 mm into the bay's overhead camera** (4 frames). At Makera's 40 deg no arm pose reached the vise
+    (round 8's probe), so the lid needs another way to open (a sliding cover) or the slot over the opening needs the
+    room; a real interference, open for the lab stream (the slots) and this chapter.
+- **The PX500's tour clip** (`out/instruments/polisher.*`, not this chapter's audit): audit-a's `interference.py` finds
+  the disc handles passing 12-13 mm through each other and through the head's housing while discs are swapped
+  (frames 199-202, 314-317, 335 of the tour). Open.
+
+
+## Round 15 (2026-11-23): the base cameras and the Class D unit on the MiR
+
+Sterling (PR #318, 2026-11-23): "re-render everything in a self-consistent and cohesive way. Fix collisions,
+nonsensical parts, etc." Every MiR250 now carries #364's three base cameras (`props.BASE_CAMS`: a 2040 mast at the
+base's back-left corner to 1.80 m, a 2020 post with a camera at 0.88 m at each end of the cabinet) and the safety PR's
+Class D unit on the cabinet's -y side (`safety.mir_meshes`, 208 mm out, 1.14 m tall). This chapter had opted out of
+the cameras (`props.BASE_CAMS_OPT_OUT`) because #364's audit found the arm going through them; the list is empty now.
+
+What the audit found with both on the MiR (`VLAB_ONLY_TRAYS=FM ARM_AUDIT=1 VIZ3D_FPS=6`, round 11's strict rules),
+and what changed:
+
+| Where | What hit what | Why | Fix |
+|---|---|---|---|
+| PX500, every disc change (144 arm frames) | the upper arm through the bay, the forearm into the cabinet, the mast and the left camera, a held disc into the Class D unit | a disc came 470 mm out from the platen before the move to the magazine, which put the wrist over the base's left end; with the mast and the left camera there, no IK branch had clear lines (`note: no IK branch with clear lines`), the planner then had no clear end pose, and the moves fell back to straight joint lines | the disc comes out 340 mm (`out_pol`): 3 of 8 IK branches clear both ways (`PREP_SERVE=polish`, at 470 none, at 400 two). At 340 the disc's back edge is 190 mm in front of the platen's centre, and its lines and the planned move on are clear |
+| Done (4) | the forearm into the cabinet and the left camera | the arm was left in a colliding pose by the last disc change | the same |
+| MX400, the hot mount into the holder (1) | the mount 12 mm into the holder | the holder is face down then, and its pockets had a ledge at the back: the mount went in from the back, through the ledge | plain bores right through, the mount held either way up by the assumed O-ring (round 9's option 3); the pistons press the mounts' backs through the same bore |
+| Carvera, tray M going back (3 movers) | the lid into tray H, the slot over the opening | the lid was left open at 65 deg (957 mm tall) when the tray went back into the column | the lid closes before tray M goes back. Presented, the open lid's top is at 1814 mm (957 mm over the tray), under the header (1829) and the bay's roof (1910); no audited frame has it touching anything, so its 65 deg stays |
+| Carvera, facing (15 movers) | the end mill 25 mm into the steel puck | `r8_prep.cnc` set the spindle for a 12 mm stick-out, but the end mill is drawn 50 mm under its collar: its tip went 37 mm below the puck's top | the tip at the puck's top (`r8_prep.py`) |
+| PX500, every grind (14 movers) | the pistons into the holder | their 29 mm feet in the holder's 30 mm apertures, and the stroke ignored the feet's 4 mm, so they went 4 mm into the mounts | the bores (above), and the stroke 8 mm, not 12: the feet stop on the mounts' backs (`r8_prep.py`) |
+| MX400 (4 movers) | the doser's spout and the falling compound into the closure's pivot knob; the stopper into the closure | the spout passed 14 mm through the pivot knob on its swing, and the compound fell while the chute swung; the closure swung off while the ram was already pushing the stopper up | the chute 6 mm higher with a 12 mm spout (`r8_prep.DOSER`); the chute swings in, pours, stops, swings back; the closure off first, then the ram, as in the video |
+| MX400, the cycle (17 movers) | the loose compound into the stopper and the closure (13); the pressed mount into the coupon (4) | a rigid 55 mm charge rode the ram's 35 mm up; the mount faded in round the coupon while both moved | inside the closed mold (hidden either way) the compound is drawn as the pressed mount from the stroke's start, so mount and coupon ride the ram as one |
+
+The arm's moves in the Holder step, where the holder is turned over by its tab at the back of the MiR, beside the Class
+D unit and 140 mm from the mast, were clear as they were.
+
+| Audit (`VLAB_ONLY_TRAYS=FM`) | fps | Arm | Movers | All |
+|---|---|---|---|---|
+| `alloy_prep_basecams.json` (#364, cameras, no Class D unit, round 13's code) | 15 | 361 of 3539 | | 489 |
+| before this round's fixes (cameras and Class D unit) | 6 | 149 of 1423 | 54 | 199 |
+| the arm's fixes, the lid, the bores, the end mill, the pistons | 6 | **0** of 1430 | 22 | 22 |
+| **final**: also the press's doser, pour, closure and cycle (`ARM_AUDIT_TAG=r15fix_ch6_10fps`) | 10 | **0** of 2379 | **1** | **1** |
+
+The one frame left is the work itself: in the final polish the head lowers the holder onto the cloth, into the 1 um
+alumina drawn on it (`F0_polisher:powder`, a suspension, not a solid). The pistons on the mounts' backs and the end mill
+through the slice's 0.4 mm skin touch by design, within the 1.5 mm the movers check allows.
+
+On screen the build is now "Al-10Si", as the route prints it (chapter 1's charge: 5N Al and Si, topped up with
+AlSi10Mg powder); the older rounds above keep the name they used.
+
+`r8_prep.py`'s changes (the end mill's depth, the pistons' stroke, the doser's height) also show in the tour clips of
+the Carvera, the PX500 and the MX400 (`out/instruments/{cnc,polisher,mount_press}.*`) once they are re-rendered.
+
+## Round 21 (2026-12-05): the MiR250's body at the mounting press
+
+`audit_mir.py` (PR #321's, ported in round 21) checks the MiR250s' own bodies against everything, at any depth. In
+this chapter it reports **833 of 3,565 frames**, all of them the one stop at the mounting press ("Mount", frames
+1294-2197): unit 0 stands at (-800, -1932) (`X_PRESS`), and the west face of its skirt (z 0-30, 20 mm inside the body,
+so at x -1180) lies exactly on the edge of the foot plate under the Shuttle 1 dock's camera target (the post at
+(-1330, -1742), its 300 x 300 x 12 mm foot from x -1480 to -1180). The two faces share a plane: a touch at zero depth,
+with the body's shell 20 mm over the plate. The chapter's own moving-part check asks for a contact deeper than 1.5 mm,
+so it stays at 2 frames (the holder into the alumina)
+([`alloy_prep_mir.json`](../out/collisions/alloy_prep_mir.json)). The bay cameras: no frame in collision, the wrist
+camera 102 mm from the front unit at its nearest ([`alloy_prep_baycam.json`](../out/collisions/alloy_prep_baycam.json)).
+
+Nothing was changed, since moving the stop changes the clip. **The fix, tested without rendering:** with
+`X_PRESS = -780` (the stop 20 mm further east, on a copy of the script) the same run gives **0 of 3,564** MiR250
+frames ([`alloy_prep_r21_x780_mir.json`](../out/collisions/alloy_prep_r21_x780_mir.json)). The arm still has 0
+frames, the moving parts the same 2 (the holder into the alumina, now frames 3712-3713: the drive is one frame
+shorter; [`alloy_prep_r21_x780.json`](../out/collisions/alloy_prep_r21_x780.json)) and the wrist camera is still
+102.0 mm from the front unit
+([`alloy_prep_r21_x780_baycam.json`](../out/collisions/alloy_prep_r21_x780_baycam.json)). The planner prints the
+same 26 messages; one of the six moves at the press takes 3 via poses where it took 2. Moving the target 20 mm
+west instead is not tested. To apply it: set `X_PRESS = -780.0` in `alloy_prep.py`, run
+`ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_prep.py`, and render
+chapter 6 (`python3 render_r21.py queue ch6`).

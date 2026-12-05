@@ -5,19 +5,76 @@ high-speed, starting by the hour, then day-by-day, then by weeks and months show
 number of unique alloys fully tested and printed."
 
 ```bash
-python3 timelapse.py model                                   # the throughput model -> out/timelapse_model.json
+python3 timelapse.py model                                   # the model, upkeep booked -> out/timelapse_model.json
 PREVIEW=1 VIZ3D_FPS=6 xvfb-run -a python3 timelapse.py       # nine frames -> /tmp/preview_timelapse.png
 VIZ3D_FPS=6 xvfb-run -a python3 timelapse.py                 # -> out/mp4/timelapse.mp4, out/timelapse.gif, still
 python3 timelapse.py gif                                     # the GIF again from the MP4, under 4.9 MB
 ```
 
+## Round 10: upkeep in the schedule and on screen
+
+Sterling, on PR #318 (2026-11-07): "Something that's been on my mind is maintenance over long-term and how that gets
+handled in workflows." The finale used to run the lab with no maintenance beyond Friday afternoons and two failure
+rates. Now `timelapse.sims()` books `upkeep.py`'s 121 tasks and 28 failure modes into the same greedy schedule, and
+the film shows them. [notes/upkeep.md](upkeep.md) is the model and its answer.
+
+**On screen:**
+- **The person on shift** (lab coat) is drawn where their task is, at the hour and day scales:
+  - at the atomizer for each run's crucible hour;
+  - at a Shuttle's opening with the tray held there;
+  - at a floor machine;
+  - beside a unit on its charger.
+  At a desk they aren't drawn. A vendor (navy jacket) is drawn the same way during their visit.
+  - **Round 11: the figures are `people.Person`,** MakeHuman's CC0 base mesh skinned to its skeleton and dressed for
+    the lab (notes/upkeep_clip.md), not round 10's capsule figure (Sterling: "kind of a cringy looking human"). The
+    vendor has a navy jacket, darker skin and hair, so the two read apart. Each is posed at its spot every frame: two
+    working poses a few frames apart, the hands on the work and the head turned to it.
+  - At a Shuttle's opening the person now stands 260 mm off the cover's lip, not 330, and stoops 18 deg. That way the
+    new figure's hands reach the tray's front edge (within 6 mm, checked on its skeleton) and its coat stays 35 mm
+    clear of the lip.
+- **An opening held by a person or a vendor shows its tray there,** and the units keep off that Shuttle's dock, as
+  the MiR drives off in the upkeep clip. A unit under upkeep, or stopped by a fault, waits on its charger.
+- **The beacons:**
+  - amber while a machine or a Shuttle is out for upkeep, a person at it or not;
+  - red while a fault waits for the next shift or for parts (a dripped run stays red too);
+  - blue while the arm runs a check on it, as when it loads one.
+  At the week and month scales a beacon is red or amber when that was over 2 h of its last day.
+- **"Running now"** lists the upkeep first, each row with a dot in its beacon's colour: the person's task, a vendor's
+  visit, a fault waiting, the arm's checks.
+- **A card of counters at the right edge,** over the racking and above the chart (a model, like the rest). A first
+  version ran as a strip under the ribbon, but it hid the north row's beacons and the Shuttles' tops. The card shows:
+  - the person's hours this week, of 40 (crucible and upkeep);
+  - upkeep so far: people's hours and the arms' check hours;
+  - tasks done, and repairs;
+  - availability so far: the route's stations on average, the atomizer, the two units.
+- **The chart and the totals card** add the year with no upkeep at all, as round 8 had it: a faint line, and a row.
+
+**What it costs** (`out/timelapse_model.json` `upkeep`, the same numbers as `out/upkeep_model.json`):
+- **309 alloys fully tested in the year, not 324;** 360 atomized, not 378 (round 11, with the stores J, N and O
+  passive: the per-tray tasks and failures on the twelve powered trays). Planned upkeep alone costs nothing
+  measurable; the failures cost the 15. The failures are seed 303's, the unluckiest of eight seeds tried: seeds 1-7
+  give 312-318 (notes/upkeep.md, Caveats).
+- **The person:** 31 of 40 h a week, 13 of them at the crucible; 38.6 h in the busiest week.
+- **Availability:** the stations 98.9 % on average; the Aconity MIDI 95.0 %; the units 95.3-95.4 %; the atomizer
+  96.4 %.
+
 ## The render
 
-- **[MP4](../out/mp4/timelapse.mp4):** 525 frames at 6 fps, 87.5 s, 9.5 MB.
-- **[GIF](../out/timelapse.gif):** 400 px at 3 fps, 3.8 MB.
-- **[Still](../out/timelapse_still.png):** month by month.
-- **Cost:** 28 min in one slot (19:11-19:40 UTC), 2.8 s a frame with every tray built.
+- **[MP4](../out/mp4/timelapse.mp4), [GIF](../out/timelapse.gif), [still](../out/timelapse_still.png)** (month by
+  month).
+- **Round 8's render, for the record:** 9.5 MB, its GIF 3.8 MB, 28 min in one slot (19:11-19:40 UTC), 2.8 s a frame.
 - **Not checked:** no arm audit, since the units' poses are shown, not planned (see Caveats).
+- **Round 11's render** (`0578068`, what the MP4, the GIF and the still now are):
+  - 525 frames at 6 fps, 87.5 s; MP4 9.2 MB; GIF 4.1 MB.
+  - It has round 11's people (`people.Person`), the re-run year (309 alloys fully tested, 26 cameras) and the lab
+    stream's round-11 lab: the jar stores passive, tray E's camera E1 behind the iMicro.
+  - 28 min in one slot (03:32-04:00 UTC, then the GIF to 04:03), 2.9 s a frame with every tray built.
+  - Not previewed: the people are the maintenance clip's figure, checked there.
+- **Round 10's render, with upkeep:**
+  - 525 frames at 6 fps, 87.5 s; MP4 9.2 MB; GIF 400 px at 3 fps, 3.7 MB.
+  - 26 min in one slot (23:11-23:37 UTC, then the GIF to 23:41), about 2.7 s a frame with every tray built.
+  - Its preview was built with `VLAB_ONLY_TRAYS=ABDEFJKLMNO` (4 GB) to get a slot sooner. The render builds every
+    tray, as before.
 
 ## What the clip shows
 
@@ -121,19 +178,41 @@ and two room-temperature and two hot E8 tests on the 68FM-100 (all assumed).
 | Screening build: logs and powder-bed images | 0.35 |
 | Tensile with the extensometer's record | 0.1-0.3 |
 
-The powder data are small. Stream video: the 32 cameras the set-up puts in (30 on trays, 2 over the bays), each kept
-at 1 Mbit/s, 24 h a day (assumed).
+The powder data are small. Stream video: the 28 cameras the set-up puts in (24 on the twelve powered trays, 4 in the
+bays, two each since round 14; round 10 counted 32, before the stores J, N and O lost theirs, and rounds 11-18 counted
+one a bay, 26), each kept at 1 Mbit/s, 24 h a day (assumed).
 
 ## What it gives
 
+With upkeep and failures booked (round 11's re-run, what the finale now shows); round 19: the video column for 28 stream cameras, two in each bay since round 14, where `cameras()` had counted one, 26):
+
 | By | Atomized | Printed | Fully tested | Promoted | Runs | Powder | Tensile tests | Instrument data | Video |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.35 TB |
-| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.4 TB |
-| 4 weeks | 19 | 17 | 17 | 1 | 30 | 7.4 kg | 72 | 99 GB | 9.7 TB |
-| 13 weeks | 86 | 74 | 74 | 6 | 156 | 38 kg | 320 | 0.47 TB | 31 TB |
-| 26 weeks | 184 | 158 | 158 | 15 | 338 | 83 kg | 692 | 1.0 TB | 63 TB |
-| 52 weeks | 378 | 324 | 324 | 31 | 702 | 173 kg | 1,420 | 2.1 TB | 126 TB |
+| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.30 TB |
+| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.1 TB |
+| 4 weeks | 19 | 16 | 16 | 0 | 30 | 7.4 kg | 64 | 95 GB | 8.5 TB |
+| 13 weeks | 77 | 66 | 66 | 6 | 139 | 34 kg | 288 | 0.42 TB | 28 TB |
+| 26 weeks | 173 | 149 | 149 | 14 | 318 | 78 kg | 652 | 0.96 TB | 55 TB |
+| 52 weeks | 360 | 309 | 309 | 30 | 667 | 164 kg | 1,356 | 2.0 TB | 110 TB |
+
+With no maintenance (round 8, kept in `out/timelapse_model.json` as `totals_without_upkeep`):
+
+| By | Atomized | Printed | Fully tested | Promoted | Runs | Powder | Tensile tests | Instrument data | Video |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 day | 1 | 1 | 1 | 0 | 1 | 0.3 kg | 4 | 4.6 GB | 0.30 TB |
+| 1 week | 5 | 5 | 5 | 0 | 5 | 1.4 kg | 20 | 23 GB | 2.1 TB |
+| 4 weeks | 19 | 17 | 17 | 1 | 30 | 7.4 kg | 72 | 99 GB | 8.5 TB |
+| 13 weeks | 86 | 74 | 74 | 6 | 156 | 38 kg | 320 | 0.47 TB | 28 TB |
+| 26 weeks | 184 | 158 | 158 | 15 | 338 | 83 kg | 692 | 1.0 TB | 55 TB |
+| 52 weeks | 378 | 324 | 324 | 31 | 702 | 173 kg | 1,420 | 2.1 TB | 110 TB |
+
+- **With upkeep, the first alloy is fully tested 16 h after the lab starts,** the same as with none (round 10's draw
+  put the MIDI's weekly clean and a recoater crash on day 1, and said 23 h).
+- **From atomized to fully tested is a median of 14.6 h,** but up to 191 h when an alloy waits on a repair or a part.
+- **The atomizer uses 658 of its 702 staffed run slots.** The rest are lost to its faults, a part from AMAZEMET and
+  the days its person is busy with a repair.
+
+The bullets below are round 8's, with no maintenance:
 
 - **The atomizer is the bottleneck.** It uses every staffed run slot of the year (702 of 702). Its busy share is only
   21 %, because the slots, not the machine, set the pace.
@@ -149,9 +228,10 @@ at 1 Mbit/s, 24 h a day (assumed).
 
 - **This is a model of the lab running as designed, not a measurement or a forecast.** The rates of the steps the lab
   hasn't run yet (the screening build, the automated sample prep and characterization) are guesses, marked as such.
-- **The schedule is greedy, not optimised.** It has no breakdowns beyond the two failure rates and Friday afternoons,
-  no holidays, and no waiting for the optimiser. A new composition is always ready. People's time beyond the crucible
-  isn't counted: restocking, replacing worn discs, sieve cleaning, the crucible stock.
+- **The schedule is greedy, not optimised.** It has no holidays and no waiting for the optimiser, and a new
+  composition is always ready. Since round 10 it books upkeep.py's maintenance, restocking and seeded failures, and
+  counts the person's time on them (notes/upkeep.md). Before that it had no breakdowns beyond the two failure rates
+  and Friday afternoons.
 - **Transfers are booked only at a step's start,** for 6 min, so the units' load is understated.
 - **The screening build's miniature tensile specimens are an assumption.** Chapter 5's E8 subsize bars are 100 mm
   long and need the full 170 mm plate, so a 55 mm kit build can only hold miniature specimens. Which geometry, and

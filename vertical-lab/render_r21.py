@@ -1,0 +1,276 @@
+"""Round 21 (#303, PR #318): the render list. render_r19.py's job table (render_r16.py's, with rounds 17's and 19's
+changes) with the folder changed to out/r21/ (git-ignored), and every job that feeds the long-form put into a group:
+A, B and C, three groups of about equal render time for round 21's three render runs, and R19, the clips round 19
+drew (on today's scene already, but no render outlives its runner).
+
+Sterling, 2026-12-05 (PR #318): "End with the list of clips that are still not on today's scene, each with the command
+that renders it and a measured or estimated time, split into three groups of about equal render time. Part 2 uses
+that list."
+
+    python3 render_r21.py list [A|B|C|R19]     # each job: the round its frames are from, its scene, frames, minutes
+    python3 render_r21.py table [A|B|C|R19]    # the same as a Markdown table, with each job's command
+    python3 render_r21.py cmd JOB ...          # a job's render as one shell line
+    python3 render_r21.py queue A | JOB ...    # start a group (stalest first) or the jobs named, detached, through
+                                               # runner_guard.py: logs /tmp/rl21/, clips out/r21/, each auditing itself
+    python3 render_r21.py check [A | JOB ...]  # outputs: frames, fps, and the inline audit's frames in collision
+    python3 render_r21.py fabjoin              # the nine fabrication clips -> out/r21/fabrication_tour.mp4
+    python3 render_r21.py collect              # chapter 2's spliced MP4 -> out/r21/alloy_atomize.mp4
+    python3 render_r21.py basecams             # the two base-camera halves -> out/r21/base_cameras.mp4
+
+Two heavy renders at once: `echo 2 > /tmp/vlab_slots/nslots` before queueing (runner_guard.py's default is three).
+
+CLIPS says, for each job, which round drew the frames the long-form has today (out/collisions/round<N>_summary.json's
+this_pass and recovered_from), what its scene is built on, and what a render on today's code would draw differently.
+For most that is nothing: the picture is the same and only the file is old, cut out of a YouTube copy once for each
+long-form since (round 15's clips three times, rounds 16's and 17's twice, round 18's once).
+
+TIMED is from round 21's timing runs of 2026-12-05 on a 4-core GitHub runner, two jobs at a time. Each ran the job's
+whole render as `queue` starts it (1280 x 720, the inline audit on), but drew and audited only every tenth frame and
+kept nothing; the build, the clip's own code for every frame and the held frames ran in full. The estimate is that
+run's time with the drawing and the audit scaled back up to every frame (a one-time cost, such as the audit's first
+call building its collision world, is counted once). Six clips were also drawn whole in the same session: the
+estimate came out between 15 % under and 20 % over (form4 54 s drawn and 46 estimated, tensile_h 60 and 61, safety 99
+and 113, packaging 130 and 156, storage 286 and 320, vlm_services 424 and 423).
+Read a job's minutes as one slot's time with another job beside it, give or take a fifth; a group's wall-clock at two
+jobs at a time is about half its sum. Two were not sampled: the 2-D route diagrams (`dag`) were timed whole (67.5 s),
+and the finale (timelapse.py) draws every frame itself, so its run was a plain render, stopped at frame 510 of 1,313
+(1.84 s a frame so far and rising, 2.9 min before the first: about 45 min). Chapter 2's splice of the lab's footage
+after its render is not in its minutes.
+
+The ICP-MS clip and the scale-up stand on studio floors of their own, so they too draw the same picture today; the
+plan's first render run gives the ICP-MS station a place on the lab's floor first. The night pass (floor_pass.py, 2-D)
+is committed (out/mp4/floor_pass.mp4), so it is not a job here.
+"""
+from __future__ import annotations
+
+import sys
+
+import render_r16 as R
+import render_r19  # noqa: F401  (rounds 17's and 19's job-table changes, and every clip auditing itself)
+
+R.R16 = R.OUT / "r21"
+R.COMMON["VIZ3D_HD_DIR"] = "r21"
+R.LOGS = R.Path("/tmp/rl21")
+
+GAS = "the Aconity's gas panel 145 mm further back (round 17 moved it after these frames)"
+AG = "the machining cell's AirGradient 300 mm lower on its fence (round 19)"
+# job: (the long-form's clip, the round that drew the frames it has today, its scene, what today's code draws that
+# those frames don't: "" for the same picture). Scenes: "lab" is setup_lab.build's whole lab with its floor props;
+# "vlm" is services.build_vlm's Shuttle with its docks; "own floor" is a floor of the clip's own with lab_props.py's
+# props on it (rounds 18 and 19); "studio" is a floor of the clip's own with none; "2-D" is drawn without a scene
+CLIPS = {
+    "setup": ("setup_lab", 17, "lab", f"{GAS}: the frames have the Aconity set down 12 mm into its old post; {AG}"),
+    "svc_hookups": ("vlm_hookups", 17, "vlm", ""),
+    "svc_services": ("vlm_services", 17, "vlm", ""),
+    "svc_cabling": ("vlm_cabling", 18, "lab", AG),
+    "svc_baycam": ("bay_camera", 18, "vlm", ""),
+    "basecams_vlm": ("base_cameras (the VLM half)", 18, "vlm", ""),
+    "coupling": ("vlm_coupling", 15, "studio", ""),
+    "t_stream_cam": ("stream_cam", 15, "studio", ""),
+    "safety": ("safety", 16, "studio", ""),
+    "safety_batch": ("safety_batch", 17, "lab", f"{GAS}; {AG}"),
+    "ot2": ("ot2_corrosion_prep", 15, "studio", ""),
+    "t_cubxl_corrosion": ("cubxl_corrosion", 15, "studio", ""),
+    "icpms": ("icpms", 15, "studio", ""),
+    "workflow": ("vlm_workflow", 18, "lab", AG),
+    "dag": ("dag/route_dag_ch1 to ch7", 15, "2-D", ""),
+    "ch1": ("alloy_charge", 18, "lab", AG),
+    "ch2": ("alloy_atomize", 18, "own floor", ""),
+    "ch3": ("alloy_print", 18, "own floor", ""),
+    "ch4": ("alloy_powder", 18, "lab", AG),
+    "ch5": ("alloy_workflow", 18, "lab", AG),
+    "ch6": ("alloy_prep", 18, "lab", AG),
+    "ch7": ("alloy_characterize", 18, "lab", AG),
+    "t_tensile_h": ("tensile_h", 15, "studio", ""),
+    "t_glovebox_tray": ("glovebox_tray", 15, "studio", ""),
+    "t_glovebox": ("glovebox", 15, "studio", ""),
+    "t_fumehood": ("fumehood", 15, "studio", ""),
+    "t_fumehood_tray": ("fumehood_tray", 15, "studio", ""),
+    "t_storage": ("storage", 15, "studio", ""),
+    "t_powder_store_feed": ("powder_store_feed", 15, "studio", ""),
+    "t_powder_store_lots": ("powder_store_lots", 15, "studio", ""),
+    "t_packaging": ("packaging", 15, "studio", "the label's QR code scans (round 21)"),
+    "f_metalone": ("fabrication_tour 1/9", 16, "studio", ""),
+    "f_snowpod": ("fabrication_tour 2/9", 16, "studio", ""),
+    "f_mprint": ("fabrication_tour 3/9", 16, "studio", ""),
+    "f_meltio_m450": ("fabrication_tour 4/9", 16, "studio", ""),
+    "f_form4": ("fabrication_tour 5/9", 16, "studio", ""),
+    "f_form_wash": ("fabrication_tour 6/9", 16, "studio", ""),
+    "f_form_cure": ("fabrication_tour 7/9", 16, "studio", ""),
+    "f_stencil": ("fabrication_tour 8/9", 16, "studio", ""),
+    "f_lumenpnp": ("fabrication_tour 9/9", 16, "studio", ""),
+    "t_ded": ("ded", 15, "studio", ""),
+    "t_hip": ("hip", 15, "studio", ""),
+    "scaleup": ("scaleup", 16, "studio", ""),
+    "upkeep": ("upkeep_clip", 18, "lab", AG),
+    "waste": ("waste_clip", 18, "lab", AG),
+    "atom_cameras": ("atom_cameras", 19, "own floor", ""),
+    "atom_latch": ("atom_latch", 19, "own floor", ""),
+    "atom_container": ("atom_container", 19, "own floor", ""),
+    "atom_vacuum": ("atom_vacuum", 19, "own floor", ""),
+    "atom_plate": ("atom_plate", 19, "own floor", ""),
+    "atom_crucible_out": ("atom_crucible_out", 19, "own floor", ""),
+    "atom_bn": ("atom_bn", 19, "own floor", ""),
+    "atom_crucible_in": ("atom_crucible_in", 19, "own floor", ""),
+    "machining": ("machining_cell", 19, "own floor", ""),
+    "floorclean": ("floor_clean_people", 19, "own floor", ""),
+    "basecams_atom": ("base_cameras (the atomizer half)", 19, "own floor", ""),
+    "finale": ("timelapse", 19, "lab", ""),
+}
+
+# round 21's timing runs: job -> (frames at the job's rate, seconds before its first frame, estimated minutes)
+TIMED = {
+    "setup": (2066, 172, 31.4), "svc_hookups": (595, 98, 9.0), "svc_services": (567, 83, 7.0),
+    "svc_cabling": (531, 180, 35.9), "svc_baycam": (499, 85, 5.7), "basecams_vlm": (372, 114, 7.0),
+    "coupling": (2295, 38, 10.7), "t_stream_cam": (594, 3, 0.8), "safety": (829, 5, 1.9),
+    "safety_batch": (1014, 64, 5.4), "ot2": (795, 22, 14.5), "t_cubxl_corrosion": (3072, 4, 27.2),
+    "icpms": (1490, 10, 12.6), "workflow": (1628, 176, 40.9), "dag": (1646, 0, 1.1), "ch1": (4616, 81, 55.1),
+    "ch2": (4184, 84, 27.0), "ch3": (4018, 39, 31.1), "ch4": (3210, 106, 28.2), "ch5": (5785, 83, 49.4),
+    "ch6": (4224, 85, 38.2), "ch7": (3700, 113, 38.2), "t_tensile_h": (522, 2, 1.0), "t_glovebox_tray": (933, 2, 3.8),
+    "t_glovebox": (294, 3, 0.8), "t_fumehood": (513, 3, 1.6), "t_fumehood_tray": (420, 3, 1.5),
+    "t_storage": (924, 3, 5.3), "t_powder_store_feed": (657, 4, 5.5), "t_powder_store_lots": (651, 3, 5.4),
+    "t_packaging": (873, 3, 2.6), "f_metalone": (657, 3, 1.4), "f_snowpod": (651, 3, 1.4), "f_mprint": (933, 4, 1.9),
+    "f_meltio_m450": (570, 3, 1.2), "f_form4": (375, 2, 0.8), "f_form_wash": (360, 2, 0.6),
+    "f_form_cure": (294, 3, 0.7), "f_stencil": (357, 2, 0.6), "f_lumenpnp": (1233, 3, 2.0), "t_ded": (732, 3, 2.2),
+    "t_hip": (531, 2, 1.5), "scaleup": (1724, 4, 7.3), "upkeep": (1893, 107, 20.1), "waste": (1759, 90, 10.3),
+    "atom_cameras": (1581, 170, 15.3), "atom_latch": (1400, 9, 4.8), "atom_container": (935, 11, 3.8),
+    "atom_vacuum": (2240, 11, 11.8), "atom_plate": (2278, 11, 10.0), "atom_crucible_out": (1696, 19, 7.8),
+    "atom_bn": (2324, 9, 7.5), "atom_crucible_in": (2214, 15, 7.6), "machining": (2334, 3, 6.9),
+    "floorclean": (500, 220, 6.4), "basecams_atom": (318, 8, 1.4), "finale": (1313, 175, 45.0),
+}
+
+# A, B, C: the 45 jobs whose frames are older than round 19's, in three groups of about equal estimated time. Each
+# starts from one of the integration plan's three render runs (notes/integration-plan-2026-12-05.md, section 4.4):
+# A from V2 (ICP-MS, the scale-up, the two corrosion clips), B from V3 (the station tours, the two safety clips), C
+# from V4 (the clips its new animation touches); the rest is shared out to even the minutes. A also has
+# basecams_atom, round 19's (1.4 min), so that the base-camera clip's two halves are drawn together.
+# R19: round 19's other eleven, on today's scene; `queue R19` draws them again so that their files exist
+GROUPS = {
+    "A": ["icpms", "scaleup", "ot2", "t_cubxl_corrosion", "setup", "ch3", "ch4", "upkeep", "svc_baycam",
+         "basecams_vlm", "basecams_atom"],
+    "B": ["t_tensile_h", "t_glovebox_tray", "t_glovebox", "t_fumehood", "t_fumehood_tray", "t_storage",
+         "t_powder_store_feed", "t_powder_store_lots", "t_packaging", "safety", "safety_batch", "ch6", "ch7",
+         "svc_cabling", "svc_hookups", "svc_services", "coupling", "f_metalone", "f_snowpod", "f_mprint",
+         "f_meltio_m450", "f_form4", "f_form_wash", "f_form_cure", "f_stencil", "f_lumenpnp", "t_ded", "t_hip",
+         "t_stream_cam", "dag"],
+    "C": ["ch5", "ch1", "ch2", "workflow", "waste"],
+    "R19": ["atom_cameras", "atom_latch", "atom_container", "atom_vacuum", "atom_plate", "atom_crucible_out",
+           "atom_bn", "atom_crucible_in", "machining", "floorclean", "finale"],
+}
+JOINS = {"fabjoin": [n for n in CLIPS if n.startswith("f_")], "collect": ["ch2"],
+         "basecams": ["basecams_vlm", "basecams_atom"]}
+
+
+def minutes(names) -> float:
+    return sum(TIMED[n][2] for n in names)
+
+
+def stalest_first(names) -> list[str]:
+    """The oldest frames first, then the clips whose picture changes, then the longest."""
+    return sorted(names, key=lambda n: (CLIPS[n][1], not CLIPS[n][3], -TIMED[n][2]))
+
+
+def expand(args) -> list[str]:
+    out: list[str] = []
+    for a in args:
+        out += stalest_first(GROUPS[a]) if a in GROUPS else [a]
+    return out
+
+
+def command(n: str) -> str:
+    """The job's render as one shell line: what `queue` starts through runner_guard.py."""
+    argv, env, _, _, _ = R.JOBS[n]
+    e = dict(R.COMMON, **env, VIZ3D_FPS=str(R.fps_of(n)))
+    return "env " + " ".join(f"{k}={v}" for k, v in e.items()) + " xvfb-run -a python3 " + " ".join(argv)
+
+
+def after(names) -> list[str]:
+    """The joins a set of jobs needs once they have rendered."""
+    return [f"python3 render_r21.py {j}" for j, parts in JOINS.items() if any(n in parts for n in names)]
+
+
+def listing(groups) -> str:
+    rows = []
+    for g in groups:
+        names = stalest_first(GROUPS[g])
+        rows.append(f"Group {g}: {len(names)} jobs, {minutes(names):.0f} min of one slot "
+                    f"(about {minutes(names) / 120:.1f} h at two at a time)")
+        for n in names:
+            clip, rnd, scn, chg = CLIPS[n]
+            fr, build, est = TIMED[n]
+            done = "  (in out/r21/)" if all((R.R16 / o).exists() for o in R.JOBS[n][4]) else ""
+            rows.append(f"  {n:20s} round {rnd}  {scn:9s} {fr:5d} frames @{R.fps_of(n):2d}  {R.JOBS[n][2]:5d} MB  "
+                        f"{est:5.1f} min  {clip}{done}")
+            if chg:
+                rows.append(f"  {'':20s} today's code: {chg}")
+        for j in after(names):
+            rows.append(f"  then: {j}")
+    return "\n".join(rows)
+
+
+def table(groups) -> str:
+    rows = []
+    for g in groups:
+        names = stalest_first(GROUPS[g])
+        rows += [f"**Group {g}**: {len(names)} jobs, {minutes(names):.0f} min of one slot, about "
+                 f"{minutes(names) / 120:.1f} h at two at a time. `python3 render_r21.py queue {g}`"
+                 + "".join(f", then `{j}`" for j in after(names)), "",
+                 "| Job | Clip | Frames from | Scene | Frames | Minutes | Today's code draws | Command (after `env "
+                 + " ".join(f"{k}={v}" for k, v in R.COMMON.items()) + "`) |",
+                 "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for n in names:
+            clip, rnd, scn, chg = CLIPS[n]
+            fr, build, est = TIMED[n]
+            argv, env, _, _, _ = R.JOBS[n]
+            e = dict(env, VIZ3D_FPS=str(R.fps_of(n)))
+            cmd = " ".join(f"{k}={v}" for k, v in e.items()) + " xvfb-run -a python3 " + " ".join(argv)
+            rows.append(f"| `{n}` | {clip} | round {rnd} | {scn} | {fr:,} | {est:.1f} | {chg or 'the same picture'} | "
+                        f"`{cmd}` |")
+        rows.append("")
+    return "\n".join(rows)
+
+
+def basecams() -> None:
+    """out/r21/base_cameras.mp4: this round's VLM half, then its atomizer half (both drawn at 15 fps, joined at 30, as
+    render_r19.basecams joined round 18's VLM half and round 19's atomizer half)."""
+    import subprocess
+    src_v, src_a = R.R16 / "base_cameras_vlm.mp4", R.R16 / "base_cameras_atomizer.mp4"
+    for p in (src_v, src_a):
+        if not p.exists():
+            sys.exit(f"{p} is missing: python3 render_r21.py queue basecams_vlm basecams_atom")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-i", str(src_v), "-i", str(src_a),
+                    "-filter_complex", "[0:v]fps=30,setsar=1,format=yuv420p[a];[1:v]fps=30,setsar=1,format=yuv420p[b];"
+                    "[a][b]concat=n=2:v=1:a=0[o]", "-map", "[o]", "-c:v", "libx264", "-preset", "veryfast", "-crf",
+                    "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(R.R16 / "base_cameras.mp4")],
+                   check=True)
+    print("->", R.R16 / "base_cameras.mp4", f"({src_v.name}, then {src_a.name})")
+
+
+if __name__ == "__main__":
+    cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("list", [])
+    if cmd == "queue":
+        if not args:
+            sys.exit("name a group (A, B, C, R19) or jobs")
+        R.queue(expand(args))
+    elif cmd == "check":
+        R.check(expand(args) or [n for g in GROUPS.values() for n in g])
+    elif cmd == "fabjoin":
+        R.fabjoin()
+    elif cmd == "collect":
+        import shutil
+        shutil.copy2(R.OUT / "mp4" / "alloy_atomize.mp4", R.R16 / "alloy_atomize.mp4")
+        shutil.copy2(R.OUT / "alloy_atomize.json", R.OUT / "clean" / "alloy_atomize.json")
+        print("alloy_atomize.mp4 and its spliced JSON ->", R.R16, "and out/clean/")
+    elif cmd == "basecams":
+        basecams()
+    elif cmd == "cmd":
+        for n in expand(args):
+            print(command(n))
+    elif cmd == "table":
+        print(table(args or list(GROUPS)))
+    else:
+        print(listing(args or list(GROUPS)))
+        if not args:
+            abc = [n for g in "ABC" for n in GROUPS[g]]
+            print(f"A + B + C: {len(abc)} jobs, {minutes(abc):.0f} min of one slot; with R19, "
+                  f"{minutes(abc) + minutes(GROUPS['R19']):.0f} min")

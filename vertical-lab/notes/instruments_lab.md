@@ -90,7 +90,11 @@ MX-Lab from its six hoppers; that is to be confirmed with Prof. Fang.
   - The touchscreen, E-stop and buttons are above a seam a little over half height.
   - The worktable is perforated, and six orange powder lines run to a coaxial nozzle.
 - **The base cabinet is an estimate.** Its size isn't published: about 900 mm wide and 1000 mm tall, scaled from the
-  Chalmers photo against the published 680 mm width.
+  Chalmers photo against the published 680 mm width. PR #321 looked again on 2026-11-04 and found it still
+  unpublished (its reading, not re-checked in round 21): InssTek's MX-Lab Technical Data (Ver1.0) gives the machine
+  "without accessories", and its 2024 brochure draws the laser generator, the powder feeders and the E-box inside the
+  machine, which suggests the cabinet holds none of them. What it holds and how tall it is are asked of InssTek in
+  [`procurement/production.md`](../procurement/production.md), section 15 (not sent).
 - **Illustrative parts.**
   - The six spokes' colours, copper to a pale alloy grey, stand for blends and are not compositions.
   - The O2 readout runs from 20.9 % to 50 ppm on a log scale; how long the purge takes is not published.
@@ -121,7 +125,13 @@ MX-Lab from its six hoppers; that is to be confirmed with Prof. Fang.
 - **The label insets are examples.**
   - The jar label's fields (sample ID, alloy, mass, date, lab) follow DAL's powder SOP (PR #187): "Label container
     with mixture composition and date".
-  - The QR code is a placeholder pattern, not a real code; no QR library was installed.
+  - The QR code is a real code since round 21 (PR #321's, brought over; a seeded placeholder pattern before). It
+    holds the label's five lines, one per line (`jar_qr_text()`, 86 bytes: version 5 at error correction L, 37 x 37
+    modules), drawn with whole-pixel modules (3 px at 720p) on a white quiet zone. `python3 instruments_lab.py qr`
+    draws the panel as the clip does ([`../out/packaging_qr.png`](../out/packaging_qr.png)) and reads it back with
+    OpenCV's detector, as drawn and after a JPEG at quality 40: the label's text, exactly, both times. It needs the
+    `qrcode` package and fails without it, rather than drawing a pattern that doesn't scan. The packaging tour in
+    the long-form is round 15's render and shows the placeholder until it is drawn again.
   - The shipping label's addresses are placeholders.
 - **Dangerous goods: a test decides, not the alloy's name** (49 CFR 172.101; 173.124-125).
 

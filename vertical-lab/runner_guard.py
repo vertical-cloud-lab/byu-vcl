@@ -24,6 +24,8 @@ in continuation 2; it left a slot and three cores idle behind a single-threaded 
 Light work (matplotlib panels, JSON, notes) needs no slot.
 
 * Slots are flock()ed files under /tmp/vlab_slots, so a slot frees itself when its process dies, however it dies.
+* Round 10: a waiter further back may go past waiters that are held up only by memory (backfill), unless one of
+  them has waited 15 minutes (see may_start). `status` lists the waiters.
 * Waiters queue in arrival order, except that `--quick` jobs (a PREVIEW=1 still, a tour still: a few minutes) go
   ahead of normal ones, and a normal job that has waited 20 minutes counts as quick. (Until 17:30 on 2026-11-05 it
   was a plain first-come turnstile, and a two-minute preview waited a quarter of an hour behind three renders.)
@@ -51,6 +53,16 @@ from pathlib import Path
 
 SLOT_DIR = Path("/tmp/vlab_slots")
 N_SLOTS = int(os.environ.get("VLAB_SLOTS", "3"))
+N_SLOTS_MAX = 6                 # lock files checked; /tmp/vlab_slots/nslots (round 11) changes the count live
+
+
+def n_slots() -> int:
+    """The slot count now: /tmp/vlab_slots/nslots if it holds a number (read on every pass, so the orchestrator can
+    open a fourth slot while jobs wait), else VLAB_SLOTS (3)."""
+    try:
+        return max(1, min(N_SLOTS_MAX, int((Path("/tmp/vlab_slots") / "nslots").read_text().strip())))
+    except (OSError, ValueError):
+        return N_SLOTS
 MEM_PER_WEIGHT = int(os.environ.get("VLAB_MEM_MB_PER_WEIGHT", "3000"))
 MEM_FLOOR = int(os.environ.get("VLAB_MEM_FLOOR_MB", "900"))
 SLOT_LOG = SLOT_DIR / "log.txt"
@@ -77,11 +89,40 @@ def log(path: Path, msg: str):
 
 QUEUE = SLOT_DIR / "queue"
 PROMOTE_S = 20 * 60          # a normal job waiting longer than this goes ahead of quick ones that came later
+# a job ahead that has waited this long without fitting stops others going past it; round 15: VLAB_BACKFILL_S, since
+# a queue of whole-lab renders that can only run two at a time otherwise leaves the other slots idle
+BACKFILL_S = int(os.environ.get("VLAB_BACKFILL_S", str(15 * 60)))
 
 
-def queue_rank(ticket: Path) -> int:
-    """This waiter's place among the live waiters: quick jobs first, then by arrival; a long wait counts as quick."""
+CAPS_FILE = SLOT_DIR / "caps.json"   # round 11: {"auditb": 1, ...}, at most that many slots per stream
+
+
+def stream_of(label: str) -> str:
+    """A job's stream: its label up to the first "-" (labels are <stream>-<job>)."""
+    return (label or "").split("-", 1)[0]
+
+
+def capped(label: str, held: list[dict] | None = None) -> bool:
+    """Round 11: whether this job's stream already holds as many slots as caps.json allows it. A capped waiter neither
+    starts nor holds up the waiters behind it (one stream took all three slots at 23:57 on 2026-11-13, while three
+    others waited for previews)."""
+    try:
+        caps = json.loads(CAPS_FILE.read_text())
+    except (OSError, ValueError):
+        return False
+    s = stream_of(label)
+    if s not in caps:
+        return False
+    held = held_infos() if held is None else held
+    return sum(1 for d in held if stream_of(d.get("label", "")) == s) >= int(caps[s])
+
+
+def waiters() -> list[tuple[str, int, float]]:
+    """The live waiters in queue order (quick jobs first, then by arrival; a long wait counts as quick), each as
+    (ticket name, MB it needs, when it arrived). A ticket's text is JSON with its need since round 10; an older
+    plain-text ticket counts as needing the default. Waiters whose stream is at its cap (caps.json) are left out."""
     live = []
+    held = held_infos()
     for t in QUEUE.iterdir():
         try:
             ts, pid, prio = t.name.split("_")
@@ -91,17 +132,56 @@ def queue_rank(ticket: Path) -> int:
             ts, prio = float(ts), int(prio)
         except (ValueError, OSError):
             continue
-        eff = 0 if time.time() - ts > PROMOTE_S else prio
-        live.append((eff, ts, t.name))
+        try:
+            tk = json.loads(t.read_text())
+            need = int(tk.get("need", MEM_PER_WEIGHT))
+            if capped(tk.get("label", ""), held):
+                continue
+        except (OSError, ValueError, AttributeError):
+            need = MEM_PER_WEIGHT
+        # round 15: --low (prio 2) is the orchestrator's bulk queue of final renders: it waits behind every other
+        # waiter, and a long wait never promotes it, so the helpers' fix audits never queue behind a dozen renders
+        eff = 0 if (prio == 1 and time.time() - ts > PROMOTE_S) else prio
+        live.append((eff, ts, t.name, need))
     live.sort()
-    names = [n for _, _, n in live]
+    return [(n, need, ts) for _, ts, n, need in live]
+
+
+def queue_rank(ticket: Path) -> int:
+    """This waiter's place among the live waiters (see waiters())."""
+    names = [n for n, _, _ in waiters()]
     return names.index(ticket.name) if ticket.name in names else 0
+
+
+def may_start(ticket: Path, need: int, free: int, avail: int) -> tuple[bool, int]:
+    """Whether this waiter may take a slot now, and its place in the queue.
+
+    In order, as before: it goes when fewer waiters are ahead of it than there are free slots and the memory covers
+    its need. Round 10 adds backfill: a waiter further back may also go when the waiters ahead of it that would fit
+    in the memory now are fewer than the free slots, i.e. the ones ahead are only held up by memory. That stops a
+    whole-lab job needing 6.5 GB from keeping a free slot idle behind it (25 slot-minutes in round 9). So that a big
+    job isn't passed for ever, backfill stops once a waiter ahead has waited BACKFILL_S without fitting."""
+    q = waiters()
+    names = [n for n, _, _ in q]
+    rank = names.index(ticket.name) if ticket.name in names else 0
+    if free <= 0 or avail < need:
+        return False, rank
+    ahead = q[:rank]
+    # round 15: a --low job (ticket ..._2) never backfills past a normal or quick waiter, even one held up by memory:
+    # the bulk final renders must not eat the memory a helper's fix audit is waiting for
+    if ticket.name.endswith("_2") and any(not n.endswith("_2") for n, _, _ in ahead):
+        return False, rank
+    if rank < free:
+        return True, rank
+    fit_ahead = sum(1 for _, nd, _ in ahead if nd <= avail)
+    starving = any(nd > avail and time.time() - ts > BACKFILL_S for _, nd, ts in ahead)
+    return (fit_ahead < free and not starving), rank
 
 
 def held_infos() -> list[dict]:
     """The info of every slot that is held right now (one entry per holder)."""
     out, seen = [], set()
-    for i in range(N_SLOTS):
+    for i in range(N_SLOTS_MAX):
         lock, info = SLOT_DIR / f"slot{i}.lock", SLOT_DIR / f"slot{i}.info"
         if not lock.exists():
             continue
@@ -141,16 +221,27 @@ def rss_by_holder() -> dict[int, int]:
     return out
 
 
+def reserve_factor() -> float:
+    """Round 11: the share of the running jobs' declared growth to hold back, from /tmp/vlab_slots/reserve_factor
+    (default 1). At 01:35 on 2026-11-14 the audits declared 4000 MB and held about 2500 for the whole job, so with the
+    full growth reserved a fourth slot sat idle beside 7.5 GB of free memory; the watchdog stays the backstop."""
+    try:
+        return max(0.0, min(1.0, float((SLOT_DIR / "reserve_factor").read_text().strip())))
+    except (OSError, ValueError):
+        return 1.0
+
+
 def reserved() -> int:
-    """MB the running jobs may still grow into: each one's declared peak less what it holds already, plus a margin."""
+    """MB the running jobs may still grow into: each one's declared peak less what it holds already (times
+    reserve_factor()), plus a margin."""
     rss = rss_by_holder()
-    return sum(max(0, int(d.get("mem", MEM_PER_WEIGHT)) - rss.get(int(d.get("pid", -1)), 0))
-               for d in held_infos()) + 500
+    grow = sum(max(0, int(d.get("mem", MEM_PER_WEIGHT)) - rss.get(int(d.get("pid", -1)), 0)) for d in held_infos())
+    return int(reserve_factor() * grow) + 500
 
 
 def holders() -> list[str]:
     out = []
-    for i in range(N_SLOTS):
+    for i in range(N_SLOTS_MAX):
         info = SLOT_DIR / f"slot{i}.info"
         lock = SLOT_DIR / f"slot{i}.lock"
         if not lock.exists():
@@ -178,6 +269,8 @@ def slot(argv: list[str]) -> int:
             mem = int(argv.pop(0))
         elif a == "--quick":
             prio = 0
+        elif a == "--low":
+            prio = 2
         elif a == "--label":
             label = argv.pop(0)
         elif a == "--rcfile":
@@ -187,7 +280,7 @@ def slot(argv: list[str]) -> int:
     if not argv or argv[0] != "--" or len(argv) < 2:
         sys.exit("usage: runner_guard.py slot [--weight N] [--label TEXT] -- CMD ...")
     cmd = argv[1:]
-    weight = max(1, min(weight, N_SLOTS))
+    weight = max(1, min(weight, n_slots()))
     label = label or " ".join(Path(c).name for c in cmd[:4])[:80]
     SLOT_DIR.mkdir(parents=True, exist_ok=True)
     need = mem if mem is not None else MEM_PER_WEIGHT * weight
@@ -195,14 +288,16 @@ def slot(argv: list[str]) -> int:
     held = []
     QUEUE.mkdir(parents=True, exist_ok=True)
     ticket = QUEUE / f"{time.time():.3f}_{os.getpid()}_{prio}"
-    ticket.write_text(label + "\n")
+    ticket.write_text(json.dumps(dict(label=label, need=need)) + "\n")
     last_note = 0.0
     try:
         while True:
-            rank = queue_rank(ticket)
-            free = N_SLOTS - sum(int(d.get("weight", 1)) for d in held_infos())
-            if rank < free and meminfo().get("MemAvailable", 0) - reserved() >= need:
-                for i in range(N_SLOTS):
+            free = n_slots() - sum(int(d.get("weight", 1)) for d in held_infos())
+            ok, rank = may_start(ticket, need, free, meminfo().get("MemAvailable", 0) - reserved())
+            if ok and capped(label):
+                ok = False
+            if ok:
+                for i in range(n_slots()):
                     f = open(SLOT_DIR / f"slot{i}.lock", "a+")
                     try:
                         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -379,6 +474,13 @@ def status():
     print(f"{now()} MemAvailable {m.get('MemAvailable')} MB, SwapFree {m.get('SwapFree')} MB, "
           f"load {os.getloadavg()}")
     print("slots:", "; ".join(holders()) or "none held")
+    if QUEUE.exists():
+        for n, need, ts in waiters():
+            try:
+                lab = json.loads((QUEUE / n).read_text()).get("label", "?")
+            except (OSError, ValueError, AttributeError):
+                lab = "?"
+            print(f"waiting: {lab} ({need} MB, {(time.time() - ts) / 60:.0f} min)")
     for p in (SLOT_LOG, MEM_LOG):
         if p.exists():
             print(f"--- {p}")

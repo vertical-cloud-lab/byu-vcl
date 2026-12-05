@@ -1,0 +1,2323 @@
+{
+ "conventions": {
+  "staff_rate": "$59.84-77.54 an hour for in-house safety and administrative time",
+  "how": "Loaded hourly rate = BLS OEWS May 2025 hourly wage for SOC 19-5011 Occupational Health and Safety Specialists in the Provo-Orem, UT MSA (employment 140), low = median $39.60, high = 75th percentile $51.32, x (1 + 0.511), BYU's payroll benefit rate for regular staff salaries (account 54XX, 51.1 %, 'Payroll Benefit Rates' sheet labelled January-December 2025): 39.60 x 1.511 = $59.84/h; 51.32 x 1.511 = $77.54/h. Cross-checks: Utah statewide median $43.36, mean $43.69, 75th $52.29; national median $43.34, mean $45.12, 75th $53.70; BLS ECEC June 2026, private colleges and universities, benefits 31.4 % of compensation (45.8 % of wages), so BYU's 51.1 % is the higher of the two fringe figures. The BYU sheet's PDF refuses automated fetches (HTTP 403); the 51.1 % was read from the search engine's copy of it. Staff dollars = hours x rate, rounded to the dollar; every staff line uses this one rate, including software time and on-call. Training lines count the trainees' and the trainer's hours; where the doc gives no headcount we assume 3-6 people (low 3, high 6): the on-site operator and cover plus 1-4 remote operators or students. count_used for such lines is the high headcount. One-time = before or at start-up; yearly = recurring, weekly tasks x 52, 'every N years' items divided by N. Zero lines point to the line that carries the cost. 'mixed' lines split staff and cash in *_staff_* and *_cash_* fields.",
+  "other_staff_rates": "controls and software programming $89.19/h (BLS OEWS May 2025 Utah 15-1252 mean $62.43/h / 0.700, BLS ECEC June 2026); maintenance hours $37.09/h (Utah 49-9071 mean $25.96/h / 0.700); the round-18 normalisation put batch B's two in-house lines (its $50.75/h facilities rate) and batch C's chemical hygiene officer on these rates",
+  "contractors": "$90-120/h billed. BLS OEWS May 2025, SOC 47-2111 Electricians, Utah mean $31.39/h (BLS API series OEUS490000000000047211103, read 2026-12-01; a re-check the same day hit the API's daily limit), built up per Housecall Pro's 2026 pricing guide (+$12/h payroll taxes and benefits, +$30/h overhead, then /(1-0.20) margin) = $91.74/h; the top is Housecall Pro's 2026 master-electrician rate, $90-120/h (https://www.housecallpro.com/resources/how-to-price-electrical-work/).",
+  "batches": {
+   "A": "programmes and staff time (60 lines)",
+   "B": "electrical, exhaust, egress, fire, working at height, monitoring (23)",
+   "C": "gas, chemical storage, PPE, grounding, sharps (19)"
+  },
+  "sources_A": [
+   "https://www.bls.gov/oes/2025/may/oes_39340.htm",
+   "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM003934000000019501108",
+   "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM003934000000019501109",
+   "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS490000000000019501108",
+   "https://finserve.byu.edu/2024/https:/brightspotcdn.byu.edu/2e/fc/f0800101444b9eb79f62740ade3a/2020-benefit-sheet.pdf",
+   "https://www.bls.gov/news.release/ecec.t04.htm"
+  ],
+  "conventions_B": {
+   "electrician_rate": "$90-120/h billed. BLS OEWS May 2025, SOC 47-2111 Electricians, Utah mean $31.39/h (BLS API series OEUS490000000000047211103, read 2026-12-01; a re-check the same day hit the API's daily limit), built up per Housecall Pro's 2026 pricing guide (+$12/h payroll taxes and benefits, +$30/h overhead, then /(1-0.20) margin) = $91.74/h; the top is Housecall Pro's 2026 master-electrician rate, $90-120/h (https://www.housecallpro.com/resources/how-to-price-electrical-work/).",
+   "staff_rate": "$50.75/h for in-house hours: Weber State University Facilities' FY2027 'Trades & Design Services' rate ($47.50 base + $3.25 operational expense), a Utah university's published in-house rate (https://apps.weber.edu/wsuimages/facilities/FY2027%20Labor%20Rates.pdf). Used in L276 and L407's low end.",
+   "other_rates": "Vendor and integrator field service, used where Kardex or MiR publish nothing (L136, L315, L316, L407): Infinitum 2025, technician $115/h ($920/day) and senior technician $150/h ($1,200/day), 8 h minimum; Welker 2026, $175/h in-house, $2,500/day in the field, a travel day at 3/4 of the day rate. Door, duct and valve installers: $75-150/h, from the latestcost.com cost guides (L303, L399, L400, L406).",
+   "rounding": "lo/hi are totals for the line's count_used, 2026 USD, rounded to the dollar except small list-price lines; 'snippet' in a note means the figure was seen in a search result because the page refused a direct fetch.",
+   "sources": [
+    "http://www.sentryair.com/dfhapp.htm",
+    "https://absupply.net/ansul-428155-high-pressure-carbon-dioxide-lock-handle-stop-valve-1-npt.aspx",
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/OEUS490000000000047211103",
+    "https://apps.weber.edu/wsuimages/facilities/FY2027%20Labor%20Rates.pdf",
+    "https://bsbsystems.com/en/Explosion-Protection/Passive-Explosion/Flap-Valves",
+    "https://dozr.com/rent/articulating-boom-lift/Provo-UT",
+    "https://edge.sitecorecloud.io/nedermanhol8b6a-nederman990f-productioneb8a-83b9/media/project/nederman/nordfab/files/americas/nordfab-ducting-price-list/nordfab_ducting_price_list.pdf",
+    "https://firealarm.com/product/kidde-fenwal-70985080/",
+    "https://goinfinitum.com/wp-content/uploads/2025/05/Infinitum-Service-labor-Rates-5-2025.pdf",
+    "https://homedepot.com/p/Square-D-QO-225-Amp-42-Space-42-Circuit-3-Phase-Main-Breaker-Load-Center-QO342MQ225/205071139",
+    "https://hvacdirect.com/rupp-air-modular-direct-gas-fired-heated-make-up-air-unit-r1d-500-15d.html",
+    "https://latestcost.com/cost-install-ac-disconnect/",
+    "https://latestcost.com/cost-install-metal-door-frame/",
+    "https://latestcost.com/spiral-duct-cost-per-foot-installed-material-prices/",
+    "https://m.indiamart.com/impcat/flap-valves.html",
+    "https://mobile-industrial-robots.com/products/mir-go/ai-automation-ai-smart-fire-alarm-module",
+    "https://mysafetysign.com/safety-signs/electric-equipment-authorized-personnel/saf-sku-s-1158",
+    "https://nassaunationalcable.com/products/system-sensor-indoor-horn-strobes-red-ss-p2rl",
+    "https://redstagfulfillment.com/cost-to-build-a-warehouse/",
+    "https://standardelectricsupply.com/36577-Square-D-HU361RB",
+    "https://superbreakers.com/products/square-d-h322n-safety-switch",
+    "https://usabluebook.com/annual-subscription-for-sensaphone-sentinel-pro-pr-300369",
+    "https://welker.com/media/documents/pdf/Welker%20Service%20Rate%20Sheet%20-%202026.pdf",
+    "https://www.automationdirect.com/productivity/p2000/hardware/discrete-outputs",
+    "https://www.cdw.com/product/sensaphone-sentinel-scd-1200-monitoring-system-with-cellular-modem/6861078",
+    "https://www.crescentelectric.com/product/1482209/safety-switch-visipact-heavy-duty-fused-viewing-window-nema-1-240v-60a-3-pole-neutral-installed",
+    "https://www.csemag.com/articles/case-study-cost-comparison-of-power-feeder-installations/",
+    "https://www.eia.gov/dnav/ng/hist/n3020ut3A.htm",
+    "https://www.eia.gov/electricity/state/utah/",
+    "https://www.homelectrical.com/electric-transformers/hammond-hps-tn2a0112khkf.1.html",
+    "https://www.homewyse.com/services/cost_to_install_concrete_pad.html",
+    "https://www.housecallpro.com/resources/how-to-price-electrical-work/",
+    "https://www.jmac.com/System_Sensor_P2RL_p/SYSTEM-SENSOR-P2RL.htm",
+    "https://www.keepsupply.com/voc-r-lcd-automation-components-inc-aci-voc-room-mount-0-1000-ppb-relay-lcd-4-20-ma-and-0-10-vdc-modbus-rs-485-147636",
+    "https://www.masterlock.com/products/product/410BLU",
+    "https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/provo_ut.pdf",
+    "https://www.pickcomfort.com/make-air-unit-cost-typical-prices-what-drives-price/",
+    "https://www.platt.com/p/0194674/eaton/transformer-dry-type-tp-1-480-x-120-208v-3ph-1125-kva/786680147234/cutv48m28t1216",
+    "https://www.powermag.com/press-releases/explosion-isolation-flap-valves-provide-reliable-low-cost-explosion-protection",
+    "https://www.standardelectricsupply.com/Hammond-Power-Solutions-SG3A0112KY0C",
+    "https://www.standardelectricsupply.com/Square-D-EXN112T3H-Distribution-Transformer",
+    "https://www.standardelectricsupply.com/Square-D-NF442L4C-Panelboard-Interior",
+    "https://www.staples.com/danger-signs-electrical-equipment-authorized-personnel-10x14-040-aluminum/product_564343",
+    "https://www.thepricer.org/commercial-fire-sprinkler-system-cost/",
+    "https://www.wardsci.com/us/en/product/NA4604243/captair-ductless-filtering-fume-hoods-and-powder-weighing-stations-erlab",
+    "https://www.zoro.com/master-lock-safety-410-series-thermoplastic-padlock-blue-410blu-410blu/i/G802571590/",
+    "https://www.zoro.com/square-d-120vac-electrically-held-lighting-contactor-4p-30a-8903smo3v02/i/G0931481",
+    "https://zoro.com/advantech-4-ch-di-and-4-ch-relay-iot-wireless-io-module-wise-4060-b/i/G712318773",
+    "https://zoro.com/hubbell-wiring-device-kellems-high-bay-occupancy-sensor-pir-360-deg-hbsxt24/i/G5394322",
+    "https://zoro.com/von-duprin-rim-exit-device-aluminum-36inw-series-99-99eo-3-us28/i/G8694192"
+   ]
+  },
+  "conventions_C": {
+   "sources": [
+    "BLS OEWS May 2025, Utah, mean hourly wages via the BLS public API (series OEUS4900000000000<SOC>03): electricians 47-2111 $31.39; plumbers/pipefitters 47-2152 $30.87; maintenance and repair workers 49-9071 $25.96; occupational health and safety specialists 19-5011 $43.69; software developers 15-1252 $62.43. https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS490000000000047211103",
+    "BLS Employer Costs for Employee Compensation, June 2026 (USDL-26-1494): private-industry wages are 70.0 % of total compensation, so a loaded in-house hour is wage / 0.700 = wage x 1.43. https://www.bls.gov/news.release/ecec.nr0.htm",
+    "Contractor bill rate = BLS wage x 2.0-2.9. Checked against Housecall Pro (updated 2026-10-27): journeyman electricians $60-90/h, electricians $50-130/h in 2026; its worked example bills a $28 wage at $88.99/h (x3.18). https://www.housecallpro.com/resources/how-to-price-electrical-work/ and https://www.housecallpro.com/electrical/templates-calculators/electrical-labor-rate-calculator/",
+    "Gas: Linde order form posted by Baylor's Sciences Building (form dated 2025-02-05, posted 2026-01): NI HY5C-T 5 % H2 / 95 % N2 $173.55, HE 5.0UH-T $305.48, daily rent $0.197, $10 delivery. https://bsb.research.baylor.edu/sites/g/files/ecbvkj1151/files/2026-01/Linde%20Order%20Form%201.9.26_1.pdf ; Airgas contract price list, University of Maryland Baltimore (undated): HE CH80 $205.00, HE UHP200 $80.64, X02NI95B200H998 5 % H2 bal N2 size 200 $90.06, rent $2.60/month. https://www.umaryland.edu/media/umb/af/procurement/contract-documents/Airgas-Prices.pdf",
+    "Penn State General Stores gas price list (page (c) 2026, read 2026-12-01): helium Q 80 ft3 99.95 % $110.40; helium HP 245 ft3 $347.80, UHP $487.98; 0.1-49 % H2/N2 UHP certified size 200 $188.91; rental $0.27/day. https://generalstores.psu.edu/pricing-and-lead-time"
+   ],
+   "notes": "All figures 2026 US dollars, totals for the line's count (not per unit), list prices without tax or shipping unless a note says otherwise; price pages read 2026-12-01. Labour: contractor work = BLS OEWS May 2025 Utah mean wage x 2.0-2.9 (electrician $62.78-91.03/h, pipefitter $61.74-89.52/h); in-house staff = wage / 0.700 (ECEC), i.e. maintenance $37.09/h, safety specialist $62.41/h, software developer $89.19/h. Hours are estimates, explained per line. Cylinder rental for every high-pressure cylinder (the bank's forming gas and tray M's helium included) is already on L218 (8-10 cylinders, $540/yr), so the gas lines here carry only the gas. Lines already paid by another bill line are 0 with the paying line named. '(snippet)' in a basis marks a price seen only in a search result, because the shop's page refused automated reading (Zoro, Home Depot, Cenmed, SupplyHouse, Fisher, Rice Lake); every other price was read on the vendor's page or in the downloaded price list on 2026-12-01. Foreign list prices are converted at USD 1.15/EUR and 1.30-1.35/GBP (assumed rates, stated where used)."
+  },
+  "fitout": "L361-L363 (the electrical bay, T1 and T2, the panelboards) are priced but kept out of the safety totals, as round 17 ruled them the electrical fit-out, not a safety cost (safety/price_r18.py FITOUT)",
+  "read": "2026-12-01, by three helper agents in round 18 (#303, PR #318); each line's url is the page its figure is on"
+ },
+ "lines": [
+  {
+   "id": "L068",
+   "count_used": 5,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 1297,
+   "yearly_hi": 1680,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 1297,
+   "yearly_staff_hi": 1680,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     21.7,
+     21.7
+    ]
+   },
+   "basis": "staff time: about 5 min a unit a week, 25 min a week for the 5 units (doc, point_of_use.md §1.5) = 21.7 h a year x rate",
+   "vendor": "",
+   "url": "",
+   "note": "3 G1902s and 2 sink drench hoses. The doc notes the 25 min fits inside upkeep.py's 31 h week, so it is the operator's existing paid time, priced here at the batch rate. The tags are L015.",
+   "batch": "A"
+  },
+  {
+   "id": "L069",
+   "count_used": 5,
+   "kind": "mixed",
+   "one_time_lo": 193,
+   "one_time_hi": 206,
+   "yearly_lo": 449,
+   "yearly_hi": 1025,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 449,
+   "yearly_staff_hi": 775,
+   "one_time_cash_lo": 193,
+   "one_time_cash_hi": 206,
+   "yearly_cash_lo": 0,
+   "yearly_cash_hi": 250,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     7.5,
+     10
+    ]
+   },
+   "basis": "staff time, estimate (ours): about 1 h a unit for the Z358.1 annual check (flow, temperature, height, sign, path) and 0.5-1 h a mixing valve (3 G6040, 2 G6020: strainers, check valves, outlet temperature) = 7.5-10 h a year; one-time a Guardian AP250-005 shower and eyewash test kit $192.95-206.00; parts allowance $0-250 a year (ours)",
+   "vendor": "Guardian AP250-005 (Safety Emporium $206.00; Buysupply $192.95 and Zoro $204.99 per search listings)",
+   "url": "https://www.safetyemporium.com/ap250-005",
+   "note": "Weekly activation is L068. No published price was found for an outside annual inspection service, so it is priced as in-house time; the test kit is the one cash item.",
+   "batch": "A"
+  },
+  {
+   "id": "L070",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 479,
+   "one_time_hi": 1241,
+   "yearly_lo": 120,
+   "yearly_hi": 310,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 1241,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 310,
+   "staff_hours": {
+    "one_time": [
+     8,
+     16
+    ],
+    "yearly": [
+     2,
+     4
+    ]
+   },
+   "basis": "staff time, estimate (ours): 8-16 h to walk the floor task by task, write and certify the 1910.132(d) assessment (eyes, FR garments, hearing, hands); 2-4 h a year to re-certify when tasks change",
+   "vendor": "",
+   "url": "",
+   "note": "If BYU runs the lab, BYU Risk Management may do it at no charge to the lab; the hours remain someone's. Hearing depends on the noise survey (L349, inside L348).",
+   "batch": "A"
+  },
+  {
+   "id": "L071",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 1752,
+   "one_time_hi": 3066,
+   "yearly_lo": 479,
+   "yearly_hi": 1551,
+   "one_time_staff_lo": 957,
+   "one_time_staff_hi": 2171,
+   "yearly_staff_lo": 479,
+   "yearly_staff_hi": 1551,
+   "one_time_cash_lo": 795,
+   "one_time_cash_hi": 895,
+   "yearly_cash_lo": null,
+   "yearly_cash_hi": null,
+   "staff_hours": {
+    "one_time": [
+     16,
+     28
+    ],
+    "yearly": [
+     8,
+     20
+    ]
+   },
+   "basis": "one-time: LIA Laser Safety Officer online course $795 (member) - $895 (search snippet of LIA's course page; lia.org refuses automated reading), plus 12-20 h of the designee's time on it and 4-8 h to write the service procedure (ours); yearly: present at each service with the interlocks defeated, 4 laser machines (EOS, MIDI, DED, Meltio) x 1 visit x 2-4 h, plus 0-4 h unplanned = 8-20 h (ours)",
+   "vendor": "Laser Institute of America (LIA)",
+   "url": "https://lia.org/node/146",
+   "note": "Priced as an in-house LSO. If BYU runs the lab, its own Laser Safety Officer could serve instead and the course would not be needed. Signs (L042) and eyewear (L066) are priced elsewhere. Course hours are our estimate.",
+   "batch": "A"
+  },
+  {
+   "id": "L072",
+   "count_used": 8,
+   "kind": "cash",
+   "one_time_lo": 0.0,
+   "one_time_hi": 0.0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "already paid: L196 (8 two-cylinder wall brackets with chains, $1,427.76, Justrite 35268)",
+   "vendor": "Justrite (on L196)",
+   "url": "https://www.cplabsafety.com/gas-cylinder-support-bracket-chain-2-cylinder-capacity-wall-mount-steel-justrite/jp-35268",
+   "note": "Same restraint as gas-cylinders.md's 'wall brackets with chains, one high and one low per pair of positions': 8 two-cylinder brackets chain the bank's 8 positions twice each (L196). Tray M's helium has its straps on L197; the ICP-MS dewar's brackets are conditional (C011). point_of_use.md §2.5 only cites the rule, so this line is 0 to avoid counting the chains twice. count_used 8 = the bank's positions.",
+   "batch": "C"
+  },
+  {
+   "id": "L073",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "0: the building's base cost (ESFR sprinklers come with the candidate 36 ft shells)",
+   "vendor": "the building shell",
+   "url": "https://www.thepricer.org/commercial-fire-sprinkler-system-cost/",
+   "url2": "https://redstagfulfillment.com/cost-to-build-a-warehouse/",
+   "note": "point_of_use.md §2.5: 'Not modelled, and for the building'. working-at-height.md: 'Sprinklers (the building's, ESFR in several candidates)'. Inspection is the building's NFPA 25 programme. If a shell lacked sprinklers, the share for #318's floor (25.8 x 16.7 m, about 430 m2 or 4,630 ft2) would be: $6,900-13,900 new-construction (ThePricer, updated 2026-07-25: $1.50-3.00/ft2); $13,900-32,400 as an open-warehouse retrofit ($3-7/ft2, same page); $4,600-18,500 at Red Stag's warehouse 'fire suppression systems $1-4 per square foot' (updated 2026-07-22). Not included either: moving branch lines so heads sit over aisles and the gaps between units (working-at-height.md).",
+   "batch": "B"
+  },
+  {
+   "id": "L074",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 479,
+   "one_time_hi": 1241,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 1241,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "staff_hours": {
+    "one_time": [
+     8,
+     16
+    ],
+    "yearly": null
+   },
+   "basis": "staff time, estimate (ours): 8-16 h to cut respiratory-protection.md §1-§2 and §5 down to a lab annex to the university's program; its yearly review is in L075's lead hours",
+   "vendor": "",
+   "url": "",
+   "note": "The university's program itself costs the lab nothing extra if BYU (or the U) runs the lab. Without one, a commercial service lists a written program at $250 (respiratory-protection.md §6).",
+   "batch": "A"
+  },
+  {
+   "id": "L075",
+   "count_used": 2,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 1197,
+   "yearly_hi": 3102,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 1197,
+   "yearly_staff_hi": 3102,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     20,
+     40
+    ]
+   },
+   "basis": "staff time: the lab respirator lead about 20-40 h a year (doc, respiratory-protection.md §6: stock, records, the cabinet, the yearly review); the program administrator is the university's, no charge to the lab",
+   "vendor": "",
+   "url": "",
+   "note": "Count 2 = administrator + lead; only the lead is a cost to the lab. Covers the annex's yearly review (L074).",
+   "batch": "A"
+  },
+  {
+   "id": "L078",
+   "count_used": 3,
+   "kind": "staff",
+   "one_time_lo": 209,
+   "one_time_hi": 543,
+   "yearly_lo": 209,
+   "yearly_hi": 543,
+   "one_time_staff_lo": 209,
+   "one_time_staff_hi": 543,
+   "yearly_staff_lo": 209,
+   "yearly_staff_hi": 543,
+   "staff_hours": {
+    "one_time": [
+     3.5,
+     7
+    ],
+    "yearly": [
+     3.5,
+     7
+    ]
+   },
+   "basis": "staff time: 3 wearers x 1-2 h (the university's course plus the lab's half hour; doc: 'yearly, 1-2 h a wearer') + the lead 0.5-1 h delivering the lab half hour = 3.5-7 h, before first use and again each year",
+   "vendor": "",
+   "url": "",
+   "note": "The university's course is free to the lab. Medical evaluations (L076) and fit tests (L077) are priced elsewhere.",
+   "batch": "A"
+  },
+  {
+   "id": "L090",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 78.0,
+   "one_time_hi": 91.0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: Uline S-20030GR 5 gal open-top unlined steel pail, $15 each, and S-21135GR lever-lock lid, $11 each, both sold 3 at a minimum ($78 for 3 lidded pails); or Uline H-1846Y 6 gal galvanized-steel oily waste can with foot-pedal lid, $91 any qty (all read 2026-12-01)",
+   "vendor": "Uline",
+   "url": "https://www.uline.com/Product/Detail/S-20030GR/Pails/Steel-Pail-5-Gallon-Open-Top-Unlined-Gray",
+   "url2": "https://www.uline.com/Product/Detail/H-1846Y/Safety-Storage/Oily-Waste-Can-Yellow-6-Gallon",
+   "note": "Low: the plain steel pail with its lid set on, not crimped, as waste.md keeps metal waste (Uline sells pail and lid 3 at a time, so two spare sets, e.g. for the powder point). High: the 6 gal foot-pedal can, which leaves both hands free at the doffing point. Bonded to the area's ground bar (L234) with strap from L236's 100 ft, so no bonding cost here. Emptied with the powder waste: no yearly cost of its own.",
+   "batch": "C"
+  },
+  {
+   "id": "L092",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 165.56,
+   "one_time_hi": 594.12,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "contractor: electrician 2-4 h at BLS OEWS May 2025 Utah 47-2111 mean $31.39/h x 2.0-2.9 ($62.78-91.03/h) + $40-120 of box, receptacle, cover, EMT and #12 wire (estimate); shelf $0 (rack W's top, decision 9) to $110 (Uline H-11284 stainless wall shelf 24 x 12 x 10 in, read 2026-12-01)",
+   "vendor": "electrical contractor; Uline",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS490000000000047211103",
+   "url2": "https://www.uline.com/Product/Detail/H-11284/Wall-Mount-Shelving/Stainless-Steel-Wall-Mount-Shelving-24-x-12-x-10",
+   "note": "One 20 A, 120 V duplex extended from the nearest branch circuit at rack W, outside every classified area (the TR-800's charger isn't intrinsically safe). Hours: 2 h for a short surface EMT run from an existing box, 4 h if the circuit has to come further; materials an estimate. The shelf is 'on top' of rack W in the settled layout, so $0 low; a separate stainless wall shelf high. The electrical docs count no receptacle for it (electrical-safety.md's GFCI row covers the chargers', hood's, EDM's and plant boxes only). The charger itself comes with the PAPR (L082).",
+   "batch": "C"
+  },
+  {
+   "id": "L093",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 2394,
+   "one_time_hi": 6203,
+   "yearly_lo": 479,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": 2394,
+   "one_time_staff_hi": 6203,
+   "yearly_staff_lo": 479,
+   "yearly_staff_hi": 1241,
+   "staff_hours": {
+    "one_time": [
+     40,
+     80
+    ],
+    "yearly": [
+     8,
+     16
+    ]
+   },
+   "basis": "staff time: 40-80 h to finish the skeleton (doc, chemical-hygiene-plan.md §9); yearly review ((e)(4)) 8-16 h (doc)",
+   "vendor": "",
+   "url": "",
+   "note": "Carries L226's no-food rule (already in §2.2 item 7).",
+   "batch": "A"
+  },
+  {
+   "id": "L094",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 6822,
+   "yearly_hi": 17679,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 6822,
+   "yearly_staff_hi": 17679,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     114,
+     228
+    ]
+   },
+   "basis": "staff time: the chemical hygiene officer 2-4 h a week at round 11's size (doc) = 104-208 h a year, plus the deputy 10-20 h a year to stay current and cover absences (ours)",
+   "vendor": "",
+   "url": "",
+   "note": "An employee, not a consultant (OSHA 2008-02-15). The plan's annual review (L093) and SOP reviews (L095) are priced on those lines, as the doc lists them separately.",
+   "batch": "A"
+  },
+  {
+   "id": "L095",
+   "count_used": 14,
+   "kind": "staff",
+   "one_time_lo": 3590,
+   "one_time_hi": 8529,
+   "yearly_lo": 838,
+   "yearly_hi": 2171,
+   "one_time_staff_lo": 3590,
+   "one_time_staff_hi": 8529,
+   "yearly_staff_lo": 838,
+   "yearly_staff_hi": 2171,
+   "staff_hours": {
+    "one_time": [
+     60,
+     110
+    ],
+    "yearly": [
+     14,
+     28
+    ]
+   },
+   "basis": "staff time: 14 SOPs at 4-8 h each, 60-110 h in all (doc, chemical-hygiene-plan.md §2.1/§9); review 1-2 h each a year = 14-28 h",
+   "vendor": "",
+   "url": "",
+   "note": "Includes the gases and cryogens SOP, which is gas-cylinders.md's cylinder SOP (L220).",
+   "batch": "A"
+  },
+  {
+   "id": "L096",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 7181,
+   "one_time_hi": 18610,
+   "yearly_lo": 479,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": 7181,
+   "one_time_staff_hi": 18610,
+   "yearly_staff_lo": 479,
+   "yearly_staff_hi": 1241,
+   "staff_hours": {
+    "one_time": [
+     120,
+     240
+    ],
+    "yearly": [
+     8,
+     16
+    ]
+   },
+   "basis": "staff time: 3-6 weeks of software (doc) = 120-240 h; stocktakes 1-2 h a quarter (doc) = 4-8 h plus the yearly reconciliation 4-8 h (ours) = 8-16 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "Software time priced at the batch's single staff rate; a software developer's rate would be higher. Bought instead: ChemInventory free-$99 a year, ChemicalSafety $1,099 a year (doc). Training records (L110) are extra to this.",
+   "batch": "A"
+  },
+  {
+   "id": "L097",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 718,
+   "one_time_hi": 1861,
+   "yearly_lo": 120,
+   "yearly_hi": 310,
+   "one_time_staff_lo": 718,
+   "one_time_staff_hi": 1861,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 310,
+   "staff_hours": {
+    "one_time": [
+     12,
+     24
+    ],
+    "yearly": [
+     2,
+     4
+    ]
+   },
+   "basis": "staff time, estimate (ours): 12-24 h to collect, check and link the current SDS of about 50-80 products (16 feedstock elements, the alloys, IPA, acids, Weck's components, electrolytes, resin, BN spray, oils, gases) at 10-20 min each; 2-4 h a year for revisions beyond the receiving step",
+   "vendor": "",
+   "url": "",
+   "note": "The commercial SDS service is L098 ($0-699 a year), the SDS stations L099, the binder L100: not repeated here.",
+   "batch": "A"
+  },
+  {
+   "id": "L105",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 796,
+   "one_time_hi": 1894,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "estimate from comparable: Sentry Air sells no saturation sensor for the SS-224, so a VOC-breakthrough sensor with a relay goes at the hood's outlet. Low: ACI VOC-R-LCD (0-1,000 ppb VOC, relay, 4-20 mA, Modbus) $496.30 (Keep Supply, snippet; Kele $581.36, snippet) + a 3-colour 24 V LED tower light $119.99 (Zoro, snippet) + 2 h electrician at $90. High: Erlab's Molecode-S solvent (filter-saturation) alarm for Captair hoods $1,269 (Ward's, snippet) + a 56 mm tower light $144.99 (Zoro, snippet) + 4 h at $120",
+   "vendor": "ACI via Keep Supply / Kele; Erlab via Ward's (comparable); Zoro",
+   "url": "https://www.keepsupply.com/voc-r-lcd-automation-components-inc-aci-voc-room-mount-0-1000-ppb-relay-lcd-4-20-ma-and-0-10-vdc-modbus-rs-485-147636",
+   "url2": "https://www.wardsci.com/us/en/product/NA4604243/captair-ductless-filtering-fume-hoods-and-powder-weighing-stations-erlab",
+   "note": "Sentry Air's ductless-hood options are an hour counter (SS-000-HC) and a Magnehelic gage (SS-300-MAG), no saturation sensor (http://www.sentryair.com/dfhapp.htm); a Magnehelic reads particulate loading, not carbon breakthrough. The relay goes to the tray's I/O so the dashboard sees it (the CHP's 'alarms locally and to the dashboard'). Equipment $616-1,414, labour $180-480. Light: https://www.zoro.com/zoro-select-tower-light-assembly-24v-acdc-amber-green-red-25-mm-dia-8-316-in-height-led-6jzf7/i/G3541632 and https://www.zoro.com/dayton-tower-light-assembly-red-yellow-green-24v-acdc-80-fpm-56-mm-dia-direct-26zt36/i/G5840721. All prices are search snippets; the vendor pages returned 403 to fetches. Ask Sentry Air (handoffs.md 331-md-15) whether it fits one itself.",
+   "batch": "B"
+  },
+  {
+   "id": "L109",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 3471,
+   "one_time_hi": 9305,
+   "yearly_lo": 239,
+   "yearly_hi": 1086,
+   "one_time_staff_lo": 3471,
+   "one_time_staff_hi": 9305,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 1086,
+   "staff_hours": {
+    "one_time": [
+     58,
+     120
+    ],
+    "yearly": [
+     4,
+     14
+    ]
+   },
+   "basis": "staff time: 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students. One-time: 4-8 h a person (doc) = 12-48 h; SOP sign-off about 1 h a station (doc) for the on-site staff on the 14 stations, 2-3 people = 28-42 h; the trainer (CHO) 18-30 h (the course once, attending the 14 sign-offs, preparation). Yearly: 1-2 h refresher a person (doc) = 3-12 h plus 1-2 h trainer",
+   "vendor": "",
+   "url": "",
+   "note": "count_used is the high headcount (6); the low prices 3 people. Remote operators sign off only the stations they may schedule, inside their 4-8 h.",
+   "batch": "A"
+  },
+  {
+   "id": "L110",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 2394,
+   "one_time_hi": 6203,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 2394,
+   "one_time_staff_hi": 6203,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "staff_hours": {
+    "one_time": [
+     40,
+     80
+    ],
+    "yearly": null
+   },
+   "basis": "staff time, estimate (ours): 1-2 weeks of software (40-80 h) to add training records to the inventory's system and have the door badge and the job queue check them",
+   "vendor": "",
+   "url": "",
+   "note": "The doc says 'software time, with the inventory' but gives no hours; this is work beyond L096's inventory build. Keeping the records is part of each training line.",
+   "batch": "A"
+  },
+  {
+   "id": "L111",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 120,
+   "one_time_hi": 310,
+   "yearly_lo": 0,
+   "yearly_hi": 400,
+   "one_time_staff_lo": 120,
+   "one_time_staff_hi": 310,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "one_time_cash_lo": 0,
+   "one_time_cash_hi": 0,
+   "yearly_cash_lo": 0,
+   "yearly_cash_hi": 400,
+   "staff_hours": {
+    "one_time": [
+     2,
+     4
+    ],
+    "yearly": null
+   },
+   "basis": "staff 2-4 h to name the clinic, open the employer account and write the out-of-hours route into the plan (ours); setup $0 (BlueHive's employer platform, which lists Orem WorkMed: 'No setup fees or long-term contracts'); yearly allowance 0-2 post-incident evaluations at $75-200 each (Orem WorkMed, BlueHive estimates for fitness-for-duty / return-to-work evaluation) = $0-400",
+   "vendor": "Intermountain Orem WorkMed (via BlueHive)",
+   "url": "https://www.bluehive.com/provider/intermountain-health-orem-workmed",
+   "note": "The doc leaves visits unpriced ('an agreement; visits not priced here'); the yearly figure is an allowance, not a forecast. Baseline exams (L355) and respirator evaluations (L076) are priced elsewhere.",
+   "batch": "A"
+  },
+  {
+   "id": "L112",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 239,
+   "one_time_hi": 620,
+   "yearly_lo": 60,
+   "yearly_hi": 155,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": 60,
+   "yearly_staff_hi": 155,
+   "staff_hours": {
+    "one_time": [
+     4,
+     8
+    ],
+    "yearly": [
+     1,
+     2
+    ]
+   },
+   "basis": "staff time, estimate (ours): 4-8 h to set the retention rules (exposure records 30 years, medical records employment + 30 years, inventory history archived not deleted) and the archive; 1-2 h a year to check it",
+   "vendor": "",
+   "url": "",
+   "note": "Carries L356 as well (the same records). Storage cost is negligible: a few GB of documents in the lab's existing MongoDB and file store, or any archive tier. Medical records themselves are usually held by the clinic.",
+   "batch": "A"
+  },
+  {
+   "id": "L113",
+   "count_used": 4,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 479,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 479,
+   "yearly_staff_hi": 1241,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     8,
+     16
+    ]
+   },
+   "basis": "staff time, estimate (ours): 4 devices x 4 checks a year (quarterly; one doubles as the annual) x 0.5-1 h each with the thermoanemometer = 8-16 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "The thermoanemometer is L107; the vendor's hood tests are L106.",
+   "batch": "A"
+  },
+  {
+   "id": "L114",
+   "count_used": 3,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 269,
+   "yearly_hi": 698,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 269,
+   "yearly_staff_hi": 698,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     4.5,
+     9
+    ]
+   },
+   "basis": "staff time, estimate (ours): 3 enclosures (PureLab HE glovebox, tray K's glovebox, the MIDI's depowdering box) x 1.5-3 h for a pressure-decay leak test and its record = 4.5-9 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "If the maker's service visit does the test, the cost moves into that visit.",
+   "batch": "A"
+  },
+  {
+   "id": "L115",
+   "count_used": 8,
+   "kind": "mixed",
+   "one_time_lo": 265,
+   "one_time_hi": 625,
+   "yearly_lo": 342,
+   "yearly_hi": 899,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 620,
+   "one_time_cash_lo": 265,
+   "one_time_cash_hi": 625,
+   "yearly_cash_lo": 103,
+   "yearly_cash_hi": 279,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     4,
+     8
+    ]
+   },
+   "basis": "PureAire's 99028 manual: visual checks and sensor calibration every 6-12 months, verified with nitrogen and ambient air. Staff: 8 monitors x 1-2 checks x 0.5 h = 4-8 h a year (ours). Cash: PureAire's 94004 kit has no published price, so its parts: a Gasco 70-0.5 fixed-flow C-10 regulator $141.54 (PartsSource) to $325.99 (Zoro), tubing and cap about $20 (ours), and a 103 L nitrogen cylinder $102.99 (Gasco, Zoro) to $279 (Airgas UHP); these four prices are from search listings, as Zoro refuses automated reading = $265-625 one-time; yearly one nitrogen cylinder $103-279",
+   "vendor": "PureAire (schedule); Gasco 70-0.5 regulator (https://www.partssource.com/parts/gasco/7005); nitrogen 103 L (Zoro, Airgas https://newemarket.airgas.com/product/Gases/Nitrogen/p/NI%20UHPP10)",
+   "url": "https://www.pureairemonitoring.com/wp-content/uploads/2024/04/99028-Air-Check-O2-Remote-25-Manual.pdf",
+   "note": "The monitors are L021. The kit and gas also serve L214 (the ninth sensor, inside Shuttle 2).",
+   "batch": "A"
+  },
+  {
+   "id": "L116",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 70.59,
+   "one_time_hi": 275.63,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "mixed: 1-3 h of the chemical hygiene officer at the programmes' staff rate ($59.84-77.54/h), and a Uline S-19918 wall-mount sheet holder ($43 a carton of 4)",
+   "vendor": "in-house; Uline",
+   "url": "https://www.uline.com/Product/Detail/S-19918/Literature-Displays/Single-Sheet-Holders-8-1-2-x-11-Wall-Mount",
+   "url2": "https://www.bls.gov/news.release/ecec.nr0.htm",
+   "note": "Compiling the list is matching tray M's job list against Sentry Air's filter rating for the installed carbon/HEPA filters (the maker's list is free), then signing it off and printing it: 1-3 h. Low uses a quarter of the 4-holder carton (the rest go to L117 or spares), high the whole carton. Keeping it current is part of the plan's yearly review (L093), so no yearly cost here.",
+   "batch": "C",
+   "one_time_staff_lo": 59.84,
+   "one_time_staff_hi": 232.62
+  },
+  {
+   "id": "L117",
+   "count_used": 4,
+   "kind": "cash",
+   "one_time_lo": 59.8,
+   "one_time_hi": 95.56,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: Signmission custom-text OSHA sign, 10 x 14 in aluminium, $14.95 each (Zoro, snippet); MySafetySign custom-message ANSI sign, from $23.89 each (its lowest listed price, read 2026-12-01)",
+   "vendor": "Signmission (Zoro); MySafetySign",
+   "url": "https://zoro.com/signmission-osha-safety-instructions-sign-custom-text-14in-x-10in-aluminum-10-w-14-l-custom-text-os-si-a-1014-custom/i/G209788393",
+   "url2": "https://mysafetysign.com/custom-message-ansi-safety-first-sign/sku-s-3634",
+   "note": "count_used 4 from chemical-hygiene-plan.md §5's list on #318's floor: the Form Wash on tray G, the sieve-wash vessel, and the machining cell's two IPA baths (notes/machining.md: two Elmasonic baths, one vessel each). The ICP-MS acid bottles would be a fifth sign, but that station is conditional (C-lines). Each sign carries the product identifier and its GHS hazards (1910.1200(f)(7)). Printing them on L102's polyester stock instead would cost next to nothing.",
+   "batch": "C"
+  },
+  {
+   "id": "L121",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 180,
+   "one_time_hi": 930,
+   "yearly_lo": 0,
+   "yearly_hi": 465,
+   "one_time_staff_lo": 180,
+   "one_time_staff_hi": 930,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 465,
+   "staff_hours": {
+    "one_time": [
+     3,
+     12
+    ],
+    "yearly": [
+     0,
+     6
+    ]
+   },
+   "basis": "staff time, estimate (ours): 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students x 1-2 h for the institution's online course = 3-12 h before access; refresher 0-1 h a person a year = 0-6 h",
+   "vendor": "",
+   "url": "",
+   "note": "BYU's course (if BYU runs the lab) is free to the lab; only people's time is priced. Visitors and vendors excluded, as in the doc's matrix.",
+   "batch": "A"
+  },
+  {
+   "id": "L122",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 479,
+   "one_time_hi": 2481,
+   "yearly_lo": 239,
+   "yearly_hi": 1086,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 2481,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 1086,
+   "staff_hours": {
+    "one_time": [
+     8,
+     32
+    ],
+    "yearly": [
+     4,
+     14
+    ]
+   },
+   "basis": "staff time, estimate (ours): 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students. At assignment 2-4 h a person plus the trainer 2-4 h and 0-4 h preparation = 8-32 h; yearly refresher 1-2 h a person plus 1-2 h trainer = 4-14 h",
+   "vendor": "",
+   "url": "",
+   "note": "Remote operators take the awareness part only, so the high end is generous. Escorts' part is in L347.",
+   "batch": "A"
+  },
+  {
+   "id": "L123",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 239,
+   "one_time_hi": 1086,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 1086,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "staff_hours": {
+    "one_time": [
+     4,
+     14
+    ],
+    "yearly": null
+   },
+   "basis": "staff time, estimate (ours): 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students x 1-2 h at assignment, plus 1-2 h trainer = 4-14 h",
+   "vendor": "",
+   "url": "",
+   "note": "Also carries gas-cylinders.md's hazard training (L220).",
+   "batch": "A"
+  },
+  {
+   "id": "L124",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 479,
+   "one_time_hi": 1939,
+   "yearly_lo": 299,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 1939,
+   "yearly_staff_lo": 299,
+   "yearly_staff_hi": 1241,
+   "staff_hours": {
+    "one_time": [
+     8,
+     25
+    ],
+    "yearly": [
+     5,
+     16
+    ]
+   },
+   "basis": "staff time, estimate (ours): 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students. At assignment 2-3 h (spill response, Class D, alarms, the robots' safe state; remote operators the remote half) plus trainer 2-3 h and 0-4 h preparation = 8-25 h; yearly hands-on spill and Class D drill 1-2 h a person plus 2-4 h to organise = 5-16 h",
+   "vendor": "",
+   "url": "",
+   "note": "The evacuation drill and the emergency action plan are L327; the hydrogen alarm's own part is L285.",
+   "batch": "A"
+  },
+  {
+   "id": "L125",
+   "count_used": 4,
+   "kind": "staff",
+   "one_time_lo": 120,
+   "one_time_hi": 620,
+   "yearly_lo": 120,
+   "yearly_hi": 620,
+   "one_time_staff_lo": 120,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 620,
+   "staff_hours": {
+    "one_time": [
+     2,
+     8
+    ],
+    "yearly": [
+     2,
+     8
+    ]
+   },
+   "basis": "staff time, estimate (ours): 2-4 people (the operator; students and maintenance who make waste) x 1-2 h at assignment and yearly = 2-8 h each",
+   "vendor": "",
+   "url": "",
+   "note": "If BYU runs the lab its hazardous-waste course is free; only time is priced.",
+   "batch": "A"
+  },
+  {
+   "id": "L126",
+   "count_used": 2,
+   "kind": "mixed",
+   "one_time_lo": 2394,
+   "one_time_hi": 3429,
+   "yearly_lo": 552,
+   "yearly_hi": 687,
+   "one_time_staff_lo": 1496,
+   "one_time_staff_hi": 1939,
+   "yearly_staff_lo": 299,
+   "yearly_staff_hi": 388,
+   "one_time_cash_lo": 898,
+   "one_time_cash_hi": 1490,
+   "yearly_cash_lo": 253,
+   "yearly_cash_hi": 299,
+   "staff_hours": {
+    "one_time": [
+     25,
+     25
+    ],
+    "yearly": [
+     5,
+     5
+    ]
+   },
+   "basis": "Lion Technology Hazmat Ground Shipper Certification (DOT) $449-745 a person, online about 12.5 h; recurrent every 3 years $379-449, online 7.5 h (Lion HMT 340, https://www.lion.com/HMTC34; 49 CFR 172.704(c)). 2 people (the operator and cover): one-time $898-1,490 and 25 h; yearly (a third of the recurrent) $253-299 and 2 x 7.5 h / 3 = 5 h",
+   "vendor": "Lion Technology",
+   "url": "https://www.lion.com/Hazmat-Ground-Shipper-Online-Course",
+   "note": "Ground (49 CFR) only; air shipment (IATA) would need more. Lion's online initial course is $449; $745 is its in-person workshop.",
+   "batch": "A"
+  },
+  {
+   "id": "L127",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 120,
+   "one_time_hi": 543,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 120,
+   "one_time_staff_hi": 543,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "staff_hours": {
+    "one_time": [
+     2.0,
+     7
+    ],
+    "yearly": null
+   },
+   "basis": "staff time, estimate (ours): 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students x 0.5-1 h before their first job, plus 0.5-1 h trainer = 2-7 h",
+   "vendor": "",
+   "url": "",
+   "note": "The job queue's enforcement is software inside the inventory/queue work (L096, L110).",
+   "batch": "A"
+  },
+  {
+   "id": "L128",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": 0,
+   "yearly_hi": 0,
+   "one_time_staff_lo": 0,
+   "one_time_staff_hi": 0,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 0,
+   "basis": "0: the same on-call person and rota as L326",
+   "vendor": "",
+   "url": "",
+   "note": "Priced once, on L326 (egress-and-emergency-info.md's on-call rota for alarms).",
+   "batch": "A"
+  },
+  {
+   "id": "L129",
+   "count_used": 2,
+   "kind": "mixed",
+   "one_time_lo": 789,
+   "one_time_hi": 2010,
+   "yearly_lo": 0,
+   "yearly_hi": 1005,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 310,
+   "one_time_cash_lo": 550,
+   "one_time_cash_hi": 1390,
+   "yearly_cash_lo": 0,
+   "yearly_cash_hi": 695,
+   "staff_hours": {
+    "one_time": [
+     4,
+     8
+    ],
+    "yearly": [
+     0,
+     4
+    ]
+   },
+   "basis": "SDS authoring: UL ULGHS self-service 'starting at $275 per product document' (a transport-regulated product such as aluminium powder, UN1396 class 4.3, was listed at $350 in a search snippet) to Alliance Chemical's human-written SDS at $350 (single chemical), $495 (mixture of up to 5 ingredients) or $695 (6 to 10 ingredients); 2 SDSs (an aluminium-alloy family and a copper-alloy family, composition ranges) = $550-1,390 plus 2-4 h each of our data and review; yearly 0-1 new or revised SDS = $0-695 and 0-4 h",
+   "vendor": "UL Solutions ULGHS; Alliance Chemical SDS & TDS Writing (https://alliancechemical.com/products/sds-tds-writing-service)",
+   "url": "https://www.ul.com/software/sds-authoring-and-creation-small-business-ulghs",
+   "note": "The shipping label is printed on the packaging station's Zebra from the SDS text; no new hardware. count_used 2 is ours.",
+   "batch": "A"
+  },
+  {
+   "id": "L130",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 2394,
+   "one_time_hi": 6203,
+   "yearly_lo": 120,
+   "yearly_hi": 310,
+   "one_time_staff_lo": 2394,
+   "one_time_staff_hi": 6203,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 310,
+   "staff_hours": {
+    "one_time": [
+     40,
+     80
+    ],
+    "yearly": [
+     2,
+     4
+    ]
+   },
+   "basis": "staff time: 40-80 h to write (doc, lockout-tagout.md §8, ours); yearly review with the inspection 2-4 h (ours)",
+   "vendor": "",
+   "url": "",
+   "note": "Machine procedures' placards are L131; the annual inspection of procedures is L156.",
+   "batch": "A"
+  },
+  {
+   "id": "L136",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 0,
+   "one_time_hi": 9101,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "estimate from comparable (Kardex quote needed). Low $0: Kardex's main switch must accept a lock as delivered (1910.147(c)(2)(iii) for new machines), its auxiliary contact is already in L138 (P7, $20-40 a contact), the lift is parked by Kardex's own procedure, and #318's two units carry no suppression in this bill. High, per unit: a supervised suppression lockout valve, Ansul 428155 1 in lock-handle stop valve with two monitoring switches, $3,300.70 (absupply, snippet), + half a day of OEM field time at Welker's 2026 $2,500/day ($1,250) to fit a lift block and the contacts and hand over Kardex's lockout steps",
+   "vendor": "Kardex (quote); Ansul via absupply.net; Kidde-Fenwal via firealarm.com (comparables)",
+   "url": "https://absupply.net/ansul-428155-high-pressure-carbon-dioxide-lock-handle-stop-valve-1-npt.aspx",
+   "url2": "https://welker.com/media/documents/pdf/Welker%20Service%20Rate%20Sheet%20-%202026.pdf",
+   "note": "High = 2 x ($3,300.70 + $1,250) = $9,101. Kidde-Fenwal lock-out valves for suppression systems list at $3,329 (2 in stainless, 10611103), $3,760 (2 in, 70985080) and $5,057 (2 in supervised, DPDT switch, 70985074) at firealarm.com (snippets, e.g. https://firealarm.com/product/kidde-fenwal-70985080/). If the Shuttles do get Kardex/Fike suppression, its lockout valve normally comes inside that suppression quote, so move it there; without suppression the line is the low end. No price for a Kardex lift block was found. Ask Kardex before the order (lockout-tagout.md §3 P5), since a lockable design is a condition of a new machine.",
+   "batch": "B"
+  },
+  {
+   "id": "L142",
+   "count_used": 6,
+   "kind": "cash",
+   "one_time_lo": 89.94,
+   "one_time_hi": 117.84,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: 6 x Master Lock 410BLU Zenex blue safety padlock, keyed differently, 1-1/2 in shackle: $14.99 (Zoro, snippet) to $19.64 list (masterlock.com)",
+   "vendor": "Master Lock",
+   "url": "https://www.masterlock.com/products/product/410BLU",
+   "url2": "https://www.zoro.com/master-lock-safety-410-series-thermoplastic-padlock-blue-410blu-410blu/i/G802571590/",
+   "note": "The doc gives no count; 6 = three per lockout station (ours). Same family and list price as the bill's red 410RED ($19.64).",
+   "batch": "B"
+  },
+  {
+   "id": "L154",
+   "count_used": 6,
+   "kind": "mixed",
+   "one_time_lo": 2271,
+   "one_time_hi": 10597,
+   "yearly_lo": 239,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": 2184,
+   "one_time_staff_hi": 10003,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 1241,
+   "one_time_cash_lo": 87,
+   "one_time_cash_hi": 594,
+   "yearly_cash_lo": null,
+   "yearly_cash_hi": null,
+   "staff_hours": {
+    "one_time": [
+     36.5,
+     129.0
+    ],
+    "yearly": [
+     4,
+     16
+    ]
+   },
+   "basis": "Online seats $29 (Lion OSH 270) to $99 (CITI Implementation of LOTO) a person for 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students = $87-594, plus 1.5 h each to take it (OSH 270 is 1.5 h, CITI's about 1.75 h); and each authorized person's machine check-off, 2-4 h per person per machine at the start (doc): 2 authorized people x 8-15 machine groups = 32-120 h. Yearly: retraining on change 4-16 h (ours)",
+   "vendor": "Lion Technology OSH 270; CITI Program (https://about.citiprogram.org/course/implementation-of-lockout-tagout/)",
+   "url": "https://www.lion.com/OSH270",
+   "note": "The program lead's OSHA 7115 course is L155. Machine groups (trays, docks, Shuttles) are counted once each, as OSHA allows for grouped procedures.",
+   "batch": "A"
+  },
+  {
+   "id": "L156",
+   "count_used": 40,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 1197,
+   "yearly_hi": 3102,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 1197,
+   "yearly_staff_hi": 3102,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     20,
+     40
+    ]
+   },
+   "basis": "staff time: about 40 procedures at 30-60 min each = 20-40 h a year (doc, lockout-tagout.md §6)",
+   "vendor": "",
+   "url": "",
+   "note": "",
+   "batch": "A"
+  },
+  {
+   "id": "L157",
+   "count_used": 20,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 224,
+   "yearly_hi": 582,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 224,
+   "yearly_staff_hi": 582,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     3.8,
+     7.5
+    ]
+   },
+   "basis": "staff time: about 15 min a visit (doc, ours) x 15-30 service visits a year (upkeep.py schedules about 15 vendor visits a year; repairs add more) = 3.75-7.5 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "Fits inside the hour upkeep.py already gives a person to host each vendor visit; priced at the batch rate anyway.",
+   "batch": "A"
+  },
+  {
+   "id": "L158",
+   "count_used": 8,
+   "kind": "cash",
+   "one_time_lo": 3564,
+   "one_time_hi": 6584,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: 8 x Square D HU361RB heavy-duty non-fused 30 A 600 V 3-pole NEMA 3R padlockable switch $225.46-243.03 = $1,804-1,944 + 2-4 h each (latestcost.com: a new disconnect off a nearby circuit takes 2-4 h) at $90-120/h = $1,440-3,840 + fittings and whips $40-100 each (ours)",
+   "vendor": "Square D via Standard Electric Supply / Steiner Electric",
+   "url": "https://standardelectricsupply.com/36577-Square-D-HU361RB",
+   "url2": "https://latestcost.com/cost-install-ac-disconnect/",
+   "note": "Count 8: the fume hood fan, the fume-system fan (L403), the powder-collector fan (L402), 2 hydrogen roof fans (L277), 2 Shuttle top-vent fans (L278) and the compressor. The ICP-MS hood fan is excluded (that station is conditional); the make-up air unit's disconnect goes with L404. Steiner lists the HU361RB at $243.03 (https://steinerelectric.com/Product/Square-D-HU361RB-Non-Fusible-Heavy-Duty-Safety-Switch600-VAC-VDC30-A15-30-hp3-PolesTPST-33589). Both prices are snippets. The indoor ones can be the NEMA 1 HU361 at a similar or lower price. NEC 430.102 already requires a disconnect in sight of each motor, so if any fan in L277/L278/L402/L403 comes with a factory-mounted lockable disconnect, drop it here to avoid double counting.",
+   "batch": "B"
+  },
+  {
+   "id": "L159",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 114,
+   "one_time_hi": 209,
+   "yearly_lo": 24,
+   "yearly_hi": 48,
+   "one_time_staff_lo": 60,
+   "one_time_staff_hi": 155,
+   "yearly_staff_lo": 15,
+   "yearly_staff_hi": 39,
+   "one_time_cash_lo": 54,
+   "one_time_cash_hi": 54,
+   "yearly_cash_lo": 9,
+   "yearly_cash_hi": 9,
+   "staff_hours": {
+    "one_time": [
+     1,
+     2
+    ],
+    "yearly": [
+     0.2,
+     0.5
+    ]
+   },
+   "basis": "Utah Labor Commission: New Pressure Vessel Certificate $54, Pressure Vessel Certificate $36; vessels inspected every 48 months, and a vessel that passes is invoiced only the certificate fee (Utah Boiler and Pressure Vessel Compliance Manual, Revision 16, effective 2025-07-01, A-11 and P-2). One-time $54 + 1-2 h hosting; yearly $36/4 = $9 + 0.25-0.5 h",
+   "vendor": "Utah Labor Commission, Division of Boiler, Elevator and Coal Mine Safety",
+   "url": "https://laborcommission.utah.gov/wp-content/uploads/BLRCompManRev15Final-1.pdf",
+   "note": "Special inspections are $72/h plus expenses if a follow-up is needed.",
+   "batch": "A"
+  },
+  {
+   "id": "L161",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 362.4,
+   "yearly_hi": 1834,
+   "basis": "rental: a 30 ft electric articulating boom in Provo, $724.80-1,834 a week (DOZR: its supplier network $724.80, The Home Depot Rental $1,225, Wheeler Machinery (CAT) $1,834; daily $270-835). One week every two years (low, $724.80/2) to one week a year at the top rate (high)",
+   "vendor": "DOZR (Provo, UT listing)",
+   "url": "https://dozr.com/rent/articulating-boom-lift/Provo-UT",
+   "note": "Yearly, as for the scissor (L160). The frequency is ours: with the two light rows moved over reachable floor (L175), the boom is only for items over machines (working-at-height.md §4, §7: '0-1, when needed'). The batch's $1,279.50 unit is the midpoint of this weekly range. DOZR lists no delivery fee; operator training and the harness and lanyard are separate lines (L162, L163).",
+   "batch": "B"
+  },
+  {
+   "id": "L171",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 60,
+   "yearly_hi": 155,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 60,
+   "yearly_staff_hi": 155,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     1,
+     2
+    ]
+   },
+   "basis": "staff time, estimate (ours): 1-2 h a year for the competent person to inspect 2 harnesses, 2 lanyards and the ladder sleeves to Z359.2 and log them",
+   "vendor": "",
+   "url": "",
+   "note": "The competent person's course is L170; the gear L162-L163, the cabinet and log L167.",
+   "batch": "A"
+  },
+  {
+   "id": "L172",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 957,
+   "one_time_hi": 1861,
+   "yearly_lo": 239,
+   "yearly_hi": 620,
+   "one_time_staff_lo": 957,
+   "one_time_staff_hi": 1861,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 620,
+   "staff_hours": {
+    "one_time": [
+     16,
+     24
+    ],
+    "yearly": [
+     4,
+     8
+    ]
+   },
+   "basis": "staff time: 'a few days' writing' (doc, working-at-height.md §7, ours) = 2-3 days, 16-24 h; yearly review and a rescue drill (doc: 'reviewed yearly, with a rescue drill'): 2-3 people x 1-2 h + 1-2 h review = 4-8 h (ours)",
+   "vendor": "",
+   "url": "",
+   "note": "",
+   "batch": "A"
+  },
+  {
+   "id": "L191",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 112.07,
+   "one_time_hi": 266.32,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: Winland WaterBug WB200 (Form C relay, 12-24 V hardwired, one surface probe), $74.98 at JMAC and $87.95 at Global Industrial (both read 2026-12-01); plus 1 h technician ($37.09/h loaded, BLS 49-9071) to 2 h software developer ($89.19/h loaded, BLS 15-1252) to wire it into tray A's I/O and hold the tray on a wet reading",
+   "vendor": "Global Industrial (Winland)",
+   "url": "https://www.globalindustrial.com/p/waterbug-200-unsupervised-water-detection-system",
+   "url2": "https://www.jmac.com/Winland_WB_200_p/WINLAND-WB-200.htm",
+   "note": "The probe sits in the drip pan; its relay goes to the tray's controller and through the CombiTac signal pins, read whenever the tray is docked, so a spill holds the tray before the Shuttle moves it. The probe senses conductive liquid, which 1 M HNO3 and the sulfide stocks are (it can't see deionized water). Check the probe's contacts against nitric acid; replace the probe if it corrodes.",
+   "batch": "C",
+   "one_time_staff_lo": 37.09,
+   "one_time_staff_hi": 178.38
+  },
+  {
+   "id": "L192",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 140,
+   "yearly_hi": 350,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 60,
+   "yearly_staff_hi": 155,
+   "one_time_cash_lo": null,
+   "one_time_cash_hi": null,
+   "yearly_cash_lo": 80,
+   "yearly_cash_hi": 195,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     1,
+     2
+    ]
+   },
+   "basis": "operational permit fee, yearly: Provo City's own fee schedule could not be read (provo.gov and provo.municipal.codes refuse automated access). Utah comparables: Utah County Fire Marshal hazardous-materials permit (IFC 105.6.20, includes the yearly inventory update) $80 storage site to $115 dispensing-and-use site; Unified Fire Authority hazardous materials under 55 gal $195 a year. Range $80-195 a year, plus 1-2 h a year to file the application with the HMIS (ours)",
+   "vendor": "Provo Fire & Rescue (fee not found); comparables Utah County Fire Marshal and Unified Fire Authority (https://unifiedfireut.gov/wp-content/uploads/HazMat-Permit-Fee-Schedule.pdf)",
+   "url": "https://www.UtahCounty.gov/apps/WebLink/Dept/FIREMARSHAL/newfeeschedcurrent_1.pdf",
+   "note": "Ask the Provo fire code official whether this permit can go in with the hazardous-materials permits (flammable-corrosive-storage.md question 7); if so it may be one fee, not two.",
+   "batch": "A"
+  },
+  {
+   "id": "L193",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 359,
+   "yearly_hi": 465,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 359,
+   "yearly_staff_hi": 465,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     6,
+     6
+    ]
+   },
+   "basis": "staff time: about half an hour a month (doc, flammable-corrosive-storage.md §7: cabinets 5 min, cans 2 min, bonding wires 1 min, spill kits) = 6 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "Spill-kit restocking is a materials cost on the spill-kit line, not here. The hood cabinets' weekly checks are in #371's waste round.",
+   "batch": "A"
+  },
+  {
+   "id": "L194",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 120,
+   "yearly_hi": 310,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 310,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     2,
+     4
+    ]
+   },
+   "basis": "staff time, estimate (ours): 2-4 h a year to compare the inventory's totals by control area against §2's limits when the HMIS is updated",
+   "vendor": "",
+   "url": "",
+   "note": "Distinct from L096's stocktake and reconciliation; the inventory software produces the totals.",
+   "batch": "A"
+  },
+  {
+   "id": "L195",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 272.49,
+   "one_time_hi": 462.09,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list + staff: two 10 ft Unistrut P1000 12 ga channels at $4.21/ft (Crescent Electric, P1000-10GR) to $4.27/ft (Sydist, snippet), $40-80 of fittings and concrete anchors (estimate), 4-8 h of in-house maintenance at $37.09/h (BLS OEWS May 2025 Utah 49-9071 $25.96/h / 0.700)",
+   "vendor": "Unistrut (Sydist, Crescent Electric); in-house",
+   "url": "https://www.sydist.com/Catalog/Conduit-Strut-And-Fittings/Strut-And-Fittings-DEEP/ALLI-P1000-10PG-4339718",
+   "url2": "https://www.crescentelectric.com/product/123028/p1000-10gr-deep-solid-strut-channel-10-ft-x-1-58-inch-x-1-58-inch-green-steel-12-gauge",
+   "note": "Only the bank's frame and the labour to put it up. Everything else in the bank is on its own line: the 8 two-cylinder brackets (L196), cap hooks (L199), the two signs (L201, L202), the argon and nitrogen changeovers (L205, L206), the hand truck (L198) and the cylinders' rental (L218). Gas piping and the changeovers' hook-up are the building's piping contract (facility/utilities.md: 'needs a contractor's quote'). The frame is the strut panel the placements hang the changeovers, cap hooks, signs and the hand truck's chain on, 2.2 m along the west wall; 4-8 h to lay out 8 positions at 280 mm pitch, anchor the frame and the 8 brackets, and hang the rest. If the wall itself takes everything, the line falls to the labour alone.",
+   "batch": "C",
+   "one_time_staff_lo": 148.36,
+   "one_time_staff_hi": 296.72
+  },
+  {
+   "id": "L204",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 20.63,
+   "one_time_hi": 160.89,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: floor tape 2 in x 108 ft yellow vinyl, Harris Industries, $5.68 a roll (Airgas, snippet), to Mighty Line Deluxe 2 in x 100 ft yellow/black, $137 a roll (Uline S-19801Y~B, read 2026-12-01); custom-text 10 x 14 in aluminium sign $14.95 (Signmission at Zoro, snippet) to $23.89 (MySafetySign, from-price)",
+   "vendor": "Airgas / Uline; Signmission / MySafetySign",
+   "url": "https://www.airgas.com/product/Safety-Products/Area-Protection/Barricades-%26-Fencing/p/H29VM102YL",
+   "url2": "https://www.uline.com/Product/Detail/S-19801Y~B/Mighty-Line-Deluxe-Safety-Tape/Mighty-Line-Deluxe-Safety-Tape-2-x-100-Yellow-Black",
+   "note": "One roll marks the line between the door's halves at y -2,400 and the cart's path to the bank (a few metres), and one sign by the west door. Low: plain vinyl tape, which carts and the floor robot will wear; high: Mighty Line, which the MiR dock boxes already use (point_of_use.md, L448 at $153 for 3 in). If the dock tape's last 41 ft is left over, the tape costs nothing.",
+   "batch": "C"
+  },
+  {
+   "id": "L208",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 148.02,
+   "one_time_hi": 473.17,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list + contractor: 3/4 in full-port brass ball valve with a latch-lock (padlockable) handle, Raven L-610C034-NL $20.46 (SupplyHouse, snippet) to Legend T-1002STLD $41.19 (Zoro, snippet); $20-50 of fittings (estimate); a custom 10 x 14 in aluminium sign ARGON EMERGENCY SHUT-OFF $14.95-23.89 (Signmission at Zoro, snippet; MySafetySign from-price); a pipefitter 1.5-4 h at BLS OEWS May 2025 Utah 47-2152 $30.87/h x 2.0-2.9 ($61.74-89.52/h)",
+   "vendor": "SupplyHouse (Raven) / Zoro (Legend); piping contractor",
+   "url": "https://www.supplyhouse.com/Raven-L-610C034-NL-3-4-Full-Port-Sweat-Ball-Valve-w-Latch-Lock-Handle-Lead-Free",
+   "url2": "https://www.zoro.com/legend-valve-34-t-1002stld-ball-valve-101-734/i/G1854949/",
+   "note": "Not costed anywhere else: gas-cylinders.md says 'costed there', but facility/zoning-and-safety.md (a8c4d41) only names 'an emergency shut-off where the line enters the building' and gives no price, and facility/utilities.md has no figure for gas piping. A manual quarter-turn valve on the wall where the pad's line comes in, beside the bank, with its sign; 1.5 h if cut in while the line is being installed, 4 h as a separate visit with a leak test. 3/4 in assumed for the house line (about 30 m3/h at 8 bar at ten a day). Whether it may be padlocked is README question 8. Operating it yearly is minutes of the walk-round (L221).",
+   "batch": "C"
+  },
+  {
+   "id": "L211",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 9.54,
+   "one_time_hi": 105.0,
+   "yearly_lo": 60.04,
+   "yearly_hi": 125.94,
+   "basis": "gas: Airgas contract X02NI95B200H998 5 % H2 bal N2 size 200, $90.06 (University of Maryland Baltimore price list, undated); Linde NI HY5C-T 5 % H2 / 95 % N2, $173.55 + $10 delivery (Linde order form, Baylor Sciences Building, dated 2025-02-05); Penn State General Stores 0.1-49 % hydrogen/nitrogen, UHP certified, size 200, $188.91 (read 2026-12-01). RFO: estimate from comparable CGA 350 outlet fittings, $9.54 (Airgas, Western CGA-350 adapter) to $105 (Restek CGA 350 fitting), both snippets",
+   "vendor": "Linde; Airgas",
+   "url": "https://bsb.research.baylor.edu/sites/g/files/ecbvkj1151/files/2026-01/Linde%20Order%20Form%201.9.26_1.pdf",
+   "url2": "https://www.umaryland.edu/media/umb/af/procurement/contract-documents/Airgas-Prices.pdf",
+   "note": "Use is half a 50 L cylinder a year (gas-cylinders.md §2), so the yearly figure is the gas: a size 200 (about three quarters of a 50 L cylinder) every 1.5 years, at Airgas's contract price (low) or Penn State's certified mix (high); a Linde T every two years ($91.78 a year) sits between. The cylinder's rental is already in L218 (the bank's forming-gas position is one of its 8-10 cylinders). One-time: the restrictive flow orifice, a supplier option with no published price (the doc found none either); priced from comparable CGA 350 outlet fittings and flagged for a quote. With the nitrogen blend the RFO is optional. L282's $550 is the auto shut-off valve only, not the gas. If Inert insists on the argon blend, the gas costs about the same (Airgas contract X02AR95C2000992, 5 % H2 bal Ar size 200, $90.82) and the conditional cabinet and detector (C013, C014) come in.",
+   "batch": "C"
+  },
+  {
+   "id": "L214",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 30,
+   "yearly_hi": 155,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 30,
+   "yearly_staff_hi": 155,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     0.5,
+     2
+    ]
+   },
+   "basis": "staff time, estimate (ours): the ninth PureAire sensor, 1-2 checks a year (PureAire: every 6-12 months) x 0.5-1 h through Shuttle 2's service door = 0.5-2 h a year",
+   "vendor": "",
+   "url": "https://www.pureairemonitoring.com/wp-content/uploads/2024/04/99028-Air-Check-O2-Remote-25-Manual.pdf",
+   "note": "Kit and nitrogen are bought on L115; the sensor itself is L213.",
+   "batch": "A"
+  },
+  {
+   "id": "L219",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 110.4,
+   "yearly_hi": 215.0,
+   "basis": "gas: Penn State General Stores, helium Q cylinder, 80 ft3, 99.95 %, $110.40 (read 2026-12-01); Airgas contract HE CH80 helium, size 80, $205.00 (University of Maryland Baltimore list, undated) + $10 delivery (Linde form)",
+   "vendor": "Penn State General Stores; Airgas",
+   "url": "https://generalstores.psu.edu/pricing-and-lead-time",
+   "url2": "https://www.umaryland.edu/media/umb/af/procurement/contract-documents/Airgas-Prices.pdf",
+   "note": "One cylinder a year (gas-cylinders.md §2, needs.md §3). It must stay at about 2 m3 (Airgas's size 80 holds about 75 ft3), so a full release can't take Shuttle 2 below 19.5 % O2. Airgas hides its size-80 UHP price (HE UHP80) behind a ZIP code. Published 80 ft3 helium prices bracket it: Penn State's Q cylinder at 99.95 % (a floor: industrial grade, below the high-purity grade an XRF purge normally takes; confirm Bruker's spec) and the Airgas contract's chromatographic grade (99.9999 %, above the need). For scale, Penn State has 245 ft3 HP (99.997 %) at $347.80 and UHP at $487.98; Linde's 2025 form has UHP at $305.48 for a T. Rental is in L218; tray M's straps and cradle are L197.",
+   "batch": "C"
+  },
+  {
+   "id": "L220",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": 0,
+   "yearly_hi": 0,
+   "one_time_staff_lo": 0,
+   "one_time_staff_hi": 0,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 0,
+   "basis": "0: the cylinder SOP is chemical-hygiene-plan.md's 'Gases and cryogens' SOP (one of L095's 14, built on #458) and the hazard training is L123",
+   "vendor": "",
+   "url": "",
+   "note": "Priced once, on L095 (SOP) and L123 (training).",
+   "batch": "A"
+  },
+  {
+   "id": "L221",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 519,
+   "yearly_hi": 672,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 519,
+   "yearly_staff_hi": 672,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     8.7,
+     8.7
+    ]
+   },
+   "basis": "staff time: a weekly ten-minute walk-round (doc, gas-cylinders.md §7) = 8.7 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "",
+   "batch": "A"
+  },
+  {
+   "id": "L226",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": 0,
+   "yearly_hi": 0,
+   "one_time_staff_lo": 0,
+   "one_time_staff_hi": 0,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 0,
+   "basis": "0: the rule is already item 7 of the chemical hygiene plan's §2.2, so L093 (the plan, 40-80 h, and its yearly review) carries the doc's 'about an hour to write', and L109 carries the few minutes in each person's training",
+   "vendor": "",
+   "url": "",
+   "note": "Priced once, on L093 and L109.",
+   "batch": "A"
+  },
+  {
+   "id": "L241",
+   "count_used": 495,
+   "kind": "cash",
+   "one_time_lo": 4672.3,
+   "one_time_hi": 6474.87,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list (snippets; the shops refuse automated reading) for Bürkle UN-approved aluminium bottles (Al 99.5, screw cap with seal): 60 mL $7.52, list $8.36 (Cenmed, US); 125 mL EUR 22.40 (Fisher Finland); 250 mL GBP 22.67 and 500 mL GBP 27.77 (Fisher UK, pack of 1); converted at USD 1.15/EUR and 1.30-1.35/GBP; 125 mL low taken at the US 60 mL list price; 1.25 L (no price found) estimated at $50-80 from the 500 mL",
+   "vendor": "Bürkle (Cenmed; Fisher Scientific)",
+   "url": "https://cenmed.com/aluminium-bottle-un-al-99-5-60-ml-w-cap-c08-0315-446",
+   "url2": "https://www.fishersci.co.uk/shop/products/aluminum-bottles-polypropylene-screw-cap/10760763",
+   "note": "count_used 495 = the jar store's aluminium share counted from out/powder_store.json (r8_store.py): tray N 57 of 264 (Al, Al-Li, Al-Sc, Al-Zr: 17 x 60, 16 x 125, 12 x 250, 12 x 500 mL), tray O 429 of 489 (every atomized lot but Cu-10Ni: 225 x 30, 144 x 60, 60 x 125 mL), so 486 of 753; plus the sieving cell's five 250 mL jars, three printer-loading cans (MIDI, EOS, DED) and the depowdering bottle at about 1.25 L. The 30 mL lots go into 60 mL bottles (the smallest UN size found); check heights against the racks' pockets and the 2F-85's grip. Stainless (GW Kent ST-1513, quote-only; 316L pots about EUR 207 for 250 mL) would be several times this. Offset not taken here: these replace 486 of L299's 753 plastisol-coated glass jars, so L299 can fall to 267 (about -$3,400 at its $7).",
+   "batch": "C"
+  },
+  {
+   "id": "L245",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 1404.38,
+   "one_time_hi": 1605.0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: A&D AD-1683A external ionizer, $1,404.38 at DSC Balances (regular $1,605.00) and $1,540.80 at Test Equipment Depot (regular $1,605.00), both read 2026-12-01; the older AD-1683 is $1,584.00 on Rice Lake's page (part 97610, dated 2026-11-21, snippet)",
+   "vendor": "DSC Balances; Test Equipment Depot (A&D)",
+   "url": "https://www.dscbalances.com/products/and-weighing-ad-1683a-external-ionizer-static-eliminator",
+   "url2": "https://www.testequipmentdepot.com/a-n-d-weighing-ad-1683a-external-ionizer-static-eliminator.html",
+   "note": "The HR-i manual names the AD-1683 as the HR-202i's optional static eliminator; the AD-1683A is the current model. Not a safety control (powder-grounding-bonding.md §4): it is a powered device in a powder zone, so it waits for the DHA's area classification.",
+   "batch": "C"
+  },
+  {
+   "id": "L251",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 957,
+   "one_time_hi": 1241,
+   "yearly_lo": 1436,
+   "yearly_hi": 3722,
+   "one_time_staff_lo": 957,
+   "one_time_staff_hi": 1241,
+   "yearly_staff_lo": 1436,
+   "yearly_staff_hi": 3722,
+   "staff_hours": {
+    "one_time": [
+     16,
+     16
+    ],
+    "yearly": [
+     24,
+     48
+    ]
+   },
+   "basis": "staff time: about 2 days to write (doc, powder-grounding-bonding.md §8, ours) = 16 h; 2-4 h a month to run and log (doc) = 24-48 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "The meters are L248-L249 and their calibration L256.",
+   "batch": "A"
+  },
+  {
+   "id": "L252",
+   "count_used": 7,
+   "kind": "cash",
+   "one_time_lo": 1796.48,
+   "one_time_hi": 3747.87,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "contractor: 20-32 h at BLS OEWS May 2025 Utah 47-2111 mean $31.39/h x 2.0-2.9 ($62.78-91.03/h); #6 AWG green stranded Cu THHN, Southwire 500 ft $480.88 (+ 100 ft $154.00 on the high side), Home Depot (snippets); $60-200 of lugs and the irreversible connectors at the grounding electrode system end (estimate; the bar-end lugs come with L234)",
+   "vendor": "electrical contractor; Home Depot (Southwire)",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS490000000000047211103",
+   "url2": "https://homedepot.com/p/Southwire-500-ft-6-Green-Stranded-CU-SIMpull-THHN-Wire-20497401/202316411",
+   "note": "Hours: 7 home runs, one per new floor bar (decanting hood, both openings, MIDI, EOS, DED, floor glovebox; the tray bars bond through the CombiTac PE), each on its own conductor to the grounding electrode system, 40-90 ft apiece in a 74 x 41 ft building (about 420 ft in all), on the existing cable trays: 2.5-4 h a run (route, support, two lugs, label) = 17.5-28 h, plus 2.5-4 h for the connection at the main bonding point and a 4-wire reading of each bar. #6 AWG assumed (the doc sets no size). Permit fees not included.",
+   "batch": "C"
+  },
+  {
+   "id": "L253",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 12957,
+   "one_time_hi": 27481,
+   "yearly_lo": 1096,
+   "yearly_hi": 2748,
+   "one_time_staff_lo": 957,
+   "one_time_staff_hi": 2481,
+   "yearly_staff_lo": 96,
+   "yearly_staff_hi": 248,
+   "one_time_cash_lo": 12000,
+   "one_time_cash_hi": 25000,
+   "yearly_cash_lo": 1000,
+   "yearly_cash_hi": 2500,
+   "staff_hours": {
+    "one_time": [
+     16,
+     32
+    ],
+    "yearly": [
+     1.6,
+     3.2
+    ]
+   },
+   "basis": "DHA by an outside qualified person: 'Most DHAs will fall somewhere between $5,000 to $25,000', the firm's own average about $10,000 in 2021 data (Hallam-ICS, 2022). For this lab, with many powder nodes: $12,000 (that average carried to 2026) to $25,000. Revalidation every 5 years at about 40-50 % of that: $5,000-12,500 every 5 years = $1,000-2,500 a year. Lab staff: 16-32 h to gather process data and sit in the sessions (ours), 2-3 h a year averaged for revalidations",
+   "vendor": "an outside DHA consultant (Hallam-ICS figures)",
+   "url": "https://www.hallam-ics.com/blog/making-a-business-case-for-dhas-a-cost-benefit-analysis",
+   "note": "Dust testing, if the analyst wants it, is not included (Hallam-ICS: about $6,300 on average where needed); the MIE tests are L254.",
+   "batch": "A"
+  },
+  {
+   "id": "L254",
+   "count_used": 3,
+   "kind": "mixed",
+   "one_time_lo": 2620,
+   "one_time_hi": 8110,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 120,
+   "one_time_staff_hi": 310,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "one_time_cash_lo": 2500,
+   "one_time_cash_hi": 7800,
+   "yearly_cash_lo": null,
+   "yearly_cash_hi": null,
+   "staff_hours": {
+    "one_time": [
+     2,
+     4
+    ],
+    "yearly": null
+   },
+   "basis": "MIE (ASTM E2019) on 3 samples (count ours): the finest aluminium-alloy cut, a copper-alloy cut, the atomizer's filter fines. MIE alone is not published; the full explosibility battery including MIE is $2,500-4,000 a sample (DustRisk, 2026-04-09). Per sample $800 (ours, MIE alone) to $2,500 = $2,400-7,500, plus $100-300 to ship the samples as hazmat (ours) and 2-4 h to take and pack them",
+   "vendor": "an ASTM E2019 dust-testing laboratory",
+   "url": "https://dustrisk.com/2026/04/09/combustible-dust-go-no-go-test-screening-vs-full-laboratory-analysis/",
+   "note": "Results decide which side of NFPA 660's 30 mJ line the lab sits on (powder-grounding-bonding.md question 3).",
+   "batch": "A"
+  },
+  {
+   "id": "L255",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 120,
+   "one_time_hi": 310,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "one_time_staff_lo": 120,
+   "one_time_staff_hi": 310,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "staff_hours": {
+    "one_time": [
+     2,
+     4
+    ],
+    "yearly": null
+   },
+   "basis": "staff time, estimate (ours): 2-4 h to take ASTM F150-style readings across the bare slab with the 5 lb electrodes and log them",
+   "vendor": "",
+   "url": "",
+   "note": "The meter is L249; no outside service needed.",
+   "batch": "A"
+  },
+  {
+   "id": "L256",
+   "count_used": 4,
+   "kind": "mixed",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 680,
+   "yearly_hi": 1055,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 60,
+   "yearly_staff_hi": 155,
+   "one_time_cash_lo": null,
+   "one_time_cash_hi": null,
+   "yearly_cash_lo": 620,
+   "yearly_cash_hi": 900,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     1,
+     2
+    ]
+   },
+   "basis": "calibration of 2 footwear testers, the milliohm meter and the surface-resistance meter: Custom-Cal's NIST-traceable calibration with certificate, Desco 19280 combo tester $175, Desco surface resistance meters and kits $135-185; 4 x $135-185 = $540-740, plus $20-40 shipping each way per instrument (ours) = $620-900 a year, and 1-2 h to pack and log (ours)",
+   "vendor": "Custom-Cal (or Desco's own calibration service)",
+   "url": "https://custom-cal.com/TypeInfo.aspx?kn=102&srv=ESD_Tester_Calibration_Repair",
+   "note": "Desco's own calibration price list (desco.descoindustries.com/Calibration-Pricing.aspx) refused automated reading; a search summary put it at $100-225 an item. The Extech milliohm meter is assumed in the same range.",
+   "batch": "A"
+  },
+  {
+   "id": "L267",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 1053,
+   "yearly_hi": 2326,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 1053,
+   "yearly_staff_hi": 2326,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     17.6,
+     30.0
+    ]
+   },
+   "basis": "staff time: weekly about 10 min a sink, 0.3-0.5 h a week for two or three sinks (doc, hand-wash-sinks.md §7) = 15.6-26 h, plus the yearly heater flush, valve check and batteries 1-2 h a sink for 2 sinks = 2-4 h; 17.6-30 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "Two sinks on #318's floor after the merge. The drench hoses' weekly activation is L068.",
+   "batch": "A"
+  },
+  {
+   "id": "L276",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 1427.04,
+   "one_time_hi": 3567.6,
+   "yearly_lo": 775.95,
+   "yearly_hi": 1542.99,
+   "basis": "staff time: 16-40 h of in-house controls programming and testing, and 10-20 min a week (8.7-17.3 h a year) reviewing flagged docks, at $89.19/h (a software developer, BLS OEWS May 2025 Utah 15-1252 mean $62.43/h / 0.700, ECEC June 2026; round 18 normalised from the helper's $50.75/h facilities rate)",
+   "vendor": "in-house",
+   "url": "https://apps.weber.edu/wsuimages/facilities/FY2027%20Labor%20Rates.pdf",
+   "note": "Software only (hydrogen-detection.md 'What to buy and do'): one routine in the dock sequence that serves all 14 docks, using each dock's existing 2/2 water valves and coupling-side pressure sensor (notes/coupling.md), plus logging and a dashboard flag. No hardware. Kept apart from L407, which is the exhaust sequence. Hours are ours.",
+   "batch": "B",
+   "one_time_staff_lo": 1427.04,
+   "one_time_staff_hi": 3567.6,
+   "yearly_staff_lo": 775.95,
+   "yearly_staff_hi": 1542.99
+  },
+  {
+   "id": "L279",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 3402,
+   "one_time_hi": 12312,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed, estimate from comparable: a standby sub-panel at the electrical bay fed from the facility's generator-backed distribution, carrying the gas controller, the alarm power supply, the 2 hydrogen roof fans and the 2 Shuttle top fans. Panel: Square D QO342MQ225 3-phase 225 A main-breaker load centre $1,431.53 (Home Depot, snippet). Feeder: 50-200 ft at $25-40/ft (ours, scaled from CSE Magazine's 2022 case study: 100 ft of 800 A conduit-and-wire feeder about $22,100 installed). Labour 8-24 h at $90-120/h. Low: $1,431.53 + 50 ft x $25 + 8 h x $90; high: $1,431.53 + 200 ft x $40 + 24 h x $120",
+   "vendor": "Square D via Home Depot; installed-cost scaling from CSE Magazine",
+   "url": "https://homedepot.com/p/Square-D-QO-225-Amp-42-Space-42-Circuit-3-Phase-Main-Breaker-Load-Center-QO342MQ225/205071139",
+   "url2": "https://www.csemag.com/articles/case-study-cost-comparison-of-power-feeder-installations/",
+   "note": "Equipment $1,432; feeder $1,250-8,000; labour $720-2,880. Not included: the generator and transfer switch themselves. hydrogen-detection.md puts this 'within the facility's generator (not priced here)', and facility/needs.md's 30-60 kW generator for exhaust, alarms, network and parking robots has no price in needs.md or utilities.md (whose §4 prices only a 500 kW unit), so it is a gap in the facility budget, not in this bill. The fans' own normal-power circuits are inside L277/L278. If the system stays voluntary, IFC 916.5's trouble signal is the minimum and the controller's own battery (L271) covers it: then this line is 0.",
+   "batch": "B"
+  },
+  {
+   "id": "L281",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 1082.17,
+   "one_time_hi": 1853.34,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: Arrow Pneumatics AR-10-A non-cycling refrigerated dryer, 10 SCFM, 115 V, automatic drain included, $1,405.00 (Global Industrial); Hankison HPR5-10 10 SCFM $1,008 (Zoro, snippet; check it carries an automatic drain, or add a 115 V timer drain); pre- and after-filters (Arrow F353W, F553W) $0-300 (estimate); 2-4 h of in-house maintenance at $37.09/h",
+   "vendor": "Global Industrial (Arrow Pneumatics); Zoro (Hankison)",
+   "url": "https://www.globalindustrial.com/p/arrow-pneumatics-ar-10-a-non-cycling-refrigerated-air-dryer-10-cfm-1-ph-115v",
+   "url2": "https://www.zoro.com/hankison-refrigerated-air-dryer-hpr5-10/i/G1320995",
+   "note": "#318's compressor is the small oil-free unit drawn between the Shuttles (setup_lab.py, 'our size'), and nothing in the bills prices it or a dryer. A 10 SCFM refrigerated dryer with an automatic condensate drain after it covers the docks' 6 mm lines and the sieve tipper; size it with the compressor. If the compressor is bought as a package with an integrated dryer (as facility/utilities.md's 50 hp option is), this line falls to the filters. Monthly drain checks are minutes of upkeep.",
+   "batch": "C",
+   "one_time_staff_lo": 74.18,
+   "one_time_staff_hi": 148.36
+  },
+  {
+   "id": "L285",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 239,
+   "one_time_hi": 620,
+   "yearly_lo": 239,
+   "yearly_hi": 620,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": 239,
+   "yearly_staff_hi": 620,
+   "staff_hours": {
+    "one_time": [
+     4,
+     8
+    ],
+    "yearly": [
+     4,
+     8
+    ]
+   },
+   "basis": "staff time: the doc gives 'about a day a year' for the page, the procedure and the drill. One-time 4-8 h to write the pre-plan page and the alarm-response procedure (ours); yearly 4-8 h for the hydrogen part of the drill and the page's review",
+   "vendor": "",
+   "url": "",
+   "note": "The drill itself is run with the yearly emergency drill (L327), so only the hydrogen-specific half to full day is here. The walk-through with the fire department is L328.",
+   "batch": "A"
+  },
+  {
+   "id": "L286",
+   "count_used": 5,
+   "kind": "cash",
+   "one_time_lo": 0.16,
+   "one_time_hi": 119.45,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "low: printed on L102's label printer, Zebra Z-Ultimate 3000T polyester labels $525.99 for 16,560 (CDW, as chemical-hygiene-plan.md §9 cites); high: a bought custom notice sign or label, from $23.89 each (SmartSign custom notice, its lowest listed price, read 2026-12-01)",
+   "vendor": "CDW (Zebra labels); SmartSign",
+   "url": "https://www.cdw.com/product/zebra-label-polyester-2-x-1.25in-thermal-transfer-z-ultimate-3000t/1173274",
+   "url2": "https://www.smartsign.com/safety-signs/custom-notice/saf-sku-s-3060",
+   "note": "count_used 5: the two hand-wash sinks on #318's floor (the door sink S1 and the west knee-valve sink) and the floor drains of the three G1902 showers (README, water and first aid). Add one if the fume hood turns out to have a cup sink. Printing them on the polyester stock L102 already buys is nearly free; bought custom labels are the high side.",
+   "batch": "C"
+  },
+  {
+   "id": "L294",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 5.11,
+   "one_time_hi": 19.38,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: Uline S-7343 unlined metal paint can with lid, 1 qt, $143 a carton of 56 ($2.55 each); Polar Tech HAZ1025 1 qt round can, unlined, lid included, $9.69 each (Zoro, snippet)",
+   "vendor": "Uline; Zoro (Polar Tech)",
+   "url": "https://www.uline.com/Product/Detail/S-7343/Hazardous-Materials-Packaging/Unlined-Metal-Paint-Can-with-Lid-1-Quart",
+   "url2": "https://www.zoro.com/polar-tech-industries-paint-can-1-quart-round-haz1025/i/G3681526/",
+   "note": "One in the floor glovebox, one in the MIDI's depowdering box. Low is the per-can share of Uline's 56-can carton (the doc's own source), which only holds if the carton's other cans are used; high is two cans bought singly. Unlined, so the can stays conductive. Replaced as used: out with the box's next transfer.",
+   "batch": "C"
+  },
+  {
+   "id": "L298",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 2.55,
+   "one_time_hi": 9.69,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: the same 1 qt can as L294: Uline S-7343 ($143 / 56 = $2.55) to Polar Tech HAZ1025 $9.69 (Zoro, snippet)",
+   "vendor": "Uline; Zoro (Polar Tech)",
+   "url": "https://www.uline.com/Product/Detail/S-7343/Hazardous-Materials-Packaging/Unlined-Metal-Paint-Can-with-Lid-1-Quart",
+   "url2": "https://www.zoro.com/polar-tech-industries-paint-can-1-quart-round-haz1025/i/G3681526/",
+   "note": "The machining cell's insert can (decision 6). Its label is printed on L102's stock. Carbide scrap pays at the recycler, so it has no running cost.",
+   "batch": "C"
+  },
+  {
+   "id": "L300",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 2140.46,
+   "one_time_hi": 3567.43,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "staff: 3-5 days (24-40 h) of a robotics software developer at BLS OEWS May 2025 Utah 15-1252 mean $62.43/h / 0.700 (ECEC June 2026) = $89.19/h",
+   "vendor": "in-house",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS490000000000015125203",
+   "url2": "https://www.bls.gov/news.release/ecec.nr0.htm",
+   "note": "count_used 1: one fleet-wide behaviour. sharps-broken-glass.md puts it at 'integration time, a few days': the gripper's lost-object signal stops the arm, a forbidden zone goes into the MiR map round the drop, the on-call person is called, the lot is marked lost in the inventory, and only a local reset clears it. Map zones themselves cost nothing (as L333, L365). Tested in the yearly drill (L124), so no yearly cost here.",
+   "batch": "C"
+  },
+  {
+   "id": "L301",
+   "count_used": 3,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 299,
+   "yearly_hi": 853,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 299,
+   "yearly_staff_hi": 853,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     5,
+     11
+    ]
+   },
+   "basis": "staff time: about 1 h per person a year plus the drill (doc, sharps-broken-glass.md); 2-3 people allowed to clean up (the on-site staff) x (1 h + a 1-2 h drill) + 1-2 h to set the drill up = 5-11 h a year (ours for the drill)",
+   "vendor": "",
+   "url": "",
+   "note": "A separate drill from L124's spill and Class D drill and L327's evacuation drill; run on the same day as L124's, only the hour of training a person would remain here.",
+   "batch": "A"
+  },
+  {
+   "id": "L302",
+   "count_used": 2,
+   "kind": "mixed",
+   "one_time_lo": 239,
+   "one_time_hi": 620,
+   "yearly_lo": 0,
+   "yearly_hi": 2371,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": null,
+   "yearly_staff_hi": null,
+   "one_time_cash_lo": null,
+   "one_time_cash_hi": null,
+   "yearly_cash_lo": 0,
+   "yearly_cash_hi": 2371,
+   "staff_hours": {
+    "one_time": [
+     4,
+     8
+    ],
+    "yearly": null
+   },
+   "basis": "Kardex publishes no service rates ('quote'); proxied by GSA CALC ceiling rates for 'field service engineer' (142 rates: 25th percentile $90.68/h, median $121.23, 75th $155.89). One-time: 4-8 h to write the procedure with Kardex (ours). Yearly: 0-1 call-outs after a drop, 6-12 h each (on site plus travel) at $90.68-155.89 plus $0-500 expenses = $0-2,370",
+   "vendor": "Kardex (rates by quote); GSA CALC proxy",
+   "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=field%20service%20engineer",
+   "note": "Only after a drop, so the low end is no call-out. The lockout and suppression lockout come from the LOTO program (L130) and Kardex's answer on access (L176).",
+   "batch": "A"
+  },
+  {
+   "id": "L303",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 9176,
+   "one_time_hi": 30554,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed, built up per door. Low: a 3070 hollow-metal door and welded frame cut into a metal-panel or CMU wall. High: an opening saw-cut through a tilt-up panel with a steel frame the engineer designs. Equipment: door and frame $526-1,800, exit device $1,079-1,570, closer $233-607, hinges, threshold and sweep $150-300. Labour per door: hanging $850-1,500; cutting and framing the opening $1,500 (CMU or metal panel) to $4,500 + $3,000 steel frame + $500 patching (tilt-up). Engineer $500 (low) or $3,000 (high), once for both openings",
+   "vendor": "cost guides (latestcost, Angi, HomeAdvisor, Fixr); Zoro (Von Duprin 99, LCN 4040XP); absupply.net",
+   "url": "https://latestcost.com/cost-install-metal-door-frame/",
+   "url2": "https://zoro.com/von-duprin-rim-exit-device-aluminum-36inw-series-99-99eo-3-us28/i/G8694192",
+   "note": "Equipment vs labour: equipment $3,976 (low) and $8,554 (high) for the two doors; the rest is labour, cutting and engineering ($5,200-22,000). Door and frame: latestcost commercial door and frame installed $1,000-3,500 (materials $400-1,800, labour $400-1,500, hardware $100-700; installers $75-150/h, 4-8 h). Low kit: absupply.net flush HM door and frame $270.76 + welded frame $255.00 (snippet, https://absupply.net/30x70-flush-door-per-specifications.aspx). Exit devices: Von Duprin 99EO 3 ft $1,078.99 and 99NL 3 ft $1,569.99 (https://www.zoro.com/von-duprin-rim-heavy-duty-36-in-door-w-series-99-99nl-3-26d/i/G4061849/) at Zoro (snippets); UL 305 panic hardware. Closer: LCN 4040XP $232.99-606.99 at Zoro (snippet). Opening: Angi puts a cut doorway in concrete block at $1,500-4,500 an opening, about $3,000 (snippet, https://angi.com/articles/cost-cut-doorway-concrete-block-wall-and-install-interior-locking-door.htm). One tilt-up data point: a commercial job for tilt-up doorway and window cuts, about $10,000 contract, Portland 2018 (snippet, https://www.thebluebook.com/iProView/1599674/top-notch-concrete-cutting-llc/subcontractors/construction-projects/commercial-concrete-tilt-up-doorways-and-window-cuts-276660/). Engineer: HomeAdvisor's wall-removal average is $500 ($350-800); Fixr says $100-500/h (snippets, https://www.homeadvisor.com/cost/architects-and-engineers/wall-removal-cost and https://www.fixr.com/costs/structural-engineer). Ours: $3,000 for both tilt-up openings (about 6-10 h), $3,000 a door for the steel frame, $500 a door for patching, $150-300 for small hardware. The doc says these doors are usually in the shell; if the chosen building already has them, this line is 0.",
+   "batch": "B"
+  },
+  {
+   "id": "L308",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 2846,
+   "one_time_hi": 6673,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: low 1 x Square D 8903SMO3V02 4-pole 30 A electrically held lighting contactor $510.99 (Zoro) + 6 x Hubbell HBSXT24 24 V high-bay PIR sensors (45 ft) $80.89 (Zoro) + 3 x Wattstopper BZ-150 power packs $69.85 (MC-MC) + 16 h at $90 + $200 cable; high 2 x 8903S at $565.10 (Steiner) + 8 x Wattstopper HBP-111-L7 (15-40 ft) at $103.98 (Walmart) + 4 x BZ-150 at $92.76 (Elliott) + 32 h at $120 + $500 cable. Hours and cable are ours",
+   "vendor": "Square D, Hubbell, Wattstopper (Zoro, Steiner, MC-MC, Elliott, Walmart)",
+   "url": "https://www.zoro.com/square-d-120vac-electrically-held-lighting-contactor-4p-30a-8903smo3v02/i/G0931481",
+   "url2": "https://zoro.com/hubbell-wiring-device-kellems-high-bay-occupancy-sensor-pir-360-deg-hbsxt24/i/G5394322",
+   "note": "6-8 sensors over #318's 20 high-bays at 10.2 m, by zone: aisle, north corridor, south floor, machining cell. The sensors close the contactors, and the fire-alarm relay's contact, wired in parallel, forces every light on. Prices are snippets. Excluded: the fire-alarm relay module (L314), the emergency drivers (L306), and the lift used to fit the sensors (L160's rental or the electrician's). Energy-code automatic shut-off (IECC C405.2) may require occupancy control anyway, which would move the sensor part into the base lighting fit-out.",
+   "batch": "B"
+  },
+  {
+   "id": "L312",
+   "count_used": 4,
+   "kind": "cash",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "0: already inside L311 (fire-alarm work: panel, horns and strobes, wiring, programming, $3,000-21,000)",
+   "vendor": "in L311",
+   "url": "https://www.jmac.com/System_Sensor_P2RL_p/SYSTEM-SENSOR-P2RL.htm",
+   "url2": "https://nassaunationalcable.com/products/system-sensor-indoor-horn-strobes-red-ss-p2rl",
+   "note": "The bill's own settlement: '4 on the floor; inside the fire-alarm work's price (decision 3)'. For scale, a System Sensor P2RL red wall horn/strobe is $61.55 (JMAC) to $100.80 (Nassau National Cable), snippets: $246-403 for the 4, well inside L311.",
+   "batch": "B"
+  },
+  {
+   "id": "L315",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 1167,
+   "one_time_hi": 5547,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "estimate from comparable: evacuation zones are a MiR Fleet feature (no licence price found); the doc's 1-2 days of integrator time at published field-service rates, Infinitum 2025 technician $920/day (low, 1 day) to Welker 2026 $2,500/day (high, 2 days), + a wireless I/O module to take the fire-alarm dry contact, Advantech WISE-4060-B (4 DI / 4 relay) $246.99 (Zoro, snippet), + $300 of cabling in the high (ours)",
+   "vendor": "MiR or its integrator (quote); Advantech via Zoro",
+   "url": "https://goinfinitum.com/wp-content/uploads/2025/05/Infinitum-Service-labor-Rates-5-2025.pdf",
+   "url2": "https://zoro.com/advantech-4-ch-di-and-4-ch-relay-iot-wireless-io-module-wise-4060-b/i/G712318773",
+   "note": "Low $920 + $246.99; high $5,000 + $246.99 + $300. The fire-alarm relay module on the panel side is in L314. The dealer's AI Smart Fire Alarm Module on MiRGo is unpriced and MiR disclaims dealer products (https://mobile-industrial-robots.com/products/mir-go/ai-automation-ai-smart-fire-alarm-module). That Fleet reads a WISE-type I/O module is ours: ask MiR or the integrator whether today's Fleet still has evacuation zones and which input it takes (egress doc §3).",
+   "batch": "B"
+  },
+  {
+   "id": "L316",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 2500,
+   "one_time_hi": 12175,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "estimate from comparable (Kardex publishes neither the input nor its rates). Low: the input wired and a 'store, close, hold' setting made at commissioning, 1 day per unit at Infinitum's 2025 senior-technician rate $1,200/day + $100 of relay wiring. High: a custom sequence, 3 field and engineering days at Welker's 2026 $2,500/day ($7,500) + 1 travel day at 3/4 day ($1,875) + 16 h of software engineering at Welker's $175/h ($2,800)",
+   "vendor": "Kardex (quote)",
+   "url": "https://welker.com/media/documents/pdf/Welker%20Service%20Rate%20Sheet%20-%202026.pdf",
+   "url2": "https://goinfinitum.com/wp-content/uploads/2025/05/Infinitum-Service-labor-Rates-5-2025.pdf",
+   "note": "IFC §3209 already asks automated storage to shut down on fire detection or sprinkler flow, so some fire input belongs in the Shuttle's standard scope; 'store and close' is the custom part (egress doc §3). The fire-alarm relay modules are L314. Tested yearly with Kardex's service visit (no added price). A 13-unit array would need 15 inputs.",
+   "batch": "B"
+  },
+  {
+   "id": "L326",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 34368,
+   "yearly_hi": 69140,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 34368,
+   "yearly_staff_hi": 69140,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     574.3,
+     891.7
+    ]
+   },
+   "basis": "staff time: lights-out hours = 128 h a week x 52 = 6,656 h a year on standby, paid at 1 h per 12 h (Davis Technical College, Utah) to 1 h per 8 h (University of Louisville) = 555-832 h; call-outs 4-12 a year x 2-4 h = 8-48 h (ours); the monthly test page 3 h and the weekly rota 8.7 h (ours). 574-892 h a year x rate",
+   "vendor": "standby-pay ratios: Davis Tech; University of Louisville (https://louisville.edu/policies/stand-pay)",
+   "url": "https://davistech.edu/policies-and-procedures/on-call-pay-policy/",
+   "note": "Carries L128 too. Loaded rate applied to standby pay overstates it slightly (standby pay draws payroll taxes and retirement, not health cover). The doc: 'The on-call rota is the real recurring cost.'",
+   "batch": "A"
+  },
+  {
+   "id": "L327",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 479,
+   "one_time_hi": 1241,
+   "yearly_lo": 299,
+   "yearly_hi": 1241,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 1241,
+   "yearly_staff_lo": 299,
+   "yearly_staff_hi": 1241,
+   "staff_hours": {
+    "one_time": [
+     8,
+     16
+    ],
+    "yearly": [
+     5,
+     16
+    ]
+   },
+   "basis": "staff time: one-time 8-16 h to write the emergency action plan from egress-and-emergency-info.md §6-§8 (ours); yearly 1-2 h a person (doc) for 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students = 3-12 h, plus 2-4 h to run the drill = 5-16 h",
+   "vendor": "",
+   "url": "",
+   "note": "The yearly evacuation drill also serves L124 (spill drill is separate) and L285 (hydrogen scenario).",
+   "batch": "A"
+  },
+  {
+   "id": "L328",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 239,
+   "one_time_hi": 620,
+   "yearly_lo": 120,
+   "yearly_hi": 265,
+   "one_time_staff_lo": 239,
+   "one_time_staff_hi": 620,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 155,
+   "one_time_cash_lo": null,
+   "one_time_cash_hi": null,
+   "yearly_cash_lo": 0,
+   "yearly_cash_hi": 110,
+   "staff_hours": {
+    "one_time": [
+     4,
+     8
+    ],
+    "yearly": [
+     2,
+     2
+    ]
+   },
+   "basis": "staff: one-time 4-8 h to assemble the pre-plan (key-box set: door card, map, HMIS, the no-water note) and walk the department through (ours); yearly 2 h (doc). Cash: no Provo fee for a pre-plan walk-through was found; the Utah County Fire Marshal's yearly fire-code inspection fee, which includes the pre-plan, is $110 (2014 schedule), so $0-110 a year",
+   "vendor": "Provo Fire & Rescue (no fee found); Utah County Fire Marshal comparator",
+   "url": "https://www.UtahCounty.gov/apps/WebLink/Dept/FIREMARSHAL/newfeeschedcurrent_1.pdf",
+   "note": "The key box is L322; the hydrogen page of the pre-plan is L285.",
+   "batch": "A"
+  },
+  {
+   "id": "L347",
+   "count_used": 4,
+   "kind": "staff",
+   "one_time_lo": null,
+   "one_time_hi": null,
+   "yearly_lo": 120,
+   "yearly_hi": 388,
+   "one_time_staff_lo": null,
+   "one_time_staff_hi": null,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 388,
+   "staff_hours": {
+    "one_time": null,
+    "yearly": [
+     2,
+     5
+    ]
+   },
+   "basis": "staff time: about 1 h a year each (doc, visitors.md §8) for 2-4 escorts (the on-site staff and whoever gives tours), plus 0-1 h trainer = 2-5 h a year",
+   "vendor": "",
+   "url": "",
+   "note": "",
+   "batch": "A"
+  },
+  {
+   "id": "L349",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": 0,
+   "yearly_hi": 240,
+   "basis": "0 one-time: the survey is 'about a day of the CIH's time, $1,000-1,200 (inside the baseline)' (doc), i.e. inside L348's $14,000-25,000. Yearly: a repeat 'when loud equipment is added', about once in 5 years: a CIH day at GSA CALC's median $143.54/h x 8 h = $1,150, so $0-240 a year",
+   "vendor": "the CIH (L348)",
+   "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=certified%20industrial%20hygienist",
+   "note": "Priced once in L348; only the occasional repeat is here.",
+   "batch": "A"
+  },
+  {
+   "id": "L354",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 6050,
+   "one_time_hi": 9700,
+   "yearly_lo": 400,
+   "yearly_hi": 800,
+   "basis": "purchase: DustTrak II 8530 'Starting at: $5,950.00' (Compliance Safety Supply, for sale) to a used DRX 8533 about $9,500 (Raeco, as the doc cites); a tripod $100-200 (ours). Yearly: TSI factory calibration, by quote only (TSI, Micro Precision); $400-800 (ours)",
+   "vendor": "Compliance Safety Supply; Raeco (https://raecorents.com/products/dusttrak-drx-8533-by-tsi-area-particulate-monitors)",
+   "url": "https://compliancesafetysupply.com/product/tsi-dusttrak-ii-for-sale/",
+   "note": "The baseline month's rental ($1,200-2,100) is inside L348. New DRX 8533 prices are quote-only.",
+   "batch": "A"
+  },
+  {
+   "id": "L356",
+   "count_used": 1,
+   "kind": "staff",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": 0,
+   "yearly_hi": 0,
+   "one_time_staff_lo": 0,
+   "one_time_staff_hi": 0,
+   "yearly_staff_lo": 0,
+   "yearly_staff_hi": 0,
+   "basis": "0: the same records as L112 (exposure records 30 years; medical records for employment plus 30 years)",
+   "vendor": "",
+   "url": "",
+   "note": "Priced once, on L112. The CIH's reports come with L348/L350; the AirGradient readings are already in MongoDB.",
+   "batch": "A"
+  },
+  {
+   "id": "L361",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 6660,
+   "one_time_hi": 11490,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed, estimate from comparable, the bay's own work only (the transformers are L362, the panelboards L363): 2 housekeeping pads $400-800 each (ours; homewyse $9.81-12.05/ft2 for a 4 in pad, May 2026, plus small-job minimum and markup); strut backboard for LP-N's two sections, LP-S and PP-4, $300-600 materials + 6-10 h at $90-120/h; secondary feeders T1-LP-N 400 A about 20 ft at $110-130/ft, LP-N-LP-S 225 A about 25 ft and T2-PP-4 225 A about 12 ft at $60-90/ft (ours, scaled from CSE Magazine's 2022 100 ft 800 A feeder at about $22,100 installed, $221/ft); grounding electrode conductors and bonding jumpers for the two separately derived systems $300-600 each (ours); rack N's bays 5-6: $0 if not yet bought, up to 8 h at $120 to take down",
+   "vendor": "electrical contractor (estimate)",
+   "url": "https://www.csemag.com/articles/case-study-cost-comparison-of-power-feeder-installations/",
+   "url2": "https://www.homewyse.com/services/cost_to_install_concrete_pad.html",
+   "note": "Low = 800 + 840 + 4,420 + 600 + 0; high = 1,600 + 1,800 + 5,930 + 1,200 + 960. About 60 % feeders, the rest pads, strut, grounding and labour. Not counted: the saving of two pallet-rack bays never bought; the 480 V distribution panel and the primary feeders to T1 and T2, which are the building's service. electrical-safety.md §9 and README.md call the bay part of the electrical fit-out, not a safety cost.",
+   "batch": "B"
+  },
+  {
+   "id": "L362",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 24930,
+   "one_time_hi": 35400,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: equipment $22,470-28,840 (T1 480D-208Y/120 112.5 kVA ventilated $6,388 Eaton V48M28T1216 at Platt (snippet) to $9,166.67 Square D EXN112T3H at Standard Electric Supply; T2 480D-400Y/230 non-standard, priced from Hammond Sentinel G SG3A0112KY0C 480D-430Y/248 NEMA 3R, $16,081.90 sale / $19,673 typical, Standard Electric Supply) + 12-24 h each (ours) at $90-120/h = $2,160-5,760 + GEC, bonding jumper and lugs $150-400 each (ours)",
+   "vendor": "Platt / Standard Electric Supply (Eaton, Square D, Hammond)",
+   "url": "https://www.standardelectricsupply.com/Square-D-EXN112T3H-Distribution-Transformer",
+   "url2": "https://www.standardelectricsupply.com/Hammond-Power-Solutions-SG3A0112KY0C",
+   "note": "Equipment $22,470-28,840; labour $2,160-5,760; materials $300-800. Other T1 listings, all snippets: Zoro Acme T3112K0013B $6,199 + $265 delivery; Elliott Hammond SG3A0112KB $6,525.02; Elliott Eaton V48M28T1216 $8,341.64 (https://www.platt.com/p/0194674/eaton/transformer-dry-type-tp-1-480-x-120-208v-3ph-1125-kva/786680147234/cutv48m28t1216). No ventilated 480D-400Y/231 unit was found listed. The only exact match is Hammond's encapsulated Type 4 unit at $38,108 with a 30-45 day lead (https://www.homelectrical.com/electric-transformers/hammond-hps-tn2a0112khkf.1.html); if only that can be had, add about $18,000-22,000. Install hours are ours, scaled from a Mike Holt forum report of 2 people x 4 h for a 37.5 kVA 3-phase unit (https://forums.mikeholt.com/threads/xfrmr-labor.130462, snippet); a 112.5 kVA unit weighs about 750 lb (Hubbell). The pads, strut and the short feeders T1-LP-N and T2-PP-4 are not here; they belong to L361. README.md calls T1/T2 electrical fit-out, not a safety cost.",
+   "batch": "B"
+  },
+  {
+   "id": "L363",
+   "count_used": 3,
+   "kind": "cash",
+   "one_time_lo": 15237,
+   "one_time_hi": 26770,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: equipment $12,361-20,052 (Square D NQ/NF interiors, MH68 boxes, NC68S trims, LAL36400/JDL36225 mains, branch breakers from distributor listings; the 14 dock breakers excluded) + 32-56 h (ours: LP-N 16-28, LP-S 8-14, PP-4 8-14) at $90-120/h = $2,880-6,720",
+   "vendor": "Square D via Standard Electric Supply, Steiner, Zoro, Blackhawk, Home Depot",
+   "url": "https://www.standardelectricsupply.com/Square-D-NF442L4C-Panelboard-Interior",
+   "url2": "https://homedepot.com/p/Square-D-QO-225-Amp-42-Space-42-Circuit-3-Phase-Main-Breaker-Load-Center-QO342MQ225/205071139",
+   "note": "count 3: LP-N's two sections are counted as one panelboard. LP-N $5,335-7,399 (without the dock breakers): 2 x NQ442L4C 400 A 42-space interiors at $695.74 (Steiner) to $756.99 (Zoro); 2 x MH68 boxes at $31.05-36.73; 2 x NC68S trims at $395.99 (Zoro) to $502.73 (Standard Electric Supply); a LAL36400 400 A main at $2,156.05 (Standard Electric Supply) to $3,239.77 (Zoro); main kit and through-feed lugs $200-500 (ours); breakers $733-1,067 here: 2 QO335 Shuttle breakers at $276.62-293.04 and about 12 small breakers at $15-40 (ours). The 14 QO230 dock breakers ($31.65-52.89 each, $443-740) are left out: README.md's 'One count and one spot' puts the docks' breakers in LP-N but counts them once, inside L133's isolation-board figure. LP-S $1,832-4,671: low is a QO342MQ225 225 A main-breaker 42-space 3-phase load center at $1,431.53 (Home Depot) + $400 breakers; high is an NQ interior, box and trim + a JDL36225 225 A main at $2,174.99 (Zoro) + $300 kit + $900 breakers (ours). PP-4 $5,194-7,982: NF442L4C 480Y/277-rated interior $2,516.64 (fetched) + box and trim + JDL36225 main at $1,582.74 (Blackhawk) to $2,174.99 (Zoro) + 2-4 EDB 3-pole 40 A breakers at $233.95 (Blackhawk) to $587.64 (Standard Electric Supply). All snippets except the NF442L4C. EXCLUDED: shunt-trip accessories and EPO wiring (already in L370), feeders and branch-circuit wiring (fit-out). README.md calls the panels electrical fit-out, not a safety cost.",
+   "batch": "B"
+  },
+  {
+   "id": "L366",
+   "count_used": 2,
+   "kind": "cash",
+   "one_time_lo": 0,
+   "one_time_hi": 0,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "0: already paid in L133 (P2 isolation board per Shuttle, $6,000-12,000 for the two): the merge made each board's lockable main the Shuttle's disconnect, on the Shuttle's back with its handle at about 1.5 m",
+   "vendor": "in L133",
+   "url": "https://superbreakers.com/products/square-d-h322n-safety-switch",
+   "url2": "https://www.crescentelectric.com/product/1482209/safety-switch-visipact-heavy-duty-fused-viewing-window-nema-1-240v-60a-3-pole-neutral-installed",
+   "note": "README.md 'One count and one spot', row 'Isolation, disconnects, breakers': '2 panels, one on each Shuttle's back: the lockable main is the disconnect, handle at about 1.5 m, with the valve rail.' So no separate disconnect is bought or moved, and the 1.5 m handle costs nothing extra if set at installation. Had DS-1/DS-2 stayed separate, the cost would have been about $300 (mounting the switch lower: a strut stand, ~1.2 m more conduit and wire, 1 h each at $90) to $2,720 (a new Square D H322N/VH322N 60 A 240 V 3-pole fusible NEMA 1 switch per Shuttle, $348.00-672.07 at SuperBreakers/Crescent, snippets, with FRN-R-35 fuses and 4 h at $120). Kardex Shuttle XP 500: FLA 32.7 A at 208 V, 35 A fuse (notes/voltage.md).",
+   "batch": "B"
+  },
+  {
+   "id": "L375",
+   "count_used": 6,
+   "kind": "staff",
+   "one_time_lo": 209,
+   "one_time_hi": 775,
+   "yearly_lo": 120,
+   "yearly_hi": 504,
+   "one_time_staff_lo": 209,
+   "one_time_staff_hi": 775,
+   "yearly_staff_lo": 120,
+   "yearly_staff_hi": 504,
+   "staff_hours": {
+    "one_time": [
+     3.5,
+     10
+    ],
+    "yearly": [
+     2.0,
+     6.5
+    ]
+   },
+   "basis": "staff time, estimate (ours): one-time 2-4 h to build the in-house module plus 3-6 people (lo 3, hi 6): the on-site operator and their cover (point_of_use.md §3.3: 'two trained people for the first case'), plus 1-4 remote operators or students x 0.5-1 h = 3.5-10 h; yearly 0.5-1 h a person plus 0.5 h to deliver = 2-6.5 h",
+   "vendor": "",
+   "url": "",
+   "note": "NFPA 70E for qualified persons is L374.",
+   "batch": "A"
+  },
+  {
+   "id": "L377",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 19.18,
+   "one_time_hi": 33.99,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "list: 10 x 14 in .040 aluminium sign, stock legend 'Electrical Equipment - Authorized Personnel Only': $19.18 (MySafetySign, snippet) to $33.99 (Staples / National Marker, snippet)",
+   "vendor": "MySafetySign / Staples (National Marker)",
+   "url": "https://mysafetysign.com/safety-signs/electric-equipment-authorized-personnel/saf-sku-s-1158",
+   "url2": "https://www.staples.com/danger-signs-electrical-equipment-authorized-personnel-10x14-040-aluminum/product_564343",
+   "note": "The doc's exact wording (ELECTRICAL EQUIPMENT, QUALIFIED PERSONS ONLY, KEEP CLEAR) would be a custom legend at about the same price (not quoted). Zoro also lists a Lyle sign with the same stock legend at $9.79 (snippet).",
+   "batch": "B"
+  },
+  {
+   "id": "L388",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 479,
+   "one_time_hi": 1241,
+   "yearly_lo": 120,
+   "yearly_hi": 715,
+   "one_time_staff_lo": 479,
+   "one_time_staff_hi": 1241,
+   "yearly_staff_lo": 60,
+   "yearly_staff_hi": 620,
+   "one_time_cash_lo": null,
+   "one_time_cash_hi": null,
+   "yearly_cash_lo": 60,
+   "yearly_cash_hi": 95,
+   "staff_hours": {
+    "one_time": [
+     8,
+     16
+    ],
+    "yearly": [
+     1,
+     8
+    ]
+   },
+   "basis": "staff: 'a day or two to write' (doc) = 8-16 h; yearly review 1-2 h plus 0-4 permits at 15-30 min each with about 1 h of fire watch (ours) = 1-8 h. Cash: the fire code official's hot-work program permit (IFC 105.5.25), yearly: Provo's fee not found; comparables Lehi $60 a year (Hot Work Operations) and Utah County Fire Marshal $95 (IFC 105.6.23)",
+   "vendor": "Provo Fire & Rescue (fee not found); comparables Lehi Fire and Utah County Fire Marshal",
+   "url": "https://www.lehi-ut.gov/departments/fire-department/operational-permits/",
+   "note": "Welding blankets and screens are L386-L387. If the lab does no hot work in the building (a campus shop), the permit is not needed.",
+   "batch": "A"
+  },
+  {
+   "id": "L399",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 3989,
+   "one_time_hi": 10896,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: Nordfab 2025 list prices for the duct parts + installer labour at $75-150/h. Low: galvanized, 20 m: $2,539 of parts + $250 hangers + 16 h at $75 = $1,200. High: 304 stainless, 30 m: $6,876 of parts + $500 supports and wall sleeve + 32 h at $110 = $3,520",
+   "vendor": "Nordfab (Nederman) Quick-Fit price list, effective 2025-02-01",
+   "url": "https://edge.sitecorecloud.io/nedermanhol8b6a-nederman990f-productioneb8a-83b9/media/project/nederman/nordfab/files/americas/nordfab-ducting-price-list/nordfab_ducting_price_list.pdf",
+   "url2": "https://latestcost.com/spiral-duct-cost-per-foot-installed-material-prices/",
+   "note": "Nordfab 2025 list, 5 in Quick-Fit. Pipe per 5 ft: galvanized $49.60, 304SS $107.20. Clamps: $16.50 / $32.90. 30 deg branches: $185.90 / $374.30. 90 deg elbows: galvanized $100.20, SS tubed $341.80. Low parts: 14 pipe, 26 clamps, 6 branches (one per 3 in downcomer), 3 elbows = $2,539.40. High parts: 20 pipe, 34 clamps, 6 branches, 4 elbows = $6,875.60. Hangers, supports and the wall sleeve are ours. Labour: about 16-32 h of a two-person crew at installers' $75-150/h (latestcost; the HVAC guides quote the same band). Cross-check: generic installed galvanized spiral runs $8-20/ft for straight runs alone (latestcost, snippet), which is 66 ft x $8-20 = $528-1,320 before fittings. The header runs from the two Shuttles' feet to the exterior wall. The fume fan and stack are L403 and the 3 in downcomers L397, not counted here. Galvanized is enough for IPA, resin, flux and the furnace vent; stainless is the high case. The bill's DN100 stainless powder header (L398, $5,000-10,000) is in the same range. Route as settled (README.md 'One count and one spot', 'Exhaust headers', decision 13): the headers rise at each Shuttle's back corner and cross the north corridor at 2.7 m rather than lying across a walkway, at 'about the same cost'; the high end's 30 m and $500 of supports cover the rises and hangers.",
+   "batch": "B"
+  },
+  {
+   "id": "L400",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 2800,
+   "one_time_hi": 8700,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "estimate from comparable: no public price exists for any certified DN100-150 explosion isolation flap valve. Valve $2,500-7,500 (ours, from the comparables below) + installation 4-8 h at installers' $75-150/h ($300-1,200)",
+   "vendor": "Fike/RICO Ventex ESI, Nederman B-Flap I / CARZ, IEP IsoFlap, BSB Saf-T-Flap (all quote-only)",
+   "url": "https://bsbsystems.com/en/Explosion-Protection/Passive-Explosion/Flap-Valves",
+   "url2": "https://m.indiamart.com/impcat/flap-valves.html",
+   "note": "Comparables: BSB lists a 4 in low-pressure isolation flap valve at about 57 lb (26 kg) and a 6 in at about 96 lb (snippet), so it is a heavy fabricated, test-certified part, not a damper. Indian-market listings: a Redex isolation flap valve at INR 70,000 for 8 in, about $800 at roughly INR 88 to the dollar (IndiaMART, snippet), and a Rico Ventex at INR 150,000, DN600 (TradeIndia, snippet, https://ventilcomponentspvtltd.tradeindia.com/-rico-ventex-explosion-isolation-valve-11030272.html). Those are a floor, not a US price for a valve certified to EN 16447 or NFPA 69. Makers say only that a passive flap 'requires significantly less capital outlay' than active isolation (IEP via Power Magazine, https://www.powermag.com/press-releases/explosion-isolation-flap-valves-provide-reliable-low-cost-explosion-protection). For scale within the same dust system: the spark-resistant fan is $3,000-8,000 (L402) and a plain 5 in stainless blast gate lists at $289.70 (Nordfab 2025). The high end allows for stainless, a closed-position indicator switch, and DN100 Ventex-type poppet valves, which cost more than plain flaps. The doc asks for an inspection each year per the maker: no price is citable, so yearly is null; budget 1-2 h of staff time or a vendor visit. Get a quote (Fike, Nederman, IEP/Hoerbiger, BSB, Camfil Stinger) with the aluminium dust's Kst and the duct velocity.",
+   "batch": "B"
+  },
+  {
+   "id": "L404",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 10499,
+   "one_time_hi": 22000,
+   "yearly_lo": 720,
+   "yearly_hi": 2000,
+   "basis": "installed. Low: Rupp Air R1D-500-15D direct gas-fired heated make-up air unit, 1,000 cfm, 86,400 Btu/h, motorized back-draft damper, VFD and smoke-detector interlock included, curb corner only, $7,499 (HVAC Direct), + $3,000 installation crew. High: an indirect-fired unit at Pick Comfort's equipment-only top of $12,000 + $8,000 installation (top of its range) + $2,000 crane. Yearly: gas heat and fan power for 750 cfm running round the clock",
+   "vendor": "HVAC Direct (Rupp Air); Pick Comfort cost guide (2026-05-19)",
+   "url": "https://hvacdirect.com/rupp-air-modular-direct-gas-fired-heated-make-up-air-unit-r1d-500-15d.html",
+   "url2": "https://www.pickcomfort.com/make-air-unit-cost-typical-prices-what-drives-price/",
+   "note": "Not double counted: facility/needs.md only says the exhaust has 'matching make-up air, heated by gas in winter' and gives no cost. Equipment vs labour: equipment $7,499-12,000; labour, curb, gas and electrical connections (incl. the unit's disconnect), the duct drop to low level and the interlock with the exhaust fans $3,000-10,000. Pick Comfort gives installation labour $750-8,000, rooftop crane $2,000-10,000, equipment only $800-12,000, and industrial installed systems $8,000-60,000. The indirect unit is the high case because a direct-fired unit puts combustion moisture into a room with water-reactive aluminium powder. Yearly arithmetic (750 cfm runs continuously, since the powder header's bleed holds 640 m3/h round the clock): HIGH = 750 cfm x 150,826 Btu/cfm-yr (NOAA Engineering Weather Data, Provo, sensible outside-air heating load to 68 F, https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/provo_ut.pdf) = 113.1 MMBtu; / 0.80 = 141.4 MMBtu; / 1.036 MMBtu per Mcf = 136.5 Mcf; x $11.42/Mcf (EIA Utah commercial 2024, https://www.eia.gov/dnav/ng/hist/n3020ut3A.htm) = $1,559. Fan: 0.5 kW x 8,760 h x $0.0997/kWh (EIA Utah average 2024, https://www.eia.gov/electricity/state/utah/) = $437. Total about $2,000. LOW = 1.08 x 750 x 24 x 2,700 HDD at base 55 F = 52.5 MMBtu; / 0.92 (direct-fired) = 57.1 MMBtu = 55.1 Mcf x $8.31 (EIA 2025) = $458. Fan: 0.3 kW x 8,760 h x $0.0997 = $262. Total about $720. HDD55 is ours: NOAA's monthly HDD65 for Provo (annual 5,083) less 10 F a day gives a lower bound of 2,579; we use 2,700. The low case assumes the machines' heat carries the room above 55 F.",
+   "batch": "B"
+  },
+  {
+   "id": "L406",
+   "count_used": 1,
+   "kind": "cash",
+   "one_time_lo": 1458,
+   "one_time_hi": 2682,
+   "yearly_lo": null,
+   "yearly_hi": null,
+   "basis": "installed: Nordfab 2025 list 304SS parts + labour. Base parts $1,158: 2 x 3 in SS pipe (5 ft) at $97.30, one 4 in SS 30 deg branch into the DN100 header at $367.00, one 3 in SS manual blast gate at $247.00, one 3 in SS tubed 90 deg elbow at $165.10, 6 clamps at $30.70. Low: + 4 h at $75 = $300. High: + 5 ft pipe, an elbow and 2 clamps ($324) + 8 h at $150 = $1,200",
+   "vendor": "Nordfab (Nederman) Quick-Fit price list, effective 2025-02-01",
+   "url": "https://edge.sitecorecloud.io/nedermanhol8b6a-nederman990f-productioneb8a-83b9/media/project/nederman/nordfab/files/americas/nordfab-ducting-price-list/nordfab_ducting_price_list.pdf",
+   "note": "Priced separately, not as 0, for two reasons. The doc's cost column says 'part of the header', but the header line L398 ($5,000-10,000) describes about 20 m of trunk along the Shuttles to the exterior wall, with no branch, gate or drop; and the README lists 'the sieving cell's drop (#480)' as unpriced building work. Where it sits: point_of_use.py puts the sieving cell at (-1,982, -1,800) mm, between Shuttle 1 (origin) and the rePowder (-3.4, -1.9 m), on the header's way west to the collector by the powder room, so the drop is short, about 3-5 m. A manual blast gate is assumed; a dock-style normally-closed damper with an interlock would add more and isn't included. For scale, the bill's 2 in stainless downcomers are $1,000-2,000 each installed (L396). If L398's estimate is read as covering the drop, set this line to 0.",
+   "batch": "B"
+  },
+  {
+   "id": "L407",
+   "count_used": 1,
+   "kind": "mixed",
+   "one_time_lo": 4206.6,
+   "one_time_hi": 11055.2,
+   "yearly_lo": 356.76,
+   "yearly_hi": 1049.47,
+   "basis": "mixed: I/O modules and wiring, and at the top an alarm dialer (cash: AutomationDirect Productivity2000 16-pt modules, Sensaphone Sentinel SCD-1200-4GVZCD), plus 40-80 h of in-house controls programming and commissioning at $89.19/h; yearly the interlock test with the DHA, 4-8 h, and the dialer's cellular plan ($335.95). An outside integrator at $150/h (Infinitum 2025) would put the top at about $15,920, the helper's figure",
+   "vendor": "AutomationDirect; Sensaphone via CDW / USA Blue Book; in-house or integrator",
+   "url": "https://www.automationdirect.com/productivity/p2000/hardware/discrete-outputs",
+   "url2": "https://www.cdw.com/product/sensaphone-sentinel-scd-1200-monitoring-system-with-cellular-modem/6861078",
+   "note": "About 60 I/O points (ours): per duct dock the damper command, its open and closed switches and the flow switch (x10), the collector's run, airflow, water level and sump vent, the fan run-on, and the 8 enclosure airflow monitors' alarm contacts. The field devices are in L393-L395 and L401-L403. Input-module prices are taken as the output modules' (only the output page was read). 'Alarms to people on call' can ride the lab's dashboard and on-call channel (low) or a separate cellular dialer (high), as hydrogen-detection.md §7 suggests where the fire alarm can't carry it. Dialer plan page: https://usabluebook.com/annual-subscription-for-sensaphone-sentinel-pro-pr-300369 (the PRO plan is $465.95). Hours are ours.",
+   "batch": "B",
+   "one_time_staff_lo": 3567.6,
+   "one_time_staff_hi": 7135.2,
+   "yearly_staff_lo": 356.76,
+   "yearly_staff_hi": 713.52
+  }
+ ]
+}

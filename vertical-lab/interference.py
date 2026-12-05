@@ -56,12 +56,16 @@ FAULT_MM = 2.0                          # at least this thick: a fault; between 
 LOOSE_MM = 10.0                         # a moving machine piece this far from the rest of the machine has come loose
 CODE = "interference-v1"                     # bump to rebuild the geometry caches
 MODULES = ["instruments", "instruments_char", "instruments_lab", "services", "fab_metal", "fab_resin", "fab_pcb",
-           "instruments_r7"]
+           "instruments_r7",
+           # round 11: the models of rounds 8 and 9, in tour.py's order, so a refit (r8_test's furnace, r8_char's SEM,
+           # r8_powder's XRD) replaces the round-3 model of the same key as it does in the tours
+           "r8_prep", "r8_char", "r8_powder", "r8_test", "r8_store", "r8_scale", "r9_cubxl"]
 
 # not solids: fluids, powders, glows, beams, overlays (by material), and the mesh pieces that are powder heaps,
 # falling powder or a readout panel's carrier (by piece name)
 VISUAL = {"glow", "laser", "plasma", "plasma_halo", "xray", "uv_glow", "water", "lab_nacl", "ipa", "fl_resin", "melt",
-          "powder", "powder_coarse", "powder_fine", "powder_mid", "paste", "lab_over", "staging"}
+          "powder", "powder_coarse", "powder_fine", "powder_mid", "paste", "lab_over", "staging",
+          "r8_xray", "r8_xray_d"}          # round 11: the round-8 XRD's incident and diffracted beams (r8_powder)
 VISUAL_PIECES = ("frac_", "fall_", "stream", "readout",
                  "env",                   # the HIP clip's ghost of the opening
                  "scan")                  # the LPBF laser's 2 mm carrier speck
@@ -84,6 +88,12 @@ INTENDED = [
     ("cubxl_corrosion", "cap/pogo", "body/lids", "the cap's pogo pins compress on the lid's pads"),
     ("tray_dock", "head", "tray", "the dock's CombiTac half mates with the tray's: pins in bushings, contacts in "
                                   "contacts"),
+    ("tray_dock", "chain*", "chain*", "the energy chain's links overlap where they pivot on each other"),
+    ("tray_dock", "head", "chain0", "the dock's lines run into the chain's first link, bolted to its bracket"),
+    ("tray_dock", "head/drive pin", "crank", "the drive pin turns in the rod's eye beside the crank"),
+    ("tray_dock", "exh_nose", "tray", "#461's duct nose: its lip seal is squeezed 6 mm on the tray's port face when "
+                                      "docked (the safety batch, PR #480)"),
+    ("tray_dock", "exh_nose/exh rod", "body/exh cylinder", "the nose's two rods run in their cylinders"),
     ("form4", "holder/carrier", "load/build platform", "the build platform's spine slots into the carrier"),
     ("form_wash", "holder/carriage", "load/build platform", "the build platform's spine slots into the elevator"),
 ]
@@ -159,6 +169,8 @@ def _sources(module: str) -> list[Path]:
         files += [HERE / "charge.py", HERE / "instruments_lab.py"]
     elif module != "instruments":
         files.append(HERE / f"{module}.py")
+    if module == "services":            # its dock and the trays' UPSs are coupling.py's and ups.py's
+        files += [HERE / "coupling.py", HERE / "ups.py"]
     return files
 
 
