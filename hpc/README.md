@@ -72,20 +72,14 @@ The upstream files are its `main`'s `.github/workflows/claude.yml` (job `claude-
 
 ## What Sterling does, in order
 
-1. **Create the environment.** Settings → Environments → New environment `byu-rc`:
-   - *Required reviewers*: you, alone. Leave *Prevent self-review* off, since you approve your own runs.
-   - *Allow administrators to bypass configured protection rules*: off.
-   - *Deployment branches and tags*: *Selected branches and tags* → `main`, as for this repo's other environments.
-     A workflow pushed on another branch then can't read the secrets. Reviews and review comments run on
-     `refs/pull/<n>/merge` and are refused under that rule, so start sessions from issue or PR conversation comments.
-2. **Add its two secrets** (environment secrets of `byu-rc`, not repo secrets, so the plain job can't read them),
-   the same names as in matsci-opt-benchmarks: `BYU_HPC_USERNAME` (your ORC username) and `BYU_HPC_PASSWORD` (your
-   ORC password). The verification code is never stored: you post it each time.
-3. **Merge this PR, then move the workflow into place** in a commit of your own on `main`:
-   `cp hpc/ci/claude.yml .github/workflows/claude.yml && git rm hpc/ci/claude.yml`. Diff it first:
-   `git diff --no-index .github/workflows/claude.yml hpc/ci/claude.yml`. If `claude.yml` has changed on `main`
-   since this PR, port the three changes onto it instead. The job's connect step runs `.github/scripts/` from
-   `main`, so merge before the first session.
+1. **Environment and secrets: done 2026-12-05** by the local session. `byu-rc` (sgbaird the only required reviewer,
+   self-review allowed, no admin bypass, deployments from `main` only) with environment secrets `BYU_HPC_USERNAME`
+   and `BYU_HPC_PASSWORD`, copied from matsci-opt-benchmarks. The same environment and secrets exist in digital-alloy-lab.
+   Reviews and review comments run on `refs/pull/<n>/merge` and are refused under the `main`-only rule, so start
+   sessions from issue or PR conversation comments. The verification code is never stored: you post it each time.
+2. **The workflow is already in place in this PR** (`.github/workflows/claude.yml`, moved from the drafted
+   `hpc/ci/claude.yml`, which differed from `main`'s only by the ORC job and the plain job's exclusion).
+3. **Merge this PR.** The job's connect step runs `.github/scripts/` from `main`, so merge before the first session.
 4. **Ping** the ORC handle with "run the smoke test" on any issue (this one will do), approve the run, and reply
    with the code when it asks. The first session clones this repo on ORC and runs `orc.sh setup smoke` (PyTorch
    and Blender downloads, minutes), then `orc.sh smoke`, waits for both halves (test QOS), fetches the results into
