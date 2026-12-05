@@ -6,34 +6,66 @@ fit on one sheet of Letter paper. #506 asked for one respirator sign; it is now 
 needs a full-face respirator and small amounts of aluminium or silicon powder can be handled in a half mask
 with goggles ([Full face or half mask](#full-face-or-half-mask)).
 
-| Sign | On its own |
-| --- | --- |
-| PUT ON NITRILE GLOVES BEFORE TOUCHING ANYTHING IN CONTAINMENT | [`gloves.pdf`](gloves.pdf) |
-| WIPE DOWN TOOLS WITH IPA BEFORE REMOVING THEM FROM CONTAINMENT | [`ipa-wipe.pdf`](ipa-wipe.pdf) |
-| WEAR A RESPIRATOR AND GOGGLES TO OPEN JARS OR HANDLE POWDER | [`respirator-powder.pdf`](respirator-powder.pdf) |
-| PUT ON A FULL-FACE RESPIRATOR BEFORE OPENING THE ATOMIZER | [`respirator-atomizer.pdf`](respirator-atomizer.pdf) |
+| Sign | Symbols | On its own |
+| --- | --- | --- |
+| Put on nitrile gloves / before you go in | M009 | [`gloves.pdf`](gloves.pdf) |
+| Wipe down tools with IPA / before you take them out | none | [`ipa-wipe.pdf`](ipa-wipe.pdf) |
+| Wear a respirator and goggles / to open jars or handle powder | M017, M004 | [`respirator-powder.pdf`](respirator-powder.pdf) |
+| Put on a full-face respirator / before opening the atomizer | M017 | [`respirator-atomizer.pdf`](respirator-atomizer.pdf) |
 
-Each sign is laid out as an OSHA caution sign: a black panel with CAUTION in yellow, then the
-instruction in black on yellow, as large as it fits. Under it, one or two lines in smaller type give the
-reason or say how to follow it. `--plain` (below) gives the text-only, black-on-white version first asked
-for in #506.
+Each sign is laid out as an OSHA caution sign: a black panel with CAUTION in yellow, then, on yellow, the
+ISO 7010 symbols for what to wear, the instruction in two bold lines, and two lines in smaller type that
+give the reason or say how to follow it. Everything starts from one left edge, and the lines break where
+the sentence does. [How the signs are laid out](#how-the-signs-are-laid-out) has the reasons. `--plain`
+(below) gives a text-only, black-on-white version, as first asked for in #506.
 
 ![The printed page with the gloves and IPA signs](previews/safety-signs-letter-page1.png)
 
 ![The printed page with the two respirator signs](previews/safety-signs-letter-page2.png)
 
-## Printing
+## Printing and mounting
+
+**For now: the office printer and a laminator.** The respirator signs will change once the fit testing is
+done ([Before the respirator signs go up](#before-the-respirator-signs-go-up)), so start with something
+cheap to reprint.
 
 1. Print [`safety-signs-letter.pdf`](safety-signs-letter.pdf) in colour at **Actual size** (100 %), not
    *Fit to page*, which shrinks the signs. Page 1 has the gloves and IPA signs; page 2 has the two
-   respirator signs. In greyscale the yellow prints light grey, which still reads.
+   respirator signs. Card stock gives a stiffer sign than paper. In greyscale the yellow prints light grey
+   and the symbols dark grey, which still reads, but print in colour if you can.
 2. Cut each sheet in half on the dashed grey line.
-3. Laminate. Half-letter pouches (about 5¾ × 8¾ in) take one sign each. Then round the corners with
-   scissors: OSHA asks for signs with "rounded or blunt corners"
+3. Laminate in half-letter pouches (about 5¾ × 8¾ in), one sign each, 5 mil or thicker so the sign lies
+   flat. The pouch leaves a sealed margin all round, which keeps IPA and powder out of the paper's edges,
+   so don't trim into it. Round the corners: OSHA asks for "rounded or blunt corners"
    ([1910.145(d)(1)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.145)).
 
-The single-sign PDFs each hold one sign on an 8.5 × 5.5 in page, for reprinting a single sign or
-printing on half-letter card.
+**Mounting: magnets on the steel, flat and with no pocket.** The enclosure is galvanized steel, which is
+magnetic, and so are the powder cabinet's doors ([`cb154/`](cb154/README.md)).
+
+- Back each laminated sign with adhesive flexible magnet sheet cut to the sign's full size, or with
+  magnet strips along all four edges. A full sheet leaves no gap behind the sign for powder to settle in
+  and no edge to lift, and the sign still comes off in a second to be wiped behind, moved or replaced.
+- Avoid magnetic sign pockets and frames with an open top edge. In a powder room the slot collects dust,
+  and the sign inside can't be wiped.
+- R3 is on painted block, which magnets won't hold, so use removable adhesive strips (picture-hanging
+  strips) there.
+- AlSi10Mg isn't magnetic. If the lab ever runs a magnetic powder (iron, most steels, nickel or cobalt
+  alloys), a magnet-backed sign will gather it along its edges, and adhesive becomes the better choice.
+
+**Later, once the wording has settled: a proper sign.** Two options, both wipeable with IPA:
+
+- **Printed adhesive vinyl with a clear overlaminate**, applied straight onto clean steel. It is flat and
+  sealed and has no edges at all, so it is the easiest to keep clean, but it is close to permanent and
+  leaves adhesive behind when it comes off. It suits the gloves and IPA signs, which are unlikely to
+  change.
+- **A rigid sign**: aluminium (about 0.040 in) or plastic, printed and with rounded corners, then mounted
+  with the magnet sheet above or with foam tape. This one lasts longest and can still move.
+
+Either way, ask for the overlaminate or a laminated face, so that IPA wipes never touch the ink. BYU Print &
+Mail does large-format printing, including signs ([about](https://print-mail.byu.edu/about)), and any
+safety-sign maker that takes an uploaded custom design will print from the single-sign PDFs. Each PDF is
+one sign at its finished size, 8.5 × 5.5 in. Ask them to check the colours against the yellow and blue of
+a real safety sign, since an office printer only gets close.
 
 ## Where to put them
 
@@ -60,7 +92,12 @@ The three rules come from [DAL#267](https://github.com/vertical-cloud-lab/digita
 and they match how the lab already works and what published studies of metal powder facilities found.
 Four changes to #506's wording come from those sources:
 
-- **Gloves: "nitrile", and take them off before you leave.**
+- **Gloves: "nitrile", put them on before you go in, and take them off before you leave.**
+  - #506's "before touching anything in containment" became "before you go in". The shorter version fits
+    the two-line layout, matches where the sign hangs (outside each door, over the gloves), and is the
+    rule Ronnie wrote: "suit up before you go in"
+    ([DAL#267](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/267)). It is also simpler,
+    since "anything" in there means everything.
   - AMAZEMET's manual (as listed in [DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376176))
     and the AlSi10Mg SDS in this repo name nitrile ("Use impervious nitrile gloves"). All three metal
     AM sites in the UK HSE's study used single-use nitrile gloves
@@ -77,6 +114,8 @@ Four changes to #506's wording come from those sources:
     The draft atomizer SOP adds that NAB powder contains nickel, a skin sensitizer
     ([DAL PR #326](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4d3088c/SOP/atomizer-sop.md?plain=1#L307)).
 - **IPA: get the loose powder off first, and never blow it off.**
+  - "Before removing them from containment" became "before you take them out", because the sign hangs
+    inside each door, where the tools leave.
   - The rule itself is Gage's daily SOP ("Wipe down table and used tools with IPA",
     [DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353378605)).
     NIOSH's facility cleaned printers "with paper towels and isopropyl alcohol", and NIOSH recommends
@@ -115,8 +154,8 @@ Four changes to #506's wording come from those sources:
     the instruction (Wogalter et al. 1987). Saying why tells people why compliance matters, and more
     explicit warnings go with more intent to act cautiously, but completeness has to be balanced against
     brevity (Wogalter et al. 2002). Hence one or two short lines, not a paragraph.
-  - The instructions' capitals are about 0.48 in tall. By the legibility table in ANSI Z535.2-2011
-    (Annex B), that reads from about 12 ft in good light and about 6 ft in poor light.
+  - How big the type is, and how far away it reads, is under
+    [How the signs are laid out](#how-the-signs-are-laid-out).
 
 ## Full face or half mask
 
@@ -229,7 +268,7 @@ above, and the vertical-lab plan puts spills in a full face.
   AMAZEMET's lists never mention safety glasses: both levels ask for goggles or a full face.
 - Most SDSs would accept safety glasses for weighing a few grams. Goggles are asked for here because much
   of the lab's powder comes straight from the atomizer, unsieved and fines included, and is handled in open
-  air, and because one rule that needs no judgement of "a few grams" is easier to follow. Changing `AND GOGGLES` to `AND SAFETY GLASSES` in
+  air, and because one rule that needs no judgement of "a few grams" is easier to follow. Changing `and goggles` to `and safety glasses` in
   `make_signs.py` is all it takes to relax it.
 - Wear the goggles for the half-mask fit test. OSHA requires goggles or glasses to be "worn in a manner that
   does not interfere with the seal of the facepiece"
@@ -259,19 +298,119 @@ flammable waste"
 ([DAL#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353377323)).
 Once that's settled, it can go in the IPA sign's note.
 
+## How the signs are laid out
+
+**Jean-Luc Doumont's rules, which ANSI's sign standard shares.** Doumont's guide to effective posters
+sets titles and messages "left-aligned, on maximum two lines, with a meaningful line break", and says "Do
+not underline words or set them in all capitals"
+([*Effective research posters*, pp. 4–5](https://www.principiae.be/pdfs/ERP-1.01.pdf)). ANSI Z535.2, the
+US standard for safety signs, says the same three things
+([Z535.2-2011 (R2017)](https://law.resource.org/pub/us/cfr/ibr/inc/ansi/ansi.nema.z535.2.2011.pdf)):
+
+- "Message panel lettering should be a combination of upper and lower case letters" (§8.1.2).
+- "The use of all upper case letters for the word message is discouraged because it is more difficult to
+  read quickly than lower case type" (B3.3.9).
+- "Left aligned 'ragged right' text should be used for all but one-line text messages" (B3.3.8).
+
+OSHA accepts signs made to the current Z535 standards under 1910.145
+([letter of interpretation, 13 Oct 2015](https://www.osha.gov/laws-regs/standardinterpretations/2015-10-13)).
+So:
+
+- **Two lines, broken where the sentence breaks.** Each instruction is one sentence. The first line says
+  what to do and the second says when: *Put on nitrile gloves / before you go in*. Each note line is a
+  whole sentence or clause. The script breaks a line only where the text has ` / `, so no break is left
+  to chance. Before, the breaks were chosen to make the type as big as possible, which gave breaks like
+  *PUT ON NITRILE / GLOVES BEFORE*.
+- **Sentence case.** CAUTION stays in capitals, as signal words always are.
+- **One left edge.** CAUTION, the symbols, the instruction and the note all start from it.
+- **A gentle indent when the lines are short.** Left-aligned short lines would crowd the left side and
+  leave the right side empty. So the left edge moves in by a third of the space the longest line leaves
+  on the right, up to 0.8 in. The respirator-and-goggles sign fills the width and isn't indented. The
+  gloves sign is indented the full 0.8 in.
+- **One type size for all four.** The size is set by the longest line in the set, *to open jars or handle
+  powder*, so the signs read as a set.
+- **CAUTION is 1.5 times the instruction's capitals.** Z535.2 asks for the signal word to be "at least 50
+  percent greater than the height of a capital H" in the message (§8.2.3).
+
+**The cost is distance.** The instruction's capitals are now 0.35 in tall, where the four-line,
+all-capitals version had 0.48 in. Z535.2's Table B1 allows 0.04 in of capital height per foot of viewing
+distance in favourable reading conditions, and about twice that in unfavourable ones. By that table, the
+new signs read from about 9 ft in favourable conditions and about 4 ft in unfavourable ones, against about
+12 ft and 6 ft before. Every sign
+hangs where people stand within an arm's length or two to act on it, and the symbols carry further than
+the text.
+
+**Symbols: standard ones only, for things to put on.**
+
+- Signs with both text and symbols draw attention better. Wogalter, Conzola and Smith-Jackson's
+  guidelines say "Warnings with text and pictorial symbols are more likely to attract attention". They add
+  that pictorials "are most effective when they communicate simple, concrete concepts", and that being
+  understood matters most for people who can't read the text or don't know the language
+  ([2002](https://doi.org/10.1016/S0003-6870(02)00009-1)).
+- Symbols are seen from further away. Highway icons "were visible at much greater distances than were
+  text signs" ([Kline et al. 1990](https://pubmed.ncbi.nlm.nih.gov/2074112/)).
+- Z535.2 allows a symbol panel to carry "parts, or all, of the elements of a message panel".
+- But the same guidelines say "Pictorials and text should always be tested before they are used", and
+  they give ANSI Z535's pass mark for a symbol as 85 % correct answers in a comprehension test.
+
+So each sign uses a standard ISO 7010 mandatory-action symbol, and only for the PPE it asks for:
+
+- [M009](https://commons.wikimedia.org/wiki/File:ISO_7010_M009.svg) *Wear protective gloves*
+- [M017](https://commons.wikimedia.org/wiki/File:ISO_7010_M017.svg) *Wear respiratory protection*
+- [M004](https://commons.wikimedia.org/wiki/File:ISO_7010_M004.svg) *Wear eye protection*
+
+M017 is drawn as a full-face mask, but it stands for respiratory protection in general, so it serves both
+respirator signs; the powder sign adds M004 for the goggles. ISO 7010 has no symbol for cleaning a tool,
+and the nearest, M062 *Disinfect surface*, means something else. So the IPA sign has no symbol, rather
+than a home-made one nobody has tested. The SVGs in [`icons/`](icons) come from Wikimedia Commons, where
+they are public domain.
+
+The symbols sit above the instruction, not beside it. Beside it, the two lines would have about 5 in of
+width instead of 7.5 in, and the type would shrink by a third.
+
+## A QR code?
+
+Not on these four, for four reasons:
+
+- **A sign has to work in the second before you act, with gloves on.** Everything it needs is printed on
+  it. Anything a QR code adds is, by design, something you don't need at that moment.
+- **Phones shouldn't come out inside the enclosure.** A phone picks up powder there and carries it out.
+  NIOSH's report on a metal AM facility that ran AlSi10Mg asks for personal items taken into the
+  production area to go in "a clean sealable plastic bag". It also says: "Always wash hands or wear clean
+  nitrile gloves when handling personal items brought into the DED room"
+  ([HHE 2023-0034-3409](https://stacks.cdc.gov/view/cdc/232219), pp. 8 and B-13). Three of the signs hang
+  inside.
+- **Few people scan them.** In an EU study of food labels, 37 % of participants never scanned any of the
+  codes, and on average a code was scanned 24 % of the time
+  ([JRC](https://knowledge-for-policy.ec.europa.eu/node/63724_en)). No study of workplace signs was found.
+- **A printed link can break.** This PR alone has already replaced `respirator.pdf` with two files, and a
+  laminated code points at its URL for good.
+
+A code could help outside, on a small card by the glove and respirator storage, where nobody is gloved.
+It would link to the SOPs, the training record and this page, through a link that will outlive file
+moves. At arm's length it needs to be about 2 in across: the usual rule of thumb is a tenth of the
+scanning distance.
+
 ## Changing a sign or adding one
 
 Edit `SIGNS` in [`make_signs.py`](make_signs.py), then run it and commit what it rewrites (the PDFs and
 `previews/`). If you move or rename a sign, rerun the CB154 scripts too ([`cb154/`](cb154/README.md)):
 
 ```bash
-pip install reportlab pymupdf
+pip install reportlab svglib pymupdf
 python3 SOP/signs/make_signs.py
 ```
 
-Each sign has a `header` (`CAUTION`, or `SAFETY INSTRUCTIONS` for OSHA's green-panel safety instruction
-sign), the instruction `text` and a `note`. The script sets the instruction in bold capitals, as large as
-fits between the header and the note, and centres it. ` / ` marks a line break, in the text and in the
-note. Leave the text's breaks out and the script picks the ones that allow the biggest type; check that
-it hasn't ended a line on a word like *IN* or *OR*. `--plain` leaves out the header and the note and
-prints black on white. `--no-border` drops the border. A fifth sign starts page 3.
+Each sign has these fields:
+
+- `header`: `CAUTION`, or `SAFETY INSTRUCTIONS` for OSHA's green-panel safety instruction sign.
+- `icons`: ISO 7010 codes, each an SVG in [`icons/`](icons) named `ISO_7010_<code>.svg`.
+- `text`: the instruction, one sentence in two lines, with ` / ` where the first line ends.
+- `note`: two short lines, again with ` / ` between them.
+
+Nothing but ` / ` breaks a line, so break where the meaning does. Every sign gets the same instruction
+size, the largest at which they all fit. A long line on one sign therefore shrinks all of them, and the
+script prints the size and each sign's indent. It also says if a note had to shrink to fit.
+
+`--plain` leaves out the header, the symbols and the note, and prints black on white. `--no-border` drops
+the border. A fifth sign starts page 3.

@@ -44,8 +44,9 @@ Plan positions are PR #441's: x from the page-left wall, y down from the page-to
 **Printing seven.** Print [`safety-signs-letter.pdf`](../safety-signs-letter.pdf) twice. That gives two of
 each sign, and one full-face sign is spare.
 
-**Mounting.** The doors' signs and R2 go on galvanized steel, so magnetic sign pockets or magnet strips on
-the back of the laminate hold them and let them move. R1 goes on the cabinet's steel doors the same way.
+**Mounting.** The doors' signs and R2 go on galvanized steel, so magnet sheet on
+the back of the laminate holds them and lets them move. Not magnetic pockets: their open slot collects
+powder ([Printing and mounting](../README.md#printing-and-mounting)). R1 goes on the cabinet's steel doors the same way.
 R3 is on painted block, so it needs removable mounting tape.
 
 ### Why these spots
@@ -115,7 +116,7 @@ answer.
 
    Ronnie's other idea cuts the wiping down: tools that always stay inside (DAL#267). The walk also shows a
    coiled blue air hose on the consumables desk. If that is ever used as a blow gun, that is what the IPA
-   sign's "Never blow powder off" rules out.
+   sign's "Never blow it off" rules out.
 4. **Wash hands at the sink on the way out.** The gloves sign says to take them off inside and wash. The sink
    door opens onto the sink counter with its eye-rinse hose, so leaving that way puts the hand wash two steps
    from the strips. #32 puts it plainly: "The hand-wash is the control, not a second pair of gloves." One-way
