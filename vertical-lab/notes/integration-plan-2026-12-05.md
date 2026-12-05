@@ -103,8 +103,8 @@ is on Fable; a safeguard stopped its first reply and it carried on.
 
 | Ping | Run | Branch | What it will and won't do |
 |---|---|---|---|
-| [PR 427, 17:03 UTC](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441825191): failures, seeding, EBSD at 70°, noise, why each lab stops | [47545621248](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545621248), in progress at 17:26 UTC | `claude/twin-round6` | Its [checklist](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441834470): the five items, added **as switches** so that with all of them off the engine reproduces tier 1's rows ("That makes tier 1 the 'before' baseline"); tests, the GP check, push. It changes `vertical-lab/twin/`, so the engine tree stops being `e3d828c`. It does not fold, plan new waves or make a video. |
-| [Issue 425, 17:03 UTC](https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7441826821): re-cut from round 6 once it has the Dec 4 changes | [47545630996](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545630996), in progress | none yet | Its [checklist](https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7441835200): wait for the other run, then "decide whether round 6 is ready to cut from, or stop here and list what's left". Round 6 has no fold, no `like6.py` and no rows with the switches on, so I expect it to stop and list. T4 picks up from whatever it leaves. |
+| [PR 427, 17:03 UTC](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441825191): failures, seeding, EBSD at 70°, noise, why each lab stops | [47545621248](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545621248), in progress at 17:36 UTC | `claude/twin-round6` | Its [checklist](https://github.com/vertical-cloud-lab/byu-vcl/pull/427#issuecomment-7441834470): the five items, added **as switches** so that with all of them off the engine reproduces tier 1's rows ("That makes tier 1 the 'before' baseline"); tests, the GP check, push. It does not fold, plan new waves or make a video. **Its first push landed at 17:28 UTC** ([`b2e5d5c`](https://github.com/vertical-cloud-lab/byu-vcl/commit/b2e5d5c)): a new `twin/round6b.py` behind `opts['dec4']`, with failures, seeding and EBSD at 70° in, and "noise, runner plumbing, tests and notes" to follow. The engine tree is now `0121f6a`, not tier 1's `e3d828c`, so the slices workflow refuses every existing plan from here on (section 3.1 has the check): no wave runs until T2 cuts new plans. |
+| [Issue 425, 17:03 UTC](https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7441826821): re-cut from round 6 once it has the Dec 4 changes | [47545630996](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545630996), in progress at 17:36 UTC | none yet | Its [checklist](https://github.com/vertical-cloud-lab/byu-vcl/issues/425#issuecomment-7441835200): wait for the other run, then "decide whether round 6 is ready to cut from, or stop here and list what's left". Round 6 has no fold, no `like6.py` and no rows with the switches on, so I expect it to stop and list. T4 picks up from whatever it leaves. |
 
 Both pings were bare, so both runs are on Opus.
 
@@ -123,7 +123,7 @@ Both pings were bare, so both runs are on Opus.
 | [403](https://github.com/vertical-cloud-lab/byu-vcl/pull/403) | `claude/twin-video-experiments-20261127` @ `93e8fd1`, base: 3b | The experiment chapter's modules. Video 4bAAygzrX10 (unlisted) | open; PIP and DED have no part; three questions unanswered (3.4) |
 | [405](https://github.com/vertical-cloud-lab/byu-vcl/pull/405) | `claude/twin-round5-20261127` @ `4bb91b1`, base: 3b | Round 5: 488 rows, six slices folded | open; done |
 | [426](https://github.com/vertical-cloud-lab/byu-vcl/pull/426) | `claude/twin-video4` @ `ad7de98` (draft), base: round 5 | First attempt at issue 425; the round switch | open; already inside PR 428's branch |
-| [427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427) | `claude/twin-round6` @ `2f9ba85`, base: round 5 | Round 6: the engine (money tracked, used market, crucible pools, HPC at 64x, checkpoints), the 1,392-run grid, **tier 1's 192 rows** | open; **rows on the branch, in nothing else**; PR body stale ("no grid row has been made") |
+| [427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427) | `claude/twin-round6` @ `b2e5d5c` (the in-flight run's first push, 17:28 UTC today; `2f9ba85` until then, which is the head every count in this section was read at), base: round 5 | Round 6: the engine (money tracked, used market, crucible pools, HPC at 64x, checkpoints), the 1,392-run grid, **tier 1's 192 rows** | open; **rows on the branch, in nothing else**; PR body stale ("no grid row has been made") |
 | [428](https://github.com/vertical-cloud-lab/byu-vcl/pull/428) | `claude/retry-issue-425-20261127-1833` @ `9d0e75e`, base: round 5 | The two-year cut. Video Ty6njW-GF74 (unlisted, 19:55): **the newest twin video** | open; not on round 6 |
 | [429](https://github.com/vertical-cloud-lab/byu-vcl/pull/429) | `claude/twin-used-market` @ `38daa3b`, base: round 5 | Used-market survey (issue 424): 1,072 fitting listings from 14 sites | open; already inside round 6's branch |
 | [424](https://github.com/vertical-cloud-lab/byu-vcl/issues/424) | issue | Used listings | partly: eBay refused the runner (HTTP 403), three more sites challenged it, no sold prices |
@@ -461,17 +461,25 @@ ledger has no rows for round 20, PR 385 or the highlights.
 All four can go today; **489 after 344**, because it merges 344's branch. Opus, 1-2 hours each. These four are
 comments on existing threads, so they can also go out together through the hand-off workflow.
 
+**V0a, on PR 344:**
+
 ```text
 @claude+opus Apply round 20's two hand-off blocks for this PR from `vertical-lab/safety/handoffs.md` on PR 318's branch (at cf85d25): 344-U6 in `utilities.md` ($615,000 with its range, replacing $621,000) and 344-Z10 in `zoning-and-safety.md` (the gallery glazing at one rack bay). Then the offers your earlier comments here left open: the Inert caveat as a clause in `needs.md`; the six `hydrogen-detection.md` links re-pinned to PR 318's current head; the electrical fit-out ($60,244) as a row in `utilities.md` §4 and the 13 fire-alarm inputs marked unpriced; the on-call rota line in `zoning-and-safety.md`; drafts 2 and 11 asking about ESFR over 9.15 m units and doors at both ends; the powder totals recomputed for the doubled jar store. Nothing is sent to anyone. Keep a checklist current, push after each piece (re-mint the token before minute 55: `python scripts/refresh_github_app_token.py`), push only to this PR's branch, and end with done and not done.
 ```
+
+**V0b, on PR 489, after V0a has ended:**
 
 ```text
 @claude+opus PR 344 has round 20's hand-offs now: merge its branch into this one, as you did for round 19, and check `small-high-bay.md` against the new figures. Then update drafts 1, 3, 13 and 14 as your 12-02 comment offered. Nothing is sent to anyone. Keep a checklist current, push after each piece, push only to this PR's branch, and end with done and not done.
 ```
 
+**V0c, on PR 410:**
+
 ```text
 @claude+opus Apply round 20's hand-off block 410-10 from `vertical-lab/safety/handoffs.md` on PR 318's branch (at cf85d25): line 305 still has $621,000 ($450,000-795,000), and "the rest, about $515,000" needs recomputing from $615,044. Rerun `worth_it.py` and its tests if any figure feeds them. Fix the stale line "PR 406 hasn't applied its own hand-off yet", settle the P2 lockout board's place (292 or 297 m²) with PR 406's layout, and add the side-panel floor to the note. Keep a checklist current, push after each piece, push only to this PR's branch, and end with done and not done.
 ```
+
+**V0d, on PR 406:**
 
 ```text
 @claude+opus Three leftovers from your 12-01 comment here: rebuild the preview XFzvSJ7Flh8 with the current f7 (upload unlisted) or say it is retired; fix the PR title (the note says four labs); list, with current links, which uploads are current and which are superseded (the silent cut's description still links _3i0YrG4JXQ, and the upload token can't edit it). Keep a checklist current, push only to this PR's branch, and end with done and not done.
@@ -499,7 +507,7 @@ The audit behind this is `vertical-lab/notes/integration-plan-2026-12-05.md`, se
 7. The ledger: rows for round 20, PR 385 and the highlights.
 8. Round 20's leftovers: run chapter 5's `sb_steel` check and commit the re-run `alloy_workflow_mir.json`.
 9. Rewrite this PR's "Open" list from section 4.2 of the plan (PR 327's lid is done; the public long-form line is stale), and link PR 385's prompt log.
-10. Close issues 363 to 368 with one line each naming the PR that answered it (369 to 374).
+10. Close issues 363 to 368 with one line each naming the PR that answered it (in order: 370, 374, 372, 369, 373, 371; check the first and the last by title, they were matched that way).
 11. End with the list of clips that are still not on today's scene, each with the command that renders it and a measured or estimated time, split into three groups of about equal render time. Part 2 uses that list.
 
 Budget the full 6 hours up front: write the plan as a checklist in your tracking comment before you start, with a time for each piece, and keep it current. Push after each finished piece, and re-mint the GitHub token before minute 55 of every hour (`python scripts/refresh_github_app_token.py`). At most two heavy jobs at once. Push only to this PR's branch. End with two lists, done and not done, and for each thing not done the command or step that resumes it.
@@ -690,7 +698,8 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
 #### L2. The GPU render
 
 - **Thread and branch:** PR 488. **Model:** Opus. **Hours:** 4-6. **After** L1, D2 (so the trough is DAL's), and
-  7.3: a box, a go-ahead, and for Unreal a fresh engine link.
+  7.3: a box, a go-ahead, and for Unreal a fresh engine link. The three bracketed fields in the ping's first
+  paragraph are yours to fill in; it is the only ping here that can't be pasted as it stands.
 - **Uploads:** the four videos (and video 1 labelled), **public, not notified**. **Supersedes:** wp_GlFkqbk0,
   BnfyI0YvbG4, L1aFSqDeqPw, us9LYOtRNdk, khfDIKXM-Ro, 1sH-XdKgwCQ, tdc-mV19k20, and the eight stage-1 uploads of
   11-30.
@@ -894,7 +903,9 @@ Budget the full 6 hours up front: write the plan as a checklist in your tracking
 2. **Round 15's long-form** (79FL6mTFSsI) is the newest public one and went out with a notification. I'd leave it up
    until round 21's is public.
 3. **The public highlight** is still the 11-28 edition (b3kamYpyCpo); its successor (q08kX-WFmWQ) is unlisted. V8
-   replaces both; if you'd rather not wait, Y1 can make q08kX-WFmWQ public and b3kamYpyCpo private today.
+   replaces both; if you'd rather not wait, Y1 can make q08kX-WFmWQ public and b3kamYpyCpo private today. I couldn't
+   check whether making an unlisted video public notifies subscribers (section 9), so if that matters, wait for V8,
+   which uploads fresh with the notification off.
 4. **`youtube/yt_service.py` has no way to say "don't notify"**, and YouTube's default is to notify. Every ping above
    therefore spells out the API call. A two-line PR to main adding a `notify` argument would make that the default
    path; say if you want it and which thread to put it on.
@@ -1027,8 +1038,10 @@ the four DAL videos in the list are public today, so hiding them will break any 
   5's targets and plain medians. Neither has been through an analysis module, because there isn't one yet.
 - **Whether a Claude run can dispatch `twin-slices.yml`.** Read from the workflow's permissions, not tried: this run
   was plan-only.
-- **What the two in-flight runs will end with.** Both were in progress at 17:26 UTC, and `claude/twin-round6` was
-  still at `2f9ba85`. T1 and T4 start by reading their final comments for that reason.
+- **What the two in-flight runs will end with.** Both were in progress at 17:36 UTC. The run on PR 427 had pushed
+  once (`b2e5d5c`, 17:28 UTC: three of its five items, behind a switch; its message says the rest follows), and I read
+  that commit's message and file list, not its 492 new lines. T1 and T4 start by reading the two runs' final comments
+  for that reason.
 - **Whether subscribers are notified when an unlisted video is made public later.** The API takes
   `notifySubscribers` only at upload, so T6 uploads the final video fresh instead of flipping the preview.
 - **Collision counts, draft lengths and credit figures for the LPBF videos** come from the thread and commit
