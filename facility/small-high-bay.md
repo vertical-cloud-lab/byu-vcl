@@ -6,7 +6,8 @@ visualizations*, smaller. Sterling asked on [#343](https://github.com/vertical-c
 options of 3,000-10,000 ft², keep the high ceiling, and look at places close to or part of the University of Utah.
 
 - **The new estimates** are [`needs.md`](needs.md) (2026-11-17): PR #318's lab added up, machine by machine. Since
-  2026-12-01 they include #318's safety equipment and its round-14 Shuttles (PR #344).
+  2026-12-01 they include #318's safety equipment and its round-14 Shuttles (PR #344), and since 2026-12-05 round
+  14's doubled jar store and round 20's costs.
 - **"Keep the high ceiling"** is read here as: a tall building is still the filter, because in a small building height
   is the only way to add instrument trays without adding floor. Since round 14 (2026-11-20) it is also what #318's own
   two 9.15 m Shuttles need: about 31.5 ft clear, or 33 ft under ESFR.
@@ -23,6 +24,10 @@ options of 3,000-10,000 ft², keep the high ceiling, and look at places close to
   - **6,000 ft²** adds the EOS, the Meltio cell, a powder room, a plant room and receiving.
   - **10,000 ft²** adds the 50 ft array as well, if it has a high bay.
   - **Ten a day doesn't fit.** Its lab floor alone is 7,500-9,500 ft².
+- **The full jar store, about 163 kg since round 14, is past one sprinklered control area's limit** unless the fire
+  marshal counts Shuttle 2's trays as cabinets. Otherwise it is kept below the limit (about 113 kg sprinklered), or
+  goes into an H room, which only the 6,000 and 10,000 ft² layouts have room for
+  ([§1](#what-changes-when-the-building-is-small)).
 - **Height is worth more in a small building.** Two Shuttles on the same 220 ft² hold 14 trays at #318's 3.95 m (to
   round 13), 40 at 28 ft clear, 48 at #318's own 9.15 m (since round 14; they need 31.5 ft clear, 33 under ESFR), 56 at
   36 ft and 88 at 51 ft. A small building can't add trays any other way.
@@ -84,7 +89,7 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
 
 | Building (ours) | What it holds | What goes elsewhere, or is left out | Service to ask for (from `needs.md`) |
 |---|---|---|---|
-| **About 3,000 ft²** (74 × 41 ft in the figure) | Round 11's floor, with gas and powder cabinets, an eyewash, panels and the chiller along one wall | The EOS and the Meltio cell. Offices, receiving and the workshop, on campus. A powder room: stock stays in cabinets and the jar store under the code's limits (below) | about 270 A at 480 V (about 600 A at 208 V), with PR #318's safety equipment |
+| **About 3,000 ft²** (74 × 41 ft in the figure) | Round 11's floor, with gas and powder cabinets, an eyewash, panels and the chiller along one wall | The EOS and the Meltio cell. Offices, receiving and the workshop, on campus. A powder room: stock stays in cabinets and the jar store under the code's limits, which since round 14's 163 kg means less than full unless its trays count as cabinets (below) | about 270 A at 480 V (about 600 A at 208 V), with PR #318's safety equipment |
 | **About 6,000 ft²** (100 × 60 ft) | Adds the EOS and the Meltio cell, a 440 ft² powder room on an outside wall, a plant room (chiller, air, N₂, both transformers, the gas bank and the showers' water heater), receiving behind a grade-level door, a control room, a workshop and staging | Offices | about 390 A at 480 V |
 | **About 10,000 ft²** (125 × 80 ft) | The same, with bigger powder and plant rooms, a small office, and the 50 ft array: eight 15.15 m Shuttles, 352 trays, 956 ft² under 51-53 ft clear. Under 36 ft, 13 units of 10.45 m hold the same trays in 1,672 ft², or 15 at #318's own 9.15 m in 1,911 ft² | Most offices | about 390 A plus the array. The eight Shuttles alone are up to 69 kVA (8.6 kVA each); the trays' draw isn't in `needs.md`. Ask for 600 A (ours) |
 | Ten a day | Doesn't fit. Its lab floor alone is 7,500-9,500 ft², and `needs.md` puts the building at 20,000-25,000 ft² | | about 640 A, ask for 800 A |
@@ -131,12 +136,23 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   - **Without sprinklers the powder limits don't double:** 125 lb of flammable solids per control area, 250 lb in
     cabinets; 50 and 100 lb if the powder tests as water-reactive Class 2
     ([README](README.md#codes-that-decide-the-building)).
-  - **A full jar store is about 80 kg (176 lb)** ([`needs.md`](needs.md#what-decides-between-them)), and #318 keeps
-    it in the Shuttles' jar trays, which aren't hazardous-materials cabinets. Without cabinets, one control area holds
-    125 lb of flammable solids unsprinklered or 250 lb sprinklered (50 or 100 lb if water-reactive Class 2).
-  - **So a sprinklered building takes the full store** as a flammable solid in one control area. An unsprinklered one,
-    or a water-reactive result, means a smaller store, stock moved into cabinets, or an H room. A ground floor may have
-    four control areas behind 1-hour fire barriers, but one Shuttle can't be split between them.
+  - **A full jar store is about 163 kg (359 lb)** since round 14 doubled it to 1,506 jars, twice round 11's 81 kg in
+    753 ([`needs.md` §9](needs.md#what-decides-between-them), since 2026-12-05). #318 keeps it in Shuttle 2's jar
+    trays, which aren't hazardous-materials cabinets unless the fire marshal counts them as such. Without cabinets, one
+    control area holds 125 lb (57 kg) of flammable solids unsprinklered or 250 lb (113 kg) sprinklered (50 or 100 lb if
+    water-reactive Class 2).
+  - **So no building takes the full store in one control area without both doublings, sprinklers and cabinets**
+    (*ours*, from those limits; round 11's 81 kg needed only the sprinklers). Sprinklered, with Shuttle 2's trays counted as
+    cabinets, a control area holds 500 lb (227 kg), enough if the powder is a flammable solid. Otherwise the choices are:
+    - a store kept below the limit: about 113 kg sprinklered, 70 % of the full store, or 57 kg unsprinklered, 35 %;
+    - an H-2/H-3 room on an outside wall, which `needs.md` now calls the likelier answer. A water-reactive result
+      would need one anyway, since 359 lb is past even 200 lb (91 kg), sprinklered and in cabinets.
+  - **The store can't be split between control areas.** All four jar racks are in Shuttle 2 (N and O under its access
+    table, P and Q in its rear column: [`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)'s
+    `COLUMNS`), and a ground floor's up to four control areas sit behind 1-hour fire barriers. In this page's 6,000
+    and 10,000 ft² layouts the powder room is a separate room on an outside wall, so for it to be the H room for the
+    jars, the racks would leave Shuttle 2 for it (*ours*). The 3,000 ft² layout has no powder room, so there it takes
+    sprinklers and the cabinets' doubling, or a store kept below the limit.
   - **The 18 in in the height table assumes sprinklers.** Without them a unit could go a little taller, but the fire
     marshal may treat a tall Shuttle as high-piled storage (IFC Chapter 32), which brings fire protection of its own.
     A question for draft 10.
@@ -167,7 +183,8 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   ([README](README.md#codes-that-decide-the-building)). In a multi-tenant park that means the truck court, with the
   landlord's consent.
 - **What PR #318's safety docs add in each layout** (2026-12-01, as settled at `66ca58e`; the hydrogen heads and the
-  3,000 ft² west wall as its round 19 set them at `0b3a493`). Positions are in
+  3,000 ft² west wall as its round 19 set them at `0b3a493`; the gallery glazing as its round 20 priced it, and the
+  heads' Inert caveat, at `3b1c730`). Positions are in
   [`vertical-lab/safety/placements/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/0b3a493/vertical-lab/safety/placements):
   in feet in this page's frame for the break room, the SDS stations, the gas bank and the 3,000 ft² exit W, and
   elsewhere in mm in #318's scene, or by room.
@@ -178,12 +195,12 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
   | **Powder room, if it's an H room** | none | 440 ft²: one door works if the room is about 30 × 15 ft | 1,008 ft²: two exit-access doors, or a smaller room |
   | **Hand-wash sinks** (at any size, one more at receiving if its door is an everyday way out) | one, at the exit, which is also the powder boundary | two: at the exit to the control room and lockers, and at the powder room's door | the same |
   | **Break room, 100-170 ft²** | not on the floor: take a unit with a built office | the west end of "control room, lockers" (137 ft²) | the north-west corner of "control room, offices" (168 ft²) |
-  | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | a gallery at the west end, its glass beside the west exit rather than across the aisle's end, since an exit can't lead out through a gallery room: the control room moves there, or a corridor is glazed; a viewing bay behind the EDM | the same; the array's high bay needs its own window if it is to be seen |
+  | **Visitors** | no gallery: a vision panel in a door at the aisle's west end, floor walks and remote tours | a gallery at the west end, its glass in the rack bay just south of the west exit (rack W's bay 0) rather than across the aisle's end, since an exit can't lead out through a gallery room: the control room moves there, or a corridor is glazed. #318 prices that glass, one rack bay (about 61 ft²), and a staff door at about $3,700-6,600, or $12,300-24,600 if the wall is fire-rated (round 20). A viewing bay behind the EDM | the same; the array's high bay needs its own window if it is to be seen |
   | **Gas bank** | at the west end of the north row, along the west wall just north of the grade-level door: its eight positions from 30.9 to 37.3 ft, the first 154 mm clear of the door's north jamb | on the plant room's east wall, with its own O₂ monitor, since one argon cylinder can take its bottom 2 m to about 18 % O₂; a door from receiving | in the plant room's north-west corner, with its own O₂ monitor; widen the 3 ft passage from receiving to 5 ft, or give the plant room its own door |
   | **Electrical** | the panels share a wall with the eyewash and the chiller: both stay out of the panels' working space, no water pipe above them, GFCI within 6 ft of the eyewash | the plant room takes both transformers and the 480 V distribution; panic hardware on its door at 800 A or more | the same, in "plant and electrical" |
   | **The lift for ceiling work** | rented for each job, with nowhere to park | a 2.4 × 3.6 m bay in receiving, with a 120 V GFCI receptacle | the same |
   | **Clean-side stations** | one respirator cabinet, one SDS tablet | two respirator cabinets (the floor and the powder room), three SDS stations | the same |
-  | **Hydrogen heads at the roof deck** | 5 | 7 | 9 |
+  | **Hydrogen heads at the roof deck** (one fewer each if Inert, the glovebox's maker, confirms that its purifier takes a nitrogen-balance forming gas and that the regeneration vent can be ducted to the exhaust: [`hydrogen-detection.md` §4](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/hydrogen-detection.md)) | 5, or 4 | 7, or 6 | 9, or 8 |
 
 - **What else PR #318's safety docs say about these layouts** (`66ca58e`; the west wall from round 19's
   [`small_layout_check.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/0b3a493/vertical-lab/safety/small_layout_check.py)
@@ -208,7 +225,13 @@ So in 3,000-10,000 ft², the support rooms shrink or move to campus, and the flo
     ($5,000-30,000).
   - **The array at 10,000 ft²** is not in #318's bill: aspirating hydrogen detection at $15,000 a detector, one per
     3-4 units (two or three for its eight, *ours*), and padlockable switches on its 352 trays ($88,000-141,000)
-    ([`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/README.md)).
+    ([`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/README.md#the-combined-bill)).
+    Nor are its isolation boards, fire-alarm inputs and arc-flash labels, which #318 counts for a 13-unit array (11,
+    13 and 26) and leaves unpriced ([`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)).
+  - **The electrical gear the plant room takes,** T1, T2 and the three panelboards, is about $60,200
+    ($46,800-73,700) installed as #318's round 18 prices it for its bay behind the Shuttles. #318 counts it as fit-out,
+    outside its safety totals, and it leaves out the 480 V distribution, which comes with the service
+    ([`utilities.md` §4](utilities.md#4-rough-costs-and-lead-times-for-what-wed-build)).
 
 ## 2. Closer to Provo
 
@@ -545,6 +568,18 @@ printing at UVU (snippets: its [Print Lab](https://www.uvu.edu/scet/printlab/) p
   count per layout, 5 / 7 / 9, and the 3,000 ft² west wall laid out again so that nothing stands in a door's opening
   or the gas bank's run. [`small_footprint.py`](small_footprint.py) now draws those exits, the gas bank and the SDS
   station. No site's verdict changes: every recommended site is 6,720 ft² or more, and the 3,000 ft² layout still fits.
+- **Re-checked 2026-12-05,** after merging PR #344's round-20 commits (`cd37f8f` to `ec0f01a`). Round 20's hand-off
+  has no block for this page, so these are adaptations, not verbatim blocks:
+  - **The powder:** the full jar store is 163 kg (1,506 jars), not 80 kg, so it is past a sprinklered control area's
+    250 lb unless Shuttle 2's trays count as cabinets ([§1](#what-changes-when-the-building-is-small)). This page had
+    said a sprinklered building takes it. The figure's 3,000 ft² note says the same now.
+  - **The gallery glazing:** one rack bay and a staff door, about $3,700-6,600, or $12,300-24,600 fire-rated.
+  - **The hydrogen heads:** 5 / 7 / 9 stand, with `hydrogen-detection.md` §4's caveat (4 / 6 / 8 if Inert confirms
+    both points), as `needs.md` has it.
+  - **Costs:** the array's unpriced boards, inputs and labels, and the $60,200 electrical fit-out, from `utilities.md`.
+  - **No site's verdict changes.** The store is in Shuttle 2 wherever the lab goes, so the powder question is the
+    same at every site: it is one for the fire marshal (draft 3), not a reason to prefer a building. An end bay, for
+    an H room on an outside wall, was already asked of Mountain Point and Hobble Creek.
 - **Co-location, 2026-12-03** ([§6](#6-co-locating-with-a-metal-powder-operation-closest-and-best)): web searches,
   then the BYU, U, Utah MEP and UVU pages cited there. BYU's sites return HTTP 403 to the runner, so its pages were
   read through the CubXL Pi's residential connection, rate-limited, with nothing written on the Pi. The Crabtree,
