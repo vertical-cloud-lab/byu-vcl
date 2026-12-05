@@ -389,14 +389,15 @@ def gantry_B_portal(half, span):
     return cols, fr, car, sl
 
 
-def building(x0, x1, y0, y1, back_wall_y=None, walls=True):
+def building(x0, x1, y0, y1, back_wall_y=None, walls=True, roof=True):
     a = Asm()
     a.box("floor", x0, x1, y0, y1, -0.05, 0.0)
     # roof steel: trusses across y every 6 m, purlins along x, left open so the camera sees in
-    for x in np.arange(x0, x1 + 0.01, 6.0):
-        a.box("roof", x - 0.08, x + 0.08, y0, y1, G.CEIL, G.CEIL + 0.45)
-    for y in np.arange(y0, y1 + 0.01, 4.0):
-        a.box("roof", x0, x1, y - 0.05, y + 0.05, G.CEIL + 0.45, G.CEIL + 0.55)
+    if roof:
+        for x in np.arange(x0, x1 + 0.01, 6.0):
+            a.box("roof", x - 0.08, x + 0.08, y0, y1, G.CEIL, G.CEIL + 0.45)
+        for y in np.arange(y0, y1 + 0.01, 4.0):
+            a.box("roof", x0, x1, y - 0.05, y + 0.05, G.CEIL + 0.45, G.CEIL + 0.55)
     if back_wall_y is not None and walls:
         a.box("wall", x0, x1, back_wall_y, back_wall_y + 0.25, 0.0, G.CEIL + 0.55)
         for x in np.arange(x0, x1 + 0.01, 6.0):

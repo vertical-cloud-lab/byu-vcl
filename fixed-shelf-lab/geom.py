@@ -28,7 +28,7 @@ IN = 0.0254
 # ---------------------------------------------------------------- materials
 # name: (rgb, specular 0-1, opacity, lit)
 MAT = {
-    "floor": ((0.88, 0.89, 0.90), 0.0, 1.0, True),
+    "floor": ((0.70, 0.715, 0.735), 0.0, 1.0, True),
     "floor_mark": ((0.95, 0.78, 0.15), 0.0, 1.0, True),
     "wall": ((0.93, 0.94, 0.95), 0.0, 1.0, True),
     "roof": ((0.52, 0.55, 0.58), 0.1, 1.0, True),
@@ -298,9 +298,23 @@ def vial_rack():
     return a
 
 
-def a1mini(spool="spool_a"):
-    """Bambu Lab A1 mini (open bed-slinger, roughly 350 x 350 x 365 mm with its spool holder)."""
+def a1mini(spool="spool_a", side_spool=False):
+    """Bambu Lab A1 mini (open bed-slinger, roughly 350 x 350 x 365 mm with its spool holder).
+    side_spool: the spool on a holder at the front right instead of on the column (the hero pallet, so the
+    technician can reach it from the platform); spool=None leaves the spool off (drawn separately)."""
     a = Asm()
+    if side_spool:
+        a.box("dark", 0, 0.30, 0.02, 0.32, 0, 0.07)
+        a.box("dark", 0.06, 0.26, 0.07, 0.27, 0.07, 0.08)
+        a.box("white", 0.07, 0.25, 0.06, 0.24, 0.08, 0.087)
+        a.box("dark", 0.0, 0.05, 0.25, 0.32, 0.07, 0.36)
+        a.box("grey", 0.0, 0.30, 0.27, 0.31, 0.27, 0.30)
+        a.box("white", 0.13, 0.19, 0.22, 0.30, 0.20, 0.31)
+        a.box("grey", 0.30, 0.33, 0.04, 0.10, 0.0, 0.20)                          # side holder post
+        a.cyl("grey", (0.345, 0.12, 0.18), (1, 0, 0), 0.012, 0.09, 10)            # spindle
+        if spool:
+            a.extend(spool_mesh(spool), T(0.31, 0.12, 0.18))
+        return a
     a.box("dark", 0, 0.30, 0.02, 0.32, 0, 0.07)
     a.box("dark", 0.06, 0.26, 0.07, 0.27, 0.07, 0.08)
     a.box("white", 0.07, 0.25, 0.06, 0.24, 0.08, 0.087)                          # bed
@@ -555,16 +569,17 @@ def arm_points(shoulder, hand, upper=0.30, fore=0.30, out=np.array([0, 0, -1.0])
 def mobile_lift(height=7.0):
     """A MiR-sized mobile base with a telescoping column, returns (base, column) Asm; the arm is drawn live."""
     base, col = Asm(), Asm()
-    base.box("dark", -0.45, 0.45, -0.29, 0.29, 0.03, 0.33)
+    base.box("dark", -0.55, 0.55, -0.36, 0.36, 0.03, 0.40)
+    base.box("truck_accent", -0.55, 0.55, -0.365, 0.365, 0.30, 0.34)
     base.box("accent", -0.45, 0.45, -0.295, -0.285, 0.12, 0.20)
     base.box("accent", -0.45, 0.45, 0.285, 0.295, 0.12, 0.20)
     for sx in (-1, 1):
         for sy in (-1, 1):
             base.cyl("rubber", (sx * 0.30, sy * 0.24, 0.06), (0, 1, 0), 0.06, 0.05, 14)
-    widths = [0.26, 0.22, 0.18, 0.14, 0.11]
+    widths = [0.34, 0.29, 0.24, 0.19, 0.15]
     seg = height / len(widths)
     for i, w in enumerate(widths):
         z0 = 0.33 + i * seg
-        col.box("gantry" if i % 2 == 0 else "grey", -w / 2, w / 2, -w / 2, w / 2, z0, z0 + seg + 0.05)
+        col.box("accent" if i % 2 == 0 else "gantry", -w / 2, w / 2, -w / 2, w / 2, z0, z0 + seg + 0.05)
     col.box("carriage", -0.15, 0.15, -0.15, 0.15, 0.33 + height, 0.33 + height + 0.10)
     return base, col
