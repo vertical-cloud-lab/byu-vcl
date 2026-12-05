@@ -37,7 +37,7 @@ the same site numbers as the maps.
 - **Sterling: continue in PR #344.** Both branches were fast-forwarded into it on 2026-11-13, so this PR now holds
   everything above.
 - **What the #318 lab needs from a building** (2026-11-17, with PR #318's safety rounds since): [`needs.md`](needs.md).
-  Since #318's round 14 the Shuttles are 9.15 m, which needs 36 ft under ESFR.
+  Since #318's round 14 the Shuttles are 9.15 m, which needs 33 ft clear under ESFR: a 36 ft building.
 - **Gage: Newmark's ten properties** (2026-12-04, posted 2026-12-05): Axia first, MOCA as the fallback, and a question
   for Sterling, 9.15 m or 8.75 m Shuttles. Folded in [below](#newmarks-shortlist-axia-first), with the drive times
   for the eight new buildings (16-23) in [`travel-times.md`](travel-times.md).

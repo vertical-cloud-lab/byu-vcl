@@ -34,6 +34,9 @@ code; the support rooms are one illustrative way to use the rest of the floor.
   - **Power:** about 186 kVA connected with the EOS and the Meltio cell, and about 318 kVA for ten a day. With
     cooling, fans and lights and a 25 % margin, that is about **350 A and 600 A at 480 V**, not the 2,000-3,000 A
     estimated before. PR #318's safety equipment (2026-12-01) adds about 25 kVA, or 40 A: about 390 A and 640 A.
+    Two more atomizers, a plasma and a lab-size induction unit as in Gage's Newmark analysis (2026-12-04), take it to
+    about 830-910 A, or 1,080-1,160 A at ten a day, so ask for **1,000-1,200 A**
+    ([`needs.md` §2](needs.md#beyond-318-two-more-atomizers)).
   - **Height:** since round 14 (2026-11-20) #318 draws its two Shuttles 9.15 m tall, which needs about **31.5 ft
     clear, or 33 ft under ESFR** ([`needs.md` §7](needs.md#7-ceiling-height)). Round 11's 3.95 m units needed about
     16-18 ft. The 50 ft array below isn't part of the latest #318.
@@ -43,7 +46,8 @@ code; the support rooms are one illustrative way to use the rest of the floor.
   - **What decides between sites:** how many amps the landlord gives our suite, a grade-level door about 12 ft tall for
     the EOS and the Meltio cell, a slab we may cut, an outside wall for a powder room, a gas pad and zoning. Power in
     the building doesn't decide it. Height does again: the 36 ft buildings take the 9.15 m Shuttles, a 32 ft one only
-    without ESFR.
+    without ESFR, or with 8.75 m Shuttles of 23 trays instead of 24
+    ([the decision](sites.md#the-decision-915-m-or-875-m-shuttles), left to Sterling).
 - **Height also decides whether the trays could go into the tall array.**
   - **The 50 ft array** needs about **51-53 ft clear** (depending on the sprinklers), but nothing available near BYU
     is over **36 ft**.
@@ -54,6 +58,16 @@ code; the support rooms are one illustrative way to use the rest of the floor.
     to start and about enough for ten alloys a day ([`needs.md`](needs.md#6-floor-area)), and 40,000 ft² leaves room for
     the array or a second line.
 - **Candidate sites, Lehi first:**
+  - **Newmark's shortlist (2026-12-04, Gage's analysis) puts Axia, in Herriman, first**
+    ([`sites.md`](sites.md#newmarks-shortlist-axia-first)): a 28,177 ft² interior suite (the end bay is leased),
+    36 ft clear, zoned M-1, with 2,400 A listed for the suite but 1,600 A and 4,000 A quoted elsewhere, so the amps
+    have to be settled in writing. B&T USA, a suppressor maker in the same building, runs nine industrial 3-D
+    printers there, and its printed suppressors are titanium or Inconel 718 by laser powder-bed fusion. Whether the
+    Herriman printers are those isn't public
+    ([what a metal-powder neighbour could mean](sites.md#the-neighbour-a-metal-lpbf-manufacturer-in-the-same-building)).
+    MOCA, Central Commerce Bldg 1 and West Jordan pass with 32 ft. The analysis's rents are estimates, not quotes.
+    Draft [11b](drafts.md#11b-follow-up-to-newmark-once-its-shortlist-is-in-2026-12-04) holds the follow-up
+    questions, unsent.
   - **Holbrook Industrial Park Bldg 5, Lehi:** 32 ft clear, 4,000 A at 480 V, divisible to about 46,000 ft²,
     zoned PC-FLEX, where labs and R&D are permitted.
   - **Leases with 32-36 ft clear** in American Fork, Lindon, Springville, Spanish Fork, Bluffdale and Herriman.
