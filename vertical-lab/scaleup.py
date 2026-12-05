@@ -288,6 +288,17 @@ def main():
     else:
         data.update(tour.load(["ded"]))
     eos_i, eos_e = data["eos_m400"]
+    if ON_FLOOR:
+        # round 21 V2 (#516): the plate rides in 60 mm over its place, not round 8's 160 (r8_scale's load path, which
+        # its own clip keeps). The cart's top carries it at that height, and on the lab's floor it comes to the door
+        # beside the EOS's kit board, whose 420 mm arm off the B570's post reaches to 9.5 mm inside the cart's
+        # 900 mm width: at 160 the top met the board's lower edge (1,120 mm) for 10 frames (the movers audit, 12 mm
+        # deep). At 60 it stays under 1,050 mm, 70 mm below the board, which is out of the way of anything lower (as
+        # mcell_route_check counts only props that start under the mover's top). The plate still clears the chamber's
+        # sill (930 mm) by 100 mm at the door
+        import dataclasses
+        eos_i.joints["load"] = dataclasses.replace(
+            eos_i.joints["load"], path=((0, -1300, 60), (0, -900, 50), (0, -420, 40), (0, 0, 30), (0, 0, 0)))
     cell_i, cell_e = data["meltio_cell"]
     sc = Scene("scaleup", TITLE)
     sc.intro = 1.0
@@ -362,8 +373,9 @@ def main():
         E.apply()
         o = state["out"]
         if o > 0:                     # past the load path's start: on to the saw table
-            sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((SAW["dx"] * o, (SAW["dy"] + 1300) * o,
-                                                                        (SAW["dz"] - 160) * o))
+            p0 = E.inst.joints["load"].path[0]          # the load path's start, which matrix(0.0) is at
+            sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((SAW["dx"] * o, (SAW["dy"] - p0[1]) * o,
+                                                                        (SAW["dz"] - p0[2]) * o))
         elif state["arrive"] > 0:     # on the cart, still rolling up to the load path's start
             sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((0, -CART["arrive"] * state["arrive"], 0))
         # the cart: under the plate while it carries it (stopped at the face while the plate slides across), its top
