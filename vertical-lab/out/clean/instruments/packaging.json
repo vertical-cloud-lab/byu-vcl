@@ -1,0 +1,84 @@
+{
+ "name": "instruments/packaging",
+ "fps": 30,
+ "n_frames": 873,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/9",
+   "caption": "A 250 mL jar of powder goes into the printed nest.",
+   "start_frame": 0,
+   "end_frame": 86
+  },
+  {
+   "label": "2/9",
+   "caption": "The LX500c prints its label: sample ID, alloy, mass, date and a QR code. The AP380 takes such labels die-cut on a roll.",
+   "start_frame": 87,
+   "end_frame": 173
+  },
+  {
+   "label": "3/9",
+   "caption": "The jar goes into the AP380, lying down on its rollers; the pressure arm comes down.",
+   "start_frame": 174,
+   "end_frame": 272
+  },
+  {
+   "label": "4/9",
+   "caption": "One press of the foot switch: the rollers turn the jar once and the label wraps on.",
+   "start_frame": 273,
+   "end_frame": 353
+  },
+  {
+   "label": "5/9",
+   "caption": "The pressure arm lifts. Out, and into a clear liner bag, standing in front of the H-190 impulse sealer.",
+   "start_frame": 354,
+   "end_frame": 452
+  },
+  {
+   "label": "6/9",
+   "caption": "The bag's mouth goes across the jaw, and the sealer closes on it: a 12 in seal.",
+   "start_frame": 453,
+   "end_frame": 524
+  },
+  {
+   "label": "7/9",
+   "caption": "Into the foam insert's cut-out, lying down.",
+   "start_frame": 525,
+   "end_frame": 623
+  },
+  {
+   "label": "8/9",
+   "caption": "The lid goes on.",
+   "start_frame": 624,
+   "end_frame": 680
+  },
+  {
+   "label": "9/9",
+   "caption": "The ZD621 prints the 4 x 6 in shipping label, and it goes on the lid. Whether the box needs dangerous-goods marks depends on a test, not on the alloy's name.",
+   "start_frame": 681,
+   "end_frame": 797
+  },
+  {
+   "label": "9/9",
+   "caption": "",
+   "start_frame": 798,
+   "end_frame": 872
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/packaging.mp4",
+  "sha256": "a2956ed3d4226b1eb898119f3eec4511bef78c22386ce9083aa36d4cecfb3cc0",
+  "bytes": 2688840,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/packaging.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "ztBlju2mJpU",
+  "round": 21,
+  "run": "V3"
+ }
+}

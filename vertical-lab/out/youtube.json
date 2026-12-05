@@ -121,6 +121,25 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/instruments/packaging.mp4": [
+   {
+    "id": "ztBlju2mJpU",
+    "sha256": "a2956ed3d4226b1eb898119f3eec4511bef78c22386ce9083aa36d4cecfb3cc0",
+    "bytes": 2688840,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:25:35Z",
+    "title": "Vertical cloud lab: automated packaging station for powders, with label printers and a sealer",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V3",
+    "seconds": 29,
+    "file": "out/r21/instruments/packaging.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/packaging.mp4)",
+    "replaces": [
+     "mgmnR3Lg8Ss"
+    ]
+   }
+  ],
   "alloy_atomize.mp4": [
    {
     "id": "znw55hE_dGs",
@@ -632,7 +651,8 @@
     "commit": "9c910ef",
     "uploaded": "2026-11-04T09:18:19Z",
     "title": "Vertical cloud lab: automated packaging station for powders, with label printers and a sealer",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "ztBlju2mJpU"
    }
   ],
   "instruments/pip.mp4": [
