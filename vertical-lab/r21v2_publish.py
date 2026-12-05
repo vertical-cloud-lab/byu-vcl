@@ -98,8 +98,8 @@ def main() -> None:
         print(f"hf: {REPO}/{path_in_repo} @ {rev[:10]}")
     yt_entry = None
     if not a.record_only and not a.no_youtube:
-        if not a.title:
-            sys.exit("--title is needed for the YouTube upload")
+        if not a.title or len(a.title) > 100:
+            sys.exit("--title is needed for the YouTube upload, at most 100 characters (YouTube refuses longer)")
         desc = Path(a.description_file).read_text().strip() if a.description_file else ""
         vid = yt_upload(src, a.title, desc)
         pub["youtube"] = dict(id=vid, privacy="unlisted", title=a.title, uploaded=now, sha256=digest)

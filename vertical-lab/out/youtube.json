@@ -1397,6 +1397,18 @@
     "privacy": "unlisted",
     "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4"
    }
+  ],
+  "../r21/instruments/cubxl_corrosion.mp4": [
+   {
+    "id": "E7Ap22k2g0A",
+    "sha256": "6340948cf820fb67767fd817573bc043c62c40e004976fbf65694f25a1d56831",
+    "bytes": 18392161,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:37:04Z",
+    "title": "Vertical cloud lab: the CubXL set up for corrosion testing (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/cubxl_corrosion.mp4"
+   }
   ]
  },
  "status_read_at": "2026-12-05T18:06:53Z",
