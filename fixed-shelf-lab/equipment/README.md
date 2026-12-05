@@ -15,6 +15,39 @@ ceiling gantry) with one tray in PR #318's Kardex Shuttle XP 500. It changes no 
 *Ours* marks our own arithmetic. "Not published" or "not found" means we looked and found no number; we have not
 guessed one.
 
+## The short answer
+
+- **What gains most from a fixed shelf:**
+  - anything that runs for hours and mustn't be moved partway: the CubXL's corrosion runs, settling,
+    crystallization, curing, long electrochemistry;
+  - anything that has to be re-levelled and re-warmed after a move: balances, the SEM;
+  - anything that wants plumbing a tray can't carry: helium for the XRF, water and a drain for the polisher and the
+    mounting press, argon and exhaust for an ICP-MS;
+  - heat: the furnace.
+
+  Details in section 5.
+- **What doesn't fit a VLM tray but fits a rack level:**
+  - the zwickiLine standing upright, and a tabletop Instron in a taller bay;
+  - the stencil printer facing front (a tray takes it only turned 90°);
+  - two desktop LPBF machines (0.80 and 0.86 m tall) and a powder DED (0.84 m), though their powder keeps them on the
+    floor anyway.
+- **What is worse on a fixed shelf:** passive stores, which the VLM packs tighter and brings to a person, and anything
+  touched weekly that can't get one of level 0's few positions.
+- **What belongs on neither:**
+  - open powder and hydrogen: the floor, by the safety review;
+  - heavy and tall machines;
+  - the most sensitive metrology (AFMs, interferometers, stylus profilers): a quiet floor. A tall rack sways at
+    1-3.5 Hz, right where air isolators amplify.
+- **Vibration is unmeasured where it matters.**
+  - No VLM maker publishes acceleration or jerk.
+  - The only tray measurements (1-4 m/s² while it moves) can't see below 0.5 mm/s.
+  - Nobody has measured a pallet rack with a truck and a gantry working.
+
+  Measure a level-0 and a level-7 deck before deciding.
+- **A hybrid** puts storage in Shuttles, the instruments at fixed positions at working height, and powder, quiet
+  metrology and heavy machines in floor rooms. It keeps the campaign's gain (fixed instruments don't wait for each
+  other) without the 45 ft building, the truck or the gantries. It isn't priced or simulated (sections 6 and 7).
+
 ## 1. A tray and a pallet position, side by side
 
 | | Kardex Shuttle XP 500 tray (PR #318) | Fixed pallet position (this PR's racks) |
@@ -227,7 +260,7 @@ position that never moves, so services never rule a fixed shelf out. Hazards can
 
 **Touched by a person** comes from PR #318's upkeep model where the instrument is in it, otherwise from the maker.
 
-**The floor maintenance bay changes the access column, not the vibration one.** The safety review's main fix is a bay
+**The floor maintenance bay helps access, at the cost of moving the pallet.** The safety review's main fix is a bay
 on the floor where the truck brings a pallet down for hands-on work
 ([section 1](../safety/README.md#1-what-318s-batch-and-the-facility-docs-already-settle)). With it, a rarely touched
 instrument can live on any level. But every visit is a truck ride: the pallet moves, and its piped services are
@@ -348,3 +381,116 @@ PR 321's list has 79 rows, from gram-scale discovery to production plants. Here 
 | **Utilities: chillers, vacuum pumps, N2 generator, gas cylinders and dewars** | e.g. Agilent G3292A chiller 368 × 702 × 576 mm, 85 kg, 2.9 kW; DS402 forepump 164 × 541 × 242 mm, 35 kg | They are the utilities | Pumps are sources: scroll pumps 4.5-7 mm/s at the inlet (search extracts) | Weekly to quarterly; cylinders swapped | No | Pumps and chillers by size; cylinders no | Floor, piped up to their users | This is what fixed shelving makes possible: services on the floor, hard-piped to fixed positions, with the vibration left on the slab. | [Agilent IDP-3](https://agilent.com/cs/library/datasheets/public/IDP-3_5991-7601EN_DataSheet_LR.pdf); [PR 318 icpms.md](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/icpms.md); [NIH 2013](https://orf.od.nih.gov/TechnicalResources/Documents/News%20to%20Use%20PDF%20Files/2013%20NTU/Facility%20Design%20Criteria%20for%20Electron%20Microscopes%20%20Part%20II%20%20ll%20April%202013%20News%20to%20Use%20508.pdf) |
 | **Bulk consumables and spares: filament, gloves, pallets of closed powder cans** | Boxes and drums | None | Not sensitive | As restocked | Yes, densely | Yes | High (levels 2-7) | What pallet racking is built for: rarely touched, brought down by the truck. | [safety review 3.1](../safety/README.md#31-combustible-aluminium-powder) |
 <!-- /table:others -->
+
+## 5. Where the fixed shelf is clearly better, and clearly worse
+
+**Clearly better on a fixed shelf:**
+1. **The CubXL corrosion set-up** (level 0). Its potentiodynamic and EIS runs take hours, and EIS "must be at a steady
+   state throughout" (Gamry). In PR #318 it shares tray A with the OT-2, so every OT-2 job moves a running cell.
+2. **Long, still work of any kind**: settling, crystallization, curing and setting, immersion and cavitation tests,
+   long electrochemistry (level 0 if open, any level if closed). ASTM C31 forbids moving setting cement until 8 h
+   after final set.
+3. **The SEM** (level 0, or the floor). Its turbo never rides a moving tray, and Hitachi wants neither casters nor
+   relocation by the user.
+4. **Balances** (level 0 on a sub-hertz platform, or the floor). After every move they must be re-levelled,
+   re-adjusted and re-warmed; Mettler asks for 24 h to acclimatize a microbalance.
+5. **Instruments that want plumbing.** The S2 PUMA gets piped helium in place of a cylinder swap every 120 h. The
+   PX500 gets water and a drain in place of weekly tank swaps. The MX400 gets LECO's facility water and drain. An
+   ICP-MS gets argon, exhaust and chilled water, with its acids kept in the floor hood.
+6. **Heat.** The NAT furnace's 2.8 kW goes to the room, not into a closed unit that needs Kardex's say-so.
+7. **Too tall or too deep for a tray, small enough for a level.** This covers the zwickiLine TN standing upright, the
+   Instron 68SC-2 in a taller bay, and the stencil printer facing front. The Form 4 and the Carvera open in place.
+
+**Clearly worse on a fixed shelf:**
+1. **Passive stores**: sample and powder jars, lots, consumables. The VLM sets each slot to its load in 25 mm steps
+   and brings every tray to a person at 833 mm. A 1.0 m level holding 150 mm of jars wastes most of its height, and
+   restocking anything above level 0 takes the truck.
+2. **Anything touched weekly that can't get a level-0 position.** On the VLM every tray comes to the person. On the
+   rack only level 0 is workable from the floor, and it is scarce: 6 bay levels a lab. By this table's best levels,
+   PR #318's hands-on trays want 5-8 of them (*ours*):
+   - level 0: A, C, F, G and M's CNC;
+   - level 0 unless they go to the floor: D, E and L;
+   - level 0 or 1: H and K's microscope.
+
+   Powder trays B and I go to the floor.
+3. **Vibration sources next to sensitive neighbours.** Printers, the CNC, tensile fractures and pumps all shake one
+   shared structure on a rack. In the VLM each sits on its own tray, and a stored tray read below the meter's floor
+   while another moved. On a rack, give sources bays of their own and keep metrology away from them.
+
+**Neither: the most sensitive metrology.** VC-C to VC-E tools (AFMs, white-light interferometers, stylus profilers)
+are no better on a rack than on a tray. The rack sways at 1-3.5 Hz, which is where air isolators amplify, and the
+tray moves. They go on the floor of a quiet room in both designs.
+
+## 6. A hybrid
+
+Put each instrument where its own limits are met:
+- **Shuttles for storage**, and for closed, short instruments that a person rarely touches and the arm serves at the
+  opening. The MiniFlex, with 5.5 mm to spare, is one. A Shuttle that carries only passive stores needs no docking
+  coupling and no UPS on each tray (*ours*), which drops several of the VLM-only safety items.
+- **Fixed positions at working height for what shouldn't move or needs plumbing:**
+  - the OT-2 and the CubXL, the SEM, the balance, the polisher, the mounting press, the furnace, the printers, and
+    the XRF with piped helium;
+  - one level is enough for today's lab;
+  - a second tier for closed, rarely touched instruments would top out about 2.9 m up (*ours*: level 1's deck at
+    1.87 m plus 1.0 m of goods). That is under the fire code's 12 ft line, though over the 6 ft the official may
+    apply to Group A plastics ([safety review 3.5](../safety/README.md#35-fire-protection-tall-open-racks-against-enclosed-vlms));
+  - the flat lab's mobile manipulators (PR #410) serve them, or a short gantry over one row.
+- **The floor, in rooms of their own:**
+  - a powder room: the doser and press, the Mastersizer, the SnowPods, sieving, the atomizer, any LPBF or DED;
+  - a quiet room: AFMs, the interferometer, the profiler, microbalances, the SEM at high magnification;
+  - the hood bay: the ICP-MS's acids and the corrosion baths;
+  - the heavy machines: the Instron 68FM-100, the wire EDM, the floor glovebox, the Aconity.
+
+This drops most of what made the fixed racks hard: the 45 ft building, the truck, the gantries, the high-piled
+storage question, the work at height and the second person on the floor.
+
+## 7. Does this change the PR's conclusions?
+
+The numbers stand. This changes what they mean.
+
+- **The campaign's gain comes from fixing the instruments, not from height.** The fixed layouts serve 99.9 % of
+  outside jobs in 2.3-2.5 h, against 93.8 % in 8.3 h for the VLM, because "pallets never move, so they no longer wait
+  for each other" ([campaign](../bench/campaign/README.md)). Benches did the same: 99.9 % in 2.4 h. The instruments
+  this table finds better fixed are better at any fixed position, high or low.
+- **The height pays mostly for storage, which the VLM does better.** The campaign uses 16 of a lab's 48 bay levels,
+  all on levels 0-2, and the hands-on instruments roughly fill level 0 (section 5). What suits levels 2-7 is storage
+  and closed, rarely touched instruments. A Shuttle packs those more densely and brings them to a person. Yet the
+  height is what needs the 45 ft building, the truck, the gantries (31-43 % of capital) and the safety staff time
+  ([price](../bench/price/README.md)).
+- **So the price and safety conclusions hold, and they suggest a fourth option:** the hybrid in section 6, built from
+  the PR's own pieces. It isn't priced or simulated here. The price model already has its lines: a Shuttle at $210k
+  mid, and PR #410's flat lab at $0.35M capital for today's 43 instruments.
+- **There is one mismatch inside the PR.** The campaign replay puts the doser (tray B) on level 0, the SnowPods
+  (tray I) on level 1 and the particle sizer (tray E) on level 2. The safety review puts open powder on the floor in
+  a room of its own. Under that rule, those stations leave the gantry's reach, and their samples have to reach the
+  floor by another robot or by a person. The replay doesn't model that. Re-running it was out of scope.
+
+## 8. What we couldn't find
+
+- **Motion.** No VLM maker publishes acceleration or jerk, and nobody says how much gentler Kardex's 10 % speed is.
+- **Vibration where it matters:**
+  - a pallet rack with a man-up truck, a gantry or busy neighbours on it;
+  - any modal figure for an 11.6 m selective rack;
+  - a stored VLM tray below 0.5 mm/s;
+  - whether level 0 meets VC-A.
+- **Instrument figures:**
+  - the CubXL's size and weight (Ursa publishes none);
+  - the PLX-Benchtop's and the iMicro's sizes (PR #318 scaled them from photos);
+  - the rePOWDER's size and weight;
+  - the AUG 3000's size and supply;
+  - LECO's own PX500 dimensions (only a reseller's);
+  - the NETZSCH LFA 467's size and power;
+  - the tray glovebox, which is PR #318's estimate.
+- **Vibration tolerance for most instruments.** Every "not published" in the table, among them the TM4000, the
+  MiniFlex, the S2 PUMA, the VHX, the HM-220, the zwickiLine, the Mastersizer, the iMicro and the PLX. Whether the
+  TM4000's running turbo tolerates the lift's accelerations is still "a question for Hitachi" (PR #318).
+- **Left out on purpose.** Bruker's DektakXT and KLA's D-series site specs, whose copies are marked confidential.
+- **Not researched.** PR 321's rows E007-E009, E021, E034, E055, E060, E061, E065, E072, E074 and E079 (section 4.3).
+
+**Noticed in passing: level 7 may be out of the truck's reach.** Crown lists a lift height of 402 in (10,210 mm)
+for the SP 1510 with the 171 in mast the concept uses
+([spec sheet](https://www.crown.com/content/dam/crown/pdfs/en-us/specifications/SP-1500-Spec-Sheet-EN-US.pdf)).
+Level 7's beams are at 10.13 m ([`geom.py`](../geom.py): 0.33 m plus seven 1.40 m pitches), so the fork tops rise
+only 80 mm above them (*ours*). A pallet hangs below its fork tops, and Interlake asks 4-6 in of loading clearance.
+Whether a pallet can be set on level 7 is a question for Crown. The PR uses the 408 in operator stand height, which
+is a different figure.

@@ -24,6 +24,13 @@ reuses PR #318's real models.
 | Price and installation | [`bench/price/README.md`](bench/price/README.md) | Ten years, mid: VLM lab $2.89M, A $3.83M, B $3.47M. At four labs, eight Shuttles $11.57M against $11.62M (B3) to $14.12M (A2), before $100-130k a year of safety staff time for each fixed lab. Installation scores 23-27 of 27 against 13 for the VLM: about 45 ft to the roof steel, sealed seismic calcs, a high-piled storage permit and a superflat floor. |
 | Two simulated years | [`bench/campaign/README.md`](bench/campaign/README.md) | Round 5's two-year campaigns replayed through PR #410's queue model with the fixed layouts added, at 60 % outside load. With the twin's timing, transport doesn't bind in any fixed layout: A, B and A3 serve 99.9 % of outside jobs in 2.3-2.5 h, like flat benches (2.4 h), against 93.8 % in 8.3 h for the VLM, where instruments sharing a tray wait for each other. B3's one portal for two labs is 79 % busy (99.7 %, 4.0 h). With PR 332's attended time the gantries bind: A serves 95 %, B and A3 72 %, B3 48 %, against 60-61 % for VLM and flat with two units. A technician goes above 4 ft about 25 h a year per lab with today's instruments on the low levels, and about 590 h with every level carrying upkeep. Four of round 5's 16 logs per layout (B3: one pair), since the CPU was shared with the render. |
 
+**Which equipment could go on fixed shelves** ([`equipment/README.md`](equipment/README.md), 2026-12-05): instruments
+judged on vibration, size and weight, utilities, access and hazards, against a Shuttle tray and a pallet position. A
+fixed shelf is clearly better for long, still runs, balances, the SEM and plumbed or hot instruments, and clearly
+worse for passive stores. Open powder, heavy machines and the most sensitive metrology belong on the floor in either
+design. The campaign's gain comes from fixing the instruments, not from height, which suggests an unpriced hybrid:
+Shuttles for storage and fixed positions at working height.
+
 The second film reuses this folder's scenes, with PR #318's models drawn in place of the boxes
 ([`real_assets.py`](real_assets.py)): the Opentrons OT-2 (its STEP model), Bambu Lab A1 mini and H2D, the CubXL,
 the A&D HR-202i balance, the UR12e with a Robotiq 2F-85, MakeHuman people and the Kardex Shuttle XP 500.
@@ -73,6 +80,7 @@ to face either side. Floor depth runs from the back of the back row to the front
 | [`narration2.json`](narration2.json) | The second film's narration, by segment. |
 | [`make2.py`](make2.py) | The second film's edit list: renders, joins, narrates (`check` lists every line's place), mixes and muxes. |
 | [`safety/`](safety), [`bench/price/`](bench/price), [`bench/campaign/`](bench/campaign) | The safety review and the two benchmarks, each with its own README. |
+| [`equipment/`](equipment) | Which equipment could go on fixed shelves: [`equipment.tsv`](equipment/equipment.tsv) (61 rows, with sources), the README's tables and findings, `render_table.py` and `vlm_vibration.py`. |
 
 ## Rebuilding
 
