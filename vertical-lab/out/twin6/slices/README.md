@@ -8,6 +8,7 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
+| `tier1b.json` | tier 1b's plan: the same 192 runs with Sterling's Dec 4 notes (round 6b, all five switches, ids `r6b_...`; tier 1's own rows are now the experiment `arms_pre`), made on twin tree `560e1ff` (commit `6ca6923`; notes, section 12) |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |
@@ -16,7 +17,8 @@ file here, made by `python -m twin.bench6 plan`.
 
 1. **Install the workflow** (once): `git mv vertical-lab/ci/twin-slices.yml .github/workflows/twin-slices.yml`.
 2. **Wave 1**: Actions -> *twin round 6 slices* -> *Run workflow*, with the branch (`claude/twin-round6`), the plan
-   (`out/twin6/slices/tier1.json`) and `resume_run_id` empty. Every job of the plan gets a runner (or at most
+   (`out/twin6/slices/tier1.json`; for tier 1b, `out/twin6/slices/tier1b.json`, whose rows go to
+   `out/twin6/runs/arms.slice-tier1b-<k>.jsonl`) and `resume_run_id` empty. Every job of the plan gets a runner (or at most
    `max_parallel` at once).
 3. **When it ends**, its last job has committed the rows to the branch (`out/twin6/runs/arms.slice-tier1-<k>.jsonl`,
    one file per job, the same file in every wave) with the event logs, each job's GP check and manifest, and

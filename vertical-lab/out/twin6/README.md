@@ -4,8 +4,9 @@ Round 6 of the digital twin (`vertical-lab/twin/round6.py`, `bench6.py`), stacke
 is simulated. The write-up is [`../../notes/twin_round6.md`](../../notes/twin_round6.md).
 
 **Round 6b (Sterling's Dec 4 notes, PR 427, 2026-12-05; notes section 12).** `twin/round6b.py` adds failures with a
-redo-or-stop routine, a literature search before each campaign's first experiment, EBSD as its own 70° set-up, and
-noise where it was missing, each a switch of `opts['dec4']`. The grid now runs with all four on (run ids `r6b_...`).
+redo-or-stop routine, a literature search before each campaign's first experiment, EBSD as its own 70° set-up, noise
+where it was missing, and a limit on how far ahead a lab books (tier 1's queues ran decades past the two years: notes,
+section 12.5), each a switch of `opts['dec4']`. The grid now runs with all five on (run ids `r6b_...`).
 Tier 1's 192 rows, made before the notes, are the experiment `arms_pre` (ids `r6_...`, files
 `runs/arms_pre.slice-tier1-*.jsonl`, renamed from `arms.slice-tier1-*`; same rows, same configs); `arms` is now
 tier 1b, the same runs with the notes.
@@ -15,7 +16,7 @@ tier 1b, the same runs with the notes.
 | `market/` | the used-equipment market survey (issue 424, PR 429, merged): `listings.csv`, the per-station `summary.csv` the engine reads (every row records its sha256, `r6.used.file_sha256`), its README. What it changes in the build-out: `checks/used_market.md` |
 | `runs/` | one JSON line per run, per experiment (`<experiment>.jsonl.xz`; a slice's own `<experiment>.slice-<k>.jsonl` until it is folded in). Tier 1's rows are `arms_pre.slice-tier1-*.jsonl` |
 | `events/` | each run's event log (`<run id>.json.xz`) |
-| `checks/` | the GP determinism check's reference (`gpcheck.json`) and its late runs' checkpoints (`late/`), what was measured to find the pin (`pin_search/`), the timing runs and BOFN's scale pilot (`timing6.*`), the batched engine's re-timing and A/B (`timing6b*`, `batch.md`), the three-day run of every group and the timings the grid plans with (`smoke.json`), each sensitivity's code path (`paths.*`), the used market in the build-out (`used_market.*`), copper's idle check (`copper_idle.*`). Round 6b: the GP check's reference for runs with the Dec 4 notes (`gpcheck_dec4.json`), the noise audit (`noise6.*`), why each lab stops, waits or keeps spending (`why6.*`, from tier 1's rows), and the Dec 4 pilot (`dec4_pilot/`; the time factor the plan uses, `dec4_pilot.json`) |
+| `checks/` | the GP determinism check's reference (`gpcheck.json`) and its late runs' checkpoints (`late/`), what was measured to find the pin (`pin_search/`), the timing runs and BOFN's scale pilot (`timing6.*`), the batched engine's re-timing and A/B (`timing6b*`, `batch.md`), the three-day run of every group and the timings the grid plans with (`smoke.json`), each sensitivity's code path (`paths.*`), the used market in the build-out (`used_market.*`), copper's idle check (`copper_idle.*`). Round 6b: the GP check's reference for runs with the Dec 4 notes (`gpcheck_dec4.json`) and both checks on round 6b's tree (`gpcheck_check_6ca6923.json`, `gpcheck_resume_6ca6923.json`), the noise audit (`noise6.*`), why each lab stops, waits or keeps spending (`why6.*`, from tier 1's rows), and the Dec 4 pilot (`dec4_pilot/`; the time factor the plan uses, `dec4_pilot.json`) |
 | `slices/` | the workflow's plans (`tier1.json`), what each wave's jobs left (`<plan>/`), the workflow test (`workflow_test/`): [`slices/README.md`](slices/README.md); and a hand-run slice's run list (`slice-<k>.txt`) and GP check (`gpcheck-slice-<k>.json`) |
 | `left.md` | runs done and left, seconds per run and core-hours, made by `python -m twin.bench6 status` |
 
@@ -35,7 +36,7 @@ which the commands set themselves) and the hash seed.
 ```bash
 set -e
 cd vertical-lab
-test "$(git rev-parse HEAD:vertical-lab/twin)" = e3d828cf5b4fd49d09f06172ce20ae16321c97fb   # the engine the grid is
+test "$(git rev-parse HEAD:vertical-lab/twin)" = 560e1ff9f2d8fe2cdbe138afd10b2fea6a1cf049   # the engine the grid is
                                                           # planned and checked with (stop if it isn't)
 export PIP_TIMEOUT=600 PIP_RETRIES=2
 pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 && pip install -r out/twin6/requirements.txt
@@ -58,12 +59,16 @@ carried on is the same run: the GP check's three runs stopped half way in one fr
 and compared with the reference in row, event log and GP state. A slice's jobs can run on different CPUs, as long as
 each passes the GP check. Set H to the job's limit less set-up, the GP check and a margin: 5.2 for a 6-hour job.
 
-The `twin/` tree above (`e3d828c`, commit `e173728`) is the batched engine (64-point GP calls, PR 427: notes,
-section 11). Its GP check reference (`checks/gpcheck.json`) was made at `3136810` on an AMD EPYC 7763 and includes two
-late runs, from the committed day-300 checkpoints in `checks/late/`, which reach the network's valuation (the three
-short runs end before it); the check on the tree above gives exit 0 (`checks/gpcheck_check_e173728.json`), and so does
-the checkpoint-resume check (`checks/gpcheck_resume.json`). The grid's engine before the batching was `701dea1`
-(`gpcheck_check_74254fe.json`; that reference is kept as `gpcheck_ref_568ab5f_9v45.json`). Change anything in `twin/`
+The `twin/` tree above (`560e1ff`, commit `6ca6923`) is round 6b: tier 1's batched engine (`e3d828c`, commit
+`e173728`: 64-point GP calls, PR 427, notes section 11) with Sterling's Dec 4 notes behind `opts['dec4']` (notes,
+section 12). The GP check compares two references. With the notes off the engine must compute exactly what tier 1's
+did: `checks/gpcheck.json`, made at `3136810` on an AMD EPYC 7763, with two late runs from the committed day-300
+checkpoints in `checks/late/`, which reach the network's valuation (the three short runs end before it). With them on:
+`checks/gpcheck_dec4.json`, the same three runs 70 days longer, made on the engine committed as `4b502cb` (it
+records `e25fdb7` and uncommitted changes). On the tree above the check gives exit 0 (`checks/gpcheck_check_6ca6923.json`), and so does
+the checkpoint-resume check (`checks/gpcheck_resume_6ca6923.json`). Tier 1 ran on `e3d828c` (its checks:
+`checks/gpcheck_check_e173728.json`, `checks/gpcheck_resume.json`). The grid's engine before the batching was
+`701dea1` (`gpcheck_check_74254fe.json`; that reference is kept as `gpcheck_ref_568ab5f_9v45.json`). Change anything in `twin/`
 and the checks, the timings, the plan and this hash all have to be made again.
 
 **How long a slice takes.** A run of the automated lab with BOFN or pKGFN costs 3-6 CPU-hours on an EPYC 9V45 and
