@@ -846,7 +846,10 @@ def clip():
     hood_cam = tour.close_cam((-600.0, -300.0, 1150.0), 3300.0, (0.70, -1.45, 0.80))
     mir_cam = tour.close_cam((-100.0, -650.0, 1000.0), 3600.0, (0.45, -1.45, 0.75))
     deck_cam = tour.close_cam((-740.0, -90.0, 1110.0), 1300.0, (0.20, -1.25, 1.10))
-    block_cam = tour.close_cam((HX0 + POST + 300, 40.0, WS + 200), 2300.0, (0.40, -1.5, 0.85))
+    # on the floor, from further along the hood's front: the ICP-MS hood's shower stands at the hood's north end, and
+    # from round 15's angle its sign filled the frame's left quarter
+    block_cam = tour.close_cam((HX0 + POST + 300, 40.0, WS + 200), 2300.0,
+                               (1.2, -1.5, 0.9) if on_floor else (0.40, -1.5, 0.85))
     sps_cam = tour.close_cam((SPS_X + 150.0, BYF + 150.0, 1200.0), 2300.0, (0.70, -1.45, 0.80))
     labels = list(inst.labels)
     n = 8
