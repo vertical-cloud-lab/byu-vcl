@@ -277,3 +277,19 @@ def test_queue_probe_books_and_draws_nothing(run_on):
         assert R6B._joint_start(F, k, tw.h, 1.0, "onr_cu") >= F.res[k].find(tw.h, 1.0, "onr_cu")[0] - 1e-9
     assert [g.bit_generator.state for g in gens] == st0
     assert {k: len(r.jobs) for k, r in F.res.items()} == jobs0
+
+
+def test_late_runs_are_tier1s():
+    """The GP check's two late runs carry on tier 1's day-300 checkpoints, whose run ids (``r6_...``) are the
+    experiment ``arms_pre`` since round 6b; looking them up in ``arms`` (now ``r6b_...``) failed the check."""
+    from twin import ckpt6
+    from twin import gpcheck6 as G
+    for _, fname, day in G.LATE:
+        st = ckpt6.load(G.LATE_DIR / fname)
+        rid = st["run_id"]
+        assert fname.startswith(rid) and rid.startswith("r6_")
+        cfg = G.late_cfg(B6, rid)
+        assert B6.run_id(cfg) == rid and not R6B.d4_of(cfg.get("opts"))
+        assert cfg in B6.EXPERIMENTS["arms_pre"]
+    with pytest.raises(KeyError):
+        G.late_cfg(B6, "r6_no_such_run")

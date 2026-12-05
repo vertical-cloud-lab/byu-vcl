@@ -336,6 +336,16 @@ def net_state(tw) -> dict:
     return st
 
 
+def late_cfg(B, rid: str) -> dict:
+    """The config of a late run's checkpoint: tier 1's arms, which are the experiment ``arms_pre`` since round 6b
+    (``arms`` is tier 1b, the same runs with the Dec 4 notes, ids ``r6b_...``)."""
+    for name in ("arms_pre", "arms"):
+        for c in B.EXPERIMENTS.get(name, ()):
+            if B.run_id(c) == rid:
+                return c
+    raise KeyError(f"no experiment has the late run {rid}")
+
+
 def late_run(name: str, split=None, stop=False) -> dict:
     """One late run in this (pinned, fresh) interpreter: the committed checkpoint carried on ``LATE_DAYS`` days. With
     ``split`` (a path) and ``stop``, the run stops half way through its window and is saved there instead; with
@@ -354,7 +364,7 @@ def late_run(name: str, split=None, stop=False) -> dict:
     st = ckpt6.load(src)
     rid, days = st["run_id"], st["days"]
     os.environ["TWIN6_DAYS"] = str(days)
-    cfg = next(c for c in B.EXPERIMENTS["arms"] if B.run_id(c) == rid)
+    cfg = late_cfg(B, rid)
     del st
     n = dict(calls=0, over=0)
     orig = GP.Node._predict
