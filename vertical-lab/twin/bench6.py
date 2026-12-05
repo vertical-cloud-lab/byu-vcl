@@ -129,7 +129,7 @@ def _supply(v):
 # ``generous`` (the lean rule leaves the grid), its horizon five years (``DAYS6C``: no stopping rule, read at two, three
 # and five), and the decade run ten (``DECADE``). Round 6c draws every run's market and breakdowns over ten years, so
 # that a seed's 2-, 3-, 5- and 10-year runs are one run stopped at different days. ``pre0=60`` (decision 6, a
-# sensitivity) orders the plates and hBN nozzles 60 days before t = 0; run ids end ``_pre60``.
+# sensitivity) orders the atomizer's plates and hBN nozzles 60 days before t = 0; run ids end ``_pre60``.
 R6C_KEYS = ("used", "hetero", "stock")  # twin.round6c.R6C (a test holds them equal)
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
@@ -161,7 +161,8 @@ def _r6c(v):
 
 
 def _pre0(v):
-    """``opts['pre0']``: ``dict(days=d)`` (the plates and nozzles ordered ``d`` days before t = 0), or None."""
+    """``opts['pre0']``: ``dict(days=d)`` (the atomizer's plates and hBN nozzles ordered ``d`` days before t = 0), or
+    None."""
     if v is None or v is False:
         return None
     if isinstance(v, dict):
@@ -236,7 +237,7 @@ EXPERIMENTS = {
     "decade_bofn3": _arms6c(_DS, _V6, ("bofn3",), days=DECADE),
     # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
     # same draws: round 6c's runs are prefix-identical)
-    # decision 6: the plates and hBN nozzles ordered 60 days before t = 0
+    # decision 6: the atomizer's plates and hBN nozzles ordered 60 days before t = 0
     "pre60": _arms6c(_S, days=SENS_DAYS, pre0=60),
     # comparison 2: round 4's three plans (parallel is "arms")
     "plans": [_cfg("vertical", pl, p, "generous", s, days=SENS_DAYS, r6c=True)

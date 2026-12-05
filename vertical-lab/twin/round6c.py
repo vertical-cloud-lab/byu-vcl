@@ -25,15 +25,16 @@ change the grid (twin/bench6.py); one is a sensitivity:
    reorder point that covers the 99th percentile of its lead (the purchasing office's delays and a failed first
    channel included) at 1.5 times the most any tier 1 run used in a month, capped at what the atomizer and the DED
    can consume at full rate (``GEN``, ``STOCK_PEAK``); the opening stock is on the shelf at t = 0. The lean rule, which
-   orders each charge's metal when the charge needs it, waits by construction and leaves the grid. Plates, nozzles,
-   crucibles and argon keep round 5's reorder rule (decision 6 is about them).
+   orders each charge's metal when the charge needs it, waits by construction and leaves the grid. The atomizer's
+   plates and hBN nozzles, the crucibles and argon keep round 5's reorder rule (decision 6 is about the first two).
 
 ``T3`` stays (decision 4). **No stopping rule** (decision 5): each lab runs to the end of its horizon, five years for
 the grid and ten for the decade run (twin/bench6.py ``DAYS6C``, ``DECADE``). So that a run's first two years are the
 same whatever its length, every round 6c run draws its market and its breakdowns as if it ran ten years
 (``DRAW_DAYS``): a 2-, 3-, 5- or 10-year run of one seed is the same run, stopped at different days, and the grid's
 2- and 3-year readouts (``readouts``) are exactly what shorter runs would give. **Buying before day 0** (decision 6,
-not decided): ``opts['pre0'] = dict(days=60)`` orders the plates and hBN nozzles 60 days before t = 0, a sensitivity.
+a sensitivity only): ``opts['pre0'] = dict(days=60)`` orders the atomizer's plates and the hBN nozzles 60 days before
+t = 0.
 
 Everything is simulated.
 """
@@ -59,7 +60,7 @@ HERE = Path(__file__).resolve().parent
 MARKET6C = HERE.parent / "out" / "twin6" / "market6c"
 MARKET6C_CSV = MARKET6C / "summary.csv"
 
-NOTES6C = dict(t="2026-12-05", pr=427, by="sgbaird", comment=7445735275,
+NOTES6C = dict(t="2026-12-05", pr=427, by="sgbaird", comment=7445722713,
                text="Round 6: my answers to your six decisions: 1. used equipment by a trade-off (cheaper and sooner, "
                     "the same price and much sooner, or much cheaper at about the same date), sooner judged by what it "
                     "does to the campaign, each item discounted by the chance it works, every kind of seller, picking "
@@ -447,8 +448,8 @@ HETERO = {
                  what="part-to-part scatter (round 6b's lognormal factors on porosity, cracks, grain, strength, "
                       "corrosion) times 1 + gain x e^power, e the build's or deposit's distance toward the nearest "
                       "limit of its process window (0 at the centre, 1 at a bound, on the variable's own scale: log "
-                      "where the space is log): double the scatter at a limit, 1.4 times at 90 % of the way, about the "
-                      "same inside the middle half",
+                      "where the space is log): double the scatter at a limit, 1.4 times at 80 % of the way and 1.7 at "
+                      "90 %, about the same inside the middle half",
                  source="direction: porosity and its spread rise toward the window's edges, lack of fusion at low "
                         "energy density and keyholing at high (LPBF process maps; DED likewise); the size (twice at a "
                         "limit) is assumed"),
@@ -625,7 +626,8 @@ class Facility6c(R6B.Facility6b):
 
 # ------------------------------------------------------------------------------------------------- campaign
 class Campaign6c(R6B.Campaign6b):
-    """Round 6b's campaign with heteroscedastic noise, the generous metal stock and the plates bought early."""
+    """Round 6b's campaign with heteroscedastic noise, the generous metal stock, and the atomizer's plates and hBN
+    nozzles bought early."""
 
     def __init__(self, spec, policy, market, facility, horizon_h, lab="vertical"):
         self.r6c = getattr(facility, "r6c", {})
