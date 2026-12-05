@@ -239,6 +239,11 @@ EXPERIMENTS = {
     # same draws: round 6c's runs are prefix-identical)
     # decision 6: the atomizer's plates and hBN nozzles ordered 60 days before t = 0
     "pre60": _arms6c(_S, days=SENS_DAYS, pre0=60),
+    # decision 3's cost: the same arms with round 5's reorder rule for metal (every other round 6c switch on): the
+    # extra stock's cost and what it buys, paired by seed with the grid's two-year readout; stocking as its own effect
+    # (standard 3) within round 6c
+    "nostock": [_cfg(lab, plan, p, "reorder", s, days=SENS_DAYS, r6c="no-stock")
+                for s in _S for p in POLICIES for lab, plan, _ in ARMS6C],
     # comparison 2: round 4's three plans (parallel is "arms")
     "plans": [_cfg("vertical", pl, p, "generous", s, days=SENS_DAYS, r6c=True)
               for s in _S for p in POLICIES for pl in ("wait", "external")],
@@ -257,8 +262,9 @@ EXPERIMENTS = {
     f"hpc{HPC_SCALES[-1]}": _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=HPC_SCALES[-1])),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
-TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "pre60": 2, "noused": 3, "crucibles_late": 3, "atom": 4,
-         "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7, "decade_bofn3": 7}
+TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "pre60": 2, "nostock": 2, "noused": 3, "crucibles_late": 3,
+         "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
+         "decade_bofn3": 7}
 
 
 def run_id(cfg):

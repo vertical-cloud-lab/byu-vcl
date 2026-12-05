@@ -63,6 +63,13 @@ def test_grid():
         if n not in ("arms_pre", "arms") and not n.startswith("decade"):
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
     assert all(c["opts"]["pre0"] == dict(days=60.0) for c in E["pre60"])
+    # decision 3's cost: the grid's arms with the reorder rule for metal, paired by seed with its two-year readout
+    ns = E["nostock"]
+    assert len(ns) == 2 * 3 * B6.N_SEEDS and all(c["stock"] == "reorder" and c["opts"]["r6c"] == dict(stock=False)
+                                                  for c in ns)
+    want = {(c["lab"], c["policy"], c["seed"]) for c in arms}
+    assert {(c["lab"], c["policy"], c["seed"]) for c in ns} == want
+    assert all(B6.run_id(c).endswith("_no6c-stock_d730") for c in ns)
     assert len(B6.by_id()) == sum(len(v) for v in E.values())
     # every group has a time, and the five-year arms are priced past two years
     tm = B6.timings()
