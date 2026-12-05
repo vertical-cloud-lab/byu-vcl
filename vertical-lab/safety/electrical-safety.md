@@ -147,7 +147,7 @@ What follows for this lab:
 |---|---|---|---|
 | The chargers' junction box (x -900, south row) | the fume hood's shower | 1.45 m | required if the shower counts as a wet location or a shower stall (210.8(B)); recommended either way |
 | The fume hood's junction box (x 900) | the same shower | 0.69 m | the same |
-| The ICP-MS station's receptacles | its own shower | under 1 m (the station's spot is `icpms.md`'s suggestion) | the same; they go in with the station (`safety_other.ICPMS_ON_FLOOR`) |
+| The ICP-MS station's receptacles | its own shower | about 1 m (round 21 V2: the station against the east wall, `icpms.FLOOR`; the shower at its hood's north end) | the same; they go in with the station (`safety_other.ICPMS_ON_FLOOR`, `True` since round 21 V2) |
 | A new box for the plant in the gap between the Shuttles: the ThermoFlex 900 chiller, the compressor (condensate) and the N₂ generator | the chiller | 0.44 m | recommended. Today the plant has no receptacle drawn |
 | The wire EDM's junction box (x 6600) | its deionised water: the box hangs over the machine's front, where the work tank is (ours) | about 1-2 m (ours) | recommended. The EDM's own 200 V three-phase supply takes no GFCI: its drives' leakage would trip one, so it relies on bonding and its maker's protection |
 | Tray F's distribution box: the LECO PX500A2 polisher (230 V across L1-L2) and the quench lift (120 V) | the polisher's water, the 7.5 L quench tank | on the tray | recommended: a 2-pole and a 1-pole GFCI branch breaker in the tray's box ([`voltage.md`](../notes/voltage.md) already asks for branch breakers there) |
