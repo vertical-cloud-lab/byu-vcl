@@ -733,7 +733,10 @@ It also found four smaller asymmetries, which remain:
    python -m twin.worth_it holds /tmp/r5     # the decision holds (add the _dec-slow and _dec-none logs to compare)
    ```
 
-2. Ask Kardex the six questions in [`services.md`](services.md), and for a service quote.
+2. Ask Kardex the six questions in [`services.md`](services.md), and for a service quote. Ask too where on a side
+   the swinging service panel sits and how much floor it needs (the safety batch's
+   [Kardex question 2](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/README.md#for-kardex);
+   section 5).
 3. Time a MiR250 + UR12e docking, calibrating and loading at one instrument, and a Shuttle tray change with a
    coupling. These replace the biggest stand-ins.
 4. Put a balance, and if possible the microscope or XRD, on a Kardex tray at Johnstone (as the AC did), with an
