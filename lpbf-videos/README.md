@@ -54,6 +54,26 @@ stay out of the repo (`.gitignore`).
   builds the model without its two logo debosses.
 - PR 441's labels are HTML over its canvas, so `export_cb154.mjs` never sees them.
 
+## Stage-1 previews at 1080p30 (2026-12-05)
+
+Rendered from this branch at 1920×1080 and 30 frames/s, checked with `check_text.py` and uploaded unlisted. OCR found no
+text, apart from one false hit in 4a: "GNX" at 5 s, which is arm 2's wrist (its black joint bands), checked by eye. The collision counts come from the audits in [Collision audits of all four
+videos](#collision-audits-of-all-four-videos-2026-12-05). Contact sheets show twelve evenly spaced frames.
+
+| Video | Length | Collisions (audit) | Preview |
+| --- | --- | --- | --- |
+| 1, machining and assembly | 121.3 s | 153 of 3712 frames, all in DAL PR 266's own build animation (below) | [fDnfb-WJl4A](https://www.youtube.com/watch?v=fDnfb-WJl4A) |
+| 2, the printer installed in CB154 | 118.4 s | 0 of 3099 | [pWMJBOHxw8w](https://www.youtube.com/watch?v=pWMJBOHxw8w) |
+| 3, the two arms arrive | 98.0 s | 0 of 2941 | [I0uVFJBE2yI](https://www.youtube.com/watch?v=I0uVFJBE2yI) |
+| 4a, the powder made | 443.6 s | 0 of 12,285 | [EFTFO29aHCs](https://www.youtube.com/watch?v=EFTFO29aHCs) |
+| 4b, the print and the turnaround | __L4B__ | __C4B__ | __Y4B__ |
+
+![Video 1](previews/video1_build_contact.jpg)
+![Video 2](previews/video2_install_contact.jpg)
+![Video 3](previews/video3_robots_contact.jpg)
+![Video 4a](previews/video4a_powder_contact.jpg)
+![Video 4b](previews/video4b_print_contact.jpg)
+
 ## Stage 2
 
 `lpbfvid/record.py` records a scene (every mesh once, then per-frame transforms and the camera) while a video renders
@@ -73,6 +93,58 @@ dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/l
 Movie Render Queue). That README lists the uploads, what had to be fixed on first contact with the engine, the
 measured times and credits, and how to run it again. The labelled cut of video 1 is PR 449's overlay
 (`labels/overlay.py draw`) over the Unreal render.
+
+### The next GPU render: commands and time (2026-12-05 bundles)
+
+The renders above are stage 1. All eleven scenes have been recorded again from this branch, then cooked, checked
+(`check.py`: all checks passed) and packed to the dataset's `unreal/` folder, so the GPU step only builds, renders and
+encodes. They replace the 2026-12-01 bundles of the same names. What to send the rented computer, one step at a time
+([`unreal/box/AGENT.md`](unreal/box/AGENT.md); `W` is `/workspace`, `B` is `W/lpbf/byu-vcl/lpbf-videos/unreal/box`):
+
+```bash
+# 1. set up, at this branch's last commit: REF is its full hash
+curl -fsSL https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/REF/lpbf-videos/unreal/box/setup.sh | bash -s -- REF
+# 2. the engine (prints its version if /workspace still has it; otherwise AGENT.md step 2)
+bash B/engine.sh
+# 3. the bundles
+bash B/fetch.sh \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_intro.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_kit.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_chamber.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_parts.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_module.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_process.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video1_tray.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video2_install.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video3_robots.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video4a_powder.tar.zst \
+  https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal/video4b_print.tar.zst
+# 4. two lanes side by side, about equal in time (lane a has nine builds, lane b two): video 1's seven chapters, joined, then 4b and video 3 queued
+#    behind them in the same lane; 4a and video 2 in lane b
+LOOK=/workspace/lpbf/byu-vcl/lpbf-videos/unreal/look.json
+bash B/chain.sh --matkeys --look $LOOK --join1 video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
+bash B/chain.sh --matkeys --look $LOOK video4b_print video3_robots
+bash B/chain.sh --lane b --matkeys --look $LOOK video4a_powder video2_install
+```
+
+**Expected GPU time** (an RTX PRO 6000, from the 2026-12-01 measurements in [`unreal/README.md`](unreal/README.md)):
+
+| Lane | Scenes | Frames | Rendering at 0.2–0.33 s a frame side by side | Builds and renderer starts |
+| --- | --- | --- | --- | --- |
+| a | video 1 (seven chapters, joined), 4b, video 3 | 13,094 | 44–72 min | 9 × (75–140 s + 50 s): 19–29 min |
+| b | 4a, video 2 | 16,859 | 56–93 min | 2 × (75–140 s + 50 s): 4–6 min |
+
+So **about 1 h to 1 h 40 min** for both lanes, which finish within a few minutes of each other, plus about 6 minutes for the first editor start on a cold shader cache.
+Add about 25 minutes if `/workspace` no longer holds the engine (8 minutes for the download, 16 for the unpack). On
+2026-12-01 the eleven scenes (19,544 frames then, 29,953 now) rendered in 75 minutes, which scales to about 1 h 55 min, the top of that range.
+
+Then download the videos from the results server, run `../check_text.py` on each, draw video 1's labels
+(`../labels/overlay.py draw`), upload, and ask the agent to stop the computer.
+
+**The fill light's keys need a second look.** `look.json` keys the chamber's fill light frame by frame for
+`video2_install` and `video4b_print`, from their 2026-12-01 renders. Both have since changed length and cameras, so
+the keys no longer line up with their dark shots. After the first render, run `python unreal/fill_keys.py` on those
+two videos, replace their keys in `look.json`, and render the dark shots again with `chain.sh --range A:B`.
 
 ## Where the printer stands (corrected 2026-11-30)
 
@@ -183,19 +255,29 @@ own section below.
   (model frame (−150, −820, 2000) mm), so the crucible and the four cups stay in view and the arm stays on the right
   of the frame.
 
-What the audit found in video 4a, by part (frames with any collision, at 30 frames/s):
+What the audit found in video 4a, by part (frames with any collision, at 30 frames/s; `ARM_AUDIT=1` with
+`V4A_FROM`/`V4A_STOP`, 2026-12-05):
 
 | Beats | Frames | With collisions |
 | --- | --- | --- |
-| 1–3: in, and the charge | 5990 | 1 |
+| 1–3: in, and the charge (the clean container riding along in its cradle) | 5990 | 0 |
 | 4–6: to the furnace, the furnace, the melt | 4370 | 0 |
-| 7: the container, out, onto the printer's bench | 1213 | 0 |
+| 7: the valve shut, the container off, a clean one on, out to the printer's bench | 1925 | 0 |
 
-The one frame left in beats 1–3 is the bore wand, held, touching the press's shuttle by 0.3 mm during a planned
-joint move (33 ms). The first video 4a had 211 of 1284 frames with collisions. The movers pass found nothing in any
-part.
+The 1080p render ran the same audit over the whole video alongside: 0 of 12,285 frames, arms and movers. The audit checks every frame in which something can move; a still hold repeats the frame before it, so the video has 13,308 frames. The bore wand's 0.3 mm graze of
+the press's shuttle in beats 1–3 is no longer found. Two things came back on 2026-12-05 and were fixed:
 
-![Video 4a, a draft at 640x360 and 10 frames/s: twelve frames from 3 s to 432 s](previews/video4a_v2_contact.jpg)
+- **Beat 7's new moves.** These were 48 frames at first. The shut lever hangs 68 mm lower, so the lift now raises
+  768 mm instead of 700. The second cradle now stands on the arm's mounting plate. The clean container is turned in
+  its cradle and taken from the other side, clear of the full container's lever. At the hand-off, the arm backs off along
+  the tool's own axis.
+- **Beats 4–6: 25 frames.** The arm came back to the safety pin and to the lid's knob on a different joint branch
+  than it took them by, with its forearm in the top camera unit's arm. It now reuses the branch the pin was taken out
+  by, and the joints open_lid left the knob with (`lpbfvid/furnace.py`).
+
+The first video 4a had 211 of 1284 frames with collisions. The movers pass found nothing in any part.
+
+The 1080p render's contact sheet is in [Stage-1 previews](#stage-1-previews-at-1080p30-2026-12-05).
 
 ### Video 4b
 
@@ -247,7 +329,7 @@ What is left, frame by frame (frames of video 4b at 30 frames/s, in [`audits/vid
   and no IK branch reaches a fin there from −x without folding the wrist onto the cabinet. The fix needs a choice:
   move the jar seats out to the cabinet's far end (with the storage block off arm 2), or redesign the seats so the
   jars are taken from above.
-- **The jars' fin at the printer: 15 frames.** Taking the used jar out: 5483, 5516–5517. Putting the clean one in:
+- **The jars' fin at the printer: 16 frames.** Taking the used jar out: 5483, 5516–5517. Putting the clean one in:
   5731, 5754–5755, 5779–5782, 5786–5791. The left finger goes 3–12 mm into the laser guard's panels, its sliding
   door and an optics bridge post, and once the clean jar goes 1.5 mm into the guard frame. The fin sits close under
   the guard. DAL PR 266's printer side (with the widened trough) will settle where the jar and its fin go.
@@ -328,7 +410,7 @@ without drawing. The reports are in [`audits/`](audits/).
 | 1 | 3712 | no arms | 153, all in DAL PR 266's own build animation (below) | the new check itself, `lpbfvid/audit_record.py` |
 | 2 | 3099 | 0 | 0 | below |
 | 3 | 2941 | 0 | 0 | below |
-| 4a | see [Video 4](#video-4-reworked-after-the-review-on-pr-488-2026-12-03) | | | |
+| 4a | 12,285 | 0 | 0 | the valve and the clean container, the pin and the lid's knob reached by their own branches; see [Video 4](#video-4-reworked-after-the-review-on-pr-488-2026-12-03) |
 | 4b | 6441 | 149 | 0 | the reservoir's way back, the rim wiper, the door's handle; what is left is listed in [Video 4b](#video-4b) |
 
 **Video 1** draws on DAL PR 266's own stage, which PR 318's audit can't see, so its stage-2 record is replayed frame by
