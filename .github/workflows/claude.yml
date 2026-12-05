@@ -82,6 +82,10 @@ jobs:
       # Read-only access to the sgbaird/agent-staging drop box, for files staged
       # from other repos (see CLAUDE.md, "Receiving files from other repos").
       GH_READ_PAT_STAGING: ${{ secrets.GH_READ_PAT_STAGING }}
+      # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
+      # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
+      # DAL's. See "Contributing to CubOS" in CLAUDE.md and cubos/fork/*/open_pr.sh.
+      CUBOS_FORK_DEPLOY_KEY: ${{ secrets.CUBOS_FORK_DEPLOY_KEY }}
       TAILNET_ID: ${{ secrets.TAILNET_ID }}
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
