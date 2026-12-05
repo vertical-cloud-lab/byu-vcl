@@ -49,9 +49,11 @@ import math
 import numpy as np
 import pyvista as pv
 
+import colour_coding as CC
+
 # ------------------------------------------------------------------------------------------------ colours
-OURS = (0.20, 0.42, 0.75)               # our machined parts, blue (as atom_nilfisk.py)
-OURS_DK = (0.14, 0.24, 0.42)
+OURS = CC.OURS_RGB                      # our machined parts: the neutral (round 21, V4: was blue, which now means Al)
+OURS_DK = CC.OURS_DK_RGB
 SS = (0.72, 0.73, 0.75)                 # the shaft: stainless, so it bonds to the arm's flange
 SS_DK = (0.52, 0.53, 0.56)
 HEAD_BODY = (0.17, 0.17, 0.19)
@@ -115,7 +117,7 @@ def _tube_y(ro, ri, y0, y1, res=32) -> pv.PolyData:
 
 
 def brush_meshes() -> dict:
-    """{name: (mesh, colour)}: the brush's handle, TCP frame. The grip block and collars are ours (blue); the shaft
+    """{name: (mesh, colour)}: the brush's handle, TCP frame. The grip block and collars are ours (the neutral); the shaft
     and spigot stainless."""
     g = GRIP_GAP / 2
     grip = _box(-g, g, COLLAR_IN[0], COLLAR_IN[1], -g, g)

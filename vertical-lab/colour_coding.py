@@ -46,6 +46,13 @@ FAMILY = {   # the alloy family a tool or container is dedicated to: its handle,
 # the blue for tritan vision; black is at least 30 from all three.
 NEUTRAL = {"general": dict(name="black or bare steel", rgb="#111111",
                            why="touches no powder, or is cleaned to a validated limit between every use")}
+# Round 21 (V4, #518): "ours" in the renders. Our printed and machined parts were drawn blue (atom_brush, atom_ground,
+# atom_nilfisk, alloy_atomize's landing stage) or PETG teal (carousel, charge.PRINT), and blue now means Al
+# (notes/colour_coding.md, section 1: "use a neutral for 'ours' and keep blue and orange for family-dedicated parts").
+# They are drawn in the neutral instead: a dark grey for the part and black for its darker details, the two tones
+# colour_vignette.py's bench gave the brush's grip and collars. A family band on a part stays the family's colour.
+OURS_RGB = (0.30, 0.31, 0.33)          # our printed or machined part: dark grey
+OURS_DK_RGB = (0.12, 0.12, 0.13)       # its darker details (collars, a relay box): black
 
 FLOOR = {    # floor tape and paint (OSHA 1910.144 and the usual visual-workplace convention; ISO 3691-4 for the AMRs)
     "aisle edge": dict(name="yellow", rgb="#F2C200", why="traffic: the MiR250s' lane and walkways"),
