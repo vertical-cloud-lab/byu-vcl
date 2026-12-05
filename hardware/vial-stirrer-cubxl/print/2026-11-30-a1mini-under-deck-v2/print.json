@@ -1,0 +1,277 @@
+{
+ "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7293612203 (benwhitney5463, 2026-11-30T22:16:10Z, @claude-print: \"use an A1 mini to print two new stir modules. Include supports where needed, and use white PLA.\")",
+ "run": "https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/46525360040",
+ "tracking_comment": "https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7293635691",
+ "route": "Bambu Studio 02.08.02.61 GUI on the runner (bambu/studio/setup_runner.sh), logged in with password + authenticator code (bambu-totp; no e-mailed code), sent through Bambu's cloud",
+ "printer": "Thumbelina, the A1 Mini",
+ "printers_checked": {
+  "Thumbelina, the A1 Mini": "idle, no job, nozzle 21 C, bed 21 C, HMS empty; AMS Lite A1 blue PLA, A2 empty, A3 black PLA, A4 white PETG; external spool unset",
+  "Tinkerbell": "idle, last job pocket_fit_keys_2T_2V finished (85/85); blue PLA on the external spool, no AMS; plate empty (frame 22:21:26)",
+  "BYU VCL H2D": "not checked: the request named an A1 mini"
+ },
+ "plate": "Textured PEI (Studio's Prepare page and Send dialog: Textured PEI Plate / PEI)",
+ "nozzles": {
+  "only": "0.4 mm stainless steel, Standard flow (USED)",
+  "source": "Studio Device page > Printer Parts, 22:22:05 UTC; Sync info set the project to 0.4 mm"
+ },
+ "filament": "black PLA, AMS Lite A3, Studio profile Bambu PLA Basic @BBL A1M. Asked for white PLA; neither A1 mini had it loaded. Ben, 22:27:24 UTC: 'Print with black PLA'",
+ "objects": {
+  "hardware/vial-stirrer-cubxl/stl/compact/base_compact.stl": 2,
+  "hardware/vial-stirrer-cubxl/stl/under-deck/frame_v2.stl": 2,
+  "hardware/vial-stirrer-cubxl/stl/under-deck/collar.stl": 2,
+  "hardware/vial-stirrer-cubxl/stl/magnet_carrier.stl": 2
+ },
+ "source_commits": {
+  "base_compact.stl": "424cd46 (2026-11-04: no board stop, cable notch in -X)",
+  "frame_v2.stl": "e8db091",
+  "collar.stl": "a5e22c9 (unchanged since 20c21e6, as printed 2026-11-20)",
+  "magnet_carrier.stl": "3cf2aae"
+ },
+ "stl_md5_prefix": {
+  "base_compact.stl": "8e5af3f57aaf",
+  "frame_v2.stl": "7932ca4519e5",
+  "collar.stl": "74f11495cbe2",
+  "magnet_carrier.stl": "84c241f7db03"
+ },
+ "orientation": {
+  "base_compact": "floor down (as drawn)",
+  "frame_v2": "fan face down, bosses up (as drawn)",
+  "collar": "keys down (as drawn)",
+  "magnet_carrier": "pockets up (as drawn)"
+ },
+ "supports_needed": {
+  "method": "downward faces less than 30 deg from horizontal, other than the bed face, read off the STLs with trimesh",
+  "collar": "443.7 mm2 at the bars' and ring's undersides, 3 mm over the bed: needs supports",
+  "base_compact": "317.6 mm2: the roofs of the +X/+Y vent slots (26 mm bridges, z 12.1/15.1/18.1) and two key pockets in the bed face (2.1 mm deep, ~7 mm across); bridges, printed without supports on 2026-10-28",
+  "frame_v2": "none",
+  "magnet_carrier": "none"
+ },
+ "slice": {
+  "preset": "0.20mm Standard @BBL A1M (printer: Bambu Lab A1 mini 0.4 nozzle; filament: Bambu PLA Basic @BBL A1M)",
+  "changed_in_gui_global": {
+   "wall_loops": "2 -> 4",
+   "sparse_infill_density": "15% -> 30%",
+   "elefant_foot_compensation": "0 -> 0.15"
+  },
+  "changed_in_gui_per_object": {
+   "collar x2": {
+    "enable_support": "off -> on",
+    "support_on_build_plate_only": "off -> on",
+    "support_type": "tree(auto) (preset)",
+    "support_threshold_angle": "30 (preset)"
+   },
+   "magnet_carrier x2": {
+    "sparse_infill_density": "30% -> 100%",
+    "sparse_infill_pattern": "grid -> rectilinear (Studio: grid can't do 100 %)"
+   }
+  },
+  "kept": {
+   "layer_height": 0.2,
+   "sparse_infill_pattern": "grid",
+   "brim_type": "auto_brim (none in the G-code)",
+   "circle_compensation": "off",
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "seam": "aligned"
+  },
+  "supports_where": "only in collar#1 and collar#2, z 0.20-2.80 mm (G-code check)",
+  "carriers_solid": "extruded volume 1056-1058 mm3 per carrier against 797 mm3 of model (solid)",
+  "estimate": "1h 59m 45s in the G-code header (2h0m in Studio: model 1h52m, prepare 5m58s + 1m17s)",
+  "layers": 100,
+  "max_z_mm": 20.0,
+  "filament_g": 53.68,
+  "support_g": 1.66,
+  "filament_m": 17.71,
+  "plate_1_gcode_md5": "0ac048318d2a15e16ee1347e40cb1852",
+  "first_slice_rejected": "22:32:44 UTC: after the default Arrange, Studio warned 'Conflicts of gcode paths have been found at layer 2 ... (collar.stl <-> base_compact.stl)': a collar's supports reached a base. Re-arranged with 8 mm spacing and re-sliced at 22:34:30 with no warnings"
+ },
+ "send_options": {
+  "job_name": "under_deck_stirrer_v2_x2",
+  "ams": "PLA -> A3",
+  "timelapse": "off",
+  "auto_bed_leveling": "on",
+  "flow_dynamics_calibration": "on",
+  "plate": "PEI"
+ },
+ "plate_rule_2026_10_23": {
+  "frame_1": {
+   "utc": "2026-11-30T22:21:49Z",
+   "file": "20261130T222149Z_thumbelina_camera_first.jpg",
+   "source": "Studio's live view on the Device page",
+   "read": "empty: textured plate with faint outlines of an old first layer; behind the bed, off the plate, a red bin of black parts, a black perforated platform and AprilTag markers. Bright enough.",
+   "posted": "2026-11-30T22:23:38Z"
+  },
+  "frame_tinkerbell": {
+   "utc": "2026-11-30T22:21:26Z",
+   "file": "20261130T222126Z_tinkerbell_camera_first.jpg",
+   "read": "empty, faint old outlines"
+  },
+  "reply": {
+   "utc": "2026-11-30T22:27:24Z",
+   "by": "benwhitney5463",
+   "text": "Print with black PLA"
+  },
+  "polled": [
+   "22:23:48",
+   "22:25:28",
+   "22:26:49",
+   "22:29:02",
+   "22:32:22",
+   "22:34:30",
+   "22:35:35",
+   "22:36:40",
+   "22:37:18"
+  ],
+  "frame_2_presend": {
+   "utc": "2026-11-30T22:36:03Z",
+   "file": "20261130T223603Z_thumbelina_camera_presend.jpg",
+   "read": "unchanged: plate-region mean luma 115.1 then 117.9, mean absolute difference 7.4/255 (lighting and the live view's scale); a person in the background blurred in the committed copy"
+  },
+  "wait": {
+   "from": "2026-11-30T22:23:38Z",
+   "until_send": "2026-11-30T22:37:21Z",
+   "minutes": 13.7
+  }
+ },
+ "send_utc": "2026-11-30T22:37:21Z",
+ "started": {
+  "utc": "2026-11-30T22:38:10Z",
+  "state": "Changing filament, layer 0/100, nozzle 126/220 C, bed 32/65 C, ETA 00:37 UTC"
+ },
+ "sent_file": "sent/under_deck_stirrer_v2_x2_A1mini_0.4_PLA_black.3mf (Studio's own upload copy from /tmp/bamboo_model; DesignerUserId blanked; plate G-code untouched, MD5 0ac04831...)",
+ "watch": {
+  "tool": "watch_studio.py (Studio Device page OCR every 10 s, camera frames every 1-3 min) from PR 234's branch, WATCH_LAYOUT=a1mini BED_TARGET=65, run in 8-15 min chunks with the thread polled between them; plus the screen recording",
+  "from": "2026-11-30T22:39:29Z",
+  "to": "2026-12-01T00:39:55Z",
+  "start_up": "22:38-22:40 changing filament, 22:40:58 cleaning the nozzle, 22:41:31 auto bed levelling, 22:42:48 calibrating, 22:44:17 printing",
+  "layer_1": "22:44:17 UTC, 6.9 min after Send",
+  "samples": {
+   "22:54:21": "layer 2, 13 %",
+   "23:01:33": "layer 4, 19 %",
+   "23:11:36": "layer 8, 27 %",
+   "23:20:55": "layer 11, 35 %",
+   "23:39:36": "layer 16",
+   "23:58:53": "layer 24, 66 %",
+   "00:09:06": "layer 31, 74 %",
+   "00:18:09": "layer 44",
+   "00:22:38": "layer 54, 86 %",
+   "00:28:55": "layer 73, 91 %",
+   "00:33:07": "layer 85, 95 %",
+   "00:38:04": "layer 100/100, 99 %"
+  },
+  "temperatures": "nozzle 218-221 C (target 220), bed 65/65 C wherever OCR read it whole (the A1 mini page's bed line is often read as '1 /64' or '65 165')",
+  "dialogs_or_hms": "none during the print; HMS empty at 22:22:25, 22:35:42 and 00:40:20",
+  "watcher_exit": "the last chunk stopped at 00:39:55 on 'hard limit: nozL=[541, 0]', an OCR misread of the cooling nozzle after the print had ended (target 0; 140 C read at 00:39:44, 148 C on screen at 00:40:05)"
+ },
+ "finished": {
+  "utc": "2026-12-01T00:38:26Z",
+  "note": "layer 100/100 from 00:38:04; at 00:38:26 the 'Printing' label had gone and the bed target was 0; 100 % from 00:38:59",
+  "after_send_min": 121.1,
+  "studio_estimate": "1h 59m 45s (G-code header), plus about 6.9 min of start-up before layer 1",
+  "parts_on_plate": "frames/20261201T004005Z_finished.jpg and _finished_parts_zoom.jpg (00:40:05): two bases with their vents, two frames with bores and bosses, two collars with their fingers on their supports, two carriers; nothing loose or stringy that the live view could show",
+  "parts_removed": "not by 00:40:05; the run ended before anyone took them off"
+ },
+ "timeline": [
+  [
+   "22:16:10",
+   "request (@claude-print)"
+  ],
+  [
+   "22:16:18",
+   "waiting for approval in the bambu-print environment"
+  ],
+  [
+   "22:17:41",
+   "run started; tracking comment created 22:17:52"
+  ],
+  [
+   "22:18:15-22:18:56",
+   "setup_runner.sh: apt 18.5 s, Studio extracted, plug-in installed; recorder started 22:18:42; Studio up, logged out"
+  ],
+  [
+   "22:19:17-22:19:57",
+   "Login/Register, e-mail and password, authenticator code (bambu-totp) at 22:19:52, Confirm; no e-mailed code"
+  ],
+  [
+   "22:20:12-22:22:25",
+   "Device page: Thumbelina (AMS: blue PLA, empty, black PLA, white PETG), Tinkerbell (blue PLA only); live views; Printer Parts 0.4 mm; HMS empty"
+  ],
+  [
+   "22:21:49",
+   "first frame (Thumbelina live view)"
+  ],
+  [
+   "22:23:14",
+   "frames committed (d0909a1)"
+  ],
+  [
+   "22:23:38",
+   "frame posted at the top of the tracking comment; white PLA asked for"
+  ],
+  [
+   "22:24-22:32",
+   "Prepare: Sync info (0.4 mm); 4 STLs imported, copied, arranged; 4 walls, 30 %, EFC 0.15; supports on the collars, carriers 100 %"
+  ],
+  [
+   "22:27:24",
+   "Ben: 'Print with black PLA'"
+  ],
+  [
+   "22:29:27",
+   "comment updated: black PLA, A3"
+  ],
+  [
+   "22:32:44",
+   "first slice: G-code path conflict collar <-> base_compact at layer 2"
+  ],
+  [
+   "22:34:30",
+   "re-arranged with 8 mm spacing; re-sliced: 2h0m, 53.68 g, no warnings"
+  ],
+  [
+   "22:36:03",
+   "pre-Send frame, unchanged"
+  ],
+  [
+   "22:37:18",
+   "last thread poll before Send: no new comments"
+  ],
+  [
+   "22:37:21",
+   "Send"
+  ],
+  [
+   "22:44:17",
+   "layer 1"
+  ],
+  [
+   "22:57, 23:44, 00:30",
+   "GitHub token re-minted with scripts/refresh_github_app_token.py; comment updated over REST from 23:25"
+  ],
+  [
+   "00:38:04",
+   "layer 100/100"
+  ],
+  [
+   "00:38:26",
+   "print ended (heaters off)"
+  ],
+  [
+   "00:40:05",
+   "finished parts on the plate (live view)"
+  ],
+  [
+   "00:40:37",
+   "HMS empty"
+  ],
+  [
+   "00:40:59",
+   "signed out of the Bambu account in Studio"
+  ],
+  [
+   "00:41:24",
+   "Studio closed; ~/.config/BambuStudio and /tmp/bamboo_model deleted; recorder stopped"
+  ]
+ ],
+ "github_token": "re-minted with scripts/refresh_github_app_token.py at 22:57, 23:44 and 00:30 UTC; the tracking comment was updated over REST from 23:25"
+}

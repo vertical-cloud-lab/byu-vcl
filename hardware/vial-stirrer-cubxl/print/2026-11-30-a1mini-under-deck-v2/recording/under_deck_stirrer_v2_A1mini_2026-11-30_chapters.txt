@@ -1,0 +1,8 @@
+0:00 Bambu Studio on the runner, logged out (the login is cut)
+0:08 Device page: Thumbelina and Tinkerbell idle with empty plates, no white PLA loaded; Printer Parts 0.4 mm, HMS empty
+0:56 Prepare: Sync info; 2 bases, 2 v2 frames, 2 collars, 2 carriers; 4 walls, 30 %, supports on the collars, carriers 100 %; slice, re-arrange, slice
+2:21 Fresh frame on the Device page, Send dialog (black PLA, A3), Send at 22:37:21 UTC
+3:26 Uploaded; Thumbelina loads the black PLA and heats
+4:21 Start-up: filament change, heating, bed levelling, flow calibration
+4:31 Layers 1-100: carriers to layer 16, frames to 44, then the bases and the collars' fingers
+6:25 Finished at 00:38 UTC: two bases, two frames, two collars and two carriers on the plate
