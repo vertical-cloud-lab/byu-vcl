@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const [photo, out, params = '', opacity = '0.5', layout = '', k1 = '0'] = process.argv.slice(2);
 if (!photo || !out) { console.error('usage: node match.mjs <photo> <out.png> "<params>" [opacity] [side]'); process.exit(1); }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, path.normalize(decodeURIComponent(req.url.split('?')[0])));
   if (!f.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
@@ -25,7 +25,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || '/
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.error('pageerror:', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/scene/index.html?mode=match&${params}`);
-await page.waitForFunction(() => window.LAB && window.LAB.ready === true, null, { timeout: 120000 });
+await page.waitForFunction(() => window.LAB && window.LAB.ready === true, null, { timeout: 300000 });   // the walk-based room takes a while to build
 let src = `data:image/${path.extname(photo).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(photo).toString('base64')}`;
 if (Number(k1)) {
   src = await page.evaluate(([s, k]) => new Promise((done) => {
