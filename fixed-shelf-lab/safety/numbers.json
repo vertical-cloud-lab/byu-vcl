@@ -1,0 +1,243 @@
+{
+ "what": "Headline numbers for the fixed-shelf safety review (fixed-shelf-lab/safety/README.md), each with its source. 'ours' = our arithmetic on the cited figures; ESTIMATE = a modelled figure, not a measurement.",
+ "date": "2026-12-05",
+ "numbers": [
+  {
+   "key": "descent_time_top_standard_s",
+   "value": 24.8,
+   "unit": "s",
+   "say": "About 25 seconds to bring the technician down from the top of the mast, if the truck works.",
+   "how": "(10.363 - 0.206) m at the standard 80 fpm (0.41 m/s); plus the cushioned stop",
+   "kind": "ours, from maker figures",
+   "source": [
+    "https://www.crown.com/content/dam/crown/pdfs/en-us/specifications/SP-1500-Spec-Sheet-EN-US.pdf"
+   ]
+  },
+  {
+   "key": "descent_time_top_xpress_lower_s",
+   "value": 9.8,
+   "unit": "s",
+   "say": "About 10 seconds with Crown's optional Xpress Lower.",
+   "how": "(10.363 - 0.206) m at 205 fpm (1.04 m/s), which holds under 680 kg",
+   "kind": "ours, from maker figures",
+   "source": [
+    "https://www.crown.com/content/dam/crown/pdfs/en-us/specifications/SP-1500-Spec-Sheet-EN-US.pdf"
+   ]
+  },
+  {
+   "key": "manual_lowering_valve_speed",
+   "value": null,
+   "unit": "m/s",
+   "say": "If the truck fails, someone on the floor opens a manual lowering valve. Crown doesn't publish how fast that is.",
+   "kind": "not published",
+   "source": [
+    "https://crown.com/content/dam/crown/pdfs/en-us/operator-manuals/man-up-trucks/SP%201500%20(english).pdf (p. 77, p. 33)"
+   ]
+  },
+  {
+   "key": "platform_top_m",
+   "value": 10.363,
+   "unit": "m",
+   "say": "The platform rises to 10.4 metres, 408 inches.",
+   "kind": "maker",
+   "source": [
+    "https://www.crown.com/content/dam/crown/pdfs/en-us/specifications/SP-1500-Spec-Sheet-EN-US.pdf"
+   ]
+  },
+  {
+   "key": "suspension_trauma_minutes",
+   "value": 30,
+   "unit": "min",
+   "qualifier": "less than",
+   "say": "Hanging in a harness can lead to unconsciousness and death in less than 30 minutes.",
+   "kind": "OSHA",
+   "source": [
+    "https://www.osha.gov/sites/default/files/publications/SHIB032404.pdf"
+   ]
+  },
+  {
+   "key": "nfpa70e_limited_approach_fixed_parts_m",
+   "value": 1.0,
+   "unit": "m",
+   "ft": "3 ft 6 in",
+   "say": "At 208 volts, NFPA 70E's limited approach boundary is one metre from exposed live parts; the restricted boundary is 30 centimetres.",
+   "kind": "NFPA 70E-2024 Table 130.4(E)(a), 151-750 V row (208 V phase to phase)",
+   "source": [
+    "https://ehs.media.uconn.edu/wp-content/uploads/sites/3238/2025/04/ApproachBound2024Access.pdf"
+   ]
+  },
+  {
+   "key": "nfpa70e_restricted_approach_m",
+   "value": 0.31,
+   "unit": "m",
+   "ft": "1 ft 0 in",
+   "kind": "NFPA 70E-2024 Table 130.4(E)(a)",
+   "source": [
+    "https://ehs.media.uconn.edu/wp-content/uploads/sites/3238/2025/04/ApproachBound2024Access.pdf"
+   ]
+  },
+  {
+   "key": "arc_flash_boundary_240V_panel_mm",
+   "value": 485,
+   "unit": "mm",
+   "ft": "19 in",
+   "note": "table method: PPE category 1 for panelboards rated 240 V and below, max 25 kA and 0.03 s clearing",
+   "kind": "NFPA 70E-2024 Table 130.7(C)(15)(a)",
+   "source": [
+    "https://ehs.media.uconn.edu/wp-content/uploads/sites/3238/2025/04/2024-NFPA-70E-Tables-Accessible-1.pdf"
+   ]
+  },
+  {
+   "key": "lineman_mad_50_300V",
+   "value": "avoid contact",
+   "say": "The line-work rule's minimum approach distance below 300 volts is simply 'avoid contact', and it doesn't cover lab instruments at all.",
+   "kind": "29 CFR 1910.269 Table R-6 and (a)(1)(ii)(B)",
+   "source": [
+    "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269"
+   ]
+  },
+  {
+   "key": "lineman_two_person_rule_above_V",
+   "value": 600,
+   "unit": "V",
+   "kind": "29 CFR 1910.269(l)(2)(i)(A)",
+   "source": [
+    "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269"
+   ]
+  },
+  {
+   "key": "lineman_first_aid_minutes",
+   "value": 4,
+   "unit": "min",
+   "kind": "29 CFR 1910.269(b)(1)(ii), fixed work locations",
+   "source": [
+    "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269"
+   ]
+  },
+  {
+   "key": "hours_at_height_layout_A_per_year",
+   "value": [
+    1620,
+    1890
+   ],
+   "unit": "h/yr",
+   "estimate": true,
+   "say": "If each pallet needs as much hands-on upkeep as a tray in the lift-module design, layout A puts a technician at height 1,600 to 1,900 hours a year, with a second person on the floor for every one of them.",
+   "how": "#318 upkeep: 270 person-h and 519 visits a year at the openings over 12 powered trays (22.5 h, 43 visits each); x 72-84 of layout A's 96 pallets (6-7 of 8 levels above floor reach)",
+   "kind": "ESTIMATE (ours)",
+   "source": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/upkeep.md?plain=1#L101",
+    "../geom.py"
+   ]
+  },
+  {
+   "key": "lifts_layout_A_per_year",
+   "value": [
+    3114,
+    3633
+   ],
+   "unit": "lifts/yr",
+   "estimate": true,
+   "kind": "ESTIMATE (ours)",
+   "source": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/upkeep.md?plain=1#L101"
+   ]
+  },
+  {
+   "key": "hours_at_height_like_for_like_per_year",
+   "value": [
+    202,
+    236
+   ],
+   "unit": "h/yr",
+   "estimate": true,
+   "note": "#318's own 12 powered trays moved onto pallets",
+   "kind": "ESTIMATE (ours)",
+   "source": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/upkeep.md?plain=1#L101"
+   ]
+  },
+  {
+   "key": "gantry_park_below_roof_m",
+   "value": 0.75,
+   "unit": "m",
+   "say": "The gantry parks 75 centimetres under the roof, where hydrogen collects.",
+   "kind": "the concept's geometry",
+   "source": [
+    "../geom.py"
+   ]
+  },
+  {
+   "key": "gantry_park_above_truck_guard_m",
+   "value": 0.46,
+   "unit": "m",
+   "kind": "the concept's geometry",
+   "source": [
+    "../geom.py"
+   ]
+  },
+  {
+   "key": "hydrogen_lighter_than_air_x",
+   "value": 14,
+   "say": "Hydrogen is 14 times lighter than air and rises at almost 20 metres a second.",
+   "kind": "US DOE",
+   "source": [
+    "https://www.energy.gov/sites/prod/files/2017/03/f34/fcto_h2_safety.pdf"
+   ]
+  },
+  {
+   "key": "hydrogen_lel_percent",
+   "value": 4,
+   "unit": "%",
+   "kind": "NOAA CAMEO",
+   "source": [
+    "https://cameochemicals.noaa.gov/report?key=CH8729"
+   ]
+  },
+  {
+   "key": "high_piled_storage_threshold_ft",
+   "value": 12,
+   "unit": "ft",
+   "say": "The fire code calls storage over 12 feet high-piled; these racks are 38 feet.",
+   "kind": "IFC 2024 (Utah) definitions",
+   "source": [
+    "https://up.codes/viewer/utah/ifc-2024/chapter/2/definitions"
+   ]
+  },
+  {
+   "key": "upright_height_m",
+   "value": 11.6,
+   "unit": "m",
+   "ft": 38.1,
+   "kind": "the concept's geometry",
+   "source": [
+    "../geom.py"
+   ]
+  },
+  {
+   "key": "rack_height_to_depth",
+   "value": 10.9,
+   "unit": "ratio",
+   "note": "HSG76: above 10:1 the rack maker should give specific guidance; RMI advises against tying racks to the building",
+   "kind": "ours, from geom.py",
+   "source": [
+    "../geom.py",
+    "https://www.hse.gov.uk/pubns/priced/hsg76.pdf",
+    "https://og.mhi.org/rmi/faq"
+   ]
+  },
+  {
+   "key": "vlm_box_aluminium_to_10pct_lel_g",
+   "value": [
+    11,
+    13
+   ],
+   "unit": "g",
+   "say": "In a closed lift module, 11 to 13 grams of wet aluminium can make the top of the box reach 10 % of hydrogen's lower explosive limit; open racks have no such box.",
+   "kind": "#318 hydrogen-detection.md",
+   "source": [
+    "https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/hydrogen-detection.md?plain=1#L57"
+   ]
+  }
+ ]
+}
