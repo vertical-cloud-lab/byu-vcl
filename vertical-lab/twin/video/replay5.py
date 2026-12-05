@@ -44,6 +44,10 @@ px = St.px
 HPD = 24.0
 CAMPS = D.CAMPAIGNS
 REPLAY_DUR = float(os.environ.get("TWIN_VIDEO_REPLAY_S", "330"))
+# round 6: video seconds the replay keeps after the "why" day, for the why panel (WHY_S) and the two closing lines
+# (cut5's rep7*, said at the why mark, then rep8 at end - 23 s). With no money limit the why day can fall a month
+# before the horizon (tier 1's seed 6: day 700, 16 s from the end), so those days are slowed, never skipped.
+WHY_TAIL_S = 52.0
 TMP = D.VID / "parts" / "lab3d"
 L3FPS = 10                      # 3-D renders a second (each held for three frames of the cut)
 XF = 0.6                        # seconds of crossfade into a phase: its track starts this much early
@@ -122,6 +126,11 @@ class Timeline5:
         for m in marks:
             w += 5.0 * np.exp(-0.5 * ((days - m) / 1.6) ** 2)
         w[:4] += 4.0                                        # the first days, where the money arrives
+        if D.ROUND >= 6:                                    # room after the why day (WHY_TAIL_S)
+            i = min(max(int(why_day()), 1), nd)
+            a_, b_ = float(w[:i].sum()), float(w[i:].sum())
+            if b_ * self.dur / (a_ + b_) < WHY_TAIL_S < self.dur:
+                w[i:] *= WHY_TAIL_S * a_ / ((self.dur - WHY_TAIL_S) * b_)
         cum = np.concatenate([[0.0], np.cumsum(w)])
         self.vg = cum * self.dur / cum[-1]                  # video second at the start of each lab day
         self.dg = np.arange(nd + 2, dtype=float)

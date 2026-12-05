@@ -64,6 +64,53 @@ ROUND = D.ROUND
 _S: dict = {}
 
 
+# ================================================================================================== the baseline mark
+def _baseline() -> dict | None:
+    """like<R>.json's basis while the round's rows are tier 1's baseline (round 6 until tier 1b lands), else None."""
+    if ROUND < 6:
+        return None
+    try:
+        b = json.loads((D.RES / f"like{ROUND}.json").read_text()).get("basis") or {}
+    except (OSError, ValueError):
+        return None
+    return b if str(b.get("tier")) == "1" else None
+
+
+BASELINE = _baseline()
+MARK_TEXT = "BASELINE, NOT RESULTS: tier 1's rows (like6.json); tier 1b's replace them"
+MARK_SHORT = "BASELINE, NOT RESULTS · tier 1"
+
+
+def _mark_layer():
+    """The mark as (rgb, alpha) arrays the size of its box, and the box's top left: a pill at the top centre."""
+    if "mark" not in _S:
+        from PIL import ImageDraw
+        size = max(12, px(26))
+        f = St.font(size, bold=True)
+        tw = int(ImageDraw.Draw(Image.new("RGB", (4, 4))).textlength(MARK_SHORT, font=f))
+        w, h = tw + px(30), int(size * 1.7)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(150, 24, 24, 235), outline=(251, 179, 21, 255),
+                            width=max(1, px(2)))
+        d.text((w / 2, h / 2), MARK_SHORT, font=f, fill=(255, 255, 255, 255), anchor="mm")
+        a = np.asarray(im, np.float32)
+        _S["mark"] = (a[..., :3], a[..., 3:] / 255.0, ((W - w) // 2, px(3)))
+    return _S["mark"]
+
+
+def mark(fr: np.ndarray) -> np.ndarray:
+    """Every frame of a cut built on baseline rows says so (the request on PR 512: "baseline, not results")."""
+    if BASELINE is None:
+        return fr
+    rgb, al, (x, y) = _mark_layer()
+    h, w = al.shape[:2]
+    out = np.array(fr, copy=True)
+    reg = out[y:y + h, x:x + w].astype(np.float32)
+    out[y:y + h, x:x + w] = (reg * (1 - al) + rgb * al).astype(np.uint8)
+    return out
+
+
 def _init():
     """compose's shared state, for the pieces of it this cut reuses (the opening's lab clips and search spaces, the
     docked networks): the replay is this round's, never compose's own."""
@@ -524,7 +571,7 @@ def render_piece(name: str, a: float, b: float, out: Path, preset: str) -> dict:
         kf = min(1.0, tt / FADE, (dur - tt) / FADE)
         if kf < 1.0:
             fr = St.dim(np.array(fr, copy=True), max(0.0, kf))
-        enc.stdin.write(np.ascontiguousarray(fr, np.uint8).tobytes())
+        enc.stdin.write(np.ascontiguousarray(mark(fr), np.uint8).tobytes())
     enc.stdin.close()
     enc.wait()
     return dict(name=name, a=a, b=b, frames=n, wall=round(time.time() - t0, 1), cpu=round(time.process_time() - c0, 1))
@@ -742,10 +789,10 @@ def frame_at(t: float) -> np.ndarray:
     acc = 0.0
     for s in segments():
         if t < acc + s["dur"]:
-            return s["fn"](t - acc)
+            return mark(s["fn"](t - acc))
         acc += s["dur"]
     s = segments()[-1]
-    return s["fn"](s["dur"] - 0.05)
+    return mark(s["fn"](s["dur"] - 0.05))
 
 
 def stills(times: list):
@@ -812,15 +859,20 @@ def sheet(video: Path, dst: Path, rec: dict, cols: int = 5):
     ms = sheet_moments(rec)
     tw, th = 384, 216
     rows = int(math.ceil(len(ms) / cols))
-    im = Image.new("RGB", (cols * tw, rows * (th + 26)), (13, 16, 21))
+    top = 44 if BASELINE is not None else 0
+    im = Image.new("RGB", (cols * tw, top + rows * (th + 26)), (13, 16, 21))
     from PIL import ImageDraw
     d = ImageDraw.Draw(im)
+    if top:
+        d.rectangle((0, 0, cols * tw, top - 4), fill=(150, 24, 24))
+        d.text((cols * tw / 2, top / 2 - 2), f"TEST CUT ON {MARK_TEXT}. Not for upload as results.",
+               font=St.font(18, bold=True), fill=(255, 255, 255), anchor="mm")
     for i, (t, lab) in enumerate(ms):
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf",
                             f"scale={tw}:{th}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
         if len(r.stdout) == tw * th * 3:
             fr = Image.frombytes("RGB", (tw, th), r.stdout)
-            x, y = (i % cols) * tw, (i // cols) * (th + 26)
+            x, y = (i % cols) * tw, top + (i // cols) * (th + 26)
             im.paste(fr, (x, y))
             d.text((x + 6, y + th + 5), f"{int(t // 60)}:{int(t % 60):02d}  {lab}", font=St.font(14), fill=St.INK)
     im.save(dst)
@@ -840,7 +892,12 @@ def write_script(rec: dict) -> Path:
            "notes": "twin/video/narration5_intro.json", "labs": "twin/video/narration5_labs.json",
            "takeaway": "twin/video/narration5_labs.json", "experiments": "twin/video/narration_exp5.json",
            "floorspace": "twin/video/narration_floorspace.json"}
-    out = [f"# The two-year cut's script, round {ROUND}", "",
+    out = [f"# The two-year cut's script, round {ROUND}", ""]
+    if BASELINE is not None:
+        out += [f"> **Baseline, not results.** A test cut built on tier 1's rows (`like{ROUND}.json` basis: tier "
+                f"{BASELINE.get('tier')}) to prove the pipeline. Every number below is a baseline figure that tier 1b's "
+                "rows replace; every frame of the video carries the same mark.", ""]
+    out += [
            f"Every line as spoken in `{NAME}.mp4`, at its time ({len(rows)} lines). Written by "
            "`python -m twin.video.cut5 script` from the templates, filled from the round's tables; edit the templates, "
            "not this file. Templates by part:", ""]
