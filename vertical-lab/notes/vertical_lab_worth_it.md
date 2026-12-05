@@ -27,13 +27,14 @@ at the end names them).
     time. The VLM touches none of them, except money, which it spends.
   - In round 5's logs, about 250 results a run wait for a person's decision point, a median of 77 h each. A tray or a
     drive costs minutes.
-- **Its one real gain is floor: 29 % less** (281 against 398 m², [PR 406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406)).
-  - **The safety batch takes a little back.** Each Shuttle's disconnect needs 36 in of working space behind it (NEC
+- **Its one real gain is floor: 27 % less** (292 against 398 m², [PR 406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406)).
+  - **The safety batch took a little back.** Each Shuttle's disconnect needs 36 in of working space behind it (NEC
     110.26,
     [`electrical-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/electrical-safety.md#3-working-space-in-front-of-panels-and-the-electrical-bay)),
-    where PR 406 leaves 600 mm. With it the vertical lab is 292 m², 27 % less (105 m²).
-  - **That floor is only worth something if we pay for space by the square metre:** about $51k a year at the twin's
-    rates, or $46k with the working space.
+    where PR 406 had 600 mm. PR 406's layouts have had it since 2026-12-01. Before, the vertical lab was 281 m², 29 %
+    less (116 m²); now it is 292 m², 105 m² less.
+  - **That floor is only worth something if we pay for space by the square metre:** about $46k a year at the twin's
+    rates ($51k before the working space).
   - **It comes with a 9.15 m bay,** 31.5 ft to the sprinklers, and the bay brings work at height: a rented 32 ft
     scissor lift, harnesses and training. That is about $5,000-6,500 to set up and $1,500-2,500 a year
     ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#7-what-it-adds-up-to)).
@@ -87,7 +88,7 @@ The tables are below.*
 
 | Gain claimed for VLM trays | What it is for a warehouse | For us | How big |
 |---|---|---|---|
-| **Floor space** | Dense storage up the height of the room; vendors claim "up to 85-92 %" | **Real, and the only big one.** 281 m² against 398 m² for the same 43 instruments ([PR 406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406), [`twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/72177f1/vertical-lab/notes/twin_floorspace.md) on its branch). The saving is benches and their aisles: 31 benchtop instruments go into 18 m² of Shuttle footprint | 116 m² less, 29 %; with 36 in of working space behind each Shuttle's disconnect ([`electrical-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/electrical-safety.md#3-working-space-in-front-of-panels-and-the-electrical-bay)), 105 m², 27 %. Worth about $51k a year ($46k) at the twin's space rates ($215/m² a year to run it plus $222/m² a year of building, [`twin/econ.py`](../twin/econ.py) `RATES`), and nothing if the room is already ours. It needs a 9.15 m bay. The vertical lab is not smaller in volume |
+| **Floor space** | Dense storage up the height of the room; vendors claim "up to 85-92 %" | **Real, and the only big one.** 292 m² against 398 m² for the same 43 instruments, with 36 in of working space behind each Shuttle's disconnect ([`electrical-safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/electrical-safety.md#3-working-space-in-front-of-panels-and-the-electrical-bay)); 281 m² before it ([PR 406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406), [`twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/notes/twin_floorspace.md#the-result) on its branch). The saving is benches and their aisles: 31 benchtop instruments go into 18 m² of Shuttle footprint | 105 m² less, 27 % (116 m², 29 %, before the working space). Worth about $46k a year ($51k) at the twin's space rates ($215/m² a year to run it plus $222/m² a year of building, [`twin/econ.py`](../twin/econ.py) `RATES`), and nothing if the room is already ours. It needs a 9.15 m bay. The vertical lab is not smaller in volume |
 | **Throughput** | Goods-to-person: the picker stops walking | **Not a gain.** The replay never finds the VLM faster for internal work, and with outside users it is slower (section 6) | Driving falls from 52-81 s a task on benches to 29-61 s at the VLM. That doesn't matter while the robots are 1-2 % busy |
 | **Positioning at a fixed bay** | One pick face, known geometry | **Real but small.** For the benchtop instruments the arm calibrates at 2 openings instead of at every bench. A MiR250 docks to a VL-marker to ±3 mm in up to 14 s (MiR250 spec, 2023), and an arm camera takes that to about 1 mm (Enabled Robotics' ER-VISION). Liverpool's touch-off reached ±0.12 mm (Burger et al. 2020). Kardex doesn't publish the extractor's repeatability at the opening; PR 318's coupling needs 4 mm ([`services.md`](services.md)) | Seconds a visit. Vision calibration takes about 5 s, touch-off about 53 s (Edison, mobile manipulators) |
 | **Enclosure** (dust, light, temperature, humidity) | Kardex sells climate-controlled, clean-room and low-humidity units | **Mixed.** It keeps out dust and light, but every watt a stored tray uses stays inside the cladding: 1.3 kW in Shuttle 1 when idle, 3.7 kW with a printer and the furnace running, which needs 1,100-2,200 m³/h of forced air ([`services.md`](services.md)). A room's HVAC does this for benches | Small, and partly a cost |
@@ -189,12 +190,12 @@ Labs that move instruments do it differently: on docking carts with utilities at
 patent US 7,560,071; Ginkgo's carts). Self-driving labs leave instruments where they stand and move the samples
 (Liverpool, A-Lab, ASTRAL; the industrial metals labs of FLSmidth, Herzog and Polysius).
 
-**Doing more in the same floor or the same in less?** The vertical lab does the same in 27-29 % less floor. Doing more
+**Doing more in the same floor or the same in less?** The vertical lab does the same in 27 % less floor. Doing more
 in the same floor would matter if capacity bound us, but the twin's campaigns use about 7 % of the lab's
 capex-weighted capacity (round 3). The same work in less floor matters only if the floor costs us something:
 
-- if the lab goes into a building we pay for by the square metre, it saves about $51k a year at the twin's rates, or
-  $46k once each Shuttle's disconnect has its 36 in of working space (section 1);
+- if the lab goes into a building we pay for by the square metre, it saves about $46k a year at the twin's rates
+  (105 m², with each Shuttle's disconnect's 36 in of working space; section 1);
 - if it goes into a room we already have, it saves nothing;
 - it needs a room at least 9.17 m tall with 31.5 ft to the sprinkler deflectors (33 ft under ESFR;
   [`kardex_height.md`](kardex_height.md)). PR 344 found no building near BYU over 36 ft, and that PR 318's lab with
@@ -288,11 +289,11 @@ is a quote.
 | Safety items only one option needs (the safety batch, 2026-12-01: mostly its docs' own estimates, totalled in [its bill](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/README.md#for-handoffsmd)) | Exhaust docks, tray ports and downcomers for the 8 exhausted trays, $34-63k, and an airflow monitor on each of their enclosures, $2-5k ([`exhausted-enclosures-combitac-exhaust.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md#8-the-bill)); padlockable switches on the 12 powered trays and a lockout board behind each Shuttle, $9-17k, and their status to the lab's controller, $2-5k ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/lockout-tagout.md#8-the-table)); Kardex's lockable main switch with its lift block and suppression lockout, $0-9k, and the fire alarm's input to each Shuttle (store the tray, close the shutter, hold), $2.5-12k, priced in round 18 from comparable work until Kardex quotes them ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/lockout-tagout.md#8-the-table), [`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/egress-and-emergency-info.md#10-the-table)); a hydrogen head, leak sensors, shut-off valves and a vent for each unit, $10-15k ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/hydrogen-detection.md#what-to-buy-and-do)); gear and training for work at height in the 36 ft room, about $5k ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#7-what-it-adds-up-to)); grounding in the lift and on the trays, $2-3k; air monitors on the 12 trays, $2.8k (already in PR 318's bill); hose loops where the docks' lines enter the Shuttles, and an O₂ sensor in Shuttle 2 if helium rides on tray M, about $3k. **About $106,000 ($72,000-140,000)**, then about $3,300 ($2,800-3,800) a year: the lift's rental, its operators' refresher training and replacing the tray monitors | A Class D unit on its bracket, about $1.1k, a lock for its battery lever and a warning light, about $0.15k ([`safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/safety.md#the-bill-outsafetyjson-bom), [`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/point_of_use.md#5-the-bill)). On benches, a bonded floor plate at each dock where powder is handled, $1-2k each, against the VLM's two at the openings ([`powder-grounding-bonding.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/powder-grounding-bonding.md#8-the-table); ours: trays B, E, I and M's docks, so two more) |
 | Capital | **about $0.50M**, plus $106,000 ($72,000-140,000) of safety items | **about $0.14-0.16M** |
 | Service a year | Twin: 3 %, $12.6k. Kardex's own guidance: **10-20 %** of the purchase price, $42-84k ([Kardex](https://info.kardex-remstar.com/knowledge/how-much-should-i-budget-for-asrs-maintenance)); integrators 5-10 %; two preventive visits a year to keep the warranty | Twin: 5 %, $7k. The MiR250's design life is 5 years or 20,000 h (spec sheet), so a base is replaced within ten years |
-| Floor | 116 m² less; about $51k a year at the twin's rates, if the space is paid for. With 36 in of working space behind each Shuttle's disconnect, 105 m² and $46k. Less again by a lift's parking bay in receiving (about 8.6 m², from 6,000 ft²; [`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#where-it-parks-and-charges)) and clear floor at the Shuttles' side service panels (Kardex doesn't publish its size) | none |
+| Floor | 105 m² less, with 36 in of working space behind each Shuttle's disconnect; about $46k a year at the twin's rates, if the space is paid for (116 m² and $51k before the working space). Less again by a lift's parking bay in receiving (about 8.6 m², from 6,000 ft²; [`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#where-it-parks-and-charges)) and clear floor at the Shuttles' side service panels (Kardex doesn't publish its size) | none |
 | **Ten years** | $0.62M (the twin's 3 % service) to $1.34M (Kardex's 20 %), plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,800-3,800) (about $0.10-0.18M); **less $0.46M of floor** (105 m²), if it is paid for at the twin's rates: **about $0.26M to $1.06M** | **about $0.2-0.3M** |
 
 So the VLM is close to cost-neutral against another unit only if three things hold:
-- we would otherwise build or lease about 105-116 m² at the twin's high-bay rate;
+- we would otherwise build or lease about 105 m² at the twin's high-bay rate;
 - Kardex's service is as cheap as the twin assumed;
 - the safety items come in toward the low end of their range.
 
@@ -333,7 +334,7 @@ plus staff time (about $76,000 once and $93,000 a year) ([its bill](https://gith
 
 | Pain point | VLM | Another mobile manipulator |
 |---|---|---|
-| Floor or room size | Yes: 27-29 % less floor, in a tall room | No |
+| Floor or room size | Yes: 27 % less floor, in a tall room | No |
 | Robot-hours: outside users, or an arm that attends steps | No; the opening and the trays add their own queues | **Yes**: the binding resource in every case where something binds (section 6) |
 | A single point of failure | Adds one: 7-8 instruments behind each Shuttle | **Removes one**: two units back each other up |
 | Instruments that must not be moved | Makes it worse: every presentation moves a tray | Nothing moves |
@@ -559,8 +560,11 @@ priced beside them. Round 20 priced the gallery glazing for the one rack bay of 
 $5,125 ($3,690-6,560) rather than $11,000 for 175 ft², so the whole batch is $5,875 lower than round 18's $620,919; the
 items only the VLM needs and the yearly figures don't change. They are its docs' own estimates, not quotes. Round 18's prices for Kardex's two integration lines,
 the lockable main switch and the fire alarm's input, are estimates from comparable work until Kardex quotes them.
-The 292 m² is the hand-off's arithmetic from PR 406's own rules (PR 406's 600 mm behind the Shuttles becomes
-1,054 mm); it isn't in PR 406's `layouts.json`.
+The 292 m² began as the hand-off's arithmetic from PR 406's own rules (PR 406's 600 mm behind the Shuttles becomes
+1,054 mm). PR 406 took that hand-off on 2026-12-01: its `layouts.json` now gives 292.23 m² for the vertical lab, 397.61
+m² for the conventional lab and 398.55 m² for the layout for robots
+([`twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/notes/twin_floorspace.md#with-the-safety-batchs-floor-rules),
+at `1807420` on its branch).
 
 **Vendor documents** (read, not copied; figures and short quotes above):
 
@@ -662,9 +666,9 @@ It also found four smaller asymmetries, which remain:
   - **Its robots dock in the people's 5 ft aisles,** which the safety batch's exit-route rule doesn't allow: robots
     pass through exit routes but never stop in them, and a shared aisle should be about 2 m
     ([`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/egress-and-emergency-info.md#3-keeping-exit-routes-clear-of-robots-and-trays)).
-  - **PR 406's flat layout laid out for robots** is 384 m² with one-way 1.45 m aisles, and about 399 m² with 2.0 m
-    ones (the safety batch's arithmetic from its rules). So once its aisles are exit routes, a plan designed for
-    robots doesn't narrow the floor gap.
+  - **PR 406's flat layout laid out for robots** was 384 m² with one-way 1.45 m aisles. With the 2.0 m ones its
+    layouts have had since 2026-12-01 it is 399 m². So once its aisles are exit routes, a plan designed for robots
+    doesn't narrow the floor gap.
   - **The docks the replay uses** would move into dock lanes. Driving changes little with two units (section 6).
 - **Round 5's logs** are on PR 405's branch, not this one; `run5` reads them from a directory. Its summary isn't
   written yet, so the decision-hold figures here (`python -m twin.worth_it holds <dir>`) are read straight off its
