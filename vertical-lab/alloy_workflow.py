@@ -40,6 +40,7 @@ scene.GIF_SIZE = (640, 360)
 from scene import CLEAN, FPS, OUT, PREVIEW, Scene, T, R, S, font  # noqa: E402
 
 import animate as A                   # noqa: E402
+import edm_orientations as EO         # noqa: E402  round 21 (V4, #518): the 45 deg bars, their cradles
 import alloy_models as M              # noqa: E402
 import instruments as I               # noqa: E402
 import vlm as V                       # noqa: E402
@@ -656,6 +657,7 @@ JUMP = int(__import__("os").environ.get("CH5_FROM", "1"))   # previews: start at
 # Round 9: CH5_TO=2 stops after section 2. With CH5_NAME, CH5_FROM=7 or CH5_TO=2 renders only those sections, under
 # their own name, to be spliced into the whole render (frames of the other sections unchanged)
 STOP = int(__import__("os").environ.get("CH5_TO", "7"))
+DO45 = __import__("os").environ.get("CH5_45", "1") != "0"   # round 21 (V4, #518): CH5_45=0 leaves the 45 deg bars out
 HOT = 2                          # the bar pulled at temperature; TEST (3) is pulled at room temperature
 HOT_C = 200.0                    # the chamber's set point (an example; the 3119-608 goes to 600 C)
 GRIP_SPEC = GRIP_BAR             # 2F-85 on the specimen's 10 mm grip end
@@ -832,6 +834,133 @@ class Unit8:
         return up, total
 
 
+# ------------------------------------------------------------------------------------------------- bars at 45 deg
+# Round 21 (V4, #518): PR #328's bars printed at 45 deg (notes/edm_orientations.md, edm_orientations.py's set-up 3) go
+# through the same EDM after the chapter's own plate. The geometry is edm_orientations' (bar45, cradle45, P45, D45,
+# UP45); what is chapter 5's is where it goes. They can't share the chapter's plate: on edge its comb and its troughs
+# fill the front of the plate's lower half, which is where a 45 deg bar's foot has to be for its supports to land on
+# the plate, and the comb can't drop out of the way, since the wire head's lower guide passes under it (dropped, the
+# comb's arms and ejector block are in the guide's path). So a second plate with four bars at 45 deg goes on the same
+# receiver, and a row of cradles at 45 deg, one under each bar, on arms back to the angle plate as the comb's are, takes
+# the comb's place (both swaps are crossfades, and the caption says so). A stand on the floor beside the lid's rest
+# holds the bars after (our design): the same cradles, each with a stop at its foot.
+C45_SUP = (0.74, 0.75, 0.76)           # the support walls: as-built AlSi10Mg too, drawn a shade lighter than the bar
+SETTLE45 = 0.45                        # mm: each bar settles onto its cradle's floor as the wire frees it (the comb's
+#                                        0.5 mm gap), drawn 0.05 mm short: a part lying exactly on another reads as a
+#                                        contact in some frames and not in others, and the audit allows a held part only
+#                                        what it touches in its first and last frames held
+Z45 = None                             # the stand's bars stand as high as the cradles in the EDM (set by build_45)
+
+
+def _cap_area(mesh, y) -> float:
+    """The area of a clipped mesh's cap on the plane at y (normal along y): what the wire cuts."""
+    m = mesh.compute_cell_sizes(length=False, volume=False)
+    c = m.cell_centers().points
+    nrm = m.compute_normals(cell_normals=True, point_normals=False)["Normals"]
+    sel = (np.abs(c[:, 1] - y) < 1e-4) & (np.abs(nrm[:, 1]) > 0.99)
+    return float(m["Area"][sel].sum())
+
+
+def _post45(x, z, cz, t0, t1, z_bot):
+    """A post under a 45 deg cradle (edm_orientations' frame), from z_bot up to the cradle's underside between t0 and
+    t1 along the bar's axis, its top cut to the underside's slope."""
+    E8 = M.E8_SUB
+    foot = np.array([x, 0.0, cz + z])
+    under = -(E8["T"] / 2 + 0.5 + 4.0)                   # the cradle's underside, along UP45 from the bar's axis
+    p0, p1 = foot + EO.D45 * t1 + EO.UP45 * under, foot + EO.D45 * t0 + EO.UP45 * under
+    box = pv.Box(bounds=(x - 5.0, x + 5.0, p0[1], p1[1], z_bot, p0[2] + 1.0)).triangulate()
+    return box.clip_closed_surface(normal=tuple(-EO.UP45), origin=tuple(foot + EO.UP45 * under))
+
+
+def build_45(sc, E, erig, ymin):
+    """Round 21 (V4, #518): the 45 deg plate and its bars (hidden), their cradles in the EDM (hidden) and the stand on
+    the floor. -> dict of what the movie uses."""
+    import ur_arm as UA
+    global Z45
+    E8 = M.E8_SUB
+    body = f"{erig.prefix}body"
+    Mon = np.eye(4)
+    Mon[:3, :3] = [[-1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, -1.0, 0.0]]      # on edge: the plate's frame -> the EDM's
+    out = dict(plate=[], bars=[], c45=[], stand=[])
+    for name, (mesh, col, spec) in M.plate_parts().items():
+        sc.add(f"plate45/{name}", mesh, col, "plate45", specular=spec, shown=False)
+        out["plate"].append(f"plate45/{name}")
+    sc.parent["plate45"] = "edm_fix"
+    sc.gmat["plate45"] = T(tuple(E.PC)) @ Mon
+    y_cut = E.wire_y - E.PC[1]                          # the wire's plane in edm_orientations' frame (the face: y = 0)
+    t_free = E8["L"] - EO.FOOT_IN                       # the bar's free end, along its axis from its foot
+    t_g = t_free - 13.0                                 # the fingers' grasp point: 13 mm in, as the vertical bars'
+    tip = UA.SPEC_FINGER["blade_z1"] - UA.SPEC_FINGER["grasp_z"]   # the blades reach 10 mm past the grasp point
+    reach = t_g - tip - 3.0                             # each cradle stops 3 mm short of the blades' tips
+    foot_a, root_a, sparks, t_low = [], [], [], []
+    for i, (x, z) in enumerate(EO.P45):
+        b, sup = EO.bar45(x, z, buried=True)
+        b = pv.PolyData(b.points, b.faces).clean(tolerance=1e-6)        # bar_mesh's split normals aren't manifold
+        fb = b.clip_closed_surface(normal=(0.0, -1.0, 0.0), origin=(0.0, y_cut, 0.0))   # the part in front of the wire
+        fs = sup.clean(tolerance=1e-6).clip_closed_surface(normal=(0.0, -1.0, 0.0), origin=(0.0, y_cut, 0.0))
+        foot_a.append(_cap_area(fb, y_cut))
+        root_a.append(_cap_area(fs, y_cut))
+        foot = np.array([x, 0.0, z])
+        cap = fb.points[np.abs(fb.points[:, 1] - y_cut) < 1e-4]
+        sparks.append(list(np.linspace(cap[:, 2].min(), cap[:, 2].max(), 6)) +
+                      [z + EO.D45[2] * t + EO.UP45[2] * E8["T"] / 2 for t in EO.SUP_T])
+        t_low.append(float(((fb.points - foot) @ EO.D45).min()))
+        g = f"b45_{i}"
+        sc.add(f"{g}/bar", fb.translate(-foot, inplace=False), M.AS_BUILT, g, specular=0.2, shown=False)
+        sc.add(f"{g}/supports", fs.translate(-foot, inplace=False), C45_SUP, g, specular=0.2, shown=False)
+        sc.parent[g] = "edm_fix"
+        sc.gmat[g] = T(tuple(E.PC + foot))
+        out["bars"].append([f"{g}/bar", f"{g}/supports"])
+    # the cradles in the EDM: a channel at 45 deg under each bar, no stop (the plate's face holds the cut bar's lower
+    # end), each on a post off a crossbar in front of the plate, its two arms round the plate's sides to the angle
+    # plate, 13.5 mm under the comb's (the wire head's lower guide passes under them, as under the comb)
+    z_min = min(z for _, z in EO.P45)
+    zb1 = z_min - 7.0                                   # the crossbar's top, under the cradles' lower ends
+    xa = M.COMB["arm_dx"]
+    yb = M.PLATE["t"] + 30.0                            # the angle plate's front face (alloy_models.edm_fixture)
+    parts = [pv.Box(bounds=(-xa - 7.0, xa + 7.0, -26.0, -13.0, zb1 - 12.0, zb1)).triangulate()]
+    for sx in (-1.0, 1.0):
+        parts.append(pv.Box(bounds=(sx * xa - 7.0, sx * xa + 7.0, -13.0, yb, zb1 - 12.0, zb1)).triangulate())
+    for x, z in EO.P45:
+        parts += [EO.cradle45(x, z, stop=False, reach=reach), _post45(x, z, 0.0, 14.0, 26.0, zb1)]
+    c45 = parts[0]
+    for m in parts[1:]:
+        c45 = c45.merge(m)
+    sc.add("c45/cradles", c45, EO.FIX, "c45", specular=0.25, shown=False)
+    out["c45"].append("c45/cradles")
+    sc.parent["c45"] = "edm_fix"
+    sc.gmat["c45"] = T(tuple(E.PC))
+    # the stand: the same cradles with a stop at each foot (edm_orientations' default), as high as in the EDM, on a post
+    # beside the lid's rest; its frame parallel to the EDM's, so a bar goes onto it as it came off
+    Z45 = float(E.PC[2])
+    shift = 12.0 + 0.3 - min(t_low)                     # along the axis: the bar's lowest corner 0.3 mm off the stop
+    reach_s = t_g + shift - tip - 3.0
+    parts = [pv.Box(bounds=(-60.0, 60.0, -26.0, -13.0, Z45 + zb1 - 12.0, Z45 + zb1)).triangulate(),
+             pv.Cylinder(center=(0.0, -19.5, (12.0 + Z45 + zb1 - 12.0) / 2), direction=(0, 0, 1), radius=14.0,
+                         height=Z45 + zb1 - 24.0, resolution=24).triangulate(),
+             pv.Box(bounds=(-70.0, 70.0, -80.0, 41.0, 0.0, 12.0)).triangulate()]
+    for x, z in EO.P45:
+        parts += [EO.cradle45(x, z, cz=Z45, stop=True, reach=reach_s), _post45(x, z, Z45, 14.0, 26.0, Z45 + zb1)]
+    stand = parts[0]
+    for m in parts[1:]:
+        stand = stand.merge(m)
+    sc.add("stand45/stand", stand, EO.FIX, "stand45", specular=0.25)
+    out["stand"].append("stand45/stand")
+    # in front of the cabinet, 175 mm past the lid's rest; the bars' free ends no further out than the jar's stand
+    at = E.world((E.PC[0] + 470.0 + 170.0 + 175.0, ymin - 100.0, 0.0))
+    at[2] = 0.0
+    Rb = np.eye(4)
+    Rb[:3, :3] = sc.world(body)[:3, :3]
+    sc.gmat["stand45"] = T(tuple(at)) @ Rb
+    out["on_stand"] = [T(tuple(np.array([x, 0.0, Z45 + z]) + EO.D45 * shift - EO.UP45 * SETTLE45)) for x, z in EO.P45]
+    out.update(t_g=t_g, reach=reach, reach_s=reach_s, shift=shift, foot_mm2=foot_a, root_mm2=root_a, sparks=sparks,
+               area=float(sum(foot_a) + sum(root_a)))
+    print(f"45 deg bars: grasp {t_g:.1f} mm along the axis, cradles to {reach:.1f} (stand {reach_s:.1f}), "
+          f"shift on the stand {shift:.2f}; cut {out['area']:.0f} mm^2 (feet {foot_a[0]:.1f}, roots {root_a[0]:.1f} "
+          f"each); stand at {np.round(at, 0)}", flush=True)
+    return out
+
+
 def build_lab():
     """The whole lab (setup_lab.build) with this chapter's own pieces in it. -> a dict of everything movie() uses."""
     import r8_test as RT
@@ -904,6 +1033,7 @@ def build_lab():
     for name, (mesh, col) in M.rinse_lid().items():
         sc.add(f"ipa lid/{name}", mesh, col, "ipalid", specular=0.4)
     sc.gmat["ipalid"] = T(tuple(jar_at + (0, 0, M.JAR["z1"] + M.JAR["ring_h"])))
+    b45 = build_45(sc, E, erig, ymin) if DO45 else None       # round 21 (V4, #518): the bars at 45 deg
     # the MiR: setup_lab's unit 0, its cups holder swapped for this run's low pockets, the rack and the tongs
     u0 = Unit8(sc, units[0])
     sc.alpha[f"{u0.name}/holder"] = 0.0
@@ -952,7 +1082,7 @@ def build_lab():
     ins.move({"crosshead": (XH_REST, XH_REST)})(1.0)          # round 11: under the junction box (section 7)
     return dict(sc=sc, L=L, F=F, rigs=rigs, units=units, W=W_, D=D, E=E, erig=erig, ins=ins, fur=fur, qt=qt,
                 u0=u0, bar_xs=bar_xs, glow=glow, jar_at=jar_at, rest_at=rest_at, sf_tcp=sf_tcp, sf_close=sf_close,
-                sf_parts=sf_parts)
+                sf_parts=sf_parts, b45=b45)
 
 
 def movie():
@@ -1180,6 +1310,121 @@ def _movie(B):
         rb.release(parent)
         rb.grasp("sfing")
 
+    b45 = B.get("b45")
+
+    def comb_names():
+        return [nm for gr in ["edm_comb"] + [f"edm_pin{k}" for k in range(4)] for nm in sc.members(gr)]
+
+    def plate_names():
+        return sorted(set(sc.members("plate") + [n_ for n_ in sc.actors if n_.startswith("plate/")]))
+
+    def bars45():
+        """Round 21 (V4, #518): PR #328's bars printed at 45 deg through the same EDM (notes/edm_orientations.md):
+        another plate and the cradles in place of the comb (crossfades), one pass of the wire, and the arm lifting each
+        bar off its cradle along its own axis onto the stand beside the jar."""
+        CAM_45 = [tuple(E.world(E.PC + (-430, -640, 210))), tuple(E.world(E.PC + (5, -45, -15))), (0, 0, 1)]
+        # the pick from beside the jar, the arm coming in from the left; the stand close up from its far side, low, the
+        # dock's AprilTag post (265 mm further on) out of the frame to the right
+        CAM_45P = [tuple(E.world(E.PC + (650, -800, 520))), tuple(E.world(E.PC + (20, -90, 20))), (0, 0, 1)]
+        CAM_45S = [tuple(E.world(E.PC + (1000, -760, 120))), tuple(E.world(E.PC + (800, -470, -20))), (0, 0, 1)]
+        new = b45["plate"] + [nm for ns in b45["bars"] for nm in ns] + b45["c45"]
+        old_ = plate_names() + comb_names()
+        st["cap"] = ("Bars printed at 45 deg go through the same EDM (notes/edm_orientations.md). Another plate with four, "
+                     "each standing out forward and up from its face on thin support walls, goes on the same receiver, "
+                     "and a row of cradles at 45 deg, one under each bar, in place of the comb (the swaps are not "
+                     "shown; the cradles are our design).")
+        status(sc, Arm="waiting", Plate="a plate with four bars at 45 deg, on edge", EDM="door down",
+               Bar="6 specimens in the rack; 4 bars at 45 deg on the plate")
+        f_out, f_in = fade(old_, 1.0, 0.0), fade(new, 0.0, 1.0)      # one after the other: the plates coincide
+        step(2.6, lambda u: (f_out(min(1.0, 2.0 * u)), f_in(max(0.0, 2.0 * u - 1.0))), hold=0.4, cam=CAM_45,
+             labels=[("bars at 45 deg, on support walls", tuple(E.world(E.PC + (-45, -62, 10))), (0.16, 0.24)),
+                     ("cradles at 45 deg", tuple(E.world(E.PC + (45, -30, -35))), (0.70, 0.78))])
+        st["cap"] = "Door up; the tank fills."
+        status(sc, EDM="tank filling")
+        step(1.2, edm.move({"door": (None, 0.0), "~door": (None, 0.8)}), labels=[])
+        step(1.0, edm.move({"glow": (None, 0.55)}), hold=0.1)
+        xs = [E.PC[0] + x for x, _ in EO.P45]
+        zs = [[E.PC[2] + z for z in zz] for zz in b45["sparks"]]
+        x0, x1 = max(xs) + 12.0, min(xs) - 12.0          # right to left: the head is parked to the right
+        freed = set()
+        n45 = len(xs)
+
+        def cut45(u):
+            x = x0 + (x1 - x0) * u
+            E.set_head(x)
+            pts, done = [], 0.0
+            for i, bx in enumerate(xs):
+                if bx - 5.0 < x < bx + 5.0:
+                    jit = np.sin(np.arange(len(zs[i])) * 2.7 + u * 90.0) * 1.2
+                    pts += [(x + j, E.wire_y - 1.0, z) for j, z in zip(jit, zs[i])]
+                if x <= bx - 5.0 and i not in freed:
+                    freed.add(i)
+                    g = f"b45_{i}"                 # it settles 0.5 mm onto its cradle's floor, square to it
+                    sc.gmat[g] = T(tuple(-SETTLE45 * EO.UP45)) @ sc.gmat[g]
+                done += 1.0 if i in freed else (max(0.0, (bx + 5.0) - x) / 10.0 if x < bx + 5.0 else 0.0)
+            if pts:
+                sc.set_mesh("edm sparks", pv.PolyData(np.array(pts)))
+                sc.alpha["edm sparks"] = 1.0
+            else:
+                sc.alpha["edm sparks"] = 0.0
+            status(sc, EDM=f"cutting: {done:.1f} of {n45} bars at 45 deg")
+        foot, root = b45["foot_mm2"][0], b45["root_mm2"][0]
+        st["cap"] = (f"One pass of the wire frees all four: each bar's oblique foot ({foot:.0f} mm^2, its 10 x 6 mm end "
+                     f"cut at 45 deg) and the roots of its {len(EO.SUP_T)} support walls ({root:.0f} mm^2), "
+                     f"{b45['area']:.0f} mm^2 in all: at GF's 300 mm^2/min, at least {b45['area'] / 300.0:.1f} minutes. "
+                     "Each settles 0.5 mm into its cradle, supports and all.")
+        status(sc, EDM="cutting")
+        h0 = E.head_x
+        step(1.0, RB.both(edm.move({"~body": (None, 1.0), "~door": (None, 1.0 / 0.82)}),
+                          lambda u: E.set_head(h0 + (x0 - h0) * u)), hold=0.0, cam=CAM_45, labels=[])
+        step(5.2, cut45, hold=0.2)
+        sc.alpha["edm sparks"] = 0.0
+        status(sc, EDM="cut; draining")
+        step(1.2, edm.move({"glow": (None, 0.0)}), hold=0.1)
+        step(1.4, RB.both(edm.move({"door": (None, 1.0), "~body": (None, 0.55), "~door": (None, 0.0)}),
+                          lambda u: E.set_head(x1 + (h0 - x1) * u)), hold=0.1)
+        status(sc, EDM="door down")
+        in45 = edir((0.0, 1.0, 0.0))                   # level, into the machine, as the flat bars are taken
+        ax45 = edir(EO.D45)                             # the bar's axis, foot to free end
+        t_g = b45["t_g"]
+
+        def fp(p_, c):
+            """The specimen fingers level at p_, pointing into the machine, their blades either side of the bar's 10 mm
+            grip end: the blades reach 10 mm past p_ and stand 4 mm over and under it, over the bar's supports and clear
+            of its cradle's walls (checked in build_45's numbers: the cradle stops at reach)."""
+            return SF(lvl(p_, in45), c)
+        order = sorted(range(n45), key=lambda i: -EO.P45[i][0])     # from the stand's side (EDM +x) across
+        for j, i in enumerate(order):
+            g = f"b45_{i}"
+            fast = 1.0 if j == 0 else 0.35
+            if j == 0:
+                st["cap"] = ("The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its "
+                             "own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at "
+                             "each one's foot (our design).")
+            elif j == 1:
+                st["cap"] = ("The other three the same way (shown faster). Their supports come off before the bars "
+                             "are rinsed, heat treated and tested (not shown).")
+            status(sc, Arm=f"bar at 45 deg, {j + 1} of {n45}", Bar=f"bar at 45 deg {j + 1} of {n45}, with its supports")
+            p_g = held_point(sc, g, EO.D45 * t_g)
+            go_clear(back(fp(p_g, C_SPEC_OPEN), 110.0), secs=1.8 * fast, grip=C_SPEC_OPEN,
+                     cam=CAM_45P if j == 0 else None, labels=[])
+            lin(fp(p_g, C_SPEC_OPEN), 0.8 * fast)
+            grip(C_SPEC, 0.4 * fast)
+            take(g)
+            lin(fp(p_g + ax45 * 100.0, C_SPEC), 0.9 * fast)          # along its own axis, off the cradle
+            Ws = sc.world("stand45")
+            foot_s = b45["on_stand"][i][:3, 3]
+            p_s = (Ws @ np.r_[foot_s + EO.D45 * t_g, 1.0])[:3]
+            go_clear(fp(p_s + ax45 * 100.0, C_SPEC), secs=2.2 * fast,
+                     cam=CAM_45S if j == 0 else None,
+                     labels=[("stand for the bars at 45 deg", tuple((Ws @ np.r_[0.0, -30.0, Z45 + 60.0, 1.0])[:3]),
+                              (0.72, 0.30))] if j == 0 else [])
+            lin(fp(p_s, C_SPEC), 0.8 * fast)                          # down its cradle, 0.3 mm short of the stop
+            give(g, "stand45")
+            grip(C_SPEC_OPEN, 0.35 * fast)
+            lin(back(fp(p_s, C_SPEC_OPEN), 100.0), 0.6 * fast, labels=[])
+        status(sc, Plate="the plate with the 45 deg bars' stubs, for the bin", Bar="")
+
     # key points
     aco_bp = W.world(W.bp())
     aco_x = aco_bp[0] - 146.0
@@ -1208,6 +1453,16 @@ def _movie(B):
             g = f"zbar{j}"
             sc.parent[g] = "rack"
             sc.gmat[g] = T((RT.SPEC_X[RT.Z_SLOTS[j]], 0.0, RT.TRAY["floor"] + 0.5))
+        if b45 is not None:            # round 21 (V4, #518): the cradles in the comb's place, the 45 deg bars on the stand
+            for nm in comb_names():
+                sc.alpha[nm] = 0.0
+            for nm in b45["c45"]:
+                sc.alpha[nm] = 1.0
+            for i, ns in enumerate(b45["bars"]):
+                sc.parent[f"b45_{i}"] = "stand45"
+                sc.gmat[f"b45_{i}"] = b45["on_stand"][i]
+                for nm in ns:
+                    sc.alpha[nm] = 1.0
         amr.set(edm_x, WH.Y_FACE_S + 230.0 + P.MIR["W"] / 2, 180.0)
     if JUMP > 6:
         amr.set(0.0, Y_TF, 0.0)
@@ -1697,8 +1952,11 @@ def _movie(B):
             give(g, "rack")
             grip(C_SPEC_OPEN, 0.35 * fast)
             lin(up_(SF(A.down(p_in, spin=sp), C_SPEC_OPEN), 60.0), 0.5 * fast)
+        if b45 is not None:
+            bars45()
         fingers(False, None, "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.")
-        status(sc, Arm="recapping the IPA jar", Bar=f"{4 + len(zbars)} specimens in the rack, dry")
+        status(sc, Arm="recapping the IPA jar", Bar=f"{4 + len(zbars)} specimens in the rack, dry" +
+               ("; 4 bars at 45 deg on their stand" if b45 is not None else ""))
         st["cap"] = "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin."
         go(Tw=A.down(rest_g + (0, 0, 80), spin=0.0), secs=1.4, grip=0.0, cam=CAM_JAR)
         lin(A.down(rest_g, spin=0.0), 0.5)
@@ -2092,6 +2350,11 @@ def _movie(B):
     st["cap"] = ("Done: printed flat and vertical, depowdered, cut, rinsed, heat treated and pulled at two temperatures, "
                  "every arm move collision-checked. The comb, the troughs, the clamps, the jar's lid, the rack, the tongs, "
                  "the quench basket and the specimen fingers are our designs.")
+    if b45 is not None:                # round 21 (V4, #518)
+        st["cap"] = ("Done: printed flat and vertical, depowdered, cut, rinsed, heat treated and pulled at two temperatures, "
+                     "and bars printed at 45 deg cut onto their stand, every arm move collision-checked. The comb, the "
+                     "troughs, the 45 deg cradles and their stand, the clamps, the jar's lid, the rack, the tongs, the "
+                     "quench basket and the specimen fingers are our designs.")
     status(sc, Arm="parked")
     step(3.0, None, hold=3.0, cam=CAM_WIDE, labels=lbl[:3])
     print(f"highest forearm/wrist point {rb.max_z_world:.0f} mm", flush=True)
@@ -2102,6 +2365,10 @@ def _movie(B):
         meta_path = OUT / f"{NAME}.json"
         if meta_path.exists():
             meta = json.loads(meta_path.read_text())
+            if b45 is not None:        # round 21 (V4, #518): the 45 deg plate's cut, measured on the meshes
+                meta["bars45"] = dict(n=len(EO.P45), feet_x_z_mm=EO.P45, foot_mm2=round(b45["foot_mm2"][0], 1),
+                                      roots_mm2=round(b45["root_mm2"][0], 1), cut_area_mm2=round(b45["area"]),
+                                      cradle_reach_mm=b45["reach"], grasp_from_foot_mm=b45["t_g"])
             meta.update(numbers=dict(specimen=M.E8_SUB, plate=M.PLATE, cut_area_mm2=round(total),
                                      stress_strain=SS, stress_strain_hot=SS_HOT, hot_C=HOT_C, mir_speed_mm_s=MIR_SPEED,
                                      mir_accel_mm_s2=P.MIR_ACCEL, comb=M.COMB, jar=M.JAR, rack=RT.TRAY,

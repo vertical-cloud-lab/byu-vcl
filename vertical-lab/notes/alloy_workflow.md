@@ -1,3 +1,49 @@
+## Round 21 (V4, #518): bars printed at 45 deg through the EDM
+
+PR #328's third orientation now goes through the chapter's EDM, after the six bars of the chapter's own plate are in the
+rack and before the specimen fingers go back in their stand: about 32 s at the end of section 5. The geometry is
+`edm_orientations.py`'s (set-up 3: `bar45`, `cradle45`, `P45`), imported rather than copied; what the set-up needed
+for a robot to handle it, and the faults in the figure's version, are in notes/edm_orientations.md (round 21). The
+flat bars' flow (the test bar, the comb, the ejector pins, the dip and blow, the Instron) is unchanged, and
+`CH5_45=0` leaves the insert out.
+
+1. **Another plate, and cradles in the comb's place (crossfades).** "Another plate with four, each standing out forward
+   and up from its face on thin support walls, goes on the same receiver, and a row of cradles at 45 deg, one under
+   each bar, in place of the comb (the swaps are not shown; the cradles are our design)." The bars can't share the
+   chapter's plate, and the comb can't drop out of their way, since the wire head's lower guide passes under it (the
+   numbers are in the other note). The cradles sit on a crossbar in front of the plate and two arms round its sides to
+   the angle plate, 13.5 mm under the comb's. The old plate fades out before the new one fades in: they coincide.
+2. **One pass of the wire.** Door up, the tank fills, the body and door go see-through as in section 4, and the head
+   runs right to left across the four, sparking at each bar's oblique foot and at the roots of its 15 support walls.
+   The caption's numbers are measured on the meshes (the caps at the wire's plane): 85 mm^2 of foot and 84 mm^2 of
+   walls a bar, 675 mm^2 in all, at least 2.3 minutes at GF's 300 mm^2/min. Each bar settles onto its cradle, supports
+   and all (0.45 mm, drawn 0.05 mm short of the floor: a part lying exactly on another reads as a contact in some frames
+   and not in others, and the audit allows a held part only what it touches in its first and last frames held).
+3. **The arm lifts each one off along its own axis onto a stand.** The specimen fingers, level, take the bar 13 mm from
+   its free end (the blades stand over the bar and its supports, clear of the cradle, whose channel stops 3 mm short of
+   their tips); the grasp point moves 100 mm up the bar's axis; a joint move takes it to the stand, and it slides 100 mm
+   down that cradle to 0.3 mm short of its stop. The first bar at full speed, the other three at 0.35 ("shown faster").
+   The stand (our design) is the same four cradles with their stops, on a post in front of the EDM's cabinet, 175 mm
+   past the lid's rest and 270 mm from the EDM dock's AprilTag post; its frame is parallel to the EDM's, so each bar goes
+   on as it came off, and its free end is no further out than the jar's stand.
+4. **Then as before,** with the plate in the EDM "for the bin" now the 45 deg plate with the bars' stubs. `CH5_FROM=6`
+   and `7` start from that state (the cradles in, the comb out, the four bars on the stand).
+
+Captions in order: the swap; "Door up; the tank fills."; the cut and its area; "The arm takes each bar by its upper end,
+13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same
+cradles, with a stop at each one's foot (our design)."; "The other three the same way (shown faster). Their supports
+come off before the bars are rinsed, heat treated and tested (not shown)."
+
+**Left out, and why.** The bars aren't rinsed: with their walls they are 63 mm across at the upper end and the IPA jar
+is 28 mm inside. Removing the supports, and rinsing, heat treating and testing the 45 deg bars, are not shown. The
+plate swap and the cradle swap are crossfades; a lab would want a second receiver or the arm to make both swaps.
+
+**Found on the way, not changed.** At the chapter's start the comb waits dropped with the head parked 150 mm left of
+the plate's centre, and its left arm (x -172 to -51.5 mm about the plate's centre, y -12 to -2, z -173.5 to -161.5)
+lies inside the lower guide's box (x -185 to -115, z -207 to -142) until the comb rises in section 3: a 57 x 10 x 12 mm
+overlap, under the table's top, that the movers check leaves out as a contact the comb started with. Frame 1561 (the
+lower trough 6 mm into vertical bar 1 as the comb rises) is unchanged.
+
 ## Round 11: chapter 5 after Sterling's review of 2026-11-13
 
 Two of Sterling's points on the round-10 long-form were this chapter's: "at 32:57 the arm passing through the camera /

@@ -95,16 +95,27 @@ def z_bar(x, z, cz=0.0):
     return bar_long_y().translate((x, 0.0, cz + z), inplace=False)
 
 
-def bar45(x, z, cz=0.0):
+FOOT_IN = 6.0                           # bar45(buried=True): the foot this far inside the plate, along the bar's axis
+A45 = math.radians(45.0)
+D45 = np.array([0.0, -math.cos(A45), math.sin(A45)])     # a 45 deg bar's axis, foot to free end: forward and up
+UP45 = np.array([0.0, math.sin(A45), math.cos(A45)])     # the normal of its upper face (the one its supports hang from)
+SUP_T = tuple(float(t) for t in np.arange(8.0, 96.0, 6.0))   # along the axis from the foot: one support wall at each
+
+
+def bar45(x, z, cz=0.0, buried=False):
     """A bar printed at 45 deg, standing out forward and up from its foot at the plate's face, hung from support walls
-    above it (the side that faced the plate in the printer); -> (bar, supports)."""
-    b = M.bar_mesh().translate((0.0, -E["L"] / 2 - 6.0, -E["T"] / 2), inplace=False)   # foot 6 mm inside the plate
+    above it (the side that faced the plate in the printer); -> (bar, supports).
+
+    buried=False (the figures): the bar's end 6 mm in front of the plate's face along its axis, so only the walls reach
+    the plate. buried=True (chapter 5, round 21): its foot FOOT_IN mm inside the plate, as printed, so the wire cuts the
+    oblique foot as well as the walls' roots."""
+    sh = FOOT_IN if buried else -6.0
+    b = M.bar_mesh().translate((0.0, -E["L"] / 2 + sh, -E["T"] / 2), inplace=False)
     b.rotate_x(-45.0, point=(0, 0, 0), inplace=True)                  # -y -> forward and up
     b.translate((x, 0.0, cz + z), inplace=True)
-    d = np.array([0.0, -math.cos(math.radians(45)), math.sin(math.radians(45))])
-    up = np.array([0.0, math.sin(math.radians(45)), math.cos(math.radians(45))])     # the bar's upper face's normal
+    d, up = D45, UP45
     sup = None
-    for t in np.arange(8.0, 96.0, 6.0):
+    for t in SUP_T:
         p = np.array([x, 0.0, cz + z]) + d * t + up * (E["T"] / 2)                 # on the bar's upper face
         y_face = 0.0
         if p[1] >= y_face:
@@ -121,10 +132,15 @@ def trough(x, z, cz=0.0, reach=102.0):
         _box(x + 6, x + 8, -reach, -6.0, top, top + 4))
 
 
-def cradle45(x, z, cz=0.0):
-    """A cradle at 45 deg under a 45 deg bar: a channel 0.5 mm under its lower face, with an end stop near the plate."""
-    c = _box(-8, 8, -98.0, -10.0, -4.0, 0.0).merge(_box(-8, -6, -98.0, -10.0, 0.0, 4.0)).merge(
-        _box(6, 8, -98.0, -10.0, 0.0, 4.0)).merge(_box(-8, 8, -12.0, -10.0, 0.0, 9.0))
+def cradle45(x, z, cz=0.0, stop=True, reach=98.0):
+    """A cradle at 45 deg under a 45 deg bar: a channel 0.5 mm under its lower face, from 10 mm out along the bar's axis
+    to `reach`, with an end stop near the plate (stop=False: none; chapter 5 leaves it off, since at 10-12 mm out it
+    stands in the bar's own foot, and the plate's face holds the cut bar's lower end; a shorter `reach` leaves the bar's
+    upper end open for the specimen fingers' blades, as chapter 5's troughs do)."""
+    c = _box(-8, 8, -reach, -10.0, -4.0, 0.0).merge(_box(-8, -6, -reach, -10.0, 0.0, 4.0)).merge(
+        _box(6, 8, -reach, -10.0, 0.0, 4.0))
+    if stop:
+        c = c.merge(_box(-8, 8, -12.0, -10.0, 0.0, 9.0))
     c.translate((0.0, 0.0, -E["T"] / 2 - 0.5), inplace=True)
     c.rotate_x(-45.0, point=(0, 0, 0), inplace=True)
     return c.translate((x, 0.0, cz + z), inplace=False)
@@ -185,11 +201,14 @@ def panel_z():
     return common(parts, x_wire=-28.0)
 
 
+P45 = ((-45.0, -55.0), (-15.0, -55.0), (15.0, -55.0), (45.0, -55.0))   # set-up 3: each 45 deg bar's foot (x, z)
+
+
 def panel_45():
     parts = []
-    for x in (-45.0, -15.0, 15.0, 45.0):
-        b, s = bar45(x, -55.0)
-        parts += [(b, C_45, 1.0), (s, SUP, 1.0), (cradle45(x, -55.0), FIX, 1.0)]
+    for x, z in P45:
+        b, s = bar45(x, z)
+        parts += [(b, C_45, 1.0), (s, SUP, 1.0), (cradle45(x, z), FIX, 1.0)]
     return common(parts, x_wire=-28.0)
 
 
