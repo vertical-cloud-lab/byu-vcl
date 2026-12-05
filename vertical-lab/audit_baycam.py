@@ -40,6 +40,9 @@ import services  # noqa: E402
 
 CAM = ("baycam",)            # services.bay_groups: baycam, baycamrig, ...pan, ...head, baycamf..., and "2" at Shuttle 2
 BAYS = int(os.environ.get("BAYCAM_BAYS", "2"))     # for a clip without them: 2 = both Shuttles' bays, 1 = Shuttle 1's
+# round 21 (V4, #518): BAYCAM_STEPS=<mm> also records, for every sub-step, the nearest approach under that many mm (the
+# report's "steps_under_mm", and a line printed per sub-step), to find which move to change
+STEPS_MM = float(os.environ.get("BAYCAM_STEPS", "0") or 0)
 
 
 def cam_groups(sc) -> list[str]:
@@ -54,6 +57,8 @@ class Clearance:
     def __init__(self):
         self.best = dict(mm=float("inf"))
         self.frames = self.measured = 0
+        self.steps: list[dict] = []          # BAYCAM_STEPS: each sub-step's nearest approach under STEPS_MM
+        self._step = None
 
     def __call__(self, sc):
         import collide
@@ -74,13 +79,21 @@ class Clearance:
             parts = [("arm " + b.name, b) for b in chk.arm.links.values()] + \
                     [("gripper " + b.name, b) for b in chk.arm.grip.values()] + \
                     [("held " + b.name, b) for b in chk.held_bodies if collide._visible(sc, b.name)]
+            if STEPS_MM > 0:
+                k = len(sc.substeps)                     # the sub-step this frame belongs to
+                if self._step is None or self._step["step"] != k:
+                    if self._step is not None and self._step["mm"] != float("inf"):
+                        self._step["frames"] = sc.n - self._step["first"]      # the sub-step's length, to name the move
+                    self._step = dict(step=k, label=sc.label, caption=sc.caption[:90], mm=float("inf"), first=sc.n)
+                cur = self._step
             for what, a in parts:
                 if a.tf is None:
                     continue
                 alo, ahi = a.box(a.tf)
                 for c, (clo, chi) in zip(cams, boxes):
                     gap = float(np.linalg.norm(np.maximum(0.0, np.maximum(alo - chi, clo - ahi))))
-                    if gap >= self.best["mm"]:
+                    lim = max(self.best["mm"], min(STEPS_MM, cur["mm"])) if STEPS_MM > 0 else self.best["mm"]
+                    if gap >= lim:
                         continue
                     c.ensure()
                     d = float(fcl.distance(a.obj, c.obj, fcl.DistanceRequest(), fcl.DistanceResult()))
@@ -88,6 +101,10 @@ class Clearance:
                     if d < self.best["mm"]:
                         self.best = dict(mm=d, frame=sc.n, label=sc.label, arm=rb.prefix, part=what, camera=c.name,
                                          camera_group=c.group)
+                    if STEPS_MM > 0 and d < min(STEPS_MM, cur["mm"]):
+                        if cur["mm"] == float("inf"):
+                            self.steps.append(cur)
+                        cur.update(mm=round(d, 1), frame=sc.n, arm=rb.prefix, part=what, camera=c.name)
 
 
 _init, _step, _save, state = scene.Scene.__init__, scene.Scene.step, scene.Scene.save, {}
@@ -149,12 +166,17 @@ def save(self):
         closest_approach=best,
         frames_measured=clr.frames,
         distance_queries=clr.measured,
+        **({"steps_under_mm": dict(mm=STEPS_MM, steps=clr.steps)} if STEPS_MM > 0 else {}),
         method="FCL distance between each arm link, gripper part and held body and each visible bay-camera body, "
                "every checked frame, on the meshes collide.py checks (arm links decimated to 8000 triangles); a "
                "negative or zero distance would be a collision, which the audit above counts",
         by="audit_baycam.py (round 21)")
     path.write_text(json.dumps(rep, indent=1) + "\n")
     b = rep["bay_camera"]
+    for t in clr.steps:
+        print(f"{self.name}: sub-step {t['step']} ({t['label']}, frames {t['first']}+{t.get('frames', '?')}) nearest "
+              f"{t['mm']} mm at frame {t['frame']}: {t['part']} "
+              f"to {t['camera']} | {t['caption']}", flush=True)
     print(f"{self.name}: bay cameras ({len(groups)} groups, {b['bodies']} bodies): {b['arm_frames_in_collision_with_it']} "
           f"arm frames and {b['mover_frames_in_collision_with_it']} mover frames in collision with them; closest "
           f"approach {best} -> {path.relative_to(HERE)}", flush=True)
