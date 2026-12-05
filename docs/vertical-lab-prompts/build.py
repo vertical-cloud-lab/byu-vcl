@@ -332,8 +332,8 @@ and 18 PRs among them); "twin" threads build the digital twin of the manufacturi
 <section class="dalsec">
 <h2 class="part">Related prompts and comments in DAL</h2>
 <p class="fine">From <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab">vertical-cloud-lab/digital-alloy-lab</a>, picked by hand:
-Sterling's DAL prompts that fed the vertical lab or asked for the same kind of 3-D work, then the DAL threads its models,
-footage and numbers came from. Each label is 5–7 words; the line after it says where the link goes and who wrote it.</p>
+Sterling's DAL prompts that fed the vertical lab or asked for the same kind of 3-D work, then his DAL prompts from the last
+two weeks on the twin, the 3-D work and the 5 December plan, then the DAL threads the lab's models, footage and numbers came from. Each label is 5–7 words; the line after it says where the link goes and who wrote it.</p>
 {dal_html()}
 </section>
 
