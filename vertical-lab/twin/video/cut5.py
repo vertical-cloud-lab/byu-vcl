@@ -151,6 +151,8 @@ CARDS = {"changes": ("figs5_intro", "What changed in the twin"),
          "atomizer": ("figs5_intro", "The atomizer: design targets next to the lab's record"),
          "notes": ("figs5_intro", "Notes: real, assumed, simulated"),
          "labs": ("figs5_labs", "The lab comparison, like for like"), "takeaway": ("figs5_labs", "The takeaway")}
+if ROUND >= 6:          # round 6's results have their own chapter (T3, money tracked not limited, the shared stations)
+    CARDS.update(labs=("figs6_labs", "The lab comparison, like for like"), takeaway=("figs6_labs", "The takeaway"))
 
 
 def segment(name: str) -> dict:
@@ -653,7 +655,7 @@ def check() -> dict:
     if not I["is_median_seed"] and not os.environ.get("TWIN_VIDEO_SEED"):
         raise SystemExit("the replayed seed is not the arm's median seed")
     out["replay"] = dict(seed=I["seed"], is_median_seed=I["is_median_seed"], counters="end on the rows' own")
-    for mod in ("figs5_intro", "figs5_labs", "experiments", "floorspace_cut"):
+    for mod in ("figs5_intro", CARDS["labs"][0], "experiments", "floorspace_cut"):
         m, why = _mod(mod)
         if m is None or not hasattr(m, "check_numbers"):
             out[mod] = f"not checked: {why or 'no check_numbers()'}"

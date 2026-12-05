@@ -96,7 +96,8 @@ def replay5() -> dict:
     parts = []
     for camp, tn in FOLLOW5:
         st = L.arm_stats(arm, camp, T[tn][camp])
-        day = float(ms["days"][f"{camp}|{tn}"])
+        dk = f"{camp}|{tn}" if f"{camp}|{tn}" in ms["days"] else f"auto|{camp}|{tn}"     # round 6 keys by lab too
+        day = float(ms["days"][dk])
         parts.append(dict(campaign=camp, target=tn, seed=seed, day=day, reached=bool(day < horizon - 1e-9),
                           hit=int(st["hit"]), of=int(st["n"]), events=D.HERE / ms["events"]))
     return dict(seed=seed, events=D.HERE / ms["events"], run=Path(ms["events"]).name.split(".json")[0], row=row,
@@ -806,7 +807,8 @@ def _facts5(al: "Alloy", cu: "Alloy", base: dict) -> dict:
     rk = next(k for k in sorted(row, reverse=True) if k.startswith("r") and isinstance(row[k], dict)
               and "hpc" in row[k])                                   # the round's block of the row: r5 (later r6)
     hp = row[rk]["hpc"]
-    hpc = dict(cores=hp["cores"], per_day=hp["per_day"], seen_per_day=hp["add_per_day"], kept=hp["keep"])
+    hpc = dict(cores=hp["cores"], per_day=hp.get("per_day", hp.get("capacity_per_day")),   # round 6 renamed it
+               seen_per_day=hp["add_per_day"], kept=hp["keep"])
     for c in D.CAMPAIGNS:
         h = hp["campaigns"][c]
         hpc[c] = dict(evaluated=int(h["evaluated"]), evaluated_millions=round(h["evaluated"] / 1e6, 1),
