@@ -373,3 +373,24 @@ four short fixes. Nothing was rendered. Details: the README's "Round 20" section
 | Chapters 3 and 5's audits, re-run with the bond plates read as floor | ✅ chapter 3: 0 of 3,410 frames (192 as rendered); chapter 5: 3 (35 as rendered). With the plates back on `sb_steel`, chapter 3 gave its 192 again frame for frame. 🟡 chapter 5's `sb_steel` check and its re-run MiR250 report were left for round 21 (below) |
 | The gallery glazing's price | ✅ $5,125 ($3,690-6,560) for 61 ft² of glass and the 21 ft² staff door ([`safety/price_r20.py`](../safety/price_r20.py)). 💬 two questions are still unanswered: whether the staff door is priced at the glass rate, and whether $45-80/ft² is too high |
 | The turnaround's `PARK['left']` | ✅ deleted from `atom_base.py` and `atom_ground.ATOMIZER_SPOTS`; [`atom_parks_check.py`](../atom_parks_check.py) re-run: 18 parks, the nearest 110 mm from a prop |
+
+### Dec 5: "Round 21, part 1: documents and merges only" (round 21, part 1)
+
+The request: [PR #318, 2026-12-05](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7442367060),
+eleven points from [`integration-plan-2026-12-05.md`](integration-plan-2026-12-05.md), section 4. Nothing was rendered
+or uploaded. Details: the README's "Round 21, part 1" section.
+
+| Point | Status |
+|---|---|
+| 1. Merge PRs #328, #331 and #390; merge #332 with its counting bug fixed and its figures re-made | ✅ all four. R11 is 40 pieces of equipment. 🟡 the hours quoted, 207.7 a week, are what the fix gives on #332's own inputs; on this branch's upkeep model the re-made figures say 220.6 (5.5 FTE). Both are in [`bottleneck.md`](bottleneck.md) |
+| 2. From #321: `audit_mir.py`, `audit_baycam.py`, the scannable QR; run the two audits; comment on #320 and #321 | ✅ ported and run on chapters 1 to 7 and the 9:22 clip. No MiR250 body goes into anything (chapter 6: a touch at zero depth on a dock target's foot plate, 833 frames); nothing touches a bay camera, the arm's nearest approach 22.9 mm (chapter 4). Both comments posted; neither PR closed |
+| 3. #331's UPS prices into `ups.md` and `ups.py`; its links re-pointed | ✅ the GXT5LI-3000 and the PSI5-800; 🟡 the GXT5LI-1500 is still an estimate |
+| 4. `safety/handoffs.md`: PR #489 is a PR | ✅ four places, not two |
+| 5. README: "What the side studies found" | ✅ six paragraphs, each read from its branch that day; four of the six had runs in progress |
+| 6. `out/youtube.json`: `superseded_by`, the highlights and overviews; the newest public long-form is round 15's | ✅ and 13 videos that no file on this branch stands behind, ten of them #320's uploads of 4 November |
+| 7. The ledger: round 20, #385, the highlights | ✅ above |
+| 8. Chapter 5's `sb_steel` check; the re-run `alloy_workflow_mir.json` | ✅ 35 frames, round 18's as rendered, frame for frame; 0 of 5,249. It also found a cache that kept the old plates for later runs, fixed in `point_of_use.py` |
+| 9. This PR's "Open" list rewritten; #385's prompt log linked | ✅ |
+| 10. Issues #363 to #368: one line each naming the PR | ✅ all six pairs checked by the PR's branch name; none closed |
+| 11. The clips not on today's scene, with commands and times, in three groups | 🟡 being made when this row was written: timing runs of 25 clips were still going. The list is in [the run's reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7442379343) |
+| Left from the two PRs | ❌ #320's H2D and A1 mini cutaways (for Sterling: still wanted?); #321's 3 × 1 mm bar for the 68SC-2 and its two rows of the cabling clip's table; the VHX-S750E's refit to Keyence's outline |

@@ -264,3 +264,25 @@ either. `python3 audit_all.py summary` gathers them, with every other stream's b
   housing the frame comes out dark (chapter 2's latch, frame 632). The JSON is unaffected.
 - **FCL drops scale.** The movers check bakes scaled groups into the world; the arm checks still pass their matrices to
   FCL, and nothing an arm handles is drawn scaled except liquids.
+
+## Round 21 (2026-12-05): the MiR250s' bodies and the bay cameras, on every chapter
+
+Two checks from PR #321, ported onto today's code and run on chapters 1 to 7 and the 9:22 clip. Each wraps a clip under
+`ARM_AUDIT=1`, so one pass gives the clip's own audit and both of these:
+
+```bash
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_charge.py
+```
+
+- [`audit_mir.py`](../audit_mir.py) adds `warehouse.MirCheck` for every MiR250 it finds in the scene (a group that
+  carries `props.mir250()`'s body), with the arm that stands on it left to the arm check. A parked unit whose arm the
+  clip took off `sc.robots` is checked whole, arm included, which nothing did before. Unlike the movers check it counts
+  a contact at any depth, so it also reports faces that only touch: chapter 6's 833 frames are the skirt lying against
+  a dock target's foot plate at zero depth ([alloy_prep.md](alloy_prep.md)). Every other clip has none.
+- [`audit_baycam.py`](../audit_baycam.py) measures the least distance between the arm (links, gripper parts, whatever
+  it holds) and the bays' overhead cameras in every checked frame, and adds the cameras first to a scene that has none
+  (chapters 2 and 3). No frame has a contact; the nearest approach is 22.9 mm, in chapter 4.
+
+The table is in the README, under "The two audits (round 21)". One thing to know when running either with the bond
+plates changed (`POU_PLATE_MAT`): the floor props' cache now carries the plates' material in its name; before round
+21 a run with the old plates left a cache that later runs on the same machine read as today's floor.

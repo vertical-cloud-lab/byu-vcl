@@ -120,6 +120,8 @@ in sections 6-7, plus the movers listed under 3-5 above; round 10's own rules on
   20 mm inside the body) overlaps the plate by 10 x 50 mm at its rear corner: 10 mm to free, 12 on collide.depth's
   ladder. It is hidden under the body's overhang in every shot, but a real MiR's corner caster would ride onto the
   plate. The lab moved the Aconity's dock to chapter 5's stop, its post 120 mm clear (1c36cef), after the render.
+  **Round 21 (2026-12-05):** `alloy_workflow_mir.json` now holds the re-run on today's code, at 15 fps on round 18's
+  frames: **0 of 5,249** frames. The 210 above are in the file's history (`9c48633`).
 - The MiR body on the floor tape, the trays against the VLM's column supports and the shutter against the bay's walls,
   which the first passes showed, are not this chapter's: audit-a's movers check ignores the floor and its tape since
   d9184d6, and the coordinator's 063b014 fixed the VLM's.

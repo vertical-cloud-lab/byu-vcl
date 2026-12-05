@@ -399,6 +399,10 @@ the tilt does the rest (`bay_mount_check()`).
   - The front unit sees none.
 - **"Arm, least gap"** is against every `reach.py` pose, with the arm as capsules of 75 mm round its links
   (`bay_arm_clearance()`).
+  - Along the clips' own arm paths the gap is much smaller (round 21, `audit_baycam.py`, PR #321's check on today's
+    code): the forearm passes **22.9 mm** from the front unit's pan bracket at Shuttle 2 in chapter 4, a wrist 40.2 mm
+    from the front unit at Shuttle 1 in chapter 1 and 52.5 mm in chapter 7. Nothing touches in chapters 1 to 7 or the
+    9:22 clip, but the poses' 180 mm overstates the room there is (the README's "The two audits (round 21)").
 - **The front unit's place.** A unit in a front corner looking across kept 313 mm from the arm. But it saw 11-32 % of
   the room through the opening, so the middle won.
 

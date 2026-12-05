@@ -72,6 +72,97 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, part 1: documents and merges (2026-12-05)
+
+Sterling on #318 (2026-12-05): "Round 21, part 1: documents and merges only. No clip is re-rendered and no video is
+uploaded in this run." The audit behind it is [`notes/integration-plan-2026-12-05.md`](notes/integration-plan-2026-12-05.md),
+section 4. The long-form stays round 19's.
+
+- **Four stacked PRs are merged here:** #328 ([`edm_orientations.py`](edm_orientations.py),
+  [`notes/edm_orientations.md`](notes/edm_orientations.md)), #331 ([`procurement/`](procurement/)), #390
+  ([`highlight.py`](highlight.py), [`highlight_overview.py`](highlight_overview.py),
+  [`notes/highlight.md`](notes/highlight.md), [`out/highlight/`](out/highlight/)) and #332
+  ([`bottleneck.py`](bottleneck.py), [`notes/bottleneck.md`](notes/bottleneck.md)). #332's counting bug is fixed (the
+  second sieve-wash module counted twice from R7): R11 is **40** pieces of equipment. Its figures were re-made on this
+  branch's upkeep model, so R11's people's time reads **220.6 h a week (5.5 FTE)**, where #332's own inputs gave
+  207.7 h (5.2 FTE); the ladder is unchanged. The long-form's two figures from #328 and #332 are now plain stills from
+  `out/` (byte for byte what it took at their pinned commits), and `longform.py`'s unused pins are gone.
+- **From PR #321, on today's code:** [`audit_mir.py`](audit_mir.py), [`audit_baycam.py`](audit_baycam.py) and a QR
+  code on the packaging label that scans ([`out/packaging_qr.png`](out/packaging_qr.png); `python3 instruments_lab.py
+  qr` draws it and reads it back with OpenCV, as drawn and after JPEG compression). The audits' results are
+  [below](#the-two-audits-round-21). PR #321's published figures went into the notes: Keyence's outline of the
+  VHX-S750E ([`notes/instruments_char.md`](notes/instruments_char.md); the model is not refitted, its stage top is
+  33.5 mm low), and the glovebox's and the MIDI's supply in [`notes/services.md`](notes/services.md).
+- **What PR #320 and PR #321 leave behind** is in a comment on each
+  ([#320](https://github.com/vertical-cloud-lab/byu-vcl/pull/320#issuecomment-7443321514),
+  [#321](https://github.com/vertical-cloud-lab/byu-vcl/pull/321#issuecomment-7443686229)). Not brought over: #320's H2D and A1 mini cutaways, which exist nowhere else; #321's
+  3 × 1 mm bar for the 68SC-2 ([`instruments.instron_small()`](instruments.py) still draws 4 × 1.5 mm, which needs
+  2.5-2.8 kN on a 2 kN frame); its two rows of the cabling clip's table (`services.py` still says "not found" for the
+  glovebox's and the MIDI's supply); and its `tour.py` hooks, which draw the same pixels as today's wrappers.
+- **PR #331's UPS prices** are in [`notes/ups.md`](notes/ups.md) and [`ups.py`](ups.py): the GXT5LI-3000 at
+  $5,673.99 and the PSI5-800 at $1,465-1,708. The GXT5LI-1500 is still an estimate (about $3,000), so the twelve
+  come to about $29,500-31,000.
+- **[What the side studies found](#what-the-side-studies-found)** is new, above.
+- **[`out/youtube.md`](out/youtube.md)** now says what replaced each long-form, and lists the highlights, the
+  overviews and 13 videos that no file on this branch stands behind, ten of them PR #320's uploads of 4 November.
+  **The newest public long-form is round 15's** ([79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI));
+  rounds 16 to 19 are unlisted.
+- **[The ledger](notes/feedback_ledger.md)** has rows for PR #385's prompt log, the highlights and overviews, round 20
+  and this round.
+- **Round 20's two leftovers.** With the bond plates put back on `sb_steel` (`POU_PLATE_MAT=sb_steel`), chapter 5's
+  audit gives **35** frames: 2 arm frames and 33 moving-part frames, run for run and frame for frame what round 18's
+  audit recorded as rendered ([`alloy_workflow_r20_oldplates.json`](out/collisions/alloy_workflow_r20_oldplates.json)).
+  And [`alloy_workflow_mir.json`](out/collisions/alloy_workflow_mir.json) is the re-run on today's code: **0 of
+  5,249** frames. Until now it held round 11's 210 of 2,089.
+- **A cache bug that check found.** `point_of_use.floor_meshes` cached the floor props' merged meshes under a name
+  without the bond plates' material, so the `sb_steel` run left a cache that every later run on the same runner read
+  as today's floor (a 1 fps trial of chapter 1 showed the MiR250 on a bond plate in all 804 frames). The name now
+  carries the material. Only a runner that had run with `POU_PLATE_MAT` set was affected, and no committed result is.
+
+### The two audits (round 21)
+
+Each clip checked once on today's code at its own 15 fps, without rendering, two at a time through `runner_guard.py`:
+
+```bash
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_charge.py
+# -> out/collisions/<clip>.json (the clip's own audit), <clip>_mir.json (the MiR250 bodies) and
+#    <clip>_baycam.json (the same audit with a "bay_camera" section); chapter 5 has its own MiR250 check
+```
+
+| Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 bodies, frames in collision | Bay cameras, frames in collision | The arm's nearest approach to a bay camera |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ch. 1, charge (`alloy_charge`) | 3,435 | 4 | 0 | 0 (3 units) | 0 | 40.2 mm: a wrist, the front unit at Shuttle 1 (step 4/6) |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 | 0 (76 as rendered) | 0 | 0 (2 units) | 0, cameras added for the check | 387.7 mm |
+| Ch. 3, sieve and print (`alloy_print`) | 3,410 | 0 | 0 | 0 (1 unit) | 0, cameras added for the check | 496.4 mm |
+| Ch. 4, powder checks (`alloy_powder`) | 2,625 | 0 | 0 | 0 (3 units) | 0 | **22.9 mm**: the forearm, the front unit's pan bracket at Shuttle 2 (step 6/7) |
+| Ch. 5, cut and test (`alloy_workflow`) | 5,249 | 2 | 1 | 0 (its own check) | 0 | 429.7 mm |
+| Ch. 6, sample prep (`alloy_prep`) | 3,565 | 0 | 2 | **833** (3 units): a touch at zero depth | 0 | 102.0 mm: the wrist camera (Polish) |
+| Ch. 7, characterize (`alloy_characterize`) | 3,198 | 0 | 0 | 0 (3 units) | 0 | 52.5 mm: a wrist (iMicro) |
+| The 9:22 clip (`vlm_workflow`) | 1,425 | 0 | 0 | 0 (3 units) | 0 | 90.7 mm: a wrist (step 2/6) |
+
+- **The arm and moving-part columns are each clip's own audit, and they match the committed files,** so those were
+  left as they were. The exception is chapter 2. Its 76 frames as rendered are the held cup against its own halved
+  copy, which only the render draws for the cutaway; checked without rendering, on the whole furnace, it has none
+  ([`alloy_atomize_baycam.json`](out/collisions/alloy_atomize_baycam.json)). `alloy_atomize.json` stays the audit of
+  the frames as rendered.
+- **No MiR250 body goes into anything.** Chapters 1, 4 and 7 park two units with their arms, which the clips' own
+  audits leave out (the clip keeps only the working arm in `sc.robots`); here each is checked whole.
+- **Chapter 6's 833 frames are one stop, at zero depth.** While unit 0 stands at the mounting press
+  (`alloy_prep.X_PRESS`, the unit at x -800), the west face of its skirt lies exactly on the edge of the foot plate
+  under the Shuttle 1 dock's camera target (the post at (-1330, -1742), its 300 mm foot from x -1480 to -1180): the
+  two faces share the plane x = -1180, and the body's shell hangs 20 mm over the 12 mm plate. FCL counts coincident
+  faces as a hit; the clip's own moving-part check asks for a contact deeper than 1.5 mm and passes it. A second run
+  named the bodies and the contacts ([`alloy_prep_mir.json`](out/collisions/alloy_prep_mir.json), `round21`).
+  Stopping 20 mm further east, or the target 20 mm further west, clears it; nothing was changed, since that changes
+  the clip.
+- **Nothing touches a bay camera,** in any clip, by the arm or by a moving part. But the arm's own paths come much
+  closer than [`services.py`](services.py)'s check at `reach.py`'s poses had said (180 mm for the front unit): 22.9 mm
+  in chapter 4, 40.2 mm in chapter 1 and 52.5 mm in chapter 7. That is little margin for a real arm, so the front
+  units' place, or those three moves, is worth another look before anything is built.
+- **Chapters 2 and 3 have no bay camera in their own scenes** (they build a floor of their own), so the audit added
+  the lab's four units at both bays for the check. Their videos don't show them.
+- Each run took 4 to 20 minutes: chapters 2 and 3 about 5, the chapters on `setup_lab.build` and the 9:22 clip 8 to 20.
+
 ## Round 20: tidy-ups after round 19 (2026-12-02)
 
 Sterling on #318 (2026-12-02): four short fixes. Nothing was rendered, and the long-form stays round 19's.
@@ -2115,7 +2206,8 @@ sha256 is in `out/youtube.json`.
     starting or ending in collision;
   - chapter 7: 1 frame, the wrist grazing the VHX's stand;
   - chapters 1 and 2 and the 8:37 clip: 0;
-  - the MiR250 bodies aren't checked in chapters 2-7 (#321's `audit_mir.py` wasn't brought over).
+  - the MiR250 bodies aren't checked in chapters 2-7 (#321's `audit_mir.py` wasn't brought over). *Round 21 brought it
+    over and ran it: [the two audits](#the-two-audits-round-21).*
 - **The rePowder:** #327's lid (hinged at the back) isn't in chapter 2 yet; its notes list the edits. Its clamps,
   fittings, chamber door and viewport aren't refitted. Arm 2 opening the container's flange clamp isn't animated, and in
   the side view of the latch arm 1's gripper hides the lever.
@@ -2202,7 +2294,8 @@ with eight agents rendering, auditing and encoding on the runner's 4 cores and 1
   - **Chapter 3:** 4 min 14 s. 0 of 1112 in collision, where round 7 had 97.
 - **Still open:**
   - Chapter 3 was rendered against round 7's EDM and Instron models in the background.
-  - The MiR bodies aren't collision-checked here: #321's `audit_mir.py` wasn't brought over.
+  - The MiR bodies aren't collision-checked here: #321's `audit_mir.py` wasn't brought over. *(It was in round 21:
+    [the two audits](#the-two-audits-round-21).)*
 
 ### Scaling up: an EOS M 400-4 and a Meltio robot cell
 
@@ -2476,7 +2569,7 @@ unique alloys fully tested and printed."
 ### Other PRs
 
 - **#321's MiR250 ramps** are brought over into `props.py` (`ramp_secs`, `ramp_peak`, `ramp_frac`, `s_curve`, and
-  `unease`, there rather than in `scene.py`). Chapters 2–7 drive with them. Its `audit_mir.py` wasn't brought over.
+  `unease`, there rather than in `scene.py`). Chapters 2–7 drive with them. Its `audit_mir.py` wasn't brought over (it was in round 21).
 - **#320 and #321 had nothing newer** than the commits `longform.py` pins (`5a39245`, `a34367a`). The exception is
   #320's set-up with trays G–I in one Shuttle, which round 7's two-Shuttle set-up replaced.
 - **#258, the lab's SEM/EDS polishing SOP,** sets chapter 6's grits, settings and rinses. Its step 7, now 0.1 µm diamond
@@ -2510,7 +2603,8 @@ unique alloys fully tested and printed."
     those stretches for splicing.
 - **Chapter 3 was rendered against round 7's EDM and Instron models in the background,** before chapter 5's catch
   comb.
-- **The MiR250 bodies aren't collision-checked** in chapters 2–7: #321's `audit_mir.py` wasn't brought over.
+- **The MiR250 bodies aren't collision-checked** in chapters 2–7: #321's `audit_mir.py` wasn't brought over. *Round 21
+  brought it over and ran it on chapters 1 to 7: [the two audits](#the-two-audits-round-21).*
 - **Not modelled, captions only:**
   - the SOP's 0.1 µm diamond step on the VibroMet 2, and its ultrasonic cleans (chapter 6);
   - the tongs' linkage (chapter 5).

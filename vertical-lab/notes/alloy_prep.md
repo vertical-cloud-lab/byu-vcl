@@ -400,3 +400,16 @@ AlSi10Mg powder); the older rounds above keep the name they used.
 
 `r8_prep.py`'s changes (the end mill's depth, the pistons' stroke, the doser's height) also show in the tour clips of
 the Carvera, the PX500 and the MX400 (`out/instruments/{cnc,polisher,mount_press}.*`) once they are re-rendered.
+
+## Round 21 (2026-12-05): the MiR250's body at the mounting press
+
+`audit_mir.py` (PR #321's, ported in round 21) checks the MiR250s' own bodies against everything, at any depth. In
+this chapter it reports **833 of 3,565 frames**, all of them the one stop at the mounting press ("Mount", frames
+1294-2197): unit 0 stands at (-800, -1932) (`X_PRESS`), and the west face of its skirt (z 0-30, 20 mm inside the body,
+so at x -1180) lies exactly on the edge of the foot plate under the Shuttle 1 dock's camera target (the post at
+(-1330, -1742), its 300 x 300 x 12 mm foot from x -1480 to -1180). The two faces share a plane: a touch at zero depth,
+with the body's shell 20 mm over the plate. The chapter's own moving-part check asks for a contact deeper than 1.5 mm,
+so it stays at 2 frames (the holder into the alumina). Nothing was changed, since moving the stop changes the clip;
+20 mm further east, or the target 20 mm further west, clears it
+([`alloy_prep_mir.json`](../out/collisions/alloy_prep_mir.json)). The bay cameras: no frame in collision, the wrist
+camera 102 mm from the front unit at its nearest ([`alloy_prep_baycam.json`](../out/collisions/alloy_prep_baycam.json)).
