@@ -661,6 +661,9 @@ class Melt:
         sc.add("rp stream", pv.Cylinder(center=(0, 0, M.IMPACT[2] + h / 2), direction=(0, 0, 1), radius=1.4, height=h,
                                         resolution=16), AT.MELT, "rp_stream", ambient=0.85, diffuse=0.4, shown=False)
         sc.parent["rp_stream"] = "rp"
+        # round 10: the melt stream is a liquid; #318's movers check (collide.py skips sc.fluids) took the vibrating
+        # plate under it, where it lands by design, for a contact 3 mm deep
+        sc.fluids = set(getattr(sc, "fluids", ())) | {"rp stream"}
         self.spray = AT.Particles(sc, "rp spray", (0.40, 0.41, 0.46), size=5.5)
         self.drops = AT.Particles(sc, "rp drops", AT.MELT, size=7.0, slowmo=0.35, seed=2)
         # one cup's metal: the pool and the powder heap at the levels its 43 g makes (alloy_atomize.POOL_LEVEL and
@@ -1833,8 +1836,12 @@ def movie():
     if sc.auditor is not None and (apart and SC.AUDIT or part and not SC.AUDIT):
         os.makedirs("/tmp/org_audit", exist_ok=True)
         with open(f"/tmp/org_audit/{(apart or part)[0]:05d}.json", "w") as fh:
+            mv = getattr(sc.auditor, "movers", None)          # #318's collide.Movers: everything else that moves
             json.dump(dict(frames=sc.auditor.frames, parent=sc.parent,
-                           events={r.prefix: [list(e) for e in r.events] for r in sc.robots}), fh)
+                           events={r.prefix: [list(e) for e in r.events] for r in sc.robots},
+                           seconds=getattr(sc.auditor, "seconds", 0.0),
+                           movers=None if mv is None else dict(frames=mv.frames, checked=mv.checked,
+                                                               seconds=mv.seconds)), fh)
     print(f"highest forearm/wrist point {rb.max_z_world:.0f} mm; {sc.n} frames; the melt ran frames {fx.n0}-{fx.n1}",
           flush=True)
     for p in rb.plans:
@@ -1873,16 +1880,27 @@ def audit_join():
     from types import SimpleNamespace
 
     import collide
-    frames, parent, events = [], {}, {}
+    frames, parent, events, secs, mv = [], {}, {}, 0.0, None
     for pth in sorted(glob.glob("/tmp/org_audit/*.json")):
         d = json.load(open(pth))
         frames += d["frames"]
         parent, events = d["parent"], d["events"]
+        secs += d.get("seconds", 0.0)
+        if d.get("movers") is not None:          # round 10: #318's movers check, part by part (each part's
+            if mv is None:                       # baseline is what touched at its own first frame)
+                mv = collide.Movers.__new__(collide.Movers)
+                mv.frames, mv.checked, mv.seconds = [], 0, 0.0
+            mv.frames += d["movers"]["frames"]
+            mv.checked += d["movers"]["checked"]
+            mv.seconds += d["movers"]["seconds"]
     frames.sort(key=lambda fr: fr["n"])
+    if mv is not None:
+        mv.frames.sort(key=lambda fr: fr["n"])
     aud = collide.Auditor.__new__(collide.Auditor)
     aud.sc = SimpleNamespace(name=NAME, parent=parent,
                              robots=[SimpleNamespace(prefix=p, events=ev) for p, ev in events.items()])
     aud.frames, aud.checkers, aud.snap_frames = frames, {}, set()
+    aud.seconds, aud.movers = secs, mv          # #318's Auditor.report reads both
     rep = aud.save()
     if STILL_EVERY > 1:          # the report says what was checked: still_skip passed over frames where nothing moved
         from scene import OUT
@@ -2000,16 +2018,23 @@ def headed(width, sticky):
         keep = (np.abs(a.astype(np.int16) - prev.astype(np.int16)).max(axis=2) <= sticky)[..., None]
         return np.where(keep, prev, a)
 
+    # Round 10: ORG_GIF_KEEP=k/m keeps the first k of every m frames, at k/m of the frame rate (the same SPEED);
+    # ORG_GIF_RANGE=a:b makes a GIF of frames a..b-1 only, to try settings on part of the loop
+    k_keep, m_keep = (int(x) for x in os.environ.get("ORG_GIF_KEEP", "1/1").split("/"))
+    rng = frame_range("ORG_GIF_RANGE") or (0, 10 ** 9)
+
     def gen():
         prev = None
         if sticky > 0:     # a first pass to where the held pixels end up, so the first frame starts from there: held
             for a in frames():         # from a fresh first frame instead, the loop's seam differed in 8,375 px by over
                 prev = held(a, prev)   # 16 levels, against 2,837 with nothing held
         for n, a in enumerate(frames()):
-            prev = held(a, prev)
+            prev = held(a, prev)       # every frame, kept or not: a held pixel stays the same bytes across a dropped one
+            if not rng[0] <= n < rng[1] or n % m_keep >= k_keep:
+                continue
             cap = [p["text"] for p in phases if p["start_frame"] <= n][-1]
             yield header(Image.fromarray(prev), cap)
-    return meta["fps"] * SPEED, gen()
+    return meta["fps"] * SPEED * k_keep / m_keep, gen()
 
 
 def video(width=1280, crf=25, sticky=int(os.environ.get("ORG_STICKY", "8"))):

@@ -2,6 +2,11 @@
 instead of VTK (PR #329, Sterling, 2026-11-18: "somewhat related to #351, attempt making a more photorealistic version
 of this").
 
+Round 10 (2026-12-05) drops it for the org page, and its outputs from the branch (they are at commit 10a24cc): round
+10's loop is 2,162 frames, which at round 9's pace on a 4-core runner with no GPU would take about 7 hours to
+path-trace, and at round 9's settings the GIF would come to about 85 MB against the page's 50 MB (README.md, "The
+path-traced version, dropped"). The code stays as it was, as a tool.
+
 Three passes, so the slow one can run on its own and be resumed:
 
 1. ``record`` (the lab's venv): org_gif.movie() runs as it does for the GIF, but each frame's draw is replaced by a

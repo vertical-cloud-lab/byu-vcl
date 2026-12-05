@@ -1,7 +1,7 @@
 {
  "name": "org_vertical_lab",
  "fps": 12,
- "n_frames": 1815,
+ "n_frames": 2162,
  "size": [
   1280,
   720
@@ -701,336 +701,366 @@
    "label": "",
    "caption": "",
    "start_frame": 1037,
-   "end_frame": 1123
+   "end_frame": 1114
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1124,
-   "end_frame": 1124
+   "start_frame": 1115,
+   "end_frame": 1115
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1125,
-   "end_frame": 1134
+   "start_frame": 1116,
+   "end_frame": 1117
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1135,
-   "end_frame": 1153
+   "start_frame": 1118,
+   "end_frame": 1120
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1154,
-   "end_frame": 1154
+   "start_frame": 1121,
+   "end_frame": 1137
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1155,
-   "end_frame": 1165
+   "start_frame": 1138,
+   "end_frame": 1147
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1166,
-   "end_frame": 1171
+   "start_frame": 1148,
+   "end_frame": 1148
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1172,
-   "end_frame": 1188
+   "start_frame": 1149,
+   "end_frame": 1168
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1189,
-   "end_frame": 1194
+   "start_frame": 1169,
+   "end_frame": 1176
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1195,
-   "end_frame": 1204
+   "start_frame": 1177,
+   "end_frame": 1182
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1205,
-   "end_frame": 1223
+   "start_frame": 1183,
+   "end_frame": 1216
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1224,
-   "end_frame": 1224
+   "start_frame": 1217,
+   "end_frame": 1227
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1225,
-   "end_frame": 1235
+   "start_frame": 1228,
+   "end_frame": 1231
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1236,
-   "end_frame": 1241
+   "start_frame": 1232,
+   "end_frame": 1238
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1242,
-   "end_frame": 1264
+   "start_frame": 1239,
+   "end_frame": 1255
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1265,
-   "end_frame": 1268
+   "start_frame": 1256,
+   "end_frame": 1262
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1269,
-   "end_frame": 1274
+   "start_frame": 1263,
+   "end_frame": 1266
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1275,
-   "end_frame": 1293
+   "start_frame": 1267,
+   "end_frame": 1280
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1294,
-   "end_frame": 1303
+   "start_frame": 1281,
+   "end_frame": 1298
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1304,
-   "end_frame": 1308
+   "start_frame": 1299,
+   "end_frame": 1307
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1309,
-   "end_frame": 1319
+   "start_frame": 1308,
+   "end_frame": 1314
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1320,
-   "end_frame": 1336
+   "start_frame": 1315,
+   "end_frame": 1327
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1337,
-   "end_frame": 1344
+   "start_frame": 1328,
+   "end_frame": 1366
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1345,
-   "end_frame": 1349
+   "start_frame": 1367,
+   "end_frame": 1367
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1350,
-   "end_frame": 1356
+   "start_frame": 1368,
+   "end_frame": 1387
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1357,
-   "end_frame": 1372
+   "start_frame": 1388,
+   "end_frame": 1394
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1373,
-   "end_frame": 1379
+   "start_frame": 1395,
+   "end_frame": 1398
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1380,
-   "end_frame": 1393
+   "start_frame": 1399,
+   "end_frame": 1429
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1394,
-   "end_frame": 1403
+   "start_frame": 1430,
+   "end_frame": 1433
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1404,
-   "end_frame": 1420
+   "start_frame": 1434,
+   "end_frame": 1440
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1421,
-   "end_frame": 1425
+   "start_frame": 1441,
+   "end_frame": 1463
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1426,
-   "end_frame": 1435
+   "start_frame": 1464,
+   "end_frame": 1482
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1436,
-   "end_frame": 1454
+   "start_frame": 1483,
+   "end_frame": 1492
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1455,
-   "end_frame": 1465
+   "start_frame": 1493,
+   "end_frame": 1497
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1466,
-   "end_frame": 1470
+   "start_frame": 1498,
+   "end_frame": 1508
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1471,
-   "end_frame": 1477
+   "start_frame": 1509,
+   "end_frame": 1525
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1478,
-   "end_frame": 1496
+   "start_frame": 1526,
+   "end_frame": 1533
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1497,
-   "end_frame": 1502
+   "start_frame": 1534,
+   "end_frame": 1538
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1503,
-   "end_frame": 1507
+   "start_frame": 1539,
+   "end_frame": 1545
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1508,
-   "end_frame": 1531
-  },
-  {
-   "label": "",
-   "caption": "",
-   "start_frame": 1532,
-   "end_frame": 1536
-  },
-  {
-   "label": "",
-   "caption": "",
-   "start_frame": 1537,
-   "end_frame": 1544
-  },
-  {
-   "label": "",
-   "caption": "",
-   "start_frame": 1545,
+   "start_frame": 1546,
    "end_frame": 1561
   },
   {
    "label": "",
    "caption": "",
    "start_frame": 1562,
-   "end_frame": 1569
+   "end_frame": 1568
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1570,
-   "end_frame": 1574
+   "start_frame": 1569,
+   "end_frame": 1582
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1575,
-   "end_frame": 1591
+   "start_frame": 1583,
+   "end_frame": 1592
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1592,
-   "end_frame": 1596
+   "start_frame": 1593,
+   "end_frame": 1609
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1597,
-   "end_frame": 1604
+   "start_frame": 1610,
+   "end_frame": 1614
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1605,
-   "end_frame": 1611
+   "start_frame": 1615,
+   "end_frame": 1624
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1612,
-   "end_frame": 1621
+   "start_frame": 1625,
+   "end_frame": 1643
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1622,
-   "end_frame": 1622
+   "start_frame": 1644,
+   "end_frame": 1654
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1623,
-   "end_frame": 1641
+   "start_frame": 1655,
+   "end_frame": 1659
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1642,
-   "end_frame": 1735
+   "start_frame": 1660,
+   "end_frame": 1666
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1736,
-   "end_frame": 1790
+   "start_frame": 1667,
+   "end_frame": 1684
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1791,
-   "end_frame": 1796
+   "start_frame": 1685,
+   "end_frame": 1691
   },
   {
    "label": "",
    "caption": "",
-   "start_frame": 1797,
+   "start_frame": 1692,
+   "end_frame": 1695
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1696,
+   "end_frame": 1722
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1723,
+   "end_frame": 1726
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1727,
+   "end_frame": 1733
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1734,
+   "end_frame": 1746
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1747,
+   "end_frame": 1785
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1786,
+   "end_frame": 1786
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1787,
+   "end_frame": 1803
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1804,
    "end_frame": 1810
   },
   {
@@ -1038,6 +1068,120 @@
    "caption": "",
    "start_frame": 1811,
    "end_frame": 1814
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1815,
+   "end_frame": 1838
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1839,
+   "end_frame": 1856
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1857,
+   "end_frame": 1860
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1861,
+   "end_frame": 1867
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1868,
+   "end_frame": 1882
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1883,
+   "end_frame": 1889
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1890,
+   "end_frame": 1893
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1894,
+   "end_frame": 1929
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1930,
+   "end_frame": 1933
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1934,
+   "end_frame": 1940
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1941,
+   "end_frame": 1954
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1955,
+   "end_frame": 1968
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1969,
+   "end_frame": 1969
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1970,
+   "end_frame": 1988
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 1989,
+   "end_frame": 2082
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 2083,
+   "end_frame": 2137
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 2138,
+   "end_frame": 2143
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 2144,
+   "end_frame": 2157
+  },
+  {
+   "label": "",
+   "caption": "",
+   "start_frame": 2158,
+   "end_frame": 2161
   }
  ],
  "title": "In a vertical lab, equipment is brought to the operator",
@@ -1089,23 +1233,31 @@
    "text": "Tray B goes back into storage, and the robot takes the cup to the atomizer."
   },
   {
-   "start_frame": 1125,
-   "text": "At the atomizer, the arm pulls the lid's draw latch open and lifts the lid by its knob."
+   "start_frame": 1121,
+   "text": "At the atomizer, the arm unhooks the lid's draw latch: the lever out over centre, then the loop lifted off the keeper."
   },
   {
-   "start_frame": 1275,
+   "start_frame": 1328,
+   "text": "The robot moves round to the front, and the arm swings the lid up and over to the left by its knob."
+  },
+  {
+   "start_frame": 1464,
    "text": "With a loading tong, the arm takes the cup and sets it on the crucible's floor, past the sealing rod."
   },
   {
-   "start_frame": 1478,
-   "text": "The arm shuts the lid and the latch, and the locking bolt goes in."
+   "start_frame": 1667,
+   "text": "The arm swings the lid back down onto its seal."
   },
   {
-   "start_frame": 1623,
+   "start_frame": 1747,
+   "text": "Back at the latch, the arm hooks the loop on and shuts the lever over centre, and the locking bolt goes in."
+  },
+  {
+   "start_frame": 1970,
    "text": "The atomizer melts the cup and sprays the melt into powder (a time-lapse, cut open)."
   },
   {
-   "start_frame": 1736,
+   "start_frame": 2083,
    "text": "The robot has moved off, to wait for its next job."
   }
  ]
