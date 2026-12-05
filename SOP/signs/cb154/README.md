@@ -79,14 +79,17 @@ and what the signs need in place before they make sense:
    and aluminium fines in it is flammable waste, and AMAZEMET's own equipment list asks for a "Container
    for flammable waste". Empty the can into the lab's hazardous-waste stream, not the general bin. The walk
    found the lab's Kimtech wipes on the sink counter, outside, and a blue wash bottle on the second work table
-   inside.
+   inside. It also shows a coiled blue air hose on the consumables desk. If that is ever used as a blow gun,
+   it is what the IPA sign's "Never blow powder off" rules out.
 4. **Take gloves off at the exit, then wash.** The gloves sign's note says to take them off inside before
    leaving and wash your hands. The sink door opens onto the sink counter (with the eye-rinse hose), so the
    natural route out is through that door. Gloves go in the used-wipe can or a lidded bin by the door, then
    hands get washed at the sink. One-way traffic (in by the island door, out by the sink door) is the green
    route on the plan. It is optional, but it keeps clean hands and fresh gloves away from the way out.
 5. **Wall-mount the Class D extinguisher.** It stands on the floor by the 154A door, about 3 m from the
-   sink door, which is close enough (NFPA 10 asks for a Class D unit within 75 ft of travel). Its wall
+   sink door, which is close enough: NFPA 10 and OSHA
+   ([1910.157(d)(6)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157)) ask for a Class D
+   unit within 75 ft of a combustible metal powder hazard. Its wall
    mount is still open on the punch list ([#288](https://github.com/vertical-cloud-lab/byu-vcl/issues/288)),
    and a location sign above it would make it findable from the enclosure.
 6. **Check the sign spots in the room before mounting.** The model is from one walk. G1 has the tall

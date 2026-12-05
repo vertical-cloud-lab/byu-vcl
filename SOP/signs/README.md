@@ -42,6 +42,11 @@ asks for:
 - **IPA**: where tools leave containment, beside the IPA, the Kimwipes and the brush.
 - **Respirator**: on the closet or cabinet that holds the powder jars, with the respirators beside it.
 
+In CB154, [`cb154/`](cb154/README.md) marks each sign's spot on the room model from
+[PR #441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441), seven signs in all, and lists what has to go
+beside each one: glove dispensers and sealed respirator storage outside the strip doors, and an IPA station
+with a can for used wipes inside them.
+
 ## Why the signs say what they say
 
 The three rules come from [DAL#267](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/267),
