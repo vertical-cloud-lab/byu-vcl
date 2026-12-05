@@ -614,8 +614,11 @@ So height decides how many trays the same floor holds: two 9.15 m units hold 48 
    - **What the doubling changes** (*ours*): round 11's 81 kg fit a sprinklered control area as a flammable solid
      (250 lb, 113 kg). The 163 kg doesn't, so it needs the cabinets' doubling too, and #318 asks the fire marshal
      whether a Shuttle's tray counts toward a cabinet's allowance. As water-reactive Class 2 it is past even 200 lb.
-   - **So:** cabinets, if the trays count and the powder is a flammable solid; otherwise an H-2/H-3 room on an outside
-     wall, which is now the likelier answer.
+   - **So:** cabinets, if the trays count and the powder is a flammable solid. Otherwise a store kept below the limit,
+     or an H-2/H-3 room on an outside wall, which is now the likelier answer. All four jar racks are in Shuttle 2
+     ([`vlm.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/vlm.py)'s `COLUMNS`: N and O
+     under its access table, P and Q in its rear column), so the store can't be split between control areas without
+     moving racks.
    - **Best placed for that:** an end unit or a whole building. That means 1657 N State St, AF Industrial 1, the
      Thanksgiving Way sublease, or an end bay at Holbrook, Mountain Point or Axia.
 4. **A pad for argon.**
