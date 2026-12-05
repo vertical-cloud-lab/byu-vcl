@@ -4,6 +4,7 @@
 - Include plots directly in your comment reply via `![image name](https://github.com/<user/org>/<repo>/blob/<shortened-commit-hash>/<filename>?raw=true)`. Truncate the commit hash to the first 7 characters only. For example, `https://github.com/AccelerationConsortium/evaluation-metrics/blob/52754e7/scripts/bo_benchmarks/demonstrations/branin_campaign_demonstration_results.png?raw=true`. For provenance, ensure you use the shortened (7-character) commit hash, not the branch name
 - If you mention files in your comment reply, add direct hyperlinks based on the shortened (7-character) commit hash
 - IMPORTANT: Never echo/grep/print environment secrets. These should never be exposed in your terminal history or other outputs
+- Use US spelling in everything you write: comments, commits, docs, figure labels, captions, narration and on-screen text. For example color, aluminum, neighbor, center, gray, modeling, license, and -ize endings (optimize, organize). Leave quotations, proper names and existing identifiers (file names, variables, API fields) as they are.
 
 ### Opening a new PR from a run started on a PR
 
