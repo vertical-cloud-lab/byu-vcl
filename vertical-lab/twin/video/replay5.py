@@ -866,9 +866,10 @@ def why_lab(which: str) -> dict:
     m = r.money_status(d)
     lab = "Automated lab" if which == "auto" else "Conventional lab"
     limited = m["budget"] > 0
-    keys = []
+    keys, money_waits = [], False
     for c in CAMPS:
         for k, _ in waits(which, c, d):
+            money_waits |= k == "money"
             if k not in keys and k != "money":
                 keys.append(k)
     wds = [WAIT_WORDS[k] for k in keys if k in WAIT_WORDS][:3]
@@ -877,12 +878,14 @@ def why_lab(which: str) -> dict:
     unf = unfinished_short(m)
     out = dict(day=d, state=m["state"], money_stop=m["money_stop"], limited=limited, d90=d90, spent=m["spent"],
                budget=m["budget"], left=(m["budget"] - m["spent"]) if limited else None, pace_week=m["pace_week"],
-               new=m["new"], new_week=new_week, waits=wds, unfinished=unf, unfinished_say=unfinished(m, ", and "))
+               new=m["new"], new_week=new_week, waits=wds, money_waits=money_waits, unfinished=unf,
+               unfinished_say=unfinished(m, ", and "))
     # unfinished: the panel's short form; unfinished_say: the narration's
     other = why_lab("auto") if which == "conv" else None
     out["slower"] = bool(other is not None and m["spent"] < other["spent"])
     designs = f"{new_week:.0f} new design{'s' if round(new_week) != 1 else ''} a week"
-    never = "" if limited else ", never on money"
+    first = which == "auto"                     # with no limit, the automated lab's row says so for both
+    never = ", never on money" if first and not limited and not money_waits else ""
     if m["state"] == "stopped" and m["money_stop"]:
         out["head"] = f"{lab}: stops starting new alloys. Its money runs out."
         out["detail"] = ((f"{PCT_SPENT * 100:.0f} % of its two years' money is spent by day {d90:.0f} "
@@ -890,17 +893,16 @@ def why_lab(which: str) -> dict:
                           else f"{D5._usd(m['spent'])} of {D5._usd(m['budget'])} is spent by day {d:.0f}") +
                          f"; the {D5._usd(out['left'])} left pays to test the alloys already made.")
     elif m["state"] == "spending":
+        spent = f"{D5._usd(m['spent'])} by day {d:.0f}"
         if out["slower"]:
-            out["head"] = (f"{lab}: keeps spending, more slowly: {D5._usd(m['spent'])} by day {d:.0f}, against "
-                           f"{D5._usd(other['spent'])}.")
+            out["head"] = f"{lab}: keeps spending, more slowly: {spent}, against {D5._usd(other['spent'])}."
         else:
-            out["head"] = f"{lab}: keeps spending" + (": " if limited else ". Money is tracked, not limited: ") + \
-                          f"{D5._usd(m['spent'])} by day {d:.0f}."
-        out["detail"] = ((f"{D5._usd(out['left'])} of {D5._usd(m['budget'])} left; " if limited else "") +
-                         f"about {D5._usd(m['pace_week'])} a week and {designs}" +
-                         (f"; it waits on {_and(wds)}{never}" if wds else never) + "." +
-                         (f" Not finished: {unf}." if unf else ""))
-        out["detail"] = out["detail"][0].upper() + out["detail"][1:]
+            out["head"] = f"{lab}: keeps spending: {spent}." + ("" if limited else " Nothing tells it to stop.")
+        body = f"about {D5._usd(m['pace_week'])} a week and {designs}" + \
+               (f"; it waits on {_and(wds)}{never}" if wds else never) + "."
+        pre = (f"{D5._usd(out['left'])} of {D5._usd(m['budget'])} left. " if limited else
+               "Money is tracked, not limited. " if first else "")
+        out["detail"] = pre + body[0].upper() + body[1:] + (f" Not finished: {unf}." if unf else "")
     else:
         out["head"] = f"{lab}: stops starting new designs" + ("." if limited else ", with money not limited.")
         out["detail"] = (f"It waits on {_and(wds)}." if wds else "Its policy proposes nothing new.") + \

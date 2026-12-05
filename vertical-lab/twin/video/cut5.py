@@ -311,18 +311,15 @@ def why_facts() -> dict:
     wa, wc = R5.why_lab("auto"), R5.why_lab("conv")
     f = dict(why_day=f"{wa['day']:.0f}", auto_spent_say=_usd_say(wa["spent"]), conv_spent_say=_usd_say(wc["spent"]),
              auto_pace_say=_usd_say(wa["pace_week"]), auto_new_week=f"{wa['new_week']:.0f}",
-             conv_new_week=f"{wc['new_week']:.0f}", auto_waits=R5._and(wa["waits"]) or "nothing",
-             conv_waits=R5._and(wc["waits"]) or "nothing",
-             conv_unfinished=wc["unfinished"] or "both of its campaigns have passed both targets",
+             auto_waits=R5._and(wa["waits"]) or "nothing",
              conv_finish=(f"It isn't finished either: {wc['unfinished_say']}." if wc["unfinished"] else
                           "Both of its campaigns have passed both targets."))
     f["conv_slower"] = bool(wc["slower"])
     f["why_money"] = bool(wa["limited"] and wa["state"] == "stopped" and wa["money_stop"] and wa["d90"] is not None
                           and wc["state"] == "spending" and f["conv_slower"])
     f["why_free"] = bool(not wa["limited"] and wa["state"] == "spending" and wc["state"] == "spending"
-                         and round(wa["new_week"]) >= 1)
+                         and round(wa["new_week"]) >= 1 and not wa["money_waits"])     # "never on money"
     f["why_auto_stalls"] = bool(not wa["limited"] and wa["state"] != "spending" and bool(wa["waits"]))
-    f["conv_unfinished_on"] = bool(wc["unfinished"])
     return f
 
 
