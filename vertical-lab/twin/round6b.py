@@ -190,14 +190,18 @@ NOISE = {
 # slot); the steps after it (the in-house SEM, prep, hardness, the robot and the operator) queue without limit, and
 # with money no longer limiting them (round 6) nothing stopped the queue. Each step is paid when it is booked, at the
 # partner's price for its date, so one run spent $60.6M on copper. A lab doesn't book years of work ahead: it starts
-# something else. So an action is not admitted while a role its kind's routes have used (the atomizer, a printer, the SEM ...) has
-# no station booked less than ``QUEUE['max_d']`` days ahead by other work (the policy is told "capacity" and proposes
-# again later; a partner's own lead time doesn't count). Sterling's note 1 asks for this
-# routine too: "if it exceeds these thresholds, then the robot would have to have a different routine ... start
-# another experiment".
+# something else. So an action is not admitted while a role its kind's routes have used (the atomizer, a printer, the
+# SEM ...) has no station that, with its helpers (the robot cell's transfer, an operator), is booked less than
+# ``QUEUE['max_d']`` days ahead by other work (the policy is told "capacity" and proposes again later; a partner's own
+# lead time doesn't count). Sterling's note 1 asks for this routine too, read as a time threshold: "when a run fails or
+# exceeds a threshold, the robots need a different routine (redo it, or start another experiment)".
 QUEUE = dict(max_d=28.0,
              source="assumed: about a month of booked work ahead of any station, a lab's planning horizon; tier 1 "
-                    "booked up to 211 years ahead")
+                    "booked up to 211 years ahead. Each role is probed with its step's own hours (a shorter probe "
+                    "slips into the gaps between booked jobs; at most a working day's 8 h on a day calendar, as "
+                    "_route books it) at every station that could take it now (a station that came online since, "
+                    "such as the lab's own MX-Lab, counts), with that station's helpers (the robot cell's transfer, "
+                    "an operator), which must be free at the same start")
 
 
 # ------------------------------------------------------------------------------------------------- facility
@@ -240,7 +244,7 @@ class Campaign6b(R6.Campaign6):
         self._t_route = 0.0                        # when the latest route ended: a measurement's session
         self.noise_n = dict(parts=0, sessions=0, runs=0, gas_lots=0)
         self._gate_kind = None                     # the action the admission rule was last asked about
-        self._kind_st = {}                         # action kind -> {role: the stations its routes used for it}
+        self._kind_st = {}                         # action kind -> {role: (stations its routes used, step hours)}
         self._qcache = (None, None, None)          # (now_h, kind, admitted)
         self.queue_refused = {}                    # action kind -> times not admitted for a long queue
 
@@ -248,16 +252,24 @@ class Campaign6b(R6.Campaign6):
     def _route(self, steps, ready_h, what, changeover=False, tag=None, handles=None):
         t, usd = super()._route(steps, ready_h, what, changeover=changeover, tag=tag, handles=handles)
         self._t_route = t
-        if self._gate_kind is not None and self._last_route:
+        self._qcache = (None, None, None)          # a booking changes the queues
+        if self._gate_kind is not None and self._last_route and not what.startswith("stage"):
+            # (the scale-up stages book from the twin's own tick, not from an admitted action)
             d = self._kind_st.setdefault(self._gate_kind, {})
+            hrs = {}
+            for role, h in steps:
+                hrs[role.lstrip("=")] = max(hrs.get(role.lstrip("="), 0.0), float(h))
             for role, st in self._last_route:
-                d.setdefault(role, set()).add(st)
+                sts, h0 = d.get(role, (set(), 0.0))
+                sts.add(st)
+                d[role] = (sts, max(h0, hrs.get(role, 0.0)))
         return t, usd
 
     # ---------------------------------------------------------------------------------------- the queue (switch 5)
     def gate_ok(self, a, now_h) -> bool:
         """Round 5's admission rule, and (``queue``) no action while a role its kind's routes used has no station
-        booked less than ``QUEUE['max_d']`` days ahead (other bookings only: a partner's own lead time doesn't count)."""
+        that, with its helpers, is booked less than ``QUEUE['max_d']`` days ahead (other bookings only: a partner's
+        own lead time doesn't count)."""
         kind = a.get("kind")
         self._gate_kind = kind
         ok = super().gate_ok(a, now_h)
@@ -267,9 +279,12 @@ class Campaign6b(R6.Campaign6):
             ok = self._qcache[2]
         else:
             lim, F = QUEUE["max_d"] * H, self.fac
-            ok = all(any(F.queue_wait(st, now_h, 0.25, self.key) <= lim for st in sorted(sts) if st in F.res)
-                     for _, sts in sorted(self._kind_st.get(kind, {}).items())
-                     if any(st in F.res for st in sts))
+            ok = True
+            for role, (sts, h) in sorted(self._kind_st.get(kind, {}).items()):
+                ks = [k for k in F.cands(role, now_h) if k in F.res] or sorted(k for k in sts if k in F.res)
+                if ks and not any(_joint_wait(F, k, now_h, _probe_h(F.res[k], h), self.key) <= lim for k in ks):
+                    ok = False
+                    break
             self._qcache = (now_h, kind, ok)
         if not ok:
             self.queue_refused[kind] = self.queue_refused.get(kind, 0) + 1
@@ -611,6 +626,54 @@ class Campaign6b(R6.Campaign6):
             meas["xrd"] = self._m("xrd_part", smp)
         self._emit(t_r, dict(type="section", key=key, design=did, measured=meas))
         return True
+
+
+def _speed(r) -> float:
+    """A station's time factor (round 4's ``Resource4.factor``; 1 for a plain resource)."""
+    f = getattr(r, "factor", None)
+    return float(f()) if callable(f) else 1.0
+
+
+def _probe_h(r, h) -> float:
+    """The queue rule's probe for a step of ``h`` hours on station ``r``: the first booking round 4's ``_route``
+    would make. Attended work on a day calendar goes in days of at most 8 h there, so a longer probe never fits a
+    working day (8:00-17:00) and the search gives up ("could not book shop")."""
+    d = max(h * _speed(r), 0.25)
+    cal = getattr(r, "st", None)
+    if cal is not None and cal.hours != "24/7" and cal.attended_h is None:
+        d = min(d, 8.0)
+    return d
+
+
+def _joint_start(F, k, t, dur, key, empty=False) -> float:
+    """When station ``k`` and its helpers (the robot cell's transfer, an operator's hands-on time) can all start a
+    job of ``dur`` hours, searched from ``t`` as round 4's ``run_step_joint`` books it, without booking anything or
+    drawing a random number; ``empty=True``: on idle calendars."""
+    r = F.res[k]
+    for _ in range(400):
+        s, _, _ = r.find(t, dur, key, empty=empty)
+        later = None
+        for hk, hh in F.helpers(k, dur, s):
+            if hk in F.res:
+                s2, _, _ = F.res[hk].find(s, hh, key, empty=empty)
+                if s2 > s + 1e-6:
+                    later = s2
+                    break
+        if later is None:
+            return s
+        t = later
+    return t                                     # (run_step_joint books without its helpers here)
+
+
+def _joint_wait(F, k, ready, dur, key) -> float:
+    """``Facility4.queue_wait`` with the station's helpers: the start a job would get less an idle lab's, so other
+    bookings' delay only (shipping and a partner's own lead time don't count). Without the helpers the robot cell's
+    queue went unseen: in a one-year run of the automated lab its bookings ran 163 days past the end."""
+    st = F.res[k].st
+    t = ready + F.ship.get(k, (0.0, 0.0))[0]
+    if st.external and st.booking_days:
+        t += st.booking_days * H
+    return _joint_start(F, k, t, dur, key) - _joint_start(F, k, t, dur, key, empty=True)
 
 
 # ------------------------------------------------------------------------------------------------- seeding

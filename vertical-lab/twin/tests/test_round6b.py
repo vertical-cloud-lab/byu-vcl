@@ -237,4 +237,43 @@ def test_queue_rule(run_on):
     days = tw.h / H
     assert all(v <= days + 200 for v in q["latest_start_d"].values()), q["latest_start_d"]
     c = tw.campaigns["onr_cu"]
-    assert all(isinstance(sts, set) for d in c._kind_st.values() for sts in d.values())
+    assert all(isinstance(sts, set) and h >= 0 for d in c._kind_st.values() for sts, h in d.values())
+
+
+def test_queue_probe_fits_a_working_day(run_on):
+    """The rule's probe is the first booking ``_route`` would make: on a day-calendar station with no attended limit
+    it is at most 8 h, so a long step (a lot's charge cups at the Prototyping Lab, about 40 min a cup) doesn't send
+    the search past its 20,000 tries ("could not book shop"); elsewhere it is the step's own hours times the
+    station's speed."""
+    _, tw = run_on
+    F = tw.campaigns["onr_cu"].fac
+    day = [k for k, r in F.res.items() if r.st.hours != "24/7" and r.st.attended_h is None]
+    full = [k for k, r in F.res.items() if r.st.hours == "24/7"]
+    assert day and full
+    for k in day:
+        assert R6B._probe_h(F.res[k], 40.0) == 8.0
+        assert R6B._joint_wait(F, k, tw.h, R6B._probe_h(F.res[k], 40.0), "onr_cu") >= 0
+    for k in full:
+        assert R6B._probe_h(F.res[k], 40.0) == pytest.approx(40.0 * R6B._speed(F.res[k]))
+    assert R6B._probe_h(F.res[day[0]], 0.0) == 0.25
+
+
+def test_queue_probe_books_and_draws_nothing(run_on):
+    """The probe searches the station's and its helpers' calendars (the robot cell's transfer, an operator) as
+    ``run_step_joint`` books them, without booking anything or drawing a random number: the rule changes only which
+    actions are admitted, never another switch's draws."""
+    import copy
+    _, tw = run_on
+    c = tw.campaigns["onr_cu"]
+    F = c.fac
+    gens = [g for g in (getattr(F, "rng", None), getattr(c, "rng", None)) if g is not None]
+    assert gens
+    st0 = [copy.deepcopy(g.bit_generator.state) for g in gens]
+    jobs0 = {k: len(r.jobs) for k, r in F.res.items()}
+    robot = [k for k in F.res if k.endswith("@vcl") and F.helpers(k, 1.0, tw.h)]
+    assert robot and all(F.helpers(k, 1.0, tw.h)[0][0] == "robot" for k in robot)
+    for k in sorted(F.res):
+        assert R6B._joint_wait(F, k, tw.h, 1.0, "onr_cu") >= -1e-9
+        assert R6B._joint_start(F, k, tw.h, 1.0, "onr_cu") >= F.res[k].find(tw.h, 1.0, "onr_cu")[0] - 1e-9
+    assert [g.bit_generator.state for g in gens] == st0
+    assert {k: len(r.jobs) for k, r in F.res.items()} == jobs0
