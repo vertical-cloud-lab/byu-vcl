@@ -748,8 +748,18 @@ def sheet():
     print("wrote", OUTD / "sheet.png")
 
 
+def current_upload(key: str) -> str | None:
+    """The newest upload recorded under `key` in out/youtube.json (None if there is none)."""
+    rec = json.loads((OUTD.parent / "youtube.json").read_text())["videos"].get(key, [])
+    return max(rec, key=lambda v: v["uploaded"])["id"] if rec else None
+
+
 def meta(commit: str):
     cut = Cut()
+    tf, tfs = (current_upload(f"floorspace/floorspace_textfree{s}.mp4") for s in ("", "_silent"))
+    textfree = (f"The same segment with no on-screen text but the layouts' names: narrated "
+                f"https://www.youtube.com/watch?v={tf}, silent https://www.youtube.com/watch?v={tfs}.\n\n"
+                if tf and tfs else "")
     c, f, r, v = (cut.rows[n] for n in ("conventional", "flat", "robots", "vertical"))
     cp = cut.cap
     tr, fl, vv, pc = cp["trays"], cp["same_capacity"]["flat"], cp["same_capacity"]["vertical"], cp["percent"]
@@ -770,7 +780,7 @@ Rules: benches 30 in deep (36 in for deeper instruments), aisles 5 ft (NIH Offic
 
 For scale: Emerald Cloud Lab's South San Francisco lab, about 15,000 sq ft with more than 100 items of equipment (The Guardian, 11 September 2022); its Austin facility, 105,000 sq ft for over 230 instrument types (Emerald Cloud Lab press release, 28 February 2023).
 
-Narration: Kokoro v1.0 (open weights), voice af_heart. Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/{commit}/vertical-lab (twin/video/floorspace*.py, notes/twin_floorspace.md)."""
+{textfree}Narration: Kokoro v1.0 (open weights), voice af_heart. Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/{commit}/vertical-lab (twin/video/floorspace*.py, notes/twin_floorspace.md)."""
     js = dict(title="Floor space: four labs, the same equipment, and the same capacity (preview)", description=desc,
               tags=["vertical lab", "self-driving lab", "lab automation", "floor space", "Kardex", "MiR250"],
               categoryId="28", privacy="unlisted", commit=commit)
