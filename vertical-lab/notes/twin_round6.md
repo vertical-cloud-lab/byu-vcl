@@ -1464,7 +1464,7 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 * `twin/tests/test_like6.py` (2 tests): the video's names on tier 1's rows, and tier 1's rows relabelled as tier 1b's
   (`dec4` on, ids `r6b_`) in a scratch `TWIN6_OUT`, where `like6` switches its basis to tier 1b and gives the same
   medians and replay seed.
-* The GP check passes on the engine with the supply option (13.14), and `bench6.by_id()` gives the same 1,584 ids.
+* The GP check and its checkpoint-resume check pass on the engine with the supply option (13.14), and `bench6.by_id()` gives the same 1,584 ids.
 * **The video's names work on round 6's rows.** `load_all`, `gk`, `median_seed`, `arm_stats`, `to_target`,
   `counters` and `HORIZON` were called on tier 1's rows the way `twin/video/data5.py` (PR 512's branch) calls them,
   and give the replayed arm, its seed and both labs' medians. One thing in `data5.py` itself will fail on a round 6
@@ -1492,6 +1492,9 @@ option is off.
 **The checks the workflow runs on a plan, run here:** `check-tree` (exit 0: `twin/` at the head is the plan's engine),
 `jobs` (16 jobs) and `python -m twin.gpcheck6` (exit 0 in 199.5 s on this job's AMD EPYC 9V74: tier 1's reference,
 round 6b's and the two late runs all match; [`checks/gpcheck_check_b3dabbc.json`](../out/twin6/checks/gpcheck_check_b3dabbc.json)).
+The waves carry runs over on checkpoints, so the checkpoint-resume check was run too, `python -m twin.gpcheck6 resume`
+(exit 0 in 193.7 s: each run stopped half way, saved and carried on in a fresh interpreter matches the reference,
+round 6b's runs and the late runs included; [`checks/gpcheck_resume_b3dabbc.json`](../out/twin6/checks/gpcheck_resume_b3dabbc.json)).
 
 **To run it** (Actions → *twin round 6 slices*, the workflow installed on `main`):
 1. Wave 1: branch `claude/twin-round6`, plan `out/twin6/slices/tier1b.json`, `resume_run_id` empty (`max_parallel`
