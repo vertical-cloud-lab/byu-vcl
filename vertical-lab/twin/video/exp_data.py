@@ -597,6 +597,19 @@ def _r(v, n=3):
     return None if v is None else round(float(v), n)
 
 
+def ebsd_tilt_deg() -> float:
+    """The sample tilt the twin's EBSD model takes its maps at (twin/instruments/ebsd.py: its SPEC's note, "EBSD map
+    at 20 kV, 70 deg tilt", and its Kikuchi geometry, which rotates the pattern by 90 deg less that tilt). The SEM
+    part draws and says EBSD as a second setup at this angle; the build stops if the model no longer says one."""
+    import re
+    from twin.instruments import ebsd
+    m = re.search(r"(\d+(?:\.\d+)?) deg tilt", ebsd.SPEC.get("note", ""))
+    if not m:
+        raise SystemExit("twin/instruments/ebsd.py: its SPEC no longer names the sample tilt ('<n> deg tilt'); the "
+                         "SEM part's second setup needs it")
+    return float(m.group(1))
+
+
 def facts() -> dict:
     """Every number the chapter shows or speaks, by path (written to facts.json; the narration's ``nums`` point
     here, and the test compares them)."""
@@ -668,7 +681,7 @@ def facts() -> dict:
                      crack_density=_r(sx["crack_density"], 3), pore_dmax_um=_r(sx["pore_dmax_um"], 0)),
         ebsd=dict(grain_um=_r(eb["grain_um"], 1), equiaxed_pct=_r(100 * eb["equiaxed_frac"], 0),
                   texture_mrd=_r(eb["texture_mrd"], 1), indexed_pct=_r(100 * eb["indexed_frac"], 0),
-                  step_um=_r(eb["raw"]["step_um"], 2)),
+                  step_um=_r(eb["raw"]["step_um"], 2), tilt_deg=ebsd_tilt_deg()),
         tensile=dict(ys_MPa=_r(ten["ys_MPa"], 0), uts_MPa=_r(ten["uts_MPa"], 0), el_pct=_r(ten["el_pct"], 1),
                      E_GPa=_r(ten["E_GPa"], 0), bars=int(ten["n_bars"]),
                      truth_ys=_r(al.part["strength"]["ys_MPa"], 0), truth_el=_r(al.part["strength"]["el_pct"], 1)))

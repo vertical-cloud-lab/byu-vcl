@@ -27,7 +27,7 @@ cut) and keeps its points. Its parts, each a module of its own that another cut 
     am            the twin's stand-in for the AM Module: a laser track, the melt pool, a point     exp_am.py
     atomize       the atomizer (the lab's footage) and the powder's size distribution and yield    exp_atomize.py
     print         nine cubes at nine settings, their density and crack readings                    exp_print.py
-    sem           one beam, four signals: SE, BSE, EDS, EBSD, and which the network uses           exp_sem.py
+    sem           one beam, two setups: SE, BSE, EDS flat, then EBSD tilted; what the network uses  exp_sem.py
     mech          heat treatment, then the tensile test to fracture                                exp_mech.py
     corrosion     copper: the one-hour screen and the 30-day immersion with its interim readings   exp_corrosion.py
     outro         both networks at once, then collapsed to the icons the replay lights             dag_anim (its tail)
@@ -566,7 +566,7 @@ def sheet_moments() -> list:
             ("atomize", lambda: mk.get("atomize.pour", pl["atomize"]["start_s"] + 8) + 2.0, "Atomizing (real footage)"),
             ("atomize", lambda: end("atomize"), "The powder's size and yield"),
             ("print", lambda: end("print"), "Nine cubes, nine settings"),
-            ("sem", lambda: mk.get("sem.ebsd", pl["sem"]["start_s"] + 22) + 2.0, "SEM: four signals"),
+            ("sem", lambda: mk.get("sem.ebsd", pl["sem"]["start_s"] + 22) + 2.0, "SEM: EBSD, section tilted"),
             ("sem", lambda: end("sem"), "Which the network uses"),
             ("mech", lambda: mk["mech.furnace"] + 6.5, "Heat treatment (illustrative)"),
             ("mech", lambda: end("mech"), "The tensile test"),
