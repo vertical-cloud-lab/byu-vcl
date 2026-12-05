@@ -137,6 +137,23 @@ The lab has both kinds: AMAZEMET's two full-face masks with P3 filters and integ
 ([#15](https://github.com/vertical-cloud-lab/byu-vcl/issues/15#issuecomment-3923351840)). P3 (EN 143) and
 P100 (NIOSH) are both the top particle-filter class.
 
+**What the SDSs say, and don't.** Of 22 makers' SDSs for AM powders read for this (EOS, Renishaw, Oerlikon,
+Linde, Höganäs, m4p, Gränges, ATI and others, covering AlSi10Mg, 316L, nickel and cobalt alloys, aluminium
+bronze and silicon), none asks for a full facepiece or a PAPR to handle powder. Nine name a P3 filter, such as
+EOS's AlSi10Mg ("Respirator with particulate filter Respirator P3",
+[SDS](https://www.eos.info/var/assets/11_safety-data-sheets/Metal%20Safety%20Data%20Sheets/AlSi10Mg_Safety_data_sheet_EN.pdf)),
+and most of the rest a respirator "if a risk assessment indicates this is necessary". Nickel and cobalt
+alloys get worse hazard statements, but the same equipment. So no SDS settles full face against half
+mask: that rests on AMAZEMET's manual and training, the exposure limits and the protection factors below.
+Two things they do show: the lab's own AlSi10Mg SDS, from Heeger, is the weakest of the lot with its FFP1,
+where every other AlSi10Mg SDS that names a class says P3; and on eyes, most accept safety glasses ("or
+goggles"), while a few ask for goggles where there is dust. Linde: "If operating conditions cause high dust
+concentrations to be produced, use dust goggles"
+([NI-202](https://groups.uni-paderborn.de/kat/SDB/Pulver/SDB_ni202s_en_Praxair.pdf)); Concast's
+aluminium bronze SDS: "Unvented, tight fitting goggles should be worn in dusty areas"
+([SDS](https://www.concast.com/files/SDS-1%20Aluminum%20Bronze%20Alloys%20US%20English.pdf)). No public SDS
+for NAB powder turned up.
+
 **The atomizer: full face.**
 - AMAZEMET trained the lab that way. In the training videos the trainer says "if you have powder inside, then
   you should wear a mask" as the chamber is vented
@@ -192,6 +209,17 @@ above, and the vertical-lab plan puts spills in a full face.
   which asks for at least an FFP1 mask and "safety glasses or chemical goggles", and the silicon SDS's
   "appropriate filtering respirator" and "appropriate eye protection". The vertical-lab plan gives the
   doser's funnels a half mask with P100s.
+- The doser has used it before. Sterling asked for the AlSi10Mg and silicon doser tests to be done "with
+  the half mask respirator"
+  ([powder-doser#116](https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-4878856418)).
+  The doser's draft safety notes (August, on a branch that was never merged) say "a half-face elastomeric
+  respirator with P100 filters is strongly preferred for metal fines, and required for Ni/Co/Cr-bearing
+  powders", with "safety glasses; goggles if pouring or transferring more than a few grams"
+  ([`powder-handling-safety.md`](https://github.com/vertical-cloud-lab/powder-doser/blob/56d6f05/docs/powder-handling-safety.md?plain=1#L41-L47),
+  [powder-doser#141](https://github.com/vertical-cloud-lab/powder-doser/issues/141)). These signs ask for
+  goggles every time, for the reasons below. Loading the doser's hopper is usually more than a few grams
+  anyway. For nickel-bearing powder they go further than the notes, to a full face, with the later
+  vertical-lab plan.
 - A half mask leaves the eyes open, so the goggles do the eye protection. OSHA describes goggles as
   "tight-fitting eye protection" that "completely covers the eyes, eye sockets, and the facial area
   immediately surrounding the eyes and provide protection from impact, dust and splashes", where safety
@@ -199,6 +227,10 @@ above, and the vertical-lab plan puts spills in a full face.
   ([OSHA 3151, p. 13](https://www.osha.gov/sites/default/files/publications/osha3151.pdf)). Glasses leave
   gaps round the lenses that goggles close, and the SDS lists eye contact as "Mechanical irritation".
   AMAZEMET's lists never mention safety glasses: both levels ask for goggles or a full face.
+- Most SDSs would accept safety glasses for weighing a few grams. Goggles are asked for here because much
+  of the lab's powder comes straight from the atomizer, unsieved and fines included, and is handled in open
+  air, and because one rule that needs no judgement of "a few grams" is easier to follow. Changing `AND GOGGLES` to `AND SAFETY GLASSES` in
+  `make_signs.py` is all it takes to relax it.
 - Wear the goggles for the half-mask fit test. OSHA requires goggles or glasses to be "worn in a manner that
   does not interfere with the seal of the facepiece"
   ([1910.134(g)(1)(ii)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134)).
