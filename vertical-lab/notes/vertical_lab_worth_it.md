@@ -291,7 +291,7 @@ is a quote.
 | Safety items only one option needs (the safety batch, 2026-12-01: mostly its docs' own estimates, totalled in [its bill](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/README.md#for-handoffsmd)) | Exhaust docks, tray ports and downcomers for the 8 exhausted trays, $34-63k, and an airflow monitor on each of their enclosures, $2-5k ([`exhausted-enclosures-combitac-exhaust.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/exhausted-enclosures-combitac-exhaust.md#8-the-bill)); padlockable switches on the 12 powered trays and a lockout board behind each Shuttle, $9-17k, and their status to the lab's controller, $2-5k ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/lockout-tagout.md#8-the-table)); Kardex's lockable main switch with its lift block and suppression lockout, $0-9k, and the fire alarm's input to each Shuttle (store the tray, close the shutter, hold), $2.5-12k, priced in round 18 from comparable work until Kardex quotes them ([`lockout-tagout.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/lockout-tagout.md#8-the-table), [`egress-and-emergency-info.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/egress-and-emergency-info.md#10-the-table)); a hydrogen head, leak sensors, shut-off valves and a vent for each unit, $10-15k ([`hydrogen-detection.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/hydrogen-detection.md#what-to-buy-and-do)); gear and training for work at height in the 36 ft room, about $5k ([`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#7-what-it-adds-up-to)); grounding in the lift and on the trays, $2-3k; air monitors on the 12 trays, $2.8k (already in PR 318's bill); hose loops where the docks' lines enter the Shuttles, and an O₂ sensor in Shuttle 2 if helium rides on tray M, about $3k. **About $106,000 ($72,000-140,000)**, then about $3,300 ($2,800-3,800) a year: the lift's rental, its operators' refresher training and replacing the tray monitors | A Class D unit on its bracket, about $1.1k, a lock for its battery lever and a warning light, about $0.15k ([`safety.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/safety.md#the-bill-outsafetyjson-bom), [`point_of_use.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/point_of_use.md#5-the-bill)). On benches, a bonded floor plate at each dock where powder is handled, $1-2k each, against the VLM's two at the openings ([`powder-grounding-bonding.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/powder-grounding-bonding.md#8-the-table); ours: trays B, E, I and M's docks, so two more) |
 | Capital | **about $0.50M**, plus $106,000 ($72,000-140,000) of safety items | **about $0.14-0.16M** |
 | Service a year | Twin: 3 %, $12.6k. Kardex's own guidance: **10-20 %** of the purchase price, $42-84k ([Kardex](https://info.kardex-remstar.com/knowledge/how-much-should-i-budget-for-asrs-maintenance)); integrators 5-10 %; two preventive visits a year to keep the warranty | Twin: 5 %, $7k. The MiR250's design life is 5 years or 20,000 h (spec sheet), so a base is replaced within ten years |
-| Floor | 105 m² less, with 36 in of working space behind each Shuttle's disconnect and its lockout board on the same panel; about $46k a year at the twin's rates, if the space is paid for (116 m² and $51k before the working space). Less again by a lift's parking bay in receiving (about 8.6 m², from 6,000 ft²; [`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#where-it-parks-and-charges)) and clear floor at the Shuttles' side service panels (Kardex doesn't publish its size) | none |
+| Floor | 105 m² less, with 36 in of working space behind each Shuttle's disconnect and its lockout board on the same panel; about $46k a year at the twin's rates, if the space is paid for (116 m² and $51k before the working space). Less again by a lift's parking bay in receiving (about 8.6 m², from 6,000 ft²; [`working-at-height.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/working-at-height.md#where-it-parks-and-charges)). The floor at the Shuttles' swinging side service panels costs nothing if the panel can go on the back half of an outer side or in the gap between the units, and about 4-5 m² if it must be at the front of Shuttle 1's west side (below) | none |
 | **Ten years** | $0.62M (the twin's 3 % service) to $1.34M (Kardex's 20 %), plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,800-3,800) (about $0.10-0.18M); **less $0.46M of floor** (105 m²), if it is paid for at the twin's rates: **about $0.26M to $1.06M** | **about $0.2-0.3M** |
 
 So the VLM is close to cost-neutral against another unit only if three things hold:
@@ -325,6 +325,33 @@ plus staff time (about $76,000 once and $93,000 a year) ([its bill](https://gith
     ([`floorspace.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1807420/vertical-lab/twin/video/floorspace.py#L62-L65),
     `vlm_back`, 1,054 mm). So the vertical lab is 292 m² (292.23 in its `layouts.json`): 105 m² less, about $46k a
     year. The 1.24 m corridor is PR 318's 3-D lab's own; the panel doesn't need it.
+- **The floor at the Shuttles' side service panels: measured, and free unless a panel must be at the front.**
+  - **What Kardex says.** It publishes no clearance. Its order sheets make one side swinging and one fixed, and have
+    a box for "Customer has no lateral access to the unit".
+  - **PR 318's floor, measured in its round 18**
+    ([`notes/round18.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/notes/round18.md#3-484-the-side-service-panels),
+    [`out/service_panels.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/out/service_panels.json)):
+    - the back 2.50 m of Shuttle 1's west side (of 3.12 m) is clear 1 m deep;
+    - the back 1.87 m of Shuttle 2's east side is clear 800 mm deep, and 0.82 m of it, in two stretches, 36 in deep;
+    - the 800 mm gap between the units is clear for 2.35 m;
+    - the sieving cell and the Aconity take only the fronts of the outer sides.
+  - **PR 406's plan has the same shape** (*ours*, from its `layouts.json` at `1807420`). Each outer side has 600 mm,
+    its service rule, beside the sieving cell and the Aconity. Behind them, along the back 2.49 m of Shuttle 1's west
+    side and the back 1.89 m of Shuttle 2's east side, the floor is open at least 2.3 m deep. Nothing stands in the
+    800 mm gap.
+  - **What it costs.**
+    - A panel on the back half of an outer side, or in the gap, needs no more floor on either plan.
+    - A panel that must be at the front of an outer side and needs 36 in to 1 m costs about 4-5 m² on PR 406's plan
+      at Shuttle 1's west side, where the west row moves out 314-400 mm across the lab's 12.3 m (*ours*). That is about
+      $2k a year at the twin's rates, and leaves a gain of about 100-102 m². At Shuttle 2's east side it costs nothing:
+      the Aconity has room before the Meltio cell.
+    - On PR 318's floor, a panel at the front would move a machine. At Shuttle 2's east side the Aconity has 820 mm
+      to move into before the packaging station; at Shuttle 1's west side the sieving cell can't move west without
+      the rePowder.
+  - **The question** is Kardex question 2 in
+    [`safety/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/cf85d25/vertical-lab/safety/README.md#for-kardex):
+    where the panel sits, how wide its leaf is, how much floor it needs, and whether it can be ordered on the back of
+    Shuttle 1's west side.
 
 **The engineering a VLM needs that a standard one doesn't** (all from PR 318's own design notes):
 
