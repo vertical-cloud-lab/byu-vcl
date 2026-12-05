@@ -76,8 +76,8 @@
  },
  "problems": [],
  "code": {
-  "commit": "e5f69518144c717021b82ea6335b48b32062d620",
-  "twin_tree": "a6abbc2be20d1d476ce3c00577839c8dcd6d72b9",
+  "commit": "a8794a5914cf4e9fe02a13baac463975448dbd77",
+  "twin_tree": "6264e08fb99232b14f0138beb2032ff4755b20d4",
   "twin_dirty": false
  },
  "probe": {
@@ -89,7 +89,7 @@
   "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
   "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
  },
- "probe_seconds": 14.9,
+ "probe_seconds": 14.3,
  "errors": {},
  "runs": {},
  "runs_r6c": {
@@ -97,7 +97,7 @@
    "run_id": "r6c_conventional_external_bofn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "7fbf01a836063048aa94be2d5b462ac463228473a02ceb1f95dc69d867f2589a",
+   "row": "5826abd853410182d4ca53b8301ef17f50f17c36d85a186982427384f9ffac54",
    "log": "a85f9f026d3a57aa7b9a9c5759e0cde3f63c7a01b139cac82f99feb8ffac72ef",
    "gp": "b8fa5560e2ac8c9fa01cccd0d51bdc5edca7219873fa7b7f59549725f81b80f6",
    "gp_nodes_fitted": {
@@ -108,13 +108,13 @@
    "n_bookings": 2094,
    "n_results": 160,
    "torch_rng_used": false,
-   "seconds": 125.9
+   "seconds": 118.3
   },
   "conventional_pkgfn3_r6c": {
    "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "7f87cecab542a33e74254032e419091f61dc4afc80a4b785e3a0eaf8ecae42bb",
+   "row": "c7dffd7b22fa90759669d0b5c6fbb2af1424fe093402c2e913a62584aae4375c",
    "log": "30eb3628c05eaa1576c427fdddc372b9cf40c15de62e059216c3f5b4208baa26",
    "gp": "a10593f641a9e8b8b248d13ffe7ad6856deb16572f6fb10fa2f845724223f3e7",
    "gp_nodes_fitted": {
@@ -125,13 +125,13 @@
    "n_bookings": 2116,
    "n_results": 162,
    "torch_rng_used": false,
-   "seconds": 131.2
+   "seconds": 119.5
   },
   "automated_bofn3_r6c": {
    "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
    "days": 270,
    "engine": "twin.bench6",
-   "row": "d3688bf1bbc956e611094ef4cbd715e517d84f192c4d3618b06d6f64e6c91d11",
+   "row": "eb490c9a60f1fb59d56a065ec5fcbd02527457c911aef1a33ab6e2388e2cbbe2",
    "log": "6b93ab37a26b2d4a25dd5ac1bc5545ca60af0bea737f00d28de5c0dbb20fb486",
    "gp": "9aee958ff80d93d070a9c887f305b12c98324210ee8c9cef6b3d6501522a43f2",
    "gp_nodes_fitted": {
@@ -142,10 +142,10 @@
    "n_bookings": 4218,
    "n_results": 319,
    "torch_rng_used": false,
-   "seconds": 179.2
+   "seconds": 181.4
   }
  },
  "engine": "twin.bench6",
  "late": {},
- "seconds": 306.8
+ "seconds": 301.1
 }
