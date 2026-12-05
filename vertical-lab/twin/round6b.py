@@ -98,7 +98,8 @@ FAB_ROLES = {"utah_midi", "lpbf_3dpt", "utah_mxlab", "mines_x2"}          # buil
 NO_FLOOR = {"atomizer",       # its failures are its runs' own (twin/physics.py and Campaign6b._do_powder)
             "immersion",      # a 30-day coupon test: its readings are the result, nothing to redo
             "nsl", "valimet", "ames",   # a vendor's certificate or lot: delivered as ordered
-            "robot", "operator"}
+            "robot", "operator",
+            "hpc"}            # the simulation queue: a run that fails is the HPC stream's business, not a lab redo
 FAIL = dict(diag_acc=0.8, redo=1,
             source="digital-alloy-lab issue 274, benchmarks/twin-failures (DAL branch claude/issue-274-20261126-0642 "
                    "@ c368698): causes split as twin/physics.py's law (0.06 chance, the rest the inputs); the lab "

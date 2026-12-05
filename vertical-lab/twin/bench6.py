@@ -65,9 +65,45 @@ HPC_SCALES = (1, 4, 16, 64, 256)
 LATE_D = 240.0                         # "late crucibles": the pool arrives 240 days later than its lead time
 
 
+# Sterling's Dec 4 notes (PR 427, 2026-12-05; twin/round6b.py): failures, seeding, EBSD at 70 degrees and noise, each a
+# switch. The grid runs with all four on (``opts['dec4'] = True``, run ids ``r6b_...``); ``dec4=False`` leaves the key
+# out, which is round 6 exactly as tier 1 ran it (ids ``r6_...``, the same config and so the same row); a dict turns
+# single switches off (``dec4=dict(ebsd=False)``, ids ``..._no-ebsd``; on the command line ``dec4=no-ebsd,no-noise``).
+D4 = ("failures", "seeding", "ebsd", "noise")      # twin.round6b.D4 (a test holds them equal)
+
+
+def _dec4(v):
+    """``opts['dec4']`` as the grid writes it: True (all on), a dict naming only the switches that are off, or None
+    (all off: the key is left out)."""
+    if isinstance(v, str):
+        t = v.strip().lower()
+        if t in ("1", "true", "yes", "on", "all"):
+            v = True
+        elif t in ("0", "false", "no", "off", "none", ""):
+            v = False
+        else:
+            off = [w.strip()[3:] if w.strip().startswith("no-") else None for w in t.split(",")]
+            bad = [w for w, o in zip(t.split(","), off) if o not in D4]
+            if bad:
+                raise ValueError(f"dec4: {bad} (give no-{'|no-'.join(D4)}, comma-separated, or true/false)")
+            v = {k: False for k in off}
+    if isinstance(v, dict):
+        bad = sorted(set(v) - set(D4))
+        if bad:
+            raise ValueError(f"dec4: unknown switches {bad}")
+        off = {k: False for k in D4 if not v.get(k, True)}
+        return None if len(off) == len(D4) else (off or True)
+    return True if v else None
+
+
 def _cfg(lab, plan, policy, stock, seed, days=DAYS, **opts):
-    o = dict(lab=lab, decisions="nominal", atom="derived", used=True, hpc=dict(scale=HPC_SCALE))
+    o = dict(lab=lab, decisions="nominal", atom="derived", used=True, hpc=dict(scale=HPC_SCALE), dec4=True)
     for k, v in opts.items():
+        if k == "dec4":
+            v = _dec4(v)
+            if v is None:
+                o.pop("dec4", None)
+                continue
         if k == "hpc" and not isinstance(v, dict):
             v = dict(scale=int(v) if float(v) == int(float(v)) else float(v))
         if k == "late":
@@ -85,8 +121,11 @@ def _arms(seeds, arms=ARMS, **opts):
 _S = range(N_SEEDS)
 _V = ARMS[:2]
 EXPERIMENTS = {
-    # comparison 1, like with like four ways: the same policy and the same stock rule in both labs
+    # comparison 1, like with like four ways: the same policy and the same stock rule in both labs (with the Dec 4 notes)
     "arms": _arms(_S),
+    # tier 1 as it ran (finished 2026-11-29): the same arms before the Dec 4 notes (round 6, ids r6_...), kept as the
+    # "before" of what the notes change
+    "arms_pre": _arms(_S, dec4=False),
     # comparison 2: round 4's three plans (parallel is "arms"), stocked
     "plans": [_cfg("vertical", pl, p, "reorder", s) for s in _S for p in POLICIES for pl in ("wait", "external")],
     # decision time: no delay and slow windows (nominal is "arms"), the four arms
@@ -105,13 +144,16 @@ EXPERIMENTS = {
     f"hpc{HPC_SCALES[-1]}": _arms(_S, ARMS[::2], hpc=dict(scale=HPC_SCALES[-1])),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities
-TIERS = {"arms": 1, "plans": 2, "hpc": 2, "noused": 3, "crucibles_late": 3, "atom": 4, "dec_none": 4, "dec_slow": 4,
+TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "noused": 3, "crucibles_late": 3, "atom": 4, "dec_none": 4, "dec_slow": 4,
          f"hpc{HPC_SCALES[-1]}": 5}
 
 
 def run_id(cfg):
     o = cfg.get("opts") or {}
-    parts = ["r6", cfg["lab"], cfg["plan"], cfg["policy"], cfg["stock"], f"s{cfg['seed']}"]
+    d4 = o.get("dec4")
+    parts = ["r6b" if d4 else "r6", cfg["lab"], cfg["plan"], cfg["policy"], cfg["stock"], f"s{cfg['seed']}"]
+    if isinstance(d4, dict) and any(not d4.get(k, True) for k in D4):
+        parts.append("no-" + "-".join(k for k in D4 if not d4.get(k, True)))
     if o.get("decisions", "nominal") != "nominal":
         parts.append(f"dec-{o['decisions']}")
     if o.get("atom", "derived") != "derived":
@@ -125,7 +167,7 @@ def run_id(cfg):
     if late:
         parts.append(f"late{late:g}")
     for k in sorted(o):
-        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles"):
+        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4"):
             continue
         parts.append(f"{k}-{o[k]}")
     if cfg.get("days", DAYS) != DAYS:
@@ -307,9 +349,10 @@ def _code():
 
 
 def events_kept(name, cfg) -> bool:
-    """Event logs that go into the repository: the comparison's (``arms``) and seeds 0-1 of everything else. Every
-    row carries its log's sha256, so a rerun can be checked against a log that was not kept."""
-    return name == "arms" or cfg["seed"] < 2
+    """Event logs that go into the repository: the comparison's (``arms``, and tier 1's ``arms_pre``) and seeds 0-1
+    of everything else. Every row carries its log's sha256, so a rerun can be checked against a log that was not
+    kept."""
+    return name in ("arms", "arms_pre") or cfg["seed"] < 2
 
 
 def event_log(tw, cfg) -> dict:
@@ -463,7 +506,24 @@ def base_cfg(cfg):
     """The arms group a group's time is judged against: the same lab and policy, stocked, nominal options, the main
     scale (the automated lab's plans against its parallel plan)."""
     plan = "external" if cfg["lab"] == "conventional" else "parallel"
-    return _cfg(cfg["lab"], plan, cfg["policy"], "reorder", cfg["seed"])
+    return _cfg(cfg["lab"], plan, cfg["policy"], "reorder", cfg["seed"], dec4=False)
+
+
+def _off(cfg):
+    """The same run without the Dec 4 notes: the run ``checks/smoke.json`` timed (tier 1's engine)."""
+    o = dict(cfg.get("opts") or {})
+    o.pop("dec4", None)
+    return dict(cfg, opts=o)
+
+
+def dec4_factor(rec=None) -> dict:
+    """A run's seconds with the Dec 4 notes over the same run's without them, by policy class and lab: measured on the
+    GP check's short runs and the Dec 4 pilot (``checks/dec4_pilot.json``, ``time_factor``); missing where it was not
+    measured (taken as 1)."""
+    if rec is None:
+        p = CHECKS / "dec4_pilot.json"
+        rec = json.loads(p.read_text()) if p.exists() else {}
+    return rec.get("time_factor", {})
 
 
 def _pclass(policy):
@@ -486,7 +546,7 @@ def _secs(rec) -> float:
     return float(rec.get("cpu_seconds") or rec["seconds"])
 
 
-def timings(groups=None, k=None) -> dict:
+def timings(groups=None, k=None, dec4f=None) -> dict:
     """Seconds a two-year run of each group takes, with how each was found (``checks/smoke.json``). A run's time is
     its work plus the HPC stream's, which grows with the scale and not with anything else the grid varies: about
     ``k`` seconds a simulated day per unit of scale (``stream_cost``, measured by the pilot). So:
@@ -498,7 +558,9 @@ def timings(groups=None, k=None) -> dict:
       (``variant_ratios``: its own policy's, else its class's), else round 5's ratio (``R5_PLAN_RATIO``); for lean
       stock, times lean's measured ratio to the stocked arm where there is one; anything else (decision windows, the
       atomizer's cycle, late crucibles, all-new equipment) as its arms group, whose work it shares;
-    * with no two-year run to go by, the shortened run scaled by days (a lower bound for BOFN and pKGFN).
+    * with no two-year run to go by, the shortened run scaled by days (a lower bound for BOFN and pKGFN);
+    * a group with the Dec 4 notes (``r6b_``): its own two-year run, else all of the above for the same group without
+      them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured).
     """
     if groups is None:
         p = CHECKS / "smoke.json"
@@ -506,11 +568,13 @@ def timings(groups=None, k=None) -> dict:
         groups = rec.get("groups", {})
         k = stream_cost(rec) if k is None else k
     k = k or {}
-    cfgs = {}
+    cfgs, real = {}, {}                           # groups as timed (without the Dec 4 notes); each group's timed key
     for name, cs in EXPERIMENTS.items():
         for c in cs:
             if c["seed"] == 0:
-                cfgs[group_key(c)] = (name, c)
+                c0 = _off(c)
+                cfgs[group_key(c0)] = (name, c0)
+                real[group_key(c)] = (group_key(c0), c)
     full_at = {}                                  # base group key -> (seconds, scale) of a two-year run
     for g, e in groups.items():
         f = e.get("full")
@@ -555,6 +619,20 @@ def timings(groups=None, k=None) -> dict:
         if sh:
             out[g] = dict(seconds_2y=round(_secs(sh) * DAYS / sh["days"], 1),
                           how=f"a {sh['days']}-day run scaled by days (a lower bound)")
+    # a group with the Dec 4 notes: its own two-year run where there is one, else the same group without them times
+    # the notes' measured factor (``dec4_factor``)
+    fac = dec4_factor() if dec4f is None else dec4f
+    for g, (g0, c) in real.items():
+        if g == g0 or g0 not in out:
+            continue
+        f = (groups.get(g) or {}).get("full")
+        if f and f.get("scale", HPC_SCALE) == ((c["opts"].get("hpc") or {}).get("scale", HPC_SCALE)):
+            out[g] = dict(seconds_2y=_secs(f), how=f.get("how") or "measured (two years, seed 0)")
+            continue
+        r = (fac.get(_pclass(c["policy"])) or {}).get(c["lab"])
+        how = out[g0]["how"] + (f"; x {r:.2f} for the Dec 4 notes (measured)" if r is not None
+                                else "; the Dec 4 notes' factor not measured (taken as 1)")
+        out[g] = dict(seconds_2y=round(out[g0]["seconds_2y"] * (1.0 if r is None else r), 1), how=how)
     return out
 
 
@@ -577,7 +655,7 @@ def variant_ratios(groups, k, cfgs) -> dict:
         main = "external" if c["lab"] == "conventional" else "parallel"
         if (c["plan"] == main) == (c["stock"] == "reorder"):
             continue                                      # the stocked arm itself, or two changes at once
-        ref = group_key(_cfg(c["lab"], main, c["policy"], "reorder", 0, hpc=dict(scale=sc)))
+        ref = group_key(_cfg(c["lab"], main, c["policy"], "reorder", 0, hpc=dict(scale=sc), dec4=False))
         fr = (groups.get(ref) or {}).get("full")
         kk = (k.get(_pclass(c["policy"])) or {}).get(c["lab"])
         if not fr or fr.get("scale", HPC_SCALE) != sc or kk is None:
