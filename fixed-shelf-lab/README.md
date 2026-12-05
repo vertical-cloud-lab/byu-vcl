@@ -6,6 +6,9 @@ and the robots ride rails. Everything here is procedural: the geometry is boxes 
 [PyVista](https://pyvista.org/), labels and cards are drawn with Pillow, the voice is synthetic, and the music is
 synthesized by `music.py`.
 
+**Video:** [Fixed Shelves, Moving Robots: A Vertical Lab Concept](https://www.youtube.com/watch?v=-dwLhk5w7_0)
+(3:23, 1920 × 1080, on the BYU Vertical Cloud Lab channel). Frames from it are in [`stills/`](stills).
+
 ## The scenario
 
 | Part | What it shows |
