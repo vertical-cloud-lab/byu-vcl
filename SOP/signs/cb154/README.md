@@ -42,7 +42,8 @@ doser. The strips move, so the door signs go on the steel beside each doorway, n
 Plan positions are PR #441's: x from the page-left wall, y down from the page-top wall.
 
 **Printing seven.** Print [`safety-signs-letter.pdf`](../safety-signs-letter.pdf) twice. That gives two of
-each sign, and one full-face sign is spare.
+each sign, and one full-face sign is spare. Cougar Creations (1010 WSC) can print them on card stock, cut
+them and laminate them in one visit ([Printing and mounting](../README.md#printing-and-mounting)).
 
 **Mounting.** The doors' signs and R2 go on galvanized steel, so magnet sheet on
 the back of the laminate holds them and lets them move. Not magnetic pockets: their open slot collects

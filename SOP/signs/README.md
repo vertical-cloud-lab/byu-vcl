@@ -25,9 +25,9 @@ the sentence does. [How the signs are laid out](#how-the-signs-are-laid-out) has
 
 ## Printing and mounting
 
-**For now: the office printer and a laminator.** The respirator signs will change once the fit testing is
-done ([Before the respirator signs go up](#before-the-respirator-signs-go-up)), so start with something
-cheap to reprint.
+**For now: card stock and a laminator, both at Cougar Creations on campus (below).** The respirator signs
+will change once the fit testing is done ([Before the respirator signs go up](#before-the-respirator-signs-go-up)),
+so start with something cheap to reprint.
 
 1. Print [`safety-signs-letter.pdf`](safety-signs-letter.pdf) in colour at **Actual size** (100 %), not
    *Fit to page*, which shrinks the signs. Page 1 has the gloves and IPA signs; page 2 has the two
@@ -38,6 +38,32 @@ cheap to reprint.
    flat. The pouch leaves a sealed margin all round, which keeps IPA and powder out of the paper's edges,
    so don't trim into it. Round the corners: OSHA asks for "rounded or blunt corners"
    ([1910.145(d)(1)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.145)).
+
+**Where at BYU: Cougar Creations does all three steps.** It is one of BYU Print & Mail's print centres, in
+1010 WSC on level 1 of the Wilkinson Center, and its services include colour printing, cutting and
+laminating ([print centers](https://print-mail.byu.edu/print-locations)). The library sends card stock there
+itself: "Print specialty paper such as cardstock, colored paper, etc., at campus copy centers", and the one
+closest to the library is "Wilkinson Student Center (WSC) > Level 1 > Cougar Creations"
+([HBLL FAQ](https://ask.lib.byu.edu/faq/244750)).
+
+- **What to ask for:** two copies of [`safety-signs-letter.pdf`](safety-signs-letter.pdf) in colour on white
+  card stock at 100 %, each sheet cut in half on the dashed line, and each half laminated on both sides
+  with a sealed border of at least ⅛ in, in 5 mil film if they have it, corners rounded. That is four
+  sheets and eight signs: the seven for CB154 ([`cb154/`](cb154/README.md)) and a spare full-face sign.
+- **Ask first** how thick their film is and whether they can round corners. Thinner film, such as 3 mil,
+  will do on card stock, which is stiff, and the magnet sheet holds most signs flat. If they can't round the
+  corners, a corner-rounder punch or scissors will. Don't send these to Print & Mail's other print centre,
+  in the University Press Building: it lists only one-sided lamination, which leaves the back and the
+  edges open.
+- **Hours** in Fall and Winter: 8 am to 7 pm on weekdays (the doors close at 6:45), 11 am to 3 pm on
+  Saturdays, and closed on Tuesdays from 11 to 12 for the devotional. In Spring and Summer, weekdays are
+  9 to 6. Check the holiday hours first. cougarcreations@byu.edu, 801-422-1788.
+- **The Harold B. Lee Library can't do these.** Its public printers print in colour for 25 cents a page,
+  and its General Help Desk lends trimmers, but card stock goes to the copy centres, as above. None of its
+  service pages lists a laminator, and neither does the equipment list of The Workshop on level 4
+  ([printers](https://lib.byu.edu/services/printers/),
+  [office supplies](https://lib.byu.edu/services/office-supplies/),
+  [The Workshop](https://lib.byu.edu/services/makerspace/)).
 
 **Mounting: magnets on the steel, flat and with no pocket.** The enclosure is galvanized steel, which is
 magnetic, and so are the powder cabinet's doors ([`cb154/`](cb154/README.md)).
@@ -62,7 +88,9 @@ magnetic, and so are the powder cabinet's doors ([`cb154/`](cb154/README.md)).
   with the magnet sheet above or with foam tape. This one lasts longest and can still move.
 
 Either way, ask for the overlaminate or a laminated face, so that IPA wipes never touch the ink. BYU Print &
-Mail does large-format printing, including signs ([about](https://print-mail.byu.edu/about)), and any
+Mail's main print centre, in the University Press Building (202 UPB, weekdays 8 to 5, printlobby@byu.edu),
+does large-format printing, including signs, and lists magnets among its finishing services
+([about](https://print-mail.byu.edu/about), [print centers](https://print-mail.byu.edu/print-locations)). Any
 safety-sign maker that takes an uploaded custom design will print from the single-sign PDFs. Each PDF is
 one sign at its finished size, 8.5 × 5.5 in. Ask them to check the colours against the yellow and blue of
 a real safety sign, since an office printer only gets close.
