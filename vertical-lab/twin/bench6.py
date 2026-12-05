@@ -190,8 +190,10 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
         specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], cfg["seed"], 1.0, stock=cfg["stock"])
                  for k in ("flaime_al", "onr_cu")}
         pols = make_policies(cfg["policy"], cfg["seed"])
-        tw = R6.Twin6(specs, pols, plan=cfg["plan"], seed=cfg["seed"], horizon_days=days, opts=cfg.get("opts"),
-                      pol_names=pol_names(cfg["policy"]))
+        from twin import round6b as R6B
+        cls = R6B.Twin6b if R6B.d4_of(cfg.get("opts")) else R6.Twin6     # the Dec 4 notes (round 6b) or tier 1's
+        tw = cls(specs, pols, plan=cfg["plan"], seed=cfg["seed"], horizon_days=days, opts=cfg.get("opts"),
+                 pol_names=pol_names(cfg["policy"]))
     t0, c0, load0 = time.time(), time.process_time(), os.getloadavg()
     day0 = (tw._loop or {}).get("g", 0.0) / 24.0
     if stop_at is not None or stop_day is not None:

@@ -711,6 +711,8 @@ class Campaign6(R5.Campaign5):
 # ------------------------------------------------------------------------------------------------- the twin
 class Twin6(R5.Twin5):
     """Both campaigns on round 6's facility: money tracked, not limited."""
+    FAC = Facility6          # round 6b (twin/round6b.py) swaps in its own facility and campaign
+    CAMP = Campaign6
 
     def __init__(self, specs: dict, policies: dict, plan="parallel", seed=0, horizon_days=730,
                  scenario="historical", opts=None, pol_names=None):
@@ -723,10 +725,10 @@ class Twin6(R5.Twin5):
         self.mode = "async"
         self.plan = plan
         self.opts = opts
-        self.fac4 = Facility6(plan, seed, self.h + 2000 * H, opts)
+        self.fac4 = self.FAC(plan, seed, self.h + 2000 * H, opts)
         self.campaigns = {}
         for k, sp in specs.items():
-            c = Campaign6(sp, policies[k], self.market, self.fac4, self.h, lab=self.lab)
+            c = self.CAMP(sp, policies[k], self.market, self.fac4, self.h, lab=self.lab)
             c.async_ = True
             c.start_h = self.fac4.start_h
             self.campaigns[k] = c
