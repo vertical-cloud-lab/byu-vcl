@@ -8,8 +8,10 @@ the PDF gets an outline (bookmarks) by day and entry.
     pip install playwright        # uses the installed Chrome; no browser download
     python3 docs/vertical-lab-prompts/build.py
 
-The last entry is the request for this log; it links to the PR opened from
-PROMPT_LOG_BRANCH (default claude/vertical-lab-prompt-log).
+The run that fetched the data (log.json's "this_run", the GitHub Actions run
+id) is marked as the one that made this PDF and linked to this log's PR, on
+PROMPT_LOG_BRANCH (default claude/vertical-lab-prompt-log). Other runs that were
+still going when the data was read say so.
 """
 from __future__ import annotations
 
@@ -38,6 +40,8 @@ NOTES = {
     6646281962: "GitHub shut the runner down mid-run; the reply of 5 Nov, 15:29 UTC, explains why.",
     6648715991: "GitHub shut the runner down mid-run; the reply of 5 Nov, 15:29 UTC, explains why.",
     7123165202: "Sterling cancelled it to ask for the same work in a new PR (the next entry).",
+    7441703786: ("Sterling cancelled this run after a minute and edited the comment into a note; "
+                 "the next entry is the ping that replaced it."),
 }
 
 esc = html.escape
@@ -78,9 +82,9 @@ def opening(md: str, n: int = 16) -> str:
     text = re.sub(r"\(\s*https?://[^)\s]+\s*\)", " (link)", text)
     text = re.sub(r"https?://\S+", "(link)", text)
     text = re.sub(r"^\s*>.*$", "", text, flags=re.M)          # quoted lines
-    text = re.sub(r"(?<![\w`])@claude(?:-super|:\w+)?\b,?", "", text)
+    text = re.sub(r"(?<![\w`])@claude(?:-super|[:+][\w-]+)?\b,?", "", text)
     text = re.sub(r"^\s*#{1,6}\s+", "", text, flags=re.M)    # heading marks
-    text = re.sub(r"[*_`>|]", " ", text)
+    text = re.sub(r"[*_`>|~]", " ", text)
     ws = text.split()
     return " ".join(ws[:n]) + (" …" if len(ws) > n else "")
 
@@ -121,11 +125,17 @@ def first_links(replies: list[dict]) -> None:
         seen.update(v["id"] for v in r.get("videos", []))
 
 
+def is_this_run(r: dict) -> bool:
+    """The run that fetched the data and built this PDF."""
+    run = r.get("run") or {}
+    return bool(LOG.get("this_run")) and str(run.get("id")) == str(LOG["this_run"])
+
+
 def reply_html(r: dict, extra: str = "") -> str:
     run = r.get("run") or {}
-    is_this_run = r["ended"].startswith("running")
-    status = "this run, which made this PDF" if is_this_run else r["ended"]
-    if run.get("minutes") is not None and not is_this_run and "in " not in status and "after" not in status:
+    this = is_this_run(r)
+    status = "this run, which made this PDF" if this else r["ended"]
+    if run.get("minutes") is not None and not r["ended"].startswith("running") and "in " not in status and "after" not in status:
         status += f" ({duration(run['minutes'])})"
     bits = [link(r["url"], esc(r["title"] or "the reply"), "reply-title"),
             f'<span class="meta">{esc(status)}'
@@ -146,9 +156,13 @@ def reply_html(r: dict, extra: str = "") -> str:
             link(p["url"], f"{p['kind']} #{p['number']}") + f" {esc(p['title'])}" for p in opened)))
     if r.get("commit"):
         rows.append(("Pushed up to", link(r["commit"]["url"], f"<code>{esc(r['commit']['sha'])}</code>")))
-    if is_this_run and THIS_BRANCH:
-        rows.append(("Opened", link(f"{REPO_URL}/pulls?q=" + quote(f"is:pr head:{THIS_BRANCH}"), "the PR")
-                     + f" from <code>{esc(THIS_BRANCH)}</code>, with this PDF, its data and the scripts ("
+    if this and THIS_BRANCH:
+        # This log's PR, once it has a number (its thread is listed as "this log").
+        pr = next((t for t in LOG["threads"].values() if t.get("group") == "this log"), None)
+        pr_link = (link(pr["url"], f"this log's PR, #{pr['number']}") if pr else
+                   link(f"{REPO_URL}/pulls?q=" + quote(f"is:pr head:{THIS_BRANCH}"), "this log's PR"))
+        rows.append(("Pushed to", pr_link
+                     + f", branch <code>{esc(THIS_BRANCH)}</code>: this PDF, its data and the scripts ("
                      + link(f"{REPO_URL}/tree/{THIS_BRANCH}/docs/vertical-lab-prompts", "files") + ")"))
     if rows:
         bits.append('<table class="outs">' + "".join(
@@ -220,7 +234,10 @@ def main() -> None:
     videos = {v["id"] for r in replies for v in r.get("videos", [])}
     opened = {p["number"] for r in replies for p in r.get("opened", [])}
     stopped = sum(1 for r in replies if r["ended"].startswith(("stopped", "cancelled", "run ended")))
-    minutes = sum((r.get("run") or {}).get("minutes") or 0 for r in replies)
+    running = sum(1 for r in replies if r["ended"].startswith("running"))
+    minutes = sum((r.get("run") or {}).get("minutes") or 0 for r in replies if not r["ended"].startswith("running"))
+    handoff_prompts = [e for e in entries if e.get("handoffs")]
+    n_handoffs = sum(len(e["handoffs"]) for e in handoff_prompts)
     n_words = sum(words(e["body_md"]) for e in entries)
     first, last = local(entries[0]["created_at"]), local(entries[-1]["created_at"])
     fetched = when(LOG["fetched_at"])
@@ -250,12 +267,11 @@ def main() -> None:
             body.append(f'<h2 class="day">{esc(day_title(local(e["created_at"])))}</h2>')
         body.append(entry_html(i, e))
 
-    latest = None   # the newest whole-lab long-form
-    for r in sorted(replies, key=lambda r: r["created_at"], reverse=True):
-        longs = [v for v in r.get("videos", []) if "start to finish" in v["title"].lower()]
-        if longs:
-            latest = longs[0]
-            break
+    latest = None   # the newest whole-lab long-form: the last one a reply was first to link
+    for r in sorted(replies, key=lambda r: (r["created_at"], r["id"])):
+        for v in FIRST_LINKED.get(r["id"], []):
+            if "start to finish" in v["title"].lower():
+                latest = v
 
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>{esc(TITLE)}</title>
@@ -265,14 +281,15 @@ def main() -> None:
   <div class="title">{esc(TITLE)}</div>
   <p class="sub">Every comment and prompt Sterling Baird wrote while the vertical-lab visualizations were built,
   from the first request on {first:%-d %B} to {last:%-d %B %Y}: issue {thread_ref(303)}, PR {thread_ref(318)} and the
-  threads they spun off. Each is given whole, linked to the original on GitHub, and followed by what it produced:
+  threads they spun off, among them the safety batch, the highlight and the digital twin of the manufacturing network.
+  Each is given whole, linked to the original on GitHub, and followed by what it produced:
   the reply, its job run, the videos uploaded, the PRs and issues opened and the commit pushed.
   The last part links related prompts and comments in the digital-alloy-lab repository (DAL).</p>
   <table class="stats">
     <tr><td>{len(entries)}</td><th>comments and prompts, in {len(by_thread)} threads, about {n_words:,} words</th></tr>
-    <tr><td>{len(runs)}</td><th>started a run; one more prompt handed off {sum(len(e.get('handoffs', [])) for e in entries)} runs to other threads</th></tr>
-    <tr><td>{stopped}</td><th>runs stopped early: out of model credits, runner shut down or cancelled</th></tr>
-    <tr><td>{duration(minutes)}</td><th>of run time in all, by the job runs' own clocks</th></tr>
+    <tr><td>{len(runs)}</td><th>started a run{f"; {'one' if len(handoff_prompts) == 1 else len(handoff_prompts)} of them handed off {n_handoffs} more runs to other threads" if n_handoffs else ""}</th></tr>
+    <tr><td>{stopped}</td><th>runs stopped early: out of model credits, an error, runner shut down or cancelled</th></tr>
+    <tr><td>{duration(minutes)}</td><th>of run time in all, by the job runs' own clocks{f" (the {running} runs still going when the data was read are left out)" if running else ""}</th></tr>
     <tr><td>{len(videos)}</td><th>videos on the lab's YouTube channel, each listed under the reply that first links it</th></tr>
     <tr><td>{len(opened)}</td><th>PRs and issues opened by the runs</th></tr>
     <tr><td>{len(LOG['dal'])}</td><th>related DAL prompts, comments and threads, each with a short label</th></tr>
@@ -290,8 +307,10 @@ def main() -> None:
 <tbody>{"".join(toc_rows)}</tbody></table>
 
 <h2>The threads</h2>
-<p class="fine">Where the comments are. "visualization" threads change the 3-D lab or its videos; "spin-off" threads start from it.
-The last column but one counts Sterling's comments in each.</p>
+<p class="fine">Where the comments are. "visualization" threads change the 3-D lab or its videos (the safety batch's 18 issues
+and 18 PRs among them); "twin" threads build the digital twin of the manufacturing network, spun off from #318 on 24 November;
+"spin-off" threads start from the lab. #488 belongs to a separate project, the LPBF videos, and is here only because one of the
+5 December planning pings went to it. The last column but one counts Sterling's comments in each.</p>
 <table class="threads"><thead><tr><th>Thread</th><th>Kind</th><th>Title</th><th>His</th><th></th></tr></thead>
 <tbody>{"".join(thread_rows)}</tbody></table>
 </section>
@@ -313,15 +332,18 @@ footage and numbers came from. Each label is 5–7 words; the line after it says
 <h2 class="part">How this was made</h2>
 <ul>
 <li><b>Which comments.</b> Every issue body, comment, review and review comment by <code>sgbaird</code> in the
-{len(threads)} threads listed above. The PR body of #318 is left out: it was opened under Sterling's name from a run's link,
-and Claude wrote its text. <code>fetch.py</code> warns about any newer thread that names #303 or #318 in its title.</li>
+{len(threads)} threads listed above. The PR bodies of #318 and #489 are left out: each was opened under Sterling's name
+from a run's link, and Claude wrote its text. Comments that Sterling's own Claude Code wrote from his prompt and posted
+under his name (they end "Written by Claude Code from Sterling's prompt") are his and are kept.
+<code>fetch.py</code> warns about any newer thread that names #303 or #318 in its title.</li>
 <li><b>Which reply.</b> A run posts its tracking comment within seconds of the prompt, so the reply is the next
 comment by <code>claude[bot]</code> in the same thread, within five minutes. Two prompts written one second apart on 20 Nov
 (entries for the retried safety and naming runs) got their replies in the other order; those two are paired by hand.
 For the <code>@claude-super</code> prompt, the hand-offs are the pings <code>vcl-bot</code> posted, each paired with its own reply.</li>
 <li><b>What it produced.</b> Taken from each reply: its first heading, how it ended (with the job run's own
 start and end), the videos it links that are on the lab's channel (checked with YouTube's oEmbed), the PRs and
-issues it names that a bot opened during the run, the commit it says it pushed up to, and a thumbnail of its first figure.</li>
+issues it names that a bot opened during the run, the commit it says it pushed up to, and a thumbnail of its first figure.
+A run still going when the data was read says so, and its reply is as it stood then.</li>
 <li><b>Rebuild.</b> <code>python3 docs/vertical-lab-prompts/fetch.py</code>, then <code>build.py</code>. The DAL labels
 are in <code>dal_links.json</code>.</li>
 </ul>
