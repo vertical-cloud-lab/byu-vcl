@@ -46,7 +46,8 @@ def font(size: int, weight: str = "Bold") -> ImageFont.FreeTypeFont:
 
 
 BLUE, ORANGE, PURPLE, RED, GREEN, INK, GREY = "#1d4ed8", "#c2410c", "#6d28d9", "#dc2626", "#15803d", "#0f172a", "#334155"
-COLOUR = {"gloves": BLUE, "ipa-wipe": ORANGE, "respirator": PURPLE}
+FUCHSIA = "#a21caf"
+COLOUR = {"gloves": BLUE, "ipa-wipe": ORANGE, "respirator-powder": PURPLE, "respirator-atomizer": FUCHSIA}
 
 # Each sign: code, which sign, marker position (just off the wall, on the side the sign faces), the wall point.
 DOOR_ISLAND = (3.615, 4.926)  # x range of the strip doorway in the island-side face (y = 3.14)
@@ -56,9 +57,9 @@ SIGNS = [
     ("I1", "ipa-wipe", (3.31, ENC_Y1 - 0.30), (3.31, ENC_Y1)),
     ("G2", "gloves", (ENC_X1 + 0.40, 2.69), (ENC_X1 + ENC_T, 2.69)),
     ("I2", "ipa-wipe", (ENC_X1 - 0.34, 2.69), (ENC_X1, 2.69)),
-    ("R1", "respirator", (0.80, 1.78), (0.54, 1.42)),
-    ("R2", "respirator", (2.71, ENC_Y1 - 1.02), (2.71, ENC_Y1)),
-    ("R3", "respirator", (2.6, 1.05), (2.6, 0.0)),
+    ("R1", "respirator-powder", (0.80, 1.78), (0.54, 1.42)),
+    ("R2", "respirator-powder", (2.71, ENC_Y1 - 1.02), (2.71, ENC_Y1)),
+    ("R3", "respirator-atomizer", (2.6, 1.05), (2.6, 0.0)),
 ]
 
 
@@ -127,7 +128,7 @@ def main():
     # supplies beside the signs
     sx, sy = px(2.98, ENC_Y1 + ENC_T + 0.11)
     d.rectangle((sx - 15, sy - 9, sx + 15, sy + 9), fill=PURPLE, outline="white", width=2)
-    rounded_label(d, px(2.62, ENC_Y1 + 0.98), "respirator storage\n(sealed box, outside)", f_tiny, "white", fg=PURPLE,
+    rounded_label(d, px(2.62, ENC_Y1 + 0.98), "respirators + goggles\n(sealed box, outside)", f_tiny, "white", fg=PURPLE,
                   outline=PURPLE)
     d.line([px(2.98, ENC_Y1 + 0.2), px(2.75, ENC_Y1 + 0.78)], fill=PURPLE, width=3)
 
@@ -157,7 +158,8 @@ def main():
     y += 74
     thumbs = [("gloves", ["G1, G2", "Outside each strip door, at eye", "level (centre 60 in), with a glove", "dispenser right under it"]),
               ("ipa-wipe", ["I1, I2", "Inside each door, back to back with", "the gloves sign. Under it: coat hooks,", "brush, IPA, wipes, a self-closing can"]),
-              ("respirator", ["R1, R2, R3", "Powder cabinet doors; the steel behind", "the prep table (doser, balance); the", "wall beside the atomizer"])]
+              ("respirator-powder", ["R1, R2", "Powder cabinet doors; the steel behind", "the prep table (doser, balance). Half", "mask for Al or Si, full face otherwise"]),
+              ("respirator-atomizer", ["R3", "The wall beside the atomizer. Full face", "from venting the chamber to the end", "of the cleaning"])]
     for kind, lines in thumbs:
         t = Image.open(PREVIEWS / f"{kind}.png").convert("RGB")
         t.thumbnail((190, 130))
@@ -166,7 +168,7 @@ def main():
         tx = 40 + t.width + 14
         d.text((tx, y), lines[0], font=font(24, "Black"), fill=COLOUR[kind])
         d.multiline_text((tx, y + 32), "\n".join(lines[1:]), font=font(16, "Medium"), fill=GREY, spacing=4)
-        y += max(t.height, 110) + 22
+        y += max(t.height, 110) + 16
     y += 4
     d.multiline_text((40, y), "Green arrows: an optional one-way route.\nIn by the island door, out by the sink door,\n"
                      "gloves off at the exit, then wash hands at\nthe sink with the eye rinse.",
@@ -176,7 +178,7 @@ def main():
                      "beside a powder bag. Move both out to the\ndoors, to put on before going in.",
                      font=font(19, "Medium"), fill=RED, spacing=5)
     y += 112
-    d.text((40, y), "Grid 1 m. Seven signs: print the Letter PDF\ntwice, and its page 2 once more.", font=font(17, "Regular"),
+    d.text((40, y), "Grid 1 m. Seven signs: print the Letter PDF\ntwice. One atomizer sign is spare.", font=font(17, "Regular"),
            fill=GREY, spacing=4)
 
     out = HERE / "plan.png"

@@ -56,9 +56,9 @@ const PLACED = [
   ['I1', 'ipa-wipe', 3.31, INZ, [0, -1], EYE],   // the same panel's inside face: seen on the way out
   ['G2', 'gloves', OUTX, 2.69, [1, 0], EYE],     // outside the sink-side strip door, on the panel toward the corner
   ['I2', 'ipa-wipe', INX, 2.69, [-1, 0], EYE],   // its inside face
-  ['R1', 'respirator', null, null, [1, 0], EYE], // on the powder cabinet's doors (filled in from its box below)
-  ['R2', 'respirator', 2.71, INZ, [0, -1], 1.62],// on the face behind the prep table, above the doser and balance
-  ['R3', 'respirator', 2.6, 0.004, [0, 1], EYE],  // on the block wall just left of the rePowder
+  ['R1', 'respirator-powder', null, null, [1, 0], EYE], // on the powder cabinet's doors (filled in from its box below)
+  ['R2', 'respirator-powder', 2.71, INZ, [0, -1], 1.62],// on the face behind the prep table, above the doser and balance
+  ['R3', 'respirator-atomizer', 2.6, 0.004, [0, 1], EYE],  // the full-face sign, on the block wall just left of the rePowder
 ];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -85,7 +85,7 @@ r1[2] = cab[1][0] + 0.004; r1[3] = (cab[0][2] + cab[1][2]) / 2;
 // supplies: [label, x, y, elev, w, h, d, colour, facing] boxes on or by the walls
 const SUPPLIES = [
   ['glove dispenser', 3.31, OUTZ + 0.055, 1.2, 0.27, 0.14, 0.11, '#2563eb', [0, 1]],
-  ['respirator storage', 2.98, OUTZ + 0.08, 1.12, 0.3, 0.3, 0.16, '#7c3aed', [0, 1]],
+  ['respirator and goggle storage', 2.98, OUTZ + 0.08, 1.12, 0.3, 0.3, 0.16, '#7c3aed', [0, 1]],
   ['IPA wipes shelf', 3.31, INZ - 0.07, 1.05, 0.3, 0.2, 0.14, '#ea580c', [0, -1]],
   ['glove dispenser', OUTX + 0.055, 2.69, 1.2, 0.27, 0.14, 0.11, '#2563eb', [1, 0]],
   ['IPA wipes shelf', INX - 0.07, 2.69, 1.05, 0.3, 0.2, 0.14, '#ea580c', [-1, 0]],

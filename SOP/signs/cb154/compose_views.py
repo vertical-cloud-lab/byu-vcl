@@ -23,20 +23,19 @@ OUTZ, INZ = ENC_Y1 + ENC_T + 0.004, ENC_Y1 - 0.004
 OUTX, INX = ENC_X1 + ENC_T + 0.004, ENC_X1 - 0.004
 # the same as render.mjs: code, kind, x, y (plan), centre height
 SIGNS = [("G1", "gloves", 3.31, OUTZ, EYE), ("I1", "ipa-wipe", 3.31, INZ, EYE), ("G2", "gloves", OUTX, 2.69, EYE),
-         ("I2", "ipa-wipe", INX, 2.69, EYE), ("R1", "respirator", 0.539, 1.28, EYE), ("R2", "respirator", 2.71, INZ, 1.62),
-         ("R3", "respirator", 2.6, 0.004, EYE)]
+         ("I2", "ipa-wipe", INX, 2.69, EYE), ("R1", "respirator-powder", 0.539, 1.28, EYE),
+         ("R2", "respirator-powder", 2.71, INZ, 1.62), ("R3", "respirator-atomizer", 2.6, 0.004, EYE)]
 VIEWS = [("door_island", (3.95, 1.62, 5.35), (3.55, 1.3, 3.15), 52, "Outside the island door: G1, a glove dispenser, respirator storage"),
          ("door_sink", (6.95, 1.62, 3.75), (5.25, 1.3, 2.05), 55, "Outside the sink door: G2 and a glove dispenser (G1 on the left)"),
          ("inside", (4.35, 1.68, 1.15), (1.4, 1.25, 2.55), 62, "Inside: I1 by the island door, R2 over the doser, R1 on the cabinet"),
-         ("inside_atomizer", (1.25, 1.65, 2.05), (4.3, 1.3, 1.05), 70, "Inside: R3 by the rePowder, I2 by the sink door, I1 at right")]
-# supplies, as render.mjs places them: label, x, y (plan), height, inside the enclosure?
+         ("inside_atomizer", (1.25, 1.65, 2.05), (4.3, 1.3, 1.05), 70, "Inside: R3 (full face) by the rePowder, I2 by the sink door, I1 at right")]
 # supplies, as render.mjs places them: label, x, y (plan), height, inside the enclosure?, facing (None: free-standing),
 # label offset in px (to keep neighbouring labels apart)
-SUPPLIES = [("gloves", 3.31, OUTZ + 0.055, 1.2, False, (0, 1), -18), ("respirators", 2.98, OUTZ + 0.08, 1.12, False, (0, 1), 42),
+SUPPLIES = [("gloves", 3.31, OUTZ + 0.055, 1.2, False, (0, 1), -18), ("respirators, goggles", 2.98, OUTZ + 0.08, 1.12, False, (0, 1), 42),
             ("brush, IPA, wipes", 3.31, INZ - 0.07, 1.05, True, (0, -1), 0), ("gloves", OUTX + 0.055, 2.69, 1.2, False, (1, 0), 0),
             ("brush, IPA, wipes", INX - 0.07, 2.69, 1.05, True, (-1, 0), 0), ("can", 3.3, 2.93, 0.42, True, None, 0),
             ("can", 4.98, 2.5, 0.42, True, None, 0)]
-COLOUR = {"gloves": "#1d4ed8", "ipa-wipe": "#c2410c", "respirator": "#6d28d9"}
+COLOUR = {"gloves": "#1d4ed8", "ipa-wipe": "#c2410c", "respirator-powder": "#6d28d9", "respirator-atomizer": "#a21caf"}
 
 
 def font(size, weight="Black"):

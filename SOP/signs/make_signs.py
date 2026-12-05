@@ -53,10 +53,16 @@ SIGNS = [
          text="WIPE DOWN TOOLS / WITH IPA BEFORE / REMOVING THEM / FROM CONTAINMENT",
          note="Brush or vacuum off loose powder first, then wipe with / "
               "isopropyl alcohol (IPA). Never blow powder off."),
-    dict(name="respirator", header="CAUTION",
-         text="WEAR A RESPIRATOR / TO OPEN JARS / OR HANDLE POWDER",
-         note="Breathing fine metal powder may cause asthma. / "
-              "Use one with P3 or P100 filters, not a surgical mask."),
+    # Two respirator signs: the half mask is enough for small amounts of Al or Si powder, and the full
+    # face is for the atomizer and everything else (README.md, "Full face or half mask").
+    dict(name="respirator-powder", header="CAUTION",
+         text="WEAR A RESPIRATOR / AND GOGGLES / TO OPEN JARS / OR HANDLE POWDER",
+         note="Al or Si powder: a half mask with P100 filters will do. / "
+              "Copper, NAB, sieving or spills: the full-face respirator."),
+    dict(name="respirator-atomizer", header="CAUTION",
+         text="PUT ON A FULL-FACE / RESPIRATOR / BEFORE OPENING / THE ATOMIZER",
+         note="Keep it on to collect powder and clean the chamber. / "
+              "Breathing fine metal powder may cause asthma."),
 ]
 
 SIGN_W, SIGN_H = 8.5 * inch, 5.5 * inch  # two of these, one above the other, make a Letter page
