@@ -1,6 +1,25 @@
 """The org page's GIF, remade in the lab as this branch has it: ``vertical-cloud-lab/.github``'s
 ``profile/vertical-lab.gif`` ("In a vertical lab, equipment is brought to the operator", PR #318).
 
+Round 10 (PR #329, Sterling, 2026-12-05: "Bring this branch up to PR 318's branch (merge it; take its
+`repowder/model.py`, with the left hinge and the working latch), re-plan the moves at the rePowder, and re-render the
+GIF"): #318's branch is merged (b9d49e4) and its rePowder model taken whole. Its latch works: a lever pivoting at its
+top hangs over a base, a wire loop on the lever hooks on a keeper on the lid, and the machine's pneumatic bolt runs
+through the base. The arm works it with #318's own audited moves (``atom_latch.Work``, which chapter 2 uses too), from
+the stop they were planned at, right of the furnace (LATCH_STOP, atom_latch.A_AT), at LATCH_F of their times. To
+unclamp, it pulls the lever out over centre and lets it back onto the slack loop, then lifts the loop off the keeper
+and lets it fall; clamping is the reverse. Between the two the MiR drives round to the front (RP_STOP) for the lid
+and the tong, and back. The lid is Work's too (open_lid, close_lid): the knob taken down its stalk and the lid swung to
+the full 105 deg. Round 9's grasp from the front ran the fingers 25 mm into #318's lid, whose knob is 49.6 mm further
+back. The latch is seen from high at the front right (CAMS["latch"]): from straight in front, the arm's upper arm
+hides it. #318's carousel.py draws its round-14 dose station by default, so high_pedestal() pins round 9's
+(CR.STATION = "r9"), and the model's four crucible cups (chapter 2 loads four) are hidden. #318's stricter audit
+(collide.py's round 11: contact allowed only up to 1.5 mm deep, and every other moving part checked as well) found two
+things in the first half that round 9's let through. Both are fixed: the cup came out of the rack with the fingers
+closing along the row, their open tips 3-6 mm into the cups either side (now across it); and the trays were loaded left
+to right, the UPS last, so tray A's UPS slid through the OT-2 and the doser through the charge rack (now from the back,
+Load._back).
+
 Round 9 (PR #329, Sterling, 2026-11-10: "looks like that charge cup would fall straight off when being dosed into"):
 round 8's cup, while it was dosed, stood loose on the pedestal's 11 mm neck, which had to be that thin to pass through
 the fork's slot. Now the sleeve comes off the fork and goes onto the pedestal with the cup: a holder the cup stands in
@@ -78,11 +97,13 @@ do some workflows"), on round 4's ("you should have started backed off to see th
    (chapter 2's carrier);
 4. tray B goes back up while the MiR drives to the rePowder (PR #327's refined model, its lid turned back to its left
    hinge in round 7: the draw latch and the pneumatic locking bolt as joints, ``repowder/model.py``);
-5. at the rePowder, the bolt goes back, the arm pulls the latch's lever out (LATCH_U of its swing) and lifts the lid
-   by its knob past its balance point (LID_LET) and lets go: the lid settles onto its stop (RP_LID_U). With chapter
-   2's loading tong it takes the cup off the carrier and carries it down #222's path into the crucible
-   (``alloy_atomize.tong_path``: tipped 4.1 deg past the sealing rod's adapter, then upright onto the floor cone), puts
-   the tong back, takes the knob where the lid rests, lowers the lid, shuts the latch, and the bolt goes in;
+5. at the rePowder (round 10), the MiR stops right of the furnace (LATCH_STOP): the bolt goes back and the arm
+   unhooks the draw latch (atom_latch.Work.unclamp). The MiR drives round to the front (RP_STOP) and the arm swings
+   the lid up and over to the left by its knob (Work.open_lid). With chapter 2's loading tong it takes the cup off
+   the carrier and carries it down #222's path into the crucible (``alloy_atomize.tong_path``: tipped 4.1 deg past
+   the sealing rod's adapter, then upright onto the floor cone), puts the tong back and swings the lid back down
+   (Work.close_lid). Back at the latch it hooks the loop on and shuts the lever over centre (Work.clamp), and the
+   bolt goes in;
 6. the rePowder, cut open, melts the cup and atomizes it (a time-lapse, ``Melt``: the coil, the cup glowing and
    slumping into the pool, the sealing rod up, the stream onto the vibrating plate, droplets, the powder in the
    container), while the MiR drives off to where it waited; the camera pulls back out to the wide view, and trays A
@@ -109,12 +130,10 @@ Drawn differently for this shot only (all drawing choices):
   balance instead of through its side door. The cup leaves between powders, so the carriage can park to index.
 - One cup goes into the crucible, where the lab loads four a run (byu-vcl PR #318), and the melt is drawn for one
   cup's 43 g. Its plug isn't fitted or pressed (chapter 1 does both, on the same tray); the cup goes over open.
-- The lid rests open at RP_LID_U of the model's 105 deg, 90 deg, standing up at the furnace's left (round 4 chose it
-  so the arm could reach the knob to shut the lid). The arm lets go at 73.5 deg, past the lid's balance point (its
-  centre of mass passes over the hinge at about 67 deg, from the shell's outline; the turn of round 7 moves the lid
-  and its hinge together, so that is unchanged).
-- The arm works the latch and the lid on its own (chapter 2 has a second unit hold the lid down while the latch lets
-  go).
+- One arm does what chapter 2's two do: the latch from the stop of chapter 2's MiR250 1, right of the furnace, the
+  lid (chapter 2's arm 2, front left) and the tong from the front, driving between the two stops twice. Rounds 4-9
+  let the lid go past its balance point at 73.5 deg onto a stop at 90 deg; round 10 holds it by the knob to the
+  full 105 deg and back, as Work does.
 
     VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py views    # the views, as stills -> /tmp/org_gif_views.png
     ORG_STRIDE=24 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # every 24th frame only -> /tmp/org_stride/ (5 min)
@@ -200,12 +219,6 @@ LATCH_F = 0.6                    # atom_latch.Work's sub-steps at this share of 
 WAIT_AT = (-1700.0, -2380.0)     # where the MiR waits at the loop's start and end, heading 0: in front of the sieving
                                  # cell, left of the trays' load coming in through the opening (x > -700), on the line
                                  # it leaves the rePowder by, and out of the cutaway's view of the melt
-RP_LID_U = 0.86                  # the lid rests open at this share of the model's 105 deg (90 deg): further, the knob
-                                 # leaves the arm's reach from RP_STOP, and the arm couldn't take it to shut the lid
-LID_LET = 0.70                   # the arm lifts the lid this far (73.5 deg) and lets go: past its balance point (its
-                                 # centre of mass passes over the hinge at about 67 deg), it settles onto its stop
-GRIP_KNOB = 0.70                # the lid's 28 mm ball knob
-KNOB_OUT = 4.0                   # the knob taken level from the front, the pads' centre 4 mm in front of the ball's
 MOD_LBL = (("Si", (0.02, 0.18)), ("AlSi10Mg", (0.985, 0.18)))   # the two modules labelled, and their boxes
 DOSE_OFF = (150.0, -1100.0, 320.0)   # the doser's view: the camera this far from the cup's foot on the pedestal
 DOSE_LOOK = (40.0, -60.0, 210.0)     # (world), looking at this point from it: the chain's front run, the station under
@@ -947,8 +960,8 @@ def views():
     import warehouse as W
     from scene import T, R
     sc, L, K, fx = build(lab.meshes(), mp4=False)
-    if os.environ.get("ORG_LID"):            # the rePowder's lid open this share of its 105 deg (RP_LID_U: as the arm
-        import alloy_atomize as AT           # leaves it)
+    if os.environ.get("ORG_LID"):            # the rePowder's lid open this share of its 105 deg (1: as
+        import alloy_atomize as AT           # atom_latch.Work.open_lid leaves it)
         sc.gmat[AT.g("hood")] = AT.M.joint_matrix("lid", float(os.environ["ORG_LID"]))
     if os.environ.get("ORG_AT_OPEN"):
         car, cg = L.carousel, f"cup{CUP}"
@@ -1668,23 +1681,12 @@ def movie():
     # on a keeper on the lid; the machine's pneumatic bolt runs through the base. Opening is atom_latch.Work's
     # unclamp(): the lever out over centre to 60 deg and back onto the slack loop, then the loop lifted off the
     # keeper's hook, tipped out, the lever let down on it and the loop let fall over it. Shutting is its clamp().
-    # The joints go through atom_base.set_joints, which keeps every joint's value (the lid's too).
-    def lid(s):
-        AB.set_joints(sc, lid=s * RP_LID_U)
-
+    # The lid is Work's too (open_lid, close_lid: the knob taken down its stalk, swung to the full 105 deg and back).
+    # The joints go through atom_base.set_joints, which keeps every joint's value.
     def bolt(s0, s1):
         def up(e):
             AB.set_joints(sc, bolt=s0 + (s1 - s0) * e)
         return up
-
-    kc = M.knob_centre()
-
-    def knob_grasp(s):
-        Mx = P.tcp_frame(kc + np.array([0.0, -KNOB_OUT, 0.0]), (0.0, 1.0, 0.0), 0.0)
-        return T(RP) @ M.joint_matrix("lid", s * RP_LID_U) @ Mx
-
-    def arc(pose, s0, s1, n):
-        return AT.follow(rb, [pose(s0 + (s1 - s0) * x) for x in np.linspace(0.0, 1.0, n)])
 
     def jaws(f0, f1):
         def up(e):
@@ -1723,89 +1725,6 @@ def movie():
         for chk in [rb._checker] + list(getattr(sc.auditor, "checkers", {}).values()):
             if chk is not None:
                 chk.held_group = None
-
-    st = {}
-
-    def to_arc(key, grasp, pose, move, close, skip, pres, opening, n=17):
-        """A joint move to the first reachable of the poses `pres` (world), in an IK branch from which the arm can
-        follow pose(s) as move(s) swings the part, touching nothing but `skip` (alloy_atomize.arc_branch's test), and
-        whose approach pose is clear with the gripper open to `opening`; the gripper opens to it on the way."""
-        def fac():
-            import collide
-            chk = rb.checker()
-            cands = collide.ik_all(rb.model, AT.inv(sc.world(rb.root)) @ grasp, rb.q) or [rb.solve(grasp)]
-            got = None
-            for q in cands:
-                ok, qq = True, q.copy()
-                for u in np.linspace(0.0, 1.0, n):
-                    move(u)
-                    try:
-                        q_new = rb.solve(pose(u), qq)
-                    except ValueError:
-                        ok = False
-                        break
-                    if np.abs(q_new - qq).max() > math.radians(20):
-                        ok = False
-                        break
-                    qq = q_new
-                    if any(not any(k in h[2] for k in skip) for h in chk.collisions(qq, close, chk.snapshot())):
-                        ok = False
-                        break
-                move(0.0)
-                if not ok:
-                    continue
-                for pre in pres:
-                    try:
-                        q_pre = rb.solve(pre, q)
-                    except ValueError:
-                        continue
-                    if np.abs(q_pre - q).max() < math.radians(60) and not chk.collisions(q_pre, opening,
-                                                                                         chk.snapshot()):
-                        got = q_pre
-                        break
-                if got is not None:
-                    break
-            if got is None:
-                print(f"warning: {key}: no IK branch clear along the swing and at the approach", file=sys.stderr,
-                      flush=True)
-                got = rb.solve(pres[-1], cands[0])
-            st[key] = got
-            if os.environ.get("ORG_DEBUG"):
-                w = chk.snapshot()
-                print(f"debug {key} frame {sc.n}: start hits {chk.collisions(rb.q, rb.close, w)[:3]}; "
-                      f"end hits at {opening} {chk.collisions(got, opening, w)[:3]}; "
-                      f"at close {rb.close:.2f} {chk.collisions(got, rb.close, w)[:3]}", flush=True)
-            return both(rb.joint_to(q1=got), rb.grip_to(opening))
-        return fac
-
-    def clear_line(cands, close):
-        """The first of the poses `cands` (world) that the grasp point can reach in a straight line from where it is,
-        clear of everything all the way (the same samples as robot.line_to), with the gripper at `close`."""
-        import collide
-        from scipy.spatial.transform import Rotation, Slerp
-        chk = rb.checker()
-        w = chk.snapshot()
-        T0 = rb.tcp_world()
-        for T1 in cands:
-            sl = Slerp([0.0, 1.0], Rotation.from_matrix(np.stack([T0[:3, :3], T1[:3, :3]])))
-            q, ok = rb.q.copy(), True
-            for s_ in np.linspace(0.0, 1.0, 21)[1:]:
-                Mx = np.eye(4)
-                Mx[:3, :3] = sl([s_]).as_matrix()[0]
-                Mx[:3, 3] = T0[:3, 3] + (T1[:3, 3] - T0[:3, 3]) * s_
-                try:
-                    qn = rb.solve(Mx, q)
-                except ValueError:
-                    ok = False
-                    break
-                if np.abs(qn - q).max() > math.radians(25) or chk.collisions(qn, close, w):
-                    ok = False
-                    break
-                q = qn
-            if ok:
-                return T1
-        print(f"warning: frame {sc.n}: no clear line among {len(cands)} back-offs", file=sys.stderr, flush=True)
-        return cands[-1]
 
     def bolt_back():
         yield from call(lambda: (phase("At the atomizer, the arm unhooks the lid's draw latch: the lever out over "
