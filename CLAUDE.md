@@ -308,6 +308,7 @@ same `allowed_bots: vcl-bot` and sender-filter lines in its `claude.yml`.
 | `BAMBU_USERNAME` / `BAMBU_PASSWORD` / `BAMBU_TOTP_SEED` | Bambu Lab cloud account login and its authenticator seed. **Not** in `claude.yml`: environment secrets of `bambu-print`, used only by `claude-print.yml` (`@claude-print`, each run approved by a member of `bambu-print-approvers`). See [Printing on the lab's Bambu Lab printers](#printing-on-the-labs-bambu-lab-printers-claude-print). |
 | `CUBXL_PI_PASSWORD` | Sudo password for the Pi 5 that fronts the CubXL, separate from the stream-cam Pis. `CUBXL_PI_USERNAME` and `CUBXL_PI_HOSTNAME` are repo **variables**, not secrets. The username has to be, since its value is three characters and appears as a substring of `byu-vcl` — exactly the masking trap noted above. The hostname is one by choice: a tailnet name confers no access on its own, and it already appears in that Pi's tag name in `claude.yml`, so keeping it secret bought nothing but inconsistency. |
 | `POTENTIOSTAT_PC_USERNAME` / `POTENTIOSTAT_PC_PASSWORD` | Windows account on the Windows 7 PC that runs EZware for the CubXL's EZstat Pro ([#231](https://github.com/vertical-cloud-lab/byu-vcl/issues/231)), for Remote Desktop (tcp:3389) to `192.168.231.10`. The PC runs no Tailscale and has no gateway; it sits on a point-to-point Ethernet link to the CubXL Pi, which advertises that one address as a subnet route. Only people are granted that route — devices are not, and CI runners carry `tag:rpi-5-des4`, so they deliberately cannot. From a CI session, reach the PC from the CubXL Pi itself, which is on the link directly: SSH in and run the RDP client there, passing the credentials over stdin or env, never as arguments. The Pi has FreeRDP 3 and Xvfb (`apt install --no-install-recommends freerdp3-x11 xvfb`, 2026-10-21). Feed every argument through `xfreerdp3 /args-from:stdin`, one per line, since it cannot be combined with other arguments. Include `/tls:seclevel:0`: without it OpenSSL 3 refuses Windows 7's TLS and the handshake fails with `ERRCONNECT_TLS_CONNECT_FAILED`, before any password is sent. FreeRDP prints a parse error for that line but applies it. `/cert:tofu` pins the PC's self-signed certificate in `~/.config/freerdp/server/`. To check the login without disturbing the PC, add `/sec:nla /auth-only`: it authenticates and stops before creating a session. A full session takes over the PC's only desktop on Windows 7 and locks out whoever is at the console, mid-experiment perhaps. |
+| `BYU_HPC_USERNAME` / `BYU_HPC_PASSWORD` | Login for BYU's supercomputer (Office of Research Computing, ORC), the same names as in `sparks-baird/matsci-opt-benchmarks`. **Not** in the plain job: environment secrets of `byu-rc`, read only by the connect step of the `claude-orc` job (drafted as `hpc/ci/claude.yml` until a person moves it into `.github/workflows/`), which waits for sgbaird's approval of every run. The session never sees the password. See [BYU supercomputer (ORC)](#byu-supercomputer-orc). |
 
 **Onshape browser work:** see [Onshape: signing in through the browser](#onshape-signing-in-through-the-browser-onshape_username--onshape_password)
 below, which also covers the approval-gated admin account (`@claude-onshape-admin`).
@@ -829,3 +830,32 @@ same way as above, with the `ONSHAPE_ADMIN_*` values, and sign out at the end.
   administers other companies, such as a course company. Never change anything there.
 - On 2026-11-10 the company-wide share of the `vcl-shared` folder was set to edit without
   Delete, so only the owner can delete lab documents. Don't put Delete back unless Sterling asks.
+
+## BYU supercomputer (ORC)
+
+A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
+`.github/workflows/claude.yml` (drafted as [`hpc/ci/claude.yml`](hpc/ci/claude.yml) until a person moves it there): a
+session with an open SSH connection to BYU's Office of Research Computing. The run waits in the `byu-rc` environment
+until he approves it, then asks him in the thread for a verification code and logs in with the environment's password.
+The session gets the open connection, never the password, and needs none. The setup is ported from
+`sparks-baird/matsci-opt-benchmarks`, where the same job runs; [`hpc/README.md`](hpc/README.md) has the details.
+Name the handle in words only: never write it with its at-sign in a comment, commit or file (the job's own
+`contains()` checks are the one exception).
+
+- Run commands as `ssh orc 'bash -lc "<command>"'`. The login shell (`-lc`) is what puts `sbatch`, `squeue` and
+  `module` on the PATH.
+- Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
+  session. Do not try to log in yourself, and do not ask for the password or a code.
+- On ORC this repo is a partial clone in `~/byu-vcl` (`git -C ~/byu-vcl fetch -q origin` to update it), and the work
+  lives in `~/vcl_hpc`. Drive it with `bash ~/byu-vcl/hpc/byu_rc/orc.sh {setup|smoke|submit|status} ...` over SSH; see
+  [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md). `submit` is safe to repeat and is how preempted, timed-out or failed
+  tasks go back in.
+- Bring results back from the runner: `bash hpc/byu_rc/orc.sh fetch smoke|twin <plan>` in this checkout packs them on
+  ORC (home paths scrubbed), copies them with `scp`, and for the twin folds the rows in with
+  `vertical-lab/ci/twin_slices.py fold`, as `twin-slices.yml`'s last job does. For a single file,
+  `scp orc:vcl_hpc/<path> <dest>`. Commit them on the thread's branch.
+- The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
+  tables) and leave out the ORC username and home directory paths: write `~/...`, and never print `~/.ssh/config`,
+  which holds the username.
+- Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
+- The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
