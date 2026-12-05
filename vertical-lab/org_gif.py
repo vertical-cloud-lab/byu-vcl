@@ -2037,11 +2037,13 @@ def headed(width, sticky):
     return meta["fps"] * SPEED * k_keep / m_keep, gen()
 
 
-def video(width=1280, crf=25, sticky=int(os.environ.get("ORG_STICKY", "8"))):
+def video(width=1280, crf=29, sticky=int(os.environ.get("ORG_STICKY", "8"))):
     """gif()'s frames as an MP4 only, at `width` px (1280: the render's own) -> out/mp4/<NAME>_readme_<width>.mp4. A
     video doesn't have the GIF's 50 MB budget, so it can be sharper than the 880 px <NAME>_readme.mp4 that gif() writes
-    beside the GIF. crf 25 keeps round 8's 1280 x 806 under 10 MB, GitHub's cap on a video dragged into a README or a
-    comment when the repository's owner is on a free plan (round 7's frames: 12.2 MB at crf 23, 9.7 MB at 25)."""
+    beside the GIF. crf 25 kept round 8's 1280 x 806 under 10 MB, GitHub's cap on a video dragged into a README or a
+    comment when the repository's owner is on a free plan (round 7's frames: 12.2 MB at crf 23, 9.7 MB at 25). Round
+    10's 2,162 frames, every one (ORG_GIF_KEEP unset), came to 15.3 MB at 25, 10.8 at 28 and 9.65 at 29, which looks
+    the same as 25 at the README's size: crf 29."""
     from scene import OUT
     width, crf, sticky = int(width), int(crf), int(sticky)
     fps, frames = headed(width, sticky)

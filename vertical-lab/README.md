@@ -14,17 +14,87 @@ framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #1
 ![The org page's GIF](out/org_vertical_lab.gif)
 
 [`out/org_vertical_lab.gif`](out/org_vertical_lab.gif) is made to replace that GIF on the org README, under the same
-title. It follows one charge cup from tray B to the atomizer.
+title. It follows one charge cup from tray B to the atomizer. To put it on the org page, copy it over
+`profile/vertical-lab.gif` in [`vertical-cloud-lab/.github`](https://github.com/vertical-cloud-lab/.github).
 
-### A path-traced version (2026-11-18)
+### Round 10: #318's rePowder, with its working latch (2026-12-05)
 
-![The org page's GIF, path-traced](out/org_vertical_lab_photo.gif)
+On #329, Sterling asked for this branch to be brought up to PR #318's, taking its `repowder/model.py` (the left
+hinge and the working latch), for the moves at the rePowder to be re-planned and for the GIF to be rendered again.
 
-On #329, Sterling asked for a more photorealistic version, with #351 in mind (#351 tried Argon Robotics' Alloy
-engine). [`out/org_vertical_lab_photo.gif`](out/org_vertical_lab_photo.gif) is round 9's loop path-traced by
-Blender's Cycles instead of drawn by VTK. The scene, the moves, the camera, the timing and the labels are unchanged.
+![Round 9 at the latch and the lid, and round 10](out/org_vertical_lab_r10.jpg)
+
+- **#318's branch is merged** at `b9d49e4` (its round 21, part 1), and its `repowder/model.py` taken whole. Its latch
+  works: a lever pivoting at its top hangs over a base, a wire loop on the lever hooks on a keeper on the lid, and the
+  machine's pneumatic bolt runs through the base.
+- **The arm works the latch with #318's own moves.** `atom_latch.Work`, which chapter 2 also uses, plans and audits
+  them from the stop of chapter 2's first MiR250, right of the furnace, so the GIF's MiR now stops there first
+  (`LATCH_STOP` in [`org_gif.py`](org_gif.py)). To unclamp, the arm pulls the lever out over centre and lets it back
+  onto the slack loop, then lifts the loop off the keeper and lets it fall. Clamping is the reverse, and then the
+  bolt goes in. The GIF plays Work's steps at 0.6 of their times (`LATCH_F`).
+- **The lid and the tong are worked from the front, as before** (`RP_STOP`), so the MiR drives round to the front
+  between the latch's two halves, and back. In chapter 2 a second MiR250 swings the lid; here one arm does both.
+- **The lid is swung with Work's grasp too,** down the knob's stalk, to the full 105° and back. Round 9's grasp,
+  level from the front, ran the fingers 25 mm into #318's lid, whose knob is 49.6 mm further back. Rounds 4–9 let
+  the lid go past its balance point and fall onto a stop at 90°.
+- **The latch has a view of its own, from high at the front right** (`CAMS["latch"]`). Five were tried. From
+  straight in front, the arm's upper arm hides the latch while it works.
+- **Two things #318 changes are kept as round 9 had them, in the GIF only.** #318's `carousel.py` draws its round-14
+  dose station by default; the GIF keeps round 9's pedestal and cup fork (`CR.STATION = "r9"`). And #318's model has
+  four crucible cups in it, since chapter 2 loads four. The GIF loads one, so the four are hidden.
+- **#318's stricter audit found two old faults in the first half,** which round 9's audit let through. It allows
+  contact only up to 1.5 mm deep, and only with what is being picked up or set down; contact with anything else
+  counts at any depth, and every moving part is checked, not only the arm. The cup came out of the rack with the
+  fingers closing along the row, and their open tips stood 3–6 mm into the cups either side. They now close across
+  it, which leaves 8.7 mm to the plugs behind, measured on the gripper's mesh. And the trays were loaded left to
+  right with the UPS last, so tray A's UPS slid through the OT-2 in front of it and the doser through the charge
+  rack. Each tray is now loaded from the back (`Load._back`).
+- **The audit, in one pass over every frame:** 0 of 2,093 checked frames with the arm in collision, and no moving part
+  in contact with anything it shouldn't touch
+  ([`out/collisions/org_vertical_lab.json`](out/collisions/org_vertical_lab.json)). (`ORG_STILL_EVERY=1`; the other
+  69 frames are holds, copies of the frame before, which `Scene.step` writes without an update.) The rendering passes
+  audited their own frames too (`ARM_AUDIT_RENDER`), but #318's auditor also checks every other moving part and
+  times itself, which `audit_join` didn't carry from part to part; it and the part dump now do. Of the moving parts,
+  only the vibrating plate under the melt stream touched anything, which is how the atomizer works, so the stream
+  now counts as a liquid (`sc.fluids`), as the chapters count theirs.
+- **The loop is longer:** 2,162 frames at 12 fps against round 9's 1,815, 120.2 s in the GIF at 1.5×. The latch
+  adds a stop and two short drives. The two rendering passes, side by side, took 16 and 10 minutes, each simulating
+  the whole loop and drawing and auditing its half: 0.4–0.7 s a frame, where round 6's notes had 1.9 s to draw one.
+- **The GIF: 840 × 528, 1,442 frames at 12 fps (120.2 s), 48.8 MB in 112 colours** (round 9's: 880 px, 18 fps,
+  48.6 MB). At round 9's settings round 10's loop came to 73.3 MB: it is 19% longer, and #318's lab has more in every
+  frame (signs, extinguishers, hoses, floor markings). Most of the bytes are in the camera moves and the drives, where
+  every pixel changes: 90–100 KB a frame, against 20–30 KB with the camera still. Tried on frames 1100–1699 (18.9 MB
+  at round 9's settings): gifsicle's `--lossy` saved only 3–5% at 20–80; 12 fps (`ORG_GIF_KEEP=2/3`: the first 2 of
+  every 3 frames, at the same 1.5×) saved 29%, and 12 fps at 840 px 34%, which the whole loop matched (48.8 MB
+  against 48.0 predicted). The org page shows the GIF about 830 px wide, so 840 px costs nothing there; 12 fps
+  costs some smoothness. The labels now read "UR12e": #318's `scene.py` draws every "UR10e" as "UR12e", Universal
+  Robots' 2025 name for the same arm.
+
+### The path-traced version, dropped (2026-12-05)
+
+On #329 (2026-11-18), Sterling asked for a more photorealistic version, with #351 in mind (#351 tried Argon Robotics'
+Alloy engine). Round 9's loop was path-traced by Blender's Cycles in place of VTK: 506 of its 1,707 distinct frames,
+with the rest made in between by optical flow. Its GIF came to 71.7 MB, over the 50 MB the org page allows. Round 10
+drops it rather than finishing it:
+
+- **It would have to start over.** Round 10 changes the moves at the rePowder, the order the trays are loaded in and
+  the cup's pick from the rack, so few of round 9's frames carry over, and the loop now has 2,162 frames. At round
+  9's pace on this runner (4 CPU cores and no GPU: 6–13 s a frame in the wide views, up to 50 s in the doser's close
+  views), path-tracing them all would take about 7 hours, more than this run had beside the VTK render.
+- **It would not fit.** At round 9's settings it would come to about 85 MB. Its in-betweens shift nearly every pixel
+  a little, so it can't keep still parts the same from frame to frame as the VTK GIF does. Getting it under 50 MB
+  would take fewer colours, a narrower frame or fewer frames, which costs the look it was made for.
+- **So the VTK GIF is the one for the org page.** The path-traced look would need a GPU, or a page that can play an
+  MP4: round 9's path-traced frames as an MP4 were 12.3 MB.
+- **What stays:** the code ([`org_photo.py`](org_photo.py) records each frame's scene, and
+  [`photo_render.py`](photo_render.py) path-traces it in Blender), its commands beside the org GIF's under "Running
+  it" near the end of this README, and the comparison of round 9 beside its path-traced frames, below. Round 9's
+  path-traced GIF, its two MP4s, its first frame and its record are removed from the branch; they are at
+  [`10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/tree/10a24cc/vertical-lab/out).
 
 ![Round 9 beside the path-traced frames](out/org_vertical_lab_photo_vs_r9.jpg)
+
+How round 9's path-traced version was made (2026-11-18):
 
 - **How:** [`org_photo.py`](org_photo.py) `record` runs `org_gif.movie()`, but each frame's draw is replaced by a
   record of the scene: every actor's mesh (once per version), its world matrix, visibility, opacity, colour and glow,
@@ -52,11 +122,13 @@ Blender's Cycles instead of drawn by VTK. The scene, the moves, the camera, the 
   (23.9 against 14.7 in a camera move). In-betweens can smear thin parts that move fast, such as the arm's wrist.
   `photo_render.py` skips frames already rendered, so a longer run fills them in. Its PNGs are in `/tmp`, though,
   so a new runner starts over.
-- **The file:** 880 × 556, 1815 frames at 18 fps (13 of its frames hold the nearest rendered
-  one, where none was rendered within 1 s on one side), 71.7 MB with 256 colours: over the 50 MB the org page's GIF was held to. The
-  in-betweens shift nearly every pixel a little, so fewer pixels stay the same from frame to frame than in VTK's clip
-  (48.6 MB in 112 colours). Fewer colours or a narrower GIF would bring it down. The same frames as an MP4,
-  [`out/mp4/org_vertical_lab_photo_readme.mp4`](out/mp4/org_vertical_lab_photo_readme.mp4), are 12.3 MB.
+- **The file** ([`org_vertical_lab_photo.gif` at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/org_vertical_lab_photo.gif)):
+  880 × 556, 1815 frames at 18 fps (13 of its frames hold the nearest rendered one, where none was rendered within
+  1 s on one side), 71.7 MB with 256 colours: over the 50 MB the org page's GIF was held to. The in-betweens shift
+  nearly every pixel a little, so fewer pixels stay the same from frame to frame than in VTK's clip (48.6 MB in 112
+  colours). Fewer colours or a narrower GIF would bring it down. The same frames as an MP4
+  ([`org_vertical_lab_photo_readme.mp4` at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/mp4/org_vertical_lab_photo_readme.mp4))
+  are 12.3 MB.
 - **A flaw to fix next: white windows in the doser's close views.** Where the camera looks out through the doser's
   acrylic panels at nothing, it sees the white backdrop, so the panels read as bright windows. VTK showed a grey-blue
   haze there (frame 553 above). In the next run the backdrop should be white only for rays that haven't
@@ -244,7 +316,8 @@ Round 5's changes stand:
 1. **The trays are loaded first.** The loop opens wide on the north row, with trays A and B empty and the MiR250 + UR10e
    waiting beside the opening, in front of the sieving cell. The camera closes in on the opening, and the two trays
    are loaded there as the set-up movie loads them ([`setup_lab.py`](setup_lab.py)): each comes down, and its
-   instruments, its UPS and its camera posts come in through the opening onto it. Tray A gets the CubXL with its
+   instruments, its UPS and its camera posts come in through the opening onto it (since round 10 from the back of the
+   tray forward, so that none passes through another). Tray A gets the CubXL with its
    EZstat Pro and the OT-2; tray B the multi-doser v5 on its HR-202i, the rack of charge cups and the vacuum press.
    This part is a time-lapse: the tray moves take 0.4× their modelled times. Tray A goes back up, tray B stays, and
    only then does the MiR dock at the opening.
@@ -257,10 +330,11 @@ Round 5's changes stand:
 3. **The cup on a tall pedestal, 34 mm under the auger** (153 mm in round 4, as in v5). See below.
 
 The rest is round 4's: the cup goes into the carrier on the MiR, tray B goes back up, and the MiR drives to the
-rePowder (PR #327's model, its lid turned back to its left hinge in round 7, the draw latch and the locking bolt as
-joints). The arm opens
-the latch and the lid, sets the cup on the crucible's floor with chapter 2's loading tong, and shuts the lid. Then
-the rePowder, cut open, melts the cup and atomizes it (a time-lapse), while the MiR drives back to where it waited.
+rePowder (since round 10 #318's model: the lid on its left hinge, and the draw latch, its loop and the locking bolt as
+joints). The MiR stops right of the furnace, and the arm unhooks the latch; it drives round to the front, where the
+arm swings the lid open, sets the cup on the crucible's floor with chapter 2's loading tong and swings the lid shut;
+and back at the latch the arm hooks it on and shuts it, and the bolt goes in. Then the rePowder, cut open, melts the
+cup and atomizes it (a time-lapse), while the MiR drives back to where it waited.
 
 **Why the cup can't simply stand higher in v5, and what this shot draws instead.** The pedestal, the vessel
 shuttle and now the cup fork are ours, not powder-doser's ([`carousel.py`](carousel.py)). In v5 the cup comes in through the balance's
@@ -287,15 +361,19 @@ own files are unchanged.
 
 - **It still loops.** The camera pulls back out to the wide view, with the MiR back where it waited. In the last
   1.2 s, trays A and B's equipment fades out of their slots, so the last frame shows the lab as the first one does.
-- **The file:** 880 × 556, 1815 frames at 18 fps: 100.8 s at 1.5× the modelled speed, 48.6 MB, 112 colours (round 8's
-  was 48.4 MB, round 7's 48.3 MB, round 6's 49.1 MB). The same frames as an MP4,
-  [`out/mp4/org_vertical_lab_readme.mp4`](out/mp4/org_vertical_lab_readme.mp4), are 10.3 MB. Rounds 8 and 9 kept every
-  move's time, so the loop is still 1815 frames.
-  - **As a video:** [`out/mp4/org_vertical_lab_readme_1280.mp4`](out/mp4/org_vertical_lab_readme_1280.mp4) has the
-    same frames at 1280 × 806, the render's own width, in 9.6 MB (`python3 org_gif.py video 1280`, crf 25). That
-    is under the 10 MB GitHub allows for a video dragged into a README or a comment when the repository's owner is on a
-    free plan. The render itself is [`out/mp4/org_vertical_lab.mp4`](out/mp4/org_vertical_lab.mp4): 12 fps at the
-    modelled speed, with no header band.
+- **The file (round 10):** 840 × 528, 1,442 frames at 12 fps: 120.2 s at 1.5× the modelled speed, 48.8 MB, 112
+  colours (`ORG_GIF_KEEP=2/3 python3 org_gif.py gif 840`). The same frames as an MP4,
+  [`out/mp4/org_vertical_lab_readme.mp4`](out/mp4/org_vertical_lab_readme.mp4), are 13.3 MB. Round 9's was 880 × 556,
+  1815 frames at 18 fps, 100.8 s, 48.6 MB (round 8's 48.4 MB, round 7's 48.3 MB, round 6's 49.1 MB); rounds 8 and 9
+  kept every move's time. Round 10's loop is 2,162 frames: why it is drawn at 12 fps and 840 px is under round 10,
+  above.
+  - **As a video:** [`out/mp4/org_vertical_lab_readme_1280.mp4`](out/mp4/org_vertical_lab_readme_1280.mp4) has
+    every frame of the loop, at 18 fps (the GIF's 1.5×) and 1280 × 806, the render's own width, in 9.7 MB
+    (`python3 org_gif.py video 1280`, crf 29; round 10's frames came to 15.3 MB at round 9's crf 25, and look the same
+    at 29 at the README's size). That is under the 10 MB GitHub allows for a video dragged into a README or a comment
+    when the repository's owner is on a free plan. The render itself is
+    [`out/mp4/org_vertical_lab.mp4`](out/mp4/org_vertical_lab.mp4): 12 fps at the modelled speed, with no header
+    band.
   - **Round 8's commit left that render empty** (262 bytes). The stills for round 8's before-and-after image were
     drawn after the render with `org_gif.py views`, which built its scene under the clip's own name. The scene's
     encoder then started `out/mp4/org_vertical_lab.mp4` afresh, and nothing was written into it. `views` and stride
@@ -305,13 +383,16 @@ own files are unchanged.
     runner of 2026-11-09 (Mesa 26.0.8 llvmpipe, VTK 9.6.2), VTK's flat shading drew a face toward the camera with its
     ambient light only. The furnace's cut faces then came out grey in the melt's cutaway, where round 8's render had
     them cream. The cut faces are planar, so smooth shading draws them as flat shading should, on any driver.
-  - **880 px wide,** where round 5's was 960 and round 4's 1024. The org page shows it about 830 px wide. Round 6's
-    loop is 252 frames longer than round 5's, nearly all of them the arm working the fork: at 960 px it came to 55.8 MB,
-    at 900 px 51.0 MB.
+  - **840 px wide since round 10** (880 px in rounds 6–9, 960 in round 5, 1024 in round 4). The org page shows it
+    about 830 px wide. Round 6's loop is 252 frames longer than round 5's, nearly all of them the arm working the fork:
+    at 960 px it came to 55.8 MB, at 900 px 51.0 MB.
   - No lossy compression, so the loop doesn't flicker at the seam; still parts are held still (`ORG_STICKY`, 8 levels
     of 255).
-- **The arm audit: 0 of 1206 checked frames in collision**
-  ([`out/collisions/org_vertical_lab.json`](out/collisions/org_vertical_lab.json)). It checked every frame where the
+- **The audit (round 10): 0 of 2,093 checked frames in collision, and no moving part in contact,** under #318's
+  stricter rules, checked in one pass over every frame (see round 10, above). Round 9's, under round 10's older rules
+  (no depth limit, no moving parts besides the arm), follows.
+- **Round 9's arm audit: 0 of 1206 checked frames in collision**
+  ([its report, at `10a24cc`](https://github.com/vertical-cloud-lab/byu-vcl/blob/10a24cc/vertical-lab/out/collisions/org_vertical_lab.json)). It checked every frame where the
   arm had moved (its joints, its MiR's pose or what it holds, the cup fork and the cup in it included), and every 12th
   while it stood still (`still_skip`, `ORG_STILL_EVERY`). It stands still only parked: beside the opening while the
   trays are loaded and the cup melts, at the opening while the chain indexes, and holding the fork outside the −y
@@ -326,8 +407,8 @@ own files are unchanged.
   into the seat's pocket and taken back 0.2 mm over it (`FORK_GAP`), so that while it rides the held fork it touches
   nothing but the fork; its bore has 0.475 mm of play round the cup, and its body 1 mm round it in the horseshoe's
   slot.
-- **Choices worth checking** (round 4's still stand: one cup, no plug, the lid open at 90°, one arm on the latch and
-  the lid, the latch's lever at half its travel):
+- **Choices worth checking** (round 4's still stand: one cup, no plug, one arm on the latch and the lid. Since round
+  10 the lid opens to the full 105° and the latch is #318's, worked through its whole travel):
   - **The rePowder's sizes are still the earlier fits.** The lid's are PR #327's, fitted in a turned frame; the
     cabinet's depth and width, the panel's place and the lamp's are from the old model and these frames. A tape measure
     on the machine would settle them. PR #327 should take the same turn. Chapter 2
@@ -4559,10 +4640,14 @@ xvfb-run -a python3 tour.py mount_press cnc polisher sem vhx nanoindenter pip ha
 python3 longform.py warm; python3 longform.py; python3 longform.py upload
 ```
 
-The org page's GIF (round 6: 1815 frames at 12 fps). Each scene job takes about 4.3 GB, so at most three run at once
-on the 16 GB runner. Each frame takes about 1.9 s to render and about 5 s to audit, so both are split into frame ranges
-and run side by side: every pass simulates the whole loop (about 5 min) and draws or checks only its own frames. The
-audit checks every frame where an arm has moved, and every 12th while none has (`ORG_STILL_EVERY`).
+The org page's GIF (round 10: 2,162 frames at 12 fps). Each scene job takes about 4.3 GB, so at most three run at
+once on the 16 GB runner. Every pass simulates the whole loop and draws or checks only its own frames, so a render is
+split into frame ranges run side by side. In round 10 two passes of about 1,080 frames, each drawing and auditing its
+own (`ARM_AUDIT_RENDER`), took 16 and 10 minutes; round 6's notes had 1.9 s to draw a frame and 5 s to audit one. The
+audit checks every frame where an arm has moved, and every 12th while none has (`ORG_STILL_EVERY`; round 10's ran
+with 1, every frame). If the runner has no `ffmpeg` (2026-12-05's had none), link the one `imageio-ffmpeg` ships:
+`ln -s $(python3 -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())") ~/.local/bin/ffmpeg`; `gif` also needs
+`gifsicle` (`sudo apt-get install gifsicle`).
 On a fresh runner, let one pass build the mesh caches (`.cache/`) before starting the others. The caches are written
 without a lock, and on 2026-11-09 a pass died on another's half-written gripper mesh. A pass that logs `bad X server
 connection` has no display. Start one yourself (`Xvfb :130 -screen 0 1920x1080x24 -nolisten tcp &`) and run the pass
@@ -4571,19 +4656,22 @@ with `DISPLAY=:130` in place of `xvfb-run`.
 ```bash
 ORG_AT_OPEN=1 ORG_VIEWS=dose VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py views   # the doser's view as a still (1 min)
 ORG_STRIDE=24 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py         # every 24th frame only -> /tmp/org_stride/ (6 min)
+# round 10: two passes side by side, each drawing and auditing its own frames
+ARM_AUDIT_RENDER=1 ORG_STILL_EVERY=1 ORG_NAME=org_vertical_lab_p0 ORG_PART=0:1081 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py
+ARM_AUDIT_RENDER=1 ORG_STILL_EVERY=1 ORG_NAME=org_vertical_lab_p1 ORG_PART=1081:100000 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py
+python3 org_gif.py join org_vertical_lab_p0 org_vertical_lab_p1   # -> out/mp4/org_vertical_lab.mp4, out/org_vertical_lab.json
+python3 org_gif.py audit_join                                     # every part's audit -> out/collisions/org_vertical_lab.json
+ARM_AUDIT=1 ORG_STILL_EVERY=1 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # or the audit alone, one pass, every frame (8 min)
+ORG_GIF_KEEP=2/3 python3 org_gif.py gif 840                       # 1.5x at 12 fps, 840 px, under its header band -> out/org_vertical_lab.gif
+ORG_GIF_RANGE=1100:1700 ORG_NAME=org_exp python3 org_gif.py gif   # a trial on 600 frames (link out/mp4/org_exp.mp4 and copy out/org_exp.json first)
+python3 org_gif.py video 1280                                     # every frame at 1280 px, 18 fps, crf 29, MP4 only -> out/mp4/org_vertical_lab_readme_1280.mp4
+# rounds 6-9 rendered in three passes and audited apart:
 ORG_NAME=org_vertical_lab_p0 ORG_PART=0:620 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py      # render frames 0-619
-ORG_NAME=org_vertical_lab_p1 ORG_PART=620:1230 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # 620-1229, beside it
-ORG_NAME=org_vertical_lab_p2 ORG_PART=1230:100000 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # and the rest
-python3 org_gif.py join org_vertical_lab_p0 org_vertical_lab_p1 org_vertical_lab_p2   # -> out/mp4/org_vertical_lab.mp4
 ORG_AUDIT_PART=0:620 ARM_AUDIT=1 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py   # audit frames 0-619 -> /tmp/org_audit/
-python3 org_gif.py audit_join                                     # every part -> out/collisions/org_vertical_lab.json
-python3 org_gif.py gif                                            # 1.5x, 880 px, under its header band -> out/org_vertical_lab.gif
-python3 org_gif.py video 1280                                     # the same frames at 1280 px, MP4 only -> out/mp4/org_vertical_lab_readme_1280.mp4
-# round 7 drew and audited each frame range in one pass instead (the audit's own pass simulates the loop again):
-ARM_AUDIT_RENDER=1 ORG_NAME=org_vertical_lab_p0 ORG_PART=0:620 VIZ3D_FPS=12 xvfb-run -a python3 org_gif.py  # and p1, p2
 # the rePowder over the lab's footage, a camera fitted to each frame (round 7; repowder/overlay.py's docstring)
 xvfb-run -a python3 repowder/overlay.py fit refs/repowder_r7/t1_2640_lid_open.json /tmp/t1.jpg repowder 1 0 0
-# the path-traced version (org_photo.py's docstring). bpy 5.3 wants Python 3.13, in a venv of its own:
+# the path-traced version (round 9; dropped in round 10, see "The path-traced version, dropped" at the top; to take it
+# up again, record round 10's loop first). bpy 5.3 wants Python 3.13, in a venv of its own:
 #   python3.13 -m venv /tmp/venv_bpy && /tmp/venv_bpy/bin/pip install bpy==5.3.0; and pip install opencv-python-headless
 ORG_NAME=org_vertical_lab_photo VIZ3D_FPS=12 xvfb-run -a python3 org_photo.py record   # each frame's scene -> /tmp/org_photo/
 /tmp/venv_bpy/bin/python photo_render.py /tmp/org_photo         # Cycles on the CPU -> /tmp/org_photo/png/ (9-20 s a frame)
