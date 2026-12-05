@@ -271,7 +271,9 @@ units. For about 20,000 ft², these are the things that matter most to us, rough
    conditional use.
 2. **An end unit or a freestanding building,** with a long exterior wall for a powder room and room outside for a gas
    tank, a dust collector and a generator.
-3. **Power:** about 800 A at 480 V for our space, already in the building, or the utility able to supply it soon. In a big multi-tenant building, a 20,000 ft² share of the service can be less than that.
+3. **Power:** about 800 A at 480 V for our space, or 1,000-1,200 A if we add two larger atomizers, already in the
+   building, or the utility able to supply it soon. In a big multi-tenant building, a 20,000 ft² share of the service
+   can be less than that.
 4. **Clear height and sprinklers:** our two storage units are 30 ft (9.15 m) tall. Under ESFR sprinklers they need
    about 33 ft to the deflectors, so a 36 ft building takes them as they are. A 32 ft building takes them only with
    ordinary sprinklers over our space, or with shorter units. Which buildings have ESFR, and would the landlord let us
@@ -287,6 +289,57 @@ units. For about 20,000 ft², these are the things that matter most to us, rough
 9. **Location:** within about 30 minutes of BYU, outside mapped liquefaction and fault zones.
 
 Is there anything in Utah County or the south valley that fits most of this, on or off market?
+
+Thanks,
+Gage
+
+### 11b. Follow-up to Newmark, once its shortlist is in (2026-12-04)
+
+These are the asks from Gage's analysis of Newmark's ten properties ([`sites.md`](sites.md#newmarks-shortlist-axia-first)).
+- **From the analysis:** items 1-6, 8 and 9.
+- **Added here:** item 7, from the neighbour ([`sites.md`](sites.md#the-neighbour-a-metal-lpbf-manufacturer-in-the-same-building)),
+  and items 10 and 11. Drop them if they don't fit.
+
+The Axia items go to its listing broker through Newmark.
+
+**Subject:** Axia and MOCA: questions before a tour
+
+Hi [name],
+
+Thanks for the ten properties. Axia Business Park in Herriman fits us best, with MOCA Mountain View as the fallback.
+Before we tour, could you find out the following?
+
+**Axia, the 28,177 ft² suite (the two west bays):**
+
+1. **Power for the suite, in writing.** We've seen 1,600 A and 4,000 A quoted for the building, and 2,400 A as
+   available to this suite. How many amps at 480 V would be dedicated to our suite? Could we see the single-line
+   diagram, and who owns the transformer?
+2. **A powder room on the rear exterior wall.** We'd need a Group H-2 room there for metal powder, with fire-rated
+   walls between it and both neighbouring tenants, and explosion venting through the rear wall or the roof. Would the
+   landlord approve that in the lease?
+3. **The truck court behind the suite:** room, in writing, for a wet dust collector against our rear wall and a
+   7 × 7 ft pad for a 1,500 L argon tank.
+4. **Round-the-clock operation,** with robots working unattended overnight.
+5. **A right of first offer** on the neighbouring bays.
+6. **A proposal:** base rent, the 2026 NNN budget, a TI allowance and free rent, given how long the space has been
+   listed.
+7. **Metal powder elsewhere in the building.** We understand another tenant prints metal parts. Has the fire marshal
+   already approved metal-powder storage in the building, and did the landlord's insurer set conditions for it?
+
+**MOCA Mountain View:**
+
+8. Which end bays are open in Buildings 1 and 2? And what rent would the landlord accept, against the $16.20/ft²/yr
+   NNN it has asked for more than two years?
+
+**Not in the package:**
+
+9. The standalone building of about 18,000 ft² in West Salt Lake that you mentioned on 19 November, the former
+   Bitcoin-mining site: is it available, and could you send its details? A building of our own would make the powder
+   room much simpler.
+10. Mountain Point Business Center Bldg 3 in Bluffdale and Center Street Industrial in Springville both have 36 ft
+    clear. Are they still available?
+11. Newmark also lists West Jordan Logistics Center and 9000 South. How do you handle representing a tenant on your own
+    listings?
 
 Thanks,
 Gage
