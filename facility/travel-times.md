@@ -3,11 +3,14 @@
 How long it takes to get from each candidate site to the BYU Engineering Building, the U of U Warnock Engineering
 Building, Provo Airport (PVU) and Salt Lake City International (SLC), and back. Rush hour and midday are both given,
 as Sterling asked on [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344#issuecomment-6842843414). The
-site numbers are the ones on the maps in [`sites.md`](sites.md#where-the-sites-are). Listings, requirements and costs
-are in [`README.md`](README.md).
+site numbers are the ones on the maps in [`sites.md`](sites.md#where-the-sites-are). Sites 16-23 are the Salt Lake
+County buildings from Newmark's shortlist ([`sites.md`](sites.md#newmarks-shortlist-axia-first)), added on 2026-12-05
+and not on the maps. Listings, requirements and costs are in [`README.md`](README.md).
 
 **All times are Google Maps forecasts, read on 2026-11-13 for Tuesday 17 November 2026,** a normal week before
-Thanksgiving. Each figure is Google's "typically X–Y min" range for the route it lists first, at:
+Thanksgiving. **Sites 16-23 were read on 2026-12-05 for Tuesday 8 December 2026.** Re-reading Axia (15) for that day
+gave the same range in 16 of its 24 readings, and the other 8 moved by 10 min or less at the top, so the two sets
+compare. Each figure is Google's "typically X–Y min" range for the route it lists first, at:
 
 - **7:30 AM and 5:00 PM** for rush hour, both ways;
 - **1:00 PM** for off-peak.
@@ -43,6 +46,14 @@ Details and caveats are [at the end](#how-these-were-read).
   - **1657 N State St (4):** 24-35 and 35-50.
   - **Mountain Point (14):** 28-40 and 30-45.
   - **Rush hour still adds 30-40 min** to the top of the range, on whichever trip runs with the commute.
+- **Newmark's Salt Lake County sites (16-23)** trade BYU for the U of U and the airport:
+  - **16-55 min to the U of U and 4-35 to SLC airport at midday,** but **35-75 to BYU**, and up to 90-110 at
+    5:00 PM.
+  - **Axia (15) is the nearest of Newmark's ten to BYU,** at 30-50 min midday. Hightech Park in Midvale (21) is next,
+    at 35-50; the rest are 40-75.
+  - **The four nearest the airport** (Central Commerce 17, Pioneer Rd 19, Airport Technology Park 20, 201 Commerce
+    Center 22) are 4-14 min from it and 16-40 from the U of U at midday, and 45-70 from BYU.
+  - **No transit was read for 16-23.**
 
 ![Drive-time ranges from each candidate site to the four destinations, midday against rush hours](out/travel/drive_ranges.png)
 
@@ -72,6 +83,14 @@ to the highest of the four readings: 7:30 AM and 5:00 PM, each way.
 | 13 | Global Logistics HQ | Spanish Fork | 18–26 · 18–40 | 55–75 · 55–120 | 16–20 · 16–24 | 50–60 · 55–110 |
 | 14 | Mountain Point Bldg 3 | Bluffdale | 28–40 · 30–70 | 30–45 · 28–80 | 26–35 · 26–60 | 22–30 · 26–65 |
 | 15 | Axia Business Park | Herriman | 30–50 · 30–80 | 35–55 · 35–90 | 28–40 · 30–70 | 28–40 · 28–80 |
+| 16 | MOCA Mountain View Bldgs 1-2 | West Valley City | 45–75 · 50–110 | 24–45 · 24–75 | 45–65 · 45–100 | 12–22 · 14–45 |
+| 17 | Central Commerce Center Bldgs 1-2 | Salt Lake City | 50–70 · 50–110 | 20–40 · 18–45 | 45–60 · 50–100 | 7–10 · 6–14 |
+| 18 | West Jordan Logistics Center | West Jordan | 40–60 · 45–90 | 30–55 · 30–85 | 40–50 · 40–80 | 18–35 · 22–65 |
+| 19 | 1874 S Pioneer Rd | Salt Lake City | 45–65 · 50–100 | 20–35 · 18–55 | 45–55 · 45–90 | 9–14 · 9–22 |
+| 20 | Airport Technology Park Bldg C | Salt Lake City | 45–65 · 50–110 | 16–30 · 14–45 | 45–55 · 45–100 | 4–6 · 4–10 |
+| 21 | Hightech Park, 7036 S High Tech Dr | Midvale | 35–50 · 40–90 | 20–35 · 20–55 | 35–45 · 35–80 | 14–20 · 16–35 |
+| 22 | 201 Commerce Center Bldg 3 | West Valley City | 45–65 · 50–110 | 20–40 · 18–55 | 45–55 · 45–100 | 6–10 · 6–16 |
+| 23 | 9000 South Logistics Center Bldgs 1-2 | West Jordan | 40–65 · 45–100 | 30–55 · 30–90 | 40–55 · 40–90 | 18–35 · 18–65 |
 
 ## Drive times in full
 
@@ -96,6 +115,14 @@ are for 1:00 PM leaving the site.
 | 13 | Global Logistics HQ | 11.5 | 18–26 | 18–30 | 18–26 | 18–28 | 18–28 | 20–40 | I-15 N |
 | 14 | Mountain Point Bldg 3 | 26.7 | 28–40 | 28–45 | 30–50 | 30–45 | 40–70 | 35–65 | I-15 S |
 | 15 | Axia Business Park | 27.5 | 30–50 | 30–50 | 30–55 | 35–60 | 40–80 | 40–75 | I-15 S |
+| 16 | MOCA Mountain View Bldgs 1-2 | 45.8 | 45–75 | 45–70 | 50–80 | 50–85 | 60–110 | 60–110 | I-15 S |
+| 17 | Central Commerce Center Bldgs 1-2 | 48.6 | 50–70 | 50–70 | 55–85 | 50–75 | 65–110 | 60–100 | I-15 S |
+| 18 | West Jordan Logistics Center | 40.2 | 40–60 | 40–60 | 45–70 | 45–70 | 50–90 | 50–90 | UT-154 S and I-15 S |
+| 19 | 1874 S Pioneer Rd | 46.2 | 45–65 | 45–60 | 50–80 | 50–70 | 60–100 | 55–90 | I-15 S |
+| 20 | Airport Technology Park Bldg C | 49.1 | 45–65 | 45–65 | 55–80 | 50–70 | 65–110 | 60–90 | I-15 S |
+| 21 | Hightech Park, 7036 S High Tech Dr | 36.1 | 35–50 | 35–50 | 40–65 | 40–55 | 50–90 | 45–80 | I-15 S |
+| 22 | 201 Commerce Center Bldg 3 | 47.5 | 45–65 | 45–65 | 50–80 | 50–70 | 60–110 | 55–90 | I-15 S |
+| 23 | 9000 South Logistics Center Bldgs 1-2 | 41.2 | 40–65 | 45–65 | 50–75 | 45–75 | 55–100 | 55–100 | UT-154 S and I-15 S |
 
 ### U of U Warnock Engineering Building
 
@@ -115,6 +142,14 @@ are for 1:00 PM leaving the site.
 | 13 | Global Logistics HQ | 57.8 | 55–75 | 55–75 | 55–75 | 65–110 | 65–100 | 75–120 | I-15 N |
 | 14 | Mountain Point Bldg 3 | 27.1 | 30–45 | 30–45 | 28–45 | 35–75 | 35–60 | 40–80 | I-215 E |
 | 15 | Axia Business Park | 29.8 | 35–55 | 35–55 | 35–50 | 40–85 | 40–65 | 50–90 | I-215 E |
+| 16 | MOCA Mountain View Bldgs 1-2 | 18.9 | 24–45 | 24–50 | 24–45 | 30–65 | 26–50 | 35–75 | UT-85/Mountain View Corridor/N Mountain Vw and UT-201 E |
+| 17 | Central Commerce Center Bldgs 1-2 | 11.6 | 20–40 | 20–40 | 18–35 | 20–40 | 20–40 | 24–45 | I-80 E |
+| 18 | West Jordan Logistics Center | 24.9 | 30–55 | 30–55 | 30–55 | 35–75 | 35–65 | 40–85 | I-215 E |
+| 19 | 1874 S Pioneer Rd | 10.4 | 20–35 | 18–35 | 18–30 | 20–40 | 20–40 | 24–55 | W 600 S |
+| 20 | Airport Technology Park Bldg C | 9.8 | 16–30 | 16–30 | 14–28 | 16–35 | 18–35 | 20–45 | W 600 S |
+| 21 | Hightech Park, 7036 S High Tech Dr | 15.7 | 20–35 | 22–40 | 20–35 | 22–45 | 20–35 | 28–55 | I-215 E |
+| 22 | 201 Commerce Center Bldg 3 | 12.3 | 20–40 | 20–40 | 18–35 | 20–40 | 20–45 | 26–55 | I-80 E |
+| 23 | 9000 South Logistics Center Bldgs 1-2 | 23.8 | 30–55 | 35–60 | 35–55 | 35–80 | 30–60 | 45–90 | UT-85/Mountain View Corridor/N Mountain Vw |
 
 ### Provo Airport (PVU)
 
@@ -134,6 +169,14 @@ are for 1:00 PM leaving the site.
 | 13 | Global Logistics HQ | 10.3 | 16–20 | 16–20 | 16–20 | 16–20 | 16–22 | 16–24 | I-15 N and Lakeview Pkwy |
 | 14 | Mountain Point Bldg 3 | 26.4 | 26–35 | 28–40 | 30–45 | 26–40 | 35–60 | 35–55 | I-15 S |
 | 15 | Axia Business Park | 27.2 | 28–40 | 30–45 | 30–55 | 30–50 | 35–70 | 40–70 | I-15 S |
+| 16 | MOCA Mountain View Bldgs 1-2 | 45.6 | 45–65 | 45–70 | 50–80 | 45–75 | 55–100 | 55–100 | I-15 S |
+| 17 | Central Commerce Center Bldgs 1-2 | 48.3 | 45–60 | 50–65 | 55–85 | 50–70 | 60–100 | 55–85 | I-15 S |
+| 18 | West Jordan Logistics Center | 39.9 | 40–50 | 40–60 | 45–70 | 40–60 | 50–80 | 50–80 | UT-154 S and I-15 S |
+| 19 | 1874 S Pioneer Rd | 45.9 | 45–55 | 45–60 | 50–75 | 45–60 | 55–90 | 55–80 | I-15 S |
+| 20 | Airport Technology Park Bldg C | 48.9 | 45–55 | 45–60 | 55–80 | 45–60 | 60–100 | 55–80 | I-15 S |
+| 21 | Hightech Park, 7036 S High Tech Dr | 35.8 | 35–45 | 35–50 | 40–65 | 35–50 | 45–80 | 45–65 | I-15 S |
+| 22 | 201 Commerce Center Bldg 3 | 47.2 | 45–55 | 45–60 | 50–80 | 45–60 | 60–100 | 55–80 | I-15 S |
+| 23 | 9000 South Logistics Center Bldgs 1-2 | 40.9 | 40–55 | 45–65 | 50–75 | 40–65 | 50–85 | 55–90 | UT-154 S and I-15 S |
 
 ### Salt Lake City International (SLC)
 
@@ -153,6 +196,14 @@ are for 1:00 PM leaving the site.
 | 13 | Global Logistics HQ | 55.9 | 50–60 | 50–65 | 55–65 | 55–80 | 60–85 | 70–110 | I-15 N |
 | 14 | Mountain Point Bldg 3 | 25.2 | 22–30 | 26–35 | 26–35 | 28–50 | 28–50 | 35–65 | I-15 N |
 | 15 | Axia Business Park | 27.9 | 28–40 | 30–50 | 30–50 | 35–65 | 28–55 | 40–80 | I-15 N |
+| 16 | MOCA Mountain View Bldgs 1-2 | 11.3 | 12–22 | 16–28 | 16–26 | 18–35 | 14–24 | 24–45 | UT-85/Mountain View Corridor/N Mountain Vw and UT-154 S |
+| 17 | Central Commerce Center Bldgs 1-2 | 3.5 | 7–10 | 8–12 | 8–12 | 7–10 | 6–10 | 9–14 | UT-154 |
+| 18 | West Jordan Logistics Center | 15.3 | 18–35 | 22–40 | 22–40 | 24–55 | 22–40 | 30–65 | UT-154 |
+| 19 | 1874 S Pioneer Rd | 5.1 | 9–14 | 12–18 | 12–18 | 9–14 | 9–16 | 12–22 | California Ave and UT-154 |
+| 20 | Airport Technology Park Bldg C | 2.9 | 4–6 | 7–10 | 7–9 | 4–6 | 4–6 | 7–10 | N 2200 W |
+| 21 | Hightech Park, 7036 S High Tech Dr | 14.8 | 14–20 | 18–24 | 18–24 | 16–24 | 16–28 | 22–35 | I-215 W |
+| 22 | 201 Commerce Center Bldg 3 | 4.2 | 6–10 | 8–14 | 8–12 | 6–10 | 7–12 | 10–16 | UT-154 |
+| 23 | 9000 South Logistics Center Bldgs 1-2 | 16.1 | 18–35 | 24–40 | 24–40 | 24–50 | 18–35 | 30–65 | UT-85/Mountain View Corridor/N Mountain Vw |
 
 ## Transit
 
@@ -225,6 +276,18 @@ What it shows:
   - Warnock Engineering Building (WEB), 72 S Central Campus Dr, Salt Lake City.
   - "Provo Airport", 1331 Sky Way, Provo.
   - Salt Lake City International Airport.
+- **Sites 16-23** (2026-12-05, 216 page loads, Axia's 24 among them as a check):
+  - **The day is Tuesday 8 December, not 17 November,** because Google gives a past date a different range. Axia to
+    BYU at 7:30 AM on 17 November read "typically 35–55 min" on 2026-12-05, against "35 min to 1 hr" when it was read
+    ahead on 2026-11-13, and again for 8 December.
+  - **Addresses:** MOCA, 6845 W 5400 S (Bldg 2 is also listed as 5717 S Moca Dr); Central Commerce Center, 4209 W
+    Central Ave (Bldg 1; Bldg 2 is next door at 4105 W and shares the row); West Jordan Logistics Center, 5172 W Old
+    Bingham Hwy; Airport Technology Park Bldg C, 420 N 2200 W; Hightech Park, 7036 S High Tech Dr; 201 Commerce
+    Center Bldg 3, 4387 W 2100 S (Google says Salt Lake City, 84120); 9000 South Logistics Center, 6081 W 9000 S (both
+    buildings share the row).
+  - **1874 S Pioneer Rd:** Google reads that address, with or without the ZIP code, as 1874 S Pioneer **St** in
+    84109, on the city's east side. "1874 Pioneer Rd, Salt Lake City, UT 84104" resolves to the
+    listing's street and is used.
 - **Every reading is in [`out/travel/drive.tsv`](out/travel/drive.tsv) and [`out/travel/transit.tsv`](out/travel/transit.tsv).**
   Each row gives the departure time and direction, Google's text as shown, the minutes, distance and route, and the
   origin and destination Google resolved.

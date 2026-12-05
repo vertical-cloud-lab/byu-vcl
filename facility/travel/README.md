@@ -3,13 +3,17 @@
 These are the scripts behind [`../travel-times.md`](../travel-times.md). They use only `google-chrome`, `sed` and GNU
 `awk`; the session that made them couldn't run Python or Node.
 
+**Sites 16-23** (Newmark's shortlist) were read the same way on 2026-12-05, for Tuesday 8 December 2026 (`ts` from
+`date -u -d 2026-12-08T07:30:00Z +%s`), four pages at a time, with any page that read empty fetched again. Their
+rows were appended to `drive.tsv`, and the tables and chart rebuilt from it.
+
 | File | What it is |
 | --- | --- |
 | `queries_origins.tsv`, `queries_destinations.tsv` | What was typed into Google Maps as each origin and destination. `S9x`, `S11x` and `S13x` are map pins from [`../out/sites/sites.tsv`](../out/sites/sites.tsv) |
 | `sites.tsv`, `destinations.tsv` | Query ids against the map numbers and names used in the tables |
 | `drive.awk`, `transit.awk` | Read the first route out of a page's text |
 | `tomin.awk` | Turns "typically 35 min to 1 hr 15 min" into 35 and 75 |
-| `long.awk`, `tlong.awk` | Join the readings with the site names into [`../out/travel/drive.tsv`](../out/travel/drive.tsv) and [`transit.tsv`](../out/travel/transit.tsv) |
+| `long.awk`, `tlong.awk` | Join the readings with the site names into [`../out/travel/drive.tsv`](../out/travel/drive.tsv) and [`transit.tsv`](../out/travel/transit.tsv). `long.awk -v day="Tue 2026-12-08"` sets the date column for sites 16-23 |
 | `md.awk`, `tmd.awk`, `svg.awk` | The tables and the chart |
 
 **1. Fetch.** One page per query, six at a time. `ts` is the local wall-clock time written as if it were UTC
@@ -41,6 +45,6 @@ awk -v mode=summary -f md.awk ../out/travel/drive.tsv   # the at-a-glance table
 awk -f md.awk ../out/travel/drive.tsv                   # one table per destination
 awk -f svg.awk ../out/travel/drive.tsv > ../out/travel/drive_ranges.svg
 awk -f tmd.awk ../out/travel/transit.tsv                # the transit table
-google-chrome --headless=new --hide-scrollbars --window-size=1316,592 \
+google-chrome --headless=new --hide-scrollbars --window-size=1316,816 \
   --screenshot=../out/travel/drive_ranges.png "file://$PWD/../out/travel/drive_ranges.svg"
 ```
