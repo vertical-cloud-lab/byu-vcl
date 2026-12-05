@@ -1,0 +1,686 @@
+{
+ "name": "decade_bofn3",
+ "what": "round 6's compute plan 'decade_bofn3': the runs of decade_bofn3 packed into 3 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan decade_bofn3 --name decade_bofn3 --jobs 3",
+ "twin_tree": "a6abbc2be20d1d476ce3c00577839c8dcd6d72b9",
+ "commit": "e5f69518144c717021b82ea6335b48b32062d620",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 12,
+ "cpu_hours": 1224.8,
+ "expected": {
+  "9V45": {
+   "waves": 20,
+   "wall_h": 107.06,
+   "runner_h": 322.1,
+   "per_wave": [
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 3.51,
+     "runner_h": 10.5
+    }
+   ],
+   "least_waves": 20
+  },
+  "7763": {
+   "waves": 42,
+   "wall_h": 224.83,
+   "runner_h": 676.5,
+   "per_wave": [
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 5.45,
+     "runner_h": 16.4
+    },
+    {
+     "jobs": 3,
+     "wall_h": 1.38,
+     "runner_h": 4.1
+    }
+   ],
+   "least_waves": 42
+  }
+ },
+ "alternatives": {
+  "2": {
+   "9V45": {
+    "waves": 40,
+    "wall_h": 214.13,
+    "runner_h": 428.3
+   },
+   "7763": {
+    "waves": 83,
+    "wall_h": 449.41,
+    "runner_h": 898.8
+   }
+  },
+  "3": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 322.1
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 676.5
+   }
+  },
+  "4": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 428.3
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 899.3
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 534.4
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 1122.1
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 642.4
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 1349.0
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 748.5
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 1571.8
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 856.5
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 1798.7
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 964.5
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2025.5
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1070.6
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2248.3
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1178.6
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2475.2
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 20,
+    "wall_h": 107.06,
+    "runner_h": 1284.8
+   },
+   "7763": {
+    "waves": 42,
+    "wall_h": 224.83,
+    "runner_h": 2698.0
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 408.25,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 20,
+    "7763": 42
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s0_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s1_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s4_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s7_d3652"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 408.25,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 20,
+    "7763": 42
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s10_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s2_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s5_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s8_d3652"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 408.25,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 20,
+    "7763": 42
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s11_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s3_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s6_d3652",
+    "r6c_vertical_parallel_bofn3_generous_s9_d3652"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_bofn3_generous_s0_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_d3652": {
+   "experiment": "decade_bofn3",
+   "est_cpu_s": 367426,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high)"
+  }
+ },
+ "note": "The decade run's automated bofn3, round 6c (notes 14.5, 14.9 options B and C): the automated lab's bofn3, ten years, 12 seeds (12 runs), read at 2, 3, 5 and 10 years and for the first day within 5, 2 and 1 % of the oracle's best; about 20-21 waves, one after another. Past two years: tier 1's median late rate a day for the automated lab's BOFN and pKGFN from day 560 on (checks/r6c/cost.json), by days for everything else (the heuristic's work grows faster than its days, but at scale 64 its HPC stream, which doesn't, is most of its time: notes 14.7). Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's own factor, measured for the heuristic and funnel at two years (checks/r6c/pilot_summary.json: 1.07 automated, 1.17 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}

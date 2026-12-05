@@ -1,0 +1,3296 @@
+{
+ "name": "tier2",
+ "what": "round 6's compute plan 'tier2': the runs of tier2 packed into 20 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan tier2 --name tier2 --jobs 20",
+ "twin_tree": "a6abbc2be20d1d476ce3c00577839c8dcd6d72b9",
+ "commit": "e5f69518144c717021b82ea6335b48b32062d620",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 480,
+ "cpu_hours": 955.2,
+ "expected": {
+  "9V45": {
+   "waves": 3,
+   "wall_h": 13.4,
+   "runner_h": 266.6,
+   "per_wave": [
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 2.5,
+     "runner_h": 48.6
+    }
+   ],
+   "least_waves": 2
+  },
+  "7763": {
+   "waves": 6,
+   "wall_h": 28.07,
+   "runner_h": 557.4,
+   "per_wave": [
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 109.0
+    },
+    {
+     "jobs": 20,
+     "wall_h": 5.45,
+     "runner_h": 108.3
+    },
+    {
+     "jobs": 16,
+     "wall_h": 0.82,
+     "runner_h": 13.1
+    }
+   ],
+   "least_waves": 4
+  }
+ },
+ "alternatives": {
+  "12": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 20.91,
+    "runner_h": 250.9
+   },
+   "7763": {
+    "waves": 9,
+    "wall_h": 44.05,
+    "runner_h": 528.6
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 19.39,
+    "runner_h": 252.1
+   },
+   "7763": {
+    "waves": 8,
+    "wall_h": 40.63,
+    "runner_h": 528.1
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 18.07,
+    "runner_h": 252.9
+   },
+   "7763": {
+    "waves": 7,
+    "wall_h": 37.6,
+    "runner_h": 526.2
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 17.17,
+    "runner_h": 254.6
+   },
+   "7763": {
+    "waves": 7,
+    "wall_h": 35.7,
+    "runner_h": 529.3
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 15.69,
+    "runner_h": 251.0
+   },
+   "7763": {
+    "waves": 7,
+    "wall_h": 33.12,
+    "runner_h": 529.9
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 15.35,
+    "runner_h": 254.0
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 32.17,
+    "runner_h": 532.3
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.09,
+    "runner_h": 253.4
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 29.51,
+    "runner_h": 530.8
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.09,
+    "runner_h": 260.7
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 29.51,
+    "runner_h": 545.9
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 13.4,
+    "runner_h": 266.6
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 28.07,
+    "runner_h": 557.4
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s13_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s2_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s2_d730",
+    "r6c_vertical_external_bofn3_generous_s6_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s13_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s0_d730",
+    "r6c_vertical_parallel_fast_generous_s0_pre60_d730",
+    "r6c_vertical_external_fast_generous_s13_d730",
+    "r6c_conventional_external_fast_generous_s2_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s0_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s2_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s13_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s2_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s13_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s0_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s0_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s13_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s13_hpc1_d730"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s3_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s3_d730",
+    "r6c_vertical_external_bofn3_generous_s7_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s14_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s10_d730",
+    "r6c_vertical_parallel_fast_generous_s10_pre60_d730",
+    "r6c_vertical_external_fast_generous_s14_d730",
+    "r6c_conventional_external_fast_generous_s3_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s10_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s3_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s14_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s3_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s14_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s10_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s10_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s14_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s14_hpc1_d730"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s4_d730",
+    "r6c_vertical_external_bofn3_generous_s8_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s15_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s11_d730",
+    "r6c_vertical_parallel_fast_generous_s11_pre60_d730",
+    "r6c_vertical_external_fast_generous_s15_d730",
+    "r6c_conventional_external_fast_generous_s4_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s11_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s4_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s15_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s4_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s15_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s11_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s11_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s15_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s15_hpc1_d730"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s5_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s5_d730",
+    "r6c_vertical_external_bofn3_generous_s9_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s1_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s12_d730",
+    "r6c_vertical_parallel_fast_generous_s12_pre60_d730",
+    "r6c_vertical_external_fast_generous_s1_d730",
+    "r6c_conventional_external_fast_generous_s5_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s12_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s5_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s1_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s5_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s1_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s12_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s12_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s1_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s1_hpc1_d730"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s13_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s6_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_hpc4_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s0_d730",
+    "r6c_vertical_external_bofn3_generous_s13_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s2_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s13_d730",
+    "r6c_vertical_parallel_fast_generous_s13_pre60_d730",
+    "r6c_vertical_external_fast_generous_s2_d730",
+    "r6c_conventional_external_fast_generous_s6_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s13_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s6_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s13_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s0_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s6_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s6_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s6_hpc1_d730"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s14_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s7_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_hpc4_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s10_d730",
+    "r6c_vertical_external_bofn3_generous_s14_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s3_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s14_d730",
+    "r6c_vertical_parallel_fast_generous_s14_pre60_d730",
+    "r6c_vertical_external_fast_generous_s3_d730",
+    "r6c_conventional_external_fast_generous_s7_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s14_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s7_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s14_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s10_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s7_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s7_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s7_hpc1_d730"
+   ]
+  },
+  {
+   "job": 7,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s15_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s8_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_hpc4_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s11_d730",
+    "r6c_vertical_external_bofn3_generous_s15_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s4_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s15_d730",
+    "r6c_vertical_parallel_fast_generous_s15_pre60_d730",
+    "r6c_vertical_external_fast_generous_s4_d730",
+    "r6c_conventional_external_fast_generous_s8_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s15_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s8_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s15_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s11_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s8_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s8_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s8_hpc1_d730"
+   ]
+  },
+  {
+   "job": 8,
+   "est_cpu_h": 47.76,
+   "n_runs": 25,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s1_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s9_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_hpc4_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s12_d730",
+    "r6c_vertical_external_bofn3_generous_s1_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s5_pre60_d730",
+    "r6c_vertical_wait_fast_generous_s1_d730",
+    "r6c_vertical_parallel_fast_generous_s1_pre60_d730",
+    "r6c_vertical_external_fast_generous_s5_d730",
+    "r6c_conventional_external_fast_generous_s9_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s1_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s9_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s1_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s12_hpc16_d730",
+    "r6c_conventional_external_fast_generous_s9_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s9_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s9_hpc1_d730"
+   ]
+  },
+  {
+   "job": 9,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s2_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s0_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_hpc4_d730",
+    "r6c_vertical_external_pkgfn3_generous_s13_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s13_d730",
+    "r6c_vertical_external_bofn3_generous_s2_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s0_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s6_pre60_d730",
+    "r6c_vertical_parallel_fast_generous_s2_pre60_d730",
+    "r6c_vertical_external_fast_generous_s6_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s0_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s13_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s6_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s6_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s0_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s6_hpc4_d730"
+   ]
+  },
+  {
+   "job": 10,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s3_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s10_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_hpc4_d730",
+    "r6c_vertical_external_pkgfn3_generous_s14_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s14_d730",
+    "r6c_vertical_external_bofn3_generous_s3_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s10_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s7_pre60_d730",
+    "r6c_vertical_parallel_fast_generous_s3_pre60_d730",
+    "r6c_vertical_external_fast_generous_s7_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s10_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s14_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s7_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s7_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s10_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s7_hpc4_d730"
+   ]
+  },
+  {
+   "job": 11,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s4_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s11_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_hpc4_d730",
+    "r6c_vertical_external_pkgfn3_generous_s15_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s15_d730",
+    "r6c_vertical_external_bofn3_generous_s4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s11_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s8_pre60_d730",
+    "r6c_vertical_parallel_fast_generous_s4_pre60_d730",
+    "r6c_vertical_external_fast_generous_s8_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s11_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s15_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s8_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s8_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s11_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s8_hpc4_d730"
+   ]
+  },
+  {
+   "job": 12,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s5_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s12_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_hpc4_d730",
+    "r6c_vertical_external_pkgfn3_generous_s1_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s1_d730",
+    "r6c_vertical_external_bofn3_generous_s5_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s12_pre60_d730",
+    "r6c_conventional_external_bofn3_generous_s9_pre60_d730",
+    "r6c_vertical_parallel_fast_generous_s5_pre60_d730",
+    "r6c_vertical_external_fast_generous_s9_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s12_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s1_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s9_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s9_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s12_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s9_hpc4_d730"
+   ]
+  },
+  {
+   "job": 13,
+   "est_cpu_h": 47.76,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s6_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s13_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s0_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s0_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s6_d730",
+    "r6c_vertical_wait_bofn3_generous_s0_d730",
+    "r6c_vertical_wait_bofn3_generous_s2_d730",
+    "r6c_vertical_wait_fast_generous_s2_d730",
+    "r6c_vertical_parallel_fast_generous_s6_pre60_d730",
+    "r6c_conventional_external_fast_generous_s0_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s6_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s0_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s0_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s2_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s2_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s2_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s0_hpc1_d730"
+   ]
+  },
+  {
+   "job": 14,
+   "est_cpu_h": 47.76,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s7_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s10_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s10_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s7_d730",
+    "r6c_vertical_wait_bofn3_generous_s10_d730",
+    "r6c_vertical_wait_bofn3_generous_s3_d730",
+    "r6c_vertical_wait_fast_generous_s3_d730",
+    "r6c_vertical_parallel_fast_generous_s7_pre60_d730",
+    "r6c_conventional_external_fast_generous_s10_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s7_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s10_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s10_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s3_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s3_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s3_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s10_hpc1_d730"
+   ]
+  },
+  {
+   "job": 15,
+   "est_cpu_h": 47.76,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s8_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s11_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s11_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s8_d730",
+    "r6c_vertical_wait_bofn3_generous_s11_d730",
+    "r6c_vertical_wait_bofn3_generous_s4_d730",
+    "r6c_vertical_wait_fast_generous_s4_d730",
+    "r6c_vertical_parallel_fast_generous_s8_pre60_d730",
+    "r6c_conventional_external_fast_generous_s11_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s8_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s11_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s11_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s4_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s4_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s4_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s11_hpc1_d730"
+   ]
+  },
+  {
+   "job": 16,
+   "est_cpu_h": 47.76,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s9_pre60_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s12_hpc1_d730",
+    "r6c_vertical_external_pkgfn3_generous_s12_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_hpc1_d730",
+    "r6c_vertical_wait_pkgfn3_generous_s9_d730",
+    "r6c_vertical_wait_bofn3_generous_s12_d730",
+    "r6c_vertical_wait_bofn3_generous_s5_d730",
+    "r6c_vertical_wait_fast_generous_s5_d730",
+    "r6c_vertical_parallel_fast_generous_s9_pre60_d730",
+    "r6c_conventional_external_fast_generous_s12_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_hpc16_d730",
+    "r6c_conventional_external_bofn3_generous_s9_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s12_hpc1_d730",
+    "r6c_vertical_parallel_fast_generous_s12_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s5_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s5_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s5_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s12_hpc1_d730"
+   ]
+  },
+  {
+   "job": 17,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 5
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s13_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_hpc1_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_hpc1_d730",
+    "r6c_vertical_external_bofn3_generous_s0_d730",
+    "r6c_vertical_wait_bofn3_generous_s13_d730",
+    "r6c_vertical_wait_bofn3_generous_s6_d730",
+    "r6c_vertical_wait_fast_generous_s6_d730",
+    "r6c_vertical_external_fast_generous_s0_d730",
+    "r6c_conventional_external_fast_generous_s13_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s2_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s6_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s2_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s13_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s13_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s2_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s2_hpc1_d730"
+   ]
+  },
+  {
+   "job": 18,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 5
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_hpc1_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_hpc1_d730",
+    "r6c_vertical_external_bofn3_generous_s10_d730",
+    "r6c_vertical_wait_bofn3_generous_s14_d730",
+    "r6c_vertical_wait_bofn3_generous_s7_d730",
+    "r6c_vertical_wait_fast_generous_s7_d730",
+    "r6c_vertical_external_fast_generous_s10_d730",
+    "r6c_conventional_external_fast_generous_s14_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s3_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s7_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s3_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s14_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s14_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s3_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s3_hpc1_d730"
+   ]
+  },
+  {
+   "job": 19,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 5
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_hpc1_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_hpc1_d730",
+    "r6c_vertical_external_bofn3_generous_s11_d730",
+    "r6c_vertical_wait_bofn3_generous_s15_d730",
+    "r6c_vertical_wait_bofn3_generous_s8_d730",
+    "r6c_vertical_wait_fast_generous_s8_d730",
+    "r6c_vertical_external_fast_generous_s11_d730",
+    "r6c_conventional_external_fast_generous_s15_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s4_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s8_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s4_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s15_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s15_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s4_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s4_hpc1_d730"
+   ]
+  },
+  {
+   "job": 20,
+   "est_cpu_h": 47.76,
+   "n_runs": 24,
+   "waves": {
+    "9V45": 3,
+    "7763": 5
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_hpc16_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_hpc4_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_hpc1_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_pre60_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_hpc16_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_hpc4_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_hpc1_d730",
+    "r6c_vertical_external_bofn3_generous_s12_d730",
+    "r6c_vertical_wait_bofn3_generous_s1_d730",
+    "r6c_vertical_wait_bofn3_generous_s9_d730",
+    "r6c_vertical_wait_fast_generous_s9_d730",
+    "r6c_vertical_external_fast_generous_s12_d730",
+    "r6c_conventional_external_fast_generous_s1_pre60_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_hpc16_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_hpc4_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_hpc1_d730",
+    "r6c_conventional_external_bofn3_generous_s5_hpc4_d730",
+    "r6c_conventional_external_bofn3_generous_s9_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s5_hpc16_d730",
+    "r6c_vertical_parallel_fast_generous_s1_hpc4_d730",
+    "r6c_vertical_parallel_fast_generous_s1_hpc1_d730",
+    "r6c_conventional_external_fast_generous_s5_hpc4_d730",
+    "r6c_conventional_external_fast_generous_s5_hpc1_d730"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_pkgfn3_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 31864,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 20135,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19907,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 19850,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 18858,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 16494,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14432,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14204,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 14147,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 13682,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_external_bofn3_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 10010,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_bofn3_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 7430,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1882,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1755,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_wait_fast_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_wait_fast_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1324,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (1.17); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1302,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s0_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s10_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s11_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s12_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s13_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s14_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s15_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s1_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s2_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s3_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s4_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s5_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s6_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s7_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s8_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_external_fast_generous_s9_d730": {
+   "experiment": "plans",
+   "est_cpu_s": 1277,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.81); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_pre60_d730": {
+   "experiment": "pre60",
+   "est_cpu_s": 1186,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 908,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 781,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 664,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 603,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 537,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 476,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 425,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_hpc16_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 309,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 206,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 152,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_hpc4_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 90,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_hpc1_d730": {
+   "experiment": "hpc",
+   "est_cpu_s": 35,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0250 s a day per unit of scale); its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  }
+ },
+ "note": "Tier 2, round 6c (notes, section 14): its sensitivities with Sterling's answers of 2026-12-05 on, two years each (bench6.SENS_DAYS), against the grid's two-year readout of the same seeds (round 6c's runs are prefix-identical); ids r6c_...; the supply limit off. Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's own factor, measured for the heuristic and funnel at two years (checks/r6c/pilot_summary.json: 1.07 automated, 1.17 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}
