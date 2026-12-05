@@ -332,10 +332,14 @@ A cloud lab's own safety rules, beyond the code:
 - **Alarms go to people on call** (oxygen, smoke, gas, dust collector, power) and to the lab's dashboard. The stream
   cameras let someone look before anyone walks in.
 - **Every alarm drives a safe state:** stop atomizing, close the gas valves, park the robots, keep the exhaust running.
-- **Someone reachable round the clock** when it runs lights-out, and a key box for the fire department. #318 has
-  neither an on-call rota nor a camera that sees a door yet. A remote operator who sees an alarm touches nothing, looks
-  at the cameras and calls the lab's own local dispatch centre, since 911 from another city reaches that city's
-  ([`egress-and-emergency-info.md` §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/66ca58e/vertical-lab/safety/egress-and-emergency-info.md)).
+- **Someone reachable round the clock** when it runs lights-out, and a key box for the fire department. #318's model
+  still has neither an on-call rota nor a camera that sees a door: its [upkeep notes](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/notes/upkeep.md)
+  leave a fault for the next shift, "since nobody is on call". Its safety bill now prices both as proposed: a rota for alarms, not repairs, at about
+  $52,000 ($34,000-69,000) a year of staff time (L326, more than half of the yearly staff time), and four private exit and floor
+  cameras at about $900 (L324). A remote operator who sees an alarm touches nothing, looks at the cameras and calls the
+  lab's own local dispatch centre, since 911 from another city reaches that city's
+  ([`egress-and-emergency-info.md` §8](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/egress-and-emergency-info.md#8-when-an-alarm-trips-what-remote-operators-do),
+  [the bill, round 18](https://github.com/vertical-cloud-lab/byu-vcl/blob/3b1c730/vertical-lab/safety/README.md#priced-in-round-18)).
 
 ## 4. What else to look for in a building
 
