@@ -548,7 +548,7 @@ def build_description(m: dict, overview: str, log: list[dict], run_url: str) -> 
     total = sum(f["documents"] for f in m["files"].values())
     rows = "".join(
         f"<li><code>{html.escape(f['source'])}</code> / <code>{html.escape(f['database'])}</code> / "
-        f"<code>{html.escape(f['collection'])}</code>: {f['documents']:,} documents</li>"
+        f"<code>{html.escape(f['collection'])}</code>: {f['documents']:,} document{'' if f['documents'] == 1 else 's'}</li>"
         for _, f in sorted(m["files"].items()))
     parts = [
         overview,
