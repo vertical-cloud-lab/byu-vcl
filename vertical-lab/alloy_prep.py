@@ -56,9 +56,13 @@ CAM_LAB = [(9800, -12500, 6900), (1700, -1800, 1300), (0, 0, 1)]
 # where the MiR stops on the dock line in front of the two Shuttles (x of its centre; heading 0, the arm's side to
 # the VLM): at Shuttle 2 with the Carvera (tray M's right end) in reach, at Shuttle 1 with the MX400 (tray F's left
 # end) in reach, and at Shuttle 1's dock for the PX500 and its disc magazine. Chosen with PREP_PROBE=1 (below): at
-# -800 every gripper spin over the mold has a clear arm, at -720 a quarter of them collide with camera F0's head
+# -800 every gripper spin over the mold has a clear arm, at -720 a quarter of them collide with camera F0's head.
+# Round 21 (V4, #518): -780, 20 mm further east. At -800 the west end of the MiR250's skirt lay exactly on the edge of
+# the foot plate under the Shuttle 1 dock's camera target, a touch at zero depth for the 833 frames of the stop
+# (audit_mir.py, round 21 part 1); at -780 it clears by 20 mm and the arm's moves at the press stay clear
+# (notes/alloy_prep.md, round 21)
 X_CNC = None                           # set from setup_lab.X2 in movie()
-X_PRESS = -800.0
+X_PRESS = -780.0
 X_POL = 0.0
 MIR_V = 900.0                          # mm/s, the MiR's top speed along the line here (at 0.3 m/s^2, props.ramp_secs)
 

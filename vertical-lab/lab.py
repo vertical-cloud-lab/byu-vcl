@@ -206,7 +206,8 @@ def meshes(rebuild: bool = False) -> dict:
     parts = {"vlm": (_vlm_entries, [HERE / "vlm.py", me, HERE / "lab_models" / "common.py"]),
              "equipment": (_equipment, [me, *(HERE / "lab_models").glob("*.py")]),
              "repowder": (_repowder, [me, *(HERE / "repowder").glob("*.py"), HERE / "atom_cams.py",
-                                      HERE / "atom_ground.py", HERE / "out" / "atom" / "cams_dal189_parts.npz"])}
+                                      HERE / "atom_ground.py", HERE / "colour_coding.py",     # round 21: OURS_RGB
+                                      HERE / "out" / "atom" / "cams_dal189_parts.npz"])}
     data = {}
     for key, (build, srcs) in parts.items():
         path = CACHE / f"{key}_{_hash_sources(*srcs)}.pkl"

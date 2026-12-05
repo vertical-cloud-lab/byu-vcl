@@ -142,6 +142,8 @@ class Robot:
                       f"{'to another IK branch, ' if info.get('other_branch') else ''}"
                       f"{len(path) - 2} via pose(s)", flush=True)
 
+        self.last_path = [np.asarray(q, float).copy() for q in path]   # round 21 (V4): so a move can be retraced
+
         def up(u):
             self.set(collide.along(path, u))
         return up

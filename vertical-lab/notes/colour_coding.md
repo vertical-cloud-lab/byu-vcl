@@ -148,6 +148,23 @@ database already knows a tool's state; the place tells the person.
 
   Not changed here: it touches many shared files.
 
+  **Done in round 21 (V4, [#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518)).** `colour_coding.py` has
+  the render's neutral for "ours", `OURS_RGB` (0.30, 0.31, 0.33), a dark grey for the part, and `OURS_DK_RGB` (0.12,
+  0.12, 0.13), black for its darker details: the two tones this note's bench vignette gave the brush's grip and collars.
+  They replace the blue in `atom_brush.py` (the brush's grip block and collars, the head magazine's pusher and stripper
+  bar), `atom_ground.py` (the shoes' brackets and crossbar), `atom_nilfisk.py` (the wand collar, our station post's
+  holster, tool rack, fixture and relay box: the fittings at the powder point) and `alloy_atomize.py` (the plate's
+  landing stage in chapter 2), and the PETG teal in `carousel.py` (the doser's printed parts that are ours) and
+  `charge.PRINT` (the crack rims and the press rest in chapter 1, the machining cell's printed parts).
+
+  **Still teal:** `lab_models/common.py`'s `petg_teal`, the printed SBS vial racks, the OT-2 slot nest and the PETG
+  coupon replicas (`lab_models/labware.py`). They are on the trays and in the studio clips that round 21's other two
+  render runs are drawing at the same time (the station tours, the corrosion clips), so changing them now would make
+  those renders stale the moment they finish. One line changes it (`"petg_teal"` to the neutral in
+  `lab_models/common.py`), after which those clips need drawing again. Not "ours" and left as they are: the vendor
+  fittings' blue release collets (`coupling.py`), the stand-in Nilfisk's head (`atom_bn_station.py`, used only without
+  `atom_nilfisk.py`), and powder-doser's own colours for its parts.
+
 ## 2. The floor
 
 ![](../out/colour/floor_marking.png)
