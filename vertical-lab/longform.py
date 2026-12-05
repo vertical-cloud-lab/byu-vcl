@@ -1644,9 +1644,26 @@ def upload(meta: dict) -> str:
             print(f"uploaded {status.progress():.0%}", flush=True)
     vid = resp["id"]
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    rec["videos"].setdefault(f"{NAME}.mp4", []).append(dict(id=vid, sha256=digest, bytes=dst.stat().st_size,
-                                                             commit=commit, uploaded=now, title=TITLE[:100],
-                                                             privacy=PRIVACY, notified_subscribers=NOTIFY))
+    # round 21: the record says which upload each one replaced and which is current (out/youtube.md's first table), so
+    # a new upload takes "current" over, and "newest_public" too when it goes up public
+    ups = rec["videos"].setdefault(f"{NAME}.mp4", [])
+    m = re.search(r"round (\d+)", TITLE)
+    new = dict(id=vid, sha256=digest, bytes=dst.stat().st_size, commit=commit, uploaded=now, title=TITLE[:100],
+               privacy=PRIVACY, notified_subscribers=NOTIFY, superseded_by=None, current=True,
+               seconds=int(round(meta.get("seconds") or 0)) or None,       # out/longform.json's "seconds": the whole film
+               round=f"round {m.group(1)}" if m else None)
+    for u in ups:
+        if u.pop("current", None) or not u.get("superseded_by"):
+            u["superseded_by"] = vid
+        if PRIVACY == "public":
+            u.pop("newest_public", None)
+    if PRIVACY == "public":
+        new["newest_public"] = True
+    ups.append(new)
+    lf = rec.setdefault("longform", {})
+    lf.update(current=vid, current_round=new["round"], current_privacy=PRIVACY)
+    if PRIVACY == "public":
+        lf.update(newest_public=vid, newest_public_round=new["round"])
     Y.save_record(rec)
     (OUT / "longform_youtube.txt").write_text(desc + "\n")
     print(f"https://www.youtube.com/watch?v={vid}")

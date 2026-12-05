@@ -1,7 +1,126 @@
 {
  "channel": "UCKC7WzMu6QEh7O55zZlT2lw",
- "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video.",
+ "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at.",
  "videos": {
+  "../highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4": [
+   {
+    "id": "b3kamYpyCpo",
+    "sha256": "adc0ad65a4352803b1acbf62ac2d4df2c921c17ba610d59620c9cdc052b9a303",
+    "bytes": 23900204,
+    "commit": "3710709",
+    "uploaded": "2026-11-28T08:40:52Z",
+    "title": "The vertical cloud lab, November 2026: the alloy route, what's new, and the digital twin (3-D)",
+    "privacy": "public",
+    "superseded_by": "q08kX-WFmWQ",
+    "notified_subscribers": true,
+    "kind": "highlight",
+    "seconds": 218,
+    "cut_from": "round 16's long-form (YWbplBXPC84) and the twin's round-5 preview (Ty6njW-GF74)",
+    "record": "out/highlight/2026-11-28/highlight.json",
+    "newest_public": true
+   }
+  ],
+  "../highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4": [
+   {
+    "id": "-TYKu-9WcVo",
+    "sha256": "7f12fc440ca92be77e078399a220c30702016aa9e1e9d7888f00abe4ed45e57b",
+    "bytes": null,
+    "commit": "5e5030b",
+    "uploaded": "2026-11-30T14:14:56Z",
+    "title": "The vertical cloud lab in a minute: an overview (3-D)",
+    "privacy": "unlisted",
+    "superseded_by": "Wv_pjhXhscs",
+    "notified_subscribers": false,
+    "kind": "overview",
+    "seconds": 74,
+    "cut_from": "round 16's long-form (YWbplBXPC84)",
+    "record": "out/highlight/2026-11-30-overview/overview.json"
+   },
+   {
+    "id": "Wv_pjhXhscs",
+    "sha256": "65193e35b9231c12443adfa48054f4c2b605eb22d599b69243fbaedda61f5ed4",
+    "bytes": 16157827,
+    "commit": "024830e",
+    "uploaded": "2026-11-30T15:28:40Z",
+    "title": "The vertical cloud lab in a minute: an overview (3-D)",
+    "privacy": "unlisted",
+    "superseded_by": "RR4JHfYZnk0",
+    "notified_subscribers": false,
+    "kind": "overview",
+    "seconds": 74,
+    "cut_from": "round 16's long-form (YWbplBXPC84)",
+    "record": "out/highlight/2026-11-30-overview/overview.json"
+   }
+  ],
+  "../highlight/2026-12-01/vertical_lab_highlight_2026-12-01.mp4": [
+   {
+    "id": "q08kX-WFmWQ",
+    "sha256": "62ce9f2e7506907566a15b3b0bc335c50ab4bd1a134de4a7d7f421d2bde898bd",
+    "bytes": 26057386,
+    "commit": "35431b2",
+    "uploaded": "2026-12-01T18:08:35Z",
+    "title": "The vertical cloud lab, December 2026: the alloy route, the safety batch and the digital twin (3-D)",
+    "privacy": "unlisted",
+    "superseded_by": null,
+    "notified_subscribers": false,
+    "kind": "highlight",
+    "seconds": 226,
+    "cut_from": "round 18's long-form (ivSOQAFFWHM) and the twin's round-5 preview (Ty6njW-GF74)",
+    "record": "out/highlight/2026-12-01/highlight.json",
+    "current": true
+   }
+  ],
+  "../highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4": [
+   {
+    "id": "RR4JHfYZnk0",
+    "sha256": "874d80ec175b3964678c13046f5ba705ab03cde2754e5758c8a5b9cd3a6ba921",
+    "bytes": 16325214,
+    "commit": "c6761e6",
+    "uploaded": "2026-12-02T23:29:09Z",
+    "title": "The vertical cloud lab: an overview (3-D, December 2026)",
+    "privacy": "unlisted",
+    "superseded_by": null,
+    "notified_subscribers": false,
+    "kind": "overview",
+    "seconds": 81,
+    "cut_from": "round 19's long-form (IGm5YZ55c0I)",
+    "record": "out/highlight/2026-12-02-overview/overview.json",
+    "current": true
+   }
+  ],
+  "../highlight/vertical_lab_highlight_r15.mp4": [
+   {
+    "id": "Br2IlDjcysY",
+    "sha256": null,
+    "bytes": null,
+    "commit": null,
+    "uploaded": "2026-11-25T22:22:24Z",
+    "title": "The vertical cloud lab in under three minutes: the alloy route, chapter by chapter (3-D, round 15)",
+    "privacy": "unlisted",
+    "superseded_by": "lnpVq8JvnJM",
+    "notified_subscribers": null,
+    "kind": "highlight",
+    "seconds": 169,
+    "cut_from": "round 15's long-form (79FL6mTFSsI)",
+    "record": null,
+    "note": "An earlier cut of the first highlight, uploaded 73 minutes before lnpVq8JvnJM. PR #390's records don't list it, so its file's sha256 and size aren't known; its title, time and status are from the channel (videos.list)."
+   },
+   {
+    "id": "lnpVq8JvnJM",
+    "sha256": "97566ae294c3078b3d38bc3965c14fd658b30197332dfb82a0caaeefc4217f19",
+    "bytes": 17131845,
+    "commit": "f90ff956",
+    "uploaded": "2026-11-25T23:35:33Z",
+    "title": "Vertical cloud lab: the alloy route in eight shots (round 15 highlights, 3-D)",
+    "privacy": "unlisted",
+    "superseded_by": "b3kamYpyCpo",
+    "notified_subscribers": false,
+    "kind": "highlight",
+    "seconds": 162,
+    "cut_from": "round 15's long-form (79FL6mTFSsI)",
+    "record": "out/highlight/highlight.json"
+   }
+  ],
   "alloy_atomize.mp4": [
    {
     "id": "znw55hE_dGs",
@@ -168,7 +287,8 @@
     "uploaded": "2026-11-19T02:47:24Z",
     "title": "Vertical cloud lab: automating the atomizer, the turnaround after a run (3-D animation)",
     "privacy": "unlisted",
-    "branch": "claude/issue-303-atomizer-automation"
+    "branch": "claude/issue-303-atomizer-automation",
+    "seconds": 992
    }
   ],
   "bay_camera.mp4": [
@@ -831,7 +951,10 @@
     "commit": "a1e4b2d",
     "uploaded": "2026-11-04T09:16:37Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "the first long-form (rounds 1-6)",
+    "seconds": 2103,
+    "superseded_by": "myUrMHN7VBA"
    },
    {
     "id": "myUrMHN7VBA",
@@ -840,7 +963,10 @@
     "commit": "c004ab5",
     "uploaded": "2026-11-04T20:48:09Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 7",
+    "seconds": 2492,
+    "superseded_by": "gBCTmjrows8"
    },
    {
     "id": "gBCTmjrows8",
@@ -849,7 +975,10 @@
     "commit": "babbcbc",
     "uploaded": "2026-11-05T21:01:43Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 8",
+    "seconds": 3207,
+    "superseded_by": "Y1cB7xoOZ_4"
    },
    {
     "id": "Y1cB7xoOZ_4",
@@ -858,7 +987,10 @@
     "commit": "cc4a5c4",
     "uploaded": "2026-11-06T07:53:46Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 9",
+    "seconds": 3446,
+    "superseded_by": "aW5YoxPi0pM"
    },
    {
     "id": "aW5YoxPi0pM",
@@ -867,7 +999,10 @@
     "commit": "8e687d7",
     "uploaded": "2026-11-08T00:20:59Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 10",
+    "seconds": 3604,
+    "superseded_by": "Dvtc3h4ZSkw"
    },
    {
     "id": "Dvtc3h4ZSkw",
@@ -876,7 +1011,10 @@
     "commit": "c371877",
     "uploaded": "2026-11-14T04:25:46Z",
     "title": "The vertical cloud lab, round 11: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 11",
+    "seconds": 3661,
+    "superseded_by": "G6_1FtXHmKI"
    },
    {
     "id": "G6_1FtXHmKI",
@@ -885,7 +1023,10 @@
     "commit": "28c80fa",
     "uploaded": "2026-11-20T09:05:04Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "public"
+    "privacy": "public",
+    "round": "round 12",
+    "seconds": 4756,
+    "superseded_by": "ySiuvP9C190"
    },
    {
     "id": "ySiuvP9C190",
@@ -894,7 +1035,10 @@
     "commit": "0d9120f",
     "uploaded": "2026-11-20T18:13:39Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 13)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "round": "round 13",
+    "seconds": 4638,
+    "superseded_by": "79FL6mTFSsI"
    },
    {
     "id": "79FL6mTFSsI",
@@ -904,7 +1048,11 @@
     "uploaded": "2026-11-24T01:38:32Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 15)",
     "privacy": "public",
-    "notified_subscribers": true
+    "notified_subscribers": true,
+    "round": "round 15",
+    "seconds": 5336,
+    "superseded_by": "YWbplBXPC84",
+    "newest_public": true
    },
    {
     "id": "YWbplBXPC84",
@@ -914,7 +1062,10 @@
     "uploaded": "2026-11-26T11:24:07Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 16)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 16",
+    "seconds": 5466,
+    "superseded_by": "cZq1quLN-gE"
    },
    {
     "id": "cZq1quLN-gE",
@@ -924,7 +1075,10 @@
     "uploaded": "2026-12-01T10:54:07Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 17)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 17 (first upload)",
+    "seconds": 5562,
+    "superseded_by": "9H5qam-p6tA"
    },
    {
     "id": "9H5qam-p6tA",
@@ -934,7 +1088,10 @@
     "uploaded": "2026-12-01T11:45:59Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 17)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 17",
+    "seconds": 5562,
+    "superseded_by": "NZ3JGQmEdEU"
    },
    {
     "id": "NZ3JGQmEdEU",
@@ -944,7 +1101,10 @@
     "uploaded": "2026-12-01T16:24:25Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 18)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 18 (first upload)",
+    "seconds": 5573,
+    "superseded_by": "ivSOQAFFWHM"
    },
    {
     "id": "ivSOQAFFWHM",
@@ -954,7 +1114,10 @@
     "uploaded": "2026-12-01T17:26:53Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 18)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 18",
+    "seconds": 5573,
+    "superseded_by": "IGm5YZ55c0I"
    },
    {
     "id": "IGm5YZ55c0I",
@@ -964,7 +1127,11 @@
     "uploaded": "2026-12-01T19:38:38Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 19)",
     "privacy": "unlisted",
-    "notified_subscribers": false
+    "notified_subscribers": false,
+    "round": "round 19",
+    "seconds": 5576,
+    "superseded_by": null,
+    "current": true
    }
   ],
   "vlm_assembly.mp4": [
@@ -1219,5 +1386,53 @@
     "privacy": "unlisted"
    }
   ]
- }
+ },
+ "status_read_at": "2026-12-05T18:06:53Z",
+ "longform": {
+  "current": "IGm5YZ55c0I",
+  "current_round": "round 19",
+  "current_privacy": "unlisted",
+  "newest_public": "79FL6mTFSsI",
+  "newest_public_round": "round 15",
+  "also_public": [
+   "G6_1FtXHmKI"
+  ],
+  "note": "The newest long-form (round 19) is unlisted, as rounds 16-18 are. The newest PUBLIC long-form is round 15's; round 12's is public too. The upload token can't change a video's privacy (youtube/README.md)."
+ },
+ "highlight": {
+  "current": "q08kX-WFmWQ",
+  "newest_public": "b3kamYpyCpo",
+  "note": "December's highlight (cut from round 18) is unlisted; November's is still the public one."
+ },
+ "overview": {
+  "current": "RR4JHfYZnk0",
+  "newest_public": null,
+  "note": "Both overviews are unlisted."
+ },
+ "elsewhere": [
+  {
+   "id": "-dwLhk5w7_0",
+   "title": "Fixed Shelves, Moving Robots: A Vertical Lab Concept",
+   "privacy": "public",
+   "seconds": 204,
+   "uploaded": "2026-12-05T03:39:43Z",
+   "where": "issue 505, branch claude/issue-505-20261205-0205 (fixed-shelf-lab/); no pull request"
+  },
+  {
+   "id": "d2KUxwjWkuE",
+   "title": "From grams to production: scaling up a new alloy, with equipment costs new and used",
+   "privacy": "public",
+   "seconds": 512,
+   "uploaded": "2026-12-03T05:34:23Z",
+   "where": "made on digital-alloy-lab PR 321"
+  },
+  {
+   "id": "jTdoFmL5oy8",
+   "title": "The vertical lab, scaled to a $200M facility (3-D render, draft for Higgsfield)",
+   "privacy": "unlisted",
+   "seconds": 120,
+   "uploaded": "2026-11-24T07:22:43Z",
+   "where": "the large-facility draft render; not on this branch"
+  }
+ ]
 }

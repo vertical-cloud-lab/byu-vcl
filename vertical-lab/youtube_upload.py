@@ -8,7 +8,8 @@ links the file and the code at the commit the file came from.
 
     python3 youtube_upload.py plan               # what would go up, and with what title
     python3 youtube_upload.py upload [rel ...]   # upload, recording each one in out/youtube.json as it lands
-    python3 youtube_upload.py table              # out/youtube.md: every MP4 and its video
+    python3 youtube_upload.py table              # out/youtube.md: the long-form, the highlights and overviews, then
+                                                 #   every MP4 and its video
 
 Needs ``YOUTUBE_UPLOAD_TOKEN_PICKLE_B64`` (upload and read only; see ``youtube/README.md``). That token can't delete
 or edit a video, so an older render stays up until a ``@claude-youtube`` run removes it; ``out/youtube.json`` marks
@@ -488,11 +489,81 @@ def upload(rec: dict, only=None) -> None:
         print(f"{i}/{len(rows)} {r['rel']} -> https://www.youtube.com/watch?v={vid}", flush=True)
 
 
+def _link(vid: str | None) -> str:
+    return f"[{vid}](https://www.youtube.com/watch?v={vid})" if vid else ""
+
+
+def _status(u: dict) -> str:
+    """An upload's privacy, in bold when public, with what it is today."""
+    s = f"**{u['privacy']}**" if u["privacy"] == "public" else u["privacy"]
+    if u.get("current"):
+        s += ", current"
+    if u.get("newest_public"):
+        s += ", **the newest public one**"
+    return s
+
+
 def table(rec: dict) -> Path:
+    """out/youtube.md. Round 21: the long-form, the highlights and the overviews first, from the record alone (the
+    long-form's file is too big for the repo, so its lengths are the record's ``seconds``), then every tracked MP4."""
+    lf = rec.get("longform", {})
     lines = ["# The vertical-lab videos on YouTube", "",
-             "Every MP4 under `out/mp4/` and its video on the lab's channel (unlisted). Written by "
-             "`python3 youtube_upload.py table` from `out/youtube.json`, which also has the older uploads.", "",
-             "| File | Length | Video | Earlier uploads |", "|---|---|---|---|"]
+             "Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json). Privacy and length in "
+             f"the first two tables are as the channel reported them on {rec.get('status_read_at', 'upload')}; the "
+             "upload token can't change a video's privacy, so an older video stays up, as it was uploaded, until a "
+             "`@claude-youtube` run removes it.", ""]
+    ups = rec["videos"].get("vertical_lab_longform.mp4", [])
+    if ups:
+        by = {u["id"]: u for u in ups}
+        cur, pub = by.get(lf.get("current")), by.get(lf.get("newest_public"))
+        lines += ["## The long-form", ""]
+        if cur and pub:
+            lines += [f"**The newest long-form is {cur['round']}'s, {_link(cur['id'])}, and it is {cur['privacy']}. The "
+                      f"newest public long-form is {pub['round']}'s, {_link(pub['id'])}.** "
+                      + ("".join(f"{_link(v)} ({by[v]['round']}) is public too. " for v in lf.get("also_public", [])
+                                 if v in by))
+                      + "Every upload is listed, newest first; \"replaced by\" is the upload that came next.", ""]
+        lines += ["| Round | Video | Status | Length | Uploaded (UTC) | Replaced by |", "|---|---|---|---|---|---|"]
+        for u in reversed(ups):
+            lines.append(f"| {u.get('round', '')} | {_link(u['id'])} | {_status(u)} | "
+                         f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
+                         f"{_link(u.get('superseded_by'))} |")
+        lines.append("")
+    extra = [(rel, u) for rel, lst in rec["videos"].items() if rel.startswith("../highlight/") for u in lst]
+    if extra:
+        hl, ov = rec.get("highlight", {}), rec.get("overview", {})
+        lines += ["## Highlights and overviews", "",
+                  f"Cut from the long-forms by `highlight.py` and `highlight_overview.py` (PR #390). **The current "
+                  f"highlight is {_link(hl.get('current'))} (unlisted); the public one is still November's, "
+                  f"{_link(hl.get('newest_public'))}. The current overview is {_link(ov.get('current'))} (unlisted).**", "",
+                  "| Kind | File | Video | Status | Length | Uploaded (UTC) | Cut from | Replaced by |",
+                  "|---|---|---|---|---|---|---|---|"]
+        digests = {rel: sha256(MP4 / rel) for rel in {r for r, _ in extra} if (MP4 / rel).exists()}
+        for rel, u in sorted(extra, key=lambda x: x[1]["uploaded"], reverse=True):
+            f = rel.removeprefix("../")
+            # the file in the repo is the one its newest upload was made from; an older upload came from an earlier cut
+            cell = (f"[`{Path(f).name}`]({f})" if u.get("sha256") and u["sha256"] == digests.get(rel)
+                    else f"an earlier cut of `{Path(f).name}`, not in the repo")
+            lines.append(f"| {u.get('kind', '')} | {cell} | {_link(u['id'])} | {_status(u)} | "
+                         f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
+                         f"{u.get('cut_from', '')} | {_link(u.get('superseded_by'))} |")
+        lines.append("")
+    if rec.get("elsewhere"):
+        lines += ["## Vertical-lab videos that no file on this branch stands behind", "",
+                  "| Video | Status | Length | Uploaded (UTC) | Where it was made |", "|---|---|---|---|---|"]
+        for u in rec["elsewhere"]:
+            lines.append(f"| {_link(u['id'])} {u['title']} | {_status(u)} | {stamp(u['seconds'])} | "
+                         f"{u['uploaded'][:16].replace('T', ' ')} | {u['where']} |")
+        lines.append("")
+    clip_days = sorted({u["uploaded"][:10] for rel, lst in rec["videos"].items() for u in lst
+                        if rel != "vertical_lab_longform.mp4" and not rel.startswith("../")})
+    lines += ["## Every MP4 under `out/mp4/` and its video", "",
+              "Each was uploaded unlisted. \"Video\" is the upload made from the file as it is now (the same sha256); "
+              "\"not uploaded\" means the file was rendered again after its last upload, which is then under \"Earlier "
+              "uploads\", or was never uploaded on its own. "
+              + (f"Clips were uploaded one by one on {len(clip_days)} days, the last on {clip_days[-1]}; a clip drawn "
+                 "again since its upload is on YouTube only inside the long-form." if clip_days else ""), "",
+              "| File | Length | Video | Earlier uploads |", "|---|---|---|---|"]
     for rel in files():
         digest = sha256(MP4 / rel)
         up = current(rec, rel, digest)

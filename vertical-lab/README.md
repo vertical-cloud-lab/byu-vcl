@@ -9,6 +9,69 @@ the way the lab's other animations are (rePowder training, sieving, atomizer cha
 models tessellated into PyVista, rendered off-screen, text drawn with PIL, written as an MP4 and a GIF. The scene
 framework, [`scene.py`](scene.py), is `atomizer-training/viz3d/scene.py` from #124's branch.
 
+## What the side studies found
+
+Six pieces of work sit beside this pull request: on their own pull requests, or on branches that have none. None of
+them is merged here. Each paragraph below was read from its branch on 2026-12-05 at the commit linked. Four of the
+six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they may have moved since.
+
+- **Is the vertical lab worth it? ([PR #410](https://github.com/vertical-cloud-lab/byu-vcl/pull/410)): for the lab the twin simulates, no.** Its note,
+  [`notes/vertical_lab_worth_it.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/d3b352c/vertical-lab/notes/vertical_lab_worth_it.md), says the VLM is
+  worth it only under conditions the lab doesn't have now, and names them in a decision table. Transport isn't what
+  limits the lab: in the twin's year the mobile manipulators are 1-2 % busy and the Shuttles' openings about 1 %. The
+  one real gain is floor, 27 % less, worth about $46,000 a year only if space is paid for by the square metre. With
+  outside users the VLM does worse than benches: at 60 % outside load, two mobile manipulators on benches serve every
+  request in 2.1 h on average, while the VLM with two units turns away 6 % and takes 7.6 h, because instruments that
+  share a tray can't be loaded while any of them is running. Two 9.15 m Shuttles with their couplings and UPSs are
+  about $0.5M, and the safety batch adds about $106,000 once and $3,300 a year for items only the VLM needs. Over ten
+  years the Shuttles come to about $0.26-1.06M, against about $0.2-0.3M for another mobile unit. Everything in it is
+  sourced, simulated or a marked stand-in; nothing is measured on a built lab.
+- **Floor space ([PR #406](https://github.com/vertical-cloud-lab/byu-vcl/pull/406)): the vertical lab needs 27 % less floor for today's equipment, and 51 % less
+  for the Shuttles' full capacity.** [`notes/twin_floorspace.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/1188880/vertical-lab/notes/twin_floorspace.md)
+  lays out the same 43 instruments four ways: a conventional lab (398 m²), an automated lab on the same plan (398 m²,
+  where robots can't pass), an automated lab laid out for robots (399 m²) and the vertical lab (292 m²). With the
+  Shuttles' 45 trays counted as bench positions, the flat lab needs 592 m² against the same 292 m². The areas include
+  the safety batch's rules: working space behind each Shuttle and 2 m shared aisles. They are design layouts, not a
+  built lab. Its video segment is unlisted: [narrated](https://www.youtube.com/watch?v=s4WpdMcxdis),
+  [silent](https://www.youtube.com/watch?v=q-FbOyCOH5g), and a [preview](https://www.youtube.com/watch?v=XFzvSJ7Flh8)
+  with its text on.
+- **Co-locating with a metal-powder operation ([PR #489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489)): the closest is BYU itself, and the best fit is
+  a core at the University of Utah; neither is space to lease.**
+  [`facility/small-high-bay.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4eb69d6/facility/small-high-bay.md#6-co-locating-with-a-metal-powder-operation-closest-and-best),
+  section 6, found that the lab's atomizer room (CB 154) is 535 ft from a Concept Laser M2 metal laser powder-bed
+  printer in the Crabtree Building. The U's Merrill Engineering Building, room 1410, 37 miles away, runs an Aconity
+  MIDI, the printer this lab models, at $120 an hour. This design's year of builds is 1,785 h against the 2,080 h that
+  core posts, about $214,000, so it suits a trial of the builds and not the whole year. Neither place is a high bay,
+  so co-locating means a pilot cell or tool time. IperionX's ten-year, $10 million research agreement with the U is
+  the model for a lasting arrangement. It was read from public pages, and nobody was contacted.
+- **Equipment utilization ([issue #493](https://github.com/vertical-cloud-lab/byu-vcl/issues/493)): science used 1.7 % of the lab's equipment's business hours,
+  and 0.8 % of all its hours.** This is the lab's existing equipment, not the vertical lab's. The study has no pull
+  request: it is on the branch `claude/issue-493-20261202-1543`, in
+  [`docs/equipment-utilization/`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f199f8d/docs/equipment-utilization/README.md), with records to 2 December
+  2026. Across 18 pieces of equipment, 4.8 % of owned days had a documented science use (157 of 3,292), and 14.6 % had
+  any documented use. In hours that is 639 science hours against 18,848 business hours owned. Weighted by cost it is
+  1.3 % of business hours, mostly the atomizer's: $250,000 of the $279,000, with 21 science hours in 10 runs. The H2D
+  is 1 % of the cost and 74 % of the science hours. Eight items have no science day yet.
+- **A fixed-shelf alternative ([issue #505](https://github.com/vertical-cloud-lab/byu-vcl/issues/505)): the shelves stay still and the robots ride rails.** A
+  student proposed it, because an arm on a tall mobile lift sways more the higher it reaches. The concept is on the
+  branch `claude/issue-505-20261205-0205`, in
+  [`fixed-shelf-lab/`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3224e7c/fixed-shelf-lab/README.md), with no pull request, and as a
+  [public video](https://www.youtube.com/watch?v=-dwLhk5w7_0) (3:23). Pallet racking tied to the ceiling holds
+  48 × 48 in pallets of instruments. A man-up order picker sized from Crown's SP 1510 places the pallets, and an arm
+  on a gantry moves samples between them, locked out while the truck is in its zone. Six layouts of the same racks
+  hold 96 to 384 pallets with 1 to 8 gantries. It is a concept animation: the truck's removable forks are the branch's
+  own proposal (no maker lists them), the aisle widths are estimates, and nothing is costed or compared with the VLM.
+- **The digital twin ([PR #427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427)): round 6 is not finished.**
+  [`notes/twin_round6.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e25fdb7/vertical-lab/notes/twin_round6.md) says its job "built the engine and the
+  grid and checked them. It made no row of the grid." The grid's first tier has since run: 192 runs have their rows
+  on the branch (`2f9ba85`, 2026-11-29). But those rows aren't folded in, no analysis has been written for them, and
+  the note's summary is still a placeholder. A run on 2026-12-05 was adding Sterling's 4 December notes as round 6b
+  (`b2e5d5c` to `e25fdb7`). The last finished round is round 5
+  ([`notes/twin_round5.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e25fdb7/vertical-lab/notes/twin_round5.md)), all simulated: like with like, the
+  automated lab's lead is copper's more than aluminium's (a tie on aluminium's first target with the heuristic,
+  1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
+  90 % of two years' money in about a year and then idles.
+
 ## Round 20: tidy-ups after round 19 (2026-12-02)
 
 Sterling on #318 (2026-12-02): four short fixes. Nothing was rendered, and the long-form stays round 19's.
@@ -44,7 +107,10 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
 - **The video:** [round 19's long-form](https://www.youtube.com/watch?v=IGm5YZ55c0I), **unlisted** (as rounds 16-18),
   subscribers not notified: 1:32:55, 73 chapters, 1280 x 720 at 30 fps, narrated (83 lines; the two changed lines
   heard back by faster-whisper base.en and small.en, which hear "a hundred" as "one hundred" and nothing else
-  wrong). It supersedes round 18's [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM). 13 of its clips are
+  wrong). It supersedes round 18's [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM). **The newest public
+  long-form is still round 15's, [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI)** (1:28:55; round 12's is
+  public too): rounds 16 to 19 were each uploaded unlisted, and the upload token can't change a video's privacy
+  ([`out/youtube.md`](out/youtube.md) lists every upload and what replaced it). 13 of its clips are
   this round's renders (23 min); the other 42 are cut from round 18's video through the CubXL Pi (`r15_recover.py`,
   every frame count matched), since round 18's renders went with its runner.
 - **The clips that build their own floor** now draw the lab's props where the lab's floor is in frame
