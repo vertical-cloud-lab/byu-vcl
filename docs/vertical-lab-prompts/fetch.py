@@ -3,8 +3,10 @@
 visualizations were built, the replies that answered them, and the related
 DAL threads, into data/ and images/ for build.py.
 
-The threads are byu-vcl #303 (the issue, rounds 1-3), PR #318 (rounds 4-15)
-and every PR and issue spun off from them. Each of Sterling's comments is kept
+The threads are byu-vcl #303 (the issue, rounds 1-3), PR #318 (rounds 4-21)
+and every PR and issue spun off from them: the safety batch, the highlight, the
+digital twin, the floor-space video and the facility and cost threads, plus the
+threads the 5 Dec planning pings went to. Each of Sterling's comments is kept
 whole (markdown and GitHub's own HTML rendering). Each reply is reduced to
 links: the reply itself, its job run and how it ended, the videos it uploaded,
 the PRs and issues it opened, the commit it pushed up to, and a thumbnail of
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,9 +47,15 @@ ACCEPT = "application/vnd.github.full+json"
 LAB_CHANNEL = "https://www.youtube.com/@BYUVerticalCloudLab"
 
 # The issue, the PR the conversation moved to, and every thread spun off from
-# them. "visualization" threads change the 3-D lab or its videos; "spin-off"
-# threads use the lab as their starting point. `discover()` warns about any
-# newer thread that names #303 or #318 in its title.
+# them. "visualization" threads change the 3-D lab or its videos; "twin" threads
+# build the digital twin of the manufacturing network (spun off from #318 on
+# 24 Nov); "spin-off" threads use the lab as their starting point. #488 is the
+# one LPBF-video thread a 5 Dec planning ping went to; the rest of that project
+# (#444, #448-#451) is left out. `discover()` warns about any newer thread that
+# names #303 or #318 in its title.
+SAFETY_ISSUES = range(452, 470)   # one issue per safety topic, 1 Dec
+SAFETY_PRS = range(470, 488)      # the PRs they opened, all merged into #318's branch
+TWIN = (393, 394, 397, 400, 403, 405, *range(412, 424), 424, 425, 426, 427, 428, 429)
 THREADS = {
     303: "visualization", 318: "visualization",
     320: "visualization", 321: "visualization", 327: "visualization",
@@ -56,26 +65,41 @@ THREADS = {
     369: "visualization", 370: "visualization", 371: "visualization",
     372: "visualization", 373: "visualization", 374: "visualization",
     376: "visualization", 377: "visualization", 379: "visualization",
+    390: "visualization", 404: "visualization", 406: "visualization",
+    **{n: "visualization" for n in SAFETY_ISSUES},
+    **{n: "visualization" for n in SAFETY_PRS},
+    **{n: "twin" for n in TWIN},
     331: "spin-off", 332: "spin-off", 343: "spin-off", 344: "spin-off",
+    407: "spin-off", 410: "spin-off", 489: "spin-off",
+    385: "this log", 488: "LPBF videos",
 }
 
 # Issue and PR bodies opened under Sterling's name whose text Claude wrote
 # (a PR opened from a run's "Create PR" link). Not his words, so left out.
-NOT_HIS_TEXT = {318}
+NOT_HIS_TEXT = {318, 489}
 
-# Two prompts 1 s apart on #318 whose replies were posted in the other order.
+# Replies the next-bot-comment rule gets wrong. Two pairs of retries 1-2 s apart
+# on #318 had their replies posted in the other order, and one ping was cancelled
+# after a minute and then edited into a note (so it no longer holds @claude).
 REPLY_OVERRIDES = {
-    7051716604: 7051724090,  # safety assets, retried -> "Opened #379"
-    7051717032: 7051723719,  # names + colour coding, retried -> "#376 and #377"
+    7051716604: 7051724090,  # 20 Nov, safety assets, retried -> "Opened #379"
+    7051717032: 7051723719,  # 20 Nov, names + colour coding, retried -> "#376 and #377"
+    7177099084: 7177112213,  # 25 Nov, twin round 2, retried -> "#393"
+    7177099697: 7177108722,  # 25 Nov, the highlight, retried -> "#390"
+    7441693261: 7441703786,  # 5 Dec, the first planning ping, cancelled -> its tracking comment
 }
 
 YOUTUBE_ID = re.compile(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})")
 MD_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
 RUN_LINK = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/actions/runs/(\d+)")
+# The tracking comment's own link ("View job" when done, "View job run" while
+# running). A reply can name other runs first, e.g. one it is waiting on.
+JOB_LINK = re.compile(r"\[View job(?: run)?\]\(https://github\.com/[\w.-]+/[\w.-]+/actions/runs/(\d+)")
 COMMIT_LINK = re.compile(
     r"\[`?([0-9a-f]{7,40})`?\]\((https://github\.com/[\w.-]+/[\w.-]+/commit/[0-9a-f]{7,40})\)")
 BRANCH_LINK = re.compile(r"\[Branch\]\((https://github\.com/[^)\s]+/tree/[^)\s]+)\)")
-TRIGGER = re.compile(r"(?<![\w`/])@claude(?:-super|:\w+)?\b", re.I)
+# @claude, @claude-super, and the model and effort tags (@claude+fable, @claude:medium).
+TRIGGER = re.compile(r"(?<![\w`/])@claude(?:-super|[:+][\w-]+)?\b", re.I)
 
 
 # -- GitHub ----------------------------------------------------------------
@@ -207,11 +231,17 @@ def youtube_info(ids: set[str]) -> dict:
     return cache
 
 
+LAB_TITLES = re.compile(
+    r"vertical[ -]?(?:cloud )?lab|vertical lift"      # the lab, its highlights and overviews
+    r"|digital twin|twin video|alloy discovery"         # the twin's campaign videos
+    r"|floor space", re.I)                              # PR 406's floor-space video
+
+
 def is_lab_upload(info: dict) -> bool:
     """A video one of these runs uploaded: on the lab's channel and titled as
-    the vertical lab (the channel's own run footage is dated, e.g. 10/27/2026)."""
-    return (info.get("channel_url") == LAB_CHANNEL
-            and bool(re.search(r"vertical[ -]?(?:cloud )?lab|vertical lift", info.get("title") or "", re.I)))
+    the vertical lab, the twin or the floor-space video. That leaves out the
+    channel's own run footage (dated, e.g. 10/27/2026) and makers' videos."""
+    return info.get("channel_url") == LAB_CHANNEL and bool(LAB_TITLES.search(info.get("title") or ""))
 
 
 # -- Replies ---------------------------------------------------------------
@@ -268,7 +298,7 @@ def run_info(run_id: str | None) -> dict | None:
 
 def describe_reply(c: dict, start: datetime, issues: dict, yt: dict) -> dict:
     body = c.get("body") or ""
-    run_ids = RUN_LINK.findall(body)
+    run_ids = JOB_LINK.findall(body) or RUN_LINK.findall(body)
     run = run_info(run_ids[0] if run_ids else None)
     end = ts(c["updated_at"])
     # PRs and issues it opened: mentioned in the reply and created during the run.
@@ -456,6 +486,9 @@ def main() -> None:
     dal = dal_links({it["number"]: it for it in dal_items})
 
     log = {"fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           # The run that fetched this, if it was a GitHub Actions run, so build.py can
+           # tell it apart from other runs that were still going.
+           "this_run": os.environ.get("GITHUB_RUN_ID"),
            "repo": REPO, "author": AUTHOR, "threads": {str(k): v for k, v in threads.items()},
            "entries": entries, "dal": dal}
     (DATA / "log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")

@@ -27,6 +27,19 @@
    ]
   },
   {
+   "title": "Sterling's DAL prompts from 25 November to 5 December: the twin, the 3-D work and the plan",
+   "links": [
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/266#issuecomment-7153522857", "label": "Two mobile manipulators doing every machining step"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276#issuecomment-7175745158", "label": "Twin round 2 moves to byu-vcl"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276#issuecomment-7180747431", "label": "Audit the findings in the twin video"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/266#issuecomment-7181947370", "label": "Fix moonwalking, collisions and dummy tool paths"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274#issuecomment-7184698399", "label": "Benchmarks on the full vertical lab vision"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274#issuecomment-7441824293", "label": "Dec 4 meeting: failed versus abandoned experiments"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/275#issuecomment-7441824717", "label": "Dec 4 meeting: seeding data for BOFN"},
+    {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/266#issuecomment-7442367727", "label": "Fold the satellites into the LPBF PR"}
+   ]
+  },
+  {
    "title": "The proposals and plans the lab is built for",
    "links": [
     {"url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/9", "label": "NSF EAGER idea: a vertical cloud lab"},
