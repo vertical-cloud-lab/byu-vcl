@@ -286,6 +286,15 @@
    "bars": 3,
    "truth_ys": 458.0,
    "truth_el": 7.0
+  },
+  "pip": {
+   "ys_MPa": 494.0,
+   "uts_MPa": 614.0,
+   "ue_pct": 6.8,
+   "indents": 3,
+   "load_N": 550.0,
+   "ball_mm": 1.0,
+   "depth_um": 65.0
   }
  },
  "cu": {
@@ -350,6 +359,30 @@
     "fourth": 14
    },
    "true_rate_um_yr": 17.2
+  },
+  "pip": {
+   "ys_MPa": 318.0,
+   "uts_MPa": 580.0,
+   "ue_pct": 19.4,
+   "indents": 3,
+   "load_N": 550.0,
+   "ball_mm": 1.0,
+   "depth_um": 87.0
+  },
+  "ded": {
+   "P_W": 600,
+   "v_mm_min": 600,
+   "feed_g_min": 6,
+   "density_pct": 95.2,
+   "crack_density": 0.024,
+   "beta_prime_pct": 0.0,
+   "dilution_pct": 12.0,
+   "catchment_pct": 90.0,
+   "grain_um": 25.0,
+   "cooling_K_s": 10800.0,
+   "gate_pct": 98.0,
+   "crack_gate": 0.1,
+   "beta_gate_pct": 25.0
   }
  },
  "sim_kinds": {
@@ -514,5 +547,41 @@
   "cubes": "nine",
   "round": "round 6",
   "round_spoken": "round six"
+ },
+ "routines": {
+  "failures_on": false,
+  "seeding_on": false,
+  "diag_pct": 80,
+  "redo": 1,
+  "chance_pct": 6,
+  "floor_process_pct": 10,
+  "floor_instrument_pct": 3,
+  "seed_weeks": 4.0,
+  "seed_lo_weeks": 2,
+  "seed_hi_weeks": 8,
+  "seed_hours_week": 20.0,
+  "run": {
+   "al": {
+    "runs": null,
+    "failed": null,
+    "redos": null,
+    "redos_ok": null,
+    "lots_stopped": null,
+    "cups_not_poured": null,
+    "seed_weeks": null,
+    "seed_until_d": null
+   },
+   "cu": {
+    "runs": null,
+    "failed": null,
+    "redos": null,
+    "redos_ok": null,
+    "lots_stopped": null,
+    "cups_not_poured": null,
+    "seed_weeks": null,
+    "seed_until_d": null
+   }
+  },
+  "source": "twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 switches are on"
  }
 }

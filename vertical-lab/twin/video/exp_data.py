@@ -728,7 +728,51 @@ def facts() -> dict:
     out["sim_kinds"] = sim_kinds()
     if R5:
         out.update(_facts5(al, cu, out))
+    if D.ROUND >= 6:
+        _facts6(al, cu, out)
     return out
+
+
+def _facts6(al: "Alloy", cu: "Alloy", out: dict) -> None:
+    """Round 6: what the chapter's added parts show (twin/video/exp_routines.py). PIP on both alloys' parts (the
+    same part the bars come from), copper's deposit at the example settings, and the robots' routines of round 6b
+    (twin/round6b.py FAIL, FLOOR, SEED), with what the replayed run did with them when its Dec 4 switches are on."""
+    from twin import round6b as R6B
+    row = replay5()["row"]
+    d4 = R6B.d4_of(row["cfg"].get("opts"))
+    rep = (row.get("r6") or {}).get("dec4") or {}
+    for a, k in ((al, "al"), (cu, "cu")):
+        m = a.measure("pip")
+        out[k]["pip"] = dict(ys_MPa=_r(m["ys_MPa"], 0), uts_MPa=_r(m["uts_MPa"], 0), ue_pct=_r(m["ue_pct"], 1),
+                             indents=int(m["n_indents"]), load_N=_r(m["raw"]["load_N"], 0), ball_mm=1.0,
+                             depth_um=_r(float(np.mean(m["indents"]["depth_um"])), 0))
+    pc = cu.part
+    out["cu"]["ded"] = dict(P_W=cu.proc["P_W"], v_mm_min=cu.proc["v_mm_min"], feed_g_min=cu.proc["feed_g_min"],
+                            density_pct=_r(100 * pc["rel_density"], 1), crack_density=_r(pc["crack_density"], 3),
+                            beta_prime_pct=_r(100 * pc["beta_prime"], 0), dilution_pct=_r(100 * pc["dilution"], 0),
+                            catchment_pct=_r(100 * pc["catchment"], 0), grain_um=_r(pc["grain_um"], 0),
+                            cooling_K_s=_r(pc["cooling_K_s"], -2),
+                            gate_pct=98.0, crack_gate=0.1, beta_gate_pct=25.0)   # policies.go_large
+    sd = R6B.SEED
+    lo, hi = (sd["weeks"] * math.exp(z * sd["sigma"]) for z in (-2.0, 2.0))
+    fl = (rep.get("failures") or {}).get("atomizer") or {}
+    sg = rep.get("seeding") or {}
+    run = {}
+    for c, k in (("flaime_al", "al"), ("onr_cu", "cu")):
+        f_, s_ = fl.get(c) or {}, sg.get(c) or {}
+        run[k] = dict(runs=f_.get("runs"), failed=f_.get("failed"), redos=f_.get("redos"),
+                      redos_ok=f_.get("redos_ok"), lots_stopped=f_.get("lots_stopped"),
+                      cups_not_poured=f_.get("cups_not_poured"), seed_weeks=s_.get("weeks"),
+                      seed_until_d=s_.get("until_d"))
+    out["routines"] = dict(
+        failures_on=bool(d4.get("failures")), seeding_on=bool(d4.get("seeding")),
+        diag_pct=round(100 * R6B.FAIL["diag_acc"]), redo=int(R6B.FAIL["redo"]),
+        chance_pct=round(100 * R6B.P_CHANCE), floor_process_pct=round(100 * R6B.FLOOR["process"]),
+        floor_instrument_pct=round(100 * R6B.FLOOR["instrument"]),
+        seed_weeks=float(sd["weeks"]), seed_lo_weeks=round(lo), seed_hi_weeks=round(hi),
+        seed_hours_week=float(sd["hours_per_week"]), run=run,
+        source="twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 "
+               "switches are on")
 
 
 # ------------------------------------------------------------------------------------------------ round 5 and later
@@ -877,7 +921,8 @@ _FACTS: dict = {}
 def stale(d: dict) -> bool:
     """A facts.json written before facts() gained a number the chapter needs (the EBSD tilt, Dec 4 2026): computed
     again rather than read, so an older round's file can't crash a segment or leave a line unfilled."""
-    return d.get("al", {}).get("ebsd", {}).get("tilt_deg") is None
+    return (d.get("al", {}).get("ebsd", {}).get("tilt_deg") is None
+            or (D.ROUND >= 6 and "routines" not in d))          # round 6's added parts (Dec 5 2026)
 
 
 def load_facts() -> dict:
