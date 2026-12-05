@@ -1,6 +1,6 @@
 {
  "channel": "UCKC7WzMu6QEh7O55zZlT2lw",
- "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day).",
+ "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day). Round 21's render run V2 (issue 516, 2026-12-05): its clips are under keys that start with ../r21/ (out/r21/ is git-ignored, so the file itself is kept in the private Hugging Face dataset byu-vcl/vertical-lab-renders at r21/v2/<path>, given as hf); each clip's JSON, out/clean/<path>.json, has the same sha256, both places and its audit counts under published (r21v2_publish.py).",
  "videos": {
   "../highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4": [
    {
@@ -1384,6 +1384,18 @@
     "uploaded": "2026-11-04T06:32:22Z",
     "title": "Vertical cloud lab, warehouse version: two MiR250 + UR10e units on an open floor",
     "privacy": "unlisted"
+   }
+  ],
+  "../r21/instruments/ot2_corrosion_prep.mp4": [
+   {
+    "id": "-Yu1D7RzNJc",
+    "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
+    "bytes": 7673769,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:26:15Z",
+    "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4"
    }
   ]
  },
