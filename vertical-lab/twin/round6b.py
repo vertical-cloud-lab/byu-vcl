@@ -62,6 +62,11 @@ one switch off leaves the others' draws where they were.
    It found that tier 1's labs never stop, and that their queues ran on without limit (``queue``): an action is no
    longer admitted while a station its kind uses is booked more than four weeks ahead (``QUEUE``).
 
+**The supply limit** (``SUPPLY``; not a Dec 4 switch: ``opts['supply']``, off unless given) is the queue rule's twin
+for stock: a lot or a blend screen is not admitted while metal it needs is to come from an order already open that
+arrives more than four weeks out (or the item's quoted lead, if longer). The Dec 4 pilot's lean run waited ten months
+for metal.
+
 Everything is simulated.
 """
 from __future__ import annotations
@@ -203,6 +208,25 @@ QUEUE = dict(max_d=28.0,
                     "such as the lab's own MX-Lab, counts), with that station's helpers (the robot cell's transfer, "
                     "an operator), which must be free at the same start")
 
+# ------------------------------------------------------------------------------------------------- the supply limit
+# The queue rule's twin for supply (not a Dec 4 switch: ``opts['supply'] = dict(max_d=...)``, off unless given; see
+# twin/bench6.py). A lab doesn't start a lot whose metal is months away: in the Dec 4 pilot's lean run of the automated
+# lab (seed 0) a charge admitted on day 351 got its metal on day 664, because round 5's lean rule (``Stores.ensure``)
+# queues every charge behind the open order it draws on, however late that order runs. With the limit on, a lot
+# (``powder``, a new one or a top-up) or a copper blend screen (``blend_ded``) is not admitted while an item its bill
+# needs is short on hand and is to come from an order already open that arrives more than ``max_d`` days from now, or
+# more than the item's quoted lead (``supply.Item.lead_days``) if that is longer; the policy is told "capacity" and
+# proposes again later. An item that needs a new order is never refused: the lab orders at its quoted lead as round 5's
+# lean rule does (refusing it would leave it never ordered, since lean stock orders only for a charge, and several
+# items are quoted at more than four weeks: the atomizer's plates 56 days, nozzles and crucibles 49). The probe reads
+# the stores only: it places no order, consumes nothing and draws no random number, and its readiness is the engine's
+# own (``Stores.ensure``: the earliest open order's arrival when the stock on hand is short but open orders cover the
+# bill).
+SUPPLY = dict(max_d=28.0, kinds=("powder", "blend_ded"),
+              source="assumed: the queue rule's four weeks (``QUEUE``), or an item's quoted lead if longer; the "
+                     "Dec 4 pilot's lean run (out/twin6/checks/dec4_pilot) waited up to 313 days for aluminium's "
+                     "metal and 346 for copper's")
+
 
 # ------------------------------------------------------------------------------------------------- facility
 class Facility6b(R6.Facility6):
@@ -247,6 +271,8 @@ class Campaign6b(R6.Campaign6):
         self._kind_st = {}                         # action kind -> {role: (stations its routes used, step hours)}
         self._qcache = (None, None, None)          # (now_h, kind, admitted)
         self.queue_refused = {}                    # action kind -> times not admitted for a long queue
+        self.supply_opt = (getattr(facility, "opts", None) or {}).get("supply") or None   # the supply limit, or None
+        self.supply_refused = {}                   # action kind -> times not admitted for metal on a late order
 
     # ---------------------------------------------------------------------------------------- noise (switch 4)
     def _route(self, steps, ready_h, what, changeover=False, tag=None, handles=None):
@@ -273,22 +299,90 @@ class Campaign6b(R6.Campaign6):
         kind = a.get("kind")
         self._gate_kind = kind
         ok = super().gate_ok(a, now_h)
-        if not ok or not self.d4.get("queue"):
-            return ok
-        if self._qcache[0] == now_h and self._qcache[1] == kind:
-            ok = self._qcache[2]
-        else:
-            lim, F = QUEUE["max_d"] * H, self.fac
-            ok = True
-            for role, (sts, h) in sorted(self._kind_st.get(kind, {}).items()):
-                ks = [k for k in F.cands(role, now_h) if k in F.res] or sorted(k for k in sts if k in F.res)
-                if ks and not any(_joint_wait(F, k, now_h, _probe_h(F.res[k], h), self.key) <= lim for k in ks):
-                    ok = False
-                    break
-            self._qcache = (now_h, kind, ok)
-        if not ok:
-            self.queue_refused[kind] = self.queue_refused.get(kind, 0) + 1
+        if ok and self.d4.get("queue"):
+            if self._qcache[0] == now_h and self._qcache[1] == kind:
+                ok = self._qcache[2]
+            else:
+                lim, F = QUEUE["max_d"] * H, self.fac
+                ok = True
+                for role, (sts, h) in sorted(self._kind_st.get(kind, {}).items()):
+                    ks = [k for k in F.cands(role, now_h) if k in F.res] or sorted(k for k in sts if k in F.res)
+                    if ks and not any(_joint_wait(F, k, now_h, _probe_h(F.res[k], h), self.key) <= lim for k in ks):
+                        ok = False
+                        break
+                self._qcache = (now_h, kind, ok)
+            if not ok:
+                self.queue_refused[kind] = self.queue_refused.get(kind, 0) + 1
+        if ok and getattr(self, "supply_opt", None) and kind in SUPPLY["kinds"] and not self._supply_ok(a, now_h):
+            self.supply_refused[kind] = self.supply_refused.get(kind, 0) + 1
+            ok = False
         return ok
+
+    # ---------------------------------------------------------------------------------------- the supply limit
+    def _supply_bill(self, a) -> dict:
+        """The stock items the action's ``_materials`` call would draw, built as ``_do_powder`` and ``_do_blend_ded``
+        build the bill, without registering the design (``design_id`` would take a new id for an unseen one)."""
+        kind = a.get("kind")
+        d = a.get("design")
+        if not isinstance(d, dict):
+            return {}
+        comp0 = {e: round(d.get(e, 0.0), 3) for e in self.space.elements}
+        i = getattr(self, "_dindex", {}).get(tuple(sorted(comp0.items())))
+        rec = self.designs.get(i) if i is not None else None
+        comp = rec["composition"] if rec is not None else self.space.composition(comp0)
+        if kind == "blend_ded":
+            if self.key != "onr_cu":
+                return {}
+            bill = {}
+            for el, w in comp.items():
+                it = self.BLEND_ITEMS.get(el)
+                if it and w > 0:
+                    bill[it] = bill.get(it, 0.0) + 0.3 * w / 100.0
+            bill["ded_substrate"] = 0.25
+            return bill
+        n = int(a.get("runs", 1))
+        al = self.key == "flaime_al"
+        _, kg, _, extra, _ = self.charge_plan(a)          # pure: the crucible's charge, no random number
+        bill = supply.charge_bill(self.key, comp, kg * n)
+        cons = dict(C.AL_RUN_CONSUMABLES if al else C.CU_RUN_CONSUMABLES)
+        for k, q in extra.items():
+            if k in supply.ITEMS:
+                cons[k] = q
+        for k, q in cons.items():
+            if k == "bn_spray" and al:
+                continue
+            if k in supply.ITEMS:
+                bill[k] = bill.get(k, 0.0) + q * n
+        if "graphite_crucible" in bill:            # round 6: wear is on the coated crucible (Campaign6._materials)
+            bill[R6.ITEM.key] = bill.pop("graphite_crucible")
+        return bill
+
+    def _supply_ok(self, a, now_h) -> bool:
+        """The supply limit (``SUPPLY``): False if an item of the action's bill is short on hand and is to come from
+        an order already open that arrives more than ``max_d`` days from now (or the item's quoted lead, if longer).
+        Reads the stores only: no order, no consumption, no random number."""
+        bill = self._supply_bill(a)
+        if not bill:
+            return True
+        day = now_h / H
+        lim = float(self.supply_opt.get("max_d", SUPPLY["max_d"]))
+        S = self.stores
+        arr = {}
+        for o in S.orders:
+            if o.item in bill:
+                arr.setdefault(o.item, []).append(o)
+        for key, q in bill.items():
+            os_ = arr.get(key, [])
+            oh = sum(o.qty for o in os_ if o.arrival_day <= day) - S.stock.get(("used", key), 0.0)   # Stores.on_hand
+            if oh >= q - 1e-12:
+                continue
+            pend = [o for o in os_ if o.arrival_day > day]
+            if oh + sum(o.qty for o in pend) < q - 1e-12:
+                continue                            # a new order at the quoted lead: never refused
+            it = supply.ITEMS.get(key)
+            if min(o.arrival_day for o in pend) - day > max(lim, it.lead_days if it is not None else 0.0) + 1e-9:
+                return False
+        return True
 
     def _m(self, name, sample, **kw):
         out = super()._m(name, sample, **kw)
@@ -811,4 +905,9 @@ def report6b(tw) -> dict:
                         refused={k: dict(sorted(c.queue_refused.items())) for k, c in tw.campaigns.items()},
                         latest_start_d={k: round(v / H, 1) for k, v in sorted(last.items())},
                         bookings_past_horizon=dict(sorted(past.items())))
+    sup = (getattr(tw, "opts", None) or {}).get("supply")
+    if sup:                                        # only when on: a row without the limit stays byte for byte
+        out["supply"] = dict(on=True, max_d=float(sup.get("max_d", SUPPLY["max_d"])), kinds=list(SUPPLY["kinds"]),
+                             refused={k: dict(sorted(getattr(c, "supply_refused", {}).items()))
+                                      for k, c in tw.campaigns.items()})
     return out

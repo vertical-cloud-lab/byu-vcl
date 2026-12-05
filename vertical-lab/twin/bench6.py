@@ -71,6 +71,9 @@ LATE_D = 240.0                         # "late crucibles": the pool arrives 240 
 # the same config and so the same row); a dict turns single switches off (``dec4=dict(ebsd=False)``, ids
 # ``..._no-ebsd``; on the command line ``dec4=no-ebsd,no-noise``).
 D4 = ("failures", "seeding", "ebsd", "noise", "queue")   # twin.round6b.D4 (a test holds them equal)
+# The lean-stock supply limit (twin/round6b.py ``SUPPLY``) is not a Dec 4 switch: ``dec4=True`` never turns it on. It is
+# its own option, ``opts['supply'] = dict(max_d=days)`` (``supply=28`` here and on the command line), off unless given;
+# run ids end ``_supply<days>``. No experiment uses it yet.
 
 
 def _dec4(v):
@@ -97,6 +100,29 @@ def _dec4(v):
     return True if v else None
 
 
+def _supply(v):
+    """``opts['supply']`` as the grid writes it: ``dict(max_d=days)``, or None (off: the key is left out). A number
+    or a string of one gives the days; 0, false, off or None turn it off (twin/round6b.py ``SUPPLY``)."""
+    if v is None or v is False:
+        return None
+    if isinstance(v, dict):
+        v = v.get("max_d")
+        if v is None:
+            return None
+    if isinstance(v, str):
+        t = v.strip().lower()
+        if t in ("", "0", "false", "no", "off", "none"):
+            return None
+        if t in ("true", "yes", "on"):
+            from twin import round6b as R6B
+            v = R6B.SUPPLY["max_d"]
+    if v is True:
+        from twin import round6b as R6B
+        v = R6B.SUPPLY["max_d"]
+    d = float(v)
+    return dict(max_d=d) if d > 0 else None
+
+
 def _cfg(lab, plan, policy, stock, seed, days=DAYS, **opts):
     o = dict(lab=lab, decisions="nominal", atom="derived", used=True, hpc=dict(scale=HPC_SCALE), dec4=True)
     for k, v in opts.items():
@@ -104,6 +130,11 @@ def _cfg(lab, plan, policy, stock, seed, days=DAYS, **opts):
             v = _dec4(v)
             if v is None:
                 o.pop("dec4", None)
+                continue
+        if k == "supply":                  # the lean-stock supply limit (round 6b ``SUPPLY``): off unless given
+            v = _supply(v)
+            if v is None:
+                o.pop("supply", None)
                 continue
         if k == "hpc" and not isinstance(v, dict):
             v = dict(scale=int(v) if float(v) == int(float(v)) else float(v))
@@ -167,8 +198,11 @@ def run_id(cfg):
     late = (o.get("crucibles") or {}).get("late_d")
     if late:
         parts.append(f"late{late:g}")
+    sup = (o.get("supply") or {}).get("max_d")
+    if sup:
+        parts.append(f"supply{sup:g}")
     for k in sorted(o):
-        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4"):
+        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply"):
             continue
         parts.append(f"{k}-{o[k]}")
     if cfg.get("days", DAYS) != DAYS:
@@ -234,7 +268,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
                  for k in ("flaime_al", "onr_cu")}
         pols = make_policies(cfg["policy"], cfg["seed"])
         from twin import round6b as R6B
-        cls = R6B.Twin6b if R6B.d4_of(cfg.get("opts")) else R6.Twin6     # the Dec 4 notes (round 6b) or tier 1's
+        # the Dec 4 notes or the supply limit (round 6b's classes; with every Dec 4 switch off they are round 6), or
+        # tier 1's engine
+        cls = R6B.Twin6b if (R6B.d4_of(cfg.get("opts")) or (cfg.get("opts") or {}).get("supply")) else R6.Twin6
         tw = cls(specs, pols, plan=cfg["plan"], seed=cfg["seed"], horizon_days=days, opts=cfg.get("opts"),
                  pol_names=pol_names(cfg["policy"]))
     t0, c0, load0 = time.time(), time.process_time(), os.getloadavg()

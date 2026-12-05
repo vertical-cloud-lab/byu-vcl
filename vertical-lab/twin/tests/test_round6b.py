@@ -293,3 +293,120 @@ def test_late_runs_are_tier1s():
         assert cfg in B6.EXPERIMENTS["arms_pre"]
     with pytest.raises(KeyError):
         G.late_cfg(B6, "r6_no_such_run")
+
+
+# ------------------------------------------------------------------------------------------------- the supply limit
+def test_supply_is_its_own_option():
+    """The supply limit is not a Dec 4 switch: off unless given (no ``supply`` key, so every grid id and config is
+    as before), never turned on by ``dec4=True``; ``supply=28`` gives ``dict(max_d=28.0)`` and ids ``..._supply28``."""
+    assert B6.D4 == R6B.D4 and "supply" not in R6B.D4
+    for kw in (dict(), dict(dec4=True), dict(dec4=False), dict(supply=0), dict(supply="off"), dict(supply=None)):
+        c = B6._cfg("vertical", "parallel", "fast", "lean", 0, **kw)
+        assert "supply" not in c["opts"], kw
+    assert all("supply" not in c["opts"] for cs in B6.EXPERIMENTS.values() for c in cs)
+    on = B6._cfg("vertical", "parallel", "fast", "lean", 0, supply=28)
+    assert on["opts"]["supply"] == {"max_d": 28.0} and on["opts"]["dec4"] is True
+    assert B6.run_id(on) == "r6b_vertical_parallel_fast_lean_s0_supply28"
+    assert B6.run_id(B6._cfg("vertical", "parallel", "fast", "lean", 0)) == "r6b_vertical_parallel_fast_lean_s0"
+    assert B6._cfg("conventional", "external", "fast", "lean", 3, supply="14")["opts"]["supply"] == {"max_d": 14.0}
+    assert B6.run_id(B6._cfg("conventional", "external", "fast", "lean", 3, dec4=False, supply=28)) \
+        == "r6_conventional_external_fast_lean_s3_supply28"
+
+
+def test_supply_off_leaves_rows_alone(run_on):
+    """Without the limit nothing of it runs or reports: the row's round 6b block has no ``supply`` key (the GP check
+    hashes it) and no campaign carries the option."""
+    out, tw = run_on
+    assert "supply" not in out["r6"]["dec4"]
+    assert all(c.supply_opt is None and c.supply_refused == {} for c in tw.campaigns.values())
+
+
+@pytest.fixture(scope="module")
+def run_supply():
+    days = 150
+    cfg = B6._cfg("conventional", "external", "fast", "lean", 0, days=days, hpc=dict(scale=1), supply=28)
+    return _short(cfg, days)
+
+
+def _powder_action(c):
+    """A powder action for a design the campaign already knows (as a policy would propose it)."""
+    i = sorted(c.designs)[0]
+    return dict(kind="powder", design=dict(c.designs[i]["design"]), runs=2)
+
+
+def test_supply_run_reports(run_supply):
+    out, tw = run_supply
+    assert type(tw) is R6B.Twin6b
+    s = out["r6"]["dec4"]["supply"]
+    assert s["on"] and s["max_d"] == 28.0 and set(s["refused"]) == set(tw.campaigns)
+    assert all(c.supply_opt == {"max_d": 28.0} for c in tw.campaigns.values())
+
+
+def test_supply_probe_books_and_draws_nothing(run_supply):
+    """The probe reads the stores only: no order placed, nothing consumed, no design registered (``design_id`` would
+    take a new id), no random number drawn."""
+    import copy
+    _, tw = run_supply
+    for k in ("flaime_al", "onr_cu"):
+        c = tw.campaigns[k]
+        F = c.fac
+        gens = [g for g in (getattr(F, "rng", None), getattr(c, "rng", None), getattr(c.market, "rng", None),
+                            getattr(c, "_frng", None), getattr(c, "_nrng", None), getattr(F, "frng", None))
+                if g is not None]
+        st0 = [copy.deepcopy(g.bit_generator.state) for g in gens]
+        n_orders, stock0, n_designs = len(c.stores.orders), dict(c.stores.stock), len(c.designs)
+        a = _powder_action(c)
+        bill = c._supply_bill(a)
+        assert bill and all(q > 0 for q in bill.values())
+        assert "graphite_crucible" not in bill                       # round 6: the coated crucible
+        new = dict(a, design={e: 0.0 for e in c.space.elements})     # a design it has never seen
+        c._supply_bill(new)
+        c._supply_ok(a, tw.h)
+        c._supply_ok(new, tw.h)
+        if k == "onr_cu":
+            b = c._supply_bill(dict(kind="blend_ded", design=a["design"]))
+            assert b["ded_substrate"] == 0.25
+        assert [g.bit_generator.state for g in gens] == st0
+        assert len(c.stores.orders) == n_orders and dict(c.stores.stock) == stock0 and len(c.designs) == n_designs
+
+
+def test_supply_limit_refuses_metal_on_a_late_order(run_supply, monkeypatch):
+    """Metal short on hand that is to come from an open order more than ``max_d`` days out (or the item's quoted lead,
+    if longer) holds the action back, and it is counted; an item that needs a new order is never refused (lean stock
+    orders only for a charge, so refusing it would leave it never ordered)."""
+    from twin import supply as SU
+    _, tw = run_supply
+    c = tw.campaigns["flaime_al"]
+    S = c.stores
+    a = _powder_action(c)
+    bill = c._supply_bill(a)
+    day = tw.h / H
+    short = max(bill, key=lambda k: SU.ITEMS[k].lead_days)               # the longest-quoted item (the plates)
+    quick = min(bill, key=lambda k: SU.ITEMS[k].lead_days)
+    monkeypatch.setattr(R6B.R6.Campaign6, "gate_ok", lambda self, a, now_h: True, raising=False)
+    monkeypatch.setattr(c, "d4", dict(c.d4, queue=False))
+    monkeypatch.setattr(S, "orders", [SU.Order(key, q + 10.0, 0.0, day - 1.0, day - 1.0, False, c.key)
+                                      for key, q in bill.items()])         # stores of its own: all on hand
+    monkeypatch.setattr(S, "stock", {})
+    assert c.gate_ok(a, tw.h)
+    S.stock[("used", quick)] = bill[quick] + 11.0                          # more used than ordered: short
+    late = SU.Order(quick, bill[quick] + 5.0, 0.0, day, day + 100.0, False, c.key)
+    S.orders.append(late)
+    n0 = c.supply_refused.get("powder", 0)
+    assert not c.gate_ok(a, tw.h) and c.supply_refused["powder"] == n0 + 1
+    late.arrival_day = day + 20.0                                          # within four weeks: admitted
+    assert c.gate_ok(a, tw.h)
+    late.arrival_day = day + 100.0
+    late.qty = 0.5                                                         # the open order doesn't cover it: a new
+    assert c.gate_ok(a, tw.h)                                              # order, at the quoted lead, is never refused
+    late.qty = bill[quick] + 5.0
+    S.stock.pop(("used", quick))                                           # the quick item back on hand
+    lead = SU.ITEMS[short].lead_days
+    assert lead > R6B.SUPPLY["max_d"]
+    S.stock[("used", short)] = bill[short] + 11.0
+    late2 = SU.Order(short, bill[short] + 5.0, 0.0, day, day + lead - 1.0, False, c.key)
+    S.orders.append(late2)
+    assert c.gate_ok(a, tw.h)                                              # within its quoted lead: admitted
+    late2.arrival_day = day + lead + 1.0
+    assert not c.gate_ok(a, tw.h) and c.supply_refused["powder"] == n0 + 2
+    assert c.gate_ok(dict(kind="print"), tw.h)                             # other kinds: not probed
