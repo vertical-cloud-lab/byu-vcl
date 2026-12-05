@@ -66,13 +66,25 @@ videos](#collision-audits-of-all-four-videos-2026-12-05). Contact sheets show tw
 | 2, the printer installed in CB154 | 118.4 s | 0 of 3099 | [pWMJBOHxw8w](https://www.youtube.com/watch?v=pWMJBOHxw8w) |
 | 3, the two arms arrive | 98.0 s | 0 of 2941 | [I0uVFJBE2yI](https://www.youtube.com/watch?v=I0uVFJBE2yI) |
 | 4a, the powder made | 443.6 s | 0 of 12,285 | [EFTFO29aHCs](https://www.youtube.com/watch?v=EFTFO29aHCs) |
-| 4b, the print and the turnaround | __L4B__ | __C4B__ | __Y4B__ |
+| 4b, the print and the turnaround | 214.7 s | 149 of 6441, each listed in [Video 4b](#video-4b) | not yet: its render was stopped at about frame 6,000 (below) |
 
 ![Video 1](previews/video1_build_contact.jpg)
 ![Video 2](previews/video2_install_contact.jpg)
 ![Video 3](previews/video3_robots_contact.jpg)
 ![Video 4a](previews/video4a_powder_contact.jpg)
-![Video 4b](previews/video4b_print_contact.jpg)
+
+**Video 4b's 1080p render is not done.** It ran 21:57–22:54, drawing only (its audit and its stage-2 record were made
+at 20:41–20:47 from the same code, and its bundle is uploaded), and was stopped at about frame 6,000 of 6,441 by the
+agent session's 2-hour limit on a background command, before ffmpeg closed the file. To resume, from `lpbf-videos/`
+(about 50 minutes on 4 cores; beat 5, the print, runs at about 1.2 frames a second):
+
+```bash
+VIZ3D_SIZE=1920x1080 VIZ3D_FPS=30 xvfb-run -a -s "-screen 0 1920x1080x24" python video4b_print.py
+python check_text.py out/clean/video4b_print.mp4 --every 2.0
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/clean/video4b_print.mp4)
+ffmpeg -y -i out/clean/video4b_print.mp4 -vf "fps=12/$D,scale=480:270,tile=4x3" -frames:v 1 -q:v 3 previews/video4b_print_contact.jpg
+cd .. && python3 youtube/yt_service.py upload lpbf-videos/out/clean/video4b_print.mp4 --title "LPBF video 4b, stage 1 preview" --privacy unlisted
+```
 
 ## Stage 2
 
