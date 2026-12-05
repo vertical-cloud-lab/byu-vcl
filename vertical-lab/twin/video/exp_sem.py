@@ -1,5 +1,5 @@
-"""SEM: one beam rastering a sample, and the four detectors' signals building up side by side
-(twin/video/exp_sem.py).
+"""SEM: one beam rastering a sample in two setups (flat for SE, BSE and EDS; the section tilted for EBSD), and the
+four detectors' signals building up side by side (twin/video/exp_sem.py).
 
     SEM().frame(t)      0 <= t <= SEM.DURATION
 
@@ -18,8 +18,13 @@ What is what on screen:
   simulated powder image's particle mask and the designed wt% of the element, with counting noise, and are tagged
   so on screen.
 * **The picture of the microscope is a schematic** (the column, the scanning beam and where each detector sits; not
-  to scale), drawn as one scan: in the lab the powder and the section are separate scans, and the section is tilted
-  70 degrees for EBSD. The small inset is the lab's 3-D model of its desktop SEM (PR 318's render), cropped clear of
+  to scale), drawn as **two setups**. First the sample lies flat under the beam, and one scan feeds the secondary-
+  electron, backscatter and EDS detectors (in the lab the powder lot and the polished section are separate scans of
+  this setup). Then the section is tilted to 70 degrees, its polished face turned toward the EBSD camera, and scanned
+  again: EBSD needs that tilt, so it is a setup of its own (Sterling's YouTube comment at 5:11 of Ty6njW-GF74, "EBSD
+  would need to be collected at the 70 deg angle"). The angle is the twin's own EBSD model's (twin/instruments/
+  ebsd.py: "EBSD map at 20 kV, 70 deg tilt", and its Kikuchi geometry), read through ``exp_data`` as
+  ``al.ebsd.tilt_deg``. The small inset is the lab's 3-D model of its desktop SEM (PR 318's render), cropped clear of
   that render's own inset micrograph.
 * **Which of the four the network uses** (twin/opt/policies2.py ``datasets``, ``powder_feat``, ``section_out`` and
   twin/campaign.py ``_soundness``, ``_do_powder``): the satellite share of the powder image is an input of the print
@@ -51,12 +56,17 @@ NUM = {"se": "1", "bse": "2", "eds": "3", "ebsd": "4"}
 NAME = {"se": "Secondary electrons", "bse": "Backscattered electrons", "eds": "X-rays (EDS)",
         "ebsd": "Diffraction (EBSD)"}
 SAMPLE = {"se": "the powder lot", "bse": "the polished section", "eds": "the powder lot",
-          "ebsd": "the same section"}
+          "ebsd": "the section, tilted"}
 IMG = 296                        # a micrograph's side on screen
 TXT_X, TXT_W = 326, 228          # the text column of a cell, from the cell's left
 XC = 286                         # the column's axis in the schematic
-SURF_Y = 620                     # the sample's surface
+SURF_Y = 620                     # the sample's surface (the first setup: flat)
 SCAN_HALF = 50                   # half the scanned width on the sample, in the schematic
+# The second setup: the section on a holder that tilts its polished face by the EBSD model's angle toward the camera.
+# The face's foot sits on the stage at WEDGE_FOOT; the face rises from there away from the camera; FACE_L is its
+# length; SLAB its thickness. The beam lands on the face's middle, at x = XC.
+WEDGE_FOOT = (XC + 3, 648)
+FACE_L, SLAB = 100.0, 14.0
 FIELD = (478, 204, 132)          # the scanned field seen from above: x, y, side
 ROW0, ROW_DY, NOTE_Y = 116, 24, 214          # a cell's read-out rows and its note, from the cell's top
 BADGE = (316, 256, CELL_W - 8, 348)          # a cell's "which node takes this" badge, from the cell's corner
@@ -81,18 +91,20 @@ MAP_LUT = [G.LUT_BLUE, _lut2((255, 176, 84)), _lut2((120, 232, 160))]
 
 class SEM(Segment):
     key = "sem"
-    title = "SEM: one beam, four signals"
+    title = "SEM: one beam, two setups"
     campaign = "flaime_al"
     nodes = ("section",)
     done = ("composition", "calphad", "powder", "print")
-    DURATION = 38.0
-    T_BEAM = (2.0, 18.0)                                            # the raster
-    FOCUS = {"se": 2.4, "bse": 6.4, "eds": 10.4, "ebsd": 14.4}      # each detector's four seconds
-    FOCUS_S = 4.0
-    T_READ = {"se": 18.6, "bse": 19.8, "eds": 21.0, "ebsd": 22.2}   # the analyses' read-outs
-    T_NET = 25.2
-    NET = {"se": 25.2, "bse": 26.6, "ebsd": 28.0, "eds": 29.4}      # which the network uses, the exception last
-    T_NEXT = 33.5                                                   # the next node (PIP) lights in the strip
+    DURATION = 45.5
+    T_BEAM = (2.0, 15.2)                                            # the first raster: the sample flat
+    T_TILT = (15.8, 18.6)                                           # the second setup: the section tilts for EBSD
+    T_BEAM2 = (19.0, 26.0)                                          # the second raster: EBSD, on the tilted section
+    FOCUS = {"se": 2.4, "bse": 6.6, "eds": 10.8, "ebsd": 15.8}      # when each detector is pointed at, and for how long
+    FOCUS_S = {"se": 4.2, "bse": 4.2, "eds": 4.2, "ebsd": 10.2}     # (EBSD's covers the tilt and its own scan)
+    T_READ = {"se": 26.6, "bse": 27.8, "eds": 29.0, "ebsd": 30.2}   # the analyses' read-outs
+    T_NET = 32.6
+    NET = {"se": 32.6, "bse": 34.0, "ebsd": 35.4, "eds": 36.8}      # which the network uses, the exception last
+    T_NEXT = 41.0                                                   # the next node (PIP) lights in the strip
 
     def __init__(self):
         super().__init__()
@@ -108,20 +120,26 @@ class SEM(Segment):
         self._prep_eds()
         self._prep_ebsd()
         f = self.f
+        self.tilt = float(f["ebsd"]["tilt_deg"])                     # the twin's EBSD model's tilt (exp_data)
+        self.setup = f["ebsd"].get("setup")                          # its own times, when the run booked them
+        tilt = f"{fmt(self.tilt)}°"
         self.captions = [
             (1.0, 6.4, "One electron beam scans the sample line by line. Each detector catches a different signal "
                        "from the spot it is on."),
-            (6.6, 18.2, "Secondary electrons show the surface, backscattered electrons the composition, X-rays the "
-                        "elements, diffraction the crystal's orientation."),
-            (18.6, 24.8, "Every image here is simulated by the twin for this alloy. The read-outs are the twin's own "
+            (6.6, 15.4, "With the sample flat: secondary electrons show the surface, backscattered electrons the "
+                        "composition, X-rays the elements."),
+            (15.8, 26.2, f"EBSD is a second setup: the section is tilted to {tilt}, toward the EBSD camera, and "
+                         "scanned again. Diffraction gives each grain's orientation."),
+            (26.6, 32.2, "Every image here is simulated by the twin for this alloy. The read-outs are the twin's own "
                          "analysis of those images."),
-            (25.2, 33.2, "The network uses three of the four: the powder's satellites, the section's pores and "
+            (32.6, 40.7, "The network uses three of the four: the powder's satellites, the section's pores and "
                          "cracks, EBSD's grains."),
-            (33.5, 37.7, "Sections show pores, cracks and grains; PIP reads a stress-strain curve from one indent."),
+            (41.0, 45.2, "Sections show pores, cracks and grains; PIP reads a stress-strain curve from one indent."),
         ]
         self.marks = {"sem.raster": self.T_BEAM[0], "sem.se": self.FOCUS["se"], "sem.bse": self.FOCUS["bse"],
-                      "sem.eds": self.FOCUS["eds"], "sem.ebsd": self.FOCUS["ebsd"], "sem.done": self.T_BEAM[1],
-                      "sem.read": self.T_READ["se"], "sem.net": self.T_NET, "sem.next": self.T_NEXT}
+                      "sem.eds": self.FOCUS["eds"], "sem.tilt": self.T_TILT[0], "sem.ebsd": self.T_BEAM2[0],
+                      "sem.done": self.T_BEAM2[1], "sem.read": self.T_READ["se"], "sem.net": self.T_NET,
+                      "sem.next": self.T_NEXT}
         self.sources = [
             ("sim", "secondary-electron image of the powder lot and its particle analysis: twin/instruments/sem.py "
                     "measure_powder, full fidelity, the alloy followed"),
@@ -133,7 +151,9 @@ class SEM(Segment):
                     "fidelity"),
             ("illus", "element maps: drawn from the simulated powder image's particles and the designed wt%, with "
                       "counting noise; the twin simulates a spectrum, not maps"),
-            ("illus", "the microscope: a schematic, not to scale, drawn as one scan"),
+            ("illus", f"the microscope: a schematic, not to scale, drawn as two setups: one scan with the sample "
+                      f"flat (SE, BSE, EDS), then the section tilted {tilt} for EBSD (the twin's EBSD model: "
+                      "twin/instruments/ebsd.py)"),
             ("render", "the lab's desktop SEM: PR 318's render (out/mp4/alloy_characterize.mp4), cropped"),
         ]
         # the EDS numbers the panel shows (not in facts.json when this was written; see the fork's report)
@@ -274,24 +294,53 @@ class SEM(Segment):
             cv.text(cx + CELL_W - 14, cy + 15, SAMPLE[key], 17, cond=True, fill=INK2, anchor="ra")
         # the note under the schematic
         cv.tag(322, 730, "illus", "schematic, not to scale", size=16)
-        cv.para(324, 774, "Drawn as one scan. In the lab these are separate scans: the powder lot, then the polished "
-                          "section, tilted 70° for EBSD.", 17, 304, fill=INK2, cond=True, lh=1.32)
+        words = (f"Setup 1, flat: SE, BSE and EDS (the powder lot and the section are separate scans). "
+                 f"Setup 2: the section tilted {fmt(self.tilt)}° for EBSD")
+        if self.setup:
+            words += (f": the twin books {fmt(self.setup['setup_min'])} min to set it up and "
+                      f"{fmt(self.setup['map_min'])} min to map.")
+        else:
+            words += "."
+        cv.para(324, 774, words, 17, 304, fill=INK2, cond=True, lh=1.32)
 
     # ------------------------------------------------------------------------------------------ timing helpers
     def _focus(self, key: str, t: float) -> float:
         """How much detector ``key`` (and its panel) is the one being pointed at, 0..1."""
-        w = St.window(t, self.FOCUS[key], self.FOCUS[key] + self.FOCUS_S, 0.35) if t < self.T_BEAM[1] + 0.3 else 0.0
+        w = St.window(t, self.FOCUS[key], self.FOCUS[key] + self.FOCUS_S[key], 0.35) \
+            if t < self.T_BEAM2[1] + 0.3 else 0.0
         w = max(w, St.window(t, self.T_READ[key], self.T_READ[key] + 1.15, 0.3))
         w = max(w, St.window(t, self.NET[key], self.NET[key] + 1.35, 0.3))
         return w
 
     # ------------------------------------------------------------------------------------------ the schematic
-    def _schematic(self, cv: Canvas, t: float, u: float, on: bool):
+    def phases(self, t: float):
+        """(u1, on1, k, u2, on2): the first scan's share (the sample flat) and whether its beam is on; how far the
+        section has tilted for EBSD (0 flat, 1 at the model's angle); the second scan's share and whether its beam
+        is on."""
+        u1, on1 = lin(t, *self.T_BEAM), self.T_BEAM[0] <= t < self.T_BEAM[1]
+        k = ramp(t, *self.T_TILT)
+        u2, on2 = lin(t, *self.T_BEAM2), self.T_BEAM2[0] <= t < self.T_BEAM2[1]
+        return u1, on1, k, u2, on2
+
+    def sample_pose(self, k: float):
+        """The sample in the schematic at tilt share k: its centre, its face's direction d (along the face, away
+        from the beam's left) and the face's outward normal n. Flat at k = 0; at k = 1 its polished face is turned
+        by the EBSD model's angle toward the camera (on the right), and lifted on its holder clear of the stage."""
+        th = math.radians(self.tilt * k)
+        c = (XC - 12.0 * k, 634.0 - 50.0 * k)
+        d = (math.cos(th), math.sin(th))
+        n = (math.sin(th), -math.cos(th))
+        return c, d, n
+
+    def _schematic(self, cv: Canvas, t: float):
         steel, edge = (62, 68, 82), (128, 134, 148)
         foc = {k: self._focus(k, t) for k in ORDER}
+        u1, on1, kt, u2, on2 = self.phases(t)
+        on = on1 or on2
+        second = t >= self.T_TILT[0]                                   # the second setup has begun
+        u = u2 if second else u1
         xf = (t * 2.3) % 1.0                                           # the fast axis: left to right, then back
-        sx_ = XC - SCAN_HALF + 2 * SCAN_HALF * xf
-        # the scanned field, from above
+        # the scanned field, from above (the current scan's)
         fx, fy, fs = FIELD
         cv.rect((fx, fy, fx + fs, fy + fs), fill=(10, 12, 16), outline=G.CARD_EDGE, width=2)
         rows = fs * u
@@ -303,8 +352,14 @@ class SEM(Segment):
             cv.line([(fx + 2, fy + rows), (fx + 2 + (fs - 4) * xf, fy + rows)], G.HOT, 2)
             cv.circle(fx + 2 + (fs - 4) * xf, fy + rows, 4.5, fill=G.HOT, outline=INK, width=1)
         cv.text(fx + fs / 2, fy + fs + 8, "the field, from above", 16, cond=True, fill=INK2, anchor="ma")
-        cv.text(fx + fs / 2, fy + fs + 30, "beam off" if not on and u <= 0 else
-                (f"scan {fmt(100 * u)} %" if on else "scan complete"), 17, bold=True, fill=INK, anchor="ma")
+        if not second:
+            words = "beam off" if not on1 and u1 <= 0 else (f"scan 1: {fmt(100 * u1)} %" if on1 else
+                                                            "scan 1 complete")
+        elif t < self.T_BEAM2[0]:
+            words = f"tilting: {fmt(self.tilt * kt)}°"
+        else:
+            words = f"scan 2, EBSD: {fmt(100 * u2)} %" if on2 else "both scans complete"
+        cv.text(fx + fs / 2, fy + fs + 30, words, 17, bold=True, fill=INK, anchor="ma")
         # the column
         cv.rect((XC - 34, 198, XC + 34, 226), fill=(78, 84, 98), outline=edge, width=2, radius=6)
         cv.poly([(XC - 46, 226), (XC + 46, 226), (XC + 34, 396), (XC - 34, 396)], fill=steel, outline=edge, width=2)
@@ -319,13 +374,33 @@ class SEM(Segment):
         cv.text(XC - 60, 298, "column", 17, cond=True, fill=INK2, anchor="rm")
         cv.text(XC - 56, 340, "lenses and", 16, cond=True, fill=INK3, anchor="rm")
         cv.text(XC - 56, 360, "scan coils", 16, cond=True, fill=INK3, anchor="rm")
-        # the stage and the sample (and its pose for EBSD, dashed)
+        # the stage and the sample: flat for the first setup, then tilted on its holder for EBSD
         cv.rect((XC - 92, 648, XC + 92, 670), fill=(46, 50, 60), outline=(104, 110, 122), width=2, radius=4)
-        cv.rect((XC - 66, SURF_Y, XC + 66, 648), fill=(126, 138, 158), outline=(206, 212, 224), width=2)
-        cv.text(XC, 678, "the sample, on its stage", 16, cond=True, fill=INK2, anchor="ma")
-        ca, sa = math.cos(math.radians(-70)), math.sin(math.radians(-70))
-        tilt = [(XC + x * ca - y * sa, 634 + x * sa + y * ca) for x, y in ((-66, -14), (66, -14), (66, 14), (-66, 14))]
-        cv.dashed(tilt + [tilt[0]], INK3, 2, 7, 6, a=0.55 + 0.45 * foc["ebsd"])
+        (scx, scy), (dx, dy), (nx, ny) = self.sample_pose(kt)
+        if kt > 0.02:                                                  # the holder: a post from the stage
+            cv.rect((scx - 7, scy, scx + 7, 648), fill=(70, 76, 90), outline=(104, 110, 122), width=2)
+        slab = [(scx + a_ * 66 * dx + b_ * 14 * nx, scy + a_ * 66 * dy + b_ * 14 * ny)
+                for a_, b_ in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+        cv.poly(slab, fill=(126, 138, 158), outline=(206, 212, 224), width=2)
+        cv.line(slab[:2], mix((206, 212, 224), G.HOT, 0.35 * foc["ebsd"]), 3)        # the polished face
+        if kt > 0.02:                                                  # the tilt: the face's normal against the beam
+            fcx_, fcy_ = scx + 14 * nx, scy + 14 * ny
+            r_, ka = 54, 0.55 + 0.45 * foc["ebsd"]
+            col_ = mix(INK3, G.HOT, foc["ebsd"])
+            cv.dashed([(fcx_, fcy_), (fcx_ + 78 * nx, fcy_ + 78 * ny)], col_, 2, 6, 5, a=ka)
+            a0, a1 = -90.0, -90.0 + self.tilt * kt
+            arc = [(fcx_ + r_ * math.cos(math.radians(a_)), fcy_ + r_ * math.sin(math.radians(a_)))
+                   for a_ in np.linspace(a0, a1, 24)]
+            cv.line(arc, col_, 2, a=ka)
+            if kt < 0.999:
+                cv.arrow(arc[-3], arc[-1], col_, 2, 9, a=ka)
+            am = math.radians((a0 + a1) / 2)
+            cv.text(fcx_ + (r_ + 10) * math.cos(am), fcy_ + (r_ + 10) * math.sin(am), f"{fmt(self.tilt * kt)}°", 18,
+                    bold=True, fill=mix(INK2, INK, foc["ebsd"]), anchor="lb", a=ka)
+        a_flat = 1.0 - ramp(t, self.T_TILT[0], self.T_TILT[0] + 0.8)
+        cv.text(XC, 678, "the sample, flat, on its stage", 16, cond=True, fill=INK2, anchor="ma", a=a_flat)
+        cv.text(XC, 678, f"setup 2: the section tilted {fmt(self.tilt)}°", 16, cond=True,
+                fill=mix(INK2, INK, foc["ebsd"]), anchor="ma", a=1.0 - a_flat)
 
         def chip(x, y, key, a=1.0):
             k = foc[key]
@@ -350,10 +425,13 @@ class SEM(Segment):
                     width=2 + (1 if k > 0.5 else 0))
 
         def dots(path, key, n=5, r=3.6):
-            """The signal on its way: a faint path always, bright dots moving along it while in focus."""
+            """The signal on its way: a faint path while its setup is the one in place, bright dots moving along it
+            while its scan runs and it is in focus. SE, BSE and EDS belong to the first setup, EBSD to the second."""
             k = foc[key]
-            cv.line(path, mix(G.CARD_FILL, INK2, 0.55), 1, a=1.0 if on else 0.5)
-            if k <= 0.01 or not on:
+            mine_on = on2 if key == "ebsd" else on1
+            vis = kt if key == "ebsd" else 1.0 - kt
+            cv.line(path, mix(G.CARD_FILL, INK2, 0.55), 1, a=vis * (1.0 if mine_on else 0.5))
+            if k <= 0.01 or not mine_on:
                 return
             p = np.asarray(path, float)
             seg = np.hypot(np.diff(p[:, 0]), np.diff(p[:, 1]))
@@ -365,7 +443,12 @@ class SEM(Segment):
                 y_ = float(np.interp(d_, cum, p[:, 1]))
                 cv.circle(x_, y_, r, fill=G.HOT, a=k * min(1.0, 4 * s_, 4 * (1 - s_)))
 
-        spot = (sx_ if on else XC, SURF_Y)
+        if second:                                                     # on the tilted face, along it
+            fcx, fcy = scx + 14 * nx, scy + 14 * ny
+            mu = (2 * xf - 1) * 0.8 * SCAN_HALF if on2 else 0.0
+            spot = (fcx + mu * dx, fcy + mu * dy)
+        else:
+            spot = (XC - SCAN_HALF + 2 * SCAN_HALF * xf if on1 else XC, SURF_Y)
         # 1: the secondary-electron detector at the side; slow electrons are drawn across to its cage
         p0, p1 = (92, 548), (172, 578)
         body(p0, p1, 15, "se")
@@ -398,15 +481,15 @@ class SEM(Segment):
             off = 5.0 * math.sin(s_ * 9 * math.pi - t * 9) * min(1.0, 6 * s_, 6 * (1 - s_))
             wav.append((spot[0] + ex * s_ - ey / L * off, spot[1] - 3 + (ey + 3) * s_ + ex / L * off))
         k = foc["eds"]
-        cv.line(wav, mix(mix(G.CARD_FILL, INK2, 0.55), G.HOT, k if on else 0.0), 2 if k > 0.3 else 1,
-                a=1.0 if on else 0.5)
+        cv.line(wav, mix(mix(G.CARD_FILL, INK2, 0.55), G.HOT, k if on1 else 0.0), 2 if k > 0.3 else 1,
+                a=(1.0 - kt) * (1.0 if on1 else 0.5))
         # 4: the EBSD camera, its phosphor screen facing the tilted sample
         k = foc["ebsd"]
         cv.rect((452, 556, 461, 652), fill=mix((70, 110, 80), G.HOT, 0.5 * k), outline=mix(edge, G.HOT, k), width=2)
         cv.rect((461, 574, 566, 634), fill=mix(steel, G.HOT, 0.22 * k), outline=mix(edge, G.HOT, k), width=2,
                 radius=6)
         cv.text(513, 604, "camera", 16, cond=True, fill=INK2, anchor="mm")
-        label(440, 660, "ebsd", "EBSD camera", "sample tilted 70°")
+        label(440, 660, "ebsd", "EBSD camera", f"setup 2: section at {fmt(self.tilt)}°")
         for yy in (566, 604, 642):
             dots([(spot[0], spot[1] - 3), (451, yy)], "ebsd", n=3, r=3.0)
         # the beam
@@ -415,7 +498,13 @@ class SEM(Segment):
             cv.line([(XC, 430), (spot[0], spot[1])], G.HOT, 3)
             cv.circle(spot[0], spot[1], 11, fill=G.HOT + (70,))
             cv.circle(spot[0], spot[1], 4.5, fill=G.HOT, outline=INK, width=1)
-            cv.line([(XC - SCAN_HALF, SURF_Y - 1), (XC + SCAN_HALF, SURF_Y - 1)], mix((126, 138, 158), G.HOT, 0.6), 2)
+            if on2:
+                h_ = 0.8 * SCAN_HALF
+                cv.line([(fcx - h_ * dx, fcy - h_ * dy), (fcx + h_ * dx, fcy + h_ * dy)],
+                        mix((126, 138, 158), G.HOT, 0.6), 2)
+            else:
+                cv.line([(XC - SCAN_HALF, SURF_Y - 1), (XC + SCAN_HALF, SURF_Y - 1)],
+                        mix((126, 138, 158), G.HOT, 0.6), 2)
 
     # ------------------------------------------------------------------------------------------ the panels
     @staticmethod
@@ -619,7 +708,13 @@ class SEM(Segment):
             G.scale_bar(cv, x + w - 8, y + h - 8, self.ebsd_um_per_unit)
         # one diffraction pattern, and what the colours mean
         ky = cy + 274
-        ak = ramp(t, self.FOCUS["ebsd"] + 0.2, self.FOCUS["ebsd"] + 0.9)
+        ak = ramp(t, self.T_BEAM2[0] + 0.2, self.T_BEAM2[0] + 0.9)
+        aw = ramp(t, self.T_BEAM[0] + 0.5, self.T_BEAM[0] + 1.1) * (1.0 - ramp(t, self.T_BEAM2[0] - 0.4,
+                                                                                self.T_BEAM2[0]))
+        if aw > 0.004:                                                 # empty until its own setup
+            cv.para(x + 22, y + h / 2 - 34, f"waits for setup 2: the section tilted {fmt(self.tilt)}° toward the "
+                                            "EBSD camera", 18, w - 44, fill=INK2, cond=True, a=aw, lh=1.25,
+                    anchor="la")
         if ak > 0.004:
             cv.circle(x + 36, ky + 36, 37, fill=(8, 9, 12), outline=G.CARD_EDGE, width=2, a=ak)
             cv.paste(self.im_kik, x, ky, a=ak)
@@ -644,9 +739,8 @@ class SEM(Segment):
 
     # ------------------------------------------------------------------------------------------ the frame
     def draw(self, cv: Canvas, t: float):
-        u = lin(t, *self.T_BEAM)
-        on = self.T_BEAM[0] <= t < self.T_BEAM[1]
-        self._schematic(cv, t, u, on)
+        u, _, _, u2, _ = self.phases(t)
+        self._schematic(cv, t)
         # the lab's own SEM, as its 3-D model has it
         fr = self._reader().frame(t)
         cv.paste(fr, 78, 728)
@@ -657,7 +751,7 @@ class SEM(Segment):
         self._se(cv, t, u)
         self._bse(cv, t, u)
         self._eds(cv, t, u)
-        self._ebsd(cv, t, u)
+        self._ebsd(cv, t, u2)
         # at the end the strip moves on: the section is done, PIP is next (the last caption's second half)
         k = ramp(t, self.T_NEXT, self.T_NEXT + 0.6)
         if k > 0.004:

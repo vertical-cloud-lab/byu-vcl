@@ -323,6 +323,43 @@ class Replay5(D.Replay):
             out.append((float(self.cell_h), "cell", "The cell is integrated: robots run the stations round the clock"))
         return sorted(out)
 
+    # ---------------------------------------------------------------------------------------- why it spends
+    def money_status(self, d: float, window: float = 28.0) -> dict:
+        """Why this lab stops or keeps spending around day d (Sterling's YouTube comments at 11:32 and 11:54 of
+        Ty6njW-GF74: the round-5 cut didn't say whether the automated lab stopped because its money ran out or
+        because it had met its aims, nor why the conventional lab kept spending). From the run's own records only:
+        each campaign's cumulative spend (its spend curve), the new designs it started in the last ``window`` days
+        (a design's first booking anywhere but the HPC stream), what holds it on day d (reasons(): the idle-cause
+        report, its money, stock, immersions), its money (round 5's limit; none from round 6) and whether its best
+        new alloy has passed both targets.
+
+        {state: 'stopped' (no campaign starts new designs, and money is what holds them), 'stalled' (none starts new
+        designs, for other reasons), 'spending'; money_stop: money holds every campaign that stopped; spent, budget
+        (0: no limit), pace_week (the window's spend a week), new, per: {campaign: {spent, budget, left, pace_week,
+        new, money, reasons, done, hit: {T1, T2}}}}"""
+        per = {}
+        for c in CAMPS:
+            sp = self.spend[c]
+            v1 = float(np.interp(d, sp[:, 0], sp[:, 1]))
+            v0 = float(np.interp(max(0.0, d - window), sp[:, 0], sp[:, 1]))
+            starts = [a / HPD for a, _ in self._span[c].values()]
+            new = sum(1 for a in starts if d - window < a <= d)
+            rs = self.reasons(c, d)
+            hit = {tn: bool(x["hit"] and x["day"] <= d) for tn, x in self.part_info["campaigns"][c]["days"].items()}
+            b = float(self.budget.get(c) or 0.0)
+            limited = 0 < b < 1e12
+            per[c] = dict(spent=v1, budget=b if limited else 0.0, left=(b - v1) if limited else None,
+                          pace_week=(v1 - v0) * 7.0 / window, new=int(new),
+                          money=any(k == "money" for k, _ in rs), reasons=rs, done=bool(all(hit.values())), hit=hit)
+        quiet = [c for c in CAMPS if per[c]["new"] == 0 or per[c]["money"]]
+        state = ("spending" if len(quiet) < len(CAMPS) else
+                 "stopped" if all(per[c]["money"] for c in CAMPS) else "stalled")
+        budget = sum(x["budget"] for x in per.values())
+        return dict(day=float(d), state=state, money_stop=bool(quiet) and all(per[c]["money"] for c in quiet),
+                    spent=sum(x["spent"] for x in per.values()), budget=budget,
+                    pace_week=sum(x["pace_week"] for x in per.values()), new=sum(x["new"] for x in per.values()),
+                    per=per)
+
     # ---------------------------------------------------------------------------------------- why it is flat
     def flat(self, campaign: str, t_h: float, min_days: float = 21.0) -> dict | None:
         """When the campaign's best new alloy has not moved for a while and will not soon: since when, until when,
@@ -348,7 +385,7 @@ class Replay5(D.Replay):
                 if x["start_d"] <= d < x["end_d"]:
                     causes.append((grp, x["cause"]))
         dl = self.daily[campaign].get(int(d))
-        left = dl["budget_left"] if dl else None
+        left = dl.get("budget_left") if dl else None                 # round 6 tracks money with no limit: none
         budget = self.budget[campaign]
         money = any(c == "money" for _, c in causes) or (left is not None and budget and left < 0.02 * budget)
         if money:

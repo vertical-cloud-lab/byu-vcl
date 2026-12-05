@@ -173,15 +173,31 @@
    "id": "sem1",
    "mark": "sem.raster",
    "offset": -1.5,
-   "text": "In the SEM, one electron beam scans the sample line by line, and four detectors each catch a different signal.",
-   "src": "exp_sem: the schematic of the column, the beam and the four detectors (illustrative), the four panels starting"
+   "text": "In the SEM, one electron beam scans the sample line by line. With the sample flat, three detectors each catch a different signal.",
+   "src": "exp_sem: the schematic of the column, the beam and the detectors (illustrative), setup 1 with the sample flat; the panels of SE, BSE and EDS starting"
   },
   {
    "id": "sem2",
    "mark": "sem.bse",
-   "offset": 2.1,
-   "text": "Secondary electrons show the powder's surface. Backscattered electrons show the section's pores and cracks. X-rays give the elements, and diffraction gives each grain's orientation.",
-   "src": "exp_sem: the four panels building from one raster position (twin/instruments/sem.py, eds.py, ebsd.py, full fidelity)"
+   "offset": 2.6,
+   "text": "Secondary electrons show the powder's surface. Backscattered electrons show the section's pores and cracks. X-rays give the elements.",
+   "src": "exp_sem: the three panels building from the first raster (twin/instruments/sem.py, eds.py, full fidelity)"
+  },
+  {
+   "id": "sem2b",
+   "mark": "sem.tilt",
+   "offset": 1.0,
+   "text": "Diffraction needs a second setup: the section is tilted to {al.ebsd.tilt_deg|d} degrees, toward the EBSD camera, and scanned again, after {al.ebsd.setup.setup_min|d} minutes to set it up. That gives each grain's orientation.",
+   "src": "exp_sem: the section tilting on its holder to the angle of the twin's EBSD model (twin/instruments/ebsd.py; exp_data.ebsd_tilt_deg), the arc and its label, then the second raster and the EBSD panel building (twin/instruments/ebsd.py, full fidelity); Sterling's YouTube comment at 5:11 of Ty6njW-GF74; the set-up's time is the twin's own booking (twin/round6b.py EBSD setup_h, the Dec 4 switch 'ebsd' of the replayed run), on screen in the note under the schematic",
+   "if": "ebsd_setup"
+  },
+  {
+   "id": "sem2b",
+   "mark": "sem.tilt",
+   "offset": 1.0,
+   "text": "Diffraction needs a second setup: the section is tilted to {al.ebsd.tilt_deg|d} degrees, toward the EBSD camera, and scanned again. That gives each grain's orientation.",
+   "src": "exp_sem: the section tilting on its holder to the angle of the twin's EBSD model (twin/instruments/ebsd.py; exp_data.ebsd_tilt_deg), the arc and its label, then the second raster and the EBSD panel building (twin/instruments/ebsd.py, full fidelity); Sterling's YouTube comment at 5:11 of Ty6njW-GF74",
+   "unless": "ebsd_setup"
   },
   {
    "id": "sem3",
