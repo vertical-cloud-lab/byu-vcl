@@ -223,18 +223,40 @@ What the audit found in video 4b (arm contacts at 30 frames/s, no mover contacts
 | --- | --- | --- |
 | The first video 4b | – | 32.2 s |
 | With the brush and the new routes (001d850) | 417 of 6399 | 13.9 s |
-| Now (3db99e5) | 213 of 6441 | 7.1 s |
+| 3db99e5 (2026-12-03) | 213 of 6441 | 7.1 s |
+| Now (2026-12-05) | 149 of 6441 | 5.0 s |
 
-What is left, by beat:
+What changed on 2026-12-05:
 
-- **Beat 10, the jar swap at the rack (about 3.5 s).** No IK branch reaches the jars' fins from −x without the wrist
-  riding on the cabinet top and arm 2's storage block (MiR-local (−300, −150)). The fix needs a choice: leave the
-  storage block off arm 2 (unlike arm 1 in 4a), or redesign the jar seats so the fin is taken from above. The fin
-  approach also touches the laser's guard panels for 0.5 s.
-- **Beat 3.** The gripper's camera touches the laser rack's frame for 1.5 s.
-- **Beats 7 and 9.** The upper arm brushes the clean jar, and the arm touches its own gripper at plate seat 1.
-- **Two joint moves find no clear path:** the plate fingers out to the door in beat 7, and back to the stand in
-  beat 9.
+- **The reservoir's way back in.** With PR 318's lever convention, the full container's lever is taken shut, with the
+  fingers closing level. That left arm 2 on another joint branch for the rest of beat 3, and its forearm went into
+  the bench's top as it took the reservoir back in (1.9 s). The reservoir now goes back by the joints it came out
+  with.
+- **The build plate's rim wiper** (DAL PR 266's part 028, a split PTFE ring in the piston) wipes the plate by design.
+  It is now left out of the audit, like the O-ring.
+- **The chamber door's handle.** Opened fully, the 2F-85's fingertip swung 12–25 mm into the door's panel. The
+  fingers now open only to 19 mm on the bar. Holding the grasp square for less of the swing (from 55° instead of
+  75°) was tried and put the wrist into the bench.
+
+What is left, frame by frame (frames of video 4b at 30 frames/s, in [`audits/video4b_print.json`](audits/video4b_print.json)):
+
+- **Beat 10, the jar swap at the rack: 101 frames** (5602–5704, 3.4 s). Arm 2 sets the used jar down on rack seat 1
+  and takes the clean one from seat 0. The forearm goes through the plate fingers' parked caps, and wrists 2 and 3
+  ride on the cabinet's top. Moving across to the clean jar, the upper arm meets it. On the way out, the gripper
+  sweeps through the used jar (up to 50 mm). The seats are on arm 2's own cabinet, 240–320 mm from the arm's base,
+  and no IK branch reaches a fin there from −x without folding the wrist onto the cabinet. The fix needs a choice:
+  move the jar seats out to the cabinet's far end (with the storage block off arm 2), or redesign the seats so the
+  jars are taken from above.
+- **The jars' fin at the printer: 15 frames.** Taking the used jar out: 5483, 5516–5517. Putting the clean one in:
+  5731, 5754–5755, 5779–5782, 5786–5791. The left finger goes 3–12 mm into the laser guard's panels, its sliding
+  door and an optics bridge post, and once the clean jar goes 1.5 mm into the guard frame. The fin sits close under
+  the guard. DAL PR 266's printer side (with the widened trough) will settle where the jar and its fin go.
+- **The upper arm brushes the clean jar on rack seat 0: 16 frames** (3399–3405 in beat 7, 5029–5037 in beat 9). Both
+  are joint moves the planner found no clear path for in 10,000 iterations: the plate fingers out to the door, and
+  back over the stand.
+- **The upper arm touches its own gripper: 12 frames** (3779–3790), as the finished plate goes down into rack seat 1.
+- **The chamber door's handle: 4 frames** (3185–3186, 5324–5325). The left fingertip is 3–6 mm into the door's panel
+  as the fingers leave the open door's bar and come back to it.
 
 ### The container and the turnaround (2026-12-05)
 
@@ -307,7 +329,7 @@ without drawing. The reports are in [`audits/`](audits/).
 | 2 | 3099 | 0 | 0 | below |
 | 3 | 2941 | 0 | 0 | below |
 | 4a | see [Video 4](#video-4-reworked-after-the-review-on-pr-488-2026-12-03) | | | |
-| 4b | see [Video 4b](#video-4b) | | | |
+| 4b | 6441 | 149 | 0 | the reservoir's way back, the rim wiper, the door's handle; what is left is listed in [Video 4b](#video-4b) |
 
 **Video 1** draws on DAL PR 266's own stage, which PR 318's audit can't see, so its stage-2 record is replayed frame by
 frame into `collide.Movers` (`python -m lpbfvid.audit_record out/record/v1_<chapter>`). The machining's own contacts
