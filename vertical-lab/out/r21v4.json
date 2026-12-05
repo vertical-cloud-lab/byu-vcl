@@ -45,6 +45,20 @@
    "seconds": 9.0,
    "code_commit": "dc96061",
    "kept": "2026-12-05T22:53:05Z"
+  },
+  "alloy_powder.mp4": {
+   "path": "r21/v4/alloy_powder.mp4",
+   "sha256": "ef5982244f55d0bac54fad51c59e46365e8e8ad7174f3a6913c43b7575898639",
+   "bytes": 3005604,
+   "frames": 222,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 14.8,
+   "code_commit": "15fe930",
+   "kept": "2026-12-05T23:50:31Z"
   }
  }
 }
