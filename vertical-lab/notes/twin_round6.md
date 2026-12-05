@@ -1104,8 +1104,8 @@ is the same as tier 1, since the notes barely change the measured run times. To 
 (`.github/workflows/twin-slices.yml` on `main`) with branch `claude/twin-round6` and plan
 `out/twin6/slices/tier1b.json`, then each next wave with `resume_run_id`, as for tier 1
 ([`slices/README.md`](../out/twin6/slices/README.md)). Its rows go to `runs/arms.slice-tier1b-<k>.jsonl`. Any change
-to `twin/` before then needs a new plan, because the jobs refuse any other tree. (Re-cut on twin tree `eff7533`, commit
-`b3dabbc`, with the same jobs: 13.14.) [`left.md`](../out/twin6/left.md):
+to `twin/` before then needs a new plan, because the jobs refuse any other tree. (Re-cut on twin tree `4dcbd5c`, commit
+`a652280`, with the same jobs: 13.14.) [`left.md`](../out/twin6/left.md):
 484 core-hours left in tier 1b, about 3,570 in tiers 2-5.
 
 ### 12.9 Left for later
@@ -1557,20 +1557,26 @@ the look-back, and the numbers here are the new ones.
 ### 13.14 Tier 1b, re-cut
 
 **Re-cut on the final tree; not dispatched.** [`slices/tier1b.json`](../out/twin6/slices/tier1b.json) was made on
-twin tree `560e1ff`. This job's `like6.py`, `tables6.py`, the supply option and their tests changed `twin/`, so the workflow
-would have refused that plan (`ci/twin_slices.py check-tree` on it: exit 1). It is re-cut with the same command and
-inputs (`python -m twin.bench6 plan arms --name tier1b --jobs 16 --speed 9V45=1 --speed 7763=2.1`, with the plan's
-note) on twin tree **`eff7533`** (`eff7533575655808539eb5c6afb6e5d81cc578a9`, commit `b3dabbc`, clean): the same 16
-jobs with the same run ids and estimates as before, 192 runs and 484 CPU-hours, 2 waves on EPYC 9V45 runners (about
-9.3 h of wall-clock) or 4 on EPYC 7763 (19.6 h). Every run has all five Dec 4 switches on (ids `r6b_...`); the supply
-option is off.
+twin tree `560e1ff`. This job changed `twin/` (the supply option, `like6.py`, `tables6.py`, their tests, and how
+`bench6` reads slice files), so the workflow would have refused that plan (`ci/twin_slices.py check-tree` on it:
+exit 1). It was re-cut twice with the same command and inputs (`python -m twin.bench6 plan arms --name tier1b --jobs
+16 --speed 9V45=1 --speed 7763=2.1`, with the plan's note): first on twin tree `eff7533` (commit `b3dabbc`), then,
+after the two reviews' fixes (13.12) changed `twin/` again, on twin tree **`4dcbd5c`**
+(`4dcbd5c831f01469069e22838d009cad5e4cc9c4`, commit `a652280`, clean). Each time only the tree and the commit changed:
+the same 16 jobs with the same run ids and estimates as on `560e1ff`, 192 runs and 484 CPU-hours, 2 waves on EPYC
+9V45 runners (about 9.3 h of wall-clock) or 4 on EPYC 7763 (19.6 h). Every run has all five Dec 4 switches on (ids
+`r6b_...`); the supply option is off.
 
-**The checks the workflow runs on a plan, run here:** `check-tree` (exit 0: `twin/` at the head is the plan's engine),
-`jobs` (16 jobs) and `python -m twin.gpcheck6` (exit 0 in 199.5 s on this job's AMD EPYC 9V74: tier 1's reference,
-round 6b's and the two late runs all match; [`checks/gpcheck_check_b3dabbc.json`](../out/twin6/checks/gpcheck_check_b3dabbc.json)).
-The waves carry runs over on checkpoints, so the checkpoint-resume check was run too, `python -m twin.gpcheck6 resume`
-(exit 0 in 193.7 s: each run stopped half way, saved and carried on in a fresh interpreter matches the reference,
-round 6b's runs and the late runs included; [`checks/gpcheck_resume_b3dabbc.json`](../out/twin6/checks/gpcheck_resume_b3dabbc.json)).
+**The checks the workflow runs on a plan, run here on `4dcbd5c`:** `check-tree` (exit 0: `twin/` at the head is the
+plan's engine); `jobs` (16 jobs); `done-ids` (192 ids, all tier 1's `r6_...`, none of the plan's) and `ids` for every
+job (192 run ids between them, each once: the plan's set); and `python -m twin.gpcheck6` (exit 0 in 194.1 s on this
+job's AMD EPYC 9V74: tier 1's reference, round 6b's and the two late runs all match;
+[`checks/gpcheck_check_a652280.json`](../out/twin6/checks/gpcheck_check_a652280.json)). The waves carry runs over on
+checkpoints, so the checkpoint-resume check was run too, `python -m twin.gpcheck6 resume` (exit 0 in 199.0 s: each
+run stopped half way, saved and carried on in a fresh interpreter matches the reference, round 6b's runs and the late
+runs included; [`checks/gpcheck_resume_a652280.json`](../out/twin6/checks/gpcheck_resume_a652280.json)). Both had
+passed on `eff7533` too ([`gpcheck_check_b3dabbc.json`](../out/twin6/checks/gpcheck_check_b3dabbc.json), 199.5 s;
+[`gpcheck_resume_b3dabbc.json`](../out/twin6/checks/gpcheck_resume_b3dabbc.json), 193.7 s).
 
 **To run it** (Actions → *twin round 6 slices*, the workflow installed on `main`):
 1. Wave 1: branch `claude/twin-round6`, plan `out/twin6/slices/tier1b.json`, `resume_run_id` empty (`max_parallel`
