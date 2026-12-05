@@ -420,6 +420,21 @@ def run(name):
     if ARGS.record:
         from lpbfvid.vtkrecord import VtkRecorder
         REC[0] = VtkRecorder(st.pl, ARGS.record, f"v1_{name}", FPS, SIZE)
+
+        def label_of(actor, st=st):
+            """The part's name in DAL's model, or the key of the extra it belongs to (a tool, the stock, a person):
+            DAL's actors carry no names of their own, and the collision audit's report is read by them."""
+            for a, e, sec, prt in st.sc.actors.values():
+                if actor is a or actor is sec:
+                    return getattr(prt, "name", "")
+            for key, acts in st.extra.items():
+                if any(actor is x for x in acts):
+                    return f"extra:{key}"
+            for key, a in getattr(st.sc, "dyn", {}).items():
+                if actor is a:
+                    return f"dyn:{key}"
+            return ""
+        REC[0].label_of = label_of
     Pace.k = Pace.chapter[name]
     ZOOM_NOW[0] = ZOOM[name]
     t0 = time.time()

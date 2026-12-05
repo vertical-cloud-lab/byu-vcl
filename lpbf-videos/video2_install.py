@@ -374,7 +374,9 @@ class LiftTable:
                self.DARK, g, specular=0.3)
         top = f"{g}:top"
         sc.parent[top] = g
-        plat = pv.merge([box(-L / 2, L / 2, -W / 2, W / 2, -45, 0), box(-L / 2 + 30, L / 2 - 30, -W / 2 + 30, W / 2 - 30, -70, -45)])
+        # the top plate, and under it a stiffening frame inboard of the scissor arms (y +-183..211), as on a real table,
+        # so that the arms' upper ends run under the plate beside it rather than up into it
+        plat = pv.merge([box(-L / 2, L / 2, -W / 2, W / 2, -45, 0), box(-L / 2 + 30, L / 2 - 30, -178, 178, -70, -45)])
         sc.add(f"{g}/platform", plat, self.STEEL, top, specular=0.45)
         self.arms = []
         for k, sgn in enumerate((1, -1)):
@@ -525,6 +527,11 @@ sc.add("v2/beam glow", cyl((0, 0, 0), (0, 0, 1), 3.6, 12), (1.0, 0.55, 0.20), be
        shown=False)
 sc.add("v2/spot", pv.Sphere(radius=3.4, theta_resolution=14, phi_resolution=10).triangulate(), (1.0, 0.86, 0.45), spot_g, ambient=1.0,
        diffuse=0.0, specular=0.0, shown=False)
+# for the audit (collide): the air and argon in the chamber and the laser's light are not bodies; the doorway's strip
+# curtains are vinyl and bend round what passes (drawn rigid, swung about their tops), as in videos 4a and 4b
+sc.fluids = set(getattr(sc, "fluids", ())) | {"v2/air in the chamber", "v2/argon in the chamber", "v2/beam", "v2/beam glow",
+                                              "v2/spot"}
+sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n}
 PIVOT = np.array([0.0, 0.0, 233.0])                       # the scan pivot above the powder plane (optics.md)
 Z_LENS = CH["z_lens0"]                                    # the f-theta lens's lower face
 
@@ -609,6 +616,9 @@ def t_at(path, y_or_s, total, by="s"):
     return lo * total
 
 
+STRIP_CAP = 40.0      # deg: swung further, the rigid 2 m strips reach the multi-doser's table (cb154.Room.push_strips)
+
+
 def trip(mod, path, back=False, strips=True):
     def at(f):
         cart.set(path.pose(1.0 - f if back else f))
@@ -616,7 +626,8 @@ def trip(mod, path, back=False, strips=True):
             ride(mod)
         if strips:
             x, y, _ = cart.pose
-            room.push_strips(0, (x, y), half_width=480.0, reach=1100.0, height=1700.0)
+            room.push_strips(0, (x, y), half_width=480.0, reach=1100.0, height=1700.0, going=-1.0 if back else 1.0,
+                             cap=STRIP_CAP)
     return at
 
 
@@ -670,7 +681,9 @@ def unload(mod, t_rise, t_slide, t_settle, t_lower, cam=None, t_along=0.0):
 
     def settle(u):                                         # the levelling mounts take up: a small rock, then level
         w = math.sin(u * math.pi * 2.0) * (1.0 - u) * 0.55
-        M = T((0.0, 0.0, 0.0)) @ R((1, 0, 0), w, (0.0, MODS[mod]["cy"], -printer.FOOT))
+        # about the edge of the feet that stays down, so that the other side lifts and nothing sinks into the bench
+        e = printer.EXTENT[mod]
+        M = R((1, 0, 0), w, (0.0, e[2] if w >= 0.0 else e[3], -printer.FOOT))
         pr.place_module(mod, M)
     step(t_settle, settle)
     pr.place_module(mod, np.eye(4))
@@ -717,13 +730,57 @@ step(1.1, room.door_to("entrance", 0.0, 1.0), hold=0.3)
 beat(6)
 
 
-def drop_in(key, dz=55.0):
+def drop_in(key, dz=55.0, world_dir=(0.0, 0.0, 1.0)):
+    """A late part comes in from dz mm away along world_dir (straight down, from above, by default) as it fades in."""
     names, g = LATE[key], GRP[key]
+    Rp = sc.world(sc.parent[g])[:3, :3]                    # the printer's frame is turned 180 deg in the room
+    d = Rp.T @ (np.asarray(world_dir, float) / np.linalg.norm(world_dir))
 
     def up(u):
-        sc.gmat[g] = T((0, 0, dz * (1.0 - u)))
+        sc.gmat[g] = T(tuple(dz * (1.0 - u) * d))
         for n in names:
             sc.alpha[n] = min(1.0, u * 1.6)
+    return up
+
+
+def feed_in(key, source):
+    """A cable fed out along its own length from its end at `source` (an actor), rather than moved into place. The
+    process fibre runs from the laser source in the rack through a port in the guard to the head: every straight move
+    that would bring it in passes it through the rack's side panel or the guard, so it is drawn growing from the
+    source (cut back by its distance from that end along its own surface, scipy's Dijkstra on the mesh's edges)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    from scipy.spatial import cKDTree
+    names, g = LATE[key], GRP[key]
+    Wg = sc.world(g)
+    src = pv.wrap(sc.actors[source].GetMapper().GetInput())
+    Ws = sc.world(sc.group_of[source])
+    c_src = np.linalg.inv(Wg) @ np.append(Ws[:3, :3] @ np.asarray(src.center) + Ws[:3, 3], 1.0)
+    full, dist = {}, {}
+    for n in names:
+        m = pv.wrap(sc.actors[n].GetMapper().GetInput()).copy()
+        cm = m.clean(tolerance=1e-3, absolute=True)        # welded, so the edges join the tube's pieces
+        f = np.asarray(cm.faces).reshape(-1, 4)[:, 1:]
+        e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        w = np.linalg.norm(cm.points[e[:, 0]] - cm.points[e[:, 1]], axis=1)
+        G = coo_matrix((w, (e[:, 0], e[:, 1])), shape=(cm.n_points, cm.n_points)).tocsr()
+        start = int(np.argmin(np.linalg.norm(cm.points - c_src[:3], axis=1)))
+        dd = dijkstra(G, directed=False, indices=start)
+        dd[~np.isfinite(dd)] = dd[np.isfinite(dd)].max()
+        dist[n] = dd[cKDTree(cm.points).query(m.points)[1]]
+        full[n] = m
+    top = max(float(d.max()) for d in dist.values())
+
+    def up(u):
+        for n in names:
+            if u >= 1.0:
+                sc.set_mesh(n, full[n])
+            else:
+                m = full[n].copy()
+                m["feed"] = dist[n]
+                sc.set_mesh(n, m.clip_scalar(scalars="feed", value=max(u, 1e-3) * top, invert=True)
+                            .triangulate())
+            sc.alpha[n] = 1.0 if u > 0.0 else 0.0
     return up
 
 
@@ -731,12 +788,13 @@ cut(CAM_DOCK, 40.0)                                        # back inside the enc
 step(1.8, None, cam=CAM_CONN, fov=36.0)
 step(1.5, drop_in("hoses"), hold=0.25)
 step(1.0, drop_in("argon"), hold=0.2)
-step(1.0, drop_in("o2"), hold=0.35)
+step(1.0, drop_in("o2", 70.0, (-1.0, 1.0, 0.0)), hold=0.35)     # from the back left: straight down passes it
+                                                            # through the hoses
 cut(CAM_FIBRE, 38.0)
 hold(0.3)
 GUARD_SEE = GHOST["panels"] + GHOST["lid"]                 # the laser guard turns see-through while the fibre goes in
 step(0.5, fade(GUARD_SEE, 1.0, 0.3))
-step(1.5, drop_in("fibre", 70.0), hold=0.6)
+step(1.5, feed_in("fibre", pr.names("Fiber laser source")[0]), hold=0.6)
 step(0.5, fade(GUARD_SEE, 0.3, 1.0))
 
 # ---- 7. the guard door and its rail

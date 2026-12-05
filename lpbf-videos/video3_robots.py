@@ -108,7 +108,9 @@ DRIVES = {
                                ([(OUT_X, YE)], None, False),
                                ([(PARK2[0], YE), PARK2[:2]], 90.0, False)]),
 }
-STRIPS = {"a2_dock": 1, "a2_park": 1}        # drives that pass a strip curtain: which one (cb154.Room.push_strips)
+STRIPS = {"a2_dock": (1, -1.0), "a2_park": (1, 1.0)}   # drives that pass a strip curtain: which one, and the way the
+                                                      # unit goes through it along x (cb154.Room.push_strips)
+STRIP_CAP = 40.0                                      # the most the strips swing (deg), as in video 4b
 
 # ----------------------------------------------------------------------------------------------- cameras
 A2_DELAY = 4.0                               # s after unit 1 folds that unit 2 sets off: unit 1 is on its charger before unit 2 crosses its lane
@@ -266,10 +268,12 @@ def plan(sc, room, a1, a2):
 
     def drive(track, arm, key, k=None):
         unit, start, legs = DRIVES[key]
-        side = STRIPS.get(key)
-        on_move = (lambda pose, s=side: room.push_strips(s, pose[:2])) if side is not None else None
+        side, going = STRIPS.get(key, (None, None))
+        on_move = (lambda pose, s=side, g=going: room.push_strips(s, pose[:2], going=g, cap=STRIP_CAP)) \
+            if side is not None else None
         t0 = track.t
-        for pts, end_heading, reverse_first in (legs if k is None else [legs[k]]):
+        for pts, end_heading, reverse_first in (legs if k is None else
+                                                 [legs[i] for i in (k if isinstance(k, tuple) else (k,))]):
             up, secs = arm.route(pts, end_heading=end_heading, reverse_first=reverse_first, on_move=on_move)
             track.add(secs, up)
         return t0
@@ -308,8 +312,8 @@ def plan(sc, room, a1, a2):
 
     # ---- 4a. unit 1 folds, goes to the enclosure's doorway and looks in through the strips
     t1.wait_until(marks["wake1"])
-    t1.add(2.4, rb1.joint_to(park, check=False))
-    drive(t1, a1, "a1_door")
+    t1.add(2.4, rb1.joint_to(park))                 # planned (collide): the nearest way swings the upper arm through
+    drive(t1, a1, "a1_door")                          # the unit's camera mast
     marks["a1_at_door"] = t1.t
     bx, by = a1.local((0.0, 130.0, 0.0))[:2]
     x_arm = bx + 50.0
@@ -340,24 +344,24 @@ def plan(sc, room, a1, a2):
     t2.wait_until(marks["a1_folded"] + A2_DELAY)
     drive(t2, a2, "a2_dock", 0)
     marks["a2_at_door"] = t2.t
-    drive(t2, a2, "a2_dock", 1)
+    drive(t2, a2, "a2_dock", (1, 2, 3))
     marks["a2_at_dock"] = t2.t
     t2.wait_until(marks["a1_parked"])
     # the two tag plates on the guard's front-left post (printer frame x -400, y -267, z -32 and +228)
     Mp = stage.PRINTER_AT
     tags = [(Mp @ np.array([-400.0, -267.0, z, 1.0]))[:3] for z in (228.0, -32.0)]
     views = [tool((tg[0], tg[1] + 230.0, tg[2]), (0, -1, 0)) for tg in tags]
-    t2.add(2.6, rb2.joint_to(Tw=views[0], check=False))
+    t2.add(2.6, rb2.joint_to(Tw=views[0]))          # planned, as unit 1's fold above
     t2.wait_until(t2.t + 0.5)
     t2.add(1.6, rb2.line_to(views[1]))
     t2.wait_until(t2.t + 0.6)
     marks["a2_read"] = t2.t
-    t2.add(2.4, rb2.joint_to(park, check=False))
+    t2.add(2.4, rb2.joint_to(park))
     marks["a2_folded"] = t2.t
-    drive(t2, a2, "a2_park", 0)
-    drive(t2, a2, "a2_park", 1)
-    marks["a2_out"] = t2.t
+    drive(t2, a2, "a2_park", (0, 1))
     drive(t2, a2, "a2_park", 2)
+    marks["a2_out"] = t2.t
+    drive(t2, a2, "a2_park", 3)
     marks["a2_parked"] = t2.t
 
     # back to the start
@@ -397,6 +401,11 @@ def movie():
     room = S.room
     machines.add(sc, room)
     v3_chargers.add(sc)
+    # for the audit (collide), as in videos 4a and 4b: the doorways' strip curtains are vinyl and bend round what
+    # passes (drawn rigid, swung about their tops); and a unit on its charger stands over the charger's floor plate and
+    # its sprung contacts, which PR 318 draws as boxes under the unit's skirt, itself drawn down to the floor
+    sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n
+                                              or n.endswith(("/charger plate", "/charger contacts"))}
     corridor = v3_chargers.corridor(sc, room)
     a1 = robots.MobileArm(sc, "arm1", C1)
     a2 = robots.MobileArm(sc, "arm2", C2)

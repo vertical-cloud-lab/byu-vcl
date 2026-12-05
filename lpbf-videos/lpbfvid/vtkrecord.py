@@ -31,6 +31,7 @@ class VtkRecorder:
         self.mesh_of: dict[tuple, int] = {}        # (C++ address, mtime) -> mesh index
         self.keep: dict[str, object] = {}
         self.n_mesh = 0
+        self.label_of = None                       # optional: actor -> a name for it (the audit's report reads it)
 
     def _mesh(self, data):
         import pyvista as pv
@@ -79,6 +80,10 @@ class VtkRecorder:
                                specular=float(prop.GetSpecular()), specular_power=float(prop.GetSpecularPower()),
                                ambient=float(prop.GetAmbient()), point_size=1.0, meshes=[], vis=[], colors=[],
                                first=f, groups=[[f, len(self.actors)]], _mesh=None, _vis=None, _col=None, _actor=actor)
+                    if self.label_of is not None:
+                        lab = self.label_of(actor)
+                        if lab:
+                            rec["label"] = str(lab)
                     self.actors[aid] = rec
             if rec.get("skip"):
                 continue
