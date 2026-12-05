@@ -52,6 +52,9 @@ code; the support rooms are one illustrative way to use the rest of the floor.
     10,000 ft² adds the 50 ft array if there is a high bay. In a small building height is the only way to add trays:
     two Shuttles hold 14 at round 11's 3.95 m, 40 at 28 ft clear, 48 at #318's own 9.15 m (31.5 ft clear, 33 under
     ESFR) and 56 at 36 ft.
+  - **The jar store** (2026-12-05): since round 14 it holds about 163 kg when full, past a sprinklered control
+    area's limit unless the fire marshal counts Shuttle 2's trays as cabinets. Otherwise it is kept below the limit or
+    goes into an H room, which only the 6,000 and 10,000 ft² layouts have room for. Draft 3 asks.
   - **Small spaces top out at 28 ft** near Provo and near the U, and are often wired for only 200-400 A at 208 V.
     Axia (Herriman) now offers only a 28,177 ft² suite.
   - **Best fits:** Mountain Point Bldg 3, Bluffdale, the one 36 ft suite in the size range and so the only one that
