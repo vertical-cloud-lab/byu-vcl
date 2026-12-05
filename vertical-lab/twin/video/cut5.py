@@ -201,7 +201,7 @@ def segment(name: str) -> dict:
         except Exception as e:                              # noqa: BLE001
             out = lost(f"{type(e).__name__}: {e}", title)
     elif name == "floorspace":
-        title = "Floor space: three labs, capacity matched"
+        title = "Floor space: four labs, the same equipment and the same capacity"      # PR 406, 292 m² (PR 410)
         fc, why = _mod("floorspace_cut")
         try:
             if fc is None:
@@ -783,7 +783,8 @@ def sheet_moments(rec: dict) -> list:
             out.append((r0 + mk[key] + 3.0, lab))
     for fr_, lab in ((0.2, "labs: like for like"), (0.5, "labs: where it doesn't win"), (0.9, "labs: spending")):
         at("labs", fr_, lab)
-    for fr_, lab in ((0.15, "floor space: conventional"), (0.5, "floor space: vertical"), (0.85, "floor space: capacity")):
+    for fr_, lab in ((0.15, "floor space: conventional"), (0.5, "floor space: vertical"),
+                     (0.82, "floor space: four labs side by side")):
         at("floorspace", fr_, lab)
     at("takeaway", 0.7, "takeaway")
     at("notes", 0.6, "notes")

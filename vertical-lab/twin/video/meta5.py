@@ -158,7 +158,7 @@ def description(rec: dict, commit: str) -> str:
         "The two labs, like for like: " + _say(L, "lab2", "lab3", "lab4"),
         _say(L, "nw1", "nw2", "nw3", "nw4", "sh1", "sh2"),         # round 5's network lines; round 6's shared stations
         _say(L, "mon1", "mon2", "mon3", "why1"),
-        "Floor space (design layouts, not built labs): " + _say(L, "fs.f11", "fs.f12"),
+        "Floor space (design layouts, not built labs): " + _say(L, "fs.f8", "fs.f11", "fs.f12"),
         ("Real: the lab design and its 3-D model; the lab's own atomizer footage and powder photo, from its aluminium "
          f"runs {footage_credits()}; the search spaces in the two proposals; published prices. Simulated: every "
          "alloy, every measurement and every result. The atomizer's cycle and its crucibles are design targets, "
