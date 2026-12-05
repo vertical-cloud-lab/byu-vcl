@@ -267,6 +267,8 @@ def reply_title(body: str) -> str:
 
 def how_it_ended(body: str, run: dict | None) -> str:
     head = body.split("\n", 1)[0]
+    if "was updated after the trigger" in head:
+        return "not retried: the thread changed after the prompt"
     m = re.search(r"Claude (finished|encountered an error) .*?(?:in|after) ([\dhms ]+)\*\*", head)
     if "Out of usage credits" in body:
         return f"stopped: the account ran out of model credits{' after ' + m.group(2).strip() if m else ''}"
@@ -329,26 +331,67 @@ def describe_reply(c: dict, start: datetime, issues: dict, yt: dict) -> dict:
     }
 
 
-def pair_replies(comments: list[dict]) -> dict[int, dict]:
+def job_run(c: dict) -> str | None:
+    body = c.get("body") or ""
+    ids = JOB_LINK.findall(body) or RUN_LINK.findall(body)
+    return ids[0] if ids else None
+
+
+def find_retry(comments: list[dict], err: dict, taken: set) -> dict | None:
+    """From 26 Nov, claude.yml retries a run that stopped with an error, in the
+    same workflow run, and the retry posts a new tracking comment seconds after
+    the first one's last update (or says why it didn't retry)."""
+    if not (err.get("body") or "").startswith("**Claude encountered an error"):
+        return None
+    t = ts(err["updated_at"])
+    for r in comments:
+        if r["user"]["login"] not in BOTS or r["id"] in taken or r["id"] == err["id"]:
+            continue
+        if not -5 <= (ts(r["created_at"]) - t).total_seconds() <= 60:
+            continue
+        body = r.get("body") or ""
+        if job_run(r) == job_run(err) or "was updated after the trigger" in body[:300]:
+            return r
+    return None
+
+
+def pair_replies(comments: list[dict]) -> tuple[dict[int, dict], dict[int, dict]]:
     """Map each of Sterling's @claude comments to the tracking comment its run
-    posted: the next unclaimed bot comment in the thread, within 5 minutes."""
+    posted: the next unclaimed bot comment in the thread, within 5 minutes.
+    The second map holds the retry's tracking comment, for runs that were retried."""
     by_id = {c["id"]: c for c in comments}
-    taken, out = set(REPLY_OVERRIDES.values()), {}
+    taken, out, retries = set(REPLY_OVERRIDES.values()), {}, {}
     for c in comments:
         if c["user"]["login"] != AUTHOR:
             continue
         if c["id"] in REPLY_OVERRIDES:
             out[c["id"]] = by_id[REPLY_OVERRIDES[c["id"]]]
-            continue
-        if not TRIGGER.search(c.get("body") or ""):
-            continue
-        t = ts(c["created_at"])
-        for r in comments:
-            if (r["user"]["login"] in BOTS and r["id"] not in taken
-                    and 0 <= (ts(r["created_at"]) - t).total_seconds() <= 300):
-                out[c["id"]] = r
-                taken.add(r["id"])
-                break
+        elif TRIGGER.search(c.get("body") or ""):
+            t = ts(c["created_at"])
+            for r in comments:
+                if (r["user"]["login"] in BOTS and r["id"] not in taken
+                        and 0 <= (ts(r["created_at"]) - t).total_seconds() <= 300):
+                    out[c["id"]] = r
+                    taken.add(r["id"])
+                    break
+        if c["id"] in out:
+            retry = find_retry(comments, out[c["id"]], taken)
+            if retry:
+                retries[c["id"]] = retry
+                taken.add(retry["id"])
+    return out, retries
+
+
+def describe_with_retry(rep: dict, retry: dict | None, start: datetime, issues: dict, yt: dict) -> dict:
+    """The reply, or the retry's reply with the first attempt noted inside it."""
+    first = describe_reply(rep, start, issues, yt)
+    if not retry:
+        return first
+    if job_run(retry) is None:   # the retry didn't run; it says why
+        first["retry_skipped"] = {"url": retry["html_url"], "text": reply_title(retry.get("body") or "")}
+        return first
+    out = describe_reply(retry, start, issues, yt)
+    out["first_attempt"] = {"url": first["url"], "ended": first["ended"]}
     return out
 
 
@@ -427,7 +470,7 @@ def main() -> None:
         if it["user"]["login"] == AUTHOR and n not in NOT_HIS_TEXT and (it.get("body") or "").strip():
             items.append(("issue body" if threads[n]["kind"] == "issue" else "PR body", it))
         comments = d["comments"]
-        replies = pair_replies(([it] if items else []) + comments)
+        replies, retries = pair_replies(([it] if items else []) + comments)
         items += [("comment", c) for c in comments if c["user"]["login"] == AUTHOR]
         items += [("review comment", c) for c in d["review_comments"] if c["user"]["login"] == AUTHOR]
         items += [("review", c) for c in d["reviews"] if c["user"]["login"] == AUTHOR and (c.get("body") or "").strip()]
@@ -443,11 +486,12 @@ def main() -> None:
                 # An issue's updated_at moves with any activity, so only comments can say "edited".
                 "edited": kind != "issue body" and (ts(updated) - ts(created)).total_seconds() > 120,
                 "trigger": trigger_of(body), "body_md": body, "body_html": html,
-                "reply": describe_reply(rep, ts(created), issues, yt) if rep else None,
+                "reply": describe_with_retry(rep, retries.get(c["id"]), ts(created), issues, yt) if rep else None,
                 "handoffs": [],
             }
             entries.append(entry)
-            print(f"  #{n} {created} {kind}: {'reply ' + str(rep['id']) if rep else 'no run'}")
+            print(f"  #{n} {created} {kind}: {'reply ' + str(rep['id']) if rep else 'no run'}"
+                  + (f", retry {retries[c['id']]['id']}" if c["id"] in retries else ""))
 
     # Hand-offs: pings vcl-bot posted for a @claude-super prompt, and their replies.
     for e in entries:

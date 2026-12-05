@@ -142,6 +142,14 @@ def reply_html(r: dict, extra: str = "") -> str:
             + (f' · {link(run["url"], "job run")}' if run.get("url") else "")
             + (f' · {link(r["branch"], "branch")}' if r.get("branch") else "")
             + "</span>"]
+    if r.get("first_attempt"):
+        fa = r["first_attempt"]
+        bits.append(f'<div class="note">The first attempt {esc(fa["ended"])} ('
+                    + link(fa["url"], "its reply") + "); the workflow retried it in the same job run, "
+                    "and this is the retry's reply.</div>")
+    if r.get("retry_skipped"):
+        rs = r["retry_skipped"]
+        bits.append('<div class="note">The workflow did not retry it: ' + link(rs["url"], esc(rs["text"])) + "</div>")
     if NOTES.get(r["id"]):
         bits.append(f'<div class="note">{esc(NOTES[r["id"]])}</div>')
     rows = []
@@ -233,7 +241,8 @@ def main() -> None:
     first_links(replies)
     videos = {v["id"] for r in replies for v in r.get("videos", [])}
     opened = {p["number"] for r in replies for p in r.get("opened", [])}
-    stopped = sum(1 for r in replies if r["ended"].startswith(("stopped", "cancelled", "run ended")))
+    stopped = sum(1 for r in replies if r["ended"].startswith(("stopped", "cancelled", "run ended", "not retried")))
+    retried = sum(1 for r in replies if r.get("first_attempt"))
     running = sum(1 for r in replies if r["ended"].startswith("running"))
     minutes = sum((r.get("run") or {}).get("minutes") or 0 for r in replies if not r["ended"].startswith("running"))
     handoff_prompts = [e for e in entries if e.get("handoffs")]
@@ -288,7 +297,7 @@ def main() -> None:
   <table class="stats">
     <tr><td>{len(entries)}</td><th>comments and prompts, in {len(by_thread)} threads, about {n_words:,} words</th></tr>
     <tr><td>{len(runs)}</td><th>started a run{f"; {'one' if len(handoff_prompts) == 1 else len(handoff_prompts)} of them handed off {n_handoffs} more runs to other threads" if n_handoffs else ""}</th></tr>
-    <tr><td>{stopped}</td><th>runs stopped early: out of model credits, an error, runner shut down or cancelled</th></tr>
+    <tr><td>{stopped}</td><th>runs stopped early: out of model credits, an error, runner shut down or cancelled{f"; {retried} more hit an error and were retried in the same job run" if retried else ""}</th></tr>
     <tr><td>{duration(minutes)}</td><th>of run time in all, by the job runs' own clocks{f" (the {running} runs still going when the data was read are left out)" if running else ""}</th></tr>
     <tr><td>{len(videos)}</td><th>videos on the lab's YouTube channel, each listed under the reply that first links it</th></tr>
     <tr><td>{len(opened)}</td><th>PRs and issues opened by the runs</th></tr>
@@ -343,7 +352,9 @@ For the <code>@claude-super</code> prompt, the hand-offs are the pings <code>vcl
 <li><b>What it produced.</b> Taken from each reply: its first heading, how it ended (with the job run's own
 start and end), the videos it links that are on the lab's channel (checked with YouTube's oEmbed), the PRs and
 issues it names that a bot opened during the run, the commit it says it pushed up to, and a thumbnail of its first figure.
-A run still going when the data was read says so, and its reply is as it stood then.</li>
+A run still going when the data was read says so, and its reply is as it stood then. From 26 November the workflow
+retries a run that stops with an error, in the same job run, and the retry posts a new reply seconds later: that reply
+is the one shown, with a line about the first attempt.</li>
 <li><b>Rebuild.</b> <code>python3 docs/vertical-lab-prompts/fetch.py</code>, then <code>build.py</code>. The DAL labels
 are in <code>dal_links.json</code>.</li>
 </ul>
