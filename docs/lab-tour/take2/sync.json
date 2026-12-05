@@ -1,0 +1,82 @@
+{
+ "convention": "tB = tA + offset_s + drift_ppm * 1e-6 * tA, on each file's own timeline (s)",
+ "offset_s": -0.210055,
+ "drift_ppm": -0.86,
+ "method": "line through the two click marks",
+ "windows": {
+  "matched": 4,
+  "of": 16,
+  "residual_rms_ms": 0.664,
+  "residual_max_ms": 0.876
+ },
+ "coarse": {
+  "offset_s": -0.211,
+  "chunks_matched": 8,
+  "of": 12
+ },
+ "marks": [
+  {
+   "where": "start",
+   "t_a_s": [
+    1.3187,
+    2.0916,
+    2.9107
+   ],
+   "t_b_s": [
+    1.1086,
+    1.8812,
+    2.7018
+   ],
+   "peak_sd": 14.9,
+   "click_spread_ms": 0.354,
+   "offset_s": -0.210057,
+   "vs_line_ms": 0.0
+  },
+  {
+   "where": "end",
+   "t_a_s": [
+    135.4649,
+    135.6974,
+    137.6649
+   ],
+   "t_b_s": [
+    135.2534,
+    135.4861,
+    137.4553
+   ],
+   "peak_sd": 5.2,
+   "click_spread_ms": null,
+   "offset_s": -0.210173,
+   "vs_line_ms": 0.0
+  }
+ ],
+ "clicks_heard": {
+  "a": 22,
+  "b": 21,
+  "both": 9
+ },
+ "files": {
+  "a": {
+   "file": "ThrgsDuzFO0.mp4",
+   "duration_s": 181.510385,
+   "audio_start_s": 0.0,
+   "audio": "aac 44100 Hz, 2 ch",
+   "video_start_s": 0.0,
+   "video_rate": "30/1"
+  },
+  "b": {
+   "file": "TAVhYo-cam0.mp4",
+   "duration_s": 181.371066,
+   "audio_start_s": 0.0,
+   "audio": "aac 44100 Hz, 2 ch",
+   "video_start_s": 0.0,
+   "video_rate": "30/1"
+  }
+ },
+ "warnings": [],
+ "pairs": {
+  "file": "sync_pairs.csv (not kept)",
+  "rows": 362,
+  "every_nth_frame_of_a": 15
+ }
+}

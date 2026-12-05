@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset preview</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #e9edf1; font-family: Lato, 'Liberation Sans', sans-serif; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .lbl { position: absolute; transform: translateX(-50%); font-size: 13px; line-height: 15px; color: #0f172a; background: rgba(255,255,255,.85); padding: 1px 5px; border-radius: 4px; white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="overlay"></div>
+<script type="module" src="./asset_preview.js"></script>
+</body>
+</html>
