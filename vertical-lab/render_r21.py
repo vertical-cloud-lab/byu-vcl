@@ -16,6 +16,7 @@ that list."
     python3 render_r21.py fabjoin              # the nine fabrication clips -> out/r21/fabrication_tour.mp4
     python3 render_r21.py collect              # chapter 2's spliced MP4 -> out/r21/alloy_atomize.mp4
     python3 render_r21.py basecams             # the two base-camera halves -> out/r21/base_cameras.mp4
+    python3 render_r21.py supersedes [Q1 Q2]   # round 21's merge: what each queued job's render supersedes
 
 Two heavy renders at once: `echo 2 > /tmp/vlab_slots/nslots` before queueing (runner_guard.py's default is three).
 
@@ -233,6 +234,73 @@ R.JOBS["machining_route"] = (["mcell_route.py"], {}, 6500, R.FPS_HEAVY, ["machin
 CLIPS["machining_route"] = ("machining_route", 21, "lab", "")
 TIMED["machining_route"] = (963, 87, 8.3)
 
+# ------------------------------------------------------------------------------------------------ the merge (#318)
+# Round 21's merge (2026-12-06): V2 (PR #520), V3 (PR #521) and V4 (PR #526) merged on PR #318's branch, in that order.
+# V3 drew 24 jobs on today's code (out/r21v3.json), studio and 2-D scenes that neither other run changes: their frames
+# are round 21's now. V2's four (ot2, t_cubxl_corrosion, icpms, scaleup) were already 21 above.
+V3_DRAWN = ("t_tensile_h", "t_glovebox_tray", "t_glovebox", "t_fumehood", "t_fumehood_tray", "t_storage",
+            "t_powder_store_feed", "t_powder_store_lots", "t_packaging", "safety", "coupling", "f_metalone",
+            "f_snowpod", "f_mprint", "f_meltio_m450", "f_form4", "f_form_wash", "f_form_cure", "f_stencil",
+            "f_lumenpnp", "t_ded", "t_hip", "t_stream_cam", "dag")
+for _n in V3_DRAWN:
+    CLIPS[_n] = (CLIPS[_n][0], 21, *CLIPS[_n][2:])
+# what V3's props put in each job's picture (PR #521's "For the merged render"), and what the merge itself changed:
+# the DustTrak off V2's ICP-MS lane onto rack N; the lift bay's east end 150 mm in (3.45 m wide, was 3.6) and its gear
+# cabinet 2.4 m west, behind the bay's west end, out of the machining cell MiR's turn at its lane's corner
+# (mcell_route_check.py, then that clip's MiR250 audit: the unit's corner over the bay's tape) and of the scale-up's
+# plate-cart run (its audit); the scale-up's cart in from 700 mm out, not 1500, and parked 1200 mm back, not 1300, out
+# of the bay; the v12 doser 8 mm further back on tray B (setup_lab.py fit: its rail ran into the tray's front lip);
+# chapter 5's drive to the wire EDM seen from the aisle, where V2's BN coating station hid the MiR at the dock
+_P3 = "the four safety topics' new props where they are in frame, and the hatching, cylinders, bond lamps, valves " \
+      "and belts in their own colors (V3)"
+_EAR = "the earplug case's new HEARING PROTECTION sign (V3)"
+_DOSER = "the doser 8 mm further back on tray B (the merge)"
+V3_CHANGES = {**{n: _P3 for n in ("setup", "ch1", "ch4", "ch5", "ch6", "ch7", "workflow", "svc_cabling", "upkeep",
+                                   "waste", "finale", "machining_route")},
+              "safety_batch": "five new stops, 13 in all (111.7 s, was 67.6 s), and " + _P3,
+              **{n: _EAR for n in ("atom_cameras", "atom_latch", "atom_container", "atom_vacuum", "atom_plate",
+                                   "atom_crucible_out", "atom_bn", "atom_crucible_in", "basecams_atom")},
+              "floorclean": "the earplug case's new sign and Shuttle 1's bond lamp in its own color (V3)",
+              "scaleup": "V3's lift bay, gear cabinet and SDS station on its half of the floor, and the machining "
+                         "cell's printed parts in V4's neutral (the merge)",
+              "icpms": "V3's DustTrak cabinet on rack N behind the packaging bench, inside its patch of the floor "
+                       "(the merge)"}
+MERGE_CHANGES = {
+    "safety_batch": "the DustTrak on rack N behind the packaging bench, and its stop's camera aimed there; the lift "
+                    "bay 3.45 m wide (its east end 150 mm in) and its gear cabinet behind the bay's west end, 2.4 m "
+                    "west (the merge)",
+    "machining_route": "V2's two stations and V3's lift bay beside its lane, the bay's east end 150 mm in and its gear "
+                       "cabinet 2.4 m west, out of the unit's turn at the corner (the merge)",
+    "scaleup": "the plate cart in from 700 mm out, not 1500, and parked 1200 mm back, not 1300, out of V3's lift bay; "
+               "the EOS seen from its front's east side, 3.3 m up, not across the bay, where the scissor lift's "
+               "guardrails crossed the shot and the move into the chamber went through them (the merge)",
+    "ch5": "the drive to the wire EDM (3/7) seen from the aisle's east end, under the cable trays, panning with the "
+           "MiR, not from 5.2 m up behind the south row, where V2's BN coating station hid the MiR at the dock; the "
+           "camera pulls out to that eye (2.2 s) before the MiR sets off, and the move into the door shot is a "
+           "straight dolly along the aisle, not a dive onto the station's hood (the merge)",
+    **{n: _DOSER for n in ("setup", "svc_cabling", "finale", "ch1", "workflow", "upkeep", "svc_baycam",
+                           "basecams_vlm")},
+}
+for _src in (V3_CHANGES, MERGE_CHANGES):
+    for _n, _d in _src.items():
+        CLIPS[_n] = (*CLIPS[_n][:3], "; ".join(x for x in (CLIPS[_n][3], _d) if x))
+
+# frames on the merged code, where a run changed a job's length (TIMED's frames are b9d49e4's): V4's audits (ch1 137
+# frames longer, 3,572 audited, was 3,435; ch4 9 longer; ch5 452 longer, 5,701 audited, was 5,249; the 9:22 clip 7
+# shorter) and V3's walk (13 stops, 1,675 frames, was 1,014); the merge's pull-out before ch5's drive adds 33 (2.2 s).
+# est() scales the part of TIMED's minutes after the first frame by the frames; upkeep's re-staging (V4) is not
+# measured, so its minutes stand
+MERGED_FRAMES = {"ch1": 4616 + 137, "ch4": 3210 + 9, "ch5": 5785 + 452 + 33, "workflow": 1628 - 7,
+                 "safety_batch": 1675}
+
+
+def est(n: str) -> float:
+    fr, build, m = TIMED[n]
+    if n not in MERGED_FRAMES:
+        return m
+    return (build + (m * 60.0 - build) * MERGED_FRAMES[n] / fr) / 60.0
+
+
 # A, B, C: the 45 jobs whose frames are older than round 19's, in three groups of about equal estimated time. Each
 # starts from one of the integration plan's three render runs (notes/integration-plan-2026-12-05.md, section 4.4):
 # A from V2 (ICP-MS, the scale-up, the two corrosion clips), B from V3 (the station tours, the two safety clips), C
@@ -251,12 +319,55 @@ GROUPS = {
     "R19": ["atom_cameras", "atom_latch", "atom_container", "atom_vacuum", "atom_plate", "atom_crucible_out",
            "atom_bn", "atom_crucible_in", "machining", "floorclean", "finale"],
 }
+# Q1, Q2: round 21's merge (2026-12-06), the two render queues for two runs side by side on the merged scene (way 1
+# of the integration plan): the 21 jobs of A, B and C that no run drew on it, and round 19's eleven, 610 min of one
+# slot by est(), about 305 a queue and 2.6 h each at two at a time. The plan's 21 had `safety`, which V3 drew (studio,
+# changed by no run), and not V4's new machining_route, which V4 drew on its own floor (V3's lift bay and V2's
+# stations are beside its lane). Q1 is the alloy route's seven chapters with the waste clip, the safety walk, the
+# machining cell's route and floor cleaning; Q2 the set-up, the VLM's clips, the 9:22 clip, maintenance, the base
+# cameras' two halves, V2's two floor clips and round 19's turnaround, machining cell and finale. ch2 and its join
+# (collect) are in Q1, and the base cameras' two halves and theirs (basecams) in Q2
+GROUPS["Q1"] = ["ch1", "ch5", "ch6", "ch7", "ch3", "ch4", "ch2", "waste", "safety_batch", "machining_route",
+                "floorclean"]
+GROUPS["Q2"] = ["setup", "svc_hookups", "svc_services", "svc_cabling", "workflow", "upkeep", "svc_baycam",
+                "basecams_vlm", "basecams_atom", "icpms", "scaleup", "atom_cameras", "atom_latch", "atom_container",
+                "atom_vacuum", "atom_plate", "atom_crucible_out", "atom_bn", "atom_crucible_in", "machining", "finale"]
 JOINS = {"fabjoin": [n for n in CLIPS if n.startswith("f_")], "collect": ["ch2"],
          "basecams": ["basecams_vlm", "basecams_atom"]}
 
 
+def supersedes(n: str) -> tuple[list[str], list[str]]:
+    """(the current uploads, the dataset files) a job's new render supersedes: out/youtube.json's newest upload of each
+    file the job writes, under out/mp4/ (rounds 15-19), ../r21/ (V2, V3) or ../r21v4/ (V4), and their `hf` paths in
+    byu-vcl/vertical-lab-renders. The base cameras' halves are joined into base_cameras.mp4, which they supersede."""
+    import json
+    rec = json.loads((R.OUT / "youtube.json").read_text())["videos"]
+    outs = list(R.JOBS[n][4]) + (["base_cameras.mp4"] if n.startswith("basecams_") else [])
+    ups, hf = [], []
+    for o in outs:
+        for k in (o, f"../r21/{o}", f"../r21v4/{o}"):
+            for u in rec.get(k, []):
+                if not u.get("superseded_by") and u["id"] not in ups:
+                    ups.append(u["id"])
+                    if u.get("hf") and u["hf"] not in hf:
+                        hf.append(u["hf"])
+    return ups, hf
+
+
+def supersedes_table(groups) -> str:
+    rows = ["| Queue | Job | Clip | Minutes | Supersedes on YouTube (unlisted unless marked) | Supersedes in the dataset |",
+            "| --- | --- | --- | --- | --- | --- |"]
+    for g in groups:
+        for n in stalest_first(GROUPS[g]):
+            ups, hf = supersedes(n)
+            rows.append(f"| {g} | `{n}` | {CLIPS[n][0]} | {est(n):.1f} | "
+                        + (", ".join(f"[{v}](https://www.youtube.com/watch?v={v})" for v in ups) or "none") + " | "
+                        + (", ".join(f"`{h}`" for h in hf) or "none") + " |")
+    return "\n".join(rows)
+
+
 def minutes(names) -> float:
-    return sum(TIMED[n][2] for n in names)
+    return sum(est(n) for n in names)
 
 
 def stalest_first(names) -> list[str]:
@@ -291,10 +402,10 @@ def listing(groups) -> str:
                     f"(about {minutes(names) / 120:.1f} h at two at a time)")
         for n in names:
             clip, rnd, scn, chg = CLIPS[n]
-            fr, build, est = TIMED[n]
+            fr, m = MERGED_FRAMES.get(n, TIMED[n][0]), est(n)
             done = "  (in out/r21/)" if all((R.R16 / o).exists() for o in R.JOBS[n][4]) else ""
             rows.append(f"  {n:20s} round {rnd}  {scn:9s} {fr:5d} frames @{R.fps_of(n):2d}  {R.JOBS[n][2]:5d} MB  "
-                        f"{est:5.1f} min  {clip}{done}")
+                        f"{m:5.1f} min  {clip}{done}")
             if chg:
                 rows.append(f"  {'':20s} today's code: {chg}")
         for j in after(names):
@@ -314,11 +425,11 @@ def table(groups) -> str:
                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for n in names:
             clip, rnd, scn, chg = CLIPS[n]
-            fr, build, est = TIMED[n]
+            fr, m = MERGED_FRAMES.get(n, TIMED[n][0]), est(n)
             argv, env, _, _, _ = R.JOBS[n]
             e = dict(env, VIZ3D_FPS=str(R.fps_of(n)))
             cmd = " ".join(f"{k}={v}" for k, v in e.items()) + " xvfb-run -a python3 " + " ".join(argv)
-            rows.append(f"| `{n}` | {clip} | round {rnd} | {scn} | {fr:,} | {est:.1f} | {chg or 'the same picture'} | "
+            rows.append(f"| `{n}` | {clip} | round {rnd} | {scn} | {fr:,} | {m:.1f} | {chg or 'the same picture'} | "
                         f"`{cmd}` |")
         rows.append("")
     return "\n".join(rows)
@@ -344,7 +455,7 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("list", [])
     if cmd == "queue":
         if not args:
-            sys.exit("name a group (A, B, C, R19) or jobs")
+            sys.exit("name a group (A, B, C, R19, Q1, Q2) or jobs")
         R.queue(expand(args))
     elif cmd == "check":
         R.check(expand(args) or [n for g in GROUPS.values() for n in g])
@@ -362,9 +473,14 @@ if __name__ == "__main__":
             print(command(n))
     elif cmd == "table":
         print(table(args or list(GROUPS)))
+    elif cmd == "supersedes":
+        print(supersedes_table(args or ["Q1", "Q2"]))
     else:
         print(listing(args or list(GROUPS)))
         if not args:
             abc = [n for g in "ABC" for n in GROUPS[g]]
             print(f"A + B + C: {len(abc)} jobs, {minutes(abc):.0f} min of one slot; with R19, "
                   f"{minutes(abc) + minutes(GROUPS['R19']):.0f} min")
+            q = GROUPS["Q1"] + GROUPS["Q2"]
+            print(f"Q1 + Q2 (the merged scene's two queues): {len(q)} jobs, {minutes(q):.0f} min of one slot "
+                  f"(Q1 {minutes(GROUPS['Q1']):.0f}, Q2 {minutes(GROUPS['Q2']):.0f})")

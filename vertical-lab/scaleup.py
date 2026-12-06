@@ -489,6 +489,11 @@ def main():
     if ON_FLOOR:   # the lab's south half from over the aisle (world (0, -2500, 25500) to (0, -9300, 0)): both ends of the row
         CAM_WIDE = [(-9450.0, -8200.0, 25500.0), (-9450.0, -1400.0, 0.0), (0, 0, 1)]
     CAM_EOS = [(1400, -5600, 2500), (-700, -500, 1200), (0, 0, 1)]
+    if ON_FLOOR:   # round 21 merge (#318): from the front's east side and higher (world (-7200, -5600, 3300)), not its
+        # west side (world (-10850, -5100, 2500)). V3's lift bay (point_of_use_batch.py) stands in front of the EOS's
+        # west half, 2 m out: from there the scissor lift's guardrails crossed the shot, and the move on to CAM_CH went
+        # through them (the check render, out/chk_r21m). This move passes 375 mm or more east of the lift
+        CAM_EOS = [(-2250, -5100, 3300), (-700, -500, 1200), (0, 0, 1)]
     CAM_CH = [(cx + 60, -2750, 1900), (cx, cy, P + 40), (0, 0, 1)]       # square on: the touchscreen at the edge
     CAM_CH2 = [(-1750, -2150, 1850), (cx, cy, P + 30), (0, 0, 1)]
     CAM_OUT = [(600, -3900, 2300), (cx, cy - 1300, 1050), (0, 0, 1)]

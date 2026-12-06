@@ -1704,14 +1704,51 @@ def _movie(B):
         st["lbl"] = f"3/{n}"
         CAM_EDM = [tuple(E.world(E.PC + (-1300, -1900, 900))), tuple(E.world(E.PC + (60, -260, -40))), (0, 0, 1)]
         CAM_CUT = [tuple(E.world(E.PC + (330, -560, 180))), tuple(E.world(E.PC + (-15, -40, -5))), (0, 0, 1)]
-        CAM_DRIVE = [(edm_x + 4200, -11500, 5200), (edm_x - 300, -3900, 600), (0, 0, 1)]
+        # round 21 merge (#318): from the aisle's east end, low (under the cable trays), not from 5.2 m up behind the
+        # south row (edm_x + 4200, -11500, 5200). V2's BN coating station (atom_bn_station) stands between the wire EDM
+        # and that eye: from there its hood hid the MiR250 at the dock, and the move on to CAM_EDM dived onto the hood,
+        # its top filling a frame (notes/round21_v2.md). From here the whole crossing is in view, the box to the dock,
+        # and the move to CAM_EDM is a straight dolly along the aisle, 1.8 m or more from the station. The camera pans
+        # with the MiR, as the box and the dock are 57 deg apart from this eye and the shot is 51 deg wide, and it
+        # pulls out to the eye before the MiR sets off, rising and backing away from the unit: moved during the drive
+        # itself, as at first, it passed 1.2 m from the MiR's Class D unit, which filled the frame, and then swept low
+        # over the floor (the check render, out/chk_r21m)
+        EYE_DRIVE = np.array([edm_x + 4000, -3600, 2900], float)
         st["cap"] = ("Across the aisle to the FANUC ROBOCUT wire EDM in the south row. The MiR250 turns on the spot, "
                      "then drives, speeding up and slowing down at its published 0.3 m/s^2, and turns again to dock "
                      "broadside, its arm towards the machine.")
         status(sc, Arm="parked", Plate="on the MiR", EDM="", Instron="")
         # round 11: 350 mm along the row first, then the turn: turning on the spot at the box, the MiR's corners (494 mm
         # from its centre) swept over the floor pipe, 60 mm in front of the row, 25-50 mm deep (the movers check)
-        drive([(amr.pose[0] + 350.0, MIR_YN), (edm_x, MIR_YS)], end_heading=180.0, cam=CAM_DRIVE)
+        legs = [(amr.pose[0] + 350.0, MIR_YN), (edm_x, MIR_YS)]
+        pose0 = amr.pose
+        route_up, _ = amr.route(legs, 180.0)          # the same route drive() makes: where the MiR is at each u
+        track = []
+        for u_ in np.linspace(0.0, 1.0, 101):
+            route_up(u_)
+            track.append(amr.pose[:2])
+        amr.set(*pose0)
+        track = np.array(track)
+
+        def aim(u):
+            """Where the camera looks: the MiR's mean place from 5 % of the drive before to 10 % after, 200 mm west
+            and 150 mm south of it. The pan leads the unit a little: it is at most 8 deg right of the shot's center
+            (worked out from the route). Leading by the next fifth of the drive put it 20 deg off, cut at the frame's
+            edge, as it set off on the long leg (the check render)."""
+            i = int(round(min(1.0, max(0.0, u)) * 100))
+            mx, my = track[max(0, i - 5):i + 11].mean(0)
+            return np.array([mx - 200.0, my - 150.0, 700.0])
+
+        cam0 = [np.array(v, float) for v in sc.cam]
+        via = np.array([cam0[0][0] + 600.0, cam0[0][1] - 700.0, EYE_DRIVE[2] + 200.0])   # up and back, then along
+
+        def pull_out(u):
+            eye = (1 - u) ** 2 * cam0[0] + 2 * (1 - u) * u * via + u ** 2 * EYE_DRIVE
+            sc.cam = [tuple(eye), tuple(cam0[1] + (aim(0.0) - cam0[1]) * u), (0, 0, 1)]
+
+        step(2.2, pull_out, hold=0.0, labels=[])
+        drive(legs, end_heading=180.0,
+              extra=lambda u: setattr(sc, "cam", [tuple(EYE_DRIVE), tuple(aim(u)), (0, 0, 1)]))
         st["cap"] = ("The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns "
                      "it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.")
         status(sc, Arm="loading the plate", EDM="tank drained, door down")
