@@ -445,3 +445,16 @@ floor or prop file changed. Details: the README's "Round 21's merged-scene rende
 | Seen in the renders | 🟡 left to the long-form run, as asked. The safety walk's move from the DustTrak to the fume hood (frames about 1,165 to 1,210) flies at bench height past the black cabinets. The route's dock camera shows the cable tray (frames about 470 to 520 and 740 to 790) |
 | The GIFs and stills (not asked, but V3 left chapter 5's for "the merged render") | ✅ the 10 clips that have them, from these renders (`GIFS_DIR=r21 python3 r16_gifs.py`, as rounds 16 to 19 did). Chapter 2's still is the committed one's moment (frame 3,517), since 85 % of the way through its collected clip is a real photo. 🟡 chapter 5's GIF is 9.7 MB and chapter 2's 8.0 MB at the script's smallest step |
 | Left | ❌ the superseded uploads are still up (the upload-only token can't remove them) |
+
+### Dec 6: "Vertical lab, round 21: render queue Q2 on the merged scene" (round 21, Q2)
+
+The request: [#538, 2026-12-06](https://github.com/vertical-cloud-lab/byu-vcl/issues/538), four points, in one of two
+runs side by side (the other draws Q1). Details: the README's "Round 21's merged scene, queue Q2" section. No scene,
+floor or prop file changed.
+
+| Point | Status |
+|---|---|
+| 1. Render Q2 with the merge run's command, `gifsicle` installed first, two heavy renders at most | ✅ All 21 jobs and the base cameras' join, 08:28-10:51 UTC on `a4b8534`, two at a time: 277 min of one slot (`est()`: 304). The set-up's first try lacked `manifold3d` and was drawn again whole |
+| 2. Audit every clip rendered (collision and prop audits), the counts beside the merge run's | ✅ Every inline audit gives the merge run's `r21m` count, or the committed one for the eleven it didn't audit. The MiR250 and bay-camera audits (`r21m2`) on all 20 clips that step give the merge run's counts for its nine, and nothing for the other eleven but `atom_container`'s 23 MiR250 frames: its designed head strip (frames 419-446), noted for the long-form run. 🟡 the finale has no steps to audit |
+| 3. Keep every file: unlisted upload, the encoded file in the HF dataset, path and sha256 in the clip's JSON; no earlier upload's privacy changed | ✅ 22 files in `byu-vcl/vertical-lab-renders` under `r21/m2/` (all matching their sha256 at 10:55), 22 unlisted uploads, `out/r21m2.json`; no privacy changed. 🟡 eleven titles are the file's name (the upload-only token can't rename them) |
+| 4. The README's render table and `out/youtube.json`, with what each upload supersedes | ✅ the README section's three tables; `superseded_by` on the 7 uploads replaced (`t7svXAHr5Lo`, `nn0HSinPe3E`, `255o9IVEOEs`, `_wtloR5FxIo`, `QOtSLMDGElA`, `60EEvdaVir4`, `HE3rKBqXDlU`) |

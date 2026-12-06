@@ -257,6 +257,224 @@
     "hf": "r21/m1/alloy_workflow.mp4"
    }
   ],
+  "../r21/atom_bn.mp4": [
+   {
+    "id": "QyUM4MB69tw",
+    "sha256": "dd1995c678af4b172d98db8c9e8136373e833140b5cf4ae630fb496ecb778f36",
+    "bytes": 11486087,
+    "commit": "3f6c471",
+    "uploaded": "2026-12-06T10:32:17Z",
+    "title": "Vertical cloud lab: atom bn (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 155,
+    "file": "out/r21/atom_bn.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_bn.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_bn.mp4"
+   }
+  ],
+  "../r21/atom_cameras.mp4": [
+   {
+    "id": "fdwR2OgieRs",
+    "sha256": "27c67ce7fb9786b6755d242074b3a743e9e8622e24cb7576765b9a88821883dc",
+    "bytes": 12672393,
+    "commit": "939466d",
+    "uploaded": "2026-12-06T09:55:38Z",
+    "title": "Vertical cloud lab: atom cameras (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 105,
+    "file": "out/r21/atom_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_cameras.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_cameras.mp4"
+   }
+  ],
+  "../r21/atom_container.mp4": [
+   {
+    "id": "qpX7egB_iPw",
+    "sha256": "2b41adeee1a1ead13bddaf2071915267e02caadf688c6eaa2f641dfd9b9a9011",
+    "bytes": 8762843,
+    "commit": "38298b6",
+    "uploaded": "2026-12-06T10:38:19Z",
+    "title": "Vertical cloud lab: atom container (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 62,
+    "file": "out/r21/atom_container.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_container.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_container.mp4"
+   }
+  ],
+  "../r21/atom_crucible_in.mp4": [
+   {
+    "id": "DmaV5l0zZMA",
+    "sha256": "a1bf4badde08a4de68f815a4a29a0585315bbeb33ed4f00a7092a9c7d8094474",
+    "bytes": 23792611,
+    "commit": "505e046",
+    "uploaded": "2026-12-06T10:28:58Z",
+    "title": "Vertical cloud lab: atom crucible in (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 148,
+    "file": "out/r21/atom_crucible_in.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_in.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_crucible_in.mp4"
+   }
+  ],
+  "../r21/atom_crucible_out.mp4": [
+   {
+    "id": "Cp-8TarX0oQ",
+    "sha256": "e33f85884d7dd384029bf81877c2ab63bd1fa27fd2a644d45db1dde71b4db39a",
+    "bytes": 25353428,
+    "commit": "52404eb",
+    "uploaded": "2026-12-06T10:20:19Z",
+    "title": "Vertical cloud lab: atom crucible out (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 113,
+    "file": "out/r21/atom_crucible_out.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_out.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_crucible_out.mp4"
+   }
+  ],
+  "../r21/atom_latch.mp4": [
+   {
+    "id": "QmXzucWW1hg",
+    "sha256": "abc460aee7fb8e31d8478f873b73b7c50dddd2bd31f910a85ee370173675aa7b",
+    "bytes": 9249916,
+    "commit": "67eabe2",
+    "uploaded": "2026-12-06T10:37:07Z",
+    "title": "Vertical cloud lab: atom latch (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 93,
+    "file": "out/r21/atom_latch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_latch.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_latch.mp4"
+   }
+  ],
+  "../r21/atom_plate.mp4": [
+   {
+    "id": "bg8u_TNUbo4",
+    "sha256": "514f0823d353f83593500be2269d0ece0c40ccf17a6165e52529d28340e2c2cd",
+    "bytes": 31886484,
+    "commit": "9a21601",
+    "uploaded": "2026-12-06T10:13:48Z",
+    "title": "Vertical cloud lab: atom plate (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 152,
+    "file": "out/r21/atom_plate.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_plate.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_plate.mp4"
+   }
+  ],
+  "../r21/atom_vacuum.mp4": [
+   {
+    "id": "AIwBv4Kyq-c",
+    "sha256": "63cf47cefd2fee21a1bf67ecc65898d7e49d7839ed9bb6f60d1884511506c488",
+    "bytes": 19100292,
+    "commit": "9289e39",
+    "uploaded": "2026-12-06T10:05:04Z",
+    "title": "Vertical cloud lab: atom vacuum (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 149,
+    "file": "out/r21/atom_vacuum.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_vacuum.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/atom_vacuum.mp4"
+   }
+  ],
+  "../r21/base_cameras.mp4": [
+   {
+    "id": "HxonxsuIvO0",
+    "sha256": "fa58776cabf7566ab0123aa0636d47cdacdcc62eb3d8530295d65941d152ccdd",
+    "bytes": 13154391,
+    "commit": "c8dfa94",
+    "uploaded": "2026-12-06T10:38:56Z",
+    "title": "Vertical cloud lab: base cameras (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 46,
+    "file": "out/r21/base_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/base_cameras.mp4"
+   }
+  ],
+  "../r21/base_cameras_atomizer.mp4": [
+   {
+    "id": "vwKEQFPcqsk",
+    "sha256": "cb7de7d69a8ef63e3d2c224ed975e7b66f84d7c87bd2ca567b11039fabed39f0",
+    "bytes": 5615271,
+    "commit": "e80c0f6",
+    "uploaded": "2026-12-06T10:38:32Z",
+    "title": "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 21,
+    "file": "out/r21/base_cameras_atomizer.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_atomizer.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/base_cameras_atomizer.mp4"
+   }
+  ],
+  "../r21/base_cameras_vlm.mp4": [
+   {
+    "id": "20CTNPXntMc",
+    "sha256": "d4be9af2498444c4244224e8e52ab12a99625c796b8befa2b152c686283c28dc",
+    "bytes": 6301042,
+    "commit": "072d695",
+    "uploaded": "2026-12-06T09:40:46Z",
+    "title": "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 25,
+    "file": "out/r21/base_cameras_vlm.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_vlm.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/base_cameras_vlm.mp4"
+   }
+  ],
+  "../r21/bay_camera.mp4": [
+   {
+    "id": "SlC4PjDTct0",
+    "sha256": "4a86ea4cbe8164815bebe41ef5535a4a5823653a56ba5295b275f27eb0af6908",
+    "bytes": 7568612,
+    "commit": "87ac535",
+    "uploaded": "2026-12-06T09:45:41Z",
+    "title": "Vertical cloud lab: the overhead camera at the bay, and what it sees (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 33,
+    "file": "out/r21/bay_camera.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/bay_camera.mp4)",
+    "replaces": [
+     "QOtSLMDGElA"
+    ],
+    "hf": "r21/m2/bay_camera.mp4"
+   }
+  ],
   "../r21/dag/route_dag_ch1.mp4": [
    {
     "id": "7OnsMz56Aks",
@@ -649,7 +867,26 @@
     "replaces": [
      "Es23IkHoa7Q"
     ],
-    "seconds": 116
+    "seconds": 116,
+    "superseded_by": "dwLQOLSrB6E"
+   },
+   {
+    "id": "dwLQOLSrB6E",
+    "sha256": "4039f2b1fd92e27aa8d4d25d15e2df420b7e1552c5d1c55f6c68b3410c83bc6e",
+    "bytes": 10158742,
+    "commit": "4254d9d",
+    "uploaded": "2026-12-06T10:51:20Z",
+    "title": "Vertical cloud lab: icpms (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 116,
+    "file": "out/r21/icpms.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/icpms.mp4)",
+    "replaces": [
+     "60EEvdaVir4"
+    ],
+    "hf": "r21/m2/icpms.mp4"
    }
   ],
   "../r21/instruments/cubxl_corrosion.mp4": [
@@ -914,6 +1151,24 @@
     "hf": "r21/v3/instruments/tensile_h.mp4"
    }
   ],
+  "../r21/machining_cell.mp4": [
+   {
+    "id": "sgwlCdliO3U",
+    "sha256": "094bf236b0936fdda2f48e119483db766c0773d4d4c7df6ee8cc43ed28a8f46a",
+    "bytes": 11773941,
+    "commit": "dd4b5db",
+    "uploaded": "2026-12-06T10:35:11Z",
+    "title": "Vertical cloud lab: machining cell (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 156,
+    "file": "out/r21/machining_cell.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/machining_cell.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/machining_cell.mp4"
+   }
+  ],
   "../r21/machining_route.mp4": [
    {
     "id": "nEEeoOs6UJ8",
@@ -1002,7 +1257,102 @@
     "run": "V2",
     "notified_subscribers": false,
     "replaces": [],
-    "seconds": 120
+    "seconds": 120,
+    "superseded_by": "UHO9Vx1rgeg"
+   },
+   {
+    "id": "UHO9Vx1rgeg",
+    "sha256": "4c6663740e32d2662a99633f058c05c04553831b334bb6f571f490a51314dffc",
+    "bytes": 19690602,
+    "commit": "b7d2b1e",
+    "uploaded": "2026-12-06T10:46:50Z",
+    "title": "Vertical cloud lab: scaleup (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 120,
+    "file": "out/r21/scaleup.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/scaleup.mp4)",
+    "replaces": [
+     "HE3rKBqXDlU"
+    ],
+    "hf": "r21/m2/scaleup.mp4"
+   }
+  ],
+  "../r21/setup_lab.mp4": [
+   {
+    "id": "I4DqJPvAMGA",
+    "sha256": "e92fc120af1279b59b63833e5134c38a7552a7381a49f4c9da493b236a153f9c",
+    "bytes": 47532323,
+    "commit": "ae11283",
+    "uploaded": "2026-12-06T09:10:43Z",
+    "title": "Vertical cloud lab, set up from scratch: VLM, floor machines, arms, every tray loaded (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 138,
+    "file": "out/r21/setup_lab.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/setup_lab.mp4)",
+    "replaces": [
+     "t7svXAHr5Lo"
+    ],
+    "hf": "r21/m2/setup_lab.mp4"
+   }
+  ],
+  "../r21/timelapse.mp4": [
+   {
+    "id": "z7xUmHLugHA",
+    "sha256": "bebc457f91266e2558558b7b7018305f195f18716e4fdef9ccff8c79b434fcce",
+    "bytes": 43585002,
+    "commit": "943d417",
+    "uploaded": "2026-12-06T10:25:33Z",
+    "title": "Vertical cloud lab: timelapse (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 88,
+    "file": "out/r21/timelapse.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/timelapse.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/timelapse.mp4"
+   }
+  ],
+  "../r21/upkeep_clip.mp4": [
+   {
+    "id": "FPCo0ZeeoQM",
+    "sha256": "e3df69358ee936b453ebead08e636b20a455f4dc0073725fd3d693b396d3db2d",
+    "bytes": 19107188,
+    "commit": "7da5090",
+    "uploaded": "2026-12-06T09:33:56Z",
+    "title": "Vertical cloud lab: upkeep clip (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 126,
+    "file": "out/r21/upkeep_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/upkeep_clip.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/upkeep_clip.mp4"
+   }
+  ],
+  "../r21/vlm_cabling.mp4": [
+   {
+    "id": "ry2y-uPqE-w",
+    "sha256": "8669fcaa039c9c1689d48b2ab1d979b383af6b4ffd464aefc6fcb993cbcd3e8a",
+    "bytes": 28092996,
+    "commit": "53f021e",
+    "uploaded": "2026-12-06T09:41:21Z",
+    "title": "Vertical cloud lab: the cabling, an overhead ladder tray with drops (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 35,
+    "file": "out/r21/vlm_cabling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_cabling.mp4)",
+    "replaces": [
+     "_wtloR5FxIo"
+    ],
+    "hf": "r21/m2/vlm_cabling.mp4"
    }
   ],
   "../r21/vlm_coupling.mp4": [
@@ -1021,6 +1371,64 @@
     "file": "out/r21/vlm_coupling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/vlm_coupling.mp4)",
     "replaces": [],
     "hf": "r21/v3/vlm_coupling.mp4"
+   }
+  ],
+  "../r21/vlm_hookups.mp4": [
+   {
+    "id": "Mjn2PcUXLKo",
+    "sha256": "9965df2cef18fb899025e291519eef31693d472f27a445c44cd263bfaef62ddc",
+    "bytes": 11000347,
+    "commit": "3aca66d",
+    "uploaded": "2026-12-06T08:40:05Z",
+    "title": "Vertical cloud lab: one tray's automatic hookups and its UPS, slot to bay (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 40,
+    "file": "out/r21/vlm_hookups.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_hookups.mp4)",
+    "replaces": [],
+    "hf": "r21/m2/vlm_hookups.mp4"
+   }
+  ],
+  "../r21/vlm_services.mp4": [
+   {
+    "id": "Dy4gnbROkX8",
+    "sha256": "262cf1d8a098ae4ba57d236730143267f51353d246d27ae912b5af0b3712c652",
+    "bytes": 10768233,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T08:39:26Z",
+    "title": "Vertical cloud lab: one docking coupling per tray, in its slot and at the opening (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 38,
+    "file": "out/r21/vlm_services.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_services.mp4)",
+    "replaces": [
+     "nn0HSinPe3E"
+    ],
+    "hf": "r21/m2/vlm_services.mp4"
+   }
+  ],
+  "../r21/vlm_workflow.mp4": [
+   {
+    "id": "uIw0oG9Yg4w",
+    "sha256": "b0c1bb0b383a7b0397d64bc53301e77216b8e64c338d6d59e39a7bc133b98ea2",
+    "bytes": 21786500,
+    "commit": "9e054f2",
+    "uploaded": "2026-12-06T09:17:11Z",
+    "title": "Vertical cloud lab: atomized powder dosed for the CubXL's powder test (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 108,
+    "file": "out/r21/vlm_workflow.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_workflow.mp4)",
+    "replaces": [
+     "255o9IVEOEs"
+    ],
+    "hf": "r21/m2/vlm_workflow.mp4"
    }
   ],
   "../r21/waste_clip.mp4": [
@@ -1261,7 +1669,8 @@
     "commit": "b0e235e",
     "uploaded": "2026-11-04T20:46:54Z",
     "title": "Vertical cloud lab: the overhead camera at the bay, and what it sees (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "SlC4PjDTct0"
    }
   ],
   "fabrication/form4.mp4": [
@@ -1864,7 +2273,8 @@
     "commit": "7b7f410",
     "uploaded": "2026-11-04T20:46:57Z",
     "title": "Vertical cloud lab, set up from scratch: VLM, floor machines, arms, every tray loaded",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "I4DqJPvAMGA"
    }
   ],
   "vacuum_press.mp4": [
@@ -2141,7 +2551,8 @@
     "commit": "58358ba",
     "uploaded": "2026-11-04T09:18:10Z",
     "title": "Vertical cloud lab: the cabling, an overhead ladder tray with drops (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "ry2y-uPqE-w"
    }
   ],
   "vlm_disassembly.mp4": [
@@ -2246,7 +2657,8 @@
     "commit": "58358ba",
     "uploaded": "2026-11-04T09:18:13Z",
     "title": "Vertical cloud lab: one docking coupling per tray, in its slot and at the opening",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "Dy4gnbROkX8"
    }
   ],
   "vlm_services_all.mp4": [
@@ -2340,7 +2752,8 @@
     "commit": "27b4998",
     "uploaded": "2026-11-04T06:32:21Z",
     "title": "Vertical cloud lab: dose a powder, then add liquid in the CubXL (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "uIw0oG9Yg4w"
    }
   ],
   "warehouse.mp4": [

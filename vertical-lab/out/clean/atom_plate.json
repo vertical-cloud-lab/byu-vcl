@@ -1501,5 +1501,18 @@
    "start_frame": 2240,
    "end_frame": 2277
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_plate.mp4",
+  "sha256": "514f0823d353f83593500be2269d0ece0c40ccf17a6165e52529d28340e2c2cd",
+  "bytes": 31886484,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_plate.mp4",
+   "revision": "61d1e98"
+  },
+  "youtube": "bg8u_TNUbo4",
+  "round": 21,
+  "run": "M2"
+ }
 }

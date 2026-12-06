@@ -187,5 +187,18 @@
    "start_frame": 1518,
    "end_frame": 1580
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_cameras.mp4",
+  "sha256": "27c67ce7fb9786b6755d242074b3a743e9e8622e24cb7576765b9a88821883dc",
+  "bytes": 12672393,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_cameras.mp4",
+   "revision": "44fae54"
+  },
+  "youtube": "fdwR2OgieRs",
+  "round": 21,
+  "run": "M2"
+ }
 }

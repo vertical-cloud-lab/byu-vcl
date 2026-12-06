@@ -1,7 +1,7 @@
 {
  "name": "vlm_workflow",
  "fps": 15,
- "n_frames": 1628,
+ "n_frames": 1621,
  "size": [
   1280,
   720
@@ -57,441 +57,454 @@
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 224,
    "end_frame": 248
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 249,
    "end_frame": 263
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 264,
    "end_frame": 272
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 273,
    "end_frame": 285
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 286,
    "end_frame": 310
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 311,
    "end_frame": 325
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 326,
    "end_frame": 334
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 335,
    "end_frame": 347
   },
   {
    "label": "2/6",
-   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the fork of our vessel shuttle, 71 mm outside a port in the multi-doser's -y panel: v5 leaves the balance's pan to a hand through its front hatch, and no gripper fits past its frame posts.",
+   "caption": "The UR10e takes an empty 20 mL vial from the rack at the front of the tray and stands it upright on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its beaker on the pan to a hand, and no gripper fits between its frame's rungs.",
    "start_frame": 348,
    "end_frame": 367
   },
   {
    "label": "3/6",
-   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage on its bar to dock it; it tilts 30°, cap end up, which takes the carriage clear of the post (it parks right over it).",
+   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage to dock it under the module; it tilts 30°, cap end up, and turns the auger through its spring-loaded pinion (v12).",
    "start_frame": 368,
    "end_frame": 409
   },
   {
    "label": "3/6",
-   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage on its bar to dock it; it tilts 30°, cap end up, which takes the carriage clear of the post (it parks right over it). The other modules are drawn see-through: the docked one rides inside the loop.",
+   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage to dock it under the module; it tilts 30°, cap end up, and turns the auger through its spring-loaded pinion (v12). The other modules are drawn see-through: the docked one rides inside the loop.",
    "start_frame": 410,
    "end_frame": 433
   },
   {
    "label": "3/6",
-   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage on its bar to dock it; it tilts 30°, cap end up, which takes the carriage clear of the post (it parks right over it). The other modules are drawn see-through: the docked one rides inside the loop.",
+   "caption": "Module 6 (green) holds atomized AlSi10Mg from a rePowder run, its 20-63 µm cut. With our dose post empty, the carousel indexes the module to the station (8 chain links a module) and two P16s lift the electronics carriage to dock it under the module; it tilts 30°, cap end up, and turns the auger through its spring-loaded pinion (v12). The other modules are drawn see-through: the docked one rides inside the loop.",
    "start_frame": 434,
    "end_frame": 459
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
    "start_frame": 460,
    "end_frame": 469
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
    "start_frame": 470,
    "end_frame": 498
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
    "start_frame": 499,
    "end_frame": 506
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
    "start_frame": 507,
    "end_frame": 512
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
    "start_frame": 513,
-   "end_frame": 535
+   "end_frame": 528
   },
   {
    "label": "3/6",
-   "caption": "Our shield's door slides open and the shuttle carries the vial in over the post and drops it into the nest: a 4 mm ring round its foot holds it, and the fork goes on down the nest's grooves and backs out. The door shuts; nothing else touches the balance. The vial's rim is 50 mm under the auger's exit (156 mm before).",
-   "start_frame": 536,
-   "end_frame": 551
+   "caption": "Our shutter over a notch in the balance's -y door slides open and the shuttle carries the vial in, over the frame's upper rung, and lowers it into the nest on our dose post: a 4 mm ring round its foot holds it, and the tines go on down the nest's grooves. The shuttle backs out and the shutter shuts; nothing else touches the balance. The vial's rim is 44 mm under the auger's exit (156 mm in v5).",
+   "start_frame": 529,
+   "end_frame": 544
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
-   "start_frame": 552,
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
+   "start_frame": 545,
+   "end_frame": 558
+  },
+  {
+   "label": "3/6",
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
+   "start_frame": 559,
    "end_frame": 565
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
    "start_frame": 566,
-   "end_frame": 572
+   "end_frame": 579
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
-   "start_frame": 573,
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
+   "start_frame": 580,
    "end_frame": 586
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
    "start_frame": 587,
-   "end_frame": 593
+   "end_frame": 600
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
-   "start_frame": 594,
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
+   "start_frame": 601,
    "end_frame": 607
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
    "start_frame": 608,
-   "end_frame": 614
+   "end_frame": 621
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
-   "start_frame": 615,
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
+   "start_frame": 622,
    "end_frame": 628
   },
   {
    "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
+   "caption": "The doser's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the balance reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 44 mm fall through the lid's hole. Then one turn back with the vial still under the exit, and the reading settles.",
    "start_frame": 629,
-   "end_frame": 635
-  },
-  {
-   "label": "3/6",
-   "caption": "v5's dose-to doses by weight: a quarter auger turn, then a reading over RS-232, until the HR-202i reads 25 mg (readings illustrative): a heap 6 mm across, drawn to scale, from a 50 mm fall inside the shield. Then one turn back with the vial still under the exit, and the reading settles with the door shut.",
-   "start_frame": 636,
-   "end_frame": 656
+   "end_frame": 649
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 657,
-   "end_frame": 667
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 650,
+   "end_frame": 660
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 668,
-   "end_frame": 690
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 661,
+   "end_frame": 683
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 691,
-   "end_frame": 694
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 684,
+   "end_frame": 687
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 695,
-   "end_frame": 703
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 688,
+   "end_frame": 696
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 704,
-   "end_frame": 731
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 697,
+   "end_frame": 724
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 732,
-   "end_frame": 741
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 725,
+   "end_frame": 734
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 742,
-   "end_frame": 761
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 735,
+   "end_frame": 754
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 762,
-   "end_frame": 782
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 755,
+   "end_frame": 775
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 783,
-   "end_frame": 807
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 776,
+   "end_frame": 800
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 808,
-   "end_frame": 822
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 801,
+   "end_frame": 815
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 823,
-   "end_frame": 831
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 816,
+   "end_frame": 824
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 832,
-   "end_frame": 844
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 825,
+   "end_frame": 837
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 845,
-   "end_frame": 869
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 838,
+   "end_frame": 862
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 870,
-   "end_frame": 884
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 863,
+   "end_frame": 877
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 885,
-   "end_frame": 893
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 878,
+   "end_frame": 886
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 894,
-   "end_frame": 906
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 887,
+   "end_frame": 899
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 907,
-   "end_frame": 926
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 900,
+   "end_frame": 919
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 927,
-   "end_frame": 936
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 920,
+   "end_frame": 929
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 937,
-   "end_frame": 969
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 930,
+   "end_frame": 962
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 970,
-   "end_frame": 981
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 963,
+   "end_frame": 974
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 982,
-   "end_frame": 994
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 975,
+   "end_frame": 987
   },
   {
    "label": "4/6",
-   "caption": "The shuttle brings the vial out (25.3 mg in it) and the door shuts; the module tilts back and parks over the empty post. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
-   "start_frame": 995,
-   "end_frame": 1027
+   "caption": "The shuttle brings the vial out (25.3 mg in it) and the shutter shuts; the module tilts back and parks. The arm stands the vial in the holder on its own base, so the VLM can swap trays. Tray B goes back to its slot and power.",
+   "start_frame": 988,
+   "end_frame": 1020
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1032,
-   "end_frame": 1042
+   "start_frame": 1025,
+   "end_frame": 1035
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1043,
-   "end_frame": 1077
+   "start_frame": 1036,
+   "end_frame": 1070
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1078,
-   "end_frame": 1088
+   "start_frame": 1071,
+   "end_frame": 1081
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1089,
-   "end_frame": 1098
+   "start_frame": 1082,
+   "end_frame": 1091
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1099,
-   "end_frame": 1131
+   "start_frame": 1092,
+   "end_frame": 1124
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1132,
-   "end_frame": 1141
+   "start_frame": 1125,
+   "end_frame": 1134
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1148,
-   "end_frame": 1172
+   "start_frame": 1141,
+   "end_frame": 1165
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1173,
-   "end_frame": 1187
+   "start_frame": 1166,
+   "end_frame": 1180
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1188,
-   "end_frame": 1196
+   "start_frame": 1181,
+   "end_frame": 1189
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1197,
-   "end_frame": 1209
+   "start_frame": 1190,
+   "end_frame": 1202
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1210,
-   "end_frame": 1234
+   "start_frame": 1203,
+   "end_frame": 1227
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1235,
-   "end_frame": 1249
+   "start_frame": 1228,
+   "end_frame": 1242
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1250,
-   "end_frame": 1258
+   "start_frame": 1243,
+   "end_frame": 1251
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1259,
-   "end_frame": 1271
+   "start_frame": 1252,
+   "end_frame": 1264
   },
   {
    "label": "5/6",
    "caption": "Tray A, the corrosion station, comes down: the CubXL laid out for DAL's copper screen, its head parked at the back. The arm stands the vial in the free front seat of Ben's 9-vial holder, beside the seawater and sulfide stocks (the seat a FeSO4 vial takes on other nights).",
-   "start_frame": 1272,
-   "end_frame": 1294
+   "start_frame": 1265,
+   "end_frame": 1287
   },
   {
    "label": "6/6",
    "caption": "The CubXL's P300 (20-300 µL, on its own 40 mm lift; PR #372) takes a 300 µL tip, the capper lifts the seawater cap, and one transfer puts 200 µL on the powder, 0.4 mm deep (to scale): the P20 alone took ten. The copper deck's chloride stock is seawater; DAL's §8 names 0.6 M NaCl.",
-   "start_frame": 1295,
-   "end_frame": 1335
+   "start_frame": 1288,
+   "end_frame": 1328
   },
   {
    "label": "6/6",
    "caption": "The CubXL's P300 (20-300 µL, on its own 40 mm lift; PR #372) takes a 300 µL tip, the capper lifts the seawater cap, and one transfer puts 200 µL on the powder, 0.4 mm deep (to scale): the P20 alone took ten. The copper deck's chloride stock is seawater; DAL's §8 names 0.6 M NaCl.",
-   "start_frame": 1336,
-   "end_frame": 1390
+   "start_frame": 1329,
+   "end_frame": 1383
   },
   {
    "label": "6/6",
    "caption": "The CubXL's P300 (20-300 µL, on its own 40 mm lift; PR #372) takes a 300 µL tip, the capper lifts the seawater cap, and one transfer puts 200 µL on the powder, 0.4 mm deep (to scale): the P20 alone took ten. The copper deck's chloride stock is seawater; DAL's §8 names 0.6 M NaCl.",
-   "start_frame": 1391,
-   "end_frame": 1450
+   "start_frame": 1384,
+   "end_frame": 1443
   },
   {
    "label": "6/6",
    "caption": "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power.",
-   "start_frame": 1451,
-   "end_frame": 1460
+   "start_frame": 1444,
+   "end_frame": 1453
   },
   {
    "label": "6/6",
    "caption": "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power.",
-   "start_frame": 1461,
-   "end_frame": 1493
+   "start_frame": 1454,
+   "end_frame": 1486
   },
   {
    "label": "6/6",
    "caption": "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power.",
-   "start_frame": 1494,
-   "end_frame": 1505
+   "start_frame": 1487,
+   "end_frame": 1498
   },
   {
    "label": "6/6",
    "caption": "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power.",
-   "start_frame": 1506,
-   "end_frame": 1516
+   "start_frame": 1499,
+   "end_frame": 1509
   },
   {
    "label": "6/6",
    "caption": "DAL's test then holds the liquid on the powder for a set time and sends it to ICP-MS with the corrosion tubes: dissolved metal per gram, run by run. Tray A goes back up with the vial, to a slot with power.",
-   "start_frame": 1517,
-   "end_frame": 1549
+   "start_frame": 1510,
+   "end_frame": 1542
   },
   {
    "label": "6/6",
    "caption": "Done: 25 mg of atomized powder under 200 µL of seawater in the CubXL on tray A, stored and powered. The arm and the opening are free for the next request.",
-   "start_frame": 1554,
-   "end_frame": 1627
+   "start_frame": 1547,
+   "end_frame": 1620
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/vlm_workflow.mp4",
+  "sha256": "b0c1bb0b383a7b0397d64bc53301e77216b8e64c338d6d59e39a7bc133b98ea2",
+  "bytes": 21786500,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/vlm_workflow.mp4",
+   "revision": "36e032b"
+  },
+  "youtube": "uIw0oG9Yg4w",
+  "round": 21,
+  "run": "M2"
+ }
 }

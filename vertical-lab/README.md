@@ -255,6 +255,217 @@ GIFS_DIR=r21 python3 r16_gifs.py alloy_charge alloy_atomize alloy_print alloy_po
 ffmpeg -y -i out/r21/alloy_atomize.mp4 -vf 'select=eq(n\,3517)' -frames:v 1 out/alloy_atomize_still.png
 ```
 
+## Round 21's merged scene, queue Q2: 21 jobs drawn, audited and kept (2026-12-06)
+
+Sterling on [#538](https://github.com/vertical-cloud-lab/byu-vcl/issues/538) (2026-12-06): "This run renders Q2: 21
+jobs, about 304 min of one slot [...] Change no scene, floor or prop file: if a render shows a problem, note it with the
+frame and leave the fix to the long-form run." This is one of two runs side by side on the merged scene (`a4b8534`,
+the merge run's commit); the other draws Q1. No scene, floor or prop file changed.
+
+- **Drawn:** all 21 of Q2's jobs, with the merge run's command, two heavy jobs at a time, from 08:28 to 10:51 UTC.
+  Then `python3 render_r21.py basecams` joined the base cameras' two halves (46.0 s at 30 fps).
+  - They took 277 min of one slot, 91 % of `render_r21.py`'s estimate of 304.
+  - The set-up, the finale and the base cameras took about their estimates. The turnaround's clips and the 9:22,
+    cabling and upkeep clips came in up to a third under.
+- **Audited:** every clip that steps checked its own frames as it was drawn, by collide.py's strict rules (the arms
+  and the moving parts).
+  - Each count is the merge run's `r21m` count, or the committed one for the eleven clips the merge run didn't
+    audit.
+  - The MiR250 and bay-camera audits (`audit_baycam.py audit_mir.py`, tagged `r21m2`) ran on all 20 clips that step.
+    The finale has no steps.
+  - The counts are in the table below, beside the merge run's.
+- **Kept:** each file is in the Hugging Face dataset `byu-vcl/vertical-lab-renders` (private), under `r21/m2/`.
+  - Its path and sha256 are in its clip's JSON (`out/clean/<clip>.json`'s `kept`) and in this run's manifest,
+    [`out/r21m2.json`](out/r21m2.json). Only the manifest holds the base cameras' join.
+  - Each file is on YouTube unlisted, with subscribers not notified. It is listed in
+    [`out/youtube.json`](out/youtube.json) under `../r21/<clip>`, with `superseded_by` set on the upload it replaces.
+    No earlier upload's privacy was changed.
+  - At 10:55 UTC, all 22 files in the dataset matched their recorded sha256 and size, and all 22 videos were
+    unlisted and processed.
+- **Looked over:** there is a contact sheet per clip, 16 frames each with its frame number, in
+  [`out/r21m2_checks/`](out/r21m2_checks/). Nothing in them calls for a fix.
+
+### Renders (round 21, Q2)
+
+Each clip's own inline audit, in the order the clips finished. The table is `R21_RUN=m2 python3 r21_keep.py table`,
+with the finale's and the join's audit cells filled in by hand.
+
+| Job | Clip | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | In the dataset (`r21/m2/`) | Video |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `svc_services` | `vlm_services` | 37.8 s | 15 fps | 378 | 0 | 2 | `vlm_services.mp4` | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) |
+| `svc_hookups` | `vlm_hookups` | 39.7 s | 15 fps | 537 | 0 | 2 | `vlm_hookups.mp4` | [Mjn2PcUXLKo](https://www.youtube.com/watch?v=Mjn2PcUXLKo) |
+| `setup` | `setup_lab` | 137.7 s | 15 fps | 1565 | 0 | 34 | `setup_lab.mp4` | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) |
+| `workflow` | `vlm_workflow` | 108.1 s | 15 fps | 1418 | 0 | 0 | `vlm_workflow.mp4` | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) |
+| `upkeep` | `upkeep_clip` | 126.2 s | 15 fps | 1513 | 0 | 0 | `upkeep_clip.mp4` | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) |
+| `svc_cabling` | `vlm_cabling` | 35.4 s | 15 fps | 327 | 0 | 0 | `vlm_cabling.mp4` | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) |
+| `basecams_vlm` | `base_cameras_vlm` | 24.8 s | 15 fps | 289 | 0 | 0 | `base_cameras_vlm.mp4` | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) |
+| `svc_baycam` | `bay_camera` | 33.3 s | 15 fps | 358 | 0 | 0 | `bay_camera.mp4` | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) |
+| `atom_cameras` | `atom_cameras` | 105.4 s | 15 fps | 1181 | 0 | 0 | `atom_cameras.mp4` | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) |
+| `atom_vacuum` | `atom_vacuum` | 149.3 s | 15 fps | 1836 | 0 | 0 | `atom_vacuum.mp4` | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) |
+| `atom_plate` | `atom_plate` | 151.9 s | 15 fps | 2146 | 0 | 0 | `atom_plate.mp4` | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) |
+| `atom_crucible_out` | `atom_crucible_out` | 113.1 s | 15 fps | 1520 | 0 | 0 | `atom_crucible_out.mp4` | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) |
+| `finale` | `timelapse` | 87.5 s | 15 fps | no steps | - | - | `timelapse.mp4` | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) |
+| `atom_crucible_in` | `atom_crucible_in` | 147.6 s | 15 fps | 2004 | 0 | 0 | `atom_crucible_in.mp4` | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) |
+| `atom_bn` | `atom_bn` | 154.9 s | 15 fps | 2250 | 0 | 0 | `atom_bn.mp4` | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) |
+| `machining` | `machining_cell` | 155.6 s | 15 fps | 2169 | 0 | 0 | `machining_cell.mp4` | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) |
+| `atom_latch` | `atom_latch` | 93.3 s | 15 fps | 1123 | 0 | 0 | `atom_latch.mp4` | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) |
+| `atom_container` | `atom_container` | 62.3 s | 15 fps | 722 | 0 | 0 | `atom_container.mp4` | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) |
+| `basecams_atom` | `base_cameras_atomizer` | 21.2 s | 15 fps | 240 | 0 | 0 | `base_cameras_atomizer.mp4` | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) |
+| `basecams` | `base_cameras` | 46.0 s | 30 fps | its two halves' | - | - | `base_cameras.mp4` | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) |
+| `scaleup` | `scaleup` | 119.6 s | 15 fps | 1567 | 0 | 153 | `scaleup.mp4` | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) |
+| `icpms` | `icpms` | 115.8 s | 15 fps | 1579 | 0 | 0 | `icpms.mp4` | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) |
+
+### The audits beside the merge run's (round 21, Q2)
+
+This run's counts come from two places:
+- **Frames checked, arm and moving parts** are from each render's own inline audit.
+- **MiR250 and bay cameras** are from a separate pass of `audit_baycam.py audit_mir.py` (`ARM_AUDIT=1`, tagged
+  `r21m2`), at each job's 15 fps. That pass's own arm and moving-part counts equal the inline audit's for all 20 clips.
+
+The last column is the merge run's `r21m` audit at `a4b8534`. Where the merge run has none, it is the committed
+audit, which predates `audit_mir.py` and `audit_baycam.py`.
+
+| Clip (job) | Frames checked | Arm frames | Moving-part frames | MiR250 frames | Bay-camera frames | Nearest a bay camera | The merge run's (`r21m`), or the committed audit's where it has none |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `setup_lab` (`setup`) | 1,565 | 0 | 34 | 0 | 0 | 2,348.1 mm | `r21m`: 1,565, 0, 34, MiR250 0, bay cameras 0, nearest 2,348.1 mm |
+| `vlm_hookups` (`svc_hookups`) | 537 | 0 | 2 | 0 | 0 | no arm move | committed: 537, 0, 2; no MiR250 or bay-camera audit before |
+| `vlm_services` (`svc_services`) | 378 | 0 | 2 | 0 | 0 | no arm move | committed: 378, 0, 2; no MiR250 or bay-camera audit before |
+| `vlm_workflow` (`workflow`) | 1,418 | 0 | 0 | 0 | 0 | 175.3 mm | `r21m`: 1,418, 0, 0, MiR250 0, bay cameras 0, nearest 175.3 mm |
+| `vlm_cabling` (`svc_cabling`) | 327 | 0 | 0 | 0 | 0 | 4,203.7 mm | `r21m`: 327, 0, 0, MiR250 0, bay cameras 0, nearest 4,203.7 mm |
+| `upkeep_clip` (`upkeep`) | 1,513 | 0 | 0 | 0 | 0 | 192.0 mm | `r21m`: 1,513, 0, 0, MiR250 0, bay cameras 0, nearest 192.0 mm |
+| `base_cameras_vlm` (`basecams_vlm`) | 289 | 0 | 0 | 0 | 0 | 168.0 mm | `r21m`: 289, 0, 0, MiR250 0, bay cameras 0, nearest 168.0 mm |
+| `bay_camera` (`svc_baycam`) | 358 | 0 | 0 | 0 | 0 | 226.6 mm | `r21m`: 358, 0, 0, MiR250 0, bay cameras 0, nearest 226.6 mm |
+| `timelapse` (`finale`) | no steps | – | – | – | – | – | none (no steps to audit) |
+| `atom_cameras` (`atom_cameras`) | 1,181 | 0 | 0 | 0 | 0 | 2,554.7 mm | committed: 1,181, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_vacuum` (`atom_vacuum`) | 1,836 | 0 | 0 | 0 | 0 | 3,050.9 mm | committed: 1,836, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_plate` (`atom_plate`) | 2,146 | 0 | 0 | 0 | 0 | 3,050.9 mm | committed: 2,146, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_crucible_out` (`atom_crucible_out`) | 1,520 | 0 | 0 | 0 | 0 | 2,935.9 mm | committed: 1,520, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_crucible_in` (`atom_crucible_in`) | 2,004 | 0 | 0 | 0 | 0 | 3,058.9 mm | committed: 2,004, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_bn` (`atom_bn`) | 2,250 | 0 | 0 | 0 | 0 | 822.8 mm | committed: 2,250, 0, 0; no MiR250 or bay-camera audit before |
+| `machining_cell` (`machining`) | 2,169 | 0 | 0 | 0 | 0 | 176.4 mm | `r21m`: 2,169, 0, 0, MiR250 0, bay cameras 0, nearest 176.4 mm |
+| `atom_latch` (`atom_latch`) | 1,123 | 0 | 0 | 0 | 0 | 3,105.5 mm | committed: 1,123, 0, 0; no MiR250 or bay-camera audit before |
+| `atom_container` (`atom_container`) | 722 | 0 | 0 | 23 | 0 | 2,705.5 mm | committed: 722, 0, 0; no MiR250 or bay-camera audit before |
+| `base_cameras_atomizer` (`basecams_atom`) | 240 | 0 | 0 | 0 | 0 | 3,236.3 mm | committed: 240, 0, 0; no MiR250 or bay-camera audit before |
+| `icpms` (`icpms`) | 1,579 | 0 | 0 | 0 | 0 | 23.7 mm | `r21m`: 1,579, 0, 0, MiR250 0, bay cameras 0, nearest 23.7 mm |
+| `scaleup` (`scaleup`) | 1,567 | 0 | 153 | 0 | 0 | no arm move | `r21m`: 1,567, 0, 153, MiR250 0, bay cameras 0, nearest no arm move |
+
+- **Every count is the merge run's own,** for the nine clips both runs audited. That includes the MiR250 and
+  bay-camera counts and the nearest distance to a bay camera, to the tenth of a millimeter.
+- **For the eleven the merge run didn't audit:**
+  - The arm and moving-part counts are the committed ones.
+  - The first MiR250 and bay-camera audits find nothing, except `atom_container`'s 23 MiR250 frames (next item).
+  - The turnaround's eight clips and the atomizer half of the base cameras stand on `atom_base`'s floor, which has
+    no Shuttle. `audit_baycam.py` adds the two bays' cameras where the lab has them, 0.8 to 3.2 m from these arms.
+    The VLM's hookups and services clips move no arm.
+- **`atom_container`'s 23 MiR250 frames are the designed strip, not a clash.**
+  - The used brush head (`atc head1`) touches the stripper bar across the waste can's mouth in frames 419-442
+    ("the bar holds the head's orange ferrule"), then the can as it falls in, at frame 446.
+  - The bar and the can ride on MiR250 1. `audit_mir.py` counts any contact with a part a unit carries, at any
+    depth, with no allowance for a part made to hold another.
+  - The frames are in `out/collisions/atom_container_r21m2_mir.json`.
+- **The moving-part frames are the kinds already listed, in the same steps:**
+  - **Set-up (34):** machines set down through the utilities (23, frames 411-433), the MiR onto its charger (6,
+    829-834) and tray B's contents (5, 1249-1253).
+  - **Scale-up (153):** the band saw's blade in the brackets (23) and the Meltio's glow and beads (130).
+  - **The hookups and services clips (2 each):** the exhaust dock's seal 6 mm into tray A (frames 428-429 and
+    390-391), as committed.
+- **The upkeep clip's people, table and tray check** (`upkeep_clip_movers_r21m2.json`): 0 of 1,513 frames, as the
+  merge run's.
+
+### What each upload supersedes (round 21, Q2)
+
+From `out/youtube.json`, where each upload's `replaces` names the uploads it supersedes, and those are marked
+`superseded_by`. This is what `python3 render_r21.py supersedes Q2` listed before this run, plus the uploads of the
+base cameras' halves and join, which are new. Every job also replaces its cut in round 19's long-form,
+[IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I).
+
+| Job | Clip | This run's upload (unlisted) | Supersedes on YouTube | Supersedes in the dataset |
+| --- | --- | --- | --- | --- |
+| `setup` | `setup_lab` | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) | none |
+| `svc_hookups` | `vlm_hookups` | [Mjn2PcUXLKo](https://www.youtube.com/watch?v=Mjn2PcUXLKo) | none | none |
+| `svc_services` | `vlm_services` | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) | none |
+| `workflow` | `vlm_workflow` | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) | none |
+| `svc_cabling` | `vlm_cabling` | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) | none |
+| `upkeep` | `upkeep_clip` | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | none | none |
+| `basecams_vlm` | `base_cameras_vlm` | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | none | none |
+| `svc_baycam` | `bay_camera` | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) | none |
+| `finale` | `timelapse` | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | none | none |
+| `atom_cameras` | `atom_cameras` | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | none | none |
+| `atom_vacuum` | `atom_vacuum` | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | none | none |
+| `atom_plate` | `atom_plate` | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | none | none |
+| `atom_crucible_out` | `atom_crucible_out` | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | none | none |
+| `atom_crucible_in` | `atom_crucible_in` | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | none | none |
+| `atom_bn` | `atom_bn` | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | none | none |
+| `machining` | `machining_cell` | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | none | none |
+| `atom_latch` | `atom_latch` | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | none | none |
+| `atom_container` | `atom_container` | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | none | none |
+| `basecams_atom` | `base_cameras_atomizer` | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | none | none |
+| `icpms` | `icpms` | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | `r21/v2/icpms.mp4` |
+| `scaleup` | `scaleup` | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | `r21/v2/scaleup.mp4` |
+| `basecams` | `base_cameras` | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | none | none |
+
+### Notes (round 21, Q2)
+
+- **The set-up's first try** started at 08:27 and exited with rc 1 at 08:31. The runner had no `manifold3d`
+  (`machining_cell._holed` imports it).
+  - It was installed, with `shapely`, `colorspacious` and `simpy`, which the README's `pip` line also lacks.
+  - The set-up was queued again ahead of the rest and drawn whole from 08:38. No other job had reached that import.
+- **The finale's text-free copy is empty by design.**
+  - `timelapse.py` writes each frame only to the captioned encoder: the frame as shown.
+  - So under the job's `VIZ3D_HD_CLEAN=1`, `out/clean/timelapse.mp4` is 261 bytes.
+  - The kept file is the captioned `out/r21/timelapse.mp4`, which is the one the long-form takes.
+- **The GIFs are left as committed.** Each render, and each audit pass, rewrites its clip's GIF in `out/`. V2 and V3
+  didn't commit those either.
+- **The base cameras' six views are this run's** (`out/base_cams/view_{vlm,atomizer}_{L,M,R}.png`):
+  - the VLM half's show v12 on tray B (7 to 12 % of each view's pixels changed);
+  - the atomizer half's show the earplug case's new sign (0.3 to 0.5 %).
+- **Eleven titles are generic.** `youtube_upload.py` has titles for the set-up, the VLM's four clips and the bay
+  camera. For the rest (the turnaround's eight, the base cameras' three files, the upkeep, machining, ICP-MS and
+  scale-up clips, and the finale), `r21_keep.py` uses the file's name, e.g. "Vertical cloud lab: atom bn (3-D
+  animation) (round 21)".
+  - The upload-only token can't rename them. A run of `@claude-youtube` can.
+  - V2's own uploads of the ICP-MS and scale-up clips had titles of their own.
+- **The memory watchdog** (`runner_guard.py watch`) ran from 08:28 until the session's two-hour limit for a
+  background job stopped it, at 10:28.
+  - After that, its rule (stop the youngest big job below 900 MB available) ran in the session's foreground wait
+    loop.
+  - Use peaked at 15.0 GB of 16 (14,996 of 15,983 MB, at 08:44), with the set-up and the 9:22 clip drawn together.
+    The two held 8.0 and 6.6 GB, against the 6.5 GB each declared.
+  - Nothing was stopped, but it was close: 987 MB stayed available, 87 MB above the watchdog's floor. Swap reached
+    2.1 GB at 09:16, with the cabling and the 9:22 clip.
+- **The issue's one-line command** runs `basecams` straight after `queue`. `queue` only starts the jobs, detached, so
+  `basecams` finds no halves and exits, and the `&&` chain stops there. Run the rest once the jobs are done (below).
+- **`out/youtube.json`'s `hf` key was added afterwards.** `r21_keep.py youtube` wrote the dataset path only inside
+  `file`, but `render_r21.py supersedes` reads `hf`, as V2's, V3's and V4's entries have it. Without it, the next
+  run's `supersedes` lists none of this run's dataset files.
+  - This run's 22 entries now have it (`r21/m2/<file>`, checked against `out/r21m2.json`), and `r21_keep.py` writes
+    it from now on.
+  - Q1's run uses the `r21_keep.py` from before, so its entries will need the same.
+
+### Not done (round 21, Q2)
+
+- **The superseded uploads stay up.** The upload-only token can't delete or edit, and no earlier upload's privacy was
+  changed.
+- **The GIFs in `out/` show the scene before the merge** (above).
+- **The eleven generic titles** (above).
+- **`atom_container`'s 23 MiR250 frames:** whether `audit_mir.py` should allow a carried part made to hold another is
+  left to the long-form run.
+
+### Running it (round 21, Q2)
+
+```bash
+# beyond the pip line above: manifold3d shapely colorspacious simpy, and ffmpeg and gifsicle (apt); Python 3.12,
+# VTK 9.6.2, pyvista 0.49.3 here
+cd vertical-lab && mkdir -p /tmp/vlab_slots && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q2
+R21_RUN=m2 python3 r21_keep.py hf setup && R21_RUN=m2 python3 r21_keep.py youtube setup   # each job as it finishes
+python3 render_r21.py basecams                                    # once both halves are drawn
+R21_RUN=m2 python3 r21_keep.py hf base_cameras.mp4 && R21_RUN=m2 python3 r21_keep.py youtube base_cameras.mp4
+R21_RUN=m2 python3 r21_keep.py table                              # the render table above
+R21_RUN=m2 python3 r21_keep.py fetch                              # the files back from the dataset, checked by sha256
+# the MiR250 and bay-camera audits, e.g. the set-up (upkeep_clip.py writes its people check untagged: rename it)
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21m2 VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py setup_lab.py
+```
+
 ## Round 21's merge: V2, V3 and V4 in one scene, checked, and two render queues (2026-12-06)
 
 Sterling on #318 (2026-12-06): "Round 21: merge the three render pull requests into this branch, and set up the

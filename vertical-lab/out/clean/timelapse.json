@@ -67,5 +67,18 @@
     8729.9
    ]
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/timelapse.mp4",
+  "sha256": "bebc457f91266e2558558b7b7018305f195f18716e4fdef9ccff8c79b434fcce",
+  "bytes": 43585002,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/timelapse.mp4",
+   "revision": "3adf03d"
+  },
+  "youtube": "z7xUmHLugHA",
+  "round": 21,
+  "run": "M2"
+ }
 }

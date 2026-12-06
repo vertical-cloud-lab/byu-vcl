@@ -9,7 +9,7 @@
  "substeps": [
   {
    "label": "1/6",
-   "caption": "Every powered tray carries its own UPS, sized for what it must keep alive (tray A: Vertiv Liebert GXT5LI-1500LVRT2UXL), standing at its back right; its front lights green on mains, amber on battery. In its slot, a tray is plugged into the machine through one automatic coupling in the slot's right-hand side wall.",
+   "caption": "Every powered tray carries its own UPS, sized for what it must keep alive (tray A: Vertiv Liebert GXT5LI-1500LVRT2UXLN), standing at its back right; its front lights green on mains, amber on battery. In its slot, a tray is plugged into the machine through one automatic coupling in the slot's right-hand side wall.",
    "start_frame": 0,
    "end_frame": 101
   },
@@ -73,5 +73,18 @@
    "start_frame": 511,
    "end_frame": 594
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/vlm_hookups.mp4",
+  "sha256": "9965df2cef18fb899025e291519eef31693d472f27a445c44cd263bfaef62ddc",
+  "bytes": 11000347,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/vlm_hookups.mp4",
+   "revision": "4708b6b"
+  },
+  "youtube": "Mjn2PcUXLKo",
+  "round": 21,
+  "run": "M2"
+ }
 }

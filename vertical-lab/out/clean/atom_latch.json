@@ -295,5 +295,18 @@
    "start_frame": 1317,
    "end_frame": 1399
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_latch.mp4",
+  "sha256": "abc460aee7fb8e31d8478f873b73b7c50dddd2bd31f910a85ee370173675aa7b",
+  "bytes": 9249916,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_latch.mp4",
+   "revision": "64b1453"
+  },
+  "youtube": "QmXzucWW1hg",
+  "round": 21,
+  "run": "M2"
+ }
 }
