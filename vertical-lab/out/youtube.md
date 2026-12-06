@@ -81,9 +81,20 @@ These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). E
 | `r21/icpms.mp4` | V2 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | unlisted |  | 2026-12-05 23:24 |  | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |
 | `r21/icpms.mp4` | V2 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | unlisted |  | 2026-12-05 23:39 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |
 | `r21/scaleup.mp4` | V2 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | unlisted | 2:00 | 2026-12-06 00:01 |  |  |
-| `r21v4/machining_route.mp4` | V4 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | unlisted | 1:04 | 2026-12-06 00:44 |  |  |
+| `r21v4/machining_route.mp4` | V4 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | unlisted | 1:04 | 2026-12-06 00:44 |  | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |
 | `r21/icpms.mp4` | V2 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | unlisted | 1:56 | 2026-12-06 01:41 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |  |
 | `r21v4/v4_checks.mp4` | V4 | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) | unlisted | 2:16 | 2026-12-06 02:34 |  |  |
+| `r21/safety_batch.mp4` | M1 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | unlisted | 1:52 | 2026-12-06 08:37 |  |  |
+| `r21/alloy_workflow.mp4` | M1 | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) | unlisted | 7:01 | 2026-12-06 09:17 | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) |  |
+| `r21/alloy_charge.mp4` | M1 | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) | unlisted | 5:21 | 2026-12-06 09:28 | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) |  |
+| `r21/alloy_prep.mp4` | M1 | [4HGfKHme_JM](https://www.youtube.com/watch?v=4HGfKHme_JM) | unlisted | 4:42 | 2026-12-06 09:50 |  |  |
+| `r21/alloy_characterize.mp4` | M1 | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) | unlisted | 4:07 | 2026-12-06 10:01 | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) |  |
+| `r21/alloy_print.mp4` | M1 | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) | unlisted | 4:28 | 2026-12-06 10:12 | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) |  |
+| `r21/alloy_powder.mp4` | M1 | [rta-NX0PJ1o](https://www.youtube.com/watch?v=rta-NX0PJ1o) | unlisted | 3:35 | 2026-12-06 10:26 |  |  |
+| `r21/waste_clip.mp4` | M1 | [5l5NTGN4vRI](https://www.youtube.com/watch?v=5l5NTGN4vRI) | unlisted | 1:57 | 2026-12-06 10:35 |  |  |
+| `r21/alloy_atomize.mp4` | M1 | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) | unlisted | 5:05 | 2026-12-06 10:38 | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) |  |
+| `r21/floor_clean_people.mp4` | M1 | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) | unlisted | 0:33 | 2026-12-06 10:41 |  |  |
+| `r21/machining_route.mp4` | M1 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | unlisted | 1:04 | 2026-12-06 10:44 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) |  |
 
 ## Vertical-lab videos that no file on this branch stands behind
 

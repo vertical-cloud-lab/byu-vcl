@@ -1,7 +1,7 @@
 {
  "name": "alloy_workflow",
  "fps": 15,
- "n_frames": 5785,
+ "n_frames": 6322,
  "size": [
   1280,
   720
@@ -305,348 +305,318 @@
    "label": "3/7",
    "caption": "Across the aisle to the FANUC ROBOCUT wire EDM in the south row. The MiR250 turns on the spot, then drives, speeding up and slowing down at its published 0.3 m/s^2, and turns again to dock broadside, its arm towards the machine.",
    "start_frame": 1124,
-   "end_frame": 1340
+   "end_frame": 1156
+  },
+  {
+   "label": "3/7",
+   "caption": "Across the aisle to the FANUC ROBOCUT wire EDM in the south row. The MiR250 turns on the spot, then drives, speeding up and slowing down at its published 0.3 m/s^2, and turns again to dock broadside, its arm towards the machine.",
+   "start_frame": 1157,
+   "end_frame": 1373
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1341,
-   "end_frame": 1369
+   "start_frame": 1374,
+   "end_frame": 1402
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1370,
-   "end_frame": 1394
+   "start_frame": 1403,
+   "end_frame": 1427
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1395,
-   "end_frame": 1409
+   "start_frame": 1428,
+   "end_frame": 1442
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1410,
-   "end_frame": 1418
+   "start_frame": 1443,
+   "end_frame": 1451
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1419,
-   "end_frame": 1433
+   "start_frame": 1452,
+   "end_frame": 1466
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1434,
-   "end_frame": 1467
-  },
-  {
-   "label": "3/7",
-   "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1468,
-   "end_frame": 1489
-  },
-  {
-   "label": "3/7",
-   "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1490,
+   "start_frame": 1467,
    "end_frame": 1500
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
    "start_frame": 1501,
-   "end_frame": 1509
+   "end_frame": 1522
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1510,
-   "end_frame": 1528
+   "start_frame": 1523,
+   "end_frame": 1533
   },
   {
    "label": "3/7",
    "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
-   "start_frame": 1529,
-   "end_frame": 1550
+   "start_frame": 1534,
+   "end_frame": 1542
+  },
+  {
+   "label": "3/7",
+   "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
+   "start_frame": 1543,
+   "end_frame": 1561
+  },
+  {
+   "label": "3/7",
+   "caption": "The tank is drained and its yellow door drops. The arm takes the plate by the lug, from above, turns it on edge and pushes it onto a zero-point receiver on an angle plate, bars to the front.",
+   "start_frame": 1562,
+   "end_frame": 1583
   },
   {
    "label": "3/7",
    "caption": "The catch comb rises on its slide under the bars, its pads 0.5 mm under their feet: it waited 113 mm down in the table's window while the plate went on (our design).",
-   "start_frame": 1551,
-   "end_frame": 1571
+   "start_frame": 1584,
+   "end_frame": 1604
   },
   {
    "label": "3/7",
    "caption": "Door up; the tank fills with deionised water, the dielectric. The plate is cut under water.",
-   "start_frame": 1572,
-   "end_frame": 1593
+   "start_frame": 1605,
+   "end_frame": 1626
   },
   {
    "label": "3/7",
    "caption": "Door up; the tank fills with deionised water, the dielectric. The plate is cut under water.",
-   "start_frame": 1594,
-   "end_frame": 1621
+   "start_frame": 1627,
+   "end_frame": 1654
   },
   {
    "label": "4/7",
    "caption": "The cut, the machine see-through: the brass wire (0.25 mm) runs between its guides 0.15 mm off the plate and sparks its way through the base of each bar, the vertical ones first. A comb waits under the flat bars, each settling 0.5 mm into its own slot as it comes free; a trough under each vertical bar, which stands out level from the plate's face, catches it the same way.",
-   "start_frame": 1622,
-   "end_frame": 1656
+   "start_frame": 1655,
+   "end_frame": 1689
   },
   {
    "label": "4/7",
    "caption": "The cut, the machine see-through: the brass wire (0.25 mm) runs between its guides 0.15 mm off the plate and sparks its way through the base of each bar, the vertical ones first. A comb waits under the flat bars, each settling 0.5 mm into its own slot as it comes free; a trough under each vertical bar, which stands out level from the plate's face, catches it the same way.",
-   "start_frame": 1657,
-   "end_frame": 1707
+   "start_frame": 1690,
+   "end_frame": 1740
   },
   {
    "label": "4/7",
    "caption": "The cut, the machine see-through: the brass wire (0.25 mm) runs between its guides 0.15 mm off the plate and sparks its way through the base of each bar, the vertical ones first. A comb waits under the flat bars, each settling 0.5 mm into its own slot as it comes free; a trough under each vertical bar, which stands out level from the plate's face, catches it the same way.",
-   "start_frame": 1708,
-   "end_frame": 1794
+   "start_frame": 1741,
+   "end_frame": 1827
   },
   {
    "label": "4/7",
    "caption": "Six cuts, 3509 mm^2 in all (each flat bar along its length, about 847 mm^2; each vertical one across its 10 x 6 mm foot): at the 300 mm^2/min GF quotes as the most its CUT AM 500 does, at least 12 minutes. The tank drains and the door drops.",
-   "start_frame": 1795,
-   "end_frame": 1820
+   "start_frame": 1828,
+   "end_frame": 1853
   },
   {
    "label": "4/7",
    "caption": "Six cuts, 3509 mm^2 in all (each flat bar along its length, about 847 mm^2; each vertical one across its 10 x 6 mm foot): at the 300 mm^2/min GF quotes as the most its CUT AM 500 does, at least 12 minutes. The tank drains and the door drops.",
-   "start_frame": 1821,
-   "end_frame": 1843
+   "start_frame": 1854,
+   "end_frame": 1876
   },
   {
    "label": "5/7",
    "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1844,
-   "end_frame": 1868
+   "start_frame": 1877,
+   "end_frame": 1901
   },
   {
    "label": "5/7",
    "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1869,
-   "end_frame": 1878
+   "start_frame": 1902,
+   "end_frame": 1911
   },
   {
    "label": "5/7",
    "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1879,
-   "end_frame": 1885
-  },
-  {
-   "label": "5/7",
-   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1886,
-   "end_frame": 1894
-  },
-  {
-   "label": "5/7",
-   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1895,
-   "end_frame": 1909
-  },
-  {
-   "label": "5/7",
-   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1910,
+   "start_frame": 1912,
    "end_frame": 1918
   },
   {
    "label": "5/7",
    "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
    "start_frame": 1919,
-   "end_frame": 1925
+   "end_frame": 1927
   },
   {
    "label": "5/7",
    "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
-   "start_frame": 1926,
-   "end_frame": 1934
+   "start_frame": 1928,
+   "end_frame": 1942
+  },
+  {
+   "label": "5/7",
+   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
+   "start_frame": 1943,
+   "end_frame": 1951
+  },
+  {
+   "label": "5/7",
+   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
+   "start_frame": 1952,
+   "end_frame": 1958
+  },
+  {
+   "label": "5/7",
+   "caption": "A rinse before the furnace: wire-cut parts come out wet with deionised water. The IPA jar beside the EDM is kept capped; the arm lifts the lid off by its knob onto a rest.",
+   "start_frame": 1959,
+   "end_frame": 1967
   },
   {
    "label": "5/7",
    "caption": "Before the bars, the arm fits fingers made for the specimen, as automated tensile cells do (ZwickRoell's roboTest C has a finger for each specimen thickness): two caps slip over the 2F-85's fingertips, each ending in a blade 8 mm tall, 74 mm further out (our design).",
-   "start_frame": 1935,
-   "end_frame": 1959
+   "start_frame": 1968,
+   "end_frame": 1992
   },
   {
    "label": "5/7",
    "caption": "Before the bars, the arm fits fingers made for the specimen, as automated tensile cells do (ZwickRoell's roboTest C has a finger for each specimen thickness): two caps slip over the 2F-85's fingertips, each ending in a blade 8 mm tall, 74 mm further out (our design).",
-   "start_frame": 1960,
-   "end_frame": 1972
+   "start_frame": 1993,
+   "end_frame": 2005
   },
   {
    "label": "5/7",
    "caption": "Before the bars, the arm fits fingers made for the specimen, as automated tensile cells do (ZwickRoell's roboTest C has a finger for each specimen thickness): two caps slip over the 2F-85's fingertips, each ending in a blade 8 mm tall, 74 mm further out (our design).",
-   "start_frame": 1973,
-   "end_frame": 1983
+   "start_frame": 2006,
+   "end_frame": 2016
   },
   {
    "label": "5/7",
    "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 1984,
-   "end_frame": 1998
+   "start_frame": 2017,
+   "end_frame": 2031
   },
   {
    "label": "5/7",
    "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 1999,
-   "end_frame": 2023
+   "start_frame": 2032,
+   "end_frame": 2056
   },
   {
    "label": "5/7",
    "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 2024,
-   "end_frame": 2034
+   "start_frame": 2057,
+   "end_frame": 2067
   },
   {
    "label": "5/7",
    "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 2035,
-   "end_frame": 2041
+   "start_frame": 2068,
+   "end_frame": 2074
   },
   {
    "label": "5/7",
    "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 2042,
-   "end_frame": 2051
-  },
-  {
-   "label": "5/7",
-   "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
-   "start_frame": 2052,
-   "end_frame": 2062
-  },
-  {
-   "label": "5/7",
-   "caption": "It dips the bar in the IPA up to its upper end and draws it out slowly through the air knife on the jar's rim, which blows it dry.",
-   "start_frame": 2063,
+   "start_frame": 2075,
    "end_frame": 2084
   },
   {
    "label": "5/7",
-   "caption": "It dips the bar in the IPA up to its upper end and draws it out slowly through the air knife on the jar's rim, which blows it dry.",
+   "caption": "An ejector pin in the comb lifts the first bar 65 mm, its foot still in its slot, so the gripper takes its upper end clear of the other three and of the plate's rim.",
    "start_frame": 2085,
-   "end_frame": 2102
+   "end_frame": 2095
   },
   {
    "label": "5/7",
    "caption": "It dips the bar in the IPA up to its upper end and draws it out slowly through the air knife on the jar's rim, which blows it dry.",
-   "start_frame": 2103,
-   "end_frame": 2127
+   "start_frame": 2096,
+   "end_frame": 2117
+  },
+  {
+   "label": "5/7",
+   "caption": "It dips the bar in the IPA up to its upper end and draws it out slowly through the air knife on the jar's rim, which blows it dry.",
+   "start_frame": 2118,
+   "end_frame": 2135
+  },
+  {
+   "label": "5/7",
+   "caption": "It dips the bar in the IPA up to its upper end and draws it out slowly through the air knife on the jar's rim, which blows it dry.",
+   "start_frame": 2136,
+   "end_frame": 2160
   },
   {
    "label": "5/7",
    "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
-   "start_frame": 2128,
-   "end_frame": 2152
+   "start_frame": 2161,
+   "end_frame": 2185
   },
   {
    "label": "5/7",
    "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
-   "start_frame": 2153,
-   "end_frame": 2163
-  },
-  {
-   "label": "5/7",
-   "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
-   "start_frame": 2164,
-   "end_frame": 2169
-  },
-  {
-   "label": "5/7",
-   "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
-   "start_frame": 2170,
-   "end_frame": 2178
-  },
-  {
-   "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
-   "start_frame": 2179,
-   "end_frame": 2183
-  },
-  {
-   "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
-   "start_frame": 2184,
-   "end_frame": 2192
-  },
-  {
-   "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
-   "start_frame": 2193,
+   "start_frame": 2186,
    "end_frame": 2196
   },
   {
    "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
+   "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
    "start_frame": 2197,
-   "end_frame": 2199
+   "end_frame": 2202
+  },
+  {
+   "label": "5/7",
+   "caption": "Into the rack on the MiR's cabinet, standing on end in a slot 25 mm deep: the arm carries every specimen this way, by its upper end, from here to the Instron's grips.",
+   "start_frame": 2203,
+   "end_frame": 2211
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2200,
-   "end_frame": 2203
+   "start_frame": 2212,
+   "end_frame": 2216
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2204,
-   "end_frame": 2207
+   "start_frame": 2217,
+   "end_frame": 2225
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2208,
-   "end_frame": 2215
+   "start_frame": 2226,
+   "end_frame": 2229
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2216,
-   "end_frame": 2221
+   "start_frame": 2230,
+   "end_frame": 2232
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2222,
-   "end_frame": 2230
+   "start_frame": 2233,
+   "end_frame": 2236
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2231,
-   "end_frame": 2239
+   "start_frame": 2237,
+   "end_frame": 2240
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2240,
-   "end_frame": 2243
+   "start_frame": 2241,
+   "end_frame": 2248
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2244,
-   "end_frame": 2246
-  },
-  {
-   "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
-   "start_frame": 2247,
-   "end_frame": 2249
-  },
-  {
-   "label": "5/7",
-   "caption": "The other three the same way (shown faster).",
-   "start_frame": 2250,
+   "start_frame": 2249,
    "end_frame": 2254
   },
   {
@@ -659,72 +629,72 @@
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
    "start_frame": 2264,
-   "end_frame": 2267
+   "end_frame": 2272
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2268,
-   "end_frame": 2270
+   "start_frame": 2273,
+   "end_frame": 2276
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2271,
-   "end_frame": 2274
+   "start_frame": 2277,
+   "end_frame": 2279
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2275,
-   "end_frame": 2278
+   "start_frame": 2280,
+   "end_frame": 2282
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2279,
-   "end_frame": 2286
+   "start_frame": 2283,
+   "end_frame": 2287
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2287,
-   "end_frame": 2292
+   "start_frame": 2288,
+   "end_frame": 2296
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2293,
-   "end_frame": 2301
+   "start_frame": 2297,
+   "end_frame": 2300
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2302,
-   "end_frame": 2310
+   "start_frame": 2301,
+   "end_frame": 2303
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2311,
-   "end_frame": 2314
+   "start_frame": 2304,
+   "end_frame": 2307
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2315,
-   "end_frame": 2317
+   "start_frame": 2308,
+   "end_frame": 2311
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2318,
-   "end_frame": 2320
+   "start_frame": 2312,
+   "end_frame": 2319
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2321,
+   "start_frame": 2320,
    "end_frame": 2325
   },
   {
@@ -737,1285 +707,1592 @@
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
    "start_frame": 2335,
-   "end_frame": 2338
+   "end_frame": 2343
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2339,
-   "end_frame": 2341
+   "start_frame": 2344,
+   "end_frame": 2347
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2342,
-   "end_frame": 2345
+   "start_frame": 2348,
+   "end_frame": 2350
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2346,
-   "end_frame": 2349
+   "start_frame": 2351,
+   "end_frame": 2353
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2350,
-   "end_frame": 2357
+   "start_frame": 2354,
+   "end_frame": 2358
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2358,
-   "end_frame": 2363
+   "start_frame": 2359,
+   "end_frame": 2367
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2364,
-   "end_frame": 2372
+   "start_frame": 2368,
+   "end_frame": 2371
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2373,
-   "end_frame": 2381
+   "start_frame": 2372,
+   "end_frame": 2374
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2382,
-   "end_frame": 2385
+   "start_frame": 2375,
+   "end_frame": 2378
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2386,
-   "end_frame": 2388
+   "start_frame": 2379,
+   "end_frame": 2382
   },
   {
    "label": "5/7",
    "caption": "The other three the same way (shown faster).",
-   "start_frame": 2389,
-   "end_frame": 2391
+   "start_frame": 2383,
+   "end_frame": 2390
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2391,
+   "end_frame": 2396
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2397,
+   "end_frame": 2405
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2406,
+   "end_frame": 2414
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2415,
+   "end_frame": 2418
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2419,
+   "end_frame": 2421
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster).",
+   "start_frame": 2422,
+   "end_frame": 2424
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2392,
-   "end_frame": 2416
+   "start_frame": 2425,
+   "end_frame": 2449
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2417,
-   "end_frame": 2427
+   "start_frame": 2450,
+   "end_frame": 2460
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2428,
-   "end_frame": 2434
+   "start_frame": 2461,
+   "end_frame": 2467
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2435,
-   "end_frame": 2439
+   "start_frame": 2468,
+   "end_frame": 2472
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2440,
-   "end_frame": 2454
+   "start_frame": 2473,
+   "end_frame": 2487
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2455,
-   "end_frame": 2482
+   "start_frame": 2488,
+   "end_frame": 2515
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2483,
-   "end_frame": 2500
+   "start_frame": 2516,
+   "end_frame": 2533
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2501,
-   "end_frame": 2525
+   "start_frame": 2534,
+   "end_frame": 2558
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2526,
-   "end_frame": 2550
+   "start_frame": 2559,
+   "end_frame": 2583
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2551,
-   "end_frame": 2561
+   "start_frame": 2584,
+   "end_frame": 2594
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2562,
-   "end_frame": 2567
+   "start_frame": 2595,
+   "end_frame": 2600
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2568,
-   "end_frame": 2576
+   "start_frame": 2601,
+   "end_frame": 2609
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2577,
-   "end_frame": 2587
+   "start_frame": 2610,
+   "end_frame": 2620
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2588,
-   "end_frame": 2592
+   "start_frame": 2621,
+   "end_frame": 2625
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2593,
-   "end_frame": 2595
+   "start_frame": 2626,
+   "end_frame": 2628
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2596,
-   "end_frame": 2598
+   "start_frame": 2629,
+   "end_frame": 2631
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2599,
-   "end_frame": 2604
+   "start_frame": 2632,
+   "end_frame": 2637
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2605,
-   "end_frame": 2616
+   "start_frame": 2638,
+   "end_frame": 2649
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2617,
-   "end_frame": 2623
+   "start_frame": 2650,
+   "end_frame": 2656
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2624,
-   "end_frame": 2634
+   "start_frame": 2657,
+   "end_frame": 2667
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2635,
-   "end_frame": 2645
+   "start_frame": 2668,
+   "end_frame": 2678
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2646,
-   "end_frame": 2650
+   "start_frame": 2679,
+   "end_frame": 2683
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2651,
-   "end_frame": 2653
+   "start_frame": 2684,
+   "end_frame": 2686
   },
   {
    "label": "5/7",
    "caption": "The two vertical bars lie level in their troughs, standing out of the plate's face. The gripper takes each by its free end, lifts it 2 mm and draws it straight out; turned to hang under the gripper, it is rinsed the same way and stands in the rack's end slots.",
-   "start_frame": 2654,
-   "end_frame": 2657
+   "start_frame": 2687,
+   "end_frame": 2690
   },
   {
    "label": "5/7",
-   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
-   "start_frame": 2658,
-   "end_frame": 2682
+   "caption": "Bars printed at 45 deg go through the same EDM (notes/edm_orientations.md). Another plate with four, each standing out forward and up from its face on thin support walls, goes on the same receiver, and a row of cradles at 45 deg, one under each bar, in place of the comb (the swaps are not shown; the cradles are our design).",
+   "start_frame": 2691,
+   "end_frame": 2735
   },
   {
    "label": "5/7",
-   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
-   "start_frame": 2683,
-   "end_frame": 2695
+   "caption": "Door up; the tank fills.",
+   "start_frame": 2736,
+   "end_frame": 2754
   },
   {
    "label": "5/7",
-   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
-   "start_frame": 2696,
-   "end_frame": 2706
+   "caption": "Door up; the tank fills.",
+   "start_frame": 2755,
+   "end_frame": 2771
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2707,
-   "end_frame": 2728
+   "caption": "One pass of the wire frees all four: each bar's oblique foot (85 mm^2, its 10 x 6 mm end cut at 45 deg) and the roots of its 15 support walls (84 mm^2), 675 mm^2 in all: at GF's 300 mm^2/min, at least 2.3 minutes. Each settles 0.5 mm into its cradle, supports and all.",
+   "start_frame": 2772,
+   "end_frame": 2786
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2729,
-   "end_frame": 2737
+   "caption": "One pass of the wire frees all four: each bar's oblique foot (85 mm^2, its 10 x 6 mm end cut at 45 deg) and the roots of its 15 support walls (84 mm^2), 675 mm^2 in all: at GF's 300 mm^2/min, at least 2.3 minutes. Each settles 0.5 mm into its cradle, supports and all.",
+   "start_frame": 2787,
+   "end_frame": 2867
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2738,
-   "end_frame": 2744
+   "caption": "One pass of the wire frees all four: each bar's oblique foot (85 mm^2, its 10 x 6 mm end cut at 45 deg) and the roots of its 15 support walls (84 mm^2), 675 mm^2 in all: at GF's 300 mm^2/min, at least 2.3 minutes. Each settles 0.5 mm into its cradle, supports and all.",
+   "start_frame": 2868,
+   "end_frame": 2887
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2745,
-   "end_frame": 2753
+   "caption": "One pass of the wire frees all four: each bar's oblique foot (85 mm^2, its 10 x 6 mm end cut at 45 deg) and the roots of its 15 support walls (84 mm^2), 675 mm^2 in all: at GF's 300 mm^2/min, at least 2.3 minutes. Each settles 0.5 mm into its cradle, supports and all.",
+   "start_frame": 2888,
+   "end_frame": 2910
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2754,
-   "end_frame": 2768
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2911,
+   "end_frame": 2938
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2769,
-   "end_frame": 2777
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2939,
+   "end_frame": 2951
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2778,
-   "end_frame": 2784
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2952,
+   "end_frame": 2958
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2785,
-   "end_frame": 2793
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2959,
+   "end_frame": 2963
   },
   {
    "label": "5/7",
-   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
-   "start_frame": 2794,
-   "end_frame": 2815
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2964,
+   "end_frame": 2978
   },
   {
-   "label": "6/7",
-   "caption": "To Shuttle 1, where tray F holds the furnace. The long drives are shown at 4x; the MiR turns in the gap between the two Shuttles and backs in, 350 mm further out than the dock, to leave room for the tongs.",
-   "start_frame": 2816,
-   "end_frame": 2921
+   "label": "5/7",
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 2979,
+   "end_frame": 3012
   },
   {
-   "label": "6/7",
-   "caption": "To Shuttle 1, where tray F holds the furnace. The long drives are shown at 4x; the MiR turns in the gap between the two Shuttles and backs in, 350 mm further out than the dock, to leave room for the tongs.",
-   "start_frame": 2922,
-   "end_frame": 2996
+   "label": "5/7",
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 3013,
+   "end_frame": 3025
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 2997,
-   "end_frame": 3009
+   "label": "5/7",
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 3026,
+   "end_frame": 3031
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 3010,
-   "end_frame": 3029
+   "label": "5/7",
+   "caption": "The arm takes each bar by its upper end, 13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same cradles, with a stop at each one's foot (our design).",
+   "start_frame": 3032,
+   "end_frame": 3041
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 3030,
-   "end_frame": 3042
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3042,
+   "end_frame": 3051
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 3043,
-   "end_frame": 3048
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3052,
+   "end_frame": 3056
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 3049,
-   "end_frame": 3066
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3057,
+   "end_frame": 3059
   },
   {
-   "label": "6/7",
-   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
-   "start_frame": 3067,
-   "end_frame": 3072
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3060,
+   "end_frame": 3061
   },
   {
-   "label": "6/7",
-   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
-   "start_frame": 3076,
-   "end_frame": 3100
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3062,
+   "end_frame": 3067
   },
   {
-   "label": "6/7",
-   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
-   "start_frame": 3101,
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3068,
+   "end_frame": 3080
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3081,
+   "end_frame": 3085
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3086,
+   "end_frame": 3088
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3089,
+   "end_frame": 3092
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3093,
+   "end_frame": 3102
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3103,
+   "end_frame": 3107
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3108,
    "end_frame": 3110
   },
   {
-   "label": "6/7",
-   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
    "start_frame": 3111,
-   "end_frame": 3117
+   "end_frame": 3112
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3113,
+   "end_frame": 3118
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3119,
+   "end_frame": 3131
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3132,
+   "end_frame": 3136
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3137,
+   "end_frame": 3139
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3140,
+   "end_frame": 3143
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3144,
+   "end_frame": 3153
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3154,
+   "end_frame": 3158
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3159,
+   "end_frame": 3161
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3162,
+   "end_frame": 3163
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3164,
+   "end_frame": 3169
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3170,
+   "end_frame": 3182
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3183,
+   "end_frame": 3187
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3188,
+   "end_frame": 3190
+  },
+  {
+   "label": "5/7",
+   "caption": "The other three the same way (shown faster). Their supports come off before the bars are rinsed, heat treated and tested (not shown).",
+   "start_frame": 3191,
+   "end_frame": 3194
+  },
+  {
+   "label": "5/7",
+   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
+   "start_frame": 3195,
+   "end_frame": 3219
+  },
+  {
+   "label": "5/7",
+   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
+   "start_frame": 3220,
+   "end_frame": 3232
+  },
+  {
+   "label": "5/7",
+   "caption": "The specimen fingers go back in their stand on the MiR until the Instron: the tongs and the jar's lid want the 2F-85's own fingertips.",
+   "start_frame": 3233,
+   "end_frame": 3243
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3244,
+   "end_frame": 3265
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3266,
+   "end_frame": 3274
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3275,
+   "end_frame": 3281
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3282,
+   "end_frame": 3290
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3291,
+   "end_frame": 3305
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3306,
+   "end_frame": 3314
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3315,
+   "end_frame": 3321
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3322,
+   "end_frame": 3330
+  },
+  {
+   "label": "5/7",
+   "caption": "The lid goes back on the jar, and the EDM's door comes up with the plate still in it, for the bin.",
+   "start_frame": 3331,
+   "end_frame": 3352
+  },
+  {
+   "label": "6/7",
+   "caption": "To Shuttle 1, where tray F holds the furnace. The long drives are shown at 4x; the MiR turns in the gap between the two Shuttles and backs in, 350 mm further out than the dock, to leave room for the tongs.",
+   "start_frame": 3353,
+   "end_frame": 3458
+  },
+  {
+   "label": "6/7",
+   "caption": "To Shuttle 1, where tray F holds the furnace. The long drives are shown at 4x; the MiR turns in the gap between the two Shuttles and backs in, 350 mm further out than the dock, to leave room for the tongs.",
+   "start_frame": 3459,
+   "end_frame": 3533
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3534,
+   "end_frame": 3546
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3547,
+   "end_frame": 3566
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3567,
+   "end_frame": 3579
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3580,
+   "end_frame": 3585
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3586,
+   "end_frame": 3603
+  },
+  {
+   "label": "6/7",
+   "caption": "Tray F comes to the opening: the furnace, the quench tank with its lift basket, the PX500 and the mounting press.",
+   "start_frame": 3604,
+   "end_frame": 3609
   },
   {
    "label": "6/7",
    "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
-   "start_frame": 3118,
-   "end_frame": 3127
+   "start_frame": 3613,
+   "end_frame": 3637
   },
   {
    "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3128,
-   "end_frame": 3155
+   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
+   "start_frame": 3638,
+   "end_frame": 3647
   },
   {
    "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3156,
-   "end_frame": 3164
+   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
+   "start_frame": 3648,
+   "end_frame": 3654
   },
   {
    "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3165,
-   "end_frame": 3174
-  },
-  {
-   "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3175,
-   "end_frame": 3184
-  },
-  {
-   "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3185,
-   "end_frame": 3209
-  },
-  {
-   "label": "6/7",
-   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
-   "start_frame": 3210,
-   "end_frame": 3234
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3235,
-   "end_frame": 3247
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3248,
-   "end_frame": 3269
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3270,
-   "end_frame": 3276
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3277,
-   "end_frame": 3286
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3287,
-   "end_frame": 3299
-  },
-  {
-   "label": "6/7",
-   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
-   "start_frame": 3300,
-   "end_frame": 3312
-  },
-  {
-   "label": "6/7",
-   "caption": "Door shut. The T6: solution treatment at 530 C (shown here 1 h, an assumption; DAL's schedule is still to be set), then a water quench, then ageing at 160 C.",
-   "start_frame": 3313,
-   "end_frame": 3334
-  },
-  {
-   "label": "6/7",
-   "caption": "Door shut. The T6: solution treatment at 530 C (shown here 1 h, an assumption; DAL's schedule is still to be set), then a water quench, then ageing at 160 C.",
-   "start_frame": 3335,
-   "end_frame": 3398
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3399,
-   "end_frame": 3420
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3421,
-   "end_frame": 3431
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3432,
-   "end_frame": 3440
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3441,
-   "end_frame": 3449
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3450,
-   "end_frame": 3454
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3455,
-   "end_frame": 3469
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3470,
-   "end_frame": 3480
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3481,
-   "end_frame": 3499
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3500,
-   "end_frame": 3521
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3522,
-   "end_frame": 3534
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3535,
-   "end_frame": 3541
-  },
-  {
-   "label": "6/7",
-   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
-   "start_frame": 3542,
-   "end_frame": 3550
-  },
-  {
-   "label": "6/7",
-   "caption": "The basket drops the rack into the water about 7 s after the door opened (an aluminium alloy wants its quench within seconds; the figure here is ours, to check), then lifts it out.",
-   "start_frame": 3551,
-   "end_frame": 3574
-  },
-  {
-   "label": "6/7",
-   "caption": "The basket drops the rack into the water about 7 s after the door opened (an aluminium alloy wants its quench within seconds; the figure here is ours, to check), then lifts it out.",
-   "start_frame": 3575,
-   "end_frame": 3592
-  },
-  {
-   "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3593,
-   "end_frame": 3601
-  },
-  {
-   "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3602,
-   "end_frame": 3610
-  },
-  {
-   "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3611,
-   "end_frame": 3623
-  },
-  {
-   "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3624,
-   "end_frame": 3645
-  },
-  {
-   "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3646,
+   "caption": "The rack is handled with tongs that ride on the MiR: 300 mm of steel between the gripper and the jaws, so the gripper stays out of the furnace's mouth at 530 C. Squeezing the handle closes the jaws on the rack's fin (our design).",
+   "start_frame": 3655,
    "end_frame": 3664
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
    "start_frame": 3665,
-   "end_frame": 3677
+   "end_frame": 3692
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3678,
-   "end_frame": 3693
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
+   "start_frame": 3693,
+   "end_frame": 3701
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3694,
-   "end_frame": 3698
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
+   "start_frame": 3702,
+   "end_frame": 3711
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3699,
-   "end_frame": 3707
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
+   "start_frame": 3712,
+   "end_frame": 3721
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3708,
-   "end_frame": 3720
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
+   "start_frame": 3722,
+   "end_frame": 3746
   },
   {
    "label": "6/7",
-   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
-   "start_frame": 3721,
-   "end_frame": 3733
+   "caption": "The jaws take the rack's fin on the MiR. The furnace door opens (an actuator, assumed: the NAT 15/65's door is opened by hand) while the rack waits to its left, out of the door's swing.",
+   "start_frame": 3747,
+   "end_frame": 3771
   },
   {
    "label": "6/7",
-   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
-   "start_frame": 3734,
-   "end_frame": 3752
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3772,
+   "end_frame": 3784
   },
   {
    "label": "6/7",
-   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
-   "start_frame": 3753,
-   "end_frame": 3815
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3785,
+   "end_frame": 3806
   },
   {
    "label": "6/7",
-   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
-   "start_frame": 3816,
-   "end_frame": 3848
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3807,
+   "end_frame": 3813
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3849,
-   "end_frame": 3870
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3814,
+   "end_frame": 3823
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3871,
-   "end_frame": 3883
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3824,
+   "end_frame": 3836
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3884,
-   "end_frame": 3893
+   "caption": "The rack slides in, its fin 70 mm past the door's insulating plug.",
+   "start_frame": 3837,
+   "end_frame": 3849
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3894,
-   "end_frame": 3903
+   "caption": "Door shut. The T6: solution treatment at 530 C (shown here 1 h, an assumption; DAL's schedule is still to be set), then a water quench, then ageing at 160 C.",
+   "start_frame": 3850,
+   "end_frame": 3871
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3904,
-   "end_frame": 3908
+   "caption": "Door shut. The T6: solution treatment at 530 C (shown here 1 h, an assumption; DAL's schedule is still to be set), then a water quench, then ageing at 160 C.",
+   "start_frame": 3872,
+   "end_frame": 3935
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3909,
-   "end_frame": 3924
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 3936,
+   "end_frame": 3957
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3925,
-   "end_frame": 3937
-  },
-  {
-   "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3938,
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 3958,
    "end_frame": 3968
   },
   {
    "label": "6/7",
-   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
    "start_frame": 3969,
-   "end_frame": 3978
+   "end_frame": 3977
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 3978,
+   "end_frame": 3986
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 3987,
+   "end_frame": 3991
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 3992,
+   "end_frame": 4006
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4007,
+   "end_frame": 4017
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4018,
+   "end_frame": 4036
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4037,
+   "end_frame": 4058
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4059,
+   "end_frame": 4071
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4072,
+   "end_frame": 4078
+  },
+  {
+   "label": "6/7",
+   "caption": "The quench: door open, the tongs draw the rack out to the left, the door shuts, and the rack crosses in front of it to the lift basket over the water.",
+   "start_frame": 4079,
+   "end_frame": 4087
+  },
+  {
+   "label": "6/7",
+   "caption": "The basket drops the rack into the water about 7 s after the door opened (an aluminium alloy wants its quench within seconds; the figure here is ours, to check), then lifts it out.",
+   "start_frame": 4088,
+   "end_frame": 4111
+  },
+  {
+   "label": "6/7",
+   "caption": "The basket drops the rack into the water about 7 s after the door opened (an aluminium alloy wants its quench within seconds; the figure here is ours, to check), then lifts it out.",
+   "start_frame": 4112,
+   "end_frame": 4129
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4130,
+   "end_frame": 4138
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4139,
+   "end_frame": 4147
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4148,
+   "end_frame": 4160
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4161,
+   "end_frame": 4182
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4183,
+   "end_frame": 4201
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4202,
+   "end_frame": 4214
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4215,
+   "end_frame": 4230
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4231,
+   "end_frame": 4235
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4236,
+   "end_frame": 4244
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4245,
+   "end_frame": 4257
+  },
+  {
+   "label": "6/7",
+   "caption": "Back into the furnace, now at 160 C, for the ageing: by the left again, as the door opens.",
+   "start_frame": 4258,
+   "end_frame": 4270
+  },
+  {
+   "label": "6/7",
+   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
+   "start_frame": 4271,
+   "end_frame": 4289
+  },
+  {
+   "label": "6/7",
+   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
+   "start_frame": 4290,
+   "end_frame": 4352
+  },
+  {
+   "label": "6/7",
+   "caption": "Ageing at 160 C, then the furnace cools with its door shut.",
+   "start_frame": 4353,
+   "end_frame": 4385
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3979,
-   "end_frame": 3988
+   "start_frame": 4386,
+   "end_frame": 4407
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3989,
-   "end_frame": 3997
+   "start_frame": 4408,
+   "end_frame": 4420
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 3998,
-   "end_frame": 4022
+   "start_frame": 4421,
+   "end_frame": 4430
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 4023,
-   "end_frame": 4032
+   "start_frame": 4431,
+   "end_frame": 4440
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 4033,
-   "end_frame": 4039
+   "start_frame": 4441,
+   "end_frame": 4445
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 4040,
-   "end_frame": 4048
+   "start_frame": 4446,
+   "end_frame": 4461
   },
   {
    "label": "6/7",
    "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
-   "start_frame": 4049,
-   "end_frame": 4067
+   "start_frame": 4462,
+   "end_frame": 4474
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4475,
+   "end_frame": 4505
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4506,
+   "end_frame": 4515
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4516,
+   "end_frame": 4525
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4526,
+   "end_frame": 4534
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4535,
+   "end_frame": 4559
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4560,
+   "end_frame": 4569
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4570,
+   "end_frame": 4576
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4577,
+   "end_frame": 4585
+  },
+  {
+   "label": "6/7",
+   "caption": "Cool: the rack comes out and goes back in its pocket on the MiR, and the tongs on their rest.",
+   "start_frame": 4586,
+   "end_frame": 4604
   },
   {
    "label": "6/7",
    "caption": "Tray F goes back to its slot.",
-   "start_frame": 4068,
-   "end_frame": 4073
+   "start_frame": 4605,
+   "end_frame": 4610
   },
   {
    "label": "6/7",
    "caption": "Tray F goes back to its slot.",
-   "start_frame": 4074,
-   "end_frame": 4091
+   "start_frame": 4611,
+   "end_frame": 4628
   },
   {
    "label": "6/7",
    "caption": "Tray F goes back to its slot.",
-   "start_frame": 4092,
-   "end_frame": 4099
+   "start_frame": 4629,
+   "end_frame": 4636
   },
   {
    "label": "6/7",
    "caption": "Tray F goes back to its slot.",
-   "start_frame": 4100,
-   "end_frame": 4112
+   "start_frame": 4637,
+   "end_frame": 4649
   },
   {
    "label": "6/7",
    "caption": "Tray F goes back to its slot.",
-   "start_frame": 4113,
-   "end_frame": 4130
+   "start_frame": 4650,
+   "end_frame": 4667
   },
   {
    "label": "7/7",
    "caption": "West along the aisle to the Instron 68FM-100 (shown at 4x). Its 3119-608 chamber stays round the load string for both tests; the room-temperature one runs with it cold.",
-   "start_frame": 4133,
-   "end_frame": 4262
+   "start_frame": 4670,
+   "end_frame": 4799
   },
   {
    "label": "7/7",
    "caption": "The specimen fingers go back on for the two tensile tests: each half has 20 mm free between its broken end and its grip, where the 2F-85's own 27 mm fingertips don't fit.",
-   "start_frame": 4263,
-   "end_frame": 4287
+   "start_frame": 4800,
+   "end_frame": 4824
   },
   {
    "label": "7/7",
    "caption": "The specimen fingers go back on for the two tensile tests: each half has 20 mm free between its broken end and its grip, where the 2F-85's own 27 mm fingertips don't fit.",
-   "start_frame": 4288,
-   "end_frame": 4300
+   "start_frame": 4825,
+   "end_frame": 4837
   },
   {
    "label": "7/7",
    "caption": "The specimen fingers go back on for the two tensile tests: each half has 20 mm free between its broken end and its grip, where the 2F-85's own 27 mm fingertips don't fit.",
-   "start_frame": 4301,
-   "end_frame": 4311
+   "start_frame": 4838,
+   "end_frame": 4848
   },
   {
    "label": "7/7",
    "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
-   "start_frame": 4312,
-   "end_frame": 4336
-  },
-  {
-   "label": "7/7",
-   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
-   "start_frame": 4337,
-   "end_frame": 4346
-  },
-  {
-   "label": "7/7",
-   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
-   "start_frame": 4347,
-   "end_frame": 4353
-  },
-  {
-   "label": "7/7",
-   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
-   "start_frame": 4354,
-   "end_frame": 4364
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4365,
-   "end_frame": 4392
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4393,
-   "end_frame": 4408
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4409,
-   "end_frame": 4421
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4422,
-   "end_frame": 4428
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4429,
-   "end_frame": 4435
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4436,
-   "end_frame": 4451
-  },
-  {
-   "label": "7/7",
-   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
-   "start_frame": 4452,
-   "end_frame": 4473
-  },
-  {
-   "label": "7/7",
-   "caption": "The door shuts and the crosshead brings the upper grip down until it takes the specimen's upper end; the AVE 2 reads the strain through the door's heated window, so nothing is clipped on by hand.",
-   "start_frame": 4474,
-   "end_frame": 4489
-  },
-  {
-   "label": "7/7",
-   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
-   "start_frame": 4490,
-   "end_frame": 4505
-  },
-  {
-   "label": "7/7",
-   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
-   "start_frame": 4506,
-   "end_frame": 4537
-  },
-  {
-   "label": "7/7",
-   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
-   "start_frame": 4538,
-   "end_frame": 4545
-  },
-  {
-   "label": "7/7",
-   "caption": "The pull: the crosshead rises at a constant rate and the load cell reads the force. The curve is illustrative, not a measurement (AddUp AlSi10Mg data sheet, as built, XY, ASTM E8).",
-   "start_frame": 4546,
-   "end_frame": 4653
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
-   "start_frame": 4654,
-   "end_frame": 4689
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
-   "start_frame": 4690,
-   "end_frame": 4702
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
-   "start_frame": 4703,
-   "end_frame": 4718
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4719,
-   "end_frame": 4740
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4741,
-   "end_frame": 4751
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4752,
-   "end_frame": 4758
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4759,
-   "end_frame": 4763
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4764,
-   "end_frame": 4773
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4774,
-   "end_frame": 4788
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4789,
-   "end_frame": 4816
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4817,
-   "end_frame": 4826
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4827,
-   "end_frame": 4831
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4832,
-   "end_frame": 4840
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4841,
-   "end_frame": 4862
-  },
-  {
-   "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4863,
+   "start_frame": 4849,
    "end_frame": 4873
   },
   {
    "label": "7/7",
-   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
    "start_frame": 4874,
-   "end_frame": 4880
+   "end_frame": 4883
+  },
+  {
+   "label": "7/7",
+   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
+   "start_frame": 4884,
+   "end_frame": 4890
+  },
+  {
+   "label": "7/7",
+   "caption": "As in Instron's AT6 cells: the arm takes a specimen from the rack by its upper end, now with the specimen fingers. The chamber's door opens (an actuator, assumed).",
+   "start_frame": 4891,
+   "end_frame": 4901
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4902,
+   "end_frame": 4929
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4930,
+   "end_frame": 4945
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4946,
+   "end_frame": 4958
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4959,
+   "end_frame": 4965
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4966,
+   "end_frame": 4972
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4973,
+   "end_frame": 4988
+  },
+  {
+   "label": "7/7",
+   "caption": "Straight down between the lower wedge grip's open jaws, which close on its foot: the blades hold it 53 mm over the grip, and the 2F-85 itself stays in front of the grips.",
+   "start_frame": 4989,
+   "end_frame": 5010
+  },
+  {
+   "label": "7/7",
+   "caption": "The door shuts and the crosshead brings the upper grip down until it takes the specimen's upper end; the AVE 2 reads the strain through the door's heated window, so nothing is clipped on by hand.",
+   "start_frame": 5011,
+   "end_frame": 5026
+  },
+  {
+   "label": "7/7",
+   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
+   "start_frame": 5027,
+   "end_frame": 5042
+  },
+  {
+   "label": "7/7",
+   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
+   "start_frame": 5043,
+   "end_frame": 5074
+  },
+  {
+   "label": "7/7",
+   "caption": "Drawn as a cutaway from here: the chamber's front half and its door, with the heated window the AVE 2 reads through, are left out, so the specimen, the wedge grips and the pull rods show. The crosshead brings the upper grip down until it takes the specimen's upper end.",
+   "start_frame": 5075,
+   "end_frame": 5082
+  },
+  {
+   "label": "7/7",
+   "caption": "The pull: the crosshead rises at a constant rate and the load cell reads the force. The curve is illustrative, not a measurement (AddUp AlSi10Mg data sheet, as built, XY, ASTM E8).",
+   "start_frame": 5083,
+   "end_frame": 5190
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
+   "start_frame": 5191,
+   "end_frame": 5226
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
+   "start_frame": 5227,
+   "end_frame": 5239
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The crosshead backs off 60 mm, so that each half can come out of its grip without meeting the other.",
+   "start_frame": 5240,
+   "end_frame": 5255
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4881,
-   "end_frame": 4885
+   "start_frame": 5256,
+   "end_frame": 5277
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4886,
-   "end_frame": 4895
+   "start_frame": 5278,
+   "end_frame": 5288
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4896,
-   "end_frame": 4910
+   "start_frame": 5289,
+   "end_frame": 5295
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4911,
-   "end_frame": 4938
+   "start_frame": 5296,
+   "end_frame": 5300
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4939,
-   "end_frame": 4948
+   "start_frame": 5301,
+   "end_frame": 5310
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4949,
-   "end_frame": 4953
+   "start_frame": 5311,
+   "end_frame": 5325
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4954,
-   "end_frame": 4962
+   "start_frame": 5326,
+   "end_frame": 5353
   },
   {
    "label": "7/7",
    "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
-   "start_frame": 4963,
-   "end_frame": 4981
+   "start_frame": 5354,
+   "end_frame": 5363
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5364,
+   "end_frame": 5368
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5369,
+   "end_frame": 5377
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5378,
+   "end_frame": 5399
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5400,
+   "end_frame": 5410
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5411,
+   "end_frame": 5417
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5418,
+   "end_frame": 5422
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5423,
+   "end_frame": 5432
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5433,
+   "end_frame": 5447
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5448,
+   "end_frame": 5475
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5476,
+   "end_frame": 5485
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5486,
+   "end_frame": 5490
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5491,
+   "end_frame": 5499
+  },
+  {
+   "label": "7/7",
+   "caption": "Each half as its grip lets go: the lower one lifted out of its jaws, the upper one lowered out of its own. The blades take each 10 mm from its broken end, 6 mm clear of the grip; the room-temperature halves lie in a cradle on the MiR, their fracture surfaces touching nothing, for fractography in chapter 7.",
+   "start_frame": 5500,
+   "end_frame": 5518
   },
   {
    "label": "7/7",
    "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
-   "start_frame": 4982,
-   "end_frame": 4997
+   "start_frame": 5519,
+   "end_frame": 5534
   },
   {
    "label": "7/7",
    "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
-   "start_frame": 4998,
-   "end_frame": 5017
+   "start_frame": 5535,
+   "end_frame": 5554
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5018,
-   "end_frame": 5032
+   "start_frame": 5555,
+   "end_frame": 5569
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5033,
-   "end_frame": 5038
+   "start_frame": 5570,
+   "end_frame": 5575
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5039,
-   "end_frame": 5045
+   "start_frame": 5576,
+   "end_frame": 5582
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5046,
-   "end_frame": 5052
+   "start_frame": 5583,
+   "end_frame": 5589
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5053,
-   "end_frame": 5069
+   "start_frame": 5590,
+   "end_frame": 5606
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5070,
-   "end_frame": 5079
+   "start_frame": 5607,
+   "end_frame": 5616
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5080,
-   "end_frame": 5087
+   "start_frame": 5617,
+   "end_frame": 5624
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5088,
-   "end_frame": 5092
+   "start_frame": 5625,
+   "end_frame": 5629
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5093,
-   "end_frame": 5099
+   "start_frame": 5630,
+   "end_frame": 5636
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5100,
-   "end_frame": 5109
+   "start_frame": 5637,
+   "end_frame": 5646
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5110,
-   "end_frame": 5123
+   "start_frame": 5647,
+   "end_frame": 5660
   },
   {
    "label": "7/7",
    "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5124,
-   "end_frame": 5133
-  },
-  {
-   "label": "7/7",
-   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5134,
-   "end_frame": 5143
-  },
-  {
-   "label": "7/7",
-   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5144,
-   "end_frame": 5163
-  },
-  {
-   "label": "7/7",
-   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5164,
-   "end_frame": 5169
-  },
-  {
-   "label": "7/7",
-   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5170,
-   "end_frame": 5216
-  },
-  {
-   "label": "7/7",
-   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
-   "start_frame": 5217,
-   "end_frame": 5243
-  },
-  {
-   "label": "7/7",
-   "caption": "The pull: the crosshead rises at a constant rate and the load cell reads the force. The curve is illustrative, not a measurement (assumed).",
-   "start_frame": 5244,
-   "end_frame": 5309
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
-   "start_frame": 5310,
-   "end_frame": 5345
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
-   "start_frame": 5346,
-   "end_frame": 5358
-  },
-  {
-   "label": "7/7",
-   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
-   "start_frame": 5359,
-   "end_frame": 5374
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5375,
-   "end_frame": 5396
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5397,
-   "end_frame": 5407
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5408,
-   "end_frame": 5414
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5415,
-   "end_frame": 5419
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5420,
-   "end_frame": 5429
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5430,
-   "end_frame": 5444
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5445,
-   "end_frame": 5466
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5467,
-   "end_frame": 5471
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5472,
-   "end_frame": 5482
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5483,
-   "end_frame": 5504
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5505,
-   "end_frame": 5515
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5516,
-   "end_frame": 5522
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5523,
-   "end_frame": 5527
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5528,
-   "end_frame": 5537
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5538,
-   "end_frame": 5552
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5553,
-   "end_frame": 5574
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5575,
-   "end_frame": 5579
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5580,
-   "end_frame": 5590
-  },
-  {
-   "label": "7/7",
-   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
-   "start_frame": 5591,
-   "end_frame": 5609
-  },
-  {
-   "label": "7/7",
-   "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
-   "start_frame": 5610,
-   "end_frame": 5625
-  },
-  {
-   "label": "7/7",
-   "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
-   "start_frame": 5626,
-   "end_frame": 5645
-  },
-  {
-   "label": "7/7",
-   "caption": "The specimen fingers go back in their stand on the MiR.",
-   "start_frame": 5646,
+   "start_frame": 5661,
    "end_frame": 5670
   },
   {
    "label": "7/7",
-   "caption": "The specimen fingers go back in their stand on the MiR.",
+   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
    "start_frame": 5671,
-   "end_frame": 5683
+   "end_frame": 5680
+  },
+  {
+   "label": "7/7",
+   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
+   "start_frame": 5681,
+   "end_frame": 5700
+  },
+  {
+   "label": "7/7",
+   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
+   "start_frame": 5701,
+   "end_frame": 5706
+  },
+  {
+   "label": "7/7",
+   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
+   "start_frame": 5707,
+   "end_frame": 5753
+  },
+  {
+   "label": "7/7",
+   "caption": "The second specimen goes in the same way, cold, and the door shuts. The chamber heats the grips and the specimen to 200 C and holds it there so the temperature evens out.",
+   "start_frame": 5754,
+   "end_frame": 5780
+  },
+  {
+   "label": "7/7",
+   "caption": "The pull: the crosshead rises at a constant rate and the load cell reads the force. The curve is illustrative, not a measurement (assumed).",
+   "start_frame": 5781,
+   "end_frame": 5846
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
+   "start_frame": 5847,
+   "end_frame": 5882
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
+   "start_frame": 5883,
+   "end_frame": 5895
+  },
+  {
+   "label": "7/7",
+   "caption": "Broken. The chamber cools before the door opens: the gripper isn't made for hot work.",
+   "start_frame": 5896,
+   "end_frame": 5911
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5912,
+   "end_frame": 5933
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5934,
+   "end_frame": 5944
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5945,
+   "end_frame": 5951
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5952,
+   "end_frame": 5956
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5957,
+   "end_frame": 5966
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5967,
+   "end_frame": 5981
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 5982,
+   "end_frame": 6003
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6004,
+   "end_frame": 6008
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6009,
+   "end_frame": 6019
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6020,
+   "end_frame": 6041
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6042,
+   "end_frame": 6052
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6053,
+   "end_frame": 6059
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6060,
+   "end_frame": 6064
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6065,
+   "end_frame": 6074
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6075,
+   "end_frame": 6089
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6090,
+   "end_frame": 6111
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6112,
+   "end_frame": 6116
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6117,
+   "end_frame": 6127
+  },
+  {
+   "label": "7/7",
+   "caption": "The hot test's halves go down the scrap chute right of the grips, as the AT6 drops them.",
+   "start_frame": 6128,
+   "end_frame": 6146
+  },
+  {
+   "label": "7/7",
+   "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
+   "start_frame": 6147,
+   "end_frame": 6162
+  },
+  {
+   "label": "7/7",
+   "caption": "The door shuts and the crosshead goes back up, so the next specimen goes in under an open grip.",
+   "start_frame": 6163,
+   "end_frame": 6182
   },
   {
    "label": "7/7",
    "caption": "The specimen fingers go back in their stand on the MiR.",
-   "start_frame": 5684,
-   "end_frame": 5694
+   "start_frame": 6183,
+   "end_frame": 6207
   },
   {
    "label": "7/7",
-   "caption": "Done: printed flat and vertical, depowdered, cut, rinsed, heat treated and pulled at two temperatures, every arm move collision-checked. The comb, the troughs, the clamps, the jar's lid, the rack, the tongs, the quench basket and the specimen fingers are our designs.",
-   "start_frame": 5695,
-   "end_frame": 5784
+   "caption": "The specimen fingers go back in their stand on the MiR.",
+   "start_frame": 6208,
+   "end_frame": 6220
+  },
+  {
+   "label": "7/7",
+   "caption": "The specimen fingers go back in their stand on the MiR.",
+   "start_frame": 6221,
+   "end_frame": 6231
+  },
+  {
+   "label": "7/7",
+   "caption": "Done: printed flat and vertical, depowdered, cut, rinsed, heat treated and pulled at two temperatures, and bars printed at 45 deg cut onto their stand, every arm move collision-checked. The comb, the troughs, the 45 deg cradles and their stand, the clamps, the jar's lid, the rack, the tongs, the quench basket and the specimen fingers are our designs.",
+   "start_frame": 6232,
+   "end_frame": 6321
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/alloy_workflow.mp4",
+  "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+  "bytes": 62494485,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/alloy_workflow.mp4",
+   "revision": "581d886"
+  },
+  "youtube": "dE0QzV0Ajc8",
+  "round": 21,
+  "run": "M1"
+ }
 }

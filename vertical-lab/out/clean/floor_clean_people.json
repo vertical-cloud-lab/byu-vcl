@@ -97,5 +97,18 @@
    "start_frame": 431,
    "end_frame": 499
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/floor_clean_people.mp4",
+  "sha256": "85704bfae9762353e318523d35499e7b8e8196619c25fa32e31aaf18d530d811",
+  "bytes": 4378406,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/floor_clean_people.mp4",
+   "revision": "cb9b2df"
+  },
+  "youtube": "UKCK9EgMVKg",
+  "round": 21,
+  "run": "M1"
+ }
 }
