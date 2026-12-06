@@ -112,10 +112,24 @@ def cmd_collect(a) -> None:
                 print(f"{repo} artifact {art['id']}: download failed ({type(e).__name__})")
                 continue
             jsons = [i for i in z.namelist() if i.endswith(".json")]
-            if not jsons:
+            ages = [i for i in z.namelist() if i.endswith(".json.age")]
+            if jsons:
+                body = z.read(jsons[0])
+            elif ages:
+                # Public repos upload the execution file encrypted to the lab's age key (claude.yml).
+                if not a.age_identity:
+                    print(f"{repo} artifact {art['id']}: encrypted, and no --age-identity; skipped")
+                    continue
+                r = subprocess.run([os.environ.get("AGE_BIN", "age"), "-d", "-i", a.age_identity],
+                                   input=z.read(ages[0]), capture_output=True)
+                if r.returncode:
+                    print(f"{repo} artifact {art['id']}: could not decrypt; skipped")
+                    continue
+                body = r.stdout
+            else:
                 continue
             stem = f"{repo.replace('/', '__')}__{run}__{art['id']}"
-            (out / f"{stem}.json").write_bytes(z.read(jsons[0]))
+            (out / f"{stem}.json").write_bytes(body)
             info = {}
             try:
                 info = gh_api(f"repos/{repo}/actions/runs/{run}")
@@ -672,6 +686,7 @@ def main() -> None:
     p = sp.add_parser("collect"); p.add_argument("--out", required=True); p.add_argument("--index")
     p.add_argument("--sources", help=f"space-separated owners and/or owner/repo (default {DEFAULT_SOURCES!r})")
     p.add_argument("--github-output")
+    p.add_argument("--age-identity", help="age identity file, to decrypt artifacts that public repos upload encrypted")
     p.add_argument("--limit", type=int, default=0); p.set_defaults(f=cmd_collect)
     p = sp.add_parser("reduce"); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
     p.set_defaults(f=cmd_reduce)
