@@ -1,0 +1,84 @@
+{
+ "name": "instruments/storage",
+ "fps": 30,
+ "n_frames": 924,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/10",
+   "caption": "A storage tray: what the arm picks from. 1760 x 760 mm and 300 mm tall. Nothing here draws power: no UPS, no dock, no cameras; the bay's two ceiling cameras see it whenever it is presented.",
+   "start_frame": 0,
+   "end_frame": 110
+  },
+  {
+   "label": "2/10",
+   "caption": "Charge cups turned from 5N Al (blue rack) and C10100 Cu (orange rack), 48 of each, in the front rows where a level gripper takes them.",
+   "start_frame": 111,
+   "end_frame": 215
+  },
+  {
+   "label": "3/10",
+   "caption": "Their plugs, Al and Cu apart; 54 capped 20 mL vials; 112 15 mL ICP-MS tubes.",
+   "start_frame": 216,
+   "end_frame": 320
+  },
+  {
+   "label": "4/10",
+   "caption": "The top drawer: 96 SEM pin stubs, 12.7 mm, carbon tabs on.",
+   "start_frame": 321,
+   "end_frame": 419
+  },
+  {
+   "label": "5/10",
+   "caption": "The lower drawer: 32 polished 1.25 in mounts.",
+   "start_frame": 420,
+   "end_frame": 518
+  },
+  {
+   "label": "6/10",
+   "caption": "Tensile bars (E8 sub-size), sealed 250 mL powder jars, labelled bins. Every jar is clear glass with a black cap.",
+   "start_frame": 519,
+   "end_frame": 623
+  },
+  {
+   "label": "7/10",
+   "caption": "Tinted for now: which powder is in which jar (legend, top right).",
+   "start_frame": 624,
+   "end_frame": 686
+  },
+  {
+   "label": "8/10",
+   "caption": "The tint is only a highlight, held for a few seconds...",
+   "start_frame": 687,
+   "end_frame": 773
+  },
+  {
+   "label": "9/10",
+   "caption": "...then it fades back to plain glass and black caps.",
+   "start_frame": 774,
+   "end_frame": 842
+  },
+  {
+   "label": "10/10",
+   "caption": "Every pocket is a seat: storage_seats() lists them for the arm's planner.",
+   "start_frame": 843,
+   "end_frame": 923
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/storage.mp4",
+  "sha256": "9041602c064dd006ce57c498a2db5487b4a53557fb7def4e7d369447de31e21f",
+  "bytes": 11254257,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/storage.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "7r4au7dfxzM",
+  "round": 21,
+  "run": "V3"
+ }
+}

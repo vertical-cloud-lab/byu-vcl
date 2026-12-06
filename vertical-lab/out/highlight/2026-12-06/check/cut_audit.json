@@ -1,0 +1,539 @@
+{
+ "file": "out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4",
+ "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+ "built": "2026-12-06T15:09:57Z",
+ "container": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "seconds": 223.7,
+  "record_seconds": 223.7,
+  "bytes": 36444598,
+  "ok": true
+ },
+ "parts": {
+  "checked": 20,
+  "matched": 20,
+  "lowest_psnr_db": 36.4,
+  "rows": [
+   {
+    "part": "title card",
+    "kind": "card",
+    "start_s": 0.0,
+    "seconds": 5.0,
+    "source": "card",
+    "psnr_db": [
+     39.4,
+     39.4,
+     39.4
+    ],
+    "ok": true
+   },
+   {
+    "part": "charge",
+    "kind": "clip",
+    "start_s": 4.5,
+    "seconds": 16.8,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_charge.mp4",
+    "psnr_db": [
+     45.3,
+     49.5,
+     50.6
+    ],
+    "ok": true
+   },
+   {
+    "part": "atomize",
+    "kind": "clip",
+    "start_s": 20.8,
+    "seconds": 12.6,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_atomize.mp4",
+    "psnr_db": [
+     45.5,
+     43.8,
+     44.8
+    ],
+    "ok": true
+   },
+   {
+    "part": "sieve",
+    "kind": "clip",
+    "start_s": 32.9,
+    "seconds": 12.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "psnr_db": [
+     46.9,
+     46.6,
+     52.4
+    ],
+    "ok": true
+   },
+   {
+    "part": "powder",
+    "kind": "clip",
+    "start_s": 44.4,
+    "seconds": 13.467,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_powder.mp4",
+    "psnr_db": [
+     46.6,
+     49.0,
+     49.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "tensile",
+    "kind": "clip",
+    "start_s": 57.3667,
+    "seconds": 12.467,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_workflow.mp4",
+    "psnr_db": [
+     46.6,
+     47.2,
+     49.2
+    ],
+    "ok": true
+   },
+   {
+    "part": "prep",
+    "kind": "clip",
+    "start_s": 69.3333,
+    "seconds": 12.2,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_prep.mp4",
+    "psnr_db": [
+     44.6,
+     48.6,
+     46.9
+    ],
+    "ok": true
+   },
+   {
+    "part": "characterize",
+    "kind": "clip",
+    "start_s": 81.0333,
+    "seconds": 12.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_characterize.mp4",
+    "psnr_db": [
+     47.5,
+     46.1,
+     45.3
+    ],
+    "ok": true
+   },
+   {
+    "part": "real",
+    "kind": "real",
+    "start_s": 92.5333,
+    "seconds": 11.0,
+    "source": "real",
+    "psnr_db": [
+     41.5,
+     41.2,
+     40.9
+    ],
+    "ok": true
+   },
+   {
+    "part": "plate",
+    "kind": "clip",
+    "start_s": 103.0333,
+    "seconds": 11.267,
+    "source": "byu-vcl/vertical-lab-renders: r21/m2/atom_plate.mp4",
+    "psnr_db": [
+     40.5,
+     46.5,
+     40.5
+    ],
+    "ok": true
+   },
+   {
+    "part": "coupling",
+    "kind": "clip",
+    "start_s": 113.8,
+    "seconds": 11.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/v3/vlm_coupling.mp4",
+    "psnr_db": [
+     48.2,
+     47.6,
+     45.2
+    ],
+    "ok": true
+   },
+   {
+    "part": "safety",
+    "kind": "clip",
+    "start_s": 124.3,
+    "seconds": 11.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/v3/safety.mp4",
+    "psnr_db": [
+     46.5,
+     47.6,
+     46.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "batch",
+    "kind": "clip",
+    "start_s": 134.8,
+    "seconds": 12.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/v5/safety_batch.mp4",
+    "psnr_db": [
+     39.5,
+     36.4,
+     44.8
+    ],
+    "ok": true
+   },
+   {
+    "part": "floor",
+    "kind": "clip",
+    "start_s": 146.3,
+    "seconds": 11.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/floor_clean_people.mp4",
+    "psnr_db": [
+     43.3,
+     46.2,
+     46.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "waste",
+    "kind": "clip",
+    "start_s": 156.8,
+    "seconds": 11.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/waste_clip.mp4",
+    "psnr_db": [
+     45.3,
+     45.1,
+     45.2
+    ],
+    "ok": true
+   },
+   {
+    "part": "scaleup",
+    "kind": "clip",
+    "start_s": 167.3,
+    "seconds": 11.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m2/scaleup.mp4",
+    "psnr_db": [
+     47.4,
+     45.0,
+     49.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "floorspace",
+    "kind": "ext",
+    "start_s": 177.8,
+    "seconds": 12.0,
+    "source": "6246a38:vertical-lab/out/floorspace/floorspace_textfree_silent.mp4",
+    "psnr_db": [
+     42.1,
+     41.4,
+     41.5
+    ],
+    "ok": true
+   },
+   {
+    "part": "verdict",
+    "kind": "still",
+    "start_s": 189.3,
+    "seconds": 13.0,
+    "source": "out/longform_verdict.png",
+    "psnr_db": [
+     40.1,
+     40.1,
+     40.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "lab",
+    "kind": "clip",
+    "start_s": 201.8,
+    "seconds": 15.4,
+    "source": "byu-vcl/vertical-lab-renders: r21/m2/timelapse.mp4",
+    "psnr_db": [
+     38.6,
+     38.2,
+     41.7
+    ],
+    "ok": true
+   },
+   {
+    "part": "end card",
+    "kind": "card",
+    "start_s": 216.7,
+    "seconds": 7.0,
+    "source": "card",
+    "psnr_db": [
+     40.0,
+     40.0,
+     40.7
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "black_and_frozen": {
+  "black": [],
+  "frozen": [
+   {
+    "start_s": 0.0,
+    "seconds": 4.6,
+    "part": "title card",
+    "by_design": true
+   },
+   {
+    "start_s": 16.4,
+    "seconds": 4.4,
+    "part": "charge",
+    "by_design": false,
+    "file_least_alike_db": 24.8,
+    "cut_least_alike_db": 24.8,
+    "in_source": true
+   },
+   {
+    "start_s": 35.8,
+    "seconds": 6.8,
+    "part": "sieve",
+    "by_design": false,
+    "file_least_alike_db": 24.5,
+    "cut_least_alike_db": 24.6,
+    "in_source": true
+   },
+   {
+    "start_s": 51.2,
+    "seconds": 4.6,
+    "part": "powder",
+    "by_design": false,
+    "file_least_alike_db": 27.9,
+    "cut_least_alike_db": 27.9,
+    "in_source": true
+   },
+   {
+    "start_s": 62.8,
+    "seconds": 6.6,
+    "part": "tensile",
+    "by_design": false,
+    "file_least_alike_db": 30.8,
+    "cut_least_alike_db": 27.7,
+    "in_source": true
+   },
+   {
+    "start_s": 182.2,
+    "seconds": 6.2,
+    "part": "floorspace",
+    "by_design": false,
+    "file_least_alike_db": 27.2,
+    "cut_least_alike_db": 24.6,
+    "in_source": true
+   },
+   {
+    "start_s": 189.8,
+    "seconds": 12.0,
+    "part": "verdict",
+    "by_design": true
+   },
+   {
+    "start_s": 217.2,
+    "seconds": 6.5,
+    "part": "end card",
+    "by_design": true
+   }
+  ],
+  "black_count": 0,
+  "frozen_by_design": 3,
+  "frozen_in_moving_parts": 5,
+  "frozen_by_the_cut": 0
+ },
+ "loudness": {
+  "integrated_lufs": -16.1,
+  "lra_lu": 8.6,
+  "true_peak_dbtp": -1.4,
+  "ok": true
+ },
+ "subtitles": {
+  "lines": 19,
+  "record_lines": 19,
+  "overlapping": 0,
+  "outside_film": 0,
+  "outside_own_shot": [],
+  "ok": true
+ },
+ "bands": {
+  "checked": 17,
+  "ok": true,
+  "rows": [
+   {
+    "part": "charge",
+    "band_top": 594,
+    "samples": 48,
+    "rules_seen": [
+     594
+    ],
+    "ok": true
+   },
+   {
+    "part": "atomize",
+    "band_top": 594,
+    "samples": 35,
+    "rules_seen": [
+     594
+    ],
+    "ok": true
+   },
+   {
+    "part": "sieve",
+    "band_top": 642,
+    "samples": 33,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "powder",
+    "band_top": 642,
+    "samples": 38,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "tensile",
+    "band_top": 618,
+    "samples": 35,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   },
+   {
+    "part": "prep",
+    "band_top": 642,
+    "samples": 34,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "characterize",
+    "band_top": 642,
+    "samples": 33,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "real",
+    "band_top": 618,
+    "samples": 30,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   },
+   {
+    "part": "plate",
+    "band_top": 642,
+    "samples": 31,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "coupling",
+    "band_top": 642,
+    "samples": 30,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "safety",
+    "band_top": 642,
+    "samples": 30,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "batch",
+    "band_top": 642,
+    "samples": 33,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "floor",
+    "band_top": 642,
+    "samples": 30,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "waste",
+    "band_top": 642,
+    "samples": 30,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "scaleup",
+    "band_top": 618,
+    "samples": 30,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   },
+   {
+    "part": "floorspace",
+    "band_top": 618,
+    "samples": 33,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   },
+   {
+    "part": "lab",
+    "band_top": 618,
+    "samples": 28,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "chapters": {
+  "count": 18,
+  "first_at_zero": true,
+  "shortest_s": 10,
+  "description_bytes": 4181,
+  "with_link_bytes": 4291,
+  "ok": true
+ },
+ "ok": true,
+ "checked": "2026-12-06T15:14:22Z"
+}
