@@ -131,9 +131,11 @@ V4 = {
     "setup": f"{_PP}; {_B}",
     "svc_cabling": f"{_PP}; {_B}",
     "safety_batch": _PP,
-    "workflow": f"{_PP}; {_B}: the 9:22 clip doses on v12",
-    "ch1": f"{_PP}; {_B}: the cups are dosed on v12 through one funnel per powder, swapped from a stand by the arm; "
-           "the crack's rims in the neutral",
+    "workflow": f"{_PP}; {_B}: the 9:22 clip doses on v12, the vial gripped 4 mm higher and seen through v12's -y "
+                "port (1,418 audited, was 1,425)",
+    "ch1": f"{_PP}; {_B}: the cups are dosed on v12 through one funnel per powder, swapped from a stand by the arm, "
+           "137 frames longer (3,572 audited, was 3,435); the crack's rims in the neutral; frame 3820 (the open right "
+           "fingertip 3 mm into the bore wand) is new and open",
     "ch4": f"{_PP}; the park after the XRF retraces the approach: the arm 63.8 mm from the nearest bay camera, was "
            "22.9 (2,634 frames, was 2,625)",
     "ch5": f"{_PP}; PR #328's bars printed at 45 deg cut on the wire EDM and lifted onto a stand: 504 frames in section "
@@ -141,7 +143,10 @@ V4 = {
     "ch6": f"{_PP}; the MiR250 stops at the press 20 mm further east (X_PRESS -780): its skirt clears the dock "
            "target's foot plate",
     "ch7": _PP,
-    "upkeep": f"{_PP}; {_B}",
+    "upkeep": f"{_PP}; {_B}: the weight check re-staged for v12, the weight carried with the gripper tilted 20 deg "
+              "(0 arm frames of 1,513; 109 on v12 before); its captions still say v5's shield door",
+    "svc_baycam": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 358 (V4)",
+    "basecams_vlm": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 289 (V4)",
     "waste": _PP + ", in its own shot of the powder point",
     "finale": f"{_PP}; {_B}",
     "ch2": f"the shoes' brackets and crossbar and the plate's landing stage in the neutral; {_PPA}",
