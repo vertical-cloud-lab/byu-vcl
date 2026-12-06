@@ -441,3 +441,76 @@ Audits (`VLAB_ONLY_TRAYS=B ARM_AUDIT=1 xvfb-run -a python3 alloy_charge.py`, rou
   to the carrier from beyond the cabinet's end, a fingertip through the left camera (12 and 25 mm): the carrier's
   approaches now also need clear straight lines in and out (as the rack's), audited in
   `out/collisions/alloy_charge_r15fix_ch1_final12.json`.
+
+## Round 21 (V4, #518): the funnel in the chapter, on v12
+
+Sterling, [#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518) (V4 of the 2026-12-05 integration plan on
+PR #318): "The cups' funnel in the charge clip", and "the multi-doser on powder-doser's current version instead of v5".
+Round 10 designed the funnel and left it out of the chapter: it needed the arm to swap funnels when the powder changes,
+the shuttle to stay in while the cup doses, and a level hand-over under the funnel. All three are in now, on
+powder-doser's chain carousel v12 at `831f0cb` (which version, and why:
+[`multidoser.md`](multidoser.md#round-21-v4-518-powder-dosers-v12)).
+
+**The station on v12.** Ours round v12's balance, all in the lab's one neutral for ours (`colour_coding.OURS_RGB`,
+dark grey; rails and slides `OURS_DK_RGB`, black): round 14's dose post and nest on the pan; a shuttle outside the -y
+panel that carries the cup in low between the frame's -y rungs, lifts it 96 mm and takes it level through a notch in
+the balance's -y door; our shutter over the notch. The EC parks 361 mm up, so nothing is over the post any more: the
+re-weigh after pressing no longer docks and tilts a module (round 14: about 4 s a cup).
+
+**The funnels** (`carousel.FUNNEL`, `carousel.funnel_meshes`; drawn by `alloy_charge.Charge`):
+- **one per powder**: Si, AlSi10Mg, Ni, Cu. White PP, each with a 34 mm band in its alloy family's colour from
+  `colour_coding.FAMILY`: blue (`#0072B2`) for the Al run's Si and AlSi10Mg, orange (`#E69F00`) for the Cu run's Ni and
+  Cu (round 5 gave each powder a colour of its own: yellow, blue, green, orange);
+- **24 mm from stem tip to rim**: a 32 mm cone (1.2 mm wall) over a 22 mm flange, a stem 8 mm across (5.5 mm bore) and
+  8 mm long. Round 5's (40 mm cone, 42 mm band) would not pass between v12's -y rungs over a 63.5 mm cup;
+- **on the shuttle's upper tine** (ours): a bracket round the cup's +x side to a 6 mm post 24 mm +x and +y of the cup's
+  axis, a bar, and a 20 mm ring the flange rests on, the stem through its 9.5 mm bore. The funnel rides with the tines:
+  its tip 8 mm over the cup's rim when carried, 4 mm with the cup in the nest. It never touches a cup;
+- **on a stand** (ours, `carousel.funnel_stand`): four tubes 20 mm across and 42 mm tall with the ring's bore, 64 mm
+  apart in a row along x on a 6 mm plate, so each band is 61.5 mm up; on tray B 34 mm from its front edge, as the cups'
+  rack is, its -x end 27 mm right of the shuttle's carriage (rig frame (250, -430), `FSTAND_AT`). Each funnel stands in
+  its tube by its flange. (With 22 mm tubes 113 mm further back, the first audit had the gripper's base, adapter and
+  camera into the tray for 32 frames: a level gripper's body hangs lower than its pads.)
+
+**The swaps** (`funnel_for`, `swap_funnel`). The cups are dosed a powder at a time (Si into the four Al cups, then
+their AlSi10Mg, then Ni into the four Cu cups, then their Cu), so the funnel changes three times, before the first cup
+of each new powder, with no cup on the shuttle. The arm takes the funnel on the tine by its band, level (pads 34 mm
+apart, `GRIP_FUN`; open 46 mm, 6 mm a side), lifts it 15 mm off the ring, backs out and stands it in its tube, then
+brings the next powder's the same way. Each direction is `aim()`'s, checked against everything with the open pads
+allowed to touch only that funnel and its seat. Pointing down, as first written, couldn't work at the hand-over: the
+funnel's axis is 41 mm from the -y panel and the UR10e's wrist is wider than that (the planner found no pose clear of
+the panel). The three swaps are shown at the detail speed.
+
+**The dose under the funnel.** The shuttle sets the cup in the nest and stays, its tines hanging in the nest's grooves
+clear of the post, so the funnel is over the cup's mouth for the whole dose-to: the powder falls 56 mm from the
+auger's exit (342.4 mm at 30°) onto the funnel's cone (rim at 286.5 mm) and down its stem into the bore (v12's own
+beaker is 33 mm under the exit; round 14's cup was 45 mm, round 9's 153). Then the shuttle backs out with the funnel
+to the weighing point (`carousel.weigh_at`: the funnel 23 mm from the shutter) and our shutter shuts, and the balance
+reads with only the post and the cup on the pan. Grains left on the funnel are not weighed, so the reading is what is
+in the cup.
+
+**The hand-over is level, under the funnel.** The cup goes onto the tines and comes off them level, as before, now 3 mm
+over the tines (6 before), and `hand_aim` lets the open fingertips touch only the cup and the tines, so no direction
+brushes the funnel 8 mm over the rim or its post.
+
+**Timing.** The clip is 4,822 frames at 15 fps, 321.5 s, against round 19's 4,616 (307.7 s):
++13.7 s. The three swaps take about 20 s; the shuttle's way back to weigh adds a little to each
+dose, and the re-weighs no longer dock and tilt a module.
+
+**Audits** (`ARM_AUDIT=1 VLAB_ONLY_TRAYS=B VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py
+alloy_charge.py`, round 11's strict rules; `out/collisions/alloy_charge*.json`):
+
+| | Frames | Arm | Moving parts | MiR250 bodies (3 units) | Bay cameras | Nearest |
+|---|---|---|---|---|---|---|
+| Round 19 (v5, no funnel) | 3,435 | 4 | 0 | 0 | 0 | 40.2 mm |
+| Round 21 (v12, the funnels) | 3,572 | 5 | 0 | 0 | 0 | 43.1 mm |
+| Round 21, the punch lifted 80 mm off its rest | 3,572 | 4 | 0 | 0 | 0 | 43.1 mm |
+
+Four of the five arm frames are round 19's (its frames 2069-2086, 88 frames later here): the right finger and knuckle into the MiR, unit0, in 3/6. The fifth is new and not explained yet: frame 3820, the first frame of the first Cu cup's "The punch, from its rest into the die" (sub-step 578), the right fingertip 3 mm into the bore wand on its rest beside the punch's. Neither the press nor its tools changed this round; checking the punch's approach with the closures its moves use (`aim` takes the gripper's closure as it is) left the frame as it was, so that change was not kept. Two more tries changed the wrong move and left the frame exactly as it was (re-audited each time: the same 3,572 frames, joint plans and depth): opening the gripper late in the move from the pin to the punch's rest, and backing out 220 mm from the pin instead of 170. Sub-step 578 is not that move but the one after the punch is lifted off its rest: the joint move that carries it to the die. The gripper is closed on the punch's 50 mm flange, level with the bore wand's 50 mm handle on its rest 70 mm away (the wand's rest is 70 mm left of the punch's, both 300 mm in front of the press), so the right fingertip is about 5 mm from the handle's rim, and the move's first frame closes that. The punch is now lifted 80 mm off its rest, not 20 (the same 0.6 s), before that move, and frame 3820 is gone: 4 arm frames, all round 19's (the third re-audit, `out/collisions/alloy_charge*.json`). The nearest bay-camera approach is 43.1 mm (frame 2430, 3/6: the arm's wrist 1 and the front unit's camera), against round 19's 40.2. The swaps: 7.7 s (3/6), 6.0 s (4/6) and 6.0 s (5/6).
+
+**Check render** (`VIZ3D_ONLY`, 1280 x 720, 15 fps, not the whole clip): `out/r21v4/alloy_charge.mp4` and its JSON (kept out of the repo), the clip's frames 368-562 and 883-997, 20.7 s: the first Al cup's module docking (the wide view), then the shuttle carrying the cup in under its funnel and the dose, straight through the -y panel's port and the balance's door (`cam_close`, 40 mm right of the shuttle's column, over the upper rung: the powder falling onto the funnel, the bore filling in the cut-away cup); then the first swap (the Si funnel off the tine and onto the stand, the AlSi10Mg funnel on), from high on the +x -y side so the arm comes in from the edge of the view. From -x -y (the first check), v12's motor block and rungs and then the arm's upper arm and forearm filled those views. Stills: `out/r21v4_stills/ch1_shuttle_in.jpg`, `ch1_dose.jpg`, `ch1_funnel_swap.jpg`, `ch1_funnel_stand.jpg`.
+
+**Assumed:** the funnels, the tine and the stand (our design, not built); PP for the funnels; the powder's name on each
+band (said, not drawn); that grains don't bridge in a 5.5 mm stem at these doses (round 10's question for DAL #234
+stands); that the tines hang in the nest's grooves without touching the post while the balance reads during the
+dose-to (0.5 mm a side, as drawn).

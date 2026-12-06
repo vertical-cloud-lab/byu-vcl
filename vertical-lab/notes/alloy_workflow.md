@@ -1,3 +1,95 @@
+## Round 21 (V4, #518): bars printed at 45 deg through the EDM
+
+PR #328's third orientation now goes through the chapter's EDM, after the six bars of the chapter's own plate are in the
+rack and before the specimen fingers go back in their stand: about 32 s at the end of section 5. The geometry is
+`edm_orientations.py`'s (set-up 3: `bar45`, `cradle45`, `P45`), imported rather than copied; what the set-up needed
+for a robot to handle it, and the faults in the figure's version, are in notes/edm_orientations.md (round 21). The
+flat bars' flow (the test bar, the comb, the ejector pins, the dip and blow, the Instron) is unchanged, and
+`CH5_45=0` leaves the insert out.
+
+1. **Another plate, and cradles in the comb's place (crossfades).** "Another plate with four, each standing out forward
+   and up from its face on thin support walls, goes on the same receiver, and a row of cradles at 45 deg, one under
+   each bar, in place of the comb (the swaps are not shown; the cradles are our design)." The bars can't share the
+   chapter's plate, and the comb can't drop out of their way, since the wire head's lower guide passes under it (the
+   numbers are in the other note). The cradles sit on a crossbar in front of the plate and two arms round its sides to
+   the angle plate, 13.5 mm under the comb's. The old plate fades out before the new one fades in: they coincide.
+2. **One pass of the wire.** Door up, the tank fills, the body and door go see-through as in section 4, and the head
+   runs right to left across the four, sparking at each bar's oblique foot and at the roots of its 15 support walls.
+   The caption's numbers are measured on the meshes (the caps at the wire's plane): 85 mm^2 of foot and 84 mm^2 of
+   walls a bar, 675 mm^2 in all, at least 2.3 minutes at GF's 300 mm^2/min. Each bar settles onto its cradle, supports
+   and all (0.45 mm, drawn 0.05 mm short of the floor: a part lying exactly on another reads as a contact in some frames
+   and not in others, and the audit allows a held part only what it touches in its first and last frames held).
+3. **The arm lifts each one off along its own axis onto a stand.** The specimen fingers, level, take the bar 13 mm from
+   its free end (the blades stand over the bar and its supports, clear of the cradle, whose channel stops 3 mm short of
+   their tips); the grasp point rises 2 mm straight up (1.4 mm off the cradle's floor and no nearer the plate's stubs,
+   0.47 mm from the support walls' cut ends), then moves 100 mm up the bar's axis (the second trial audit found each bar
+   touching its cradle, under 1.5 mm, in the first frames of a slide straight up the axis from 0.05 mm off it); a joint move takes it to
+   the stand, and it slides 100 mm
+   down that cradle to 0.3 mm short of its stop. The first bar at full speed, the other three at 0.35 ("shown faster").
+   The stand (our design) is the same four cradles with their stops, on a post in front of the EDM's cabinet, 175 mm
+   past the lid's rest and 270 mm from the EDM dock's AprilTag post; its frame is parallel to the EDM's, so each bar goes
+   on as it came off, and its free end is no further out than the jar's stand.
+4. **Then as before,** with the plate in the EDM "for the bin" now the 45 deg plate with the bars' stubs. `CH5_FROM=6`
+   and `7` start from that state (the cradles in, the comb out, the four bars on the stand).
+
+Captions in order: the swap; "Door up; the tank fills."; the cut and its area; "The arm takes each bar by its upper end,
+13 mm in, and lifts it off its cradle along its own axis, supports and all, onto a stand beside the jar: the same
+cradles, with a stop at each one's foot (our design)."; "The other three the same way (shown faster). Their supports
+come off before the bars are rinsed, heat treated and tested (not shown)."
+
+**Left out, and why.** The bars aren't rinsed: with their walls they are 63 mm across at the upper end and the IPA jar
+is 28 mm inside. Removing the supports, and rinsing, heat treating and testing the 45 deg bars, are not shown. The
+plate swap and the cradle swap are crossfades; a lab would want a second receiver or the arm to make both swaps.
+
+**Found on the way, not changed.** At the chapter's start the comb waits dropped with the head parked 150 mm left of
+the plate's centre, and its left arm (x -172 to -51.5 mm about the plate's centre, y -12 to -2, z -173.5 to -161.5)
+lies inside the lower guide's box (x -185 to -115, z -207 to -142) until the comb rises in section 3: a 57 x 10 x 12 mm
+overlap, under the table's top, that the movers check leaves out as a contact the comb started with. Frame 1561 (the
+lower trough 6 mm into vertical bar 1 as the comb rises) is unchanged.
+
+**The audits on this code** (`ARM_AUDIT=1 VLAB_ONLY_TRAYS=F VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py
+alloy_workflow.py`, untagged, so out/collisions/alloy_workflow{,_mir,_baycam}.json are today's):
+
+| | before (round 21, 9/n) | after |
+| --- | --- | --- |
+| frames | 5,249 | 5,701 |
+| arm frames | 2 (1014-1015: the plate 3 mm into the depowdering rotor) | 2 (the same) |
+| moving-part frames | 1 (1561) | 1 (1561) |
+| MiR250 frames | 0 | 0 |
+| bay-camera frames | 0 | 0 |
+| nearest a bay camera comes | 429.7 mm (frame 3268, wrist 2) | 429.7 mm (frame 3772: the same moment, 504 frames on) |
+
+The insert is 504 frames (2658-3161, 33.6 s), and section 6 starts 504 frames later (3320, was 2816; the bay cameras'
+nearest moment moves by the same 504). But the clip grew by 452, not 504: sections 6 and 7 come out 52 frames (3.5 s)
+shorter than in the before audit, somewhere after frame 3772. **Traced:** the joint moves of sections 6 and 7 are
+planned again, differently. The planner is seeded (`collide.plan_joint_move`, `seed=0`), but every collision answer
+steers its search, and after section 5 the world is not the same (the 45 deg plate in the EDM, the cradles in the
+comb's place, the stand with four bars in front of the cabinet; the flat plate and the comb gone). A step-only pass
+with `CH5_45=0` (5,785 frames as rendered: section 6 from 2816, section 7 from 4133), its "joint move" lines against
+the final audit's. Sections 2 to 4 plan the same moves with the same via poses. Section 5's first 14 are the same;
+then the insert's moves come in (25 moves in the section, was 17) and the fingers go back to their stand from where the
+last bar was let go. Section 6's four moves take 5 via poses, was 8 (1, 1, 1, 2 against 1, 2, 3, 2: the two moves to
+another IK branch are shorter); section 7's thirteen take 29, as before, but spread differently (1, 4, 1, 2, 1, 2, 5,
+2, 3, 3, 3, 1, 1 against 1, 6, 3, 2, 1, 3, 6, 1, 2, 1, 1, 1, 1), so its paths differ in length too. The audits pass
+both versions. The commands, if a sub-step's frames are wanted (the `substeps` in each run's JSON; delete their
+outputs after):
+`env CH5_NAME=aw_steps1 VIZ3D_ONLY='Done: printed flat' VIZ3D_SIZE=320x180 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a
+python3 alloy_workflow.py`, and the same with `CH5_45=0 CH5_NAME=aw_steps0`. Two trial audits on the way (`ARM_AUDIT_TAG=try`) found what the design
+above answers: wrist 1 against the EDM's upper housing while the fingers pointed down the bar's axis (hence the level
+grasp), each bar touching the stand's cradle as it was let go (a part laid exactly on another; hence the 0.05 mm gap
+and the 0.3 mm short of the stop), and each bar touching its EDM cradle as the slide up its axis began (hence the 2 mm
+lift first).
+
+**Check render.** `VIZ3D_ONLY='45 deg|tank fills\.$|lifts it off its cradle|Their supports come off' CH5_TO=5
+CH5_NAME=alloy_workflow_45 VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_PROGRESS=1
+VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a python3 alloy_workflow.py` draws the insert alone, to
+out/r21v4/alloy_workflow_45.mp4 (504 frames, git-ignored) with its record beside it. Stills, in out/r21v4_stills/:
+`ch5_45_cut.jpg` (frame 2818: the wire at the last bar, sparks along its foot and its walls' roots, three bars already
+in their cradles), `ch5_45_pick.jpg` (2945: the first bar 100 mm up its axis in the specimen fingers),
+`ch5_45_stand.jpg` (2984: the bar going down the stand's cradle) and `ch5_45_done.jpg` (3161: the four on the stand).
+The status rows after the cut (the plate with the bars' stubs, the bars in their cradles) were put right after this
+render: text only, the same frames.
+
 ## Round 11: chapter 5 after Sterling's review of 2026-11-13
 
 Two of Sterling's points on the round-10 long-form were this chapter's: "at 32:57 the arm passing through the camera /

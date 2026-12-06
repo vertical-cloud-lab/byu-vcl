@@ -22,6 +22,8 @@ import math
 import numpy as np
 import pyvista as pv
 
+import colour_coding as CC
+
 IN = 25.4
 
 # --------------------------------------------------------------------------------------------- colours
@@ -33,8 +35,8 @@ RUBBER = (0.15, 0.15, 0.16)
 GRN_YEL = (0.30, 0.65, 0.20)       # the ground cable (green/yellow)
 RED = (0.80, 0.10, 0.08)
 YELLOW = (0.98, 0.80, 0.10)
-OURS = (0.20, 0.42, 0.75)          # our printed / machined fittings (blue, so they read as ours)
-OURS_DK = (0.14, 0.24, 0.42)
+OURS = CC.OURS_RGB                 # our printed / machined fittings: the neutral (round 21, V4: were blue, which
+OURS_DK = CC.OURS_DK_RGB           # now means Al; colour_coding.OURS_RGB)
 BRASS = (0.80, 0.65, 0.32)
 LCD = (0.55, 0.78, 0.55)
 

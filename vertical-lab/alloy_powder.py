@@ -961,12 +961,22 @@ def movie():
     T_r = A.down(on_ring + (0, 0, 30.5), spin=hsp[k])
     CAM_XRFL = [tuple(port_w + (1150, -1450, 950)), tuple(port_w + (0, -120, 60)), (0, 0, 1)]
     go_to(sh(T_r, (0, 0, 260)), T_r, secs=2.2, cam=CAM_XRFL)
+    path_in = list(rb.last_path)         # round 21 (V4, #518): the way back retraces this approach (below)
     lin(sh(T_r, (0, 0, 40)), 1.4)
     lin(T_r, 0.6)
     grip(0.45)
     rb.release(ring_g)
     lin(sh(T_r, (0, 0, 260)), 1.2)
-    park(1.4)
+    # round 21 (V4, #518): back to park the way it came, the approach's joint path in reverse. A park planned afresh
+    # from here (round 13 to 20) went round the hood by via poses that took the forearm 22.9 mm from the pan bracket of
+    # Shuttle 2's front bay camera (audit_baycam.py, round 21 part 1); the approach it retraces (two via poses) keeps
+    # 80 mm or more, and the chapter's nearest approach becomes 63.8 mm (the gripper's camera, 5/7). 2.0 s, not 1.4:
+    # the retraced path is the approach's length
+    import collide
+    back = [np.asarray(q, float) for q in path_in[::-1]]
+    if float(np.abs(np.asarray(rb.q, float) - back[0]).max()) > 1e-3:
+        back.insert(0, np.asarray(rb.q, float))
+    step(2.0, lambda uu: rb.set(collide.along(back, uu)), hold=0.05)
     status(Arm="parked", XRF="loaded")
     step(1.0, None, hold=0.1, cam=CAM_XRF)
     st["cap"] = ("Hatch shut. The ring lowers the cup into the chamber, film down over the tube and the detector, and the "

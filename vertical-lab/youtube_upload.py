@@ -548,18 +548,22 @@ def table(rec: dict) -> Path:
                          f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
                          f"{u.get('cut_from', '')} | {_link(u.get('superseded_by'))} |")
         lines.append("")
-    r21 = [(rel, u) for rel, lst in rec["videos"].items() if rel.startswith("../r21/") for u in lst]
-    if r21:     # round 21's renders (r21_keep.py): drawn into out/r21/ (git-ignored), kept in the HF dataset
+    r21 = [(rel, u) for rel, lst in rec["videos"].items() if rel.startswith("../r21") for u in lst]
+    if r21:     # round 21's render runs, V2 to V4 (merged on #318): the files are kept in the HF dataset, not the repo
         lines += ["## Round 21's renders", "",
-                  "Drawn into `out/r21/` (git-ignored) and kept in the Hugging Face dataset "
-                  "`byu-vcl/vertical-lab-renders` by `r21_keep.py`, which fetches them back; each run's manifest "
-                  "(`out/r21v3.json` for V3) has every file's sha256 and its audit's counts. \"Replaces\" is the upload "
-                  "of the same clip it supersedes.", "",
-                  "| File | Run | Video | Length | Uploaded (UTC) | Replaces |", "|---|---|---|---|---|---|"]
+                  "These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). Each is kept in the "
+                  "lab's private Hugging Face dataset `byu-vcl/vertical-lab-renders`, at its `hf` path in "
+                  "`youtube.json`, with its sha256. Each run has its own manifest and fetcher: V2's clips' JSON "
+                  "(`out/clean/<path>.json`, written by `r21v2_publish.py`), V3's `out/r21v3.json` (`python3 "
+                  "r21_keep.py fetch`) and V4's `out/r21v4.json` (`python3 keep_r21.py get v4 <file>`). Each upload is "
+                  "listed once. \"Replaces\" is the earlier upload of the same clip that it supersedes, and "
+                  "\"replaced by\" is the later upload that supersedes it.", "",
+                  "| File | Run | Video | Status | Length | Uploaded (UTC) | Replaces | Replaced by |",
+                  "|---|---|---|---|---|---|---|---|"]
         for rel, u in sorted(r21, key=lambda x: (x[1]["uploaded"], x[0])):
-            lines.append(f"| `{rel.removeprefix('../r21/')}` | {u.get('run', '')} | {_link(u['id'])} | "
+            lines.append(f"| `{rel.removeprefix('../')}` | {u.get('run', '')} | {_link(u['id'])} | {_status(u)} | "
                          f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
-                         f"{', '.join(_link(v) for v in u.get('replaces', []))} |")
+                         f"{', '.join(_link(v) for v in u.get('replaces', []))} | {_link(u.get('superseded_by'))} |")
         lines.append("")
     if rec.get("elsewhere"):
         lines += ["## Vertical-lab videos that no file on this branch stands behind", "",

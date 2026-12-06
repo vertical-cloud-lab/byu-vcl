@@ -19,13 +19,17 @@ oxygen-free Cu cups for a 90/10 Cu-Ni run (DAL #162, #219), each with a plug of 
 
 The two versions of this chapter written for PR #318's review are merged here:
 
-* **Dosing and weighing** (round 9: the multi-doser is now powder-doser's chain carousel v5, ``carousel.py``). The
-  A&D HR-202i (220 g x 0.1 mg) stands under the doser's dose point, inside its base, and there is no funnel: the arm
-  sets each cup on the fork of our vessel shuttle outside the doser, which carries it in through the balance's -y side
-  door onto our pedestal on the pan, its 12.7 mm bore under the 8 mm stream, and it is dosed by weight where it stands
-  (v5's ``dose-to``: quarter auger turns, a reading after each). Nothing touches the powder but the cup, so nothing is
-  shared between powders. (Round 8 had a funnel per powder in a fork at the station, and a second balance on a
-  granite block.)
+* **Dosing and weighing** (round 21, #518: the multi-doser is powder-doser's chain carousel v12, ``carousel.py``;
+  rounds 9-20 drew v5). The balance (v12's: an HR-202i's chamber, 220 g x 0.1 mg, in a 315 mm draft cage under v12's
+  dosing lid) stands under the doser's dose point and touches nothing of it. The arm sets each cup, level, on the tines
+  of our vessel shuttle outside the doser, under the powder's own funnel on the shuttle's upper tine; the shuttle
+  carries both in between the frame's -y rungs and through a notch in the balance's -y door, lowers the cup into the
+  nest on our dose post on the pan and stays, the funnel's tip 4 mm over the cup's mouth, while the cup is dosed by
+  weight (quarter auger turns, a reading after each); then it backs out, our shutter over the notch shuts and the
+  balance reads. One funnel per powder (Si, AlSi10Mg, Ni, Cu), its band in the alloy family's colour
+  (colour_coding.FAMILY: blue for Al, orange for Cu): the arm swaps them from their stand when the powder changes, so
+  only the cup and that powder's funnel touch the powder. (Round 8 had a funnel per powder in a fork at the station;
+  rounds 9-20 had none.)
 * **The plug pressed home under vacuum** (was this file's vacuum-press rewrite; ``alloy_press.py``). The bore is filled
   to where the plug is set: the alloying powder (Si, Ni), then a top-up of the cup's own metal (AlSi10Mg, Cu). The plug
   goes into the cup's mouth at the rack, and a Specac Atlas Autotouch 15T with the lab's evacuable die round #222's F1
@@ -60,6 +64,7 @@ from scene import Scene, T, R, S, OUT  # noqa: E402
 import animate as A                    # noqa: E402
 import carousel as CR                  # noqa: E402
 CR.NEST = "cup"                        # round 14: the dose post's nest is the charge cup's (carousel.NEST)
+CR.TINE = True                         # round 21: the shuttle's upper tine, for the powders' funnels (carousel.TINE)
 import alloy_press as AP               # noqa: E402
 import charge as C                     # noqa: E402
 import vacuum_press as VPm             # noqa: E402
@@ -78,8 +83,8 @@ TITLE = "Vertical cloud lab, the alloy route 1/7: the charge cups"
 # the punch's rest, 40 mm further left than alloy_press puts it (still in front of the control tower): with eight cups
 # the rack's first plug stands beside the rest, and taking it from above put the gripper's knuckles in the rest's post
 AP.REST_LOCAL = (110.0, AP.REST_LOCAL[1])
-# tray B frame. Left to right: the vacuum press (alloy_press.PRESS_AT), the cup rack in front, the multi-doser v5 with
-# the HR-202i in its base (animate.LOADS), its -y side door toward the arm
+# tray B frame. Left to right: the vacuum press (alloy_press.PRESS_AT), the cup rack in front, the multi-doser (v12
+# since round 21) with the balance under its station (animate.LOADS), its -y side toward the arm
 RACK_AT = (-250.0, -372.0)             # where round 2's vial rack stood
 SLOTS = [("Al", "Si")] * 4 + [("Cu", "Ni")] * 4     # rack seat -> (cup metal, alloying powder)
 MODULE = {"Si": 5, "Ni": 2, "AlSi10Mg": AP.TOPUP_MODULE["Al"], "Cu": AP.TOPUP_MODULE["Cu"]}   # carousel modules
@@ -112,6 +117,23 @@ RECIPE = C.recipe()
 REWEIGH_ERR = [-0.0003, 0.0002, -0.0004, 0.0001, -0.0002, 0.0003, -0.0001, -0.0005]   # each pressed cup's reading off
 #                                        its expected mass, g (made up, inside the ±1.0 mg check: the readings shown)
 STILLS = {}                            # name -> frame, cut from the MP4 after the render (out/alloy_charge_<name>.png)
+# round 21 (#518): one funnel per powder (ours, carousel.funnel_meshes), its band in the alloy family's colour
+# (colour_coding.FAMILY: blue for the Al family, orange for Cu), on a stand (ours) on tray B in front of the doser,
+# right of the shuttle's rail
+FUNNELS = ["Si", "AlSi10Mg", "Ni", "Cu"]   # the stand's seats, -x to +x; the Si funnel starts on the shuttle
+FUN_FAMILY = {"Si": "Al", "AlSi10Mg": "Al", "Ni": "Cu", "Cu": "Cu"}
+FUN_WHITE = (0.93, 0.93, 0.91)         # printed PP
+FSTAND_AT = (250.0, -430.0)            # the stand's centre, rig frame (tray x 400, y -380): 34 mm from the tray's
+#                                        front edge, as the cups' rack is, its -x end 27 mm right of the shuttle's carriage
+FUN_LIFT = 15.0                        # a funnel comes off its seat 15 mm (its stem is 8 mm in the bore)
+GRIP_FUN = 0.635                       # on a funnel's 34 mm band: gap = 28 - 90 (c - 0.70)
+OPEN_FUN = 0.50                        # 46 mm between the pads, 6 mm a side
+
+
+def family_rgb(fam: str) -> tuple:
+    import colour_coding as CC
+    h = CC.FAMILY[fam]["rgb"]
+    return tuple(int(h[k:k + 2], 16) / 255 for k in (1, 3, 5))
 
 
 def cam_near(p, off, look=(0.0, 0.0, 0.0)):
@@ -211,6 +233,24 @@ class Charge:
             sc.add(f"{p}/chan_cut", VPm.channel_strip(cut=True), VPm.DARK, p, shown=False)
             sc.parent[p] = "crack"
             sc.gmat[p] = T(self.seats["plug"][i])
+        # round 21: the powders' funnels, the Si one on the shuttle's upper tine and the others on their stand
+        car = L.carousel
+        stand, self.fseats = CR.funnel_stand(len(FUNNELS))
+        sc.add("fstand/body", stand, CR.OURS, "fstand", specular=0.3)
+        sc.parent["fstand"] = rig
+        sc.gmat["fstand"] = T((*FSTAND_AT, 0.0))
+        fm = CR.funnel_meshes()
+        for j, pw in enumerate(FUNNELS):
+            g = f"fun_{pw}"
+            sc.add(f"{g}/body", fm["body"], FUN_WHITE, g, specular=0.3)
+            sc.add(f"{g}/band", fm["band"], family_rgb(FUN_FAMILY[pw]), g, specular=0.2)
+            if j == 0:                            # on the tine; the fork group's frame is the rig's at the nest
+                sc.parent[g] = car.fork_group
+                sc.gmat[g] = T(CR.funnel_tip_at(0.0, 0.0))
+            else:
+                sc.parent[g] = "fstand"
+                sc.gmat[g] = T(self.fseats[j])
+        self.fun_on = FUNNELS[0]
         self.apply()
 
     # ------------------------------------------------------------------------------------------ state
@@ -259,6 +299,14 @@ class Charge:
 
     station_cup = bal_cup
 
+    def tine_grasp(self):
+        """Round 21: the grasp point (its band's middle) of a funnel on the shuttle's upper tine at the hand-over, world."""
+        return self._w(self.rig, CR.funnel_tip_at(1.0, 0.0) + (0.0, 0.0, CR.FUNNEL["grasp"]))
+
+    def fstand_grasp(self, pw):
+        """Round 21: the grasp point of funnel pw on its seat on the stand, world."""
+        return self._w("fstand", self.fseats[FUNNELS.index(pw)] + (0.0, 0.0, CR.FUNNEL["grasp"]))
+
     def nest_seat(self, eject=None):
         """Base centre of a cup on the press's raised ejector pin, shuttle out (world)."""
         return self.vp.cup_seat_at(VPm.VP["eject"] if eject is None else eject)
@@ -268,8 +316,8 @@ class Charge:
 
 
 def stream_points(L: A.Lab, K: Charge, i: int, t: float, on: float) -> np.ndarray:
-    """The dose, rig frame: grains falling from the auger's exit straight down the 8 mm column into cup i's bore on
-    the pan (v5: the exit stays on the hinge axis, over the pan's centre, at every tilt)."""
+    """The dose, rig frame: grains falling from the auger's exit straight down the 8 mm column, through the funnel,
+    into cup i's bore on the pan (the exit stays on the hinge axis, over the pan's centre, at every tilt)."""
     top = L.carousel.exit_point()
     bottom = CR.seat_base_z("cup") + C.FLOOR_Z + max(K.powder_h[i], K.powder_h2[i]) + 1.0
     n = 36
@@ -406,7 +454,7 @@ def movie():
     PRUN = {"Al": PRES["runs"]["Al-10Si"], "Cu": PRES["runs"]["Cu-10Ni"]}
     run = RECIPE["runs"]
     cup_g = {"Al": run["Al-10Si"]["cups"][0]["cup_g"], "Cu": run["Cu-10Ni"]["cups"][0]["cup_g"]}
-    L.extra_gauges = [("Arm", f"{A.ROBOT_NAME}, parked"), ("Doser", "v5, module 1 at the station"),
+    L.extra_gauges = [("Arm", f"{A.ROBOT_NAME}, parked"), ("Doser", "v12, module 1 at the station"),
                       ("HR-202i", "0.0000 g  (220 g x 0.1 mg)"), ("Press", "shuttle out, guard up"),
                       ("Charge", "0 of 4 Al-10Si, 0 of 4 Cu-10Ni cups made up")]
     L.apply_state()
@@ -416,8 +464,11 @@ def movie():
     def cam_side():                            # the doser's front and -y side (the tray at the opening)
         return cam_near(K.bal_cup(), (-1050.0, -820.0, 420.0), (40.0, -60.0, 60.0))
 
-    def cam_close():                           # the pan, through the balance's glass and the doser's acrylic
-        return cam_near(K.bal_cup(), (-430.0, -520.0, 190.0), (0.0, 0.0, 60.0))
+    def cam_close():
+        """Round 21: the cup in the nest under its funnel, straight through the -y panel's port and the balance's door
+        (40 mm right of the shuttle's column, over the upper rung); from -x -y, v12's motor block and rungs filled the
+        view (#518 review)."""
+        return cam_near(K.bal_cup(), (40.0, -420.0, 130.0), (0.0, 0.0, 60.0))
 
     def cam_wide_dose():                       # the station over the balance
         return cam_near(K.bal_cup(), (-1300.0, -1250.0, 700.0), (60.0, 0.0, 220.0))
@@ -594,56 +645,108 @@ def movie():
                      (0.16, 0.18)),
                     ("vacuum press, on tray B since set-up: Specac Atlas Autotouch 15T, our die round F1",
                      K.vp.die_top() + (0, 0, 300), (0.10, 0.36)),
-                    ("multi-doser v5 (powder-doser #185 at 353dae7)", K.bal_cup() + (120, 60, 720), (0.66, 0.12)),
-                    ("A&D HR-202i in its base, under the dose point", K.bal_cup() + (-60, 0, -120), (0.46, 0.62))])
-    cap = ("The multi-doser is powder-doser's chain carousel v5: an A&D HR-202i, 220 g to 0.1 mg, stands on the tray "
-           "under the dose point, inside the doser's base and touching nothing of it, and each cup is weighed as it "
-           "doses. Ours round it: a carbon-fibre dose post on the pan, up through a plate in the balance's top-door "
-           "rails, with a nest that holds the cup; a clear draft shield over it; and a shuttle that carries the cup "
-           "in and out. The cup's rim stands 45 mm under the auger's exit (153 mm before), and only the cup touches "
-           "the powder.")
+                    ("multi-doser: chain carousel v12 (powder-doser #185 at 831f0cb)", K.bal_cup() + (120, 60, 600),
+                     (0.66, 0.12)),
+                    ("the balance in its draft cage, under the dose point", K.bal_cup() + (-60, 0, -120),
+                     (0.46, 0.62))])
+    cap = ("The multi-doser is powder-doser's chain carousel v12, its newest: the electronics carriage docks under the "
+           "module at the station, tilts it 30° and turns its auger, and the powder falls through a hole in v12's lid "
+           "over a balance in a tall draft cage (220 g to 0.1 mg), which stands under the dose point touching nothing "
+           "of the doser. Ours round it: a dose post on the pan with a nest that holds the cup, a shuttle that carries "
+           "the cup and its powder's funnel in through a notch in the balance's door, and a shutter over the notch. "
+           "The funnel's rim stands 56 mm under the auger's exit, its tip 4 mm over the cup's mouth.")
     sc.step(f"1/{n}", cap, 1.4, None, hold=3.0, cam_to=cam_side(),
-            labels=[("our draft shield, over the balance", K.bal_cup() + (-60, 0, 75), (0.70, 0.30)),
+            labels=[("our shutter, over a notch in the balance's -y door", K.bal_cup() + (40, -100, 100), (0.70, 0.30)),
                     ("our dose post and nest, on the pan", K.bal_cup() + (0, 0, -60), (0.70, 0.62)),
-                    ("our vessel shuttle, through a port in the -y panel", K.hand_cup() + (0, 0, -40),
-                     (0.24, 0.70))])
+                    ("our vessel shuttle and the Si funnel, through a port in the -y panel", K.hand_cup() + (0, 0, -40),
+                     (0.24, 0.70)),
+                    ("the other powders' funnels on their stand: blue Al family, orange Cu",
+                     K.fstand_grasp("Ni") + (0, 0, 40), (0.10, 0.45))])
 
     def park(st, f, H, cam=None, cap=None):
         sc.step(st, cap, 1.1 * f, rb.joint_to(A.PARK_RAD), hold=H(0.05), cam_to=cam)
         L.note(0, "Arm", "parked")
 
-    # ------------------------------------------------------------------ the cup's moves (round 9: v5 and the shuttle)
+    # ------------------------------------------------------------------ the cup's moves (round 21: v12 and the shuttle)
     def hand_aim():
-        """The level direction to the cup on the shuttle's fork at the hand-over (as rack_aim): the open fingertips
-        may touch the cup and the fork, nothing else."""
+        """The level direction to the cup on the shuttle's tines at the hand-over (as rack_aim): the open fingertips
+        may touch the cup and the fork, nothing else (round 21: not the funnel 8 mm over the cup's rim, nor its tine's
+        post, which stands in front of a gripper coming from -x -y). The cup comes and goes 3 mm over the tines."""
         if "hand" not in rack_dir:
             p0 = K.hand_cup() + (0, 0, CUP_GRASP)
-            rack_dir["hand"] = aim(p0, [(150, 6, GRIP_CUP), (0, 6, GRIP_CUP), (0, 0, OPEN_CUP), (150, 0, OPEN_CUP)],
-                                   (0.0, 1.0), step=5, only={car.fork_group, *(f"cup{j}" for j in range(len(SLOTS)))},
-                                   lines=[((150, 6), (0, 6), GRIP_CUP, ()), ((0, 0), (150, 0), OPEN_CUP, ())])
+            rack_dir["hand"] = aim(p0, [(150, 3, GRIP_CUP), (0, 3, GRIP_CUP), (0, 0, OPEN_CUP), (150, 0, OPEN_CUP)],
+                                   (0.7, 0.7), step=5, only={car.fork_group, *(f"cup{j}" for j in range(len(SLOTS)))},
+                                   lines=[((150, 3), (0, 3), GRIP_CUP, ()), ((0, 0), (150, 0), OPEN_CUP, ())])
         return rack_dir["hand"]
 
     def shuttle_in(i, st, cap, f, H, detail):
-        """Round 14: the draft shield's door slides open, the shuttle carries the cup in over the nest, the fork drops
-        it into the nest's ring and goes 4 mm on down its grooves, backs out, and the door shuts."""
-        L.note(1, "Doser", "shuttle: the cup in")
-        sc.step(st, cap, 0.5 * f, car.to(shield_door=1.0), hold=H(0.05), cam_to=cam_close() if detail else None)
-        sc.step(st, cap, 1.6 * f, car.to(shuttle=0.0), hold=H(0.05))
+        """Round 21: our shutter over the notch in the balance's -y door slides open; the shuttle carries the cup and its
+        funnel in (low between the frame's -y rungs, up 96 mm at Y_LIFT, level into the chamber), lowers the cup into
+        the nest's ring and goes 4 mm on down its grooves. It stays: the funnel's tip is 4 mm over the cup's mouth."""
+        L.note(1, "Doser", "shuttle: the cup in, under its funnel")
+        sc.step(st, cap, 0.5 * f, car.to(door=1.0), hold=H(0.05), cam_to=cam_close() if detail else None)
+        sc.step(st, cap, 2.4 * f, car.to(shuttle=0.0), hold=H(0.05))
         sc.step(st, cap, 0.4 * f, car.to(fork=A.SET_U), hold=0.0)
         car.reparent(f"cup{i}", K.rig)
         sc.step(st, cap, 0.3 * f, car.to(fork=1.0), hold=H(0.05))
-        sc.step(st, cap, 1.3 * f, car.to(shuttle=1.0), hold=H(0.05))
-        sc.step(st, cap, 0.5 * f, car.to(shield_door=0.0, fork=0.0), hold=H(0.05))
+
+    def shuttle_back(i, st, cap, f, H, detail):
+        """Round 21: the shuttle backs out of the chamber with its funnel, its tines out of the nest's grooves, and the
+        shutter shuts, so the balance reads with only the post and the cup on the pan and the door closed."""
+        L.note(1, "Doser", "shuttle back, the shutter shut")
+        sc.step(st, cap, 0.8 * f, car.to(shuttle=CR.weigh_at("cup")), hold=H(0.05))
+        sc.step(st, cap, 0.4 * f, car.to(door=0.0), hold=H(0.05))
 
     def shuttle_out(i, st, cap, f, H, detail):
         L.note(1, "Doser", "shuttle: the cup out")
-        sc.step(st, cap, 0.5 * f, car.to(shield_door=1.0, fork=1.0), hold=H(0.05))
-        sc.step(st, cap, 1.3 * f, car.to(shuttle=0.0), hold=H(0.05))
+        sc.step(st, cap, 0.4 * f, car.to(door=1.0), hold=H(0.05))
+        sc.step(st, cap, 0.8 * f, car.to(shuttle=0.0), hold=H(0.05))
         sc.step(st, cap, 0.3 * f, car.to(fork=A.SET_U), hold=0.0)
         car.reparent(f"cup{i}", car.fork_group)
         sc.step(st, cap, 0.4 * f, car.to(fork=0.0), hold=H(0.05))
-        sc.step(st, cap, 1.5 * f, car.to(shuttle=1.0), hold=H(0.05))
-        sc.step(st, cap, 0.5 * f, car.to(shield_door=0.0), hold=H(0.05))
+        sc.step(st, cap, 2.4 * f, car.to(shuttle=1.0), hold=H(0.05))
+        sc.step(st, cap, 0.5 * f, car.to(door=0.0), hold=H(0.05))
+
+    def fun_aim(key, p, touch, prefer):
+        """Round 21: the level direction to a funnel's band at p (as hand_aim), cached by place: in from 150 mm back,
+        the pads open 6 mm a side, and up FUN_LIFT with it closed; the open pads may touch only `touch` (the funnel and
+        its seat). Pointing down won't do at the hand-over: the wrist, 41 mm from the -y panel, is wider than that."""
+        if key not in rack_dir:
+            rack_dir[key] = aim(p, [(150, 0, OPEN_FUN), (0, 0, OPEN_FUN), (0, 0, GRIP_FUN), (0, FUN_LIFT, GRIP_FUN),
+                                    (150, FUN_LIFT, GRIP_FUN)], prefer, step=5, only=set(touch),
+                                lines=[((150, 0), (0, 0), OPEN_FUN, ())])
+        return rack_dir[key]
+
+    def swap_funnel(new, st, cap, f, H, detail):
+        """Round 21 (#518): at the hand-over, with no cup on the shuttle, the funnel on its upper tine goes back to its
+        seat on the stand and the next powder's goes on, each taken level by its band and lifted off its seat."""
+        old = K.fun_on
+        if old == new:
+            return
+        L.note(0, "Arm", f"funnels: {old} off the shuttle, {new} on")
+        pt = K.tine_grasp()
+        dt = fun_aim("fun_tine", pt, {f"fun_{old}", car.fork_group}, (0.7, 0.7))
+        ps_old, ps_new = K.fstand_grasp(old), K.fstand_grasp(new)
+        ds_old = fun_aim(f"fun_{old}", ps_old, {"fstand"}, (0.0, 1.0))
+        ds_new = fun_aim(f"fun_{new}", ps_new, {f"fun_{new}", "fstand"}, (0.0, 1.0))
+        up = np.array([0.0, 0.0, FUN_LIFT])
+        for pw, src, ds, dst, dd, parent in ((old, pt, dt, ps_old, ds_old, "fstand"),
+                                             (new, ps_new, ds_new, pt, dt, car.fork_group)):
+            sc.step(st, cap, 1.0 * f, both(pre(lvl(src - ds * 150, ds), lvl(src, ds), OPEN_FUN), rb.grip_to(OPEN_FUN)),
+                    hold=H(0.05))
+            sc.step(st, cap, 0.6 * f, rb.line_to(lvl(src, ds)), hold=H(0.05))
+            sc.step(st, cap, 0.3 * f, rb.grip_to(GRIP_FUN), hold=H(0.05))
+            rb.grasp(f"fun_{pw}")
+            sc.step(st, cap, 0.3 * f, rb.line_to(lvl(src + up, ds)), hold=0.0)
+            sc.step(st, cap, 0.5 * f, rb.line_to(lvl(src + up - ds * 150, ds)), hold=H(0.05))
+            sc.step(st, cap, 1.0 * f, pre(lvl(dst + up - dd * 150, dd), lvl(dst + up, dd)), hold=H(0.05))
+            sc.step(st, cap, 0.6 * f, rb.line_to(lvl(dst + up, dd)), hold=H(0.05))
+            sc.step(st, cap, 0.3 * f, rb.line_to(lvl(dst, dd)), hold=H(0.05))
+            sc.step(st, cap, 0.3 * f, rb.grip_to(OPEN_FUN), hold=H(0.05))
+            rb.release(parent)
+            sc.step(st, cap, 0.5 * f, rb.line_to(lvl(dst - dd * 150, dd)), hold=H(0.05))
+        K.fun_on = new
+        L.note(0, "Arm", f"the {new} funnel on the shuttle")
 
     def rack_to_balance(i, st, cap, f, H, detail):
         p0 = K.rack_cup(i) + (0, 0, CUP_GRASP)
@@ -664,16 +767,16 @@ def movie():
         """The cup the arm holds, onto the shuttle's fork at the hand-over outside the doser's -y panel."""
         ph = K.hand_cup() + (0, 0, CUP_GRASP)
         dh = hand_aim()
-        sc.step(st, cap, 1.4 * f, pre(lvl(ph - dh * 150 + (0, 0, 6), dh), lvl(ph + (0, 0, 6), dh)), hold=H(0.05))
-        sc.step(st, cap, 1.0 * f, rb.line_to(lvl(ph + (0, 0, 6), dh)), hold=H(0.05))
+        sc.step(st, cap, 1.4 * f, pre(lvl(ph - dh * 150 + (0, 0, 3), dh), lvl(ph + (0, 0, 3), dh)), hold=H(0.05))
+        sc.step(st, cap, 1.0 * f, rb.line_to(lvl(ph + (0, 0, 3), dh)), hold=H(0.05))
         sc.step(st, cap, 0.3 * f, rb.line_to(lvl(ph, dh)), hold=H(0.05))
         sc.step(st, cap, 0.4 * f, rb.grip_to(OPEN_CUP), hold=H(0.05))
         rb.release(car.fork_group)
         sc.step(st, cap, 0.8 * f, rb.line_to(lvl(ph - dh * 150, dh)), hold=H(0.05))
 
     def weigh(i, value, what, st, cap, f, H, detail, still=None):
-        """The reading settles with the shield's door shut and the station still: the cup is weighed where it was
-        dosed (round 14: the module stays docked and tilted while it is on the post, its auger stopped)."""
+        """The reading settles with the shutter shut and the station still: the cup is weighed where it was dosed
+        (the module stays docked and tilted while it is on the post, its auger stopped)."""
         def settle(u, value=value):
             v = value + 0.0007 * math.sin(u * 19) * (1 - u)
             L.note(2, "HR-202i", f"{v:.4f} g{'  stable: ' + what if u > 0.85 else ''}")
@@ -690,8 +793,8 @@ def movie():
         sc.step(st, cap, 0.8 * f, rb.line_to(lvl(ph, dh)), hold=H(0.05))
         sc.step(st, cap, 0.4 * f, rb.grip_to(GRIP_CUP), hold=H(0.05))
         rb.grasp(f"cup{i}")
-        sc.step(st, cap, 0.3 * f, rb.line_to(lvl(ph + (0, 0, 6), dh)), hold=0.0)
-        sc.step(st, cap, 0.8 * f, rb.line_to(lvl(ph - dh * 150 + (0, 0, 6), dh)), hold=H(0.05))
+        sc.step(st, cap, 0.3 * f, rb.line_to(lvl(ph + (0, 0, 3), dh)), hold=0.0)
+        sc.step(st, cap, 0.8 * f, rb.line_to(lvl(ph - dh * 150 + (0, 0, 3), dh)), hold=H(0.05))
 
     def balance_to_rack(i, st, cap, f, H, detail):
         d1 = rack_aim(i)
@@ -707,8 +810,8 @@ def movie():
         sc.step(st, cap, 0.7 * f, rb.line_to(lvl(c_r - d1 * bk, d1)), hold=H(0.05))
 
     def dock(m, st, cap, f, H, detail, ghost=False, cam=None):
-        """Index to module m if it isn't at the station, dock it and tilt it 30°: v5's EC then stands clear of the post,
-        which it parks over (round 14: a cup is on the post only while a module is docked and tilted)."""
+        """Index to module m if it isn't at the station, dock it and tilt it 30° (v12's EC parks 361 mm up and over;
+        the post and the cup stand clear under it whatever it does)."""
         if car.state["shift"] != car.index_to(m):
             L.note(1, "Doser", f"indexing to module {m + 1}")
             sc.step(st, cap, 2.2 * f, car.to(shift=car.index_to(m)), hold=H(0.1), cam_to=cam)
@@ -727,12 +830,12 @@ def movie():
         L.note(1, "Doser", f"module {m + 1} parked")
 
     def dose(i, layer, st, caps, f, H, detail, still=None, still_w=None, weigh_what=""):
-        """Round 14's station cycle for one layer: index, dock and tilt with the post empty; the shuttle sets cup i on
-        the nest inside the draft shield and the door shuts; dose by weight (v5's dose-to: quarter turns, a reading
-        after each) through the shield's open top, 45 mm into the bore (layer 0: the alloying powder, to its column;
-        layer 1: the top-up, to the set plug's line); one reverse turn at the tilt with the cup still under the exit;
-        the reading settles with the door shut; the shuttle takes the cup out; tilt back and park.
-        caps: (docking and in, dosing, weighing, out)."""
+        """Round 21's station cycle for one layer: index, dock and tilt with the post empty; the shuttle sets cup i in
+        the nest and stays, its funnel over the cup's mouth; dose by weight (quarter turns, a reading after each), 56 mm
+        onto the funnel's cone and down its stem into the bore (layer 0: the alloying powder, to its column; layer 1:
+        the top-up, to the set plug's line); one reverse turn at the tilt with the cup still under the exit; the
+        shuttle backs out and the shutter shuts, and the reading settles; the shuttle takes the cup out; tilt back and
+        park. caps: (docking and in, dosing, weighing, out)."""
         metal, pw = SLOTS[i]
         pr = PRUN[metal]
         pname = pw if layer == 0 else AP.TOPUP[metal][0]
@@ -743,7 +846,7 @@ def movie():
         g0 = cup_g[metal] if layer == 0 else read[i][0]           # on the pan before this dose
         ghost = m == MODULE["Si"]
         seat = K.bal_cup()
-        cam_dose = cam_near(seat, (-230.0, -330.0, 120.0), (0.0, 0.0, 70.0))
+        cam_dose = cam_close()
         c_in, c_dose, c_weigh, c_out = caps
         dock(m, st, c_in, f, H, detail, ghost=ghost, cam=cam_wide_dose() if detail else None)
         L.note(2, "HR-202i", "0.0000 g  tared (the post)")
@@ -789,6 +892,7 @@ def movie():
         sc.step(st, c_dose, 0.7 * f, car.to(spin=spin0 + 2 * math.pi), hold=H(0.05))
         K.cut(i, False, sleeve=None)
         value = read[i][0] if layer == 0 else read[i][1]
+        shuttle_back(i, st, c_weigh, f, H, detail)
         weigh(i, value, weigh_what, st, c_weigh, f, H, detail, still=still_w)
         shuttle_out(i, st, c_out, f, H, detail)
         L.note(2, "HR-202i", "0.0000 g")
@@ -796,20 +900,14 @@ def movie():
 
     def reweigh(i, st, caps, f, H, detail, value, what, still=None):
         """Round 14 (Sterling: "We should probably be weighing the cups again after doing the press fit"): the pressed
-        cup back on the nest, read, out. The module at the station docks and tilts (no auger turn: it was turned back
-        after its dose) only so the EC stands clear of the post."""
+        cup back on the nest, read, out. Round 21: v12's carriage stays parked for it (v5's parked over the post)."""
         c_in, c_weigh, c_out = caps
-        mod = next(k for k in range(CR.N_MODULES) if car.index_to(k) == car.state["shift"])
-        L.note(1, "Doser", f"module {mod + 1} docking, no dose: clear of the post")
-        sc.step(st, c_in, 1.2 * f, car.to(ext=CR.DOCK_EXT, magnet_on=True), hold=H(0.1),
-                cam_to=cam_wide_dose() if detail else None)
-        sc.step(st, c_in, 1.3 * f, car.to(tilt=CR.TILT), hold=H(0.05))
         L.note(2, "HR-202i", "0.0000 g  tared (the post)")
         shuttle_in(i, st, c_in, f, H, detail)
+        shuttle_back(i, st, c_weigh, f, H, detail)
         weigh(i, value, what, st, c_weigh, f, H, detail, still=still)
         shuttle_out(i, st, c_out, f, H, detail)
         L.note(2, "HR-202i", "0.0000 g")
-        undock(mod, st, c_out, f, H)
 
     def topup_g(i):
         """The top-up, from the weighed alloying dose: for Cu-10Ni the Cu that keeps the cup at 10 wt % Ni; for
@@ -820,6 +918,24 @@ def movie():
         if metal == "Cu":
             return 9.0 * m_pw - pr["cup_plus_plug_g"]
         return pr["top_up_g"]
+
+    def funnel_for(pname, st, f, H, detail):
+        """Round 21: the powder's own funnel onto the shuttle, if another is on it (the first cup of a powder only)."""
+        if K.fun_on == pname:
+            return
+        fam = {"Al": "blue, the Al family's colour", "Cu": "orange, the Cu family's colour"}[FUN_FAMILY[pname]]
+        cap = (f"The powder changes, so the funnel does: one funnel per powder, so none carries another's dust. The arm "
+               f"takes the {K.fun_on} funnel off the shuttle's upper tine by its band, level, sets it back in its seat "
+               f"on the stand and puts the {pname} funnel on (its band {fam}, the powder's name on it)."
+               if detail else None)
+        # round 21 (#518 review): from high on the +x -y side, over the stand, so the arm comes in from the edge of the
+        # view; from -x -y its upper arm and forearm filled it
+        cam = cam_near(sc.world("fstand")[:3, 3], (416.0, -440.0, 740.0), (-80.0, 60.0, 100.0))
+        sc.step(st, cap, 0.5 * f, None, hold=0.6 if detail else 0.0, cam_to=cam if detail else None,
+                labels=[(f"the {pname} funnel", K.fstand_grasp(pname) + (0, 0, 40), (0.80, 0.78)),
+                        (f"the {K.fun_on} funnel, on the shuttle", K.tine_grasp() + (0, 0, 40), (0.70, 0.12))]
+                if detail else ())
+        swap_funnel(pname, st, cap, f, H, detail)
 
     # ------------------------------------------------------------------ layer 1: the alloying powder, weighed
     def layer1(i, fast):
@@ -836,21 +952,25 @@ def movie():
         caps = (None, None, None, None)
         if detail:
             cap = (f"The {A.ROBOT_NAME} takes an empty {CUP_NAME[metal]} cup from the rack, level, and sets it on the "
-                   f"fork of our shuttle outside the doser (no gripper fits past v5's frame posts to the balance)."
-                   if first else f"The first Cu cup in full, as the Al cups.")
-            caps = ((f"With the dose post empty, the carousel brings module {MODULE[pw] + 1} ({pw}) to the station; "
-                     f"the P16s lift the electronics carriage to dock it and it tilts 30°, which takes the carriage "
-                     f"clear of the post (it parks right over it). Our shield's door slides open and the shuttle sets "
-                     f"the cup in the nest on the post: a 4 mm ring round its foot holds it, the fork drops on down "
-                     f"the nest's grooves and backs out, and the door shuts." if first else
-                     f"Module {MODULE[pw] + 1} (Ni) docks and tilts; the cup goes into the nest."),
-                    (f"v5's dose-to turns the auger a quarter turn at a time and reads the balance after each, to "
-                     f"{pr['alloying_g']:.2f} g: the powder falls 45 mm into the cup's 1/2 in bore (153 mm before), "
-                     f"inside the shield, up to {pr['column_mm_alloying']:.0f} mm; then one turn back, the cup still "
+                   f"tines of our shuttle outside the doser, under the Si funnel on its upper tine (the 108 mm between "
+                   f"v12's -y rungs won't pass the gripper's 127 mm knuckles)." if first else
+                   f"The first Cu cup in full, as the Al cups, under the Ni funnel.")
+            caps = ((f"With nothing on the post, the carousel brings module {MODULE[pw] + 1} ({pw}) to the station; "
+                     f"the P16s lift the electronics carriage to dock it and it tilts 30°. Our shutter over the notch "
+                     f"in the balance's -y door slides open and the shuttle carries the cup in under its funnel: low "
+                     f"between the frame's rungs, up 96 mm, level into the chamber. It lowers the cup into the nest on "
+                     f"our dose post (a 4 mm ring round its foot) and goes on 4 mm down the nest's grooves; the funnel "
+                     f"stays over the cup's mouth, 4 mm up." if first else
+                     f"Module {MODULE[pw] + 1} (Ni) docks and tilts; the cup goes into the nest under the Ni funnel."),
+                    (f"Dose-to turns the auger a quarter turn at a time and reads the balance after each, to "
+                     f"{pr['alloying_g']:.2f} g: the powder falls 56 mm onto the funnel's 32 mm cone (v12 doses into a "
+                     f"beaker 33 mm down; round 14's cup was 45 mm down, round 9's 153) and its stem puts it in the "
+                     f"cup's 1/2 in bore, up to {pr['column_mm_alloying']:.0f} mm; then one turn back, the cup still "
                      f"under the exit. Cut open here: the bore fills from the 118° drill point." if first else
                      f"Module {MODULE[pw] + 1} doses {pr['alloying_g']:.2f} g of Ni, {pr['column_mm_alloying']:.0f} mm "
                      f"up the bore."),
-                    (f"The door shut and the station still, the reading settles: {r:.4f} g, the cup's "
+                    (f"The shuttle backs out with the funnel and the shutter shuts; the station still, the reading "
+                     f"settles: {r:.4f} g, the cup's "
                      f"{cup_g[metal]:.2f} g (weighed once, when it was turned) plus {r - cup_g[metal]:.4f} g of {pw} "
                      f"against {pr['alloying_g']:.2f} g. Inside ±{TOL * 100:.0f} % (assumed), it goes on; a short cup "
                      f"gets another quarter turn where it stands." if first else
@@ -859,6 +979,7 @@ def movie():
                     "The shuttle brings it out, the module tilts back and parks; back to the rack, to wait for its "
                     "top-up.")
             L.note(0, "Arm", f"{CUP_NAME[metal]} cup {i + 1}: rack to the balance")
+        funnel_for(pw, st, f, H, detail)
         rack_to_balance(i, st, cap, f, H, detail)
         park(st, f, H, cam=cam_wide_dose() if detail else None, cap=cap)
         dose(i, 0, st, caps, f, H, detail, still="dose" if first else None, still_w="weigh" if first else None,
@@ -886,7 +1007,8 @@ def movie():
             cap = (f"Then the top-up, the cup's own metal: back to the doser's shuttle." if first else
                    f"The first Cu cup again, for its Cu.")
             caps = ((f"Module {MODULE[top_name] + 1} ({top_name}) comes to the station, docks and tilts; the cup goes "
-                     f"back into the nest." if first else f"Module {MODULE[top_name] + 1} (Cu) docks; into the nest."),
+                     f"back into the nest, under the {top_name} funnel." if first else
+                     f"Module {MODULE[top_name] + 1} (Cu) docks; into the nest, under the Cu funnel."),
                     (f"Module {MODULE[top_name] + 1}, {top_name}: {g_top:.2f} g tops the bore up to where the plug "
                      f"will stand, {pr['column_mm_set']:.0f} mm up, so the plug has powder to press. AlSi10Mg is itself "
                      f"10 % Si, so the cup stays Al-10Si." if first else
@@ -896,6 +1018,7 @@ def movie():
                      f"{pr['column_mm_set']:.0f} mm up the bore."),
                     "Out, and back to the rack for its plug.")
             L.note(0, "Arm", f"cup {i + 1}: rack to the balance")
+        funnel_for(top_name, st, f, H, detail)
         rack_to_balance(i, st, cap, f, H, detail)
         park(st, f, H, cam=cam_wide_dose() if detail else None, cap=cap)
         dose(i, 1, st, caps, f, H, detail, weigh_what=f"{r2 - r1:.4f} g {top_name}")
@@ -966,7 +1089,10 @@ def movie():
             L.note(0, "Arm", "punch: rest to die")
         gp = vp.punch_grasp_rest()
         gd = vp.punch_grasp_die()
-        dp = aim(gp, [(150, 0), (0, 0), (0, AP.REST_POCKET + 20)], radial(gp))
+        # round 21 (V4): lifted 80 mm clear of its rest, not 20, before the move to the die: the fingers on the flange
+        # were level with the bore wand's handle on its rest 70 mm away, and the move's first frame took the right
+        # fingertip 3 mm into it (the first Cu cup, frame 3820)
+        dp = aim(gp, [(150, 0), (0, 0), (0, AP.REST_POCKET + 80)], radial(gp))
         dd = aim(gd, [(0, 32), (0, 2), (0, 0), (160, 0)], radial(gd))
         sc.step(st, cap, 1.3 * f, both(pre(lvl(gp - dp * 150, dp), lvl(gp, dp), AP.OPEN_FLANGE),
                                        rb.grip_to(AP.OPEN_FLANGE)), hold=H(0.05))
@@ -974,7 +1100,7 @@ def movie():
         sc.step(st, cap, 0.4 * f, rb.grip_to(AP.GRIP_FLANGE), hold=H(0.05))
         rb.grasp("vp_punch")
         vp.punch_at = "held"
-        sc.step(st, cap, 0.6 * f, rb.line_to(lvl(gp + (0, 0, AP.REST_POCKET + 20), dp)), hold=H(0.05))
+        sc.step(st, cap, 0.6 * f, rb.line_to(lvl(gp + (0, 0, AP.REST_POCKET + 80), dp)), hold=H(0.05))
         sc.step(st, cap, 1.1 * f, pre(lvl(gd + (0, 0, 32), dd), lvl(gd + (0, 0, 2), dd)), hold=H(0.05))
         sc.step(st, cap, 0.8 * f, rb.line_to(lvl(gd + (0, 0, 2), dd)), hold=H(0.05))
         sc.step(st, cap, 0.3 * f, rb.line_to(lvl(gd, dd)), hold=H(0.05))
@@ -1091,8 +1217,8 @@ def movie():
             cap = ("Pressed, the cup goes back to the doser to be weighed again (Sterling, PR #318), so a run records "
                    "each charge as pressed and catches powder lost at the press." if first else
                    "Back to the doser, to be weighed again.")
-            caps = (("The module at the station docks and tilts with no auger turn, only so the carriage stands clear "
-                     "of the post; the cup goes into the nest." if first else "Into the nest."),
+            caps = (("The cup goes back into the nest, under the AlSi10Mg funnel; nothing is dosed, and the module "
+                     "at the station stays parked." if first else "Into the nest."),
                     (f"{meas:.4f} g: {r2:.4f} g before pressing plus its {plug_g:.4f} g plug (weighed once, when it "
                      f"was turned) is {expect:.4f} g, so {1000 * (meas - expect):+.1f} mg: inside ±1.0 mg, no powder "
                      f"lost. The reading goes into the run's record with the cup's serial." if first else
@@ -1224,7 +1350,7 @@ def movie():
     # ------------------------------------------------------------------ 4. the four Cu cups' Ni
     layer1(4, fast=False)
     cap = (f"Then the Cu-10Ni run, the other three Cu cups' Ni, faster: {pc['alloying_g']:.2f} g each, dosed by "
-           f"weight. Nothing but the cup touches the powder, so no Al run powder reaches a Cu cup.")
+           f"weight. Only the cup and that powder's own funnel touch it, so no Al run powder reaches a Cu cup.")
     sc.step(f"4/{n}", cap, 0.5, None, hold=0.9, cam_to=CAM_WORK)
     for i in (5, 6, 7):
         with_caption(sc, cap, lambda i=i: layer1(i, fast=True), cut=True)

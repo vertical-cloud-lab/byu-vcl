@@ -21,3 +21,6 @@ out/r18/
 out/r19/
 # round 21: render_r21.py's folder, for the three render runs of part 2 (part 1 drew no clip)
 out/r21/
+# round 21, V4 (issue 518): the short check renders of the changed moments (VIZ3D_ONLY); kept on the Hugging Face
+# dataset, each file's path and sha256 in out/r21v4.json; the stills from them are in out/r21v4_stills/
+out/r21v4/

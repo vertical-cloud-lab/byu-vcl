@@ -59,6 +59,7 @@ import pyvista as pv
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 from scipy.spatial.transform import Rotation, Slerp
 
+import colour_coding as CC
 import scene
 scene.GIF_FPS = 5                     # a ~90 s GIF under 4.9 MB: 5 fps at 640 x 360 (the MP4 keeps every frame)
 scene.GIF_SIZE = (640, 360)
@@ -1466,7 +1467,7 @@ def stage_meshes() -> dict:
 
     def tf(mesh):
         return mesh.transform(F, inplace=False)
-    ours, dark, steel = (0.20, 0.42, 0.75), (0.14, 0.24, 0.42), (0.78, 0.79, 0.81)
+    ours, dark, steel = CC.OURS_RGB, CC.OURS_DK_RGB, (0.78, 0.79, 0.81)    # ours: the neutral (round 21, V4)
     base = _bx(-78.0, 78.0, -78.0, 78.0, -L - 4.0, -L)                          # on the door's port boss
     base = base.merge(_bx(64.0, 84.0, -14.0, 14.0, -L, -6.0))                    # the u screw's bearing block (up-slope)
     bell = None

@@ -101,6 +101,19 @@ def seats() -> dict[str, np.ndarray]:
     return out
 
 
+def tilted(Tw: np.ndarray, deg: float = -20.0, up: float = 4.0) -> np.ndarray:
+    """Round 21 (#518): a pose from seats() pointing down, tilted `deg` about the gripper's closing axis and `up` mm
+    higher, as animate.workflow's vdown. v12's shuttle fork is 41 mm outside its -y panel, and a gripper pointing straight
+    down there puts the UR10e's wrists through the panel; the vial stays upright in it if it is taken and set down tilted
+    the same way (spin 90 at the rack, 180 at the fork), and 4 mm higher keeps the tilted fingertips out of the rack."""
+    a = np.radians(deg)
+    R = np.eye(4)
+    R[1:3, 1:3] = [[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]
+    out = np.asarray(Tw, float) @ R
+    out[2, 3] += up
+    return out
+
+
 def main():
     res = {}
     seeds = [np.radians(q) for q in ((-90, -100, 120, -110, -90, 0), (-90, -60, 90, -120, -90, 0),

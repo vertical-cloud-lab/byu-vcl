@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
+import colour_coding as CC
+
 HERE = Path(__file__).resolve().parent
 IN = 25.4
 
@@ -56,7 +58,8 @@ PLUG_SEAT = 0.0          # plug top flush with the rim: F1 is as long as the cup
 AL_5N = (0.84, 0.85, 0.87)
 CU = (0.80, 0.46, 0.28)
 STEEL = (0.42, 0.43, 0.47)
-PRINT = (0.10, 0.55, 0.55)          # PETG teal, as lab_models' printed holders
+PRINT = CC.OURS_RGB                 # our printed parts: the neutral (round 21, V4; was PETG teal, as lab_models'
+#                                     printed holders still are: colour_coding.OURS_RGB)
 POWDERS = {                         # name: (colour, tapped density g/cm3, source of the density)
     "Ni": ((0.47, 0.48, 0.47), 4.9, "assumed: 55 % of 8.91, a gas-atomized spherical powder tapped"),
     "Fe": ((0.30, 0.29, 0.29), 4.3, "assumed: 55 % of 7.87"),

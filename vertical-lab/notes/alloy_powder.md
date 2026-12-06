@@ -275,3 +275,34 @@ since chapter 7 shows the same trays and was being rendered with the current lay
 - **The XRF cup** goes through the arm's park pose between being taken and going over the hatch; the direct move
   couldn't be planned.
 - **The vial is turned over from 125 mm up, not 95,** clearing two fingertip touches that only showed at 15 fps.
+
+## Round 21, V4 (2026-12-05, [#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518)): the XRF's park retraces its approach
+
+Round 21's first part measured the arm 22.9 mm from a bay camera in this chapter: the forearm and the pan bracket of
+Shuttle 2's front unit (`baycamfrig2pan`), at frame 2793 ([`audit_baycam.py`](../audit_baycam.py), round 21 part 1).
+`BAYCAM_STEPS=80` (new: each sub-step's nearest approach under 80 mm) put it in one move: the park after the cup is
+left on the XRF's lift ring (6/7, frames 2782-2803). That park was planned afresh from over the hatch and went round
+the hood by three via poses, one of which swung the forearm up past the bracket. The approach to the same pose, planned
+from park a few seconds earlier with two via poses, keeps more than 80 mm.
+
+**The change:** the arm goes back to park along the approach's own joint path, reversed (`robot.Robot.last_path`, kept
+by every joint move since this round), in 2.0 s instead of 1.4 (the path is the approach's length). Over the hatch the
+arm's joints are the same at both ends (the line up from the ring returns to the approach's pose exactly), so nothing
+is added before it.
+
+| Audit (whole chapter, `VLAB_ONLY_TRAYS=DEM`, 15 fps) | Before (round 21 part 1) | After |
+| --- | --- | --- |
+| Frames checked | 2,625 | 2,634 (the park is 9 frames longer) |
+| Arm frames in collision | 0 | 0 |
+| Moving-part frames | 0 | 0 |
+| MiR250 bodies, frames in collision | 0 | 0 |
+| Bay cameras: frames in collision | 0 | 0 |
+| The arm's nearest approach to a bay camera | **22.9 mm** (forearm, `baycamfrig2pan`, 6/7) | **63.8 mm** (the gripper's camera, `baycamf`, 5/7, the hopper) |
+
+`ARM_AUDIT=1 VLAB_ONLY_TRAYS=DEM VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_powder.py`
+(12.5 min): [`alloy_powder.json`](../out/collisions/alloy_powder.json),
+[`alloy_powder_baycam.json`](../out/collisions/alloy_powder_baycam.json),
+[`alloy_powder_mir.json`](../out/collisions/alloy_powder_mir.json). The next three are unchanged: 63.8 mm at the hopper
+(5/7), 65.8 mm putting the XRF cup on the MiR and 70.5 mm at the SEM (4/7), all to Shuttle 2's front unit. The move is
+drawn in `out/r21v4/alloy_powder.mp4` (kept on the Hugging Face dataset, `out/r21v4.json`); the chapter is drawn again
+in the merged render (`python3 render_r21.py queue ch4`).

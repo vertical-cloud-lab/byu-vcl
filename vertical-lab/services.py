@@ -2086,7 +2086,8 @@ def movie_bay_camera(data, idata):
     seeds = [np.radians(q) for q in ((-90, -100, 120, -110, -90, 0), (-90, -60, 90, -120, -90, 0),
                                      (-60, -80, 100, -110, -90, 0), (-120, -80, 100, -110, -90, 0))]
     seats = reach.seats()
-    rack, cup = seats["vial rack (tray B)"], seats["multi-doser shuttle fork (tray B)"]
+    # round 21 (#518): both tilted 20 degrees about the closing axis (reach.tilted), so the wrist clears v12's -y panel
+    rack, cup = reach.tilted(seats["vial rack (tray B)"]), reach.tilted(seats["multi-doser shuttle fork (tray B)"])
     # round 14: the vial comes 30 mm straight up out of its seat first (round 13's audit: the joint move from the
     # seat to 140 mm over it took the vial 3 mm into the rack for two frames)
     poses = [T((0, 0, 140)) @ rack, rack, T((0, 0, 30)) @ rack, T((0, 0, 140)) @ rack, T((0, 0, 130)) @ cup, cup,

@@ -123,3 +123,43 @@ The ribs, the walls under the 45 deg bars, the comb, the troughs and the 45 deg 
 E8 subsize bar (100 mm, 10 mm grip ends, 6 mm thick); none is a product. The catches stand clear of the wire's plane
 (at least 1.4 mm in front of the face). Flushing may still move a bar as it comes free (MMS); the 0.5 mm settle and
 the walls round each bar are there for that, but whether 0.5 mm is enough is untested.
+
+## Round 21 (V4, #518): the 45 deg bars in chapter 5
+
+Chapter 5 (`alloy_workflow.py`, the end of its section 5) now runs set-up 3 on its EDM: a second plate with four bars
+at 45 deg goes on the chapter's receiver, one pass of the wire frees them into cradles, and the arm lifts each one off
+along its own axis onto a stand (notes/alloy_workflow.md, round 21). The chapter imports the geometry from
+`edm_orientations.py`: `bar45`, `cradle45`, `P45` (set-up 3's four feet, now a constant that `panel_45` uses too), and
+`D45`, `UP45`, `SUP_T` and `FOOT_IN`, which were numbers inside `bar45` until now. The figures are unchanged: the new
+keywords default to what they drew. What the set-up needed once a robot had to handle it:
+
+- **The figures' 45 deg bars start 6 mm in front of the plate.** `bar45`'s comment said "foot 6 mm inside the plate",
+  but its code put the bar's end 6 mm *in front of* the face, along the axis (6 to 106 mm), so in panels 3 and 4 only the
+  support walls reach the plate. As printed, the foot is in the plate. `bar45(buried=True)` puts it `FOOT_IN` (6 mm)
+  inside, so the wire cuts the oblique foot, 84.9 mm^2 (the 10 x 6 mm grip end at 45 deg), and the roots of the 15
+  walls, 84.0 mm^2 (8 x 0.7 mm each): 168.9 mm^2 a bar, 675 mm^2 for four, 34 s a bar and 2.3 minutes for the plate at
+  GF's 300 mm^2/min (the estimate above, "well under a minute" a bar, holds). Measured on the meshes, as the caps that
+  `clip_closed_surface` leaves at the wire's plane.
+- **The cradle's stop stands in the bar.** `cradle45`'s stop is 10-12 mm out along the axis and rises 9 mm off the
+  channel's floor, to 5.5 mm over the bar's axis: inside the figures' bars, which start at 6 mm. In the EDM the chapter
+  leaves it off (`stop=False`): the plate's face, 0.15 mm behind the cut, holds the bar's lower end. On the chapter's
+  stand the stop is kept and the bar sits 15.1 mm further up the channel, its lowest corner 0.3 mm off the stop.
+- **The cradle as drawn runs under the specimen fingers.** The chapter takes every bar 13 mm from its free end with
+  blades 4 mm thick and 8 mm tall either side of the grip end, reaching 10 mm past the grasp point (`ur_arm.SPEC_FINGER`);
+  a channel to 98 mm puts its walls where the blades close, as chapter 5's lower trough did before round 11.
+  `cradle45(reach=...)` shortens it, to 68 mm in the EDM and 83 mm on the stand, the blades' tips 3 mm clear.
+- **There is no room for them on chapter 5's plate.** On edge, the chapter's comb (walls 75 mm tall, from 58.5 mm left of
+  the plate's centre to 53.5 mm right of it) and its troughs fill the front of the plate's lower half, which is where a
+  45 deg bar's foot has to be for its walls (67 mm of rise) to land on a 170 mm plate. The comb can't drop out of their
+  way either: the wire head's lower guide passes 7.5 mm under its ejector block, and dropped, the comb's arms and block
+  lie in the guide's path everywhere but past 207 mm either side of the plate's centre. So the 45 deg bars come on a
+  second plate, and their cradles take the comb's place, on a crossbar in front of the plate and two arms round its
+  sides to the angle plate, where the comb's arms run but 13.5 mm lower (the lower guide passes 28 mm under them).
+- **No rinse with the supports on.** With its walls a bar is 63 mm across at its upper end, and the chapter's IPA jar is
+  28 mm inside, so the bars wait on the stand until their supports come off (not shown).
+- **Picked level, lifted along the axis.** "Taken by its upper (free) end and lifted off its cradle along its own axis"
+  (above) works with the specimen fingers level, as chapter 5 takes its flat bars: they close across the bar's width, so
+  the gripper may point any way in the bar's own plane, and level, the blades stand over the bar and its supports
+  (whose walls are 8 mm wide, the blades 10.3 mm apart) and clear of the cradle. Pointing down the bar's axis instead,
+  wrist 1 ran into the EDM's upper housing, for 18 frames at the first bar and 6 at each of the others (the first
+  audit). The lift is a straight move of the grasp point along the axis, 100 mm, before the joint move to the stand.

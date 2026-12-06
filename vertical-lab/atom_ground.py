@@ -36,12 +36,14 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
+import colour_coding as CC
+
 SS = (0.78, 0.79, 0.81)              # stainless plate
 SS_DK = (0.55, 0.57, 0.60)
 GRN_YEL = (0.30, 0.65, 0.20)         # bonding leads and the plates' terminals
 INSUL = (0.12, 0.12, 0.13)
 CU_GRAPHITE = (0.20, 0.17, 0.15)     # the shoes' copper-graphite blocks
-OURS = (0.20, 0.42, 0.75)            # our brackets (blue, as in atom_nilfisk)
+OURS = CC.OURS_RGB                   # our brackets: the neutral (round 21, V4: was blue, which now means Al)
 LAMP = dict(off=(0.35, 0.35, 0.36), amber=(1.00, 0.62, 0.05), green=(0.10, 0.90, 0.25), red=(0.90, 0.10, 0.08))
 
 # ---------------------------------------------------------------------------------------------------- the MiR's shoes

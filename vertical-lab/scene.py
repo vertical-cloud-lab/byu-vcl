@@ -44,6 +44,12 @@ GIF_SIZE = (800, 450)
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 PREVIEW = bool(os.environ.get("PREVIEW"))   # render only the last frame of each sub-step, to /tmp
 AUDIT = bool(os.environ.get("ARM_AUDIT"))   # render nothing; check the arms every frame -> out/collisions/ (collide.py)
+# round 21 (V4): VIZ3D_ONLY=<regex> draws only the sub-steps whose "label caption" matches (case-insensitive), for a
+# few seconds of a changed moment without the whole clip. Every frame is still stepped (update(u), the camera, the
+# frame hooks, so an inline audit still sees all of them); the rest are counted, not drawn. The MP4 holds the drawn
+# frames only, and the JSON's "only" lists their ranges in the whole clip's numbering.
+import re as _re  # noqa: E402
+ONLY = _re.compile(os.environ["VIZ3D_ONLY"], _re.I) if os.environ.get("VIZ3D_ONLY") else None
 
 
 FLATTISH = {"skin", "panel", "roof", "floor", "walls", "counter"}      # big flat parts: no sheen, so GIFs compress
@@ -604,6 +610,15 @@ class Scene:
                 self.auditor.picture(self)
             self.n += n
             return None
+        if ONLY is not None and not PREVIEW:
+            if not self.__dict__.get("_only_on", True):
+                self.n += n
+                return None
+            rr = self.__dict__.setdefault("_only_ranges", [])
+            if rr and rr[-1][1] == self.n - 1:
+                rr[-1][1] = self.n + n - 1
+            else:
+                rr.append([self.n, self.n + n - 1])
         base = self.render_base()
         anchors = [self.project(xyz) for _, xyz, _, _ in self.labels]
         # HD: the text keeps the share of the frame it has at 1280 x 720
@@ -639,6 +654,8 @@ class Scene:
         start = self.n
         self.label = label
         self.caption = " ".join(caption.split())
+        if ONLY is not None:
+            self._only_on = bool(ONLY.search(f"{label} {self.caption}"))
         if self.n == 0 and not PREVIEW:
             # a clean establishing view first (no leader labels): it shows during the tutorial's crossfade
             self.labels = []
@@ -707,6 +724,8 @@ class Scene:
                 proc.stdin.close()
                 proc.wait()
         meta = dict(name=self.name, fps=FPS, n_frames=self.n, size=list(self.size), substeps=self.substeps)
+        if ONLY is not None:
+            meta["only"] = dict(regex=ONLY.pattern, drawn=self.__dict__.get("_only_ranges", []))
         jpath = (self.mp4_dir if CLEAN or HD else OUT).joinpath(f"{self.name}.json")
         jpath.parent.mkdir(parents=True, exist_ok=True)          # out/clean/instruments/ when no clean MP4 made it
         jpath.write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")

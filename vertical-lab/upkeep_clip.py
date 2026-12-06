@@ -718,35 +718,50 @@ def movie():
                      ("its seat on the MiR's deck (ours)", tuple(w_top + (0, -20, -40)), (0.62, 0.62))])
         L.fetch("B", st["lbl"], st["cap"], fast=0.5, cam=A.CAM_WORK, hold=0.1)
         p_hand = rig_w(C.vessel_at("vial", 1.0, 0.0) + (0, 0, GRIP_UP))
-        cam_close = [tuple(rig_w(pan + (-430.0, -520.0, 190.0))), tuple(rig_w(pan + (0.0, 0.0, 60.0))), (0, 0, 1)]
+        # round 21 (#518): v12's hand-over is 41 mm outside its -y panel, and pointing straight down there the UR10e's
+        # wrists 2 and 3 and its camera went through the panel (the r21v4 audit: frames 391-429 and 824-853); the joint
+        # move back to the deck then took the upper arm and forearm through the MiR's cabinet. As animate.workflow's
+        # vial: the weight is carried with the gripper tilted 20 degrees about its closing axis, the weight upright in
+        # it, the wrist leaning away from the panel (spin 180). At the deck too: spin 90 there, leaning toward the
+        # arm's base as the 9:22 clip's vial does at the holder, folded the arm into itself at the weight's low grasp
+        # (the second r21v4 audit: upper arm against wrist 1 and shoulder against forearm, 42 frames)
+        w_tilt = np.radians(-20.0)
+        R_tilt = np.eye(4)
+        R_tilt[1:3, 1:3] = [[np.cos(w_tilt), -np.sin(w_tilt)], [np.sin(w_tilt), np.cos(w_tilt)]]
+
+        def wdown(p, spin=180.0):
+            return A.down(p, spin) @ R_tilt
+        # round 21 (#518): straight through v12's -y port and the balance's door, as animate.workflow's (from -x -y,
+        # v12's frame post and carousel hid the nest)
+        cam_close = [tuple(rig_w(pan + (40.0, -420.0, 130.0))), tuple(rig_w(pan + (0.0, 0.0, 55.0))), (0, 0, 1)]
         say("2/3 A check between jobs", "The arm takes the weight by its body, as weight tongs would (no skin, no oil), "
                                        "and stands it on our vessel shuttle's fork outside the doser, where it sets the "
                                        "vials down.")
         status(L, Arm="the weight: deck to the shuttle")
-        Tg = A.down(w_top + (0, 0, GRIP_UP - WEIGHT_H), spin=180.0)
-        go(Tw=A.down(w_top + (0, 0, GRIP_UP - WEIGHT_H + 110), spin=180.0), secs=1.6, grip=0.0, cam=A.CAM_WORK)
+        Tg = wdown(w_top + (0, 0, GRIP_UP - WEIGHT_H))
+        go(Tw=wdown(w_top + (0, 0, GRIP_UP - WEIGHT_H + 110)), secs=1.6, grip=0.0, cam=A.CAM_WORK)
         lin(Tg, 0.8)
         step(0.4, rb.grip_to(GRIP_W))
         rb.grasp("w_weight")
-        lin(A.down(w_top + (0, 0, GRIP_UP - WEIGHT_H + 110), spin=180.0), 0.7)
-        go(Tw=A.down(p_hand + (0, 0, 120), spin=180.0), secs=1.6,
+        lin(wdown(w_top + (0, 0, GRIP_UP - WEIGHT_H + 110)), 0.7)
+        go(Tw=wdown(p_hand + (0, 0, 120), spin=180.0), secs=1.6,
            labels=[("our vessel shuttle", tuple(p_hand + (0, 0, 60)), (0.60, 0.30))])
-        lin(A.down(p_hand, spin=180.0), 0.8)
+        lin(wdown(p_hand, spin=180.0), 0.8)
         step(0.4, rb.grip_to(0.0))
         rb.release(car.fork_group)
-        lin(A.down(p_hand + (0, 0, 120), spin=180.0), 0.7)
-        say("2/3 A check between jobs", "The arm parks and the doser docks its carriage, which parks right over the dose "
-                                       "post otherwise (no module tilts: the weight is short enough). Our shield's door "
-                                       "opens, the shuttle sets the weight in the post's nest and backs out; the door "
-                                       "shuts. The HR-202i has no internal mass (A&D's HR-i manual: calibrate 'using a "
-                                       "weight that you have'), so this weight is its check, and once a month its "
+        lin(wdown(p_hand + (0, 0, 120), spin=180.0), 0.7)
+        say("2/3 A check between jobs", "The arm parks and the doser docks its carriage under the module at the station "
+                                       "(none tilts: the weight is short enough). Our shutter over the notch in the "
+                                       "balance's -y door slides open, the shuttle carries the weight in through the "
+                                       "-y port, sets it in the post's nest and backs out; the shutter shuts. The "
+                                       "HR-202i has no internal mass (A&D's HR-i manual: calibrate 'using a weight "
+                                       "that you have'), so this weight is its check, and once a month its "
                                        "calibration.")
         status(L, Arm="parked", Doser="carriage docked; shuttle in", **{"HR-202i": "0.0000 g  tared (the post)"})
         step(1.2, RB.both(rb.joint_to(PARK), car.to(ext=C.DOCK_EXT, magnet_on=True)), cam=cam_close)
         step(0.5, car.to(shield_door=1.0))
         step(1.8, car.to(shuttle=0.0),
-             labels=[("our draft shield, its door open", tuple(rig_w(pan + (-30, -60, 40))), (0.24, 0.24)),
-                     ("the dose post's nest, on the pan", tuple(rig_w(pan + (0, 0, -80))), (0.70, 0.66))])
+             labels=[("the dose post's nest, on the pan", tuple(rig_w(pan + (0, 0, -80))), (0.70, 0.66))])
         step(0.5, car.to(fork=A.SET_U), hold=0.0)
         car.reparent("w_weight", rig)
         step(0.3, car.to(fork=1.0))
@@ -757,9 +772,10 @@ def movie():
         def settle(v):
             r = WEIGHT["g"] * min(1.0, v * 1.15) + (TODAY_MG / 1000.0 if v > 0.85 else 0.0)
             sc.clock = ("HR-202i, 220 g x 0.1 mg", f"{r:9.4f} g" + ("  stable" if v > 0.85 else ""))
-        say("2/3 A check between jobs", "The door shut, the reading settles: 100.0001 g against the weight's certificate. "
-                                       "The shuttle lifts it off and back ten times (USP <41>'s repeatability; one is "
-                                       "shown), and the mean goes on the control chart against the lab's limits.")
+        say("2/3 A check between jobs", "The shutter shut, the reading settles: 100.0001 g against the weight's "
+                                       "certificate. The shuttle lifts it off and back ten times (USP <41>'s "
+                                       "repeatability; one is shown), and the mean goes on the control chart against "
+                                       "the lab's limits.")
         status(L, Doser="the check weight on the pan", **{"HR-202i": "settling"})
         # the reading's view: along cam_close's line of sight to the weight (clear of the doser's frame), 55 % closer,
         # the weight a third of the way across, so the control chart (the right 46 %) leaves it in view
@@ -806,17 +822,17 @@ def movie():
         step(0.5, car.to(shield_door=0.0))
         step(0.9, car.to(ext=0.0, magnet_on=False), hold=0.0)
         status(L, Arm="the weight: shuttle to the deck", Doser="")
-        go(Tw=A.down(p_hand + (0, 0, 120), spin=180.0), secs=1.4, grip=0.0, cam=A.CAM_WORK)
-        lin(A.down(p_hand, spin=180.0), 0.7)
+        go(Tw=wdown(p_hand + (0, 0, 120), spin=180.0), secs=1.4, grip=0.0, cam=A.CAM_WORK)
+        lin(wdown(p_hand, spin=180.0), 0.7)
         step(0.4, rb.grip_to(GRIP_W))
         rb.grasp("w_weight")
-        lin(A.down(p_hand + (0, 0, 120), spin=180.0), 0.6)
+        lin(wdown(p_hand + (0, 0, 120), spin=180.0), 0.6)
         seat_w = (sc.world("w_stand") @ np.r_[0, 0, STAND["h"] - STAND["pocket"], 1.0])[:3]
-        go(Tw=A.down(seat_w + (0, 0, GRIP_UP + 110), spin=180.0), secs=1.4)
-        lin(A.down(seat_w + (0, 0, GRIP_UP), spin=180.0), 0.7)
+        go(Tw=wdown(seat_w + (0, 0, GRIP_UP + 110)), secs=1.4)
+        lin(wdown(seat_w + (0, 0, GRIP_UP)), 0.7)
         step(0.4, rb.grip_to(0.0))
         rb.release("w_stand")
-        lin(A.down(seat_w + (0, 0, GRIP_UP + 110), spin=180.0), 0.6)
+        lin(wdown(seat_w + (0, 0, GRIP_UP + 110)), 0.6)
         status(L, Arm="parked")
         step(1.2, rb.joint_to(PARK))
         L.store("B", st["lbl"], st["cap"], fast=0.45, cam=CAM_OPEN, hold=0.1)

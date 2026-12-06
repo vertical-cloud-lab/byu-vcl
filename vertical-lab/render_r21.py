@@ -158,6 +158,51 @@ for _k, _v in V2_CHANGES.items():
     _c = CLIPS[_k]
     CLIPS[_k] = (_c[0], _c[1], _c[2], f"{_c[3]}; {_v}" if _c[3] else _v)
 
+# Round 21, V4 (#518): what V4's changes put in each job's picture, added to the last field above. V4 drew only short
+# checks of the moments it changed (out/r21v4.json) and one new clip, machining_route (below); the jobs are left to
+# the render after the merge. Every whole-lab scene (setup_lab.build) has the powder point with our station post
+# (powder_point.py, atom_nilfisk's fittings) and the machining cell's parts at rest (machining_cell.lab_parts), and,
+# where VLAB_ONLY_TRAYS keeps tray B, the multi-doser and the vacuum press; every atomizer clip on atom_base.build
+# has the powder point too. Whether a shot frames them is the render's to say.
+_PP = "our fittings at the powder point and the machining cell's printed parts in the neutral, not blue or teal (V4)"
+_B = "the multi-doser on tray B is powder-doser's v12, not v5, our parts on it and the press's rest in the neutral (V4)"
+_PPA = "our station post's fittings at the powder point in the neutral, not blue (V4)"
+V4 = {
+    "setup": f"{_PP}; {_B}",
+    "svc_cabling": f"{_PP}; {_B}",
+    "safety_batch": _PP,
+    "workflow": f"{_PP}; {_B}: the 9:22 clip doses on v12, the vial gripped 4 mm higher and seen through v12's -y "
+                "port (1,418 audited, was 1,425)",
+    "ch1": f"{_PP}; {_B}: the cups are dosed on v12 through one funnel per powder, swapped from a stand by the arm, "
+           "137 frames longer (3,572 audited, was 3,435); the crack's rims in the neutral; the punch lifted 80 mm off its "
+           "rest before the die (frame 3820's fingertip in the bore wand, new on v12, fixed)",
+    "ch4": f"{_PP}; the park after the XRF retraces the approach: the arm 63.8 mm from the nearest bay camera, was "
+           "22.9 (2,634 frames, was 2,625)",
+    "ch5": f"{_PP}; PR #328's bars printed at 45 deg cut on the wire EDM and lifted onto a stand: 504 frames in section "
+           "5 (CH5_45=0 leaves them out), sections 6 and 7 52 frames shorter (5,701 audited, was 5,249)",
+    "ch6": f"{_PP}; the MiR250 stops at the press 20 mm further east (X_PRESS -780): its skirt clears the dock "
+           "target's foot plate",
+    "ch7": _PP,
+    "upkeep": f"{_PP}; {_B}: the weight check re-staged for v12, the weight carried with the gripper tilted 20 deg "
+              "(0 arm frames of 1,513; 109 on v12 before); its captions for v12's shutter",
+    "svc_baycam": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 358 (V4)",
+    "basecams_vlm": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 289 (V4)",
+    "waste": _PP + ", in its own shot of the powder point",
+    "finale": f"{_PP}; {_B}",
+    "ch2": f"the shoes' brackets and crossbar and the plate's landing stage in the neutral; {_PPA}",
+    "ch3": _PPA,
+    "atom_container": f"the brush's grip and collars and the head magazine's pusher and stripper bar in the neutral; "
+                      f"{_PPA}",
+    "atom_vacuum": "the shoes' brackets and crossbar, the wand collars and our station post's fittings in the neutral "
+                   "(V4)",
+    "floorclean": "the wand's collar in the neutral (V4)",
+    "machining": "its printed parts in the neutral, not teal (V4)",
+    **{n: _PPA for n in ("atom_cameras", "atom_latch", "atom_plate", "atom_crucible_out", "atom_bn", "atom_crucible_in",
+                         "basecams_atom")},
+}
+for _n, _d in V4.items():
+    CLIPS[_n] = (*CLIPS[_n][:3], "; ".join(x for x in (CLIPS[_n][3], _d) if x))
+
 # round 21's timing runs: job -> (frames at the job's rate, seconds before its first frame, estimated minutes). icpms
 # and scaleup are V2's whole renders on the floor (2026-12-06, the two side by side: 01:25-01:40 and 01:26-01:37 UTC);
 # their seconds before the first frame are still the studio runs'.
@@ -180,6 +225,13 @@ TIMED = {
     "atom_bn": (2324, 9, 7.5), "atom_crucible_in": (2214, 15, 7.6), "machining": (2334, 3, 6.9),
     "floorclean": (500, 220, 6.4), "basecams_atom": (318, 8, 1.4), "finale": (1313, 175, 45.0),
 }
+
+# Round 21, V4 (#518): the machining cell's route driven on the lab's floor (mcell_route.py), a new clip. V4 drew it
+# whole (out/r21v4/machining_route.mp4, kept in byu-vcl/vertical-lab-renders: keep_r21.py get v4
+# machining_route.mp4), so it is in no group; its minutes are that render's, in a slot beside another job
+R.JOBS["machining_route"] = (["mcell_route.py"], {}, 6500, R.FPS_HEAVY, ["machining_route.mp4"])
+CLIPS["machining_route"] = ("machining_route", 21, "lab", "")
+TIMED["machining_route"] = (963, 87, 8.3)
 
 # A, B, C: the 45 jobs whose frames are older than round 19's, in three groups of about equal estimated time. Each
 # starts from one of the integration plan's three render runs (notes/integration-plan-2026-12-05.md, section 4.4):

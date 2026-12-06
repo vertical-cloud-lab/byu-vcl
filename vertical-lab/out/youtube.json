@@ -1,6 +1,6 @@
 {
  "channel": "UCKC7WzMu6QEh7O55zZlT2lw",
- "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day). Round 21's render run V2 (issue 516, 2026-12-05): its clips are under keys that start with ../r21/ (out/r21/ is git-ignored, so the file itself is kept in the private Hugging Face dataset byu-vcl/vertical-lab-renders at r21/v2/<path>, given as hf); each clip's JSON, out/clean/<path>.json, has the same sha256, both places and its audit counts under published (r21v2_publish.py).",
+ "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day). Round 21's render run V2 (issue 516, 2026-12-05): its clips are under keys that start with ../r21/ (out/r21/ is git-ignored, so the file itself is kept in the private Hugging Face dataset byu-vcl/vertical-lab-renders at r21/v2/<path>, given as hf); each clip's JSON, out/clean/<path>.json, has the same sha256, both places and its audit counts under published (r21v2_publish.py). Round 21's merge (#318, 2026-12-06): render runs V2 (PR #520), V3 (PR #521) and V4 (PR #526) merged on PR #318's branch. Each of their uploads is listed once: under ../r21/ (V2, V3) or ../r21v4/ (V4), with round, run, hf (the file's path in byu-vcl/vertical-lab-renders), replaces (the earlier uploads of the same clip it supersedes, [] for a new clip or check render) and, on each of those, superseded_by. V2's CubXL corrosion clip (E7Ap22k2g0A) supersedes round 15's (5EjJjsct7BI); V2's lengths are its clips' n_frames over fps.",
  "videos": {
   "../highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4": [
    {
@@ -135,7 +135,8 @@
     "run": "V3",
     "seconds": 14,
     "file": "out/r21/dag/route_dag_ch1.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch1.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch1.mp4"
    }
   ],
   "../r21/dag/route_dag_ch2.mp4": [
@@ -152,7 +153,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch2.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch2.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch2.mp4"
    }
   ],
   "../r21/dag/route_dag_ch3.mp4": [
@@ -169,7 +171,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch3.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch3.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch3.mp4"
    }
   ],
   "../r21/dag/route_dag_ch4.mp4": [
@@ -186,7 +189,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch4.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch4.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch4.mp4"
    }
   ],
   "../r21/dag/route_dag_ch5.mp4": [
@@ -203,7 +207,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch5.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch5.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch5.mp4"
    }
   ],
   "../r21/dag/route_dag_ch6.mp4": [
@@ -220,7 +225,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch6.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch6.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch6.mp4"
    }
   ],
   "../r21/dag/route_dag_ch7.mp4": [
@@ -237,7 +243,8 @@
     "run": "V3",
     "seconds": 7,
     "file": "out/r21/dag/route_dag_ch7.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/dag/route_dag_ch7.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/dag/route_dag_ch7.mp4"
    }
   ],
   "../r21/fabrication/form4.mp4": [
@@ -256,7 +263,8 @@
     "file": "out/r21/fabrication/form4.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form4.mp4)",
     "replaces": [
      "CUbPUI80hUw"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/form4.mp4"
    }
   ],
   "../r21/fabrication/form_cure.mp4": [
@@ -275,7 +283,8 @@
     "file": "out/r21/fabrication/form_cure.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form_cure.mp4)",
     "replaces": [
      "2onKGbvpitg"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/form_cure.mp4"
    }
   ],
   "../r21/fabrication/form_wash.mp4": [
@@ -294,7 +303,8 @@
     "file": "out/r21/fabrication/form_wash.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/form_wash.mp4)",
     "replaces": [
      "YxCa5PSPo70"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/form_wash.mp4"
    }
   ],
   "../r21/fabrication/lumenpnp.mp4": [
@@ -313,7 +323,8 @@
     "file": "out/r21/fabrication/lumenpnp.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/lumenpnp.mp4)",
     "replaces": [
      "C18_6trh74o"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/lumenpnp.mp4"
    }
   ],
   "../r21/fabrication/meltio_m450.mp4": [
@@ -332,7 +343,8 @@
     "file": "out/r21/fabrication/meltio_m450.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/meltio_m450.mp4)",
     "replaces": [
      "0Vyq16t4N4I"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/meltio_m450.mp4"
    }
   ],
   "../r21/fabrication/metalone.mp4": [
@@ -351,7 +363,8 @@
     "file": "out/r21/fabrication/metalone.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/metalone.mp4)",
     "replaces": [
      "Axw_rl1BmaM"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/metalone.mp4"
    }
   ],
   "../r21/fabrication/mprint.mp4": [
@@ -370,7 +383,8 @@
     "file": "out/r21/fabrication/mprint.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/mprint.mp4)",
     "replaces": [
      "A8v0xCkkITQ"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/mprint.mp4"
    }
   ],
   "../r21/fabrication/snowpod.mp4": [
@@ -389,7 +403,8 @@
     "file": "out/r21/fabrication/snowpod.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/snowpod.mp4)",
     "replaces": [
      "aj-lJrPx8AU"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/snowpod.mp4"
    }
   ],
   "../r21/fabrication/stencil.mp4": [
@@ -408,7 +423,8 @@
     "file": "out/r21/fabrication/stencil.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication/stencil.mp4)",
     "replaces": [
      "f3IpbzgKxV8"
-    ]
+    ],
+    "hf": "r21/v3/fabrication/stencil.mp4"
    }
   ],
   "../r21/fabrication_tour.mp4": [
@@ -427,7 +443,8 @@
     "file": "out/r21/fabrication_tour.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/fabrication_tour.mp4)",
     "replaces": [
      "8ecMvddUhmw"
-    ]
+    ],
+    "hf": "r21/v3/fabrication_tour.mp4"
    }
   ],
   "../r21/instruments/ded.mp4": [
@@ -446,7 +463,8 @@
     "file": "out/r21/instruments/ded.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/ded.mp4)",
     "replaces": [
      "QUKYkG9aHN4"
-    ]
+    ],
+    "hf": "r21/v3/instruments/ded.mp4"
    }
   ],
   "../r21/instruments/fumehood.mp4": [
@@ -463,7 +481,8 @@
     "run": "V3",
     "seconds": 17,
     "file": "out/r21/instruments/fumehood.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/fumehood.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/fumehood.mp4"
    }
   ],
   "../r21/instruments/fumehood_tray.mp4": [
@@ -480,7 +499,8 @@
     "run": "V3",
     "seconds": 14,
     "file": "out/r21/instruments/fumehood_tray.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/fumehood_tray.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/fumehood_tray.mp4"
    }
   ],
   "../r21/instruments/glovebox.mp4": [
@@ -499,7 +519,8 @@
     "file": "out/r21/instruments/glovebox.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/glovebox.mp4)",
     "replaces": [
      "zAk4NXNJ45U"
-    ]
+    ],
+    "hf": "r21/v3/instruments/glovebox.mp4"
    }
   ],
   "../r21/instruments/glovebox_tray.mp4": [
@@ -516,7 +537,8 @@
     "run": "V3",
     "seconds": 31,
     "file": "out/r21/instruments/glovebox_tray.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/glovebox_tray.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/glovebox_tray.mp4"
    }
   ],
   "../r21/instruments/hip.mp4": [
@@ -535,7 +557,8 @@
     "file": "out/r21/instruments/hip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/hip.mp4)",
     "replaces": [
      "KAL58L6OMJU"
-    ]
+    ],
+    "hf": "r21/v3/instruments/hip.mp4"
    }
   ],
   "../r21/instruments/packaging.mp4": [
@@ -554,7 +577,8 @@
     "file": "out/r21/instruments/packaging.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/packaging.mp4)",
     "replaces": [
      "mgmnR3Lg8Ss"
-    ]
+    ],
+    "hf": "r21/v3/instruments/packaging.mp4"
    }
   ],
   "../r21/instruments/powder_store_feed.mp4": [
@@ -571,7 +595,8 @@
     "run": "V3",
     "seconds": 22,
     "file": "out/r21/instruments/powder_store_feed.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/powder_store_feed.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/powder_store_feed.mp4"
    }
   ],
   "../r21/instruments/powder_store_lots.mp4": [
@@ -588,7 +613,8 @@
     "run": "V3",
     "seconds": 22,
     "file": "out/r21/instruments/powder_store_lots.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/powder_store_lots.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/powder_store_lots.mp4"
    }
   ],
   "../r21/instruments/storage.mp4": [
@@ -605,7 +631,8 @@
     "run": "V3",
     "seconds": 31,
     "file": "out/r21/instruments/storage.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/storage.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/storage.mp4"
    }
   ],
   "../r21/instruments/stream_cam.mp4": [
@@ -624,7 +651,8 @@
     "file": "out/r21/instruments/stream_cam.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/stream_cam.mp4)",
     "replaces": [
      "Kt4l8KxMPhI"
-    ]
+    ],
+    "hf": "r21/v3/instruments/stream_cam.mp4"
    }
   ],
   "../r21/instruments/tensile_h.mp4": [
@@ -641,7 +669,8 @@
     "run": "V3",
     "seconds": 17,
     "file": "out/r21/instruments/tensile_h.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/instruments/tensile_h.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/instruments/tensile_h.mp4"
    }
   ],
   "../r21/safety.mp4": [
@@ -658,7 +687,8 @@
     "run": "V3",
     "seconds": 55,
     "file": "out/r21/safety.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/safety.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/safety.mp4"
    }
   ],
   "../r21/safety_batch_r21_props.mp4": [
@@ -675,7 +705,8 @@
     "run": "V3",
     "seconds": 39,
     "file": "out/r21/safety_batch_r21_props.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/safety_batch_r21_props.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/safety_batch_r21_props.mp4"
    }
   ],
   "../r21/vlm_coupling.mp4": [
@@ -692,7 +723,8 @@
     "run": "V3",
     "seconds": 76,
     "file": "out/r21/vlm_coupling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/vlm_coupling.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/v3/vlm_coupling.mp4"
    }
   ],
   "alloy_atomize.mp4": [
@@ -1064,7 +1096,8 @@
     "commit": "dbadb02",
     "uploaded": "2026-11-04T09:18:17Z",
     "title": "Vertical cloud lab: the CubXL set up for corrosion testing, with an EZstat Pro potentiostat",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "E7Ap22k2g0A"
    }
   ],
   "instruments/ded.mp4": [
@@ -1984,7 +2017,12 @@
     "uploaded": "2026-12-05T22:26:15Z",
     "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
     "privacy": "unlisted",
-    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4"
+    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [],
+    "seconds": 26
    }
   ],
   "../r21/instruments/cubxl_corrosion.mp4": [
@@ -1996,7 +2034,14 @@
     "uploaded": "2026-12-05T22:37:04Z",
     "title": "Vertical cloud lab: the CubXL set up for corrosion testing (3-D, round 21)",
     "privacy": "unlisted",
-    "hf": "r21/v2/instruments/cubxl_corrosion.mp4"
+    "hf": "r21/v2/instruments/cubxl_corrosion.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "5EjJjsct7BI"
+    ],
+    "seconds": 102
    }
   ],
   "../r21/icpms.mp4": [
@@ -2009,7 +2054,11 @@
     "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
     "privacy": "unlisted",
     "hf": "r21/v2/icpms.mp4",
-    "superseded_by": "Es23IkHoa7Q"
+    "superseded_by": "Es23IkHoa7Q",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": []
    },
    {
     "id": "Es23IkHoa7Q",
@@ -2020,7 +2069,13 @@
     "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
     "privacy": "unlisted",
     "hf": "r21/v2/icpms.mp4",
-    "superseded_by": "60EEvdaVir4"
+    "superseded_by": "60EEvdaVir4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "plQ4Otim7XE"
+    ]
    },
    {
     "id": "60EEvdaVir4",
@@ -2030,7 +2085,14 @@
     "uploaded": "2026-12-06T01:41:50Z",
     "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
     "privacy": "unlisted",
-    "hf": "r21/v2/icpms.mp4"
+    "hf": "r21/v2/icpms.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "Es23IkHoa7Q"
+    ],
+    "seconds": 116
    }
   ],
   "../r21/scaleup.mp4": [
@@ -2042,7 +2104,48 @@
     "uploaded": "2026-12-06T00:01:15Z",
     "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
     "privacy": "unlisted",
-    "hf": "r21/v2/scaleup.mp4"
+    "hf": "r21/v2/scaleup.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [],
+    "seconds": 120
+   }
+  ],
+  "../r21v4/machining_route.mp4": [
+   {
+    "id": "VskChD1ObQU",
+    "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
+    "bytes": 19611411,
+    "commit": "3a33eae",
+    "uploaded": "2026-12-06T00:44:26Z",
+    "title": "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "clip (round 21, V4)",
+    "seconds": 64,
+    "hf": "r21/v4/machining_route.mp4",
+    "round": 21,
+    "run": "V4",
+    "replaces": []
+   }
+  ],
+  "../r21v4/v4_checks.mp4": [
+   {
+    "id": "GeMdjoeXbp8",
+    "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
+    "bytes": 13948640,
+    "commit": "01569f3",
+    "uploaded": "2026-12-06T02:34:33Z",
+    "title": "Vertical lab, round 21 (V4): the changes, checked in short renders",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "check renders (round 21, V4)",
+    "seconds": 136,
+    "hf": "r21/v4/v4_checks.mp4",
+    "round": 21,
+    "run": "V4",
+    "replaces": []
    }
   ]
  },

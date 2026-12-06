@@ -313,6 +313,203 @@ only the AirGradient, which this run didn't change. The stills from `setup_lab.b
 Chapter 5's GIF is made from `ch5`'s render, so it waits for the merged render too:
 `GIFS_DIR=r21 python3 r16_gifs.py alloy_workflow`.
 
+## Round 21, part 2, V4: the changes, checked; the machining cell's route driven (2026-12-05)
+
+Sterling on [#518](https://github.com/vertical-cloud-lab/byu-vcl/issues/518), V4 of
+[the integration plan](notes/integration-plan-2026-12-05.md) (way 1): "PR 328's 45° bars through the wire EDM, in
+chapter 5. The machining cell's route driven by the MiR, not only swept in plan. The cups' funnel in the charge clip.
+PR 377's neutral for "ours" everywhere it's still blue or teal. The multi-doser on powder-doser's current version
+instead of v5", with part 1's two audit findings, and: "Check each with the audits and short renders of the moments it
+changes (stills or a few seconds each). Leave the full renders of chapters 1, 2 and 5, the 9:22 clip and the waste
+clip to the merged render."
+
+So no chapter was drawn whole. Each change has the audits on its whole clip and a short render of the moment it
+changes. **`VIZ3D_ONLY=<regex>`** ([`scene.py`](scene.py), new) draws only the sub-steps whose label or caption matches;
+every frame is still stepped (and audited, with `VIZ3D_AUDIT=1`), so the short render is the same clip the merged
+render will draw. The one clip drawn whole is new: the machining cell's route.
+
+- **The multi-doser on powder-doser's v12 at `831f0cb`** ([`notes/multidoser.md`](notes/multidoser.md), round 21),
+  the head of powder-doser PR #185 and its newest version. Its README calls v7 "the main version", but v12 is v7
+  carried on: v9 to v11's tall-cage balance and dosing lid, then v12's sprung pinion and a second seat for the
+  electronics carriage. Its 13 files are copied byte for byte into
+  [`multidoser/chain-carousel-v12/`](multidoser/chain-carousel-v12/) (SHA-256s in
+  [`multidoser/README.md`](multidoser/README.md)); [`carousel.py`](carousel.py) runs them, and
+  [`carousel_v5.py`](carousel_v5.py) keeps v5 for the two scripts that measure it. Ours round v12, in the neutral:
+  round 14's dose post on the pan, a shuttle outside the -y panel that carries the cup in low between the frame's
+  rungs (the vial over the upper one), and our shutter over a notch in the balance's -y door. v12 reaches 40 mm
+  further +x and 8 mm further -y than v5 and is 93 mm lower, and its hand-over is 41 mm outside the -y panel. Every
+  clip that sets something on the shuttle had to be re-staged for that: the 9:22 clip (the vial gripped 4 mm higher),
+  upkeep's weight check (the weight carried with the gripper tilted 20°, the wrist leaning away from the panel; it
+  audited at 109 arm frames on v12 before), the bay-camera clip and the VLM half of the base cameras
+  (`reach.tilted()`, the same tilt). The shuttle's Z stage is bored round its column, which removed 150 moving-part
+  frames of the fork against its carriage. Upkeep's captions now describe v12 (our shutter over the notch in the
+  balance's -y door, not v5's draft shield), checked in a short render of its weight check.
+- **The cups' funnel, in chapter 1** ([`notes/alloy_charge.md`](notes/alloy_charge.md), round 21). One per powder (Si,
+  AlSi10Mg, Ni, Cu), white, each with a band in its alloy family's colour (blue for the Al run's two, orange for the
+  Cu run's), standing in a stand of ours on tray B. The funnel rides on the shuttle's upper tine, its tip 4 mm over
+  the cup's mouth while the cup is dosed in the nest. The shuttle then backs out with it and the shutter shuts before
+  the balance reads, so grains left on the funnel aren't weighed. The funnel changes three times, before the first
+  cup of each powder: the arm takes it off the tine by its band, level, stands it in its tube and brings the next.
+  The chapter is 137 frames longer (3,572 audited, was 3,435): the swaps add time, and the re-weigh after pressing no
+  longer docks a module. Its views of the dose and the swap look in through v12's -y port and the balance's door,
+  and from high on the +x -y side.
+- **PR #328's 45° bars, in chapter 5** ([`notes/alloy_workflow.md`](notes/alloy_workflow.md),
+  [`notes/edm_orientations.md`](notes/edm_orientations.md), round 21). After the six flat bars are in the rack, a
+  second plate with four bars printed at 45° goes on the EDM's receiver (set-up 3 of
+  [`edm_orientations.py`](edm_orientations.py), imported), with a row of cradles at 45° in the comb's place. One pass of
+  the wire frees all four: 675 mm² of feet and support-wall roots, measured on the meshes. The specimen fingers lift
+  each bar 2 mm, then 100 mm along its own axis, onto a stand beside the jar. That is 504 frames (33.6 s) at the end
+  of section 5; `CH5_45=0` leaves it out. The swaps of plate and cradles are crossfades, not shown. Taking the
+  supports off and testing the 45° bars are not drawn.
+- **The machining cell's route, driven** ([`mcell_route.py`](mcell_route.py), new;
+  [`notes/machining.md`](notes/machining.md), round 21). `machining_cell.py`'s clip stands on a floor of its own with
+  no row, corridor or lane, so the route is a new 64 s clip on the lab's floor (`setup_lab.build`). Unit 0 comes west
+  along the aisle, down the lane and along the corridor behind the south row, turns about at the pivot spot and backs
+  2,525 mm onto the dock. Its arm takes the lidded cassette through the cell's front window into a carrier on its
+  cabinet top, and it drives out towards tray J. Driving with the arm parked as usual would put the gripper up to 9 mm
+  into the cell's AirGradient, so the arm drives with its base turned 25° (78 mm). The joint move tilts the cassette
+  up to 11°; the lid is assumed to latch. Round 19's plan sweep had the target post 8 mm from the unit; the drive turns
+  2,525 mm earlier and stops 100 mm from it.
+- **PR #377's neutral for "ours"** ([`colour_coding.py`](colour_coding.py): `OURS_RGB`, a dark grey, and `OURS_DK_RGB`,
+  black; [`notes/colour_coding.md`](notes/colour_coding.md), "Done in round 21"). It replaces the blue in
+  `atom_brush.py`, `atom_ground.py`, `atom_nilfisk.py` and chapter 2's landing stage, and the PETG teal of
+  `charge.PRINT` (the crack's rims, the press's rest, the machining cell's printed parts) and `carousel.py`. A family's
+  band on a part keeps the family's colour. **Still teal:** `lab_models/common.py`'s `petg_teal` (the vial racks, the
+  OT-2's slot nest, the coupon replicas), which round 21's other two render runs were drawing at the same time; it is
+  one line to change after the merge.
+- **Chapter 6's stop** ([`notes/alloy_prep.md`](notes/alloy_prep.md), round 21). `alloy_prep.X_PRESS = -780`, 20 mm
+  further east: the MiR250's skirt no longer lies on the edge of the dock target's foot plate.
+- **Chapter 4's park after the XRF** ([`notes/alloy_powder.md`](notes/alloy_powder.md), round 21). Part 1's 22.9 mm was
+  the arm's park after it sets the cup on the XRF's lift ring: the planner re-planned it with three via poses, and one
+  swung the forearm past the pan bracket of Shuttle 2's front bay camera. The park now retraces the approach's own
+  joint path backwards (`robot.joint_to` keeps it as `robot.last_path`), 2.0 s instead of 1.4. The nearest any arm
+  comes to a bay camera in the chapter is now **63.8 mm** (at the hopper, a different move); the move itself stays
+  further off. [`audit_baycam.py`](audit_baycam.py)'s new `BAYCAM_STEPS=<mm>` lists every sub-step that comes nearer
+  than that, which is how the move was found.
+
+### The audits (round 21, V4)
+
+Each clip checked on V4's code at its own 15 fps, without rendering, as in [part 1](#the-two-audits-round-21)
+(`ARM_AUDIT=1 xvfb-run -a python3 audit_baycam.py audit_mir.py <clip>.py`, with the job's `VLAB_ONLY_TRAYS`).
+
+| Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 bodies, frames in collision | Bay cameras, frames in collision | Nearest a bay camera | Part 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ch. 1, charge (`alloy_charge`) | 3,572 | 4 | 0 | 0 | 0 | 43.1 mm | 3,435; the same 4 arm frames; 40.2 mm |
+| The 9:22 clip (`vlm_workflow`) | 1,418 | 0 | 0 | 0 | 0 | 176.4 mm | 1,425; 90.7 mm |
+| Upkeep (`upkeep_clip`, a whole-lab job) | 1,513 | 0 | 0 | 0 | 0 | 193.1 mm | 0 committed; **109** on v12 before its re-staging |
+| The bay-camera clip (`bay_camera`, job `svc_baycam`) | 358 | 0 | 0 | 0 | 0 | 226.0 mm | 0 |
+| The base cameras, VLM half (`base_cameras_vlm`) | 289 | 0 | 0 | 0 | 0 | 169.1 mm | 0 |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 | 0 | 0 | 0 | 0 | 387.7 mm | the same |
+| Ch. 4, powder checks (`alloy_powder`) | 2,634 | 0 | 0 | 0 | 0 | **63.8 mm** | 2,625; 22.9 mm |
+| Ch. 5, cut and test (`alloy_workflow`) | 5,701 | 2 | 1 | 0 (its own check) | 0 | 429.7 mm | 5,249; the same frames |
+| Ch. 6, sample prep (`alloy_prep`) | 3,564 | 0 | 2 | **0** | 0 | 102.0 mm | 3,565; **833** MiR250 frames |
+| The waste clip (`waste_clip`) | 1,399 | 0 | 0 | 0 | 0 | none within the check's range | not in part 1 |
+| The route (`machining_route`, new) | 911 | 0 | 0 | 0 | not measured: the cameras are over 3 m from the route | - | new |
+
+- **Chapters 5's and 6's arm and moving-part frames are the ones part 1 found** (chapter 5: the plate 3 mm into the
+  depowdering rotor, frames 1014-1015, and a trough 6 mm into a bar, 1561; chapter 6: a holder into the polisher's
+  alumina, 3712-3713), not new ones.
+- **Chapter 5 grew by 452 frames, not 504.** Sections 6 and 7 come out 52 frames (3.5 s) shorter: their joint moves
+  are planned again. The planner is seeded, but every collision answer steers its search, and after section 5 the
+  world is different (the 45° plate and the stand in, the flat plate and comb gone). A step-only pass without the
+  insert, compared move by move: sections 2 to 4 plan the same; section 6's four moves take 5 via poses, was 8, and
+  section 7's thirteen the same 29 spread differently ([`notes/alloy_workflow.md`](notes/alloy_workflow.md)).
+- **Chapter 1's 4 arm frames are part 1's** (the right finger into unit 0, now 2157-2174, were 2069-2086; the
+  funnel swaps come before them). A fifth, new on v12, is fixed: frame 3820, where the right fingertip, closed on
+  the punch's flange, went 3 mm into the bore wand's handle on its rest 70 mm away as the arm started to carry the
+  punch to the die. The punch is now lifted 80 mm off its rest before that move, not 20, so the fingers are above
+  the handle ([`notes/alloy_charge.md`](notes/alloy_charge.md); two tries on the move before it changed nothing).
+- The waste clip's person audit: 60.1 mm from the nearest pail, 0 of 371 frames inside a box.
+- Committed: chapters 1's, 4's, 5's and 6's and the 9:22 clip's audits replace part 1's
+  (`out/collisions/<clip>{,_mir,_baycam}.json`). Chapter 2's and the waste clip's (their code only changed colour),
+  upkeep's, the bay-camera clip's and the base cameras' are tagged `r21v4` beside the committed ones ([`alloy_atomize_r21v4.json`](out/collisions/alloy_atomize_r21v4.json),
+  [`waste_clip_r21v4.json`](out/collisions/waste_clip_r21v4.json) and their `_mir`/`_baycam`); the route's are
+  [`machining_route.json`](out/collisions/machining_route.json) and `_mir.json`.
+
+### Renders (round 21, V4)
+
+None of these files is in the repo. Each is kept in the lab's private Hugging Face dataset
+[`byu-vcl/vertical-lab-renders`](https://huggingface.co/datasets/byu-vcl/vertical-lab-renders) under `r21/v4/`, with
+its path and sha256 in the render's own JSON (`out/r21v4/<clip>.json`, `kept`) and in [`out/r21v4.json`](out/r21v4.json):
+`python3 keep_r21.py get v4 <file>` fetches one and checks its sha256 (`HF_TOKEN`). The short checks are joined, a card
+before each, into one unlisted video rather than uploaded one by one, to spare the channel's upload quota, which the
+other two render runs share.
+
+| File | What | Length | Drawn | sha256 | YouTube |
+| --- | --- | --- | --- | --- | --- |
+| `machining_route.mp4` | the route, the whole clip (new) | 64.2 s | all 963 frames | `1e378329c251` | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) |
+| `alloy_charge.mp4` | ch. 1: the cup in under its funnel, the dose, the Si-to-AlSi10Mg funnel swap | 20.7 s | 368-562, 883-997 | `14ba9f9c419a` | in the checks |
+| `vlm_workflow.mp4` | the 9:22 clip: the vial into v12's balance, dosed | 12.7 s | 460-649 | `be23f0f53142` | in the checks |
+| `upkeep_clip.mp4` | upkeep: the check weight onto v12's shuttle, the gripper tilted, and into the balance; its captions for v12 | 14.3 s | 317-530 | `3143a4b12900` | not uploaded (drawn after the checks were joined) |
+| `alloy_workflow_45.mp4` | ch. 5: the 45° bars cut and lifted onto their stand | 33.6 s | frames 2658-3161 | `c9115224ef32` | in the checks |
+| `waste_clip.mp4` | the waste clip at the powder point: our fittings in the neutral | 11.0 s | 946-1110 | `c9b541948744` | in the checks |
+| `alloy_atomize.mp4` | ch. 2: the bonded shoes, the plate's landing stage | 9.0 s | 157-216, 3180-3254 | `e07d1f90e3a8` | in the checks |
+| `alloy_prep.mp4` | ch. 6: the stop at the press | 13.2 s | 1167-1364 | `a3fbb5f576eb` | in the checks |
+| `alloy_powder.mp4` | ch. 4: the cup into the XRF and the park | 14.8 s | 2608-2829 | `ef5982244f55` | in the checks |
+| `v4_checks.mp4` | the seven checks above but upkeep's, joined, a card before each | 135.9 s | - | `933d7360b9e1` | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) |
+
+Stills, in [`out/r21v4_stills/`](out/r21v4_stills/): [`ch1_shuttle_in.jpg`](out/r21v4_stills/ch1_shuttle_in.jpg), [`ch1_dose.jpg`](out/r21v4_stills/ch1_dose.jpg), [`ch1_funnel_swap.jpg`](out/r21v4_stills/ch1_funnel_swap.jpg), [`ch1_funnel_stand.jpg`](out/r21v4_stills/ch1_funnel_stand.jpg), [`upkeep_shuttle.jpg`](out/r21v4_stills/upkeep_shuttle.jpg), [`upkeep_nest.jpg`](out/r21v4_stills/upkeep_nest.jpg), [`workflow_shuttle_in.jpg`](out/r21v4_stills/workflow_shuttle_in.jpg), [`workflow_dose.jpg`](out/r21v4_stills/workflow_dose.jpg), [`ch5_45_cut.jpg`](out/r21v4_stills/ch5_45_cut.jpg), [`ch5_45_pick.jpg`](out/r21v4_stills/ch5_45_pick.jpg), [`ch5_45_stand.jpg`](out/r21v4_stills/ch5_45_stand.jpg), [`ch5_45_done.jpg`](out/r21v4_stills/ch5_45_done.jpg), [`machining_route_lane.png`](out/r21v4_stills/machining_route_lane.png), [`machining_route_dock.png`](out/r21v4_stills/machining_route_dock.png), [`machining_route_window.png`](out/r21v4_stills/machining_route_window.png), [`machining_route_carrier.png`](out/r21v4_stills/machining_route_carrier.png), [`ch6_stop.jpg`](out/r21v4_stills/ch6_stop.jpg), [`ch4_xrf_park.jpg`](out/r21v4_stills/ch4_xrf_park.jpg), [`waste_powder_point.jpg`](out/r21v4_stills/waste_powder_point.jpg), [`ch2_bonding.jpg`](out/r21v4_stills/ch2_bonding.jpg), [`ch2_landing_stage.jpg`](out/r21v4_stills/ch2_landing_stage.jpg), [`neutral_atom_container.jpg`](out/r21v4_stills/neutral_atom_container.jpg), [`neutral_atom_vacuum.jpg`](out/r21v4_stills/neutral_atom_vacuum.jpg).
+
+### Whole-lab jobs whose picture V4 changes
+
+Every one of them, and every clip of round 19's eleven. [`render_r21.py`](render_r21.py) now says what for each job
+(`python3 render_r21.py list`; "(V4)" in the "today's code" line), and has the route as a job of its own
+(`python3 render_r21.py cmd machining_route`, drawn already, so in no group).
+
+- **All eleven whole-lab jobs, and the finale:** our fittings at the powder point (`setup_lab.build` draws the
+  powder point) and the machining cell's printed parts (`machining_cell.lab_parts`) in the neutral.
+- **Where tray B is built (`setup`, `svc_cabling`, `workflow`, `ch1`, `upkeep`, the finale):** the multi-doser is
+  v12, not v5, with our parts on it and the vacuum press's rest in the neutral.
+- **Changed in what moves:** `ch1` (the doser and the funnels, 137 frames longer), `workflow` (dosing on v12, the vial
+  gripped higher), `upkeep` (the weight check re-staged for v12), `ch4` (the park, 9 frames longer), `ch5` (the 45°
+  bars, 452 frames longer), `ch6` (the stop). Outside the lab's floor, `svc_baycam` and `basecams_vlm` set the vial on
+  v12's shuttle with the gripper tilted.
+- **Not whole-lab:** `ch2` (the shoes' brackets, the landing stage) and `ch3` (the powder point); of round 19's eleven,
+  `atom_container` (the brush and its magazine), `atom_vacuum` (the shoes, the wand, the station post), `floorclean`
+  (the wand's collar), `machining` (its printed parts) and the other six atomizer clips (the powder point, which
+  `atom_base.build` draws), and group A's `basecams_atom` for the same reason.
+
+### Not done
+
+- **The clips themselves, by design:** chapters 1, 2 and 5, the 9:22 clip and the waste clip (group C), the other
+  whole-lab jobs and round 19's eleven are left to the render after the merge. With two slots
+  (`echo 2 > /tmp/vlab_slots/nslots`): `python3 render_r21.py queue C` and then `python3 render_r21.py collect`;
+  `python3 render_r21.py queue setup ch4 upkeep safety_batch ch6 ch7 svc_cabling`; `python3 render_r21.py queue R19`.
+- **`lab_models`' `petg_teal`** is still teal (the vial racks, the OT-2's slot nest, the coupon replicas): one line in
+  `lab_models/common.py` after the merge, and then the clips that show them need drawing again.
+- **Chapter 5:** taking the 45° bars' supports off, and rinsing, heat-treating and testing them, are not drawn. The
+  dropped comb's left arm sits inside the lower wire guide at the chapter's start (seen, not changed).
+- **The route:** the cassette is not carried level (that needs more poses round the arm's base); the unit leaving its
+  charger and the tray J end of the trip are not drawn; from the dock camera the south row's cable tray shows as a
+  band at the top right.
+
+### Running it (round 21, V4)
+
+```bash
+echo 2 > /tmp/vlab_slots/nslots     # two heavy jobs at once, through runner_guard.py
+# the audits, each clip on V4's code without rendering (chapters 2 and the waste clip tagged: ARM_AUDIT_TAG=r21v4)
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=B xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_charge.py
+ARM_AUDIT=1 xvfb-run -a python3 audit_baycam.py audit_mir.py animate.py workflow
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=DEM xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_powder.py
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=F xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_workflow.py
+ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_prep.py
+ARM_AUDIT=1 xvfb-run -a python3 audit_mir.py mcell_route.py
+BAYCAM_STEPS=80 ARM_AUDIT=1 ARM_AUDIT_TAG=try VLAB_ONLY_TRAYS=DEM xvfb-run -a python3 audit_baycam.py alloy_powder.py
+#   (each sub-step nearer a bay camera than 80 mm, to find the move)
+# a short render of a moment: only the sub-steps whose caption matches are drawn, e.g. chapter 6's stop; the clip's
+# GIF and its out/clean JSON are written over the committed ones, so `git checkout --` them afterwards
+VIZ3D_ONLY='stopping in front of tray F|Tray F comes to Shuttle 1' VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 \
+  VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 alloy_prep.py
+VIZ3D_ONLY='The arm takes the weight by its body|The arm parks and the doser docks its carriage' VIZ3D_HD=1 \
+  VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 xvfb-run -a python3 upkeep_clip.py   # v12's weight check
+env VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=15 \
+  xvfb-run -a python3 mcell_route.py                         # the route, whole -> out/r21v4/machining_route.mp4
+python3 keep_r21.py put v4 out/r21v4/*.mp4                   # -> byu-vcl/vertical-lab-renders r21/v4/, sha256 recorded
+python3 r21v4_preview.py && python3 keep_r21.py put v4 out/r21v4/v4_checks.mp4   # the checks joined, cards between
+python3 r21v4_preview.py upload && python3 r21v4_preview.py upload machining_route.mp4   # unlisted
+python3 youtube_upload.py table                              # out/youtube.md
+```
+
 ## Round 21, part 1: documents and merges (2026-12-05)
 
 Sterling on #318 (2026-12-05): "Round 21, part 1: documents and merges only. No clip is re-rendered and no video is
