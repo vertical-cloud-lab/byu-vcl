@@ -318,14 +318,20 @@ LONGFORM_HD_DIR=r21 LONGFORM_AUDIT_TAG=round21 python3 longform.py audit        
 LONGFORM_HD_DIR=r21 LONGFORM_AUDIT_TAG=round21 python3 longform.py               # the cut, its JSON, subtitles, sheet
 LONGFORM_HD_DIR=r21 python3 longform.py safety-check && LONGFORM_HD_DIR=r21 python3 longform.py provenance
 python3 longform_cut_audit.py                                                     # the joined MP4's own audits
+PIP_TIMEOUT=600 PIP_RETRIES=2 pip install faster-whisper jiwer num2words           # once, before the next line
+LONGFORM_HD_DIR=r21 python3 longform.py narration-check --new 27ee485f            # changed lines, heard back
 LONGFORM_HD_DIR=r21 LONGFORM_PRIVACY=public LONGFORM_NOTIFY=0 LONGFORM_NEW="$(cat new.txt)" python3 longform.py upload
 python3 youtube_upload.py status && python3 youtube_upload.py table               # privacy read back; out/youtube.md
 ```
 
 The safety walk alone: `VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VLAB_ONLY_TRAYS=
 VIZ3D_FPS=15 xvfb-run -a python3 point_of_use_batch.py clip`, then `R21_RUN=v5 python3 r21_keep.py hf
-safety_batch.mp4 && R21_RUN=v5 python3 r21_keep.py youtube safety_batch.mp4`. The MiR250 audit:
-`python3 audit_mir.py atom_container` (tag `r21v5`).
+safety_batch.mp4 && R21_RUN=v5 python3 r21_keep.py youtube safety_batch.mp4`. The prop audits, tagged `r21v5`:
+
+```bash
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21v5 VIZ3D_FPS=15 VLAB_ONLY_TRAYS= xvfb-run -a python3 audit_baycam.py audit_mir.py point_of_use_batch.py clip
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21v5 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py atom_container.py
+```
 
 ### What the long-form supersedes, and what is still up (round 21, part 3)
 
