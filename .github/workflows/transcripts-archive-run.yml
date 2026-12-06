@@ -56,6 +56,14 @@ jobs:
       - run: pip install --quiet "requests>=2.32"
       - name: Fetch what is already published
         run: python transcripts-archive/transcripts.py fetch --out "$RUNNER_TEMP/prev"
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          v=8.30.1
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Collect, reduce and scan
         id: collect
         env:
@@ -67,7 +75,13 @@ jobs:
           python $T collect --out "$RUNNER_TEMP/raw" --index "$RUNNER_TEMP/prev/index.json" \
             --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --github-output "$GITHUB_OUTPUT"
           python $T reduce --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/review/red"
-          python $T scan --dir "$RUNNER_TEMP/review/red" --findings "$RUNNER_TEMP/review/findings.json"
+          # gitleaks first (its report holds the secrets, so it stays in $RUNNER_TEMP, never uploaded),
+          # then our own patterns.
+          gitleaks dir "$RUNNER_TEMP/review/red" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
+            --exit-code 0 --no-banner --log-level warn
+          python $T scan --dir "$RUNNER_TEMP/review/red" --findings "$RUNNER_TEMP/review/findings.json" \
+            --gitleaks-report "$RUNNER_TEMP/gitleaks.json"
+          rm -f "$RUNNER_TEMP/gitleaks.json"
           if [ -f "$RUNNER_TEMP/prev/index.json" ]; then cp "$RUNNER_TEMP/prev/index.json" "$RUNNER_TEMP/review/prev-index.json"; fi
           rm -rf "$RUNNER_TEMP/raw"
       - uses: actions/upload-artifact@v4
@@ -288,6 +302,14 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"publish={'true' if ok else 'false'}\n")
           print("publish" if ok else "hold (draft only)")
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          v=8.30.1
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Re-scan, bundle and upload
         env:
           PUBLISH: ${{ steps.verdict.outputs.publish }}
@@ -296,6 +318,11 @@ jobs:
           T=transcripts-archive/transcripts.py
           A="$RUNNER_TEMP/approved"
           python $T apply --dir "$A/red"   # no edits: just the final scan, which must come back clean
+          # Last gitleaks pass over exactly what will be published; anything it still finds is redacted.
+          gitleaks dir "$A/red" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
+            --exit-code 0 --no-banner --log-level warn
+          python $T scan --dir "$A/red" --findings "$RUNNER_TEMP/final-findings.json" --gitleaks-report "$RUNNER_TEMP/gitleaks.json"
+          rm -f "$RUNNER_TEMP/gitleaks.json" "$RUNNER_TEMP/final-findings.json"
           python $T bundle --dir "$A/red" --out "$RUNNER_TEMP/out" --index "$A/prev-index.json"
           flag=""
           if [ "$PUBLISH" = "true" ]; then flag="--publish"; fi

@@ -233,7 +233,9 @@ PATTERNS = [
         r"(?:sk|pk|rk)_(?:test|live)_[0-9A-Za-z]{10,99}|SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}|"
         r"SK[0-9a-fA-F]{32}|key-[0-9a-zA-Z]{32}|1//0[A-Za-z0-9_-]{30,}|"
         r"glsa_[A-Za-z0-9_]{32,}|shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}|lin_api_[A-Za-z0-9]{40}|"
-        r"AccountKey=[A-Za-z0-9+/=]{40,})")),
+        r"AccountKey=[A-Za-z0-9+/=]{40,}|"
+        # Google OAuth client secrets (the YouTube upload client) and Tailscale keys.
+        r"GOCSPX-[A-Za-z0-9_-]{20,}|tskey-[a-z]+-[A-Za-z0-9]+-[A-Za-z0-9]+|tskey-[A-Za-z0-9-]{20,})")),
     # Webhook URLs carry their own secret.
     ("webhook URL", re.compile(
         r"https://(?:discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+|hooks\.slack\.com/(?:services|workflows|triggers)/"
@@ -356,13 +358,71 @@ def _scan_file(p: pathlib.Path) -> tuple[dict, list]:
     return counts, contexts
 
 
+def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
+    """Redact every secret a gitleaks report found (gitleaks' ~220 maintained service rules).
+
+    gitleaks scans the raw JSONL, so a reported secret is in its JSON-escaped form; the decoded form
+    is replaced too. Returns {file: {"gitleaks:<rule>": n}}. The report itself holds the secrets and
+    must stay on the runner.
+    """
+    out = {}
+    try:
+        findings = json.loads(pathlib.Path(report_path).read_text(encoding="utf-8")) or []
+    except Exception as e:
+        die(f"could not read the gitleaks report ({type(e).__name__})")
+    by_file = {}
+    for f in findings:
+        sec = f.get("Secret") or f.get("Match") or ""
+        if len(sec) >= 6:
+            by_file.setdefault(pathlib.Path(f.get("File", "")).name, []).append((f.get("RuleID", "rule"), sec))
+    for name, items in by_file.items():
+        p = d / name
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        counts = {}
+        for rule, sec in sorted(items, key=lambda x: -len(x[1])):
+            forms = {sec, json.dumps(sec, ensure_ascii=False)[1:-1]}
+            hit = False
+            for s in forms:
+                if s and s in t:
+                    t = t.replace(s, f"[REDACTED gitleaks {rule}]")
+                    hit = True
+            if hit:
+                counts[f"gitleaks:{rule}"] = counts.get(f"gitleaks:{rule}", 0) + 1
+        # A replacement must leave every line valid JSON; otherwise hold the transcript back.
+        try:
+            for line in t.split("\n"):
+                if line.strip():
+                    json.loads(line)
+            p.write_text(t, encoding="utf-8")
+        except ValueError:
+            p.unlink()
+            print(f"{name}: a gitleaks redaction broke the JSON; holding that transcript back")
+            counts["held (gitleaks)"] = 1
+        if counts:
+            out[name] = counts
+    return out
+
+
 def cmd_scan(a) -> None:
     d = pathlib.Path(a.dir)
     report, total = {}, 0
+    gl = _apply_gitleaks(d, a.gitleaks_report) if a.gitleaks_report else {}
+    held = [n for n, c in gl.items() if "held (gitleaks)" in c]
+    if held and (d / "meta.json").exists():
+        meta = json.loads((d / "meta.json").read_text())
+        (d / "meta.json").write_text(json.dumps([m for m in meta if m["file"] not in held], indent=2))
+    for name, c in gl.items():
+        report.setdefault(name, {"counts": {}, "contexts": []})["counts"].update(c)
+        total += sum(c.values())
     for p in sorted(d.glob("*.jsonl")):
         counts, ctx = _scan_file(p)
         if counts:
-            report[p.name] = {"counts": counts, "contexts": ctx[:60]}
+            r = report.setdefault(p.name, {"counts": {}, "contexts": []})
+            for k, v in counts.items():
+                r["counts"][k] = r["counts"].get(k, 0) + v
+            r["contexts"] = ctx[:60]
             total += sum(counts.values())
     pathlib.Path(a.findings).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"redacted {total} item(s) in {len(report)} of {len(list(d.glob('*.jsonl')))} transcripts")
@@ -616,6 +676,7 @@ def main() -> None:
     p = sp.add_parser("reduce"); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
     p.set_defaults(f=cmd_reduce)
     p = sp.add_parser("scan"); p.add_argument("--dir", required=True); p.add_argument("--findings", required=True)
+    p.add_argument("--gitleaks-report", help="gitleaks JSON report of --dir; its secrets are redacted first")
     p.set_defaults(f=cmd_scan)
     p = sp.add_parser("apply"); p.add_argument("--dir", required=True); p.add_argument("--edits")
     p.add_argument("--holds"); p.set_defaults(f=cmd_apply)

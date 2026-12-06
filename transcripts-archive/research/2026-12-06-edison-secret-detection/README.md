@@ -20,3 +20,14 @@ What `transcripts.py` and `REVIEW.md` took from it:
 
 Not adopted yet: Presidio/spaCy NER for names (about 0.95 PERSON recall, but a large dependency; the Claude review
 covers names), and live or checksum verification of keys (we redact candidates regardless of whether they're live).
+
+## Manual search (same day), beyond Edison
+
+- **gitleaks v8.30.1** (222 maintained rules; the highest-recall scanner in SecretBench, 88%) now runs in the workflow
+  as its own layer, before our patterns at collect time and again on exactly what will be published. Pinned
+  release, checksum-verified. Its report holds the secrets and never leaves the runner.
+- **Prefixes added for our own stack:** `GOCSPX-` (Google OAuth client secrets, e.g. the YouTube upload client) and
+  `tskey-` (Tailscale auth/API/OAuth keys), both documented prefixes that scanners key on.
+- **Considered, not adopted:** mazen160/secrets-patterns-db (about 1,600 regexes, beta, CC-BY-SA-4.0). It overlaps
+  with gitleaks and its generic rules are noisy. GitHub's own secret-scanning pattern list (about 450 provider
+  patterns) is documentation, not a reusable rule file.
