@@ -179,9 +179,19 @@ def tag(size=TAG_CUBE, ident=0):
     return black, _merge(whites)
 
 
+# The bays opened before round 21 V2 (the gallery's glazing and exit W in rack W, exit E, the electrical bay in rack N)
+# skip a fixed 12 random draws. That doesn't keep the later bays' pallets where they were, since a bay draws 6 to 18
+# (six pallet places: one draw for an empty place, three for a pallet and its box), but every render since was made that
+# way. A bay opened later (round 21 V2, #516: rack E's bays 2 and 3, behind the ICP-MS station) makes exactly the draws
+# its pallets would have made, so the bays after it keep the boxes those renders show. Making these two bays skip 12
+# as well re-rolled every pallet and box in rack E's bay 4 and rack N.
+_RACK_OPEN_12 = {(0, 0), (0, 1), (1, 1), (2, 4), (2, 5)}
+
+
 def _rack_open() -> set:
     """{(index in RACKS, bay)} the safety batch takes out: the two exits and the gallery's glazing in racks W and E, the
-    electrical bay in rack N (point_of_use_batch.RACK_OPEN; VLAB_SAFETY_BATCH=0 keeps every bay)."""
+    electrical bay in rack N, and (round 21 V2) rack E's bays 2 and 3 behind the ICP-MS station
+    (point_of_use_batch.RACK_OPEN; VLAB_SAFETY_BATCH=0 keeps every bay)."""
     try:
         import point_of_use_batch as PB
         return PB.rack_open_set()
@@ -208,7 +218,13 @@ def racking():
                 up.append(_box(px, py, 0, px + u, py + u, h))
         for i in range(n):
             if (ri, i) in opened:
-                rng.random(12)                           # keep the other bays' pallets where they were
+                if (ri, i) in _RACK_OPEN_12:
+                    rng.random(12)                       # (see _RACK_OPEN_12)
+                else:                                    # the draws its six pallet places would have made
+                    for _ in range(2 * len(RACK["levels"])):
+                        if not rng.random() < 0.18:
+                            rng.uniform(700, 1250)
+                            rng.random()
                 continue
             for lv in RACK["levels"]:
                 z = lv + (RACK["beam_h"] if lv == 0 else 0.0)
