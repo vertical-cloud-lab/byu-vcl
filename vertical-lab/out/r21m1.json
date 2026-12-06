@@ -208,6 +208,35 @@
     "revision": "5873b55"
    },
    "youtube": "UQpwsU-9_V8"
+  },
+  "waste_clip.mp4": {
+   "job": "waste",
+   "file": "vertical-lab/out/r21/waste_clip.mp4",
+   "sha256": "4f45ed1cb5a16216b77f9a6b6b1e0fd7bc658da7b95f2d16bac0f4e3ab79956b",
+   "bytes": 24700731,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1759,
+   "seconds": 117.27,
+   "rendered": "2026-12-06T10:34:21Z",
+   "audit": {
+    "file": "out/collisions/waste_clip.json",
+    "fps": 15,
+    "frames_checked": 1399,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/waste_clip.mp4",
+    "revision": "2365938"
+   },
+   "youtube": "5l5NTGN4vRI"
   }
  }
 }

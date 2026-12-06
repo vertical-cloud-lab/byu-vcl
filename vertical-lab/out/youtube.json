@@ -958,6 +958,23 @@
     "hf": "r21/v3/vlm_coupling.mp4"
    }
   ],
+  "../r21/waste_clip.mp4": [
+   {
+    "id": "5l5NTGN4vRI",
+    "sha256": "4f45ed1cb5a16216b77f9a6b6b1e0fd7bc658da7b95f2d16bac0f4e3ab79956b",
+    "bytes": 24700731,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:35:34Z",
+    "title": "Vertical cloud lab: waste clip (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 117,
+    "file": "out/r21/waste_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/waste_clip.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21v4/machining_route.mp4": [
    {
     "id": "VskChD1ObQU",
