@@ -841,5 +841,18 @@
    "start_frame": 2178,
    "end_frame": 2213
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_crucible_in.mp4",
+  "sha256": "a1bf4badde08a4de68f815a4a29a0585315bbeb33ed4f00a7092a9c7d8094474",
+  "bytes": 23792611,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_crucible_in.mp4",
+   "revision": "047aa5b"
+  },
+  "youtube": "DmaV5l0zZMA",
+  "round": 21,
+  "run": "M2"
+ }
 }
