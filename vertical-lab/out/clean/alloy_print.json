@@ -2155,5 +2155,18 @@
    "start_frame": 3985,
    "end_frame": 4017
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/alloy_print.mp4",
+  "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+  "bytes": 31237947,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/alloy_print.mp4",
+   "revision": "e861b29"
+  },
+  "youtube": "r5jcW4IxdwA",
+  "round": 21,
+  "run": "M1"
+ }
 }

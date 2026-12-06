@@ -176,6 +176,25 @@
     "replaces": []
    }
   ],
+  "../r21/alloy_print.mp4": [
+   {
+    "id": "r5jcW4IxdwA",
+    "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+    "bytes": 31237947,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:12:34Z",
+    "title": "Vertical cloud lab, alloy route 3/4: the arm runs a sieving cell, then the print (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 268,
+    "file": "out/r21/alloy_print.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_print.mp4)",
+    "replaces": [
+     "LXwrkyH__Ng"
+    ]
+   }
+  ],
   "../r21/alloy_workflow.mp4": [
    {
     "id": "dE0QzV0Ajc8",
@@ -1052,7 +1071,8 @@
     "commit": "2ad8001",
     "uploaded": "2026-11-04T09:18:06Z",
     "title": "Vertical cloud lab, alloy route 3/4: the arm runs a sieving cell, then the print (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "r5jcW4IxdwA"
    }
   ],
   "alloy_route.mp4": [

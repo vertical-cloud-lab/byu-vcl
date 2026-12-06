@@ -93,6 +93,35 @@
    },
    "youtube": "4HGfKHme_JM"
   },
+  "alloy_print.mp4": {
+   "job": "ch3",
+   "file": "vertical-lab/out/r21/alloy_print.mp4",
+   "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+   "bytes": 31237947,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 4018,
+   "seconds": 267.87,
+   "rendered": "2026-12-06T10:12:19Z",
+   "audit": {
+    "file": "out/collisions/alloy_print.json",
+    "fps": 15,
+    "frames_checked": 3410,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_print.mp4",
+    "revision": "e861b29"
+   },
+   "youtube": "r5jcW4IxdwA"
+  },
   "alloy_workflow.mp4": {
    "job": "ch5",
    "file": "vertical-lab/out/r21/alloy_workflow.mp4",
