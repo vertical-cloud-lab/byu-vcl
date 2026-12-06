@@ -1,10 +1,18 @@
 # Weekly transcript archive to Zenodo (public, redacted)
 
 [`transcripts-archive.yml`](../.github/workflows/transcripts-archive.yml) runs Saturdays at
-11:00 UTC. It publishes a redacted copy of the Claude Code session transcripts (the
-`claude-execution-log` artifacts, which GitHub deletes after 90 days) from the **public** repos
-listed in `TRANSCRIPT_SOURCES` (owners, meaning all their public repos, and/or `owner/repo`;
-`vertical-cloud-lab` to start) as a new version of one Zenodo record.
+11:00 UTC. It publishes redacted copies of Claude Code session transcripts (the
+`claude-execution-log` artifacts, which GitHub deletes after 90 days) from **public** repos, one
+Zenodo record per archive. Each archive is a job in that file calling
+[`transcripts-archive-run.yml`](../.github/workflows/transcripts-archive-run.yml) with its own
+title, creator and sources (owners, meaning all their public repos, and/or `owner/repo`):
+
+| Archive | Sources | Record title |
+|---|---|---|
+| `vcl` | `vertical-cloud-lab` | Vertical Cloud Lab: Claude Code session transcripts (redacted) |
+| `aurora` | `borysgroup/aurora-cloud-infra`, `borysgroup/streamingLambda` | AURORA PCL: Claude Code session transcripts (redacted) |
+
+The title is how a run finds its record's earlier versions, so don't change it once published.
 
 **No extra credential.** A public repo's artifacts can be downloaded with any run's own
 `GITHUB_TOKEN`, even across accounts (tested 2026-12-05), so this needs no PAT or app key. The
@@ -27,7 +35,8 @@ The target is the sandbox until the repo variable `TRANSCRIPTS_ZENODO_TARGET` is
 Zenodo can't delete a published file. If something slips through, ask Zenodo support to remove
 that version, and add a pattern to `transcripts.py` or a rule to `REVIEW.md` so it doesn't recur.
 
-The full, unredacted artifacts of all lab repos, public and private, are archived privately by a
+The full, unredacted artifacts of all lab repos, public and private (plus borysgroup's
+aurora-cloud-infra, streamingLambda and the private astera-proposal), are archived privately by a
 weekly task on Sterling's machine into his OneDrive (`VCL actions archive/`), not by this workflow.
 
 Local test (uses the `gh` CLI's login): `python transcripts-archive/transcripts.py collect --out raw
