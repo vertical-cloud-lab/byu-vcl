@@ -1,5 +1,53 @@
 # Highlights of the vertical lab
 
+## The 2026-12-06 highlight and overview: round 21's kept clip files, narrated
+
+Asked for on PR #318 (2026-12-06, round 21, part 4): "recut the 3:46 highlight and the one-minute overview from round
+21's long-form ... Cut both from the kept files, never from a YouTube copy. Prefer each shot's own round 21 clip file in
+the dataset ... over the joined long-form, so nothing is encoded twice." Both are to be audited, uploaded public without
+notifying subscribers, and kept under `r21/v8/`.
+
+- **The cuts:**
+  - The highlight:
+    [`out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4`](../out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4),
+    3:44 (223.7 s), 18 shots between a title card and an end card, 18 chapters, 19 narration lines.
+  - The overview:
+    [`out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4`](../out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4),
+    1:21 (80.8 s), eleven shots and an end card, six chapters, eight lines.
+  - Both are 1280 × 720 at 30 fps, with subtitles beside them.
+- **On YouTube,** both **public**, subscribers not notified:
+  - the highlight, [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I);
+  - the overview, [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI).
+- **What they supersede:** every earlier edition. The highlights are
+  [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ), [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo)
+  (still public), [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) and
+  [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY). The overviews are
+  [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0), [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs)
+  and [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo). None of their privacy was changed: the upload token
+  can't change it.
+- **Kept** in `byu-vcl/vertical-lab-renders` under `r21/v8/` ([`out/r21v8.json`](../out/r21v8.json)).
+- **The records:** [`highlight.json`](../out/highlight/2026-12-06/highlight.json) and
+  [`overview.json`](../out/highlight/2026-12-06-overview/overview.json). For each shot they give the kept file, its
+  sha256, its frames and its time in x6InOLb7cOE, along with the chapters, the narration and the upload.
+- **The checks:** `check/` in each folder holds the cut's audit, the narration heard back and a contact sheet. The
+  shot times are checked against the long-form in [`out/r21_highlight_check.json`](../out/r21_highlight_check.json).
+- **The script:** [`highlight_r21.py`](../highlight_r21.py), with its checks in
+  [`highlight_r21_check.py`](../highlight_r21_check.py) and the shot map in
+  [`r21_highlight_map.py`](../r21_highlight_map.py). The README's "Round 21, part 4" section has the shot-by-shot
+  table and the audits.
+
+### What changed from the 2026-12-01 highlight and the 2026-12-02 overview
+
+| | 2026-12-01 / 2026-12-02 | 2026-12-06 |
+|---|---|---|
+| Where the shots come from | round 18's and round 19's long-forms, as YouTube served them | each shot's own round 21 clip file in the dataset, the file x6InOLb7cOE plays, by frame number |
+| Encodes | the long-form's, YouTube's and the cut's, on top of the clip's own | the cut's only, on top of the clip's own: the parts are lossless and the join is encoded once |
+| Sound | silent | narrated: one line a shot (the overview, one a pair of stations), the long-form's voice, -16 LUFS |
+| The twin | three shots from its round 5 preview (Ty6njW-GF74) | gone (that preview is on YouTube only); PR #406's floor space and PR #410's verdict in their place |
+| The charge | 11 s | 16.8 s: round 21's v12 doser docks more slowly |
+| Privacy | unlisted | public, subscribers not notified |
+| The overview's closing shot | the render of 30 November (`overview_speed.py`, round 16's scene) | the same render, not redrawn on round 21's scene |
+
 ## The 2026-12-02 overview: round 19's long-form, with a safety shot
 
 Asked for on PR #390 (2026-12-02): "recut the 1:14 overview (Wv_pjhXhscs) the way you recut the highlight. Take its

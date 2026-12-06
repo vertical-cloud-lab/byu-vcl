@@ -309,7 +309,7 @@ from DAL".
 | Links to DAL's related prompts and comments, with 5-7 word labels | ✅ 56 links in seven groups, at the end of the PDF |
 | Kept current | 🟡 the first build stopped at 24 November (44 pages, 83 comments). PR #385's own run of 2026-12-05 brought it to 5 December: 206 comments and prompts in 55 threads. Each later round needs its `fetch.py` and `build.py` run again |
 
-### Nov 25 – Dec 2: the highlights and the overviews (PR #390)
+### Nov 25 – Dec 2: the highlights and the overviews (PR #390); superseded on Dec 6 (round 21, part 4, below)
 
 The first request: [PR #318, 2026-11-25](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7175729752):
 "Cut a 2 to 3 minute highlight of round 15's long-form: one shot from each chapter of the alloy route ..., then the
@@ -320,10 +320,10 @@ whole lab at speed, with short captions naming each instrument." The later editi
 | Point | Status |
 |---|---|
 | Nov 25: a 2 to 3 minute highlight of round 15's long-form, unlisted | ✅ [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) (2:42, eight shots, the last the whole lab at speed), after a first upload, [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY); both unlisted |
-| Nov 28: the alloy route, what's new and the digital twin | ✅ [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) (3:38), cut from round 16's long-form. It is **public**, and still the newest public highlight |
+| Nov 28: the alloy route, what's new and the digital twin | ✅ [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) (3:38), cut from round 16's long-form. It is **public**; until Dec 6 it was the newest public highlight |
 | Nov 30: an overview only, 60 to 90 seconds, no numbers | ✅ [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) (1:14, ten shots), with the closing shot rendered again after a first upload, [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo); both unlisted |
-| Dec 1: the highlight recut from round 18's long-form, with the safety batch | ✅ [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) (3:46, 19 shots), unlisted. It is the current highlight; every shot was checked frame against frame |
-| Dec 2: the overview recut from round 19's long-form, with a safety shot | ✅ [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) (1:21, eleven shots), unlisted. It is the current overview |
+| Dec 1: the highlight recut from round 18's long-form, with the safety batch | ✅ [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) (3:46, 19 shots), unlisted. Every shot was checked frame against frame. It was the current highlight until Dec 6 (ka0Jadq1s9I) |
+| Dec 2: the overview recut from round 19's long-form, with a safety shot | ✅ [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) (1:21, eleven shots), unlisted. It was the current overview until Dec 6 (hhlSLno8VHI) |
 | A highlight cut from round 19 | ❌ not asked for: "don't make a new highlight edition. Its round-18 cut stays unless a shot in it is wrong" |
 | The superseded cuts taken down | ❌ November's highlight is still public and the earlier uploads are still unlisted. The upload token can't change a video's privacy: that takes `@claude-youtube` or YouTube Studio |
 | The overview's closing shot with the safety batch's props | ❌ it is still the 30 November render, on round 16's scene ([`highlight.md`](highlight.md), "Not done") |
@@ -480,3 +480,15 @@ long-form" section.
 | 5. The README, `out/youtube.json`, this ledger, the PR body; one table of every upload this round superseded, with its current privacy, and the Q2 uploads titled with only the file's name, each with a proposed title | ✅ The README's "Round 21, part 3" section. Its table has 47 uploads: 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15 and V5's 1; 2 are public, 45 unlisted. V4's one upload is among Q1's six. There are 16 proposed titles: Q2 said eleven, but there are sixteen |
 | (not asked) The changed narration lines, heard back | ✅ 15 lines, with faster-whisper base.en and small.en: homophones only, except PR #406's own "Two Kardex Shuttles", heard as "cardiac" when the line is heard alone (PR #406's check of its whole cut heard it right). It ran after the upload, because faster-whisper had to be installed first |
 | Left | ❌ The superseded uploads are still up, two of them public, and the sixteen titles are still the file's name. Both need a `@claude-youtube` run, because the upload token can't change privacy or titles. The machining route's cable tray (Q1's note) wasn't one of the three fixes |
+
+### Dec 6: "Round 21, part 4: the highlight and the overview" (round 21, V8)
+
+The request: [PR 318, 2026-12-06](https://github.com/vertical-cloud-lab/byu-vcl/pull/318), three points. Details: the
+README's "Round 21, part 4" section.
+
+| Point | Status |
+|---|---|
+| 1. Cut both from the kept files, never from a YouTube copy, preferring each shot's own round 21 clip file over the joined long-form; use `safety/handoffs.md`'s shot map, check every time against the new long-form and `out/longform_provenance.md`, and say per shot which file and frames | ✅ Every moving shot but three comes from the round 21 clip file x6InOLb7cOE plays: 15 of the highlight's, 10 of the overview's, from `r21/m1/`, `r21/m2/`, `r21/v3/` and `r21/v5/`. Each was fetched with its sha256 checked and cut by frame number. The three exceptions are PR #406's cut (from git at `6246a38`), the real-lab footage and the overview's committed closing render. The parts are lossless and there is one final encode. Per shot (file, frames, time in x6InOLb7cOE): the README's tables and `safety/handoffs.md` § PR #390. Every time was checked against the long-form: all 25 shots within two frames, 44.9 dB or better (`out/r21_highlight_check.json`) |
+| 2. Check both cuts: every part matches its source, no black stretches, about -16 LUFS, captions not overlapping; hear back every changed narration line with faster-whisper; a contact sheet of each | ✅ 20 of 20 and 12 of 12 parts match their sources (36.4 dB at the lowest). There is no black. Every hold is in its source too. Both are -16.1 LUFS and -1.4 dBTP, with 19 and 8 subtitles and no overlaps. All 27 lines are new, and all were heard back by base.en and small.en from their WAVs, and by small.en from the MP4: homophones and spelling only, plus small.en's "class de-extinguisher" for "Class D" (base.en hears it right). The contact sheets are `check/contact_sheet.png` |
+| 3. Upload both public without notifying subscribers; keep both under `r21/v8/`; both IDs in the README and `out/youtube.json`; they supersede seven uploads; change no earlier upload's privacy; add these to the README's YouTube-admin table with their current privacy | ✅ [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) and [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI), both uploaded with `notifySubscribers=False` and read back as public. Kept as `r21/v8/` @ `9e2f742` and `4016720`, each read back with its sha256 (`out/r21v8.json`). `out/youtube.json` has both, with `superseded_by` on all seven. No privacy changed: 213 videos read back at 15:22. The YouTube-admin table has seven new rows: b3kamYpyCpo public, six unlisted |
+| Left | ❌ The seven are still up, b3kamYpyCpo public (a `@claude-youtube` run). The overview's closing shot is still round 16's scene (`speed_render.mp4`, not redrawn). The SRT files aren't on YouTube as captions (the upload token can't add them) |

@@ -304,7 +304,7 @@ plus the safety items, $106,000 ($72,000-140,000) and ten years of $3,300 ($2,80
 | PR #331 | the same | `vertical-lab/procurement/lab_answers.md` | 5 | the building the safety plan assumes; site rows for emergency water, gases, gas detection, the electrical bay, dust collection, fire and the floor; the safety review; hazardous materials; a sound level on every quote |
 | PR #331 | the same | `vertical-lab/procurement/production.md` | 5 | AMAZEMET's sound level, Meltio's house argon inlet, Formlabs' Resin Washing Solution |
 | PR #331 | the same | `vertical-lab/procurement/production.csv` | 3 | the same three questions in their rows |
-| PR #390 | its own branch | the highlight's next edition | 0 | no text change: every shot's time in round 19's long-form, carried on from round 18's (below) |
+| PR #390 | merged here in round 21 | the highlight and the overview | 0 | done here in round 21, part 4: both recut from round 21's kept clip files (ka0Jadq1s9I, hhlSLno8VHI); each shot's file, frames and round 21 time (below), after round 19's times, carried on from round 18's |
 ## PR #344: facility sites (#343)
 
 [PR #344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344), head `13e3002` (2026-11-17). Its latest comment
@@ -4194,7 +4194,70 @@ Resin and IPA handling; PM schedule for the Form 4's tank/LF; service plans. | R
 
 ## PR #390 (the highlight)
 
-No text to change on PR #390's branch (this run didn't touch it; it is being recut from round 18's video in its own
+**Round 21 (2026-12-06): done here.** PR #390 was merged into #318 in round 21. Round 21, part 4 recut both of its
+videos from round 21's kept clip files ([`../highlight_r21.py`](../highlight_r21.py)): the highlight
+[ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) and the overview
+[hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI), both public. Neither the long-form file nor a YouTube copy
+was cut.
+
+- **Where the times come from:** each shot's time was carried on from the last edition's
+  ([`../r21_highlight_map.py`](../r21_highlight_map.py), [`../out/r21_highlight_map.json`](../out/r21_highlight_map.json)).
+  The highlight's start from round 18's long-form and the overview's from round 19's, as each table's middle column
+  gives them.
+- **How they were carried:** by sub-step into round 21's render of the same clip. `prep` keeps its offset, as round 20
+  corrected it.
+- **What each one names:** the kept file in `byu-vcl/vertical-lab-renders` that round 21's long-form,
+  [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE), plays, and the frames the cut takes from it (first to
+  last, at 15 fps unless noted).
+- **The check:** each time was checked against that long-form
+  ([`../out/r21_highlight_check.json`](../out/r21_highlight_check.json)). All 25 shots match it to within two
+  long-form frames (67 ms).
+
+The highlight:
+
+| Shot | Kept file | Frames as cut (still) | round 18: t0-t1 | **Round 21: t0-t1 (still)** | Matched by |
+| --- | --- | --- | --- | --- | --- |
+| `charge` | `r21/m1/alloy_charge.mp4` | 310-561 (315) | 1274.4-1285.4 | **1335.53-1352.313 (1335.8)**, 22:15 | sub-step 13 -> 13 (2/6: The UR10e takes an empty 5N Al cup from the rack, level, and), 0.10 s in |
+| `atomize` | `r21/m1/alloy_atomize.mp4` | 3354-3542 (3518) | 1820.4-1833.0 | **1895.27-1907.87 (1906.23)**, 31:35 | sub-step 151 -> 151 (4/5: Droplets fly off the plate, freeze in the argon and run down), 1.93 s in |
+| `sieve` | `r21/m1/alloy_print.mp4` | 884-1063 (1050) | 2968.4-2980.4 | **3043.9-3055.9 (3054.97)**, 50:43 | sub-step 100 -> 100 (2/5: Coloured now only to tell them apart: the fractions, by the ), 1.50 s in |
+| `powder` | `r21/m1/alloy_powder.mp4` | 962-1163 (1158) | 3254.4-3267.9 | **3329.9-3343.4 (3342.97)**, 55:29 | sub-step 65 -> 65 (3/7: The pattern: aluminium's fcc peaks and silicon's diamond-cub), 1.67 s in |
+| `tensile` | `r21/m1/alloy_workflow.mp4` | 5003-5189 (5175) | 3714.9-3727.39 | **3826.8-3839.287 (3838.27)**, 1:03:46 | sub-step 262 -> 306 (7/7: The pull: the crosshead rises at a constant rate and the loa), 6.13 s in |
+| `prep` | `r21/m1/alloy_prep.mp4` | 2575-2757 (2603) | 4001.4-4013.6 | **4113.3-4125.5 (4115.16)**, 1:08:33 | the same offset: the old render's sub-steps aren't on record (the JSON at f6153c0b is 302.67 s at 6 fps against the part's 281.60 s); round 21's render is 281.53 s |
+| `characterize` | `r21/m1/alloy_characterize.mp4` | 333-512 (498) | 4146.4-4158.4 | **4258.24-4270.24 (4269.3)**, 1:10:58 | sub-step 22 -> 22 (SEM: Door in, EVAC: about three minutes to vacuum. Then backscatt), 2.10 s in |
+| `plate` | `r21/m2/atom_plate.mp4` | 810-978 (825) | 2371.8-2383.1 | **2446.66-2457.913 (2447.66)**, 40:46 | sub-step 100 -> 100 (7/12: It takes the old plate near its free end, the pads on its fa), 0.36 s in |
+| `coupling` | `r21/v3/vlm_coupling.mp4` | 804-1133 (1044) at 30 fps | 254.0-265.0 | **254.0-265.0 (262.0)**, 4:14 | sub-step 8 -> 8 (4/7: PE makes first, then Ethernet and L1/L2/N; the LMFB pair mak), 2.40 s in |
+| `safety` | `r21/v3/safety.mp4` | 519-683 (597) | 540.6-551.6 | **540.6-551.6 (545.8)**, 9:00 | sub-step 7 -> 7 (On every MiR250: Each MiR250 carries one in an 811 on its cabinet's aisle sid), 3.50 s in |
+| `batch` | `r21/v5/safety_batch.mp4` | 67-246 (87) | 587.7-599.7 | **587.7-599.7 (589.0)**, 9:47 | sub-step 0 -> 0 (The safety batch, on the floor: Eighteen safety topics (PRs #470-#487) settled into one layo), 5.77 s in |
+| `floor` | `r21/m1/floor_clean_people.mp4` | 9-173 (81) | 5196.6-5207.6 | **5313.1-5324.1 (5317.9)**, 1:28:33 | sub-step 2 -> 2 (1/6 Lanes: Up 30 mm, 110 mm out, down, and back east along the second l), 0.50 s in |
+| `waste` | `r21/m1/waste_clip.mp4` | 1296-1460 (1431) | 5418.4-5429.4 | **5536.7-5547.7 (5545.7)**, 1:32:16 | sub-step 36 -> 36 (3/4 The vacuum liners: The sealed liner comes out by its neck, over the vacuum's ha), 0.64 s in |
+| `scaleup` | `r21/m2/scaleup.mp4` | 388-552 (508) | 4843.4-4854.4 | **4955.897-4966.897 (4963.897)**, 1:22:35 | sub-step 4 -> 4 (4/9: The build of EOS's RUAG Space case study: two Sentinel-1 ant), 9.00 s in |
+| `lab` | `r21/m2/timelapse.mp4` | 1021-1251 (1088) | 5545.4-5560.8 | **5833.3-5848.7 (5837.73)**, 1:37:13 | sub-step 4 -> 4 (4/4  Month by month: Month by month, to the end of the first year. Upkeep and fai), 10.00 s in |
+
+The overview:
+
+| Shot | Kept file | Frames as cut (still) | round 19: t0-t1 | **Round 21: t0-t1 (still)** | Matched by |
+| --- | --- | --- | --- | --- | --- |
+| `lab` | `r21/m2/setup_lab.mp4` | 1887-2048 (2037) | 155.6-166.4 | **155.6-166.4 (165.6)**, 2:35 | sub-step 67 -> 67 (9/9: Set up: two Shuttles with trays A-S, the floor machines, two), 2.27 s in |
+| `safety` | `r21/v5/safety_batch.mp4` | 19-116 (72) | 584.5-591.0 | **584.5-591.0 (588.0)**, 9:44 | sub-step 0 -> 0 (The safety batch, on the floor: Eighteen safety topics (PRs #470-#487) settled into one layo), 4.77 s in |
+| `charge` | `r21/m1/alloy_charge.mp4` | 292-399 (326) | 1273.2-1280.4 | **1334.33-1341.53 (1336.53)**, 22:14 | sub-step 14 -> 14 (2/6: The UR10e takes an empty 5N Al cup from the rack, level, and), 0.30 s in |
+| `atomize` | `r21/m1/alloy_atomize.mp4` | 3461-3542 (3519) | 1827.55-1833.05 | **1902.42-1907.92 (1906.27)**, 31:42 | sub-step 151 -> 151 (4/5: Droplets fly off the plate, freeze in the argon and run down), 1.97 s in |
+| `sieve` | `r21/m1/alloy_print.mp4` | 884-958 (944) | 2969.0333-2974.0333 | **3043.903-3048.903 (3047.903)**, 50:43 | sub-step 98 -> 98 (2/5: Sieving, the stack drawn see-through: 3-D throwing motion, a), 0.97 s in |
+| `print` | `r21/m1/alloy_print.mp4` | 3696-3800 (3749) | 3156.5333-3163.5333 | **3231.403-3238.403 (3234.903)**, 53:51 | sub-step 354 -> 354 (5/5: The print, sped up and cut open: the recoater spreads a laye), 3.44 s in |
+| `powder` | `r21/m1/alloy_powder.mp4` | 917-1021 (932) | 3252.0333-3259.0333 | **3326.903-3333.903 (3327.903)**, 55:26 | sub-step 59 -> 59 (3/7: In past the door and onto the stage, turned a little so the ), 0.07 s in |
+| `tensile` | `r21/m1/alloy_workflow.mp4` | 4972-5077 (4980) | 3713.5333-3720.5333 | **3824.753-3831.803 (3825.303)**, 1:03:44 | sub-step 256 -> 300 (7/7: Straight down between the lower wedge grip's open jaws, whic), 0.50 s in |
+| `prep` | `r21/m1/alloy_prep.mp4` | 2575-2679 (2627) | 4002.0333-4009.0333 | **4113.293-4120.293 (4116.793)**, 1:08:33 | the same offset: the old render's sub-steps aren't on record (the JSON at f6153c0b is 302.67 s at 6 fps against the part's 281.60 s); round 21's render is 281.53 s |
+| `characterize` | `r21/m1/alloy_characterize.mp4` | 287-391 (347) | 4144.0333-4151.0333 | **4255.233-4262.233 (4259.233)**, 1:10:55 | sub-step 14 -> 14 (SEM: The arm sets the hot mount in the cup. The plunger presses i), 0.56 s in |
+
+The highlight's other parts are not from a round 21 clip:
+
+- the real lab's footage;
+- PR #406's text-free cut at `6246a38`, frames 2565-2924 at 30 fps;
+- PR #410's verdict card;
+- the title and end cards.
+
+The overview's closing shot is still the render of 30 November (`overview_speed.py`, round 16's scene).
+
+**Round 19 (2026-12-01).** No text to change on PR #390's branch (this run didn't touch it; it is being recut from round 18's video in its own
 thread). Its next edition can take its shots from round 19's long-form, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I)
 (unlisted, 1:32:55; `out/longform.json` has every part's start), in place of round 18's (ivSOQAFFWHM): a source `r19`
 with that id, the same itag 232 and size (1280, 720), and each shot's `t0`, `t1` and `still` moved as below. A recut
