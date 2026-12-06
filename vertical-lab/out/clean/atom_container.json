@@ -181,5 +181,18 @@
    "start_frame": 807,
    "end_frame": 934
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_container.mp4",
+  "sha256": "2b41adeee1a1ead13bddaf2071915267e02caadf688c6eaa2f641dfd9b9a9011",
+  "bytes": 8762843,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_container.mp4",
+   "revision": "13624c3"
+  },
+  "youtube": "qpX7egB_iPw",
+  "round": 21,
+  "run": "M2"
+ }
 }

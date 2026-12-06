@@ -155,6 +155,23 @@
     "replaces": []
    }
   ],
+  "../r21/atom_container.mp4": [
+   {
+    "id": "qpX7egB_iPw",
+    "sha256": "2b41adeee1a1ead13bddaf2071915267e02caadf688c6eaa2f641dfd9b9a9011",
+    "bytes": 8762843,
+    "commit": "38298b6",
+    "uploaded": "2026-12-06T10:38:19Z",
+    "title": "Vertical cloud lab: atom container (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 62,
+    "file": "out/r21/atom_container.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_container.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/atom_crucible_in.mp4": [
    {
     "id": "DmaV5l0zZMA",
