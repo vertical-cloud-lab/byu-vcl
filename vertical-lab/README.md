@@ -159,7 +159,7 @@ arm and moving-part counts.
 | Ch. 7, characterize (`alloy_characterize`) | 3,198 (3,198) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 52.5 mm (52.5 mm) | 3,198, 0, 0 |
 | The waste clip (`waste_clip`) | 1,399 (1,399) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | none in range (none in range) | 1,399, 0, 0 |
 | The route (`machining_route`) | 911 (911) | 0 (0) | 0 (0) | 0 (0) | not measured (–) | – (the cameras are over 3 m from the route) | 911, 0, 0 |
-| The safety walk (13 stops) (`safety_batch`) | 946 (946) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (4,203.7 mm) | pending |
+| The safety walk (13 stops) (`safety_batch`) | 946 (946) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 4,203.7 mm (4,203.7 mm) | 946, 0, 0 |
 | Floor clean (`floor_clean_people`) | 390 (390) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (387.7 mm) | pending |
 
 - **Every count is the merge run's own,** down to the frames and the bodies in contact, except chapter 2's arm frames
