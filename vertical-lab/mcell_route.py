@@ -392,7 +392,10 @@ def movie():
     g_k_hi = T((0, 0, 120.0)) @ g_k
     say("2/3", "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, "
                "the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.")
-    arm_step("over the knob", 2.6, RB_both(rb.joint_to(Tw=g_k_hi), rb.grip_to(GRIP_OPEN)), hold=0.0, cam=CAM_WIN)
+    # a cut, not a camera move: CAM_WIN's eye is just under the south row's cable tray (setup_lab.utilities: z 3200-3300,
+    # y -6988..-6688), and a move down to it from CAM_DOCK went through the tray (the first render, frames 545-565)
+    sc.cam = list(CAM_WIN)
+    arm_step("over the knob", 2.6, RB_both(rb.joint_to(Tw=g_k_hi), rb.grip_to(GRIP_OPEN)), hold=0.0)
     arm_step("down to the knob", 1.0, rb.line_to(g_k), hold=0.0)
     arm_step("grip", 0.5, rb.grip_to(GRIP_KNOB), hold=0.1)
     rb.grasp("mr_cassette")
@@ -404,7 +407,13 @@ def movie():
     # straight down in the branch the search found clear
     say("2/3", "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the "
                "unit's cabinet top.")
-    arm_step("out through the window, over the carrier", 3.2, rb.joint_to(q1=place["q_pre"]), hold=0.0)
+    move, tilt = rb.joint_to(q1=place["q_pre"]), [0.0]
+
+    def move_tilt(v):                        # the joint move, and how far it tilts the cassette from level (printed)
+        move(v)
+        tilt[0] = max(tilt[0], float(np.degrees(np.arccos(np.clip(-rb.tcp_world()[2, 2], -1.0, 1.0)))))
+    arm_step("out through the window, over the carrier", 3.2, move_tilt, hold=0.0)
+    print(f"{NAME}: the joint move to the carrier tilts the cassette up to {tilt[0]:.0f} deg from level", flush=True)
     arm_step("down into the carrier", 1.2, rb.line_to(place["g_seat"]), hold=0.0)
     arm_step("let go", 0.5, rb.grip_to(GRIP_OPEN), hold=0.1)
     rb.release("mr_carrier")
@@ -417,6 +426,7 @@ def movie():
     say("3/3", "Forwards out along the corridor and up the lane to the aisle, then east along it towards tray J "
                "(twice speed).")
     up, secs = route([(cx, cy), (lx, AISLE_Y), (OUT_X, AISLE_Y)], fast=FAST_OUT)
+    sc.cam = list(CAM_DOCK)                  # a cut back above the cable tray (see 2/3), then up and out to the wide view
     step(secs, up, hold=1.2, cam=CAM_WIDE)
     if os.environ.get("MCELL_STEPS"):
         for s_ in sc.substeps:
