@@ -92,9 +92,11 @@ setup_smoke() {
     else
         mamba create -y -q -n "$GPU_ENV" python=3.12
         conda activate "$GPU_ENV"
-        # A CUDA 12 build by default, for drivers older than CUDA 13 wants; TORCH_INDEX picks another.
+        # A CUDA 12 build by default, for drivers older than CUDA 13 wants (the L40S nodes' 580 driver takes either);
+        # TORCH_INDEX picks another. numpy too: torch warns "Failed to initialize NumPy" without it.
         PIP_TIMEOUT=600 PIP_RETRIES=2 python -m pip install -q \
             --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu126}" torch
+        PIP_TIMEOUT=600 PIP_RETRIES=2 python -m pip install -q numpy
         python -c 'import torch; print("torch", torch.__version__, "built for CUDA", torch.version.cuda)'
         conda deactivate
     fi
@@ -253,7 +255,7 @@ twin_dir() {  # PLAN (relative to vertical-lab/, or the file name) -> its direct
 submit_lpbf() {  # the scenes, in PR 488's two lanes unless named
     export LPBF_WORK="${LPBF_WORK:-$WORK/lpbf_work}"
     [ -d "$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box" ] || die "no lpbf-videos/unreal yet: bash orc.sh setup lpbf REF URL"
-    TIME="${TIME:-04:00:00}" QOS="${QOS-normal}"
+    TIME="${TIME:-04:00:00}" QOS="${QOS-}"   # none: m13l admits only gpu, gstandby and standby; ORC picks gpu
     mkdir -p "$WORK/logs"
     cd "$WORK"
     sbatch --job-name=lpbf-render --time="$TIME" --gpus="$GPUS" ${QOS:+--qos="$QOS"} ${EXCLUDE:+--exclude="$EXCLUDE"} \
@@ -307,15 +309,21 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     echo "${out#"$HOME"/}"
 }
 
+# pack's answer, the tarball's path, out of what ORC's login shell prints around it. The shell prints a banner
+# whose color codes run into the next line, so `tail -n1` alone gave scp "\033[0m\033[0mvcl_hpc/fetch/...".
+packed_path() {
+    sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -oE '[A-Za-z0-9._/~-]*fetch/[A-Za-z0-9._-]+\.tar\.gz' || true; } | tail -n1
+}
+
 fetch() {  # on the runner
     local top remote tmp name plan="$3"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     top="$(git -C "$HERE" rev-parse --show-toplevel)"
     case "$WHAT" in
-    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | tail -n1)" ;;
+    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | packed_path)" ;;
     twin)
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
-        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | tail -n1)"
+        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | packed_path)"
         ;;
     *) die "usage: orc.sh fetch smoke | twin PLAN" ;;
     esac

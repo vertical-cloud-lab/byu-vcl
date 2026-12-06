@@ -11,7 +11,8 @@ node's own python3), so the plan, status and pack steps need no environment.
                                                # and math probe groups differ and every run matches (the rule in
                                                # twin-slices.yml, with round 6b's and 6c's runs counted too)
     python3 twin_orc.py status DIR             # per job: runs, rows, checkpoints, the last GP check's verdict
-    python3 twin_orc.py scrub DIR              # home paths and the username out of every text file under DIR;
+    python3 twin_orc.py scrub DIR              # home paths, the username and /run/user/<uid> out of every text
+                                               # file under DIR;
                                                # rows and event logs are only checked, and any mention stops it
     python3 twin_orc.py orc-status STATUS_MD PLAN  # the fold's status.md, told how to carry on from ORC
     python3 twin_orc.py smoke-summary DIR      # the smoke test's results as a Markdown table
@@ -198,6 +199,7 @@ def cmd_scrub(d: Path) -> int:
             new = new.replace(h, "~")
         if word:
             new = word.sub("<user>", new)
+        new = re.sub(r"/run/user/\d+", "/run/user/<uid>", new)   # e.g. Blender's "Failed to create secure directory"
         if new != text:
             p.write_text(new, encoding="utf-8")
             changed += 1
