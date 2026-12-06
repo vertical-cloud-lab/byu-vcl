@@ -156,7 +156,7 @@ arm and moving-part counts.
 | Ch. 4, powder checks (`alloy_powder`) | 2,634 (2,634) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (63.8 mm) | pending |
 | Ch. 5, cut and test (`alloy_workflow`) | 5,734 (5,734) | 2 (2) | 1 (1) | 0 (0) | 0 (0) | 429.7 mm (429.7 mm) | 5,734, 2, 1 |
 | Ch. 6, sample prep (`alloy_prep`) | 3,564 (3,564) | 0 (0) | 2 (2) | pending (0) | pending (0) | pending (102.0 mm) | pending |
-| Ch. 7, characterize (`alloy_characterize`) | 3,198 (3,198) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (52.5 mm) | pending |
+| Ch. 7, characterize (`alloy_characterize`) | 3,198 (3,198) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 52.5 mm (52.5 mm) | 3,198, 0, 0 |
 | The waste clip (`waste_clip`) | 1,399 (1,399) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (none in range) | pending |
 | The route (`machining_route`) | 911 (911) | 0 (0) | 0 (0) | pending (0) | not measured (–) | – (the cameras are over 3 m from the route) | pending |
 | The safety walk (13 stops) (`safety_batch`) | 946 (946) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (4,203.7 mm) | pending |
