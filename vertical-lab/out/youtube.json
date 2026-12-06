@@ -1241,7 +1241,9 @@
     "replaces": [
      "UQpwsU-9_V8"
     ],
-    "hf": "r21/v5/safety_batch.mp4"
+    "hf": "r21/v5/safety_batch.mp4",
+    "code_commit": "139c9e2",
+    "commit_note": "\"commit\" is HEAD when it was uploaded, and the commit its description links. The render was made from the working tree with the via point, which was committed next, in 139c9e2."
    }
   ],
   "../r21/safety_batch_r21_props.mp4": [
