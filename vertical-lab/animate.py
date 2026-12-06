@@ -41,7 +41,9 @@ REPOWDER_LBL = ("AMAZEMET rePowder atomizer", (REPOWDER_AT[0] + 250, REPOWDER_AT
 # with are at the front edge, and the vial seats are within the arm's reach from its parking spot (reach.py)
 LOADS = {
     "A": [("cubxl", -112.0, -114.5), ("ot2", 760.0, -50.0)],       # OT-2 10 mm forward of the tray's lines (round 7)
-    "B": [("rack", -250.0, -372.0), ("carousel", 150.0, 50.0)],      # v12 (round 21; v5 9-20), its -y side to the arm
+    # v12 (round 21; v5 9-20), its -y side to the arm. Round 21 merge: 8 mm further back (y 58, was 50), so that its
+    # shuttle's rail ends at the tray's 12 mm front lip (setup_lab.py fit: it ran 8 mm into the lip, at y -428)
+    "B": [("rack", -250.0, -372.0), ("carousel", 150.0, 58.0)],
     "C": [("h2d", -560.0, 0.0), ("a1mini", 360.0, 0.0)],
 }
 ROLE = {"A": "liquid handling", "B": "powder dosing", "C": "3D printing"}

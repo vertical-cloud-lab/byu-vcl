@@ -184,7 +184,9 @@ F_LOW = 105.25               # the cup's tines in transit: arm 99.25 over the lo
 COL_BACK = 216.0             # the column's axis behind the vessel's: 6 mm outside the -y panel, the vessel in the nest
 COL = 12.0                   # the column's section
 COL_TOP = 262.0
-RAIL = (-478.0, -203.0)      # the shuttle's rail on the bench (y), outside the panel; the tray's edge is at y -482
+RAIL = (-478.0, -203.0)      # the shuttle's rail on the bench (y), outside the panel. On tray B (animate.LOADS, y 58
+#                              since the round 21 merge; 50 before) the tray's edge is at y -490 here and its 12 mm
+#                              front lip runs to -478, so the rail ends on the lip's inner face (at y 50, 8 mm into it)
 FUNNEL_GAP = 4.0             # the funnel's tip over the cup's rim while it doses
 FUNNEL_CARRY_GAP = FUNNEL_GAP + FORK_DROP - SEAT_LIFT   # 8: carried, the cup rides 6 mm up and the tine 10
 POST_OFF = (24.0, 24.0)      # the funnel tine's post, from the vessel's axis: in front of a gripper coming from -x -y

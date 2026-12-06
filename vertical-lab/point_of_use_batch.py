@@ -371,11 +371,15 @@ ENTRIES = {
     # pass the 820 mm between the Aconity and the bench or the 739 mm between the bench and rack E, so the bay is the
     # west strip's, open to the aisle's west end, where the lift drives out. It stands in front of the gallery
     # glazing's north half (y -7900 to -6457 of -9124 to -6457): visitors see the lift, and the EOS strip past it
-    "lift bay": E("liftbay", -10100.0, -7900.0, 180.0, ("working-at-height",), w=3600.0, d=2400.0,
+    # round 21 merge (#318): 50 mm west (x -10150, was -10100), and the gear cabinet 200 mm west (x -9000, was -8800):
+    # mcell_route_check.py, which V3 didn't run, found both in the machining cell's MiR250 route, where the unit turns
+    # on the spot at the corner of its lane and corridor (493 mm round (-7977, -8081)): the cabinet 45,000 mm2 into that
+    # circle, the bay's south-east corner 5 mm. V4's clip drives that turn (mcell_route.py)
+    "lift bay": E("liftbay", -10150.0, -7900.0, 180.0, ("working-at-height",), w=3600.0, d=2400.0,
                   lead_to=(-1650.0, 65.0),
                   settled="moved: #484 puts it in receiving (6,000 ft2 and up); the west strip by exit W, the one "
                           "spot that passes the checks and opens onto the aisle; a MiR Fleet forbidden zone"),
-    "fall-protection gear cabinet": E("cab", -8800.0, -8500.0, 180.0, ("working-at-height",), w=900.0, d=500.0,
+    "fall-protection gear cabinet": E("cab", -9000.0, -8500.0, 180.0, ("working-at-height",), w=900.0, d=500.0,
                                       h=1800.0, mat="sb_grey", band="sb_yellow", doors=2, gfci=True,
                                       settled="as proposed: beside the bay, behind its back edge, its doors to the "
                                               "bay; the bay's 120 V, 20 A GFCI receptacle on its front"),

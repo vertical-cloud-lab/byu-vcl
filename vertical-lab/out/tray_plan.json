@@ -741,8 +741,8 @@
    "shuttle": 1,
    "slot_z_mm": 1800.0,
    "span_mm": 900.0,
-   "tallest_mm": 854.0,
-   "span_needed_mm": 900.0,
+   "tallest_mm": 761.5,
+   "span_needed_mm": 800.0,
    "span_ok": true,
    "items": [
     {
@@ -763,8 +763,8 @@
      "too_close": [],
      "nearest": [
       {
-       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
-       "gap_mm": 36.0,
+       "other": "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders",
+       "gap_mm": 44.0,
        "need_mm": 10.0,
        "a": [
         -140.0,
@@ -772,23 +772,23 @@
        ],
        "b": [
         -140.0,
-        -310.0
+        -302.0
        ]
       }
      ]
     },
     {
-     "item": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
+     "item": "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders",
      "kind": "item",
      "box_mm": [
       -380,
-      540,
+      580,
       -420,
-      270,
+      278,
       3,
-      857
+      764
      ],
-     "height_mm": 854.0,
+     "height_mm": 761.5,
      "under_goods_height": true,
      "inside_rim": true,
      "overlaps": [],
@@ -800,20 +800,20 @@
        "need_mm": 10.0,
        "a": [
         -380.0,
-        106.0
+        114.0
        ],
        "b": [
         -407.5,
-        106.0
+        114.0
        ]
       },
       {
        "other": "vial rack",
-       "gap_mm": 36.0,
+       "gap_mm": 44.0,
        "need_mm": 10.0,
        "a": [
         -140.0,
-        -310.0
+        -302.0
        ],
        "b": [
         -140.0,
@@ -822,14 +822,14 @@
       },
       {
        "other": "tray lines",
-       "gap_mm": 126.9,
+       "gap_mm": 118.5,
        "need_mm": 5.0,
        "a": [
-        540.0,
-        249.0
+        580.0,
+        257.0
        ],
        "b": [
-        550.0,
+        580.0,
         375.5
        ]
       }
@@ -853,16 +853,16 @@
      "too_close": [],
      "nearest": [
       {
-       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
+       "other": "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders",
        "gap_mm": 27.5,
        "need_mm": 10.0,
        "a": [
         -407.5,
-        106.0
+        114.0
        ],
        "b": [
         -380.0,
-        106.0
+        114.0
        ]
       }
      ]
@@ -975,16 +975,16 @@
      "too_close": [],
      "nearest": [
       {
-       "other": "multi-doser: chain carousel v5 on an HR-202i, 13 powders",
-       "gap_mm": 126.9,
+       "other": "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders",
+       "gap_mm": 118.5,
        "need_mm": 5.0,
        "a": [
-        550.0,
+        580.0,
         375.5
        ],
        "b": [
-        540.0,
-        249.0
+        580.0,
+        257.0
        ]
       }
      ]
@@ -995,7 +995,7 @@
     "known_kg": 103.4,
     "not_found": [
      "vial rack",
-     "multi-doser: chain carousel v5 on an HR-202i, 13 powders"
+     "multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders"
     ],
     "over_one_person": [
      "Specac Atlas Autotouch 15T, vacuum press (95 kg)"

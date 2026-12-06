@@ -1075,12 +1075,12 @@
    "key": "lift bay",
    "kind": "liftbay",
    "at": [
-    -10100.0,
+    -10150.0,
     -7900.0
    ],
    "solid": [
-    -11900,
-    -8300,
+    -11950,
+    -8350,
     -7900,
     -5500
    ],
@@ -1095,12 +1095,12 @@
    "key": "fall-protection gear cabinet",
    "kind": "cab",
    "at": [
-    -8800.0,
+    -9000.0,
     -8500.0
    ],
    "solid": [
-    -9250,
-    -8350,
+    -9450,
+    -8550,
     -8500,
     -8000
    ],
@@ -2043,7 +2043,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 5.04,
-   "cells_over_1m_added": 1632,
+   "cells_over_1m_added": 1617,
    "ok": true
   },
   "tour": {
@@ -2051,7 +2051,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 6.62,
-   "cells_over_1m_added": 3251,
+   "cells_over_1m_added": 3235,
    "ok": true
   }
  },

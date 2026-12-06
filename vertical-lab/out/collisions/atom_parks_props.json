@@ -315,7 +315,7 @@
     -2260
    ],
    "nearest": "earplugs, rePowder",
-   "gap_mm": 1960,
+   "gap_mm": 1955,
    "next": "gas panel, rePowder",
    "next_gap_mm": 2206,
    "nearest_below_cabinet": "earplugs, rePowder",
@@ -335,7 +335,7 @@
     -2540
    ],
    "nearest": "earplugs, rePowder",
-   "gap_mm": 2459,
+   "gap_mm": 2448,
    "next": "repowder o2",
    "next_gap_mm": 2894,
    "nearest_below_cabinet": "earplugs, rePowder",

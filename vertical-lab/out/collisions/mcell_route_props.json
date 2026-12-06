@@ -26,6 +26,26 @@
    ]
   },
   {
+   "what": "prop: lift bay",
+   "gap_mm": 42,
+   "rect": [
+    -11810,
+    -8490,
+    -7925,
+    -5640
+   ]
+  },
+  {
+   "what": "prop: fall-protection gear cabinet",
+   "gap_mm": 79,
+   "rect": [
+    -9450,
+    -8550,
+    -8500,
+    -7915
+   ]
+  },
+  {
    "what": "prop: landing plate, EOS",
    "gap_mm": 485,
    "rect": [
@@ -113,26 +133,6 @@
     -7360,
     -11506,
     -9763
-   ]
-  },
-  {
-   "what": "machine: charger0",
-   "gap_mm": 1267,
-   "rect": [
-    -1811,
-    -1189,
-    -6725,
-    -6238
-   ]
-  },
-  {
-   "what": "prop: eos_m400 b570",
-   "gap_mm": 1323,
-   "rect": [
-    -9617,
-    -9306,
-    -9677,
-    -9320
    ]
   }
  ],
