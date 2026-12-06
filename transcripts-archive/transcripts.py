@@ -36,7 +36,11 @@ import sys
 import tarfile
 import zipfile
 
-TITLE = "Vertical Cloud Lab: Claude Code session transcripts (redacted)"
+# One record per archive; the workflow sets these per archive (defaults: the VCL record).
+TITLE = os.environ.get("ARCHIVE_TITLE") or "Vertical Cloud Lab: Claude Code session transcripts (redacted)"
+CREATOR = os.environ.get("ARCHIVE_CREATOR") or "Vertical Cloud Lab, Brigham Young University"
+WHOSE = os.environ.get("ARCHIVE_WHOSE_HTML") or (
+    '<a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a> at Brigham Young University')
 DEFAULT_SOURCES = "vertical-cloud-lab"   # owners (all their public repos) and/or owner/repo
 ARTIFACT_PREFIXES = ("claude-execution-log",)
 SKIP_SUFFIXES = ("-encrypted", "-logs-encrypted")
@@ -409,8 +413,8 @@ def cmd_fetch(a) -> None:
     print(f"fetched index.json of version {dep.get('metadata', {}).get('version')} (DOI {dep.get('doi')})")
 
 
-DESCRIPTION = """<p>Transcripts of Claude Code sessions run by the <a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a>
-at Brigham Young University, from the GitHub Actions <code>@claude</code> workflows in the lab's public repositories.
+DESCRIPTION = """<p>Transcripts of Claude Code sessions run by the {whose}, from the GitHub Actions
+<code>@claude</code> workflows in its public repositories ({sources}).
 Each transcript is one session: the request that started it, Claude's replies and reasoning, every tool call
 (shell commands, file reads and edits, web requests) and the first {head:,} and last {tail:,} characters of each
 tool result. Longer tool output is cut, images are not included, and the full, unredacted logs are not part of this record.</p>
@@ -418,7 +422,7 @@ tool result. Longer tool output is cut, images are not included, and the full, u
 network names and share links are replaced by pattern with <code>[REDACTED kind]</code>. A Claude review then reads the
 redacted text for anything the patterns missed (personal details, content from private sources), adds redactions
 (<code>[REDACTED by review: reason]</code>) and holds back whole transcripts it is unsure about. If you find something that
-should not be here, contact the lab and the version will be corrected.</p>
+should not be here, contact us and the version will be corrected.</p>
 <h3>Files</h3>
 <ul><li><code>transcripts-DATE.tar.gz</code>: one archive per weekly version. Inside, one JSON Lines file per session,
 named <code>owner__repo__run-id__artifact-id.jsonl</code>; each line is an event with <code>kind</code> session, prompt, reply,
@@ -452,9 +456,10 @@ def cmd_publish(a) -> None:
     n = len(index["transcripts"])
     meta = {"metadata": {
         "title": TITLE, "upload_type": "dataset",
-        "description": DESCRIPTION.format(head=HEAD, tail=TAIL, github=GITHUB)
+        "description": DESCRIPTION.format(head=HEAD, tail=TAIL, github=GITHUB, whose=WHOSE,
+                                          sources=", ".join(sorted({t["repo"] for t in index["transcripts"]})))
         + f"<p>This version: {n} transcripts in total, the newest in <code>{bundle.name}</code>.</p>",
-        "creators": [{"name": "Vertical Cloud Lab, Brigham Young University"}],
+        "creators": [{"name": CREATOR}],
         "access_right": "open", "license": "cc-by-4.0", "version": bundle.name[len("transcripts-"):-len(".tar.gz")],
         "publication_date": today,
         "keywords": ["Claude Code", "AI agents", "laboratory automation", "self-driving laboratory", "transcripts"],
