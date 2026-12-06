@@ -83,8 +83,8 @@ request into this branch, [#539](https://github.com/vertical-cloud-lab/byu-vcl/p
 floor or prop file: only the renders' records.
 
 - **All 11 jobs are rendered.** They ran 08:27 to 10:44 UTC, two at a time through `runner_guard.py`, stalest first,
-  with the merge run's command run a step at a time (see the notes). They took 266 min of one slot against the 306 that `render_r21.py` estimated: 2 h 17
-  min of wall clock.
+  with the merge run's command run a step at a time (see the notes). They took 266 min of one slot against the 306
+  that `render_r21.py` estimated: 2 h 17 min of wall clock.
 - **Each render audited its own frames.** Every count is the merge run's (`r21m`), down to the frames and the bodies in
   contact, except chapter 2's 76 arm frames. Those are the checker artifact of rounds 15 to 18 (below). The prop
   audits (the MiR250 bodies and the bay cameras) were run again on this code without rendering, tagged `r21m1`. All
@@ -101,7 +101,8 @@ floor or prop file: only the renders' records.
   uploads to its round 21 table as run M1. That table's intro is fixed text in `youtube_upload.py` and names only V2
   to V4's manifests.
 
-  `R21_RUN=m1 python3 r21_keep.py fetch` fetches them and checks each sha256 (`HF_TOKEN`).
+  `R21_RUN=m1 python3 r21_keep.py fetch` fetches them and checks each sha256 (`HF_TOKEN`). At the end of the run, all
+  11 files in the dataset had the sha256 recorded for them, and all 11 videos were unlisted and processed.
 
 ### Renders (round 21, Q1)
 
@@ -202,9 +203,9 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
 - **The merge run's one-line command has to be run a step at a time.** `render_r21.py queue` returns at once, since
   the jobs run detached. So the `collect` after it would copy the committed `out/mp4/alloy_atomize.mp4` before
   chapter 2 had rendered, and `r21_keep.py hf Q1` and `youtube Q1` would keep and upload that old file as this
-  round's. This run
-  queued Q1 and then ran `collect` (after chapter 2), `hf <job>` and `youtube <job>` as each job ended. Q2's command
-  has the same trap: its `basecams` exits when the two halves don't exist yet, which stops the rest of the chain.
+  round's. This run queued Q1 and then ran `collect` (after chapter 2), `hf <job>` and `youtube <job>` as each job
+  ended. Q2's command has the same trap: its `basecams` exits when the two halves don't exist yet, which stops the
+  rest of the chain.
 - **Files the clips' scripts write beside their renders are left as committed:**
   - the GIFs of chapters 1, 2, 4, 5, 6 and 7 and of the waste clip;
   - chapter 1's five stills and chapter 5's cut still;
