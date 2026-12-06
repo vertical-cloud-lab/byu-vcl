@@ -6,6 +6,35 @@
  "private": true,
  "note": "Round 21's merged-scene renders, queue M2 (render_r21.py Q2): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
  "files": {
+  "atom_bn.mp4": {
+   "job": "atom_bn",
+   "file": "vertical-lab/out/r21/atom_bn.mp4",
+   "sha256": "dd1995c678af4b172d98db8c9e8136373e833140b5cf4ae630fb496ecb778f36",
+   "bytes": 11486087,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 2324,
+   "seconds": 154.93,
+   "rendered": "2026-12-06T10:32:08Z",
+   "audit": {
+    "file": "out/collisions/atom_bn.json",
+    "fps": 15,
+    "frames_checked": 2250,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/atom_bn.mp4",
+    "revision": "c254288"
+   },
+   "youtube": "QyUM4MB69tw"
+  },
   "atom_cameras.mp4": {
    "job": "atom_cameras",
    "file": "vertical-lab/out/r21/atom_cameras.mp4",
