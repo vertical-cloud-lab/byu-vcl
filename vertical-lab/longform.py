@@ -456,7 +456,8 @@ def duration(path: Path) -> float:
 
 
 def wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
-    words, lines, cur = text.split(), [], ""
+    # round 21: split at ASCII white space only, so a no-break space ("2.1\u00a0h") keeps a number with its unit
+    words, lines, cur = [w for w in re.split(r"[ \t\n]+", text) if w], [], ""
     for w in words:
         trial = f"{cur} {w}".strip()
         if d.textlength(trial, font=f) > width and cur:
@@ -855,7 +856,7 @@ def verdict_card(path: Path):
         d.ellipse((x, y + 10, x + 11, y + 21), fill=BLUE)
         tx = x + 28
         lw = d.textlength(lead + " ", font=fb)
-        first, words = "", rest.split()
+        first, words = "", rest.split(" ")             # ASCII spaces only: "2.1\u00a0h" stays on one line
         while words and d.textlength(f"{first} {words[0]}".strip(), font=fl) <= w - 28 - lw:
             first = f"{first} {words.pop(0)}".strip()
         d.text((tx, y), lead, font=fb, fill=INK)
@@ -1656,13 +1657,15 @@ def youtube_chapters(marks: list[dict], total: float) -> list[tuple[float, str]]
 
 
 def sheet(record, dst: Path, tmp: Path):
-    """One frame from the middle of each chapter's first clip, 4 across, for the README and the PR."""
-    picks = []
-    seen = set()
-    for rr in record:
-        if rr["kind"] in ("mp4", "footage") and rr["chapter"] not in seen:
-            seen.add(rr["chapter"])
-            picks.append((rr["chapter"], rr["start_s"] + rr["seconds"] * 0.55))
+    """One frame from the middle of each chapter's first clip, 4 across, for the README and the PR. Round 21: every
+    chapter, so a chapter of another project's cut ("ext") or of stills alone (the checks) is shown by its first."""
+    first = {}
+    for kinds in (("mp4", "footage", "ext"), ("still",)):
+        for rr in record:
+            if rr["kind"] in kinds and rr["chapter"] not in first:
+                first[rr["chapter"]] = rr["start_s"] + rr["seconds"] * 0.55
+    order = list(dict.fromkeys(rr["chapter"] for rr in record))
+    picks = [(key, first[key]) for key in order if key in first]
     w, h, cols = 480, 270, 4
     rows_n = (len(picks) + cols - 1) // cols
     sh = Image.new("RGB", (w * cols, (h + 30) * rows_n), "white")
@@ -1852,9 +1855,13 @@ def safety_check(rows: list[dict] | None = None) -> dict:
 
 
 def _git_last(path: Path) -> str:
-    r = subprocess.run(["git", "log", "-1", "--format=%h %cs", "--", str(path)], capture_output=True, text=True,
+    """The commit that last changed ``path``, its date, and the round its subject names ("vertical-lab round 19 ...")."""
+    r = subprocess.run(["git", "log", "-1", "--format=%h %cs%x09%s", "--", str(path)], capture_output=True, text=True,
                        cwd=HERE)
-    return r.stdout.strip()
+    head, _, subject = r.stdout.strip().partition("\t")
+    # this PR's own rounds only: "vertical-lab, round 15: ..." or "(round 14, ...)", not "equipment names, round 2"
+    m = re.search(r"^vertical-lab[,:]? round (\d+)|\(round (\d+)[,)]", subject)
+    return f"{head}, round {m.group(1) or m.group(2)}" if m else head
 
 
 def provenance(meta: dict) -> list[dict]:

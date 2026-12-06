@@ -164,12 +164,12 @@
  {
   "chapter": "corrosion",
   "part": "vlm_workflow",
-  "substep": 25,
+  "substep": 26,
   "label": "3/6",
   "offset": 0.5,
   "text": "This dose is for the alloy lab's powder reactivity test. The doser works to weight, a quarter auger turn at a time, to twenty-five milligrams; the readings are illustrative.",
-  "source": "out/vlm_workflow.json caption (substeps 0 and 25)",
-  "match": "v5's dose-to doses by weight"
+  "source": "out/clean/vlm_workflow.json caption (substeps 1 and 26)",
+  "match": "The doser's dose-to doses by weight"
  },
  {
   "chapter": "corrosion",
@@ -540,10 +540,10 @@
  },
  {
   "chapter": "checks",
-  "part": "collisions/round19_table.png",
+  "part": "collisions/round21_table.png",
   "offset": 0.5,
-  "text": "This video's own check: each clip was checked frame by frame as it rendered, this round's and the earlier rounds' alike. The table lists, clip by clip, the frames where something still touches.",
-  "source": "out/collisions/round19_summary.json (longform.py audit, round 19)"
+  "text": "This video's own check: every clip but the time-lapse was checked frame by frame as it rendered this round. The table lists, clip by clip, the frames where something still touches.",
+  "source": "out/collisions/round21_summary.json (longform.py audit, round 21: 46 of 47 clips audited this round)"
  },
  {
   "chapter": "upkeep",

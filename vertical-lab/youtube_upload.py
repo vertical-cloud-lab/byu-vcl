@@ -10,6 +10,8 @@ links the file and the code at the commit the file came from.
     python3 youtube_upload.py upload [rel ...]   # upload, recording each one in out/youtube.json as it lands
     python3 youtube_upload.py table              # out/youtube.md: the long-form, the highlights and overviews, then
                                                  #   every MP4 and its video
+    python3 youtube_upload.py status             # read every recorded video's privacy from the channel (read only)
+                                                 #   and write it into out/youtube.json
 
 Needs ``YOUTUBE_UPLOAD_TOKEN_PICKLE_B64`` (upload and read only; see ``youtube/README.md``). That token can't delete
 or edit a video, so an older render stays up until a ``@claude-youtube`` run removes it; ``out/youtube.json`` marks
@@ -593,6 +595,40 @@ def table(rec: dict) -> Path:
     return TABLE
 
 
+
+def read_status(rec: dict) -> dict:
+    """Round 21: read each recorded upload's privacy back from the channel and write it into the record, so the tables
+    say what is up today. Read only (``videos().list``): the upload token can't change a video. A video the channel
+    no longer returns is marked ``"removed"`` with the date it was found missing."""
+    sys.path.insert(0, str(ROOT))
+    from youtube.yt_service import get_youtube_service
+
+    ups = [u for lst in rec["videos"].values() for u in lst] + list(rec.get("elsewhere", []))
+    ids = list(dict.fromkeys(u["id"] for u in ups))
+    yt = get_youtube_service("upload")
+    live = {}
+    for i in range(0, len(ids), 50):
+        resp = yt.videos().list(part="status", id=",".join(ids[i:i + 50]), maxResults=50).execute()
+        live.update({it["id"]: it["status"]["privacyStatus"] for it in resp.get("items", [])})
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    changed = []
+    for u in ups:
+        was, now_is = u.get("privacy"), live.get(u["id"], "removed")
+        if was != now_is:
+            changed.append((u["id"], was, now_is))
+            u["privacy"] = now_is
+            if now_is == "removed":
+                u["removed_seen"] = now[:10]
+        u.pop("status_read_at", None)
+    rec["status_read_at"] = now
+    save_record(rec)
+    print(f"{len(ids)} videos read at {now}: {sum(v == 'public' for v in live.values())} public, "
+          f"{sum(v == 'unlisted' for v in live.values())} unlisted, {sum(v == 'private' for v in live.values())} "
+          f"private, {len(ids) - len(live)} not returned")
+    for vid, was, now_is in changed:
+        print(f"  {vid}: {was} -> {now_is}")
+    return live
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     record = load_record()
@@ -607,5 +643,7 @@ if __name__ == "__main__":
         upload(record, args[1:] or None)
     elif args[0] == "table":
         print(table(record))
+    elif args[0] == "status":
+        read_status(record)
     else:
         raise SystemExit(__doc__)
