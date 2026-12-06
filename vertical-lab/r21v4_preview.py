@@ -6,7 +6,8 @@ renders, in the order below, for one unlisted upload instead of one per moment (
 with the other two render runs).
 
     python3 r21v4_preview.py            # -> out/r21v4/v4_checks.mp4 (the parts that exist; says which are missing)
-    python3 r21v4_preview.py upload     # unlisted, recorded in out/youtube.json and out/r21v4.json
+    python3 r21v4_preview.py upload [NAME]   # v4_checks.mp4 (default) or machining_route.mp4, unlisted, recorded in
+                                             # out/youtube.json (../r21v4/NAME), out/r21v4.json and the clip's JSON
 """
 from __future__ import annotations
 
@@ -85,38 +86,84 @@ def build(parts=None) -> Path:
     return dst
 
 
-def upload() -> None:
+UPLOADS = {   # name under out/r21v4/ -> (title, the description's first paragraph, kind)
+    "v4_checks.mp4": ("Vertical lab, round 21 (V4): the changes, checked in short renders",
+                      "Round 21's third render run on the vertical lab (byu-vcl issue 518, PR 318): each change checked "
+                      "by the audits on its whole clip and a short render of the moment it changes, a card before each. "
+                      "The clips themselves are drawn in full once round 21's three render runs are merged.",
+                      "check renders (round 21, V4)"),
+    "machining_route.mp4": ("Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D)",
+                            "The machining cell's MiR250 route, driven on the lab's floor (round 21, V4: byu-vcl issue "
+                            "518, PR 318): in along the aisle, down the lane and the corridor behind the south row, "
+                            "backed onto the cell's dock; the unit's arm takes the lidded cassette through the cell's "
+                            "front window; out towards tray J.",
+                            "clip (round 21, V4)"),
+}
+
+
+def upload(name: str = "v4_checks.mp4") -> None:
+    """Unlisted, with the clip's steps (or the parts) timestamped; recorded in out/youtube.json under
+    ../r21v4/<name> (the file is kept in the Hugging Face dataset, not the repo) and in out/r21v4.json."""
     sys.path.insert(0, str(HERE.parent / "youtube"))
     import time
 
     import keep_r21 as K
-    from yt_service import upload_video
-    dst = DIR / "v4_checks.mp4"
+    import youtube_upload as Y
+    from googleapiclient.http import MediaFileUpload
+    from yt_service import get_youtube_service, with_triggering_link
+    dst = DIR / name
+    title, head, kind = UPLOADS[name]
+    rec = K.load("v4")
+    kept = rec["files"].get(name)
     digest = K.sha256(dst)
-    title = "Vertical lab, round 21 (V4): the changes, checked in short renders"
-    desc = ("Round 21's third render run on the vertical lab (byu-vcl issue 518, PR 318): each change checked by the "
-            "audits on its whole clip and a short render of the moment it changes. The clips themselves are drawn in "
-            "full once round 21's three render runs are merged. Parts: " + "; ".join(p[1] for p in PARTS
-                                                                                  if (DIR / p[0]).exists()) + ".")
-    vid = upload_video(str(dst), title, desc, privacy="unlisted")
-    vid = vid if isinstance(vid, str) else (vid or {}).get("id")
+    if not kept or kept["sha256"] != digest:
+        sys.exit(f"{name}: keep it first (python3 keep_r21.py put v4 out/r21v4/{name}), so the record names its bytes")
     commit = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True,
                             cwd=HERE).stdout.strip()
+    if name == "v4_checks.mp4":
+        t, body = 0.0, []
+        for fn, ttl, _ in [p for p in PARTS if (DIR / p[0]).exists()]:
+            body.append(f"{Y.stamp(t)} {ttl}")
+            t += 3.0 + float(Y.duration(DIR / fn))
+        label = "Parts:"
+    else:
+        body, label = Y.steps(json.loads((DIR / name).with_suffix(".json").read_text()), 3000), "Steps:"
+    tail = [f"Rendered from CAD models, not filmed. Kept as {K.REPO} (Hugging Face): {kept['path']}, sha256 {digest}.",
+            f"Code, sources and caveats: https://github.com/{Y.REPO}/tree/{commit}/vertical-lab (README.md, notes/)",
+            "Issue: https://github.com/vertical-cloud-lab/byu-vcl/issues/518", f"Pull request: {Y.PR}"]
+    desc = Y.fit_bytes(head + "\n\n" + label + "\n" + "\n".join(body) + "\n\n" + "\n\n".join(tail), Y.DESC_BYTES)
+    yt = get_youtube_service("upload")
+    me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    if me != Y.CHANNEL:
+        sys.exit(f"the token is for channel {me}, not {Y.CHANNEL}")
+    body = {"snippet": {"title": title, "description": Y.fit_bytes(with_triggering_link(desc), Y.DESC_BYTES),
+                        "tags": Y.TAGS, "categoryId": "28", "defaultLanguage": "en"},
+            "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False, "embeddable": True}}
+    media = MediaFileUpload(str(dst), mimetype="video/mp4", chunksize=8 << 20, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=False)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vid = resp["id"]
     entry = dict(id=vid, sha256=digest, bytes=dst.stat().st_size, commit=commit,
                  uploaded=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), title=title, privacy="unlisted",
-                 kind="check renders (round 21, V4)", hf=f"{K.REPO}:r21/v4/v4_checks.mp4")
+                 notified_subscribers=False, kind=kind, seconds=round(float(Y.duration(dst))),
+                 hf=f"{K.REPO}:{kept['path']}")
     y = json.loads((OUT / "youtube.json").read_text())
-    y["videos"].setdefault("../r21v4/v4_checks.mp4", []).append(entry)
-    (OUT / "youtube.json").write_text(json.dumps(y, indent=1, ensure_ascii=False) + "\n")
-    rec = K.load("v4")
-    if "v4_checks.mp4" in rec["files"]:
-        rec["files"]["v4_checks.mp4"]["youtube"] = vid
-        K.manifest("v4").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
-    print("uploaded", vid)
+    y["videos"].setdefault(f"../r21v4/{name}", []).append(entry)
+    Y.save_record(y)
+    rec["files"][name]["youtube"] = vid
+    K.manifest("v4").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
+    js = (DIR / name).with_suffix(".json")
+    if js.exists():
+        d = json.loads(js.read_text())
+        d.setdefault("kept", {})["youtube"] = vid
+        js.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    print("uploaded", name, "->", f"https://www.youtube.com/watch?v={vid}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "upload":
-        upload()
+        upload(sys.argv[2] if len(sys.argv) > 2 else "v4_checks.mp4")
     else:
         build()

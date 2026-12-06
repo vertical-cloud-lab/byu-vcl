@@ -73,6 +73,20 @@
    "seconds": 33.6,
    "code_commit": "97ad2b8",
    "kept": "2026-12-06T00:33:32Z"
+  },
+  "machining_route.mp4": {
+   "path": "r21/v4/machining_route.mp4",
+   "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
+   "bytes": 19611411,
+   "frames": 963,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 64.2,
+   "code_commit": "ae60a14",
+   "kept": "2026-12-06T00:43:36Z"
   }
  }
 }
