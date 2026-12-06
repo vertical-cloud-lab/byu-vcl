@@ -1,0 +1,13 @@
+{
+ "frames": 1317,
+ "seconds": 54.9,
+ "empty_before_fill_pct": 6.7,
+ "empty_before_fill_pct_by_shot": {
+  "0": 1.5,
+  "1": 13.6,
+  "2": 22.0,
+  "3": 8.9,
+  "4": 4.6,
+  "5": 4.8
+ }
+}

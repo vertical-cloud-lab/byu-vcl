@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BYU VCL lab tour: CB154</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #eef1f4; font-family: Lato, 'Liberation Sans', sans-serif; }
+  #gl { position: absolute; left: 0; top: 0; }
+  #overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .lbl { position: absolute; white-space: nowrap; font-size: 32px; font-weight: 700; color: #111827; background: rgba(255,255,255,0.93);
+         border: 3px solid var(--c, #374151); border-radius: 10px; padding: 3px 14px 4px 10px; line-height: 40px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+  .lbl.est { border-style: dashed; }
+  .lbl .n { display: inline-block; box-sizing: border-box; min-width: 40px; height: 40px; padding: 0 7px; margin-right: 10px; border-radius: 20px; background: var(--c, #374151); color: #fff; text-align: center; font-size: 32px; line-height: 40px; vertical-align: -1px; }
+  .title { position: absolute; left: 40px; top: 26px; font-size: 44px; font-weight: 900; color: #0f172a; }
+  .subtitle { position: absolute; left: 40px; top: 82px; font-size: 32px; font-weight: 400; color: #334155; }
+  .foot { position: absolute; left: 40px; bottom: 22px; font-size: 32px; color: #334155; }
+  .foot b { color: #0f172a; }
+  #caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 48px 22px 48px; background: linear-gradient(rgba(15,23,42,0.0), rgba(15,23,42,0.86) 22%); color: #fff; }
+  #caption .cname { font-size: 46px; font-weight: 900; line-height: 58px; }
+  #caption .cname .idx { display: inline-block; font-size: 32px; font-weight: 700; padding: 0 14px; margin-right: 16px; border-radius: 22px; line-height: 44px; vertical-align: 6px; }
+  #caption .cline { font-size: 34px; font-weight: 400; line-height: 46px; color: #e5e7eb; white-space: nowrap; overflow: hidden; }
+  #caption .cline b { color: #fde68a; font-weight: 700; }
+  #caption .est { font-size: 32px; color: #fcd34d; margin-left: 12px; font-weight: 700; }
+  #mini { position: absolute; right: 30px; top: 26px; }
+  #tourtitle { position: absolute; left: 0; right: 0; top: 380px; text-align: center; color: #0f172a; }
+  #tourtitle .t1 { font-size: 72px; font-weight: 900; text-shadow: 0 2px 12px rgba(255,255,255,0.9); }
+  #tourtitle .t2 { font-size: 40px; font-weight: 700; color: #1e293b; text-shadow: 0 2px 10px rgba(255,255,255,0.9); }
+  .closet { position: absolute; transform: translate(-50%, -50%); text-align: center; font-size: 30px; font-weight: 800; color: #fff; background: rgba(30,41,59,0.84);
+            border-radius: 10px; padding: 6px 16px 8px; white-space: nowrap; line-height: 36px; }
+  .closet small { display: block; font-size: 22px; font-weight: 500; color: #e2e8f0; line-height: 28px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="overlay"><svg id="svg" width="1920" height="1080" style="position:absolute;left:0;top:0"></svg></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
