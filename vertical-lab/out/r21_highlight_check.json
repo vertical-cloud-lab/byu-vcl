@@ -1,0 +1,427 @@
+[
+ {
+  "cut": "highlight",
+  "key": "charge",
+  "file": "r21/m1/alloy_charge.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/01_charge.png",
+  "still_frame": 315,
+  "best_frame": 315,
+  "lag_frames": 0,
+  "best_psnr_db": 27.6,
+  "at_carried_psnr_db": 27.6,
+  "longform_psnr_db": [
+   36.5,
+   31.5,
+   53.5
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "atomize",
+  "file": "r21/m1/alloy_atomize.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/02_atomize.png",
+  "still_frame": 3518,
+  "best_frame": 3518,
+  "lag_frames": 0,
+  "best_psnr_db": 36.9,
+  "at_carried_psnr_db": 36.9,
+  "longform_psnr_db": [
+   46.5,
+   50.7,
+   31.0
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "sieve",
+  "file": "r21/m1/alloy_print.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/03_sieve.png",
+  "still_frame": 1050,
+  "best_frame": 1037,
+  "lag_frames": -13,
+  "best_psnr_db": 40.0,
+  "at_carried_psnr_db": 39.8,
+  "longform_psnr_db": [
+   52.7,
+   52.2,
+   53.0
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "powder",
+  "file": "r21/m1/alloy_powder.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/04_powder.png",
+  "still_frame": 1158,
+  "best_frame": 1149,
+  "lag_frames": -9,
+  "best_psnr_db": 39.7,
+  "at_carried_psnr_db": 39.4,
+  "longform_psnr_db": [
+   52.3,
+   51.4,
+   51.4
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "tensile",
+  "file": "r21/m1/alloy_workflow.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/05_tensile.png",
+  "still_frame": 5175,
+  "best_frame": 5191,
+  "lag_frames": 16,
+  "best_psnr_db": 18.0,
+  "at_carried_psnr_db": 16.3,
+  "longform_psnr_db": [
+   50.9,
+   53.4,
+   51.2
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "prep",
+  "file": "r21/m1/alloy_prep.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/06_prep.png",
+  "still_frame": 2603,
+  "best_frame": 2602,
+  "lag_frames": -1,
+  "best_psnr_db": 38.8,
+  "at_carried_psnr_db": 38.8,
+  "longform_psnr_db": [
+   49.7,
+   51.8,
+   52.2
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "characterize",
+  "file": "r21/m1/alloy_characterize.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/07_characterize.png",
+  "still_frame": 498,
+  "best_frame": 465,
+  "lag_frames": -33,
+  "best_psnr_db": 39.0,
+  "at_carried_psnr_db": 39.0,
+  "longform_psnr_db": [
+   50.2,
+   52.1,
+   52.1
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "plate",
+  "file": "r21/m2/atom_plate.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/09_plate.png",
+  "still_frame": 825,
+  "best_frame": 825,
+  "lag_frames": 0,
+  "best_psnr_db": 14.0,
+  "at_carried_psnr_db": 14.0,
+  "longform_psnr_db": [
+   11.1,
+   26.3,
+   51.5
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "highlight",
+  "key": "coupling",
+  "file": "r21/v3/vlm_coupling.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/10_coupling.png",
+  "still_frame": 1044,
+  "best_frame": 1044,
+  "lag_frames": 0,
+  "best_psnr_db": 38.3,
+  "at_carried_psnr_db": 38.3,
+  "longform_psnr_db": [
+   51.8,
+   49.6,
+   51.4
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "safety",
+  "file": "r21/v3/safety.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/11_safety.png",
+  "still_frame": 597,
+  "best_frame": 597,
+  "lag_frames": 0,
+  "best_psnr_db": 40.4,
+  "at_carried_psnr_db": 40.4,
+  "longform_psnr_db": [
+   32.5,
+   19.6,
+   51.1
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "highlight",
+  "key": "batch",
+  "file": "r21/v5/safety_batch.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/12_batch.png",
+  "still_frame": 87,
+  "best_frame": 121,
+  "lag_frames": 34,
+  "best_psnr_db": 22.4,
+  "at_carried_psnr_db": 22.4,
+  "longform_psnr_db": [
+   50.7,
+   50.7,
+   53.9
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "floor",
+  "file": "r21/m1/floor_clean_people.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/13_floor.png",
+  "still_frame": 81,
+  "best_frame": 81,
+  "lag_frames": 0,
+  "best_psnr_db": 22.3,
+  "at_carried_psnr_db": 22.3,
+  "longform_psnr_db": [
+   50.9,
+   44.0,
+   51.0
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "waste",
+  "file": "r21/m1/waste_clip.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/14_waste.png",
+  "still_frame": 1431,
+  "best_frame": 1431,
+  "lag_frames": 0,
+  "best_psnr_db": 38.6,
+  "at_carried_psnr_db": 38.6,
+  "longform_psnr_db": [
+   20.2,
+   32.9,
+   31.1
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "highlight",
+  "key": "scaleup",
+  "file": "r21/m2/scaleup.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/15_scaleup.png",
+  "still_frame": 508,
+  "best_frame": 506,
+  "lag_frames": -2,
+  "best_psnr_db": 18.5,
+  "at_carried_psnr_db": 18.3,
+  "longform_psnr_db": [
+   38.1,
+   36.1,
+   37.8
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "highlight",
+  "key": "lab",
+  "file": "r21/m2/timelapse.mp4",
+  "old_still": "out/highlight/2026-12-01/stills/19_lab.png",
+  "still_frame": 1088,
+  "best_frame": 1088,
+  "lag_frames": 0,
+  "best_psnr_db": 24.0,
+  "at_carried_psnr_db": 24.0,
+  "longform_psnr_db": [
+   26.6,
+   45.5,
+   33.1
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "overview",
+  "key": "lab",
+  "file": "r21/m2/setup_lab.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/01_lab.png",
+  "still_frame": 2037,
+  "best_frame": 2039,
+  "lag_frames": 2,
+  "best_psnr_db": 25.4,
+  "at_carried_psnr_db": 25.4,
+  "longform_psnr_db": [
+   46.0,
+   47.3,
+   51.8
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "safety",
+  "file": "r21/v5/safety_batch.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/02_safety.png",
+  "still_frame": 72,
+  "best_frame": 108,
+  "lag_frames": 36,
+  "best_psnr_db": 22.4,
+  "at_carried_psnr_db": 22.4,
+  "longform_psnr_db": [
+   47.9,
+   50.7,
+   50.7
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "charge",
+  "file": "r21/m1/alloy_charge.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/03_charge.png",
+  "still_frame": 326,
+  "best_frame": 350,
+  "lag_frames": 24,
+  "best_psnr_db": 24.8,
+  "at_carried_psnr_db": 24.7,
+  "longform_psnr_db": [
+   15.7,
+   29.9,
+   49.7
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "overview",
+  "key": "atomize",
+  "file": "r21/m1/alloy_atomize.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/04_atomize.png",
+  "still_frame": 3519,
+  "best_frame": 3519,
+  "lag_frames": 0,
+  "best_psnr_db": 36.8,
+  "at_carried_psnr_db": 36.8,
+  "longform_psnr_db": [
+   48.0,
+   50.5,
+   50.6
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "sieve",
+  "file": "r21/m1/alloy_print.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/05_sieve.png",
+  "still_frame": 944,
+  "best_frame": 944,
+  "lag_frames": 0,
+  "best_psnr_db": 40.1,
+  "at_carried_psnr_db": 40.1,
+  "longform_psnr_db": [
+   52.7,
+   52.6,
+   43.5
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "print",
+  "file": "r21/m1/alloy_print.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/06_print.png",
+  "still_frame": 3749,
+  "best_frame": 3749,
+  "lag_frames": 0,
+  "best_psnr_db": 41.5,
+  "at_carried_psnr_db": 41.5,
+  "longform_psnr_db": [
+   35.1,
+   52.6,
+   53.2
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "powder",
+  "file": "r21/m1/alloy_powder.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/07_powder.png",
+  "still_frame": 932,
+  "best_frame": 932,
+  "lag_frames": 0,
+  "best_psnr_db": 39.7,
+  "at_carried_psnr_db": 39.7,
+  "longform_psnr_db": [
+   51.4,
+   52.2,
+   54.1
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "tensile",
+  "file": "r21/m1/alloy_workflow.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/08_tensile.png",
+  "still_frame": 4980,
+  "best_frame": 4980,
+  "lag_frames": 0,
+  "best_psnr_db": 18.7,
+  "at_carried_psnr_db": 18.7,
+  "longform_psnr_db": [
+   38.7,
+   51.4,
+   53.5
+  ],
+  "longform_ok": true
+ },
+ {
+  "cut": "overview",
+  "key": "prep",
+  "file": "r21/m1/alloy_prep.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/09_prep.png",
+  "still_frame": 2627,
+  "best_frame": 2626,
+  "lag_frames": -1,
+  "best_psnr_db": 38.5,
+  "at_carried_psnr_db": 23.7,
+  "longform_psnr_db": [
+   51.9,
+   24.4,
+   52.2
+  ],
+  "longform_ok": false
+ },
+ {
+  "cut": "overview",
+  "key": "characterize",
+  "file": "r21/m1/alloy_characterize.mp4",
+  "old_still": "out/highlight/2026-12-02-overview/stills/10_characterize.png",
+  "still_frame": 347,
+  "best_frame": 347,
+  "lag_frames": 0,
+  "best_psnr_db": 39.4,
+  "at_carried_psnr_db": 39.4,
+  "longform_psnr_db": [
+   47.7,
+   30.8,
+   51.9
+  ],
+  "longform_ok": true
+ }
+]
