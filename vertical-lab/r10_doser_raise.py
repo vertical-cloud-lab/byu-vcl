@@ -10,8 +10,8 @@ we just raise the scale up on some kind of block (e.g., granite block)".
     xvfb-run -a python3 r10_doser_raise.py stills  # 3D stills of the funnel option -> out/doser_raise_{cup,vial}.png
 
 Everything is read from the copies of powder-doser's v5 at 353dae7 (``carousel.CL``/``CP``, the tessellated parts) and
-from our own parts in ``carousel.py``. Rig frame: x along the augers (the balance's display at -x), y along the loop, z
-up from the bench, mm.
+from our own parts in ``carousel_v5.py`` (carousel.py until round 21). Rig frame: x along the augers (the
+balance's display at -x), y along the loop, z up from the bench, mm.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import carousel as C        # noqa: E402
+import carousel_v5 as C     # noqa: E402  (round 21: v5 and our r9/r14 parts; carousel.py is v12 now)
 C.STATION = "r9"            # round 14 made the dose post ("r14") the default; this study is of rounds 9-13's pedestal
 
 CL, CP = C.CL, C.CP

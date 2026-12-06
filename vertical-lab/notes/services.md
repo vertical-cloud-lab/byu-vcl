@@ -565,3 +565,16 @@ S.build_vlm(name, data, idata, title)        # the VLM with trays A-F, their ins
 
 Run: `xvfb-run -a python3 services.py services hookups baycam cabling cameras clearance json join`, and
 `xvfb-run -a python3 tour.py tray_dock stream_cam`.
+
+## Round 21 (V4, #518): the bay-camera clip on v12
+
+The doser is powder-doser's v12 ([`multidoser.md`](multidoser.md#round-21-v4-518-powder-dosers-v12)), and the shuttle's fork, where `movie_bay_camera` stands the vial
+(`reach.seats()["multi-doser shuttle fork (tray B)"]`), is 41 mm outside its -y panel. A gripper pointing straight down
+there puts the UR10e's wrists through the panel (the 9:22 clip's first audit on v12: 84 frames; upkeep_clip's: 109), so
+the vial is now taken from the rack and set on the fork with the gripper tilted 20 degrees about its closing axis and
+4 mm higher up the vial (`reach.tilted`, as `animate.workflow`'s `vdown`).
+
+Audit (`ARM_AUDIT=1 ARM_AUDIT_TAG=r21v4 VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py services.py
+baycam`; `out/collisions/bay_camera_r21v4*.json`): 358 frames, 0 arm, 0 moving parts, 0 MiR250, 0 bay cameras (nearest
+226.0 mm), as round 19's `bay_camera.json` (358, 0). The clip wasn't audited on v12 without the tilt.
+`reach.seats()` itself is unchanged, so the bay-camera clearance study still samples the straight-down poses.

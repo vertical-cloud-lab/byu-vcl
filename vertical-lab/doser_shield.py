@@ -1,5 +1,5 @@
 """Round 14, the doser: a shorter fall into the vessel, our draft shield round it, a nest that holds it. Measured on v5's
-own geometry, with our parts from ``carousel.py`` (STATION "r14").
+own geometry, with our parts from ``carousel_v5.py`` (carousel.py until round 21) (STATION "r14").
 
 Sterling on PR #318 (2026-11-20): "The dose is still going from way too high up. We probably need more of a custom
 breeze break that extends higher up. Either way, that's way too long of a fall distance before it lands in the cup ...
@@ -31,7 +31,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import carousel as C        # noqa: E402
+import carousel_v5 as C     # noqa: E402  (round 21: v5 and our r9/r14 parts; carousel.py is v12 now)
 
 CL, CP = C.CL, C.CP
 OUT = HERE / "out"
