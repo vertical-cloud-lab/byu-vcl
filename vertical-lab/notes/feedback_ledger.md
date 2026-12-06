@@ -428,3 +428,16 @@ rendered in full. Details: the README's "Round 21's merge" section.
 | 2. Check the merged scene: `setup_lab.py fit`, `safety_other.py`, `point_of_use.py`, `point_of_use_batch.py`, the collision and prop audits on every whole-lab clip with each PR's own counts beside them, a short check render where two runs' changes meet; fix what turns up | ✅ 20 clips audited (`*_r21m*.json`): every count is the run's own, once eight clashes between the runs were fixed. Two of them were found by the check renders: chapter 5's drive camera, and the scale-up's EOS camera behind V3's scissor lift. The others were V3's DustTrak in V2's ICP-MS lane, V4's doser in tray B's lip, V3's lift bay and cabinet in V4's MiR turn, V3's cabinet in V2's plate-cart run, V2's cart starting inside V3's bay, and V4's MiR over V3's bay tape. 🟡 the finale can't be audited (no steps) |
 | 3. Two balanced render queues: the 21 jobs of A, B and C not drawn on the merged scene and round 19's eleven; both commands in the plan and the README; what each job supersedes | ✅ `Q1` (11 jobs, 306 min) and `Q2` (21 jobs, 304 min) in [`render_r21.py`](../render_r21.py), with `python3 render_r21.py supersedes`. 🟡 `safety` (drawn by V3) is swapped for V4's `machining_route` |
 | 4. The README, this ledger, the PR body; `out/youtube.json` with V2 to V4's uploads once each | ✅ the README section, the plan's addition, this entry and the PR body; `out/youtube.json` was done in the V4 merge (`e265c4d`): 40 uploads, each listed once with what it supersedes |
+
+### Dec 6: "Vertical lab, round 21: render queue Q2 on the merged scene" (round 21, Q2)
+
+The request: [#538, 2026-12-06](https://github.com/vertical-cloud-lab/byu-vcl/issues/538), four points, in one of two
+runs side by side (the other draws Q1). Details: the README's "Round 21's merged scene, queue Q2" section. No scene,
+floor or prop file changed.
+
+| Point | Status |
+|---|---|
+| 1. Render Q2 with the merge run's command, `gifsicle` installed first, two heavy renders at most | ✅ All 21 jobs and the base cameras' join, 08:28-10:51 UTC on `a4b8534`, two at a time: 277 min of one slot (`est()`: 304). The set-up's first try lacked `manifold3d` and was drawn again whole |
+| 2. Audit every clip rendered (collision and prop audits), the counts beside the merge run's | ✅ Every inline audit gives the merge run's `r21m` count, or the committed one for the eleven it didn't audit. The MiR250 and bay-camera audits (`r21m2`) on all 20 clips that step give the merge run's counts for its nine, and nothing for the other eleven but `atom_container`'s 23 MiR250 frames: its designed head strip (frames 419-446), noted for the long-form run. 🟡 the finale has no steps to audit |
+| 3. Keep every file: unlisted upload, the encoded file in the HF dataset, path and sha256 in the clip's JSON; no earlier upload's privacy changed | ✅ 22 files in `byu-vcl/vertical-lab-renders` under `r21/m2/` (all matching their sha256 at 10:55), 22 unlisted uploads, `out/r21m2.json`; no privacy changed. 🟡 eleven titles are the file's name (the upload-only token can't rename them) |
+| 4. The README's render table and `out/youtube.json`, with what each upload supersedes | ✅ the README section's three tables; `superseded_by` on the 7 uploads replaced (`t7svXAHr5Lo`, `nn0HSinPe3E`, `255o9IVEOEs`, `_wtloR5FxIo`, `QOtSLMDGElA`, `60EEvdaVir4`, `HE3rKBqXDlU`) |
