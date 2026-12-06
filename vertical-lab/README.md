@@ -212,15 +212,16 @@ How to read the tables:
   - **No black stretch.**
   - **Holds of 4 s or more** are where they're designed (the cards and the verdict). There are five more in the
     highlight's moving shots and one in the overview's (the safety top view). Each is a stretch where the source file
-    itself holds: over it, the cut changes as much as the file does, or more.
+    itself holds: over it, the cut changes as much as the file does (within 0.1 dB), or more.
   - **Sound:**
     - The highlight: -16.1 LUFS, -1.4 dBTP, LRA 8.6.
     - The overview: -16.1 LUFS, -1.4 dBTP, LRA 9.3.
-    - The target was -16 LUFS and -1.5 dBTP, with two-pass `loudnorm`.
+    - The target was -16 LUFS and -1.5 dBTP, with two-pass `loudnorm`. The true peak lands 0.1 dB over it, still
+      under YouTube's -1.
   - **Subtitles:** 19 and 8 lines. None overlaps another, none falls outside the film, and none falls outside its
     own shot.
   - **Caption bands:** each band's top rule is where the part's record says, in all 17 and 11 parts that have one.
-  - **Chapters:** 18 and 6, the first at 0:00, the shortest 10 s and 11 s. The descriptions are 4,334 and 1,856
+  - **Chapters:** 18 and 6, the first at 0:00, the shortest 10 s and 11 s. The descriptions are 4,333 and 1,855
     bytes as posted.
 - **Narration, heard back** (`python3 highlight_r21.py narration-check <cut>`, faster-whisper base.en and small.en;
   [highlight](out/highlight/2026-12-06/check/narration_check.json),
