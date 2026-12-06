@@ -121,6 +121,21 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21v4/machining_route.mp4": [
+   {
+    "id": "VskChD1ObQU",
+    "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
+    "bytes": 19611411,
+    "commit": "3a33eae",
+    "uploaded": "2026-12-06T00:44:26Z",
+    "title": "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "clip (round 21, V4)",
+    "seconds": 64,
+    "hf": "byu-vcl/vertical-lab-renders:r21/v4/machining_route.mp4"
+   }
+  ],
   "alloy_atomize.mp4": [
    {
     "id": "znw55hE_dGs",
