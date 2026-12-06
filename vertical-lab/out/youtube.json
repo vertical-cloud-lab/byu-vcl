@@ -936,6 +936,23 @@
     ]
    }
   ],
+  "../r21/timelapse.mp4": [
+   {
+    "id": "z7xUmHLugHA",
+    "sha256": "bebc457f91266e2558558b7b7018305f195f18716e4fdef9ccff8c79b434fcce",
+    "bytes": 43585002,
+    "commit": "943d417",
+    "uploaded": "2026-12-06T10:25:33Z",
+    "title": "Vertical cloud lab: timelapse (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 88,
+    "file": "out/r21/timelapse.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/timelapse.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/upkeep_clip.mp4": [
    {
     "id": "FPCo0ZeeoQM",
