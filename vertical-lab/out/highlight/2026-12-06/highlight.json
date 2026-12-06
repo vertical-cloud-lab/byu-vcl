@@ -1,0 +1,959 @@
+{
+ "name": "vertical_lab_highlight_2026-12-06",
+ "edition": "2026-12-06",
+ "seconds": 223.7,
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "built": "2026-12-06T15:09:57Z",
+ "script": "highlight_r21.py",
+ "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/318 (2026-12-06, round 21, part 4)",
+ "source": {
+  "longform": "https://www.youtube.com/watch?v=x6InOLb7cOE",
+  "longform_file": "byu-vcl/vertical-lab-renders: r21/v5/vertical_lab_longform.mp4",
+  "method": "each shot's frames from the kept clip file round 21's long-form plays (out/longform_provenance.md), by frame number; parts lossless, one final encode (x264 CRF 18, slow)",
+  "map": "out/r21_highlight_map.json (r21_highlight_map.py), checked in out/r21_highlight_check.json"
+ },
+ "supersedes": [
+  "q08kX-WFmWQ",
+  "b3kamYpyCpo",
+  "lnpVq8JvnJM",
+  "Br2IlDjcysY"
+ ],
+ "previous_edition": "out/highlight/2026-12-01/highlight.json (https://www.youtube.com/watch?v=q08kX-WFmWQ)",
+ "mp4_sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+ "mp4_bytes": 36444598,
+ "audio": {
+  "voice": "Kokoro v1.0 af_heart, speed 0.96",
+  "lines": 19,
+  "spoken_s": 138.9,
+  "line_rms_dbfs": -18.0,
+  "loudnorm": {
+   "target": "I -16 LUFS, TP -1.5 dBTP, LRA 11",
+   "measured_in": {
+    "input_i": "-19.44",
+    "input_tp": "-0.65",
+    "input_lra": "9.10"
+   },
+   "out": {
+    "output_i": "-16.12",
+    "output_tp": "-1.50",
+    "output_lra": "8.20",
+    "normalization_type": "dynamic"
+   }
+  },
+  "srt": "vertical_lab_highlight_2026-12-06.srt",
+  "codec": "AAC 160 kb/s, 48 kHz"
+ },
+ "narration": [
+  {
+   "part": "title card",
+   "text": "The vertical cloud lab, as of December 2026.",
+   "t": 0.6,
+   "end": 4.44,
+   "seconds": 3.84,
+   "verbatim": false
+  },
+  {
+   "part": "charge",
+   "text": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle; the silicon module docks, and its auger doses into the cup on the balance.",
+   "t": 5.04,
+   "end": 14.853,
+   "seconds": 9.81,
+   "verbatim": false
+  },
+  {
+   "part": "atomize",
+   "text": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+   "t": 21.25,
+   "end": 28.503,
+   "seconds": 7.25,
+   "verbatim": false
+  },
+  {
+   "part": "sieve",
+   "text": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.",
+   "t": 33.35,
+   "end": 40.689,
+   "seconds": 7.34,
+   "verbatim": false
+  },
+  {
+   "part": "powder",
+   "text": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+   "t": 44.85,
+   "end": 51.079,
+   "seconds": 6.23,
+   "verbatim": false
+  },
+  {
+   "part": "tensile",
+   "text": "The printed bars are cut off, heat treated and pulled apart. The stress-strain curve is illustrative, from a data sheet.",
+   "t": 57.817,
+   "end": 64.985,
+   "seconds": 7.17,
+   "verbatim": false
+  },
+  {
+   "part": "prep",
+   "text": "Sections are mounted and polished. Each grit gets its own disc, since no robot has been shown re-papering one.",
+   "t": 69.783,
+   "end": 76.78,
+   "seconds": 7.0,
+   "verbatim": false
+  },
+  {
+   "part": "characterize",
+   "text": "Then the electron microscope: the arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+   "t": 81.483,
+   "end": 88.63,
+   "seconds": 7.15,
+   "verbatim": false
+  },
+  {
+   "part": "real",
+   "text": "This part is real: the lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder, sieved.",
+   "t": 92.983,
+   "end": 101.239,
+   "seconds": 8.26,
+   "verbatim": false
+  },
+  {
+   "part": "plate",
+   "text": "Between runs, an arm swaps the atomizer's ultrasonic plate: the old one slides off its stud, and a coated one goes on.",
+   "t": 103.483,
+   "end": 111.334,
+   "seconds": 7.85,
+   "verbatim": false
+  },
+  {
+   "part": "coupling",
+   "text": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+   "t": 114.25,
+   "end": 121.311,
+   "seconds": 7.06,
+   "verbatim": false
+  },
+  {
+   "part": "safety",
+   "text": "A metal powder fire needs a Class D extinguisher, so every mobile base carries one, and so does each powder station.",
+   "t": 124.75,
+   "end": 132.11,
+   "seconds": 7.36,
+   "verbatim": false
+  },
+  {
+   "part": "batch",
+   "text": "Eighteen more safety topics share one floor layout: the exits, the gas cylinders, the chemical cabinets and a bay for visitors.",
+   "t": 135.25,
+   "end": 143.314,
+   "seconds": 8.06,
+   "verbatim": false
+  },
+  {
+   "part": "floor",
+   "text": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+   "t": 146.75,
+   "end": 152.681,
+   "seconds": 5.93,
+   "verbatim": false
+  },
+  {
+   "part": "waste",
+   "text": "Changing the vacuum's liner is a person's job too: sealed where it is, then set in its pail. Powder never rides a robot.",
+   "t": 157.25,
+   "end": 165.143,
+   "seconds": 7.89,
+   "verbatim": false
+  },
+  {
+   "part": "scaleup",
+   "text": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+   "t": 167.75,
+   "end": 174.683,
+   "seconds": 6.93,
+   "verbatim": false
+  },
+  {
+   "part": "floorspace",
+   "text": "Side by side, the vertical lab needs twenty-seven percent less floor for the same instruments, but its lift modules need a high bay.",
+   "t": 178.25,
+   "end": 186.314,
+   "seconds": 8.06,
+   "verbatim": false
+  },
+  {
+   "part": "verdict",
+   "text": "Is it worth it? For the lab the twin simulates, a queue model says no. The robots are rarely busy, and floor is the one real gain.",
+   "t": 189.75,
+   "end": 198.198,
+   "seconds": 8.45,
+   "verbatim": false
+  },
+  {
+   "part": "lab",
+   "text": "The whole lab at speed: a model year, month by month. All of it is a model, not a measurement, and the code is public.",
+   "t": 202.25,
+   "end": 209.503,
+   "seconds": 7.25,
+   "verbatim": false
+  }
+ ],
+ "chapters": [
+  {
+   "stamp": "0:00",
+   "chapter": "The alloy route: 1/7 The charge",
+   "seconds": 21
+  },
+  {
+   "stamp": "0:21",
+   "chapter": "The alloy route: 2/7 Melt and atomize",
+   "seconds": 12
+  },
+  {
+   "stamp": "0:33",
+   "chapter": "The alloy route: 3/7 Sieve and print",
+   "seconds": 11
+  },
+  {
+   "stamp": "0:44",
+   "chapter": "The alloy route: 4/7 The powder, checked",
+   "seconds": 13
+  },
+  {
+   "stamp": "0:57",
+   "chapter": "The alloy route: 5/7 Depowder, cut, heat treat, test",
+   "seconds": 12
+  },
+  {
+   "stamp": "1:09",
+   "chapter": "The alloy route: 6/7 Sample prep",
+   "seconds": 12
+  },
+  {
+   "stamp": "1:21",
+   "chapter": "The alloy route: 7/7 Characterizing the build",
+   "seconds": 12
+  },
+  {
+   "stamp": "1:33",
+   "chapter": "In the real lab: The lab's own atomizer (DAL)",
+   "seconds": 10
+  },
+  {
+   "stamp": "1:43",
+   "chapter": "New in the lab: Automating the atomizer (#353)",
+   "seconds": 11
+  },
+  {
+   "stamp": "1:54",
+   "chapter": "New in the lab: Services on every tray",
+   "seconds": 10
+  },
+  {
+   "stamp": "2:04",
+   "chapter": "New in the lab: Safety assets (#379)",
+   "seconds": 11
+  },
+  {
+   "stamp": "2:15",
+   "chapter": "New in rounds 17-21: The safety batch (#470-#487)",
+   "seconds": 11
+  },
+  {
+   "stamp": "2:26",
+   "chapter": "New in the lab: Cleaning the floor (#369)",
+   "seconds": 11
+  },
+  {
+   "stamp": "2:37",
+   "chapter": "New in the lab: Waste (#371)",
+   "seconds": 10
+  },
+  {
+   "stamp": "2:47",
+   "chapter": "New in the lab: Scaling up",
+   "seconds": 11
+  },
+  {
+   "stamp": "2:58",
+   "chapter": "Floor space: Four layouts, the same instruments (#406)",
+   "seconds": 11
+  },
+  {
+   "stamp": "3:09",
+   "chapter": "The verdict: Is the vertical lab worth it? (#410)",
+   "seconds": 13
+  },
+  {
+   "stamp": "3:22",
+   "chapter": "The whole lab at speed: a model year, month by month",
+   "seconds": 21
+  }
+ ],
+ "parts": [
+  {
+   "part": "title card",
+   "kind": "card",
+   "start_s": 0.0,
+   "seconds": 5.0
+  },
+  {
+   "part": "charge",
+   "kind": "clip",
+   "start_s": 4.5,
+   "seconds": 16.8,
+   "sec": "The alloy route",
+   "tag": "1/7",
+   "title": "The charge",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "powder-doser's chain carousel v12 · A&D HR-202i balance · Specac Atlas Autotouch 15T vacuum press",
+   "what": "An empty 5N Al cup from the rack to the doser's shuttle; module 6 docks, and its auger doses Si into the cup on the balance. Round 21's v12 docks more slowly, so the shot is 16.8 s, not 11.",
+   "say": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle; the silicon module docks, and its auger doses into the cup on the balance.",
+   "band_top": 594,
+   "still_png": "stills/01_charge.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_charge.mp4",
+    "sha256": "101ba1f0847e68a5f888f64b2d595a2f162187ed6e058298e06682f381754c6e",
+    "fps": 15.0,
+    "frames": [
+     310,
+     561
+    ],
+    "still_frame": 315,
+    "clip": "alloy_charge",
+    "in_longform_s": [
+     1335.53,
+     1352.313
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=1335",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      1274.4,
+      1285.4
+     ]
+    },
+    "matched_by": "sub-step 12 -> 12 (2/6: The UR10e takes an empty 5N Al cup from the rack, level, and), 0.17 s in"
+   }
+  },
+  {
+   "part": "atomize",
+   "kind": "clip",
+   "start_s": 20.8,
+   "seconds": 12.6,
+   "sec": "The alloy route",
+   "tag": "2/7",
+   "title": "Melt and atomize",
+   "arm": "arms: two UR12e on MiR250s",
+   "caption": "AMAZEMET rePowder ultrasonic atomizer, cut open for the pour",
+   "what": "Both arms on the plate's landing stage; the melt pours onto the vibrating plate and atomizes.",
+   "say": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+   "band_top": 594,
+   "still_png": "stills/02_atomize.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_atomize.mp4",
+    "sha256": "e154b0f94d2369ada15ddb03257342c51cf5dbb619232dc305f123884cf43089",
+    "fps": 15.0,
+    "frames": [
+     3354,
+     3542
+    ],
+    "still_frame": 3518,
+    "clip": "alloy_atomize",
+    "in_longform_s": [
+     1895.27,
+     1907.87
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=1895",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      1820.4,
+      1833.0
+     ]
+    },
+    "matched_by": "sub-step 146 -> 146 (4/5: Before the pour, MiR250 1 comes round to the front left of t), 3.70 s in"
+   }
+  },
+  {
+   "part": "sieve",
+   "kind": "clip",
+   "start_s": 32.9,
+   "seconds": 12.0,
+   "sec": "The alloy route",
+   "tag": "3/7",
+   "title": "Sieve and print",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "Retsch AS 200 sieve shaker, in a downdraft enclosure",
+   "what": "The stack sieves under its clamped lid, drawn see-through; each fraction tinted under a legend.",
+   "say": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.",
+   "band_top": 642,
+   "still_png": "stills/03_sieve.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+    "fps": 15.0,
+    "frames": [
+     884,
+     1063
+    ],
+    "still_frame": 1050,
+    "clip": "alloy_print",
+    "in_longform_s": [
+     3043.9,
+     3055.9
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3043",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      2968.4,
+      2980.4
+     ]
+    },
+    "matched_by": "sub-step 94 -> 94 (2/5: The lid comes off the tipper's roof, over the two rods and d), 0.23 s in"
+   }
+  },
+  {
+   "part": "powder",
+   "kind": "clip",
+   "start_s": 44.4,
+   "seconds": 13.467,
+   "sec": "The alloy route",
+   "tag": "4/7",
+   "title": "The powder, checked",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "Rigaku MiniFlex benchtop powder XRD, its housing drawn see-through",
+   "what": "The holder in, the door shut; the scan; the pattern (computed, not measured).",
+   "say": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+   "band_top": 642,
+   "still_png": "stills/04_powder.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_powder.mp4",
+    "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+    "fps": 15.0,
+    "frames": [
+     962,
+     1163
+    ],
+    "still_frame": 1158,
+    "clip": "alloy_powder",
+    "in_longform_s": [
+     3329.9,
+     3343.4
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3329",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      3254.4,
+      3267.9
+     ]
+    },
+    "matched_by": "sub-step 59 -> 59 (3/7: In past the door and onto the stage, turned a little so the ), 2.06 s in"
+   }
+  },
+  {
+   "part": "tensile",
+   "kind": "clip",
+   "start_s": 57.367,
+   "seconds": 12.467,
+   "sec": "The alloy route",
+   "tag": "5/7",
+   "title": "Depowder, cut, heat treat, test",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "Instron 68FM-100 · 3119-608 environmental chamber · AVE 2 video extensometer",
+   "what": "A bar in the grips, the chamber cut away, the pull (curve illustrative), broken.",
+   "say": "The printed bars are cut off, heat treated and pulled apart. The stress-strain curve is illustrative, from a data sheet.",
+   "band_top": 618,
+   "still_png": "stills/05_tensile.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_workflow.mp4",
+    "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+    "fps": 15.0,
+    "frames": [
+     5003,
+     5189
+    ],
+    "still_frame": 5175,
+    "clip": "alloy_workflow",
+    "in_longform_s": [
+     3826.8,
+     3839.287
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3826",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      3714.9,
+      3727.39
+     ]
+    },
+    "matched_by": "sub-step 257 -> 301 (7/7: Straight down between the lower wedge grip's open jaws, whic), 0.93 s in"
+   }
+  },
+  {
+   "part": "prep",
+   "kind": "clip",
+   "start_s": 69.333,
+   "seconds": 12.2,
+   "sec": "The alloy route",
+   "tag": "6/7",
+   "title": "Sample prep",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "LECO PX500 grinder-polisher and its magazine of pre-loaded discs",
+   "what": "The arm puts the 320-grit disc on the magnetic platen; the pistons press the mounts down.",
+   "say": "Sections are mounted and polished. Each grit gets its own disc, since no robot has been shown re-papering one.",
+   "band_top": 642,
+   "still_png": "stills/06_prep.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_prep.mp4",
+    "sha256": "ce1f80a014987dbb198faeabf003b5a025460e65715b63509861617853b01ede",
+    "fps": 15.0,
+    "frames": [
+     2575,
+     2757
+    ],
+    "still_frame": 2603,
+    "clip": "alloy_prep",
+    "in_longform_s": [
+     4113.3,
+     4125.5
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=4113",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      4001.4,
+      4013.6
+     ]
+    },
+    "matched_by": "the same offset: the old render's sub-steps aren't on record (the JSON at f6153c0b is 302.67 s at 6 fps against the part's 281.60 s); round 21's render is 281.53 s"
+   }
+  },
+  {
+   "part": "characterize",
+   "kind": "clip",
+   "start_s": 81.033,
+   "seconds": 12.0,
+   "sec": "The alloy route",
+   "tag": "7/7",
+   "title": "Characterizing the build",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "Hitachi TM4000PlusII tabletop SEM · Oxford Instruments AZtecOne EDS",
+   "what": "The conductive mount into the SEM's grounded holder cup; pump-down; a BSE image (illustrative).",
+   "say": "Then the electron microscope: the arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+   "band_top": 642,
+   "still_png": "stills/07_characterize.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_characterize.mp4",
+    "sha256": "d2a5e7960b7d019499b7bb7ad92e5abcd51f581d6315267237d910f1d5167194",
+    "fps": 15.0,
+    "frames": [
+     333,
+     512
+    ],
+    "still_frame": 498,
+    "clip": "alloy_characterize",
+    "in_longform_s": [
+     4258.24,
+     4270.24
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=4258",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      4146.4,
+      4158.4
+     ]
+    },
+    "matched_by": "sub-step 13 -> 13 (SEM: The arm sets the hot mount in the cup. The plunger presses i), 1.64 s in"
+   }
+  },
+  {
+   "part": "real",
+   "kind": "real",
+   "start_s": 92.533,
+   "seconds": 11.0,
+   "sec": "In the real lab",
+   "title": "The lab's own atomizer (DAL)",
+   "arm": "real footage and photo",
+   "caption": "AMAZEMET rePowder, 27 Oct 2026: 630 bronze molten, then atomizing on the plate (youtu.be/2brsz-90seg) · with 28 Oct's run, 1,015 g sieved under 250 µm from 1,938 g charged (DAL PR 286)",
+   "what": "The lab's own run k7m2q9: the melt through the furnace port, the jet atomizing through the view port, and its sieved powder.",
+   "say": "This part is real: the lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder, sieved.",
+   "band_top": 618,
+   "still_png": "stills/08_real.png",
+   "source": {
+    "clips": [
+     [
+      "out/footage/nab_melt3.mp4",
+      1.0,
+      4.5
+     ],
+     [
+      "out/footage/nab_pour1.mp4",
+      0.0,
+      7.5
+     ]
+    ],
+    "photo": "out/footage/nab_k7m2q9_sieved_three_jars.jpg",
+    "badges": [
+     "REAL FOOTAGE · 27 OCT 2026",
+     "REAL PHOTO · 29 OCT 2026 · SIEVED: <63, 64-250, >250 µm"
+    ]
+   }
+  },
+  {
+   "part": "plate",
+   "kind": "clip",
+   "start_s": 103.033,
+   "seconds": 11.267,
+   "sec": "New in the lab",
+   "title": "Automating the atomizer (#353)",
+   "arm": "arm: UR12e on a MiR250",
+   "caption": "The arm swaps rePowder's ultrasonic plate: the old one off its M8 stud to its labeled slot, a W-coated plate on",
+   "what": "One of eight atomizer turnaround clips: the old plate slid off its stud, the new one slid on.",
+   "say": "Between runs, an arm swaps the atomizer's ultrasonic plate: the old one slides off its stud, and a coated one goes on.",
+   "band_top": 642,
+   "still_png": "stills/09_plate.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m2/atom_plate.mp4",
+    "sha256": "514f0823d353f83593500be2269d0ece0c40ccf17a6165e52529d28340e2c2cd",
+    "fps": 15.0,
+    "frames": [
+     810,
+     978
+    ],
+    "still_frame": 825,
+    "clip": "atom_plate",
+    "in_longform_s": [
+     2446.66,
+     2457.913
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=2446",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      2371.8,
+      2383.1
+     ]
+    },
+    "matched_by": "sub-step 99 -> 99 (7/12: It takes the old plate near its free end, the pads on its fa), 0.96 s in"
+   }
+  },
+  {
+   "part": "coupling",
+   "kind": "clip",
+   "start_s": 113.8,
+   "seconds": 11.0,
+   "sec": "New in the lab",
+   "title": "Services on every tray",
+   "caption": "Stäubli CombiTac dock: power, Ethernet, air, N2 and chilled water mate in a set order; each powered tray has a UPS",
+   "what": "The dock's head comes in; the last 15 mm of the electrical frame at Staubli's mating speed.",
+   "say": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+   "band_top": 642,
+   "still_png": "stills/10_coupling.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/v3/vlm_coupling.mp4",
+    "sha256": "92f296d4da4873e0decea6eb6caffb226a2583b4a991e5bc00c700d104b8da2c",
+    "fps": 30.0,
+    "frames": [
+     804,
+     1133
+    ],
+    "still_frame": 1044,
+    "clip": "vlm_coupling",
+    "in_longform_s": [
+     254.0,
+     265.0
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=254",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      254.0,
+      265.0
+     ]
+    },
+    "matched_by": "sub-step 6 -> 6 (3/7: The gearmotor turns the crank and the head comes in. This tr), 1.80 s in"
+   }
+  },
+  {
+   "part": "safety",
+   "kind": "clip",
+   "start_s": 124.3,
+   "seconds": 11.0,
+   "sec": "New in the lab",
+   "title": "Safety assets (#379)",
+   "caption": "Amerex B570 Class D extinguishers, 30 lb of Super D: on every MiR250 in an 811 bracket, and at each powder station",
+   "what": "The B570 strapped into its 811 bracket on the MiR250's cabinet, ready for anyone near the robot.",
+   "say": "A metal powder fire needs a Class D extinguisher, so every mobile base carries one, and so does each powder station.",
+   "band_top": 642,
+   "still_png": "stills/11_safety.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/v3/safety.mp4",
+    "sha256": "4556d9e6bda9851e1d97435f00621e46f8686ed65cc0b7c38d41469f19b55228",
+    "fps": 15.0,
+    "frames": [
+     519,
+     683
+    ],
+    "still_frame": 597,
+    "clip": "safety",
+    "in_longform_s": [
+     540.6,
+     551.6
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=540",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      540.6,
+      551.6
+     ]
+    },
+    "matched_by": "sub-step 6 -> 6 (Strapped in: It stands on the foot plate, its back on the bushings; the s), 3.50 s in"
+   }
+  },
+  {
+   "part": "batch",
+   "kind": "clip",
+   "start_s": 134.8,
+   "seconds": 12.0,
+   "sec": "New in rounds 17-21",
+   "title": "The safety batch (#470-#487)",
+   "caption": "Eighteen safety topics in one floor layout: exits, the gas bank, Class D posts and kits, the chemical corner, the visitor bay",
+   "what": "The floor from above with every prop of the batch, each checked against the MiR250s' docks, lanes and turning circles (round 21's render, V5).",
+   "say": "Eighteen more safety topics share one floor layout: the exits, the gas cylinders, the chemical cabinets and a bay for visitors.",
+   "band_top": 642,
+   "still_png": "stills/12_batch.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/v5/safety_batch.mp4",
+    "sha256": "909787ef7e566497b789349328bab202071f3063fdfb798aa41d905de8903458",
+    "fps": 15.0,
+    "frames": [
+     67,
+     246
+    ],
+    "still_frame": 87,
+    "clip": "safety_batch",
+    "in_longform_s": [
+     587.7,
+     599.7
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=587",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      587.7,
+      599.7
+     ]
+    },
+    "matched_by": "sub-step 0 -> 0 (The safety batch, on the floor: Eighteen safety topics (PRs #470-#487) settled into one layo), 4.47 s in"
+   }
+  },
+  {
+   "part": "floor",
+   "kind": "clip",
+   "start_s": 146.3,
+   "seconds": 11.0,
+   "sec": "New in the lab",
+   "title": "Cleaning the floor (#369)",
+   "arm": "unit 3: UR12e on a MiR250",
+   "caption": "Unit 3 squeegees the floor on a Nilfisk CFM 118EXP explosion-proof vacuum's hose, then its camera checks the color",
+   "what": "Two lanes of the squeegee along the atomizer's front, then the color check (NFPA 484).",
+   "say": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+   "band_top": 642,
+   "still_png": "stills/13_floor.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/floor_clean_people.mp4",
+    "sha256": "85704bfae9762353e318523d35499e7b8e8196619c25fa32e31aaf18d530d811",
+    "fps": 15.0,
+    "frames": [
+     9,
+     173
+    ],
+    "still_frame": 81,
+    "clip": "floor_clean_people",
+    "in_longform_s": [
+     5313.1,
+     5324.1
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=5313",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      5196.6,
+      5207.6
+     ]
+    },
+    "matched_by": "sub-step 0 -> 0 (1/6 Lanes: Unit 3 works two lanes of the squeegee along the rePowder's ), 0.57 s in"
+   }
+  },
+  {
+   "part": "waste",
+   "kind": "clip",
+   "start_s": 156.8,
+   "seconds": 11.0,
+   "sec": "New in the lab",
+   "title": "Waste (#371)",
+   "arm": "a person, not an arm",
+   "caption": "A person changes the 118EXP's liner: sealed in place, lifted out to the Al-family pail. Powder waste never rides a MiR250",
+   "what": "Vacuum unplugged, head off, the liner sealed in place and carried to its family's pail.",
+   "say": "Changing the vacuum's liner is a person's job too: sealed where it is, then set in its pail. Powder never rides a robot.",
+   "band_top": 642,
+   "still_png": "stills/14_waste.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/waste_clip.mp4",
+    "sha256": "4f45ed1cb5a16216b77f9a6b6b1e0fd7bc658da7b95f2d16bac0f4e3ab79956b",
+    "fps": 15.0,
+    "frames": [
+     1296,
+     1460
+    ],
+    "still_frame": 1431,
+    "clip": "waste_clip",
+    "in_longform_s": [
+     5536.7,
+     5547.7
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=5536",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      5418.4,
+      5429.4
+     ]
+    },
+    "matched_by": "sub-step 30 -> 30 (3/4 The vacuum liners: A person changes the liners; the arms don't. In from the ais), 5.30 s in"
+   }
+  },
+  {
+   "part": "scaleup",
+   "kind": "clip",
+   "start_s": 167.3,
+   "seconds": 11.0,
+   "sec": "New in the lab",
+   "title": "Scaling up",
+   "caption": "EOS M 400-4: four lasers on one 400 x 400 mm build, two Sentinel-1 antenna brackets after RUAG's case study (shape ours)",
+   "what": "The EOS's four lasers on the case study's two brackets, drawn see-through.",
+   "say": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+   "band_top": 618,
+   "still_png": "stills/15_scaleup.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m2/scaleup.mp4",
+    "sha256": "4c6663740e32d2662a99633f058c05c04553831b334bb6f571f490a51314dffc",
+    "fps": 15.0,
+    "frames": [
+     388,
+     552
+    ],
+    "still_frame": 508,
+    "clip": "scaleup",
+    "in_longform_s": [
+     4955.897,
+     4966.897
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=4955",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      4843.4,
+      4854.4
+     ]
+    },
+    "matched_by": "sub-step 4 -> 4 (4/9: The build of EOS's RUAG Space case study: two Sentinel-1 ant), 1.00 s in"
+   }
+  },
+  {
+   "part": "floorspace",
+   "kind": "ext",
+   "start_s": 177.8,
+   "seconds": 12.0,
+   "sec": "Floor space",
+   "title": "Four layouts, the same instruments (#406)",
+   "arm": "design layouts",
+   "caption": "43 instruments laid out four ways: 3,145 sq ft in the vertical lab, against 4,280 for a conventional lab and 4,290 laid out flat for robots",
+   "what": "PR #406's text-free cut, 85.5-97.5 s: the four layouts side by side, each bar its floor area.",
+   "say": "Side by side, the vertical lab needs twenty-seven percent less floor for the same instruments, but its lift modules need a high bay.",
+   "band_top": 618,
+   "still_png": "stills/16_floorspace.png",
+   "source": {
+    "file": "6246a38:vertical-lab/out/floorspace/floorspace_textfree_silent.mp4",
+    "sha256": "e3526e37a3f4b636f573a5a46bdca2983ac6e5d342f2e063f4c6a3cfc044e2c9",
+    "fps": 30,
+    "frames": [
+     2565,
+     2924
+    ],
+    "still_frame": 2760,
+    "in_longform": "chapter 'Floor space' (1:33:15), the same file"
+   }
+  },
+  {
+   "part": "verdict",
+   "kind": "still",
+   "start_s": 189.3,
+   "seconds": 13.0,
+   "sec": "The verdict",
+   "title": "Is the vertical lab worth it? (#410)",
+   "arm": "a queue model of the twin",
+   "caption": "For the lab the twin simulates, no: the robots are 1-2 % busy, so transport never binds; floor is the one real gain",
+   "what": "PR #410's answer (#407), the card round 21's long-form shows for 34 s.",
+   "say": "Is it worth it? For the lab the twin simulates, a queue model says no. The robots are rarely busy, and floor is the one real gain.",
+   "band_top": 618,
+   "still_png": "stills/17_verdict.png",
+   "source": {
+    "file": "out/longform_verdict.png",
+    "sha256": "505d6e24a76aef95634083ecb51f4e0889858d06c51dd351616577bcbd897670",
+    "in_longform": "PR #410's verdict (1:35:25), the same card"
+   }
+  },
+  {
+   "part": "lab",
+   "kind": "clip",
+   "start_s": 201.8,
+   "seconds": 15.4,
+   "title": "The whole lab at speed: a model year, month by month",
+   "caption": "Two 30 ft Kardex Shuttle XP 500s, the floor machines, two UR12e arms on MiR250s and unit 3, the floor cleaner",
+   "what": "The counters run to the first year's totals, then the long-form's own 'first year' card.",
+   "say": "The whole lab at speed: a model year, month by month. All of it is a model, not a measurement, and the code is public.",
+   "band_top": 618,
+   "band_until": 10.38,
+   "still_png": "stills/18_lab.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m2/timelapse.mp4",
+    "sha256": "bebc457f91266e2558558b7b7018305f195f18716e4fdef9ccff8c79b434fcce",
+    "fps": 15.0,
+    "frames": [
+     1021,
+     1251
+    ],
+    "still_frame": 1088,
+    "clip": "timelapse",
+    "in_longform_s": [
+     5833.3,
+     5848.7
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=5833",
+    "was": {
+     "source": "round 18's long-form (ivSOQAFFWHM)",
+     "s": [
+      5545.4,
+      5560.8
+     ]
+    },
+    "matched_by": "sub-step 4 -> 4 (4/4  Month by month: Month by month, to the end of the first year. Upkeep and fai), 5.57 s in"
+   }
+  },
+  {
+   "part": "end card",
+   "kind": "card",
+   "start_s": 216.7,
+   "seconds": 7.0
+  }
+ ]
+}
