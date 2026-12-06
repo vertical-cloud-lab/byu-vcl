@@ -208,7 +208,7 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
   round's. This run queued Q1 and then ran `collect` (after chapter 2), `hf <job>` and `youtube <job>` as each job
   ended. Q2's command has the same trap: its `basecams` exits when the two halves don't exist yet, which stops the
   rest of the chain.
-- **Files the clips' scripts write beside their renders are left as committed:**
+- **Files the clips' scripts write beside their renders were put back as committed:**
   - the GIFs of chapters 1, 2, 4, 5, 6 and 7 and of the waste clip;
   - chapter 1's five stills and chapter 5's cut still;
   - chapter 2's `out/mp4/alloy_atomize.mp4`, the splice's output, which `collect` copies to `out/r21/`;
@@ -219,10 +219,12 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
   HD clip: it reads `out/clean/<clip>.json`, which is committed.
 - **The GIFs and stills are made from these renders instead,** as rounds 16 to 19 made theirs. `GIFS_DIR=r21 python3
   r16_gifs.py <clip> ...` writes `out/<clip>.gif` (stepped down until it is about 5 MB) and `out/<clip>_still.png`
-  (the frame the clip's JSON marks) from `out/r21/<clip>.mp4`. That covers the 10 clips that have them; the route has
-  neither. Made: chapter 1, chapter 3, chapter 4, chapter 5, chapter 6, chapter 7, the waste clip, the safety walk and
-  floor cleaning. Being made as this is written: chapter 2. The waste clip's GIF is 4.8 MB, down from the 28.9 MB
-  committed in round 18.
+  (the frame the clip's JSON marks as its still, else 85 % of the way through) from `out/r21/<clip>.mp4`. That covers
+  the 10 clips that have them; the route has neither. All 10 are made. Eight GIFs come out at 3.1 to 5.8 MB. Chapter
+  5's is 9.7 MB and chapter 2's 8.0 MB at the script's smallest step (400 x 225 at 3 fps): chapter 5 is 7 min long,
+  and chapter 2's spliced footage packs poorly into a GIF. The waste clip's is 4.8 MB, down from the 28.9 MB committed
+  in round 18. Chapter 2's clip JSON marks no still, and 85 % of the way through its collected clip is a real photo.
+  So chapter 2's still is frame 3,517 of this render, the moment the committed still showed: the droplets, step 4/5.
 - **`out/youtube.json` is written in `youtube_upload.save_record`'s sorted order.** So this run's first commit
   (`38c0917`) reorders the merge's entries. The only content change is this run's uploads. The Q2 run writes the same
   order, so the two should conflict only where both add entries side by side.
@@ -230,8 +232,6 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
 ### Not done (round 21, Q1)
 
 - **Q2's 21 jobs**, by design: [#538](https://github.com/vertical-cloud-lab/byu-vcl/issues/538) renders them.
-- **The GIFs and stills of chapter 2.** Make them on a runner that has the files: `R21_RUN=m1 python3 r21_keep.py
-  fetch && GIFS_DIR=r21 python3 r16_gifs.py alloy_atomize`.
 - **The superseded uploads are still up.** The upload-only token can't delete them; `out/youtube.json` marks each one.
 - **The whole-queue `R21_RUN=m1 python3 r21_keep.py hf Q1`** was not run again at the end. Each file went up as it
   finished (`hf <job>`), so it would only commit the same 11 files again. `youtube Q1`, run at the end, found all 11
@@ -249,6 +249,10 @@ R21_RUN=m1 python3 r21_keep.py table             # the render table above
 ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_workflow.py
 ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 VLAB_ONLY_TRAYS= xvfb-run -a python3 audit_baycam.py audit_mir.py point_of_use_batch.py clip
 ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py mcell_route.py
+# the GIFs and stills from the renders (out/r21/), then chapter 2's still at the committed one's moment
+GIFS_DIR=r21 python3 r16_gifs.py alloy_charge alloy_atomize alloy_print alloy_powder alloy_workflow alloy_prep \
+  alloy_characterize waste_clip safety_batch floor_clean_people
+ffmpeg -y -i out/r21/alloy_atomize.mp4 -vf 'select=eq(n\,3517)' -frames:v 1 out/alloy_atomize_still.png
 ```
 
 ## Round 21's merge: V2, V3 and V4 in one scene, checked, and two render queues (2026-12-06)
