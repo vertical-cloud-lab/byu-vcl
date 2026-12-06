@@ -701,7 +701,25 @@
     "replaces": [
      "Es23IkHoa7Q"
     ],
-    "seconds": 116
+    "seconds": 116,
+    "superseded_by": "dwLQOLSrB6E"
+   },
+   {
+    "id": "dwLQOLSrB6E",
+    "sha256": "4039f2b1fd92e27aa8d4d25d15e2df420b7e1552c5d1c55f6c68b3410c83bc6e",
+    "bytes": 10158742,
+    "commit": "4254d9d",
+    "uploaded": "2026-12-06T10:51:20Z",
+    "title": "Vertical cloud lab: icpms (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 116,
+    "file": "out/r21/icpms.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/icpms.mp4)",
+    "replaces": [
+     "60EEvdaVir4"
+    ]
    }
   ],
   "../r21/instruments/cubxl_corrosion.mp4": [
