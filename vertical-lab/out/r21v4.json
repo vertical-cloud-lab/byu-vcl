@@ -88,6 +88,34 @@
    "code_commit": "ae60a14",
    "kept": "2026-12-06T00:43:36Z",
    "youtube": "VskChD1ObQU"
+  },
+  "alloy_charge.mp4": {
+   "path": "r21/v4/alloy_charge.mp4",
+   "sha256": "14ba9f9c419af579794be6a5653f4c250fa70fa7c8a7d5de841a93ff91958211",
+   "bytes": 1585602,
+   "frames": 310,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 20.67,
+   "code_commit": "7f55351",
+   "kept": "2026-12-06T02:33:18Z"
+  },
+  "vlm_workflow.mp4": {
+   "path": "r21/v4/vlm_workflow.mp4",
+   "sha256": "be23f0f5314208651f1b63fb5dad2c9b29ae69c9e08419e6e5e79a21db083310",
+   "bytes": 851236,
+   "frames": 190,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 12.67,
+   "code_commit": "7f55351",
+   "kept": "2026-12-06T02:33:21Z"
   }
  }
 }

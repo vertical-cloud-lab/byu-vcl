@@ -32,8 +32,10 @@ TITLE = "Vertical lab, round 21 (V4): the changes, checked"
 # machining cell's route (mcell_route.py) is a whole clip, not a check, so it is uploaded on its own
 PARTS = [
     ("alloy_charge.mp4", "Chapter 1, the charge",
-     ["The multi-doser on powder-doser's current chain carousel,", "and a funnel per powder for the charge cups."]),
-    ("vlm_workflow.mp4", "The 9:22 clip", ["The carousel's printed parts in the neutral, not PETG teal."]),
+     ["The multi-doser is powder-doser's v12 (831f0cb), not v5.", "Each cup is dosed under its powder's own funnel;",
+      "the arm swaps the funnels when the powder changes."]),
+    ("vlm_workflow.mp4", "The 9:22 clip", ["It doses on v12 now: our shuttle, dose post and shutter",
+                                           "round v12's balance, in the neutral."]),
     ("alloy_workflow_45.mp4", "Chapter 5, cut and test",
      ["Four bars printed at 45 degrees (PR 328), cut off their plate", "in one pass of the wire EDM, then lifted along",
       "their own axis onto a stand."]),
