@@ -1128,7 +1128,7 @@ numbers, and `experiments tts`, `figs5_intro tts`, `figs6_labs tts` and `cut5 tt
 
 Built on 2026-12-05 to prove the pipeline (request 11), not to show results. It was not uploaded.
 
-- `out/twin6/video/twoyears.mp4` (not committed): 960 x 540 at 30 fps, 22:11 (1,331.1 s), 48 pieces at preset
+- `out/twin6/video/twoyears.mp4` (not committed): 960 x 540 at 30 fps, 22:11 (1,331.2 s), 48 pieces at preset
   `veryfast`, 83 lines and 15.3 min of voice. The replay is seed 6 of 16, `like6.json`'s pick and the arm's median
   seed.
 - Committed beside it:
@@ -1141,6 +1141,12 @@ Built on 2026-12-05 to prove the pipeline (request 11), not to show results. It 
 - The check on it passes: the cut's own 9 lines (19 figures), the intro's 21, the labs' 37, the experiments' 27 and
   floor space's 17. The limit check found no limit phrase in 448 frames, 2,615 strings on screen and 83 spoken
   lines.
+- Its voice, heard back from its own soundtrack with faster-whisper small.en (`/tmp`-only script; the round 3 tool,
+  `narration.check`, hears each recording instead). The 32 lines outside the experiment chapter have a word error rate
+  of 0.022; the chapter's 41 were heard back from their recordings at 0.014. Every remaining miss is a spelling or a
+  homophone: "$4k" written as figures, "MX-Lab" as two words, "pre-coated" heard as "pre-coded". The first pass
+  caught chg2 saying "EBSD" as a word ("ebbst"). The intro now spells it out, as the experiment chapter does
+  (`figs5_intro.say_more`). The respelling applies from round 6 only, so round 5's recordings stay reusable.
 - What it cost on the runner (4 cores):
   - the 3-D scene, 120 s to build;
   - the replay's 3-D track, 22 jobs, about 50 min on two workers after one restart;

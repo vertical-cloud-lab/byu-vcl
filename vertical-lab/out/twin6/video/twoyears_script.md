@@ -37,7 +37,7 @@ Every line as spoken in `twoyears.mp4`, at its time (83 lines). Written by `pyth
 - **2:36** (see2) Until it ends, the optimizer proposes nothing, while the rest of the lab carries on. These baseline runs leave the search out.
 - **2:48** (comp1) The aluminium alloy is design number 745553: aluminium with five additions, cerium the largest.
 - **2:58** (comp2) On this map, it is one of 1307 designs in this run's log. The HPC stream's 89.7 million candidates are counted, not drawn.
-- **3:09** (comp3) The copper alloy is design number 823567: a nickel aluminium bronze, with manganese and a little titanium.
+- **3:10** (comp3) The copper alloy is design number 823567: a nickel aluminium bronze, with manganese and a little titanium.
 - **3:21** (sch1) CALPHAD comes first. As the melt cools, a Scheil model follows how much of it has frozen. This curve is the one the optimizer sees.
 - **3:31** (sch2) The twin's hidden truth differs from the node's curve, as a real alloy would.
 - **3:41** (sch3) From its curve, the network takes two numbers: the liquidus, and a hot-cracking index.
@@ -52,7 +52,7 @@ Every line as spoken in `twoyears.mp4`, at its time (83 lines). Written by `pyth
 - **5:08** (fai3) These baseline runs leave this routine out.
 - **5:14** (prt1) One build is nine cubes, each at its own laser power and speed.
 - **5:24** (prt2) Each cube's density and crack reading goes on the map. Too little energy leaves lack of fusion. Too much makes keyhole pores.
-- **5:34** (prt3) One build gives the network's print node nine data points.
+- **5:35** (prt3) One build gives the network's print node nine data points.
 - **5:40** (ded1) Copper is deposited, not printed: a laser melts metal powder blown into its focus, track on track.
 - **5:48** (ded2) Each new alloy gets small deposits at four settings. A larger block waits for one at least 98 percent dense and nearly crack-free.
 - **5:57** (ded3) These are example settings, not the campaign's: at them, this deposit is 95.2 percent dense.
@@ -66,16 +66,16 @@ Every line as spoken in `twoyears.mp4`, at its time (83 lines). Written by `pyth
 - **7:06** (pip3) Here it reads a yield of 494 megapascals, against 454 from the bars. It can't see fracture, so it gives no elongation at break.
 - **7:18** (mec1) Bars are aged straight from the as-built state, then pulled. The furnace profile here is only illustrative: the twin models the strength it leaves.
 - **7:28** (mec2) The curve is the twin's simulated record of the test, up to fracture.
-- **7:39** (mec3) Yield strength, 454 megapascals, and elongation, 6.3 percent, are the two numbers the network keeps.
+- **7:40** (mec3) Yield strength, 454 megapascals, and elongation, 6.3 percent, are the two numbers the network keeps.
 - **7:49** (dag3) For copper, a one-hour corrosion screen ranks the DED deposits, and thirty days in seawater come before a utility is known.
 - **7:57** (cor1) After an hour at rest, two quick scans give an early corrosion rate and a breakdown potential.
 - **8:05** (cor2) In immersion, the coupon is weighed on days 1, 3, 7 and 14. After any reading, the policy may stop it.
 - **8:16** (cor3) On day 30 it is cleaned and weighed: 15.8 micrometres a year.
-- **8:30** (dag4) Both campaigns share one lab. From here on, each step is an icon that lights up while it runs.
+- **8:31** (dag4) Both campaigns share one lab. From here on, each step is an icon that lights up while it runs.
 
 ## 8:40 The counters, and how to read the replay's plots
 
-- **8:40** (cnt1) Three counters run through the replay. Designed means computed candidates: a stream on the HPC evaluates 122,880 a day, at full capacity and outside the experiments' cost. The policy sees 4096 new ones a day.
+- **8:41** (cnt1) Three counters run through the replay. Designed means computed candidates: a stream on the HPC evaluates 122,880 a day, at full capacity and outside the experiments' cost. The policy sees 4096 new ones a day.
 - **8:59** (cnt2) Made means powder lots, or alloys made. Tested means alloys through the full chain: in the replayed run, 41 aluminium alloys and 64 copper alloys.
 - **9:11** (cnt3) Early stopping means only promising alloys finish every step.
 - **9:17** (cnt4) In the replay's plots, the solid curve is the best new alloy tested so far in the automated lab, and the dashed curve is the conventional lab, on the same seed and policy. The dotted lines are the two targets.
@@ -92,7 +92,7 @@ Every line as spoken in `twoyears.mp4`, at its time (83 lines). Written by `pyth
 - **10:31** (rep2) This is seed 6 of 16, with time-aware BOFN in the stocked automated lab: the median seed for both campaigns together. It stays the same seed to the end.
 - **10:42** (rep3) Day 65. The space is ready, and equipment comes in. A station is see-through until it is online, and until the cell is integrated, people run each of them.
 - **10:53** (rep3b) Meanwhile the first alloys are made on the existing atomizer and printed at the partners: the panel on the left lists what runs outside the new lab. Under each plot, a line says why its curve is not moving yet.
-- **11:07** (rep4) Day 194. The Shuttles and the mobile units are integrated. From here, the run's own bookings move the 3-D model: trays to the openings and units to the docks, round the clock.
+- **11:08** (rep4) Day 194. The Shuttles and the mobile units are integrated. From here, the run's own bookings move the 3-D model: trays to the openings and units to the docks, round the clock.
 - **14:58** (rep7b) Now both curves are flat, but neither lab stops. Nothing tells the automated lab to stop, and money is tracked, not limited: it keeps spending, about 4 thousand dollars a week, and still starts about 47 new designs a week. It waits on busy stations and immersions, never on money. The conventional lab keeps spending too: by day 700 it has spent 268 thousand dollars. Both of its campaigns have passed both targets.
 - **15:26** (rep8) In this seed, the automated lab's best new alloys end at 0.80 for aluminium and 0.75 for copper, and the conventional lab's at 0.78 and 0.68. One seed is an example, not a result. The comparison over all 16 seeds comes next.
 
@@ -128,6 +128,6 @@ Every line as spoken in `twoyears.mp4`, at its time (83 lines). Written by `pyth
 - **21:17** (take2) What binds is stations and people: in the automated lab, the MX-Lab DED, the atomizer and the operators. Neither ever waits for money.
 - **21:27** (take3) Money is tracked, not limited. Per new aluminium alloy, with fixed costs, about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab.
 
-## 21:41 Notes: real, assumed, simulated
+## 21:42 Notes: real, assumed, simulated
 
 - **21:42** (note1) Everything here is simulated: the alloys, the results, and every measurement, with modelled noise not yet calibrated on the lab's instruments. The facility window, every lead time, the decision windows, the HPC allocation, and the atomizer's design cycle are assumptions and stand-ins; used-equipment prices come from listings, not quotes. It shows how two lab designs and their policies interact in a model, not what the real lab will find.
