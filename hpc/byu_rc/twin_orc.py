@@ -1,0 +1,309 @@
+"""Helpers for orc.sh (byu-vcl on BYU's supercomputer). Standard library only, Python 3.9 or newer (a login
+node's own python3), so the plan, status and pack steps need no environment.
+
+    python3 twin_orc.py name PLAN              # a round 6 plan's name: its "name", else the file's stem
+    python3 twin_orc.py tree PLAN              # the twin tree the plan was made for ("twin_tree")
+    python3 twin_orc.py jobs PLAN              # the plan's job numbers
+    python3 twin_orc.py todo DIR [--exclude 3,7]   # Slurm --array list of the jobs with runs left, each counted in
+                                               # its own worktree (DIR/jobs/job-<k>) by that commit's
+                                               # ci/twin_slices.py, less the jobs given (queued ones)
+    python3 twin_orc.py accept-gpcheck FILE    # after python -m twin.gpcheck6 exits 1: exit 0 if only torch's BLAS
+                                               # and math probe groups differ and every run matches (the rule in
+                                               # twin-slices.yml, with round 6b's and 6c's runs counted too)
+    python3 twin_orc.py status DIR             # per job: runs, rows, checkpoints, the last GP check's verdict
+    python3 twin_orc.py scrub DIR              # home paths and the username out of every text file under DIR;
+                                               # rows and event logs are only checked, and any mention stops it
+    python3 twin_orc.py orc-status STATUS_MD PLAN  # the fold's status.md, told how to carry on from ORC
+    python3 twin_orc.py smoke-summary DIR      # the smoke test's results as a Markdown table
+
+DIR is a plan's directory, ~/vcl_hpc/twin6/<plan>: the plan's file, ``commit``, ``jobs/job-<k>/`` (one git worktree
+a job, at ``commit``) and ``stage/rows-<plan>-<k>/`` (each job's rows, event logs, GP check and manifest, laid out as
+twin-slices.yml's ``rows-<plan>-<k>`` artifact, so ``ci/twin_slices.py fold`` takes them unchanged).
+"""
+from __future__ import annotations
+
+import getpass
+import glob
+import json
+import lzma
+import os
+import re
+import sys
+from pathlib import Path
+
+
+def load(path) -> dict:
+    return json.loads(Path(path).read_text())
+
+
+def name_of(path) -> str:
+    return load(path).get("name") or Path(path).stem
+
+
+def plan_in(d: Path) -> Path:
+    files = [Path(p) for p in glob.glob(str(d / "*.json"))]
+    if len(files) != 1:
+        raise SystemExit(f"expected one plan file in {d.name}, found {len(files)}")
+    return files[0]
+
+
+def array_spec(ids) -> str:
+    """1,2,3,5,7,8 -> 1-3,5,7-8"""
+    spans = []
+    for i in sorted(ids):
+        if spans and i == spans[-1][1] + 1:
+            spans[-1][1] = i
+        else:
+            spans.append([i, i])
+    return ",".join(f"{a}-{b}" if b > a else f"{a}" for a, b in spans)
+
+
+def slices_module(d: Path):
+    """ci/twin_slices.py from one of the plan's worktrees (all are at the plan's commit)."""
+    wts = sorted(glob.glob(str(d / "jobs" / "job-*" / "vertical-lab" / "ci" / "twin_slices.py")))
+    if not wts:
+        raise SystemExit("no worktrees yet: orc.sh submit twin makes them")
+    sys.path.insert(0, str(Path(wts[0]).parent))
+    import twin_slices  # noqa: E402
+
+    return twin_slices
+
+
+def runs_dir(d: Path, job) -> Path:
+    return d / "jobs" / f"job-{job}" / "vertical-lab" / "out" / "twin6" / "runs"
+
+
+def left_by_job(d: Path) -> dict:
+    ts = slices_module(d)
+    plan = load(plan_in(d))
+    out = {}
+    for j in plan["jobs"]:
+        done = ts.done_ids(runs_dir(d, j["job"]))
+        out[int(j["job"])] = [r for r in j["runs"] if r not in done]
+    return out
+
+
+def cmd_todo(d: Path, exclude: str):
+    skip = {int(x) for x in re.split(r"[ ,]+", exclude or "") if x.strip()}
+    left = left_by_job(d)
+    todo = [k for k, rs in left.items() if rs and k not in skip]
+    if todo:
+        print(array_spec(todo))
+
+
+def cmd_accept(path) -> int:
+    """twin-slices.yml's rule for a GP check that exits 1, with round 6b's and 6c's short runs counted among the
+    runs that must match (the workflow's rule counts tier 1's runs and the late runs only) and a run with no
+    result counted as a difference rather than an error."""
+    d = load(path)
+    c = d.get("comparison") or {}
+    if c.get("match") is True and not d.get("errors"):
+        print("Match: every probe group and every run is identical to the reference.")
+        return 0
+    probe_bad = sorted(k for k, v in (c.get("probe") or {}).items() if v is not True)
+    parts = {}
+    for key in ("runs", "late", "runs_dec4", "runs_r6c"):
+        for r, v in (c.get(key) or {}).items():
+            parts[f"{key}:{r}"] = v
+    runs_bad = sorted(r if v is None else f"{r}.{k}" for r, v in parts.items()
+                      for k, ok in ((v or {"result": None}).items()) if ok is not True)
+    ok = bool(d.get("pin") == "portable" and not d.get("problems") and not d.get("errors")
+              and c.get("engine_same") is True and not c.get("versions_differ")
+              and len(parts) >= 5 and not runs_bad and probe_bad and set(probe_bad) <= {"torch_blas", "torch_math"})
+    cpu = (d.get("env") or {}).get("cpu") or d.get("cpu") or "this CPU"
+    msg = (f"GP check on {cpu}: probe groups that differ: {', '.join(probe_bad) or 'none'}; "
+           f"runs that differ: {', '.join(runs_bad) or 'none'}")
+    if c.get("versions_differ"):
+        msg += f"; versions that differ: {c['versions_differ']}"
+    print(("Accepted: torch kernels only, every run matches. " if ok else "Stopped: no rows on this node. ") + msg)
+    return 0 if ok else 1
+
+
+def gp_verdict(p: Path) -> str:
+    if not p.exists():
+        return "-"
+    try:
+        d = load(p)
+    except Exception:
+        return "unreadable"
+    c = d.get("comparison") or {}
+    cpu = (d.get("env") or {}).get("cpu") or d.get("cpu") or "?"
+    if c.get("match"):
+        return f"match ({cpu})"
+    bad = sorted(k for k, v in (c.get("probe") or {}).items() if v is not True)
+    return f"differs: {', '.join(bad) or 'runs'} ({cpu})"
+
+
+def cmd_status(d: Path):
+    plan = load(plan_in(d))
+    name = plan.get("name") or plan_in(d).stem
+    left = left_by_job(d)
+    print(f"plan {name}: commit {(d / 'commit').read_text().strip()[:7]}, {plan.get('n_runs')} runs in "
+          f"{len(plan['jobs'])} jobs (everything is simulated)")
+    print("| Job | Runs | Rows | Checkpoints | Last GP check | Staged |")
+    print("|---|---|---|---|---|---|")
+    n_rows = 0
+    for j in plan["jobs"]:
+        k = int(j["job"])
+        wt = d / "jobs" / f"job-{k}" / "vertical-lab"
+        ck = [r for r in j["runs"] if (wt / "out" / "twin6" / "checkpoints" / f"{r}.ckpt.xz").exists()]
+        rows = len(j["runs"]) - len(left[k])
+        n_rows += rows
+        m = d / "stage" / f"rows-{name}-{k}" / "slices" / name / f"job-{k}" / "manifest.json"
+        staged = "-"
+        if m.exists():
+            mm = load(m)
+            staged = f"{mm.get('n_rows')} new, {mm.get('n_waiting')} waiting"
+        gp = gp_verdict(wt / "out" / "twin6" / "slices" / name / f"job-{k}" / "gpcheck.json")
+        print(f"| {k} | {len(j['runs'])} | {rows} | {len(ck)} | {gp} | {staged} |")
+    print(f"\n{n_rows} of {sum(len(j['runs']) for j in plan['jobs'])} runs have rows on ORC; "
+          f"jobs with runs left: {array_spec([k for k, rs in left.items() if rs]) or 'none'}")
+
+
+def cmd_scrub(d: Path) -> int:
+    home = os.environ.get("HOME", "")
+    homes = sorted({h for h in (home, os.path.realpath(home)) if h and h != "/"}, key=len, reverse=True)
+    user = os.environ.get("USER") or getpass.getuser()
+    word = re.compile(r"\b" + re.escape(user) + r"\b") if user else None
+
+    def mentions(text: str) -> bool:
+        return any(h in text for h in homes) or bool(word and word.search(text))
+
+    changed = checked = 0
+    bad = []
+    for p in sorted(x for x in d.rglob("*") if x.is_file()):
+        rel = p.relative_to(d)
+        is_row = p.parent.name == "runs" and p.name.endswith(".jsonl") and not p.name.endswith(".errors.jsonl")
+        if p.suffix == ".xz":
+            try:
+                text = lzma.decompress(p.read_bytes()).decode("utf-8", "replace")
+            except Exception:
+                continue
+            checked += 1
+            if mentions(text):
+                bad.append(str(rel))
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, ValueError):
+            continue                                        # images and other binary files
+        if is_row:
+            checked += 1
+            if mentions(text):
+                bad.append(str(rel))
+            continue
+        new = text
+        for h in homes:
+            new = new.replace(h, "~")
+        if word:
+            new = word.sub("<user>", new)
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+            changed += 1
+    print(f"scrub: {changed} text files had home paths or the username replaced; {checked} rows and event logs "
+          f"checked, {len(bad)} with a mention")
+    if bad:
+        print("these rows or event logs mention the home directory or the username, so nothing is packed: "
+              + ", ".join(bad[:10]))
+        return 1
+    return 0
+
+
+def cmd_orc_status(md: Path, plan_rel: str):
+    if not md.exists():
+        return
+    name = md.parent.name                                   # out/twin6/slices/<plan>/status.md
+    text = md.read_text()
+    text = text.replace("status after workflow run orc-", "status after ORC fetch ")
+    text = re.sub(r"^\*\*To carry on:\*\*.*$",
+                  f"**To carry on (on ORC):** over the ORC connection, `bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin "
+                  f"{plan_rel}`: each job with runs left carries on first the runs it saved in its own worktree "
+                  f"(`~/vcl_hpc/twin6/{name}/jobs/job-<k>`). Then `bash hpc/byu_rc/orc.sh fetch twin {plan_rel}` "
+                  "from the runner folds the new rows in.", text, flags=re.M)
+    md.write_text(text)
+
+
+def cmd_smoke_summary(d: Path):
+    d = Path(d)
+    if not d.exists():
+        print("no smoke test yet")
+        return
+    print(f"## Smoke test {d.resolve().name}\n")
+    cpu = sorted(d.glob("cpu_task_*.json"))
+    print(f"**CPU array:** {len(cpu)} of 4 tasks reported.\n")
+    if cpu:
+        print("| Task | Node | CPU | CPUs | Seconds |")
+        print("|---|---|---|---|---|")
+        for p in cpu:
+            r = load(p)
+            print(f"| {r.get('task')} | {r.get('node')} | {r.get('cpu')} | {r.get('cpus')} | {r.get('seconds')} |")
+        print()
+    rows = []
+    g = d / "gpu.json"
+    if g.exists():
+        r = load(g)
+        rows.append(("Node, GPU, driver", f"{r.get('node')}: {r.get('gpu')}, driver {r.get('driver')}"))
+    t = d / "torch.json"
+    if t.exists():
+        r = load(t)
+        if r.get("available"):
+            rows.append(("PyTorch", f"{r.get('torch')} (CUDA {r.get('cuda_build')}) on {r.get('device')}, capability "
+                         f"{r.get('capability')}; float64 matmul vs CPU, max relative error {r.get('max_rel_err')}; "
+                         f"float32 {r.get('fp32_tflops')} TFLOP/s; {'ok' if r.get('ok') else 'FAILED'}"))
+        else:
+            rows.append(("PyTorch", f"{r.get('torch')} (CUDA {r.get('cuda_build')}): no CUDA device ({r.get('error')})"))
+    b = d / "blender.json"
+    if b.exists():
+        r = load(b)
+        rows.append(("Blender", f"{r.get('blender')}: Cycles on {r.get('device_type')} "
+                     f"({', '.join(r.get('devices') or []) or 'no GPU'}), {r.get('resolution')} at "
+                     f"{r.get('samples')} samples in {r.get('seconds')} s" if r.get("device_type")
+                     else f"{r.get('blender')}: {r.get('error')}"))
+    v = d / "graphics.json"
+    if v.exists():
+        r = load(v)
+        rows.append(("Vulkan and EGL (Unreal, EEVEE)", f"NVIDIA Vulkan ICD: {r.get('nvidia_vulkan_icd') or 'none'}; "
+                     f"libvulkan: {r.get('libvulkan')}; NVIDIA EGL: {r.get('nvidia_egl')}; "
+                     f"vulkaninfo: {r.get('vulkaninfo') or 'not installed'}"))
+    if rows:
+        print("**GPU job:**\n")
+        print("| Check | Result |")
+        print("|---|---|")
+        for k, val in rows:
+            print(f"| {k} | {val} |")
+        if (d / "blender_frame.png").exists():
+            print("\nBlender's frame: `blender_frame.png`.")
+    else:
+        print("**GPU job:** no results yet.")
+
+
+def main(argv) -> int:
+    if not argv:
+        raise SystemExit(__doc__)
+    c, a = argv[0], argv[1:]
+    if c == "name":
+        print(name_of(a[0]))
+    elif c == "tree":
+        print(load(a[0])["twin_tree"])
+    elif c == "jobs":
+        print(" ".join(str(int(j["job"])) for j in load(a[0])["jobs"]))
+    elif c == "todo":
+        ex = a[a.index("--exclude") + 1] if "--exclude" in a else ""
+        cmd_todo(Path(a[0]), ex)
+    elif c == "accept-gpcheck":
+        return cmd_accept(a[0])
+    elif c == "status":
+        cmd_status(Path(a[0]))
+    elif c == "scrub":
+        return cmd_scrub(Path(a[0]))
+    elif c == "orc-status":
+        cmd_orc_status(Path(a[0]), a[1])
+    elif c == "smoke-summary":
+        cmd_smoke_summary(Path(a[0]))
+    else:
+        raise SystemExit(__doc__)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
