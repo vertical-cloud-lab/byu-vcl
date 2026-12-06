@@ -18,7 +18,24 @@ set-up, noise where it was missing, and a limit on how far ahead a lab books. Th
 tier 1's rows are kept as the experiment `arms_pre`, and tier 1b (the same runs with the notes) is planned.
 **Section 13** folds tier 1 as the baseline and writes round 6 up so far, from tier 1's rows.
 
-**In short.**
+**Round 6c (section 14).** Sterling answered round 6's six decisions on 2026-12-05 (PR 427), and this job built them
+in, piloted them, checked them and re-cut the plans. Nothing was dispatched.
+
+* **Model changes.** Three answers are switches of `twin/round6c.py`, on for the grid:
+  * used equipment bought by a trade-off of price and days, the days weighed by what binds, with duds and collection
+    priced in, on a refreshed market;
+  * heteroscedastic noise;
+  * metal never waited for, with its extra stock priced by an experiment of its own (`nostock`).
+* **Grid changes.** No stopping rule: the grid runs five years and is read at two, three and five, and a decade run
+  (ten years, 12 seeds) answers how long each lab takes to come within 5, 2 and 1 % of the oracle's best. T3 stays.
+  Buying plates and hBN nozzles before day 0 is a sensitivity.
+* **The pilot** (14.7) confirms no metal waits in either lab, and that a two-year run is exactly a five-year run's
+  first two years. It also found that argon, the atomizer's plates, the crucibles and the hBN nozzles still run out,
+  more often than before.
+* **The cost** (14.9-14.10): the grid's five years are 1,463 CPU-hours in 9 waves. The decade's automated networks
+  are 20-21 waves each, so four ways to cut it are offered.
+
+**In short (tier 1).**
 
 Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
 switch off, the queue without an end), to be replaced by tier 1b's.
@@ -1423,15 +1440,16 @@ couldn't happen in two years. Tier 1b's queue rule changes the last of these, an
 
 ### 13.11 Sterling's standards, and where round 6 shows them
 
-From his pings on PRs 394, 400 and 405 (2026-11-26 to 11-27), his notes and comments on PR 427, and the three he
-added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) and the checks.
+From his pings on PRs 394, 400 and 405 (2026-11-26 to 11-27), his notes and comments on PR 427, the three he
+added on 2026-12-05, and his answers to round 6's six decisions later that day (rows 65-72, and the rows they
+changed: 1, 3, 4, 21, 28, 41, 53, 54, 56, 58, 59 and 62; section 14). *Where* points to this file's sections, `tables6.md` (T) and the checks.
 
 | # | Standard | Asked | Where round 6 shows it | Still missing |
 |---|---|---|---|---|
-| 1 | Like with like, four ways: both lean, both stocked, the two mixed pairs | PR 394, 11-26 | T1; 13.6 | Tier 1b's numbers |
+| 1 | Like with like, four ways: both lean, both stocked, the two mixed pairs | PR 394, 11-26 | T1; 13.6 (tier 1) | Round 6c's arms are all stocked, since metal is never waited for (decision 3, 14.4), so the four ways stay tier 1's |
 | 2 | The same policy in both labs, beside the rule-of-thumb conventional lab | PR 394; PR 405, 11-27 | T1 (every row is one policy in both labs; its heuristic and funnel rows are the conventional lab's rule of thumb); T2 (every arm) | - |
-| 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table | - |
-| 4 | Two targets: the best existing alloy on this synthetic benchmark, and halfway | PR 394 | 13.5; T | T3 (new) needs his yes or no |
+| 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table (tier 1); round 6c's pilot against the reorder rule with the same draws (14.7); experiment `nostock` (14.4) | `nostock` not run |
+| 4 | Two targets: the best existing alloy on this synthetic benchmark, and halfway | PR 394 | 13.5; T | - (T3 kept: decision 4) |
 | 5 | Paired intervals, counts, lower bounds where an arm misses in some seeds | PR 394 | T1-T3 (bootstrap intervals, `>=`, hits; T1's paired differences and who got there first) | - |
 | 6 | Cost on one stated basis per table, saying what's left out | PR 394; PR 400 | T4-T5 (each table states its basis) | - |
 | 7 | Round 3's economics: fixed costs, cost per alloy, cost to each target with equipment | PR 400, 11-27 | T5; 13.6 | - |
@@ -1448,14 +1466,14 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 | 18 | Rows record pin, CPU, commit and a clean `twin/` | PR 400; PR 405 | 13.1; `runs/README.md` | - |
 | 19 | Slice rows checked before folding | PR 405 | 13.1 (each planned run once, clean, one pin, every job's GP check passed) | - |
 | 20 | GP rows that reproduce on any CPU; a hashed GP check in every slice | PR 405 | Section 5; 12.7 | - |
-| 21 | Two years from the day the money arrives | PR 400; PR 405 | Every row, `days=730` | Tier 1's bookings ran past it (13.2) |
+| 21 | The horizon: five years from the day the money arrives, read at two, three and five; and a decade run (two years until 12-05) | PR 400; PR 405; PR 427, 12-05 | 14.5: `arms` at `days=1826`, `decade*` at `days=3652`, `round6c.readouts`; tier 1's rows are two years | Not run; the decade's automated networks need about 21 waves (14.9) |
 | 22 | All money at t = 0, no tranches | PR 400 | Section 1 | - |
 | 23 | Money not limited for either lab, only tracked | PR 405; PR 427, 12-05 | Section 1; `r6.money.gates_removed` | - |
 | 24 | Spending over time by lab, campaign and category; to each target; per alloy, with and without fixed costs | PR 405 | T4-T5; 13.6 | Over time by category is in `like6.json` (`arms.*.spend`) only; T4 shows totals |
 | 25 | The conventional lab: the same money and time, its existing facility, both stock rules | PR 400 | Every arm | - |
 | 26 | Facility ready day 60-100; equipment installed once space is ready | PR 400 | Round 5's facility window, kept | - |
 | 27 | Real experiments from day 0, moving in house | PR 400 | Round 4's parallel plan, kept | - |
-| 28 | Used equipment where realistic, chosen by a rule; report what it bought | PR 400 | T13; section 2 | Widening the rule (Sterling's 11-28 question) |
+| 28 | Used equipment where realistic, chosen by a rule; report what it bought | PR 400 | T13; section 2; round 6c's trade-off (14.1-14.2, `market6c/decisions.md`) | - |
 | 29 | Used prices, leads and risks from the market survey (issue 424) | PR 405 | Section 2; T13 | - |
 | 30 | Every assumed number labelled a stand-in, with reasons | PR 400 | `twin/` sources; sections 2-4 | The queue's 28 days and the supply switch's limit are assumptions |
 | 31 | Every Al and Cu step checked against the real process; copper's missing steps added | PR 400 | Round 5's steps, kept | - |
@@ -1468,7 +1486,7 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 | 38 | A window for every human decision | PR 400 | Round 5's windows; T8 | - |
 | 39 | The automated lab's own decisions hourly; sign-offs get a window | PR 400 | T7-T8 | - |
 | 40 | Decision-time sensitivity (none, nominal, slow) | PR 400; PR 405 | Experiments `dec_none`, `dec_slow` | Not run |
-| 41 | Stock by a reorder point with safety stock; report stockouts and cost | PR 400 | T12 | - |
+| 41 | Stock by a reorder point with safety stock; report stockouts and cost | PR 400 | T12; for metal, round 6c's generous stock (14.4) and its cost (14.7) | Plates, nozzles, crucibles and argon still wait on round 5's rule (14.7) |
 | 42 | A purchasing look-back | PR 400; PR 427, 12-05 | 13.8; T12 | - |
 | 43 | Idle time by station and campaign, with causes; flag stalls with free capacity | PR 400; PR 405 | T7 (the pacing stations: every cause but a busy station is a stall with that station free); `why6.md` | An explicit flag; stations other than the two pacing ones |
 | 44 | Unambiguous counters | PR 400 | T2 | - |
@@ -1480,18 +1498,26 @@ added on 2026-12-05. *Where* points to this file's sections, `tables6.md` (T) an
 | 50 | Failures with a redo-or-stop routine | PR 427, 12-05 | 12.1 (switch `failures`) | In tier 1b only |
 | 51 | Seeding: a literature search first, with its time and cost | PR 427, 12-05 | 12.2 (`seeding`) | In tier 1b only |
 | 52 | EBSD as its own 70° set-up | PR 427, 12-05 | 12.3 (`ebsd`) | In tier 1b only |
-| 53 | Noise where it was missing; where the synthetic function isn't validated | PR 427, 12-05 | 12.4 (`noise`) | A fixed error field over composition (12.9) |
-| 54 | Why each lab stops, waits or keeps spending; a stopping rule described, not added | PR 427, 12-05 | 12.5; 13.7 | - |
+| 53 | Noise where it was missing; where the synthetic function isn't validated | PR 427, 12-05 | 12.4 (`noise`); 14.3 (`hetero`) | A fixed error field over composition (12.9) |
+| 54 | Why each lab stops, waits or keeps spending; a stopping rule described, not added | PR 427, 12-05 | 12.5; 13.7; no stopping rule (decision 5, 14.5) | - |
 | 55 | Tier 1 labelled as the baseline; every number marked as tier 1's | PR 427, 12-05 | 13.1; `tables6.md`'s header | - |
-| 56 | Spending only to day 730 | PR 427, 12-05 | 13.2; T4 | Tier 1b |
+| 56 | Spending only to the horizon | PR 427, 12-05 | 13.2; T4; round 6c's money as of each readout day (`spend_as_of`, 14.5) | Round 6c's rows |
 | 57 | Every bound on spending named; the DED blend screen's capacity | PR 427, 12-05 | 13.3 | - |
-| 58 | New limits as switches, off by default, piloted | PR 427, 12-05 | 13.4 (`supply`: off unless given, piloted); 12 (`dec4`: switches, piloted, but on by default for the grid) | Which are on is his call |
-| 59 | Round 6's own targets, with reasons | PR 427, 12-05 | 13.5 | His yes or no on T3 |
+| 58 | New limits as switches, off by default, piloted | PR 427, 12-05 | 13.4 (`supply`: off, piloted); 12 (`dec4`) and 14 (`r6c`): switches, piloted, on for the grid as he decided on 12-05 | - |
+| 59 | Round 6's own targets, with reasons | PR 427, 12-05 | 13.5 (T3 kept, decision 4) | - |
 | 60 | Fixed costs from the day each item is online | PR 427, 12-05 | T5; 13.6 | - |
 | 61 | Money unlimited and only tracked, for both labs | PR 427, 12-05 | Section 1; T4 | - |
-| 62 | Used equipment from real listings | PR 427, 12-05 | Section 2 (`out/twin6/market/`) | His rule for widening it (11-28) |
+| 62 | Used equipment from real listings | PR 427, 12-05 | Section 2 (`out/twin6/market/`); refreshed on 12-05 (14.2, `out/twin6/market6c/`) | The sites that blocked the search (14.2) |
 | 63 | Shared equipment broader than the atomizer and the SEM | PR 427, 12-05 | T6 (26 roles) | - |
 | 64 | Copper's result as a finding under the model's assumptions | PR 393, 11-26; PR 427, 12-05 | 13.10 | - |
+| 65 | Used equipment by a trade-off of price and days, the days weighed by what they do to the campaigns | PR 427, 12-05 (decision 1) | 14.1 (`trade_ok`, `bind_w`) | - |
+| 66 | Each unit discounted by its chance of working, by type and source, a failed purchase's cost and delay included | PR 427, 12-05 (decision 1) | 14.1 (`p_dud`; the shares are assumed) | Data on duds by source |
+| 67 | Many sites searched, issue 424's listings refreshed | PR 427, 12-05 (decision 1) | 14.2; `market6c/README.md` | The sites that blocked the search |
+| 68 | Collecting it ourselves within the US; the partly-used arithmetic fixed | PR 427, 12-05 (decision 1) | 14.1-14.2 (`pickup`; max, not the sum) | - |
+| 69 | Failures, seeding, EBSD and the queue kept; heteroscedastic noise, each scale's basis stated | PR 427, 12-05 (decision 2) | 12; 14.3 (`HETERO`) | The scales are assumed, not fitted to the lab's instruments |
+| 70 | Metal never waited for, in every arm: shown, and the extra stock's cost reported; the supply limit off | PR 427, 12-05 (decision 3) | 14.4; 14.7; experiment `nostock` (tier 2) | Over 16 seeds (`nostock`) not run; the pilot's two seeds are in 14.7 |
+| 71 | No stopping rule: the grid's five years read at 2, 3 and 5; a decade run with 12+ seeds an arm and the time to within 1, 2 and 5 % of the oracle's best; CPU-hours first, and a cut proposed if too big | PR 427, 12-05 (decision 5) | 14.5; 14.9 | Not run; his choice of cut (14.9) |
+| 72 | Buying before day 0 as a sensitivity only: plates and hBN nozzles ordered 60 days ahead | PR 427, 12-05 (decision 6) | 14.6; experiment `pre60` | Not run |
 
 ### 13.12 Checks
 
@@ -1556,6 +1582,9 @@ the look-back, and the numbers here are the new ones.
 
 ### 13.14 Tier 1b, re-cut
 
+*Superseded by 14.10: `slices/tier1b.json` now holds round 6c's five-year arms. The round 6b plan described here is
+in the history (commit `e0d2106`).*
+
 **Re-cut on the final tree; not dispatched.** [`slices/tier1b.json`](../out/twin6/slices/tier1b.json) was made on
 twin tree `560e1ff`. This job changed `twin/` (the supply option, `like6.py`, `tables6.py`, their tests, and how
 `bench6` reads slice files), so the workflow would have refused that plan (`ci/twin_slices.py check-tree` on it:
@@ -1590,8 +1619,447 @@ Nothing under `vertical-lab/twin/` may change before the last wave, or the plan 
 
 ### 13.15 Left for later
 
+*Sterling answered the supply switch, T3 and the other open decisions on 2026-12-05 (section 14).*
+
 * Tier 1b itself, and tiers 2-5. `like6` reads tier 1b's rows as they land.
 * The supply switch is off in tier 1b's plan unless Sterling turns it on (13.4); as built it doesn't hold fresh
   orders, whose leads cause the longest waits that are left.
 * T3 needs Sterling's yes or no (13.5).
 * The video's `_lab_part` fix (13.12).
+
+## 14. Sterling's answers to round 6's six decisions: round 6c (PR 427, 2026-12-05, third job)
+
+Sterling answered the six decisions 13.14 left open (his comment on PR 427, 2026-12-05 21:30 UTC). Three change the
+model and are switches of `opts['r6c']` on top of round 6b ([`twin/round6c.py`](../twin/round6c.py)): **used**,
+**hetero** and **stock**. Two change the grid ([`twin/bench6.py`](../twin/bench6.py)): no stopping rule (five years,
+and a decade run) and T3 kept. One is a sensitivity (`pre0`). Run ids are `r6c_...`. Round 6b's five Dec 4 switches
+stay on: failures, seeding, EBSD and the queue as they were, and noise, which `hetero` reshapes. The supply limit
+stays off. Everything is simulated.
+
+### 14.1 Used equipment by a trade-off (decision 1, switch `used`)
+
+**The rule.** A station is bought used when what it saves in money and in days is worth it. *s* is the expected
+saving as a share of the new price. *d* is the expected days sooner the station is online, negative if it is later.
+*w* weights those days by how much the station binds. Buy used when
+
+  *s* / 0.20 + *w* · *d* / 15 ≥ 2, and *d* ≥ −30.
+
+The line passes through Sterling's three examples: 20 % cheaper and 15 days sooner; about the same price and much
+sooner (30 days); much cheaper (40 %) at about the same date. "Much" is read as twice his first example. The 30-day
+cap on lateness is ours: an idle station bought used never arrives more than a month after a new one would have, in
+expectation, however cheap it is.
+
+**Days count by what they do to the campaigns** (`bind_w`). *w* = clip((*u* − 0.2) / 0.6, 0.1, 1), where *u* is the
+station's utilization in tier 1: its peak quarter from the third quarter on, the median over the automated lab's
+96 rows ([`checks/r6c/inputs.json`](../out/twin6/checks/r6c/inputs.json)). On that scale the atomizer (*u* = 0.93),
+Utah's MX-Lab (0.93) and the operators (0.74) bind. Most instruments are idle: XRD 0.0, tensile 0.02, the furnaces
+0.03, ICP-MS 0.09. The robot cell's items count in full, since every automated route waits for the cell. So for an
+idle station a day counts a tenth, and the saving has to carry the decision: 15 days sooner for an idle instrument
+is worth 1.5 effective days.
+
+**Each unit is discounted by the chance it works as the lab needs it** (`p_dud`). A *dud* is beyond repair at a sane
+price, the wrong configuration, or a licence that won't transfer. It is separate from round 6's repairable fault
+(`p_fault`, which stays). P(dud) depends on the listing's source, for which no data on used lab equipment exists, so
+it is assumed and ordered by what the seller stands behind:
+
+| Source | P(dud) | Recovered from a dud |
+|---|---|---|
+| Refurbished, with a warranty | 2 % | 90 % |
+| Warranty | 3 % | 80 % |
+| New surplus | 3 % | 50 % |
+| Refurbished | 5 % | 50 % |
+| Tested (a short return window) | 6 % | 50 % |
+| "Used" | 10 % | 30 % |
+| As-is, tested | 12 % | 20 % |
+| As-is / auction (as-is, where-is) | 20 % | 15 % |
+
+P(dud) is then multiplied by a factor for the kind of instrument, and capped at 40 %:
+
+* 0.5 for simple bench tools (furnaces, saws, presses, polishers, shakers);
+* 1.5 for vacuum and X-ray instruments (SEM, XRD, XRF, ICP-MS, EDS, EBSD, particle sizers, nanoindenters), for
+  their sources, pumps, detectors and licences;
+* 0.8 for frames, gloveboxes and hoods;
+* 1 for machines and robots.
+
+A station's P(dud) is averaged over the mix of sources in its listings. A dud is found at the checkout. The lab
+recovers that share of the price (a refund, a return or a resale for parts) and orders the station new the same day.
+The rule prices the dud in, in cost and in delay. In a run it happens or not, on a draw of round 6c's own (`rc`, one
+set per item in a fixed order), so it never shifts round 6's draws.
+
+**Collecting it ourselves within North America** (`pickup`), an option beside freight; the rule takes the better of
+the two. Two people drive a rented truck to the seller and back: a 26 ft box truck with a liftgate for instruments, a
+pickup and a gooseneck for a 1-2 t frame, and a hired CDL driver for a 2-5 t machine. They cover 500 miles a day on
+roads 1.25 times the great circle, with a day to load (two for a machine) and riggers hired at the seller's for heavy
+pieces. The costs are:
+
+* the rental and its miles;
+* diesel at $5.47 a gallon (EIA);
+* two people at a loaded $40 an hour (assumed), plus the GSA per diem;
+* riggers ($1,800 for a frame, $4,000 for a machine);
+* $300 of cargo cover.
+
+All the sourced numbers are in [`market6c/params.md`](../out/twin6/market6c/params.md). A sensitive instrument moved
+without an air-ride truck carries 5 % more chance of a repairable fault. Collecting isn't offered for the Kardex
+Shuttles, which certified fitters take down and re-erect.
+
+**The partly-used arithmetic** (decision 1's last point). A station bought partly used now waits for its new parts
+*while* its used ones are shipped and repaired, the later of the two. Round 6 added the two waits.
+
+### 14.2 The market, refreshed, and what the rule buys
+
+**The refresh** ([`out/twin6/market6c/`](../out/twin6/market6c/README.md)). Six searches on 2026-12-05, one per group
+of stations, tried 79 sites. They folded 934 rows into issue 424's survey: 702 new listings, and 215 of its 1,220 seen
+again, with their date, price and condition updated (`fold.py`, repeatable byte for byte from the raw refresh).
+
+* **Where the listings came from:** LabX (which also reaches EquipNet, Federal Equipment, ALT and university
+  surplus), Surplus Record, Machineseeker and CAE Online gave most.
+* **What was blocked:** Machinio, Federal Equipment's own site, GovDeals, GSA Auctions, AllSurplus, Kitmondo,
+  Exapro, DOTmed and about fifteen smaller dealers (HTTP 403 or a challenge page). Surplus Record served a reCAPTCHA
+  after its first pages, and eBay gave search snippets only. GovPlanet and IronPlanet weren't tried.
+
+What changed:
+
+* **Four stations have a used market now:** the Instron environmental chamber, the Carvera, the EDS detector and the
+  nanoindenter.
+* **Used prices moved.** The lathe's used price fell from 94 % of new to 52 % (many Haas ST-10s), the VHX
+  microscope's from 38 % to 20 %, and the MiR250's from 55 % to 33 %.
+* **The Zwick is bought new now.** The refresh found four priced like-for-like Zwick listings in North America
+  (refurbished, three with a warranty). Round 6's rule prices a station on those when there are four, so its used
+  price went from $12,950 (any North American listing, mostly other makes' small frames) to $33,000, 96 % of new.
+
+**What the rule buys** ([`decisions.md`](../out/twin6/market6c/decisions.md), in expectation): 15 of the automated
+lab's 31 items, against 12 on round 6's market. The conventional lab buys no equipment: it works in its existing
+facility.
+
+| Bought used (*s*, *d* days, score) | Bought new, and why |
+|---|---|
+| Environmental chamber (0.84, +23, 4.4); Instron frame (0.81, +13, 4.1); micro-Vickers (0.83, −6, 4.1); XRF (0.74, −18, 3.6); couplings (0.75, −3, 3.6); wire EDM (0.68, +18, 3.5); furnaces (0.67, −6, 3.3); polishing line (0.66, −7, 3.2); Mastersizer (0.66, −21, 3.2); Carvera (0.63, −5, 3.1); SEM (0.69, −21, 3.0); nanoindenter (0.61, 0, 3.0); XRD (0.62, −21, 3.0); glovebox (0.58, −10, 2.8); EDS (0.61, −22, 2.6) | No used market: the MX-Lab, the MIDI, the PIP; too few listings: EBSD, the Kardex Shuttles; new only: cameras, UPSs. Scored under 2: the VHX (1.6), the floor unit (1.4), the ICP-MS (1.0: a quarter cheaper but 30 days later), the hoods, the robot units (0.45: a third cheaper, 18 days later, at full weight), the machining cell (31 days later), the sieve cell, the doser and the Zwick (no saving) |
+
+The pattern follows from the weights. Every station bought used is idle in tier 1 (*w* = 0.1), apart from the
+couplings (a cell item, *w* = 1), the polishing line (0.31), and the SEM and EDS (0.30), so the saving carries those
+decisions. The items that bind either have no used market (the MX-Lab) or are cell items whose saving doesn't pay for
+their delay at full weight (the robot units, the Shuttles). The couplings are the exception: a cell item 3 days
+later, at 75 % off.
+
+**Collecting it ourselves never wins.** At the median distance of each station's North American listings (774-3,351
+km from Provo), the trip costs $7-26k against $0-9k of freight. The used units arrive before the room is ready
+either way, so the trip buys no days. The trip is priced in whole driving days, two at least, which overstates a
+collection close by. No station's median listing is within a day's drive, so no decision turns on that.
+
+**In a run** whether a unit bought used is a dud, or has a repairable fault, is drawn per seed (14.7 shows the
+pilot's).
+
+### 14.3 Heteroscedastic noise (decision 2, switch `hetero`)
+
+Round 6b's noise (12.4) had one size per quantity. With `hetero`, each size multiplies round 6b's, so the switch
+changes how the noise is spread, not its typical size at the centre of the process window at a typical signal. Each
+scale's basis is in `round6c.HETERO`:
+
+* **Toward the process window's limits** (`edge`). A part's scatter (porosity, cracks, grain, strength, elongation,
+  corrosion) is multiplied by 1 + *e*⁴. *e* is how far the build's or deposit's settings sit from the window's centre
+  toward its nearest limit: 0 at the centre, 1 at a bound, on a log scale where the space is. That doubles the
+  scatter at a limit, gives 1.4 times at 80 % of the way and 1.7 at 90 %, and leaves the middle half nearly
+  unchanged. Basis: the
+  direction is the process maps' (lack of fusion at low energy density, keyholing at high, for LPBF and DED alike).
+  The size, double at a limit, is assumed.
+* **The atomizer's usable fraction** (`usable_edge`). Its scatter is multiplied in the same way by how far the run's
+  superheat, pour pressure and amplitude sit toward their limits. The lab's own runs (DAL PR 286) only span the
+  middle of the window, so the rise at the limits is assumed.
+* **An absolute floor beside every relative error** (`floor`), drawn per reading as a two-component error model,
+  sd² = floor² + (rel · reading)² (Rocke and Lorenzato 1995). So the relative error grows as the signal falls: a slow
+  corrosion rate on a balance's 0.1 mg, a fine powder's d50, a soft alloy's yield. The sizes are assumed near each
+  instrument's resolution: 3 MPa on strength, 0.4 % on elongation, 2 HV, 0.3 µm on d50, 0.001 on relative density,
+  0.3 µm/yr on a corrosion rate, 3-5 mV on potentials.
+* **The screening instruments scatter more than the tests they stand in for** (`fast`). Their weekly offset and their
+  floor are multiplied: the PIP (for tensile) ×2, the CubXL's corrosion screen (for 30 days' immersion) ×2,
+  nanoindentation (for bulk hardness and strength) ×1.5. Basis, assumed: a PIP agrees with tensile to about 5-10 %,
+  against tensile's own 2-3 % repeatability. None of these is fitted to the lab's own instruments.
+
+### 14.4 Metal is never waited for (decision 3, switch `stock`; stock rule `generous`)
+
+Every item that brings metal to a charge or a deposit (30 items: the elements' sources, the blend powders, the base
+metals, substrates and build plates) is stocked on a reorder point:
+
+* **The reorder point covers the 99th percentile of the item's whole lead.** The lead includes the market's own
+  draw that day (its multiplier and spread, and a backorder at that day's chance), hazmat ground shipping, the
+  purchasing office's delay, a lapsed order and a failed first channel. These are drawn together, as round 5's
+  `_place` draws them, on common random numbers of its own (`lead99_d`), so nothing a run draws moves.
+* **The demand it covers** is 1.5 times the most any tier 1 run used in 30 days (the 95th percentile over each
+  lab's 96 rows), capped at what the atomizer and the DED could consume at full rate. That is the atomizer every
+  cycle, the largest crucible's charge with every element at its upper bound, 8 blend screens and 4 builds a day.
+  The cap matters for the automated lab's copper, whose tier 1 peaks were inflated by queues without an end (13.2).
+* **An order brings the position up to 30 more days** of that rate.
+* **The opening stock is on the shelf at t = 0**: ordered ahead and charged at t = 0.
+
+The atomizer's plates and hBN nozzles, the crucibles and argon keep round 5's reorder rule (decision 6 is about the
+first two). The lean rule, which orders each charge's metal when the charge needs it, waits by construction. It
+leaves the grid, and with it the mixed stock pairs of standard 1 (13.11). The supply limit (13.4) stays off.
+
+The first cut of the reorder point added the 99th percentiles of each part of the lead, which gave leads of 159-371
+days and $1.8M of opening stock in the automated lab. A sum of 99th percentiles isn't the sum's 99th percentile.
+Drawn together, the leads are 42-138 days.
+
+**What the extra stock costs is an experiment of its own, `nostock`** (tier 2): the grid's six arms with round 5's
+reorder rule for metal instead (switch `stock` off), two years each, on the grid's 16 seeds. That is 96 runs and 242
+CPU-hours. Each row pairs with the grid's row of the same lab, policy and seed, read at two years: the runs share
+their draws, and the grid's two-year readout is exactly a two-year run (14.5). The difference in what each bought by
+then (`readouts`' money by category) is decision 3's extra cost, and the difference in charge-days waited for metal is
+what it buys. The pilot's two seeds of this pairing are in 14.7.
+
+### 14.5 No stopping rule: five years, and a decade run (decision 5)
+
+Each lab runs to the end of its horizon:
+
+* **The grid (`arms`) runs five years** and is read at two, three and five (`readouts`).
+* **The decade run (`decade...`) runs ten years**, at 12 seeds an arm, and is read at 2, 3, 5 and 10 years and at
+  the first day each campaign's best new alloy is within 5, 2 and 1 % of the oracle's best (aluminium 0.8554, copper
+  0.7572).
+
+**Every round 6c run draws its market and its breakdowns as if it ran ten years** (`DRAW_DAYS`). So a seed's 2-, 3-,
+5- and 10-year runs are one run stopped at different days, and a readout is exactly what the shorter run would give.
+Four details make that hold. The tests check it on a 40-day run against a 70-day run's first 40 days (the same
+bookings, results, curve and money), and the pilot on two-year runs against five-year runs' two-year readouts
+(14.7):
+
+* The campaigns keep the ten years they were drawn with as their horizon. Only the loop's end and the reports read
+  the run's own end, because round 5's reorder rule trims an order to the days left.
+* A readout prices the lab's weekly costs as if the run had ended that day (`spend_as_of`). The reports book the last
+  part-week at a run's end, so without this a longer run's money at day 730 would leave out the part-week a two-year
+  run books.
+* A readout counts a result when the lab knew it (`known_h`): a result held for a person's review or meeting is
+  released with its measurement time kept, so a run that ends while it is held doesn't count it, and neither may
+  a readout of a longer run. The first pilot caught this: a five-year run's two-year readout counted 7 new copper
+  alloys against the two-year run's 6. The curves and the days to within 5, 2 and 1 % of the oracle's best stay on
+  measurement times, as round 6's targets are.
+* With every round 6c switch off and the draws set to the run's own length, round 6c is round 6b to the event (a
+  test).
+
+**The sensitivities run two years**, against the grid's two-year readout of the same seeds (`SENS_DAYS`).
+
+### 14.6 Buying before day 0 (decision 6, a sensitivity: `pre0`)
+
+`pre0=60` places the opening orders for the atomizer's plates and the hBN nozzles 60 days before t = 0. They are paid at t = 0
+and arrive 60 days sooner, or are on the shelf at t = 0 if that comes first. Experiment `pre60`: both labs, three
+policies, 16 seeds, two years.
+
+### 14.7 The pilot
+
+[`checks/r6c/pilot.md`](../out/twin6/checks/r6c/pilot.md) has the tables. The set-up:
+
+* two seeds of the heuristic (aluminium) and the funnel (copper), in both labs, at HPC scale 1, as round 6b's pilot
+  was;
+* 26 runs, each in a fresh interpreter, on twin tree `a6abbc2` (commit `37e4166`);
+* `main` is round 6c as the grid runs it, five years; the two-year runs are compared with its two-year readout.
+
+Two seeds show what the switches do, not how big their effects are.
+
+* **Metal is never waited for.** No charge or screen waited for metal at two, three or five years, in any run of
+  either lab or campaign.
+* **Other consumables still run out, more often in the automated lab.** Argon, the atomizer's plates (`cc_plate`:
+  molybdenum for aluminium, tungsten-coated carbon-carbon for copper), the pre-coated crucibles and, for copper, the
+  hBN nozzles keep round 5's reorder rule.
+  * **Aluminium in the automated lab:** 8,084 and 11,906 charge-days waited for these in two years. Several charges
+    can wait at once, so charge-days add up faster than calendar days. That compares with 6,697 and 10,468
+    charge-days for everything under round 6b's rule. Over five years there were 1,198 and 1,631 stockouts, at 11-13
+    days each on average.
+  * **Why:** with metal on the shelf the lab runs more charges, and runs out of argon and the atomizer's plates
+    sooner.
+  * **The rest:** the automated lab's copper waited 2,281 and 2,824 charge-days, the conventional lab 64-934.
+  * **Early plates and nozzles (`pre60`, decision 6)** remove the waits for the opening plates in days 61-94, but
+    not the later ones. Aluminium's two-year waits were 4,238 and 12,349 charge-days.
+
+  Extending the generous rule to these items would be a switch of its own. It isn't built (14.11).
+* **What the metal stock costs.** These are the extra purchases by two years, against the reorder rule with the same
+  draws:
+
+  | Campaign | Automated lab | Conventional lab |
+  |---|---|---|
+  | Aluminium | $201k and $249k | $46-63k |
+  | Copper | $367k and $714k | $9-21k |
+
+  The comparison is of all stock bought, metal and the other consumables. The other consumables follow the same rule
+  either way, so the difference is mostly metal. At five years the automated lab still had $279-362k (aluminium) and
+  $378-611k (copper) on the shelf. Its five years' purchases came to $1.6M for aluminium and $4.6-4.9M for copper;
+  copper's grew as the lab tested more copper alloys each year (next point). The conventional lab's came to $0.23M
+  and $0.32-0.33M. The same comparison over 16 seeds is the experiment `nostock` (14.4).
+* **A two-year run is the five-year run's first two years.** They agree to the alloy and the cent in all four
+  lab-seed pairs: the best new alloy, the new alloys tested, and the money by campaign and category.
+* **Five years, read at two, three and five:**
+  * **Automated lab, best alloys:** the heuristic found its best aluminium alloy within two years (0.669 and 0.687,
+    unchanged to five), and the funnel its best copper alloy within three (0.729-0.732).
+  * **Automated lab, alloys tested:** testing kept accelerating, from 485-685 new aluminium alloys and 268 copper
+    alloys at two years to 1,197-1,217 and 1,011-1,022 at five.
+  * **Conventional lab:** it kept improving later. Aluminium went from 0.619-0.630 at two years to 0.647-0.665 at
+    five, and copper from 0.552-0.698 to 0.666-0.716.
+  * **The decade question:** only the automated lab's copper came within 5 % of the oracle's best, on days 387 and
+    709. Nothing came within 2 %. Aluminium's best stayed 20-24 % below the oracle's (0.8554).
+* **Used equipment.** Both seeds bought the 15 items of 14.2, and each drew one dud:
+  * seed 0's SEM, online 47 days later than a new one would have been;
+  * seed 1's XRD, 68 days later.
+
+  The lab saved $1.12M and $1.02M against buying everything new. The EDM came 74 days sooner (seed 0), and the
+  Instron frame 45 and 57 days sooner.
+* **Each switch off alone** (two years, the same draws). The results move both ways between the seeds. Aluminium's
+  best without the used rule was 0.560 and 0.701, against 0.669 and 0.687 with it. Two seeds can't size these
+  effects; the grid's 16 seeds and the sensitivities will.
+* **The CPU it costs.** Round 6c's two-year runs took 1.07 times round 6b's CPU (automated lab) and 1.17 times
+  (conventional), medians over the seeds; the two rounds draw differently.
+  * The automated lab's five-year heuristic took 3.98 times its two years' CPU, not 2.5, because its cost per day
+    grows as it tests more alloys.
+  * At the grid's HPC scale (64x) most of a heuristic run's time is the HPC stream, which grows only with days. So
+    14.9's estimates, made by days for the heuristic and funnel, are a few per cent low at five years and about
+    15 % low at ten. That changes no wave count.
+
+### 14.8 Checks
+
+* **Tests.** [`twin/tests/test_round6c.py`](../twin/tests/test_round6c.py) has 14 tests:
+  * the switches and run ids, the grid, and timings past two years;
+  * the trade-off line through Sterling's three examples, the binding weights, the rule on the market, and the
+    partly-used arithmetic;
+  * the edge factor, and `lead99_d` drawing nothing;
+  * round 6c with its switches off is round 6b to the event, and generous stock needs its switch;
+  * prefix identity: a 40-day run against a 70-day run's first 40 days, including the money as of day 40 and what the
+    lab knew by then;
+  * a round 6c run's reports, and `pre0` moving the plates and nozzles.
+
+  Round 6's and 6b's suites pass, with three grid tests updated for round 6c's grid (the decade's 12 seeds, generous
+  stock only, and round 6c's groups priced from tier 1's). `test_like6` and `test_market6` pass. All 62 tests passed
+  on `6264e08`. On the final tree `87e6095`, whose only change is the experiment `nostock` and its test, the grid and
+  timing tests pass.
+* **The GP check's round 6c reference** ([`checks/gpcheck_r6c.json`](../out/twin6/checks/gpcheck_r6c.json)) comes
+  from `python -m twin.gpcheck6 write-r6c`: the three short BOFN and pKGFN runs, with Sterling's answers on and
+  generous stock. It was written on this job's AMD EPYC 7763 on twin tree `6264e08`. Its kernel probe matched tier 1's
+  reference, which was made on an EPYC 9V45, and that is what makes it a reference for either CPU, as for round 6b's.
+* **The check** (`python -m twin.gpcheck6`, every job's first step) exits 0 with no problems, against all three
+  references (tier 1's, round 6b's and round 6c's) and the two late runs:
+  * on `6264e08` in 664 s, beside the test suite
+    ([`checks/gpcheck_check_b3b0add.json`](../out/twin6/checks/gpcheck_check_b3b0add.json));
+  * on the final tree `87e6095` in 878 s, beside the resume check
+    ([`checks/gpcheck_check_d53f89f.json`](../out/twin6/checks/gpcheck_check_d53f89f.json)).
+* **The resume check** (`python -m twin.gpcheck6 resume`) exits 0: in 704 s on `6264e08`
+  ([`checks/gpcheck_resume_b3b0add.json`](../out/twin6/checks/gpcheck_resume_b3b0add.json)) and in 873 s on `87e6095`
+  ([`checks/gpcheck_resume_d53f89f.json`](../out/twin6/checks/gpcheck_resume_d53f89f.json)). Each of its 11 runs,
+  round 6c's included, was stopped part way, saved, and carried on in a fresh interpreter, and its row, log and GP
+  state match its reference.
+* **The first check failed, for a reason worth recording.** It ran on `a6abbc2` while a description in
+  `round6c.HETERO` was being corrected (the edge scatter is 1.4 times at 80 % of the way, not 90 %).
+  * Round 6c's runs start in fresh interpreters. Those that started after the edit read the new text into their rows,
+    because a row records the scales' descriptions, so their row hashes differed. Their logs and GP states matched.
+  * The reference was re-written and both checks re-run on the corrected tree, with `twin/` left alone meanwhile.
+  * The pilot ran on `a6abbc2`. That tree differs from this one only in that description, in docstrings, and in
+    the id of Sterling's comment in `NOTES6C`. Of these, a row records only the description.
+
+### 14.9 What it costs, and the cut
+
+[`checks/r6c/budget.md`](../out/twin6/checks/r6c/budget.md) prices each piece before anything runs, packed into
+jobs exactly as `bench6 plan` packs a plan. The units are CPU-hours on the EPYC 9V45 that timed round 6. The 'high'
+figure prices every day past two years at tier 1's 75th-percentile late rate instead of its median. A wave is one
+dispatch of 5.2 h of runs.
+
+| Piece | Runs | CPU-hours (high) | Longest run | Waves on 9V45 (wall-clock) | On 7763 |
+|---|---|---|---|---|---|
+| The grid, `arms` (five years) | 96 | 1,463 (1,662) | 46 h | 9 (48 h) | 19 (101 h) |
+| Decade: the cheap arms (`decade`) | 48 | 102 | 2.6 h | 1 (3 h) | 2 (6 h) |
+| Decade: the automated lab's pKGFN (`decade_pkgfn3`) | 12 | 1,296 (1,544) | 108 h | 21 (113 h) | 44 (238 h) |
+| Decade: the automated lab's BOFN (`decade_bofn3`) | 12 | 1,225 (1,375) | 102 h | 20 (107 h) | 42 (225 h) |
+| Tiers 2-5, two years | 1,056 | 2,905 | 9.9 h | 5 (44 h) | 9 (92 h) |
+| Tiers 2-5 if they ran five years (not planned) | 1,056 | 19,818 (22,601) | 47 h | - | - |
+
+None of round 6c's own cost factors is applied in these estimates. In the pilot, the heuristic and the funnel took 1.07
+(automated lab) and 1.17 (conventional) times round 6b's CPU at two years, and their work grows faster than their
+days (14.7). BOFN's and pKGFN's factor isn't measured.
+
+**How the estimates past two years are made.** The cost of a day stops growing after about day 560 in the automated
+lab's network runs, because their GP nodes cap at 600 points. Tier 1's own run segments from day 560 on give a late
+rate of about 120 CPU-seconds a day for both BOFN and pKGFN (the median of 19 and 13 segments; 136 and 148 at the
+75th percentile; [`checks/r6c/cost.json`](../out/twin6/checks/r6c/cost.json)).
+The other arms are scaled by days. None of this has been run past two years, so the waves are an estimate. A run
+that overruns its wave is carried on from its checkpoint by the next.
+
+**The waves, not the CPU-hours, are what's big.** A run can't be split across runners, so the number of waves is
+set by the longest run. Each automated network run in the decade takes about 102-108 h, which is 20-21 dispatches
+of 5.2 h, one after another. That is about four and a half days if each wave is dispatched the moment the last
+ends. The grid's five years need 9.
+
+Sterling allowed fewer arms, at 12 seeds an arm. Four ways to cut the decade:
+
+* **A. The cheap arms only** (`decade`): both labs' heuristic and funnel, and the conventional lab's BOFN and pKGFN.
+  This is 48 runs, about 100 CPU-hours and one wave, which fits beside the grid's first wave (8 + 12 jobs, within the
+  20 a wave can run at once).
+  *What it costs:* no ten-year answer for the automated lab's networks. The decade's like-for-like comparison would
+  cover only the heuristic and the funnel, and the automated lab's networks would be read to five years, from the
+  grid.
+* **B. A, plus one automated network** (`decade_pkgfn3` or `decade_bofn3`): 12 more runs and about 1,230-1,300
+  CPU-hours. It takes 20-21 waves, run beside the grid's 9.
+  *What it costs:* the other network's ten-year answer.
+* **C. All of it:** A and both networks. The two networks run side by side, so it is still 21 waves, at about 2,620
+  CPU-hours.
+* **D. Take the grid's seeds 0-11 from the decade rows** (not built). A decade run's first five years are the
+  five-year run (14.5). If a decade row carried a full row at each readout day, the grid would need only seeds 12-15
+  of each arm the decade covers. Under C that saves about 1,100 CPU-hours of the grid, but no waves, and it needs the
+  reports made at a readout day to be shown equal to a shorter run's, as the money already is (`spend_as_of`).
+
+**Recommendation.** Run A with the grid now. Run B or C only if a ten-year answer for the automated lab's networks
+is worth about four and a half days of dispatches, and build D first if C is chosen.
+
+### 14.10 The plans, re-cut on the final tree (not dispatched)
+
+Every plan was made on the final twin tree **`87e6095`** (commit `d53f89f`, clean). The command is
+`python -m twin.bench6 plan GROUP --name NAME --speed 9V45=1 --speed 7763=2.1 --note ...`
+([`slices/`](../out/twin6/slices/README.md)). Their notes say how each estimate was made. They were first cut on the
+pilot's tree `a6abbc2` (`bea5b92`), then re-cut twice: on `6264e08` (`b3b0add`) after the description fix (14.8),
+which changed only the tree and the commit, and on `87e6095` after the experiment `nostock` was added (14.4), which
+added it to tier 2 and changed only the tree and the commit of the other seven. Tier 1b is now round 6c's five-year
+arms: Sterling
+asked for tier 1b re-cut, and round 6b's two-year plan it replaces would have run an engine he has since changed.
+
+| Plan | What | Runs | CPU-hours | Jobs | Waves on 9V45 (wall-clock) | On 7763 |
+|---|---|---|---|---|---|---|
+| `tier1b.json` | the grid's arms, five years | 96 | 1,463 | 8 | 9 (48 h) | 19 (101 h) |
+| `tier2.json` | `plans`, `hpc`, `pre60`, `nostock` | 576 | 1,197 | 20 | 3 (16 h) | 7 (33 h) |
+| `tier3.json` | `noused`, `crucibles_late` | 96 | 441 | 16 | 2 (9 h) | 4 (20 h) |
+| `tier4.json` | `atom`, `dec_none`, `dec_slow` | 288 | 926 | 18 | 3 (14 h) | 6 (30 h) |
+| `tier5.json` | `hpc256` | 96 | 340 | 9 | 2 (10 h) | 4 (22 h) |
+| `decade.json` | the decade's cheap arms (option A) | 48 | 102 | 12 | 1 (3 h) | 2 (6 h) |
+| `decade_pkgfn3.json` | the automated lab's pKGFN, ten years | 12 | 1,296 | 3 | 21 (113 h) | 44 (238 h) |
+| `decade_bofn3.json` | the automated lab's BOFN, ten years | 12 | 1,225 | 3 | 20 (107 h) | 42 (225 h) |
+
+**The checks the workflow runs on a plan, run here on `87e6095` for all eight:**
+
+* `check-tree` exits 0.
+* `jobs` lists every job.
+* `done-ids` gives 192 ids, all tier 1's `r6_...`, none of them a plan's.
+* `ids` for every job gives the plan's run ids, each once.
+
+Each plan's runs are also exactly `bench6`'s for its experiments: tier 1b `arms`; tier 2 `plans`, `hpc`, `pre60` and
+`nostock`; tier 3 `noused` and `crucibles_late`; tier 4 `atom`, `dec_none` and `dec_slow`; tier 5 `hpc256`; and the
+three decade plans together `decade`, `decade_pkgfn3` and `decade_bofn3`.
+
+The GP check and its resume check, which every job runs first, are in 14.8.
+
+**To run one** (Actions → *twin round 6 slices*, the workflow on `main`):
+
+1. Wave 1: branch `claude/twin-round6`, plan `out/twin6/slices/<plan>.json`, and `resume_run_id` empty (leave
+   `max_parallel` and `jobs` empty too). The rows go to `runs/<experiment>.slice-<plan>-<k>.jsonl`.
+2. Each next wave: the same branch and plan, with `resume_run_id` set to the previous wave's run id. Repeat until
+   `out/twin6/slices/<plan>/status.md` lists nothing.
+3. Then run `python -m twin.bench6 fold`.
+
+Plans can run side by side within the 20 jobs a wave can run at once. Tier 1b and the decade's cheap arms fill
+exactly 20. Nothing under `vertical-lab/twin/` may change before a plan's last wave, or that plan has to be re-cut.
+Two other costs grow with the horizon. Each row's event log is committed: tier 1's two-year logs are up to 1.5 MB
+each, xz-compressed. A checkpoint is uploaded with each wave: a network run's is 13 MB at day 300.
+
+### 14.11 Left for later
+
+* **Dispatching any plan**, and Sterling's choice of the decade cut (14.9).
+* **`like6` and `tables6` for round 6c's rows.** They read tier 1's rows (`arms_pre`), and switch only once round
+  6b's twelve two-year arms (`r6b_...`, reorder and lean) have 12 seeds each, which will now never happen. Round 6c's
+  tier 1b is six five-year arms (`r6c_...`, generous stock only) whose rows carry readouts at two, three and five
+  years. Reading them, with each table at a stated readout, is the next piece of code; until then `like6.json` and
+  `tables6.md` stay tier 1's.
+* **Generous stock for argon, the atomizer's plates, the crucibles and the hBN nozzles** (14.7): a switch beside
+  `stock`, if Sterling wants these never waited for too.
+* **Option D** (14.9): a full row at each readout day, so the grid's seeds 0-11 come from the decade rows.
+* **The market:** the sites that blocked the search (14.2). There are also no data on duds by source; the P(dud)
+  table in 14.1 is assumed.

@@ -8,8 +8,8 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
-| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14): both labs x three policies x 16 seeds, five years, generous metal stock, every Dec 4 and round 6c switch on (96 runs, ids `r6c_...`), cut on twin tree `a6abbc2` (commit `e5f6951`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
-| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `a6abbc2` |
+| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14): both labs x three policies x 16 seeds, five years, generous metal stock, every Dec 4 and round 6c switch on (96 runs, ids `r6c_...`), cut on the final twin tree `87e6095` (commit `d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
+| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `87e6095`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal, which prices the generous stock (notes 14.4) |
 | `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A) |
 | `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each (about 20-21 waves each; notes 14.9, options B and C) |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
