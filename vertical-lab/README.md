@@ -203,7 +203,7 @@ other two render runs share.
 | `alloy_atomize.mp4` | ch. 2: the bonded shoes, the plate's landing stage | 9.0 s | 157-216, 3180-3254 | `e07d1f90e3a8` | in the checks |
 | `alloy_prep.mp4` | ch. 6: the stop at the press | 13.2 s | 1167-1364 | `a3fbb5f576eb` | in the checks |
 | `alloy_powder.mp4` | ch. 4: the cup into the XRF and the park | 14.8 s | 2608-2829 | `ef5982244f55` | in the checks |
-| `v4_checks.mp4` | the checks above, joined, a card before each | 135.9 s | - | `933d7360b9e1` | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) |
+| `v4_checks.mp4` | the seven checks above but upkeep's, joined, a card before each | 135.9 s | - | `933d7360b9e1` | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) |
 
 Stills, in [`out/r21v4_stills/`](out/r21v4_stills/): [`ch1_shuttle_in.jpg`](out/r21v4_stills/ch1_shuttle_in.jpg), [`ch1_dose.jpg`](out/r21v4_stills/ch1_dose.jpg), [`ch1_funnel_swap.jpg`](out/r21v4_stills/ch1_funnel_swap.jpg), [`ch1_funnel_stand.jpg`](out/r21v4_stills/ch1_funnel_stand.jpg), [`upkeep_shuttle.jpg`](out/r21v4_stills/upkeep_shuttle.jpg), [`upkeep_nest.jpg`](out/r21v4_stills/upkeep_nest.jpg), [`workflow_shuttle_in.jpg`](out/r21v4_stills/workflow_shuttle_in.jpg), [`workflow_dose.jpg`](out/r21v4_stills/workflow_dose.jpg), [`ch5_45_cut.jpg`](out/r21v4_stills/ch5_45_cut.jpg), [`ch5_45_pick.jpg`](out/r21v4_stills/ch5_45_pick.jpg), [`ch5_45_stand.jpg`](out/r21v4_stills/ch5_45_stand.jpg), [`ch5_45_done.jpg`](out/r21v4_stills/ch5_45_done.jpg), [`machining_route_lane.png`](out/r21v4_stills/machining_route_lane.png), [`machining_route_dock.png`](out/r21v4_stills/machining_route_dock.png), [`machining_route_window.png`](out/r21v4_stills/machining_route_window.png), [`machining_route_carrier.png`](out/r21v4_stills/machining_route_carrier.png), [`ch6_stop.jpg`](out/r21v4_stills/ch6_stop.jpg), [`ch4_xrf_park.jpg`](out/r21v4_stills/ch4_xrf_park.jpg), [`waste_powder_point.jpg`](out/r21v4_stills/waste_powder_point.jpg), [`ch2_bonding.jpg`](out/r21v4_stills/ch2_bonding.jpg), [`ch2_landing_stage.jpg`](out/r21v4_stills/ch2_landing_stage.jpg), [`neutral_atom_container.jpg`](out/r21v4_stills/neutral_atom_container.jpg), [`neutral_atom_vacuum.jpg`](out/r21v4_stills/neutral_atom_vacuum.jpg).
 
@@ -240,8 +240,9 @@ Every one of them, and every clip of round 19's eleven. [`render_r21.py`](render
   charger and the tray J end of the trip are not drawn; from the dock camera the south row's cable tray shows as a
   band at the top right.
 - **Chapter 1, frame 3820** (one frame, 3 mm): the open right fingertip touches the bore wand on its rest as the first
-  Cu cup's punch move starts. It is new this round and its cause is not established (the press and its tools didn't
-  change; the approach directions `aim()` picks may have, with the funnel stand on the tray). Worth a look before
+  Cu cup's punch move starts. It is new this round. It isn't the gripper's opening: opening it late in the move left
+  the frame as it was (re-audited, same 3,572 frames). So it is the arm's first motion off its back-out from the pin,
+  which the planner's check lets through ([`notes/alloy_charge.md`](notes/alloy_charge.md)). Worth fixing before
   chapter 1 is drawn.
 
 ### Running it (round 21, V4)
