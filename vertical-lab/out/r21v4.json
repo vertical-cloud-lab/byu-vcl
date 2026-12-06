@@ -131,6 +131,20 @@
    "code_commit": "01569f3",
    "kept": "2026-12-06T02:34:14Z",
    "youtube": "GeMdjoeXbp8"
+  },
+  "upkeep_clip.mp4": {
+   "path": "r21/v4/upkeep_clip.mp4",
+   "sha256": "3143a4b129002d2fcd0f9a9f40531c07a18fddd9d481e8d87fb5730c322bc93d",
+   "bytes": 1439983,
+   "frames": 214,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 14.27,
+   "code_commit": "8624202",
+   "kept": "2026-12-06T02:57:39Z"
   }
  }
 }

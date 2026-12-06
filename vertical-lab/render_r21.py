@@ -144,7 +144,7 @@ V4 = {
            "target's foot plate",
     "ch7": _PP,
     "upkeep": f"{_PP}; {_B}: the weight check re-staged for v12, the weight carried with the gripper tilted 20 deg "
-              "(0 arm frames of 1,513; 109 on v12 before); its captions still say v5's shield door",
+              "(0 arm frames of 1,513; 109 on v12 before); its captions for v12's shutter",
     "svc_baycam": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 358 (V4)",
     "basecams_vlm": "the vial set on v12's shuttle with the gripper tilted (reach.tilted), 0 arm frames of 289 (V4)",
     "waste": _PP + ", in its own shot of the powder point",

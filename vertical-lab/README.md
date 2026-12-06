@@ -101,7 +101,8 @@ render will draw. The one clip drawn whole is new: the machining cell's route.
   upkeep's weight check (the weight carried with the gripper tilted 20°, the wrist leaning away from the panel; it
   audited at 109 arm frames on v12 before), the bay-camera clip and the VLM half of the base cameras
   (`reach.tilted()`, the same tilt). The shuttle's Z stage is bored round its column, which removed 150 moving-part
-  frames of the fork against its carriage.
+  frames of the fork against its carriage. Upkeep's captions now describe v12 (our shutter over the notch in the
+  balance's -y door, not v5's draft shield), checked in a short render of its weight check.
 - **The cups' funnel, in chapter 1** ([`notes/alloy_charge.md`](notes/alloy_charge.md), round 21). One per powder (Si,
   AlSi10Mg, Ni, Cu), white, each with a band in its alloy family's colour (blue for the Al run's two, orange for the
   Cu run's), standing in a stand of ours on tray B. The funnel rides on the shuttle's upper tine, its tip 4 mm over
@@ -196,6 +197,7 @@ other two render runs share.
 | `machining_route.mp4` | the route, the whole clip (new) | 64.2 s | all 963 frames | `1e378329c251` | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) |
 | `alloy_charge.mp4` | ch. 1: the cup in under its funnel, the dose, the Si-to-AlSi10Mg funnel swap | 20.7 s | 368-562, 883-997 | `14ba9f9c419a` | in the checks |
 | `vlm_workflow.mp4` | the 9:22 clip: the vial into v12's balance, dosed | 12.7 s | 460-649 | `be23f0f53142` | in the checks |
+| `upkeep_clip.mp4` | upkeep: the check weight onto v12's shuttle, the gripper tilted, and into the balance; its captions for v12 | 14.3 s | 317-530 | `3143a4b12900` | not uploaded (drawn after the checks were joined) |
 | `alloy_workflow_45.mp4` | ch. 5: the 45° bars cut and lifted onto their stand | 33.6 s | frames 2658-3161 | `c9115224ef32` | in the checks |
 | `waste_clip.mp4` | the waste clip at the powder point: our fittings in the neutral | 11.0 s | 946-1110 | `c9b541948744` | in the checks |
 | `alloy_atomize.mp4` | ch. 2: the bonded shoes, the plate's landing stage | 9.0 s | 157-216, 3180-3254 | `e07d1f90e3a8` | in the checks |
@@ -203,7 +205,7 @@ other two render runs share.
 | `alloy_powder.mp4` | ch. 4: the cup into the XRF and the park | 14.8 s | 2608-2829 | `ef5982244f55` | in the checks |
 | `v4_checks.mp4` | the checks above, joined, a card before each | 135.9 s | - | `933d7360b9e1` | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) |
 
-Stills, in [`out/r21v4_stills/`](out/r21v4_stills/): [`ch1_shuttle_in.jpg`](out/r21v4_stills/ch1_shuttle_in.jpg), [`ch1_dose.jpg`](out/r21v4_stills/ch1_dose.jpg), [`ch1_funnel_swap.jpg`](out/r21v4_stills/ch1_funnel_swap.jpg), [`ch1_funnel_stand.jpg`](out/r21v4_stills/ch1_funnel_stand.jpg), [`workflow_shuttle_in.jpg`](out/r21v4_stills/workflow_shuttle_in.jpg), [`workflow_dose.jpg`](out/r21v4_stills/workflow_dose.jpg), [`ch5_45_cut.jpg`](out/r21v4_stills/ch5_45_cut.jpg), [`ch5_45_pick.jpg`](out/r21v4_stills/ch5_45_pick.jpg), [`ch5_45_stand.jpg`](out/r21v4_stills/ch5_45_stand.jpg), [`ch5_45_done.jpg`](out/r21v4_stills/ch5_45_done.jpg), [`machining_route_lane.png`](out/r21v4_stills/machining_route_lane.png), [`machining_route_dock.png`](out/r21v4_stills/machining_route_dock.png), [`machining_route_window.png`](out/r21v4_stills/machining_route_window.png), [`machining_route_carrier.png`](out/r21v4_stills/machining_route_carrier.png), [`ch6_stop.jpg`](out/r21v4_stills/ch6_stop.jpg), [`ch4_xrf_park.jpg`](out/r21v4_stills/ch4_xrf_park.jpg), [`waste_powder_point.jpg`](out/r21v4_stills/waste_powder_point.jpg), [`ch2_bonding.jpg`](out/r21v4_stills/ch2_bonding.jpg), [`ch2_landing_stage.jpg`](out/r21v4_stills/ch2_landing_stage.jpg), [`neutral_atom_container.jpg`](out/r21v4_stills/neutral_atom_container.jpg), [`neutral_atom_vacuum.jpg`](out/r21v4_stills/neutral_atom_vacuum.jpg).
+Stills, in [`out/r21v4_stills/`](out/r21v4_stills/): [`ch1_shuttle_in.jpg`](out/r21v4_stills/ch1_shuttle_in.jpg), [`ch1_dose.jpg`](out/r21v4_stills/ch1_dose.jpg), [`ch1_funnel_swap.jpg`](out/r21v4_stills/ch1_funnel_swap.jpg), [`ch1_funnel_stand.jpg`](out/r21v4_stills/ch1_funnel_stand.jpg), [`upkeep_shuttle.jpg`](out/r21v4_stills/upkeep_shuttle.jpg), [`upkeep_nest.jpg`](out/r21v4_stills/upkeep_nest.jpg), [`workflow_shuttle_in.jpg`](out/r21v4_stills/workflow_shuttle_in.jpg), [`workflow_dose.jpg`](out/r21v4_stills/workflow_dose.jpg), [`ch5_45_cut.jpg`](out/r21v4_stills/ch5_45_cut.jpg), [`ch5_45_pick.jpg`](out/r21v4_stills/ch5_45_pick.jpg), [`ch5_45_stand.jpg`](out/r21v4_stills/ch5_45_stand.jpg), [`ch5_45_done.jpg`](out/r21v4_stills/ch5_45_done.jpg), [`machining_route_lane.png`](out/r21v4_stills/machining_route_lane.png), [`machining_route_dock.png`](out/r21v4_stills/machining_route_dock.png), [`machining_route_window.png`](out/r21v4_stills/machining_route_window.png), [`machining_route_carrier.png`](out/r21v4_stills/machining_route_carrier.png), [`ch6_stop.jpg`](out/r21v4_stills/ch6_stop.jpg), [`ch4_xrf_park.jpg`](out/r21v4_stills/ch4_xrf_park.jpg), [`waste_powder_point.jpg`](out/r21v4_stills/waste_powder_point.jpg), [`ch2_bonding.jpg`](out/r21v4_stills/ch2_bonding.jpg), [`ch2_landing_stage.jpg`](out/r21v4_stills/ch2_landing_stage.jpg), [`neutral_atom_container.jpg`](out/r21v4_stills/neutral_atom_container.jpg), [`neutral_atom_vacuum.jpg`](out/r21v4_stills/neutral_atom_vacuum.jpg).
 
 ### Whole-lab jobs whose picture V4 changes
 
@@ -241,8 +243,6 @@ Every one of them, and every clip of round 19's eleven. [`render_r21.py`](render
   Cu cup's punch move starts. It is new this round and its cause is not established (the press and its tools didn't
   change; the approach directions `aim()` picks may have, with the funnel stand on the tray). Worth a look before
   chapter 1 is drawn.
-- **Upkeep's captions** still describe v5 ("our shield's door", the carriage parking "right over the dose post"), and
-  its doser view's new camera has not been rendered.
 
 ### Running it (round 21, V4)
 

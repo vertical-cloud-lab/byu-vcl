@@ -240,6 +240,16 @@ Audit (`ARM_AUDIT=1 ARM_AUDIT_TAG=r21v4 VIZ3D_FPS=15 xvfb-run -a python3 audit_b
 
 Clean again. The moving parts' report is `upkeep_clip_r21v4_movers.json`: the movers check writes its file without the tag, so it was copied there and the committed one put back.
 
-Not changed: the captions still describe v5 at the station ("Our shield's door opens"; the carriage "parks right over
-the dose post otherwise"). On v12 the shuttle comes in through our shutter over the notch in the balance's -y door, and
-the electronics carriage parks 361 mm up.
+The captions said v5 at the station ("Our shield's door opens"; the carriage "parks right over the dose post
+otherwise"). On v12 the shuttle comes in through our shutter over the notch in the balance's -y door, and the
+electronics carriage parks 361 mm up, so they now say "Our shutter over the notch in the balance's -y door slides
+open, the shuttle carries the weight in through the -y port" and "The shutter shut, the reading settles". The
+carriage still docks first, as drawn, but the caption no longer gives v5's reason. The label on v5's draft shield is gone:
+from the new camera, straight through the port, the shutter is at the bottom edge of the frame, under the caption.
+Only text changed, so the audit above stands.
+
+**Check render** (`VIZ3D_ONLY='The arm takes the weight by its body|The arm parks and the doser docks its carriage'`,
+1280 x 720, 15 fps): `out/r21v4/upkeep_clip.mp4`, the clip's frames 317-530, 14.3 s, kept in
+`byu-vcl/vertical-lab-renders` as `r21/v4/upkeep_clip.mp4` (sha256 `3143a4b12900...`; `out/r21v4/upkeep_clip.json`). The arm
+stands the weight on the shuttle's fork with the gripper tilted, then the view through the port: the shuttle sets
+it in the nest. Stills: `out/r21v4_stills/upkeep_shuttle.jpg`, `upkeep_nest.jpg`.

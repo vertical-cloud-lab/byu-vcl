@@ -750,18 +750,18 @@ def movie():
         step(0.4, rb.grip_to(0.0))
         rb.release(car.fork_group)
         lin(wdown(p_hand + (0, 0, 120), spin=180.0), 0.7)
-        say("2/3 A check between jobs", "The arm parks and the doser docks its carriage, which parks right over the dose "
-                                       "post otherwise (no module tilts: the weight is short enough). Our shield's door "
-                                       "opens, the shuttle sets the weight in the post's nest and backs out; the door "
-                                       "shuts. The HR-202i has no internal mass (A&D's HR-i manual: calibrate 'using a "
-                                       "weight that you have'), so this weight is its check, and once a month its "
+        say("2/3 A check between jobs", "The arm parks and the doser docks its carriage under the module at the station "
+                                       "(none tilts: the weight is short enough). Our shutter over the notch in the "
+                                       "balance's -y door slides open, the shuttle carries the weight in through the "
+                                       "-y port, sets it in the post's nest and backs out; the shutter shuts. The "
+                                       "HR-202i has no internal mass (A&D's HR-i manual: calibrate 'using a weight "
+                                       "that you have'), so this weight is its check, and once a month its "
                                        "calibration.")
         status(L, Arm="parked", Doser="carriage docked; shuttle in", **{"HR-202i": "0.0000 g  tared (the post)"})
         step(1.2, RB.both(rb.joint_to(PARK), car.to(ext=C.DOCK_EXT, magnet_on=True)), cam=cam_close)
         step(0.5, car.to(shield_door=1.0))
         step(1.8, car.to(shuttle=0.0),
-             labels=[("our draft shield, its door open", tuple(rig_w(pan + (-30, -60, 40))), (0.24, 0.24)),
-                     ("the dose post's nest, on the pan", tuple(rig_w(pan + (0, 0, -80))), (0.70, 0.66))])
+             labels=[("the dose post's nest, on the pan", tuple(rig_w(pan + (0, 0, -80))), (0.70, 0.66))])
         step(0.5, car.to(fork=A.SET_U), hold=0.0)
         car.reparent("w_weight", rig)
         step(0.3, car.to(fork=1.0))
@@ -772,9 +772,10 @@ def movie():
         def settle(v):
             r = WEIGHT["g"] * min(1.0, v * 1.15) + (TODAY_MG / 1000.0 if v > 0.85 else 0.0)
             sc.clock = ("HR-202i, 220 g x 0.1 mg", f"{r:9.4f} g" + ("  stable" if v > 0.85 else ""))
-        say("2/3 A check between jobs", "The door shut, the reading settles: 100.0001 g against the weight's certificate. "
-                                       "The shuttle lifts it off and back ten times (USP <41>'s repeatability; one is "
-                                       "shown), and the mean goes on the control chart against the lab's limits.")
+        say("2/3 A check between jobs", "The shutter shut, the reading settles: 100.0001 g against the weight's "
+                                       "certificate. The shuttle lifts it off and back ten times (USP <41>'s "
+                                       "repeatability; one is shown), and the mean goes on the control chart against "
+                                       "the lab's limits.")
         status(L, Doser="the check weight on the pan", **{"HR-202i": "settling"})
         # the reading's view: along cam_close's line of sight to the weight (clear of the doser's frame), 55 % closer,
         # the weight a third of the way across, so the control chart (the right 46 %) leaves it in view
