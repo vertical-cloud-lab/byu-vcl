@@ -16,6 +16,9 @@ Files:
 - [`machining_cell.py`](../machining_cell.py): the cell's 3-D model and the clip →
   [`out/mp4/machining_cell.mp4`](../out/mp4/machining_cell.mp4), [`out/machining_cell.gif`](../out/machining_cell.gif),
   [`out/machining_lab.png`](../out/machining_lab.png).
+- [`mcell_route.py`](../mcell_route.py) (round 21): the cell's MiR250 driving its route on the lab's floor, in and
+  out with the cassette → `out/r21v4/machining_route.mp4` (git-ignored) and
+  [`out/collisions/machining_route.json`](../out/collisions/machining_route.json).
 
 ## In short
 
@@ -45,8 +48,117 @@ Files:
   (round 14), costs $11-32 from catalogues, and 99.7 % bar about $1 ([`machining_material.md`](machining_material.md)).
 - **The clip:** one cup is made, cleaned, dried, weighed, measured and racked, in **0 frames in collision**: 0 of
   1727 under `ARM_AUDIT=1` at 12 fps, and 0 of 2169 in the 15 fps render's own audit (arm and movers both).
+- **The route, driven (round 21):** a MiR250 + UR10e comes in by round 16's way, backs onto the dock, takes the
+  cassette through the front window and drives out towards tray J, in **0 of 911 frames in collision** (arm, moving
+  parts and MiR250 bodies). Parked as the other clips park it, its arm would have clipped the cell's AirGradient.
 
 ![The cell in the lab (round 16): south of the south row, its front to the row's back, where its MiR250 docks](../out/machining_lab.png)
+
+## Round 21 (V4, #518): the MiR250 drives the route and takes the cassette
+
+The integration plan on PR #318 asked for "the machining cell's route driven by the MiR, not only swept in plan".
+Round 19 swept the route in plan ([`mcell_route_check.py`](../mcell_route_check.py)), but no clip drove it
+([lab_r16.md](lab_r16.md), "Not checked"). [`mcell_route.py`](../mcell_route.py) is a new clip, `machining_route`,
+that drives it.
+
+**Why a clip of its own, on the lab's floor.** `machining_cell.py`'s clip ends with the MiR250's arm taking the
+cassette, but it stands on a patch of floor of its own, with no south row, corridor or lane. The route has to be seen
+against those:
+- the lane between the Instron 68FM-100 and the EOS M 400-4's strip;
+- the corridor behind the row;
+- the turn about at the pivot spot;
+- the target post at the dock.
+
+They exist only in the lab's scene. So the clip is built on `setup_lab.build`, with the cell drawn in place by
+`machining_cell.lab_parts`. `machining_cell.py` gains one switch, `LAB_CASSETTE`. The new clip turns it off so that it
+can draw a cassette its arm can take. The cell's own clip is unchanged.
+
+**What it shows** (64 s, 963 frames at 15 fps):
+1. **In.** Unit 0, the MiR250 + UR10e on charger 0 (the nearest), comes west along the aisle's south lane (y -4900)
+   from x -4600. It starts there rather than on its charger, to keep the clip short. It then:
+   - turns down the lane (x -7977);
+   - runs east along the corridor (y -8081) to the dock's pivot spot (x -5460, `out/tray_plan.json`);
+   - turns about and backs 2525 mm onto the dock (-2935, -8081, heading 180). It stops 80 mm off the fence, with the
+     target post beyond its back end.
+2. **The cassette.** The cell's arm is parked and its light curtain muted. The unit's arm reaches through the front
+   window, over the north bench. It takes the lidded cassette by the lid's knob, lifts it 80 mm off its riser and sets
+   it in a carrier on the cabinet top.
+3. **Out**, at twice speed: forwards along the corridor, up the lane and east along the aisle towards tray J.
+
+**Driving it showed two things.**
+- **The parked arm overhangs the side that passes the cell's AirGradient.** Parked as the chapters park it
+  (`animate.PARK_DEG`), the wrist and gripper stand 23-28 mm outside the MiR250's side (unit y 313-318 against the
+  body's 290), 1.16-1.49 m up.
+  - Backing onto the dock, that side faces the fence. The cell's AirGradient (`point_of_use_batch.py`) hangs on the
+    fence at x -3600, 1200-1331 mm up, its face at y -8390, 19 mm off the body.
+  - By the arm's extents, the gripper would cut up to 9 mm into it.
+  - So the unit drives with the arm's base joint turned 25° (`TRAVEL`). Its arm side then stays 59 mm inside the body
+    (unit y 231 at most), 78 mm clear of the AirGradient. The elbow, on the side away from the fence, is 206 mm out
+    (170 parked).
+
+  Any unit docking here needs the same pose, or the AirGradient moved.
+- **The carrier's place had to be searched.** The carrier is ours: a printed tray with a 3 mm floor and 15 mm walls,
+  4 mm clear round the cassette's 344 x 88 mm lid. It stands on the cabinet top's free end, beside the arm's plate.
+  - The first pass, with the carrier at a fixed place, had **31 arm frames** (624-654) on the way to it. The held
+    cassette was in the upper arm throughout, and for three frames the upper arm and forearm were in the cell's body.
+  - Now its place is searched before the first frame (`find_place`), with the unit at the dock. It takes the first of
+    18 places (x 304, 285 and 265; y 0 and ±60; turned either way) where:
+    - the arm at `TRAVEL` clears the cassette standing in it;
+    - some IK branch sets the held cassette in it and lifts 110 mm out without a flip.
+  - All six at x 304 were refused, with the held cassette in the upper arm at the seat.
+  - **It is at unit (285, 0), the cassette turned 90°.** The arm gets there by a planned joint move, the cassette held
+    (`robot.joint_to` checks what the gripper holds), then comes straight down.
+
+**Audits**, 15 fps (`ARM_AUDIT=1 audit_mir.py mcell_route.py`;
+[`out/collisions/machining_route.json`](../out/collisions/machining_route.json) and
+[`machining_route_mir.json`](../out/collisions/machining_route_mir.json)):
+
+| What | Frames in collision |
+| --- | --- |
+| The arm, its gripper and the held cassette (round 11's strict rules) | 0 of 911 |
+| Moving parts (new contacts deeper than 1.5 mm; 711 frames with something moving) | 0 of 911 |
+| MiR250 bodies (`warehouse.MirCheck`; units 0, 1 and 3) | 0 of 911 |
+| The render's own audit (`VIZ3D_AUDIT=1`: the arm and moving parts) | 0 of 911 |
+
+The collision world is everything under 3.2 m within 2 m of the route (sampled every 0.5 m) or of the cell's front, as
+in `waste_clip.py`. The Shuttles' bays are more than 3 m east of the route's east end, so the bay cameras weren't
+measured.
+
+**Against round 19's plan sweep** (`out/collisions/mcell_route_props.json`): the sweep's nearest was the dock's target
+post, at 8 mm, from a turn on the spot at the dock. The drive doesn't turn there. It turns about at the pivot spot,
+2525 mm short, and backs straight in, so its back end stops 100 mm short of the post's plan box (x -2535 against
+-2435). Both say the route is clear. The drive adds the arm, its pose for the drive and the hand-off at the window.
+
+**Ours, or assumed:**
+- the lid latches onto the rack, so the arm can lift the whole cassette by the knob;
+- the lid keeps the cups and plugs in when the joint move tilts the cassette, by up to 11° (the clip prints it);
+- the carrier and its place;
+- the light curtain muted, and the cell's arm parked, for the hand-off;
+- the speeds: 1.2 m/s with 0.3 m/s² ramps (`props.ramp_secs`, as `waste_clip.py`), and turns at 60°/s;
+- the arm's pose for the drive (`TRAVEL`).
+
+**Not drawn:** the unit leaving its charger, and tray J's end of the trip.
+
+```
+ARM_AUDIT=1 xvfb-run -a python3 audit_mir.py mcell_route.py   # arm, movers and MiR250 bodies; nothing drawn
+PREVIEW=1 xvfb-run -a python3 mcell_route.py                  # the last frame of each sub-step -> /tmp/preview_*.png
+VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=15 \
+    xvfb-run -a python3 mcell_route.py                        # -> out/r21v4/machining_route.mp4
+```
+
+**Render** (2026-12-06, 1280 x 720 at 15 fps): 963 frames, 64.2 s, MP4 19.6 MB, in `out/r21v4/` (git-ignored). It took
+8.3 min in one of the runner's two slots, 87 s of it before the first frame. The first render's camera went through
+the south row's cable tray (`setup_lab.utilities`: z 3200-3300 at y -6838) on its way down to the window and back up,
+because the window camera's eye is just under it. The clip now cuts to that camera and back. The stills below are
+frames 240, 522, 592 and 736.
+
+![Down the lane between the Instron 68FM-100 and the EOS M 400-4, the arm turned in for the drive](../out/r21v4_stills/machining_route_lane.png)
+
+![Backed onto the dock beside the cell's fence; the cassette on its riser behind the front window](../out/r21v4_stills/machining_route_dock.png)
+
+![Through the front window, the unit's arm takes the lidded cassette by its knob; the cell's arm parked](../out/r21v4_stills/machining_route_window.png)
+
+![The cassette in its carrier on the cabinet top, the arm turned in for the drive out](../out/r21v4_stills/machining_route_carrier.png)
 
 ## Round 14 (PR #373's review, 2026-11-22): simulated, the lathe measured, the metal priced
 
@@ -624,7 +736,7 @@ default):
 **Not drawn:**
 - the plug's own trip, which is the cup's;
 - the other three cups' moves;
-- the MiR taking the rack;
+- the MiR taking the rack (round 21 draws it on the lab's floor, in `mcell_route.py`);
 - people loading bars.
 
 ## Open questions
