@@ -33,12 +33,25 @@ export LPBF_WORK
 U="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal"
 B="$U/box"
 LOOK="$U/look.json"
-echo "job $SLURM_JOB_ID on $(hostname)"
+echo "job $SLURM_JOB_ID on $(hostname) from $(date -u +%T) UTC, partition $SLURM_JOB_PARTITION, QOS $SLURM_JOB_QOS"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-if ! ls /usr/share/vulkan/icd.d/*nvidia* /etc/vulkan/icd.d/*nvidia* >/dev/null 2>&1; then
+ICD="$(ls /usr/share/vulkan/icd.d/nvidia_icd*.json /etc/vulkan/icd.d/nvidia_icd*.json 2>/dev/null | head -1 || true)"
+if [ -z "$ICD" ]; then
     echo "no NVIDIA Vulkan ICD on $(hostname): Unreal can't render here (see the smoke test's graphics.json)"
     exit 1
 fi
+# Only NVIDIA's Vulkan driver: the nodes also have Mesa's llvmpipe (a CPU renderer), which vulkaninfo lists beside
+# the L40S and which Unreal could otherwise fall back to without saying so.
+export VK_ICD_FILENAMES="$ICD" VK_DRIVER_FILES="$ICD"
+# No display: the login session's DISPLAY (if any) means nothing on a compute node, and -RenderOffscreen needs none.
+# XDG_RUNTIME_DIR comes from the login session too, and /run/user/<uid> may not exist on the compute node (the smoke
+# test's Blender couldn't make its PulseAudio folder there).
+unset DISPLAY WAYLAND_DISPLAY
+if [ ! -d "${XDG_RUNTIME_DIR:-/nonexistent}" ] || [ ! -w "$XDG_RUNTIME_DIR" ]; then
+    export XDG_RUNTIME_DIR="${TMPDIR:-/tmp}/xdg-$SLURM_JOB_ID"
+    mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+fi
+vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" | sed 's/^ */vulkan: /' | head -6 || true
 command -v ffmpeg >/dev/null || module load ffmpeg 2>/dev/null || echo "no ffmpeg: encode.sh will fail"
 bash "$B/engine.sh"                     # which engine is in use; points the project at it
 
@@ -61,3 +74,4 @@ while busy; do
 done
 bash "$B/status.sh" 8 || true
 ls -la "$LPBF_WORK/lpbf/out" 2>/dev/null || true
+echo "job $SLURM_JOB_ID done at $(date -u +%T) UTC"
