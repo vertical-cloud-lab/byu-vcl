@@ -852,13 +852,22 @@ Name the handle in words only: never write it with its at-sign in a comment, com
 - Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
   session. Do not try to log in yourself, and do not ask for the password or a code.
 - On ORC this repo is a partial clone in `~/byu-vcl` (`git -C ~/byu-vcl fetch -q origin` to update it), and the work
-  lives in `~/vcl_hpc`. Drive it with `bash ~/byu-vcl/hpc/byu_rc/orc.sh {setup|smoke|submit|status} ...` over SSH; see
-  [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md). `submit` is safe to repeat and is how preempted, timed-out or failed
-  tasks go back in.
-- Bring results back from the runner: `bash hpc/byu_rc/orc.sh fetch smoke|twin <plan>` in this checkout packs them on
-  ORC (home paths scrubbed), copies them with `scp`, and for the twin folds the rows in with
+  lives in `~/vcl_hpc`. Drive it with `bash ~/byu-vcl/hpc/byu_rc/orc.sh {setup|handoff|unpack|smoke|submit|status}
+  ...` over SSH; see [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md). `submit` is safe to repeat and is how preempted,
+  timed-out or failed tasks go back in.
+- Bring results back from the runner: `bash hpc/byu_rc/orc.sh fetch smoke|twin <plan>|lpbf <scene>` in this checkout
+  packs them on ORC (home paths scrubbed), copies them with `scp`, and for the twin folds the rows in with
   `vertical-lab/ci/twin_slices.py fold`, as `twin-slices.yml`'s last job does. For a single file,
   `scp orc:vcl_hpc/<path> <dest>`. Commit them on the thread's branch.
+- To run a branch's scripts while `~/byu-vcl` stays on `main`, give it a worktree:
+  `git -C ~/byu-vcl worktree add -q --detach ~/vcl_hpc/<name> <commit>` (fetch inside the worktree to move it, since
+  `FETCH_HEAD` is per worktree), and `ORC_REPO_PATH='~/vcl_hpc/<name>'` for `fetch`.
+- A secret a person has to hand to ORC (Epic's engine link for PR 488's Unreal renders) travels encrypted:
+  `orc.sh handoff key` on ORC, post the certificate, wait for a block from that person alone
+  (`hpc/byu_rc/handoff_watch.py`), open it on ORC with `orc.sh handoff open`, and use it from there
+  (`setup lpbf <ref> ~/vcl_hpc/handoff/ue.curl`, which downloads with `curl -K` and deletes it). ORC's login nodes
+  run in FIPS mode, so the block must be encrypted with RSA-OAEP; the default PKCS#1 v1.5 won't open. Never print
+  the decrypted file. [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md), section 3, has the commands.
 - The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
   tables) and leave out the ORC username and home directory paths: write `~/...`, and never print `~/.ssh/config`,
   which holds the username.

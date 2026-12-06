@@ -16,6 +16,8 @@ node's own python3), so the plan, status and pack steps need no environment.
                                                # mention stops it
     python3 twin_orc.py orc-status STATUS_MD PLAN  # the fold's status.md, told how to carry on from ORC
     python3 twin_orc.py smoke-summary DIR      # the smoke test's results as a Markdown table
+    python3 twin_orc.py lpbf-summary DIR       # an LPBF render's jobs, steps (beside the 12-01 RTX PRO 6000),
+                                               # video and frames, from what orc.sh pack lpbf brought back
 
 DIR is a plan's directory, ~/vcl_hpc/twin6/<plan>: the plan's file, ``commit``, ``jobs/job-<k>/`` (one git worktree
 a job, at ``commit``) and ``stage/rows-<plan>-<k>/`` (each job's rows, event logs, GP check and manifest, laid out as
@@ -167,6 +169,11 @@ def cmd_scrub(d: Path) -> int:
     homes = sorted({h for h in (home, os.path.realpath(home)) if h and h != "/"}, key=len, reverse=True)
     user = os.environ.get("USER") or getpass.getuser()
     word = re.compile(r"\b" + re.escape(user) + r"\b") if user else None
+    uid_word = re.compile(r"\b%d\b" % os.getuid())
+    # Unreal's login id is the node's machine id, a dash and the user id as eight hex digits; it prints it as
+    # loginid="..." and sends it to Epic as UserID=... (which the editor logs when the upload fails)
+    login_id = re.compile(r'(loginid="|UserID=)[^"&\s]+', re.I)
+    uid_hex = re.compile(r"(?<![0-9a-f])%08x(?![0-9a-f])" % os.getuid(), re.I)
 
     def mentions(text: str) -> bool:
         return any(h in text for h in homes) or bool(word and word.search(text))
@@ -200,11 +207,14 @@ def cmd_scrub(d: Path) -> int:
         if word:
             new = word.sub("<user>", new)
         new = re.sub(r"/run/user/\d+", "/run/user/<uid>", new)   # e.g. Blender's "Failed to create secure directory"
+        new = uid_hex.sub("<uid>", login_id.sub(r"\1<loginid>", new))
+        if p.suffix not in (".json", ".jsonl", ".tsv", ".csv"):  # logs: the numeric user id anywhere (Unreal's)
+            new = uid_word.sub("<uid>", new)
         if new != text:
             p.write_text(new, encoding="utf-8")
             changed += 1
-    print(f"scrub: {changed} text files had home paths or the username replaced; {checked} rows and event logs "
-          f"checked, {len(bad)} with a mention")
+    print(f"scrub: {changed} text files had home paths, the username or the user id replaced; {checked} rows and "
+          f"event logs checked, {len(bad)} with a mention")
     if bad:
         print("these rows or event logs mention the home directory or the username, so nothing is packed: "
               + ", ".join(bad[:10]))
@@ -226,34 +236,93 @@ def cmd_orc_status(md: Path, plan_rel: str):
     md.write_text(text)
 
 
+def utc(x: str, fmt: str = "%Y-%m-%d %H:%M:%S") -> str:
+    return datetime.fromtimestamp(int(x), timezone.utc).strftime(fmt) if str(x).isdigit() else x or "?"
+
+
+def took(secs) -> str:
+    m, sec = divmod(max(0, int(secs)), 60)
+    h, m = divmod(m, 60)
+    return f"{h} h {m} min" if h else f"{m} min {sec} s" if m else f"{sec} s"
+
+
+def print_jobs(s: Path):
+    """orc.sh's sacct files: JobID|JobName|Partition|QOS|State|ExitCode|Submit|Start|End|Elapsed|NodeList, epoch s,
+    and for lpbf also |Eligible: a job held by a dependency waits from when it became eligible, not from submission"""
+    if not s.exists():
+        return
+    jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") in (10, 11)]
+    if not jobs:
+        return
+    print("**Jobs** (Slurm accounting as last read, by `orc.sh pack` or `status`; times UTC):\n")
+    print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes, *rest in jobs:
+        st = state if code in ("", "0:0") else f"{state} ({code})"
+        elig = rest[0] if rest and rest[0].isdigit() else sub
+        wait = took(int(start) - int(elig)) if elig.isdigit() and start.isdigit() else "not started"
+        if elig != sub and elig.isdigit() and sub.isdigit() and int(elig) > int(sub) + 60:
+            wait += f", after {took(int(elig) - int(sub))} held for a dependency"
+        print(f"| {job} | {name} | {part} | {qos} | {nodes} | {st} | {utc(sub)} | {wait} | {elapsed} |")
+    print()
+
+
+# PR 488's measurements on a rented RTX PRO 6000, 2026-12-01 (lpbf-videos/unreal/README.md, "Measured")
+RTX_PRO_6000 = {
+    "build": "75 to 140 s a build (video 2, then 745 objects: 126 s), after about 6 min for the first editor start "
+             "(the engine's shaders)",
+    "rebuild": "as build",
+    "render": "about 50 s to start, then 0.14 to 0.2 s a frame alone: video 2's 3,551 frames in about 9 to 13 min",
+    "encode": "3 to 4 min for video 2's 3,551 frames, beside another render",
+}
+
+
+def cmd_lpbf_summary(d: Path):
+    d = Path(d)
+    scene = (d / "scene.txt").read_text().strip() if (d / "scene.txt").exists() else "?"
+    print(f"## LPBF render on ORC, {d.resolve().name}: `{scene}`\n")
+    print_jobs(d / "sacct.txt")
+    t = d / "timing.tsv"                    # chain.sh: step, scene, start, end (epoch s), exit code
+    rows = [line.split("\t") for line in t.read_text().splitlines() if line.count("\t") == 4] if t.exists() else []
+    if rows:
+        print("**Steps** (`chain.sh`'s `timing.tsv`; the 2026-12-01 RTX PRO 6000 beside it):\n")
+        print("| Step | Scene | Start (UTC) | Took | Exit | 12-01, RTX PRO 6000 |")
+        print("|---|---|---|---|---|---|")
+        fj = load(d / "frames.json") if (d / "frames.json").exists() else {}
+        for step, name, a, b, code in rows:
+            span = took(int(b) - int(a)) if a.isdigit() and b.isdigit() else "?"
+            if step == "render" and fj.get("count", 0) > 1 and a.isdigit():
+                per = (fj["last"] - fj["first"]) / (fj["count"] - 1)
+                span += (f": {took(fj['first'] - int(a))} to the first frame, then {fj['count']} frames in "
+                         f"{took(fj['last'] - fj['first'])}, {per:.3f} s a frame")
+            print(f"| {step} | {name} | {utc(a, '%H:%M:%S')} | {span} | {code} | {RTX_PRO_6000.get(step, '')} |")
+        print()
+    frames = sorted((d / "frames").glob("frame_*.png")) if (d / "frames").exists() else []
+    v = d / "video.txt"
+    if v.exists():
+        kv = dict(line.split(": ", 1) if ": " in line else line.split("=", 1) for line in v.read_text().splitlines()
+                  if ": " in line or "=" in line)
+        size = f"{int(kv['bytes']) / 1e6:.1f} MB" if kv.get("bytes", "").isdigit() else "?"
+        dur = f"{float(kv['duration']):.1f} s" if kv.get("duration", "").replace(".", "", 1).isdigit() else "?"
+        print(f"**Video** (left on ORC): `{kv.get('path', '?')}`, {kv.get('codec_name', '?')} "
+              f"{kv.get('width', '?')}x{kv.get('height', '?')} at {kv.get('r_frame_rate', '?')} fps, "
+              f"{kv.get('nb_frames', '?')} frames, {dur}, {size}.\n")
+    if frames:
+        print(f"**Frames:** {len(frames)} evenly spaced, " + ", ".join(f"`{p.name}`" for p in frames) + ".\n")
+    r = d / "build_result.json"
+    if r.exists():
+        res = load(r)
+        flat = {k: v for k, v in res.items() if isinstance(v, (str, int, float, bool)) and len(str(v)) < 120}
+        print("**Build result:** " + ", ".join(f"{k} = {v}" for k, v in flat.items()) + "\n")
+
+
 def cmd_smoke_summary(d: Path):
     d = Path(d)
     if not d.exists():
         print("no smoke test yet")
         return
     print(f"## Smoke test {d.resolve().name}\n")
-    s = d / "sacct.txt"                     # orc.sh's smoke_sacct: JobID|JobName|Partition|QOS|State|ExitCode|
-    if s.exists():                          # Submit|Start|End|Elapsed|NodeList, times as epoch seconds
-        def utc(x: str) -> str:
-            return (datetime.fromtimestamp(int(x), timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-                    if x.isdigit() else x or "?")
-
-        def wait(sub: str, start: str) -> str:
-            if not (sub.isdigit() and start.isdigit()):
-                return "not started"
-            m, sec = divmod(max(0, int(start) - int(sub)), 60)
-            return f"{m} min {sec} s" if m else f"{sec} s"
-
-        jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") == 10]
-        if jobs:
-            print("**Jobs** (Slurm accounting as last read, by `orc.sh pack` or `status`; times UTC):\n")
-            print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
-            print("|---|---|---|---|---|---|---|---|---|")
-            for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes in jobs:
-                st = state if code in ("", "0:0") else f"{state} ({code})"
-                print(f"| {job} | {name} | {part} | {qos} | {nodes} | {st} | {utc(sub)} | {wait(sub, start)} | "
-                      f"{elapsed} |")
-            print()
+    print_jobs(d / "sacct.txt")
     cpu = sorted(d.glob("cpu_task_*.json"))
     print(f"**CPU array:** {len(cpu)} of 4 tasks reported.\n")
     if cpu:
@@ -325,6 +394,8 @@ def main(argv) -> int:
         cmd_orc_status(Path(a[0]), a[1])
     elif c == "smoke-summary":
         cmd_smoke_summary(Path(a[0]))
+    elif c == "lpbf-summary":
+        cmd_lpbf_summary(Path(a[0]))
     else:
         raise SystemExit(__doc__)
     return 0

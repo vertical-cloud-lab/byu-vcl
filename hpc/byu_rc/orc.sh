@@ -4,21 +4,31 @@
 # and it also works by hand or from a login-node crontab. Shaped after matsci-opt-benchmarks'
 # scripts/crabnet_hyperparameter/byu_rc/orc.sh (its claude/byu-rc-rerun branch). See README.md next to it.
 #
-#   bash orc.sh setup smoke|twin [BRANCH]|lpbf REF URL   environments and downloads, on a login node (compute
+#   bash orc.sh setup smoke|twin [BRANCH]                environments and downloads, on a login node (compute
 #                                                        nodes have no internet)
+#   bash orc.sh setup lpbf REF [CURL_CONFIG]             PR 488's lpbf-videos/unreal at REF and its eleven bundles;
+#                                                        with CURL_CONFIG (a mode-600 curl config holding Epic's
+#                                                        link, never the link itself), the engine download and the
+#                                                        CPU job that unpacks it
+#   bash orc.sh handoff key | open BLOCK                 the engine link's encrypted handoff: a one-time key pair
+#                                                        (prints the certificate to post), then the posted CMS block
+#                                                        (a file, or - for stdin) decrypted to ~/vcl_hpc/handoff/ue.curl
+#   bash orc.sh unpack lpbf                              the CPU job that unzips the engine (setup lpbf submits it)
 #   bash orc.sh smoke                                    a CPU job array of 4 tasks and one GPU job (nvidia-smi,
 #                                                        a PyTorch CUDA check, a headless Blender render)
 #   bash orc.sh submit twin PLAN [BRANCH]                a round 6 plan's jobs with runs left, as one job array
 #                                                        (PLAN relative to vertical-lab/, e.g.
 #                                                        out/twin6/slices/tier1b.json; BRANCH claude/twin-round6)
-#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal (a draft)
-#   bash orc.sh status [smoke | twin PLAN]               queue, GPU types, node features, quota; then the smoke
-#                                                        results, or what each of a plan's jobs has left
-#   bash orc.sh pack smoke | twin PLAN                   what fetch brings back, as one tarball, home paths and
+#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal
+#   bash orc.sh status [smoke | twin PLAN | lpbf]        queue, GPU types, node features, quota; then the smoke
+#                                                        results, what each of a plan's jobs has left, or where the
+#                                                        engine and the renders stand
+#   bash orc.sh pack smoke | twin PLAN | lpbf [SCENE]    what fetch brings back, as one tarball, home paths and
 #                                                        the username scrubbed (fetch calls it)
-#   bash orc.sh fetch smoke | twin PLAN                  ON THE RUNNER, in this repo's checkout: pack over the open
+#   bash orc.sh fetch smoke | twin PLAN | lpbf [SCENE]   ON THE RUNNER, in this repo's checkout: pack over the open
 #                                                        connection, copy, unpack; for the twin, fold the rows in
-#                                                        with vertical-lab/ci/twin_slices.py fold
+#                                                        with vertical-lab/ci/twin_slices.py fold; for lpbf, the
+#                                                        timings, the jobs and 6 frames of the scene (no video)
 #
 # submit is safe to repeat and is how preempted tasks get rerun: a task that was cancelled rather than requeued,
 # hit its time limit or failed still has runs to do and is no longer queued, so it goes back in. Settings come
@@ -43,12 +53,22 @@ GPUS="${GPUS:-l40s:1}"
 # GPU jobs pass it. Set EXCLUDE= to use them anyway.
 EXCLUDE="${EXCLUDE-cs-1-2,dw-1-5,dw-2-4}"
 ORC_REPO_PATH="${ORC_REPO_PATH:-~/byu-vcl}"   # fetch: where the clone is on ORC, as the remote shell sees it
+# PR 488's eleven cooked scenes, public on Hugging Face (the URLs in lpbf-videos/README.md)
+LPBF_BUNDLES_URL="${LPBF_BUNDLES_URL:-https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal}"
+export FFMPEG_MODULE="${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}"   # the one of ORC's two ffmpeg builds with libx264
+LPBF_SCENES="${LPBF_SCENES:-video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
+             video2_install video3_robots video4a_powder video4b_print}"
 
 die() { echo "$*" >&2; exit 1; }
 
-# Home paths and the username out of anything shown in a public thread.
+# Home paths, the username and the numeric user id out of anything shown in a public thread.
 scrub() {
-    if [ -n "${USER:-}" ]; then sed -e "s#$HOME#~#g" -e "s#\b$USER\b#<user>#g"; else sed -e "s#$HOME#~#g"; fi
+    local uid; uid="$(id -u)"
+    if [ -n "${USER:-}" ]; then
+        sed -e "s#$HOME#~#g" -e "s#\b$USER\b#<user>#g" -e "s#\b$uid\b#<uid>#g"
+    else
+        sed -e "s#$HOME#~#g" -e "s#\b$uid\b#<uid>#g"
+    fi
 }
 
 activate() {  # a conda environment; only the jobs and setup need one, so status works before setup
@@ -143,22 +163,144 @@ setup_twin() {  # the pinned environment of twin-slices.yml: Python 3.14.4, torc
     rm -f "$req"
 }
 
-setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF, the engine from URL, the bundles
-    local ref="$1" url="$2"
-    [ "${#ref}" -eq 40 ] || die "usage: orc.sh setup lpbf FULL_COMMIT_HASH ENGINE_URL (a full hash, as box/setup.sh needs)"
+# Every lpbf step sets LPBF_WORK first: without it, PR 488's box/common.sh falls back to $HOME and puts its
+# lpbf/ and ue/ folders there (on 2026-12-06 the bundles landed in ~/lpbf/bundles, where the render can't see them).
+lpbf_env() {
     export LPBF_WORK="${LPBF_WORK:-$WORK/lpbf_work}"
+    BOX="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box"
+    ZIP="$LPBF_WORK/ue/engine.zip"
+    UE_EDITOR="$LPBF_WORK/ue/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd"
+}
+
+lpbf_job() {  # KIND JOBID: remembered for status and pack
     mkdir -p "$LPBF_WORK"
+    echo "$2 $1 $(date -u +%Y%m%dT%H%M%SZ)" >> "$LPBF_WORK/jobs.txt"
+}
+
+setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF, the bundles, the engine from CONF
+    local ref="$1" conf="$2" s urls=()
+    [ "${#ref}" -eq 40 ] || die "usage: orc.sh setup lpbf FULL_COMMIT_HASH [CURL_CONFIG] (a full hash, as box/setup.sh needs)"
+    case "$conf" in *://*) die "pass Epic's link in a curl config file (one line: url = \"...\", mode 600), never as an argument, where the process list and the shell's history would keep it" ;; esac
+    lpbf_env
+    mkdir -p "$LPBF_WORK" "$WORK/logs"
     curl -fsSL "https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/$ref/lpbf-videos/unreal/box/setup.sh" \
-        | bash -s -- "$ref"
-    local box="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box"
-    if [ -n "$url" ]; then  # Epic's pre-signed download link: type it here yourself, never post it in a thread
-        mkdir -p "$LPBF_WORK/ue"
-        curl -fL --retry 3 -o "$LPBF_WORK/ue/engine.zip" "$url"
-        echo "unpack it in a CPU job (72 GB, about 300,000 files; a login-node process gets an hour of CPU):"
-        echo "  sbatch --time=02:00:00 --mem=8G --cpus-per-task=2 --wrap 'LPBF_WORK=$LPBF_WORK bash $box/engine.sh $LPBF_WORK/ue/engine.zip'" | scrub
+        | bash -s -- "$ref" | scrub
+    for s in $LPBF_SCENES; do urls+=("$LPBF_BUNDLES_URL/$s.tar.zst"); done
+    bash "$BOX/fetch.sh" "${urls[@]}" | scrub          # about 1.1 GB; a bundle already there is kept
+    # the unversioned "module load ffmpeg" is 7.0.1-pzg5pll, which has no libx264; the render job loads this one too
+    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+        echo "ffmpeg: $FFMPEG_MODULE, with libx264"
+    else
+        echo "no ffmpeg with libx264 in $FFMPEG_MODULE: encode.sh will fail; set FFMPEG_MODULE"
     fi
-    command -v ffmpeg >/dev/null || module load ffmpeg 2>/dev/null || echo "no ffmpeg: encode.sh needs one on the PATH"
-    echo "bundles: bash $box/fetch.sh <the eleven URLs in lpbf-videos/README.md>" | scrub
+    if [ -n "$conf" ]; then
+        download_lpbf "$conf"
+        unpack_lpbf
+    elif [ ! -x "$UE_EDITOR" ]; then
+        echo "no engine yet: hand the link over (README, section 3) and run setup lpbf $ref ~/vcl_hpc/handoff/ue.curl"
+    fi
+}
+
+# CONF holds Epic's pre-signed link as a curl config (url = "..."), so the link never reaches a command line, the
+# process list or a log. It is deleted as soon as the download has started (with the handoff's key and block, when
+# it came from there); if the download never starts, the key stays, so the same block can be opened again.
+download_lpbf() {
+    local conf="$1" pid rc=0
+    [ -f "$conf" ] || die "no curl config $conf"
+    case "$(stat -c %a "$conf")" in 600 | 400) ;; *) die "$conf can be read by others: chmod 600 it first" ;; esac
+    lpbf_env
+    mkdir -p "$LPBF_WORK/ue"
+    if [ -s "$ZIP" ] && unzip -Z1 "$ZIP" > /dev/null 2>&1; then
+        echo "engine.zip is already here and whole ($(du -h "$ZIP" | cut -f1)); delete it to download again"
+        rm -f "$conf"
+        return 0
+    fi
+    rm -f "$ZIP"
+    echo "engine download from $(date -u +%H:%M:%S) UTC, to ${ZIP/#"$HOME"/\~}"
+    # -C - so curl's own retries carry on where they broke off
+    curl -fL -sS --retry 5 --retry-delay 10 --retry-all-errors -C - -K "$conf" -o "$ZIP" &
+    pid=$!
+    for _ in $(seq 1 60); do
+        sleep 2
+        [ -s "$ZIP" ] && break
+        kill -0 "$pid" 2>/dev/null || break
+    done
+    if [ -s "$ZIP" ]; then
+        rm -f "$conf"
+        case "$conf" in "$WORK/handoff/"*) rm -f "$WORK/handoff/key.pem" "$WORK/handoff/block.pem" ;; esac
+        echo "download started; the curl config is deleted$(case "$conf" in "$WORK/handoff/"*) echo ", and the handoff's key and block" ;; esac)"
+    fi
+    wait "$pid" || rc=$?
+    if [ "$rc" -ne 0 ] || [ ! -s "$ZIP" ]; then
+        rm -f "$conf"
+        case "$conf" in "$WORK/handoff/"*) rm -f "$WORK/handoff/block.pem" ;; esac
+        die "the engine download failed (curl exit $rc); a link lasts under an hour, so a new one may be needed"
+    fi
+    echo "engine download done at $(date -u +%H:%M:%S) UTC: $(du -h "$ZIP" | cut -f1), $(unzip -Z1 "$ZIP" | wc -l) files listed"
+}
+
+# Unzipping is a CPU job (72 GB, about 300,000 files, 16 minutes on one thread on 12-01; a login-node process may
+# use an hour of CPU). The unzip runs in the job itself: box/engine.sh ZIP detaches it, and Slurm ends a job's
+# processes when its script ends, which would have killed the unzip the moment the job began.
+unpack_lpbf() {
+    lpbf_env
+    [ -s "$ZIP" ] || die "no ${ZIP/#"$HOME"/\~}: setup lpbf REF CURL_CONFIG first"
+    [ -d "$BOX" ] || die "no lpbf-videos/unreal yet: setup lpbf REF first"
+    mkdir -p "$WORK/logs"
+    cd "$WORK"
+    local job
+    job="$(sbatch --parsable --job-name=lpbf-unpack --time="${TIME:-02:00:00}" --mem=8G --cpus-per-task=2 \
+        --output=logs/%x_%j.out --export="ALL,LPBF_WORK=$LPBF_WORK" --wrap "set -e
+mkdir -p '$LPBF_WORK/ue/UnrealEngine' && cd '$LPBF_WORK/ue/UnrealEngine'
+echo \"unzip from \$(date -u +%T) UTC on \$(hostname -s)\"
+unzip -q -o '$ZIP'
+echo \"unzip done at \$(date -u +%T) UTC: \$(du -sh . | cut -f1)\"
+bash '$BOX/engine.sh'")"
+    lpbf_job unpack "$job"
+    echo "unpack job $job (logs/lpbf-unpack_$job.out); then: bash orc.sh submit lpbf [SCENE ...]"
+}
+
+# The engine link's handoff, for a session that must never see the link: the session posts the certificate, the
+# person posts the link encrypted to it (openssl cms -encrypt) in the thread, and only ORC can open it. ORC's login
+# nodes run in FIPS mode, whose OpenSSL refuses RSA PKCS#1 v1.5 key transport, the default of openssl cms -encrypt
+# everywhere else ("rsa_decrypt: illegal or unsupported padding mode", or just "bad decrypt"): encrypt with OAEP.
+handoff() {
+    local h="$WORK/handoff"
+    case "${1:-}" in
+    key)
+        mkdir -p "$h" && chmod 700 "$h"
+        rm -f "$h/key.pem" "$h/cert.pem" "$h/ue.curl" "$h/block.pem"
+        (umask 077 && openssl req -x509 -newkey rsa:3072 -nodes -days 1 -subj /CN=ue-link \
+            -keyout "$h/key.pem" -out "$h/cert.pem" 2> /dev/null)
+        openssl x509 -in "$h/cert.pem" -noout -fingerprint -sha256 -enddate
+        cat "$h/cert.pem"
+        echo "encrypt to it with OAEP (FIPS refuses the default padding):"
+        echo "  openssl cms -encrypt -aes256 -in ue.curl -outform PEM -out ue.cms -recip cert.pem -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256"
+        ;;
+    open)
+        local block="${2:?usage: orc.sh handoff open BLOCK_FILE (or - for stdin)}"
+        [ -f "$h/key.pem" ] || die "no handoff key: orc.sh handoff key first"
+        # the block lives in handoff/ from here on, and goes with the key once the download has started
+        if [ "$block" = - ]; then
+            (umask 077 && cat > "$h/block.pem")
+        elif [ "$block" != "$h/block.pem" ]; then
+            (umask 077 && cp "$block" "$h/block.pem") && rm -f "$block"
+        fi
+        (umask 077 && openssl cms -decrypt -inform PEM -inkey "$h/key.pem" -recip "$h/cert.pem" -in "$h/block.pem" \
+            -out "$h/ue.curl" 2> /dev/null) ||
+            { rm -f "$h/ue.curl"; die "the block would not decrypt with this key (encrypted with OAEP? FIPS refuses PKCS#1 v1.5)"; }
+        chmod 600 "$h/ue.curl"
+        sed -i 's/\r$//' "$h/ue.curl"   # CMS's text mode turns LF into CRLF
+        if [ "$(grep -cE '^[[:space:]]*url[[:space:]]*=[[:space:]]*"https://[^"]+"[[:space:]]*$' "$h/ue.curl")" = 1 ] &&
+            [ "$(grep -cv '^[[:space:]]*$' "$h/ue.curl")" = 1 ]; then
+            echo "opened: ${h/#"$HOME"/\~}/ue.curl holds one https link (not shown); next: setup lpbf REF ${h/#"$HOME"/\~}/ue.curl"
+        else
+            rm -f "$h/ue.curl"
+            die "the block opened, but it is not a one-line curl config (url = \"https://...\"); nothing kept"
+        fi
+        ;;
+    *) die "usage: orc.sh handoff key | open BLOCK_FILE" ;;
+    esac
 }
 
 # ------------------------------------------------------------------------------------------------- smoke
@@ -253,13 +395,39 @@ twin_dir() {  # PLAN (relative to vertical-lab/, or the file name) -> its direct
 
 # ------------------------------------------------------------------------------------------------- lpbf
 submit_lpbf() {  # the scenes, in PR 488's two lanes unless named
-    export LPBF_WORK="${LPBF_WORK:-$WORK/lpbf_work}"
-    [ -d "$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box" ] || die "no lpbf-videos/unreal yet: bash orc.sh setup lpbf REF URL"
+    local job dep="" last
+    lpbf_env
+    [ -d "$BOX" ] || die "no lpbf-videos/unreal yet: bash orc.sh setup lpbf REF"
+    # an unpack still queued or running: start after it
+    last="$(awk '$2 == "unpack" {j = $1} END {print j}' "$LPBF_WORK/jobs.txt" 2> /dev/null)"
+    if [ -n "$last" ] && squeue -h -j "$last" 2> /dev/null | grep -q .; then dep="afterok:$last"; fi
+    [ -n "$dep" ] || [ -x "$UE_EDITOR" ] || die "no engine in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine yet: README, section 3"
     TIME="${TIME:-04:00:00}" QOS="${QOS-}"   # none: m13l admits only gpu, gstandby and standby; ORC picks gpu
     mkdir -p "$WORK/logs"
     cd "$WORK"
-    sbatch --job-name=lpbf-render --time="$TIME" --gpus="$GPUS" ${QOS:+--qos="$QOS"} ${EXCLUDE:+--exclude="$EXCLUDE"} \
-        --export="ALL,LPBF_WORK=$LPBF_WORK" "$HERE/lpbf_render.sbatch" "$@"
+    job="$(sbatch --parsable --job-name=lpbf-render --time="$TIME" --gpus="$GPUS" ${QOS:+--qos="$QOS"} \
+        ${EXCLUDE:+--exclude="$EXCLUDE"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} ${CPUS:+--cpus-per-task="$CPUS"} \
+        ${MEM:+--mem="$MEM"} ${dep:+--dependency="$dep"} --export="ALL,LPBF_WORK=$LPBF_WORK" \
+        "$HERE/lpbf_render.sbatch" "$@")"
+    lpbf_job render "$job"
+    echo "render job $job: ${*:-both lanes}; $GPUS, TIME=$TIME${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT}${dep:+, after unpack job $last}"
+    echo "log: ~/vcl_hpc/logs/lpbf-render_$job.out; bash orc.sh status lpbf"
+}
+
+status_lpbf() {
+    lpbf_env
+    local ids
+    if [ -s "$LPBF_WORK/jobs.txt" ]; then
+        ids="$(awk '{print $1}' "$LPBF_WORK/jobs.txt" | paste -sd, -)"
+        echo "lpbf jobs:"
+        sacct -X -j "$ids" --format=JobID,JobName%12,Partition,QOS,State,Elapsed,NodeList%12 2> /dev/null | sed 's/^/  /'
+    fi
+    if [ -e "$ZIP" ]; then
+        echo "engine.zip: $(du -h "$ZIP" | cut -f1)$(pgrep -u "$(id -u)" -f "curl .*-o $ZIP" > /dev/null && echo ', downloading')"
+    fi
+    if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked ($(du -sh "$LPBF_WORK/ue/UnrealEngine" 2> /dev/null | cut -f1))"; fi
+    [ -d "$BOX" ] && bash "$BOX/status.sh" 4 2>&1 | scrub
+    echo "space: $(du -sh "$LPBF_WORK" 2> /dev/null | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}"
 }
 
 # ------------------------------------------------------------------------------------------------- status
@@ -277,6 +445,7 @@ status() {
         python3 "$HERE/twin_orc.py" smoke-summary "$WORK/smoke/latest" | scrub
         ;;
     twin) python3 "$HERE/twin_orc.py" status "$(twin_dir "$3")" | scrub ;;
+    lpbf) status_lpbf ;;
     esac
 }
 
@@ -300,13 +469,79 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
         mkdir -p "$tmp/rows"
         cp -r "$(twin_dir "$3")/stage/." "$tmp/rows/"
         ;;
-    *) die "usage: orc.sh pack smoke | twin PLAN" ;;
+    lpbf) pack_lpbf "$tmp/lpbf" "${3:-video2_install}" "$stamp" ;;
+    *) die "usage: orc.sh pack smoke | twin PLAN | lpbf [SCENE]" ;;
     esac
     python3 "$HERE/twin_orc.py" scrub "$tmp" >&2
     out="$WORK/fetch/$WHAT-$stamp.tar.gz"
     tar -czf "$out" -C "$tmp" .
-    rm -rf "$tmp"
+    rm -rf "$tmp" 2> /dev/null || true   # NFS can refuse at first ("Directory not empty"); it is only clean-up
     echo "${out#"$HOME"/}"
+}
+
+# DIR SCENE STAMP: one scene's render brought back without its video: the jobs' accounting and logs, chain.sh's
+# timing.tsv, the build's result, the head, notes and tail of each Unreal log (the whole logs run to megabytes),
+# 6 evenly spaced frames, and the video's size and length (it stays on ORC)
+pack_lpbf() {
+    local d="$1" scene="$2" root id ids f
+    lpbf_env
+    root="$LPBF_WORK/lpbf"
+    [ -d "$root" ] || die "no ${root/#"$HOME"/\~}: setup lpbf first"
+    mkdir -p "$d/logs" "$d/frames"
+    echo "$scene" > "$d/scene.txt"
+    echo "$3" > "$d/stamp.txt"
+    if [ -s "$LPBF_WORK/jobs.txt" ]; then
+        cp "$LPBF_WORK/jobs.txt" "$d/jobs.txt"
+        ids="$(awk '{print $1}' "$LPBF_WORK/jobs.txt" | paste -sd, -)"
+        # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
+        SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
+            --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
+            > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
+        for id in $(awk '{print $1}' "$LPBF_WORK/jobs.txt"); do
+            cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
+        done
+    fi
+    cp "$root/out/timing.tsv" "$root/out/status.txt" "$d/" 2> /dev/null || true
+    cp "$root/bundles/$scene/build_result.json" "$d/" 2> /dev/null || true
+    for f in "$root/logs/chain.log" "$root/logs/build_$scene.log"; do
+        [ -f "$f" ] && cp "$f" "$d/logs/"
+    done
+    for f in "$root/logs/ue_build_$scene.log" "$root/logs/ue_render_$scene.log"; do
+        [ -f "$f" ] || continue
+        id="$(basename "$f" .log)"
+        head -n 400 "$f" | cut -c1-400 > "$d/logs/$id.head.txt"
+        grep -anE "Error|Fatal|Warning: .*(RHI|Vulkan|GPU|Lumen|Ray)|LogVulkanRHI|LogRHI|RayTracing|LogMovieRenderPipeline: (Display|Warning|Error)" "$f" \
+            | grep -v "LogMovieRenderPipeline: Display: .*Frame:" | tail -n 300 | cut -c1-400 > "$d/logs/$id.notes.txt" || true
+        tail -n 300 "$f" | cut -c1-400 > "$d/logs/$id.tail.txt"
+        echo "$(wc -l < "$f") lines, $(du -h "$f" | cut -f1)" > "$d/logs/$id.size.txt"
+    done
+    python3 - "$root/frames/$scene" "$d/frames" << 'PY'
+import os, re, shutil, sys
+src, dst = sys.argv[1:3]
+fr = {}
+for r, _, fs in os.walk(src):
+    for f in fs:
+        m = re.search(r"(\d+)\.png$", f)
+        if m:
+            fr[int(m.group(1))] = os.path.join(r, f)
+ks = sorted(fr)
+if ks:
+    pick = sorted({ks[round(i * (len(ks) - 1) / 5)] for i in range(6)})
+    for k in pick:
+        shutil.copy(fr[k], os.path.join(dst, "frame_%05d.png" % k))
+    print("frames: %d rendered, kept %s" % (len(ks), pick), file=sys.stderr)
+    # when the first and the last frame were written: the render's own pace, without the editor's start-up
+    t = sorted(os.path.getmtime(p) for p in fr.values())
+    with open(os.path.join(os.path.dirname(dst), "frames.json"), "w") as fh:
+        fh.write('{"count": %d, "first": %.1f, "last": %.1f}\n' % (len(t), t[0], t[-1]))
+PY
+    f="$root/out/$scene.mp4"
+    if [ -f "$f" ]; then
+        module load "$FFMPEG_MODULE" 2> /dev/null || true
+        { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+              -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$d/video.txt"
+    fi
 }
 
 # pack's answer, the tarball's path, out of what ORC's login shell prints around it. The shell prints a banner
@@ -315,17 +550,25 @@ packed_path() {
     sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -oE '[A-Za-z0-9._/~-]*fetch/[A-Za-z0-9._-]+\.tar\.gz' || true; } | tail -n1
 }
 
+# pack ARGS on ORC over the connection, printing the tarball's path. Its messages come back on stderr with home paths
+# scrubbed: on 2026-12-06 a failed clean-up there printed the home directory, username included, in full.
+orc_pack() {
+    ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack $*\"" 2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) |
+        packed_path
+}
+
 fetch() {  # on the runner
     local top remote tmp name plan="$3"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     top="$(git -C "$HERE" rev-parse --show-toplevel)"
     case "$WHAT" in
-    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | packed_path)" ;;
+    smoke) remote="$(orc_pack smoke)" || die "pack failed on ORC" ;;
     twin)
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
-        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | packed_path)"
+        remote="$(orc_pack twin "$plan")" || die "pack failed on ORC"
         ;;
-    *) die "usage: orc.sh fetch smoke | twin PLAN" ;;
+    lpbf) remote="$(orc_pack lpbf "${plan:-video2_install}")" || die "pack failed on ORC" ;;
+    *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE]" ;;
     esac
     case "$remote" in vcl_hpc/fetch/*.tar.gz | */fetch/*.tar.gz) ;; *) die "pack failed on ORC" ;; esac
     tmp="$(mktemp -d)"
@@ -351,6 +594,16 @@ fetch() {  # on the runner
         python3 "$HERE/twin_orc.py" orc-status "$top/vertical-lab/out/twin6/slices/$name/status.md" "$plan"
         echo "then, in vertical-lab: git add -f out/twin6/runs/*.slice-$name-*.jsonl out/twin6/slices/$name out/twin6/events"
         ;;
+    lpbf)
+        local own dest; own="$(cat "$tmp/x/lpbf/stamp.txt" 2>/dev/null || true)"
+        [[ $own =~ ^[0-9]{8}T[0-9]{6}Z$ ]] && stamp="$own"
+        dest="$top/hpc/byu_rc/results/lpbf/$stamp"
+        mkdir -p "$dest"
+        cp -r "$tmp/x/lpbf/." "$dest/"
+        python3 "$HERE/twin_orc.py" lpbf-summary "$dest" > "$dest/summary.md"
+        cat "$dest/summary.md"
+        echo "in hpc/byu_rc/results/lpbf/$stamp: review, then commit"
+        ;;
     esac
     rm -rf "$tmp"
 }
@@ -362,7 +615,14 @@ setup)
     smoke | "") setup_smoke ;;
     twin) setup_twin "${3:-}" ;;
     lpbf) setup_lpbf "${3:-}" "${4:-}" ;;
-    *) die "usage: bash orc.sh setup smoke|twin [BRANCH]|lpbf REF URL" ;;
+    *) die "usage: bash orc.sh setup smoke|twin [BRANCH]|lpbf REF [CURL_CONFIG]" ;;
+    esac
+    ;;
+handoff) handoff "${2:-}" "${3:-}" ;;
+unpack)
+    case "$WHAT" in
+    lpbf) unpack_lpbf ;;
+    *) die "usage: bash orc.sh unpack lpbf" ;;
     esac
     ;;
 smoke) smoke ;;
@@ -377,7 +637,7 @@ status) status "$@" ;;
 pack) pack "$@" ;;
 fetch) fetch "$@" ;;
 *)
-    echo "usage: bash orc.sh {setup|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
+    echo "usage: bash orc.sh {setup|handoff|unpack|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
     exit 2
     ;;
 esac
