@@ -1432,6 +1432,18 @@
     "privacy": "unlisted",
     "hf": "r21/v2/icpms.mp4"
    }
+  ],
+  "../r21/scaleup.mp4": [
+   {
+    "id": "HE3rKBqXDlU",
+    "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
+    "bytes": 19188852,
+    "commit": "61e2779",
+    "uploaded": "2026-12-06T00:01:15Z",
+    "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/scaleup.mp4"
+   }
   ]
  },
  "status_read_at": "2026-12-05T18:06:53Z",
