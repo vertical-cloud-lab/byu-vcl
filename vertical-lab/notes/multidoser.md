@@ -32,8 +32,10 @@ seat for the electronics carriage (EC). So v12 is the current geometry. It impor
 - **the frame**: rungs on its -y side (lower z 76-96, upper 204-224 mm, at y -190..-170) and a front panel with a
   doorway.
 
-**Ours round v12 (`carousel.STATION = "r21"`)**, all in PR #377's neutral for our parts (`carousel.OURS`, 0.13 0.13
-0.14, near-black; `OURS_DARK` 0.20 0.20 0.22 for rails and slides; was the PETG teal), measured on v12's own meshes.
+**Ours round v12 (`carousel.STATION = "r21"`)**, all in the lab's one neutral for "ours" (PR #377;
+[`colour_coding.md`](colour_coding.md), "Done in round 21"): `carousel.OURS` is `colour_coding.OURS_RGB` (0.30 0.31
+0.33, dark grey) for the parts and `OURS_DARK` its `OURS_DK_RGB` (0.12 0.12 0.13, black) for the rails and slides, as
+`charge.PRINT` and the powder point's fittings (was the PETG teal), measured on v12's own meshes.
 v12 leaves the beaker to a hand; a robot needs more:
 - **v12's beaker and pillar come out.** On the pan stands round 14's **dose post** (a printed foot, a 16 mm carbon-fibre
   tube, a nest with a 4 mm ring round the vessel's foot and two grooves for the tines), its seat at 195 mm for a cup

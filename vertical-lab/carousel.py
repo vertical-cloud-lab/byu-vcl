@@ -54,6 +54,8 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
+import colour_coding as CC
+
 HERE = Path(__file__).resolve().parent
 MD = HERE / "multidoser"
 V12 = MD / "chain-carousel-v12"
@@ -79,12 +81,15 @@ BUDGET = {"auger": 4000, "auger_cap": 1500, "chain_outer": 240, "chain_inner": 2
 GLASSY = {"bal11_glass", "bal11_door_left", "bal11_door_right", "bal11_lid", "panel_side_hatch", "panel_side",
           "panel_front_door11", "panel_back", "panel_top", "hatch_front", "hatch_side"}
 GLASS_ALPHA = {"bal11": 0.30, "panel": 0.10, "hatch": 0.10}
-SAME_PART = {"door_spring", "door_spring_open"}   # one instance, drawn free or compressed by the outlet door's state
-# Round 21 (#518): our parts on the rig in PR #377's neutral for "ours" (colour_coding.NEUTRAL, "black or bare steel",
-# #111111), near-black so the alloy families' blue and orange are the only colours on them; was the lab's PETG teal
-# (charge.PRINT, which stays the colour of the lab's other printed parts)
-OURS = (0.13, 0.13, 0.14)
-OURS_DARK = (0.20, 0.20, 0.22)   # our rails and slides, a shade lighter so they read apart from what rides them
+# one instance each, its key swapped by the state: the outlet door's spring (free or compressed by the door) and, in
+# v12, each carriage's plate-latch spring (free, drawn back by the station's cam, or by hand)
+SAME_PART = ({"door_spring", "door_spring_open"}, {"latch_spring", "latch_spring_cam", "latch_spring_hand"})
+# Round 21 (#518): our parts on the rig in the lab's one neutral for "ours" (PR #377; notes/colour_coding.md, "Done in
+# round 21 (V4, #518)"), as charge.PRINT and the powder point's fittings: colour_coding.OURS_RGB, dark grey, for the
+# parts, and OURS_DK_RGB, black, for our rails and slides, so the alloy families' blue and orange are the only colours
+# on them; was the lab's PETG teal
+OURS = CC.OURS_RGB
+OURS_DARK = CC.OURS_DK_RGB
 OURS_GLASS = (0.82, 0.86, 0.90)
 
 
@@ -293,18 +298,19 @@ def _ring(x, y, z1) -> pv.PolyData:
     return r.translate((x, y, z1), inplace=False)
 
 
-def funnel_stand(n: int = 4, pitch: float = 40.0) -> tuple[pv.PolyData, list[np.ndarray]]:
-    """Ours: a printed stand on tray B for the n funnels, in a row along x: each stands in a tube by its flange, so a
-    gripper pointing down takes it by its band, its pads (at the band's 17 mm radius) clear of the tubes (10 mm).
-    -> (mesh, the funnels' stem-tip points), stand frame (z from the tray)."""
+def funnel_stand(n: int = 4, pitch: float = 64.0) -> tuple[pv.PolyData, list[np.ndarray]]:
+    """Ours: a printed stand on tray B for the n funnels, in a row along x: each stands in a tube by its flange, its
+    stem in the tube's bore (the tine's ring's: 0.75 mm round the stem). A level gripper coming from -y and closing
+    along x takes one by its band: the next funnels' bands are 46.7 mm from its axis, clear of the open pads (46 mm
+    apart). -> (mesh, the funnels' stem-tip points), stand frame (z from the tray)."""
     base = _box(-n * pitch / 2 - 6, n * pitch / 2 + 6, -18.0, 18.0, 0.0, 6.0)
     z1 = 6.0 + 22.0                                       # the tubes' top: the flanges rest here
     parts = [base]
     seats = []
     for i in range(n):
         x = -n * pitch / 2 + pitch * (i + 0.5)
-        tube = pv.Cylinder(center=(x, 0, (6.0 + z1) / 2), direction=(0, 0, 1), radius=RING["od"] / 2,
-                           height=z1 - 6.0, resolution=40).triangulate()
+        tube = pv.Disc(center=(0, 0, 0), inner=RING["id"] / 2, outer=RING["od"] / 2, c_res=40).extrude(
+            (0, 0, z1 - 6.0), capping=True).triangulate().translate((x, 0.0, 6.0), inplace=False)
         parts.append(tube)
         seats.append(np.array([x, 0.0, z1 - FUNNEL["stem_l"]]))
     m = pv.merge(parts)
@@ -627,8 +633,8 @@ class Carousel:
         self.state.update(self._names(kw))
         pl = self._pl()
         keys = [p.key for p in pl]
-        if keys != self.keys:            # the station module's outlet-door spring swaps for its compressed self
-            bad = [(x, y) for x, y in zip(keys, self.keys) if x != y and not {x, y} <= SAME_PART]
+        if keys != self.keys:            # a spring swaps for its compressed self (SAME_PART)
+            bad = [(x, y) for x, y in zip(keys, self.keys) if x != y and not any({x, y} <= fam for fam in SAME_PART)]
             assert len(keys) == len(self.keys) and not bad, f"the rig's instance list changed with its state: {bad[:3]}"
         Ms = [p.M if p.group != "elec" else self.board @ p.M for p in pl]
         last, self._last = self._last, Ms
