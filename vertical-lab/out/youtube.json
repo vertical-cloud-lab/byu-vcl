@@ -121,6 +121,25 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/alloy_characterize.mp4": [
+   {
+    "id": "PB2y5Ll9xZI",
+    "sha256": "d2a5e7960b7d019499b7bb7ad92e5abcd51f581d6315267237d910f1d5167194",
+    "bytes": 31599604,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:01:46Z",
+    "title": "Vertical cloud lab, alloy route 5/5: the trays at work, characterizing the build (3-D) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 247,
+    "file": "out/r21/alloy_characterize.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_characterize.mp4)",
+    "replaces": [
+     "dmuv60qyJic"
+    ]
+   }
+  ],
   "../r21/alloy_charge.mp4": [
    {
     "id": "X0AB901iPkg",
@@ -978,7 +997,8 @@
     "commit": "e38474b",
     "uploaded": "2026-11-04T20:46:53Z",
     "title": "Vertical cloud lab, alloy route 5/5: the trays at work, characterizing the build (3-D)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "PB2y5Ll9xZI"
    }
   ],
   "alloy_charge.mp4": [

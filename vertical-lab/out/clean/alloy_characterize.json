@@ -1117,5 +1117,18 @@
    "start_frame": 3595,
    "end_frame": 3699
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/alloy_characterize.mp4",
+  "sha256": "d2a5e7960b7d019499b7bb7ad92e5abcd51f581d6315267237d910f1d5167194",
+  "bytes": 31599604,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/alloy_characterize.mp4",
+   "revision": "d91fe20"
+  },
+  "youtube": "PB2y5Ll9xZI",
+  "round": 21,
+  "run": "M1"
+ }
 }
