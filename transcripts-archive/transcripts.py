@@ -21,6 +21,7 @@ Never prints a secret: findings record where and what kind, with the value alrea
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import gzip
 import hashlib
@@ -227,7 +228,23 @@ PATTERNS = [
         r"sk-(?:proj-)?[A-Za-z0-9_-]{40,}|[sr]k_live_[A-Za-z0-9]{20,}|A(?:KIA|SIA)[0-9A-Z]{16}|"
         r"xox[abprs]-[A-Za-z0-9-]{20,}|xapp-[A-Za-z0-9-]{20,}|hf_[A-Za-z0-9]{30,}|glpat-[A-Za-z0-9_-]{20,}|"
         r"AIza[0-9A-Za-z_-]{35}|ya29\.[0-9A-Za-z_-]{20,}|npm_[A-Za-z0-9]{36}|pypi-[A-Za-z0-9_-]{50,}|"
-        r"dop_v1_[a-f0-9]{64})")),
+        r"dop_v1_[a-f0-9]{64}|"
+        # Added 2026-12-06 from the Edison review (Meli et al. NDSS 2019; gitleaks rules):
+        r"(?:sk|pk|rk)_(?:test|live)_[0-9A-Za-z]{10,99}|SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}|"
+        r"SK[0-9a-fA-F]{32}|key-[0-9a-zA-Z]{32}|1//0[A-Za-z0-9_-]{30,}|"
+        r"glsa_[A-Za-z0-9_]{32,}|shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}|lin_api_[A-Za-z0-9]{40}|"
+        r"AccountKey=[A-Za-z0-9+/=]{40,}|"
+        # Google OAuth client secrets (the YouTube upload client) and Tailscale keys.
+        r"GOCSPX-[A-Za-z0-9_-]{20,}|tskey-[a-z]+-[A-Za-z0-9]+-[A-Za-z0-9]+|tskey-[A-Za-z0-9-]{20,})")),
+    # Webhook URLs carry their own secret.
+    ("webhook URL", re.compile(
+        r"https://(?:discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+|hooks\.slack\.com/(?:services|workflows|triggers)/"
+        r"[A-Za-z0-9/_-]+|[a-z0-9-]+\.webhook\.office\.com/[^\s\"'<>)\]]+|outlook\.office\.com/webhook/[^\s\"'<>)\]]+)")),
+    ("bot token", re.compile(r"(?<![\w:])\d{8,10}:AA[A-Za-z0-9_-]{30,40}\b")),
+    # Signed URLs grant access through their query string.
+    ("signed URL", re.compile(
+        r"https://[^\s\"'<>]*[?&](?:X-Amz-Signature|X-Goog-Signature|Signature|sig)=[^\s\"'<>&]+[^\s\"'<>]*")),
+    ("database URL", re.compile(r"(?i)\bjdbc:[a-z0-9]+://[^\s\"'<>]+[?;&](?:password|pwd)=[^\s\"'<>;&]+")),
     ("age secret key", re.compile(r"AGE-SECRET-KEY-1[0-9A-Z]{50,}")),
     ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
     ("bearer token", re.compile(r"(?i)(bearer )([A-Za-z0-9._~+/=-]{16,})")),
@@ -236,12 +253,26 @@ PATTERNS = [
         r"private[_-]?key|auth)[\"']?\s?[:=]\s?[\"']?)"
         r"(?!\*\*\*|<|\$|os\.environ|process\.env|\[REDACTED)"
         r"((?=[^\s\"',;)}\\]*\d)(?=[^\s\"',;)}\\]*[A-Za-z])[^\s\"',;)}\\]{8,})")),
-    ("share link", re.compile(r"https://[a-z0-9-]+\.sharepoint\.com/:[a-z]:/[^\s\"'<>)\]]+|https://1drv\.ms/[^\s\"'<>)\]]+")),
+    # Hex secrets: commit SHAs and digests are everywhere, so only next to a credential word.
+    ("credential (hex)", re.compile(
+        r"(?i)((?:secret|token|api[_-]?key|apikey|password|passwd|auth|access[_-]?key|private[_-]?key)"
+        r"[\w\"' ]{0,20}?[:=]\s*[\"']?)([0-9a-f]{32,128})\b")),
+    ("share link", re.compile(
+        r"https://[a-z0-9-]+\.sharepoint\.com/:[a-z]:/[^\s\"'<>)\]]+|https://1drv\.ms/[^\s\"'<>)\]]+|"
+        r"https://(?:docs|drive)\.google\.com/(?:document|spreadsheets|presentation|file|forms|drive/folders)/(?:u/\d/)?(?:d/)?"
+        r"[A-Za-z0-9_-]{20,}[^\s\"'<>)\]]*|https://drive\.google\.com/(?:open|uc)\?[^\s\"'<>)\]]*id=[A-Za-z0-9_-]{20,}[^\s\"'<>)\]]*|"
+        r"https://(?:chatgpt\.com|chat\.openai\.com)/share/[A-Za-z0-9-]{20,}|https://claude\.ai/share/[A-Za-z0-9-]{20,}|"
+        r"https://[a-z0-9-]+\.(?:app\.)?box\.com/s/[a-z0-9]{20,}|https://(?:www\.)?dropbox\.com/(?:s|scl/fi|scl/fo)/[^\s\"'<>)\]]+|"
+        r"https://forms\.(?:office|cloud\.microsoft)\.com?/[^\s\"'<>)\]]*")),
     ("tailnet name", re.compile(r"\b(?:[a-z0-9-]+\.)?tail[0-9a-f]{4,}\.ts\.net\b")),
     ("e-mail address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
     ("IP address", re.compile(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b")),
     ("phone number", re.compile(r"(?<![\w.-])(?:\+1[ .-]?)?(?:\([2-9]\d{2}\) ?|[2-9]\d{2}[-.])\d{3}[-.]\d{4}(?![\w.-])")),
+    # International numbers written with a leading +country code.
+    ("phone number", re.compile(r"(?<![\w+])\+(?:[2-9]\d{0,2})[ .-]?\(?\d{1,4}\)?(?:[ .-]?\d{2,4}){2,4}(?![\w.-])")),
 ]
+# Documentation placeholders and published test values (Edison review; Basak et al. 2023).
+PLACEHOLDERS = re.compile(r"(?i)(EXAMPLE|AKIAIOSFODNN7|wJalrXUtnFEMI|sk_(?:test|live)_1{6,}|x{8,}|0{16,}|<[^>]+>|your[_-]?(?:token|key|secret))")
 EMAIL_ALLOW = re.compile(r"(?i)(noreply@anthropic\.com|@users\.noreply\.github\.com|^git@github\.com|@example\.(com|org)"
                          r"|^noreply@github\.com|^actions@github\.com|^\d+\+[\w-]+\[bot\]@)")
 IP_ALLOW = re.compile(r"^(0\.0\.0\.0|127\.0\.0\.1|255\.255\.255\.\d+|1\.1\.1\.1|8\.8\.8\.8|\d\.\d\.\d+\.\d+)$")
@@ -277,6 +308,8 @@ def redact_text(s: str, counts: dict) -> str:
                 return v
             if kind == "IP address" and IP_ALLOW.match(v):
                 return v
+            if kind in ("token", "credential assignment", "credential (hex)") and PLACEHOLDERS.search(m.group(m.re.groups or 0)):
+                return v
             counts[kind] = counts.get(kind, 0) + 1
             if m.re.groups == 2:          # (prefix)(value): keep the prefix, replace the value
                 return m.group(1) + f"[REDACTED {kind}]"
@@ -285,10 +318,19 @@ def redact_text(s: str, counts: dict) -> str:
 
     def ent(m):
         v = m.group(0)
-        if not _is_secretish(v):
-            return v
-        counts["high-entropy string"] = counts.get("high-entropy string", 0) + 1
-        return "[REDACTED high-entropy string]"
+        if _is_secretish(v):
+            counts["high-entropy string"] = counts.get("high-entropy string", 0) + 1
+            return "[REDACTED high-entropy string]"
+        # Base64-wrapped secrets: decode long base64 runs and look for a known token inside.
+        if len(v) >= 40 and re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", v):
+            try:
+                dec = base64.b64decode(v + "=" * (-len(v) % 4), validate=True).decode("utf-8")
+            except Exception:
+                dec = ""
+            if dec and any(rx.search(dec) for k, rx in PATTERNS if k in ("token", "private key", "connection string credentials")):
+                counts["base64-wrapped secret"] = counts.get("base64-wrapped secret", 0) + 1
+                return "[REDACTED base64-wrapped secret]"
+        return v
     return HIGH_ENTROPY.sub(ent, s)
 
 
@@ -316,13 +358,71 @@ def _scan_file(p: pathlib.Path) -> tuple[dict, list]:
     return counts, contexts
 
 
+def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
+    """Redact every secret a gitleaks report found (gitleaks' ~220 maintained service rules).
+
+    gitleaks scans the raw JSONL, so a reported secret is in its JSON-escaped form; the decoded form
+    is replaced too. Returns {file: {"gitleaks:<rule>": n}}. The report itself holds the secrets and
+    must stay on the runner.
+    """
+    out = {}
+    try:
+        findings = json.loads(pathlib.Path(report_path).read_text(encoding="utf-8")) or []
+    except Exception as e:
+        die(f"could not read the gitleaks report ({type(e).__name__})")
+    by_file = {}
+    for f in findings:
+        sec = f.get("Secret") or f.get("Match") or ""
+        if len(sec) >= 6:
+            by_file.setdefault(pathlib.Path(f.get("File", "")).name, []).append((f.get("RuleID", "rule"), sec))
+    for name, items in by_file.items():
+        p = d / name
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        counts = {}
+        for rule, sec in sorted(items, key=lambda x: -len(x[1])):
+            forms = {sec, json.dumps(sec, ensure_ascii=False)[1:-1]}
+            hit = False
+            for s in forms:
+                if s and s in t:
+                    t = t.replace(s, f"[REDACTED gitleaks {rule}]")
+                    hit = True
+            if hit:
+                counts[f"gitleaks:{rule}"] = counts.get(f"gitleaks:{rule}", 0) + 1
+        # A replacement must leave every line valid JSON; otherwise hold the transcript back.
+        try:
+            for line in t.split("\n"):
+                if line.strip():
+                    json.loads(line)
+            p.write_text(t, encoding="utf-8")
+        except ValueError:
+            p.unlink()
+            print(f"{name}: a gitleaks redaction broke the JSON; holding that transcript back")
+            counts["held (gitleaks)"] = 1
+        if counts:
+            out[name] = counts
+    return out
+
+
 def cmd_scan(a) -> None:
     d = pathlib.Path(a.dir)
     report, total = {}, 0
+    gl = _apply_gitleaks(d, a.gitleaks_report) if a.gitleaks_report else {}
+    held = [n for n, c in gl.items() if "held (gitleaks)" in c]
+    if held and (d / "meta.json").exists():
+        meta = json.loads((d / "meta.json").read_text())
+        (d / "meta.json").write_text(json.dumps([m for m in meta if m["file"] not in held], indent=2))
+    for name, c in gl.items():
+        report.setdefault(name, {"counts": {}, "contexts": []})["counts"].update(c)
+        total += sum(c.values())
     for p in sorted(d.glob("*.jsonl")):
         counts, ctx = _scan_file(p)
         if counts:
-            report[p.name] = {"counts": counts, "contexts": ctx[:60]}
+            r = report.setdefault(p.name, {"counts": {}, "contexts": []})
+            for k, v in counts.items():
+                r["counts"][k] = r["counts"].get(k, 0) + v
+            r["contexts"] = ctx[:60]
             total += sum(counts.values())
     pathlib.Path(a.findings).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"redacted {total} item(s) in {len(report)} of {len(list(d.glob('*.jsonl')))} transcripts")
@@ -576,6 +676,7 @@ def main() -> None:
     p = sp.add_parser("reduce"); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
     p.set_defaults(f=cmd_reduce)
     p = sp.add_parser("scan"); p.add_argument("--dir", required=True); p.add_argument("--findings", required=True)
+    p.add_argument("--gitleaks-report", help="gitleaks JSON report of --dir; its secrets are redacted first")
     p.set_defaults(f=cmd_scan)
     p = sp.add_parser("apply"); p.add_argument("--dir", required=True); p.add_argument("--edits")
     p.add_argument("--holds"); p.set_defaults(f=cmd_apply)
