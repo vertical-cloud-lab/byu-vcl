@@ -320,3 +320,14 @@ Two bases: about $1,600, plus a spare camera and Pi.
   ($65.95 for 2.5 m).
 - UR10e: 1300 mm reach and 615 W peak ([UR's data sheet](https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/),
   as `notes/warehouse.md` cites it).
+
+## Round 21 (V4, #518): the vial at v12's shuttle fork
+
+The doser is powder-doser's v12 ([`multidoser.md`](multidoser.md#round-21-v4-518-powder-dosers-v12)), its shuttle's fork 41 mm outside the -y panel, where a gripper pointing
+straight down puts the UR10e's wrists through the panel. The `vlm` clip's vial (rack to fork, as `services`'
+bay-camera clip) is now carried with the gripper tilted 20 degrees about its closing axis and 4 mm higher up the vial
+(`reach.tilted`).
+
+Audit (`ARM_AUDIT=1 ARM_AUDIT_TAG=r21v4 VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py base_cameras.py
+vlm`; `out/collisions/base_cameras_vlm_r21v4*.json`): 289 frames, 0 arm, 0 moving parts, 0 MiR250, 0 bay cameras
+(nearest 169.1 mm), as round 19's `base_cameras_vlm.json` (289, 0). Not audited on v12 without the tilt.

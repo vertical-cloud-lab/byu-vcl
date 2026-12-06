@@ -722,14 +722,18 @@ def movie():
         # wrists 2 and 3 and its camera went through the panel (the r21v4 audit: frames 391-429 and 824-853); the joint
         # move back to the deck then took the upper arm and forearm through the MiR's cabinet. As animate.workflow's
         # vial: the weight is carried with the gripper tilted 20 degrees about its closing axis, the weight upright in
-        # it; at the shuttle the wrist leans away from the panel (spin 180), at the deck toward the arm's base (spin 90)
+        # it, the wrist leaning away from the panel (spin 180). At the deck too: spin 90 there, leaning toward the
+        # arm's base as the 9:22 clip's vial does at the holder, folded the arm into itself at the weight's low grasp
+        # (the second r21v4 audit: upper arm against wrist 1 and shoulder against forearm, 42 frames)
         w_tilt = np.radians(-20.0)
         R_tilt = np.eye(4)
         R_tilt[1:3, 1:3] = [[np.cos(w_tilt), -np.sin(w_tilt)], [np.sin(w_tilt), np.cos(w_tilt)]]
 
-        def wdown(p, spin=90.0):
+        def wdown(p, spin=180.0):
             return A.down(p, spin) @ R_tilt
-        cam_close = [tuple(rig_w(pan + (-430.0, -520.0, 190.0))), tuple(rig_w(pan + (0.0, 0.0, 60.0))), (0, 0, 1)]
+        # round 21 (#518): straight through v12's -y port and the balance's door, as animate.workflow's (from -x -y,
+        # v12's frame post and carousel hid the nest)
+        cam_close = [tuple(rig_w(pan + (40.0, -420.0, 130.0))), tuple(rig_w(pan + (0.0, 0.0, 55.0))), (0, 0, 1)]
         say("2/3 A check between jobs", "The arm takes the weight by its body, as weight tongs would (no skin, no oil), "
                                        "and stands it on our vessel shuttle's fork outside the doser, where it sets the "
                                        "vials down.")

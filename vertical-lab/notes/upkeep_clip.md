@@ -217,3 +217,29 @@ with the shoes grounded every frame. Since round 11 the whole body is checked fo
 - the iMicro's removable front panel and its 650 mm lift (r8_char's `panel`, ours);
 - the tip turned in place (its 60 mm draw is not shown);
 - the table's size and its push bar at 794-824 mm, under the hips, so the person stoops 24 deg to push it.
+
+## Round 21 (V4, #518): the check weight on v12's shuttle
+
+The doser is powder-doser's v12 now ([`multidoser.md`](multidoser.md#round-21-v4-518-powder-dosers-v12)), and its shuttle's fork, where the arm stands the weight, is 41 mm outside
+the -y panel. Pointing straight down there, the first audit on v12 had the UR10e's wrists 2 and 3 and its camera
+through the panel at both ends of the check (frames 391-429 and 824-853), and the joint move back to the deck then took
+the upper arm and forearm through the MiR's cabinet and the weight's stand (863-913): 109 frames. The weight is now
+carried with the gripper tilted 20 degrees about its closing axis, upright in it, as the 9:22 clip's vial (`wdown`),
+with the wrist leaning away from the panel (spin 180) at the shuttle and at the deck. Spin 90 at the deck, leaning
+toward the arm's base as the 9:22 clip's vial does at its holder, folded the arm into itself at the weight's low grasp
+(the second audit: upper arm against wrist 1 and shoulder against forearm, 42 frames).
+
+Audit (`ARM_AUDIT=1 ARM_AUDIT_TAG=r21v4 VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py upkeep_clip.py`;
+`out/collisions/upkeep_clip_r21v4*.json`; the committed `upkeep_clip*.json` are round 19's, on v5):
+
+| | Frames | Arm | Moving parts | MiR250 bodies | Bay cameras | Nearest |
+|---|---|---|---|---|---|---|
+| Round 19 (v5) | 1,513 | 0 | 0 | 0 | 0 | |
+| Round 21 (v12), straight down | 1,513 | 109 | 0 | 0 | 0 | 110.4 mm |
+| Round 21 (v12), tilted | 1,513 | 0 | 0 | 0 | 0 | 193.1 mm |
+
+Clean again. The moving parts' report is `upkeep_clip_r21v4_movers.json`: the movers check writes its file without the tag, so it was copied there and the committed one put back.
+
+Not changed: the captions still describe v5 at the station ("Our shield's door opens"; the carriage "parks right over
+the dose post otherwise"). On v12 the shuttle comes in through our shutter over the notch in the balance's -y door, and
+the electronics carriage parks 361 mm up.
