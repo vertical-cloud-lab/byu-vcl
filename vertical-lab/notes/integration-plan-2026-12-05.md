@@ -556,6 +556,26 @@ of the 46 jobs are whole-lab clips (`setup`, `ch4`, `upkeep`, `safety_batch`, `c
    frame shows what another run changed:
    `python3 render_r21.py queue setup ch4 upkeep safety_batch ch6 ch7 svc_cabling ch5 ch1 workflow waste`.
 
+**Added by the merge (round 21, 2026-12-06): way 1's last step, as two queues.** V2 to V4 were merged into PR 318's
+branch, checked on the merged scene and their clashes fixed (the README's "Round 21's merge" section). The jobs left
+are split into two queues, `Q1` and `Q2` in [`render_r21.py`](../render_r21.py), one for each of two runs side by
+side:
+
+- **The jobs:** the 21 jobs of A, B and C, plus round 19's eleven.
+  - `safety`, which V3 drew already, is out.
+  - V4's `machining_route` is in, since the merge changes its floor.
+- **Q1:** 11 jobs, 306 min of one slot (`safety_batch`, chapters 1 to 7, `waste`, `floorclean`, `machining_route`).
+- **Q2:** 21 jobs, 304 min (set-up, the 9:22 clip, upkeep, the VLM service and bay-camera clips, the finale, the
+  base cameras, the atomizer clips, `machining`, `icpms`, `scaleup`).
+- **Supersedes:** `python3 render_r21.py supersedes` lists what each job replaces on YouTube and in the dataset.
+
+```bash
+# run 1
+cd vertical-lab && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q1 && python3 render_r21.py collect && R21_RUN=m1 python3 r21_keep.py hf Q1 && R21_RUN=m1 python3 r21_keep.py youtube Q1
+# run 2
+cd vertical-lab && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q2 && python3 render_r21.py basecams && R21_RUN=m2 python3 r21_keep.py hf Q2 && R21_RUN=m2 python3 r21_keep.py youtube Q2
+```
+
 **V2.** Issue title: `Vertical lab round 21: ICP-MS on the floor, the scale-up, corrosion`
 
 ```text

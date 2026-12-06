@@ -72,6 +72,209 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21's merge: V2, V3 and V4 in one scene, checked, and two render queues (2026-12-06)
+
+Sterling on #318 (2026-12-06): "Round 21: merge the three render pull requests into this branch, and set up the
+merged-scene renders. No full renders in this run." The three pull requests are merged in the order asked, all three
+based on `b9d49e4`: [PR 520](https://github.com/vertical-cloud-lab/byu-vcl/pull/520) (V2) as
+[`d9fd5ee`](https://github.com/vertical-cloud-lab/byu-vcl/commit/d9fd5ee),
+[PR 521](https://github.com/vertical-cloud-lab/byu-vcl/pull/521) (V3) as
+[`6f67d15`](https://github.com/vertical-cloud-lab/byu-vcl/commit/6f67d15) and
+[PR 526](https://github.com/vertical-cloud-lab/byu-vcl/pull/526) (V4) as
+[`e265c4d`](https://github.com/vertical-cloud-lab/byu-vcl/commit/e265c4d). They stay open for Sterling to close.
+
+- **The merges.** V2 went in without conflicts.
+  - V3 conflicted in this README (both sections kept) and in `point_of_use_batch.py`'s off-floor rows (V2's
+    gas-cylinder row and V3's chemical hygiene row, both kept).
+  - V4 conflicted in this README, in `render_r21.py` (V2's and V4's notes on each job both kept), in
+    `youtube_upload.py`'s round 21 table and in `out/youtube.json`. There, every round 21 upload (6 V2, 32 V3,
+    2 V4) is now listed once, with its run, its dataset copy and what it supersedes.
+- **Eight clashes where two runs met, all fixed.** They are listed in the table below.
+- **Not rendered, as asked:** the 32 jobs left are split into two queues for two runs side by side (below).
+
+### The eight clashes
+
+| Runs | Found by | What | Fixed |
+| --- | --- | --- | --- |
+| V3's DustTrak cabinet, V2's ICP-MS station | `point_of_use_batch.py` | The cabinet stood on rack E, in the bays V2 opened for the station: in its MiR250's dock, lane and route zone | It moved to rack N's south face behind the packaging bench (10400, 2800), and the walk's stop looks there (`6f67d15`) |
+| V4's v12 doser, tray B | `setup_lab.py fit` | The shuttle's rail ran 8 mm into the tray's 12 mm front lip: V4 set v12 at v5's place | The doser stands 8 mm further back, `animate.LOADS` (`2840620`) |
+| V3's lift bay and gear cabinet, V4's machining route | `mcell_route_check.py` (V3 didn't run it) | The cabinet was 45,000 mm² inside the MiR250's turn on the spot at its lane's corner; the bay's corner was 5 mm inside | The cabinet moved 200 mm west and the bay 50 mm west (`2840620`). Both moved again in the next two rows |
+| V3's gear cabinet, V2's scale-up | the scale-up's audit | The plate cart, the plate and the band saw's band ran into the cabinet and the lift's charger lead, in 64 frames. It happened at V3's own spot too | The cabinet is 2.4 m west, behind the bay's west end (x −11200), with its GFCI box and the lead (`4357b6e`) |
+| V3's lift bay, V2's scale-up | the scale-up's audit | The cart started inside the bay, with the drop-zone kit's corner stanchion through it. The movers check takes a contact at the start as its baseline, so it counted 2 frames | The cart comes in from 700 mm out, not 1,500, and parks 1,200 mm back, not 1,300 (`4357b6e`) |
+| V3's lift bay, V4's machining route | the route's MiR250 audit | The unit's corner swept over the bay's taped corner during its turn, in 20 frames. The bay is a MiR Fleet forbidden zone, and the route check treats tape as floor | The bay is 3.45 m wide, not 3.6, with its east end 150 mm in. Its taped corner is now 553 mm from the turn's center (`4357b6e`) |
+| V2's BN coating station, V4's chapter 5 | V2's own flag, then the check render | From V4's eye, 5.2 m up behind the south row, the station's hood hid the MiR250 at the dock, and the move into the door shot dived onto the hood | The drive is now seen from the aisle's east end, under the cable trays. The camera pulls out first and pans with the MiR ([`70e2c89`](https://github.com/vertical-cloud-lab/byu-vcl/commit/70e2c89)) |
+| V3's scissor lift, V2's scale-up | the check render | The lift stood between V2's EOS camera and the machine: its guardrails crossed the shot, and the camera's move into the chamber went through them | The EOS is now seen from its front's east side, 3.3 m up ([`70e2c89`](https://github.com/vertical-cloud-lab/byu-vcl/commit/70e2c89)) |
+
+### The checks on the merged floor
+
+- **`setup_lab.py fit`:** every tray and stop is ok once the doser moved, including V2's four new stops (the ICP-MS
+  hood and SPS, the BN bench and hood). The rePowder's two dock CHECKs date from `b9d49e4`.
+- **`safety_other.py` and `point_of_use.py`:** every place is ok, and the outputs are unchanged.
+- **`point_of_use_batch.py`:** 83 places and 36 hung props pass (V3 alone had 82 and 35), and 6 props are within an
+  arm's reach.
+  - No floor cell is cut off from an exit, and the farthest walk is 16.5 m.
+  - The walk out grows by more than 1 m for 1,729 cells (the tour: 3,345). It was 1,632 at the merge and 1,613 on
+    V3 alone. The merge's moves (the cabinet behind the bay's west end, the narrower bay) lengthen some walks,
+    but cut off none.
+  - The plan, [`out/safety_layout.png`](out/safety_layout.png), is drawn again.
+- **`mcell_route_check.py`:** clear. The lift bay is 188 mm off the route and the target post 8 mm.
+- **`atom_parks_check.py`:** every park is clear. V3's earplug sign is 5 to 11 mm nearer than before.
+
+### The audits: merged, and each run alone
+
+Each of the 20 clips that steps was audited on the merged code at its own 15 fps, without rendering:
+`ARM_AUDIT=1 ARM_AUDIT_TAG=r21m xvfb-run -a python3 audit_baycam.py audit_mir.py <clip>.py`, with the job's
+`VLAB_ONLY_TRAYS`. The results are tagged `r21m` beside the committed ones, as
+`out/collisions/<clip>_r21m{,_mir,_baycam}.json`. The finale (`timelapse`) can't be audited: it draws its own frames
+along a pan, with no steps.
+
+| Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 frames | Bay cameras, frames | Nearest a bay camera | The run alone |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ch. 1, charge (`alloy_charge`) | 3,572 | 4 | 0 | 0 | 0 | 43.1 mm | V4: the same |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 | 0 | 0 | 0 | 0 | 387.7 mm | V4: the same |
+| Ch. 3, print (`alloy_print`) | 3,410 | 0 | 0 | 0 | 0 | 496.4 mm | part 1: the same |
+| Ch. 4, powder checks (`alloy_powder`) | 2,634 | 0 | 0 | 0 | 0 | 63.8 mm | V4: the same |
+| Ch. 5, cut and test (`alloy_workflow`) | 5,734 | 2 | 1 | 0 (its own check) | 0 | 429.7 mm | V4: 5,701; the same frames |
+| Ch. 6, sample prep (`alloy_prep`) | 3,564 | 0 | 2 | 0 | 0 | 102.0 mm | V4: the same |
+| Ch. 7, characterize (`alloy_characterize`) | 3,198 | 0 | 0 | 0 | 0 | 52.5 mm | part 1: the same |
+| The 9:22 clip (`vlm_workflow`) | 1,418 | 0 | 0 | 0 | 0 | 175.3 mm | V4: 176.4 mm |
+| Upkeep (`upkeep_clip`) | 1,513 | 0 | 0 | 0 | 0 | 192.0 mm | V4: 193.1 mm |
+| The bay-camera clip (`bay_camera`) | 358 | 0 | 0 | 0 | 0 | 226.6 mm | V4: 226.0 mm |
+| The base cameras, VLM half (`base_cameras_vlm`) | 289 | 0 | 0 | 0 | 0 | 168.0 mm | V4: 169.1 mm |
+| The waste clip (`waste_clip`) | 1,399 | 0 | 0 | 0 | 0 | none in the check's range | V4: the same |
+| The route (`machining_route`) | 911 | 0 | 0 | **0** (20 before the fix) | – | – | V4: 0, 0, 0 |
+| The safety walk (`safety_batch`, 13 stops) | 946 | 0 | 0 | 0 | 0 | 4.2 m | committed (8 stops): 585 frames, 0, 0 |
+| Set-up (`setup_lab`) | 1,565 | 0 | 34 | 0 | 0 | 2,348.1 mm | committed: 39 |
+| Cabling (`vlm_cabling`) | 327 | 0 | 0 | 0 | 0 | – | committed: the same |
+| ICP-MS (`icpms`) | 1,579 | 0 | 0 | 0 | 0 | 23.7 mm | V2: the same |
+| Scale-up (`scaleup`) | 1,567 | no UR arm | **153** (213 before the fix) | 0 | 0 | – | V2: 153 |
+| Floor clean (`floor_clean_people`) | 390 | 0 | 0 | 0 | 0 | 387.7 mm | committed: 390, 0, 0 |
+| Machining cell (`machining_cell`) | 2,169 | 0 | 0 | 0 | 0 | 176.4 mm | committed: the same |
+
+- **Every count matches the run's own,** except the scale-up's and the route's before their fixes (above).
+  - The nearest-camera distances move by about 1 mm in the clips that use tray B, since the doser sits 8 mm further
+    back.
+  - Chapter 5 is 33 frames longer than V4's, from the camera's 2.2 s pull-out before the drive. Its arm frames
+    are V4's (1014-1015), and its moving-part frame is V4's 1561, now 1594.
+- **Set-up's 34 moving-part frames are the same kind as the committed 39, in the same steps:**
+  - machines set down through the utilities (23);
+  - the MiR onto its charger (6);
+  - tray B's contents (5).
+- **The scale-up's 153 are V2's own:** the band saw's blade in the brackets (23), and the Meltio's glow and beads
+  (130).
+- **The floor-clean person** is 0.0 mm from the rePowder, as committed: the person stands at it.
+- **Three audits exited with rc 1 after saving:** the bay-camera, cabling and set-up audits. Those clips' GIF step
+  needs `gifsicle`, which this runner doesn't have.
+
+### Check renders where two runs meet
+
+These are short renders with `VIZ3D_ONLY`, at 1280 × 720 and 15 fps, kept on the runner only. Contact sheets, one
+frame a second, are in [`out/r21m_checks/`](out/r21m_checks/).
+
+- **Chapter 5's drive to the wire EDM:** [the first try](out/r21m_checks/ch5_drive_first.jpg), and
+  [now](out/r21m_checks/ch5_drive.jpg).
+  - The first try at a new eye showed the crossing, but the camera kept moving through the whole drive. It passed
+    1.2 m from the MiR's Class D unit, which filled the frame, then swept low over the floor. The MiR's turn at the
+    box was out of the shot.
+  - Now the camera pulls out first (2.2 s, with the MiR still), rising and backing away from the unit. Then it pans
+    with the MiR from a fixed eye: from there the box and the dock are 57° apart, and the shot is 51° wide.
+- **The scale-up's EOS shot and the move into the chamber:**
+  [before](out/r21m_checks/scaleup_eos_before.jpg), and [now](out/r21m_checks/scaleup_eos.jpg).
+- **The safety walk's lift-bay and DustTrak stops:** [sheet](out/r21m_checks/safety_walk.jpg). It shows the narrower
+  bay, the cabinet at its west end, and the DustTrak on rack N. Nothing to fix.
+- **The machining route past the lift bay:** [sheet](out/r21m_checks/machining_route.jpg). The unit clears the bay's
+  corner, with the lift beside the shot rather than in front of it. Nothing to fix.
+
+### Two render queues
+
+The queues hold the 21 jobs of groups A, B and C not yet drawn on the merged scene, plus round 19's eleven.
+
+| Queue | Jobs | Minutes of one slot | At two at a time |
+| --- | --- | --- | --- |
+| Q1 | 11 | 306 | about 2.6 h |
+| Q2 | 21 | 304 | about 2.5 h |
+
+- The minutes come from `render_r21.py`'s `TIMED`, scaled by the frames on the merged code (`MERGED_FRAMES`).
+- The plan's list of 21 had `safety`, which V3 has already drawn. V4's `machining_route` takes its place, because
+  the merge changes its floor.
+
+Run 1:
+
+```bash
+cd vertical-lab && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q1 && python3 render_r21.py collect && R21_RUN=m1 python3 r21_keep.py hf Q1 && R21_RUN=m1 python3 r21_keep.py youtube Q1
+```
+
+Run 2:
+
+```bash
+cd vertical-lab && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q2 && python3 render_r21.py basecams && R21_RUN=m2 python3 r21_keep.py hf Q2 && R21_RUN=m2 python3 r21_keep.py youtube Q2
+```
+
+What each job supersedes (`python3 render_r21.py supersedes`) is in the table below. Every job also replaces its cut
+in round 19's long-form, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I).
+
+| Queue | Job | Clip | Minutes | Supersedes on YouTube (unlisted unless marked) | Supersedes in the dataset |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | `safety_batch` | safety_batch | 8.2 | none | none |
+| Q1 | `ch1` | alloy_charge | 56.7 | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) | none |
+| Q1 | `ch5` | alloy_workflow | 53.4 | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) | none |
+| Q1 | `ch6` | alloy_prep | 38.2 | none | none |
+| Q1 | `ch7` | alloy_characterize | 38.2 | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) | none |
+| Q1 | `ch3` | alloy_print | 31.1 | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) | none |
+| Q1 | `ch4` | alloy_powder | 28.3 | none | none |
+| Q1 | `ch2` | alloy_atomize | 27.0 | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) | none |
+| Q1 | `waste` | waste_clip | 10.3 | none | none |
+| Q1 | `floorclean` | floor_clean_people | 6.4 | none | none |
+| Q1 | `machining_route` | machining_route | 8.3 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | `r21/v4/machining_route.mp4` |
+| Q2 | `setup` | setup_lab | 31.4 | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) | none |
+| Q2 | `svc_hookups` | vlm_hookups | 9.0 | none | none |
+| Q2 | `svc_services` | vlm_services | 7.0 | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) | none |
+| Q2 | `workflow` | vlm_workflow | 40.7 | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) | none |
+| Q2 | `svc_cabling` | vlm_cabling | 35.9 | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) | none |
+| Q2 | `upkeep` | upkeep_clip | 20.1 | none | none |
+| Q2 | `basecams_vlm` | base_cameras (the VLM half) | 7.0 | none | none |
+| Q2 | `svc_baycam` | bay_camera | 5.7 | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) | none |
+| Q2 | `finale` | timelapse | 45.0 | none | none |
+| Q2 | `atom_cameras` | atom_cameras | 15.3 | none | none |
+| Q2 | `atom_vacuum` | atom_vacuum | 11.8 | none | none |
+| Q2 | `atom_plate` | atom_plate | 10.0 | none | none |
+| Q2 | `atom_crucible_out` | atom_crucible_out | 7.8 | none | none |
+| Q2 | `atom_crucible_in` | atom_crucible_in | 7.6 | none | none |
+| Q2 | `atom_bn` | atom_bn | 7.5 | none | none |
+| Q2 | `machining` | machining_cell | 6.9 | none | none |
+| Q2 | `atom_latch` | atom_latch | 4.8 | none | none |
+| Q2 | `atom_container` | atom_container | 3.8 | none | none |
+| Q2 | `basecams_atom` | base_cameras (the atomizer half) | 1.4 | none | none |
+| Q2 | `icpms` | icpms | 15.0 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | `r21/v2/icpms.mp4` |
+| Q2 | `scaleup` | scaleup | 10.1 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | `r21/v2/scaleup.mp4` |
+
+### Not done (round 21's merge)
+
+- **No clip is rendered in full,** as asked. The two queues above do that.
+- **The finale can't be audited:** it has no steps.
+- **`gifsicle`** isn't on this runner, so the three audits above exited with rc 1 after writing their files.
+- **`lab_models`' `petg_teal`** is still teal, as V4 left it: one line after the merge, then the clips that show it
+  need drawing again.
+- **The superseded uploads stay up:** the upload-only YouTube token can't delete them. `out/youtube.json` marks each
+  one.
+
+### Running it (round 21's merge)
+
+```bash
+xvfb-run -a python3 setup_lab.py fit; python3 safety_other.py; python3 point_of_use.py
+python3 point_of_use_batch.py && python3 point_of_use_batch.py plan; python3 mcell_route_check.py
+xvfb-run -a python3 atom_parks_check.py
+# the audits, tagged r21m beside the committed files; e.g. chapter 5
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21m VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_workflow.py
+# a check render of a moment, e.g. chapter 5's drive. It writes the clip's out/clean JSON over the committed one
+# (with CH5_NAME, under that name instead), so `git checkout --` it afterwards
+VIZ3D_ONLY='Across the aisle to the FANUC|The tank is drained and its yellow door drops' CH5_NAME=chk_ch5_pan \
+  VIZ3D_HD=1 VIZ3D_HD_DIR=chk_r21m VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 xvfb-run -a python3 alloy_workflow.py
+VIZ3D_ONLY='^(2|3)/9 ' VIZ3D_HD=1 VIZ3D_HD_DIR=chk_r21m VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 \
+  xvfb-run -a python3 scaleup.py
+python3 render_r21.py supersedes          # the table above
+```
+
 ## Round 21, render run V2: the ICP-MS station and the BN coating station on the floor (2026-12-05)
 
 Sterling on #516 (2026-12-05), V2 of the integration plan: "Give the ICP-MS station and the BN coating hood a place on

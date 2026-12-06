@@ -416,3 +416,15 @@ short renders, the clips left to the render after the merge. Pull request
 | 10. Each finished clip unlisted, and its file kept where the long-form build can fetch it; path and sha256 in its JSON | ✅ the private dataset `byu-vcl/vertical-lab-renders`, `r21/v4/` (`keep_r21.py`); the route clip and the joined checks unlisted |
 | 11. The README's render table and `out/youtube.json` | ✅ and `out/youtube.md` (a section for round 21's render runs) |
 | 12. Every whole-lab job whose picture changes | ✅ all eleven and the finale, and every one of round 19's eleven; `render_r21.py list` says what for each |
+
+### Dec 6: "Round 21: merge the three render pull requests into this branch" (round 21's merge)
+
+The request: [PR #318, 2026-12-06](https://github.com/vertical-cloud-lab/byu-vcl/pull/318), four points. No clip was
+rendered in full. Details: the README's "Round 21's merge" section.
+
+| Point | Status |
+|---|---|
+| 1. Merge PRs 520, 521 and 526, in that order; keep both changes where two change the same file; re-run each PR's check on the merged result | ✅ `d9fd5ee`, `6f67d15`, `e265c4d`; every conflict kept both sides. The batch, place, fit, route and parks checks re-run on the merged floor. None of the three PRs is closed |
+| 2. Check the merged scene: `setup_lab.py fit`, `safety_other.py`, `point_of_use.py`, `point_of_use_batch.py`, the collision and prop audits on every whole-lab clip with each PR's own counts beside them, a short check render where two runs' changes meet; fix what turns up | ✅ 20 clips audited (`*_r21m*.json`): every count is the run's own, once eight clashes between the runs were fixed. Two of them were found by the check renders: chapter 5's drive camera, and the scale-up's EOS camera behind V3's scissor lift. The others were V3's DustTrak in V2's ICP-MS lane, V4's doser in tray B's lip, V3's lift bay and cabinet in V4's MiR turn, V3's cabinet in V2's plate-cart run, V2's cart starting inside V3's bay, and V4's MiR over V3's bay tape. 🟡 the finale can't be audited (no steps) |
+| 3. Two balanced render queues: the 21 jobs of A, B and C not drawn on the merged scene and round 19's eleven; both commands in the plan and the README; what each job supersedes | ✅ `Q1` (11 jobs, 306 min) and `Q2` (21 jobs, 304 min) in [`render_r21.py`](../render_r21.py), with `python3 render_r21.py supersedes`. 🟡 `safety` (drawn by V3) is swapped for V4's `machining_route` |
+| 4. The README, this ledger, the PR body; `out/youtube.json` with V2 to V4's uploads once each | ✅ the README section, the plan's addition, this entry and the PR body; `out/youtube.json` was done in the V4 merge (`e265c4d`): 40 uploads, each listed once with what it supersedes |
