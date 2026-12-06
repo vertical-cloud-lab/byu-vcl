@@ -16,6 +16,8 @@ part's start in out/longform.json plus the offset).
 
     python3 r21_highlight_map.py              # -> out/r21_highlight_map.json and two markdown tables
     python3 r21_highlight_map.py check        # each shot's frames against the old edition's still and the long-form
+    python3 r21_highlight_map.py recheck      # the long-form half again, allowing a frame or two of slip at a cut,
+                                              # and out/r21_highlight_old_vs_new.png (the low old-still scores, seen)
 """
 from __future__ import annotations
 
@@ -226,6 +228,71 @@ def check(rows: list[dict] | None = None, window_s: float = 3.0) -> list[dict]:
     return out
 
 
+def recheck(lag: int = 4) -> list[dict]:
+    """The long-form half of check(), done again so that a one-frame slip can't pass for a wrong time: for each shot's
+    first frame, still and last frame, the clip file's frame against the long-form's frames up to `lag` frames (at 30
+    fps) either side of the carried moment, above the band (top 590 rows, where neither the long-form's band nor the
+    cut's falls). A frame at a camera cut fails a single-frame test if the two sides round the instant differently;
+    the best match and its lag say whether the time is right. Adds longform_best to out/r21_highlight_check.json."""
+    import numpy as np
+    rows = json.loads((OUT / "r21_highlight_map.json").read_text())
+    chk = {(c["cut"], c["key"]): c for c in json.loads((OUT / "r21_highlight_check.json").read_text())}
+    lf = CACHE / "r21" / "v5" / "vertical_lab_longform.mp4"
+    size, crop = (640, 295), 590
+    for r in rows:
+        if not r.get("file"):
+            continue
+        clip = CACHE / "r21" / r["file"].split("/", 1)[1]
+        fps = r["fps"]
+        best = []
+        for k in ("t0", "still", "t1"):
+            off = r[f"{k}_off"] - (0.5 / fps if k == "t1" else 0.0)
+            b = _ffmpeg_gray(clip, off, 1, fps, size=size, crop_h=crop)[0]
+            a = _ffmpeg_gray(lf, r["part_start_21"] + off - lag / 30, 2 * lag + 1, 30, size=size, crop_h=crop)
+            mse = ((a - b[None]) ** 2).mean(axis=(1, 2))
+            i = int(np.argmin(mse))
+            best.append(dict(at=k, psnr_db=round(float(10 * np.log10(255 ** 2 / max(mse[i], 1e-6))), 1),
+                             lag_frames=i - lag,
+                             at_zero_db=round(float(10 * np.log10(255 ** 2 / max(mse[min(lag, len(mse) - 1)], 1e-6))), 1)))
+        c = chk[(r["cut"], r["key"])]
+        c["longform_best"] = best
+        # right if the long-form's frame at the carried moment already matches, or the best match is at most two
+        # long-form frames (67 ms) away; in a still stretch every frame matches and the best lag means nothing
+        c["longform_best_ok"] = all(x["at_zero_db"] >= 30.0 or (x["psnr_db"] >= 30.0 and abs(x["lag_frames"]) <= 2)
+                                    for x in best)
+        print(f"{r['cut']:9s} {r['key']:13s} " + "  ".join(f"{x['at']} {x['psnr_db']:5.1f} dB at {x['lag_frames']:+d} "
+                                                      f"({x['at_zero_db']:5.1f} at 0)" for x in best)
+              + ("" if c["longform_best_ok"] else "   <-- check"), flush=True)
+    (OUT / "r21_highlight_check.json").write_text(json.dumps(list(chk.values()), indent=1) + "\n")
+    return list(chk.values())
+
+
+def old_vs_new(below_db: float = 26.0) -> Path:
+    """The old edition's still beside the new one, for each shot whose old still matched round 21's clip by less than
+    below_db (check()'s best PSNR): a low score from changed props or text looks different from a wrong moment.
+    -> out/r21_highlight_old_vs_new.png"""
+    from PIL import Image, ImageDraw
+    chk = json.loads((OUT / "r21_highlight_check.json").read_text())
+    rows = {(r["cut"], r["key"]): r for r in json.loads((OUT / "r21_highlight_map.json").read_text())}
+    new_dir = {"highlight": OUT / "highlight" / "2026-12-06" / "stills",
+               "overview": OUT / "highlight" / "2026-12-06-overview" / "stills"}
+    pick = [c for c in chk if c.get("best_psnr_db", 99) < below_db]
+    w, h = 480, 270
+    sheet = Image.new("RGB", (2 * w + 10, len(pick) * (h + 24)), "white")
+    d = ImageDraw.Draw(sheet)
+    for i, c in enumerate(pick):
+        new = next(iter(sorted(new_dir[c["cut"]].glob(f"*_{c['key']}.png"))))
+        y = i * (h + 24)
+        d.text((4, y + 4), f"{c['cut']} {c['key']} ({rows[(c['cut'], c['key'])]['file']}): left, the old still "
+                           f"({Path(c['old_still']).parent.parent.name}); right, the new ({new.name}); old still best "
+                           f"{c['best_psnr_db']} dB at {c['lag_frames']:+d} frames", fill="black")
+        sheet.paste(Image.open(HERE / c["old_still"]).convert("RGB").resize((w, h)), (0, y + 20))
+        sheet.paste(Image.open(new).convert("RGB").resize((w, h)), (w + 10, y + 20))
+    out = OUT / "r21_highlight_old_vs_new.png"
+    sheet.quantize(256, dither=Image.Dither.NONE).save(out, optimize=True)      # flat renders: 256 colors suffice
+    return out
+
+
 def table(rows: list[dict], cut: str) -> str:
     lines = ["| Shot | Kept file (sha256) | Frames (fps): first-last, still | In x6InOLb7cOE | "
              f"Was ({'round 18' if cut == 'highlight' else 'round 19'}) | Matched by |",
@@ -245,6 +312,10 @@ def table(rows: list[dict], cut: str) -> str:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["check"]:
         check()
+        recheck()
+    elif sys.argv[1:2] == ["recheck"]:
+        recheck()
+        print(old_vs_new())
     else:
         rows = main()
         print(table(rows, "highlight"))
