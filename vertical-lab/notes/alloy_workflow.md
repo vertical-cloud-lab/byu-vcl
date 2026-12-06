@@ -61,10 +61,18 @@ alloy_workflow.py`, untagged, so out/collisions/alloy_workflow{,_mir,_baycam}.js
 
 The insert is 504 frames (2658-3161, 33.6 s), and section 6 starts 504 frames later (3320, was 2816; the bay cameras'
 nearest moment moves by the same 504). But the clip grew by 452, not 504: sections 6 and 7 come out 52 frames (3.5 s)
-shorter than in the before audit, somewhere after frame 3772. Not traced yet; nothing else changed in the code between
-the two audits (only scene.py's `VIZ3D_ONLY`), so it is this change, most likely a joint move in section 6 or 7 planned
-with fewer via poses now that the comb and the flat plate are hidden and the stand is in. Two step-only passes would show
-which sub-steps differ (the `substeps` in each run's JSON; delete their outputs after):
+shorter than in the before audit, somewhere after frame 3772. **Traced:** the joint moves of sections 6 and 7 are
+planned again, differently. The planner is seeded (`collide.plan_joint_move`, `seed=0`), but every collision answer
+steers its search, and after section 5 the world is not the same (the 45 deg plate in the EDM, the cradles in the
+comb's place, the stand with four bars in front of the cabinet; the flat plate and the comb gone). A step-only pass
+with `CH5_45=0` (5,785 frames as rendered: section 6 from 2816, section 7 from 4133), its "joint move" lines against
+the final audit's. Sections 2 to 4 plan the same moves with the same via poses. Section 5's first 14 are the same;
+then the insert's moves come in (25 moves in the section, was 17) and the fingers go back to their stand from where the
+last bar was let go. Section 6's four moves take 5 via poses, was 8 (1, 1, 1, 2 against 1, 2, 3, 2: the two moves to
+another IK branch are shorter); section 7's thirteen take 29, as before, but spread differently (1, 4, 1, 2, 1, 2, 5,
+2, 3, 3, 3, 1, 1 against 1, 6, 3, 2, 1, 3, 6, 1, 2, 1, 1, 1, 1), so its paths differ in length too. The audits pass
+both versions. The commands, if a sub-step's frames are wanted (the `substeps` in each run's JSON; delete their
+outputs after):
 `env CH5_NAME=aw_steps1 VIZ3D_ONLY='Done: printed flat' VIZ3D_SIZE=320x180 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a
 python3 alloy_workflow.py`, and the same with `CH5_45=0 CH5_NAME=aw_steps0`. Two trial audits on the way (`ARM_AUDIT_TAG=try`) found what the design
 above answers: wrist 1 against the EDM's upper housing while the fingers pointed down the bar's axis (hence the level
