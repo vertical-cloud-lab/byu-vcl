@@ -21,6 +21,7 @@ Never prints a secret: findings record where and what kind, with the value alrea
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import gzip
 import hashlib
@@ -227,7 +228,21 @@ PATTERNS = [
         r"sk-(?:proj-)?[A-Za-z0-9_-]{40,}|[sr]k_live_[A-Za-z0-9]{20,}|A(?:KIA|SIA)[0-9A-Z]{16}|"
         r"xox[abprs]-[A-Za-z0-9-]{20,}|xapp-[A-Za-z0-9-]{20,}|hf_[A-Za-z0-9]{30,}|glpat-[A-Za-z0-9_-]{20,}|"
         r"AIza[0-9A-Za-z_-]{35}|ya29\.[0-9A-Za-z_-]{20,}|npm_[A-Za-z0-9]{36}|pypi-[A-Za-z0-9_-]{50,}|"
-        r"dop_v1_[a-f0-9]{64})")),
+        r"dop_v1_[a-f0-9]{64}|"
+        # Added 2026-12-06 from the Edison review (Meli et al. NDSS 2019; gitleaks rules):
+        r"(?:sk|pk|rk)_(?:test|live)_[0-9A-Za-z]{10,99}|SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}|"
+        r"SK[0-9a-fA-F]{32}|key-[0-9a-zA-Z]{32}|1//0[A-Za-z0-9_-]{30,}|"
+        r"glsa_[A-Za-z0-9_]{32,}|shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}|lin_api_[A-Za-z0-9]{40}|"
+        r"AccountKey=[A-Za-z0-9+/=]{40,})")),
+    # Webhook URLs carry their own secret.
+    ("webhook URL", re.compile(
+        r"https://(?:discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+|hooks\.slack\.com/(?:services|workflows|triggers)/"
+        r"[A-Za-z0-9/_-]+|[a-z0-9-]+\.webhook\.office\.com/[^\s\"'<>)\]]+|outlook\.office\.com/webhook/[^\s\"'<>)\]]+)")),
+    ("bot token", re.compile(r"(?<![\w:])\d{8,10}:AA[A-Za-z0-9_-]{30,40}\b")),
+    # Signed URLs grant access through their query string.
+    ("signed URL", re.compile(
+        r"https://[^\s\"'<>]*[?&](?:X-Amz-Signature|X-Goog-Signature|Signature|sig)=[^\s\"'<>&]+[^\s\"'<>]*")),
+    ("database URL", re.compile(r"(?i)\bjdbc:[a-z0-9]+://[^\s\"'<>]+[?;&](?:password|pwd)=[^\s\"'<>;&]+")),
     ("age secret key", re.compile(r"AGE-SECRET-KEY-1[0-9A-Z]{50,}")),
     ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
     ("bearer token", re.compile(r"(?i)(bearer )([A-Za-z0-9._~+/=-]{16,})")),
@@ -236,12 +251,26 @@ PATTERNS = [
         r"private[_-]?key|auth)[\"']?\s?[:=]\s?[\"']?)"
         r"(?!\*\*\*|<|\$|os\.environ|process\.env|\[REDACTED)"
         r"((?=[^\s\"',;)}\\]*\d)(?=[^\s\"',;)}\\]*[A-Za-z])[^\s\"',;)}\\]{8,})")),
-    ("share link", re.compile(r"https://[a-z0-9-]+\.sharepoint\.com/:[a-z]:/[^\s\"'<>)\]]+|https://1drv\.ms/[^\s\"'<>)\]]+")),
+    # Hex secrets: commit SHAs and digests are everywhere, so only next to a credential word.
+    ("credential (hex)", re.compile(
+        r"(?i)((?:secret|token|api[_-]?key|apikey|password|passwd|auth|access[_-]?key|private[_-]?key)"
+        r"[\w\"' ]{0,20}?[:=]\s*[\"']?)([0-9a-f]{32,128})\b")),
+    ("share link", re.compile(
+        r"https://[a-z0-9-]+\.sharepoint\.com/:[a-z]:/[^\s\"'<>)\]]+|https://1drv\.ms/[^\s\"'<>)\]]+|"
+        r"https://(?:docs|drive)\.google\.com/(?:document|spreadsheets|presentation|file|forms|drive/folders)/(?:u/\d/)?(?:d/)?"
+        r"[A-Za-z0-9_-]{20,}[^\s\"'<>)\]]*|https://drive\.google\.com/(?:open|uc)\?[^\s\"'<>)\]]*id=[A-Za-z0-9_-]{20,}[^\s\"'<>)\]]*|"
+        r"https://(?:chatgpt\.com|chat\.openai\.com)/share/[A-Za-z0-9-]{20,}|https://claude\.ai/share/[A-Za-z0-9-]{20,}|"
+        r"https://[a-z0-9-]+\.(?:app\.)?box\.com/s/[a-z0-9]{20,}|https://(?:www\.)?dropbox\.com/(?:s|scl/fi|scl/fo)/[^\s\"'<>)\]]+|"
+        r"https://forms\.(?:office|cloud\.microsoft)\.com?/[^\s\"'<>)\]]*")),
     ("tailnet name", re.compile(r"\b(?:[a-z0-9-]+\.)?tail[0-9a-f]{4,}\.ts\.net\b")),
     ("e-mail address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
     ("IP address", re.compile(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b")),
     ("phone number", re.compile(r"(?<![\w.-])(?:\+1[ .-]?)?(?:\([2-9]\d{2}\) ?|[2-9]\d{2}[-.])\d{3}[-.]\d{4}(?![\w.-])")),
+    # International numbers written with a leading +country code.
+    ("phone number", re.compile(r"(?<![\w+])\+(?:[2-9]\d{0,2})[ .-]?\(?\d{1,4}\)?(?:[ .-]?\d{2,4}){2,4}(?![\w.-])")),
 ]
+# Documentation placeholders and published test values (Edison review; Basak et al. 2023).
+PLACEHOLDERS = re.compile(r"(?i)(EXAMPLE|AKIAIOSFODNN7|wJalrXUtnFEMI|sk_(?:test|live)_1{6,}|x{8,}|0{16,}|<[^>]+>|your[_-]?(?:token|key|secret))")
 EMAIL_ALLOW = re.compile(r"(?i)(noreply@anthropic\.com|@users\.noreply\.github\.com|^git@github\.com|@example\.(com|org)"
                          r"|^noreply@github\.com|^actions@github\.com|^\d+\+[\w-]+\[bot\]@)")
 IP_ALLOW = re.compile(r"^(0\.0\.0\.0|127\.0\.0\.1|255\.255\.255\.\d+|1\.1\.1\.1|8\.8\.8\.8|\d\.\d\.\d+\.\d+)$")
@@ -277,6 +306,8 @@ def redact_text(s: str, counts: dict) -> str:
                 return v
             if kind == "IP address" and IP_ALLOW.match(v):
                 return v
+            if kind in ("token", "credential assignment", "credential (hex)") and PLACEHOLDERS.search(m.group(m.re.groups or 0)):
+                return v
             counts[kind] = counts.get(kind, 0) + 1
             if m.re.groups == 2:          # (prefix)(value): keep the prefix, replace the value
                 return m.group(1) + f"[REDACTED {kind}]"
@@ -285,10 +316,19 @@ def redact_text(s: str, counts: dict) -> str:
 
     def ent(m):
         v = m.group(0)
-        if not _is_secretish(v):
-            return v
-        counts["high-entropy string"] = counts.get("high-entropy string", 0) + 1
-        return "[REDACTED high-entropy string]"
+        if _is_secretish(v):
+            counts["high-entropy string"] = counts.get("high-entropy string", 0) + 1
+            return "[REDACTED high-entropy string]"
+        # Base64-wrapped secrets: decode long base64 runs and look for a known token inside.
+        if len(v) >= 40 and re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", v):
+            try:
+                dec = base64.b64decode(v + "=" * (-len(v) % 4), validate=True).decode("utf-8")
+            except Exception:
+                dec = ""
+            if dec and any(rx.search(dec) for k, rx in PATTERNS if k in ("token", "private key", "connection string credentials")):
+                counts["base64-wrapped secret"] = counts.get("base64-wrapped secret", 0) + 1
+                return "[REDACTED base64-wrapped secret]"
+        return v
     return HIGH_ENTROPY.sub(ent, s)
 
 

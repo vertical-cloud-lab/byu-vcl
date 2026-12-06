@@ -39,6 +39,24 @@ the tool calls and results around every hit. Also read the tool results of risky
 4. **Network internals**: tailnet names, internal hostnames with domains, IP addresses, ports
    paired with addresses, Wi-Fi names and passwords.
 
+### What earlier reviews caught that the patterns missed
+
+Few-shot examples help a reviewer most (Ahmed et al., MSR 2026; see `research/`). These are real misses from
+earlier runs, described without their values. Look for more of the same:
+
+- A multi-line SSH private key printed inside an environment-variable listing (`env`, `printenv`, `ps e`), its
+  lines joined by spaces with no `BEGIN` line. Any run of long base64 chunks next to secret names is suspect.
+- Share links the pattern pass didn't know: ChatGPT share links and Google Drive/Sheets links quoted in issue
+  comments. (Most are patterns now; other services' share links may still slip through.)
+- `tailscale status` output: a list of peers with hostnames, users, OS and last-seen times, and single tailnet
+  hostnames.
+- Individual people's phone numbers (brokers, landlords, contacts) on vendor or listing pages, as opposed to a
+  company's main line.
+- Excerpts of a pre-redacted meeting transcript and its notes, read from the private staging drop box.
+- Quoted figures from vendor documents marked confidential, and personal names in a document's metadata.
+- A process listing showing the run's own GitHub token (`ghs_...`). The patterns catch these, but check that
+  nothing nearby printed the same token in another form.
+
 Fine to keep: the lab's public code and docs, public GitHub content, names of lab members in
 their public roles (authors, commenters, PR assignees), vendor contact pages, public web pages,
 commit SHAs, run IDs, and the Raspberry Pi device names already in the public repos.
