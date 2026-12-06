@@ -447,6 +447,76 @@
     "hf": "r21/v3/fabrication_tour.mp4"
    }
   ],
+  "../r21/icpms.mp4": [
+   {
+    "id": "plQ4Otim7XE",
+    "sha256": "e4bd25551a0909f38cf79dc8a81b23ea3cc8d706cfff71bb6f1cc49234c6bbef",
+    "bytes": 10193086,
+    "commit": "729663e",
+    "uploaded": "2026-12-05T23:24:12Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "superseded_by": "Es23IkHoa7Q",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": []
+   },
+   {
+    "id": "Es23IkHoa7Q",
+    "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
+    "bytes": 10134783,
+    "commit": "a979e66",
+    "uploaded": "2026-12-05T23:39:42Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "superseded_by": "60EEvdaVir4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "plQ4Otim7XE"
+    ]
+   },
+   {
+    "id": "60EEvdaVir4",
+    "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3",
+    "bytes": 10145093,
+    "commit": "218ca29",
+    "uploaded": "2026-12-06T01:41:50Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "Es23IkHoa7Q"
+    ],
+    "seconds": 116
+   }
+  ],
+  "../r21/instruments/cubxl_corrosion.mp4": [
+   {
+    "id": "E7Ap22k2g0A",
+    "sha256": "6340948cf820fb67767fd817573bc043c62c40e004976fbf65694f25a1d56831",
+    "bytes": 18392161,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:37:04Z",
+    "title": "Vertical cloud lab: the CubXL set up for corrosion testing (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/cubxl_corrosion.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [
+     "5EjJjsct7BI"
+    ],
+    "seconds": 102
+   }
+  ],
   "../r21/instruments/ded.mp4": [
    {
     "id": "4tIAfPqzqpo",
@@ -559,6 +629,23 @@
      "KAL58L6OMJU"
     ],
     "hf": "r21/v3/instruments/hip.mp4"
+   }
+  ],
+  "../r21/instruments/ot2_corrosion_prep.mp4": [
+   {
+    "id": "-Yu1D7RzNJc",
+    "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
+    "bytes": 7673769,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:26:15Z",
+    "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [],
+    "seconds": 26
    }
   ],
   "../r21/instruments/packaging.mp4": [
@@ -691,6 +778,23 @@
     "hf": "r21/v3/safety.mp4"
    }
   ],
+  "../r21/safety_batch.mp4": [
+   {
+    "id": "UQpwsU-9_V8",
+    "sha256": "6eb7c95bc7a6753f5a102d4f47680c7226034f15f1c3c2577c6d976e39dbf978",
+    "bytes": 23236620,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T08:37:41Z",
+    "title": "Vertical cloud lab: safety batch (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 112,
+    "file": "out/r21/safety_batch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/safety_batch.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/safety_batch_r21_props.mp4": [
    {
     "id": "R89AvyzpXHw",
@@ -709,6 +813,23 @@
     "hf": "r21/v3/safety_batch_r21_props.mp4"
    }
   ],
+  "../r21/scaleup.mp4": [
+   {
+    "id": "HE3rKBqXDlU",
+    "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
+    "bytes": 19188852,
+    "commit": "61e2779",
+    "uploaded": "2026-12-06T00:01:15Z",
+    "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/scaleup.mp4",
+    "round": 21,
+    "run": "V2",
+    "notified_subscribers": false,
+    "replaces": [],
+    "seconds": 120
+   }
+  ],
   "../r21/vlm_coupling.mp4": [
    {
     "id": "wu6JNEw7YWo",
@@ -725,6 +846,42 @@
     "file": "out/r21/vlm_coupling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v3/vlm_coupling.mp4)",
     "replaces": [],
     "hf": "r21/v3/vlm_coupling.mp4"
+   }
+  ],
+  "../r21v4/machining_route.mp4": [
+   {
+    "id": "VskChD1ObQU",
+    "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
+    "bytes": 19611411,
+    "commit": "3a33eae",
+    "uploaded": "2026-12-06T00:44:26Z",
+    "title": "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "clip (round 21, V4)",
+    "seconds": 64,
+    "hf": "r21/v4/machining_route.mp4",
+    "round": 21,
+    "run": "V4",
+    "replaces": []
+   }
+  ],
+  "../r21v4/v4_checks.mp4": [
+   {
+    "id": "GeMdjoeXbp8",
+    "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
+    "bytes": 13948640,
+    "commit": "01569f3",
+    "uploaded": "2026-12-06T02:34:33Z",
+    "title": "Vertical lab, round 21 (V4): the changes, checked in short renders",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "check renders (round 21, V4)",
+    "seconds": 136,
+    "hf": "r21/v4/v4_checks.mp4",
+    "round": 21,
+    "run": "V4",
+    "replaces": []
    }
   ],
   "alloy_atomize.mp4": [
@@ -2006,146 +2163,6 @@
     "uploaded": "2026-11-04T06:32:22Z",
     "title": "Vertical cloud lab, warehouse version: two MiR250 + UR10e units on an open floor",
     "privacy": "unlisted"
-   }
-  ],
-  "../r21/instruments/ot2_corrosion_prep.mp4": [
-   {
-    "id": "-Yu1D7RzNJc",
-    "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
-    "bytes": 7673769,
-    "commit": "b9d49e4",
-    "uploaded": "2026-12-05T22:26:15Z",
-    "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": [],
-    "seconds": 26
-   }
-  ],
-  "../r21/instruments/cubxl_corrosion.mp4": [
-   {
-    "id": "E7Ap22k2g0A",
-    "sha256": "6340948cf820fb67767fd817573bc043c62c40e004976fbf65694f25a1d56831",
-    "bytes": 18392161,
-    "commit": "b9d49e4",
-    "uploaded": "2026-12-05T22:37:04Z",
-    "title": "Vertical cloud lab: the CubXL set up for corrosion testing (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/instruments/cubxl_corrosion.mp4",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": [
-     "5EjJjsct7BI"
-    ],
-    "seconds": 102
-   }
-  ],
-  "../r21/icpms.mp4": [
-   {
-    "id": "plQ4Otim7XE",
-    "sha256": "e4bd25551a0909f38cf79dc8a81b23ea3cc8d706cfff71bb6f1cc49234c6bbef",
-    "bytes": 10193086,
-    "commit": "729663e",
-    "uploaded": "2026-12-05T23:24:12Z",
-    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/icpms.mp4",
-    "superseded_by": "Es23IkHoa7Q",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": []
-   },
-   {
-    "id": "Es23IkHoa7Q",
-    "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
-    "bytes": 10134783,
-    "commit": "a979e66",
-    "uploaded": "2026-12-05T23:39:42Z",
-    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/icpms.mp4",
-    "superseded_by": "60EEvdaVir4",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": [
-     "plQ4Otim7XE"
-    ]
-   },
-   {
-    "id": "60EEvdaVir4",
-    "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3",
-    "bytes": 10145093,
-    "commit": "218ca29",
-    "uploaded": "2026-12-06T01:41:50Z",
-    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/icpms.mp4",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": [
-     "Es23IkHoa7Q"
-    ],
-    "seconds": 116
-   }
-  ],
-  "../r21/scaleup.mp4": [
-   {
-    "id": "HE3rKBqXDlU",
-    "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
-    "bytes": 19188852,
-    "commit": "61e2779",
-    "uploaded": "2026-12-06T00:01:15Z",
-    "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
-    "privacy": "unlisted",
-    "hf": "r21/v2/scaleup.mp4",
-    "round": 21,
-    "run": "V2",
-    "notified_subscribers": false,
-    "replaces": [],
-    "seconds": 120
-   }
-  ],
-  "../r21v4/machining_route.mp4": [
-   {
-    "id": "VskChD1ObQU",
-    "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
-    "bytes": 19611411,
-    "commit": "3a33eae",
-    "uploaded": "2026-12-06T00:44:26Z",
-    "title": "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D)",
-    "privacy": "unlisted",
-    "notified_subscribers": false,
-    "kind": "clip (round 21, V4)",
-    "seconds": 64,
-    "hf": "r21/v4/machining_route.mp4",
-    "round": 21,
-    "run": "V4",
-    "replaces": []
-   }
-  ],
-  "../r21v4/v4_checks.mp4": [
-   {
-    "id": "GeMdjoeXbp8",
-    "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
-    "bytes": 13948640,
-    "commit": "01569f3",
-    "uploaded": "2026-12-06T02:34:33Z",
-    "title": "Vertical lab, round 21 (V4): the changes, checked in short renders",
-    "privacy": "unlisted",
-    "notified_subscribers": false,
-    "kind": "check renders (round 21, V4)",
-    "seconds": 136,
-    "hf": "r21/v4/v4_checks.mp4",
-    "round": 21,
-    "run": "V4",
-    "replaces": []
    }
   ]
  },

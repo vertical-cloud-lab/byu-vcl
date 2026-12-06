@@ -1,0 +1,39 @@
+{
+ "run": "M1",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/303",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/m1",
+ "private": true,
+ "note": "Round 21's merged-scene renders, queue M1 (render_r21.py Q1): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
+ "files": {
+  "safety_batch.mp4": {
+   "job": "safety_batch",
+   "file": "vertical-lab/out/r21/safety_batch.mp4",
+   "sha256": "6eb7c95bc7a6753f5a102d4f47680c7226034f15f1c3c2577c6d976e39dbf978",
+   "bytes": 23236620,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1675,
+   "seconds": 111.67,
+   "rendered": "2026-12-06T08:37:16Z",
+   "audit": {
+    "file": "out/collisions/safety_batch.json",
+    "fps": 15,
+    "frames_checked": 946,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/safety_batch.mp4",
+    "revision": "5873b55"
+   },
+   "youtube": "UQpwsU-9_V8"
+  }
+ }
+}

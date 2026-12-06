@@ -1,7 +1,7 @@
 {
  "name": "safety_batch",
  "fps": 15,
- "n_frames": 1014,
+ "n_frames": 1675,
  "size": [
   1280,
   720
@@ -20,40 +20,83 @@
    "end_frame": 250
   },
   {
+   "label": "Working at height (#484): the lift's bay",
+   "caption": "A 32 ft electric slab scissor parks and charges in a taped 2.4 x 3.45 m bay at the aisle's west end, a forbidden zone in the MiR fleet's map. Behind it, the gear cabinet: harnesses, restraint lanyards, hard hats, tool tethers. The drop-zone kit's eight stanchions stand chained round the lift, to ring a job 3 m out.",
+   "start_frame": 251,
+   "end_frame": 385
+  },
+  {
    "label": "The gas bank (#470)",
    "caption": "Eight cylinders chained in a strut frame west of the glovebox, the argon changeover over two of them, the cylinder truck chained at its end, the shut-off where the line comes in; its keep-out is taped.",
-   "start_frame": 251,
-   "end_frame": 363
+   "start_frame": 386,
+   "end_frame": 498
+  },
+  {
+   "label": "Respiratory protection (#472): the clean side",
+   "caption": "On rack W, the respirator cabinet (a bag per wearer, spare P100s, N95s) with the PAPR charging shelf on top, out of every classified area; past it, the respirator wash station, tempered water and a drying rack, apart from the hand-wash sink. Fit tests stay in the office.",
+   "start_frame": 499,
+   "end_frame": 626
+  },
+  {
+   "label": "Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
+   "caption": "At the mat where people go in: RESPIRATOR REQUIRED FOR THE LISTED TASKS, and below it the chemical hygiene plan's printed SDS binder for the metal powders. The glovebox's west face carries the designated-area sign for particularly hazardous substances.",
+   "start_frame": 627,
+   "end_frame": 754
   },
   {
    "label": "Kits on the station's post (#478, #476, #485)",
    "caption": "On each hot or powder station's Class D post, above the B570: a fire blanket and a hydrogel burn kit, a dropped-vial kit, a copper ground bar. One point for all of it.",
-   "start_frame": 364,
-   "end_frame": 483
+   "start_frame": 755,
+   "end_frame": 874
   },
   {
    "label": "The electrical bay (#481) and the isolation boards (#474)",
    "caption": "Behind the Shuttles, in two bays of racking: T1 and T2 on pads, LP-N, LP-S and PP-4 on strut, the NEC working space hatched in front of each. Each Shuttle's disconnect is lowered to 1.3-1.8 m on its back, with its valves and lockout station A.",
-   "start_frame": 484,
-   "end_frame": 617
+   "start_frame": 875,
+   "end_frame": 1008
+  },
+  {
+   "label": "Exposure monitoring (#487): the DustTrak",
+   "caption": "A DustTrak photometer on its tripod, charged in its cabinet behind the packaging bench, is carried to any station's AirGradient to set the lab's own correction factors and to chase an alarm. At the rePowder, the earplugs now hang under a HEARING PROTECTION sign.",
+   "start_frame": 1009,
+   "end_frame": 1150
   },
   {
    "label": "Behind the fume hood (#482, #486, #479, #476)",
    "caption": "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the burn station and an ABC unit on the hood's back.",
-   "start_frame": 618,
-   "end_frame": 751
+   "start_frame": 1151,
+   "end_frame": 1284
   },
   {
    "label": "The people's door, also the visitors' (#483, #475)",
    "caption": "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the walkway between the fume hood and the DED. The belts are up only during a tour.",
-   "start_frame": 752,
-   "end_frame": 878
+   "start_frame": 1285,
+   "end_frame": 1411
+  },
+  {
+   "label": "The chemical hygiene plan's SDS station (#486)",
+   "caption": "Inside the people's door, a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up: the SDS for every chemical on the floor (1910.1200(g)(8)). The QR codes on the trays, hoods and cabinets open the same pages.",
+   "start_frame": 1412,
+   "end_frame": 1539
   },
   {
    "label": "From above",
-   "caption": "Hatched red: NEC working space. Hatched yellow: an exit's keep-clear floor. Red outline: the chargers' 3 ft and the gas bank's keep-out. Yellow: the visitor bay. Nobody is cut off from a door; the farthest walk to one is 16.5 m.",
-   "start_frame": 879,
-   "end_frame": 1013
+   "caption": "Hatched red and white: NEC working space. Hatched yellow and black: an exit's keep-clear floor. Red outline: the chargers' 3 ft and the gas bank's keep-out. Yellow: the visitor bay; a yellow and black edge, the lift's bay. Nobody is cut off from a door; the farthest walk to one is 16.5 m.",
+   "start_frame": 1540,
+   "end_frame": 1674
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/safety_batch.mp4",
+  "sha256": "6eb7c95bc7a6753f5a102d4f47680c7226034f15f1c3c2577c6d976e39dbf978",
+  "bytes": 23236620,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/safety_batch.mp4",
+   "revision": "5873b55"
+  },
+  "youtube": "UQpwsU-9_V8",
+  "round": 21,
+  "run": "M1"
+ }
 }
