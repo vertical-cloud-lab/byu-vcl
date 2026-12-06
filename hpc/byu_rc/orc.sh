@@ -475,7 +475,7 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     python3 "$HERE/twin_orc.py" scrub "$tmp" >&2
     out="$WORK/fetch/$WHAT-$stamp.tar.gz"
     tar -czf "$out" -C "$tmp" .
-    rm -rf "$tmp"
+    rm -rf "$tmp" 2> /dev/null || true   # NFS can refuse at first ("Directory not empty"); it is only clean-up
     echo "${out#"$HOME"/}"
 }
 
@@ -545,17 +545,24 @@ packed_path() {
     sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -oE '[A-Za-z0-9._/~-]*fetch/[A-Za-z0-9._-]+\.tar\.gz' || true; } | tail -n1
 }
 
+# pack ARGS on ORC over the connection, printing the tarball's path. Its messages come back on stderr with home paths
+# scrubbed: on 2026-12-06 a failed clean-up there printed the home directory, username included, in full.
+orc_pack() {
+    ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack $*\"" 2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) |
+        packed_path
+}
+
 fetch() {  # on the runner
     local top remote tmp name plan="$3"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     top="$(git -C "$HERE" rev-parse --show-toplevel)"
     case "$WHAT" in
-    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | packed_path)" ;;
+    smoke) remote="$(orc_pack smoke)" || die "pack failed on ORC" ;;
     twin)
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
-        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | packed_path)"
+        remote="$(orc_pack twin "$plan")" || die "pack failed on ORC"
         ;;
-    lpbf) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack lpbf ${plan:-video2_install}\"" | packed_path)" ;;
+    lpbf) remote="$(orc_pack lpbf "${plan:-video2_install}")" || die "pack failed on ORC" ;;
     *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE]" ;;
     esac
     case "$remote" in vcl_hpc/fetch/*.tar.gz | */fetch/*.tar.gz) ;; *) die "pack failed on ORC" ;; esac
