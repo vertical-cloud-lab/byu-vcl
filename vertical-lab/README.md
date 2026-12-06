@@ -151,7 +151,7 @@ arm and moving-part counts.
 | Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 frames | Bay cameras, frames | Nearest a bay camera | The audit-only pass (`r21m1`): frames, arm, moving parts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ch. 1, charge (`alloy_charge`) | 3,572 (3,572) | 4 (4) | 0 (0) | 0 (0) | 0 (0) | 43.1 mm (43.1 mm) | 3,572, 4, 0 |
-| Ch. 2, atomize (`alloy_atomize`) | 3,391 (3,391) | 76 (0) | 0 (0) | pending (0) | pending (0) | pending (387.7 mm) | pending |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 (3,391) | 76 (0) | 0 (0) | 0 (0) | 0 (0) | 387.7 mm (387.7 mm) | 3,391, 0, 0 |
 | Ch. 3, print (`alloy_print`) | 3,410 (3,410) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 496.4 mm (496.4 mm) | 3,410, 0, 0 |
 | Ch. 4, powder checks (`alloy_powder`) | 2,634 (2,634) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (63.8 mm) | pending |
 | Ch. 5, cut and test (`alloy_workflow`) | 5,734 (5,734) | 2 (2) | 1 (1) | 0 (0) | 0 (0) | 429.7 mm (429.7 mm) | 5,734, 2, 1 |
