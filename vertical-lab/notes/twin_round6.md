@@ -2062,4 +2062,8 @@ each, xz-compressed. A checkpoint is uploaded with each wave: a network run's is
   `stock`, if Sterling wants these never waited for too.
 * **Option D** (14.9): a full row at each readout day, so the grid's seeds 0-11 come from the decade rows.
 * **The market:** the sites that blocked the search (14.2). There are also no data on duds by source; the P(dud)
-  table in 14.1 is assumed.
+  table in 14.1 is assumed. The refreshed listings are in `out/twin6/market6c/`; nothing was posted to issue 424.
+
+Any of the code above (`like6`/`tables6`, the switch, option D) changes `twin/`, and with it the tree every plan is
+pinned to. Build it before a plan's first wave and then re-cut the plans (14.10), re-run the tests and both GP checks
+(and `gpcheck6 write-r6c`, if a reference run changes). Or build it after the plan's last wave.
