@@ -1132,7 +1132,7 @@ Built on 2026-12-05 to prove the pipeline (request 11), not to show results. It 
   `veryfast`, 83 lines and 15.3 min of voice. The replay is seed 6 of 16, `like6.json`'s pick and the arm's median
   seed.
 - Committed beside it:
-  - the contact sheet `twoyears_sheet.png`, 31 frames under a banner;
+  - the contact sheet `twoyears_sheet.png`, 32 frames under a banner;
   - the script `twoyears_script.md`;
   - the record `twoyears_record.json`, with the commit, every segment's start and every line's time;
   - `twoyears.srt`, `footage_used.json` and the check `twoyears_check.json`;

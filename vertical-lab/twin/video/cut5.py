@@ -860,7 +860,11 @@ def sheet_moments(rec: dict) -> list:
         for fr_, lab in ((0.12, "composition"), (0.25, "Scheil"), (0.36, "AM module"), (0.46, "atomizing"),
                          (0.66, "SEM"), (0.78, "heat treatment, tensile"), (0.9, "corrosion")):
             at("experiments", fr_, f"experiments: {lab}")
-    at("counters", 0.6, "counters")
+    if D.ROUND >= 6:                                       # the card filled in, then the replay's plots drawn out
+        at("counters", 0.5, "counters: what each counts")
+        at("counters", 0.97, "counters: reading the replay's plots")
+    else:
+        at("counters", 0.6, "counters")
     at("atomizer", 0.8, "atomizer: design targets")
     r0 = seg0["replay"][0]
     for key, lab in (("day.30", "replay: before the space"), ("room", "replay: the space is ready"),
