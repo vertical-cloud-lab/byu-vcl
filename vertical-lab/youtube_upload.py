@@ -548,6 +548,18 @@ def table(rec: dict) -> Path:
                          f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
                          f"{u.get('cut_from', '')} | {_link(u.get('superseded_by'))} |")
         lines.append("")
+    r21 = [(rel, u) for rel, lst in rec["videos"].items() if rel.startswith("../r21") for u in lst]
+    if r21:   # round 21's render runs (V4, #518): the files are kept in the Hugging Face dataset, not the repo
+        lines += ["## Round 21's render runs", "",
+                  "These files are not in the repo. Each is kept in the lab's private Hugging Face dataset "
+                  "`byu-vcl/vertical-lab-renders` (its path and sha256 are in `youtube.json` and in the run's "
+                  "`out/r21<run>.json`; `python3 keep_r21.py get <run> <file>` fetches one).", "",
+                  "| File | Video | Status | Length | Uploaded (UTC) | What |", "|---|---|---|---|---|---|"]
+        for rel, u in sorted(r21, key=lambda x: x[1]["uploaded"], reverse=True):
+            lines.append(f"| `{rel.removeprefix('../')}` | {_link(u['id'])} | {_status(u)} | "
+                         f"{stamp(u['seconds']) if u.get('seconds') else ''} | {u['uploaded'][:16].replace('T', ' ')} | "
+                         f"{u.get('kind', '')} |")
+        lines.append("")
     if rec.get("elsewhere"):
         lines += ["## Vertical-lab videos that no file on this branch stands behind", "",
                   "| Video | Status | Length | Uploaded (UTC) | Where it was made |", "|---|---|---|---|---|"]

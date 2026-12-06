@@ -38,6 +38,14 @@ Cut from the long-forms by `highlight.py` and `highlight_overview.py` (PR #390).
 | highlight | [`vertical_lab_highlight_r15.mp4`](highlight/vertical_lab_highlight_r15.mp4) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) | unlisted | 2:42 | 2026-11-25 23:35 | round 15's long-form (79FL6mTFSsI) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) |
 | highlight | an earlier cut of `vertical_lab_highlight_r15.mp4`, not in the repo | [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY) | unlisted | 2:49 | 2026-11-25 22:22 | round 15's long-form (79FL6mTFSsI) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) |
 
+## Round 21's render runs
+
+These files are not in the repo. Each is kept in the lab's private Hugging Face dataset `byu-vcl/vertical-lab-renders` (its path and sha256 are in `youtube.json` and in the run's `out/r21<run>.json`; `python3 keep_r21.py get <run> <file>` fetches one).
+
+| File | Video | Status | Length | Uploaded (UTC) | What |
+|---|---|---|---|---|---|
+| `r21v4/machining_route.mp4` | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | unlisted | 1:04 | 2026-12-06 00:44 | clip (round 21, V4) |
+
 ## Vertical-lab videos that no file on this branch stands behind
 
 | Video | Status | Length | Uploaded (UTC) | Where it was made |
