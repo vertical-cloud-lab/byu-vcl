@@ -1222,7 +1222,26 @@
     "seconds": 112,
     "file": "out/r21/safety_batch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/safety_batch.mp4)",
     "replaces": [],
-    "hf": "r21/m1/safety_batch.mp4"
+    "hf": "r21/m1/safety_batch.mp4",
+    "superseded_by": "K8-an125CDk"
+   },
+   {
+    "id": "K8-an125CDk",
+    "sha256": "909787ef7e566497b789349328bab202071f3063fdfb798aa41d905de8903458",
+    "bytes": 24203430,
+    "commit": "bd3ecfc",
+    "uploaded": "2026-12-06T13:49:45Z",
+    "title": "Vertical cloud lab: the safety batch on the floor, a walk round its 18 topics (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V5",
+    "seconds": 113,
+    "file": "out/r21/safety_batch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v5/safety_batch.mp4)",
+    "replaces": [
+     "UQpwsU-9_V8"
+    ],
+    "hf": "r21/v5/safety_batch.mp4"
    }
   ],
   "../r21/safety_batch_r21_props.mp4": [

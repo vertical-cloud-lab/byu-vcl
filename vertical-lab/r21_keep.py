@@ -15,6 +15,7 @@ use). Record each file's path and sha256 in the clip's JSON."
     R21_RUN=m1 python3 r21_keep.py hf Q1         # round 21's merge: the merged-scene queues Q1 and Q2 (render_r21.py)
                                                  #   keep theirs as m1 and m2: r21/m1/<rel>, out/r21m1.json, run M1
                                                  #   (a queue's name stands for its jobs' files)
+    R21_RUN=v5 python3 r21_keep.py hf safety_batch    # round 21, part 3: a re-render a fix needed -> r21/v5/
 
 The dataset is private (V4 made it, issue 518, with one folder per render run: r21/v2/, r21/v3/, r21/v4/); fetching
 needs HF_TOKEN. The upload token is YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload and read only).
@@ -66,6 +67,13 @@ OWN["safety_batch_r21_props.mp4"] = (
     "sign), the chemical hygiene plan (#486: the SDS station, the powder SDS binder, the designated-area sign) and "
     "exposure monitoring (#487: the DustTrak, the HEARING PROTECTION sign), at the safety walk's five new stops.")
 
+# round 21, part 3 (V5): the walk's own title, in place of the file's name that Q1's upload has
+OWN["safety_batch.mp4"] = (
+    "Vertical cloud lab: the safety batch on the floor, a walk round its 18 topics",
+    "A walk round the floor's safety batch (PRs #470-#487): one count and one spot for each item, checked against the "
+    "machines, the MiR250s' docks, lanes and turning circles, the arms' reach and the walks to the three doors. This "
+    "render's move from the DustTrak to the fume hood rises over the floor through a via point, and the people's door "
+    "stop names #473's hand-wash sink.")
 
 def sh(*a) -> str:
     return subprocess.run(a, capture_output=True, text=True, cwd=HERE).stdout
@@ -107,6 +115,8 @@ def manifest() -> dict:
     return load(MANIFEST, {"run": RUN_LABEL, "issue": f"https://github.com/vertical-cloud-lab/byu-vcl/issues/{ISSUE}",
                            "dataset": REPO_ID, "dataset_dir": HF_DIR, "private": True,
                            "note": ("Round 21's group B renders (the integration plan's V3)" if RUN == "v3" else
+                                    "Round 21, part 3's re-renders (V5): only what a fix touched, the safety walk's "
+                                    "move to the fume hood with a via point" if RUN == "v5" else
                                     f"Round 21's merged-scene renders, queue {RUN_LABEL} (render_r21.py Q{RUN[1:]})")
                                    + ": each file as rendered "
                                    "into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with "
@@ -230,7 +240,9 @@ def describe(rel: str, commit: str, replaces: list[str], fps: float) -> tuple[st
         head.append(YU.clean(f"{YU.LAB[rel][1]} Part of {REPO}#303."))
     else:
         head.append(f"A clip of the vertical cloud lab animations ({REPO}#303).")
-    head.append(f"Round 21's render, 1280 x 720 at {fps:g} fps, on the current code (the long-form's copy was cut "
+    head.append(f"Round 21, part 3's render, 1280 x 720 at {fps:g} fps, on the current code; round 21's long-form takes "
+                f"this file from the lab's dataset. Rendered from CAD models, not filmed." if RUN == "v5" else
+                f"Round 21's render, 1280 x 720 at {fps:g} fps, on the current code (the long-form's copy was cut "
                 f"from an older render's YouTube copy). Rendered from CAD models, not filmed.")
     tail = []
     if row and row.get("source"):

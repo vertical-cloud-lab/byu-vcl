@@ -1867,10 +1867,13 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
      "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "
      "burn station and an ABC unit on the hood's back.", [(3500.0, -10900.0, 3200.0), (1000.0, -8500.0, 600.0),
-                                                          (0, 0, 1)], 5.5, 3.5),
-    ("The people's door, also the visitors' (#483, #475)",
+                                                          (0, 0, 1)], 6.5, 3.5),    # V5: 5.5 s, + 1 for the via
+    # round 21 (V5): #473 named here, where its sink is in view. The long-form's check that every topic of the batch
+    # is named in a caption (longform.py safety-check) found it and #471 named nowhere
+    ("The people's door, also the visitors' (#483, #475, #473)",
      "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the "
-     "walkway between the fume hood and the DED. The belts are up only during a tour.",
+     "walkway between the fume hood and the DED. The belts are up only during a tour. By the door, S1, a hand-wash "
+     "sink (#473): a sensor faucet, its own 4 gal heater, touch-free soap and towels.",
      [(5900.0, -8100.0, 4800.0), (3900.0, -11700.0, 200.0), (0, 0, 1)], 5.0, 3.5),
     ("The chemical hygiene plan's SDS station (#486)",
      "Inside the people's door, a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up: the SDS for "
@@ -1885,6 +1888,13 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
 NEW_STOPS = ("Working at height (#484): the lift's bay", "Respiratory protection (#472): the clean side",
              "Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
              "Exposure monitoring (#487): the DustTrak", "The chemical hygiene plan's SDS station (#486)")
+# round 21 (V5, PR #318): a via point for the one move that needs it. In Q1's render (PR #539, frames about 1,165 to
+# 1,210) the straight move from the DustTrak's stop, now on rack N behind the packaging bench, to the fume hood's flew
+# at bench height close past the DED's dark cabinets. Sterling, 2026-12-06: "Add a higher via point". The camera passes
+# through VIA[label] halfway, so it rises over the floor's middle, already looking at the hood's corner, and comes down
+# into the viewing bay (via_move)
+VIA = {"Behind the fume hood (#482, #486, #479, #476)": [(6200.0, -5200.0, 7500.0), (1800.0, -8600.0, 400.0),
+                                                        (0, 0, 1)]}
 CHECK_EXTRA = [("Exposure monitoring (#487): HEARING PROTECTION",
                 "The rePowder's earplug dispenser, now under its HEARING PROTECTION sign at eye level.",
                 [(-3300.0, -1500.0, 2300.0), (-2525.0, -200.0, 1500.0), (0, 0, 1)], 3.0, 3.0)]
@@ -2007,9 +2017,25 @@ def clip() -> str:
     sc.cam = STOPS[0][2]
     sc.intro = 0.8
     for label, caption, cam, sec, hold in STOPS:
-        sc.step(label, caption, sec, None, hold=hold, cam_to=cam)
+        if label in VIA:
+            sc.step(label, caption, sec, via_move(sc, sc.cam, cam, VIA[label]), hold=hold)
+        else:
+            sc.step(label, caption, sec, None, hold=hold, cam_to=cam)
     sc.save()
     return "safety_batch"
+
+
+def via_move(sc, cam_from, cam_to, via):
+    """update(e) for Scene.step (round 21, V5): the camera from cam_from to cam_to through `via` at e = 0.5, eye, look
+    and up each on the quadratic Bezier curve through the three points (its control point 2 via - (from + to) / 2), so
+    it passes the via point without stopping there and keeps the step's easing."""
+    a3 = [np.array(v, float) for v in cam_from]
+    b3 = [np.array(v, float) for v in cam_to]
+    c3 = [2.0 * np.array(v, float) - (a + b) / 2.0 for a, b, v in zip(a3, b3, via)]
+
+    def update(e):
+        sc.cam = [tuple((1 - e) ** 2 * a + 2 * e * (1 - e) * c + e ** 2 * b) for a, b, c in zip(a3, b3, c3)]
+    return update
 
 
 if __name__ == "__main__":

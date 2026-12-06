@@ -1,7 +1,7 @@
 {
  "name": "safety_batch",
  "fps": 15,
- "n_frames": 1675,
+ "n_frames": 1691,
  "size": [
   1280,
   720
@@ -65,38 +65,38 @@
    "label": "Behind the fume hood (#482, #486, #479, #476)",
    "caption": "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the burn station and an ABC unit on the hood's back.",
    "start_frame": 1151,
-   "end_frame": 1284
+   "end_frame": 1300
   },
   {
-   "label": "The people's door, also the visitors' (#483, #475)",
-   "caption": "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the walkway between the fume hood and the DED. The belts are up only during a tour.",
-   "start_frame": 1285,
-   "end_frame": 1411
+   "label": "The people's door, also the visitors' (#483, #475, #473)",
+   "caption": "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the walkway between the fume hood and the DED. The belts are up only during a tour. By the door, S1, a hand-wash sink (#473): a sensor faucet, its own 4 gal heater, touch-free soap and towels.",
+   "start_frame": 1301,
+   "end_frame": 1427
   },
   {
    "label": "The chemical hygiene plan's SDS station (#486)",
    "caption": "Inside the people's door, a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up: the SDS for every chemical on the floor (1910.1200(g)(8)). The QR codes on the trays, hoods and cabinets open the same pages.",
-   "start_frame": 1412,
-   "end_frame": 1539
+   "start_frame": 1428,
+   "end_frame": 1555
   },
   {
    "label": "From above",
    "caption": "Hatched red and white: NEC working space. Hatched yellow and black: an exit's keep-clear floor. Red outline: the chargers' 3 ft and the gas bank's keep-out. Yellow: the visitor bay; a yellow and black edge, the lift's bay. Nobody is cut off from a door; the farthest walk to one is 16.5 m.",
-   "start_frame": 1540,
-   "end_frame": 1674
+   "start_frame": 1556,
+   "end_frame": 1690
   }
  ],
  "kept": {
   "file": "vertical-lab/out/r21/safety_batch.mp4",
-  "sha256": "6eb7c95bc7a6753f5a102d4f47680c7226034f15f1c3c2577c6d976e39dbf978",
-  "bytes": 23236620,
+  "sha256": "909787ef7e566497b789349328bab202071f3063fdfb798aa41d905de8903458",
+  "bytes": 24203430,
   "hf": {
    "repo": "byu-vcl/vertical-lab-renders",
-   "path": "r21/m1/safety_batch.mp4",
-   "revision": "5873b55"
+   "path": "r21/v5/safety_batch.mp4",
+   "revision": "c6d738b"
   },
-  "youtube": "UQpwsU-9_V8",
+  "youtube": "K8-an125CDk",
   "round": 21,
-  "run": "M1"
+  "run": "V5"
  }
 }
