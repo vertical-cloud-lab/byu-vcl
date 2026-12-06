@@ -220,7 +220,11 @@ What the first run ran into, all fixed here except the last:
    unversioned `module load ffmpeg` gives `ffmpeg/7.0.1-pzg5pll`, which has no libx264. The job now loads
    `ffmpeg/7.0.1-3nxkwho` (`FFMPEG_MODULE`). The render job was still in its wait loop, so the encode went again
    inside it (`srun --jobid=<job> --overlap bash <script>`, with that module), on the same node.
-5. **Zen, Unreal's local cache server, can't start on the NFS home.** It can't take its lock in `~/.config/Epic`
+5. **The editor logs its user id.** As each session ends it tries to send usage data to Epic, with a login id made
+   of the node's machine id and the ORC user id in hex (`loginid=`, `UserID=`). The compute nodes have no route out
+   ("Network is unreachable"), so nothing was sent, but the failed upload is logged with the id in it. `orc.sh pack`
+   now replaces it, along with the decimal user id, the username and home paths.
+6. **Zen, Unreal's local cache server, can't start on the NFS home.** It can't take its lock in `~/.config/Epic`
    (err 9), so every editor start waits 62 s, then falls back to the file cache there (random writes about 4 MB/s).
    Not fixed. Pointing Zen's data at a node-local disk might help.
 

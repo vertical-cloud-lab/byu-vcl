@@ -249,7 +249,7 @@
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 18 (connect to 98.86.187.182 port 443 from 192.168.219.2 port 53774 failed: Network is unreachable)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 19 (Failed to connect to datarouter.ol.epicgames.com port 443 after 2127 ms: Could not connect to server)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 20 (closing connection #0)
-[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=b73acbbe31aa4fecbabf13647681eccc-000059fe%7C%7Cb73acbbe31aa4fecbabf13647681eccc&AppEnvironment=datacollector-binary&UploadTyp
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=<loginid>&AppEnvironment=datacollector-binary&UploadTyp
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: request failed, libcurl error: 7 (Could not connect to server)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 0 (Hostname datarouter.ol.epicgames.com was found in DNS cache)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 1 (  Trying 174.129.195.155:443...)
@@ -270,7 +270,7 @@
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 16 (connect to 98.86.187.182 port 443 from 192.168.219.2 port 53782 failed: Network is unreachable)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 17 (Failed to connect to datarouter.ol.epicgames.com port 443 after 10261 ms: Could not connect to server)
 [2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 18 (closing connection #2)
-[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=b73acbbe31aa4fecbabf13647681eccc-000059fe%7C%7Cb73acbbe31aa4fecbabf13647681eccc&AppEnvironment=datacollector-binary&UploadTyp
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=<loginid>&AppEnvironment=datacollector-binary&UploadTyp
 [2026.12.06-05.58.30:402][  4]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
 [2026.12.06-05.58.30:423][  4]LogPakFile: Destroying PakPlatformFile
 [2026.12.06-05.58.31:204][  4]LogExit: Exiting.

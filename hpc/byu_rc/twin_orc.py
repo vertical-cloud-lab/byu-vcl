@@ -170,6 +170,10 @@ def cmd_scrub(d: Path) -> int:
     user = os.environ.get("USER") or getpass.getuser()
     word = re.compile(r"\b" + re.escape(user) + r"\b") if user else None
     uid_word = re.compile(r"\b%d\b" % os.getuid())
+    # Unreal's login id is the node's machine id, a dash and the user id as eight hex digits; it prints it as
+    # loginid="..." and sends it to Epic as UserID=... (which the editor logs when the upload fails)
+    login_id = re.compile(r'(loginid="|UserID=)[^"&\s]+', re.I)
+    uid_hex = re.compile(r"(?<![0-9a-f])%08x(?![0-9a-f])" % os.getuid(), re.I)
 
     def mentions(text: str) -> bool:
         return any(h in text for h in homes) or bool(word and word.search(text))
@@ -203,13 +207,14 @@ def cmd_scrub(d: Path) -> int:
         if word:
             new = word.sub("<user>", new)
         new = re.sub(r"/run/user/\d+", "/run/user/<uid>", new)   # e.g. Blender's "Failed to create secure directory"
+        new = uid_hex.sub("<uid>", login_id.sub(r"\1<loginid>", new))
         if p.suffix not in (".json", ".jsonl", ".tsv", ".csv"):  # logs: the numeric user id anywhere (Unreal's)
             new = uid_word.sub("<uid>", new)
         if new != text:
             p.write_text(new, encoding="utf-8")
             changed += 1
-    print(f"scrub: {changed} text files had home paths or the username replaced; {checked} rows and event logs "
-          f"checked, {len(bad)} with a mention")
+    print(f"scrub: {changed} text files had home paths, the username or the user id replaced; {checked} rows and "
+          f"event logs checked, {len(bad)} with a mention")
     if bad:
         print("these rows or event logs mention the home directory or the username, so nothing is packed: "
               + ", ".join(bad[:10]))
