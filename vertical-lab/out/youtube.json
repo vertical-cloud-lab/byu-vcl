@@ -136,6 +136,21 @@
     "hf": "byu-vcl/vertical-lab-renders:r21/v4/machining_route.mp4"
    }
   ],
+  "../r21v4/v4_checks.mp4": [
+   {
+    "id": "GeMdjoeXbp8",
+    "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
+    "bytes": 13948640,
+    "commit": "01569f3",
+    "uploaded": "2026-12-06T02:34:33Z",
+    "title": "Vertical lab, round 21 (V4): the changes, checked in short renders",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "kind": "check renders (round 21, V4)",
+    "seconds": 136,
+    "hf": "byu-vcl/vertical-lab-renders:r21/v4/v4_checks.mp4"
+   }
+  ],
   "alloy_atomize.mp4": [
    {
     "id": "znw55hE_dGs",

@@ -116,6 +116,21 @@
    "seconds": 12.67,
    "code_commit": "7f55351",
    "kept": "2026-12-06T02:33:21Z"
+  },
+  "v4_checks.mp4": {
+   "path": "r21/v4/v4_checks.mp4",
+   "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
+   "bytes": 13948640,
+   "frames": 2039,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 135.93,
+   "code_commit": "01569f3",
+   "kept": "2026-12-06T02:34:14Z",
+   "youtube": "GeMdjoeXbp8"
   }
  }
 }

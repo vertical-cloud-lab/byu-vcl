@@ -44,6 +44,7 @@ These files are not in the repo. Each is kept in the lab's private Hugging Face 
 
 | File | Video | Status | Length | Uploaded (UTC) | What |
 |---|---|---|---|---|---|
+| `r21v4/v4_checks.mp4` | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) | unlisted | 2:16 | 2026-12-06 02:34 | check renders (round 21, V4) |
 | `r21v4/machining_route.mp4` | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | unlisted | 1:04 | 2026-12-06 00:44 | clip (round 21, V4) |
 
 ## Vertical-lab videos that no file on this branch stands behind
