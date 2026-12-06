@@ -138,6 +138,25 @@
     "replaces": []
    }
   ],
+  "../r21/bay_camera.mp4": [
+   {
+    "id": "SlC4PjDTct0",
+    "sha256": "4a86ea4cbe8164815bebe41ef5535a4a5823653a56ba5295b275f27eb0af6908",
+    "bytes": 7568612,
+    "commit": "87ac535",
+    "uploaded": "2026-12-06T09:45:41Z",
+    "title": "Vertical cloud lab: the overhead camera at the bay, and what it sees (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 33,
+    "file": "out/r21/bay_camera.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/bay_camera.mp4)",
+    "replaces": [
+     "QOtSLMDGElA"
+    ]
+   }
+  ],
   "../r21/dag/route_dag_ch1.mp4": [
    {
     "id": "7OnsMz56Aks",
@@ -1172,7 +1191,8 @@
     "commit": "b0e235e",
     "uploaded": "2026-11-04T20:46:54Z",
     "title": "Vertical cloud lab: the overhead camera at the bay, and what it sees (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "SlC4PjDTct0"
    }
   ],
   "fabrication/form4.mp4": [

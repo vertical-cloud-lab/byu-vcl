@@ -35,6 +35,35 @@
    },
    "youtube": "20CTNPXntMc"
   },
+  "bay_camera.mp4": {
+   "job": "svc_baycam",
+   "file": "vertical-lab/out/r21/bay_camera.mp4",
+   "sha256": "4a86ea4cbe8164815bebe41ef5535a4a5823653a56ba5295b275f27eb0af6908",
+   "bytes": 7568612,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 499,
+   "seconds": 33.27,
+   "rendered": "2026-12-06T09:44:52Z",
+   "audit": {
+    "file": "out/collisions/bay_camera.json",
+    "fps": 15,
+    "frames_checked": 358,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/bay_camera.mp4",
+    "revision": "4233fd0"
+   },
+   "youtube": "SlC4PjDTct0"
+  },
   "setup_lab.mp4": {
    "job": "setup",
    "file": "vertical-lab/out/r21/setup_lab.mp4",
