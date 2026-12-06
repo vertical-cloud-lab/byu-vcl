@@ -96,6 +96,10 @@ floor or prop file: only the renders' records.
   - [`out/youtube.json`](out/youtube.json), under `../r21/<clip>.mp4`, with `superseded_by` set on the upload it
     replaces.
 
+  [`out/youtube.md`](out/youtube.md) is written again from it (`python3 youtube_upload.py table`), which adds the 11
+  uploads to its round 21 table as run M1. That table's intro is fixed text in `youtube_upload.py` and names only V2
+  to V4's manifests.
+
   `R21_RUN=m1 python3 r21_keep.py fetch` fetches them and checks each sha256 (`HF_TOKEN`).
 
 ### Renders (round 21, Q1)
