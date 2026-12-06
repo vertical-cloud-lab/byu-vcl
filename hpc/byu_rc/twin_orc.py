@@ -242,18 +242,22 @@ def took(secs) -> str:
 
 
 def print_jobs(s: Path):
-    """orc.sh's sacct files: JobID|JobName|Partition|QOS|State|ExitCode|Submit|Start|End|Elapsed|NodeList, epoch s"""
+    """orc.sh's sacct files: JobID|JobName|Partition|QOS|State|ExitCode|Submit|Start|End|Elapsed|NodeList, epoch s,
+    and for lpbf also |Eligible: a job held by a dependency waits from when it became eligible, not from submission"""
     if not s.exists():
         return
-    jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") == 10]
+    jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") in (10, 11)]
     if not jobs:
         return
     print("**Jobs** (Slurm accounting as last read, by `orc.sh pack` or `status`; times UTC):\n")
     print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
     print("|---|---|---|---|---|---|---|---|---|")
-    for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes in jobs:
+    for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes, *rest in jobs:
         st = state if code in ("", "0:0") else f"{state} ({code})"
-        wait = took(int(start) - int(sub)) if sub.isdigit() and start.isdigit() else "not started"
+        elig = rest[0] if rest and rest[0].isdigit() else sub
+        wait = took(int(start) - int(elig)) if elig.isdigit() and start.isdigit() else "not started"
+        if elig != sub and elig.isdigit() and sub.isdigit() and int(elig) > int(sub) + 60:
+            wait += f", after {took(int(elig) - int(sub))} held for a dependency"
         print(f"| {job} | {name} | {part} | {qos} | {nodes} | {st} | {utc(sub)} | {wait} | {elapsed} |")
     print()
 
@@ -279,8 +283,13 @@ def cmd_lpbf_summary(d: Path):
         print("**Steps** (`chain.sh`'s `timing.tsv`; the 2026-12-01 RTX PRO 6000 beside it):\n")
         print("| Step | Scene | Start (UTC) | Took | Exit | 12-01, RTX PRO 6000 |")
         print("|---|---|---|---|---|---|")
+        fj = load(d / "frames.json") if (d / "frames.json").exists() else {}
         for step, name, a, b, code in rows:
             span = took(int(b) - int(a)) if a.isdigit() and b.isdigit() else "?"
+            if step == "render" and fj.get("count", 0) > 1 and a.isdigit():
+                per = (fj["last"] - fj["first"]) / (fj["count"] - 1)
+                span += (f": {took(fj['first'] - int(a))} to the first frame, then {fj['count']} frames in "
+                         f"{took(fj['last'] - fj['first'])}, {per:.3f} s a frame")
             print(f"| {step} | {name} | {utc(a, '%H:%M:%S')} | {span} | {code} | {RTX_PRO_6000.get(step, '')} |")
         print()
     frames = sorted((d / "frames").glob("frame_*.png")) if (d / "frames").exists() else []

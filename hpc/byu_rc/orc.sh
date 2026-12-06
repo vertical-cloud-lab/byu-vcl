@@ -493,9 +493,10 @@ pack_lpbf() {
     if [ -s "$LPBF_WORK/jobs.txt" ]; then
         cp "$LPBF_WORK/jobs.txt" "$d/jobs.txt"
         ids="$(awk '{print $1}' "$LPBF_WORK/jobs.txt" | paste -sd, -)"
+        # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
         SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
-            --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList > "$d/sacct.txt" \
-            2> /dev/null || rm -f "$d/sacct.txt"
+            --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
+            > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
         for id in $(awk '{print $1}' "$LPBF_WORK/jobs.txt"); do
             cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
         done
@@ -529,6 +530,10 @@ if ks:
     for k in pick:
         shutil.copy(fr[k], os.path.join(dst, "frame_%05d.png" % k))
     print("frames: %d rendered, kept %s" % (len(ks), pick), file=sys.stderr)
+    # when the first and the last frame were written: the render's own pace, without the editor's start-up
+    t = sorted(os.path.getmtime(p) for p in fr.values())
+    with open(os.path.join(os.path.dirname(dst), "frames.json"), "w") as fh:
+        fh.write('{"count": %d, "first": %.1f, "last": %.1f}\n' % (len(t), t[0], t[-1]))
 PY
     f="$root/out/$scene.mp4"
     if [ -f "$f" ]; then
