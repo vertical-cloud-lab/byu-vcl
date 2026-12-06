@@ -75,6 +75,25 @@ arm (a 230 mm cantilever, 16 × 6 mm: 6 mm is what the stack between the rungs a
 outside the rungs would be stiffer); the Z stage's lead screw; the balance reading 0.1 mg through a notch with the
 shutter shut.
 
+### Round 21 in the 9:22 clip (`animate.py workflow`)
+
+The clip's doser scenes run on v12 with the vial path: the arm stands the vial on the tines 41 mm outside the port; the
+shutter opens and the shuttle carries it in over the frame's upper -y rung and lowers it into the nest, its rim 44 mm
+under the exit; it backs out to the weighing point and the shutter shuts; out again after the dose. Captions and labels
+say v12 (the lid's hole, the electronics carriage on its two P16s, our shutter).
+
+Audit (`ARM_AUDIT=1 VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py audit_mir.py animate.py workflow`;
+`out/collisions/vlm_workflow*.json`):
+
+| | Frames | Arm | Moving parts | MiR250 bodies (3 units) | Bay cameras | Nearest |
+|---|---|---|---|---|---|---|
+| Round 19 (v5) | 1,425 | 0 | 0 | 0 | 0 | 90.7 mm |
+| Round 21 (v12) | 1,418 | 0 | 0 | 0 | 0 | 176.4 mm |
+
+The first audit on v12 had 84 frames of the UR10e's wrists 2 and 3 through v12's -y panel as the vial went onto the fork from above: the vial is now carried rack to shuttle to base with the gripper tilted 20 degrees about its closing axis (`vdown`: spin 180 at the shuttle, so the wrist leans away from the panel; 90 at the rack and the base). Tilted, the fingertips' corners reached 3 mm into the vial rack (2 frames of the second audit), so the vial is gripped 4 mm higher, everywhere it is held. The nearest bay-camera approach is 176.4 mm (frame 353, the arm's wrist 2), against round 19's 90.7.
+
+Check render: `out/r21v4/vlm_workflow.mp4` and its JSON (kept out of the repo), the clip's frames 460-649, 12.7 s: our shutter opening, the shuttle carrying the vial in over the upper rung and into the nest, and the dose, straight through the -y port and the balance's door (`cam_close`; from -x -y, v12's frame post and carousel hid the vial). Stills: `out/r21v4_stills/workflow_shuttle_in.jpg`, `workflow_dose.jpg`.
+
 Rounds 9-20 (v5) follow.
 
 # Rounds 9-20: chain carousel v5 on an A&D HR-202i (round 9)

@@ -767,7 +767,9 @@ def workflow(data, lab=True):
     p_cup = p_hand
     pan = C.vial_seat()
     cam_dose = [tuple(rig_w(pan + (-760.0, -980.0, 520.0))), tuple(rig_w(pan + (10.0, -40.0, 120.0))), (0, 0, 1)]
-    cam_close = [tuple(rig_w(pan + (-430.0, -520.0, 190.0))), tuple(rig_w(pan + (0.0, 0.0, 60.0))), (0, 0, 1)]
+    # round 21 (#518): the vial in the nest straight through the -y panel's port and the balance's door, 40 mm right of
+    # the shuttle's column (as alloy_charge's cam_close); from -x -y, v12's frame post and carousel hid it
+    cam_close = [tuple(rig_w(pan + (40.0, -420.0, 130.0))), tuple(rig_w(pan + (0.0, 0.0, 55.0))), (0, 0, 1)]
     cap = f"The {ROBOT_NAME} takes an empty 20 mL vial from the rack at the front of the tray and stands it upright " \
           "on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its " \
           "beaker on the pan to a hand, and no gripper fits between its frame's rungs."
