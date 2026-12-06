@@ -44,7 +44,7 @@
   "substep": 8,
   "label": "4/7",
   "offset": 0.5,
-  "text": "Earth makes first and a monitoring pair last, and power is switched only once that pair closes. The couplings are catalogue parts; the dock that drives them is our own design.",
+  "text": "Earth makes first and a monitoring pair last, and power is switched only once that pair closes. The couplings are catalog parts; the dock that drives them is our own design.",
   "source": "out/vlm_coupling.json caption; notes/coupling.md (The order things connect; What is ours)"
  },
  {
@@ -72,7 +72,7 @@
   "chapter": "safety",
   "part": "card",
   "offset": 0.5,
-  "text": "A metal powder fire needs a Class D agent, not water or carbon dioxide. Every station that handles powder has one within four metres, and each mobile base carries its own.",
+  "text": "A metal powder fire needs a Class D agent, not water or carbon dioxide. Every station that handles powder has one within four meters, and each mobile base carries its own.",
   "source": "notes/safety.md; out/safety.json (walks: 0.5-4.0 m), PR #379"
  },
  {
@@ -89,7 +89,7 @@
   "chapter": "safety",
   "part": "safety_other_assets.png",
   "offset": 0.5,
-  "text": "The building's own extinguishers hang on the racking, four metres or more from any Class D unit and signed differently. BYU's safety office still has to confirm the plan.",
+  "text": "The building's own extinguishers hang on the racking, four meters or more from any Class D unit and signed differently. BYU's safety office still has to confirm the plan.",
   "source": "notes/safety.md (The other safety assets; Open: BYU EHS), PR #379"
  },
  {
@@ -210,7 +210,7 @@
   "label": "4/6",
   "match": "the basket goes into the first vessel of IPA",
   "offset": 0.5,
-  "text": "The IPA stays in closed vessels standing in the baths' water, as the bath's maker requires for a flammable liquid. On the lathe, alcohol is the only lubricant, and aluminium and copper run on separate days with their own tools.",
+  "text": "The IPA stays in closed vessels standing in the baths' water, as the bath's maker requires for a flammable liquid. On the lathe, alcohol is the only lubricant, and aluminum and copper run on separate days with their own tools.",
   "source": "notes/machining.md (Cleaning: Elma's manual; Contamination), PR #373"
  },
  {
@@ -312,7 +312,7 @@
   "substep": 40,
   "label": "5/12",
   "offset": 0.5,
-  "text": "This joint takes fifty newton metres, close to the rating of the arm's wrist, so the wrench holds both flats and takes its own reaction. The arm only places it.",
+  "text": "This joint takes fifty newton meters, close to the rating of the arm's wrist, so the wrench holds both flats and takes its own reaction. The arm only places it.",
   "source": "notes/atom_plate.md (The tool); out/atom_plate.json caption"
  },
  {
@@ -381,7 +381,7 @@
   "substep": 78,
   "label": "4/7",
   "offset": 0.5,
-  "text": "These SEM images are real: the lab's own atomized aluminium alloy powder. The diffraction pattern, size curve and composition panel in this chapter are computed or illustrative.",
+  "text": "These SEM images are real: the lab's own atomized aluminum alloy powder. The diffraction pattern, size curve and composition panel in this chapter are computed or illustrative.",
   "source": "out/alloy_powder.json caption (substeps 65, 78, 117, 147)"
  },
  {
@@ -397,7 +397,7 @@
   "substep": 191,
   "label": "6/7",
   "offset": 0.5,
-  "text": "The alloy lab's heat-treatment schedule is still to be set, so the hour at five hundred and thirty degrees shown here, before the quench and ageing, is an assumption.",
+  "text": "The alloy lab's heat-treatment schedule is still to be set, so the hour at five hundred and thirty degrees shown here, before the quench and aging, is an assumption.",
   "source": "out/alloy_workflow.json caption"
  },
  {
@@ -466,7 +466,7 @@
   "chapter": "stations",
   "part": "colour/bench.png",
   "offset": 0.3,
-  "text": "Colour goes only where a person decides which tool touches which powder: blue for the aluminium family, orange for copper, always with a word, and checked for colour-blind readers.",
+  "text": "Color goes only where a person decides which tool touches which powder: blue for the aluminum family, orange for copper, always with a word, and checked for color-blind readers.",
   "source": "notes/colour_coding.md (The rule; The alloy-family code), PR #377"
  },
  {
@@ -521,7 +521,7 @@
   "chapter": "limits",
   "part": "tall_opening_bays.png",
   "offset": 0.5,
-  "text": "The opening used throughout, just under a metre tall, comes from one used unit's listing. Kardex publishes about seventy-three centimetres of goods height; a taller bay is a question for Kardex.",
+  "text": "The opening used throughout, just under a meter tall, comes from one used unit's listing. Kardex publishes about seventy-three centimeters of goods height; a taller bay is a question for Kardex.",
   "source": "notes/kardex_opening.md"
  },
  {
@@ -556,7 +556,7 @@
   "chapter": "upkeep",
   "part": "upkeep_year.png",
   "offset": 0.5,
-  "text": "In this modelled year, upkeep and failures cost fifteen of three hundred and twenty-four alloys; other random draws, as few as three. Most intervals and every failure rate are assumed.",
+  "text": "In this modeled year, upkeep and failures cost fifteen of three hundred and twenty-four alloys; other random draws, as few as three. Most intervals and every failure rate are assumed.",
   "source": "notes/upkeep.md"
  },
  {
@@ -594,7 +594,7 @@
   "chapter": "floor",
   "part": "waste_streams.png",
   "offset": 0.5,
-  "text": "The largest hazardous stream would be powder the route never uses: about three quarters of every run comes out too coarse for the printer. What happens to it is undecided, and the amounts are modelled, not weighed.",
+  "text": "The largest hazardous stream would be powder the route never uses: about three quarters of every run comes out too coarse for the printer. What happens to it is undecided, and the amounts are modeled, not weighed.",
   "source": "notes/waste.md (The answer, short: 1. the surplus powder, 74 % at 63-250 um); out/waste_model.json, PR #371"
  },
  {
@@ -641,7 +641,7 @@
   "chapter": "bottlenecks",
   "part": "card",
   "offset": 0.5,
-  "text": "The modelled lab fully tests about one alloy a day, a pace set by staffing: an atomizer run starts only when someone can change the crucible.",
+  "text": "The modeled lab fully tests about one alloy a day, a pace set by staffing: an atomizer run starts only when someone can change the crucible.",
   "source": "notes/bottleneck.md on origin/claude/bottlenecks-10-a-day-20261108 (The short answer)"
  },
  {
@@ -650,6 +650,124 @@
   "offset": 7.5,
   "text": "Ten a day would take crucible changes round the clock, by people or robots, three atomizers, four printers, and floor cells with their own arms.",
   "source": "notes/bottleneck.md on origin/claude/bottlenecks-10-a-day-20261108 (The short answer; The ladder)"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "card",
+  "offset": 0.5,
+  "text": "How much floor does the vertical lab really save, and is it worth it?",
+  "source": "PR #406 (the floor-space segment) and PR #410 (#407: is the vertical lab worth it?); round 21"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 0.8,
+  "text": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f1.flac",
+  "audio_sha256": "4d996b28706b5090bb19cb7bdea782c61a07df380b51826ff70ccd2fde546720",
+  "source": "PR #406's own line f1 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 7.0,
+  "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f2.flac",
+  "audio_sha256": "645fcb81eb4c7f48d8e893f2857b31403ffcf02723f58538b85bdc45a67cc8da",
+  "source": "PR #406's own line f2 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 18.6,
+  "text": "Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f3.flac",
+  "audio_sha256": "b5f4899d63e9dbbd75557e3e2032c365b2318728028d93f851810e0653706aa9",
+  "source": "PR #406's own line f3 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 31.8,
+  "text": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f4.flac",
+  "audio_sha256": "163a06c4774574ee12e285a012f5cc194156d643ff7506a906ce52460c06c9ba",
+  "source": "PR #406's own line f4 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 43.5,
+  "text": "The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f5.flac",
+  "audio_sha256": "4d54b8be68ca1cf15c437a247698d90f77504d3a75449859521dfae3b5bf442f",
+  "source": "PR #406's own line f5 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 51.6,
+  "text": "The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f6.flac",
+  "audio_sha256": "cf57fa3e9ed8c3880c361ccd39fdf51c7eebc535374e32d664ff5470183353b3",
+  "source": "PR #406's own line f6 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 65.5,
+  "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f7.flac",
+  "audio_sha256": "212126adac25f628f098b2fa92a1956f717cba7c2d82ee8b563521f600a0c262",
+  "source": "PR #406's own line f7 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 86.0,
+  "text": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f8.flac",
+  "audio_sha256": "9b5145a85a8bec158c07636654390cdbefb315d62b6788c76a00bff3ce86a120",
+  "source": "PR #406's own line f8 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 96.0,
+  "text": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f11.flac",
+  "audio_sha256": "30e2a58533737f2fb774aa3494020681ab242f600279740e14b6f13b14b9db17",
+  "source": "PR #406's own line f11 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "floorspace_textfree_silent.mp4",
+  "at": 113.1,
+  "text": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.",
+  "audio": "6246a38:vertical-lab/out/floorspace/narration/f9.flac",
+  "audio_sha256": "2072a0d9677284edee1fc7f9c63e7a36df9e058d82b5ff8d1aac1474c446b00f",
+  "source": "PR #406's own line f9 (Kokoro af_heart at 0.96), where its narrated text-free cut (s4WpdMcxdis) speaks it: out/floorspace/floorspace_textfree.json at 6246a38"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "longform_verdict.png",
+  "offset": 0.5,
+  "text": "Is the vertical lab worth it? A queue model that replays the twin's year answers: for the lab it simulates, no.",
+  "source": "PR #410, notes/vertical_lab_worth_it.md at f930ec5 (The answer)"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "longform_verdict.png",
+  "offset": 8.0,
+  "text": "The robots are one to two percent busy, so moving trays never binds; money, the atomizer, the printers and people's decisions do. Floor is the one real gain, about a quarter less.",
+  "source": "PR #410: transport 1-2 % busy; what binds; the floor 292 against 398 m2 (27 %)"
+ },
+ {
+  "chapter": "floorspace",
+  "part": "longform_verdict.png",
+  "offset": 21.0,
+  "text": "With outside users, instruments sharing a tray wait on each other, and over ten years the Shuttles cost more than another robot. A lift module is best as a store for powder jars and samples.",
+  "source": "PR #410: 60 % outside load; the ten-year cost against another unit; what a VLM is good for"
  },
  {
   "chapter": "finale",

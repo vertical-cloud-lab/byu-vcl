@@ -105,12 +105,20 @@ def font(size, bold=False):
 # 193778b and cc31ddc); nothing was ever taken from PR #320 or PR #321 (R2 and FIXES named their commits, unused).
 # from_git and the "gitmp4" / "gitstill" kinds stay for the next stacked PR.
 
+# Round 21: PR #406's floor-space cut and PR #410's note, each at its branch's commit (git fetch origin both branches)
+FLOOR_COMMIT = "6246a38"         # claude/twin-floorspace-20261127b, 2026-12-05
+FLOOR_CUT = "vertical-lab/out/floorspace/floorspace_textfree_silent.mp4"
+FLOOR_SHA256 = "e3526e37a3f4b636f573a5a46bdca2983ac6e5d342f2e063f4c6a3cfc044e2c9"     # q-FbOyCOH5g's, PR #406's record
+VERDICT_COMMIT = "f930ec5"       # claude/retry-issue-407-20261127-0659, 2026-12-05
+
 # ===================================================================================================== the chapters
 # Each chapter: a key, its title (also the YouTube chapter line), the card's lines, and its parts in order. A part is
 #   ("mp4", rel under out/mp4, label or None)                    a rendered clip, whole (out/<LONGFORM_HD_DIR>/ first)
 #   ("still", rel under out, seconds, caption, label or None)    a figure, letterboxed, or scrolled if it is tall
 #   ("footage", rel under out, caption, label or None)           real video, with a REAL FOOTAGE badge and a credit
 #   ("ext", rel under out/mp4, badge, caption, label or None)    another project's own render, framed, badged, credited
+#   ("gitext", commit, path, badge, caption, label or None)     the same, from another branch's commit (round 21: PR
+#                                                                #406's floor-space cut, committed on its branch)
 # A label starts a YouTube chapter of its own inside the chapter (merged into the next if it would be under 10 s).
 CHAPTERS = [
     dict(key="intro", title="A real VLM, then the plan",
@@ -182,8 +190,10 @@ CHAPTERS = [
                 ("still", "safety_layout.png", 16.0, "Every safety item on one plan: #379's, #452's and the batch's, "
                  "numbered; each G1902's 10 s radius; the zones the batch keeps clear (point_of_use_batch.py, "
                  "safety/README.md)", "The safety layout from above"),
+                # round 21 (V5): `safety-check` found #471 named in no caption; its heads are numbered here
                 ("still", "safety_top.png", 12.0, "The same floor in 3-D from above, every prop drawn, the batch's "
-                 "numbered", "The same floor, in 3-D"),
+                 "numbered: #471's hydrogen detection is six heads on the roof deck (45-50) and two amber horn/strobes "
+                 "(53, 54)", "The same floor, in 3-D"),
                 # round 18: #484's clear floor at the Shuttles' side panels, measured (point_of_use_batch.py panels)
                 ("still", "service_panels.png", 11.0, "#484, measured: the sieving cell and the Aconity take only the "
                  "front of the Shuttles' outer sides; the back of each is clear. Where Kardex's swinging panel sits is "
@@ -192,8 +202,8 @@ CHAPTERS = [
          card=["The OT-2 makes up the CubXL's sulfide stock. The CubXL runs DAL's copper corrosion screen spot by "
                "spot (DAL PR #180) with its P20 and, proposed, a P300 on a lift of its own (PR #372), which also "
                "puts the powder test's 200 µL of seawater in at once. Its magnet holds one cap at a time.",
-               "No acid on the OT-2's deck: the CubXL acidifies its own tubes, and an ICP-MS station, its floor spot "
-               "still open, dilutes them in its own fume hood."],
+               "No acid on the OT-2's deck: the CubXL acidifies its own tubes, and an ICP-MS station against the "
+               "east wall (round 21) dilutes them in its own fume hood."],
          # round 15: the OT-2's clip no longer dilutes the ICP-MS tubes (ot2_corrosion.py: no acid on its deck)
          parts=[("mp4", "instruments/ot2_corrosion_prep.mp4", "The OT-2: the CubXL's sulfide stock"),
                 ("mp4", "instruments/cubxl_corrosion.mp4", "The CubXL's corrosion screen"),
@@ -265,7 +275,7 @@ CHAPTERS = [
                  "long it takes (a model; notes/atomizer_automation.md)", "The turnaround, timed")]),
     dict(key="alloy3", title="Alloy route 3/7: sieve and print",
          card=["The arm runs a sieving cell on its own: it stacks the sieves, the Retsch AS 200 shakes them, a tipper "
-               "empties each into its labelled jar, and a wash module cleans every sieve: shaken out, an ultrasonic IPA "
+               "empties each into its labeled jar, and a wash module cleans every sieve: shaken out, an ultrasonic IPA "
                "bath, a warm-air knife. The 20-63 um cut goes into the Aconity MIDI, which prints "
                "tensile bars."],
          parts=[("mp4", "dag/route_dag_ch3.mp4", None), ("mp4", "alloy_print.mp4", None)]),
@@ -293,7 +303,7 @@ CHAPTERS = [
     dict(key="alloy7", title="Alloy route 7/7: characterizing the build",
          card=["The trays come to the opening in turn: the SEM with the mount clamped in its holder, the VHX, "
                "micro-Vickers, the nanoindenter and PIP on the steel-mounted slice. Each instrument's data is "
-               "shown, and labelled real or illustrative."],
+               "shown, and labeled real or illustrative."],
          parts=[("mp4", "dag/route_dag_ch7.mp4", None), ("mp4", "alloy_characterize.mp4", None)]),
     # Round 8: the XRD, Mastersizer, XRF and SEM work in chapter 4, the furnace, wire EDM and Instrons in chapter 5, the
     # mounting press, PX500 and Carvera in chapter 6, the SEM, VHX, HM-220, iMicro and PIP in chapter 7, the sieve shaker
@@ -301,7 +311,7 @@ CHAPTERS = [
     # robot is putting something in there"); this chapter keeps the stations no chapter uses. Round 15: the names (#376)
     # and the colour code (#377) the whole lab would use, after the gallery
     dict(key="stations", title="The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping",
-         card=["Every instrument model at a glance, a name for each station and a colour for each powder family, then "
+         card=["Every instrument model at a glance, a name for each station and a color for each powder family, then "
                "the stations the alloy route doesn't pass through: a horizontal tensile tester for small bars, a "
                "glovebox on a tray and one on the floor, fume hoods (no HF), the sample store, the powder-jar store, "
                "and a packaging station that labels and seals powder for shipping."],
@@ -310,9 +320,9 @@ CHAPTERS = [
                 ("still", "naming/floor_names.png", 11.0, "A call name for each station, a stone whose own property is "
                  "its job (fluorite for the XRF, flint for the wire EDM); the Shuttles are Provo's peaks, timp and nebo "
                  "(PR #376, a proposal)", "A name for everything: stones and peaks"),
-                ("still", "colour/bench.png", 11.0, "Colour only where a person decides which tool touches which powder: "
-                 "blue for the Al family, orange for Cu, each with a word, checked for colour-blind readers (PR #377)",
-                 "Colour coding: blue for Al, orange for Cu"),
+                ("still", "colour/bench.png", 11.0, "Color only where a person decides which tool touches which powder: "
+                 "blue for the Al family, orange for Cu, each with a word, checked for color-blind readers (PR #377)",
+                 "Color coding: blue for Al, orange for Cu"),
                 ("mp4", "instruments/tensile_h.mp4", "A tensile tester on its side: zwickiLine Z5.0 TN"),
                 ("mp4", "instruments/glovebox_tray.mp4", "A glovebox on a tray"),
                 ("mp4", "instruments/glovebox.mp4", "The floor glovebox"),
@@ -372,13 +382,13 @@ CHAPTERS = [
     dict(key="floor", title="Keeping the floor clean, and the waste",
          card=["Metal powder on the floor is a fire hazard, and no cleaning robot on the market is rated for it. One "
                "option, explored, not decided: unit 3, a third MiR250 + UR12e, squeegees with an explosion-proof "
-               "Nilfisk's wand and checks the floor's colour; a visible spill stays a person's job (PR #369).",
+               "Nilfisk's wand and checks the floor's color; a visible spill stays a person's job (PR #369).",
                "Then the waste (PR #371): a bottle's trip to the fume hood, its cabinets, and the powder-waste point "
                "by the atomizer."],
          parts=[("mp4", "floor_clean_people.mp4", "Unit 3, and a person for a visible spill"),
                 ("mp4", "floor_pass.mp4", "A night's pass across the whole floor, from above"),
                 ("still", "waste_streams.png", 14.0, "Every waste stream, a year, at one fully tested alloy a day and at "
-                 "ten: modelled, not weighed (PR #371, notes/waste.md)", "The waste, stream by stream"),
+                 "ten: modeled, not weighed (PR #371, notes/waste.md)", "The waste, stream by stream"),
                 # round 16 (PR #371's check: "Nothing about waste handling is animated"): the clip in place of the
                 # station's still
                 ("mp4", "waste_clip.mp4", "The waste, handled: a bottle's trip, the cabinets, the powder point")]),
@@ -390,6 +400,23 @@ CHAPTERS = [
                "screens compositions as blocks. PR #332: a model, not a measurement."],
          parts=[("still", "bottleneck_ladder.png", 16.0, "The ladder from about one "
                  "fully tested alloy a day to ten: what each step adds (PR #332, notes/bottleneck.md)", None)]),
+    # Round 21 (Sterling, 2026-12-06: "Add a floor-space chapter from PR 406's current cut, and a card with PR 410's
+    # verdict"). PR #406's text-free cut, silent, as committed on its branch (the picture of its narrated cut
+    # s4WpdMcxdis, stream for stream; its sha256 is the q-FbOyCOH5g upload's), with PR #406's own narration lines
+    # (Kokoro af_heart at 0.96, as ours) where its narrated cut speaks them; then PR #410's answer as a card
+    dict(key="floorspace", title="Floor space: four labs compared, and is the VLM worth it?",
+         card=["Forty-three instruments laid out four ways (PR #406): a conventional lab, the same floor plan "
+               "automated, a flat lab laid out for robots, and the vertical lab, with the same capacity laid out flat "
+               "too. The areas include the safety rules: working space behind each Shuttle, and 2 m wherever robots "
+               "and people share an aisle.",
+               "Then PR #410's answer to whether the vertical lab is worth it, from a queue model that replays the "
+               "twin's year."],
+         parts=[("gitext", FLOOR_COMMIT, FLOOR_CUT, "PR #406'S OWN CUT",
+                 "Same 43 instruments: conventional and automated on its plan 398 m², laid out for robots 399, vertical "
+                 "292 (27 % less). Same 45 trays: 592 m² flat, 292 vertical (51 % less)", None),
+                ("still", "longform_verdict.png", 34.0, "PR #410 (#407): a queue model replaying the twin's event logs, "
+                 "and the sources behind it; simulated and sourced, not measured (notes/vertical_lab_worth_it.md)",
+                 "PR #410's verdict: is the vertical lab worth it?")]),
     dict(key="finale", title="The whole lab at speed: an hour, a day, a week, a month",
          card=["Everything at once, sped up: the trays cycling, the arm and the atomizer working, the printer "
                "building, then day by day, week by week and month by month, with what the lab has made and "
@@ -788,6 +815,64 @@ def dal_table(path: Path):
 
 
 
+# Round 21: PR #410's verdict (#407) as a card, every figure from its PR body and notes/vertical_lab_worth_it.md at
+# VERDICT_COMMIT. (bold lead, the rest)
+VERDICT = [
+    ("Transport doesn't bind.", "The mobile manipulators are 1-2 % busy and the openings about 1 %. Replaying the year "
+     "through either layout moves no target by more than 0.15 days."),
+    ("What binds is elsewhere:", "money, the atomizer, DED capacity, the 30-day immersion and decision time. About 250 "
+     "results a run wait for a person, a median of 77 h each."),
+    ("Floor is the one real gain:", "292 against 398 m², 27 % less (PR #406), about $46k a year if the space is paid "
+     "for. It needs a 9.15 m bay, and the bay brings work at height."),
+    ("With outside users the VLM is worse.", "At 60 % outside load, two units on benches serve every request in 2.1\u00a0h; "
+     "the VLM with two units turns 6 % away and takes 7.6\u00a0h, since instruments sharing a tray can't be loaded while "
+     "one of them runs."),
+    ("Cost:", "two Shuttles with couplings and UPSs, about $0.5M (about 3.5 units), and $106k of safety items only the "
+     "VLM needs. Over ten years the VLM costs about $0.26-1.06M net, against $0.2-0.3M for another unit."),
+    ("What a VLM is good for:", "a store for the powder jars and samples, which are passive items. No one runs "
+     "instruments inside one yet."),
+]
+
+
+def verdict_card(path: Path):
+    """out/longform_verdict.png: PR #410's answer, sized to fill a still's frame above its caption band."""
+    W, H = 1600, int(1600 * (720 - BAND) / 1280)
+    im = Image.new("RGB", (W, H), (246, 247, 249))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 12), fill=BLUE)
+    x, w = 70, W - 140
+    d.text((x, 38), "PR #410's answer (#407), from a queue model of the twin", font=font(30), fill=GREY)
+    d.text((x, 76), "Is the vertical lab worth it?", font=font(54, bold=True), fill=BLUE)
+    y = 150
+    fv = font(31, bold=True)
+    for ln in wrap(d, "For the lab the twin simulates, no: the VLM is worth it only under conditions this lab "
+                      "doesn't have now.", fv, w):
+        d.text((x, y), ln, font=fv, fill=INK)
+        y += 41
+    y += 12
+    fb, fl = font(25, bold=True), font(25)
+    for lead, rest in VERDICT:
+        d.ellipse((x, y + 10, x + 11, y + 21), fill=BLUE)
+        tx = x + 28
+        lw = d.textlength(lead + " ", font=fb)
+        first, words = "", rest.split()
+        while words and d.textlength(f"{first} {words[0]}".strip(), font=fl) <= w - 28 - lw:
+            first = f"{first} {words.pop(0)}".strip()
+        d.text((tx, y), lead, font=fb, fill=INK)
+        d.text((tx + lw, y), first, font=fl, fill=INK)
+        y += 33
+        for ln in wrap(d, " ".join(words), fl, w - 28):
+            d.text((tx, y), ln, font=fl, fill=INK)
+            y += 33
+        y += 9
+    if y > H - 40:
+        print(f"  verdict card: text runs to {y} of {H} px", flush=True)
+    d.text((x, H - 36), f"PR #410's notes/vertical_lab_worth_it.md at {VERDICT_COMMIT}: what is simulated, sourced or a "
+                        f"stand-in", font=font(20), fill=GREY)
+    im.save(path)
+    return path
+
+
 # ===================================================================================================== narration
 NARRATION = HERE / "narration.json"
 TTS_DIR = Path(tempfile.gettempdir()) / "longform_tts"
@@ -862,6 +947,17 @@ def tts(lines: list[dict]) -> list[Path]:
     TTS_DIR.mkdir(parents=True, exist_ok=True)
     k, paths = None, []
     for ln in lines:
+        if ln.get("audio"):                 # round 21: PR #406's own line, as its narrated cut has it (same voice)
+            src = from_git(*ln["audio"].split(":", 1))
+            if src is None:
+                raise SystemExit(f"narration: {ln['audio']} is not here (git fetch origin its branch)")
+            got = hashlib.sha256(src.read_bytes()).hexdigest()
+            if ln.get("audio_sha256") and got != ln["audio_sha256"]:
+                raise SystemExit(f"narration: {ln['audio']} has sha256 {got[:12]}, expected {ln['audio_sha256'][:12]}")
+            if sf.info(str(src)).samplerate != SR:
+                raise SystemExit(f"narration: {ln['audio']} is not at {SR} Hz")
+            paths.append(src)
+            continue
         ph = phonemes(ln["text"])
         key = hashlib.sha256(f"{VOICE}|{SPEED}|ph|{ph}".encode()).hexdigest()[:16]
         p = TTS_DIR / f"{key}.wav"
@@ -1172,6 +1268,14 @@ def audit_rows() -> list[dict]:
     changed = {str(Path(x).relative_to("out/collisions")) if x.startswith("out/collisions/") else
                str(Path(x).relative_to("vertical-lab/out/collisions")) if x.startswith("vertical-lab/out/collisions/")
                else Path(x).name for x in st}
+    # round 21: a clip its round 21 render audited inline, as its run's manifest records (out/r21<run>.json "audit"),
+    # counts as audited this round even where the report came out byte for byte as committed (V3's studio clips)
+    audited = set()
+    for mf in sorted(OUT.glob("r21*.json")):
+        try:
+            audited |= {rel[:-4] for rel, e in json.loads(mf.read_text()).get("files", {}).items() if e.get("audit")}
+        except (ValueError, AttributeError):
+            pass
     rows, seen = [], set()
     for r in plan(quiet=True):
         if r["kind"] != "mp4" or r.get("missing") or "/dag/" in str(r["src"]):
@@ -1191,7 +1295,7 @@ def audit_rows() -> list[dict]:
         for part in AUDIT_PARTS.get(name, [str(rel)]):
             a = OUT / "collisions" / f"{part}.json"
             reps.append(json.loads(a.read_text()) if a.exists() else None)
-            fresh = fresh and a.exists() and f"{part}.json" in changed
+            fresh = fresh and a.exists() and (f"{part}.json" in changed or part in audited)
         have = [x for x in reps if x]
 
         def total(key, alt=None):
@@ -1213,13 +1317,25 @@ def audit_rows() -> list[dict]:
         cm = clip_meta(str(r["src"])) or {}
         # round 18: which round's video a recovered clip was cut from (r16, r17: RECOVERED), for the table's label
         rec_from = next((f"round {d.name[1:]}" for d, _ in RECOVERED if r.get("round15") and _under(srcp, d)), None)
+        # round 21: the MiR250 bodies' own audit (audit_mir.py, run without rendering), the newest of round 21's tags,
+        # with what its named allowances let through (atom_container's stripper)
+        mir = mir_allowed = mir_tag = None
+        for tag in ("r21v5", "r21m2", "r21m1", "r21m"):
+            got = [OUT / "collisions" / f"{part}_{tag}_mir.json" for part in AUDIT_PARTS.get(name, [str(rel)])]
+            if all(g.exists() for g in got):
+                reps_m = [json.loads(g.read_text()) for g in got]
+                mir = sum(x.get("frames_with_collisions", 0) for x in reps_m)
+                mir_allowed = sum(x.get("frames_allowed", 0) for x in reps_m)
+                mir_tag = tag
+                break
         rows.append(dict(clip=name, chapter=r["chapter"], this_pass=not r.get("earlier"), round15=bool(r.get("round15")),
                          recovered_from=rec_from,
                          seconds=round(r["seconds"], 1),
                          height=h, drawn_fps=round(rate) if rate else cm.get("fps"),
                          audit_this_round=bool(have) and fresh, fps=have[0].get("fps") if have else None,
                          frames_checked=total("frames_checked"), arm_frames=total("frames_with_collisions"),
-                         all_frames=total("frames_with_collisions_all", "frames_with_collisions")))
+                         all_frames=total("frames_with_collisions_all", "frames_with_collisions"),
+                         mir_frames=mir, mir_allowed=mir_allowed, mir_tag=mir_tag))
     return rows
 
 
@@ -1279,7 +1395,7 @@ def audit_table(path: Path):
     d.text((40, 22), "Every clip in this video, checked frame by frame for collisions (FCL, round 11's strict rules)",
            font=font(34, True), fill=BLUE)
     cols = [(40, "Clip"), (440, "Rendered"), (760, "Frames checked"), (980, "Arm in collision"),
-            (1200, "Anything moving"), (1420, "What the frames are")]
+            (1200, "Anything moving"), (1420, "MiR250 bodies"), (1640, "What the frames are")]
     y = 84
     fh = font(22, bold=True)
     for x, h in cols:
@@ -1303,17 +1419,22 @@ def audit_table(path: Path):
                                                             f" ({r.get('recovered_from') or 'round 15'})" if
                                                             r.get("round15") else " (earlier)"), font=fb,
                fill=INK if r["audit_this_round"] or r.get("round15") else GREY)
-        for x, key in ((980, "arm_frames"), (1200, "all_frames")):
-            v = r[key]
-            d.text((x, yy), "-" if v is None else f"{v}", font=fb, fill=(20, 120, 50) if v == 0 else
-                   (170, 60, 30) if v else GREY)
+        for x, key in ((980, "arm_frames"), (1200, "all_frames"), (1420, "mir_frames")):
+            v = r.get(key)
+            d.text((x, yy), "-" if v is None else f"{v}" + (f" ({r['mir_allowed']} allowed)" if key == "mir_frames"
+                                                              and r.get("mir_allowed") else ""), font=fb,
+                   fill=(20, 120, 50) if v == 0 else (170, 60, 30) if v else GREY)
         note = r["note"] or ("" if not (r["all_frames"] or r["arm_frames"]) else f"out/collisions/{r['clip']}.json")
-        while note and d.textlength(note, font=fn) > W - 1420 - 40:
+        while note and d.textlength(note, font=fn) > W - 1640 - 40:
             note = note[:-2].rstrip() + "…"
-        d.text((1420, yy + 2), note, font=fn, fill=INK)
-    d.text((40, H - 50), "Rendered: as drawn; round 16 or 17: that round's render, cut from its video. "
-           "Frames checked: each frame once. \"Anything moving\" adds trays, doors, MiRs, tables and people.",
-           font=font(20), fill=GREY)
+        d.text((1640, yy + 2), note, font=fn, fill=INK)
+    if any(r.get("round15") for r in rows):
+        foot = ("Rendered: as drawn; round 16 or 17: that round's render, cut from its video. Frames checked: each "
+                "frame once. \"Anything moving\" adds trays, doors, MiRs, tables and people.")
+    else:   # round 21: no part cut from a video
+        foot = ("All round 21 renders. Frames checked: each moving frame once. \"Anything moving\" adds trays, doors, "
+                "MiRs, tables, people; \"MiR250 bodies\" is audit_mir.py's check.")
+    d.text((40, H - 50), foot, font=font(20), fill=GREY)
     im.save(path, optimize=True)
     return rows
 
@@ -1323,6 +1444,8 @@ def plan(quiet: bool = False) -> list[dict]:
     """[{chapter, kind, src, seconds, label, missing}] for every part, cards included, in order."""
     if not (OUT / "dal_workflow_table.png").exists():
         dal_table(OUT / "dal_workflow_table.png")
+    if not (OUT / "longform_verdict.png").exists():
+        verdict_card(OUT / "longform_verdict.png")
     rows = []
     n = len(CHAPTERS)
     for ci, ch in enumerate(CHAPTERS, 1):
@@ -1368,6 +1491,14 @@ def plan(quiet: bool = False) -> list[dict]:
                 src = from_git(part[1], part[2])
                 rows.append(dict(chapter=ch["key"], kind="mp4", src=src, seconds=duration(src) if src else 0,
                                  label=part[3], missing=src is None, git=f"{part[1]}:{part[2]}"))
+            elif kind == "gitext":                      # round 21: another branch's own cut (PR #406's)
+                src = from_git(part[1], part[2])
+                if src is not None and part[2] == FLOOR_CUT and hashlib.sha256(src.read_bytes()).hexdigest() != \
+                        FLOOR_SHA256:
+                    raise SystemExit(f"{part[1]}:{part[2]}: sha256 is not PR #406's recorded {FLOOR_SHA256[:12]}")
+                rows.append(dict(chapter=ch["key"], kind="ext", src=src, seconds=duration(src) if src else 0,
+                                 badge=part[3], caption=part[4], label=part[5], missing=src is None,
+                                 git=f"{part[1]}:{part[2]}"))
             elif kind == "gitstill":                    # a figure from a stacked PR's branch, at a pinned commit
                 src = from_git(part[1], part[2])
                 rows.append(dict(chapter=ch["key"], kind="still", src=src, seconds=part[3], caption=part[4],
@@ -1549,7 +1680,7 @@ def sheet(record, dst: Path, tmp: Path):
 # ===================================================================================================== YouTube
 # round 15: the round in the title, as round 13's upload had it, so it is told apart from the earlier uploads
 TITLE = os.environ.get("LONGFORM_TITLE",
-                       "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 17)")
+                       "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 21)")
 # round 16: Sterling, 2026-11-26: "rerender and get on YouTube", no visibility named, so unlisted as this PR's uploads are
 # unless asked (round 12 and 15 were asked for public); subscribers aren't notified of an unlisted video
 PRIVACY = os.environ.get("LONGFORM_PRIVACY", "unlisted")
@@ -1564,8 +1695,9 @@ def description(meta: dict, commit: str) -> str:
     head = ("A design study of an automated alloy lab at BYU's Vertical Cloud Lab: two Kardex vertical lift modules hold "
             "the instruments on powered trays, and UR12e arms (the UR10e, renamed in 2025) on MiR250 mobile bases work "
             "at their openings and at the floor machines. The alloy route runs from machining the charge cups through "
-            "atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, and the "
-            "way from one alloy a day to ten.\n\n"
+            "atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, the "
+            "way from one alloy a day to ten, the floor space against three flat layouts, and whether the vertical lab "
+            "is worth it.\n\n"
             + (os.environ.get("LONGFORM_NEW") or
                "New in this version (round 16): the waste handled on screen, a bottle's trip to the fume hood and a "
                "person changing a vacuum's liner at the powder-waste point by the atomizer; the machining cell on the "
@@ -1587,8 +1719,8 @@ def description(meta: dict, commit: str) -> str:
                  "turnaround and the whole-lab clips at 15, the instrument and fabrication clips at 30.\n\n")
     chap = "Chapters\n" + "".join(f"{c['stamp']} {c['title']}\n" for c in meta["youtube_chapters"])
     tail = ("\nThe real VLM: Sterling Baird, https://youtu.be/ck8QJhVqPiY . The atomizer footage is the lab's own (DAL "
-            "#159, #219); the doser drop is powder-doser's own CAD render (PR #185, v10). Each notes file says which "
-            "numbers are assumed.")
+            "#159, #219); the doser drop is powder-doser's own CAD render (PR #185, v10); the floor-space segment is "
+            "PR #406's own cut with its narration. Each notes file says which numbers are assumed.")
     budget = 4850                                     # 5000 is YouTube's limit; the triggering link is appended
     s = head + chap + tail
     while len(s.encode()) > budget and tail:
@@ -1664,6 +1796,121 @@ def upload(meta: dict) -> str:
     return vid
 
 
+# ===================================================================================================== round 21 checks
+def caption_texts(rows: list[dict]) -> list[tuple[str, str]]:
+    """[(where, text)] for every caption a viewer reads: each clip's sub-step labels and captions (its JSON), and the
+    caption bands, badges and labels this file draws on the stills, footage and other cuts. Cards come separately."""
+    out = []
+    for r in rows:
+        if r.get("missing") or r["kind"] in ("card", "outro"):
+            continue
+        rel = r.get("git") or str(r["src"].relative_to(OUT))
+        if r.get("label"):
+            out.append((f"{rel} (chapter label)", r["label"]))
+        if r.get("caption"):
+            out.append((f"{rel} (caption band)", r["caption"]))
+        if r["kind"] == "mp4":
+            for k, sb in enumerate((clip_meta(str(r["src"])) or {}).get("substeps", [])):
+                out.append((f"{rel} step {k} ({sb.get('label', '')[:40]})",
+                            f"{sb.get('label', '')} {sb.get('caption', '')}"))
+    return out
+
+
+def safety_check(rows: list[dict] | None = None) -> dict:
+    """Round 21 (Sterling, 2026-12-06: "Check that every safety topic of the batch is named in a caption"): each of the
+    batch's topics (point_of_use_batch.TOPICS: #483 and #470-#487) by its PR number, in the captions of this cut
+    (caption_texts), and in the chapter cards besides. -> out/longform_safety_topics.json"""
+    import ast
+    src = (HERE / "point_of_use_batch.py").read_text()
+    node = next(n for n in ast.parse(src).body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") ==
+                "TOPICS")
+    topics = ast.literal_eval(node.value)
+    rows = rows if rows is not None else plan(quiet=True)
+    caps = caption_texts(rows)
+    cards = [(f"card: {c['key']}", " ".join([c["title"]] + c["card"])) for c in CHAPTERS]
+    res, missing = {}, []
+    rng = re.compile(r"#\d+\s*[-\u2013]\s*#\d+")          # a range ("PRs #470-#487") names no single topic
+    caps = [(w, rng.sub(" ", t)) for w, t in caps]
+    cards = [(w, rng.sub(" ", t)) for w, t in cards]
+    for slug, (pr, issue, doc) in topics.items():
+        pat = re.compile(re.escape(pr) + r"(?!\d)")
+        where = [w for w, t in caps if pat.search(t)]
+        res[slug] = dict(pr=pr, issue=issue, doc=doc, captions=where, cards=[w for w, t in cards if pat.search(t)])
+        if not where:
+            missing.append(f"{slug} ({pr})")
+    rep = dict(topics=len(topics), named_in_a_caption=len(topics) - len(missing), missing=missing, by_topic=res,
+               method="each topic's PR number in a clip's step label or caption (its JSON), or in a caption band, "
+                      "badge or chapter label this file draws, a range such as #470-#487 not counted; cards listed "
+                      "apart")
+    (OUT / "longform_safety_topics.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
+    for slug, v in res.items():
+        print(f"  {v['pr']} {slug:40s} {len(v['captions']):3d} captions  " + (v["captions"][0] if v["captions"] else
+                                                                               "NOT NAMED IN A CAPTION"))
+    print(f"safety topics named in a caption: {rep['named_in_a_caption']} of {rep['topics']}"
+          + (f"; missing: {', '.join(missing)}" if missing else ""))
+    return rep
+
+
+def _git_last(path: Path) -> str:
+    r = subprocess.run(["git", "log", "-1", "--format=%h %cs", "--", str(path)], capture_output=True, text=True,
+                       cwd=HERE)
+    return r.stdout.strip()
+
+
+def provenance(meta: dict) -> list[dict]:
+    """Round 21 (Sterling, 2026-12-06: "Say, part by part, which round and which file each part's frames come from"):
+    for each part of the cut as built (out/longform.json), the file its frames are from and where that file is kept:
+    a render of round 21 by its run's manifest (out/r21<run>.json) or out/youtube.json's record, matched by sha256; a
+    committed file by its last commit; another branch's file by its commit. -> out/longform_provenance.md"""
+    import youtube_upload as Y
+    mans = []
+    for run in ("v5", "m2", "m1", "v4", "v3"):
+        f = OUT / f"r21{run}.json"
+        if f.exists():
+            mans.append((run.upper(), json.loads(f.read_text()).get("files", {})))
+    yt = json.loads((OUT / "youtube.json").read_text())["videos"]
+    by_sha = {}
+    for run, files in reversed(mans):
+        for rel, e in files.items():
+            if e.get("sha256"):
+                by_sha[e["sha256"]] = (run, rel, (e.get("hf") or {}).get("path"), e.get("youtube"))
+    for rel, recs in yt.items():
+        for u in recs:
+            if u.get("sha256") and u["sha256"] not in by_sha and u.get("hf"):
+                hf = u["hf"]["path"] if isinstance(u["hf"], dict) else u["hf"]
+                by_sha[u["sha256"]] = (u.get("run") or "?", rel.replace("../r21/", ""), hf, u.get("id"))
+    rows = []
+    for r in meta["parts"]:
+        src = r.get("src")
+        row = dict(start=stamp(r["start_s"]), chapter=r["chapter"], kind=r["kind"], seconds=r["seconds"], file=src)
+        if r["kind"] in ("card", "outro"):
+            row.update(source="drawn by longform.py (round 21)")
+        elif src and ":" in src and not src.startswith("/"):
+            commit, path = src.split(":", 1)
+            row.update(source=f"PR #406's branch at {commit}: {path}" if "floorspace" in path else
+                       f"another branch at {commit}: {path}")
+        else:
+            p = HERE / src
+            digest = Y.sha256(p) if p.exists() else None
+            hit = by_sha.get(digest)
+            if hit:
+                run, rel, hf, vid = hit
+                row.update(round="21", run=run, sha256=digest, hf=hf, youtube=vid,
+                           source=f"round 21 {run}: {hf} in byu-vcl/vertical-lab-renders (sha256 {digest[:12]})")
+            else:
+                row.update(sha256=digest, source=f"committed: {src} at {_git_last(p)}")
+        rows.append(row)
+    lines = ["| Starts | Chapter | Part | Seconds | Its frames come from |", "|---|---|---|---|---|"]
+    for row in rows:
+        if row["kind"] in ("card", "outro"):
+            continue
+        lines.append(f"| {row['start']} | {row['chapter']} | `{Path(str(row['file'])).name}` ({row['kind']}) | "
+                     f"{row['seconds']:.1f} | {row['source']} |")
+    (OUT / "longform_provenance.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return rows
+
+
 def readme_table(meta: dict) -> str:
     """The chapters as a markdown table: number, title, start, and the parts with links (a part from another branch
     named with its commit)."""
@@ -1708,6 +1955,12 @@ if __name__ == "__main__":
         print(len(tts(json.loads(NARRATION.read_text()))), "lines in", TTS_DIR)
     elif args and args[0] == "warm":                  # normalise the clips into the cache ahead of the build
         warm(args[1:])
+    elif args and args[0] == "safety-check":          # round 21: every safety topic of the batch named in a caption
+        sys.exit(1 if safety_check()["missing"] else 0)
+    elif args and args[0] == "provenance":            # round 21: each part's file, its round and where it is kept
+        provenance(json.loads((OUT / "longform.json").read_text()))
+    elif args and args[0] == "verdict":               # round 21: PR #410's verdict card -> out/longform_verdict.png
+        print(verdict_card(OUT / "longform_verdict.png"))
     elif args and args[0] == "cards":                 # the cards alone, to /tmp, to read them
         for i, ch in enumerate(CHAPTERS, 1):
             card_image(f"Part {i} of {len(CHAPTERS)}", ch["title"], ch["card"]).save(f"/tmp/card_{ch['key']}.png")
