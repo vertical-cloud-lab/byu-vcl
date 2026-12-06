@@ -189,7 +189,56 @@ Fetching again after each round only adds the new rows.
 build, render and encode, scene after scene, in PR 488's two lanes) on one L40S, without root and without a display:
 the box scripts skip `apt` and the `ue4` user when they aren't root, and Unreal renders with `-RenderOffscreen`.
 
-<!-- results -->
+**It works. First run, 2026-12-06** ([`results/lpbf/20261206T062408Z/summary.md`](results/lpbf/20261206T062408Z/summary.md)): one scene, `video2_install`
+(3,551 frames at 1080p, 919 meshes, 223 materials), built, rendered and encoded on one L40S (m13l-1-2), with Lumen
+and hardware ray tracing and no display. The editor took SDL's `dummy` video driver under `-RenderOffscreen`, passed
+Unreal's Vulkan SM6 and SM6 ray-tracing profile checks, and made its device on the L40S (Vulkan 1.4.312, driver
+580.196.07). `CONSTRAINT=xorg` wasn't needed.
+
+| Step | ORC: one L40S, 16 cores of a Xeon Platinum 8562Y+, NFS home | 12-01: a rented RTX PRO 6000, 16 vCPU, local disk |
+|---|---|---|
+| Engine download (39.8 GB) | 8 min on the login node, one `curl` connection, about 84 MB/s | 7 min 45 s, `aria2c` with 8 connections |
+| Unpack (300,000 files) | 65 min, CPU job on `m8` (NFS) | 16 min |
+| Build, the editor's first start | 12 min 11 s: 8 min 31 s until the build script ran (the engine's shaders compile once; 62 s of that is Zen, below), then 188 s of build | about 6 min of first start, then 75 to 140 s a build (video 2, with 745 objects then: 126 s) |
+| Render | 11 min 15 s: 3 min 48 s to the first frame, then 3,551 frames in 7 min 15 s, **0.123 s a frame** | about 50 s to start, then 0.14 to 0.2 s a frame alone |
+| Encode (x264 `slow`, CRF 16) | 2 min 39 s on the same node | 3 to 4 min, beside another render |
+
+The GPU ran 56 to 91% busy with 5.3 to 5.7 GB of its 46 GB in use, so a second lane (`chain.sh --lane b`) would
+probably fit on the same card, as it did on 12-01. The video (118.4 s, 50.6 MB) is on ORC at
+`~/vcl_hpc/lpbf_work/lpbf/out/video2_install.mp4`, and its frames at `~/vcl_hpc/lpbf_work/lpbf/frames/video2_install/`.
+
+![Six evenly spaced frames of video2_install rendered on ORC's L40S](results/lpbf/20261206T062408Z/contact.jpg)
+
+What the first run ran into, all fixed here except the last:
+
+1. **The first link didn't open on ORC, which runs in FIPS mode.** The block has to be encrypted with OAEP (below).
+2. **The first bundle fetch went to `~/lpbf/bundles`**, because the printed command didn't set `LPBF_WORK`. They were
+   moved by hand, and `setup lpbf` now fetches them itself.
+3. **`box/engine.sh ZIP` detaches its unzip**, so the CPU job `setup lpbf` used to print would have ended at once and
+   taken the unzip with it. `orc.sh unpack lpbf` runs the unzip in the job.
+4. **The first encode failed** with "Unrecognized option 'preset'". ORC has two builds of ffmpeg 7.0.1, and the
+   unversioned `module load ffmpeg` gives `ffmpeg/7.0.1-pzg5pll`, which has no libx264. The job now loads
+   `ffmpeg/7.0.1-3nxkwho` (`FFMPEG_MODULE`). The render job was still in its wait loop, so the encode went again
+   inside it (`srun --jobid=<job> --overlap bash <script>`, with that module), on the same node.
+5. **Zen, Unreal's local cache server, can't start on the NFS home.** It can't take its lock in `~/.config/Epic`
+   (err 9), so every editor start waits 62 s, then falls back to the file cache there (random writes about 4 MB/s).
+   Not fixed. Pointing Zen's data at a node-local disk might help.
+
+Space, after the run (`orcquota`: home at 152.2 GiB of 2 TiB and 582,593 of 2 million files, against 34.1 GiB and
+177,002 files before the download):
+
+| What | Size | Files |
+|---|---|---|
+| `lpbf_work/ue/engine.zip` | 37.1 GiB | 1, deletable now that the engine is unpacked |
+| `lpbf_work/ue/UnrealEngine` | 71.8 GiB | 300,025 |
+| `lpbf_work/lpbf/frames/video2_install` | 8.5 GiB | 3,551, about 2.5 MB each |
+| `lpbf_work/lpbf/bundles` | 1.0 GiB | 6,597 |
+| `lpbf_work/lpbf/project` and `out/` | 0.3 GiB | 1,191 |
+| `~/.config/Epic` (the shader and derived-data cache) | 0.2 GiB | 14,003 |
+
+**Not run yet:** the other ten scenes and the two lanes (`bash orc.sh submit lpbf`). At this run's pace, the 29,953
+frames of all eleven take about an hour of rendering on one card, plus each scene's build and start-up (about 4 min
+each, now that the shaders are cached). `TIME=04:00:00` leaves room for that.
 
 ~~~bash
 ORC=~/byu-vcl/hpc/byu_rc/orc.sh
@@ -255,10 +304,11 @@ encrypted to a key that never leaves ORC:
 - **The bundles:** `setup lpbf` fetches all eleven (1.1 GB in 65 s on 2026-12-06). It sets `LPBF_WORK` first. Without
   it, PR 488's `box/common.sh` falls back to `$HOME`, which is how the first fetch put them in `~/lpbf/bundles`, where
   the render couldn't see them.
-- **ffmpeg** for `encode.sh`: `module load ffmpeg` (7.0.1, built with libx264). The job loads it.
+- **ffmpeg** for `encode.sh`: `module load ffmpeg/7.0.1-3nxkwho`, the one of ORC's two builds with libx264. The
+  job loads it.
 - **Space:** the zip (37 GiB, deletable once unpacked), the engine (72 GB, about 300,000 files), the shader cache,
-  and the frames, about 3 MB a 1080p PNG (29,953 frames for all eleven scenes). Home has room (2 TiB, 2 million
-  files).
+  and the frames, about 2.5 MB a 1080p PNG (29,953 frames for all eleven scenes, about 75 GB). Home has room (2 TiB,
+  2 million files).
 
 ## Settings
 

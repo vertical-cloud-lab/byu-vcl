@@ -1,0 +1,300 @@
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00814 Validating asset
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00815 Validating asset
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00816 Validating asset
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0015 Validating asset
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00817 Validating asset
+[2026.12.06-05.58.13:052][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00818 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00819 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00820 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0014 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00821 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00822 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00823 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00824 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0013 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00825 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00826 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00827 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00828 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0012 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00829 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00830 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00831 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00832 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0011 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00833 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00834 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00835 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00836 Validating asset
+[2026.12.06-05.58.13:053][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0010 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00837 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00838 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00839 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00840 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0009 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00841 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00842 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00843 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00844 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0008 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00845 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00846 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00847 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00848 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0007 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00849 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00850 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00851 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00852 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0006 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00853 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00854 Validating asset
+[2026.12.06-05.58.13:054][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00855 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00856 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0005 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00857 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00858 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00859 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00860 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0004 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00861 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00862 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00863 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00864 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0003 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00865 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00866 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00867 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00868 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0002 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00869 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00870 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00871 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00872 Validating asset
+[2026.12.06-05.58.13:055][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0001 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00873 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00874 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00875 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00876 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_0000 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00877 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00878 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00879 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00880 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00881 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00882 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00883 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00884 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00885 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00886 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00887 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00888 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00889 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00890 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00891 Validating asset
+[2026.12.06-05.58.13:056][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00892 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00893 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00894 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00895 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00896 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00897 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00898 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00899 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00900 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00901 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00902 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00903 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00904 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00905 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00906 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00907 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00908 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00909 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00910 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00911 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00912 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00913 Validating asset
+[2026.12.06-05.58.13:057][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00914 Validating asset
+[2026.12.06-05.58.13:058][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00915 Validating asset
+[2026.12.06-05.58.13:058][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00916 Validating asset
+[2026.12.06-05.58.13:058][  3]AssetCheck: /Game/Lpbf/video2_install/Meshes/meshes/StaticMeshes/m00917 Validating asset
+[2026.12.06-05.58.13:058][  3]AssetCheck: /Game/Lpbf/video2_install/Mats/MI_Backdrop Validating asset
+[2026.12.06-05.58.13:058][  3]AssetCheck: /Game/Lpbf/video2_install/Q_video2_install Validating asset
+[2026.12.06-05.58.13:058][  3]LogContentValidation: Validated asset counts for 9 validators:
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.DirtyFilesChangelistValidator : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_ActionUtility : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Localization : 1149
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Material : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.PackageFileValidator : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/DataValidation.WorldPartitionChangelistValidator : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/InputBlueprintNodes.EnhancedInputUserWidgetValidator : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_CustomizableObjects : 0
+[2026.12.06-05.58.13:058][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_ReferencedCustomizableObjects : 0
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: ================================================
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: === FShaderJobCache stats ===
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Total job queries 18796, among them cache hits 13 (0.07%), DDC hits 11401 (60.66%), Duplicates 5688 (30.26%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Tracking 13095 distinct input hashes that result in 12048 distinct outputs (92.00%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: RAM used: 142.46 MiB of 16.00 GiB budget. Usage: 0.87%
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: === Shader Compilation stats ===
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Shaders Compiled: 1694
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Jobs assigned 1694, completed 1694 (100%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Average time worker was idle: 7.75 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Time job spent in pending queue: average 54.74 s, longest 144.95 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Job execution time: average 7.43 s, max 19.32 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Job life time (pending + execution): average 62.17 s, max 146.45
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Shader code size: total 60.866211 MiB, numShaders 1721, average 36.214844 KiB, min 359 B, max 148.317383 KiB
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 221.33 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Jobs were issued in 275 batches (only local compilation was used), average 6.16 jobs/batch
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Average processing rate: 7.65 jobs/sec
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Total thread time: 1343.784 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Total thread preprocess time: 151.877 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Percentage time preprocessing: 11.30%
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Effective parallelization: 6.07 (times faster than compiling all shaders on one thread). Compare with number of workers: 8 - 0.758910
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Top 5 most expensive shader types by average time:
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                 TBasePassCSFNoLightMapPolicy (compiled    2 times, average 2.17 sec, max 2.33 sec, min 2.01 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                                 FLumenCardCS (compiled    2 times, average 2.17 sec, max 2.31 sec, min 2.03 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                    FRayTracingPrimaryRaysRGS (compiled    2 times, average 2.16 sec, max 2.17 sec, min 2.15 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                              FRayTracingDecalMaterialCHS_AHS (compiled    2 times, average 1.96 sec, max 2.00 sec, min 1.92 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                        FLumenReflectionHardwareRayTracingRGS (compiled   40 times, average 1.86 sec, max 2.32 sec, min 1.61 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Top 5 shader types by total compile time:
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                        FMicropolyRasterizeCS - 48.55% of total time (compiled  440 times, average 1.48 sec, max 2.22 sec, min 0.00 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                        FLumenReflectionHardwareRayTracingRGS - 5.53% of total time (compiled   40 times, average 1.86 sec, max 2.32 sec, min 1.61 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                             FDebugViewModePS - 4.05% of total time (compiled   40 times, average 1.36 sec, max 2.11 sec, min 0.65 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                               FHWRasterizeMS - 3.89% of total time (compiled   84 times, average 0.62 sec, max 0.90 sec, min 0.37 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display:                                               FHWRasterizeVS - 3.39% of total time (compiled   84 times, average 0.54 sec, max 0.77 sec, min 0.31 sec)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: === Material stats ===
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Materials Cooked:        0
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Materials Translated:    220
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Material Total Translate Time: 1.34 s
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Material Translation Only: 0.14 s (10%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Material DDC Serialization Only: 0.00 s (0%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: Material Cache Hits: 3 (1%)
+[2026.12.06-05.58.13:347][  3]LogShaderCompilers: Display: ================================================
+[2026.12.06-05.58.13:448][  3]Cmd: QUIT_EDITOR
+[2026.12.06-05.58.13:448][  3]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2026.12.06-05.58.13:460][  4]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.06-05.58.13:520][  4]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.06-05.58.13:520][  4]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.06-05.58.13:539][  4]LogWorld: UWorld::CleanupWorld for L_video2_install, bSessionEnded=true, bCleanupResources=true
+[2026.12.06-05.58.13:539][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.06-05.58.13:540][  4]LogMovieScene: USequencerBakeSubsystem subsystem deinitialized.
+[2026.12.06-05.58.13:620][  4]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.06-05.58.13:637][  4]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.06-05.58.13:644][  4]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2026.12.06-05.58.13:644][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.06-05.58.13:645][  4]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2026.12.06-05.58.13:645][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.06-05.58.13:648][  4]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.06-05.58.13:672][  4]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={01A249EB-45C8-756A-BC2C-D815CE91E388}
+[2026.12.06-05.58.13:754][  4]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2026.12.06-05.58.13:757][  4]LogSlate: Window 'Content Browser' being destroyed
+[2026.12.06-05.58.13:763][  4]LogSlate: Window 'Lpbf - Unreal Editor' being destroyed
+[2026.12.06-05.58.13:820][  4]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.06-05.58.13:820][  4]LogExit: Preparing to exit.
+[2026.12.06-05.58.14:119][  4]LogUObjectHash: Compacting FUObjectHashTables data took   0.66ms
+[2026.12.06-05.58.15:156][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.06-05.58.15:157][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.06-05.58.15:162][  4]LogEditorDataStorage: Deinitializing
+[2026.12.06-05.58.15:163][  4]LogEditorDataStorage: De-initializing TEDS Compatibility.
+[2026.12.06-05.58.15:163][  4]LogEditorDataStorage: De-initialized TEDS Compatibility.
+[2026.12.06-05.58.15:163][  4]LogEditorDataStorage: De-initializing TEDS Core.
+[2026.12.06-05.58.15:163][  4]LogEditorDataStorage: Resetting TEDS Core.
+[2026.12.06-05.58.15:166][  4]LogEditorDataStorage: Reset TEDS Core.
+[2026.12.06-05.58.15:166][  4]LogEditorDataStorage: De-initialized TEDS Core.
+[2026.12.06-05.58.15:302][  4]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.06-05.58.15:434][  4]LogExit: Editor shut down
+[2026.12.06-05.58.15:477][  4]LogExit: Transaction tracking system shut down
+[2026.12.06-05.58.15:973][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.06-05.58.15:973][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.06-05.58.15:985][  4]LogStall: Shutdown...
+[2026.12.06-05.58.15:989][  4]LogStall: Shutdown complete.
+[2026.12.06-05.58.15:993][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.06-05.58.15:993][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.06-05.58.16:255][  4]LogExit: Object subsystem successfully closed.
+[2026.12.06-05.58.16:280][  4]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.12.06-05.58.16:331][  4]LogHttp: Warning: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204
+[2026.12.06-05.58.17:163][  4]LogObjectProfiler: Shutdown
+[2026.12.06-05.58.17:163][  4]LogMemoryProfiler: Shutdown
+[2026.12.06-05.58.17:165][  4]LogNetworkingProfiler: Shutdown
+[2026.12.06-05.58.17:165][  4]LogLoadingProfiler: Shutdown
+[2026.12.06-05.58.17:165][  4]LogTimingProfiler: Shutdown
+[2026.12.06-05.58.17:170][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.06-05.58.17:170][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.06-05.58.17:170][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDCameraTracesExtension] ...
+[2026.12.06-05.58.17:174][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDParticleExtraDataExtension] ...
+[2026.12.06-05.58.17:174][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FPerformanceMetricsExtension] ...
+[2026.12.06-05.58.22:483][  4]LogDerivedDataCache: Waited 5s for Derived Data Dache to finish 556 tasks...
+[2026.12.06-05.58.30:347][  4]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.06-05.58.30:348][  4]RenderDocPlugin: plugin has been unloaded.
+[2026.12.06-05.58.30:348][  4]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: request failed, libcurl error: 7 (Could not connect to server)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 0 (Host datarouter.ol.epicgames.com:443 was resolved.)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 1 (IPv6: (none))
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 2 (IPv4: 174.129.195.155, 3.233.139.239, 18.235.29.116, 3.212.22.153, 3.219.94.219, 100.57.58.177, 54.83.42.31, 98.86.187.182)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 3 (  Trying 174.129.195.155:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 4 (connect to 174.129.195.155 port 443 from 192.168.219.2 port 54534 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 5 (  Trying 3.233.139.239:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 6 (connect to 3.233.139.239 port 443 from 192.168.219.2 port 53944 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 7 (  Trying 18.235.29.116:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 8 (connect to 18.235.29.116 port 443 from 192.168.219.2 port 43586 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 9 (  Trying 3.212.22.153:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 10 (connect to 3.212.22.153 port 443 from 192.168.219.2 port 40972 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 11 (  Trying 3.219.94.219:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 12 (connect to 3.219.94.219 port 443 from 192.168.219.2 port 54852 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 13 (  Trying 100.57.58.177:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 14 (connect to 100.57.58.177 port 443 from 192.168.219.2 port 48854 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 15 (  Trying 54.83.42.31:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 16 (connect to 54.83.42.31 port 443 from 192.168.219.2 port 37772 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 17 (  Trying 98.86.187.182:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 18 (connect to 98.86.187.182 port 443 from 192.168.219.2 port 53774 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 19 (Failed to connect to datarouter.ol.epicgames.com port 443 after 2127 ms: Could not connect to server)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00: libcurl info message cache 20 (closing connection #0)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44313c64d00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=b73acbbe31aa4fecbabf13647681eccc-000059fe%7C%7Cb73acbbe31aa4fecbabf13647681eccc&AppEnvironment=datacollector-binary&UploadTyp
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: request failed, libcurl error: 7 (Could not connect to server)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 0 (Hostname datarouter.ol.epicgames.com was found in DNS cache)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 1 (  Trying 174.129.195.155:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 2 (connect to 174.129.195.155 port 443 from 192.168.219.2 port 42510 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 3 (  Trying 3.233.139.239:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 4 (connect to 3.233.139.239 port 443 from 192.168.219.2 port 52322 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 5 (  Trying 18.235.29.116:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 6 (connect to 18.235.29.116 port 443 from 192.168.219.2 port 35676 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 7 (  Trying 3.212.22.153:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 8 (connect to 3.212.22.153 port 443 from 192.168.219.2 port 46834 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 9 (  Trying 3.219.94.219:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 10 (connect to 3.219.94.219 port 443 from 192.168.219.2 port 49294 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 11 (  Trying 100.57.58.177:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 12 (connect to 100.57.58.177 port 443 from 192.168.219.2 port 51120 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 13 (  Trying 54.83.42.31:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 14 (connect to 54.83.42.31 port 443 from 192.168.219.2 port 59098 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 15 (  Trying 98.86.187.182:443...)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 16 (connect to 98.86.187.182 port 443 from 192.168.219.2 port 53782 failed: Network is unreachable)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 17 (Failed to connect to datarouter.ol.epicgames.com port 443 after 10261 ms: Could not connect to server)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00: libcurl info message cache 18 (closing connection #2)
+[2026.12.06-05.58.30:351][  4]LogHttp: Warning: 0x44235499a00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A249EB-45C8-756A-BC2C-D815CE91E388%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=b73acbbe31aa4fecbabf13647681eccc-000059fe%7C%7Cb73acbbe31aa4fecbabf13647681eccc&AppEnvironment=datacollector-binary&UploadTyp
+[2026.12.06-05.58.30:402][  4]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.06-05.58.30:423][  4]LogPakFile: Destroying PakPlatformFile
+[2026.12.06-05.58.31:204][  4]LogExit: Exiting.
+[2026.12.06-05.58.31:204][  4]LogInit: Tearing down SDL.
+Shutdown handler: cleanup.
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '~/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file ~/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (~/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '~/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 941528
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.

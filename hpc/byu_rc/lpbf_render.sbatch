@@ -1,20 +1,20 @@
 #!/bin/bash
-# The LPBF videos (PR 488, issue 444) rendered in Unreal Engine on one ORC GPU. A DRAFT: not run anywhere yet. It
-# runs the GPU computer's half of lpbf-videos/unreal from PR 488's branch (box/chain.sh: build, render and encode,
-# scene after scene, in two lanes), set up without root by orc.sh setup lpbf. What it needs:
-#   - a GPU that Unreal can render on through Vulkan with no display: NVIDIA's Vulkan ICD on the node (the smoke
-#     test's graphics.json says whether it is there) and a card with graphics hardware. The L40S is (48 GB, with
-#     RT cores); the A100, H100, H200 and B200 are compute cards without RT cores, so stay on GPUS=l40s:1.
+# The LPBF videos (PR 488, issue 444) rendered in Unreal Engine on one ORC GPU. First run 2026-12-06: video2_install
+# built, rendered (0.123 s a frame) and encoded on an L40S, headless (README, section 3). It runs the GPU computer's
+# half of lpbf-videos/unreal from PR 488's branch (box/chain.sh: build, render and encode, scene after scene, in two
+# lanes), set up without root by orc.sh setup lpbf. What it needs:
+#   - a GPU that Unreal can render on through Vulkan with no display: NVIDIA's Vulkan ICD on the node and a card with
+#     graphics hardware. The L40S is (48 GB, with RT cores); the A100, H100, H200 and B200 are compute cards without
+#     RT cores, so stay on GPUS=l40s:1.
 #   - Unreal Engine 5.8.4 for Linux in $LPBF_WORK/ue/UnrealEngine (a 37 GiB zip, 72 GB and about 300,000 files
-#     unpacked), from Epic's pre-signed download link (orc.sh setup lpbf; unpack in a CPU job);
-#   - the eleven bundles, fetched on a login node with box/fetch.sh (their public URLs are in lpbf-videos/README.md);
-#   - ffmpeg on the PATH for encode.sh, and zstd for fetch.sh;
-#   - room for the engine, its shader cache, and the frames (29,953 PNGs at 1080p, roughly 100 GB; point LPBF_WORK
-#     somewhere under ~/nobackup/autodelete if home is short).
+#     unpacked), from Epic's pre-signed link handed over encrypted (orc.sh handoff, setup lpbf, unpack lpbf);
+#   - the eleven bundles (setup lpbf fetches them), ffmpeg with libx264 (FFMPEG_MODULE), and room for the frames
+#     (29,953 PNGs at 1080p for all eleven, about 2.5 MB each).
 # With no scenes named, the lanes of PR 488's README: lane a builds video 1's seven chapters and joins them, then
-# 4b and video 3; lane b 4a and video 2. That took about 1 h to 1 h 55 min on an RTX PRO 6000; an L40S is likely
-# slower (unmeasured), so TIME defaults to 4 h. chain.sh detaches its steps, so this script stays until no process of
-# this job is a chain, an editor or an encode (Slurm ends whatever is left when the script ends).
+# 4b and video 3; lane b 4a and video 2. That took about 1 h to 1 h 55 min on an RTX PRO 6000; the L40S rendered
+# video 2 alone faster (0.123 s a frame against 0.14 to 0.2), and TIME defaults to 4 h. chain.sh detaches its
+# steps, so this script stays until no process of this job is a chain, an editor or an encode (Slurm ends whatever is
+# left when the script ends).
 #   orc.sh submit lpbf                         the two lanes
 #   orc.sh submit lpbf video2_install          one scene, in lane a
 

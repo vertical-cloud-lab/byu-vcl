@@ -1,0 +1,40 @@
+status at 06:10:02 UTC
+build_video2_install: finished, exit 0
+render_video2_install: finished, exit 0
+--- build_video2_install.log
+[lpbf  103.5s] fill light: 16 keys, up to 2.50 lux, frames 2410..3224
+[lpbf  186.8s] saved
+[lpbf  186.9s] job video2_install_00000_03551: frames 0..3550, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf  187.1s] render queue: {'asset': '/Game/Lpbf/video2_install/Q_video2_install.Q_video2_install', 'manifest': 'MovieRenderPipeline/Q_video2_install.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video2_install'}
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (20282 lines)
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(16) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [1928000,2580000) (InnerName: ShotCamera OuterName: no shot(16))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(17) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2580000,2686400) (InnerName: ShotCamera OuterName: no shot(17))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 3551
+gpu 0 %, 0 MiB
+disk 1896G free; load 21.26 21.28 18.13
+--- chain.log
+started render_video2_install (pid 1217351), log ~/vcl_hpc/lpbf_work/lpbf/logs/ue_render_video2_install.log
+[06:10:00] chain: render video2_install ended with exit 0, 3551 frames
+Unrecognized option 'preset'.
+Error splitting the argument list: Option not found
+encode: 3551 PNG frames in ~/vcl_hpc/lpbf_work/lpbf/frames/video2_install; the record has 3551
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+  File "/usr/lib64/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', '~/vcl_hpc/lpbf_work/lpbf/out/video2_install.txt', '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '/h
+[06:10:02] chain: encode video2_install failed (exit 1)
+[06:10:02] chain: STOPPED at encode video2_install
