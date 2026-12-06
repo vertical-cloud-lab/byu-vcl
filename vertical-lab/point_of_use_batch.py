@@ -371,18 +371,31 @@ ENTRIES = {
     # pass the 820 mm between the Aconity and the bench or the 739 mm between the bench and rack E, so the bay is the
     # west strip's, open to the aisle's west end, where the lift drives out. It stands in front of the gallery
     # glazing's north half (y -7900 to -6457 of -9124 to -6457): visitors see the lift, and the EOS strip past it
-    # round 21 merge (#318): 50 mm west (x -10150, was -10100), and the gear cabinet 200 mm west (x -9000, was -8800):
-    # mcell_route_check.py, which V3 didn't run, found both in the machining cell's MiR250 route, where the unit turns
-    # on the spot at the corner of its lane and corridor (493 mm round (-7977, -8081)): the cabinet 45,000 mm2 into that
-    # circle, the bay's south-east corner 5 mm. V4's clip drives that turn (mcell_route.py)
-    "lift bay": E("liftbay", -10150.0, -7900.0, 180.0, ("working-at-height",), w=3600.0, d=2400.0,
-                  lead_to=(-1650.0, 65.0),
+    # round 21 merge (#318): mcell_route_check.py, which V3 didn't run, found the bay's south-east corner 5 mm into the
+    # machining cell's MiR250 route, where the unit turns on the spot at the corner of its lane and corridor (494 mm
+    # round (-7977, -8081); V4's clip, mcell_route.py, drives that turn), and the gear cabinet 45,000 mm2 into it. 50 mm
+    # west cleared the bay's kit and lead, which that check sees, but not its tape, which it doesn't (floor to drive
+    # on): the clip's MiR250 audit then found the unit's corner over the taped corner, 415 mm from the turn's center,
+    # in 20 frames, and the bay is a MiR Fleet forbidden zone. So the bay is 3.45 m wide, not 3.6, its east end 150 mm
+    # in: its west end and kit stay clear of rack W as V3 left them (moving it whole would put the west stanchions'
+    # bases into the racking), and its taped corner is 553 mm from the turn's center. The lift (2.44 m) still has
+    # 500 mm at each end, its kit's bases 45 mm off its ends. The cabinet moved 2.4 m west, behind the bay's west end
+    # (x -11200, was -8800). 200 mm west had cleared the turn, but the scale-up's audit on the merged floor found it,
+    # at -9000 as at -8800, where V2's plate cart rolls out of the EOS M 400's door to the saw (scaleup.py's cart run:
+    # x -9020 to -8120, y -9888 to -7935, and to -7210 before the merge shortened the cart's way in): the cart, the
+    # plate on it and the saw's band ran into it and the lift's charger lead in 64 frames. East of the run is the
+    # MiR's lane. From x -9700 west the cabinet clears the place and egress checks, and from -11100 west it also keeps
+    # out of the 680R's way out and the B570's KEEP CLEAR (eos_m400 680r: x -10581 to -9819). Its GFCI receptacle,
+    # and so the lift's charger lead, went with it
+    "lift bay": E("liftbay", -10225.0, -7900.0, 180.0, ("working-at-height",), w=3450.0, d=2400.0,
+                  lead_to=(625.0, 65.0),      # the cabinet's GFCI box (x -10850 on the floor; -1650 at x -8800)
                   settled="moved: #484 puts it in receiving (6,000 ft2 and up); the west strip by exit W, the one "
                           "spot that passes the checks and opens onto the aisle; a MiR Fleet forbidden zone"),
-    "fall-protection gear cabinet": E("cab", -9000.0, -8500.0, 180.0, ("working-at-height",), w=900.0, d=500.0,
+    "fall-protection gear cabinet": E("cab", -11200.0, -8500.0, 180.0, ("working-at-height",), w=900.0, d=500.0,
                                       h=1800.0, mat="sb_grey", band="sb_yellow", doors=2, gfci=True,
-                                      settled="as proposed: beside the bay, behind its back edge, its doors to the "
-                                              "bay; the bay's 120 V, 20 A GFCI receptacle on its front"),
+                                      settled="moved (round 21 merge): behind the bay's back edge at its west end, "
+                                              "out of the scale-up's plate-cart run and the machining MiR's turn, its "
+                                              "doors to the bay; the bay's 120 V, 20 A GFCI receptacle on its front"),
     # #472 respiratory protection: the PAPR shelf the cabinet's settled text had, the wash station beside it (the
     # batch sent it to the gowning room, PR #344; #472's own row puts it beside the cabinet on the clean side), the
     # RESPIRATOR REQUIRED sign at the boundary. The fit-test kit stays off the floor (#472: office or control room)
@@ -1818,7 +1831,7 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
                                                         (0, 0, 1)], 5.0, 3.5),
     # round 21: the four topics that had only documents (NEW_STOPS below; integration plan V3)
     ("Working at height (#484): the lift's bay",
-     "A 32 ft electric slab scissor parks and charges in a taped 2.4 x 3.6 m bay at the aisle's west end, a forbidden "
+     "A 32 ft electric slab scissor parks and charges in a taped 2.4 x 3.45 m bay at the aisle's west end, a forbidden "
      "zone in the MiR fleet's map. Behind it, the gear cabinet: harnesses, restraint lanyards, hard hats, tool tethers. "
      "The drop-zone kit's eight stanchions stand chained round the lift, to ring a job 3 m out.",
      [(-5800.0, -3200.0, 4000.0), (-9800.0, -7000.0, 700.0), (0, 0, 1)], 5.0, 4.0),

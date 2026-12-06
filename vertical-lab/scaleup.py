@@ -53,8 +53,13 @@ BR_SHIFT = 325.0             # the cut brackets, turned 90 degrees, to the saw t
 # It brings the plate to the door, follows it down while it is slid across onto the deck, rolls aside for the build,
 # comes back, takes the plate as it slides out, and rolls it to the saw position, lowering to 900 mm. Assumed sizes.
 # round 21 V2: it parks straight back from the door (park was (1700, -600), aside to the right; see SAW)
+# round 21 merge (#318): it comes in from 700 mm out, not 1500, and parks 1200 mm back, not 1300. On the merged floor
+# V3's lift bay (point_of_use_batch.py) has its taped back edge at y -7900, behind the cart's way out: from 1500 mm the
+# cart started with its center at y -7614, inside the bay, the drop-zone kit's corner stanchion through it and its
+# handle across the chain. Its handle (404 mm behind its center) now starts at y -8010 and parks at -7935, south of the
+# tape; the saw position (-8614) is as it was
 CART = dict(top=(900.0, 700.0, 40.0), base=(860.0, 660.0), base_z=(90.0, 150.0), wheel_r=45.0, bar=1000.0,
-            bar_r=16.0, park=(0.0, -1300.0), arrive=1500.0)
+            bar_r=16.0, park=(0.0, -1200.0), arrive=700.0)
 
 # powder: the lab's figures (alloy_atomize.K7M2Q9, MIDI_BUILDS) and the EOS bed, an estimate
 RUN_FINES_G = 187.973        # DAL #219: one rePowder run, < 63 um (1079.886 g charged)

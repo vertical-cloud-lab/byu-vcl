@@ -1075,12 +1075,12 @@
    "key": "lift bay",
    "kind": "liftbay",
    "at": [
-    -10150.0,
+    -10225.0,
     -7900.0
    ],
    "solid": [
     -11950,
-    -8350,
+    -8500,
     -7900,
     -5500
    ],
@@ -1095,18 +1095,18 @@
    "key": "fall-protection gear cabinet",
    "kind": "cab",
    "at": [
-    -9000.0,
+    -11200.0,
     -8500.0
    ],
    "solid": [
-    -9450,
-    -8550,
+    -11650,
+    -10750,
     -8500,
     -8000
    ],
    "hits": [],
    "ok": true,
-   "settled": "as proposed: beside the bay, behind its back edge, its doors to the bay; the bay's 120 V, 20 A GFCI receptacle on its front",
+   "settled": "moved (round 21 merge): behind the bay's back edge at its west end, out of the scale-up's plate-cart run and the machining MiR's turn, its doors to the bay; the bay's 120 V, 20 A GFCI receptacle on its front",
    "topics": [
     "working-at-height"
    ]
@@ -2043,7 +2043,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 5.04,
-   "cells_over_1m_added": 1617,
+   "cells_over_1m_added": 1729,
    "ok": true
   },
   "tour": {
@@ -2051,7 +2051,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 6.62,
-   "cells_over_1m_added": 3235,
+   "cells_over_1m_added": 3345,
    "ok": true
   }
  },

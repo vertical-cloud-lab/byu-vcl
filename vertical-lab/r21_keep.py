@@ -12,6 +12,9 @@ use). Record each file's path and sha256 in the clip's JSON."
     python3 r21_keep.py fetch [REL ...]          # the other way, for the long-form: r21/v3/<rel> -> out/r21/<rel>,
                                                  #   each checked against the sha256 recorded here
     python3 r21_keep.py table                    # the README's table of this run's renders, from the manifest
+    R21_RUN=m1 python3 r21_keep.py hf Q1         # round 21's merge: the merged-scene queues Q1 and Q2 (render_r21.py)
+                                                 #   keep theirs as m1 and m2: r21/m1/<rel>, out/r21m1.json, run M1
+                                                 #   (a queue's name stands for its jobs' files)
 
 The dataset is private (V4 made it, issue 518, with one folder per render run: r21/v2/, r21/v3/, r21/v4/); fetching
 needs HF_TOKEN. The upload token is YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload and read only).
@@ -38,9 +41,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "out"
 R21 = OUT / "r21"
-MANIFEST = OUT / "r21v3.json"
+# round 21's merge (#318, 2026-12-06): R21_RUN=m1 or m2 keeps the two merged-scene render queues' files the same way
+# (render_r21.py's Q1 and Q2): out/r21<run>.json, r21/<run>/ in the dataset, "run" M1 or M2; V3's are the default
+RUN = os.environ.get("R21_RUN", "v3").lower()
+MANIFEST = OUT / f"r21{RUN}.json"
 REPO_ID = "byu-vcl/vertical-lab-renders"
-HF_DIR = "r21/v3"
+HF_DIR = f"r21/{RUN}"
+RUN_LABEL = RUN.upper()
+ISSUE = 517 if RUN == "v3" else 303
 REPO = "vertical-cloud-lab/byu-vcl"
 
 CHAPTERS = {1: "the charge", 2: "atomizing", 3: "sieving and printing", 4: "the powder checked",
@@ -64,13 +72,18 @@ def sh(*a) -> str:
 
 
 def rels_of(args) -> list[str]:
-    """Jobs (render_r21's names) or file paths under out/r21/ -> paths under out/r21/."""
-    import render_r21  # noqa: F401  (sets render_r16's folder to out/r21/ and adds this run's jobs)
+    """Jobs (render_r21's names), a group of them (Q1, Q2: round 21's merge; with both base-camera halves, their join
+    too) or file paths under out/r21/ -> paths under out/r21/."""
+    import render_r21 as RR  # (sets render_r16's folder to out/r21/ and adds this run's jobs)
     import render_r16 as R
     out = []
     for a in args:
         if a in R.JOBS:
             out += R.JOBS[a][4]
+        elif a in RR.GROUPS:
+            out += rels_of(RR.GROUPS[a])
+            if {"basecams_vlm", "basecams_atom"} <= set(RR.GROUPS[a]):
+                out.append("base_cameras.mp4")
         elif a == "fabjoin":
             out.append("fabrication_tour.mp4")
         else:
@@ -91,9 +104,11 @@ def load(p: Path, empty) -> dict:
 
 
 def manifest() -> dict:
-    return load(MANIFEST, {"run": "V3", "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/517",
+    return load(MANIFEST, {"run": RUN_LABEL, "issue": f"https://github.com/vertical-cloud-lab/byu-vcl/issues/{ISSUE}",
                            "dataset": REPO_ID, "dataset_dir": HF_DIR, "private": True,
-                           "note": "Round 21's group B renders (the integration plan's V3): each file as rendered "
+                           "note": ("Round 21's group B renders (the integration plan's V3)" if RUN == "v3" else
+                                    f"Round 21's merged-scene renders, queue {RUN_LABEL} (render_r21.py Q{RUN[1:]})")
+                                   + ": each file as rendered "
                                    "into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with "
                                    "`python3 r21_keep.py fetch`. audit: the clip's own inline audit "
                                    "(out/collisions/<clip>.json): frames checked, arm frames in collision, all "
@@ -177,7 +192,7 @@ def hf(rels: list[str]) -> None:
     for attempt in range(3):
         try:
             c = api.create_commit(REPO_ID, operations=ops, repo_type="dataset",
-                                  commit_message=f"r21/v3 (byu-vcl #517): {', '.join(todo)}"[:200])
+                                  commit_message=f"{HF_DIR} (byu-vcl #{ISSUE}): {', '.join(todo)}"[:200])
             break
         except Exception as e:                              # a busy hub: try again
             print(f"HF commit failed ({type(e).__name__}: {str(e)[:160]}), retrying", flush=True)
@@ -186,7 +201,7 @@ def hf(rels: list[str]) -> None:
         raise SystemExit("HF upload failed three times")
     rev = c.oid[:7] if getattr(c, "oid", None) else ""
     for r in todo:
-        e = record(r, round=21, run="V3", hf=dict(repo=REPO_ID, path=f"{HF_DIR}/{r}", revision=rev))
+        e = record(r, round=21, run=RUN_LABEL, hf=dict(repo=REPO_ID, path=f"{HF_DIR}/{r}", revision=rev))
         print(f"{r}: {e['sha256'][:12]} {e['bytes'] / 1e6:.1f} MB -> {REPO_ID}/{HF_DIR}/{r} @ {rev}", flush=True)
 
 
@@ -222,7 +237,7 @@ def describe(rel: str, commit: str, replaces: list[str], fps: float) -> tuple[st
         tail.append(YU.clean(f"Built from: {row['source']}"))
     tail.append(f"Code, sources and caveats: https://github.com/{REPO}/tree/{commit}/vertical-lab (README.md, notes/); "
                 f"the file is kept with the lab's renders ({HF_DIR}/{rel})")
-    tail.append(f"Issue: https://github.com/{REPO}/issues/517 · Pull request: {YU.PR}")
+    tail.append(f"Issue: https://github.com/{REPO}/issues/{ISSUE} · Pull request: {YU.PR}")
     fixed = "\n\n".join(head) + "\n\n" + "\n\n".join(tail)
     budget = YU.DESC_BYTES - len(fixed.encode()) - 40
     body = YU.chapters(rel) if rel == "fabrication_tour.mp4" else None
@@ -260,7 +275,9 @@ def youtube(rels: list[str], commit: str) -> None:
         if any(u["sha256"] == e["sha256"] for u in rec["videos"].get(key, [])):
             print(f"{rel}: already up")
             continue
-        olds = [u["id"] for u in rec["videos"].get(rel, []) + rec["videos"].get(key, []) if not u.get("superseded_by")]
+        key4 = f"../r21v4/{rel}"          # V4's own clip (machining_route.mp4), kept under out/r21v4/
+        olds = [u["id"] for u in rec["videos"].get(rel, []) + rec["videos"].get(key, []) + rec["videos"].get(key4, [])
+                if not u.get("superseded_by")]
         title, desc = describe(rel, commit, olds, e["fps"])
         body = {"snippet": {"title": title, "description": desc, "tags": YU.TAGS, "categoryId": "28",
                             "defaultLanguage": "en"},
@@ -286,9 +303,9 @@ def youtube(rels: list[str], commit: str) -> None:
         vid = resp["id"]
         up = dict(id=vid, sha256=e["sha256"], bytes=e["bytes"], commit=commit,
                   uploaded=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), title=title,
-                  privacy="unlisted", notified_subscribers=False, round=21, run="V3", seconds=round(e["seconds"]),
+                  privacy="unlisted", notified_subscribers=False, round=21, run=RUN_LABEL, seconds=round(e["seconds"]),
                   file=f"out/r21/{rel} (git-ignored; kept in {REPO_ID}, {HF_DIR}/{rel})", replaces=olds)
-        for lst in (rec["videos"].get(rel, []), rec["videos"].get(key, [])):
+        for lst in (rec["videos"].get(rel, []), rec["videos"].get(key, []), rec["videos"].get(key4, [])):
             for u in lst:
                 if u["id"] in olds:
                     u["superseded_by"] = vid
@@ -335,7 +352,7 @@ def table() -> str:
     counts, its path in the dataset and its video."""
     m = manifest()
     rows = ["| Job | Clip | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | "
-            "In the dataset (`r21/v3/`) | Video |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+            f"In the dataset (`{HF_DIR}/`) | Video |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for rel, e in sorted(m["files"].items(), key=lambda t: (t[1].get("rendered", ""), t[0])):
         a = e.get("audit") or {}
         yt = e.get("youtube")
