@@ -12,6 +12,7 @@ file here, made by `python -m twin.bench6 plan`.
 | `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `87e6095`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal, which prices the generous stock (notes 14.4) |
 | `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A) |
 | `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each (about 20-21 waves each; notes 14.9, options B and C) |
+| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |

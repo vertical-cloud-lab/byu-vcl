@@ -2006,7 +2006,9 @@ is worth about four and a half days of dispatches, and build D first if C is cho
 
 Every plan was made on the final twin tree **`87e6095`** (commit `d53f89f`, clean). The command is
 `python -m twin.bench6 plan GROUP --name NAME --speed 9V45=1 --speed 7763=2.1 --note ...`
-([`slices/`](../out/twin6/slices/README.md)). Their notes say how each estimate was made. They were first cut on the
+([`slices/`](../out/twin6/slices/README.md)); all eight, with their notes, are
+[`slices/cut_r6c.sh`](../out/twin6/slices/cut_r6c.sh), which on the same tree reproduces them but for the commit.
+Their notes say how each estimate was made. They were first cut on the
 pilot's tree `a6abbc2` (`bea5b92`), then re-cut twice: on `6264e08` (`b3b0add`) after the description fix (14.8),
 which changed only the tree and the commit, and on `87e6095` after the experiment `nostock` was added (14.4), which
 added it to tier 2 and changed only the tree and the commit of the other seven. Tier 1b is now round 6c's five-year
