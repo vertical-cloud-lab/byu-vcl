@@ -52,6 +52,10 @@ if [ ! -d "${XDG_RUNTIME_DIR:-/nonexistent}" ] || [ ! -w "$XDG_RUNTIME_DIR" ]; t
     mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
 fi
 vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" | sed 's/^ */vulkan: /' | head -6 || true
+# An editor that crashes would dump tens of GB of core into the project folder, in a home that is backed up; and the
+# shader cache opens many files at once
+ulimit -c 0
+ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
 command -v ffmpeg >/dev/null || module load ffmpeg 2>/dev/null || echo "no ffmpeg: encode.sh will fail"
 bash "$B/engine.sh"                     # which engine is in use; points the project at it
 

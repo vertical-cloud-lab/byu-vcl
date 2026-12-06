@@ -9,12 +9,13 @@ cites from ORC's documentation. They were not looked up again for this port.
 
 | File | What it does |
 |---|---|
-| [`orc.sh`](orc.sh) | Login-node entry point: `setup`, `smoke`, `submit`, `status`, `pack`, and `fetch` (runner side) |
+| [`orc.sh`](orc.sh) | Login-node entry point: `setup`, `handoff`, `unpack`, `smoke`, `submit`, `status`, `pack`, and `fetch` (runner side) |
 | [`twin_orc.py`](twin_orc.py) | Its helper, standard library only: which plan jobs have runs left, the GP check's acceptance rule, status, scrubbing |
 | [`smoke_cpu.sbatch`](smoke_cpu.sbatch) | Smoke test, CPU half: a job array of 4 tasks |
 | [`smoke_gpu.sbatch`](smoke_gpu.sbatch) | Smoke test, GPU half: `nvidia-smi`, [`torch_check.py`](torch_check.py), [`blender_smoke.py`](blender_smoke.py), and a Vulkan/EGL probe |
 | [`twin_slices.sbatch`](twin_slices.sbatch) | One task of a round 6 plan: one plan job, the steps of `twin-slices.yml`'s slice job |
-| [`lpbf_render.sbatch`](lpbf_render.sbatch) | A draft: PR 488's Unreal scenes rendered on one GPU |
+| [`lpbf_render.sbatch`](lpbf_render.sbatch) | PR 488's Unreal scenes rendered on one L40S |
+| [`handoff_watch.py`](handoff_watch.py) | On the runner: waits for a person's encrypted engine link in a thread (section 3) |
 
 ## Layout on ORC
 
@@ -25,7 +26,8 @@ cites from ORC's documentation. They were not looked up again for this port.
 | `~/vcl_hpc/smoke/<UTC stamp>/` | one smoke test's results; `latest` points at the newest |
 | `~/vcl_hpc/twin6/<plan>/` | one round 6 plan: its file, the `commit` it was first submitted from, one git worktree a job (`jobs/job-<k>`), and `stage/rows-<plan>-<k>/` |
 | `~/vcl_hpc/apps/` | Blender (`blender-5.2.5-linux-x64`) |
-| `~/vcl_hpc/lpbf_work/` | PR 488's GPU computer (`LPBF_WORK`): `lpbf/` and the engine in `ue/UnrealEngine` |
+| `~/vcl_hpc/lpbf_work/` | PR 488's GPU computer (`LPBF_WORK`): `lpbf/` (the project, bundles, frames, logs, `out/`), the engine in `ue/UnrealEngine`, its shader cache in `ue/ddc`, and `jobs.txt` |
+| `~/vcl_hpc/handoff/` | the engine link's handoff (mode 700): the one-time key and certificate, then the block and `ue.curl`, all deleted once the download starts but the certificate |
 | `~/vcl_hpc/fetch/` | the tarballs `fetch` copies back |
 | `~/.conda/envs/vcl-gpu`, `~/.conda/envs/twin6` | the smoke test's PyTorch, and the twin's pinned environment |
 
@@ -181,34 +183,82 @@ tarball over the connection and runs `ci/twin_slices.py fold`: rows merged one p
 GP check and manifest, and `out/twin6/slices/<plan>/status.md` with its carry-on line pointed at `orc.sh submit`.
 Fetching again after each round only adds the new rows.
 
-## 3. LPBF videos in Unreal (PR 488): a draft
+## 3. LPBF videos in Unreal (PR 488)
 
 [`lpbf_render.sbatch`](lpbf_render.sbatch) runs the GPU computer's half of `lpbf-videos/unreal` (`box/chain.sh`:
-build, render and encode, scene after scene, in PR 488's two lanes) on one GPU, without root. `box/setup.sh` and
-the other box scripts already work without root: they skip `apt` and the `ue4` user, and render with
-`-RenderOffscreen`, so no display is needed. **Not run yet.** It needs, in order:
+build, render and encode, scene after scene, in PR 488's two lanes) on one L40S, without root and without a display:
+the box scripts skip `apt` and the `ue4` user when they aren't root, and Unreal renders with `-RenderOffscreen`.
 
-1. **The smoke test's Vulkan line to show NVIDIA's ICD** on an L40S node. Unreal renders through Vulkan. **Met on
-   2026-12-06:** `nvidia_icd.x86_64.json` is installed on m13l-1-1, `vulkaninfo` lists the L40S, and NVIDIA's EGL
-   library is there. Whether Unreal's `-RenderOffscreen` actually starts is still to be tried. One of the four L40S
-   nodes, m13l-2-2, also has an `xorg` feature (`CONSTRAINT=xorg`), if a display server turns out to be needed.
-2. **A graphics-capable card:** `GPUS=l40s:1` (48 GB, with RT cores, general access). The A100, H100, H200 and B200
-   are compute cards without RT cores.
-3. **The engine**, Unreal Engine 5.8.4 for Linux: a 37 GiB zip, 72 GB and about 300,000 files unpacked. Epic's
-   sign-in doesn't work from a datacenter, so as on 12-01, a person signs in on their own computer and copies the
-   download's pre-signed link, good for under an hour. Paste it into your own terminal on ORC, never a thread:
-   `bash ~/byu-vcl/hpc/byu_rc/orc.sh setup lpbf <PR 488's full head commit> '<link>'`. That sets up
-   `lpbf-videos/unreal` at the commit, downloads the zip, and prints the CPU job that unpacks it.
-4. **The bundles:** `bash ~/vcl_hpc/lpbf_work/lpbf/byu-vcl/lpbf-videos/unreal/box/fetch.sh <the eleven URLs in
-   lpbf-videos/README.md>` on the login node. It needs `zstd`.
-5. **ffmpeg** on the PATH for `encode.sh` (`module load ffmpeg`, if ORC has one), and room for about 30,000 1080p
-   PNG frames (roughly 100 GB; set `LPBF_WORK` under `~/nobackup/autodelete` if home is short).
+<!-- results -->
 
-Then `bash orc.sh submit lpbf` (both lanes, `TIME=04:00:00`: 1 h to 1 h 55 min on an RTX PRO 6000 on 12-01; an
-L40S is likely slower, unmeasured), or `bash orc.sh submit lpbf video2_install` for one scene. The script waits while
-any chain, editor or encode of its own is running. The videos come back by `scp orc:vcl_hpc/lpbf_work/lpbf/out/...`
-to the runner. The gated job has no YouTube or Hugging Face credential, so uploading them needs a plain run or a
-person (or `HF_TOKEN` added to the job's env, your call).
+~~~bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+bash $ORC handoff key                                # 1. a one-time key pair; post the certificate it prints
+#                                                      2. the person posts the link encrypted to it (below)
+bash $ORC handoff open ~/vcl_hpc/handoff/block.pem   # 3. the block, copied to ORC, opened into handoff/ue.curl
+setsid nohup bash -lc "bash $ORC setup lpbf <PR 488's full head commit> ~/vcl_hpc/handoff/ue.curl" \
+    > ~/vcl_hpc/logs/setup-lpbf.log 2>&1 < /dev/null &     # 4. bundles, the engine download, then the unpack job
+GPUS=l40s:1 bash $ORC submit lpbf video2_install     # 5. one scene, or no scene for both lanes; it waits for the unpack
+bash $ORC status lpbf                                # the jobs, the engine, box/status.sh, the space used
+~~~
+
+then, on the runner, `bash hpc/byu_rc/orc.sh fetch lpbf video2_install`: Slurm's accounting, `chain.sh`'s
+`timing.tsv`, the head, notes and tail of each Unreal log, and 6 evenly spaced frames, in
+`hpc/byu_rc/results/lpbf/<stamp>/` with a `summary.md` that sets the times beside the 12-01 RTX PRO 6000's. The video
+stays on ORC (`~/vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4`): this job has no YouTube or Hugging Face credential, so
+uploading it takes a plain run or a person, after `scp orc:vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4 .` from the runner.
+
+### Handing over the engine link
+
+Unreal Engine 5.8.4 for Linux is a 37 GiB zip (72 GB and about 300,000 files unpacked). Epic's sign-in doesn't work
+from a datacenter, so as on 12-01 a person signs in on their own computer and copies the download's pre-signed link,
+good for under an hour. The link must never appear in a thread, a log, a commit or a process list, so it reaches ORC
+encrypted to a key that never leaves ORC:
+
+1. **The session** runs `orc.sh handoff key` on ORC: a 3072-bit RSA key and a self-signed certificate (`CN=ue-link`,
+   one day) in `~/vcl_hpc/handoff`, mode 700. It posts the certificate and its fingerprint, never the key.
+2. **The person** encrypts the link to that certificate and posts the block, copying both byte for byte:
+
+   ~~~bash
+   gh api repos/vertical-cloud-lab/byu-vcl/issues/comments/<the comment with the certificate> --jq .body \
+     | sed -n '/^-----BEGIN CERTIFICATE-----$/,/^-----END CERTIFICATE-----$/p' > cert.pem
+   openssl x509 -in cert.pem -noout -fingerprint -sha256        # the fingerprint the session posted
+   printf 'url = "%s"\n' "$LINK" > ue.curl
+   openssl cms -encrypt -aes256 -in ue.curl -outform PEM -out ue.cms \
+     -recip cert.pem -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256 && rm ue.curl
+   { echo '```'; cat ue.cms; echo '```'; echo "sha256 $(sha256sum ue.cms | cut -c1-64)"; } > body.md
+   gh issue comment <number> --repo vertical-cloud-lab/byu-vcl --body-file body.md
+   ~~~
+
+   **OAEP is required.** ORC's login nodes run in FIPS mode (`/proc/sys/crypto/fips_enabled` is 1, crypto policy
+   `FIPS:NO-ENFORCE-EMS`). Their OpenSSL won't open RSA PKCS#1 v1.5 key transport, which is what `openssl cms
+   -encrypt` uses by default everywhere else. A block made without the two `-keyopt` options gets only "bad decrypt"
+   (`rsa_decrypt: illegal or unsupported padding mode` under `-debug_decrypt`). On 2026-12-06 that cost a round
+   trip. ORC's own `openssl cms -encrypt` picks OAEP by itself, so a test made on ORC passes either way.
+3. **The session** waits for a block from that person alone: [`handoff_watch.py`](handoff_watch.py), one foreground
+   call that polls every 20 s. It copies the block to `~/vcl_hpc/handoff/block.pem` and runs `orc.sh handoff open`
+   there, which writes the link as a one-line curl config (`ue.curl`, mode 600, CRLF stripped) and says only whether
+   it holds one https link.
+4. **`setup lpbf REF ~/vcl_hpc/handoff/ue.curl`** downloads with `curl -K`, so the link stays off every command
+   line. Once bytes arrive it deletes `ue.curl` with the key and the block. If the download never starts, the key
+   stays, so the same block can be opened again. It refuses a link given as an argument. When the download is done
+   it submits the CPU job that unzips the engine (`orc.sh unpack lpbf` does that alone). The unzip runs in the job
+   itself: `box/engine.sh ZIP` detaches it, and Slurm would end it the moment the job's script ended.
+
+### What else the render needs
+
+- **A graphics card:** `GPUS=l40s:1` (48 GB, with RT cores, general access). The A100, H100, H200 and B200 are compute
+  cards without RT cores. NVIDIA's Vulkan driver is on the L40S nodes, beside Mesa's llvmpipe, a CPU renderer that
+  `vulkaninfo` also lists. The job points the Vulkan loader at NVIDIA's driver alone (`VK_ICD_FILENAMES`), so Unreal
+  can't fall back to llvmpipe without saying so. One of the four L40S nodes, m13l-2-2, has an `xorg` feature
+  (`CONSTRAINT=xorg`).
+- **The bundles:** `setup lpbf` fetches all eleven (1.1 GB in 65 s on 2026-12-06). It sets `LPBF_WORK` first. Without
+  it, PR 488's `box/common.sh` falls back to `$HOME`, which is how the first fetch put them in `~/lpbf/bundles`, where
+  the render couldn't see them.
+- **ffmpeg** for `encode.sh`: `module load ffmpeg` (7.0.1, built with libx264). The job loads it.
+- **Space:** the zip (37 GiB, deletable once unpacked), the engine (72 GB, about 300,000 files), the shader cache,
+  and the frames, about 3 MB a 1080p PNG (29,953 frames for all eleven scenes). Home has room (2 TiB, 2 million
+  files).
 
 ## Settings
 
