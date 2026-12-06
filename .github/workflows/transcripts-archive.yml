@@ -1,0 +1,73 @@
+name: Weekly transcript archive to Zenodo
+
+# Publishes redacted copies of Claude Code session transcripts, which GitHub deletes after 90
+# days, as new versions of Zenodo records each week: one record per archive below. Each job runs
+# transcripts-archive-run.yml:
+#
+#   collect   Downloads new `claude-execution-log` artifacts from the archive's PUBLIC repos with
+#             this run's own GITHUB_TOKEN (public artifacts need no other credential), cuts each
+#             to its conversation and tool calls with tool output clipped, and redacts secrets and
+#             personal details by pattern.
+#   review    A Claude session (read-only tools, no credentials but its seat) audits the redacted
+#             text against transcripts-archive/REVIEW.md and lists extra redactions and
+#             transcripts to hold back. A plain step then applies them and deletes the list, so
+#             the strings it names never leave the runner; only the cleaned transcripts move on.
+#   publish   Re-scans (must come back clean), bundles the week into one .tar.gz, and uploads it
+#             to Zenodo as a new version carrying all earlier weeks.
+#
+# Zenodo target: the repo variable TRANSCRIPTS_ZENODO_TARGET; anything but "production" uses the
+# sandbox. The full, unredacted artifacts (all lab repos, plus borysgroup's aurora-cloud-infra,
+# streamingLambda and the private astera-proposal) are archived privately on OneDrive by a weekly
+# task on Sterling's machine, not by this workflow.
+
+on:
+  schedule:
+    - cron: "0 11 * * 6"   # Saturdays 11:00 UTC, after the MongoDB backup
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: Which archive to run
+        type: choice
+        options: [all, vcl, aurora]
+        default: all
+      dry_run:
+        description: Collect and review only; don't touch Zenodo
+        type: boolean
+        default: false
+      limit:
+        description: At most this many transcripts per archive (0 = all new ones)
+        default: "150"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  vcl:
+    if: ${{ github.event_name == 'schedule' || inputs.archive == 'all' || inputs.archive == 'vcl' }}
+    uses: ./.github/workflows/transcripts-archive-run.yml
+    secrets: inherit
+    with:
+      name: vcl
+      title: "Vertical Cloud Lab: Claude Code session transcripts (redacted)"
+      creator: "Vertical Cloud Lab, Brigham Young University"
+      whose_html: '<a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a> at Brigham Young University'
+      sources: "vertical-cloud-lab"
+      communities: "vcl"
+      dry_run: ${{ inputs.dry_run || false }}
+      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
+
+  aurora:
+    if: ${{ github.event_name == 'schedule' || inputs.archive == 'all' || inputs.archive == 'aurora' }}
+    uses: ./.github/workflows/transcripts-archive-run.yml
+    secrets: inherit
+    with:
+      name: aurora
+      title: "AURORA PCL: Claude Code session transcripts (redacted)"
+      creator: "AURORA PCL, University of Utah"
+      whose_html: '<a href="https://mse.utah.edu/aurora-autonomous-utah-resource-for-open-research-automation/">AURORA</a> (Autonomous Utah Resource for Open Research Automation), the NSF Programmable Cloud Laboratory node at the University of Utah'
+      sources: "borysgroup/aurora-cloud-infra borysgroup/streamingLambda"
+      communities: "aurora-pcl"
+      funding_html: 'AURORA is funded by the U.S. National Science Foundation, award <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607535">2607535</a>.'
+      dry_run: ${{ inputs.dry_run || false }}
+      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks

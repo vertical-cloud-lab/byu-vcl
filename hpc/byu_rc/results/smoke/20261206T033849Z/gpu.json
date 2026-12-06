@@ -1,0 +1,7 @@
+{
+ "node": "m13l-1-1",
+ "gpu": "NVIDIA L40S (46068 MiB)",
+ "driver": "580.196.07",
+ "partition": "m13l",
+ "qos": "gpu"
+}

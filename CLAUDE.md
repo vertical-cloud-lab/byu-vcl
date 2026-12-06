@@ -4,6 +4,7 @@
 - Include plots directly in your comment reply via `![image name](https://github.com/<user/org>/<repo>/blob/<shortened-commit-hash>/<filename>?raw=true)`. Truncate the commit hash to the first 7 characters only. For example, `https://github.com/AccelerationConsortium/evaluation-metrics/blob/52754e7/scripts/bo_benchmarks/demonstrations/branin_campaign_demonstration_results.png?raw=true`. For provenance, ensure you use the shortened (7-character) commit hash, not the branch name
 - If you mention files in your comment reply, add direct hyperlinks based on the shortened (7-character) commit hash
 - IMPORTANT: Never echo/grep/print environment secrets. These should never be exposed in your terminal history or other outputs
+- Use US spelling in everything you write: comments, commits, docs, figure labels, captions, narration and on-screen text. For example color, aluminum, neighbor, center, gray, modeling, license, and -ize endings (optimize, organize). Leave quotations, proper names and existing identifiers (file names, variables, API fields) as they are.
 
 ### Opening a new PR from a run started on a PR
 
@@ -210,6 +211,21 @@ database only, so it cannot read the alloy lab's data in the same cluster.
 | `MONGODB_PASSWORD` | Substituted into `MONGODB_BLINDED_URI`. |
 | `MONGODB_DATABASE` | `digital-wetlab`. Collections: `sensor-data`, `ot2-runs`. |
 
+**Backups.** Both clusters (this one and the powder doser's `Cluster0`, in project
+`powder-doser` of the same org) are backed up weekly to Zenodo by `mongodb-backup.yml`, with read-only users whose URIs
+are secrets of the `mongodb-backup` environment, not of `@claude` runs. See
+[`mongodb-backup/README.md`](mongodb-backup/README.md), including how to restore.
+
+**Atlas access.** Sterling is the org's only Org Owner. The lab Gmail (byu.vcl@gmail.com)
+and Brandon Munk are Org Members with Project Data Access Read/Write + Project Read Only, so
+they can read and edit data but not manage users, network access or clusters. Many people
+can sign in to the lab Gmail, so never give it an owner or admin role. The `powder-doser` project (called `Project 0`
+until 2026-12-05) was moved here on 2026-12-05 from a second org that Atlas created when the
+lab Gmail signed up; that org was then deleted. Neither the move nor the rename changed the
+connection string. Its database users: `powder-doser-pi` (the Pi Zero, `PI_MONGODB_URI`) and
+`powder-doser-claude` (powder-doser's `@claude` runs), both readWrite on `powder_doser` only,
+plus the backup's read-only `vcl-backup-ro`. The old atlasAdmin user `byuvcl_db_user` was deleted.
+
 **HiveMQ Cloud** — free Serverless cluster, TLS on 8883 (WebSocket 8884). The free tier has
 no per-topic permissions: every credential is `PUBLISH_SUBSCRIBE` across all topics, so
 topic isolation is a convention, not an enforced boundary. Credentials are split per client
@@ -280,6 +296,7 @@ same `allowed_bots: vcl-bot` and sender-filter lines in its `claude.yml`.
 | --- | --- |
 | `HF_TOKEN` | Hugging Face `byu-vcl` account, fine-grained: read + write contents/settings of own repos. Enough to duplicate Spaces (`duplicate_space`), upload files, and set Space-side secrets (`add_space_secret`). |
 | `GH_READ_PAT_STAGING` | Fine-grained GitHub PAT, Contents: read on the private `sgbaird/agent-staging` drop box only. See "Receiving files from other repos" above. |
+| `CUBOS_FORK_DEPLOY_KEY` | SSH deploy key, write access to the lab's CubOS fork (`vertical-cloud-lab/CubOS`) only: git over SSH, no API. Same key as digital-alloy-lab's. See [Contributing to CubOS](#contributing-to-cubos-vertical-cloud-labcubos--ursa-laboratoriescubos). |
 | `ZENODO_API_TOKEN` | Zenodo personal access token, scopes `deposit:write` + `deposit:actions`. |
 | `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` | Base64 `token.pickle` for the **BYU Vertical Cloud Lab** channel (`UCKC7WzMu6QEh7O55zZlT2lw`), scopes `youtube.upload` + `youtube.readonly` only — can upload, cannot delete or edit. Use via `youtube/yt_service.py`. |
 | `YOUTUBE_TOKEN_PICKLE_B64` | Full-control token for the same channel. **Not** in `claude.yml`: an environment secret of `youtube-admin`, used only by `claude-youtube.yml` (`@claude-youtube`, sgbaird only, each run approved by sgbaird). See `youtube/README.md`. |
@@ -295,6 +312,7 @@ same `allowed_bots: vcl-bot` and sender-filter lines in its `claude.yml`.
 | `BAMBU_USERNAME` / `BAMBU_PASSWORD` / `BAMBU_TOTP_SEED` | Bambu Lab cloud account login and its authenticator seed. **Not** in `claude.yml`: environment secrets of `bambu-print`, used only by `claude-print.yml` (`@claude-print`, each run approved by a member of `bambu-print-approvers`). See [Printing on the lab's Bambu Lab printers](#printing-on-the-labs-bambu-lab-printers-claude-print). |
 | `CUBXL_PI_PASSWORD` | Sudo password for the Pi 5 that fronts the CubXL, separate from the stream-cam Pis. `CUBXL_PI_USERNAME` and `CUBXL_PI_HOSTNAME` are repo **variables**, not secrets. The username has to be, since its value is three characters and appears as a substring of `byu-vcl` — exactly the masking trap noted above. The hostname is one by choice: a tailnet name confers no access on its own, and it already appears in that Pi's tag name in `claude.yml`, so keeping it secret bought nothing but inconsistency. |
 | `POTENTIOSTAT_PC_USERNAME` / `POTENTIOSTAT_PC_PASSWORD` | Windows account on the Windows 7 PC that runs EZware for the CubXL's EZstat Pro ([#231](https://github.com/vertical-cloud-lab/byu-vcl/issues/231)), for Remote Desktop (tcp:3389) to `192.168.231.10`. The PC runs no Tailscale and has no gateway; it sits on a point-to-point Ethernet link to the CubXL Pi, which advertises that one address as a subnet route. Only people are granted that route — devices are not, and CI runners carry `tag:rpi-5-des4`, so they deliberately cannot. From a CI session, reach the PC from the CubXL Pi itself, which is on the link directly: SSH in and run the RDP client there, passing the credentials over stdin or env, never as arguments. The Pi has FreeRDP 3 and Xvfb (`apt install --no-install-recommends freerdp3-x11 xvfb`, 2026-10-21). Feed every argument through `xfreerdp3 /args-from:stdin`, one per line, since it cannot be combined with other arguments. Include `/tls:seclevel:0`: without it OpenSSL 3 refuses Windows 7's TLS and the handshake fails with `ERRCONNECT_TLS_CONNECT_FAILED`, before any password is sent. FreeRDP prints a parse error for that line but applies it. `/cert:tofu` pins the PC's self-signed certificate in `~/.config/freerdp/server/`. To check the login without disturbing the PC, add `/sec:nla /auth-only`: it authenticates and stops before creating a session. A full session takes over the PC's only desktop on Windows 7 and locks out whoever is at the console, mid-experiment perhaps. |
+| `BYU_HPC_USERNAME` / `BYU_HPC_PASSWORD` | Login for BYU's supercomputer (Office of Research Computing, ORC), the same names as in `sparks-baird/matsci-opt-benchmarks`. **Not** in the plain job: environment secrets of `byu-rc`, read only by the connect step of the `claude-orc` job, which waits for sgbaird's approval of every run. The session never sees the password. See [BYU supercomputer (ORC)](#byu-supercomputer-orc). |
 
 **Onshape browser work:** see [Onshape: signing in through the browser](#onshape-signing-in-through-the-browser-onshape_username--onshape_password)
 below, which also covers the approval-gated admin account (`@claude-onshape-admin`).
@@ -490,6 +508,55 @@ it behaves normally. Verify the MQTT path with the board on its own power, not o
 
 Board backups (including the pre-existing `my_secrets.py`) are on the Pi under
 `~/pico-backups/<timestamp>/`, and the board keeps its own `my_secrets.py.bak`.
+
+## Contributing to CubOS (`vertical-cloud-lab/CubOS` → `Ursa-Laboratories/CubOS`)
+
+[`vertical-cloud-lab/CubOS`](https://github.com/vertical-cloud-lab/CubOS) is the lab's public
+fork of [`Ursa-Laboratories/CubOS`](https://github.com/Ursa-Laboratories/CubOS), the software
+the CubXL runs. Ursa invited a PR for the stir module
+([byu-vcl issue 133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-6695975301)).
+`CUBOS_FORK_DEPLOY_KEY` (job env in `.github/workflows/claude.yml`) is an SSH deploy key with
+write access to the fork and nothing else, shared with digital-alloy-lab.
+
+**The key can push to the fork but can't open a PR anywhere.** A deploy key only speaks git over
+SSH: no API, so no PRs, comments or reviews. Every PR, into the fork's own `main` or onto Ursa,
+ends as a link that a person clicks, and the PR opens under their name.
+
+1. **Load the key and sync the fork.** Work in `/tmp`, never in this checkout:
+   ```
+   (umask 077 && printf '%s\n' "$CUBOS_FORK_DEPLOY_KEY" > /tmp/cubos_fork_key)
+   export GIT_SSH_COMMAND="ssh -i /tmp/cubos_fork_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+   git clone https://github.com/Ursa-Laboratories/CubOS.git /tmp/CubOS && cd /tmp/CubOS
+   git push git@github.com:vertical-cloud-lab/CubOS.git refs/remotes/origin/main:refs/heads/main
+   git checkout -b claude/vcl-<issue>-<slug>
+   ```
+   The sync push is a fast-forward of the fork's `main` to upstream's. A ruleset on the fork's
+   `main` refuses anything else (and deletion), so if it's refused, the fork's `main` has commits
+   of its own: say so and stop.
+2. **Follow CubOS's own rules.** Read its `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`, and
+   run its tests before pushing. The CubXL runs CubOS `496819c` plus the patches in byu-vcl's
+   [`cubos/patches/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/main/cubos/patches).
+   Port a change onto current upstream `main`; don't send a patch against `496819c`.
+3. **Push the branch to the fork:**
+   `git push git@github.com:vertical-cloud-lab/CubOS.git claude/vcl-<issue>-<slug>`.
+   Never push to the fork's `main` except the sync above, and never force-push a branch someone
+   has opened a PR from. Leave CubOS's `.github/workflows/` alone unless the change needs it.
+4. **Hand over the PR link** in your comment, with the title and body ready to paste:
+   - onto Ursa: `https://github.com/Ursa-Laboratories/CubOS/compare/main...vertical-cloud-lab:CubOS:<branch>?expand=1`
+   - inside the fork: `https://github.com/vertical-cloud-lab/CubOS/compare/main...<branch>?expand=1`
+
+   Say who should click it: by default the person who pinged you. A series with its own script
+   (byu-vcl's `cubos/fork/*/open_pr.sh`) does steps 1, 3 and 4 itself.
+
+- **Only push to the fork when the person pinging you asks for a CubOS change or PR**, never as
+  a side effect of other work.
+- **Ursa is outside the lab, and its repo is public.** Treat the code, commit messages and PR
+  text like anything else posted publicly from this repo. Also leave out links that won't resolve for
+  Ursa (ME orders, private repos), and keep lab-specific configs (deck files, the CubXL's
+  gantry YAML) out unless the change needs them.
+- Never echo the key, and never write it anywhere but a `0600` file under `/tmp` (no repo, no
+  commit, no artifact). If it's unset or the push is denied, say so and stop. It doesn't expire;
+  it's revoked by deleting it under the fork's Settings → Deploy keys.
 
 ## Printing on the lab's Bambu Lab printers (`@claude-print`)
 
@@ -767,3 +834,42 @@ same way as above, with the `ONSHAPE_ADMIN_*` values, and sign out at the end.
   administers other companies, such as a course company. Never change anything there.
 - On 2026-11-10 the company-wide share of the `vcl-shared` folder was set to edit without
   Delete, so only the owner can delete lab documents. Don't put Delete back unless Sterling asks.
+
+## BYU supercomputer (ORC)
+
+A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
+`.github/workflows/claude.yml`: a
+session with an open SSH connection to BYU's Office of Research Computing. The run waits in the `byu-rc` environment
+until he approves it, then asks him in the thread for a verification code and logs in with the environment's password.
+The session gets the open connection, never the password, and needs none. The setup is ported from
+`sparks-baird/matsci-opt-benchmarks`, where the same job runs; [`hpc/README.md`](hpc/README.md) has the details.
+Name the handle in words only: never write it with its at-sign in a comment, commit or file (the job's own
+`contains()` checks are the one exception).
+
+- Run commands as `ssh orc 'bash -lc "<command>"'`. The login shell (`-lc`) is what puts `sbatch`, `squeue` and
+  `module` on the PATH. It also prints a banner of tips on stdout first, whose color codes run into your command's
+  first line, so match what you need in the output rather than taking whole lines.
+- Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
+  session. Do not try to log in yourself, and do not ask for the password or a code.
+- On ORC this repo is a partial clone in `~/byu-vcl` (`git -C ~/byu-vcl fetch -q origin` to update it), and the work
+  lives in `~/vcl_hpc`. Drive it with `bash ~/byu-vcl/hpc/byu_rc/orc.sh {setup|handoff|unpack|smoke|submit|status}
+  ...` over SSH; see [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md). `submit` is safe to repeat and is how preempted,
+  timed-out or failed tasks go back in.
+- Bring results back from the runner: `bash hpc/byu_rc/orc.sh fetch smoke|twin <plan>|lpbf <scene>` in this checkout
+  packs them on ORC (home paths scrubbed), copies them with `scp`, and for the twin folds the rows in with
+  `vertical-lab/ci/twin_slices.py fold`, as `twin-slices.yml`'s last job does. For a single file,
+  `scp orc:vcl_hpc/<path> <dest>`. Commit them on the thread's branch.
+- To run a branch's scripts while `~/byu-vcl` stays on `main`, give it a worktree:
+  `git -C ~/byu-vcl worktree add -q --detach ~/vcl_hpc/<name> <commit>` (fetch inside the worktree to move it, since
+  `FETCH_HEAD` is per worktree), and `ORC_REPO_PATH='~/vcl_hpc/<name>'` for `fetch`.
+- A secret a person has to hand to ORC (Epic's engine link for PR 488's Unreal renders) travels encrypted:
+  `orc.sh handoff key` on ORC, post the certificate, wait for a block from that person alone
+  (`hpc/byu_rc/handoff_watch.py`), open it on ORC with `orc.sh handoff open`, and use it from there
+  (`setup lpbf <ref> ~/vcl_hpc/handoff/ue.curl`, which downloads with `curl -K` and deletes it). ORC's login nodes
+  run in FIPS mode, so the block must be encrypted with RSA-OAEP; the default PKCS#1 v1.5 won't open. Never print
+  the decrypted file. [`hpc/byu_rc/README.md`](hpc/byu_rc/README.md), section 3, has the commands.
+- The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
+  tables) and leave out the ORC username and home directory paths: write `~/...`, and never print `~/.ssh/config`,
+  which holds the username.
+- Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
+- The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.

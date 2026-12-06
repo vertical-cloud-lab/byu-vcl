@@ -43,6 +43,7 @@ jobs:
     # session starts. See "Why the write grant cannot make the job trigger
     # itself" in
     # https://github.com/ME-EN-372/me-en-372-machine-design-private/blob/main/docs/claude-yml-model-fallback.md.
+    # The ORC handle goes to the claude-orc job at the end of this file instead.
     if: |
       (github.event.sender.type != 'Bot' || github.event.sender.login == 'vcl-bot[bot]') &&
       ((
@@ -54,6 +55,7 @@ jobs:
        !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-youtube') &&
        !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-print') &&
        !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-onshape-admin') &&
+       !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-orc') &&
        !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-super'))
     runs-on: ubuntu-latest
     # Allow long waits (e.g., Edison polling) without hitting a job-level limit.
@@ -82,6 +84,10 @@ jobs:
       # Read-only access to the sgbaird/agent-staging drop box, for files staged
       # from other repos (see CLAUDE.md, "Receiving files from other repos").
       GH_READ_PAT_STAGING: ${{ secrets.GH_READ_PAT_STAGING }}
+      # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
+      # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
+      # DAL's. See "Contributing to CubOS" in CLAUDE.md and cubos/fork/*/open_pr.sh.
+      CUBOS_FORK_DEPLOY_KEY: ${{ secrets.CUBOS_FORK_DEPLOY_KEY }}
       TAILNET_ID: ${{ secrets.TAILNET_ID }}
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
@@ -968,3 +974,119 @@ jobs:
             echo "Retry on ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }} (seat ${{ steps.pick2.outputs.seat || 'CLAUDE_CODE_OAUTH_TOKEN' }}) also failed."
           fi
           exit 1
+
+  # The ORC handle ("claude-orc" in place of "claude" in the tag) starts a
+  # Claude session with an open SSH connection to BYU's supercomputer (Office
+  # of Research Computing, ORC). Ported from sparks-baird/matsci-opt-benchmarks,
+  # where the same job runs. See "BYU supercomputer (ORC)" in CLAUDE.md and
+  # hpc/README.md.
+  #
+  # Gates, any one of which stops a run:
+  #   1. The `if:` below: only the ORC handle, and only from sgbaird.
+  #   2. The byu-rc environment holds the ORC login and waits for sgbaird to
+  #      approve every run (Actions tab -> the waiting run -> Review
+  #      deployments). Set it to deploy from main only, as the other
+  #      environments here are, so a workflow pushed on another branch can't
+  #      read its secrets.
+  #   3. One session at a time (concurrency below); a second ping waits.
+  # The "Connect to ORC" step asks in the thread for a verification code and
+  # logs in with the environment's password. The session gets the open
+  # connection (ssh orc ...), never the password. A login with no accepted code
+  # within 15 minutes fails the job, and nothing retries it. There is no retry
+  # on a spent allowance here either: ping again instead.
+  claude-orc:
+    if: |
+      github.event.sender.login == 'sgbaird' &&
+      ((github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude-orc')) ||
+       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude-orc')) ||
+       (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude-orc')) ||
+       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude-orc') || contains(github.event.issue.title, '@claude-orc'))))
+    runs-on: ubuntu-latest
+    environment: byu-rc
+    # One ORC session at a time; a second ping waits for the first to finish.
+    concurrency:
+      group: claude-orc
+      cancel-in-progress: false
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      # The connect step posts and edits its code request comment.
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BASH_DEFAULT_TIMEOUT_MS: "900000"
+      BASH_MAX_TIMEOUT_MS: "3600000"
+
+    steps:
+      # The default branch's copy, whatever the event. The connect step runs
+      # .github/scripts/orc_connect.py with the ORC password, and a review
+      # comment's default checkout is the PR's merge commit, which the PR can
+      # change. The action still checks out the thread's branch for the session.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          filter: blob:none
+
+      # The plain job's selector, as a script that also reads the ORC handle,
+      # which takes +<model> and :<effort> the same way.
+      - name: Parse model selector tag
+        id: select
+        env:
+          TRIGGER_TEXT: ${{ github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body) }}
+        run: bash .github/scripts/claude_tag.sh
+
+      # The only step that sees the ORC password.
+      - name: Connect to ORC
+        env:
+          BYU_HPC_USERNAME: ${{ secrets.BYU_HPC_USERNAME }}
+          BYU_HPC_PASSWORD: ${{ secrets.BYU_HPC_PASSWORD }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          OPERATOR: ${{ github.event.sender.login }}
+        run: python3 .github/scripts/orc_connect.py
+
+      # The runner process still holds this job's secrets in memory. Without
+      # root, and with ptrace limited to root, nothing in the session can read
+      # that memory. Docker access amounts to root, so it goes as well.
+      - name: Drop root access
+        run: |
+          sudo sysctl -qw kernel.yama.ptrace_scope=2
+          sudo systemctl stop docker.socket docker.service
+          sudo find /etc/sudoers.d -type f -delete
+          if sudo -n true 2>/dev/null; then
+            echo "sudo still works"
+            exit 1
+          fi
+
+      # show_full_output and display_report stay off: the repo is public, and
+      # the session's output includes ORC paths, job ids and queue listings.
+      # One token, as in this repo's other gated workflows, not the seat pool.
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # claude-code-action v1.0.273+ denies python, pip, node and other code-running
+          # commands on PRs whose author lacks write access, and treats every bot as such.
+          # Lift that only for PRs the Claude app opened (in-repo branches that only
+          # writers can push to); everyone else's PRs keep the guard.
+          restrict_untrusted_prs: ${{ (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' && 'false' || 'true' }}
+          trigger_phrase: ${{ steps.select.outputs.phrase }}
+          # Needed alongside prompt: keeps tag mode, so the task still comes
+          # from the triggering comment and the prompt below is added to it.
+          track_progress: true
+          additional_permissions: |
+            actions: read
+          prompt: |
+            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md and hpc/README.md before using it.
+          claude_args: |
+            ${{ steps.select.outputs.primary_args }}
+            --permission-mode bypassPermissions
+            --thinking-display summarized
+
+      - name: Close the ORC connection
+        if: always()
+        run: ssh -O exit orc 2>/dev/null || true

@@ -1,0 +1,329 @@
+name: Transcript archive (one record)
+
+# Reusable: collects, redacts, reviews and publishes ONE Zenodo record of Claude Code session
+# transcripts. Called once per archive by transcripts-archive.yml, which documents the steps.
+# This repo is public, so every artifact here is downloadable by any signed-in GitHub user while
+# it lasts: the pattern-redacted material is kept for one day, and nothing unredacted is uploaded.
+
+on:
+  workflow_call:
+    inputs:
+      name: {type: string, required: true}         # short id: artifact names, concurrency
+      title: {type: string, required: true}        # the Zenodo record's title (finds earlier versions)
+      creator: {type: string, required: true}
+      whose_html: {type: string, required: true}   # "Transcripts of ... sessions run by the <this>"
+      sources: {type: string, required: true}      # owners and/or owner/repo, public repos only
+      communities: {type: string, default: ""}     # Zenodo community slugs, requested after publishing
+      funding_html: {type: string, default: ""}    # optional funding sentence for the description
+      dry_run: {type: boolean, default: false}
+      limit: {type: string, default: "0"}
+
+concurrency:
+  group: transcripts-archive-${{ inputs.name }}
+  cancel-in-progress: false
+
+env:
+  TRANSCRIPT_SOURCES: ${{ inputs.sources }}
+  ARCHIVE_TITLE: ${{ inputs.title }}
+  ARCHIVE_CREATOR: ${{ inputs.creator }}
+  ARCHIVE_WHOSE_HTML: ${{ inputs.whose_html }}
+  ARCHIVE_COMMUNITIES: ${{ inputs.communities }}
+  ARCHIVE_FUNDING_HTML: ${{ inputs.funding_html }}
+  REVIEW_MODEL: opus
+  REVIEW_EFFORT: high
+  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_PREFERRED: ""
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      count: ${{ steps.collect.outputs.count }}
+    env:
+      ZENODO_BASE_URL: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
+      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "requests>=2.32"
+      - name: Fetch what is already published
+        run: python transcripts-archive/transcripts.py fetch --out "$RUNNER_TEMP/prev"
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          v=8.30.1
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Collect, reduce and scan
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ inputs.limit || '0' }}
+        run: |
+          set -euo pipefail
+          T=transcripts-archive/transcripts.py
+          python $T collect --out "$RUNNER_TEMP/raw" --index "$RUNNER_TEMP/prev/index.json" \
+            --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --github-output "$GITHUB_OUTPUT"
+          python $T reduce --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/review/red"
+          # gitleaks first (its report holds the secrets, so it stays in $RUNNER_TEMP, never uploaded),
+          # then our own patterns.
+          gitleaks dir "$RUNNER_TEMP/review/red" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
+            --exit-code 0 --no-banner --log-level warn
+          python $T scan --dir "$RUNNER_TEMP/review/red" --findings "$RUNNER_TEMP/review/findings.json" \
+            --gitleaks-report "$RUNNER_TEMP/gitleaks.json"
+          rm -f "$RUNNER_TEMP/gitleaks.json"
+          if [ -f "$RUNNER_TEMP/prev/index.json" ]; then cp "$RUNNER_TEMP/prev/index.json" "$RUNNER_TEMP/review/prev-index.json"; fi
+          rm -rf "$RUNNER_TEMP/raw"
+      - uses: actions/upload-artifact@v4
+        if: steps.collect.outputs.count != '0'
+        with:
+          name: review-${{ inputs.name }}
+          path: ${{ runner.temp }}/review
+          retention-days: 1
+
+  review:
+    needs: collect
+    if: needs.collect.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340   # batches run one after another; the first run has a backlog
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASH_DEFAULT_TIMEOUT_MS: "900000"
+      BASH_MAX_TIMEOUT_MS: "3600000"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download the review material
+        uses: actions/download-artifact@v4
+        with:
+          name: review-${{ inputs.name }}
+          path: _review
+
+      # Same seat pool and same probe as claude.yml (copied verbatim, with
+      # MODEL set from this workflow's env).
+      - name: Pick a seat from the token pool
+        id: pick
+        env:
+          # Only the pool's own tokens, named one by one (GitHub flags workflows
+          # that pass toJSON(secrets) to a step as possibly malicious).
+          TOK_STERLING: ${{ secrets.CLAUDE_TOKEN_STERLING }}
+          TOK_MONGOOSE: ${{ secrets.CLAUDE_TOKEN_MONGOOSE }}
+          TOK_ELEPHANT: ${{ secrets.CLAUDE_TOKEN_ELEPHANT }}
+          TOK_DOLPHIN: ${{ secrets.CLAUDE_TOKEN_DOLPHIN }}
+          TOK_GOSHAWK: ${{ secrets.CLAUDE_TOKEN_GOSHAWK }}
+          TOK_HEDGEHOG: ${{ secrets.CLAUDE_TOKEN_HEDGEHOG }}
+          TOK_MEERKAT: ${{ secrets.CLAUDE_TOKEN_MEERKAT }}
+          TOK_MOOSE: ${{ secrets.CLAUDE_TOKEN_MOOSE }}
+          TOK_NEWT: ${{ secrets.CLAUDE_TOKEN_NEWT }}
+          TOK_PANTHER: ${{ secrets.CLAUDE_TOKEN_PANTHER }}
+          TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
+          TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
+          TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          MODEL: ${{ env.REVIEW_MODEL }}
+          SKIP_SEATS: ""
+        run: |
+          cat > "$RUNNER_TEMP/pick_seat.py" <<'PY'
+          import json, os, re, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+
+          secrets = {"CLAUDE_TOKEN_" + k[4:]: v for k, v in os.environ.items()
+                     if k.startswith("TOK_") and v}
+          seats = sorted(k[len("CLAUDE_TOKEN_"):] for k in secrets)
+          allow = os.environ.get("CLAUDE_TOKEN_POOL", "").split()
+          if allow:
+              missing = [x for x in allow if x not in seats]
+              if missing:
+                  print(f"In CLAUDE_TOKEN_POOL but not a secret here: {' '.join(missing)}")
+              seats = [x for x in allow if x in seats]
+          preferred =[x for x in os.environ.get("CLAUDE_TOKEN_PREFERRED", "").split() if x in seats]
+          rest = [x for x in seats if x not in preferred]
+          if rest:
+              k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) % len(rest)
+              rest = rest[k:] + rest[:k]
+          skip = set(os.environ.get("SKIP_SEATS", "").split())
+          order = [x for x in preferred + rest if x not in skip]
+          model = os.environ.get("MODEL") or "opus"
+          base = {k: v for k, v in os.environ.items()
+                  if not k.startswith(("TOK_", "ANTHROPIC_", "CLAUDE_CODE_OAUTH"))}
+
+          print(f"{len(seats)} seats in the pool; probing on {model} in this order: {' '.join(order) or '(none)'}")
+
+          # Every seat is probed at once. The one-word probe's stream-json output carries Claude Code's
+          # rate_limit_event, with the seat's 5-hour and 7-day utilization, so the pick can prefer seats
+          # with headroom instead of taking the first that answers (a seat at 93 % of its 5-hour window
+          # once ran out partway through a long run).
+          def probe(name):
+              env = dict(base, CLAUDE_CODE_OAUTH_TOKEN=secrets["CLAUDE_TOKEN_" + name],
+                         CLAUDE_CONFIG_DIR=tempfile.mkdtemp())
+              try:
+                  p = subprocess.run(["claude", "-p", "Reply with the single word ok.", "--model", model,
+                                      "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
+                                     env=env, capture_output=True, text=True, timeout=120,
+                                     stdin=subprocess.DEVNULL)
+              except Exception as exc:
+                  return name, None, f"probe failed ({type(exc).__name__})"
+              res, use = None, {}
+              for line in p.stdout.splitlines():
+                  try:
+                      m = json.loads(line)
+                  except ValueError:
+                      continue
+                  if m.get("type") == "rate_limit_event":
+                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                  elif m.get("type") == "result":
+                      res = m
+              if res and not res.get("is_error"):
+                  return name, use, "ok"
+              res = res or {}
+              msg = re.sub(r"\s+", " ", str(res.get("result") or res.get("errors") or "no result"))[:160]
+              return name, None, f"skipped ({msg})"
+
+          # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
+          def tier(use):
+              f = float(use.get("five_hour") or 0.0)
+              s = float(use.get("seven_day") or 0.0)
+              return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = {n: (use, why) for n, use, why in ex.map(probe, order)}
+          for n in order:
+              use, why = results[n]
+              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              print(f"  {n}: {why}{shown}")
+
+          # The first seat in the rotation order within the best tier, so runs that start together
+          # still spread across seats.
+          ok = [n for n in order if results[n][1] == "ok"]
+          chosen = ""
+          if ok:
+              best = min(tier(results[n][0]) for n in ok)
+              chosen = next(n for n in ok if tier(results[n][0]) == best)
+          # The retry skips the chosen seat and the ones that failed, and re-probes the rest.
+          tried = ([chosen] if chosen else []) + [n for n in order if results[n][1] != "ok"]
+
+          print(f"Seat for this attempt: {chosen or '(none answered; using CLAUDE_CODE_OAUTH_TOKEN)'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"seat={chosen}\n")
+              fh.write(f"tried={' '.join(tried)}\n")
+          PY
+          command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          python3 "$RUNNER_TEMP/pick_seat.py"
+
+      # One read-only session per ~8 MB batch (Read, Glob, Grep, Write only), each writing three
+      # JSON files that the script merges. A batch without a usable verdict is held back and
+      # retried next week. The sessions' own transcripts (which saw the sensitive strings) and
+      # their text output are never printed or uploaded; the log gets turns, time and outcome only.
+      - name: Review the redacted transcripts, in batches
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          python3 transcripts-archive/review_batches.py --dir _review --batch-mb 8 \
+            --model "$REVIEW_MODEL" --effort "$REVIEW_EFFORT"
+
+      # Apply here, in the same job, and delete the edit list: in a public repo an uploaded
+      # edits.json would publish exactly the strings the review found.
+      - name: Apply the review
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 transcripts-archive/transcripts.py apply --dir _review/red \
+            --edits _review/edits.json --holds _review/holds.json
+          rm -f _review/edits.json _review/findings.json
+          mkdir -p _approved
+          mv _review/red _approved/red
+          if [ -f _review/prev-index.json ]; then cp _review/prev-index.json _approved/; fi
+          if [ -f _review/verdict.json ]; then cp _review/verdict.json _approved/; fi
+          if [ -f _review/holds.json ]; then python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))),'held back')" _review/holds.json; fi
+
+      - name: Upload the approved transcripts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: approved-${{ inputs.name }}
+          path: _approved
+          if-no-files-found: warn
+          retention-days: 3
+
+  publish:
+    needs: [collect, review]
+    if: ${{ !cancelled() && needs.collect.outputs.count != '0' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      ZENODO_BASE_URL: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
+      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "requests>=2.32"
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-${{ inputs.name }}
+          path: ${{ runner.temp }}/approved
+      - name: Read the verdict
+        id: verdict
+        shell: python
+        run: |
+          import json, os, pathlib
+          v = pathlib.Path(os.environ["RUNNER_TEMP"]) / "approved" / "verdict.json"
+          try:
+              d = json.loads(v.read_text())
+              ok = d.get("publish") is True
+              summary = str(d.get("summary", ""))[:2000]
+          except Exception as e:
+              ok, summary = False, f"no usable verdict ({type(e).__name__}); leaving an unpublished draft"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(f"**Review:** {summary}\n\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"publish={'true' if ok else 'false'}\n")
+          print("publish" if ok else "hold (draft only)")
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          v=8.30.1
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Re-scan, bundle and upload
+        env:
+          PUBLISH: ${{ steps.verdict.outputs.publish }}
+        run: |
+          set -euo pipefail
+          T=transcripts-archive/transcripts.py
+          A="$RUNNER_TEMP/approved"
+          python $T apply --dir "$A/red"   # no edits: just the final scan, which must come back clean
+          # Last gitleaks pass over exactly what will be published; anything it still finds is redacted.
+          gitleaks dir "$A/red" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
+            --exit-code 0 --no-banner --log-level warn
+          python $T scan --dir "$A/red" --findings "$RUNNER_TEMP/final-findings.json" --gitleaks-report "$RUNNER_TEMP/gitleaks.json"
+          rm -f "$RUNNER_TEMP/gitleaks.json" "$RUNNER_TEMP/final-findings.json"
+          python $T bundle --dir "$A/red" --out "$RUNNER_TEMP/out" --index "$A/prev-index.json"
+          flag=""
+          if [ "$PUBLISH" = "true" ]; then flag="--publish"; fi
+          python $T publish --bundle-dir "$RUNNER_TEMP/out" $flag | tee -a "$GITHUB_STEP_SUMMARY"
