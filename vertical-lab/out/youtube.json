@@ -138,6 +138,23 @@
     "replaces": []
    }
   ],
+  "../r21/atom_vacuum.mp4": [
+   {
+    "id": "AIwBv4Kyq-c",
+    "sha256": "63cf47cefd2fee21a1bf67ecc65898d7e49d7839ed9bb6f60d1884511506c488",
+    "bytes": 19100292,
+    "commit": "9289e39",
+    "uploaded": "2026-12-06T10:05:04Z",
+    "title": "Vertical cloud lab: atom vacuum (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 149,
+    "file": "out/r21/atom_vacuum.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_vacuum.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/base_cameras_vlm.mp4": [
    {
     "id": "20CTNPXntMc",

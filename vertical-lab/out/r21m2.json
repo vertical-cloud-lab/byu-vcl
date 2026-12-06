@@ -35,6 +35,35 @@
    },
    "youtube": "fdwR2OgieRs"
   },
+  "atom_vacuum.mp4": {
+   "job": "atom_vacuum",
+   "file": "vertical-lab/out/r21/atom_vacuum.mp4",
+   "sha256": "63cf47cefd2fee21a1bf67ecc65898d7e49d7839ed9bb6f60d1884511506c488",
+   "bytes": 19100292,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 2240,
+   "seconds": 149.33,
+   "rendered": "2026-12-06T10:04:51Z",
+   "audit": {
+    "file": "out/collisions/atom_vacuum.json",
+    "fps": 15,
+    "frames_checked": 1836,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/atom_vacuum.mp4",
+    "revision": "76449e3"
+   },
+   "youtube": "AIwBv4Kyq-c"
+  },
   "base_cameras_vlm.mp4": {
    "job": "basecams_vlm",
    "file": "vertical-lab/out/r21/base_cameras_vlm.mp4",

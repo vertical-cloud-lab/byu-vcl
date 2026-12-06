@@ -313,5 +313,18 @@
    "start_frame": 2203,
    "end_frame": 2239
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/atom_vacuum.mp4",
+  "sha256": "63cf47cefd2fee21a1bf67ecc65898d7e49d7839ed9bb6f60d1884511506c488",
+  "bytes": 19100292,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/atom_vacuum.mp4",
+   "revision": "76449e3"
+  },
+  "youtube": "AIwBv4Kyq-c",
+  "round": 21,
+  "run": "M2"
+ }
 }
