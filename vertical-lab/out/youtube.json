@@ -189,6 +189,23 @@
     "replaces": []
    }
   ],
+  "../r21/atom_latch.mp4": [
+   {
+    "id": "QmXzucWW1hg",
+    "sha256": "abc460aee7fb8e31d8478f873b73b7c50dddd2bd31f910a85ee370173675aa7b",
+    "bytes": 9249916,
+    "commit": "67eabe2",
+    "uploaded": "2026-12-06T10:37:07Z",
+    "title": "Vertical cloud lab: atom latch (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 93,
+    "file": "out/r21/atom_latch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_latch.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/atom_plate.mp4": [
    {
     "id": "bg8u_TNUbo4",
