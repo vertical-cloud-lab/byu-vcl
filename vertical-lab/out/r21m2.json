@@ -1,0 +1,39 @@
+{
+ "run": "M2",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/303",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/m2",
+ "private": true,
+ "note": "Round 21's merged-scene renders, queue M2 (render_r21.py Q2): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
+ "files": {
+  "vlm_services.mp4": {
+   "job": "svc_services",
+   "file": "vertical-lab/out/r21/vlm_services.mp4",
+   "sha256": "262cf1d8a098ae4ba57d236730143267f51353d246d27ae912b5af0b3712c652",
+   "bytes": 10768233,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 567,
+   "seconds": 37.8,
+   "rendered": "2026-12-06T08:37:41Z",
+   "audit": {
+    "file": "out/collisions/vlm_services.json",
+    "fps": 15,
+    "frames_checked": 378,
+    "arm_frames": 0,
+    "moving_part_frames": 2
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/vlm_services.mp4",
+    "revision": "6317951"
+   },
+   "youtube": "Dy4gnbROkX8"
+  }
+ }
+}
