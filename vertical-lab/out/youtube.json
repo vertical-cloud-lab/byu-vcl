@@ -831,6 +831,23 @@
     "hf": "r21/v3/vlm_coupling.mp4"
    }
   ],
+  "../r21/vlm_hookups.mp4": [
+   {
+    "id": "Mjn2PcUXLKo",
+    "sha256": "9965df2cef18fb899025e291519eef31693d472f27a445c44cd263bfaef62ddc",
+    "bytes": 11000347,
+    "commit": "3aca66d",
+    "uploaded": "2026-12-06T08:40:05Z",
+    "title": "Vertical cloud lab: one tray's automatic hookups and its UPS, slot to bay (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 40,
+    "file": "out/r21/vlm_hookups.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_hookups.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/vlm_services.mp4": [
    {
     "id": "Dy4gnbROkX8",
