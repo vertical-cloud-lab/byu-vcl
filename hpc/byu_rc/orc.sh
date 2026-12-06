@@ -160,8 +160,11 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
 }
 
 # ------------------------------------------------------------------------------------------------- smoke
+# No QOS by default: ORC puts the CPU array on normal (partition m8) and the GPU job on the L40S partition, m13l.
+# The test QOS can't take this: it allows 1 running and 3 submitted jobs per user and refuses the rest outright
+# (DenyOnLimit), so the 4-task array is refused, and m13l admits only the gpu, gstandby and standby QOSes.
 smoke() {
-    local stamp dir cpu gpu q="${QOS_SMOKE-test}"
+    local stamp dir cpu gpu q="${QOS_SMOKE-}"
     stamp="$(date -u +%Y%m%dT%H%M%SZ)"
     dir="$WORK/smoke/$stamp"
     mkdir -p "$dir" "$WORK/logs"
@@ -173,8 +176,19 @@ smoke() {
         --export="ALL,SMOKE_DIR=$dir,GPU_ENV=$GPU_ENV,BLENDER=$BLENDER,ORC_HERE=$HERE" "$HERE/smoke_gpu.sbatch")"
     echo "$cpu $gpu" > "$dir/jobs.txt"
     echo "$stamp" > "$dir/stamp.txt"
-    echo "smoke $stamp: CPU array job $cpu (4 tasks), GPU job $gpu ($GPUS, QOS ${q:-default})"
+    echo "smoke $stamp: CPU array job $cpu (4 tasks), GPU job $gpu ($GPUS, QOS ${q:-left to ORC})"
     echo "next: bash orc.sh status smoke; when both are done, fetch smoke from the runner"
+}
+
+# DIR -> DIR/sacct.txt: Slurm's accounting of the smoke jobs (partition, QOS, node, state, times as epoch seconds),
+# from which the summary takes each job's queue wait
+smoke_sacct() {
+    local ids
+    [ -f "$1/jobs.txt" ] || return 0
+    ids="$(tr -s ' \n' ',' < "$1/jobs.txt" | sed 's/,$//')"
+    SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
+        --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList > "$1/sacct.txt" \
+        2>/dev/null || rm -f "$1/sacct.txt"
 }
 
 # ------------------------------------------------------------------------------------------------- twin
@@ -256,7 +270,10 @@ status() {
     echo "orcquota:"
     orcquota 2>&1 | scrub || true
     case "$WHAT" in
-    smoke) python3 "$HERE/twin_orc.py" smoke-summary "$WORK/smoke/latest" | scrub ;;
+    smoke)
+        smoke_sacct "$WORK/smoke/latest"
+        python3 "$HERE/twin_orc.py" smoke-summary "$WORK/smoke/latest" | scrub
+        ;;
     twin) python3 "$HERE/twin_orc.py" status "$(twin_dir "$3")" | scrub ;;
     esac
 }
@@ -270,6 +287,7 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     case "$WHAT" in
     smoke)
         [ -e "$WORK/smoke/latest" ] || die "no smoke test yet"
+        smoke_sacct "$WORK/smoke/latest"
         mkdir -p "$tmp/smoke/logs"
         cp -rL "$WORK/smoke/latest/." "$tmp/smoke/"
         for ids in $(cat "$WORK/smoke/latest/jobs.txt"); do

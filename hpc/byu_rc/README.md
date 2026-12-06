@@ -48,7 +48,7 @@ builds. A login-node process may use an hour of CPU time, which these stay well 
 ## 1. Smoke test
 
 ```bash
-bash ~/byu-vcl/hpc/byu_rc/orc.sh smoke           # submits both halves, on the test QOS
+bash ~/byu-vcl/hpc/byu_rc/orc.sh smoke           # submits both halves; ORC picks the QOS and the partition
 bash ~/byu-vcl/hpc/byu_rc/orc.sh status smoke    # queue, GPU types, node features, quota, and the results so far
 ```
 
@@ -71,7 +71,12 @@ then, on the runner, `bash hpc/byu_rc/orc.sh fetch smoke`, which writes `hpc/byu
      can pass on a node where Unreal (which renders through Vulkan) or Blender's EEVEE (EGL with no display) can't
      start. This is the step that says whether section 3 is possible.
 
-The test QOS allows an hour and 5 jobs at a time. If it refuses GPU jobs, run `QOS_SMOKE= bash orc.sh smoke`.
+**No QOS is set by default.** ORC then puts the CPU array on `normal` (partition `m8`) and the GPU job on the L40S
+partition, `m13l`. The `test` QOS can't take the smoke test: it allows 1 running and 3 submitted jobs per user and
+refuses anything more at submission (`DenyOnLimit`), so the 4-task array is refused (`QOSMaxSubmitJobPerUserLimit`),
+and `m13l` admits only the `gpu`, `gstandby` and `standby` QOSes ("Requested node configuration is not available").
+`QOS_SMOKE=<qos>` sets one for both halves. `sbatch --test-only <the same options>` checks a submission without
+making a job.
 
 ## 2. The twin's round 6 plans
 
@@ -184,7 +189,7 @@ Environment variables for `orc.sh`, e.g. `QOS=standby TIME=04:00:00 bash orc.sh 
 
 | Variable | smoke | twin | lpbf | What |
 |---|---|---|---|---|
-| `QOS` / `QOS_SMOKE` | `test` | `normal` | `normal` | `standby` is preemptable; empty leaves it to the account's default |
+| `QOS` / `QOS_SMOKE` | none | `normal` | `normal` | `standby` is preemptable; empty leaves it to ORC (`normal` on CPU partitions, the GPU partition's own QOS on `m13l`) |
 | `TIME` | 10 / 30 min | `24:00:00` | `04:00:00` | `--time` (required on ORC) |
 | `HOURS` | | `TIME` less 1 h | | `bench6 ids --hours` |
 | `CPUS`, `MEM` | 1, 1G / 4, 16G | `4`, `16G` | 16, 64G | per task (`--mem` is required on ORC) |

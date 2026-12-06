@@ -26,14 +26,15 @@ echo "== 1. nvidia-smi"
 nvidia-smi || fail=1
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | head -1 >"$SMOKE_DIR/nvidia_smi.csv" || fail=1
 python3 - "$SMOKE_DIR" <<'PY'
-import json, socket, sys
+import json, os, socket, sys
 from pathlib import Path
 
 d = Path(sys.argv[1])
 f = d / "nvidia_smi.csv"
 parts = [p.strip() for p in (f.read_text().strip() if f.exists() else "").split(",")] + ["", "", ""]
 rec = dict(node=socket.gethostname().split(".")[0], gpu=f"{parts[0]} ({parts[1]})" if parts[0] else None,
-           driver=parts[2] or None)
+           driver=parts[2] or None, partition=os.environ.get("SLURM_JOB_PARTITION"),
+           qos=os.environ.get("SLURM_JOB_QOS"))
 (d / "gpu.json").write_text(json.dumps(rec, indent=1) + "\n")
 print(json.dumps(rec))
 PY

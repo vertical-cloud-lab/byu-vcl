@@ -82,7 +82,7 @@ The upstream files are its `main`'s `.github/workflows/claude.yml` (job `claude-
 3. **Merge this PR.** The job's connect step runs `.github/scripts/` from `main`, so merge before the first session.
 4. **Ping** the ORC handle with "run the smoke test" on any issue (this one will do), approve the run, and reply
    with the code when it asks. The first session clones this repo on ORC and runs `orc.sh setup smoke` (PyTorch
-   and Blender downloads, minutes), then `orc.sh smoke`, waits for both halves (test QOS), fetches the results into
+   and Blender downloads, minutes), then `orc.sh smoke`, waits for both halves, fetches the results into
    `hpc/byu_rc/results/smoke/` and commits them. The Vulkan line of that result decides whether the Unreal render
    (section 3 of `byu_rc/README.md`) is worth setting up.
 

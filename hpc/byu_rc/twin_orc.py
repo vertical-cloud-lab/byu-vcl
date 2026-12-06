@@ -29,6 +29,7 @@ import lzma
 import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -229,6 +230,28 @@ def cmd_smoke_summary(d: Path):
         print("no smoke test yet")
         return
     print(f"## Smoke test {d.resolve().name}\n")
+    s = d / "sacct.txt"                     # orc.sh's smoke_sacct: JobID|JobName|Partition|QOS|State|ExitCode|
+    if s.exists():                          # Submit|Start|End|Elapsed|NodeList, times as epoch seconds
+        def utc(x: str) -> str:
+            return (datetime.fromtimestamp(int(x), timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+                    if x.isdigit() else x or "?")
+
+        def wait(sub: str, start: str) -> str:
+            if not (sub.isdigit() and start.isdigit()):
+                return "not started"
+            m, sec = divmod(max(0, int(start) - int(sub)), 60)
+            return f"{m} min {sec} s" if m else f"{sec} s"
+
+        jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") == 10]
+        if jobs:
+            print("**Jobs** (Slurm accounting when the results were packed; times UTC):\n")
+            print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
+            print("|---|---|---|---|---|---|---|---|---|")
+            for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes in jobs:
+                st = state if code in ("", "0:0") else f"{state} ({code})"
+                print(f"| {job} | {name} | {part} | {qos} | {nodes} | {st} | {utc(sub)} | {wait(sub, start)} | "
+                      f"{elapsed} |")
+            print()
     cpu = sorted(d.glob("cpu_task_*.json"))
     print(f"**CPU array:** {len(cpu)} of 4 tasks reported.\n")
     if cpu:
