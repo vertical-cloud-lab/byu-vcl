@@ -6,6 +6,8 @@ public. When unsure, redact; when a whole transcript is doubtful, hold it back.
 
 ## What you have
 
+(The paths below are under `_review/`; your prompt may name a batch directory instead. Use it.)
+
 - `_review/red/*.jsonl`: one file per session from public repos, one JSON event per line
   (`kind`: session, prompt, reply, thinking, tool_call, tool_result, result). Tool results are cut
   to their head and tail. A pattern pass has already replaced credentials, tokens, keys, e-mail

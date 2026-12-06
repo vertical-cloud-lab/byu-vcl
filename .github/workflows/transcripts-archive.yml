@@ -36,7 +36,7 @@ on:
         default: false
       limit:
         description: At most this many transcripts per archive (0 = all new ones)
-        default: "0"
+        default: "150"
 
 permissions:
   contents: read
@@ -54,7 +54,7 @@ jobs:
       whose_html: '<a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a> at Brigham Young University'
       sources: "vertical-cloud-lab"
       dry_run: ${{ inputs.dry_run || false }}
-      limit: ${{ inputs.limit || '0' }}
+      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
 
   aurora:
     if: ${{ github.event_name == 'schedule' || inputs.archive == 'all' || inputs.archive == 'aurora' }}
@@ -63,8 +63,8 @@ jobs:
     with:
       name: aurora
       title: "AURORA PCL: Claude Code session transcripts (redacted)"
-      creator: "AURORA PCL (Borys group)"
-      whose_html: 'AURORA PCL project of the <a href="https://github.com/borysgroup/">Borys group</a>'
+      creator: "AURORA PCL, University of Utah"
+      whose_html: '<a href="https://mse.utah.edu/aurora-autonomous-utah-resource-for-open-research-automation/">AURORA</a> (Autonomous Utah Resource for Open Research Automation), the NSF Programmable Cloud Laboratory node at the University of Utah'
       sources: "borysgroup/aurora-cloud-infra borysgroup/streamingLambda"
       dry_run: ${{ inputs.dry_run || false }}
-      limit: ${{ inputs.limit || '0' }}
+      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks

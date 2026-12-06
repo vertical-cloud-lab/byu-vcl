@@ -366,11 +366,16 @@ def cmd_bundle(a) -> None:
     if not meta:
         die("nothing to bundle")
     stamp = a.label or dt.date.today().isoformat()
+    prev = json.loads(pathlib.Path(a.index).read_text()) if a.index and pathlib.Path(a.index).exists() else {"transcripts": []}
+    # A second run on the same day gets its own archive name: the upload replaces same-name files.
+    taken = {t.get("bundle") for t in prev["transcripts"]}
+    base, k = stamp, 2
+    while f"transcripts-{stamp}.tar.gz" in taken:
+        stamp, k = f"{base}.{k}", k + 1
     bundle = out / f"transcripts-{stamp}.tar.gz"
     with tarfile.open(bundle, "w:gz") as tf:
         for m in meta:
             tf.add(d / m["file"], arcname=f"transcripts-{stamp}/{m['file']}")
-    prev = json.loads(pathlib.Path(a.index).read_text()) if a.index and pathlib.Path(a.index).exists() else {"transcripts": []}
     for m in meta:
         m["bundle"] = bundle.name
     index = {"title": TITLE, "updated": dt.date.today().isoformat(),
