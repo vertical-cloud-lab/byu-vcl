@@ -1,0 +1,2122 @@
+{
+ "name": "tier4",
+ "what": "round 6's compute plan 'tier4': the runs of tier4 packed into 18 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan tier4 --name tier4 --jobs 18",
+ "twin_tree": "87e60952dcf519e1c251b5a091b633580e54ed07",
+ "commit": "d53f89fddb500b48390330f1466102554d91d4cf",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 288,
+ "cpu_hours": 925.7,
+ "expected": {
+  "9V45": {
+   "waves": 3,
+   "wall_h": 14.18,
+   "runner_h": 255.3,
+   "per_wave": [
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 3.28,
+     "runner_h": 59.1
+    }
+   ],
+   "least_waves": 2
+  },
+  "7763": {
+   "waves": 6,
+   "wall_h": 29.71,
+   "runner_h": 534.8,
+   "per_wave": [
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 5.45,
+     "runner_h": 98.1
+    },
+    {
+     "jobs": 18,
+     "wall_h": 2.46,
+     "runner_h": 44.3
+    }
+   ],
+   "least_waves": 4
+  }
+ },
+ "alternatives": {
+  "12": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 20.4,
+    "runner_h": 244.8
+   },
+   "7763": {
+    "waves": 8,
+    "wall_h": 42.75,
+    "runner_h": 513.0
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 19.01,
+    "runner_h": 247.3
+   },
+   "7763": {
+    "waves": 8,
+    "wall_h": 39.83,
+    "runner_h": 518.1
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 19.01,
+    "runner_h": 266.2
+   },
+   "7763": {
+    "waves": 8,
+    "wall_h": 39.83,
+    "runner_h": 557.6
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 4,
+    "wall_h": 19.01,
+    "runner_h": 276.2
+   },
+   "7763": {
+    "waves": 8,
+    "wall_h": 39.83,
+    "runner_h": 579.0
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 15.36,
+    "runner_h": 245.8
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 32.18,
+    "runner_h": 514.9
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.51,
+    "runner_h": 246.8
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 30.4,
+    "runner_h": 517.1
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.18,
+    "runner_h": 255.3
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 29.71,
+    "runner_h": 534.8
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.18,
+    "runner_h": 269.4
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 29.71,
+    "runner_h": 564.2
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 3,
+    "wall_h": 14.18,
+    "runner_h": 283.7
+   },
+   "7763": {
+    "waves": 6,
+    "wall_h": 29.71,
+    "runner_h": 594.2
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 51.41,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s13_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_atom-3h_d730",
+    "r6c_conventional_external_bofn3_generous_s5_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s11_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s15_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s5_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s9_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s6_dec-none_d730"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 51.41,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s13_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_atom-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s5_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s11_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s15_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s5_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s9_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s6_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s6_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s11_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s1_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s5_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s0_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s2_dec-none_d730"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s0_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s3_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s13_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s7_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s6_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s11_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s1_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s5_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s0_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s2_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_atom-3h_d730",
+    "r6c_conventional_external_bofn3_generous_s7_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s12_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s1_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s6_atom-3h_d730",
+    "r6c_conventional_external_fast_generous_s10_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s3_dec-none_d730"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s14_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s8_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s3_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_atom-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s7_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s12_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s1_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s6_atom-slow_d730",
+    "r6c_conventional_external_fast_generous_s10_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s3_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 7,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s8_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s12_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s2_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s6_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s11_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s4_dec-none_d730"
+   ]
+  },
+  {
+   "job": 8,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s10_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s4_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s14_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s8_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s8_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s12_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s2_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s6_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s11_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s4_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 9,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_atom-3h_d730",
+    "r6c_conventional_external_bofn3_generous_s9_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s13_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s2_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s7_atom-3h_d730",
+    "r6c_conventional_external_fast_generous_s12_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s5_dec-none_d730"
+   ]
+  },
+  {
+   "job": 10,
+   "est_cpu_h": 51.38,
+   "n_runs": 13,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s15_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s9_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s4_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_atom-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s9_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s13_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s2_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s7_atom-slow_d730",
+    "r6c_conventional_external_fast_generous_s12_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s5_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 11,
+   "est_cpu_h": 51.57,
+   "n_runs": 14,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s10_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s14_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s4_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s8_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s15_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s9_dec-none_d730"
+   ]
+  },
+  {
+   "job": 12,
+   "est_cpu_h": 51.57,
+   "n_runs": 14,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s11_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s5_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s15_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s9_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s10_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s14_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s4_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s8_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s15_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s9_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 13,
+   "est_cpu_h": 51.25,
+   "n_runs": 21,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s13_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s1_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s4_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s10_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s15_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s4_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s9_atom-3h_d730",
+    "r6c_conventional_external_fast_generous_s1_dec-none_d730"
+   ]
+  },
+  {
+   "job": 14,
+   "est_cpu_h": 51.25,
+   "n_runs": 21,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s1_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s0_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s11_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s5_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s0_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s12_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s15_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s3_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s6_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s9_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s13_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s1_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s4_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s10_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s15_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s4_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s9_atom-slow_d730",
+    "r6c_conventional_external_fast_generous_s1_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 15,
+   "est_cpu_h": 51.55,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_atom-3h_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s0_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s11_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s14_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s2_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s0_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s13_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s3_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s7_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s13_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s7_dec-none_d730"
+   ]
+  },
+  {
+   "job": 16,
+   "est_cpu_h": 51.55,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s12_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s6_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s1_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_atom-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s10_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s13_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s1_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s4_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s7_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s0_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s11_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s14_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s2_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s0_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s13_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s3_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s7_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s13_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s7_dec-slow_d730"
+   ]
+  },
+  {
+   "job": 17,
+   "est_cpu_h": 51.55,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s13_atom-3h_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_dec-none_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_dec-none_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_atom-3h_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_dec-none_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s10_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s12_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s15_dec-none_d730",
+    "r6c_conventional_external_bofn3_generous_s3_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s0_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s14_atom-3h_d730",
+    "r6c_vertical_parallel_fast_generous_s3_dec-none_d730",
+    "r6c_vertical_parallel_fast_generous_s8_atom-3h_d730",
+    "r6c_conventional_external_fast_generous_s14_dec-none_d730",
+    "r6c_conventional_external_fast_generous_s8_dec-none_d730"
+   ]
+  },
+  {
+   "job": 18,
+   "est_cpu_h": 51.55,
+   "n_runs": 22,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "runs": [
+    "r6c_vertical_parallel_pkgfn3_generous_s13_atom-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s2_dec-slow_d730",
+    "r6c_vertical_parallel_pkgfn3_generous_s7_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s10_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s12_dec-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s2_atom-slow_d730",
+    "r6c_vertical_parallel_bofn3_generous_s6_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s11_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s14_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s2_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s5_dec-slow_d730",
+    "r6c_conventional_external_pkgfn3_generous_s8_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s10_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s12_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s15_dec-slow_d730",
+    "r6c_conventional_external_bofn3_generous_s3_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s0_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s14_atom-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s3_dec-slow_d730",
+    "r6c_vertical_parallel_fast_generous_s8_atom-slow_d730",
+    "r6c_conventional_external_fast_generous_s14_dec-slow_d730",
+    "r6c_conventional_external_fast_generous_s8_dec-slow_d730"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_pkgfn3_generous_s0_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 31864,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 16494,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1882,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1755,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_atom-3h_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_atom-slow_d730": {
+   "experiment": "atom",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_vertical_parallel_fast_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1302,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s0_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s10_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s11_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s12_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s13_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s14_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s15_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s1_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s2_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s3_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s4_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s5_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s6_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s7_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s8_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_dec-none_d730": {
+   "experiment": "dec_none",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  },
+  "r6c_conventional_external_fast_generous_s9_dec-slow_d730": {
+   "experiment": "dec_slow",
+   "est_cpu_s": 1186,
+   "how": "its arms group's two years at 64x; its work (less the stream) x 0.92 for the Dec 4 notes (measured)"
+  }
+ },
+ "note": "Tier 4, round 6c (notes, section 14): its sensitivities with Sterling's answers of 2026-12-05 on, two years each (bench6.SENS_DAYS), against the grid's two-year readout of the same seeds (round 6c's runs are prefix-identical); ids r6c_...; the supply limit off. Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's own factor, measured for the heuristic and funnel at two years (checks/r6c/pilot_summary.json: 1.07 automated, 1.17 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}
