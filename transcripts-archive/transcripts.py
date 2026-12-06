@@ -323,26 +323,50 @@ def cmd_apply(a) -> None:
     d = pathlib.Path(a.dir)
     edits = json.loads(pathlib.Path(a.edits).read_text()) if a.edits and pathlib.Path(a.edits).exists() else []
     holds = json.loads(pathlib.Path(a.holds).read_text()) if a.holds and pathlib.Path(a.holds).exists() else []
-    held = {h["file"] for h in holds if isinstance(h, dict) and h.get("file")}
+    held = {pathlib.Path(h["file"]).name for h in holds if isinstance(h, dict) and h.get("file")}
     for name in held:
         p = d / pathlib.Path(name).name
         if p.exists():
             p.unlink()
     applied = missed = 0
     for e in edits if isinstance(edits, list) else []:
-        if not isinstance(e, dict) or not e.get("find") or len(e["find"]) < 4:
+        if not isinstance(e, dict) or not isinstance(e.get("find"), str) or len(e["find"]) < 4:
             continue
-        targets = [d / pathlib.Path(e["file"]).name] if e.get("file") and e["file"] != "*" else sorted(d.glob("*.jsonl"))
+        named = bool(e.get("file")) and e["file"] != "*"
+        targets = [d / pathlib.Path(e["file"]).name] if named else sorted(d.glob("*.jsonl"))
         reason = re.sub(r"[^\w .,'-]", "", str(e.get("reason") or "review"))[:60]
+        find = e["find"]
+        # The reviewer reads the raw JSONL, so it may copy a string decoded ("a\nb") or as it
+        # appears in the file, JSON-escaped ('a\\nb'). Try both forms against the raw text.
+        needles = {json.dumps(find, ensure_ascii=False)[1:-1], find}
+        try:
+            needles.add(json.dumps(json.loads(f'"{find}"'), ensure_ascii=False)[1:-1])
+        except ValueError:
+            pass
         hit = False
         for p in targets:
             if not p.exists():
                 continue
             t = p.read_text(encoding="utf-8")
-            needle = json.dumps(e["find"], ensure_ascii=False)[1:-1]   # as it appears inside JSON strings
-            if needle in t:
-                p.write_text(t.replace(needle, f"[REDACTED by review: {reason}]"), encoding="utf-8")
-                hit = True
+            new = t
+            for n in sorted(needles, key=len, reverse=True):
+                if n and n in new:
+                    new = new.replace(n, f"[REDACTED by review: {reason}]")
+            if new != t:
+                try:   # a replacement must leave every line valid JSON
+                    for line in new.split("\n"):
+                        if line.strip():
+                            json.loads(line)
+                    p.write_text(new, encoding="utf-8")
+                    hit = True
+                except ValueError:
+                    pass
+            if not hit and named:
+                # An edit the code can't apply means a string the review wanted gone may still be
+                # there: hold the whole transcript back rather than publish it.
+                p.unlink()
+                held.add(p.name)
+                print(f"review edit not found in {p.name}; holding that transcript back")
         applied += hit
         missed += not hit
     meta = json.loads((d / "meta.json").read_text())
@@ -404,10 +428,30 @@ def zenodo():
     return base, call
 
 
+def _mine(call):
+    # all_versions: without it the listing shows one entry per record, and an unpublished draft
+    # left by a held-back run hides the published version behind it.
+    r = call("GET", "/deposit/depositions", params={"q": f'title:"{TITLE}"', "size": 100, "sort": "mostrecent",
+                                                    "all_versions": "true"})
+    return [d for d in r.json() if d.get("title") == TITLE]
+
+
 def latest_deposition(call):
-    r = call("GET", "/deposit/depositions", params={"q": f'title:"{TITLE}"', "size": 100, "sort": "mostrecent"})
-    mine = [d for d in r.json() if d.get("title") == TITLE and d.get("submitted")]
-    return max(mine, key=lambda d: d["id"]) if mine else None
+    mine = [d for d in _mine(call) if d.get("submitted")]
+    if not mine:
+        return None
+    concepts = {d.get("conceptrecid") for d in mine}
+    if len(concepts) > 1:
+        print(f"note: {len(concepts)} records titled {TITLE!r}; continuing the newest")
+    return max(mine, key=lambda d: d["id"])
+
+
+def open_draft(call, concept):
+    """An unpublished draft of this record, e.g. one left by a run whose review held it back."""
+    for d in _mine(call):
+        if not d.get("submitted") and (concept is None or d.get("conceptrecid") == concept):
+            return d
+    return None
 
 
 def cmd_fetch(a) -> None:
@@ -469,14 +513,22 @@ def cmd_publish(a) -> None:
     _, call = zenodo()
     today = dt.date.today().isoformat()
     dep = latest_deposition(call)
-    if dep is None:
+    draft = open_draft(call, dep.get("conceptrecid") if dep else None)
+    if draft is not None:
+        print(f"reusing the unpublished draft {draft['id']} left by an earlier run")
+    elif dep is None:
         draft = call("POST", "/deposit/depositions", json={}).json()
     else:
         nv = call("POST", f"/deposit/depositions/{dep['id']}/actions/newversion").json()
         draft = call("GET", nv["links"]["latest_draft"]).json()
-    files = call("GET", f"/deposit/depositions/{draft['id']}/files").json()
-    for f in files:   # keep the earlier weekly archives; replace the index and any same-name archive
-        if f["filename"] in ("index.json", bundle.name):
+    # Keep exactly the published version's archives. A reused draft can hold an archive from a run
+    # whose review held it back; that one must not ride along into this version.
+    keep = set()
+    if dep is not None:
+        keep = {f["filename"] for f in call("GET", f"/deposit/depositions/{dep['id']}/files").json()}
+    keep -= {"index.json", bundle.name}
+    for f in call("GET", f"/deposit/depositions/{draft['id']}/files").json():
+        if f["filename"] not in keep:
             call("DELETE", f"/deposit/depositions/{draft['id']}/files/{f['id']}")
     bucket = draft["links"]["bucket"]
     for p in (bundle, out / "index.json"):

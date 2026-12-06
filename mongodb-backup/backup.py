@@ -100,7 +100,9 @@ def zenodo():
 
 def latest_deposition(call) -> dict | None:
     """Our newest *published* deposition with TITLE, found among this token's own uploads."""
-    r = call("GET", "/deposit/depositions", params={"q": f'title:"{TITLE}"', "size": 100, "sort": "mostrecent"})
+    # all_versions: otherwise an unpublished draft (from a held-back run) hides the published version.
+    r = call("GET", "/deposit/depositions", params={"q": f'title:"{TITLE}"', "size": 100, "sort": "mostrecent",
+                                                    "all_versions": "true"})
     mine = [d for d in r.json() if d.get("title") == TITLE and d.get("submitted")]
     if not mine:
         return None
@@ -112,7 +114,8 @@ def latest_deposition(call) -> dict | None:
 
 def open_draft(call, concept: str | None) -> dict | None:
     """An unpublished draft of this record (or of a first version not yet published)."""
-    r = call("GET", "/deposit/depositions", params={"status": "draft", "size": 100, "sort": "mostrecent"})
+    r = call("GET", "/deposit/depositions", params={"status": "draft", "size": 100, "sort": "mostrecent",
+                                                    "all_versions": "true"})
     for d in r.json():
         if d.get("submitted") or d.get("title") != TITLE:
             continue
