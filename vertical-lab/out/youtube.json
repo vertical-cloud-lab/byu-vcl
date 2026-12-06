@@ -257,6 +257,23 @@
     "replaces": []
    }
   ],
+  "../r21/base_cameras_atomizer.mp4": [
+   {
+    "id": "vwKEQFPcqsk",
+    "sha256": "cb7de7d69a8ef63e3d2c224ed975e7b66f84d7c87bd2ca567b11039fabed39f0",
+    "bytes": 5615271,
+    "commit": "e80c0f6",
+    "uploaded": "2026-12-06T10:38:32Z",
+    "title": "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 21,
+    "file": "out/r21/base_cameras_atomizer.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_atomizer.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/base_cameras_vlm.mp4": [
    {
     "id": "20CTNPXntMc",

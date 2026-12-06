@@ -238,6 +238,35 @@
    },
    "youtube": "AIwBv4Kyq-c"
   },
+  "base_cameras_atomizer.mp4": {
+   "job": "basecams_atom",
+   "file": "vertical-lab/out/r21/base_cameras_atomizer.mp4",
+   "sha256": "cb7de7d69a8ef63e3d2c224ed975e7b66f84d7c87bd2ca567b11039fabed39f0",
+   "bytes": 5615271,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 318,
+   "seconds": 21.2,
+   "rendered": "2026-12-06T10:38:10Z",
+   "audit": {
+    "file": "out/collisions/base_cameras_atomizer.json",
+    "fps": 15,
+    "frames_checked": 240,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/base_cameras_atomizer.mp4",
+    "revision": "63d4ba8"
+   },
+   "youtube": "vwKEQFPcqsk"
+  },
   "base_cameras_vlm.mp4": {
    "job": "basecams_vlm",
    "file": "vertical-lab/out/r21/base_cameras_vlm.mp4",
