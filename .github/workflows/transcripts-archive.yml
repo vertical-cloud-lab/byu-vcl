@@ -53,6 +53,7 @@ jobs:
       creator: "Vertical Cloud Lab, Brigham Young University"
       whose_html: '<a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a> at Brigham Young University'
       sources: "vertical-cloud-lab"
+      communities: "vcl"
       dry_run: ${{ inputs.dry_run || false }}
       limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
 
@@ -66,5 +67,7 @@ jobs:
       creator: "AURORA PCL, University of Utah"
       whose_html: '<a href="https://mse.utah.edu/aurora-autonomous-utah-resource-for-open-research-automation/">AURORA</a> (Autonomous Utah Resource for Open Research Automation), the NSF Programmable Cloud Laboratory node at the University of Utah'
       sources: "borysgroup/aurora-cloud-infra borysgroup/streamingLambda"
+      communities: "aurora-pcl"
+      funding_html: 'AURORA is funded by the U.S. National Science Foundation, award <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607535">2607535</a>.'
       dry_run: ${{ inputs.dry_run || false }}
       limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks

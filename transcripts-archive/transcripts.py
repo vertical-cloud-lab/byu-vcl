@@ -39,6 +39,8 @@ import zipfile
 # One record per archive; the workflow sets these per archive (defaults: the VCL record).
 TITLE = os.environ.get("ARCHIVE_TITLE") or "Vertical Cloud Lab: Claude Code session transcripts (redacted)"
 CREATOR = os.environ.get("ARCHIVE_CREATOR") or "Vertical Cloud Lab, Brigham Young University"
+COMMUNITIES = os.environ.get("ARCHIVE_COMMUNITIES", "").split()     # Zenodo community slugs
+FUNDING_HTML = os.environ.get("ARCHIVE_FUNDING_HTML", "")              # optional funding sentence
 WHOSE = os.environ.get("ARCHIVE_WHOSE_HTML") or (
     '<a href="https://github.com/vertical-cloud-lab/">Vertical Cloud Lab</a> at Brigham Young University')
 DEFAULT_SOURCES = "vertical-cloud-lab"   # owners (all their public repos) and/or owner/repo
@@ -422,6 +424,24 @@ def cmd_fetch(a) -> None:
     print(f"fetched index.json of version {dep.get('metadata', {}).get('version')} (DOI {dep.get('doi')})")
 
 
+def request_communities(call, record_id, slugs) -> None:
+    """Ask each community to include the published record (one request covers all its versions).
+
+    Runs after publishing, through the records API, so it can only warn: a missing community (the
+    sandbox has none of ours), an existing membership or a pending request never undoes a publish.
+    The community owner may have to accept the first request in the community's Requests tab.
+    """
+    for slug in slugs:
+        r = call("POST", f"/records/{record_id}/communities", json={"communities": [{"id": slug}]},
+                 ok=(200, 201, 400, 403, 404, 409, 422))
+        body = r.text[:200].replace("\n", " ")
+        if r.status_code in (200, 201):
+            errs = (r.json() or {}).get("errors") or []
+            print(f"community {slug}: " + ("requested" if not errs else f"not requested ({str(errs)[:160]})"))
+        else:
+            print(f"community {slug}: not requested (HTTP {r.status_code}: {body})")
+
+
 DESCRIPTION = """<p>Transcripts of Claude Code sessions run by the {whose}, from the GitHub Actions
 <code>@claude</code> workflows in its public repositories ({sources}).
 Each transcript is one session: the request that started it, Claude's replies and reasoning, every tool call
@@ -467,6 +487,7 @@ def cmd_publish(a) -> None:
         "title": TITLE, "upload_type": "dataset",
         "description": DESCRIPTION.format(head=HEAD, tail=TAIL, github=GITHUB, whose=WHOSE,
                                           sources=", ".join(sorted({t["repo"] for t in index["transcripts"]})))
+        + (f"<p>{FUNDING_HTML}</p>" if FUNDING_HTML else "")
         + f"<p>This version: {n} transcripts in total, the newest in <code>{bundle.name}</code>.</p>",
         "creators": [{"name": CREATOR}],
         "access_right": "open", "license": "cc-by-4.0", "version": bundle.name[len("transcripts-"):-len(".tar.gz")],
@@ -478,6 +499,7 @@ def cmd_publish(a) -> None:
         pub = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish").json()
         print(f"published: DOI {pub.get('doi')} (concept {pub.get('conceptdoi')}) "
               f"{pub.get('links', {}).get('record_html') or pub.get('links', {}).get('html')}")
+        request_communities(call, pub.get("record_id") or pub["id"], COMMUNITIES)
     else:
         print(f"left an UNPUBLISHED draft: {draft['links'].get('html')}")
 

@@ -317,6 +317,7 @@ jobs:
       ZENODO_BASE_URL: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
       ZENODO_TOKEN: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
       ZENODO_TARGET: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && 'Zenodo' || 'the Zenodo sandbox' }}
+      ZENODO_COMMUNITIES: vcl   # zenodo.org/communities/vcl; requested after each publish
       FINDINGS: ${{ needs.snapshot.outputs.findings }}
     steps:
       - uses: actions/checkout@v4
