@@ -376,9 +376,10 @@ def movie():
                  ("the corridor behind the south row", ((cx + piv[0]) / 2, cy, 0.0), (0.30, 0.78))])
     say("1/3", "... and east along the corridor behind the row to the dock's pivot spot, where it turns about ...")
     up, secs = route([piv], end_heading=dhd)
+    # (no label on the dock's target post: from here it is behind the row's machines and the cable tray, and its leader
+    # line ran to the frame's top edge in the first render)
     step(secs, up, hold=0.1, cam=CAM_CORR,
-         labels=[("the dock's pivot spot", (piv[0], piv[1], 0.0), (0.22, 0.75)),
-                 ("target post", (MA.FLOOR["target"][0], MA.FLOOR["target"][1], 960.0), (0.80, 0.30))])
+         labels=[("the dock's pivot spot", (piv[0], piv[1], 0.0), (0.22, 0.75))])
     say("1/3", "... and backs onto the cell's dock, 80 mm off its fence, the target post beyond its back end.")
     up, secs = route([(dx, dy)], reverse=(0,))
     step(secs, up, hold=0.4, cam=CAM_DOCK,
