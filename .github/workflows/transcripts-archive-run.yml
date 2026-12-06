@@ -13,6 +13,8 @@ on:
       creator: {type: string, required: true}
       whose_html: {type: string, required: true}   # "Transcripts of ... sessions run by the <this>"
       sources: {type: string, required: true}      # owners and/or owner/repo, public repos only
+      communities: {type: string, default: ""}     # Zenodo community slugs, requested after publishing
+      funding_html: {type: string, default: ""}    # optional funding sentence for the description
       dry_run: {type: boolean, default: false}
       limit: {type: string, default: "0"}
 
@@ -25,6 +27,8 @@ env:
   ARCHIVE_TITLE: ${{ inputs.title }}
   ARCHIVE_CREATOR: ${{ inputs.creator }}
   ARCHIVE_WHOSE_HTML: ${{ inputs.whose_html }}
+  ARCHIVE_COMMUNITIES: ${{ inputs.communities }}
+  ARCHIVE_FUNDING_HTML: ${{ inputs.funding_html }}
   REVIEW_MODEL: opus
   REVIEW_EFFORT: high
   CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"

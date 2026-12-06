@@ -584,6 +584,24 @@ def next_version(prev: pathlib.Path | None, today: str) -> str:
     return today
 
 
+def request_communities(call, record_id, slugs) -> None:
+    """Ask each community to include the published record (one request covers all its versions).
+
+    Runs after publishing, through the records API, so it can only warn: a missing community (the
+    sandbox has none of ours), an existing membership or a pending request never undoes a publish.
+    The community owner may have to accept the first request in the community's Requests tab.
+    """
+    for slug in slugs:
+        r = call("POST", f"/records/{record_id}/communities", json={"communities": [{"id": slug}]},
+                 ok=(200, 201, 400, 403, 404, 409, 422))
+        body = r.text[:200].replace("\n", " ")
+        if r.status_code in (200, 201):
+            errs = (r.json() or {}).get("errors") or []
+            print(f"community {slug}: " + ("requested" if not errs else f"not requested ({str(errs)[:160]})"))
+        else:
+            print(f"community {slug}: not requested (HTTP {r.status_code}: {body})")
+
+
 def cmd_publish(a) -> None:
     snap = pathlib.Path(a.snapshot)
     m = load_manifest(snap)
@@ -660,6 +678,7 @@ def cmd_publish(a) -> None:
         result.update(published=True, doi=pub.get("doi"), conceptdoi=pub.get("conceptdoi"),
                       record_url=pub.get("links", {}).get("record_html") or pub.get("links", {}).get("html"))
         print(f"published version {version}: DOI {pub.get('doi')} (concept DOI {pub.get('conceptdoi')})")
+        request_communities(call, pub.get("record_id") or pub["id"], os.environ.get("ZENODO_COMMUNITIES", "").split())
     else:
         print(f"left an UNPUBLISHED draft: {html}")
     if a.result:
