@@ -87,12 +87,13 @@ verdict." Before that, merge Q1 and Q2 and fix the three small things their runs
   [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) stay public: no earlier upload's privacy was changed (the
   upload token can't change it).
 - **The file is kept** in the lab's dataset as `r21/v5/vertical_lab_longform.mp4` (`byu-vcl/vertical-lab-renders`,
-  private), sha256 `f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547`, 864.0 MB, with its path and revision in [`out/r21v5.json`](out/r21v5.json) and in
-  [`out/youtube.json`](out/youtube.json). `R21_RUN=v5 python3 r21_keep.py fetch vertical_lab_longform.mp4` fetches it
+  private, revision `44ca6a2`), 864.0 MB, sha256
+  `f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547` (the dataset's own hash is the same). Its path
+  and revision are in [`out/r21v5.json`](out/r21v5.json) and [`out/youtube.json`](out/youtube.json). `R21_RUN=v5 python3 r21_keep.py fetch vertical_lab_longform.mp4` fetches it
   and checks the sha256.
-- **Every moving part is a file kept this round, fetched from the dataset:** 54 of the 58 video parts, 84.9 of the
-  89.0 min of moving picture. Each one's sha256 was checked against its run's manifest when it was fetched, and again
-  by `longform.py provenance` when the cut was built.
+- **Almost every moving part is a file kept this round, fetched from the dataset:** 54 of the 58 video parts, 84.9
+  of the 89.0 min of moving picture. None is cut from a YouTube copy. Each one's sha256 was checked against its run's
+  manifest when it was fetched, and matched again by `longform.py provenance` after the cut was built.
 - **The other four have no round 21 version.** They are:
   - PR #406's cut;
   - round 19's 2-D night pass (`floor_pass.mp4`);
@@ -156,11 +157,11 @@ verdict." Before that, merge Q1 and Q2 and fix the three small things their runs
 - **The cut's own audit** ([`longform_cut_audit.py`](longform_cut_audit.py) →
   [`out/longform_cut_audit.json`](out/longform_cut_audit.json)) reads the joined MP4 rather than its parts:
   - **Every video part is the file it names:** 58 of 58. Each part gives two frames, compared with the kept source's
-    frames at the same moments. The PSNR runs from 35.6 to 48.5 dB; a wrong file or a shifted cut gives 10-20.
+    frames at the same moments. The PSNR runs from 35.6 to 53.5 dB; a wrong file or a shifted cut gives 10-20.
   - **No black stretch** of 0.4 s or more.
   - **Holds of 15 s or more:** three in title cards and stills (by design) and three in moving parts. Two of those are
     in round 19's night pass and one is at the end of PR #406's cut. Sampled once a second, each changes over its
-    stretch exactly as much as its own file does (25.9 to 26.3 dB in both). So they are those files' own slow
+    stretch as much as its own file does (25.9 to 26.3 dB, the cut within 0.1 dB of the file). So they are those files' own slow
     passages, not something the joining made.
   - **Sound:** -16.4 LUFS integrated (the build's target is -16) and LRA 7.2 LU. The true peak is -1.3 dBTP, 0.2 dB
     over the build's -1.5 target after `loudnorm`'s single pass, and still under YouTube's -1.
@@ -175,87 +176,9 @@ verdict." Before that, merge Q1 and Q2 and fix the three small things their runs
       the line is heard alone. That line is PR #406's own recording, and PR #406's check of its whole encoded cut
       heard it as "Kardex" in context.
     - **When it ran:** after the upload, because faster-whisper had to be installed first.
-  - **Chapters:** 75, the first at 0:00, the shortest 11.0 s. The description is 4,935 bytes as posted, under
+  - **Chapters:** 75, the first at 0:00, the shortest 11.0 s. The description is 4,934 bytes as posted, under
     YouTube's 5,000. To fit 75 chapter lines, `longform.py` cuts the chapter titles to 52 characters and drops the
     closing credits paragraph, as round 19's did. The credits are on screen, in each part's badge.
-
-### What the long-form supersedes, and what is still up (round 21, part 3)
-
-For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). Privacy is as the
-channel reported it at 2026-12-06 14:21 UTC (`python3 youtube_upload.py status`, read only). Every one of these is
-superseded and still up; nothing was changed.
-
-| Superseded in | Video | What it is | Privacy now | Superseded by |
-|---|---|---|---|---|
-| Long-form | [c-xBEmRLq5k](https://www.youtube.com/watch?v=c-xBEmRLq5k) | the first long-form (rounds 1-6) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [myUrMHN7VBA](https://www.youtube.com/watch?v=myUrMHN7VBA) | long-form, round 7 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [gBCTmjrows8](https://www.youtube.com/watch?v=gBCTmjrows8) | long-form, round 8 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [Y1cB7xoOZ_4](https://www.youtube.com/watch?v=Y1cB7xoOZ_4) | long-form, round 9 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [aW5YoxPi0pM](https://www.youtube.com/watch?v=aW5YoxPi0pM) | long-form, round 10 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [Dvtc3h4ZSkw](https://www.youtube.com/watch?v=Dvtc3h4ZSkw) | long-form, round 11 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | long-form, round 12 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) | long-form, round 13 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | long-form, round 15 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | long-form, round 16 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) | long-form, round 17 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) | long-form, round 17 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) | long-form, round 18 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) | long-form, round 18 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Long-form | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) | long-form, round 19 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
-| Q1 (M1) | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) | `alloy_atomize.mp4` | unlisted | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) |
-| Q1 (M1) | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) | `alloy_characterize.mp4` | unlisted | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) |
-| Q1 (M1) | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) | `alloy_charge.mp4` | unlisted | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) |
-| Q1 (M1) | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) | `alloy_print.mp4` | unlisted | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) |
-| Q1 (M1) | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) | `alloy_workflow.mp4` | unlisted | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) |
-| Q1 (M1) | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | `r21v4/machining_route.mp4` (V4) | unlisted | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |
-| Q2 (M2) | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) | `bay_camera.mp4` | unlisted | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) |
-| Q2 (M2) | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | `r21/icpms.mp4` (V2) | unlisted | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) |
-| Q2 (M2) | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | `r21/scaleup.mp4` (V2) | unlisted | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) |
-| Q2 (M2) | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) | `setup_lab.mp4` | unlisted | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) |
-| Q2 (M2) | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) | `vlm_cabling.mp4` | unlisted | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) |
-| Q2 (M2) | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) | `vlm_services.mp4` | unlisted | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) |
-| Q2 (M2) | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) | `vlm_workflow.mp4` | unlisted | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) |
-| V2 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | `r21/icpms.mp4` (V2) | unlisted | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |
-| V2 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | `r21/icpms.mp4` (V2) | unlisted | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |
-| V2 | [5EjJjsct7BI](https://www.youtube.com/watch?v=5EjJjsct7BI) | `instruments/cubxl_corrosion.mp4` | unlisted | [E7Ap22k2g0A](https://www.youtube.com/watch?v=E7Ap22k2g0A) |
-| V3 | [CUbPUI80hUw](https://www.youtube.com/watch?v=CUbPUI80hUw) | `fabrication/form4.mp4` | unlisted | [4Nu3FFJAnVo](https://www.youtube.com/watch?v=4Nu3FFJAnVo) |
-| V3 | [2onKGbvpitg](https://www.youtube.com/watch?v=2onKGbvpitg) | `fabrication/form_cure.mp4` | unlisted | [v8owLhi6-Rc](https://www.youtube.com/watch?v=v8owLhi6-Rc) |
-| V3 | [YxCa5PSPo70](https://www.youtube.com/watch?v=YxCa5PSPo70) | `fabrication/form_wash.mp4` | unlisted | [we3e6bkm1aA](https://www.youtube.com/watch?v=we3e6bkm1aA) |
-| V3 | [C18_6trh74o](https://www.youtube.com/watch?v=C18_6trh74o) | `fabrication/lumenpnp.mp4` | unlisted | [A-N5RR04kdc](https://www.youtube.com/watch?v=A-N5RR04kdc) |
-| V3 | [0Vyq16t4N4I](https://www.youtube.com/watch?v=0Vyq16t4N4I) | `fabrication/meltio_m450.mp4` | unlisted | [ZWShBacdtPE](https://www.youtube.com/watch?v=ZWShBacdtPE) |
-| V3 | [Axw_rl1BmaM](https://www.youtube.com/watch?v=Axw_rl1BmaM) | `fabrication/metalone.mp4` | unlisted | [QMJ6oSsDEvw](https://www.youtube.com/watch?v=QMJ6oSsDEvw) |
-| V3 | [A8v0xCkkITQ](https://www.youtube.com/watch?v=A8v0xCkkITQ) | `fabrication/mprint.mp4` | unlisted | [TAwueO3Ax_g](https://www.youtube.com/watch?v=TAwueO3Ax_g) |
-| V3 | [aj-lJrPx8AU](https://www.youtube.com/watch?v=aj-lJrPx8AU) | `fabrication/snowpod.mp4` | unlisted | [R_86jsbzF6c](https://www.youtube.com/watch?v=R_86jsbzF6c) |
-| V3 | [f3IpbzgKxV8](https://www.youtube.com/watch?v=f3IpbzgKxV8) | `fabrication/stencil.mp4` | unlisted | [fyQ8RiVdx-0](https://www.youtube.com/watch?v=fyQ8RiVdx-0) |
-| V3 | [8ecMvddUhmw](https://www.youtube.com/watch?v=8ecMvddUhmw) | `fabrication_tour.mp4` | unlisted | [QKVGWFc8L3o](https://www.youtube.com/watch?v=QKVGWFc8L3o) |
-| V3 | [QUKYkG9aHN4](https://www.youtube.com/watch?v=QUKYkG9aHN4) | `instruments/ded.mp4` | unlisted | [4tIAfPqzqpo](https://www.youtube.com/watch?v=4tIAfPqzqpo) |
-| V3 | [zAk4NXNJ45U](https://www.youtube.com/watch?v=zAk4NXNJ45U) | `instruments/glovebox.mp4` | unlisted | [PuKmThS93PA](https://www.youtube.com/watch?v=PuKmThS93PA) |
-| V3 | [KAL58L6OMJU](https://www.youtube.com/watch?v=KAL58L6OMJU) | `instruments/hip.mp4` | unlisted | [B6kebX7Tqco](https://www.youtube.com/watch?v=B6kebX7Tqco) |
-| V3 | [mgmnR3Lg8Ss](https://www.youtube.com/watch?v=mgmnR3Lg8Ss) | `instruments/packaging.mp4` | unlisted | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) |
-| V3 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) | `instruments/stream_cam.mp4` | unlisted | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |
-| Part 3 (V5) | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | `r21/safety_batch.mp4` (M1) | unlisted | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |
-
-**Q2's uploads whose titles are only the file's name.** Q2 said eleven, but there are sixteen. Here is a proposed
-title for each, written from the clip's own captions. Each is at most 100 characters.
-
-| Video | File | Title now | Proposed title |
-|---|---|---|---|
-| [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `atom_bn.mp4` | Vertical cloud lab: atom bn (3-D animation) (round 21) | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
-| [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `atom_cameras.mp4` | Vertical cloud lab: atom cameras (3-D animation) (round 21) | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
-| [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `atom_container.mp4` | Vertical cloud lab: atom container (3-D animation) (round 21) | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
-| [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | `atom_crucible_in.mp4` | Vertical cloud lab: atom crucible in (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21) |
-| [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | `atom_crucible_out.mp4` | Vertical cloud lab: atom crucible out (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21) |
-| [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | `atom_latch.mp4` | Vertical cloud lab: atom latch (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21) |
-| [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | `atom_plate.mp4` | Vertical cloud lab: atom plate (3-D animation) (round 21) | Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21) |
-| [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | `atom_vacuum.mp4` | Vertical cloud lab: atom vacuum (3-D animation) (round 21) | Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21) |
-| [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | `base_cameras.mp4` | Vertical cloud lab: base cameras (3-D animation) (round 21) | Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21) |
-| [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | `base_cameras_atomizer.mp4` | Vertical cloud lab: base cameras atomizer (3-D animation) (round 21) | Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21) |
-| [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | `base_cameras_vlm.mp4` | Vertical cloud lab: base cameras vlm (3-D animation) (round 21) | Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21) |
-| [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | `icpms.mp4` | Vertical cloud lab: icpms (3-D animation) (round 21) | Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21) |
-| [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | `machining_cell.mp4` | Vertical cloud lab: machining cell (3-D animation) (round 21) | Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21) |
-| [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | `scaleup.mp4` | Vertical cloud lab: scaleup (3-D animation) (round 21) | Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21) |
-| [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | `timelapse.mp4` | Vertical cloud lab: timelapse (3-D animation) (round 21) | Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21) |
-| [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | `upkeep_clip.mp4` | Vertical cloud lab: upkeep clip (3-D animation) (round 21) | Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21) |
 
 ### Part by part: where each part's frames come from (round 21, part 3)
 
@@ -373,7 +296,7 @@ out of the table.
 
 - **The superseded uploads are still up,** two of them public (79FL6mTFSsI, G6_1FtXHmKI). The sixteen Q2 titles are
   still the file's name. The upload token can't change privacy or titles. To resume: a `@claude-youtube` comment from
-  Sterling saying what to change, working from the two tables above.
+  Sterling saying what to change, working from [the table at the end of this section](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3).
 - **The machining route's dock camera still shows the south row's cable tray** (Q1's note, frames about 470 to 520
   and 740 to 790). It wasn't one of the three fixes asked for. To resume: aim the dock camera in
   [`mcell_route.py`](mcell_route.py) (its cameras block) below the tray, then `echo 2 > /tmp/vlab_slots/nslots &&
@@ -403,6 +326,83 @@ The safety walk alone: `VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD
 VIZ3D_FPS=15 xvfb-run -a python3 point_of_use_batch.py clip`, then `R21_RUN=v5 python3 r21_keep.py hf
 safety_batch.mp4 && R21_RUN=v5 python3 r21_keep.py youtube safety_batch.mp4`. The MiR250 audit:
 `python3 audit_mir.py atom_container` (tag `r21v5`).
+
+### What the long-form supersedes, and what is still up (round 21, part 3)
+
+For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). The table has one
+row for each of the 47 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
+the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15 and part
+3's 1. V4's one upload replaced is among Q1's six, and V2's three include two of its own earlier ICP-MS uploads.
+
+- **Privacy** is as the channel reported it at 2026-12-06 14:21 UTC (`python3 youtube_upload.py status`, read only).
+  Every superseded upload is still up; nothing was changed.
+- **The proposed titles** are written from each clip's own captions, at most 100 characters each.
+
+| Superseded in | Video | What it is | Privacy now | Superseded by | Proposed title |
+|---|---|---|---|---|---|
+| long-form | [c-xBEmRLq5k](https://www.youtube.com/watch?v=c-xBEmRLq5k) | the first long-form (rounds 1-6) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [myUrMHN7VBA](https://www.youtube.com/watch?v=myUrMHN7VBA) | long-form, round 7 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [gBCTmjrows8](https://www.youtube.com/watch?v=gBCTmjrows8) | long-form, round 8 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [Y1cB7xoOZ_4](https://www.youtube.com/watch?v=Y1cB7xoOZ_4) | long-form, round 9 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [aW5YoxPi0pM](https://www.youtube.com/watch?v=aW5YoxPi0pM) | long-form, round 10 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [Dvtc3h4ZSkw](https://www.youtube.com/watch?v=Dvtc3h4ZSkw) | long-form, round 11 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | long-form, round 12 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) | long-form, round 13 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | long-form, round 15 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | long-form, round 16 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) | long-form, round 17 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) | long-form, round 17 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) | long-form, round 18 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) | long-form, round 18 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) | long-form, round 19 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| Q1 | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) | `alloy_atomize.mp4` | unlisted | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) |  |
+| Q1 | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) | `alloy_characterize.mp4` | unlisted | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) |  |
+| Q1 | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) | `alloy_charge.mp4` | unlisted | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) |  |
+| Q1 | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) | `alloy_print.mp4` | unlisted | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) |  |
+| Q1 | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) | `alloy_workflow.mp4` | unlisted | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) |  |
+| Q1 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | `r21v4/machining_route.mp4`, V4's upload | unlisted | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |  |
+| Q2 | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) | `bay_camera.mp4` | unlisted | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) |  |
+| Q2 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | `r21/icpms.mp4`, V2's upload | unlisted | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) |  |
+| Q2 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | `r21/scaleup.mp4`, V2's upload | unlisted | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) |  |
+| Q2 | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) | `setup_lab.mp4` | unlisted | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) |  |
+| Q2 | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) | `vlm_cabling.mp4` | unlisted | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) |  |
+| Q2 | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) | `vlm_services.mp4` | unlisted | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) |  |
+| Q2 | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) | `vlm_workflow.mp4` | unlisted | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) |  |
+| V2 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | `r21/icpms.mp4`, V2's upload | unlisted | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |  |
+| V2 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | `r21/icpms.mp4`, V2's upload | unlisted | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |  |
+| V2 | [5EjJjsct7BI](https://www.youtube.com/watch?v=5EjJjsct7BI) | `instruments/cubxl_corrosion.mp4` | unlisted | [E7Ap22k2g0A](https://www.youtube.com/watch?v=E7Ap22k2g0A) |  |
+| V3 | [CUbPUI80hUw](https://www.youtube.com/watch?v=CUbPUI80hUw) | `fabrication/form4.mp4` | unlisted | [4Nu3FFJAnVo](https://www.youtube.com/watch?v=4Nu3FFJAnVo) |  |
+| V3 | [2onKGbvpitg](https://www.youtube.com/watch?v=2onKGbvpitg) | `fabrication/form_cure.mp4` | unlisted | [v8owLhi6-Rc](https://www.youtube.com/watch?v=v8owLhi6-Rc) |  |
+| V3 | [YxCa5PSPo70](https://www.youtube.com/watch?v=YxCa5PSPo70) | `fabrication/form_wash.mp4` | unlisted | [we3e6bkm1aA](https://www.youtube.com/watch?v=we3e6bkm1aA) |  |
+| V3 | [C18_6trh74o](https://www.youtube.com/watch?v=C18_6trh74o) | `fabrication/lumenpnp.mp4` | unlisted | [A-N5RR04kdc](https://www.youtube.com/watch?v=A-N5RR04kdc) |  |
+| V3 | [0Vyq16t4N4I](https://www.youtube.com/watch?v=0Vyq16t4N4I) | `fabrication/meltio_m450.mp4` | unlisted | [ZWShBacdtPE](https://www.youtube.com/watch?v=ZWShBacdtPE) |  |
+| V3 | [Axw_rl1BmaM](https://www.youtube.com/watch?v=Axw_rl1BmaM) | `fabrication/metalone.mp4` | unlisted | [QMJ6oSsDEvw](https://www.youtube.com/watch?v=QMJ6oSsDEvw) |  |
+| V3 | [A8v0xCkkITQ](https://www.youtube.com/watch?v=A8v0xCkkITQ) | `fabrication/mprint.mp4` | unlisted | [TAwueO3Ax_g](https://www.youtube.com/watch?v=TAwueO3Ax_g) |  |
+| V3 | [aj-lJrPx8AU](https://www.youtube.com/watch?v=aj-lJrPx8AU) | `fabrication/snowpod.mp4` | unlisted | [R_86jsbzF6c](https://www.youtube.com/watch?v=R_86jsbzF6c) |  |
+| V3 | [f3IpbzgKxV8](https://www.youtube.com/watch?v=f3IpbzgKxV8) | `fabrication/stencil.mp4` | unlisted | [fyQ8RiVdx-0](https://www.youtube.com/watch?v=fyQ8RiVdx-0) |  |
+| V3 | [8ecMvddUhmw](https://www.youtube.com/watch?v=8ecMvddUhmw) | `fabrication_tour.mp4` | unlisted | [QKVGWFc8L3o](https://www.youtube.com/watch?v=QKVGWFc8L3o) |  |
+| V3 | [QUKYkG9aHN4](https://www.youtube.com/watch?v=QUKYkG9aHN4) | `instruments/ded.mp4` | unlisted | [4tIAfPqzqpo](https://www.youtube.com/watch?v=4tIAfPqzqpo) |  |
+| V3 | [zAk4NXNJ45U](https://www.youtube.com/watch?v=zAk4NXNJ45U) | `instruments/glovebox.mp4` | unlisted | [PuKmThS93PA](https://www.youtube.com/watch?v=PuKmThS93PA) |  |
+| V3 | [KAL58L6OMJU](https://www.youtube.com/watch?v=KAL58L6OMJU) | `instruments/hip.mp4` | unlisted | [B6kebX7Tqco](https://www.youtube.com/watch?v=B6kebX7Tqco) |  |
+| V3 | [mgmnR3Lg8Ss](https://www.youtube.com/watch?v=mgmnR3Lg8Ss) | `instruments/packaging.mp4` | unlisted | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) |  |
+| V3 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) | `instruments/stream_cam.mp4` | unlisted | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |  |
+| part 3 (V5) | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | `r21/safety_batch.mp4`, M1's upload | unlisted | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |  |
+| Q2 (title) | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `r21/atom_bn.mp4`, titled "Vertical cloud lab: atom bn (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
+| Q2 (title) | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `r21/atom_cameras.mp4`, titled "Vertical cloud lab: atom cameras (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
+| Q2 (title) | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `r21/atom_container.mp4`, titled "Vertical cloud lab: atom container (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
+| Q2 (title) | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | `r21/atom_crucible_in.mp4`, titled "Vertical cloud lab: atom crucible in (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21) |
+| Q2 (title) | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | `r21/atom_crucible_out.mp4`, titled "Vertical cloud lab: atom crucible out (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21) |
+| Q2 (title) | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | `r21/atom_latch.mp4`, titled "Vertical cloud lab: atom latch (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21) |
+| Q2 (title) | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | `r21/atom_plate.mp4`, titled "Vertical cloud lab: atom plate (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21) |
+| Q2 (title) | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | `r21/atom_vacuum.mp4`, titled "Vertical cloud lab: atom vacuum (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21) |
+| Q2 (title) | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | `r21/base_cameras.mp4`, titled "Vertical cloud lab: base cameras (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21) |
+| Q2 (title) | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | `r21/base_cameras_atomizer.mp4`, titled "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21) |
+| Q2 (title) | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | `r21/base_cameras_vlm.mp4`, titled "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21) |
+| Q2 (title) | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | `r21/icpms.mp4`, titled "Vertical cloud lab: icpms (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21) |
+| Q2 (title) | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | `r21/machining_cell.mp4`, titled "Vertical cloud lab: machining cell (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21) |
+| Q2 (title) | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | `r21/scaleup.mp4`, titled "Vertical cloud lab: scaleup (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21) |
+| Q2 (title) | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | `r21/timelapse.mp4`, titled "Vertical cloud lab: timelapse (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21) |
+| Q2 (title) | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | `r21/upkeep_clip.mp4`, titled "Vertical cloud lab: upkeep clip (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21) |
 
 ## Round 21's merged-scene renders, queue Q1 (2026-12-06)
 
