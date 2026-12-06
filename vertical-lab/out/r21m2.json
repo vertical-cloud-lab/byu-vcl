@@ -92,6 +92,35 @@
     "revision": "6317951"
    },
    "youtube": "Dy4gnbROkX8"
+  },
+  "vlm_workflow.mp4": {
+   "job": "workflow",
+   "file": "vertical-lab/out/r21/vlm_workflow.mp4",
+   "sha256": "b0c1bb0b383a7b0397d64bc53301e77216b8e64c338d6d59e39a7bc133b98ea2",
+   "bytes": 21786500,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1621,
+   "seconds": 108.07,
+   "rendered": "2026-12-06T09:16:49Z",
+   "audit": {
+    "file": "out/collisions/vlm_workflow.json",
+    "fps": 15,
+    "frames_checked": 1418,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/vlm_workflow.mp4",
+    "revision": "36e032b"
+   },
+   "youtube": "uIw0oG9Yg4w"
   }
  }
 }

@@ -886,6 +886,25 @@
     ]
    }
   ],
+  "../r21/vlm_workflow.mp4": [
+   {
+    "id": "uIw0oG9Yg4w",
+    "sha256": "b0c1bb0b383a7b0397d64bc53301e77216b8e64c338d6d59e39a7bc133b98ea2",
+    "bytes": 21786500,
+    "commit": "9e054f2",
+    "uploaded": "2026-12-06T09:17:11Z",
+    "title": "Vertical cloud lab: atomized powder dosed for the CubXL's powder test (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 108,
+    "file": "out/r21/vlm_workflow.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_workflow.mp4)",
+    "replaces": [
+     "255o9IVEOEs"
+    ]
+   }
+  ],
   "../r21v4/machining_route.mp4": [
    {
     "id": "VskChD1ObQU",
@@ -2181,7 +2200,8 @@
     "commit": "27b4998",
     "uploaded": "2026-11-04T06:32:21Z",
     "title": "Vertical cloud lab: dose a powder, then add liquid in the CubXL (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "uIw0oG9Yg4w"
    }
   ],
   "warehouse.mp4": [
