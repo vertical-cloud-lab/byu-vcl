@@ -27,13 +27,15 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 TITLE = "Vertical lab, round 21 (V4): the changes, checked"
 
-# (file under out/r21v4/, card title, card lines): the order of the plan's checklist (stalest clip first)
+# (file under out/r21v4/, card title, card lines): the order of the plan's checklist (stalest clip first). The
+# machining cell's route (mcell_route.py) is a whole clip, not a check, so it is uploaded on its own
 PARTS = [
     ("alloy_charge.mp4", "Chapter 1, the charge",
      ["The multi-doser on powder-doser's current chain carousel,", "and a funnel per powder for the charge cups."]),
     ("vlm_workflow.mp4", "The 9:22 clip", ["The carousel's printed parts in the neutral, not PETG teal."]),
-    ("alloy_workflow.mp4", "Chapter 5, cut and test", ["Bars printed at 45 degrees, cut off their plate on the wire EDM",
-                                                        "(PR 328's set-up)."]),
+    ("alloy_workflow_45.mp4", "Chapter 5, cut and test",
+     ["Four bars printed at 45 degrees (PR 328), cut off their plate", "in one pass of the wire EDM, then lifted along",
+      "their own axis onto a stand."]),
     ("waste_clip.mp4", "The waste clip, at the powder point",
      ["Our fittings in the neutral (dark grey and black);", "blue stays for Al, orange for Cu."]),
     ("alloy_atomize.mp4", "Chapter 2, the atomizer",
@@ -41,8 +43,8 @@ PARTS = [
     ("alloy_prep.mp4", "Chapter 6, sample prep",
      ["The MiR250 stops 20 mm further east at the press:", "its skirt clears the dock target's foot plate."]),
     ("alloy_powder.mp4", "Chapter 4, the XRF",
-     ["Back to park the way it came: the arm stays 63.8 mm", "from the bay cameras (it passed 22.9 mm from one)."]),
-    ("machining_cell.mp4", "The machining cell", ["The MiR250 drives the cell's route to its dock and back."]),
+     ["Back to park the way it came: the arm now stays", "at least 63.8 mm from the bay cameras (it passed",
+      "22.9 mm from one)."]),
 ]
 
 

@@ -59,6 +59,20 @@
    "seconds": 14.8,
    "code_commit": "15fe930",
    "kept": "2026-12-05T23:50:31Z"
+  },
+  "alloy_workflow_45.mp4": {
+   "path": "r21/v4/alloy_workflow_45.mp4",
+   "sha256": "c9115224ef323650cae815717abe59e75966515bc10ac9b7344ceb7cee028c7f",
+   "bytes": 4213519,
+   "frames": 504,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 33.6,
+   "code_commit": "97ad2b8",
+   "kept": "2026-12-06T00:33:32Z"
   }
  }
 }
