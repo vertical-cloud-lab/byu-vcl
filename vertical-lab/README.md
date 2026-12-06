@@ -220,9 +220,9 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
 - **The GIFs and stills are made from these renders instead,** as rounds 16 to 19 made theirs. `GIFS_DIR=r21 python3
   r16_gifs.py <clip> ...` writes `out/<clip>.gif` (stepped down until it is about 5 MB) and `out/<clip>_still.png`
   (the frame the clip's JSON marks) from `out/r21/<clip>.mp4`. That covers the 10 clips that have them; the route has
-  neither. Made: chapter 4, chapter 7, the waste clip, the safety walk and floor cleaning. Being made as this is
-  written: chapter 1, chapter 2, chapter 3, chapter 5 and chapter 6. The waste clip's GIF is 4.8 MB, down from the
-  28.9 MB committed in round 18.
+  neither. Made: chapter 1, chapter 4, chapter 5, chapter 6, chapter 7, the waste clip, the safety walk and floor
+  cleaning. Being made as this is written: chapter 2 and chapter 3. The waste clip's GIF is 4.8 MB, down from the 28.9
+  MB committed in round 18.
 - **`out/youtube.json` is written in `youtube_upload.save_record`'s sorted order.** So this run's first commit
   (`38c0917`) reorders the merge's entries. The only content change is this run's uploads. The Q2 run writes the same
   order, so the two should conflict only where both add entries side by side.
@@ -230,9 +230,8 @@ Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pan
 ### Not done (round 21, Q1)
 
 - **Q2's 21 jobs**, by design: [#538](https://github.com/vertical-cloud-lab/byu-vcl/issues/538) renders them.
-- **The GIFs and stills of chapter 1, chapter 2, chapter 3, chapter 5 and chapter 6.** Make them on a runner that has
-  the files: `R21_RUN=m1 python3 r21_keep.py fetch && GIFS_DIR=r21 python3 r16_gifs.py alloy_charge alloy_atomize
-  alloy_print alloy_workflow alloy_prep`.
+- **The GIFs and stills of chapter 2 and chapter 3.** Make them on a runner that has the files: `R21_RUN=m1 python3
+  r21_keep.py fetch && GIFS_DIR=r21 python3 r16_gifs.py alloy_atomize alloy_print`.
 - **The superseded uploads are still up.** The upload-only token can't delete them; `out/youtube.json` marks each one.
 - **The whole-queue `R21_RUN=m1 python3 r21_keep.py hf Q1`** was not run again at the end. Each file went up as it
   finished (`hf <job>`), so it would only commit the same 11 files again. `youtube Q1`, run at the end, found all 11
