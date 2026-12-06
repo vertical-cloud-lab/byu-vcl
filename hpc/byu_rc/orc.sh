@@ -92,9 +92,11 @@ setup_smoke() {
     else
         mamba create -y -q -n "$GPU_ENV" python=3.12
         conda activate "$GPU_ENV"
-        # A CUDA 12 build by default, for drivers older than CUDA 13 wants; TORCH_INDEX picks another.
+        # A CUDA 12 build by default, for drivers older than CUDA 13 wants (the L40S nodes' 580 driver takes either);
+        # TORCH_INDEX picks another. numpy too: torch warns "Failed to initialize NumPy" without it.
         PIP_TIMEOUT=600 PIP_RETRIES=2 python -m pip install -q \
             --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu126}" torch
+        PIP_TIMEOUT=600 PIP_RETRIES=2 python -m pip install -q numpy
         python -c 'import torch; print("torch", torch.__version__, "built for CUDA", torch.version.cuda)'
         conda deactivate
     fi
@@ -160,8 +162,11 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
 }
 
 # ------------------------------------------------------------------------------------------------- smoke
+# No QOS by default: ORC puts the CPU array on normal (partition m8) and the GPU job on the L40S partition, m13l.
+# The test QOS can't take this: it allows 1 running and 3 submitted jobs per user and refuses the rest outright
+# (DenyOnLimit), so the 4-task array is refused, and m13l admits only the gpu, gstandby and standby QOSes.
 smoke() {
-    local stamp dir cpu gpu q="${QOS_SMOKE-test}"
+    local stamp dir cpu gpu q="${QOS_SMOKE-}"
     stamp="$(date -u +%Y%m%dT%H%M%SZ)"
     dir="$WORK/smoke/$stamp"
     mkdir -p "$dir" "$WORK/logs"
@@ -173,8 +178,19 @@ smoke() {
         --export="ALL,SMOKE_DIR=$dir,GPU_ENV=$GPU_ENV,BLENDER=$BLENDER,ORC_HERE=$HERE" "$HERE/smoke_gpu.sbatch")"
     echo "$cpu $gpu" > "$dir/jobs.txt"
     echo "$stamp" > "$dir/stamp.txt"
-    echo "smoke $stamp: CPU array job $cpu (4 tasks), GPU job $gpu ($GPUS, QOS ${q:-default})"
+    echo "smoke $stamp: CPU array job $cpu (4 tasks), GPU job $gpu ($GPUS, QOS ${q:-left to ORC})"
     echo "next: bash orc.sh status smoke; when both are done, fetch smoke from the runner"
+}
+
+# DIR -> DIR/sacct.txt: Slurm's accounting of the smoke jobs (partition, QOS, node, state, times as epoch seconds),
+# from which the summary takes each job's queue wait
+smoke_sacct() {
+    local ids
+    [ -f "$1/jobs.txt" ] || return 0
+    ids="$(tr -s ' \n' ',' < "$1/jobs.txt" | sed 's/,$//')"
+    SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
+        --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList > "$1/sacct.txt" \
+        2>/dev/null || rm -f "$1/sacct.txt"
 }
 
 # ------------------------------------------------------------------------------------------------- twin
@@ -239,7 +255,7 @@ twin_dir() {  # PLAN (relative to vertical-lab/, or the file name) -> its direct
 submit_lpbf() {  # the scenes, in PR 488's two lanes unless named
     export LPBF_WORK="${LPBF_WORK:-$WORK/lpbf_work}"
     [ -d "$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box" ] || die "no lpbf-videos/unreal yet: bash orc.sh setup lpbf REF URL"
-    TIME="${TIME:-04:00:00}" QOS="${QOS-normal}"
+    TIME="${TIME:-04:00:00}" QOS="${QOS-}"   # none: m13l admits only gpu, gstandby and standby; ORC picks gpu
     mkdir -p "$WORK/logs"
     cd "$WORK"
     sbatch --job-name=lpbf-render --time="$TIME" --gpus="$GPUS" ${QOS:+--qos="$QOS"} ${EXCLUDE:+--exclude="$EXCLUDE"} \
@@ -256,7 +272,10 @@ status() {
     echo "orcquota:"
     orcquota 2>&1 | scrub || true
     case "$WHAT" in
-    smoke) python3 "$HERE/twin_orc.py" smoke-summary "$WORK/smoke/latest" | scrub ;;
+    smoke)
+        smoke_sacct "$WORK/smoke/latest"
+        python3 "$HERE/twin_orc.py" smoke-summary "$WORK/smoke/latest" | scrub
+        ;;
     twin) python3 "$HERE/twin_orc.py" status "$(twin_dir "$3")" | scrub ;;
     esac
 }
@@ -270,6 +289,7 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     case "$WHAT" in
     smoke)
         [ -e "$WORK/smoke/latest" ] || die "no smoke test yet"
+        smoke_sacct "$WORK/smoke/latest"
         mkdir -p "$tmp/smoke/logs"
         cp -rL "$WORK/smoke/latest/." "$tmp/smoke/"
         for ids in $(cat "$WORK/smoke/latest/jobs.txt"); do
@@ -289,15 +309,21 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     echo "${out#"$HOME"/}"
 }
 
+# pack's answer, the tarball's path, out of what ORC's login shell prints around it. The shell prints a banner
+# whose color codes run into the next line, so `tail -n1` alone gave scp "\033[0m\033[0mvcl_hpc/fetch/...".
+packed_path() {
+    sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -oE '[A-Za-z0-9._/~-]*fetch/[A-Za-z0-9._-]+\.tar\.gz' || true; } | tail -n1
+}
+
 fetch() {  # on the runner
     local top remote tmp name plan="$3"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     top="$(git -C "$HERE" rev-parse --show-toplevel)"
     case "$WHAT" in
-    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | tail -n1)" ;;
+    smoke) remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack smoke\"" | packed_path)" ;;
     twin)
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
-        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | tail -n1)"
+        remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/hpc/byu_rc/orc.sh pack twin $plan\"" | packed_path)"
         ;;
     *) die "usage: orc.sh fetch smoke | twin PLAN" ;;
     esac

@@ -63,8 +63,9 @@ The upstream files are its `main`'s `.github/workflows/claude.yml` (job `claude-
   instead of naming the handle.
 - **`claude_tag.sh`** comments name the handle in words. Only the new job uses it: the plain job keeps its inline
   parser, so its diff stays small.
-- **`orc_askpass.sh`, `orc_known_hosts`**: unchanged. The host keys were not checked against ORC from here (no
-  contact). If ORC changes them, the connect step fails on host key verification, and the file needs the new keys.
+- **`orc_askpass.sh`, `orc_known_hosts`**: unchanged. The first session (2026-12-06) logged in with
+  `StrictHostKeyChecking yes` against this file, so upstream's keys still match ORC's. If ORC changes them, the
+  connect step fails on host key verification, and the file needs the new keys.
 - **`CLAUDE.md`**: the section, rewritten for this repo, plus the two secrets in the inventory.
 - **`byu_rc/`**: upstream's shape (`orc.sh` with settings from the environment, `submit` that resubmits what isn't
   queued, the A100 `EXCLUDE`, the queue and array limits) for this repo's workloads, plus a runner-side `fetch` and
@@ -81,10 +82,11 @@ The upstream files are its `main`'s `.github/workflows/claude.yml` (job `claude-
    `hpc/ci/claude.yml`, which differed from `main`'s only by the ORC job and the plain job's exclusion).
 3. **Merge this PR.** The job's connect step runs `.github/scripts/` from `main`, so merge before the first session.
 4. **Ping** the ORC handle with "run the smoke test" on any issue (this one will do), approve the run, and reply
-   with the code when it asks. The first session clones this repo on ORC and runs `orc.sh setup smoke` (PyTorch
-   and Blender downloads, minutes), then `orc.sh smoke`, waits for both halves (test QOS), fetches the results into
-   `hpc/byu_rc/results/smoke/` and commits them. The Vulkan line of that result decides whether the Unreal render
-   (section 3 of `byu_rc/README.md`) is worth setting up.
+   with the code when it asks. **Done 2026-12-06** on issue 519: the session cloned this repo on ORC, ran
+   `orc.sh setup smoke` (about 10 minutes) and `orc.sh smoke`, and fetched and committed the results
+   ([`byu_rc/results/smoke/20261206T033849Z/`](byu_rc/results/smoke/20261206T033849Z/summary.md)). Everything
+   passed, on an L40S, with no queue wait. The Vulkan line shows NVIDIA's ICD, so the Unreal render (section 3 of
+   `byu_rc/README.md`) is worth setting up.
 
 Nothing is needed in the tailnet policy: the job doesn't join the tailnet.
 
@@ -97,10 +99,10 @@ own `byu-rc` environment and secrets, and add the handle to the exclusions in th
 
 ## Not covered
 
-- **Running it.** Nothing here has touched ORC: no account, secret or environment was created, and the jobs,
-  `orc.sh` and the connect step have not run there. The parts testable on a runner were tested: the tag parser on
-  the ORC handle, the helper on tier 1b's plan and on tier 1's real GP check records, scrubbing, the hours
-  arithmetic, and Blender 5.2.5's headless script.
+- **The twin and the LPBF render on ORC.** The connect step, `setup smoke`, `smoke`, `status smoke` and
+  `fetch smoke` ran on 2026-12-06 and needed three fixes (the smoke test's QOS, `fetch` reading the tarball's path
+  past the login banner's color codes, and the UID in Blender's log). `setup twin`, `submit twin`, `fetch twin`,
+  `setup lpbf` and `submit lpbf` have still not run there.
 - **ORC's rules** were not looked up again (as asked). The limits and policies quoted come from matsci-opt-benchmarks'
   README, which cites ORC's documentation.
 - `.github/scripts/dispatch_claude.py`'s `BLOCKED_TAGS` doesn't list the ORC handle (that would write it out once

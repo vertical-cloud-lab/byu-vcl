@@ -32,15 +32,21 @@ cites from ORC's documentation. They were not looked up again for this port.
 Home has 2 TiB and 2 million files and is backed up. `~/nobackup/autodelete` deletes files unused for 12 weeks, and
 programs should not be installed there. Check use with `orcquota` (`orc.sh status` runs it).
 
-## Before the first session
+## Setting up
 
-The session can do this itself over the connection:
+The session does this itself over the connection. The first one did, on 2026-12-06:
 
 ```bash
 git clone -q --filter=blob:none https://github.com/vertical-cloud-lab/byu-vcl.git ~/byu-vcl
-git -C ~/byu-vcl checkout claude/issue-519-20261205-2230    # until this is merged; then main
-bash ~/byu-vcl/hpc/byu_rc/orc.sh setup smoke                # PyTorch (CUDA 12.6 build) and Blender 5.2.5, minutes
+git -C ~/byu-vcl fetch -q origin <branch> && git -C ~/byu-vcl checkout -q -B <branch> FETCH_HEAD   # to run a branch
+bash ~/byu-vcl/hpc/byu_rc/orc.sh setup smoke                # PyTorch (CUDA 12.6 build), numpy, Blender 5.2.5
 ```
+
+`setup smoke` took about 10 minutes on the login node, nearly all of it the PyTorch download and install on the
+NFS home. It is safe to repeat: it skips an environment or a Blender that is already there. Run it detached
+(`setsid nohup bash -lc '...' > ~/vcl_hpc/logs/setup-smoke.log 2>&1 < /dev/null &`) so a dropped connection can't
+leave a half-made environment, which the next `setup` would then skip. When polling for it, `pgrep -f "orc.sh setup"`
+matches the polling shell's own command line; use `pgrep -f "orc[.]sh setup"`.
 
 Downloads and builds happen on the login node: compute nodes have no internet, and GPU nodes shouldn't be used for
 builds. A login-node process may use an hour of CPU time, which these stay well inside.
@@ -48,7 +54,7 @@ builds. A login-node process may use an hour of CPU time, which these stay well 
 ## 1. Smoke test
 
 ```bash
-bash ~/byu-vcl/hpc/byu_rc/orc.sh smoke           # submits both halves, on the test QOS
+bash ~/byu-vcl/hpc/byu_rc/orc.sh smoke           # submits both halves; ORC picks the QOS and the partition
 bash ~/byu-vcl/hpc/byu_rc/orc.sh status smoke    # queue, GPU types, node features, quota, and the results so far
 ```
 
@@ -60,7 +66,8 @@ then, on the runner, `bash hpc/byu_rc/orc.sh fetch smoke`, which writes `hpc/byu
 - **GPU half**, on one GPU (`GPUS`, default `l40s:1`):
   1. `nvidia-smi`: the card, its memory and the driver.
   2. [`torch_check.py`](torch_check.py): a float64 matrix product on the GPU against the CPU's, and float32
-     throughput. The environment's torch is the CUDA 12.6 build so that it runs on drivers older than CUDA 13 wants;
+     throughput. The environment's torch is the CUDA 12.6 build so that it runs on drivers older than CUDA 13 wants
+(the L40S nodes' driver, 580.196.07, supports CUDA 13.0, so either works);
      `TORCH_INDEX=https://download.pytorch.org/whl/cu130 bash orc.sh setup smoke` (after
      `conda env remove -n vcl-gpu`) picks another.
   3. [`blender_smoke.py`](blender_smoke.py): headless Blender 5.2.5 LTS (the official build, checked against
@@ -71,7 +78,26 @@ then, on the runner, `bash hpc/byu_rc/orc.sh fetch smoke`, which writes `hpc/byu
      can pass on a node where Unreal (which renders through Vulkan) or Blender's EEVEE (EGL with no display) can't
      start. This is the step that says whether section 3 is possible.
 
-The test QOS allows an hour and 5 jobs at a time. If it refuses GPU jobs, run `QOS_SMOKE= bash orc.sh smoke`.
+**No QOS is set by default.** ORC then puts the CPU array on `normal` (partition `m8`) and the GPU job on the L40S
+partition, `m13l`. The `test` QOS can't take the smoke test: it allows 1 running and 3 submitted jobs per user and
+refuses anything more at submission (`DenyOnLimit`), so the 4-task array is refused (`QOSMaxSubmitJobPerUserLimit`),
+and `m13l` admits only the `gpu`, `gstandby` and `standby` QOSes ("Requested node configuration is not available").
+`QOS_SMOKE=<qos>` sets one for both halves. `sbatch --test-only <the same options>` checks a submission without
+making a job.
+
+**The first run, 2026-12-06** ([`results/smoke/20261206T033849Z/summary.md`](results/smoke/20261206T033849Z/summary.md)):
+everything passed, and both halves started the second they were submitted, on a Saturday evening.
+
+| | Partition, QOS | Node | Result |
+|---|---|---|---|
+| CPU array, 4 tasks | `m8`, `normal` | m8-17-1, m8-17-10 | Xeon E5-2670 v3 (Haswell); 7 to 9 s a task |
+| GPU job | `m13l`, `gpu` | m13l-1-1 | NVIDIA L40S (46 GB), driver 580.196.07; 48 s in all |
+| PyTorch | | | 2.14.1+cu126, capability 8.9; float64 product within 4e-15 of the CPU's; 43 TFLOP/s float32 |
+| Blender | | | 5.2.5 LTS, Cycles on OptiX, 640×360 at 64 samples in 3.2 s |
+| Vulkan, EGL | | | NVIDIA's ICD installed, `vulkaninfo` lists the L40S (and llvmpipe), NVIDIA EGL present |
+
+`fetch` adds Slurm's accounting (`sacct.txt`) to the results, and the summary's jobs table takes partition, QOS,
+node, queue wait and run time from it. Blender's log warns about PulseAudio and HIP; both are harmless.
 
 ## 2. The twin's round 6 plans
 
@@ -124,6 +150,11 @@ rows are round 6b's. Any other difference stops the task with no row made, its `
 run differed, and `status` shows the verdict per job. To keep a whole plan on one CPU family, pass
 `CONSTRAINT=<feature>`. `orc.sh status` lists the node features.
 
+ORC's CPU partitions, from `sinfo` on 2026-12-06: `m8` (64 nodes of 24-core Haswell Xeons, where the
+smoke test's array landed with no constraint), `m9` (256 nodes, 28-core Broadwell), `m12` (136 nodes, 128-core
+AMD Zen 3, feature `zen3`) and `m14` (2 nodes, 128-core Intel with AVX-512). `CONSTRAINT=zen3` is the nearest
+family to the AMD reference; whether the GP check passes there is untested.
+
 **Size and time.** A task is one runner's work: `CPUS=4` workers (each run single-threaded under the pin), `MEM=16G`,
 as on a 4-vCPU runner. The plans' jobs were packed for 5.2-hour waves on runners. ORC's tasks get
 `TIME=24:00:00` and `--hours 23` (the limit less an hour for the GP check and the last day's save), so most jobs
@@ -157,9 +188,10 @@ build, render and encode, scene after scene, in PR 488's two lanes) on one GPU, 
 the other box scripts already work without root: they skip `apt` and the `ue4` user, and render with
 `-RenderOffscreen`, so no display is needed. **Not run yet.** It needs, in order:
 
-1. **The smoke test's Vulkan line to show NVIDIA's ICD** on an L40S node. Unreal renders through Vulkan. If the
-   driver is installed without its graphics libraries, Unreal can't render there, and this route stops (ask ORC
-   whether a node type has them).
+1. **The smoke test's Vulkan line to show NVIDIA's ICD** on an L40S node. Unreal renders through Vulkan. **Met on
+   2026-12-06:** `nvidia_icd.x86_64.json` is installed on m13l-1-1, `vulkaninfo` lists the L40S, and NVIDIA's EGL
+   library is there. Whether Unreal's `-RenderOffscreen` actually starts is still to be tried. One of the four L40S
+   nodes, m13l-2-2, also has an `xorg` feature (`CONSTRAINT=xorg`), if a display server turns out to be needed.
 2. **A graphics-capable card:** `GPUS=l40s:1` (48 GB, with RT cores, general access). The A100, H100, H200 and B200
    are compute cards without RT cores.
 3. **The engine**, Unreal Engine 5.8.4 for Linux: a 37 GiB zip, 72 GB and about 300,000 files unpacked. Epic's
@@ -184,7 +216,7 @@ Environment variables for `orc.sh`, e.g. `QOS=standby TIME=04:00:00 bash orc.sh 
 
 | Variable | smoke | twin | lpbf | What |
 |---|---|---|---|---|
-| `QOS` / `QOS_SMOKE` | `test` | `normal` | `normal` | `standby` is preemptable; empty leaves it to the account's default |
+| `QOS` / `QOS_SMOKE` | none | `normal` | none | `standby` is preemptable; empty leaves it to ORC, which gave the smoke test `normal` on `m8` and `gpu` on `m13l` (`m13l` admits only `gpu`, `gstandby`, `standby`) |
 | `TIME` | 10 / 30 min | `24:00:00` | `04:00:00` | `--time` (required on ORC) |
 | `HOURS` | | `TIME` less 1 h | | `bench6 ids --hours` |
 | `CPUS`, `MEM` | 1, 1G / 4, 16G | `4`, `16G` | 16, 64G | per task (`--mem` is required on ORC) |

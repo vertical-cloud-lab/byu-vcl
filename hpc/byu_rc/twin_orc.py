@@ -11,8 +11,9 @@ node's own python3), so the plan, status and pack steps need no environment.
                                                # and math probe groups differ and every run matches (the rule in
                                                # twin-slices.yml, with round 6b's and 6c's runs counted too)
     python3 twin_orc.py status DIR             # per job: runs, rows, checkpoints, the last GP check's verdict
-    python3 twin_orc.py scrub DIR              # home paths and the username out of every text file under DIR;
-                                               # rows and event logs are only checked, and any mention stops it
+    python3 twin_orc.py scrub DIR              # home paths, the username and /run/user/<uid> out of every text
+                                               # file under DIR; rows and event logs are only checked, and any
+                                               # mention stops it
     python3 twin_orc.py orc-status STATUS_MD PLAN  # the fold's status.md, told how to carry on from ORC
     python3 twin_orc.py smoke-summary DIR      # the smoke test's results as a Markdown table
 
@@ -29,6 +30,7 @@ import lzma
 import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -197,6 +199,7 @@ def cmd_scrub(d: Path) -> int:
             new = new.replace(h, "~")
         if word:
             new = word.sub("<user>", new)
+        new = re.sub(r"/run/user/\d+", "/run/user/<uid>", new)   # e.g. Blender's "Failed to create secure directory"
         if new != text:
             p.write_text(new, encoding="utf-8")
             changed += 1
@@ -229,6 +232,28 @@ def cmd_smoke_summary(d: Path):
         print("no smoke test yet")
         return
     print(f"## Smoke test {d.resolve().name}\n")
+    s = d / "sacct.txt"                     # orc.sh's smoke_sacct: JobID|JobName|Partition|QOS|State|ExitCode|
+    if s.exists():                          # Submit|Start|End|Elapsed|NodeList, times as epoch seconds
+        def utc(x: str) -> str:
+            return (datetime.fromtimestamp(int(x), timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+                    if x.isdigit() else x or "?")
+
+        def wait(sub: str, start: str) -> str:
+            if not (sub.isdigit() and start.isdigit()):
+                return "not started"
+            m, sec = divmod(max(0, int(start) - int(sub)), 60)
+            return f"{m} min {sec} s" if m else f"{sec} s"
+
+        jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") == 10]
+        if jobs:
+            print("**Jobs** (Slurm accounting as last read, by `orc.sh pack` or `status`; times UTC):\n")
+            print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
+            print("|---|---|---|---|---|---|---|---|---|")
+            for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes in jobs:
+                st = state if code in ("", "0:0") else f"{state} ({code})"
+                print(f"| {job} | {name} | {part} | {qos} | {nodes} | {st} | {utc(sub)} | {wait(sub, start)} | "
+                      f"{elapsed} |")
+            print()
     cpu = sorted(d.glob("cpu_task_*.json"))
     print(f"**CPU array:** {len(cpu)} of 4 tasks reported.\n")
     if cpu:

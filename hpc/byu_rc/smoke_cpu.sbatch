@@ -27,6 +27,7 @@ for i in range(5_000_000):      # the same work in every task, so the seconds co
 rec = dict(task=int(os.environ["SLURM_ARRAY_TASK_ID"]), job=os.environ.get("SLURM_ARRAY_JOB_ID"),
            node=socket.gethostname().split(".")[0], cpu=cpu, cpus=len(os.sched_getaffinity(0)),
            slurm_cpus=os.environ.get("SLURM_CPUS_ON_NODE"), partition=os.environ.get("SLURM_JOB_PARTITION"),
+           qos=os.environ.get("SLURM_JOB_QOS"),
            python=platform.python_version(), checksum=s, seconds=round(time.time() - t, 2))
 open(sys.argv[1], "w").write(json.dumps(rec, indent=1) + "\n")
 print(json.dumps(rec))
