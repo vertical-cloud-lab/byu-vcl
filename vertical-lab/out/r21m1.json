@@ -6,6 +6,35 @@
  "private": true,
  "note": "Round 21's merged-scene renders, queue M1 (render_r21.py Q1): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
  "files": {
+  "alloy_workflow.mp4": {
+   "job": "ch5",
+   "file": "vertical-lab/out/r21/alloy_workflow.mp4",
+   "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+   "bytes": 62494485,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 6322,
+   "seconds": 421.47,
+   "rendered": "2026-12-06T09:17:15Z",
+   "audit": {
+    "file": "out/collisions/alloy_workflow.json",
+    "fps": 15,
+    "frames_checked": 5734,
+    "arm_frames": 2,
+    "moving_part_frames": 3
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_workflow.mp4",
+    "revision": "581d886"
+   },
+   "youtube": "dE0QzV0Ajc8"
+  },
   "safety_batch.mp4": {
    "job": "safety_batch",
    "file": "vertical-lab/out/r21/safety_batch.mp4",

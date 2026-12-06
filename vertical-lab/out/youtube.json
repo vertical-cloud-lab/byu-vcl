@@ -121,6 +121,25 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/alloy_workflow.mp4": [
+   {
+    "id": "dE0QzV0Ajc8",
+    "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+    "bytes": 62494485,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T09:17:59Z",
+    "title": "Vertical cloud lab, alloy route 4/4: depowder, wire EDM, rinse, tensile test (3-D animation)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 421,
+    "file": "out/r21/alloy_workflow.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_workflow.mp4)",
+    "replaces": [
+     "vl7qz8VY3ig"
+    ]
+   }
+  ],
   "../r21/dag/route_dag_ch1.mp4": [
    {
     "id": "7OnsMz56Aks",
@@ -1038,7 +1057,8 @@
     "commit": "850ed61",
     "uploaded": "2026-11-04T09:18:07Z",
     "title": "Vertical cloud lab, alloy route 4/4: depowder, wire EDM, rinse, tensile test (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "dE0QzV0Ajc8"
    }
   ],
   "atom_reel.mp4": [
