@@ -1089,7 +1089,10 @@ def movie():
             L.note(0, "Arm", "punch: rest to die")
         gp = vp.punch_grasp_rest()
         gd = vp.punch_grasp_die()
-        dp = aim(gp, [(150, 0), (0, 0), (0, AP.REST_POCKET + 20)], radial(gp))
+        # round 21 (V4): lifted 80 mm clear of its rest, not 20, before the move to the die: the fingers on the flange
+        # were level with the bore wand's handle on its rest 70 mm away, and the move's first frame took the right
+        # fingertip 3 mm into it (the first Cu cup, frame 3820)
+        dp = aim(gp, [(150, 0), (0, 0), (0, AP.REST_POCKET + 80)], radial(gp))
         dd = aim(gd, [(0, 32), (0, 2), (0, 0), (160, 0)], radial(gd))
         sc.step(st, cap, 1.3 * f, both(pre(lvl(gp - dp * 150, dp), lvl(gp, dp), AP.OPEN_FLANGE),
                                        rb.grip_to(AP.OPEN_FLANGE)), hold=H(0.05))
@@ -1097,7 +1100,7 @@ def movie():
         sc.step(st, cap, 0.4 * f, rb.grip_to(AP.GRIP_FLANGE), hold=H(0.05))
         rb.grasp("vp_punch")
         vp.punch_at = "held"
-        sc.step(st, cap, 0.6 * f, rb.line_to(lvl(gp + (0, 0, AP.REST_POCKET + 20), dp)), hold=H(0.05))
+        sc.step(st, cap, 0.6 * f, rb.line_to(lvl(gp + (0, 0, AP.REST_POCKET + 80), dp)), hold=H(0.05))
         sc.step(st, cap, 1.1 * f, pre(lvl(gd + (0, 0, 32), dd), lvl(gd + (0, 0, 2), dd)), hold=H(0.05))
         sc.step(st, cap, 0.8 * f, rb.line_to(lvl(gd + (0, 0, 2), dd)), hold=H(0.05))
         sc.step(st, cap, 0.3 * f, rb.line_to(lvl(gd, dd)), hold=H(0.05))

@@ -134,8 +134,8 @@ V4 = {
     "workflow": f"{_PP}; {_B}: the 9:22 clip doses on v12, the vial gripped 4 mm higher and seen through v12's -y "
                 "port (1,418 audited, was 1,425)",
     "ch1": f"{_PP}; {_B}: the cups are dosed on v12 through one funnel per powder, swapped from a stand by the arm, "
-           "137 frames longer (3,572 audited, was 3,435); the crack's rims in the neutral; frame 3820 (the open right "
-           "fingertip 3 mm into the bore wand) is new and open",
+           "137 frames longer (3,572 audited, was 3,435); the crack's rims in the neutral; the punch lifted 80 mm off its "
+           "rest before the die (frame 3820's fingertip in the bore wand, new on v12, fixed)",
     "ch4": f"{_PP}; the park after the XRF retraces the approach: the arm 63.8 mm from the nearest bay camera, was "
            "22.9 (2,634 frames, was 2,625)",
     "ch5": f"{_PP}; PR #328's bars printed at 45 deg cut on the wire EDM and lifted onto a stand: 504 frames in section "

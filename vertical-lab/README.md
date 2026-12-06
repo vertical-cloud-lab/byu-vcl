@@ -153,7 +153,7 @@ Each clip checked on V4's code at its own 15 fps, without rendering, as in [part
 
 | Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 bodies, frames in collision | Bay cameras, frames in collision | Nearest a bay camera | Part 1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ch. 1, charge (`alloy_charge`) | 3,572 | 5 | 0 | 0 | 0 | 43.1 mm | 3,435; 4 arm frames; 40.2 mm |
+| Ch. 1, charge (`alloy_charge`) | 3,572 | 4 | 0 | 0 | 0 | 43.1 mm | 3,435; the same 4 arm frames; 40.2 mm |
 | The 9:22 clip (`vlm_workflow`) | 1,418 | 0 | 0 | 0 | 0 | 176.4 mm | 1,425; 90.7 mm |
 | Upkeep (`upkeep_clip`, a whole-lab job) | 1,513 | 0 | 0 | 0 | 0 | 193.1 mm | 0 committed; **109** on v12 before its re-staging |
 | The bay-camera clip (`bay_camera`, job `svc_baycam`) | 358 | 0 | 0 | 0 | 0 | 226.0 mm | 0 |
@@ -173,9 +173,11 @@ Each clip checked on V4's code at its own 15 fps, without rendering, as in [part
   world is different (the 45° plate and the stand in, the flat plate and comb gone). A step-only pass without the
   insert, compared move by move: sections 2 to 4 plan the same; section 6's four moves take 5 via poses, was 8, and
   section 7's thirteen the same 29 spread differently ([`notes/alloy_workflow.md`](notes/alloy_workflow.md)).
-- **Chapter 1's five arm frames:** four are part 1's (the right finger into unit 0, now 2157-2174, were 2069-2086;
-  the funnel swaps come before them), and one is new: 3820, the open right fingertip 3 mm into the bore wand on its
-  rest as the first Cu cup's punch move starts (open: [below](#not-done)).
+- **Chapter 1's 4 arm frames are part 1's** (the right finger into unit 0, now 2157-2174, were 2069-2086; the
+  funnel swaps come before them). A fifth, new on v12, is fixed: frame 3820, where the right fingertip, closed on
+  the punch's flange, went 3 mm into the bore wand's handle on its rest 70 mm away as the arm started to carry the
+  punch to the die. The punch is now lifted 80 mm off its rest before that move, not 20, so the fingers are above
+  the handle ([`notes/alloy_charge.md`](notes/alloy_charge.md); two tries on the move before it changed nothing).
 - The waste clip's person audit: 60.1 mm from the nearest pail, 0 of 371 frames inside a box.
 - Committed: chapters 1's, 4's, 5's and 6's and the 9:22 clip's audits replace part 1's
   (`out/collisions/<clip>{,_mir,_baycam}.json`). Chapter 2's and the waste clip's (their code only changed colour),
@@ -239,11 +241,6 @@ Every one of them, and every clip of round 19's eleven. [`render_r21.py`](render
 - **The route:** the cassette is not carried level (that needs more poses round the arm's base); the unit leaving its
   charger and the tray J end of the trip are not drawn; from the dock camera the south row's cable tray shows as a
   band at the top right.
-- **Chapter 1, frame 3820** (one frame, 3 mm): the open right fingertip touches the bore wand on its rest as the first
-  Cu cup's punch move starts. It is new this round. It isn't the gripper's opening: opening it late in the move left
-  the frame as it was (re-audited, same 3,572 frames). So it is the arm's first motion off its back-out from the pin,
-  which the planner's check lets through ([`notes/alloy_charge.md`](notes/alloy_charge.md)). Worth fixing before
-  chapter 1 is drawn.
 
 ### Running it (round 21, V4)
 
@@ -262,6 +259,8 @@ BAYCAM_STEPS=80 ARM_AUDIT=1 ARM_AUDIT_TAG=try VLAB_ONLY_TRAYS=DEM xvfb-run -a py
 # GIF and its out/clean JSON are written over the committed ones, so `git checkout --` them afterwards
 VIZ3D_ONLY='stopping in front of tray F|Tray F comes to Shuttle 1' VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 \
   VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=FM xvfb-run -a python3 alloy_prep.py
+VIZ3D_ONLY='The arm takes the weight by its body|The arm parks and the doser docks its carriage' VIZ3D_HD=1 \
+  VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_FPS=15 xvfb-run -a python3 upkeep_clip.py   # v12's weight check
 env VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=15 \
   xvfb-run -a python3 mcell_route.py                         # the route, whole -> out/r21v4/machining_route.mp4
 python3 keep_r21.py put v4 out/r21v4/*.mp4                   # -> byu-vcl/vertical-lab-renders r21/v4/, sha256 recorded
