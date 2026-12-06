@@ -140,8 +140,9 @@ V2_CHANGES = {
                     "door (round 21 V2)",
     "svc_cabling": "the ICP-MS and BN coating stations on the floor (1.2 % each; round 21 V2)",
     "workflow": "the ICP-MS and BN coating stations on the floor (0.8 %, 0.1 %; round 21 V2)",
-    "ch5": "the BN coating station beside the wire EDM, up to 45 % of a frame, and the camera's move from 3/7 to 4/7 "
-           "passes 0.2-0.4 m from its hood; the ICP-MS station (1.5 %; round 21 V2)",
+    "ch5": "the BN coating station beside the wire EDM, up to 45 % of a frame, and the camera's move into the wire EDM's "
+           "door shot (3/7) dives onto its hood (out/r21v2_ch5_flyby.png: give it a via point first); the ICP-MS "
+           "station (1.5 %; round 21 V2)",
     "ch6": "the BN coating station's hood across the frame's left third in the move from the cut to the mount (31 %; "
            "round 21 V2)",
     "ch7": "in the text-free copy only, the top of the BN coating station at the bottom edge of the Shuttle 2 view for 3 s "

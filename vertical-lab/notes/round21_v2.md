@@ -197,7 +197,7 @@ is in [`../out/r21v2_survey.json`](../out/r21v2_survey.json)):
 | Job | Frames surveyed | ICP-MS corner in view | BN station in view | Landing table in view | A/B, ICP-MS / BN | Before/after | Changes? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `setup` | 520 | 177 (8.7 %) | 181 (6.4 %) | 229 (6.3 %) | 2.2 % / 1.3 % | | yes, and its caption names the two stations |
-| `safety_batch` | 195 | 57 (4.5 %) | 46 (7.8 %) | 49 (5.2 %) | 1.3 % / 1.8 % | | yes; it also tours the moved e-stop, EPO and landing table |
+| `safety_batch` | 195 | 57 (4.5 %) | 46 (7.8 %) | 49 (5.2 %) | 1.3 % / 1.8 % | | yes; the moved EPO and landing table (both batch items) come into its frames too |
 | `svc_cabling` | 109 | 33 (7.1 %) | 33 (6.3 %) | 38 (2.5 %) | 1.2 % / 1.2 % | | yes |
 | `workflow` | 472 | 17 (6.1 %) | 19 (3.6 %) | 15 (0.9 %) | 0.8 % / 0.09 % | | yes |
 | `ch5` | 1,746 | 79 (48 %) | 505 (100 %) | 0 | 1.5 % / 45 % | | yes: the BN station is a large part of the frame (below) |
@@ -217,9 +217,9 @@ frame.
   A/B was taken at six points of the pan (`r21v2_survey.py finale`).
 - **ch1's A/B** found 8 pixels (0.001 %) at its best view of the ICP-MS corner. The before/after of all 62 frames with
   the corner in view found none, so it doesn't change.
-- **ch5's camera** passes 0.2 to 0.4 m from the BN hood's north side on the move from sub-step 3/7 to 4/7, where the
-  station stands in a frame that used to be open floor. That is worth a preview before ch5's next render: it may want
-  a camera move round the hood.
+- **ch5's camera** dives onto the BN hood on its move into the wire EDM's door shot (sub-step 3/7), where the move used
+  to cross open floor. The hood's top fills frame 407, and its side passes close by the lens. See section 4 and
+  [`../out/r21v2_ch5_flyby.png`](../out/r21v2_ch5_flyby.png).
 - **The two fixes** (section 1, "Hits found on the way"). The before/afters of `waste`, `ch6` and `ch7` were drawn
   after both, and `upkeep`'s after the racking fix. `ch1`'s was drawn before either. It found no change even so, and
   the fixes only take differences away.
@@ -277,3 +277,17 @@ Not affected:
   sizes the forklift (`notes/lab_r16.md`).
 - **Environment:** `manifold3d` wasn't in the render venv, and `setup_lab.py fit` crashed in
   `machining_cell._holed` without it. The collision audits don't use it.
+- **The superseded uploads** `plQ4Otim7XE` and `Es23IkHoa7Q` (the ICP-MS clip's first two) are still on the channel,
+  unlisted. The upload-only token can't delete them; `@claude-youtube` can.
+- **ch5's camera at the BN hood** (section 3). Previewed here: [`../out/r21v2_ch5_flyby.png`](../out/r21v2_ch5_flyby.png),
+  frames 400-419 of ch5 at 5 fps, drawn on this branch with `r21v2_abframes.py ch5 <tree> FRAMES.json`.
+  - **What happens:** the camera's move into the wire EDM's door shot (`alloy_workflow.py`, `CAM_DRIVE` to `CAM_EDM`)
+    now dives onto the BN hood. At frame 407 the hood's top fills the frame. At 408-409 the camera passes so close to
+    its side that the side shows as a grey sheet across the left of the frame.
+  - **Before V2:** that move crossed open floor.
+  - **Before ch5's next render:** the move wants a via point above the hood, as the scale-up's move between the saw
+    and the Meltio cell got (section 2), or a `CAM_EDM` that comes in from the west. Not changed here: it is a
+    whole-lab job's camera, and none of those was to be rendered.
+- **The whole-lab jobs** in section 3's table that change need their renders: `python3 render_r21.py queue <job>` for
+  each of `setup`, `safety_batch`, `svc_cabling`, `workflow`, `ch5`, `ch6`, `waste` and `finale`, and `ch7` if its
+  text-free copy is used. None of them has had a collision audit on this floor; each render runs its own.

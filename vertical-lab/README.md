@@ -160,10 +160,10 @@ identical, and only the landing table's 36 differ. They change nothing a viewer 
 | Job | Clip | What changes in its frames | Found by |
 | --- | --- | --- | --- |
 | `setup` | the set-up movie | both stations (up to 2.2 % and 1.3 % of a frame); its caption names them | survey, A/B |
-| `safety_batch` | the safety batch | both stations (1.3 %, 1.8 %); the EOS's landing table in frame | survey, A/B |
+| `safety_batch` | the safety batch | both stations (1.3 %, 1.8 %); the moved EPO and landing table, both batch items, come into its frames | survey, A/B |
 | `svc_cabling` | cabling | both stations (1.2 % each) | survey, A/B |
 | `workflow` | the VLM workflow | both stations (0.8 %, 0.1 %) | survey, A/B |
-| `ch5` | chapter 5 | the BN coating station beside the wire EDM, up to 45 % of a frame, and the ICP-MS station (1.5 %). The camera's move from 3/7 to 4/7 passes 0.2-0.4 m from the BN hood's north side: worth a preview before the next render | survey, A/B |
+| `ch5` | chapter 5 | the BN coating station beside the wire EDM, up to 45 % of a frame, and the ICP-MS station (1.5 %). The camera's move into the wire EDM's door shot (3/7) now dives onto the BN hood: its top fills frame 407 ([preview](out/r21v2_ch5_flyby.png)). That move wants a via point above the hood before the next render | survey, A/B, preview |
 | `ch6` | chapter 6 | the BN hood across the frame's left third in the move from the cut to the mount (31 %) | survey, before/after |
 | `ch7` | chapter 7 | only in the text-free copy: the top of the BN coating station at the bottom edge of the Shuttle 2 view, for 3 s. In the captioned copy it is under the caption bar | before/after |
 | `waste` | the waste clip | the EOS's landing table at its new place, behind the MiR at the top of the opening shot (up to 0.36 %) | before/after |
