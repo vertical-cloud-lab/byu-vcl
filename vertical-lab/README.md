@@ -72,6 +72,338 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, part 3: the long-form, from this round's kept files (2026-12-06)
+
+Sterling on PR #318 (2026-12-06): "Round 21, part 3: the long-form. ... Build the long-form from this round's kept files
+wherever they exist, fetched from the dataset and never cut from a YouTube copy. Say, part by part, which round and
+which file each part's frames come from. Add a floor-space chapter from PR 406's current cut, and a card with PR 410's
+verdict." Before that, merge Q1 and Q2 and fix the three small things their runs saw; after it, audit, upload, record.
+
+- **The video:** [The vertical cloud lab, start to finish (round 21)](https://www.youtube.com/watch?v=x6InOLb7cOE),
+  **public**, subscribers not notified (`videos().insert(..., notifySubscribers=False)` in `longform.py upload`):
+  1:37:40, 75 chapters, 1280 x 720 at 30 fps, narrated (97 lines, 17.5 min spoken). It supersedes round 19's
+  [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) and every earlier long-form, 15 uploads in all. Round
+  15's [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) and round 12's
+  [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) stay public: no earlier upload's privacy was changed (the
+  upload token can't change it).
+- **The file is kept** in the lab's dataset as `r21/v5/vertical_lab_longform.mp4` (`byu-vcl/vertical-lab-renders`,
+  private), sha256 `f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547`, 864.0 MB, with its path and revision in [`out/r21v5.json`](out/r21v5.json) and in
+  [`out/youtube.json`](out/youtube.json). `R21_RUN=v5 python3 r21_keep.py fetch vertical_lab_longform.mp4` fetches it
+  and checks the sha256.
+- **Every moving part is a file kept this round, fetched from the dataset:** 54 of the 58 video parts, 84.9 of the
+  89.0 min of moving picture. Each one's sha256 was checked against its run's manifest when it was fetched, and again
+  by `longform.py provenance` when the cut was built.
+- **The other four have no round 21 version.** They are:
+  - PR #406's cut;
+  - round 19's 2-D night pass (`floor_pass.mp4`);
+  - the real VLM footage;
+  - powder-doser's own CAD render of its doser.
+
+  The 28 stills are committed figures and the 24 title cards are drawn by `longform.py`. Part by part, below.
+- **The floor-space chapter (22)** is PR #406's current cut: the text-free cut its own table lists as current,
+  [q-FbOyCOH5g](https://www.youtube.com/watch?v=q-FbOyCOH5g) (2:09.6, the same picture as its narrated
+  [s4WpdMcxdis](https://www.youtube.com/watch?v=s4WpdMcxdis)).
+  - **The file:** read out of git at PR #406's head `6246a38`
+    (`vertical-lab/out/floorspace/floorspace_textfree_silent.mp4`), its sha256 checked against q-FbOyCOH5g's record.
+  - **The narration:** PR #406's own ten lines, read from its committed FLACs (each sha256 checked) at its own times.
+  - **The caption band** carries the numbers that the text-free cut leaves to the voice.
+  - **The verdict card:** PR #410's verdict follows, from [`notes/vertical_lab_worth_it.md` at
+    `f930ec5`](https://github.com/vertical-cloud-lab/byu-vcl/blob/f930ec5/vertical-lab/notes/vertical_lab_worth_it.md)
+    ([`out/longform_verdict.png`](out/longform_verdict.png), 34 s, three lines of narration). It says, for the lab the
+    twin simulates, no: transport doesn't bind; floor is the one real gain (27 % less); with outside users the VLM is
+    worse; and a VLM is good as a store for passive items.
+- **Every safety topic of the batch is named in a caption:** 18 of 18
+  ([`out/longform_safety_topics.json`](out/longform_safety_topics.json), `longform.py safety-check`). The first check
+  found #471 (hydrogen detection) and #473 (hand-wash sinks) named nowhere. The top view's caption now names #471's
+  heads and horn/strobes, and the safety walk's door stop names #473's sink.
+
+![One frame from each chapter of round 21's long-form](out/longform_sheet.png)
+
+### The three fixes (round 21, part 3)
+
+- **The safety walk's move to the fume hood** (Q1 saw it fly at bench height past the black cabinets, frames about
+  1,165 to 1,210). In [`point_of_use_batch.py`](point_of_use_batch.py), the move from the DustTrak stop to "Behind the
+  fume hood" now bends through a via point: a quadratic Bézier on both the eye and the target, through an eye 7.5 m up
+  and a target over the hood. The stop is 1 s longer (6.5 s).
+  - **Checked:** two check renders and then the full render (frames 1,160 to 1,300) show it rising over the cabinets
+    and coming down onto the hood.
+  - **Re-rendered:** `safety_batch` (1,691 frames, 112.7 s), the only clip the fix touches.
+  - **Audited:** 0 of 962 moving frames inline, 0 MiR250 frames, 0 bay-camera frames.
+  - **Kept and uploaded:** in the dataset as `r21/v5/safety_batch.mp4`, and on YouTube unlisted as
+    [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk), superseding Q1's
+    [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8).
+- **`atom_container`'s 23 MiR250 frames are the designed strip.** Arm 1 drops the used brush head's shaft into the
+  stripper bar's slot across the waste can on MiR250 1, and pulls it back, so the head falls into the can.
+  - **The allowance:** [`audit_mir.py`](audit_mir.py) has a named allowance, "atom_container's stripper", in place of
+    a general one. It covers that clip, that step (4/6), that unit and those two pairs only (the bar and the can
+    against the head). It applies only once the arm has let go of the head, and only while the contact is 1.5 mm deep
+    or less.
+  - **Re-run:** 0 of 722 frames; 23 allowed (the bar at most 1.5 mm deep, the can 0.3 mm), listed with their depths
+    in [`out/collisions/atom_container_r21v5_mir.json`](out/collisions/atom_container_r21v5_mir.json).
+- **`ur_arm._fetch` writes to a per-process temporary name**, `<name>.<pid>.part`, renamed into place and removed if
+  the download fails. `people.py` and `carousel.py` had the same shared `.part` and do the same now. No frame changes,
+  so nothing was re-rendered.
+
+### The audits (round 21, part 3)
+
+- **The clips' own audits** ([`out/collisions/round21_table.png`](out/collisions/round21_table.png), the checks
+  chapter's table, `longform.py audit`): 47 clips, 68,700 frames checked.
+  - **Audited this round:** 46 clips, every one except the time-lapse.
+  - **Arm frames in contact:** 82 in three clips. Chapter 2's 76 are the checker artifact of rounds 15 to 18 (the held
+    cup's cutaway half against its own whole copy). Chapter 1 has 4 (a fingertip 12 mm into the left base camera's
+    case) and chapter 5 has 2, all as in Q1.
+  - **MiR250 bodies:** 0, with `atom_container`'s 23 allowed.
+- **The cut's own audit** ([`longform_cut_audit.py`](longform_cut_audit.py) →
+  [`out/longform_cut_audit.json`](out/longform_cut_audit.json)) reads the joined MP4 rather than its parts:
+  - **Every video part is the file it names:** 58 of 58. Each part gives two frames, compared with the kept source's
+    frames at the same moments. The PSNR runs from 35.6 to 48.5 dB; a wrong file or a shifted cut gives 10-20.
+  - **No black stretch** of 0.4 s or more.
+  - **Holds of 15 s or more:** three in title cards and stills (by design) and three in moving parts. Two of those are
+    in round 19's night pass and one is at the end of PR #406's cut. Sampled once a second, each changes over its
+    stretch exactly as much as its own file does (25.9 to 26.3 dB in both). So they are those files' own slow
+    passages, not something the joining made.
+  - **Sound:** -16.4 LUFS integrated (the build's target is -16) and LRA 7.2 LU. The true peak is -1.3 dBTP, 0.2 dB
+    over the build's -1.5 target after `loudnorm`'s single pass, and still under YouTube's -1.
+  - **Narration:** 97 subtitle lines for the 97 lines placed, none overlapping and none outside the film.
+  - **The narration's changed lines, heard back** (`longform.py narration-check --new 27ee485f`, faster-whisper
+    base.en and small.en, [`out/narration/check_new.json`](out/narration/check_new.json)). These are the 15 lines new
+    or changed since round 19's upload: this round's checks line, the floor-space card, PR #406's ten and the
+    verdict's three.
+    - Every difference is a homophone (aisles/isles, queue/q, wait/weight) or base.en adding "one", with one
+      exception.
+    - **The exception:** in PR #406's line "Two Kardex Shuttles come in", both models hear "Kardex" as "cardiac" when
+      the line is heard alone. That line is PR #406's own recording, and PR #406's check of its whole encoded cut
+      heard it as "Kardex" in context.
+    - **When it ran:** after the upload, because faster-whisper had to be installed first.
+  - **Chapters:** 75, the first at 0:00, the shortest 11.0 s. The description is 4,935 bytes as posted, under
+    YouTube's 5,000. To fit 75 chapter lines, `longform.py` cuts the chapter titles to 52 characters and drops the
+    closing credits paragraph, as round 19's did. The credits are on screen, in each part's badge.
+
+### What the long-form supersedes, and what is still up (round 21, part 3)
+
+For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). Privacy is as the
+channel reported it at 2026-12-06 14:21 UTC (`python3 youtube_upload.py status`, read only). Every one of these is
+superseded and still up; nothing was changed.
+
+| Superseded in | Video | What it is | Privacy now | Superseded by |
+|---|---|---|---|---|
+| Long-form | [c-xBEmRLq5k](https://www.youtube.com/watch?v=c-xBEmRLq5k) | the first long-form (rounds 1-6) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [myUrMHN7VBA](https://www.youtube.com/watch?v=myUrMHN7VBA) | long-form, round 7 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [gBCTmjrows8](https://www.youtube.com/watch?v=gBCTmjrows8) | long-form, round 8 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [Y1cB7xoOZ_4](https://www.youtube.com/watch?v=Y1cB7xoOZ_4) | long-form, round 9 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [aW5YoxPi0pM](https://www.youtube.com/watch?v=aW5YoxPi0pM) | long-form, round 10 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [Dvtc3h4ZSkw](https://www.youtube.com/watch?v=Dvtc3h4ZSkw) | long-form, round 11 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | long-form, round 12 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) | long-form, round 13 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | long-form, round 15 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | long-form, round 16 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) | long-form, round 17 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) | long-form, round 17 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) | long-form, round 18 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) | long-form, round 18 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Long-form | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) | long-form, round 19 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
+| Q1 (M1) | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) | `alloy_atomize.mp4` | unlisted | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) |
+| Q1 (M1) | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) | `alloy_characterize.mp4` | unlisted | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) |
+| Q1 (M1) | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) | `alloy_charge.mp4` | unlisted | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) |
+| Q1 (M1) | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) | `alloy_print.mp4` | unlisted | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) |
+| Q1 (M1) | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) | `alloy_workflow.mp4` | unlisted | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) |
+| Q1 (M1) | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | `r21v4/machining_route.mp4` (V4) | unlisted | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |
+| Q2 (M2) | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) | `bay_camera.mp4` | unlisted | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) |
+| Q2 (M2) | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | `r21/icpms.mp4` (V2) | unlisted | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) |
+| Q2 (M2) | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | `r21/scaleup.mp4` (V2) | unlisted | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) |
+| Q2 (M2) | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) | `setup_lab.mp4` | unlisted | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) |
+| Q2 (M2) | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) | `vlm_cabling.mp4` | unlisted | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) |
+| Q2 (M2) | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) | `vlm_services.mp4` | unlisted | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) |
+| Q2 (M2) | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) | `vlm_workflow.mp4` | unlisted | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) |
+| V2 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | `r21/icpms.mp4` (V2) | unlisted | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |
+| V2 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | `r21/icpms.mp4` (V2) | unlisted | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |
+| V2 | [5EjJjsct7BI](https://www.youtube.com/watch?v=5EjJjsct7BI) | `instruments/cubxl_corrosion.mp4` | unlisted | [E7Ap22k2g0A](https://www.youtube.com/watch?v=E7Ap22k2g0A) |
+| V3 | [CUbPUI80hUw](https://www.youtube.com/watch?v=CUbPUI80hUw) | `fabrication/form4.mp4` | unlisted | [4Nu3FFJAnVo](https://www.youtube.com/watch?v=4Nu3FFJAnVo) |
+| V3 | [2onKGbvpitg](https://www.youtube.com/watch?v=2onKGbvpitg) | `fabrication/form_cure.mp4` | unlisted | [v8owLhi6-Rc](https://www.youtube.com/watch?v=v8owLhi6-Rc) |
+| V3 | [YxCa5PSPo70](https://www.youtube.com/watch?v=YxCa5PSPo70) | `fabrication/form_wash.mp4` | unlisted | [we3e6bkm1aA](https://www.youtube.com/watch?v=we3e6bkm1aA) |
+| V3 | [C18_6trh74o](https://www.youtube.com/watch?v=C18_6trh74o) | `fabrication/lumenpnp.mp4` | unlisted | [A-N5RR04kdc](https://www.youtube.com/watch?v=A-N5RR04kdc) |
+| V3 | [0Vyq16t4N4I](https://www.youtube.com/watch?v=0Vyq16t4N4I) | `fabrication/meltio_m450.mp4` | unlisted | [ZWShBacdtPE](https://www.youtube.com/watch?v=ZWShBacdtPE) |
+| V3 | [Axw_rl1BmaM](https://www.youtube.com/watch?v=Axw_rl1BmaM) | `fabrication/metalone.mp4` | unlisted | [QMJ6oSsDEvw](https://www.youtube.com/watch?v=QMJ6oSsDEvw) |
+| V3 | [A8v0xCkkITQ](https://www.youtube.com/watch?v=A8v0xCkkITQ) | `fabrication/mprint.mp4` | unlisted | [TAwueO3Ax_g](https://www.youtube.com/watch?v=TAwueO3Ax_g) |
+| V3 | [aj-lJrPx8AU](https://www.youtube.com/watch?v=aj-lJrPx8AU) | `fabrication/snowpod.mp4` | unlisted | [R_86jsbzF6c](https://www.youtube.com/watch?v=R_86jsbzF6c) |
+| V3 | [f3IpbzgKxV8](https://www.youtube.com/watch?v=f3IpbzgKxV8) | `fabrication/stencil.mp4` | unlisted | [fyQ8RiVdx-0](https://www.youtube.com/watch?v=fyQ8RiVdx-0) |
+| V3 | [8ecMvddUhmw](https://www.youtube.com/watch?v=8ecMvddUhmw) | `fabrication_tour.mp4` | unlisted | [QKVGWFc8L3o](https://www.youtube.com/watch?v=QKVGWFc8L3o) |
+| V3 | [QUKYkG9aHN4](https://www.youtube.com/watch?v=QUKYkG9aHN4) | `instruments/ded.mp4` | unlisted | [4tIAfPqzqpo](https://www.youtube.com/watch?v=4tIAfPqzqpo) |
+| V3 | [zAk4NXNJ45U](https://www.youtube.com/watch?v=zAk4NXNJ45U) | `instruments/glovebox.mp4` | unlisted | [PuKmThS93PA](https://www.youtube.com/watch?v=PuKmThS93PA) |
+| V3 | [KAL58L6OMJU](https://www.youtube.com/watch?v=KAL58L6OMJU) | `instruments/hip.mp4` | unlisted | [B6kebX7Tqco](https://www.youtube.com/watch?v=B6kebX7Tqco) |
+| V3 | [mgmnR3Lg8Ss](https://www.youtube.com/watch?v=mgmnR3Lg8Ss) | `instruments/packaging.mp4` | unlisted | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) |
+| V3 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) | `instruments/stream_cam.mp4` | unlisted | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |
+| Part 3 (V5) | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | `r21/safety_batch.mp4` (M1) | unlisted | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |
+
+**Q2's uploads whose titles are only the file's name.** Q2 said eleven, but there are sixteen. Here is a proposed
+title for each, written from the clip's own captions. Each is at most 100 characters.
+
+| Video | File | Title now | Proposed title |
+|---|---|---|---|
+| [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `atom_bn.mp4` | Vertical cloud lab: atom bn (3-D animation) (round 21) | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
+| [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `atom_cameras.mp4` | Vertical cloud lab: atom cameras (3-D animation) (round 21) | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
+| [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `atom_container.mp4` | Vertical cloud lab: atom container (3-D animation) (round 21) | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
+| [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | `atom_crucible_in.mp4` | Vertical cloud lab: atom crucible in (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21) |
+| [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | `atom_crucible_out.mp4` | Vertical cloud lab: atom crucible out (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21) |
+| [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | `atom_latch.mp4` | Vertical cloud lab: atom latch (3-D animation) (round 21) | Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21) |
+| [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | `atom_plate.mp4` | Vertical cloud lab: atom plate (3-D animation) (round 21) | Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21) |
+| [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | `atom_vacuum.mp4` | Vertical cloud lab: atom vacuum (3-D animation) (round 21) | Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21) |
+| [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | `base_cameras.mp4` | Vertical cloud lab: base cameras (3-D animation) (round 21) | Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21) |
+| [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | `base_cameras_atomizer.mp4` | Vertical cloud lab: base cameras atomizer (3-D animation) (round 21) | Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21) |
+| [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | `base_cameras_vlm.mp4` | Vertical cloud lab: base cameras vlm (3-D animation) (round 21) | Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21) |
+| [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | `icpms.mp4` | Vertical cloud lab: icpms (3-D animation) (round 21) | Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21) |
+| [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | `machining_cell.mp4` | Vertical cloud lab: machining cell (3-D animation) (round 21) | Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21) |
+| [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | `scaleup.mp4` | Vertical cloud lab: scaleup (3-D animation) (round 21) | Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21) |
+| [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | `timelapse.mp4` | Vertical cloud lab: timelapse (3-D animation) (round 21) | Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21) |
+| [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | `upkeep_clip.mp4` | Vertical cloud lab: upkeep clip (3-D animation) (round 21) | Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21) |
+
+### Part by part: where each part's frames come from (round 21, part 3)
+
+`python3 longform.py provenance` → [`out/longform_provenance.md`](out/longform_provenance.md). It matches each round
+21 part by its sha256 against the run manifests (`out/r21<run>.json`) and `out/youtube.json`. A committed file is
+named with its last commit, and with that commit's round where the subject names one. The 24 title cards are left
+out of the table.
+
+| From | Parts | Minutes |
+|---|---|---|
+| Round 21, Q1 (`r21/m1/`) | 9 | 36.8 |
+| Round 21, Q2 (`r21/m2/`) | 20 | 33.7 |
+| Round 21, V3 (`r21/v3/`) | 22 | 10.4 |
+| Round 21, V2 (`r21/v2/`) | 2 | 2.1 |
+| Round 21, part 3 (`r21/v5/`) | 1 | 1.9 |
+| PR #406's cut (`6246a38`) | 1 | 2.2 |
+| Committed video: round 19's night pass, the real VLM, powder-doser's render | 3 | 1.9 |
+| Committed stills | 28 | 6.2 |
+| Title cards (drawn) | 24 | 2.4 |
+
+<details><summary>Every part (86 rows)</summary>
+
+| Starts | Chapter | Part | Seconds | Its frames come from |
+|---|---|---|---|---|
+| 0:06 | intro | `vlm_real_ck8QJhVqPiY.mp4` (footage) | 17.8 | committed: out/footage/vlm_real_ck8QJhVqPiY.mp4 at 8d8a4af4 2026-11-04 |
+| 0:29 | setup | `setup_lab.mp4` (mp4) | 137.7 | round 21 M2: r21/m2/setup_lab.mp4 in byu-vcl/vertical-lab-renders (sha256 e92fc120af12) |
+| 2:47 | setup | `tray_plan.png` (still) | 14.0 | committed: out/tray_plan.png at 2840620a 2026-12-06, round 21 |
+| 3:07 | services | `vlm_hookups.mp4` (mp4) | 39.7 | round 21 M2: r21/m2/vlm_hookups.mp4 in byu-vcl/vertical-lab-renders (sha256 9965df2cef18) |
+| 3:47 | services | `vlm_coupling.mp4` (mp4) | 76.5 | round 21 V3: r21/v3/vlm_coupling.mp4 in byu-vcl/vertical-lab-renders (sha256 92f296d4da48) |
+| 5:03 | services | `vlm_services.mp4` (mp4) | 37.8 | round 21 M2: r21/m2/vlm_services.mp4 in byu-vcl/vertical-lab-renders (sha256 262cf1d8a098) |
+| 5:41 | services | `ups_lineup.png` (still) | 12.0 | committed: out/ups_lineup.png at 097879d3 2026-11-18 |
+| 5:53 | services | `vlm_cabling.mp4` (mp4) | 35.4 | round 21 M2: r21/m2/vlm_cabling.mp4 in byu-vcl/vertical-lab-renders (sha256 8669fcaa039c) |
+| 6:28 | services | `stream_cam.mp4` (mp4) | 19.8 | round 21 V3: r21/v3/instruments/stream_cam.mp4 in byu-vcl/vertical-lab-renders (sha256 25fbc8c236aa) |
+| 6:48 | services | `bay_camera.mp4` (mp4) | 33.3 | round 21 M2: r21/m2/bay_camera.mp4 in byu-vcl/vertical-lab-renders (sha256 4a86ea4cbe81) |
+| 7:21 | services | `base_cameras.mp4` (mp4) | 46.0 | round 21 M2: r21/m2/base_cameras.mp4 in byu-vcl/vertical-lab-renders (sha256 fa58776cabf7) |
+| 8:07 | services | `security_cameras_bay.png` (still) | 12.0 | committed: out/security_cameras_bay.png at 0de844d5 2026-11-23, round 15 |
+| 8:25 | safety | `safety.mp4` (mp4) | 55.3 | round 21 V3: r21/v3/safety.mp4 in byu-vcl/vertical-lab-renders (sha256 4556d9e6bda9) |
+| 9:21 | safety | `safety_plan.png` (still) | 11.0 | committed: out/safety_plan.png at 8280aa13 2026-11-21 |
+| 9:32 | safety | `safety_other_assets.png` (still) | 11.0 | committed: out/safety_other_assets.png at 5f261e8a 2026-11-22 |
+| 9:43 | safety | `safety_batch.mp4` (mp4) | 112.7 | round 21 V5: r21/v5/safety_batch.mp4 in byu-vcl/vertical-lab-renders (sha256 909787ef7e56) |
+| 11:35 | safety | `safety_layout.png` (still) | 16.0 | committed: out/safety_layout.png at 4357b6e5 2026-12-06, round 21 |
+| 11:51 | safety | `safety_top.png` (still) | 12.0 | committed: out/safety_top.png at aa4e170e 2026-12-06, round 21 |
+| 12:03 | safety | `service_panels.png` (still) | 11.0 | committed: out/service_panels.png at a6539f87 2026-12-01, round 18 |
+| 12:20 | corrosion | `ot2_corrosion_prep.mp4` (mp4) | 26.5 | round 21 V2: r21/v2/instruments/ot2_corrosion_prep.mp4 in byu-vcl/vertical-lab-renders (sha256 bac9e89ee12d) |
+| 12:47 | corrosion | `cubxl_corrosion.mp4` (mp4) | 102.4 | round 21 V2: r21/v2/instruments/cubxl_corrosion.mp4 in byu-vcl/vertical-lab-renders (sha256 6340948cf820) |
+| 14:29 | corrosion | `cubxl_evap.png` (still) | 11.0 | committed: out/cubxl_evap.png at 400fda4e 2026-11-20 |
+| 14:40 | corrosion | `icpms.mp4` (mp4) | 115.8 | round 21 M2: r21/m2/icpms.mp4 in byu-vcl/vertical-lab-renders (sha256 4039f2b1fd92) |
+| 16:36 | corrosion | `vlm_workflow.mp4` (mp4) | 108.1 | round 21 M2: r21/m2/vlm_workflow.mp4 in byu-vcl/vertical-lab-renders (sha256 b0c1bb0b383a) |
+| 18:30 | alloy1 | `route_dag_ch1.mp4` (mp4) | 13.5 | round 21 V3: r21/v3/dag/route_dag_ch1.mp4 in byu-vcl/vertical-lab-renders (sha256 62c989551af2) |
+| 18:44 | alloy1 | `dal_workflow_table.png` (still) | 14.0 | committed: out/dal_workflow_table.png at fb0ce045 2026-11-23, round 15 |
+| 18:58 | alloy1 | `machining_cell.mp4` (mp4) | 155.6 | round 21 M2: r21/m2/machining_cell.mp4 in byu-vcl/vertical-lab-renders (sha256 094bf236b093) |
+| 21:33 | alloy1 | `machining_sim.png` (still) | 10.0 | committed: out/machining_sim.png at a0341c65 2026-11-22 |
+| 21:43 | alloy1 | `machining_floor.png` (still) | 11.0 | committed: out/machining_floor.png at 25e9a0a7 2026-11-26, round 16 |
+| 21:54 | alloy1 | `alloy_charge.mp4` (mp4) | 321.5 | round 21 M1: r21/m1/alloy_charge.mp4 in byu-vcl/vertical-lab-renders (sha256 101ba1f0847e) |
+| 27:16 | alloy1 | `doser_shield_section.png` (still) | 14.0 | committed: out/doser_shield_section.png at 404eb525 2026-11-20, round 14 |
+| 27:30 | alloy1 | `doser_drop_v10.mp4` (ext) | 8.5 | committed: out/mp4/ext/doser_drop_v10.mp4 at a0687953 2026-11-23, round 15 |
+| 27:44 | alloy2 | `route_dag_ch2.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch2.mp4 in byu-vcl/vertical-lab-renders (sha256 40e05c4c592e) |
+| 27:51 | alloy2 | `alloy_atomize.mp4` (mp4) | 304.5 | round 21 M1: r21/m1/alloy_atomize.mp4 in byu-vcl/vertical-lab-renders (sha256 e154b0f94d23) |
+| 33:02 | atomizer | `atom_cameras.mp4` (mp4) | 105.4 | round 21 M2: r21/m2/atom_cameras.mp4 in byu-vcl/vertical-lab-renders (sha256 27c67ce7fb97) |
+| 34:47 | atomizer | `atom_latch.mp4` (mp4) | 93.3 | round 21 M2: r21/m2/atom_latch.mp4 in byu-vcl/vertical-lab-renders (sha256 abc460aee7fb) |
+| 36:20 | atomizer | `atom_container.mp4` (mp4) | 62.3 | round 21 M2: r21/m2/atom_container.mp4 in byu-vcl/vertical-lab-renders (sha256 2b41adeee1a1) |
+| 37:23 | atomizer | `atom_vacuum.mp4` (mp4) | 149.3 | round 21 M2: r21/m2/atom_vacuum.mp4 in byu-vcl/vertical-lab-renders (sha256 63cf47cefd2f) |
+| 39:52 | atomizer | `atom_plate.mp4` (mp4) | 151.9 | round 21 M2: r21/m2/atom_plate.mp4 in byu-vcl/vertical-lab-renders (sha256 514f0823d353) |
+| 42:24 | atomizer | `atom_crucible_out.mp4` (mp4) | 113.1 | round 21 M2: r21/m2/atom_crucible_out.mp4 in byu-vcl/vertical-lab-renders (sha256 e33f85884d7d) |
+| 44:17 | atomizer | `atom_bn.mp4` (mp4) | 154.9 | round 21 M2: r21/m2/atom_bn.mp4 in byu-vcl/vertical-lab-renders (sha256 dd1995c678af) |
+| 46:52 | atomizer | `atom_crucible_in.mp4` (mp4) | 147.6 | round 21 M2: r21/m2/atom_crucible_in.mp4 in byu-vcl/vertical-lab-renders (sha256 a1bf4badde08) |
+| 49:20 | atomizer | `turnaround.png` (still) | 12.0 | committed: out/atom/turnaround.png at 3410c3d4 2026-11-19 |
+| 49:38 | alloy3 | `route_dag_ch3.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch3.mp4 in byu-vcl/vertical-lab-renders (sha256 18fe1c33d3c0) |
+| 49:45 | alloy3 | `alloy_print.mp4` (mp4) | 267.9 | round 21 M1: r21/m1/alloy_print.mp4 in byu-vcl/vertical-lab-renders (sha256 35e6095d3ce8) |
+| 54:18 | alloy4 | `route_dag_ch4.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch4.mp4 in byu-vcl/vertical-lab-renders (sha256 6378ae05dded) |
+| 54:25 | alloy4 | `alloy_powder.mp4` (mp4) | 214.6 | round 21 M1: r21/m1/alloy_powder.mp4 in byu-vcl/vertical-lab-renders (sha256 b33b10997cae) |
+| 58:06 | alloy5 | `route_dag_ch5.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch5.mp4 in byu-vcl/vertical-lab-renders (sha256 426324861a13) |
+| 58:13 | alloy5 | `alloy_workflow.mp4` (mp4) | 421.5 | round 21 M1: r21/m1/alloy_workflow.mp4 in byu-vcl/vertical-lab-renders (sha256 3db7c1d19393) |
+| 1:05:14 | alloy5 | `edm_orientations.png` (still) | 14.0 | committed: out/edm_orientations.png at 193778bc 2026-11-06 |
+| 1:05:34 | alloy6 | `route_dag_ch6.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch6.mp4 in byu-vcl/vertical-lab-renders (sha256 c7b55ee9d1e4) |
+| 1:05:41 | alloy6 | `alloy_prep.mp4` (mp4) | 281.5 | round 21 M1: r21/m1/alloy_prep.mp4 in byu-vcl/vertical-lab-renders (sha256 ce1f80a01498) |
+| 1:10:29 | alloy7 | `route_dag_ch7.mp4` (mp4) | 6.9 | round 21 V3: r21/v3/dag/route_dag_ch7.mp4 in byu-vcl/vertical-lab-renders (sha256 c2ff1b01a386) |
+| 1:10:36 | alloy7 | `alloy_characterize.mp4` (mp4) | 246.7 | round 21 M1: r21/m1/alloy_characterize.mp4 in byu-vcl/vertical-lab-renders (sha256 d2a5e7960b7d) |
+| 1:14:48 | stations | `instruments_gallery.png` (still) | 9.0 | committed: out/instruments_gallery.png at b7d7c69c 2026-11-24, round 15 |
+| 1:14:57 | stations | `floor_names.png` (still) | 11.0 | committed: out/naming/floor_names.png at 3499f67c 2026-11-22 |
+| 1:15:08 | stations | `bench.png` (still) | 11.0 | committed: out/colour/bench.png at 227199f1 2026-11-20 |
+| 1:15:19 | stations | `tensile_h.mp4` (mp4) | 17.4 | round 21 V3: r21/v3/instruments/tensile_h.mp4 in byu-vcl/vertical-lab-renders (sha256 cf82f56918be) |
+| 1:15:37 | stations | `glovebox_tray.mp4` (mp4) | 31.1 | round 21 V3: r21/v3/instruments/glovebox_tray.mp4 in byu-vcl/vertical-lab-renders (sha256 52a6bf2d8751) |
+| 1:16:08 | stations | `glovebox.mp4` (mp4) | 9.8 | round 21 V3: r21/v3/instruments/glovebox.mp4 in byu-vcl/vertical-lab-renders (sha256 65e7cbe7be45) |
+| 1:16:18 | stations | `fumehood.mp4` (mp4) | 17.1 | round 21 V3: r21/v3/instruments/fumehood.mp4 in byu-vcl/vertical-lab-renders (sha256 8c6beaa3e535) |
+| 1:16:35 | stations | `fumehood_tray.mp4` (mp4) | 14.0 | round 21 V3: r21/v3/instruments/fumehood_tray.mp4 in byu-vcl/vertical-lab-renders (sha256 175a9717636c) |
+| 1:16:49 | stations | `storage.mp4` (mp4) | 30.8 | round 21 V3: r21/v3/instruments/storage.mp4 in byu-vcl/vertical-lab-renders (sha256 9041602c064d) |
+| 1:17:19 | stations | `powder_store_feed.mp4` (mp4) | 21.9 | round 21 V3: r21/v3/instruments/powder_store_feed.mp4 in byu-vcl/vertical-lab-renders (sha256 20b4b2432611) |
+| 1:17:41 | stations | `powder_store_lots.mp4` (mp4) | 21.7 | round 21 V3: r21/v3/instruments/powder_store_lots.mp4 in byu-vcl/vertical-lab-renders (sha256 dd426bd94d49) |
+| 1:18:03 | stations | `packaging.mp4` (mp4) | 29.1 | round 21 V3: r21/v3/instruments/packaging.mp4 in byu-vcl/vertical-lab-renders (sha256 a2956ed3d422) |
+| 1:18:38 | fab | `fabrication_tour.mp4` (mp4) | 181.0 | round 21 V3: r21/v3/fabrication_tour.mp4 in byu-vcl/vertical-lab-renders (sha256 f8c26bb25d8e) |
+| 1:21:39 | fab | `ded.mp4` (mp4) | 24.4 | round 21 V3: r21/v3/instruments/ded.mp4 in byu-vcl/vertical-lab-renders (sha256 f33c4ec2ad10) |
+| 1:22:10 | scale | `scaleup.mp4` (mp4) | 119.6 | round 21 M2: r21/m2/scaleup.mp4 in byu-vcl/vertical-lab-renders (sha256 4c6663740e32) |
+| 1:24:15 | limits | `hip.mp4` (mp4) | 17.7 | round 21 V3: r21/v3/instruments/hip.mp4 in byu-vcl/vertical-lab-renders (sha256 bd3c62b7d15a) |
+| 1:24:33 | limits | `tall_opening_bays.png` (still) | 14.0 | committed: out/tall_opening_bays.png at 77e39f82 2026-11-05 |
+| 1:24:47 | limits | `maintenance_access.png` (still) | 10.0 | committed: out/maintenance_access.png at 59a1ac85 2026-11-26, round 16 |
+| 1:25:03 | checks | `before_after.jpg` (still) | 16.0 | committed: out/register/before_after.jpg at b86797f1 2026-11-04 |
+| 1:25:19 | checks | `interference_sheet.png` (still) | 11.0 | committed: out/interference_sheet.png at 3a2f1031 2026-11-04 |
+| 1:25:30 | checks | `round11_sheet.png` (still) | 12.0 | committed: out/collisions/round11_sheet.png at 7afb1a5e 2026-11-14 |
+| 1:25:42 | checks | `round21_table.png` (still) | 18.0 | committed: out/collisions/round21_table.png at 65e73474 2026-12-06, round 21 |
+| 1:26:06 | upkeep | `upkeep_clip.mp4` (mp4) | 126.2 | round 21 M2: r21/m2/upkeep_clip.mp4 in byu-vcl/vertical-lab-renders (sha256 e3df69358ee9) |
+| 1:28:12 | upkeep | `upkeep_year.png` (still) | 14.0 | committed: out/upkeep_year.png at a13f6651 2026-11-26, round 16 |
+| 1:28:32 | floor | `floor_clean_people.mp4` (mp4) | 33.3 | round 21 M1: r21/m1/floor_clean_people.mp4 in byu-vcl/vertical-lab-renders (sha256 85704bfae976) |
+| 1:29:05 | floor | `floor_pass.mp4` (mp4) | 90.5 | committed: out/mp4/floor_pass.mp4 at a4412376 2026-12-01, round 19 |
+| 1:30:36 | floor | `waste_streams.png` (still) | 14.0 | committed: out/waste_streams.png at 0de844d5 2026-11-23, round 15 |
+| 1:30:50 | floor | `waste_clip.mp4` (mp4) | 117.3 | round 21 M1: r21/m1/waste_clip.mp4 in byu-vcl/vertical-lab-renders (sha256 4f45ed1cb5a1) |
+| 1:32:53 | bottlenecks | `bottleneck_ladder.png` (still) | 16.0 | committed: out/bottleneck_ladder.png at b4f77329 2026-11-08 |
+| 1:33:15 | floorspace | `floorspace_textfree_silent.mp4` (ext) | 129.6 | PR #406's branch at 6246a38: vertical-lab/out/floorspace/floorspace_textfree_silent.mp4 |
+| 1:35:25 | floorspace | `longform_verdict.png` (still) | 34.0 | committed: out/longform_verdict.png at a68260f8 2026-12-06, round 21 |
+| 1:36:05 | finale | `timelapse.mp4` (mp4) | 87.5 | round 21 M2: r21/m2/timelapse.mp4 in byu-vcl/vertical-lab-renders (sha256 bebc457f9126) |
+
+</details>
+
+### Not done (round 21, part 3)
+
+- **The superseded uploads are still up,** two of them public (79FL6mTFSsI, G6_1FtXHmKI). The sixteen Q2 titles are
+  still the file's name. The upload token can't change privacy or titles. To resume: a `@claude-youtube` comment from
+  Sterling saying what to change, working from the two tables above.
+- **The machining route's dock camera still shows the south row's cable tray** (Q1's note, frames about 470 to 520
+  and 740 to 790). It wasn't one of the three fixes asked for. To resume: aim the dock camera in
+  [`mcell_route.py`](mcell_route.py) (its cameras block) below the tray, then `echo 2 > /tmp/vlab_slots/nslots &&
+  python3 render_r21.py queue machining_route`, and when it is done `R21_RUN=v5 python3 r21_keep.py hf
+  machining_route.mp4 && R21_RUN=v5 python3 r21_keep.py youtube machining_route.mp4`.
+- **The description's closing credits** (the real VLM is Sterling Baird's video, the doser drop is powder-doser's
+  render, the floor-space cut is PR #406's) don't fit beside 75 chapter lines, as in round 19. They are on screen in
+  the parts' badges. To resume: fewer chapter lines in `longform.youtube_chapters` before the next upload (an upload
+  can't be edited with this token).
+- **The time-lapse has no inline audit:** it has no steps to check, as in every round.
+
+### Running it (round 21, part 3)
+
+```bash
+cd vertical-lab
+R21_RUN=v3 python3 r21_keep.py fetch && R21_RUN=m1 python3 r21_keep.py fetch && R21_RUN=m2 python3 r21_keep.py fetch \
+  && R21_RUN=v5 python3 r21_keep.py fetch safety_batch.mp4     # in this order: a later run's file replaces an earlier's
+LONGFORM_HD_DIR=r21 LONGFORM_AUDIT_TAG=round21 python3 longform.py audit         # the checks chapter's table
+LONGFORM_HD_DIR=r21 LONGFORM_AUDIT_TAG=round21 python3 longform.py               # the cut, its JSON, subtitles, sheet
+LONGFORM_HD_DIR=r21 python3 longform.py safety-check && LONGFORM_HD_DIR=r21 python3 longform.py provenance
+python3 longform_cut_audit.py                                                     # the joined MP4's own audits
+LONGFORM_HD_DIR=r21 LONGFORM_PRIVACY=public LONGFORM_NOTIFY=0 LONGFORM_NEW="$(cat new.txt)" python3 longform.py upload
+python3 youtube_upload.py status && python3 youtube_upload.py table               # privacy read back; out/youtube.md
+```
+
+The safety walk alone: `VIZ3D_HD=1 VIZ3D_HD_DIR=r21 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VLAB_ONLY_TRAYS=
+VIZ3D_FPS=15 xvfb-run -a python3 point_of_use_batch.py clip`, then `R21_RUN=v5 python3 r21_keep.py hf
+safety_batch.mp4 && R21_RUN=v5 python3 r21_keep.py youtube safety_batch.mp4`. The MiR250 audit:
+`python3 audit_mir.py atom_container` (tag `r21v5`).
+
 ## Round 21's merged-scene renders, queue Q1 (2026-12-06)
 
 Sterling on [#537](https://github.com/vertical-cloud-lab/byu-vcl/issues/537) (2026-12-06): "Vertical lab, round 21:
@@ -189,7 +521,9 @@ Nothing needs fixing before the long-form, but two things are worth the long-for
   the fume hood stop flies at bench height. It passes a few hundred millimeters from the black cabinets beside the
   packaging bench, and over a dark unit at frame 1,202. The merge moved the DustTrak there and aimed the stop's camera
   at it, so this move is new. A via point higher up would clear it. Frames 1,165 to 1,210:
-  [`out/r21m1_checks/safety_walk_1165_1210.jpg`](out/r21m1_checks/safety_walk_1165_1210.jpg).
+  [`out/r21m1_checks/safety_walk_1165_1210.jpg`](out/r21m1_checks/safety_walk_1165_1210.jpg). Fixed in part 3 with
+  [a via point](#the-three-fixes-round-21-part-3), re-rendered and uploaded as
+  [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk).
 - **The machining route, frames about 470 to 520 and 740 to 790.** From the dock camera, the south row's cable tray
   crosses the upper right of the frame diagonally, as V4 noted. Frames 480, 500, 760 and 780:
   [`out/r21m1_checks/machining_route_tray.jpg`](out/r21m1_checks/machining_route_tray.jpg).
@@ -363,6 +697,8 @@ audit, which predates `audit_mir.py` and `audit_baycam.py`.
   - The bar and the can ride on MiR250 1. `audit_mir.py` counts any contact with a part a unit carries, at any
     depth, with no allowance for a part made to hold another.
   - The frames are in `out/collisions/atom_container_r21m2_mir.json`.
+  - Part 3 gave `audit_mir.py` a narrow, named allowance for it ([the three fixes](#the-three-fixes-round-21-part-3)):
+    0 frames, 23 allowed.
 - **The moving-part frames are the kinds already listed, in the same steps:**
   - **Set-up (34):** machines set down through the utilities (23, frames 411-433), the MiR onto its charger (6,
     829-834) and tray B's contents (5, 1249-1253).
@@ -449,7 +785,7 @@ base cameras' halves and join, which are new. Every job also replaces its cut in
 - **The GIFs in `out/` show the scene before the merge** (above).
 - **The eleven generic titles** (above).
 - **`atom_container`'s 23 MiR250 frames:** whether `audit_mir.py` should allow a carried part made to hold another is
-  left to the long-form run.
+  left to the long-form run. (Done in part 3: a named allowance for this strip alone.)
 
 ### Running it (round 21, Q2)
 

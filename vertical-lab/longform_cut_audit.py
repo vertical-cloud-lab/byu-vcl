@@ -11,7 +11,7 @@ joined file, ``out/mp4/vertical_lab_longform.mp4``, and asks what those can't:
    stale cache gives 10-20. Parts with a badge or a caption band are compared above the band and clear of the badge.
 3. **Black or frozen stretches**: ``blackdetect`` and ``freezedetect`` over the whole film at 5 frames a second. A
    freeze inside a title card or a still is by design; one inside a moving clip is reported with the clip and its time,
-   and the clip's own file is read over the same stretch: a hold it has too is the file's (a slow 2-D animation's
+   and the clip's own file is sampled over the same stretch: a hold it has too is the file's (a slow 2-D animation's
    pause, a figure held under its narration), and only a hold it doesn't have fails the check.
 4. **The sound**: EBU R128 over the whole film against the build's target (-16 LUFS, true peak -1.5 dBTP), and the
    narration's subtitle file: every line inside the film and none overlapping the next.
@@ -142,18 +142,25 @@ def part_at(meta: dict, t: float) -> dict | None:
     return None
 
 
-def held_in_source(p: dict, start: float, seconds: float) -> bool:
-    """Whether the part's own file holds still over the same stretch: a hold the cut only passes on (a slow 2-D
-    animation's pauses, a figure held under its narration) rather than one the joining made."""
+def held_in_source(p: dict, start: float, seconds: float) -> dict:
+    """Whether the part's own file holds as still over the same stretch: a hold the cut only passes on (a slow 2-D
+    animation's pauses, a figure held under its narration) rather than one the joining made. The stretch is sampled
+    once a second in the cut and in the file at the same offsets, and each sample compared with the first (PSNR);
+    the file holds too if its least-alike sample is within 3 dB of the cut's. (``freezedetect`` on the file alone is
+    no test: on a slowly changing picture its answer depends on which frames its 5 fps sampling lands on.)"""
     with tempfile.TemporaryDirectory(prefix="cut_audit_") as td:
         src = source_file(p["src"], Path(td))
         if src is None:
-            return False
-        off = max(start - p["start_s"] - 1.0, 0.0)
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", f"{off:.2f}", "-t", f"{seconds + 2.0:.2f}",
-                            "-i", str(src), "-an", "-vf", f"fps=5,scale=320:180,freezedetect=n=-50dB:d="
-                            f"{0.8 * min(seconds, FREEZE_S):.1f}", "-f", "null", "-"], capture_output=True, text=True)
-        return "freeze_start" in r.stderr
+            return dict(in_source=False, why="source not found")
+        ys, xs = region(p["kind"])
+        n = max(3, int(seconds) + 1)
+        offs = [start - p["start_s"] + i * seconds / (n - 1) for i in range(n)]
+        offs = [min(max(o, 0.0), p["seconds"] - 0.05) for o in offs]
+        cut = [frame(CUT, p["start_s"] + o)[ys, xs] for o in offs]
+        own = [frame(src, o, source_vf(p["kind"]))[ys, xs] for o in offs]
+        cut_db = round(float(min(psnr(cut[0], f) for f in cut[1:])), 1)
+        own_db = round(float(min(psnr(own[0], f) for f in own[1:])), 1)
+        return dict(in_source=own_db >= cut_db - 3.0, cut_least_alike_db=cut_db, file_least_alike_db=own_db)
 
 
 def black_and_frozen(meta: dict) -> dict:
@@ -170,9 +177,11 @@ def black_and_frozen(meta: dict) -> dict:
         d = d if d is not None else meta["seconds"] - s
         p = part_at(meta, s + 0.5)
         by_design = bool(p and p["kind"] in ("card", "still", "outro"))
-        frozen.append(dict(start_s=round(s, 1), seconds=round(d, 1), kind=p["kind"] if p else None,
-                           src=(p.get("src") if p else None), by_design=by_design,
-                           in_source=(not by_design and p is not None and held_in_source(p, s, d))))
+        row = dict(start_s=round(s, 1), seconds=round(d, 1), kind=p["kind"] if p else None,
+                   src=(p.get("src") if p else None), by_design=by_design, in_source=False)
+        if not by_design and p is not None:
+            row.update(held_in_source(p, s, d))
+        frozen.append(row)
     for b in black:
         p = part_at(meta, b["start_s"] + 0.1)
         b.update(kind=p["kind"] if p else None, src=p.get("src") if p else None)

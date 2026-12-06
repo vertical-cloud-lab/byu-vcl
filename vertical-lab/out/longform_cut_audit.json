@@ -1,0 +1,804 @@
+{
+ "file": "out/mp4/vertical_lab_longform.mp4",
+ "built": "2026-12-06T14:11:35Z",
+ "container": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "seconds": 5860.73,
+  "bytes": 864036507,
+  "meta_seconds": 5860.7,
+  "ok": true
+ },
+ "parts": {
+  "checked": 58,
+  "matched": 58,
+  "lowest_psnr_db": 35.6,
+  "rows": [
+   {
+    "start_s": 6.0,
+    "seconds": 17.8,
+    "kind": "footage",
+    "src": "out/footage/vlm_real_ck8QJhVqPiY.mp4",
+    "chapter": "intro",
+    "psnr_db": [
+     43.9,
+     43.4
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 29.8,
+    "seconds": 137.73,
+    "kind": "mp4",
+    "src": "out/r21/setup_lab.mp4",
+    "chapter": "setup",
+    "psnr_db": [
+     43.5,
+     43.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 187.53,
+    "seconds": 39.67,
+    "kind": "mp4",
+    "src": "out/r21/vlm_hookups.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     43.6,
+     40.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 227.2,
+    "seconds": 76.5,
+    "kind": "mp4",
+    "src": "out/r21/vlm_coupling.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     42.4,
+     44.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 303.7,
+    "seconds": 37.8,
+    "kind": "mp4",
+    "src": "out/r21/vlm_services.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     42.8,
+     41.4
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 353.5,
+    "seconds": 35.4,
+    "kind": "mp4",
+    "src": "out/r21/vlm_cabling.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     39.5,
+     38.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 388.9,
+    "seconds": 19.8,
+    "kind": "mp4",
+    "src": "out/r21/instruments/stream_cam.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     48.5,
+     48.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 408.7,
+    "seconds": 33.27,
+    "kind": "mp4",
+    "src": "out/r21/bay_camera.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     42.4,
+     40.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 441.97,
+    "seconds": 46.0,
+    "kind": "mp4",
+    "src": "out/r21/base_cameras.mp4",
+    "chapter": "services",
+    "psnr_db": [
+     43.0,
+     38.9
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 505.97,
+    "seconds": 55.27,
+    "kind": "mp4",
+    "src": "out/r21/safety.mp4",
+    "chapter": "safety",
+    "psnr_db": [
+     44.7,
+     43.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 583.23,
+    "seconds": 112.73,
+    "kind": "mp4",
+    "src": "out/r21/safety_batch.mp4",
+    "chapter": "safety",
+    "psnr_db": [
+     42.2,
+     40.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 740.97,
+    "seconds": 26.5,
+    "kind": "mp4",
+    "src": "out/r21/instruments/ot2_corrosion_prep.mp4",
+    "chapter": "corrosion",
+    "psnr_db": [
+     40.8,
+     42.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 767.47,
+    "seconds": 102.4,
+    "kind": "mp4",
+    "src": "out/r21/instruments/cubxl_corrosion.mp4",
+    "chapter": "corrosion",
+    "psnr_db": [
+     46.4,
+     42.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 880.87,
+    "seconds": 115.8,
+    "kind": "mp4",
+    "src": "out/r21/icpms.mp4",
+    "chapter": "corrosion",
+    "psnr_db": [
+     45.2,
+     47.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 996.67,
+    "seconds": 108.07,
+    "kind": "mp4",
+    "src": "out/r21/vlm_workflow.mp4",
+    "chapter": "corrosion",
+    "psnr_db": [
+     45.8,
+     42.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1110.73,
+    "seconds": 13.5,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch1.mp4",
+    "chapter": "alloy1",
+    "psnr_db": [
+     52.3,
+     48.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1138.23,
+    "seconds": 155.6,
+    "kind": "mp4",
+    "src": "out/r21/machining_cell.mp4",
+    "chapter": "alloy1",
+    "psnr_db": [
+     46.2,
+     49.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1314.83,
+    "seconds": 321.47,
+    "kind": "mp4",
+    "src": "out/r21/alloy_charge.mp4",
+    "chapter": "alloy1",
+    "psnr_db": [
+     41.0,
+     44.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1650.3,
+    "seconds": 8.5,
+    "kind": "ext",
+    "src": "out/mp4/ext/doser_drop_v10.mp4",
+    "chapter": "alloy1",
+    "psnr_db": [
+     35.6,
+     35.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1664.8,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch2.mp4",
+    "chapter": "alloy2",
+    "psnr_db": [
+     53.4,
+     53.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1671.7,
+    "seconds": 304.53,
+    "kind": "mp4",
+    "src": "out/r21/alloy_atomize.mp4",
+    "chapter": "alloy2",
+    "psnr_db": [
+     45.9,
+     44.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 1982.23,
+    "seconds": 105.4,
+    "kind": "mp4",
+    "src": "out/r21/atom_cameras.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     45.3,
+     44.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2087.63,
+    "seconds": 93.33,
+    "kind": "mp4",
+    "src": "out/r21/atom_latch.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     50.1,
+     47.9
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2180.97,
+    "seconds": 62.33,
+    "kind": "mp4",
+    "src": "out/r21/atom_container.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     47.4,
+     43.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2243.3,
+    "seconds": 149.33,
+    "kind": "mp4",
+    "src": "out/r21/atom_vacuum.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     46.0,
+     46.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2392.63,
+    "seconds": 151.87,
+    "kind": "mp4",
+    "src": "out/r21/atom_plate.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     45.3,
+     45.1
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2544.5,
+    "seconds": 113.07,
+    "kind": "mp4",
+    "src": "out/r21/atom_crucible_out.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     40.0,
+     46.0
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2657.57,
+    "seconds": 154.93,
+    "kind": "mp4",
+    "src": "out/r21/atom_bn.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     48.1,
+     48.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2812.5,
+    "seconds": 147.6,
+    "kind": "mp4",
+    "src": "out/r21/atom_crucible_in.mp4",
+    "chapter": "atomizer",
+    "psnr_db": [
+     46.3,
+     42.1
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2978.1,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch3.mp4",
+    "chapter": "alloy3",
+    "psnr_db": [
+     51.8,
+     51.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 2985.0,
+    "seconds": 267.87,
+    "kind": "mp4",
+    "src": "out/r21/alloy_print.mp4",
+    "chapter": "alloy3",
+    "psnr_db": [
+     45.3,
+     42.9
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3258.87,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch4.mp4",
+    "chapter": "alloy4",
+    "psnr_db": [
+     51.8,
+     51.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3265.77,
+    "seconds": 214.6,
+    "kind": "mp4",
+    "src": "out/r21/alloy_powder.mp4",
+    "chapter": "alloy4",
+    "psnr_db": [
+     43.9,
+     46.1
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3486.37,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch5.mp4",
+    "chapter": "alloy5",
+    "psnr_db": [
+     51.5,
+     51.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3493.27,
+    "seconds": 421.47,
+    "kind": "mp4",
+    "src": "out/r21/alloy_workflow.mp4",
+    "chapter": "alloy5",
+    "psnr_db": [
+     42.6,
+     44.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3934.73,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch6.mp4",
+    "chapter": "alloy6",
+    "psnr_db": [
+     51.2,
+     51.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 3941.63,
+    "seconds": 281.53,
+    "kind": "mp4",
+    "src": "out/r21/alloy_prep.mp4",
+    "chapter": "alloy6",
+    "psnr_db": [
+     40.5,
+     44.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4229.17,
+    "seconds": 6.9,
+    "kind": "mp4",
+    "src": "out/r21/dag/route_dag_ch7.mp4",
+    "chapter": "alloy7",
+    "psnr_db": [
+     51.5,
+     51.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4236.07,
+    "seconds": 246.67,
+    "kind": "mp4",
+    "src": "out/r21/alloy_characterize.mp4",
+    "chapter": "alloy7",
+    "psnr_db": [
+     46.2,
+     45.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4519.73,
+    "seconds": 17.4,
+    "kind": "mp4",
+    "src": "out/r21/instruments/tensile_h.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     45.0,
+     48.6
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4537.13,
+    "seconds": 31.1,
+    "kind": "mp4",
+    "src": "out/r21/instruments/glovebox_tray.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     46.7,
+     48.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4568.23,
+    "seconds": 9.8,
+    "kind": "mp4",
+    "src": "out/r21/instruments/glovebox.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     50.8,
+     48.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4578.03,
+    "seconds": 17.1,
+    "kind": "mp4",
+    "src": "out/r21/instruments/fumehood.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     50.5,
+     46.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4595.13,
+    "seconds": 14.0,
+    "kind": "mp4",
+    "src": "out/r21/instruments/fumehood_tray.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     51.0,
+     49.1
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4609.13,
+    "seconds": 30.8,
+    "kind": "mp4",
+    "src": "out/r21/instruments/storage.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     38.7,
+     42.2
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4639.93,
+    "seconds": 21.9,
+    "kind": "mp4",
+    "src": "out/r21/instruments/powder_store_feed.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     38.6,
+     41.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4661.83,
+    "seconds": 21.7,
+    "kind": "mp4",
+    "src": "out/r21/instruments/powder_store_lots.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     39.8,
+     44.9
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4683.53,
+    "seconds": 29.1,
+    "kind": "mp4",
+    "src": "out/r21/instruments/packaging.mp4",
+    "chapter": "stations",
+    "psnr_db": [
+     45.8,
+     47.5
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4718.63,
+    "seconds": 181.0,
+    "kind": "mp4",
+    "src": "out/r21/fabrication_tour.mp4",
+    "chapter": "fab",
+    "psnr_db": [
+     52.2,
+     47.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4899.63,
+    "seconds": 24.4,
+    "kind": "mp4",
+    "src": "out/r21/instruments/ded.mp4",
+    "chapter": "fab",
+    "psnr_db": [
+     48.9,
+     45.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 4930.03,
+    "seconds": 119.6,
+    "kind": "mp4",
+    "src": "out/r21/scaleup.mp4",
+    "chapter": "scale",
+    "psnr_db": [
+     45.2,
+     45.7
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5055.63,
+    "seconds": 17.7,
+    "kind": "mp4",
+    "src": "out/r21/instruments/hip.mp4",
+    "chapter": "limits",
+    "psnr_db": [
+     48.2,
+     47.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5166.33,
+    "seconds": 126.2,
+    "kind": "mp4",
+    "src": "out/r21/upkeep_clip.mp4",
+    "chapter": "upkeep",
+    "psnr_db": [
+     43.6,
+     43.9
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5312.53,
+    "seconds": 33.33,
+    "kind": "mp4",
+    "src": "out/r21/floor_clean_people.mp4",
+    "chapter": "floor",
+    "psnr_db": [
+     45.1,
+     43.4
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5345.87,
+    "seconds": 90.47,
+    "kind": "mp4",
+    "src": "out/mp4/floor_pass.mp4",
+    "chapter": "floor",
+    "psnr_db": [
+     46.7,
+     46.4
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5450.33,
+    "seconds": 117.27,
+    "kind": "mp4",
+    "src": "out/r21/waste_clip.mp4",
+    "chapter": "floor",
+    "psnr_db": [
+     44.9,
+     39.3
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5595.6,
+    "seconds": 129.6,
+    "kind": "ext",
+    "src": "6246a38:vertical-lab/out/floorspace/floorspace_textfree_silent.mp4",
+    "chapter": "floorspace",
+    "psnr_db": [
+     39.4,
+     38.8
+    ],
+    "ok": true
+   },
+   {
+    "start_s": 5765.2,
+    "seconds": 87.53,
+    "kind": "mp4",
+    "src": "out/r21/timelapse.mp4",
+    "chapter": "finale",
+    "psnr_db": [
+     40.0,
+     37.8
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "black_and_frozen": {
+  "black": [],
+  "frozen": [
+   {
+    "start_s": 696.0,
+    "seconds": 16.0,
+    "kind": "still",
+    "src": "out/safety_layout.png",
+    "by_design": true,
+    "in_source": false
+   },
+   {
+    "start_s": 5345.8,
+    "seconds": 15.6,
+    "kind": "mp4",
+    "src": "out/mp4/floor_pass.mp4",
+    "by_design": false,
+    "in_source": true,
+    "cut_least_alike_db": 26.0,
+    "file_least_alike_db": 26.1
+   },
+   {
+    "start_s": 5365.0,
+    "seconds": 17.2,
+    "kind": "mp4",
+    "src": "out/mp4/floor_pass.mp4",
+    "by_design": false,
+    "in_source": true,
+    "cut_least_alike_db": 25.9,
+    "file_least_alike_db": 25.9
+   },
+   {
+    "start_s": 5573.6,
+    "seconds": 16.0,
+    "kind": "still",
+    "src": "out/bottleneck_ladder.png",
+    "by_design": true,
+    "in_source": false
+   },
+   {
+    "start_s": 5700.4,
+    "seconds": 24.8,
+    "kind": "ext",
+    "src": "6246a38:vertical-lab/out/floorspace/floorspace_textfree_silent.mp4",
+    "by_design": false,
+    "in_source": true,
+    "cut_least_alike_db": 26.3,
+    "file_least_alike_db": 26.3
+   },
+   {
+    "start_s": 5725.2,
+    "seconds": 34.0,
+    "kind": "still",
+    "src": "out/longform_verdict.png",
+    "by_design": true,
+    "in_source": false
+   }
+  ],
+  "black_count": 0,
+  "frozen_in_moving_parts": 3,
+  "frozen_in_source": 3,
+  "frozen_by_the_cut": 0,
+  "frozen_by_design": 3
+ },
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "lra_lu": 7.2,
+  "true_peak_dbtp": -1.3,
+  "ok": true
+ },
+ "narration": {
+  "lines": 97,
+  "meta_lines": 97,
+  "overlapping": 0,
+  "outside_film": 0,
+  "ok": true
+ },
+ "chapters": {
+  "count": 75,
+  "first_at_zero": true,
+  "shortest_s": 11.0,
+  "description_bytes": 4840,
+  "with_link_bytes": 4950,
+  "ok": true
+ },
+ "ok": true
+}

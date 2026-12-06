@@ -84,5 +84,5 @@
 | 1:30:50 | floor | `waste_clip.mp4` (mp4) | 117.3 | round 21 M1: r21/m1/waste_clip.mp4 in byu-vcl/vertical-lab-renders (sha256 4f45ed1cb5a1) |
 | 1:32:53 | bottlenecks | `bottleneck_ladder.png` (still) | 16.0 | committed: out/bottleneck_ladder.png at b4f77329 2026-11-08 |
 | 1:33:15 | floorspace | `floorspace_textfree_silent.mp4` (ext) | 129.6 | PR #406's branch at 6246a38: vertical-lab/out/floorspace/floorspace_textfree_silent.mp4 |
-| 1:35:25 | floorspace | `longform_verdict.png` (still) | 34.0 | committed: out/longform_verdict.png at 65e73474 2026-12-06, round 21 |
+| 1:35:25 | floorspace | `longform_verdict.png` (still) | 34.0 | committed: out/longform_verdict.png at a68260f8 2026-12-06, round 21 |
 | 1:36:05 | finale | `timelapse.mp4` (mp4) | 87.5 | round 21 M2: r21/m2/timelapse.mp4 in byu-vcl/vertical-lab-renders (sha256 bebc457f9126) |
