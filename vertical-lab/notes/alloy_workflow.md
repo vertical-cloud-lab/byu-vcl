@@ -21,7 +21,10 @@ flat bars' flow (the test bar, the comb, the ejector pins, the dip and blow, the
    and not in others, and the audit allows a held part only what it touches in its first and last frames held).
 3. **The arm lifts each one off along its own axis onto a stand.** The specimen fingers, level, take the bar 13 mm from
    its free end (the blades stand over the bar and its supports, clear of the cradle, whose channel stops 3 mm short of
-   their tips); the grasp point moves 100 mm up the bar's axis; a joint move takes it to the stand, and it slides 100 mm
+   their tips); the grasp point rises 2 mm straight up (1.4 mm off the cradle's floor and no nearer the plate's stubs,
+   0.47 mm from the support walls' cut ends), then moves 100 mm up the bar's axis (the second trial audit found each bar
+   touching its cradle, under 1.5 mm, in the first frames of a slide straight up the axis from 0.05 mm off it); a joint move takes it to
+   the stand, and it slides 100 mm
    down that cradle to 0.3 mm short of its stop. The first bar at full speed, the other three at 0.35 ("shown faster").
    The stand (our design) is the same four cradles with their stops, on a post in front of the EDM's cabinet, 175 mm
    past the lid's rest and 270 mm from the EDM dock's AprilTag post; its frame is parallel to the EDM's, so each bar goes
@@ -43,6 +46,41 @@ the plate's centre, and its left arm (x -172 to -51.5 mm about the plate's centr
 lies inside the lower guide's box (x -185 to -115, z -207 to -142) until the comb rises in section 3: a 57 x 10 x 12 mm
 overlap, under the table's top, that the movers check leaves out as a contact the comb started with. Frame 1561 (the
 lower trough 6 mm into vertical bar 1 as the comb rises) is unchanged.
+
+**The audits on this code** (`ARM_AUDIT=1 VLAB_ONLY_TRAYS=F VIZ3D_FPS=15 xvfb-run -a python3 audit_baycam.py
+alloy_workflow.py`, untagged, so out/collisions/alloy_workflow{,_mir,_baycam}.json are today's):
+
+| | before (round 21, 9/n) | after |
+| --- | --- | --- |
+| frames | 5,249 | 5,701 |
+| arm frames | 2 (1014-1015: the plate 3 mm into the depowdering rotor) | 2 (the same) |
+| moving-part frames | 1 (1561) | 1 (1561) |
+| MiR250 frames | 0 | 0 |
+| bay-camera frames | 0 | 0 |
+| nearest a bay camera comes | 429.7 mm (frame 3268, wrist 2) | 429.7 mm (frame 3772: the same moment, 504 frames on) |
+
+The insert is 504 frames (2658-3161, 33.6 s), and section 6 starts 504 frames later (3320, was 2816; the bay cameras'
+nearest moment moves by the same 504). But the clip grew by 452, not 504: sections 6 and 7 come out 52 frames (3.5 s)
+shorter than in the before audit, somewhere after frame 3772. Not traced yet; nothing else changed in the code between
+the two audits (only scene.py's `VIZ3D_ONLY`), so it is this change, most likely a joint move in section 6 or 7 planned
+with fewer via poses now that the comb and the flat plate are hidden and the stand is in. Two step-only passes would show
+which sub-steps differ (the `substeps` in each run's JSON; delete their outputs after):
+`env CH5_NAME=aw_steps1 VIZ3D_ONLY='Done: printed flat' VIZ3D_SIZE=320x180 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a
+python3 alloy_workflow.py`, and the same with `CH5_45=0 CH5_NAME=aw_steps0`. Two trial audits on the way (`ARM_AUDIT_TAG=try`) found what the design
+above answers: wrist 1 against the EDM's upper housing while the fingers pointed down the bar's axis (hence the level
+grasp), each bar touching the stand's cradle as it was let go (a part laid exactly on another; hence the 0.05 mm gap
+and the 0.3 mm short of the stop), and each bar touching its EDM cradle as the slide up its axis began (hence the 2 mm
+lift first).
+
+**Check render.** `VIZ3D_ONLY='45 deg|tank fills\.$|lifts it off its cradle|Their supports come off' CH5_TO=5
+CH5_NAME=alloy_workflow_45 VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_PROGRESS=1
+VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a python3 alloy_workflow.py` draws the insert alone, to
+out/r21v4/alloy_workflow_45.mp4 (504 frames, git-ignored) with its record beside it. Stills, in out/r21v4_stills/:
+`ch5_45_cut.jpg` (frame 2818: the wire at the last bar, sparks along its foot and its walls' roots, three bars already
+in their cradles), `ch5_45_pick.jpg` (2945: the first bar 100 mm up its axis in the specimen fingers),
+`ch5_45_stand.jpg` (2984: the bar going down the stand's cradle) and `ch5_45_done.jpg` (3161: the four on the stand).
+The status rows after the cut (the plate with the bars' stubs, the bars in their cradles) were put right after this
+render: text only, the same frames.
 
 ## Round 11: chapter 5 after Sterling's review of 2026-11-13
 

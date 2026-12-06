@@ -1379,7 +1379,7 @@ def _movie(B):
                           lambda u: E.set_head(h0 + (x0 - h0) * u)), hold=0.0, cam=CAM_45, labels=[])
         step(5.2, cut45, hold=0.2)
         sc.alpha["edm sparks"] = 0.0
-        status(sc, EDM="cut; draining")
+        status(sc, EDM="cut; draining", Plate="the bars' stubs on it, on edge", Bar="4 bars at 45 deg in their cradles")
         step(1.2, edm.move({"glow": (None, 0.0)}), hold=0.1)
         step(1.4, RB.both(edm.move({"door": (None, 1.0), "~body": (None, 0.55), "~door": (None, 0.0)}),
                           lambda u: E.set_head(x1 + (h0 - x1) * u)), hold=0.1)
@@ -1411,7 +1411,9 @@ def _movie(B):
             lin(fp(p_g, C_SPEC_OPEN), 0.8 * fast)
             grip(C_SPEC, 0.4 * fast)
             take(g)
-            lin(fp(p_g + ax45 * 100.0, C_SPEC), 0.9 * fast)          # along its own axis, off the cradle
+            up2 = np.array([0.0, 0.0, 2.0])        # 2 mm straight up first: 1.4 mm off the cradle's floor, no nearer the plate
+            lin(fp(p_g + up2, C_SPEC), 0.25 * fast)
+            lin(fp(p_g + up2 + ax45 * 100.0, C_SPEC), 0.9 * fast)    # then along its own axis, off the cradle
             Ws = sc.world("stand45")
             foot_s = b45["on_stand"][i][:3, 3]
             p_s = (Ws @ np.r_[foot_s + EO.D45 * t_g, 1.0])[:3]
