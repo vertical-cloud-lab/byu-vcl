@@ -246,7 +246,10 @@ base cameras' halves and join, which are new. Every job also replaces its cut in
   background job stopped it, at 10:28.
   - After that, its rule (stop the youngest big job below 900 MB available) ran in the session's foreground wait
     loop.
-  - Use peaked at 15.0 GB of 16, with the set-up and the 9:22 clip drawn together. Nothing was stopped.
+  - Use peaked at 15.0 GB of 16 (14,996 of 15,983 MB, at 08:44), with the set-up and the 9:22 clip drawn together.
+    The two held 8.0 and 6.6 GB, against the 6.5 GB each declared.
+  - Nothing was stopped, but it was close: 987 MB stayed available, 87 MB above the watchdog's floor. Swap reached
+    2.1 GB at 09:16, with the cabling and the 9:22 clip.
 - **The issue's one-line command** runs `basecams` straight after `queue`. `queue` only starts the jobs, detached, so
   `basecams` finds no halves and exits, and the `&&` chain stops there. Run the rest once the jobs are done (below).
 
