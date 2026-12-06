@@ -64,6 +64,35 @@
    },
    "youtube": "X0AB901iPkg"
   },
+  "alloy_powder.mp4": {
+   "job": "ch4",
+   "file": "vertical-lab/out/r21/alloy_powder.mp4",
+   "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+   "bytes": 29929151,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 3219,
+   "seconds": 214.6,
+   "rendered": "2026-12-06T10:25:08Z",
+   "audit": {
+    "file": "out/collisions/alloy_powder.json",
+    "fps": 15,
+    "frames_checked": 2634,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_powder.mp4",
+    "revision": "6e69202"
+   },
+   "youtube": "rta-NX0PJ1o"
+  },
   "alloy_prep.mp4": {
    "job": "ch6",
    "file": "vertical-lab/out/r21/alloy_prep.mp4",

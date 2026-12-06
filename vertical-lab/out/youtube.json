@@ -159,6 +159,23 @@
     ]
    }
   ],
+  "../r21/alloy_powder.mp4": [
+   {
+    "id": "rta-NX0PJ1o",
+    "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+    "bytes": 29929151,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:26:07Z",
+    "title": "Vertical cloud lab: alloy powder (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 215,
+    "file": "out/r21/alloy_powder.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_powder.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/alloy_prep.mp4": [
    {
     "id": "4HGfKHme_JM",

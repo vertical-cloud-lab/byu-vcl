@@ -1,7 +1,7 @@
 {
  "name": "alloy_powder",
  "fps": 15,
- "n_frames": 3210,
+ "n_frames": 3219,
  "size": [
   1280,
   720
@@ -863,85 +863,98 @@
    "label": "6/7",
    "caption": "The arm takes the cup off the cabinet and lowers it through the hatch onto the chamber's lift ring.",
    "start_frame": 2782,
-   "end_frame": 2803
+   "end_frame": 2812
   },
   {
    "label": "6/7",
    "caption": "The arm takes the cup off the cabinet and lowers it through the hatch onto the chamber's lift ring.",
-   "start_frame": 2804,
-   "end_frame": 2820
+   "start_frame": 2813,
+   "end_frame": 2829
   },
   {
    "label": "6/7",
    "caption": "Hatch shut. The ring lowers the cup into the chamber, film down over the tube and the detector, and the port shuts; the chamber fills with helium, which keeps loose powder in place and lets the light elements' X-rays through.",
-   "start_frame": 2821,
-   "end_frame": 2840
+   "start_frame": 2830,
+   "end_frame": 2849
   },
   {
    "label": "6/7",
    "caption": "Hatch shut. The ring lowers the cup into the chamber, film down over the tube and the detector, and the port shuts; the chamber fills with helium, which keeps loose powder in place and lets the light elements' X-rays through.",
-   "start_frame": 2841,
-   "end_frame": 2903
+   "start_frame": 2850,
+   "end_frame": 2912
   },
   {
    "label": "6/7",
    "caption": "Hatch shut. The ring lowers the cup into the chamber, film down over the tube and the detector, and the port shuts; the chamber fills with helium, which keeps loose powder in place and lets the light elements' X-rays through.",
-   "start_frame": 2904,
-   "end_frame": 2927
+   "start_frame": 2913,
+   "end_frame": 2936
   },
   {
    "label": "6/7",
    "caption": "The beam, drawn see-through: up to 50 kV from the tube; each element answers with its own X-ray lines, which the silicon drift detector counts.",
-   "start_frame": 2928,
-   "end_frame": 2966
+   "start_frame": 2937,
+   "end_frame": 2975
   },
   {
    "label": "6/7",
    "caption": "The spectrum and a composition against the run's Al-10Si target. ILLUSTRATIVE: the line energies are real, the heights and the numbers are made up for the picture; no XRF of this powder exists yet.",
-   "start_frame": 2967,
-   "end_frame": 3044
+   "start_frame": 2976,
+   "end_frame": 3053
   },
   {
    "label": "6/7",
    "caption": "The spectrum and a composition against the run's Al-10Si target. ILLUSTRATIVE: the line energies are real, the heights and the numbers are made up for the picture; no XRF of this powder exists yet.",
-   "start_frame": 3045,
-   "end_frame": 3065
+   "start_frame": 3054,
+   "end_frame": 3074
   },
   {
    "label": "6/7",
    "caption": "Tray M goes back to its slot; the cup stays in the S2 PUMA until it is unloaded with the next batch.",
-   "start_frame": 3066,
-   "end_frame": 3071
+   "start_frame": 3075,
+   "end_frame": 3080
   },
   {
    "label": "6/7",
    "caption": "Tray M goes back to its slot; the cup stays in the S2 PUMA until it is unloaded with the next batch.",
-   "start_frame": 3072,
-   "end_frame": 3089
+   "start_frame": 3081,
+   "end_frame": 3098
   },
   {
    "label": "6/7",
    "caption": "Tray M goes back to its slot; the cup stays in the S2 PUMA until it is unloaded with the next batch.",
-   "start_frame": 3090,
-   "end_frame": 3097
+   "start_frame": 3099,
+   "end_frame": 3106
   },
   {
    "label": "6/7",
    "caption": "Tray M goes back to its slot; the cup stays in the S2 PUMA until it is unloaded with the next batch.",
-   "start_frame": 3098,
-   "end_frame": 3108
+   "start_frame": 3107,
+   "end_frame": 3117
   },
   {
    "label": "6/7",
    "caption": "Tray M goes back to its slot; the cup stays in the S2 PUMA until it is unloaded with the next batch.",
-   "start_frame": 3109,
-   "end_frame": 3126
+   "start_frame": 3118,
+   "end_frame": 3135
   },
   {
    "label": "7/7",
    "caption": "The powder checked while its plate printed: its size distribution, its phases, its shape and its composition, each tray brought to an opening only when it was needed. Chapter 5 takes the printed plate out of the MIDI.",
-   "start_frame": 3129,
-   "end_frame": 3209
+   "start_frame": 3138,
+   "end_frame": 3218
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/alloy_powder.mp4",
+  "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+  "bytes": 29929151,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m1/alloy_powder.mp4",
+   "revision": "6e69202"
+  },
+  "youtube": "rta-NX0PJ1o",
+  "round": 21,
+  "run": "M1"
+ }
 }
