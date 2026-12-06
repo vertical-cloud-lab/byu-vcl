@@ -20,6 +20,12 @@ then). A unit is any group that carries props.mir250()'s body (setup_lab.Unit's 
 the clip doesn't drive (it isn't in sc.robots, so collide.py doesn't check it) is checked whole, arm included. They are
 looked for again every frame, so a unit that comes in later is checked from then on. A clip that checks its own
 MiR250s (chapter 5's alloy_workflow.py, warehouse.py) is left to it: its own check writes the same file.
+
+Round 21 (V5): ALLOW names the contacts a clip is designed to make with a part a unit carries, one by one: today only
+atom_container's stripper, where the bar on MiR250 1 holds the used head's ferrule and the head falls into the can
+beside it. An entry covers one clip, one step, one unit and its named pairs, only while the other body is free (in no
+group: let go, not carried) and only to collide.DEPTH_MM (1.5 mm) deep; every other contact in the same frame still
+counts. What it allows is reported apart, under "allowed", with the deepest reading.
 """
 from __future__ import annotations
 
@@ -37,6 +43,20 @@ import scene  # noqa: E402
 import warehouse as WH  # noqa: E402
 
 BODY = "amr body"            # props.mir250()'s first mesh: every unit is drawn with it, named "<group>/amr body"
+
+# round 21 (V5, PR #318). Sterling, 2026-12-06: "If that is the designed strip, give audit_mir.py a narrow, named
+# allowance for it rather than a general one". Each entry: the clip, its step's label, the unit, and (the unit's part,
+# the other body's group) pairs; see the docstring for the rest of the conditions.
+ALLOW = {
+    "atom_container's stripper": dict(
+        clip="atom_container", label="4/6", unit="amr",
+        pairs=(("atc head stripper bar (ours)", "atc head1"), ("atc head waste can (ours)", "atc head1")),
+        why="atom_container.py's step 4/6 with atom_brush.py's stripper: the brush's shaft drops into the 20 mm slot "
+            "of a bar across the waste can's mouth and pulls back; 3 mm into the pull the bar stops the head's 22 mm "
+            "ferrule, the head comes off the spigot and rests against the bar until it falls into the can. The bar "
+            "and the can ride on MiR250 1 ('amr'), so the freed head touches parts that unit carries, by design "
+            "(Q2's 23 frames, PR #540: 22 against the bar, one landing in the can)"),
+}
 
 
 def units(sc) -> dict[str, str | None]:
@@ -84,8 +104,35 @@ class AutoMirCheck(WH.MirCheck):
                   flush=True)
         if self.names:
             super().__call__(sc)
+            self.allow(sc)
         else:
             self.frames.append(dict(n=sc.n, label=sc.label, hits=[]))
+
+    def allow(self, sc):
+        """Move this frame's hits that an ALLOW entry covers to the frame's "allowed", each with its depth."""
+        fr = self.frames[-1]
+        rules = {k: r for k, r in ALLOW.items() if r["clip"] == sc.name and r["label"] == fr["label"]}
+        if not rules or not fr["hits"]:
+            return
+        import collide
+        world = sc._collide_world
+        keep, ok = [], []
+        for unit, part, other, group in fr["hits"]:
+            name = next((k for k, r in rules.items() if r["unit"] == unit and (part, group) in r["pairs"]
+                         and group not in sc.parent), None)          # in no group: let go, not carried
+            d = None
+            if name is not None:
+                mine = collide._subtree(sc, unit)
+                bx = next((b for n, b in world.bodies.items() if n.split("/", 1)[-1] == part and b.group in mine),
+                          None)
+                by = world.bodies.get(other)
+                if bx is not None and by is not None:
+                    d = collide.depth(bx, by, upto=collide.DEPTH_MM)
+            if d is not None and d <= collide.DEPTH_MM:
+                ok.append((unit, part, group, d, name))
+            else:
+                keep.append((unit, part, other, group))
+        fr["hits"], fr["allowed"] = keep, ok
 
     def save(self):
         if self.off:
@@ -99,6 +146,34 @@ class AutoMirCheck(WH.MirCheck):
                             "no arm among the clip's robots: all of it is checked here, a parked arm included")
                         for g, p in self.seen.items()}
         rep["by"] = "audit_mir.py (round 21): the units found in the scene (a group with props.mir250()'s body)"
+        allowed = []                            # round 21 (V5): what ALLOW covered, in runs as MirCheck.save's
+        for prev, fr in zip([None] + self.frames[:-1], self.frames):
+            got = fr.get("allowed") or []
+            if not got:
+                continue
+            key = sorted({(u, p, o, k) for u, p, o, _, k in got})
+            deep = max(d for _, _, _, d, _ in got)
+            r = allowed[-1] if allowed else None
+            if r and r["_key"] == key and r["label"] == fr["label"] and prev and prev["n"] == r["last_frame"]:
+                r["last_frame"], r["frames"] = fr["n"], r["frames"] + 1
+                r["deepest_mm"] = max(r["deepest_mm"], deep)
+            else:
+                allowed.append(dict(allowance=key[0][3], label=fr["label"], first_frame=fr["n"], last_frame=fr["n"],
+                                    frames=1, deepest_mm=deep, _key=key,
+                                    pairs=[dict(unit=u, part=p, other=o) for u, p, o, _ in key]))
+        for r in allowed:
+            r.pop("_key")
+        mine = {k: dict(r, pairs=[list(pr) for pr in r["pairs"]]) for k, r in ALLOW.items() if r["clip"] == self.sc.name}
+        if mine or allowed:
+            import collide
+            rep["allowances"] = mine
+            rep["allowance_rule"] = (f"a named pair, in its step, on its unit, while the other body is in no group, "
+                                     f"no deeper than collide.DEPTH_MM ({collide.DEPTH_MM:g} mm) by collide.depth")
+            rep["frames_allowed"] = sum(r["frames"] for r in allowed)
+            rep["allowed"] = allowed
+            print(f"{self.sc.name}: {rep['frames_allowed']} frames of named, designed contact allowed "
+                  f"({', '.join(sorted({r['allowance'] for r in allowed})) or 'none'}), deepest "
+                  f"{max([r['deepest_mm'] for r in allowed] or [0.0]):g} mm", flush=True)
         path.write_text(json.dumps(rep, indent=1) + "\n")
         return rep
 

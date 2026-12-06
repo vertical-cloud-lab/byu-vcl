@@ -1,0 +1,64 @@
+{
+ "clip": "atom_container",
+ "frames_checked": 722,
+ "frames_with_collisions": 0,
+ "runs": [],
+ "method": "ARM_AUDIT=1: the MiR250s themselves against everything visible, every frame, with FCL on the drawn meshes as collide.py checks the arms (which it does without the bases they ride on). That means the body, the cabinet, the holder and whatever stands in it, against the posts, the machines, the VLM and the other unit. Writes out/collisions/<clip>_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates and contacts, whose tops are under 35 mm. The posts' 12 mm feet are part of the posts' mesh, so they are checked.",
+ "units": {
+  "amr": "its arm ur is left to collide.py's arm check",
+  "amrB": "its arm urB is left to collide.py's arm check"
+ },
+ "by": "audit_mir.py (round 21): the units found in the scene (a group with props.mir250()'s body)",
+ "allowances": {
+  "atom_container's stripper": {
+   "clip": "atom_container",
+   "label": "4/6",
+   "unit": "amr",
+   "pairs": [
+    [
+     "atc head stripper bar (ours)",
+     "atc head1"
+    ],
+    [
+     "atc head waste can (ours)",
+     "atc head1"
+    ]
+   ],
+   "why": "atom_container.py's step 4/6 with atom_brush.py's stripper: the brush's shaft drops into the 20 mm slot of a bar across the waste can's mouth and pulls back; 3 mm into the pull the bar stops the head's 22 mm ferrule, the head comes off the spigot and rests against the bar until it falls into the can. The bar and the can ride on MiR250 1 ('amr'), so the freed head touches parts that unit carries, by design (Q2's 23 frames, PR #540: 22 against the bar, one landing in the can)"
+  }
+ },
+ "allowance_rule": "a named pair, in its step, on its unit, while the other body is in no group, no deeper than collide.DEPTH_MM (1.5 mm) by collide.depth",
+ "frames_allowed": 23,
+ "allowed": [
+  {
+   "allowance": "atom_container's stripper",
+   "label": "4/6",
+   "first_frame": 419,
+   "last_frame": 442,
+   "frames": 22,
+   "deepest_mm": 1.5,
+   "pairs": [
+    {
+     "unit": "amr",
+     "part": "atc head stripper bar (ours)",
+     "other": "atc head1"
+    }
+   ]
+  },
+  {
+   "allowance": "atom_container's stripper",
+   "label": "4/6",
+   "first_frame": 446,
+   "last_frame": 446,
+   "frames": 1,
+   "deepest_mm": 0.3,
+   "pairs": [
+    {
+     "unit": "amr",
+     "part": "atc head waste can (ours)",
+     "other": "atc head1"
+    }
+   ]
+  }
+ ]
+}
