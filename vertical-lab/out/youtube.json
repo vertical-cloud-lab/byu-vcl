@@ -121,6 +121,25 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/alloy_charge.mp4": [
+   {
+    "id": "X0AB901iPkg",
+    "sha256": "101ba1f0847e68a5f888f64b2d595a2f162187ed6e058298e06682f381754c6e",
+    "bytes": 38738604,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T09:28:25Z",
+    "title": "Vertical cloud lab, alloy route 1/4: charge cups dosed, weighed, and pressed under vacuum (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 321,
+    "file": "out/r21/alloy_charge.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_charge.mp4)",
+    "replaces": [
+     "fqSIWLsmMHk"
+    ]
+   }
+  ],
   "../r21/alloy_workflow.mp4": [
    {
     "id": "dE0QzV0Ajc8",
@@ -963,7 +982,8 @@
     "commit": "9075221",
     "uploaded": "2026-11-04T09:18:05Z",
     "title": "Vertical cloud lab, alloy route 1/4: charge cups dosed, weighed, and pressed under vacuum",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "X0AB901iPkg"
    }
   ],
   "alloy_charge_vacuum.mp4": [
