@@ -365,17 +365,21 @@ def description(cut: str, rec: dict, commit: str) -> str:
                  "",
                  "Every 3-D shot is cut from the clip file round 21's long-form plays, not from a video copy: "
                  f"{lf}",
-                 "It replaces the 1 December edition, cut from round 18: https://www.youtube.com/watch?v=q08kX-WFmWQ",
+                 "It replaces every earlier highlight, the newest the 1 December edition, cut from round 18: "
+                 "https://www.youtube.com/watch?v=q08kX-WFmWQ",
                  ""] + chap + [
                  "",
                  "Each shot in the full video:"]
+        # PR #406's cut starts at 5595.6 s in the long-form (out/longform.json), so this shot's 85.5 s is at 5681;
+        # the verdict card starts at 5725.2
+        extra = {"floorspace": 5681, "verdict": 5725}
         for p in rec["parts"]:
             s = p.get("source") or {}
             if s.get("in_longform_link"):
                 lines.append(f"{p['title']}: {s['in_longform_link']}")
-        lines += ["Floor space (#406): " + f"https://youtu.be/{R.LONGFORM['id']}?t=5595",
-                  "Is the vertical lab worth it? (#410): " + f"https://youtu.be/{R.LONGFORM['id']}?t=5725",
-                  "",
+            elif p["part"] in extra:
+                lines.append(f"{p['title']}: https://youtu.be/{R.LONGFORM['id']}?t={extra[p['part']]}")
+        lines += ["",
                   "A 3-D animation of a design study at BYU's Vertical Cloud Lab, not footage of a working lab: two "
                   "Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms on MiR250 mobile "
                   "bases work at their openings and at the floor machines. Panels that aren't measured are badged "
@@ -404,7 +408,8 @@ def description(cut: str, rec: dict, commit: str) -> str:
              "the stations along its alloy route; then the lab at speed. A 3-D animation of a design study, not "
              "footage of a working lab. Narrated.",
              "",
-             "It replaces the 2 December cut, from an older long-form: https://www.youtube.com/watch?v=RR4JHfYZnk0",
+             "It replaces every earlier overview, the newest the 2 December cut, from an older long-form: "
+             "https://www.youtube.com/watch?v=RR4JHfYZnk0",
              ""] + chap + [
              "",
              "Instruments sit on powered trays inside Kardex vertical lift modules, which bring a tray to an opening "

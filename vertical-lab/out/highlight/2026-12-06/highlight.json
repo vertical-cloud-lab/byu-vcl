@@ -955,5 +955,12 @@
    "start_s": 216.7,
    "seconds": 7.0
   }
- ]
+ ],
+ "kept": {
+  "repo": "byu-vcl/vertical-lab-renders",
+  "path": "r21/v8/vertical_lab_highlight_2026-12-06.mp4",
+  "revision": "9e2f742",
+  "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+  "manifest": "out/r21v8.json"
+ }
 }
