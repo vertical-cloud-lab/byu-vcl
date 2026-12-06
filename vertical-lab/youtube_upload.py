@@ -537,10 +537,19 @@ def table(rec: dict) -> Path:
     extra = [(rel, u) for rel, lst in rec["videos"].items() if rel.startswith("../highlight/") for u in lst]
     if extra:
         hl, ov = rec.get("highlight", {}), rec.get("overview", {})
+        allv = {u["id"]: u for _, u in extra}
+
+        def now_is(v):                        # the current one's privacy, and which superseded ones are public too
+            return allv[v]["privacy"] if v in allv else "not recorded"
+
+        def also(d):
+            a = d.get("also_public") or []
+            return (f"; superseded but still public: {', '.join(_link(v) for v in a)}" if a else "")
         lines += ["## Highlights and overviews", "",
-                  f"Cut from the long-forms by `highlight.py` and `highlight_overview.py` (PR #390). **The current "
-                  f"highlight is {_link(hl.get('current'))} (unlisted); the public one is still November's, "
-                  f"{_link(hl.get('newest_public'))}. The current overview is {_link(ov.get('current'))} (unlisted).**", "",
+                  "Cut from the long-forms as YouTube served them by `highlight.py` and `highlight_overview.py` (PR "
+                  "#390) until round 21, part 4, which recut both from the kept clip files with `highlight_r21.py`. "
+                  f"**The current highlight is {_link(hl.get('current'))} ({now_is(hl.get('current'))}){also(hl)}. "
+                  f"The current overview is {_link(ov.get('current'))} ({now_is(ov.get('current'))}){also(ov)}.**", "",
                   "| Kind | File | Video | Status | Length | Uploaded (UTC) | Cut from | Replaced by |",
                   "|---|---|---|---|---|---|---|---|"]
         digests = {rel: sha256(MP4 / rel) for rel in {r for r, _ in extra} if (MP4 / rel).exists()}

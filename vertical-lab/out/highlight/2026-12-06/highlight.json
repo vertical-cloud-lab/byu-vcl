@@ -962,5 +962,24 @@
   "revision": "9e2f742",
   "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
   "manifest": "out/r21v8.json"
- }
+ },
+ "youtube": [
+  {
+   "id": "ka0Jadq1s9I",
+   "url": "https://www.youtube.com/watch?v=ka0Jadq1s9I",
+   "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+   "privacy": "public",
+   "privacy_read_back": "public",
+   "title": "The vertical cloud lab, December 2026: the alloy route, safety and floor space (3-D, narrated)",
+   "notified_subscribers": false,
+   "description_commit": "ef5320a",
+   "supersedes": [
+    "q08kX-WFmWQ",
+    "b3kamYpyCpo",
+    "lnpVq8JvnJM",
+    "Br2IlDjcysY"
+   ],
+   "uploaded": "2026-12-06T15:20:18Z"
+  }
+ ]
 }

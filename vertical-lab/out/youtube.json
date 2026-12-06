@@ -16,8 +16,7 @@
     "kind": "highlight",
     "seconds": 218,
     "cut_from": "round 16's long-form (YWbplBXPC84) and the twin's round-5 preview (Ty6njW-GF74)",
-    "record": "out/highlight/2026-11-28/highlight.json",
-    "newest_public": true
+    "record": "out/highlight/2026-11-28/highlight.json"
    }
   ],
   "../highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4": [
@@ -61,13 +60,12 @@
     "uploaded": "2026-12-01T18:08:35Z",
     "title": "The vertical cloud lab, December 2026: the alloy route, the safety batch and the digital twin (3-D)",
     "privacy": "unlisted",
-    "superseded_by": null,
+    "superseded_by": "ka0Jadq1s9I",
     "notified_subscribers": false,
     "kind": "highlight",
     "seconds": 226,
     "cut_from": "round 18's long-form (ivSOQAFFWHM) and the twin's round-5 preview (Ty6njW-GF74)",
-    "record": "out/highlight/2026-12-01/highlight.json",
-    "current": true
+    "record": "out/highlight/2026-12-01/highlight.json"
    }
   ],
   "../highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4": [
@@ -79,13 +77,63 @@
     "uploaded": "2026-12-02T23:29:09Z",
     "title": "The vertical cloud lab: an overview (3-D, December 2026)",
     "privacy": "unlisted",
-    "superseded_by": null,
+    "superseded_by": "hhlSLno8VHI",
     "notified_subscribers": false,
     "kind": "overview",
     "seconds": 81,
     "cut_from": "round 19's long-form (IGm5YZ55c0I)",
-    "record": "out/highlight/2026-12-02-overview/overview.json",
-    "current": true
+    "record": "out/highlight/2026-12-02-overview/overview.json"
+   }
+  ],
+  "../highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4": [
+   {
+    "id": "hhlSLno8VHI",
+    "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+    "bytes": 24967089,
+    "commit": "ef5320a",
+    "uploaded": "2026-12-06T15:20:20Z",
+    "title": "The vertical cloud lab: an overview (3-D, narrated, December 2026)",
+    "privacy": "public",
+    "superseded_by": null,
+    "notified_subscribers": false,
+    "kind": "overview",
+    "seconds": 81,
+    "cut_from": "round 21's kept clip files, the ones x6InOLb7cOE plays (not a video copy)",
+    "record": "out/highlight/2026-12-06-overview/overview.json",
+    "hf": "r21/v8/vertical_lab_overview_2026-12-06.mp4",
+    "replaces": [
+     "RR4JHfYZnk0",
+     "Wv_pjhXhscs",
+     "-TYKu-9WcVo"
+    ],
+    "current": true,
+    "newest_public": true
+   }
+  ],
+  "../highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4": [
+   {
+    "id": "ka0Jadq1s9I",
+    "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+    "bytes": 36444598,
+    "commit": "ef5320a",
+    "uploaded": "2026-12-06T15:20:18Z",
+    "title": "The vertical cloud lab, December 2026: the alloy route, safety and floor space (3-D, narrated)",
+    "privacy": "public",
+    "superseded_by": null,
+    "notified_subscribers": false,
+    "kind": "highlight",
+    "seconds": 224,
+    "cut_from": "round 21's kept clip files, the ones x6InOLb7cOE plays (not a video copy)",
+    "record": "out/highlight/2026-12-06/highlight.json",
+    "hf": "r21/v8/vertical_lab_highlight_2026-12-06.mp4",
+    "replaces": [
+     "q08kX-WFmWQ",
+     "b3kamYpyCpo",
+     "lnpVq8JvnJM",
+     "Br2IlDjcysY"
+    ],
+    "current": true,
+    "newest_public": true
    }
   ],
   "../highlight/vertical_lab_highlight_r15.mp4": [
@@ -2836,7 +2884,7 @@
    }
   ]
  },
- "status_read_at": "2026-12-06T14:21:08Z",
+ "status_read_at": "2026-12-06T15:22:44Z",
  "longform": {
   "current": "x6InOLb7cOE",
   "current_round": "round 21",
@@ -2850,14 +2898,18 @@
   "note": "The newest long-form (round 21, x6InOLb7cOE) is public, uploaded with subscribers not notified. It supersedes every earlier long-form. Two of those are still public, round 15's 79FL6mTFSsI and round 12's G6_1FtXHmKI, and rounds 16-19 are unlisted: the upload token can't change a video's privacy (youtube/README.md), so they stay as they are until a @claude-youtube run changes them."
  },
  "highlight": {
-  "current": "q08kX-WFmWQ",
-  "newest_public": "b3kamYpyCpo",
-  "note": "December's highlight (cut from round 18) is unlisted; November's is still the public one."
+  "current": "ka0Jadq1s9I",
+  "newest_public": "ka0Jadq1s9I",
+  "also_public": [
+   "b3kamYpyCpo"
+  ],
+  "note": "Round 21, part 4 (2026-12-06): the highlight, recut from round 21's kept clip files (highlight_r21.py), is ka0Jadq1s9I, public, subscribers not notified. It supersedes q08kX-WFmWQ, b3kamYpyCpo, lnpVq8JvnJM, Br2IlDjcysY, each left as it was (b3kamYpyCpo still public): the upload token can't change a video's privacy, so a @claude-youtube run would."
  },
  "overview": {
-  "current": "RR4JHfYZnk0",
-  "newest_public": null,
-  "note": "Both overviews are unlisted."
+  "current": "hhlSLno8VHI",
+  "newest_public": "hhlSLno8VHI",
+  "also_public": [],
+  "note": "Round 21, part 4 (2026-12-06): the overview, recut from round 21's kept clip files (highlight_r21.py), is hhlSLno8VHI, public, subscribers not notified. It supersedes RR4JHfYZnk0, Wv_pjhXhscs, -TYKu-9WcVo, each left as it was: the upload token can't change a video's privacy, so a @claude-youtube run would."
  },
  "elsewhere": [
   {

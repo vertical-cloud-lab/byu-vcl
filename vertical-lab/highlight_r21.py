@@ -32,7 +32,9 @@ encoded once more. This edition takes each shot's frames straight from the clip 
     python3 highlight_r21.py build overview             # -> out/highlight/2026-12-06-overview/
     python3 highlight_r21.py audit highlight            # -> check/cut_audit.json, check/contact_sheet.png
     python3 highlight_r21.py narration-check highlight  # -> check/narration_check.json, check/lines.ogg
-    python3 highlight_r21.py upload highlight --privacy public
+    python3 highlight_r21.py keep highlight             # -> byu-vcl/vertical-lab-renders r21/v8/, out/r21v8.json
+    python3 highlight_r21.py upload highlight --privacy public   # notifySubscribers=False; after a passing audit
+    python3 highlight_r21.py youtube-record             # both uploads into out/youtube.json, superseded_by set
 """
 from __future__ import annotations
 
@@ -779,7 +781,7 @@ def part_record(p: dict) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["fetch", "bandscan", "build", "stills", "audit", "narration-check", "sheet",
-                                    "keep", "upload", "lines"])
+                                    "keep", "upload", "youtube-record", "lines"])
     ap.add_argument("cut", nargs="?", choices=list(CUTS))
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     a = ap.parse_args()

@@ -532,5 +532,23 @@
   "revision": "4016720",
   "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
   "manifest": "out/r21v8.json"
- }
+ },
+ "youtube": [
+  {
+   "id": "hhlSLno8VHI",
+   "url": "https://www.youtube.com/watch?v=hhlSLno8VHI",
+   "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+   "privacy": "public",
+   "privacy_read_back": "public",
+   "title": "The vertical cloud lab: an overview (3-D, narrated, December 2026)",
+   "notified_subscribers": false,
+   "description_commit": "ef5320a",
+   "supersedes": [
+    "RR4JHfYZnk0",
+    "Wv_pjhXhscs",
+    "-TYKu-9WcVo"
+   ],
+   "uploaded": "2026-12-06T15:20:20Z"
+  }
+ ]
 }

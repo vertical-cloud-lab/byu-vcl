@@ -1,6 +1,6 @@
 # The vertical-lab videos on YouTube
 
-Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json). Privacy and length in the first two tables are as the channel reported them on 2026-12-06T14:21:08Z; the upload token can't change a video's privacy, so an older video stays up, as it was uploaded, until a `@claude-youtube` run removes it.
+Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json). Privacy and length in the first two tables are as the channel reported them on 2026-12-06T15:22:44Z; the upload token can't change a video's privacy, so an older video stays up, as it was uploaded, until a `@claude-youtube` run removes it.
 
 ## The long-form
 
@@ -27,15 +27,17 @@ Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json)
 
 ## Highlights and overviews
 
-Cut from the long-forms by `highlight.py` and `highlight_overview.py` (PR #390). **The current highlight is [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) (unlisted); the public one is still November's, [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo). The current overview is [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) (unlisted).**
+Cut from the long-forms as YouTube served them by `highlight.py` and `highlight_overview.py` (PR #390) until round 21, part 4, which recut both from the kept clip files with `highlight_r21.py`. **The current highlight is [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) (public); superseded but still public: [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo). The current overview is [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) (public).**
 
 | Kind | File | Video | Status | Length | Uploaded (UTC) | Cut from | Replaced by |
 |---|---|---|---|---|---|---|---|
-| overview | [`vertical_lab_overview_2026-12-02.mp4`](highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) | unlisted, current | 1:21 | 2026-12-02 23:29 | round 19's long-form (IGm5YZ55c0I) |  |
-| highlight | [`vertical_lab_highlight_2026-12-01.mp4`](highlight/2026-12-01/vertical_lab_highlight_2026-12-01.mp4) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) | unlisted, current | 3:46 | 2026-12-01 18:08 | round 18's long-form (ivSOQAFFWHM) and the twin's round-5 preview (Ty6njW-GF74) |  |
+| overview | [`vertical_lab_overview_2026-12-06.mp4`](highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4) | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) | **public**, current, **the newest public one** | 1:21 | 2026-12-06 15:20 | round 21's kept clip files, the ones x6InOLb7cOE plays (not a video copy) |  |
+| highlight | [`vertical_lab_highlight_2026-12-06.mp4`](highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4) | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) | **public**, current, **the newest public one** | 3:44 | 2026-12-06 15:20 | round 21's kept clip files, the ones x6InOLb7cOE plays (not a video copy) |  |
+| overview | [`vertical_lab_overview_2026-12-02.mp4`](highlight/2026-12-02-overview/vertical_lab_overview_2026-12-02.mp4) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) | unlisted | 1:21 | 2026-12-02 23:29 | round 19's long-form (IGm5YZ55c0I) | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |
+| highlight | [`vertical_lab_highlight_2026-12-01.mp4`](highlight/2026-12-01/vertical_lab_highlight_2026-12-01.mp4) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) | unlisted | 3:46 | 2026-12-01 18:08 | round 18's long-form (ivSOQAFFWHM) and the twin's round-5 preview (Ty6njW-GF74) | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |
 | overview | [`vertical_lab_overview_2026-11-30.mp4`](highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4) | [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) | unlisted | 1:14 | 2026-11-30 15:28 | round 16's long-form (YWbplBXPC84) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) |
 | overview | an earlier cut of `vertical_lab_overview_2026-11-30.mp4`, not in the repo | [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) | unlisted | 1:14 | 2026-11-30 14:14 | round 16's long-form (YWbplBXPC84) | [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) |
-| highlight | [`vertical_lab_highlight_2026-11-28.mp4`](highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) | **public**, **the newest public one** | 3:38 | 2026-11-28 08:40 | round 16's long-form (YWbplBXPC84) and the twin's round-5 preview (Ty6njW-GF74) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) |
+| highlight | [`vertical_lab_highlight_2026-11-28.mp4`](highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) | **public** | 3:38 | 2026-11-28 08:40 | round 16's long-form (YWbplBXPC84) and the twin's round-5 preview (Ty6njW-GF74) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) |
 | highlight | [`vertical_lab_highlight_r15.mp4`](highlight/vertical_lab_highlight_r15.mp4) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) | unlisted | 2:42 | 2026-11-25 23:35 | round 15's long-form (79FL6mTFSsI) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) |
 | highlight | an earlier cut of `vertical_lab_highlight_r15.mp4`, not in the repo | [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY) | unlisted | 2:49 | 2026-11-25 22:22 | round 15's long-form (79FL6mTFSsI) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) |
 

@@ -483,6 +483,55 @@ def keep(cut: str):
     return e
 
 
+def youtube_record(_cut: str | None = None):
+    """out/youtube.json: each cut's upload under ../highlight/<edition>/<file> (as the earlier editions are), with
+    replaces (every earlier highlight or overview, as Sterling listed them) and hf (its copy under r21/v8/); on the
+    upload each one replaced directly, superseded_by; the highlight and overview summaries. Privacy is read back by
+    `python3 youtube_upload.py status` afterwards."""
+    import youtube_upload as Y
+    y = Y.load_record()
+    for cut in ("highlight", "overview"):
+        c = R.CUTS[cut]
+        r, mp4 = record(cut)
+        v = r["youtube"][-1]
+        rel = f"../highlight/{c['edition']}/{mp4.name}"
+        entry = dict(id=v["id"], sha256=v["sha256"], bytes=mp4.stat().st_size, commit=v["description_commit"],
+                     uploaded=v["uploaded"], title=v["title"], privacy=v.get("privacy_read_back") or v["privacy"],
+                     superseded_by=None, notified_subscribers=False, kind=cut, seconds=int(round(r["seconds"])),
+                     cut_from="round 21's kept clip files, the ones x6InOLb7cOE plays (not a video copy)",
+                     record=f"out/highlight/{c['edition']}/{c['record']}", hf=r["kept"]["path"],
+                     replaces=R.SUPERSEDES[cut], current=True, newest_public=True)
+        lst = y["videos"].setdefault(rel, [])
+        lst[:] = [u for u in lst if u["id"] != v["id"]] + [entry]
+        for lst2 in y["videos"].values():
+            for u in lst2:
+                if u["id"] in R.SUPERSEDES[cut]:
+                    u.pop("current", None)
+                    u.pop("newest_public", None)
+                    if not u.get("superseded_by"):
+                        u["superseded_by"] = v["id"]
+    y["highlight"] = {"current": y["videos"][f"../highlight/{R.CUTS['highlight']['edition']}/"
+                                             f"{R.CUTS['highlight']['name']}.mp4"][-1]["id"],
+                      "newest_public": None, "also_public": [], "note": ""}
+    y["overview"] = {"current": y["videos"][f"../highlight/{R.CUTS['overview']['edition']}/"
+                                           f"{R.CUTS['overview']['name']}.mp4"][-1]["id"],
+                     "newest_public": None, "also_public": [], "note": ""}
+    for cut in ("highlight", "overview"):
+        cur = y[cut]["current"]
+        ups = [u for rel, lst in y["videos"].items() if rel.startswith("../highlight/") for u in lst
+               if u.get("kind") == cut]
+        y[cut]["newest_public"] = cur
+        y[cut]["also_public"] = [u["id"] for u in sorted(ups, key=lambda u: u["uploaded"], reverse=True)
+                                 if u["id"] != cur and u.get("privacy") == "public"]
+        y[cut]["note"] = (f"Round 21, part 4 (2026-12-06): the {cut}, recut from round 21's kept clip files "
+                          f"(highlight_r21.py), is {cur}, public, subscribers not notified. It supersedes "
+                          f"{', '.join(R.SUPERSEDES[cut])}, each left as it was"
+                          + (f" ({', '.join(y[cut]['also_public'])} still public)" if y[cut]["also_public"] else "")
+                          + ": the upload token can't change a video's privacy, so a @claude-youtube run would.")
+    Y.save_record(y)
+    print(json.dumps({k: y[k] for k in ("highlight", "overview")}, indent=1))
+
+
 TITLES = {"highlight": "The vertical cloud lab, December 2026: the alloy route, safety and floor space (3-D, narrated)",
           "overview": "The vertical cloud lab: an overview (3-D, narrated, December 2026)"}
 
