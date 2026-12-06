@@ -257,6 +257,23 @@
     "replaces": []
    }
   ],
+  "../r21/base_cameras.mp4": [
+   {
+    "id": "HxonxsuIvO0",
+    "sha256": "fa58776cabf7566ab0123aa0636d47cdacdcc62eb3d8530295d65941d152ccdd",
+    "bytes": 13154391,
+    "commit": "c8dfa94",
+    "uploaded": "2026-12-06T10:38:56Z",
+    "title": "Vertical cloud lab: base cameras (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 46,
+    "file": "out/r21/base_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/base_cameras_atomizer.mp4": [
    {
     "id": "vwKEQFPcqsk",

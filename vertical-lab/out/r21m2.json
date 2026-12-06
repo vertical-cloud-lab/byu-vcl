@@ -238,6 +238,28 @@
    },
    "youtube": "AIwBv4Kyq-c"
   },
+  "base_cameras.mp4": {
+   "job": "",
+   "file": "vertical-lab/out/r21/base_cameras.mp4",
+   "sha256": "fa58776cabf7566ab0123aa0636d47cdacdcc62eb3d8530295d65941d152ccdd",
+   "bytes": 13154391,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 1380,
+   "seconds": 46.0,
+   "rendered": "2026-12-06T10:38:46Z",
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/base_cameras.mp4",
+    "revision": "0f92e7c"
+   },
+   "youtube": "HxonxsuIvO0"
+  },
   "base_cameras_atomizer.mp4": {
    "job": "basecams_atom",
    "file": "vertical-lab/out/r21/base_cameras_atomizer.mp4",
