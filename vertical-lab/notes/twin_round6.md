@@ -1924,8 +1924,8 @@ Two seeds show what the switches do, not how big their effects are.
 
   Round 6's and 6b's suites pass, with three grid tests updated for round 6c's grid (the decade's 12 seeds, generous
   stock only, and round 6c's groups priced from tier 1's). `test_like6` and `test_market6` pass. All 62 tests passed
-  on `6264e08`. On the final tree `87e6095`, whose only change is the experiment `nostock` and its test, the grid and
-  timing tests pass.
+  on `6264e08`, and again on the final tree `87e6095` (in 907 s), whose only change is the experiment `nostock` and
+  its test.
 * **The GP check's round 6c reference** ([`checks/gpcheck_r6c.json`](../out/twin6/checks/gpcheck_r6c.json)) comes
   from `python -m twin.gpcheck6 write-r6c`: the three short BOFN and pKGFN runs, with Sterling's answers on and
   generous stock. It was written on this job's AMD EPYC 7763 on twin tree `6264e08`. Its kernel probe matched tier 1's
