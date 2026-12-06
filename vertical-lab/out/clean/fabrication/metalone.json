@@ -1,0 +1,84 @@
+{
+ "name": "fabrication/metalone",
+ "fps": 30,
+ "n_frames": 657,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/8",
+   "caption": "The chamber door swings open on its left-hand hinge.",
+   "start_frame": 0,
+   "end_frame": 74
+  },
+  {
+   "label": "2/8",
+   "caption": "A 100 mm build plate goes onto the platform in the build well.",
+   "start_frame": 75,
+   "end_frame": 143
+  },
+  {
+   "label": "3/8",
+   "caption": "Door shut; the chamber is purged with argon. Drawn see-through from here.",
+   "start_frame": 144,
+   "end_frame": 206
+  },
+  {
+   "label": "4/8",
+   "caption": "The recoater spreads a layer of powder from the dosing hopper over the plate.",
+   "start_frame": 207,
+   "end_frame": 260
+  },
+  {
+   "label": "5/8",
+   "caption": "The fibre laser (200 W at launch) melts the layer's cross-section, spot by spot.",
+   "start_frame": 261,
+   "end_frame": 329
+  },
+  {
+   "label": "6/8",
+   "caption": "The platform drops a layer; the recoater spreads fresh powder over it.",
+   "start_frame": 330,
+   "end_frame": 383
+  },
+  {
+   "label": "7/8",
+   "caption": "",
+   "start_frame": 384,
+   "end_frame": 452
+  },
+  {
+   "label": "8/8",
+   "caption": "The platform drops a layer; the recoater spreads fresh powder over it.",
+   "start_frame": 453,
+   "end_frame": 506
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 507,
+   "end_frame": 575
+  },
+  {
+   "label": "8/8",
+   "caption": "Three layers drawn, 3 mm each; real ones are 20-60 um. 1000 mm tall, so it stands beside the VLM.",
+   "start_frame": 576,
+   "end_frame": 656
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/fabrication/metalone.mp4",
+  "sha256": "87d0145b56420a19a0f075e43ae16c4b420c2be9bdef297c4d6ae4ceb81daa1f",
+  "bytes": 700461,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/fabrication/metalone.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "QMJ6oSsDEvw",
+  "round": 21,
+  "run": "V3"
+ }
+}

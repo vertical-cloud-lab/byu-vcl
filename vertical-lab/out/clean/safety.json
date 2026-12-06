@@ -73,5 +73,18 @@
    "start_frame": 806,
    "end_frame": 828
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/safety.mp4",
+  "sha256": "4556d9e6bda9851e1d97435f00621e46f8686ed65cc0b7c38d41469f19b55228",
+  "bytes": 5001914,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/safety.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "TOi_Ggtxcrg",
+  "round": 21,
+  "run": "V3"
+ }
 }

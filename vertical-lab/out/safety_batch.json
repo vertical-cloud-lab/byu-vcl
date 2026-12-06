@@ -1066,7 +1066,153 @@
    ],
    "hits": [],
    "ok": true,
-   "settled": "moved: on a post at the rePowder's back corner, where people come to it",
+   "settled": "moved: on a post at the rePowder's back corner, where people come to it; round 21: its HEARING PROTECTION sign over it, at eye level (#487's row)",
+   "topics": [
+    "exposure-monitoring"
+   ]
+  },
+  {
+   "key": "lift bay",
+   "kind": "liftbay",
+   "at": [
+    -10100.0,
+    -7900.0
+   ],
+   "solid": [
+    -11900,
+    -8300,
+    -7900,
+    -5500
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: #484 puts it in receiving (6,000 ft2 and up); the west strip by exit W, the one spot that passes the checks and opens onto the aisle; a MiR Fleet forbidden zone",
+   "topics": [
+    "working-at-height"
+   ]
+  },
+  {
+   "key": "fall-protection gear cabinet",
+   "kind": "cab",
+   "at": [
+    -8800.0,
+    -8500.0
+   ],
+   "solid": [
+    -9250,
+    -8350,
+    -8500,
+    -8000
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: beside the bay, behind its back edge, its doors to the bay; the bay's 120 V, 20 A GFCI receptacle on its front",
+   "topics": [
+    "working-at-height"
+   ]
+  },
+  {
+   "key": "PAPR charging shelf",
+   "kind": "papr",
+   "at": [
+    -11833.0,
+    1950.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on the respirator cabinet, outside every classified area (the TR-642 charger isn't intrinsically safe)",
+   "topics": [
+    "respiratory-protection"
+   ]
+  },
+  {
+   "key": "respirator wash station",
+   "kind": "washsink",
+   "at": [
+    -11500.0,
+    3867.0
+   ],
+   "solid": [
+    -11800,
+    -11200,
+    3387,
+    3867
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved: the batch had sent it to the gowning room (PR #344); #472 puts it beside the cabinet on the clean side, apart from #462's sink: on a small stand against the north wall in the corner past the cabinet (on rack W north of the cabinet it shut the corner off from the doors: 21 cells)",
+   "topics": [
+    "respiratory-protection"
+   ]
+  },
+  {
+   "key": "boundary post, powder area",
+   "kind": "signpost",
+   "at": [
+    -8300.0,
+    2620.0
+   ],
+   "solid": [
+    -8415,
+    -8275,
+    2470,
+    2770
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: at the boundary facing people going in (#472), the binder in its pocket below, about 1.2 m up (#486)",
+   "topics": [
+    "respiratory-protection",
+    "chemical-hygiene-plan"
+   ]
+  },
+  {
+   "key": "SDS station, people's door",
+   "kind": "sds",
+   "at": [
+    3690.0,
+    -12900.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "moved: the batch's row had it on #483's entrance board; on the south wall 1.2 m east of the people's door, between its e-stop and its sink",
+   "topics": [
+    "chemical-hygiene-plan"
+   ]
+  },
+  {
+   "key": "designated-area sign, glovebox",
+   "kind": "wallcase",
+   "at": [
+    -7702.0,
+    900.0
+   ],
+   "solid": null,
+   "hits": [],
+   "ok": true,
+   "settled": "as proposed: on the glovebox's west face, where its glove ports are",
+   "topics": [
+    "chemical-hygiene-plan"
+   ]
+  },
+  {
+   "key": "DustTrak, packaging",
+   "kind": "dusttrak",
+   "at": [
+    10400.0,
+    2800.0
+   ],
+   "solid": [
+    10070,
+    10730,
+    2040,
+    2800
+   ],
+   "hits": [],
+   "ok": true,
+   "settled": "moved (round 21 merge): stored and charged in a cabinet on rack N's south face behind the packaging bench, west of the ICP-MS station's shower (V3's spot on rack E at y 600 is in that station's lane), the tripod in front, carried to a station's AirGradient",
    "topics": [
     "exposure-monitoring"
    ]
@@ -1596,7 +1742,7 @@
    "key": "respirator cabinet",
    "footprint": [
     -11833,
-    -11531,
+    -11529,
     1645,
     2255
    ],
@@ -1678,6 +1824,51 @@
    "z": [
     1200,
     1331
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "PAPR charging shelf",
+   "footprint": [
+    -11833,
+    -11533,
+    1645,
+    2280
+   ],
+   "z": [
+    1800,
+    2180
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "SDS station, people's door",
+   "footprint": [
+    3520,
+    3860,
+    -12900,
+    -12802
+   ],
+   "z": [
+    1000,
+    2600
+   ],
+   "hits": [],
+   "ok": true
+  },
+  {
+   "key": "designated-area sign, glovebox",
+   "footprint": [
+    -7708,
+    -7702,
+    700,
+    1100
+   ],
+   "z": [
+    1450,
+    1750
    ],
    "hits": [],
    "ok": true
@@ -1852,7 +2043,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 5.04,
-   "cells_over_1m_added": 1059,
+   "cells_over_1m_added": 1632,
    "ok": true
   },
   "tour": {
@@ -1860,7 +2051,7 @@
    "farthest_m": 16.5,
    "cells_cut_off": 0,
    "worst_added_m": 6.62,
-   "cells_over_1m_added": 2419,
+   "cells_over_1m_added": 3251,
    "ok": true
   }
  },
@@ -2110,13 +2301,13 @@
   },
   {
    "topic": "respiratory-protection",
-   "item": "respirator wash station, fit-test kit",
-   "why": "the gowning or control room (PR #344)"
+   "item": "fit-test kit and the programme's records",
+   "why": "the office or control room, not the lab floor (#472); round 21 brought the wash station onto the floor beside the cabinet"
   },
   {
    "topic": "working-at-height",
-   "item": "lift bay, gear cabinet, drop-zone kit, roof hatch, skylight screens",
-   "why": "receiving and the roof (PR #344)"
+   "item": "roof-hatch guardrail, skylight screens, the roof ladder's safety system, gas-detector cal ports at the columns",
+   "why": "the building's roof and its ladder (PR #344), and #464's heads; round 21 put the lift bay, the gear cabinet and the drop-zone kit on the floor"
   },
   {
    "topic": "exhausted-enclosures-combitac-exhaust",
@@ -2150,8 +2341,8 @@
   },
   {
    "topic": "chemical-hygiene-plan",
-   "item": "SDS tablet stations",
-   "why": "one on the people's door's board (#483's entrance board); the rest at PR #344's building doors"
+   "item": "SDS tablet stations at receiving and the powder room's door; the label printer; the thermoanemometer; the QR codes",
+   "why": "PR #344's 6,000 and 10,000 ft2 rooms; kept in the control room; labels on trays, hoods and cabinets. Round 21 drew the people's door's station, the metal powders' binder and the glovebox's designated-area sign"
   },
   {
    "topic": "lockout-tagout",
@@ -2175,8 +2366,8 @@
   },
   {
    "topic": "exposure-monitoring",
-   "item": "the powder room's two AirGradients, the outdoor Open Air, the DustTrak",
-   "why": "PR #344's rooms, the roof, the control room"
+   "item": "the powder room's and the clean-side door's AirGradients, the outdoor Open Air, the plant's NOISE sign",
+   "why": "PR #344's rooms, the corridor side of the people's door, the roof; the sign only if the noise survey finds 85 dBA. Round 21 drew the DustTrak and the rePowder's HEARING PROTECTION sign"
   },
   {
    "topic": "visitors",
@@ -2262,7 +2453,10 @@
    "kits, glovebox"
   ],
   "chemical-hygiene-plan": [
-   "airflow monitor, hood"
+   "airflow monitor, hood",
+   "boundary post, powder area",
+   "SDS station, people's door",
+   "designated-area sign, glovebox"
   ],
   "fire-blanket-burn-kit": [
    "burn station",
@@ -2288,7 +2482,10 @@
   ],
   "respiratory-protection": [
    "respirator cabinet",
-   "used-filter can"
+   "used-filter can",
+   "PAPR charging shelf",
+   "respirator wash station",
+   "boundary post, powder area"
   ],
   "powder-grounding-bonding": [
    "bond plate, sieving cell",
@@ -2309,12 +2506,17 @@
   "exposure-monitoring": [
    "AirGradient, machining cell",
    "earplugs, rePowder",
+   "DustTrak, packaging",
    "kits, rePowder",
    "kits, between the Shuttles",
    "kits, Aconity MIDI",
    "kits, DED",
    "kits, EOS M 400-4",
    "kits, glovebox"
+  ],
+  "working-at-height": [
+   "lift bay",
+   "fall-protection gear cabinet"
   ],
   "exhausted-enclosures-combitac-exhaust": [
    "exhaust headers"

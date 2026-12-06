@@ -54,6 +54,10 @@ import render_r19  # noqa: F401  (rounds 17's and 19's job-table changes, and ev
 R.R16 = R.OUT / "r21"
 R.COMMON["VIZ3D_HD_DIR"] = "r21"
 R.LOGS = R.Path("/tmp/rl21")
+# round 21, group B (#517): the check render of the four topics' new props (#484, #472, #486, #487): the safety walk's
+# five new stops and a close-up, in the walk's own whole-lab scene. Not a long-form clip (the walk is `safety_batch`)
+R.JOBS["safety_props"] = (["point_of_use_batch.py", "props"], {"VLAB_ONLY_TRAYS": ""}, 4500, R.FPS_HEAVY,
+                          ["safety_batch_r21_props.mp4"])
 
 GAS = "the Aconity's gas panel 145 mm further back (round 17 moved it after these frames)"
 AG = "the machining cell's AirGradient 300 mm lower on its fence (round 19)"

@@ -121,5 +121,18 @@
    "start_frame": 2139,
    "end_frame": 2294
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/vlm_coupling.mp4",
+  "sha256": "92f296d4da4873e0decea6eb6caffb226a2583b4a991e5bc00c700d104b8da2c",
+  "bytes": 15797892,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/vlm_coupling.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "wu6JNEw7YWo",
+  "round": 21,
+  "run": "V3"
+ }
 }

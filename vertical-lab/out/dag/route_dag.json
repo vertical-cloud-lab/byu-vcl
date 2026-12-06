@@ -12,7 +12,20 @@
     "Chapter 1: the composition becomes charge cups, dosed, weighed and pressed."
    ],
    "mp4": "out/mp4/dag/route_dag_ch1.mp4",
-   "png": "out/dag/route_dag_ch1.png"
+   "png": "out/dag/route_dag_ch1.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch1.mp4",
+    "sha256": "62c989551af29f1cbd0d00ea418d1dd304fe7bb143154c48e1cc43b6f7aabb0b",
+    "bytes": 288056,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch1.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "7OnsMz56Aks",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "2": {
    "seconds": 6.87,
@@ -20,7 +33,20 @@
     "Chapter 2: melt and atomize. Its output is powder quality."
    ],
    "mp4": "out/mp4/dag/route_dag_ch2.mp4",
-   "png": "out/dag/route_dag_ch2.png"
+   "png": "out/dag/route_dag_ch2.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch2.mp4",
+    "sha256": "40e05c4c592ed072289b11ae3e747a10e0266b1f64f84dfc4faee5e5707d47cc",
+    "bytes": 113088,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch2.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "ZHc9z9qSHNA",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "3": {
    "seconds": 6.87,
@@ -28,7 +54,20 @@
     "Chapter 3: sieve the powder and print. Is the build dense and crack-free?"
    ],
    "mp4": "out/mp4/dag/route_dag_ch3.mp4",
-   "png": "out/dag/route_dag_ch3.png"
+   "png": "out/dag/route_dag_ch3.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch3.mp4",
+    "sha256": "18fe1c33d3c0aa6a5d86bb1ab3cb090029a3d640961224e1dceec25551bf65e6",
+    "bytes": 178577,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch3.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "C51cM7YlIKk",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "4": {
    "seconds": 6.87,
@@ -36,7 +75,20 @@
     "Chapter 4: while the build prints, the kept powder is checked: size, phases, composition, shape. Powder quality, measured."
    ],
    "mp4": "out/mp4/dag/route_dag_ch4.mp4",
-   "png": "out/dag/route_dag_ch4.png"
+   "png": "out/dag/route_dag_ch4.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch4.mp4",
+    "sha256": "6378ae05dded8d079628203b68a7ccce52efe8df0eab6222d477f79c45c56ce6",
+    "bytes": 184871,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch4.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "ycckbU619ao",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "5": {
    "seconds": 6.87,
@@ -44,7 +96,20 @@
     "Chapter 5: cut bars, heat-treat them, pull them at room and elevated temperature. Strength is what the objective scores."
    ],
    "mp4": "out/mp4/dag/route_dag_ch5.mp4",
-   "png": "out/dag/route_dag_ch5.png"
+   "png": "out/dag/route_dag_ch5.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch5.mp4",
+    "sha256": "426324861a1358d53e19ce7e45c59cbf48033f75b58437fa34d4512586e7f09d",
+    "bytes": 217122,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch5.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "-0L2Y6fngso",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "6": {
    "seconds": 6.87,
@@ -52,7 +117,20 @@
     "Chapter 6: sections cut, mounted and polished, so the build's pores and cracks can be seen."
    ],
    "mp4": "out/mp4/dag/route_dag_ch6.mp4",
-   "png": "out/dag/route_dag_ch6.png"
+   "png": "out/dag/route_dag_ch6.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch6.mp4",
+    "sha256": "c7b55ee9d1e4237ad35f634a71b2d87f5c5fdeb1f5575e47dad0d769dfe71388",
+    "bytes": 197045,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch6.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "vgfS3ISE7m8",
+    "round": 21,
+    "run": "V3"
+   }
   },
   "7": {
    "seconds": 6.87,
@@ -60,7 +138,20 @@
     "Chapter 7: cheaper looks at the same nodes, from the trays."
    ],
    "mp4": "out/mp4/dag/route_dag_ch7.mp4",
-   "png": "out/dag/route_dag_ch7.png"
+   "png": "out/dag/route_dag_ch7.png",
+   "kept": {
+    "file": "vertical-lab/out/r21/dag/route_dag_ch7.mp4",
+    "sha256": "c2ff1b01a386398a370c9b0d046e2fa08559c9d6a5e37f0ed7e6e5c3c265220c",
+    "bytes": 197244,
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v3/dag/route_dag_ch7.mp4",
+     "revision": "1ba1a1d"
+    },
+    "youtube": "Ez2N03Dodio",
+    "round": 21,
+    "run": "V3"
+   }
   }
  }
 }

@@ -318,7 +318,7 @@ ENTRIES = {
                            h=520.0, mat="pou_red", post=True, search=(-6400.0, -4500.0, -1900.0, -1260.0)),
     # ---- #472 respirators: the cabinet at the powder area's clean side, the used-filter can at the dirty side
     "respirator cabinet": E("wallcase", -11833.0, 1950.0, 90.0, ("respiratory-protection",), z=900.0, w=610.0,
-                            d=300.0, h=900.0, mat="pou_white", band="pou_blue",
+                            d=300.0, h=900.0, mat="pou_white", band="pou_blue", door_sign="sb_blue",
                             settled="as proposed (#452's clean side): on rack W beside #483's west PPE board, with "
                                     "the PAPR charging shelf on top"),
     "used-filter can": E("can", -7650.0, 2550.0, 0.0, ("respiratory-protection",), r=160.0, h=480.0,
@@ -359,9 +359,68 @@ ENTRIES = {
                                      in_rect=("machining",),
                                      settled="as proposed: on the cell's guard by its dock"),
     "earplugs, rePowder": E("wallcase", -2525.0, -200.0, 0.0, ("exposure-monitoring",), z=1300.0, w=180.0,
-                            d=120.0, h=300.0, mat="pou_orange", post=True,
+                            d=120.0, h=300.0, mat="pou_orange", post=True, sign=("sb_blue", "pou_white"),
                             search=(-3300.0, -1600.0, -600.0, 200.0),
-                            settled="moved: on a post at the rePowder's back corner, where people come to it"),
+                            settled="moved: on a post at the rePowder's back corner, where people come to it; round "
+                                    "21: its HEARING PROTECTION sign over it, at eye level (#487's row)"),
+    # ---- round 21 (integration plan V3, notes/integration-plan-2026-12-05.md): what four topics had only on paper.
+    # #484 working at height: the lift's bay, its gear cabinet and the drop-zone kit. #484 puts them in receiving from
+    # 6,000 ft2 and nowhere at 3,000 ft2 ("not on the model's floor, whose 3.0 m aisle has no spare 9 m2"). Searched on
+    # this floor at 200 mm steps, a 2.4 x 3.6 m bay clears every check in two places only: the west strip by exit W
+    # and the north-east corner behind the packaging bench. The corner is a trap: a GS-3246's 1.17 m chassis can't
+    # pass the 820 mm between the Aconity and the bench or the 739 mm between the bench and rack E, so the bay is the
+    # west strip's, open to the aisle's west end, where the lift drives out. It stands in front of the gallery
+    # glazing's north half (y -7900 to -6457 of -9124 to -6457): visitors see the lift, and the EOS strip past it
+    "lift bay": E("liftbay", -10100.0, -7900.0, 180.0, ("working-at-height",), w=3600.0, d=2400.0,
+                  lead_to=(-1650.0, 65.0),
+                  settled="moved: #484 puts it in receiving (6,000 ft2 and up); the west strip by exit W, the one "
+                          "spot that passes the checks and opens onto the aisle; a MiR Fleet forbidden zone"),
+    "fall-protection gear cabinet": E("cab", -8800.0, -8500.0, 180.0, ("working-at-height",), w=900.0, d=500.0,
+                                      h=1800.0, mat="sb_grey", band="sb_yellow", doors=2, gfci=True,
+                                      settled="as proposed: beside the bay, behind its back edge, its doors to the "
+                                              "bay; the bay's 120 V, 20 A GFCI receptacle on its front"),
+    # #472 respiratory protection: the PAPR shelf the cabinet's settled text had, the wash station beside it (the
+    # batch sent it to the gowning room, PR #344; #472's own row puts it beside the cabinet on the clean side), the
+    # RESPIRATOR REQUIRED sign at the boundary. The fit-test kit stays off the floor (#472: office or control room)
+    "PAPR charging shelf": E("papr", -11833.0, 1950.0, 90.0, ("respiratory-protection",), z=1800.0,
+                             settled="as proposed: on the respirator cabinet, outside every classified area (the "
+                                     "TR-642 charger isn't intrinsically safe)"),
+    "respirator wash station": E("washsink", -11500.0, WALL_N, 0.0, ("respiratory-protection",),
+                                 settled="moved: the batch had sent it to the gowning room (PR #344); #472 puts it "
+                                         "beside the cabinet on the clean side, apart from #462's sink: on a small "
+                                         "stand against the north wall in the corner past the cabinet (on rack W "
+                                         "north of the cabinet it shut the corner off from the doors: 21 cells)"),
+    # #472's boundary sign and #486's printed SDS binder for the metal powders share a post at the mat, where people
+    # go into the powder area (#486: "outside the powder room's door ... beside the station where there is one")
+    "boundary post, powder area": E("signpost", -8300.0, 2620.0, -90.0, ("respiratory-protection",
+                                                                        "chemical-hygiene-plan"),
+                                    items=[(1450.0, 1850.0, 300.0, 4.0, "sb_blue", "pou_white"),
+                                           (1030.0, 1410.0, 300.0, 90.0, "pou_red", "pou_white")],
+                                    search=(-8700.0, -8000.0, 2300.0, 2700.0),
+                                    settled="as proposed: at the boundary facing people going in (#472), the binder "
+                                            "in its pocket below, about 1.2 m up (#486)"),
+    # #486 chemical hygiene plan: the SDS station, the designated-area sign
+    "SDS station, people's door": E("sds", 3690.0, WALL_S, 180.0, ("chemical-hygiene-plan",), z=1220.0,
+                                    settled="moved: the batch's row had it on #483's entrance board; on the south "
+                                            "wall 1.2 m east of the people's door, between its e-stop and its sink"),
+    "designated-area sign, glovebox": E("wallcase", -7702.0, 900.0, -90.0, ("chemical-hygiene-plan",), z=1450.0,
+                                        w=400.0, d=4.0, h=300.0, mat="pou_white", band="sb_red",
+                                        in_rect=("glovebox",),
+                                        settled="as proposed: on the glovebox's west face, where its glove ports are"),
+    # #487 exposure monitoring: the DustTrak, where #487 keeps it at 3,000 ft2 (the other layouts: the control room)
+    # round 21 merge (#318): V3 put it on rack E at y 600, in bays that V2 opened for the ICP-MS station (rack E's bays
+    # 2 and 3, y -3714 to 1772), so the merged check found it in that station's MiR dock, lane, post and route zone. Rack
+    # E's next face north, bay 4, has no spot left: there the cabinet stands in the ICP-MS shower's spray floor (y 2500
+    # and below), or shuts off the 0.9 m pocket between rack N's east end and rack E (y 2600 to 3200: 28 to 4 egress
+    # cells cut off), or its person's room lands inside rack N (y 3300 and up). So it moved to rack N's south face behind the
+    # packaging bench, the nearest spot that passes the place, hanging and egress checks (x 9000 to 10900 searched;
+    # from x 10500 east it is in the shower's spray floor)
+    "DustTrak, packaging": E("dusttrak", 10400.0, 2800.0, 0.0, ("exposure-monitoring",),
+                             search=(9000.0, 10900.0, 2800.0, 2800.0),
+                             settled="moved (round 21 merge): stored and charged in a cabinet on rack N's south face "
+                                     "behind the packaging bench, west of the ICP-MS station's shower (V3's spot on rack "
+                                     "E at y 600 is in that station's lane), the tripod in front, carried to a "
+                                     "station's AirGradient"),
     # ---- #478 hot stations: the Meltio cell's new post, and the landing plates
     "post, Meltio cell": E("kitpost", 7100.0, -9600.0, 0.0, ("fire-blanket-burn-kit",), kits=("blanket", "burn"),
                            search=(6950.0, 7350.0, -10200.0, -9000.0)),
@@ -398,9 +457,11 @@ ROWS_OFF_FLOOR = [
      "zone in PR #344's buildings; not on #318's floor"),
     ("hand-wash-sinks", "S2 (the powder room's door) and S3 (receiving)", "rooms in PR #344's 6,000 and 10,000 ft2 "
      "buildings; on #318's floor the powder boundary's sink is #483's west sink"),
-    ("respiratory-protection", "respirator wash station, fit-test kit", "the gowning or control room (PR #344)"),
-    ("working-at-height", "lift bay, gear cabinet, drop-zone kit, roof hatch, skylight screens", "receiving and the "
-     "roof (PR #344)"),
+    ("respiratory-protection", "fit-test kit and the programme's records", "the office or control room, not the lab "
+     "floor (#472); round 21 brought the wash station onto the floor beside the cabinet"),
+    ("working-at-height", "roof-hatch guardrail, skylight screens, the roof ladder's safety system, gas-detector cal "
+     "ports at the columns", "the building's roof and its ladder (PR #344), and #464's heads; round 21 put the lift "
+     "bay, the gear cabinet and the drop-zone kit on the floor"),
     ("exhausted-enclosures-combitac-exhaust", "wet collector, fume fan and stack, ducted balance enclosure",
      "outside, on the roof, and in the powder room (PR #344)"),
     ("exhausted-enclosures-combitac-exhaust", "duct docks, tray ports, downcomers", "in the slots, on the trays and "
@@ -414,8 +475,10 @@ ROWS_OFF_FLOOR = [
     ("gas-cylinders", "ICP-MS dewar's dolly and helium; tray M's helium and its O2 sensor; pipe labels", "with the "
      "ICP-MS station (round 21 V2: on the floor, its dewar drawn with it; the dolly and helium not modelled); on tray "
      "M; labels"),
-    ("chemical-hygiene-plan", "SDS tablet stations", "one on the people's door's board (#483's entrance board); the "
-     "rest at PR #344's building doors"),
+    ("chemical-hygiene-plan", "SDS tablet stations at receiving and the powder room's door; the label printer; the "
+     "thermoanemometer; the QR codes", "PR #344's 6,000 and 10,000 ft2 rooms; kept in the control room; labels on "
+     "trays, hoods and cabinets. Round 21 drew the people's door's station, the metal powders' binder and the "
+     "glovebox's designated-area sign"),
     ("lockout-tagout", "P1 cut-offs, P3 valves, P4 receptacles, P6 covers, labels, placards", "on the trays, inline "
      "on the supplies, on the MiR250s, on the machines"),
     ("sharps-broken-glass", "cans and tongs inside the glovebox and the depowdering box; chip bins, hooks, blade "
@@ -424,8 +487,9 @@ ROWS_OFF_FLOOR = [
      "floor", "on the trays, in the lifts, at the building's doors; the floor is a finish, not a prop"),
     ("electrical-safety", "arc-flash labels, GFCI receptacles in the junction boxes, tray F's breakers", "labels "
      "and parts of existing boxes"),
-    ("exposure-monitoring", "the powder room's two AirGradients, the outdoor Open Air, the DustTrak", "PR #344's "
-     "rooms, the roof, the control room"),
+    ("exposure-monitoring", "the powder room's and the clean-side door's AirGradients, the outdoor Open Air, the "
+     "plant's NOISE sign", "PR #344's rooms, the corridor side of the people's door, the roof; the sign only if the "
+     "noise survey finds 85 dBA. Round 21 drew the DustTrak and the rePowder's HEARING PROTECTION sign"),
     ("visitors", "gallery room and screen, PPE station, bins, beacon, sign-in, briefing cards", "on the corridor "
      "side of the wall, outside this floor"),
     ("flammable-corrosive-storage", "ICP-MS hood's trays and spill kit; tray A's spill cups and leak sensor; the "
@@ -469,6 +533,19 @@ def local_rects(e) -> tuple:
         return (-e["w"] / 2, e["w"] / 2, -20.0, 0.0), None
     if k == "floorsign":
         return (-200.0, 200.0, -200.0, 200.0), None
+    # round 21 (#484, #472, #487): the lift's bay is its whole marked rectangle, back on y = 0 (the lift, the kit and the
+    # room to walk round it and plug it in are inside); the wash station and the DustTrak's stand take floor and want
+    # a person's room in front
+    if k == "liftbay":
+        return (-e["w"] / 2, e["w"] / 2, -e["d"], 0.0), None
+    if k == "washsink":
+        return (-300.0, 300.0, -480.0, 0.0), (-300.0, 300.0, -1080.0, -480.0)
+    if k == "dusttrak":
+        return (-330.0, 330.0, -760.0, 0.0), (-330.0, 330.0, -1260.0, -760.0)
+    if k == "signpost":
+        w = max(it[2] for it in e["items"])
+        d = max(it[3] for it in e["items"])
+        return (-max(w / 2, 100.0), max(w / 2, 100.0), -d - 25.0, 25.0), (-w / 2, w / 2, -d - 625.0, -d - 25.0)
     return None, None
 
 
@@ -812,6 +889,8 @@ def _mats():
         # into a mesh 3 mm tall, which collide.Movers takes as floor (FLOOR_MM): merged with the batch's tall steel
         # parts, a MiR250 driving onto a plate read as 32 frames of collision in chapter 5's first round-18 render
         "sb_plate": (0.74, 0.76, 0.78, 1.0, 0.7),
+        # round 21: the SDS station's tablet screen (#486)
+        "sb_screen": (0.62, 0.86, 0.98, 1.0, 0.6),
     })
     return S
 
@@ -825,6 +904,11 @@ def _c(x, y, z0, r, h, d=(0, 0, 1), res=24):
 
 
 def _a(p, name, mesh, mat):
+    # round 21: a part of the same name in another material is kept apart. safety._add merges by name and keeps the
+    # last material, so until round 21 the gas bank's cylinders were all one colour, the RESPIRATOR REQUIRED plate
+    # took the SDS binder's red, and each striped tape or chain (the lift bay's, the viewing bay's belts) one colour
+    if name in p and p[name][1] != mat:
+        name = f"{name} {mat}"
     _pu()._add(p, name, mesh, mat)
 
 
@@ -853,6 +937,9 @@ def cab_parts(e) -> dict:
         _a(p, "cab handle", _b(w / 2 - 70, w / 2 - 50, -d - 22, -d, h * 0.45, h * 0.45 + 150), "sb_dark")
     if e.get("band"):
         _a(p, "cab band", _b(-w / 2 + 30, w / 2 - 30, -d - 2, -d, h - 260, h - 140), e["band"])
+    if e.get("gfci"):                 # round 21 (#484): the lift bay's 120 V, 20 A GFCI receptacle, its in-use cover
+        _a(p, "cab gfci box", _b(-w / 2 + 40, -w / 2 + 160, -d - 75, -d, 420, 580), "sb_grey")
+        _a(p, "cab gfci cover", _b(-w / 2 + 50, -w / 2 + 150, -d - 85, -d - 75, 430, 570), "sb_glass")
     return p
 
 
@@ -877,12 +964,19 @@ def wallcase_parts(e) -> dict:
     p: dict = {}
     w, d, h, z = e["w"], e["d"], e["h"], e["z"]
     y0 = 0.0
+    sign = e.get("sign")              # round 21: (face, band) of a sign over the case (#487's HEARING PROTECTION)
     if e.get("post"):
-        _post(p, max(z + h + 150.0, 1600.0))
+        _post(p, max(z + h + (420.0 if sign else 150.0), 1600.0))
         y0 = -21.0
     _a(p, "case", _b(-w / 2, w / 2, y0 - d, y0, z, z + h), e["mat"])
     if e.get("band"):
         _a(p, "case band", _b(-w / 2 + 20, w / 2 - 20, y0 - d - 2, y0 - d, z + h - 90, z + h - 30), e["band"])
+    if sign:
+        sw = max(w, 250.0)
+        _a(p, "case sign", _b(-sw / 2, sw / 2, y0 - 4, y0, z + h + 40, z + h + 340), sign[0])
+        _a(p, "case sign band", _b(-sw / 2 + 15, sw / 2 - 15, y0 - 6, y0 - 4, z + h + 250, z + h + 320), sign[1])
+    if e.get("door_sign"):            # round 21 (#472): RESPIRATORS on the cabinet's door
+        _a(p, "case door sign", _b(-w * 0.3, w * 0.3, y0 - d - 4, y0 - d, z + h * 0.45, z + h * 0.62), e["door_sign"])
     if e.get("cross"):
         _cross(p, 0.0, y0 - d - 1, z + h / 2, min(w, h) * 0.45)
     if e.get("stool"):
@@ -1240,6 +1334,173 @@ def headers_parts(e) -> dict:
     return p
 
 
+# ------------------------------------------------------------------------- round 21: four topics' props (#484, #472,
+# #486, #487), what the integration plan's V3 found close to documents only (notes/integration-plan-2026-12-05.md)
+def _tape_rect(p, x0, x1, y0, y1, t=100.0, step=150.0):
+    """A taped outline, yellow and black stripes t wide, 1.5 mm up (the bay's MiR Fleet forbidden zone)."""
+    for (a0, a1, b0, b1, along) in ((x0, x1, y0, y0 + t, "x"), (x0, x1, y1 - t, y1, "x"), (x0, x0 + t, y0 + t, y1 - t, "y"),
+                                    (x1 - t, x1, y0 + t, y1 - t, "y")):
+        L = (a1 - a0) if along == "x" else (b1 - b0)
+        for i in range(int(math.ceil(L / step))):
+            mat = "sb_hatch_y" if i % 2 == 0 else "sb_hatch_k"
+            if along == "x":
+                _a(p, "bay tape", _b(a0 + i * step, min(a0 + (i + 1) * step, a1), b0, b1, 0.0, 1.5), mat)
+            else:
+                _a(p, "bay tape", _b(a0, a1, b0 + i * step, min(b0 + (i + 1) * step, b1), 0.0, 1.5), mat)
+
+
+def liftbay_parts(e) -> dict:
+    """#484's lift bay (round 21): the taped bay (w along local x, d deep; its back on y = 0), a 32 ft electric slab
+    scissor parked in it (Genie GS-3246 class: 1,170 x 2,440 mm chassis, 2.4 m stowed with the rails up), its charger
+    lead to the GFCI receptacle on the gear cabinet behind the bay, and the drop-zone kit kept standing round the lift:
+    eight stanchions with chain and the two OVERHEAD WORK - KEEP OUT signs on it (working-at-height.md sections 4-6)."""
+    p: dict = {}
+    w, d = e["w"], e["d"]
+    _tape_rect(p, -w / 2, w / 2, -d, 0.0)
+    yc = -d / 2
+    L2, W2 = 1220.0, 585.0
+    # the lift: wheels, chassis, the folded scissor stack, the deck, the rails, the control box
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            y0 = yc - W2 + 10 if sy < 0 else yc + W2 - 140
+            _a(p, "lift wheels", _c(sx * (L2 - 330), y0, 190, 190, 130, d=(0, 1, 0), res=20), "sb_dark")
+    _a(p, "lift chassis", _b(-L2, L2, yc - W2 + 150, yc + W2 - 150, 110, 690), "sb_orange")
+    _a(p, "lift chassis", _b(-L2 + 520, L2 - 520, yc - W2, yc + W2, 300, 690), "sb_orange")
+    for sy in (-1, 1):
+        yy = yc + sy * (W2 - 120)
+        for i, z in enumerate((700.0, 800.0, 900.0, 1000.0)):
+            _a(p, "lift scissors", _b(-L2 + 120, L2 - 120, yy - 35, yy + 35, z, z + 70), "sb_dark")
+    _a(p, "lift deck", _b(-L2, L2, yc - W2, yc + W2, 1080, 1180), "sb_steel")
+    for x in (-L2 + 20, 0.0, L2 - 20):
+        for sy in (-1, 1):
+            yy = yc + sy * (W2 - 20)
+            _a(p, "lift rails", _b(x - 20, x + 20, yy - 20, yy + 20, 1180, 2280), "sb_yellow")
+    for sy in (-1, 1):
+        yy = yc + sy * (W2 - 20)
+        for z in (1700.0, 2240.0):
+            _a(p, "lift rails", _b(-L2, L2, yy - 20, yy + 20, z, z + 40), "sb_yellow")
+    for x in (-L2 + 20, L2 - 20):
+        for z in (1700.0, 2240.0):
+            _a(p, "lift rails", _b(x - 20, x + 20, yc - W2, yc + W2, z, z + 40), "sb_yellow")
+    _a(p, "lift control box", _b(L2 - 300, L2 - 60, yc - W2 - 120, yc - W2 + 20, 1960, 2160), "sb_dark")
+    # the charger lead: from the chassis' back end along the floor to the gear cabinet's GFCI box (e["lead_to"],
+    # local x, y of the box's face)
+    lx, ly = e.get("lead_to", (-1100.0, 100.0))
+    xs = -L2 if lx < 0 else L2
+    _a(p, "lift charger lead", _b(xs - 16 if xs < 0 else xs, xs if xs < 0 else xs + 16, yc - 8, yc + 8, 0, 320),
+       "sb_dark")
+    _a(p, "lift charger lead", _b(min(xs, lx), max(xs, lx), yc - 8, yc + 8, 0, 16), "sb_dark")
+    _a(p, "lift charger lead", _b(lx - 8, lx + 8, min(yc, ly - 40), max(yc, ly - 40), 0, 16), "sb_dark")
+    _a(p, "lift charger lead", _b(lx - 8, lx + 8, ly - 56, ly - 40, 0, 500), "sb_dark")
+    # the drop-zone kit: eight stanchions 300 mm in from the tape, chained round the lift, two signs on the chain
+    inx, iny = w / 2 - 300.0, 300.0
+    pts = [(-inx, -iny), (0.0, -iny), (inx, -iny), (inx, yc), (inx, -d + iny), (0.0, -d + iny), (-inx, -d + iny),
+           (-inx, yc)]
+    for x, y in pts:
+        _a(p, "kit stanchions", _c(x, y, 0, 30, 960, res=12), "sb_yellow")
+        _a(p, "kit stanchion bases", _c(x, y, 0, 160, 25, res=16), "sb_dark")
+    for i in range(len(pts)):
+        (xa, ya), (xb, yb) = pts[i], pts[(i + 1) % len(pts)]
+        n = max(int(math.hypot(xb - xa, yb - ya) // 200), 1)
+        for k in range(n):
+            a_ = (xa + (xb - xa) * k / n, ya + (yb - ya) * k / n)
+            b_ = (xa + (xb - xa) * (k + 1) / n, ya + (yb - ya) * (k + 1) / n)
+            _a(p, "kit chain", _b(min(a_[0], b_[0]) - 6, max(a_[0], b_[0]) + 6, min(a_[1], b_[1]) - 6,
+                                 max(a_[1], b_[1]) + 6, 850, 862), "sb_hatch_y" if k % 2 == 0 else "sb_hatch_k")
+    for y in (-iny, -d + iny):                 # OVERHEAD WORK - KEEP OUT, on the long sides' chain
+        _a(p, "kit sign", _b(-720, -280, y - 3, y + 3, 560, 840), "sb_yellow")
+        _a(p, "kit sign band", _b(-700, -300, y - 5, y + 5, 760, 820), "sb_hatch_k")
+    return p
+
+
+def papr_parts(e) -> dict:
+    """#472's PAPR charging shelf on the respirator cabinet (round 21): a steel shelf, the 3M TR-642 charger with four
+    TR-830 batteries, a TR-800 blower and its hood (the cabinet's settled text had it; nothing drew it)."""
+    p: dict = {}
+    z = e["z"]
+    _a(p, "papr shelf", _b(-305, 305, -300, 0, z, z + 20), "sb_steel")
+    _a(p, "papr charger", _b(-280, 120, -230, -30, z + 20, z + 110), "sb_dark")
+    for i in range(4):
+        x = -250 + i * 95
+        _a(p, "papr batteries", _b(x, x + 70, -200, -60, z + 110, z + 180), "pou_black")
+        _a(p, "papr charger lights", _b(x + 20, x + 50, -234, -230, z + 60, z + 85), "sb_green")
+    _a(p, "papr blower", _b(150, 290, -230, -80, z + 20, z + 210), "sb_dark")
+    _a(p, "papr hood", _c(220, -150, z + 210, 110, 170, res=20), "sb_white")
+    return p
+
+
+def washsink_parts(e) -> dict:
+    """#472's respirator wash station beside the cabinet (round 21), on a small stand: a stainless basin, its mixing valve
+    (tempered water held under 43 C, 1910.134 App. B-2), a gooseneck, the drying rack and the cleaning kit."""
+    p: dict = {}
+    for x in (-250, 250):
+        _a(p, "wash stand", _b(x - 20, x + 20, -420, -380, 0, 800), "sb_steel")
+        _a(p, "wash stand", _b(x - 20, x + 20, -40, 0, 0, 1750), "sb_steel")
+    _a(p, "wash stand", _b(-270, 270, -40, 0, 1710, 1750), "sb_steel")
+    _a(p, "wash basin", _b(-250, 250, -440, -20, 800, 960), "sb_steel")
+    _a(p, "wash basin water", _b(-210, 210, -400, -60, 900, 905), "sb_glass")
+    _a(p, "wash drain", _c(0, -200, 300, 25, 500, res=12), "sb_steel")
+    _a(p, "wash mixing valve", _b(-80, 80, -80, -20, 1000, 1150), "sb_grey")
+    _a(p, "wash gooseneck", _c(0, -60, 1150, 12, 160, res=10), "sb_steel")
+    _a(p, "wash gooseneck", _c(0, -60, 1310, 12, 160, d=(0, -1, 0), res=10), "sb_steel")
+    _a(p, "wash drying rack", _b(-230, 230, -260, -20, 1380, 1392), "sb_steel")
+    for x in (-180, -60, 60, 180):
+        _a(p, "wash drying rack", _b(x - 6, x + 6, -250, -30, 1392, 1600), "sb_steel")
+    _a(p, "wash kit", _b(-230, 0, -160, -20, 1210, 1340), "pou_white")
+    _a(p, "wash kit band", _b(-225, -5, -162, -160, 1290, 1320), "sb_blue")
+    return p
+
+
+def sds_parts(e) -> dict:
+    """#486's SDS station (round 21): a tablet in a locked steel wall enclosure, kiosk mode, the screen's centre at z
+    (1.22 m), a green SDS header, its PoE conduit up the wall."""
+    p: dict = {}
+    z = e["z"]
+    _a(p, "sds enclosure", _b(-170, 170, -90, 0, z - 220, z + 220), "sb_dark")
+    _a(p, "sds screen", _b(-125, 125, -93, -90, z - 90, z + 85), "sb_screen")
+    _a(p, "sds header", _b(-150, 150, -93, -90, z + 120, z + 200), "sb_green")
+    _a(p, "sds lock", _c(150, -90, z - 150, 10, 8, d=(0, -1, 0), res=10), "sb_steel")
+    _a(p, "sds conduit", _c(0, -20, z + 220, 12, 2600.0 - z - 220, res=10), "sb_steel")
+    return p
+
+
+def signpost_parts(e) -> dict:
+    """A strut post with what hangs on its front (round 21: the powder boundary's RESPIRATOR REQUIRED sign, #472, and
+    the metal powders' printed SDS binder in its pocket, #486). items: (z0, z1, w, d, mat, band or None)."""
+    p: dict = {}
+    top = max(it[1] for it in e["items"])
+    _post(p, top + 120.0)
+    for z0, z1, w, d, mat, band in e["items"]:
+        _a(p, "post item", _b(-w / 2, w / 2, -21 - d, -21, z0, z1), mat)
+        if band:
+            _a(p, "post item band", _b(-w / 2 + 15, w / 2 - 15, -23 - d, -21 - d, z1 - (z1 - z0) * 0.3, z1 - 15),
+               band)
+    return p
+
+
+def dusttrak_parts(e) -> dict:
+    """#487's DustTrak (round 21): its charging cabinet against the rack, and the photometer on its tripod in front of
+    it, the inlet 1.45 m up, ready to be carried to a station's AirGradient."""
+    p: dict = {}
+    _a(p, "dusttrak cabinet", _b(-300, 300, -400, 0, 50, 1050), "sb_grey")
+    for x in (-260, 260):
+        _a(p, "dusttrak cabinet feet", _b(x - 25, x + 25, -360, -40, 0, 50), "sb_dark")
+    _a(p, "dusttrak cabinet band", _b(-270, 270, -402, -400, 880, 980), "sb_orange")
+    _a(p, "dusttrak cabinet handle", _b(200, 220, -422, -400, 500, 650), "sb_dark")
+    cx, cy, hub = 0.0, -560.0, 980.0
+    for a in (90.0, 210.0, 330.0):
+        fx, fy = cx + 190.0 * math.cos(math.radians(a)), cy + 190.0 * math.sin(math.radians(a))
+        v = np.array([cx - fx, cy - fy, hub])
+        _a(p, "dusttrak tripod legs", _c(fx, fy, 0.0, 12, float(np.linalg.norm(v)), d=tuple(v / np.linalg.norm(v)),
+                                         res=8), "sb_dark")
+    _a(p, "dusttrak tripod column", _c(cx, cy, hub, 16, 140, res=10), "sb_dark")
+    _a(p, "dusttrak", _b(cx - 110, cx + 110, cy - 70, cy + 70, hub + 140, hub + 440), "sb_white")
+    _a(p, "dusttrak display", _b(cx - 70, cx + 70, cy - 72, cy - 70, hub + 280, hub + 390), "sb_dark")
+    _a(p, "dusttrak inlet", _c(cx + 50, cy, hub + 440, 14, 50, res=10), "sb_steel")
+    _a(p, "dusttrak charger lead", _b(cx - 6, cx + 6, cy, -400, hub + 160, hub + 172), "sb_dark")
+    return p
+
+
 BUILDERS = {"cab": cab_parts, "can": can_parts, "fbox": fbox_parts, "wallcase": wallcase_parts,
             "abcwall": abcwall_parts, "door": door_parts, "wall": wall_parts, "glazing": glazing_parts, "stanchions": stanchion_parts,
             "floorsign": floorsign_parts, "exitsign": exitsign_parts, "hornstrobe": hornstrobe_parts,
@@ -1247,7 +1508,10 @@ BUILDERS = {"cab": cab_parts, "can": can_parts, "fbox": fbox_parts, "wallcase": 
             "handtruck": handtruck_parts, "gaspanel": gaspanel_parts, "h2": h2_parts, "roofbox": roofbox_parts,
             "plate": plate_parts, "bondpoint": bondpoint_parts, "airgradient": airgradient_parts,
             "table": table_parts, "shield": shield_parts, "kitboard": kitboard_parts, "elecbay": elecbay_parts,
-            "headers": headers_parts, "kitpost": lambda e: kitboard_parts(e, post=True)}
+            "headers": headers_parts, "kitpost": lambda e: kitboard_parts(e, post=True),
+            # round 21
+            "liftbay": liftbay_parts, "papr": papr_parts, "washsink": washsink_parts, "sds": sds_parts,
+            "signpost": signpost_parts, "dusttrak": dusttrak_parts}
 
 
 def zone_parts() -> dict:
@@ -1548,10 +1812,26 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "the evacuation map, a phone that dials 911. The floor inside it is hatched and kept clear; the gallery's glass "
      "(#475) is in the bay south of it, not this one.", [(-8300.0, -2600.0, 2300.0), (-12900.0, -5600.0, 1500.0),
                                                         (0, 0, 1)], 5.0, 3.5),
+    # round 21: the four topics that had only documents (NEW_STOPS below; integration plan V3)
+    ("Working at height (#484): the lift's bay",
+     "A 32 ft electric slab scissor parks and charges in a taped 2.4 x 3.6 m bay at the aisle's west end, a forbidden "
+     "zone in the MiR fleet's map. Behind it, the gear cabinet: harnesses, restraint lanyards, hard hats, tool tethers. "
+     "The drop-zone kit's eight stanchions stand chained round the lift, to ring a job 3 m out.",
+     [(-5800.0, -3200.0, 4000.0), (-9800.0, -7000.0, 700.0), (0, 0, 1)], 5.0, 4.0),
     ("The gas bank (#470)",
      "Eight cylinders chained in a strut frame west of the glovebox, the argon changeover over two of them, the "
      "cylinder truck chained at its end, the shut-off where the line comes in; its keep-out is taped.",
      [(-6600.0, 3100.0, 3300.0), (-10350.0, 600.0, 700.0), (0, 0, 1)], 4.5, 3.0),
+    ("Respiratory protection (#472): the clean side",
+     "On rack W, the respirator cabinet (a bag per wearer, spare P100s, N95s) with the PAPR charging shelf on top, out "
+     "of every classified area; past it, the respirator wash station, tempered water and a drying rack, apart from the "
+     "hand-wash sink. Fit tests stay in the office.",
+     [(-10600.0, 300.0, 3000.0), (-11650.0, 2700.0, 1200.0), (0, 0, 1)], 4.5, 4.0),
+    ("Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
+     "At the mat where people go in: RESPIRATOR REQUIRED FOR THE LISTED TASKS, and below it the chemical hygiene "
+     "plan's printed SDS binder for the metal powders. The glovebox's west face carries the designated-area sign for "
+     "particularly hazardous substances.",
+     [(-10900.0, 1500.0, 2900.0), (-8100.0, 1850.0, 1350.0), (0, 0, 1)], 4.5, 4.0),
     ("Kits on the station's post (#478, #476, #485)",
      "On each hot or powder station's Class D post, above the B570: a fire blanket and a hydrogel burn kit, a "
      "dropped-vial kit, a copper ground bar. One point for all of it.",
@@ -1560,6 +1840,12 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "Behind the Shuttles, in two bays of racking: T1 and T2 on pads, LP-N, LP-S and PP-4 on strut, the NEC working "
      "space hatched in front of each. Each Shuttle's disconnect is lowered to 1.3-1.8 m on its back, with its valves "
      "and lockout station A.", [(-1500.0, 2000.0, 2500.0), (2700.0, 3350.0, 1000.0), (0, 0, 1)], 5.5, 3.5),
+    ("Exposure monitoring (#487): the DustTrak",
+     "A DustTrak photometer on its tripod, charged in its cabinet behind the packaging bench, is carried to any "
+     "station's AirGradient to set the lab's own correction factors and to chase an alarm. At the rePowder, the "
+     "earplugs now hang under a HEARING PROTECTION sign.",
+     # round 21 merge: aimed at the cabinet's new spot on rack N (V3 looked at rack E, y 500)
+     [(8300.0, -400.0, 2500.0), (10400.0, 2300.0, 800.0), (0, 0, 1)], 5.5, 4.0),
     ("Behind the fume hood (#482, #486, #479, #476)",
      "The 45 gal flammable cabinet, one acid and caustic spill kit and the corrosives cabinet against the machining "
      "cell's fence, the lab fridge, out of the chargers' 3 ft; the broken-glass and tip boxes and the IPA can; the "
@@ -1569,11 +1855,22 @@ STOPS = [  # (label, caption, camera [eye, look, up], seconds of move, hold)
      "The railed viewing bay inside the south wall, where no robot drives; its west belt is the staff gate onto the "
      "walkway between the fume hood and the DED. The belts are up only during a tour.",
      [(5900.0, -8100.0, 4800.0), (3900.0, -11700.0, 200.0), (0, 0, 1)], 5.0, 3.5),
+    ("The chemical hygiene plan's SDS station (#486)",
+     "Inside the people's door, a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up: the SDS for "
+     "every chemical on the floor (1910.1200(g)(8)). The QR codes on the trays, hoods and cabinets open the same "
+     "pages.", [(4700.0, -10200.0, 1900.0), (3700.0, -12850.0, 1250.0), (0, 0, 1)], 4.5, 4.0),
     ("From above",
-     "Hatched red: NEC working space. Hatched yellow: an exit's keep-clear floor. Red outline: the chargers' 3 ft and "
-     "the gas bank's keep-out. Yellow: the visitor bay. Nobody is cut off from a door; the farthest walk to one is "
-     "16.5 m.", [(0.0, -4500.0, 34000.0), (0.0, -4499.0, 0.0), (0, 1, 0)], 5.0, 4.0),
+     "Hatched red and white: NEC working space. Hatched yellow and black: an exit's keep-clear floor. Red outline: "
+     "the chargers' 3 ft and the gas bank's keep-out. Yellow: the visitor bay; a yellow and black edge, the lift's "
+     "bay. Nobody is cut off from a door; the farthest walk to one is 16.5 m.", [(0.0, -4500.0, 34000.0), (0.0, -4499.0, 0.0), (0, 1, 0)], 5.0, 4.0),
 ]
+# round 21: the walk's new stops (the four topics), and a close-up only the check render draws
+NEW_STOPS = ("Working at height (#484): the lift's bay", "Respiratory protection (#472): the clean side",
+             "Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
+             "Exposure monitoring (#487): the DustTrak", "The chemical hygiene plan's SDS station (#486)")
+CHECK_EXTRA = [("Exposure monitoring (#487): HEARING PROTECTION",
+                "The rePowder's earplug dispenser, now under its HEARING PROTECTION sign at eye level.",
+                [(-3300.0, -1500.0, 2300.0), (-2525.0, -200.0, 1500.0), (0, 0, 1)], 3.0, 3.0)]
 
 
 # ================================================================================================ #484's side panels
@@ -1652,6 +1949,32 @@ def panel_floor(step: float = 25.0) -> dict:
     return out
 
 
+def props_clip() -> str:
+    """Round 21's check render of the new props (#484, #472, #486, #487): the walk's five new stops and a close-up of
+    the HEARING PROTECTION sign, in the walk's own scene, so the whole walk need not be drawn to see them
+    (out/<VIZ3D_HD_DIR>/safety_batch_r21_props.mp4 with VIZ3D_HD=1, audited inline with VIZ3D_AUDIT=1)."""
+    os.environ.setdefault("VLAB_ONLY_TRAYS", "")
+    import lab
+    import setup_lab as SL
+    data = lab.meshes()
+    idata = SL.load_all()
+    sc = SL.build(data, idata, mp4=True, name="safety_batch_r21_props",
+                  title="Round 21: the four topics' new props")[0]
+    sc.apply()
+    stops = [st for st in STOPS if st[0] in NEW_STOPS] + CHECK_EXTRA
+    assert len(stops) == len(NEW_STOPS) + len(CHECK_EXTRA)
+    # a cut to each stop, 12 % nearer along its line of sight, then back out to the walk's own view: flown from stop
+    # to stop as the walk is not, the camera would pass through the Shuttles and the machines between them
+    near = [[tuple(np.add(c[1], np.subtract(c[0], c[1]) * 0.88)), tuple(c[1]), tuple(c[2])] for _, _, c, _, _ in stops]
+    sc.cam = near[0]
+    sc.intro = 0.5
+    for (label, caption, cam, sec, hold), start in zip(stops, near):
+        sc.cam = start
+        sc.step(label, caption, 2.5, None, hold=hold, cam_to=cam)
+    sc.save()
+    return "safety_batch_r21_props"
+
+
 def clip() -> str:
     """out/mp4/safety_batch.mp4 (or out/<VIZ3D_HD_DIR>/ with VIZ3D_HD=1): a walk round the floor's safety batch, in
     the whole lab (setup_lab.build, the trays' instruments left out, the Shuttles clad)."""
@@ -1683,6 +2006,8 @@ if __name__ == "__main__":
         print("->", top())
     elif len(sys.argv) > 1 and sys.argv[1] == "clip":
         print("->", clip())
+    elif len(sys.argv) > 1 and sys.argv[1] == "props":       # round 21: the new props' check render
+        print("->", props_clip())
     elif len(sys.argv) > 1 and sys.argv[1] == "panels":     # round 18: #484's clear floor -> out/service_panels.json
         pf = panel_floor()
         (OUT / "service_panels.json").write_text(json.dumps(pf, indent=1) + "\n")
