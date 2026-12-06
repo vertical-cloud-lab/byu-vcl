@@ -72,6 +72,170 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21's merged-scene renders, queue Q1 (2026-12-06)
+
+Sterling on [#537](https://github.com/vertical-cloud-lab/byu-vcl/issues/537) (2026-12-06): "Vertical lab, round 21:
+render queue Q1 on the merged scene. One of two runs side by side; the other renders Q2. ... Change no scene, floor or
+prop file: if a render shows a problem, note it with the frame and leave the fix to the long-form run." Queue Q2 is
+[#538](https://github.com/vertical-cloud-lab/byu-vcl/issues/538). This run rendered Q1, one of the
+[two queues the merge set up](#two-render-queues), on `a4b8534`, the merge run's last commit. It is on its own pull
+request into this branch, [#539](https://github.com/vertical-cloud-lab/byu-vcl/pull/539), and changes no code, scene,
+floor or prop file: only the renders' records.
+
+- **All 11 jobs are rendered.** They ran 08:27 to 10:44 UTC, two at a time through `runner_guard.py`, stalest first,
+  with the merge run's command run a step at a time (see the notes). They took 266 min of one slot against the 306 that `render_r21.py` estimated: 2 h 17
+  min of wall clock.
+- **Each render audited its own frames.** Every count is the merge run's (`r21m`), down to the frames and the bodies in
+  contact, except chapter 2's 76 arm frames. Those are the checker artifact of rounds 15 to 18 (below). The prop
+  audits (the MiR250 bodies and the bay cameras) were run again on this code without rendering, tagged `r21m1`. All
+  the counts are in [the table below](#the-audits-beside-the-merge-runs-round-21-q1).
+- **Each file is kept** in the Hugging Face dataset `byu-vcl/vertical-lab-renders` (private) under `r21/m1/`, and is on
+  YouTube unlisted, with subscribers not notified. Its path and sha256 are in three places:
+  - the clip's JSON (`out/clean/<clip>.json`, `kept`);
+  - the run's manifest, [`out/r21m1.json`](out/r21m1.json);
+  - [`out/youtube.json`](out/youtube.json), under `../r21/<clip>.mp4`, with `superseded_by` set on the upload it
+    replaces.
+
+  `R21_RUN=m1 python3 r21_keep.py fetch` fetches them and checks each sha256 (`HF_TOKEN`).
+
+### Renders (round 21, Q1)
+
+In the order they finished. The table is `R21_RUN=m1 python3 r21_keep.py table`. Its "Moving-part frames" column is
+`r21_keep.py`'s count: every frame with any contact, arm or moving part (`frames_with_collisions_all`). The audit table
+below gives the moving parts alone, as the merge run's does.
+
+| Job | Clip | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | In the dataset (`r21/m1/`) | Video |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `safety_batch` | `safety_batch` | 111.7 s | 15 fps | 946 | 0 | 0 | `safety_batch.mp4` | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) |
+| `ch5` | `alloy_workflow` | 421.5 s | 15 fps | 5734 | 2 | 3 | `alloy_workflow.mp4` | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) |
+| `ch1` | `alloy_charge` | 321.5 s | 15 fps | 3572 | 4 | 4 | `alloy_charge.mp4` | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) |
+| `ch6` | `alloy_prep` | 281.5 s | 15 fps | 3564 | 0 | 2 | `alloy_prep.mp4` | [4HGfKHme_JM](https://www.youtube.com/watch?v=4HGfKHme_JM) |
+| `ch7` | `alloy_characterize` | 246.7 s | 15 fps | 3198 | 0 | 0 | `alloy_characterize.mp4` | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) |
+| `ch3` | `alloy_print` | 267.9 s | 15 fps | 3410 | 0 | 0 | `alloy_print.mp4` | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) |
+| `ch4` | `alloy_powder` | 214.6 s | 15 fps | 2634 | 0 | 0 | `alloy_powder.mp4` | [rta-NX0PJ1o](https://www.youtube.com/watch?v=rta-NX0PJ1o) |
+| `waste` | `waste_clip` | 117.3 s | 15 fps | 1399 | 0 | 0 | `waste_clip.mp4` | [5l5NTGN4vRI](https://www.youtube.com/watch?v=5l5NTGN4vRI) |
+| `ch2` | `alloy_atomize` | 304.5 s | 15 fps | 3391 | 76 | 76 | `alloy_atomize.mp4` | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) |
+| `floorclean` | `floor_clean_people` | 33.3 s | 15 fps | 390 | 0 | 0 | `floor_clean_people.mp4` | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) |
+| `machining_route` | `machining_route` | 64.2 s | 15 fps | 911 | 0 | 0 | `machining_route.mp4` | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |
+
+What each upload supersedes, against `render_r21.py`'s estimate of each job's time (one slot, two jobs at a time; the
+safety walk's time includes building the runner's empty mesh cache). Every job also replaces its cut in round 19's
+long-form, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I).
+
+| Job | Clip | Minutes, estimated / taken | New upload (unlisted) | Supersedes on YouTube | Supersedes in the dataset |
+| --- | --- | --- | --- | --- | --- |
+| `safety_batch` | `safety_batch` | 8.2 / 9.7 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | none | none |
+| `ch1` | `alloy_charge` | 56.7 / 50.9 | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) | none |
+| `ch5` | `alloy_workflow` | 53.4 / 46.4 | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) | none |
+| `ch6` | `alloy_prep` | 38.2 / 32.5 | [4HGfKHme_JM](https://www.youtube.com/watch?v=4HGfKHme_JM) | none | none |
+| `ch7` | `alloy_characterize` | 38.2 / 33.3 | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) | none |
+| `ch3` | `alloy_print` | 31.1 / 22.1 | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) | none |
+| `ch4` | `alloy_powder` | 28.3 / 24.2 | [rta-NX0PJ1o](https://www.youtube.com/watch?v=rta-NX0PJ1o) | none | none |
+| `ch2` | `alloy_atomize` | 27.0 / 25.2 | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) | none |
+| `waste` | `waste_clip` | 10.3 / 9.6 | [5l5NTGN4vRI](https://www.youtube.com/watch?v=5l5NTGN4vRI) | none | none |
+| `floorclean` | `floor_clean_people` | 6.4 / 5.6 | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) | none | none |
+| `machining_route` | `machining_route` | 8.3 / 6.5 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | `r21/v4/machining_route.mp4` |
+
+### The audits beside the merge run's (round 21, Q1)
+
+Each render audited its own frames as it drew them (`VIZ3D_AUDIT=1`): frames checked, arm frames and moving-part
+frames. The prop audits (`audit_baycam.py audit_mir.py`: the MiR250 bodies and the bay cameras) were run again on this
+code after the renders, without rendering, tagged `r21m1`: `out/collisions/<clip>_r21m1{,_mir,_baycam}.json`. Each
+cell is this run's count, with the merge run's `r21m` count in brackets. The last column is the audit-only pass's own
+arm and moving-part counts.
+
+| Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 frames | Bay cameras, frames | Nearest a bay camera | The audit-only pass (`r21m1`): frames, arm, moving parts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ch. 1, charge (`alloy_charge`) | 3,572 (3,572) | 4 (4) | 0 (0) | 0 (0) | 0 (0) | 43.1 mm (43.1 mm) | 3,572, 4, 0 |
+| Ch. 2, atomize (`alloy_atomize`) | 3,391 (3,391) | 76 (0) | 0 (0) | pending (0) | pending (0) | pending (387.7 mm) | pending |
+| Ch. 3, print (`alloy_print`) | 3,410 (3,410) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (496.4 mm) | pending |
+| Ch. 4, powder checks (`alloy_powder`) | 2,634 (2,634) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (63.8 mm) | pending |
+| Ch. 5, cut and test (`alloy_workflow`) | 5,734 (5,734) | 2 (2) | 1 (1) | pending (0) | pending (0) | pending (429.7 mm) | pending |
+| Ch. 6, sample prep (`alloy_prep`) | 3,564 (3,564) | 0 (0) | 2 (2) | pending (0) | pending (0) | pending (102.0 mm) | pending |
+| Ch. 7, characterize (`alloy_characterize`) | 3,198 (3,198) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (52.5 mm) | pending |
+| The waste clip (`waste_clip`) | 1,399 (1,399) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (none in range) | pending |
+| The route (`machining_route`) | 911 (911) | 0 (0) | 0 (0) | pending (0) | not measured (–) | – (the cameras are over 3 m from the route) | pending |
+| The safety walk (13 stops) (`safety_batch`) | 946 (946) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (4,203.7 mm) | pending |
+| Floor clean (`floor_clean_people`) | 390 (390) | 0 (0) | 0 (0) | pending (0) | pending (0) | pending (387.7 mm) | pending |
+
+- **Every count is the merge run's own,** down to the frames and the bodies in contact, except chapter 2's arm frames
+  in its render.
+- **Chapter 2's 76 arm frames** (1410 to 1452 and 1526 to 1564, 12 mm) are the held cup against its own cutaway copy.
+  That copy is drawn only in a render, so an audit-only pass doesn't see it. Rounds 15 to 18 recorded the same checker
+  artifact, and the committed audit of round 18's render has the same 76 frames. The audit-only pass has 0, as `r21m`
+  does.
+- **The other arm and moving-part frames are the ones the merge run lists:**
+  - chapter 1: the right finger into unit 0, 4 frames;
+  - chapter 5: the plate 3 mm into the depowdering rotor, 2 frames, and a trough into a bar, 1;
+  - chapter 6: a holder into the polisher's alumina, 2.
+- **The two person checks are unchanged.**
+  - The waste clip's person: 60.1 mm from the nearest pail, 0 of 371 frames inside a box.
+  - The floor-cleaning person: 0.0 mm from the rePowder, as committed, since the person stands at it.
+
+### Seen in the renders, not fixed (round 21, Q1)
+
+I looked at a contact sheet of each clip (48 frames, evenly spaced), and more closely wherever something stood out.
+Nothing needs fixing before the long-form, but two things are worth the long-form run's attention:
+
+- **The safety walk, frames 1,165 to 1,210.** The move from the DustTrak stop (rack N, behind the packaging bench) to
+  the fume hood stop flies at bench height. It passes a few hundred millimeters from the black cabinets beside the
+  packaging bench, and over a dark unit at frame 1,202. The merge moved the DustTrak there and aimed the stop's camera
+  at it, so this move is new. A via point higher up would clear it.
+- **The machining route, frames about 470 to 520 and 740 to 790.** From the dock camera, the south row's cable tray
+  crosses the top right of the frame, as V4 noted.
+
+Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pans with the MiR, as the merge made it.
+
+### Notes (round 21, Q1)
+
+- **Chapter 1's first start died while building its scene** (08:27 to 08:31). The runner's mesh cache was empty, and
+  chapter 1 and the safety walk fetched the same UR10e mesh at once. `ur_arm._fetch` writes every download to the same
+  `<mesh>.part` before renaming it, so the second rename found nothing. Chapter 1 started again at 08:37 with the
+  cache full. A temporary name per process would stop this on the next fresh runner; it is not changed here, as asked.
+- **The merge run's one-line command has to be run a step at a time.** `render_r21.py queue` returns at once, since
+  the jobs run detached. So the `collect` after it would copy the committed `out/mp4/alloy_atomize.mp4` before
+  chapter 2 had rendered, and `r21_keep.py hf Q1` and `youtube Q1` would keep and upload that old file as this
+  round's. This run
+  queued Q1 and then ran `collect` (after chapter 2), `hf <job>` and `youtube <job>` as each job ended. Q2's command
+  has the same trap: its `basecams` exits when the two halves don't exist yet, which stops the rest of the chain.
+- **Files the clips' scripts write beside their renders are left as committed:**
+  - the GIFs of chapters 1, 2, 4, 5, 6 and 7 and of the waste clip;
+  - chapter 1's five stills and chapter 5's cut still;
+  - chapter 2's `out/mp4/alloy_atomize.mp4`, the splice's output, which `collect` copies to `out/r21/`;
+  - the machining route's new GIF.
+
+  Chapter 5's GIF is even made from the committed `out/mp4/alloy_workflow.mp4`, not from this render. Chapter 5 also
+  adds V4's `bars45` numbers to its plain JSON (`out/alloy_workflow.json`). The long-form doesn't read that file for an
+  HD clip: it reads `out/clean/<clip>.json`, which is committed.
+- **`out/youtube.json` is written in `youtube_upload.save_record`'s sorted order.** So this run's first commit
+  (`38c0917`) reorders the merge's entries. The only content change is this run's uploads. The Q2 run writes the same
+  order, so the two should conflict only where both add entries side by side.
+
+### Not done (round 21, Q1)
+
+- **Q2's 21 jobs**, by design: [#538](https://github.com/vertical-cloud-lab/byu-vcl/issues/538) renders them.
+- **The GIFs and stills from these renders.** Make them on a runner that has the files:
+  `R21_RUN=m1 python3 r21_keep.py fetch && GIFS_DIR=r21 python3 r16_gifs.py alloy_charge alloy_atomize alloy_print
+  alloy_powder alloy_workflow alloy_prep alloy_characterize waste_clip safety_batch floor_clean_people`.
+- **The superseded uploads are still up.** The upload-only token can't delete them; `out/youtube.json` marks each one.
+- **The whole-queue `R21_RUN=m1 python3 r21_keep.py hf Q1`** was not run again at the end. Each file went up as it
+  finished (`hf <job>`), so it would only commit the same 11 files again. `youtube Q1`, run at the end, found all 11
+  already up.
+
+### Running it (round 21, Q1)
+
+```bash
+cd vertical-lab && echo 2 > /tmp/vlab_slots/nslots && python3 render_r21.py queue Q1   # detached; logs /tmp/rl21/
+# as each job ends (its exit code in /tmp/rl21/<job>.log.rc); chapter 2's collect first
+python3 render_r21.py collect
+R21_RUN=m1 R21_COMMIT=a4b8534 python3 r21_keep.py hf ch2 && R21_RUN=m1 R21_COMMIT=a4b8534 python3 r21_keep.py youtube ch2
+R21_RUN=m1 python3 r21_keep.py table             # the render table above
+# the prop audits without rendering, tagged r21m1, with the job's VLAB_ONLY_TRAYS (left unset where the job leaves it)
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 VLAB_ONLY_TRAYS=F xvfb-run -a python3 audit_baycam.py audit_mir.py alloy_workflow.py
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 VLAB_ONLY_TRAYS= xvfb-run -a python3 audit_baycam.py audit_mir.py point_of_use_batch.py clip
+ARM_AUDIT=1 ARM_AUDIT_TAG=r21m1 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py mcell_route.py
+```
+
 ## Round 21's merge: V2, V3 and V4 in one scene, checked, and two render queues (2026-12-06)
 
 Sterling on #318 (2026-12-06): "Round 21: merge the three render pull requests into this branch, and set up the
