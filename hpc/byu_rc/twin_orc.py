@@ -12,8 +12,8 @@ node's own python3), so the plan, status and pack steps need no environment.
                                                # twin-slices.yml, with round 6b's and 6c's runs counted too)
     python3 twin_orc.py status DIR             # per job: runs, rows, checkpoints, the last GP check's verdict
     python3 twin_orc.py scrub DIR              # home paths, the username and /run/user/<uid> out of every text
-                                               # file under DIR;
-                                               # rows and event logs are only checked, and any mention stops it
+                                               # file under DIR; rows and event logs are only checked, and any
+                                               # mention stops it
     python3 twin_orc.py orc-status STATUS_MD PLAN  # the fold's status.md, told how to carry on from ORC
     python3 twin_orc.py smoke-summary DIR      # the smoke test's results as a Markdown table
 
@@ -246,7 +246,7 @@ def cmd_smoke_summary(d: Path):
 
         jobs = [line.split("|") for line in s.read_text().splitlines() if line.count("|") == 10]
         if jobs:
-            print("**Jobs** (Slurm accounting when the results were packed; times UTC):\n")
+            print("**Jobs** (Slurm accounting as last read, by `orc.sh pack` or `status`; times UTC):\n")
             print("| Job | Name | Partition | QOS | Node | State | Submitted | Queue wait | Run time |")
             print("|---|---|---|---|---|---|---|---|---|")
             for job, name, part, qos, state, code, sub, start, _end, elapsed, nodes in jobs:
