@@ -121,6 +121,23 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/atom_cameras.mp4": [
+   {
+    "id": "fdwR2OgieRs",
+    "sha256": "27c67ce7fb9786b6755d242074b3a743e9e8622e24cb7576765b9a88821883dc",
+    "bytes": 12672393,
+    "commit": "939466d",
+    "uploaded": "2026-12-06T09:55:38Z",
+    "title": "Vertical cloud lab: atom cameras (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 105,
+    "file": "out/r21/atom_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_cameras.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/base_cameras_vlm.mp4": [
    {
     "id": "20CTNPXntMc",
