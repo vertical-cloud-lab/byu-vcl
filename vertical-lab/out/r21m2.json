@@ -35,6 +35,35 @@
    },
    "youtube": "fdwR2OgieRs"
   },
+  "atom_crucible_out.mp4": {
+   "job": "atom_crucible_out",
+   "file": "vertical-lab/out/r21/atom_crucible_out.mp4",
+   "sha256": "e33f85884d7dd384029bf81877c2ab63bd1fa27fd2a644d45db1dde71b4db39a",
+   "bytes": 25353428,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1696,
+   "seconds": 113.07,
+   "rendered": "2026-12-06T10:20:04Z",
+   "audit": {
+    "file": "out/collisions/atom_crucible_out.json",
+    "fps": 15,
+    "frames_checked": 1520,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/atom_crucible_out.mp4",
+    "revision": "a72bd1d"
+   },
+   "youtube": "Cp-8TarX0oQ"
+  },
   "atom_plate.mp4": {
    "job": "atom_plate",
    "file": "vertical-lab/out/r21/atom_plate.mp4",

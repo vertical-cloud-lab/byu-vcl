@@ -138,6 +138,23 @@
     "replaces": []
    }
   ],
+  "../r21/atom_crucible_out.mp4": [
+   {
+    "id": "Cp-8TarX0oQ",
+    "sha256": "e33f85884d7dd384029bf81877c2ab63bd1fa27fd2a644d45db1dde71b4db39a",
+    "bytes": 25353428,
+    "commit": "52404eb",
+    "uploaded": "2026-12-06T10:20:19Z",
+    "title": "Vertical cloud lab: atom crucible out (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 113,
+    "file": "out/r21/atom_crucible_out.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_out.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/atom_plate.mp4": [
    {
     "id": "bg8u_TNUbo4",
