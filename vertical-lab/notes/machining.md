@@ -73,7 +73,7 @@ They exist only in the lab's scene. So the clip is built on `setup_lab.build`, w
 `machining_cell.lab_parts`. `machining_cell.py` gains one switch, `LAB_CASSETTE`. The new clip turns it off so that it
 can draw a cassette its arm can take. The cell's own clip is unchanged.
 
-**What it shows** (911 frames at 15 fps, 61 s):
+**What it shows** (64 s, 963 frames at 15 fps):
 1. **In.** Unit 0, the MiR250 + UR10e on charger 0 (the nearest), comes west along the aisle's south lane (y -4900)
    from x -4600. It starts there rather than on its charger, to keep the clip short. It then:
    - turns down the lane (x -7977);
@@ -93,8 +93,8 @@ can draw a cassette its arm can take. The cell's own clip is unchanged.
     fence at x -3600, 1200-1331 mm up, its face at y -8390, 19 mm off the body.
   - By the arm's extents, the gripper would cut up to 9 mm into it.
   - So the unit drives with the arm's base joint turned 25° (`TRAVEL`). Its arm side then stays 59 mm inside the body
-    (unit y 231 at most), 78 mm clear of the AirGradient. The elbow, on the other side, is 206 mm out (170 parked),
-    towards the open corridor.
+    (unit y 231 at most), 78 mm clear of the AirGradient. The elbow, on the side away from the fence, is 206 mm out
+    (170 parked).
 
   Any unit docking here needs the same pose, or the AirGradient moved.
 - **The carrier's place had to be searched.** The carrier is ours: a printed tray with a 3 mm floor and 15 mm walls,
@@ -118,9 +118,11 @@ can draw a cassette its arm can take. The cell's own clip is unchanged.
 | The arm, its gripper and the held cassette (round 11's strict rules) | 0 of 911 |
 | Moving parts (new contacts deeper than 1.5 mm; 711 frames with something moving) | 0 of 911 |
 | MiR250 bodies (`warehouse.MirCheck`; units 0, 1 and 3) | 0 of 911 |
+| The render's own audit (`VIZ3D_AUDIT=1`: the arm and moving parts) | 0 of 911 |
 
-The collision world is everything within 2 m of the cell and of the route, sampled every 0.5 m, as in
-`waste_clip.py`. The Shuttles' bays are further east than that, so the bay cameras weren't measured.
+The collision world is everything under 3.2 m within 2 m of the route (sampled every 0.5 m) or of the cell's front, as
+in `waste_clip.py`. The Shuttles' bays are more than 3 m east of the route's east end, so the bay cameras weren't
+measured.
 
 **Against round 19's plan sweep** (`out/collisions/mcell_route_props.json`): the sweep's nearest was the dock's target
 post, at 8 mm, from a turn on the spot at the dock. The drive doesn't turn there. It turns about at the pivot spot,
@@ -129,7 +131,7 @@ post, at 8 mm, from a turn on the spot at the dock. The drive doesn't turn there
 
 **Ours, or assumed:**
 - the lid latches onto the rack, so the arm can lift the whole cassette by the knob;
-- the lid keeps the cups and plugs in when the joint move tilts the cassette;
+- the lid keeps the cups and plugs in when the joint move tilts the cassette, by up to 11° (the clip prints it);
 - the carrier and its place;
 - the light curtain muted, and the cell's arm parked, for the hand-off;
 - the speeds: 1.2 m/s with 0.3 m/s² ramps (`props.ramp_secs`, as `waste_clip.py`), and turns at 60°/s;
@@ -143,6 +145,20 @@ PREVIEW=1 xvfb-run -a python3 mcell_route.py                  # the last frame o
 VIZ3D_HD=1 VIZ3D_HD_DIR=r21v4 VIZ3D_SIZE=1280x720 VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 VIZ3D_FPS=15 \
     xvfb-run -a python3 mcell_route.py                        # -> out/r21v4/machining_route.mp4
 ```
+
+**Render** (2026-12-06, 1280 x 720 at 15 fps): 963 frames, 64.2 s, MP4 19.6 MB, in `out/r21v4/` (git-ignored). It took
+8.3 min in one of the runner's two slots, 87 s of it before the first frame. The first render's camera went through
+the south row's cable tray (`setup_lab.utilities`: z 3200-3300 at y -6838) on its way down to the window and back up,
+because the window camera's eye is just under it. The clip now cuts to that camera and back. The stills below are
+frames 240, 522, 592 and 736.
+
+![Down the lane between the Instron 68FM-100 and the EOS M 400-4, the arm turned in for the drive](../out/r21v4_stills/machining_route_lane.png)
+
+![Backed onto the dock beside the cell's fence; the cassette on its riser behind the front window](../out/r21v4_stills/machining_route_dock.png)
+
+![Through the front window, the unit's arm takes the lidded cassette by its knob; the cell's arm parked](../out/r21v4_stills/machining_route_window.png)
+
+![The cassette in its carrier on the cabinet top, the arm turned in for the drive out](../out/r21v4_stills/machining_route_carrier.png)
 
 ## Round 14 (PR #373's review, 2026-11-22): simulated, the lathe measured, the metal priced
 
