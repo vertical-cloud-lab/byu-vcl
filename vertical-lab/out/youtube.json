@@ -898,6 +898,23 @@
     "hf": "r21/v3/instruments/tensile_h.mp4"
    }
   ],
+  "../r21/machining_cell.mp4": [
+   {
+    "id": "sgwlCdliO3U",
+    "sha256": "094bf236b0936fdda2f48e119483db766c0773d4d4c7df6ee8cc43ed28a8f46a",
+    "bytes": 11773941,
+    "commit": "dd4b5db",
+    "uploaded": "2026-12-06T10:35:11Z",
+    "title": "Vertical cloud lab: machining cell (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 156,
+    "file": "out/r21/machining_cell.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/machining_cell.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/safety.mp4": [
    {
     "id": "TOi_Ggtxcrg",

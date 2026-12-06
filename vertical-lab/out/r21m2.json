@@ -238,6 +238,35 @@
    },
    "youtube": "SlC4PjDTct0"
   },
+  "machining_cell.mp4": {
+   "job": "machining",
+   "file": "vertical-lab/out/r21/machining_cell.mp4",
+   "sha256": "094bf236b0936fdda2f48e119483db766c0773d4d4c7df6ee8cc43ed28a8f46a",
+   "bytes": 11773941,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 2334,
+   "seconds": 155.6,
+   "rendered": "2026-12-06T10:35:02Z",
+   "audit": {
+    "file": "out/collisions/machining_cell.json",
+    "fps": 15,
+    "frames_checked": 2169,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/machining_cell.mp4",
+    "revision": "3fa3c4b"
+   },
+   "youtube": "sgwlCdliO3U"
+  },
   "setup_lab.mp4": {
    "job": "setup",
    "file": "vertical-lab/out/r21/setup_lab.mp4",
