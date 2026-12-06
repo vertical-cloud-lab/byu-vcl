@@ -172,7 +172,8 @@ def part_vlm():
     # the arm's work: the bay-camera clip's vial from the rack to the doser's shuttle fork (services.movie_bay_camera),
     # the long moves planned round everything drawn (robot.joint_to), the ones in and out of a seat straight lines
     seats = reach.seats()
-    rack, cup = seats["vial rack (tray B)"], seats["multi-doser shuttle fork (tray B)"]
+    # round 21 (#518): both tilted 20 degrees about the closing axis (reach.tilted), so the wrist clears v12's -y panel
+    rack, cup = reach.tilted(seats["vial rack (tray B)"]), reach.tilted(seats["multi-doser shuttle fork (tray B)"])
     above_rack, above_cup = T((0, 0, 140)) @ rack, T((0, 0, 130)) @ cup
     q_park = rb.q.copy()
 

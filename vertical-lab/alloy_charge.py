@@ -123,8 +123,8 @@ STILLS = {}                            # name -> frame, cut from the MP4 after t
 FUNNELS = ["Si", "AlSi10Mg", "Ni", "Cu"]   # the stand's seats, -x to +x; the Si funnel starts on the shuttle
 FUN_FAMILY = {"Si": "Al", "AlSi10Mg": "Al", "Ni": "Cu", "Cu": "Cu"}
 FUN_WHITE = (0.93, 0.93, 0.91)         # printed PP
-FSTAND_AT = (250.0, -330.0)            # the stand's centre, rig frame (tray x 400, y -280): 113 mm in front of the
-#                                        -y panel, its -x end 27 mm right of the shuttle's carriage
+FSTAND_AT = (250.0, -430.0)            # the stand's centre, rig frame (tray x 400, y -380): 34 mm from the tray's
+#                                        front edge, as the cups' rack is, its -x end 27 mm right of the shuttle's carriage
 FUN_LIFT = 15.0                        # a funnel comes off its seat 15 mm (its stem is 8 mm in the bore)
 GRIP_FUN = 0.635                       # on a funnel's 34 mm band: gap = 28 - 90 (c - 0.70)
 OPEN_FUN = 0.50                        # 46 mm between the pads, 6 mm a side
@@ -464,8 +464,11 @@ def movie():
     def cam_side():                            # the doser's front and -y side (the tray at the opening)
         return cam_near(K.bal_cup(), (-1050.0, -820.0, 420.0), (40.0, -60.0, 60.0))
 
-    def cam_close():                           # the pan, through the balance's glass and the doser's acrylic
-        return cam_near(K.bal_cup(), (-430.0, -520.0, 190.0), (0.0, 0.0, 60.0))
+    def cam_close():
+        """Round 21: the cup in the nest under its funnel, straight through the -y panel's port and the balance's door
+        (40 mm right of the shuttle's column, over the upper rung); from -x -y, v12's motor block and rungs filled the
+        view (#518 review)."""
+        return cam_near(K.bal_cup(), (40.0, -420.0, 130.0), (0.0, 0.0, 60.0))
 
     def cam_wide_dose():                       # the station over the balance
         return cam_near(K.bal_cup(), (-1300.0, -1250.0, 700.0), (60.0, 0.0, 220.0))
@@ -843,7 +846,7 @@ def movie():
         g0 = cup_g[metal] if layer == 0 else read[i][0]           # on the pan before this dose
         ghost = m == MODULE["Si"]
         seat = K.bal_cup()
-        cam_dose = cam_near(seat, (-230.0, -330.0, 120.0), (0.0, 0.0, 70.0))
+        cam_dose = cam_close()
         c_in, c_dose, c_weigh, c_out = caps
         dock(m, st, c_in, f, H, detail, ghost=ghost, cam=cam_wide_dose() if detail else None)
         L.note(2, "HR-202i", "0.0000 g  tared (the post)")
@@ -925,10 +928,12 @@ def movie():
                f"takes the {K.fun_on} funnel off the shuttle's upper tine by its band, level, sets it back in its seat "
                f"on the stand and puts the {pname} funnel on (its band {fam}, the powder's name on it)."
                if detail else None)
-        cam = cam_near((K.tine_grasp() + K.fstand_grasp(pname)) / 2, (-420.0, -900.0, 520.0), (0.0, 60.0, -40.0))
+        # round 21 (#518 review): from high on the +x -y side, over the stand, so the arm comes in from the edge of the
+        # view; from -x -y its upper arm and forearm filled it
+        cam = cam_near(sc.world("fstand")[:3, 3], (416.0, -440.0, 740.0), (-80.0, 60.0, 100.0))
         sc.step(st, cap, 0.5 * f, None, hold=0.6 if detail else 0.0, cam_to=cam if detail else None,
-                labels=[(f"the {pname} funnel", K.fstand_grasp(pname) + (0, 0, 40), (0.30, 0.30)),
-                        (f"the {K.fun_on} funnel, on the shuttle", K.tine_grasp() + (0, 0, 40), (0.62, 0.26))]
+                labels=[(f"the {pname} funnel", K.fstand_grasp(pname) + (0, 0, 40), (0.80, 0.78)),
+                        (f"the {K.fun_on} funnel, on the shuttle", K.tine_grasp() + (0, 0, 40), (0.70, 0.12))]
                 if detail else ())
         swap_funnel(pname, st, cap, f, H, detail)
 

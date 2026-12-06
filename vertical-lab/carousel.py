@@ -304,7 +304,8 @@ def funnel_stand(n: int = 4, pitch: float = 64.0) -> tuple[pv.PolyData, list[np.
     along x takes one by its band: the next funnels' bands are 46.7 mm from its axis, clear of the open pads (46 mm
     apart). -> (mesh, the funnels' stem-tip points), stand frame (z from the tray)."""
     base = _box(-n * pitch / 2 - 6, n * pitch / 2 + 6, -18.0, 18.0, 0.0, 6.0)
-    z1 = 6.0 + 22.0                                       # the tubes' top: the flanges rest here
+    z1 = 6.0 + 42.0                                       # the tubes' top, where the flanges rest: the bands 61.5 mm
+    #                                                       up, so a level gripper's body clears the tray
     parts = [base]
     seats = []
     for i in range(n):
@@ -381,8 +382,11 @@ def shuttle_meshes(kind: str = "vial", tine: bool = False) -> dict[str, pv.PolyD
     carriage = _box(x - 16, x + 16, yc - 20, yc + COL / 2, 12.0, 30.0).merge(
         _box(x - COL / 2, x + COL / 2, yc - COL / 2, yc + COL / 2, 30.0, COL_TOP))
     root_end = yv - nest_ring_r(kind)[1] - 3.0            # the arm's solid root stops short of the nest's disc
-    block = _box(x - 10, x + 10, yc - 8.0, yc + COL / 2 + 0.5, zf - 24.0, zf + 2.0)   # the Z stage, round the column
-    arm = _box(x - ARM_W / 2, x + ARM_W / 2, yc + COL / 2, root_end, zf - ARM_T, zf)
+    cl = COL / 2 + 0.5                                    # the Z stage's bore round the column: 0.5 mm a side
+    y0b, y1b, z0b, z1b = yc - cl - 3.0, yc + cl + 2.0, zf - 24.0, zf + 2.0
+    block = _box(x - 10, x - cl, y0b, y1b, z0b, z1b).merge(_box(x + cl, x + 10, y0b, y1b, z0b, z1b)).merge(
+        _box(x - cl, x + cl, y0b, yc - cl, z0b, z1b)).merge(_box(x - cl, x + cl, yc + cl, y1b, z0b, z1b))
+    arm = _box(x - ARM_W / 2, x + ARM_W / 2, y1b, root_end, zf - ARM_T, zf)
     fork = block.merge(arm)
     for sx in (-1, 1):
         a, b = sorted((sx * TINE_X[0], sx * TINE_X[1]))

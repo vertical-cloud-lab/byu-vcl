@@ -752,6 +752,18 @@ def workflow(data, lab=True):
     def rig_w(xyz):
         return tray_world("B", np.asarray(xyz, float) + (*car_xy, V.T_FLOOR))
     p_hand = rig_w(C.vessel_at("vial", 1.0, 0.0) + (0, 0, grasp_z))      # gripping the vial on the fork, outside
+    # round 21 (#518): v12's hand-over is 41 mm outside its -y panel, and a gripper pointing straight down there put the
+    # UR10e's wrists 2 and 3 through the panel (84 frames of the first audit). So the vial is carried rack -> shuttle ->
+    # base with the gripper tilted 20 degrees about its closing axis, the vial upright in it: at the shuttle the wrist
+    # leans away from the panel (spin 180), at the rack and the base toward the arm's base (spin 90). Tilted, the
+    # fingertips' corners reach 3-4 mm lower, which put them 3 mm into the rack's block (2 frames of the second
+    # audit), so this grip is 4 mm higher up the vial (54 mm), everywhere it is held so
+    v_tilt = np.radians(-20.0)
+    R_tilt = np.eye(4)
+    R_tilt[1:3, 1:3] = [[np.cos(v_tilt), -np.sin(v_tilt)], [np.sin(v_tilt), np.cos(v_tilt)]]
+
+    def vdown(p, spin=90.0):
+        return down(np.asarray(p, float) + (0.0, 0.0, 4.0), spin) @ R_tilt
     p_cup = p_hand
     pan = C.vial_seat()
     cam_dose = [tuple(rig_w(pan + (-760.0, -980.0, 520.0))), tuple(rig_w(pan + (10.0, -40.0, 120.0))), (0, 0, 1)]
@@ -760,10 +772,10 @@ def workflow(data, lab=True):
           "on the tines of our vessel shuttle, 41 mm outside a port in the multi-doser's -y panel: v12 leaves its " \
           "beaker on the pan to a hand, and no gripper fits between its frame's rungs."
     L.note(0, "Arm", "vial: rack to the shuttle")
-    pick(L, rb, f"2/{n}", cap, down(p_rack), down(p_rack + (0, 0, 110)), "vial", cam=CAM_WORK,
+    pick(L, rb, f"2/{n}", cap, vdown(p_rack), vdown(p_rack + (0, 0, 110)), "vial", cam=CAM_WORK,
          labels=[("vial rack", p_rack + (-120, 0, 60), (0.20, 0.30)),
                  ("multi-doser v12 (powder-doser #185 at 831f0cb)", rig_w((150, 0, 800)), (0.70, 0.16))])
-    place(L, rb, f"2/{n}", cap, down(p_hand, spin=180.0), down(p_hand + (0, 0, 120), spin=180.0), fork,
+    place(L, rb, f"2/{n}", cap, vdown(p_hand, spin=180.0), vdown(p_hand + (0, 0, 120), spin=180.0), fork,
           labels=[("our vessel shuttle", p_hand + (0, 0, 60), (0.60, 0.30))])
     # round 14 (PR #318, 2026-11-20: "The dose is still going from way too high up"; 9:54: "when it's actually on the
     # pedestal, it still looks relatively unsecure"): the vial stands in our dose post's nest. Round 21 (#518): on v12
@@ -848,9 +860,9 @@ def workflow(data, lab=True):
     buf = np.array(L.buffer_seat)
     p_buf = (sc.world(amr) @ np.r_[buf + (0, 0, grasp_z), 1.0])[:3]
     L.note(0, "Arm", "vial: shuttle to its base")
-    pick(L, rb, f"4/{n}", cap, down(p_hand, spin=180.0), down(p_hand + (0, 0, 120), spin=180.0), "vial",
+    pick(L, rb, f"4/{n}", cap, vdown(p_hand, spin=180.0), vdown(p_hand + (0, 0, 120), spin=180.0), "vial",
          cam=CAM_WORK)
-    place(L, rb, f"4/{n}", cap, down(p_buf), down(p_buf + (0, 0, 120)), amr)
+    place(L, rb, f"4/{n}", cap, vdown(p_buf), vdown(p_buf + (0, 0, 120)), amr)
     sc.step(f"4/{n}", cap, 1.2, rb.joint_to(PARK_RAD), hold=0.1)
     L.note(0, "Arm", "parked, vial on its base")
     L.store("B", f"4/{n}", cap, cam=cam_open)
