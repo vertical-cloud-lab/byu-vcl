@@ -218,6 +218,9 @@ def cmd_reduce(a) -> None:
 
 PATTERNS = [
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(-----END [A-Z ]*PRIVATE KEY-----|$)")),
+    # An OpenSSH key body without its BEGIN line (e.g. an env listing that split the lines):
+    # it starts with base64 of "openssh-key-v1".
+    ("private key", re.compile(r"b3BlbnNzaC1rZXktdjE[A-Za-z0-9+/=]*")),
     ("connection string credentials", re.compile(r"(://)([^/\s:@\"'\\]+:[^/\s@\"'\\]+)(?=@)")),
     ("token", re.compile(
         r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|sk-ant-[A-Za-z0-9_-]{30,}|"
@@ -253,8 +256,14 @@ def _entropy(s: str) -> float:
 def _is_secretish(tok: str) -> bool:
     if re.fullmatch(r"[0-9a-f]+", tok) or re.fullmatch(r"[0-9A-F]+", tok):
         return False                               # git SHAs, sha256 digests
-    if "/" in tok or re.fullmatch(r"[A-Za-z]+(?:[-_][A-Za-z0-9]+)*", tok):
-        return False                               # paths and URLs, words-with-dashes
+    if re.fullmatch(r"[A-Za-z]+(?:[-_][A-Za-z0-9]+)*", tok):
+        return False                               # words-with-dashes
+    if "/" in tok and "+" not in tok:
+        # Paths and URLs have word-like segments (with . _ - and short runs); base64 (e.g. the
+        # body lines of a private key) has long mixed-case segments and no punctuation but + / =.
+        segs = [s for s in tok.split("/") if s]
+        if any(c in tok for c in "._-") or all(len(s) <= 24 for s in segs):
+            return False
     tok = re.sub(r"^[A-Za-z_]+=", "", tok)          # NAME=value: judge the value
     classes = sum(bool(re.search(p, tok)) for p in (r"[a-z]", r"[A-Z]", r"\d"))
     return len(tok) >= 24 and classes >= 3 and len(re.findall(r"\d", tok)) >= 3 and _entropy(tok) >= 4.3
