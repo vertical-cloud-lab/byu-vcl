@@ -45,7 +45,7 @@
   },
   {
    "label": "5/9",
-   "caption": "The floor machines, rigged in on pallet jacks and machine skates (the Aconity MIDI is 1450 kg, the 100 kN Instron 799 kg), are set down fronts to the aisle: the glovebox (its antechamber to the aisle), the rePowder with its powder-waste point (two vacuums, a pail for each alloy family), the sieving cell, the Aconity MIDI, the packaging station; across the aisle the two Instrons, the ducted fume hood (its base the chemical waste's solvent and acid cabinets), the DED and the wire EDM, and behind the south row the cups' machining cell.",
+   "caption": "The floor machines, rigged in on pallet jacks and machine skates (the Aconity MIDI is 1450 kg, the 100 kN Instron 799 kg), are set down fronts to the aisle: the glovebox (its antechamber to the aisle), the rePowder with its powder-waste point (two vacuums, a pail for each alloy family), the sieving cell, the Aconity MIDI, the packaging station; across the aisle the two Instrons, the ducted fume hood (its base the chemical waste's solvent and acid cabinets), the DED and the wire EDM with the crucibles' BN coating station beside it, against the east wall the ICP-MS station, and behind the south row the cups' machining cell.",
    "start_frame": 362,
    "end_frame": 475
   },
@@ -207,7 +207,7 @@
   },
   {
    "label": "7/9",
-   "caption": "Tray B: vial rack, Specac Atlas Autotouch 15T, vacuum press, multi-doser: chain carousel v5 on an HR-202i, 13 powders, its UPS with an AirGradient on it, and 1 camera post.",
+   "caption": "Tray B: vial rack, Specac Atlas Autotouch 15T, vacuum press, multi-doser: chain carousel v12 over a 0.1 mg balance, 13 powders, its UPS with an AirGradient on it, and 1 camera post.",
    "start_frame": 1234,
    "end_frame": 1265
   },
@@ -415,5 +415,18 @@
    "start_frame": 2003,
    "end_frame": 2065
   }
- ]
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/setup_lab.mp4",
+  "sha256": "e92fc120af1279b59b63833e5134c38a7552a7381a49f4c9da493b236a153f9c",
+  "bytes": 47532323,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/setup_lab.mp4",
+   "revision": "9da904b"
+  },
+  "youtube": "I4DqJPvAMGA",
+  "round": 21,
+  "run": "M2"
+ }
 }

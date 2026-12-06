@@ -6,6 +6,35 @@
  "private": true,
  "note": "Round 21's merged-scene renders, queue M2 (render_r21.py Q2): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
  "files": {
+  "setup_lab.mp4": {
+   "job": "setup",
+   "file": "vertical-lab/out/r21/setup_lab.mp4",
+   "sha256": "e92fc120af1279b59b63833e5134c38a7552a7381a49f4c9da493b236a153f9c",
+   "bytes": 47532323,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 2066,
+   "seconds": 137.73,
+   "rendered": "2026-12-06T09:09:33Z",
+   "audit": {
+    "file": "out/collisions/setup_lab.json",
+    "fps": 15,
+    "frames_checked": 1565,
+    "arm_frames": 0,
+    "moving_part_frames": 34
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/setup_lab.mp4",
+    "revision": "9da904b"
+   },
+   "youtube": "I4DqJPvAMGA"
+  },
   "vlm_hookups.mp4": {
    "job": "svc_hookups",
    "file": "vertical-lab/out/r21/vlm_hookups.mp4",

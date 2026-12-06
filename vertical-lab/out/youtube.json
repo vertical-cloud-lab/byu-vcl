@@ -813,6 +813,25 @@
     "seconds": 120
    }
   ],
+  "../r21/setup_lab.mp4": [
+   {
+    "id": "I4DqJPvAMGA",
+    "sha256": "e92fc120af1279b59b63833e5134c38a7552a7381a49f4c9da493b236a153f9c",
+    "bytes": 47532323,
+    "commit": "ae11283",
+    "uploaded": "2026-12-06T09:10:43Z",
+    "title": "Vertical cloud lab, set up from scratch: VLM, floor machines, arms, every tray loaded (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 138,
+    "file": "out/r21/setup_lab.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/setup_lab.mp4)",
+    "replaces": [
+     "t7svXAHr5Lo"
+    ]
+   }
+  ],
   "../r21/vlm_coupling.mp4": [
    {
     "id": "wu6JNEw7YWo",
@@ -1684,7 +1703,8 @@
     "commit": "7b7f410",
     "uploaded": "2026-11-04T20:46:57Z",
     "title": "Vertical cloud lab, set up from scratch: VLM, floor machines, arms, every tray loaded",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "I4DqJPvAMGA"
    }
   ],
   "vacuum_press.mp4": [
