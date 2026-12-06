@@ -60,10 +60,16 @@ def _rect_circle(rect, c, r) -> bool:
 
 
 def _to_world(local_rect, x, y, hd):
-    """A MiR-local rectangle -> world, for a MiR at (x, y) heading hd (0 or 180, as every dock is)."""
+    """A MiR-local rectangle -> world, for a MiR at (x, y) heading hd: 0 or 180 at the rows' docks; round 21 V2, -90 at
+    the ICP-MS station's two stops on the east wall (any multiple of 90)."""
     x0, x1, y0, y1 = local_rect
-    if abs(hd) < 1:
+    h = int(round(hd)) % 360
+    if h == 0:
         return (x + x0, x + x1, y + y0, y + y1)
+    if h == 90:                                          # local x to world +y, local y to world -x
+        return (x - y1, x - y0, y + x0, y + x1)
+    if h == 270:                                         # local x to world -y, local y to world +x
+        return (x + y0, x + y1, y - x1, y - x0)
     return (x - x1, x - x0, y - y1, y - y0)
 
 

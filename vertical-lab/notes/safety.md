@@ -389,7 +389,8 @@ checks) and [`safety_other_render.py`](../safety_other_render.py) (the figures);
 - **Away from the powder.** At the fume hood the shower goes west, into the 880 mm gap by the chargers, not east into
   the gap by the DED: its floor square is 2.3 m from the DED's machine. The ICP-MS hood's is 3.1 m from the packaging
   station.
-- **The ICP-MS station isn't on the floor yet.** Its shower is placed at notes/icpms.md's suggested spot (the south row's
+- **The ICP-MS station isn't on the floor yet** (round 21 V2: it is, against the east wall north of exit E, and its shower
+  and O2 monitor were placed again by it: [round21_v2.md](round21_v2.md)). Its shower is placed at notes/icpms.md's suggested spot (the south row's
   east end, facing north): in front of the hood's closed half, its spray 31 mm clear of the MiR250 docked at the hood's
   open half, because the 253 mm between the hood and rack E is too narrow. It, the station's O2 monitor and the station
   go into `setup_lab.build` together (`safety_other.ICPMS_ON_FLOOR`).

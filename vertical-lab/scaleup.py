@@ -7,8 +7,10 @@ aerospace parts, and to a robot DED cell that repairs real ship parts.
 
 The machines are ``r8_scale.py``'s: an EOS M 400-4 (laser powder-bed fusion, 400 x 400 x 400 mm, four 400 W lasers) and
 a Meltio Robot Cell with its Blue Laser Engine (wire-laser DED, 1 kW at 450 nm, an ABB robot and a two-axis positioner
-rated for 500 kg), with the lab's own InssTek MX-Lab beside them for scale (``instruments_lab.ded``). They stand on a
-plain floor here; where they would stand in the lab is ``r8_scale.FLOOR_PLACEMENT``.
+rated for 500 kg), with the lab's own InssTek MX-Lab beside them for scale (``instruments_lab.ded``). Since round 21
+V2 (#516) they stand where the lab's floor puts them (``r8_scale.FLOOR_PLACEMENT``: the south row's two ends, 18.9 m
+apart, the MX-Lab in the row between), with the south half of the lab round them and its safety props (``lab_floor``);
+``SCALEUP_FLOOR=0`` draws round 16's plain floor with the three side by side.
 
 The two jobs are real ones with public figures (``r8_scale.SOURCES``): the build of EOS's RUAG Space case study, two
 Sentinel-1 antenna brackets and 30 tensile specimens in AlSi10Mg (the brackets' shape is ours: RUAG's isn't public),
@@ -23,6 +25,7 @@ No UR arm moves here, so there is nothing for ``ARM_AUDIT``; the cell's robot is
 from __future__ import annotations
 
 import math
+import os
 import types
 
 import numpy as np
@@ -40,14 +43,18 @@ scene.GIF_SIZE = (640, 360)
 TITLE = "Scaling up: large-format printing and ship-part repair"
 XC = 5500.0                  # the Meltio cell's centre, right of the EOS
 XD = -3400.0                 # the MX-Lab, left of it, for scale
-SAW = dict(dx=1250.0, dy=-1800.0, dz=-90.0, table=(900.0, 700.0, 900.0))   # the plate's last offset: onto the saw table
+# round 21 V2 (#516): straight out from the chamber door (dx was 1250, to the door's right). On the lab's floor the EOS's
+# B570 and its kits stand 290 mm right of the cart's way out and the 680R beyond them (safety.PLACES); at dx 1250 the
+# cart parked on the 680R and swept through the B570's post on the way
+SAW = dict(dx=0.0, dy=-1800.0, dz=-90.0, table=(900.0, 700.0, 900.0))   # the plate's last offset: onto the saw table
 BR_SHIFT = 325.0             # the cut brackets, turned 90 degrees, to the saw table's right-hand margin (see eos_apply)
 # Round 8, continuation 2: the plate rides on a lift table cart (a scissor lift on casters, our stand-in for the
 # operator's plate trolley) instead of floating 1.3 m from the door to the saw. Its top is the saw table's 900 x 700.
 # It brings the plate to the door, follows it down while it is slid across onto the deck, rolls aside for the build,
 # comes back, takes the plate as it slides out, and rolls it to the saw position, lowering to 900 mm. Assumed sizes.
+# round 21 V2: it parks straight back from the door (park was (1700, -600), aside to the right; see SAW)
 CART = dict(top=(900.0, 700.0, 40.0), base=(860.0, 660.0), base_z=(90.0, 150.0), wheel_r=45.0, bar=1000.0,
-            bar_r=16.0, park=(1700.0, -600.0), arrive=1500.0)
+            bar_r=16.0, park=(0.0, -1300.0), arrive=1500.0)
 
 # powder: the lab's figures (alloy_atomize.K7M2Q9, MIDI_BUILDS) and the EOS bed, an estimate
 RUN_FINES_G = 187.973        # DAL #219: one rePowder run, < 63 um (1079.886 g charged)
@@ -126,8 +133,154 @@ def cart_static() -> dict:
     return {"base": base, "wheels": wheels, "handle": handle}
 
 
+# ================================================================================ on the lab's floor (round 21 V2)
+# Round 21, render run V2 (#516; the 2026-12-05 integration plan): the clip on the lab's floor, the machines where
+# setup_lab.build puts them (r8_scale.FLOOR_PLACEMENT: the EOS at the south row's west end, the cell at its east end,
+# 18.9 m apart; the MX-Lab is the lab's "ded" in the row between them), with the safety props round them. The clip
+# keeps the EOS's own frame, so its cart, saw and cameras are as they were; the lab is drawn in it (Mi). Both machines
+# stand turned 180 deg in the south row, so the cell is a translation from the EOS. SCALEUP_FLOOR=0 for round 16's
+# plain floor, the machines side by side.
+ON_FLOOR = os.environ.get("SCALEUP_FLOOR", "1") != "0"
+SOUTH = ("instron_floor", "instron_small", "fumehood", "wire_edm")   # the south row's others; "ded" is the clip's own
+LAB_BOX = (-12900.0, 12900.0, -12900.0, -5400.0)     # the props: the lab's south half, to the aisle's south edge
+
+
+def floor_matrices(data) -> dict:
+    """{key: the machine's own frame -> the lab's world}, as setup_lab.build places it (warehouse.place on FLOOR_PLAN)."""
+    import setup_lab as SL
+    import warehouse as W
+    SL.merge_r8()
+    SL.use_floor_plan()
+    out = {}
+    for k in ("eos_m400", "meltio_cell", "ded") + SOUTH:
+        if k in data:
+            cx, row, turn, _ = W.STATIONS[k]
+            out[k] = W.place(data[k][0].bbox(), cx, W.Y_FACE_S - W.SETBACK.get(k, 0.0), row, turn)
+    return out
+
+
+def lab_floor(sc, Mi, data, M) -> None:
+    """The lab's south half in the EOS's frame (Mi: the lab's world -> it): the floor out to the walls and the walls south
+    of the aisle (the whole-lab scene draws none; here they are the shots' background), the racking, the aisle's tape,
+    the south row's other machines with their dock tape and target posts, the chargers, the cup-and-plug machining cell,
+    the BN coating station, and the lab's floor props there (lab_props.py), with the units hung on what this scene
+    draws: the fume hood's (its splash board, e-stop, cases and ABC), rack E's ABC and H2 horn/strobe, the south wall's
+    horn/strobe and the gallery glazing in the west wall, and the viewing bay's stanchions."""
+    import atom_bn_station as BN
+    import lab_props
+    import machining as MA
+    import machining_cell as MC
+    import point_of_use as PU
+    import point_of_use_batch as PB
+    import props as P
+    import safety as S
+    import safety_other as SO
+    import setup_lab as SL
+    import warehouse as W
+
+    def put(name, mesh, col, group="lab", **kw):
+        sc.add(f"lab/{name}", mesh.transform(Mi, inplace=False), col, group, **kw)
+
+    def by_mat(name, parts, M_):
+        merged: dict = {}
+        for _, (mesh, mat) in parts.items():
+            merged.setdefault(mat, []).append(mesh.transform(M_, inplace=False))
+        for mat, ms in merged.items():
+            put(f"{name} {mat}", W._merge(ms), S.colour(mat), specular=S.MATS[mat][4])
+
+    x0, x1, y0, y1 = PB.WALL_W, PB.WALL_E, PB.WALL_S, W.Y_FACE_N
+    put("floor", W._box(x0, y0, -25, x1, y1, -1), W.FLOOR_C, ambient=0.9, diffuse=0.15, specular=0.0,
+        smooth_shading=False)
+    gy0, gy1 = -7790.0 - (PB.RACK_BAY - 76.0) / 2, -7790.0 + (PB.RACK_BAY - 76.0) / 2   # the gallery glazing's gap
+    PB._mats()
+    walls = [W._box(x0 - 60, y0 - 60, 0, x1 + 60, y0, 3600),               # warehouse._box: (x0, y0, z0, x1, y1, z1)
+             W._box(x0 - 60, y0, 0, x0, gy0, 3600), W._box(x0 - 60, gy1, 0, x0, W.AISLE[0], 3600),
+             W._box(x1, y0, 0, x1 + 60, W.AISLE[0], 3600)]
+    put("walls", W._merge(walls), S.colour("sb_wall"), specular=0.05)
+    for nm, (mesh, col) in W.racking().items():
+        put(nm, mesh, col, specular=0.1)
+    lines = [W._box(W.X_END[0], y - 37.5, 0, W.X_END[1], y + 37.5, 1.5) for y in W.AISLE]
+    put("aisle tape", W._merge(lines), W.TAPE_Y, specular=0.0, ambient=0.5)
+    yc = (W.AISLE[0] + W.AISLE[1]) / 2
+    put("aisle dashes", W._merge([W._box(x, yc - 25, 0, x + 600, yc + 25, 1.5)
+                                  for x in np.arange(W.X_END[0] + 300, W.X_END[1] - 600, 1200)]), W.TAPE_W,
+        specular=0.0, ambient=0.5)
+    # the south row's other machines, as warehouse.Floor._stations places them; the fume hood's waste station in it
+    for k in SOUTH:
+        if k not in data or k not in M:
+            continue
+        inst, ents = data[k]
+        rig = tour.Rig(sc, inst, ents, f"lab_{k}:", at=Mi @ M[k])
+        for piece in [pc for pc in rig.names if pc in inst.props]:
+            for nm in rig.names.pop(piece):
+                sc.alpha[nm] = 0.0
+        bb = inst.bbox()
+        c = (Mi @ M[k] @ np.array([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 0.0, 1.0]))[:2]
+        w, d = bb[1] - bb[0], bb[3] - bb[2]
+        tour.contact_shadow(sc, (c[0] - w / 2, c[0] + w / 2, c[1] - d / 2, c[1] + d / 2), name=f"shadow {k}")
+    if "fumehood" in M:
+        for nm, (mesh, col, op) in SL.waste_parts().items():
+            sc.add(f"lab/waste/{nm}", mesh, col, "lab_waste", opacity=op, specular=0.2)
+        sc.parent["lab_waste"] = "lab_fumehood:body"
+        sc.gmat["lab_waste"] = np.eye(4)
+    # the machining cell (setup_lab: machining_cell.lab_parts at machining.FLOOR) and the BN coating station
+    for nm, (mesh, col, op) in MC.lab_parts().items():
+        sc.add(f"lab/mcell/{nm}", mesh, col, "lab_mcell", opacity=op, specular=0.2)
+    sc.gmat["lab_mcell"] = Mi @ T((MA.FLOOR["x"], MA.FLOOR["y"], 0.0)) @ R((0, 0, 1), MA.FLOOR["turn"])
+    for nm, (mesh, col, op) in BN.lab_parts().items():
+        sc.add(f"lab/bn/{nm}", mesh, col, "lab_bn", opacity=op, specular=0.3)
+    sc.gmat["lab_bn"] = Mi @ BN.floor_matrix()
+    BN.add_hood(sc, parent="lab_bn", prefix="lab_bnhood:")
+    # the chargers (warehouse.Floor._chargers, and floor-cleaning unit 3's: setup_lab), their MiR250s out at work
+    import floor_cleaning as FC
+    for i, x in enumerate(list(W.CHARGERS) + [(FC.BAY["charger"][0] + FC.BAY["charger"][1]) / 2]):
+        Mc = T((x, W.Y_FACE_S + (W.CHARGER["D_plate"] - W.CHARGER["D"]), 0))
+        for nm, (mesh, col) in W.charger_mesh().items():
+            put(f"charger{i} {nm}", mesh.transform(Mc, inplace=False), col, **(dict(ambient=0.8) if "led" in nm else {}))
+        put(f"charger{i} bay tape", W.tape_rect(x, W.Y_FACE_S + 20.0 + P.MIR["L"] / 2, P.MIR["W"] + 140,
+                                                P.MIR["L"] + 140, t=50.0), W.TAPE_W, specular=0.0, ambient=0.5)
+    # the south row's docks and target posts (setup_lab.Floor._tape: each post's tag id is its dock's index), and MiR 1's
+    # two stops at the BN coating station
+    docks, posts, blacks, whites = [], [], [], []
+    for ident, key in enumerate(k for k in W.STATIONS if k not in SL.NO_DOCK):
+        if W.STATIONS[key][1] != "S":
+            continue
+        x, y, hd = W.dock_pose(key)
+        docks.append(W.tape_rect(x, y, P.MIR["L"] + 140, P.MIR["W"] + 140, t=50.0, ang=hd))
+        if key in SL.SHARED_POST:
+            continue
+        tx, ty = W.target_xy(key)
+        posts.append(pv.Cylinder(center=(tx, ty, W.TARGET_Z / 2), direction=(0, 0, 1), radius=25, height=W.TARGET_Z,
+                                 resolution=20).triangulate())
+        posts.append(W._box(tx - 150, ty - 150, 0, tx + 150, ty + 150, 12))
+        b, w = W.tag(ident=ident)
+        blacks.append(b.translate((tx, ty, W.TARGET_Z), inplace=False))
+        whites.append(w.translate((tx, ty, W.TARGET_Z), inplace=False))
+    docks += [W.tape_rect(x, y, P.MIR["L"] + 140, P.MIR["W"] + 140, t=50.0, ang=hd) for x, y, hd in
+              BN.floor_spots().values()]
+    put("dock tape", W._merge(docks), W.TAPE_W, specular=0.0, ambient=0.5)
+    put("target posts", W._merge(posts), (0.45, 0.46, 0.48))
+    put("target black", W._merge(blacks), (0.05, 0.05, 0.06), specular=0.0)
+    put("target white", W._merge(whites), (0.98, 0.98, 0.98), specular=0.0, ambient=0.6)
+    # the floor props (as every own-floor clip draws them), then what hangs on what this scene draws
+    lab_props.add(sc, lab_props.box(*LAB_BOX), group="labprops", M=Mi)
+    keep = lab_props.box(*LAB_BOX)
+    for key, e in PB.ENTRIES.items():
+        hung = e["kind"] in ("hornstrobe", "glazing", "abcwall") or (e["kind"] == "wallcase" and not e.get("post"))
+        if e["kind"] == "stanchions":
+            by_mat(key, PB.BUILDERS["stanchions"](e), np.eye(4))
+        elif hung and keep(e["x"], e["y"]):
+            by_mat(key, PB.BUILDERS[e["kind"]](e), T((e["x"], e["y"], 0.0)) @ SO._rot(e["face"]))
+    for key, v in PU.ITEMS.items():
+        if v[0] in ("wallboard", "wallestop") and keep(v[1], v[2]):
+            by_mat(key, PU.props(v[0], v[5]), T((v[1], v[2], 0.0)) @ SO._rot(v[3]))
+    for st, kind, x, y, face, _, ex in SO.PLACES:
+        if kind == "abc" and keep(x, y):
+            by_mat(f"{st} abc", SO.rack_parts(), T((x, y, 0.0)) @ SO._rot(face))
+
+
 def main():
-    data = tour.load(["eos_m400", "meltio_cell"])
+    data = tour.load(["eos_m400", "meltio_cell"] + (list(SOUTH) if ON_FLOOR else []))
     mx = tour.CACHE / "scaleup_mxlab.pkl"        # the MX-Lab alone: instruments_lab's whole cache is 78 MB
     if mx.exists():
         import pickle
@@ -135,20 +288,45 @@ def main():
     else:
         data.update(tour.load(["ded"]))
     eos_i, eos_e = data["eos_m400"]
+    if ON_FLOOR:
+        # round 21 V2 (#516): the plate rides in 60 mm over its place, not round 8's 160 (r8_scale's load path, which
+        # its own clip keeps). The cart's top carries it at that height, and on the lab's floor it comes to the door
+        # beside the EOS's kit board, whose 420 mm arm off the B570's post reaches to 9.5 mm inside the cart's
+        # 900 mm width: at 160 the top met the board's lower edge (1,120 mm) for 10 frames (the movers audit, 12 mm
+        # deep). At 60 it stays under 1,050 mm, 70 mm below the board, which is out of the way of anything lower (as
+        # mcell_route_check counts only props that start under the mover's top). The plate still clears the chamber's
+        # sill (930 mm) by 100 mm at the door
+        import dataclasses
+        eos_i.joints["load"] = dataclasses.replace(
+            eos_i.joints["load"], path=((0, -1300, 60), (0, -900, 50), (0, -420, 40), (0, 0, 30), (0, 0, 0)))
     cell_i, cell_e = data["meltio_cell"]
     sc = Scene("scaleup", TITLE)
     sc.intro = 1.0
-    tour.studio(sc, size=40000.0, at=(1500.0, -2000.0))
+    # where the cell and the MX-Lab stand, in the EOS's frame: side by side on round 16's plain floor; on the lab's
+    # floor where setup_lab puts them (both turned as the EOS is, so translations: the cell 18.9 m away, the MX-Lab
+    # 13.4 m along and 4.1 m out)
+    xc, yc, xd, yd = XC, 0.0, XD, 0.0
+    if ON_FLOOR:
+        Mf = floor_matrices(data)
+        Mi = np.linalg.inv(Mf["eos_m400"])
+        for k in ("meltio_cell", "ded"):
+            Mk = Mi @ Mf[k]
+            assert np.allclose(Mk[:3, :3], np.eye(3), atol=1e-6), f"{k} is turned against the EOS"
+        xc, yc = (Mi @ Mf["meltio_cell"])[:2, 3]
+        xd, yd = (Mi @ Mf["ded"])[:2, 3]
+        lab_floor(sc, Mi, data, Mf)
+    else:
+        tour.studio(sc, size=40000.0, at=(1500.0, -2000.0))
     E = tour.Rig(sc, eos_i, eos_e, "eos:")
-    C = tour.Rig(sc, cell_i, cell_e, "cell:", at=T((XC, 0, 0)))
+    C = tour.Rig(sc, cell_i, cell_e, "cell:", at=T((xc, yc, 0)))
     tour.contact_shadow(sc, eos_i.bbox(), name="shadow eos")
     bb = cell_i.bbox()
-    tour.contact_shadow(sc, (bb[0] + XC, bb[1] + XC, bb[2], bb[3]), name="shadow cell")
+    tour.contact_shadow(sc, (bb[0] + xc, bb[1] + xc, bb[2] + yc, bb[3] + yc), name="shadow cell")
     if "ded" in data:
         di, de = data["ded"]
-        Dm = tour.Rig(sc, di, de, "mx:", at=T((XD, 0, 0)))
+        Dm = tour.Rig(sc, di, de, "mx:", at=T((xd, yd, 0)))
         bb = di.bbox()
-        tour.contact_shadow(sc, (bb[0] + XD, bb[1] + XD, bb[2], bb[3]), name="shadow mx")
+        tour.contact_shadow(sc, (bb[0] + xd, bb[1] + xd, bb[2] + yd, bb[3] + yd), name="shadow mx")
         for piece in [p for p in Dm.names if p in di.props]:       # the MX-Lab's substrate and beads: not here
             for nm in Dm.names[piece]:
                 sc.alpha[nm] = 0.0
@@ -195,8 +373,9 @@ def main():
         E.apply()
         o = state["out"]
         if o > 0:                     # past the load path's start: on to the saw table
-            sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((SAW["dx"] * o, (SAW["dy"] + 1300) * o,
-                                                                        (SAW["dz"] - 160) * o))
+            p0 = E.inst.joints["load"].path[0]          # the load path's start, which matrix(0.0) is at
+            sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((SAW["dx"] * o, (SAW["dy"] - p0[1]) * o,
+                                                                        (SAW["dz"] - p0[2]) * o))
         elif state["arrive"] > 0:     # on the cart, still rolling up to the load path's start
             sc.gmat["eos:load"] = E.inst.joints["load"].matrix(0.0) @ T((0, -CART["arrive"] * state["arrive"], 0))
         # the cart: under the plate while it carries it (stopped at the face while the plate slides across), its top
@@ -273,8 +452,8 @@ def main():
 
     # the repair zone, in the world: the beads' centre with the edge turned up
     allp = np.vstack([s for segs, _ in beads for s in segs])
-    zone = (S8.prop_mount(tilt) @ np.append(allp.mean(0), 1.0))[:3] + (XC, 0, 0)
-    zone0 = (S8.prop_mount(0.0) @ np.append(allp.mean(0), 1.0))[:3] + (XC, 0, 0)
+    zone = (S8.prop_mount(tilt) @ np.append(allp.mean(0), 1.0))[:3] + (xc, yc, 0)
+    zone0 = (S8.prop_mount(0.0) @ np.append(allp.mean(0), 1.0))[:3] + (xc, yc, 0)
 
     # ---- overlay: a panel of numbers, top right
     sc.panel = []
@@ -302,15 +481,21 @@ def main():
 
     # ---- cameras
     CAM_WIDE = [(2600, -15200, 5600), (1900, -300, 1000), (0, 0, 1)]
+    if ON_FLOOR:   # the lab's south half from over the aisle (world (0, -2500, 25500) to (0, -9300, 0)): both ends of the row
+        CAM_WIDE = [(-9450.0, -8200.0, 25500.0), (-9450.0, -1400.0, 0.0), (0, 0, 1)]
     CAM_EOS = [(1400, -5600, 2500), (-700, -500, 1200), (0, 0, 1)]
     CAM_CH = [(cx + 60, -2750, 1900), (cx, cy, P + 40), (0, 0, 1)]       # square on: the touchscreen at the edge
     CAM_CH2 = [(-1750, -2150, 1850), (cx, cy, P + 30), (0, 0, 1)]
     CAM_OUT = [(600, -3900, 2300), (cx, cy - 1300, 1050), (0, 0, 1)]
-    CAM_SAW = [(-150, -3350, 1700), (tx, ty, th + 60), (0, 0, 1)]
-    CAM_CELL = [(XC + 650, -5600, 2350), (XC + 350, 100, 1150), (0, 0, 1)]     # in through the open doors
+    CAM_SAW = [(tx - 520, ty - 1264, 1700), (tx, ty, th + 60), (0, 0, 1)]     # round 21 V2: kept on the table (SAW)
+    CAM_CELL = [(xc + 650, yc - 5600, 2350), (xc + 350, yc + 100, 1150), (0, 0, 1)]     # in through the open doors
+    if ON_FLOOR:   # from over the forklift strip's east side (world (10400, -6300)), in through the door's east end: the BN
+        # coating station stands in front of its west end, and the floor's east-end G1902 shower (point_of_use.WATER,
+        # world (11015, -5750)) where a camera further east and north would stand in its head
+        CAM_CELL = [(xc - 950, yc - 4300, 2400), (xc + 350, yc + 100, 1150), (0, 0, 1)]
     CAM_ZONE = [tuple(zone + (-80, -880, 330)), tuple(zone + (0, 0, 10)), (0, 0, 1)]
     CAM_ZONE2 = [tuple(zone + (-450, -900, 450)), tuple(zone + (0, 0, 0)), (0, 0, 1)]   # the robot's base off frame
-    CAM_ROBOT = [(XC - 250, -3700, 2350), (XC + 350, 0, 1050), (0, 0, 1)]
+    CAM_ROBOT = [(xc - 250, yc - 3700, 2350), (xc + 350, yc, 1050), (0, 0, 1)]
     sc.cam = CAM_WIDE
     n = 9
     E.v.update({"load": 0.0, "door": 0.0, "platform": 0.0, "recoater": 0.0})
@@ -318,13 +503,25 @@ def main():
     cell_prog(0.0)
 
     # 1. both machines
-    sc.step(f"1/{n}", "Scaling up. The route proved an alloy gram by gram; parts that fly and sail need machines this "
-            "size. An EOS M 400-4 prints by laser powder-bed fusion: 4.2 m long, 4.8 t, a 400 mm cube of build "
-            "volume, four 400 W lasers. A Meltio Robot Cell repairs by wire-laser DED: 4.05 x 2.35 x 3.0 m. The "
-            "lab's InssTek MX-Lab stands on the left for scale.", 6.5, None, hold=1.6, cam_to=CAM_WIDE,
-            labels=[("EOS M 400-4", (-900, -806, 2355), (0.36, 0.16)),
-                    ("Meltio Robot Cell", (XC, -1175, 3000), (0.80, 0.16)),
-                    ("InssTek MX-Lab (in the lab)", (XD, -380, 1835), (0.10, 0.30))])
+    if ON_FLOOR:
+        import warehouse as W
+        wide_labels = W.auto(sc, CAM_WIDE, [("EOS M 400-4", (0.0, 0.0, 2355.0)),
+                                            ("Meltio Robot Cell", (xc, yc, 3000.0)),
+                                            ("InssTek MX-Lab (the lab's DED)", (xd, yd, 1835.0))])
+        sc.step(f"1/{n}", "Scaling up. The route proved an alloy gram by gram; parts that fly and sail need machines "
+                "this size, and the lab keeps two, at the south row's two ends, 19 m apart. At the west end an EOS M "
+                "400-4 prints by laser powder-bed fusion: 4.2 m long, 4.8 t, a 400 mm cube of build volume, four 400 W "
+                "lasers. At the east end a Meltio Robot Cell repairs by wire-laser DED: 4.05 x 2.35 x 3.0 m. The lab's "
+                "InssTek MX-Lab stands between them for scale.", 7.0, None, hold=1.8, cam_to=CAM_WIDE,
+                labels=wide_labels)
+    else:
+        sc.step(f"1/{n}", "Scaling up. The route proved an alloy gram by gram; parts that fly and sail need machines "
+                "this size. An EOS M 400-4 prints by laser powder-bed fusion: 4.2 m long, 4.8 t, a 400 mm cube of build "
+                "volume, four 400 W lasers. A Meltio Robot Cell repairs by wire-laser DED: 4.05 x 2.35 x 3.0 m. The "
+                "lab's InssTek MX-Lab stands on the left for scale.", 6.5, None, hold=1.6, cam_to=CAM_WIDE,
+                labels=[("EOS M 400-4", (-900, -806, 2355), (0.36, 0.16)),
+                        ("Meltio Robot Cell", (xc, -1175, 3000), (0.80, 0.16)),
+                        ("InssTek MX-Lab (in the lab)", (xd, -380, 1835), (0.10, 0.30))])
 
     # 2. the powder
     # round 15: one charge, melted over two runs (97 % in the first), as chapter 3's photo of it says
@@ -348,7 +545,7 @@ def main():
                        state.update(arrive=1.0 - window(u, 0.3, 0.58)), eos_apply()), hold=0.4,
             cam_to=CAM_CH)
     state.update(carry=False, away=0.0, arrive=0.0)
-    sc.step(f"3/{n}", "Door shut; argon in. Drawn see-through from here. The cart rolls aside.", 2.0,
+    sc.step(f"3/{n}", "Door shut; argon in. Drawn see-through from here. The cart rolls back.", 2.0,
             lambda u: (E.v.update({"door": 1 - window(u, 0.45, 1.0), "~body": 0.85 * window(u, 0.45, 1.0),
                                    "~door": 0.85 * window(u, 0.45, 1.0)}),
                        state.update(away=window(u, 0.0, 0.42)), eos_apply()), hold=0.3)   # the cart clear, then the door
@@ -394,7 +591,7 @@ def main():
         state["out"] = window(u, 0.6, 1.0)
         eos_apply()
     state["carry"] = True
-    sc.step(f"5/{n}", "The plate is slid back out onto the lift table, which rolls it to the saw and lowers it. "
+    sc.step(f"5/{n}", "The plate is slid back out onto the lift table, which rolls it out to the saw and lowers it. "
             "(AlSi10Mg builds are usually stress-relieved on the plate first.)", 5.0, carry, hold=0.3, cam_to=CAM_SAW)
 
     # 6. off the plate
@@ -417,12 +614,20 @@ def main():
     def doors(u):
         C.v.update(door0=u, door1=u)
         C.apply()
+    cell_labels = [("NAB propeller, 1350 mm, ~400 kg", (xc + 780, yc + 120, 1262), (0.80, 0.22)),
+                   ("two-axis positioner", (xc + 1640, yc + 120, 900), (0.84, 0.55)),
+                   ("ABB robot, blue-laser head", (xc - 595, yc + 215, 1694), (0.16, 0.24))]
+    if ON_FLOOR:
+        # up over the row and down to its other end: a straight move along it at the saw's height went through the
+        # Instron 68FM-100 and the fume hood
+        cell_labels = W.auto(sc, CAM_CELL, [(t, xyz) for t, xyz, _ in cell_labels])
+        sc.step(f"7/{n}", "To the row's other end, 19 m east: the Meltio cell, its forklift strip running up to the "
+                "aisle beside the BN coating station.", 3.5, None, hold=0.5, cam_to=CAM_WIDE,
+                labels=[lab for lab in wide_labels if lab[0].startswith("Meltio")])
     sc.step(f"7/{n}", "Ship parts. On the cell's positioner, a nickel aluminium bronze propeller after the "
             "WAAMpeller of Damen and RAMLAB: three blades, 1350 mm, about 400 kg, inside the positioner's 500 kg. "
             "One blade's leading edge is eroded, 30 mm deep (illustrative).", 5.0, doors, hold=0.6, cam_to=CAM_CELL,
-            labels=[("NAB propeller, 1350 mm, ~400 kg", (XC + 780, 120, 1262), (0.80, 0.22)),
-                    ("two-axis positioner", (XC + 1640, 120, 900), (0.84, 0.55)),
-                    ("ABB robot, blue-laser head", (XC - 595, 215, 1694), (0.16, 0.24))])
+            labels=cell_labels)
 
     def tilt_up(u):
         cell_prog(window(u, 0.0, 1.0) * mk["tilted"])
@@ -459,7 +664,7 @@ def main():
             "500 kg.", 6.0, lambda u: (cell_prog(mk["machined"] + (1.0 - mk["machined"]) * u),
                                        C.v.update({"~body": 0.85 * (1 - u), "~door0": 0.85 * (1 - u),
                                                    "~door1": 0.85 * (1 - u)}), C.apply()),
-            hold=2.6, cam_to=CAM_WIDE, labels=[])
+            hold=2.6, cam_to=CAM_WIDE, labels=wide_labels if ON_FLOOR else [])
     if PREVIEW:                                      # each preview still at full size too, for checking details
         for i, im in enumerate(sc.preview):
             im.convert("RGB").save(f"/tmp/preview_scaleup_{i:02d}.png")

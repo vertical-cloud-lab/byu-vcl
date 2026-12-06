@@ -229,7 +229,7 @@ One line per item, after the merges above; every line and what it merges is in [
 
 | Line | Item | Count | One-time | Yearly | Only if |
 | --- | --- | --- | --- | --- | --- |
-| C001 | Hood airflow monitor with local and remote (dashboard) alarm, one per  (#486) | 2 | $2,410 | - | the ICP-MS hood (with that station) and the BN coating hood (not on the floor plan yet) |
+| C001 | Hood airflow monitor with local and remote (dashboard) alarm, one per  (#486) | 2 | $2,410 | - | the ICP-MS hood (with that station) and the BN coating hood (both on the floor plan since round 21 V2; still listed here, not in the totals) |
 | C002 | Hood tests: ASHRAE 110 tracer gas as installed, then face velocity and (#486) | 2 | $350 each | $700 | the ICP-MS and BN coating hoods' yearly tests |
 | C003 | Ladder safety system on the roof-access fixed ladder: 40 ft cable kit (#484) | 1 | $799 | - | only if the building's roof ladder or hatch lacks a ladder system or guardrail |
 | C004 | Ladder safety system sleeve, one per climber (#484) | 2 | $1,381 ($1,230-1,532) | - | only if the building's roof ladder or hatch lacks a ladder system or guardrail |

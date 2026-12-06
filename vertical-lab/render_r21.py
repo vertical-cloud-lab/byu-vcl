@@ -37,9 +37,12 @@ and the finale (timelapse.py) draws every frame itself, so its run was a plain r
 (1.84 s a frame so far and rising, 2.9 min before the first: about 45 min). Chapter 2's splice of the lab's footage
 after its render is not in its minutes.
 
-The ICP-MS clip and the scale-up stand on studio floors of their own, so they too draw the same picture today; the
-plan's first render run gives the ICP-MS station a place on the lab's floor first. The night pass (floor_pass.py, 2-D)
-is committed (out/mp4/floor_pass.mp4), so it is not a job here.
+The ICP-MS clip and the scale-up stood on studio floors of their own, so they too drew the same picture; the plan's
+first render run gives the ICP-MS station a place on the lab's floor first. Round 21 V2 (#516, notes/round21_v2.md) did
+that and drew group A's first four on today's code: the two corrosion clips, the ICP-MS clip on its patch of the floor
+and the scale-up on the lab's south half (their round is 21 below). The whole-lab jobs whose picture that floor work
+changes say so in their last field. The night pass (floor_pass.py, 2-D) is committed (out/mp4/floor_pass.mp4), so it is
+not a job here.
 """
 from __future__ import annotations
 
@@ -69,9 +72,9 @@ CLIPS = {
     "t_stream_cam": ("stream_cam", 15, "studio", ""),
     "safety": ("safety", 16, "studio", ""),
     "safety_batch": ("safety_batch", 17, "lab", f"{GAS}; {AG}"),
-    "ot2": ("ot2_corrosion_prep", 15, "studio", ""),
-    "t_cubxl_corrosion": ("cubxl_corrosion", 15, "studio", ""),
-    "icpms": ("icpms", 15, "studio", ""),
+    "ot2": ("ot2_corrosion_prep", 21, "studio", ""),                 # round 21 V2 (#516): -Yu1D7RzNJc
+    "t_cubxl_corrosion": ("cubxl_corrosion", 21, "studio", ""),       # round 21 V2: E7Ap22k2g0A
+    "icpms": ("icpms", 21, "own floor", ""),                        # round 21 V2: on its patch of the floor
     "workflow": ("vlm_workflow", 18, "lab", AG),
     "dag": ("dag/route_dag_ch1 to ch7", 15, "2-D", ""),
     "ch1": ("alloy_charge", 18, "lab", AG),
@@ -101,7 +104,7 @@ CLIPS = {
     "f_lumenpnp": ("fabrication_tour 9/9", 16, "studio", ""),
     "t_ded": ("ded", 15, "studio", ""),
     "t_hip": ("hip", 15, "studio", ""),
-    "scaleup": ("scaleup", 16, "studio", ""),
+    "scaleup": ("scaleup", 21, "own floor", ""),                    # round 21 V2: the lab's south half
     "upkeep": ("upkeep_clip", 18, "lab", AG),
     "waste": ("waste_clip", 18, "lab", AG),
     "atom_cameras": ("atom_cameras", 19, "own floor", ""),
@@ -118,13 +121,48 @@ CLIPS = {
     "finale": ("timelapse", 19, "lab", ""),
 }
 
-# round 21's timing runs: job -> (frames at the job's rate, seconds before its first frame, estimated minutes)
+# Round 21 V2 (#516, notes/round21_v2.md): what the floor work changes in each whole-lab job's frames: the ICP-MS station
+# against the east wall and the BN coating station against the wire EDM, the east e-stop and EPO on the wall by exit E,
+# the EOS's landing table beside its door. Found without rendering the jobs:
+#   - a camera survey: each job's scene built and its steps run with no frame drawn, every frame's camera tested
+#     against the changed areas;
+#   - where a station came into view, that frame drawn with the station and with it hidden;
+#   - for the jobs where that was unclear, the frames with a changed area in view drawn on b9d49e4 and on this branch,
+#     and compared pixel for pixel.
+# The shares are of the frame above the caption bar, at the worst frame. upkeep (20 frames with the ICP-MS corner in
+# view, all identical before and after), ch1 (62, identical) and ch4 (none in view) don't change. Scattered single
+# pixels on tape and tags elsewhere don't count: they are VTK's float32 shift-and-scale rounding a merged mesh
+# differently once it gains a part, and they go with it turned off (r21v2_abframes.py, R21V2_NO_SHIFT).
+V2_CHANGES = {
+    "setup": "the ICP-MS and BN coating stations on the floor (up to 2.2 % and 1.3 % of a frame), and the caption naming "
+             "them (round 21 V2)",
+    "safety_batch": "the ICP-MS and BN coating stations on the floor (1.3 %, 1.8 %), the EOS's landing table beside its "
+                    "door (round 21 V2)",
+    "svc_cabling": "the ICP-MS and BN coating stations on the floor (1.2 % each; round 21 V2)",
+    "workflow": "the ICP-MS and BN coating stations on the floor (0.8 %, 0.1 %; round 21 V2)",
+    "ch5": "the BN coating station beside the wire EDM, up to 45 % of a frame, and the camera's move into the wire EDM's "
+           "door shot (3/7) dives onto its hood (out/r21v2_ch5_flyby.png: give it a via point first); the ICP-MS "
+           "station (1.5 %; round 21 V2)",
+    "ch6": "the BN coating station's hood across the frame's left third in the move from the cut to the mount (31 %; "
+           "round 21 V2)",
+    "ch7": "in the text-free copy only, the top of the BN coating station at the bottom edge of the Shuttle 2 view for 3 s "
+           "(under the caption bar in the captioned copy; round 21 V2)",
+    "waste": "the EOS's landing table at its new place, behind the MiR at the top of the opening shot (0.4 %; round 21 V2)",
+    "finale": "the ICP-MS and BN coating stations on the floor all through its pan (1.0-1.5 %, 0.5-1.2 %; round 21 V2)",
+}
+for _k, _v in V2_CHANGES.items():
+    _c = CLIPS[_k]
+    CLIPS[_k] = (_c[0], _c[1], _c[2], f"{_c[3]}; {_v}" if _c[3] else _v)
+
+# round 21's timing runs: job -> (frames at the job's rate, seconds before its first frame, estimated minutes). icpms
+# and scaleup are V2's whole renders on the floor (2026-12-06, the two side by side: 01:25-01:40 and 01:26-01:37 UTC);
+# their seconds before the first frame are still the studio runs'.
 TIMED = {
     "setup": (2066, 172, 31.4), "svc_hookups": (595, 98, 9.0), "svc_services": (567, 83, 7.0),
     "svc_cabling": (531, 180, 35.9), "svc_baycam": (499, 85, 5.7), "basecams_vlm": (372, 114, 7.0),
     "coupling": (2295, 38, 10.7), "t_stream_cam": (594, 3, 0.8), "safety": (829, 5, 1.9),
     "safety_batch": (1014, 64, 5.4), "ot2": (795, 22, 14.5), "t_cubxl_corrosion": (3072, 4, 27.2),
-    "icpms": (1490, 10, 12.6), "workflow": (1628, 176, 40.9), "dag": (1646, 0, 1.1), "ch1": (4616, 81, 55.1),
+    "icpms": (1737, 10, 15.0), "workflow": (1628, 176, 40.9), "dag": (1646, 0, 1.1), "ch1": (4616, 81, 55.1),
     "ch2": (4184, 84, 27.0), "ch3": (4018, 39, 31.1), "ch4": (3210, 106, 28.2), "ch5": (5785, 83, 49.4),
     "ch6": (4224, 85, 38.2), "ch7": (3700, 113, 38.2), "t_tensile_h": (522, 2, 1.0), "t_glovebox_tray": (933, 2, 3.8),
     "t_glovebox": (294, 3, 0.8), "t_fumehood": (513, 3, 1.6), "t_fumehood_tray": (420, 3, 1.5),
@@ -132,7 +170,7 @@ TIMED = {
     "t_packaging": (873, 3, 2.6), "f_metalone": (657, 3, 1.4), "f_snowpod": (651, 3, 1.4), "f_mprint": (933, 4, 1.9),
     "f_meltio_m450": (570, 3, 1.2), "f_form4": (375, 2, 0.8), "f_form_wash": (360, 2, 0.6),
     "f_form_cure": (294, 3, 0.7), "f_stencil": (357, 2, 0.6), "f_lumenpnp": (1233, 3, 2.0), "t_ded": (732, 3, 2.2),
-    "t_hip": (531, 2, 1.5), "scaleup": (1724, 4, 7.3), "upkeep": (1893, 107, 20.1), "waste": (1759, 90, 10.3),
+    "t_hip": (531, 2, 1.5), "scaleup": (1794, 4, 10.1), "upkeep": (1893, 107, 20.1), "waste": (1759, 90, 10.3),
     "atom_cameras": (1581, 170, 15.3), "atom_latch": (1400, 9, 4.8), "atom_container": (935, 11, 3.8),
     "atom_vacuum": (2240, 11, 11.8), "atom_plate": (2278, 11, 10.0), "atom_crucible_out": (1696, 19, 7.8),
     "atom_bn": (2324, 9, 7.5), "atom_crucible_in": (2214, 15, 7.6), "machining": (2334, 3, 6.9),

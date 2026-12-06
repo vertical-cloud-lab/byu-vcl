@@ -552,6 +552,133 @@ STOW_DEG = (0.0, -150.0, 135.0, -75.0, -90.0, 180.0)    # animate.PARK_DEG turne
 #                                                          folded arm doesn't stand between the camera and the hood
 #                                                          (checked clear at both docks, with a rack on the carrier)
 
+# ===================================================================================================== on the lab's floor
+# Round 21, render run V2 (#516; the 2026-12-05 integration plan, section 4.4): the station's place on setup_lab's floor.
+# Against the east wall in rack E's bays 2 and 3 (y -3714 to 1772), opened for it as the exits' bays are
+# (point_of_use_batch.RACK_OPEN): its back to the wall, facing west. Turned -90 deg, so the station's x runs north to
+# south: the hood at the north end, the dewar at the south end, by the aisle's east end, where a full one rolls in. The
+# station stands between the racking's front and back upright lines (x 11909 and 12824), 106 mm off the wall.
+# Its MiR250 comes along the aisle's east end to its pivot spot, turns to face south (the station on its left, as in the
+# clip) and backs in along x 11631, 60 mm off the hood's front: to the hood (MIR_X), then forwards to the SPS 4
+# (MIR_X_SPS), and out forwards to the pivot spot. The spot (11631, -3150) is 46 mm clear of the station's south-west
+# corner and 40 mm clear of exit E's keep-clear floor. One target post serves both stops, beyond the docked unit's back
+# end at the hood (11800, 1000): one at the SPS 4's stop would stand where the unit docks at the hood.
+# Round 14's spot, the south row's east end, is the Meltio cell's forklift strip and the wire EDM's pivot spot
+# (notes/lab_r15.md). This run's first try, rack E's bay 0 south of exit E, put the dewar in a pocket between the Meltio
+# cell and the wall that a dewar can't be rolled into (202 mm between the cell and the station).
+FLOOR = dict(x=12387.5, y=-551.5, turn=-90.0, pivot=(11631.0, -3150.0), post=(11800.0, 1000.0), tag=40,
+             bays=(("E", 2), ("E", 3)))
+
+
+def to_world(xm: float, ym: float) -> tuple[float, float]:
+    """A point of the station's frame -> the lab's floor (FLOOR's turn of -90 deg: x to -y, y to +x)."""
+    return (FLOOR["x"] + ym, FLOOR["y"] - xm)
+
+
+def to_model(xw: float, yw: float) -> tuple[float, float]:
+    return (FLOOR["y"] - yw, xw - FLOOR["x"])
+
+
+FLOOR["docks"] = {"icpms_hood": (*to_world(MIR_X, MIR_Y), -90.0), "icpms_sps": (*to_world(MIR_X_SPS, MIR_Y), -90.0)}
+
+
+def floor_matrix() -> np.ndarray:
+    """The station's frame -> the lab's world."""
+    from scene import R, T
+    return T((FLOOR["x"], FLOOR["y"], 0.0)) @ R((0, 0, 1), FLOOR["turn"])
+
+
+def floor_rects() -> dict:
+    """The station's plan rectangles in the lab's world (x0, x1, y0, y1): the hood, the bench, the dewar."""
+    def rect(x0, x1, y0, y1):
+        a, b = to_world(x0, y0), to_world(x1, y1)
+        return (min(a[0], b[0]), max(a[0], b[0]), min(a[1], b[1]), max(a[1], b[1]))
+    dx, dy = DEWAR_XY
+    r = DEWAR["d"] / 2
+    return {"hood": rect(HX0, HX1, HYF, YB), "bench": rect(BX0, BX1, BYF, YB),
+            "dewar": rect(dx - r, dx + r, dy - r, dy + r)}
+
+
+def lab_patch(sc, box=(8000.0, 12900.0, -4600.0, 3867.0)) -> list:
+    """The station's patch of the lab's floor, in the station's frame (the clip's): the floor, the racking (rack E's bays
+    2 and 3 opened), the east wall's panels and exit E's door, the two stops' tape, the target post, the aisle's east end,
+    the packaging station on its bench, and the lab's floor props inside `box` (lab_props.py: the safety batch, the
+    showers, the O2 monitors, the Class D posts). -> leader labels (text, xyz in the station's frame, label position)."""
+    import lab_props
+    import point_of_use_batch as PB
+    import props as P
+    import safety as S
+    import safety_other as SO
+    import tour
+    import warehouse as W
+    from scene import T
+    Mi = np.linalg.inv(floor_matrix())
+
+    def put(name, mesh, col, group="lab", **kw):
+        sc.add(f"lab/{name}", mesh.transform(Mi, inplace=False), col, group, **kw)
+    x0, x1, y0, y1 = box
+    sc.add("floor", W._box(x0 - 2000, y0 - 2000, -25, x1, y1, -1).transform(Mi, inplace=False),     # to the walls
+           W.FLOOR_C, "floor", ambient=0.9, diffuse=0.15, specular=0.0, smooth_shading=False)
+    for nm, (mesh, col) in W.racking().items():
+        put(nm, mesh, col, specular=0.1)
+    if PB.ON:
+        PB._mats()
+        for key, e in PB.ENTRIES.items():
+            if e["kind"] not in ("door", "wall") or e["x"] != PB.WALL_E:
+                continue
+            M = T((e["x"], e["y"], 0.0)) @ SO._rot(e["face"])
+            by: dict = {}
+            for nm, (mesh, mat) in PB.BUILDERS[e["kind"]](e).items():
+                by.setdefault(mat, []).append(mesh.transform(M, inplace=False))
+            for mat, ms in by.items():
+                put(f"{key} {mat}", W._merge(ms), S.colour(mat), specular=S.MATS[mat][4])
+        # the east e-stop on that wall beside exit E (point_of_use.ITEMS; lab_props leaves wall-hung kinds out, as the
+        # own-floor scenes draw no walls, but this one does); its EPO beside it is the batch's, which lab_props draws
+        import point_of_use as PU
+        kind, ex, ey, ef = PU.ITEMS["e-stop, east"][:4]
+        if kind == "wallestop" and ex == PB.WALL_E:
+            M = T((ex, ey, 0.0)) @ SO._rot(ef)
+            by = {}
+            for nm, (mesh, mat) in PU.props(kind).items():
+                by.setdefault(mat, []).append(mesh.transform(M, inplace=False))
+            for mat, ms in by.items():
+                put(f"e-stop east {mat}", W._merge(ms), S.colour(mat), specular=S.MATS[mat][4])
+    tape =[W.tape_rect(x, y, P.MIR["L"] + 140, P.MIR["W"] + 140, t=50.0, ang=hd) for x, y, hd in FLOOR["docks"].values()]
+    put("dock tape", W._merge(tape), W.TAPE_W, specular=0.0, ambient=0.5)
+    put("aisle tape", W._merge([W._box(x0 - 2000, y - 37.5, 0, W.X_END[1], y + 37.5, 1.5) for y in W.AISLE]),
+        W.TAPE_Y, specular=0.0, ambient=0.5)
+    tx, ty = FLOOR["post"]
+    post = W._merge([pv_cyl((tx, ty, W.TARGET_Z / 2), W.TARGET_Z), W._box(tx - 150, ty - 150, 0, tx + 150, ty + 150, 12)])
+    put("target post", post, (0.45, 0.46, 0.48))
+    b, w = W.tag(ident=FLOOR["tag"])
+    put("target black", b.translate((tx, ty, W.TARGET_Z), inplace=False), (0.05, 0.05, 0.06), specular=0.0)
+    put("target white", w.translate((tx, ty, W.TARGET_Z), inplace=False), (0.98, 0.98, 0.98), specular=0.0,
+        ambient=0.6)
+    labels = [("target post (both stops)", (*to_model(tx, ty), W.TARGET_Z + 120.0), (0.16, 0.76))]
+    # the packaging station on its bench, as warehouse.Floor._stations draws it (setup_lab.FLOOR_PLAN["packaging"])
+    try:
+        inst_p, ents_p = tour.load(["packaging"])["packaging"]
+        bb = inst_p.bbox()
+        cx, front, hb = 10050.0, W.Y_FACE_N, W.BENCH["packaging"]
+        wb, db = bb[1] - bb[0] + 100.0, bb[3] - bb[2] + 100.0
+        yc = front + (bb[3] - bb[2]) / 2
+        put("packaging bench top", W._box(cx - wb / 2, yc - db / 2, hb - 40, cx + wb / 2, yc + db / 2, hb),
+            (0.62, 0.64, 0.67), specular=0.1)
+        put("packaging bench legs", W._merge([W._box(x - 25, y - 25, 0, x + 25, y + 25, hb - 40)
+                                              for x in (cx - wb / 2 + 40, cx + wb / 2 - 40)
+                                              for y in (yc - db / 2 + 40, yc + db / 2 - 40)]), (0.35, 0.36, 0.38))
+        tour.Rig(sc, inst_p, ents_p, "lab_packaging:", at=Mi @ T((0, 0, hb)) @ W.place(bb, cx, front, "N", 0.0))
+        labels.append(("packaging station", (*to_model(cx, yc), hb + bb[5] - bb[4]), (0.86, 0.70)))
+    except Exception as e:                            # noqa: BLE001  (a neighbour: the clip runs without it)
+        print("icpms: no packaging station:", e, flush=True)
+    lab_props.add(sc, lab_props.box(*box), group="labprops", M=Mi)
+    return labels
+
+
+def pv_cyl(center, h, r=25.0):
+    import pyvista as pv
+    return pv.Cylinder(center=center, direction=(0, 0, 1), radius=r, height=h, resolution=20).triangulate()
+
 
 def sleeve(sc, rb, inflate: float = 6.0):
     """The arm's PTFE-laminate cover (Roboworld Robosuit class): over the shoulder, upper arm, forearm and wrists 1-2,
@@ -625,7 +752,16 @@ def clip():
     sc = Scene("icpms", "An ICP-MS station on the floor, its acids kept in a fume hood")
     sc.intro = 0.8
     bb = inst.bbox()
-    tour.studio(sc, size=12000.0, shadow_of=bb)
+    # round 21 V2 (#516): on its patch of the lab's floor (lab_patch: the racking, the east wall, its stops' tape and
+    # post, the packaging station, the lab's floor props), the clip still drawn in the station's frame; ICPMS_FLOOR=0 is
+    # round 15's studio floor
+    on_floor = os.environ.get("ICPMS_FLOOR", "1") != "0"
+    ctx_labels = []
+    if on_floor:
+        ctx_labels = lab_patch(sc)
+        tour.contact_shadow(sc, bb)
+    else:
+        tour.studio(sc, size=12000.0, shadow_of=bb)
     rig = tour.Rig(sc, inst, ents, "icp:")
 
     def mesh_of(wp):
@@ -656,9 +792,12 @@ def clip():
         box(CARRIER[0] - cw / 2 + 6, CARRIER[1] - cd / 2 + 6, cz + 4, CARRIER[0] + cw / 2 - 6, CARRIER[1] + cd / 2 - 6,
             cz + 30))
     sc.add("amr/rack carrier", mesh_of(car), (0.70, 0.71, 0.70), "amr")
-    x_in = MIR_X + MIR_FROM
-    sc.gmat["amr"] = T((x_in, MIR_Y, 0.0))
     from scene import R
+    # round 21 V2: on the floor it comes along the aisle's east end facing east, turns on its pivot spot to face south
+    # (the station on its left) and backs in to the hood: x_in is the pivot spot, y_in where it comes into view
+    x_in = to_model(*FLOOR["pivot"])[0] if on_floor else MIR_X + MIR_FROM
+    y_in = MIR_Y - 1200.0
+    sc.gmat["amr"] = T((x_in, y_in, 0.0)) @ R((0, 0, 1), 90.0) if on_floor else T((x_in, MIR_Y, 0.0))
     # turned -90 deg in the MiR's carrier: picked with the pads along y (spin 90) and set down with them along x (spin
     # 0), the gripper's turn brings it square on the deck, tube 0 at its front left
     add_parts("rack_in", parts_in, "amr", T((CARRIER[0], CARRIER[1], cz + 4.0)) @ R((0, 0, 1), -90.0))
@@ -700,29 +839,58 @@ def clip():
         sc.parent[g] = new_parent
         sc.gmat[g] = np.linalg.inv(sc.world(new_parent)) @ W
 
-    whole = tour.frame_cam(bb, (0.42, -1.7, 0.70), pad=0.78, look_z=0.45)
+    # round 21 V2: on the floor the view is higher, over the packaging station's bench, which stands between it and
+    # the station's front at the old height
+    whole = tour.frame_cam(bb, (0.42, -1.7, 1.10 if on_floor else 0.70), pad=0.78, look_z=0.45)
     sc.cam = whole
     hood_cam = tour.close_cam((-600.0, -300.0, 1150.0), 3300.0, (0.70, -1.45, 0.80))
     mir_cam = tour.close_cam((-100.0, -650.0, 1000.0), 3600.0, (0.45, -1.45, 0.75))
     deck_cam = tour.close_cam((-740.0, -90.0, 1110.0), 1300.0, (0.20, -1.25, 1.10))
-    block_cam = tour.close_cam((HX0 + POST + 300, 40.0, WS + 200), 2300.0, (0.40, -1.5, 0.85))
+    # on the floor, from further along the hood's front: the ICP-MS hood's shower stands at the hood's north end, and
+    # from round 15's angle its sign filled the frame's left quarter
+    block_cam = tour.close_cam((HX0 + POST + 300, 40.0, WS + 200), 2300.0,
+                               (1.2, -1.5, 0.9) if on_floor else (0.40, -1.5, 0.85))
     sps_cam = tour.close_cam((SPS_X + 150.0, BYF + 150.0, 1200.0), 2300.0, (0.70, -1.45, 0.80))
     labels = list(inst.labels)
     n = 8
-    # round 15: no floor position claimed (notes/lab_r15.md: round 14's spot is the Meltio cell's clearance)
-    sc.step(f"1/{n}", "An ICP-MS station of the lab's own (its spot on the floor is still open): its concentrated acids "
-            "stay in a metal-free polypropylene fume hood, off every tray. Beside it an Agilent 7850 ICP-MS with its "
-            "SPS 4 autosampler, the chiller and forepump under the bench, and liquid argon in a 180 L dewar.", 6.0, None,
-            hold=1.5, labels=labels)
-    dist = abs(MIR_FROM)
+    if on_floor:
+        # round 21 V2: its place on the lab's floor (FLOOR)
+        sc.step(f"1/{n}", "An ICP-MS station of the lab's own, against the east wall north of exit E, in two bays of "
+                "the racking opened for it: its concentrated acids stay in a metal-free polypropylene fume hood, off "
+                "every tray. Beside it an Agilent 7850 ICP-MS with its SPS 4 autosampler, the chiller and forepump under "
+                "the bench, and liquid argon in a 180 L dewar at the end by the aisle, where a full one rolls in.", 6.0,
+                None, hold=1.5, labels=labels + ctx_labels)
+    else:
+        # round 15: no floor position claimed (notes/lab_r15.md: round 14's spot is the Meltio cell's clearance)
+        sc.step(f"1/{n}", "An ICP-MS station of the lab's own (its spot on the floor is still open): its concentrated "
+                "acids stay in a metal-free polypropylene fume hood, off every tray. Beside it an Agilent 7850 ICP-MS with "
+                "its SPS 4 autosampler, the chiller and forepump under the bench, and liquid argon in a 180 L dewar.", 6.0,
+                None, hold=1.5, labels=labels)
+    cap2 = ("A MiR250 + UR12e brings the CubXL's night from tray A: 9 capped 0.5 mL tubes of 320 µL, in the CubXL's rack "
+            "on a carrier (ours). The arm wears a PTFE-laminate cover: it is IP54 itself, and UR asks for a cover where "
+            "liquids are about.")
+    if on_floor:
+        cap2 += " It turns at the aisle's east end and backs in along the station's front."
+        d_y = MIR_Y - y_in
+
+        def come(u):
+            f = P.ramp_frac(u, d_y, 600.0)
+            sc.gmat["amr"] = T((x_in, y_in + d_y * f, 0.0)) @ R((0, 0, 1), 90.0)
+            rb.set()
+
+        def turn(u):
+            f = 0.5 - 0.5 * math.cos(math.pi * u)
+            sc.gmat["amr"] = T((x_in, MIR_Y, 0.0)) @ R((0, 0, 1), 90.0 * (1.0 - f))
+            rb.set()
+        sc.step(f"2/{n}", cap2, P.ramp_secs(d_y, 600.0), come, hold=0.0, cam_to=mir_cam)
+        sc.step(f"2/{n}", cap2, 2.2, turn, hold=0.0)
+    dist = abs(MIR_X - x_in)
 
     def drive(u):
         f = P.ramp_frac(u, dist, 600.0)
         sc.gmat["amr"] = T((x_in + (MIR_X - x_in) * f, MIR_Y, 0.0))
         rb.set()
-    sc.step(f"2/{n}", "A MiR250 + UR12e brings the CubXL's night from tray A: 9 capped 0.5 mL tubes of 320 µL, in the "
-            "CubXL's rack on a carrier (ours). The arm wears a PTFE-laminate cover: it is IP54 itself, and UR asks for "
-            "a cover where liquids are about.", P.ramp_secs(dist, 600.0), drive, hold=0.6, cam_to=mir_cam)
+    sc.step(f"2/{n}", cap2, P.ramp_secs(dist, 600.0), drive, hold=0.6, cam_to=None if on_floor else mir_cam)
     sc.step(f"3/{n}", "The right half of the sash opens: on two tracks, three panels slide behind the first. The arm "
             "works through the opening, as a person does.", 2.2,
             rig.move({"sash1": (None, 1.0), "sash2": (None, 1.0), "sash3": (None, 1.0)}), hold=0.4, cam_to=hood_cam)
@@ -817,14 +985,30 @@ def clip():
     cap8 = ("The SPS 4 feeds the 7850, whose aerosol dilution takes salty samples up to 25 % dissolved solids. It needs "
             "20 L/min of argon (a 180 L dewar lasts about five days of plasma), 30 A at 208 V and an exhaust drop of its "
             "own. About $160-220k for the ICP-MS; the hood, dilutor and cover have no public price.")
-    d3 = 2300.0                                              # the MiR250 leaves for its next job, out of the view
+    # the MiR250 leaves for its next job, out of the view: on the floor forwards to its pivot spot, a turn to face west
+    # and away along the aisle's east end (round 21 V2)
+    d3 = x_in - MIR_X_SPS if on_floor else 2300.0
+    cap8a = "Its rack set, the MiR250 leaves for its next job, and the SPS 4 starts on the rack."
 
     def leave(u):
         f = P.ramp_frac(u, d3, 600.0)
         sc.gmat["amr"] = T((MIR_X_SPS + d3 * f, MIR_Y, 0.0))
         rb.set()
-    sc.step(f"8/{n}", "Its rack set, the MiR250 leaves for its next job, and the SPS 4 starts on the rack.",
-            P.ramp_secs(d3, 600.0), RB.both(leave, rig.move({"sps_arm": (None, sps_v(1))})), hold=0.0)
+    sc.step(f"8/{n}", cap8a, P.ramp_secs(d3, 600.0), RB.both(leave, rig.move({"sps_arm": (None, sps_v(1))})), hold=0.0)
+    if on_floor:
+        d4 = 2400.0
+
+        def turn_w(u):
+            f = 0.5 - 0.5 * math.cos(math.pi * u)
+            sc.gmat["amr"] = T((x_in, MIR_Y, 0.0)) @ R((0, 0, 1), -90.0 * f)
+            rb.set()
+
+        def away(u):
+            f = P.ramp_frac(u, d4, 600.0)
+            sc.gmat["amr"] = T((x_in, MIR_Y - d4 * f, 0.0)) @ R((0, 0, 1), -90.0)
+            rb.set()
+        sc.step(f"8/{n}", cap8a, 2.2, turn_w, hold=0.0)
+        sc.step(f"8/{n}", cap8a, P.ramp_secs(d4, 600.0), away, hold=0.0)
     for k in (1, 2, 3, 4):
         sc.step(f"8/{n}", cap8, 1.0, rig.move({"sps_arm": (None, sps_v(k))}), hold=0.0)
         sc.step(f"8/{n}", cap8, 0.7, rig.move({"sps_probe": (None, 1.0)}), hold=0.4)

@@ -4390,6 +4390,18 @@
     -11492,
     -8426
    ],
+   "icpms": [
+    11980,
+    12802,
+    -2710,
+    1597
+   ],
+   "bn_station": [
+    7706,
+    8719,
+    -8945,
+    -6620
+   ],
    "powder_point": [
     -6215,
     -4510,
@@ -4436,7 +4448,94 @@
   "machines_in_aisle": [
    "repowder"
   ],
+  "stops": {
+   "icpms_hood": {
+    "dock": [
+     11631.0,
+     278.5,
+     -90
+    ],
+    "backs_in": true,
+    "pivot": [
+     11631,
+     -3150
+    ],
+    "approach_mm": 3428,
+    "docked": [
+     11341,
+     11921,
+     -122,
+     678
+    ],
+    "hits": [],
+    "ok": true
+   },
+   "icpms_sps": {
+    "dock": [
+     11631.0,
+     -641.5,
+     -90
+    ],
+    "backs_in": true,
+    "pivot": [
+     11631,
+     -3150
+    ],
+    "approach_mm": 2508,
+    "docked": [
+     11341,
+     11921,
+     -1042,
+     -242
+    ],
+    "hits": [],
+    "ok": true
+   },
+   "bn_bench": {
+    "dock": [
+     9339.0,
+     -8080.0,
+     90
+    ],
+    "backs_in": true,
+    "pivot": [
+     9339,
+     -7630
+    ],
+    "approach_mm": 450,
+    "docked": [
+     9049,
+     9629,
+     -8480,
+     -7680
+    ],
+    "hits": [],
+    "ok": true
+   },
+   "bn_hood": {
+    "dock": [
+     9619.0,
+     -7380.0,
+     90
+    ],
+    "backs_in": true,
+    "pivot": [
+     9619,
+     -6930
+    ],
+    "approach_mm": 450,
+    "docked": [
+     9329,
+     9909,
+     -7780,
+     -6980
+    ],
+    "hits": [],
+    "ok": true
+   }
+  },
   "ok": false,
+  "stops_ok": true,
   "method": "Every dock: the docked MiR250, its approach along the dock line from the pivot spot at its open end, and the pivot itself (a circle of the MiR's half-diagonal), against every machine's plan rectangle and every target post's foot; and the aisle against the machines. Margin 30 mm."
  },
  "slots": {

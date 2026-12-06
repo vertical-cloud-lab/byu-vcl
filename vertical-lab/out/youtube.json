@@ -1,6 +1,6 @@
 {
  "channel": "UCKC7WzMu6QEh7O55zZlT2lw",
- "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day).",
+ "note": "Every upload of a file under out/mp4, oldest first. sha256 is of the file uploaded; the newest entry whose sha256 matches the file as it is now is its current video. Round 21 (2026-12-05): the long-form's 15 uploads have their round, length and superseded_by (the upload that replaced each; the newest has none and is marked current, and round 15's is marked newest_public). The highlights and overviews (PR #390, merged in round 21) are listed under keys that start with ../highlight/, relative to out/mp4 like the rest; their own records are out/highlight/**/highlight.json and overview.json. privacy and seconds on those entries are as the channel reported them at status_read_at. elsewhere lists the vertical-lab videos that no file on this branch stands behind, PR 320's ten uploads of 2026-11-04 among them (read at 18:34 UTC the same day). Round 21's render run V2 (issue 516, 2026-12-05): its clips are under keys that start with ../r21/ (out/r21/ is git-ignored, so the file itself is kept in the private Hugging Face dataset byu-vcl/vertical-lab-renders at r21/v2/<path>, given as hf); each clip's JSON, out/clean/<path>.json, has the same sha256, both places and its audit counts under published (r21v2_publish.py).",
  "videos": {
   "../highlight/2026-11-28/vertical_lab_highlight_2026-11-28.mp4": [
    {
@@ -1384,6 +1384,76 @@
     "uploaded": "2026-11-04T06:32:22Z",
     "title": "Vertical cloud lab, warehouse version: two MiR250 + UR10e units on an open floor",
     "privacy": "unlisted"
+   }
+  ],
+  "../r21/instruments/ot2_corrosion_prep.mp4": [
+   {
+    "id": "-Yu1D7RzNJc",
+    "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
+    "bytes": 7673769,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:26:15Z",
+    "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/ot2_corrosion_prep.mp4"
+   }
+  ],
+  "../r21/instruments/cubxl_corrosion.mp4": [
+   {
+    "id": "E7Ap22k2g0A",
+    "sha256": "6340948cf820fb67767fd817573bc043c62c40e004976fbf65694f25a1d56831",
+    "bytes": 18392161,
+    "commit": "b9d49e4",
+    "uploaded": "2026-12-05T22:37:04Z",
+    "title": "Vertical cloud lab: the CubXL set up for corrosion testing (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/instruments/cubxl_corrosion.mp4"
+   }
+  ],
+  "../r21/icpms.mp4": [
+   {
+    "id": "plQ4Otim7XE",
+    "sha256": "e4bd25551a0909f38cf79dc8a81b23ea3cc8d706cfff71bb6f1cc49234c6bbef",
+    "bytes": 10193086,
+    "commit": "729663e",
+    "uploaded": "2026-12-05T23:24:12Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "superseded_by": "Es23IkHoa7Q"
+   },
+   {
+    "id": "Es23IkHoa7Q",
+    "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
+    "bytes": 10134783,
+    "commit": "a979e66",
+    "uploaded": "2026-12-05T23:39:42Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4",
+    "superseded_by": "60EEvdaVir4"
+   },
+   {
+    "id": "60EEvdaVir4",
+    "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3",
+    "bytes": 10145093,
+    "commit": "218ca29",
+    "uploaded": "2026-12-06T01:41:50Z",
+    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/icpms.mp4"
+   }
+  ],
+  "../r21/scaleup.mp4": [
+   {
+    "id": "HE3rKBqXDlU",
+    "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
+    "bytes": 19188852,
+    "commit": "61e2779",
+    "uploaded": "2026-12-06T00:01:15Z",
+    "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
+    "privacy": "unlisted",
+    "hf": "r21/v2/scaleup.mp4"
    }
   ]
  },

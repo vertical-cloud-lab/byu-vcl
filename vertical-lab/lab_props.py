@@ -27,7 +27,8 @@ import numpy as np
 # glazing, the doors, wall cases and ABC units on the racking, the electrical bay in rack N), the roof (hydrogen heads,
 # the Shuttles' vent fans, the exhaust headers that cross at 2.7 m); safety_other's ABC units and O2 monitors on the
 # racking ("abc", "o2wall")
-SKIP_BATCH = {"exitsign", "hornstrobe", "glazing", "door", "abcwall", "elecbay", "headers", "h2", "roofbox", "dome"}
+SKIP_BATCH = {"exitsign", "hornstrobe", "glazing", "door", "wall", "abcwall", "elecbay", "headers", "h2", "roofbox",
+              "dome"}
 SKIP_OTHER = {"abc", "o2wall"}
 SKIP_POU = {"wallboard", "wallestop", "crossing"}
 
@@ -99,7 +100,7 @@ def parts(keep, rects: list | None = None, below: float | None = None) -> dict:
     entries = [(k, v[0], v[1], v[2], v[3], None) for k, v in PU.WATER.items()]
     entries += [(k, v[0], v[1], v[2], v[3], v[5]) for k, v in PU.ITEMS.items()]
     for key, kind, x, y, face, role in entries:
-        if key == "fume hood" or (key == "east end" and SO.ICPMS_ON_FLOOR) or kind in SKIP_POU or not keep(x, y):
+        if key in ("fume hood", "ICP-MS hood") or kind in SKIP_POU or not keep(x, y):
             continue
         ck = (kind, role)
         if ck not in cache:

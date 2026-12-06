@@ -72,6 +72,122 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, render run V2: the ICP-MS station and the BN coating station on the floor (2026-12-05)
+
+Sterling on #516 (2026-12-05), V2 of the integration plan: "Give the ICP-MS station and the BN coating hood a place on
+the lab floor [...] Re-render the ICP-MS clip (round 15's frames) and the scale-up (round 16's) there, with the safety
+props. Render the two corrosion clips." The placements, checks and open points are in
+[`notes/round21_v2.md`](notes/round21_v2.md).
+
+- **The ICP-MS station** stands against the east wall north of exit E, in rack E's bays 2 and 3, which are opened for
+  it (`icpms.FLOOR`). `safety_other.ICPMS_ON_FLOOR` is now `True`. Its MiR250 turns at the aisle's east end and backs
+  in to two stops. Its shower and O2 monitor were placed again round it.
+- **The BN coating station** stands against the wire EDM's east side, facing east (`atom_bn_station.FLOOR`). The
+  Meltio cell's forklift strip keeps 3.1 m.
+- **Moved for them:**
+  - the east e-stop and its EPO, from a post where the ICP-MS MiR250 turns to the east wall beside exit E;
+  - the EOS's landing table, out of the scale-up's cart path.
+
+  In the scale-up the plate also rides in lower (60 mm over its place, not 160), so the cart's top passes under the
+  EOS's kit board.
+- **Checks:**
+  - `setup_lab.py fit`: all four new stops are ok.
+  - `safety_other.py`, `point_of_use.py` and `point_of_use_batch.py`: every placement and hung unit is ok; egress is
+    16.5 m.
+  - `mcell_route_check.py`: clear; the landing table is 485 mm off the route.
+- **The racking:** opening rack E's bays 2 and 3 at first re-rolled every pallet and box in rack E's bay 4 and rack N.
+  `warehouse.racking()` skipped a fixed 12 random draws for an opened bay, where a bay makes 6 to 18. A bay opened
+  for the station now makes exactly its pallets' draws ([`218ca29`](https://github.com/vertical-cloud-lab/byu-vcl/commit/218ca29)),
+  so the racking differs from `b9d49e4` only in those two bays (checked box by box). The bays opened earlier keep
+  their 12 draws, since every committed render was made that way. Found in the regenerated `out/safety_top.png`.
+- **The safety units' meshes:** adding the ICP-MS station's shower and O2 monitor to `safety_other.floor_meshes()`
+  re-shaped the lab's other safety units. Every unit is merged by material, and a merged mesh over 20,000 cells is
+  decimated as a whole, so `print` and `steel` came out differently and `sign_white` crossed the line. The station's
+  units are now merged on their own ([`9d5d40a`](https://github.com/vertical-cloud-lab/byu-vcl/commit/9d5d40a)), and
+  the rest are byte-identical to `b9d49e4`'s. Found by the before/after: scattered single pixels on signs and posts,
+  nowhere near either station.
+
+### Renders (round 21, V2)
+
+| Clip | What | Length | Drawn at | Frames checked | Arm frames in collision | Moving-part frames | YouTube (unlisted) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ot2_corrosion_prep` | the OT-2 making the CubXL's sulfide stock | 26.5 s | 30 fps | 702 | 0 | 3 | [-Yu1D7RzNJc](https://www.youtube.com/watch?v=-Yu1D7RzNJc) |
+| `cubxl_corrosion` | the CubXL set up for corrosion testing | 102.4 s | 30 fps | 2874 | 0 | 28 | [E7Ap22k2g0A](https://www.youtube.com/watch?v=E7Ap22k2g0A) |
+| `icpms` | the ICP-MS station, on its patch of the lab's floor | 115.8 s | 15 fps | 1579 | 0 | 0 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |
+| `scaleup` | large-format printing and ship-part repair, on the lab's south half | 119.6 s | 15 fps | 1567 | no UR arm | 153 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) |
+
+- **Where the files are:** each MP4 is in the private Hugging Face dataset `byu-vcl/vertical-lab-renders` at
+  `r21/v2/<clip>.mp4`. Its sha256, size and the dataset revision are in the clip's JSON (`out/clean/<clip>.json`,
+  `published`) and in `out/youtube.json`. [`r21v2_publish.py`](r21v2_publish.py) does both.
+- **The moving-part frames are the committed ones.**
+  - In the corrosion clips they are the tips going onto the OT-2's nozzle (3) and onto the CubXL's pipette shafts (28).
+  - In the scale-up they are round 16's: the band saw's blade in the brackets as it cuts them free (23), and the
+    Meltio's glow and beads on the propeller (130).
+  - The scale-up's first render on the floor had one more: the cart's top against the EOS's kit board for 10 frames.
+    The lower plate fixed it.
+- **The ICP-MS clip went up three times.** `out/youtube.json` marks the first two superseded. The upload-only token
+  can't delete them; that needs `@claude-youtube`.
+  - `plQ4Otim7XE` had no floor under the station: `icpms.lab_patch` gave `warehouse._box` pyvista's bounds order.
+  - `Es23IkHoa7Q` showed a re-rolled box in rack E's bay 4, beside the hood end (846 of 1,737 frames differ, up to
+    13 % of a frame). See the racking bullet above.
+- **The scale-up was re-rendered after the racking fix too.** No frame differs beyond the encoder's noise (0.003 % of a
+  frame at most), so `HE3rKBqXDlU` stands and its files are as published.
+
+### The whole-lab jobs whose picture this changes
+
+None of these jobs was rendered here, as asked. What the floor work changes in each was found without rendering
+them, in three ways ([`r21v2_survey.py`](r21v2_survey.py), [`r21v2_abframes.py`](r21v2_abframes.py); every number is
+in [`out/r21v2_survey.json`](out/r21v2_survey.json)):
+
+1. **A camera survey:** each job's scene is built and its steps are run with no frame drawn. Every frame's camera is
+   tested against the changed areas.
+2. **A/B at the station views:** where a station comes into view, that frame is drawn with the station and with it
+   hidden.
+3. **Before/after, where that wasn't clear:** every frame with a changed area in view is drawn on `b9d49e4` and on
+   this branch, and the two are compared pixel for pixel.
+
+Shares are of the frame above the caption bar, at the worst frame. `render_r21.py list` now carries each of these in
+the job's "today's code" line. The before/afters were drawn after the racking and mesh fixes, except `ch1`'s. That
+one had rack E's bay 4 and rack N re-rolled and found no change even so; the fixes only take differences away.
+
+Away from the changed areas a before/after still finds a few dozen scattered pixels, on floor tape, tag cubes and signs.
+They don't come from the render being unrepeatable: `b9d49e4` against itself is pixel-identical. They come from VTK's
+coordinate shift-and-scale. It is set from each mesh's bounds, so a merged mesh that gains or moves a part somewhere
+(the tags, the footprints, `point_of_use`'s meshes) rounds every point of it differently in float32, and z-fighting on
+flat decals flips. With it off (`R21V2_NO_SHIFT=1`) they go: `waste`'s 17 frames with the BN station in view become
+identical, and only the landing table's 36 differ. They change nothing a viewer can see, so they don't count here.
+
+| Job | Clip | What changes in its frames | Found by |
+| --- | --- | --- | --- |
+| `setup` | the set-up movie | both stations (up to 2.2 % and 1.3 % of a frame); its caption names them | survey, A/B |
+| `safety_batch` | the safety batch | both stations (1.3 %, 1.8 %); the moved EPO and landing table, both batch items, come into its frames | survey, A/B |
+| `svc_cabling` | cabling | both stations (1.2 % each) | survey, A/B |
+| `workflow` | the VLM workflow | both stations (0.8 %, 0.1 %) | survey, A/B |
+| `ch5` | chapter 5 | the BN coating station beside the wire EDM, up to 45 % of a frame, and the ICP-MS station (1.5 %). The camera's move into the wire EDM's door shot (3/7) now dives onto the BN hood: its top fills frame 407 ([preview](out/r21v2_ch5_flyby.png)). That move wants a via point above the hood before the next render | survey, A/B, preview |
+| `ch6` | chapter 6 | the BN hood across the frame's left third in the move from the cut to the mount (31 %) | survey, before/after |
+| `ch7` | chapter 7 | only in the text-free copy: the top of the BN coating station at the bottom edge of the Shuttle 2 view, for 3 s. In the captioned copy it is under the caption bar | before/after |
+| `waste` | the waste clip | the EOS's landing table at its new place, behind the MiR at the top of the opening shot (up to 0.36 %) | before/after |
+| `finale` | the finale | both stations all through its pan (1.0-1.5 %, 0.5-1.2 %) | A/B along its pan |
+| `upkeep` | maintenance | nothing: the ICP-MS corner is in view for 20 frames but hidden; identical before and after | before/after |
+| `ch1` | chapter 1 | nothing: 62 frames with the ICP-MS corner in view, identical before and after | before/after |
+| `ch4` | chapter 4 | nothing: no changed area comes into view | survey |
+
+**The stills, re-made here:**
+
+- `out/point_of_use_top.png` and `out/safety_top.png` show the lab from above (`VLAB_ONLY_TRAYS= xvfb-run -a python3
+  point_of_use.py top`, then `python3 point_of_use_batch.py top`). Against the same two drawn on `b9d49e4` (6.1 % and
+  4.6 % of pixels), they add:
+  - the two stations;
+  - the ICP-MS hood's shower, with its radii;
+  - the moved e-stop, EPO and landing table;
+  - the batch's numbers, each one up from 3 on: the wall behind the ICP-MS station is item 3.
+
+  The long-form takes `out/safety_top.png` as a still, so its next build changes.
+- `out/safety_other_lab.png` (`VLAB_ONLY_TRAYS= VIZ3D_SIZE=1920x1080 xvfb-run -a python3 safety_other.py lab`) was
+  re-made too. The committed one predated the safety batch's doors and props (34 % of its pixels differ from the same
+  still drawn on `b9d49e4`). V2's own part is the landing table, far off at the top of the "Behind the rePowder" view
+  (about 270 pixels).
+
 ## Round 21, part 1: documents and merges (2026-12-05)
 
 Sterling on #318 (2026-12-05): "Round 21, part 1: documents and merges only. No clip is re-rendered and no video is
@@ -355,6 +471,7 @@ highlight's table. [`notes/round19.md`](notes/round19.md) has the detail.
     rail with nothing under it).
   - **Not ICP-MS or the scale-up:** both stand on studio floors of their own (the ICP-MS station has no place on the
     floor yet; the scale-up stands the EOS, the Meltio cell and the DED in a row), so no lab prop is in their frame.
+    (Round 21 V2 drew both on the lab's floor with its props: see that section above.)
   - **The machining cell's MiR250 route,** never animated, swept in plan against the props
     ([`mcell_route_check.py`](mcell_route_check.py)): clear of every prop, the nearest 590 mm.
   - **Chapter 5's GIF** is round 18's render, cut from its video (it was round 15's).

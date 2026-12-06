@@ -6,15 +6,15 @@
   "top_mm": 1200.0,
   "top_ok": true,
   "check": {
-   "worst_walk_m": 18.99,
+   "worst_walk_m": 15.85,
    "worst_at": [
-    7100.0,
+    -500.0,
     -13000.0
    ],
    "nfpa10_75ft": true,
    "hoods_m": {
     "fumehood": 9.77,
-    "icpms": 0.86
+    "icpms": 7.25
    },
    "hoods_50ft": true,
    "apart": [
@@ -71,17 +71,17 @@
     },
     "aconity": {
      "class_d_m": 1.69,
-     "abc_m": 10.72,
+     "abc_m": 6.69,
      "ok": true
     },
     "packaging": {
      "class_d_m": 1.06,
-     "abc_m": 12.78,
+     "abc_m": 5.26,
      "ok": true
     },
     "ded": {
      "class_d_m": 1.29,
-     "abc_m": 10.78,
+     "abc_m": 7.8,
      "ok": true
     },
     "eos_m400": {
@@ -92,23 +92,18 @@
    },
    "apart_ok": true,
    "left_out_m": {
-    "behind the Meltio cell": 26.93,
-    "south of the Meltio cell": 26.93
+    "behind the Meltio cell": 22.23,
+    "south of the Meltio cell": 22.23
    },
-   "cells": 26471,
-   "floor_m2": 265.0
+   "cells": 24674,
+   "floor_m2": 247.0
   },
   "fewest": {
-   "n": 2,
-   "worst_m": 16.6,
+   "n": 1,
+   "worst_m": 21.79,
    "at": [
     [
-     -11833.0,
-     -6457.0,
-     90.0
-    ],
-    [
-     5458.0,
+     -2771.0,
      2800.0,
      0.0
     ]
@@ -161,10 +156,10 @@
    },
    "icpms": {
     "at": [
-     11015.0,
-     -5750.0
+     11200.0,
+     1200.0
     ],
-    "walk_m": 0.95,
+    "walk_m": 1.23,
     "within_10s": true,
     "adjacent_3m": true,
     "head_mm": 2134,
@@ -175,7 +170,7 @@
     "handle_ok": true,
     "nearest_powder": [
      "packaging",
-     3.07
+     2.21
     ],
     "icpms_suggested": true
    }
@@ -262,12 +257,12 @@
    },
    "icpms": {
     "at": [
-     9300.0,
-     -7500.0
+     12100.0,
+     -2450.0
     ],
     "gas": "argon",
     "sensor_mm": 304.79999999999995,
-    "from_source_m": 0.55,
+    "from_source_m": 0.41,
     "density_vs_air": 1.38,
     "icpms_suggested": true
    },
@@ -311,7 +306,7 @@
     -6457.0
    ],
    "face": -90.0,
-   "covers": "the south-east (rack E's upright), by the ICP-MS station",
+   "covers": "the south-east (rack E's upright, south of exit E)",
    "solid": [
     11646,
     11833,
@@ -361,16 +356,16 @@
    "station": "icpms",
    "kind": "shower",
    "at": [
-    11015.0,
-    -5750.0
+    11200.0,
+    1200.0
    ],
    "face": 180.0,
-   "covers": "the ICP-MS station's hood (HNO3, HCl), at its suggested spot",
+   "covers": "the ICP-MS station's hood (HNO3, HCl): north-west of it, across its MiR250's lane, its front to the north (round 21 V2: 300 mm or more off the lane and the post)",
    "solid": [
-    10726,
-    11139,
-    -5874,
-    -5013
+    10911,
+    11324,
+    1076,
+    1937
    ],
    "hits": [],
    "ok": true,
@@ -494,16 +489,16 @@
    "station": "icpms",
    "kind": "o2",
    "at": [
-    9300.0,
-    -7500.0
+    12100.0,
+    -2450.0
    ],
    "face": 0.0,
-   "covers": "the ICP-MS station's 180 L liquid argon dewar",
+   "covers": "the ICP-MS station's 180 L liquid argon dewar: beside it, between the bench's end and the MiR250's lane, its display to the aisle (round 21 V2; the dewar's south side kept free to roll it out)",
    "solid": [
-    9198,
-    9402,
-    -7683,
-    -7398
+    11998,
+    12202,
+    -2633,
+    -2348
    ],
    "hits": [],
    "ok": true,
