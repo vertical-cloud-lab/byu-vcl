@@ -906,6 +906,25 @@
     "hf": "r21/v3/instruments/tensile_h.mp4"
    }
   ],
+  "../r21/machining_route.mp4": [
+   {
+    "id": "nEEeoOs6UJ8",
+    "sha256": "60fb3b0eaed40aaf215cff8a4479407d2421346a3ba819ebb341654b483eeabc",
+    "bytes": 21770117,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:44:28Z",
+    "title": "Vertical cloud lab: machining route (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 64,
+    "file": "out/r21/machining_route.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/machining_route.mp4)",
+    "replaces": [
+     "VskChD1ObQU"
+    ]
+   }
+  ],
   "../r21/safety.mp4": [
    {
     "id": "TOi_Ggtxcrg",
@@ -1026,7 +1045,8 @@
     "hf": "r21/v4/machining_route.mp4",
     "round": 21,
     "run": "V4",
-    "replaces": []
+    "replaces": [],
+    "superseded_by": "nEEeoOs6UJ8"
    }
   ],
   "../r21v4/v4_checks.mp4": [

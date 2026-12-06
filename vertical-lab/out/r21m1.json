@@ -238,6 +238,35 @@
    },
    "youtube": "UKCK9EgMVKg"
   },
+  "machining_route.mp4": {
+   "job": "machining_route",
+   "file": "vertical-lab/out/r21/machining_route.mp4",
+   "sha256": "60fb3b0eaed40aaf215cff8a4479407d2421346a3ba819ebb341654b483eeabc",
+   "bytes": 21770117,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 963,
+   "seconds": 64.2,
+   "rendered": "2026-12-06T10:43:18Z",
+   "audit": {
+    "file": "out/collisions/machining_route.json",
+    "fps": 15,
+    "frames_checked": 911,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/machining_route.mp4",
+    "revision": "a779118"
+   },
+   "youtube": "nEEeoOs6UJ8"
+  },
   "safety_batch.mp4": {
    "job": "safety_batch",
    "file": "vertical-lab/out/r21/safety_batch.mp4",
