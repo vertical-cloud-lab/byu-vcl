@@ -105,9 +105,12 @@ def fetch_reference() -> None:
         path = REF / name
         if not path.exists():
             req = urllib.request.Request(REF_URL.format(sha=SHA, name=name), headers={"User-Agent": "Mozilla/5.0"})
-            tmp = path.with_suffix(".part")
-            tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
-            tmp.replace(path)
+            tmp = path.with_name(f"{path.name}.{os.getpid()}.part")    # round 21 (V5): per process, as ur_arm._fetch
+            try:
+                tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+                tmp.replace(path)
+            finally:
+                tmp.unlink(missing_ok=True)
         d = hashlib.sha256(path.read_bytes()).hexdigest()
         if d != digest:
             raise RuntimeError(f"{name}: sha256 {d}, expected {digest} (powder-doser {SHA[:7]})")

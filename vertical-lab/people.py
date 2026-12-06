@@ -42,6 +42,7 @@ import functools
 import hashlib
 import json
 import math
+import os
 import pickle
 import urllib.request
 from pathlib import Path
@@ -90,9 +91,12 @@ def _fetch(key: str) -> Path:
     out = CACHE / key
     if not out.exists():
         req = urllib.request.Request(MH_URL.format(path=path), headers={"User-Agent": "Mozilla/5.0"})
-        tmp = out.with_suffix(out.suffix + ".part")
-        tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
-        tmp.replace(out)
+        tmp = out.with_name(f"{out.name}.{os.getpid()}.part")    # round 21 (V5): per process, as ur_arm._fetch
+        try:
+            tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+            tmp.replace(out)
+        finally:
+            tmp.unlink(missing_ok=True)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     if digest != sha:
         raise RuntimeError(f"{out}: sha256 {digest}, expected {sha} (MakeHuman {MH_SHA[:7]})")
@@ -195,7 +199,7 @@ def model() -> dict:
     m = _build_model()
     m.update(_dress(m))
     CACHE.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".part")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.part")      # round 21 (V5): per process, as ur_arm._fetch
     tmp.write_bytes(pickle.dumps(m))
     tmp.replace(path)
     return m

@@ -370,9 +370,15 @@ def _fetch(key: str, url: str) -> Path:
     path = CACHE / (key.replace("/", "_") + ".dae")
     if not path.exists():
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        tmp = path.with_suffix(".part")
-        tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
-        tmp.replace(path)
+        # round 21 (V5): a temporary name of this process's own. With one shared "<key>.part", two renders starting on
+        # a fresh runner wrote the same file at once and one of them died (Q1's chapter 1, 2026-12-06, PR #539); the
+        # rename is atomic, so whichever finishes last leaves the same bytes
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.part")
+        try:
+            tmp.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != SHA256[key]:
         print(f"warning: {path.name} has sha256 {digest}, built against {SHA256[key]}")
