@@ -72,6 +72,202 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, part 4: the highlight and the overview, recut from the kept files (2026-12-06)
+
+Sterling on PR #318 (2026-12-06): "Round 21, part 4: recut the 3:46 highlight and the one-minute overview from round
+21's long-form ... Cut both from the kept files, never from a YouTube copy. Prefer each shot's own round 21 clip file
+in the dataset ... over the joined long-form, so nothing is encoded twice." Then check both cuts, hear back any changed
+narration line, upload both public without notifying subscribers, keep both files under `r21/v8/`, and add what they
+supersede to the YouTube-admin table.
+
+- **The videos,** both **public**, subscribers not notified (`videos().insert(..., notifySubscribers=False)`, run only
+  after an audit that passed on the same sha256), 1280 x 720 at 30 fps:
+  - **The highlight:** [The vertical cloud lab, December 2026: the alloy route, safety and floor space (3-D,
+    narrated)](https://www.youtube.com/watch?v=ka0Jadq1s9I), 3:44, 18 chapters, 19 narration lines (2.3 min spoken).
+  - **The overview:** [The vertical cloud lab: an overview (3-D, narrated, December
+    2026)](https://www.youtube.com/watch?v=hhlSLno8VHI), 1:21, 6 chapters, 8 lines.
+  - **They supersede** the highlights [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) (public),
+    [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ), [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM)
+    and [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY), and the overviews
+    [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0), [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs)
+    and [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo). No earlier upload's privacy was changed, so
+    b3kamYpyCpo is still public. All seven are in [the YouTube-admin table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3)
+    with their privacy as read back at 15:22 UTC.
+- **The files are kept** in `byu-vcl/vertical-lab-renders` (private) under `r21/v8/`, each read back from the dataset
+  with the same sha256 and size ([`out/r21v8.json`](out/r21v8.json)). Both are also committed here, with their
+  subtitles, records and descriptions as posted:
+  - [`vertical_lab_highlight_2026-12-06.mp4`](out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4):
+    revision `9e2f742`, 36.4 MB, sha256 `a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307`.
+  - [`vertical_lab_overview_2026-12-06.mp4`](out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4):
+    revision `4016720`, 25.0 MB, sha256 `b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20`.
+- **Every moving shot but three is cut from its own round 21 clip file,** the one x6InOLb7cOE plays
+  ([`out/longform_provenance.md`](out/longform_provenance.md)):
+  - **Sources:** fetched from the dataset with its sha256 checked, and cut by frame number. Neither the long-form file
+    nor a YouTube copy is used.
+  - **Encoding:** the parts are written lossless and the join is encoded once (x264 CRF 18), so each frame is one
+    encode from the kept file.
+  - **The three exceptions:**
+    - PR #406's text-free cut, read from git at `6246a38`, the file the long-form's floor-space chapter plays.
+    - The committed real-lab footage.
+    - The overview's closing shot, the committed render of 30 November (below).
+
+  The verdict is PR #410's card, [`out/longform_verdict.png`](out/longform_verdict.png), as the long-form shows it.
+- **What changed from the last editions** (2026-12-01's highlight, 2026-12-02's overview):
+  - **Narration:** both are narrated, one line for each shot (in the overview, one line for each pair of stations).
+    The voice is the long-form's (Kokoro v1.0 `af_heart`, its spellings and phonemes), and the subtitles are beside
+    each MP4.
+  - **The twin's three shots are gone:** its round 5 preview (Ty6njW-GF74) is on YouTube only. In their place come
+    floor space (#406) and the verdict (#410), as in the long-form.
+  - **Shots in clips round 21 drew again** show its props. For example, the charge's v12 doser docks more slowly, so
+    that shot is 16.8 s, not 11.
+  - **Captions:** the captions name the v12 doser, and the batch's section is "New in rounds 17-21".
+
+![One frame from each shot of the 2026-12-06 highlight](out/highlight/2026-12-06/highlight_sheet.png)
+
+### Shot by shot: which file and which frames (round 21, part 4)
+
+[`r21_highlight_map.py`](r21_highlight_map.py) produces [`out/r21_highlight_map.json`](out/r21_highlight_map.json);
+the cuts' records are [`highlight.json`](out/highlight/2026-12-06/highlight.json) and
+[`overview.json`](out/highlight/2026-12-06-overview/overview.json). How each shot's time was carried into round 21:
+
+1. It starts at its time in the last edition's source, round 18's long-form for the highlight and round 19's for the
+   overview, as `safety/handoffs.md`'s shot map gives it.
+2. That time lands on a step in the render the old long-form used.
+3. The same step (same caption, same occurrence) is found in round 21's render, at the same distance into it.
+
+The one exception is `prep`, whose old render's steps aren't on record, so it keeps its offset, as round 20 corrected
+it.
+
+How to read the tables:
+
+- **Frames** are the clip file's own, first to last inclusive, at 15 fps unless noted, with the still in brackets.
+- **In x6InOLb7cOE** is the same frames in the long-form (the part's start in `out/longform.json` plus the offset).
+  Each link goes to that second.
+- **Long-form check** is the lowest of the shot's three samples (below).
+
+**The highlight**
+
+| At | Shot | Kept file | Frames (still) | In x6InOLb7cOE | Long-form check |
+|---|---|---|---|---|---|
+| 0:00 | title card | drawn by `highlight_r21.py` | - | - | - |
+| 0:04 | The charge | `r21/m1/alloy_charge.mp4` | 310-561 (315) | [22:15.53](https://youtu.be/x6InOLb7cOE?t=1335)-22:32.31 | 50.7 dB |
+| 0:20 | Melt and atomize | `r21/m1/alloy_atomize.mp4` | 3354-3542 (3518) | [31:35.27](https://youtu.be/x6InOLb7cOE?t=1895)-31:47.87 | 46.4 dB |
+| 0:32 | Sieve and print | `r21/m1/alloy_print.mp4` | 884-1063 (1050) | [50:43.90](https://youtu.be/x6InOLb7cOE?t=3043)-50:55.90 | 53.4 dB |
+| 0:44 | The powder, checked | `r21/m1/alloy_powder.mp4` | 962-1163 (1158) | [55:29.90](https://youtu.be/x6InOLb7cOE?t=3329)-55:43.40 | 51.2 dB |
+| 0:57 | Depowder, cut, heat treat, test | `r21/m1/alloy_workflow.mp4` | 5003-5189 (5175) | [1:03:46.80](https://youtu.be/x6InOLb7cOE?t=3826)-1:03:59.29 | 51.0 dB |
+| 1:09 | Sample prep | `r21/m1/alloy_prep.mp4` | 2575-2757 (2603) | [1:08:33.30](https://youtu.be/x6InOLb7cOE?t=4113)-1:08:45.50 | 52.0 dB |
+| 1:21 | Characterizing the build | `r21/m1/alloy_characterize.mp4` | 333-512 (498) | [1:10:58.24](https://youtu.be/x6InOLb7cOE?t=4258)-1:11:10.24 | 50.0 dB |
+| 1:32 | The lab's own atomizer (DAL) | committed footage: `nab_melt3.mp4` 1-4.5 s; `nab_pour1.mp4` 0-7.5 s; the photo `nab_k7m2q9_sieved_three_jars.jpg` | - | not from the long-form | - |
+| 1:43 | Automating the atomizer (#353) | `r21/m2/atom_plate.mp4` | 810-978 (825) | [40:46.66](https://youtu.be/x6InOLb7cOE?t=2446)-40:57.91 | 46.5 dB |
+| 1:53 | Services on every tray | `r21/v3/vlm_coupling.mp4` | 804-1133 (1044) at 30 fps | [4:14.00](https://youtu.be/x6InOLb7cOE?t=254)-4:25.00 | 49.3 dB |
+| 2:04 | Safety assets (#379) | `r21/v3/safety.mp4` | 519-683 (597) | [9:00.60](https://youtu.be/x6InOLb7cOE?t=540)-9:11.60 | 50.4 dB |
+| 2:14 | The safety batch (#470-#487) | `r21/v5/safety_batch.mp4` | 67-246 (87) | [9:47.70](https://youtu.be/x6InOLb7cOE?t=587)-9:59.70 | 50.5 dB |
+| 2:26 | Cleaning the floor (#369) | `r21/m1/floor_clean_people.mp4` | 9-173 (81) | [1:28:33.10](https://youtu.be/x6InOLb7cOE?t=5313)-1:28:44.10 | 50.5 dB |
+| 2:36 | Waste (#371) | `r21/m1/waste_clip.mp4` | 1296-1460 (1431) | [1:32:16.70](https://youtu.be/x6InOLb7cOE?t=5536)-1:32:27.70 | 47.5 dB |
+| 2:47 | Scaling up | `r21/m2/scaleup.mp4` | 388-552 (508) | [1:22:35.90](https://youtu.be/x6InOLb7cOE?t=4955)-1:22:46.90 | 50.3 dB |
+| 2:57 | Four layouts, the same instruments (#406) | PR #406's cut, `floorspace_textfree_silent.mp4` at `6246a38` | 2565-2924 (2760) at 30 fps | chapter 'Floor space' (1:33:15), the same file | - |
+| 3:09 | Is the vertical lab worth it? (#410) | `out/longform_verdict.png` (still) | - | PR #410's verdict (1:35:25), the same card | - |
+| 3:21 | The whole lab at speed: a model year, month by month | `r21/m2/timelapse.mp4` | 1021-1251 (1088) | [1:37:13.30](https://youtu.be/x6InOLb7cOE?t=5833)-1:37:28.70 | 44.9 dB |
+| 3:36 | end card | drawn by `highlight_r21.py` | - | - | - |
+
+**The overview**
+
+| At | Shot | Kept file | Frames (still) | In x6InOLb7cOE | Long-form check |
+|---|---|---|---|---|---|
+| 0:00 | The vertical cloud lab | `r21/m2/setup_lab.mp4` | 1887-2048 (2037) | [2:35.60](https://youtu.be/x6InOLb7cOE?t=155)-2:46.40 | 46.4 dB |
+| 0:10 | Safety | `r21/v5/safety_batch.mp4` | 19-116 (72) | [9:44.50](https://youtu.be/x6InOLb7cOE?t=584)-9:51.00 | 47.8 dB |
+| 0:16 | Charge | `r21/m1/alloy_charge.mp4` | 292-399 (326) | [22:14.33](https://youtu.be/x6InOLb7cOE?t=1334)-22:21.53 | 46.4 dB |
+| 0:23 | Atomize | `r21/m1/alloy_atomize.mp4` | 3461-3542 (3519) | [31:42.42](https://youtu.be/x6InOLb7cOE?t=1902)-31:47.92 | 48.6 dB |
+| 0:28 | Sieve and print | `r21/m1/alloy_print.mp4` | 884-958 (944) | [50:43.90](https://youtu.be/x6InOLb7cOE?t=3043)-50:48.90 | 51.9 dB |
+| 0:32 | Sieve and print | `r21/m1/alloy_print.mp4` | 3696-3800 (3749) | [53:51.40](https://youtu.be/x6InOLb7cOE?t=3231)-53:58.40 | 50.9 dB |
+| 0:39 | Powder checks | `r21/m1/alloy_powder.mp4` | 917-1021 (932) | [55:26.90](https://youtu.be/x6InOLb7cOE?t=3326)-55:33.90 | 51.5 dB |
+| 0:45 | Machining and tensile | `r21/m1/alloy_workflow.mp4` | 4972-5077 (4980) | [1:03:44.75](https://youtu.be/x6InOLb7cOE?t=3824)-1:03:51.80 | 51.5 dB |
+| 0:52 | Sample prep | `r21/m1/alloy_prep.mp4` | 2575-2679 (2627) | [1:08:33.29](https://youtu.be/x6InOLb7cOE?t=4113)-1:08:40.29 | 50.5 dB |
+| 0:58 | Characterization | `r21/m1/alloy_characterize.mp4` | 287-391 (347) | [1:10:55.23](https://youtu.be/x6InOLb7cOE?t=4255)-1:11:02.23 | 50.7 dB |
+| 1:05 | The whole lab at speed | `out/highlight/2026-11-30-overview/speed_render.mp4` (committed render, overview_speed.py (round 16's scene, 2026-11-30)) | 0-335 (108) at 30 fps | not in it | - |
+| 1:15 | end card | drawn by `highlight_r21.py` | - | - | - |
+
+- **Each time checked against the long-form** (`python3 r21_highlight_map.py recheck`,
+  [`out/r21_highlight_check.json`](out/r21_highlight_check.json)):
+  - **The test:** each shot's first frame, still and last frame in the clip file, against the long-form's frames up to
+    four either side of the time given, above the caption band.
+  - **The result:** all 75 samples match, at 44.9 dB or better.
+  - **Samples off by a frame or two:** fifteen, at camera cuts or in fast motion, were under 30 dB at the exact instant.
+    Each matches 1 or 2 long-form frames (33-67 ms) later, because the two files round that instant differently.
+  - **The first check:** it compared the exact instant only and flagged six shots for this reason.
+- **Each time checked against the last edition's still** (`python3 r21_highlight_map.py check`):
+  - **Same frame:** the best match is within 2 clip frames of the carried still for 18 of the 25 shots.
+  - **Slow stretches:** the other seven are slow stretches, where the carried frame scores within 1.7 dB of the best.
+  - **Low scores:** these are where round 21 changed the picture. [`out/r21_highlight_old_vs_new.png`](out/r21_highlight_old_vs_new.png)
+    puts the ten under 26 dB side by side. They are the same moments, with round 21's changes: the combustible-metal
+    sign behind the plate swap, the v12 doser, and the tensile step's new text.
+
+### The audits (round 21, part 4)
+
+- **Each cut's own audit** (`python3 highlight_r21.py audit <cut>`, [highlight](out/highlight/2026-12-06/check/cut_audit.json),
+  [overview](out/highlight/2026-12-06-overview/check/cut_audit.json)) runs `longform_cut_audit.py`'s checks, scaled
+  down:
+  - **Every part is the file it names:** 20 of 20 and 12 of 12. Each part gives three frames, at 25, 50 and 75 % of
+    it, compared frame-exactly with its source above the band: 36.4-52.4 dB and 37.7-50.1 dB.
+  - **No black stretch.**
+  - **Holds of 4 s or more** are where they're designed (the cards and the verdict). There are five more in the
+    highlight's moving shots and one in the overview's (the safety top view). Each is a stretch where the source file
+    itself holds: over it, the cut changes as much as the file does, or more.
+  - **Sound:**
+    - The highlight: -16.1 LUFS, -1.4 dBTP, LRA 8.6.
+    - The overview: -16.1 LUFS, -1.4 dBTP, LRA 9.3.
+    - The target was -16 LUFS and -1.5 dBTP, with two-pass `loudnorm`.
+  - **Subtitles:** 19 and 8 lines. None overlaps another, none falls outside the film, and none falls outside its
+    own shot.
+  - **Caption bands:** each band's top rule is where the part's record says, in all 17 and 11 parts that have one.
+  - **Chapters:** 18 and 6, the first at 0:00, the shortest 10 s and 11 s. The descriptions are 4,334 and 1,856
+    bytes as posted.
+- **Narration, heard back** (`python3 highlight_r21.py narration-check <cut>`, faster-whisper base.en and small.en;
+  [highlight](out/highlight/2026-12-06/check/narration_check.json),
+  [overview](out/highlight/2026-12-06-overview/check/narration_check.json), each with `lines.ogg`):
+  - **What was heard:** every line is new, so all 27 were heard three times. Both models heard each line's own WAV,
+    and small.en heard the finished MP4 over the line's subtitle time.
+  - **Homophones and spelling:** the differences are mostly these: dosers/dozers, pail/pale, queue/q, data
+    sheet/datasheet, disc/disk, re-papering/repapering.
+  - **Other differences:**
+    - In the overview's first line, "in" was heard as "and" from the WAV, but correctly from the MP4.
+    - base.en added "Enter." after the sieve's line.
+    - small.en hears "Class D extinguisher" as "class de-extinguisher", from the WAV and the MP4 alike. base.en hears
+      "class D", so the line was left as it is.
+  - **Nothing was re-voiced.**
+- **Contact sheets:** a frame every 4 s of the highlight
+  ([`check/contact_sheet.png`](out/highlight/2026-12-06/check/contact_sheet.png)) and every 2 s of the overview
+  ([`check/contact_sheet.png`](out/highlight/2026-12-06-overview/check/contact_sheet.png)). There is also one still a
+  shot for each: [`highlight_sheet.png`](out/highlight/2026-12-06/highlight_sheet.png) and
+  [`overview_sheet.png`](out/highlight/2026-12-06-overview/overview_sheet.png).
+
+### Not done (round 21, part 4)
+
+- **The seven superseded uploads are still up,** one of them public (b3kamYpyCpo). The upload token can't change
+  privacy. To resume: a `@claude-youtube` comment from Sterling, working from [the
+  table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3).
+- **The overview's closing shot is still round 16's scene.** It is `speed_render.mp4` of 30 November, by
+  `overview_speed.py`, as in the last two editions. To resume:
+  1. Render `xvfb-run -a python3 overview_speed.py` on this branch. It writes over that file, so first point its
+     output, and `SPEED` in `highlight_r21.py`, at a new path.
+  2. Then `build`, `audit`, `narration-check`, `keep` and `upload` the overview again.
+- **The subtitles aren't on YouTube as captions.** The upload token's scopes (upload and read only) can't add them. The
+  SRT files are committed beside each MP4.
+
+### Running it (round 21, part 4)
+
+```bash
+cd vertical-lab
+python3 r21_highlight_map.py && python3 r21_highlight_map.py check   # the shot map; every time checked (and recheck)
+python3 highlight_r21.py fetch                                        # the kept files (sha256-checked), PR #406's cut
+python3 highlight_r21.py bandscan                                     # each clip's own caption band, shot by shot
+python3 highlight_r21.py build highlight && python3 highlight_r21.py build overview   # kokoro-onnx, model: longform.KOKORO
+PIP_TIMEOUT=600 PIP_RETRIES=2 pip install faster-whisper jiwer num2words           # once, before narration-check
+for c in highlight overview; do python3 highlight_r21.py audit $c && python3 highlight_r21.py narration-check $c; done
+for c in highlight overview; do python3 highlight_r21.py keep $c && python3 highlight_r21.py upload $c --privacy public; done
+python3 highlight_r21.py youtube-record && python3 youtube_upload.py status && python3 youtube_upload.py table
+```
+
 ## Round 21, part 3: the long-form, from this round's kept files (2026-12-06)
 
 Sterling on PR #318 (2026-12-06): "Round 21, part 3: the long-form. ... Build the long-form from this round's kept files
@@ -336,12 +532,14 @@ ARM_AUDIT=1 ARM_AUDIT_TAG=r21v5 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py at
 ### What the long-form supersedes, and what is still up (round 21, part 3)
 
 For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). The table has one
-row for each of the 47 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
-the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15 and part
-3's 1. V4's one upload replaced is among Q1's six, and V2's three include two of its own earlier ICP-MS uploads.
+row for each of the 54 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
+the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15, part
+3's 1 and part 4's 7 (four highlights and three overviews, added in part 4). V4's one upload replaced is among Q1's
+six, and V2's three include two of its own earlier ICP-MS uploads.
 
-- **Privacy** is as the channel reported it at 2026-12-06 14:21 UTC (`python3 youtube_upload.py status`, read only).
-  Every superseded upload is still up; nothing was changed.
+- **Privacy** is as the channel reported it at 2026-12-06 15:22 UTC (`python3 youtube_upload.py status`, read only).
+  Part 4 read every row again. None had changed since 14:21. Every superseded upload is still up, and nothing was
+  changed. Three are public: G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo.
 - **The proposed titles** are written from each clip's own captions, at most 100 characters each.
 
 | Superseded in | Video | What it is | Privacy now | Superseded by | Proposed title |
@@ -393,6 +591,13 @@ the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's
 | V3 | [mgmnR3Lg8Ss](https://www.youtube.com/watch?v=mgmnR3Lg8Ss) | `instruments/packaging.mp4` | unlisted | [ztBlju2mJpU](https://www.youtube.com/watch?v=ztBlju2mJpU) |  |
 | V3 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) | `instruments/stream_cam.mp4` | unlisted | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |  |
 | part 3 (V5) | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | `r21/safety_batch.mp4`, M1's upload | unlisted | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |  |
+| part 4 (V8) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) | the highlight of 2026-12-01, cut from round 18's long-form | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
+| part 4 (V8) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) | the highlight of 2026-11-28, cut from round 16's long-form | **public** | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
+| part 4 (V8) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) | the highlight of round 15 | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
+| part 4 (V8) | [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY) | the highlight of round 15, its first upload | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
+| part 4 (V8) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) | the overview of 2026-12-02, cut from round 19's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
+| part 4 (V8) | [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) | the overview of 2026-11-30, cut from round 16's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
+| part 4 (V8) | [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) | the overview of 2026-11-30, its first upload | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
 | Q2 (title) | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `r21/atom_bn.mp4`, titled "Vertical cloud lab: atom bn (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
 | Q2 (title) | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `r21/atom_cameras.mp4`, titled "Vertical cloud lab: atom cameras (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
 | Q2 (title) | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `r21/atom_container.mp4`, titled "Vertical cloud lab: atom container (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
