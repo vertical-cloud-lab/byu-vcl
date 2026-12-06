@@ -188,9 +188,11 @@ Nothing needs fixing before the long-form, but two things are worth the long-for
 - **The safety walk, frames 1,165 to 1,210.** The move from the DustTrak stop (rack N, behind the packaging bench) to
   the fume hood stop flies at bench height. It passes a few hundred millimeters from the black cabinets beside the
   packaging bench, and over a dark unit at frame 1,202. The merge moved the DustTrak there and aimed the stop's camera
-  at it, so this move is new. A via point higher up would clear it.
+  at it, so this move is new. A via point higher up would clear it. Frames 1,165 to 1,210:
+  [`out/r21m1_checks/safety_walk_1165_1210.jpg`](out/r21m1_checks/safety_walk_1165_1210.jpg).
 - **The machining route, frames about 470 to 520 and 740 to 790.** From the dock camera, the south row's cable tray
-  crosses the top right of the frame, as V4 noted.
+  crosses the upper right of the frame diagonally, as V4 noted. Frames 480, 500, 760 and 780:
+  [`out/r21m1_checks/machining_route_tray.jpg`](out/r21m1_checks/machining_route_tray.jpg).
 
 Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pans with the MiR, as the merge made it.
 
