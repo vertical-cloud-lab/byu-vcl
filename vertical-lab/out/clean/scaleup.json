@@ -110,34 +110,17 @@
    "end_frame": 1793
   }
  ],
- "published": {
+ "kept": {
   "file": "vertical-lab/out/r21/scaleup.mp4",
-  "bytes": 19188852,
-  "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
-  "rendered_from": "61e2779",
-  "run": "round 21, V2 (issue #516)",
+  "sha256": "4c6663740e32d2662a99633f058c05c04553831b334bb6f571f490a51314dffc",
+  "bytes": 19690602,
   "hf": {
-   "repo": "datasets/byu-vcl/vertical-lab-renders",
-   "path": "r21/v2/scaleup.mp4",
-   "revision": "0f218333fbd1f7c8ea5eb1689df94c4b5383c4c6",
-   "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9",
-   "uploaded": "2026-12-06T00:01:15Z"
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/m2/scaleup.mp4",
+   "revision": "02ffe91"
   },
-  "youtube": {
-   "id": "HE3rKBqXDlU",
-   "privacy": "unlisted",
-   "title": "Vertical cloud lab: large-format printing and ship-part repair on the lab's floor (3-D, round 21)",
-   "uploaded": "2026-12-06T00:01:15Z",
-   "sha256": "c260428fb0780d8d193ef55345ab8f0b3482a2df127e1b6b71c32b5723bb9ab9"
-  },
-  "audit": {
-   "file": "out/collisions/scaleup.json",
-   "rules": "round 11 (strict)",
-   "frames_checked": 1567,
-   "frames_with_collisions": 0,
-   "movers_frames_checked": 1567,
-   "movers_frames": 153,
-   "frames_with_collisions_all": 153
-  }
+  "youtube": "UHO9Vx1rgeg",
+  "round": 21,
+  "run": "M2"
  }
 }

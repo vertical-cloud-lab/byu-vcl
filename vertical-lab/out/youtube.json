@@ -1033,7 +1033,25 @@
     "run": "V2",
     "notified_subscribers": false,
     "replaces": [],
-    "seconds": 120
+    "seconds": 120,
+    "superseded_by": "UHO9Vx1rgeg"
+   },
+   {
+    "id": "UHO9Vx1rgeg",
+    "sha256": "4c6663740e32d2662a99633f058c05c04553831b334bb6f571f490a51314dffc",
+    "bytes": 19690602,
+    "commit": "b7d2b1e",
+    "uploaded": "2026-12-06T10:46:50Z",
+    "title": "Vertical cloud lab: scaleup (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 120,
+    "file": "out/r21/scaleup.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/scaleup.mp4)",
+    "replaces": [
+     "HE3rKBqXDlU"
+    ]
    }
   ],
   "../r21/setup_lab.mp4": [

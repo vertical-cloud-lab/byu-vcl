@@ -376,6 +376,35 @@
    },
    "youtube": "sgwlCdliO3U"
   },
+  "scaleup.mp4": {
+   "job": "scaleup",
+   "file": "vertical-lab/out/r21/scaleup.mp4",
+   "sha256": "4c6663740e32d2662a99633f058c05c04553831b334bb6f571f490a51314dffc",
+   "bytes": 19690602,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1794,
+   "seconds": 119.6,
+   "rendered": "2026-12-06T10:46:41Z",
+   "audit": {
+    "file": "out/collisions/scaleup.json",
+    "fps": 15,
+    "frames_checked": 1567,
+    "arm_frames": 0,
+    "moving_part_frames": 153
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/scaleup.mp4",
+    "revision": "02ffe91"
+   },
+   "youtube": "UHO9Vx1rgeg"
+  },
   "setup_lab.mp4": {
    "job": "setup",
    "file": "vertical-lab/out/r21/setup_lab.mp4",

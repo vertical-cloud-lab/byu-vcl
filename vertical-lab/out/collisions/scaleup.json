@@ -682,15 +682,15 @@
      {
       "mover": "cell:bead2_0",
       "body": "cell:bead2_0/mesh0",
-      "other": "cell:bead0_0/mesh0",
-      "other_group": "cell:bead0_0",
+      "other": "cell:bead1_4/mesh0",
+      "other_group": "cell:bead1_4",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:bead2_0",
       "body": "cell:bead2_0/mesh0",
-      "other": "cell:bead1_4/mesh0",
-      "other_group": "cell:bead1_4",
+      "other": "cell:bead0_0/mesh0",
+      "other_group": "cell:bead0_0",
       "depth_mm": 3.0
      }
     ]
@@ -852,15 +852,15 @@
      {
       "mover": "cell:bead2_4",
       "body": "cell:bead2_4/mesh0",
-      "other": "cell:bead1_2/mesh0",
-      "other_group": "cell:bead1_2",
+      "other": "cell:bead1_1/mesh0",
+      "other_group": "cell:bead1_1",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:bead2_4",
       "body": "cell:bead2_4/mesh0",
-      "other": "cell:bead1_1/mesh0",
-      "other_group": "cell:bead1_1",
+      "other": "cell:bead1_2/mesh0",
+      "other_group": "cell:bead1_2",
       "depth_mm": 3.0
      }
     ]
@@ -988,15 +988,15 @@
      {
       "mover": "cell:bead3_0",
       "body": "cell:bead3_0/mesh0",
-      "other": "cell:bead2_5/mesh0",
-      "other_group": "cell:bead2_5",
+      "other": "cell:bead2_4/mesh0",
+      "other_group": "cell:bead2_4",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:bead3_0",
       "body": "cell:bead3_0/mesh0",
-      "other": "cell:bead2_4/mesh0",
-      "other_group": "cell:bead2_4",
+      "other": "cell:bead2_5/mesh0",
+      "other_group": "cell:bead2_5",
       "depth_mm": 3.0
      }
     ]
@@ -1243,15 +1243,15 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead2_0/mesh0",
-      "other_group": "cell:bead2_0",
+      "other": "cell:bead3_5/mesh0",
+      "other_group": "cell:bead3_5",
       "depth_mm": 6.0
      },
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead3_5/mesh0",
-      "other_group": "cell:bead3_5",
+      "other": "cell:bead2_0/mesh0",
+      "other_group": "cell:bead2_0",
       "depth_mm": 6.0
      }
     ]
@@ -1484,15 +1484,15 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead4_5/mesh0",
-      "other_group": "cell:bead4_5",
+      "other": "cell:bead4_4/mesh0",
+      "other_group": "cell:bead4_4",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead4_4/mesh0",
-      "other_group": "cell:bead4_4",
+      "other": "cell:bead4_5/mesh0",
+      "other_group": "cell:bead4_5",
       "depth_mm": 3.0
      }
     ]
@@ -1624,15 +1624,15 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead5_2/mesh0",
-      "other_group": "cell:bead5_2",
+      "other": "cell:bead5_3/mesh0",
+      "other_group": "cell:bead5_3",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead5_3/mesh0",
-      "other_group": "cell:bead5_3",
+      "other": "cell:bead5_2/mesh0",
+      "other_group": "cell:bead5_2",
       "depth_mm": 3.0
      }
     ]
@@ -1677,15 +1677,15 @@
      {
       "mover": "cell:bead5_4",
       "body": "cell:bead5_4/mesh0",
-      "other": "cell:bead4_1/mesh0",
-      "other_group": "cell:bead4_1",
+      "other": "cell:bead4_2/mesh0",
+      "other_group": "cell:bead4_2",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:bead5_4",
       "body": "cell:bead5_4/mesh0",
-      "other": "cell:bead4_2/mesh0",
-      "other_group": "cell:bead4_2",
+      "other": "cell:bead4_1/mesh0",
+      "other_group": "cell:bead4_1",
       "depth_mm": 3.0
      }
     ]
@@ -1769,6 +1769,13 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
+      "other": "cell:bead5_4/mesh0",
+      "other_group": "cell:bead5_4",
+      "depth_mm": 3.0
+     },
+     {
+      "mover": "cell:glow",
+      "body": "cell:glow/r8s_glow1",
       "other": "cell:bead5_5/mesh0",
       "other_group": "cell:bead5_5",
       "depth_mm": 3.0
@@ -1778,13 +1785,6 @@
       "body": "cell:glow/r8s_glow1",
       "other": "cell:bead4_1/mesh0",
       "other_group": "cell:bead4_1",
-      "depth_mm": 3.0
-     },
-     {
-      "mover": "cell:glow",
-      "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead5_4/mesh0",
-      "other_group": "cell:bead5_4",
       "depth_mm": 3.0
      }
     ]
@@ -1806,15 +1806,15 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead4_1/mesh0",
-      "other_group": "cell:bead4_1",
+      "other": "cell:bead5_4/mesh0",
+      "other_group": "cell:bead5_4",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead5_4/mesh0",
-      "other_group": "cell:bead5_4",
+      "other": "cell:bead4_1/mesh0",
+      "other_group": "cell:bead4_1",
       "depth_mm": 3.0
      }
     ]
@@ -1836,22 +1836,22 @@
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead4_1/mesh0",
-      "other_group": "cell:bead4_1",
+      "other": "cell:bead4_0/mesh0",
+      "other_group": "cell:bead4_0",
       "depth_mm": 3.0
      },
      {
       "mover": "cell:glow",
       "body": "cell:glow/r8s_glow1",
-      "other": "cell:bead4_0/mesh0",
-      "other_group": "cell:bead4_0",
+      "other": "cell:bead4_1/mesh0",
+      "other_group": "cell:bead4_1",
       "depth_mm": 3.0
      }
     ]
    }
   ],
-  "fcl_pairs_checked": 73930,
-  "seconds": 58.2,
+  "fcl_pairs_checked": 84227,
+  "seconds": 54.1,
   "rules": "A group \"moves\" in a frame when its world matrix changed since the last audited frame (by more than 1e-6). Groups that moved by the same rigid motion (a MiR with its cabinet, its holders and the parts on them) form one cluster and are not checked against each other: their relative poses didn't change, so no new contact can appear between them. Every visible body of a moving group is checked against every other visible body except its own group's subtree and ancestors, the arms and what they hold (the arm checks do those), liquids, and the floor with its markings (anything whose top is within FLOOR_MM, 6 mm, of z = 0: tape is paint, and a MiR's skirt is drawn down to the floor): world boxes first, all at once, then FCL on the meshes of the pairs whose boxes overlap (BVHs built only for those). The contacts a group had at its last pose before it started moving are its baseline and are left out while it keeps moving, until that pair comes apart; a new contact counts if depth() puts it deeper than DEPTH_MM (1.5 mm), so a tray set down on a table or a MiR rolling onto a floor plate isn't reported."
  },
  "frames_with_collisions_all": 153
