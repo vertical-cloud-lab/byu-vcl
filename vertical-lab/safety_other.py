@@ -1025,15 +1025,16 @@ def report() -> dict:
 
 
 # ================================================================================================ the lab's meshes
-def floor_parts(lod: str = "lab", icpms: bool | None = None) -> dict:
+def floor_parts(lod: str = "lab", icpms: bool | None = None, only_icpms: bool = False) -> dict:
     """{name: (PolyData, material)}, world: every unit of PLACES where it stands, turned to face the way PLACES says;
-    the ICP-MS station's only if it is on the floor (ICPMS_ON_FLOOR) or `icpms` asks for them."""
+    the ICP-MS station's only if it is on the floor (ICPMS_ON_FLOOR) or `icpms` asks for them; `only_icpms`: the
+    station's alone."""
     from scene import T
     icpms = ICPMS_ON_FLOOR if icpms is None else icpms
     out: dict = {}
     built = {}
     for st, kind, x, y, face, _, ex in PLACES:
-        if ex.get("icpms") and not icpms:
+        if (ex.get("icpms") and not icpms) or (only_icpms and not ex.get("icpms")):
             continue
         key = (kind, ex.get("gas"))
         if key not in built:
@@ -1055,7 +1056,9 @@ def floor_parts(lod: str = "lab", icpms: bool | None = None) -> dict:
 
 def floor_meshes() -> dict:
     """{name: (PolyData, rgb, specular)} for setup_lab.build: floor_parts merged by material, cached on this file and
-    safety.py."""
+    safety.py. The ICP-MS station's units (ICPMS_ON_FLOOR) are merged on their own, as "safety icpms <material>": a
+    merged mesh over 20,000 cells is decimated as a whole, so adding them to the rest re-shaped every other unit's sign,
+    print and steel (round 21 V2, #516: `print` and `steel` decimated differently, `sign_white` pushed over the line)."""
     import hashlib
     import pickle
     cache = HERE / ".cache"
@@ -1064,15 +1067,19 @@ def floor_meshes() -> dict:
     path = cache / f"safety_other_floor_{h}_{int(ICPMS_ON_FLOOR)}.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
-    by: dict = {}
-    for name, (mesh, mat) in floor_parts().items():
-        by.setdefault(mat, []).append(mesh)
     out = {}
-    for mat, ms in by.items():
-        m = _merge(ms).clean().triangulate()
-        if m.n_cells > 20000:
-            m = m.decimate(0.75).compute_normals(split_vertices=True, feature_angle=35.0)
-        out[f"safety {mat}"] = (m, S.colour(mat), S.MATS[mat][4])
+    sets = [("safety", floor_parts(icpms=False))]
+    if ICPMS_ON_FLOOR:
+        sets.append(("safety icpms", floor_parts(icpms=True, only_icpms=True)))
+    for prefix, parts in sets:
+        by: dict = {}
+        for name, (mesh, mat) in parts.items():
+            by.setdefault(mat, []).append(mesh)
+        for mat, ms in by.items():
+            m = _merge(ms).clean().triangulate()
+            if m.n_cells > 20000:
+                m = m.decimate(0.75).compute_normals(split_vertices=True, feature_angle=35.0)
+            out[f"{prefix} {mat}"] = (m, S.colour(mat), S.MATS[mat][4])
     path.write_bytes(pickle.dumps(out))
     return out
 
