@@ -847,7 +847,8 @@ Name the handle in words only: never write it with its at-sign in a comment, com
 `contains()` checks are the one exception).
 
 - Run commands as `ssh orc 'bash -lc "<command>"'`. The login shell (`-lc`) is what puts `sbatch`, `squeue` and
-  `module` on the PATH.
+  `module` on the PATH. It also prints a banner of tips on stdout first, whose color codes run into your command's
+  first line, so match what you need in the output rather than taking whole lines.
 - Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
   session. Do not try to log in yourself, and do not ask for the password or a code.
 - On ORC this repo is a partial clone in `~/byu-vcl` (`git -C ~/byu-vcl fetch -q origin` to update it), and the work
