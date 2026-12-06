@@ -576,6 +576,23 @@
     "hf": "r21/v3/fabrication_tour.mp4"
    }
   ],
+  "../r21/floor_clean_people.mp4": [
+   {
+    "id": "UKCK9EgMVKg",
+    "sha256": "85704bfae9762353e318523d35499e7b8e8196619c25fa32e31aaf18d530d811",
+    "bytes": 4378406,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:41:27Z",
+    "title": "Vertical cloud lab: floor clean people (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 33,
+    "file": "out/r21/floor_clean_people.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/floor_clean_people.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/icpms.mp4": [
    {
     "id": "plQ4Otim7XE",
