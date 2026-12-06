@@ -55,6 +55,7 @@ EXCLUDE="${EXCLUDE-cs-1-2,dw-1-5,dw-2-4}"
 ORC_REPO_PATH="${ORC_REPO_PATH:-~/byu-vcl}"   # fetch: where the clone is on ORC, as the remote shell sees it
 # PR 488's eleven cooked scenes, public on Hugging Face (the URLs in lpbf-videos/README.md)
 LPBF_BUNDLES_URL="${LPBF_BUNDLES_URL:-https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal}"
+export FFMPEG_MODULE="${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}"   # the one of ORC's two ffmpeg builds with libx264
 LPBF_SCENES="${LPBF_SCENES:-video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
              video2_install video3_robots video4a_powder video4b_print}"
 
@@ -186,10 +187,11 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
         | bash -s -- "$ref" | scrub
     for s in $LPBF_SCENES; do urls+=("$LPBF_BUNDLES_URL/$s.tar.zst"); done
     bash "$BOX/fetch.sh" "${urls[@]}" | scrub          # about 1.1 GB; a bundle already there is kept
-    if command -v ffmpeg >/dev/null || module load ffmpeg 2>/dev/null; then
-        echo "ffmpeg: $(ffmpeg -hide_banner -version | head -1 | awk '{print $3}') (module load ffmpeg; the render job loads it too)"
+    # the unversioned "module load ffmpeg" is 7.0.1-pzg5pll, which has no libx264; the render job loads this one too
+    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+        echo "ffmpeg: $FFMPEG_MODULE, with libx264"
     else
-        echo "no ffmpeg: encode.sh needs one on the PATH"
+        echo "no ffmpeg with libx264 in $FFMPEG_MODULE: encode.sh will fail; set FFMPEG_MODULE"
     fi
     if [ -n "$conf" ]; then
         download_lpbf "$conf"
@@ -530,7 +532,7 @@ if ks:
 PY
     f="$root/out/$scene.mp4"
     if [ -f "$f" ]; then
-        module load ffmpeg 2> /dev/null || true
+        module load "$FFMPEG_MODULE" 2> /dev/null || true
         { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
               -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$d/video.txt"

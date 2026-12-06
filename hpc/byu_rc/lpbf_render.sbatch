@@ -56,7 +56,11 @@ vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" | 
 # shader cache opens many files at once
 ulimit -c 0
 ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
-command -v ffmpeg >/dev/null || module load ffmpeg 2>/dev/null || echo "no ffmpeg: encode.sh will fail"
+# ffmpeg with libx264 for encode.sh. ORC has two builds of ffmpeg 7.0.1, and the unversioned "module load ffmpeg"
+# gives 7.0.1-pzg5pll, which has no libx264: the 2026-12-06 encode failed with "Unrecognized option 'preset'".
+module load "${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}" 2>/dev/null || true
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 \
+    || echo "no ffmpeg with libx264 (FFMPEG_MODULE=${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}): encode.sh will fail"
 bash "$B/engine.sh"                     # which engine is in use; points the project at it
 
 if [ "$#" -gt 0 ]; then
