@@ -252,6 +252,12 @@ base cameras' halves and join, which are new. Every job also replaces its cut in
     2.1 GB at 09:16, with the cabling and the 9:22 clip.
 - **The issue's one-line command** runs `basecams` straight after `queue`. `queue` only starts the jobs, detached, so
   `basecams` finds no halves and exits, and the `&&` chain stops there. Run the rest once the jobs are done (below).
+- **`out/youtube.json`'s `hf` key was added afterwards.** `r21_keep.py youtube` wrote the dataset path only inside
+  `file`, but `render_r21.py supersedes` reads `hf`, as V2's, V3's and V4's entries have it. Without it, the next
+  run's `supersedes` lists none of this run's dataset files.
+  - This run's 22 entries now have it (`r21/m2/<file>`, checked against `out/r21m2.json`), and `r21_keep.py` writes
+    it from now on.
+  - Q1's run uses the `r21_keep.py` from before, so its entries will need the same.
 
 ### Not done (round 21, Q2)
 

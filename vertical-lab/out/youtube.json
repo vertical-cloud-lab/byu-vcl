@@ -135,7 +135,8 @@
     "run": "M2",
     "seconds": 155,
     "file": "out/r21/atom_bn.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_bn.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_bn.mp4"
    }
   ],
   "../r21/atom_cameras.mp4": [
@@ -152,7 +153,8 @@
     "run": "M2",
     "seconds": 105,
     "file": "out/r21/atom_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_cameras.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_cameras.mp4"
    }
   ],
   "../r21/atom_container.mp4": [
@@ -169,7 +171,8 @@
     "run": "M2",
     "seconds": 62,
     "file": "out/r21/atom_container.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_container.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_container.mp4"
    }
   ],
   "../r21/atom_crucible_in.mp4": [
@@ -186,7 +189,8 @@
     "run": "M2",
     "seconds": 148,
     "file": "out/r21/atom_crucible_in.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_in.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_crucible_in.mp4"
    }
   ],
   "../r21/atom_crucible_out.mp4": [
@@ -203,7 +207,8 @@
     "run": "M2",
     "seconds": 113,
     "file": "out/r21/atom_crucible_out.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_out.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_crucible_out.mp4"
    }
   ],
   "../r21/atom_latch.mp4": [
@@ -220,7 +225,8 @@
     "run": "M2",
     "seconds": 93,
     "file": "out/r21/atom_latch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_latch.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_latch.mp4"
    }
   ],
   "../r21/atom_plate.mp4": [
@@ -237,7 +243,8 @@
     "run": "M2",
     "seconds": 152,
     "file": "out/r21/atom_plate.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_plate.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_plate.mp4"
    }
   ],
   "../r21/atom_vacuum.mp4": [
@@ -254,7 +261,8 @@
     "run": "M2",
     "seconds": 149,
     "file": "out/r21/atom_vacuum.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_vacuum.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/atom_vacuum.mp4"
    }
   ],
   "../r21/base_cameras.mp4": [
@@ -271,7 +279,8 @@
     "run": "M2",
     "seconds": 46,
     "file": "out/r21/base_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/base_cameras.mp4"
    }
   ],
   "../r21/base_cameras_atomizer.mp4": [
@@ -288,7 +297,8 @@
     "run": "M2",
     "seconds": 21,
     "file": "out/r21/base_cameras_atomizer.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_atomizer.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/base_cameras_atomizer.mp4"
    }
   ],
   "../r21/base_cameras_vlm.mp4": [
@@ -305,7 +315,8 @@
     "run": "M2",
     "seconds": 25,
     "file": "out/r21/base_cameras_vlm.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_vlm.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/base_cameras_vlm.mp4"
    }
   ],
   "../r21/bay_camera.mp4": [
@@ -324,7 +335,8 @@
     "file": "out/r21/bay_camera.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/bay_camera.mp4)",
     "replaces": [
      "QOtSLMDGElA"
-    ]
+    ],
+    "hf": "r21/m2/bay_camera.mp4"
    }
   ],
   "../r21/dag/route_dag_ch1.mp4": [
@@ -719,7 +731,8 @@
     "file": "out/r21/icpms.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/icpms.mp4)",
     "replaces": [
      "60EEvdaVir4"
-    ]
+    ],
+    "hf": "r21/m2/icpms.mp4"
    }
   ],
   "../r21/instruments/cubxl_corrosion.mp4": [
@@ -998,7 +1011,8 @@
     "run": "M2",
     "seconds": 156,
     "file": "out/r21/machining_cell.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/machining_cell.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/machining_cell.mp4"
    }
   ],
   "../r21/safety.mp4": [
@@ -1069,7 +1083,8 @@
     "file": "out/r21/scaleup.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/scaleup.mp4)",
     "replaces": [
      "HE3rKBqXDlU"
-    ]
+    ],
+    "hf": "r21/m2/scaleup.mp4"
    }
   ],
   "../r21/setup_lab.mp4": [
@@ -1088,7 +1103,8 @@
     "file": "out/r21/setup_lab.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/setup_lab.mp4)",
     "replaces": [
      "t7svXAHr5Lo"
-    ]
+    ],
+    "hf": "r21/m2/setup_lab.mp4"
    }
   ],
   "../r21/timelapse.mp4": [
@@ -1105,7 +1121,8 @@
     "run": "M2",
     "seconds": 88,
     "file": "out/r21/timelapse.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/timelapse.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/timelapse.mp4"
    }
   ],
   "../r21/upkeep_clip.mp4": [
@@ -1122,7 +1139,8 @@
     "run": "M2",
     "seconds": 126,
     "file": "out/r21/upkeep_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/upkeep_clip.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/upkeep_clip.mp4"
    }
   ],
   "../r21/vlm_cabling.mp4": [
@@ -1141,7 +1159,8 @@
     "file": "out/r21/vlm_cabling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_cabling.mp4)",
     "replaces": [
      "_wtloR5FxIo"
-    ]
+    ],
+    "hf": "r21/m2/vlm_cabling.mp4"
    }
   ],
   "../r21/vlm_coupling.mp4": [
@@ -1176,7 +1195,8 @@
     "run": "M2",
     "seconds": 40,
     "file": "out/r21/vlm_hookups.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_hookups.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m2/vlm_hookups.mp4"
    }
   ],
   "../r21/vlm_services.mp4": [
@@ -1195,7 +1215,8 @@
     "file": "out/r21/vlm_services.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_services.mp4)",
     "replaces": [
      "nn0HSinPe3E"
-    ]
+    ],
+    "hf": "r21/m2/vlm_services.mp4"
    }
   ],
   "../r21/vlm_workflow.mp4": [
@@ -1214,7 +1235,8 @@
     "file": "out/r21/vlm_workflow.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_workflow.mp4)",
     "replaces": [
      "255o9IVEOEs"
-    ]
+    ],
+    "hf": "r21/m2/vlm_workflow.mp4"
    }
   ],
   "../r21v4/machining_route.mp4": [

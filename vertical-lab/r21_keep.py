@@ -304,7 +304,8 @@ def youtube(rels: list[str], commit: str) -> None:
         up = dict(id=vid, sha256=e["sha256"], bytes=e["bytes"], commit=commit,
                   uploaded=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), title=title,
                   privacy="unlisted", notified_subscribers=False, round=21, run=RUN_LABEL, seconds=round(e["seconds"]),
-                  file=f"out/r21/{rel} (git-ignored; kept in {REPO_ID}, {HF_DIR}/{rel})", replaces=olds)
+                  file=f"out/r21/{rel} (git-ignored; kept in {REPO_ID}, {HF_DIR}/{rel})", replaces=olds,
+                  hf=f"{HF_DIR}/{rel}")       # render_r21.supersedes() reads it, as it does V2's, V3's and V4's
         for lst in (rec["videos"].get(rel, []), rec["videos"].get(key, []), rec["videos"].get(key4, [])):
             for u in lst:
                 if u["id"] in olds:
