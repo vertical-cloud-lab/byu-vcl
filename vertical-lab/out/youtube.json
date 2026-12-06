@@ -138,6 +138,23 @@
     "replaces": []
    }
   ],
+  "../r21/atom_plate.mp4": [
+   {
+    "id": "bg8u_TNUbo4",
+    "sha256": "514f0823d353f83593500be2269d0ece0c40ccf17a6165e52529d28340e2c2cd",
+    "bytes": 31886484,
+    "commit": "9a21601",
+    "uploaded": "2026-12-06T10:13:48Z",
+    "title": "Vertical cloud lab: atom plate (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 152,
+    "file": "out/r21/atom_plate.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_plate.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/atom_vacuum.mp4": [
    {
     "id": "AIwBv4Kyq-c",
