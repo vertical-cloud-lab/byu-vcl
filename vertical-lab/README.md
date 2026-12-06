@@ -94,7 +94,8 @@ floor or prop file: only the renders' records.
   - the clip's JSON (`out/clean/<clip>.json`, `kept`);
   - the run's manifest, [`out/r21m1.json`](out/r21m1.json);
   - [`out/youtube.json`](out/youtube.json), under `../r21/<clip>.mp4`, with `superseded_by` set on the upload it
-    replaces.
+    replaces. `r21_keep.py youtube` names the dataset path only in the record's `file`. So, like the V2 to V4 records
+    after the merge, each record also has it as `hf`.
 
   [`out/youtube.md`](out/youtube.md) is written again from it (`python3 youtube_upload.py table`), which adds the 11
   uploads to its round 21 table as run M1. That table's intro is fixed text in `youtube_upload.py` and names only V2
@@ -144,9 +145,11 @@ long-form, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I).
 
 Each render audited its own frames as it drew them (`VIZ3D_AUDIT=1`): frames checked, arm frames and moving-part
 frames. The prop audits (`audit_baycam.py audit_mir.py`: the MiR250 bodies and the bay cameras) were run again on this
-code after the renders, without rendering, tagged `r21m1`: `out/collisions/<clip>_r21m1{,_mir,_baycam}.json`. Each
-cell is this run's count, with the merge run's `r21m` count in brackets. The last column is the audit-only pass's own
-arm and moving-part counts.
+code after the renders, without rendering, tagged `r21m1`: `out/collisions/<clip>_r21m1{,_mir,_baycam}.json`. They
+ran 10:41 to 11:25 UTC, two at a time, with each job's `VLAB_ONLY_TRAYS`. Each cell is this run's count, with the
+merge run's `r21m` count in brackets. The last column is the audit-only pass's own arm and moving-part counts.
+`gifsicle` was installed first, and every render and audit exited with code 0, except chapter 1's first start (see
+the notes).
 
 | Clip | Frames checked | Arm frames in collision | Moving-part frames | MiR250 frames | Bay cameras, frames | Nearest a bay camera | The audit-only pass (`r21m1`): frames, arm, moving parts |
 | --- | --- | --- | --- | --- | --- | --- | --- |

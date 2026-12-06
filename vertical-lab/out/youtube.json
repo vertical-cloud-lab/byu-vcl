@@ -137,7 +137,8 @@
     "file": "out/r21/alloy_atomize.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_atomize.mp4)",
     "replaces": [
      "1yb9NnB0yMo"
-    ]
+    ],
+    "hf": "r21/m1/alloy_atomize.mp4"
    }
   ],
   "../r21/alloy_characterize.mp4": [
@@ -156,7 +157,8 @@
     "file": "out/r21/alloy_characterize.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_characterize.mp4)",
     "replaces": [
      "dmuv60qyJic"
-    ]
+    ],
+    "hf": "r21/m1/alloy_characterize.mp4"
    }
   ],
   "../r21/alloy_charge.mp4": [
@@ -175,7 +177,8 @@
     "file": "out/r21/alloy_charge.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_charge.mp4)",
     "replaces": [
      "fqSIWLsmMHk"
-    ]
+    ],
+    "hf": "r21/m1/alloy_charge.mp4"
    }
   ],
   "../r21/alloy_powder.mp4": [
@@ -192,7 +195,8 @@
     "run": "M1",
     "seconds": 215,
     "file": "out/r21/alloy_powder.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_powder.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m1/alloy_powder.mp4"
    }
   ],
   "../r21/alloy_prep.mp4": [
@@ -209,7 +213,8 @@
     "run": "M1",
     "seconds": 282,
     "file": "out/r21/alloy_prep.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_prep.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m1/alloy_prep.mp4"
    }
   ],
   "../r21/alloy_print.mp4": [
@@ -228,7 +233,8 @@
     "file": "out/r21/alloy_print.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_print.mp4)",
     "replaces": [
      "LXwrkyH__Ng"
-    ]
+    ],
+    "hf": "r21/m1/alloy_print.mp4"
    }
   ],
   "../r21/alloy_workflow.mp4": [
@@ -247,7 +253,8 @@
     "file": "out/r21/alloy_workflow.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_workflow.mp4)",
     "replaces": [
      "vl7qz8VY3ig"
-    ]
+    ],
+    "hf": "r21/m1/alloy_workflow.mp4"
    }
   ],
   "../r21/dag/route_dag_ch1.mp4": [
@@ -590,7 +597,8 @@
     "run": "M1",
     "seconds": 33,
     "file": "out/r21/floor_clean_people.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/floor_clean_people.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m1/floor_clean_people.mp4"
    }
   ],
   "../r21/icpms.mp4": [
@@ -922,7 +930,8 @@
     "file": "out/r21/machining_route.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/machining_route.mp4)",
     "replaces": [
      "VskChD1ObQU"
-    ]
+    ],
+    "hf": "r21/m1/machining_route.mp4"
    }
   ],
   "../r21/safety.mp4": [
@@ -957,7 +966,8 @@
     "run": "M1",
     "seconds": 112,
     "file": "out/r21/safety_batch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/safety_batch.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m1/safety_batch.mp4"
    }
   ],
   "../r21/safety_batch_r21_props.mp4": [
@@ -1027,7 +1037,8 @@
     "run": "M1",
     "seconds": 117,
     "file": "out/r21/waste_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/waste_clip.mp4)",
-    "replaces": []
+    "replaces": [],
+    "hf": "r21/m1/waste_clip.mp4"
    }
   ],
   "../r21v4/machining_route.mp4": [
