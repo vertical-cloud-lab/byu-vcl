@@ -121,6 +121,25 @@
     "record": "out/highlight/highlight.json"
    }
   ],
+  "../r21/alloy_atomize.mp4": [
+   {
+    "id": "G-KyeawVPgg",
+    "sha256": "e154b0f94d2369ada15ddb03257342c51cf5dbb619232dc305f123884cf43089",
+    "bytes": 30580778,
+    "commit": "a4b8534",
+    "uploaded": "2026-12-06T10:38:17Z",
+    "title": "Vertical cloud lab, alloy route 2/5: melt and atomize in the rePowder (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M1",
+    "seconds": 305,
+    "file": "out/r21/alloy_atomize.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m1/alloy_atomize.mp4)",
+    "replaces": [
+     "1yb9NnB0yMo"
+    ]
+   }
+  ],
   "../r21/alloy_characterize.mp4": [
    {
     "id": "PB2y5Ll9xZI",
@@ -1039,7 +1058,8 @@
     "commit": "10c3cf2",
     "uploaded": "2026-11-04T20:46:51Z",
     "title": "Vertical cloud lab, alloy route 2/5: melt and atomize in the rePowder (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "G-KyeawVPgg"
    }
   ],
   "alloy_characterize.mp4": [
