@@ -1,10 +1,10 @@
-A design study of an automated alloy lab at BYU's Vertical Cloud Lab: two Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in 2025) on MiR250 mobile bases work at their openings and at the floor machines. The alloy route runs from machining the charge cups through atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, and the way from one alloy a day to ten.
+A design study of an automated alloy lab at BYU's Vertical Cloud Lab: two Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms (the UR10e, renamed in 2025) on MiR250 mobile bases work at their openings and at the floor machines. The alloy route runs from machining the charge cups through atomizing, printing, testing and characterization; then safety, upkeep, the floor and the waste, the way from one alloy a day to ten, the floor space against three flat layouts, and whether the vertical lab is worth it.
 
-New in this version (round 19; it supersedes round 18's https://youtu.be/ivSOQAFFWHM): the lab's own floor props in the clips that build their own floor: the atomizer's turnaround (its eight clips, with the fire point, kit board, gas panel, lockout station and powder point round the rePowder), floor cleaning and the night pass (the props in its floor model too), and the machining cell; the finale's year with 28 stream cameras. Each clip drawn again checked its own frames: none touches. The other clips are round 18's, 17's and 16's renders, cut from round 18's video.
+New in this version (round 21): one merged lab, every clip drawn again on it and cut from the file kept in the lab's dataset: the ICP-MS and boron nitride stations on the floor, the safety batch's 18 topics on the lab's floor, the machining cell's route. Then floor space (PR #406's own cut and narration) and PR #410's verdict on whether the VLM is worth it.
 
 A 3-D animation, not footage of a working lab: makers' published sizes and photos, our own designs where nothing exists yet, every arm move checked for collisions. Real footage, photos and data are badged; the voice is synthetic (Kokoro).
 
-Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/27ee485f/vertical-lab
+Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/a68260f8/vertical-lab
 PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/318
 
 1280 x 720 at 30 fps, the 3-D drawn at 15-30 frames a second: the chapters, the turnaround and the whole-lab clips at 15, the instrument and fabrication clips at 30.
@@ -13,76 +13,78 @@ Chapters
 0:00 A real VLM, then the plan
 0:23 The lab set up from scratch
 2:47 What goes on which tray
-3:01 Services: UPS, automatic hookups, cabling and 
-3:47 The coupling, part by part: Stäubli CombiTac o
+3:01 Services: UPS, automatic hookups, cabling and camera
+3:47 The coupling, part by part: Stäubli CombiTac on a fl
 5:03 The docks in every slot
 5:41 A real UPS for each tray
 5:53 Cabling
 6:28 The stream camera unit: height, pan, tilt
-6:48 The cameras under the bay's roof, and what eac
+6:48 The cameras under the bay's roof, and what each sees
 7:22 Three cameras on each MiR250
 8:08 Considered: security cameras instead
-8:20 Safety: Class D, showers, oxygen monitors, and
+8:20 Safety: Class D, showers, oxygen monitors, and eight
 9:21 Where the Class D units go
-9:32 Ordinary extinguishers, showers and O2 monitor
-9:43 Eighteen more topics, one layout: a walk round
-10:50 The safety layout from above
-11:06 The same floor, in 3-D
-11:18 The Shuttles' side panels: the floor, measured
-11:29 Tray A: the corrosion station, OT-2 and CubXL,
-12:02 The CubXL's corrosion screen
-13:44 The well: evaporation and sulfide loss
-13:55 An ICP-MS station, its acids in a fume hood
-15:35 Atomized powder dosed for the CubXL
-17:23 Alloy route 1/7: the charge cups, machined, do
-17:43 DAL's 17 steps, and where each runs
-17:57 Machining the cups and plugs: a lathe, an IPA 
-20:42 The cell's place on the floor
-20:53 The charge cups
-26:01 A shorter fall: a dose post and a draft shield
-26:23 Alloy route 2/7: melt and atomize in the rePow
-31:41 Automating the atomizer's turnaround
-33:32 The furnace latch, unclamped and clamped
-35:06 The powder down and the container off
-36:08 Vacuuming the chamber
-38:37 Swapping the plate
-41:09 Taking the furnace apart
-43:02 Cleaning the crucible and recoating it with bo
-45:37 The rebuild, and the graphite nut from below
-48:05 The turnaround, timed
-48:17 Alloy route 3/7: sieve and print
-52:58 Alloy route 4/7: the powder, checked
-56:44 Alloy route 5/7: depowder, cut, heat treat, te
-1:03:23 Three build orientations through the wire EDM 
-1:03:37 Alloy route 6/7: sample prep: section, mount, 
-1:08:32 Alloy route 7/7: characterizing the build
-1:12:51 The other stations: a tensile tester on its si
-1:13:06 A name for everything: stones and peaks
-1:13:17 Colour coding: blue for Al, orange for Cu
-1:13:28 A tensile tester on its side: zwickiLine Z5.0 
-1:13:45 A glovebox on a tray
-1:14:17 The floor glovebox
-1:14:57 The sample store: cups, plugs, vials
-1:15:28 The powder-jar store: feedstock and atomized l
-1:16:12 Packaging
-1:16:41 Fabrication: metal printers, DED, resin and PC
-1:19:48 InssTek MX-Lab DED
-1:20:12 Scaling up: large-format printing and ship-par
-1:22:13 What doesn't fit, and getting a tray out
-1:22:37 Taller bays: Kardex and Modula
-1:22:51 How the models were checked
-1:23:07 Fitted to footage of the real machines
-1:23:23 MuJoCo interference check
-1:23:34 The stricter check, round 11
-1:23:46 This video, checked frame by frame
-1:24:04 Maintenance over the long term, inside the wor
-1:26:16 A year of maintenance, booked
-1:26:30 Keeping the floor clean, and the waste
-1:27:10 A night's pass across the whole floor, from ab
-1:28:40 The waste, stream by stream
-1:28:54 The waste, handled: a bottle's trip, the cabin
-1:30:51 From one alloy a day to ten: the bottlenecks
-1:31:13 The whole lab at speed: an hour, a day, a week
+9:32 Ordinary extinguishers, showers and O2 monitors
+9:43 Eighteen more topics, one layout: a walk round the f
+11:36 The safety layout from above
+11:52 The same floor, in 3-D
+12:04 The Shuttles' side panels: the floor, measured
+12:15 Tray A: the corrosion station, OT-2 and CubXL, and a
+12:47 The CubXL's corrosion screen
+14:29 The well: evaporation and sulfide loss
+14:40 An ICP-MS station, its acids in a fume hood
+16:36 Atomized powder dosed for the CubXL
+18:24 Alloy route 1/7: the charge cups, machined, dosed, w
+18:44 DAL's 17 steps, and where each runs
+18:58 Machining the cups and plugs: a lathe, an IPA wash, 
+21:43 The cell's place on the floor
+21:54 The charge cups
+27:16 A shorter fall: a dose post and a draft shield
+27:38 Alloy route 2/7: melt and atomize in the rePowder
+32:56 Automating the atomizer's turnaround
+34:47 The furnace latch, unclamped and clamped
+36:21 The powder down and the container off
+37:23 Vacuuming the chamber
+39:52 Swapping the plate
+42:24 Taking the furnace apart
+44:17 Cleaning the crucible and recoating it with boron ni
+46:52 The rebuild, and the graphite nut from below
+49:20 The turnaround, timed
+49:32 Alloy route 3/7: sieve and print
+54:12 Alloy route 4/7: the powder, checked
+58:00 Alloy route 5/7: depowder, cut, heat treat, tensile 
+1:05:14 Three build orientations through the wire EDM (PR #3
+1:05:28 Alloy route 6/7: sample prep: section, mount, grind 
+1:10:23 Alloy route 7/7: characterizing the build
+1:14:42 The other stations: a tensile tester on its side, gl
+1:14:57 A name for everything: stones and peaks
+1:15:08 Color coding: blue for Al, orange for Cu
+1:15:19 A tensile tester on its side: zwickiLine Z5.0 TN
+1:15:37 A glovebox on a tray
+1:16:08 The floor glovebox
+1:16:49 The sample store: cups, plugs, vials
+1:17:19 The powder-jar store: feedstock and atomized lots
+1:18:03 Packaging
+1:18:32 Fabrication: metal printers, DED, resin and PCB asse
+1:21:39 InssTek MX-Lab DED
+1:22:04 Scaling up: large-format printing and ship-part repa
+1:24:09 What doesn't fit, and getting a tray out
+1:24:33 Taller bays: Kardex and Modula
+1:24:47 How the models were checked
+1:25:03 Fitted to footage of the real machines
+1:25:19 MuJoCo interference check
+1:25:30 The stricter check, round 11
+1:25:42 This video, checked frame by frame
+1:26:00 Maintenance over the long term, inside the workflow
+1:28:12 A year of maintenance, booked
+1:28:26 Keeping the floor clean, and the waste
+1:29:05 A night's pass across the whole floor, from above
+1:30:36 The waste, stream by stream
+1:30:50 The waste, handled: a bottle's trip, the cabinets, t
+1:32:47 From one alloy a day to ten: the bottlenecks
+1:33:09 Floor space: four labs compared, and is the VLM wort
+1:35:25 PR #410's verdict: is the vertical lab worth it?
+1:35:59 The whole lab at speed: an hour, a day, a week, a mo
 
 
-Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7319480667
+Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7457991144

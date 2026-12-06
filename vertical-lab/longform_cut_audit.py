@@ -10,7 +10,9 @@ joined file, ``out/mp4/vertical_lab_longform.mp4``, and asks what those can't:
    (``longform.normalise``); the best match counts. PSNR of 30 dB or more is a match; a wrong file, a shifted cut or a
    stale cache gives 10-20. Parts with a badge or a caption band are compared above the band and clear of the badge.
 3. **Black or frozen stretches**: ``blackdetect`` and ``freezedetect`` over the whole film at 5 frames a second. A
-   freeze inside a title card or a still is by design; one inside a moving clip is reported with the clip and its time.
+   freeze inside a title card or a still is by design; one inside a moving clip is reported with the clip and its time,
+   and the clip's own file is read over the same stretch: a hold it has too is the file's (a slow 2-D animation's
+   pause, a figure held under its narration), and only a hold it doesn't have fails the check.
 4. **The sound**: EBU R128 over the whole film against the build's target (-16 LUFS, true peak -1.5 dBTP), and the
    narration's subtitle file: every line inside the film and none overlapping the next.
 5. **The chapters**: YouTube's rules (the first at 0:00, at least three, each at least 10 s), and the description's
@@ -126,8 +128,8 @@ def match_parts(meta: dict) -> list[dict]:
                 # the source's frames from 0.15 s before to 0.15 s after: the part's start is rounded to 0.01 s and a
                 # clip drawn at 15 fps is shown at 30, so in a fast clip (the time-lapse) one frame off is another picture
                 near = frames(src, off - 0.15, 10, source_vf(p["kind"]))
-                vals.append(round(max(psnr(a, b[ys, xs]) for b in near), 1))
-            rows.append(dict(row, psnr_db=vals, ok=min(vals) >= PSNR_MATCH))
+                vals.append(round(float(max(psnr(a, b[ys, xs]) for b in near)), 1))
+            rows.append(dict(row, psnr_db=vals, ok=bool(min(vals) >= PSNR_MATCH)))
             print(f"  {'ok ' if rows[-1]['ok'] else 'BAD'} {min(vals):5.1f} dB  {p['start_s']:7.1f} s  {p['src']}",
                   flush=True)
     return rows
@@ -138,6 +140,20 @@ def part_at(meta: dict, t: float) -> dict | None:
         if p["start_s"] <= t < p["start_s"] + p["seconds"]:
             return p
     return None
+
+
+def held_in_source(p: dict, start: float, seconds: float) -> bool:
+    """Whether the part's own file holds still over the same stretch: a hold the cut only passes on (a slow 2-D
+    animation's pauses, a figure held under its narration) rather than one the joining made."""
+    with tempfile.TemporaryDirectory(prefix="cut_audit_") as td:
+        src = source_file(p["src"], Path(td))
+        if src is None:
+            return False
+        off = max(start - p["start_s"] - 1.0, 0.0)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", f"{off:.2f}", "-t", f"{seconds + 2.0:.2f}",
+                            "-i", str(src), "-an", "-vf", f"fps=5,scale=320:180,freezedetect=n=-50dB:d="
+                            f"{0.8 * min(seconds, FREEZE_S):.1f}", "-f", "null", "-"], capture_output=True, text=True)
+        return "freeze_start" in r.stderr
 
 
 def black_and_frozen(meta: dict) -> dict:
@@ -153,9 +169,10 @@ def black_and_frozen(meta: dict) -> dict:
     for s, d in zip(starts, durs + [None] * (len(starts) - len(durs))):
         d = d if d is not None else meta["seconds"] - s
         p = part_at(meta, s + 0.5)
+        by_design = bool(p and p["kind"] in ("card", "still", "outro"))
         frozen.append(dict(start_s=round(s, 1), seconds=round(d, 1), kind=p["kind"] if p else None,
-                           src=(p.get("src") if p else None), by_design=bool(p and p["kind"] in ("card", "still",
-                                                                                                 "outro"))))
+                           src=(p.get("src") if p else None), by_design=by_design,
+                           in_source=(not by_design and p is not None and held_in_source(p, s, d))))
     for b in black:
         p = part_at(meta, b["start_s"] + 0.1)
         b.update(kind=p["kind"] if p else None, src=p.get("src") if p else None)
@@ -205,12 +222,16 @@ def main() -> int:
 
     bf = black_and_frozen(meta)
     moving = [f for f in bf["frozen"] if not f["by_design"]]
+    made = [f for f in moving if not f["in_source"]]                # a hold the source doesn't have: the cut's own
     report["black_and_frozen"] = dict(bf, black_count=len(bf["black"]), frozen_in_moving_parts=len(moving),
+                                      frozen_in_source=len(moving) - len(made), frozen_by_the_cut=len(made),
                                       frozen_by_design=len(bf["frozen"]) - len(moving))
     print(f"black stretches (0.4 s or more): {len(bf['black'])}; frozen {FREEZE_S:.0f} s or more: "
-          f"{len(bf['frozen']) - len(moving)} in cards and stills (by design), {len(moving)} in moving parts", flush=True)
+          f"{len(bf['frozen']) - len(moving)} in cards and stills (by design), {len(moving)} in moving parts, of "
+          f"which {len(moving) - len(made)} hold still in the part's own file too", flush=True)
     for f in moving:
-        print(f"  held {f['seconds']} s at {f['start_s']} s in {f['src']}", flush=True)
+        print(f"  held {f['seconds']} s at {f['start_s']} s in {f['src']}"
+              f"{' (so does the file itself)' if f['in_source'] else ' (NOT in the file itself)'}", flush=True)
 
     ld = loudness()
     ld["ok"] = abs(ld["integrated_lufs"] - TARGET_LUFS) <= 1.0 and ld["true_peak_dbtp"] <= TARGET_TP + 0.5
@@ -246,7 +267,7 @@ def main() -> int:
           f"{len(desc.encode())} bytes ({len(desc.encode()) + link} with the link, of 5,000)", flush=True)
 
     report["ok"] = all(report[k]["ok"] for k in ("container", "loudness", "narration", "chapters")) and \
-        report["parts"]["matched"] == report["parts"]["checked"] and not bf["black"] and not moving
+        report["parts"]["matched"] == report["parts"]["checked"] and not bf["black"] and not made
     REPORT.write_text(json.dumps(report, indent=1) + "\n")
     print(f"{'all checks pass' if report['ok'] else 'SOME CHECKS FAIL'}: {REPORT.relative_to(HERE)}")
     return 0 if report["ok"] else 1

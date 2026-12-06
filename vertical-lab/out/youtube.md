@@ -1,20 +1,21 @@
 # The vertical-lab videos on YouTube
 
-Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json). Privacy and length in the first two tables are as the channel reported them on 2026-12-05T18:06:53Z; the upload token can't change a video's privacy, so an older video stays up, as it was uploaded, until a `@claude-youtube` run removes it.
+Written by `python3 youtube_upload.py table` from [`youtube.json`](youtube.json). Privacy and length in the first two tables are as the channel reported them on 2026-12-06T14:21:08Z; the upload token can't change a video's privacy, so an older video stays up, as it was uploaded, until a `@claude-youtube` run removes it.
 
 ## The long-form
 
-**The newest long-form is round 19's, [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I), and it is unlisted. The newest public long-form is round 15's, [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI).** [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) (round 12) is public too. Every upload is listed, newest first; "replaced by" is the upload that came next.
+**The newest long-form is round 21's, [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE), and it is public.** [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) (round 15) and [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) (round 12) are public too. Every upload is listed, newest first; "replaced by" is the upload that came next, and [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) supersedes every one before it.
 
 | Round | Video | Status | Length | Uploaded (UTC) | Replaced by |
 |---|---|---|---|---|---|
-| round 19 | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) | unlisted, current | 1:32:56 | 2026-12-01 19:38 |  |
+| round 21 | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) | **public**, current, **the newest public one** | 1:37:41 | 2026-12-06 14:19 |  |
+| round 19 | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) | unlisted | 1:32:56 | 2026-12-01 19:38 | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |
 | round 18 | [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) | unlisted | 1:32:53 | 2026-12-01 17:26 | [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) |
 | round 18 (first upload) | [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) | unlisted | 1:32:53 | 2026-12-01 16:24 | [ivSOQAFFWHM](https://www.youtube.com/watch?v=ivSOQAFFWHM) |
 | round 17 | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) | unlisted | 1:32:42 | 2026-12-01 11:45 | [NZ3JGQmEdEU](https://www.youtube.com/watch?v=NZ3JGQmEdEU) |
 | round 17 (first upload) | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) | unlisted | 1:32:42 | 2026-12-01 10:54 | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) |
 | round 16 | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | unlisted | 1:31:06 | 2026-11-26 11:24 | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) |
-| round 15 | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | **public**, **the newest public one** | 1:28:56 | 2026-11-24 01:38 | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) |
+| round 15 | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | **public** | 1:28:56 | 2026-11-24 01:38 | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) |
 | round 13 | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) | unlisted | 1:17:18 | 2026-11-20 18:13 | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) |
 | round 12 | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | **public** | 1:19:16 | 2026-11-20 09:05 | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) |
 | round 11 | [Dvtc3h4ZSkw](https://www.youtube.com/watch?v=Dvtc3h4ZSkw) | unlisted | 1:01:01 | 2026-11-14 04:25 | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) |
@@ -80,21 +81,44 @@ These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). E
 | `r21/safety_batch_r21_props.mp4` | V3 | [R89AvyzpXHw](https://www.youtube.com/watch?v=R89AvyzpXHw) | unlisted | 0:39 | 2026-12-05 22:50 |  |  |
 | `r21/icpms.mp4` | V2 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | unlisted |  | 2026-12-05 23:24 |  | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |
 | `r21/icpms.mp4` | V2 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | unlisted |  | 2026-12-05 23:39 | [plQ4Otim7XE](https://www.youtube.com/watch?v=plQ4Otim7XE) | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |
-| `r21/scaleup.mp4` | V2 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | unlisted | 2:00 | 2026-12-06 00:01 |  |  |
+| `r21/scaleup.mp4` | V2 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) | unlisted | 2:00 | 2026-12-06 00:01 |  | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) |
 | `r21v4/machining_route.mp4` | V4 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | unlisted | 1:04 | 2026-12-06 00:44 |  | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |
-| `r21/icpms.mp4` | V2 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | unlisted | 1:56 | 2026-12-06 01:41 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) |  |
+| `r21/icpms.mp4` | V2 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) | unlisted | 1:56 | 2026-12-06 01:41 | [Es23IkHoa7Q](https://www.youtube.com/watch?v=Es23IkHoa7Q) | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) |
 | `r21v4/v4_checks.mp4` | V4 | [GeMdjoeXbp8](https://www.youtube.com/watch?v=GeMdjoeXbp8) | unlisted | 2:16 | 2026-12-06 02:34 |  |  |
-| `r21/safety_batch.mp4` | M1 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | unlisted | 1:52 | 2026-12-06 08:37 |  |  |
+| `r21/safety_batch.mp4` | M1 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | unlisted | 1:52 | 2026-12-06 08:37 |  | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |
+| `r21/vlm_services.mp4` | M2 | [Dy4gnbROkX8](https://www.youtube.com/watch?v=Dy4gnbROkX8) | unlisted | 0:38 | 2026-12-06 08:39 | [nn0HSinPe3E](https://www.youtube.com/watch?v=nn0HSinPe3E) |  |
+| `r21/vlm_hookups.mp4` | M2 | [Mjn2PcUXLKo](https://www.youtube.com/watch?v=Mjn2PcUXLKo) | unlisted | 0:40 | 2026-12-06 08:40 |  |  |
+| `r21/setup_lab.mp4` | M2 | [I4DqJPvAMGA](https://www.youtube.com/watch?v=I4DqJPvAMGA) | unlisted | 2:18 | 2026-12-06 09:10 | [t7svXAHr5Lo](https://www.youtube.com/watch?v=t7svXAHr5Lo) |  |
+| `r21/vlm_workflow.mp4` | M2 | [uIw0oG9Yg4w](https://www.youtube.com/watch?v=uIw0oG9Yg4w) | unlisted | 1:48 | 2026-12-06 09:17 | [255o9IVEOEs](https://www.youtube.com/watch?v=255o9IVEOEs) |  |
 | `r21/alloy_workflow.mp4` | M1 | [dE0QzV0Ajc8](https://www.youtube.com/watch?v=dE0QzV0Ajc8) | unlisted | 7:01 | 2026-12-06 09:17 | [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) |  |
 | `r21/alloy_charge.mp4` | M1 | [X0AB901iPkg](https://www.youtube.com/watch?v=X0AB901iPkg) | unlisted | 5:21 | 2026-12-06 09:28 | [fqSIWLsmMHk](https://www.youtube.com/watch?v=fqSIWLsmMHk) |  |
+| `r21/upkeep_clip.mp4` | M2 | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | unlisted | 2:06 | 2026-12-06 09:33 |  |  |
+| `r21/base_cameras_vlm.mp4` | M2 | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | unlisted | 0:25 | 2026-12-06 09:40 |  |  |
+| `r21/vlm_cabling.mp4` | M2 | [ry2y-uPqE-w](https://www.youtube.com/watch?v=ry2y-uPqE-w) | unlisted | 0:35 | 2026-12-06 09:41 | [_wtloR5FxIo](https://www.youtube.com/watch?v=_wtloR5FxIo) |  |
+| `r21/bay_camera.mp4` | M2 | [SlC4PjDTct0](https://www.youtube.com/watch?v=SlC4PjDTct0) | unlisted | 0:33 | 2026-12-06 09:45 | [QOtSLMDGElA](https://www.youtube.com/watch?v=QOtSLMDGElA) |  |
 | `r21/alloy_prep.mp4` | M1 | [4HGfKHme_JM](https://www.youtube.com/watch?v=4HGfKHme_JM) | unlisted | 4:42 | 2026-12-06 09:50 |  |  |
+| `r21/atom_cameras.mp4` | M2 | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | unlisted | 1:45 | 2026-12-06 09:55 |  |  |
 | `r21/alloy_characterize.mp4` | M1 | [PB2y5Ll9xZI](https://www.youtube.com/watch?v=PB2y5Ll9xZI) | unlisted | 4:07 | 2026-12-06 10:01 | [dmuv60qyJic](https://www.youtube.com/watch?v=dmuv60qyJic) |  |
+| `r21/atom_vacuum.mp4` | M2 | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | unlisted | 2:29 | 2026-12-06 10:05 |  |  |
 | `r21/alloy_print.mp4` | M1 | [r5jcW4IxdwA](https://www.youtube.com/watch?v=r5jcW4IxdwA) | unlisted | 4:28 | 2026-12-06 10:12 | [LXwrkyH__Ng](https://www.youtube.com/watch?v=LXwrkyH__Ng) |  |
+| `r21/atom_plate.mp4` | M2 | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | unlisted | 2:32 | 2026-12-06 10:13 |  |  |
+| `r21/atom_crucible_out.mp4` | M2 | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | unlisted | 1:53 | 2026-12-06 10:20 |  |  |
+| `r21/timelapse.mp4` | M2 | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | unlisted | 1:28 | 2026-12-06 10:25 |  |  |
 | `r21/alloy_powder.mp4` | M1 | [rta-NX0PJ1o](https://www.youtube.com/watch?v=rta-NX0PJ1o) | unlisted | 3:35 | 2026-12-06 10:26 |  |  |
+| `r21/atom_crucible_in.mp4` | M2 | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | unlisted | 2:28 | 2026-12-06 10:28 |  |  |
+| `r21/atom_bn.mp4` | M2 | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | unlisted | 2:35 | 2026-12-06 10:32 |  |  |
+| `r21/machining_cell.mp4` | M2 | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | unlisted | 2:36 | 2026-12-06 10:35 |  |  |
 | `r21/waste_clip.mp4` | M1 | [5l5NTGN4vRI](https://www.youtube.com/watch?v=5l5NTGN4vRI) | unlisted | 1:57 | 2026-12-06 10:35 |  |  |
+| `r21/atom_latch.mp4` | M2 | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | unlisted | 1:33 | 2026-12-06 10:37 |  |  |
 | `r21/alloy_atomize.mp4` | M1 | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) | unlisted | 5:05 | 2026-12-06 10:38 | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) |  |
+| `r21/atom_container.mp4` | M2 | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | unlisted | 1:02 | 2026-12-06 10:38 |  |  |
+| `r21/base_cameras_atomizer.mp4` | M2 | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | unlisted | 0:21 | 2026-12-06 10:38 |  |  |
+| `r21/base_cameras.mp4` | M2 | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | unlisted | 0:46 | 2026-12-06 10:38 |  |  |
 | `r21/floor_clean_people.mp4` | M1 | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) | unlisted | 0:33 | 2026-12-06 10:41 |  |  |
 | `r21/machining_route.mp4` | M1 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | unlisted | 1:04 | 2026-12-06 10:44 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) |  |
+| `r21/scaleup.mp4` | M2 | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | unlisted | 2:00 | 2026-12-06 10:46 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) |  |
+| `r21/icpms.mp4` | M2 | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | unlisted | 1:56 | 2026-12-06 10:51 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |  |
+| `r21/safety_batch.mp4` | V5 | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) | unlisted | 1:53 | 2026-12-06 13:49 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) |  |
 
 ## Vertical-lab videos that no file on this branch stands behind
 

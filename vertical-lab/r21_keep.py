@@ -115,8 +115,10 @@ def manifest() -> dict:
     return load(MANIFEST, {"run": RUN_LABEL, "issue": f"https://github.com/vertical-cloud-lab/byu-vcl/issues/{ISSUE}",
                            "dataset": REPO_ID, "dataset_dir": HF_DIR, "private": True,
                            "note": ("Round 21's group B renders (the integration plan's V3)" if RUN == "v3" else
-                                    "Round 21, part 3's re-renders (V5): only what a fix touched, the safety walk's "
-                                    "move to the fume hood with a via point" if RUN == "v5" else
+                                    "Round 21, part 3 (V5): the re-render a fix touched (the safety walk's move to the "
+                                    "fume hood with a via point) and the long-form built from this round's kept files "
+                                    "(out/mp4/vertical_lab_longform.mp4, linked into out/r21/ to be kept)"
+                                    if RUN == "v5" else
                                     f"Round 21's merged-scene renders, queue {RUN_LABEL} (render_r21.py Q{RUN[1:]})")
                                    + ": each file as rendered "
                                    "into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with "

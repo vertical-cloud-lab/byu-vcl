@@ -520,11 +520,14 @@ def table(rec: dict) -> Path:
         cur, pub = by.get(lf.get("current")), by.get(lf.get("newest_public"))
         lines += ["## The long-form", ""]
         if cur and pub:
-            lines += [f"**The newest long-form is {cur['round']}'s, {_link(cur['id'])}, and it is {cur['privacy']}. The "
-                      f"newest public long-form is {pub['round']}'s, {_link(pub['id'])}.** "
-                      + ("".join(f"{_link(v)} ({by[v]['round']}) is public too. " for v in lf.get("also_public", [])
-                                 if v in by))
-                      + "Every upload is listed, newest first; \"replaced by\" is the upload that came next.", ""]
+            also = [f"{_link(v)} ({by[v]['round']})" for v in lf.get("also_public", []) if v in by]
+            lines += [f"**The newest long-form is {cur['round']}'s, {_link(cur['id'])}, and it is {cur['privacy']}."
+                      + (f" The newest public long-form is {pub['round']}'s, {_link(pub['id'])}." if pub is not cur
+                         else "") + "** "
+                      + (f"{' and '.join(also)} {'are' if len(also) > 1 else 'is'} public too. " if also else "")
+                      + "Every upload is listed, newest first; \"replaced by\" is the upload that came next"
+                      + (f", and {_link(cur['id'])} supersedes every one before it" if cur.get("replaces") else "")
+                      + ".", ""]
         lines += ["| Round | Video | Status | Length | Uploaded (UTC) | Replaced by |", "|---|---|---|---|---|---|"]
         for u in reversed(ups):
             lines.append(f"| {u.get('round', '')} | {_link(u['id'])} | {_status(u)} | "

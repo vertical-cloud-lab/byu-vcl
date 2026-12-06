@@ -2458,8 +2458,7 @@
     "notified_subscribers": true,
     "round": "round 15",
     "seconds": 5336,
-    "superseded_by": "YWbplBXPC84",
-    "newest_public": true
+    "superseded_by": "YWbplBXPC84"
    },
    {
     "id": "YWbplBXPC84",
@@ -2537,8 +2536,46 @@
     "notified_subscribers": false,
     "round": "round 19",
     "seconds": 5576,
+    "superseded_by": "x6InOLb7cOE"
+   },
+   {
+    "id": "x6InOLb7cOE",
+    "sha256": "f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547",
+    "bytes": 864036507,
+    "commit": "a68260f8",
+    "uploaded": "2026-12-06T14:19:39Z",
+    "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 21)",
+    "privacy": "public",
+    "notified_subscribers": false,
     "superseded_by": null,
-    "current": true
+    "current": true,
+    "seconds": 5861,
+    "round": "round 21",
+    "newest_public": true,
+    "replaces": [
+     "c-xBEmRLq5k",
+     "myUrMHN7VBA",
+     "gBCTmjrows8",
+     "Y1cB7xoOZ_4",
+     "aW5YoxPi0pM",
+     "Dvtc3h4ZSkw",
+     "G6_1FtXHmKI",
+     "ySiuvP9C190",
+     "79FL6mTFSsI",
+     "YWbplBXPC84",
+     "cZq1quLN-gE",
+     "9H5qam-p6tA",
+     "NZ3JGQmEdEU",
+     "ivSOQAFFWHM",
+     "IGm5YZ55c0I"
+    ],
+    "hf": {
+     "repo": "byu-vcl/vertical-lab-renders",
+     "path": "r21/v5/vertical_lab_longform.mp4",
+     "revision": "44ca6a2"
+    },
+    "file": "vertical-lab/out/mp4/vertical_lab_longform.mp4 (git-ignored); kept as r21/v5/vertical_lab_longform.mp4",
+    "replaces_note": "Every earlier long-form: round 19's IGm5YZ55c0I and the 14 before it. Each earlier record's superseded_by is the upload that came next; this one supersedes them all. 79FL6mTFSsI (round 15) and G6_1FtXHmKI (round 12) are public; none had its privacy changed."
    }
   ],
   "vlm_assembly.mp4": [
@@ -2797,17 +2834,18 @@
    }
   ]
  },
- "status_read_at": "2026-12-05T18:06:53Z",
+ "status_read_at": "2026-12-06T14:21:08Z",
  "longform": {
-  "current": "IGm5YZ55c0I",
-  "current_round": "round 19",
-  "current_privacy": "unlisted",
-  "newest_public": "79FL6mTFSsI",
-  "newest_public_round": "round 15",
+  "current": "x6InOLb7cOE",
+  "current_round": "round 21",
+  "current_privacy": "public",
+  "newest_public": "x6InOLb7cOE",
+  "newest_public_round": "round 21",
   "also_public": [
+   "79FL6mTFSsI",
    "G6_1FtXHmKI"
   ],
-  "note": "The newest long-form (round 19) is unlisted, as rounds 16-18 are. The newest PUBLIC long-form is round 15's; round 12's is public too. The upload token can't change a video's privacy (youtube/README.md)."
+  "note": "The newest long-form (round 21, x6InOLb7cOE) is public, uploaded with subscribers not notified. It supersedes every earlier long-form. Two of those are still public, round 15's 79FL6mTFSsI and round 12's G6_1FtXHmKI, and rounds 16-19 are unlisted: the upload token can't change a video's privacy (youtube/README.md), so they stay as they are until a @claude-youtube run changes them."
  },
  "highlight": {
   "current": "q08kX-WFmWQ",
@@ -2850,8 +2888,7 @@
    "privacy": "unlisted",
    "seconds": 70,
    "uploaded": "2026-11-04T07:34:34Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the line scene with tray D's OpenFlexure array. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the line scene with tray D's OpenFlexure array. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "CuI7t6pSOS8",
@@ -2859,8 +2896,7 @@
    "privacy": "unlisted",
    "seconds": 17,
    "uploaded": "2026-11-04T07:26:39Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the A1 mini in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the A1 mini in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "9X6Q8AGsfoY",
@@ -2868,8 +2904,7 @@
    "privacy": "unlisted",
    "seconds": 26,
    "uploaded": "2026-11-04T07:26:41Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the CubXL's liquid handling in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the CubXL's liquid handling in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "r-ymcfZ-EAQ",
@@ -2877,8 +2912,7 @@
    "privacy": "unlisted",
    "seconds": 19,
    "uploaded": "2026-11-04T07:26:42Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the H2D in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the H2D in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "iwYZM4PX32Y",
@@ -2886,8 +2920,7 @@
    "privacy": "unlisted",
    "seconds": 25,
    "uploaded": "2026-11-04T07:47:44Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the OT-2 in cutaway, first upload. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the OT-2 in cutaway, first upload. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "3BqVNi7t5DQ",
@@ -2895,8 +2928,7 @@
    "privacy": "unlisted",
    "seconds": 23,
    "uploaded": "2026-11-04T07:52:54Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the multi-doser (chain carousel v2) in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the multi-doser (chain carousel v2) in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "ki0yLSfdTIk",
@@ -2904,8 +2936,7 @@
    "privacy": "unlisted",
    "seconds": 108,
    "uploaded": "2026-11-04T07:53:18Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the five cutaways joined, first upload. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the five cutaways joined, first upload. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "1n3WRGPHOr8",
@@ -2913,8 +2944,7 @@
    "privacy": "unlisted",
    "seconds": 25,
    "uploaded": "2026-11-04T08:01:06Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the OT-2 in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the OT-2 in cutaway. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "7eXydqM6OAk",
@@ -2922,8 +2952,7 @@
    "privacy": "unlisted",
    "seconds": 108,
    "uploaded": "2026-11-04T08:01:04Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the five cutaways joined. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the five cutaways joined. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   },
   {
    "id": "pLrpXrrSmAs",
@@ -2931,8 +2960,7 @@
    "privacy": "unlisted",
    "seconds": 143,
    "uploaded": "2026-11-04T08:14:34Z",
-   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the set-up movie with trays G-I in one Shuttle. Round 7's two Shuttles and tray A's corrosion station replaced its scenes",
-   "status_read_at": "2026-12-05T18:34:08Z"
+   "where": "PR 320's branch (claude/issue-303-r5-cutaways at 23e6c90), never merged: the set-up movie with trays G-I in one Shuttle. Round 7's two Shuttles and tray A's corrosion station replaced its scenes"
   }
  ]
 }
