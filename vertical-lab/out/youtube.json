@@ -832,6 +832,23 @@
     ]
    }
   ],
+  "../r21/upkeep_clip.mp4": [
+   {
+    "id": "FPCo0ZeeoQM",
+    "sha256": "e3df69358ee936b453ebead08e636b20a455f4dc0073725fd3d693b396d3db2d",
+    "bytes": 19107188,
+    "commit": "7da5090",
+    "uploaded": "2026-12-06T09:33:56Z",
+    "title": "Vertical cloud lab: upkeep clip (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 126,
+    "file": "out/r21/upkeep_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/upkeep_clip.mp4)",
+    "replaces": []
+   }
+  ],
   "../r21/vlm_coupling.mp4": [
    {
     "id": "wu6JNEw7YWo",
