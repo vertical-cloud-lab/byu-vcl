@@ -283,7 +283,11 @@ def redact_text(s: str, counts: dict) -> str:
 
 def _scan_file(p: pathlib.Path) -> tuple[dict, list]:
     counts, contexts, lines = {}, [], []
-    for i, line in enumerate(p.read_text(encoding="utf-8").splitlines()):
+    # Split on newlines only: str.splitlines() also breaks on U+2028, U+0085 and other
+    # separators that json.dumps(ensure_ascii=False) leaves inside strings.
+    for i, line in enumerate(p.read_text(encoding="utf-8").split("\n")):
+        if not line.strip():
+            continue
         e = json.loads(line)
         for k in ("text", "input", "output"):
             if isinstance(e.get(k), str):
