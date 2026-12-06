@@ -93,6 +93,35 @@
    },
    "youtube": "FPCo0ZeeoQM"
   },
+  "vlm_cabling.mp4": {
+   "job": "svc_cabling",
+   "file": "vertical-lab/out/r21/vlm_cabling.mp4",
+   "sha256": "8669fcaa039c9c1689d48b2ab1d979b383af6b4ffd464aefc6fcb993cbcd3e8a",
+   "bytes": 28092996,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 531,
+   "seconds": 35.4,
+   "rendered": "2026-12-06T09:39:44Z",
+   "audit": {
+    "file": "out/collisions/vlm_cabling.json",
+    "fps": 15,
+    "frames_checked": 327,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M2",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m2/vlm_cabling.mp4",
+    "revision": "9b06e22"
+   },
+   "youtube": "ry2y-uPqE-w"
+  },
   "vlm_hookups.mp4": {
    "job": "svc_hookups",
    "file": "vertical-lab/out/r21/vlm_hookups.mp4",

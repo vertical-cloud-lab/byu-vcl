@@ -866,6 +866,25 @@
     "replaces": []
    }
   ],
+  "../r21/vlm_cabling.mp4": [
+   {
+    "id": "ry2y-uPqE-w",
+    "sha256": "8669fcaa039c9c1689d48b2ab1d979b383af6b4ffd464aefc6fcb993cbcd3e8a",
+    "bytes": 28092996,
+    "commit": "53f021e",
+    "uploaded": "2026-12-06T09:41:21Z",
+    "title": "Vertical cloud lab: the cabling, an overhead ladder tray with drops (3-D animation) (round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "M2",
+    "seconds": 35,
+    "file": "out/r21/vlm_cabling.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/vlm_cabling.mp4)",
+    "replaces": [
+     "_wtloR5FxIo"
+    ]
+   }
+  ],
   "../r21/vlm_coupling.mp4": [
    {
     "id": "wu6JNEw7YWo",
@@ -2034,7 +2053,8 @@
     "commit": "58358ba",
     "uploaded": "2026-11-04T09:18:10Z",
     "title": "Vertical cloud lab: the cabling, an overhead ladder tray with drops (3-D animation)",
-    "privacy": "unlisted"
+    "privacy": "unlisted",
+    "superseded_by": "ry2y-uPqE-w"
    }
   ],
   "vlm_disassembly.mp4": [
