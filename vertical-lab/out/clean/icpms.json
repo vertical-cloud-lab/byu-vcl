@@ -400,23 +400,23 @@
  ],
  "published": {
   "file": "vertical-lab/out/r21/icpms.mp4",
-  "bytes": 10134783,
-  "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
-  "rendered_from": "a979e66",
+  "bytes": 10145093,
+  "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3",
+  "rendered_from": "218ca29",
   "run": "round 21, V2 (issue #516)",
   "hf": {
    "repo": "datasets/byu-vcl/vertical-lab-renders",
    "path": "r21/v2/icpms.mp4",
-   "revision": "044f9d9a318cf16174a8be528d63384d7079ee1d",
-   "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9",
-   "uploaded": "2026-12-05T23:39:42Z"
+   "revision": "c3e2151ccd6120ffb2ab0b5856b81f4f2f3bf39b",
+   "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3",
+   "uploaded": "2026-12-06T01:41:50Z"
   },
   "youtube": {
-   "id": "Es23IkHoa7Q",
+   "id": "60EEvdaVir4",
    "privacy": "unlisted",
    "title": "Vertical cloud lab: the ICP-MS station on the lab's floor (3-D, round 21)",
-   "uploaded": "2026-12-05T23:39:42Z",
-   "sha256": "1ced678aa806c1f14c2eda0ee0e7a6de299efaaeb7eb4901ea9564f522cd5ce9"
+   "uploaded": "2026-12-06T01:41:50Z",
+   "sha256": "bccf01de89ef06049ccf4734de42de1b6d9743346b8095f6ea7920a0f51d6ef3"
   },
   "audit": {
    "file": "out/collisions/icpms.json",
