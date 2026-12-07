@@ -2,7 +2,7 @@
 """The twin's side of issue 542 (recycling), run against a checkout of PR #427's branch (claude/twin-round6).
 
     python3 recycling_twin.py lots <twin>/vertical-lab/out/twin6/events out/recycling/twin_lots.json
-    python3 recycling_twin.py sens <dir of driver runs> out/recycling/twin_sens.json
+    python3 recycling_twin.py sens <dir of driver runs> out/recycling/twin_sens.json [<twin>/vertical-lab]
 
 ``lots``: lot statistics from PR #427's committed event logs (round 6, 730 days, 16 seeds an arm): per arm and
 campaign, atomizer runs, lots, compositions, prints and DED deposits, and the share of runs with an earlier run of the
@@ -13,7 +13,10 @@ out/recycling/twin_driver.py, in a PR #427 tree with out/recycling/twin_revert_4
 settings (generous stock, r6c and dec4 on, the fast policy, two years); each summary is committed beside it under
 out/recycling/twin_sens/. Per run and campaign: runs and compositions (from the event log's atomizer bookings), the
 metal charged and bought, the revert share, what it saved and stranded, the runs it failed, and the outcomes (the best
-new alloy, new alloys, builds, waits).
+new alloy, new alloys, builds, waits). Also the atomizer's failures (round 6b's dec4 counters, from the run's row file),
+the most runs any one composition got, the gaps between a lot's runs (hours from one run's end to the next one's
+start), and, given the twin tree, the runs on compositions whose open-database liquidus
+is 70 K or more below the truth's: the melts the lab sets too cold unless it has run a Thermo-Calc node for them.
 """
 import collections
 import glob
@@ -29,8 +32,28 @@ NOT_METAL = {"argon", "build_plate", "cc_plate", "crucible_coated", "bn_nozzle",
 CHARGE_G = {"flaime_al": 158.12, "onr_cu": 1239.75}
 
 
-def sens(src, out):
+def _liquidus_gap(twin_dir):
+    """design composition -> the truth's liquidus less the open database's (K), from the twin's own thermo (no seed)."""
+    if not twin_dir:
+        return None
+    sys.path.insert(0, twin_dir)
+    from twin import thermo
+    th = {"flaime_al": (thermo.AlSolidification("truth"), thermo.AlSolidification("open"), "T_liquidus_C"),
+          "onr_cu": (thermo.CuThermo("truth"), thermo.CuThermo("open"), "liquidus_C")}
+    cache = {}
+
+    def gap(camp, comp):
+        key = (camp, tuple(sorted(comp.items())))
+        if key not in cache:
+            t, o, k = th[camp]
+            cache[key] = float(t.run(dict(comp))[k] - o.run(dict(comp))[k])
+        return cache[key]
+    return gap
+
+
+def sens(src, out, twin_dir=None):
     rows = []
+    gap = _liquidus_gap(twin_dir)
     for f in sorted(glob.glob(os.path.join(src, "*.summary.json"))):
         sm = json.load(open(f))
         rid = sm["run_id"]
@@ -41,10 +64,26 @@ def sens(src, out):
                    campaigns={})
         ro = (sm.get("readouts") or {}).get("at", {})
         last = ro[max(ro, key=float)] if ro else {}
+        rowf = f.replace(".summary.json", ".row.json.xz")
+        fails = {}
+        if os.path.exists(rowf):
+            full = json.loads(lzma.decompress(open(rowf, "rb").read()))
+            fails = (((full.get("r6") or {}).get("dec4") or {}).get("failures") or {}).get("atomizer") or {}
         for camp in ("flaime_al", "onr_cu"):
             E = [e for e in ev["events"] if e.get("campaign") == camp]
             at = [e for e in E if e.get("station") == "atomizer" and e.get("what") == "atomize"]
             comps = len({e.get("design") for e in at})
+            per = collections.Counter(str(e.get("design")) for e in at)
+            by_lot = collections.defaultdict(list)
+            for e in at:
+                by_lot[e.get("sample")].append(e)
+            gaps = [b["t0_h"] - a["t1_h"] for v in by_lot.values()
+                    for a, b in zip(sorted(v, key=lambda e: e["t0_h"]), sorted(v, key=lambda e: e["t0_h"])[1:])]
+            cold = None
+            if gap is not None:
+                des = ev["designs"][camp]
+                cold = sum(n for d, n in per.items() if gap(camp, des[d]) >= 70.0)
+            fa = fails.get(camp) or {}
             use = ev["round6"]["stock"][camp]["use"]
             metal_kg = sum(sum(q for _, q in v) for k, v in use.items() if k not in NOT_METAL)
             rv = (sm.get("revert") or {}).get(camp)
@@ -65,7 +104,13 @@ def sens(src, out):
                 usd_saved=rv["usd_saved"] if rv else 0.0, best_new=round(c["best_new"], 4),
                 n_new_alloys=c["n_new_alloys"], n_lots=c["n_lots"], n_builds=c["n_builds"],
                 n_alloys_made=c["n_alloys_made"], spent_usd=round(c["spent"]),
-                metal_wait_days=lc.get("metal_wait_days"), other_wait_days=lc.get("other_wait_days"))
+                metal_wait_days=lc.get("metal_wait_days"), other_wait_days=lc.get("other_wait_days"),
+                atomizer_failed=fa.get("failed"), failed_intrinsic=fa.get("intrinsic"),
+                lots_stopped=fa.get("lots_stopped"), most_runs_one_composition=max(per.values()) if per else 0,
+                gap_between_runs_h=dict(median=round(float(np.median(gaps)), 1), mean=round(float(np.mean(gaps)), 1),
+                                        over_24h=round(float(np.mean(np.array(gaps) > 24.0)), 3), n=len(gaps))
+                if gaps else None,
+                runs_open_liquidus_70K_low=cold)
         rows.append(row)
     json.dump(dict(what="The twin's revert switch (issue 542, a proposal for PR #427): two-year runs on round 6c's grid "
                         "settings, revert off, solid (heel, oversize, splat, drips) and coarse (with the coarse cut); "
@@ -76,11 +121,13 @@ def sens(src, out):
             print(f"{r['lab']:12s} s{r['seed']} {str(r['revert']):7s} {camp:9s} runs {c['runs']:5d} comps {c['compositions']:4d} "
                   f"bought/comp {c['bought_per_composition_g']} g share {c['revert_share']:.3f} saved ${c['usd_saved']:,.0f} "
                   f"stranded {c['stranded_kg']} kg fail+ {c['failed_by_revert']} best {c['best_new']} new {c['n_new_alloys']} "
-                  f"builds {c['n_builds']} wait {c['other_wait_days']}")
+                  f"builds {c['n_builds']} failed {c['atomizer_failed']} top {c['most_runs_one_composition']} "
+                  f"gap {(c['gap_between_runs_h'] or {}).get('median')} h "
+                  f"cold {c['runs_open_liquidus_70K_low']}")
 
 
 if len(sys.argv) >= 4 and sys.argv[1] == "sens":
-    sens(sys.argv[2], sys.argv[3])
+    sens(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     sys.exit(0)
 if len(sys.argv) < 4 or sys.argv[1] != "lots":
     sys.exit(__doc__)

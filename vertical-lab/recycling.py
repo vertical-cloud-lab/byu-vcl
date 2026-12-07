@@ -438,8 +438,10 @@ def streams() -> list:
            dict(check=icp, limits="as a virgin charge of the design",
                 cycles="every run of the composition (it is the composition)",
                 limit_by="BN flakes and dross: inclusions that can block the nozzle",
-                clean="dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no "
-                      "powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h)",
+                clean="within a lot, none: it stays in the crucible for the next run (a crucible lasts 6-12 "
+                      "runs); after the lot, dross and BN off with a hand scraper or file in the sieve cell's "
+                      "downdraft enclosure (no powered grinder: it makes fine Al dust), 0.1 h a run (twin/revert.py's "
+                      "clean_h), never between runs (section 3.2)",
                 safety="solid; cut edges", mixups="the composition's own revert jar",
                 record="revert jar: design, the runs it came from, kinds, grams, O added"),
            alt=("recycler",)),
@@ -448,7 +450,8 @@ def streams() -> list:
            "the twin's 30 % oversize and 35 % splat of a good run's rest after the heel",
            dict(check=icp, limits="as a virgin charge of the design", cycles="as the heel",
                 limit_by="thin flakes carry the most oxide of the solid kinds",
-                clean="lifted off the plate and bowl, sieved off the powder at 250 um", safety="solid",
+                clean="after the lot: lifted off the plate and bowl, sieved off the powder at 250 um",
+                safety="solid",
                 mixups="the composition's own revert jar", record="as the heel"),
            waste_keys=("splats_in", "splats"), alt=("recycler",)),
         St("drip", "atomizer", "A failed run's metal (skull and blob)", "recycler", "charge",
@@ -456,7 +459,8 @@ def streams() -> list:
            "the twin: a failed run leaves its whole charge, 70 % skull and 30 % blob (waste.py: 90 % back solid)",
            dict(check=icp, limits="as a virgin charge of the design",
                 cycles="the redo takes up to half its charge from it", limit_by="the cap",
-                clean="as the heel", safety="solid", mixups="the composition's own revert jar",
+                clean="the skull stays in the crucible for the redo; the blob, as the splats", safety="solid",
+                mixups="the composition's own revert jar",
                 record="as the heel"),
            waste_keys=("drips_in", "drips"), alt=("recycler",)),
         St("filter", "atomizer", "Filter fines and what is vacuumed", "ehs", "ehs",
@@ -648,9 +652,12 @@ FLOOR = [
          cost="none: the lab's own jars (a 250 mL jar holds a failed Cu charge, about 140 cm3)",
          why="a bin at the atomizer would gather many compositions' metal in one place; the jar store already "
              "tracks each jar"),
-    dict(what="Cleaning the revert: dross and BN off the skull, splats lifted",
-         where="the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush)",
-         cost="about $100 of hand tools (ours)", why="no powered grinder: it would make fine Al dust"),
+    dict(what="Cleaning the revert after a lot: dross and BN off the skull, splats lifted",
+         where="the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush); within a lot the "
+               "heel and a failed run's skull stay in the crucible, so no one stands between runs",
+         cost="about $100 of hand tools (ours)",
+         why="no powered grinder: it would make fine Al dust; a person between runs costs the lot a day-shift "
+             "wait in the twin (notes/recycling.md section 3.2)"),
     dict(what="Unfused LPBF powder back into its lot",
          where="the sieve cell, as now (63 um for Al), then the arm tumbles the lot's jar",
          cost="none", why="the twin already reuses it; this only stops discarding the screening leftovers"),
@@ -787,6 +794,56 @@ def _blocks(md: str) -> dict:
     return out
 
 
+SENS_FILES = (("twin_sens.json", ""), ("twin_sens_fix.json", ", fixed"))
+REV_WORDS = {"off": "off", "solid": "solid", "coarse": "+ coarse cut"}
+
+
+def _rev_name(v) -> str:
+    """A run's revert option in words: off, solid, + coarse cut, or a dict's label (solid, no person between runs)."""
+    if isinstance(v, dict):
+        return {"solid-noclean": "solid, no person between runs"}.get(v.get("label"), v.get("label") or "custom")
+    return REV_WORDS.get(str(v), str(v))
+
+
+def sens_md() -> str:
+    """The revert switch's two-year runs (recycling_twin.py sens), one table a campaign; '' if none are there."""
+    rows = []
+    for name, tag in SENS_FILES:
+        f = OUT / "recycling" / name
+        if f.exists():
+            rows += [dict(r, tag=tag) for r in json.loads(f.read_text())["rows"]]
+    if not rows:
+        return ""
+    order = {"off": 0, "solid": 1, "coarse": 2, "solid, no person between runs": 3}
+    rows.sort(key=lambda r: (r["lab"] != "vertical", r["seed"], r["tag"], order.get(_rev_name(r["revert"]), 9)))
+    L = []
+    for camp, fam in (("flaime_al", "Al"), ("onr_cu", "Cu")):
+        L += [f"**{fam}**", "",
+              "| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in "
+              "pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions "
+              "set 70 K+ too cold | Best new | New alloys | Builds |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in rows:
+            c = r["campaigns"][camp]
+            off = _rev_name(r["revert"]) == "off"
+            g = c["bought_per_composition_g"]
+            new_metal = f"{g / 1000:.2f} kg" if g >= 1000 else f"{g:,.0f} g"
+            share = "" if off else f"{c['revert_share']:.1%}"
+            saved = "" if off else f"${c['usd_saved']:,.0f}"
+            left = "" if off else f"{c['stranded_kg']:,.0f} kg"
+            failed = f"{c['atomizer_failed']:,}" + ("" if off else f" ({c['failed_by_revert']})")
+            cold = c.get("runs_open_liquidus_70K_low")
+            cold = "" if cold is None else f"{cold:,}"
+            rev = _rev_name(r["revert"]) + r["tag"]
+            gap = (c.get("gap_between_runs_h") or {}).get("median")
+            gap = "" if gap is None else f"{gap:.1f} h"
+            L.append(f"| {r['lab']}, {r['seed']} | {rev} | {c['runs']:,} | {c['compositions']:,} | {new_metal} | "
+                     f"{share} | {saved} | {left} | {gap} | {failed} | {cold} | {c['best_new']:.3f} | "
+                     f"{c['n_new_alloys']:,} | {c['n_builds']:,} |")
+        L.append("")
+    return "\n".join(L).rstrip("\n")
+
+
 def sources_md() -> str:
     return "\n".join(f"- `{k}`: {v}" for k, v in SOURCES.items())
 
@@ -797,6 +854,8 @@ def notes(path: Path | None = None) -> Path:
     text = path.read_text()
     blocks = _blocks(markdown())
     blocks["sources"] = sources_md()
+    if "<!-- sens -->" in text:
+        blocks["sens"] = sens_md()
     for name, body in blocks.items():
         a = text.index(f"<!-- {name} -->") + len(f"<!-- {name} -->")
         b = text.index(f"<!-- /{name} -->")

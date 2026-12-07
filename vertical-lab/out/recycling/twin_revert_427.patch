@@ -29,10 +29,10 @@ index ecdf2a67..a540ee3f 100644
          out["readouts"] = R6C.readouts(tw, out)
 diff --git a/vertical-lab/twin/revert.py b/vertical-lab/twin/revert.py
 new file mode 100644
-index 00000000..dd53c447
+index 00000000..18c12657
 --- /dev/null
 +++ b/vertical-lab/twin/revert.py
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,300 @@
 +"""Revert: the atomizer's own metal back into a later charge of the same composition (issue 542; a proposal for PR
 +427, off unless a run's options ask for it: ``opts['revert']``).
 +
@@ -67,7 +67,9 @@ index 00000000..dd53c447
 +  own random stream; linear in the share.
 +* Composition: a revert-bearing charge is the mix of the design and the pool's true composition, and the truth's own
 +  ``atomize`` melts it again, so the volatile elements its evaporation law takes (Mg, Zn, Li in Al) are taken twice
-+  from the revert part. Nothing else changes the chemistry: one design's pool only ever holds that design's metal.
++  from the revert part. A cold melt's primary formers that didn't dissolve (the truth's ``undissolved``) stay in the
++  crucible: a failed run's skull and blob carry the charge's whole composition, and a good run's heel gains those
++  grams (``comps``). Nothing else changes the chemistry: one design's pool only ever holds that design's metal.
 +* ``icp``: a lot with any revert in it gets the in-house ICP-MS check (the lab's chemistry gate) in its powder QC.
 +* ``clean_h`` 0.1: a person's hours to clean and weigh a run's revert (the heel's dross and BN off, the splat lifted)
 +  before it goes back. ``sieve_h`` 0.75: with ``coarse`` or ``pan`` within a lot, each run's powder is sieved before
@@ -111,6 +113,7 @@ index 00000000..dd53c447
 +PARTITION = dict(oversize=0.30, splat=0.35, filter=0.10, unaccounted=0.25)
 +USABLE_PLAN = 0.85                 # the usable share the plan expects of a run (the truth's 0.91 less its cold-melt dip)
 +LABELS = {"solid": SOLID, "coarse": SOLID + ("coarse",), "all": KINDS}
++BAL = {"flaime_al": "Al", "onr_cu": "Cu"}
 +
 +
 +def of(opts) -> dict | None:
@@ -170,6 +173,40 @@ index 00000000..dd53c447
 +        out["coarse"] = usable * lognorm_frac(d50, sg, hi, 250.0) / below
 +        out["pan"] = usable * lognorm_frac(d50, sg, 0.0, lo) / below
 +    return out
++
++
++def _rebal(c: dict, bal: str) -> dict:
++    out = {e: v for e, v in c.items() if e != bal}
++    out[bal] = 100.0 - sum(out.values())
++    return out
++
++
++def comps(r: dict, charge_g: float, pr: dict, campaign: str) -> tuple:
++    """Each kind's grams and composition (wt %) from what ``parts`` gives. The melt's metal is the run's
++    ``composition``. What a cold melt left undissolved (``undissolved``, wt % of the charge) stays in the crucible: in a
++    failed run's skull and blob, which so carry the charge's own composition, and in a good run's heel, which gains
++    those grams (at most the filter and unaccounted share of the rest, where the expected partition had them)."""
++    bal = BAL[campaign]
++    act = dict(r.get("composition") or {})
++    und = {e: float(v) for e, v in (r.get("undissolved") or {}).items() if float(v) > 0}
++    grams, comp = dict(pr), {k: act for k in pr}
++    if not und or not act:
++        return grams, comp
++    if r.get("failed"):
++        if "drip" in comp:
++            comp["drip"] = _rebal({e: act.get(e, 0.0) + und.get(e, 0.0) for e in set(act) | set(und)}, bal)
++        return grams, comp
++    h = float(pr.get("heel", 0.0))
++    ug = sum(und.values()) / 100.0 * charge_g
++    left = max(charge_g * (1.0 - float(r.get("usable_frac", 0.0))) - h, 0.0)
++    extra = min(ug, (PARTITION["filter"] + PARTITION["unaccounted"]) * left)
++    if extra <= 0 or h + extra <= 0:
++        return grams, comp
++    f = extra / ug
++    el = {e: h * act.get(e, 0.0) / 100.0 + f * und.get(e, 0.0) / 100.0 * charge_g for e in set(act) | set(und)}
++    grams["heel"] = h + extra
++    comp["heel"] = _rebal({e: 100.0 * g / (h + extra) for e, g in el.items()}, bal)
++    return grams, comp
 +
 +
 +def expected_back(p: dict, campaign: str, charge_g: float, cm3: int) -> float:
@@ -256,10 +293,9 @@ index 00000000..dd53c447
 +
 +    def add(self, did, r: dict, charge_g: float, cm3: int):
 +        """A finished run's revert into its design's pool (the kinds the switch takes, after cleaning)."""
-+        pr = parts(r, charge_g, cm3, self.campaign)
-+        comp = r.get("composition") or {}
++        grams, kcomp = comps(r, charge_g, parts(r, charge_g, cm3, self.campaign), self.campaign)
 +        got = {}
-+        for k, g in pr.items():
++        for k, g in grams.items():
 +            if k in self.p["kinds"]:
 +                got[k] = g * self.p["recover"][k]
 +            else:
@@ -269,8 +305,9 @@ index 00000000..dd53c447
 +            return 0.0
 +        pool = self.pool.setdefault(did, dict(g=0.0, comp={}, o=0.0, kinds={}))
 +        tot = pool["g"] + g
-+        pool["comp"] = {e: (pool["g"] * pool["comp"].get(e, 0.0) + g * comp.get(e, 0.0)) / tot
-+                        for e in set(pool["comp"]) | set(comp)}
++        els = set(pool["comp"]).union(*(kcomp[k] for k in got))
++        pool["comp"] = {e: (pool["g"] * pool["comp"].get(e, 0.0) + sum(got[k] * kcomp[k].get(e, 0.0) for k in got))
++                        / tot for e in els}
 +        pool["g"] = tot
 +        for k, v in got.items():
 +            pool["kinds"][k] = pool["kinds"].get(k, 0.0) + v
@@ -445,10 +482,10 @@ index d60a57cc..fc505258 100644
          meas["yield"] = y
 diff --git a/vertical-lab/twin/tests/test_revert.py b/vertical-lab/twin/tests/test_revert.py
 new file mode 100644
-index 00000000..f17ca842
+index 00000000..8f736934
 --- /dev/null
 +++ b/vertical-lab/twin/tests/test_revert.py
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,110 @@
 +"""Issue 542's revert switch (twin/revert.py): parsing, the run's mass balance, and the pool's ledger. The switch off
 +leaving a run unchanged is checked on whole runs (notes/recycling.md in byu-vcl PR for issue 542: the same event-log
 +sha256 for #427's tree and the patched tree with the switch off)."""
@@ -532,3 +569,30 @@ index 00000000..f17ca842
 +    a = [RV.Revert(p, "flaime_al", seed=3).rng.random() for _ in range(2)]
 +    assert a[0] == a[1]
 +    assert np.isfinite(rv.report()["share"])
++
++
++def test_cold_melt_formers_stay_in_the_crucible():
++    """A cold melt's undissolved formers (the truth's ``undissolved``) aren't lost from the pool: a failed run's skull
++    and blob are the charge's own composition, and a good run's heel holds what didn't dissolve."""
++    p = RV.of(dict(revert="solid"))
++    act, und = {"Zr": 0.3, "Al": 99.7}, {"Zr": 0.7}
++    rv = RV.Revert(p, "flaime_al", seed=0)
++    rv.add(1, dict(failed=True, composition=act, undissolved=und), 158.0, 225)
++    assert rv.pool[1]["comp"]["Zr"] == pytest.approx(1.0)
++    assert rv.pool[1]["comp"]["Al"] == pytest.approx(99.0)
++    run = dict(failed=False, usable_frac=0.7, d50_um=60.0, gsd=1.6, composition=act, undissolved=und)
++    pr = RV.parts(run, 158.0, 225, "flaime_al")
++    grams, comp = RV.comps(run, 158.0, pr, "flaime_al")
++    assert grams["heel"] == pytest.approx(pr["heel"] + 0.007 * 158.0)
++    assert comp["heel"]["Zr"] / 100 * grams["heel"] == pytest.approx(pr["heel"] * 0.003 + 0.007 * 158.0)
++    assert sum(comp["heel"].values()) == pytest.approx(100.0)
++    assert comp["splat"] == act
++    rv = RV.Revert(p, "flaime_al", seed=0)
++    g = rv.add(1, run, 158.0, 225)
++    zr_g = sum(grams[k] * p["recover"][k] * comp[k]["Zr"] / 100 for k in grams if k in p["kinds"])
++    assert rv.pool[1]["comp"]["Zr"] / 100 * g == pytest.approx(zr_g)
++    assert rv.pool[1]["comp"]["Zr"] > 0.3
++    # with nothing undissolved, the pool is the run's composition, as before
++    rv = RV.Revert(p, "flaime_al", seed=0)
++    rv.add(1, dict(run, undissolved={}), 158.0, 225)
++    assert rv.pool[1]["comp"]["Zr"] == pytest.approx(0.3)

@@ -259,7 +259,7 @@
     "limits": "as a virgin charge of the design",
     "cycles": "every run of the composition (it is the composition)",
     "limit_by": "BN flakes and dross: inclusions that can block the nozzle",
-    "clean": "dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h)",
+    "clean": "within a lot, none: it stays in the crucible for the next run (a crucible lasts 6-12 runs); after the lot, dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust), 0.1 h a run (twin/revert.py's clean_h), never between runs (section 3.2)",
     "safety": "solid; cut edges",
     "mixups": "the composition's own revert jar",
     "record": "revert jar: design, the runs it came from, kinds, grams, O added"
@@ -293,7 +293,7 @@
     "limits": "as a virgin charge of the design",
     "cycles": "as the heel",
     "limit_by": "thin flakes carry the most oxide of the solid kinds",
-    "clean": "lifted off the plate and bowl, sieved off the powder at 250 um",
+    "clean": "after the lot: lifted off the plate and bowl, sieved off the powder at 250 um",
     "safety": "solid",
     "mixups": "the composition's own revert jar",
     "record": "as the heel"
@@ -330,7 +330,7 @@
     "limits": "as a virgin charge of the design",
     "cycles": "the redo takes up to half its charge from it",
     "limit_by": "the cap",
-    "clean": "as the heel",
+    "clean": "the skull stays in the crucible for the redo; the blob, as the splats",
     "safety": "solid",
     "mixups": "the composition's own revert jar",
     "record": "as the heel"
@@ -1902,10 +1902,10 @@
    "why": "a bin at the atomizer would gather many compositions' metal in one place; the jar store already tracks each jar"
   },
   {
-   "what": "Cleaning the revert: dross and BN off the skull, splats lifted",
-   "where": "the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush)",
+   "what": "Cleaning the revert after a lot: dross and BN off the skull, splats lifted",
+   "where": "the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush); within a lot the heel and a failed run's skull stay in the crucible, so no one stands between runs",
    "cost": "about $100 of hand tools (ours)",
-   "why": "no powered grinder: it would make fine Al dust"
+   "why": "no powered grinder: it would make fine Al dust; a person between runs costs the lot a day-shift wait in the twin (notes/recycling.md section 3.2)"
   },
   {
    "what": "Unfused LPBF powder back into its lot",
