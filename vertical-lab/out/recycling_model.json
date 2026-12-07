@@ -1,0 +1,2104 @@
+{
+ "what": "Recycling across the whole alloy workflow (issue 542): every stream from charge to tested part, its mass a run, a twin campaign (PR #427's round 6 event logs, 730 days) and a year (waste.py), its route and what that route needs; in-loop reuse in a composition search against production; money, time and the floor. Modeled, not weighed.",
+ "twin_sha": "8abda27",
+ "run_split": {
+  "Al": {
+   "good": {
+    "charge": 158.12,
+    "cut": 86.05,
+    "coarse": 55.59,
+    "pan": 2.26,
+    "heel": 7.51,
+    "oversize": 2.02,
+    "splat": 2.35,
+    "filter": 0.67,
+    "unaccounted": 1.68
+   },
+   "failed": {
+    "charge": 158.12,
+    "skull": 110.684,
+    "blob": 47.436
+   },
+   "solid_back_g": 10.42,
+   "solid_back_frac": 0.0659,
+   "coarse_back_frac": 0.341,
+   "drip_back_frac": 0.95,
+   "cut_frac": 0.598,
+   "coarse_frac": 0.386,
+   "pan_frac": 0.016
+  },
+  "Cu": {
+   "good": {
+    "charge": 1239.75,
+    "cut": 873.16,
+    "coarse": 59.17,
+    "pan": 195.84,
+    "heel": 25.95,
+    "oversize": 25.69,
+    "splat": 29.97,
+    "filter": 8.56,
+    "unaccounted": 21.41
+   },
+   "failed": {
+    "charge": 1239.75,
+    "skull": 867.8249999999999,
+    "blob": 371.925
+   },
+   "solid_back_g": 73.43,
+   "solid_back_frac": 0.0592,
+   "coarse_back_frac": 0.0463,
+   "drip_back_frac": 0.95,
+   "cut_frac": 0.774,
+   "coarse_frac": 0.052,
+   "pan_frac": 0.174
+  }
+ },
+ "assumptions": {
+  "usable": 0.91,
+  "p_fail": 0.08,
+  "cap": 0.5,
+  "psd": {
+   "Al": [
+    55.0,
+    1.6
+   ],
+   "Cu": [
+    70.0,
+    1.6
+   ]
+  },
+  "recover": {
+   "heel": 0.85,
+   "oversize": 0.95,
+   "splat": 0.9,
+   "drip": 0.95,
+   "coarse": 0.97,
+   "pan": 0.9
+  },
+  "charge_g": {
+   "Al": 158.12,
+   "Cu": 1239.75
+  }
+ },
+ "routes": {
+  "printer": "back into the printer, the same lot",
+  "charge": "back into the atomizer, the same composition",
+  "base": "back into a charge as base metal, the same family",
+  "supplier": "back to the supplier",
+  "recycler": "to a scrap recycler, by family",
+  "vendor": "back to the vendor",
+  "ehs": "hazardous waste (BYU Risk Management)",
+  "trash": "ordinary trash, if Risk Management agrees",
+  "keep": "kept: product, record or undecided"
+ },
+ "streams": [
+  {
+   "key": "chips",
+   "stage": "charge",
+   "name": "Machining chips from the cups and plugs (56 % of the bar)",
+   "route_now": "not booked (round 21)",
+   "route": "supplier",
+   "alt": [
+    "base",
+    "recycler"
+   ],
+   "per_twin": {
+    "Al": [
+     177.2,
+     "run"
+    ],
+    "Cu": [
+     586.4,
+     "run"
+    ]
+   },
+   "basis": "machining.py: 44.3 g Al or 146.6 g Cu of chips a pair, 4 pairs a run",
+   "needs": {
+    "check": "none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and O on the first lots",
+    "limits": "send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); reuse: the bar's own certificate (4N-5N Al, C10100 Cu), O no higher than the bar's + 100 ppm (ours)",
+    "cycles": "once: they are the bar's metal",
+    "limit_by": "oxide per gram (Puga 2009: loose swarf melts badly; Palimaka 2020: pressed at 500 MPa, 88 % recovered); a puck at 1.6 g/cm3 fills the crucible 1.7 times faster than solid",
+    "clean": "alcohol MQL only (machining.md), so they need no de-oiling; kept dry, lidded, per metal",
+    "safety": "sharp: chip hook and gloves (safety/sharps-broken-glass.md); Al fines from chips are combustible: never blown with air",
+    "mixups": "one bin per metal already (machining.md); a bar lot per bin fill",
+    "record": "bin: metal, bar heat and lot, kg, dates"
+   },
+   "waste_keys": [
+    "chips_al",
+    "chips_cu"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "cut",
+   "stage": "atomizer",
+   "name": "On-size powder (the printer's cut)",
+   "route_now": "printer",
+   "route": "printer",
+   "alt": [],
+   "per_twin": {
+    "Al": [
+     86.05,
+     "good_run"
+    ],
+    "Cu": [
+     873.16,
+     "good_run"
+    ]
+   },
+   "basis": "the twin's usable 91% of a good run in the cut (Al 20-63 um, Cu 45-150 um) at an assumed PSD",
+   "needs": {
+    "check": "the lot's powder QC as now (PSD, SEM, ICP-MS)",
+    "limits": "the lot's",
+    "cycles": "",
+    "limit_by": "",
+    "clean": "",
+    "safety": "NFPA 484/660 (grounded jars, no compressed air)",
+    "mixups": "one jar per lot",
+    "record": "lot: design, runs, mass, QC files"
+   },
+   "waste_keys": [],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "coarse",
+   "stage": "atomizer",
+   "name": "Coarse powder above the cut (Al 63-250 um, Cu 150-250 um)",
+   "route_now": "keep",
+   "route": "keep",
+   "alt": [
+    "charge",
+    "ehs"
+   ],
+   "per_twin": {
+    "Al": [
+     55.59,
+     "good_run"
+    ],
+    "Cu": [
+     59.17,
+     "good_run"
+    ]
+   },
+   "basis": "the usable powder above the cut, at an assumed PSD (waste.py's surplus: 74 % of a 300 g charge for Al)",
+   "needs": {
+    "check": "in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet; O and N by inert-gas fusion (ASTM E1019/E1447; Test Metals $100 O+N), H for Al (subcontracted)",
+    "limits": "as a virgin charge of the design; O no more than the virgin lot's + 300 ppm (ours)",
+    "cycles": "one remelt (ours): each remelt takes the volatile elements again (Mg, Zn: Smalcerz 2021; Mn: Zrodowski 2021)",
+    "limit_by": "powder's oxide (more surface per gram than any solid revert) and the cap",
+    "clean": "none; it is sieved and dry",
+    "safety": "combustible powder: moved in a grounded, lidded jar; never compressed",
+    "mixups": "one composition's own jar, never pooled by family",
+    "record": "jar: design, parent lot and runs, cut, mass"
+   },
+   "waste_keys": [
+    "surplus"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "pan",
+   "stage": "atomizer",
+   "name": "Fines under the cut (Al < 20 um, Cu < 45 um)",
+   "route_now": "not decided",
+   "route": "keep",
+   "alt": [
+    "ehs",
+    "charge"
+   ],
+   "per_twin": {
+    "Al": [
+     2.26,
+     "good_run"
+    ],
+    "Cu": [
+     195.84,
+     "good_run"
+    ]
+   },
+   "basis": "the usable powder below the cut, at an assumed PSD",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "Al < 20 um is the lab's most reactive dust: EHS. Cu < 45 um is LPBF's own cut (15-45 um): kept with its lot, or remelted",
+    "clean": "",
+    "safety": "NFPA 484/660; Al fines never remelted here (twin/revert.py: off by default)",
+    "mixups": "",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "heel",
+   "stage": "atomizer",
+   "name": "Skull and heel left in the crucible",
+   "route_now": "recycler",
+   "route": "charge",
+   "alt": [
+    "recycler"
+   ],
+   "per_twin": {
+    "Al": [
+     7.51,
+     "good_run"
+    ],
+    "Cu": [
+     25.95,
+     "good_run"
+    ]
+   },
+   "basis": "the twin: 2.5 cm3 of melt plus a dross skin (1.0 % Al, 0.5 % Cu of the charge)",
+   "needs": {
+    "check": "in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet",
+    "limits": "as a virgin charge of the design",
+    "cycles": "every run of the composition (it is the composition)",
+    "limit_by": "BN flakes and dross: inclusions that can block the nozzle",
+    "clean": "dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h)",
+    "safety": "solid; cut edges",
+    "mixups": "the composition's own revert jar",
+    "record": "revert jar: design, the runs it came from, kinds, grams, O added"
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "oversize",
+   "stage": "atomizer",
+   "name": "Oversize and splats (> 250 um, flakes, bowl metal)",
+   "route_now": "recycler",
+   "route": "charge",
+   "alt": [
+    "recycler"
+   ],
+   "per_twin": {
+    "Al": [
+     4.37,
+     "good_run"
+    ],
+    "Cu": [
+     55.66,
+     "good_run"
+    ]
+   },
+   "basis": "the twin's 30 % oversize and 35 % splat of a good run's rest after the heel",
+   "needs": {
+    "check": "in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet",
+    "limits": "as a virgin charge of the design",
+    "cycles": "as the heel",
+    "limit_by": "thin flakes carry the most oxide of the solid kinds",
+    "clean": "lifted off the plate and bowl, sieved off the powder at 250 um",
+    "safety": "solid",
+    "mixups": "the composition's own revert jar",
+    "record": "as the heel"
+   },
+   "waste_keys": [
+    "splats_in",
+    "splats"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "drip",
+   "stage": "atomizer",
+   "name": "A failed run's metal (skull and blob)",
+   "route_now": "recycler",
+   "route": "charge",
+   "alt": [
+    "recycler"
+   ],
+   "per_twin": {
+    "Al": [
+     158.12,
+     "failed_run"
+    ],
+    "Cu": [
+     1239.75,
+     "failed_run"
+    ]
+   },
+   "basis": "the twin: a failed run leaves its whole charge, 70 % skull and 30 % blob (waste.py: 90 % back solid)",
+   "needs": {
+    "check": "in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet",
+    "limits": "as a virgin charge of the design",
+    "cycles": "the redo takes up to half its charge from it",
+    "limit_by": "the cap",
+    "clean": "as the heel",
+    "safety": "solid",
+    "mixups": "the composition's own revert jar",
+    "record": "as the heel"
+   },
+   "waste_keys": [
+    "drips_in",
+    "drips"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "filter",
+   "stage": "atomizer",
+   "name": "Filter fines and what is vacuumed",
+   "route_now": "ehs",
+   "route": "ehs",
+   "alt": [],
+   "per_twin": {
+    "Al": [
+     0.67,
+     "good_run"
+    ],
+    "Cu": [
+     8.56,
+     "good_run"
+    ]
+   },
+   "basis": "the twin's 10 % filter share of a good run's rest; waste.py adds the vacuumed spills",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "oxidized, mixed with filter media",
+    "clean": "",
+    "safety": "filters under sand in a grounded can (notes/waste.md)",
+    "mixups": "a vacuum per family",
+    "record": ""
+   },
+   "waste_keys": [
+    "fines_vac"
+   ],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "unfused",
+   "stage": "printer",
+   "name": "Unfused powder from screening builds",
+   "route_now": "EHS (waste.py); reused in the twin",
+   "route": "printer",
+   "alt": [
+    "ehs"
+   ],
+   "per_twin": {
+    "Al": [
+     18.0,
+     "screen_build"
+    ]
+   },
+   "basis": "the twin: 30 g spread, 12 g fused; back 85-95 % after sieving (reuse.py); the twin already does this",
+   "needs": {
+    "check": "the lot's PSD and O at each return (the twin's reuse state); ICP-MS only if the lot changes",
+    "limits": "see notes/recycling.md: O and PSD drift limits per family",
+    "cycles": "see the notes",
+    "limit_by": "oxygen pickup (about 50 ppm a build for 45 um AlSi10Mg, reuse.py), spatter and satellites, the d50 drifting up about 1 % a build",
+    "clean": "sieved at the cut's top (63 um Al) in the sieve cell, under a lid; tumbled into the lot's jar",
+    "safety": "NFPA 484/660: sieve bonded and grounded, containers bonded before a transfer",
+    "mixups": "only into its own lot; the printer and its collector emptied between alloys",
+    "record": "lot: reuse cycles, grams back, O and PSD after each"
+   },
+   "waste_keys": [
+    "lpbf_screen",
+    "lpbf_screen_in"
+   ],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "unfused_e8",
+   "stage": "printer",
+   "name": "Unfused powder from E8 plates",
+   "route_now": "kept (waste.py); reused in the twin",
+   "route": "printer",
+   "alt": [],
+   "per_twin": {
+    "Al": [
+     370.0,
+     "e8_build"
+    ]
+   },
+   "basis": "the twin: 440 g spread, 70 g fused",
+   "needs": {
+    "check": "as above",
+    "limits": "as above",
+    "cycles": "as above",
+    "limit_by": "as above",
+    "clean": "as above",
+    "safety": "as above",
+    "mixups": "as above",
+    "record": "as above"
+   },
+   "waste_keys": [
+    "lpbf_full"
+   ],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "sieve_over",
+   "stage": "printer",
+   "name": "Sieve oversize: spatter, agglomerates, sintered bits",
+   "route_now": "ehs",
+   "route": "ehs",
+   "alt": [
+    "charge"
+   ],
+   "per_twin": {
+    "Al": [
+     1.08,
+     "screen_build"
+    ]
+   },
+   "basis": "reuse.py: the tracks' halo, 0.3 g a g fused, 90 % caught as oversize (a third of it here, ours)",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "oxidized spatter (Raza 2021: up to 125 nm)",
+    "clean": "",
+    "safety": "combustible",
+    "mixups": "",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "condensate",
+   "stage": "printer",
+   "name": "Condensate and filter fines from the printer",
+   "route_now": "ehs",
+   "route": "ehs",
+   "alt": [],
+   "per_twin": {
+    "Al": [
+     0.5,
+     "screen_build"
+    ]
+   },
+   "basis": "ours: about half a gram a screening build into the MIDI's filter",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "",
+    "clean": "",
+    "safety": "NFPA 484 draft: condensate 'has a documented history of spontaneous chemical reactions when disturbed'; filter changes in flame-resistant clothing",
+    "mixups": "",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "supports_failed",
+   "stage": "printer",
+   "name": "Supports, failed builds' parts",
+   "route_now": "recycler",
+   "route": "recycler",
+   "alt": [
+    "charge"
+   ],
+   "per_twin": {
+    "Al": [
+     4.0,
+     "screen_build"
+    ]
+   },
+   "basis": "ours: a few grams of supports and failed cubes a screening build",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "unique composition, few grams; LPBF parts are porous",
+    "clean": "depowdered",
+    "safety": "",
+    "mixups": "scrap by family",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "plates",
+   "stage": "printer",
+   "name": "Build plates",
+   "route_now": "recycler",
+   "route": "recycler",
+   "alt": [],
+   "per_twin": {
+    "Al": [
+     33.333333333333336,
+     "screen_build"
+    ]
+   },
+   "basis": "Materialise 2024: about 30 resurfacings a plate; plates are the family's base or a standard alloy (Bohm 2020: the first 0.5-1.5 mm of a build is diluted by the plate)",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "about 30 resurfacings (one vendor's figure)",
+    "limit_by": "thickness lost to each skim",
+    "clean": "EDM off, skimmed",
+    "safety": "",
+    "mixups": "a plate per family; never an Al plate for a Cu build",
+    "record": "plate: family, cycles"
+   },
+   "waste_keys": [],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "overspray",
+   "stage": "printer",
+   "name": "DED overspray (Cu)",
+   "route_now": "reused in the twin",
+   "route": "printer",
+   "alt": [],
+   "per_twin": {
+    "Cu": [
+     117.0,
+     "ded_small"
+    ]
+   },
+   "basis": "the twin: catchment 0.6; 65 % of the overspray swept up and sieved back (reuse.py)",
+   "needs": {
+    "check": "PSD and O at each return",
+    "limits": "see the notes",
+    "cycles": "see the notes",
+    "limit_by": "agglomerates and oxidized shells (Terrassa 2018, via reuse.py)",
+    "clean": "swept, sieved to 45-150 um",
+    "safety": "Cu powder: much less ignitable, kept apart from Al",
+    "mixups": "only into its own lot",
+    "record": "as the LPBF lots"
+   },
+   "waste_keys": [],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "edm_wire",
+   "stage": "post",
+   "name": "EDM wire (brass)",
+   "route_now": "recycler",
+   "route": "recycler",
+   "alt": [],
+   "per_twin": {},
+   "basis": "waste.py: a 15.9 kg spool every 120 h of EDM work",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "it is brass, not the alloy",
+    "clean": "chopped, dry",
+    "safety": "",
+    "mixups": "its own bin, away from aluminum",
+    "record": ""
+   },
+   "waste_keys": [
+    "edm_wire"
+   ],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "specimens",
+   "stage": "post",
+   "name": "Tested specimens, sections, offcuts",
+   "route_now": "recycler",
+   "route": "recycler",
+   "alt": [],
+   "per_twin": {},
+   "basis": "waste.py: 40 g an alloy tested",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "recast layer with Cu and Zn from the wire (about 14 um on Al); mounts and etchant on the sections",
+    "clean": "",
+    "safety": "",
+    "mixups": "scrap by family after the record period",
+    "record": "specimen: design, lot, build"
+   },
+   "waste_keys": [
+    "specimens"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "crucibles",
+   "stage": "consumables",
+   "name": "Graphite crucibles with their BN coat",
+   "route_now": "trash",
+   "route": "trash",
+   "alt": [],
+   "per_twin": {},
+   "basis": "waste.py: a crucible every 15 runs",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "15 runs (upkeep.py)",
+    "limit_by": "BN wear and graphite erosion",
+    "clean": "",
+    "safety": "",
+    "mixups": "one per family (KINTEK: never switched between Al and Cu)",
+    "record": "crucible: family, runs"
+   },
+   "waste_keys": [
+    "crucibles"
+   ],
+   "ours": true,
+   "thin": ""
+  },
+  {
+   "key": "argon",
+   "stage": "consumables",
+   "name": "Argon",
+   "route_now": "vendor",
+   "route": "vendor",
+   "alt": [],
+   "per_twin": {},
+   "basis": "cylinders back to the gas supplier",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "no small-scale recovery worth it (only patents)",
+    "clean": "",
+    "safety": "O2 monitoring",
+    "mixups": "",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "meshes",
+   "stage": "consumables",
+   "name": "Sieve meshes",
+   "route_now": "trash",
+   "route": "trash",
+   "alt": [],
+   "per_twin": {},
+   "basis": "no lifetime data found",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "",
+    "clean": "",
+    "safety": "",
+    "mixups": "a mesh set per family (vendors: 'a dedicated system per alloy')",
+    "record": ""
+   },
+   "waste_keys": [],
+   "ours": false,
+   "thin": ""
+  },
+  {
+   "key": "pump_oil",
+   "stage": "consumables",
+   "name": "Vacuum pump oil",
+   "route_now": "recycler",
+   "route": "recycler",
+   "alt": [],
+   "per_twin": {},
+   "basis": "waste.py: 6 L a rePowder a year",
+   "needs": {
+    "check": "",
+    "limits": "",
+    "cycles": "",
+    "limit_by": "",
+    "clean": "",
+    "safety": "",
+    "mixups": "",
+    "record": "'Used Oil' container (40 CFR 279.22)"
+   },
+   "waste_keys": [
+    "pump_oil"
+   ],
+   "ours": false,
+   "thin": ""
+  }
+ ],
+ "masses": [
+  {
+   "key": "chips",
+   "stage": "charge",
+   "name": "Machining chips from the cups and plugs (56 % of the bar)",
+   "route": "supplier",
+   "route_now": "not booked (round 21)",
+   "per_twin": {
+    "Al": {
+     "g": 177.2,
+     "per": "run"
+    },
+    "Cu": {
+     "g": 586.4,
+     "per": "run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 384.81,
+     "Cu": 1498.62
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 406.03,
+     "Cu": 1509.47
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 446.63,
+     "Cu": 931.94
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 81.14,
+     "Cu": 52.63
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 77.41,
+     "Cu": 84.51
+    }
+   },
+   "year": {
+    "one_a_day": 254.7,
+    "ten_a_day": 2337.0
+   }
+  },
+  {
+   "key": "cut",
+   "stage": "atomizer",
+   "name": "On-size powder (the printer's cut)",
+   "route": "printer",
+   "route_now": "printer",
+   "per_twin": {
+    "Al": {
+     "g": 86.05,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 873.16,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 171.92,
+     "Cu": 2052.95
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 181.4,
+     "Cu": 2067.81
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 199.54,
+     "Cu": 1276.66
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 36.25,
+     "Cu": 72.1
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 34.59,
+     "Cu": 115.78
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "coarse",
+   "stage": "atomizer",
+   "name": "Coarse powder above the cut (Al 63-250 um, Cu 150-250 um)",
+   "route": "keep",
+   "route_now": "keep",
+   "per_twin": {
+    "Al": {
+     "g": 55.59,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 59.17,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 111.06,
+     "Cu": 139.12
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 117.19,
+     "Cu": 140.13
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 128.91,
+     "Cu": 86.51
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 23.42,
+     "Cu": 4.89
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 22.34,
+     "Cu": 7.85
+    }
+   },
+   "year": {
+    "one_a_day": 135.4,
+    "ten_a_day": 1569.8
+   }
+  },
+  {
+   "key": "pan",
+   "stage": "atomizer",
+   "name": "Fines under the cut (Al < 20 um, Cu < 45 um)",
+   "route": "keep",
+   "route_now": "not decided",
+   "per_twin": {
+    "Al": {
+     "g": 2.26,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 195.84,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 4.52,
+     "Cu": 460.45
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 4.76,
+     "Cu": 463.79
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 5.24,
+     "Cu": 286.34
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.95,
+     "Cu": 16.17
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.91,
+     "Cu": 25.97
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "heel",
+   "stage": "atomizer",
+   "name": "Skull and heel left in the crucible",
+   "route": "charge",
+   "route_now": "recycler",
+   "per_twin": {
+    "Al": {
+     "g": 7.51,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 25.95,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 15.0,
+     "Cu": 61.01
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 15.83,
+     "Cu": 61.45
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 17.41,
+     "Cu": 37.94
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 3.16,
+     "Cu": 2.14
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 3.02,
+     "Cu": 3.44
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "oversize",
+   "stage": "atomizer",
+   "name": "Oversize and splats (> 250 um, flakes, bowl metal)",
+   "route": "charge",
+   "route_now": "recycler",
+   "per_twin": {
+    "Al": {
+     "g": 4.37,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 55.66,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 8.73,
+     "Cu": 130.87
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 9.21,
+     "Cu": 131.81
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 10.13,
+     "Cu": 81.38
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 1.84,
+     "Cu": 4.6
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 1.76,
+     "Cu": 7.38
+    }
+   },
+   "year": {
+    "one_a_day": 18.6,
+    "ten_a_day": 170.8
+   }
+  },
+  {
+   "key": "drip",
+   "stage": "atomizer",
+   "name": "A failed run's metal (skull and blob)",
+   "route": "charge",
+   "route_now": "recycler",
+   "per_twin": {
+    "Al": {
+     "g": 158.12,
+     "per": "failed_run"
+    },
+    "Cu": {
+     "g": 1239.75,
+     "per": "failed_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 27.47,
+     "Cu": 253.47
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 28.98,
+     "Cu": 255.3
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 31.88,
+     "Cu": 157.62
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 5.79,
+     "Cu": 8.9
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 5.53,
+     "Cu": 14.29
+    }
+   },
+   "year": {
+    "one_a_day": 18.0,
+    "ten_a_day": 165.3
+   }
+  },
+  {
+   "key": "filter",
+   "stage": "atomizer",
+   "name": "Filter fines and what is vacuumed",
+   "route": "ehs",
+   "route_now": "ehs",
+   "per_twin": {
+    "Al": {
+     "g": 0.67,
+     "per": "good_run"
+    },
+    "Cu": {
+     "g": 8.56,
+     "per": "good_run"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 1.34,
+     "Cu": 20.13
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 1.41,
+     "Cu": 20.27
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 1.55,
+     "Cu": 12.52
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.28,
+     "Cu": 0.71
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.27,
+     "Cu": 1.14
+    }
+   },
+   "year": {
+    "one_a_day": 4.7,
+    "ten_a_day": 42.9
+   }
+  },
+  {
+   "key": "unfused",
+   "stage": "printer",
+   "name": "Unfused powder from screening builds",
+   "route": "printer",
+   "route_now": "EHS (waste.py); reused in the twin",
+   "per_twin": {
+    "Al": {
+     "g": 18.0,
+     "per": "screen_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 3.9
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 3.84
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 18.87
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.53
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 2.34
+    }
+   },
+   "year": {
+    "one_a_day": 9.4,
+    "ten_a_day": 113.9
+   }
+  },
+  {
+   "key": "unfused_e8",
+   "stage": "printer",
+   "name": "Unfused powder from E8 plates",
+   "route": "printer",
+   "route_now": "kept (waste.py); reused in the twin",
+   "per_twin": {
+    "Al": {
+     "g": 370.0,
+     "per": "e8_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 0.0
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 0.0
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 0.0
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.0
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.0
+    }
+   },
+   "year": {
+    "one_a_day": 11.4,
+    "ten_a_day": 142.9
+   }
+  },
+  {
+   "key": "sieve_over",
+   "stage": "printer",
+   "name": "Sieve oversize: spatter, agglomerates, sintered bits",
+   "route": "ehs",
+   "route_now": "ehs",
+   "per_twin": {
+    "Al": {
+     "g": 1.08,
+     "per": "screen_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 0.23
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 0.23
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 1.13
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.03
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.14
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "condensate",
+   "stage": "printer",
+   "name": "Condensate and filter fines from the printer",
+   "route": "ehs",
+   "route_now": "ehs",
+   "per_twin": {
+    "Al": {
+     "g": 0.5,
+     "per": "screen_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 0.11
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 0.11
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 0.52
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.01
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.07
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "supports_failed",
+   "stage": "printer",
+   "name": "Supports, failed builds' parts",
+   "route": "recycler",
+   "route_now": "recycler",
+   "per_twin": {
+    "Al": {
+     "g": 4.0,
+     "per": "screen_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 0.87
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 0.85
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 4.19
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.12
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 0.52
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "plates",
+   "stage": "printer",
+   "name": "Build plates",
+   "route": "recycler",
+   "route_now": "recycler",
+   "per_twin": {
+    "Al": {
+     "g": 33.33,
+     "per": "screen_build"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Al": 7.21
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Al": 7.12
+    },
+    "r6_vertical_fast_reorder": {
+     "Al": 34.94
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Al": 0.99
+    },
+    "r6_conventional_fast_reorder": {
+     "Al": 4.34
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "overspray",
+   "stage": "printer",
+   "name": "DED overspray (Cu)",
+   "route": "printer",
+   "route_now": "reused in the twin",
+   "per_twin": {
+    "Cu": {
+     "g": 117.0,
+     "per": "ded_small"
+    }
+   },
+   "twin_campaign": {
+    "r6_vertical_bofn3_reorder": {
+     "Cu": 0.46
+    },
+    "r6_vertical_pkgfn3_reorder": {
+     "Cu": 0.41
+    },
+    "r6_vertical_fast_reorder": {
+     "Cu": 57.86
+    },
+    "r6_conventional_bofn3_reorder": {
+     "Cu": 0.02
+    },
+    "r6_conventional_fast_reorder": {
+     "Cu": 2.09
+    }
+   },
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "edm_wire",
+   "stage": "post",
+   "name": "EDM wire (brass)",
+   "route": "recycler",
+   "route_now": "recycler",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": 51.1,
+    "ten_a_day": 622.1
+   }
+  },
+  {
+   "key": "specimens",
+   "stage": "post",
+   "name": "Tested specimens, sections, offcuts",
+   "route": "recycler",
+   "route_now": "recycler",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": 12.4,
+    "ten_a_day": 150.2
+   }
+  },
+  {
+   "key": "crucibles",
+   "stage": "consumables",
+   "name": "Graphite crucibles with their BN coat",
+   "route": "trash",
+   "route_now": "trash",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": 33.4,
+    "ten_a_day": 306.1
+   }
+  },
+  {
+   "key": "argon",
+   "stage": "consumables",
+   "name": "Argon",
+   "route": "vendor",
+   "route_now": "vendor",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "meshes",
+   "stage": "consumables",
+   "name": "Sieve meshes",
+   "route": "trash",
+   "route_now": "trash",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": null,
+    "ten_a_day": null
+   }
+  },
+  {
+   "key": "pump_oil",
+   "stage": "consumables",
+   "name": "Vacuum pump oil",
+   "route": "recycler",
+   "route_now": "recycler",
+   "per_twin": {},
+   "twin_campaign": {},
+   "year": {
+    "one_a_day": 5.2,
+    "ten_a_day": 15.7
+   }
+  }
+ ],
+ "inloop": {
+  "Al": {
+   "solid": {
+    "rho": 0.0659,
+    "production": 0.1348,
+    "arms": {
+     "r6_conventional_bofn3_lean": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 360.625,
+      "compositions": 180.3125,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_bofn3_reorder": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 457.875,
+      "compositions": 228.9375,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_fast_lean": {
+      "share": 0.0994,
+      "of_production": 0.737,
+      "runs": 364.25,
+      "compositions": 121.375,
+      "runs_with_earlier": 0.6667
+     },
+     "r6_conventional_fast_reorder": {
+      "share": 0.0991,
+      "of_production": 0.735,
+      "runs": 436.875,
+      "compositions": 146.5,
+      "runs_with_earlier": 0.6649
+     },
+     "r6_conventional_pkgfn3_lean": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 359.375,
+      "compositions": 179.6875,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_pkgfn3_reorder": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 472.75,
+      "compositions": 236.375,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_bofn3_lean": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 1915.125,
+      "compositions": 957.5,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_bofn3_reorder": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 2171.625,
+      "compositions": 1085.75,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_fast_lean": {
+      "share": 0.0999,
+      "of_production": 0.741,
+      "runs": 2793.375,
+      "compositions": 919.75,
+      "runs_with_earlier": 0.6704
+     },
+     "r6_vertical_fast_reorder": {
+      "share": 0.0995,
+      "of_production": 0.738,
+      "runs": 2520.5,
+      "compositions": 840.0625,
+      "runs_with_earlier": 0.6667
+     },
+     "r6_vertical_pkgfn3_lean": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 2054.75,
+      "compositions": 1027.3125,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_pkgfn3_reorder": {
+      "share": 0.0817,
+      "of_production": 0.606,
+      "runs": 2291.375,
+      "compositions": 1145.625,
+      "runs_with_earlier": 0.5
+     }
+    }
+   },
+   "coarse": {
+    "rho": 0.4069,
+    "production": 0.4471,
+    "arms": {
+     "r6_conventional_bofn3_lean": {
+      "share": 0.2285,
+      "of_production": 0.511,
+      "runs": 360.625,
+      "compositions": 180.3125,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_bofn3_reorder": {
+      "share": 0.2285,
+      "of_production": 0.511,
+      "runs": 457.875,
+      "compositions": 228.9375,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_fast_lean": {
+      "share": 0.3009,
+      "of_production": 0.673,
+      "runs": 364.25,
+      "compositions": 121.375,
+      "runs_with_earlier": 0.6667
+     },
+     "r6_conventional_fast_reorder": {
+      "share": 0.3001,
+      "of_production": 0.671,
+      "runs": 436.875,
+      "compositions": 146.5,
+      "runs_with_earlier": 0.6649
+     },
+     "r6_conventional_pkgfn3_lean": {
+      "share": 0.2285,
+      "of_production": 0.511,
+      "runs": 359.375,
+      "compositions": 179.6875,
+      "runs_with_earlier": 0.5
+     },
+     "r6_conventional_pkgfn3_reorder": {
+      "share": 0.2285,
+      "of_production": 0.511,
+      "runs": 472.75,
+      "compositions": 236.375,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_bofn3_lean": {
+      "share": 0.2286,
+      "of_production": 0.511,
+      "runs": 1915.125,
+      "compositions": 957.5,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_bofn3_reorder": {
+      "share": 0.2286,
+      "of_production": 0.511,
+      "runs": 2171.625,
+      "compositions": 1085.75,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_fast_lean": {
+      "share": 0.3035,
+      "of_production": 0.679,
+      "runs": 2793.375,
+      "compositions": 919.75,
+      "runs_with_earlier": 0.6704
+     },
+     "r6_vertical_fast_reorder": {
+      "share": 0.3016,
+      "of_production": 0.675,
+      "runs": 2520.5,
+      "compositions": 840.0625,
+      "runs_with_earlier": 0.6667
+     },
+     "r6_vertical_pkgfn3_lean": {
+      "share": 0.2286,
+      "of_production": 0.511,
+      "runs": 2054.75,
+      "compositions": 1027.3125,
+      "runs_with_earlier": 0.5
+     },
+     "r6_vertical_pkgfn3_reorder": {
+      "share": 0.2286,
+      "of_production": 0.511,
+      "runs": 2291.375,
+      "compositions": 1145.625,
+      "runs_with_earlier": 0.5
+     }
+    }
+   }
+  },
+  "Cu": {
+   "solid": {
+    "rho": 0.0592,
+    "production": 0.1287,
+    "arms": {
+     "r6_conventional_bofn3_lean": {
+      "share": 0.1104,
+      "of_production": 0.858,
+      "runs": 84.1875,
+      "compositions": 15.375,
+      "runs_with_earlier": 0.8169
+     },
+     "r6_conventional_bofn3_reorder": {
+      "share": 0.1104,
+      "of_production": 0.858,
+      "runs": 89.75,
+      "compositions": 16.375,
+      "runs_with_earlier": 0.8169
+     },
+     "r6_conventional_fast_lean": {
+      "share": 0.1022,
+      "of_production": 0.794,
+      "runs": 149.6875,
+      "compositions": 41.5,
+      "runs_with_earlier": 0.7225
+     },
+     "r6_conventional_fast_reorder": {
+      "share": 0.103,
+      "of_production": 0.8,
+      "runs": 144.125,
+      "compositions": 38.6875,
+      "runs_with_earlier": 0.7315
+     },
+     "r6_conventional_pkgfn3_lean": {
+      "share": 0.1103,
+      "of_production": 0.857,
+      "runs": 81.625,
+      "compositions": 15.0,
+      "runs_with_earlier": 0.8159
+     },
+     "r6_conventional_pkgfn3_reorder": {
+      "share": 0.1105,
+      "of_production": 0.859,
+      "runs": 86.3125,
+      "compositions": 15.6875,
+      "runs_with_earlier": 0.8173
+     },
+     "r6_vertical_bofn3_lean": {
+      "share": 0.0982,
+      "of_production": 0.763,
+      "runs": 2161.0,
+      "compositions": 692.125,
+      "runs_with_earlier": 0.6798
+     },
+     "r6_vertical_bofn3_reorder": {
+      "share": 0.0981,
+      "of_production": 0.762,
+      "runs": 2555.625,
+      "compositions": 820.75,
+      "runs_with_earlier": 0.6796
+     },
+     "r6_vertical_fast_lean": {
+      "share": 0.0985,
+      "of_production": 0.765,
+      "runs": 1350.875,
+      "compositions": 428.875,
+      "runs_with_earlier": 0.6826
+     },
+     "r6_vertical_fast_reorder": {
+      "share": 0.0987,
+      "of_production": 0.767,
+      "runs": 1589.25,
+      "compositions": 499.9375,
+      "runs_with_earlier": 0.6854
+     },
+     "r6_vertical_pkgfn3_lean": {
+      "share": 0.098,
+      "of_production": 0.761,
+      "runs": 2015.25,
+      "compositions": 649.9375,
+      "runs_with_earlier": 0.6774
+     },
+     "r6_vertical_pkgfn3_reorder": {
+      "share": 0.0985,
+      "of_production": 0.765,
+      "runs": 2574.125,
+      "compositions": 817.0,
+      "runs_with_earlier": 0.683
+     }
+    }
+   },
+   "coarse": {
+    "rho": 0.1055,
+    "production": 0.1711,
+    "arms": {
+     "r6_conventional_bofn3_lean": {
+      "share": 0.1446,
+      "of_production": 0.845,
+      "runs": 84.1875,
+      "compositions": 15.375,
+      "runs_with_earlier": 0.8169
+     },
+     "r6_conventional_bofn3_reorder": {
+      "share": 0.1446,
+      "of_production": 0.845,
+      "runs": 89.75,
+      "compositions": 16.375,
+      "runs_with_earlier": 0.8169
+     },
+     "r6_conventional_fast_lean": {
+      "share": 0.1319,
+      "of_production": 0.771,
+      "runs": 149.6875,
+      "compositions": 41.5,
+      "runs_with_earlier": 0.7225
+     },
+     "r6_conventional_fast_reorder": {
+      "share": 0.1331,
+      "of_production": 0.778,
+      "runs": 144.125,
+      "compositions": 38.6875,
+      "runs_with_earlier": 0.7315
+     },
+     "r6_conventional_pkgfn3_lean": {
+      "share": 0.1444,
+      "of_production": 0.844,
+      "runs": 81.625,
+      "compositions": 15.0,
+      "runs_with_earlier": 0.8159
+     },
+     "r6_conventional_pkgfn3_reorder": {
+      "share": 0.1447,
+      "of_production": 0.846,
+      "runs": 86.3125,
+      "compositions": 15.6875,
+      "runs_with_earlier": 0.8173
+     },
+     "r6_vertical_bofn3_lean": {
+      "share": 0.1259,
+      "of_production": 0.736,
+      "runs": 2161.0,
+      "compositions": 692.125,
+      "runs_with_earlier": 0.6798
+     },
+     "r6_vertical_bofn3_reorder": {
+      "share": 0.1258,
+      "of_production": 0.735,
+      "runs": 2555.625,
+      "compositions": 820.75,
+      "runs_with_earlier": 0.6796
+     },
+     "r6_vertical_fast_lean": {
+      "share": 0.1263,
+      "of_production": 0.738,
+      "runs": 1350.875,
+      "compositions": 428.875,
+      "runs_with_earlier": 0.6826
+     },
+     "r6_vertical_fast_reorder": {
+      "share": 0.1267,
+      "of_production": 0.74,
+      "runs": 1589.25,
+      "compositions": 499.9375,
+      "runs_with_earlier": 0.6854
+     },
+     "r6_vertical_pkgfn3_lean": {
+      "share": 0.1256,
+      "of_production": 0.734,
+      "runs": 2015.25,
+      "compositions": 649.9375,
+      "runs_with_earlier": 0.6774
+     },
+     "r6_vertical_pkgfn3_reorder": {
+      "share": 0.1263,
+      "of_production": 0.738,
+      "runs": 2574.125,
+      "compositions": 817.0,
+      "runs_with_earlier": 0.683
+     }
+    }
+   }
+  },
+  "schedules": {
+   "one_a_day": {
+    "runs": 667,
+    "compositions": 360,
+    "share_with_earlier": 0.46
+   },
+   "ten_a_day": {
+    "runs": 6121.1,
+    "compositions": 4380.0,
+    "share_with_earlier": 0.284
+   }
+  }
+ },
+ "money": {
+  "one_a_day": {
+   "revert_kg": 17.5,
+   "revert_usd": [
+    716,
+    4330
+   ],
+   "lpbf_reuse_kg": 2.1,
+   "chips_al_kg": 59.1,
+   "chips_cu_kg": 195.6,
+   "chips_al_as_scrap_usd": [
+    17,
+    42
+   ],
+   "chips_al_as_base_usd": [
+    2364,
+    23995
+   ],
+   "chips_cu_as_scrap_usd": [
+    1828,
+    2044
+   ],
+   "chips_cu_as_base_usd": [
+    8214,
+    17600
+   ],
+   "last_runs_scrap_kg": 19.2,
+   "brass_kg": 51.1,
+   "brass_usd": [
+    314,
+    390
+   ]
+  },
+  "ten_a_day": {
+   "revert_kg": 126.8,
+   "revert_usd": [
+    5200,
+    31451
+   ],
+   "lpbf_reuse_kg": 26.0,
+   "chips_al_kg": 542.3,
+   "chips_cu_kg": 1794.7,
+   "chips_al_as_scrap_usd": [
+    157,
+    385
+   ],
+   "chips_al_as_base_usd": [
+    21693,
+    220186
+   ],
+   "chips_cu_as_scrap_usd": [
+    16780,
+    18755
+   ],
+   "chips_cu_as_base_usd": [
+    75377,
+    161522
+   ],
+   "last_runs_scrap_kg": 209.2,
+   "brass_kg": 622.1,
+   "brass_usd": [
+    3826,
+    4747
+   ]
+  },
+  "prices": {
+   "al_base": {
+    "usd_per_kg": [
+     40.0,
+     406.0
+    ],
+    "source": "the twin's Al rod $40/kg (PR #427 supply.py) to 4N rod $406/kg (machining.json)"
+   },
+   "cu_base": {
+    "usd_per_kg": [
+     42.0,
+     90.0
+    ],
+    "source": "C10100 bar about $42/kg (machining.md) to the twin's $90/kg (supply.py)"
+   },
+   "al_scrap_turnings": {
+    "usd_per_kg": [
+     0.29,
+     0.71
+    ],
+    "source": "MeltValue, 7 Dec 2026: Al turnings $0.13-0.32/lb"
+   },
+   "al_scrap_clean": {
+    "usd_per_kg": [
+     1.81,
+     2.36
+    ],
+    "source": "MeltValue: clean Al extrusion $0.82-1.07/lb"
+   },
+   "cu_scrap_no1": {
+    "usd_per_kg": [
+     9.35,
+     10.45
+    ],
+    "source": "MeltValue: No. 1 copper $4.24-4.74/lb"
+   },
+   "brass_scrap": {
+    "usd_per_kg": [
+     6.15,
+     7.63
+    ],
+    "source": "MeltValue: yellow brass $2.79-3.46/lb"
+   }
+  },
+  "checks": {
+   "icp": "in-house ICP-MS (booked 0.1 h a lot in the twin's QC); outside: $43.75-50 a sample plus $26 digestion (University of Montana, external)",
+   "onh": "O+N $100, chemistry $85 + $45 to melt chips or powder (Test Metals, 2026); H subcontracted",
+   "per_lot_usd": [
+    100,
+    200
+   ]
+  },
+  "time": {
+   "clean_h_per_run": 0.1,
+   "icp_h_per_lot": 0.1,
+   "sieve_h_per_run_coarse": 0.75,
+   "note": "twin/revert.py's parameters (ours); a person's time, not the atomizer's"
+  }
+ },
+ "floor": [
+  {
+   "what": "A revert jar per composition with an open lot (skull, splats, oversize, drips)",
+   "where": "the jar store (trays N and O), beside the composition's powder lot; the arm moves it like any jar",
+   "cost": "none: the lab's own jars (a 250 mL jar holds a failed Cu charge, about 140 cm3)",
+   "why": "a bin at the atomizer would gather many compositions' metal in one place; the jar store already tracks each jar"
+  },
+  {
+   "what": "Cleaning the revert: dross and BN off the skull, splats lifted",
+   "where": "the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush)",
+   "cost": "about $100 of hand tools (ours)",
+   "why": "no powered grinder: it would make fine Al dust"
+  },
+  {
+   "what": "Unfused LPBF powder back into its lot",
+   "where": "the sieve cell, as now (63 um for Al), then the arm tumbles the lot's jar",
+   "cost": "none",
+   "why": "the twin already reuses it; this only stops discarding the screening leftovers"
+  },
+  {
+   "what": "Scrap by family: each composition's last revert, specimens, failed parts, plates",
+   "where": "a jar per family in the jar store until about a kilogram, then a lidded box per family at the dock",
+   "cost": "about $50 (ours)",
+   "why": "sold by family through BYU Physical Facilities (notes/waste.md)"
+  },
+  {
+   "what": "Chips back to the supplier",
+   "where": "the machining cell's two lidded chip bins (one per metal, already drawn)",
+   "cost": "none; the quote asks for take-back (machining.md item 5)",
+   "why": "about 7 L of chips a day at ten a day: a bin fills in about three weeks"
+  },
+  {
+   "what": "Optional pilot: chip pucks as base metal",
+   "where": "a 20 t shop press with a 20 mm die (Palimaka 2020: 500 MPa is 157 kN), on the machining cell's open floor; not placed until the pilot is agreed",
+   "cost": "about $1,000-3,000 (ours)",
+   "why": "4N-5N Al chips are worth $141-406/kg as base metal and $0.3-0.7 as turnings"
+  },
+  {
+   "what": "Not recommended: a chip briquetter",
+   "where": "none",
+   "cost": "$18,600-25,000 (marketplace units)",
+   "why": "the smallest are rated 20-100 kg/h; the lab makes 1.5 kg of Al and 4.9 kg of Cu chips a day at ten a day"
+  }
+ ],
+ "sources": {
+  "twin_yield": "PR #427 at 8abda27, twin/instruments/atomize_yield.py: a good run's rest (charge x (1 - usable)) is the heel (2.5 cm3 of melt in the 225 cm3 crucible, plus a dross skin of 1.0 % of the charge for Al and 0.5 % for Cu, at most 0.6 of the rest), then 30 % oversize, 35 % splat, 10 % filter fines and 25 % unaccounted; a failed run leaves its charge as a skull (70 %) and a blob (30 %)",
+  "twin_builds": "PR #427 at 8abda27, twin/campaign.py: a 55 mm screening kit spreads about 30 g and fuses 12 g; a 170 mm E8 plate 440 g and 70 g; DED: preplaced 20 g, a small blown-powder deposit 450 g, a large one 1,000 g in the vertical lab (2,000 g at Mines)",
+  "twin_reuse": "PR #427 at 8abda27, twin/instruments/reuse.py: unfused LPBF powder comes back sieved at 85-95 %; a 45 um AlSi10Mg powder gains about 50 ppm O a build, half again over ten builds and double over about twenty; DED overspray: 65 % swept back, sieved to the cut",
+  "twin_lots": "out/recycling/twin_lots.json: PR #427's committed event logs (out/twin6/events, round 6, 730 days, 16 seeds an arm): runs, lots and compositions per campaign",
+  "waste": "waste.py (out/waste_model.json): the finale's year (667 runs, 360 alloys atomized) and PR #332's R11 (6,121 runs, 4,380 atomized); amounts per unit of work, most assumed",
+  "machining": "machining.py (out/machining.json): a cup and plug from 94 mm of 20 mm bar: 79.5 g Al or 263 g Cu for 35.2 or 116.8 g of parts, 44 % yield; 4 pairs a run; half the runs Al (assumed)",
+  "rePowder": "[V] AMAZEMET rePowder (amazemet.com/repowder): 'failed printouts, unused powder, scrap or waste powder from other processes' turned back into powder, 'up to 80 %' usable, from 'any feedstock form, even in small quantities'",
+  "zrodowski2021": "[PR] Zrodowski et al., Materials 14:2541 (2021), doi:10.3390/ma14102541: ultrasonic atomization of scrap-like feedstock (a 304 bolt, jewelry); Zn in a gold alloy 2.42 -> 0.90 wt %, Mn evaporated; Fe carried over between alloys; composition 'sensitive to thorough cleaning of the chamber'",
+  "muller2023": "[Conf] Muller et al., IOP Conf. Ser. MSE 1296:012036 (2023), doi:10.1088/1757-899X/1296/1/012036: uncleaned CuAl10Ni5Fe5 grinding chips in a rePowder (graphite crucible, 1,300 C, 40 kHz): 77 % powder, the rest slag; O 0.0727 % in the chips, 0.0125 % in the powder",
+  "ciftcli2025": "[Conf] Ciftcli ... Zrodowski, J. Jpn. Soc. Powder Powder Metall. 72 Suppl. S729 (2025), doi:10.2497/jjspm.15E-SIS13-03: Ti chips plasma-melted then atomized at 40 kHz, about 220 ppm O picked up, under 600 ppm in all",
+  "samuel2024": "[PR] Samuel, Mullis, Borman, Chem. Eng. Sci. 295:120205 (2024), doi:10.1016/j.ces.2024.120205: gas atomization's 38-75 um yield is about 35 %, 'the remainder ... generally being remelted in a subsequent batch'",
+  "kazi2025": "[PR, abstract] Kazi et al., Metall. Res. Technol. 122:606 (2025), doi:10.1051/metal/2025082: SSAB remelts its coarse fraction; over 40+ batches with 0-30 % recycled powder Si was lost and N rose, O and C stable",
+  "gaspar2022": "[PR] Gaspar et al., Arch. Foundry Eng. 22(1):69 (2022), doi:10.24425/afe.2022.140219: die-cast returns 20-75 % of the poured mass; more returns changed the chemistry, lowered properties and raised porosity; 70:30 primary to returns recommended",
+  "puga2009": "[PR] Puga et al., J. Mater. Process. Technol. 209:5195 (2009), doi:10.1016/j.jmatprotec.2009.03.007: loose Al swarf 0.25 kg/dm3; under 60 % recovered in a static crucible (the melt 'cannot break the aluminium oxide envelope'), about 85 % with induction stirring, about 90 % optimized",
+  "palimaka2020": "[PR] Palimaka, Arch. Foundry Eng. 20(4):91 (2020), doi:10.24425/afe.2020.133353: Al chips compacted at 170-720 MPa (to 1.63 g/cm3): 57 % recovered at 170 MPa, 88 % at 500 MPa; at the lowest pressure the metal did not coalesce",
+  "en13920": "[Std] EN 13920 via Capuzzi & Timelli, Metals 8:249 (2018), doi:10.3390/met8040249: single-alloy turnings at least 90 % metal yield (average 95.3 %), mixed turnings 84 %",
+  "becker2021": "[PR] Becker & Friedrich, ERZMETALL 74(4):222 (2021): off-spec Scalmalloy powder remelted in salt, over 85 % metal yield, Mg 4.6 -> 0.25-0.95 wt %",
+  "smalcerz2021": "[PR] Smalcerz et al., Materials 14:6641 (2021), doi:10.3390/ma14216641: Al-6.3Zn in a vacuum induction furnace lost about 18 % of its Zn at 1,000 Pa and about 80 % at 10 Pa",
+  "raza2021": "[PR] Raza et al., Mater. Des. 198:109358 (2021): the oxide on reused AlSi10Mg grew from 4 to 38 nm over 30 months, spatter's to 125 nm",
+  "maurer2024": "[PR] Maurer, Jacob, Bahre, Powders 3:154 (2024), doi:10.3390/powders3020010: argon-shielded 75 um sieving of AlSi10Mg condensate: 57 % passed (95 % for virgin powder); parts 99.7 % dense",
+  "bohm2020": "[PR] Bohm, Werz, Weihe, Metals 10:1222 (2020), doi:10.3390/met10091222: powder and plate are generally the same alloy; AlSi10Mg on Al99.8 is diluted over the first 500-1,500 um",
+  "materialise2024": "[V] Materialise blog (27 Feb 2024): a build plate about $1,000; resurfacing $150-300 a time; 'most companies have to replace plates after resurfacing them 30 times'",
+  "kintek": "[V] crucible makers' FAQs (KINTEK): one crucible per metal, never switched between Al and Cu; 20-60 heats for clay-graphite",
+  "nfpa484": "[Std, draft] NFPA 484 (now NFPA 660, 2025, chapter 22), its AM chapter in the 2022 first draft: sieves bonded and grounded, containers bonded before transfer, no compressed air, Class II Group E vacuums, natural-fiber brushes; confirm the printer and dust collector hold no other alloy's residue ('iron oxide with Al is a thermite risk')",
+  "cfr279": "[Std] 40 CFR 279: used oil, containers labeled 'Used Oil', in good condition (279.22)",
+  "epa14888": "[Gov] EPA RO 14888: 'non-agglomerated ... powders would not meet the definition of scrap metal'",
+  "testmetals2026": "[V] Test Metals (Aurora, CO), schedule from 1 Jan 2026: spark-OES or XRF chemistry $85 an Al or Cu alloy, +$45 to melt down chips or powder; O $70, N $70, O+N $100 (ASTM E1019/E1447); H subcontracted",
+  "umontana2025": "[V] University of Montana, from 1 Oct 2025: ICP-MS $43.75-50 a sample (external), nitric microwave digestion $26",
+  "meltvalue2026": "[T] MeltValue, US yard ranges on 7 Dec 2026 ($/lb): No. 1 copper 4.24-4.74, yellow brass 2.79-3.46, clean Al extrusion 0.82-1.07, Al turnings 0.13-0.32",
+  "usgs2026": "[Gov] USGS Mineral Commodity Summaries 2026, 2025 averages: Al ingot 180 c/lb, Cu cathode 490 c/lb",
+  "briquetter": "[V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list prices; marketplace hydraulic units $18,600-25,000"
+ },
+ "flows": [
+  {
+   "src": "bar",
+   "dst": "mach",
+   "what": "bar",
+   "kg_year_one_a_day": 457.5,
+   "kg_year_ten_a_day": 4197.8,
+   "kind": "product"
+  },
+  {
+   "src": "mach",
+   "dst": "out",
+   "what": "chips",
+   "kg_year_one_a_day": 254.7,
+   "kg_year_ten_a_day": 2337.0,
+   "kind": "out"
+  },
+  {
+   "src": "mach",
+   "dst": "charge",
+   "what": "cups and plugs",
+   "kg_year_one_a_day": 202.8,
+   "kg_year_ten_a_day": 1860.8,
+   "kind": "product"
+  },
+  {
+   "src": "charge",
+   "dst": "atom",
+   "what": "charges",
+   "kg_year_one_a_day": 200.1,
+   "kg_year_ten_a_day": 2317.5,
+   "kind": "product"
+  },
+  {
+   "src": "atom",
+   "dst": "charge",
+   "what": "revert: splats, skulls, drips",
+   "kg_year_one_a_day": 17.5,
+   "kg_year_ten_a_day": 126.8,
+   "kind": "reuse"
+  },
+  {
+   "src": "atom",
+   "dst": "sieve",
+   "what": "powder",
+   "kg_year_one_a_day": 163.9,
+   "kg_year_ten_a_day": 1898.0,
+   "kind": "product"
+  },
+  {
+   "src": "atom",
+   "dst": "out",
+   "what": "each alloy's last revert",
+   "kg_year_one_a_day": 19.2,
+   "kg_year_ten_a_day": 209.2,
+   "kind": "out"
+  },
+  {
+   "src": "atom",
+   "dst": "ehs",
+   "what": "vacuumed fines",
+   "kg_year_one_a_day": 4.7,
+   "kg_year_ten_a_day": 42.9,
+   "kind": "ehs"
+  },
+  {
+   "src": "sieve",
+   "dst": "kept",
+   "what": "coarse cut",
+   "kg_year_one_a_day": 135.4,
+   "kg_year_ten_a_day": 1569.8,
+   "kind": "kept"
+  },
+  {
+   "src": "sieve",
+   "dst": "printer",
+   "what": "the cut, printed",
+   "kg_year_one_a_day": 24.0,
+   "kg_year_ten_a_day": 296.8,
+   "kind": "product"
+  },
+  {
+   "src": "printer",
+   "dst": "printer",
+   "what": "into the next build",
+   "kg_year_one_a_day": 2.1,
+   "kg_year_ten_a_day": 26.0,
+   "kind": "reuse"
+  },
+  {
+   "src": "printer",
+   "dst": "ehs",
+   "what": "leftovers of last builds",
+   "kg_year_one_a_day": 7.2,
+   "kg_year_ten_a_day": 87.9,
+   "kind": "ehs"
+  },
+  {
+   "src": "printer",
+   "dst": "kept",
+   "what": "full plates' leftovers",
+   "kg_year_one_a_day": 11.4,
+   "kg_year_ten_a_day": 142.9,
+   "kind": "kept"
+  },
+  {
+   "src": "printer",
+   "dst": "test",
+   "what": "parts and plates",
+   "kg_year_one_a_day": 12.4,
+   "kg_year_ten_a_day": 150.2,
+   "kind": "product"
+  },
+  {
+   "src": "test",
+   "dst": "out",
+   "what": "specimens, sections",
+   "kg_year_one_a_day": 12.4,
+   "kg_year_ten_a_day": 150.2,
+   "kind": "out"
+  },
+  {
+   "src": "wire",
+   "dst": "out",
+   "what": "brass EDM wire",
+   "kg_year_one_a_day": 51.1,
+   "kg_year_ten_a_day": 622.1,
+   "kind": "out"
+  }
+ ]
+}

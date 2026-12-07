@@ -1,0 +1,887 @@
+{
+ "what": "Lot statistics from PR #427's event logs (out/twin6/events at 8abda27): per arm (round, lab, policy, stock) and campaign, the mean over seeds of atomizer runs, lots, compositions, prints; the share of runs with an earlier run of the same composition (the runs in-loop revert can feed), in all and within the lot; runs per lot and per composition, summed over seeds.",
+ "source": "recycling_twin.py lots (issue 542) over out/twin6/events",
+ "arms": {
+  "r6_conventional_bofn3_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 360.625,
+    "lots": 180.3125,
+    "compositions": 180.3125,
+    "prints": 15.125,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.5
+    ],
+    "runs_per_lot": {
+     "2": 2885
+    },
+    "runs_per_composition": {
+     "2": 2885
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 84.1875,
+    "lots": 16.125,
+    "compositions": 15.375,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.8169,
+    "share_with_earlier_in_lot": 0.8083,
+    "share_range": [
+     0.81,
+     0.828
+    ],
+    "runs_per_lot": {
+     "1": 9,
+     "2": 3,
+     "3": 48,
+     "6": 198
+    },
+    "runs_per_composition": {
+     "3": 44,
+     "4": 2,
+     "5": 2,
+     "6": 191,
+     "7": 6,
+     "9": 1
+    },
+    "ded": {
+     "blend_ded": 28.6,
+     "blown_small": 0.8
+    }
+   }
+  },
+  "r6_conventional_bofn3_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 457.875,
+    "lots": 228.9375,
+    "compositions": 228.9375,
+    "prints": 29.6875,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.5
+    ],
+    "runs_per_lot": {
+     "2": 3663
+    },
+    "runs_per_composition": {
+     "2": 3663
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 89.75,
+    "lots": 16.8125,
+    "compositions": 16.375,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.8169,
+    "share_with_earlier_in_lot": 0.8125,
+    "share_range": [
+     0.812,
+     0.823
+    ],
+    "runs_per_lot": {
+     "1": 6,
+     "2": 1,
+     "3": 48,
+     "6": 214
+    },
+    "runs_per_composition": {
+     "3": 48,
+     "6": 208,
+     "7": 4,
+     "8": 2
+    },
+    "ded": {
+     "blend_ded": 22.7,
+     "blown_small": 0.2
+    }
+   }
+  },
+  "r6_conventional_fast_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 364.25,
+    "lots": 182.125,
+    "compositions": 121.375,
+    "prints": 89.625,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6667,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.644,
+     0.702
+    ],
+    "runs_per_lot": {
+     "2": 2914
+    },
+    "runs_per_composition": {
+     "2": 1761,
+     "4": 46,
+     "6": 26,
+     "8": 29,
+     "10": 17,
+     "12": 9,
+     "14": 8,
+     "16": 7,
+     "18": 6,
+     "20": 3,
+     "22": 4,
+     "24": 3,
+     "26": 5,
+     "28": 4,
+     "30": 2,
+     "32": 1,
+     "36": 3,
+     "42": 2,
+     "46": 2,
+     "52": 1,
+     "54": 1,
+     "72": 1,
+     "108": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 149.6875,
+    "lots": 49.4375,
+    "compositions": 41.5,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.7225,
+    "share_with_earlier_in_lot": 0.6696,
+    "share_range": [
+     0.691,
+     0.745
+    ],
+    "runs_per_lot": {
+     "2": 39,
+     "3": 713,
+     "4": 19,
+     "5": 18,
+     "6": 2
+    },
+    "runs_per_composition": {
+     "3": 537,
+     "5": 39,
+     "6": 49,
+     "7": 19,
+     "8": 18,
+     "9": 2
+    },
+    "ded": {
+     "blown_small": 16.8
+    }
+   }
+  },
+  "r6_conventional_fast_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 436.875,
+    "lots": 218.4375,
+    "compositions": 146.5,
+    "prints": 130.0625,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6649,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.645,
+     0.683
+    ],
+    "runs_per_lot": {
+     "2": 3495
+    },
+    "runs_per_composition": {
+     "2": 2132,
+     "4": 59,
+     "6": 29,
+     "8": 31,
+     "10": 13,
+     "12": 8,
+     "14": 6,
+     "16": 15,
+     "18": 7,
+     "20": 8,
+     "22": 5,
+     "24": 6,
+     "26": 4,
+     "28": 6,
+     "32": 1,
+     "34": 1,
+     "36": 2,
+     "38": 1,
+     "40": 1,
+     "42": 1,
+     "44": 2,
+     "50": 1,
+     "52": 1,
+     "54": 1,
+     "56": 1,
+     "62": 1,
+     "86": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 144.125,
+    "lots": 47.375,
+    "compositions": 38.6875,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.7315,
+    "share_with_earlier_in_lot": 0.6712,
+    "share_range": [
+     0.701,
+     0.759
+    ],
+    "runs_per_lot": {
+     "2": 38,
+     "3": 674,
+     "4": 23,
+     "5": 22,
+     "6": 1
+    },
+    "runs_per_composition": {
+     "3": 480,
+     "5": 38,
+     "6": 55,
+     "7": 23,
+     "8": 22,
+     "9": 1
+    },
+    "ded": {
+     "blown_small": 17.9
+    }
+   }
+  },
+  "r6_conventional_pkgfn3_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 359.375,
+    "lots": 179.6875,
+    "compositions": 179.6875,
+    "prints": 19.75,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.5
+    ],
+    "runs_per_lot": {
+     "2": 2875
+    },
+    "runs_per_composition": {
+     "2": 2875
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 81.625,
+    "lots": 15.4375,
+    "compositions": 15.0,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.8159,
+    "share_with_earlier_in_lot": 0.8107,
+    "share_range": [
+     0.81,
+     0.824
+    ],
+    "runs_per_lot": {
+     "1": 5,
+     "2": 1,
+     "3": 49,
+     "6": 192
+    },
+    "runs_per_composition": {
+     "3": 47,
+     "6": 188,
+     "7": 4,
+     "9": 1
+    },
+    "ded": {
+     "blend_ded": 32.1,
+     "blown_small": 1.0
+    }
+   }
+  },
+  "r6_conventional_pkgfn3_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 472.75,
+    "lots": 236.375,
+    "compositions": 236.375,
+    "prints": 29.125,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.5
+    ],
+    "runs_per_lot": {
+     "2": 3782
+    },
+    "runs_per_composition": {
+     "2": 3782
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 86.3125,
+    "lots": 16.5,
+    "compositions": 15.6875,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.8173,
+    "share_with_earlier_in_lot": 0.8084,
+    "share_range": [
+     0.807,
+     0.825
+    ],
+    "runs_per_lot": {
+     "1": 8,
+     "2": 4,
+     "3": 49,
+     "6": 203
+    },
+    "runs_per_composition": {
+     "3": 45,
+     "4": 1,
+     "6": 198,
+     "7": 4,
+     "8": 2,
+     "10": 1
+    },
+    "ded": {
+     "blend_ded": 25.0,
+     "blown_small": 0.3
+    }
+   }
+  },
+  "r6_vertical_bofn3_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 1915.125,
+    "lots": 957.5625,
+    "compositions": 957.5,
+    "prints": 224.75,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.501
+    ],
+    "runs_per_lot": {
+     "2": 15321
+    },
+    "runs_per_composition": {
+     "2": 15319,
+     "4": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2161.0,
+    "lots": 733.25,
+    "compositions": 692.125,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6798,
+    "share_with_earlier_in_lot": 0.6607,
+    "share_range": [
+     0.671,
+     0.701
+    ],
+    "runs_per_lot": {
+     "1": 541,
+     "2": 50,
+     "3": 11015,
+     "6": 59,
+     "8": 67
+    },
+    "runs_per_composition": {
+     "3": 10382,
+     "4": 493,
+     "5": 72,
+     "6": 59,
+     "7": 1,
+     "11": 67
+    },
+    "ded": {
+     "blend_ded": 2525.6,
+     "blown_large": 436.4,
+     "blown_small": 4.4
+    }
+   }
+  },
+  "r6_vertical_bofn3_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2171.625,
+    "lots": 1085.8125,
+    "compositions": 1085.75,
+    "prints": 216.4375,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.501
+    ],
+    "runs_per_lot": {
+     "2": 17373
+    },
+    "runs_per_composition": {
+     "2": 17371,
+     "4": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2555.625,
+    "lots": 864.875,
+    "compositions": 820.75,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6796,
+    "share_with_earlier_in_lot": 0.6614,
+    "share_range": [
+     0.671,
+     0.69
+    ],
+    "runs_per_lot": {
+     "1": 590,
+     "2": 34,
+     "3": 13072,
+     "6": 60,
+     "8": 82
+    },
+    "runs_per_composition": {
+     "3": 12404,
+     "4": 516,
+     "5": 68,
+     "6": 62,
+     "11": 82
+    },
+    "ded": {
+     "blend_ded": 3576.1,
+     "blown_large": 295.6,
+     "blown_small": 3.9
+    }
+   }
+  },
+  "r6_vertical_fast_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2793.375,
+    "lots": 1396.6875,
+    "compositions": 919.75,
+    "prints": 1063.6875,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6704,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.654,
+     0.683
+    ],
+    "runs_per_lot": {
+     "2": 22347
+    },
+    "runs_per_composition": {
+     "2": 14108,
+     "4": 179,
+     "6": 63,
+     "8": 46,
+     "10": 44,
+     "12": 26,
+     "14": 25,
+     "16": 11,
+     "18": 15,
+     "20": 18,
+     "22": 7,
+     "24": 11,
+     "26": 6,
+     "28": 7,
+     "30": 6,
+     "32": 7,
+     "34": 2,
+     "36": 4,
+     "40": 6,
+     "42": 2,
+     "44": 6,
+     "46": 1,
+     "48": 3,
+     "50": 3,
+     "52": 7,
+     "54": 2,
+     "56": 6,
+     "58": 4,
+     "60": 4,
+     "62": 1,
+     "64": 2,
+     "66": 4,
+     "68": 6,
+     "70": 1,
+     "72": 1,
+     "74": 2,
+     "76": 3,
+     "78": 4,
+     "80": 3,
+     "82": 2,
+     "84": 2,
+     "86": 2,
+     "88": 4,
+     "90": 3,
+     "92": 3,
+     "94": 1,
+     "96": 1,
+     "98": 8,
+     "100": 2,
+     "102": 1,
+     "106": 1,
+     "110": 1,
+     "116": 1,
+     "118": 1,
+     "122": 1,
+     "124": 1,
+     "126": 2,
+     "130": 1,
+     "132": 1,
+     "134": 2,
+     "138": 1,
+     "140": 1,
+     "154": 2,
+     "160": 1,
+     "166": 2,
+     "172": 1,
+     "176": 2,
+     "180": 2,
+     "182": 1,
+     "186": 1,
+     "188": 1,
+     "192": 1,
+     "214": 1,
+     "244": 1,
+     "258": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 1350.875,
+    "lots": 453.9375,
+    "compositions": 428.875,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6826,
+    "share_with_earlier_in_lot": 0.664,
+    "share_range": [
+     0.674,
+     0.689
+    ],
+    "runs_per_lot": {
+     "2": 198,
+     "3": 7051,
+     "4": 5,
+     "5": 9
+    },
+    "runs_per_composition": {
+     "3": 6464,
+     "4": 1,
+     "5": 194,
+     "6": 186,
+     "7": 5,
+     "8": 11,
+     "9": 1
+    },
+    "ded": {
+     "blown_large": 279.1,
+     "blown_small": 347.6
+    }
+   }
+  },
+  "r6_vertical_fast_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2520.5,
+    "lots": 1260.25,
+    "compositions": 840.0625,
+    "prints": 1048.0625,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6667,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.657,
+     0.681
+    ],
+    "runs_per_lot": {
+     "2": 20164
+    },
+    "runs_per_composition": {
+     "2": 12805,
+     "4": 240,
+     "6": 72,
+     "8": 42,
+     "10": 37,
+     "12": 23,
+     "14": 16,
+     "16": 13,
+     "18": 12,
+     "20": 12,
+     "22": 15,
+     "24": 9,
+     "26": 6,
+     "28": 2,
+     "30": 12,
+     "32": 5,
+     "34": 6,
+     "36": 10,
+     "38": 7,
+     "40": 4,
+     "42": 5,
+     "44": 6,
+     "46": 4,
+     "48": 3,
+     "50": 6,
+     "52": 4,
+     "54": 2,
+     "56": 5,
+     "60": 3,
+     "62": 2,
+     "64": 5,
+     "66": 1,
+     "68": 3,
+     "74": 2,
+     "78": 2,
+     "80": 3,
+     "82": 1,
+     "86": 1,
+     "90": 3,
+     "96": 1,
+     "98": 1,
+     "100": 1,
+     "102": 1,
+     "106": 1,
+     "110": 2,
+     "118": 1,
+     "120": 2,
+     "124": 1,
+     "126": 2,
+     "132": 1,
+     "142": 1,
+     "150": 1,
+     "152": 1,
+     "162": 1,
+     "164": 1,
+     "168": 1,
+     "172": 1,
+     "174": 1,
+     "188": 1,
+     "190": 1,
+     "202": 1,
+     "204": 1,
+     "222": 1,
+     "312": 1,
+     "326": 1,
+     "330": 1,
+     "350": 1,
+     "418": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 1589.25,
+    "lots": 534.625,
+    "compositions": 499.9375,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6854,
+    "share_with_earlier_in_lot": 0.6636,
+    "share_range": [
+     0.681,
+     0.689
+    ],
+    "runs_per_lot": {
+     "2": 261,
+     "3": 8276,
+     "4": 7,
+     "5": 10
+    },
+    "runs_per_composition": {
+     "2": 1,
+     "3": 7447,
+     "5": 256,
+     "6": 274,
+     "7": 7,
+     "8": 14
+    },
+    "ded": {
+     "blown_large": 403.2,
+     "blown_small": 494.5
+    }
+   }
+  },
+  "r6_vertical_pkgfn3_lean": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2054.75,
+    "lots": 1027.375,
+    "compositions": 1027.3125,
+    "prints": 228.3125,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.501
+    ],
+    "runs_per_lot": {
+     "2": 16438
+    },
+    "runs_per_composition": {
+     "2": 16436,
+     "4": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2015.25,
+    "lots": 683.0,
+    "compositions": 649.9375,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.6774,
+    "share_with_earlier_in_lot": 0.6613,
+    "share_range": [
+     0.67,
+     0.685
+    ],
+    "runs_per_lot": {
+     "1": 458,
+     "2": 26,
+     "3": 10340,
+     "6": 59,
+     "8": 45
+    },
+    "runs_per_composition": {
+     "3": 9845,
+     "4": 393,
+     "5": 55,
+     "6": 60,
+     "7": 1,
+     "11": 45
+    },
+    "ded": {
+     "blend_ded": 2755.9,
+     "blown_large": 408.1,
+     "blown_small": 5.8
+    }
+   }
+  },
+  "r6_vertical_pkgfn3_reorder": {
+   "flaime_al": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2291.375,
+    "lots": 1145.6875,
+    "compositions": 1145.625,
+    "prints": 213.5,
+    "promoted": 0.0,
+    "share_with_earlier": 0.5,
+    "share_with_earlier_in_lot": 0.5,
+    "share_range": [
+     0.5,
+     0.501
+    ],
+    "runs_per_lot": {
+     "2": 18331
+    },
+    "runs_per_composition": {
+     "2": 18329,
+     "4": 1
+    },
+    "ded": {}
+   },
+   "onr_cu": {
+    "seeds": 16,
+    "days": 730,
+    "runs": 2574.125,
+    "lots": 875.1875,
+    "compositions": 817.0,
+    "prints": 0.0,
+    "promoted": 0.0,
+    "share_with_earlier": 0.683,
+    "share_with_earlier_in_lot": 0.6599,
+    "share_range": [
+     0.673,
+     0.694
+    ],
+    "runs_per_lot": {
+     "1": 751,
+     "2": 65,
+     "3": 13015,
+     "6": 58,
+     "8": 114
+    },
+    "runs_per_composition": {
+     "3": 12136,
+     "4": 649,
+     "5": 112,
+     "6": 61,
+     "11": 112,
+     "12": 2
+    },
+    "ded": {
+     "blend_ded": 4432.9,
+     "blown_large": 339.2,
+     "blown_small": 3.5
+    }
+   }
+  }
+ }
+}
