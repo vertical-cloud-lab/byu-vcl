@@ -4,6 +4,10 @@ name: Transcript archive (one record)
 # transcripts. Called once per archive by transcripts-archive.yml, which documents the steps.
 # This repo is public, so every artifact here is downloadable by any signed-in GitHub user while
 # it lasts: the pattern-redacted material is kept for one day, and nothing unredacted is uploaded.
+# Public repos upload their transcripts encrypted (claude.yml). The collect job decrypts them with
+# CLAUDE_TRANSCRIPT_AGE_IDENTITY, a secret of the transcripts-archive environment, which deploys
+# only from main. The identity reaches only the collect step, which runs no Claude session, and is
+# deleted from the runner when that step ends.
 
 on:
   workflow_call:
@@ -38,6 +42,7 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: transcripts-archive
     permissions:
       contents: read
       actions: read
@@ -69,11 +74,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LIMIT: ${{ inputs.limit || '0' }}
+          AGE_IDENTITY: ${{ secrets.CLAUDE_TRANSCRIPT_AGE_IDENTITY }}
         run: |
           set -euo pipefail
           T=transcripts-archive/transcripts.py
+          # age, pinned and checksum-verified, to decrypt the artifacts public repos upload encrypted.
+          v=1.3.2
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/age.tgz" \
+            "https://github.com/FiloSottile/age/releases/download/v$v/age-v$v-linux-amd64.tar.gz"
+          echo "cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10  $RUNNER_TEMP/age.tgz" | sha256sum -c - >/dev/null
+          tar -xzf "$RUNNER_TEMP/age.tgz" -C "$RUNNER_TEMP" age/age
+          export AGE_BIN="$RUNNER_TEMP/age/age"
+          id_args=()
+          if [ -n "$AGE_IDENTITY" ]; then
+            ( umask 077; printf '%s\n' "$AGE_IDENTITY" > "$RUNNER_TEMP/age-identity.txt" )
+            trap 'rm -f "$RUNNER_TEMP/age-identity.txt"' EXIT
+            id_args=(--age-identity "$RUNNER_TEMP/age-identity.txt")
+          else
+            echo "::warning::CLAUDE_TRANSCRIPT_AGE_IDENTITY is not set, so encrypted transcripts are skipped"
+          fi
+          unset AGE_IDENTITY
           python $T collect --out "$RUNNER_TEMP/raw" --index "$RUNNER_TEMP/prev/index.json" \
-            --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --github-output "$GITHUB_OUTPUT"
+            --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --github-output "$GITHUB_OUTPUT" "${id_args[@]}"
+          rm -f "$RUNNER_TEMP/age-identity.txt"
           python $T reduce --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/review/red"
           # gitleaks first (its report holds the secrets, so it stays in $RUNNER_TEMP, never uploaded),
           # then our own patterns.
