@@ -22,6 +22,12 @@ what decides containers, pickups and where the effort to cut hazard and cost sho
     python3 waste.py table      # the table, printed
     python3 waste.py markdown   # the table as notes/waste.md has it
     python3 waste.py pickups    # Risk Management's containers a year, and what stands in the lab between pickups
+
+Issue 542 (recycling across the whole workflow) split the old "recycle or reuse" route in two: **reused in the loop**
+(metal that goes back into the same composition's next atomizer charge or the same alloy's next build, inside the
+lab) and **sent out** (to a scrap recycler, back to the supplier, or to the vendor). A stream is reused only when the
+alloy has a next run or build to take it: a composition search's lots are short, so most of each alloy's last scraps
+still go out. recycling.py (notes/recycling.md) has the whole loop; this file only books the streams.
 """
 from __future__ import annotations
 
@@ -102,6 +108,13 @@ def units() -> dict:
         # vacuums: one per family per rePowder (Al, Cu) and one per two printers (atom_vacuum.md "How many: three")
         s["vacuums"] = 2 * s["rePowders"] + max(1, s["midis"] // 2)
         s["one"] = 1.0
+        # issue 542: in-loop reuse needs a next run (or build) of the same composition. Each composition's last run is
+        # a good one (a failed run is redone), so the good runs with a next run are runs - compositions - failed runs;
+        # a screening build's leftover has a next build when the build failed (the rebuild) or the alloy is promoted.
+        s["compositions"] = s["atomized"]
+        s["good_with_next"] = max(0.0, s["runs"] - s["compositions"] - s["failed_runs"])
+        s["builds_with_next"] = max(0.0, s["screening_builds"] - s["tested"]) + s["promoted"]
+        s["builds_last"] = s["screening_builds"] - s["builds_with_next"]
     out["one_a_day"] = dict(r0, source="out/timelapse_model.json totals['1 year'] (the finale's year, with upkeep "
                                        "and failures); screening builds = tested x 7/6, mounts and spots = 2 x tested")
     out["ten_a_day"] = dict(r11, source=r11_src + "; x 365")
@@ -114,10 +127,10 @@ ROUTES = {
     "metal": ("EHS: combustible metal", "#eb6834"),
     "chem": ("EHS: chemical", "#e87ba4"),
     "universal": ("Universal waste", "#eda100"),
-    "recycle": ("Recycle or reuse", "#2a78d6"),
+    "reuse": ("Reused in the loop", "#2a78d6"),
     "drain": ("Drain, if EHS approves", "#1baf7a"),
     "trash": ("Ordinary trash", "#008300"),
-    "vendor": ("Back to the vendor, or sent out", "#6250d6"),
+    "out": ("Sent out: recycler, supplier, vendor", "#6250d6"),
 }
 IPA = 0.786                 # kg/L
 CAN_G = 368.0               # Momentive BN Spray II, 13 oz (atom_bn.md, McMaster 10515K35)
@@ -141,9 +154,10 @@ STREAMS = [
     S("char_powder", "Characterization powder (Mastersizer, XRF, XRD, SEM)", "metal", "atomized", 10.0, "g",
       "alloy_powder.md: about 5 g into the Aero S, whose extractor keeps it; an XRF cup about 4 g and the XRD holder "
       "about 1 g (assumed); stubs are mg", kg_per_unit=1e-3, workflow="chapter 4 (powder checked)"),
-    S("lpbf_screen", "LPBF powder left from screening builds", "metal", "screening_builds", 26.0, "g",
-      "the 55 mm kit's 30 g (DAL #138) less about 4 g in the miniature specimens (assumed); each alloy's leftover is "
-      "small, spattered and unique, so it is waste", kg_per_unit=1e-3, workflow="chapter 5 (print, depowder)"),
+    S("lpbf_screen", "LPBF powder left from screening builds, the alloy's last", "metal", "builds_last", 26.0, "g",
+      "the 55 mm kit's 30 g (DAL #138) less about 4 g in the miniature specimens (assumed); the leftover of an alloy's "
+      "last build is small, spattered and unique, so it is waste", kg_per_unit=1e-3,
+      workflow="chapter 5 (print, depowder)"),
     S("lpbf_full", "LPBF powder left from full plates", "metal", "full_builds", 380.0, "g",
       "the 170 mm cylinder's 440 g (powder-doser#31) less about 60 g of E8 bars (assumed); sieved and kept while the "
       "alloy may be rebuilt, then waste", kg_per_unit=1e-3, workflow="chapter 5", undecided=True),
@@ -158,18 +172,44 @@ STREAMS = [
       "74 % of every good run's charge (USABLE 91 % less FINES 17 %, DAL #219): 222 g of a 300 g run; kept in tray O's "
       "jars until the lab decides (archive, DED, re-melt, recycle or EHS)", kg_per_unit=1.0,
       workflow="chapter 3 (sieved cuts)", undecided=True),
-    # ------------------------------------------------------------------ solid metal: recycle by family
-    S("splats", "Splats, flakes over 250 um, bowl metal, skulls", "recycle", "good_runs", 31.0, "g",
+    # ------------------------------------------------------------------ reused in the loop (issue 542)
+    S("splats_in", "Splats and skulls: into the alloy's next run", "reuse",
+      "good_with_next", 31.0, "g",
       "7 % of the charge over 250 um or on the bowl (the rest of the 9 % is in the vacuumed fines), plus a 10 g skull "
-      "(DAL SOP 178: 'slag always remains at the bottom'; un-atomized metal is feedstock, not waste)",
-      kg_per_unit=1e-3, workflow="chapter 2, atom_bn"),
-    S("drips", "Failed runs: the metal that dripped", "recycle", "failed_runs", 270.0, "g",
-      "one run in ten drips instead of atomizing (timelapse run_fail_every); about 90 % of the charge comes back solid "
-      "(assumed)", kg_per_unit=1e-3, workflow="chapter 2"),
-    S("edm_wire", "Spent EDM wire (brass)", "recycle", "edm_h", 15.9 / 120, "kg",
+      "(DAL SOP 178: 'slag always remains at the bottom'; un-atomized metal is feedstock, not waste). Issue 542: "
+      "cleaned (the skull's dross and BN ground off) and kept in the composition's own can, it goes into the same "
+      "composition's next charge; only runs with a next run of their composition can do this",
+      kg_per_unit=1e-3, workflow="chapter 2, atom_bn; recycling.py"),
+    S("drips_in", "Failed runs' drips: into the redo (half its charge)", "reuse", "failed_runs", 150.0, "g",
+      "one run in ten drips instead of atomizing (timelapse run_fail_every); about 90 % of the charge (270 g) comes "
+      "back solid (assumed). Issue 542: the redo takes it first, up to half its 300 g charge (the revert cap, "
+      "notes/recycling.md)", kg_per_unit=1e-3, workflow="chapter 2; recycling.py"),
+    S("lpbf_screen_in", "Screening builds' leftovers: into the next build", "reuse",
+      "builds_with_next", 26.0, "g",
+      "the same 26 g a build; issue 542: sieved (63 um) and kept with the lot when the alloy has a next build: the "
+      "rebuild of a failed build, or its full plate once promoted (the twin's lots already do this, twin/instruments/"
+      "reuse.py on PR #427)", kg_per_unit=1e-3, workflow="chapter 5 (depowder), sieve cell; recycling.py"),
+    # ------------------------------------------------------------------ sent out: recyclers and the supplier
+    S("chips_cu", "Machining chips, copper (cups and plugs)", "out", "runs", 2 * 146.6, "g",
+      "machining.py (out/machining.json): 146.6 g of chips a Cu pair, 56 % of the bar, 4 pairs a run (67 a day for "
+      "R11's 16.8 runs), half the runs Cu (machining.md: 'assumed half and half'). Only if the lab machines its cups "
+      "(#367); bought cups leave their chips with the maker. Clean OFE Cu, cut with alcohol only: back to the supplier "
+      "or sold as No. 1 copper (notes/recycling.md)", kg_per_unit=1e-3, workflow="machining cell; recycling.py"),
+    S("chips_al", "Machining chips, aluminum (cups and plugs)", "out", "runs", 2 * 44.3, "g",
+      "machining.py: 44.3 g of chips an Al pair, 4 pairs a run, half the runs Al (as above). Clean 4N-5N Al, alcohol "
+      "only: back to the supplier against new bar, or a recycler (notes/recycling.md)", kg_per_unit=1e-3,
+      workflow="machining cell; recycling.py"),
+    S("splats", "Splats and skulls: the alloy's last run", "out", "compositions", 31.0, "g",
+      "the same 31 g, from each composition's last run: there is no next charge of it, and another composition's "
+      "charge can't take it. Bagged and labeled by composition and family; kept until the alloy is closed, then "
+      "sold as Al or Cu scrap by family (notes/recycling.md)", kg_per_unit=1e-3, workflow="chapter 2"),
+    S("drips", "Failed runs' drips: the rest", "out", "failed_runs", 120.0, "g",
+      "the 270 g less the 150 g the redo takes; kept with the composition's can for its next run if it has one, "
+      "otherwise scrap by family (assumed: none has)", kg_per_unit=1e-3, workflow="chapter 2"),
+    S("edm_wire", "Spent EDM wire (brass)", "out", "edm_h", 15.9 / 120, "kg",
       "upkeep edm_wire: a 15.9 kg spool of 0.25 mm brass every 120 h of EDM work", kg_per_unit=1.0,
       workflow="chapters 5-6 (cut, section)"),
-    S("specimens", "Tested specimens, sections, plates retired", "recycle", "tested", 40.0, "g",
+    S("specimens", "Tested specimens, sections, plates retired", "out", "tested", 40.0, "g",
       "4 miniature specimens (about 5 g each), two sections and a share of a 55 mm build plate re-used ten times "
       "(assumed); kept as records first", kg_per_unit=1e-3, workflow="chapters 5-7"),
     # ------------------------------------------------------------------ chemical (EHS)
@@ -196,7 +236,7 @@ STREAMS = [
     S("solder", "Solder paste, stencil wipes", "chem", "one", 0.3, "kg",
       "tray H, off the route: an expired jar and the stencil's wipes a year (assumed)", kg_per_unit=1.0,
       workflow="tray H (PCB)"),
-    S("pump_oil", "Vacuum pump oil", "recycle", "rePowders", 6.0, "L",
+    S("pump_oil", "Vacuum pump oil", "out", "rePowders", 6.0, "L",
       "upkeep rp_pump_oil every 91 days (about 1 L, assumed) and the glovebox pump twice a year, per rePowder; used "
       "oil is recycled",
       kg_per_unit=0.87, workflow="upkeep.py"),
@@ -239,11 +279,11 @@ STREAMS = [
       "assumed: six pairs of nitrile gloves, twenty wipes and an N95 a person-day; with the CubXL's 17 tips, the "
       "OT-2's and 9 tubes a night. Anything with visible powder goes in the metal pail", kg_per_unit=1.0,
       workflow="every station"),
-    S("edm_resin", "EDM resin and filter cartridges", "vendor", "edm_h", 1.0 / 200 * 12 + 2.0 / 600 * 4, "kg",
+    S("edm_resin", "EDM resin and filter cartridges", "out", "edm_h", 1.0 / 200 * 12 + 2.0 / 600 * 4, "kg",
       "upkeep: the deionizing resin every 200 h (about 10 L, 12 kg wet; a 20 L ion exchanger is FANUC's option on the "
       "older alpha-0iC) and two paper filters every 600 h (about 4 kg each with sludge); the resin goes back for "
       "regeneration, the filters dried and to EHS", kg_per_unit=1.0, workflow="wire EDM"),
-    S("icp_out", "ICP-MS samples, to the ICP-MS station", "vendor", "nights", 0.009, "L",
+    S("icp_out", "ICP-MS samples, to the ICP-MS station", "out", "nights", 0.009, "L",
       "round 15: the CubXL's acidified tubes, diluted tenfold at the in-house ICP-MS station (icpms.py), 1.0 mL a "
       "tube, 9 a night; its acid waste is the station's",
       kg_per_unit=1.0, workflow="tray A"),
@@ -362,7 +402,7 @@ def charge_split() -> list:
         dict(part="the powder checks", g=SAMPLE_G, route="metal"),
         dict(part="fines kept", g=round(left, 1), route="metal", undecided=True),
         dict(part="63-250 um, surplus", g=round(coarse, 1), route="metal", undecided=True),
-        dict(part="over 250 um, splats", g=round(over - vac, 1), route="recycle"),
+        dict(part="over 250 um, splats", g=round(over - vac, 1), route="out"),
         dict(part="vacuumed fines", g=vac, route="metal"),
     ]
 
@@ -401,7 +441,9 @@ PER = {"runs": "an atomizer run", "good_runs": "a good run", "failed_runs": "a f
        "screening_builds": "a screening build", "full_builds": "a full plate", "tested": "an alloy tested",
        "polishes": "a polish", "nights": "a corrosion night", "edm_h": "an EDM hour", "weeks": "a week",
        "vacuums": "a vacuum a year", "rePowders": "a rePowder a year", "furnaces": "a furnace a year",
-       "person_days": "a person-day", "one": "a year"}
+       "person_days": "a person-day", "one": "a year", "compositions": "an alloy's last run",
+       "good_with_next": "a good run with a next run", "builds_with_next": "a build with a next build",
+       "builds_last": "an alloy's last build"}
 
 
 def markdown(res: dict | None = None) -> str:
@@ -441,7 +483,7 @@ def figure(res: dict | None = None, path: Path | None = None) -> Path:
     rows = sorted(res["streams"], key=lambda r: (list(ROUTES).index(r["route"]), -r["ten_a_day"]["kg_year"]))
     n = len(rows)
     W, row_h = 13.0, 0.33
-    head, a_h, gap_a, leg_h, b_h, foot = 1.0, 1.75, 0.2, 0.75, n * row_h, 0.75
+    head, a_h, gap_a, leg_h, b_h, foot = 1.0, 1.75, 0.2, 0.75, n * row_h, 0.95
     H = head + a_h + gap_a + leg_h + b_h + foot
     fig = plt.figure(figsize=(W, H), dpi=150, facecolor=surf)
     L, R = 3.75 / W, 1 - 0.35 / W
@@ -452,9 +494,9 @@ def figure(res: dict | None = None, path: Path | None = None) -> Path:
     fig.text(0.18 / W, 1 - 0.22 / H, "The vertical lab's waste: every stream, a year, at one fully tested alloy a day "
              "and at ten", fontsize=14, fontweight="bold", va="top", color=ink)
     fig.text(0.18 / W, 1 - 0.58 / H,
-             "Modelled, not weighed: an amount per unit of work (notes/waste.md) times the finale's year (667 atomizer "
+             "Modeled, not weighed: an amount per unit of work (notes/waste.md) times the finale's year (667 atomizer "
              "runs, 309 alloys fully tested) and PR #332's rung R11\n(16.8 runs and 10.3 alloys a day). "
-             "Colour is where each stream goes.", fontsize=9.5, va="top", color=ink2, linespacing=1.35)
+             "Color is where each stream goes.", fontsize=9.5, va="top", color=ink2, linespacing=1.35)
 
     # ---- panel a: one good screening run's 300 g
     ax0 = fig.add_axes(box(head + 0.25, 0.42))
@@ -546,10 +588,14 @@ def figure(res: dict | None = None, path: Path | None = None) -> Path:
     tot1 = sum(res["route_kg_year"]["ten_a_day"].values())
     m0 = res["route_kg_year"]["one_a_day"]["metal"]
     m1 = res["route_kg_year"]["ten_a_day"]["metal"]
+    r0, r1 = res["route_kg_year"]["one_a_day"].get("reuse", 0), res["route_kg_year"]["ten_a_day"].get("reuse", 0)
+    o0, o1 = res["route_kg_year"]["one_a_day"].get("out", 0), res["route_kg_year"]["ten_a_day"].get("out", 0)
     fig.text(0.18 / W, 0.22 / H, f"All streams, liquids by mass: about {tot0:,.0f} kg a year at one a day, "
              f"{tot1 / 1000:,.1f} t at ten. Combustible metal through EHS: {m0:,.0f} kg and {m1 / 1000:,.1f} t, most "
-             f"of it the undecided surplus powder.\nwaste.py; each stream's basis is in out/waste_model.json and "
-             f"notes/waste.md.", fontsize=8.5, color=ink3, va="bottom", linespacing=1.4)
+             f"of it the undecided surplus powder.\nReused in the loop: {r0:,.0f} and {r1:,.0f} kg. Sent out: "
+             f"{o0:,.0f} kg and {o1 / 1000:,.1f} t, most of it machining chips. waste.py; each stream's basis is in "
+             f"out/waste_model.json and notes/waste.md; the loop is in notes/recycling.md.", fontsize=8.5,
+             color=ink3, va="bottom", linespacing=1.4)
     fig.savefig(path, dpi=150, facecolor=surf)
     plt.close(fig)
     return path
@@ -568,7 +614,7 @@ def main(argv: list[str]) -> None:
         return
     OUT.mkdir(exist_ok=True)
     res["what"] = ("The vertical lab's waste streams (waste.py): an amount per unit of work, times the units in a year at "
-                   "one fully tested alloy a day (the finale's year) and at ten (PR #332's R11). Modelled, not "
+                   "one fully tested alloy a day (the finale's year) and at ten (PR #332's R11). Modeled, not "
                    "weighed; each stream's basis says what is sourced and what is assumed.")
     res["routes"] = {k: v[0] for k, v in ROUTES.items()}
     (OUT / "waste_model.json").write_text(json.dumps(res, indent=1) + "\n")

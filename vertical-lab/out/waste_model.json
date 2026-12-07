@@ -31,6 +31,10 @@
    "person_days": 250.0,
    "vacuums": 3,
    "one": 1.0,
+   "compositions": 360,
+   "good_with_next": 240.3,
+   "builds_with_next": 81.5,
+   "builds_last": 279.0,
    "source": "out/timelapse_model.json totals['1 year'] (the finale's year, with upkeep and failures); screening builds = tested x 7/6, mounts and spots = 2 x tested"
   },
   "ten_a_day": {
@@ -64,7 +68,11 @@
    "person_days": 1300.0,
    "vacuums": 8,
    "one": 1.0,
-   "source": "PR #332, bottleneck.py at cc31ddc: out/bottleneck.json ladder R11 (simulated) and consumables R11, per day; x 365"
+   "compositions": 4380.0,
+   "good_with_next": 1128.9450000000002,
+   "builds_with_next": 1000.1000000000001,
+   "builds_last": 3379.8999999999996,
+   "source": "out/bottleneck.json (PR #332's bottleneck.py), ladder R11 and consumables R11; x 365"
   }
  },
  "streams": [
@@ -142,26 +150,26 @@
   },
   {
    "key": "lpbf_screen",
-   "name": "LPBF powder left from screening builds",
+   "name": "LPBF powder left from screening builds, the alloy's last",
    "route": "metal",
-   "per": "screening_builds",
+   "per": "builds_last",
    "amount": 26.0,
    "unit": "g",
    "kg_per_unit": 0.001,
-   "basis": "the 55 mm kit's 30 g (DAL #138) less about 4 g in the miniature specimens (assumed); each alloy's leftover is small, spattered and unique, so it is waste",
+   "basis": "the 55 mm kit's 30 g (DAL #138) less about 4 g in the miniature specimens (assumed); the leftover of an alloy's last build is small, spattered and unique, so it is waste",
    "workflow": "chapter 5 (print, depowder)",
    "undecided": false,
    "one_a_day": {
-    "year": 9373.0,
-    "day": 25.6795,
+    "year": 7254.0,
+    "day": 19.874,
     "unit": "g",
-    "kg_year": 9.37
+    "kg_year": 7.25
    },
    "ten_a_day": {
-    "year": 113880.0,
-    "day": 312.0,
+    "year": 87877.4,
+    "day": 240.76,
     "unit": "g",
-    "kg_year": 113.88
+    "kg_year": 87.88
    }
   },
   {
@@ -237,57 +245,177 @@
    }
   },
   {
-   "key": "splats",
-   "name": "Splats, flakes over 250 um, bowl metal, skulls",
-   "route": "recycle",
-   "per": "good_runs",
+   "key": "splats_in",
+   "name": "Splats and skulls: into the alloy's next run",
+   "route": "reuse",
+   "per": "good_with_next",
    "amount": 31.0,
    "unit": "g",
    "kg_per_unit": 0.001,
-   "basis": "7 % of the charge over 250 um or on the bowl (the rest of the 9 % is in the vacuumed fines), plus a 10 g skull (DAL SOP 178: 'slag always remains at the bottom'; un-atomized metal is feedstock, not waste)",
-   "workflow": "chapter 2, atom_bn",
+   "basis": "7 % of the charge over 250 um or on the bowl (the rest of the 9 % is in the vacuumed fines), plus a 10 g skull (DAL SOP 178: 'slag always remains at the bottom'; un-atomized metal is feedstock, not waste). Issue 542: cleaned (the skull's dross and BN ground off) and kept in the composition's own can, it goes into the same composition's next charge; only runs with a next run of their composition can do this",
+   "workflow": "chapter 2, atom_bn; recycling.py",
    "undecided": false,
    "one_a_day": {
-    "year": 18609.3,
-    "day": 50.9844,
+    "year": 7449.3,
+    "day": 20.409,
     "unit": "g",
-    "kg_year": 18.61
+    "kg_year": 7.45
    },
    "ten_a_day": {
-    "year": 170777.295,
-    "day": 467.883,
+    "year": 34997.295,
+    "day": 95.883,
     "unit": "g",
-    "kg_year": 170.78
+    "kg_year": 35.0
+   }
+  },
+  {
+   "key": "drips_in",
+   "name": "Failed runs' drips: into the redo (half its charge)",
+   "route": "reuse",
+   "per": "failed_runs",
+   "amount": 150.0,
+   "unit": "g",
+   "kg_per_unit": 0.001,
+   "basis": "one run in ten drips instead of atomizing (timelapse run_fail_every); about 90 % of the charge (270 g) comes back solid (assumed). Issue 542: the redo takes it first, up to half its 300 g charge (the revert cap, notes/recycling.md)",
+   "workflow": "chapter 2; recycling.py",
+   "undecided": false,
+   "one_a_day": {
+    "year": 10005.0,
+    "day": 27.411,
+    "unit": "g",
+    "kg_year": 10.01
+   },
+   "ten_a_day": {
+    "year": 91815.75,
+    "day": 251.55,
+    "unit": "g",
+    "kg_year": 91.82
+   }
+  },
+  {
+   "key": "lpbf_screen_in",
+   "name": "Screening builds' leftovers: into the next build",
+   "route": "reuse",
+   "per": "builds_with_next",
+   "amount": 26.0,
+   "unit": "g",
+   "kg_per_unit": 0.001,
+   "basis": "the same 26 g a build; issue 542: sieved (63 um) and kept with the lot when the alloy has a next build: the rebuild of a failed build, or its full plate once promoted (the twin's lots already do this, twin/instruments/reuse.py on PR #427)",
+   "workflow": "chapter 5 (depowder), sieve cell; recycling.py",
+   "undecided": false,
+   "one_a_day": {
+    "year": 2119.0,
+    "day": 5.8055,
+    "unit": "g",
+    "kg_year": 2.12
+   },
+   "ten_a_day": {
+    "year": 26002.6,
+    "day": 71.24,
+    "unit": "g",
+    "kg_year": 26.0
+   }
+  },
+  {
+   "key": "chips_cu",
+   "name": "Machining chips, copper (cups and plugs)",
+   "route": "out",
+   "per": "runs",
+   "amount": 293.2,
+   "unit": "g",
+   "kg_per_unit": 0.001,
+   "basis": "machining.py (out/machining.json): 146.6 g of chips a Cu pair, 56 % of the bar, 4 pairs a run (67 a day for R11's 16.8 runs), half the runs Cu (machining.md: 'assumed half and half'). Only if the lab machines its cups (#367); bought cups leave their chips with the maker. Clean OFE Cu, cut with alcohol only: back to the supplier or sold as No. 1 copper (notes/recycling.md)",
+   "workflow": "machining cell; recycling.py",
+   "undecided": false,
+   "one_a_day": {
+    "year": 195564.4,
+    "day": 535.7929,
+    "unit": "g",
+    "kg_year": 195.56
+   },
+   "ten_a_day": {
+    "year": 1794691.86,
+    "day": 4916.964,
+    "unit": "g",
+    "kg_year": 1794.69
+   }
+  },
+  {
+   "key": "chips_al",
+   "name": "Machining chips, aluminum (cups and plugs)",
+   "route": "out",
+   "per": "runs",
+   "amount": 88.6,
+   "unit": "g",
+   "kg_per_unit": 0.001,
+   "basis": "machining.py: 44.3 g of chips an Al pair, 4 pairs a run, half the runs Al (as above). Clean 4N-5N Al, alcohol only: back to the supplier against new bar, or a recycler (notes/recycling.md)",
+   "workflow": "machining cell; recycling.py",
+   "undecided": false,
+   "one_a_day": {
+    "year": 59096.2,
+    "day": 161.9074,
+    "unit": "g",
+    "kg_year": 59.1
+   },
+   "ten_a_day": {
+    "year": 542325.03,
+    "day": 1485.822,
+    "unit": "g",
+    "kg_year": 542.33
+   }
+  },
+  {
+   "key": "splats",
+   "name": "Splats and skulls: the alloy's last run",
+   "route": "out",
+   "per": "compositions",
+   "amount": 31.0,
+   "unit": "g",
+   "kg_per_unit": 0.001,
+   "basis": "the same 31 g, from each composition's last run: there is no next charge of it, and another composition's charge can't take it. Bagged and labeled by composition and family; kept until the alloy is closed, then sold as Al or Cu scrap by family (notes/recycling.md)",
+   "workflow": "chapter 2",
+   "undecided": false,
+   "one_a_day": {
+    "year": 11160.0,
+    "day": 30.5753,
+    "unit": "g",
+    "kg_year": 11.16
+   },
+   "ten_a_day": {
+    "year": 135780.0,
+    "day": 372.0,
+    "unit": "g",
+    "kg_year": 135.78
    }
   },
   {
    "key": "drips",
-   "name": "Failed runs: the metal that dripped",
-   "route": "recycle",
+   "name": "Failed runs' drips: the rest",
+   "route": "out",
    "per": "failed_runs",
-   "amount": 270.0,
+   "amount": 120.0,
    "unit": "g",
    "kg_per_unit": 0.001,
-   "basis": "one run in ten drips instead of atomizing (timelapse run_fail_every); about 90 % of the charge comes back solid (assumed)",
+   "basis": "the 270 g less the 150 g the redo takes; kept with the composition's can for its next run if it has one, otherwise scrap by family (assumed: none has)",
    "workflow": "chapter 2",
    "undecided": false,
    "one_a_day": {
-    "year": 18009.0,
-    "day": 49.3397,
+    "year": 8004.0,
+    "day": 21.9288,
     "unit": "g",
-    "kg_year": 18.01
+    "kg_year": 8.0
    },
    "ten_a_day": {
-    "year": 165268.35,
-    "day": 452.79,
+    "year": 73452.6,
+    "day": 201.24,
     "unit": "g",
-    "kg_year": 165.27
+    "kg_year": 73.45
    }
   },
   {
    "key": "edm_wire",
    "name": "Spent EDM wire (brass)",
-   "route": "recycle",
+   "route": "out",
    "per": "edm_h",
    "amount": 0.1325,
    "unit": "kg",
@@ -311,7 +439,7 @@
   {
    "key": "specimens",
    "name": "Tested specimens, sections, plates retired",
-   "route": "recycle",
+   "route": "out",
    "per": "tested",
    "amount": 40.0,
    "unit": "g",
@@ -503,7 +631,7 @@
   {
    "key": "pump_oil",
    "name": "Vacuum pump oil",
-   "route": "recycle",
+   "route": "out",
    "per": "rePowders",
    "amount": 6.0,
    "unit": "L",
@@ -767,7 +895,7 @@
   {
    "key": "edm_resin",
    "name": "EDM resin and filter cartridges",
-   "route": "vendor",
+   "route": "out",
    "per": "edm_h",
    "amount": 0.07333333333333333,
    "unit": "kg",
@@ -791,7 +919,7 @@
   {
    "key": "icp_out",
    "name": "ICP-MS samples, to the ICP-MS station",
-   "route": "vendor",
+   "route": "out",
    "per": "nights",
    "amount": 0.009,
    "unit": "L",
@@ -815,22 +943,22 @@
  ],
  "route_kg_year": {
   "one_a_day": {
-   "metal": 233.0,
-   "recycle": 105.3,
+   "metal": 230.9,
+   "reuse": 19.6,
+   "out": 371.4,
    "chem": 57.5,
    "universal": 16.5,
    "drain": 1082.4,
-   "trash": 83.4,
-   "vendor": 29.0
+   "trash": 83.4
   },
   "ten_a_day": {
-   "metal": 2224.2,
-   "recycle": 1124.1,
+   "metal": 2198.2,
+   "reuse": 152.8,
+   "out": 3687.0,
    "chem": 486.4,
    "universal": 51.3,
    "drain": 12168.0,
-   "trash": 706.2,
-   "vendor": 352.8
+   "trash": 706.2
   }
  },
  "charge": [
@@ -859,7 +987,7 @@
   {
    "part": "over 250 um, splats",
    "g": 22.0,
-   "route": "recycle"
+   "route": "out"
   },
   {
    "part": "vacuumed fines",
@@ -873,7 +1001,7 @@
     {
      "what": "waste powder, LPBF leftovers, characterization powder",
      "container": "5 gal solids bucket (combustible metal)",
-     "litres_year": 9.3,
+     "litres_year": 7.8,
      "loads_year": 1.0
     },
     {
@@ -931,8 +1059,8 @@
      "loads_year": 6.9
     }
    ],
-   "litres_year": 346.0,
-   "litres_year_with_surplus": 451.0,
+   "litres_year": 344.0,
+   "litres_year_with_surplus": 449.0,
    "loads_year": 37.0,
    "loads_year_with_surplus": 44.0,
    "standing_litres_before_pickup": {
@@ -954,8 +1082,8 @@
     {
      "what": "waste powder, LPBF leftovers, characterization powder",
      "container": "5 gal solids bucket (combustible metal)",
-     "litres_year": 112.6,
-     "loads_year": 7.4
+     "litres_year": 94.1,
+     "loads_year": 6.2
     },
     {
      "what": "sealed vacuum liners",
@@ -1012,33 +1140,33 @@
      "loads_year": 80.8
     }
    ],
-   "litres_year": 1484.0,
-   "litres_year_with_surplus": 2707.0,
-   "loads_year": 198.0,
-   "loads_year_with_surplus": 279.0,
+   "litres_year": 1465.0,
+   "litres_year_with_surplus": 2688.0,
+   "loads_year": 197.0,
+   "loads_year_with_surplus": 277.0,
    "standing_litres_before_pickup": {
     "7": 28.0,
-    "14": 57.0,
-    "30": 122.0,
-    "90": 366.0
+    "14": 56.0,
+    "30": 120.0,
+    "90": 361.0
    },
    "standing_litres_with_surplus": {
     "7": 52.0,
-    "14": 104.0,
-    "30": 223.0,
-    "90": 668.0
+    "14": 103.0,
+    "30": 221.0,
+    "90": 663.0
    },
    "lab_limit_litres": 208
   }
  },
- "what": "The vertical lab's waste streams (waste.py): an amount per unit of work, times the units in a year at one fully tested alloy a day (the finale's year) and at ten (PR #332's R11). Modelled, not weighed; each stream's basis says what is sourced and what is assumed.",
+ "what": "The vertical lab's waste streams (waste.py): an amount per unit of work, times the units in a year at one fully tested alloy a day (the finale's year) and at ten (PR #332's R11). Modeled, not weighed; each stream's basis says what is sourced and what is assumed.",
  "routes": {
   "metal": "EHS: combustible metal",
   "chem": "EHS: chemical",
   "universal": "Universal waste",
-  "recycle": "Recycle or reuse",
+  "reuse": "Reused in the loop",
   "drain": "Drain, if EHS approves",
   "trash": "Ordinary trash",
-  "vendor": "Back to the vendor, or sent out"
+  "out": "Sent out: recycler, supplier, vendor"
  }
 }

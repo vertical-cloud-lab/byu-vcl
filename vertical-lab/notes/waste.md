@@ -38,7 +38,8 @@ one a day (hollow) against ten a day (filled), coloured by where it goes.
   2026-07-17 and 2026-07-20). Batteries and aerosol cans are universal waste, metal scrap is recycled, and three
   waters can go down the drain only if Risk Management says so. [Who picks it up](#who-picks-it-up-and-how) has the
   procedure.
-- **How much.** About 1.6 t a year at one a day and 17 t at ten, liquids by mass. Most of it is water (polishing,
+- **How much.** About 1.9 t a year at one a day and 19 t at ten, liquids by mass (1.6 t and 17 t until issue 542
+  added the machining chips). Most of it is water (polishing,
   the EDM's tank, the quench) that may be drained. What leaves through Risk Management is about **90 kg of
   combustible metal and 60 kg of chemicals a year at one a day, 0.5 t and 0.5 t at ten**, if the surplus powder is
   kept or recycled; with it thrown away, the metal is 230 kg and 2.2 t.
@@ -55,8 +56,11 @@ one a day (hollow) against ten a day (filled), coloured by where it goes.
      collected stream by far, 770 L a year at one a day and 9.4 m³ at ten.
   3. **Change vacuum liners by fill, not by the calendar.** At a liner a week per vacuum the plastic weighs three
      times the fines it holds, and the liners set how often the metal bucket fills.
-  4. **Recycle the metal**: the EDM's brass wire (51 kg a year, 620 kg at ten), and the splats, drips, skulls and
-     tested specimens by family.
+  4. **Recycle the metal, and reuse what the loop can** (issue 542, [`recycling.md`](recycling.md)). The machining
+     chips are the biggest metal stream: 255 kg a year at one a day and 2.3 t at ten, clean OFE copper and 4N-5N
+     aluminum for the supplier to take back. Then the EDM's brass wire (51 kg a year, 620 kg at ten), and the
+     splats, drips, skulls and tested specimens by family. Splats, drips and cleaned skulls go back into the same
+     composition's next charge when it has one (20 kg a year at one a day, 150 kg at ten); the rest is scrap.
   5. **Keep the families and the classes apart**: Al from Cu (a thermite pair), the oxidizer (Weck's) from IPA, the
      acid from the sulfide and from aluminium fines. A single-component, well-labelled waste is the cheapest kind to
      profile and the safest to store.
@@ -76,7 +80,7 @@ Liquids are in L, the figure turns them into kg. The basis of each line (sources
 | Surplus powder: the 63-250 um cuts *(undecided)* | EHS: combustible metal | see basis | 0.37 kg | 135 kg | 4.3 kg | 1,570 kg |
 | Filters loaded with metal fines | EHS: combustible metal | see basis | 0.15 kg | 53 kg | 0.74 kg | 269 kg |
 | LPBF powder left from full plates *(undecided)* | EHS: combustible metal | 380 g a full plate | 31 g | 11 kg | 391 g | 143 kg |
-| LPBF powder left from screening builds | EHS: combustible metal | 26 g a screening build | 26 g | 9.4 kg | 312 g | 114 kg |
+| LPBF powder left from screening builds, the alloy's last | EHS: combustible metal | 26 g an alloy's last build | 20 g | 7.3 kg | 241 g | 88 kg |
 | Characterization powder (Mastersizer, XRF, XRD, SEM) | EHS: combustible metal | 10 g an alloy atomized | 9.9 g | 3.6 kg | 120 g | 44 kg |
 | Atomizer and sieve-cell fines, vacuumed | EHS: combustible metal | 7.0 g an atomizer run | 13 g | 4.7 kg | 117 g | 43 kg |
 | Vacuum liners (the plastic round the fines) | EHS: combustible metal | 52 liners a vacuum a year | 0.43 liners | 156 liners | 1.1 liners | 416 liners |
@@ -90,11 +94,9 @@ Liquids are in L, the figure turns them into kg. The basis of each line (sources
 | Solder paste, stencil wipes | EHS: chemical | see basis | 0.0008 kg | 0.3 kg | 0.0008 kg | 0.3 kg |
 | BN spray cans | Universal waste | 0.035 cans an atomizer run | 0.065 cans | 24 cans | 0.59 cans | 216 cans |
 | Batteries: UPS, MiR, small cells | Universal waste | see basis | 0.037 kg | 14 kg | 0.07 kg | 25 kg |
-| Spent EDM wire (brass) | Recycle or reuse | 0.13 kg an EDM hour | 0.14 kg | 51 kg | 1.7 kg | 622 kg |
-| Splats, flakes over 250 um, bowl metal, skulls | Recycle or reuse | 31 g a good run | 51 g | 19 kg | 468 g | 171 kg |
-| Failed runs: the metal that dripped | Recycle or reuse | 270 g a failed run | 49 g | 18 kg | 453 g | 165 kg |
-| Tested specimens, sections, plates retired | Recycle or reuse | 40 g an alloy tested | 34 g | 12 kg | 412 g | 150 kg |
-| Vacuum pump oil | Recycle or reuse | 6.0 L a rePowder a year | 0.016 L | 6.0 L | 0.049 L | 18 L |
+| Failed runs' drips: into the redo (half its charge) | Reused in the loop | 150 g a failed run | 27 g | 10 kg | 252 g | 92 kg |
+| Splats and skulls: into the alloy's next run | Reused in the loop | 31 g a good run with a next run | 20 g | 7.4 kg | 96 g | 35 kg |
+| Screening builds' leftovers: into the next build | Reused in the loop | 26 g a build with a next build | 5.8 g | 2.1 kg | 71 g | 26 kg |
 | Polishing water and slurry | Drain, if EHS approves | 2.5 L a polish | 2.1 L | 772 L | 26 L | 9,390 L |
 | EDM dielectric water (tank change) | Drain, if EHS approves | 0.55 L an EDM hour | 0.58 L | 212 L | 7.1 L | 2,582 L |
 | Quench water | Drain, if EHS approves | 98 L a furnace a year | 0.27 L | 98 L | 0.54 L | 196 L |
@@ -102,18 +104,25 @@ Liquids are in L, the figure turns them into kg. The basis of each line (sources
 | SiC papers, cloths | Ordinary trash | 45 g a polish | 38 g | 14 kg | 463 g | 169 kg |
 | Gloves, wipes, N95s, tips, tubes | Ordinary trash | 0.12 kg a person-day | 0.082 kg | 30 kg | 0.43 kg | 156 kg |
 | Phenolic mounts, once archived | Ordinary trash | 20 g an alloy tested | 17 g | 6.2 kg | 206 g | 75 kg |
-| EDM resin and filter cartridges | Back to the vendor, or sent out | 0.073 kg an EDM hour | 0.077 kg | 28 kg | 0.94 kg | 344 kg |
-| ICP-MS samples, to the Spectroscopic Facility | Back to the vendor, or sent out | 0.009 L a corrosion night | 0.0019 L | 0.69 L | 0.023 L | 8.5 L |
+| Machining chips, copper (cups and plugs) | Sent out: recycler, supplier, vendor | 293 g an atomizer run | 536 g | 196 kg | 4.9 kg | 1,795 kg |
+| Spent EDM wire (brass) | Sent out: recycler, supplier, vendor | 0.13 kg an EDM hour | 0.14 kg | 51 kg | 1.7 kg | 622 kg |
+| Machining chips, aluminum (cups and plugs) | Sent out: recycler, supplier, vendor | 89 g an atomizer run | 162 g | 59 kg | 1.5 kg | 542 kg |
+| EDM resin and filter cartridges | Sent out: recycler, supplier, vendor | 0.073 kg an EDM hour | 0.077 kg | 28 kg | 0.94 kg | 344 kg |
+| Tested specimens, sections, plates retired | Sent out: recycler, supplier, vendor | 40 g an alloy tested | 34 g | 12 kg | 412 g | 150 kg |
+| Splats and skulls: the alloy's last run | Sent out: recycler, supplier, vendor | 31 g an alloy's last run | 31 g | 11 kg | 372 g | 136 kg |
+| Failed runs' drips: the rest | Sent out: recycler, supplier, vendor | 120 g a failed run | 22 g | 8.0 kg | 201 g | 73 kg |
+| Vacuum pump oil | Sent out: recycler, supplier, vendor | 6.0 L a rePowder a year | 0.016 L | 6.0 L | 0.049 L | 18 L |
+| ICP-MS samples, to the ICP-MS station | Sent out: recycler, supplier, vendor | 0.009 L a corrosion night | 0.0019 L | 0.69 L | 0.023 L | 8.5 L |
 
 | Goes to | One a day, kg a year | Ten a day, kg a year |
 |---|---|---|
-| EHS: combustible metal | 233 | 2,224 |
+| EHS: combustible metal | 231 | 2,198 |
 | EHS: chemical | 58 | 486 |
 | Universal waste | 16 | 51 |
-| Recycle or reuse | 105 | 1,124 |
+| Reused in the loop | 20 | 153 |
 | Drain, if EHS approves | 1,082 | 12,168 |
 | Ordinary trash | 83 | 706 |
-| Back to the vendor, or sent out | 29 | 353 |
+| Sent out: recycler, supplier, vendor | 371 | 3,687 |
 <!-- /waste-table -->
 
 "EHS" here means BYU Risk Management's environmental programme, which runs the pickups. "Ordinary trash" and "drain"
@@ -287,14 +296,32 @@ a regulated waste and the bottoms carry its code (EPA [RO 11420](https://rcrapub
   valve clear already empties the dip tube) and keep the used ones in the flammables cabinet until pickup. A 1 L
   refillable spray of BN slurry would end the cans altogether, if its coat is as good (ask Momentive).
 
-### Metal to recycle
+### Metal to reuse or recycle
 
+Issue 542 split this route in two ([`recycling.md`](recycling.md) has the whole loop, with sources). **Reused in the
+loop** means the metal goes back into the same composition's next atomizer charge, or the same alloy's next build,
+without leaving the lab. That needs a next run or build of the same composition, and a composition search makes many
+small lots: at one a day 46 % of runs have a next run of their composition, at ten a day 28 %. Everything else is
+**sent out**, by family.
+
+- **Machining chips** (new in issue 542): 56 % of every bar the machining cell turns into cups and plugs
+  (`machining.py`): 59 kg of aluminum and 196 kg of copper a year at one a day, 540 kg and 1.8 t at ten, if the lab
+  machines its own cups (#367). They are the cleanest scrap the lab makes: one metal per bin (the cell already keeps a
+  bin per metal), alcohol the only lubricant, no coolant oil. Back to the bar's supplier against new bar, or sold as
+  No. 1 copper and clean aluminum turnings. Not back into the atomizer: chips have the most oxide per gram of any
+  solid form, and the cups are what hold the charge together.
+- **Splats, flakes over 250 µm, bowl metal and skulls**: "un-atomized metal is feedstock, not waste" (DAL SOP 178).
+  Bagged and labeled by composition as now (DAL equipment.md). When the composition has a next run (a redo, a
+  promoted alloy's next runs, the next run of the lot), they go into its charge, the skull only once its dross skin
+  and BN flakes are ground off; until issue 542 this note sent skulls to scrap for that reason. The last run's go to
+  scrap by family.
+- **Failed runs' drips**: the redo takes them first, up to half its charge (the revert cap); the rest waits for the
+  composition's next run, or goes to scrap.
+- **Screening builds' leftover powder**: sieved and kept with the lot when the alloy has a next build (the rebuild of
+  a failed build, or the full plate once it is promoted); otherwise combustible-metal waste as before.
 - **EDM wire**: 0.25 mm brass, a 15.9 kg spool every 120 h of EDM work (upkeep `edm_wire`): 51 kg a year, 620 kg at
-  ten. Clean brass is valuable scrap. Keep the chopped wire dry in its own bin, away from aluminium.
-- **Splats, flakes over 250 µm, bowl metal, skulls and drips**: "un-atomized metal is feedstock, not waste" (DAL SOP
-  178). Bagged and labelled by run as now (DAL equipment.md), then re-used in the same family's runs or recycled as Al
-  or Cu scrap. Skulls carry BN and slag, so they go to scrap, not back into a charge.
-- **Tested specimens, sections, retired build plates**: kept as the record first, then Al scrap.
+  ten. Clean brass is valuable scrap. Keep the chopped wire dry in its own bin, away from aluminum.
+- **Tested specimens, sections, retired build plates**: kept as the record first, then scrap by family.
 
 Recycling route: BYU Physical Facilities' recycling collects "industrial scrap metals" (recycling@byu.edu,
 801-422-4662; [PF Recycling](https://pf.byu.edu/recycling)) and sells them locally to Western Metals Recycling
@@ -321,10 +348,10 @@ the BN flakes scraped off at each touch-up, the alumina-silica insulation (bag i
 be shed into the air) and thermocouple sheaths; gloves, wipes, N95s, pipette tips and tubes. **Anything with visible
 powder goes in the metal pail, not the trash** (DAL: "nothing powder-contaminated goes into ordinary trash").
 
-### Back to the vendor, or sent out
+### Sent out: back to the vendor
 
 - **EDM deionizing resin**: many resin suppliers exchange or regenerate spent mixed-bed resin; the paper filter
-  cartridges (with the sludge: aluminium alloy and brass fines) are dried and go to Risk Management.
+  cartridges (with the sludge: aluminum alloy and brass fines) are dried and go to Risk Management.
 - **ICP-MS samples**: the OT-2's 1 mL dilutions go to the BYU Spectroscopic Facility, which disposes of them.
 - **Beyond the first year**: X-ray tubes (MiniFlex, S2 PUMA; their windows are beryllium) and SEM filaments back to
   the makers; the glovebox purifier's catalyst and sieve by the vendor; argon and helium cylinders back to the gas
@@ -474,7 +501,7 @@ size:
 | A rule for the surplus powder: keep a reference sample, use the coarse cut (DED, the next run of a promoted alloy), melt the rest into scrap | 135 kg a year of class 4.1/4.3 powder at one a day, 1.6 t at ten; at ten a day, the difference between pickups every three weeks and every week | a policy now; a melt step later |
 | Liners changed by fill, not weekly | about three quarters of the 156 liners a year, and of their 234 L | agree it with Risk Management |
 | The waters drained, or settled and filtered | 770 L of collected liquid a year at one a day, 9.4 m³ at ten | a ruling, a settling tank |
-| Brass and aluminium scrap recycled | 100 kg a year at one a day, 1.1 t at ten, out of the waste stream and sold | bins, a habit |
+| Chips, brass and scrap sent out by family; splats, drips and cleaned skulls back into the composition's next charge (issue 542, [`recycling.md`](recycling.md)) | 340 kg a year sent out at one a day, 3.3 t at ten, most of it the machining chips, out of the waste stream and sold or credited against new bar; 20 kg and 150 kg a year less metal bought | bins and cans per family and composition, a habit |
 | A finer atomization (a higher-frequency sonotrode, if AMAZEMET has one) | a bigger share of each charge in the printer's cut, so less surplus | a question to AMAZEMET |
 | Solvent: a two-stage sieve wash, Formlabs' Resin Washing Solution, a still at ten a day | half the sieve-wash IPA; the Form Wash stream out of D001; most of 390 L a year at ten a day | small |
 | Weck's mixed 25 mL at a time, only for the mounts that need it | three quarters of a small stream | none |

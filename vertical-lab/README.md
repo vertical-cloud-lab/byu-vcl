@@ -3107,8 +3107,12 @@ goes, and how to cut it.
   which the route never uses: 135 kg a year at one a day, 1.6 t at ten. Use it (DED, the next run of a promoted alloy),
   melt it into scrap (powder isn't scrap metal; a slug is), or it becomes most of the lab's hazardous waste.
 - **The other big levers:** a drain ruling for the polishing water (770 L a year, 9.4 m³ at ten), vacuum liners changed
-  by fill (their plastic outweighs the fines three to one), brass and aluminium scrap recycled, and the alloy families
-  and waste classes kept apart.
+  by fill (their plastic outweighs the fines three to one), the machining chips, brass and aluminum scrap sent out to
+  recyclers by family, and the alloy families and waste classes kept apart.
+- **Reused in the loop, or sent out** (issue 542, [`notes/recycling.md`](notes/recycling.md)): `waste.py` now splits
+  the old "recycle or reuse" route. Splats, drips, cleaned skulls and screening leftovers go back into the same
+  composition's next charge or build when it has one: 20 kg a year at one a day, 150 kg at ten. The machining chips
+  (255 kg and 2.3 t) are the biggest metal stream, and they go out, to the supplier or a recycler.
 - **A waste station** under and in the ducted fume hood: its base as vented solvent and acid cabinets, an intake tray
   where a unit sets capped bottles (`waste_station.py`, [still](out/waste_station_still.png)); powder waste stays at
   the atomizer cell and never rides a MiR.
