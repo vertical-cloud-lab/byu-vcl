@@ -11,8 +11,7 @@ featured:
   - name: Digital Alloy Lab
     repo: vertical-cloud-lab/digital-alloy-lab
     page: https://vertical-cloud-lab.github.io/digital-alloy-lab/
-    page_live: false
-    page_note: Page coming soon
+    page_live: true
     image: static/images/proj-dal.jpg
     blurb: "AI-guided aluminum alloys for metal 3D printing, made with fewer critical minerals: from the periodic table to powder to a printed part. CALPHAD screening, ultrasonic atomization, laser powder-bed fusion and Bayesian optimization of function networks."
 
@@ -31,24 +30,29 @@ featured:
     blurb: "Experiment-driven Bayesian optimization of tensegrity-inspired structures, printed in one piece from rigid PLA and flexible TPU and drop-tested. 35 specimens in four batches; the final batch's best-predicted design reached a transmissibility of 0.803, 10% below the best initial specimen."
 
   # PR 501's page, served from this repo's Pages site at /byu-vcl/vertical-lab/
-  # (pages.yml publishes docs/vertical-lab/ there once it is on main).
+  # (pages.yml publishes docs/vertical-lab/ there).
   - name: Vertical lab and CB 154
     repo: vertical-cloud-lab/byu-vcl
     page: https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/
-    page_live: false
-    page_note: Page coming soon
+    page_live: true
     image: static/images/proj-vertical-lab.jpg
     blurb: "A vertical lab, where instruments ride the trays of vertical lift modules and arms on mobile bases do the carrying, designed and simulated before anything is built, with a plain answer to whether it is worth it. And CB 154, the room the lab works in today, rebuilt as a true-scale model of 310 objects."
 
-repos:
-  - name: Robot arms
-    repo: vertical-cloud-lab/robot-arms
-    blurb: "6-DOF robot arm work: the AgileX PiPER cell, its wrist cameras and mounts, the enclosure, and the reliability campaign."
-
   - name: CALIBER
     repo: vertical-cloud-lab/caliber
-    blurb: "A retrieval-augmented, uncertainty-aware platform, in development, for choosing SEM, EDS, EBSD and XRF acquisition settings for new alloys."
+    page: https://vertical-cloud-lab.github.io/caliber/
+    page_live: true
+    image: static/images/proj-caliber.jpg
+    blurb: "Calibrated SEM/EDS for new metal alloy powders: Bayesian optimization proposes the beam energy, current and counts, and each run is quantified against measured standards in NIST's DTSA-II. On the lab's AlSi10Mg, Mg now comes out at 0.35 wt% at 5 kV, inside its specification, where the microscope's standardless software reported about 1.5 wt%."
 
+  - name: Robot arms
+    repo: vertical-cloud-lab/robot-arms
+    page: https://vertical-cloud-lab.github.io/robot-arms/
+    page_live: true
+    image: static/images/proj-robot-arms.jpg
+    blurb: "A low-cost robot arm cell, built in the open by students and AI agents, to rehearse the hands-on jobs of a self-driving lab, such as taking prints off a 3-D printer and swapping the powder doser's auger. An AgileX PiPER arm in a canvas-walled cell, driven by hand from a leader arm, guided by cameras and replayed in its digital twin."
+
+repos:
   - name: Custom induction furnace
     repo: vertical-cloud-lab/custom-induction-furnace
     blurb: "A commercial RF induction generator retrofitted into a computer-controlled annealing system with vacuum and gas, for reactive-metal grain growth ([preprint](https://arxiv.org/abs/2609.22118))."

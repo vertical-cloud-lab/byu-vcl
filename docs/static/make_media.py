@@ -35,6 +35,8 @@ TENSEGRITY = f"{RAW}/tensegrity-optimization/ece1bd89db40a254153af4af9cf7b4029bc
 DAL = f"{RAW}/digital-alloy-lab/32d39ed0e0b2ef3ac2d0daba801babd60303c008"
 # The vertical lab and CB 154 page: the branch of byu-vcl PR 501.
 VERTICAL_LAB = f"{RAW}/byu-vcl/9dfe373f786c780e27e9c6b5e12e561da7e40727"
+CALIBER = f"{RAW}/caliber/760a992ad19b358d0b74b29dccfb4878920829c5"
+ROBOT_ARMS = f"{RAW}/robot-arms/83e343a4435ebeea49f5f21d9b5e41ad2fa2db43"
 
 # Org-profile GIFs -> short H.264 loops plus a poster frame.
 # name: (source URL, fps, poster time in s, ffmpeg crop or None)
@@ -55,12 +57,17 @@ STILLS = {
     "proj-tensegrity": (f"{TENSEGRITY}/docs/static/images/teaser.jpg", 640),
     "proj-dal": (f"{DAL}/docs/static/images/teaser.jpg", 640),
     "proj-vertical-lab": (f"{VERTICAL_LAB}/docs/vertical-lab/static/images/teaser.jpg", 640),
+    "proj-caliber": (f"{CALIBER}/docs/static/images/nab_spectrum.png", 640),
+    "proj-robot-arms": (f"{ROBOT_ARMS}/docs/static/images/teaser.jpg", 640),
 }
 # Crops applied to a still before resizing: name -> (left, top, right, bottom)
 # in source pixels. The vertical lab teaser's poster loses its captions: the
 # clip title and slide counter along the top and the title bar along the bottom.
+# The robot arm teaser keeps the cell camera's frame only: its caption goes,
+# and so does the inset of the leader arm, which shows a person's hands and arm.
 CROPS = {
     "proj-vertical-lab": (106, 40, 1174, 640),
+    "proj-robot-arms": (0, 56, 880, 551),
 }
 
 # YouTube thumbnails: id -> list of boxes (fractions of width/height) to
@@ -68,6 +75,7 @@ CROPS = {
 YT = {
     "eUNQRj4TdqA": [],  # MRS Fall 2026 talk (the PI)
     "YmvaeqOQAU4": [],  # MS&T 2026 talk (the PI)
+    "ka0Jadq1s9I": [],  # vertical cloud lab, Dec 2026 (render)
     "b3kamYpyCpo": [],  # vertical cloud lab, Nov 2026 (render)
     "s2SrsYvCxkE": [],  # LPBF build planning study (render)
     # IDETC-CIE 2026: the corner inset is the student speaker's webcam.

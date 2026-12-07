@@ -66,7 +66,7 @@ people:
     status: current
     start: 2026
     github: gage-erickson
-    projects: [Digital Alloy Lab, Custom induction furnace]
+    projects: [Digital Alloy Lab, CALIBER, Custom induction furnace]
     listed: false
     source: https://github.com/vertical-cloud-lab/byu-vcl/issues/325#issuecomment-6665903664
 
@@ -93,7 +93,7 @@ people:
     status: current
     start: 2026
     github: trneslen
-    projects: [Digital Alloy Lab]
+    projects: [Digital Alloy Lab, CALIBER]
     listed: false
     source: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/316#issuecomment-7361419801
 
@@ -138,7 +138,7 @@ people:
     status: current
     start: 2026
     github: XZaitzeff
-    projects: [Digital Alloy Lab, Digital wet lab]
+    projects: [Digital Alloy Lab, CALIBER, Digital wet lab]
     listed: false
     source: https://github.com/vertical-cloud-lab/byu-vcl/issues/325#issuecomment-6665903664
 

@@ -37,13 +37,16 @@ Each project's own teaser, resized to 640 px (one also cropped, as noted).
 | `images/proj-powder-doser.jpg` | `docs/static/images/teaser_al4047_dose.jpg` in [powder-doser@8fc099f](https://github.com/vertical-cloud-lab/powder-doser/blob/8fc099fbc022d20e6287d086accbc2bfd41757ea/docs/static/images/teaser_al4047_dose.jpg) |
 | `images/proj-tensegrity.jpg` | `docs/static/images/teaser.jpg` in [tensegrity-optimization@ece1bd8](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/ece1bd89db40a254153af4af9cf7b4029bce57f8/docs/static/images/teaser.jpg) |
 | `images/proj-vertical-lab.jpg` | `docs/vertical-lab/static/images/teaser.jpg` in [byu-vcl@9dfe373](https://github.com/vertical-cloud-lab/byu-vcl/blob/9dfe373f786c780e27e9c6b5e12e561da7e40727/docs/vertical-lab/static/images/teaser.jpg) (the branch of byu-vcl PR 501, whose page uses it as its link preview): the poster of its teaser clip, a render of the vertical lab design study. **Cropped** to the render (`CROPS` in `make_media.py`), without the clip's title, slide counter and caption bar |
+| `images/proj-caliber.jpg` | `docs/static/images/nab_spectrum.png` in [caliber@760a992](https://github.com/vertical-cloud-lab/caliber/blob/760a992ad19b358d0b74b29dccfb4878920829c5/docs/static/images/nab_spectrum.png), the CALIBER page's link preview (og:image): a measured EDS spectrum of the lab's first atomized bronze powder against two simulations |
+| `images/proj-robot-arms.jpg` | `docs/static/images/teaser.jpg` in [robot-arms@83e343a](https://github.com/vertical-cloud-lab/robot-arms/blob/83e343a4435ebeea49f5f21d9b5e41ad2fa2db43/docs/static/images/teaser.jpg), the robot arm page's link preview (og:image). **Cropped** to the cell camera's frame (`CROPS` in `make_media.py`), without its caption and without the inset of the leader arm, which shows a person's hands and arm |
 
 ## Talk and video thumbnails
 
-YouTube's own thumbnail (`i.ytimg.com/vi/<id>/maxresdefault.jpg`), resized to 640 by 360. All five
+YouTube's own thumbnail (`i.ytimg.com/vi/<id>/maxresdefault.jpg`), resized to 640 by 360. All six
 videos are public: the talks on [Sterling Baird's channel](https://www.youtube.com/@sterling-baird),
 the rest on [the lab's channel](https://www.youtube.com/channel/UCKC7WzMu6QEh7O55zZlT2lw)
-(checked 3 Dec 2026 against each channel's public video list and YouTube's oEmbed endpoint).
+(checked 3 Dec 2026 against each channel's public video list and YouTube's oEmbed endpoint;
+`ka0Jadq1s9I` checked the same way on 7 Dec 2026).
 
 | File | Video | Notes |
 | --- | --- | --- |
@@ -51,5 +54,6 @@ the rest on [the lab's channel](https://www.youtube.com/channel/UCKC7WzMu6QEh7O5
 | `images/yt-YmvaeqOQAU4.jpg` | [YmvaeqOQAU4](https://youtu.be/YmvaeqOQAU4), MS&T 2026 talk | |
 | `images/yt-6uJP2CKMbEM.jpg` | [6uJP2CKMbEM](https://youtu.be/6uJP2CKMbEM), MRS Fall 2025 talk | **not** YouTube's thumbnail, which shows a student by name: a generated title card |
 | `images/yt-EhCbsQ58AGo.jpg` | [EhCbsQ58AGo](https://youtu.be/EhCbsQ58AGo), IDETC-CIE 2026 talk | the corner inset (the student speaker's webcam) is painted over with the slide's background |
+| `images/yt-ka0Jadq1s9I.jpg` | [ka0Jadq1s9I](https://youtu.be/ka0Jadq1s9I), the vertical cloud lab, Dec 2026 | render |
 | `images/yt-b3kamYpyCpo.jpg` | [b3kamYpyCpo](https://youtu.be/b3kamYpyCpo), the vertical cloud lab, Nov 2026 | render |
 | `images/yt-s2SrsYvCxkE.jpg` | [s2SrsYvCxkE](https://youtu.be/s2SrsYvCxkE), LPBF build planning study | render |
