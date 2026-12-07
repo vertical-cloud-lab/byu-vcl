@@ -26,6 +26,7 @@ cups' chips). Literature is in SOURCES, tagged [PR] peer reviewed, [Conf], [Std]
     python3 recycling.py            # out/recycling_model.json and out/recycling_flow.png
     python3 recycling.py table      # the streams, printed
     python3 recycling.py markdown   # the notes' tables
+    python3 recycling.py notes      # ... written into notes/recycling.md between their markers
 """
 from __future__ import annotations
 
@@ -682,12 +683,12 @@ def markdown(res: dict | None = None) -> str:
 
     def rng(v):
         return f"${v[0]:,}-{v[1]:,}"
-    rows = [("Revert back into charges (kg)", "revert_kg", None), ("... worth, as base metal", "revert_usd", rng),
+    rows = [("Revert back into charges (kg)", "revert_kg", None), ("... worth, as base metal and additions (low)", "revert_usd", rng),
             ("Unfused screening powder back into lots (kg)", "lpbf_reuse_kg", None),
             ("Al chips (kg)", "chips_al_kg", None), ("... sold as turnings", "chips_al_as_scrap_usd", rng),
-            ("... worth as 4N-5N base metal", "chips_al_as_base_usd", rng), ("Cu chips (kg)", "chips_cu_kg", None),
+            ("... worth as base metal ($40-406/kg)", "chips_al_as_base_usd", rng), ("Cu chips (kg)", "chips_cu_kg", None),
             ("... sold as No. 1 copper", "chips_cu_as_scrap_usd", rng),
-            ("... worth as C10100 base metal", "chips_cu_as_base_usd", rng),
+            ("... worth as C10100 base metal ($42-90/kg)", "chips_cu_as_base_usd", rng),
             ("Last runs' revert, sent out as scrap (kg)", "last_runs_scrap_kg", None),
             ("Brass EDM wire (kg)", "brass_kg", None), ("... sold", "brass_usd", rng)]
     for label, k, f in rows:
@@ -698,6 +699,34 @@ def markdown(res: dict | None = None) -> str:
         L.append(f"| {f['what']} | {f['where']} | {f['cost']} | {f['why']} |")
     L.append("<!-- /floor -->")
     return "\n".join(L)
+
+
+def _blocks(md: str) -> dict:
+    """The markdown's marked blocks: {name: text between <!-- name --> and <!-- /name -->}."""
+    out = {}
+    for name in ("streams", "needs", "inloop", "money", "floor"):
+        a = md.index(f"<!-- {name} -->") + len(f"<!-- {name} -->")
+        b = md.index(f"<!-- /{name} -->")
+        out[name] = md[a:b].strip("\n")
+    return out
+
+
+def sources_md() -> str:
+    return "\n".join(f"- `{k}`: {v}" for k, v in SOURCES.items())
+
+
+def notes(path: Path | None = None) -> Path:
+    """Write the tables (and the sources) into notes/recycling.md between their markers."""
+    path = path or HERE / "notes" / "recycling.md"
+    text = path.read_text()
+    blocks = _blocks(markdown())
+    blocks["sources"] = sources_md()
+    for name, body in blocks.items():
+        a = text.index(f"<!-- {name} -->") + len(f"<!-- {name} -->")
+        b = text.index(f"<!-- /{name} -->")
+        text = text[:a] + "\n" + body + "\n" + text[b:]
+    path.write_text(text)
+    return path
 
 
 def table(res: dict | None = None) -> str:
@@ -858,6 +887,9 @@ def main(argv: list[str]) -> None:
         return
     if argv[:1] == ["markdown"]:
         print(markdown())
+        return
+    if argv[:1] == ["notes"]:
+        print(notes())
         return
     res = model()
     res["flows"] = [dict(src=a, dst=b, what=lab, kg_year_one_a_day=v[0], kg_year_ten_a_day=v[1], kind=k)

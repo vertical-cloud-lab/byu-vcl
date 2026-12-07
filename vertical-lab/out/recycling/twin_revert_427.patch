@@ -1,0 +1,534 @@
+diff --git a/vertical-lab/twin/bench6.py b/vertical-lab/twin/bench6.py
+index ecdf2a67..a540ee3f 100644
+--- a/vertical-lab/twin/bench6.py
++++ b/vertical-lab/twin/bench6.py
+@@ -295,8 +295,13 @@ def run_id(cfg):
+     sup = (o.get("supply") or {}).get("max_d")
+     if sup:
+         parts.append(f"supply{sup:g}")
++    if o.get("revert") is not None:            # issue 542's revert switch (twin/revert.py): rev-solid, rev-coarse, ...
++        from twin import revert as RV
++        lb = RV.label(o["revert"])
++        if lb:
++            parts.append(lb)
+     for k in sorted(o):
+-        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply", "r6c", "pre0"):
++        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply", "r6c", "pre0", "revert"):
+             continue
+         parts.append(f"{k}-{o[k]}")
+     base = DAYS6C if r6c else DAYS         # the days are named when they differ from the round's horizon
+@@ -455,6 +460,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
+                           for d in sorted(c["demonstrated"], key=lambda d: d["t_h"])])
+     out["r4"] = tw.report()
+     out["r6"] = r6
++    rvs = {k: c.revert_report() for k, c in tw.campaigns.items() if getattr(c, "rv", None) is not None}
++    if rvs:                                        # issue 542: what the revert switch did (absent when it is off)
++        out["revert"] = rvs
+     if getattr(tw, "r6c", None) is not None:       # round 6c: the run read at two, three, five and ten years
+         from twin import round6c as R6C
+         out["readouts"] = R6C.readouts(tw, out)
+diff --git a/vertical-lab/twin/revert.py b/vertical-lab/twin/revert.py
+new file mode 100644
+index 00000000..dd53c447
+--- /dev/null
++++ b/vertical-lab/twin/revert.py
+@@ -0,0 +1,263 @@
++"""Revert: the atomizer's own metal back into a later charge of the same composition (issue 542; a proposal for PR
++427, off unless a run's options ask for it: ``opts['revert']``).
++
++Without it (every round so far) a lot's charges are all new metal, and whatever a run leaves that isn't usable powder
++is lost to the campaign. With it, each campaign keeps a **revert pool per design** (per composition, never per alloy
++family: a composition search can't put one composition's metal into another's charge). What a run leaves goes in, by
++kind, after cleaning; a later charge of the same design takes up to ``cap`` of its mass from the pool, and the metal
++bought for it is that much less.
++
++**What a run leaves** (twin/instruments/atomize_yield.py's partition, taken at its expected values so that nothing here
++draws from the campaign's random streams): a good run's non-usable rest (charge x (1 - usable)) is the heel and skull
++in the crucible (2.5 cm3 of melt in the 225 cm3 crucible, 3.5 in the 400, plus a dross skin of 1.0 % of the charge for
++Al and 0.5 % for Cu), then 30 % oversize (> 250 um), 35 % splat, 10 % fines to the filter and 25 % unaccounted.
++A failed run leaves its whole charge as a skull (70 %) and a blob (30 %): ``drip``. The usable powder outside the cut
++is two more kinds, off by default: ``coarse`` (the sieve's top, 63-250 um for Al and 150-250 um for Cu) and ``pan``
++(under the cut: < 20 um for Al, < 45 um for Cu). Al fines under 20 um are the lab's most reactive dust and are never
++remelted here (notes/waste.md); Cu's < 45 um pan could be.
++
++**What goes back** (``recover``, assumed): the share of each kind that survives cleaning and handling. The heel loses
++its dross and BN flakes (0.85), the splat what is welded to the plate (0.90), oversize and drips little (0.95),
++powder in a jar almost nothing (0.97 coarse, 0.90 pan).
++
++**What it costs.** Each assumed, not measured; each a parameter:
++
++* ``cap`` 0.5: at most half a charge is revert. Foundries run aluminium charges with 30-60 % of their own returns
++  when the returns are clean and of the same alloy; the limit is oxide and hydrogen, not chemistry (notes/recycling.md
++  has the sources). For a 0.6 mm nozzle the oxide matters more than in a casting.
++* ``o_ppm``: oxygen the lot gains at 100 % revert: solid pieces (heel, oversize, splat, drip) carry thicker oxide than
++  the bar they replace (Al 300 ppm, Cu 100 ppm); powder more surface per gram but a thinner skin (Al 150, Cu 60).
++  Linear in the run's revert share.
++* ``p_fail`` 0.05: the extra chance a run fails at 100 % revert (oxide films at the nozzle), drawn from the module's
++  own random stream; linear in the share.
++* Composition: a revert-bearing charge is the mix of the design and the pool's true composition, and the truth's own
++  ``atomize`` melts it again, so the volatile elements its evaporation law takes (Mg, Zn, Li in Al) are taken twice
++  from the revert part. Nothing else changes the chemistry: one design's pool only ever holds that design's metal.
++* ``icp``: a lot with any revert in it gets the in-house ICP-MS check (the lab's chemistry gate) in its powder QC.
++* ``clean_h`` 0.1: a person's hours to clean and weigh a run's revert (the heel's dross and BN off, the splat lifted)
++  before it goes back. ``sieve_h`` 0.75: with ``coarse`` or ``pan`` within a lot, each run's powder is sieved before
++  the next run can take it.
++
++``within_lot`` (on): a run's revert can go into the next run of the same lot (the twin's lots are two to five runs of
++one design back to back, so this is where most of the saving is); otherwise only into a later lot of the design.
++
++Planning: the lot's metal is bought before its runs (as now), less the revert the plan expects: the pool's grams now,
++plus the expected revert of each earlier run in the lot. If a run then finds the pool short, the shortfall is bought
++at once; if the pool has more, the rest waits for the next lot or a redo. A redo after a failed run takes the failed
++run's skull and blob first.
++
++Everything here is a model; the numbers are ours unless notes/recycling.md gives a source.
++"""
++from __future__ import annotations
++
++import math
++
++import numpy as np
++
++from twin.physics import lognorm_frac
++
++KINDS = ("heel", "oversize", "splat", "drip", "coarse", "pan")
++SOLID = ("heel", "oversize", "splat", "drip")
++DEFAULT = dict(
++    kinds=SOLID,
++    recover=dict(heel=0.85, oversize=0.95, splat=0.90, drip=0.95, coarse=0.97, pan=0.90),
++    cap=0.5,
++    within_lot=True,
++    o_ppm=dict(flaime_al=dict(solid=300.0, powder=150.0), onr_cu=dict(solid=100.0, powder=60.0)),
++    p_fail=0.05,
++    icp=True,
++    clean_h=0.1,
++    sieve_h=0.75,
++)
++CUTS = {"flaime_al": (20.0, 63.0), "onr_cu": (45.0, 150.0)}
++HEEL_CM3 = {225: 2.5, 400: 3.5}
++DROSS = {"flaime_al": 0.010, "onr_cu": 0.005}
++RHO_LIQ = {"flaime_al": 2.37, "onr_cu": 7.9}
++PARTITION = dict(oversize=0.30, splat=0.35, filter=0.10, unaccounted=0.25)
++USABLE_PLAN = 0.85                 # the usable share the plan expects of a run (the truth's 0.91 less its cold-melt dip)
++LABELS = {"solid": SOLID, "coarse": SOLID + ("coarse",), "all": KINDS}
++
++
++def of(opts) -> dict | None:
++    """The revert switch a run's options ask for: None (off: every earlier round), or the parameters. ``True`` or
++    ``"solid"``: DEFAULT; ``"coarse"``: DEFAULT with the coarse cut too; a dict: DEFAULT updated by it (``kinds`` may
++    be a label)."""
++    v = (opts or {}).get("revert")
++    if v is None or v is False:
++        return None
++    if isinstance(v, str):
++        t = v.strip().lower()
++        if t in ("", "0", "off", "false", "no", "none"):
++            return None
++        v = dict(kinds=LABELS["solid"] if t in ("1", "on", "true", "yes") else t)
++    if v is True:
++        v = {}
++    p = dict(DEFAULT)
++    for k, x in dict(v).items():
++        if k not in DEFAULT and k != "label":
++            raise ValueError(f"revert: unknown parameter {k!r}")
++        p[k] = x
++    if isinstance(p["kinds"], str):
++        if p["kinds"] not in LABELS:
++            raise ValueError(f"revert: kinds {p['kinds']!r} (give {', '.join(LABELS)} or a list)")
++        p["kinds"] = LABELS[p["kinds"]]
++    p["kinds"] = tuple(p["kinds"])
++    bad = [k for k in p["kinds"] if k not in KINDS]
++    if bad:
++        raise ValueError(f"revert: unknown kinds {bad}")
++    return p
++
++
++def label(v) -> str | None:
++    """A run id's part for ``opts['revert']``: ``rev-solid``, ``rev-coarse``, ``rev-all`` or ``rev-<cap>-<kinds>``."""
++    p = of(dict(revert=v))
++    if p is None:
++        return None
++    if isinstance(v, dict) and v.get("label"):
++        return f"rev-{v['label']}"
++    name = next((k for k, ks in LABELS.items() if tuple(ks) == p["kinds"]), "+".join(p["kinds"]))
++    return f"rev-{name}" if p["cap"] == DEFAULT["cap"] else f"rev-{name}-cap{p['cap']:g}"
++
++
++def parts(r: dict, charge_g: float, cm3: int, campaign: str) -> dict:
++    """What one run leaves, by kind, in grams (expected values, before cleaning)."""
++    if r.get("failed"):
++        return dict(drip=charge_g)
++    usable = charge_g * float(r.get("usable_frac", 0.0))
++    rest = max(charge_g - usable, 0.0)
++    heel = min(HEEL_CM3.get(int(cm3), 2.5) * RHO_LIQ[campaign] + DROSS[campaign] * charge_g, 0.6 * rest)
++    left = rest - heel
++    out = dict(heel=heel, oversize=left * PARTITION["oversize"], splat=left * PARTITION["splat"])
++    lo, hi = CUTS[campaign]
++    d50, sg = float(r.get("d50_um", 40.0)), float(r.get("gsd", 1.6))
++    below = lognorm_frac(d50, sg, 0.0, 250.0)
++    if below > 0 and usable > 0:
++        out["coarse"] = usable * lognorm_frac(d50, sg, hi, 250.0) / below
++        out["pan"] = usable * lognorm_frac(d50, sg, 0.0, lo) / below
++    return out
++
++
++def expected_back(p: dict, campaign: str, charge_g: float, cm3: int) -> float:
++    """The grams a typical good run gives back under ``p`` (the plan's figure for the runs not yet made)."""
++    d50 = 45.0 if campaign == "flaime_al" else 75.0
++    pr = parts(dict(usable_frac=USABLE_PLAN, d50_um=d50, gsd=1.6), charge_g, cm3, campaign)
++    return sum(g * p["recover"][k] for k, g in pr.items() if k in p["kinds"])
++
++
++class Revert:
++    """One campaign's revert pools (by design) and its ledger."""
++
++    def __init__(self, p: dict, campaign: str, seed: int):
++        self.p, self.campaign = p, campaign
++        self.rng = np.random.default_rng([int(seed), 542, 1 if campaign == "flaime_al" else 2])
++        self.pool = {}                  # design -> dict(g, comp, o, kinds)
++        self.log = []                   # one row a run: lot, design, charge, revert taken, planned, short, kinds
++        self.made = {k: 0.0 for k in KINDS}       # grams back to pools, by kind (after cleaning)
++        self.left = {k: 0.0 for k in KINDS}       # grams a run left that the switch doesn't take back
++        self.lots_checked = 0
++        self.p_fail_draws = 0
++        self.failed_by_revert = 0
++        self._plan = {}                 # (lot) -> list of planned grams per run
++
++    # ------------------------------------------------------------------------------------------- the plan
++    def plan(self, lot, did, charge_g: float, n: int, cm3: int) -> float:
++        """Grams of the lot's n charges the plan takes from revert (the bill is that much less)."""
++        p = self.p
++        have = self.pool.get(did, {}).get("g", 0.0)
++        back = expected_back(p, self.campaign, charge_g, cm3) if p["within_lot"] else 0.0
++        out = []
++        for _ in range(n):
++            g = min(p["cap"] * charge_g, have)
++            out.append(g)
++            have = have - g + back
++        self._plan[lot] = out
++        return float(sum(out))
++
++    def take(self, lot, did, slot: int, comp: dict, charge_g: float, redo=False) -> tuple:
++        """(the charge's composition, revert share, grams short) for run ``slot`` of the lot; a redo takes what the
++        pool has up to the cap (its cup is bought then, less this)."""
++        p = self.p
++        pl = self._plan.get(lot, [])
++        want = min(p["cap"] * charge_g, self.pool.get(did, {}).get("g", 0.0)) if redo else \
++            (pl[slot] if slot < len(pl) else 0.0)
++        pool = self.pool.get(did)
++        g = min(want, pool["g"]) if pool else 0.0
++        short = 0.0 if redo else max(want - g, 0.0)
++        if g <= 1e-9:
++            self.log.append(dict(lot=lot, design=did, slot=slot, redo=redo, charge_g=round(charge_g, 2), revert_g=0.0,
++                                 planned_g=round(want, 2), short_g=round(short, 2)))
++            return comp, 0.0, short
++        s = g / charge_g
++        mix = {e: (1 - s) * comp.get(e, 0.0) + s * pool["comp"].get(e, 0.0) for e in set(comp) | set(pool["comp"])}
++        f = g / pool["g"]
++        kinds = {k: v * f for k, v in pool["kinds"].items()}
++        for k in pool["kinds"]:
++            pool["kinds"][k] *= (1 - f)
++        pool["g"] -= g
++        self.log.append(dict(lot=lot, design=did, slot=slot, redo=redo, charge_g=round(charge_g, 2), revert_g=round(g, 2),
++                             planned_g=round(want, 2), short_g=round(short, 2),
++                             kinds={k: round(v, 2) for k, v in kinds.items() if v > 0.005}))
++        self._last = (s, kinds)
++        return mix, s, short
++
++    def effects(self, r: dict, s: float) -> tuple:
++        """The revert's oxygen and its extra failure chance on run ``r`` (a revert share ``s``). -> (run, failed by it)"""
++        if s <= 0:
++            return r, False
++        _, kinds = self._last
++        tot = sum(kinds.values()) or 1.0
++        sol = sum(v for k, v in kinds.items() if k in SOLID) / tot
++        o = self.p["o_ppm"][self.campaign]
++        dO = s * (sol * o["solid"] + (1 - sol) * o["powder"])
++        r = dict(r)
++        if r.get("oxygen_ppm") is not None and not r.get("failed"):
++            r["oxygen_ppm"] = float(r["oxygen_ppm"]) + dO
++        r["revert_share"] = s
++        self.p_fail_draws += 1
++        if not r.get("failed") and self.rng.random() < s * self.p["p_fail"]:
++            self.failed_by_revert += 1
++            return dict(r, failed=True, usable_frac=0.0, failed_by="revert"), True
++        return r, False
++
++    def add(self, did, r: dict, charge_g: float, cm3: int):
++        """A finished run's revert into its design's pool (the kinds the switch takes, after cleaning)."""
++        pr = parts(r, charge_g, cm3, self.campaign)
++        comp = r.get("composition") or {}
++        got = {}
++        for k, g in pr.items():
++            if k in self.p["kinds"]:
++                got[k] = g * self.p["recover"][k]
++            else:
++                self.left[k] += g
++        g = sum(got.values())
++        if g <= 0:
++            return 0.0
++        pool = self.pool.setdefault(did, dict(g=0.0, comp={}, o=0.0, kinds={}))
++        tot = pool["g"] + g
++        pool["comp"] = {e: (pool["g"] * pool["comp"].get(e, 0.0) + g * comp.get(e, 0.0)) / tot
++                        for e in set(pool["comp"]) | set(comp)}
++        pool["g"] = tot
++        for k, v in got.items():
++            pool["kinds"][k] = pool["kinds"].get(k, 0.0) + v
++            self.made[k] += v
++        return g
++
++    # ------------------------------------------------------------------------------------------- the report
++    def report(self, prices_usd_kg: float | None = None) -> dict:
++        rows = self.log
++        charge = sum(x["charge_g"] for x in rows)
++        taken = sum(x["revert_g"] for x in rows)
++        stranded = sum(v["g"] for v in self.pool.values())
++        designs_used = len({x["design"] for x in rows if x["revert_g"] > 0})
++        out = dict(params={k: (list(v) if isinstance(v, tuple) else v) for k, v in self.p.items()},
++                   runs=len(rows), charge_g=round(charge, 1), revert_g=round(taken, 1),
++                   new_g=round(charge - taken, 1), share=round(taken / charge, 4) if charge else 0.0,
++                   short_g=round(sum(x["short_g"] for x in rows), 1),
++                   made_g={k: round(v, 1) for k, v in self.made.items() if v > 0},
++                   not_taken_g={k: round(v, 1) for k, v in self.left.items() if v > 0},
++                   stranded_g=round(stranded, 1), designs_with_pool=len(self.pool), designs_used=designs_used,
++                   lots_checked=self.lots_checked, failed_by_revert=self.failed_by_revert,
++                   runs_with_revert=sum(1 for x in rows if x["revert_g"] > 0))
++        if prices_usd_kg is not None:
++            out["usd_saved_at_mean_price"] = round(taken / 1000.0 * prices_usd_kg, 2)
++        return out
+diff --git a/vertical-lab/twin/round6b.py b/vertical-lab/twin/round6b.py
+index d60a57cc..fc505258 100644
+--- a/vertical-lab/twin/round6b.py
++++ b/vertical-lab/twin/round6b.py
+@@ -273,6 +273,27 @@ class Campaign6b(R6.Campaign6):
+         self.queue_refused = {}                    # action kind -> times not admitted for a long queue
+         self.supply_opt = (getattr(facility, "opts", None) or {}).get("supply") or None   # the supply limit, or None
+         self.supply_refused = {}                   # action kind -> times not admitted for metal on a late order
++        # issue 542 (a proposal): the atomizer's revert back into later charges of the same design (twin/revert.py);
++        # None unless the run's options ask for it, and then nothing below draws from the campaign's own streams
++        from twin import revert as RV
++        p_rv = RV.of(getattr(facility, "opts", None))
++        self.rv = RV.Revert(p_rv, spec.key, spec.seed) if p_rv else None
++        self.rv_usd = dict(planned=0.0, redo=0.0, short=0.0)
++
++    def _bill_usd(self, comp, kg, t_h) -> float:
++        """The metal in ``kg`` of a charge of ``comp`` at the day's market price (issue 542's ledger only)."""
++        day = t_h / H
++        return float(sum(q * self.market.price(supply.ITEMS[it], day)
++                         for it, q in supply.charge_bill(self.key, comp, kg).items()))
++
++    def revert_report(self) -> dict | None:
++        """Issue 542: what the revert switch did in this campaign (None when it is off)."""
++        if self.rv is None:
++            return None
++        r = self.rv.report()
++        r["usd"] = {k: round(v, 2) for k, v in self.rv_usd.items()}
++        r["usd_saved"] = round(self.rv_usd["planned"] + self.rv_usd["redo"] - self.rv_usd["short"], 2)
++        return r
+ 
+     # ---------------------------------------------------------------------------------------- noise (switch 4)
+     def _route(self, steps, ready_h, what, changeover=False, tag=None, handles=None):
+@@ -533,18 +554,25 @@ class Campaign6b(R6.Campaign6):
+         p_plan = float(C.Campaign.charge_plan(self, a)[4])         # the crucible plan's own risk (an input)
+         R = self.fac.res.get("atomizer")
+         p_learn = float(R.p_fail()) if (isinstance(R, R4.Resource4) and R.curve) else 0.0
+-        bill = supply.charge_bill(self.key, comp, kg * n)
++        rv = self.rv                               # issue 542: None unless opts['revert']
++        pk = (did, round(float(now_h), 4), n)
++        plan_kg = rv.plan(pk, did, kg * 1000.0, n, cm3) / 1000.0 if rv is not None else 0.0
++        bill = supply.charge_bill(self.key, comp, kg * n - plan_kg)
++        if plan_kg > 0:
++            self.rv_usd["planned"] += self._bill_usd(comp, plan_kg, now_h)
+         cons = dict(C.AL_RUN_CONSUMABLES if al else C.CU_RUN_CONSUMABLES)
+         for k, q in extra.items():
+             if k in supply.ITEMS:
+                 cons[k] = q
+         one = supply.charge_bill(self.key, comp, kg)               # a redo's new cup
++        cons_one = {}
+         for k, q in cons.items():
+             if k == "bn_spray" and al:
+                 continue
+             if k in supply.ITEMS:
+                 bill[k] = bill.get(k, 0.0) + q * n
+                 one[k] = one.get(k, 0.0) + q
++                cons_one[k] = q
+         ready = self._materials(bill, now_h)
+         lot_id = next(self.ids)
+         tag = dict(design=did, node="powder", sample=f"L{lot_id}")
+@@ -559,23 +587,47 @@ class Campaign6b(R6.Campaign6):
+         t = t_r
+         FR = self._frng
+         stopped, scrap = None, 0
++        redo_take = None                           # issue 542: a redo's charge, taken from the pool when it was bought
+         for i in range(n):
+             for att in range(1 + (FAIL["redo"] if fon else 0)):
++                comp_run, s_rv = comp, 0.0
++                if rv is not None:
++                    if redo_take is not None:
++                        (comp_run, s_rv), redo_take = redo_take, None
++                    else:
++                        comp_run, s_rv, short = rv.take(pk, did, i, comp, kg * 1000.0)
++                        if short > 0:                      # the pool came up short of the plan: buy it now
++                            t = max(t, self._materials(supply.charge_bill(self.key, comp, short / 1000.0), t))
++                            self.rv_usd["short"] += self._bill_usd(comp, short / 1000.0, t)
++                    if s_rv > 0:
++                        pre = [("operator", rv.p["clean_h"])] if rv.p["clean_h"] > 0 else []
++                        if i > 0 and rv.p["within_lot"] and rv.p["sieve_h"] > 0 and \
++                                any(k in ("coarse", "pan") for k in rv.p["kinds"]):
++                            pre.append(("sieve", rv.p["sieve_h"]))
++                        if pre:
++                            t_r, u = self._route(pre, t, "revert", tag=dict(tag, run=len(runs)))
++                            usd += u
++                            t = t_r
+                 t_r, u = self._route([("atomizer", run_h)], t, "atomize", changeover=True,
+                                      tag=dict(tag, run=len(runs)))
+                 usd += u
+                 t = t_r
+-                r = self.truth.atomize(comp, proc, TL, self.rng)
++                r = self.truth.atomize(comp_run, proc, TL, self.rng)
+                 by_add = False
+                 if p_add > 0 and not r["failed"] and self.rng.random() < p_add:
+                     r = dict(r, failed=True, usable_frac=0.0)
+                     by_add = True
++                if rv is not None and s_rv > 0:
++                    r, by_rv = rv.effects(r, s_rv)
++                    by_add = by_add or by_rv
+                 if non:
+                     r = self._usable(r)
+                 r["charge_g"] = kg * 1000.0
+                 r["crucible_cm3"] = cm3
+                 rec = dict(t=round(t, 2), lot=lot_id, design=did, slot=i, attempt=att, ok=not r["failed"])
+                 runs.append(r)
++                if rv is not None:
++                    rv.add(did, r, kg * 1000.0, cm3)
+                 if not fon:                        # round 6's routine: a failed run is simply lost
+                     break
+                 if not r["failed"]:
+@@ -594,7 +646,17 @@ class Campaign6b(R6.Campaign6):
+                 if diag == "transient" and att < FAIL["redo"]:
+                     rec["then"] = "redo"
+                     self.atom_ledger.append(rec)
+-                    t1 = self._materials(dict(one), t)
++                    if rv is not None:                     # issue 542: the redo's cup from the failed run's metal
++                        rc, rs, _ = rv.take(pk, did, i, comp, kg * 1000.0, redo=True)
++                        redo_take = (rc, rs)
++                        b1 = supply.charge_bill(self.key, comp, kg * (1.0 - rs))
++                        for k, q in cons_one.items():
++                            b1[k] = b1.get(k, 0.0) + q
++                        if rs > 0:
++                            self.rv_usd["redo"] += self._bill_usd(comp, kg * rs, t)
++                        t1 = self._materials(b1, t)
++                    else:
++                        t1 = self._materials(dict(one), t)
+                     t_r, u = self._route([("shop", cup_h), ("doser", 1.0)], max(t, t1), "charge",
+                                          tag=dict(tag, redo=True))
+                     usd += u
+@@ -615,6 +677,10 @@ class Campaign6b(R6.Campaign6):
+             steps2.append(("xrf", 0.5))
+         if a.get("icp"):
+             steps2.append(("byu_icpms", 0.1))
++        rv_share = [float(r.get("revert_share", 0.0)) for r in runs]
++        if rv is not None and max(rv_share or [0.0]) > 0 and rv.p["icp"] and not a.get("icp"):
++            steps2.append(("byu_icpms", 0.1))      # issue 542: a lot with revert in it gets the chemistry check
++            rv.lots_checked += 1
+         t_r, u = self._route(steps2, t, "powder QC", tag=tag)
+         usd += u
+         self.charge(now_h, usd, "powder stations")
+@@ -634,6 +700,8 @@ class Campaign6b(R6.Campaign6):
+         self._lot_truth[lot_id] = dict(composition=true_comp, oxygen_ppm=ox, satellite_frac=sat, carbon_ppm=carbon,
+                                        runs=runs, reuse=0.0, crucible_cm3=cm3)
+         meas = dict(runs=len(runs), failed_runs=len(runs) - len(good), cut_g=cut_g, crucible_cm3=cm3)
++        if rv is not None:
++            meas["revert_share"] = round(float(np.mean(rv_share)) if rv_share else 0.0, 4)
+         smp = self._lsample(lot_id, did)
+         y = self._m("yield", smp)
+         meas["yield"] = y
+diff --git a/vertical-lab/twin/tests/test_revert.py b/vertical-lab/twin/tests/test_revert.py
+new file mode 100644
+index 00000000..f17ca842
+--- /dev/null
++++ b/vertical-lab/twin/tests/test_revert.py
+@@ -0,0 +1,83 @@
++"""Issue 542's revert switch (twin/revert.py): parsing, the run's mass balance, and the pool's ledger. The switch off
++leaving a run unchanged is checked on whole runs (notes/recycling.md in byu-vcl PR for issue 542: the same event-log
++sha256 for #427's tree and the patched tree with the switch off)."""
++import numpy as np
++import pytest
++
++from twin import revert as RV
++
++
++def test_off_by_default():
++    assert RV.of(None) is None
++    assert RV.of({}) is None
++    assert RV.of(dict(revert=None)) is None
++    assert RV.of(dict(revert=False)) is None
++    assert RV.of(dict(revert="off")) is None
++    assert RV.label(None) is None
++
++
++def test_parsing_and_labels():
++    p = RV.of(dict(revert=True))
++    assert p["kinds"] == RV.SOLID and p["cap"] == 0.5
++    assert RV.of(dict(revert="coarse"))["kinds"] == RV.SOLID + ("coarse",)
++    assert RV.label("coarse") == "rev-coarse"
++    assert RV.label(dict(kinds="solid", cap=0.3)) == "rev-solid-cap0.3"
++    with pytest.raises(ValueError):
++        RV.of(dict(revert=dict(nonsense=1)))
++    with pytest.raises(ValueError):
++        RV.of(dict(revert=dict(kinds=("gold",))))
++
++
++@pytest.mark.parametrize("campaign,charge", [("flaime_al", 158.1), ("onr_cu", 1239.8)])
++def test_parts_balance(campaign, charge):
++    r = dict(usable_frac=0.85, d50_um=60.0, gsd=1.6, failed=False)
++    pr = RV.parts(r, charge, 225, campaign)
++    usable = 0.85 * charge
++    solid = pr["heel"] + pr["oversize"] + pr["splat"]
++    # heel + oversize + splat are 1 - (filter + unaccounted) of the rest
++    rest = charge - usable
++    assert solid < rest and solid > 0.6 * rest
++    assert pr["coarse"] + pr["pan"] < usable
++    failed = RV.parts(dict(failed=True), charge, 225, campaign)
++    assert failed == dict(drip=charge)
++
++
++def test_pool_plan_take_add():
++    p = RV.of(dict(revert="solid"))
++    rv = RV.Revert(p, "flaime_al", seed=0)
++    comp = {"Al": 90.0, "Si": 10.0}
++    lot = ("d", 0.0, 2)
++    planned = rv.plan(lot, 7, 158.0, 2, 225)
++    back = RV.expected_back(p, "flaime_al", 158.0, 225)
++    assert planned == pytest.approx(min(0.5 * 158.0, back))
++    mix, s, short = rv.take(lot, 7, 0, comp, 158.0)
++    assert s == 0.0 and short == 0.0 and mix == comp
++    run = dict(failed=False, usable_frac=0.85, d50_um=60.0, gsd=1.6, composition={"Al": 90.2, "Si": 9.8})
++    got = rv.add(7, run, 158.0, 225)
++    assert got == pytest.approx(back, rel=0.05)
++    mix, s, short = rv.take(lot, 7, 1, comp, 158.0)
++    assert s == pytest.approx(planned / 158.0)
++    assert mix["Si"] == pytest.approx((1 - s) * 10.0 + s * 9.8)
++    rep = rv.report()
++    assert rep["revert_g"] == pytest.approx(planned, abs=0.05)
++    assert rep["new_g"] == pytest.approx(2 * 158.0 - planned, abs=0.05)
++    # another design's pool is never touched
++    assert rv.pool.get(8) is None
++    mix, s, short = rv.take(("e", 0.0, 1), 8, 0, comp, 158.0, redo=True)
++    assert s == 0.0
++
++
++def test_effects_oxygen_and_failure_stream():
++    p = RV.of(dict(revert=dict(kinds="solid", p_fail=1.0)))
++    rv = RV.Revert(p, "flaime_al", seed=3)
++    rv.pool[1] = dict(g=100.0, comp={"Al": 100.0}, o=0.0, kinds={"heel": 100.0})
++    rv._plan[("x",)] = [50.0]
++    _, s, _ = rv.take(("x",), 1, 0, {"Al": 100.0}, 100.0)
++    r, failed = rv.effects(dict(failed=False, oxygen_ppm=500.0, usable_frac=0.9), s)
++    # with p_fail = 1, a half-revert charge fails half the time; its own stream, not the campaign's
++    assert isinstance(failed, bool)
++    if not failed:
++        assert r["oxygen_ppm"] == pytest.approx(500.0 + 0.5 * 300.0)
++    a = [RV.Revert(p, "flaime_al", seed=3).rng.random() for _ in range(2)]
++    assert a[0] == a[1]
++    assert np.isfinite(rv.report()["share"])

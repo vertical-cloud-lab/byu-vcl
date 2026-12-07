@@ -3117,6 +3117,28 @@ goes, and how to cut it.
   where a unit sets capped bottles (`waste_station.py`, [still](out/waste_station_still.png)); powder waste stays at
   the atomizer cell and never rides a MiR.
 
+## Recycling across the whole alloy workflow (`recycling.py`, issue 542)
+
+[Issue 542](https://github.com/vertical-cloud-lab/byu-vcl/issues/542), from Ju Li's suggestion (via Sterling): treat
+recycling as part of the workflow, not an afterthought. The write-up is [`notes/recycling.md`](notes/recycling.md).
+[`recycling.py`](recycling.py) covers every stream from charge to tested part: its mass a run, a twin campaign and a
+year, and its route (back into the printer, back into the atomizer, out to the supplier or a recycler, hazardous waste,
+or kept), with what that route needs (check, acceptance, cycles, cleaning and safety, segregation, record).
+
+![Material flow, kg a year](out/recycling_flow.png)
+
+- **The biggest metal stream is the machining chips**: 56 % of every bar the cell turns into cups. That is 255 kg a
+  year at one alloy a day and 2.3 t at ten. They are clean, single-metal and worth the most: 4N-5N Al chips are worth
+  $141-406/kg as base metal and $0.3-0.7/kg as scrap turnings. They go back to the supplier.
+- **In-loop reuse helps a composition search less than production**, because metal can go back only into the same
+  composition. Solid revert (skulls, splats, drips) replaces 8-10 % of an Al composition's metal in the twin's
+  campaigns, against 13.5 % in production, and 10-11 % of a Cu composition's, against 12.9 %.
+- **No new floor station.** Revert goes in a jar per composition in the jar store; unfused powder goes back through the
+  sieve cell; chips stay in the cell's two bins. A briquetter isn't worth it at 6.4 kg of chips a day; a press pilot is
+  optional.
+- **The twin's revert switch is a proposal for PR #427** ([`out/recycling/twin_revert_427.patch`](out/recycling/twin_revert_427.patch)):
+  off by default, with the same event log as PR #427's tree when off.
+
 ## The trays' UPSs: real units, sized tray by tray (`ups.py`)
 
 Sterling, PR #318, 2026-11-18: "identify real UPS's rather than what looks like a placeholder there, and we might

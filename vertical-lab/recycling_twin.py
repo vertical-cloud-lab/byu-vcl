@@ -2,10 +2,18 @@
 """The twin's side of issue 542 (recycling), run against a checkout of PR #427's branch (claude/twin-round6).
 
     python3 recycling_twin.py lots <twin>/vertical-lab/out/twin6/events out/recycling/twin_lots.json
+    python3 recycling_twin.py sens <dir of driver runs> out/recycling/twin_sens.json
 
 ``lots``: lot statistics from PR #427's committed event logs (round 6, 730 days, 16 seeds an arm): per arm and
 campaign, atomizer runs, lots, compositions, prints and DED deposits, and the share of runs with an earlier run of the
 same composition (the runs in-loop revert can feed). recycling.py reads the result; it needs numpy only.
+
+``sens``: the revert switch's sensitivity (out/recycling/twin_sens.json). Each run is one call of the driver in
+out/recycling/twin_driver.py, in a PR #427 tree with out/recycling/twin_revert_427.patch applied, on round 6c's grid
+settings (generous stock, r6c and dec4 on, the fast policy, two years); each summary is committed beside it under
+out/recycling/twin_sens/. Per run and campaign: runs and compositions (from the event log's atomizer bookings), the
+metal charged and bought, the revert share, what it saved and stranded, the runs it failed, and the outcomes (the best
+new alloy, new alloys, builds, waits).
 """
 import collections
 import glob
@@ -16,6 +24,64 @@ import re
 import sys
 import numpy as np
 
+METAL = {"flaime_al": None, "onr_cu": None}   # every stock item but these is metal for a charge or a blend
+NOT_METAL = {"argon", "build_plate", "cc_plate", "crucible_coated", "bn_nozzle", "ded_substrate", "bn_spray"}
+CHARGE_G = {"flaime_al": 158.12, "onr_cu": 1239.75}
+
+
+def sens(src, out):
+    rows = []
+    for f in sorted(glob.glob(os.path.join(src, "*.summary.json"))):
+        sm = json.load(open(f))
+        rid = sm["run_id"]
+        ev = json.loads(lzma.decompress(open(f.replace(".summary.json", ".events.json.xz"), "rb").read()))
+        opts = sm["cfg"]["opts"]
+        row = dict(run_id=rid, lab=sm["cfg"]["lab"], seed=sm["cfg"]["seed"], days=sm["cfg"]["days"],
+                   revert=opts.get("revert") or "off", events_sha256=sm["events_sha256"], cpu_s=sm["cpu_s"],
+                   campaigns={})
+        ro = (sm.get("readouts") or {}).get("at", {})
+        last = ro[max(ro, key=float)] if ro else {}
+        for camp in ("flaime_al", "onr_cu"):
+            E = [e for e in ev["events"] if e.get("campaign") == camp]
+            at = [e for e in E if e.get("station") == "atomizer" and e.get("what") == "atomize"]
+            comps = len({e.get("design") for e in at})
+            use = ev["round6"]["stock"][camp]["use"]
+            metal_kg = sum(sum(q for _, q in v) for k, v in use.items() if k not in NOT_METAL)
+            rv = (sm.get("revert") or {}).get(camp)
+            c = sm["campaigns"][camp]
+            charged = len(at) * CHARGE_G[camp] / 1000 if not rv else rv["charge_g"] / 1000
+            bought = charged - (rv["revert_g"] / 1000 if rv else 0.0)
+            lc = (last.get("campaigns") or {}).get(camp, {})
+            row["campaigns"][camp] = dict(
+                runs=len(at), compositions=comps, runs_per_composition=round(len(at) / comps, 3) if comps else None,
+                charged_kg=round(charged, 2), bought_for_charges_kg=round(bought, 2),
+                bought_per_composition_g=round(1000 * bought / comps, 1) if comps else None,
+                metal_items_used_kg=round(metal_kg, 2),
+                revert_share=rv["share"] if rv else 0.0, revert_kg=round(rv["revert_g"] / 1000, 2) if rv else 0.0,
+                short_kg=round(rv["short_g"] / 1000, 2) if rv else 0.0,
+                stranded_kg=round(rv["stranded_g"] / 1000, 2) if rv else 0.0,
+                made_kg={k: round(v / 1000, 2) for k, v in rv["made_g"].items()} if rv else {},
+                failed_by_revert=rv["failed_by_revert"] if rv else 0, lots_checked=rv["lots_checked"] if rv else 0,
+                usd_saved=rv["usd_saved"] if rv else 0.0, best_new=round(c["best_new"], 4),
+                n_new_alloys=c["n_new_alloys"], n_lots=c["n_lots"], n_builds=c["n_builds"],
+                n_alloys_made=c["n_alloys_made"], spent_usd=round(c["spent"]),
+                metal_wait_days=lc.get("metal_wait_days"), other_wait_days=lc.get("other_wait_days"))
+        rows.append(row)
+    json.dump(dict(what="The twin's revert switch (issue 542, a proposal for PR #427): two-year runs on round 6c's grid "
+                        "settings, revert off, solid (heel, oversize, splat, drips) and coarse (with the coarse cut); "
+                        "one run each, so outcome differences are within one trajectory's noise.",
+                   source="recycling_twin.py sens over " + src, rows=rows), open(out, "w"), indent=1)
+    for r in rows:
+        for camp, c in r["campaigns"].items():
+            print(f"{r['lab']:12s} s{r['seed']} {str(r['revert']):7s} {camp:9s} runs {c['runs']:5d} comps {c['compositions']:4d} "
+                  f"bought/comp {c['bought_per_composition_g']} g share {c['revert_share']:.3f} saved ${c['usd_saved']:,.0f} "
+                  f"stranded {c['stranded_kg']} kg fail+ {c['failed_by_revert']} best {c['best_new']} new {c['n_new_alloys']} "
+                  f"builds {c['n_builds']} wait {c['other_wait_days']}")
+
+
+if len(sys.argv) >= 4 and sys.argv[1] == "sens":
+    sens(sys.argv[2], sys.argv[3])
+    sys.exit(0)
 if len(sys.argv) < 4 or sys.argv[1] != "lots":
     sys.exit(__doc__)
 src = sys.argv[2]

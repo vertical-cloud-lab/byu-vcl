@@ -1,0 +1,479 @@
+# Recycling across the whole alloy workflow (issue 542)
+
+Sterling, on [PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318): "at Ju Li's suggestion, would be good
+to consider recycling during the full vertical lab / alloy workflow." Ju Li (MIT) suggested treating recycling as part
+of the workflow, not an afterthought. Until this note the lab's metal left as scrap. `waste.py` sent splats, failed
+runs' drips, tested specimens, retired plates and EDM wire to "recycle or reuse" by alloy family, and nothing went
+back into the atomizer or the printer. This is the design and analysis for closing that loop, as
+[issue 542](https://github.com/vertical-cloud-lab/byu-vcl/issues/542) asks. It renders no clips.
+
+Files:
+
+- [`recycling.py`](../recycling.py) → [`out/recycling_model.json`](../out/recycling_model.json) and
+  [`out/recycling_flow.png`](../out/recycling_flow.png). It covers every stream from charge to tested part: its mass a run,
+  a twin campaign and a year, its route, and what that route needs. It also has the in-loop model, the money and the
+  floor. `python3 recycling.py markdown` prints this note's tables.
+- [`waste.py`](../waste.py): the old "recycle or reuse" route is now two, **reused in the loop** and **sent out**, and the
+  machining chips are booked ([`notes/waste.md`](waste.md)).
+- [`recycling_twin.py`](../recycling_twin.py): the twin's side, run against PR #427's branch.
+  - `lots` reads PR #427's 192 committed event logs into [`out/recycling/twin_lots.json`](../out/recycling/twin_lots.json).
+  - `sens` summarizes the revert switch's runs into [`out/recycling/twin_sens.json`](../out/recycling/twin_sens.json).
+- [`out/recycling/twin_revert_427.patch`](../out/recycling/twin_revert_427.patch): the twin's revert switch. It is a
+  **proposal for PR #427**, not applied there; [section 5](#5-the-twin-a-proposal-for-pr-427) covers it.
+
+## In short
+
+- **The biggest metal stream is one nobody had booked: the machining chips.** The cell turns 56 % of every bar into
+  chips. That is 255 kg a year at one alloy a day and 2.3 t at ten, more than all the atomizer's and printer's metal
+  scraps together. The chips are also the cleanest scrap the lab makes: one metal per bin, alcohol the only lubricant,
+  the bar's own heat. And they are worth the most. 4N-5N aluminum chips are worth $141-406/kg as base metal and
+  $0.3-0.7/kg as scrap turnings. Copper chips are worth $42-90/kg as base metal and $9-10/kg as No. 1 copper.
+- **In-loop reuse helps a composition search less than it helps production, but not by as much as you'd fear.** Metal
+  can go back only into a later charge of the *same composition*. In the twin every Al composition runs twice and most
+  Cu compositions three times, so the first run of each has nothing to take. Two things soften that:
+  - the twin's lots are back-to-back runs of one composition;
+  - a failed run's metal always goes into its own redo.
+
+  Solid revert (skulls, splats, oversize, drips) then replaces **8-10 % of the metal an Al composition needs, against
+  13.5 % in production** (61-74 % of production's saving), and **10-11 % for Cu against 12.9 %** (76-86 %). Adding the
+  coarse powder cut raises the Al figure to 23-30 % (production 45 %).
+  - Against waste.py's schedules, only **46 % of runs at one a day and 28 % at ten** have an earlier run of their
+    composition, because most alloys get a single screening run.
+- **What it saves is modest next to the chips.** In-loop revert is 18 kg a year at one a day and 127 kg at ten: $700-4,300
+  and $5,200-31,000 of metal. The chips, reused as base metal or credited by the supplier, are worth $10,000-42,000 a
+  year at one a day and $97,000-380,000 at ten.
+- **The twin agrees on the shares and shows a cost the arithmetic misses.**
+  - Its revert switch, run on round 6c's grid settings, puts revert at 8 % of the Al charges and 8 % of the Cu charges
+    (solid), and 29 % and 11 % with the coarse cut.
+  - Remelting the coarse cut needs a sieving step before each run. In the twin that step backs up the sieve, and the Al
+    campaign's waits more than double ([section 3](#3-what-recycling-changes-for-a-composition-search)).
+- **No new floor station is needed.**
+  - Revert goes in a jar per composition in the jar store, not in a bin at the atomizer. A bin would gather many
+    compositions' metal in one place.
+  - Unfused powder goes back through the sieve cell, as the twin already assumes.
+  - Chips stay in the machining cell's two bins (one per metal) and go back to the supplier.
+  - A chip briquetter is not worth buying: the smallest is rated 20-100 kg/h, against the lab's 6.4 kg a day at ten a
+    day.
+  - A 20 t shop press for chip pucks is an optional pilot. It is not placed.
+- **Where the literature is thin** ([its own section](#where-the-literature-is-thin-and-which-numbers-are-ours)):
+  - nothing covers ultrasonic atomization of aluminum chips or aluminum AM scrap;
+  - revert limits rest on one die-casting study (70:30 primary to returns), with nothing quantitative for copper or for a
+    melt this small;
+  - most of the masses here are ours.
+
+![Material flow, kg a year](../out/recycling_flow.png)
+
+[`out/recycling_flow.png`](../out/recycling_flow.png): where the metal goes in a year at one alloy a day, with ten a
+day in parentheses. Blue arrows are reuse in the loop, violet ones are sent out, orange is hazardous waste and the
+dashed gray is kept until the lab decides.
+
+## 1. Every stream, from charge to tested part
+
+Masses come from three places:
+
+- **the twin**, PR #427 at `8abda27`:
+  - `atomize_yield.py`'s partition of a run;
+  - `campaign.py`'s builds and deposits;
+  - `reuse.py`'s returns;
+  - the round 6 event logs for how many runs and compositions a campaign makes;
+- **`waste.py`'s rates** for a year at one alloy a day (the finale's year) and at ten (PR #332's R11);
+- **`machining.py`** for the bar and the chips.
+
+The cut shares (how much of the usable powder is in the printer's cut, above it, below it) use an assumed size
+distribution (d50 55 µm for Al and 70 µm for Cu, gsd 1.6). That assumption is ours. The twin draws its own per run.
+
+The table's "twin campaign" is two years of the vertical lab's Al and Cu campaigns under BOFN-3 (round 6's event logs,
+16 seeds, the mean). Its Cu chips assume the cups are machined as `machining.py` has it. The twin itself charges Cu as
+rod pieces, which leave a saw's kerf rather than chips, so the Cu chips are an upper bound.
+
+<!-- streams -->
+| Stage | Stream | Al, twin | Cu, twin | Twin campaign, 2 years (vertical, BOFN-3): Al | Cu | A year at one a day | at ten | Route until now | Route proposed |
+|---|---|---|---|---|---|---|---|---|---|
+| charge | Machining chips from the cups and plugs (56 % of the bar) | 177 g a run | 586 g a run | 385 kg | 1.5 t | 255 kg | 2.3 t | not booked (round 21) | **back to the supplier** |
+| atomizer | On-size powder (the printer's cut) | 86 g a good run | 873 g a good run | 172 kg | 2.1 t |  |  | printer | **back into the printer, the same lot** |
+| atomizer | Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | 56 g a good run | 59 g a good run | 111 kg | 139 kg | 135 kg | 1.6 t | keep | **kept: product, record or undecided** |
+| atomizer | Fines under the cut (Al < 20 um, Cu < 45 um) | 2.3 g a good run | 196 g a good run | 4.5 kg | 460 kg |  |  | not decided | **kept: product, record or undecided** |
+| atomizer | Skull and heel left in the crucible | 7.5 g a good run | 26 g a good run | 15 kg | 61 kg |  |  | recycler | **back into the atomizer, the same composition** |
+| atomizer | Oversize and splats (> 250 um, flakes, bowl metal) | 4.4 g a good run | 56 g a good run | 8.7 kg | 131 kg | 19 kg | 171 kg | recycler | **back into the atomizer, the same composition** |
+| atomizer | A failed run's metal (skull and blob) | 158 g a failed run | 1.24 kg a failed run | 27 kg | 253 kg | 18 kg | 165 kg | recycler | **back into the atomizer, the same composition** |
+| atomizer | Filter fines and what is vacuumed | 0.7 g a good run | 8.6 g a good run | 1.3 kg | 20 kg | 4.7 kg | 43 kg | ehs | **hazardous waste (BYU Risk Management)** |
+| printer | Unfused powder from screening builds | 18 g a screening build |  | 3.9 kg |  | 9.4 kg | 114 kg | EHS (waste.py); reused in the twin | **back into the printer, the same lot** |
+| printer | Unfused powder from E8 plates | 370 g an E8 plate |  | 0.0 kg |  | 11 kg | 143 kg | kept (waste.py); reused in the twin | **back into the printer, the same lot** |
+| printer | Sieve oversize: spatter, agglomerates, sintered bits | 1.1 g a screening build |  | 0.2 kg |  |  |  | ehs | **hazardous waste (BYU Risk Management)** |
+| printer | Condensate and filter fines from the printer | 0.5 g a screening build |  | 0.1 kg |  |  |  | ehs | **hazardous waste (BYU Risk Management)** |
+| printer | Supports, failed builds' parts | 4.0 g a screening build |  | 0.9 kg |  |  |  | recycler | **to a scrap recycler, by family** |
+| printer | Build plates | 33 g a screening build |  | 7.2 kg |  |  |  | recycler | **to a scrap recycler, by family** |
+| printer | DED overspray (Cu) |  | 117 g a small DED deposit |  | 0.5 kg |  |  | reused in the twin | **back into the printer, the same lot** |
+| post | EDM wire (brass) |  |  |  |  | 51 kg | 622 kg | recycler | **to a scrap recycler, by family** |
+| post | Tested specimens, sections, offcuts |  |  |  |  | 12 kg | 150 kg | recycler | **to a scrap recycler, by family** |
+| consumables | Graphite crucibles with their BN coat |  |  |  |  | 33 kg | 306 kg | trash | **ordinary trash, if Risk Management agrees** |
+| consumables | Argon |  |  |  |  |  |  | vendor | **back to the vendor** |
+| consumables | Sieve meshes |  |  |  |  |  |  | trash | **ordinary trash, if Risk Management agrees** |
+| consumables | Vacuum pump oil |  |  |  |  | 5.2 kg | 16 kg | recycler | **to a scrap recycler, by family** |
+<!-- /streams -->
+
+Notes on the table:
+
+- **The atomizer's split** is the twin's at its expected values. A good run's charge less its usable powder (91 %) is
+  the heel and skull (2.5 cm³ of melt plus a dross skin), then 30 % oversize, 35 % splats, 10 % filter fines and 25 %
+  unaccounted. A failed run leaves the whole charge as a skull and a blob. `waste.py` books 90 % of it.
+- **The printer's split**:
+  - A screening kit spreads 30 g and fuses 12 g; an E8 plate spreads 440 g and fuses 70 g (the twin's `campaign.py`).
+  - Sieve oversize, condensate, supports and failed parts are a few grams a build. Those figures are ours; nothing in
+    the twin or the literature gives them for a 55 mm kit.
+  - Plates: Materialise's figure is about 30 resurfacings a plate.
+- **Post-processing has no lathe.** In this route the only machining is the charge cups'. The specimens are cut by wire
+  EDM, whose offcuts are the alloy plus a recast layer that carries Cu and Zn from the wire (about 14 µm on aluminum in
+  one study). So **"machining chips" here means the cups' chips**, which come before the atomizer, not after.
+- **Consumables**:
+  - Crucibles last 15 runs (`upkeep.py`), one per family; crucible makers say never to switch one between Al and Cu.
+  - Argon goes back to the gas supplier in its cylinders. Small-scale argon recovery shows up only in patents.
+  - Sieve meshes: one set per family, as vendors suggest. No lifetime data was found.
+  - Pump oil is used oil under 40 CFR 279.
+
+## 2. Each stream's route, and what it needs
+
+The routes:
+
+- **back into the printer**, into the same lot;
+- **back into the atomizer**, into the same composition's next charge;
+- **back into a charge as base metal**: the chips, which are the pure base metal and so fit any composition of their
+  family;
+- **back to the supplier**, or **to a scrap recycler by family**;
+- **hazardous waste** (BYU Risk Management);
+- **kept** (product, record, or undecided).
+
+The figure's first rule follows from the campaign itself: **a composition's metal goes back only into that
+composition.** A revert pool per alloy family, as a foundry runs it, would put one composition's metal into another's
+charge. That ends the composition search's control of its own data point.
+
+<!-- needs -->
+| Stream | Check | Accept if | Cycles, and what limits them | Cleaning, handling, safety | Kept apart by | The record |
+|---|---|---|---|---|---|---|
+| Machining chips from the cups and plugs (56 % of the bar) | none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and O on the first lots | send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); reuse: the bar's own certificate (4N-5N Al, C10100 Cu), O no higher than the bar's + 100 ppm (ours) | once: they are the bar's metal; oxide per gram (Puga 2009: loose swarf melts badly; Palimaka 2020: pressed at 500 MPa, 88 % recovered); a puck at 1.6 g/cm3 fills the crucible 1.7 times faster than solid | alcohol MQL only (machining.md), so they need no de-oiling; kept dry, lidded, per metal; sharp: chip hook and gloves (safety/sharps-broken-glass.md); Al fines from chips are combustible: never blown with air | one bin per metal already (machining.md); a bar lot per bin fill | bin: metal, bar heat and lot, kg, dates |
+| On-size powder (the printer's cut) | the lot's powder QC as now (PSD, SEM, ICP-MS) | the lot's |  | NFPA 484/660 (grounded jars, no compressed air) | one jar per lot | lot: design, runs, mass, QC files |
+| Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet; O and N by inert-gas fusion (ASTM E1019/E1447; Test Metals $100 O+N), H for Al (subcontracted) | as a virgin charge of the design; O no more than the virgin lot's + 300 ppm (ours) | one remelt (ours): each remelt takes the volatile elements again (Mg, Zn: Smalcerz 2021; Mn: Zrodowski 2021); powder's oxide (more surface per gram than any solid revert) and the cap | none; it is sieved and dry; combustible powder: moved in a grounded, lidded jar; never compressed | one composition's own jar, never pooled by family | jar: design, parent lot and runs, cut, mass |
+| Skull and heel left in the crucible | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | every run of the composition (it is the composition); BN flakes and dross: inclusions that can block the nozzle | dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h); solid; cut edges | the composition's own revert jar | revert jar: design, the runs it came from, kinds, grams, O added |
+| Oversize and splats (> 250 um, flakes, bowl metal) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | as the heel; thin flakes carry the most oxide of the solid kinds | lifted off the plate and bowl, sieved off the powder at 250 um; solid | the composition's own revert jar | as the heel |
+| A failed run's metal (skull and blob) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | the redo takes up to half its charge from it; the cap | as the heel; solid | the composition's own revert jar | as the heel |
+| Unfused powder from screening builds | the lot's PSD and O at each return (the twin's reuse state); ICP-MS only if the lot changes | see notes/recycling.md: O and PSD drift limits per family | see the notes; oxygen pickup (about 50 ppm a build for 45 um AlSi10Mg, reuse.py), spatter and satellites, the d50 drifting up about 1 % a build | sieved at the cut's top (63 um Al) in the sieve cell, under a lid; tumbled into the lot's jar; NFPA 484/660: sieve bonded and grounded, containers bonded before a transfer | only into its own lot; the printer and its collector emptied between alloys | lot: reuse cycles, grams back, O and PSD after each |
+| Unfused powder from E8 plates | as above | as above | as above; as above | as above; as above | as above | as above |
+| DED overspray (Cu) | PSD and O at each return | see the notes | see the notes; agglomerates and oxidized shells (Terrassa 2018, via reuse.py) | swept, sieved to 45-150 um; Cu powder: much less ignitable, kept apart from Al | only into its own lot | as the LPBF lots |
+<!-- /needs -->
+
+### 2.1 Chemistry checks and their limits
+
+A composition search's alloys have no specification, so **the acceptance limit for anything reused is the one its own
+virgin lot has to meet**: the design's composition within the campaign's tolerance, checked by the in-house ICP-MS. The
+twin books that check (`byu_icpms`, 0.1 h) on every lot with revert in it.
+
+Oxygen, nitrogen and hydrogen go outside. Test Metals (2026 schedule) charges $100 for O and N by inert-gas fusion
+(ASTM E1019/E1447) and $85 for chemistry, plus $45 to melt chips or powder; H is subcontracted. For reuse, the check
+is relative: **a lot with revert in it may carry no more oxygen than the composition's virgin lot plus a margin**. The
+margins assumed here are ours: 300 ppm for Al solid revert, 100 ppm for Cu, half those for powder. The twin adds that
+oxygen in proportion to the revert share.
+
+The literature gives no oxygen limit for the alloys being searched. What it gives is the size of the effects:
+
+- **Remelting can clean metal as well as dirty it.** Müller et al. (2023) atomized uncleaned CuAl10Ni5Fe5 grinding chips
+  in a rePowder and got 77 % powder. The oxygen fell from 0.0727 % in the chips to 0.0125 % in the powder, below a
+  gas-atomized reference's 0.0196 %, because the slag floated off.
+- **Volatile elements go with every melt.**
+  - An ultrasonic atomizer took a gold alloy's Zn from 2.42 to 0.90 wt % in one melt, and Mn evaporated (Żrodowski et
+    al. 2021).
+  - Al-6.3Zn in a vacuum induction furnace lost about 18 % of its Zn at 1,000 Pa and about 80 % at 10 Pa (Smalcerz et al.
+    2021).
+  - Off-spec Scalmalloy remelted in salt lost most of its Mg, 4.6 to 0.25-0.95 wt % (Becker & Friedrich 2021).
+
+  So a revert-bearing charge of a Mg-, Zn- or Li-bearing composition is a different composition unless the lab tops
+  those elements back up. The twin's truth melts the revert part a second time, so it takes these elements twice.
+- **Chamber carry-over is real at this scale.** Żrodowski et al. traced Fe in later powders to changeover between
+  alloys, and found composition "sensitive to thorough cleaning of the chamber".
+
+### 2.2 Reuse cycles, blends and what limits them
+
+POWDER_REUSE
+
+For revert in the atomizer:
+
+- Gaspar et al. (2022) recommend 70:30 primary metal to returns in aluminum die casting. More returns changed the
+  chemistry, lowered properties and raised porosity.
+- Gas atomizers routinely remelt everything outside their cut in the next batch. Samuel et al. (2024) put the 38-75 µm
+  yield at about 35 %, "the remainder ... generally being remelted in a subsequent batch".
+- SSAB remelts its coarse fraction; over 40+ batches with 0-30 % recycled powder, Si fell and N rose, while O and C
+  held steady (Kazi et al. 2025).
+
+The twin's cap, at most half a charge from revert, sits between these. It is ours.
+
+### 2.3 Cleaning, handling and safety
+
+The rules already in force for metal powder carry over: grounded jars, a vacuum per family, no compressed air, filters
+under sand (`notes/waste.md`, `notes/atom_vacuum.md`). Reuse adds:
+
+- **Sieving returns.** NFPA 484's AM chapter (2022 draft; the standard is now NFPA 660, chapter 22) wants:
+  - the sieve bonded and grounded, and containers bonded before a transfer;
+  - tramp metal removed before sieving;
+  - personnel grounded when sieving powder with a minimum ignition energy under 30 mJ.
+
+  The sieve cell's downdraft enclosure is where this happens now.
+- **Cleaning revert by hand, never with a powered grinder.** A grinder on an aluminum skull makes exactly the fine
+  dust the vacuums exist for. A scraper, a file and a natural-fiber brush in the downdraft enclosure take the dross and
+  BN off. The twin books 0.1 h of a person's time a run for it.
+- **Condensate stays waste.** The draft says printer condensate "has a documented history of spontaneous chemical
+  reactions when disturbed and dispersed in non-inerted atmospheres". Maurer et al. (2024) did sieve and reuse AlSi10Mg
+  condensate under argon, but it is not worth the risk for grams a build.
+- **Chips are sharp, and Al chip fines are combustible.** Handle them with a chip hook and gloves
+  (`safety/sharps-broken-glass.md`) and never blow them clean.
+
+### 2.4 Keeping families and compositions apart, and what a mix-up costs
+
+There are two levels:
+
+- **By family (Al, Cu)**, as now: a vacuum, a pail, a crucible, a sieve mesh set, a chip bin and a scrap box each. A Cu
+  piece in an Al charge makes a different alloy class; Al fines with iron or copper oxide are a thermite pair; NFPA's
+  draft asks that the printer and its collector hold no other alloy's residue.
+- **By composition (new with reuse)**: one revert jar per composition, labeled with its design and the runs it came
+  from. The crucible's heel is the one path between compositions that reuse doesn't create but can't remove: 2.5 cm³
+  of the last melt, about 4.7 % of the next Al charge, unless the crucible is changed or the heel scraped out.
+
+What a mix-up costs: in the twin's vertical runs a lot costs about $500-1,000 all in (charge, consumables and stations;
+the Al campaign spent $1.09 M on 2,186 runs in two years) and about a day of the atomizer.
+
+- **Caught:** the ICP-MS check on every revert-bearing lot catches a mix-up of a few percent, and the cost is one lot.
+- **Missed:** a mix-up small enough to pass the tolerance is a biased data point in the campaign's model. That costs
+  more, because the optimizer then learns from a composition that wasn't made.
+
+### 2.5 Traceability: what each container records
+
+One small record per container, in the alloy lab's own MongoDB database (not `digital-wetlab`, which the CI user is
+scoped to). Files (ICP-MS CSVs, O/N reports, photos) stay where the lab keeps data, and the record points to them by
+path and sha256. A revert jar's record:
+
+```json
+{
+  "_id": "J-AL-000731",
+  "kind": "revert",
+  "family": "Al",
+  "design": "d184488",
+  "parents": [{"lot": "L184489", "run": 0}, {"lot": "L184489", "run": 1}],
+  "grams": {"heel": 6.4, "oversize": 1.9, "splat": 2.1},
+  "melts": 1,
+  "checks": [{"kind": "icp-ms", "file": "data/icpms/2026-12-07/L184489.csv", "sha256": "…", "pass": true}],
+  "location": {"store": "shuttle 2", "tray": "O", "slot": 117},
+  "status": "open",
+  "updated": "2026-12-07T22:30:00Z"
+}
+```
+
+The same shape serves every container:
+
+| Container | `kind` | What its record adds |
+|---|---|---|
+| A powder lot's jar | `lot` | runs, cut, reuse cycles (`reuse` in the twin), O and PSD after each return |
+| A revert jar | `revert` | the runs it came from, grams by kind, how many melts |
+| A coarse-cut jar | `coarse` | its parent lot and cut |
+| A scrap box per family | `scrap` | the compositions in it, kg, pickup date |
+| A chip bin per metal | `chips` | bar heat and lot, kg, dates, where it went |
+
+A container's history is a list of events (filled, taken from, checked, sent out), each with a time, a station and
+grams. The twin's own records already carry the same fields: `revert_share` in each lot's QC, the pool per design, and
+`reuse` in the lot truth.
+
+## 3. What recycling changes for a composition search
+
+### 3.1 In the arithmetic: lot sizes against production
+
+Revert can only go into a later run of the same composition. The table compares three cases:
+
+- **production**: one composition run many times;
+- **the twin's composition searches**: round 6's runs per composition, from 192 event logs;
+- **waste.py's schedules**.
+
+In each, a good run puts its revert in the composition's pool and every charge takes up to half its mass from the
+pool. A failed run (8 % here; ours) leaves its whole charge for its redo. The parenthesis is the share of production's
+saving the campaign gets.
+
+<!-- inloop -->
+| Family, what goes back | Back a run (share of the charge) | Production: one composition, many runs | Vertical, BOFN-3 and pKGFN-3 | Vertical, fast | Conventional, BOFN-3 | Conventional, fast |
+|---|---|---|---|---|---|---|
+| Al, solid revert | 6.6% | 13.5% | 8.2% (61%) | 10.0% (74%) | 8.2% (61%) | 9.9% (74%) |
+| Al, solid revert and the coarse cut | 40.7% | 44.7% | 22.9% (51%) | 30.2% (68%) | 22.9% (51%) | 30.0% (67%) |
+| Cu, solid revert | 5.9% | 12.9% | 9.8% (76%) | 9.9% (77%) | 11.0% (86%) | 10.3% (80%) |
+| Cu, solid revert and the coarse cut | 10.5% | 17.1% | 12.6% (74%) | 12.7% (74%) | 14.5% (84%) | 13.3% (78%) |
+<!-- /inloop -->
+
+- The twin's lots are short:
+  - every Al lot is two runs;
+  - BOFN-3 and pKGFN-3 make one lot per composition;
+  - the fast policy re-runs promising compositions, up to 400 runs for one, in 2,520 runs over 840 compositions;
+  - Cu lots are mostly three runs, some six or eight.
+
+  So 50-67 % of Al runs and 68-82 % of Cu runs have an earlier run of their composition.
+- The failed runs carry the saving in a short lot. With solid revert alone a good run gives back only 6-7 % of its
+  charge, but a failed run gives back 95 % and its redo takes half its charge from that.
+- **waste.py's schedules are worse than the twin's.** At one a day 360 compositions share 667 runs, so 46 % of runs have
+  an earlier run of their composition. At ten a day 4,380 share 6,121, so 28 %. Most compositions there are screened
+  once.
+  - The splats and drips that can go back are 18 kg a year at one a day (127 kg at ten).
+  - The last run's scrap of each composition, sent out, is 19 kg (209 kg).
+
+### 3.2 In the twin: the revert switch's sensitivity
+
+SENS
+
+### 3.3 Feed bought per composition, money and time
+
+<!-- money -->
+| A year | One a day | Ten a day |
+|---|---|---|
+| Revert back into charges (kg) | 18 | 127 |
+| ... worth, as base metal and additions (low) | $716-4,330 | $5,200-31,451 |
+| Unfused screening powder back into lots (kg) | 2 | 26 |
+| Al chips (kg) | 59 | 542 |
+| ... sold as turnings | $17-42 | $157-385 |
+| ... worth as base metal ($40-406/kg) | $2,364-23,995 | $21,693-220,186 |
+| Cu chips (kg) | 196 | 1,795 |
+| ... sold as No. 1 copper | $1,828-2,044 | $16,780-18,755 |
+| ... worth as C10100 base metal ($42-90/kg) | $8,214-17,600 | $75,377-161,522 |
+| Last runs' revert, sent out as scrap (kg) | 19 | 209 |
+| Brass EDM wire (kg) | 51 | 622 |
+| ... sold | $314-390 | $3,826-4,747 |
+<!-- /money -->
+
+- **Feed per composition.** In the twin's fast-policy runs an Al composition takes about 3.3 runs of 158 g, about 514 g
+  of new metal, and a Cu composition 3.1 runs of 1.24 kg, about 3.85 kg.
+  - Solid revert takes about 40 g off the Al figure and 200 g off the Cu.
+  - Adding the coarse cut takes about 190 g off the Al figure and 420 g off the Cu.
+
+  The figures are from vertical seed 0; [section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity) has all the runs.
+- **Money.** In-loop revert is worth $700-4,300 a year at one a day and $5,200-31,000 at ten, as base metal. That is a
+  lower bound: some designs carry master alloys at $1,500/kg (Ce), $32,000/kg (Er) or $235,000/kg (Sc) in the twin's
+  catalogue, and for those a gram of revert is worth far more.
+  - The checks: an in-house ICP-MS run, plus about $100-200 a lot for O and N outside if every revert-bearing lot gets
+    one. At one a day that is comparable to what the revert saves, so **check O and N on a sample of lots, not every
+    one**.
+- **Time.** About 0.1 h of a person's time a run to clean revert, and 0.1 h of ICP-MS a lot. The coarse cut adds a
+  0.75 h sieving step before each run that takes it, and in the twin that step is what slows the Al campaign.
+
+## 4. The floor
+
+<!-- floor -->
+| What | Where | Cost | Why |
+|---|---|---|---|
+| A revert jar per composition with an open lot (skull, splats, oversize, drips) | the jar store (trays N and O), beside the composition's powder lot; the arm moves it like any jar | none: the lab's own jars (a 250 mL jar holds a failed Cu charge, about 140 cm3) | a bin at the atomizer would gather many compositions' metal in one place; the jar store already tracks each jar |
+| Cleaning the revert: dross and BN off the skull, splats lifted | the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush) | about $100 of hand tools (ours) | no powered grinder: it would make fine Al dust |
+| Unfused LPBF powder back into its lot | the sieve cell, as now (63 um for Al), then the arm tumbles the lot's jar | none | the twin already reuses it; this only stops discarding the screening leftovers |
+| Scrap by family: each composition's last revert, specimens, failed parts, plates | a jar per family in the jar store until about a kilogram, then a lidded box per family at the dock | about $50 (ours) | sold by family through BYU Physical Facilities (notes/waste.md) |
+| Chips back to the supplier | the machining cell's two lidded chip bins (one per metal, already drawn) | none; the quote asks for take-back (machining.md item 5) | about 7 L of chips a day at ten a day: a bin fills in about three weeks |
+| Optional pilot: chip pucks as base metal | a 20 t shop press with a 20 mm die (Palimaka 2020: 500 MPa is 157 kN), on the machining cell's open floor; not placed until the pilot is agreed | about $1,000-3,000 (ours) | 4N-5N Al chips are worth $141-406/kg as base metal and $0.3-0.7 as turnings |
+| Not recommended: a chip briquetter | none | $18,600-25,000 (marketplace units) | the smallest are rated 20-100 kg/h; the lab makes 1.5 kg of Al and 4.9 kg of Cu chips a day at ten a day |
+<!-- /floor -->
+
+Nothing here is placed on the floor, so `setup_lab.py fit`, `safety_other.py` and `point_of_use.py` have nothing new to
+check. `setup_lab.py fit` was run on this branch anyway (4 min 42 s). Its result matches the committed
+`out/tray_plan.json`, including the two known findings documented in `notes/lab_r15.md` since round 14: the rePowder in
+the aisle, and the repowder / sieve_cell dock check.
+
+- **The issue asked about a revert bin at the atomizer.** One bin would gather every composition's metal at the
+  rePowder. A jar per composition in the jar store keeps each composition apart, and the store already tracks, labels
+  and moves jars. A failed Cu charge (about 140 cm³) fits a 250 mL jar.
+- **A sieve-and-blend station for powder reuse** is the sieve cell as it is. It sieves at 63 µm already, and blending a
+  few grams of return into a 30-440 g lot is a few turns of the jar by the arm.
+- **Chip briquetting: none.** The smallest industrial briquetters are rated 20-100 kg/h (RUF, WEIMA) and cost
+  $18,600-25,000 even as marketplace units. The cell makes about 7 L of chips a day at ten a day, which fills one of its
+  bins in about three weeks. If the lab wants the chips back as base metal, the smaller step is a pilot:
+  - Palimąka (2020) recovered 88 % of Al chips pressed at 500 MPa, against 57 % at 170 MPa. On a 20 mm die, 500 MPa is
+    157 kN, which a 20 t shop press gives.
+  - The catch is volume: a puck at 1.6 g/cm³ fills the crucible 1.7 times faster than solid metal, and the 225 cm³
+    crucible's fill is already what sets a charge.
+
+## 5. The twin: a proposal for PR #427
+
+The issue asks for a reuse parameter without changing the twin's defaults; work that belongs on PR #427 comes as a
+proposal for that PR. [`out/recycling/twin_revert_427.patch`](../out/recycling/twin_revert_427.patch) applies cleanly
+to PR #427's head `8abda27` (`git apply`). It contains:
+
+- **`twin/revert.py`**, the revert switch (`opts['revert']`), off unless a run asks for it:
+  - Each campaign keeps a revert pool per design. A run's heel, oversize, splats and a failed run's skull and blob go in
+    after cleaning (recovered 85-95 %), and so does the coarse cut if asked (`"coarse"`).
+  - A later charge of the same design takes up to half its mass from the pool, and its bill is that much less.
+  - The plan buys a lot's metal less the revert it expects; a shortfall is bought on the spot.
+  - A revert-bearing charge is the mix of the design and the pool's true composition, melted again by the truth, so the
+    volatile elements go twice.
+  - It adds oxygen in proportion to the revert share, and an extra failure chance from its own random stream.
+  - It adds a person's cleaning time, a sieving step for the coarse cut, and an ICP-MS check on the lot.
+- **Hooks in `twin/round6b.py`** (`Campaign6b._do_powder`): the plan, the take, the redo, the QC step and a
+  `revert_report()`.
+- **`twin/bench6.py`**: the run id gets a `rev-…` suffix, and the row gets a `revert` block.
+- **`twin/tests/test_revert.py`**, 6 tests: parsing, the run's mass balance, the pool's ledger, and the effects' own
+  random stream.
+
+**The switch off leaves a run unchanged.** A 45-day vertical, fast, seed-0 run gives the same event-log sha256
+(`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off. The same run with the switch on gives
+`a158d69a6d3e`. PYTEST
+
+Three things for PR #427 to consider beyond the patch:
+
+1. **An experiment entry**, so the grid can carry it. For example, `revert` with `none`, `solid` and `coarse` on the
+   main grid's settings, at 2 years and 4+ seeds, since one seed can't separate the outcome changes from noise.
+2. **The charge bill ignores the machining chips.** `supply.charge_bill` buys a charge's mass, but the cups come from
+   bar at 44 % yield (`machining.py`). The bar bought is 2.3 times the cups' metal. For 4N-5N Al that is the largest
+   single cost recycling can touch.
+3. **The Cu charge is rod in the twin and cups in `machining.py`.** One of them should change. Rod pieces have no
+   chips, but the cups are what hold the alloying additions.
+
+## Where the literature is thin, and which numbers are ours
+
+- **Ultrasonic atomization of aluminum scrap or chips: no paper found.** Recycled-feed oxygen, hydrogen and Mg data
+  exist for Al bronze (Müller 2023), 316L and Ti only. AMAZEMET's own claim that the rePowder takes "failed printouts,
+  unused powder, scrap" is a vendor's.
+- **Revert limits** rest on one die-casting study (Gaspar 2022, 70:30). There is nothing quantitative for copper
+  foundries or for a 150 g lab melt. The twin's cap of half a charge is ours.
+- **Crucible life, carry-over between compositions and sieve-mesh life** are vendor rules of thumb. Nothing is specific
+  to the rePowder.
+- **Build plates:** "30 resurfacings" is one vendor blog's figure; no maker publishes removal per cycle.
+- **Prices:** scrap is a yard board on one day; powder, briquetter and wire prices are vendor, marketplace or forum
+  numbers. Only USGS, Test Metals and the university price list are dated and transparent.
+- **Ours, not measured:**
+  - every mass not from the twin or `waste.py`, including the printer's few grams of oversize, condensate and
+    supports;
+  - the cut shares' size distribution;
+  - the failure rate in the in-loop model (8 %);
+  - the oxygen margins, the recovery fractions and the cleaning times;
+  - the floor costs.
+
+## Sources
+
+<!-- sources -->
+- `twin_yield`: PR #427 at 8abda27, twin/instruments/atomize_yield.py: a good run's rest (charge x (1 - usable)) is the heel (2.5 cm3 of melt in the 225 cm3 crucible, plus a dross skin of 1.0 % of the charge for Al and 0.5 % for Cu, at most 0.6 of the rest), then 30 % oversize, 35 % splat, 10 % filter fines and 25 % unaccounted; a failed run leaves its charge as a skull (70 %) and a blob (30 %)
+- `twin_builds`: PR #427 at 8abda27, twin/campaign.py: a 55 mm screening kit spreads about 30 g and fuses 12 g; a 170 mm E8 plate 440 g and 70 g; DED: preplaced 20 g, a small blown-powder deposit 450 g, a large one 1,000 g in the vertical lab (2,000 g at Mines)
+- `twin_reuse`: PR #427 at 8abda27, twin/instruments/reuse.py: unfused LPBF powder comes back sieved at 85-95 %; a 45 um AlSi10Mg powder gains about 50 ppm O a build, half again over ten builds and double over about twenty; DED overspray: 65 % swept back, sieved to the cut
+- `twin_lots`: out/recycling/twin_lots.json: PR #427's committed event logs (out/twin6/events, round 6, 730 days, 16 seeds an arm): runs, lots and compositions per campaign
+- `waste`: waste.py (out/waste_model.json): the finale's year (667 runs, 360 alloys atomized) and PR #332's R11 (6,121 runs, 4,380 atomized); amounts per unit of work, most assumed
+- `machining`: machining.py (out/machining.json): a cup and plug from 94 mm of 20 mm bar: 79.5 g Al or 263 g Cu for 35.2 or 116.8 g of parts, 44 % yield; 4 pairs a run; half the runs Al (assumed)
+- `rePowder`: [V] AMAZEMET rePowder (amazemet.com/repowder): 'failed printouts, unused powder, scrap or waste powder from other processes' turned back into powder, 'up to 80 %' usable, from 'any feedstock form, even in small quantities'
+- `zrodowski2021`: [PR] Zrodowski et al., Materials 14:2541 (2021), doi:10.3390/ma14102541: ultrasonic atomization of scrap-like feedstock (a 304 bolt, jewelry); Zn in a gold alloy 2.42 -> 0.90 wt %, Mn evaporated; Fe carried over between alloys; composition 'sensitive to thorough cleaning of the chamber'
+- `muller2023`: [Conf] Muller et al., IOP Conf. Ser. MSE 1296:012036 (2023), doi:10.1088/1757-899X/1296/1/012036: uncleaned CuAl10Ni5Fe5 grinding chips in a rePowder (graphite crucible, 1,300 C, 40 kHz): 77 % powder, the rest slag; O 0.0727 % in the chips, 0.0125 % in the powder
+- `ciftcli2025`: [Conf] Ciftcli ... Zrodowski, J. Jpn. Soc. Powder Powder Metall. 72 Suppl. S729 (2025), doi:10.2497/jjspm.15E-SIS13-03: Ti chips plasma-melted then atomized at 40 kHz, about 220 ppm O picked up, under 600 ppm in all
+- `samuel2024`: [PR] Samuel, Mullis, Borman, Chem. Eng. Sci. 295:120205 (2024), doi:10.1016/j.ces.2024.120205: gas atomization's 38-75 um yield is about 35 %, 'the remainder ... generally being remelted in a subsequent batch'
+- `kazi2025`: [PR, abstract] Kazi et al., Metall. Res. Technol. 122:606 (2025), doi:10.1051/metal/2025082: SSAB remelts its coarse fraction; over 40+ batches with 0-30 % recycled powder Si was lost and N rose, O and C stable
+- `gaspar2022`: [PR] Gaspar et al., Arch. Foundry Eng. 22(1):69 (2022), doi:10.24425/afe.2022.140219: die-cast returns 20-75 % of the poured mass; more returns changed the chemistry, lowered properties and raised porosity; 70:30 primary to returns recommended
+- `puga2009`: [PR] Puga et al., J. Mater. Process. Technol. 209:5195 (2009), doi:10.1016/j.jmatprotec.2009.03.007: loose Al swarf 0.25 kg/dm3; under 60 % recovered in a static crucible (the melt 'cannot break the aluminium oxide envelope'), about 85 % with induction stirring, about 90 % optimized
+- `palimaka2020`: [PR] Palimaka, Arch. Foundry Eng. 20(4):91 (2020), doi:10.24425/afe.2020.133353: Al chips compacted at 170-720 MPa (to 1.63 g/cm3): 57 % recovered at 170 MPa, 88 % at 500 MPa; at the lowest pressure the metal did not coalesce
+- `en13920`: [Std] EN 13920 via Capuzzi & Timelli, Metals 8:249 (2018), doi:10.3390/met8040249: single-alloy turnings at least 90 % metal yield (average 95.3 %), mixed turnings 84 %
+- `becker2021`: [PR] Becker & Friedrich, ERZMETALL 74(4):222 (2021): off-spec Scalmalloy powder remelted in salt, over 85 % metal yield, Mg 4.6 -> 0.25-0.95 wt %
+- `smalcerz2021`: [PR] Smalcerz et al., Materials 14:6641 (2021), doi:10.3390/ma14216641: Al-6.3Zn in a vacuum induction furnace lost about 18 % of its Zn at 1,000 Pa and about 80 % at 10 Pa
+- `raza2021`: [PR] Raza et al., Mater. Des. 198:109358 (2021): the oxide on reused AlSi10Mg grew from 4 to 38 nm over 30 months, spatter's to 125 nm
+- `maurer2024`: [PR] Maurer, Jacob, Bahre, Powders 3:154 (2024), doi:10.3390/powders3020010: argon-shielded 75 um sieving of AlSi10Mg condensate: 57 % passed (95 % for virgin powder); parts 99.7 % dense
+- `bohm2020`: [PR] Bohm, Werz, Weihe, Metals 10:1222 (2020), doi:10.3390/met10091222: powder and plate are generally the same alloy; AlSi10Mg on Al99.8 is diluted over the first 500-1,500 um
+- `materialise2024`: [V] Materialise blog (27 Feb 2024): a build plate about $1,000; resurfacing $150-300 a time; 'most companies have to replace plates after resurfacing them 30 times'
+- `kintek`: [V] crucible makers' FAQs (KINTEK): one crucible per metal, never switched between Al and Cu; 20-60 heats for clay-graphite
+- `nfpa484`: [Std, draft] NFPA 484 (now NFPA 660, 2025, chapter 22), its AM chapter in the 2022 first draft: sieves bonded and grounded, containers bonded before transfer, no compressed air, Class II Group E vacuums, natural-fiber brushes; confirm the printer and dust collector hold no other alloy's residue ('iron oxide with Al is a thermite risk')
+- `cfr279`: [Std] 40 CFR 279: used oil, containers labeled 'Used Oil', in good condition (279.22)
+- `epa14888`: [Gov] EPA RO 14888: 'non-agglomerated ... powders would not meet the definition of scrap metal'
+- `testmetals2026`: [V] Test Metals (Aurora, CO), schedule from 1 Jan 2026: spark-OES or XRF chemistry $85 an Al or Cu alloy, +$45 to melt down chips or powder; O $70, N $70, O+N $100 (ASTM E1019/E1447); H subcontracted
+- `umontana2025`: [V] University of Montana, from 1 Oct 2025: ICP-MS $43.75-50 a sample (external), nitric microwave digestion $26
+- `meltvalue2026`: [T] MeltValue, US yard ranges on 7 Dec 2026 ($/lb): No. 1 copper 4.24-4.74, yellow brass 2.79-3.46, clean Al extrusion 0.82-1.07, Al turnings 0.13-0.32
+- `usgs2026`: [Gov] USGS Mineral Commodity Summaries 2026, 2025 averages: Al ingot 180 c/lb, Cu cathode 490 c/lb
+- `briquetter`: [V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list prices; marketplace hydraulic units $18,600-25,000
+<!-- /sources -->
