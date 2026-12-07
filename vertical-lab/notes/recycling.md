@@ -152,13 +152,13 @@ charge. That ends the composition search's control of its own data point.
 |---|---|---|---|---|---|---|
 | Machining chips from the cups and plugs (56 % of the bar) | none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and O on the first lots | send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); reuse: the bar's own certificate (4N-5N Al, C10100 Cu), O no higher than the bar's + 100 ppm (ours) | once: they are the bar's metal; oxide per gram (Puga 2009: loose swarf melts badly; Palimaka 2020: pressed at 500 MPa, 88 % recovered); a puck at 1.6 g/cm3 fills the crucible 1.7 times faster than solid | alcohol MQL only (machining.md), so they need no de-oiling; kept dry, lidded, per metal; sharp: chip hook and gloves (safety/sharps-broken-glass.md); Al fines from chips are combustible: never blown with air | one bin per metal already (machining.md); a bar lot per bin fill | bin: metal, bar heat and lot, kg, dates |
 | On-size powder (the printer's cut) | the lot's powder QC as now (PSD, SEM, ICP-MS) | the lot's |  | NFPA 484/660 (grounded jars, no compressed air) | one jar per lot | lot: design, runs, mass, QC files |
-| Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet; O and N by inert-gas fusion (ASTM E1019/E1447; Test Metals $100 O+N), H for Al (subcontracted) | as a virgin charge of the design; O no more than the virgin lot's + 300 ppm (ours) | one remelt (ours): each remelt takes the volatile elements again (Mg, Zn: Smalcerz 2021; Mn: Zrodowski 2021); powder's oxide (more surface per gram than any solid revert) and the cap | none; it is sieved and dry; combustible powder: moved in a grounded, lidded jar; never compressed | one composition's own jar, never pooled by family | jar: design, parent lot and runs, cut, mass |
+| Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet; O and N by inert-gas fusion (ASTM E1019/E1447; Test Metals $100 O+N), H for Al (MSE Supplies $158 a sample) | as a virgin charge of the design; O no more than the virgin lot's + 300 ppm (ours) | one remelt (ours): each remelt takes the volatile elements again (Mg, Zn: Smalcerz 2021; Mn: Zrodowski 2021); powder's oxide (more surface per gram than any solid revert) and the cap | none; it is sieved and dry; combustible powder: moved in a grounded, lidded jar; never compressed | one composition's own jar, never pooled by family | jar: design, parent lot and runs, cut, mass |
 | Skull and heel left in the crucible | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | every run of the composition (it is the composition); BN flakes and dross: inclusions that can block the nozzle | dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h); solid; cut edges | the composition's own revert jar | revert jar: design, the runs it came from, kinds, grams, O added |
 | Oversize and splats (> 250 um, flakes, bowl metal) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | as the heel; thin flakes carry the most oxide of the solid kinds | lifted off the plate and bowl, sieved off the powder at 250 um; solid | the composition's own revert jar | as the heel |
 | A failed run's metal (skull and blob) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | the redo takes up to half its charge from it; the cap | as the heel; solid | the composition's own revert jar | as the heel |
-| Unfused powder from screening builds | the lot's PSD and O at each return (the twin's reuse state); ICP-MS only if the lot changes | see notes/recycling.md: O and PSD drift limits per family | see the notes; oxygen pickup (about 50 ppm a build for 45 um AlSi10Mg, reuse.py), spatter and satellites, the d50 drifting up about 1 % a build | sieved at the cut's top (63 um Al) in the sieve cell, under a lid; tumbled into the lot's jar; NFPA 484/660: sieve bonded and grounded, containers bonded before a transfer | only into its own lot; the printer and its collector emptied between alloys | lot: reuse cycles, grams back, O and PSD after each |
+| Unfused powder from screening builds | the lot's PSD and O at each return (the twin's reuse state); ICP-MS only if the lot changes | O (and H for Al) no more than the lot's first measurement + 0.07 wt % (ours, from Raza 2021's 30-month rise); vendors cap Al powder at 0.10-0.20 wt % O (no standard does); D90 under the cut's top | MSFC-SPEC-3717's start for Al: 10 builds, 30 days or 500 h, whichever first; 5-10 sieved cycles left Al powders and parts unchanged (Smolina 2022); oxygen and hydrogen (Raza 2021: O 0.052 -> 0.123 wt %, H 79 -> 128 ppm in 30 months; reuse.py: about 50 ppm O a build), oxidized spatter and satellites; the PSD barely moves | sieved at the cut's top (63 um Al) in the sieve cell, under a lid; tumbled into the lot's jar; NFPA 484/660: sieve bonded and grounded, containers bonded before a transfer | only into its own lot; the printer and its collector emptied between alloys | lot: reuse cycles, grams back, O and PSD after each |
 | Unfused powder from E8 plates | as above | as above | as above; as above | as above; as above | as above | as above |
-| DED overspray (Cu) | PSD and O at each return | see the notes | see the notes; agglomerates and oxidized shells (Terrassa 2018, via reuse.py) | swept, sieved to 45-150 um; Cu powder: much less ignitable, kept apart from Al | only into its own lot | as the LPBF lots |
+| DED overspray (Cu) | PSD and O at each return | none published for these Cu alloys; GRCop-42's O < 500 ppm (a vendor's) as a guide; O no more than the lot's first measurement + a margin | no reuse study for CuCrZr, Cu-Ni, bronze or NAB; GRCop-42 stopped flowing from its third build (NASA 2022); coarsening and agglomerates (Kiani 2024: d50 80 -> 100 um in 5 DED cycles), oxidized shells (Terrassa 2018, 316L, via reuse.py) | swept, sieved to 45-150 um; Cu powder: much less ignitable, kept apart from Al | only into its own lot | as the LPBF lots |
 <!-- /needs -->
 
 ### 2.1 Chemistry checks and their limits
@@ -168,7 +168,9 @@ virgin lot has to meet**: the design's composition within the campaign's toleran
 twin books that check (`byu_icpms`, 0.1 h) on every lot with revert in it.
 
 Oxygen, nitrogen and hydrogen go outside. Test Metals (2026 schedule) charges $100 for O and N by inert-gas fusion
-(ASTM E1019/E1447) and $85 for chemistry, plus $45 to melt chips or powder; H is subcontracted. For reuse, the check
+(ASTM E1019/E1447) and $85 for chemistry, plus $45 to melt chips or powder; it subcontracts H. MSE Supplies lists O, N
+or H at $158 each a sample (December 2026). Hydrogen matters for aluminum: it is what comes out as gas pores (section
+2.2). For reuse, the check
 is relative: **a lot with revert in it may carry no more oxygen than the composition's virgin lot plus a margin**. The
 margins assumed here are ours: 300 ppm for Al solid revert, 100 ppm for Cu, half those for powder. The twin adds that
 oxygen in proportion to the revert share.
@@ -192,7 +194,60 @@ The literature gives no oxygen limit for the alloys being searched. What it give
 
 ### 2.2 Reuse cycles, blends and what limits them
 
-POWDER_REUSE
+For unfused powder going back into the printer, the literature is mostly AlSi10Mg and 316L, in loops of several
+kilograms to 550 kg, nearly always topped up with virgin powder:
+
+- **Aluminum over a few cycles: little changes.** AlSi7Mg0.6 sieved and reused five times without top-up kept its size
+  distribution, flow, strength and porosity (Smolina 2022; oxygen not measured). AlSi10Mg held its properties over ten
+  jobs without refresh (Weiss 2022, abstract only). Scalmalloy lost a little over four cycles and a 40 % virgin top-up:
+  porosity 0.06 to 0.15 %, UTS 565 to 537 MPa (Cordova 2020).
+- **Aluminum over months: oxygen and hydrogen, not size.** The one long study followed a 550 kg AlSi10Mg loop for
+  30 months (Raza 2021, Fiegl 2021).
+  - Oxygen rose from 0.052 to 0.123 wt %, most of it in the first year, and hydrogen from 79 to 128 ppm.
+  - The size distribution barely moved (D50 65 to 64 µm).
+  - Parts built at the virgin powder's settings went from under 1 % to about 3 % porosity, and UTS fell from 335 to
+    285 MPa.
+
+  Liquid aluminum dissolves about 20 times the hydrogen solid aluminum holds, so moisture on the powder comes out as gas
+  pores. Drying the powder cut porosity in two studies (Weingarten 2015, Li 2016, both via Fiegl). Time in the machine
+  may matter more than the number of cycles.
+- **316L, for comparison.** Sieved 316L stays inside ASTM F3184 (O and N at most 0.10 wt %) for 15-30 reuses:
+  - Heiden (2019): O 0.067 to about 0.09 wt % over 30 reuses;
+  - Delacroix (2022): 0.047 to 0.067 over 15.
+
+  What shows first is coarsening (Heiden: D90 33 to 59 µm) and ferrite (0.3 to 6.8 %), not oxygen. Unsieved powder is
+  another matter: one five-reuse study lost UTS 665 to 500 MPa (via Douglas 2022). No source sets a hard cycle limit.
+- **Copper: thin.** No reuse study was found for CuCrZr, Cu-Ni, bronze or nickel-aluminum bronze, in LPBF or DED.
+  - NASA's GRCop-42 study (12 LPBF builds, topped up to 45-50 % virgin) kept oxygen, tensile and fatigue flat, but most
+    batches stopped flowing from the third build (NASA 2022).
+  - Spent copper powder's oxide comes off in a 5-20 minute acid etch (Speidel 2022, abstract only).
+  - In blown-powder DED, AlSi10Mg overspray coarsened from a d50 under 80 µm to over 100 µm in five cycles (Kiani 2024).
+    316L gained oxygen, 0.018 to 0.027 wt % over ten (Terrassa 2018). The twin's `reuse.py` uses that study for
+    the Cu campaign's DED; its alloy is 316L.
+- **What the standards say.**
+  - NASA's MSFC-SPEC-3717 starts aluminum and titanium at **10 builds, 30 days or 500 machine-hours, whichever comes
+    first** (non-reactive alloys 30 builds, 60 days or 1,000 h). It sieves and blends after every cycle, and retires a
+    whole blend once any part of it reaches the limit.
+  - NASA-STD-6030 and SAE AMS7031: reused powder must still meet the virgin specification, and virgin powder may not be
+    added to bring it back. NASA-STD-6033: blending does not recertify powder.
+  - ISO/ASTM 52907 gives the test methods, with requirements for used powder. ASTM F3456 is only a notation for a
+    powder's life.
+- **Blends.** Huang (2025) names three strategies: single batch (nothing added), refresh (virgin at a set ratio) and
+  top-up (virgin for what was used). A fixed-ratio top-up always leaves a small, heavily degraded fraction in the mix
+  (NIST: Das 2020). Lutter-Günther (2018) puts attainable reuse at about 35 cycles (range 1-117). The "typical 20-50 %
+  virgin" heard in practice has no authoritative source.
+
+**What this means for the lab.** A composition's lot is 30-440 g and is made once, so it can't be topped up without
+atomizing the composition again: single-batch reuse is the strategy. A screening lot sees a few builds, inside every
+limit above. An E8 lot reused across plates is the one that could reach MSFC-SPEC-3717's 10 builds or 30 days, so the
+lot's record counts both (section 2.5). The acceptance check is the lot's own:
+
+- oxygen (and hydrogen, for aluminum) no more than its first measurement plus a margin; 0.07 wt % is Raza's whole
+  30-month rise, so that margin is ours;
+- D90 still under the cut's top.
+
+No standard sets an oxygen or hydrogen limit for aluminum powder. Vendors sell AlSi10Mg at 0.10 wt % O (GKN) or 0.20
+(Renishaw). The twin's `reuse.py` (about 50 ppm O a build, doubling over twenty) sits inside Raza's drift.
 
 For revert in the atomizer:
 
@@ -239,9 +294,19 @@ There are two levels:
 What a mix-up costs: in the twin's vertical runs a lot costs about $500-1,000 all in (charge, consumables and stations;
 the Al campaign spent $1.09 M on 2,186 runs in two years) and about a day of the atomizer.
 
-- **Caught:** the ICP-MS check on every revert-bearing lot catches a mix-up of a few percent, and the cost is one lot.
+- **Caught:** a mix-up in a melt is dissolved into the alloy, so the ICP-MS check on every revert-bearing lot sees a
+  mix-up of a few percent. The cost is one lot.
 - **Missed:** a mix-up small enough to pass the tolerance is a biased data point in the campaign's model. That costs
   more, because the optimizer then learns from a composition that wasn't made.
+- **Powder mix-ups are harder to see.** Unmelted foreign particles stay discrete, and ICP misses them. Tungsten
+  particles at 0.03-0.04 vol % in Ti64 parts read under 0.005 wt % by ICP-OES, and cut elongation from over 10 % to
+  2.9 % (Brandão 2017). SEM/EDS quantified 0.5-2.5 wt % (Santecchia 2019). Copper is the pair that matters here:
+  - 0.5-5 wt % CuCr1Zr powder in AlSi10Mg cut upright UTS from about 420 to 300 MPa, with brittle fracture, and the
+    leftover powder survived the machine maker's cleaning (Alexopoulos 2026);
+  - in 316L, Cu particles crack the part from 1 particle-% (Tucker 2025).
+
+  That is why unfused powder goes back only into its own lot, and why NASA-STD-6033 and MSFC-SPEC-3717 keep one material
+  per machine, with cleaning that is checked before a change.
 
 ### 2.5 Traceability: what each container records
 
@@ -430,7 +495,15 @@ Three things for PR #427 to consider beyond the patch:
 - **Revert limits** rest on one die-casting study (Gaspar 2022, 70:30). There is nothing quantitative for copper
   foundries or for a 150 g lab melt. The twin's cap of half a charge is ours.
 - **Crucible life, carry-over between compositions and sieve-mesh life** are vendor rules of thumb. Nothing is specific
-  to the rePowder.
+  to the rePowder, and no changeover cleaning has been validated for an atomizer.
+- **Powder reuse:**
+  - no reuse study exists for the lab's copper alloys (CuCrZr, Cu-Ni, bronze, nickel-aluminum bronze), in LPBF or DED;
+  - for aluminum, nothing on A20X or 6061, and long-term oxygen and hydrogen drift is documented for one industrial
+    loop only (Raza 2021);
+  - nobody has studied reusing a single sub-kilogram batch; the data come from loops of kilograms to 550 kg, mostly
+    topped up;
+  - no standard sets an oxygen or hydrogen limit for aluminum powder, and virgin top-up fractions are anecdotal;
+  - several items were read as abstracts only; the sources mark them.
 - **Build plates:** "30 resurfacings" is one vendor blog's figure; no maker publishes removal per cycle.
 - **Prices:** scrap is a yard board on one day; powder, briquetter and wire prices are vendor, marketplace or forum
   numbers. Only USGS, Test Metals and the university price list are dated and transparent.
@@ -463,7 +536,36 @@ Three things for PR #427 to consider beyond the patch:
 - `en13920`: [Std] EN 13920 via Capuzzi & Timelli, Metals 8:249 (2018), doi:10.3390/met8040249: single-alloy turnings at least 90 % metal yield (average 95.3 %), mixed turnings 84 %
 - `becker2021`: [PR] Becker & Friedrich, ERZMETALL 74(4):222 (2021): off-spec Scalmalloy powder remelted in salt, over 85 % metal yield, Mg 4.6 -> 0.25-0.95 wt %
 - `smalcerz2021`: [PR] Smalcerz et al., Materials 14:6641 (2021), doi:10.3390/ma14216641: Al-6.3Zn in a vacuum induction furnace lost about 18 % of its Zn at 1,000 Pa and about 80 % at 10 Pa
-- `raza2021`: [PR] Raza et al., Mater. Des. 198:109358 (2021): the oxide on reused AlSi10Mg grew from 4 to 38 nm over 30 months, spatter's to 125 nm
+- `raza2021`: [PR] Raza, Fiegl et al., Mater. Des. 198:109358 (2021), doi:10.1016/j.matdes.2020.109358: one 550 kg AlSi10Mg loop (nitrogen, 100 um sieve, continuous top-up) over 30 months: O 0.052 -> 0.123 wt % (mostly in year 1), H 79 -> 128 ppm, D50 65 -> 64 um; the oxide grew from 4 to 38 nm, spatter's to 125 nm
+- `fiegl2021`: [PR] Fiegl, Franke, Raza et al., Mater. Des. 212:110176 (2021), doi:10.1016/j.matdes.2021.110176: parts from Raza 2021's loop at the virgin powder's settings: porosity under 1 -> about 3 %, UTS 335 -> 285 MPa, YS 222 -> 191 MPa; liquid Al dissolves about 20 times the H of solid Al
+- `drying`: [PR] Weingarten et al., J. Mater. Process. Technol. 221:112 (2015), doi:10.1016/j.jmatprotec.2015.02.013, and Li et al., Addit. Manuf. 10:10 (2016), doi:10.1016/j.addma.2016.01.003 (both via Fiegl 2021): drying AlSi10Mg powder cut part porosity, 0.5 -> 0.2-0.4 % and 3 -> 1 %
+- `smolina2022`: [PR] Smolina et al., Materials 15:5019 (2022), doi:10.3390/ma15145019: AlSi7Mg0.6, 5 cycles, no top-up, 75 um double sieve: PSD, flow, UTS (390-400 MPa) and porosity unchanged; O not measured
+- `weiss2022`: [PR, abstract] Weiss et al., JOM 74:1188 (2022), doi:10.1007/s11837-021-05080-4: AlSi10Mg, 10 jobs without refresh; properties held
+- `cordova2020`: [PR] Cordova, Bor et al., Addit. Manuf. 36:101625 (2020), doi:10.1016/j.addma.2020.101625: Scalmalloy, 4 cycles then 40 % virgin: porosity 0.06 -> 0.15 %, UTS 565 -> 537 MPa
+- `heiden2019`: [PR] Heiden et al., Addit. Manuf. 25:84 (2019), doi:10.1016/j.addma.2018.10.019: 316L, 30 reuses, 75 um sieve: O 0.067 -> about 0.09 wt % (inside F3184), D90 33 -> 59 um, ferrite 0.3 -> 6.8 %; density 98.7 -> 97.7 %, UTS about 595 -> 584 MPa
+- `delacroix2022`: [PR, abstract] Delacroix et al., Addit. Manuf. 50:102553 (2022), doi:10.1016/j.addma.2021.102553: 316L, 15 reuses, no top-up: O 0.047 -> 0.067 wt %; tensile unchanged
+- `douglas2022`: [PR] Douglas et al., Adv. Eng. Mater. 24:2200596 (2022), doi:10.1002/adem.202200596: a review of 316L reuse; N shows no trend; one 5-reuse study without sieving lost UTS 665 -> 500 MPa
+- `terrassa2018`: [PR] Terrassa, Haley, MacDonald, Schoenung, Powder Technol. 338:819 (2018), doi:10.1016/j.powtec.2018.07.065: 316L (not copper) in blown-powder DED, 10 cycles, no virgin: O 0.018 -> 0.027 wt %, density above 99.7 %, compressive YS 474 -> 426 MPa
+- `nasa_grcop2022`: [Gov] Barnes, Boothe, Schrader et al., NASA MSFC MPFR-22-008 (2022), ntrs.nasa.gov/citations/20220008611: GRCop-42 LPBF, 12 builds topped up to 45-50 % virgin: most batches would not flow from build 3; O varied up to 0.041 wt % with no trend; tensile and LCF flat
+- `speidel2022`: [PR, abstract] Speidel et al., Addit. Manuf. 52:102711 (2022), doi:10.1016/j.addma.2022.102711: a 5-20 min acid etch strips spent Cu powder's oxide
+- `kiani2024`: [PR] Kiani et al., Powders 3:28 (2024), doi:10.3390/powders3010003: AlSi10Mg in DED, 5 cycles, no virgin: d50 from under 80 to over 100 um; UTS 329 -> 303 MPa after the first reuse, then steady
+- `huang2025`: [PR] Huang et al., Metals 15:181 (2025), doi:10.3390/met15020181: three strategies, single batch (nothing added), refresh (virgin at a set ratio) and top-up (virgin for what was used)
+- `das2020`: [Gov] Das, Weaver, Moylan, Donmez, NIST AMS 100-38 (2020), doi:10.6028/NIST.AMS.100-38: topping up at a fixed ratio always leaves a small, heavily degraded fraction in the mix
+- `lutter2018`: [PR, abstract] Lutter-Gunther et al., Prod. Eng. 12:377 (2018), doi:10.1007/s11740-018-0790-7: about 35 reuse cycles attainable (range 1-117), a consumption model checked on three machines
+- `msfc3717`: [Std] NASA MSFC-SPEC-3717 (2017): powder at its reuse limit must still meet the virgin spec; sieve and blend after every cycle; once any part of a blend reaches the limit the blend leaves production; starting limits for Ti and Al 500 h, 30 days or 10 builds (non-reactive 1,000 h, 60 days, 30 builds); one alloy per machine
+- `nasa6030`: [Std] NASA-STD-6030 (2021): virgin feedstock may not be added to bring a reused feedstock back into specification
+- `nasa6033`: [Std] NASA-STD-6033: one material per machine; documented, verified cleaning before a new lot or material; blending does not recertify powder
+- `ams7031`: [Std] SAE AMS7031 (2022): reused powder must still meet the virgin specification it started under
+- `iso52907`: [Std] ISO/ASTM 52907:2019 (confirmed 2025): methods for traceability, sampling, PSD, chemistry, density, flow, contamination and storage, with requirements for used metallic powders
+- `f3456`: [Std] ASTM F3456-22: a notation for describing a powder's life; excludes specifications, recycling strategy and blending
+- `f3184`: [Std] ASTM F3184-16 (316L by PBF): O and N at most 0.10 wt % each (via Douglas 2022)
+- `al_o_vendor`: [V] GKN's AlSi10Mg powder O <= 0.10 wt %; Renishaw's AlSi10Mg-0403 O and N < 0.20 wt %; no standard found sets O or H for Al powder (Rezaei et al., Appl. Sci. 16:6822 (2026): virgin AlSi10Mg about 0.05 wt % O, long-reused 0.06-0.12)
+- `grcop_vendor`: [V] 3D Systems' GRCop-42 data sheet, citing NASA: O < 500 ppm, target < 250 ppm
+- `msesupplies2026`: [V] MSE Supplies (Tucson, AZ), list prices in Dec 2026: O, N or H $157.95 each a sample; ICP-OES full scan $472.95; minimum order $250
+- `brandao2017`: [PR] Brandao et al., Materials 10:522 (2017), doi:10.3390/ma10050522: W particles left from an earlier build in Ti64 parts (0.03-0.04 vol %), missed by ICP-OES (< 0.005 wt %); elongation 2.9 % against over 10 %
+- `santecchia2019`: [PR] Santecchia et al., Materials 12:2342 (2019), doi:10.3390/ma12152342: SEM/EDS quantified 0.5-2.5 wt % cross-contamination in AM powders; the foreign particles start cracks
+- `tucker2025`: [PR] Tucker, Deillon, Forner, Bambach, Prog. Addit. Manuf. 10:809 (2025), doi:10.1007/s40964-024-00674-1: CuCr1Zr particles in 316L crack it from 1 particle-% (liquid-metal embrittlement); 1 wt % Cu proposed as a limit
+- `alexopoulos2026`: [PR] Alexopoulos et al., Materials 19:3367 (2026), doi:10.3390/ma19163367: 0.5-5 wt % CuCr1Zr in AlSi10Mg cut upright UTS from about 420 to 300 MPa, with brittle fracture; leftover powder survived the machine maker's cleaning
 - `maurer2024`: [PR] Maurer, Jacob, Bahre, Powders 3:154 (2024), doi:10.3390/powders3020010: argon-shielded 75 um sieving of AlSi10Mg condensate: 57 % passed (95 % for virgin powder); parts 99.7 % dense
 - `bohm2020`: [PR] Bohm, Werz, Weihe, Metals 10:1222 (2020), doi:10.3390/met10091222: powder and plate are generally the same alloy; AlSi10Mg on Al99.8 is diluted over the first 500-1,500 um
 - `materialise2024`: [V] Materialise blog (27 Feb 2024): a build plate about $1,000; resurfacing $150-300 a time; 'most companies have to replace plates after resurfacing them 30 times'
