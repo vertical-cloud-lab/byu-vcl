@@ -1,0 +1,589 @@
+{
+ "follow": {
+  "flaime_al": {
+   "run": "r6_vertical_parallel_bofn3_reorder_s6",
+   "seed": 6,
+   "design": 745553,
+   "day": 197.4,
+   "target": "T2",
+   "reached": true,
+   "composition": {
+    "Mn": 1.551,
+    "Zr": 0.805,
+    "Fe": 0.425,
+    "Ce": 5.452,
+    "Sc": 0.059,
+    "Al": 91.708
+   },
+   "u_true": 0.6781,
+   "ys": 449.6809,
+   "el": 7.1333,
+   "policy": "bofn3",
+   "hit": 16,
+   "of": 16,
+   "route_fab": "utah_midi",
+   "route_test": "tensile",
+   "target_u": 0.6393
+  },
+  "onr_cu": {
+   "run": "r6_vertical_parallel_bofn3_reorder_s6",
+   "seed": 6,
+   "design": 823567,
+   "day": 310.3661,
+   "target": "T1",
+   "reached": true,
+   "composition": {
+    "Ni": 3.471,
+    "Al": 7.282,
+    "Fe": 3.471,
+    "Mn": 1.679,
+    "Ti": 0.23,
+    "Cu": 83.867
+   },
+   "u_true": 0.6795,
+   "ys": 327.3314,
+   "el": 25.3478,
+   "policy": "bofn3",
+   "hit": 16,
+   "of": 16,
+   "route_fab": "mines_x2",
+   "route_test": "tensile@vcl",
+   "target_u": 0.5559
+  }
+ },
+ "run": {
+  "flaime_al": {
+   "designs": 1307,
+   "made": 1211,
+   "built": 77,
+   "demonstrated": 41,
+   "elements": 15,
+   "in_design": 5
+  },
+  "onr_cu": {
+   "designs": 1490,
+   "made": 466,
+   "built": 1269,
+   "demonstrated": 64,
+   "elements": 8,
+   "in_design": 5
+  }
+ },
+ "al": {
+  "open": {
+   "liquidus_C": 642.9,
+   "kou_K": 76.6,
+   "range_K": 32.9,
+   "Q_K": 16.0,
+   "missing": []
+  },
+  "truth": {
+   "liquidus_C": 863.1,
+   "alpha_liquidus_C": 646.1,
+   "kou_K": 6.7,
+   "range_K": 17.1,
+   "Q_K": 12.7,
+   "primary": {
+    "Zr": {
+     "phase": "Al3Zr",
+     "T_C": 863.1
+    }
+   }
+  },
+  "scheil_open": null,
+  "am": {
+   "P_W": 250.0,
+   "v_mm_s": 1000.0,
+   "h_um": 110,
+   "t_um": 30,
+   "T0_C": 150,
+   "W_um": 184.0,
+   "D_um": 92.0,
+   "kh": 0.58,
+   "lof": 0.47,
+   "cool_K_s": 2517387.0,
+   "cool_MK_s": 2.5,
+   "probe_um": 60.0,
+   "probe_layers": 2.0,
+   "probe_cool_MK_s": 2.3,
+   "molten_ms": 0.19,
+   "iso_depth_um": 92.0,
+   "Ev_J_mm3": 76.0,
+   "boil_C": 2470.0,
+   "probe_peak_C": 1090.0,
+   "liquidus_C": 646.0,
+   "node": {
+    "W_um": 151.0,
+    "D_um": 68.0,
+    "lof": 0.52,
+    "kh": 0.68,
+    "cool_K_s": 3072984.0
+   }
+  },
+  "powder": {
+   "runs": 3,
+   "failed": 1,
+   "superheat_K": 150,
+   "pour_mbar": 200,
+   "d10_um": 47.0,
+   "d50_um": 89.0,
+   "d90_um": 173.0,
+   "cut_frac_pct": 24.0,
+   "cut": [
+    20.0,
+    63.0
+   ],
+   "charge_g": 900.0,
+   "collected_g": 542.0,
+   "cut_g": 115.0,
+   "yield_pct": 60.0,
+   "cut_yield_pct": 13.0,
+   "sphericity": 0.98,
+   "satellite_pct": 2.9,
+   "particles": 243,
+   "oxygen_ppm": 727.0,
+   "T_melt_C": 1013.0,
+   "amplitude": 0.8,
+   "charge_per_run_g": 300.0
+  },
+  "eds": {
+   "comp": {
+    "Mn": 1.58,
+    "Zr": 0.47,
+    "Fe": 0.44,
+    "Ce": 5.5
+   },
+   "live_s": 60.0,
+   "below_detection": [
+    "Sc"
+   ],
+   "invisible": []
+  },
+  "cubes": [
+   {
+    "P_W": 150.0,
+    "v_mm_s": 600.0,
+    "density_pct": 98.74,
+    "true_pct": 99.07,
+    "crack": 0.0,
+    "kh": 0.45,
+    "lof": 0.68
+   },
+   {
+    "P_W": 150.0,
+    "v_mm_s": 1000.0,
+    "density_pct": 97.19,
+    "true_pct": 95.89,
+    "crack": 0.0,
+    "kh": 0.35,
+    "lof": 0.92
+   },
+   {
+    "P_W": 150.0,
+    "v_mm_s": 1700.0,
+    "density_pct": 87.48,
+    "true_pct": 88.66,
+    "crack": 0.0,
+    "kh": 0.27,
+    "lof": 1.32
+   },
+   {
+    "P_W": 250.0,
+    "v_mm_s": 600.0,
+    "density_pct": 99.42,
+    "true_pct": 99.38,
+    "crack": 0.064,
+    "kh": 0.75,
+    "lof": 0.31
+   },
+   {
+    "P_W": 250.0,
+    "v_mm_s": 1000.0,
+    "density_pct": 99.44,
+    "true_pct": 99.61,
+    "crack": 0.0,
+    "kh": 0.58,
+    "lof": 0.47
+   },
+   {
+    "P_W": 250.0,
+    "v_mm_s": 1700.0,
+    "density_pct": 98.17,
+    "true_pct": 98.92,
+    "crack": 0.023,
+    "kh": 0.45,
+    "lof": 0.7
+   },
+   {
+    "P_W": 350.0,
+    "v_mm_s": 600.0,
+    "density_pct": 97.18,
+    "true_pct": 97.41,
+    "crack": 0.033,
+    "kh": 1.05,
+    "lof": 0.18
+   },
+   {
+    "P_W": 350.0,
+    "v_mm_s": 1000.0,
+    "density_pct": 99.23,
+    "true_pct": 99.13,
+    "crack": 0.0,
+    "kh": 0.82,
+    "lof": 0.28
+   },
+   {
+    "P_W": 350.0,
+    "v_mm_s": 1700.0,
+    "density_pct": 99.46,
+    "true_pct": 99.56,
+    "crack": 0.0,
+    "kh": 0.63,
+    "lof": 0.47
+   }
+  ],
+  "n_cubes": 9,
+  "best": {
+   "index": 4,
+   "P_W": 250.0,
+   "v_mm_s": 1000.0,
+   "density_pct": 99.44,
+   "crack": 0.0,
+   "true_pct": 99.61,
+   "true_crack": 0.019
+  },
+  "densest": {
+   "index": 8,
+   "P_W": 350.0,
+   "v_mm_s": 1700.0,
+   "density_pct": 99.46
+  },
+  "gates": {
+   "density_pct": 99.5,
+   "crack": 0.05
+  },
+  "section": {
+   "porosity_pct": 0.51,
+   "cracks": 1,
+   "pores": 34,
+   "crack_density": 0.007,
+   "pore_dmax_um": 114.0
+  },
+  "ebsd": {
+   "grain_um": 2.4,
+   "equiaxed_pct": 79.0,
+   "texture_mrd": 1.2,
+   "indexed_pct": 94.0,
+   "step_um": 0.32,
+   "tilt_deg": 70.0,
+   "setup": null
+  },
+  "tensile": {
+   "ys_MPa": 454.0,
+   "uts_MPa": 593.0,
+   "el_pct": 6.3,
+   "E_GPa": 69.0,
+   "bars": 3,
+   "truth_ys": 458.0,
+   "truth_el": 7.0
+  },
+  "pip": {
+   "ys_MPa": 494.0,
+   "uts_MPa": 614.0,
+   "ue_pct": 6.8,
+   "indents": 3,
+   "load_N": 550.0,
+   "ball_mm": 1.0,
+   "depth_um": 65.0
+  }
+ },
+ "cu": {
+  "open": {
+   "liquidus_C": 1117.0,
+   "range_K": 86.0,
+   "beta_900": 0.0,
+   "kappa_700_pct": 11.1
+  },
+  "proc": {
+   "superheat_K": 120,
+   "pour_mbar": 220,
+   "amplitude": 0.8,
+   "P_W": 600,
+   "v_mm_min": 600,
+   "feed_g_min": 6
+  },
+  "part": {
+   "density_pct": 95.21,
+   "beta_prime": 0.0,
+   "ys_MPa": 307.0,
+   "el_pct": 17.5
+  },
+  "screen": {
+   "ocp_mV": -215.0,
+   "rp_kohm_cm2": 15.5,
+   "icorr_uA_cm2": 2.1,
+   "early_um_yr": 23.0,
+   "Eb_mV": 191.0,
+   "minutes": 60,
+   "area_cm2": 0.071
+  },
+  "immersion": {
+   "days": 30,
+   "rate30_um_yr": 15.8,
+   "mass_loss_mg": 5.7,
+   "attack_um": 2.8,
+   "cu_ppb": 14731.0,
+   "ni_ppb": 379.0,
+   "interim": {
+    "1": {
+     "mass_mg": 0.25,
+     "rate_um_yr": 16.3
+    },
+    "3": {
+     "mass_mg": 0.73,
+     "rate_um_yr": 14.8
+    },
+    "7": {
+     "mass_mg": 1.66,
+     "rate_um_yr": 12.1
+    },
+    "14": {
+     "mass_mg": 3.19,
+     "rate_um_yr": 14.2
+    }
+   },
+   "read_days": {
+    "first": 1,
+    "second": 3,
+    "third": 7,
+    "fourth": 14
+   },
+   "true_rate_um_yr": 17.2
+  },
+  "pip": {
+   "ys_MPa": 318.0,
+   "uts_MPa": 580.0,
+   "ue_pct": 19.4,
+   "indents": 3,
+   "load_N": 550.0,
+   "ball_mm": 1.0,
+   "depth_um": 87.0
+  },
+  "ded": {
+   "P_W": 600,
+   "v_mm_min": 600,
+   "feed_g_min": 6,
+   "density_pct": 95.2,
+   "crack_density": 0.024,
+   "beta_prime_pct": 0.0,
+   "dilution_pct": 12.0,
+   "catchment_pct": 90.0,
+   "grain_um": 25.0,
+   "cooling_K_s": 10800.0,
+   "gate_pct": 98.0,
+   "crack_gate": 0.1,
+   "beta_gate_pct": 25.0,
+   "small_settings": 4
+  }
+ },
+ "sim_kinds": {
+  "logs": 192,
+  "calls": {
+   "sim_open": 23296
+  },
+  "hot_tests": 0
+ },
+ "round": 6,
+ "replay": {
+  "run": "r6_vertical_parallel_bofn3_reorder_s6",
+  "seed": 6,
+  "of": 16,
+  "arm": {
+   "lab": "vertical",
+   "plan": "parallel",
+   "policy": "bofn3",
+   "stock": "reorder"
+  },
+  "horizon_days": 730.0,
+  "days": {
+   "auto|flaime_al|T1": 197.4,
+   "auto|flaime_al|T2": 197.4,
+   "auto|onr_cu|T1": 310.366,
+   "auto|onr_cu|T2": 310.366,
+   "conv|flaime_al|T1": 239.65,
+   "conv|flaime_al|T2": 248.431,
+   "conv|onr_cu|T1": 311.296,
+   "conv|onr_cu|T2": 311.296
+  },
+  "medians": {
+   "auto|flaime_al|T1": 200.504,
+   "auto|flaime_al|T2": 200.504,
+   "auto|onr_cu|T1": 310.088,
+   "auto|onr_cu|T2": 310.389,
+   "conv|flaime_al|T1": 233.4,
+   "conv|flaime_al|T2": 270.525,
+   "conv|onr_cu|T1": 361.444,
+   "conv|onr_cu|T2": 426.811
+  }
+ },
+ "hpc": {
+  "cores": 256,
+  "per_day": 122880.0,
+  "seen_per_day": 4096.0,
+  "kept": 8192,
+  "flaime_al": {
+   "evaluated": 89707520,
+   "evaluated_millions": 89.7,
+   "seen": 2990218,
+   "own_sims": 51
+  },
+  "onr_cu": {
+   "evaluated": 89707520,
+   "evaluated_millions": 89.7,
+   "seen": 2816416,
+   "own_sims": 51
+  }
+ },
+ "heat": {
+  "kind": "direct age",
+  "modelled": false,
+  "hold_C": 350.0,
+  "hold_for": "l12",
+  "hold_words": "Al\u2083(Sc,Zr,Er) precipitates",
+  "furnace_h": 3.0,
+  "ramp_h": 0.542,
+  "hold_h": 2.46,
+  "cool_h": 0.5,
+  "ramp_K_min": 10.0,
+  "profile": [
+   [
+    0.0,
+    25.0
+   ],
+   [
+    0.542,
+    350.0
+   ],
+   [
+    3.0,
+    350.0
+   ],
+   [
+    3.05,
+    242.9
+   ],
+   [
+    3.1,
+    171.0
+   ],
+   [
+    3.15,
+    122.9
+   ],
+   [
+    3.2,
+    90.6
+   ],
+   [
+    3.25,
+    69.0
+   ],
+   [
+    3.3,
+    54.5
+   ],
+   [
+    3.35,
+    44.8
+   ],
+   [
+    3.4,
+    38.2
+   ],
+   [
+    3.45,
+    33.9
+   ],
+   [
+    3.5,
+    31.0
+   ]
+  ],
+  "strength_parts_MPa": {
+   "ss": 59.3,
+   "hp": 38.8,
+   "cell": 192.2,
+   "l12": 138.9,
+   "age": 0.0
+  }
+ },
+ "map": {
+  "flaime_al": {
+   "no_lot": 96,
+   "no_lot_but_booked": 49
+  },
+  "onr_cu": {
+   "no_lot": 221,
+   "no_lot_but_booked": 174
+  }
+ },
+ "open_db": {
+  "key": "cost507",
+  "has": [
+   "Ce"
+  ],
+  "left_out": [
+   "Fe",
+   "Mn",
+   "Sc",
+   "Zr"
+  ]
+ },
+ "say": {
+  "al_describe": "aluminium with five additions, cerium the largest",
+  "cu_describe": "a nickel aluminium bronze, with manganese and a little titanium",
+  "al_additions": "five",
+  "atm_failed": "one",
+  "atm_runs": "three",
+  "cubes": "nine",
+  "round": "round 6",
+  "round_spoken": "round six"
+ },
+ "routines": {
+  "failures_on": false,
+  "seeding_on": false,
+  "diag_pct": 80,
+  "redo": 1,
+  "chance_pct": 6,
+  "floor_process_pct": 10,
+  "floor_instrument_pct": 3,
+  "seed_weeks": 4.0,
+  "seed_lo_weeks": 2,
+  "seed_hi_weeks": 8,
+  "seed_hours_week": 20.0,
+  "run": {
+   "al": {
+    "runs": null,
+    "failed": null,
+    "redos": null,
+    "redos_ok": null,
+    "lots_stopped": null,
+    "cups_not_poured": null,
+    "seed_weeks": null,
+    "seed_until_d": null
+   },
+   "cu": {
+    "runs": null,
+    "failed": null,
+    "redos": null,
+    "redos_ok": null,
+    "lots_stopped": null,
+    "cups_not_poured": null,
+    "seed_weeks": null,
+    "seed_until_d": null
+   }
+  },
+  "baseline": true,
+  "source": "twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 switches are on"
+ }
+}

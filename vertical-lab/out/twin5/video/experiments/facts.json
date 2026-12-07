@@ -275,7 +275,9 @@
    "equiaxed_pct": 4.0,
    "texture_mrd": 5.4,
    "indexed_pct": 98.0,
-   "step_um": 2.09
+   "step_um": 2.09,
+   "tilt_deg": 70.0,
+   "setup": null
   },
   "tensile": {
    "ys_MPa": 244.0,

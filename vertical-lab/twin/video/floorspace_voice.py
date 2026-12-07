@@ -4,7 +4,8 @@
     cd vertical-lab
     python -m twin.video.floorspace_voice tts       # speak the lines whose text changed -> out/floorspace/narration/
     python -m twin.video.floorspace_voice check     # heard back by faster-whisper (small.en): check.json
-    python -m twin.video.floorspace_voice words f8 f11 f12   # when each word of a line is said (for its cues)
+    python -m twin.video.floorspace_voice check_encoded out/floorspace/floorspace_preview.mp4   # encoded_check.json
+    python -m twin.video.floorspace_voice check_textfree    # the narrated text-free cut: encoded_check_textfree.json
 
 Each line's FLAC (24 kHz, 16-bit) and lines.json (text, spoken form, phonemes, seconds, sha256) are committed, so the
 segment rebuilds without the speech model. A line is spoken again only when its text changes.
@@ -131,21 +132,9 @@ def check(model="small.en") -> dict:
     return out
 
 
-def words(ids, model="small.en") -> dict:
-    """When each word of a line is said, in seconds into its recording (faster-whisper's word timestamps): the
-    `cues` of narration_floorspace.json are read off this, so that floorspace_cut brings a number in as it is said."""
-    from faster_whisper import WhisperModel
-    wm = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("WHISPER_THREADS", "1")))
-    out = {}
-    for lid in ids:
-        segs, _ = wm.transcribe(_audio16k(NDIR / f"{lid}.flac"), language="en", beam_size=5, word_timestamps=True)
-        out[lid] = [(round(w.start, 2), w.word.strip()) for s in segs for w in s.words]
-        print(lid, " ".join(f"{t}:{w}" for t, w in out[lid]), flush=True)
-    return out
-
-
-def check_encoded(mp4: Path, model="small.en") -> dict:
-    """The encoded file's own audio, transcribed whole and compared word by word with the whole script."""
+def check_encoded(mp4: Path, model="small.en", ids=None, name="encoded_check.json") -> dict:
+    """The encoded file's own audio, transcribed whole and compared word by word with the whole script, or with the
+    lines ids names (a cut that leaves some out: the text-free cuts have f1-f9), into narration/<name>."""
     import subprocess
     import tempfile
     import jiwer
@@ -167,9 +156,12 @@ def check_encoded(mp4: Path, model="small.en") -> dict:
         t = re.sub(r"(\d+)\.(\d+)", lambda m: f"{m.group(1)} point {' '.join(m.group(2))}", t)
         t = re.sub(r"\d+", lambda m: num2words(int(m.group(0))), t.replace(",", ""))
         return " ".join(_norm(t))
-    ref = " ".join(words(ln["text"]) for ln in sc["lines"])
+    lines = [ln for ln in sc["lines"] if ids is None or ln["id"] in ids]
+    ref = " ".join(words(ln["text"]) for ln in lines)
     out = dict(model=model, file=Path(mp4).name, wer=round(jiwer.wer(ref, words(hyp)), 4), heard=hyp)
-    (NDIR / "encoded_check.json").write_text(json.dumps(out, indent=1) + "\n")
+    if ids is not None:
+        out = dict(out, lines=[ln["id"] for ln in lines])
+    (NDIR / name).write_text(json.dumps(out, indent=1) + "\n")
     print("encoded file's audio WER", out["wer"])
     return out
 
@@ -183,7 +175,10 @@ if __name__ == "__main__":
         check(sys.argv[2] if sys.argv[2:] else "small.en")
     elif cmd == "check_encoded":
         check_encoded(Path(sys.argv[2]))
-    elif cmd == "words":
-        words(sys.argv[2:] or [ln["id"] for ln in script()["lines"]])
+    elif cmd == "check_textfree":
+        # the narrated text-free cut (lines f1-f9): python -m twin.video.floorspace_voice check_textfree
+        from . import floorspace_textfree as TF
+        check_encoded(TF.OUTD / TF.NARRATED, ids=[ln["id"] for ln in TF.CutTF().lines],
+                      name="encoded_check_textfree.json")
     else:
         raise SystemExit(__doc__)

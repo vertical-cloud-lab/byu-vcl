@@ -27,3 +27,23 @@ out/twin3b/video/*.mp4
 out/twin3b/video/experiments/parts/
 out/twin3b/video/experiments/*.mp4
 out/twin3b/video/experiments/*.wav
+# the two-year cut (twin/video/cut5.py), rounds 5 and 6: encoder pieces, caches and the cuts themselves (a cut that
+# goes up has its sha256 in out/youtube.json); the records, scripts and contact sheets are committed
+out/twin5/video/parts/
+out/twin5/video/cache/
+out/twin5/video/*.mp4
+out/twin5/video/*.wav
+out/twin5/video/experiments/parts/
+out/twin5/video/experiments/*.mp4
+out/twin6/video/parts/
+out/twin6/video/cache/
+out/twin6/video/*.mp4
+out/twin6/video/*.wav
+out/twin6/video/experiments/parts/
+out/twin6/video/experiments/*.mp4
+# round 6's voice while its rows are tier 1's baseline (tier 1b changes the numbers): `experiments tts`, `figs5_intro
+# tts`, `figs6_labs tts` and `cut5 tts` record it again. The chapter's script.json stays tracked.
+out/twin6/video/experiments/narration/*
+out/twin6/video/narration/
+out/twin6/video/narration_intro/
+out/twin6/video/narration_labs6/

@@ -96,7 +96,8 @@ def replay5() -> dict:
     parts = []
     for camp, tn in FOLLOW5:
         st = L.arm_stats(arm, camp, T[tn][camp])
-        day = float(ms["days"][f"{camp}|{tn}"])
+        dk = f"{camp}|{tn}" if f"{camp}|{tn}" in ms["days"] else f"auto|{camp}|{tn}"     # round 6 keys by lab too
+        day = float(ms["days"][dk])
         parts.append(dict(campaign=camp, target=tn, seed=seed, day=day, reached=bool(day < horizon - 1e-9),
                           hit=int(st["hit"]), of=int(st["n"]), events=D.HERE / ms["events"]))
     return dict(seed=seed, events=D.HERE / ms["events"], run=Path(ms["events"]).name.split(".json")[0], row=row,
@@ -597,6 +598,35 @@ def _r(v, n=3):
     return None if v is None else round(float(v), n)
 
 
+def ebsd_tilt_deg() -> float:
+    """The sample tilt the twin's EBSD model takes its maps at (twin/instruments/ebsd.py: its SPEC's note, "EBSD map
+    at 20 kV, 70 deg tilt", and its Kikuchi geometry, which rotates the pattern by 90 deg less that tilt). The SEM
+    part draws and says EBSD as a second setup at this angle; the build stops if the model no longer says one."""
+    import re
+    from twin.instruments import ebsd
+    m = re.search(r"(\d+(?:\.\d+)?) deg tilt", ebsd.SPEC.get("note", ""))
+    if not m:
+        raise SystemExit("twin/instruments/ebsd.py: its SPEC no longer names the sample tilt ('<n> deg tilt'); the "
+                         "SEM part's second setup needs it")
+    return float(m.group(1))
+
+
+def ebsd_setup() -> dict | None:
+    """The second setup's own times, when the replayed run booked EBSD as one (round 6b's Dec 4 switch ``ebsd``,
+    twin/round6b.py ``EBSD``: the flat imaging, the tilt set-up and the map), in minutes; None when the round's
+    engine booked EBSD with the other SEM signals (rounds 5 and 6 before the switch), so the chapter names no time."""
+    if not R5:
+        return None
+    try:
+        from twin import round6b as R6B
+    except ImportError:
+        return None
+    if not R6B.d4_of(replay5()["row"]["cfg"].get("opts")).get("ebsd"):
+        return None
+    E = R6B.EBSD
+    return dict(flat_min=round(60 * E["flat_h"]), setup_min=round(60 * E["setup_h"]), map_min=round(60 * E["map_h"]))
+
+
 def facts() -> dict:
     """Every number the chapter shows or speaks, by path (written to facts.json; the narration's ``nums`` point
     here, and the test compares them)."""
@@ -668,10 +698,11 @@ def facts() -> dict:
                      crack_density=_r(sx["crack_density"], 3), pore_dmax_um=_r(sx["pore_dmax_um"], 0)),
         ebsd=dict(grain_um=_r(eb["grain_um"], 1), equiaxed_pct=_r(100 * eb["equiaxed_frac"], 0),
                   texture_mrd=_r(eb["texture_mrd"], 1), indexed_pct=_r(100 * eb["indexed_frac"], 0),
-                  step_um=_r(eb["raw"]["step_um"], 2)),
+                  step_um=_r(eb["raw"]["step_um"], 2), tilt_deg=ebsd_tilt_deg()),
         tensile=dict(ys_MPa=_r(ten["ys_MPa"], 0), uts_MPa=_r(ten["uts_MPa"], 0), el_pct=_r(ten["el_pct"], 1),
                      E_GPa=_r(ten["E_GPa"], 0), bars=int(ten["n_bars"]),
                      truth_ys=_r(al.part["strength"]["ys_MPa"], 0), truth_el=_r(al.part["strength"]["el_pct"], 1)))
+    out["al"]["ebsd"]["setup"] = ebsd_setup()
     # copper
     scr, imm = cu.measure("corrosion_screen"), cu.immersion()
     cs = cu.sims()
@@ -697,7 +728,61 @@ def facts() -> dict:
     out["sim_kinds"] = sim_kinds()
     if R5:
         out.update(_facts5(al, cu, out))
+    if D.ROUND >= 6:
+        _facts6(al, cu, out)
     return out
+
+
+def _baseline6() -> bool:
+    """like<R>.json's basis is tier 1's: the rows are a baseline that tier 1b's replace."""
+    try:
+        b = json.loads((D.RES / f"like{D.ROUND}.json").read_text()).get("basis") or {}
+    except (OSError, ValueError):
+        return False
+    return str(b.get("tier")) == "1"
+
+
+def _facts6(al: "Alloy", cu: "Alloy", out: dict) -> None:
+    """Round 6: what the chapter's added parts show (twin/video/exp_routines.py). PIP on both alloys' parts (the
+    same part the bars come from), copper's deposit at the example settings, and the robots' routines of round 6b
+    (twin/round6b.py FAIL, FLOOR, SEED), with what the replayed run did with them when its Dec 4 switches are on."""
+    from twin import round6b as R6B
+    row = replay5()["row"]
+    d4 = R6B.d4_of(row["cfg"].get("opts"))
+    rep = (row.get("r6") or {}).get("dec4") or {}
+    for a, k in ((al, "al"), (cu, "cu")):
+        m = a.measure("pip")
+        out[k]["pip"] = dict(ys_MPa=_r(m["ys_MPa"], 0), uts_MPa=_r(m["uts_MPa"], 0), ue_pct=_r(m["ue_pct"], 1),
+                             indents=int(m["n_indents"]), load_N=_r(m["raw"]["load_N"], 0), ball_mm=1.0,
+                             depth_um=_r(float(np.mean(m["indents"]["depth_um"])), 0))
+    pc = cu.part
+    out["cu"]["ded"] = dict(P_W=cu.proc["P_W"], v_mm_min=cu.proc["v_mm_min"], feed_g_min=cu.proc["feed_g_min"],
+                            density_pct=_r(100 * pc["rel_density"], 1), crack_density=_r(pc["crack_density"], 3),
+                            beta_prime_pct=_r(100 * pc["beta_prime"], 0), dilution_pct=_r(100 * pc["dilution"], 0),
+                            catchment_pct=_r(100 * pc["catchment"], 0), grain_um=_r(pc["grain_um"], 0),
+                            cooling_K_s=_r(pc["cooling_K_s"], -2),
+                            gate_pct=98.0, crack_gate=0.1, beta_gate_pct=25.0,   # policies.go_large
+                            small_settings=4)            # policies.Base.ded_params: the base and three perturbations
+    sd = R6B.SEED
+    lo, hi = (sd["weeks"] * math.exp(z * sd["sigma"]) for z in (-2.0, 2.0))
+    fl = (rep.get("failures") or {}).get("atomizer") or {}
+    sg = rep.get("seeding") or {}
+    run = {}
+    for c, k in (("flaime_al", "al"), ("onr_cu", "cu")):
+        f_, s_ = fl.get(c) or {}, sg.get(c) or {}
+        run[k] = dict(runs=f_.get("runs"), failed=f_.get("failed"), redos=f_.get("redos"),
+                      redos_ok=f_.get("redos_ok"), lots_stopped=f_.get("lots_stopped"),
+                      cups_not_poured=f_.get("cups_not_poured"), seed_weeks=s_.get("weeks"),
+                      seed_until_d=s_.get("until_d"))
+    out["routines"] = dict(
+        failures_on=bool(d4.get("failures")), seeding_on=bool(d4.get("seeding")),
+        diag_pct=round(100 * R6B.FAIL["diag_acc"]), redo=int(R6B.FAIL["redo"]),
+        chance_pct=round(100 * R6B.P_CHANCE), floor_process_pct=round(100 * R6B.FLOOR["process"]),
+        floor_instrument_pct=round(100 * R6B.FLOOR["instrument"]),
+        seed_weeks=float(sd["weeks"]), seed_lo_weeks=round(lo), seed_hi_weeks=round(hi),
+        seed_hours_week=float(sd["hours_per_week"]), run=run, baseline=_baseline6(),
+        source="twin/round6b.py FAIL, FLOOR, P_CHANCE and SEED; the replayed row's r6.dec4 (report6b) when its Dec 4 "
+               "switches are on")
 
 
 # ------------------------------------------------------------------------------------------------ round 5 and later
@@ -776,7 +861,8 @@ def _facts5(al: "Alloy", cu: "Alloy", base: dict) -> dict:
     rk = next(k for k in sorted(row, reverse=True) if k.startswith("r") and isinstance(row[k], dict)
               and "hpc" in row[k])                                   # the round's block of the row: r5 (later r6)
     hp = row[rk]["hpc"]
-    hpc = dict(cores=hp["cores"], per_day=hp["per_day"], seen_per_day=hp["add_per_day"], kept=hp["keep"])
+    hpc = dict(cores=hp["cores"], per_day=hp.get("per_day", hp.get("capacity_per_day")),   # round 6 renamed it
+               seen_per_day=hp["add_per_day"], kept=hp["keep"])
     for c in D.CAMPAIGNS:
         h = hp["campaigns"][c]
         hpc[c] = dict(evaluated=int(h["evaluated"]), evaluated_millions=round(h["evaluated"] / 1e6, 1),
@@ -842,6 +928,14 @@ def sim_kinds() -> dict:
 _FACTS: dict = {}
 
 
+def stale(d: dict) -> bool:
+    """A facts.json written before facts() gained a number the chapter needs (the EBSD tilt, Dec 4 2026): computed
+    again rather than read, so an older round's file can't crash a segment or leave a line unfilled."""
+    return (d.get("al", {}).get("ebsd", {}).get("tilt_deg") is None
+            or (D.ROUND >= 6 and "baseline" not in d.get("routines", {}))     # round 6's added parts (Dec 5 2026)
+            or (D.ROUND >= 6 and "small_settings" not in d.get("cu", {}).get("ded", {})))
+
+
 def load_facts() -> dict:
     """facts(), from the committed facts.json when it is for the alloys followed (a segment needs a few numbers, not
     every instrument run); computed and written otherwise."""
@@ -850,7 +944,7 @@ def load_facts() -> dict:
             d = json.loads(FACTS_JSON.read_text())
             f = follow()
             if all(d.get("follow", {}).get(c, {}).get("design") == f[c]["design"]
-                   and d["follow"][c].get("run") == f[c]["run"] for c in f):
+                   and d["follow"][c].get("run") == f[c]["run"] for c in f) and not stale(d):
                 _FACTS.update(d)
         if not _FACTS:
             _FACTS.update(json.loads(json.dumps(write_facts(), default=str)))

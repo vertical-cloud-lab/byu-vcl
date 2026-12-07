@@ -904,8 +904,9 @@ class Dag:
         for c in D.CAMPAIGNS:
             cy = OV_ROW_Y[c] * k
             d.rounded_rectangle((14 * k, cy - 26 * k, 20 * k, cy + 26 * k), radius=int(3 * k), fill=CAMP[c] + (255,))
-            d.text((28 * k, cy - 22 * k), St.CAMP_NAME[c], font=font(17 * k, bold=True), fill=INK + (255,))
-            d.text((28 * k, cy + 1 * k), St.CAMP_SHORT[c], font=font(14 * k, cond=True), fill=INK2 + (255,))
+            # k is pixels per dock unit; font() scales by St.S itself, so its size is given in pixels / St.S
+            d.text((28 * k, cy - 22 * k), St.CAMP_NAME[c], font=font(17 * k / St.S, bold=True), fill=INK + (255,))
+            d.text((28 * k, cy + 1 * k), St.CAMP_SHORT[c], font=font(14 * k / St.S, cond=True), fill=INK2 + (255,))
             pts = [self.icon_at(c, i, (0, 0, w, h)) for i in range(len(self.nodes[c]))]
             for a, b in self.edges[c]:
                 ia, ib = self.idx[c][a], self.idx[c][b]
@@ -927,10 +928,15 @@ class Dag:
                     d.text((cx, cy_ + r + 3 * k), s, font=f, fill=INK2 + (int(255 * labels),), anchor="ma")
         return im
 
+    @staticmethod
+    def _dock_rect() -> tuple:
+        """The dock in frame pixels (DOCK is in 1920 x 1080 units), so a smaller cut gets a smaller dock."""
+        return (0, 0, DOCK[2] * St.S, DOCK[3] * St.S)
+
     def overlay_base(self, alpha: float = 0.82) -> Image.Image:
         key = round(alpha, 3)
         if key not in self._ov_base:
-            self._ov_base[key] = self._icon_layer((0, 0, DOCK[2], DOCK[3]), panel_alpha=alpha)
+            self._ov_base[key] = self._icon_layer(self._dock_rect(), panel_alpha=alpha)
         return self._ov_base[key]
 
     @staticmethod
@@ -957,7 +963,7 @@ class Dag:
             if v <= 0.05:
                 continue
             i = self.idx[c][key]
-            cx, cy, r = self.icon_at(c, i, (0, 0, DOCK[2], DOCK[3]))
+            cx, cy, r = self.icon_at(c, i, self._dock_rect())
             sp, pad = self._icon_sprite(c, i, r, v, phase=phase)
             im.alpha_composite(sp, (int(round(cx - r - pad)), int(round(cy - r - pad))))
             d = d or ImageDraw.Draw(im)
@@ -969,7 +975,7 @@ class Dag:
             while St.text_w(f, s) > room and fs > 13:
                 fs -= 0.5
                 f = font(fs, cond=True)
-            d.text((cx, cy + r + 3), s, font=f, fill=INK + (255,), anchor="ma")
+            d.text((cx, cy + r + 3 * St.S), s, font=f, fill=INK + (255,), anchor="ma")
         return im
 
     def _full_icon_img(self):
@@ -1069,8 +1075,8 @@ class Dag:
     def _dock(self, t):
         d0, d1 = self.T["dock"]
         u = ease((t - d0) / (d1 - d0))
-        fx, fy, fw, fh = FULL_ICON_RECT
-        dx, dy, dw, dh = DOCK
+        fx, fy, fw, fh = (v * St.S for v in FULL_ICON_RECT)          # 1920 x 1080 units -> frame pixels
+        dx, dy, dw, dh = (v * St.S for v in DOCK)
         x, y, w, h = fx + (dx - fx) * u, fy + (dy - fy) * u, fw + (dw - fw) * u, fh + (dh - fh) * u
         fr = _bg()
         ha = 1 - ease(min(1.0, (t - d0) / 1.2))
@@ -1079,7 +1085,7 @@ class Dag:
         iw, ih = max(2, int(round(w))), max(2, int(round(h)))
         xx, yy = int(round(x)), int(round(y))
         if t >= d1 - 1e-6:
-            St.paste(fr, np.asarray(self.overlay_base()), dx, dy)
+            St.paste(fr, np.asarray(self.overlay_base()), int(round(dx)), int(round(dy)))
             return fr
         full = self._full_icon_img()
         # the full-screen icons, shrinking; the overlay itself (panel and all) fades in over the last 40 %

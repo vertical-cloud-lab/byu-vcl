@@ -41,7 +41,9 @@ def test_no_number_is_typed_into_a_line():
     """In the script, every digit sits inside a {path|format} placeholder."""
     js = json.loads((VIDEO / "narration5_intro.json").read_text())
     ids = [ln["id"] for ln in js["lines"]]
-    assert len(ids) == len(set(ids))
+    for r in (5, 6):                         # a line may have one wording per round ("rounds"); one per id per round
+        on = [ln["id"] for ln in js["lines"] if r in ln.get("rounds", (r,))]
+        assert len(on) == len(set(on)), (r, on)
     assert all(re.match(r"(chg|cnt|atm|note)\d+$", i) for i in ids), ids       # unique across the cut by prefix
     for ln in js["lines"]:
         bare = re.sub(r"\{[^{}|]+\|[^{}]+\}", "", ln["text"])

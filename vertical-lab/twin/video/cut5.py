@@ -64,6 +64,70 @@ ROUND = D.ROUND
 _S: dict = {}
 
 
+# ================================================================================================== the baseline mark
+def _baseline() -> dict | None:
+    """like<R>.json's basis while the round's rows are tier 1's baseline (round 6 until tier 1b lands), else None."""
+    if ROUND < 6:
+        return None
+    try:
+        b = json.loads((D.RES / f"like{ROUND}.json").read_text()).get("basis") or {}
+    except (OSError, ValueError):
+        return None
+    return b if str(b.get("tier")) == "1" else None
+
+
+BASELINE = _baseline()
+MARK_TEXT = "BASELINE, NOT RESULTS: tier 1's rows (like6.json); tier 1b's replace them"
+
+
+def _inner() -> tuple:
+    """(x, y, w, h) of the picture inside a baseline cut's frame: the whole frame otherwise. A baseline cut draws every
+    segment a little smaller, inside a red border whose top band carries the mark, so the mark covers nothing (a pill
+    on top hid the replay's '0 of 19 stations' and floor space's step chips)."""
+    if BASELINE is None:
+        return 0, 0, W, H
+    top, rim = max(18, px(48)), max(4, px(12))
+    h = H - top - rim
+    w = int(round(W * h / H))
+    return (W - w) // 2, top, w, h
+
+
+def _mark_canvas():
+    """The baseline frame with no picture in it, and the picture's box: built once."""
+    if "mark" not in _S:
+        from PIL import ImageDraw
+        x, y, w, h = _inner()
+        im = Image.new("RGB", (W, H), (118, 20, 20))
+        d = ImageDraw.Draw(im)
+        lw = max(1, px(2))
+        d.rectangle((x - lw, y - lw, x + w + lw - 1, y + h + lw - 1), outline=(251, 179, 21), width=lw)
+        d.text((W / 2, y / 2), MARK_TEXT, font=St.font(30, bold=True), fill=(255, 255, 255), anchor="mm")
+        _S["mark"] = (np.asarray(im, np.uint8), (x, y, w, h))
+    return _S["mark"]
+
+
+def fit(fr: np.ndarray) -> np.ndarray:
+    """A segment's frame at the size the cut draws it (the frame, or the picture box of a baseline cut): floorspace_cut
+    draws at 1920 x 1080 whatever TWIN_VIDEO_SIZE says, and a frame of the wrong size would be read by the encoder as
+    several frames."""
+    fr = np.asarray(fr)
+    _, _, w, h = _inner()
+    if fr.shape[0] == h and fr.shape[1] == w:
+        return fr
+    return np.asarray(Image.fromarray(np.ascontiguousarray(fr[..., :3], np.uint8)).resize((w, h), Image.LANCZOS))
+
+
+def mark(fr: np.ndarray) -> np.ndarray:
+    """Every frame of a cut built on baseline rows says so (the request on PR 512: "baseline, not results"): the
+    picture, whole, inside the baseline frame. Frames of a cut on results pass through as they are."""
+    if BASELINE is None:
+        return fr
+    canvas, (x, y, w, h) = _mark_canvas()
+    out = canvas.copy()
+    out[y:y + h, x:x + w] = fit(fr)[..., :3]
+    return out
+
+
 def _init():
     """compose's shared state, for the pieces of it this cut reuses (the opening's lab clips and search spaces, the
     docked networks): the replay is this round's, never compose's own."""
@@ -151,6 +215,8 @@ CARDS = {"changes": ("figs5_intro", "What changed in the twin"),
          "atomizer": ("figs5_intro", "The atomizer: design targets next to the lab's record"),
          "notes": ("figs5_intro", "Notes: real, assumed, simulated"),
          "labs": ("figs5_labs", "The lab comparison, like for like"), "takeaway": ("figs5_labs", "The takeaway")}
+if ROUND >= 6:          # round 6's results have their own chapter (T3, money tracked not limited, the shared stations)
+    CARDS.update(labs=("figs6_labs", "The lab comparison, like for like"), takeaway=("figs6_labs", "The takeaway"))
 
 
 def segment(name: str) -> dict:
@@ -199,7 +265,7 @@ def segment(name: str) -> dict:
         except Exception as e:                              # noqa: BLE001
             out = lost(f"{type(e).__name__}: {e}", title)
     elif name == "floorspace":
-        title = "Floor space: three labs, capacity matched"
+        title = "Floor space: four labs, the same equipment and the same capacity"      # PR 406, 292 m² (PR 410)
         fc, why = _mod("floorspace_cut")
         try:
             if fc is None:
@@ -283,11 +349,43 @@ def facts() -> dict:
     # which of the replay's lines hold for this seed (a line is spoken only when its `when` does)
     f["money_story"] = bool(f["money_spent"] and f["long_flat"] and d90 is not None and d90 >= last - 1.0
                             and not f["conv_money_spent"])
+    f.update(why_facts())
     f["al_story"] = bool(f["auto_al_both"] and not f["auto_al_same_day"] and f["conv_al_both"])
     f["cu_story"] = bool(f["auto_cu_same_day"] and not f["conv_cu_T1_hit"] and not f["conv_cu_T2_hit"])
     f["has_room"] = bool("room_day" in f)
     f["has_cell"] = bool("cell_day" in f)
     _S["facts"] = f
+    return f
+
+
+def _usd_say(v: float) -> str:
+    """Dollars as the narration says them: '34 thousand dollars', '1.2 million dollars'."""
+    v = float(v)
+    if abs(v) >= 1e6:
+        return f"{v / 1e6:.1f} million dollars"
+    if abs(v) >= 1e3:
+        return f"{v / 1e3:.0f} thousand dollars"
+    return f"{v:.0f} dollars"
+
+
+def why_facts() -> dict:
+    """What the line at the "why" mark says: why each lab stops or keeps spending (Sterling's YouTube comments at
+    11:32 and 11:54 of Ty6njW-GF74), from the panel's own cases (replay5.why_lab, on the run's records). One of
+    why_money (a limited round: the automated lab stops for money, the conventional lab spends on), why_free (no
+    limit: both labs keep spending), why_auto_stalls (no limit: the automated lab stops starting designs anyway)
+    holds, or none, and the line is left out."""
+    wa, wc = R5.why_lab("auto"), R5.why_lab("conv")
+    f = dict(why_day=f"{wa['day']:.0f}", auto_spent_say=_usd_say(wa["spent"]), conv_spent_say=_usd_say(wc["spent"]),
+             auto_pace_say=_usd_say(wa["pace_week"]), auto_new_week=f"{wa['new_week']:.0f}",
+             auto_waits=R5._and(wa["waits"]) or "nothing",
+             conv_finish=(f"It isn't finished either: {wc['unfinished_say']}." if wc["unfinished"] else
+                          "Both of its campaigns have passed both targets."))
+    f["conv_slower"] = bool(wc["slower"])
+    f["why_money"] = bool(wa["limited"] and wa["state"] == "stopped" and wa["money_stop"] and wa["d90"] is not None
+                          and wc["state"] == "spending" and f["conv_slower"])
+    f["why_free"] = bool(not wa["limited"] and wa["state"] == "spending" and wc["state"] == "spending"
+                         and round(wa["new_week"]) >= 1 and not wa["money_waits"])     # "never on money"
+    f["why_auto_stalls"] = bool(not wa["limited"] and wa["state"] != "spending" and bool(wa["waits"]))
     return f
 
 
@@ -486,11 +584,11 @@ def render_piece(name: str, a: float, b: float, out: Path, preset: str) -> dict:
     t0, c0 = time.time(), time.process_time()
     for k in range(n):
         tt = a + k / FPS
-        fr = fn(tt)
+        fr = fit(fn(tt))
         kf = min(1.0, tt / FADE, (dur - tt) / FADE)
         if kf < 1.0:
             fr = St.dim(np.array(fr, copy=True), max(0.0, kf))
-        enc.stdin.write(np.ascontiguousarray(fr, np.uint8).tobytes())
+        enc.stdin.write(np.ascontiguousarray(mark(fr), np.uint8).tobytes())
     enc.stdin.close()
     enc.wait()
     return dict(name=name, a=a, b=b, frames=n, wall=round(time.time() - t0, 1), cpu=round(time.process_time() - c0, 1))
@@ -621,15 +719,93 @@ def check() -> dict:
     if not I["is_median_seed"] and not os.environ.get("TWIN_VIDEO_SEED"):
         raise SystemExit("the replayed seed is not the arm's median seed")
     out["replay"] = dict(seed=I["seed"], is_median_seed=I["is_median_seed"], counters="end on the rows' own")
-    for mod in ("figs5_intro", "figs5_labs", "experiments", "floorspace_cut"):
+    for mod in ("figs5_intro", CARDS["labs"][0], "experiments", "floorspace_cut"):
         m, why = _mod(mod)
         if m is None or not hasattr(m, "check_numbers"):
             out[mod] = f"not checked: {why or 'no check_numbers()'}"
             continue
         r = m.check_numbers()
         out[mod] = dict(checked=len(r) if hasattr(r, "__len__") else True)
+    if ROUND >= 6:
+        out["no_limit"] = check_limits(float(os.environ.get("TWIN_VIDEO_LIMIT_STEP", "3")))
     (VID / f"{NAME}_check.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+# Round 6 tracks money and never limits it (twin/round6.py GATES_REMOVED): nothing on screen or in the voice may say
+# that money runs out, sits in a budget, or makes a lab stop or idle. The phrases round 5's cut used ($360k, "90 %
+# spent by day 337", "Then it idles", "spent in about 12 to 13 months") and their kind.
+LIMIT_WORDS = [re.compile(p_, re.I) for p_ in (
+    r"\$\s?360\s?k", r"two[- ]years?'? money", r"\b\d+ ?% spent", r"% of (its|the|each) [\w' -]*money",
+    r"\bidles\b", r"money (runs|ran) out", r"runs? out of money", r"out of money", r"money is spent",
+    r"too little money", r"of \$[\d.,]+ ?[kM]? left", r"months'? money", r"spent in about", r"spending plan",
+    r"held for the partners", r"stops? (starting )?[\w ]*(for|because of) (its )?money")]
+
+
+def limit_hits(text: str, before: str = "") -> list:
+    """The limit phrases in a text. 'budget' passes only as 'no budget' or 'not a budget'. `before` is the string drawn
+    just ahead of it, so that a 'no' wrapped onto the line above still counts: at 960 x 540 'There is no' and 'budget
+    line' fell on two lines, and the check read the second alone."""
+    hits = [p_.pattern for p_ in LIMIT_WORDS if p_.search(text)]
+    for m in re.finditer(r"budget", text, re.I):
+        head = text[max(0, m.start() - 10):m.start()]
+        if not head.strip():
+            head = before[-12:] + " "
+        if not re.search(r"\b(no|not an?|not as an?)\s*$", head, re.I):
+            hits.append("budget")
+    return hits
+
+
+def check_limits(step: float = 3.0) -> dict:
+    """Every string the cut draws (each segment's frames every `step` seconds, without the 3-D track; ImageDraw.text
+    recorded), its captions, and every line it speaks (meta5._lines): none may carry a money limit. SystemExit on a
+    hit, naming it."""
+    from PIL import ImageDraw
+    from . import meta5
+    seen: dict = {}
+    orig = ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *a, **k):
+        if isinstance(text, str) and text.strip():
+            seen.setdefault(text, (where[0], last[0]))
+            last[0] = text
+        return orig(self, xy, text, *a, **k)
+    where, last = ["?"], [""]
+    env = os.environ.get("TWIN_VIDEO_NO3D")
+    os.environ["TWIN_VIDEO_NO3D"] = "1"
+    ImageDraw.ImageDraw.text = spy
+    errors, n = [], 0
+    try:
+        for sg in segments():
+            where[0] = sg["name"]
+            for cp in sg["caps"]() or []:
+                for x in (cp.values() if isinstance(cp, dict) else cp if isinstance(cp, (list, tuple)) else [cp]):
+                    if isinstance(x, str) and x.strip():
+                        seen.setdefault(x, (sg["name"] + " (caption)", ""))
+            t = 0.05
+            while t < sg["dur"]:
+                last[0] = ""
+                try:
+                    sg["fn"](t)
+                    n += 1
+                except Exception as e:                      # noqa: BLE001
+                    errors.append(f"{sg['name']} {t:.1f} s: {type(e).__name__}: {e}"[:200])
+                t += step
+    finally:
+        ImageDraw.ImageDraw.text = orig
+        if env is None:
+            os.environ.pop("TWIN_VIDEO_NO3D", None)
+        else:
+            os.environ["TWIN_VIDEO_NO3D"] = env
+    spoken = meta5._lines()
+    bad = [(w, txt, limit_hits(txt, prev)) for txt, (w, prev) in seen.items() if limit_hits(txt, prev)]
+    bad += [("spoken " + i, txt, limit_hits(txt)) for i, txt in spoken.items() if limit_hits(txt)]
+    if bad:
+        raise SystemExit("round 6 has no money limit, but the cut still says one:\n" +
+                         "\n".join(f"  {w}: {h} in {t[:140]!r}" for w, t, h in bad[:20]))
+    if errors:
+        raise SystemExit("frames that would not draw while checking for money limits:\n  " + "\n  ".join(errors[:10]))
+    return dict(frames=n, step_s=step, strings_on_screen=len(seen), lines_spoken=len(spoken), limit_phrases=0)
 
 
 # ================================================================================================== stills, sheet
@@ -637,10 +813,10 @@ def frame_at(t: float) -> np.ndarray:
     acc = 0.0
     for s in segments():
         if t < acc + s["dur"]:
-            return s["fn"](t - acc)
+            return mark(fit(s["fn"](t - acc)))
         acc += s["dur"]
     s = segments()[-1]
-    return s["fn"](s["dur"] - 0.05)
+    return mark(fit(s["fn"](s["dur"] - 0.05)))
 
 
 def stills(times: list):
@@ -664,10 +840,31 @@ def sheet_moments(rec: dict) -> list:
     at("title", 0.5, "title")
     at("simulated", 0.75, "the search spaces")
     at("changes", 0.8, "what changed")
-    for fr_, lab in ((0.12, "composition"), (0.25, "Scheil"), (0.36, "AM module"), (0.46, "atomizing"),
-                     (0.66, "SEM"), (0.78, "heat treatment, tensile"), (0.9, "corrosion")):
-        at("experiments", fr_, f"experiments: {lab}")
-    at("counters", 0.6, "counters")
+    parts = None
+    if D.ROUND >= 6 and "experiments" in seg0:            # the chapter's own parts (round 6 added four: exp_routines)
+        try:
+            from . import experiments as EXP
+            parts = {p["name"]: p for p in EXP.plan()}
+        except Exception:                                   # noqa: BLE001
+            parts = None
+    if parts:
+        for k, fr_, lab in (("seeding", 0.85, "the literature search"), ("composition", 0.5, "composition"),
+                            ("scheil", 0.6, "Scheil"), ("atomize", 0.6, "atomizing"),
+                            ("failures", 0.85, "a failed run: redo or stop"), ("ded", 0.8, "copper's deposit (DED)"),
+                            ("sem", 0.7, "SEM, EBSD at 70 degrees"), ("pip", 0.75, "PIP"),
+                            ("mech", 0.8, "heat treatment, tensile"), ("corrosion", 0.9, "corrosion")):
+            if k in parts:
+                out.append((seg0["experiments"][0] + parts[k]["start_s"] + fr_ * parts[k]["seconds"],
+                            f"experiments: {lab}"))
+    else:
+        for fr_, lab in ((0.12, "composition"), (0.25, "Scheil"), (0.36, "AM module"), (0.46, "atomizing"),
+                         (0.66, "SEM"), (0.78, "heat treatment, tensile"), (0.9, "corrosion")):
+            at("experiments", fr_, f"experiments: {lab}")
+    if D.ROUND >= 6:                                       # the card filled in, then the replay's plots drawn out
+        at("counters", 0.5, "counters: what each counts")
+        at("counters", 0.97, "counters: reading the replay's plots")
+    else:
+        at("counters", 0.6, "counters")
     at("atomizer", 0.8, "atomizer: design targets")
     r0 = seg0["replay"][0]
     for key, lab in (("day.30", "replay: before the space"), ("room", "replay: the space is ready"),
@@ -676,9 +873,25 @@ def sheet_moments(rec: dict) -> list:
                      ("day.600", "replay: day 600")):
         if key in mk:
             out.append((r0 + mk[key] + 3.0, lab))
-    for fr_, lab in ((0.2, "labs: like for like"), (0.5, "labs: where it doesn't win"), (0.9, "labs: spending")):
-        at("labs", fr_, lab)
-    for fr_, lab in ((0.15, "floor space: conventional"), (0.5, "floor space: vertical"), (0.85, "floor space: capacity")):
+    lab_parts = None
+    if D.ROUND >= 6 and "labs" in seg0:                    # round 6's lab chapter has five parts (figs6_labs)
+        try:
+            from . import figs6_labs as L6
+            lab_parts = L6.timing()["parts"].get("labs") or None
+        except Exception:                                   # noqa: BLE001
+            lab_parts = None
+    if lab_parts:
+        words = {"like": "like for like", "shared": "the shared stations", "money": "money, tracked, not limited",
+                 "idle": "why each lab idles", "later": "placeholders (like6.json)"}
+        ends = [a for _, a in lab_parts[1:]] + [seg0["labs"][1]]
+        for i, ((k, a), b) in enumerate(zip(lab_parts, ends)):
+            a = a if i else 0.0
+            out.append((seg0["labs"][0] + a + 0.7 * (b - a), f"labs: {words.get(k, k)}"))
+    else:
+        for fr_, lab in ((0.2, "labs: like for like"), (0.5, "labs: where it doesn't win"), (0.9, "labs: spending")):
+            at("labs", fr_, lab)
+    for fr_, lab in ((0.15, "floor space: conventional"), (0.5, "floor space: vertical"),
+                     (0.82, "floor space: four labs side by side")):
         at("floorspace", fr_, lab)
     at("takeaway", 0.7, "takeaway")
     at("notes", 0.6, "notes")
@@ -689,17 +902,22 @@ def sheet(video: Path, dst: Path, rec: dict, cols: int = 5):
     ms = sheet_moments(rec)
     tw, th = 384, 216
     rows = int(math.ceil(len(ms) / cols))
-    im = Image.new("RGB", (cols * tw, rows * (th + 26)), (13, 16, 21))
+    top = 44 if BASELINE is not None else 0
+    im = Image.new("RGB", (cols * tw, top + rows * (th + 26)), (13, 16, 21))
     from PIL import ImageDraw
     d = ImageDraw.Draw(im)
+    if top:
+        d.rectangle((0, 0, cols * tw, top - 4), fill=(150, 24, 24))
+        d.text((cols * tw / 2, top / 2 - 2), f"TEST CUT ON {MARK_TEXT}. Not for upload as results.",
+               font=St.font(18 / St.S, bold=True), fill=(255, 255, 255), anchor="mm")    # the sheet is 1920 wide
     for i, (t, lab) in enumerate(ms):
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf",
                             f"scale={tw}:{th}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
         if len(r.stdout) == tw * th * 3:
             fr = Image.frombytes("RGB", (tw, th), r.stdout)
-            x, y = (i % cols) * tw, (i // cols) * (th + 26)
+            x, y = (i % cols) * tw, top + (i // cols) * (th + 26)
             im.paste(fr, (x, y))
-            d.text((x + 6, y + th + 5), f"{int(t // 60)}:{int(t % 60):02d}  {lab}", font=St.font(14), fill=St.INK)
+            d.text((x + 6, y + th + 5), f"{int(t // 60)}:{int(t % 60):02d}  {lab}", font=St.font(14 / St.S), fill=St.INK)
     im.save(dst)
     return dst
 
@@ -717,7 +935,12 @@ def write_script(rec: dict) -> Path:
            "notes": "twin/video/narration5_intro.json", "labs": "twin/video/narration5_labs.json",
            "takeaway": "twin/video/narration5_labs.json", "experiments": "twin/video/narration_exp5.json",
            "floorspace": "twin/video/narration_floorspace.json"}
-    out = [f"# The two-year cut's script, round {ROUND}", "",
+    out = [f"# The two-year cut's script, round {ROUND}", ""]
+    if BASELINE is not None:
+        out += [f"> **Baseline, not results.** A test cut built on tier 1's rows (`like{ROUND}.json` basis: tier "
+                f"{BASELINE.get('tier')}) to prove the pipeline. Every number below is a baseline figure that tier 1b's "
+                "rows replace; every frame of the video carries the same mark.", ""]
+    out += [
            f"Every line as spoken in `{NAME}.mp4`, at its time ({len(rows)} lines). Written by "
            "`python -m twin.video.cut5 script` from the templates, filled from the round's tables; edit the templates, "
            "not this file. Templates by part:", ""]
@@ -779,6 +1002,8 @@ if __name__ == "__main__":
                       f"{r['seg']:11s} {r['id']:8s} {r['text'][:80]}" + (f"   !! {'; '.join(r['warn'])}" if r["warn"] else ""))
     elif cmd == "check":
         print(json.dumps(check(), indent=1))
+    elif cmd == "limits":                  # round 6: no money limit on screen or in the voice
+        print(json.dumps(check_limits(float(a[1]) if len(a) > 1 else 3.0), indent=1))
     elif cmd == "facts":
         print(json.dumps(facts(), indent=1))
     elif cmd == "tts":

@@ -1,0 +1,832 @@
+{
+ "segments": [
+  {
+   "name": "title",
+   "start_s": 0.0,
+   "seconds": 13.0,
+   "title": "Two simulated years of alloy discovery: round 6",
+   "missing": null
+  },
+  {
+   "name": "simulated",
+   "start_s": 13.0,
+   "seconds": 46.0,
+   "title": "What is simulated: the lab and two search spaces",
+   "missing": null
+  },
+  {
+   "name": "changes",
+   "start_s": 59.0,
+   "seconds": 59.2,
+   "title": "Round 6: what changed in the twin",
+   "missing": null
+  },
+  {
+   "name": "experiments",
+   "start_s": 118.2,
+   "seconds": 401.5,
+   "title": "The function networks: each experiment beside its data",
+   "missing": null
+  },
+  {
+   "name": "counters",
+   "start_s": 519.7,
+   "seconds": 61.1,
+   "title": "The counters, and how to read the replay's plots",
+   "missing": null
+  },
+  {
+   "name": "atomizer",
+   "start_s": 580.8,
+   "seconds": 38.6,
+   "title": "The atomizer: a design target, next to the lab's record",
+   "missing": null
+  },
+  {
+   "name": "replay",
+   "start_s": 619.4,
+   "seconds": 330.0,
+   "title": "The replay: two years on one seed",
+   "missing": null
+  },
+  {
+   "name": "labs",
+   "start_s": 949.4,
+   "seconds": 165.8,
+   "title": "The lab comparison, like for like",
+   "missing": null
+  },
+  {
+   "name": "floorspace",
+   "start_s": 1115.2,
+   "seconds": 146.5,
+   "title": "Floor space: four labs, the same equipment and the same capacity",
+   "missing": null
+  },
+  {
+   "name": "takeaway",
+   "start_s": 1261.7,
+   "seconds": 39.8,
+   "title": "The takeaway",
+   "missing": null
+  },
+  {
+   "name": "notes",
+   "start_s": 1301.5,
+   "seconds": 29.7,
+   "title": "Notes: real, assumed, simulated",
+   "missing": null
+  }
+ ],
+ "total_s": 1331.2,
+ "chapters": [
+  [
+   0.0,
+   "Two simulated years of alloy discovery: round 6"
+  ],
+  [
+   13.0,
+   "What is simulated: the lab and two search spaces"
+  ],
+  [
+   59.0,
+   "Round 6: what changed in the twin"
+  ],
+  [
+   118.2,
+   "The function networks: each experiment beside its data"
+  ],
+  [
+   519.7,
+   "The counters, and how to read the replay's plots"
+  ],
+  [
+   580.8,
+   "The atomizer: a design target, next to the lab's record"
+  ],
+  [
+   619.4,
+   "Day 0: the money arrives (seed 6)"
+  ],
+  [
+   636.8,
+   "Day 65: the space is ready, equipment comes in"
+  ],
+  [
+   667.0,
+   "Day 194: the cell is integrated"
+  ],
+  [
+   716.0,
+   "Day 310: copper passes its first target"
+  ],
+  [
+   949.4,
+   "The lab comparison, like for like"
+  ],
+  [
+   1115.2,
+   "Floor space: four labs, the same equipment and the same capacity"
+  ],
+  [
+   1261.7,
+   "The takeaway"
+  ],
+  [
+   1301.5,
+   "Notes: real, assumed, simulated"
+  ]
+ ],
+ "file": "out/twin6/video/twoyears.mp4",
+ "seconds": 1331.2,
+ "round": 6,
+ "commit": "d91a1d5",
+ "replay": {
+  "run": "r6_vertical_parallel_bofn3_reorder_s6",
+  "conventional": "r6_conventional_external_bofn3_reorder_s6",
+  "seed": 6,
+  "n_seeds": 16,
+  "is_median_seed": true
+ },
+ "narration": {
+  "placed": [
+   {
+    "id": "open1",
+    "seg": "title",
+    "t": 0.6,
+    "end": 12.03,
+    "text": "This is a simulated benchmark, in round 6: two alloy discovery campaigns, replayed for two years in a digital twin of our planned automated lab, from the day the money arrives.",
+    "warn": []
+   },
+   {
+    "id": "open2",
+    "seg": "simulated",
+    "t": 13.8,
+    "end": 29.8,
+    "text": "Some of it comes from real sources: the lab's design and its 3-D model, footage from our own atomizer, the search spaces in the two proposals, and published prices. Everything else is simulated: every alloy, every measurement, and every result.",
+    "warn": []
+   },
+   {
+    "id": "chg1",
+    "seg": "changes",
+    "t": 59.9,
+    "end": 82.3,
+    "text": "Round six starts the clock on the day the money arrives, and runs for two years. Money is tracked, not limited: in both labs, every rule that stopped spending is gone. Used equipment is priced from real listings, the atomizer's crucibles come in pre-coated pools, and the HPC stream gives the policies 64 times as many candidates a day.",
+    "warn": []
+   },
+   {
+    "id": "chg2",
+    "seg": "changes",
+    "t": 83.0,
+    "end": 116.34,
+    "text": "Then the changes from watching the last cut. A failed atomizer run is redone once with a new cup, or the lot is stopped and another experiment started. A campaign on a new alloy family begins with a literature search. EBSD gets its own set-up, at 70 degrees. Noise is added where it was missing, and nothing is admitted while a station it needs is booked more than 28 days ahead. The baseline runs replayed in this test cut have none of them; tier 1b's runs have all of them. Every lead time, price and decision window here is a stand-in.",
+    "warn": []
+   },
+   {
+    "id": "dag1",
+    "seg": "experiments",
+    "t": 118.8,
+    "end": 132.13,
+    "text": "Each campaign is a function network: a chain of steps, where each step's results feed the next. BOFN, Bayesian optimization over function networks, models every step, not just the final score.",
+    "warn": []
+   },
+   {
+    "id": "exp1",
+    "seg": "experiments",
+    "t": 133.6,
+    "end": 144.12,
+    "text": "Here is each step itself, for one alloy from each campaign: the experiment, and the data it makes. Everything is simulated by the twin, unless a label says otherwise.",
+    "warn": []
+   },
+   {
+    "id": "see1",
+    "seg": "experiments",
+    "t": 146.0,
+    "end": 155.81,
+    "text": "A campaign on a new alloy family now starts by reading: a literature search, about 4 weeks of half a graduate student's time, before its first experiment.",
+    "warn": []
+   },
+   {
+    "id": "see2",
+    "seg": "experiments",
+    "t": 156.5,
+    "end": 164.44,
+    "text": "Until it ends, the optimizer proposes nothing, while the rest of the lab carries on. These baseline runs leave the search out.",
+    "warn": []
+   },
+   {
+    "id": "comp1",
+    "seg": "experiments",
+    "t": 168.0,
+    "end": 177.45,
+    "text": "The aluminium alloy is design number 745553: aluminium with five additions, cerium the largest.",
+    "warn": []
+   },
+   {
+    "id": "comp2",
+    "seg": "experiments",
+    "t": 177.95,
+    "end": 189.04,
+    "text": "On this map, it is one of 1307 designs in this run's log. The HPC stream's 89.7 million candidates are counted, not drawn.",
+    "warn": []
+   },
+   {
+    "id": "comp3",
+    "seg": "experiments",
+    "t": 189.54,
+    "end": 199.76,
+    "text": "The copper alloy is design number 823567: a nickel aluminium bronze, with manganese and a little titanium.",
+    "warn": []
+   },
+   {
+    "id": "sch1",
+    "seg": "experiments",
+    "t": 201.0,
+    "end": 209.83,
+    "text": "CALPHAD comes first. As the melt cools, a Scheil model follows how much of it has frozen. This curve is the one the optimizer sees.",
+    "warn": []
+   },
+   {
+    "id": "sch2",
+    "seg": "experiments",
+    "t": 211.2,
+    "end": 215.62,
+    "text": "The twin's hidden truth differs from the node's curve, as a real alloy would.",
+    "warn": []
+   },
+   {
+    "id": "sch3",
+    "seg": "experiments",
+    "t": 220.9,
+    "end": 225.66,
+    "text": "From its curve, the network takes two numbers: the liquidus, and a hot-cracking index.",
+    "warn": []
+   },
+   {
+    "id": "sch4",
+    "seg": "experiments",
+    "t": 227.0,
+    "end": 232.31,
+    "text": "Every run in round six used this open node. The Thermo-Calc stand-in was never bought.",
+    "warn": []
+   },
+   {
+    "id": "am1",
+    "seg": "experiments",
+    "t": 234.9,
+    "end": 243.88,
+    "text": "The twin stands in for the AM module with a moving point source of heat. It gives the melt pool's width and depth, and how fast the metal cools.",
+    "warn": []
+   },
+   {
+    "id": "am2",
+    "seg": "experiments",
+    "t": 251.3,
+    "end": 259.43,
+    "text": "This is not Thermo-Calc output, and no run bought this node. But the same model decides the porosity of every simulated build.",
+    "warn": []
+   },
+   {
+    "id": "dag2",
+    "seg": "experiments",
+    "t": 261.8,
+    "end": 268.65,
+    "text": "For aluminium, the lab makes each alloy's powder itself. Then each alloy is printed, and every build is checked.",
+    "warn": []
+   },
+   {
+    "id": "atm1",
+    "seg": "experiments",
+    "t": 269.2,
+    "end": 277.26,
+    "text": "This footage is real: our own atomizer, running aluminium. The size distribution beside it is the twin's, for this alloy.",
+    "warn": []
+   },
+   {
+    "id": "atm2",
+    "seg": "experiments",
+    "t": 278.2,
+    "end": 284.02,
+    "text": "Here, one of three runs failed, and 13 percent of the charge ended up in the printer's size range.",
+    "warn": []
+   },
+   {
+    "id": "fai1",
+    "seg": "experiments",
+    "t": 286.0,
+    "end": 295.34,
+    "text": "When an atomizer run fails, its camera and the weighed collection cup show it, and the lab reads the cause: right 80 percent of the time, by assumption.",
+    "warn": []
+   },
+   {
+    "id": "fai2",
+    "seg": "experiments",
+    "t": 296.9,
+    "end": 307.67,
+    "text": "Read as chance, the run is redone once, with a new charge cup. Read as its inputs, or failed twice, the lot stops, and the optimizer starts another experiment.",
+    "warn": []
+   },
+   {
+    "id": "fai3",
+    "seg": "experiments",
+    "t": 308.4,
+    "end": 310.98,
+    "text": "These baseline runs leave this routine out.",
+    "warn": []
+   },
+   {
+    "id": "prt1",
+    "seg": "experiments",
+    "t": 314.2,
+    "end": 318.27,
+    "text": "One build is nine cubes, each at its own laser power and speed.",
+    "warn": []
+   },
+   {
+    "id": "prt2",
+    "seg": "experiments",
+    "t": 324.5,
+    "end": 331.86,
+    "text": "Each cube's density and crack reading goes on the map. Too little energy leaves lack of fusion. Too much makes keyhole pores.",
+    "warn": []
+   },
+   {
+    "id": "prt3",
+    "seg": "experiments",
+    "t": 334.6,
+    "end": 338.06,
+    "text": "One build gives the network's print node nine data points.",
+    "warn": []
+   },
+   {
+    "id": "ded1",
+    "seg": "experiments",
+    "t": 340.5,
+    "end": 347.28,
+    "text": "Copper is deposited, not printed: a laser melts metal powder blown into its focus, track on track.",
+    "warn": []
+   },
+   {
+    "id": "ded2",
+    "seg": "experiments",
+    "t": 347.78,
+    "end": 356.23,
+    "text": "Each new alloy gets small deposits at four settings. A larger block waits for one at least 98 percent dense and nearly crack-free.",
+    "warn": []
+   },
+   {
+    "id": "ded3",
+    "seg": "experiments",
+    "t": 356.73,
+    "end": 363.58,
+    "text": "These are example settings, not the campaign's: at them, this deposit is 95.2 percent dense.",
+    "warn": []
+   },
+   {
+    "id": "sem1",
+    "seg": "experiments",
+    "t": 364.7,
+    "end": 373.55,
+    "text": "In the SEM, one electron beam scans the sample line by line. With the sample flat, three detectors each catch a different signal.",
+    "warn": []
+   },
+   {
+    "id": "sem2",
+    "seg": "experiments",
+    "t": 374.05,
+    "end": 382.37,
+    "text": "Secondary electrons show the powder's surface. Backscattered electrons show the section's pores and cracks. X-rays give the elements.",
+    "warn": []
+   },
+   {
+    "id": "sem2b",
+    "seg": "experiments",
+    "t": 382.87,
+    "end": 393.66,
+    "text": "Diffraction needs a second setup: the section is tilted to 70 degrees, toward the EBSD camera, and scanned again. That gives each grain's orientation.",
+    "warn": []
+   },
+   {
+    "id": "sem3",
+    "seg": "experiments",
+    "t": 394.17,
+    "end": 397.6,
+    "text": "Every image here is simulated by the twin, for this alloy.",
+    "warn": []
+   },
+   {
+    "id": "sem4",
+    "seg": "experiments",
+    "t": 398.1,
+    "end": 407.42,
+    "text": "The network uses three of them: satellites on the powder, the section's pores and cracks, and the grain size. EDS only checks the composition.",
+    "warn": []
+   },
+   {
+    "id": "pip1",
+    "seg": "experiments",
+    "t": 410.5,
+    "end": 416.3,
+    "text": "PIP presses a 1 millimetre ball into the polished part, then profiles the dent it leaves.",
+    "warn": []
+   },
+   {
+    "id": "pip2",
+    "seg": "experiments",
+    "t": 417.9,
+    "end": 425.11,
+    "text": "A model of the test is fitted to that profile. The law it finds is a stress-strain curve, with no bars machined.",
+    "warn": []
+   },
+   {
+    "id": "pip3",
+    "seg": "experiments",
+    "t": 425.7,
+    "end": 436.24,
+    "text": "Here it reads a yield of 494 megapascals, against 454 from the bars. It can't see fracture, so it gives no elongation at break.",
+    "warn": []
+   },
+   {
+    "id": "mec1",
+    "seg": "experiments",
+    "t": 438.3,
+    "end": 447.37,
+    "text": "Bars are aged straight from the as-built state, then pulled. The furnace profile here is only illustrative: the twin models the strength it leaves.",
+    "warn": []
+   },
+   {
+    "id": "mec2",
+    "seg": "experiments",
+    "t": 447.87,
+    "end": 452.12,
+    "text": "The curve is the twin's simulated record of the test, up to fracture.",
+    "warn": []
+   },
+   {
+    "id": "mec3",
+    "seg": "experiments",
+    "t": 459.5,
+    "end": 467.84,
+    "text": "Yield strength, 454 megapascals, and elongation, 6.3 percent, are the two numbers the network keeps.",
+    "warn": []
+   },
+   {
+    "id": "dag3",
+    "seg": "experiments",
+    "t": 468.8,
+    "end": 476.76,
+    "text": "For copper, a one-hour corrosion screen ranks the DED deposits, and thirty days in seawater come before a utility is known.",
+    "warn": []
+   },
+   {
+    "id": "cor1",
+    "seg": "experiments",
+    "t": 477.3,
+    "end": 483.0,
+    "text": "After an hour at rest, two quick scans give an early corrosion rate and a breakdown potential.",
+    "warn": []
+   },
+   {
+    "id": "cor2",
+    "seg": "experiments",
+    "t": 485.2,
+    "end": 492.5,
+    "text": "In immersion, the coupon is weighed on days 1, 3, 7 and 14. After any reading, the policy may stop it.",
+    "warn": []
+   },
+   {
+    "id": "cor3",
+    "seg": "experiments",
+    "t": 495.7,
+    "end": 500.5,
+    "text": "On day 30 it is cleaned and weighed: 15.8 micrometres a year.",
+    "warn": []
+   },
+   {
+    "id": "dag4",
+    "seg": "experiments",
+    "t": 510.6,
+    "end": 516.51,
+    "text": "Both campaigns share one lab. From here on, each step is an icon that lights up while it runs.",
+    "warn": []
+   },
+   {
+    "id": "cnt1",
+    "seg": "counters",
+    "t": 520.6,
+    "end": 538.73,
+    "text": "Three counters run through the replay. Designed means computed candidates: a stream on the HPC evaluates 122,880 a day, at full capacity and outside the experiments' cost. The policy sees 4096 new ones a day.",
+    "warn": []
+   },
+   {
+    "id": "cnt2",
+    "seg": "counters",
+    "t": 539.43,
+    "end": 550.18,
+    "text": "Made means powder lots, or alloys made. Tested means alloys through the full chain: in the replayed run, 41 aluminium alloys and 64 copper alloys.",
+    "warn": []
+   },
+   {
+    "id": "cnt3",
+    "seg": "counters",
+    "t": 550.88,
+    "end": 554.68,
+    "text": "Early stopping means only promising alloys finish every step.",
+    "warn": []
+   },
+   {
+    "id": "cnt4",
+    "seg": "counters",
+    "t": 556.68,
+    "end": 570.23,
+    "text": "In the replay's plots, the solid curve is the best new alloy tested so far in the automated lab, and the dashed curve is the conventional lab, on the same seed and policy. The dotted lines are the two targets.",
+    "warn": []
+   },
+   {
+    "id": "cnt5",
+    "seg": "counters",
+    "t": 570.93,
+    "end": 578.95,
+    "text": "Money is shown as cumulative spend in each lab, not as a budget bar. And when best so far goes flat, the replay says why.",
+    "warn": []
+   },
+   {
+    "id": "atm1",
+    "seg": "atomizer",
+    "t": 581.7,
+    "end": 596.48,
+    "text": "Once its cell is integrated, the automated lab's atomizer runs around the clock at a derived cycle: about 2.2 hours per aluminium composition, or 76 a week. That is a design target, not a demonstrated rate.",
+    "warn": []
+   },
+   {
+    "id": "atm2",
+    "seg": "atomizer",
+    "t": 597.18,
+    "end": 617.57,
+    "text": "It needs 6 to 8 pre-coated crucibles per alloy family in rotation. The lab has one today, and the twin buys pools of 8 and 6 on day zero. The lab's record so far is 10 runs in 43 days, about 1.6 a week. Before the cell, and in the conventional lab, the twin assumes 8 a week.",
+    "warn": []
+   },
+   {
+    "id": "rep1b",
+    "seg": "replay",
+    "t": 620.2,
+    "end": 630.23,
+    "text": "The replay starts on the day the money arrives, and every station is ordered. Money is tracked, not limited: no budget stops either lab. There is no lab yet.",
+    "warn": []
+   },
+   {
+    "id": "rep2",
+    "seg": "replay",
+    "t": 630.68,
+    "end": 641.73,
+    "text": "This is seed 6 of 16, with time-aware BOFN in the stocked automated lab: the median seed for both campaigns together. It stays the same seed to the end.",
+    "warn": [
+     "pushed 0.7 s later"
+    ]
+   },
+   {
+    "id": "rep3",
+    "seg": "replay",
+    "t": 642.18,
+    "end": 652.63,
+    "text": "Day 65. The space is ready, and equipment comes in. A station is see-through until it is online, and until the cell is integrated, people run each of them.",
+    "warn": [
+     "pushed 4.9 s later"
+    ]
+   },
+   {
+    "id": "rep3b",
+    "seg": "replay",
+    "t": 653.08,
+    "end": 666.5,
+    "text": "Meanwhile the first alloys are made on the existing atomizer and printed at the partners: the panel on the left lists what runs outside the new lab. Under each plot, a line says why its curve is not moving yet.",
+    "warn": [
+     "pushed 3.1 s later"
+    ]
+   },
+   {
+    "id": "rep4",
+    "seg": "replay",
+    "t": 667.56,
+    "end": 679.72,
+    "text": "Day 194. The Shuttles and the mobile units are integrated. From here, the run's own bookings move the 3-D model: trays to the openings and units to the docks, round the clock.",
+    "warn": []
+   },
+   {
+    "id": "rep7b",
+    "seg": "replay",
+    "t": 898.2,
+    "end": 924.61,
+    "text": "Now both curves are flat, but neither lab stops. Nothing tells the automated lab to stop, and money is tracked, not limited: it keeps spending, about 4 thousand dollars a week, and still starts about 47 new designs a week. It waits on busy stations and immersions, never on money. The conventional lab keeps spending too: by day 700 it has spent 268 thousand dollars. Both of its campaigns have passed both targets.",
+    "warn": []
+   },
+   {
+    "id": "rep8",
+    "seg": "replay",
+    "t": 926.4,
+    "end": 946.37,
+    "text": "In this seed, the automated lab's best new alloys end at 0.80 for aluminium and 0.75 for copper, and the conventional lab's at 0.78 and 0.68. One seed is an example, not a result. The comparison over all 16 seeds comes next.",
+    "warn": []
+   },
+   {
+    "id": "lab1",
+    "seg": "labs",
+    "t": 950.9,
+    "end": 966.49,
+    "text": "Now the lab comparison, like for like: the same policy in both labs, on the same 16 seeds. Each cell is the conventional lab's median day over the automated lab's, with its interval. Above one, the automated lab got there sooner.",
+    "warn": []
+   },
+   {
+    "id": "lab2",
+    "seg": "labs",
+    "t": 967.09,
+    "end": 976.14,
+    "text": "With both labs stocked, the automated lab is clearly sooner in zero of the twelve cells for the first two targets, and in five of six for the third.",
+    "warn": []
+   },
+   {
+    "id": "lab3",
+    "seg": "labs",
+    "t": 976.74,
+    "end": 987.98,
+    "text": "With both ordering metal as they go: ten of twelve, and five of six. Where it isn't clearly sooner, the interval includes one; in the grey cells neither lab got there in half its seeds.",
+    "warn": []
+   },
+   {
+    "id": "sh1",
+    "seg": "labs",
+    "t": 989.38,
+    "end": 1006.23,
+    "text": "The two labs share more than the atomizer: twenty-six station roles, from the partners' sessions to the SEM, the immersion tanks and the people, and the automated lab's robot cell besides. A role binds when its busiest quarter is over 70 percent busy.",
+    "warn": []
+   },
+   {
+    "id": "sh2",
+    "seg": "labs",
+    "t": 1006.83,
+    "end": 1022.77,
+    "text": "With BOFN and both stocked, the automated lab is bound by the MX-Lab DED, the atomizer and the operators. The conventional lab is bound by Mines' X2 sessions, the MX-Lab DED and the atomizer.",
+    "warn": []
+   },
+   {
+    "id": "mon1",
+    "seg": "labs",
+    "t": 1024.17,
+    "end": 1047.06,
+    "text": "Money is tracked, not limited, in both labs, and nothing tells a lab to stop. By day 730, with BOFN and both stocked, the automated lab's campaigns have spent 4.7 million dollars, and the lab itself 5.9 million dollars, most of it equipment. The conventional lab's campaigns spent 348 thousand dollars.",
+    "warn": []
+   },
+   {
+    "id": "mon2",
+    "seg": "labs",
+    "t": 1047.66,
+    "end": 1064.85,
+    "text": "With fixed costs from the day each item is online, a new aluminium alloy costs about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab. A copper alloy, 104 thousand dollars and 51 thousand dollars.",
+    "warn": []
+   },
+   {
+    "id": "why1",
+    "seg": "labs",
+    "t": 1066.25,
+    "end": 1086.58,
+    "text": "Why each lab waits. At its pacing stations, the automated lab's idle days are mostly a busy station, person or crucible, the limit on work in progress and a person's sign-off; the conventional lab's, a busy station, person or crucible and the limit on work in progress. Neither ever waits for money.",
+    "warn": []
+   },
+   {
+    "id": "later1",
+    "seg": "labs",
+    "t": 1087.98,
+    "end": 1112.79,
+    "text": "Two parts are placeholders until later tiers. How much the people's decision windows matter: not run yet; it needs a later tier's arms with longer and shorter windows. And the purchasing look-back: with BOFN and both stocked, about 193 item-weeks of shortage in the automated lab could not be avoided by any order placed on day zero, and 194 in the conventional lab.",
+    "warn": []
+   },
+   {
+    "id": "f1",
+    "seg": "floorspace",
+    "t": 1116.0,
+    "end": 1121.1,
+    "text": "Forty-three instruments, laid out four ways. These are design layouts, not built labs.",
+    "warn": []
+   },
+   {
+    "id": "f2",
+    "seg": "floorspace",
+    "t": 1122.2,
+    "end": 1133.21,
+    "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",
+    "warn": []
+   },
+   {
+    "id": "f3",
+    "seg": "floorspace",
+    "t": 1133.8,
+    "end": 1145.13,
+    "text": "Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+    "warn": []
+   },
+   {
+    "id": "f4",
+    "seg": "floorspace",
+    "t": 1147.0,
+    "end": 1157.05,
+    "text": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations.",
+    "warn": []
+   },
+   {
+    "id": "f5",
+    "seg": "floorspace",
+    "t": 1158.7,
+    "end": 1165.48,
+    "text": "The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.",
+    "warn": []
+   },
+   {
+    "id": "f6",
+    "seg": "floorspace",
+    "t": 1166.8,
+    "end": 1172.62,
+    "text": "The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray.",
+    "warn": []
+   },
+   {
+    "id": "f7",
+    "seg": "floorspace",
+    "t": 1180.7,
+    "end": 1196.38,
+    "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle.",
+    "warn": []
+   },
+   {
+    "id": "f8",
+    "seg": "floorspace",
+    "t": 1201.2,
+    "end": 1210.63,
+    "text": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.",
+    "warn": []
+   },
+   {
+    "id": "f11",
+    "seg": "floorspace",
+    "t": 1211.2,
+    "end": 1227.69,
+    "text": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.",
+    "warn": []
+   },
+   {
+    "id": "f9",
+    "seg": "floorspace",
+    "t": 1228.3,
+    "end": 1242.25,
+    "text": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.",
+    "warn": []
+   },
+   {
+    "id": "f10",
+    "seg": "floorspace",
+    "t": 1242.9,
+    "end": 1251.37,
+    "text": "For scale, Emerald Cloud Lab in South San Francisco held more than a hundred items of equipment in about 15,000 square feet.",
+    "warn": []
+   },
+   {
+    "id": "take1",
+    "seg": "takeaway",
+    "t": 1263.2,
+    "end": 1276.34,
+    "text": "So, from tier 1's baseline, which tier 1b replaces. Like for like and both stocked, the automated lab was clearly sooner in zero of twelve cells to the first two targets, and five of six to the third.",
+    "warn": []
+   },
+   {
+    "id": "take2",
+    "seg": "takeaway",
+    "t": 1276.94,
+    "end": 1286.63,
+    "text": "What binds is stations and people: in the automated lab, the MX-Lab DED, the atomizer and the operators. Neither ever waits for money.",
+    "warn": []
+   },
+   {
+    "id": "take3",
+    "seg": "takeaway",
+    "t": 1287.23,
+    "end": 1299.05,
+    "text": "Money is tracked, not limited. Per new aluminium alloy, with fixed costs, about 19 thousand dollars in the automated lab and 27 thousand dollars in the conventional lab.",
+    "warn": []
+   },
+   {
+    "id": "note1",
+    "seg": "notes",
+    "t": 1302.5,
+    "end": 1329.38,
+    "text": "Everything here is simulated: the alloys, the results, and every measurement, with modelled noise not yet calibrated on the lab's instruments. The facility window, every lead time, the decision windows, the HPC allocation, and the atomizer's design cycle are assumptions and stand-ins; used-equipment prices come from listings, not quotes. It shows how two lab designs and their policies interact in a model, not what the real lab will find.",
+    "warn": []
+   }
+  ],
+  "voice": "Kokoro v1.0 af_heart (open weights), speed 0.96",
+  "srt": "twoyears.srt"
+ },
+ "wall_s": 80.4,
+ "preset": "veryfast",
+ "workers": 2,
+ "built_utc": "2026-12-05 23:58 UTC",
+ "missing": null
+}

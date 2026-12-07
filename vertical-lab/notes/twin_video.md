@@ -1007,6 +1007,36 @@ Also new, as the issue asked: the counters say what they count (designed, made, 
 only promising alloys finish every step; a line under each plot says why a flat curve is flat; money is cumulative
 spending per lab over time, not a budget bar.
 
+### Sterling's YouTube comments on Ty6njW-GF74, for round 6's re-cut (2026-12-05)
+
+From the Dec 4 meeting ([issue 425](https://github.com/vertical-cloud-lab/byu-vcl/issues/425)). The code is ready; the
+re-cut waits on round 6 (below). The previews use round 5's data and show only the code working:
+[`twin_video_r6prep_ebsd_tilt.jpg`](../out/twin_video_r6prep_ebsd_tilt.jpg),
+[`twin_video_r6prep_why_panel.jpg`](../out/twin_video_r6prep_why_panel.jpg).
+
+| At | Comment | What the cut does now | Code |
+|---|---|---|---|
+| 5:11 | "EBSD would need to be collected at the 70 deg angle" | The SEM part is two setups: the beam scans the flat sample for SE, BSE and EDS; the section then tilts on its holder to 70° (read from `twin/instruments/ebsd.py`'s note), with the angle drawn between the beam and the face normal, and a second scan gives EBSD. When the replayed run has round 6b's `ebsd` switch on, the line adds the setup time the twin books (`round6b.EBSD`) | `exp_sem`, `exp_data.ebsd_tilt_deg`, `ebsd_setup`, `narration_exp5.json` sem1-sem2b |
+| 11:32 | why each lab stops or keeps spending | A panel over the replay from the day the automated lab stops improving (`replay5.why_day`), one row a lab, from the run's own records (`data5.Replay5.money_status`): out of money (when 90 % was spent, what the rest pays for), still spending (pace, new designs a week, what it waits on over the last 28 days, the targets it hasn't reached), or stalled. The line at that mark says the same | `replay5.why_lab`, `why_panel`, `cut5.why_facts`, `narration5.json` rep7-rep7c |
+| 11:54 | "total cost shouldn't have been limited" | Round 6 has no limit. Then the replay opens without a budget (rep1b), the panel's automated row says money is tracked, not limited, and nothing tells it to stop (round 6b's `why6.md`), and "never on money" is said only when no wait that day was for money | `narration5.json` rep1b, rep7b; `replay5.why_lab` |
+
+`exp_data.load_facts` now computes a committed `facts.json` again when it predates the tilt (`stale`); for round 5
+that takes 5 s and adds only `al.ebsd.tilt_deg` and `al.ebsd.setup`.
+
+**Left before round 6's re-cut** (as of PR 427's run [47545621248](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47545621248), head `2c0ba72`):
+
+1. Tier 1b: dispatch *twin round 6 slices* with branch `claude/twin-round6` and plan `out/twin6/slices/tier1b.json`
+   (192 runs, 484 CPU-hours, 16 jobs; about 9.3 h on 9V45 runners or 19.6 h on 7763s), then each next wave with
+   `resume_run_id` (`notes/twin_round6.md` 12.8). The jobs refuse any `twin/` tree but `560e1ff`, and `twin/video/`
+   is inside `twin/`: don't merge this cut's branch into `claude/twin-round6` before tier 1b's rows are in.
+2. The fold, then `twin/like6.py` and `out/twin6/like6.json` with `like5.json`'s keys (One switch for the round).
+3. On the cut's side, once those exist: merge round 6b into this branch (it has round 6 at `2f9ba85`); write
+   round 6's entry in `figs5_intro.CHANGES` and its two lines (chg1, chg2) for round 6's rules (no money limit, the
+   market, pre-coated crucibles, the HPC stream at scale, the Dec 4 notes): until then the card shows round 5's and
+   `claims()` fails, by design; then `TWIN_VIDEO_ROUND=6 python -m twin.video.cut5 all`, the audit and the upload
+   (public, subscribers not notified). The lab comparison's money lines already have no-limit wordings
+   (`narration5_labs.json` mon1, mon2 and take3 `alt`), which read `like6.json`'s `money.end` medians.
+
 ### What it cost on the runner
 
 On the runner (4 cores, 16 GB), 2026-11-27, with the first attempt's work already done (its narration, numbers and figures, and 894 of the floor-space track's 1,284 frames):
@@ -1015,3 +1045,127 @@ On the runner (4 cores, 16 GB), 2026-11-27, with the first attempt's work alread
 - **The replay's 3-D track**: 20 jobs (16 at 1920 x 1080, 4 insets at 960 x 540), 4,068 frames from 3,384 renders (a render is reused while nothing in the lab changes), 54 min wall on three to four processes. Slower than it needs to be: it shared the cores with the other segments' encode, and one batch was restarted after the camera fix (`lab3d5.Lab3D5.view`).
 - **The encode**: the 31 pieces of the other ten segments on two workers alongside the 3-D renders, 28 min; then the replay's 11 pieces and the notes card on four workers, the join, the mix and the record, 6.6 min. 1194 s of video, 208 MB, x264 `medium` CRF 20, AAC 160 kb/s, -16.1 LUFS integrated.
 - **The upload**: 10 s.
+
+## Round 6's two-year cut (PR 512)
+
+Sterling, on [PR 512](https://github.com/vertical-cloud-lab/byu-vcl/pull/512) (2026-12-05): bring the cut's code to
+round 6 on this branch, with no upload and no number from tier 1's baseline rows on screen as a result, and build a
+test cut from those rows to prove the pipeline, every frame marked "baseline, not results". Run
+[47569742045](https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/47569742045).
+
+`claude/twin-round6` was merged in at `e0d2106` (`ad96ee9`). This branch is never merged back into it: tier 1b's plan
+runs only on twin tree `4dcbd5c`, and the video code lives under `twin/`.
+
+### Baseline rows, and what they allow
+
+While `out/twin6/like6.json`'s `basis.tier` is `"1"` (tier 1, folded as the baseline), round 6's rows are a baseline
+that tier 1b's replace. Everything keys on that one field:
+
+- `meta5.BASELINE`: the metadata is a preview (unlisted, `notifySubscribers=False`) and carries `baseline`. `meta5.write`
+  refuses a final cut, and `upload.py` refuses to publish metadata that has `baseline` set.
+- `cut5.BASELINE`: every encoded frame and every still is drawn about 6 % smaller, inside a red border whose top band
+  reads "BASELINE, NOT RESULTS: tier 1's rows (like6.json); tier 1b's replace them" (`cut5.mark`, `cut5._inner`). The
+  band covers none of the picture. A pill drawn on top of it, the first try, hid the replay's "0 of 19 stations" and
+  floor space's step chips. The contact sheet has a banner row, and `twoyears_script.md` a note at the top. A cut on
+  results is drawn full size, with no border.
+- `exp_data` facts `routines.baseline`: the experiment chapter's line "these baseline runs leave it out" requires it,
+  so it can't be spoken over tier 1b's rows.
+- The labs chapter and the takeaway (`figs6_labs`) say "from tier 1's baseline, which tier 1b replaces" in the voice
+  and tag every card "tier 1 baseline, not results".
+
+When tier 1b's fold rewrites `like6.json` (its `basis` no longer tier 1), the same commands make the final cut. It is
+public and notifies subscribers (`meta5.notify()`); a preview stays unlisted and silent.
+
+### What changed for round 6
+
+| Request on PR 512 | What the cut does | Code |
+|---|---|---|
+| 1. Build with `TWIN_VIDEO_ROUND=6` | `data5` reads `used.items` and has no budget; `figs5_intro` reads `ATOM_MANUAL` from `twin.round6`; the replay's medians are lab-keyed; the HPC stream's capacity is round 6's | `1ee781b`, `8a55e69` |
+| 2. "What changed" | Round 6's card and chg1/chg2: money tracked, not limited; used equipment from real listings; crucible pools; the HPC stream at 64x; the Dec 4 changes, tagged "not in these baseline runs" while the rows are tier 1's | `figs5_intro.CHANGES`, `narration5_intro.json` |
+| 3. No money limit | `cut5 limits` (run by `cut5 check` from round 6) reads every string drawn and every line spoken for round 5's limit phrases: none in round 6 (311 frames, 2,389 strings, 72 lines). Under each campaign's plot the replay has one reason row per lab, the conventional lab included, from round 6's idle causes (notes 13.7) | `55e0d3a` |
+| 4. The prepared fixes on round 6's rows | EBSD at 70°, the why panel ("keeps spending ... Nothing tells it to stop") and the opening without a budget, seen on round 6: `out/twin6/video/checks/` | `09eb8d9` |
+| 5. Failures and the literature search | Two parts of the experiment chapter: the search before a new alloy family (about 4 weeks, 2 to 8, half a graduate student's time, the optimizer idle until it ends), and the atomizer's redo-or-stop routine (diagnosis right 80 % of the time; redo once with a new charge cup, or stop the lot; every other station redoes at once) | `exp_routines.Seeding`, `Failures`; `cdedcc0` |
+| 6. More shared than the atomizer | 26 station roles, and which bind (busiest quarter over 70 %); the decision-window sensitivity and the purchasing look-back as placeholders read from `like6.json` | `figs6_labs`, `99d81ac` |
+| 7. Floor space | PR 406 at `6246a38`: four labs, the vertical lab at 292 m² (3,145 sq ft) with the lockout board on the disconnect's panel (PR 410); 17 spoken figures checked against `layouts.json` | `a85b365` |
+| 8. PIP and DED | Two parts: copper's blown-powder deposit (the followed alloy at the gallery's example settings, 95.2 % dense, under the 98 % gate; four settings per new alloy) and PIP (the dent's profile, measured and fitted, then the curve; 494 MPa against the bars' 454; no elongation at break) | `exp_routines.DED`, `PIP`; `cdedcc0` |
+| 9. The replay seed | `like6.json`'s `replay.pick` (seed 6 on tier 1), checked against `like6.median_seed`; nothing typed | `data5.info` (the badge: `replay5.seed_badge`) |
+| 10. The uploader | A preview is unlisted and silent; the final cut public with `notifySubscribers=True`; privacy and notify come from the metadata | `853cb58` |
+
+Two fixes the test cut turned up (`16cfac7`):
+
+- With no money limit, tier 1's seed 6 says why each lab keeps spending on day 700, 16 s before the replay's end, and
+  its two closing lines ran 24 s into the labs chapter, pushing every line after them. Round 6 slows the days after
+  the why day so they have 52 s of video (`replay5.WHY_TAIL_S`). The clock still never jumps.
+- The docked network (`dag_anim.overlay`) was built in 1920 x 1080 pixels at every frame size: at 960 x 540 it was
+  twice its size and covered the seed badge, and the chapter's outro put it below the frame. Both now scale with the
+  frame; nothing changes at 1920 x 1080.
+
+Six more from building it at 960 x 540 (`fca918c` and after):
+
+- Floor space draws its frames at 1920 x 1080 at any cut size, and the encoder read each one as four 960 x 540
+  frames: 3,600 frames per 30 s piece instead of 900, and the segment ran fast. The cut now fits every segment's
+  frame to its size (`cut5.fit`).
+- Floor space's heading and its first line said "three ways", but it lays out four, as its title and PR 406's own
+  description say. Both say "four ways" now; f1 is recorded again, and its 17 figures still check. PR 406's own
+  branch still says "three ways" and should take the same change.
+- `St.font` already scales by the frame size, so the mark and the contact sheet's words were scaled twice: 6 px at
+  960 x 540. The band now asks for 30 px at 1920 x 1080. The sheet is always 1920 wide, so it divides by `St.S`.
+- The sheet labelled round 6's lab chapter with round 5's cards ("where it doesn't win", "spending"). It now has
+  one frame per part of `figs6_labs`: like for like, the shared stations, money, why each lab idles, and the
+  placeholders.
+- The counters card's money plot kept round 5's tick step, chosen for its $360k limit. With round 6's spending
+  running to $3M it labelled every $100k: thirty labels in a solid column. The step now grows with the axis ($500k
+  here), and round 5's is unchanged.
+- `cut5 limits` reads each drawn string on its own. At 960 x 540 the money card's "There is no budget line" wrapped
+  after "no", and the check flagged "budget line" as a limit; at 1920 x 1080 it had passed. The card now says
+  "Nothing caps the spending", and the check counts a "no" at the end of the line drawn just before.
+
+The experiment chapter's four new parts carry `min_round: 6` in `narration_exp5.json`, so round 5's chapter is
+unchanged. Round 6's voice files are not committed while the rows are a baseline (`.gitignore`): tier 1b changes the
+numbers, and `experiments tts`, `figs5_intro tts`, `figs6_labs tts` and `cut5 tts` record them again in about 2 min.
+
+### The test cut on tier 1's rows
+
+Built on 2026-12-05 to prove the pipeline (request 11), not to show results. It was not uploaded.
+
+- `out/twin6/video/twoyears.mp4` (not committed): 960 x 540 at 30 fps, 22:11 (1,331.2 s), 48 pieces at preset
+  `veryfast`, 83 lines and 15.3 min of voice. The replay is seed 6 of 16, `like6.json`'s pick and the arm's median
+  seed.
+- Committed beside it:
+  - the contact sheet `twoyears_sheet.png`, 32 frames under a banner;
+  - the script `twoyears_script.md`;
+  - the record `twoyears_record.json`, with the commit, every segment's start and every line's time;
+  - `twoyears.srt`, `footage_used.json` and the check `twoyears_check.json`;
+  - the preview metadata `youtube_meta_twoyears.json`. It is unlisted with no notification and has `baseline` set,
+    so `upload.py` would refuse to publish it.
+- The check on it passes: the cut's own 9 lines (19 figures), the intro's 21, the labs' 37, the experiments' 27 and
+  floor space's 17. The limit check found no limit phrase in 448 frames, 2,615 strings on screen and 83 spoken
+  lines.
+- Its voice, heard back from its own soundtrack with faster-whisper small.en (`/tmp`-only script; the round 3 tool,
+  `narration.check`, hears each recording instead). The 32 lines outside the experiment chapter have a word error rate
+  of 0.022; the chapter's 41 were heard back from their recordings at 0.014. Every remaining miss is a spelling or a
+  homophone: "$4k" written as figures, "MX-Lab" as two words, "pre-coated" heard as "pre-coded". The first pass
+  caught chg2 saying "EBSD" as a word ("ebbst"). The intro now spells it out, as the experiment chapter does
+  (`figs5_intro.say_more`). The respelling applies from round 6 only, so round 5's recordings stay reusable.
+- What it cost on the runner (4 cores):
+  - the 3-D scene, 120 s to build;
+  - the replay's 3-D track, 22 jobs, about 50 min on two workers after one restart;
+  - floor space's 3-D track, 1,284 frames;
+  - every piece, 9.5 min on two workers;
+  - the join and the voice, under a minute.
+
+To build it again (cadquery is needed for both 3-D tracks):
+
+    cd vertical-lab
+    export TWIN_VIDEO_ROUND=6 TWIN_VIDEO_SIZE=960x540 TWIN_VIDEO_WORKERS=2 TWIN_VIDEO_PRESET=veryfast
+    python -m twin.video.lab3d5 run           # the replay's 3-D track
+    python -m twin.video.floorspace3d all     # floor space's: always 1920 x 1080, into FS3D_DIR (/tmp/fs3d)
+    python -m twin.video.cut5 finish          # every piece, the join, the voice, the record, the script, the sheet
+    python -m twin.video.cut5 check
+    python -m pytest -q twin/tests/test_video_round6.py
+
+The final cut runs the same commands at 1920 x 1080 (no `TWIN_VIDEO_SIZE`), after tier 1b's fold has rewritten
+`like6.json`. First record the modules' voice again (`experiments tts`, `figs5_intro tts`, `figs6_labs tts`) and
+render floor space's track. Then `python -m twin.video.cut5 all` checks every number, records the cut's own lines,
+renders the replay's track and builds the cut. With `basis.tier` no longer `"1"`, the frame and the baseline lines
+drop out on their own. A later run uploads it, public and notifying subscribers.

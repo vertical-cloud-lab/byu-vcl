@@ -19,6 +19,11 @@ the built scene (out/twin2/video/birdseye/high.json "bounds"). The same list goe
 
 The rules are ASSUME's, each with its source or marked as our choice. An area is the outer rectangle of the layout's
 walls, so it counts the walls, the corridor, every aisle and every clearance: what a floor plan would be billed as.
+
+Two of the rules are the safety batch's (PR 318, round 17, vertical-lab/safety/ on its branch, 2026-12-01), the
+segment's since PR 406 took its hand-off: 36 in of working space behind each Shuttle's disconnect (vlm_back), and
+aisles that robots and people share no narrower than 2.0 m (shared_aisle). layouts.json keeps the areas without them
+("before_safety").
 """
 from __future__ import annotations
 
@@ -53,7 +58,21 @@ ASSUME = dict(
     dock_zone=838.0,        # from a row's fronts to the aisle's edge in the 3-D lab (-1562 to -2400)
     shelf_h=1830.0,         # storage shelving, 6 ft (our choice)
     module=3353.0,          # no room narrower than one 11 ft lab module (NIH's bulletin: 11 ft is the ideal module)
+    # the safety batch's two floor rules (PR 318's vertical-lab/safety/, 2026-12-01; its hand-off to PR 406):
+    vlm_back=1054.0,        # behind each Shuttle: its 208 V disconnect on the back, 140 mm deep, and 36 in (914 mm) of
+                            # clear working space in front of it, NEC 110.26 and OSHA 1910.303(g)(1) (safety/
+                            # electrical-safety.md §3: y 1,702-2,616 mm). Each Shuttle's lockout board for its docks
+                            # (P2, safety/lockout-tagout.md) stands there too, with its own 0.914 m.
+    shared_aisle=2000.0,    # an aisle robots and people share is an exit route: robots pass through it but never stop
+                            # in it, and it is no narrower than about 2 m, 44 in for people plus a stopped MiR250 with
+                            # its Class D unit, 780 mm (safety/egress-and-emergency-info.md §3, rules 1 and 3; ours there)
+    mir_stopped=780.0,      # a stopped MiR250 with its Class D extinguisher unit, wide (the same doc)
 )
+# the rules before the safety batch, kept as a sensitivity (layouts.json "before_safety"): 600 mm behind the Shuttles,
+# the service rule, and the robots' one-way aisles 1.45 m, one MiR250 driving
+BEFORE_SAFETY = dict(vlm_back=ASSUME["service"], aisle=ASSUME["mir_corridor"])
+# IBC 1018: an aisle fewer than 50 people use may be 36 in, so 36 in plus a stopped robot (the narrower bound)
+AISLE_36IN = 914.0 + ASSUME["mir_stopped"]
 
 # ============================================================================================ the equipment
 # tray item name (setup_lab fit's "item") -> (short label, workflow group, counts as an instrument)
@@ -508,6 +527,9 @@ def flat(conv: Layout, inv: dict) -> Layout:
     lay.notes.append(f"{FLAT_UNITS} mobile manipulators; {len(lay.docks)} docking targets; {len(lay.arms)} fixed arms, "
                      f"each with a sample rack; {len(lay.chargers)} chargers. A docked MiR250 (580 mm wide) leaves "
                      "0.94 m of a 5 ft aisle: less than the 1.45 m one needs to drive by, so robots wait in the aisles.")
+    lay.notes.append("Its robots dock in the people's 5 ft aisles, which are exit routes, where the safety batch's rule "
+                     "lets a robot pass but never stop (safety/egress-and-emergency-info.md §3): it fails that rule "
+                     "too. Its area doesn't change.")
     return lay
 
 
@@ -521,16 +543,18 @@ VLM_KEYS = ("vlm1", "vlm2")
 VLM = dict(w=2830.0, d=3124.0, x=(0.0, 3630.0), y=0.0)       # the 3-D lab's Shuttles (out/tray_plan.json floor)
 
 
-def vertical(inv: dict, shuttles: bool = True) -> Layout:
+def vertical(inv: dict, shuttles: bool = True, back: float | None = None) -> Layout:
     """The two Shuttles where the 3-D lab has them (x 0 and 3630, fronts at y -1562), every benchtop item on its tray,
     the floor machines in a north row (with the Shuttles) and a south row either side of the 3.0 m MiR aisle, packed
     by the same rules as the conventional lab (0.6 m service clearance beside and behind each machine), and the two
-    scale-up machines (no MiR dock) at the aisle's east end.
+    scale-up machines (no MiR dock) at the aisle's east end. Behind the Shuttles, back mm (ASSUME's vlm_back: their
+    disconnects and 36 in of working space in front of them; BEFORE_SAFETY's 600 mm, the service rule, before).
 
     shuttles=False: the same without the Shuttles (machine_block): the north row closes up, the sieving cell and the
     LPBF 0.6 m apart where the Shuttles stood, and the benchtop items are not placed."""
     A_ = ASSUME
     wall, svc = A_["wall"], A_["service"]
+    back = A_["vlm_back"] if back is None else back
     y_front_n = -1562.0
     y_aisle_n = y_front_n - A_["dock_zone"]
     y_aisle_s = y_aisle_n - A_["mir_aisle"]
@@ -588,8 +612,8 @@ def vertical(inv: dict, shuttles: bool = True) -> Layout:
     else:                                            # (the sensitivity without them: no cap)
         x1 = xe
         x_cap = xe + svc
-    # the envelope: the deepest row's back + clearance, both ends
-    y_n = max(VLM["d"] / 2 + svc if shuttles else -1e9,
+    # the envelope: the deepest row's back + clearance, both ends (behind the Shuttles, their working space)
+    y_n = max(VLM["d"] / 2 + back if shuttles else -1e9,
               max(p.rect(inv[k])[3] + svc for k, p in lay.places.items() if p.facing == "S"))
     y_s = min(p.rect(inv[k])[1] - svc for k, p in lay.places.items() if p.facing == "N")
     ys_caps = [lay.places[k].rect(inv[k]) for k in ("meltio_cell", "eos_m400") if k in lay.places]
@@ -620,6 +644,10 @@ def vertical(inv: dict, shuttles: bool = True) -> Layout:
     lay.notes.append(f"North row: glovebox, atomizer, sieving cell, {'two Shuttles, ' if shuttles else ''}LPBF. South "
                      "row: two Instrons, three chargers, fume hood, DED, wire EDM, packaging. East end: EOS M 400-4 and "
                      "Meltio cell (no MiR dock).")
+    if shuttles:
+        lay.notes.append(f"Behind each Shuttle {back:,.0f} mm: " + (
+            "its disconnect (140 mm) and 36 in of working space in front of it (NEC 110.26), where its lockout board "
+            "stands too." if back > svc else "the service rule."))
     return lay
 
 
@@ -697,8 +725,11 @@ def tray_capacity() -> dict:
 # one-way cross-aisles at both ends join the aisles into loops; rows back to back 150 mm apart (our choice: cables and
 # the UPS's vents). The bench block stands at the floor machines' west end, its east cross-aisle open to their MiR
 # aisle. two_way: every aisle 3.0 m (two MiR250s pass), the sensitivity.
+# The safety batch's rule (ASSUME's shared_aisle): the one-way aisles and cross-aisles are also how people reach the
+# benches (ours), so they are exit routes, and a robot stopped in one must leave people 44 in: 2.0 m, not 1.45 m.
 TRAY_BENCH = dict(w=SHUTTLE["tray_w"], d=SHUTTLE["tray_d"], h=ASSUME["bench_h"], dock=ASSUME["dock_zone"],
-                  one_way=ASSUME["mir_corridor"], two_way=ASSUME["mir_aisle"], chase=150.0, dock_set=370.0)
+                  one_way=max(ASSUME["mir_corridor"], ASSUME["shared_aisle"]), one_mir=ASSUME["mir_corridor"],
+                  two_way=ASSUME["mir_aisle"], chase=150.0, dock_set=370.0)
 
 
 def machine_block(inv: dict) -> Layout:
@@ -707,17 +738,20 @@ def machine_block(inv: dict) -> Layout:
     return vertical(inv, shuttles=False)
 
 
-def tray_benches(inv: dict, positions: list, name: str, title: str, two_way: bool = False) -> Layout:
+def tray_benches(inv: dict, positions: list, name: str, title: str, two_way: bool = False,
+                 aisle: float | None = None) -> Layout:
     """The machine block with tray-sized bench positions (TRAY_BENCH's rules). positions: one entry a position, the
     tray plan's tray it holds or None (a free position). The first go where the Shuttles stood: along the north row's
     free length at its east end, facing the MiR aisle's north dock lane as the Shuttles' openings do. The rest go in a
     bench block at the machine block's west end; the number of its aisle modules (two rows facing one aisle) is the
     one that gives the smallest outer rectangle. The bench block is top-aligned to the north wall, and the building
-    is as deep as the deeper of the two blocks."""
+    is as deep as the deeper of the two blocks. aisle: the one-way aisles' width, if not TRAY_BENCH's (the
+    sensitivities: 1.45 m before the safety rules, 36 in plus a stopped robot)."""
     R = TRAY_BENCH
     wall, svc = ASSUME["wall"], ASSUME["service"]
     mb = machine_block(inv)
-    aisle = R["two_way"] if two_way else R["one_way"]
+    if aisle is None:
+        aisle = R["two_way"] if two_way else R["one_way"]
     ex0, ey0, ex1, ey1 = mb.envelope
     # where the Shuttles stood: from the north row's last machine (+ its service space) to the MiR aisle's east end
     y_front_n = -1562.0
@@ -787,9 +821,9 @@ def tray_benches(inv: dict, positions: list, name: str, title: str, two_way: boo
     n = len(positions)
     lay.notes.append(f"{n} tray-sized bench positions ({sum(1 for p in positions if p)} with today's trays): "
                      f"{n_north} where the Shuttles stood, facing the MiR aisle; {rest} in {len(block)} rows of up to "
-                     f"{m}, {k} {'two-way 3.0 m' if two_way else 'one-way 1.45 m'} MiR aisle{'s' if k > 1 else ''} "
-                     "with an 838 mm dock lane each side, cross-aisles at both ends; the floor machines as in the "
-                     "vertical lab.")
+                     f"{m}, {k} {'two-way' if two_way else 'one-way'} {aisle / 1000:.2f} m MiR aisle"
+                     f"{'s' if k > 1 else ''} with an 838 mm dock lane each side, cross-aisles at both ends; the floor "
+                     "machines as in the vertical lab.")
     lay.meta = dict(modules=k, rows=len(block), per_row=m, positions=n, used=sum(1 for p in positions if p),
                     north_row=n_north, bench_block_m=[round(L_add / 1000, 2), round((y1 - y0) / 1000, 2)],
                     two_way=two_way, machine_block_m2=round(mb.area_m2, 1), aisle_mm=aisle)
@@ -801,19 +835,19 @@ def in_use_positions() -> list:
     return list(_load_tray_plan()["trays"])
 
 
-def robots(inv: dict, two_way: bool = False) -> Layout:
+def robots(inv: dict, two_way: bool = False, aisle: float | None = None) -> Layout:
     """The fourth layout: today's equipment, flat, laid out so mobile manipulators can serve it and pass each other:
     the 18 trays in use as bench positions, and the floor machines as in the vertical lab."""
     return tray_benches(inv, in_use_positions(), "robots" if not two_way else "robots_2way",
-                        "Automated, laid out for robots" + ("" if not two_way else " (3.0 m aisles)"), two_way)
+                        "Automated, laid out for robots" + ("" if not two_way else " (3.0 m aisles)"), two_way, aisle)
 
 
-def capacity_flat(inv: dict, n: int, two_way: bool = False) -> Layout:
+def capacity_flat(inv: dict, n: int, two_way: bool = False, aisle: float | None = None) -> Layout:
     """The Shuttles' full tray capacity, flat: today's trays and n - 18 free positions, by the same rules."""
     pos = in_use_positions()
     pos += [None] * (n - len(pos))
     return tray_benches(inv, pos, "capacity" if not two_way else "capacity_2way",
-                        f"Automated, {n} tray positions" + ("" if not two_way else " (3.0 m aisles)"), two_way)
+                        f"Automated, {n} tray positions" + ("" if not two_way else " (3.0 m aisles)"), two_way, aisle)
 
 
 def spacing(conv: Layout, inv: dict) -> dict:
@@ -835,12 +869,15 @@ def spacing(conv: Layout, inv: dict) -> dict:
                 trays=dict(trays=len(powered), items=t_items, tray_mm_per_item=round(len(powered) * R["w"] / t_items),
                            tray_m2_per_item=round(len(powered) * TRAY_M2 / t_items, 3),
                            note="each tray also carries its UPS, cameras, air monitor, dock plate and lines"),
-                robots=dict(dock_lane_mm=R["dock"], one_way_mm=R["one_way"], two_way_mm=R["two_way"],
-                            between_facing_rows_mm=round(2 * R["dock"] + R["one_way"]),
+                robots=dict(dock_lane_mm=R["dock"], one_mir_mm=R["one_mir"], one_way_mm=R["one_way"],
+                            two_way_mm=R["two_way"], between_facing_rows_mm=round(2 * R["dock"] + R["one_mir"]),
+                            between_facing_rows_shared_mm=round(2 * R["dock"] + R["one_way"]),
                             conventional_between_rows_mm=A_["aisle"],
                             verdict="more room: a docked MiR250 (580 mm wide) leaves 944 mm of a 5 ft aisle, under "
                                     "the 1,450 mm one needs to drive by; facing rows a robot can serve and pass along "
-                                    "need 838 + 1,450 + 838 = 3,126 mm between them, twice the 1,524 mm aisle"))
+                                    "need 838 + 1,450 + 838 = 3,126 mm between them, twice the 1,524 mm aisle; and "
+                                    "where people share the aisle (an exit route: 44 in beside a stopped robot, the "
+                                    "safety batch's rule), 838 + 2,000 + 838 = 3,676 mm"))
 
 
 # ============================================================================================ areas and counts
@@ -888,8 +925,9 @@ CATS = ("floor machines", "benches, shelves and Shuttles", "service clearance", 
 
 def breakdown(lay: Layout, inv: dict, res: float = 25.0) -> dict:
     """Where a layout's floor goes, m2 by category, rasterized at res mm: walls; floor machines (and chargers);
-    benches, shelves and the Shuttles; service clearance (0.6 m beside and behind each floor machine, where nothing
-    else is); aisles, the corridor and the MiR aisle's dock lanes; the rest."""
+    benches, shelves and the Shuttles; service clearance (0.6 m beside and behind each floor machine, and the working
+    space behind each Shuttle, as wide as it, to the wall, where nothing else is); aisles, the corridor and the MiR
+    aisle's dock lanes; the rest."""
     x0, y0, x1, y1 = lay.envelope
     nx, ny = int(math.ceil((x1 - x0) / res)), int(math.ceil((y1 - y0) / res))
     grid = np.full((ny, nx), 5, np.int8)                      # other floor
@@ -911,6 +949,10 @@ def breakdown(lay: Layout, inv: dict, res: float = 25.0) -> dict:
             continue
         r = p.rect(inv[k])
         fill((r[0] - svc, r[1] - svc, r[2] + svc, r[3] + svc), 2, only=[5, 3])
+    for k in VLM_KEYS:                                     # behind each Shuttle: its disconnect's working space
+        p = lay.places.get(k)
+        if p is not None:
+            fill((p.x - VLM["w"] / 2, p.y + VLM["d"] / 2, p.x + VLM["w"] / 2, y1 - ASSUME["wall"]), 2, only=[5, 3])
     for k, p in lay.places.items():
         if k in VLM_KEYS:
             fill((p.x - VLM["w"] / 2, p.y - VLM["d"] / 2, p.x + VLM["w"] / 2, p.y + VLM["d"] / 2), 1)
@@ -953,14 +995,14 @@ def summary(layouts: list[Layout], inv: dict, cap: dict | None = None) -> dict:
     return dict(rows=rows, counts=c, assume=ASSUME, ecl=ECL)
 
 
-def capacity(inv: dict, conv: Layout, ver: Layout) -> dict:
+def capacity(inv: dict, conv: Layout, ver: Layout, aisle: float | None = None) -> dict:
     """Both comparisons for issue 407: the same equipment (today's 43 instruments: the conventional lab, the same plan
     automated, the flat lab laid out for robots, the vertical lab) and the same capacity (the Shuttles' trays as bench
     positions, flat, against the vertical lab), with the floor machines' block apart, since it is the same in the
-    vertical lab and both flat automated layouts."""
+    vertical lab and both flat automated layouts. aisle: the one-way aisles' width, if not TRAY_BENCH's."""
     cap = tray_capacity()
     mb = machine_block(inv)
-    lays = dict(robots=robots(inv), capacity=capacity_flat(inv, cap["trays"]),
+    lays = dict(robots=robots(inv, aisle=aisle), capacity=capacity_flat(inv, cap["trays"], aisle=aisle),
                 robots_2way=robots(inv, two_way=True), capacity_2way=capacity_flat(inv, cap["trays"], two_way=True))
 
     def part(lay, n):
@@ -1012,11 +1054,11 @@ ECL = dict(
 )
 
 
-def build_all(exclude=()) -> tuple[dict, list[Layout]]:
+def build_all(exclude=(), back: float | None = None) -> tuple[dict, list[Layout]]:
     inv = {it.key: it for it in inventory() if it.key not in exclude}
     conv = conventional(inv)
     fl = flat(conv, inv)
-    ver = vertical(inv)
+    ver = vertical(inv, back=back)
     return inv, [conv, fl, ver]
 
 
@@ -1034,15 +1076,17 @@ def to_json(lay: Layout) -> dict:
                 meta=lay.meta or None)
 
 
-def build_four(inv: dict | None = None, exclude=()) -> tuple[dict, list[Layout], dict, dict]:
+def build_four(inv: dict | None = None, exclude=(), back: float | None = None,
+               aisle: float | None = None) -> tuple[dict, list[Layout], dict, dict]:
     """The four layouts of today's equipment (conventional, the same plan automated, laid out for robots, vertical),
-    the capacity comparison and its layouts (capacity(), by name)."""
+    the capacity comparison and its layouts (capacity(), by name). back, aisle: the space behind the Shuttles and the
+    robots' one-way aisles, if not ASSUME's (BEFORE_SAFETY: the rules before the safety batch)."""
     if inv is None:
-        inv, (conv, fl, ver) = build_all(exclude)
+        inv, (conv, fl, ver) = build_all(exclude, back=back)
     else:
         conv = conventional(inv)
-        fl, ver = flat(conv, inv), vertical(inv)
-    cap, lays = capacity(inv, conv, ver)
+        fl, ver = flat(conv, inv), vertical(inv, back=back)
+    cap, lays = capacity(inv, conv, ver, aisle=aisle)
     return inv, [conv, fl, lays["robots"], ver], cap, lays
 
 
@@ -1064,6 +1108,44 @@ def main():
                                  summary=summary(four2, inv2, cap2["trays"]),
                                  same_capacity=cap2["same_capacity"], percent=cap2["percent"],
                                  problems=[p for lay in every2 for p in check(lay, inv2)])
+    # the safety batch's two rules, and the areas without them (the previews and text-free cuts before 2026-12-01)
+    js["safety_rules"] = dict(
+        note="the safety batch's two floor rules (PR 318, round 17: vertical-lab/safety/ on its branch, 2026-12-01; "
+             "its hand-off to PR 406, safety/handoffs.md at 66ca58e), the segment's rules since",
+        vlm_back_mm=ASSUME["vlm_back"], shared_aisle_mm=ASSUME["shared_aisle"],
+        robots_one_way_aisle_mm=TRAY_BENCH["one_way"],
+        vlm_back="behind each Shuttle: its disconnect (140 mm) and 36 in of working space in front of it, NEC 110.26 "
+                 "and OSHA 1910.303(g)(1) (safety/electrical-safety.md §3); its lockout board (P2) stands there too",
+        shared_aisle="an aisle robots and people share is an exit route: robots never stop in it, and it is no "
+                     "narrower than about 2 m, 44 in plus a stopped MiR250 with its Class D unit, 780 mm "
+                     "(safety/egress-and-emergency-info.md §3, rules 1 and 3); the robots' one-way aisles and "
+                     "cross-aisles are also how people reach the benches (ours); the vertical lab's 3.0 m aisle and "
+                     "the 3.0 m sensitivity meet it; the same plan automated docks in the people's 5 ft aisles, "
+                     "which the rule doesn't allow (its area doesn't change)")
+
+    def brief(rows):
+        return [{k: r[k] for k in ("name", "title", "length_m", "width_m", "area_m2", "area_sqft", "per_1000_sqft",
+                                   "positions_per_1000_sqft", "benchtop_m2")} for r in rows]
+    inv3, four3, cap3, extra3 = build_four(back=BEFORE_SAFETY["vlm_back"], aisle=BEFORE_SAFETY["aisle"])
+    js["before_safety"] = dict(note="the same without the safety batch's two rules: 600 mm behind the Shuttles (the "
+                                    "service rule) and the robots' one-way aisles 1.45 m (one MiR250 driving), as the "
+                                    "previews of 2026-11-27 and the text-free cuts of 2026-11-30 had them",
+                               rules=BEFORE_SAFETY, rows=brief(summary(four3, inv3, cap3["trays"])["rows"]),
+                               same_capacity={k: {kk: v[kk] for kk in ("area_m2", "area_sqft", "benchtop_m2",
+                                                                       "positions_per_1000_sqft")}
+                                              for k, v in cap3["same_capacity"].items()},
+                               percent=cap3["percent"],
+                               problems=[p for lay in four3 + [extra3["capacity"]] for p in check(lay, inv3)])
+    cap4, lays4 = capacity(inv, four[0], four[3], aisle=AISLE_36IN)
+    js["aisle_36in"] = dict(note="the narrower bound: IBC 1018 allows 36 in for an aisle fewer than 50 people use, so "
+                                 "36 in plus a stopped robot (780 mm) for the robots' one-way aisles",
+                            aisle_mm=AISLE_36IN,
+                            robots={k: cap4["same_equipment"]["robots"][k] for k in ("area_m2", "area_sqft",
+                                                                                    "length_m", "width_m")},
+                            capacity={k: cap4["same_capacity"]["flat"][k] for k in ("area_m2", "area_sqft",
+                                                                                   "length_m", "width_m")},
+                            percent={k: cap4["percent"][k] for k in ("vertical_vs_robots", "vertical_vs_flat_capacity")},
+                            problems=[p for lay in (lays4["robots"], lays4["capacity"]) for p in check(lay, inv)])
     (OUTD / "layouts.json").write_text(json.dumps(js, indent=1) + "\n")
     for r in s["rows"]:
         print(f"{r['title']:<32} {r['length_m']:6.2f} x {r['width_m']:5.2f} m = {r['area_m2']:6.1f} m2 = "
@@ -1088,6 +1170,11 @@ def main():
         print(f"  without the scale-up printers: {r['title']:<32} {r['length_m']:6.2f} x {r['width_m']:5.2f} m = "
               f"{r['area_m2']:6.1f} m2 = {r['area_sqft']:6,} sq ft; {r['per_1000_sqft']:.1f} / 1000 sq ft")
     print("  without the scale-up printers:", js["without_scaleup"]["percent"])
+    for r in js["before_safety"]["rows"]:
+        print(f"  before the safety rules: {r['title']:<32} {r['length_m']:6.2f} x {r['width_m']:5.2f} m = "
+              f"{r['area_m2']:6.1f} m2 = {r['area_sqft']:6,} sq ft")
+    print("  before the safety rules:", js["before_safety"]["same_capacity"]["flat"], js["before_safety"]["percent"])
+    print("  36 in + a stopped robot:", js["aisle_36in"])
 
 
 if __name__ == "__main__":

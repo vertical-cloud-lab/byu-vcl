@@ -44,6 +44,10 @@ px = St.px
 HPD = 24.0
 CAMPS = D.CAMPAIGNS
 REPLAY_DUR = float(os.environ.get("TWIN_VIDEO_REPLAY_S", "330"))
+# round 6: video seconds the replay keeps after the "why" day, for the why panel (WHY_S) and the two closing lines
+# (cut5's rep7*, said at the why mark, then rep8 at end - 23 s). With no money limit the why day can fall a month
+# before the horizon (tier 1's seed 6: day 700, 16 s from the end), so those days are slowed, never skipped.
+WHY_TAIL_S = 52.0
 TMP = D.VID / "parts" / "lab3d"
 L3FPS = 10                      # 3-D renders a second (each held for three frames of the cut)
 XF = 0.6                        # seconds of crossfade into a phase: its track starts this much early
@@ -122,6 +126,11 @@ class Timeline5:
         for m in marks:
             w += 5.0 * np.exp(-0.5 * ((days - m) / 1.6) ** 2)
         w[:4] += 4.0                                        # the first days, where the money arrives
+        if D.ROUND >= 6:                                    # room after the why day (WHY_TAIL_S)
+            i = min(max(int(why_day()), 1), nd)
+            a_, b_ = float(w[:i].sum()), float(w[i:].sum())
+            if b_ * self.dur / (a_ + b_) < WHY_TAIL_S < self.dur:
+                w[i:] *= WHY_TAIL_S * a_ / ((self.dur - WHY_TAIL_S) * b_)
         cum = np.concatenate([[0.0], np.cumsum(w)])
         self.vg = cum * self.dur / cum[-1]                  # video second at the start of each lab day
         self.dg = np.arange(nd + 2, dtype=float)
@@ -643,7 +652,9 @@ def best_panel(c: str, t_h: float) -> Image.Image:
     q = round(d_now * 2) / 2
     fl = ra.flat(c, t_h)
     fkey = None if fl is None else (round(fl["since"]), tuple(w for _, w in fl["reasons"][:2]))
-    key = ("best", c, q, fkey)
+    fc = rc.flat(c, t_h) if TWO_STRIPS else None
+    ckey = None if fc is None else (round(fc["since"]), tuple(w for _, w in fc["reasons"][:2]))
+    key = ("best", c, q, fkey, ckey)
     def make():
         x_, y_, w, h = BOX[c]
         im, d = _panel(w, h, 0.93)
@@ -677,7 +688,10 @@ def best_panel(c: str, t_h: float) -> Image.Image:
         # the strip under the plot: why the curve is flat, or that it is moving
         ys = px(h - 44)
         d.line([(px(12), ys), (px(w - 12), ys)], fill=St.GRID + (255,), width=1)
-        if fl is None:
+        if TWO_STRIPS:                 # round 6: a row for each lab, its own reason (both labs wait; neither stops)
+            for k_, (r_, f_) in enumerate(((ra, fl), (rc, fc))):
+                _reason_row(d, c, r_, f_, d_now, ys + px(4 + 19 * k_), w, conv=k_ == 1)
+        elif fl is None:
             d.text((px(16), ys + px(8)), "automated lab, this seed (solid); conventional, same seed (dashed)",
                    font=St.font(13), fill=St.INK2)
         else:
@@ -780,6 +794,169 @@ def spend_panel(t_h: float) -> Image.Image:
     return _cached(("spend", q), make)
 
 
+# ============================================================================================ why each lab spends
+# Sterling's YouTube comments on round 5's cut (Ty6njW-GF74, 11:32 and 11:54; issue 425): say why each lab stops or
+# keeps spending, and total cost shouldn't have been limited. From the "why" mark a panel says it for each lab, from
+# the run's own records (data5.Replay5.money_status), and the narration's line there says the same (cut5.why_facts).
+WHY_S = 32.0                    # seconds the panel stays up
+WHY_BOX = (452, 664, 900, 186)  # x, y, w, h: the bottom of the lab's picture, clear of the panels
+WAIT_WORDS = {"queue": "busy stations", "stock": "stock", "immersion": "immersions", "decision": "people's decisions",
+              "signoff": "sign-offs", "results": "results in flight", "money": "money"}
+METAL = {"flaime_al": "aluminium", "onr_cu": "copper"}
+
+
+def why_day() -> float:
+    """The day the replay says why each lab stops or keeps spending: once both of the automated lab's best-so-far
+    curves have stopped moving, the first day it stops starting new designs (money_status), or, if it never does,
+    four weeks into the long flat, so that the pace it shows is the flat stretch's."""
+    if "why_day" not in _S:
+        r = R()
+        hz = r.horizon_days
+        last = max([max(r._improve[c]) if r._improve[c] else 0.0 for c in CAMPS])
+        d = None
+        for dd in np.arange(math.floor(last) + 1.0, hz - 30.0, 1.0):
+            if r.money_status(float(dd))["state"] != "spending":
+                d = float(dd)
+                break
+        _S["why_day"] = d if d is not None else float(min(last + 28.0, hz - 30.0))
+    return _S["why_day"]
+
+
+def waits(which: str, c: str, d: float, window: float = 28.0) -> list:
+    """What held campaign c of a lab over the four weeks before day d, the most frequent first: [(key, words)]
+    (data5.Replay5.reasons, day by day)."""
+    r = R(which)
+    cnt, words = {}, {}
+    for dd in np.arange(max(0.0, d - window) + 0.5, d + 0.5, 1.0):
+        for k, w in r.reasons(c, float(dd)):
+            cnt[k] = cnt.get(k, 0) + 1
+            words.setdefault(k, w)
+    return sorted(((k, words[k]) for k in cnt), key=lambda kw: (-cnt[kw[0]], kw[0]))
+
+
+def _and(xs: list) -> str:
+    xs = [x for x in xs if x]
+    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def unfinished(m: dict, sep: str = " and ") -> str:
+    """What the lab has not reached by the day of m (money_status): '' when both campaigns are past both targets."""
+    out = []
+    for c in CAMPS:
+        h = m["per"][c]["hit"]
+        if not h.get("T1") and not h.get("T2"):
+            out.append(f"its {METAL[c]} has passed neither target")
+        elif not h.get("T2"):
+            out.append(f"its {METAL[c]} has yet to pass the halfway target")
+    return sep.join(out)
+
+
+def unfinished_short(m: dict) -> str:
+    """unfinished(), short enough for the panel's second line."""
+    out = []
+    for c in CAMPS:
+        h = m["per"][c]["hit"]
+        if not h.get("T1") and not h.get("T2"):
+            out.append((METAL[c], "both targets"))
+        elif not h.get("T2"):
+            out.append((METAL[c], "the halfway target"))
+    if len(out) == 2 and out[0][1] != out[1][1]:
+        return f"{out[0][0]} is short of {out[0][1]}; {out[1][0]} of {out[1][1]}"
+    if len(out) == 2:
+        return f"{out[0][0]} and {out[1][0]} are short of {out[0][1]}"
+    return f"{out[0][0]} is short of {out[0][1]}" if out else ""
+
+
+def why_lab(which: str) -> dict:
+    """One lab's case on why_day(): {state, money_stop, limited, d90, left, budget, spent, pace_week, new_week,
+    waits (short words, most frequent first), unfinished (words), head, detail} (the panel's words; the narration's
+    facts are cut5's)."""
+    key = ("why_lab", which)
+    if key in _S:
+        return _S[key]
+    r = R(which)
+    d = why_day()
+    m = r.money_status(d)
+    lab = "Automated lab" if which == "auto" else "Conventional lab"
+    limited = m["budget"] > 0
+    keys, money_waits = [], False
+    for c in CAMPS:
+        for k, _ in waits(which, c, d):
+            money_waits |= k == "money"
+            if k not in keys and k != "money":
+                keys.append(k)
+    wds = [WAIT_WORDS[k] for k in keys if k in WAIT_WORDS][:3]
+    new_week = m["new"] * 7.0 / 28.0
+    d90 = d_spent(which)
+    unf = unfinished_short(m)
+    out = dict(day=d, state=m["state"], money_stop=m["money_stop"], limited=limited, d90=d90, spent=m["spent"],
+               budget=m["budget"], left=(m["budget"] - m["spent"]) if limited else None, pace_week=m["pace_week"],
+               new=m["new"], new_week=new_week, waits=wds, money_waits=money_waits, unfinished=unf,
+               unfinished_say=unfinished(m, ", and "))
+    # unfinished: the panel's short form; unfinished_say: the narration's
+    other = why_lab("auto") if which == "conv" else None
+    out["slower"] = bool(other is not None and m["spent"] < other["spent"])
+    designs = f"{new_week:.0f} new design{'s' if round(new_week) != 1 else ''} a week"
+    first = which == "auto"                     # with no limit, the automated lab's row says so for both
+    never = ", never on money" if first and not limited and not money_waits else ""
+    if m["state"] == "stopped" and m["money_stop"]:
+        out["head"] = f"{lab}: stops starting new alloys. Its money runs out."
+        out["detail"] = ((f"{PCT_SPENT * 100:.0f} % of its two years' money is spent by day {d90:.0f} "
+                          f"({D5._usd(m['spent'])} by day {d:.0f})" if d90 is not None
+                          else f"{D5._usd(m['spent'])} of {D5._usd(m['budget'])} is spent by day {d:.0f}") +
+                         f"; the {D5._usd(out['left'])} left pays to test the alloys already made.")
+    elif m["state"] == "spending":
+        spent = f"{D5._usd(m['spent'])} by day {d:.0f}"
+        if out["slower"]:
+            out["head"] = f"{lab}: keeps spending, more slowly: {spent}, against {D5._usd(other['spent'])}."
+        else:
+            out["head"] = f"{lab}: keeps spending: {spent}." + ("" if limited else " Nothing tells it to stop.")
+        body = f"about {D5._usd(m['pace_week'])} a week and {designs}" + \
+               (f"; it waits on {_and(wds)}{never}" if wds else never) + "."
+        pre = (f"{D5._usd(out['left'])} of {D5._usd(m['budget'])} left. " if limited else
+               "Money is tracked, not limited. " if first else "")
+        out["detail"] = pre + body[0].upper() + body[1:] + (f" Not finished: {unf}." if unf else "")
+    else:
+        out["head"] = f"{lab}: stops starting new designs" + ("." if limited else ", with money not limited.")
+        out["detail"] = (f"It waits on {_and(wds)}." if wds else "Its policy proposes nothing new.") + \
+                        (f" Not finished: {unf}." if unf else "")
+    _S[key] = out
+    return out
+
+
+def why_panel(t: float) -> tuple:
+    """(image, alpha) of the panel saying why each lab stops or keeps spending, from the "why" mark for WHY_S."""
+    t0 = marks_raw().get("why")
+    if t0 is None:
+        return None, 0.0
+    k = St.window(t, t0, t0 + WHY_S, 0.6)
+    if k <= 0.004:
+        return None, 0.0
+    def make():
+        x_, y_, w, h = WHY_BOX
+        im, d = _panel(w, h, 0.94)
+        d.text((px(18), px(12)), f"Why each lab stops or keeps spending: day {why_day():.0f}, this seed (simulated)",
+               font=St.font(17, bold=True), fill=St.INK)
+        fh, fd = St.font(16, bold=True), St.font(15)
+        for j, which in enumerate(("auto", "conv")):
+            L = why_lab(which)
+            yy = px(44 + 68 * j)
+            if which == "auto":
+                d.line([(px(18), yy + px(10)), (px(46), yy + px(10))], fill=St.INK + (255,), width=px(4))
+            else:
+                St.dashed_line(d, [(px(18), yy + px(10)), (px(46), yy + px(10))], fill=St.BASE + (255,), width=px(3),
+                               dash=px(8), gap=px(5))
+            col = St.WARN if L["state"] != "spending" else St.INK
+            d.text((px(58), yy), _fit(L["head"], fh, px(w - 76)), font=fh, fill=col)
+            lines = St.wrap(L["detail"], fd, px(w - 76))
+            if len(lines) > 2:
+                lines = [lines[0], _fit(" ".join(lines[1:]), fd, px(w - 76))]
+            for i, ln in enumerate(lines):
+                d.text((px(58), yy + px(23 + 19 * i)), ln, font=fd, fill=St.INK2)
+        return im
+    return _cached(("why", round(why_day())), make), k
+
+
 def seed_badge() -> Image.Image:
     """Which seed is on screen, for the whole replay: the seed, the arm, why this seed, and what is dashed."""
     I = D5.info()
@@ -793,13 +970,15 @@ def seed_badge() -> Image.Image:
             return f"{x['day']:.0f}" if x["hit"] else f">{I['horizon_days']:.0f}"
 
         def md(k):
-            v = ms["medians"][k]
+            v = ms["medians"][k] if k in ms["medians"] else ms["medians"]["auto|" + k]     # round 6 keys by lab
             return f"{v:.0f}" if v < I["horizon_days"] else f">{I['horizon_days']:.0f}"
+        both = any(str(k).startswith("conv|") for k in ms["medians"])        # round 6: one seed for both labs
         d.text((px(16), px(10)), f"Seed {I['seed']} of {I['n_seeds']}, for the whole replay", font=St.font(22, bold=True),
                fill=St.INK)
         lines = [
             f"The automated lab, {I['stock_words']}, {I['policy_words']} on both campaigns.",
-            (f"The arm's median seed for both campaigns (round {I['round']}'s notes)."
+            ((f"Nearest the medians of both labs and campaigns (like{I['round']}.json)." if both
+              else f"The arm's median seed for both campaigns (round {I['round']}'s notes).")
              if I["is_median_seed"] else "Not the arm's median seed: chosen by hand for a look."),
             f"Days to the targets, this seed: Al {dd(a['flaime_al']['days']['T1'])}, "
             f"{dd(a['flaime_al']['days']['T2'])}; Cu {dd(a['onr_cu']['days']['T1'])}, {dd(a['onr_cu']['days']['T2'])}.",
@@ -949,6 +1128,40 @@ def ghost_legend(t_h: float) -> Image.Image | None:
     return _cached(("ghost", txt), make)
 
 
+TWO_STRIPS = D.ROUND >= 6           # round 6: the strip under each campaign's plot has a row for each lab
+SAY6 = {"the queue for a printer": "a busy printer or person", "the queue for a DED slot": "a busy DED slot or person",
+        "the queue for the atomizer": "a busy atomizer, person or crucible"}     # round 6's "capacity" (twin/like6.py)
+
+
+def _reason_row(d, c: str, r_: D5.Replay5, f_: dict | None, d_now: float, y: int, w: int, conv: bool):
+    """One lab's row of the strip: a key in the lab's line style, then whether its curve moves, and if it is flat,
+    since when and why, from that lab's own idle-cause report (data5.Replay5.reasons)."""
+    x0 = px(16)
+    col = St.BASE if conv else St.CAMP[c]
+    yy = y + px(9)
+    if conv:
+        St.dashed_line(d, [(x0, yy), (x0 + px(22), yy)], fill=col + (255,), width=px(3), dash=px(6), gap=px(4))
+    else:
+        d.line([(x0, yy), (x0 + px(22), yy)], fill=col + (255,), width=px(4))
+    f1, f2 = St.font(13, bold=True), St.font(13)
+    lab = "conventional" if conv else "automated"
+    xx = x0 + px(30)
+    n_new = int((r_.curves[c][:, 0] <= d_now).sum())
+    if f_ is None:
+        d.text((xx, y), f"{lab}: " + ("improving" if n_new else "no new alloy tested yet"), font=f1, fill=St.INK2)
+        return
+    head = (f"{lab}: flat since day {f_['since']:.0f}" if not f_["first"] else f"{lab}: no new alloy tested yet"
+            if n_new == 0 else f"{lab}: {n_new} tested, none past its gates")
+    d.text((xx, y), head + ".", font=f1, fill=St.WARN)
+    xx += St.text_w(f1, head + ". ")
+    rs = [SAY6.get(wds, wds) for _, wds in f_["reasons"][:2]] or ["results still in flight"]
+    right = px(w - 14)
+    line = "Why: " + "; ".join(rs)
+    if St.text_w(f2, line) > right - xx:
+        line = "Why: " + rs[0]
+    d.text((xx, y), _fit(line, f2, right - xx), font=f2, fill=St.INK)
+
+
 def replay_frame(t: float) -> np.ndarray:
     T, r = tl(), R()
     t_h, sp = T.lab(t)
@@ -983,6 +1196,9 @@ def replay_frame(t: float) -> np.ndarray:
     St.paste(fr, dag.overlay(lit, t=t), px(x), px(y))
     for im_, k, c in target_tags(t):
         St.paste(fr, im_, px(COL_X) - im_.width - px(12), px(BOX[c][1] + (176 if c == "flaime_al" else 40)), k)
+    wp, k = why_panel(t)
+    if wp is not None:
+        St.paste(fr, wp, px(WHY_BOX[0]), px(WHY_BOX[1]), k)
     return fr
 
 
@@ -997,10 +1213,18 @@ def captions() -> list:
     return out
 
 
+def marks_raw() -> dict:
+    """marks(), computed once."""
+    if "marks" not in _S:
+        _S["marks"] = marks()
+    return _S["marks"]
+
+
 def marks() -> dict:
     """Named moments of the replay (seconds into it) that narration lines anchor on."""
     T, r = tl(), R()
     out = {"start": 0.0, "room": T.room_v, "cell": T.cell_v, "end": T.dur}
+    out["why"] = T.video(why_day() * HPD)                   # why each lab stops or keeps spending (why_panel)
     for tv, c, tn, day, head, sub in target_events():
         out[f"hit.{c}.{tn}"] = tv
     for i, pt in enumerate(T.phase_t):

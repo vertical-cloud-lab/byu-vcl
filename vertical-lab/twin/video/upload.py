@@ -2,8 +2,12 @@
 runs this, explicitly:
 
     python -m twin.video.upload --yes          # needs YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload + read only)
-    python -m twin.video.upload --yes --file out/twin2/video/lab3d_preview.mp4 --meta out/twin2/video/\
-        lab3d_preview_meta.json --privacy unlisted          # another cut: its own file, metadata and privacy
+    python -m twin.video.upload --yes --file out/twin6/video/twoyears.mp4 --meta out/twin6/video/\
+        youtube_meta_twoyears.json --key twin6/video/twoyears.mp4     # another cut: its own file and metadata
+
+Another cut's privacy and whether subscribers are notified come from its metadata (`privacy`, `notifySubscribers`;
+meta5 makes a preview unlisted and silent, the final two-year cut public and notified), unless --privacy, --notify or
+--no-notify says otherwise. Only a public upload ever notifies.
 
 The same code path as longform.py's upload: youtube/yt_service.get_youtube_service("upload"), the channel checked
 against youtube_upload.CHANNEL, the sha256 of the file looked up in out/youtube.json first (so the same bytes never go
@@ -22,9 +26,11 @@ PRIVACY = "public"
 NOTIFY = False
 
 
-def upload(dst=None, meta_path=None, privacy: str = PRIVACY, notify: bool = NOTIFY, key: str | None = None) -> str:
-    """Upload one file; the default is the public cut. Another cut passes its file, its metadata (title,
-    description, tags) and its privacy; it is recorded in out/youtube.json under its own key."""
+def upload(dst=None, meta_path=None, privacy: str | None = None, notify: bool | None = None,
+           key: str | None = None) -> str:
+    """Upload one file; the default is the public cut. Another cut passes its file and its metadata (title,
+    description, tags, privacy, notifySubscribers); privacy and notify, when given, override the metadata's. It is
+    recorded in out/youtube.json under its own key."""
     sys.path.insert(0, str(D.HERE))
     sys.path.insert(0, str(D.HERE.parent))
     import youtube_upload as Y
@@ -40,6 +46,12 @@ def upload(dst=None, meta_path=None, privacy: str = PRIVACY, notify: bool = NOTI
     meta = json.loads(Path(meta_path or D.VID / "youtube_meta.json").read_text())
     if meta.get("placeholder"):
         raise SystemExit("the metadata says the cut was built on placeholder data: rebuild it from final data")
+    privacy = privacy or (meta.get("privacy") if not default else None) or PRIVACY
+    if notify is None:
+        notify = bool(meta.get("notifySubscribers", NOTIFY)) if not default else NOTIFY
+    notify = bool(notify) and privacy == "public"          # YouTube notifies on public uploads only
+    if meta.get("baseline") and privacy == "public":
+        raise SystemExit("the metadata says the cut was built on baseline rows, not results: it may go up unlisted only")
     rec = Y.load_record()
     digest = Y.sha256(dst)
     key = key or ("twin2/video/campaign.mp4" if default else "twin2/video/" + dst.name)
@@ -81,4 +93,5 @@ if __name__ == "__main__":
 
     def opt(name, default=None):
         return a[a.index(name) + 1] if name in a else default
-    upload(opt("--file"), opt("--meta"), opt("--privacy", PRIVACY), key=opt("--key"))
+    upload(opt("--file"), opt("--meta"), opt("--privacy"),
+           notify=True if "--notify" in a else False if "--no-notify" in a else None, key=opt("--key"))

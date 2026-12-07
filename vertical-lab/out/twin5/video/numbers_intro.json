@@ -9,6 +9,10 @@
    "flaime_al": 240000.0,
    "onr_cu": 120000.0,
    "total": 360000.0,
+   "limited": true,
+   "conv_limited": true,
+   "gates_removed": [],
+   "gates_kept": [],
    "same_in_both_labs": true
   },
   "room": {
