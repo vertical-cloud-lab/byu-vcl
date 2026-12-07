@@ -42,11 +42,20 @@ Files:
 - **What it saves is modest next to the chips.** In-loop revert is 18 kg a year at one a day and 127 kg at ten: $700-4,300
   and $5,200-31,000 of metal. The chips, reused as base metal or credited by the supplier, are worth $10,000-42,000 a
   year at one a day and $97,000-380,000 at ten.
-- **The twin agrees on the shares and shows a cost the arithmetic misses.**
-  - Its revert switch, run on round 6c's grid settings, puts revert at 8 % of the Al charges and 8 % of the Cu charges
-    (solid), and 29 % and 11 % with the coarse cut.
-  - Remelting the coarse cut needs a sieving step before each run. In the twin that step backs up the sieve, and the Al
-    campaign's waits more than double ([section 3](#3-what-recycling-changes-for-a-composition-search)).
+- **The twin agrees on the shares and shows a cost the arithmetic misses: a person between runs.**
+  - Its revert switch, run on round 6c's grid settings, puts revert at 8-13 % of the Al charges and 8-10 % of the Cu charges (solid), and 28-30 % and 11-13 % with the coarse cut.
+  - The switch books 0.1 h of the technician's time to clean revert before a run can take it. Between back-to-back runs
+    of a lot, that step waits for the one day-shift technician. In the vertical lab the median gap between a lot's
+    runs went from 0 to 14-17 h, and the Cu campaign, which atomizes only on Fridays and Saturdays, made 20-30 % fewer
+    runs, builds and new alloys, in both seeds.
+  - About half of the revert made (45-65 %) is never used: it waits in the pool of a composition that is never made
+    again, and goes out as scrap at the end.
+  - So the design keeps a person out of the lot: the heel stays in the crucible for the next run (the crucible lasts 6-12
+    runs anyway), and the splats, oversize and drips are cleaned after the lot, for the composition's later lots.
+    The six runs on the fixed patch, one of them with no person between runs, were still running at this commit.
+  - One seed's Al campaign with the coarse cut wandered into compositions whose melts the lab sets far too cold, and
+    half its runs failed. That is the search's path, not the switch
+    ([section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity)).
 - **No new floor station is needed.**
   - Revert goes in a jar per composition in the jar store, not in a bin at the atomizer. A bin would gather many
     compositions' metal in one place.
@@ -153,9 +162,9 @@ charge. That ends the composition search's control of its own data point.
 | Machining chips from the cups and plugs (56 % of the bar) | none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and O on the first lots | send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); reuse: the bar's own certificate (4N-5N Al, C10100 Cu), O no higher than the bar's + 100 ppm (ours) | once: they are the bar's metal; oxide per gram (Puga 2009: loose swarf melts badly; Palimaka 2020: pressed at 500 MPa, 88 % recovered); a puck at 1.6 g/cm3 fills the crucible 1.7 times faster than solid | alcohol MQL only (machining.md), so they need no de-oiling; kept dry, lidded, per metal; sharp: chip hook and gloves (safety/sharps-broken-glass.md); Al fines from chips are combustible: never blown with air | one bin per metal already (machining.md); a bar lot per bin fill | bin: metal, bar heat and lot, kg, dates |
 | On-size powder (the printer's cut) | the lot's powder QC as now (PSD, SEM, ICP-MS) | the lot's |  | NFPA 484/660 (grounded jars, no compressed air) | one jar per lot | lot: design, runs, mass, QC files |
 | Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet; O and N by inert-gas fusion (ASTM E1019/E1447; Test Metals $100 O+N), H for Al (MSE Supplies $158 a sample) | as a virgin charge of the design; O no more than the virgin lot's + 300 ppm (ours) | one remelt (ours): each remelt takes the volatile elements again (Mg, Zn: Smalcerz 2021; Mn: Zrodowski 2021); powder's oxide (more surface per gram than any solid revert) and the cap | none; it is sieved and dry; combustible powder: moved in a grounded, lidded jar; never compressed | one composition's own jar, never pooled by family | jar: design, parent lot and runs, cut, mass |
-| Skull and heel left in the crucible | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | every run of the composition (it is the composition); BN flakes and dross: inclusions that can block the nozzle | dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust); 0.1 h a run (twin/revert.py's clean_h); solid; cut edges | the composition's own revert jar | revert jar: design, the runs it came from, kinds, grams, O added |
-| Oversize and splats (> 250 um, flakes, bowl metal) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | as the heel; thin flakes carry the most oxide of the solid kinds | lifted off the plate and bowl, sieved off the powder at 250 um; solid | the composition's own revert jar | as the heel |
-| A failed run's metal (skull and blob) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | the redo takes up to half its charge from it; the cap | as the heel; solid | the composition's own revert jar | as the heel |
+| Skull and heel left in the crucible | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | every run of the composition (it is the composition); BN flakes and dross: inclusions that can block the nozzle | within a lot, none: it stays in the crucible for the next run (a crucible lasts 6-12 runs); after the lot, dross and BN off with a hand scraper or file in the sieve cell's downdraft enclosure (no powered grinder: it makes fine Al dust), 0.1 h a run (twin/revert.py's clean_h), never between runs (section 3.2); solid; cut edges | the composition's own revert jar | revert jar: design, the runs it came from, kinds, grams, O added |
+| Oversize and splats (> 250 um, flakes, bowl metal) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | as the heel; thin flakes carry the most oxide of the solid kinds | after the lot: lifted off the plate and bowl, sieved off the powder at 250 um; solid | the composition's own revert jar | as the heel |
+| A failed run's metal (skull and blob) | in-house ICP-MS of the lot (the twin books it on byu_icpms: 0.1 h); acceptance: every element within the tolerance a virgin lot of the design must meet | as a virgin charge of the design | the redo takes up to half its charge from it; the cap | the skull stays in the crucible for the redo; the blob, as the splats; solid | the composition's own revert jar | as the heel |
 | Unfused powder from screening builds | the lot's PSD and O at each return (the twin's reuse state); ICP-MS only if the lot changes | O (and H for Al) no more than the lot's first measurement + 0.07 wt % (ours, from Raza 2021's 30-month rise); vendors cap Al powder at 0.10-0.20 wt % O (no standard does); D90 under the cut's top | MSFC-SPEC-3717's start for Al: 10 builds, 30 days or 500 h, whichever first; 5-10 sieved cycles left Al powders and parts unchanged (Smolina 2022); oxygen and hydrogen (Raza 2021: O 0.052 -> 0.123 wt %, H 79 -> 128 ppm in 30 months; reuse.py: about 50 ppm O a build), oxidized spatter and satellites; the PSD barely moves | sieved at the cut's top (63 um Al) in the sieve cell, under a lid; tumbled into the lot's jar; NFPA 484/660: sieve bonded and grounded, containers bonded before a transfer | only into its own lot; the printer and its collector emptied between alloys | lot: reuse cycles, grams back, O and PSD after each |
 | Unfused powder from E8 plates | as above | as above | as above; as above | as above; as above | as above | as above |
 | DED overspray (Cu) | PSD and O at each return | none published for these Cu alloys; GRCop-42's O < 500 ppm (a vendor's) as a guide; O no more than the lot's first measurement + a margin | no reuse study for CuCrZr, Cu-Ni, bronze or NAB; GRCop-42 stopped flowing from its third build (NASA 2022); coarsening and agglomerates (Kiani 2024: d50 80 -> 100 um in 5 DED cycles), oxidized shells (Terrassa 2018, 316L, via reuse.py) | swept, sieved to 45-150 um; Cu powder: much less ignitable, kept apart from Al | only into its own lot | as the LPBF lots |
@@ -273,7 +282,9 @@ under sand (`notes/waste.md`, `notes/atom_vacuum.md`). Reuse adds:
   The sieve cell's downdraft enclosure is where this happens now.
 - **Cleaning revert by hand, never with a powered grinder.** A grinder on an aluminum skull makes exactly the fine
   dust the vacuums exist for. A scraper, a file and a natural-fiber brush in the downdraft enclosure take the dross and
-  BN off. The twin books 0.1 h of a person's time a run for it.
+  BN off. The twin books 0.1 h of a person's time a run for it. It happens after the lot, not between its runs: within a
+  lot the heel and a failed run's skull stay in the crucible for the next run
+  ([section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity)).
 - **Condensate stays waste.** The draft says printer condensate "has a documented history of spontaneous chemical
   reactions when disturbed and dispersed in non-inerted atmospheres". Maurer et al. (2024) did sieve and reuse AlSi10Mg
   condensate under argon, but it is not worth the risk for grams a build.
@@ -384,7 +395,96 @@ saving the campaign gets.
 
 ### 3.2 In the twin: the revert switch's sensitivity
 
-SENS
+The switch was run for two years of both labs on round 6c's grid settings (generous stock, round 6c's and the Dec 4
+switches on, the fast policy), seeds 0 and 1, with revert off, solid, and solid with the coarse cut: 12 runs of about
+25 minutes each on this runner. Then six more on the fixed patch (section 5): solid, coarse, and solid with no person
+between runs (`clean_h` 0), vertical lab, seeds 0 and 1. The summaries are in
+[`out/recycling/twin_sens/`](../out/recycling/twin_sens/) and the numbers in
+[`out/recycling/twin_sens.json`](../out/recycling/twin_sens.json) and
+[`twin_sens_fix.json`](../out/recycling/twin_sens_fix.json) (`recycling_twin.py sens`).
+
+**One run per cell, so an outcome difference (best new alloy, new alloys, builds) is within one trajectory's noise.**
+The revert share and the metal per composition are the switch's own bookkeeping and move little between seeds.
+
+<!-- sens -->
+**Al**
+
+| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vertical, 0 | off | 2,186 | 672 | 514 g |  |  |  | 0.0 h | 205 | 86 | 0.663 | 479 | 933 |
+| vertical, 0 | solid | 2,361 | 721 | 475 g | 8.3% | $2,056 | 29 kg | 15.2 h | 240 (9) | 158 | 0.642 | 548 | 1,033 |
+| vertical, 0 | + coarse cut | 2,304 | 809 | 321 g | 28.7% | $9,747 | 198 kg | 15.5 h | 1,147 (22) | 1,799 | 0.739 | 265 | 459 |
+| vertical, 1 | off | 2,431 | 773 | 497 g |  |  |  | 0.0 h | 235 | 173 | 0.737 | 621 | 1,083 |
+| vertical, 1 | solid | 2,793 | 938 | 408 g | 13.4% | $7,218 | 71 kg | 15.2 h | 599 (12) | 1,395 | 0.717 | 610 | 1,042 |
+| vertical, 1 | + coarse cut | 2,917 | 943 | 353 g | 27.9% | $11,393 | 220 kg | 15.8 h | 370 (37) | 277 | 0.709 | 718 | 1,250 |
+| conventional, 0 | off | 450 | 144 | 494 g |  |  |  | 16.8 h | 49 | 48 | 0.559 | 108 | 188 |
+| conventional, 0 | solid | 392 | 123 | 453 g | 10.0% | $425 | 9 kg | 18.8 h | 71 (4) | 79 | 0.527 | 80 | 144 |
+| conventional, 0 | + coarse cut | 412 | 123 | 371 g | 29.9% | $1,223 | 31 kg | 18.8 h | 77 (9) | 55 | 0.550 | 78 | 153 |
+| conventional, 1 | off | 459 | 148 | 490 g |  |  |  | 16.8 h | 34 | 33 | 0.660 | 114 | 194 |
+| conventional, 1 | solid | 422 | 136 | 447 g | 8.9% | $383 | 7 kg | 16.8 h | 55 (3) | 36 | 0.579 | 109 | 169 |
+| conventional, 1 | + coarse cut | 427 | 139 | 351 g | 27.7% | $1,262 | 32 kg | 16.8 h | 61 (5) | 91 | 0.574 | 97 | 169 |
+
+**Cu**
+
+| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vertical, 0 | off | 1,637 | 527 | 3.85 kg |  |  |  | 0.0 h | 178 | 0 | 0.729 | 280 | 899 |
+| vertical, 0 | solid | 1,310 | 411 | 3.65 kg | 7.6% | $12,662 | 140 kg | 13.8 h | 147 (2) | 0 | 0.739 | 239 | 701 |
+| vertical, 0 | + coarse cut | 1,161 | 373 | 3.43 kg | 11.1% | $16,550 | 184 kg | 14.3 h | 113 (7) | 0 | 0.740 | 186 | 623 |
+| vertical, 1 | off | 1,737 | 556 | 3.87 kg |  |  |  | 0.0 h | 206 | 0 | 0.722 | 325 | 929 |
+| vertical, 1 | solid | 1,303 | 410 | 3.63 kg | 7.9% | $12,839 | 144 kg | 15.1 h | 148 (5) | 0 | 0.732 | 235 | 680 |
+| vertical, 1 | + coarse cut | 1,212 | 398 | 3.33 kg | 11.8% | $18,774 | 234 kg | 16.5 h | 157 (7) | 0 | 0.706 | 206 | 618 |
+| conventional, 0 | off | 146 | 38 | 4.76 kg |  |  |  | 159.6 h | 20 | 0 | 0.428 | 7 | 27 |
+| conventional, 0 | solid | 137 | 42 | 3.74 kg | 7.5% | $1,291 | 15 kg | 159.6 h | 16 (1) | 0 | 0.684 | 6 | 18 |
+| conventional, 0 | + coarse cut | 139 | 40 | 3.75 kg | 13.0% | $2,224 | 20 kg | 159.6 h | 17 (1) | 0 | 0.684 | 8 | 25 |
+| conventional, 1 | off | 134 | 39 | 4.26 kg |  |  |  | 159.6 h | 22 | 0 | 0.693 | 5 | 16 |
+| conventional, 1 | solid | 135 | 37 | 4.07 kg | 10.1% | $1,809 | 14 kg | 159.6 h | 19 (0) | 0 | 0.682 | 4 | 18 |
+| conventional, 1 | + coarse cut | 132 | 40 | 3.54 kg | 13.4% | $2,333 | 21 kg | 159.6 h | 17 (0) | 0 | 0.682 | 5 | 17 |
+<!-- /sens -->
+
+"New metal a composition" is the metal bought for the campaign's charges over the compositions it atomized. "Left in
+pools at the end" is revert of compositions never made again, which goes out as scrap. "Failed runs" are the
+atomizer's, with the revert's own extra failures (its oxide films: 5 % at a full revert charge, ours) in parentheses.
+The next column counts runs on compositions whose open-database liquidus is at least 70 K under the truth's. The lab
+sets a melt by the open database's liquidus unless a Thermo-Calc node has run for that composition, and in these runs
+the failures follow these compositions: such a melt is set too cold, its primary formers don't all dissolve, and the
+truth's failure chance is about 0.6.
+
+What the runs show:
+
+- **The shares hold across labs and seeds.** Solid revert is 8-13 % of the Al charges and 8-10 % of the Cu charges;
+  with the coarse cut, 28-30 % and 11-13 %. That is close to the arithmetic of section 3.1 (Al 8-10 %, Cu 10-11 %;
+  with the coarse cut Al 23-30 %, Cu 13-15 %). It runs higher when a campaign fails many runs, because a failed run's
+  whole charge comes back: vertical seed 1's solid run, with 599 failed runs, reached 13.4 %.
+- **New metal per composition falls 8-38 % for Al and 4-21 % for Cu.** That figure also moves with how many runs each
+  composition gets, which differs between trajectories, so the share is the cleaner number. Over two years the
+  vertical lab saves $2,100-11,400 of Al and $12,700-18,800 of Cu; the conventional lab $400-1,300 and $1,300-2,300.
+- **About half of the revert made is never used: 45-65 % of it** (Al 29-220 kg, Cu 140-234 kg in the vertical lab) is
+  still in a pool at the end, because that composition was never made again. It goes out as scrap by family, as
+  before. This is the composition search's limit on in-loop reuse, seen directly.
+- **The cost is time: a person between runs.** With the switch off, a vertical lot's runs go back to back (median gap
+  0 h; 3-5 % of gaps over a day). With it on, the 0.1 h cleaning step waits a median 8-10 h for the one day-shift
+  technician, the median gap is 14-17 h and 28-38 % of gaps are over a day. Copper atomizes only on Fridays and
+  Saturdays, so a missed slot can cost a week. In all four vertical revert-on runs the Cu campaign made 20-30 % fewer
+  runs, 22-33 % fewer builds and 15-37 % fewer new alloys, and spent 19-28 % less. Its best new alloy moved by 0.016
+  at most, within noise. The Al campaign, two runs a lot on four days a week, made more runs instead (5-20 %).
+- **The conventional lab barely notices the time,** because its lots already wait about a day between runs (median
+  17 h for Al, a week for Cu, switch off). Its Al campaign still made 7-13 % fewer runs and 13-23 % fewer builds with
+  revert on, and its best new alloy came out lower in all four runs (by 0.01-0.09). Its revert-bearing lots' chemistry
+  check goes to BYU's ICP-MS, which the twin gives a 10-day turnaround (the vertical lab's in-house one: a day); that is
+  the likeliest cause, but I didn't isolate it.
+- **Two of the four vertical revert-on runs sent the Al search into compositions set far too cold.** Vertical seed 0
+  with the coarse cut, and seed 1 with solid revert, spent most of their second year on Mn-Cr-Zr compositions whose
+  open-database liquidus is about 180 K under the truth's (1,799 and 1,395 runs). Half their runs failed (1,147 of
+  2,304; 599 of 2,793). Every run starts there (60-70 % of the first 90 days' runs) and the off runs leave and stay
+  out (86 and 173 such runs). The revert doesn't make those melts colder: at the right temperature the mix's liquidus
+  is the design's, and set too cold the failure chance is already at the truth's ceiling (checked on the truth). PR
+  #427's own logs, switch off, show the fast policy doing the same in 1 of 16 seeds (`r6_vertical_parallel_fast_reorder`
+  seed 0: 1,510 such runs) and 0 of 16 (`_lean`); BOFN-3 does it in all 16. Two of four is suggestive, but not
+  evidence that the switch steers the search there; it needs PR #427's grid with more seeds.
+
+The six runs on the fixed patch (section 5), including solid revert with no person between a lot's runs, were still
+running at this commit.
 
 ### 3.3 Feed bought per composition, money and time
 
@@ -405,12 +505,13 @@ SENS
 | ... sold | $314-390 | $3,826-4,747 |
 <!-- /money -->
 
-- **Feed per composition.** In the twin's fast-policy runs an Al composition takes about 3.3 runs of 158 g, about 514 g
-  of new metal, and a Cu composition 3.1 runs of 1.24 kg, about 3.85 kg.
-  - Solid revert takes about 40 g off the Al figure and 200 g off the Cu.
-  - Adding the coarse cut takes about 190 g off the Al figure and 420 g off the Cu.
+- **Feed per composition.** In the twin's vertical fast-policy runs an Al composition takes about 3.1-3.3 runs of
+  158 g, 497-514 g of new metal, and a Cu composition 3.1 runs of 1.24 kg, about 3.85-3.87 kg.
+  - Solid revert takes 40-90 g off the Al figure and 200-250 g off the Cu.
+  - Adding the coarse cut takes 145-190 g off the Al figure and 420-545 g off the Cu.
 
-  The figures are from vertical seed 0; [section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity) has all the runs.
+  The figures are from vertical seeds 0 and 1; [section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity) has all the
+  runs. About half of the revert made is never used, so the lab collects two to three times the revert it uses.
 - **Money.** In-loop revert is worth $700-4,300 a year at one a day and $5,200-31,000 at ten, as base metal. That is a
   lower bound: some designs carry master alloys at $1,500/kg (Ce), $32,000/kg (Er) or $235,000/kg (Sc) in the twin's
   catalogue, and for those a gram of revert is worth far more.
@@ -418,7 +519,9 @@ SENS
     one. At one a day that is comparable to what the revert saves, so **check O and N on a sample of lots, not every
     one**.
 - **Time.** About 0.1 h of a person's time a run to clean revert, and 0.1 h of ICP-MS a lot. The coarse cut adds a
-  0.75 h sieving step before each run that takes it, and in the twin that step is what slows the Al campaign.
+  0.75 h sieving step before each run that takes it. The person's step is the one that matters: between back-to-back
+  runs it waits for the day shift ([section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity)), so it belongs after
+  the lot, not between its runs.
 
 ## 4. The floor
 
@@ -426,7 +529,7 @@ SENS
 | What | Where | Cost | Why |
 |---|---|---|---|
 | A revert jar per composition with an open lot (skull, splats, oversize, drips) | the jar store (trays N and O), beside the composition's powder lot; the arm moves it like any jar | none: the lab's own jars (a 250 mL jar holds a failed Cu charge, about 140 cm3) | a bin at the atomizer would gather many compositions' metal in one place; the jar store already tracks each jar |
-| Cleaning the revert: dross and BN off the skull, splats lifted | the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush) | about $100 of hand tools (ours) | no powered grinder: it would make fine Al dust |
+| Cleaning the revert after a lot: dross and BN off the skull, splats lifted | the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush); within a lot the heel and a failed run's skull stay in the crucible, so no one stands between runs | about $100 of hand tools (ours) | no powered grinder: it would make fine Al dust; a person between runs costs the lot a day-shift wait in the twin (notes/recycling.md section 3.2) |
 | Unfused LPBF powder back into its lot | the sieve cell, as now (63 um for Al), then the arm tumbles the lot's jar | none | the twin already reuses it; this only stops discarding the screening leftovers |
 | Scrap by family: each composition's last revert, specimens, failed parts, plates | a jar per family in the jar store until about a kilogram, then a lidded box per family at the dock | about $50 (ours) | sold by family through BYU Physical Facilities (notes/waste.md) |
 | Chips back to the supplier | the machining cell's two lidded chip bins (one per metal, already drawn) | none; the quote asks for take-back (machining.md item 5) | about 7 L of chips a day at ten a day: a bin fills in about three weeks |
@@ -465,19 +568,33 @@ to PR #427's head `8abda27` (`git apply`). It contains:
   - The plan buys a lot's metal less the revert it expects; a shortfall is bought on the spot.
   - A revert-bearing charge is the mix of the design and the pool's true composition, melted again by the truth, so the
     volatile elements go twice.
+  - What a cold melt leaves undissolved (the truth's `undissolved`: Zr, Mn, Cr in Al; Nb, Ti, Cr, Fe in Cu) stays in the
+    crucible. A failed run's skull and blob carry the charge's whole composition, and a good run's heel gains those
+    grams (`revert.comps`).
   - It adds oxygen in proportion to the revert share, and an extra failure chance from its own random stream.
   - It adds a person's cleaning time, a sieving step for the coarse cut, and an ICP-MS check on the lot.
 - **Hooks in `twin/round6b.py`** (`Campaign6b._do_powder`): the plan, the take, the redo, the QC step and a
   `revert_report()`.
 - **`twin/bench6.py`**: the run id gets a `rev-…` suffix, and the row gets a `revert` block.
-- **`twin/tests/test_revert.py`**, 6 tests: parsing, the run's mass balance, the pool's ledger, and the effects' own
-  random stream.
+- **`twin/tests/test_revert.py`**, 7 tests: parsing, the run's mass balance, the pool's ledger, the effects' own
+  random stream, and a cold melt's undissolved formers staying in the pool.
+
+**A fix after the grid started.** The first version of the patch (the one at `bbaa358`, which the 12-run grid in
+section 3.2 ran) took every kind of revert at the run's `composition`. When a melt is set too cold, the twin's truth
+leaves the undissolved primary formers out of that composition, as the powder doesn't carry them, so the pool came out
+leaner in Zr, Mn and Cr than the metal in the crucible really was. The fix (`comps`) keeps those grams in the skull and
+the heel. It changes nothing for a melt set hot enough, and for one set too cold it doesn't move the run's failure odds
+(the truth's failure curve is already at its ceiling, about 0.61, there). The six runs on the fixed patch show what it
+changes: the six runs were still running at this commit.
 
 **The switch off leaves a run unchanged.** A 45-day vertical, fast, seed-0 run gives the same event-log sha256
-(`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off. The same run with the switch on gives
-`a158d69a6d3e`. PYTEST
+(`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off, before the fix and after it. The same
+run with the coarse cut gives `a158d69a6d3e` before the fix and after it (no melt in those 45 days was set too cold).
+With the patch applied as the grid ran it, the twin's own tests pass: `test_revert`, `test_round6b`, `test_round6c`,
+`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the fixed patch, `test_revert`'s 7 pass; the fix touches
+only `twin/revert.py`, which the other four exercise with the switch off.
 
-Three things for PR #427 to consider beyond the patch:
+Four things for PR #427 to consider beyond the patch:
 
 1. **An experiment entry**, so the grid can carry it. For example, `revert` with `none`, `solid` and `coarse` on the
    main grid's settings, at 2 years and 4+ seeds, since one seed can't separate the outcome changes from noise.
@@ -486,6 +603,10 @@ Three things for PR #427 to consider beyond the patch:
    single cost recycling can touch.
 3. **The Cu charge is rod in the twin and cups in `machining.py`.** One of them should change. Rod pieces have no
    chips, but the cups are what hold the alloying additions.
+4. **No person between a lot's runs.** The switch's `clean_h` puts the technician between back-to-back runs, which
+   costs the lot a day-shift wait (section 3.2). A better model, and the lab's procedure, is that within a lot the heel
+   and a failed run's skull are remelted where they are, in the crucible, and the rest is cleaned after the lot for the
+   composition's later lots. `clean_h` 0 is the bound on that.
 
 ## Where the literature is thin, and which numbers are ours
 

@@ -821,7 +821,7 @@ def sens_md() -> str:
         L += [f"**{fam}**", "",
               "| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in "
               "pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions "
-              "set 70 K+ too cold | Best new | New alloys | Builds |",
+              "whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in rows:
             c = r["campaigns"][camp]

@@ -1,0 +1,282 @@
+{
+ "run_id": "r6c_vertical_parallel_fast_generous_s0_rev-solid_d730",
+ "cfg": {
+  "lab": "vertical",
+  "plan": "parallel",
+  "policy": "fast",
+  "stock": "generous",
+  "seed": 0,
+  "days": 730,
+  "opts": {
+   "lab": "vertical",
+   "decisions": "nominal",
+   "atom": "derived",
+   "used": true,
+   "hpc": {
+    "scale": 64
+   },
+   "dec4": true,
+   "r6c": true,
+   "revert": "solid"
+  }
+ },
+ "events_sha256": "50cd8617e69afc850fa3760e1b6e8be3153db26b99b5bb8accc0863f11b028da",
+ "cpu_s": 1667.0,
+ "wall_s": 1705.6,
+ "campaigns": {
+  "flaime_al": {
+   "spent": 1112292.43,
+   "best_new": 0.6416230364340065,
+   "n_new_alloys": 548,
+   "n_lots": 1138,
+   "n_builds": 1033,
+   "n_designs": 2990945,
+   "spend_by": {
+    "order": 741152.81,
+    "print": 211317.15,
+    "test": 140962.66,
+    "powder": 18859.8
+   },
+   "per_alloy": {
+    "n_new_alloys": 548,
+    "direct_usd": 2029.73,
+    "with_fixed_usd": 8190.97,
+    "direct_total_usd": 1112292.42,
+    "fixed_share_usd": 3376361.03,
+    "stock_left_usd": 288981.57
+   },
+   "n_alloys_made": 713
+  },
+  "onr_cu": {
+   "spent": 1778455.05,
+   "best_new": 0.7392881560419626,
+   "n_new_alloys": 239,
+   "n_lots": 406,
+   "n_builds": 701,
+   "n_designs": 2815131,
+   "spend_by": {
+    "order": 1567889.89,
+    "blown_large": 67724.73,
+    "blown_small": 59660.2,
+    "immersion": 38842.96,
+    "tensile": 30840.0,
+    "powder": 7099.94,
+    "corrosion": 5787.72,
+    "NSL": 609.61,
+    "sim_open": 0.0
+   },
+   "per_alloy": {
+    "n_new_alloys": 239,
+    "direct_usd": 7441.15,
+    "with_fixed_usd": 14504.66,
+    "direct_total_usd": 1778433.83,
+    "fixed_share_usd": 1688180.51,
+    "stock_left_usd": 373675.18
+   },
+   "n_alloys_made": 404
+  }
+ },
+ "revert": {
+  "flaime_al": {
+   "params": {
+    "kinds": [
+     "heel",
+     "oversize",
+     "splat",
+     "drip"
+    ],
+    "recover": {
+     "heel": 0.85,
+     "oversize": 0.95,
+     "splat": 0.9,
+     "drip": 0.95,
+     "coarse": 0.97,
+     "pan": 0.9
+    },
+    "cap": 0.5,
+    "within_lot": true,
+    "o_ppm": {
+     "flaime_al": {
+      "solid": 300.0,
+      "powder": 150.0
+     },
+     "onr_cu": {
+      "solid": 100.0,
+      "powder": 60.0
+     }
+    },
+    "p_fail": 0.05,
+    "icp": true,
+    "clean_h": 0.1,
+    "sieve_h": 0.75
+   },
+   "runs": 2361,
+   "charge_g": 373321.3,
+   "revert_g": 31062.6,
+   "new_g": 342258.7,
+   "share": 0.0832,
+   "short_g": 7991.8,
+   "made_g": {
+    "heel": 8602.4,
+    "oversize": 7017.4,
+    "splat": 7756.1,
+    "drip": 36201.6
+   },
+   "not_taken_g": {
+    "coarse": 226547.7,
+    "pan": 276.5
+   },
+   "stranded_g": 28515.7,
+   "designs_with_pool": 721,
+   "designs_used": 687,
+   "lots_checked": 1114,
+   "failed_by_revert": 9,
+   "runs_with_revert": 1633,
+   "usd": {
+    "planned": 1918.23,
+    "redo": 688.91,
+    "short": 550.77
+   },
+   "usd_saved": 2056.37
+  },
+  "onr_cu": {
+   "params": {
+    "kinds": [
+     "heel",
+     "oversize",
+     "splat",
+     "drip"
+    ],
+    "recover": {
+     "heel": 0.85,
+     "oversize": 0.95,
+     "splat": 0.9,
+     "drip": 0.95,
+     "coarse": 0.97,
+     "pan": 0.9
+    },
+    "cap": 0.5,
+    "within_lot": true,
+    "o_ppm": {
+     "flaime_al": {
+      "solid": 300.0,
+      "powder": 150.0
+     },
+     "onr_cu": {
+      "solid": 100.0,
+      "powder": 60.0
+     }
+    },
+    "p_fail": 0.05,
+    "icp": true,
+    "clean_h": 0.1,
+    "sieve_h": 0.75
+   },
+   "runs": 1310,
+   "charge_g": 1624072.5,
+   "revert_g": 122920.0,
+   "new_g": 1501152.5,
+   "share": 0.0757,
+   "short_g": 44500.8,
+   "made_g": {
+    "heel": 16178.1,
+    "oversize": 35051.1,
+    "splat": 38740.7,
+    "drip": 173131.1
+   },
+   "not_taken_g": {
+    "coarse": 145496.6,
+    "pan": 173412.1
+   },
+   "stranded_g": 140180.2,
+   "designs_with_pool": 411,
+   "designs_used": 389,
+   "lots_checked": 419,
+   "failed_by_revert": 2,
+   "runs_with_revert": 864,
+   "usd": {
+    "planned": 12051.18,
+    "redo": 4717.13,
+    "short": 4106.26
+   },
+   "usd_saved": 12662.04
+  }
+ },
+ "readouts": {
+  "days": [
+   730
+  ],
+  "at": {
+   "730": {
+    "lab": {
+     "capital_new": 3185900.0,
+     "capital_used": 252637.23,
+     "facility": 1147693.87,
+     "labour": 478310.44
+    },
+    "campaigns": {
+     "flaime_al": {
+      "best_new": 0.6416,
+      "n_new_alloys": 548,
+      "spend": {
+       "stock": 741152.81,
+       "consumables": 343302.07,
+       "partners_services": 27837.54,
+       "stages": 69762.74
+      },
+      "metal_wait_days": 0,
+      "other_wait_days": 3572.65
+     },
+     "onr_cu": {
+      "best_new": 0.7393,
+      "n_new_alloys": 239,
+      "spend": {
+       "stock": 1567889.89,
+       "consumables": 201503.79,
+       "partners_services": 9040.15,
+       "stages": 8238.58
+      },
+      "metal_wait_days": 0,
+      "other_wait_days": 973.96
+     }
+    }
+   }
+  },
+  "within": {
+   "flaime_al": {
+    "0.05": null,
+    "0.02": null,
+    "0.01": null,
+    "oracle_best": 0.8554
+   },
+   "onr_cu": {
+    "0.05": 564.981,
+    "0.02": null,
+    "0.01": null,
+    "oracle_best": 0.7572
+   }
+  }
+ },
+ "spend_totals": {
+  "campaigns": {
+   "flaime_al": {
+    "stock": 741152.81,
+    "consumables": 343302.07,
+    "partners_services": 27837.54,
+    "stages": 69762.74
+   },
+   "onr_cu": {
+    "stock": 1567889.89,
+    "consumables": 201503.79,
+    "partners_services": 9040.15,
+    "stages": 8238.58
+   }
+  },
+  "lab": {
+   "capital_new": 3185900.0,
+   "capital_used": 252637.23,
+   "facility": 1147693.87,
+   "labour": 478310.44
+  }
+ }
+}
