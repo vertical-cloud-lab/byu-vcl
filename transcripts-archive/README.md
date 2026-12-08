@@ -14,6 +14,11 @@ title, creator and sources (owners, meaning all their public repos, and/or `owne
 
 The title is how a run finds its record's earlier versions, so don't change it once published.
 
+Each archive publishes in production with its own account's token, named by the job's
+`production_token_secret` input: `ZENODO_API_TOKEN` (the BYU VCL Gmail account) for `vcl`, and
+`ZENODO_AURORA_API_TOKEN` (aurora.cloud.infra@gmail.com) for `aurora`. Nothing falls back to another
+account's token. Sandbox runs all use `ZENODO_SANDBOX_API_TOKEN`.
+
 **No PAT.** A public repo's artifacts can be downloaded with any run's own `GITHUB_TOKEN`, even
 across accounts (tested 2026-12-05), so this needs no PAT or app key. Since 2026-12-06, public
 repos upload the transcript encrypted with [age](https://age-encryption.org), because GitHub masks

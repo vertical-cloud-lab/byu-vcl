@@ -68,6 +68,9 @@ jobs:
       whose_html: '<a href="https://mse.utah.edu/aurora-autonomous-utah-resource-for-open-research-automation/">AURORA</a> (Autonomous Utah Resource for Open Research Automation), the NSF Programmable Cloud Laboratory node at the University of Utah'
       sources: "borysgroup/aurora-cloud-infra borysgroup/streamingLambda"
       communities: "aurora-pcl"
+      # Published from the AURORA Zenodo account (aurora.cloud.infra@gmail.com, created 2026-12-07),
+      # not the lab's, so the record belongs to AURORA.
+      production_token_secret: ZENODO_AURORA_API_TOKEN
       funding_html: 'AURORA is funded by the U.S. National Science Foundation, award <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607535">2607535</a>.'
       dry_run: ${{ inputs.dry_run || false }}
       limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
