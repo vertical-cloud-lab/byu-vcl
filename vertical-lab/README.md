@@ -3141,12 +3141,15 @@ or kept), with what that route needs (check, acceptance, cycles, cleaning and sa
   a screening lot sees a few. No standard sets an oxygen or hydrogen limit for aluminum powder, and there is no reuse
   study for the lab's copper alloys.
 - **The twin's revert switch is a proposal for PR #427** ([`out/recycling/twin_revert_427.patch`](out/recycling/twin_revert_427.patch)):
-  off by default, with the same event log as PR #427's tree when off. Its two-year runs (12 on round 6c's grid
-  settings, [section 3.2](notes/recycling.md#32-in-the-twin-the-revert-switchs-sensitivity)) put revert at 8-13 % of the
-  Al charges and 8-10 % of the Cu charges. About half the revert made is never used, because its composition is never
-  made again. And a person cleaning revert between a lot's runs makes the vertical lab's lots wait for the day shift:
-  the Cu campaign made 20-30 % fewer runs. So within a lot the heel stays in the crucible, and cleaning waits for the
-  lot's end.
+  off by default, with the same event log as PR #427's tree when off. Its two-year runs on round 6c's grid settings
+  ([section 3.2](notes/recycling.md#32-in-the-twin-the-revert-switchs-sensitivity)) put solid revert at 8-11 % of the
+  Al charges and 7-8 % of the Cu charges in the vertical lab. With the coarse cut it is 27-30 % and 11-15 % in either lab.
+  - About half the revert made is never used, because its composition is never made again.
+  - A person cleaning revert between a lot's runs makes the vertical lab's lots wait for the day shift, and the Cu
+    campaign made 25-32 % fewer runs. With no person between runs the waits go away. So within a lot the heel stays in
+    the crucible, and cleaning waits for the lot's end.
+  - Each cell is one run, so differences in outcome (best alloy, new alloys) are within noise until PR #427's grid runs
+    the switch with more seeds.
 - **Recycling as a sustainability measure, in two numbers a campaign**
   ([section 6](notes/recycling.md#6-a-sustainability-measure-kept-small)). **A** is the new metal bought per
   composition tested. **B** is the share of that metal that ends in a tested part; its inverse is a buy-to-test ratio.
@@ -3158,6 +3161,10 @@ or kept), with what that route needs (check, acceptance, cycles, cleaning and sa
     parts run 12:1-25:1 buy-to-fly. The lab makes samples, not parts.
   - The loop takes 9 % off A. Chips pressed back in would halve the bar figure, more than every other recycling step
     together.
+  - In the twin, a Cu composition takes ten times the metal and puts three times the share in parts (a DED deposit is
+    about 0.6 kg). A campaign's A moves more with its failures, and with how many of its compositions reach a test,
+    than with its recycling: the conventional lab buys 26-33 kg of new metal per Cu composition tested, four to five
+    times the vertical lab's.
 
 ## The trays' UPSs: real units, sized tray by tray (`ups.py`)
 

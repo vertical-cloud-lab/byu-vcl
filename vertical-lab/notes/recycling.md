@@ -17,7 +17,10 @@ Files:
   machining chips are booked ([`notes/waste.md`](waste.md)).
 - [`recycling_twin.py`](../recycling_twin.py): the twin's side, run against PR #427's branch.
   - `lots` reads PR #427's 192 committed event logs into [`out/recycling/twin_lots.json`](../out/recycling/twin_lots.json).
-  - `sens` summarizes the revert switch's runs into [`out/recycling/twin_sens.json`](../out/recycling/twin_sens.json).
+  - `sens` summarizes the revert switch's runs: the final patch's into
+    [`out/recycling/twin_sens_fix.json`](../out/recycling/twin_sens_fix.json), the first grid's into
+    [`twin_sens.json`](../out/recycling/twin_sens.json). [`out/recycling/twin_driver.py`](../out/recycling/twin_driver.py)
+    runs one of them on PR #427's tree with the patch applied.
 - [`out/recycling/twin_revert_427.patch`](../out/recycling/twin_revert_427.patch): the twin's revert switch. It is a
   **proposal for PR #427**, not applied there; [section 5](#5-the-twin-a-proposal-for-pr-427) covers it.
 
@@ -43,19 +46,35 @@ Files:
   and $5,200-31,000 of metal. The chips, reused as base metal or credited by the supplier, are worth $9,500-37,000 a
   year at one a day and $114,000-449,000 at ten.
 - **The twin agrees on the shares and shows a cost the arithmetic misses: a person between runs.**
-  - Its revert switch, run on round 6c's grid settings, puts revert at 8-13 % of the Al charges and 8-10 % of the Cu charges (solid), and 28-30 % and 11-13 % with the coarse cut.
-  - The switch books 0.1 h of the technician's time to clean revert before a run can take it. Between back-to-back runs
-    of a lot, that step waits for the one day-shift technician. In the vertical lab the median gap between a lot's
-    runs went from 0 to 14-17 h, and the Cu campaign, which atomizes only on Fridays and Saturdays, made 20-30 % fewer
-    runs, builds and new alloys, in both seeds.
-  - About half of the revert made (45-65 %) is never used: it waits in the pool of a composition that is never made
+  - Its revert switch, run on round 6c's grid settings, puts solid revert at 8-11 % of the Al charges and 7-8 % of the
+    Cu charges in the vertical lab, and 28-29 % and 11-12 % with the coarse cut. The conventional lab's coarse cut
+    gives 27-30 % and 13-15 %.
+  - The switch books 0.1 h of a person's time to clean revert before a run can take it. Between back-to-back runs of
+    a lot, that step waits for the day shift (the twin's students and staff, three people six days a week, while the
+    atomizer runs around the clock). In the vertical lab the median gap between a lot's runs went from 0 to 15-18 h.
+    The Cu campaign, which atomizes only on Fridays and Saturdays, made 25-32 % fewer runs and 21-35 % fewer new
+    alloys in all four such runs.
+  - With no person between runs the gaps closed again. In seed 1 the Cu campaign then made 3 % fewer runs than with
+    the switch off. In seed 0 it made 17 % fewer, most likely because the Al search's failed runs took day-shift and
+    shop time the two campaigns share.
+  - About half of the revert made (45-64 %) is never used: it waits in the pool of a composition that is never made
     again, and goes out as scrap at the end.
-  - So the design keeps a person out of the lot: the heel stays in the crucible for the next run (the crucible lasts 6-12
-    runs anyway), and the splats, oversize and drips are cleaned after the lot, for the composition's later lots.
-    The six runs on the fixed patch, one of them with no person between runs, were still running at this commit.
-  - One seed's Al campaign with the coarse cut wandered into compositions whose melts the lab sets far too cold, and
-    half its runs failed. That is the search's path, not the switch
-    ([section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity)).
+  - So the design keeps a person out of the lot: the heel stays in the crucible for the next run (the crucible lasts
+    6-12 runs anyway), and the splats, oversize and drips are cleaned after the lot, for the composition's later lots.
+  - In 4 of the 10 vertical revert-on runs (both grids) the Al search spent much of its second year on compositions
+    whose melts the lab sets far too cold, and half those runs failed. That happened in 1 of 34 switch-off runs. It is
+    suggestive, not settled ([section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity)).
+- **Recycling as a sustainability measure, in two numbers a campaign** ([section 6](#6-a-sustainability-measure-kept-small)):
+  **A**, the new metal bought per composition tested, and **B**, the share of it that ends in a tested part (its
+  inverse is a buy-to-test ratio). Both come from records the lab already keeps, and the twin reports both.
+  - In `waste.py`'s years A is about 0.6 kg of charge metal (1.3-1.5 kg of bar). One charge of Ames Lab's smallest gas
+    atomizer is 2-2.5 kg of aluminum, so that is 2-20 times less, thanks to the small atomizer, not to recycling.
+  - B is about 3 %, a buy-to-test ratio of 31-34:1. Conventionally made aircraft parts run 12:1-25:1 buy-to-fly. The lab
+    makes samples, not parts, and B is soft: on `waste.py`'s own specimen masses it halves.
+  - The loop as designed takes 9 % off A. Chips pressed back in would halve the bar figure.
+  - In the twin, a campaign's A moves more with its failures, and with how many of its compositions reach a test, than
+    with its recycling. The conventional lab buys 26-33 kg of new metal per Cu composition tested, four to five times
+    the vertical lab's 6.6-7.2 kg.
 - **No new floor station is needed.**
   - Revert goes in a jar per composition in the jar store, not in a bin at the atomizer. A bin would gather many
     compositions' metal in one place.
@@ -296,6 +315,12 @@ under sand (`notes/waste.md`, `notes/atom_vacuum.md`). Reuse adds:
   condensate under argon, but it is not worth the risk for grams a build.
 - **Chips are sharp, and Al chip fines are combustible.** Handle them with a chip hook and gloves
   (`safety/sharps-broken-glass.md`) and never blow them clean.
+- **Degreasing chips and removing supports.** The cups are turned with alcohol minimum-quantity lubrication
+  (`machining.md`), so the chips carry no oil to wash off before they go back. They do have to stay dry, since
+  moisture is where an aluminum melt's hydrogen comes from (section 2.2). The wire EDM frees each bar at its foot and at
+  the roots of its thin support walls ([`alloy_workflow.md`](alloy_workflow.md)), and the walls come off by hand before
+  the bars are rinsed. The walls and the plate's stubs carry the cut's recast layer, with Cu and Zn from the brass
+  wire, so they go to the recycler by family, not back into the composition.
 
 ### 2.4 Keeping families and compositions apart, and what a mix-up costs
 
@@ -403,18 +428,60 @@ saving the campaign gets.
 
 ### 3.2 In the twin: the revert switch's sensitivity
 
-The switch was run for two years of both labs on round 6c's grid settings (generous stock, round 6c's and the Dec 4
-switches on, the fast policy), seeds 0 and 1, with revert off, solid, and solid with the coarse cut: 12 runs of about
-25 minutes each on this runner. Then six more on the fixed patch (section 5): solid, coarse, and solid with no person
-between runs (`clean_h` 0), vertical lab, seeds 0 and 1. The summaries are in
-[`out/recycling/twin_sens/`](../out/recycling/twin_sens/) and the numbers in
-[`out/recycling/twin_sens.json`](../out/recycling/twin_sens.json) and
-[`twin_sens_fix.json`](../out/recycling/twin_sens_fix.json) (`recycling_twin.py sens`).
+The switch was run for two years on round 6c's grid settings (generous stock, round 6c's and the Dec 4 switches on,
+the fast policy), seeds 0 and 1, on the final patch (section 5), 12 runs of about 20 minutes each on this runner:
+
+- the vertical lab with revert off, solid, solid with the coarse cut, and solid with no person between a lot's runs
+  (`clean_h` 0);
+- the conventional lab with revert off and with the coarse cut.
+
+The summaries are in [`out/recycling/twin_sens_fix/`](../out/recycling/twin_sens_fix/) and the numbers in
+[`twin_sens_fix.json`](../out/recycling/twin_sens_fix.json) (`recycling_twin.py sens`). The first grid's 12 runs, on
+the patch before the fix (off, solid and coarse in both labs), are folded away under the tables, with their summaries
+in [`out/recycling/twin_sens/`](../out/recycling/twin_sens/).
 
 **One run per cell, so an outcome difference (best new alloy, new alloys, builds) is within one trajectory's noise.**
 The revert share and the metal per composition are the switch's own bookkeeping and move little between seeds.
 
 <!-- sens -->
+**Al**
+
+| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vertical, 0 | off | 2,186 | 672 | 514 g |  |  |  | 0.0 h | 205 | 86 | 0.663 | 479 | 933 |
+| vertical, 0 | solid | 2,293 | 708 | 470 g | 8.1% | $1,859 | 30 kg | 15.1 h | 243 (8) | 169 | 0.654 | 503 | 1,003 |
+| vertical, 0 | + coarse cut | 2,421 | 810 | 334 g | 29.3% | $10,669 | 203 kg | 15.2 h | 1,092 (24) | 1,676 | 0.698 | 294 | 550 |
+| vertical, 0 | solid, no person between runs | 2,360 | 763 | 436 g | 10.9% | $2,917 | 57 kg | 0.0 h | 485 (16) | 656 | 0.659 | 483 | 897 |
+| vertical, 1 | off | 2,431 | 773 | 497 g |  |  |  | 0.0 h | 235 | 173 | 0.737 | 621 | 1,083 |
+| vertical, 1 | solid | 3,072 | 958 | 465 g | 8.3% | $3,931 | 36 kg | 15.1 h | 282 (17) | 156 | 0.627 | 657 | 1,229 |
+| vertical, 1 | + coarse cut | 2,991 | 929 | 364 g | 28.5% | $10,430 | 220 kg | 15.4 h | 298 (36) | 159 | 0.650 | 714 | 1,261 |
+| vertical, 1 | solid, no person between runs | 2,361 | 762 | 450 g | 8.1% | $2,863 | 25 kg | 0.0 h | 214 (9) | 124 | 0.694 | 614 | 1,067 |
+| conventional, 0 | off | 450 | 144 | 494 g |  |  |  | 16.8 h | 49 | 48 | 0.559 | 108 | 188 |
+| conventional, 0 | + coarse cut | 412 | 123 | 371 g | 29.9% | $1,223 | 31 kg | 18.8 h | 77 (9) | 55 | 0.550 | 78 | 153 |
+| conventional, 1 | off | 459 | 148 | 490 g |  |  |  | 16.8 h | 34 | 33 | 0.660 | 114 | 194 |
+| conventional, 1 | + coarse cut | 415 | 136 | 350 g | 27.5% | $1,104 | 31 kg | 16.8 h | 48 (2) | 43 | 0.620 | 107 | 172 |
+
+**Cu**
+
+| Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vertical, 0 | off | 1,637 | 527 | 3.85 kg |  |  |  | 0.0 h | 178 | 0 | 0.729 | 280 | 899 |
+| vertical, 0 | solid | 1,235 | 382 | 3.67 kg | 8.3% | $13,454 | 143 kg | 14.6 h | 155 (3) | 0 | 0.743 | 220 | 656 |
+| vertical, 0 | + coarse cut | 1,106 | 353 | 3.45 kg | 11.1% | $15,506 | 176 kg | 17.8 h | 110 (6) | 0 | 0.744 | 207 | 583 |
+| vertical, 0 | solid, no person between runs | 1,357 | 431 | 3.63 kg | 6.9% | $11,633 | 139 kg | 0.0 h | 135 (2) | 0 | 0.736 | 226 | 740 |
+| vertical, 1 | off | 1,737 | 556 | 3.87 kg |  |  |  | 0.0 h | 206 | 0 | 0.722 | 325 | 929 |
+| vertical, 1 | solid | 1,259 | 394 | 3.64 kg | 8.0% | $12,422 | 144 kg | 15.8 h | 152 (4) | 0 | 0.720 | 229 | 653 |
+| vertical, 1 | + coarse cut | 1,179 | 366 | 3.50 kg | 12.4% | $18,602 | 205 kg | 16.6 h | 160 (7) | 0 | 0.721 | 211 | 624 |
+| vertical, 1 | solid, no person between runs | 1,691 | 543 | 3.58 kg | 7.4% | $15,865 | 200 kg | 0.0 h | 197 (4) | 0 | 0.732 | 308 | 915 |
+| conventional, 0 | off | 146 | 38 | 4.76 kg |  |  |  | 159.6 h | 20 | 0 | 0.428 | 7 | 27 |
+| conventional, 0 | + coarse cut | 139 | 40 | 3.75 kg | 13.0% | $2,224 | 20 kg | 159.6 h | 17 (1) | 0 | 0.684 | 8 | 25 |
+| conventional, 1 | off | 134 | 39 | 4.26 kg |  |  |  | 159.6 h | 22 | 0 | 0.693 | 5 | 16 |
+| conventional, 1 | + coarse cut | 131 | 37 | 3.72 kg | 15.3% | $2,563 | 19 kg | 159.6 h | 15 (0) | 0 | 0.682 | 5 | 18 |
+<!-- /sens -->
+
+<details><summary>The first grid's 12 runs, on the patch before the fix (twin_sens.json)</summary>
+
+<!-- sens_first -->
 **Al**
 
 | Lab, seed | Revert | Runs | Compositions | New metal a composition | Revert share | Saved | Left in pools at the end | Gap between a lot's runs, median | Failed runs (by revert) | Runs on compositions whose open-database liquidus is 70 K+ low | Best new | New alloys | Builds |
@@ -448,7 +515,9 @@ The revert share and the metal per composition are the switch's own bookkeeping 
 | conventional, 1 | off | 134 | 39 | 4.26 kg |  |  |  | 159.6 h | 22 | 0 | 0.693 | 5 | 16 |
 | conventional, 1 | solid | 135 | 37 | 4.07 kg | 10.1% | $1,809 | 14 kg | 159.6 h | 19 (0) | 0 | 0.682 | 4 | 18 |
 | conventional, 1 | + coarse cut | 132 | 40 | 3.54 kg | 13.4% | $2,333 | 21 kg | 159.6 h | 17 (0) | 0 | 0.682 | 5 | 17 |
-<!-- /sens -->
+<!-- /sens_first -->
+
+</details>
 
 "New metal a composition" is the metal bought for the campaign's charges over the compositions it atomized. "Left in
 pools at the end" is revert of compositions never made again, which goes out as scrap. "Failed runs" are the
@@ -460,39 +529,62 @@ truth's failure chance is about 0.6.
 
 What the runs show:
 
-- **The shares hold across labs and seeds.** Solid revert is 8-13 % of the Al charges and 8-10 % of the Cu charges;
-  with the coarse cut, 28-30 % and 11-13 %. That is close to the arithmetic of section 3.1 (Al 8-10 %, Cu 10-11 %;
-  with the coarse cut Al 23-30 %, Cu 13-15 %). It runs higher when a campaign fails many runs, because a failed run's
-  whole charge comes back: vertical seed 1's solid run, with 599 failed runs, reached 13.4 %.
-- **New metal per composition falls 8-38 % for Al and 4-21 % for Cu.** That figure also moves with how many runs each
-  composition gets, which differs between trajectories, so the share is the cleaner number. Over two years the
-  vertical lab saves $2,100-11,400 of Al and $12,700-18,800 of Cu; the conventional lab $400-1,300 and $1,300-2,300.
-- **About half of the revert made is never used: 45-65 % of it** (Al 29-220 kg, Cu 140-234 kg in the vertical lab) is
+- **The switch off repeats the first grid exactly.** Both vertical seeds give the same two-year event log on the final
+  patch as on the first (`ab5c8d622ba6` and `8ec85c07887c`), and so do both conventional seeds (`cd74a10af4bf` and
+  `6e5e11362ffb`).
+- **The shares hold.** In the vertical lab, solid revert is 8.1-10.9 % of the Al charges and 6.9-8.3 % of the Cu
+  charges; with the coarse cut it is 28.5-29.3 % and 11.1-12.4 %. In the conventional lab the coarse cut gives
+  27.5-29.9 % and 13.0-15.3 % (solid alone, in the first grid: 8.9-10.0 % and 7.5-10.1 %). That is close to the
+  arithmetic of section 3.1 (Al 8-10 %, Cu 10-11 %; with the coarse cut Al 23-30 %, Cu 13-15 %). The first grid's
+  highest, 13.4 % of the Al charges, was its seed 1 solid run, whose many failed runs each gave back a whole charge. On
+  the final patch that run stayed out of the too-cold melts and came to 8.3 %.
+- **New metal per composition atomized falls 6-15 % for Al and 5-8 % for Cu with solid revert,** and 27-35 % and 10 %
+  with the coarse cut. Over two years the vertical lab saves $1,900-10,700 of Al and $11,600-18,600 of Cu, and the
+  conventional lab $1,100-1,200 and $2,200-2,600 with the coarse cut.
+- **About half of the revert made is never used: 45-64 % of it in the vertical lab** (Al 25-220 kg, Cu 139-205 kg)
+  and 43-63 % in the conventional lab is
   still in a pool at the end, because that composition was never made again. It goes out as scrap by family, as
   before. This is the composition search's limit on in-loop reuse, seen directly.
-- **The cost is time: a person between runs.** With the switch off, a vertical lot's runs go back to back (median gap
-  0 h; 3-5 % of gaps over a day). With it on, the 0.1 h cleaning step waits a median 8-10 h for the one day-shift
-  technician, the median gap is 14-17 h and 28-38 % of gaps are over a day. Copper atomizes only on Fridays and
-  Saturdays, so a missed slot can cost a week. In all four vertical revert-on runs the Cu campaign made 20-30 % fewer
-  runs, 22-33 % fewer builds and 15-37 % fewer new alloys, and spent 19-28 % less. Its best new alloy moved by 0.016
-  at most, within noise. The Al campaign, two runs a lot on four days a week, made more runs instead (5-20 %).
-- **The conventional lab barely notices the time,** because its lots already wait about a day between runs (median
-  17 h for Al, a week for Cu, switch off). Its Al campaign still made 7-13 % fewer runs and 13-23 % fewer builds with
-  revert on, and its best new alloy came out lower in all four runs (by 0.01-0.09). Its revert-bearing lots' chemistry
-  check goes to BYU's ICP-MS, which the twin gives a 10-day turnaround (the vertical lab's in-house one: a day); that is
-  the likeliest cause, but I didn't isolate it.
-- **Two of the four vertical revert-on runs sent the Al search into compositions set far too cold.** Vertical seed 0
-  with the coarse cut, and seed 1 with solid revert, spent most of their second year on Mn-Cr-Zr compositions whose
-  open-database liquidus is about 180 K under the truth's (1,799 and 1,395 runs). Half their runs failed (1,147 of
-  2,304; 599 of 2,793). Every run starts there (60-70 % of the first 90 days' runs) and the off runs leave and stay
-  out (86 and 173 such runs). The revert doesn't make those melts colder: at the right temperature the mix's liquidus
-  is the design's, and set too cold the failure chance is already at the truth's ceiling (checked on the truth). PR
-  #427's own logs, switch off, show the fast policy doing the same in 1 of 16 seeds (`r6_vertical_parallel_fast_reorder`
-  seed 0: 1,510 such runs) and 0 of 16 (`_lean`); BOFN-3 does it in all 16. Two of four is suggestive, but not
-  evidence that the switch steers the search there; it needs PR #427's grid with more seeds.
-
-The six runs on the fixed patch (section 5), including solid revert with no person between a lot's runs, were still
-running at this commit.
+- **The cost is time: a person between runs.**
+  - With a person cleaning revert between a lot's runs (solid, and the coarse cut), the median gap between a lot's runs
+    is 15-18 h, against 0 h with the switch off, and 26-38 % of gaps are over a day (3-4 % off).
+  - Copper atomizes only on Fridays and Saturdays. In all four of those runs the Cu campaign made 25-32 % fewer runs,
+    27-35 % fewer builds and 21-35 % fewer new alloys, and spent 22-32 % less. Its best new alloy moved by 0.015 at
+    most, within noise.
+  - **With no person between runs (`clean_h` 0) the gaps are the switch-off runs' again** (median 0 h, 4-5 % over a
+    day). Seed 1's Cu campaign made 3 % fewer runs than with the switch off.
+  - Seed 0's made 17 % fewer, for another reason. Its Al search went into the too-cold melts (next bullet), and every
+    failed run's redo needs a new cup. The Al campaign's charge work grew from 3,765 to 6,353 hours of the day-shift
+    staff and the shop, which it shares with the Cu campaign, and the Cu campaign's fell from 2,689 to 1,873 hours.
+    That is the likely cause; one run can't prove it.
+  - So the design keeps the person out of the lot. And the day-shift staff and the shop the campaigns share are what
+    the Cu campaign is likely to run short of whenever the Al campaign's failures rise.
+  - The Al campaign, two runs a lot on four days a week, made 5-26 % more runs with a person between runs. Its best
+    new alloy came out lower in all three seed 1 runs with revert on (0.627-0.694 against 0.737), as it did in both
+    of the first grid's, and within 0.01 of the switch-off run's or higher in seed 0's. One seed can't say whether that
+    is the switch.
+- **The detour into too-cold melts.** The vertical lab's Al search sometimes spends most of its second year on Mn-Cr-Zr
+  compositions whose open-database liquidus is about 180 K under the truth's, and half those runs fail.
+  - Every run starts there (60-70 % of the first 90 days' runs), and the switch-off runs leave and stay out (86 and
+    173 runs on such compositions).
+  - On the final patch, seed 0 with the coarse cut stayed (1,676 such runs; 1,092 of its 2,421 runs failed), and so,
+    partly, did seed 0 with no person between runs (656; 485 failed).
+  - In the first grid it was seed 0 with the coarse cut and seed 1 with solid revert (1,799 and 1,395). On the final
+    patch that seed 1 run stayed out (156), so the search's path matters, not the switch alone.
+  - Counting both grids, 4 of the 10 vertical revert-on runs went there. That compares with none of the 2 switch-off
+    runs here, and 1 of PR #427's 32 fast-policy logs (`r6_vertical_parallel_fast_reorder` seed 0: 1,510 such runs;
+    BOFN-3 goes there in all 16 of its seeds).
+  - The revert doesn't make those melts colder: at the right temperature the mix's liquidus is the design's, and set
+    too cold the failure chance is already at the truth's ceiling (checked on the truth). Each seed's runs share their
+    start, so they aren't independent. Four of ten is suggestive, not evidence that the switch steers the search
+    there; it needs PR #427's grid with more seeds.
+- **The conventional lab barely notices the time,** because its lots already wait: with the switch off the median gap
+  between a lot's runs is 17 h for Al and a week for Cu, and the coarse cut leaves it there (17-19 h).
+  - Its Al campaign still made 8-10 % fewer runs and 11-19 % fewer builds with the coarse cut. Its best new alloy came
+    out lower in both seeds (by 0.01 and 0.04), as in all four of the first grid's revert-on runs (by 0.01-0.09).
+  - Its revert-bearing lots' chemistry check goes to BYU's ICP-MS, which the twin gives a 10-day turnaround (the
+    vertical lab's in-house one: a day). That is the likeliest cause, but I didn't isolate it.
+  - Its Cu campaign makes 131-146 runs in two years and tests 5-8 compositions, so its outcomes say little either way.
 
 ### 3.3 Feed bought per composition, money and time
 
@@ -515,11 +607,12 @@ running at this commit.
 
 - **Feed per composition.** In the twin's vertical fast-policy runs an Al composition takes about 3.1-3.3 runs of
   158 g, 497-514 g of new metal, and a Cu composition 3.1 runs of 1.24 kg, about 3.85-3.87 kg.
-  - Solid revert takes 40-90 g off the Al figure and 200-250 g off the Cu.
-  - Adding the coarse cut takes 145-190 g off the Al figure and 420-545 g off the Cu.
+  - Solid revert takes 30-80 g off the Al figure and 180-300 g off the Cu.
+  - Adding the coarse cut takes 135-180 g off the Al figure and 375-400 g off the Cu.
 
-  The figures are from vertical seeds 0 and 1; [section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity) has all the
-  runs. About half of the revert made is never used, so the lab collects two to three times the revert it uses.
+  The figures are from the final patch's vertical runs, seeds 0 and 1;
+  [section 3.2](#32-in-the-twin-the-revert-switchs-sensitivity) has all the runs. About half of the revert made is
+  never used, so the lab collects two to three times the revert it uses.
 - **Money.** In-loop revert is worth $700-4,300 a year at one a day and $5,200-31,000 at ten, as base metal. That is a
   lower bound: some designs carry master alloys at $1,500/kg (Ce), $32,000/kg (Er) or $235,000/kg (Sc) in the twin's
   catalogue, and for those a gram of revert is worth far more.
@@ -593,13 +686,16 @@ to PR #427's head `8abda27` (`git apply`). It contains:
   random stream, a cold melt's undissolved formers staying in the pool, the metal report's arithmetic on a stand-in
   campaign, and the report's lines.
 
-**A fix after the grid started.** The first version of the patch (the one at `bbaa358`, which the 12-run grid in
-section 3.2 ran) took every kind of revert at the run's `composition`. When a melt is set too cold, the twin's truth
+**A fix after the first grid started.** The first version of the patch (the one at `bbaa358`, which the first 12-run
+grid ran, folded away in section 3.2) took every kind of revert at the run's `composition`. When a melt is set too cold, the twin's truth
 leaves the undissolved primary formers out of that composition, as the powder doesn't carry them, so the pool came out
 leaner in Zr, Mn and Cr than the metal in the crucible really was. The fix (`comps`) keeps those grams in the skull and
 the heel. It changes nothing for a melt set hot enough, and for one set too cold it doesn't move the run's failure odds
-(the truth's failure curve is already at its ceiling, about 0.61, there). The six runs on the fixed patch show what it
-changes: the six runs were still running at this commit.
+(the truth's failure curve is already at its ceiling, about 0.61, there). The final grid (section 3.2) shows what it
+changes. The switch-off runs are the first grid's exactly. A run with revert on goes its own way from its first
+too-cold melt, since a pool's new composition changes every later charge and so the search's path. The shares and the
+costs hold, and the first grid's seed 1 solid run, which went into the too-cold melts, stayed out of them on the final
+patch.
 
 **The switch off leaves a run unchanged.** A 45-day vertical, fast, seed-0 run gives the same event-log sha256
 (`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off, at each version of the patch: the one
@@ -618,10 +714,10 @@ Four things for PR #427 to consider beyond the patch:
    single cost recycling can touch.
 3. **The Cu charge is rod in the twin and cups in `machining.py`.** One of them should change. Rod pieces have no
    chips, but the cups are what hold the alloying additions.
-4. **No person between a lot's runs.** The switch's `clean_h` puts the technician between back-to-back runs, which
+4. **No person between a lot's runs.** The switch's `clean_h` puts a person between back-to-back runs, which
    costs the lot a day-shift wait (section 3.2). A better model, and the lab's procedure, is that within a lot the heel
    and a failed run's skull are remelted where they are, in the crucible, and the rest is cleaned after the lot for the
-   composition's later lots. `clean_h` 0 is the bound on that.
+   composition's later lots. `clean_h` 0 is the bound on that, and its runs (section 3.2) close the gaps again.
 
 ## 6. A sustainability measure, kept small
 
@@ -668,8 +764,38 @@ That table is for `waste.py`'s two years. Each cell gives the charges' basis fir
 saves. "Chips pressed back in" is the optional pilot, at Palimąka's 88 % recovery.
 
 <!-- twinmetrics -->
-
+| Lab | Revert | Seeds | Al: A | Al: B (buy-to-test) | Al: revert share | Cu: A | Cu: B (buy-to-test) | Cu: revert share |
+|---|---|---|---|---|---|---|---|---|
+| vertical | off | 2 | 0.62-0.72 kg | 2.8-3.2 % (32-35:1) |  | 6.63-7.25 kg | 8.8-9.7 % (10-11:1) |  |
+| vertical | solid | 2 | 0.66-0.67 kg | 2.9-3.1 % (32-35:1) | 8.1-8.3 % | 6.27-6.38 kg | 9.8 % (10:1) | 8.0-8.3 % |
+| vertical | + coarse cut | 2 | 0.47-0.92 kg | 2.3-4.1 % (24-44:1) | 28.5-29.3 % | 5.89-6.07 kg | 10.2-10.6 % (9-10:1) | 11.1-12.4 % |
+| vertical | solid, no person between runs | 2 | 0.56-0.69 kg | 3.0-3.4 % (29-33:1) | 8.1-10.9 % | 6.30-6.93 kg | 8.9-9.5 % (10-11:1) | 6.9-7.4 % |
+| conventional | off | 2 | 0.63-0.65 kg | 3.0-3.1 % (33-34:1) |  | 25.86-33.23 kg | 4.2-4.4 % (23-24:1) |  |
+| conventional | + coarse cut | 2 | 0.43-0.58 kg | 3.8-4.1 % (24-26:1) | 27.5-29.9 % | 18.73-27.52 kg | 4.5-7.1 % (14-22:1) | 13.0-15.3 % |
 <!-- /twinmetrics -->
+
+That table is the twin's two-year runs of section 3.2: for each lab and revert setting, the two seeds' range. A is on
+the charges' basis; on the bar's it is 2.26 times that.
+
+- **The twin's Al is close to `waste.py`'s years.** With the switch off or with solid revert, the vertical lab's Al
+  campaign buys 0.56-0.72 kg of charge metal per composition tested (`waste.py`: 0.58-0.65 kg), and 2.8-3.4 % of it
+  ends in a tested part (`waste.py`: 2.9-3.3 %).
+- **Cu takes ten times the metal per composition and puts three times the share in parts.** A Cu charge is 1.24 kg
+  against Al's 158 g, and a little over half the Cu compositions atomized reach a test, so A is 6.3-7.2 kg (14-16 kg of
+  bar). A DED deposit puts about 0.6 kg in the tested part where a screening build puts 12 g, so B is 9-11 %, a
+  buy-to-test ratio of about 10:1. That is inside the 12:1-25:1 buy-to-fly of conventionally made aircraft parts.
+- **A moves more with the search's path than with recycling.** Solid revert cuts the new metal per composition
+  *atomized* by 6-15 % (section 3.2). Per composition *tested*, A moves by -10 % to +10 % for Al, because the share of
+  atomized compositions that reach a test varies from 63 % to 81 % between runs.
+  - The coarse cut's seed 0 run, whose search spent its second year on melts set too cold, has the highest Al figure
+    of all (0.92 kg): half its runs failed, and only 36 % of its compositions reached a test.
+  - For Cu, where that share holds at 52-59 %, A falls 4-19 % with revert on.
+  - So a campaign's A says as much about its failures and its funnel as about its recycling. Read it beside the revert
+    share, which is the loop's own number.
+- **The conventional lab's Cu shows what A measures.** It atomizes 37-40 Cu compositions in two years and tests 5-8
+  of them. So it buys 26-33 kg of new metal per Cu composition tested with the switch off (19-28 kg with the coarse
+  cut), four to five times the vertical lab's. Its Al figures are the vertical lab's (A 0.43-0.65 kg, B 3.0-4.1 %). For
+  metal per composition, testing more of what the lab makes counts for more than any recycling step, and A shows it.
 
 **Against what is published:**
 

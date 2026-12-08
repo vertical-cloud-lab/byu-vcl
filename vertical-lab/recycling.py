@@ -893,7 +893,8 @@ def _blocks(md: str) -> dict:
     return out
 
 
-SENS_FILES = (("twin_sens.json", ""), ("twin_sens_fix.json", ", fixed"))
+SENS_FILES = (("twin_sens_fix.json", ""),)    # the final patch's 12 runs: section 3.2's tables
+SENS_FIRST = (("twin_sens.json", ""),)       # the first grid, on the patch before the fix (section 5), folded away
 REV_WORDS = {"off": "off", "solid": "solid", "coarse": "+ coarse cut"}
 
 
@@ -905,16 +906,16 @@ def _rev_name(v) -> str:
     return REV_WORDS.get(str(v), str(v))
 
 
-def sens_md() -> str:
+def sens_md(files=SENS_FILES) -> str:
     """The revert switch's two-year runs (recycling_twin.py sens), one table a campaign; '' if none are there."""
     rows = []
-    for name, tag in SENS_FILES:
+    for name, tag in files:
         f = OUT / "recycling" / name
         if f.exists():
             rows += [dict(r, tag=tag) for r in json.loads(f.read_text())["rows"]]
     if not rows:
         return ""
-    order = {"off": 0, "solid": 1, "coarse": 2, "solid, no person between runs": 3}
+    order = {"off": 0, "solid": 1, "+ coarse cut": 2, "solid, no person between runs": 3}
     rows.sort(key=lambda r: (r["lab"] != "vertical", r["seed"], r["tag"], order.get(_rev_name(r["revert"]), 9)))
     L = []
     for camp, fam in (("flaime_al", "Al"), ("onr_cu", "Cu")):
@@ -955,24 +956,23 @@ def published_md(mt: dict | None = None) -> str:
 
 
 def twin_metrics_md() -> str:
-    """Item 5's two numbers in the twin: the runs on the final patch (twin_sens_fix.json), the seeds' mean per lab and
-    revert setting; the bar's basis is A over machining.py's yield. '' if the runs aren't there."""
+    """Item 5's two numbers in the twin: the runs on the final patch (twin_sens_fix.json), per lab and revert setting,
+    the seeds' range (one value when they agree to the digits shown). A is on the charges' basis; the bar's is A over
+    machining.py's yield. '' if the runs aren't there."""
     f = RDIR / "twin_sens_fix.json"
     if not f.exists():
         return ""
-    yld = json.loads((OUT / "machining.json").read_text())["bar"]["Al"]
-    yld = yld["parts_g"] / yld["bar_g"]
     groups = {}
     for r in json.loads(f.read_text())["rows"]:
         if all((r["campaigns"][c].get("metal") or {}) for c in r["campaigns"]):
             groups.setdefault((r["lab"], _rev_name(r["revert"])), []).append(r)
     order = {"off": 0, "solid": 1, "+ coarse cut": 2, "solid, no person between runs": 3}
-    L = ["| Lab | Revert | Seeds | Al: A, charges (bar) | Al: B, share (buy-to-test) | Al: revert share | "
-         "Cu: A, charges (bar) | Cu: B, share (buy-to-test) | Cu: revert share |",
-         "|---|---|---|---|---|---|---|---|---|"]
 
-    def mean(v):
-        return sum(v) / len(v)
+    def rng(v, fmt):
+        lo, hi = fmt(min(v)), fmt(max(v))
+        return lo if lo == hi else f"{lo}-{hi}"
+    L = ["| Lab | Revert | Seeds | Al: A | Al: B (buy-to-test) | Al: revert share | Cu: A | Cu: B (buy-to-test) | "
+         "Cu: revert share |", "|---|---|---|---|---|---|---|---|---|"]
     for (lab, rev), rs in sorted(groups.items(), key=lambda kv: (kv[0][0] != "vertical", order.get(kv[0][1], 9))):
         cells = []
         for camp in ("flaime_al", "onr_cu"):
@@ -980,10 +980,10 @@ def twin_metrics_md() -> str:
             a = [m["new_kg_per_tested"] for m in ms if m["new_kg_per_tested"]]
             b = [m["to_tested_parts"] for m in ms if m["to_tested_parts"]]
             sh = [r["campaigns"][camp]["revert_share"] for r in rs]
-            a_txt = f"{mean(a):.2f} kg ({mean(a) / yld:.2f} kg)" if a else ""
-            b_txt = f"{mean(b):.1%} ({1 / mean(b):.0f}:1)" if b else ""
-            sh_txt = "" if rev == "off" else f"{mean(sh):.1%}"
-            cells += [a_txt, b_txt, sh_txt]
+            cells += [rng(a, lambda x: f"{x:.2f}") + " kg" if a else "",
+                      (rng(b, lambda x: f"{100 * x:.1f}") + " % (" + rng([1 / x for x in b], lambda x: f"{x:.0f}")
+                       + ":1)") if b else "",
+                      "" if rev == "off" else rng(sh, lambda x: f"{100 * x:.1f}") + " %"]
         L.append(f"| {lab} | {rev} | {len(rs)} | " + " | ".join(cells) + " |")
     return "\n".join(L)
 
@@ -1000,6 +1000,8 @@ def notes(path: Path | None = None) -> Path:
     blocks["sources"] = sources_md()
     if "<!-- sens -->" in text:
         blocks["sens"] = sens_md()
+    if "<!-- sens_first -->" in text:
+        blocks["sens_first"] = sens_md(SENS_FIRST)
     if "<!-- published -->" in text:
         blocks["published"] = published_md()
     if "<!-- twinmetrics -->" in text:
