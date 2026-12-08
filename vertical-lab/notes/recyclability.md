@@ -29,16 +29,16 @@ ran side by side on 2026-12-08, and the figures this note leans on were checked 
   primary (IAI, 2019 data). Scrap-based electric-arc steel emits 0.69 t CO2 per metric ton against 2.34 t for the blast
   furnace route (worldsteel 2026, 2024 data).
 - **What limits it is chemistry more than collection.** Remelting cannot take most alloying elements out.
-  - In aluminum, 39 of 45 elements studied stay in the melt, among them Fe, Si, Cu and Mn; only Be, Ca and Mg oxidize
-    out and Cd, Hg and Zn evaporate (Nakajima et al. 2010, via Hiraki et al. 2014).
+  - In aluminum, of 45 elements studied, only Be, Ca and Mg oxidize out and Cd, Hg and Zn evaporate; the other 39,
+    among them Fe, Si, Cu and Mn, are hard to remove (Nakajima's group, as summarized by Hiraki et al. 2014).
   - In steel, Cu, Sn, Ni, Mo and Co stay (Nakajima et al. 2009). Copper above 0.1 wt % and tin above 0.04 wt % make
     steel crack in hot working (Raabe 2023).
   - So scrap is diluted with primary metal or cascaded into tolerant products: cast aluminum, rebar. The cast-aluminum
-    sink is not growing as fast as the scrap, and electric cars make it worse (Modaresi & Müller 2012; Billy & Müller
-    2022).
-  - Too many grades make it worse: the Aluminum Association's 2018 table lists 486 active wrought aluminum alloys (our
-    count of it), and worldsteel counts more than 3,500 steel grades. So do coatings and melt losses: foil keeps
-    69.8 % of its mass as metal through remelting, beverage cans 92.6 % (Boin & Bertram 2005).
+    sink was projected to grow more slowly than the scrap, and electric cars make that worse (Modaresi & Müller 2012;
+    Billy & Müller 2022).
+  - Too many grades make it worse: the Aluminum Association's 2018 table lists more than 500 active wrought aluminum
+    alloys (our count of it), and worldsteel counts more than 3,500 steel grades. So do coatings and melt losses: foil
+    keeps 69.8 % of its mass as metal through remelting, beverage cans 92.6 % (Boin & Bertram 2005).
 - **Designing alloys for recyclability is a real, recent field, mostly aluminum and mostly European.**
   - Raabe's group (Max Planck, Düsseldorf) asks for "scrap-compatible and composition-tolerant" alloys (Raabe et al.
     2022).
@@ -57,8 +57,8 @@ ran side by side on 2026-12-08, and the figures this note leans on were checked 
   scrap, or a recycled-content figure for cupronickels or nickel-aluminum bronze.
 - **What fits this lab** ([section 3](#3-what-fits-the-vertical-lab)), best first:
   1. scrap tolerance as a second objective for LPBF aluminum: dose iron (and Si, Cu, Zn) into a few compositions, then
-     search with tolerance as an objective. The lab's own space caps iron at 0.5 wt %, below what 6061 (0.7) or can
-     stock (0.8) allow;
+     search with tolerance as an objective. The lab's own space caps iron at 0.5 wt %, below what 6061 (0.7) or
+     can-body stock (0.8) allow;
   2. crossover Al-Mg-Zn(-Cu) alloys made for LPBF, the co-design Leoben asks for, in a region the lab's space
      already contains;
   3. upcycling a known scrap with the atomizer: the search chooses small additions to a fixed scrap charge;
@@ -80,9 +80,10 @@ Three measures, which must not be compared directly:
 - **Recycled content (RC)** (UNEP 2011): scrap, new and old, as a share of the metal going into production.
 - **End-of-life recycling input rate (EOL-RIR)** (EU 2023): old scrap as a share of all EU supply. It is much lower
   for metals whose demand is growing, or whose scrap is mostly new scrap. Titanium is above 50 % by UNEP's measure and
-  1 % by the EU's, because UNEP's own old-scrap ratio for it is 11 %: most titanium scrap is machining scrap.
+  1 % by the EU's, because UNEP's old-scrap ratio for it is 11 % (a US value): most titanium scrap is new scrap from
+  manufacturing.
 
-| Metal | EOL-RR, UNEP 2011: global bin (its table's values) | RC, UNEP 2011 | EOL-RIR, EU 2023 | United States, USGS 2026 (2025 data) |
+| Metal | EOL-RR, UNEP 2011: global bin (its table's values) | RC, UNEP 2011 | EOL-RIR, EU 2023 | United States, USGS 2026 (2025 data), unless noted |
 |---|---|---|---|---|
 | Aluminum | > 50 % (42, 60, 70 %) | 25-50 % (34-36 %) | 32 % | old scrap about 28 % of apparent consumption; 3.6 Mt of scrap, 56 % new and 44 % old |
 | Copper | > 50 % (43, 53 %) | 10-25 % (table: 20-37 %) | 55 % | scrap about 30 % of supply; brass and wire-rod mills account for about 80 % of the copper recovered from scrap |
@@ -97,9 +98,9 @@ Three measures, which must not be compared directly:
 | Zinc | > 50 % (19-60 %) | 10-25 % (18, 27 %) | 34 % | not quantified |
 | Tin | > 50 % (75 %) | 10-25 % (22 %) | 31 % | old scrap 22 % of apparent consumption |
 | Molybdenum | 25-50 % (30 %) | 25-50 % (33 %) | 30 % | up to 30 % of supply |
-| Magnesium | | | 13 % | |
+| Magnesium | (39 %, US only) | (33 %, US only) | 13 % | |
 | Zirconium | < 1 % | 1-10 % | 12 % | recycled, not quantified |
-| Vanadium | < 1 % | no data | 6 % | catalysts only |
+| Vanadium | < 1 % | no data | 6 % | mainly catalysts |
 | Lithium | < 1 % | < 1 % | 0 % | battery plants under construction |
 | Scandium | < 1 % | no data | 0 % | "None" |
 | Rare earths | < 1 % for every one | cerium 1-10 %, erbium < 1 % | 1 % (light and heavy) | small amounts from magnets |
@@ -139,22 +140,22 @@ What the tables say:
 
 #### Remelting cannot take most alloying elements out
 
-Nakajima's group (Japan's National Institute for Environmental Studies and Tohoku University) computed, element by
-element, where each one goes when scrap is remelted: into the slag as an oxide, into the gas, or staying in the metal.
+Nakajima's group in Japan computed, element by element, where each one goes when scrap is remelted: into the slag as an
+oxide, into the gas, or staying in the metal.
 
 | Base metal | Leaves (slag or gas) | Stays in the melt | Source |
 |---|---|---|---|
-| Aluminum | Be, Ca and Mg oxidize into the slag; Cd, Hg and Zn evaporate. A chloride flux also takes Ca, Ce, Dy, Ho, La, Li, Mg and Sr | "the other 39 elements, including Cu, Si, Fe, and Mn" | Nakajima et al. 2010, via Hiraki et al. 2014 |
+| Aluminum | Be, Ca and Mg oxidize into the slag; Cd, Hg and Zn evaporate. A chloride flux also takes Ca, Ce, Dy, Ho, La, Li, Mg and Sr | hard to remove: "the other 39 elements, including Cu, Si, Fe, and Mn" | Nakajima's group, as summarized by Hiraki et al. 2014 |
 | Iron (steel) | Zn, Pb and Ag to the gas; the rest to the slag | Fe, Cu, Sn, Ni, Co, Mo and W | Nakajima et al. 2009 |
 | Copper (converter) | Fe, Cr, Al and Mn to the slag; Zn and Pb out as dust | Cu, the precious metals and Bi | Nakajima et al. 2009 |
 
 - **Aluminum is the hardest to refine.** Changing oxygen pressure, temperature or flux "is quite limited compared to
   that for iron and copper production, owing to aluminum's relatively low melting point and strong affinity for
-  oxygen" (Nakajima et al. 2010, abstract). Varying the process does not help much for any base metal, "except for
-  lead and tin in copper" (Nakajima et al. 2011, abstract).
+  oxygen" (Nakajima et al. 2010, abstract). For steel and copper, varying the process does not help much, "except
+  for lead and tin in copper" (Nakajima et al. 2011, abstract).
 - **For the lab's aluminum elements:** remelting can take out Mg and Zn, and with a chloride flux Li and Ce; nothing
-  else named. Cu, Si, Fe and Mn stay. Cr, Zr, Ti, Ni and Sn are presumably among the 39 that stay; we did not see Sc
-  or Er on either list.
+  else named. Cu, Si, Fe and Mn are hard to remove. Cr, Zr, Ti, Ni and Sn are presumably among the other 39; we did
+  not see Sc or Er on either list.
 - **The elements remelting removes are the ones the lab loses when it doesn't want to.** PR #544 collected the cases:
   an ultrasonic atomizer took a gold alloy's zinc from 2.42 to 0.90 wt % in one melt (Żrodowski et al. 2021), and
   off-spec Scalmalloy remelted under salt lost most of its magnesium, 4.6 to 0.25-0.95 wt % (Becker & Friedrich 2021).
@@ -203,7 +204,8 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
 - **Melt losses grow with surface area.** In a European model of 2002 scrap, foil kept 69.8 % of its mass as metal,
   beverage cans 92.6 %, building scrap 94.7 %, all scrap 91.5 %; coated packaging is 24.7 % foreign material (Boin &
   Bertram 2005). Machining chips have more than 1,000 m² of surface a metric ton (Boin & Bertram 2005), and lose up to
-  16 % with a flux and 20-25 % without, against 3.7-5.4 % for aluminum overall (Duflou et al. 2015). Electric furnaces
+  16 % with a flux and 20-25 % without, against 3.7-5.4 % for aluminum overall (studies cited by Duflou et al.
+  2015; the 5.4 % is a forecast). Electric furnaces
   lose 0.5-3 %, fuel-fired ones 5-8 % (Capuzzi & Timelli 2018).
 - **Coatings and paints** bring in Cr, Co, Pb and Mg. Titanium from TiO2 pigment stays dissolved below 0.15 wt % and
   forms brittle Al3Ti above it (Capuzzi & Timelli 2018).
@@ -213,9 +215,10 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
 
 #### Copper
 
-- **Grades of scrap.** The best scrap is melted and cast without refining; lower grades are fire-refined and then
-  electrorefined (JRC 2011, snippet). In brass and bronze scrap, the alloying elements "mostly accumulate in the slag
-  and flue dust", and iron "increases the electrical resistivity of copper substantially" (Raabe 2023).
+- **Grades of scrap.** The highest-grade scrap is often melted and cast without refining; other high-grade scrap is
+  fire-refined, then electrorefined (JRC 2011, snippet). In brass and bronze scrap, the alloying elements "mostly
+  accumulate in the slag and flue dust", and iron "increases the electrical resistivity of copper substantially" (Raabe
+  2023).
 - **Lead and lead-free brass don't mix.** Bismuth and silicon from lead-free brasses "can irreversibly concentrate over
   time in the metal stream and are impossible to remove from the melt with economic production", so leaded and
   lead-free scrap must be kept apart (Copper Development Association, snippet). An ISRI leaded-brass grade caps Bi and
@@ -227,11 +230,12 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
 
 #### Titanium, nickel superalloys and stainless steel
 
-- **Titanium.** Conventional ingot melting takes "roughly 30%" scrap at most, newer routes about 60 % (JRC 2024).
-  Airframe scrap is mostly cut up for ferrotitanium, and "only a negligible fraction" is remelted (JRC 2024). Large
-  aircraft parts are often more than 90 wt % machined away, and more than 1,500 planned airliners will leave about
-  220,000 t of "oxygen- and iron-contaminated chips", which "can currently mostly only be downcycled" (Raabe 2023).
-  Estimates of the share going to ferrotitanium run from about a quarter to more than half, none of them primary.
+- **Titanium.** Conventional ingot melting takes "roughly 30%" scrap at most, newer routes 60 % or more (JRC 2024). Of
+  airframe scrap "only a negligible fraction" is remelted into titanium (JRC 2024). Large aircraft parts are often more
+  than 90 wt % machined away, and more than 1,500 planned airliners will leave about 220,000 t of "oxygen- and
+  iron-contaminated chips", which "can currently mostly only be downcycled", into titanium dioxide or as an addition in
+  steelmaking (Raabe 2023). Estimates of the share going to ferrotitanium run from about a quarter to more than half,
+  all seen only as snippets.
 - **Nickel superalloys.** Single-crystal alloys cap tramp elements at parts per million: Pb about 1, Se 0.5, Te 0.2,
   Bi 0.2, S 3 (one patent, snippet). We found nothing on how much revert they take.
 - **Stainless steel** is the closed loop the others aren't: about 95 % is collected at end of life, 70 % going back
@@ -241,7 +245,7 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
 ### 1.3 What additive manufacturing changes
 
 - **AM makes its own scrap**: unfused powder, supports, failed builds and spatter. Unfused powder can be reused until
-  oxygen ends it, titanium first, then aluminum ([PR #544, section 2.2](https://github.com/vertical-cloud-lab/byu-vcl/blob/3a0b37a/vertical-lab/notes/recycling.md#22-reuse-cycles-blends-and-what-limits-them)).
+  oxygen (and, for aluminum, hydrogen) ends it ([PR #544, section 2.2](https://github.com/vertical-cloud-lab/byu-vcl/blob/3a0b37a/vertical-lab/notes/recycling.md#22-reuse-cycles-blends-and-what-limits-them)).
   We found no measured share of powder lost to supports and failed builds. A NATO paper judged AM commercially viable
   for parts with a buy-to-fly ratio of about 12:1 (snippet); the lab's own buy-to-test ratio is about 31-34:1
   (PR #544).
@@ -300,7 +304,7 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
   carries about 10 vol % of iron-rich phases, yields about 38 MPa higher than 6016, and elongates about 25 %, at lab
   scale with fast solidification (Trink et al. 2022). Industry versions publish little: Novelis's RC5754 has "up to 75
   percent recycled content" (Novelis 2016), and ORNL's RidgeAlloy is cast entirely from post-consumer car-body sheet
-  (ORNL 2025), but neither release gives a composition or properties.
+  (ORNL 2025), but neither release gives amounts in wt % or properties (ORNL's names the elements).
 - **Aluminum-cerium likes iron.** Iron added to Al-Ce casting alloys raised strength slightly and ductility
   significantly (Moodispaw et al. 2024, abstract). The lab's space holds Ce up to 6 % and iron only to 0.5 %.
 - **Titanium:** Ti-O-Fe by AM, above (Song et al. 2023).
@@ -313,19 +317,19 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
   into the current alloy classification scheme" and avoid "a multi material mix that diminishes the recyclability of
   the final product" (Stemper et al. 2022, abstract). Al-Mg-Si-Fe alloys (above) are a crossover of 6xxx with the
   iron-rich 8xxx foil alloys (Trink et al. 2022). Raabe et al. (2022) quote 300-550 MPa for a crossover variant of 5182
-  with Zn, Cu and Ag, but cite a source that does not seem to contain it; we could not trace the number.
-- **Printed as it is, a crossover alloy failed.** Leoben printed AMAG's commercial CrossAlloy.57 (Mg 4.51, Zn 3.53,
-  Cu 0.50, Mn 0.39 wt %) by LPBF, some of it with 0.9 wt % Fe blended in. Over 55 parameter sets it reached more than
-  98.5 % density, but its tensile strength was 180-230 MPa with under 1 % elongation, and it broke in a brittle way
-  from solidification defects. Printing evaporated 5-16 % of the magnesium and 11-23 % of the zinc, more at higher
-  energy input. The authors conclude that "direct transfer of wrought crossover chemistries to PBF-LB/M is currently
-  insufficient" and ask for "integrated alloy-process co-design strategies accounting for evaporation, crack
-  susceptibility, and grain structure control" (Weidinger et al. 2026).
-- **Uni-alloys.** In simulation, designing a can "unialloy" for recycling adds 3.2 % more scrap use than the same
-  design method applied to separate can alloys (Montanelli 2026). Das, Green and Kaufman (2007) proposed
-  recycle-friendly automotive alloys; we saw it cited, not read. A Novelis engineer says uni-alloy designs "reduce
-  complexity in both pre- and post-consumer recycling", but car makers' practice slows their adoption (trade press,
-  snippet).
+  with Zn, Cu and Ag; the source they cite looked unlikely to hold it, we did not open it, and we could not trace
+  the number.
+- **Printed as it is, a crossover alloy failed.** A Leoben-led team printed AMAG's commercial CrossAlloy.57 (Mg 4.51, Zn
+  3.53, Cu 0.50, Mn 0.39 wt %) by LPBF at Chalmers, some of it with 0.9 wt % Fe blended in. Of 55 parameter sets
+  screened, the two chosen reached more than 98.5 % density, but its tensile strength was 180-230 MPa with under 1 %
+  elongation, and it broke in a brittle way from solidification defects. Printing evaporated 5-16 % of the magnesium and
+  11-23 % of the zinc, more at higher energy input. The authors conclude that "direct transfer of wrought crossover
+  chemistries to PBF-LB/M is currently insufficient" and ask for "integrated alloy-process co-design strategies
+  accounting for evaporation, crack susceptibility, and grain structure control" (Weidinger et al. 2026).
+- **Uni-alloys.** In simulation, designing a can "unialloy" for recycling adds 3.2 % more scrap use than the same design
+  method applied to separate can alloys (Montanelli 2026). Das, Green and Kaufman (2007) proposed recycle-friendly
+  automotive alloys; we saw it cited, not read. Novelis Europe, interviewed, says uni-alloy designs "reduce complexity
+  in both pre- and post-consumer recycling", but car makers' practice slows their adoption (trade press, snippet).
 - **The lab's aluminum space contains the crossover region:** Mg up to 5, Zn up to 8 and Cu up to 4 wt %, with
   Mg + Zn + Li ≤ 10 and Cu + Mg ≤ 5.
 
@@ -343,7 +347,7 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
   alloys "achieve a 7% increase in scrap usage, corresponding to 200-400 kt/year"; 2xxx alloys give the best trade-off
   of yield strength against scrap usage. The work is computational (Montanelli 2026, abstract).
 - **Footprint per unit of strength.** Jarfors et al. (2020) rank aluminum's alloying elements by strength gained per
-  unit of energy or greenhouse gas; manganese comes out best (via Raabe et al. 2022).
+  unit of energy or greenhouse gas; manganese is among the best (via Raabe et al. 2022).
 - **Machine learning with scrap or sustainability objectives** is newer and mostly preprints:
   - ductile iron designed from 100 % scrap, with up to 73 % higher tensile strength and 8 % lower cost, and 3-6 designs
     tested a round (Yang et al. 2025, preprint);
@@ -372,7 +376,7 @@ element, where each one goes when scrap is remelted: into the slag as an oxide, 
     energy and CO2 of extruding primary metal (Taysom et al. 2025, abstract). PNNL says ShAPE tolerates excess iron,
     without giving a limit (PNNL, licensing page).
   - PNNL also blended scrap with Cu, Zn and Mg in the solid state into a designed alloy it calls "200 percent stronger"
-    than conventional recycled aluminum (PNNL 2024; Li et al. 2024).
+    (PNNL 2024; Li et al. 2024; we did not capture the comparison).
   - Extruding chips directly cuts the environmental impact by a factor of 3-4 against remelting, and spark plasma
     sintering by about 2 (Duflou et al. 2015).
 
@@ -417,12 +421,12 @@ Funding, with the amounts each record shows:
 
 - **DOE.** The REMADE Institute (Manufacturing USA, led by RIT) started in 2017 with up to $70 million of federal money
   matched by $70 million (DOE 2017, snippet). Its sixth call gave $9.8 million federal to 14 projects, among them
-  $900,000 to Phinix for removing Fe and Mn from molten aluminum scrap (DOE AMMTO 2025). In August 2026 it gave
-  $4.8 million to ten projects, among them secondary die-casting alloys, aerospace aluminum scrap into sheet and
+  $900,000 to Phinix for removing Fe and Mn from molten aluminum scrap (DOE AMMTO; announced in 2023). In August 2026 it
+  gave $4.8 million to ten projects, among them secondary die-casting alloys, aerospace aluminum scrap into sheet and
   squeeze castings, and tire cord from high-copper scrap steel (DOE 2026). Ames Laboratory's Critical Materials
   Innovation Hub was renewed in 2023 for up to $30 million a year for five years, after $255 million in its first two
-  phases (DOE EERE 2023). AMMTO's critical-materials calls funded Loukus Technologies ($2 million) to make Al-Ce alloys
-  from cerium oxide and scrap aluminum chips (DOE, snippet).
+  phases (DOE EERE 2023). A DOE critical-materials call (FOA 3105) funded Loukus Technologies ($2 million) to make Al-Ce
+  alloys from cerium oxide and scrap aluminum chips (DOE, snippet).
 - **ARPA-E.** METALS (2013) was about light metals, to "process and recycle" them; ROSIE is ore-to-steel. We found no
   newer program on aluminum or copper scrap.
 - **NSF.** CR3 (WPI and Colorado School of Mines), an industry-university center since 2010, in phase III to 2027
@@ -434,13 +438,13 @@ Funding, with the amounts each record shows:
   "recycling-friendly by design" alloys.
 
 **Ju Li.** His recycling papers are on lithium-ion batteries: separating electrodes with gas bubbles from water
-electrolysis, 99.5 % recovery (Yang et al. 2025, co-corresponding); upcycling spent medium-nickel cathodes in
-liquified salts (Yoon et al. 2025, last author); relithiating spent cathode powder (Gao et al. 2025); and a review of
-robotic battery disassembly (Meng et al. 2022). The closest to metal scrap is a paper that uses a cell's own aluminum
-and copper foil to strip Cu and Fe from its leachate (Yu et al. 2023), and his name on it is the indexer's attribution,
-not checked. An index search of his 993 works since 2015 found none on metal scrap (OpenAlex), and his NSF awards
-include none on recycling. His work on hydrogen in steels and on molten-salt corrosion is adjacent, not about
-recycling. If he has spoken on alloy recyclability, it is not in what we could search.
+electrolysis, 99.5 % recovery (Yang et al. 2025, co-corresponding); upcycling spent medium-nickel cathodes in liquified
+salts (Yoon et al. 2025, last author); relithiating spent cathode powder (Gao et al. 2025); and a review of robotic
+battery disassembly (Meng et al. 2022). The closest to metal scrap is a paper that uses a cell's own aluminum and copper
+foil as reagents, with aluminum pieces taking Cu and Fe ions out of the leachate (Yu et al. 2023), and his name on it is
+the indexer's attribution, not checked. An index search of his author record (993 works) over 2015-2026 found none on
+metal scrap (OpenAlex), and his NSF awards include none on recycling. His work on hydrogen in steels and on molten-salt
+corrosion is adjacent, not about recycling. If he has spoken on alloy recyclability, it is not in what we could search.
 
 ## 3. What fits the vertical lab
 
@@ -453,8 +457,9 @@ What the lab does, from its own models (PR #427's twin: `twin/spaces.py`, `notes
 - **Copper, DED (ONR YIP).** Cu ≥ 65 with Ni 0-30, Al 0-9.5, Fe 0-4.5, Mn 0-4 and small Cr, Si, Nb and Ti:
   cupronickels and nickel-aluminum bronzes. Objectives: yield strength, elongation, the long-term seawater corrosion
   rate, and nickel.
-- **Hardware.** The rePowder ultrasonic atomizer, whose induction furnace is for aluminum and copper only ("It's
-  really only copper and aluminum that we'd be doing with the induction", the install call, 43:41); LPBF on an
+- **Hardware.** The rePowder ultrasonic atomizer, whose induction furnace the lab plans for aluminum and copper only
+  ("It's really only copper and aluminum that we'd be doing with the induction", the install call, 43:41; AMAZEMET
+  markets the rePowder for "any alloy"); LPBF on an
   Aconity MIDI; DED on an InssTek MX-Lab; tensile testing; SEM/EDS, XRD, XRF, ICP-MS and nanoindentation. Oxygen,
   nitrogen and hydrogen are sent out ($100 for O and N, $158 for H, in PR #544's table).
 - **Scale.** `waste.py`'s years run 360 compositions in 667 atomizer runs at "one a day", 4,380 in 6,121 at "ten a
@@ -491,21 +496,24 @@ Why it fits:
   4. a crossover base, Al-4.5Mg-3.5Zn-0.5Cu-0.8Zr: the chemistry Leoben printed (section 2.2) plus zirconium against
      hot cracking, the element Martin et al. (2017) used, as nanoparticles, to print 7075 and 6061 without cracks.
      Cu + Mg sits at the space's cap of 5. This base also starts direction 2.
-- **Doses.** Iron at 0.05 (the stock's own), 0.3, 0.6, 1.0 and 1.5 wt % on each base: 20 compositions. Then two scrap
-  loads on each base: S1 = Fe 0.7, Si 0.6, Cu 0.3 and Zn 0.25 wt % (6061's iron and zinc limits, mid-range silicon
-  and copper), and S2 = 2 × S1: 8 more. 28 in all. Iron past 0.5, and the scrap loads on the crossover base (which
-  push Cu + Mg past 5), run outside FLAIME's space on purpose.
+- **Doses.** Iron at 0.05 (the space's floor for an element that is on), 0.3, 0.6, 1.0 and 1.5 wt % on each base: 20
+  compositions. Then two scrap loads on each base: S1 = Fe 0.7, Si 0.6, Cu 0.3 and Zn 0.25 wt % (6061's iron and zinc
+  limits, mid-range silicon and copper), and S2 = 2 × S1: 8 more. 28 in all. Iron past 0.5, and the scrap loads on the
+  crossover base (which push Cu + Mg past 5), run outside FLAIME's space on purpose.
 - **Making them.** Iron from an Al-Fe master alloy, which the lab has never bought (the twin prices additions as
   elemental powders). Zinc and magnesium charged with a margin for evaporation, and the loss measured, not assumed:
   zinc fell 11-23 % in printing alone (Weidinger et al. 2026), and from 2.42 to 0.90 wt % in one ultrasonic
   atomization of a gold alloy (Żrodowski et al. 2021).
 - **Measured on each:** ICP-MS of the powder (what went in, what evaporated); O and H (sent out); particle size; a
   screening build for density and cracks; tensile yield, strength and elongation, at least three bars; hardness;
-  SEM/EDS of the iron-rich phases (size, and plates or compact particles); XRD. E8 plates for the four clean bases
-  and their S1 and S2 versions: 12.
-- **Size.** 28 compositions, about 50 atomizer runs at `waste.py`'s 1.85 runs a composition: about six working weeks
-  at one a day, three days at ten. At the benchmark's prices about $118,000, a year of FLAIME's materials money in the
-  twin. Two bases (AlSi10Mg and the crossover) answer the first question for half that.
+  SEM/EDS of the iron-rich phases (size, and plates or compact particles); XRD.
+- **Then E8 plates,** once the screening results are in: the four clean bases and their S1 versions, 8 plates.
+- **Size.** Screening 28 compositions takes about 31 atomizer runs (`waste.py`'s year has 400 screening runs for
+  360 compositions): about four weeks at one a day, two or three days at ten. Each E8 plate needs eight runs of
+  powder plus failures, about 8.9 runs (`waste.py`), so the 8 plates add about 71 runs: some 100 runs in all, about
+  two months at one a day. At the benchmark's prices the screening alone is about $118,000, a year of FLAIME's
+  materials money in the twin; the E8 plates and the O and H analyses come on top. Two bases (AlSi10Mg and the
+  crossover) answer the first question for half that.
 - **What it shows that others haven't:** how strength and elongation of LPBF alloys from four families fall with iron
   and with a realistic scrap load, in one lab and one process. Takata et al. designed alloys around iron, Monti et al.
   printed one alloy from scrap, and Weidinger et al. blended 0.9 % iron into one. Nobody has measured tolerance across
@@ -553,8 +561,8 @@ Why it fits:
 
 First campaign:
 
-- **Space:** Mg 3-5, Zn 2-5, Cu 0-1, Zr 0.4-1.0, Mn 0-0.5 and Fe 0.05-0.6 wt %, under the space's caps; magnesium and
-  zinc charged high to cover the measured losses.
+- **Space:** Mg 3-5, Zn 2-5, Cu 0-1, Zr 0.4-1.0, Mn 0-0.5 and Fe 0.05-0.5 wt %, under the space's caps (Cu + Mg ≤ 5);
+  magnesium and zinc charged high to cover the measured losses.
 - **Process:** the space's own LPBF settings (power, speed, hatch, layer, plate temperature) and the aging after
   printing.
 - **Objectives:** yield strength and elongation after aging, with density and cracks as gates and the magnesium and
@@ -578,8 +586,10 @@ First campaign:
 - **One bought scrap lot of one alloy:** 6061 extrusion offcuts, new scrap with no coating and a known specification.
   6061 cracks when printed without grain refinement (Martin et al. 2017).
 - **Additions** (ours): Zr 0-1, Mn 0-2, Si 0-3, Mg 0-1, Ce 0-2, Ni 0-0.5 and Cr 0-0.3 wt %, at most 5 wt % in all,
-  so the powder is at least 95 % scrap. No scandium, erbium or lithium: they are critical, and lost by dilution at
-  end of life (section 1.1).
+  so the powder is at least 95 % scrap. No scandium, erbium or lithium (our choice, to keep the additions few and
+  cheap; scandium oxide is $640/kg, USGS 2026). Zirconium and cerium are lost at end of life too (section 1.1):
+  zirconium stays because it keeps 6061 from cracking, and cerium because aluminum-cerium tolerates iron (Moodispaw
+  et al. 2024).
 - **Measured:** ICP-MS of each scrap lot before charging (lots vary) and of each powder; O and H; powder yield and
   slag; then campaign A's build and tests.
 - **Runs:** 10-15 to start, then 30-45 chosen by the search: 40-60 in all.
@@ -599,7 +609,7 @@ First campaign:
     alloy could take from a set of scrap streams, given their composition ranges;
   - a dilution penalty (ours): how much primary aluminum it would take to bring the alloy within the limits of the
     stream it would likely end up in, a secondary casting alloy or 6061;
-  - perhaps the mass of elements under 1 % end-of-life recycling in UNEP's table (Sc, Er, Li, Ce), which is lost.
+  - perhaps the mass of elements under 1 % end-of-life recycling in UNEP's table (Sc, Er, Li, Ce, Zr), which is lost.
 - **In the twin:** run FLAIME's campaigns with and without it, and compare hypervolumes, which the twin already
   computes: which elements it pushes out, and what it costs in strength and elongation.
 - **Data:** the Aluminum Association's composition limits (in hand) and scrap-stream compositions (still to find:
@@ -616,10 +626,10 @@ First campaign:
 - **Why it might fit:** the ONR space is cupronickels and nickel-aluminum bronzes, the atomizer takes copper, and
   cupronickel's tightest limits are its welding grades (Zn 0.50, and P, S and Pb 0.02 wt %; CDA). DED is a kind of
   welding.
-- **First campaign:** 90-10 and 70-30 bases (Ni 10, Fe 1.4, Mn 0.5; Ni 30, Fe 0.7, Mn 0.5), doped with Zn 0-2, P
+- **First campaign:** 90-10 and 70-30 bases (Ni 10, Fe 1.4, Mn 0.5; Ni 30, Fe 0.7, Mn 0.5), doped with Zn 0-1.5, P
   0-0.06 and S 0-0.06 wt % (up to three times the welding limits; ours). Measure cracking in the deposit, tensile
   properties and the campaign's own 30-day seawater immersion. About 20 compositions, slower than LPBF.
-- **No lead:** the lab handles fine powder, and lead brings OSHA's lead standard (29 CFR 1910.1025) with it.
+- **No lead:** the lab handles fine powder, and lead would bring OSHA's lead standard (29 CFR 1910.1025) with it.
 - **Why it is weakest:** copper is already recycled heavily (old scrap is 55 % of the EU's supply; EU 2023), these
   alloys' markets are small, there is no recycled-content figure to improve on, and the element that splits brass
   scrap into separate streams, lead, is one the lab should not handle.
@@ -632,8 +642,8 @@ First campaign:
 - **Refining.** Taking iron out of molten aluminum (Phinix, funded by REMADE) or copper out of steel scrap (Daehn et
   al.), or separating metals by electrochemistry and sulfide chemistry (Allanore), is process metallurgy, at a scale
   the lab's 158 g to 1.24 kg charges are not.
-- **Steel, titanium and nickel alloys.** The atomizer melts only aluminum and copper. Steel's copper problem is about
-  tonnage; titanium's oxygen and iron are being worked on by DED (Song et al. 2023).
+- **Steel, titanium and nickel alloys.** The lab's atomizer is set up for aluminum and copper. Steel's copper problem is
+  about tonnage; titanium's oxygen and iron are being worked on by DED (Song et al. 2023).
 - **Material-flow analysis, LCA and policy.** NTNU, MIT, Yale and Cambridge lead. The lab can give them data (its own
   energy and CO2 per kilogram of powder), but not lead.
 
@@ -654,9 +664,9 @@ First campaign:
 1. **Global recycling rates are old.** UNEP's 2011 table is still the only global one. Most of its values are from
    2001-2010, many are US only, and its tables disagree with its bins for copper, niobium and titanium. The EU and USGS
    figures are newer, but regional and defined differently.
-2. **USGS's aluminum figure moved.** Old scrap was 37 % of apparent consumption in MCS 2025 and 28 % in MCS 2026,
-   with the same 3.6 Mt of scrap split the same way (56 % new, 44 % old); probably a revised apparent consumption,
-   which we did not trace.
+2. **USGS's aluminum share moved with its denominator.** Old scrap was 37 % of apparent consumption in MCS 2025 and
+   28 % in MCS 2026, with the same 3.6 Mt of scrap split the same way (56 % new, 44 % old). MCS 2026 raised apparent
+   consumption by about 2 Mt in every year (2022: 4,890 kt in MCS 2025, 6,910 kt in MCS 2026). We did not read why.
 3. **Copper's energy saving from recycling** has no primary source we could find, and the ICA cathode figure includes
    some secondary metal.
 4. **Stainless figures** (95 % collected, 48 % recycled content) are from snippets of worldstainless pages; the
@@ -665,7 +675,7 @@ First campaign:
    come from snippets.
 6. **The aluminum scrap surplus** was predicted for about 2018 ± 5. We found no measurement saying it arrived.
 7. **Dilution is not quantified** per scrap stream. The 20-30 % figure is from a PNNL licensing page.
-8. **Industrial scrap-tolerant alloys publish little.** RC5754 and RidgeAlloy give no composition or properties.
+8. **Industrial scrap-tolerant alloys publish little.** RC5754 and RidgeAlloy give no amounts or properties.
 9. **Vendor life-cycle claims** (6K Additive, Continuum, PNNL) use different baselines. Only Monti et al. show their
    inventory.
 10. **The closed-loop gap** rests on about ten searches, and preprints move fast.
@@ -684,7 +694,7 @@ First campaign:
   funding), about 280 tool calls in all, each keeping quotes, URLs and how every source was read. Sorting, the
   Bayesian-optimization papers and the LPBF crossover paper were searched directly.
 - **Second checks.** The figures the note leans on were then checked against their sources again: the EU 2023 annex
-  table; the Aluminum Association's composition limits (and our count of 486 active wrought registrations);
+  table; the Aluminum Association's composition limits (and our count of more than 500 active wrought registrations);
   worldsteel's 2026 booklet; Takata et al. 2025 and Weidinger et al. 2026 in full text; Monti et al. 2025; Montanelli
   2026; the risk-measure papers; and the install call's statement on what the atomizer melts.
 - **PDFs** were read as text with pypdf. None is committed, and neither are the search notes, which quote sources at
@@ -731,7 +741,7 @@ source.
 - `modaresi2012`: [PR] Modaresi & Müller, Environ. Sci. Technol. 46:8587 (2012), doi:10.1021/es300648w: abstract
 - `lovik2014`: [PR] Løvik, Modaresi, Müller, Environ. Sci. Technol. 48:4257 (2014), doi:10.1021/es405604g: abstract
 - `billy2022`: [PR] Billy & Müller, Resour. Conserv. Recycl. 106827 (2022; the volume is 2023), doi:10.1016/j.resconrec.2022.106827: abstract
-- `aa2018`: [Std] Aluminum Association, *International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys* (the "Teal Sheets", 2018): composition limits; 486 active registrations, our count
+- `aa2018`: [Std] Aluminum Association, *International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys* (the "Teal Sheets", August 2018): composition limits; more than 500 active registrations, our count (about 530 in its density table)
 - `pnnl-shape`: [Gov] PNNL, "ShAPE-recycled aluminum", https://www.pnnl.gov/available-technologies/shape-recycled-aluminum: page (a licensing page): 20-30 % new aluminum in melt recycling; iron tolerance
 - `boin2005`: [PR] Boin & Bertram, JOM 57(8):26 (2005), copy hosted by the International Aluminium Institute: metal yields by scrap type
 - `duflou2015`: [PR] Duflou, Tekkaya, Haase, Welo, Vanmeensel, Kellens, Dewulf, Paraskevas, CIRP Annals 64(1) (2015), doi:10.1016/j.cirp.2015.04.051
@@ -784,7 +794,7 @@ source.
 - `taysom2025`: [PR] Taysom et al., Manuf. Lett. 45:75 (2025), doi:10.1016/j.mfglet.2025.06.209: abstract
 - `pnnl2024`: [Gov] PNNL, "Metal Scrap Upcycled into High-Value Alloys with Solid Phase Manufacturing", 12 December 2024: page; the paper, Li X. et al., Nat. Commun. (2024), doi:10.1038/s41467-024-53062-2, not read
 - `emf2019`: [Rep] Ellen MacArthur Foundation with Granta Design, *Circularity Indicators: An Approach to Measuring Circularity. Methodology* (2015, adapted 2019): the equations are font-encoded; F(X) not read
-- `graedel2012`: [PR] Graedel et al., "Methodology of metal criticality determination", Environ. Sci. Technol. (2012): abstract
+- `graedel2012`: [PR] Graedel et al., "Methodology of metal criticality determination", Environ. Sci. Technol. (2012): snippet of the abstract
 - `doe2023`, `usgs2022`, `usgs2025-list`: [Gov] the US DOE's 2023 critical materials for energy, and USGS's 2022 (50) and 2025 (60) critical mineral lists: the lists as published
 - `cakmak2020`: [Conf] Cakmak, Astudillo, Frazier, Zhou, "Bayesian Optimization of Risk Measures", NeurIPS 33 (2020), arXiv:2007.05554: abstract
 - `daulton2022`: [Conf] Daulton, Cakmak, Balandat, Osborne, Zhou, Bakshy, "Robust Multi-Objective Bayesian Optimization Under Input Noise", ICML, PMLR 162:4831 (2022), arXiv:2202.07549: abstract
@@ -801,7 +811,7 @@ source.
 - `nsf`: [Gov] NSF award records (https://www.nsf.gov/awardsearch/showAward?AWD_ID=...): CR3 2113498 and 2113788; FMRG 2537030; CAREER 2441813; SBIR 2026106; Allanore 1760025: records
 - `cordis`: [Gov] CORDIS records (https://cordis.europa.eu/project/id/...): HETEROCIRCAL 101124514, RecAL 101138747, ROAD-SiM 101062549: records
 - `stinn2022`: [PR] Stinn & Allanore, "Selective sulfidation of metal compounds", Nature (2022), doi:10.1038/s41586-021-04321-5: title
-- `openalex`: [Gov] OpenAlex author record A5100609041 (Ju Li), 993 works since 2015, searched for "scrap": record
+- `openalex`: [Gov] OpenAlex author record A5100609041 (Ju Li), 993 works, searched over 2015-2026 for "scrap": record
 - `yang2025ns`: [PR] Yang et al., Nat. Sustain. (2025), doi:10.1038/s41893-025-01539-3: abstract
 - `yoon2025`: [PR] Yoon et al., Energy Environ. Sci. 18(12) (2025), doi:10.1039/D5EE01086A: abstract
 - `gao2025`: [PR] Gao et al., Energy Storage Mater. (2025), doi:10.1016/j.ensm.2025.104269: title
@@ -810,5 +820,6 @@ source.
 
 **This lab**
 
+- `osha`: [Gov] OSHA, lead standard for general industry, 29 CFR 1910.1025: cited, not read
 - `pr427`: [Lab] PR #427's twin at `8abda27`: [`twin/spaces.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/8abda27/vertical-lab/twin/spaces.py) (both search spaces), [`notes/twin.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/8abda27/vertical-lab/notes/twin.md) (objectives, gates, benchmark prices, budgets) and `twin/data/usgs_mcs2026.json` (prices and import reliance behind CMDRI_log)
 - `install-call`: [Lab] [`rePowder-BYU-Installation-Details.txt`](../../rePowder-BYU-Installation-Details.txt), the atomizer's install call: at 43:31-43:41, induction melting is "really only copper and aluminum"

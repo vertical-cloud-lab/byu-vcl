@@ -81,8 +81,8 @@ into this branch. It changes no scene, twin or render code.
 
 - **The base metals go round.** Aluminum, copper, iron, nickel, titanium, cobalt and chromium are all in UNEP's top
   bin for end-of-life recycling, above 50 %.
-- **The minor alloying elements mostly don't.** Four of the lab's aluminum additions (Sc, Er, Li and Ce) are below
-  1 %. Remelting can't take most elements out, so scrap is diluted or cascaded into castings instead.
+- **The minor alloying elements mostly don't.** Five of the lab's aluminum additions (Sc, Er, Li, Ce and Zr) are
+  below 1 %. Remelting can't take most elements out, so scrap is diluted or cascaded into castings instead.
 - **Designing alloys that tolerate scrap is an active field**, mostly in Europe (Leoben, Max Planck) and at MIT.
   We found no published closed-loop experimental search with impurity tolerance as an objective.
 - **Ranked by fit with the lab:**
