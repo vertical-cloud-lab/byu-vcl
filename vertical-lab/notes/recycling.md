@@ -323,7 +323,9 @@ the Al campaign spent $1.09 M on 2,186 runs in two years) and about a day of the
   - in 316L, Cu particles crack the part from 1 particle-% (Tucker 2025).
 
   That is why unfused powder goes back only into its own lot, and why NASA-STD-6033 and MSFC-SPEC-3717 keep one material
-  per machine, with cleaning that is checked before a change.
+  per machine, with cleaning that is checked before a change. A composition search can't give each composition its own
+  printer. NASA-STD-6033 lets a machine built for simple material changes tailor that rule, and in a machine of
+  0.05 m³ or less it allows one lot at a time, which is how the lab's printer runs.
 
 ### 2.5 Traceability: what each container records
 
@@ -584,9 +586,12 @@ to PR #427's head `8abda27` (`git apply`). It contains:
 - **`twin/bench6.py`**: the run id gets a `rev-…` suffix. The row gets a `revert` block when the switch is on, and a
   `metal` block for every run: item 5's two numbers (`revert.metal_report`, section 6). They are read from records
   the campaign keeps anyway, and nothing is drawn.
-- **`twin/tests/test_revert.py`**, 8 tests: parsing, the run's mass balance, the pool's ledger, the effects' own
-  random stream, a cold melt's undissolved formers staying in the pool, and the metal report's arithmetic on a
-  stand-in campaign.
+- **`twin/like6.py` and `twin/tables6.py`**: the round 6 page (`out/twin6/tables6.md`) gets a few lines on metal,
+  the two numbers per arm, averaged over the seeds. They appear only once an arm's rows carry the `metal` block, so
+  the committed `like6.json` still gives the committed page, byte for byte.
+- **`twin/tests/test_revert.py`**, 9 tests: parsing, the run's mass balance, the pool's ledger, the effects' own
+  random stream, a cold melt's undissolved formers staying in the pool, the metal report's arithmetic on a stand-in
+  campaign, and the report's lines.
 
 **A fix after the grid started.** The first version of the patch (the one at `bbaa358`, which the 12-run grid in
 section 3.2 ran) took every kind of revert at the run's `composition`. When a melt is set too cold, the twin's truth
@@ -601,8 +606,8 @@ changes: the six runs were still running at this commit.
 the first grid ran, the fix, and the final one with the metal report. The same run with the coarse cut gives
 `a158d69a6d3e` on all three: no melt in those 45 days was set too cold, and the metal report only reads. With the patch
 applied as the first grid ran it, the twin's own tests pass: `test_revert`, `test_round6b`, `test_round6c`,
-`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the final patch `test_revert` passes 8 of 8; the
-full suite runs again once the final grid is done.
+`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the final patch `test_revert` passes 9 of 9; the
+full suite, with `test_like6`, runs again once the final grid is done.
 
 Four things for PR #427 to consider beyond the patch:
 
@@ -621,8 +626,8 @@ Four things for PR #427 to consider beyond the patch:
 ## 6. A sustainability measure, kept small
 
 Recycling can be one of the lab's own measures, beside speed and cost, without changing what the lab is for. Two
-numbers a campaign do it. The twin reports both for every run (section 5), and both come from records the lab already
-keeps.
+numbers a campaign do it. The twin reports both for every run, and its round 6 page lists them per arm (section 5).
+Both come from records the lab already keeps.
 
 - **A. New metal per composition tested** (kg). This is the metal bought for the campaign's charges, divided by the
   compositions that reached a tested part. It has two bases:
@@ -772,9 +777,9 @@ What the numbers say:
 - `das2020`: [Gov] Das, Weaver, Moylan, Donmez, NIST AMS 100-38 (2020), doi:10.6028/NIST.AMS.100-38: topping up at a fixed ratio always leaves a small, heavily degraded fraction in the mix
 - `lutter2018`: [PR, abstract] Lutter-Gunther et al., Prod. Eng. 12:377 (2018), doi:10.1007/s11740-018-0790-7: about 35 reuse cycles attainable (range 1-117), a consumption model checked on three machines
 - `msfc3717`: [Std] NASA MSFC-SPEC-3717 (2017): powder at its reuse limit must still meet the virgin spec; sieve and blend after every cycle; once any part of a blend reaches the limit the blend leaves production; starting limits for Ti and Al 500 h, 30 days or 10 builds (non-reactive 1,000 h, 60 days, 30 builds); one alloy per machine
-- `nasa6030`: [Std] NASA-STD-6030 (2021): virgin feedstock may not be added to bring a reused feedstock back into specification
-- `nasa6033`: [Std] NASA-STD-6033: one material per machine; documented, verified cleaning before a new lot or material; blending does not recertify powder
-- `ams7031`: [Std] SAE AMS7031 (2022): reused powder must still meet the virgin specification it started under
+- `nasa6030`: [Std] NASA-STD-6030 (2021), read here from the PDF: [AMR-39] (p. 84) requires a reuse protocol; item d, feedstock at the reuse limit still meets the original specification; item f, a blend whose reused portion reaches the limit leaves part production; item i, virgin feedstock or other additions may not be added to bring a reused feedstock back into specification
+- `nasa6033`: [Std] NASA-STD-6033 (2021, revalidated 2026-01-07), read here from the PDF: [EFCR-5] a powder machine is dedicated to a single material, tailored for machines built for simple changes; [EFCR-6] one feedstock lot at a time in a machine of 0.05 m3 or less; documented, verified cleaning before a new lot or material (4.3.3.3); blending 'does not constitute a recertification' ([EFCR-9])
+- `ams7031`: [Std] SAE AMS7031 (2022): powder prepared for reuse to it is meant to conform to its originating virgin specification (the scope on SAE's page; the standard itself is paywalled)
 - `iso52907`: [Std] ISO/ASTM 52907:2019 (confirmed 2025): methods for traceability, sampling, PSD, chemistry, density, flow, contamination and storage, with requirements for used metallic powders
 - `f3456`: [Std] ASTM F3456-22: a notation for describing a powder's life; excludes specifications, recycling strategy and blending
 - `f3184`: [Std] ASTM F3184-16 (316L by PBF): O and N at most 0.10 wt % each (via Douglas 2022)

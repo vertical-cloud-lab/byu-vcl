@@ -140,11 +140,17 @@ SOURCES = {
                 "and blend after every cycle; once any part of a blend reaches the limit the blend leaves production; "
                 "starting limits for Ti and Al 500 h, 30 days or 10 builds (non-reactive 1,000 h, 60 days, 30 builds); "
                 "one alloy per machine",
-    "nasa6030": "[Std] NASA-STD-6030 (2021): virgin feedstock may not be added to bring a reused feedstock back into "
-                "specification",
-    "nasa6033": "[Std] NASA-STD-6033: one material per machine; documented, verified cleaning before a new lot or "
-                "material; blending does not recertify powder",
-    "ams7031": "[Std] SAE AMS7031 (2022): reused powder must still meet the virgin specification it started under",
+    "nasa6030": "[Std] NASA-STD-6030 (2021), read here from the PDF: [AMR-39] (p. 84) requires a reuse protocol; "
+                 "item d, feedstock at the reuse limit still meets the original specification; item f, a blend whose "
+                 "reused portion reaches the limit leaves part production; item i, virgin feedstock or other "
+                 "additions may not be added to bring a reused feedstock back into specification",
+    "nasa6033": "[Std] NASA-STD-6033 (2021, revalidated 2026-01-07), read here from the PDF: [EFCR-5] a powder "
+                 "machine is dedicated to a single material, tailored for machines built for simple changes; "
+                 "[EFCR-6] one feedstock lot at a time in a machine of 0.05 m3 or less; documented, verified "
+                 "cleaning before a new lot or material (4.3.3.3); blending 'does not constitute a recertification' "
+                 "([EFCR-9])",
+    "ams7031": "[Std] SAE AMS7031 (2022): powder prepared for reuse to it is meant to conform to its originating "
+                "virgin specification (the scope on SAE's page; the standard itself is paywalled)",
     "iso52907": "[Std] ISO/ASTM 52907:2019 (confirmed 2025): methods for traceability, sampling, PSD, chemistry, "
                 "density, flow, contamination and storage, with requirements for used metallic powders",
     "f3456": "[Std] ASTM F3456-22: a notation for describing a powder's life; excludes specifications, recycling "

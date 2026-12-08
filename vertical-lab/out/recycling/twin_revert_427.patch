@@ -29,6 +29,41 @@ index ecdf2a67..cd7c4055 100644
      if getattr(tw, "r6c", None) is not None:       # round 6c: the run read at two, three, five and ten years
          from twin import round6c as R6C
          out["readouts"] = R6C.readouts(tw, out)
+diff --git a/vertical-lab/twin/like6.py b/vertical-lab/twin/like6.py
+index ae3e3898..d5ddf422 100644
+--- a/vertical-lab/twin/like6.py
++++ b/vertical-lab/twin/like6.py
+@@ -392,6 +392,20 @@ def counters(A, key) -> dict:
+     return out
+ 
+ 
++def metal(A, key) -> dict:
++    """Issue 542, item 5 (``twin/revert.py`` ``metal_report``): a campaign's new metal per composition tested (kg) and
++    the share of it in tested parts, mean over the seeds whose rows carry bench6's ``metal`` block; {} for older rows."""
++    arm = A.get(key, {})
++    out = {}
++    for camp in CAMPS:
++        M = [((r.get("metal") or {}).get(camp) or {}) for r in arm.values()]
++        M = [m for m in M if m.get("new_kg_per_tested") and m.get("to_tested_parts")]
++        if M:
++            out[camp] = dict(n=len(M), new_kg_per_tested=float(np.mean([m["new_kg_per_tested"] for m in M])),
++                             to_tested_parts=float(np.mean([m["to_tested_parts"] for m in M])))
++    return out
++
++
+ QDAYS = (91, 182, 273, 364, 455, 546, 637, 728)                      # quarter ends on the weekly grid (day 0, 7 ...)
+ 
+ 
+@@ -1004,6 +1018,9 @@ def run(n_boot=2000) -> dict:
+                               idle=idle(A, key), decisions=decisions(A, key), crucibles=crucibles(A, key),
+                               hpc=hpc(A, key), stock_use=stock_summary(A, key), shared=shared(A, key),
+                               atom_weeks=atom_weeks(A, key), median_seed=ms)
++        mt = metal(A, key)                       # issue 542: only once the arm's rows carry bench6's metal block
++        if mt:
++            S["arms"][key]["metal"] = mt
+     S["economics"] = economics(A, T)
+     S["used"] = used(A)
+     S["lookback"] = {key: lookback(A, key) for key, lab, pol, st in main_keys(A)}
 diff --git a/vertical-lab/twin/revert.py b/vertical-lab/twin/revert.py
 new file mode 100644
 index 00000000..303d9bac
@@ -521,12 +556,52 @@ index d60a57cc..fc505258 100644
          smp = self._lsample(lot_id, did)
          y = self._m("yield", smp)
          meas["yield"] = y
+diff --git a/vertical-lab/twin/tables6.py b/vertical-lab/twin/tables6.py
+index d1b48570..c7909851 100644
+--- a/vertical-lab/twin/tables6.py
++++ b/vertical-lab/twin/tables6.py
+@@ -71,6 +71,27 @@ def _arms(S, lab=None):
+     return [(k, a) for k, a in S["arms"].items() if lab is None or a["lab"] == lab]
+ 
+ 
++def metal_lines(S) -> list:
++    """Issue 542, item 5: a few lines on metal for the arms whose rows carry bench6's ``metal`` block; [] otherwise,
++    so the page is unchanged for rows run before the block existed."""
++    arms = [(k, a) for k, a in _arms(S) if a.get("metal")]
++    if not arms:
++        return []
++    L = ["Metal, mean over the seeds that report it (issue 542): the new metal bought for a campaign's charges per "
++         "composition tested, and the share of it fused into tested parts. The share's inverse is a buy-to-test "
++         "ratio.", "",
++         "| Arm | Al: new metal a composition tested | Al: in tested parts | Cu: new metal a composition tested | "
++         "Cu: in tested parts |", "|---|---|---|---|---|"]
++    for k, a in arms:
++        cells = []
++        for camp in CAMPS:
++            m = a["metal"].get(camp)
++            cells += ([f"{m['new_kg_per_tested']:.2f} kg", f"{m['to_tested_parts']:.1%} ({m['n']} seed{'s' if m['n'] != 1 else ''})"] if m
++                      else ["-", "-"])
++        L.append(f"| {_arm_name(a)} | " + " | ".join(cells) + " |")
++    return L + [""]
++
++
+ def tables(S) -> str:
+     B = S["basis"]
+     T = S["targets"]
+@@ -163,6 +184,7 @@ def tables(S) -> str:
+                       f"{x.get('alloys_tested', 0):.0f}"]
+         L.append(f"| {_arm_name(a)} | " + " | ".join(cells) + " |")
+     L.append("")
++    L += metal_lines(S)
+ 
+     # ------------------------------------------------------------------ 3. policy and stock effects
+     L += ["## 3. Within one lab: the policy and the stock rule", "",
 diff --git a/vertical-lab/twin/tests/test_revert.py b/vertical-lab/twin/tests/test_revert.py
 new file mode 100644
-index 00000000..9eec0f26
+index 00000000..de92f910
 --- /dev/null
 +++ b/vertical-lab/twin/tests/test_revert.py
-@@ -0,0 +1,140 @@
+@@ -0,0 +1,159 @@
 +"""Issue 542's revert switch (twin/revert.py): parsing, the run's mass balance, and the pool's ledger. The switch off
 +leaving a run unchanged is checked on whole runs (notes/recycling.md in byu-vcl PR for issue 542: the same event-log
 +sha256 for #427's tree and the patched tree with the switch off)."""
@@ -667,3 +742,22 @@ index 00000000..9eec0f26
 +    empty = NS(key="onr_cu", vertical=False, _lot_truth={}, demonstrated=[], tests=[], deposits={}, rv=None)
 +    m = RV.metal_report(empty)
 +    assert m["new_kg_per_tested"] is None and m["to_tested_parts"] is None and m["buy_to_test"] is None
++
++
++def test_metal_in_the_twin_report():
++    """Issue 542, item 5: like6 averages the metal block over the seeds that have it, and tables6 adds its lines only
++    when an arm has it, so the round 6 page is unchanged for older rows."""
++    from twin import like6, tables6
++    rows = {0: {"metal": {"flaime_al": dict(new_kg_per_tested=0.6, to_tested_parts=0.03),
++                          "onr_cu": dict(new_kg_per_tested=6.0, to_tested_parts=0.10)}},
++            1: {"metal": {"flaime_al": dict(new_kg_per_tested=0.8, to_tested_parts=0.02),
++                          "onr_cu": dict(new_kg_per_tested=None, to_tested_parts=None)}},
++            2: {}}
++    m = like6.metal({"k": rows}, "k")
++    assert m["flaime_al"]["n"] == 2 and abs(m["flaime_al"]["new_kg_per_tested"] - 0.7) < 1e-12
++    assert m["onr_cu"]["n"] == 1 and abs(m["onr_cu"]["to_tested_parts"] - 0.10) < 1e-12
++    assert like6.metal({"k": {0: {}}}, "k") == {}
++    arm = dict(lab="vertical", policy="fast", stock="reorder")
++    assert tables6.metal_lines({"arms": {"k": arm}}) == []
++    lines = tables6.metal_lines({"arms": {"k": dict(arm, metal=m)}})
++    assert any("0.70 kg" in x and "2.5% (2 seeds)" in x and "10.0% (1 seed)" in x for x in lines)
