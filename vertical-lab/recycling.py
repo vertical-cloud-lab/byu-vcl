@@ -1113,7 +1113,7 @@ def figure(path: Path | None = None) -> Path:
         return 1.2 + 7.0 * (v / mx) ** 0.5
 
     top, low, outy = 51.6, 34.4, 9.9      # the first row's bottom, the second row's top, the out box's top
-    geo = {   # (start, end, arc, label centre)
+    geo = {   # (start, end, arc, label center)
         ("bar", "mach"): ((18.9, 56), (23.1, 56), 0.0, (21, 63.6)),
         ("mach", "out"): ((32, top), (32, outy), 0.0, (38.5, 30)),
         ("mach", "charge"): ((40.9, 56), (45.1, 56), 0.0, (43, 63.6)),

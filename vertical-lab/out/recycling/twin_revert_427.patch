@@ -66,7 +66,7 @@ index ae3e3898..d5ddf422 100644
      S["lookback"] = {key: lookback(A, key) for key, lab, pol, st in main_keys(A)}
 diff --git a/vertical-lab/twin/revert.py b/vertical-lab/twin/revert.py
 new file mode 100644
-index 00000000..303d9bac
+index 00000000..8a6e9fb5
 --- /dev/null
 +++ b/vertical-lab/twin/revert.py
 @@ -0,0 +1,339 @@
@@ -94,7 +94,7 @@ index 00000000..303d9bac
 +
 +**What it costs.** Each assumed, not measured; each a parameter:
 +
-+* ``cap`` 0.5: at most half a charge is revert. Foundries run aluminium charges with 30-60 % of their own returns
++* ``cap`` 0.5: at most half a charge is revert. Foundries run aluminum charges with 30-60 % of their own returns
 +  when the returns are clean and of the same alloy; the limit is oxide and hydrogen, not chemistry (notes/recycling.md
 +  has the sources). For a 0.6 mm nozzle the oxide matters more than in a casting.
 +* ``o_ppm``: oxygen the lot gains at 100 % revert: solid pieces (heel, oversize, splat, drip) carry thicker oxide than

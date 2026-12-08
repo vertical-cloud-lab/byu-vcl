@@ -615,7 +615,7 @@ What the runs show:
   never used, so the lab collects two to three times the revert it uses.
 - **Money.** In-loop revert is worth $700-4,300 a year at one a day and $5,200-31,000 at ten, as base metal. That is a
   lower bound: some designs carry master alloys at $1,500/kg (Ce), $32,000/kg (Er) or $235,000/kg (Sc) in the twin's
-  catalogue, and for those a gram of revert is worth far more.
+  catalog, and for those a gram of revert is worth far more.
   - The checks: an in-house ICP-MS run, plus about $100-200 a lot for O and N outside if every revert-bearing lot gets
     one. At one a day that is comparable to what the revert saves, so **check O and N on a sample of lots, not every
     one**.
@@ -702,8 +702,9 @@ patch.
 the first grid ran, the fix, and the final one with the metal report. The same run with the coarse cut gives
 `a158d69a6d3e` on all three: no melt in those 45 days was set too cold, and the metal report only reads. With the patch
 applied as the first grid ran it, the twin's own tests pass: `test_revert`, `test_round6b`, `test_round6c`,
-`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the final patch `test_revert` passes 9 of 9; the
-full suite, with `test_like6`, runs again once the final grid is done.
+`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the final patch they pass again with `test_like6` added:
+85 passed (`test_revert` 9, `test_like6` 3, `test_round6b` 19, `test_round6c` 14, `test_round6` 23, `test_twin` 17),
+the files side by side, the longest in 6 min 24 s. Its three warnings are torch's and BoTorch's, not the patch's.
 
 Four things for PR #427 to consider beyond the patch:
 
