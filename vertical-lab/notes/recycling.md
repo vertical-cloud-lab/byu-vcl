@@ -93,7 +93,10 @@ Files:
 
 [`out/recycling_flow.png`](../out/recycling_flow.png): where the metal goes in a year at one alloy a day, with ten a
 day in parentheses. Blue arrows are reuse in the loop, violet ones are sent out, orange is hazardous waste and the
-dashed gray is kept until the lab decides.
+dashed gray is kept until the lab decides. The charge, the machining cell and testing balance. The atomizer and the
+sieve close to within 3 %, since `waste.py`'s streams are separate estimates rather than one split of the charge. The
+printer puts out about a quarter more than the powder it prints, because "parts and plates" carries the build plates'
+share (`waste.py`'s 40 g a tested composition), which comes into the lab as plates, not powder.
 
 ## 1. Every stream, from charge to tested part
 
