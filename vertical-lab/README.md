@@ -84,7 +84,8 @@ into this branch. It changes no scene, twin or render code.
 - **The minor alloying elements mostly don't.** Five of the lab's aluminum additions (Sc, Er, Li, Ce and Zr) are
   below 1 %. Remelting can't take most elements out, so scrap is diluted or cascaded into castings instead.
 - **Designing alloys that tolerate scrap is an active field**, mostly in Europe (Leoben, Max Planck) and at MIT.
-  We found no published closed-loop experimental search with impurity tolerance as an objective.
+  The one closed loop on scrap we found designs ductile iron from 100 % scrap (*Science Advances*, October 2026) and
+  optimizes its properties at the scrap's composition; we found none with impurity tolerance as an objective.
 - **Ranked by fit with the lab:**
   1. scrap tolerance as a second objective for LPBF aluminum, starting from a 28-composition map of iron and of a
      6061-like scrap load;

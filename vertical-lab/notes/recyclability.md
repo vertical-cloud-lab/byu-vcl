@@ -52,9 +52,11 @@ ran side by side on 2026-12-08, and the figures this note leans on were checked 
     399 MPa yield and 6.8 % elongation with half the powder's carbon footprint (Monti et al. 2025). Leoben's first
     printed crossover alloy was brittle, under 1 % elongation, and its authors call for alloys co-designed with the
     process (Weidinger et al. 2026).
-- **What we did not find:** a closed-loop experimental campaign with impurity tolerance as an objective, for any alloy;
-  any study of how scandium-, erbium- or lithium-bearing AM alloys fit scrap streams; any alloy design aimed at copper
-  scrap, or a recycled-content figure for cupronickels or nickel-aluminum bronze.
+- **What we did not find:** a closed-loop experimental campaign with impurity tolerance as an objective, for any alloy
+  (the nearest, published in October 2026, designs ductile iron from 100 % scrap in a loop with casting, but optimizes
+  strength and elongation at the scrap's composition: Yang et al. 2026); any study of how scandium-, erbium- or
+  lithium-bearing AM alloys fit scrap streams; any alloy design aimed at copper scrap, or a recycled-content figure for
+  cupronickels or nickel-aluminum bronze.
 - **What fits this lab** ([section 3](#3-what-fits-the-vertical-lab)), best first:
   1. scrap tolerance as a second objective for LPBF aluminum: dose iron (and Si, Cu, Zn) into a few compositions, then
      search with tolerance as an objective. The lab's own space caps iron at 0.5 wt %, below what 6061 (0.7) or
@@ -237,7 +239,10 @@ oxide, into the gas, or staying in the metal.
   steelmaking (Raabe 2023). Estimates of the share going to ferrotitanium run from about a quarter to more than half,
   all seen only as snippets.
 - **Nickel superalloys.** Single-crystal alloys cap tramp elements at parts per million: Pb about 1, Se 0.5, Te 0.2,
-  Bi 0.2, S 3 (one patent, snippet). We found nothing on how much revert they take.
+  Bi 0.2, S 3 (one patent, snippet). Casters remelt their own revert (scrap castings, gating and the like) as a large
+  part of the charge: a Howmet patent's example heats were 60 % and 40 % revert, which carries 2-10 ppm sulfur
+  (Irvine et al. 1999), and a 2024 melting study advises raising the refining power above 40 % revert, because revert
+  slows nitrogen removal (Zhao et al. 2024, snippet). We found no industry-wide share.
 - **Stainless steel** is the closed loop the others aren't: about 95 % is collected at end of life, 70 % going back
   into stainless and 25 % into carbon steel (KIT study for ISSF, snippet). Its nickel, chromium and molybdenum make
   the scrap worth collecting and keeping apart (our reading).
@@ -348,16 +353,31 @@ oxide, into the gas, or staying in the metal.
   of yield strength against scrap usage. The work is computational (Montanelli 2026, abstract).
 - **Footprint per unit of strength.** Jarfors et al. (2020) rank aluminum's alloying elements by strength gained per
   unit of energy or greenhouse gas; manganese is among the best (via Raabe et al. 2022).
-- **Machine learning with scrap or sustainability objectives** is newer and mostly preprints:
-  - ductile iron designed from 100 % scrap, with up to 73 % higher tensile strength and 8 % lower cost, and 3-6 designs
-    tested a round (Yang et al. 2025, preprint);
+- **2026: a closed loop on scrap, for ductile iron.** Yang et al. (2026; Raabe's institute with partners in China)
+  designed ductile iron made from 100 % scrap, with more than 0.3 wt % impurities, on a production line run with a
+  digital twin. A tree search over C, Si, Mn and Cu, five process settings and the pearlite fraction, guided by neural
+  networks trained on 330 records with composition, process, microstructure and properties and about 2,400 in-house
+  virgin records with composition and properties only, picked five or six alloys a round to cast and test, and each
+  round's results went back into training. Of 17 alloys cast, 14 moved past the dataset's Pareto front, by up to 73.2 %
+  in elongation or 15.2 % in tensile strength, at 8.1 % lower cost. The other impurities come with the scrap; the
+  objective scores strength and elongation, not tolerance to a spread of scrap compositions. The authors name steels,
+  aluminum and copper alloys as next targets. (Their 2025 preprint gave the two gains the other way round.)
+- **Machine learning with scrap or sustainability objectives**, mostly designed, then tested once:
+  - recycled Al-Mg-Fe-Si-Cu-Zn casting alloys, designed by multi-objective Bayesian optimization over Thermo-Calc
+    simulations (freezing range, shrinkage, microstructure), then cast: yield strength above 95 MPa and elongation
+    like as-cast 319 (Patten 2025, Michigan Tech master's thesis, abstract);
+  - recycled aluminum alloys with iron, where four regression models ranked Fe, Y, La and their phases as the most
+    influential features and picked 0.10 wt % Sc, confirmed by casting: tensile strength up 4.37 % (Li et al. 2025,
+    abstract);
   - magnesium alloys with cost and CO2 as objectives (Li et al. 2026, preprint, abstract);
   - high-entropy alloys scored by end-of-life recycling rate (a 2024 paper in *Materials & Design*, snippet) or by
     embodied energy, supply risk and cost over 50,000 candidates (a 2026 paper in *J. Mater. Chem. A*, snippet).
 - **Nobody, as far as we found, has run a closed-loop experimental campaign with impurity or scrap tolerance as an
-  objective**, for aluminum, copper or anything else. Raabe et al. (2022) list machine learning for scrap-tolerant
-  aluminum as an open question; their worked example targets hardness. This rests on about ten searches, not a sweep
-  of the literature, and preprints move fast.
+  objective.** Yang et al. come nearest: their loop runs on scrap, but optimizes properties at the scrap's composition.
+  For aluminum, copper and AM we found no closed loop on scrap at all. Raabe et al. (2022) list machine learning for
+  scrap-tolerant aluminum as an open question; their worked example targets hardness. A 2024 review of active learning
+  for sustainable alloys names scrap-compatible alloys as a use but cites no campaign (Rao et al. 2024). This rests on
+  about sixteen searches, not a sweep of the literature, and the nearest work is two months old.
 
 ### 2.4 Sorting, composition measurement and solid-state recycling
 
@@ -483,7 +503,8 @@ Why it fits:
   forming in section 1.3); and the tensile test reads elongation, which iron takes first (section 2.1).
 - **Fe, Si, Cu and Zn are already in the space.** Only iron's cap is in the way: 0.5 wt % is below what 6061 (0.7)
   and can-body 3104 (0.8) allow, so the space can't hold the iron of two common wrought alloys at their limits.
-- **Nobody has published it**: no closed loop with tolerance as an objective (section 2.3).
+- **Nobody has published it**: no closed loop with tolerance as an objective (section 2.3). The nearest, on ductile
+  iron, comes from a group that names aluminum next, so the gap may not stay open long.
 
 **Campaign A: a dose-response map, no optimizer.**
 
@@ -539,8 +560,9 @@ and what that costs in clean strength: the experiment section 2.3 found missing.
 **Who is ahead, and the limits.**
 
 - Leoben and the Max Planck institute lead on tolerant cast and wrought alloys; HETEROCIRCAL alone is €2.0 million over
-  five years. Nagoya has the best LPBF Al-Fe results we found, and MIT leads on the system-level optimization. The
-  lab's edge is the closed loop and its speed.
+  five years. Max Planck and its partners have also run the one closed loop on scrap we found, on a production line
+  (Yang et al. 2026). Nagoya has the best LPBF Al-Fe results we found, and MIT leads on the system-level optimization.
+  The lab's edge is a closed loop on LPBF aluminum with the impurity load set on purpose, and its speed.
 - Tolerance in LPBF does not carry over to casting or rolling, which is where scrap goes. A tolerant LPBF alloy lets
   AM take scrap; it does nothing for aluminum's scrap problem.
 - AM is a sliver of aluminum: all aluminum powder, much of it flake for coatings, is about 0.66-0.67 Mt a year (market
@@ -678,13 +700,16 @@ First campaign:
 8. **Industrial scrap-tolerant alloys publish little.** RC5754 and RidgeAlloy give no amounts or properties.
 9. **Vendor life-cycle claims** (6K Additive, Continuum, PNNL) use different baselines. Only Monti et al. show their
    inventory.
-10. **The closed-loop gap** rests on about ten searches, and preprints move fast.
+10. **The closed-loop gap** rests on about sixteen searches. The nearest work (Yang et al. 2026) came out in October
+    2026 and was found only in the last pass; its authors name aluminum next.
 11. **Abstracts and snippets.** Several sources were read only that far (marked in Sources), among them Nakajima 2010
     and 2011, Daehn 2017 and 2019, Modaresi & Müller 2012, Billy & Müller 2022, Stemper 2022, Montanelli 2026,
-    Cinkilic 2022, Moodispaw 2024, Iyer 2018, Martin 2017 and the three Bayesian-optimization papers.
+    Cinkilic 2022, Moodispaw 2024, Iyer 2018, Martin 2017, Patten 2025, Li et al. 2025 and BOFN (Astudillo & Frazier
+    2021).
 12. **The MCI's equations** were decoded from font-encoded PDF text; F(X) = 0.9/X was not read.
 13. **AM's share of aluminum** has no reliable figure; the powder tonnage is from market reports.
-14. **Superalloy tramp limits** come from one patent, seen as a snippet; we found nothing on revert shares.
+14. **Superalloys.** The tramp limits come from one patent, seen as a snippet; the revert shares from another patent's
+    example heats and one melting study, not industry-wide data.
 15. **Ju Li.** That he has no metal-scrap work rests on an index search (OpenAlex) and NSF's records; talks and
     unpublished work are not covered. One battery paper's attribution to him is the indexer's.
 
@@ -692,11 +717,14 @@ First campaign:
 
 - **Searches.** 2026-12-08, from 04:11 UTC. Five searches ran side by side (rates; limits; AM; design; people and
   funding), about 280 tool calls in all, each keeping quotes, URLs and how every source was read. Sorting, the
-  Bayesian-optimization papers and the LPBF crossover paper were searched directly.
+  Bayesian-optimization papers and the LPBF crossover paper were searched directly. A last pass from 05:24 UTC (six
+  more searches on the closed-loop gap, two on superalloy revert and cupronickel scrap) found Yang et al. 2026, Patten
+  2025, Li et al. 2025 and the revert figures.
 - **Second checks.** The figures the note leans on were then checked against their sources again: the EU 2023 annex
   table; the Aluminum Association's composition limits (and our count of more than 500 active wrought registrations);
   worldsteel's 2026 booklet; Takata et al. 2025 and Weidinger et al. 2026 in full text; Monti et al. 2025; Montanelli
-  2026; the risk-measure papers; and the install call's statement on what the atomizer melts.
+  2026; Yang et al. 2026 in full text; the problem settings of Cakmak et al. 2020 and Daulton et al. 2022 in their
+  full text; and the install call's statement on what the atomizer melts.
 - **PDFs** were read as text with pypdf. None is committed, and neither are the search notes, which quote sources at
   length.
 - **No code changed.** Nothing in `twin/`, the scenes or the renders.
@@ -752,6 +780,8 @@ source.
 - `cda-cuni`: [Ind] Copper Development Association, "Wrought Copper Nickels (C70000-C73499)", https://datasheets.copper.org/wrought-copper-nickels.pdf: C70600, C71500 and welding-grade limits
 - `jrc2024`: [Gov] Buesa, Piñero, Pedauga, Rueda-Cantuche, Baldassarre, *Can circularity in Titanium metal improve EU strategic autonomy?*, JRC139576 (2024)
 - `patent-sx`: [Pat] CA2864507A1, a single-crystal superalloy's tramp limits: snippet
+- `irvine1999`: [Pat] Irvine et al. (Howmet Research), US 5,922,148, "Ultra low sulfur superalloy castings and method of making" (1999): claims and examples (Google Patents page)
+- `zhao2024`: [PR] Zhao, Gao, Yang, Liu, Li, Zhao, "Effect of Revert Addition on the Nitrogen Removal From Liquid Superalloy During Vacuum Induction Melting Process: Experimental and Simulation Studies", Metall. Mater. Trans. B 55:431-445 (2024, online 2023), doi:10.1007/s11663-023-02968-1: snippet; title and authors from Crossref
 
 **Additive manufacturing**
 
@@ -783,7 +813,10 @@ source.
 - `gaustad2010`: [PR] Gaustad, Olivetti, Kirchain, J. Ind. Ecol. 14:286 (2010), doi:10.1111/j.1530-9290.2010.00229.x: abstract
 - `gaustad2012`: [PR] Gaustad, Olivetti, Kirchain, Resour. Conserv. Recycl. (2012), doi:10.1016/j.resconrec.2011.10.010: title
 - `montanelli2026`: [Th] Montanelli, *Data-Driven Design of Recycling-Friendly Aluminium Alloys*, MIT PhD thesis (2026), https://hdl.handle.net/1721.1/165556: abstract
-- `yang2025`: [Pre] Yang, Peng, Tao, Sun, Shu, Han, Wei, Research Square (2025), doi:10.21203/rs.3.rs-7066209/v1
+- `yang2026`: [PR] Yang, Peng, Sun, Tao, Zeng, Zhang, Shu, Lu, Raabe, Han, Wei, "From scrap to prime: Designing high-performance alloys from dirty feedstocks with machine learning", Sci. Adv. 12 (2026), doi:10.1126/sciadv.aeg9183, PMC13665996 (Europe PMC); its preprint, Research Square (2025), doi:10.21203/rs.3.rs-7066209/v1, was read first
+- `patten2025`: [Th] Patten, *Machine Learning Design and Experimental Production of Recycled Aluminum Alloys with Magnesium and Iron*, MS thesis, Michigan Technological University (2025), doi:10.37099/mtu.dc.etdr/2012: abstract
+- `li2025mtc`: [PR] Li, Wang, Xue, Miao, Hou, Meng, Yang, Li, "Design of high strength and ductile recycled Al alloys by machine learning", Mater. Today Commun. 44:111929 (2025), doi:10.1016/j.mtcomm.2025.111929: abstract (Beijing Institute of Technology's record)
+- `rao2024`: [PR] Rao, Bajpai, Zhang, "Active learning strategies for the design of sustainable alloys", Phil. Trans. R. Soc. A 382:20230242 (2024), PMC11531902: searched for scrap and recycling
 - `li2026`: [Pre] Li et al., arXiv:2610.35946 (2026): abstract
 - `hea2024`: [PR] Materials & Design (2024), "Design of novel high entropy alloys based on the end-of-life recycling rate and element lifetime for cryogenic applications": snippet
 - `jmca2026`: [PR] J. Mater. Chem. A (2026), "Pareto-optimization of sustainable high-entropy alloys", https://pubs.rsc.org/en/content/articlelanding/2026/ta/d6ta02605b: snippet
@@ -796,8 +829,8 @@ source.
 - `emf2019`: [Rep] Ellen MacArthur Foundation with Granta Design, *Circularity Indicators: An Approach to Measuring Circularity. Methodology* (2015, adapted 2019): the equations are font-encoded; F(X) not read
 - `graedel2012`: [PR] Graedel et al., "Methodology of metal criticality determination", Environ. Sci. Technol. (2012): snippet of the abstract
 - `doe2023`, `usgs2022`, `usgs2025-list`: [Gov] the US DOE's 2023 critical materials for energy, and USGS's 2022 (50) and 2025 (60) critical mineral lists: the lists as published
-- `cakmak2020`: [Conf] Cakmak, Astudillo, Frazier, Zhou, "Bayesian Optimization of Risk Measures", NeurIPS 33 (2020), arXiv:2007.05554: abstract
-- `daulton2022`: [Conf] Daulton, Cakmak, Balandat, Osborne, Zhou, Bakshy, "Robust Multi-Objective Bayesian Optimization Under Input Noise", ICML, PMLR 162:4831 (2022), arXiv:2202.07549: abstract
+- `cakmak2020`: [Conf] Cakmak, Astudillo, Frazier, Zhou, "Bayesian Optimization of Risk Measures", NeurIPS 33 (2020), arXiv:2007.05554: abstract, and the problem setting in full text (HTML)
+- `daulton2022`: [Conf] Daulton, Cakmak, Balandat, Osborne, Zhou, Bakshy, "Robust Multi-Objective Bayesian Optimization Under Input Noise", ICML, PMLR 162:4831 (2022), arXiv:2202.07549: abstract, and the problem setting in full text (HTML)
 - `astudillo2021`: [Conf] Astudillo & Frazier, "Bayesian Optimization of Function Networks", NeurIPS 34 (2021), arXiv:2112.15311: abstract
 
 **People and funding**
