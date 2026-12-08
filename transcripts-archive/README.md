@@ -14,9 +14,19 @@ title, creator and sources (owners, meaning all their public repos, and/or `owne
 
 The title is how a run finds its record's earlier versions, so don't change it once published.
 
-**No extra credential.** A public repo's artifacts can be downloaded with any run's own
-`GITHUB_TOKEN`, even across accounts (tested 2026-12-05), so this needs no PAT or app key. The
-only secrets it uses are the Claude seats and Zenodo tokens the MongoDB backup already uses.
+Each archive publishes in production with its own account's token, named by the job's
+`production_token_secret` input: `ZENODO_API_TOKEN` (the BYU VCL Gmail account) for `vcl`, and
+`ZENODO_AURORA_API_TOKEN` (aurora.cloud.infra@gmail.com) for `aurora`. Nothing falls back to another
+account's token. Sandbox runs all use `ZENODO_SANDBOX_API_TOKEN`.
+
+**No PAT.** A public repo's artifacts can be downloaded with any run's own `GITHUB_TOKEN`, even
+across accounts (tested 2026-12-05), so this needs no PAT or app key. Since 2026-12-06, public
+repos upload the transcript encrypted with [age](https://age-encryption.org), because GitHub masks
+secrets in logs but never in artifacts. The collect job decrypts with the private key in
+`CLAUDE_TRANSCRIPT_AGE_IDENTITY`, a secret of the `transcripts-archive` environment, which deploys
+only from `main`. Its public half is `CLAUDE_TRANSCRIPT_AGE_RECIPIENT` (and the fallback in each
+repo's `claude.yml`); Sterling keeps the private key. Otherwise the job uses only the Claude seats
+and the Zenodo tokens the MongoDB backup already uses.
 
 1. **collect** fetches the record's `index.json`, downloads artifacts not yet in it, and cuts each
    ~20 MB transcript to about 1.5 MB: prompts, replies, thinking, every tool call, and the first
