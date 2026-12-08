@@ -3147,6 +3147,17 @@ or kept), with what that route needs (check, acceptance, cycles, cleaning and sa
   made again. And a person cleaning revert between a lot's runs makes the vertical lab's lots wait for the day shift:
   the Cu campaign made 20-30 % fewer runs. So within a lot the heel stays in the crucible, and cleaning waits for the
   lot's end.
+- **Recycling as a sustainability measure, in two numbers a campaign**
+  ([section 6](notes/recycling.md#6-a-sustainability-measure-kept-small)). **A** is the new metal bought per
+  composition tested. **B** is the share of that metal that ends in a tested part; its inverse is a buy-to-test ratio.
+  Both come from records the lab already keeps, and the twin reports both for every run, with the switch on or off.
+  - In `waste.py`'s years the lab buys about 0.6 kg of charge metal (1.3-1.5 kg of bar) per composition tested. One
+    charge of Ames Lab's smallest gas atomizer is 2-2.5 kg of aluminum, so that is 2-20 times less, because the
+    atomizer is small, not because of recycling.
+  - About 3 % of the charges' metal ends in a tested part, a buy-to-test ratio of 31-34:1. Conventionally made aircraft
+    parts run 12:1-25:1 buy-to-fly. The lab makes samples, not parts.
+  - The loop takes 9 % off A. Chips pressed back in would halve the bar figure, more than every other recycling step
+    together.
 
 ## The trays' UPSs: real units, sized tray by tray (`ups.py`)
 

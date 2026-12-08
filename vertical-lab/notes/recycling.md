@@ -581,9 +581,12 @@ to PR #427's head `8abda27` (`git apply`). It contains:
   - It adds a person's cleaning time, a sieving step for the coarse cut, and an ICP-MS check on the lot.
 - **Hooks in `twin/round6b.py`** (`Campaign6b._do_powder`): the plan, the take, the redo, the QC step and a
   `revert_report()`.
-- **`twin/bench6.py`**: the run id gets a `rev-…` suffix, and the row gets a `revert` block.
-- **`twin/tests/test_revert.py`**, 7 tests: parsing, the run's mass balance, the pool's ledger, the effects' own
-  random stream, and a cold melt's undissolved formers staying in the pool.
+- **`twin/bench6.py`**: the run id gets a `rev-…` suffix. The row gets a `revert` block when the switch is on, and a
+  `metal` block for every run: item 5's two numbers (`revert.metal_report`, section 6). They are read from records
+  the campaign keeps anyway, and nothing is drawn.
+- **`twin/tests/test_revert.py`**, 8 tests: parsing, the run's mass balance, the pool's ledger, the effects' own
+  random stream, a cold melt's undissolved formers staying in the pool, and the metal report's arithmetic on a
+  stand-in campaign.
 
 **A fix after the grid started.** The first version of the patch (the one at `bbaa358`, which the 12-run grid in
 section 3.2 ran) took every kind of revert at the run's `composition`. When a melt is set too cold, the twin's truth
@@ -594,11 +597,12 @@ the heel. It changes nothing for a melt set hot enough, and for one set too cold
 changes: the six runs were still running at this commit.
 
 **The switch off leaves a run unchanged.** A 45-day vertical, fast, seed-0 run gives the same event-log sha256
-(`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off, before the fix and after it. The same
-run with the coarse cut gives `a158d69a6d3e` before the fix and after it (no melt in those 45 days was set too cold).
-With the patch applied as the grid ran it, the twin's own tests pass: `test_revert`, `test_round6b`, `test_round6c`,
-`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the fixed patch, `test_revert`'s 7 pass; the fix touches
-only `twin/revert.py`, which the other four exercise with the switch off.
+(`464dcc432a75`) on PR #427's tree and on the patched tree with the switch off, at each version of the patch: the one
+the first grid ran, the fix, and the final one with the metal report. The same run with the coarse cut gives
+`a158d69a6d3e` on all three: no melt in those 45 days was set too cold, and the metal report only reads. With the patch
+applied as the first grid ran it, the twin's own tests pass: `test_revert`, `test_round6b`, `test_round6c`,
+`test_round6` and `test_twin`, 79 passed in 19 min 38 s. On the final patch `test_revert` passes 8 of 8; the
+full suite runs again once the final grid is done.
 
 Four things for PR #427 to consider beyond the patch:
 
@@ -714,6 +718,14 @@ What the numbers say:
 - **Build plates:** "30 resurfacings" is one vendor blog's figure; no maker publishes removal per cycle.
 - **Prices:** scrap is a yard board on one day; powder, briquetter and wire prices are vendor, marketplace or forum
   numbers. Only USGS, Test Metals and the university price list are dated and transparent.
+- **The sustainability measure (section 6):**
+  - nothing found reports the metal used per composition in conventional alloy development; the comparison with an
+    atomizer's smallest charge is ours;
+  - buy-to-fly is published for production parts of kilograms, made many times, not for test specimens;
+  - what counts as metal "in a tested part" is assumed, and the lab's own models disagree. The twin fuses 12 g a
+    screening build and 70 g an E8 plate. `waste.py` puts about 4 g and 60 g in the specimens themselves, the rest
+    being supports and contours. On `waste.py`'s figures B halves, to 1.5-1.7 % of the charges' metal. Weighing the
+    specimens after the EDM cut would settle it.
 - **Ours, not measured:**
   - every mass not from the twin or `waste.py`, including the printer's few grams of oversize, condensate and
     supports;
@@ -744,7 +756,7 @@ What the numbers say:
 - `becker2021`: [PR] Becker & Friedrich, ERZMETALL 74(4):222 (2021): off-spec Scalmalloy powder remelted in salt, over 85 % metal yield, Mg 4.6 -> 0.25-0.95 wt %
 - `smalcerz2021`: [PR] Smalcerz et al., Materials 14:6641 (2021), doi:10.3390/ma14216641: Al-6.3Zn in a vacuum induction furnace lost about 18 % of its Zn at 1,000 Pa and about 80 % at 10 Pa
 - `raza2021`: [PR] Raza, Fiegl et al., Mater. Des. 198:109358 (2021), doi:10.1016/j.matdes.2020.109358: one 550 kg AlSi10Mg loop (nitrogen, 100 um sieve, continuous top-up) over 30 months: O 0.052 -> 0.123 wt % (mostly in year 1), H 79 -> 128 ppm, D50 65 -> 64 um; the oxide grew from 4 to 38 nm, spatter's to 125 nm
-- `fiegl2021`: [PR] Fiegl, Franke, Raza et al., Mater. Des. 212:110176 (2021), doi:10.1016/j.matdes.2021.110176: parts from Raza 2021's loop at the virgin powder's settings: porosity under 1 -> about 3 %, UTS 335 -> 285 MPa, YS 222 -> 191 MPa; liquid Al dissolves about 20 times the H of solid Al
+- `fiegl2021`: [PR] Fiegl, Franke, Raza et al., Mater. Des. 212:110176 (2021), doi:10.1016/j.matdes.2021.110176: parts from Raza 2021's loop at the virgin powder's settings: porosity under 1 -> about 3 %, UTS 335 -> 285 MPa, YS 222 -> 191 MPa, elongation 3.3 -> 2.9 %; liquid Al dissolves about 20 times the H of solid Al. Its Table 2 gives the loop's powder O and H as in Raza 2021 (0.052 -> 0.123 %, 79 -> 128 ppm, read here from the PDF); the parts' own O (0.060 -> 0.070 %) and H (about 20 ppm either way) barely moved. The authors put the larger gas pores down to the reused powder's thicker oxide layer (pore nuclei, more laser energy taken up) and the strength loss mostly to oxide inclusions, not the pores
 - `drying`: [PR] Weingarten et al., J. Mater. Process. Technol. 221:112 (2015), doi:10.1016/j.jmatprotec.2015.02.013, and Li et al., Addit. Manuf. 10:10 (2016), doi:10.1016/j.addma.2016.01.003 (both via Fiegl 2021): drying AlSi10Mg powder cut part porosity, 0.5 -> 0.2-0.4 % and 3 -> 1 %
 - `smolina2022`: [PR] Smolina et al., Materials 15:5019 (2022), doi:10.3390/ma15145019: AlSi7Mg0.6, 5 cycles, no top-up, 75 um double sieve: PSD, flow, UTS (390-400 MPa) and porosity unchanged; O not measured
 - `weiss2022`: [PR, abstract] Weiss et al., JOM 74:1188 (2022), doi:10.1007/s11837-021-05080-4: AlSi10Mg, 10 jobs without refresh; properties held

@@ -98,7 +98,12 @@ SOURCES = {
                 "to 125 nm",
     "fiegl2021": "[PR] Fiegl, Franke, Raza et al., Mater. Des. 212:110176 (2021), doi:10.1016/j.matdes.2021.110176: "
                  "parts from Raza 2021's loop at the virgin powder's settings: porosity under 1 -> about 3 %, UTS "
-                 "335 -> 285 MPa, YS 222 -> 191 MPa; liquid Al dissolves about 20 times the H of solid Al",
+                 "335 -> 285 MPa, YS 222 -> 191 MPa, elongation 3.3 -> 2.9 %; liquid Al dissolves about 20 times "
+                 "the H of solid Al. Its Table 2 gives the loop's powder O and H as in Raza 2021 (0.052 -> 0.123 %, "
+                 "79 -> 128 ppm, read here from the PDF); the parts' own O (0.060 -> 0.070 %) and H (about 20 ppm "
+                 "either way) barely moved. The authors put the larger gas pores down to the reused powder's thicker "
+                 "oxide layer (pore nuclei, more laser energy taken up) and the strength loss mostly to oxide "
+                 "inclusions, not the pores",
     "drying": "[PR] Weingarten et al., J. Mater. Process. Technol. 221:112 (2015), doi:10.1016/j.jmatprotec.2015."
               "02.013, and Li et al., Addit. Manuf. 10:10 (2016), doi:10.1016/j.addma.2016.01.003 (both via Fiegl "
               "2021): drying AlSi10Mg powder cut part porosity, 0.5 -> 0.2-0.4 % and 3 -> 1 %",
@@ -945,7 +950,7 @@ def published_md(mt: dict | None = None) -> str:
 
 def twin_metrics_md() -> str:
     """Item 5's two numbers in the twin: the runs on the final patch (twin_sens_fix.json), the seeds' mean per lab and
-    revert setting, with the range in parentheses when the seeds differ. '' if the runs aren't there."""
+    revert setting; the bar's basis is A over machining.py's yield. '' if the runs aren't there."""
     f = RDIR / "twin_sens_fix.json"
     if not f.exists():
         return ""
