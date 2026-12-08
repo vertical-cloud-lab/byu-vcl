@@ -733,9 +733,10 @@ Both come from records the lab already keeps.
     (`machining.py`).
 
   Lower is better. The loop lowers it, and so would chips pressed back in as base metal.
-- **B. The share of that metal that ends in a tested part.** This is the alloy fused into the tested builds (12 g a
-  screening build, 70 g an E8 plate, the twin's figures) over the metal bought. Its inverse is the lab's
-  *buy-to-test* ratio, the counterpart of a production part's buy-to-fly.
+- **B. The share of that metal that ends in a tested part.** This is the alloy fused into the tested builds over the
+  metal bought: 12 g a screening build and 70 g an E8 plate, and for Cu a DED deposit's powder fed times its catchment,
+  about 0.6 kg (the twin's figures). Its inverse is the lab's *buy-to-test* ratio, the counterpart of a production
+  part's buy-to-fly.
 
 **How each is measured**, from the containers of section 2.5 and the records the lab keeps now:
 
