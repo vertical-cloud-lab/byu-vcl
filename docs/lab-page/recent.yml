@@ -8,10 +8,16 @@
 #
 # updated: the date of the last refresh, shown in the footer.
 
-updated: 2026-12-03
+updated: 2026-12-07
 show: 8
 
 recent:
+  - date: 2026-12-06
+    text: "A narrated 3-D tour of [the vertical cloud lab as of December 2026](https://youtu.be/ka0Jadq1s9I): the alloy route, safety and floor space."
+
+  - date: 2026-12-03
+    text: "Project pages are live for the [Digital Alloy Lab](https://vertical-cloud-lab.github.io/digital-alloy-lab/), [the vertical lab and CB 154](https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/), [CALIBER](https://vertical-cloud-lab.github.io/caliber/) and [the robot arm cell](https://vertical-cloud-lab.github.io/robot-arms/)."
+
   - date: 2026-12-01
     text: "The [MRS Fall 2026 talk](https://sgbaird.github.io/mrs-2026/), *Agentic Lifestyles for Materials Research in the Era of AI*, is online, with chapters linked to the threads and code behind each part."
 

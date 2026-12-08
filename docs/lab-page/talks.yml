@@ -37,11 +37,11 @@ talks:
     thumb: static/images/yt-EhCbsQ58AGo.jpg
 
 videos:
-  - title: "The vertical cloud lab, November 2026: the alloy route, what's new, and the digital twin (3-D)"
-    date: 2026-11-28
+  - title: "The vertical cloud lab, December 2026: the alloy route, safety and floor space (3-D, narrated)"
+    date: 2026-12-06
     length: 4 min
-    youtube: b3kamYpyCpo
-    thumb: static/images/yt-b3kamYpyCpo.jpg
+    youtube: ka0Jadq1s9I
+    thumb: static/images/yt-ka0Jadq1s9I.jpg
 
   - title: "A desktop laser powder bed fusion machine built by two mobile robot arms: planning study, round 10"
     date: 2026-11-27
