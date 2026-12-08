@@ -110,11 +110,15 @@ def sens(src, out, twin_dir=None):
                 gap_between_runs_h=dict(median=round(float(np.median(gaps)), 1), mean=round(float(np.mean(gaps)), 1),
                                         over_24h=round(float(np.mean(np.array(gaps) > 24.0)), 3), n=len(gaps))
                 if gaps else None,
-                runs_open_liquidus_70K_low=cold)
+                runs_open_liquidus_70K_low=cold,
+                metal=(sm.get("metal") or {}).get(camp))     # item 5 (the twin's report; absent in runs before it)
         rows.append(row)
     json.dump(dict(what="The twin's revert switch (issue 542, a proposal for PR #427): two-year runs on round 6c's grid "
-                        "settings, revert off, solid (heel, oversize, splat, drips) and coarse (with the coarse cut); "
-                        "one run each, so outcome differences are within one trajectory's noise.",
+                        "settings, revert off, solid (heel, oversize, splat, drips), coarse (with the coarse cut) and, "
+                        "where run, solid with no person between a lot's runs (clean_h 0); one run each, so outcome "
+                        "differences are within one trajectory's noise. 'metal' is the twin's own report of item 5's "
+                        "two numbers (new metal per composition tested, the share of it in tested parts), in runs "
+                        "made with it.",
                    source="recycling_twin.py sens over " + src, rows=rows), open(out, "w"), indent=1)
     for r in rows:
         for camp, c in r["campaigns"].items():

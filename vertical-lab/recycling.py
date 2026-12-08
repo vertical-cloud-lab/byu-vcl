@@ -186,6 +186,21 @@ SOURCES = {
     "usgs2026": "[Gov] USGS Mineral Commodity Summaries 2026, 2025 averages: Al ingot 180 c/lb, Cu cathode 490 c/lb",
     "briquetter": "[V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list "
                   "prices; marketplace hydraulic units $18,600-25,000",
+    "ames_psd": "[Gov] Ames Laboratory, Powder Synthesis and Development, FAQ (ameslab.gov, read 8 Dec 2026): the "
+                "experimental-scale gas atomizer's charge is 2-2.5 kg of Al (4-5 kg of Ni), the pilot scale's 10-12 kg "
+                "(20-25 kg); a custom alloy is priced for the whole batch even if one size cut is wanted, and the "
+                "charge 'will not result in an equal amount of powder in your desired size range'",
+    "nist_ua2025": "[Gov] NIST, Ultrasonic Atomizer (nist.gov, created 28 Aug 2025): a lab-scale system that 'requires "
+                   "less than a kilogram of feedstock' against conventional large-scale gas atomization, to support "
+                   "alloy development for AM",
+    "amazemet2025": "[T] 3D Printing Industry, 22 Jul 2025: AMAZEMET's atomization service 'starting at just 50 grams'; "
+                    "conventional gas or plasma atomization 'typically require feedstock quantities in the tens of "
+                    "kilograms'",
+    "gisario2019": "[PR] Gisario, Kazarian, Martina, Mehrpouya, J. Manuf. Syst. 53:124 (2019), "
+                   "doi:10.1016/j.jmsy.2019.08.005 (read in the authors' preprint): the buy-to-fly ratio (raw material "
+                   "bought over the finished part's mass) of conventionally made aircraft components is 12:1-25:1",
+    "sargioti2026": "[PR] Sargioti, Karaxi, Azar, Koumoulos, Appl. Sci. 16:1360 (2026), doi:10.3390/app16031360: one "
+                    "aerospace bracket, 7.3:1 by CNC machining and 1.2:1 by LPBF",
 }
 
 # ===================================================================================================== the twin's numbers
@@ -388,8 +403,12 @@ def streams() -> list:
     return [
         # -------------------------------------------------------------------- charge preparation
         St("chips", "charge", "Machining chips from the cups and plugs (56 % of the bar)", "not booked (round 21)",
-           "supplier", {"Al": (4 * chips["Al"]["chips_g"], "run"), "Cu": (4 * chips["Cu"]["chips_g"], "run")},
-           "machining.py: 44.3 g Al or 146.6 g Cu of chips a pair, 4 pairs a run",
+           "supplier", {"Al": (CHARGE_G["Al"] * chips["Al"]["chips_g"] / chips["Al"]["parts_g"], "run"),
+                        "Cu": (4 * chips["Cu"]["chips_g"], "run")},
+           "machining.py: 44.3 g Al or 146.6 g Cu of chips a 35.2 or 116.8 g pair (44 % yield). Al: the twin's 158 g "
+           "charge is cups, 1.26 g of chips a gram; Cu: the twin charges rod, so only machining.py's four pairs a run "
+           "are cut (1.56 kg a run if the whole charge were cups). In waste.py's years every charge's new metal (the "
+           "charge less its revert) is cut from bar",
            dict(check="none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and "
                       "O on the first lots",
                 limits="send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); "
@@ -645,6 +664,56 @@ def money(m: list, inl: dict) -> dict:
     return out
 
 
+# ===================================================================================================== item 5: two numbers
+FUSED_G = dict(screen=12.0, e8=70.0)   # a tested part's alloy: 12 g fused a screening build, 70 g an E8 plate (twin)
+PUCK_RECOVERY = 0.88                   # Palimaka 2020: Al chips pressed at 500 MPa, 88 % recovered as metal
+
+
+def metrics() -> dict:
+    """Item 5's two numbers for waste.py's two years (notes/recycling.md section 6):
+
+    * **A, new metal per composition tested** (kg): the metal bought, over the compositions that reached a tested
+      part. Two bases: the charges' new metal (what the twin buys) and the bar the cups are cut from (machining.py:
+      the cups are 44 % of it; the rest is chips).
+    * **B, the share of that metal in a tested part**: the alloy fused into the tested builds (12 g a screening build,
+      70 g an E8 plate, the twin's figures) over the metal bought. Its inverse is the lab's buy-to-test ratio, the
+      counterpart of a production part's buy-to-fly.
+
+    Three cases: the lab until issue 542 (nothing back into a charge), the loop as designed (the revert goes into the
+    same composition's next charge, which also saves the bar for the cups it replaces), and the chips pressed back in
+    as base metal (the optional pilot, at Palimaka's 88 %). The bar is the charges' new metal over machining.py's 44 %
+    yield. Both numbers are modeled from waste.py's rates."""
+    import waste as W
+    us = W.units()
+    wa = {r["key"]: r for r in W.amounts()["streams"]}
+    mj = json.loads((OUT / "machining.json").read_text())["bar"]
+    yld = mj["Al"]["parts_g"] / mj["Al"]["bar_g"]
+    out = dict(fused_g=FUSED_G, bar_yield=round(yld, 4), puck_recovery=PUCK_RECOVERY)
+    for name in ("one_a_day", "ten_a_day"):
+        u = us[name]
+        charge, tested = u["charge_kg"], u["tested"]
+        parts = (tested * FUSED_G["screen"] + u["full_builds"] * FUSED_G["e8"]) / 1000.0
+        revert = wa["splats_in"][name]["kg_year"] + wa["drips_in"][name]["kg_year"]
+        cases = {}
+        for case, ch, b in (("before", charge, charge / yld), ("loop", charge - revert, (charge - revert) / yld),
+                            ("chips", charge - revert, (charge - revert) / (yld + (1 - yld) * PUCK_RECOVERY))):
+            cases[case] = dict(charge_kg=round(ch, 1), bar_kg=round(b, 1),
+                               a_charge_kg=round(ch / tested, 3), a_bar_kg=round(b / tested, 3),
+                               b_charge=round(parts / ch, 4), b_bar=round(parts / b, 4),
+                               buy_to_test_charge=round(ch / parts, 1), buy_to_test_bar=round(b / parts, 1))
+        out[name] = dict(tested=round(tested, 1), compositions=round(u["compositions"], 1),
+                         tested_parts_kg=round(parts, 2), revert_kg=round(revert, 1), cases=cases)
+    out["published"] = dict(
+        a=[("Ames Lab's smallest gas atomizer, one charge", "2-2.5 kg of Al (pilot scale 10-12 kg)", "ames_psd"),
+           ("conventional gas or plasma atomization", "tens of kilograms", "amazemet2025"),
+           ("NIST's lab ultrasonic atomizer", "under 1 kg", "nist_ua2025"),
+           ("an atomization service for R&D", "from 50 g", "amazemet2025")],
+        b=[("aircraft components made conventionally", "12:1-25:1 (4-8 % in the part)", "gisario2019"),
+           ("one bracket, CNC", "7.3:1 (14 %)", "sargioti2026"),
+           ("the same bracket, LPBF", "1.2:1 (83 %)", "sargioti2026")])
+    return out
+
+
 # ===================================================================================================== the floor
 FLOOR = [
     dict(what="A revert jar per composition with an open lot (skull, splats, oversize, drips)",
@@ -667,7 +736,7 @@ FLOOR = [
     dict(what="Chips back to the supplier",
          where="the machining cell's two lidded chip bins (one per metal, already drawn)",
          cost="none; the quote asks for take-back (machining.md item 5)",
-         why="about 7 L of chips a day at ten a day: a bin fills in about three weeks"),
+         why="about 8 L of chips a day at ten a day: a 150 L bin fills in two to three weeks"),
     dict(what="Optional pilot: chip pucks as base metal",
          where="a 20 t shop press with a 20 mm die (Palimaka 2020: 500 MPa is 157 kN), on the machining cell's open "
                "floor; not placed until the pilot is agreed",
@@ -675,7 +744,7 @@ FLOOR = [
                                                "turnings"),
     dict(what="Not recommended: a chip briquetter",
          where="none", cost="$18,600-25,000 (marketplace units)",
-         why="the smallest are rated 20-100 kg/h; the lab makes 1.5 kg of Al and 4.9 kg of Cu chips a day at ten a "
+         why="the smallest are rated 20-100 kg/h; the lab makes 1.7 kg of Al and 5.8 kg of Cu chips a day at ten a "
              "day"),
 ]
 
@@ -691,7 +760,7 @@ def model() -> dict:
                      "money, time and the floor. Modeled, not weighed.",
                 twin_sha=TWIN_SHA, run_split={f: run_split(f) for f in ("Al", "Cu")},
                 assumptions=dict(usable=USABLE, p_fail=P_FAIL, cap=CAP, psd=PSD, recover=RECOVER, charge_g=CHARGE_G),
-                routes=ROUTES, streams=streams(), masses=m, inloop=inl, money=money(m, inl), floor=FLOOR,
+                routes=ROUTES, streams=streams(), masses=m, inloop=inl, money=money(m, inl), metrics=metrics(), floor=FLOOR,
                 sources=SOURCES)
 
 
@@ -777,17 +846,36 @@ def markdown(res: dict | None = None) -> str:
     for label, k, f in rows:
         a, b = mo["one_a_day"][k], mo["ten_a_day"][k]
         L.append(f"| {label} | {f(a) if f else f'{a:,.0f}'} | {f(b) if f else f'{b:,.0f}'} |")
-    L += ["<!-- /money -->", "", "<!-- floor -->", "| What | Where | Cost | Why |", "|---|---|---|---|"]
+    L += ["<!-- /money -->", "", "<!-- metrics -->"]
+    L += metrics_md(res["metrics"])
+    L += ["<!-- /metrics -->", "", "<!-- floor -->", "| What | Where | Cost | Why |", "|---|---|---|---|"]
     for f in res["floor"]:
         L.append(f"| {f['what']} | {f['where']} | {f['cost']} | {f['why']} |")
     L.append("<!-- /floor -->")
     return "\n".join(L)
 
 
+def metrics_md(mt: dict) -> list:
+    """Item 5's table for waste.py's two years: A (kg) and B (share, and buy-to-test), charges' basis with the bar's in
+    parentheses."""
+    L = ["| A year | Until issue 542 | The loop as designed | ... and the chips pressed back in (pilot) |",
+         "|---|---|---|---|"]
+    for name, words in (("one_a_day", "one a day"), ("ten_a_day", "ten a day")):
+        c = mt[name]["cases"]
+        L.append(f"| **A**, new metal a composition tested, {words} | " + " | ".join(
+            f"{c[k]['a_charge_kg']:.2f} kg ({c[k]['a_bar_kg']:.2f} kg)" for k in ("before", "loop", "chips")) + " |")
+    for name, words in (("one_a_day", "one a day"), ("ten_a_day", "ten a day")):
+        c = mt[name]["cases"]
+        L.append(f"| **B**, its share in a tested part, {words} | " + " | ".join(
+            f"{c[k]['b_charge']:.1%} ({c[k]['b_bar']:.1%}); {c[k]['buy_to_test_charge']:.0f}:1 "
+            f"({c[k]['buy_to_test_bar']:.0f}:1)" for k in ("before", "loop", "chips")) + " |")
+    return L
+
+
 def _blocks(md: str) -> dict:
     """The markdown's marked blocks: {name: text between <!-- name --> and <!-- /name -->}."""
     out = {}
-    for name in ("streams", "needs", "inloop", "money", "floor"):
+    for name in ("streams", "needs", "inloop", "money", "metrics", "floor"):
         a = md.index(f"<!-- {name} -->") + len(f"<!-- {name} -->")
         b = md.index(f"<!-- /{name} -->")
         out[name] = md[a:b].strip("\n")
@@ -801,7 +889,8 @@ REV_WORDS = {"off": "off", "solid": "solid", "coarse": "+ coarse cut"}
 def _rev_name(v) -> str:
     """A run's revert option in words: off, solid, + coarse cut, or a dict's label (solid, no person between runs)."""
     if isinstance(v, dict):
-        return {"solid-noclean": "solid, no person between runs"}.get(v.get("label"), v.get("label") or "custom")
+        return {"solid-noclean": "solid, no person between runs", "solid-clean0": "solid, no person between runs"}.get(
+            v.get("label"), v.get("label") or "custom")
     return REV_WORDS.get(str(v), str(v))
 
 
@@ -844,6 +933,50 @@ def sens_md() -> str:
     return "\n".join(L).rstrip("\n")
 
 
+def published_md(mt: dict | None = None) -> str:
+    """Item 5's published comparisons."""
+    mt = mt or metrics()
+    L = ["| Number | What | Figure | Source |", "|---|---|---|---|"]
+    for k, label in (("a", "A: metal per composition"), ("b", "B: buy-to-fly (the share in the part)")):
+        for what, fig, src in mt["published"][k]:
+            L.append(f"| {label} | {what} | {fig} | `{src}` |")
+    return "\n".join(L)
+
+
+def twin_metrics_md() -> str:
+    """Item 5's two numbers in the twin: the runs on the final patch (twin_sens_fix.json), the seeds' mean per lab and
+    revert setting, with the range in parentheses when the seeds differ. '' if the runs aren't there."""
+    f = RDIR / "twin_sens_fix.json"
+    if not f.exists():
+        return ""
+    yld = json.loads((OUT / "machining.json").read_text())["bar"]["Al"]
+    yld = yld["parts_g"] / yld["bar_g"]
+    groups = {}
+    for r in json.loads(f.read_text())["rows"]:
+        if all((r["campaigns"][c].get("metal") or {}) for c in r["campaigns"]):
+            groups.setdefault((r["lab"], _rev_name(r["revert"])), []).append(r)
+    order = {"off": 0, "solid": 1, "+ coarse cut": 2, "solid, no person between runs": 3}
+    L = ["| Lab | Revert | Seeds | Al: A, charges (bar) | Al: B, share (buy-to-test) | Al: revert share | "
+         "Cu: A, charges (bar) | Cu: B, share (buy-to-test) | Cu: revert share |",
+         "|---|---|---|---|---|---|---|---|---|"]
+
+    def mean(v):
+        return sum(v) / len(v)
+    for (lab, rev), rs in sorted(groups.items(), key=lambda kv: (kv[0][0] != "vertical", order.get(kv[0][1], 9))):
+        cells = []
+        for camp in ("flaime_al", "onr_cu"):
+            ms = [r["campaigns"][camp]["metal"] for r in rs]
+            a = [m["new_kg_per_tested"] for m in ms if m["new_kg_per_tested"]]
+            b = [m["to_tested_parts"] for m in ms if m["to_tested_parts"]]
+            sh = [r["campaigns"][camp]["revert_share"] for r in rs]
+            a_txt = f"{mean(a):.2f} kg ({mean(a) / yld:.2f} kg)" if a else ""
+            b_txt = f"{mean(b):.1%} ({1 / mean(b):.0f}:1)" if b else ""
+            sh_txt = "" if rev == "off" else f"{mean(sh):.1%}"
+            cells += [a_txt, b_txt, sh_txt]
+        L.append(f"| {lab} | {rev} | {len(rs)} | " + " | ".join(cells) + " |")
+    return "\n".join(L)
+
+
 def sources_md() -> str:
     return "\n".join(f"- `{k}`: {v}" for k, v in SOURCES.items())
 
@@ -856,6 +989,10 @@ def notes(path: Path | None = None) -> Path:
     blocks["sources"] = sources_md()
     if "<!-- sens -->" in text:
         blocks["sens"] = sens_md()
+    if "<!-- published -->" in text:
+        blocks["published"] = published_md()
+    if "<!-- twinmetrics -->" in text:
+        blocks["twinmetrics"] = twin_metrics_md()
     for name, body in blocks.items():
         a = text.index(f"<!-- {name} -->") + len(f"<!-- {name} -->")
         b = text.index(f"<!-- /{name} -->")
@@ -881,8 +1018,9 @@ COL = dict(product="#8a8984", reuse="#2a78d6", out="#6250d6", ehs="#eb6834", kep
 
 
 def flows() -> list:
-    """The year's main flows, kg: (from, to, label, one a day, ten a day, kind). waste.py's streams and units, and
-    machining.py's bar."""
+    """The year's main flows, kg: (from, to, label, one a day, ten a day, kind). waste.py's streams and units; the
+    cups and plugs are the charges' new metal (the charge less the revert it takes), cut from bar at machining.py's
+    44 % yield, so the bar, the machining cell and the charge each balance."""
     import waste as W
     res = W.amounts()
     us = res["units"]
@@ -890,11 +1028,9 @@ def flows() -> list:
 
     def y(*keys):
         return [round(sum(wa[k][n]["kg_year"] for k in keys), 1) for n in ("one_a_day", "ten_a_day")]
-    mj = json.loads((OUT / "machining.json").read_text())["bar"]
-    parts_per_run = 4 * 0.5 * (mj["Al"]["parts_g"] + mj["Cu"]["parts_g"]) / 1000
-    parts = [round(us[n]["runs"] * parts_per_run, 1) for n in ("one_a_day", "ten_a_day")]
+    parts = [round(us[n]["new_charge_kg"], 1) for n in ("one_a_day", "ten_a_day")]   # the charges' new metal
     chips = y("chips_al", "chips_cu")
-    bar = [a + b for a, b in zip(parts, chips)]
+    bar = [round(a + b, 1) for a, b in zip(parts, chips)]
     charge = [round(us[n]["charge_kg"], 1) for n in ("one_a_day", "ten_a_day")]
     good_share = 1 - 1 / W.RUN_FAIL_EVERY
     usable = [round(c * good_share * W.USABLE, 1) for c in charge]
@@ -903,7 +1039,7 @@ def flows() -> list:
     return [
         ("bar", "mach", "bar", bar, "product"),
         ("mach", "out", "chips", chips, "out"),
-        ("mach", "charge", "cups and plugs", parts, "product"),
+        ("mach", "charge", "cups and plugs: new metal", parts, "product"),
         ("charge", "atom", "charges", charge, "product"),
         ("atom", "charge", "revert: splats, skulls, drips", y("splats_in", "drips_in"), "reuse"),
         ("atom", "sieve", "powder", usable, "product"),

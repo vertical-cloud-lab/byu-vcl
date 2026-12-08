@@ -38,7 +38,7 @@ one a day (hollow) against ten a day (filled), coloured by where it goes.
   2026-07-17 and 2026-07-20). Batteries and aerosol cans are universal waste, metal scrap is recycled, and three
   waters can go down the drain only if Risk Management says so. [Who picks it up](#who-picks-it-up-and-how) has the
   procedure.
-- **How much.** About 1.9 t a year at one a day and 19 t at ten, liquids by mass (1.6 t and 17 t until issue 542
+- **How much.** About 1.8 t a year at one a day and 20 t at ten, liquids by mass (1.6 t and 17 t until issue 542
   added the machining chips). Most of it is water (polishing,
   the EDM's tank, the quench) that may be drained. What leaves through Risk Management is about **90 kg of
   combustible metal and 60 kg of chemicals a year at one a day, 0.5 t and 0.5 t at ten**, if the surplus powder is
@@ -57,7 +57,7 @@ one a day (hollow) against ten a day (filled), coloured by where it goes.
   3. **Change vacuum liners by fill, not by the calendar.** At a liner a week per vacuum the plastic weighs three
      times the fines it holds, and the liners set how often the metal bucket fills.
   4. **Recycle the metal, and reuse what the loop can** (issue 542, [`recycling.md`](recycling.md)). The machining
-     chips are the biggest metal stream: 255 kg a year at one a day and 2.3 t at ten, clean OFE copper and 4N-5N
+     chips are the biggest metal stream: 229 kg a year at one a day and 2.8 t at ten, clean OFE copper and 4N-5N
      aluminum for the supplier to take back. Then the EDM's brass wire (51 kg a year, 620 kg at ten), and the
      splats, drips, skulls and tested specimens by family. Splats, drips and cleaned skulls go back into the same
      composition's next charge when it has one (20 kg a year at one a day, 150 kg at ten); the rest is scrap.
@@ -104,9 +104,9 @@ Liquids are in L, the figure turns them into kg. The basis of each line (sources
 | SiC papers, cloths | Ordinary trash | 45 g a polish | 38 g | 14 kg | 463 g | 169 kg |
 | Gloves, wipes, N95s, tips, tubes | Ordinary trash | 0.12 kg a person-day | 0.082 kg | 30 kg | 0.43 kg | 156 kg |
 | Phenolic mounts, once archived | Ordinary trash | 20 g an alloy tested | 17 g | 6.2 kg | 206 g | 75 kg |
-| Machining chips, copper (cups and plugs) | Sent out: recycler, supplier, vendor | 293 g an atomizer run | 536 g | 196 kg | 4.9 kg | 1,795 kg |
+| Machining chips, copper (cups and plugs) | Sent out: recycler, supplier, vendor | 0.96 kg a kg of the charges' new metal | 0.48 kg | 176 kg | 5.8 kg | 2,113 kg |
+| Machining chips, aluminum (cups and plugs) | Sent out: recycler, supplier, vendor | 0.29 kg a kg of the charges' new metal | 0.15 kg | 53 kg | 1.7 kg | 638 kg |
 | Spent EDM wire (brass) | Sent out: recycler, supplier, vendor | 0.13 kg an EDM hour | 0.14 kg | 51 kg | 1.7 kg | 622 kg |
-| Machining chips, aluminum (cups and plugs) | Sent out: recycler, supplier, vendor | 89 g an atomizer run | 162 g | 59 kg | 1.5 kg | 542 kg |
 | EDM resin and filter cartridges | Sent out: recycler, supplier, vendor | 0.073 kg an EDM hour | 0.077 kg | 28 kg | 0.94 kg | 344 kg |
 | Tested specimens, sections, plates retired | Sent out: recycler, supplier, vendor | 40 g an alloy tested | 34 g | 12 kg | 412 g | 150 kg |
 | Splats and skulls: the alloy's last run | Sent out: recycler, supplier, vendor | 31 g an alloy's last run | 31 g | 11 kg | 372 g | 136 kg |
@@ -122,7 +122,7 @@ Liquids are in L, the figure turns them into kg. The basis of each line (sources
 | Reused in the loop | 20 | 153 |
 | Drain, if EHS approves | 1,082 | 12,168 |
 | Ordinary trash | 83 | 706 |
-| Sent out: recycler, supplier, vendor | 371 | 3,687 |
+| Sent out: recycler, supplier, vendor | 346 | 4,101 |
 <!-- /waste-table -->
 
 "EHS" here means BYU Risk Management's environmental programme, which runs the pickups. "Ordinary trash" and "drain"
@@ -305,8 +305,10 @@ small lots: at one a day 46 % of runs have a next run of their composition, at t
 **sent out**, by family.
 
 - **Machining chips** (new in issue 542): 56 % of every bar the machining cell turns into cups and plugs
-  (`machining.py`): 59 kg of aluminum and 196 kg of copper a year at one a day, 540 kg and 1.8 t at ten, if the lab
-  machines its own cups (#367). They are the cleanest scrap the lab makes: one metal per bin (the cell already keeps a
+  (`machining.py`): 53 kg of aluminum and 176 kg of copper a year at one a day, 640 kg and 2.1 t at ten, if the lab
+  machines its own cups (#367). The cups are cut for each charge's new metal (the charge less the revert it takes),
+  so revert going back into a charge saves its bar and its chips too. At ten a day the promotion runs' 684 g charges
+  need about 18 % more cups than the 67 pairs a day `machining.md` sized the cell for. They are the cleanest scrap the lab makes: one metal per bin (the cell already keeps a
   bin per metal), alcohol the only lubricant, no coolant oil. Back to the bar's supplier against new bar, or sold as
   No. 1 copper and clean aluminum turnings. Not back into the atomizer: chips have the most oxide per gram of any
   solid form, and the cups are what hold the charge together.
@@ -501,7 +503,7 @@ size:
 | A rule for the surplus powder: keep a reference sample, use the coarse cut (DED, the next run of a promoted alloy), melt the rest into scrap | 135 kg a year of class 4.1/4.3 powder at one a day, 1.6 t at ten; at ten a day, the difference between pickups every three weeks and every week | a policy now; a melt step later |
 | Liners changed by fill, not weekly | about three quarters of the 156 liners a year, and of their 234 L | agree it with Risk Management |
 | The waters drained, or settled and filtered | 770 L of collected liquid a year at one a day, 9.4 m³ at ten | a ruling, a settling tank |
-| Chips, brass and scrap sent out by family; splats, drips and cleaned skulls back into the composition's next charge (issue 542, [`recycling.md`](recycling.md)) | 340 kg a year sent out at one a day, 3.3 t at ten, most of it the machining chips, out of the waste stream and sold or credited against new bar; 20 kg and 150 kg a year less metal bought | bins and cans per family and composition, a habit |
+| Chips, brass and scrap sent out by family; splats, drips and cleaned skulls back into the composition's next charge (issue 542, [`recycling.md`](recycling.md)) | 310 kg a year sent out at one a day, 3.7 t at ten, most of it the machining chips, out of the waste stream and sold or credited against new bar; 20 kg and 150 kg a year back into charges and builds, which is 40 kg and 290 kg less bar bought | bins and cans per family and composition, a habit |
 | A finer atomization (a higher-frequency sonotrode, if AMAZEMET has one) | a bigger share of each charge in the printer's cut, so less surplus | a question to AMAZEMET |
 | Solvent: a two-stage sieve wash, Formlabs' Resin Washing Solution, a still at ten a day | half the sieve-wash IPA; the Form Wash stream out of D001; most of 390 L a year at ten a day | small |
 | Weck's mixed 25 mL at a time, only for the mounts that need it | three quarters of a small stream | none |

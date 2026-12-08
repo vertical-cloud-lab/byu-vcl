@@ -3112,7 +3112,7 @@ goes, and how to cut it.
 - **Reused in the loop, or sent out** (issue 542, [`notes/recycling.md`](notes/recycling.md)): `waste.py` now splits
   the old "recycle or reuse" route. Splats, drips, cleaned skulls and screening leftovers go back into the same
   composition's next charge or build when it has one: 20 kg a year at one a day, 150 kg at ten. The machining chips
-  (255 kg and 2.3 t) are the biggest metal stream, and they go out, to the supplier or a recycler.
+  (229 kg and 2.8 t) are the biggest metal stream, and they go out, to the supplier or a recycler.
 - **A waste station** under and in the ducted fume hood: its base as vented solvent and acid cabinets, an intake tray
   where a unit sets capped bottles (`waste_station.py`, [still](out/waste_station_still.png)); powder waste stays at
   the atomizer cell and never rides a MiR.
@@ -3127,14 +3127,14 @@ or kept), with what that route needs (check, acceptance, cycles, cleaning and sa
 
 ![Material flow, kg a year](out/recycling_flow.png)
 
-- **The biggest metal stream is the machining chips**: 56 % of every bar the cell turns into cups. That is 255 kg a
-  year at one alloy a day and 2.3 t at ten. They are clean, single-metal and worth the most: 4N-5N Al chips are worth
+- **The biggest metal stream is the machining chips**: 56 % of every bar the cell turns into cups. That is 229 kg a
+  year at one alloy a day and 2.8 t at ten. They are clean, single-metal and worth the most: 4N-5N Al chips are worth
   $141-406/kg as base metal and $0.3-0.7/kg as scrap turnings. They go back to the supplier.
 - **In-loop reuse helps a composition search less than production**, because metal can go back only into the same
   composition. Solid revert (skulls, splats, drips) replaces 8-10 % of an Al composition's metal in the twin's
   campaigns, against 13.5 % in production, and 10-11 % of a Cu composition's, against 12.9 %.
 - **No new floor station.** Revert goes in a jar per composition in the jar store; unfused powder goes back through the
-  sieve cell; chips stay in the cell's two bins. A briquetter isn't worth it at 6.4 kg of chips a day; a press pilot is
+  sieve cell; chips stay in the cell's two bins. A briquetter isn't worth it at 7.5 kg of chips a day; a press pilot is
   optional.
 - **Unfused powder can go back into its own lot inside every published limit.** A composition's lot is made once, so
   it is reused as a single batch, never topped up. NASA's MSFC-SPEC-3717 starts aluminum at 10 builds or 30 days, and

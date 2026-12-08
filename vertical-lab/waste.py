@@ -49,6 +49,12 @@ CHARGE_G = 300.0             # timelapse PARAMS charge_per_run
 USABLE, FINES = 0.91, 0.17   # timelapse PARAMS usable_frac (< 250 um) and fines_frac (< 63 um), the Oct 27 run
 SCREEN_G, FULL_G = 30.0, 440.0   # timelapse PARAMS screen_build_g, full_build_g
 SAMPLE_G = 15.0              # notes/alloy_powder.md: "a retained sample of the sieved 20-63 um cut, about 15 g"
+# issue 542: the revert a charge takes, and the cups cut for the rest (machining.py, out/machining.json: a pair is 35.2 g
+# of Al or 116.8 g of Cu from 79.5 or 263.4 g of bar, with 44.3 or 146.6 g of chips; half the runs Al, so by mass 23 %
+# of the cups are Al). A charge's new metal is cut from bar, so the chips scale with it, not with the runs.
+SPLAT_G, REDO_G = 31.0, 150.0
+CUP_G, CHIP_G = dict(Al=35.2, Cu=116.8), dict(Al=44.3, Cu=146.6)
+AL_CUP_SHARE = CUP_G["Al"] / (CUP_G["Al"] + CUP_G["Cu"])
 WELLS_A_NIGHT = 8            # DAL protocol.md section 4: eight wells and the stock blank, nine tubes a night
 EDM_H = dict(edm=0.75, section=0.4, edm_full=1.0)     # timelapse STEPS, h a step
 BUILD_LASER_H = dict(screen=3.0, full=6.0)            # timelapse STEPS: a 3 h build; print_full 8 h with inerting,
@@ -115,6 +121,9 @@ def units() -> dict:
         s["good_with_next"] = max(0.0, s["runs"] - s["compositions"] - s["failed_runs"])
         s["builds_with_next"] = max(0.0, s["screening_builds"] - s["tested"]) + s["promoted"]
         s["builds_last"] = s["screening_builds"] - s["builds_with_next"]
+        # the charges' new metal: the charge less the revert it takes (splats and skulls into a next run, a failed
+        # run's drips into its redo); the cups and plugs are cut for this much
+        s["new_charge_kg"] = s["charge_kg"] - (s["good_with_next"] * SPLAT_G + s["failed_runs"] * REDO_G) / 1000
     out["one_a_day"] = dict(r0, source="out/timelapse_model.json totals['1 year'] (the finale's year, with upkeep "
                                        "and failures); screening builds = tested x 7/6, mounts and spots = 2 x tested")
     out["ten_a_day"] = dict(r11, source=r11_src + "; x 365")
@@ -174,13 +183,13 @@ STREAMS = [
       workflow="chapter 3 (sieved cuts)", undecided=True),
     # ------------------------------------------------------------------ reused in the loop (issue 542)
     S("splats_in", "Splats and skulls: into the alloy's next run", "reuse",
-      "good_with_next", 31.0, "g",
+      "good_with_next", SPLAT_G, "g",
       "7 % of the charge over 250 um or on the bowl (the rest of the 9 % is in the vacuumed fines), plus a 10 g skull "
       "(DAL SOP 178: 'slag always remains at the bottom'; un-atomized metal is feedstock, not waste). Issue 542: "
       "cleaned (the skull's dross and BN ground off) and kept in the composition's own can, it goes into the same "
       "composition's next charge; only runs with a next run of their composition can do this",
       kg_per_unit=1e-3, workflow="chapter 2, atom_bn; recycling.py"),
-    S("drips_in", "Failed runs' drips: into the redo (half its charge)", "reuse", "failed_runs", 150.0, "g",
+    S("drips_in", "Failed runs' drips: into the redo (half its charge)", "reuse", "failed_runs", REDO_G, "g",
       "one run in ten drips instead of atomizing (timelapse run_fail_every); about 90 % of the charge (270 g) comes "
       "back solid (assumed). Issue 542: the redo takes it first, up to half its 300 g charge (the revert cap, "
       "notes/recycling.md)", kg_per_unit=1e-3, workflow="chapter 2; recycling.py"),
@@ -190,14 +199,17 @@ STREAMS = [
       "rebuild of a failed build, or its full plate once promoted (the twin's lots already do this, twin/instruments/"
       "reuse.py on PR #427)", kg_per_unit=1e-3, workflow="chapter 5 (depowder), sieve cell; recycling.py"),
     # ------------------------------------------------------------------ sent out: recyclers and the supplier
-    S("chips_cu", "Machining chips, copper (cups and plugs)", "out", "runs", 2 * 146.6, "g",
-      "machining.py (out/machining.json): 146.6 g of chips a Cu pair, 56 % of the bar, 4 pairs a run (67 a day for "
-      "R11's 16.8 runs), half the runs Cu (machining.md: 'assumed half and half'). Only if the lab machines its cups "
-      "(#367); bought cups leave their chips with the maker. Clean OFE Cu, cut with alcohol only: back to the supplier "
-      "or sold as No. 1 copper (notes/recycling.md)", kg_per_unit=1e-3, workflow="machining cell; recycling.py"),
-    S("chips_al", "Machining chips, aluminum (cups and plugs)", "out", "runs", 2 * 44.3, "g",
-      "machining.py: 44.3 g of chips an Al pair, 4 pairs a run, half the runs Al (as above). Clean 4N-5N Al, alcohol "
-      "only: back to the supplier against new bar, or a recycler (notes/recycling.md)", kg_per_unit=1e-3,
+    S("chips_cu", "Machining chips, copper (cups and plugs)", "out", "new_charge_kg",
+      (1 - AL_CUP_SHARE) * CHIP_G["Cu"] / CUP_G["Cu"], "kg",
+      "machining.py (out/machining.json): 146.6 g of chips a 116.8 g Cu pair, 56 % of the bar. The cups and plugs are "
+      "the charges' new metal (the charge less its revert), 77 % of it Cu by mass, half the runs Cu (machining.md: "
+      "'assumed half and half'). Only if the lab machines its cups (#367); bought cups leave their chips with the "
+      "maker. Clean OFE Cu, cut with alcohol only: back to the supplier or sold as No. 1 copper (notes/recycling.md)",
+      kg_per_unit=1.0, workflow="machining cell; recycling.py"),
+    S("chips_al", "Machining chips, aluminum (cups and plugs)", "out", "new_charge_kg",
+      AL_CUP_SHARE * CHIP_G["Al"] / CUP_G["Al"], "kg",
+      "machining.py: 44.3 g of chips a 35.2 g Al pair, 23 % of the charges' new metal by mass (as above). Clean 4N-5N "
+      "Al, alcohol only: back to the supplier against new bar, or a recycler (notes/recycling.md)", kg_per_unit=1.0,
       workflow="machining cell; recycling.py"),
     S("splats", "Splats and skulls: the alloy's last run", "out", "compositions", 31.0, "g",
       "the same 31 g, from each composition's last run: there is no next charge of it, and another composition's "
@@ -443,7 +455,7 @@ PER = {"runs": "an atomizer run", "good_runs": "a good run", "failed_runs": "a f
        "vacuums": "a vacuum a year", "rePowders": "a rePowder a year", "furnaces": "a furnace a year",
        "person_days": "a person-day", "one": "a year", "compositions": "an alloy's last run",
        "good_with_next": "a good run with a next run", "builds_with_next": "a build with a next build",
-       "builds_last": "an alloy's last build"}
+       "builds_last": "an alloy's last build", "new_charge_kg": "a kg of the charges' new metal"}
 
 
 def markdown(res: dict | None = None) -> str:

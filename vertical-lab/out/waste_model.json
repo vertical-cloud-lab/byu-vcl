@@ -35,6 +35,7 @@
    "good_with_next": 240.3,
    "builds_with_next": 81.5,
    "builds_last": 279.0,
+   "new_charge_kg": 182.6457,
    "source": "out/timelapse_model.json totals['1 year'] (the finale's year, with upkeep and failures); screening builds = tested x 7/6, mounts and spots = 2 x tested"
   },
   "ten_a_day": {
@@ -72,6 +73,7 @@
    "good_with_next": 1128.9450000000002,
    "builds_with_next": 1000.1000000000001,
    "builds_last": 3379.8999999999996,
+   "new_charge_kg": 2190.717955,
    "source": "out/bottleneck.json (PR #332's bottleneck.py), ladder R11 and consumables R11; x 365"
   }
  },
@@ -320,48 +322,48 @@
    "key": "chips_cu",
    "name": "Machining chips, copper (cups and plugs)",
    "route": "out",
-   "per": "runs",
-   "amount": 293.2,
-   "unit": "g",
-   "kg_per_unit": 0.001,
-   "basis": "machining.py (out/machining.json): 146.6 g of chips a Cu pair, 56 % of the bar, 4 pairs a run (67 a day for R11's 16.8 runs), half the runs Cu (machining.md: 'assumed half and half'). Only if the lab machines its cups (#367); bought cups leave their chips with the maker. Clean OFE Cu, cut with alcohol only: back to the supplier or sold as No. 1 copper (notes/recycling.md)",
+   "per": "new_charge_kg",
+   "amount": 0.9644736842105263,
+   "unit": "kg",
+   "kg_per_unit": 1.0,
+   "basis": "machining.py (out/machining.json): 146.6 g of chips a 116.8 g Cu pair, 56 % of the bar. The cups and plugs are the charges' new metal (the charge less its revert), 77 % of it Cu by mass, half the runs Cu (machining.md: 'assumed half and half'). Only if the lab machines its cups (#367); bought cups leave their chips with the maker. Clean OFE Cu, cut with alcohol only: back to the supplier or sold as No. 1 copper (notes/recycling.md)",
    "workflow": "machining cell; recycling.py",
    "undecided": false,
    "one_a_day": {
-    "year": 195564.4,
-    "day": 535.7929,
-    "unit": "g",
-    "kg_year": 195.56
+    "year": 176.157,
+    "day": 0.4826,
+    "unit": "kg",
+    "kg_year": 176.16
    },
    "ten_a_day": {
-    "year": 1794691.86,
-    "day": 4916.964,
-    "unit": "g",
-    "kg_year": 1794.69
+    "year": 2112.89,
+    "day": 5.7887,
+    "unit": "kg",
+    "kg_year": 2112.89
    }
   },
   {
    "key": "chips_al",
    "name": "Machining chips, aluminum (cups and plugs)",
    "route": "out",
-   "per": "runs",
-   "amount": 88.6,
-   "unit": "g",
-   "kg_per_unit": 0.001,
-   "basis": "machining.py: 44.3 g of chips an Al pair, 4 pairs a run, half the runs Al (as above). Clean 4N-5N Al, alcohol only: back to the supplier against new bar, or a recycler (notes/recycling.md)",
+   "per": "new_charge_kg",
+   "amount": 0.2914473684210526,
+   "unit": "kg",
+   "kg_per_unit": 1.0,
+   "basis": "machining.py: 44.3 g of chips a 35.2 g Al pair, 23 % of the charges' new metal by mass (as above). Clean 4N-5N Al, alcohol only: back to the supplier against new bar, or a recycler (notes/recycling.md)",
    "workflow": "machining cell; recycling.py",
    "undecided": false,
    "one_a_day": {
-    "year": 59096.2,
-    "day": 161.9074,
-    "unit": "g",
-    "kg_year": 59.1
+    "year": 53.232,
+    "day": 0.1458,
+    "unit": "kg",
+    "kg_year": 53.23
    },
    "ten_a_day": {
-    "year": 542325.03,
-    "day": 1485.822,
-    "unit": "g",
-    "kg_year": 542.33
+    "year": 638.479,
+    "day": 1.7493,
+    "unit": "kg",
+    "kg_year": 638.48
    }
   },
   {
@@ -945,7 +947,7 @@
   "one_a_day": {
    "metal": 230.9,
    "reuse": 19.6,
-   "out": 371.4,
+   "out": 346.2,
    "chem": 57.5,
    "universal": 16.5,
    "drain": 1082.4,
@@ -954,7 +956,7 @@
   "ten_a_day": {
    "metal": 2198.2,
    "reuse": 152.8,
-   "out": 3687.0,
+   "out": 4101.4,
    "chem": 486.4,
    "universal": 51.3,
    "drain": 12168.0,

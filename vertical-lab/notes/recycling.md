@@ -24,7 +24,7 @@ Files:
 ## In short
 
 - **The biggest metal stream is one nobody had booked: the machining chips.** The cell turns 56 % of every bar into
-  chips. That is 255 kg a year at one alloy a day and 2.3 t at ten, more than all the atomizer's and printer's metal
+  chips. That is 229 kg a year at one alloy a day and 2.8 t at ten, more than all the atomizer's and printer's metal
   scraps together. The chips are also the cleanest scrap the lab makes: one metal per bin, alcohol the only lubricant,
   the bar's own heat. And they are worth the most. 4N-5N aluminum chips are worth $141-406/kg as base metal and
   $0.3-0.7/kg as scrap turnings. Copper chips are worth $42-90/kg as base metal and $9-10/kg as No. 1 copper.
@@ -40,8 +40,8 @@ Files:
   - Against waste.py's schedules, only **46 % of runs at one a day and 28 % at ten** have an earlier run of their
     composition, because most alloys get a single screening run.
 - **What it saves is modest next to the chips.** In-loop revert is 18 kg a year at one a day and 127 kg at ten: $700-4,300
-  and $5,200-31,000 of metal. The chips, reused as base metal or credited by the supplier, are worth $10,000-42,000 a
-  year at one a day and $97,000-380,000 at ten.
+  and $5,200-31,000 of metal. The chips, reused as base metal or credited by the supplier, are worth $9,500-37,000 a
+  year at one a day and $114,000-449,000 at ten.
 - **The twin agrees on the shares and shows a cost the arithmetic misses: a person between runs.**
   - Its revert switch, run on round 6c's grid settings, puts revert at 8-13 % of the Al charges and 8-10 % of the Cu charges (solid), and 28-30 % and 11-13 % with the coarse cut.
   - The switch books 0.1 h of the technician's time to clean revert before a run can take it. Between back-to-back runs
@@ -61,7 +61,7 @@ Files:
     compositions' metal in one place.
   - Unfused powder goes back through the sieve cell, as the twin already assumes.
   - Chips stay in the machining cell's two bins (one per metal) and go back to the supplier.
-  - A chip briquetter is not worth buying: the smallest is rated 20-100 kg/h, against the lab's 6.4 kg a day at ten a
+  - A chip briquetter is not worth buying: the smallest is rated 20-100 kg/h, against the lab's 7.5 kg a day at ten a
     day.
   - A 20 t shop press for chip pucks is an optional pilot. It is not placed.
 - **Where the literature is thin** ([its own section](#where-the-literature-is-thin-and-which-numbers-are-ours)):
@@ -92,13 +92,19 @@ The cut shares (how much of the usable powder is in the printer's cut, above it,
 distribution (d50 55 µm for Al and 70 µm for Cu, gsd 1.6). That assumption is ours. The twin draws its own per run.
 
 The table's "twin campaign" is two years of the vertical lab's Al and Cu campaigns under BOFN-3 (round 6's event logs,
-16 seeds, the mean). Its Cu chips assume the cups are machined as `machining.py` has it. The twin itself charges Cu as
-rod pieces, which leave a saw's kerf rather than chips, so the Cu chips are an upper bound.
+16 seeds, the mean). Its Al chips are the charge's own: the 158 g charge is cups, cut at 44 % yield. Its Cu chips are
+`machining.py`'s four pairs of cups a run. The twin itself charges Cu as rod pieces, which leave a saw's kerf rather
+than chips, so the Cu chips are an upper bound for rod and a lower one if the whole 1.24 kg charge were cups.
+
+In `waste.py`'s years the cups are cut for each charge's new metal, the charge less the revert it takes. So revert
+going back into a charge saves its bar and its chips too, and the bar, the machining cell and the charge each balance
+in the figure below. At ten a day the promotion runs' 684 g charges need about 18 % more cups than the 67 pairs a day
+`machining.md` sized the cell for.
 
 <!-- streams -->
 | Stage | Stream | Al, twin | Cu, twin | Twin campaign, 2 years (vertical, BOFN-3): Al | Cu | A year at one a day | at ten | Route until now | Route proposed |
 |---|---|---|---|---|---|---|---|---|---|
-| charge | Machining chips from the cups and plugs (56 % of the bar) | 177 g a run | 586 g a run | 385 kg | 1.5 t | 255 kg | 2.3 t | not booked (round 21) | **back to the supplier** |
+| charge | Machining chips from the cups and plugs (56 % of the bar) | 199 g a run | 586 g a run | 432 kg | 1.5 t | 229 kg | 2.8 t | not booked (round 21) | **back to the supplier** |
 | atomizer | On-size powder (the printer's cut) | 86 g a good run | 873 g a good run | 172 kg | 2.1 t |  |  | printer | **back into the printer, the same lot** |
 | atomizer | Coarse powder above the cut (Al 63-250 um, Cu 150-250 um) | 56 g a good run | 59 g a good run | 111 kg | 139 kg | 135 kg | 1.6 t | keep | **kept: product, record or undecided** |
 | atomizer | Fines under the cut (Al < 20 um, Cu < 45 um) | 2.3 g a good run | 196 g a good run | 4.5 kg | 460 kg |  |  | not decided | **kept: product, record or undecided** |
@@ -494,12 +500,12 @@ running at this commit.
 | Revert back into charges (kg) | 18 | 127 |
 | ... worth, as base metal and additions (low) | $716-4,330 | $5,200-31,451 |
 | Unfused screening powder back into lots (kg) | 2 | 26 |
-| Al chips (kg) | 59 | 542 |
-| ... sold as turnings | $17-42 | $157-385 |
-| ... worth as base metal ($40-406/kg) | $2,364-23,995 | $21,693-220,186 |
-| Cu chips (kg) | 196 | 1,795 |
-| ... sold as No. 1 copper | $1,828-2,044 | $16,780-18,755 |
-| ... worth as C10100 base metal ($42-90/kg) | $8,214-17,600 | $75,377-161,522 |
+| Al chips (kg) | 53 | 638 |
+| ... sold as turnings | $15-38 | $185-453 |
+| ... worth as base metal ($40-406/kg) | $2,129-21,611 | $25,539-259,223 |
+| Cu chips (kg) | 176 | 2,113 |
+| ... sold as No. 1 copper | $1,647-1,841 | $19,756-22,080 |
+| ... worth as C10100 base metal ($42-90/kg) | $7,399-15,854 | $88,741-190,160 |
 | Last runs' revert, sent out as scrap (kg) | 19 | 209 |
 | Brass EDM wire (kg) | 51 | 622 |
 | ... sold | $314-390 | $3,826-4,747 |
@@ -532,9 +538,9 @@ running at this commit.
 | Cleaning the revert after a lot: dross and BN off the skull, splats lifted | the sieve cell's downdraft enclosure, by hand (scraper, file, natural-fiber brush); within a lot the heel and a failed run's skull stay in the crucible, so no one stands between runs | about $100 of hand tools (ours) | no powered grinder: it would make fine Al dust; a person between runs costs the lot a day-shift wait in the twin (notes/recycling.md section 3.2) |
 | Unfused LPBF powder back into its lot | the sieve cell, as now (63 um for Al), then the arm tumbles the lot's jar | none | the twin already reuses it; this only stops discarding the screening leftovers |
 | Scrap by family: each composition's last revert, specimens, failed parts, plates | a jar per family in the jar store until about a kilogram, then a lidded box per family at the dock | about $50 (ours) | sold by family through BYU Physical Facilities (notes/waste.md) |
-| Chips back to the supplier | the machining cell's two lidded chip bins (one per metal, already drawn) | none; the quote asks for take-back (machining.md item 5) | about 7 L of chips a day at ten a day: a bin fills in about three weeks |
+| Chips back to the supplier | the machining cell's two lidded chip bins (one per metal, already drawn) | none; the quote asks for take-back (machining.md item 5) | about 8 L of chips a day at ten a day: a 150 L bin fills in two to three weeks |
 | Optional pilot: chip pucks as base metal | a 20 t shop press with a 20 mm die (Palimaka 2020: 500 MPa is 157 kN), on the machining cell's open floor; not placed until the pilot is agreed | about $1,000-3,000 (ours) | 4N-5N Al chips are worth $141-406/kg as base metal and $0.3-0.7 as turnings |
-| Not recommended: a chip briquetter | none | $18,600-25,000 (marketplace units) | the smallest are rated 20-100 kg/h; the lab makes 1.5 kg of Al and 4.9 kg of Cu chips a day at ten a day |
+| Not recommended: a chip briquetter | none | $18,600-25,000 (marketplace units) | the smallest are rated 20-100 kg/h; the lab makes 1.7 kg of Al and 5.8 kg of Cu chips a day at ten a day |
 <!-- /floor -->
 
 Nothing here is placed on the floor, so `setup_lab.py fit`, `safety_other.py` and `point_of_use.py` have nothing new to
@@ -548,8 +554,8 @@ the aisle, and the repowder / sieve_cell dock check.
 - **A sieve-and-blend station for powder reuse** is the sieve cell as it is. It sieves at 63 µm already, and blending a
   few grams of return into a 30-440 g lot is a few turns of the jar by the arm.
 - **Chip briquetting: none.** The smallest industrial briquetters are rated 20-100 kg/h (RUF, WEIMA) and cost
-  $18,600-25,000 even as marketplace units. The cell makes about 7 L of chips a day at ten a day, which fills one of its
-  bins in about three weeks. If the lab wants the chips back as base metal, the smaller step is a pilot:
+  $18,600-25,000 even as marketplace units. The cell makes about 7.5 kg (8 L) of chips a day at ten a day, which fills one of its
+  150 L bins in two to three weeks. If the lab wants the chips back as base metal, the smaller step is a pilot:
   - Palimąka (2020) recovered 88 % of Al chips pressed at 500 MPa, against 57 % at 170 MPa. On a 20 mm die, 500 MPa is
     157 kN, which a 20 t shop press gives.
   - The catch is volume: a puck at 1.6 g/cm³ fills the crucible 1.7 times faster than solid metal, and the 225 cm³
@@ -607,6 +613,86 @@ Four things for PR #427 to consider beyond the patch:
    costs the lot a day-shift wait (section 3.2). A better model, and the lab's procedure, is that within a lot the heel
    and a failed run's skull are remelted where they are, in the crucible, and the rest is cleaned after the lot for the
    composition's later lots. `clean_h` 0 is the bound on that.
+
+## 6. A sustainability measure, kept small
+
+Recycling can be one of the lab's own measures, beside speed and cost, without changing what the lab is for. Two
+numbers a campaign do it. The twin reports both for every run (section 5), and both come from records the lab already
+keeps.
+
+- **A. New metal per composition tested** (kg). This is the metal bought for the campaign's charges, divided by the
+  compositions that reached a tested part. It has two bases:
+  - the charges' new metal, which is what the twin buys;
+  - the bar the cups are cut from, which is what the lab buys. The cups are 44 % of the bar; the rest is chips
+    (`machining.py`).
+
+  Lower is better. The loop lowers it, and so would chips pressed back in as base metal.
+- **B. The share of that metal that ends in a tested part.** This is the alloy fused into the tested builds (12 g a
+  screening build, 70 g an E8 plate, the twin's figures) over the metal bought. Its inverse is the lab's
+  *buy-to-test* ratio, the counterpart of a production part's buy-to-fly.
+
+**How each is measured**, from the containers of section 2.5 and the records the lab keeps now:
+
+- the metal bought: the bar heats received (kg), and each run's charge record (grams charged, grams taken from the
+  composition's revert jar);
+- the compositions tested: the test records (a design with at least one tested specimen);
+- the metal in tested parts: the build records. The 12 g and 70 g are the twin's assumptions. Weighing each build's
+  parts after the EDM cut would make the figure measured.
+
+**Why not "the fraction of metal bought that ends in a tested part or goes back into the loop"**, as the issue
+suggested? Metal that goes back into the loop is counted again when it later ends in a part or goes round again. So
+that fraction rewards metal going round more often, and it can pass 100 %. Here the loop counts as the metal it saves
+from being bought: A falls and B rises, and each gram counts once. The loop's own size is reported beside the two
+numbers, as the revert share of the charges (the twin's revert report, section 3.2).
+
+<!-- metrics -->
+| A year | Until issue 542 | The loop as designed | ... and the chips pressed back in (pilot) |
+|---|---|---|---|
+| **A**, new metal a composition tested, one a day | 0.65 kg (1.46 kg) | 0.59 kg (1.33 kg) | 0.59 kg (0.63 kg) |
+| **A**, new metal a composition tested, ten a day | 0.62 kg (1.39 kg) | 0.58 kg (1.32 kg) | 0.58 kg (0.62 kg) |
+| **B**, its share in a tested part, one a day | 2.9% (1.3%); 34:1 (78:1) | 3.2% (1.4%); 31:1 (71:1) | 3.2% (3.0%); 31:1 (34:1) |
+| **B**, its share in a tested part, ten a day | 3.1% (1.4%); 32:1 (73:1) | 3.3% (1.4%); 31:1 (69:1) | 3.3% (3.0%); 31:1 (33:1) |
+<!-- /metrics -->
+
+That table is for `waste.py`'s two years. Each cell gives the charges' basis first and the bar's in parentheses.
+"The loop as designed" is the revert of section 3.1: 18 kg a year at one a day and 127 kg at ten, with the bar it
+saves. "Chips pressed back in" is the optional pilot, at Palimąka's 88 % recovery.
+
+<!-- twinmetrics -->
+
+<!-- /twinmetrics -->
+
+**Against what is published:**
+
+<!-- published -->
+| Number | What | Figure | Source |
+|---|---|---|---|
+| A: metal per composition | Ames Lab's smallest gas atomizer, one charge | 2-2.5 kg of Al (pilot scale 10-12 kg) | `ames_psd` |
+| A: metal per composition | conventional gas or plasma atomization | tens of kilograms | `amazemet2025` |
+| A: metal per composition | NIST's lab ultrasonic atomizer | under 1 kg | `nist_ua2025` |
+| A: metal per composition | an atomization service for R&D | from 50 g | `amazemet2025` |
+| B: buy-to-fly (the share in the part) | aircraft components made conventionally | 12:1-25:1 (4-8 % in the part) | `gisario2019` |
+| B: buy-to-fly (the share in the part) | one bracket, CNC | 7.3:1 (14 %) | `sargioti2026` |
+| B: buy-to-fly (the share in the part) | the same bracket, LPBF | 1.2:1 (83 %) | `sargioti2026` |
+<!-- /published -->
+
+What the numbers say:
+
+- **A: a fraction of a conventional route's metal per composition.** The lab buys about 0.6 kg of charge metal
+  (1.3-1.5 kg of bar) per composition tested. A conventional route to an AM alloy atomizes a lot per composition, and
+  the smallest charge of Ames Lab's experimental gas atomizer is 2-2.5 kg of aluminum (10-12 kg at pilot scale). So
+  per composition the lab needs about 2-20 times less metal than one charge of a conventional atomizer, and more
+  than that against the tens of kilograms commercial atomization takes. A small atomizer is the reason, not
+  recycling. Within the lab, the loop as designed takes 9 % off A. Chips pressed back in would halve the bar figure,
+  more than every other recycling step together.
+- **B: a sample maker, not a part maker.** About 3 % of the charges' metal (1.3-1.4 % of the bar) ends in a tested
+  part, a buy-to-test ratio of 31-34:1 on the charges (69-78:1 on the bar). Conventionally made aircraft parts run
+  12:1-25:1. One bracket was 7.3:1 machined against 1.2:1 by laser powder-bed fusion. In a composition search the
+  tested parts are small (12 g), most of each composition's powder is kept or melted again, and 56 % of the bar is
+  chips. So B mostly says where the metal goes, and the chips are where it can move most.
+- **The comparisons are loose, and that is the literature's gap, not a finding.** Buy-to-fly is measured on parts of
+  kilograms made many times. Nothing found reports the metal used per composition in conventional alloy development,
+  beyond what an atomizer's charge implies. Both comparisons are ours.
 
 ## Where the literature is thin, and which numbers are ours
 
@@ -699,4 +785,9 @@ Four things for PR #427 to consider beyond the patch:
 - `meltvalue2026`: [T] MeltValue, US yard ranges on 7 Dec 2026 ($/lb): No. 1 copper 4.24-4.74, yellow brass 2.79-3.46, clean Al extrusion 0.82-1.07, Al turnings 0.13-0.32
 - `usgs2026`: [Gov] USGS Mineral Commodity Summaries 2026, 2025 averages: Al ingot 180 c/lb, Cu cathode 490 c/lb
 - `briquetter`: [V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list prices; marketplace hydraulic units $18,600-25,000
+- `ames_psd`: [Gov] Ames Laboratory, Powder Synthesis and Development, FAQ (ameslab.gov, read 8 Dec 2026): the experimental-scale gas atomizer's charge is 2-2.5 kg of Al (4-5 kg of Ni), the pilot scale's 10-12 kg (20-25 kg); a custom alloy is priced for the whole batch even if one size cut is wanted, and the charge 'will not result in an equal amount of powder in your desired size range'
+- `nist_ua2025`: [Gov] NIST, Ultrasonic Atomizer (nist.gov, created 28 Aug 2025): a lab-scale system that 'requires less than a kilogram of feedstock' against conventional large-scale gas atomization, to support alloy development for AM
+- `amazemet2025`: [T] 3D Printing Industry, 22 Jul 2025: AMAZEMET's atomization service 'starting at just 50 grams'; conventional gas or plasma atomization 'typically require feedstock quantities in the tens of kilograms'
+- `gisario2019`: [PR] Gisario, Kazarian, Martina, Mehrpouya, J. Manuf. Syst. 53:124 (2019), doi:10.1016/j.jmsy.2019.08.005 (read in the authors' preprint): the buy-to-fly ratio (raw material bought over the finished part's mass) of conventionally made aircraft components is 12:1-25:1
+- `sargioti2026`: [PR] Sargioti, Karaxi, Azar, Koumoulos, Appl. Sci. 16:1360 (2026), doi:10.3390/app16031360: one aerospace bracket, 7.3:1 by CNC machining and 1.2:1 by LPBF
 <!-- /sources -->

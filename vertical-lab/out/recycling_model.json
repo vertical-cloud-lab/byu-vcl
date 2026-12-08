@@ -104,7 +104,7 @@
    ],
    "per_twin": {
     "Al": [
-     177.2,
+     198.9976136363636,
      "run"
     ],
     "Cu": [
@@ -112,7 +112,7 @@
      "run"
     ]
    },
-   "basis": "machining.py: 44.3 g Al or 146.6 g Cu of chips a pair, 4 pairs a run",
+   "basis": "machining.py: 44.3 g Al or 146.6 g Cu of chips a 35.2 or 116.8 g pair (44 % yield). Al: the twin's 158 g charge is cups, 1.26 g of chips a gram; Cu: the twin charges rod, so only machining.py's four pairs a run are cut (1.56 kg a run if the whole charge were cups). In waste.py's years every charge's new metal (the charge less its revert) is cut from bar",
    "needs": {
     "check": "none to send out; to reuse as base metal: ICP-MS for Fe, W, Co (tool and conveyor wear) and O on the first lots",
     "limits": "send out: clean and single-metal (EN 13920: single-alloy turnings >= 90 % metal yield); reuse: the bar's own certificate (4N-5N Al, C10100 Cu), O no higher than the bar's + 100 ppm (ours)",
@@ -739,7 +739,7 @@
    "route_now": "not booked (round 21)",
    "per_twin": {
     "Al": {
-     "g": 177.2,
+     "g": 199.0,
      "per": "run"
     },
     "Cu": {
@@ -749,29 +749,29 @@
    },
    "twin_campaign": {
     "r6_vertical_bofn3_reorder": {
-     "Al": 384.81,
+     "Al": 432.15,
      "Cu": 1498.62
     },
     "r6_vertical_pkgfn3_reorder": {
-     "Al": 406.03,
+     "Al": 455.98,
      "Cu": 1509.47
     },
     "r6_vertical_fast_reorder": {
-     "Al": 446.63,
+     "Al": 501.57,
      "Cu": 931.94
     },
     "r6_conventional_bofn3_reorder": {
-     "Al": 81.14,
+     "Al": 91.12,
      "Cu": 52.63
     },
     "r6_conventional_fast_reorder": {
-     "Al": 77.41,
+     "Al": 86.94,
      "Cu": 84.51
     }
    },
    "year": {
-    "one_a_day": 254.7,
-    "ten_a_day": 2337.0
+    "one_a_day": 229.4,
+    "ten_a_day": 2751.4
    }
   },
   {
@@ -1778,23 +1778,23 @@
     4330
    ],
    "lpbf_reuse_kg": 2.1,
-   "chips_al_kg": 59.1,
-   "chips_cu_kg": 195.6,
+   "chips_al_kg": 53.2,
+   "chips_cu_kg": 176.2,
    "chips_al_as_scrap_usd": [
-    17,
-    42
+    15,
+    38
    ],
    "chips_al_as_base_usd": [
-    2364,
-    23995
+    2129,
+    21611
    ],
    "chips_cu_as_scrap_usd": [
-    1828,
-    2044
+    1647,
+    1841
    ],
    "chips_cu_as_base_usd": [
-    8214,
-    17600
+    7399,
+    15854
    ],
    "last_runs_scrap_kg": 19.2,
    "brass_kg": 51.1,
@@ -1810,23 +1810,23 @@
     31451
    ],
    "lpbf_reuse_kg": 26.0,
-   "chips_al_kg": 542.3,
-   "chips_cu_kg": 1794.7,
+   "chips_al_kg": 638.5,
+   "chips_cu_kg": 2112.9,
    "chips_al_as_scrap_usd": [
-    157,
-    385
+    185,
+    453
    ],
    "chips_al_as_base_usd": [
-    21693,
-    220186
+    25539,
+    259223
    ],
    "chips_cu_as_scrap_usd": [
-    16780,
-    18755
+    19756,
+    22080
    ],
    "chips_cu_as_base_usd": [
-    75377,
-    161522
+    88741,
+    190160
    ],
    "last_runs_scrap_kg": 209.2,
    "brass_kg": 622.1,
@@ -1894,6 +1894,131 @@
    "note": "twin/revert.py's parameters (ours); a person's time, not the atomizer's"
   }
  },
+ "metrics": {
+  "fused_g": {
+   "screen": 12.0,
+   "e8": 70.0
+  },
+  "bar_yield": 0.4428,
+  "puck_recovery": 0.88,
+  "one_a_day": {
+   "tested": 309,
+   "compositions": 360,
+   "tested_parts_kg": 5.81,
+   "revert_kg": 17.5,
+   "cases": {
+    "before": {
+     "charge_kg": 200.1,
+     "bar_kg": 451.9,
+     "a_charge_kg": 0.648,
+     "a_bar_kg": 1.463,
+     "b_charge": 0.029,
+     "b_bar": 0.0129,
+     "buy_to_test_charge": 34.5,
+     "buy_to_test_bar": 77.8
+    },
+    "loop": {
+     "charge_kg": 182.6,
+     "bar_kg": 412.5,
+     "a_charge_kg": 0.591,
+     "a_bar_kg": 1.335,
+     "b_charge": 0.0318,
+     "b_bar": 0.0141,
+     "buy_to_test_charge": 31.4,
+     "buy_to_test_bar": 71.0
+    },
+    "chips": {
+     "charge_kg": 182.6,
+     "bar_kg": 195.7,
+     "a_charge_kg": 0.591,
+     "a_bar_kg": 0.633,
+     "b_charge": 0.0318,
+     "b_bar": 0.0297,
+     "buy_to_test_charge": 31.4,
+     "buy_to_test_bar": 33.7
+    }
+   }
+  },
+  "ten_a_day": {
+   "tested": 3755.8,
+   "compositions": 4380.0,
+   "tested_parts_kg": 71.39,
+   "revert_kg": 126.8,
+   "cases": {
+    "before": {
+     "charge_kg": 2317.5,
+     "bar_kg": 5234.2,
+     "a_charge_kg": 0.617,
+     "a_bar_kg": 1.394,
+     "b_charge": 0.0308,
+     "b_bar": 0.0136,
+     "buy_to_test_charge": 32.5,
+     "buy_to_test_bar": 73.3
+    },
+    "loop": {
+     "charge_kg": 2190.7,
+     "bar_kg": 4947.8,
+     "a_charge_kg": 0.583,
+     "a_bar_kg": 1.317,
+     "b_charge": 0.0326,
+     "b_bar": 0.0144,
+     "buy_to_test_charge": 30.7,
+     "buy_to_test_bar": 69.3
+    },
+    "chips": {
+     "charge_kg": 2190.7,
+     "bar_kg": 2347.7,
+     "a_charge_kg": 0.583,
+     "a_bar_kg": 0.625,
+     "b_charge": 0.0326,
+     "b_bar": 0.0304,
+     "buy_to_test_charge": 30.7,
+     "buy_to_test_bar": 32.9
+    }
+   }
+  },
+  "published": {
+   "a": [
+    [
+     "Ames Lab's smallest gas atomizer, one charge",
+     "2-2.5 kg of Al (pilot scale 10-12 kg)",
+     "ames_psd"
+    ],
+    [
+     "conventional gas or plasma atomization",
+     "tens of kilograms",
+     "amazemet2025"
+    ],
+    [
+     "NIST's lab ultrasonic atomizer",
+     "under 1 kg",
+     "nist_ua2025"
+    ],
+    [
+     "an atomization service for R&D",
+     "from 50 g",
+     "amazemet2025"
+    ]
+   ],
+   "b": [
+    [
+     "aircraft components made conventionally",
+     "12:1-25:1 (4-8 % in the part)",
+     "gisario2019"
+    ],
+    [
+     "one bracket, CNC",
+     "7.3:1 (14 %)",
+     "sargioti2026"
+    ],
+    [
+     "the same bracket, LPBF",
+     "1.2:1 (83 %)",
+     "sargioti2026"
+    ]
+   ]
+  }
+ },
  "floor": [
   {
    "what": "A revert jar per composition with an open lot (skull, splats, oversize, drips)",
@@ -1923,7 +2048,7 @@
    "what": "Chips back to the supplier",
    "where": "the machining cell's two lidded chip bins (one per metal, already drawn)",
    "cost": "none; the quote asks for take-back (machining.md item 5)",
-   "why": "about 7 L of chips a day at ten a day: a bin fills in about three weeks"
+   "why": "about 8 L of chips a day at ten a day: a 150 L bin fills in two to three weeks"
   },
   {
    "what": "Optional pilot: chip pucks as base metal",
@@ -1935,7 +2060,7 @@
    "what": "Not recommended: a chip briquetter",
    "where": "none",
    "cost": "$18,600-25,000 (marketplace units)",
-   "why": "the smallest are rated 20-100 kg/h; the lab makes 1.5 kg of Al and 4.9 kg of Cu chips a day at ten a day"
+   "why": "the smallest are rated 20-100 kg/h; the lab makes 1.7 kg of Al and 5.8 kg of Cu chips a day at ten a day"
   }
  ],
  "sources": {
@@ -1998,31 +2123,36 @@
   "umontana2025": "[V] University of Montana, from 1 Oct 2025: ICP-MS $43.75-50 a sample (external), nitric microwave digestion $26",
   "meltvalue2026": "[T] MeltValue, US yard ranges on 7 Dec 2026 ($/lb): No. 1 copper 4.24-4.74, yellow brass 2.79-3.46, clean Al extrusion 0.82-1.07, Al turnings 0.13-0.32",
   "usgs2026": "[Gov] USGS Mineral Commodity Summaries 2026, 2025 averages: Al ingot 180 c/lb, Cu cathode 490 c/lb",
-  "briquetter": "[V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list prices; marketplace hydraulic units $18,600-25,000"
+  "briquetter": "[V] RUF's smallest briquetter (RAP) 20-100 kg/h, WEIMA's compact presses from 40 kg/h, no list prices; marketplace hydraulic units $18,600-25,000",
+  "ames_psd": "[Gov] Ames Laboratory, Powder Synthesis and Development, FAQ (ameslab.gov, read 8 Dec 2026): the experimental-scale gas atomizer's charge is 2-2.5 kg of Al (4-5 kg of Ni), the pilot scale's 10-12 kg (20-25 kg); a custom alloy is priced for the whole batch even if one size cut is wanted, and the charge 'will not result in an equal amount of powder in your desired size range'",
+  "nist_ua2025": "[Gov] NIST, Ultrasonic Atomizer (nist.gov, created 28 Aug 2025): a lab-scale system that 'requires less than a kilogram of feedstock' against conventional large-scale gas atomization, to support alloy development for AM",
+  "amazemet2025": "[T] 3D Printing Industry, 22 Jul 2025: AMAZEMET's atomization service 'starting at just 50 grams'; conventional gas or plasma atomization 'typically require feedstock quantities in the tens of kilograms'",
+  "gisario2019": "[PR] Gisario, Kazarian, Martina, Mehrpouya, J. Manuf. Syst. 53:124 (2019), doi:10.1016/j.jmsy.2019.08.005 (read in the authors' preprint): the buy-to-fly ratio (raw material bought over the finished part's mass) of conventionally made aircraft components is 12:1-25:1",
+  "sargioti2026": "[PR] Sargioti, Karaxi, Azar, Koumoulos, Appl. Sci. 16:1360 (2026), doi:10.3390/app16031360: one aerospace bracket, 7.3:1 by CNC machining and 1.2:1 by LPBF"
  },
  "flows": [
   {
    "src": "bar",
    "dst": "mach",
    "what": "bar",
-   "kg_year_one_a_day": 457.5,
-   "kg_year_ten_a_day": 4197.8,
+   "kg_year_one_a_day": 412.0,
+   "kg_year_ten_a_day": 4942.1,
    "kind": "product"
   },
   {
    "src": "mach",
    "dst": "out",
    "what": "chips",
-   "kg_year_one_a_day": 254.7,
-   "kg_year_ten_a_day": 2337.0,
+   "kg_year_one_a_day": 229.4,
+   "kg_year_ten_a_day": 2751.4,
    "kind": "out"
   },
   {
    "src": "mach",
    "dst": "charge",
-   "what": "cups and plugs",
-   "kg_year_one_a_day": 202.8,
-   "kg_year_ten_a_day": 1860.8,
+   "what": "cups and plugs: new metal",
+   "kg_year_one_a_day": 182.6,
+   "kg_year_ten_a_day": 2190.7,
    "kind": "product"
   },
   {
