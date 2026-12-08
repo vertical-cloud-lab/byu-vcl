@@ -1,5 +1,5 @@
 diff --git a/vertical-lab/twin/bench6.py b/vertical-lab/twin/bench6.py
-index ecdf2a67..a540ee3f 100644
+index ecdf2a67..cd7c4055 100644
 --- a/vertical-lab/twin/bench6.py
 +++ b/vertical-lab/twin/bench6.py
 @@ -295,8 +295,13 @@ def run_id(cfg):
@@ -17,22 +17,24 @@ index ecdf2a67..a540ee3f 100644
              continue
          parts.append(f"{k}-{o[k]}")
      base = DAYS6C if r6c else DAYS         # the days are named when they differ from the round's horizon
-@@ -455,6 +460,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
+@@ -455,6 +460,11 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
                            for d in sorted(c["demonstrated"], key=lambda d: d["t_h"])])
      out["r4"] = tw.report()
      out["r6"] = r6
 +    rvs = {k: c.revert_report() for k, c in tw.campaigns.items() if getattr(c, "rv", None) is not None}
 +    if rvs:                                        # issue 542: what the revert switch did (absent when it is off)
 +        out["revert"] = rvs
++    from twin import revert as RV                  # issue 542, item 5: new metal per composition tested, and the
++    out["metal"] = {k: RV.metal_report(c) for k, c in tw.campaigns.items()}   # share of it in tested parts
      if getattr(tw, "r6c", None) is not None:       # round 6c: the run read at two, three, five and ten years
          from twin import round6c as R6C
          out["readouts"] = R6C.readouts(tw, out)
 diff --git a/vertical-lab/twin/revert.py b/vertical-lab/twin/revert.py
 new file mode 100644
-index 00000000..18c12657
+index 00000000..303d9bac
 --- /dev/null
 +++ b/vertical-lab/twin/revert.py
-@@ -0,0 +1,300 @@
+@@ -0,0 +1,339 @@
 +"""Revert: the atomizer's own metal back into a later charge of the same composition (issue 542; a proposal for PR
 +427, off unless a run's options ask for it: ``opts['revert']``).
 +
@@ -333,6 +335,45 @@ index 00000000..18c12657
 +        if prices_usd_kg is not None:
 +            out["usd_saved_at_mean_price"] = round(taken / 1000.0 * prices_usd_kg, 2)
 +        return out
++
++
++# ---------------------------------------------------------------------------- issue 542, item 5: two numbers a campaign
++def metal_report(c) -> dict:
++    """The campaign's metal, for two sustainability numbers (notes/recycling.md section 6). It reads only records the
++    campaign keeps anyway and draws nothing, so it is the same with the revert switch on or off, and it is reported for
++    every round 6 run.
++
++    * ``new_kg_per_tested``: the metal bought for the atomizer's charges (everything charged, failed runs and redos
++      included, less what came from the revert pool) over the compositions that reached a tested part (a scored build
++      or deposit, ``demonstrated``).
++    * ``to_tested_parts``: the share of that metal that ends in a tested part: 12 g fused in each tested screening
++      build and 70 g in each E8 plate (``Campaign.PRINT_FUSED_G``, ``E8_FUSED_G``), and a scored large DED deposit's
++      caught metal (the grams fed times the truth's catchment). ``buy_to_test`` is its inverse.
++
++    The bar's machining chips are not in it: the twin buys a charge's mass, not the bar it is cut from."""
++    charged = sum(float(r.get("charge_g") or 0.0) for L in getattr(c, "_lot_truth", {}).values()
++                  for r in (L.get("runs") or []))
++    rv = getattr(c, "rv", None)
++    revert = float(sum(x["revert_g"] for x in rv.log)) if rv is not None else 0.0
++    new = charged - revert
++    tested = {d["design"] for d in c.demonstrated}
++    if c.key == "flaime_al":
++        fused = {t["build"]: (c.E8_FUSED_G if t.get("e8") else c.PRINT_FUSED_G) for t in c.tests}
++        parts, n_parts = float(sum(fused.values())), len(fused)
++    else:
++        fed = 1000.0 if getattr(c, "vertical", True) else 2000.0      # campaign.py's large deposit
++        parts, n_parts = 0.0, 0
++        for i, D in c.deposits.items():
++            if D.get("scored"):
++                pt = (getattr(c, "_part_truth", {}).get(i) or {}).get("parts") or []
++                parts += fed * (float(np.mean([p["catchment"] for p in pt])) if pt else 0.6)
++                n_parts += 1
++    return dict(charged_kg=round(charged / 1000.0, 3), revert_kg=round(revert / 1000.0, 3),
++                new_kg=round(new / 1000.0, 3), tested=len(tested), tested_parts=n_parts,
++                tested_parts_kg=round(parts / 1000.0, 3),
++                new_kg_per_tested=round(new / 1000.0 / len(tested), 4) if tested else None,
++                to_tested_parts=round(parts / new, 5) if new > 0 else None,
++                buy_to_test=round(new / parts, 2) if parts > 0 else None)
 diff --git a/vertical-lab/twin/round6b.py b/vertical-lab/twin/round6b.py
 index d60a57cc..fc505258 100644
 --- a/vertical-lab/twin/round6b.py
@@ -482,10 +523,10 @@ index d60a57cc..fc505258 100644
          meas["yield"] = y
 diff --git a/vertical-lab/twin/tests/test_revert.py b/vertical-lab/twin/tests/test_revert.py
 new file mode 100644
-index 00000000..8f736934
+index 00000000..9eec0f26
 --- /dev/null
 +++ b/vertical-lab/twin/tests/test_revert.py
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,140 @@
 +"""Issue 542's revert switch (twin/revert.py): parsing, the run's mass balance, and the pool's ledger. The switch off
 +leaving a run unchanged is checked on whole runs (notes/recycling.md in byu-vcl PR for issue 542: the same event-log
 +sha256 for #427's tree and the patched tree with the switch off)."""
@@ -596,3 +637,33 @@ index 00000000..8f736934
 +    rv = RV.Revert(p, "flaime_al", seed=0)
 +    rv.add(1, dict(run, undissolved={}), 158.0, 225)
 +    assert rv.pool[1]["comp"]["Zr"] == pytest.approx(0.3)
++
++
++def test_metal_report_two_numbers():
++    """Item 5's numbers read the campaign's own records: new metal (charged less revert) over compositions tested, and
++    the share of it in tested parts (12 g a screening build, 70 g an E8 plate; a large deposit's caught metal)."""
++    from types import SimpleNamespace as NS
++    runs = [dict(charge_g=158.0), dict(charge_g=158.0), dict(charge_g=158.0, failed=True)]
++    al = NS(key="flaime_al", _lot_truth={1: dict(runs=runs[:2]), 2: dict(runs=runs[2:]), 3: dict()},
++            demonstrated=[dict(design=7), dict(design=7), dict(design=8)],
++            tests=[dict(build=1, e8=False), dict(build=1, e8=False), dict(build=2, e8=True)],
++            PRINT_FUSED_G=12.0, E8_FUSED_G=70.0, rv=None)
++    m = RV.metal_report(al)
++    assert m["charged_kg"] == pytest.approx(0.474) and m["revert_kg"] == 0.0 and m["new_kg"] == pytest.approx(0.474)
++    assert m["tested"] == 2 and m["tested_parts"] == 2 and m["tested_parts_kg"] == pytest.approx(0.082)
++    assert m["new_kg_per_tested"] == pytest.approx(0.237)
++    assert m["to_tested_parts"] == pytest.approx(82.0 / 474.0, rel=1e-4)
++    assert m["buy_to_test"] == pytest.approx(474.0 / 82.0, rel=1e-3)
++    rv = RV.Revert(RV.of(dict(revert="solid")), "flaime_al", seed=0)
++    rv.log = [dict(revert_g=50.0), dict(revert_g=0.0)]
++    m = RV.metal_report(NS(**dict(vars(al), rv=rv)))
++    assert m["revert_kg"] == pytest.approx(0.05) and m["new_kg"] == pytest.approx(0.424)
++    cu = NS(key="onr_cu", vertical=True, _lot_truth={1: dict(runs=[dict(charge_g=1240.0)] * 3)},
++            demonstrated=[dict(design=3)], tests=[], deposits={5: dict(scored=True), 6: dict()},
++            _part_truth={5: dict(parts=[dict(catchment=0.5)])}, rv=None)
++    m = RV.metal_report(cu)
++    assert m["tested_parts"] == 1 and m["tested_parts_kg"] == pytest.approx(0.5)
++    assert m["new_kg_per_tested"] == pytest.approx(3.72)
++    empty = NS(key="onr_cu", vertical=False, _lot_truth={}, demonstrated=[], tests=[], deposits={}, rv=None)
++    m = RV.metal_report(empty)
++    assert m["new_kg_per_tested"] is None and m["to_tested_parts"] is None and m["buy_to_test"] is None

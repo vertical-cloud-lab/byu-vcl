@@ -38,7 +38,7 @@ row = json.loads(json.dumps(B2._jsonable(out)))
 open(os.path.join(a.out, rid + ".row.json.xz"), "wb").write(lzma.compress(json.dumps(row).encode(), preset=6))
 summ = dict(run_id=rid, cfg=cfg, events_sha256=sha, cpu_s=round(time.process_time() - c0, 1),
             wall_s=round(time.time() - t0, 1), campaigns={}, revert=row.get("revert"),
-            readouts=row.get("readouts"), spend_totals=row["r6"]["spend"]["totals"])
+            readouts=row.get("readouts"), spend_totals=row["r6"]["spend"]["totals"], metal=row.get("metal"))
 for k, c in row["campaigns"].items():
     summ["campaigns"][k] = {kk: c.get(kk) for kk in ("spent", "best_new", "n_new_alloys", "n_lots", "n_builds",
                                                      "n_designs", "spend_by", "per_alloy", "n_alloys_made")}
