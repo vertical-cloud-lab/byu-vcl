@@ -72,6 +72,29 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Recyclability of metals and alloys: a literature note (issue 545, 2026-12-08)
+
+[Issue #545](https://github.com/vertical-cloud-lab/byu-vcl/issues/545) asks how far metals can be recycled and what
+research this lab could do on it, after PR #544 found that reusing the lab's own scrap matters little. The answer is
+[`notes/recyclability.md`](notes/recyclability.md), on [PR #546](https://github.com/vertical-cloud-lab/byu-vcl/pull/546)
+into this branch. It changes no scene, twin or render code.
+
+- **The base metals go round.** Aluminum, copper, iron, nickel, titanium, cobalt and chromium are all in UNEP's top
+  bin for end-of-life recycling, above 50 %.
+- **The minor alloying elements mostly don't.** Four of the lab's aluminum additions (Sc, Er, Li and Ce) are below
+  1 %. Remelting can't take most elements out, so scrap is diluted or cascaded into castings instead.
+- **Designing alloys that tolerate scrap is an active field**, mostly in Europe (Leoben, Max Planck) and at MIT.
+  We found no published closed-loop experimental search with impurity tolerance as an objective.
+- **Ranked by fit with the lab:**
+  1. scrap tolerance as a second objective for LPBF aluminum, starting from a 28-composition map of iron and of a
+     6061-like scrap load;
+  2. crossover Al-Mg-Zn(-Cu) alloys made for LPBF, which Leoben printed in 2026 at under 1 % elongation;
+  3. upcycling a known scrap with the atomizer;
+  4. a recyclability score in the twin;
+  5. cupronickels that tolerate copper scrap, the weakest.
+
+  Sorting, solid-state recycling, refining, and steel, titanium and nickel alloys don't fit the lab.
+
 ## Round 21, part 4: the highlight and the overview, recut from the kept files (2026-12-06)
 
 Sterling on PR #318 (2026-12-06): "Round 21, part 4: recut the 3:46 highlight and the one-minute overview from round

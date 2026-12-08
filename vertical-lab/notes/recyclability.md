@@ -123,7 +123,7 @@ What recycling saves, per metric ton (t):
 What the tables say:
 
 - **The base metals go round.** Iron, aluminum, copper, nickel, chromium and cobalt are valuable, are collected, and
-  are recycled at end of life at 50-90 %. Recycled content is lower because demand grows faster than products are
+  are all above 50 % end-of-life recycling (UNEP's own values for them run from 42 to 93 %). Recycled content is lower because demand grows faster than products are
   discarded: Raabe (2023) puts demand above the available scrap "by about two-thirds".
 - **The minor alloying elements are lost by dilution.** Scandium, lithium, vanadium, zirconium and the rare earths
   are below 1 % by UNEP's measure. Their atoms are not destroyed: they ride along in the base metal's scrap, where at
