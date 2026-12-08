@@ -1,0 +1,71 @@
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "pick_up_tip"}
+{"args": ["35.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "set_attached_tip_extension"}
+{"args": ["600.0", "120.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "120.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["600.0", "120.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "120.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["600.0", "120.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "120.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["600.0", "120.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "120.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["600.0", "120.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "120.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "drop_tip"}
+{"args": [], "cls": "OpentronsPipette", "kwargs": {}, "method": "clear_attached_tip_extension"}
+{"args": [], "cls": "OpentronsPipette", "kwargs": {}, "method": "clear_attached_tip_extension"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}

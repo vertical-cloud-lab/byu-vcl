@@ -1,0 +1,31 @@
+ M packages/core/src/cubos/gantry/gantry_config.py
+ M packages/core/src/cubos/gantry/gantry_driver/driver.py
+ M packages/core/src/cubos/gantry/instrument_loader.py
+ M packages/core/src/cubos/gantry/instrument_mount.py
+ M packages/core/src/cubos/instruments/base_instrument.py
+ M packages/core/src/cubos/instruments/pipette/models.py
+ M packages/core/src/cubos/instruments/pipette/vendors/opentrons.py
+ M packages/core/src/cubos/instruments/registry.py
+ M packages/core/src/cubos/instruments/registry.yaml
+ M packages/core/src/cubos/protocol_engine/commands/__init__.py
+ M packages/core/src/cubos/protocol_engine/commands/_summaries.py
+ M packages/core/src/cubos/protocol_engine/setup_validator.py
+ M packages/core/src/cubos/tools/calibrate_gantry.py
+ M packages/core/src/cubos/tools/calibration/multi_instrument_calibration.py
+ M packages/core/src/cubos/validation/bounds.py
+ M packages/core/src/cubos/validation/protocol_semantics.py
+ M packages/core/tests/gantry/driver/test_gantry_driver.py
+ M packages/core/tests/instruments/pipette/test_pipette.py
+ M packages/core/tests/instruments/test_registry.py
+ M packages/core/tests/validation/test_pipette_tip_state.py
+?? packages/core/src/cubos/instruments/stirrer/__init__.py
+?? packages/core/src/cubos/instruments/stirrer/exceptions.py
+?? packages/core/src/cubos/instruments/stirrer/interface.py
+?? packages/core/src/cubos/instruments/stirrer/models.py
+?? packages/core/src/cubos/instruments/stirrer/vendors/__init__.py
+?? packages/core/src/cubos/instruments/stirrer/vendors/_sim.py
+?? packages/core/src/cubos/instruments/stirrer/vendors/mock.py
+?? packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
+?? packages/core/src/cubos/protocol_engine/commands/stir.py
+?? packages/core/tests/instruments/stirrer/__init__.py
+?? packages/core/tests/instruments/stirrer/test_stirrer.py

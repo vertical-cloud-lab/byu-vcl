@@ -532,9 +532,12 @@ ends as a link that a person clicks, and the PR opens under their name.
    `main` refuses anything else (and deletion), so if it's refused, the fork's `main` has commits
    of its own: say so and stop.
 2. **Follow CubOS's own rules.** Read its `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`, and
-   run its tests before pushing. The CubXL runs CubOS `496819c` plus the patches in byu-vcl's
-   [`cubos/patches/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/main/cubos/patches).
-   Port a change onto current upstream `main`; don't send a patch against `496819c`.
+   run its tests before pushing. Since 2026-12-08 the CubXL runs CubOS `148c0b7`: upstream
+   `0f58bbe` plus the fork's stirrer commits and two byu-vcl patches (`p20-gen2-plunger-constants`,
+   `tipped-hover-clamp-0f58bbe`), from the fork branch `claude/vcl-133-cubxl-pi-20261208`. Don't
+   update it with the Operator UI's in-app updater, which would drop those commits. The triage,
+   checks and rollback are in byu-vcl's `cubos/results/cubos_update_20261208/README.md`.
+   Port a change onto current upstream `main`; don't send a patch against the Pi's branch.
 3. **Push the branch to the fork:**
    `git push git@github.com:vertical-cloud-lab/CubOS.git claude/vcl-<issue>-<slug>`.
    Never push to the fork's `main` except the sync above, and never force-push a branch someone

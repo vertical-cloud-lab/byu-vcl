@@ -1,0 +1,15 @@
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "pick_up_tip"}
+{"args": ["35.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "set_attached_tip_extension"}
+{"args": ["20.0", "50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "aspirate"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "capture_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "blowout"}
+{"args": ["50.0"], "cls": "OpentronsPipette", "kwargs": {}, "method": "drop_tip"}
+{"args": [], "cls": "OpentronsPipette", "kwargs": {}, "method": "clear_attached_tip_extension"}
+{"args": [], "cls": "OpentronsPipette", "kwargs": {}, "method": "clear_attached_tip_extension"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "release_cap"}
+{"args": [], "cls": "PawduinoCapper", "kwargs": {}, "method": "read_cap_present"}

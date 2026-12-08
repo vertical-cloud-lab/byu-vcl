@@ -1,0 +1,11 @@
+{"args": ["600.0", "20.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_stirrer_params"}
+{"args": ["600.0", "20.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_stirrer_params"}
+{"args": ["30.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "wait_until_stopped"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "get_stirrer_params"}
+{"args": ["600.0", "60.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_stirrer_params"}
+{"args": ["600.0", "60.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_stirrer_params"}
+{"args": ["0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_stirrer_params"}
+{"args": ["0", "None"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_stirrer_params"}
+{"args": [], "cls": "StirrerInstrument", "kwargs": {}, "method": "stop"}
+{"args": ["0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_stirrer_params"}
+{"args": ["0", "None"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_stirrer_params"}

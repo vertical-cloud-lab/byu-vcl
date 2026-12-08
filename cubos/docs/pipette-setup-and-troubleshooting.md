@@ -356,7 +356,12 @@ reconnecting the limit switch, which reads clear on the direct wiring (§20.3).
 | `../patches/tmc2209-softwareserial-read.patch` | makes the janelia TMC2209 read path work on an AVR at all |
 | `../patches/tipped-hover-clamp*.patch` | lets a tipped pipette travel on a machine whose ceiling is below `safe_z + tip` |
 | `../patches/pipette-connect-tolerate-failed-home*.patch` | the escape hatch for an unreferenced plunger — **not a bug fix**, remove once homing works |
-| `../patches/grbl-prompt-status-polling.patch` | the status-polling half of Alex's CubOS PR #351, backported to `496819c`; removes the 2 s wait after every G-code (see [Speed](#speed)). **Not applied to the Pi** |
+| `../patches/grbl-prompt-status-polling.patch` | the status-polling half of Alex's CubOS PR #351, backported to `496819c`; removes the 2 s wait after every G-code (see [Speed](#speed)). Applied 2026-10-01; dropped 2026-12-08, when upstream [#375](https://github.com/Ursa-Laboratories/CubOS/pull/375) fixed it |
+
+**Since 2026-12-08 the Pi runs CubOS `0f58bbe` (upstream `main`) plus the stirrer, `p20-gen2-plunger-constants`
+and `tipped-hover-clamp-0f58bbe`.** The connect escape hatch and the polling backport are gone.
+What changed and why, the checks, and how to roll back are in
+[`../results/cubos_update_20261208/README.md`](../results/cubos_update_20261208/README.md).
 | [`../tools/`](../tools/) | `pipette_driver_measure.py`, `pipette_driver_probe.py`, `pipette_bench_check.py`, `run_with_plunger_trace.py` |
 | `../results/pipette_*` | 17 sessions of run logs, plunger traces, G-code, camera frames and `$$` dumps |
 

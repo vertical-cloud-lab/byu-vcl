@@ -75,7 +75,7 @@ GRBL_KEYS = {
     "acceleration_z": "$122", "max_travel_x": "$130", "max_travel_y": "$131",
     "max_travel_z": "$132",
 }
-CUBOS_DEFAULT_FEED = 3000.0    # gantry_driver/driver.py DEFAULT_FEED_RATE at 496819c
+CUBOS_DEFAULT_FEED = 3000.0    # gantry_driver/driver.py DEFAULT_FEED_RATE, same at 496819c and 0f58bbe
 PLUNGER = {10: "HOME", 11: "MOVE_TO", 12: "ASPIRATE", 13: "DISPENSE", 14: "STATUS"}
 # Post-run HOME calibration, from 2026-09-30 (campaign 68): a HOME from firmware
 # position 28.0 mm took 12.680 s. The seek and the 796-step back-off both run

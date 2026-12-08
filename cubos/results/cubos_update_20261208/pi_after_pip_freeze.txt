@@ -1,0 +1,13 @@
+annotated-types==0.8.0
+-e git+https://github.com/Ursa-Laboratories/CubOS.git@148c0b737fb71606315a5e0af51b6098a459d4c7#egg=cubos&subdirectory=packages/core
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+Pygments==2.21.0
+pyserial==3.5
+pytest==9.1.1
+PyYAML==6.0.3
+typing-inspection==0.4.4
+typing_extensions==4.16.0

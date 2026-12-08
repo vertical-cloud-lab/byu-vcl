@@ -1,0 +1,7 @@
+{"args": ["600.0", "20.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "20.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": ["30.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "wait_until_stopped"}
+{"args": ["600.0", "60.0"], "cls": "PawduinoStirrer", "kwargs": {}, "method": "set_speed"}
+{"args": ["600.0", "60.0"], "cls": "StirrerInstrument", "kwargs": {}, "method": "validate_speed"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
+{"args": [], "cls": "PawduinoStirrer", "kwargs": {}, "method": "stop"}
