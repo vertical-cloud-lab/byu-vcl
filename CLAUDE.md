@@ -54,19 +54,17 @@ finished work stops landing.
   needed. Never echo, log, or commit a token value; the script prints only
   statuses and lengths.
 
-## The lab page (`docs/index.html`, GitHub Pages)
+## GitHub Pages: the vertical lab page (`docs/vertical-lab/`)
 
-`pages.yml` publishes two pages from `docs/`: the lab page, `docs/index.html` plus `docs/static/`, at
-<https://vertical-cloud-lab.github.io/byu-vcl/>, and the vertical lab and CB 154 project page,
-`docs/vertical-lab/`, at `/byu-vcl/vertical-lab/`. Nothing else in `docs/` is served. On the lab page,
-People, Projects, Publications, Talks and Recent are generated from `docs/lab-page/*.yml` by
-`python3 docs/lab-page/render.py`: edit the YAML, run it, and commit both. The page is public, so only
-published papers and public preprints, public videos, and students who have agreed to be listed
-(`listed: true` plus `agreed:` in `members.yml`, which only Sterling sets). No contact details and no
-photos of students. The weekly refresh (`lab-page-refresh.yml`, instructions in
-`docs/lab-page/PROMPT.md`) can't open pull requests, because the org doesn't let Actions do that: it
-pushes a `lab-page/refresh-*` branch and posts its summary and an *Open the pull request* link on the
-tracking issue labelled `lab-page-refresh`. `docs/lab-page/README.md` has the rest.
+`pages.yml` publishes the vertical lab and CB 154 project page, `docs/vertical-lab/`, at
+<https://vertical-cloud-lab.github.io/byu-vcl/>, with a redirect at its old address
+`/byu-vcl/vertical-lab/`. Nothing else in `docs/` is served.
+
+The lab's front page (people, projects, publications, talks) used to live here too. Since 2026-12-08
+it is the org site, <https://vertical-cloud-lab.github.io/>, in
+[vertical-cloud-lab/vertical-cloud-lab.github.io](https://github.com/vertical-cloud-lab/vertical-cloud-lab.github.io),
+with its YAML, `render.py`, `PROMPT.md` and the weekly refresh. Changes to the front page go there,
+not here. Its history up to the move is in this repo (issues 500 and 541, PRs 503 and 547).
 
 ## Edison Scientific
 

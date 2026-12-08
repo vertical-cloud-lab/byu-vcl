@@ -1,9 +1,11 @@
-name: Deploy lab page
+name: Deploy the vertical lab page
 
-# Publishes the lab page (docs/index.html + docs/static/) to
-# https://vertical-cloud-lab.github.io/byu-vcl/, and the vertical lab project
-# page (docs/vertical-lab/) to https://vertical-cloud-lab.github.io/byu-vcl/vertical-lab/.
-# Nothing else in docs/ is published.
+# Publishes the vertical lab and CB 154 project page (docs/vertical-lab/) to
+# https://vertical-cloud-lab.github.io/byu-vcl/, plus a redirect at the page's
+# old address, /byu-vcl/vertical-lab/. Nothing else in docs/ is published.
+#
+# The lab page that used to be here moved to the org site,
+# https://vertical-cloud-lab.github.io/ (vertical-cloud-lab/vertical-cloud-lab.github.io).
 #
 # Pull requests that touch the page run the build and link check only;
 # deploying happens on pushes to main and on manual runs from main.
@@ -12,16 +14,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/index.html'
-      - 'docs/static/**'
-      - 'docs/lab-page/**'
       - 'docs/vertical-lab/**'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
-      - 'docs/index.html'
-      - 'docs/static/**'
-      - 'docs/lab-page/**'
       - 'docs/vertical-lab/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -39,30 +35,34 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The People, Projects, Publications, Talks and Recent sections are
-      # rendered from docs/lab-page/*.yml; this fails if index.html is stale
-      # or a data file breaks the page's public-only rules.
-      - name: Check the page matches docs/lab-page
-        run: python3 docs/lab-page/render.py --check
-
-      - name: Stage the pages
+      - name: Stage the page
         run: |
-          mkdir -p _site/static
-          cp docs/index.html docs/.nojekyll _site/
-          # Only what the page serves; SOURCES.md, make_media.py and the rest
-          # of docs/ stay in the repo.
-          cp -r docs/static/images docs/static/videos _site/static/
-          # The vertical lab project page (PR 501) at /byu-vcl/vertical-lab/,
-          # once it is on main. Same rule: only its page and media.
-          if [[ -f docs/vertical-lab/index.html ]]; then
-            mkdir -p _site/vertical-lab/static
-            cp docs/vertical-lab/index.html _site/vertical-lab/
-            for d in images videos; do
-              if [[ -d "docs/vertical-lab/static/$d" ]]; then
-                cp -r "docs/vertical-lab/static/$d" _site/vertical-lab/static/
-              fi
-            done
-          fi
+          mkdir -p _site/static _site/vertical-lab
+          cp docs/vertical-lab/index.html docs/.nojekyll _site/
+          # Only its page and media; SOURCES.md, make_media.py and the rest of
+          # docs/ stay in the repo.
+          for d in images videos; do
+            if [[ -d "docs/vertical-lab/static/$d" ]]; then
+              cp -r "docs/vertical-lab/static/$d" _site/static/
+            fi
+          done
+          # The page's old address, /byu-vcl/vertical-lab/, now redirects here.
+          cat > _site/vertical-lab/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>The vertical lab and CB 154 has moved</title>
+          <link rel="canonical" href="https://vertical-cloud-lab.github.io/byu-vcl/">
+          <meta http-equiv="refresh" content="0; url=../">
+          <meta name="robots" content="noindex">
+          <script>location.replace("../" + location.search + location.hash);</script>
+          </head>
+          <body>
+          <p>This page is now at <a href="../">vertical-cloud-lab.github.io/byu-vcl/</a>.</p>
+          </body>
+          </html>
+          HTML
 
       - name: Check local links on every page
         run: |
