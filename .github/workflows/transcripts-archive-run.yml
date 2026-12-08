@@ -20,6 +20,9 @@ on:
       communities: {type: string, default: ""}     # Zenodo community slugs, requested after publishing
       funding_html: {type: string, default: ""}    # optional funding sentence for the description
       dry_run: {type: boolean, default: false}
+      # Secret holding the production Zenodo token of the account that owns this record. There is no
+      # fallback to another account's token: if it is missing, production uploads fail (401).
+      production_token_secret: {type: string, default: ZENODO_API_TOKEN}
       limit: {type: string, default: "0"}
 
 concurrency:
@@ -50,7 +53,7 @@ jobs:
       count: ${{ steps.collect.outputs.count }}
     env:
       ZENODO_BASE_URL: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
-      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets[inputs.production_token_secret] || secrets.ZENODO_SANDBOX_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -295,7 +298,7 @@ jobs:
       contents: read
     env:
       ZENODO_BASE_URL: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
-      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+      ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets[inputs.production_token_secret] || secrets.ZENODO_SANDBOX_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
