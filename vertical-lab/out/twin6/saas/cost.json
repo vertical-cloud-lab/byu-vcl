@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T05:45:58Z",
+ "made": "2026-12-09T06:40:39Z",
  "seeds": 12,
  "cap": 600,
  "laws": {
@@ -59,10 +59,10 @@
   }
  },
  "acq": {
-  "cpu_s": 0.1654,
-  "per_day": 0.32972599585539947,
-  "n_rows": 179,
-  "how": "the median saasbo call's CPU seconds and calls a simulated day (179 rows)"
+  "cpu_s": 0.26735,
+  "per_day": 1.2715922987067598,
+  "n_rows": 408,
+  "how": "the median saasbo call's CPU seconds and calls a simulated day (408 rows)"
  },
  "results": {
   "vertical": {
@@ -249,24 +249,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 49923.6,
+        "nuts_cpu_s": 90022.8,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 140,
+        "fits": 260,
         "n_max": 268,
-        "nuts_cpu_s": 3210.4,
+        "nuts_cpu_s": 5789.1,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 53421.7,
-      "run_cpu_h": 14.84
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 96308.0,
+      "run_cpu_h": 26.75
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -303,24 +303,24 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 49923.6,
+        "nuts_cpu_s": 90022.8,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 38532.6,
+        "nuts_cpu_s": 69482.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 89176.0,
-      "run_cpu_h": 24.77
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 160746.2,
+      "run_cpu_h": 44.65
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -357,24 +357,24 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 49923.6,
+        "nuts_cpu_s": 90022.8,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 38532.6,
+        "nuts_cpu_s": 69482.4,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 89895.8,
-      "run_cpu_h": 24.97
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 161987.1,
+      "run_cpu_h": 45.0
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -413,24 +413,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 96937.2,
+        "nuts_cpu_s": 174798.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 140,
+        "fits": 260,
         "n_max": 268,
-        "nuts_cpu_s": 3406.9,
+        "nuts_cpu_s": 6143.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 100631.8,
-      "run_cpu_h": 27.95
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 181437.9,
+      "run_cpu_h": 50.4
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -467,24 +467,24 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 96937.2,
+        "nuts_cpu_s": 174798.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 66214.0,
+        "nuts_cpu_s": 119397.8,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 163871.0,
-      "run_cpu_h": 45.52
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 295437.2,
+      "run_cpu_h": 82.07
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -521,24 +521,24 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 96937.2,
+        "nuts_cpu_s": 174798.4,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 316,
+        "fits": 585,
         "n_max": 600,
-        "nuts_cpu_s": 66214.0,
+        "nuts_cpu_s": 119397.8,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 164590.8,
-      "run_cpu_h": 45.72
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 296678.1,
+      "run_cpu_h": 82.41
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -581,7 +581,7 @@
         "results_hi": 1118,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 94195.4,
+        "nuts_cpu_s": 91860.0,
         "extrapolated": false
        },
        "onr_cu": {
@@ -590,13 +590,13 @@
         "results_hi": 268,
         "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 6057.4,
+        "nuts_cpu_s": 5907.2,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 100540.5,
-      "run_cpu_h": 27.93
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 98263.3,
+      "run_cpu_h": 27.3
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -635,7 +635,7 @@
         "results_hi": 2297,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 94195.4,
+        "nuts_cpu_s": 91860.0,
         "extrapolated": false
        },
        "onr_cu": {
@@ -644,13 +644,13 @@
         "results_hi": 1022,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 72702.9,
+        "nuts_cpu_s": 70900.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 167618.1,
-      "run_cpu_h": 46.56
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 164001.4,
+      "run_cpu_h": 45.56
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -689,7 +689,7 @@
         "results_hi": 4522,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 94195.4,
+        "nuts_cpu_s": 91860.0,
         "extrapolated": true
        },
        "onr_cu": {
@@ -698,13 +698,13 @@
         "results_hi": 2282,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 72702.9,
+        "nuts_cpu_s": 70900.4,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 168337.9,
-      "run_cpu_h": 46.76
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 165242.3,
+      "run_cpu_h": 45.9
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -745,7 +745,7 @@
         "results_hi": 1118,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 182900.4,
+        "nuts_cpu_s": 178365.7,
         "extrapolated": false
        },
        "onr_cu": {
@@ -754,13 +754,13 @@
         "results_hi": 268,
         "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 6428.2,
+        "nuts_cpu_s": 6268.8,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 189616.3,
-      "run_cpu_h": 52.67
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 185130.6,
+      "run_cpu_h": 51.43
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -799,7 +799,7 @@
         "results_hi": 2297,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 182900.4,
+        "nuts_cpu_s": 178365.7,
         "extrapolated": false
        },
        "onr_cu": {
@@ -808,13 +808,13 @@
         "results_hi": 1022,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 124932.0,
+        "nuts_cpu_s": 121834.5,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 308552.2,
-      "run_cpu_h": 85.71
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 301441.2,
+      "run_cpu_h": 83.73
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -853,7 +853,7 @@
         "results_hi": 4522,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 182900.4,
+        "nuts_cpu_s": 178365.7,
         "extrapolated": true
        },
        "onr_cu": {
@@ -862,13 +862,13 @@
         "results_hi": 2282,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 124932.0,
+        "nuts_cpu_s": 121834.5,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 309272.0,
-      "run_cpu_h": 85.91
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 302682.1,
+      "run_cpu_h": 84.08
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -909,24 +909,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 515,
+        "fits": 952,
         "n_max": 600,
-        "nuts_cpu_s": 143600.8,
+        "nuts_cpu_s": 258942.8,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 140,
+        "fits": 260,
         "n_max": 268,
-        "nuts_cpu_s": 3210.4,
+        "nuts_cpu_s": 5789.1,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 147098.9,
-      "run_cpu_h": 40.86
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 265228.0,
+      "run_cpu_h": 73.67
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -963,24 +963,24 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 1129,
+        "fits": 2087,
         "n_max": 600,
-        "nuts_cpu_s": 433900.2,
+        "nuts_cpu_s": 782414.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 537,
+        "fits": 993,
         "n_max": 600,
-        "nuts_cpu_s": 124763.9,
+        "nuts_cpu_s": 224975.8,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 559383.9,
-      "run_cpu_h": 155.38
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 1008630.9,
+      "run_cpu_h": 280.18
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -1017,24 +1017,24 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 2027,
+        "fits": 3748,
         "n_max": 600,
-        "nuts_cpu_s": 858453.6,
+        "nuts_cpu_s": 1547974.0,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 1191,
+        "fits": 2203,
         "n_max": 600,
-        "nuts_cpu_s": 380763.3,
+        "nuts_cpu_s": 686597.0,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 1240656.5,
-      "run_cpu_h": 344.63
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 2237052.9,
+      "run_cpu_h": 621.4
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -1073,24 +1073,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 515,
+        "fits": 952,
         "n_max": 600,
-        "nuts_cpu_s": 331193.4,
+        "nuts_cpu_s": 597211.9,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 140,
+        "fits": 260,
         "n_max": 268,
-        "nuts_cpu_s": 3406.9,
+        "nuts_cpu_s": 6143.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 39.8,
-      "run_cpu_s": 334888.0,
-      "run_cpu_h": 93.02
+      "acq_cpu_s": 248.2,
+      "run_cpu_s": 603851.4,
+      "run_cpu_h": 167.74
      },
      "conventional": {
       "engine_cpu_s": 857.3,
@@ -1127,24 +1127,24 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 1129,
+        "fits": 2087,
         "n_max": 600,
-        "nuts_cpu_s": 1057136.9,
+        "nuts_cpu_s": 1906242.2,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 537,
+        "fits": 993,
         "n_max": 600,
-        "nuts_cpu_s": 245690.1,
+        "nuts_cpu_s": 443031.3,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 99.6,
-      "run_cpu_s": 1303546.8,
-      "run_cpu_h": 362.1
+      "acq_cpu_s": 620.8,
+      "run_cpu_s": 2350514.5,
+      "run_cpu_h": 652.92
      },
      "conventional": {
       "engine_cpu_s": 2144.3,
@@ -1181,24 +1181,24 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 2027,
+        "fits": 3748,
         "n_max": 600,
-        "nuts_cpu_s": 2118805.8,
+        "nuts_cpu_s": 3820656.5,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 1191,
+        "fits": 2203,
         "n_max": 600,
-        "nuts_cpu_s": 778509.8,
+        "nuts_cpu_s": 1403818.3,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 199.2,
-      "run_cpu_s": 2898755.2,
-      "run_cpu_h": 805.21
+      "acq_cpu_s": 1241.5,
+      "run_cpu_s": 5226956.7,
+      "run_cpu_h": 1451.93
      },
      "conventional": {
       "engine_cpu_s": 4288.7,
@@ -1234,58 +1234,58 @@
   "as_is": {
    "low": {
     "2y": {
-     "cpu_h": 186.6,
-     "longest_run_h": 14.8,
-     "hosted_waves": 3,
+     "cpu_h": 329.5,
+     "longest_run_h": 26.8,
+     "hosted_waves": 6,
      "by_lab_cpu_h": {
-      "vertical": 178.1,
+      "vertical": 321.0,
       "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 344.1,
-     "longest_run_h": 24.8,
-     "hosted_waves": 5,
+     "cpu_h": 582.7,
+     "longest_run_h": 44.6,
+     "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 297.3,
+      "vertical": 535.8,
       "conventional": 46.9
      }
     },
     "10y": {
-     "cpu_h": 480.8,
-     "longest_run_h": 25.0,
-     "hosted_waves": 5,
+     "cpu_h": 721.1,
+     "longest_run_h": 45.0,
+     "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 299.7,
+      "vertical": 540.0,
       "conventional": 181.2
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 343.9,
-     "longest_run_h": 27.9,
-     "hosted_waves": 6,
+     "cpu_h": 613.3,
+     "longest_run_h": 50.4,
+     "hosted_waves": 10,
      "by_lab_cpu_h": {
-      "vertical": 335.4,
+      "vertical": 604.8,
       "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 604.7,
-     "longest_run_h": 45.5,
-     "hosted_waves": 9,
+     "cpu_h": 1043.3,
+     "longest_run_h": 82.1,
+     "hosted_waves": 16,
      "by_lab_cpu_h": {
-      "vertical": 546.2,
+      "vertical": 984.8,
       "conventional": 58.5
      }
     },
     "10y": {
-     "cpu_h": 886.5,
-     "longest_run_h": 45.7,
-     "hosted_waves": 9,
+     "cpu_h": 1326.8,
+     "longest_run_h": 82.4,
+     "hosted_waves": 16,
      "by_lab_cpu_h": {
-      "vertical": 548.6,
+      "vertical": 988.9,
       "conventional": 337.9
      }
     }
@@ -1294,58 +1294,58 @@
   "every_result": {
    "low": {
     "2y": {
-     "cpu_h": 348.6,
-     "longest_run_h": 27.9,
+     "cpu_h": 341.0,
+     "longest_run_h": 27.3,
      "hosted_waves": 6,
      "by_lab_cpu_h": {
-      "vertical": 335.1,
+      "vertical": 327.5,
       "conventional": 13.5
      }
     },
     "5y": {
-     "cpu_h": 640.8,
-     "longest_run_h": 46.6,
+     "cpu_h": 628.7,
+     "longest_run_h": 45.6,
      "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 558.7,
+      "vertical": 546.7,
       "conventional": 82.1
      }
     },
     "10y": {
-     "cpu_h": 890.3,
-     "longest_run_h": 46.8,
+     "cpu_h": 880.0,
+     "longest_run_h": 45.9,
      "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 561.1,
+      "vertical": 550.8,
       "conventional": 329.2
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 645.5,
-     "longest_run_h": 52.7,
-     "hosted_waves": 11,
+     "cpu_h": 630.6,
+     "longest_run_h": 51.4,
+     "hosted_waves": 10,
      "by_lab_cpu_h": {
-      "vertical": 632.1,
+      "vertical": 617.1,
       "conventional": 13.5
      }
     },
     "5y": {
-     "cpu_h": 1132.5,
-     "longest_run_h": 85.7,
+     "cpu_h": 1108.8,
+     "longest_run_h": 83.7,
      "hosted_waves": 17,
      "by_lab_cpu_h": {
-      "vertical": 1028.5,
+      "vertical": 1004.8,
       "conventional": 104.0
      }
     },
     "10y": {
-     "cpu_h": 1655.8,
-     "longest_run_h": 85.9,
+     "cpu_h": 1633.8,
+     "longest_run_h": 84.1,
      "hosted_waves": 17,
      "by_lab_cpu_h": {
-      "vertical": 1030.9,
+      "vertical": 1008.9,
       "conventional": 624.9
      }
     }
@@ -1354,58 +1354,58 @@
   "refresh_past_cap": {
    "low": {
     "2y": {
-     "cpu_h": 498.8,
-     "longest_run_h": 40.9,
-     "hosted_waves": 8,
+     "cpu_h": 892.6,
+     "longest_run_h": 73.7,
+     "hosted_waves": 15,
      "by_lab_cpu_h": {
-      "vertical": 490.3,
+      "vertical": 884.1,
       "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 1911.5,
-     "longest_run_h": 155.4,
-     "hosted_waves": 30,
+     "cpu_h": 3409.0,
+     "longest_run_h": 280.2,
+     "hosted_waves": 54,
      "by_lab_cpu_h": {
-      "vertical": 1864.6,
+      "vertical": 3362.1,
       "conventional": 46.9
      }
     },
     "10y": {
-     "cpu_h": 4351.8,
-     "longest_run_h": 344.6,
-     "hosted_waves": 67,
+     "cpu_h": 7673.1,
+     "longest_run_h": 621.4,
+     "hosted_waves": 120,
      "by_lab_cpu_h": {
-      "vertical": 4135.5,
+      "vertical": 7456.8,
       "conventional": 216.3
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 1124.8,
-     "longest_run_h": 93.0,
-     "hosted_waves": 18,
+     "cpu_h": 2021.3,
+     "longest_run_h": 167.7,
+     "hosted_waves": 33,
      "by_lab_cpu_h": {
-      "vertical": 1116.3,
+      "vertical": 2012.8,
       "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 4403.6,
-     "longest_run_h": 362.1,
-     "hosted_waves": 70,
+     "cpu_h": 7893.5,
+     "longest_run_h": 652.9,
+     "hosted_waves": 126,
      "by_lab_cpu_h": {
-      "vertical": 4345.2,
+      "vertical": 7835.0,
       "conventional": 58.5
      }
     },
     "10y": {
-     "cpu_h": 10088.1,
-     "longest_run_h": 805.2,
-     "hosted_waves": 155,
+     "cpu_h": 17848.8,
+     "longest_run_h": 1451.9,
+     "hosted_waves": 280,
      "by_lab_cpu_h": {
-      "vertical": 9662.5,
+      "vertical": 17423.2,
       "conventional": 425.6
      }
     }
@@ -1426,16 +1426,16 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous": {
-   "seconds_2y": 53421.7,
-   "seconds": 89176.0,
-   "seconds_high": 308552.2,
-   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
+   "seconds_2y": 96308.0,
+   "seconds": 160746.2,
+   "seconds_high": 301441.2,
+   "how": "the SAAS cost model (2026-12-09T06:40:39Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.98 a new result at 1.18x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous": {
    "seconds_2y": 2545.4,
    "seconds": 14056.8,
    "seconds_high": 31189.9,
-   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T06:40:39Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_vertical_parallel_bofn3_saas_generous": {
    "seconds_2y": 101241.8,
@@ -1462,26 +1462,47 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous_d3652": {
-   "seconds_2y": 53421.7,
-   "seconds": 89895.8,
-   "seconds_high": 309272.0,
-   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
+   "seconds_2y": 96308.0,
+   "seconds": 161987.1,
+   "seconds_high": 302682.1,
+   "how": "the SAAS cost model (2026-12-09T06:40:39Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.98 a new result at 1.18x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
    "seconds_2y": 2545.4,
    "seconds": 54356.4,
    "seconds_high": 187461.1,
-   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T06:40:39Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   }
  },
  "calibration": {
-  "fit_ratio": 0.53,
-  "fit_scale": 1.21,
-  "fits": 59,
-  "runs": [
-   "r6c_conventional_external_saasbo_generous_s0_d730 flaime_al (59 fits to n = 115)"
-  ],
-  "how": "the kept SAASBO runs' fits: 59 fits for 112 new results, 845 CPU s against t_fit's 695 s at the same n"
+  "all": {
+   "fit_ratio": 0.74,
+   "fit_scale": 1.19,
+   "fits": 154,
+   "runs": [
+    "r6c_conventional_external_saasbo_generous_s0_d730 flaime_al (59 fits to n = 115)",
+    "r6c_vertical_parallel_saasbo_generous_s0_d330 flaime_al (95 fits to n = 100)"
+   ],
+   "how": "the kept SAASBO runs' fits: 154 fits for 209 new results, 2,070 CPU s against t_fit's 1,737 s at the same n"
+  },
+  "vertical": {
+   "fit_ratio": 0.98,
+   "fit_scale": 1.18,
+   "fits": 95,
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s0_d330 flaime_al (95 fits to n = 100)"
+   ],
+   "how": "the kept SAASBO runs' fits: 95 fits for 97 new results, 1,225 CPU s against t_fit's 1,041 s at the same n"
+  },
+  "conventional": {
+   "fit_ratio": 0.53,
+   "fit_scale": 1.21,
+   "fits": 59,
+   "runs": [
+    "r6c_conventional_external_saasbo_generous_s0_d730 flaime_al (59 fits to n = 115)"
+   ],
+   "how": "the kept SAASBO runs' fits: 59 fits for 112 new results, 845 CPU s against t_fit's 695 s at the same n"
+  }
  },
  "bofn3_saas": {
   "vertical": {

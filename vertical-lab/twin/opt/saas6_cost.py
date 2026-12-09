@@ -178,15 +178,16 @@ def acq_law(rows, policy: str = "saasbo") -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- the estimate
-def calibration(rows, laws) -> dict:
+def calibration(rows, laws, lab=None) -> dict:
     """What the arm's own runs say about its fits (the kept SAASBO runs' ``nuts_fit`` rows at the defaults, each
     campaign that reached n = 20): ``fit_ratio``, fits per new result past the third (the policy refits when it is
     asked to decide, so results that come back between two decisions share a fit), and ``fit_scale``, a fit's CPU
     seconds against ``t_fit`` at the same n (the arm's data, and the run's other work beside it). Without such rows: a
-    fit at every new result, at the timing fits' cost."""
+    fit at every new result, at the timing fits' cost. ``lab``: that lab's runs only."""
     by = {}
     for r in rows:
-        if r["event"] == "nuts_fit" and r.get("policy") == "saasbo" and r.get("defaults") and r.get("campaign") in laws:
+        if r["event"] == "nuts_fit" and r.get("policy") == "saasbo" and r.get("defaults") and r.get("campaign") in laws \
+                and lab in (None, r.get("lab")):
             by.setdefault((r.get("run_id"), r["campaign"]), []).append(r)
     fitted = steps = 0
     act = pred = 0.0
@@ -269,13 +270,19 @@ def estimate(source: str = "runner") -> dict:
                                                             (("1y", 365), ("2y", 730), ("3y", 1096), ("5y", FIVE),
                                                              ("10y", 3652))} for k in D})
         out["engine"][lab] = engine(lab, rows)
-    cal = out["calibration"] = calibration(rows, laws)
-    R, K = cal["fit_ratio"], cal["fit_scale"]
-    for scen, refresh, ratio in (("as_is", False, R), ("every_result", False, 1.0), ("refresh_past_cap", True, R)):
+    # each lab's fits as its own SAASBO runs made them, else as all the runs did
+    cal = out["calibration"] = dict(all=calibration(rows, laws))
+    for lab in LABS:
+        own = calibration(rows, laws, lab)
+        cal[lab] = own if own["fits"] else dict(cal["all"], how="all the labs' runs: " + cal["all"]["how"])
+    R = {lab: cal[lab]["fit_ratio"] for lab in LABS}
+    K = {lab: cal[lab]["fit_scale"] for lab in LABS}
+    for scen, refresh, every in (("as_is", False, False), ("every_result", False, True),
+                                 ("refresh_past_cap", True, False)):
         for bound in ("low", "high"):
             for h, days in HORIZONS.items():
-                per = {lab: run_cost(laws, res[lab], out["engine"][lab], acq, days, refresh, bound, ratio, K)
-                       for lab in LABS}
+                per = {lab: run_cost(laws, res[lab], out["engine"][lab], acq, days, refresh, bound,
+                                     1.0 if every else R[lab], K[lab]) for lab in LABS}
                 out["runs"].setdefault(scen, {}).setdefault(bound, {})[h] = per
                 out["arms"].setdefault(scen, {}).setdefault(bound, {})[h] = dict(
                     cpu_h=round(sum(p["run_cpu_s"] for p in per.values()) * SEEDS / 3600, 1),
@@ -293,11 +300,11 @@ def estimate(source: str = "runner") -> dict:
             lab = c["lab"]
             eng = out["engine"][lab]
             if c["policy"] == "saasbo":
-                s2 = run_cost(laws, res[lab], eng, acq, 730, ratio=R, scale=K)["run_cpu_s"]
-                lo = run_cost(laws, res[lab], eng, acq, c["days"], ratio=R, scale=K)["run_cpu_s"]
-                hi = run_cost(laws, res[lab], eng, acq, c["days"], bound="high", scale=K)["run_cpu_s"]
+                s2 = run_cost(laws, res[lab], eng, acq, 730, ratio=R[lab], scale=K[lab])["run_cpu_s"]
+                lo = run_cost(laws, res[lab], eng, acq, c["days"], ratio=R[lab], scale=K[lab])["run_cpu_s"]
+                hi = run_cost(laws, res[lab], eng, acq, c["days"], bound="high", scale=K[lab])["run_cpu_s"]
                 how = (f"the SAAS cost model ({out['made']}, twin/opt/saas6_cost.py): NUTS fits to the cap of {CAP}, "
-                       f"{R:.2f} a new result at {K:.2f}x t_fit (from the {source}'s timing fits on one CPU); the "
+                       f"{R[lab]:.2f} a new result at {K[lab]:.2f}x t_fit (from the {source}'s timing fits on one CPU); the "
                        f"engine ({eng['how']}); seconds_high: a fit at every result, the chain growing as n^3 past "
                        f"the largest n timed")
             elif c["policy"] == "gpbo":
@@ -381,8 +388,8 @@ def markdown(c: dict) -> str:
     L += [""] + [f"* {lab}: {v['how']}." for lab, v in c["results"].items()]
     L += ["", "The median of the runs (their range in brackets); \\* past the runs' own days, at their last year's rate.",
           "", "## A full SAASBO arm (both labs, 12 seeds)", "",
-          f"`as_is`: fits as the arm's own run made them ({c['calibration']['fit_ratio']:.2f} a new result, each "
-          f"{c['calibration']['fit_scale']:.2f}x the timing fits' cost: {c['calibration']['how']}), and the GP kept "
+          "`as_is`: fits as the arm's own runs made them (each lab's fits a new result, and each fit's cost against "
+          "the timing fits', in the calibration below), and the GP kept "
           "as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). `every_result`: the same, "
           "but a fit at every new result. `refresh_past_cap`: `as_is`, and past the cap a fit at n = 600 for further "
           "results instead. `low` extrapolates the chain's power law past the largest n timed; `high` grows it as n^3 "
@@ -397,6 +404,11 @@ def markdown(c: dict) -> str:
             for h, v in hs.items():
                 L.append(f"| {scen} | {bound} | {h} | {v['cpu_h']:,.0f} | {v['by_lab_cpu_h']['vertical']:,.0f} | "
                          f"{v['by_lab_cpu_h']['conventional']:,.0f} | {v['longest_run_h']:,.1f} | {v['hosted_waves']} |")
+    L += ["", "## Calibration: the fits as the arm's own runs made them", "",
+          "| lab | fits a new result | a fit's cost against the timing fits' | from |", "|---|---|---|---|"]
+    for lab in LABS:
+        v = c["calibration"][lab]
+        L.append(f"| {lab} | {v['fit_ratio']:.2f} | {v['fit_scale']:.2f}x | {v['how']} |")
     L += ["", "## One run, by lab and campaign (`as_is`, `low`)", "",
           "| horizon | lab | engine CPU-h | acquisitions CPU-h | campaign | results | fits | NUTS CPU-h | run CPU-h |",
           "|---|---|---|---|---|---|---|---|---|"]

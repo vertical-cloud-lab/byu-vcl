@@ -1,6 +1,6 @@
 # The SAAS timing record, summarized
 
-246 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
+570 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
 
 ## Timing fits (`bench_fit`): one NUTS fit at BoTorch's defaults
 
@@ -17,13 +17,15 @@
 
 ## The arms' fits (`nuts_fit`)
 
-| policy | campaign | node | fits | n range | wall s (median) | CPU s (sum) | defaults |
-|---|---|---|---|---|---|---|---|
-| saasbo | flaime_al | utility[0] | 59 | 4-115 | 12.6 | 845 | True |
+| lab | policy | campaign | node | fits | n range | wall s (median) | CPU s (sum) | defaults |
+|---|---|---|---|---|---|---|---|---|
+| conventional | saasbo | flaime_al | utility[0] | 59 | 4-115 | 12.6 | 845 | True |
+| vertical | saasbo | flaime_al | utility[0] | 95 | 4-100 | 12.7 | 1225 | True |
 
 ## The arms' acquisitions (`acq_opt`), NUTS time left out
 
-| policy | campaign | calls | wall s (median) | wall s (max) | CPU s (sum) |
-|---|---|---|---|---|---|
-| saasbo | flaime_al | 179 | 0.166 | 0.601 | 30.9 |
+| lab | policy | campaign | calls | wall s (median) | wall s (max) | CPU s (sum) |
+|---|---|---|---|---|---|---|
+| conventional | saasbo | flaime_al | 179 | 0.166 | 0.601 | 30.9 |
+| vertical | saasbo | flaime_al | 229 | 0.469 | 0.864 | 106.5 |
 

@@ -808,27 +808,28 @@ def summary(rows=None) -> str:
         out.append("")
     f = [r for r in rows if r["event"] == "nuts_fit"]
     if f:
-        out += ["## The arms' fits (`nuts_fit`)", "", "| policy | campaign | node | fits | n range | wall s (median) "
-                "| CPU s (sum) | defaults |", "|---|---|---|---|---|---|---|---|"]
+        out += ["## The arms' fits (`nuts_fit`)", "", "| lab | policy | campaign | node | fits | n range | wall s (median) "
+                "| CPU s (sum) | defaults |", "|---|---|---|---|---|---|---|---|---|"]
         g = {}
         for r in f:
-            g.setdefault((r.get("policy"), r.get("campaign"), f"{r.get('node')}[{r.get('output')}]",
+            g.setdefault((r.get("lab"), r.get("policy"), r.get("campaign"), f"{r.get('node')}[{r.get('output')}]",
                           r.get("defaults")), []).append(r)
         for k, rs in sorted(g.items(), key=lambda kv: str(kv[0])):
             ns = [r["n"] for r in rs]
-            out.append(f"| {k[0]} | {k[1]} | {k[2]} | {len(rs)} | {min(ns)}-{max(ns)} | "
-                       f"{np.median([r['wall_s'] for r in rs]):.1f} | {sum(r['cpu_s'] for r in rs):.0f} | {k[3]} |")
+            out.append(f"| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {len(rs)} | {min(ns)}-{max(ns)} | "
+                       f"{np.median([r['wall_s'] for r in rs]):.1f} | {sum(r['cpu_s'] for r in rs):.0f} | {k[4]} |")
         out.append("")
     a = [r for r in rows if r["event"] == "acq_opt"]
     if a:
         out += ["## The arms' acquisitions (`acq_opt`), NUTS time left out", "",
-                "| policy | campaign | calls | wall s (median) | wall s (max) | CPU s (sum) |", "|---|---|---|---|---|---|"]
+                "| lab | policy | campaign | calls | wall s (median) | wall s (max) | CPU s (sum) |",
+                "|---|---|---|---|---|---|---|"]
         g = {}
         for r in a:
-            g.setdefault((r.get("policy"), r.get("campaign")), []).append(r)
+            g.setdefault((r.get("lab"), r.get("policy"), r.get("campaign")), []).append(r)
         for k, rs in sorted(g.items(), key=lambda kv: str(kv[0])):
             w = [r["wall_s"] for r in rs]
-            out.append(f"| {k[0]} | {k[1]} | {len(rs)} | {np.median(w):.3f} | {max(w):.3f} | "
+            out.append(f"| {k[0]} | {k[1]} | {k[2]} | {len(rs)} | {np.median(w):.3f} | {max(w):.3f} | "
                        f"{sum(r['cpu_s'] for r in rs):.1f} |")
         out.append("")
     return "\n".join(out)
