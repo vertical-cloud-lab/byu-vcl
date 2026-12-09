@@ -43,11 +43,12 @@ change the grid (twin/bench6.py); one is a sensitivity:
 adds a fifth switch:
 
 * **The consumables are sized from the lab's own use** (``CONS_USE``, ``consum``'s rule ``use``): each one's planning
-  rate is the most that lab's campaign used of it in any 52 weeks of round 6d's pilot (its larger seed), or the lab's
-  own recent rate when that is higher (round 5's ``_rate``: the last 60 days blended with the prior, or the last 30
-  days if higher), with no margin and no full-rate cap. The reorder point still covers the lead's 99th percentile and
-  the opening stock is still on the shelf at t = 0. Round 6d's rule (1.5 times tier 1's busiest month, capped at the
-  full rate) stays as ``opts['cons_rule'] = 'cap'``, so a pilot can price the change on the same draws.
+  rate is the most that lab's campaign used of it in any 52 weeks of every run measured with its policy (tier 1's,
+  and round 6d's pilot for the heuristic and the funnel), never above the full rate, or the lab's own recent rate
+  when that is higher (round 5's ``_rate``: the last 60 days blended with the prior, or the last 30 days if higher),
+  with no margin. The reorder point still covers the lead's 99th percentile and the opening stock is still on the
+  shelf at t = 0. Round 6d's rule (1.5 times tier 1's busiest month, capped at 1.5 times the full rate) stays as
+  ``opts['cons_rule'] = 'cap'``, so a pilot can price the change on the same draws.
 * **The lab learns from cold melts** (``cold``, ``COLD``): a failed atomizer run the lab reads as caused by its inputs
   (round 6b's diagnosis) is checked for a freeze, the cold-melt term's share of its failure chance
   (``physics.atomize``), drawn from a stream of its own. A freeze read as a cold melt is data: the lab melts that alloy,
@@ -671,26 +672,53 @@ CONS = dict(build_argon=1.0, crucibles_cm3=(225, 400),
 
 
 # Round 6e (Sterling, PR 427, 2026-12-09: 'plan each one's reorder point and order size from the lab's own rate of
-# use, not from metal's cap'): the most each lab's campaign used of each consumable in any 52 weeks of round 6d's
-# pilot, a day, the larger of its two seeds (the heuristic on aluminum and the funnel on copper, five years, every
-# switch on, the queue rule bounding the bookings; out/twin6/checks/r6e/cons_use.py reads them from
-# checks/r6c/pilot_6d/pilot_rows.jsonl.xz). The automated lab's copper used 3.5-3.8 plates a day over five years and
-# 4.5 in its busiest year, against round 6d's planning rate of 10.7 (the atomizer on copper 24/7, times 1.5).
+# use, not from metal's cap'): each consumable's planning rate a day, by lab, campaign and policy (the policy's
+# ``name``: the heuristic and the funnel, ``tiered``, are bench6's 'fast'): the most the campaign used of it in any
+# 52 weeks of every run measured with that policy, never above the full rate (``full_rate_cons``). The runs are
+# tier 1's 32 two-year runs a lab and policy (the consumables on round 5's reorder rule) and, for the heuristic and
+# the funnel, round 6d's pilot (five years, the consumables never waiting); tier 1 took the consumables when it
+# booked, without an end to its queue, so the automated lab's copper with BOFN and pKGFN reaches the full rate. A
+# policy nothing measured ('*') takes the most of the three. out/twin6/checks/r6e/cons_use.py makes this table.
 CONS_USE = {
-    "vertical": {"flaime_al": {"argon": 2.0915, "cc_plate": 1.0143, "crucible_coated": 0.4226},
-                 "onr_cu": {"argon": 0.8144, "bn_nozzle": 4.5495, "bn_spray": 0.0152, "cc_plate": 4.5495,
-                            "crucible_coated": 0.7582}},
-    "conventional": {"flaime_al": {"argon": 0.0464, "cc_plate": 0.15, "crucible_coated": 0.0625},
-                     "onr_cu": {"argon": 0.0477, "bn_nozzle": 0.2665, "bn_spray": 0.0009, "cc_plate": 0.2665,
-                                "crucible_coated": 0.0444}}}
+    "vertical": {
+        "flaime_al": {
+            "heuristic": {"argon": 3.0108, "cc_plate": 1.3857, "crucible_coated": 0.5774},
+            "bofn3": {"argon": 1.1088, "cc_plate": 1.4615, "crucible_coated": 0.609},
+            "pkgfn3": {"argon": 1.1764, "cc_plate": 1.2308, "crucible_coated": 0.5128},
+            "*": {"argon": 3.0108, "cc_plate": 1.4615, "crucible_coated": 0.609}},
+        "onr_cu": {
+            "tiered": {"argon": 0.8144, "bn_nozzle": 4.5495, "bn_spray": 0.0152,
+                       "cc_plate": 4.5495, "crucible_coated": 0.7582},
+            "bofn3": {"argon": 1.475, "bn_nozzle": 7.1492, "bn_spray": 0.0238,
+                      "cc_plate": 7.1492, "crucible_coated": 1.6511},
+            "pkgfn3": {"argon": 1.4031, "bn_nozzle": 7.1492, "bn_spray": 0.0238,
+                       "cc_plate": 7.1492, "crucible_coated": 1.3063},
+            "*": {"argon": 1.475, "bn_nozzle": 7.1492, "bn_spray": 0.0238,
+                  "cc_plate": 7.1492, "crucible_coated": 1.6511}}},
+    "conventional": {
+        "flaime_al": {
+            "heuristic": {"argon": 0.0464, "cc_plate": 0.15, "crucible_coated": 0.0625},
+            "bofn3": {"argon": 0.0489, "cc_plate": 0.1582, "crucible_coated": 0.0659},
+            "pkgfn3": {"argon": 0.0489, "cc_plate": 0.1582, "crucible_coated": 0.0659},
+            "*": {"argon": 0.0489, "cc_plate": 0.1582, "crucible_coated": 0.0659}},
+        "onr_cu": {
+            "tiered": {"argon": 0.0502, "bn_nozzle": 0.2802, "bn_spray": 0.0009,
+                       "cc_plate": 0.2802, "crucible_coated": 0.0467},
+            "bofn3": {"argon": 0.0359, "bn_nozzle": 0.2005, "bn_spray": 0.0007,
+                      "cc_plate": 0.2005, "crucible_coated": 0.0334},
+            "pkgfn3": {"argon": 0.0334, "bn_nozzle": 0.1868, "bn_spray": 0.0006,
+                       "cc_plate": 0.1868, "crucible_coated": 0.0311},
+            "*": {"argon": 0.0502, "bn_nozzle": 0.2802, "bn_spray": 0.0009,
+                  "cc_plate": 0.2802, "crucible_coated": 0.0467}}}}
 CONS_RULES = ("use", "cap")       # round 6e's (the grid's) and round 6d's; opts['cons_rule'], 'use' unless given
-CONS_USE_SRC = ("round 6e: each consumable's planning rate is the lab's own rate of use, the most its campaign used in "
-                "any 52 weeks of round 6d's pilot (the larger seed), or its own recent rate when higher (round 5's "
+CONS_USE_SRC = ("round 6e: each consumable's planning rate is the lab's own rate of use: the most its campaign "
+                "used in any 52 weeks of every run measured with its policy (tier 1's, and round 6d's pilot for the "
+                "heuristic and the funnel), never above the full rate, or its own recent rate when higher (round 5's "
                 "estimate: the last 60 days blended with round 2's standing stock, or the last 30 days if higher); "
-                "no margin and no full-rate cap; the reorder point covers the lead's 99th percentile drawn whole "
-                "(lead99_d), an order brings the position up to 30 more days of that rate, and the opening stock, the "
-                "crucibles in rotation with it, is on the shelf at t = 0. An item a campaign could use but didn't in "
-                "the pilot plans at a tenth of its full rate (GEN['floor_frac'])")
+                "no margin; the reorder point covers the lead's 99th percentile drawn whole (lead99_d), an order "
+                "brings the position up to 30 more days of that rate, and the opening stock, the crucibles in "
+                "rotation with it, is on the shelf at t = 0. An item a campaign could use but didn't plans at a "
+                "tenth of its full rate (GEN['floor_frac'])")
 
 
 def full_rate_cons(lab: str, key: str) -> dict:
@@ -821,6 +849,7 @@ class Campaign6c(R6B.Campaign6b):
         self._atom_edge = 0.0
         self._genc, self._lev0 = {}, {}             # round 6d: the consumables' planning rates, their t = 0 levels
         self._cons_rule = str((getattr(facility, "opts", None) or {}).get("cons_rule", "use"))
+        self._pol_name = getattr(policy, "name", None)  # round 6e: whose use plans the consumables (CONS_USE)
         if self._cons_rule not in CONS_RULES:
             raise ValueError(f"cons_rule: {self._cons_rule!r} (give one of {CONS_RULES})")
         # round 6e: what the lab has learned from cold melts (``cold``): each freeze read as one, and its own stream
@@ -872,13 +901,15 @@ class Campaign6c(R6B.Campaign6b):
 
     def _cons_rates(self, lab, key) -> dict:
         """Each consumable's planning rate a day; none for what the campaign never uses (aluminum's BN spray). Round
-        6e (``cons_rule`` 'use', the grid's): the lab's own rate of use, the most it used in a year (``CONS_USE``).
+        6e (``cons_rule`` 'use', the grid's): the lab's own rate of use with the campaign's policy, the most it used in
+        a year (``CONS_USE``; a policy nothing measured takes the most of those measured).
         Round 6d ('cap'): as ``_gen_rates`` for metal, 1.5 times tier 1's busiest month, capped at the full rate
         (``CONS``)."""
         cap = full_rate_cons(lab, key)
         if getattr(self, "_cons_rule", "use") == "use":
-            use = CONS_USE.get(lab, {}).get(key, {})
-            return {it: float(use.get(it, c * GEN["floor_frac"])) for it, c in sorted(cap.items())
+            by = CONS_USE.get(lab, {}).get(key, {})
+            use = by.get(getattr(self, "_pol_name", None)) or by.get("*", {})
+            return {it: float(min(use.get(it, c * GEN["floor_frac"]), c)) for it, c in sorted(cap.items())
                     if it in supply.ITEMS and c}
         peak = STOCK_PEAK_CONS.get(lab, {}).get(key, {})
         out = {}

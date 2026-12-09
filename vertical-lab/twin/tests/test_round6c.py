@@ -274,20 +274,29 @@ def test_pre0_moves_the_plates_and_nozzles():
 
 # ------------------------------------------------------------------------------------------------- round 6d: consum
 def test_consum_rates():
-    """Round 6e (the grid's rule, ``use``): each consumable's planning rate is the lab's own use in its busiest year
-    (``CONS_USE``), a tenth of the full rate for one it could use but didn't. Round 6d's (``cap``): 1.5 times tier 1's
+    """Round 6e (the grid's rule, ``use``): each consumable's planning rate is the lab's own use with the campaign's
+    policy, in its busiest year, never above the full rate (``CONS_USE``); a policy nothing measured takes the most of
+    those measured; a tenth of the full rate for one it could use but didn't. Round 6d's (``cap``): 1.5 times tier 1's
     busiest month, capped at the full rate. Aluminum never takes BN spray or nozzles, so it has no rule for them."""
+    fast = {"flaime_al": "heuristic", "onr_cu": "tiered"}
     for lab in ("vertical", "conventional"):
         for key in ("flaime_al", "onr_cu"):
             cap = R6C.full_rate_cons(lab, key)
             assert set(cap) <= set(R6C.CONSUM) and all(v > 0 for v in cap.values())
             assert "bn_spray" not in cap if key == "flaime_al" else {"bn_nozzle", "bn_spray"} <= set(cap)
+            by = R6C.CONS_USE[lab][key]
+            assert set(by) == {fast[key], "bofn3", "pkgfn3", "*"}
+            for it in by["*"]:                                      # '*' is the most of the three measured
+                assert by["*"][it] == max(by[p][it] for p in by if p != "*")
             camp = R6C.Campaign6c.__new__(R6C.Campaign6c)
-            rates = camp._cons_rates(lab, key)                      # no rule given: round 6e's
-            assert set(rates) == set(cap) and set(R6C.CONS_USE[lab][key]) <= set(rates)
-            for it, r in rates.items():
-                assert r == pytest.approx(R6C.CONS_USE[lab][key].get(it, cap[it] * R6C.GEN["floor_frac"]))
-                assert r < cap[it]                                  # below the atomizer's full rate, every one
+            for pol in (fast[key], "bofn3", "pkgfn3", "saasbo", None):
+                camp._pol_name = pol
+                rates = camp._cons_rates(lab, key)                  # no rule given: round 6e's
+                use = by.get(pol) or by["*"]
+                assert set(rates) == set(cap) and set(use) <= set(rates)
+                for it, r in rates.items():
+                    assert r == pytest.approx(min(use.get(it, cap[it] * R6C.GEN["floor_frac"]), cap[it]))
+                    assert r <= cap[it]                             # never above the atomizer's full rate
             camp._cons_rule = "cap"
             rates6d = camp._cons_rates(lab, key)
             assert set(rates6d) == set(cap)
@@ -295,10 +304,12 @@ def test_consum_rates():
                 peak = R6C.STOCK_PEAK_CONS[lab][key].get(it, cap[it] * 30.0 * R6C.GEN["floor_frac"]) / 30.0
                 assert r == pytest.approx(R6C.GEN["mult"] * min(peak, cap[it]))
     # the automated lab's copper plates: tier 1's inflated month (19 a day) was capped at the atomizer's cycle; the
-    # lab's own busiest year is under half of that
+    # funnel's own busiest year is under half of round 6d's planning rate, BOFN's and pKGFN's reach the full rate
     cu = R6C.full_rate_cons("vertical", "onr_cu")
     assert cu["cc_plate"] == pytest.approx(24.0 / R6C.R5.ATOM_RUN_H["onr_cu"], rel=1e-9)    # a plate a run
-    assert R6C.CONS_USE["vertical"]["onr_cu"]["cc_plate"] < 0.5 * R6C.GEN["mult"] * cu["cc_plate"]
+    by = R6C.CONS_USE["vertical"]["onr_cu"]
+    assert by["tiered"]["cc_plate"] < 0.5 * R6C.GEN["mult"] * cu["cc_plate"]
+    assert by["bofn3"]["cc_plate"] == by["pkgfn3"]["cc_plate"] == pytest.approx(cu["cc_plate"], abs=1e-4)
     assert R6C.full_rate_cons("vertical", "flaime_al")["argon"] > R6C.GEN["builds_per_d"]   # the builds' argon
 
 
