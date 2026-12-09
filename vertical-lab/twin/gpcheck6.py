@@ -9,6 +9,8 @@
                                             # (out/twin6/checks/gpcheck_dec4.json); ``check`` compares both
     python -m twin.gpcheck6 write-r6c       # run round 6c's runs (Sterling's answers on) and write their reference
                                             # (out/twin6/checks/gpcheck_r6c.json); ``check`` compares all three
+    python -m twin.gpcheck6 write-r6g       # run round 6g's run (the automated BOFN, every node bounded at R6G_M rows)
+                                            # and write its reference (out/twin6/checks/gpcheck_r6g.json)
     python -m twin.gpcheck6 probe           # the kernel probe only (seconds), compared with the reference
     python -m twin.gpcheck6 show            # the committed reference
     python -m twin.gpcheck6 resume [DAY]    # checkpoints: each run stopped and saved at DAY (default: half way) in
@@ -45,6 +47,11 @@ This check is how a machine shows that it computes what the reference machine co
   same three runs as round 6b's, with round 6c's switches on and generous stock, against their own reference
   (``REF_R6C``): the used-equipment rule, heteroscedastic noise and the metal stock change what the runs do, and
   every round 6c run draws ten years of market and breakdowns.
+* **Round 6g's short runs** (issue 557; twin/opt/think6.py ``attach_bound``): the automated lab's BOFN of round 6c's
+  runs, and its GP-BO, with every GP's row bound fixed at ``R6G_M`` rows (``bound_m``) instead of found from the
+  grid's threshold, so that its GPs switch to a subset of their rows within the run and keep fitting on a subset that
+  refreshes (a node's ``gp.recent_rows``, GP-BO's ``gp.subset_rows``), against their own reference (``REF_R6G``). At the grid's threshold the short runs never get
+  there (the bounds are 200-300 rows even at ten seconds a suggestion, and a short run's nodes stay smaller).
 
 Every part runs in a fresh interpreter started with the pin's environment and nothing else that could steer the
 libraries (``MKL_*``, ``OPENBLAS_*``, ``NPY_*``, ``ATEN_*``, ``ONEDNN_*``, ``OMP_*`` and similar are dropped first).
@@ -69,7 +76,21 @@ DEC4 = "_dec4"                          # a run's name with this suffix: the sam
 DEC4_DAYS = 70
 REF_R6C = HERE.parent / "out" / "twin6" / "checks" / "gpcheck_r6c.json"
 R6C_SFX = "_r6c"                        # ... with round 6c's switches on (and the Dec 4 notes, and generous stock)
-VARIANTS = {DEC4: "runs_dec4", R6C_SFX: "runs_r6c"}
+# Round 6g (issue 557): the automated lab's BOFN with round 6c's switches on and every node's row bound fixed at R6G_M
+# (``bound_m``), so that its nodes switch within the run and the check covers fitting on a subset that keeps refreshing
+# (gp.subset_rows), which the grid's runs reach only late, with nodes of thousands of rows. A lowered threshold would not
+# do: at ten seconds a suggestion the bounds are still 200-290 rows (think6.node_suggest_s; aluminum's decision alone is
+# 5.7 s at any n), more than a short run's nodes reach. Its own reference
+REF_R6G = HERE.parent / "out" / "twin6" / "checks" / "gpcheck_r6g.json"
+R6G_SFX = "_r6g"
+R6G_RUNS = ("automated_bofn3", "automated_gpbo")
+# GP-BO's GP keeps a different subset from a network node's (gp.subset_rows: the newest, the best, a space-filling
+# spread; a node keeps gp.recent_rows), so the check runs the automated lab's GP-BO as well, in round 6g only
+R6G_EXTRA = (("automated_gpbo", "vertical", "parallel", "gpbo", "reorder", 0, 200),)
+# rows: the newest 2, the best and the worst of the rest, a spread of 4. Copper's nodes reach 12 rows in the run (its
+# ded node; aluminum's print node 603), so any bound above 11 leaves copper's GPs unbounded
+R6G_M = 8
+VARIANTS = {DEC4: "runs_dec4", R6C_SFX: "runs_r6c", R6G_SFX: "runs_r6g"}
 
 
 def _variant(name: str):
@@ -293,8 +314,8 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
     and ``stop_day``, the run stops at that day and is saved to ``ckpt`` instead (twin/ckpt6.py); with ``ckpt``
     alone, a run saved there is carried on to its end and hashed."""
     base, sfx = _variant(name)
-    dec4, r6c = sfx in (DEC4, R6C_SFX), sfx == R6C_SFX
-    _, lab, plan, policy, stock, seed, days = next(r for r in RUNS if r[0] == base)
+    dec4, r6c = sfx in (DEC4, R6C_SFX, R6G_SFX), sfx in (R6C_SFX, R6G_SFX)
+    _, lab, plan, policy, stock, seed, days = next(r for r in RUNS + R6G_EXTRA if r[0] == base)
     days += DEC4_DAYS if dec4 else 0
     if r6c:
         stock = "generous"
@@ -305,7 +326,8 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
     # bench6: the check's scale, and the Dec 4 switches named either way (off: round 6 as tier 1 ran it, the same
     # config as before the switches existed)
     cfg = B._cfg(lab, plan, policy, stock, seed,
-                 **(dict(hpc=dict(scale=SCALE), dec4=dec4, **(dict(r6c=True) if r6c else {}))
+                 **(dict(hpc=dict(scale=SCALE), dec4=dec4, **(dict(r6c=True) if r6c else {}),
+                         **(dict(bound_m=R6G_M) if sfx == R6G_SFX else {}))
                     if engine == "twin.bench6" else {}))
     if ckpt is not None:
         out, tw = B.simulate(cfg, ckpt=ckpt, stop_day=stop_day)
@@ -323,7 +345,15 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
                                     for k, c in tw.campaigns.items()}, held=tw.held_log, daily=dict(tw.daily))
     log = json.loads(json.dumps(B2._jsonable(log)))
     gps = gp_state(tw)
-    return dict(run_id=B.run_id(cfg), days=days, engine=engine,
+    extra = {}
+    if sfx == R6G_SFX:                                      # round 6g: which GPs switched to a subset, and when
+        r6f = ((((row.get("r6") or {}).get("r6c") or {}).get("r6f") or {}).get("campaigns") or {})
+        bnd = {k: (v or {}).get("bound") for k, v in r6f.items()}
+        extra["bounded"] = {k: [dict(node=x.get("node"), n=x.get("n"), m=x.get("m"), day=x.get("sim_day"),
+                                     fits=x.get("fits"), rebuilds=x.get("rebuilds"))
+                                for x in (b or {}).get("switched", [])] for k, b in bnd.items()}
+        extra["bound_rows"] = {k: (b or {}).get("rows_all") for k, b in bnd.items()}
+    return dict(run_id=B.run_id(cfg), days=days, engine=engine, **extra,
                 row=_sha({k: v for k, v in row.items() if k not in NOT_IN_ROW}), log=_sha(log), gp=_sha(gps),
                 gp_nodes_fitted={k: sum(1 for v in d.values() if isinstance(v, dict) and v["n_fit"] > 0)
                                  for k, d in gps.items()},
@@ -446,14 +476,15 @@ def _child(what: str, name: str = "") -> dict:
     return json.loads(lines[-1])
 
 
-def measure(runs=True, dec4=False, base=True, r6c=False) -> dict:
+def measure(runs=True, dec4=False, base=True, r6c=False, r6g=False) -> dict:
     """The probe and (unless ``runs`` is False) the short runs, each in its own pinned interpreter: tier 1's runs and
     the late runs (``base``), and round 6b's (``dec4``: the same short runs with the Dec 4 notes on, as
     ``runs_dec4``)."""
     t0 = time.time()
     late = [r[0] for r in LATE if (LATE_DIR / r[1]).exists()] if (runs and base) else []
     short = ([r[0] for r in RUNS] if base else []) + ([r[0] + DEC4 for r in RUNS] if dec4 else []) \
-        + ([r[0] + R6C_SFX for r in RUNS] if r6c else [])
+        + ([r[0] + R6C_SFX for r in RUNS] if r6c else []) \
+        + ([r[0] + R6G_SFX for r in RUNS + R6G_EXTRA if r[0] in R6G_RUNS] if r6g else [])
     jobs = [("probe", "")] + [("late", n) for n in late] + ([("run", n) for n in short] if runs else [])
     with ThreadPoolExecutor(max(1, int(os.environ.get("TWIN_WORKERS", "1")))) as ex:
         res = list(ex.map(lambda j: _child(*j), jobs))
@@ -475,13 +506,15 @@ def measure(runs=True, dec4=False, base=True, r6c=False) -> dict:
             out["runs_dec4"] = {}
         if r6c:
             out["runs_r6c"] = {}
+        if r6g:
+            out["runs_r6g"] = {}
         for (_, name), r in zip(jobs[1:], res[1:]):
             if "error" in r:
                 out["errors"][name] = r["error"]
             else:
                 out[VARIANTS.get(_variant(name)[1], "runs")][name] = r
         engines = {r["engine"] for r in list(out["runs"].values()) + list(out.get("runs_dec4", {}).values())
-                   + list(out.get("runs_r6c", {}).values())}
+                   + list(out.get("runs_r6c", {}).values()) + list(out.get("runs_r6g", {}).values())}
         out["engine"] = engines.pop() if len(engines) == 1 else None
         out["late"] = {}
         for name, r in res_late.items():
@@ -496,7 +529,8 @@ def measure(runs=True, dec4=False, base=True, r6c=False) -> dict:
 VERSION_KEYS = ("python", "numpy", "scipy", "torch", "botorch", "gpytorch", "linear_operator")
 
 
-def compare(got: dict, ref: dict, ref_dec4: dict | None = None, ref_r6c: dict | None = None) -> dict:
+def compare(got: dict, ref: dict, ref_dec4: dict | None = None, ref_r6c: dict | None = None,
+            ref_r6g: dict | None = None) -> dict:
     """What matches the reference: each probe group, and each run's row, log and GP state (round 6b's runs against
     their own reference, ``ref_dec4``, when there is one)."""
     out = dict(probe={g: got["probe"].get(g) == h for g, h in ref["probe"].items()} if got.get("probe") else None)
@@ -505,7 +539,7 @@ def compare(got: dict, ref: dict, ref_dec4: dict | None = None, ref_r6c: dict | 
         for name, r in ref["runs"].items():
             g = got["runs"].get(name)
             out["runs"][name] = None if g is None else {k: g[k] == r[k] for k in ("row", "log", "gp")}
-        for key, rf in (("runs_dec4", ref_dec4), ("runs_r6c", ref_r6c)):
+        for key, rf in (("runs_dec4", ref_dec4), ("runs_r6c", ref_r6c), ("runs_r6g", ref_r6g)):
             if rf is not None and key in got:
                 out[key] = {}
                 for name, r in rf[key].items():
@@ -522,7 +556,7 @@ def compare(got: dict, ref: dict, ref_dec4: dict | None = None, ref_r6c: dict | 
     ok = bool(out["probe"]) and all(out["probe"].values())
     if "runs" in out:
         ok = ok and out["engine_same"] and all(v is not None and all(v.values()) for v in out["runs"].values())
-    for key in ("runs_dec4", "runs_r6c"):
+    for key in ("runs_dec4", "runs_r6c", "runs_r6g"):
         if key in out:
             ok = ok and all(v is not None and all(v.values()) for v in out[key].values())
     if out.get("late"):
@@ -540,7 +574,7 @@ def _line(got: dict, cmp_: dict | None) -> dict:
         line["wrap"] = got["wrap"]                          # the CPU the libraries saw is the emulator's, not ``cpu``
     if cmp_ is not None:
         line.update(probe=cmp_["probe"], runs=cmp_.get("runs"))
-        for key in ("runs_dec4", "runs_r6c"):
+        for key in ("runs_dec4", "runs_r6c", "runs_r6g"):
             if cmp_.get(key) is not None:
                 line[key] = cmp_[key]
         if cmp_.get("late") is not None:
@@ -553,7 +587,8 @@ def _line(got: dict, cmp_: dict | None) -> dict:
                           runs={n: {k: r[k][:16] for k in ("row", "log", "gp")}
                                 for n, r in list((got.get("runs") or {}).items())
                                 + list((got.get("runs_dec4") or {}).items())
-                                + list((got.get("runs_r6c") or {}).items())},
+                                + list((got.get("runs_r6c") or {}).items())
+                                + list((got.get("runs_r6g") or {}).items())},
                           late={n: {k: r[k][:16] for k in ("log", "gp", "net")}
                                 for n, r in (got.get("late") or {}).items()})
     if got.get("errors"):
@@ -570,6 +605,7 @@ def resume(stop_day=None, out_file=None) -> int:
     ref = json.loads(REF.read_text())
     ref_dec4 = json.loads(REF_DEC4.read_text()) if REF_DEC4.exists() else None
     ref_r6c = json.loads(REF_R6C.read_text()) if REF_R6C.exists() else None
+    ref_r6g = json.loads(REF_R6G.read_text()) if REF_R6G.exists() else None
     t0 = time.time()
     res = {}
     with tempfile.TemporaryDirectory(prefix="gpcheck6-") as tmp:
@@ -579,7 +615,8 @@ def resume(stop_day=None, out_file=None) -> int:
             ck = str(Path(tmp) / f"{name}.ckpt.xz")
             first = _child_args(["split", name, ck, str(d)])
             second = _child_args(["split", name, ck]) if "stopped" in first else first
-            want = {DEC4: ref_dec4, R6C_SFX: ref_r6c}[sfx][VARIANTS[sfx]][name] if sfx else ref["runs"][name]
+            want = ({DEC4: ref_dec4, R6C_SFX: ref_r6c, R6G_SFX: ref_r6g}[sfx][VARIANTS[sfx]][name] if sfx
+                    else ref["runs"][name])
             return name, first, second, want, ("row", "log", "gp")
 
         def late(r):
@@ -595,6 +632,9 @@ def resume(stop_day=None, out_file=None) -> int:
             jobs += [(lambda r: short(r, DEC4), r) for r in RUNS if r[0] + DEC4 in ref_dec4["runs_dec4"]]
         if ref_r6c is not None:                             # round 6c's: its stock, noise and ten years' draws
             jobs += [(lambda r: short(r, R6C_SFX), r) for r in RUNS if r[0] + R6C_SFX in ref_r6c["runs_r6c"]]
+        if ref_r6g is not None:                             # round 6g's: stopped after its nodes switched
+            jobs += [(lambda r: short(r, R6G_SFX), r) for r in RUNS + R6G_EXTRA
+                     if r[0] + R6G_SFX in ref_r6g["runs_r6g"]]
         with ThreadPoolExecutor(max(1, int(os.environ.get("TWIN_WORKERS", "1")))) as ex:
             outs = list(ex.map(lambda j: j[0](j[1]), jobs))
     ok = True
@@ -611,8 +651,8 @@ def resume(stop_day=None, out_file=None) -> int:
     line = dict(check="gpcheck6 resume", match=ok, runs=res, seconds=round(time.time() - t0, 1))
     if out_file is not None:
         out_file.parent.mkdir(parents=True, exist_ok=True)
-        cw = [str(x.relative_to(HERE.parent)) for x, rf in ((REF, ref), (REF_DEC4, ref_dec4), (REF_R6C, ref_r6c))
-              if rf is not None]
+        cw = [str(x.relative_to(HERE.parent)) for x, rf in ((REF, ref), (REF_DEC4, ref_dec4), (REF_R6C, ref_r6c),
+                                                             (REF_R6G, ref_r6g)) if rf is not None]
         out_file.write_text(json.dumps(dict(line, compared_with=cw[0] if len(cw) == 1 else cw), indent=1) + "\n")
     print(json.dumps(line))
     return 0 if ok else 1
@@ -662,23 +702,28 @@ def main(argv) -> int:
         return 0
     if cmd == "resume":
         return resume(float(argv[1]) if len(argv) > 1 else None, out_file)
-    if cmd not in ("check", "write", "write-dec4", "write-r6c", "probe"):
+    if cmd not in ("check", "write", "write-dec4", "write-r6c", "write-r6g", "probe"):
         raise SystemExit(__doc__)
-    if cmd in ("write-dec4", "write-r6c"):                  # round 6b's or 6c's runs only, to their own reference
-        r6c = cmd == "write-r6c"
-        key, dest = ("runs_r6c", REF_R6C) if r6c else ("runs_dec4", REF_DEC4)
-        got = measure(runs=True, dec4=not r6c, base=False, r6c=r6c)
+    if cmd in ("write-dec4", "write-r6c", "write-r6g"):     # round 6b's, 6c's or 6g's runs only, to their own reference
+        r6c, r6g = cmd == "write-r6c", cmd == "write-r6g"
+        key, dest = (("runs_r6g", REF_R6G) if r6g else ("runs_r6c", REF_R6C) if r6c else ("runs_dec4", REF_DEC4))
+        got = measure(runs=True, dec4=not (r6c or r6g), base=False, r6c=r6c, r6g=r6g)
         if got["errors"] or got["problems"]:
             print(json.dumps(_line(got, None)))
             raise SystemExit("not written: " + json.dumps(got["errors"] or got["problems"])[:2000])
         vac = [n for n, r in got[key].items() if min(r["gp_nodes_fitted"].values()) < 1]
         if vac:
             raise SystemExit(f"not written: a campaign fitted no GP node in {vac}; lengthen the run (RUNS)")
+        if r6g:
+            idle = [n for n, r in got[key].items() if not all(r.get("bounded", {}).values())]
+            if idle:
+                raise SystemExit(f"not written: a campaign's GPs never switched to a subset in {idle}")
         ref = json.loads(REF.read_text()) if REF.exists() else None
         if ref is not None and any(got["probe"].get(g) != h for g, h in ref["probe"].items()):
             raise SystemExit("not written: this machine's kernel probe differs from tier 1's reference")
-        got["what"] = (f"twin/gpcheck6.py: round {'6c' if r6c else '6b'}'s short runs ("
-                       + ("Sterling's answers on, twin/round6c.py" if r6c else "the Dec 4 notes on, twin/round6b.py")
+        got["what"] = (f"twin/gpcheck6.py: round {'6g' if r6g else '6c' if r6c else '6b'}'s short runs ("
+                       + ("Sterling's answers on and every node bounded at R6G_M rows, twin/round6c.py" if r6g else
+                          "Sterling's answers on, twin/round6c.py" if r6c else "the Dec 4 notes on, twin/round6b.py")
                        + ") under TWIN_PIN=portable; sha256 of each run's row, event log and GP state (and the kernel "
                          "probe, which matched tier 1's reference)")
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -687,7 +732,8 @@ def main(argv) -> int:
         return 0
     ref_dec4 = json.loads(REF_DEC4.read_text()) if (cmd == "check" and REF_DEC4.exists()) else None
     ref_r6c = json.loads(REF_R6C.read_text()) if (cmd == "check" and REF_R6C.exists()) else None
-    got = measure(runs=cmd != "probe", dec4=ref_dec4 is not None, r6c=ref_r6c is not None)
+    ref_r6g = json.loads(REF_R6G.read_text()) if (cmd == "check" and REF_R6G.exists()) else None
+    got = measure(runs=cmd != "probe", dec4=ref_dec4 is not None, r6c=ref_r6c is not None, r6g=ref_r6g is not None)
     if cmd == "write":
         if got["errors"] or got["problems"]:
             print(json.dumps(_line(got, None)))
@@ -703,11 +749,12 @@ def main(argv) -> int:
         print(json.dumps(_line(got, None)))
         return 0
     ref = json.loads(REF.read_text()) if REF.exists() else None
-    cmp_ = compare(got, ref, ref_dec4, ref_r6c) if ref is not None and got.get("probe") else None
+    cmp_ = compare(got, ref, ref_dec4, ref_r6c, ref_r6g) if ref is not None and got.get("probe") else None
     if out_file is not None:
         out_file.parent.mkdir(parents=True, exist_ok=True)
         cw = [str(REF.relative_to(HERE.parent))] + ([str(REF_DEC4.relative_to(HERE.parent))] if ref_dec4 else []) \
-            + ([str(REF_R6C.relative_to(HERE.parent))] if ref_r6c else [])
+            + ([str(REF_R6C.relative_to(HERE.parent))] if ref_r6c else []) \
+            + ([str(REF_R6G.relative_to(HERE.parent))] if ref_r6g else [])
         out_file.write_text(json.dumps(dict(got, compared_with=cw[0] if len(cw) == 1 else cw,
                                             comparison=cmp_), indent=1) + "\n")
     line = _line(got, cmp_)

@@ -145,6 +145,91 @@ def study(key, N, evals, ms=(0.5, 0.25), rules=("6g", "6g_both", "newest", "half
     return out
 
 
+def spread_only(X, y, m, ls):
+    """The rule without its best share: the newest quarter, then a space-filling three quarters."""
+    from twin.opt import gp
+    old = dict(gp.SUBSET)
+    try:
+        gp.SUBSET.update(best=0.0, spread=0.75)
+        return gp.subset_rows(X, y, m, ls=ls, tail="top")
+    finally:
+        gp.SUBSET.clear()
+        gp.SUBSET.update(old)
+
+
+def study_net(policy="bofn3", min_rows=190, evals=400, ms=(0.5, 0.25),
+              rules=("6g", "6g_both", "6g_spread", "newest", "half", "random")):
+    """A network's own nodes: round 6's committed day-300 checkpoint of the automated lab (``checks/late/``), every
+    node output with at least ``min_rows`` rows, its newest tenth held out as the next results. Judged on those: RMSE
+    and log predictive density (the GP's own noise), and agreement with the full GP's mean (in its sd) and ranking."""
+    from scipy.stats import norm, spearmanr
+    from twin import ckpt6
+    from twin.opt.tinygp import TinyGP
+    import timing
+    st = ckpt6.load(VL / "out" / "twin6" / "checks" / "late" / timing.LATE[policy])
+    tw, pols = st["tw"], st["pols"]
+    g = tw._loop["g"]
+    res = []
+    for key in ("flaime_al", "onr_cu"):
+        pol, c = pols[key], tw.campaigns[key]
+        D = pol.datasets(c.view(g))
+        for k, (X, Ys) in D.items():
+            X = np.asarray(X, float)
+            if len(X) < min_rows:
+                continue
+            for j, y in enumerate(Ys):
+                y = np.asarray(y, float)
+                ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
+                Xk, yk = X[ok], y[ok]
+                n = len(yk)
+                nt = max(n // 10, 20)
+                Xtr, ytr, Xt, yt = Xk[:n - nt], yk[:n - nt], Xk[n - nt:], yk[n - nt:]
+                N = len(ytr)
+                out = dict(policy=policy, key=key, node=k, output=j, N=N, d=int(X.shape[1]), next=nt, runs=[])
+
+                def judge_n(gg, ff):
+                    mu, sd = gg.predict(Xt)
+                    sc = gg.s_ot * gg.ystd
+                    sdo = np.sqrt(sd ** 2 + gg.noise * sc * sc)
+                    mf, sf = ff.predict(Xt)
+                    return dict(next_rmse=round(float(np.sqrt(np.mean((mu - yt) ** 2))), 5),
+                                next_lpd=round(float(np.mean(norm.logpdf(yt, mu, sdo))), 4),
+                                rank_corr_full=round(float(spearmanr(mu, mf).statistic), 4),
+                                mean_diff_sd=round(float(np.mean(np.abs(mu - mf) / np.maximum(sf, 1e-9))), 4))
+                h, info = fit(Xtr, ytr, evals)
+                fg = TinyGP(h)
+                ls = h.model.covar_module.lengthscale.detach().numpy().reshape(-1)
+                out["runs"].append(dict(rule="full", m=N, fit=info, **judge_n(fg, fg)))
+                print(policy, key, k, j, N, "full", info, out["runs"][-1]["next_rmse"], flush=True)
+                for frac in ms:
+                    m = int(round(N * frac))
+                    for rule in rules:
+                        idx = spread_only(Xtr, ytr, m, ls) if rule == "6g_spread" else rule_rows(rule, Xtr, ytr, m, ls)
+                        hh, info = fit(Xtr[idx], ytr[idx], evals)
+                        r = judge_n(TinyGP(hh), fg)
+                        out["runs"].append(dict(rule=rule, m=m, fit=info, **r))
+                        print(policy, key, k, j, rule, m, info["wall_s"], r, flush=True)
+                res.append(out)
+    return res
+
+
+def markdown_net(res, min_rows=190) -> str:
+    L = ["", "## A network's nodes (round 6's day-300 checkpoint of the automated lab)", "",
+         f"Every node output with at least {min_rows} rows (aluminum's print and atomize nodes; copper's nodes have "
+         "at most 24 rows by day 300), its newest tenth held out as the next results. RMSE and log "
+         "predictive density on those; the mean's rank correlation with the full GP's there, and their mean "
+         "difference in the full GP's sd. `6g_spread`: the rule without its best share (the newest quarter, then a "
+         "space-filling three quarters).", "",
+         "| policy | campaign | node | output | N | rule | m | next: RMSE | log density | rank corr. with full | "
+         "mean diff. (full sd) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for s in res:
+        for r in s["runs"]:
+            L.append(f"| {s['policy']} | {s['key']} | {s['node']} | {s['output']} | {s['N']:,} | {r['rule']} | "
+                     f"{r['m']:,} | {r['next_rmse']:.4f} | {r['next_lpd']:.3f} | {r['rank_corr_full']:.3f} | "
+                     f"{r['mean_diff_sd']:.3f} |")
+    return "\n".join(L) + "\n"
+
+
 def markdown(res) -> str:
     L = ["# Round 6g: the bounded GP's subset rule against fitting on every row", "",
          f"Made {res['made']} by `out/twin6/checks/r6g/subset.py` on {res['machine']}. A GP-BO GP fitted on the first "
@@ -169,7 +254,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", nargs="*", default=["onr_cu=1000", "flaime_al=800"])
     ap.add_argument("--evals", type=int, default=600)
+    ap.add_argument("--net", default=None, help="bofn3 or pkgfn3: the network's nodes instead (subset_net.json)")
+    ap.add_argument("--min-rows", type=int, default=190)
     a = ap.parse_args(argv)
+    if a.net:
+        from twin import repro as R
+        res = dict(made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   machine=f"{R.cpu_model()}, TWIN_PIN={R.STATE.get('pin')}", min_rows=a.min_rows,
+                   nodes=study_net(a.net, min_rows=a.min_rows, evals=a.evals))
+        (HERE / f"subset_net_{a.net}.json").write_text(json.dumps(res, indent=1) + "\n")
+        (HERE / f"subset_net_{a.net}.md").write_text(markdown_net(res["nodes"], a.min_rows))
+        print(markdown_net(res["nodes"], a.min_rows))
+        return 0
     import platform
     from twin import repro as R
     res = dict(made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

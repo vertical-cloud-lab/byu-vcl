@@ -1244,6 +1244,8 @@ class Twin6c(R6B.Twin6b):
         # round 6g (Sterling, issue 557, 2026-12-09): past ``bound_h`` hours a suggestion, a default GP fits on a fixed
         # number of its rows that keeps refreshing (``bound``)
         self.bound_h = float((opts or {}).get("bound_h", BOUND_H)) if self.r6c.get("bound") else None
+        bm = (opts or {}).get("bound_m") if self.bound_h is not None else None   # the GP check's fixed bound
+        self.bound_m = None if bm is None else int(bm)
         for pol in policies.values():
             nds = think6.nodes_of(pol)
             if self.r6c.get("uncap"):
@@ -1255,7 +1257,7 @@ class Twin6c(R6B.Twin6b):
                     if isinstance(nd, SaasNode):
                         nd.fallback_h = self.saas_max_h
             if self.bound_h is not None:
-                think6.attach_bound(pol, self.bound_h)
+                think6.attach_bound(pol, self.bound_h, self.bound_m)
 
     def report6(self) -> dict:
         r = super().report6()
@@ -1347,7 +1349,8 @@ def report6f(tw) -> dict:
                              switched=[x for x in sw if x is not None])
         if getattr(tw, "bound_h", None) is not None:    # round 6g: each GP bounded, when, at what n and why
             bnd = [nd for nd in nds if getattr(nd, "bound", None) is not None]
-            r["bound"] = dict(threshold_h=tw.bound_h,
+            r["bound"] = dict(threshold_h=tw.bound_h, **(dict(rows_fixed=tw.bound_m)
+                                                         if getattr(tw, "bound_m", None) is not None else {}),
                               rows_max={str((nd.bound or {}).get("node")): (nd.bound or {}).get("m") for nd in bnd},
                               rows_all={str(nd.bound.get("node")): int(getattr(nd, "rows", nd.n) or 0)
                                         for nd in bnd if nd.ready()},

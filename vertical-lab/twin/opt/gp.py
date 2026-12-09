@@ -37,13 +37,26 @@ def _hyper(state: dict) -> dict:
 SUBSET = dict(new=0.25, best=0.25, spread=0.5)
 
 
+def recent_rows(n: int, m: int) -> np.ndarray:
+    """A network node's ``m`` rows once it is bounded (round 6g): its newest half and a random half of the rest, drawn
+    afresh at every fit (seeded by ``n``), which is the cap every GP had through round 6e (``max_n``) at the bound's
+    size. A node's outputs have no good direction, so the utility GP's best share has nothing to pick; on the networks'
+    own nodes this rule ranked first of the six tried (out/twin6/checks/r6g/subset_net_*.md). Sorted indices."""
+    n, m = int(n), int(m)
+    if n <= m:
+        return np.arange(n)
+    keep_new = np.arange(n - m // 2, n)
+    old = np.random.default_rng(n).choice(n - m // 2, m - m // 2, replace=False)
+    return np.sort(np.concatenate([old, keep_new]))
+
+
 def subset_rows(X, y, m: int, ls=None, tail: str = "top") -> np.ndarray:
     """Which ``m`` of a GP's rows it fits on once it is bounded, chosen afresh at every fit (round 6g):
 
     * **the newest** quarter: the last rows of its data, so every new result is learned from as it comes;
-    * **the best** quarter of the rest: the highest values (a utility GP's best results, ``tail="top"``), or, for a
-      network node's output, whose good direction the node doesn't know, the highest and the lowest eighth
-      (``tail="both"``);
+    * **the best** quarter of the rest: the highest values (a utility GP's best results, ``tail="top"``), or the
+      highest and the lowest eighth (``tail="both"``, tried for the networks' nodes, which keep ``recent_rows``
+      instead);
     * **a space-filling spread** of what is left, the remaining half: farthest-point sampling (greedy max-min distance)
       from the rows already kept, in the inputs scaled by the GP's lengthscales (``ls``, its last fit's), so that the
       spread is in the distances the GP itself sees.
@@ -115,10 +128,15 @@ class Node:
                             sim_day=None if sim_h is None else round(float(sim_h) / 24.0, 3),
                             predicted_h=round(t_h, 4), threshold_h=float(bd["h"]), m=int(bd["m"]),
                             n_fit_before=int(self.n_fit), fits=0, rebuilds=0,
-                            reason=f"a suggestion that refits this GP at n = {rows} would take {t_h:.4g} h on the "
-                                   f"reference machine ({what}), more than {float(bd['h']):g} h: from here on it fits "
-                                   f"on {int(bd['m'])} of its rows (the newest quarter, the best quarter of the rest, "
-                                   f"a space-filling half of what is left), chosen afresh at every fit")
+                            reason=(f"its rows passed the fixed bound of {int(bd['m'])} (the GP check's run, "
+                                    f"twin/gpcheck6.py; a suggestion that refits it at n = {rows} would take {t_h:.4g} "
+                                    f"h on the reference machine)" if bd.get("fixed") else
+                                    f"a suggestion that refits this GP at n = {rows} would take {t_h:.4g} h on the "
+                                    f"reference machine ({what}), more than {float(bd['h']):g} h")
+                                   + f": from here on it fits on {int(bd['m'])} of its rows ("
+                                   + ("its newest half and a random half of the rest" if bd.get("rule") == "recent"
+                                      else "the newest quarter, the best quarter of the rest, a space-filling half of "
+                                           "what is left") + "), chosen afresh at every fit")
         self.rows_fit, self.rows = int(self.n_fit), int(self.n)
 
     def _lengthscales(self, d: int):
@@ -154,7 +172,8 @@ class Node:
             if getattr(self, "bounded", None) is not None:
                 if self.model is not None and rows == getattr(self, "rows", None):
                     return                            # nothing new (counted in all its rows, not the subset's)
-                idx = subset_rows(X, y, bd["m"], ls=self._lengthscales(X.shape[1]), tail=bd.get("tail", "top"))
+                idx = (recent_rows(rows, bd["m"]) if bd.get("rule") == "recent" else
+                       subset_rows(X, y, bd["m"], ls=self._lengthscales(X.shape[1]), tail=bd.get("tail", "top")))
                 X, y = X[idx], y[idx]
             else:
                 bd = None

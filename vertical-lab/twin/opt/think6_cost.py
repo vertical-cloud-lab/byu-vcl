@@ -1,6 +1,7 @@
 """Round 6f: what each GP arm's suggestions cost once every GP keeps all its rows, in the lab's hours and the grid's.
 
-    python -m twin.opt.think6_cost        # out/twin6/checks/r6f/cost6f.json and cost6f.md
+    python -m twin.opt.think6_cost        # out/twin6/checks/r6f/cost6f.json and cost6f.md (round 6f: unbounded)
+    python -m twin.opt.think6_cost 6g     # out/twin6/checks/r6g/cost6g.json and cost6g.md (round 6g: bounded)
 
 A GP arm's suggestions are charged to the lab what they take on the reference machine (``think6.REF``), and the twin
 computes those same suggestions on a runner of the same kind, so one number is both: the hours the lab waits for its
@@ -50,6 +51,8 @@ from twin.opt import think6 as T
 
 VL = Path(__file__).resolve().parents[2]
 OUT = VL / "out" / "twin6" / "checks" / "r6f"
+OUT6G = VL / "out" / "twin6" / "checks" / "r6g"     # round 6g: every GP bounded (``bound``), cost6g.json and .md
+BOUND_SENS = (0.1, 0.25, 1.0)                       # round 6g's thresholds priced beside the grid's (round6c.BOUND_H)
 D = {"flaime_al": 23, "onr_cu": 14}            # GP-BO's and SAASBO's inputs (the campaigns' spaces)
 YEAR = 365.25
 HORIZONS = {"2y": 730, "5y": 1826, "10y": 3652}
@@ -257,7 +260,17 @@ def arm(policy: str, lab: str, days: int, saas_max_h=None, bound_h=None) -> dict
     return out
 
 
-def groups(tm=None) -> dict:
+def _bound_of(o: dict):
+    """Round 6g: a run's bound threshold in hours (its ``bound_h``, else ``round6c.BOUND_H``), or None if ``bound``
+    is off for it."""
+    r6c = o.get("r6c")
+    if not r6c or (isinstance(r6c, dict) and r6c.get("bound") is False):
+        return None
+    from twin.round6c import BOUND_H
+    return float(o.get("bound_h", BOUND_H))
+
+
+def groups(tm=None, bound: bool = True) -> dict:
     """Round 6f's seconds for every group of bench6's experiments whose policy has GPs (``bench6.timings``' form:
     ``seconds_2y``, ``seconds``, ``seconds_high``, ``how``): round 6e's estimate plus ``extra`` (BOFN, pKGFN), or the
     SAAS cost model's engine plus the uncapped GP work (GP-BO, SAASBO)."""
@@ -281,10 +294,11 @@ def groups(tm=None) -> dict:
             g = B6.group_key(c)
             lab, pol, days = c["lab"], c["policy"], int(c["days"])
             h = o.get("saas_max_h", _saas_max_h()) if pol in ("saasbo", "bofn3_saas") else None
-            if (pol, lab, days, h) not in cache:
-                cache[(pol, lab, days, h)] = arm(pol, lab, days, h)
-                cache[(pol, lab, 730, h)] = cache.get((pol, lab, 730, h)) or arm(pol, lab, 730, h)
-            a, a2 = cache[(pol, lab, days, h)], cache[(pol, lab, 730, h)]
+            bh = _bound_of(o) if bound else None       # round 6g: the run's bound, if the switch is on
+            if (pol, lab, days, h, bh) not in cache:
+                cache[(pol, lab, days, h, bh)] = arm(pol, lab, days, h, bh)
+                cache[(pol, lab, 730, h, bh)] = cache.get((pol, lab, 730, h, bh)) or arm(pol, lab, 730, h, bh)
+            a, a2 = cache[(pol, lab, days, h, bh)], cache[(pol, lab, 730, h, bh)]
             if pol in ("gpbo", "saasbo"):
                 e = eng[lab]["cpu_s_per_day"]
                 gp = a["think_h"] * 3600.0
@@ -302,8 +316,8 @@ def groups(tm=None) -> dict:
                 base = tm.get(B6.group_key(dict(c, policy="bofn3")))
                 if base is None:
                     continue
-                b = cache.setdefault(("bofn3", lab, days, None), arm("bofn3", lab, days))
-                b2 = cache.setdefault(("bofn3", lab, 730, None), arm("bofn3", lab, 730))
+                b = cache.setdefault(("bofn3", lab, days, None, None), arm("bofn3", lab, days))
+                b2 = cache.setdefault(("bofn3", lab, 730, None, None), arm("bofn3", lab, 730))
                 add, add2 = a["think_h"] - b["think_h_capped"], a2["think_h"] - b2["think_h_capped"]
                 sec = float(base.get("seconds", base["seconds_2y"])) + add * 3600.0
                 hi = float(base.get("seconds_high", base.get("seconds", base["seconds_2y"]))) + add * 5400.0
@@ -344,7 +358,7 @@ def estimate() -> dict:
                 for hz, days in HORIZONS.items():
                     a = arm(pol, lab, days, h)
                     out["arms"][f"{pol}/{lab}/{hz}" + (f"/{h:g}h" if h is not None else "")] = a
-    out["groups"] = groups()
+    out["groups"] = groups(bound=False)                # round 6f's: no bound
     return out
 
 
@@ -387,7 +401,96 @@ def markdown(c: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def main() -> int:
+def _bound_h():
+    from twin.round6c import BOUND_H
+    return BOUND_H
+
+
+def estimate6g() -> dict:
+    """Round 6g: every GP arm with the bound (``bound``) at the grid's threshold, and the automated lab's GP-BO, BOFN
+    and pKGFN at ``BOUND_SENS`` too, each beside the same arm unbounded (round 6f's); and the groups for the plans."""
+    out = dict(made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), ref=T.REF["machine"], laws=T.LAWS,
+               bound_h=_bound_h(), bound_sens=list(BOUND_SENS), arms={})
+    from twin import bench6 as B6
+    for pol in ("gpbo", "saasbo", "bofn3", "pkgfn3", "bofn3_saas"):
+        for lab in LABS:
+            hs = [None]
+            if pol == "bofn3_saas":
+                hs = [_saas_max_h()]
+            if pol == "saasbo":
+                hs = [_saas_max_h()] + [h for h in B6.SAAS_MAX_SENS if lab == "vertical"]
+            bs = [_bound_h()] + ([b for b in BOUND_SENS] if lab == "vertical" and pol in ("gpbo", "bofn3", "pkgfn3")
+                                 else [])
+            for h in hs:
+                for hz, days in HORIZONS.items():
+                    free = arm(pol, lab, days, h, None)
+                    for b in bs:
+                        a = arm(pol, lab, days, h, b)
+                        a["think_h_unbounded"] = free["think_h"]
+                        out["arms"][f"{pol}/{lab}/{hz}" + (f"/{h:g}h" if h is not None else "") + f"/bound{b:g}h"] = a
+    out["groups"] = groups()
+    return out
+
+
+def markdown6g(c: dict) -> str:
+    L = ["# Round 6g: what each GP arm's suggestions cost, every GP bounded", "",
+         f"Made {c['made']} by `python -m twin.opt.think6_cost 6g` (`twin/opt/think6_cost.py`), from `think6.LAWS` "
+         f"(seconds on the reference machine: {c['ref']}). One run of each arm: the hours its suggestions take on that "
+         f"machine, which the lab waits for (`think`) and the run spends computing, with round 6g's bound (a default "
+         f"GP fits on all its rows until a suggestion that refits it would take longer than the threshold, then on "
+         f"that many rows: `think6.bound_rows`) at the grid's {c['bound_h']:g} h and, for the automated lab's GP-BO, "
+         f"BOFN and pKGFN, at {', '.join(f'{b:g}' for b in c['bound_sens'])} h; beside each, the same arm unbounded "
+         "(round 6f's). Everything is simulated.", "",
+         "| arm | lab | horizon | SAAS threshold | bound | think h | of which fits | rebuilds | NUTS | decisions | "
+         "unbounded (6f) | rows at the end | bounded (n, day, rows kept) | SAAS switched |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for key, a in c["arms"].items():
+        pol, lab, hz = key.split("/")[:3]
+        by = {}
+        rows, sw, bd = [], [], []
+        for k, v in a["campaigns"].items():
+            cc = "al" if k == "flaime_al" else "cu"
+            for w, s_ in v["uncapped"]["by"].items():
+                by[w] = by.get(w, 0.0) + s_
+            u = v["uncapped"]
+            if "results" in u:
+                rows.append(f"{cc} {u['results']:,}")
+            else:
+                big = max(u["rows"].items(), key=lambda kv: kv[1])
+                rows.append(f"{cc} {big[0]} {big[1]:,}")
+            w = u.get("switched")
+            if w and "n" in w:
+                sw.append(f"{cc} n = {w['n']:,} (day {w['day']})")
+            elif w:
+                sw += [f"{cc} {nd} n = {x['n']:,} (day {x['day']})" for nd, x in w.items()]
+            b = u.get("bounded")
+            if b and "n" in b:
+                bd.append(f"{cc} n = {b['n']:,}, day {b['day']}, {b['m']:,}")
+            elif b:
+                bd += [f"{cc} {nd} day {x['day']}, {x['m']:,}" for nd, x in sorted(b.items(), key=lambda kv: kv[1]["day"])]
+        thr = "" if a.get("saas_max_h") is None else f"{a['saas_max_h']:g} h"
+        L.append(f"| {pol} | {lab} | {hz} | {thr} | {a['bound_h']:g} h | "
+                 f"{a['think_h']:,.1f} | {by.get('fit', 0) / 3600:,.1f} | {by.get('rebuild', 0) / 3600:,.1f} | "
+                 f"{by.get('nuts', 0) / 3600:,.1f} | {by.get('acq', 0) / 3600:,.1f} | {a['think_h_unbounded']:,.1f} | "
+                 f"{'; '.join(rows)} | {'; '.join(bd) or '-'} | {'; '.join(sw) or '-'} |")
+    L += ["", "Rows at the end: GP-BO's and SAASBO's results, or a network's largest node, all of them (the GP fits on "
+          "at most its bound's rows). Bounded: when its GP (GP-BO, SAASBO after its switch) or each network node passed "
+          "the threshold, and the rows it keeps from then on. Decisions: acquisitions (GP-BO, SAASBO) or the network's "
+          "decisions. BOFN-SAAS: BOFN's rates and decisions with a SAAS GP on its print, section and pip nodes "
+          "(aluminum) and ded, pip and screen nodes (copper), its decisions at BOFN's law (a lower bound).", ""]
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None) -> int:
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["6g"]:                         # round 6g: out/twin6/checks/r6g/cost6g.json and .md
+        c = estimate6g()
+        OUT6G.mkdir(parents=True, exist_ok=True)
+        (OUT6G / "cost6g.json").write_text(json.dumps(c, indent=1) + "\n")
+        (OUT6G / "cost6g.md").write_text(markdown6g(c))
+        print(markdown6g(c))
+        return 0
     c = estimate()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "cost6f.json").write_text(json.dumps(c, indent=1) + "\n")

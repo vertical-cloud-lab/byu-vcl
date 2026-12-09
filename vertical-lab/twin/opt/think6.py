@@ -167,23 +167,29 @@ def bound_rows(fn, h: float, n_max: int = 10 ** 7) -> int:
     return lo
 
 
-def attach_bound(policy, h: float) -> list:
+def attach_bound(policy, h: float, m: int | None = None) -> list:
     """Round 6g (``bound``): give every default GP a policy holds its threshold, ``h`` hours a suggestion, and the law
     its suggestions follow (a network's nodes: ``node_suggest_s`` with the node's outputs; GP-BO's and SAASBO's GP:
     ``gp_suggest_s``). A SAAS node keeps its own rule (``SaasNode.fallback_h``) until it becomes the default GP, then
-    follows this one. Returns the nodes."""
+    follows this one. Past it, a utility GP keeps the newest quarter of its rows, the best quarter of the rest and a
+    space-filling half of what is left (``gp.subset_rows``); a network node, whose outputs have no good direction,
+    keeps its newest half and a random half of the rest (``gp.recent_rows``): each rule ranked first where it applies
+    (out/twin6/checks/r6g/subset.md and subset_net_*.md). With ``m``, every GP's row bound is fixed at ``m`` instead of
+    found from ``h`` (the GP check's runs, twin/gpcheck6.py, whose short runs never reach the grid's bounds). Returns
+    the nodes."""
     nets = getattr(policy, "nodes", None)
+    fixed = dict(m=None) if m is None else dict(m=int(m), fixed=True)
     out = []
     if isinstance(nets, dict):
         fam = "pkgfn3" if getattr(policy, "acq", "ei") == "kg" else "bofn3"
         for name, nodes in nets.items():
             for i, nd in enumerate(nodes):
                 nd.bound = dict(h=float(h), law="net", fam=fam, key=policy.key, outs=len(nodes), node=f"{name}[{i}]",
-                                tail="both", m=None)
+                                rule="recent", **fixed)
                 out.append(nd)
     else:
         for nd in nodes_of(policy):
-            nd.bound = dict(h=float(h), law="gp", node="utility", tail="top", m=None)
+            nd.bound = dict(h=float(h), law="gp", node="utility", rule="subset", tail="top", **fixed)
             out.append(nd)
     return out
 
