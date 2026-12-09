@@ -491,10 +491,11 @@ status_lpbf() {
         # login node every running step read "gone without an exit code" (2026-12-09), and the GPU line was empty
         local run
         run="$(squeue --me -h -t R -n lpbf-render -o %i 2> /dev/null | head -n 1)"
+        # || true: under set -e and pipefail, a job that ends between squeue and srun would end status here
         if [ -n "$run" ]; then
-            srun --jobid="$run" --overlap bash "$BOX/status.sh" 4 2>&1 | scrub
+            srun --jobid="$run" --overlap bash "$BOX/status.sh" 4 2>&1 | scrub || true
         else
-            bash "$BOX/status.sh" 4 2>&1 | scrub
+            bash "$BOX/status.sh" 4 2>&1 | scrub || true
         fi
     fi
     echo "videos: $(ls "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null | wc -l), $(du -ch "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null |
