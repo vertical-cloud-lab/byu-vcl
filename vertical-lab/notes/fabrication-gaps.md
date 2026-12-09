@@ -594,7 +594,7 @@ Two rules come from the vertical lab itself:
 - **SiLA 2** for lab instruments and the lab's own devices. It was made for this: commands, observable commands for
   long runs, properties, errors and discovery over gRPC, with a maintained Python implementation
   ([`sila2`](https://pypi.org/project/sila2/), sila_python) that generates server and client code from a feature
-  definition. It is free.
+  definition. It is free, and CubOS's own server (above) is a worked example for a device like the lab's.
 - **OPC UA** for the Shuttles, PLCs and machine tools, which speak it (or MTConnect, read-only) already. LADS, the OPC
   UA companion specification for laboratory and analytical devices (OPC 30500-1), has been usable since December 2023
   ([SPECTARIS](https://analytik.news/en/press/2023/255.html)), but few instruments ship it yet. Where one does, the
@@ -796,6 +796,8 @@ One electrical engineering student for a semester, with someone who signs off ma
 | What it proves | that the fingers hold the jars, bars and cups with the friction the design assumes, clean and dusty, for a year of grasps |
 
 ## Sources
+
+Items 2 and 3 link their sources in their tables, read on 2026-12-09 unless marked *snippet*. The rest:
 
 - Stäubli, *CombiTac uniq* main catalog CT-Main-11014009-en, 08.2026, as [`coupling.md`](coupling.md) read it
   (pages cited there).
