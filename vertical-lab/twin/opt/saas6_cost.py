@@ -41,6 +41,7 @@ YEAR = 365.25
 HORIZONS = {"2y": 730, "5y": 1826, "10y": 3652}
 LABS = ("vertical", "conventional")
 SEEDS = 12
+WAVE_H = 5.2                                # hours of runs a GitHub-hosted job gives a wave (ci/twin-slices.yml)
 
 
 # ------------------------------------------------------------------------------------------------- a fit's cost
@@ -244,6 +245,7 @@ def estimate(source: str = "runner") -> dict:
                 out["arms"].setdefault(scen, {}).setdefault(bound, {})[h] = dict(
                     cpu_h=round(sum(p["run_cpu_s"] for p in per.values()) * SEEDS / 3600, 1),
                     longest_run_h=round(max(p["run_cpu_h"] for p in per.values()), 1),
+                    hosted_waves=math.ceil(max(p["run_cpu_h"] for p in per.values()) / WAVE_H),
                     by_lab_cpu_h={lab: round(p["run_cpu_s"] * SEEDS / 3600, 1) for lab, p in per.items()})
     # bench6's groups: each SAAS-comparison group's run, two years and its own days (CPU seconds)
     from twin import bench6 as B6
@@ -345,14 +347,17 @@ def markdown(c: dict) -> str:
           "", "## A full SAASBO arm (both labs, 12 seeds)", "",
           "`as_is`: the GP is kept as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). "
           "`refresh_past_cap`: a fit at n = 600 at every further result instead. `low` extrapolates the chain's power "
-          "law past the largest n timed; `high` grows it as n^3 from there.", "",
-          "| scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab | longest run (h) |",
-          "|---|---|---|---|---|---|---|"]
+          "law past the largest n timed; `high` grows it as n^3 from there. A run is serial (one fit after another), "
+          "so the arm's wall time is its longest run's, every run on its own core; on GitHub-hosted runners that run "
+          f"is carried across waves of {WAVE_H} h by round 6's checkpoints.", "",
+          "| scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab "
+          "| wall time: the longest run (h) | hosted waves |",
+          "|---|---|---|---|---|---|---|---|"]
     for scen, bs in c["arms"].items():
         for bound, hs in bs.items():
             for h, v in hs.items():
                 L.append(f"| {scen} | {bound} | {h} | {v['cpu_h']:,.0f} | {v['by_lab_cpu_h']['vertical']:,.0f} | "
-                         f"{v['by_lab_cpu_h']['conventional']:,.0f} | {v['longest_run_h']:,.1f} |")
+                         f"{v['by_lab_cpu_h']['conventional']:,.0f} | {v['longest_run_h']:,.1f} | {v['hosted_waves']} |")
     L += ["", "## One run, by lab and campaign (`as_is`, `low`)", "",
           "| horizon | lab | engine CPU-h | acquisitions CPU-h | campaign | results | fits | NUTS CPU-h | run CPU-h |",
           "|---|---|---|---|---|---|---|---|---|"]

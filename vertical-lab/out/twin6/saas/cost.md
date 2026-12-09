@@ -1,6 +1,6 @@
 # What the SAAS comparison costs: the SAAS cost model
 
-Made 2026-12-09T04:57:32Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
+Made 2026-12-09T04:58:54Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
 
 ## A fit's cost
 
@@ -27,22 +27,22 @@ The median of the runs (their range in brackets); \* past the runs' own days, at
 
 ## A full SAASBO arm (both labs, 12 seeds)
 
-`as_is`: the GP is kept as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). `refresh_past_cap`: a fit at n = 600 at every further result instead. `low` extrapolates the chain's power law past the largest n timed; `high` grows it as n^3 from there.
+`as_is`: the GP is kept as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). `refresh_past_cap`: a fit at n = 600 at every further result instead. `low` extrapolates the chain's power law past the largest n timed; `high` grows it as n^3 from there. A run is serial (one fit after another), so the arm's wall time is its longest run's, every run on its own core; on GitHub-hosted runners that run is carried across waves of 5.2 h by round 6's checkpoints.
 
-| scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab | longest run (h) |
-|---|---|---|---|---|---|---|
-| as_is | low | 2y | 286 | 277 | 9 | 23.1 |
-| as_is | low | 5y | 524 | 462 | 62 | 38.5 |
-| as_is | low | 10y | 725 | 464 | 261 | 38.7 |
-| as_is | high | 2y | 531 | 522 | 9 | 43.5 |
-| as_is | high | 5y | 930 | 850 | 80 | 70.8 |
-| as_is | high | 10y | 1,358 | 852 | 505 | 71.0 |
-| refresh_past_cap | low | 2y | 773 | 764 | 9 | 63.7 |
-| refresh_past_cap | low | 5y | 2,968 | 2,906 | 62 | 242.2 |
-| refresh_past_cap | low | 10y | 6,761 | 6,445 | 316 | 537.1 |
-| refresh_past_cap | high | 2y | 1,749 | 1,740 | 9 | 145.0 |
-| refresh_past_cap | high | 5y | 6,854 | 6,774 | 80 | 564.5 |
-| refresh_past_cap | high | 10y | 15,706 | 15,064 | 642 | 1,255.3 |
+| scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab | wall time: the longest run (h) | hosted waves |
+|---|---|---|---|---|---|---|---|
+| as_is | low | 2y | 286 | 277 | 9 | 23.1 | 5 |
+| as_is | low | 5y | 524 | 462 | 62 | 38.5 | 8 |
+| as_is | low | 10y | 725 | 464 | 261 | 38.7 | 8 |
+| as_is | high | 2y | 531 | 522 | 9 | 43.5 | 9 |
+| as_is | high | 5y | 930 | 850 | 80 | 70.8 | 14 |
+| as_is | high | 10y | 1,358 | 852 | 505 | 71.0 | 14 |
+| refresh_past_cap | low | 2y | 773 | 764 | 9 | 63.7 | 13 |
+| refresh_past_cap | low | 5y | 2,968 | 2,906 | 62 | 242.2 | 47 |
+| refresh_past_cap | low | 10y | 6,761 | 6,445 | 316 | 537.1 | 104 |
+| refresh_past_cap | high | 2y | 1,749 | 1,740 | 9 | 145.0 | 28 |
+| refresh_past_cap | high | 5y | 6,854 | 6,774 | 80 | 564.5 | 109 |
+| refresh_past_cap | high | 10y | 15,706 | 15,064 | 642 | 1,255.3 | 242 |
 
 ## One run, by lab and campaign (`as_is`, `low`)
 

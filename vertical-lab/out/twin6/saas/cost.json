@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T04:57:32Z",
+ "made": "2026-12-09T04:58:54Z",
  "seeds": 12,
  "cap": 600,
  "laws": {
@@ -906,6 +906,7 @@
     "2y": {
      "cpu_h": 285.9,
      "longest_run_h": 23.1,
+     "hosted_waves": 5,
      "by_lab_cpu_h": {
       "vertical": 277.0,
       "conventional": 8.9
@@ -914,6 +915,7 @@
     "5y": {
      "cpu_h": 524.2,
      "longest_run_h": 38.5,
+     "hosted_waves": 8,
      "by_lab_cpu_h": {
       "vertical": 461.8,
       "conventional": 62.3
@@ -922,6 +924,7 @@
     "10y": {
      "cpu_h": 724.9,
      "longest_run_h": 38.7,
+     "hosted_waves": 8,
      "by_lab_cpu_h": {
       "vertical": 463.9,
       "conventional": 261.0
@@ -932,6 +935,7 @@
     "2y": {
      "cpu_h": 531.3,
      "longest_run_h": 43.5,
+     "hosted_waves": 9,
      "by_lab_cpu_h": {
       "vertical": 522.4,
       "conventional": 8.9
@@ -940,6 +944,7 @@
     "5y": {
      "cpu_h": 930.5,
      "longest_run_h": 70.8,
+     "hosted_waves": 14,
      "by_lab_cpu_h": {
       "vertical": 850.1,
       "conventional": 80.4
@@ -948,6 +953,7 @@
     "10y": {
      "cpu_h": 1357.6,
      "longest_run_h": 71.0,
+     "hosted_waves": 14,
      "by_lab_cpu_h": {
       "vertical": 852.2,
       "conventional": 505.4
@@ -960,6 +966,7 @@
     "2y": {
      "cpu_h": 772.9,
      "longest_run_h": 63.7,
+     "hosted_waves": 13,
      "by_lab_cpu_h": {
       "vertical": 763.9,
       "conventional": 8.9
@@ -968,6 +975,7 @@
     "5y": {
      "cpu_h": 2968.2,
      "longest_run_h": 242.2,
+     "hosted_waves": 47,
      "by_lab_cpu_h": {
       "vertical": 2905.9,
       "conventional": 62.3
@@ -976,6 +984,7 @@
     "10y": {
      "cpu_h": 6761.0,
      "longest_run_h": 537.1,
+     "hosted_waves": 104,
      "by_lab_cpu_h": {
       "vertical": 6445.3,
       "conventional": 315.7
@@ -986,6 +995,7 @@
     "2y": {
      "cpu_h": 1748.9,
      "longest_run_h": 145.0,
+     "hosted_waves": 28,
      "by_lab_cpu_h": {
       "vertical": 1740.0,
       "conventional": 8.9
@@ -994,6 +1004,7 @@
     "5y": {
      "cpu_h": 6854.3,
      "longest_run_h": 564.5,
+     "hosted_waves": 109,
      "by_lab_cpu_h": {
       "vertical": 6773.9,
       "conventional": 80.4
@@ -1002,6 +1013,7 @@
     "10y": {
      "cpu_h": 15705.9,
      "longest_run_h": 1255.3,
+     "hosted_waves": 242,
      "by_lab_cpu_h": {
       "vertical": 15063.7,
       "conventional": 642.1
@@ -1027,13 +1039,13 @@
    "seconds_2y": 83101.4,
    "seconds": 138552.7,
    "seconds_high": 255027.2,
-   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous": {
    "seconds_2y": 2679.7,
    "seconds": 18694.2,
    "seconds_high": 24123.2,
-   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_vertical_parallel_bofn3_saas_generous": {
    "seconds_2y": 101241.8,
@@ -1063,13 +1075,13 @@
    "seconds_2y": 83101.4,
    "seconds": 139172.9,
    "seconds_high": 255647.4,
-   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
    "seconds_2y": 2679.7,
    "seconds": 78309.3,
    "seconds_high": 151619.3,
-   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   }
  },
  "bofn3_saas": {

@@ -41,7 +41,7 @@ def _data(n, d=6, seed=0):
 
 
 # ------------------------------------------------------------------------------------------------- settings, the fit
-def test_nuts_defaults_are_botorchs():
+def test_nuts_defaults_are_botorchs(monkeypatch):
     """The arm's settings are BoTorch's own defaults, read from its signature: 512 warm-up steps, 256 samples, thinning
     16 (16 draws kept), tree depth 6 in BoTorch 0.18.1, the version round 6 pins."""
     import inspect
@@ -54,7 +54,7 @@ def test_nuts_defaults_are_botorchs():
                      thinning=p["thinning"].default, max_tree_depth=p["max_tree_depth"].default)
     if botorch.__version__ == "0.18.1":
         assert D == dict(warmup=512, samples=256, thinning=16, max_tree_depth=6)
-    os.environ.pop("TWIN_SAAS_NUTS", None)
+    monkeypatch.delenv("TWIN_SAAS_NUTS", raising=False)
     assert S.nuts_setting() == D
 
 
@@ -108,26 +108,24 @@ def test_saas_node_refits_at_every_new_result(rec):
         assert r["wall_s"] > 0 and r["cpu_s"] > 0
 
 
-def test_saas_node_keeps_the_default_gps_data():
+def test_saas_node_keeps_the_default_gps_data(monkeypatch):
     """Same rows as ``gp.Node`` (non-finite rows dropped, the cap of ``max_n`` with its newest half kept), and the same
-    calls leave the model as it is: past the cap, neither node takes in another row (``Node.fit``'s rule)."""
-    os.environ["TWIN_SAAS_NUTS"] = TINY
-    os.environ["TWIN_SAAS_RECORD"] = "0"
-    try:
-        X, y = _data(12)
-        y[2] = np.nan
-        a, b = S.SaasNode(max_n=6, seed=0), G.Node("gp", refit_every=1, max_n=6, seed=0)
-        for n in (4, 5, 7, 8, 12):
-            ma, mb = a.model, b.model
-            a.fit(X[:n], y[:n])
-            b.fit(X[:n], y[:n])
-            assert (a.model is ma) == (b.model is mb), n             # rebuilt at the same calls
-            assert a.n == b.n and a.ymean == pytest.approx(b.ymean) and a.ystd == pytest.approx(b.ystd)
-            assert np.allclose(a.model.train_inputs[0].numpy().reshape(-1, 6)[-a.n:],
-                               b.model.train_inputs[0].numpy()[-b.n:])
-        assert a.n == 6 and a.fits == 3                              # 3 rows (4 less the NaN), 4, then 6
-    finally:
-        os.environ.pop("TWIN_SAAS_RECORD", None)
+    calls leave the model as it is: past the cap, neither node takes in another row (``Node.fit``'s rule; the notes,
+    2.3)."""
+    monkeypatch.setenv("TWIN_SAAS_NUTS", TINY)
+    monkeypatch.setenv("TWIN_SAAS_RECORD", "0")
+    X, y = _data(12)
+    y[2] = np.nan
+    a, b = S.SaasNode(max_n=6, seed=0), G.Node("gp", refit_every=1, max_n=6, seed=0)
+    for n in (4, 5, 7, 8, 12):
+        ma, mb = a.model, b.model
+        a.fit(X[:n], y[:n])
+        b.fit(X[:n], y[:n])
+        assert (a.model is ma) == (b.model is mb), n                 # rebuilt at the same calls
+        assert a.n == b.n and a.ymean == pytest.approx(b.ymean) and a.ystd == pytest.approx(b.ystd)
+        assert np.allclose(a.model.train_inputs[0].numpy().reshape(-1, 6)[-a.n:],
+                           b.model.train_inputs[0].numpy()[-b.n:])
+    assert a.n == 6 and a.fits == 3                                  # 3 rows (4 less the NaN), 4, then 6
 
 
 # ------------------------------------------------------------------------------------------------- the posterior
@@ -253,12 +251,10 @@ def test_grid_saas_experiments():
 def test_saasbo_short_run(rec):
     """SAASBO on round 6c's engine (the conventional lab, its first 100 days, tiny chains): a chain at each result its
     GP gains, each a row naming the run, and the acquisitions recorded."""
-    os.environ["TWIN6_DAYS"] = "100"
-    try:
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("TWIN6_DAYS", "100")
         cfg = B6._cfg("conventional", "external", "saasbo", "generous", 0, r6c=True)
         out, tw = B6.simulate(cfg)
-    finally:
-        os.environ.pop("TWIN6_DAYS", None)
     rows = [json.loads(l) for p in (rec / "timings.d").glob("*.jsonl") for l in p.read_text().splitlines()]
     fits = [r for r in rows if r["event"] == "nuts_fit"]
     acq = [r for r in rows if r["event"] == "acq_opt"]
