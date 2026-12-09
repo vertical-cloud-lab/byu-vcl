@@ -1,0 +1,1087 @@
+{
+ "made": "2026-12-09T04:47:28Z",
+ "seeds": 12,
+ "cap": 600,
+ "laws": {
+  "flaime_al": {
+   "d": 23,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "compile_s": 8.25,
+   "log_a": -7.832722665559633,
+   "power": 2.154,
+   "n_max": 200,
+   "points": [
+    {
+     "n": 25,
+     "chain_cpu_s": 1.67
+    },
+    {
+     "n": 50,
+     "chain_cpu_s": 1.75
+    },
+    {
+     "n": 100,
+     "chain_cpu_s": 8.61
+    },
+    {
+     "n": 200,
+     "chain_cpu_s": 34.75
+    }
+   ],
+   "source": "runner"
+  },
+  "onr_cu": {
+   "d": 14,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "compile_s": 3.92,
+   "log_a": -9.119495239044902,
+   "power": 2.327,
+   "n_max": 200,
+   "points": [
+    {
+     "n": 25,
+     "chain_cpu_s": 0.87
+    },
+    {
+     "n": 50,
+     "chain_cpu_s": 1.04
+    },
+    {
+     "n": 100,
+     "chain_cpu_s": 4.46
+    },
+    {
+     "n": 200,
+     "chain_cpu_s": 26.15
+    }
+   ],
+   "source": "runner"
+  }
+ },
+ "acq": {
+  "cpu_s": 0.0,
+  "per_day": 0.0,
+  "n_rows": 0,
+  "how": "no acquisition rows yet: taken as 0"
+ },
+ "results": {
+  "vertical": {
+   "how": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "campaigns": {
+    "flaime_al": {
+     "1y": {
+      "median": 372.0,
+      "lo": 313.0,
+      "hi": 431.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "2y": {
+      "median": 974.5,
+      "lo": 831.0,
+      "hi": 1118.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "3y": {
+      "median": 1455.0,
+      "lo": 1405.0,
+      "hi": 1505.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "5y": {
+      "median": 2133.0,
+      "lo": 1969.0,
+      "hi": 2297.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "10y": {
+      "median": 3827.7679671457904,
+      "lo": 3133.8405201916494,
+      "hi": 4521.695414099931,
+      "n_runs": 2,
+      "extrapolated": true
+     }
+    },
+    "onr_cu": {
+     "1y": {
+      "median": 26.5,
+      "lo": 3.0,
+      "hi": 50.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "2y": {
+      "median": 268.0,
+      "lo": 268.0,
+      "hi": 268.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "3y": {
+      "median": 505.5,
+      "lo": 496.0,
+      "hi": 515.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "5y": {
+      "median": 1016.5,
+      "lo": 1011.0,
+      "hi": 1022.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "10y": {
+      "median": 2251.3309377138944,
+      "lo": 2220.8343600273784,
+      "hi": 2281.8275154004104,
+      "n_runs": 2,
+      "extrapolated": true
+     }
+    }
+   }
+  },
+  "conventional": {
+   "how": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "campaigns": {
+    "flaime_al": {
+     "1y": {
+      "median": 78.5,
+      "lo": 73.0,
+      "hi": 84.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "2y": {
+      "median": 165.5,
+      "lo": 163.0,
+      "hi": 168.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "3y": {
+      "median": 247.0,
+      "lo": 243.0,
+      "hi": 251.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "5y": {
+      "median": 367.0,
+      "lo": 327.0,
+      "hi": 407.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "10y": {
+      "median": 641.962354551677,
+      "lo": 521.9733059548255,
+      "hi": 761.9514031485285,
+      "n_runs": 2,
+      "extrapolated": true
+     }
+    },
+    "onr_cu": {
+     "1y": {
+      "median": 1.5,
+      "lo": 1.0,
+      "hi": 2.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "2y": {
+      "median": 6.5,
+      "lo": 6.0,
+      "hi": 7.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "3y": {
+      "median": 12.0,
+      "lo": 11.0,
+      "hi": 13.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "5y": {
+      "median": 22.5,
+      "lo": 21.0,
+      "hi": 24.0,
+      "n_runs": 2,
+      "extrapolated": false
+     },
+     "10y": {
+      "median": 54.99555099247091,
+      "lo": 53.9958932238193,
+      "hi": 55.99520876112251,
+      "n_runs": 2,
+      "extrapolated": true
+     }
+    }
+   }
+  }
+ },
+ "engine": {
+  "vertical": {
+   "cpu_s_per_day": 0.33964950711938663,
+   "days": 1826,
+   "acq_included": false,
+   "how": "round 6c's pilot (the fast arm, five years)"
+  },
+  "conventional": {
+   "cpu_s_per_day": 0.06492332968236583,
+   "days": 1826,
+   "acq_included": false,
+   "how": "round 6c's pilot (the fast arm, five years)"
+  }
+ },
+ "runs": {
+  "as_is": {
+   "low": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 77855.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 266,
+        "n_max": 268,
+        "nuts_cpu_s": 5010.0,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 83113.6,
+      "run_cpu_h": 23.09
+     },
+     "conventional": {
+      "engine_cpu_s": 47.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 164,
+        "n_max": 166,
+        "nuts_cpu_s": 2628.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 4,
+        "n_max": 6,
+        "nuts_cpu_s": 15.7,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2691.8,
+      "run_cpu_h": 0.75
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 77855.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 60089.0,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 138564.9,
+      "run_cpu_h": 38.49
+     },
+     "conventional": {
+      "engine_cpu_s": 118.6,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 365,
+        "n_max": 367,
+        "nuts_cpu_s": 18508.4,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 20,
+        "n_max": 22,
+        "nuts_cpu_s": 79.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 18706.4,
+      "run_cpu_h": 5.2
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 77855.7,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 60089.0,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 139185.1,
+      "run_cpu_h": 38.66
+     },
+     "conventional": {
+      "engine_cpu_s": 237.1,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 77855.7,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 53,
+        "n_max": 55,
+        "nuts_cpu_s": 228.7,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 78321.5,
+      "run_cpu_h": 21.76
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 151165.6,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 266,
+        "n_max": 268,
+        "nuts_cpu_s": 5316.5,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 156730.0,
+      "run_cpu_h": 43.54
+     },
+     "conventional": {
+      "engine_cpu_s": 47.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 164,
+        "n_max": 166,
+        "nuts_cpu_s": 2628.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 4,
+        "n_max": 6,
+        "nuts_cpu_s": 15.7,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2691.8,
+      "run_cpu_h": 0.75
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 151165.6,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 103253.5,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 255039.3,
+      "run_cpu_h": 70.84
+     },
+     "conventional": {
+      "engine_cpu_s": 118.6,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 365,
+        "n_max": 367,
+        "nuts_cpu_s": 23937.3,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 20,
+        "n_max": 22,
+        "nuts_cpu_s": 79.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 24135.3,
+      "run_cpu_h": 6.7
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 151165.6,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 103253.5,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 255659.5,
+      "run_cpu_h": 71.02
+     },
+     "conventional": {
+      "engine_cpu_s": 237.1,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 598,
+        "n_max": 600,
+        "nuts_cpu_s": 151165.6,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 53,
+        "n_max": 55,
+        "nuts_cpu_s": 228.7,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 151631.4,
+      "run_cpu_h": 42.12
+     }
+    }
+   }
+  },
+  "refresh_past_cap": {
+   "low": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
+        "fits": 972,
+        "n_max": 600,
+        "nuts_cpu_s": 223929.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 266,
+        "n_max": 268,
+        "nuts_cpu_s": 5010.0,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 229187.6,
+      "run_cpu_h": 63.66
+     },
+     "conventional": {
+      "engine_cpu_s": 47.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 164,
+        "n_max": 166,
+        "nuts_cpu_s": 2628.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 4,
+        "n_max": 6,
+        "nuts_cpu_s": 15.7,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2691.8,
+      "run_cpu_h": 0.75
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 2131,
+        "n_max": 600,
+        "nuts_cpu_s": 676602.9,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 1014,
+        "n_max": 600,
+        "nuts_cpu_s": 194552.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 871775.5,
+      "run_cpu_h": 242.16
+     },
+     "conventional": {
+      "engine_cpu_s": 118.6,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 365,
+        "n_max": 367,
+        "nuts_cpu_s": 18508.4,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 20,
+        "n_max": 22,
+        "nuts_cpu_s": 79.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 18706.4,
+      "run_cpu_h": 5.2
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 3826,
+        "n_max": 600,
+        "nuts_cpu_s": 1338622.9,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 2249,
+        "n_max": 600,
+        "nuts_cpu_s": 593740.5,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 1933603.8,
+      "run_cpu_h": 537.11
+     },
+     "conventional": {
+      "engine_cpu_s": 237.1,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 640,
+        "n_max": 600,
+        "nuts_cpu_s": 94259.7,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 53,
+        "n_max": 55,
+        "nuts_cpu_s": 228.7,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 94725.5,
+      "run_cpu_h": 26.31
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
+        "fits": 972,
+        "n_max": 600,
+        "nuts_cpu_s": 516448.9,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 266,
+        "n_max": 268,
+        "nuts_cpu_s": 5316.5,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 522013.3,
+      "run_cpu_h": 145.0
+     },
+     "conventional": {
+      "engine_cpu_s": 47.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 164,
+        "n_max": 166,
+        "nuts_cpu_s": 2628.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 4,
+        "n_max": 6,
+        "nuts_cpu_s": 15.7,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2691.8,
+      "run_cpu_h": 0.75
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 2131,
+        "n_max": 600,
+        "nuts_cpu_s": 1648436.3,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 1014,
+        "n_max": 600,
+        "nuts_cpu_s": 383116.5,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2032173.0,
+      "run_cpu_h": 564.49
+     },
+     "conventional": {
+      "engine_cpu_s": 118.6,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 365,
+        "n_max": 367,
+        "nuts_cpu_s": 23937.3,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 20,
+        "n_max": 22,
+        "nuts_cpu_s": 79.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 24135.3,
+      "run_cpu_h": 6.7
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 3826,
+        "n_max": 600,
+        "nuts_cpu_s": 3303931.2,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 2249,
+        "n_max": 600,
+        "nuts_cpu_s": 1213959.6,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 4519131.2,
+      "run_cpu_h": 1255.31
+     },
+     "conventional": {
+      "engine_cpu_s": 237.1,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 640,
+        "n_max": 600,
+        "nuts_cpu_s": 192186.7,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 53,
+        "n_max": 55,
+        "nuts_cpu_s": 228.7,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 192652.5,
+      "run_cpu_h": 53.51
+     }
+    }
+   }
+  }
+ },
+ "arms": {
+  "as_is": {
+   "low": {
+    "2y": {
+     "cpu_h": 286.0,
+     "longest_run_h": 23.1,
+     "by_lab_cpu_h": {
+      "vertical": 277.0,
+      "conventional": 9.0
+     }
+    },
+    "5y": {
+     "cpu_h": 524.2,
+     "longest_run_h": 38.5,
+     "by_lab_cpu_h": {
+      "vertical": 461.9,
+      "conventional": 62.4
+     }
+    },
+    "10y": {
+     "cpu_h": 725.0,
+     "longest_run_h": 38.7,
+     "by_lab_cpu_h": {
+      "vertical": 464.0,
+      "conventional": 261.1
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "cpu_h": 531.4,
+     "longest_run_h": 43.5,
+     "by_lab_cpu_h": {
+      "vertical": 522.4,
+      "conventional": 9.0
+     }
+    },
+    "5y": {
+     "cpu_h": 930.6,
+     "longest_run_h": 70.8,
+     "by_lab_cpu_h": {
+      "vertical": 850.1,
+      "conventional": 80.5
+     }
+    },
+    "10y": {
+     "cpu_h": 1357.6,
+     "longest_run_h": 71.0,
+     "by_lab_cpu_h": {
+      "vertical": 852.2,
+      "conventional": 505.4
+     }
+    }
+   }
+  },
+  "refresh_past_cap": {
+   "low": {
+    "2y": {
+     "cpu_h": 772.9,
+     "longest_run_h": 63.7,
+     "by_lab_cpu_h": {
+      "vertical": 764.0,
+      "conventional": 9.0
+     }
+    },
+    "5y": {
+     "cpu_h": 2968.3,
+     "longest_run_h": 242.2,
+     "by_lab_cpu_h": {
+      "vertical": 2905.9,
+      "conventional": 62.4
+     }
+    },
+    "10y": {
+     "cpu_h": 6761.1,
+     "longest_run_h": 537.1,
+     "by_lab_cpu_h": {
+      "vertical": 6445.3,
+      "conventional": 315.8
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "cpu_h": 1749.0,
+     "longest_run_h": 145.0,
+     "by_lab_cpu_h": {
+      "vertical": 1740.0,
+      "conventional": 9.0
+     }
+    },
+    "5y": {
+     "cpu_h": 6854.4,
+     "longest_run_h": 564.5,
+     "by_lab_cpu_h": {
+      "vertical": 6773.9,
+      "conventional": 80.5
+     }
+    },
+    "10y": {
+     "cpu_h": 15705.9,
+     "longest_run_h": 1255.3,
+     "by_lab_cpu_h": {
+      "vertical": 15063.8,
+      "conventional": 642.2
+     }
+    }
+   }
+  }
+ },
+ "groups": {
+  "r6c_vertical_parallel_gpbo_generous": {
+   "seconds_2y": 247.9,
+   "seconds": 620.2,
+   "seconds_high": 1240.4,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+  },
+  "r6c_conventional_external_gpbo_generous": {
+   "seconds_2y": 47.4,
+   "seconds": 118.6,
+   "seconds_high": 237.1,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+  },
+  "r6c_vertical_parallel_saasbo_generous": {
+   "seconds_2y": 83113.6,
+   "seconds": 138564.9,
+   "seconds_high": 255039.3,
+   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+  },
+  "r6c_conventional_external_saasbo_generous": {
+   "seconds_2y": 2691.8,
+   "seconds": 18706.4,
+   "seconds_high": 24135.3,
+   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+  },
+  "r6c_vertical_parallel_bofn3_saas_generous": {
+   "seconds_2y": 101241.8,
+   "seconds": 205936.5,
+   "seconds_high": 218188.8,
+   "how": "the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by days, and a NUTS fit of each SAAS node output at every new row to the cap of 300 (rows a day from tier 1's bofn3 step counts), t_fit from its campaign's timing fits"
+  },
+  "r6c_conventional_external_bofn3_saas_generous": {
+   "seconds_2y": 3375.7,
+   "seconds": 9001.3,
+   "seconds_high": 9001.3,
+   "how": "the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by days, and a NUTS fit of each SAAS node output at every new row to the cap of 300 (rows a day from tier 1's bofn3 step counts), t_fit from its campaign's timing fits"
+  },
+  "r6c_vertical_parallel_gpbo_generous_d3652": {
+   "seconds_2y": 247.9,
+   "seconds": 1240.4,
+   "seconds_high": 2480.8,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+  },
+  "r6c_conventional_external_gpbo_generous_d3652": {
+   "seconds_2y": 47.4,
+   "seconds": 237.1,
+   "seconds_high": 474.2,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+  },
+  "r6c_vertical_parallel_saasbo_generous_d3652": {
+   "seconds_2y": 83113.6,
+   "seconds": 139185.1,
+   "seconds_high": 255659.5,
+   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+  },
+  "r6c_conventional_external_saasbo_generous_d3652": {
+   "seconds_2y": 2691.8,
+   "seconds": 78321.5,
+   "seconds_high": 151631.4,
+   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+  }
+ },
+ "bofn3_saas": {
+  "vertical": {
+   "cpu_s_low": 205936.50066549706,
+   "cpu_s_high": 218188.84993599757,
+   "how": "the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by days, and a NUTS fit of each SAAS node output at every new row to the cap of 300 (rows a day from tier 1's bofn3 step counts), t_fit from its campaign's timing fits"
+  },
+  "conventional": {
+   "cpu_s_low": 9001.315536637394,
+   "cpu_s_high": 9001.315536637394,
+   "how": "the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by days, and a NUTS fit of each SAAS node output at every new row to the cap of 300 (rows a day from tier 1's bofn3 step counts), t_fit from its campaign's timing fits"
+  }
+ }
+}

@@ -282,9 +282,21 @@ def fold(record: Path | None = None, shards=None, keep: bool = False) -> dict:
     ``keep``). ``shards``: files or directories (default ``<out>/timings.d``)."""
     record = Path(record) if record is not None else out_dir() / "timings.jsonl"
     srcs = [Path(s) for s in (shards or [out_dir() / "timings.d"])]
-    files = []
+    files, left = [], []                   # left: shards an interrupted fold had moved aside
     for s in srcs:
         files += sorted(s.glob("*.jsonl")) if s.is_dir() else ([s] if s.exists() else [])
+        left += sorted(s.glob("*.jsonl.folding")) if s.is_dir() else []
+    if not keep:
+        # a shard still being written (a run going on): move it aside first, so a row its process appends meanwhile
+        # starts a new shard (the writer opens the file by name for each row) instead of landing in one being removed
+        moved = []
+        for f in files:
+            g = f.with_name(f.name + ".folding")
+            f.rename(g)
+            moved.append(g)
+        time.sleep(0.2)
+        files = moved
+    files += left
     have = set()
     if record.exists():
         for line in record.read_text().splitlines():
