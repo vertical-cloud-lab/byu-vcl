@@ -15,8 +15,9 @@
 # video 2 alone faster (0.123 s a frame against 0.14 to 0.2), and TIME defaults to 4 h. chain.sh detaches its
 # steps, so this script stays until no process of this job is a chain, an editor or an encode (Slurm ends whatever is
 # left when the script ends).
-#   orc.sh submit lpbf                         the two lanes
-#   orc.sh submit lpbf video2_install          one scene, in lane a
+#   orc.sh submit lpbf                         the two lanes, less the scenes whose video is already in out/
+#   REDO=1 orc.sh submit lpbf                  the two lanes, every scene
+#   orc.sh submit lpbf video2_install          one scene, in lane a, whether or not its video is there
 
 #SBATCH --job-name=lpbf-render
 #SBATCH --time=04:00:00
@@ -63,13 +64,36 @@ ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 \
     || echo "no ffmpeg with libx264 (FFMPEG_MODULE=${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}): encode.sh will fail"
 bash "$B/engine.sh"                     # which engine is in use; points the project at it
 
+# With no scenes named, a scene whose video is already in out/ is left out (REDO=1 renders it again), so that
+# submit lpbf finishes whatever is left, as submit twin does: chain.sh renders everything it is given, and stops a
+# lane at its first failure. Scenes named on the command line are always rendered.
+OUTDIR="$LPBF_WORK/lpbf/out"
+left() {
+    local s
+    for s in "$@"; do
+        if [ -z "${REDO:-}" ] && [ -s "$OUTDIR/$s.mp4" ]; then
+            echo "skipping $s: out/$s.mp4 is there (REDO=1 renders it again)" >&2
+        else
+            printf '%s ' "$s"
+        fi
+    done
+}
 if [ "$#" -gt 0 ]; then
     bash "$B/chain.sh" --matkeys --look "$LOOK" "$@"
 else
-    bash "$B/chain.sh" --matkeys --look "$LOOK" --join1 \
-        video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
-    bash "$B/chain.sh" --matkeys --look "$LOOK" video4b_print video3_robots
-    bash "$B/chain.sh" --lane b --matkeys --look "$LOOK" video4a_powder video2_install
+    V1="$(left video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray)"
+    A2="$(left video4b_print video3_robots)"
+    LB="$(left video4a_powder video2_install)"
+    # Each chain detaches at once; the pause lets the first take lane a's lock before the second looks for it.
+    # shellcheck disable=SC2086  # the scene lists are meant to split
+    if [ -n "$V1" ] || [ -n "${REDO:-}" ] || [ ! -s "$OUTDIR/video1_build.mp4" ]; then
+        bash "$B/chain.sh" --matkeys --look "$LOOK" --join1 $V1
+        sleep 5
+    fi
+    # shellcheck disable=SC2086
+    if [ -n "$A2" ]; then bash "$B/chain.sh" --matkeys --look "$LOOK" $A2; sleep 5; fi
+    # shellcheck disable=SC2086
+    if [ -n "$LB" ]; then bash "$B/chain.sh" --lane b --matkeys --look "$LOOK" $LB; fi
 fi
 
 busy() {  # a chain, an editor or an encode of ours is still running
