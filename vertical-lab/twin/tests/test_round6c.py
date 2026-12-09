@@ -60,7 +60,7 @@ def test_grid():
     assert {c["seed"] for c in dec} == set(range(B6.FLOOR))
     # every sensitivity runs two years, against the grid's two-year readout of the same seeds
     for n, cs in E.items():
-        if n not in ("arms_pre", "arms") and not n.startswith("decade"):
+        if n not in ("arms_pre", "arms") and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
     assert all(c["opts"]["pre0"] == dict(days=60.0) for c in E["pre60"])
     # decision 3's cost: the grid's arms with the reorder rule for metal, paired by seed with its two-year readout
