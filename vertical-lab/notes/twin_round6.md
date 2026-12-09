@@ -1457,14 +1457,15 @@ couldn't happen in two years. Tier 1b's queue rule changes the last of these, an
 
 From his pings on PRs 394, 400 and 405 (2026-11-26 to 11-27), his notes and comments on PR 427, the three he
 added on 2026-12-05, his answers to round 6's six decisions later that day (rows 65-72, and the rows they
-changed: 1, 3, 4, 21, 28, 41, 53, 54, 56, 58, 59 and 62; section 14), and his answers to round 6c's three on
-2026-12-09 (rows 73-76, and the rows they changed: 3, 21, 41, 70, 71 and 72; section 15). *Where* points to this file's sections, `tables6.md` (T) and the checks.
+changed: 1, 3, 4, 21, 28, 41, 53, 54, 56, 58, 59 and 62; section 14), his answers to round 6c's three on
+2026-12-09 (rows 73-76, and the rows they changed: 3, 21, 41, 70, 71 and 72; section 15), and his answers to round
+6d's three later that day (rows 77-79, and the rows they changed: 3, 41, 73 and 74; section 16). *Where* points to this file's sections, `tables6.md` (T) and the checks.
 
 | # | Standard | Asked | Where round 6 shows it | Still missing |
 |---|---|---|---|---|
 | 1 | Like with like, four ways: both lean, both stocked, the two mixed pairs | PR 394, 11-26 | T1; 13.6 (tier 1) | Round 6c's arms are all stocked, since metal is never waited for (decision 3, 14.4), so the four ways stay tier 1's |
 | 2 | The same policy in both labs, beside the rule-of-thumb conventional lab | PR 394; PR 405, 11-27 | T1 (every row is one policy in both labs; its heuristic and funnel rows are the conventional lab's rule of thumb); T2 (every arm) | - |
-| 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table (tier 1); round 6c's pilot against the reorder rule with the same draws (14.7); experiment `nostock` (14.4); round 6d's pilot, metal and the consumables each against the reorder rule (15.2) | `nostock` not run; no experiment for the consumables over 16 seeds (`nocons` offered, 15.7) |
+| 3 | Stocking as its own effect, never the lab's factor | PR 400, 11-27 | T1's mixed pairs; T3's stock table (tier 1); round 6c's pilot against the reorder rule with the same draws (14.7); experiment `nostock` (14.4); round 6d's pilot, metal and the consumables each against the reorder rule (15.2); experiment `nocons` (16.2) and round 6e's pilot (16.4) | `nostock` and `nocons` not run |
 | 4 | Two targets: the best existing alloy on this synthetic benchmark, and halfway | PR 394 | 13.5; T | - (T3 kept: decision 4) |
 | 5 | Paired intervals, counts, lower bounds where an arm misses in some seeds | PR 394 | T1-T3 (bootstrap intervals, `>=`, hits; T1's paired differences and who got there first) | - |
 | 6 | Cost on one stated basis per table, saying what's left out | PR 394; PR 400 | T4-T5 (each table states its basis) | - |
@@ -1502,7 +1503,7 @@ changed: 1, 3, 4, 21, 28, 41, 53, 54, 56, 58, 59 and 62; section 14), and his an
 | 38 | A window for every human decision | PR 400 | Round 5's windows; T8 | - |
 | 39 | The automated lab's own decisions hourly; sign-offs get a window | PR 400 | T7-T8 | - |
 | 40 | Decision-time sensitivity (none, nominal, slow) | PR 400; PR 405 | Experiments `dec_none`, `dec_slow` | Not run |
-| 41 | Stock by a reorder point with safety stock; report stockouts and cost | PR 400 | T12; for metal, round 6c's generous stock (14.4) and its cost (14.7); for argon, the plates, the crucibles, the hBN nozzles and the BN spray, round 6d's `consum` (15.1) and its cost (15.2) | - |
+| 41 | Stock by a reorder point with safety stock; report stockouts and cost | PR 400 | T12; for metal, round 6c's generous stock (14.4) and its cost (14.7); for argon, the plates, the crucibles, the hBN nozzles and the BN spray, round 6d's `consum` (15.1) and its cost (15.2), sized from each lab's own use by round 6e (16.1, 16.4) | - |
 | 42 | A purchasing look-back | PR 400; PR 427, 12-05 | 13.8; T12 | - |
 | 43 | Idle time by station and campaign, with causes; flag stalls with free capacity | PR 400; PR 405 | T7 (the pacing stations: every cause but a busy station is a stall with that station free); `why6.md` | An explicit flag; stations other than the two pacing ones |
 | 44 | Unambiguous counters | PR 400 | T2 | - |
@@ -1534,10 +1535,13 @@ changed: 1, 3, 4, 21, 28, 41, 53, 54, 56, 58, 59 and 62; section 14), and his an
 | 70 | Metal never waited for, in every arm: shown, and the extra stock's cost reported; the supply limit off | PR 427, 12-05 (decision 3) | 14.4; 14.7; 15.2 (metal's extra with the consumables generous in both runs); experiment `nostock` (tier 2) | Over 16 seeds (`nostock`) not run; the pilot's two seeds are in 14.7 and 15.2 |
 | 71 | No stopping rule: the grid's five years read at 2, 3 and 5; a decade run with 12+ seeds an arm and the time to within 1, 2 and 5 % of the oracle's best; CPU-hours first, and a cut proposed if too big | PR 427, 12-05 (decision 5) | 14.5; 14.9; his cut, option B split by where it runs (15.4) | Not run |
 | 72 | Buying before day 0 as a sensitivity only: plates and hBN nozzles ordered 60 days ahead | PR 427, 12-05 (decision 6) | 14.6; moot with `consum`: `pre60` did exactly what the grid's run did in 4 of 4 lab-seed pairs and left the grid (15.3) | - |
-| 73 | The remaining consumables never run out, as metal doesn't: reordered at the 99th percentile of the whole lead, the opening stock on the shelf at t = 0 | PR 427, 12-09 (round 6c's decision 1) | 15.1 (`consum`, on for the grid; the BN spray included, and the crucibles in rotation on the shelf at t = 0); 15.2 (no waits in the pilot) | Over 16 seeds: the grid, not run |
-| 74 | Each consumable's use, stock over time, reorders and spend in every row, reported beside metal | PR 427, 12-09 (round 6c's decision 1) | 15.1 (`r6.r6c.consumables`, the readouts); `checks/r6c/pilot.md` | `tables6` for round 6c's rows (after the waves) |
+| 73 | The remaining consumables never run out, as metal doesn't: reordered at the 99th percentile of the whole lead, the opening stock on the shelf at t = 0 | PR 427, 12-09 (round 6c's decision 1) | 15.1 (`consum`, on for the grid; the BN spray included, and the crucibles in rotation on the shelf at t = 0); 15.2 and 16.4 (no waits in either pilot) | Over 16 seeds: the grid, not run |
+| 74 | Each consumable's use, stock over time, reorders and spend in every row, reported beside metal | PR 427, 12-09 (round 6c's decision 1) | 15.1 (`r6.r6c.consumables`, the readouts); `checks/r6c/pilot_6d/pilot.md` and `checks/r6c/pilot.md` (16.4) | `tables6` for round 6c's rows (after the waves) |
 | 75 | The decade split by where it runs: the cheap arms on Actions beside the grid, the automated lab's networks on BYU's supercomputer, with what that needs written down | PR 427, 12-09 (round 6c's decision 2) | 15.4; `slices/README.md` | Not run; on ORC the wall-time limit, the GP check and the speed are unchecked |
 | 76 | `like6` and `tables6` for round 6c's rows after the grid's waves | PR 427, 12-09 (round 6c's decision 3) | 14.11 | After the waves |
+| 77 | The consumables' stock sized from the lab's own rate of use, not metal's cap: what each lab holds, and what it does to spend at 2, 3 and 5 years | PR 427, 12-09 (round 6d's decision 1) | 16.1 (`CONS_USE`, by policy, `checks/r6e/cons_use.md`; what each lab holds at t = 0, `checks/r6e/holdings.md`); 16.4 (the pilot, both sizings on the same draws) | Over 16 seeds: the grid, not run |
+| 78 | `nocons`: the grid with the consumables allowed to run out, paired by seed, 16 seeds, in tier 2 | PR 427, 12-09 (round 6d's decision 2) | 16.2; `tier2.json` (16.5) | Not run |
+| 79 | The lab learns from cold melts: the region that fails is data, and the furnace setpoint may rise for alloys like it, within the furnace's real limit; checked against seed 1's aluminum | PR 427, 12-09 (round 6d's decision 3) | 16.3 (`cold`, on for the grid; `checks/r6e/README.md`, `al_cold.py`: the trap gone in four seeds at 400 days); 16.4 | Over 16 seeds: the grid, not run |
 
 ### 13.12 Checks
 

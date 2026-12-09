@@ -1,4 +1,4 @@
-"""Round 6c's compute budget: what each piece of the grid costs, and what each cut saves.
+"""Round 6c's compute budget (rounds 6c to 6e): what each piece of the grid costs, and what each cut saves.
 
     python out/twin6/checks/r6c/budget.py          # budget.md and budget.json beside it
 
@@ -74,7 +74,7 @@ def main():
         groups=sens, where="-", n_runs=sum(len(B.EXPERIMENTS[n]) for n in sens), cpu_hours=round(tot / 3600.0, 1),
         cpu_hours_high=round(tot_hi / 3600.0, 1), longest_run_h=round(longest / 3600.0, 1))
     (HERE / "budget.json").write_text(json.dumps(out, indent=1) + "\n")
-    L = ["# Round 6c and 6d: what each piece of the grid costs, and where it runs", "",
+    L = ["# Round 6c to 6e: what each piece of the grid costs, and where it runs", "",
          "Made by `python out/twin6/checks/r6c/budget.py`. CPU-hours are an EPYC 9V45's (the runner that timed round "
          "6); 'high' prices every day past two years at tier 1's 75th-percentile late rate instead of its median. On "
          "GitHub Actions a wave is one dispatch of the workflow (5.2 h of runs). Round 6d (Sterling, 2026-12-09) sends "
@@ -82,7 +82,9 @@ def main():
          "of 24 h (23 h of runs) and the next task carries the runs on from their checkpoints; 7763 stands for its Zen "
          "3 nodes, whose own speed isn't measured. The longest run sets the number of waves, since a run can't be "
          "split. Wall-clock is the sum of the waves, without the time between them. Tier 2 no longer has `pre60` "
-         "(moot with round 6d's consumables, notes 15.3). Nothing was run. Everything is simulated.", "",
+         "(moot with round 6d's consumables, notes 15.3) and has, from round 6e, `nocons` (the grid with the "
+         "consumables allowed to run out, notes 16.2). The estimates are tier 1b's: round 6e's own CPU factor (notes "
+         "16.4) is not applied, as round 6c's and 6d's weren't. Nothing was run. Everything is simulated.", "",
          "| Piece | Where (a wave) | Runs | CPU-hours (high) | Longest run, h | Jobs | 9V45: waves / wall h | "
          "7763: waves / wall h |",
          "|---|---|---|---|---|---|---|---|"]

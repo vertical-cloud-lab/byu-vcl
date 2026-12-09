@@ -8,10 +8,10 @@
  },
  "b": {
   "run_id": "r6c_conventional_external_fast_generous_s0_no6c-cold_hpc1_cons_rule-cap_d730",
-  "tree": "f4605319e88e7bc890bc5ec9266f5fbc333de42f",
-  "commit": "df13ed6c9735040dc145db2b393b9c449eb56b7f",
+  "tree": "4080d3410410326ad5cbe7c8d726ce0a18e7db14",
+  "commit": "d17392bf90817c18a729aea9749ef1267a2fd3af",
   "dirty": false,
-  "cpu_seconds": 48.8
+  "cpu_seconds": 48.5
  },
  "row_equal": true,
  "log_equal": true,
