@@ -129,5 +129,5 @@ TWIN_PIN=portable PYTHONHASHSEED=0 python out/twin6/checks/r6e/al_cold.py run --
 python out/twin6/checks/r6e/al_cold.py table
 ```
 
-Eight runs in 225 s on an EPYC 7763 runner, two at a time, on twin tree `f460531` (commit `df13ed6`); on round 6e's first
-tree (`6ee9750`) every run gave the same. Everything is simulated.
+Eight runs in 231 s on an EPYC 7763 runner, two at a time, on twin tree `4080d34` (commit `d17392b`); on round 6e's
+earlier trees (`6ee9750` and `f460531`) every run gave the same. Everything is simulated.
