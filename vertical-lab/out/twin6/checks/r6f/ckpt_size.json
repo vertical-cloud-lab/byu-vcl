@@ -1,0 +1,55 @@
+{
+ "what": "Round 6f: how big a network run's checkpoint gets once its GPs keep every row, and how long saving it takes.",
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "rows": [
+  {
+   "policy": "bofn3",
+   "n": 600,
+   "outputs": 20,
+   "sum_n2": 7200000,
+   "raw_mb": 257.1,
+   "xz_mb": 129.5,
+   "pickle_s": 1.8,
+   "xz_s": 26.4,
+   "rss_mb_before": 922.3,
+   "rss_mb_after": 1354.0,
+   "hwm_mb": 1483.2,
+   "day": 300.0,
+   "ckpt": "r6_vertical_parallel_bofn3_reorder_s0_d300.ckpt.xz"
+  },
+  {
+   "policy": "bofn3",
+   "n": 1000,
+   "outputs": 20,
+   "sum_n2": 20000000,
+   "raw_mb": 648.9,
+   "xz_mb": 356.4,
+   "pickle_s": 2.2,
+   "xz_s": 78.7,
+   "rss_mb_before": 1418.6,
+   "rss_mb_after": 2452.2,
+   "hwm_mb": 2808.5,
+   "day": 300.0,
+   "ckpt": "r6_vertical_parallel_bofn3_reorder_s0_d300.ckpt.xz"
+  },
+  {
+   "policy": "bofn3",
+   "n": 1500,
+   "outputs": 20,
+   "sum_n2": 45000000,
+   "raw_mb": 1413.4,
+   "xz_mb": 800.1,
+   "pickle_s": 3.3,
+   "xz_s": 221.0,
+   "rss_mb_before": 2383.0,
+   "rss_mb_after": 4608.7,
+   "hwm_mb": 5408.7,
+   "day": 300.0,
+   "ckpt": "r6_vertical_parallel_bofn3_reorder_s0_d300.ckpt.xz"
+  }
+ ],
+ "bytes_per_n2": {
+  "raw": 33.2,
+  "xz": 18.65
+ }
+}

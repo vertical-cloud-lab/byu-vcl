@@ -1,0 +1,25 @@
+{
+ "time_factor_fast": {
+  "vertical": 1.007,
+  "conventional": 1.244
+ },
+ "time_factor_fast_pilot": {
+  "vertical": 0.9970515970515971,
+  "conventional": 1.3875838926174497
+ },
+ "consum_cpu_factor": {
+  "vertical": 0.904,
+  "conventional": 1.049
+ },
+ "timed": "checks/r6d/retime.json (alone)",
+ "five_over_two_years_pilot": {
+  "vertical": 5.44553967471661,
+  "conventional": 2.2466747279322856
+ },
+ "pre60_same_as_on2y": [
+  true,
+  true,
+  true,
+  true
+ ]
+}
