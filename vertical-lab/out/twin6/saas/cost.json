@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T04:47:28Z",
+ "made": "2026-12-09T04:52:50Z",
  "seeds": 12,
  "cap": 600,
  "laws": {
@@ -1027,13 +1027,13 @@
    "seconds_2y": 83113.6,
    "seconds": 138564.9,
    "seconds_high": 255039.3,
-   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous": {
    "seconds_2y": 2691.8,
    "seconds": 18706.4,
    "seconds_high": 24135.3,
-   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_vertical_parallel_bofn3_saas_generous": {
    "seconds_2y": 101241.8,
@@ -1063,13 +1063,13 @@
    "seconds_2y": 83113.6,
    "seconds": 139185.1,
    "seconds_high": 255659.5,
-   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
    "seconds_2y": 2691.8,
    "seconds": 78321.5,
    "seconds_high": 151631.4,
-   "how": "the SAAS cost model (2026-12-09T04:47:28Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   }
  },
  "bofn3_saas": {

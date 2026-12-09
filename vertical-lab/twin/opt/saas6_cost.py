@@ -47,9 +47,7 @@ SEEDS = 12
 def fit_law(rows, key: str, source: str = "runner") -> dict:
     """``t_fit(n)`` for a campaign from the record's timing fits made at ``source`` (CPU seconds, one CPU)."""
     b = [r for r in rows if r["event"] == "bench_fit" and r["campaign"] == key and r.get("source") == source
-         and r.get("defaults", True) and r["hw"].get("cpus_allowed") == 1]
-    if not b:
-        b = [r for r in rows if r["event"] == "bench_fit" and r["campaign"] == key and r.get("defaults", True)]
+         and r.get("defaults", True) and r["hw"].get("cpus_allowed") == 1 and not r["sw"].get("jax_x64")]
     if not b:
         return {}
     comp = st.median(r["nuts"]["compile_s"] for r in b)
