@@ -9,7 +9,7 @@
                                             # (out/twin6/checks/gpcheck_dec4.json); ``check`` compares both
     python -m twin.gpcheck6 write-r6c       # run round 6c's runs (Sterling's answers on) and write their reference
                                             # (out/twin6/checks/gpcheck_r6c.json); ``check`` compares all three
-    python -m twin.gpcheck6 write-r6g       # run round 6g's run (the automated BOFN, every node bounded at R6G_M rows)
+    python -m twin.gpcheck6 write-r6g       # round 6g's runs (the automated BOFN and GP-BO, every GP bounded at R6G_M rows)
                                             # and write its reference (out/twin6/checks/gpcheck_r6g.json)
     python -m twin.gpcheck6 probe           # the kernel probe only (seconds), compared with the reference
     python -m twin.gpcheck6 show            # the committed reference
@@ -86,10 +86,10 @@ R6G_SFX = "_r6g"
 R6G_RUNS = ("automated_bofn3", "automated_gpbo")
 # GP-BO's GP keeps a different subset from a network node's (gp.subset_rows: the newest, the best, a space-filling
 # spread; a node keeps gp.recent_rows), so the check runs the automated lab's GP-BO as well, in round 6g only
-R6G_EXTRA = (("automated_gpbo", "vertical", "parallel", "gpbo", "reorder", 0, 200),)
-# ... and 180 days longer than round 6c's (450 days): by day 270 the automated lab's copper had 12 rows in its largest
-# node and its GP-BO had fitted no GP
-R6G_DAYS = 180
+# 450 days with round 6b's 70 (by day 270 its copper had fitted no GP). BOFN's stays at 270: past that its network
+# values candidates, which the late runs cover, and a longer run would lengthen the GP check every ORC task starts with;
+# in 270 days its copper nodes stay under the bound (12 rows at most), so GP-BO's run covers copper's switch
+R6G_EXTRA = (("automated_gpbo", "vertical", "parallel", "gpbo", "reorder", 0, 380),)
 # rows: the newest 2, the best and the worst of the rest, a spread of 4. Copper's nodes reach 12 rows in the run (its
 # ded node; aluminum's print node 603), so any bound above 11 leaves copper's GPs unbounded
 R6G_M = 8
@@ -322,7 +322,7 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
     base, sfx = _variant(name)
     dec4, r6c = sfx in (DEC4, R6C_SFX, R6G_SFX), sfx in (R6C_SFX, R6G_SFX)
     _, lab, plan, policy, stock, seed, days = next(r for r in RUNS + R6G_EXTRA if r[0] == base)
-    days += (DEC4_DAYS if dec4 else 0) + (R6G_DAYS if sfx == R6G_SFX else 0)
+    days += DEC4_DAYS if dec4 else 0
     if r6c:
         stock = "generous"
     os.environ["TWIN6_DAYS"] = os.environ["TWIN5_DAYS"] = str(days)
@@ -616,7 +616,7 @@ def resume(stop_day=None, out_file=None) -> int:
     res = {}
     with tempfile.TemporaryDirectory(prefix="gpcheck6-") as tmp:
         def short(r, sfx=""):
-            name, days = r[0] + sfx, r[-1] + (DEC4_DAYS if sfx else 0) + (R6G_DAYS if sfx == R6G_SFX else 0)
+            name, days = r[0] + sfx, r[-1] + (DEC4_DAYS if sfx else 0)
             d = stop_day if stop_day is not None else float(days // 2)
             ck = str(Path(tmp) / f"{name}.ckpt.xz")
             first = _child_args(["split", name, ck, str(d)])
@@ -720,10 +720,11 @@ def main(argv) -> int:
         vac = [n for n, r in got[key].items() if min(r["gp_nodes_fitted"].values()) < 1]
         if vac:
             raise SystemExit(f"not written: a campaign fitted no GP node in {vac}; lengthen the run (RUNS)")
-        if r6g:
-            idle = [n for n, r in got[key].items() if not all(r.get("bounded", {}).values())]
-            if idle:
-                raise SystemExit(f"not written: a campaign's GPs never switched to a subset in {idle}")
+        if r6g:                                             # each run switches somewhere, each campaign in one
+            idle = [n for n, r in got[key].items() if not any(r.get("bounded", {}).values())]
+            camps = {k for r in got[key].values() for k, v in r.get("bounded", {}).items() if v}
+            if idle or camps != {"flaime_al", "onr_cu"}:
+                raise SystemExit(f"not written: no GP switched to a subset in {idle}, or only in {sorted(camps)}")
         ref = json.loads(REF.read_text()) if REF.exists() else None
         if ref is not None and any(got["probe"].get(g) != h for g, h in ref["probe"].items()):
             raise SystemExit("not written: this machine's kernel probe differs from tier 1's reference")
