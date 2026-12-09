@@ -26,7 +26,8 @@ cites from ORC's documentation. They were not looked up again for this port.
 | `~/vcl_hpc/smoke/<UTC stamp>/` | one smoke test's results; `latest` points at the newest |
 | `~/vcl_hpc/twin6/<plan>/` | one round 6 plan: its file, the `commit` it was first submitted from, one git worktree a job (`jobs/job-<k>`), and `stage/rows-<plan>-<k>/` |
 | `~/vcl_hpc/apps/` | Blender (`blender-5.2.5-linux-x64`) |
-| `~/vcl_hpc/lpbf_work/` | PR 488's GPU computer (`LPBF_WORK`): `lpbf/` (the project, bundles, frames, logs, `out/`), the engine in `ue/UnrealEngine`, its shader cache in `ue/ddc`, and `jobs.txt` |
+| `~/vcl_hpc/lpbf_work/` | PR 488's GPU computer (`LPBF_WORK`): `lpbf/` (the project, bundles, frames, logs, and `out/` with the videos, `timing.tsv` and `status.txt`), the engine in `ue/UnrealEngine` and Epic's zip in `ue/engine.zip`, its shader cache in `ue/ddc`, and `jobs.txt` |
+| `~/groups/<the lab's group>/unreal/5.8.4/` | the engine's lasting copy in the lab's group directory (`<group dir>/unreal/5.8.4`): `engine.zip`, `UnrealEngine/`, `MANIFEST.txt` (section 3) |
 | `~/vcl_hpc/handoff/` | the engine link's handoff (mode 700): the one-time key and certificate, then the block and `ue.curl`, all deleted once the download starts but the certificate |
 | `~/vcl_hpc/fetch/` | the tarballs `fetch` copies back |
 | `~/.conda/envs/vcl-gpu`, `~/.conda/envs/twin6` | the smoke test's PyTorch, and the twin's pinned environment |
@@ -187,9 +188,11 @@ Fetching again after each round only adds the new rows.
 
 [`lpbf_render.sbatch`](lpbf_render.sbatch) runs the GPU computer's half of `lpbf-videos/unreal` (`box/chain.sh`:
 build, render and encode, scene after scene, in PR 488's two lanes) on one L40S, without root and without a display:
-the box scripts skip `apt` and the `ue4` user when they aren't root, and Unreal renders with `-RenderOffscreen`.
+the box scripts skip `apt` and the `ue4` user when they aren't root, and Unreal renders with `-RenderOffscreen`. With
+no scenes named, it leaves out every scene whose video is already in `out/` (`REDO=1` renders those too), so
+`submit lpbf` can simply be run again after a failure, and does only what is left.
 
-**It works. First run, 2026-12-06** ([`results/lpbf/20261206T062408Z/summary.md`](results/lpbf/20261206T062408Z/summary.md)): one scene, `video2_install`
+**First run, 2026-12-06** ([`results/lpbf/20261206T062408Z/summary.md`](results/lpbf/20261206T062408Z/summary.md)): one scene, `video2_install`
 (3,551 frames at 1080p, 919 meshes, 223 materials), built, rendered and encoded on one L40S (m13l-1-2), with Lumen
 and hardware ray tracing and no display. The editor took SDL's `dummy` video driver under `-RenderOffscreen`, passed
 Unreal's Vulkan SM6 and SM6 ray-tracing profile checks, and made its device on the L40S (Vulkan 1.4.312, driver
@@ -209,7 +212,7 @@ probably fit on the same card, as it did on 12-01. The video (118.4 s, 50.6 MB) 
 
 ![Six evenly spaced frames of video2_install rendered on ORC's L40S](results/lpbf/20261206T062408Z/contact.jpg)
 
-What the first run ran into, all fixed here except the last:
+What the two runs ran into, all fixed here except item 6:
 
 1. **The first link didn't open on ORC, which runs in FIPS mode.** The block has to be encrypted with OAEP (below).
 2. **The first bundle fetch went to `~/lpbf/bundles`**, because the printed command didn't set `LPBF_WORK`. They were
@@ -227,6 +230,14 @@ What the first run ran into, all fixed here except the last:
 6. **Zen, Unreal's local cache server, can't start on the NFS home.** It can't take its lock in `~/.config/Epic`
    (err 9), so every editor start waits 62 s, then falls back to the file cache there (random writes about 4 MB/s).
    Not fixed. Pointing Zen's data at a node-local disk might help.
+7. **`submit lpbf` with no scenes would have rendered `video2_install` again** (2026-12-09) and overwritten its video,
+   since `chain.sh` renders whatever it is given. The job now leaves out scenes whose video is already in `out/`.
+8. **The job's libx264 check reported none, though the encodes worked** (2026-12-09). `ffmpeg -encoders | grep -q
+   libx264` under `pipefail`: `grep -q` stops at the first match, ffmpeg dies of SIGPIPE, and the pipeline counts as
+   failed. Both checks (the job's and `setup lpbf`'s) now use `grep -c`.
+9. **`status lpbf` read the running render as "gone without an exit code"** (2026-12-09). `box/status.sh` checks each
+   step's pid with `kill -0`, which only answers on the node the render runs on. `status lpbf` now runs it there
+   (`srun --jobid=<render job> --overlap`), which also fills in its GPU line.
 
 Space, after the run (`orcquota`: home at 152.2 GiB of 2 TiB and 582,593 of 2 million files, against 34.1 GiB and
 177,002 files before the download):
@@ -246,26 +257,61 @@ each, now that the shaders are cached). `TIME=04:00:00` leaves room for that.
 
 ~~~bash
 ORC=~/byu-vcl/hpc/byu_rc/orc.sh
-bash $ORC handoff key                                # 1. a one-time key pair; post the certificate it prints
-#                                                      2. the person posts the link encrypted to it (below)
-bash $ORC handoff open ~/vcl_hpc/handoff/block.pem   # 3. the block, copied to ORC, opened into handoff/ue.curl
-setsid nohup bash -lc "bash $ORC setup lpbf <PR 488's full head commit> ~/vcl_hpc/handoff/ue.curl" \
-    > ~/vcl_hpc/logs/setup-lpbf.log 2>&1 < /dev/null &     # 4. bundles, the engine download, then the unpack job
-GPUS=l40s:1 bash $ORC submit lpbf video2_install     # 5. one scene, or no scene for both lanes; it waits for the unpack
-bash $ORC status lpbf                                # the jobs, the engine, box/status.sh, the space used
+bash $ORC setup lpbf <PR 488's full head commit>   # the project and the bundles; the engine is already on ORC (below)
+GPUS=l40s:1 bash $ORC submit lpbf                  # both lanes, less the scenes already in out/; or name the scenes
+bash $ORC status lpbf                              # the jobs, the engine and its kept copy, box/status.sh, the space
 ~~~
 
-then, on the runner, `bash hpc/byu_rc/orc.sh fetch lpbf video2_install`: Slurm's accounting, `chain.sh`'s
-`timing.tsv`, the head, notes and tail of each Unreal log, and 6 evenly spaced frames, in
-`hpc/byu_rc/results/lpbf/<stamp>/` with a `summary.md` that sets the times beside the 12-01 RTX PRO 6000's. The video
-stays on ORC (`~/vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4`): this job has no YouTube or Hugging Face credential, so
-uploading it takes a plain run or a person, after `scp orc:vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4 .` from the runner.
+then, on the runner, `bash hpc/byu_rc/orc.sh fetch lpbf [SCENE ...]` (by default, every scene this run has started):
+Slurm's accounting of the run's jobs, `chain.sh`'s timing rows and log, the kept engine's `MANIFEST.txt`, and per
+scene a contact sheet of 6 evenly spaced frames (`contact.jpg`; `FRAMES=1` adds the frames as full-size PNGs), the
+frames' times, the video's size and sha256, the build's result and the head, notes and tail of each Unreal log. They
+land in `hpc/byu_rc/results/lpbf/<the render's submission stamp>/`, so fetching again as scenes finish refreshes the
+same folder, with a `summary.md` that has a row per scene. The videos stay on ORC
+(`~/vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4`, and video 1 joined as `video1_build.mp4`): a claude-orc job has no
+YouTube or Hugging Face credential. On 2026-12-09 they went to a **draft** release instead (`orc-lpbf-2026-12-09`,
+which only the repo's writers can see), each copied from ORC through the runner with `scp
+orc:vcl_hpc/lpbf_work/lpbf/out/<scene>.mp4`, checked by sha256 at both ends, and attached one at a time.
+
+### The engine's lasting copy
+
+Since 2026-12-09 the engine is on ORC twice, so no run has to fetch it from Epic again:
+
+- in `~/vcl_hpc/lpbf_work/ue` as before, the zip and the engine unpacked (home: backed up, never deleted for disuse);
+- and in the lab's ORC group directory, `<group dir>/unreal/5.8.4/`, which the account reaches as
+  `~/groups/<the lab's group>/unreal/5.8.4` (`VCL_GROUP`, `UE_KEEP`). Anyone in the group can read it.
+
+| In `<group dir>/unreal/5.8.4/` | What |
+|---|---|
+| `engine.zip` | Epic's `Linux_Unreal_Engine_5.8.4.zip`, 39,819,212,076 bytes, sha256 `cdff1e0c02010eb4fcf9c38d293cfd0f1afda09272256c146d73db52f570f607` (also in `engine.zip.sha256`) |
+| `UnrealEngine/` | the engine unpacked: 300,025 files and links, 76,969,550,711 bytes |
+| `MANIFEST.txt` | the version, the checks below, and when and from where it was copied |
+
+`orc.sh keep lpbf` made it, in a CPU job ([`keep_engine.sbatch`](keep_engine.sbatch), 8 CPUs on `m8`). On
+2026-12-09 that job took about 30 minutes:
+
+1. **The zip**, copied and checked with `sha256sum` against the source (3 minutes).
+2. **The engine**, folders first and then the files and links with 8 copy streams. One stream unzipping onto NFS took
+   65 minutes on 2026-12-06; the 8 streams took 19. It was checked by its file count and by a listing of every file's
+   path, size and type: 300,025 in the source and in the copy, and the two listings are identical. It was also checked
+   against the zip's own list, which has 299,959 files, none of them missing. The other 66 are Python's
+   `__pycache__`, which the editor wrote on its first start.
+3. **`chmod -R g+rX`**, and `MANIFEST.txt`. The copies are in the group directory's group, since the directory is
+   setgid and `cp` doesn't carry over the source's group, which is the user's own and would hide them from the rest of
+   the group.
+
+`setup lpbf` looks for an engine in this order, and asks for Epic's link only when it finds none:
+`~/vcl_hpc/lpbf_work/ue/UnrealEngine`; then the kept `UnrealEngine/`, used in place; then the kept `engine.zip`,
+unpacked into `~/vcl_hpc/lpbf_work/ue` by the unpack job. The render job also takes the kept engine in place when
+`~/vcl_hpc/lpbf_work/ue` has none. Two things are untested: rendering from the kept copy (every render so far used
+home's), and running it from another member's account, where the copy is read-only and the editor can't write its
+`__pycache__`.
 
 ### Handing over the engine link
 
-Unreal Engine 5.8.4 for Linux is a 37 GiB zip (72 GB and about 300,000 files unpacked). Epic's sign-in doesn't work
-from a datacenter, so as on 12-01 a person signs in on their own computer and copies the download's pre-signed link,
-good for under an hour. The link must never appear in a thread, a log, a commit or a process list, so it reaches ORC
+Only needed if both copies above are gone. Unreal Engine 5.8.4 for Linux is a 37 GiB zip (72 GB and about 300,000
+files unpacked). Epic's sign-in doesn't work from a datacenter, so as on 12-01 a person signs in on their own computer
+and copies the download's pre-signed link, good for under an hour. The link must never appear in a thread, a log, a commit or a process list, so it reaches ORC
 encrypted to a key that never leaves ORC:
 
 1. **The session** runs `orc.sh handoff key` on ORC: a 3072-bit RSA key and a self-signed certificate (`CN=ue-link`,
@@ -310,9 +356,9 @@ encrypted to a key that never leaves ORC:
   the render couldn't see them.
 - **ffmpeg** for `encode.sh`: `module load ffmpeg/7.0.1-3nxkwho`, the one of ORC's two builds with libx264. The
   job loads it.
-- **Space:** the zip (37 GiB, deletable once unpacked), the engine (72 GB, about 300,000 files), the shader cache,
-  and the frames, about 2.5 MB a 1080p PNG (29,953 frames for all eleven scenes, about 75 GB). Home has room (2 TiB,
-  2 million files).
+- **Space:** the zip (37 GiB, kept), the engine (72 GB, about 300,000 files), the shader cache, and the frames, about
+  2.5 MB a 1080p PNG (29,953 frames for all eleven scenes, about 75 GB). Home has room (2 TiB, 2 million files), and
+  so does the group directory (2 TiB, 2 million files), which holds the engine's second copy.
 
 ## Settings
 
@@ -330,6 +376,10 @@ Environment variables for `orc.sh`, e.g. `QOS=standby TIME=04:00:00 bash orc.sh 
 | `THROTTLE` | | | | most tasks of an array running at once |
 | `REPO`, `VCL_HPC_DIR` | | | | `~/byu-vcl`, `~/vcl_hpc` |
 | `GPU_ENV`, `TWIN_ENV`, `BLENDER_VERSION`, `TORCH_INDEX` | | | | `vcl-gpu`, `twin6`, `5.2.5`, the CUDA 12.6 index |
+| `REDO` | | | unset | `1`: `submit lpbf` with no scenes renders the scenes whose video is already in `out/` too |
+| `LPBF_SINCE` | | | the newest job's day | `pack`/`fetch lpbf`: the jobs and timing rows from this UTC day on (`YYYYMMDD`) |
+| `FRAMES` | | | unset | `1`: `pack`/`fetch lpbf` also brings each scene's 6 frames as full-size PNGs |
+| `VCL_GROUP`, `UE_KEEP` | | | `grp_vertical_cloud_lab`, `~/groups/<group>/unreal/5.8.4` | the lab's ORC group, and where the engine's lasting copy is |
 
 **Partitions and limits, done the matsci-opt-benchmarks way.** No partition is set: the scheduler picks it.
 `--time` and `--mem` are always set. GPU types: the L40S (16, general access) is the default because it is the one
