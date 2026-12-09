@@ -1,18 +1,22 @@
-"""Round 6c's pilot (Sterling's answers, PR 427, 2026-12-05): two seeds of the cheap policies (the heuristic on
-aluminium and the funnel on copper), both labs, at HPC scale 1, as round 6b's pilot was.
+"""Round 6c's pilot (Sterling's answers, PR 427, 2026-12-05), run again for round 6d (2026-12-09: the switch
+``consum``, the consumables never run out): two seeds of the cheap policies (the heuristic on aluminium and the funnel
+on copper), both labs, at HPC scale 1, as round 6b's pilot was. Round 6c's own pilot is in ``pilot_6c/``.
 
     TWIN_PIN=portable PYTHONHASHSEED=0 python out/twin6/checks/r6c/pilot.py run [--lab LAB] [--workers N]
     python out/twin6/checks/r6c/pilot.py table        # pilot.md from pilot.jsonl
 
 Per lab and seed:
 
-* ``main``: round 6c as the grid runs it (every switch on, generous stock), five years, read at two, three and five;
+* ``main``: round 6c as the grid runs it (every switch on, ``consum`` included, generous stock), five years, read at
+  two, three and five;
 * ``on2y``: the same, two years: its row must equal ``main``'s two-year readout (prefix identity at a real length);
 * ``r6b``: round 6b as tier 1b would have run it (the Dec 4 notes, the reorder rule), two years: what the answers
   change, and the CPU they add (not the same draws: round 6b draws two years of market, round 6c ten);
-* ``pre60``: decision 6's sensitivity, the plates and hBN nozzles ordered 60 days before t = 0, two years;
-* ``no-hetero``, ``no-stock`` (the reorder rule) and, in the automated lab, ``no-used``: each switch off alone, two
-  years, against ``on2y`` (the same draws).
+* ``pre60``: decision 6's sensitivity, the plates and hBN nozzles ordered 60 days before t = 0, two years: with
+  ``consum`` on it should be ``on2y`` exactly (their opening stock is on the shelf at t = 0 anyway);
+* ``no-hetero``, ``no-stock`` (round 5's reorder rule for metal), ``no-consum`` (round 5's reorder rule for the
+  consumables) and, in the automated lab, ``no-used``: each switch off alone, two years, against ``on2y`` (the same
+  draws).
 
 Each run goes in a fresh interpreter. ``pilot.jsonl`` keeps a summary of each; ``pilot_rows.jsonl.xz`` the rows.
 Everything is simulated.
@@ -51,6 +55,7 @@ def cfgs(labs=None):
             out.append(("pre60", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c=True, pre0=60, **h)))
             out.append(("no-hetero", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-hetero", **h)))
             out.append(("no-stock", B._cfg(lab, plan, "fast", "reorder", s, days=730, r6c="no-stock", **h)))
+            out.append(("no-consum", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-consum", **h)))
             if lab == "vertical":
                 out.append(("no-used", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-used", **h)))
     return out
@@ -67,12 +72,23 @@ def _summary(label, cfg, out) -> dict:
                           for k, c in out["campaigns"].items()},
                spend=r6["spend"]["totals"], stock={k: {kk: v.get(kk) for kk in (
                    "mode", "n_charges", "n_stockouts", "days_waited", "stock_usd", "left_usd", "metal_wait_days",
-                   "n_metal_waits", "metal_items_short", "other_wait_days", "other_items_short")}
+                   "n_metal_waits", "metal_items_short", "other_wait_days", "other_items_short", "cons_rule",
+                   "cons_wait_days", "n_cons_waits", "cons_items_short")}
                    for k, v in r6["stock"].items()},
                used=r6.get("used", {}).get("items"), noise=r6.get("dec4", {}).get("noise") if isinstance(
                    r6.get("dec4"), dict) else None)
     if "r6c" in r6:
-        rec["r6c"] = r6["r6c"]
+        rc = json.loads(json.dumps(r6["r6c"]))
+        cons = (rc.get("consumables") or {}).get("campaigns") or {}
+        for k, cr in cons.items():                  # the weekly stock and the orders stay in the rows
+            for it, x in cr.get("items", {}).items():
+                w = x.pop("on_hand_weekly", None) or []
+                o = x.pop("orders", None) or []
+                x.update(min_on_hand=min(w) if w else None, first_order=o[0] if o else None)
+        rec["r6c"] = rc
+        rec["crucibles"] = {f: {kk: v.get(kk) for kk in ("arrive_d", "melts", "runs_waited", "wait_h_total",
+                                                          "wait_h_max", "most_in_use", "n")}
+                            for f, v in (r6.get("crucibles") or {}).get("families", {}).items()}
     if "readouts" in out:
         rec["readouts"] = out["readouts"]
     return rec
