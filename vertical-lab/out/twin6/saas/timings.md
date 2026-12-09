@@ -1,6 +1,6 @@
 # The SAAS timing record, summarized
 
-922 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
+960 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
 
 ## Timing fits (`bench_fit`): one NUTS fit at BoTorch's defaults
 
@@ -46,6 +46,30 @@ One CPU each, seconds of wall time. `map`: a default GP's hyperparameter fit (it
 
 | CPU | model | event | campaign | d | n | wall s | detail |
 |---|---|---|---|---|---|---|---|
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | acq | flaime_al | 23 | 1407 | 1.260 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | acq | flaime_al | 23 | 2408 | 10.869 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | acq | onr_cu | 14 | 1407 | 2.183 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | acq | onr_cu | 14 | 2408 | 3.818 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | map | flaime_al | 23 | 1407 | 11.215 | 12 evaluations (stopped), 0.935 s each |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | map | flaime_al | 23 | 2408 | 52.410 | 12 evaluations (stopped), 4.368 s each |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | map | onr_cu | 14 | 1407 | 11.663 | 12 evaluations (stopped), 0.972 s each |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | map | onr_cu | 14 | 2408 | 55.087 | 12 evaluations (stopped), 4.591 s each |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | rebuild | flaime_al | 23 | 1407 | 0.420 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | rebuild | flaime_al | 23 | 2408 | 1.904 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | rebuild | onr_cu | 14 | 1407 | 0.410 |  |
+| AMD EPYC 9V45 96-Core Processor | gp_map_bound | rebuild | onr_cu | 14 | 2408 | 1.980 |  |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | acq | flaime_al | None | 2339 | 56.689 | all |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | acq | flaime_al | None | 2339 | 54.610 | new |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | acq | onr_cu | None | 2383 | 26.724 | all |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | acq | onr_cu | None | 2383 | 27.083 | new |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | rebuild | flaime_al | None | 2339 | 10.025 |  |
+| AMD EPYC 9V45 96-Core Processor | net_bofn3_bound | rebuild | onr_cu | None | 2383 | 9.999 |  |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | acq | flaime_al | None | 2341 | 62.127 | all |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | acq | flaime_al | None | 2341 | 60.572 | new |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | acq | onr_cu | None | 2358 | 44.590 | all |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | acq | onr_cu | None | 2358 | 42.769 | new |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | rebuild | flaime_al | None | 2341 | 9.488 |  |
+| AMD EPYC 9V45 96-Core Processor | net_pkgfn3_bound | rebuild | onr_cu | None | 2358 | 9.590 |  |
 | AMD EPYC 9V74 80-Core Processor | gp_map | acq | flaime_al | 23 | 600 | 0.563 |  |
 | AMD EPYC 9V74 80-Core Processor | gp_map | acq | flaime_al | 23 | 600 | 0.782 |  |
 | AMD EPYC 9V74 80-Core Processor | gp_map | acq | flaime_al | 23 | 1000 | 1.381 |  |
