@@ -305,8 +305,9 @@ routes.
    the aisle, using three or more surveyed control points (column centers or targets). The registration error goes
    straight into every margin, so it is reported with the check.
 2. **Cut the cloud into the slices the checks need:**
-   - **a plan slice at the MiR's scanners' height** (the safety scanners sit low on the MiR250's corners): walls,
-     columns, door frames, drains' covers, anything a MiR's own map would see;
+   - **a plan slice from the floor to 1,800 mm:** the MiR's safety scanners see a plane at 200 mm and its 3D cameras
+     up to 1,800 mm ([MiR250 user guide](https://jk.solemedia.de/fileadmin/daten/Bilder/Intralogistik/MiR_Transportsystem/MiR100_MiR200/mir250_user_guide_12_en.pdf),
+     p. 73): walls, columns, door frames, drains' covers, anything a MiR's own map would see;
    - **a plan slice at 1.0-2.0 m:** panels, eyewash stations, extinguishers, door swings, what an arm or a person
      meets;
    - **the ceiling:** the underside of joists, deflectors, lights, ducts and cable trays over each Shuttle's
@@ -324,7 +325,96 @@ routes.
 5. **For CB 154**, the scan replaces PR #441's "≈" positions with measured ones, and gives the true room the
    vertical lab's first pieces (the coupling rig, the first tray) will be tested in.
 
-(The comparison of methods, with their accuracy against these margins, is being filled in.)
+Free tools do all of this: [CloudCompare](https://www.cloudcompare.org/doc/wiki/index.php/Align) aligns by three or
+more point pairs and refines with ICP, measures signed distances to a mesh exported from `setup_lab.py`, cuts a slab
+into polylines (*Cross Section*) and grids the floor (*Rasterize*); Open3D does the same from a script
+(`registration_icp`, `segment_plane`,
+[`RaycastingScene.compute_signed_distance`](https://www.open3d.org/docs/release/tutorial/geometry/distance_queries.html)).
+
+### MiR's own limits, which the scan has to check
+
+From MiR's spec sheet ([MiR250 Specifications, 2023-06-28](https://www.hartfiel.com/wp-content/uploads/2024/04/MiR250-Specs.pdf)):
+
+- **Steps and gaps:** 0-20 mm is fine; above 20 mm "Instructions must be followed"; above 30 mm "Not recommended,
+  risk of personal injury"; above 50 mm "Prohibited". Maximum incline ±5% at 0.5 m/s. The floor's elevation map
+  answers these along every lane.
+- **Doorways:** 1,500 mm with the default footprint and SICK safety configuration, 1,000 mm with a dynamic footprint,
+  800 mm with a minimized footprint and muted protective fields. CB 154's strip doorways as PR #441 models them (0.77
+  and 0.75 m with the frame posts) are narrower than even the 800 mm, so whether the posts are real decides whether a
+  MiR gets in at all.
+- **Corridors and pivoting:** a corridor of 1,450 mm by default (900 mm minimized and muted), two robots passing in
+  3,000 mm (the design's aisle), and 1,800 mm to pivot (1,200 mm minimized and muted).
+- **Positioning:** "Moving to position" is ±60 mm by ±85 mm and ±4°; docking to a VL-marker is ±3 mm. Away from its
+  markers the robot's own error is two to three times the floor's margin, so a scan's few millimeters matter only at
+  the docks.
+
+**What that means for `check_floor`, before any scan.** It turns the MiR on the spot inside its own body's circle (the
+494 mm half-diagonal plus the 30 mm margin, 1,048 mm across) and drives it down a 640 mm lane. I re-ran its dock logic
+from `out/tray_plan.json` with MiR's pivoting widths in place of the body's (a script in this session, not committed):
+
+| Pivot width | Docks that pass (of 13) | New failures |
+|---|---|---|
+| 1,048 mm (the body, as written) | 11 | none: `repowder` and `sieve_cell` fail on the rePowder's own rectangle, as since round 14 |
+| 1,200 mm (minimized footprint, muted fields) | 7 | `vlm`, `vlm2` and `packaging` find no pivot spot on their dock lines within 4 m; `fumehood`'s lane meets the DED's post |
+| 1,800 mm (default) | 3 | also `aconity`, `ded`, `fumehood` and `machining`; `instron_small`'s lane meets `instron_floor`'s post |
+
+A MiR can still reach a dock along a curve from the aisle, which `check_floor` doesn't model, so this is not a finding
+that the floor fails. It is a finding that the check passes the body, not the robot: it should either take MiR's
+widths or model the curve, and a scanned room should be checked against MiR's widths.
+
+**The slab.** Kardex's spec sheet makes the unit plus 20 mm "the absolute minimum measure. Possible floor / ceiling
+unevenness and slope must be considered therein" ([Kardex spec sheet](https://products.storemorestore.com/hubfs/StoreMoreStore/Kardex-Vertical-Lift-Module/VLM-Option-6-120x34Medium-Specification-Sheet.pdf)),
+and publishes no flatness tolerance, so that is a question for Kardex. F-numbers (ASTM E1155) come from a profiler or
+a level; a scan can compute them, but laser-derived numbers have differed from a Dipstick's by up to 7.8 FF and 6.4 FL
+points, and the contractors' association advises against them for compliance
+([ASCC, 2019](https://ascconline.org/Home/News/articleType/ArticleView/articleId/113/Laser-Scanning-for-F-numbers-A-Caution-Specification-Compliance)).
+So the scan's elevation map serves the MiR lanes, and a level (Leica rents an LS15 at $400 a week) checks the slab under
+each Shuttle against Kardex's figure.
+
+### Ways to scan, against the margins the checks use
+
+The checks set the bar: **30 mm** on the floor (`check_floor`), **10 mm** and **5 mm** on a tray (`CLEAR_MM`,
+`CLEAR_LINES_MM`), and **20 mm** between a Shuttle and the room's height (9,170 mm for a 9,150 mm unit). A method is
+good enough when its error is a small part of the margin it feeds. The research behind this table was done on
+2026-12-09; *snippet* marks figures from search results only.
+
+| Method | Accuracy | Rooms / 11 m ceilings / parts | Cost to buy, rent or hire | Time on site | Good enough for the 30 mm floor / 10 mm tray gaps / 20 mm room height |
+|---|---|---|---|---|---|
+| **Phone LiDAR** (iPhone or iPad Pro; Polycam, SiteScape, 3D Scanner App, Scaniverse) | 1-2 cm locally (check-point RMS 1.4-1.8 cm, [Spreafico 2021](https://doi.org/10.5194/isprs-archives-XLIII-B1-2021-63-2021)); the error grows with capture time ([Teppati Losè 2022](https://doi.org/10.3390/rs14174157)); across two rooms a 10 cm wall came out about 40 cm thick, and three rooms failed ([Díaz-Vilariño 2022](https://doi.org/10.5194/isprs-archives-XLIII-B4-2022-303-2022)) | one room, roughly / no: the sensor reaches 5 m ([Apple](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/)) / about ±1 cm | free to $300-400 a seat a year ([Polycam](https://poly.cam/pricing)); a phone the lab has | 15-30 min a room (estimate) | no / no / no: it finds a meter-sized error like #441's atomizer, not a 30 mm one |
+| **Matterport Pro3** | ±20 mm at 10 m ([Matterport](https://matterport.com/store/product/cam-mc300-x)); under 24 mm, RMS 16 mm or less, against a terrestrial scanner in four rooms including a 42 m hall ([Honti 2025](https://acta.uni-obuda.hu/Honti_Erdelyi_Funtik_160.pdf)) | yes / yes / no | $1,995 plus a plan; capture services $400-1,000 for 4,000-13,000 ft² (snippet) | 6-22 min for the 42 m hall | marginal / no / yes |
+| **Terrestrial laser scanner, rented** (Leica RTC360, FARO Focus Premium, Trimble X7 or X9, Leica BLK360) | 1σ at 10 m: RTC360 1.9 mm ([datasheet](https://infrabooking.aalto.fi/kokvar/tilakuvat/aaltoinfra/210907101508_leicartc360ds.pdf)), Focus Premium 2 mm ([brochure](https://content.dicarlotech.com/hubfs/FARO/Premium/Brochure-FocusPremium-ENG-0925.pdf)), X7 2.4 mm ([datasheet](https://www.korecgroup.com/wp-content/uploads/2020/02/Trimble-X7-Datasheet.pdf)), X9 2.3 mm ([spec](https://frontierprecision.com/wp-content/uploads/2025/01/Frontier-Precision-Trimble-X9-3D-Laser-Scanning-System-Spec-Sheet.pdf)), BLK360 4 mm ([Leica chart](https://dr.leica-geosystems.com/-/media/files/leicageosystems/products/laser-scanner/tls%20comparison%20chart%201125%20en%20lr.pdf)) | yes / yes / outlines only | RTC360 $3,550 a week with shipping, software extra, insurance required ([Leica rentals](https://rentals.leica-geosystems.com/product-list.cfm)); X9 kit with tablet and software $820 a day, $3,280 a week ([Duncan-Parnell](https://duncan-parnell.com/geospatial-equipment-for-rent)); X7 $1,000 a day ([Frontier Precision](https://frontierprecision.com/support/rentals)); BLK360 $500 a day ([Kwipped](https://www.kwipped.com/rentals/product/leica-blk360-g2/30027)); [Monsen](https://monsenengineering.com/locations/salt-lake-city-ut/) in Salt Lake City lists the X7 without a rate | 1-3 min a setup | yes / borderline / yes |
+| **A scanning firm** (terrestrial or SLAM) at a stated USIBD Level of Accuracy | LOA30 is 5-15 mm, LOA40 1-5 mm ([USIBD](https://usibd.org/level-of-accuracy/); snippet) | all | $0.03-0.15/ft², point cloud only, travel extra ([PMC](https://pmcorp.com/services/reality-capture-and-cad-services/laser-scanning-reality-capture/laser-scanning-process-and-pricing/)); $0.20-0.70/ft² with a $3,000 minimum for commercial work, from a firm that serves Salt Lake City ([The Future 3D](https://www.thefuture3d.com/answers/how-much-does-warehouse-scanning-cost/)) | a tripod scanner covers 20,000-40,000 ft² a day, so 10,000 ft² in 2-4 h | yes at LOA30 / no / yes |
+| **Handheld SLAM** (Leica BLK2GO, NavVis VLX 3, Emesent Hovermap ST-X) | BLK2GO ±10 mm indoors in a 2-min scan ([spec](https://entertainment.leica-geosystems.com/wp-content/uploads/2024/08/BLK2GO_SpecSheet.pdf)); VLX 3 6 mm mean and 18 mm maximum without control points, 4 and 14 mm with them ([Kersten and Marsmann 2025](https://isprs-archives.copernicus.org/articles/XLVIII-1-W6-2025/107/2025/)); Hovermap ±10-15 mm ([Emesent](https://knowledge.emesent.com/articles/hovermap-specifications)) | yes / yes / no | BLK2GO $700 a day ([Kwipped](https://www.kwipped.com/rentals/product/leica-blk2go/30028)); the others by quote | 10,000 ft² in 20-40 min (estimate) | only with control points / no / yes |
+| **Bambu Lab S1** (ordered) | 0.02 mm + 0.06 mm/m with the blue laser, 0.06 mm + 0.1 mm/m in infrared; Bambu's own figures ([BambuHub](https://bambuhub.net/articles/bambu-s1-scanner-launch)) | no / no / parts from 5 mm, 180-600 mm from the laser, up to 732 × 612 mm a frame | $1,699, ordered ([#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7201652805)) | minutes a part | no / yes / no |
+| **Laser distance meter** (Leica DISTO X6 class) | ±1.0 mm to 250 m, ISO 16331-1 ([datasheet](https://shop.leica-geosystems.com/sites/default/files/2024-04/Leica%20DISTO%20X6%20data-sheet_2404_V1.11_EN_updated.pdf)) | single distances / yes / no | €649 (snippet) | minutes | spot checks / no / yes |
+
+**What the margins say.** Only a terrestrial scanner (rented, or a firm's) holds the floor's 30 mm with room to spare
+and reaches a high bay's ceiling. Phone LiDAR is a sketch. Handheld SLAM holds the floor only with surveyed control
+points. No room scanner holds a tray's 10 mm gaps: that is the S1's job, part by part, and an S1 mesh in millimeters can
+stand in for an instrument's model in the tray plan's FCL check.
+
+### What we recommend
+
+1. **CB 154, now:** a laser distance meter for the two measurements #441 asked for, the doorways (against MiR's 800 mm)
+   and the ceiling, and a phone LiDAR walk for the furniture. That settles PR #441's "≈" positions and the doorway
+   question in an afternoon. When the coupling rig and the first tray go in there, a day of a rented terrestrial
+   scanner (or a borrowed one: ask BYU's civil engineering and construction management programs first) gives the room
+   at 2-3 mm.
+2. **Before any lease:** a terrestrial scan of the building by a firm at LOA30 or better, with 4-6 surveyed control
+   points (one at the design's origin), E57 files, target residuals, a floor elevation map and plan slices; or a week's
+   rental, if someone in the lab will register it.
+3. **The S1, for parts:** the as-built dock and plate (item 1), the doser and the CubXL into the tray plan, and each
+   instrument as it arrives, in place of the makers' envelopes.
+4. **The code:** a `ROOM` table and `check_room()` in `setup_lab.py`, and `check_floor` at MiR's widths.
+
+### Summary
+
+| | |
+|---|---|
+| Missing | any measured room; MiR's own widths in `check_floor`; Kardex's floor tolerance |
+| Cost | CB 154: about **$500** for a laser distance meter (the phone scan is free), about **$1,000** more for a day of a rented scanner; a candidate building: about **$3,000-5,000** each through a firm; the S1 is bought |
+| Time | an afternoon for CB 154's measurements; a day on site and a week to process a building; 40-60 hours for `check_room()` and MiR's widths |
+| What it proves | that the design's floor fits a real room at MiR's own widths, that the Shuttles clear the lowest thing overhead and the sprinkler rules, that the slab under them is flat enough, and, for CB 154, the true room where the rig and the first tray will stand |
 
 ## 3. Instrument integration standards
 
