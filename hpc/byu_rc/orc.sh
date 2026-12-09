@@ -477,7 +477,9 @@ status_lpbf() {
     if [ -e "$ZIP" ]; then
         echo "engine.zip: $(du -h "$ZIP" | cut -f1)$(pgrep -u "$(id -u)" -f "curl .*-o $ZIP" > /dev/null && echo ', downloading')"
     fi
-    if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked ($(du -sh "$LPBF_WORK/ue/UnrealEngine" 2> /dev/null | cut -f1))"; fi
+    # no du over the engine or the work folder: its 300,000 files take minutes to walk on NFS (2026-12-09: over 90 s for
+    # the engine alone, and status lpbf did it twice). The orcquota above has the home's total.
+    if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine"; fi
     if [ -s "$UE_KEEP/MANIFEST.txt" ]; then
         echo "kept copy, $(kept "$UE_KEEP"):"
         kept "$(cat "$UE_KEEP/MANIFEST.txt")" | sed 's/^/  /'
@@ -495,7 +497,8 @@ status_lpbf() {
             bash "$BOX/status.sh" 4 2>&1 | scrub
         fi
     fi
-    echo "space: $(du -sh "$LPBF_WORK" 2> /dev/null | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}"
+    echo "videos: $(ls "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null | wc -l), $(du -ch "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null |
+        tail -n 1 | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}/lpbf/out (orcquota above has the home's total)"
 }
 
 # ------------------------------------------------------------------------------------------------- status

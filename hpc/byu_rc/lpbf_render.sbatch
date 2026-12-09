@@ -72,7 +72,9 @@ if [ -z "${LPBF_UE:-}" ] && [ ! -x "$LPBF_WORK/ue/UnrealEngine/Engine/Binaries/L
     export LPBF_UE="$UE_KEEP/UnrealEngine"
     echo "engine: the kept copy in the group directory, in place"
 fi
-bash "$B/engine.sh" | sed -e "s#$HOME#~#g" -e "s#${UE_KEEP:-/nonexistent}#<kept copy>#g"   # which engine; points the project at it
+# which engine; points the project at it. The kept copy's path first: it is under $HOME, so scrubbing $HOME first left
+# it unmatched
+bash "$B/engine.sh" | sed -e "s#${UE_KEEP:-/nonexistent}#<kept copy>#g" -e "s#$HOME#~#g"
 
 # With no scenes named, a scene whose video is already in out/ is left out (REDO=1 renders it again), so that
 # submit lpbf finishes whatever is left, as submit twin does: chain.sh renders everything it is given, and stops a
