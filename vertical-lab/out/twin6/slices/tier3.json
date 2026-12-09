@@ -2,8 +2,8 @@
  "name": "tier3",
  "what": "round 6's compute plan 'tier3': the runs of tier3 packed into 16 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
  "made_by": "python -m twin.bench6 plan tier3 --name tier3 --jobs 16",
- "twin_tree": "87e60952dcf519e1c251b5a091b633580e54ed07",
- "commit": "d53f89fddb500b48390330f1466102554d91d4cf",
+ "twin_tree": "895a2d759771b31fc4dd07790d22ba88050c7b5e",
+ "commit": "517b98bc7d114ad9cfa8e34c4b2288bc0cfd8064",
  "twin_dirty": false,
  "hours": 5.2,
  "workers": 4,
@@ -1001,5 +1001,5 @@
    "how": "its arms group's two years at 64x; its work (less the stream) x 1.02 for the Dec 4 notes (measured)"
   }
  },
- "note": "Tier 3, round 6c (notes, section 14): its sensitivities with Sterling's answers of 2026-12-05 on, two years each (bench6.SENS_DAYS), against the grid's two-year readout of the same seeds (round 6c's runs are prefix-identical); ids r6c_...; the supply limit off. Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's own factor, measured for the heuristic and funnel at two years (checks/r6c/pilot_summary.json: 1.07 automated, 1.17 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+ "note": "Tier 3, round 6c (notes, section 14): its sensitivities with Sterling's answers of 2026-12-05 on, two years each (bench6.SENS_DAYS), against the grid's two-year readout of the same seeds (round 6c's runs are prefix-identical); ids r6c_...; the supply limit off. Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's and 6d's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references; round 6c's re-written on round 6d's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
 }

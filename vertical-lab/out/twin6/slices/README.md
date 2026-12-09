@@ -8,11 +8,11 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
-| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14): both labs x three policies x 16 seeds, five years, generous metal stock, every Dec 4 and round 6c switch on (96 runs, ids `r6c_...`), cut on the final twin tree `87e6095` (commit `d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
-| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `87e6095`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal, which prices the generous stock (notes 14.4) |
-| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A) |
-| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each (about 20-21 waves each; notes 14.9, options B and C) |
-| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
+| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14, and of 2026-12-09, section 15): both labs x three policies x 16 seeds, five years, generous stock for metal and the consumables, every Dec 4 and round 6c switch on, `consum` included (96 runs, ids `r6c_...`), cut on round 6d's final twin tree `895a2d7` (commit `517b98b`). Round 6c's cut was on `87e6095` (`d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
+| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `895a2d7`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal (the consumables still generous), which prices metal's generous stock (notes 14.4); round 6d took `pre60` out, moot with the consumables' opening stock on the shelf at t = 0 (notes 15.3) |
+| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A), on Actions beside the grid (round 6d, notes 15.4) |
+| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each, for BYU's supercomputer (round 6d, notes 15.4 and [below](#round-6d-where-each-plan-runs-sterling-2026-12-09)): cut for its 24-hour tasks (`--hours 23`), about 10 tasks a job on Zen 3 nodes, 5 at the 9V45's speed |
+| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans, as round 6d left them (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |
@@ -76,3 +76,52 @@ passes it computes the same rows). The plan gives the waves and wall-clock for b
 
 Plus the time between a wave's end and the next dispatch. Expect something between the two columns. The plan's
 `alternatives` give the same for 1-20 jobs: 13 jobs need the same waves and 0.7-1.4 h more; more than 16 gain nothing.
+
+## Round 6d: where each plan runs (Sterling, 2026-12-09)
+
+Decision 2 of round 6c (the decade) is option B split by where it runs (notes 15.4):
+
+* **On GitHub Actions**, with this workflow: the grid (`tier1b.json`), the tiers (`tier2.json` ... `tier5.json`) and
+  the decade's cheap arms (`decade.json`, ten years, 12 seeds, one wave). Tier 1b's 8 jobs and the decade's 12 run
+  side by side within the 20 a wave can run at once. Give each dispatch its own `jobs` list: the workflow's
+  concurrency group is the branch and `jobs`, so two dispatches with `jobs` empty would queue one behind the other.
+  The exact commands are in the notes (15.6) and in round 6d's report on PR 427.
+* **On BYU's supercomputer (ORC)**: the automated lab's two network decade plans, `decade_pkgfn3.json` and
+  `decade_bofn3.json`, through `hpc/byu_rc/orc.sh` on `main` ([its README](https://github.com/vertical-cloud-lab/byu-vcl/blob/4549479/hpc/byu_rc/README.md),
+  section 2), which runs a plan's jobs as one Slurm job array, each task the steps of this workflow's slice job, and
+  brings the rows back in the same layout. They are cut for its tasks (`bench6 plan ... --hours 23`), not for
+  5.2-hour waves; a plan's `hours` sets only its estimates. Nothing was submitted, and nothing about the connection
+  was changed.
+
+### What the two network decade plans need on ORC
+
+Read from `main` at `4549479` (`hpc/README.md`, `hpc/byu_rc/README.md`, `orc.sh`, `twin_orc.py`,
+`twin_slices.sbatch`). **Nothing in `twin_orc.py`, `orc.sh` or the batch script has to change to run them.** What
+they need is settings, and three things nobody has checked yet:
+
+| | What | Why |
+|---|---|---|
+| **CPU family** | `CONSTRAINT=zen3` (partition `m12`: 136 nodes of 128-core AMD Zen 3), on every submit of both plans | Zen 3 is the EPYC 7763's family: GitHub's runner CPU on which the GP check matched the reference in every part (`../checks/gpcheck_7763_vs_ref_701dea1.json`), and on which round 6c's reference was first written. On ORC it is untested: the first task's `gpcheck.json` says (`orc.sh status twin <plan>`). Its OS (RHEL 9) and glibc differ from the runners', which only the check can clear. Intel nodes (`m8` Haswell, `m9` Broadwell) are untested too; GitHub's Intel runners passed only under the accept rule (torch's BLAS and math probes differ, every run matches). One family for the whole plan keeps every run's checkpoint chain on it |
+| **Wall time** | A run doesn't fit one task, and almost surely not one job: about 102-108 CPU-hours on the 9V45 (the plans' estimates; 115-129 at the 'high' late rate), so 214-227 h, 9 to 9.5 days, on a Zen 3 at the 7763's 2.1 times. It would fit one job only if `normal` on `m12` allowed about 11 days or more | The ORC README gives no limit for `normal` on the CPU partitions, only "up to 3 days" for the L40S, P100 and most preemption-only nodes, from matsci-opt-benchmarks and not re-checked. `sacctmgr -n show qos normal format=MaxWall` and `sinfo -p m12 -o '%P %l'` on a login node say (both read-only). The 2.1 is GitHub's 4-vCPU runner, two cores with two threads each; if ORC's 4 CPUs are whole cores, it is faster. Neither is measured on ORC |
+| **Checkpoints** | The chain that is already there: `bench6 ids --hours $HOURS` stops each run at its next simulated day after `HOURS` and saves it to the job's worktree (`out/twin6/checkpoints/<run>.ckpt.xz`); the job's next task reruns the GP check on its own node and carries the runs on. At the default `TIME=24:00:00` (`HOURS=23`) that is about 10 tasks a job on Zen 3, 5 at the 9V45's speed (the plans' `expected`); a longer `TIME`, if the QOS allows it, means fewer tasks and GP checks | A carried-on run gives the row an unbroken one gives (notes, section 10; `gpcheck6 resume`). Keep `HOURS` at least an hour under `TIME` (orc.sh's default): the GP check comes first (11-15 min on a runner's 4 vCPUs, longer on a slower node), then the last simulated day and the save (a late day is about 2 CPU-minutes on the 9V45). Stay on `QOS=normal`, which isn't preempted: a run saves only at `HOURS`, so each preemption under `standby` loses up to a task's work. A checkpoint is 13 MB at day 300 and its GP nodes stop growing at 600 points, so it stays tens of MB; one a run, on the NFS home |
+| **Memory** | `MEM=16G` for the four runs of a job, as on a runner | Not measured past two years. The GP state stops growing at 600 points (about day 560), but the event log and the stock records grow with the days |
+| **Resubmitting** | `orc.sh submit twin <plan>` sends every job with runs left that isn't queued, so the chain moves by submitting again after each task. ORC's docs point to cron on a login node for that: one line a plan, with the plan's settings, removed once `status` shows nothing left | e.g. `17 */3 * * * bash -lc 'CONSTRAINT=zen3 bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_pkgfn3.json' >> ~/vcl_hpc/logs/cron.log 2>&1`, and the same for `decade_bofn3.json`. A submit without `CONSTRAINT` could send a job's next task to another family |
+| **The plan's commit** | `submit`'s first call fixes each plan to the branch head (`claude/twin-round6`) and refuses unless its `vertical-lab/twin` is the plan's `twin_tree`. After that, later pushes don't touch the plan's worktrees | So first-submit both plans before anything in `twin/` changes (`like6`/`tables6` for round 6c's rows, notes 14.11), or re-cut them after. Run them on ORC only, never also on Actions |
+| **Rows back** | A row is written only when a run reaches day 3,652, so there are none for about ten days. Then, from an ORC session on the runner: `bash hpc/byu_rc/orc.sh fetch twin out/twin6/slices/decade_pkgfn3.json` (and `decade_bofn3.json`), which packs `stage/` on ORC, scrubs home paths and the username, and runs `ci/twin_slices.py fold`: rows to `out/twin6/runs/decade_pkgfn3.slice-decade_pkgfn3-<k>.jsonl` (one row a run id), event logs to `out/twin6/events/`, each job's GP check and manifest to `out/twin6/slices/decade_pkgfn3/job-<k>/`, and `status.md`. Then the `git add -f` it prints, a commit and a push to this branch | Once both plans have all 12 rows: `python -m twin.bench6 fold` appends the slice files to `runs/decade_pkgfn3.jsonl` and `runs/decade_bofn3.jsonl` (one row a run id), removes them and packs, as for any plan. A ten-year event log is committed with each row, as the workflow commits them |
+
+**The steps, in an ORC session** (only Sterling can start one; `setup twin`, `submit twin` and `fetch twin` have not
+run on ORC yet, so the first session is also their first test):
+
+```bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+bash $ORC setup twin                                                        # once: Python 3.14.4, torch 2.15.0 CPU, the requirements
+sacctmgr -n show qos normal format=MaxWall; sinfo -p m12 -o '%P %l'         # the wall-time limit (read-only)
+CONSTRAINT=zen3 bash $ORC submit twin out/twin6/slices/decade_pkgfn3.json   # 3 tasks of 4 CPUs
+CONSTRAINT=zen3 bash $ORC submit twin out/twin6/slices/decade_bofn3.json    # 3 more
+bash $ORC status twin out/twin6/slices/decade_pkgfn3.json                   # after the first GP check: match, accepted, or stopped
+```
+
+then the cron lines above, and `fetch` from a later session. With both plans at once that is 6 tasks of 4 CPUs, 24
+cores for about ten days plus the gaps between tasks (up to 3 hours with the cron line, plus the queue): about
+5,400 core-hours at the plans' estimates (1,340 hours of 4-CPU tasks on Zen 3 at 2.1 times the 9V45, each task's
+GP check included), about 6,200 at the 'high' late rate. The gaps hold no cores. Everything is simulated.
