@@ -3,6 +3,7 @@ never run out (``consum``). Round 6c's own pilot and its table are in ``pilot_6c
 from __future__ import annotations
 
 import json
+import lzma
 import statistics as st
 from pathlib import Path
 
@@ -41,6 +42,27 @@ def _cons(r, k):
 
 def _at(r, d, k):
     return ((((r or {}).get("readouts") or {}).get("at") or {}).get(d, {}).get("campaigns") or {}).get(k) or {}
+
+
+def openings() -> dict:
+    """(lab, seed, label) -> campaign -> item -> (units, dollars) ordered at t = 0, from the rows: the opening stock,
+    the crucible pool's own order included (with ``consum`` on, the pool is on the shelf at t = 0 too)."""
+    out = {}
+    p = HERE / "pilot_rows.jsonl.xz"
+    if not p.exists():
+        return out
+    with lzma.open(p, "rt") as fh:
+        for line in fh:
+            r = json.loads(line)
+            cfg = r.get("cfg") or {}
+            camps = ((((r.get("r6") or {}).get("r6c") or {}).get("consumables") or {}).get("campaigns")) or {}
+            d = {}
+            for k, c in camps.items():
+                for it, x in (c.get("items") or {}).items():
+                    o = [q for q in (x.get("orders") or []) if q[0] == 0.0]
+                    d.setdefault(k, {})[it] = (sum(q[1] for q in o), sum(q[2] for q in o))
+            out[(cfg.get("lab"), cfg.get("seed"), r.get("label"))] = d
+    return out
 
 
 def same_run(a, b) -> bool:
@@ -119,13 +141,16 @@ def main():
                          f"{_usd(g5.get('cons_usd'))} / {_usd(g5.get('cons_left_usd'))} |")
     # 3. each consumable
     L += ["", "## 3. Each consumable over five years (`main`)", "",
-          "The rule (the planning rate a day, the lead's 99th percentile drawn whole, the reorder point and the "
-          "opening order, all at t = 0), what five years used, the orders and their money, what is on the shelf at "
+          "The rule (the planning rate a day, the lead's 99th percentile drawn whole and the reorder point, at "
+          "t = 0), the opening stock (everything ordered at t = 0 and on the shelf then; for the crucibles, the pool in "
+          "rotation included), what five years used, the orders (the opening ones included) and their money, what is "
+          "on the shelf at "
           "the end, and the lowest stock at any week's end. Every row also carries the stock at each week's end and "
           "every order (`pilot_rows.jsonl.xz`, `r6.r6c.consumables`).", "",
-          "| Lab | Seed | Campaign | Item | Rate a day / lead99, d / reorder point | Opening order (units, $) | "
-          "Used in 5 y | Orders | Bought in 5 y | On the shelf at 5 y (units, $) | Lowest week |",
+          "| Lab | Seed | Campaign | Item | Rate a day / lead99, d / reorder point | Opening stock (units, $) | "
+          "Used in 5 y | Orders | Bought in 5 y (opening stock included) | On the shelf at 5 y (units, $) | Lowest week |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    op = openings()
     for lab in labs:
         for s in seeds:
             m = by.get((lab, s, "main"))
@@ -135,11 +160,11 @@ def main():
                     x = items.get(it)
                     if not x or (x.get("rule") != "generous" and not x.get("used")):
                         continue
-                    fo = x.get("first_order") or [None, None, None, None]
+                    o = ((op.get((lab, s, "main")) or {}).get(k) or {}).get(it)
                     rule = (f"{x['rate_d']:.3g} / {x['lead99_d']:.0f} / {x['reorder_point']:,.0f}"
                             if x.get("rule") == "generous" and x.get("rate_d") else "reorder rule")
                     L.append(f"| {LN[lab]} | {s} | {CN[k]} | {IN[it]} | {rule} | "
-                             f"{_f(fo[1], 0) if fo[1] is not None else '-'} ({_usd(fo[2])}) | {_f(x['used'], 1)} | "
+                             f"{_f(o[0], 0) if o else '-'} ({_usd(o[1]) if o else '-'}) | {_f(x['used'], 1)} | "
                              f"{x['n_orders']} | {_usd(x['bought_usd'])} | {_f(x['on_hand'], 0)} ({_usd(x['left_usd'])}) | "
                              f"{_f(x.get('min_on_hand'), 1)} |")
     # 4. readouts
@@ -251,7 +276,12 @@ def main():
             L.append(f"* {LN[lab]}, seed {s}: readings given the absolute floor {json.dumps(h.get('readings_with_floor'))};"
                      f" round 6b's counts (parts, sessions, runs, gas lots) {json.dumps(n)}")
     # 10. CPU
-    L += ["", "## 10. CPU", ""]
+    L += ["", "## 10. CPU", "",
+          "The pilot's own CPU seconds. Some of its runs shared this 4-vCPU runner (two cores, two threads each) with "
+          "a third process (round 6d's identity check while the automated lab's five-year runs went, then the "
+          "diagnosis in `../r6d/al_fails.md` during seed 1's two-year runs), which puts two runs on one core and "
+          "raises their CPU seconds. [`../r6d/retime.md`](../r6d/retime.md) times the two-year runs again with nothing "
+          "else running; its factors are the ones `pilot_summary.json` keeps.", ""]
     fac, f5 = {}, {}
     for lab in labs:
         on = [by[(lab, s, "on2y")]["cpu_seconds"] for s in seeds if (lab, s, "on2y") in by]
@@ -266,6 +296,13 @@ def main():
                  f"{_f(st.median(nc) if nc else None, 0)}, round 6b {_f(st.median(b6) if b6 else None, 0)} (ratio to "
                  f"round 6b {_f(fac.get(lab), 2)}); five years {_f(st.median(m5) if m5 else None, 0)} "
                  f"({_f(f5.get(lab), 2)} times two years)")
+    rt = HERE.parent / "r6d" / "retime.json"
+    clean = json.loads(rt.read_text())["factors"] if rt.exists() else {}
+    if clean:
+        L.append("* timed again alone (`../r6d/retime.md`): round 6d's two-year runs took "
+                 + "; ".join(f"{LN[lab]} {clean[lab]['r6d_over_r6b']:.2f} times round 6b's CPU and "
+                             f"{clean[lab]['consum_over_none']:.2f} times the same runs without `consum`"
+                             for lab in labs if lab in clean))
     # in one line
     L += ["", "## In one line", ""]
     if moot:
@@ -288,9 +325,20 @@ def main():
                          f"{_usd(st.median(ec) if ec else None)} more ({_usd(st.median(lc))} more on the shelf); "
                          f"consumables bought in five years {_usd(st.median(c5) if c5 else None)}, "
                          f"{_usd(st.median(l5) if l5 else None)} of it still on the shelf at the end")
+    af = HERE.parent / "r6d" / "al_fails.md"
+    L += ["", "## 11. Seed 1's aluminium in the automated lab", "",
+          "With every switch on, seed 1's aluminium tested 186 new alloys in two years (round 6c's same seed: 685; "
+          "with `consum` on and any one other switch off: 602-639). From about day 150 most of its atomizer runs "
+          "failed as cold melts: the heuristic chose zirconium-bearing alloys and set the melt by the open "
+          "database's liquidus, which is below theirs, so its lots seldom reached the 30 g a print takes. "
+          + ("[`../r6d/al_fails.md`](../r6d/al_fails.md) runs it down, and whether `consum` makes it likelier."
+             if af.exists() else "")]
     (HERE / "pilot.md").write_text("\n".join(L) + "\n")
-    (HERE / "pilot_summary.json").write_text(json.dumps(dict(time_factor_fast=fac, five_over_two_years=f5,
-                                                             pre60_same_as_on2y=moot), indent=1) + "\n")
+    (HERE / "pilot_summary.json").write_text(json.dumps(dict(
+        time_factor_fast=clean and {lab: clean[lab]["r6d_over_r6b"] for lab in clean} or fac,
+        time_factor_fast_pilot=fac, consum_cpu_factor={lab: clean[lab]["consum_over_none"] for lab in clean},
+        timed="checks/r6d/retime.json (alone)" if clean else "the pilot's own (some runs shared the runner)",
+        five_over_two_years_pilot=f5, pre60_same_as_on2y=moot), indent=1) + "\n")
     print("\n".join(L))
 
 
