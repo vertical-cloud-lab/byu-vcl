@@ -87,7 +87,7 @@ decided, then gives what is missing, the cost, the time and what it would prove.
   pivot where `check_floor` allows the body's 1,048 mm, and 800 mm or more for a doorway where PR #441 models CB 154's
   at 0.75-0.77 m.
 - **3. Instrument integration:** every instrument with its interface and a verdict. None ships SiLA 2 or LADS; of
-  50 entries for bought equipment, 8 are ready and 20 need a workaround. One station contract over SiLA 2 for
+  55 entries for bought equipment, 8 are ready and 21 need a workaround. One station contract over SiLA 2 for
   instruments and OPC UA for machinery; CubOS already has a SiLA 2 server, so the CubXL installs it.
 - **4. Custom electronics:** bought PLCs and controllers, with a hardwired interlock; the only board of the lab's own
   is a tray-ID chip. The docks' own parts, about $50,000-56,000 for 14, are in no budget.

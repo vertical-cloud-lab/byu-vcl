@@ -562,7 +562,11 @@ on 2026-12-09; *snippet* marks a figure from a search result only.
 | Haas ST-10 lathe with bar feeder (machining station) | the NGC control serves MTConnect (port 8082) and a data-collection protocol over TCP (`?Q100`, `?Q500`, `?Q600`; `?E` writes macro variables); VersaBuilt's URCap runs Haas programs from the UR's pendant (snippets; [UR](https://www.universal-robots.com/news-and-media/news-center/direct-interface-for-cobots-and-cnc-machines-at-atx-west-in-california/)) | MTConnect | MTConnect is plain HTTP and XML | **driver to write:** MTConnect and data collection for status; start through robot-interface I/O, the URCap, or a program that waits on a macro variable |
 | Meltio Robot Cell (DED, floor) | an ABB arm and positioner behind one panel, with LAN "for PC interconnectivity"; the deposition head talks to the robot over digital I/O, OPC DA or a socket ([datasheet](https://meltio3d.com/wp-content/uploads/2026/08/Technical-datasheet_-Meltio_Robot_Cell_USA_Europe_26_08.pdf)) | OPC DA or a socket, inside the cell | none | **ask vendor** |
 | InssTek MX-Lab (the DED alternative) | MX-Lab OS and slicer; interface not published (snippet) | not published | none | **ask vendor** |
-| Solukon SFM-AT200, the ultrasonic bath, the air knife, the QATM and Buehler polishers | | | | **not checked** in this round |
+| Solukon SFM-AT200 depowdering station (floor) | not published; `procurement/production.md` asks for "Remote start, door actuation and status over PLC (digital I/O, fieldbus)" | not published | none | **ask vendor** |
+| Ultrasonic bath for the sieves (Elma or Branson) | a digital timer; `procurement/production.md` asks whether there is "an external start/stop or a relay for a robot cell" | not published | none | **ask vendor;** else the arm presses Start |
+| EXAIR air knife | compressed air through "a solenoid valve for PLC control" (`procurement/production.md`) | the lab's own I/O | n/a | **ours:** a valve on the lab's I/O |
+| QATM QPOL 250 BOT polishing cell (the comparison to the PX500) | "Robot-ready by design"; its software interface is one of the open questions (`procurement/production.md`) | not published | none | **ask vendor** |
+| Buehler VibroMet 2 (now the VibroMet 3) | "mains only; no remote interface" (`procurement/production.md`) | none | none | **workaround:** a switched outlet if it runs on power-up, else the arm presses Start |
 
 **Utilities, safety and packaging**
 
@@ -584,9 +588,10 @@ on 2026-12-09; *snippet* marks a figure from a search result only.
 
 **What the tables say:**
 
-- **Of the 50 entries in the three tables of bought equipment** (characterization, fabrication, utilities), **8 are
-  ready, 11 need a driver written, 20 need a workaround and 10 wait on the maker's answer;** the tray glovebox is the
-  lab's own. Characterization alone: 4, 2, 10 and 5. Of the robots and building systems, only the Kardex's interface is
+- **Of the 55 entries in the three tables of bought equipment** (characterization, fabrication, utilities), **8 are
+  ready, 11 need a driver written, 21 need a workaround and 13 wait on the maker's answer;** two (the tray glovebox and
+  the air knife's valve) are the lab's own. Characterization alone: 4, 2, 10 and 5. The last five fabrication rows are
+  from `procurement/production.md`, not re-checked against the makers. Of the robots and building systems, only the Kardex's interface is
   unknown.
 - **The Bambu printers are the one case where the maker blocks automation outright.** Bound to Bambu's cloud they
   refuse an unsigned start; the open route, LAN-only with Developer Mode, gives up the cloud and Bambu's support. The
