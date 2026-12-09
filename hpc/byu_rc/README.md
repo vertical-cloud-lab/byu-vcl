@@ -207,7 +207,8 @@ Unreal's Vulkan SM6 and SM6 ray-tracing profile checks, and made its device on t
 | Encode (x264 `slow`, CRF 16) | 2 min 39 s on the same node | 3 to 4 min, beside another render |
 
 The GPU ran 56 to 91% busy with 5.3 to 5.7 GB of its 46 GB in use, so a second lane (`chain.sh --lane b`) would
-probably fit on the same card, as it did on 12-01. The video (118.4 s, 50.6 MB) is on ORC at
+probably fit on the same card, as it did on 12-01. (It fits, but it doesn't render any faster: see the second run.)
+The video (118.4 s, 50.6 MB) is on ORC at
 `~/vcl_hpc/lpbf_work/lpbf/out/video2_install.mp4`, and its frames at `~/vcl_hpc/lpbf_work/lpbf/frames/video2_install/`.
 
 ![Six evenly spaced frames of video2_install rendered on ORC's L40S](results/lpbf/20261206T062408Z/contact.jpg)
@@ -238,28 +239,67 @@ What the two runs ran into, all fixed here except item 6:
 9. **`status lpbf` read the running render as "gone without an exit code"** (2026-12-09). `box/status.sh` checks each
    step's pid with `kill -0`, which only answers on the node the render runs on. `status lpbf` now runs it there
    (`srun --jobid=<render job> --overlap`), which also fills in its GPU line.
+10. **`status lpbf` took minutes** (2026-12-09). It ran `du -sh` over the engine and over the whole work folder, which
+    walks the engine's 300,000 files over NFS each time (over 90 s for the engine alone). It now names the engine's
+    folder and adds up the videos; `orcquota`, which `status` prints first, has the home's total.
 
-Space, after the run (`orcquota`: home at 152.2 GiB of 2 TiB and 582,593 of 2 million files, against 34.1 GiB and
-177,002 files before the download):
+**Second run, 2026-12-09** ([`results/lpbf/20261209T031955Z/summary.md`](results/lpbf/20261209T031955Z/summary.md)):
+the other ten scenes, in PR 488's two lanes, as one job (16207489) on one L40S (m13l-2-2). It waited 2 min 49 s in
+the queue and ran 1 h 52 min 40 s. Every step exited 0, so nothing was resubmitted. Every scene's printer CAD is DAL
+`61c286c`, PR 488's pin: all eleven bundles were cooked after the pin moved there on 12-05. So they don't show DAL PR
+266's head, `811d3c6`, which is 209 commits later; seven of those commits change `cad/lpbf_low.py`.
+
+| Scene | Lane | Frames | Build | Render: to the first frame, then a frame | Encode | Video |
+|---|---|---|---|---|---|---|
+| `video1_intro` | a | 120 | 4 min 50 s | 2 min 26 s, 0.132 s | 4 s | 4.0 s, 1.4 MB |
+| `video1_kit` | a | 308 | 3 min 20 s | 2 min 29 s, 0.462 s beside 4a | 9 s | 10.3 s, 5.9 MB |
+| `video1_chamber` | a | 661 | 3 min 53 s | 2 min 36 s, 0.434 s beside 4a | 31 s | 22.0 s, 7.6 MB |
+| `video1_parts` | a | 202 | 3 min 40 s | 2 min 36 s, 0.398 s beside 4a | 6 s | 6.7 s, 1.5 MB |
+| `video1_module` | a | 611 | 3 min 26 s | 2 min 32 s, 0.434 s beside 4a | 14 s | 20.4 s, 3.5 MB |
+| `video1_process` | a | 1,165 | 3 min 43 s | 2 min 32 s, 0.134 s | 47 s | 38.8 s, 17.5 MB |
+| `video1_tray` | a | 645 | 3 min 28 s | 2 min 28 s, 0.113 s | 24 s | 21.5 s, 11.0 MB |
+| video 1 joined (`video1_build`) | a | | | | 31 s | 121.4 s, 49.5 MB |
+| `video4b_print` | a | 6,441 | 5 min 20 s | 2 min 29 s, 0.121 s | 6 min 2 s | 214.7 s, 146.1 MB |
+| `video3_robots` | a | 2,941 | 4 min 33 s | 2 min 30 s, 0.115 s | 2 min 41 s | 98.0 s, 42.3 MB |
+| `video4a_powder` | b | 13,308 | 9 min 12 s | 2 min 38 s, 0.135 s alone, 0.468 s beside video 1 | 11 min 29 s | 443.6 s, 241.8 MB |
+
+From the first build's start (03:22:54 UTC) to the last encode's end (05:10:58): 1 h 48 min for 26,402 frames.
+
+**Two lanes on one L40S overlap everything except the rendering.** Measured from the frames' own times: with one scene
+rendering, the card made 7.8 frames a second; with two at once, 4.4 between them, each at 0.40 to 0.47 s a frame
+instead of 0.11 to 0.14 s. A single render already kept the card 56 to 91% busy on 12-06. The second lane still paid
+for itself. Between the first frame and the last, for 36 minutes neither lane was rendering: they were building,
+starting the editor (2.5 minutes before every first frame) or encoding. Done in one lane, the same steps would have
+taken about 2 h 27 min (the measured builds, starts and encodes, and every frame at 0.121 s), against the 1 h 48 min
+measured. Two ways to keep the overlap without the contention, both untested: one render at a time across the lanes
+(a render lock in PR 488's `box/chain.sh`), or lane b as a second job on a second card (it already has its own copy
+of the project).
+
+The videos are on ORC in `~/vcl_hpc/lpbf_work/lpbf/out/`. All twelve of them (578 MB: the ten scenes, video 1 joined,
+and 12-06's `video2_install`) are also attached to the draft release `orc-lpbf-2026-12-09`, each checked by sha256 at
+both ends. The summary lists each one's size and sha256.
+
+![Six evenly spaced frames of video4b_print rendered on ORC's L40S](results/lpbf/20261209T031955Z/video4b_print/contact.jpg)
+
+Space, after the second run (`orcquota`: home at 216.0 GiB of 2 TiB and 664,134 of 2 million files; the group
+directory at 149.0 GiB and 642,937 files, the kept engine among them):
 
 | What | Size | Files |
 |---|---|---|
-| `lpbf_work/ue/engine.zip` | 37.1 GiB | 1, deletable now that the engine is unpacked |
+| `lpbf_work/ue/engine.zip` | 37.1 GiB | 1, kept (a second copy is in the group directory) |
 | `lpbf_work/ue/UnrealEngine` | 71.8 GiB | 300,025 |
-| `lpbf_work/lpbf/frames/video2_install` | 8.5 GiB | 3,551, about 2.5 MB each |
-| `lpbf_work/lpbf/bundles` | 1.0 GiB | 6,597 |
-| `lpbf_work/lpbf/project` and `out/` | 0.3 GiB | 1,191 |
-| `~/.config/Epic` (the shader and derived-data cache) | 0.2 GiB | 14,003 |
+| `lpbf_work/lpbf/frames`, all eleven scenes | 70.6 GiB | 29,953, about 2.5 MB each (`video4a_powder`'s alone: 32.5 GiB) |
+| `lpbf_work/lpbf/bundles` | 1.0 GiB | 6,630 |
+| `lpbf_work/lpbf/project`, `project_b` (lane b's copy) and `out/` | 1.7 GiB | 8,232 |
+| `<group dir>/unreal/5.8.4` | 108.8 GiB | 300,028: the zip, its `.sha256`, `MANIFEST.txt` and the engine |
 
-**Not run yet:** the other ten scenes and the two lanes (`bash orc.sh submit lpbf`). At this run's pace, the 29,953
-frames of all eleven take about an hour of rendering on one card, plus each scene's build and start-up (about 4 min
-each, now that the shaders are cached). `TIME=04:00:00` leaves room for that.
+To render again, from a fresh setup or after a failure:
 
 ~~~bash
 ORC=~/byu-vcl/hpc/byu_rc/orc.sh
 bash $ORC setup lpbf <PR 488's full head commit>   # the project and the bundles; the engine is already on ORC (below)
 GPUS=l40s:1 bash $ORC submit lpbf                  # both lanes, less the scenes already in out/; or name the scenes
-bash $ORC status lpbf                              # the jobs, the engine and its kept copy, box/status.sh, the space
+bash $ORC status lpbf                              # the jobs, the engine and its kept copy, box/status.sh, the videos
 ~~~
 
 then, on the runner, `bash hpc/byu_rc/orc.sh fetch lpbf [SCENE ...]` (by default, every scene this run has started):
@@ -304,9 +344,22 @@ Since 2026-12-09 the engine is on ORC twice, so no run has to fetch it from Epic
 `setup lpbf` looks for an engine in this order, and asks for Epic's link only when it finds none:
 `~/vcl_hpc/lpbf_work/ue/UnrealEngine`; then the kept `UnrealEngine/`, used in place; then the kept `engine.zip`,
 unpacked into `~/vcl_hpc/lpbf_work/ue` by the unpack job. The render job also takes the kept engine in place when
-`~/vcl_hpc/lpbf_work/ue` has none. Two things are untested: rendering from the kept copy (every render so far used
-home's), and running it from another member's account, where the copy is read-only and the editor can't write its
-`__pycache__`.
+`~/vcl_hpc/lpbf_work/ue` has none. The kept editor resolves all 323 of its libraries (`ldd`), and its five largest
+binaries are byte for byte the same as home's. A render from it is still to come: every render so far used home's
+engine. A test, `video1_intro` tagged `_kept` so that nothing is overwritten, was queued as job 16209829 and was
+still waiting for an L40S when the 2026-12-09 session ended. `status lpbf` shows whether it ran. To submit it again,
+compare its video with the first render's, and bring back its results:
+
+~~~bash
+LPBF_UE="$HOME/groups/<the lab's group>/unreal/5.8.4/UnrealEngine" GPUS=l40s:1 TIME=01:00:00 \
+  bash ~/byu-vcl/hpc/byu_rc/orc.sh submit lpbf --tag _kept video1_intro
+module load ffmpeg/7.0.1-3nxkwho && cd ~/vcl_hpc/lpbf_work/lpbf/out && \
+  ffmpeg -hide_banner -i video1_intro.mp4 -i video1_intro_kept.mp4 -lavfi psnr -f null - 2>&1 | tail -n 1
+bash hpc/byu_rc/orc.sh fetch lpbf video1_intro_kept   # on the runner
+~~~
+
+Untested too: running the kept copy from another member's account, where it is read-only. That should be fine: the
+editor's `__pycache__` is already in it, and Python skips writing bytecode it can't.
 
 ### Handing over the engine link
 
@@ -358,7 +411,7 @@ encrypted to a key that never leaves ORC:
 - **ffmpeg** for `encode.sh`: `module load ffmpeg/7.0.1-3nxkwho`, the one of ORC's two builds with libx264. The
   job loads it.
 - **Space:** the zip (37 GiB, kept), the engine (72 GB, about 300,000 files), the shader cache, and the frames, about
-  2.5 MB a 1080p PNG (29,953 frames for all eleven scenes, about 75 GB). Home has room (2 TiB, 2 million files), and
+  2.5 MB a 1080p PNG (29,953 frames for all eleven scenes: 70.6 GiB on 2026-12-09). Home has room (2 TiB, 2 million files), and
   so does the group directory (2 TiB, 2 million files), which holds the engine's second copy.
 
 ## Settings
