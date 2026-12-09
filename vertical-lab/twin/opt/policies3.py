@@ -125,6 +125,7 @@ class TieredProxy3(_Tiered3, P1.TieredProxyOnly):
 class GPBO3(P2.GPBO):
     """Round 2's GP-BO with the kriging believer for designs in flight (and for the batch it is choosing)."""
     name = "gpbo"
+    TINY = TinyGP                  # the fitted GP in numpy; the SAAS arm (twin/opt/saas6.py) puts its mixture here
 
     def __init__(self, key, seed=0, crucible=None):
         super().__init__(key, seed, crucible)
@@ -179,7 +180,7 @@ class GPBO3(P2.GPBO):
         X = np.array([self.space.encode(v["design_inputs"][d]) for d, _ in obs])
         y = np.array([u for _, u in obs])
         self.node.fit(X, y)
-        g = TinyGP(self.node)
+        g = self.TINY(self.node)
         Xp = np.array(list(self.inflight_x.values())) if self.inflight_x else np.zeros((0, X.shape[1]))
         if len(Xp):
             g = g.with_rows(Xp, g.predict(Xp)[0])            # the kriging believer
