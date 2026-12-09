@@ -1263,7 +1263,26 @@
     "replaces": [
      "VskChD1ObQU"
     ],
-    "hf": "r21/m1/machining_route.mp4"
+    "hf": "r21/m1/machining_route.mp4",
+    "superseded_by": "54MON9RMxmA"
+   },
+   {
+    "id": "54MON9RMxmA",
+    "sha256": "9b5561ffa0b1628ef9d3cd411475c133bcf9ffc6539296c462209073646c7b5a",
+    "bytes": 20959574,
+    "commit": "0465aa9",
+    "uploaded": "2026-12-09T05:00:31Z",
+    "title": "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D, round 21)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "round": 21,
+    "run": "V9",
+    "seconds": 64,
+    "file": "out/r21/machining_route.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/v9/machining_route.mp4)",
+    "replaces": [
+     "nEEeoOs6UJ8"
+    ],
+    "hf": "r21/v9/machining_route.mp4"
    }
   ],
   "../r21/safety.mp4": [
@@ -2923,7 +2942,7 @@
   ]
  },
  "status_read_at": "2026-12-09T03:27Z",
- "status_note": "2026-12-09: privacy as the @claude-youtube run (actions run 48197614033) read it back at 03:27 UTC, after it unlisted G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo and retitled 16 round 21 clips. It read every upload here that is marked superseded, the README's round 21 table and the three current videos (the long-form, highlight and overview), so all of youtube.md's first two tables. The rest (current clip uploads, elsewhere) are as read at 2026-12-06T15:22:44Z, and that run changed none of them. A read of the whole record (youtube_upload.py status) on 2026-12-09 was refused: the API's daily quota was used up.",
+ "status_note": "2026-12-09: privacy as the @claude-youtube run (actions run 48197614033) read it back at 03:27 UTC, after it unlisted G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo and retitled 16 round 21 clips. It read every upload here that is marked superseded, the README's round 21 table and the three current videos (the long-form, highlight and overview), so all of youtube.md's first two tables. The rest (current clip uploads, elsewhere) are as read at 2026-12-06T15:22:44Z, and that run changed none of them. A read of the whole record (youtube_upload.py status) on 2026-12-09 was refused (quotaExceeded, on and off: the project was at its quota). At 05:01:40 UTC this run read 24 of them again, the three unlisted, the 16 retitled, the long-form, highlight and overview, and machining_route's two newest uploads: privacy and titles as recorded here.",
  "longform": {
   "current": "x6InOLb7cOE",
   "current_round": "round 21",

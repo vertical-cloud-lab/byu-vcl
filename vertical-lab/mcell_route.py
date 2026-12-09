@@ -356,9 +356,35 @@ def movie():
     CAM_WIDE = [(-14200.0, 1800.0, 11800.0), (-5600.0, -6900.0, 0.0), (0, 0, 1)]
     CAM_LANE = [(-11600.0, -3100.0, 5400.0), (-7300.0, -7500.0, 300.0), (0, 0, 1)]
     CAM_CORR = [(-10400.0, -5700.0, 4500.0), (-5200.0, -8100.0, 400.0), (0, 0, 1)]
-    CAM_DOCK = [(-6900.0, -5500.0, 4300.0), (-3300.0, -8250.0, 600.0), (0, 0, 1)]
+    # round 21 (V9): the dock's cameras are under the south row's cable tray (setup_lab.utilities: z 3200-3300 at
+    # y -6988..-6688 from x -8150 east, the DED's argon line 150 mm under it at y -7038, out to x -9600). Each eye is
+    # below 2.85 m and looks down by more than half the view angle (the top edge of the frame 12.9 deg below level at
+    # the least), so nothing higher than the eye is in frame. CAM_DOCK0 looks along the corridor from its west end, the
+    # pivot spot in view; CAM_DOCK is closer in, just behind the 68FM-100's back, on the dock. Q1's CAM_DOCK, at
+    # (-6900, -5500, 4300), was over the tray, which crossed the top right of its frame (frames 470-520, 740-790)
+    CAM_DOCK0 = [(-7600.0, -7650.0, 2800.0), (-3600.0, -8350.0, 650.0), (0, 0, 1)]
+    CAM_DOCK = [(-6300.0, -7350.0, 2750.0), (-3100.0, -8450.0, 700.0), (0, 0, 1)]
+    # the way out, from CAM_DOCK up to CAM_WIDE: the eye on a cubic curve through these two points (out_cam)
+    CAM_RISE = [(-7000.0, -11000.0, 9000.0), (-10000.0, -8000.0, 11800.0)]
     CAM_WIN = [(-4900.0, -6800.0, 3100.0), (-3050.0, -8420.0, 950.0), (0, 0, 1)]
     sc.cam = list(CAM_WIDE)
+
+    def out_cam(update):
+        """Round 21 (V9): the way out's camera, from CAM_DOCK under the tray to CAM_WIDE. A straight move between them
+        would take the eye through the tray, 0.36 m north of CAM_DOCK's eye and 0.45 m above it. Here the eye goes
+        south and up over the corridor and the fence first, then north-west, on a cubic curve through CAM_RISE, and the
+        target (CAM_DOCK's at the dock to CAM_WIDE's) moves as v^3, so it stays near the dock while the eye is low. The
+        tray stays out of frame until the eye is 5 m up and about 3 m from it (46 frames in), then comes in from the
+        frame's left edge as the camera climbs to the wide view, which has both rows' trays in it."""
+        p = [np.array(v, float) for v in (CAM_DOCK[0], *CAM_RISE, CAM_WIDE[0])]
+        f0, f1 = np.array(CAM_DOCK[1], float), np.array(CAM_WIDE[1], float)
+
+        def f(v):
+            update(v)
+            w = 1.0 - v
+            eye = w ** 3 * p[0] + 3.0 * w * w * v * p[1] + 3.0 * w * v * v * p[2] + v ** 3 * p[3]
+            sc.cam = [tuple(eye), tuple(f0 + (f1 - f0) * v ** 3), (0, 0, 1)]
+        return f
 
     # ================================================================ 1. in
     gauges(Unit_0="MiR250 + UR10e: to the machining cell", Cassette="on the cell's north bench, lidded")
@@ -382,6 +408,9 @@ def movie():
          labels=[("the dock's pivot spot", (piv[0], piv[1], 0.0), (0.22, 0.75))])
     say("1/3", "... and backs onto the cell's dock, 80 mm off its fence, the target post beyond its back end.")
     up, secs = route([(dx, dy)], reverse=(0,))
+    # round 21 (V9): a cut down under the cable tray, then in towards the dock (a move down to it from CAM_CORR, 4.5 m
+    # up, would pass the tray's west end and the argon line under it at 0.2-0.3 m)
+    sc.cam = list(CAM_DOCK0)
     step(secs, up, hold=0.4, cam=CAM_DOCK,
          labels=[("the cell's dock: backed in", (dx, dy, DECK_Z), (0.25, 0.25))])
     gauges(Unit_0="docked at the machining cell", Cassette="on the cell's north bench, lidded",
@@ -394,7 +423,8 @@ def movie():
     say("2/3", "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, "
                "the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.")
     # a cut, not a camera move: CAM_WIN's eye is just under the south row's cable tray (setup_lab.utilities: z 3200-3300,
-    # y -6988..-6688), and a move down to it from CAM_DOCK went through the tray (the first render, frames 545-565)
+    # y -6988..-6688), and a move down to it from CAM_DOCK, then over the tray, went through it (the first render,
+    # frames 545-565)
     sc.cam = list(CAM_WIN)
     arm_step("over the knob", 2.6, RB_both(rb.joint_to(Tw=g_k_hi), rb.grip_to(GRIP_OPEN)), hold=0.0)
     arm_step("down to the knob", 1.0, rb.line_to(g_k), hold=0.0)
@@ -427,8 +457,8 @@ def movie():
     say("3/3", "Forwards out along the corridor and up the lane to the aisle, then east along it towards tray J "
                "(twice speed).")
     up, secs = route([(cx, cy), (lx, AISLE_Y), (OUT_X, AISLE_Y)], fast=FAST_OUT)
-    sc.cam = list(CAM_DOCK)                  # a cut back above the cable tray (see 2/3), then up and out to the wide view
-    step(secs, up, hold=1.2, cam=CAM_WIDE)
+    sc.cam = list(CAM_DOCK)                  # a cut back to the dock, under the cable tray, then up and out to the wide
+    step(secs, out_cam(up), hold=1.2)        # view (out_cam sets the camera every frame)
     if os.environ.get("MCELL_STEPS"):
         for s_ in sc.substeps:
             print(f"{s_['start_frame']:5d}-{s_['end_frame']:5d} {s_['label']} {s_['caption'][:70]}")

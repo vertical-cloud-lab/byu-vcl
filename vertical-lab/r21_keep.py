@@ -16,6 +16,7 @@ use). Record each file's path and sha256 in the clip's JSON."
                                                  #   keep theirs as m1 and m2: r21/m1/<rel>, out/r21m1.json, run M1
                                                  #   (a queue's name stands for its jobs' files)
     R21_RUN=v5 python3 r21_keep.py hf safety_batch    # round 21, part 3: a re-render a fix needed -> r21/v5/
+    R21_RUN=v9 python3 r21_keep.py hf machining_route # round 21, V9: the dock camera under the cable tray -> r21/v9/
 
 The dataset is private (V4 made it, issue 518, with one folder per render run: r21/v2/, r21/v3/, r21/v4/); fetching
 needs HF_TOKEN. The upload token is YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload and read only).
@@ -75,6 +76,15 @@ OWN["safety_batch.mp4"] = (
     "render's move from the DustTrak to the fume hood rises over the floor through a via point, and the people's door "
     "stop names #473's hand-wash sink.")
 
+# round 21, V9: the route's own title, in place of the file's name that Q1's upload (nEEeoOs6UJ8) has
+OWN["machining_route.mp4"] = (
+    "Vertical cloud lab: the machining cell's MiR250, in and out with the cassette (3-D, round 21)",
+    "A MiR250 with a UR12e drives the machining cell's own way in on the lab's floor: west along the aisle, down the "
+    "lane past the Instron 68FM-100, east along the corridor behind the south row, a turn about at the pivot spot, and "
+    "backed onto the cell's dock. Its arm reaches through the cell's front window, over the muted light curtain, takes "
+    "the lidded cassette (the run's four cups and four plugs) and sets it in a carrier on its cabinet top. Then it "
+    "drives out towards tray J, at twice speed.")
+
 def sh(*a) -> str:
     return subprocess.run(a, capture_output=True, text=True, cwd=HERE).stdout
 
@@ -119,6 +129,9 @@ def manifest() -> dict:
                                     "fume hood with a via point) and the long-form built from this round's kept files "
                                     "(out/mp4/vertical_lab_longform.mp4, linked into out/r21/ to be kept)"
                                     if RUN == "v5" else
+                                    "Round 21, V9: the machining route drawn again with its dock camera under the south "
+                                    "row's cable tray (mcell_route.py: CAM_DOCK0, CAM_DOCK and the way out's curve)"
+                                    if RUN == "v9" else
                                     f"Round 21's merged-scene renders, queue {RUN_LABEL} (render_r21.py Q{RUN[1:]})")
                                    + ": each file as rendered "
                                    "into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with "
@@ -225,7 +238,7 @@ def describe(rel: str, commit: str, replaces: list[str], fps: float) -> tuple[st
         title = OWN[rel][0]
     else:
         title = YU.title_for(rel)
-    if len(title) + 11 <= YU.TITLE_CHARS and rel != "safety_batch_r21_props.mp4":
+    if len(title) + 11 <= YU.TITLE_CHARS and rel != "safety_batch_r21_props.mp4" and "round 21" not in title:
         title += " (round 21)"
     head = []
     if replaces:
@@ -244,6 +257,9 @@ def describe(rel: str, commit: str, replaces: list[str], fps: float) -> tuple[st
         head.append(f"A clip of the vertical cloud lab animations ({REPO}#303).")
     head.append(f"Round 21, part 3's render, 1280 x 720 at {fps:g} fps, on the current code; round 21's long-form takes "
                 f"this file from the lab's dataset. Rendered from CAD models, not filmed." if RUN == "v5" else
+                f"Round 21, V9's render, 1280 x 720 at {fps:g} fps, on the current code: the camera at the dock is "
+                f"under the south row's cable tray now. Round 21's long-form (x6InOLb7cOE) has Q1's earlier render of "
+                f"this clip. Rendered from CAD models, not filmed." if RUN == "v9" else
                 f"Round 21's render, 1280 x 720 at {fps:g} fps, on the current code (the long-form's copy was cut "
                 f"from an older render's YouTube copy). Rendered from CAD models, not filmed.")
     tail = []

@@ -94,15 +94,15 @@
  ],
  "kept": {
   "file": "vertical-lab/out/r21/machining_route.mp4",
-  "sha256": "60fb3b0eaed40aaf215cff8a4479407d2421346a3ba819ebb341654b483eeabc",
-  "bytes": 21770117,
+  "sha256": "9b5561ffa0b1628ef9d3cd411475c133bcf9ffc6539296c462209073646c7b5a",
+  "bytes": 20959574,
   "hf": {
    "repo": "byu-vcl/vertical-lab-renders",
-   "path": "r21/m1/machining_route.mp4",
-   "revision": "a779118"
+   "path": "r21/v9/machining_route.mp4",
+   "revision": "0bc9b43"
   },
-  "youtube": "nEEeoOs6UJ8",
+  "youtube": "54MON9RMxmA",
   "round": 21,
-  "run": "M1"
+  "run": "V9"
  }
 }

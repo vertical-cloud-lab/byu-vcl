@@ -117,10 +117,11 @@ These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). E
 | `r21/base_cameras_atomizer.mp4` | M2 | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | unlisted | 0:21 | 2026-12-06 10:38 |  |  |
 | `r21/base_cameras.mp4` | M2 | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | unlisted | 0:46 | 2026-12-06 10:38 |  |  |
 | `r21/floor_clean_people.mp4` | M1 | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) | unlisted | 0:33 | 2026-12-06 10:41 |  |  |
-| `r21/machining_route.mp4` | M1 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | unlisted | 1:04 | 2026-12-06 10:44 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) |  |
+| `r21/machining_route.mp4` | M1 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | unlisted | 1:04 | 2026-12-06 10:44 | [VskChD1ObQU](https://www.youtube.com/watch?v=VskChD1ObQU) | [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA) |
 | `r21/scaleup.mp4` | M2 | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | unlisted | 2:00 | 2026-12-06 10:46 | [HE3rKBqXDlU](https://www.youtube.com/watch?v=HE3rKBqXDlU) |  |
 | `r21/icpms.mp4` | M2 | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | unlisted | 1:56 | 2026-12-06 10:51 | [60EEvdaVir4](https://www.youtube.com/watch?v=60EEvdaVir4) |  |
 | `r21/safety_batch.mp4` | V5 | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) | unlisted | 1:53 | 2026-12-06 13:49 | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) |  |
+| `r21/machining_route.mp4` | V9 | [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA) | unlisted | 1:04 | 2026-12-09 05:00 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) |  |
 
 ## Vertical-lab videos that no file on this branch stands behind
 
